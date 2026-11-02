@@ -1,0 +1,18 @@
+# Dev app in Docker. Supabase runs separately via `npm run db:start` (its CLI starts its own containers).
+services:
+  web:
+    image: node:24-bookworm-slim
+    working_dir: /app
+    # Host network: the app reaches Supabase at 127.0.0.1:54321, same URL as in the browser.
+    network_mode: host
+    env_file: .env.local
+    command: sh -c "npm ci && npm run dev -- -H 127.0.0.1 -p 3002"
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+      - web_next:/app/.next
+    restart: unless-stopped
+
+volumes:
+  web_node_modules:
+  web_next:

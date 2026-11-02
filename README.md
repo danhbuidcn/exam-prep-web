@@ -30,15 +30,28 @@ The app will move to a monorepo (`apps/web`, `apps/api`, `packages/core`,
 
 ## Quick start
 
-Requirements: Node.js, Docker (for local Supabase).
+Requirements: Docker, Node.js (only to run the Supabase CLI).
+
+Everything runs in Docker: Supabase via its CLI (it starts its own containers), the app via `web/docker-compose.yml`.
 
 ```bash
 cd web
-npm install
-npm run db:start               # local Supabase: API :54321, Studio :54323
-cp .env.example .env.local     # then fill in values
-npm run dev                    # http://localhost:3000
+npm install                    # installs the Supabase CLI
+npm run db:start               # local Supabase in Docker: API :54321, Studio :54323
+cp .env.example .env.local     # then fill in keys (the only env file; not in git)
+docker compose up -d           # app in Docker: http://localhost:3002
+docker compose logs -f web     # watch the app log
 ```
+
+Local login (created by `supabase/seed.sql`, onboarding already done):
+
+| Email | Password |
+| --- | --- |
+| `owner@example.com` | `examprep123` |
+
+This account exists only in local Supabase. `npm run db:reset` recreates it.
+
+Without `GEMINI_API_KEY` the app runs, but AI jobs (grading, explanations) stay queued until a key is added.
 
 Environment variables and all npm scripts: see [web/README.md](web/README.md).
 

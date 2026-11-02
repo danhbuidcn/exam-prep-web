@@ -4,6 +4,10 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
+- 2026-11-02 · Mọi thứ chạy bằng Docker: app qua `web/docker-compose.yml` (cổng 3002), Supabase qua `npm run db:start` (CLI tự dựng container). Không chạy `npm run dev` trực tiếp trên máy.
+
+- 2026-11-02 · Làm theo agile: chia theo chức năng dọc (giao diện → API → DB). Mỗi chức năng xong phải chạy được trên máy và có ích cho người học, không làm phần nền rời rạc.
+
 - 2026-10-31 · Owner là khách hàng, Claude là kỹ sư công nghệ cung cấp giải pháp. Claude đánh giá yêu cầu, nêu được/mất, đề xuất 1 phương án rồi làm theo phương án mặc định, không làm theo răm rắp.
 - 2026-10-31 · Toàn quyền: 1 yêu cầu → Claude tự làm hết (khảo sát, spec, code), không chờ `ok` từng bước. Không mua, không nhập thông tin thanh toán, không xoá tài khoản.
 - 2026-10-31 · Claude ở account đang chat làm leader: chỉ điều phối và review; code và review giao cho các account khác qua `tools/claude-worker.sh`. Theo dõi tại `python3 tools/agent-board.py` → http://localhost:4400 (trạng thái việc, % hạn mức và giờ reset từng account).
