@@ -1,0 +1,14 @@
+# name	account	est_min	description (planned order; edit when dispatching)
+f5	acc3	15	Sửa tổng XP >1000 dòng
+f6	acc3	15	Sửa job AI kẹt running
+f8	acc3	15	Sửa restore.sh
+t9	acc3	45	Task 9: đăng nhập + RLS
+c1	acc3	40	Bộ từ vựng A1–B1
+r9	acc1	15	Review Task 9
+t9c	acc1	60	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Task 9c: tách FE/BE (monorepo)
+r9c	acc3	15	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Review Task 9c
+t9b	acc1	90	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Task 9b: giao diện bấm được, dữ liệu mẫu
+r9b	acc3	20	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Review 9b + ảnh chụp
+t10	acc1	45	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Task 10: khảo sát đầu vào
+t7	acc3	45	[tạm dừng theo yêu cầu, chờ bạn bảo chạy] Task 7: cài đặt + Quản trị
+f9	acc1	15	Sửa lỗi review Task 9 (chuyển hướng lạ, /api/ai/run)

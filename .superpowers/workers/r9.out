@@ -1,0 +1,26 @@
+is_error: False
+Still reviewing Task 9. I've read the brief, diff and key files, and the verdict is ready, so I'm writing it out now.
+
+### Spec Compliance
+- ✅ Migration `20261031000002_auth.sql`: `profiles.id` references `auth.users` with cascade, a signup trigger creates profile and streak, `ai_daily_limit` default 8 is added.
+- ✅ RLS covers all 9 tables. Policies exist on `profiles`, `xp_events`, `streaks`, `badges`, `notifications`, `content_reports` and `ai_jobs`. `ai_usage` and `ai_cache` have RLS enabled in the foundation migration and no policies, so they are service-only as intended.
+- ✅ `ai_jobs` is select-only for users. That deviates from the brief's full CRUD, but it is justified, since users could otherwise insert `done` jobs and skip the budget.
+- ✅ `profiles` has no insert or delete policy. This is intended, because the trigger creates the row and the cascade deletes it.
+- ✅ Service key: `SUPABASE_SERVICE_ROLE_KEY` is read only in `src/lib/db/server.ts:1`, which imports `server-only`. No `"use client"` file imports `db/server` or `ai/store`. The browser-facing client uses the anon key.
+- ✅ Auth messages are exact: `actions.ts` returns `'Mật khẩu tối thiểu 8 ký tự'` and `'Email hoặc mật khẩu không đúng'`.
+- ✅ Per-user limit: `getUserQuota` counts `done` jobs with `finished_at` since 00:00 (+07:00) against `ai_daily_limit`. `updateJob` sets `finished_at` on done, so the count works. Only the global cap sets `skipped`, so one user's cap defers only that user's jobs.
+- ✅ The `protect_ai_daily_limit` trigger stops users raising their own limit.
+- ⚠️ The `/` → `/onboarding` redirect is in `app/page.tsx`, not the middleware as the brief says. The reason given (no DB call per request) is reasonable. Until Task 10, a fresh signup lands on a 404.
+- ⚠️ I did not run the tests or the dev check. I rely on the report for those.
+
+### Issues
+**Critical**
+- None.
+
+**Important**
+- `actions.ts:14-17` `safeNext` has an open-redirect bypass. `next=/\evil.com` passes the check, because it starts with `/` and not `//`. Browsers treat `\` as `/`, so the `Location: /\evil.com` redirect after login goes to `//evil.com`. `next` comes from the `?next=` query via a hidden field in `login/page.tsx` and `auth-form.tsx`. Fix: parse it with `new URL(next, "http://x")`, require `origin === "http://x"`, and reject any `\` in the value. Alternatively require `/^\/(?![/\\])/`. `auth/callback/route.ts:12` has the same weak check, but it prefixes `origin`, so it stays on the same host. Apply the same fix there anyway, and share one helper.
+
+**Minor**
+- `actions.ts:31` `signUp` returns Supabase's raw `error.message` to learners. This is English and technical, which breaks the user-facing copy rule. It also tells an attacker whether an email is already registered. Fix: map to a plain Vietnamese message such as "Không tạo được tài khoản. Hãy thử lại hoặc đăng nhập."
+- `api/ai/run/route.ts` and `middleware.ts:44`: `/api/ai/run` is public, and the matcher skips every `/api/` path.
+  - It is

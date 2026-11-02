@@ -1,0 +1,25 @@
+# Quyết định của khách hàng (owner)
+
+Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy khác đọc file này trước khi làm.
+
+## Vai trò và cách làm
+
+- 2026-10-31 · Owner là khách hàng, Claude là kỹ sư công nghệ cung cấp giải pháp. Claude đánh giá yêu cầu, nêu được/mất, đề xuất 1 phương án rồi làm theo phương án mặc định, không làm theo răm rắp.
+- 2026-10-31 · Toàn quyền: 1 yêu cầu → Claude tự làm hết (khảo sát, spec, code), không chờ `ok` từng bước. Không mua, không nhập thông tin thanh toán, không xoá tài khoản.
+- 2026-10-31 · Claude ở account đang chat làm leader: chỉ điều phối và review; code và review giao cho các account khác qua `tools/claude-worker.sh`. Theo dõi tại `python3 tools/agent-board.py` → http://localhost:4400 (trạng thái việc, % hạn mức và giờ reset từng account).
+- 2026-10-31 · Chia nhỏ việc, mỗi việc 1 agent code + 1 agent review. Chỉ chạy song song khi không đụng chung file, bảng DB hay migration; còn lại tuần tự.
+- 2026-10-31 · Việc lớn chia được thành phần độc lập (vd. sinh nghĩa tiếng Việt theo lô 500 từ, bài nghe theo cấp độ) → chạy nhiều agent cùng lúc trên 1 account: cùng lượng token nhưng xong nhanh hơn. Mỗi phần có kiểm tra tự động trước khi gộp. Việc nối tiếp (tải → gộp → xuất) thì không chia.
+- 2026-10-31 · Lỗi Critical/Important từ review phải sửa trước khi làm việc tiếp theo.
+- 2026-10-31 · Mọi log, brief, báo cáo, quyết định lưu trong repo và push lên GitHub để làm tiếp ở máy khác. Không commit khoá bí mật (`web/.env.local`, hồ sơ trình duyệt).
+- Commit: chỉ 1 dòng tiêu đề + dòng `Co-Authored-By`.
+
+## Sản phẩm
+
+- 2026-10-31 · Phạm vi: chỉ IELTS và TOEIC. JLPT, HSK để sau.
+- 2026-10-31 · Có đăng nhập + khảo sát đầu vào. Thiết kế cho ≤10 người (thực tế 1). Supabase: local khi dev, Cloud Free khi dùng thật.
+- 2026-10-31 · Chỉ dùng gói free (Supabase, Gemini, VOA, danh sách từ mở). Claude Code chạy bằng gói thuê bao, không phát sinh chi phí.
+- 2026-10-31 · Tách FE/BE (monorepo `apps/web`, `apps/api`, `packages/core`, `packages/shared`) để sau làm app điện thoại dùng chung API.
+- 2026-10-31 · Giao diện: làm giao diện thật bấm được với dữ liệu mẫu trước (không mockup tĩnh), owner bấm thử rồi mới nối dữ liệu.
+- 2026-10-31 · Người học không thấy chữ kỹ thuật (biến môi trường, đường dẫn, lệnh, tên model). Cấu hình AI, sao lưu nằm ở Cài đặt → Quản trị.
+- 2026-10-31 · Chế độ VI: tiếng Việt, trừ tên phương pháp quen thuộc giữ tiếng Anh (Impromptu, Shadowing) kèm 1 dòng giải thích tiếng Việt.
+- 2026-10-31 · Mỗi màn giao diện phải có ảnh chụp (máy tính/điện thoại, sáng/tối) và test bấm thử; reviewer chặn nếu vỡ giao diện.

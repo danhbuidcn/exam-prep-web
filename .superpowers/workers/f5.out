@@ -1,0 +1,10 @@
+is_error: False
+**Status:** Done and committed, but `npm run build` fails on a lint error in a file I didn't touch.
+**Commit:** `87e6381`
+**Tests:** `npx vitest run` gives 54/54 passing. `tsc --noEmit` is clean.
+
+- `totalXp` now calls `rpc("xp_total", { p_user })`. The migration `20261031000004_xp_total.sql` adds the function. I applied it to the shared DB with `create or replace` only. The function is registered in `db/types.ts`.
+- `localDay` and `dayNumber` are exported from `streak.ts`. `getProgressSummary` now uses them, and its streak check is `dayNumber(today) - dayNumber(last_day) <= 1`, which avoids the DST bug.
+- Tests written first and seen failing: new cases in `streak.test.ts` for `localDay` and `dayNumber` (including a DST day), plus a new `service.unit.test.ts` with a mocked DB.
+- **Concern:** `npm run build` fails with `no-explicit-any` at `src/lib/ai/jobs.ts:19`. That file is not in my diff, so I left it alone. Someone needs to fix it separately.
+- I left `ai_logs/` unstaged.

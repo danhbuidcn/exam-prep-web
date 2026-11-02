@@ -1,0 +1,37 @@
+is_error: False
+### Spec Compliance — ⚠️ mostly ✅
+- ✅ `backup.sh` meets the brief:
+  - It reads `BACKUP_DIR`, defaults to `~/exam-prep-backups`, and expands `~` (backup.sh:25-30).
+  - It uses `pg_dump` or falls back to `docker exec` (36-40), and tars `supabase/.storage` if present (43-46).
+  - The archive is named `backup-YYYYMMDD-HHMM.tar.gz` (48) and contains `db.sql`. It keeps the newest 14 (52) and writes an ISO time to `latest.txt` (56).
+- ✅ `restore.sh <file>` asks for confirmation before restoring (restore.sh:81-85). It uses `read -r -p` and requires typing `yes`, which is stricter than the brief.
+- ⚠️ I could not verify that restore works end to end. The implementer never ran it, and I did not run it either.
+- ⚠️ The Step 2 commit exists (`abe39a4`, message matches). I did not check for the Co-Authored-By trailer.
+
+### Strengths
+- Strict mode, a `trap` that cleans the temp dir, and correct handling of `~` and `~/`.
+- The `.env.local` fallback works with `tr`-stripped quotes, and `|| true` stops a missing key from tripping `pipefail`.
+- Pruning is safe because the names sort chronologically and `rm -f --` is used.
+- The tests execute the real scripts. They cover pruning, `~` expansion, and the usage and abort paths for restore.
+
+### Issues
+**Critical**
+- None.
+
+**Important**
+- **restore.sh:91-98 — a failed restore can leave the DB without its `public` schema.**
+  - `pg_dump` with no `-n` dumps every schema, including Supabase's `auth` and `storage`. It also has no `--clean`.
+  - The script drops only `public`, then replays the whole dump. That replay will hit "already exists" errors on the existing `auth.*` objects.
+  - `ON_ERROR_STOP` then aborts, and nothing runs in a single transaction. The `DROP SCHEMA public CASCADE` has already been applied, so `public` is gone.
+  - Dropping `public` also removes the grants and default privileges that the Supabase roles hold on it.
+  - I inferred this from reading the script. It matches the report's admission that restore was never run.
+  - **Fix, either of these:**
+    - Dump only app data with `-n public` and restore it inside `psql --single-transaction`, so a failure rolls back the drop.
+    - Dump with `--clean --if-exists` and restore with `--single-transaction`.
+  - Then run restore once against a scratch DB.
+
+**Minor**
+- **restore.sh:89-93 — `db.sql` is not checked before the drop.** A bad archive that lacks `db.sql` fails only after `DROP SCHEMA` has already run. Check `[ -f "$WORK/db.sql" ]` right after extraction.
+- **restore.sh:89 — storage is not restored.** `backup.sh` archives `storage/` but restore ignores it, so storage data is lost on restore. Either restore it or print a warning.
+- **backup.sh:37 — no fallback when the host `pg_dump` is older than the server.** In that case it fails instead of falling back to docker. Consider trying the docker route if the host dump fails.
+- **backup.test.ts:124 — the tests depend on the live local DB or docker being up.** They fail with a confusing error if the DB

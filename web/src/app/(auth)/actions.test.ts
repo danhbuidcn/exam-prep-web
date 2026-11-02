@@ -1,0 +1,85 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const auth = {
+  signInWithPassword: vi.fn(),
+  signUp: vi.fn(),
+  signOut: vi.fn(),
+  resetPasswordForEmail: vi.fn(),
+};
+vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth }) }));
+vi.mock("next/navigation", () => ({
+  redirect: (to: string) => {
+    throw new Error(`REDIRECT:${to}`);
+  },
+}));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
+
+import { requestPasswordReset, signIn, signOut, signUp } from "./actions";
+
+const form = (o: Record<string, string>) => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(o)) f.set(k, v);
+  return f;
+};
+
+beforeEach(() => vi.resetAllMocks());
+
+describe("signUp", () => {
+  it("rejects a short password without calling Supabase", async () => {
+    const res = await signUp(form({ email: "a@b.co", password: "short" }));
+    expect(res).toEqual({ error: "Mật khẩu tối thiểu 8 ký tự" });
+    expect(auth.signUp).not.toHaveBeenCalled();
+  });
+
+  it("redirects home when a session is returned", async () => {
+    auth.signUp.mockResolvedValue({ data: { session: {} }, error: null });
+    await expect(signUp(form({ email: "a@b.co", password: "longenough" }))).rejects.toThrow("REDIRECT:/");
+  });
+});
+
+describe("signUp errors", () => {
+  it("hides the raw Supabase error", async () => {
+    auth.signUp.mockResolvedValue({ data: {}, error: { message: "User already registered" } });
+    expect(await signUp(form({ email: "a@b.co", password: "longenough" }))).toEqual({
+      error: "Không tạo được tài khoản. Hãy thử lại hoặc đăng nhập.",
+    });
+  });
+});
+
+describe("signIn", () => {
+  it("returns the exact message for wrong credentials", async () => {
+    auth.signInWithPassword.mockResolvedValue({ data: {}, error: { message: "Invalid login credentials" } });
+    expect(await signIn(form({ email: "a@b.co", password: "wrongpass1" }))).toEqual({
+      error: "Email hoặc mật khẩu không đúng",
+    });
+  });
+
+  it("redirects to a safe next path and ignores external ones", async () => {
+    auth.signInWithPassword.mockResolvedValue({ data: {}, error: null });
+    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/ielts/dashboard" }))).rejects.toThrow(
+      "REDIRECT:/ielts/dashboard",
+    );
+    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "//evil.com" }))).rejects.toThrow(
+      "REDIRECT:/",
+    );
+    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/\\evil.com" }))).rejects.toThrow(
+      "REDIRECT:/",
+    );
+  });
+});
+
+describe("requestPasswordReset and signOut", () => {
+  it("sends a reset mail pointing at the callback", async () => {
+    auth.resetPasswordForEmail.mockResolvedValue({ error: null });
+    const res = await requestPasswordReset(form({ email: "a@b.co" }));
+    expect(res.error).toBeUndefined();
+    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith("a@b.co", {
+      redirectTo: "http://localhost:3100/auth/callback?next=/settings",
+    });
+  });
+
+  it("signs out and redirects to login", async () => {
+    auth.signOut.mockResolvedValue({ error: null });
+    await expect(signOut()).rejects.toThrow("REDIRECT:/login");
+  });
+});

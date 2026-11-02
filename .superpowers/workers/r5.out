@@ -1,0 +1,30 @@
+is_error: False
+### Spec Compliance — ✅
+- `XP` has the exact brief values and a test checks them (`xp.ts:352`). `levelFromXp` uses `floor(sqrt(total/7))+1`, caps at 99, and gives 15 at 1551 (hand-checked: sqrt(221.6)=14.88 → 15).
+- `nextStreak` (`streak.ts:278`) covers same day, previous day, gap, `longest = max`, and uses the passed timezone. The tests include both timezone cases from the brief (`streak.test.ts:225`).
+- `BADGES` has all 15 codes. `newlyEarned` returns `['streak_7']` for the brief's example.
+- `awardXp` and `getProgressSummary` have the required signatures and behaviour: xp_event, streak upsert, badges, and one notification per badge.
+- Step 3 was intentionally skipped, so it is not counted.
+- ⚠️ I did not run the integration test (`service.test.ts`). It needs a DB key, so I could not verify it.
+
+### Strengths
+- The streak logic is pure and tested. It compares day numbers in UTC, so month boundaries are safe (`streak.test.ts:247`).
+- `levelFromXp` clamps negative totals, and `current`/`next` stay valid at the level cap.
+- The summary shows a lapsed streak as 0 instead of a stale value (`service.ts:193`).
+- The integration test skips when there is no service key, and the file imports `server-only`.
+
+### Issues
+
+**Critical:** none.
+
+**Important**
+- `service.ts:113-117` (`totalXp`): it selects every `xp_events` row and sums them in JS. PostgREST (Supabase's REST layer) returns at most 1000 rows by default, so past 1000 events the total is silently too low. Level and the level badges then stop progressing, and `getProgressSummary` is wrong. Fix: sum in the database (an RPC or a view such as `select sum(amount)`), or maintain a running total.
+
+**Minor**
+- `service.ts:134-186` (`awardXp`): the steps are sequential and not atomic.
+  - If a later step fails, the XP row is already written, and a retry would award XP twice.
+  - If the notification insert fails after the badge insert, the badge is owned but never notified, because the badge is then excluded from `newlyEarned`.
+  - Two concurrent calls can race on the streak read-modify-write and on the badge insert (duplicate key). The report accepts this for a single user. Fix when practical: one SQL function (RPC), or insert badges with `upsert … ignoreDuplicates` and notify only for the rows actually inserted.
+- Switching to per-user sessions with RLS will be harder, because `DEFAULT_USER_ID` and the service-key `db()` are hardcoded in every query (`service.ts:114,123,136,143,152,158,171,175`). Fix: take a `userId` and client (or `supabase` instance) parameter in `awardXp`, `getProgressSummary`, `totalXp` and `getStreak`, and default it at the call site.
+- `service.ts:189-192`: `today` and `yesterday` are recomputed with an inline `Intl` formatter. This duplicates `localDay` in `streak.ts`, and "now − 24h" is wrong on a DST-change day for DST timezones. Fix: export `localDay` and the day-number helper from `streak.ts` and compute yesterday from day numbers.
+- `service.ts:162-164`: `cards` and `bandReach
