@@ -1,6 +1,6 @@
 ---
 name: archify
-description: Create polished, validated architecture, workflow, sequence, data-flow, and lifecycle/state diagrams as explorable standalone HTML with inline SVG, dark/light themes, optional trace motion, and PNG/JPEG/WebP/SVG/WebM export. Accept plain-language requirements or pasted Mermaid flowchart, sequenceDiagram, and stateDiagram input; inspect repository evidence when the diagram must reflect real code. Use when the user asks to visualize system architecture, infrastructure, cloud/security/network topology, technical workflows, API call sequences, request lifecycles, data pipelines, ETL/ELT, data lineage, state machines, or to convert/beautify Mermaid.
+description: Create clear, validated architecture, workflow, sequence, data-flow, and lifecycle diagrams as focused standalone HTML or SVG. Keep content and viewer controls minimal by default; add interactive reader features or exports only when requested. Accept plain-language requirements or Mermaid input, and inspect repository evidence when diagrams must reflect real code.
 license: MIT
 metadata:
   version: "2.17"
@@ -10,7 +10,7 @@ metadata:
 
 # Archify
 
-Create a self-contained, interactive HTML diagram from a small typed JSON specification. Static output is the default; enable motion only when the user asks for a demo or presentation.
+Create a focused diagram from a small typed JSON specification. Default to a lean standalone view with only the diagram and information needed to understand it. Use the full interactive Archify viewer only when the user asks for its reader tools or exports. Static output is the default; enable motion only when the user asks for a demo or presentation.
 
 ## Fast authoring path
 
@@ -18,7 +18,7 @@ Use this bounded path for ordinary generation. Do not read the optional Viewer R
 
 1. Choose `architecture`, `workflow`, `sequence`, `dataflow`, or `lifecycle` from the question.
 2. Read one matching schema in `schemas/`, `schemas/common.schema.json`, and one matching JSON example in `examples/`. Read only those files. Fresh authorship means new stable IDs, domain wording, and layout; use the example for field shape, not facts. New workflow sources use `schema_version: 2` and its readable layout contract; keep `schema_version: 1` only when preserving an existing workflow's fixed geometry. When real product identity matters, query `node bin/archify.mjs brands "<name>" --json`; read `references/brand-marks.md` only for an unknown brand with a user-provided URL.
-3. Artifact first: the next tool action must write the candidate. Write the candidate before inspecting renderer internals. Do not plan exact coordinates in prose. Start with one clear main path, short side branches, sparse labels, and at most 12 primary nodes. Set `meta.quality_profile` to `"showcase"` unless the user explicitly requests a dense `standard` map. Start with automatic routes and labels. Do not add `via`, `channelX`, `channelY`, or `labelAt` before a diagnostic calls for one; apply at most one diagnosed geometry control per repair.
+3. Artifact first: the next tool action must write the candidate. Write the candidate before inspecting renderer internals. Do not plan exact coordinates in prose. Start with one clear main path, short side branches, sparse labels, and at most 8 primary nodes unless the system genuinely requires more. Omit cards, guided views, and legend by default; add each only when explicitly requested or needed to explain a real relationship. Set `meta.quality_profile` to `"showcase"` unless the user explicitly requests a dense `standard` map. Start with automatic routes and labels. Do not add `via`, `channelX`, `channelY`, or `labelAt` before a diagnostic calls for one; apply at most one diagnosed geometry control per repair.
 4. Validate after every candidate edit and immediately before handoff:
 
    ```bash
@@ -26,7 +26,7 @@ Use this bounded path for ordinary generation. Do not read the optional Viewer R
    ```
 
    A receipt with only 4 artifact checks is basic validation, never showcase acceptance. A showcase pass must report all 9 artifact checks with 0 composition errors and 0 warnings. If the candidate omits or misspells the exact `meta.quality_profile` field, fix it before geometry. For a workflow v2 geometry diagnosis, run `node bin/archify.mjs validate workflow <candidate.json> --layout-json` and use the stable compiler receipt; solver internals are not authoring controls. A passing final validation freezes the candidate: never edit it afterward.
-5. For a delivered HTML, `deliver` is the final acceptance command:
+5. For a full Archify viewer HTML, `deliver` is the final acceptance command:
 
    ```bash
    node bin/archify.mjs deliver <type> <candidate.json> <output.html> --quality showcase --json
@@ -74,6 +74,10 @@ Read Mermaid for topology and meaning, then author fresh Archify JSON; do not me
 
 ## Authoring invariants
 
+- Keep diagrams diagram-first. Labels should identify a component, action, protocol, or data boundary; do not turn nodes, labels, or cards into prose documentation.
+- The packaged Archify HTML has fixed reader chrome, including navigation controls and a Semantic Passport with upstream/downstream reachability. There is no schema switch to hide these individually. If the user asks for a clean diagram or rejects those items, do not deliver that viewer: validate the Archify JSON for topology, then build a small standalone HTML/SVG view containing only the diagram and, when requested, one selected-component detail panel. Do not include reachability counts, generic metadata, legend, cards, or toolbars unless requested. Do not post-edit a delivered Archify artifact; that invalidates its delivery receipt.
+- If the user asks to choose colors or backgrounds in a custom diagram view, add only compact, labeled color swatches for the requested choices. Keep the requested or referenced appearance as the default, persist selections locally, and do not add unrelated viewer controls.
+- Use the full Archify viewer only when the user explicitly wants its exploration, presentation, or export controls. Keep the requested output mode clear: topology validation applies to the JSON; a custom viewer must be checked separately in a browser and must not be reported as an Archify `deliver` artifact.
 - One obvious main path; side branches leave the nearest main-path node. Remove low-value edges before adding routing controls.
 - Omit `meta.visual_preset` by default so every diagram opens in `classic`, regardless of whether its resolved color mode is light or dark. Color mode and visual preset are independent: switching Light / Dark must preserve the current preset. Set `signal-flow`, `blueprint`, or `editorial` only when the user explicitly requests that visual style.
 - Omit `meta.subtitle` by default. Never invent a subtitle that restates the title, nodes, or cards; include one short supporting line only when the user explicitly asks for it.
@@ -107,7 +111,7 @@ node bin/archify.mjs visual-check <output.html> --json
 
 Keep the three claims separate: `deliver` proves deterministic artifact checks, `visual-check` proves bounded behavior in a real browser, and perceptual visual review requires an actual human or image-capable reviewer. Report browser evidence and perceptual review independently. An unconstrained glance can support only perceptual review; use the canonical delivery contract when recording supplementary manual browser work or handling an environmental failure.
 
-Add `--open` only when the user wants an immediate local preview. For an active desktop authoring loop, the optional command is:
+   Add `--open` only when the user wants an immediate local preview. For an active desktop authoring loop, the optional command is:
 
 ```bash
 node bin/archify.mjs preview <type> <input>.json <output>.html --quality showcase

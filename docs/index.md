@@ -13,7 +13,7 @@ docs/
       index.md              # mục tiêu, phạm vi, luồng tổng, DoD của sprint
       F<n>-<english-name>.md # từng chức năng: mục tiêu, logic, luồng, mô tả
       design/               # screens.md, db.md, mockups.html
-  superpowers/plans/        # kế hoạch triển khai từng sprint (cho agent)
+  superpowers/plans/        # kế hoạch thực thi theo task; không phải tài liệu runtime
 ```
 
 | Đường dẫn | Nội dung |
@@ -21,6 +21,7 @@ docs/
 | [specs/index.md](specs/index.md) | Spec tổng — đọc đầu tiên |
 | [specs/design-system.md](specs/design-system.md) | Design system dùng chung |
 | [specs/architecture/](specs/architecture/index.md) | Kiến trúc: dữ liệu, AI, giọng nói, nội dung |
+| [Sơ đồ kiến trúc](specs/architecture/exam-prep.html) | Sơ đồ tương tác: runtime hiện tại và API dự kiến |
 | [specs/sprint-1/](specs/sprint-1/index.md) | S1: nền móng (khung app, đăng nhập, khảo sát đầu vào, cài đặt, XP, lớp AI, sao lưu) |
 | [specs/sprint-2/](specs/sprint-2/index.md) | S2: Đọc + Nghe + đề thi thử + chế độ thi + nhật ký lỗi |
 | [specs/sprint-3/](specs/sprint-3/index.md) | S3: từ vựng (SRS) + ngữ pháp + chính tả |

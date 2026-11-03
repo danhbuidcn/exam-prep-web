@@ -4,6 +4,10 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-03 | Bỏ mục thừa khỏi sơ đồ kiến trúc | ✅ xong | [2026-11-03-lean-architecture-viewer.md](2026-11-03-lean-architecture-viewer.md) |
+| 2026-11-03 | Làm rõ chi tiết component sơ đồ | ✅ xong | [2026-11-03-architecture-component-details.md](2026-11-03-architecture-component-details.md) |
+| 2026-11-03 | Làm rõ kiến trúc FE–BE–DB và luồng chạy | ✅ xong | [2026-11-03-system-architecture.md](2026-11-03-system-architecture.md) |
+| 2026-11-03 | Bổ sung kiểu dữ liệu đầy đủ cho DB design | ✅ xong | [2026-11-03-db-schema-types.md](2026-11-03-db-schema-types.md) |
 | 2026-11-02 | Chạy toàn bộ bằng Docker + key Gemini | 🔄 đang làm | [2026-11-02-docker-dev.md](2026-11-02-docker-dev.md) |
 | 2026-11-02 | Dọn tài liệu: chỉ giữ requirement, bỏ tên app khác, viết lại lịch sử git | ✅ xong | [2026-11-02-clean-docs-requirements.md](2026-11-02-clean-docs-requirements.md) |
 | 2026-11-02 | Tạo README.md tổng cho repo | ✅ xong | [2026-11-02-root-readme.md](2026-11-02-root-readme.md) |

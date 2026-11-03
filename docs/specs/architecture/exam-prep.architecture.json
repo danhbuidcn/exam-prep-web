@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Kiến trúc Exam Prep",
+    "output": "exam-prep.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "browser", "type": "external", "label": "Người học", "sublabel": "Domain riêng /login", "tag": "Email + mật khẩu / Google", "pos": [35, 285], "size": [205, 84] },
+    { "id": "web", "type": "frontend", "label": "Web app", "sublabel": "Next.js · Vercel", "tag": "giao diện học IELTS / TOEIC", "pos": [315, 285], "size": [215, 84] },
+    { "id": "api", "type": "backend", "label": "REST API", "sublabel": "Hono · /api/v1", "tag": "Bearer JWT · nghiệp vụ", "pos": [620, 285], "size": [215, 84] },
+    { "id": "supabase", "type": "database", "label": "Supabase Cloud", "sublabel": "Auth · Postgres · Storage", "tag": "Email/password · Google · RLS", "pos": [925, 285], "size": [225, 84] },
+    { "id": "gemini", "type": "external", "label": "Gemini API", "sublabel": "chấm bài · gia sư AI", "tag": "khóa API ở server", "pos": [620, 80], "size": [215, 84] }
+  ],
+  "connections": [
+    { "id": "browser-web", "from": "browser", "to": "web", "label": "HTTPS · /login", "variant": "emphasis" },
+    { "id": "web-api", "from": "web", "to": "api", "label": "REST · Bearer JWT" },
+    { "id": "api-supabase", "from": "api", "to": "supabase", "label": "RLS theo user" },
+    { "id": "api-gemini", "from": "api", "to": "gemini", "label": "yêu cầu chấm bài", "variant": "security", "fromSide": "top", "toSide": "bottom" }
+  ]
+}

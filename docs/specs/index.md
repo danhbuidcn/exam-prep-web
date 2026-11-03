@@ -31,7 +31,7 @@ Web cá nhân học **IELTS** (chính) và **TOEIC**: một web bao quát Nghe, 
 
 ## 3. Kiến trúc
 
-Chi tiết: [architecture/](architecture/index.md).
+Sơ đồ kiến trúc đích cho website public: [Kiến trúc Exam Prep](architecture/exam-prep.html). Chi tiết và runtime hiện tại: [architecture/](architecture/index.md). Bản publish dùng domain HTTPS, Vercel và Supabase Cloud; Docker/Supabase local chỉ dùng để phát triển.
 
 ```text
 [Trình duyệt] ──server action / route──▶ [Next.js server]
@@ -40,6 +40,8 @@ Chi tiết: [architecture/](architecture/index.md).
                                             └─▶ whisper.cpp local (nhận giọng nói)
 [Script nội dung] ──▶ seed DB (từ vựng, đề, audio Kokoro)
 ```
+
+Hiện FE và phần BE chạy trong cùng Next.js app ở `web/`; chưa có `apps/api` độc lập. API Hono, app mobile và các module học chi tiết là kế hoạch theo sprint/decision, không phải runtime hiện tại.
 
 - `web/src/app/(app)/[program]/…` — màn hình theo chương trình (`ielts`, `toeic`).
 - `web/src/lib/<module>/` — logic thuần, có test: `scoring`, `plan`, `srs`, `progress`, `ai`, `speech`.
