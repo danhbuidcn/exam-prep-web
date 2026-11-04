@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import type { Database } from "./types";
 
@@ -25,8 +26,13 @@ export async function userDb(): Promise<SupabaseClient<Database>> {
   });
 }
 
-export async function requireUser(): Promise<{ id: string; email: string }> {
-  const { data } = await (await userDb()).auth.getUser();
-  if (!data.user) redirect("/login");
-  return { id: data.user.id, email: data.user.email ?? "" };
-}
+/**
+ * The signed-in user, once per request. getClaims() checks the JWT signature locally
+ * (asymmetric signing keys), so a page render makes no extra round trip to Auth.
+ */
+export const requireUser = cache(async (): Promise<{ id: string; email: string }> => {
+  const { data } = await (await userDb()).auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) redirect("/login");
+  return { id: claims.sub, email: typeof claims.email === "string" ? claims.email : "" };
+});

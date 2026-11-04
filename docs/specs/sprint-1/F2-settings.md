@@ -33,7 +33,7 @@ Mở /settings → sửa → Lưu
 
 ## Mô tả
 
-6 mục (+ Tài khoản ở đầu: email, Đăng xuất — [F6](F6-auth.md)):
+6 mục (+ Tài khoản ở đầu: email, đổi mật khẩu (mới + nhập lại, tối thiểu 8 ký tự, báo "Đã đổi mật khẩu."), Đăng xuất — [F6](F6-auth.md)):
 
 | Mục | Nội dung |
 | --- | --- |

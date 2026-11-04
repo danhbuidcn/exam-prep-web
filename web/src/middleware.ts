@@ -19,8 +19,9 @@ export async function middleware(request: NextRequest) {
       },
     },
   );
-  // getUser() validates the token with Auth and refreshes the cookies when needed.
-  const { data } = await supabase.auth.getUser();
+  // getClaims() refreshes an expired session and verifies the JWT locally (no Auth round trip).
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const data = { user: claimsData?.claims?.sub ? claimsData.claims : null };
   const { pathname } = request.nextUrl;
   const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 

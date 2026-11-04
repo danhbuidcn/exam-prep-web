@@ -8,7 +8,7 @@ Thuộc: [Sprint 1](../index.md). Mockup: [mockups.html](mockups.html) (mở b�
 | 2 | Khung TOEIC | `/toeic/*` | Điều hướng | Sidebar 14 mục, công tắc ở TOEIC | [F1](../F1-app-shell.md) |
 | 3 | Menu mobile | (dưới 1024px) | Mở menu | ☰ → sheet trái 288px | [F1](../F1-app-shell.md) |
 | 4 | Sắp có | `/[program]/[[...slug]]` | Chỗ cho trang chưa làm | Icon búa, tiêu đề, "Sắp có", mô tả | [F1](../F1-app-shell.md) |
-| 5 | Cài đặt | `/settings` | Sửa hồ sơ học | Tài khoản + 6 mục (Mục tiêu · Học tập & nhắc nhở · Giao diện · AI · Sao lưu · Làm lại kiểm tra đầu vào) | [F2](../F2-settings.md) |
+| 5 | Cài đặt | `/settings` | Sửa hồ sơ học | Tài khoản (email, đổi mật khẩu, đăng xuất) + 6 mục (Mục tiêu · Học tập & nhắc nhở · Giao diện · AI · Sao lưu · Làm lại kiểm tra đầu vào) | [F2](../F2-settings.md) |
 | 6 | AI chưa cấu hình | `/settings` (mục AI) | Báo thiếu khoá | "Chưa cấu hình AI", lượt `0 / 80`, hướng dẫn đặt `GEMINI_API_KEY` | [F4](../F4-ai-layer.md) |
 | 7 | Khung tối | mọi trang | Chế độ tối | Cùng bố cục #1, token tối | [F1](../F1-app-shell.md) |
 | 8 | Toast huy hiệu | mọi trang | Báo huy hiệu mới | Icon + "Huy hiệu mới: Chuỗi 3 ngày" + "+XP" | [F3](../F3-progress-xp-streak.md) |
