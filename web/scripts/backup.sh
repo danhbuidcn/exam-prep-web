@@ -3,7 +3,7 @@
 set -euo pipefail
 
 WEB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DB_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+DB_URL="postgresql://postgres:postgres@127.0.0.1:54422/postgres"
 DB_CONTAINER="${DB_CONTAINER:-supabase_db_web}"
 KEEP=14
 

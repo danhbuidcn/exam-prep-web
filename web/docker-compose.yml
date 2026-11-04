@@ -3,7 +3,7 @@ services:
   web:
     image: node:24-bookworm-slim
     working_dir: /app
-    # Host network: the app reaches Supabase at 127.0.0.1:54321, same URL as in the browser.
+    # Host network: the app reaches Supabase at 127.0.0.1:54421, same URL as in the browser.
     network_mode: host
     env_file: .env.local
     command: sh -c "npm ci && npm run dev -- -H 127.0.0.1 -p 3002"

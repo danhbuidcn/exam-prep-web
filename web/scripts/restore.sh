@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Target DB: RESTORE_DB_URL (host psql) / RESTORE_DB_NAME (container psql); defaults to the main DB.
 RESTORE_DB_NAME="${RESTORE_DB_NAME:-postgres}"
-DB_URL="${RESTORE_DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/$RESTORE_DB_NAME}"
+DB_URL="${RESTORE_DB_URL:-postgresql://postgres:postgres@127.0.0.1:54422/$RESTORE_DB_NAME}"
 DB_CONTAINER="${DB_CONTAINER:-supabase_db_web}"
 
 if [ $# -lt 1 ]; then

@@ -37,7 +37,7 @@ Everything runs in Docker: Supabase via its CLI (it starts its own containers), 
 ```bash
 cd web
 npm install                    # installs the Supabase CLI
-npm run db:start               # local Supabase in Docker: API :54321, Studio :54323
+npm run db:start               # local Supabase in Docker: API :54421, DB :54422 (Studio off)
 cp .env.example .env.local     # then fill in keys (the only env file; not in git)
 docker compose up -d           # app in Docker: http://localhost:3002
 docker compose logs -f web     # watch the app log

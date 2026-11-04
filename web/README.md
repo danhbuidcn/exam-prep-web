@@ -6,7 +6,7 @@ Personal IELTS/TOEIC study app. Next.js 15 + local Supabase (Docker).
 
 ```
 npm install
-npm run db:start   # local Supabase (API http://127.0.0.1:54321, Studio :54323)
+npm run db:start   # local Supabase (API http://127.0.0.1:54421, DB :54422; Studio off)
 cp .env.example .env.local   # then fill in values
 npm run dev        # http://localhost:3000
 ```
