@@ -4,10 +4,10 @@ import { signUp } from "../actions";
 export default function SignupPage() {
   return (
     <AuthForm
-      title="Tạo tài khoản"
-      submit="Đăng ký"
+      title="signUpTitle"
+      submit="signUpSubmit"
       action={signUp}
-      links={[{ href: "/login", label: "Đã có tài khoản? Đăng nhập" }]}
+      links={[{ href: "/login", label: "haveAccount" }]}
     />
   );
 }

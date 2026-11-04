@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeProfileUpdateSchema } from "./schema";
 
 const schema = makeProfileUpdateSchema("2026-10-31");
-const MIN_MSG = "Thời gian học mỗi ngày phải từ 15 đến 240 phút";
+const MIN_MSG = "errMinutesRange";
 
 describe("profileUpdateSchema", () => {
   it("accepts minutes_per_day 90", () => {
@@ -16,7 +16,7 @@ describe("profileUpdateSchema", () => {
   it("rejects exam_date yesterday", () => {
     const r = schema.safeParse({ exam_date: "2026-10-30" });
     expect(r.success).toBe(false);
-    expect(r.error?.issues[0].message).toBe("Ngày thi phải ở tương lai");
+    expect(r.error?.issues[0].message).toBe("errExamDatePast");
   });
   it("accepts exam_date today and null", () => {
     expect(schema.safeParse({ exam_date: "2026-10-31" }).success).toBe(true);

@@ -5,6 +5,7 @@ const auth = {
   signUp: vi.fn(),
   signOut: vi.fn(),
   resetPasswordForEmail: vi.fn(),
+  updateUser: vi.fn(),
 };
 vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth }) }));
 vi.mock("next/navigation", () => ({
@@ -14,7 +15,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
 
-import { requestPasswordReset, signIn, signOut, signUp } from "./actions";
+import { changePassword, requestPasswordReset, signIn, signOut, signUp } from "./actions";
 
 const form = (o: Record<string, string>) => {
   const f = new FormData();
@@ -27,7 +28,7 @@ beforeEach(() => vi.resetAllMocks());
 describe("signUp", () => {
   it("rejects a short password without calling Supabase", async () => {
     const res = await signUp(form({ email: "a@b.co", password: "short" }));
-    expect(res).toEqual({ error: "Mật khẩu tối thiểu 8 ký tự" });
+    expect(res).toEqual({ error: "errPasswordShort" });
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
@@ -41,7 +42,7 @@ describe("signUp errors", () => {
   it("hides the raw Supabase error", async () => {
     auth.signUp.mockResolvedValue({ data: {}, error: { message: "User already registered" } });
     expect(await signUp(form({ email: "a@b.co", password: "longenough" }))).toEqual({
-      error: "Không tạo được tài khoản. Hãy thử lại hoặc đăng nhập.",
+      error: "errSignUpFailed",
     });
   });
 });
@@ -50,7 +51,7 @@ describe("signIn", () => {
   it("returns the exact message for wrong credentials", async () => {
     auth.signInWithPassword.mockResolvedValue({ data: {}, error: { message: "Invalid login credentials" } });
     expect(await signIn(form({ email: "a@b.co", password: "wrongpass1" }))).toEqual({
-      error: "Email hoặc mật khẩu không đúng",
+      error: "errBadCredentials",
     });
   });
 
@@ -81,5 +82,32 @@ describe("requestPasswordReset and signOut", () => {
   it("signs out and redirects to login", async () => {
     auth.signOut.mockResolvedValue({ error: null });
     await expect(signOut()).rejects.toThrow("REDIRECT:/login");
+  });
+});
+
+describe("changePassword", () => {
+  it("rejects a short password without calling Supabase", async () => {
+    const res = await changePassword(form({ password: "short", confirm: "short" }));
+    expect(res).toEqual({ error: "errPasswordShort" });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("rejects when the two passwords differ", async () => {
+    const res = await changePassword(form({ password: "longenough1", confirm: "longenough2" }));
+    expect(res).toEqual({ error: "errPasswordMismatch" });
+    expect(auth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it("updates the password", async () => {
+    auth.updateUser.mockResolvedValue({ data: {}, error: null });
+    const res = await changePassword(form({ password: "longenough1", confirm: "longenough1" }));
+    expect(auth.updateUser).toHaveBeenCalledWith({ password: "longenough1" });
+    expect(res).toEqual({ info: "infoPasswordChanged" });
+  });
+
+  it("reports a Supabase error", async () => {
+    auth.updateUser.mockResolvedValue({ data: {}, error: { message: "x" } });
+    const res = await changePassword(form({ password: "longenough1", confirm: "longenough1" }));
+    expect(res).toEqual({ error: "errPasswordChangeFailed" });
   });
 });

@@ -50,7 +50,7 @@ export function Sidebar({
                   )}
                 >
                   <NavIcon name={item.icon} className="size-4" />
-                  <span>{item.label[locale]}</span>
+                  <span>{t(locale, item.labelKey)}</span>
                 </Link>
               );
             })}

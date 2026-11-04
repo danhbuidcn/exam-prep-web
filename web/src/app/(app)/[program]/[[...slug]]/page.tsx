@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ComingSoon } from "@/components/coming-soon";
 import { getProfile } from "@/lib/profile/repo";
-import { toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/lib/i18n";
 import { isProgram, navFor } from "@/lib/nav";
 
 export default async function ProgramPage({
@@ -15,5 +15,5 @@ export default async function ProgramPage({
   const item = key ? navFor(program).find((i) => i.key === key) : undefined;
   if (key && !item) notFound();
   const locale = toLocale((await getProfile()).locale);
-  return <ComingSoon title={item ? item.label[locale] : program.toUpperCase()} locale={locale} />;
+  return <ComingSoon title={item ? t(locale, item.labelKey) : program.toUpperCase()} locale={locale} />;
 }

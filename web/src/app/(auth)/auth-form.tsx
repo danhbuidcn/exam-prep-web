@@ -6,6 +6,7 @@ import { GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { t, type Locale, type MessageKey } from "@/lib/i18n";
 import type { AuthResult } from "./actions";
 
 export function AuthForm({
@@ -15,13 +16,15 @@ export function AuthForm({
   withPassword = true,
   next,
   links,
+  locale = "vi",
 }: {
-  title: string;
-  submit: string;
+  title: MessageKey;
+  submit: MessageKey;
   action: (form: FormData) => Promise<AuthResult>;
   withPassword?: boolean;
   next?: string;
-  links: { href: string; label: string }[];
+  links: { href: string; label: MessageKey }[];
+  locale?: Locale;
 }) {
   const [result, setResult] = useState<AuthResult>({});
   const [pending, start] = useTransition();
@@ -32,7 +35,7 @@ export function AuthForm({
           <GraduationCap className="size-7" aria-hidden />
         </span>
         <p className="text-lg font-semibold">Exam Prep</p>
-        <p className="text-sm text-muted-foreground">Học IELTS và TOEIC mỗi ngày</p>
+        <p className="text-sm text-muted-foreground">{t(locale, "appTagline")}</p>
       </div>
       <form
         className="w-full max-w-sm space-y-5 rounded-2xl border bg-card p-8 shadow-lg shadow-primary/5"
@@ -42,24 +45,24 @@ export function AuthForm({
           start(async () => setResult((await action(form)) ?? {}));
         }}
       >
-        <h1 className="text-center text-2xl font-semibold">{title}</h1>
+        <h1 className="text-center text-2xl font-semibold">{t(locale, title)}</h1>
         {next && <input type="hidden" name="next" value={next} />}
         <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" required autoComplete="email" placeholder="ban@email.com" className="h-10" />
+          <Label htmlFor="email">{t(locale, "email")}</Label>
+          <Input id="email" name="email" type="email" required autoComplete="email" placeholder={t(locale, "emailPlaceholder")} className="h-10" />
         </div>
         {withPassword && (
           <div className="space-y-1.5">
-            <Label htmlFor="password">Mật khẩu</Label>
+            <Label htmlFor="password">{t(locale, "password")}</Label>
             <Input id="password" name="password" type="password" required autoComplete="current-password" placeholder="••••••••" className="h-10" />
           </div>
         )}
-        {result.error && <p role="alert" className="text-sm text-destructive">{result.error}</p>}
-        {result.info && <p role="status" className="text-sm text-muted-foreground">{result.info}</p>}
-        <Button type="submit" className="h-10 w-full text-base" disabled={pending}>{submit}</Button>
+        {result.error && <p role="alert" className="text-sm text-destructive">{t(locale, result.error)}</p>}
+        {result.info && <p role="status" className="text-sm text-muted-foreground">{t(locale, result.info)}</p>}
+        <Button type="submit" className="h-10 w-full text-base" disabled={pending}>{t(locale, submit)}</Button>
         <nav className="flex flex-wrap justify-between gap-2 border-t pt-4 text-sm text-muted-foreground">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="font-medium text-primary hover:underline">{l.label}</Link>
+            <Link key={l.href} href={l.href} className="font-medium text-primary hover:underline">{t(locale, l.label)}</Link>
           ))}
         </nav>
       </form>

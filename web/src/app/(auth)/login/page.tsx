@@ -5,13 +5,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next } = await searchParams;
   return (
     <AuthForm
-      title="Đăng nhập"
-      submit="Đăng nhập"
+      title="signIn"
+      submit="signIn"
       action={signIn}
       next={next}
       links={[
-        { href: "/signup", label: "Tạo tài khoản" },
-        { href: "/forgot", label: "Quên mật khẩu?" },
+        { href: "/signup", label: "signUpTitle" },
+        { href: "/forgot", label: "forgotLink" },
       ]}
     />
   );

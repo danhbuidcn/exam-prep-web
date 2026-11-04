@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Sidebar } from "./sidebar";
 import { navFor } from "@/lib/nav";
+import { t } from "@/lib/i18n";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar" }));
 
@@ -9,7 +10,7 @@ describe("Sidebar", () => {
   it("renders all IELTS labels in VI", () => {
     render(<Sidebar program="ielts" locale="vi" />);
     for (const i of navFor("ielts")) {
-      expect(screen.getByText(i.label.vi)).toBeInTheDocument();
+      expect(screen.getByText(t("vi", i.labelKey))).toBeInTheDocument();
     }
   });
   it("shows English labels", () => {
@@ -18,7 +19,7 @@ describe("Sidebar", () => {
   });
   it("marks the active item", () => {
     render(<Sidebar program="ielts" locale="vi" />);
-    expect(screen.getByRole("link", { name: /Ngữ pháp/ })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: t("vi", "nav.grammar") })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: /Tổng quan/ })).not.toHaveAttribute("aria-current");
   });
 });

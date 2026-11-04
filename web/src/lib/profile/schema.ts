@@ -20,7 +20,7 @@ const band = z
   .number()
   .min(4.0)
   .max(9.0)
-  .refine((n) => Number.isInteger(n * 2), "Band phải theo bước 0.5");
+  .refine((n) => Number.isInteger(n * 2), "errBandStep");
 
 export function makeProfileUpdateSchema(today: string) {
   return z.object({
@@ -36,14 +36,14 @@ export function makeProfileUpdateSchema(today: string) {
     exam_date: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .refine((d) => d >= today, "Ngày thi phải ở tương lai")
+      .refine((d) => d >= today, "errExamDatePast")
       .nullable()
       .optional(),
     minutes_per_day: z
       .number()
       .int()
-      .min(15, "Thời gian học mỗi ngày phải từ 15 đến 240 phút")
-      .max(240, "Thời gian học mỗi ngày phải từ 15 đến 240 phút")
+      .min(15, "errMinutesRange")
+      .max(240, "errMinutesRange")
       .optional(),
     days_per_week: z.number().int().min(3).max(7).optional(),
     timezone: z.string().optional(),

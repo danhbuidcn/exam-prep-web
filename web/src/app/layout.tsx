@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import { t } from "@/lib/i18n";
 
 const beVietnam = Be_Vietnam_Pro({
   variable: "--font-sans",
@@ -12,7 +13,7 @@ const themeScript = `try{var t=localStorage.getItem("theme")||"system";if(t==="d
 
 export const metadata: Metadata = {
   title: "Exam Prep",
-  description: "Học IELTS và TOEIC",
+  description: t("vi", "appTagline"),
 };
 
 export default function RootLayout({

@@ -4,7 +4,9 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
-- 2026-11-04 · Bản chạy thật: Vercel Hobby + Supabase Cloud Free, tài khoản gmail của owner (không nối GitHub). Deploy bằng `vercel deploy --prod` trong `web/`. Tắt tự đăng ký; chỉ tài khoản owner.
+- 2026-11-04 · Không viết chữ tiếng Việt trong code: mọi chữ hiển thị nằm trong `web/src/lib/i18n.ts`; server trả về key, giao diện dịch bằng `t()`.
+
+- 2026-11-04 · Bản chạy thật: Vercel Hobby + Supabase Cloud Free, tài khoản gmail của owner (không nối GitHub). Deploy bằng `web/scripts/deploy.sh`; máy chủ Vercel đặt ở Singapore (`sin1`) cạnh DB. Tắt tự đăng ký; chỉ tài khoản owner.
 
 - 2026-11-04 · Supabase local của repo dùng cổng 5442x (API 54421, DB 54422) để chạy song song project `daynest` (5432x). Chỉ bật db, kong, auth, rest, storage (+ app) = 6 container.
 
