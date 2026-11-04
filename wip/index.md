@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-04 | Gọn container Docker + đưa web lên mạng miễn phí | 🔄 đang làm | [2026-11-04-containers-and-hosting.md](2026-11-04-containers-and-hosting.md) |
+| 2026-11-04 | Gọn container Docker + đưa web lên mạng miễn phí | ✅ xong | [2026-11-04-containers-and-hosting.md](2026-11-04-containers-and-hosting.md) |
 | 2026-11-03 | Bỏ mục thừa khỏi sơ đồ kiến trúc | ✅ xong | [2026-11-03-lean-architecture-viewer.md](2026-11-03-lean-architecture-viewer.md) |
 | 2026-11-03 | Làm rõ chi tiết component sơ đồ | ✅ xong | [2026-11-03-architecture-component-details.md](2026-11-03-architecture-component-details.md) |
 | 2026-11-03 | Làm rõ kiến trúc FE–BE–DB và luồng chạy | ✅ xong | [2026-11-03-system-architecture.md](2026-11-03-system-architecture.md) |

@@ -55,6 +55,19 @@ Without `GEMINI_API_KEY` the app runs, but AI jobs (grading, explanations) stay 
 
 Environment variables and all npm scripts: see [web/README.md](web/README.md).
 
+## Production
+
+- App: https://exam-prep-one-phi.vercel.app (Vercel Hobby). Database/auth: Supabase Cloud Free project `lhgpruivqpxfnmqixtoc` (Singapore).
+- Sign-up is disabled; only the owner account can log in.
+- Deploy (run in `web/`, tokens live in `web/.env.local`):
+
+```bash
+npx supabase db push --linked          # apply new migrations to the cloud DB
+npx vercel deploy --prod --token "$VERCEL_TOKEN"
+```
+
+- Not available in production: local Whisper and file backups. Supabase Free pauses after 7 days without use.
+
 ## Common commands
 
 Run inside `web/`:

@@ -4,6 +4,8 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
+- 2026-11-04 · Bản chạy thật: Vercel Hobby + Supabase Cloud Free, tài khoản gmail của owner (không nối GitHub). Deploy bằng `vercel deploy --prod` trong `web/`. Tắt tự đăng ký; chỉ tài khoản owner.
+
 - 2026-11-04 · Supabase local của repo dùng cổng 5442x (API 54421, DB 54422) để chạy song song project `daynest` (5432x). Chỉ bật db, kong, auth, rest, storage (+ app) = 6 container.
 
 - 2026-11-02 · Mọi thứ chạy bằng Docker: app qua `web/docker-compose.yml` (cổng 3002), Supabase qua `npm run db:start` (CLI tự dựng container). Không chạy `npm run dev` trực tiếp trên máy.
