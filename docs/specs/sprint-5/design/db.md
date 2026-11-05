@@ -2,8 +2,8 @@
 
 Thuộc: [Sprint 5](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md). Migration: `<ts>_plan.sql`.
 
-- Bảng của từng người. `id`, `user_id`, `created_at` không ghi lại dưới.
-- Dùng lại: `attempts` (`mode = 'diagnostic'`), `attempt_answers`, `error_log`, `feedback`, `srs_cards`, `review_logs`, `collocations`, `xp_events`, `streaks`, `notifications`.
+- Mọi bảng S5 thuộc project **Cá nhân**, của từng người. `id`, `user_id`, `created_at` không ghi lại dưới.
+- Dùng lại: `attempts` (`mode = 'diagnostic'`), `feedback`, `srs_cards`, `review_logs`, `collocations`, `xp_events`, `streaks`, `notifications`.
 
 ## Thêm cột
 
@@ -12,7 +12,7 @@ Thuộc: [Sprint 5](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/des
 | `ielts_profiles` | `plan_start_date` | `date null` | Thứ Hai của tuần 1 |
 | `ielts_profiles` | `milestone_ext` | `int[]` | Số tuần kéo dài mỗi mốc; mặc định `{0,0,0,0}` |
 | `user_settings` | `browser_notify` | `boolean` | Mặc định `true` |
-| `question_groups` | `diag_level` | `text null` | `easy` · `medium` · `hard`; null = không dùng cho đầu vào |
+| `tests.body` (Nội dung) | `groups[].diagnosticLevel` | — | `easy` · `medium` · `hard`; không có = không dùng cho đầu vào |
 | `writing_submissions`, `speaking_submissions` | `origin` | `text` | `practice` · `exam` · `diagnostic` · `milestone` · `tool`; mặc định `practice` |
 
 ## `plans`
@@ -40,7 +40,7 @@ Thuộc: [Sprint 5](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/des
 | `kind` | `text` | `vocab_review` · `vocab_new` · `grammar` · `grammar_check` · `error_log` · `reading` · `listening` · `writing_t1` · `writing_t2` · `speaking` · `shadowing` · `pronunciation` · `dictation` · `rewrite` · `weekly_check` · `milestone_check` · `warmup` |
 | `skill` | `text` | |
 | `question_type` | `text null` | Dạng đề |
-| `ref_type`, `ref_id` | `text null`, `uuid null` | Bài cụ thể; null tới khi đến ngày |
+| `content_type`, `content_ref` | `text null`, `uuid null` | Bài cụ thể bên Nội dung; null tới khi đến ngày |
 | `title` | `text` | |
 | `minutes` | `int` | |
 | `optional` | `boolean` | Tuỳ chọn |

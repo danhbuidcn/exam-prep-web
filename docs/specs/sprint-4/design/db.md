@@ -2,9 +2,9 @@
 
 Thuộc: [Sprint 4](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md).
 
-- `writing_prompts`, `speaking_prompts`: dùng chung, chỉ server ghi. Còn lại: của từng người.
+- Project **Nội dung**: `writing_prompts`, `speaking_prompts` (chỉ script nạp nội dung ghi). Project **Cá nhân**: còn lại, của từng người. Xem [two-projects.md](../../architecture/two-projects.md).
 - `id`, `user_id`, `created_at` không ghi lại dưới.
-- Storage: bucket `speaking-audio` (riêng tư), file `<user_id>/<attempt_id>/<answer_index>.webm`.
+- Storage project Cá nhân: bucket `speaking-audio` (riêng tư), file `<user_id>/<attempt_id>/<answer_index>.webm`.
 
 ## `attempts` — sửa
 
@@ -49,13 +49,14 @@ Thuộc: [Sprint 4](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/des
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `attempt_id` | `uuid null` | → `attempts` |
-| `prompt_id` | `uuid` | → `writing_prompts` |
-| `toeic_sw_prompt_id` | `uuid null` | S7; đúng 1 trong 2 khoá đề có giá trị |
+| `prompt_ref` | `uuid null` | Id `writing_prompts` bên Nội dung |
+| `toeic_prompt_ref` | `uuid null` | S7, id `toeic_speaking_writing_prompts`; đúng 1 trong 2 cột đề có giá trị |
+| `content_version` | `int` | |
 | `task` | `text null` | |
 | `text` | `text` | Bài viết |
 | `word_count` | `int` | |
 | `status` | `text` | `draft` · `submitted` · `too_short` · `grading` · `graded` · `failed` |
-| `time_spent_s` | `int null` | |
+| `time_spent_seconds` | `int null` | |
 | `submitted_at` | `timestamptz null` | |
 | `ai_job_id` | `uuid null` | → `ai_jobs` |
 | `origin` | `text` | `practice` · `exam` · `diagnostic` · `milestone` · `tool`; mặc định `practice` (S5–S6) |
@@ -67,8 +68,9 @@ Thuộc: [Sprint 4](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/des
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `attempt_id` | `uuid null` | → `attempts` |
-| `prompt_id` | `uuid` | → `speaking_prompts` |
-| `toeic_sw_prompt_id` | `uuid null` | S7 |
+| `prompt_ref` | `uuid null` | Id `speaking_prompts` bên Nội dung |
+| `toeic_prompt_ref` | `uuid null` | S7 |
+| `content_version` | `int` | |
 | `part` | `smallint` | |
 | `answer_index` | `int` | Câu số mấy |
 | `question` | `text null` | |
@@ -111,7 +113,7 @@ Lần tự sửa câu ([F6](../F6-rewrite.md)).
 | `revealed` | `boolean` | Đã xem đáp án |
 | `xp_awarded` | `boolean` | Đã cộng XP |
 
-## `ws_mistakes`
+## `writing_speaking_mistakes`
 
 Lỗi Viết/Nói lặp lại.
 

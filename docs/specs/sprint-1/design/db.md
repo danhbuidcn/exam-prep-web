@@ -1,6 +1,6 @@
 # DB — Sprint 1
 
-Thuộc: [Sprint 1](../index.md). Migration: `web/supabase/migrations/2026103100000*.sql`.
+Thuộc: [Sprint 1](../index.md). Mọi bảng S1 thuộc project **Cá nhân** ([two-projects.md](../../architecture/two-projects.md)). Migration: `web/supabase/migrations/2026103100000*.sql`.
 
 Quy tắc chung:
 
@@ -167,7 +167,7 @@ Người học báo nội dung sai.
 | --- | --- | --- |
 | `id` | `uuid` PK | |
 | `user_id` | `uuid` | |
-| `ref` | `text` | Nội dung bị báo |
+| `content_ref` | `text` | Id nội dung bị báo, bên project Nội dung (không phải FK) |
 | `note` | `text` | |
 | `resolved` | `boolean` | Mặc định `false` |
 

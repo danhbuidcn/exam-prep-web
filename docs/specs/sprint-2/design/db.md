@@ -1,15 +1,18 @@
 # DB — Sprint 2
 
-Thuộc: [Sprint 2](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md).
+Thuộc: [Sprint 2](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md). 2 project: [two-projects.md](../../architecture/two-projects.md).
 
-- Bảng đề (`tests` … `questions`): dùng chung, mọi người đọc được, chỉ server ghi. Dùng chung IELTS/TOEIC qua cột `program`.
-- Bảng lượt làm (`attempts` …): của từng người.
+- `tests` → project **Nội dung**: dùng chung IELTS/TOEIC qua cột `program`. 1 đề = 1 dòng, cả đề trong `body` → mở đề 1 truy vấn.
+- `attempts` → project **Cá nhân**: chỉ lưu đáp án đã chọn + điểm.
+- Bỏ so với thiết kế cũ: `test_sections`, `question_groups`, `questions` (gộp vào `tests.body`); `attempt_answers` (gộp vào `attempts.answers`); `error_log` (tính lại từ `answers` + đề).
 
-## `tests`
+## `tests` (Nội dung)
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `id` | `uuid` PK | |
+| `id` | `uuid` PK | Cố định, ghi trong file seed |
+| `version` | `int` | Mặc định `1`; sửa đề → bản mới; PK thật là (`id`, `version`) |
+| `archived_at` | `timestamptz null` | Bản cũ / đề ẩn |
 | `program` | `text` | `ielts` · `toeic` |
 | `skill` | `text` | `listening` · `reading` |
 | `module` | `text null` | `academic` · `general` |
@@ -17,60 +20,41 @@ Thuộc: [Sprint 2](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/des
 | `test_no` | `int null` | Test số mấy trong bộ |
 | `title` | `text` | |
 | `kind` | `text` | `full` · `placement` (S7) |
+| `topics` | `text[]` | Chủ đề các phần, để lọc ở [F1](../F1-mock-test-hub.md) không cần đọc `body` |
+| `question_count` | `int` | |
+| `asset_paths` | `text[]` | Mọi audio/ảnh của đề → trình duyệt tải trước |
 | `source`, `license` | `text null` | Nguồn, giấy phép |
+| `body` | `jsonb` | Cả đề, cấu trúc dưới |
 
-## `test_sections`
+### `tests.body`
 
-1 Part (L) hoặc 1 Passage (R).
+```text
+body.sections[]                        1 Part (Nghe) hoặc 1 Passage (Đọc)
+  partNumber, title, topic?            topic: 1 trong 13 chủ đề (F1)
+  questionFrom, questionTo
+  paragraphs?   [{label, text}]        Bài đọc
+  audioPath?                           File trong Storage Nội dung
+  transcript?   [{speaker, text, start, end}]
+  images[]
+  groups[]                             Nhóm câu cùng dạng, cùng hướng dẫn
+    id, sortOrder, type, instructions
+    wordLimit?, options?, layout?      layout: khuôn ghi chú / bảng / sơ đồ, chỗ trống `{n}`
+    diagnosticLevel?                   easy · medium · hard (S5)
+    questions[]
+      id, number (1–40), prompt, choices?
+      answers[]                        Đáp án + cách viết khác
+      selectCount?                     1 hoặc 2
+      explanation?                     Vì sao (viết sẵn, không gọi AI)
+      evidenceSpan?  {sectionIndex, start, end, text}
+      paraphrasePairs? [{question, passage}]
+      keywords[], difficulty?
+      translationVi?, cefr?, topic?    TOEIC (S7)
+```
 
-| Cột | Kiểu | Ghi chú |
-| --- | --- | --- |
-| `id` | `uuid` PK | |
-| `test_id` | `uuid` | → `tests` |
-| `part_no` | `smallint` | |
-| `title` | `text` | |
-| `topic` | `text null` | 1 trong 13 chủ đề ([F1](../F1-mock-test-hub.md)) |
-| `q_from`, `q_to` | `int null` | Câu từ … đến |
-| `paragraphs` | `jsonb null` | Bài đọc `[{label, text}]` |
-| `audio_path` | `text null` | File trong Storage |
-| `transcript` | `jsonb null` | Lời thoại `[{speaker, text, start, end}]` |
-| `images` | `text[]` | |
+- `id` của nhóm và câu cố định giữa các bản đề → `attempts.answers` dùng làm khoá.
+- Server bỏ `answers`, `explanation`, `evidenceSpan` khỏi `body` trước khi gửi xuống ở Chế độ thi; gửi sau khi nộp.
 
-## `question_groups`
-
-Nhóm câu cùng dạng, cùng hướng dẫn.
-
-| Cột | Kiểu | Ghi chú |
-| --- | --- | --- |
-| `id` | `uuid` PK | |
-| `section_id` | `uuid` | → `test_sections` |
-| `sort_order` | `int` | |
-| `type` | `text` | Mã dạng câu |
-| `instructions` | `text` | |
-| `word_limit` | `int null` | Giới hạn số từ |
-| `options` | `jsonb null` | Lựa chọn / danh sách tiêu đề |
-| `layout` | `jsonb null` | Khuôn ghi chú / bảng / sơ đồ, chỗ trống ghi `{n}` |
-| `diag_level` | `text null` | `easy` · `medium` · `hard` (S5) |
-
-## `questions`
-
-| Cột | Kiểu | Ghi chú |
-| --- | --- | --- |
-| `id` | `uuid` PK | |
-| `group_id` | `uuid` | → `question_groups` |
-| `number` | `int` | 1–40 |
-| `prompt` | `text` | |
-| `choices` | `jsonb null` | |
-| `answers` | `text[]` | Đáp án + cách viết khác |
-| `select_count` | `smallint null` | 1 hoặc 2 |
-| `explanation` | `text null` | Vì sao |
-| `evidence_span` | `jsonb null` | Đoạn chứa đáp án `{section_id, start, end, text}` |
-| `paraphrase_pairs` | `jsonb null` | `[{question, passage}]` |
-| `keywords` | `text[]` | |
-| `difficulty` | `text null` | |
-| `translation_vi`, `cefr`, `topic` | `text null` | TOEIC (S7) |
-
-## `attempts`
+## `attempts` (Cá nhân)
 
 1 lượt làm bài.
 
@@ -78,20 +62,21 @@ Nhóm câu cùng dạng, cùng hướng dẫn.
 | --- | --- | --- |
 | `id`, `user_id` | `uuid` | |
 | `program` | `text` | |
-| `test_id` | `uuid null` | → `tests` |
-| `parent_id` | `uuid null` | Lượt Chế độ thi chứa lượt này |
+| `test_ref` | `uuid null` | Id đề bên Nội dung (không phải FK) |
+| `content_version` | `int null` | Bản đề lúc làm |
+| `parent_id` | `uuid null` | → `attempts`; lượt Chế độ thi chứa lượt này |
 | `mode` | `text` | `practice` · `drill` · `exam` · `diagnostic` |
 | `parts` | `int[]` | Phần đã chọn |
 | `feedback_mode` | `text null` | `instant` · `end` |
 | `status` | `text` | `in_progress` · `submitted` |
+| `answers` | `jsonb` | `{ "<id câu>": { "value": "B", "flagged": true, "reason": "trap" } }`; `reason` chỉ có khi người học tự đổi lý do sai ([F7](../F7-error-log.md)) |
 | `started_at`, `deadline_at`, `submitted_at` | `timestamptz` | `deadline_at`, `submitted_at` có thể null |
-| `elapsed_sec` | `int null` | |
-| `raw_score`, `max_score` | `numeric null` | |
+| `elapsed_seconds` | `int null` | |
+| `raw_score`, `max_score` | `numeric null` | Lưu khi nộp, để thống kê nhanh |
 | `band` | `numeric(2,1) null` | |
 | `band_is_floor` | `boolean` | Điểm rơi vào sàn |
 | `band_pending` | `boolean` | Đã xem đáp án trong 24 giờ |
 | `notes` | `text null` | Ghi chú của người học |
-| `ui_state` | `jsonb` | Tô sáng, cờ, Part đang mở |
 | `sections` | `text[]` | Lượt Chế độ thi: các kỹ năng |
 | `current_section` | `int null` | Lượt Chế độ thi: phần đang làm |
 | `overall_band` | `numeric(2,1) null` | Lượt Chế độ thi |
@@ -99,30 +84,9 @@ Nhóm câu cùng dạng, cùng hướng dẫn.
 | `is_review` | `boolean` | Lượt ôn lại (S7) |
 
 - Mỗi người, mỗi đề, mỗi chế độ: tối đa 1 lượt `in_progress`.
-
-## `attempt_answers`
-
-| Cột | Kiểu | Ghi chú |
-| --- | --- | --- |
-| `id` | `uuid` PK | |
-| `attempt_id` | `uuid` | → `attempts`; unique cùng `question_id` |
-| `question_id` | `uuid` | → `questions` |
-| `value` | `jsonb null` | Đáp án đã nhập |
-| `is_correct` | `boolean null` | |
-| `flagged` | `boolean` | Gắn cờ |
-| `checked_at` | `timestamptz null` | Lúc bấm Kiểm tra |
-
-## `error_log`
-
-| Cột | Kiểu | Ghi chú |
-| --- | --- | --- |
-| `id`, `user_id` | `uuid` | |
-| `attempt_id`, `question_id` | `uuid` | unique cặp này |
-| `skill` | `text` | |
-| `qtype` | `text` | Dạng câu |
-| `user_answer` | `text null` | |
-| `reason` | `text` | `paraphrase` · `trap` · `vocab` · `time` |
-| `reason_source` | `text` | `auto` · `user` |
+- Trong lúc làm, `answers` chỉ ở `localStorage`. Ghi DB: lúc nộp (1 request). Lượt `in_progress` chỉ ghi khi bắt đầu và khi rời trang (để làm tiếp trên máy khác).
+- Tô sáng, Part đang mở: chỉ ở `localStorage`.
+- Nhật ký lỗi ([F7](../F7-error-log.md)): đọc `attempts` 30 ngày + đề trong cache → câu sai, lý do tự gán. Không có bảng riêng.
 
 ## Dữ liệu mẫu
 

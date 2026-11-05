@@ -2,15 +2,28 @@
 
 | File | Nội dung |
 | --- | --- |
-| [database.md](database.md) | Danh sách bảng theo sprint |
+| [two-projects.md](two-projects.md) | 2 project Supabase (Cá nhân + Nội dung), tốc độ làm bài |
+| [database.md](database.md) | Danh sách bảng theo sprint và project |
 | [ai.md](ai.md) | Lớp AI: provider, hàng chờ, hạn mức, cache, schema kết quả |
 | [speech.md](speech.md) | Nhận giọng nói, chấm Nói |
 | [content.md](content.md) | Nguồn nội dung, giấy phép, cách nạp |
-| [exam-prep.html](exam-prep.html) | Sơ đồ bản chạy thật: HTTPS → Vercel → Supabase Cloud |
+| [exam-prep.html](exam-prep.html) | Sơ đồ bản chạy thật: HTTPS → Vercel → 2 project Supabase Cloud |
 
 ## Code hiện tại
 
-1 app Next.js trong `web/` (FE + BE chung). Đích sau: `apps/web` + `apps/api` (Hono) + `packages/core` + `packages/shared`.
+Hiện: 1 app Next.js trong `web/` (FE + BE chung), chạy trên Vercel. Server action và route chạy thành hàm server của Vercel (Singapore), gọi thẳng Supabase.
+
+Đích (decision 2026-11-05, cách a — sơ đồ vẽ đích này):
+
+| Phần | Chỗ | Việc |
+| --- | --- | --- |
+| Web | `apps/web` (Next.js) | Chỉ giao diện; lấy dữ liệu qua `/api/v1` |
+| API | `apps/api` (Hono) | REST `/api/v1/*`; `Authorization: Bearer <token Supabase>` (web dùng cookie phiên) |
+| Logic | `packages/core` | Chấm điểm, XP, AI jobs… không phụ thuộc Next.js |
+| Kiểu dữ liệu | `packages/shared` | Schema zod + kiểu chung cho web, API, mobile app / tablet |
+
+- API gắn vào route `apps/web/src/app/api/[...route]` → chung 1 project Vercel, 1 lần deploy, không cần CORS.
+- Mobile app / tablet (sau này) gọi `https://<domain>/api/v1`.
 
 | Phần | Chỗ |
 | --- | --- |

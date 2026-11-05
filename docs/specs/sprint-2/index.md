@@ -48,6 +48,6 @@ Câu sai → Nhật ký lỗi → đổi lý do / lưu cặp từ vào ôn tập
 - [ ] CEFR: 7.0 → C1 "Tốt"; 4.5 → B1 "Hạn chế".
 - [ ] Lý do tự gán: trống → Hết giờ; từ khoá chưa thuộc → Không biết từ; có cặp paraphrase → Paraphrase.
 - [ ] Đã xem đáp án trong 24 giờ rồi làm cả đề → không có band, không có XP.
-- [ ] User A không đọc `attempts`, `error_log` của B; user không ghi được `tests`; 2 lượt dở cùng đề cùng chế độ → lỗi.
+- [ ] User A không đọc `attempts` của B; user không ghi được `tests`; 2 lượt dở cùng đề cùng chế độ → lỗi.
 - [ ] Bấm thử Listening, Reading, Kết quả, Chế độ thi L+R, Nhật ký lỗi, Máy tính band đúng như F1–F8.
 - [ ] `npm test`, `npm run build` xanh.

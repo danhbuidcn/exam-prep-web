@@ -25,6 +25,9 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-05 · Tách web / API (cách a): code riêng `apps/web` (chỉ giao diện) + `apps/api` (Hono, REST `/api/v1`) + `packages/core` (logic). API gắn vào route Next.js → chung 1 project Vercel, 1 lần deploy. Web và mobile app / tablet cùng gọi `/api/v1`; web không gọi thẳng Supabase. Hono chạy độc lập được → sau tách `api.domain` không sửa code.
+- 2026-11-05 · Supabase chia 2 project: **Cá nhân** (Auth + dữ liệu người dùng, chỉ lưu đáp án đã chọn + điểm) và **Nội dung** (đề, bài học, từ, audio; app chỉ đọc). Làm bài: tải đề 1 lần, trong lúc làm không gọi mạng, nộp 1 lần. Chi tiết: [two-projects.md](specs/architecture/two-projects.md).
+- 2026-11-05 · Code: tên biến, hàm, bảng, cột viết đủ chữ, không viết tắt khó hiểu (giữ `id`, `url`, `db`, `api`, `ai`, `srs`). Code cũ chỉ đổi khi sửa tới file đó.
 - 2026-10-31 · Phạm vi: chỉ IELTS và TOEIC. JLPT, HSK để sau.
 - 2026-10-31 · Có đăng nhập + khảo sát đầu vào. Thiết kế cho ≤10 người (thực tế 1). Supabase: local khi dev, Cloud Free khi dùng thật.
 - 2026-10-31 · Chỉ dùng gói free (Supabase, Gemini, VOA, danh sách từ mở). Claude Code chạy bằng gói thuê bao, không phát sinh chi phí.

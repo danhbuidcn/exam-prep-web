@@ -50,10 +50,10 @@ content/raw (tải về, không commit)      content/seed (Claude viết, commit
 | --- | --- |
 | `words` | `lemma` + `pos` |
 | `tests` | `program` + `code` (vd `ielts-ac-r-01`) |
-| `test_sections`, `question_groups`, `questions` | khoá cha + `part_no` / `sort_order` / `number` |
+| `tests.body` (phần, nhóm, câu) | `id` cố định trong file seed |
 | `media` | `source_url` |
 | `media_sentences` | `media_id` + `idx` |
-| `dictation_items`, `lessons`, `writing_prompts`, `speaking_prompts`, `toeic_sw_prompts` | `code` |
+| `dictation_items`, `lessons`, `writing_prompts`, `speaking_prompts`, `toeic_speaking_writing_prompts` | `code` |
 | `grammar_topics`, `grammar_lessons` | `slug` |
 
 ## Bạn chuẩn bị

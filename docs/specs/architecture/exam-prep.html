@@ -148,13 +148,14 @@
     .swatch.background { border-radius: 3px; }
 
     .flow {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(150px, 1fr) 76px minmax(150px, 1fr) 76px minmax(150px, 1fr) 76px minmax(170px, 1.1fr);
-      grid-template-rows: auto auto;
+      grid-template-columns: minmax(140px, 1fr) 70px minmax(140px, 1fr) 70px minmax(140px, 1fr) 160px minmax(170px, 1.1fr);
+      grid-template-rows: auto auto auto;
       align-items: center;
       column-gap: 8px;
       row-gap: 28px;
-      padding: 36px 28px;
+      padding: 36px 28px 72px;
       border: 1px solid var(--line);
       border-radius: 16px;
       background-color: var(--grid-surface);
@@ -184,7 +185,9 @@
     .node[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
     .node:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     .node.web { border-top-color: var(--blue); }
-    .node.api { border-top-color: #20d6a0; }
+    .node.loader { border-top-color: #20d6a0; }
+    .node.api { border-top-color: #a78bfa; }
+    .node.mobile { border-top-color: var(--blue); }
     .node.db { border-top-color: var(--teal); }
     .node.ai { border-top-color: var(--amber); }
 
@@ -215,16 +218,41 @@
       transform: rotate(45deg);
     }
 
-    .user { grid-column: 1; grid-row: 1; }
-    .user-web { grid-column: 2; grid-row: 1; }
-    .web { grid-column: 3; grid-row: 1; }
-    .web-api { grid-column: 4; grid-row: 1; }
-    .api { grid-column: 5; grid-row: 1; }
-    .api-db { grid-column: 6; grid-row: 1; }
-    .db { grid-column: 7; grid-row: 1; }
+    .user { grid-column: 1; grid-row: 1 / span 2; }
+    .user-web { grid-column: 2; grid-row: 1 / span 2; }
+    .web { grid-column: 3; grid-row: 1 / span 2; }
+    .web-api { grid-column: 4; grid-row: 1 / span 2; }
+    .api { grid-column: 5; grid-row: 1 / span 2; }
+    .api-personal { grid-column: 6; grid-row: 1; }
+    .personal { grid-column: 7; grid-row: 1; }
+    .api-content { grid-column: 6; grid-row: 2; }
+    .content { grid-column: 7; grid-row: 2; }
+    .mobile-box {
+      grid-column: 3;
+      grid-row: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .mobile-box .node { width: 100%; min-height: 92px; border-style: dashed; border-top-style: solid; }
+    .loader-box {
+      grid-column: 7;
+      grid-row: 3;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .loader-box .node { width: 100%; min-height: 92px; }
+    .loader-box .down-line { transform: rotate(180deg); }
     .api-ai {
       grid-column: 5;
-      grid-row: 2;
+      grid-row: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -270,7 +298,17 @@
     .details dt { color: var(--muted); }
     .details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 
+    .wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .wires path { fill: none; stroke: #70858a; stroke-width: 2; }
+    .wires text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+    .wires marker path { fill: #70858a; stroke: none; }
+    .node { position: relative; z-index: 1; }
+    @media (min-width: 901px) {
+      .flow .edge, .api-ai > .edge-label, .api-ai > .down-line, .mobile-box > .edge-label, .mobile-box > .down-line, .loader-box > .edge-label, .loader-box > .down-line { visibility: hidden; }
+    }
+
     @media (max-width: 900px) {
+      .wires { display: none; }
       main { width: min(700px, 100% - 32px); padding-top: 28px; }
       .page-head { flex-direction: column; }
       .appearance { justify-content: flex-start; }
@@ -280,8 +318,8 @@
         gap: 10px;
         padding: 20px;
       }
-      .user, .web, .api, .db, .api-ai { grid-column: 1; grid-row: auto; }
-      .user-web, .web-api, .api-db {
+      .user, .web, .api, .personal, .content, .api-ai, .loader-box, .mobile-box { grid-column: 1; grid-row: auto; }
+      .user-web, .web-api, .api-personal, .api-content {
         grid-column: 1;
         grid-row: auto;
         min-height: 42px;
@@ -337,38 +375,60 @@
       </div>
     </header>
     <section class="flow" aria-label="Luồng hệ thống">
+      <svg class="wires" aria-hidden="true"></svg>
       <button class="node user" type="button" data-component="user" aria-pressed="true">
         <span class="node-title">Người học</span>
-        <span class="node-subtitle">Domain riêng /login</span>
+        <span class="node-subtitle">Trình duyệt · làm bài không cần mạng</span>
       </button>
-      <div class="edge user-web" aria-label="HTTPS tới trang đăng nhập">
-        <span class="edge-label">HTTPS · /login</span><span class="edge-line" aria-hidden="true"></span>
+      <div class="edge user-web" aria-label="HTTPS tới web">
+        <span class="edge-label">HTTPS</span><span class="edge-line" aria-hidden="true"></span>
       </div>
       <button class="node web" type="button" data-component="web" aria-pressed="false">
-        <span class="node-title">Web app</span>
-        <span class="node-subtitle">Next.js · Vercel</span>
+        <span class="node-title">Web</span>
+        <span class="node-subtitle">Next.js · giao diện · apps/web</span>
       </button>
-      <div class="edge web-api" aria-label="REST API có access token">
-        <span class="edge-label">REST · Bearer JWT</span><span class="edge-line" aria-hidden="true"></span>
+      <div class="edge web-api" aria-label="Web gọi API">
+        <span class="edge-label">/api/v1</span><span class="edge-line" aria-hidden="true"></span>
       </div>
       <button class="node api" type="button" data-component="api" aria-pressed="false">
         <span class="node-title">REST API</span>
-        <span class="node-subtitle">Hono · /api/v1</span>
+        <span class="node-subtitle">Hono · /api/v1 · apps/api</span>
       </button>
-      <div class="edge api-db" aria-label="Dữ liệu theo tài khoản">
-        <span class="edge-label">RLS theo user</span><span class="edge-line" aria-hidden="true"></span>
+      <div class="edge api-personal" aria-label="Đăng nhập và lưu bài">
+        <span class="edge-label">đăng nhập · lưu bài</span><span class="edge-line" aria-hidden="true"></span>
       </div>
-      <button class="node db" type="button" data-component="supabase" aria-pressed="false">
-        <span class="node-title">Supabase Cloud</span>
+      <button class="node db personal" type="button" data-component="personal" aria-pressed="false">
+        <span class="node-title">Supabase Cá nhân</span>
         <span class="node-subtitle">Auth · Postgres · Storage</span>
       </button>
+      <div class="edge api-content" aria-label="Đọc đề, có cache">
+        <span class="edge-label">đọc đề (cache)</span><span class="edge-line" aria-hidden="true"></span>
+      </div>
+      <button class="node db content" type="button" data-component="content" aria-pressed="false">
+        <span class="node-title">Supabase Nội dung</span>
+        <span class="node-subtitle">Postgres · Storage · chỉ đọc</span>
+      </button>
+      <div class="mobile-box">
+        <button class="node mobile" type="button" data-component="mobile" aria-pressed="false">
+          <span class="node-title">Mobile app / tablet</span>
+          <span class="node-subtitle">Sau này · gọi cùng API</span>
+        </button>
+      </div>
       <div class="api-ai">
-        <span class="edge-label">Gửi yêu cầu chấm bài</span>
+        <span class="edge-label">Gửi bài Viết, Nói để chấm; kết quả lưu Supabase Cá nhân</span>
         <span class="down-line" aria-hidden="true"></span>
         <button class="node ai" type="button" data-component="gemini" aria-pressed="false">
           <span class="node-title">Gemini API</span>
-          <span class="node-subtitle">Chấm bài · gia sư AI</span>
+          <span class="node-subtitle">Chấm Viết, Nói · gia sư AI</span>
         </button>
+      </div>
+      <div class="loader-box">
+        <button class="node loader" type="button" data-component="loader" aria-pressed="false">
+          <span class="node-title">Script nạp nội dung</span>
+          <span class="node-subtitle">Chạy trên máy owner</span>
+        </button>
+        <span class="down-line" aria-hidden="true"></span>
+        <span class="edge-label">seed đề, bài học, audio</span>
       </div>
     </section>
     <section class="details" aria-live="polite" aria-atomic="true">
@@ -381,37 +441,66 @@
       user: {
         title: "Người học",
         rows: [
-          ["Địa chỉ", "https://<domain>/login"],
-          ["Đăng nhập", "Email và mật khẩu hoặc Google OAuth"],
+          ["Đăng nhập", "Email và mật khẩu"],
+          ["Vào", "Web trên trình duyệt; sau này thêm mobile app / tablet"],
+          ["Làm bài", "Tải cả đề + audio 1 lần; trong lúc làm không gọi mạng; nộp 1 lần"],
+          ["Audio, ảnh", "Tải thẳng từ Storage Nội dung, không qua Vercel"],
         ],
       },
       web: {
-        title: "Web app",
+        title: "Web",
         rows: [
-          ["Ứng dụng", "Giao diện IELTS và TOEIC bằng Next.js"],
-          ["Triển khai", "Vercel gắn với domain riêng"],
+          ["Code", "apps/web · Next.js: chỉ giao diện"],
+          ["Lấy dữ liệu", "Gọi /api/v1 như mobile app / tablet; không gọi thẳng Supabase"],
+          ["Triển khai", "Chung 1 project Vercel với API (Singapore)"],
         ],
       },
       api: {
         title: "REST API",
         rows: [
-          ["Đường dẫn", "/api/v1/* · Hono"],
-          ["Xác thực", "Access token dạng Bearer JWT"],
+          ["Code", "apps/api · Hono · /api/v1/*; logic ở packages/core"],
+          ["Xác thực", "Authorization: Bearer <token Supabase>; web dùng cookie phiên"],
+          ["Chạy", "Gắn vào route Next.js /api/[...route] → cùng lần deploy với web"],
+          ["Tách sau", "Hono chạy độc lập được → đổi sang api.domain không sửa code"],
         ],
       },
-      supabase: {
-        title: "Supabase Cloud",
+      mobile: {
+        title: "Mobile app / tablet",
         rows: [
-          ["Dịch vụ", "Auth, Postgres và Storage"],
-          ["Đăng nhập", "Email/mật khẩu và Google OAuth"],
-          ["Phân quyền", "RLS giới hạn dữ liệu theo tài khoản"],
+          ["Trạng thái", "Sau này"],
+          ["Gọi", "https://<domain>/api/v1, cùng API với web"],
+        ],
+      },
+      personal: {
+        title: "Supabase Cá nhân",
+        rows: [
+          ["Chứa", "Đăng nhập, hồ sơ, tiến độ, đáp án đã chọn, điểm"],
+          ["Viết, Nói", "Bài viết, file ghi âm, kết quả Gemini chấm (feedback), lượt AI đã dùng"],
+          ["Phân quyền", "RLS: mỗi người chỉ thấy dữ liệu của mình"],
+          ["Trỏ sang Nội dung", "Cột *_ref + content_version, không dùng khoá ngoại"],
+        ],
+      },
+      content: {
+        title: "Supabase Nội dung",
+        rows: [
+          ["Chứa", "Đề, bài học, từ vựng, audio, ảnh, giải thích viết sẵn"],
+          ["Ghi", "Chỉ script nạp nội dung; app chỉ đọc"],
+          ["Phiên bản", "Không sửa đè, không xoá: sửa → bản mới"],
         ],
       },
       gemini: {
         title: "Gemini API",
         rows: [
-          ["Vai trò", "Chấm bài và gia sư AI"],
+          ["Vai trò", "Chấm Viết, Nói và gia sư AI"],
           ["Khóa API", "Chỉ lưu và sử dụng phía server"],
+          ["Kết quả", "Server lưu ngay vào Supabase Cá nhân (feedback, ai_jobs); Gemini không giữ dữ liệu"],
+        ],
+      },
+      loader: {
+        title: "Script nạp nội dung",
+        rows: [
+          ["Chạy ở", "Máy owner, khoá service của project Nội dung"],
+          ["Nguồn", "File seed trong content/ (id cố định)"],
         ],
       },
     };
@@ -472,6 +561,71 @@
     }
 
     selectComponent("user");
+
+    const wires = [
+      { from: "user", fromSide: "right", to: "web", toSide: "left", label: "HTTPS" },
+      { from: "web", fromSide: "right", to: "api", toSide: "left", label: "/api/v1" },
+      { from: "mobile", fromSide: "right", to: "api", toSide: "left", toAt: 0.8, label: "/api/v1" },
+      { from: "api", fromSide: "right", fromAt: 0.3, to: "personal", toSide: "left", label: "đăng nhập · lưu bài" },
+      { from: "api", fromSide: "right", fromAt: 0.7, to: "content", toSide: "left", label: "đọc đề (cache)" },
+      { from: "api", fromSide: "bottom", to: "gemini", toSide: "top", label: "chấm Viết, Nói" },
+      { from: "gemini", fromSide: "bottom", to: "personal", toSide: "right", route: "around", label: "kết quả chấm → lưu feedback, ai_jobs" },
+      { from: "loader", fromSide: "top", to: "content", toSide: "bottom", label: "seed đề, bài học, audio", labelSide: "left" },
+    ];
+    const flow = document.querySelector(".flow");
+    const svg = document.querySelector(".wires");
+    const svgNamespace = "http://www.w3.org/2000/svg";
+
+    function anchorPoint(key, side, at = 0.5) {
+      const box = document.querySelector(`[data-component="${key}"]`).getBoundingClientRect();
+      const origin = flow.getBoundingClientRect();
+      const left = box.left - origin.left, top = box.top - origin.top;
+      if (side === "right") return { x: left + box.width, y: top + box.height * at };
+      if (side === "left") return { x: left, y: top + box.height * at };
+      if (side === "top") return { x: left + box.width * at, y: top };
+      return { x: left + box.width * at, y: top + box.height };
+    }
+
+    function drawWires() {
+      svg.replaceChildren();
+      if (getComputedStyle(svg).display === "none") return;
+      svg.insertAdjacentHTML("afterbegin", '<defs><marker id="arrow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>');
+      for (const wire of wires) {
+        const start = anchorPoint(wire.from, wire.fromSide, wire.fromAt);
+        const end = anchorPoint(wire.to, wire.toSide, wire.toAt);
+        let pathData, labelX, labelY, anchor = "middle";
+        if (wire.route === "around") {
+          const flowBox = flow.getBoundingClientRect();
+          const bottomY = flowBox.height - 26;
+          const rightX = end.x + 16;
+          pathData = `M${start.x},${start.y} V${bottomY} H${rightX} V${end.y} H${end.x + 2}`;
+          labelX = (start.x + rightX) / 2; labelY = bottomY - 8;
+        } else if (wire.fromSide === "right") {
+          const middleX = (start.x + end.x) / 2;
+          pathData = `M${start.x},${start.y} H${middleX} V${end.y} H${end.x - 2}`;
+          if (Math.abs(start.y - end.y) < 1) { labelX = middleX; labelY = end.y - 8; }
+          else if (wire.from === "mobile") { labelX = middleX + 8; anchor = "start"; labelY = (start.y + end.y) / 2 + 4; }
+          else { labelX = end.x - 8; anchor = "end"; labelY = start.y > end.y ? end.y - 8 : end.y + 18; }
+        } else {
+          const goingDown = end.y > start.y;
+          pathData = `M${start.x},${start.y} V${end.y + (goingDown ? -2 : 2)}`;
+          labelY = (start.y + end.y) / 2 + 4;
+          if (wire.labelSide === "left") { labelX = start.x - 10; anchor = "end"; } else { labelX = start.x + 10; anchor = "start"; }
+        }
+        const path = document.createElementNS(svgNamespace, "path");
+        path.setAttribute("d", pathData);
+        path.setAttribute("marker-end", "url(#arrow-head)");
+        const text = document.createElementNS(svgNamespace, "text");
+        text.setAttribute("x", labelX); text.setAttribute("y", labelY);
+        text.setAttribute("text-anchor", anchor);
+        text.textContent = wire.label;
+        svg.append(path, text);
+      }
+    }
+
+    drawWires();
+    window.addEventListener("resize", drawWires);
+    document.fonts?.ready.then(drawWires);
   </script>
 </body>
 </html>

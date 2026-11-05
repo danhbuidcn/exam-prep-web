@@ -2,8 +2,8 @@
 
 Thuộc: [Sprint 3](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md).
 
-- Bảng nội dung (`words`, `decks`, `collocations`, `phrasal_verbs`, `ideas`, `grammar_tiers/topics/lessons/exercises`, `dictation_items`): dùng chung, mọi người đọc, chỉ server ghi.
-- Còn lại: của từng người (`id`, `user_id`, `created_at` không ghi lại dưới).
+- Project **Nội dung** ([two-projects.md](../../architecture/two-projects.md)): `words`, `decks`, `deck_words`, `collocations`, `phrasal_verbs`, `ideas`, `grammar_tiers/topics/lessons/exercises`, `dictation_items`. Mọi người đọc, chỉ script nạp nội dung ghi.
+- Project **Cá nhân**: còn lại, của từng người (`id`, `user_id`, `created_at` không ghi lại dưới).
 - Cột `sort_order int` = thứ tự hiện.
 
 ## `user_settings` — thêm cột
@@ -90,7 +90,7 @@ Kho ý của tôi.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `idea_id` | `uuid null` | → `ideas` |
+| `idea_ref` | `uuid null` | Id `ideas` bên Nội dung |
 | `topic` | `text null` | |
 | `text` | `text` | ≤ 600 ký tự |
 
@@ -101,7 +101,7 @@ Từ người học đã lưu.
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `kind` | `text` | `word` · `collocation` · `phrasal` |
-| `ref_id` | `uuid null` | Id trong bảng nội dung tương ứng |
+| `content_ref` | `uuid null` | Id trong bảng Nội dung tương ứng |
 | `custom_text`, `custom_meaning_vi` | `text null` | Từ tự thêm |
 | `source` | `text` | `library` · `deck` · `reading` · `listening` · `writing` · `speaking` · `shadowing` · `dictation` · `manual` · `import` · `feedback` · `misses` |
 | `source_ref`, `source_title` | `text null` | |
@@ -187,9 +187,10 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `lesson_id` | `uuid` | Unique cùng `user_id` |
+| `lesson_ref` | `uuid` | Id `grammar_lessons` bên Nội dung; unique cùng `user_id` |
+| `content_version` | `int` | |
 | `current_index` | `int` | Câu đang làm |
-| `answers` | `jsonb` | |
+| `answers` | `jsonb` | Chỉ lựa chọn: `{ "<id bài tập>": "<đáp án>" }` |
 | `correct_count` | `int` | |
 | `completed_at` | `timestamptz null` | |
 
@@ -197,8 +198,8 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `exercise_id` | `uuid` | Unique cùng `user_id` |
-| `lesson_id` | `uuid` | |
+| `exercise_ref` | `uuid` | Id `grammar_exercises` bên Nội dung; unique cùng `user_id` |
+| `lesson_ref` | `uuid` | |
 | `user_answer` | `text` | |
 | `wrong_count` | `int` | |
 | `resolved_at` | `timestamptz null` | null = chưa sửa |
@@ -210,7 +211,7 @@ Từ người học đã lưu.
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `start_tier`, `reached_tier` | `text` | `reached_tier` có thể null |
-| `answers` | `jsonb` | `[{exercise_id, lesson_id, choice, correct}]` |
+| `answers` | `jsonb` | `[{exerciseRef, choice, correct}]` |
 | `finished_at` | `timestamptz null` | |
 
 ## Chính tả
@@ -231,7 +232,8 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `item_id` | `uuid` | → `dictation_items` |
+| `item_ref` | `uuid` | Id `dictation_items` bên Nội dung |
+| `content_version` | `int` | |
 | `mode` | `text` | `full` · `blanks` |
 | `current_index` | `int` | |
 | `results` | `jsonb` | `[{answers, correct, total, hints, xp}]` |

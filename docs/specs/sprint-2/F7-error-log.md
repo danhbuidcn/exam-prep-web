@@ -8,7 +8,7 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/error-log`, `?tab=map`, `?tab=ws`.
 
 ## Logic
 
-- Nộp bài → mỗi câu sai hoặc trống ghi 1 dòng `error_log`.
+- Nộp bài → câu sai hoặc trống tính từ `attempts.answers` + đề (không có bảng riêng, xem [db.md](design/db.md)).
 - Tự gán lý do (theo luật, không AI), xét lần lượt:
 
 | # | Điều kiện | Lý do |

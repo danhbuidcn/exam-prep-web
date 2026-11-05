@@ -8,7 +8,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=mine`.
 
 ## Logic
 
-- Hàm dùng chung `saveWord({ text, kind, ref_id?, source, source_ref?, context? })`: màn khác (S2, S4, S6) gọi khi lưu từ. Đã có → không tạo mới, chỉ thêm câu ngữ cảnh.
+- Hàm dùng chung `saveWord({ text, kind, contentRef?, source, sourceRef?, context? })`: màn khác (S2, S4, S6) gọi khi lưu từ. Đã có → không tạo mới, chỉ thêm câu ngữ cảnh.
 - Từ tự thêm không có trong thư viện → vẫn lưu và học được.
 - **Nhập file (.txt, .csv):**
   - Cột tách bằng tab, `,` hoặc `;` (đoán theo dòng đầu). Cột 1 = từ, cột 2 = nghĩa.

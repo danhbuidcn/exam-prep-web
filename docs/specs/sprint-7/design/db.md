@@ -2,7 +2,7 @@
 
 Thuộc: [Sprint 7](../index.md). Quy tắc chung: [S1 db.md](../../sprint-1/design/db.md). Migration: `<ts>_toeic.sql`.
 
-- `toeic_sw_prompts`: dùng chung, chỉ server ghi. `toeic_profiles`: của từng người.
+- `toeic_speaking_writing_prompts`: project **Nội dung**, chỉ script nạp nội dung ghi. `toeic_profiles`: project **Cá nhân**.
 - `id`, `user_id`, `created_at` không ghi lại dưới.
 
 ## `toeic_profiles` — thêm cột
@@ -17,11 +17,11 @@ Bảng có từ S1 (`user_id`, `target_score`, `exam_date`). S7 thêm:
 | `recent_score` | `int null` | 10–990 |
 | `minutes_per_day` | `int` | 10–240; mặc định `30` |
 | `days_per_week` | `int` | 3–7; mặc định `5` |
-| `placement_attempt_id` | `uuid null` | Lượt bài đánh giá |
+| `placement_attempt_id` | `uuid null` | → `attempts`, lượt bài đánh giá |
 | `skip_day_used_on` | `date null` | Ngày đã dùng "Nghỉ hôm nay" |
 | `onboarded_at` | `timestamptz null` | Xong khảo sát TOEIC |
 
-## `toeic_sw_prompts`
+## `toeic_speaking_writing_prompts`
 
 Đề Nói & Viết.
 
@@ -29,13 +29,13 @@ Bảng có từ S1 (`user_id`, `target_score`, `exam_date`). S7 thêm:
 | --- | --- | --- |
 | `test_id` | `uuid null` | → `tests` |
 | `skill` | `text` | `writing` · `speaking` |
-| `q_no` | `int` | 1–11 |
+| `question_number` | `int` | 1–11 |
 | `type` | `text` | `q1_5` · `q6_7` · `q8` · `q1_2` · `q3_4` · `q5_7` · `q8_10` · `q11` |
 | `body` | `text` | Đoạn văn / email / câu hỏi |
 | `image_path` | `text null` | |
 | `required_words` | `text[]` | Q1–5 |
 | `info_table` | `jsonb null` | Q8–10 |
-| `prep_sec`, `response_sec` | `int` | |
+| `prepare_seconds`, `response_seconds` | `int` | |
 | `max_score` | `int null` | |
 | `tips_md`, `sample_answer` | `text null` | |
 | `source`, `license` | `text` | |
@@ -43,10 +43,10 @@ Bảng có từ S1 (`user_id`, `target_score`, `exam_date`). S7 thêm:
 ## Bảng có sẵn — dùng cho TOEIC
 
 - `tests`: `program = 'toeic'`, `kind` `full` · `placement`.
-- `test_sections`: `part_no` 1–7, audio, ảnh, lời có nhãn giọng.
-- `questions`: 3–4 lựa chọn, giải thích VI, `translation_vi`, `cefr` A2/B1/B2, `topic`.
+- `tests.body.sections`: `partNumber` 1–7, audio, ảnh, lời có nhãn giọng.
+- `tests.body…questions`: 3–4 lựa chọn, giải thích VI, `translation_vi`, `cefr` A2/B1/B2, `topic`.
 - `attempts`: `notes`, `section_deadlines`, `scaled_score` (`{ l, r, total, estimated: true }` hoặc `{ s, w }`), `is_review` (lượt ôn lại).
-- `writing_submissions`, `speaking_submissions`: `toeic_sw_prompt_id`; đúng 1 trong 2 khoá đề có giá trị.
+- `writing_submissions`, `speaking_submissions`: `toeic_prompt_ref`; đúng 1 trong 2 cột đề có giá trị.
 - `plans`, `plan_items`, `lessons`, `decks`, `dictation_items`, `media`, `chat_threads`: lọc theo `program`.
 
 ## AI mới

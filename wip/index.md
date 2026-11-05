@@ -4,6 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-05 | Code 2 project Supabase | ⏳ chờ duyệt | [2026-11-05-two-projects-code.md](2026-11-05-two-projects-code.md) |
+| 2026-11-05 | Thiết kế 2 project Supabase (Cá nhân + Nội dung), tốc độ làm bài | ✅ xong | [2026-11-05-two-supabase-projects.md](2026-11-05-two-supabase-projects.md) |
 | 2026-11-05 | Luật responsive điện thoại / tablet / máy tính | ✅ xong | [2026-11-05-responsive-rule.md](2026-11-05-responsive-rule.md) |
 | 2026-11-05 | Làm gọn docs + tách bảng profiles | ✅ xong | [2026-11-05-lean-docs.md](2026-11-05-lean-docs.md) |
 | 2026-11-04 | Sửa bản chạy thật: chậm, đổi mật khẩu, i18n | ✅ xong | [2026-11-04-prod-fixes.md](2026-11-04-prod-fixes.md) |
