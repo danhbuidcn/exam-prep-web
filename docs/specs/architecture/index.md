@@ -2,7 +2,7 @@
 
 | File | Nội dung |
 | --- | --- |
-| [database.md](database.md) | Bảng và cột |
+| [database.md](database.md) | Danh sách bảng theo sprint |
 | [ai.md](ai.md) | Lớp AI: provider, hàng chờ, hạn mức, cache, schema kết quả |
 | [speech.md](speech.md) | Nhận giọng nói, chấm Nói |
 | [content.md](content.md) | Nguồn nội dung, giấy phép, cách nạp |

@@ -1,0 +1,36 @@
+# F4 — Màn Nói
+
+Thuộc: [Sprint 4](index.md). Route: `/ielts/speaking/[id]?parts=1,2,3`.
+
+## Mục tiêu
+
+- Ghi âm trả lời Part 1–3 như thi thật.
+
+## Logic
+
+| Part | Số câu | Chuẩn bị | Ghi tối đa | Sau khi dừng |
+| --- | --- | --- | --- | --- |
+| 1 | 2–3 chủ đề × 3–4 câu | — | 30 giây / câu | Tải lên, sang câu sau |
+| 2 | 1 cue card (4 ý "You should say") | 1:00 | 2:00 | "Đã ghi 0:43" + Ghi lại → Phần tiếp theo |
+| 3 | 4–6 câu | — | 60 giây / câu | Tải lên, sang câu sau |
+
+- Ghi bằng `MediaRecorder` (webm/opus). Tự dừng khi hết giờ, hoặc im lặng 5 giây sau khi đã nói.
+- P2 hết 1:00 chuẩn bị → không tự ghi; nút đổi thành "Bắt đầu nói · tối đa 2:00".
+- "Bỏ qua câu" → câu đó không chấm.
+- Câu cuối tải xong → tự nộp. Thoát giữa chừng → giữ câu đã ghi, có "Tiếp tục".
+- Tải lên lỗi → giữ bản ghi, "Thử tải lại"; chưa lưu được thì không sang câu sau.
+- Giọng giám khảo: file audio, hoặc giọng trình duyệt nếu chưa có. Lỗi → "Không phát được giọng giám khảo — đọc câu hỏi bên dưới".
+
+## Luồng
+
+```text
+Lần đầu: "Cho phép truy cập micro — audio chỉ dùng để chấm bài" → Cấp quyền
+  → bị từ chối → hướng dẫn mở quyền trong Chrome
+Nghe câu hỏi → Ghi → Dừng → tải lên → câu sau → … → tự nộp → Kết quả (F5)
+```
+
+## Mô tả
+
+- Header: ✕ Thoát · SPEAKING · tab Part 1 · 2 · 3 (xong có ✓) · Hoàn thành.
+- Trái: lời giám khảo, câu hỏi, Nghe lại.
+- Phải: đồng hồ (P2 "0:21 / 2:00"), nút ghi, sóng âm, "x / y câu", gợi ý độ dài (P1 "2–3 câu: trả lời, lý do, 1 chi tiết"; P3 "3–5 câu: quan điểm, lý do, ví dụ").

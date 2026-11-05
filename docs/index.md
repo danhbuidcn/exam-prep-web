@@ -5,7 +5,7 @@
 | [specs/index.md](specs/index.md) | Spec tổng — đọc đầu tiên |
 | [specs/design-system.md](specs/design-system.md) | Màu, chữ, thành phần dùng chung |
 | [specs/architecture/](specs/architecture/index.md) | Kiến trúc: DB, AI, giọng nói, nội dung |
-| [specs/sprint-N/](specs/sprint-1/index.md) | Spec từng sprint (S1–S8) |
+| [specs/sprint-N/](specs/sprint-1/index.md) | Mỗi sprint: `index.md` + `F<n>-*.md` (từng chức năng) + `design/` (DB, màn hình) |
 | [decisions.md](decisions.md) | Quyết định của owner |
 
 - Tên file: tiếng Anh kebab-case; nội dung: tiếng Việt.

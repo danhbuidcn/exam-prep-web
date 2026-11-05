@@ -1,0 +1,37 @@
+# F3 — Phát âm 42 âm
+
+Thuộc: [Sprint 6](index.md). Route: `/ielts/pronunciation[?family=]`, `/[id]`, `/[id]/practice`. Code: `lib/pronunciation/`.
+
+## Mục tiêu
+
+- Học từng âm qua video, luyện đọc 10 từ có chấm.
+
+## Logic
+
+- 42 âm: 24 phụ âm · 11 nguyên âm · 7 nguyên âm đôi.
+- Ghi ≤ 10 giây, tự dừng khi lặng ≥ 1,5 giây sau khi đã nói. Im lặng hết → "Không nghe được giọng nói", không tính.
+- **Đạt** khi máy nghe ra đúng từ, hoặc từ cùng cách đọc (vd `sea` = `see`).
+- Điểm từ = đạt ? độ tin × 100 : 0. Tính tại máy, không gọi AI.
+- Mỗi từ lấy lần tốt nhất trong phiên. Điểm phiên = trung bình 10 từ (bỏ qua = 0).
+- **Đã luyện** = số âm có ≥ 1 phiên. **Trung bình** = trung bình điểm tốt nhất các âm đã luyện.
+- **Âm cần luyện:** âm điểm thấp nhất và < 70 → không có thì âm chưa luyện đầu tiên (mặc định /p/) → đủ 42 âm ≥ 70 thì âm thấp nhất.
+- Audio mẫu: file có sẵn, không có → giọng trình duyệt.
+
+## Luồng
+
+```text
+Danh sách → âm → video + mẹo → Luyện → 10 từ: Nghe mẫu → ghi → ✓/✗ + % → Từ sau → màn tổng
+```
+
+## Mô tả
+
+- **Danh sách:** "Phát âm — học từng nguyên âm, phụ âm qua video"; "Đã luyện x/42" · "Trung bình y%"; thẻ "Âm cần luyện"; tab Tất cả 42 · Phụ âm 24 · Nguyên âm 11 · Nguyên âm đôi 7; thẻ âm: IPA lớn, "Bài N", thời lượng video, điểm tốt nhất.
+- **Trang âm:** ← Tất cả âm · video YouTube nhúng (không có → ẩn) · IPA lớn · mẹo khẩu hình (1–3 câu) · "Luyện âm này — ghi âm và chấm từng từ".
+- **Trang luyện** (toàn màn):
+  1. Quay lại · âm · "Từ n/10" · điểm từ.
+  2. "Cách phát âm /x/": mẹo, Nghe âm, 4 cặp từ dễ nhầm (vd ship / sheep).
+  3. "Đọc từ này": từ + IPA + Nghe mẫu.
+  4. Mic tròn: "Bấm để ghi — tối đa 10 giây".
+  5. Bỏ qua.
+- Sau mỗi từ: ✓/✗, %, "Máy nghe thành: <lời nói>", Thử lại · Từ sau.
+- Màn tổng: điểm phiên, từ sai + nghe mẫu, Luyện lại · Âm khác.

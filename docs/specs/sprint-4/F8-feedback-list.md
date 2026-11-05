@@ -1,0 +1,24 @@
+# F8 — Danh sách Nhận xét + lỗi lặp
+
+Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback` · tab "Viết & Nói" ở Nhật ký lỗi (S2).
+
+## Mục tiêu
+
+- Xem lại mọi bài đã chấm; biết lỗi nào mình hay lặp.
+
+## Logic
+
+- Chấm xong → mỗi loại lỗi trong bài cộng 1 vào `ws_mistakes` (theo người, kỹ năng, loại lỗi). 1 bài nhiều lỗi cùng loại chỉ +1.
+- Chưa có bài → hiện 2 bài mẫu (nhãn "Mẫu", đọc từ `content/seed/feedback-samples.json`). Có bài thật → ẩn mẫu.
+
+## Luồng
+
+```text
+/ielts/feedback → lọc → bấm thẻ → trang kết quả (F3 / F5)
+Nhật ký lỗi → Viết & Nói → lỗi lặp → Luyện ngay
+```
+
+## Mô tả
+
+- **Nhận xét:** lọc Tất cả · Viết · Nói. Thẻ: kỹ năng, task/part, phạm vi, ngày, band hoặc trạng thái (Đang chấm · Chờ lượt AI · Chờ nhận giọng · Lỗi — Chấm lại). Mới nhất trước, 20 thẻ/trang. Rỗng: bài mẫu + **Làm một đề**.
+- **Viết & Nói:** "N lỗi lặp từ M chỗ sửa". Thẻ: kỹ năng, loại lỗi, số lần, lần gần nhất, câu gốc → sửa, chip bài ngữ pháp, **Luyện ngay**. Nhiều lần nhất trước. Rỗng: "Chưa có lỗi Viết/Nói nào được ghi".

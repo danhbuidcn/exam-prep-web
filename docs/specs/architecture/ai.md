@@ -50,6 +50,6 @@ runPending(max)
 | `toeic_grade_speaking` | S7 | `items[] { q_no, score, max, criteria, better_answer }`, `pronunciation_basis`, `summary` |
 | `transcribe` | S8 | `text`, `words[] { w, start, end }`, `durationSec` |
 
-- Trường chi tiết S4: [S4 — JSON kết quả chấm](../sprint-4/index.md#json-kết-quả-chấm).
+- Trường chi tiết S4: [S4 ai-result.md](../sprint-4/design/ai-result.md).
 - Server tự tính `bands.overall` (trung bình 4 tiêu chí, làm tròn 0.5) và tổng TOEIC; không tin số của model.
 - Prompt chấm chứa nguyên văn band descriptors của IELTS.

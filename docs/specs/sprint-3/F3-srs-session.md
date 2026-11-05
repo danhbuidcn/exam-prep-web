@@ -1,0 +1,56 @@
+# F3 — Phiên học / ôn
+
+Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab/review`.
+
+## Mục tiêu
+
+- Học từ mới và ôn từ đến hạn. Thuật toán FSRS (`ts-fsrs`) hẹn ngày ôn tiếp theo.
+
+## Logic
+
+### Cài đặt
+
+Lưu ở `user_settings`, đổi được giữa phiên (⚙).
+
+| Cài đặt | Giá trị | Mặc định |
+| --- | --- | --- |
+| Chế độ | Nhận diện · Vận dụng · Kết hợp | Kết hợp |
+| Số mục mỗi lượt | 20 · 40 · 50 · Tất cả | 40 |
+| Bài tập | Thẻ lật · Trắc nghiệm · Gõ từ · Đặt câu (AI) | 3 cái đầu |
+
+- Nhận diện chỉ có Thẻ lật + Trắc nghiệm. Tắt hết → "Bật ít nhất 1 loại bài tập".
+
+### Thẻ và hàng đợi
+
+- Mỗi mục có 2 thẻ: Nhận diện, Vận dụng. FSRS: nhớ 90%, hẹn tối đa 365 ngày.
+- **Học từ mới:** mục chưa có thẻ, lưu trước học trước. Các bước: thẻ giới thiệu → Trắc nghiệm → Gõ từ.
+- **Bắt đầu ôn:** thẻ đến hạn, hạn sớm trước.
+- Sai trong phiên → mục quay lại cuối hàng 1 lần.
+
+### Bài tập
+
+| Loại | Màn | Chấm |
+| --- | --- | --- |
+| Thẻ lật | Mặt trước → Lật → Quên · Khó · Nhớ · Dễ | Theo nút bấm |
+| Trắc nghiệm | Nhận diện: chọn nghĩa đúng (4 nghĩa VI). Vận dụng: chọn từ hợp chỗ trống. Phím 1–4 | Đúng → Nhớ · Sai → Quên |
+| Gõ từ | Định nghĩa + nghĩa VI + "noun · 8 chữ cái"; Xem gợi ý; Mình không biết | Đúng → Nhớ · Sai → Quên |
+| Đặt câu | Chỉ thẻ đã ôn ổn định. "Viết 1 câu dùng <từ>" → AI chấm | Đúng hết → Nhớ · lỗi ngữ pháp → Khó · không dùng từ → Quên |
+
+- Phương án nhiễu: cùng loại từ, CEFR gần nhất, nghĩa khác.
+- Gõ từ: không phân biệt hoa/thường, nhận biến thể.
+- **Dùng gợi ý:** hẹn lại sau 1 ngày, không tăng bậc. Hiện "Chính xác — có dùng gợi ý · lần này không tăng bậc".
+- Đặt câu: không có AI → bỏ qua loại này. AI chờ quá 10 giây → "Sẽ chấm sau".
+
+## Luồng
+
+```text
+Học từ mới / Bắt đầu ôn → câu hỏi → trả lời → Chính xác / Chưa đúng → Tiếp (Enter) → … → Hoàn thành
+```
+
+## Mô tả
+
+- Header: ✕ (thoát, lưu phần đã làm) · chế độ · "x/N" · ⚙.
+- Sau mỗi câu: xanh "Chính xác" / đỏ "Chưa đúng" + đáp án, nghĩa VI, ví dụ, "Lần ôn tới: sau N ngày".
+- **Hoàn thành:** "Bạn đã ôn N mục và học N mục mới", **+25 XP** (nếu trả lời ≥ 1 câu), Mục mới · Đã ôn · Độ chính xác (lần đầu), "Về trang từ vựng" / "Ôn lại".
+- Huy hiệu thẻ 100 / 500 / 1000: đếm mục đã ôn ≥ 1 lần.
+- Rỗng: "Hôm nay đã xong. Lưu thêm từ ở Thư viện hoặc Bộ từ."
