@@ -96,7 +96,7 @@ Cuối mốc (CN tuần cuối): đề đủ 4 kỹ năng → đạt: sang mốc
 
 1. TB band của **5 bài chấm gần nhất** (không tính đầu vào), làm tròn 0.5. Bài chấm = `attempts` R/L trọn section hoặc Chế độ thi có `band`; bài Viết/Nói có `feedback` (`bands.overall`).
 2. Band đầu vào gần nhất của kỹ năng (F2/F3).
-3. `profiles.current_band` (theo kỹ năng nếu có, không thì band tổng).
+3. `ielts_profiles.current_band` (theo kỹ năng nếu có, không thì band tổng).
 4. 3.0.
 
 - `overall` = TB 4 kỹ năng, làm tròn kiểu IELTS. `source` ghi nguồn từng kỹ năng; UI ghi "ước tính" khi có kỹ năng ở mức 2–4.
@@ -221,7 +221,7 @@ Thứ tự khối (máy tính: 2 cột, khối 7–11 ở cột phải; dưới 
 | `daily_goal` | Xong mọi việc bắt buộc | "Xong kế hoạch hôm nay!" |
 | `milestone_passed` / `milestone_extended` | Sau kiểm tra mốc | Band đạt / mốc kéo dài 4 tuần |
 
-- Giờ tính theo `profiles.timezone`. `paused_until ≥ hôm nay` hoặc ngày nghỉ → không gửi `plan_reminder`, `streak_risk`.
+- Giờ tính theo `user_settings.timezone`. `paused_until ≥ hôm nay` hoặc ngày nghỉ → không gửi `plan_reminder`, `streak_risk`.
 - **Trình duyệt:** đăng ký service worker `/sw.js`. Bấm "Bật nhắc học" → `Notification.requestPermission()`; được phép và `profiles.browser_notify = true` → mỗi thông báo trên còn gọi `registration.showNotification(title, { body, data: { link } })`; bấm → mở / focus tab tới `link`.
 - Không có máy chủ đẩy: tab app đang mở chạy kiểm tra mỗi 60 giây (`checkReminders()`) và khi mở app. Tab đóng → không nhắc (ghi rõ dưới công tắc trong Cài đặt).
 - Cài đặt (mục Học tập & nhắc nhở) thêm công tắc "Thông báo trên trình duyệt" + trạng thái quyền (Đã cho phép / Bị chặn — hướng dẫn mở lại trong Chrome).

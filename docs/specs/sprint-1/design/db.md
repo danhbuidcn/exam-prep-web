@@ -1,58 +1,181 @@
 # DB — Sprint 1
 
-Thuộc: [F6](../F6-auth.md) · [Kiến trúc DB](../../architecture/database.md). Migration: `web/supabase/migrations/<ts>_foundation.sql`.
+Thuộc: [Sprint 1](../index.md). Migration: `web/supabase/migrations/2026103100000*.sql`.
 
-Mọi bảng: `id uuid pk default gen_random_uuid()`, `created_at timestamptz default now()`. Bảng người dùng có `user_id uuid not null references auth.users(id) on delete cascade`.
+Quy tắc chung:
 
-## `profiles` (pk `id` = `auth.users.id`)
+- Code đọc/ghi hồ sơ qua `lib/profile/repo.ts`: gộp `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles` thành 1 object.
+- Mọi bảng có `created_at timestamptz` (mặc định `now()`); không ghi lại ở dưới.
+- Bảng người dùng có `user_id uuid` → `profiles.id`, xoá theo user.
+- RLS bật mọi bảng. Người dùng chỉ đọc/ghi dòng của mình. `ai_usage`, `ai_cache`: chỉ server (service key).
 
-| Cột | Kiểu | Mặc định / ràng buộc |
+## `auth.users` (Supabase Auth)
+
+Lưu email + mật khẩu. Supabase tự quản lý, app không đọc/ghi trực tiếp.
+
+| Cột chính | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `display_name` | `text` | từ email lúc đăng ký |
-| `program` | `text` | check `ielts \| toeic`, `'ielts'` |
-| `ielts_module` | `text` | check `academic \| general`, `'academic'` |
-| `purpose` | `text null` | check `study \| immigration \| work \| personal` |
-| `exam_experience` | `text null` | check `first \| mock \| real` |
-| `difficulties` | `text[]` | `'{}'` |
-| `target_overall` | `numeric(2,1)` | `7.0` |
-| `target_l/r/w/s` | `numeric(2,1)` | L, R = +0.5; W, S = −0.5 |
-| `current_band` | `numeric(2,1) null` | |
-| `exam_date` | `date null` | |
-| `minutes_per_day` | `int` | `120`, check 15–240 |
-| `days_per_week` | `int` | `7`, check 3–7 |
-| `timezone` | `text` | `'Asia/Ho_Chi_Minh'` |
-| `reminder_time` | `time` | `'20:00'` |
-| `paused_until` | `date null` | |
-| `locale` | `text` | check `vi \| en`, `'vi'` |
-| `theme` | `text` | check `system \| light \| dark`, `'system'` |
-| `send_audio_to_ai` | `boolean` | `false` |
-| `toeic_target` | `int null` | |
-| `toeic_exam_date` | `date null` | |
-| `onboarded_at` | `timestamptz null` | đặt khi xong khảo sát |
+| `id` | `uuid` PK | = `profiles.id` |
+| `email` | `text` | Email đăng nhập |
+| `encrypted_password` | `text` | Mật khẩu đã mã hoá (bcrypt), không lưu bản gốc |
+| `email_confirmed_at` | `timestamptz null` | null = chưa xác nhận email |
 
-## Bảng khác
+## `profiles`
 
-| Bảng | Cột chính | Ghi chú |
+1 dòng / người dùng. Trigger tạo khi đăng ký.
+
+| Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `xp_events` | `user_id`, `kind`, `amount`, `ref null` | |
-| `streaks` | `user_id` pk, `current`, `longest`, `last_day date null` | trigger tạo cùng `profiles` |
-| `badges` | `user_id`, `code`, `earned_at` | unique (`user_id`, `code`) |
-| `notifications` | `user_id`, `kind`, `title`, `body`, `link null`, `read_at null` | |
-| `ai_jobs` | `user_id`, `kind`, `input jsonb`, `input_hash`, `status`, `attempts`, `next_run_at`, `last_error`, `result jsonb`, `finished_at` | `status` ∈ `pending · running · done · failed` |
-| `ai_usage` | `day date`, `model`, `calls` | pk (`day`, `model`); chung hệ thống |
-| `ai_cache` | `input_hash` pk, `kind`, `result jsonb` | chung hệ thống |
-| `content_reports` | `user_id`, `ref`, `note`, `resolved` | |
+| `id` | `uuid` PK | = `auth.users.id` |
+| `display_name` | `text null` | Mặc định: phần trước `@` của email |
+| `program` | `text` | Đang học `ielts` · `toeic`; mặc định `ielts` |
+| `onboarded_at` | `timestamptz null` | Đặt khi xong khảo sát |
+| `ai_daily_limit` | `int` | Lượt AI/ngày của người này; mặc định `8`; người dùng không tự sửa được |
 
-## RLS
+## `user_settings`
 
-- Bật RLS mọi bảng. Bảng người dùng: `using / with check (user_id = auth.uid())`; `profiles`: `id = auth.uid()`.
-- `ai_usage`, `ai_cache`: không policy cho người dùng; chỉ service key (worker).
-- Không cho insert/delete `profiles` từ app — trigger tạo, xoá theo `auth.users`.
+Cài đặt chung. 1 dòng / người dùng, trigger tạo khi đăng ký.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `user_id` | `uuid` PK | |
+| `locale` | `text` | `vi` · `en`; mặc định `vi` |
+| `theme` | `text` | `system` · `light` · `dark`; mặc định `system` |
+| `timezone` | `text` | Mặc định `Asia/Ho_Chi_Minh` |
+| `reminder_time` | `time null` | Giờ nhắc; mặc định `20:00` |
+| `paused_until` | `date null` | Tạm dừng tới ngày |
+| `send_audio_to_ai` | `boolean` | Mặc định `false` |
+
+## `ielts_profiles`
+
+Mục tiêu và lịch học IELTS. 1 dòng / người dùng, trigger tạo khi đăng ký.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `user_id` | `uuid` PK | |
+| `module` | `text` | `academic` · `general`; mặc định `academic` |
+| `purpose` | `text null` | `study` · `immigration` · `work` · `personal` — chưa migrate |
+| `exam_experience` | `text null` | `first` · `mock` · `real` — chưa migrate |
+| `difficulties` | `text[]` | Mặc định `{}` — chưa migrate |
+| `target_overall` | `numeric(2,1) null` | Band mục tiêu; mặc định `7.0` |
+| `target_l`, `target_r`, `target_w`, `target_s` | `numeric(2,1) null` | Band mục tiêu từng kỹ năng |
+| `current_band` | `numeric(2,1) null` | Band hiện tại |
+| `exam_date` | `date null` | Ngày thi |
+| `minutes_per_day` | `int` | 15–240; mặc định `120` |
+| `days_per_week` | `int` | 3–7; mặc định `7` |
+
+## `toeic_profiles`
+
+Mục tiêu TOEIC. 1 dòng / người dùng, trigger tạo khi đăng ký. S7 thêm cột ([database.md](../../architecture/database.md)).
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `user_id` | `uuid` PK | |
+| `target_score` | `int null` | 10–990 |
+| `exam_date` | `date null` | Ngày thi |
+
+## `xp_events`
+
+Mỗi lần được cộng XP.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` | |
+| `kind` | `text` | Loại việc, vd `vocab_session` |
+| `amount` | `int` | Số XP |
+| `ref` | `text null` | Id việc liên quan |
+
+## `streaks`
+
+1 dòng / người dùng. Trigger tạo khi đăng ký.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `user_id` | `uuid` PK | |
+| `current` | `int` | Chuỗi hiện tại; mặc định `0` |
+| `longest` | `int` | Chuỗi dài nhất; mặc định `0` |
+| `last_day` | `date null` | Ngày học gần nhất |
+
+## `badges`
+
+Huy hiệu đã nhận. Mỗi mã 1 lần / người.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` | |
+| `code` | `text` | Mã huy hiệu, vd `streak_7`; unique cùng `user_id` |
+| `earned_at` | `timestamptz` | Mặc định `now()` |
+
+## `notifications`
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` | |
+| `kind` | `text` | Loại thông báo |
+| `title` | `text` | |
+| `body` | `text` | |
+| `link` | `text null` | Bấm vào thì mở |
+| `read_at` | `timestamptz null` | null = chưa đọc |
+
+## `ai_jobs`
+
+Hàng chờ việc AI ([ai.md](../../architecture/ai.md)).
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` | |
+| `kind` | `text` | Loại việc, vd `grade_writing` |
+| `input` | `jsonb` | Đầu vào |
+| `input_hash` | `text` | Khoá cache |
+| `status` | `text` | `pending` · `running` · `done` · `failed`; mặc định `pending` |
+| `attempts` | `int` | Số lần lỗi; mặc định `0` |
+| `next_run_at` | `timestamptz` | Chạy lại từ lúc này |
+| `started_at` | `timestamptz null` | |
+| `finished_at` | `timestamptz null` | |
+| `last_error` | `text null` | |
+| `result` | `jsonb null` | Kết quả |
+
+## `ai_usage`
+
+Số lượt AI đã dùng mỗi ngày, chung cả hệ thống.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `day` | `date` | PK cùng `model` |
+| `model` | `text` | |
+| `calls` | `int` | Mặc định `0` |
+
+## `ai_cache`
+
+Kết quả AI đã có, dùng lại không tốn lượt.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `input_hash` | `text` PK | |
+| `kind` | `text` | |
+| `result` | `jsonb` | |
+
+## `content_reports`
+
+Người học báo nội dung sai.
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `id` | `uuid` PK | |
+| `user_id` | `uuid` | |
+| `ref` | `text` | Nội dung bị báo |
+| `note` | `text` | |
+| `resolved` | `boolean` | Mặc định `false` |
 
 ## Trigger
 
-- `on auth.users insert` → insert `profiles` (`display_name` = phần trước `@` hoặc tên Google) + `streaks`.
+- Đăng ký (`auth.users` insert) → tạo `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles`, `streaks`.
+- Sửa `profiles` từ app → chặn đổi `ai_daily_limit`.
 
 ## Test
 
-- `web/src/lib/db/schema.int.test.ts` (chỉ chạy khi có `SUPABASE_SERVICE_ROLE_KEY`): tạo user thật qua admin API; mặc định `program = 'ielts'`, `minutes_per_day = 120`; `minutes_per_day: 300` → lỗi; 2 `badges` cùng mã → lỗi; user A không đọc / ghi dòng user B.
+- `web/src/lib/db/schema.int.test.ts`: user mới có đủ 4 bảng hồ sơ; `minutes_per_day = 300` → lỗi; 2 huy hiệu cùng mã → lỗi; user A không đọc/ghi dòng user B.

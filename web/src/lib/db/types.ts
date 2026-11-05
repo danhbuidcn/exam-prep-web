@@ -111,6 +111,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ielts_profiles": {
+                  Row: {
+                    "created_at": string,"current_band": number | null,"days_per_week": number,"exam_date": string | null,"minutes_per_day": number,"module": string,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ielts_profiles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"notifications": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"kind": string,"link": string | null,"read_at": string | null,"title": string,"user_id": string
@@ -133,14 +153,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "ai_daily_limit": number,"created_at": string,"current_band": number | null,"days_per_week": number,"display_name": string | null,"exam_date": string | null,"id": string,"ielts_module": string,"locale": string,"minutes_per_day": number,"onboarded_at": string | null,"paused_until": string | null,"program": string,"reminder_time": string | null,"send_audio_to_ai": boolean,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"theme": string,"timezone": string,"toeic_exam_date": string | null,"toeic_target": number | null
+                    "ai_daily_limit": number,"created_at": string,"display_name": string | null,"id": string,"onboarded_at": string | null,"program": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ai_daily_limit"?: number,"created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"display_name"?: string | null,"exam_date"?: string | null,"id": string,"ielts_module"?: string,"locale"?: string,"minutes_per_day"?: number,"onboarded_at"?: string | null,"paused_until"?: string | null,"program"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"theme"?: string,"timezone"?: string,"toeic_exam_date"?: string | null,"toeic_target"?: number | null
+                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id": string,"onboarded_at"?: string | null,"program"?: string
                   }
                   Update: {
-                    "ai_daily_limit"?: number,"created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"display_name"?: string | null,"exam_date"?: string | null,"id"?: string,"ielts_module"?: string,"locale"?: string,"minutes_per_day"?: number,"onboarded_at"?: string | null,"paused_until"?: string | null,"program"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"theme"?: string,"timezone"?: string,"toeic_exam_date"?: string | null,"toeic_target"?: number | null
+                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id"?: string,"onboarded_at"?: string | null,"program"?: string
                   }
                   Relationships: [
                     
@@ -159,6 +179,46 @@ isOneToOne: false
                   Relationships: [
                     {
       foreignKeyName: "streaks_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"toeic_profiles": {
+                  Row: {
+                    "created_at": string,"exam_date": string | null,"target_score": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"exam_date"?: string | null,"target_score"?: number | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"exam_date"?: string | null,"target_score"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "toeic_profiles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"user_settings": {
+                  Row: {
+                    "created_at": string,"locale": string,"paused_until": string | null,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_settings_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: true
       referencedRelation: "profiles"

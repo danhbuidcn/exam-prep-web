@@ -32,7 +32,7 @@ Route khớp 14 mục sidebar TOEIC trong `web/src/lib/nav.ts`.
 
 ```text
 Header: IELTS ⇄ TOEIC
-  ├─ chưa có toeic_profiles → /toeic/onboarding (8 bước) → bài đánh giá 25 câu (bỏ qua được) → /toeic/dashboard
+  ├─ toeic_profiles.onboarded_at null → /toeic/onboarding (8 bước) → bài đánh giá 25 câu (bỏ qua được) → /toeic/dashboard
   └─ đã có → /toeic/dashboard
 Dashboard → Kế hoạch hôm nay → luyện Part / thi thử / chính tả / SRS
 Đề thi thử → Chế độ thi (Thi thật | Luyện tập) → phòng thi → Kết quả /990 → xem lại · chính tả Part sai · thẻ SRS từ câu sai
@@ -56,7 +56,7 @@ Luôn hiện chữ "ước lượng" cạnh mọi điểm quy đổi.
 
 ## F1 — Khảo sát TOEIC + bài đánh giá đầu vào
 
-**Khi nào:** người dùng chuyển sang TOEIC lần đầu (chưa có dòng `toeic_profiles`). Khảo sát IELTS ở S1 không đổi.
+**Khi nào:** người dùng chuyển sang TOEIC lần đầu (`toeic_profiles.onboarded_at` null). Khảo sát IELTS ở S1 không đổi.
 
 **Wizard `/toeic/onboarding`** — thanh tiến độ trên cùng, nút "Tiếp tục" ở đáy (mờ khi chưa chọn), nút ← quay lại. Chọn xong không tự sang bước.
 
@@ -71,7 +71,7 @@ Luôn hiện chữ "ước lượng" cạnh mọi điểm quy đổi.
 | 7 | Tóm tắt: số tuần, chặng hiện tại, cảnh báo khả thi (F3) | — |
 | 8 | Bài đánh giá: "Làm bài 15 phút" · "Làm đề full (chế độ thi)" · "Bỏ qua, vào trang chủ" | — |
 
-- Lưu: `profiles.toeic_target`, `profiles.toeic_exam_date` (đã có từ S1) + `toeic_profiles` (phần còn lại), đặt `toeic_profiles.onboarded_at`.
+- Lưu vào `toeic_profiles` (`target_score`, `exam_date` có từ S1), đặt `toeic_profiles.onboarded_at`.
 - Ngày thi quá khứ → lỗi "Ngày thi phải ở tương lai". Mục tiêu ngoài 450–990 → lỗi "Điểm mục tiêu từ 450 đến 990".
 - Cài đặt → Mục tiêu (khi chương trình là TOEIC): sửa cùng các trường + nút "Làm lại bài đánh giá". Lưu → lộ trình tính lại ngay.
 
@@ -340,7 +340,7 @@ Gộp vào module Bài học S6 (`lessons`, `lesson_progress`, `program = 'toeic
 | `toeic_profiles` | `user_id` (unique), `purpose` check (`job \| graduation \| promotion \| study_abroad \| self`), `scope` check (`lr \| sw \| both`), `level` check (`beginner \| intermediate \| advanced \| unsure`), `recent_score int null` (10–990), `minutes_per_day int` (check 10–240, mặc định 30), `days_per_week int` (3–7, mặc định 5), `placement_attempt_id null`, `skip_day_used_on date null`, `onboarded_at` |
 | `toeic_sw_prompts` | `test_id null`, `skill` (`writing \| speaking`), `q_no` (1–11), `type` (`q1_5 \| q6_7 \| q8 \| q1_2 \| q3_4 \| q5_7 \| q8_10 \| q11`), `body` (đoạn văn / email / câu hỏi), `image_path null`, `required_words text[]`, `info_table jsonb null` (Q8–10), `prep_sec`, `response_sec`, `max_score`, `tips_md`, `sample_answer`, `source`, `license` |
 
-Mục tiêu điểm và ngày thi TOEIC giữ ở `profiles.toeic_target`, `profiles.toeic_exam_date` (S1), không lặp ở `toeic_profiles`.
+Mục tiêu điểm và ngày thi TOEIC: `toeic_profiles.target_score`, `exam_date` (có từ S1).
 
 **Dùng chung, thêm cột / giá trị** (tên cột cuối cùng do builder chốt trong migration, ghi lại vào [database.md](../architecture/database.md)):
 

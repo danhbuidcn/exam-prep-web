@@ -17,11 +17,16 @@ describe.skipIf(!hasSupabase)("foundation schema", () => {
     const { data, error } = await user.client.from("profiles").select("*").eq("id", user.id).single();
     expect(error).toBeNull();
     expect(data?.program).toBe("ielts");
-    expect(data?.minutes_per_day).toBe(120);
+    const ielts = await user.client.from("ielts_profiles").select("*").eq("user_id", user.id).single();
+    expect(ielts.data?.minutes_per_day).toBe(120);
+    const settings = await user.client.from("user_settings").select("*").eq("user_id", user.id).single();
+    expect(settings.data?.locale).toBe("vi");
+    const toeic = await user.client.from("toeic_profiles").select("*").eq("user_id", user.id).single();
+    expect(toeic.error).toBeNull();
   });
 
   it("rejects minutes_per_day out of range", async () => {
-    const { error } = await user.client.from("profiles").update({ minutes_per_day: 300 }).eq("id", user.id);
+    const { error } = await user.client.from("ielts_profiles").update({ minutes_per_day: 300 }).eq("user_id", user.id);
     expect(error).not.toBeNull();
   });
 

@@ -1,12 +1,12 @@
 # Sprint 1 — Nền móng
 
-Thuộc: [Spec tổng](../index.md) · S1. Thiết kế gốc: [plan S1](../../superpowers/plans/2026-10-31-s1-foundation.md).
+Thuộc: [Spec tổng](../index.md) · S1.
 
 ## Mục tiêu
 
-- Chạy được web local: đăng ký / đăng nhập, khảo sát đầu vào, khung IELTS + TOEIC (sidebar, header, sáng/tối, VI/EN).
-- Có Cài đặt, XP / cấp / chuỗi / huy hiệu, lớp AI (hàng chờ + ngân sách + cache), sao lưu.
-- Mọi bảng có `user_id` + RLS `auth.uid()`; route chưa làm hiện "Sắp có".
+- Chạy được web: đăng ký, đăng nhập, khảo sát đầu vào, khung IELTS + TOEIC.
+- Có Cài đặt, XP / chuỗi / huy hiệu, lớp AI, sao lưu.
+- Mỗi người chỉ thấy dữ liệu của mình.
 
 ## Phạm vi
 
@@ -20,17 +20,16 @@ Thuộc: [Spec tổng](../index.md) · S1. Thiết kế gốc: [plan S1](../../s
 | F6 | Đăng nhập | [F6-auth.md](F6-auth.md) |
 | F7 | Khảo sát đầu vào | [F7-onboarding-survey.md](F7-onboarding-survey.md) |
 
-**Không làm ở S1:** nội dung học (đề, từ vựng, ngữ pháp…), kiểm tra đầu vào R/L + S&W (S5), Google OAuth (khi lên mạng), thanh toán.
+**Không làm ở S1:** nội dung học, kiểm tra đầu vào (S5), Google OAuth, thanh toán.
 
 ## Luồng tổng
 
 ```text
-Mở web → middleware kiểm tra phiên
-  ├─ chưa đăng nhập → /login ──▶ Đăng ký (mail xác nhận → Mailpit) ──▶ Đăng nhập
-  ├─ đã đăng nhập, chưa khảo sát (onboarded_at null) → /onboarding → dashboard
-  └─ đã khảo sát → /{program}/dashboard ("Sắp có")
+Mở web → kiểm tra phiên
+  ├─ chưa đăng nhập → Đăng nhập / Đăng ký
+  ├─ chưa khảo sát  → /onboarding → dashboard
+  └─ đã khảo sát    → /{program}/dashboard ("Sắp có")
 Header: IELTS ⇄ TOEIC · chuỗi / XP / cấp · VI/EN · sáng/tối · Cài đặt
-Cài đặt → sửa mục tiêu, nhắc, giao diện, AI, sao lưu · Đăng xuất
 ```
 
 ## Thiết kế
@@ -38,24 +37,23 @@ Cài đặt → sửa mục tiêu, nhắc, giao diện, AI, sao lưu · Đăng x
 - [Màn hình](design/screens.md)
 - [DB](design/db.md)
 - [Mockup](design/mockups.html)
-- [Design system](../design-system.md)
+- [Kế hoạch code](../../superpowers/plans/2026-10-31-s1-foundation.md)
 
 ## Bạn chuẩn bị
 
-1. Docker chạy được (Supabase local).
+1. Docker.
 2. `GEMINI_API_KEY` từ Google AI Studio (không có vẫn chạy, AI báo "Chưa cấu hình AI").
-3. Chrome.
 
 ## Xong khi (DoD)
 
-- [ ] `npm test` xanh: `nav` (IELTS 16 mục, TOEIC 14, href đúng `/{program}/`, khoá không trùng), `sidebar` (nhãn VI, EN `Dashboard`, `aria-current="page"`).
-- [ ] `schema.int.test`: user mới có `profiles` (trigger), `program = 'ielts'`, `minutes_per_day = 120`; update 300 → lỗi; 2 huy hiệu cùng mã → lỗi; RLS: user A không đọc / ghi dòng của user B.
-- [ ] `profileUpdateSchema`: 90 hợp lệ; 10 và 300 báo "Thời gian học mỗi ngày phải từ 15 đến 240 phút"; ngày thi quá khứ báo "Ngày thi phải ở tương lai"; `target_overall: 6.3` bị từ chối; `exam_date: null` hợp lệ.
-- [ ] Chưa đăng nhập vào `/ielts/dashboard` → về `/login`; đăng ký → mail xuất hiện ở Mailpit (:54324); đăng nhập xong lần đầu → `/onboarding`; xong khảo sát → dashboard.
-- [ ] Khảo sát lưu đủ trường vào `profiles`, `onboarded_at` có giá trị; ngày thi quá khứ bị chặn.
-- [ ] `/` chuyển tới `/ielts/dashboard` hiện "Sắp có"; đổi sang TOEIC → `/toeic/dashboard`; dưới 1024px sidebar thành sheet.
-- [ ] XP: `levelFromXp(0).level = 1`, `levelFromXp(1551).level = 15`; chuỗi qua nửa đêm theo múi giờ hồ sơ (`uses profile timezone`: 01:30 VN → +1, cùng thời điểm `UTC` → giữ nguyên); cách 2 ngày → 1; `newlyEarned` trả `['streak_7']` khi đã có `streak_3`.
-- [ ] AI: `runs no job without key` (job giữ `pending`); `respects daily limit` (trần 1, 2 job → 1 `done`, 1 `pending` tới 0h sáng VN); `cache hit does not count usage`; JSON sai → +1 phút; 5 lần lỗi → `failed`; hash không phụ thuộc thứ tự khoá.
-- [ ] Cài đặt: phút `10` → lỗi đúng câu; đổi phút 90, tải lại vẫn 90; trạng thái AI và lượt hôm nay hiện đúng.
-- [ ] `BACKUP_DIR=$(mktemp -d) bash web/scripts/backup.sh` → có `backup-*.tar.gz`, `latest.txt`, `tar tzf` thấy `db.sql`.
+- [ ] `npm test` xanh: menu IELTS 16 mục, TOEIC 14 mục, link đúng `/{program}/`.
+- [ ] User mới có `profiles`; `minutes_per_day = 300` → lỗi; 2 huy hiệu cùng mã → lỗi; user A không đọc/ghi dòng user B.
+- [ ] Kiểm form: phút 10 hoặc 300 → lỗi; ngày thi quá khứ → lỗi; band 6.3 → lỗi.
+- [ ] Chưa đăng nhập → `/login`; đăng ký → mail ở Mailpit; lần đầu → `/onboarding` → dashboard.
+- [ ] Khảo sát lưu đủ trường, `onboarded_at` có giá trị.
+- [ ] Đổi TOEIC → `/toeic/dashboard`; dưới 1024px menu thành sheet.
+- [ ] XP: 0 XP = cấp 1, 1551 XP = cấp 15; chuỗi tính theo múi giờ hồ sơ.
+- [ ] AI: không khoá → job chờ; hết lượt → job chờ tới hôm sau; cache không tính lượt; 5 lần lỗi → `failed`.
+- [ ] Cài đặt: lưu 90 phút, tải lại vẫn 90.
+- [ ] `bash web/scripts/backup.sh` → có file `backup-*.tar.gz` chứa `db.sql`.
 - [ ] `npm run build` thành công.

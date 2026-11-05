@@ -161,7 +161,7 @@ Chính tả: chọn bài → nghe câu (0.5–1.5×) → gõ → Chấm → so t
 ## F5 — Tìm lỗ hổng ngữ pháp
 
 - **Giới thiệu** `/check`: "Mỗi bài học 1 câu hỏi. Không hiện đáp án, chỉ có bản đồ ở cuối." 4 cấp, số câu = số bài của tầng, ~0,3 phút/câu. Tầng sau chỉ mở khi đạt ≥ 80% tầng trước. Không tính XP, không đổi tiến độ bài. Nút "Bắt đầu với <tầng>".
-- Tầng bắt đầu: `profiles.current_band` null hoặc < 4.0 → A1–A2; còn lại → Nền tảng.
+- Tầng bắt đầu: `ielts_profiles.current_band` null hoặc < 4.0 → A1–A2; còn lại → Nền tảng.
 - **Làm bài** `/check/run`: ✕, "n/N", dải 4 cấp (cấp đang làm tô màu), câu trắc nghiệm A–D (câu `grammar_exercises.use_in_check = true` của mỗi bài), "Tôi không biết", "Tiếp →". Không hiện đúng/sai. Mỗi câu lưu ngay (thoát giữa chừng vẫn tiếp được).
 - Hết tầng: "Xong cấp <tầng> · x/N"; ≥ 80% → "Tiếp tục với <tầng sau>" + "Dừng và xem bản đồ"; < 80% → chỉ "Xem bản đồ".
 - **Bản đồ** `/check/result?id=`: 4 ô (Cấp độ = tầng cao nhất đạt ≥ 80%, hoặc tầng bắt đầu · Đúng x/N · Bài cần sửa · Chủ đề đã nắm); "🎯 Bắt đầu tại đây" = bài lỗ hổng đầu tiên theo thứ tự tầng → chủ đề → bài (không có → "Không còn lỗ hổng. Thử Luyện tập tổng hợp →"); "Theo chủ đề": mỗi tầng một khối, mỗi chủ đề một dòng + dãy chấm (xanh = đúng, cam = sai/không biết, xám = chưa kiểm tra); "Xem câu trả lời · N" (thu gọn; câu, lựa chọn, đáp án, giải thích VI/EN).

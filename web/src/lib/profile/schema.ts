@@ -2,10 +2,18 @@ import { z } from "zod";
 import { DEFAULT_TIMEZONE } from "@/lib/constants";
 import type { Database } from "@/lib/db/types";
 
-export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
-export type ProfileUpdate = Partial<
-  Omit<Database["public"]["Tables"]["profiles"]["Update"], "id" | "created_at">
->;
+type Row<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Row"];
+type Without<T, K extends PropertyKey> = Omit<T, K | "user_id" | "created_at">;
+
+/** One flat object built from profiles, user_settings, ielts_profiles and toeic_profiles (see repo.ts). */
+export type Profile = Row<"profiles"> &
+  Without<Row<"user_settings">, never> &
+  Without<Row<"ielts_profiles">, "module"> & {
+    ielts_module: Row<"ielts_profiles">["module"];
+    toeic_target: Row<"toeic_profiles">["target_score"];
+    toeic_exam_date: Row<"toeic_profiles">["exam_date"];
+  };
+export type ProfileUpdate = Partial<Omit<Profile, "id" | "created_at" | "ai_daily_limit">>;
 
 export function todayInTimezone(tz: string = DEFAULT_TIMEZONE): string {
   return new Intl.DateTimeFormat("en-CA", {

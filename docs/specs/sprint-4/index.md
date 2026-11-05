@@ -143,7 +143,7 @@ Theo [speech.md](../architecture/speech.md). Mỗi câu xử lý độc lập ng
 
 - Số đo mỗi câu (`lib/speech/metrics.ts`, lưu `metrics` jsonb): `wpm` = số từ ÷ (giờ từ cuối − giờ từ đầu) × 60; `pauses` = khoảng lặng ≥ 0,6 giây; `fillers` = đếm uh/um/er/ah; `linkers` = `{ từ: số lần }` theo danh sách (however, because, although, so, and then, moreover, for example…); `confidence` = trung bình độ tin từng từ.
 - Tạo job khi mọi câu đã xử lý xong: 1 job `grade_speaking` cho cả lượt, chỉ gửi câu `transcribed`. Không có câu nào `transcribed` → không tạo job, báo "Không có câu nào đủ để chấm".
-- Đầu vào: `{ promptVersion, parts, answers: [{ answer_index, part, question, transcript, metrics }], lang, audio?: base64 }`; `audio` chỉ khi `profiles.send_audio_to_ai = true` (≤ 20 MB).
+- Đầu vào: `{ promptVersion, parts, answers: [{ answer_index, part, question, transcript, metrics }], lang, audio?: base64 }`; `audio` chỉ khi `user_settings.send_audio_to_ai = true` (≤ 20 MB).
 - Server: tính lại `bands.overall = roundBand(trung bình 4 tiêu chí)`; ghi `pronunciation_basis` theo công tắc (không tin model).
 
 ### Trang kết quả Nói

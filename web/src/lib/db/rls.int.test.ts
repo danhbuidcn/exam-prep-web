@@ -47,10 +47,13 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
     await a.client.from("profiles").update({ display_name: "hacked" }).eq("id", b.id);
     const { data } = await admin().from("profiles").select("display_name").eq("id", b.id).single();
     expect(data?.display_name).not.toBe("hacked");
+    for (const table of ["user_settings", "ielts_profiles", "toeic_profiles"] as const) {
+      expect((await a.client.from(table).select("user_id").eq("user_id", b.id)).data).toEqual([]);
+    }
   });
 
   it("user can update own profile but not the AI daily limit", async () => {
-    const ok = await a.client.from("profiles").update({ minutes_per_day: 60 }).eq("id", a.id).select("minutes_per_day");
+    const ok = await a.client.from("ielts_profiles").update({ minutes_per_day: 60 }).eq("user_id", a.id).select("minutes_per_day");
     expect(ok.data?.[0].minutes_per_day).toBe(60);
     const bad = await a.client.from("profiles").update({ ai_daily_limit: 9999 }).eq("id", a.id);
     expect(bad.error).not.toBeNull();
