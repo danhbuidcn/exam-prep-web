@@ -30,26 +30,50 @@ Thuộc: [Spec tổng](../index.md) · S7.
 
 ## Luồng tổng
 
-```text
-Header: IELTS ⇄ TOEIC
-  ├─ chưa khảo sát TOEIC → khảo sát 8 bước → bài đánh giá 25 câu (bỏ qua được) → Dashboard
-  └─ đã khảo sát → Dashboard
-Dashboard → Kế hoạch hôm nay → luyện Part / thi thử / chính tả / ôn từ
-Thi thử → Thi thật | Luyện tập → Kết quả /990 → xem lại · chính tả Part sai · ôn từ câu sai
-Viết / Nói → luyện dạng câu hoặc thi cả bài → AI chấm → điểm từng câu + 0–200
+### Vào TOEIC
+
+```mermaid
+flowchart TD
+  A(["Header: IELTS ⇄ TOEIC"]) --> B{"Đã khảo sát TOEIC?"}
+  B -->|"Chưa"| C["Khảo sát 8 bước"] --> D["Bài đánh giá 25 câu · bỏ qua được"] --> E["Dashboard"]
+  B -->|"Rồi"| E
 ```
+
+### Mỗi ngày
+
+```mermaid
+flowchart TD
+  A["Dashboard"] --> B["Kế hoạch hôm nay"] --> C["Luyện Part / thi thử / chính tả / ôn từ"]
+```
+
+### Thi thử Nghe & Đọc
+
+```mermaid
+flowchart TD
+  A["Thi thật hoặc Luyện tập"] --> B["Kết quả /990"] --> C["Xem lại"]
+  B --> D["Chính tả Part sai"]
+  B --> E["Ôn từ câu sai"]
+```
+
+### Viết & Nói
+
+```mermaid
+flowchart TD
+  A["Luyện dạng câu hoặc thi cả bài"] --> B["AI chấm"] --> C["Điểm từng câu + 0–200"]
+```
+
 
 ## Thiết kế
 
 - [Quy đổi điểm](design/scoring.md)
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)
 
 - [ ] Quy đổi: 0/100 → 5 · 3/100 → 20 · 50/100 → 250 · 100/100 → 495; 250 + 300 = 550; Viết 14/28 → 100.
 - [ ] Lộ trình: 2026-10-31 → thi 2026-11-30 = 6 tuần, → 2027-01-29 = 14 tuần, không ngày thi = 8; 449 → Nền tảng, 450 → Vững, 650 → Nâng cao, 800 → Đỉnh; mục tiêu 750 từ 10 → cần 740–1110 giờ.
 - [ ] Điểm dự đoán = trung bình 3 lượt thi gần nhất; lượt ôn lại không tính.
-- [ ] User A không đọc `toeic_profiles` của B; phút/ngày 5 → lỗi; bài nộp có cả 2 khoá đề → lỗi.
+- [ ] User A không đọc `toeic_profiles` của B; `user_settings.minutes_per_day` = 5 → lỗi; bài nộp có cả 2 khoá đề → lỗi.
 - [ ] Bấm thử: khảo sát → bài đánh giá → dashboard có điểm; luyện Part 3; thi thật Nghe → tự sang Đọc khi hết giờ, tải lại không mất giờ; thi chỉ Nghe → không có tổng /990.
 - [ ] Viết: AI trả 4 cho câu thang 3 → lưu 3. Nói: im lặng → không tạo job.
 - [ ] Mọi trang `/toeic/…` mở được với dữ liệu TOEIC.

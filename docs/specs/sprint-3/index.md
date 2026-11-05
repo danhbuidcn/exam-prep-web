@@ -29,17 +29,35 @@ Thuộc: [Spec tổng](../index.md) · S3.
 
 ## Luồng tổng
 
-```text
-Từ vựng: Thư viện / Bộ từ / bài đọc-nghe → lưu → Từ của tôi
-  → "Học từ mới" → giới thiệu → trắc nghiệm → gõ từ → tạo thẻ ôn
-  → thẻ đến hạn → "Bắt đầu ôn" → FSRS hẹn lần sau → +25 XP
-Ngữ pháp: Tìm lỗ hổng → bản đồ → bài học → 27 câu → câu sai vào Lỗi sai → luyện lại
-Chính tả: chọn bài → nghe câu → gõ → Chấm → câu sau → tổng kết
+### Từ vựng
+
+```mermaid
+flowchart TD
+  A["Thư viện / Bộ từ / bài đọc-nghe"] --> B["Lưu"] --> C[("Từ của tôi")]
+  C --> D["Học từ mới"] --> E["Tạo thẻ ôn"] --> F["Thẻ đến hạn → Bắt đầu ôn"] --> G["FSRS hẹn lần sau · +25 XP"]
 ```
+
+### Ngữ pháp
+
+```mermaid
+flowchart TD
+  A["Tìm lỗ hổng"] --> B["Bản đồ"] --> C["Bài học"] --> D["27 câu"]
+  D -->|"Câu sai"| E[("Lỗi sai")] --> F["Luyện lại"]
+```
+
+### Chính tả
+
+```mermaid
+flowchart TD
+  A["Chọn bài"] --> B["Nghe câu"] --> C["Gõ"] --> D["Chấm"] --> E{"Còn câu?"}
+  E -->|"Còn"| B
+  E -->|"Hết"| F["Tổng kết"]
+```
+
 
 ## Thiết kế
 
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị
 

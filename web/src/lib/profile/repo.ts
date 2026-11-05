@@ -19,7 +19,7 @@ function pick<K extends string>(patch: Record<string, unknown>, keys: readonly K
 async function readProfile(id: string): Promise<Profile> {
   const db = await userDb();
   const [p, s, i, t] = await Promise.all([
-    db.from("profiles").select("*").eq("id", id).single(),
+    db.from("profiles").select("*").eq("user_id", id).single(),
     db.from("user_settings").select("*").eq("user_id", id).single(),
     db.from("ielts_profiles").select("*").eq("user_id", id).single(),
     db.from("toeic_profiles").select("*").eq("user_id", id).single(),
@@ -57,7 +57,7 @@ export async function updateProfile(patch: ProfileUpdate): Promise<Profile> {
   if ("toeic_exam_date" in parsed) toeic.exam_date = parsed.toeic_exam_date;
 
   const writes = [
-    Object.keys(profile).length && db.from("profiles").update(profile as Upd<"profiles">).eq("id", id),
+    Object.keys(profile).length && db.from("profiles").update(profile as Upd<"profiles">).eq("user_id", id),
     Object.keys(settings).length && db.from("user_settings").update(settings as Upd<"user_settings">).eq("user_id", id),
     Object.keys(ielts).length && db.from("ielts_profiles").update(ielts as Upd<"ielts_profiles">).eq("user_id", id),
     Object.keys(toeic).length && db.from("toeic_profiles").update(toeic as Upd<"toeic_profiles">).eq("user_id", id),

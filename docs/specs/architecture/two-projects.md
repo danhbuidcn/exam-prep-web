@@ -18,7 +18,7 @@ Thuộc: [Kiến trúc](index.md). Decision: [decisions.md](../../decisions.md) 
 
 - Luật: bảng có `user_id` → Cá nhân. Không có → Nội dung.
 - Bảng trộn → tách. `media` có `user_id` null (thư viện chung) và có giá trị (người dùng tải lên) → `media` (Nội dung) + `user_media` (Cá nhân).
-- Danh sách bảng theo project: [database.md](database.md).
+- Danh sách bảng: [db-personal.md](db-personal.md), [db-content.md](db-content.md).
 
 ## Không lỗi khoá ngoại
 
@@ -107,8 +107,7 @@ Nội dung có `id + version` không bao giờ đổi → lưu lâu, không cầ
 | `CONTENT_SUPABASE_URL`, `CONTENT_SUPABASE_ANON_KEY` | Nội dung, app chỉ đọc |
 | `CONTENT_SUPABASE_SERVICE_ROLE_KEY` | Chỉ script nạp nội dung trên máy; không đưa lên Vercel |
 
-## Chạy local, sao lưu
+## Chạy local
 
 - Local: thêm `web/supabase-content/` (stack Supabase thứ 2, cổng 5443x; chỉ db, rest, storage, kong; không auth). Thêm khoảng 4 container.
-- Sao lưu: chỉ project Cá nhân. Nội dung dựng lại từ `content/` trong git + file audio gốc.
 - Cả 2 project tự tạm dừng nếu 7 ngày không dùng (Free). Gói Free cho tối đa 2 project chạy cùng lúc.

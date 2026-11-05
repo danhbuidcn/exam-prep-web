@@ -28,11 +28,16 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 - 2026-11-05 · Tách web / API (cách a): code riêng `apps/web` (chỉ giao diện) + `apps/api` (Hono, REST `/api/v1`) + `packages/core` (logic). API gắn vào route Next.js → chung 1 project Vercel, 1 lần deploy. Web và mobile app / tablet cùng gọi `/api/v1`; web không gọi thẳng Supabase. Hono chạy độc lập được → sau tách `api.domain` không sửa code.
 - 2026-11-05 · Supabase chia 2 project: **Cá nhân** (Auth + dữ liệu người dùng, chỉ lưu đáp án đã chọn + điểm) và **Nội dung** (đề, bài học, từ, audio; app chỉ đọc). Làm bài: tải đề 1 lần, trong lúc làm không gọi mạng, nộp 1 lần. Chi tiết: [two-projects.md](specs/architecture/two-projects.md).
 - 2026-11-05 · Code: tên biến, hàm, bảng, cột viết đủ chữ, không viết tắt khó hiểu (giữ `id`, `url`, `db`, `api`, `ai`, `srs`). Code cũ chỉ đổi khi sửa tới file đó.
+- 2026-11-05 · Mọi thiết kế phải responsive cho 3 loại máy: điện thoại 390px, tablet 768px, máy tính 1440px. Mockup mỗi sprint là 1 demo bấm được, có ô chọn 3 loại máy. Thiếu 1 loại → reviewer chặn. Quy tắc: [design-system.md](specs/design-system.md#responsive).
 - 2026-10-31 · Phạm vi: chỉ IELTS và TOEIC. JLPT, HSK để sau.
 - 2026-10-31 · Có đăng nhập + khảo sát đầu vào. Thiết kế cho ≤10 người (thực tế 1). Supabase: local khi dev, Cloud Free khi dùng thật.
 - 2026-10-31 · Chỉ dùng gói free (Supabase, Gemini, VOA, danh sách từ mở). Claude Code chạy bằng gói thuê bao, không phát sinh chi phí.
 - 2026-10-31 · Tách FE/BE (monorepo `apps/web`, `apps/api`, `packages/core`, `packages/shared`) để sau làm app điện thoại dùng chung API.
 - 2026-10-31 · Giao diện: làm giao diện thật bấm được với dữ liệu mẫu trước (không mockup tĩnh), owner bấm thử rồi mới nối dữ liệu.
-- 2026-10-31 · Người học không thấy chữ kỹ thuật (biến môi trường, đường dẫn, lệnh, tên model). Cấu hình AI, sao lưu nằm ở Cài đặt → Quản trị.
+- 2026-10-31 · Người học không thấy chữ kỹ thuật (biến môi trường, đường dẫn, lệnh, tên model). Cấu hình AI nằm ở Cài đặt → Quản trị.
 - 2026-10-31 · Chế độ VI: tiếng Việt, trừ tên phương pháp quen thuộc giữ tiếng Anh (Impromptu, Shadowing) kèm 1 dòng giải thích tiếng Việt.
 - 2026-10-31 · Mỗi màn giao diện phải có ảnh chụp (máy tính/điện thoại, sáng/tối) và test bấm thử; reviewer chặn nếu vỡ giao diện.
+- 2026-11-05 · **Đề xuất, chờ duyệt** · Dữ liệu cá nhân (Luật BVDLCN 91/2025/QH15 + NĐ 356/2025/NĐ-CP, hiệu lực 01/01/2026): đăng ký phải tick đồng ý Điều khoản + Chính sách bảo mật (không tick sẵn); giọng nói gửi Google AI cần đồng ý riêng (mặc định tắt, rút lại ở Cài đặt → AI); lưu bằng chứng đồng ý ở bảng `consents`; Tài khoản có xoá tài khoản (hộp thoại xác nhận); quyền xem/sửa/xoá làm trong app, quyền còn lại qua email. Văn bản chính sách là bản nháp, cần người am hiểu pháp lý duyệt trước khi ra mắt.
+- 2026-11-05 · Giao diện không có chữ phụ giải thích điều hiển nhiên (mô tả thẻ, ví dụ định dạng, "không bắt buộc"). Chỉ giữ chữ phụ khi liên quan quyền người dùng hoặc luật nhập liệu cần biết trước.
+- 2026-11-05 · Bỏ chức năng sao lưu (F5, `backup.sh`, `restore.sh`); đã xoá khỏi spec và code.
+- 2026-11-05 · Phút mỗi ngày, ngày mỗi tuần dùng chung IELTS + TOEIC, lưu ở `user_settings` (không còn ở `ielts_profiles`, `toeic_profiles`).

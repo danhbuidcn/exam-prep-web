@@ -19,8 +19,13 @@ Thuộc: [Sprint 4](index.md). Dùng khung Đề thi thử của S2.
 
 ## Luồng
 
-```text
-Tab Writing/Speaking → (chủ đề / dạng / ngẫu nhiên) → đề → hộp phạm vi → Bắt đầu
+```mermaid
+flowchart TD
+  A(["Tab Writing / Speaking"]) --> B{"Cách chọn"}
+  B -->|Chủ đề| C["Đề"]
+  B -->|Dạng| C
+  B -->|Ngẫu nhiên| C
+  C --> D["Hộp phạm vi"] --> E["Bắt đầu"]
 ```
 
 ## Mô tả

@@ -14,9 +14,11 @@ describe.skipIf(!hasSupabase)("foundation schema", () => {
   });
 
   it("gives a new user a profile with defaults", async () => {
-    const { data, error } = await user.client.from("profiles").select("*").eq("id", user.id).single();
+    const { data, error } = await user.client.from("profiles").select("*").eq("user_id", user.id).single();
     expect(error).toBeNull();
     expect(data?.program).toBe("ielts");
+    expect(typeof data?.id).toBe("number");
+    expect(data?.user_id).toBe(user.id);
     const ielts = await user.client.from("ielts_profiles").select("*").eq("user_id", user.id).single();
     expect(ielts.data?.minutes_per_day).toBe(120);
     const settings = await user.client.from("user_settings").select("*").eq("user_id", user.id).single();

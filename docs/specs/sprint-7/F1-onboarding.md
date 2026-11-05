@@ -18,11 +18,11 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/onboarding`, `/toeic/placement`.
 | 3 | Trình độ: Mới bắt đầu (< 400) · Trung bình (400–700) · Khá–Giỏi (> 700) · Không chắc; ô "Điểm TOEIC gần đây" (10–990) | — |
 | 4 | Mục tiêu: 450+ · 600+ · 750+ · 900+ hoặc nhập 450–990 | 600+ |
 | 5 | Ngày thi (hiện "Còn N ngày") · "Chưa đăng ký thi" (lộ trình khối 8 tuần) | hôm nay + 30 ngày |
-| 6 | Phút/ngày 10 · 15 · 20 · 30 · 45 · 60; ngày/tuần 3–7. "Trả lời N câu là đạt mục tiêu ngày" | 30 phút, 5 ngày |
+| 6 | Nhịp học: hiện sẵn phút/ngày, ngày/tuần đang dùng chung IELTS + TOEIC (`user_settings`, hỏi ở khảo sát S1, 15–240 phút · 3–7 ngày); bấm để đổi. "Trả lời N câu là đạt mục tiêu ngày" | giá trị trong Cài đặt |
 | 7 | Tóm tắt: số tuần, chặng, cảnh báo khả thi ([F3](F3-plan.md)) | — |
 | 8 | Làm bài 15 phút · Làm đề full · Bỏ qua, vào trang chủ | — |
 
-- Lưu vào `toeic_profiles`, đặt `onboarded_at`.
+- Lưu vào `toeic_profiles`, đặt `onboarded_at`. Đổi nhịp học ở bước 6 → ghi vào `user_settings` (đổi luôn cho IELTS).
 - Lỗi: "Ngày thi phải ở tương lai" · "Điểm mục tiêu từ 450 đến 990".
 - Cài đặt → Mục tiêu (khi đang ở TOEIC): sửa các trường trên + "Làm lại bài đánh giá". Lưu → lộ trình tính lại.
 
@@ -38,8 +38,9 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/onboarding`, `/toeic/placement`.
 
 ## Luồng
 
-```text
-Sang TOEIC lần đầu → 8 bước → Làm bài 15 phút → kết quả → Cập nhật lộ trình → Dashboard
+```mermaid
+flowchart TD
+  A(["Sang TOEIC lần đầu"]) --> B["8 bước"] --> C["Làm bài 15 phút"] --> D["Kết quả"] --> E["Cập nhật lộ trình"] --> F["Dashboard"]
 ```
 
 ## Mô tả

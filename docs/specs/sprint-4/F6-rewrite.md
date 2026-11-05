@@ -22,8 +22,13 @@ Thuộc: [Sprint 4](index.md). Khối cuối trang kết quả F3, F5.
 
 ## Luồng
 
-```text
-Thẻ lỗi → viết lại (hoặc "Nói lại cả câu") → Kiểm tra → Đã sửa x/y → Thử lại / câu mẫu
+```mermaid
+flowchart TD
+  A(["Thẻ lỗi"]) --> B{"Cách sửa"}
+  B -->|Viết lại| C["Kiểm tra"]
+  B -->|Nói lại cả câu| C
+  C --> D["Đã sửa x/y"] --> E{"Đúng hết?"}
+  E -->|Chưa| F["Thử lại / xem câu mẫu"] -.-> B
 ```
 
 ## Mô tả

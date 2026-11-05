@@ -18,8 +18,16 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/dictation`, `/<id>?mode=full|b
 
 ## Luồng
 
-```text
-Danh sách → chọn bài → nghe → gõ → Chấm (Enter) → xem câu đúng + dịch → Câu tiếp → … → Tổng kết
+```mermaid
+flowchart TD
+  A(["Danh sách"]) --> B["Chọn bài + chế độ"] --> C["Nghe câu"] --> D["Gõ"]
+  D --> E["Chấm · Enter"] --> F["Xem câu đúng + dịch"]
+  E -.->|Sửa rồi chấm lại| D
+  D -.->|Gợi ý · trừ 15% XP| D
+  F --> G{"Còn câu?"}
+  G -->|Còn| C
+  G -->|Hết| H(["Tổng kết"])
+  C -.->|Lỗi audio| R["Thử lại"]
 ```
 
 ## Mô tả

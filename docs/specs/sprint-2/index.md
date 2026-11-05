@@ -27,18 +27,36 @@ Thuộc: [Spec tổng](../index.md) · S2. Làm sau S3, trước S5.
 
 ## Luồng tổng
 
-```text
-Đề thi thử → chọn đề → chọn phạm vi
-  ├─ Cả đề → đếm ngược → Nộp → band + XP → Xem lại
-  └─ Luyện phần → đếm lên → Nộp → x/N (không tính band)
-Thoát giữa chừng → "Đang làm dở" → Tiếp tục / Làm lại
-Chế độ thi → chọn bộ đề + phần → L → R → (W → S từ S4) → Kết quả
-Câu sai → Nhật ký lỗi → đổi lý do / lưu cặp từ vào ôn tập
+### Làm đề
+
+```mermaid
+flowchart TD
+  A(["Chọn đề"]) --> B{"Phạm vi"}
+  B -->|"Cả đề"| C["Đếm ngược → Nộp"] --> D["Band + XP"] --> E["Xem lại"]
+  B -->|"Luyện phần"| F["Đếm lên → Nộp"] --> G["x/N · không tính band"]
 ```
+
+### Thoát giữa chừng
+
+```mermaid
+flowchart TD
+  A(["Thoát giữa chừng"]) --> B["Đang làm dở"] --> C{"Chọn"}
+  C --> D["Tiếp tục"]
+  C --> E["Làm lại"]
+```
+
+### Sau khi nộp
+
+```mermaid
+flowchart TD
+  A(["Câu sai"]) --> B["Nhật ký lỗi"] --> C["Đổi lý do"]
+  B --> D["Lưu cặp từ vào ôn tập"]
+```
+
 
 ## Thiết kế
 
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)
 

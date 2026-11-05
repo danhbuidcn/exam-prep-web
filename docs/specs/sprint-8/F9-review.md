@@ -30,6 +30,7 @@ Thuộc: [Sprint 8](index.md).
 
 ## Luồng
 
-```text
-Viết seed → check-seed → duyệt 10% → load-seed → người học báo lỗi → sửa → nạp lại
+```mermaid
+flowchart TD
+  A(["Viết seed"]) --> B["check-seed"] --> C["Duyệt 10%"] --> D["load-seed"] --> E["Người học báo lỗi"] --> F["Sửa"] --> D
 ```

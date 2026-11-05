@@ -23,10 +23,13 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/speaking/[id]?parts=1,2,3`.
 
 ## Luồng
 
-```text
-Lần đầu: "Cho phép truy cập micro — audio chỉ dùng để chấm bài" → Cấp quyền
-  → bị từ chối → hướng dẫn mở quyền trong Chrome
-Nghe câu hỏi → Ghi → Dừng → tải lên → câu sau → … → tự nộp → Kết quả (F5)
+```mermaid
+flowchart TD
+  A(["Lần đầu"]) --> B["Xin quyền micro"] --> C{"Cấp quyền?"}
+  C -->|Bị từ chối| X["Hướng dẫn mở quyền trong Chrome"]
+  C -->|Được| D["Nghe câu hỏi"] --> E["Ghi"] --> F["Dừng"] --> G["Tải lên"] --> H{"Còn câu?"}
+  H -->|Còn| D
+  H -->|Hết| I["Tự nộp"] --> J["Kết quả · F5"]
 ```
 
 ## Mô tả

@@ -18,11 +18,17 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=mine`.
 
 ## Luồng
 
-```text
-+ Thêm từ → Một từ → Tra
-  ├─ có trong thư viện → chọn lưu kèm collocation → Lưu
-  └─ không có → nhập nghĩa tay / Tra bằng AI → Lưu
-+ Thêm từ → Một danh sách / Tải file → Kiểm tra → xem trước → Lưu
+```mermaid
+flowchart TD
+  A(["+ Thêm từ"]) --> B{"Cách thêm"}
+  B -->|Một từ| C["Nhập từ → Tra"]
+  C --> D{"Có trong thư viện?"}
+  D -->|Có| E["Chọn lưu kèm collocation"]
+  D -->|Không| F["Nhập nghĩa tay / Tra bằng AI"]
+  E --> S["(Lưu vào Từ của tôi)"]
+  F --> S
+  B -->|Danh sách / Tải file| G["Kiểm tra"] --> H["Xem trước 3 nhóm"] --> S
+  G -.->|Quá 500 dòng| X["Báo lỗi"]
 ```
 
 ## Mô tả

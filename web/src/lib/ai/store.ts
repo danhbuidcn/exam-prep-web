@@ -169,7 +169,7 @@ export const supabaseStore: JobStore = {
     const [jobs, profile] = await Promise.all([
       db().from("ai_jobs").select("id", { count: "exact", head: true })
         .eq("user_id", userId).eq("status", "done").gte("finished_at", start),
-      db().from("profiles").select("ai_daily_limit").eq("id", userId).maybeSingle(),
+      db().from("profiles").select("ai_daily_limit").eq("user_id", userId).maybeSingle(),
     ]);
     if (jobs.error) throw jobs.error;
     if (profile.error) throw profile.error;

@@ -26,11 +26,16 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/listening/[id]?parts=1,2&feedback=
 
 ## Luồng
 
-```text
-Vào bài → audio Part 1 → trả lời → (bấm số câu để nhảy) → Nộp
-  ├─ còn câu trống → hỏi lại → Tiếp tục làm / Vẫn nộp
-  └─ đủ → nộp luôn → Kết quả (F5)
-Thoát: cả đề → hỏi lại · luyện phần → thoát luôn, vẫn lưu dở
+```mermaid
+flowchart TD
+  A(["Vào bài"]) --> B["Audio Part 1"] --> C["Trả lời · bấm số câu để nhảy"] --> D["Nộp"]
+  D --> E{"Còn câu trống?"}
+  E -->|Có| F{"Hỏi lại"}
+  F -->|Tiếp tục làm| C
+  F -->|Vẫn nộp| G["Kết quả · F5"]
+  E -->|Không| G
+  C -.->|Thoát cả đề| H["Hỏi lại"]
+  C -.->|Thoát luyện phần| I["Thoát, lưu dở"]
 ```
 
 ## Mô tả

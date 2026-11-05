@@ -19,8 +19,12 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/pronunciation[?family=]`, `/[id]`,
 
 ## Luồng
 
-```text
-Danh sách → âm → video + mẹo → Luyện → 10 từ: Nghe mẫu → ghi → ✓/✗ + % → Từ sau → màn tổng
+```mermaid
+flowchart TD
+  A(["Danh sách"]) --> B["Chọn âm"] --> C["Video + mẹo"] --> D["Luyện 10 từ"]
+  D --> E["Nghe mẫu"] --> F["Ghi"] --> G["✓ / ✗ + %"] --> H{"Còn từ?"}
+  H -->|Còn| E
+  H -->|Hết| I["Màn tổng"]
 ```
 
 ## Mô tả

@@ -29,16 +29,45 @@ Thuộc: [Spec tổng](../index.md) · S4.
 
 ## Luồng tổng
 
-```text
-Đề thi thử → tab Writing/Speaking → đề → chọn phạm vi (cả đề / luyện phần)
-Viết: soạn (tự lưu) → Nộp → đủ từ? → AI chấm → Nhận xét
-Nói: ghi từng câu → im lặng? → whisper → < 5 từ? → số đo → câu cuối xong → AI chấm cả lượt → Nhận xét
-Kết quả → tự sửa câu → AI kiểm tra → +XP → cập nhật lỗi lặp
+### Chọn đề
+
+```mermaid
+flowchart TD
+  A(["Đề thi thử"]) --> B["Tab Writing / Speaking"] --> C["Chọn đề"] --> D["Chọn phạm vi"]
+  D -->|"Viết"| E["Luồng Viết"]
+  D -->|"Nói"| F["Luồng Nói"]
 ```
+
+### Viết
+
+```mermaid
+flowchart TD
+  A["Soạn · tự lưu"] --> B["Nộp"] --> C{"Đủ từ?"}
+  C -->|"Đủ"| D["AI chấm"] --> E["Nhận xét"]
+  C -->|"Thiếu"| F["Báo thiếu từ"] --> A
+```
+
+### Nói
+
+```mermaid
+flowchart TD
+  A["Ghi từng câu"] --> B{"Im lặng hoặc < 5 từ?"}
+  B -->|"Không"| C["Số đo"] --> D{"Hết câu?"}
+  D -->|"Chưa"| A
+  D -->|"Rồi"| E["AI chấm cả lượt"] --> F["Nhận xét"]
+```
+
+### Sau nhận xét
+
+```mermaid
+flowchart TD
+  A["Nhận xét"] --> B["Tự sửa câu"] --> C["AI kiểm tra"] --> D["+XP · cập nhật lỗi lặp"]
+```
+
 
 ## Thiết kế
 
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 - [JSON kết quả chấm](design/ai-result.md)
 
 ## Xong khi (DoD)

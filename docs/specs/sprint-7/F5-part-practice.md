@@ -26,8 +26,14 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/parts`, `/toeic/parts/<testId>/<pa
 
 ## Luồng
 
-```text
-Hub → chọn đề + Part → Mẹo làm bài (lần đầu) → câu → Kiểm tra → giải thích → … → Kết thúc → Kết quả (F7)
+```mermaid
+flowchart TD
+  A(["Hub"]) --> B["Chọn đề + Part"] --> C{"Lần đầu?"}
+  C -->|Có| D["Mẹo làm bài"] --> E
+  C -->|Không| E["Câu"]
+  E --> F["Kiểm tra"] --> G["Giải thích"] --> H{"Còn câu?"}
+  H -->|Còn| E
+  H -->|Hết| I["Kết thúc"] --> J["Kết quả · F7"]
 ```
 
 ## Mô tả

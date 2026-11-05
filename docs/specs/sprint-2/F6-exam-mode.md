@@ -19,9 +19,10 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/exam`, `/ielts/exam/run/[id]`, `/i
 
 ## Luồng
 
-```text
-/ielts/exam → chọn bộ đề + tổ hợp → Bắt đầu thi
-  → Phần 1 → Nộp → màn chờ "Xong Listening. Tiếp: Reading · 60 phút" → Phần 2 → … → Kết quả
+```mermaid
+flowchart TD
+  A(["/ielts/exam"]) --> B["Chọn bộ đề + tổ hợp"] --> C["Bắt đầu thi"] --> D["Phần 1"] --> E["Nộp"]
+  E --> F["Màn chờ: Xong Listening, tiếp Reading 60 phút"] --> G["Phần 2"] --> H["…"] --> I(["Kết quả"])
 ```
 
 ## Mô tả

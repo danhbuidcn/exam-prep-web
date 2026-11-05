@@ -23,8 +23,12 @@ Thuộc: [Sprint 5](index.md). Route: chuông ở header, `/notifications`.
 
 ## Luồng
 
-```text
-Tab mở → mỗi 60 giây kiểm tra → đến giờ? → ghi thông báo → (cho phép) hiện trên trình duyệt → bấm → mở trang
+```mermaid
+flowchart TD
+  A(["Tab mở"]) --> B["Mỗi 60 giây kiểm tra"] --> C{"Đến giờ?"}
+  C -->|Chưa| B
+  C -->|Rồi| D["Ghi thông báo"] --> E{"Đã cho phép?"}
+  E -->|Có| F["Hiện trên trình duyệt"] --> G["Bấm"] --> H["Mở trang"]
 ```
 
 ## Mô tả

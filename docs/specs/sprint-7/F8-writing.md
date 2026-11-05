@@ -24,8 +24,10 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/writing`, `/toeic/writing/<promptS
 
 ## Luồng
 
-```text
-Hub → Luyện theo dạng câu / Thi cả bài → viết → Nộp → AI chấm → Kết quả
+```mermaid
+flowchart TD
+  A(["Hub"]) --> B{"Chọn"} --> C["Viết"] --> D["Nộp"] --> E["AI chấm"] --> F["Kết quả"]
+  B -.->|Luyện theo dạng câu / Thi cả bài| C
 ```
 
 ## Mô tả

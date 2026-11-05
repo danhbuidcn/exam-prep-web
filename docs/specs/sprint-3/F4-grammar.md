@@ -40,8 +40,16 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar`, `/<topic>`, `/<topic
 
 ## Luồng
 
-```text
-Trang Ngữ pháp → chủ đề → bài học → Bắt đầu → 27 câu → tổng kết → Bài tiếp
+```mermaid
+flowchart TD
+  A(["Trang Ngữ pháp"]) --> B["Chọn chủ đề"] --> C["Bài học"] --> D["Bắt đầu 27 câu"]
+  D --> E{"Câu trả lời"}
+  E -->|Đúng| F["+10 XP lần đầu"]
+  E -->|Sai| G["Giải thích"] --> M["(Lỗi sai · F6)"]
+  F --> H{"Hết 27 câu?"}
+  G --> H
+  H -->|Chưa| D
+  H -->|Rồi| I["Tổng kết"] --> J["Bài tiếp"]
 ```
 
 ## Mô tả

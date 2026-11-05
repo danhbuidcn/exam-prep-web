@@ -22,8 +22,11 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/exam/<attemptId>/result`.
 
 ## Luồng
 
-```text
-Nộp → Kết quả → Part mất điểm → chẩn đoán → bấm gợi ý / Xem lại bài làm
+```mermaid
+flowchart TD
+  A(["Nộp"]) --> B["Kết quả"] --> C["Part mất điểm"] --> D["Chẩn đoán"]
+  D --> E["Bấm gợi ý"]
+  D --> F["Xem lại bài làm"]
 ```
 
 ## Mô tả

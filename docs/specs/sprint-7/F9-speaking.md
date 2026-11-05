@@ -25,8 +25,14 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/speaking`, `/toeic/speaking/<promp
 
 ## Luồng
 
-```text
-Nhấn để bắt đầu → đếm ngược chuẩn bị → tự ghi → hết giờ tự dừng (dừng sớm được) → câu sau → AI chấm
+```mermaid
+flowchart TD
+  A(["Nhấn để bắt đầu"]) --> B["Đếm ngược chuẩn bị"] --> C["Tự ghi"] --> D{"Dừng"}
+  D -->|Hết giờ tự dừng| E["Câu sau"]
+  D -->|Dừng sớm| E
+  E --> F{"Còn câu?"}
+  F -->|Còn| B
+  F -->|Hết| G["AI chấm"]
 ```
 
 ## Mô tả

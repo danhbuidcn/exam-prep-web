@@ -54,8 +54,11 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/plan`. Dùng chung `lib/plan/` (S5
 
 ## Luồng
 
-```text
-T2 → chọn Part trọng tâm + giữ nhịp → mỗi ngày: BẮT ĐẦU TỪ ĐÂY → ÔN LẠI → BỔ TRỢ → cuối tuần thi thử
+```mermaid
+flowchart TD
+  A(["Thứ Hai"]) --> B["Chọn Part trọng tâm + giữ nhịp"]
+  B --> C["Mỗi ngày"] --> D["BẮT ĐẦU TỪ ĐÂY"] --> E["ÔN LẠI"] --> F["BỔ TRỢ"]
+  F --> G["Cuối tuần · thi thử"]
 ```
 
 ## Mô tả

@@ -4,8 +4,16 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-05 | Mẫu thiết kế 8 mục, thử với F1 Từ vựng | 🔄 chờ bạn xem | [2026-11-05-design-doc-template.md](2026-11-05-design-doc-template.md) |
+| 2026-11-05 | Đổi profiles: id int + cột user_id (migration + code) | 🔄 xong bước 1–6 | [2026-11-05-profiles-user-id-migration.md](2026-11-05-profiles-user-id-migration.md) |
+| 2026-11-05 | Review S1 + đồng bộ giao diện theo Daynest | ✅ xong | [2026-11-05-s1-review-and-daynest-style.md](2026-11-05-s1-review-and-daynest-style.md) |
+| 2026-11-05 | Bảng lịch chọn ngày tự viết (demo) | ✅ xong | [2026-11-05-custom-calendar.md](2026-11-05-custom-calendar.md) |
+| 2026-11-05 | Bỏ chức năng sao lưu (F5) | ✅ xong | [2026-11-05-remove-backup.md](2026-11-05-remove-backup.md) |
+| 2026-11-05 | Làm đẹp ô chọn ngày (demo) | ✅ xong | [2026-11-05-date-picker-css.md](2026-11-05-date-picker-css.md) |
 | 2026-11-05 | Code 2 project Supabase | ⏳ chờ duyệt | [2026-11-05-two-projects-code.md](2026-11-05-two-projects-code.md) |
 | 2026-11-05 | Thiết kế 2 project Supabase (Cá nhân + Nội dung), tốc độ làm bài | ✅ xong | [2026-11-05-two-supabase-projects.md](2026-11-05-two-supabase-projects.md) |
+| 2026-11-05 | Mockup S1 bấm được, có chọn thiết bị | ✅ xong vòng 5 | [2026-11-05-clickable-demo.md](2026-11-05-clickable-demo.md) |
+| 2026-11-05 | Làm đẹp lại mockup trang Cài đặt | ✅ xong | [2026-11-05-settings-mockup-redesign.md](2026-11-05-settings-mockup-redesign.md) |
 | 2026-11-05 | Luật responsive điện thoại / tablet / máy tính | ✅ xong | [2026-11-05-responsive-rule.md](2026-11-05-responsive-rule.md) |
 | 2026-11-05 | Làm gọn docs + tách bảng profiles | ✅ xong | [2026-11-05-lean-docs.md](2026-11-05-lean-docs.md) |
 | 2026-11-04 | Sửa bản chạy thật: chậm, đổi mật khẩu, i18n | ✅ xong | [2026-11-04-prod-fixes.md](2026-11-04-prod-fixes.md) |

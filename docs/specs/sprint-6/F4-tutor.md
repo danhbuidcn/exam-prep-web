@@ -28,8 +28,9 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/tutor` + panel nổi. Code: `lib/t
 
 ## Luồng
 
-```text
-Mở gia sư → (gợi ý điền sẵn) → gửi → trả lời chạy dần → thẻ hành động → mở trang
+```mermaid
+flowchart TD
+  A(["Mở gia sư"]) --> B["Gợi ý điền sẵn"] --> C["Gửi"] --> D["Trả lời chạy dần"] --> E["Thẻ hành động"] --> F["Mở trang"]
 ```
 
 ## Mô tả

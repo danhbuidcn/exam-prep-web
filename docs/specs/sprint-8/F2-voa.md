@@ -19,6 +19,7 @@ Thuộc: [Sprint 8](index.md).
 
 ## Luồng
 
-```text
-RSS → trang bài → lọc → lưu raw → tách câu → căn giờ → nạp media + câu + chính tả
+```mermaid
+flowchart TD
+  A(["RSS"]) --> B["Trang bài"] --> C["Lọc"] --> D["Lưu raw"] --> E["Tách câu"] --> F["Căn giờ"] --> G["Nạp media + câu + chính tả"]
 ```

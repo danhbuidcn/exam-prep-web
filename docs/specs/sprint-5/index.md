@@ -30,18 +30,42 @@ Thuộc: [Spec tổng](../index.md) · S5.
 
 ## Luồng tổng
 
-```text
-Xong khảo sát S1 → Lộ trình đã sẵn sàng
-  ├─ Tìm band khởi đầu → Đọc 3 phần → Nghe 3 phần → kết quả → Cập nhật lộ trình
-  │     └─ Hoàn thiện 4 kỹ năng → Viết Task 2 → Nói P1–3 → kết quả
-  └─ Bỏ qua → band khởi đầu = band tự khai hoặc 3.0 → Dashboard
-Mỗi ngày: Dashboard → Kế hoạch hôm nay → Bắt đầu → làm bài → việc tự đánh dấu xong
-Cuối mốc (CN): đề đủ 4 kỹ năng → đạt: mốc sau · chưa đạt: +4 tuần
+### Sau khảo sát
+
+```mermaid
+flowchart TD
+  A(["Xong khảo sát S1"]) --> B["Lộ trình đã sẵn sàng"] --> C{"Chọn"}
+  C -->|"Tìm band khởi đầu"| D["Đọc 3 phần → Nghe 3 phần"] --> E["Kết quả"] --> F["Cập nhật lộ trình"] --> G["Dashboard"]
+  C -->|"Bỏ qua"| H["Band = band tự khai hoặc 3.0"] --> G
 ```
+
+### Hoàn thiện 4 kỹ năng
+
+```mermaid
+flowchart TD
+  A["Viết Task 2"] --> B["Nói P1–3"] --> C["Kết quả"]
+```
+
+### Mỗi ngày
+
+```mermaid
+flowchart TD
+  A["Dashboard"] --> B["Kế hoạch hôm nay"] --> C["Bắt đầu → làm bài"] --> D["Việc tự đánh dấu xong"]
+```
+
+### Cuối mốc (Chủ nhật)
+
+```mermaid
+flowchart TD
+  A["Đề đủ 4 kỹ năng"] --> B{"Kết quả"}
+  B -->|"Đạt"| C["Mốc sau"]
+  B -->|"Chưa đạt"| D["+4 tuần"]
+```
+
 
 ## Thiết kế
 
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị
 

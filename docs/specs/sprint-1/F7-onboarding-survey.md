@@ -8,7 +8,7 @@ Thuộc: [Sprint 1](index.md).
 
 ## Logic
 
-- Mỗi bước 1 câu. "Tiếp tục" mờ tới khi trả lời. Không có nút bỏ qua.
+- Mỗi bước 1 câu. "Tiếp tục" mờ tới khi trả lời. Không có nút bỏ qua (riêng band hiện tại ở bước 4 không bắt buộc).
 - Lưu 1 lần ở bước cuối: tên + `onboarded_at` vào `profiles`, giờ nhắc vào `user_settings`, còn lại vào `ielts_profiles`.
 
 | # | Câu hỏi | Lưu vào |
@@ -17,12 +17,12 @@ Thuộc: [Sprint 1](index.md).
 | 2 | Thi để làm gì: Du học · Định cư · Công việc · Cá nhân | `purpose` |
 | 3 | Academic · General · Chưa chắc (= Academic) | `module` |
 | 4 | Đã thi chưa: Lần đầu · Đã thi thử · Đã thi thật; band hiện tại (không bắt buộc) | `exam_experience`, `current_band` |
-| 5 | Band mục tiêu 5.5–9.0 (mặc định 7.0). Nghe, Đọc +0.5; Viết, Nói −0.5 | `target_*` |
+| 5 | Band mục tiêu 5.5–9.0 (mặc định 7.0; Cài đặt cho 4.0–9.0, khảo sát chọn nhanh mức phổ biến). Nghe, Đọc +0.5; Viết, Nói −0.5 | `target_*` |
 | 6 | Khó nhất (chọn nhiều): Viết · Nói · Nghe · Đọc · Thời gian · Từ vựng | `difficulties` |
 | 7 | Ngày thi / "Chưa đặt lịch" | `exam_date` |
-| 8 | Phút/ngày: 15 · 30 · 60 · 120+ (mặc định 120) | `minutes_per_day` |
+| 8 | Phút/ngày: 15 · 30 · 60 · 120+ (mặc định 120) | `user_settings.minutes_per_day` |
 | 9 | Xem số giờ học mỗi tuần + cảnh báo | — |
-| 10 | Giờ nhắc 08:00–22:00 (mặc định 20:00) | `reminder_time` |
+| 10 | Giờ nhắc tự nhập `HH:MM`, 08:00–22:00 (mặc định 20:00); sai → lỗi dưới ô, khoá "Hoàn tất" | `reminder_time` |
 
 Bước 9:
 
@@ -32,12 +32,13 @@ Bước 9:
 
 ## Luồng
 
-```text
-Đăng nhập lần đầu → /onboarding → bước 1 … 10 → Hoàn tất → lưu → /ielts/dashboard
-Đã khảo sát mà vào /onboarding → về dashboard
+```mermaid
+flowchart TD
+  A(["Đăng nhập lần đầu"]) --> B["/onboarding"] --> C["Bước 1…10"] --> D["Hoàn tất"] --> E["Lưu"] --> F["/ielts/dashboard"]
+  G(["Đã khảo sát mà vào /onboarding"]) --> F
 ```
 
 ## Mô tả
 
-- Mockup #12–#14: bước tên, bước mục tiêu + ngày thi, bước giờ học.
+- Màn #12 trong [screens.md](design/screens.md): đủ 10 bước.
 - **Không làm:** bài kiểm tra Nghe/Đọc/Viết/Nói (S5), khảo sát TOEIC (S7).

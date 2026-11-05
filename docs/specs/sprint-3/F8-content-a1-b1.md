@@ -24,6 +24,10 @@ Thuộc: [Sprint 3](index.md). Nguồn, giấy phép: [content.md](../architectu
 
 ## Luồng
 
-```text
-Sinh / viết nội dung → kiểm mẫu → chạy script nạp → có trên web
+```mermaid
+flowchart TD
+  A["Sinh / viết nội dung"] --> B["Kiểm mẫu"]
+  B -->|Đạt| C["Chạy script nạp"]
+  B -->|Chưa đạt| A
+  C --> D["(Project Nội dung)"] --> E(["Có trên web"])
 ```

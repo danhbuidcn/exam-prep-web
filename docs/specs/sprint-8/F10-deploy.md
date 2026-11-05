@@ -44,4 +44,3 @@ getSpeechProvider() → Whisper (mặc định) | Gemini (SPEECH_PROVIDER=gemini
 
 - Không có tiến trình nền → xử lý job ngay sau khi nộp bài + trang kết quả hỏi lại mỗi 3 giây, mỗi lần 1 job.
 - Cron 1 lần / ngày `/api/cron/keepalive` (kiểm `CRON_SECRET`): truy vấn nhẹ để Supabase không tạm dừng; xoá job `failed` quá 30 ngày.
-- Sao lưu: `SUPABASE_DB_URL=<cloud> bash backup.sh` → `pg_dump` + tải Storage. Chạy tay hằng tuần.

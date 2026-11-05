@@ -22,8 +22,9 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback/writing/[submissionId]`. 
 
 ## Luồng
 
-```text
-Nộp → job chờ → AI chấm → server tính lại band → trang kết quả
+```mermaid
+flowchart TD
+  A(["Nộp"]) --> B["Job chờ"] --> C["AI chấm"] --> D["Server tính lại band"] --> E["Trang kết quả"]
 ```
 
 ## Mô tả

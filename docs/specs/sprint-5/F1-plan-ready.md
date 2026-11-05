@@ -22,9 +22,11 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/onboarding/ready`.
 
 ## Luồng
 
-```text
-Xong khảo sát → màn này → "Tìm band khởi đầu (~10 phút)" → F2
-                        → "Bỏ qua, vào trang chủ" → Dashboard
+```mermaid
+flowchart TD
+  A(["Xong khảo sát"]) --> B["Màn Lộ trình sẵn sàng"] --> C{"Chọn"}
+  C -->|Tìm band khởi đầu · ~10 phút| D["F2"]
+  C -->|Bỏ qua| E["Dashboard"]
 ```
 
 ## Mô tả

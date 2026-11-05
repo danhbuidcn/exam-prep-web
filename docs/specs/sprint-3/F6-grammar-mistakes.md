@@ -14,8 +14,15 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar/mistakes`.
 
 ## Luồng
 
-```text
-Lỗi sai → Luyện các câu này → màn luyện (F4) → "Bạn sửa đúng x/y câu — câu sửa đúng sẽ không xuất hiện lại"
+```mermaid
+flowchart TD
+  A(["Lỗi sai"]) --> B["Luyện các câu này"] --> C["Màn luyện · F4"]
+  C --> D{"Kết quả"}
+  D -->|Đúng| E["Đánh dấu đã sửa, không hiện lại"]
+  D -->|Sai| F["Giữ lại"]
+  E --> G["Tổng kết x/y"]
+  F --> G
+  A -.->|Không có lỗi| R["Chưa có lỗi sai nào"]
 ```
 
 ## Mô tả

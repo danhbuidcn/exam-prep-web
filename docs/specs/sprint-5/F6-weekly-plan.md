@@ -51,9 +51,12 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan`.
 
 ## Luồng
 
-```text
-Thứ Hai / mở app → ensurePlan → generateWeek → mỗi ngày → Kế hoạch hôm nay (F5)
-CN cuối mốc → đề 4 kỹ năng → đạt / +4 tuần
+```mermaid
+flowchart TD
+  A(["Thứ Hai / mở app"]) --> B["ensurePlan"] --> C["generateWeek"] --> D["Mỗi ngày"] --> E["Kế hoạch hôm nay · F5"]
+  F(["CN cuối mốc"]) --> G["Đề 4 kỹ năng"] --> H{"Kết quả"}
+  H -->|Đạt| I["Mốc sau"]
+  H -->|Chưa đạt| J["+4 tuần"]
 ```
 
 ## Mô tả

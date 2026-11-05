@@ -17,4 +17,4 @@ values (
 );
 
 -- Skip onboarding for the seed account.
-update profiles set onboarded_at = now() where id = '00000000-0000-0000-0000-000000000001';
+update profiles set onboarded_at = now() where user_id = '00000000-0000-0000-0000-000000000001';

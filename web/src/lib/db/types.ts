@@ -54,7 +54,7 @@ export type Database = {
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"ai_usage": {
@@ -88,7 +88,7 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"content_reports": {
@@ -108,19 +108,19 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"ielts_profiles": {
                   Row: {
-                    "created_at": string,"current_band": number | null,"days_per_week": number,"exam_date": string | null,"minutes_per_day": number,"module": string,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
+                    "created_at": string,"current_band": number | null,"days_per_week": number,"exam_date": string | null,"id": number,"minutes_per_day": number,"module": string,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -128,7 +128,7 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: true
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"notifications": {
@@ -148,33 +148,33 @@ isOneToOne: true
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"profiles": {
                   Row: {
-                    "ai_daily_limit": number,"created_at": string,"display_name": string | null,"id": string,"onboarded_at": string | null,"program": string
+                    "ai_daily_limit": number,"created_at": string,"display_name": string | null,"id": number,"onboarded_at": string | null,"program": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id": string,"onboarded_at"?: string | null,"program"?: string
+                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id"?: never,"onboarded_at"?: string | null,"program"?: string,"user_id": string
                   }
                   Update: {
-                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id"?: string,"onboarded_at"?: string | null,"program"?: string
+                    "ai_daily_limit"?: number,"created_at"?: string,"display_name"?: string | null,"id"?: never,"onboarded_at"?: string | null,"program"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
                   ]
                 },"streaks": {
                   Row: {
-                    "created_at": string,"current": number,"last_day": string | null,"longest": number,"user_id": string
+                    "created_at": string,"current": number,"id": number,"last_day": string | null,"longest": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current"?: number,"last_day"?: string | null,"longest"?: number,"user_id": string
+                    "created_at"?: string,"current"?: number,"id"?: never,"last_day"?: string | null,"longest"?: number,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current"?: number,"last_day"?: string | null,"longest"?: number,"user_id"?: string
+                    "created_at"?: string,"current"?: number,"id"?: never,"last_day"?: string | null,"longest"?: number,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -182,19 +182,19 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: true
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"toeic_profiles": {
                   Row: {
-                    "created_at": string,"exam_date": string | null,"target_score": number | null,"user_id": string
+                    "created_at": string,"exam_date": string | null,"id": number,"target_score": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"exam_date"?: string | null,"target_score"?: number | null,"user_id": string
+                    "created_at"?: string,"exam_date"?: string | null,"id"?: never,"target_score"?: number | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"exam_date"?: string | null,"target_score"?: number | null,"user_id"?: string
+                    "created_at"?: string,"exam_date"?: string | null,"id"?: never,"target_score"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -202,19 +202,19 @@ isOneToOne: true
       columns: ["user_id"]
 isOneToOne: true
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"user_settings": {
                   Row: {
-                    "created_at": string,"locale": string,"paused_until": string | null,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
+                    "created_at": string,"id": number,"locale": string,"paused_until": string | null,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
+                    "created_at"?: string,"id"?: never,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
+                    "created_at"?: string,"id"?: never,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -222,7 +222,7 @@ isOneToOne: true
       columns: ["user_id"]
 isOneToOne: true
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 },"xp_events": {
@@ -242,7 +242,7 @@ isOneToOne: true
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
-      referencedColumns: ["id"]
+      referencedColumns: ["user_id"]
     }
                   ]
                 }

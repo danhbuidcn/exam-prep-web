@@ -27,9 +27,12 @@ chart: { type: 'line'|'bar'|'pie'|'table'|'mixed', title, unit, x_label?, y_labe
 
 ## Luồng
 
-```text
-Mở đề → đọc đề (trái) → viết (phải, tự lưu) → Nộp → đủ từ? → AI chấm → Kết quả (F3)
-Thoát → "Lưu nháp và thoát?"
+```mermaid
+flowchart TD
+  A(["Mở đề"]) --> B["Đọc đề trái · viết phải, tự lưu"] --> C["Nộp"] --> D{"Đủ từ?"}
+  D -->|Đủ| E["AI chấm"] --> F["Kết quả · F3"]
+  D -->|Thiếu| G["Báo thiếu từ"] -.-> B
+  B -.->|Thoát| H["Lưu nháp và thoát?"]
 ```
 
 ## Mô tả

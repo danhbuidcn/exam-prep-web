@@ -27,9 +27,10 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/shadowing?kind=&level=&short=1&sor
 
 ## Luồng
 
-```text
-Lọc → chọn bài → trình phát (F2)
-Bài của bạn → + Thêm bài → tải file → "Đang xử lý… thường mất 1–2 phút" → trình phát
+```mermaid
+flowchart TD
+  A(["Lọc"]) --> B["Chọn bài"] --> P["Trình phát · F2"]
+  C(["Bài của bạn"]) --> D["+ Thêm bài"] --> E["Tải file"] --> F["Đang xử lý · 1–2 phút"] --> P
 ```
 
 ## Mô tả

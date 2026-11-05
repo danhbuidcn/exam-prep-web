@@ -28,14 +28,22 @@ Thuộc: [Spec tổng](../index.md) · S8. Nguồn, giấy phép, link tải: [c
 
 ## Luồng tổng
 
-```text
-content/raw (tải về, không commit)      content/seed (Claude viết, commit)
-        └──────────────┬──────────────────────┘
-               check-seed → duyệt mẫu
-                      → gen-audio-kokoro → align-whisper → nén audio
-                      → load-seed --target local | cloud
-                      → Supabase (bảng nội dung) + Storage (audio, ảnh)
+### Chuẩn bị
+
+```mermaid
+flowchart TD
+  A["content/raw · tải về, không commit"] --> C["check-seed"]
+  B["content/seed · Claude viết, commit"] --> C
+  C --> D["Duyệt mẫu"]
 ```
+
+### Xử lý và nạp
+
+```mermaid
+flowchart TD
+  A["gen-audio-kokoro"] --> B["align-whisper"] --> C["Nén audio"] --> D["load-seed --target local | cloud"] --> E[("Supabase: bảng nội dung + Storage")]
+```
+
 
 ## Quy ước nội dung
 
@@ -76,5 +84,4 @@ content/raw (tải về, không commit)      content/seed (Claude viết, commit
 - [ ] Bản Vercel: đăng nhập Google → khảo sát → dashboard; user A không đọc dữ liệu B.
 - [ ] Nói trên Vercel: có thông báo gửi audio lần đầu; im lặng → không tốn lượt.
 - [ ] `/api/cron/keepalive` không có `CRON_SECRET` → 401; có → 200.
-- [ ] Sao lưu cloud có `db.sql`; sample ielts.org không có trên cloud.
 - [ ] `npm test`, `npm run build` xanh.

@@ -43,8 +43,19 @@ Lưu ở `user_settings`, đổi được giữa phiên (⚙).
 
 ## Luồng
 
-```text
-Học từ mới / Bắt đầu ôn → câu hỏi → trả lời → Chính xác / Chưa đúng → Tiếp (Enter) → … → Hoàn thành
+```mermaid
+flowchart TD
+  A(["Học từ mới / Bắt đầu ôn"]) --> B["Hiện câu hỏi"]
+  B --> C["Trả lời"]
+  C --> D{"Đúng?"}
+  D -->|Đúng| E["Chính xác"]
+  D -->|Sai| F["Chưa đúng + đáp án"] -.->|quay lại cuối hàng 1 lần| B
+  E --> G["Tiếp · Enter"]
+  F --> G
+  G --> H{"Còn mục?"}
+  H -->|Còn| B
+  H -->|Hết| I(["Hoàn thành · +25 XP"])
+  A -.->|Không có mục| R["Hôm nay đã xong"]
 ```
 
 ## Mô tả

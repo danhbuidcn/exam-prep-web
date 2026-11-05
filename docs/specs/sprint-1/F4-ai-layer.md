@@ -13,12 +13,15 @@ Thuộc: [Sprint 1](index.md). Thiết kế: [ai.md](../architecture/ai.md).
 
 ## Luồng
 
-```text
-Nộp bài → lưu → tạo job (chờ)
-/api/ai/run → có khoá + còn lượt → Gemini → lưu kết quả
-            → không → job vẫn chờ
+```mermaid
+flowchart TD
+  A(["Nộp bài"]) --> B["Lưu"] --> C["Tạo job · chờ"]
+  C --> D["/api/ai/run"]
+  D --> E{"Có khoá + còn lượt?"}
+  E -->|Có| F["Gemini"] --> G["Lưu kết quả"]
+  E -->|Không| H["Job vẫn chờ"]
 ```
 
 ## Mô tả
 
-- Thiếu khoá: Cài đặt hiện "Chưa cấu hình AI" (mockup #6).
+- Thiếu khoá: thẻ AI trong Cài đặt chỉ hiện số lượt hôm nay; không hiện tên khoá, file hay model.

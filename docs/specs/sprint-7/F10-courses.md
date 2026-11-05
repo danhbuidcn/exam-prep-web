@@ -31,8 +31,9 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/courses`, `/toeic/courses/<slug>`.
 
 ## Luồng
 
-```text
-Tab kỹ năng → Chiến lược / Luyện tập → bài → từng bước (thanh tiến độ) → xong
+```mermaid
+flowchart TD
+  A(["Tab kỹ năng"]) --> B{"Chiến lược / Luyện tập"} --> C["Bài"] --> D["Từng bước · thanh tiến độ"] --> E(["Xong"])
 ```
 
 ## Mô tả

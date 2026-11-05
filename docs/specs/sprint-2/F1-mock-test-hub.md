@@ -18,10 +18,13 @@ Thuộc: [Sprint 2](index.md).
 
 ## Luồng
 
-```text
-Chọn tab kỹ năng → chọn đề → hộp phạm vi
-  ├─ Cả đề (chọn sẵn) → "Bắt đầu đề đầy đủ"
-  └─ Tick ≥ 1 phần → chọn "Kiểm tra khi làm" / "Làm hết rồi kiểm tra" → "Luyện k phần · N câu"
+```mermaid
+flowchart TD
+  A(["Chọn tab kỹ năng"]) --> B["Chọn đề"] --> C{"Hộp phạm vi"}
+  C -->|Cả đề · chọn sẵn| D["Bắt đầu đề đầy đủ"]
+  C -->|Tick ≥ 1 phần| E{"Cách kiểm tra"}
+  E -->|Kiểm tra khi làm| F["Luyện k phần · N câu"]
+  E -->|Làm hết rồi kiểm tra| F
 ```
 
 ## Mô tả

@@ -42,8 +42,11 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/shadowing/[id]`. Code: `lib/shadow
 
 ## Luồng
 
-```text
-▶ nghe câu (lặp, chờ) → 🎤 Ghi âm → nói theo → chấm → Ghi lại / Câu sau
+```mermaid
+flowchart TD
+  A(["▶ Nghe câu · lặp, chờ"]) --> B["🎤 Ghi âm"] --> C["Nói theo"] --> D["Chấm"] --> E{"Chọn"}
+  E -->|Ghi lại| B
+  E -->|Câu sau| A
 ```
 
 ## Mô tả

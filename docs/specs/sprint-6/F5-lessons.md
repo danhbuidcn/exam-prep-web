@@ -26,8 +26,11 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/lessons[?tab=&criterion=]`, `/ielt
 
 ## Luồng
 
-```text
-Danh sách → Bắt đầu học → thẻ mở đầu → dạy → bài tập → ✓ phần → … → tổng kết (+30 XP)
+```mermaid
+flowchart TD
+  A(["Danh sách"]) --> B["Bắt đầu học"] --> C["Thẻ mở đầu"] --> D["Dạy"] --> E["Bài tập"] --> F["✓ Xong phần"] --> G{"Còn phần?"}
+  G -->|Còn| D
+  G -->|Hết| H(["Tổng kết · +30 XP"])
 ```
 
 ## Mô tả

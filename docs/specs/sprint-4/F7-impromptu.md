@@ -24,8 +24,11 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/impromptu`, `/ielts/impromptu/hist
 
 ## Luồng
 
-```text
-Chọn Part + danh mục → Quay → Bắt đầu / Quay chủ đề khác → nói từng câu → chấm → Kết quả (F5)
+```mermaid
+flowchart TD
+  A(["Chọn Part + danh mục"]) --> B["Quay"] --> C{"Chọn"}
+  C -->|Bắt đầu| D["Nói từng câu"] --> E["Chấm"] --> F["Kết quả · F5"]
+  C -->|Quay chủ đề khác| B
 ```
 
 ## Mô tả

@@ -1,6 +1,6 @@
 # F1 — Trang Từ vựng
 
-Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`.
+Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`. Luật chung: [common-rules.md](../common-rules.md).
 
 ## Mục tiêu
 
@@ -16,9 +16,19 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`.
 
 ## Luồng
 
-```text
-Chọn tab → lọc → bấm lưu (bookmark) → vào Từ của tôi
-         → "Học 10" → phiên học (F3)
+```mermaid
+flowchart TD
+  A(["Mở trang Từ vựng"]) --> B{"Chọn tab"}
+  B -->|Thư viện| C["Tìm + lọc cấp, chủ đề"]
+  B -->|Bộ từ| D["Chọn bộ từ"]
+  B -->|Collocations, Phrasal, Ý tưởng| E["Chọn chủ đề"]
+  C --> F{"Làm gì?"}
+  D --> F
+  E --> F
+  F -->|Bấm bookmark| G["(Từ của tôi · F2)"]
+  F -->|Học 10| H["Lưu 10 từ đầu"] --> I["Phiên học · F3"]
+  A -->|Học từ mới / Bắt đầu ôn| I
+  A -.->|Lỗi tải| R["Thử lại"] -.-> A
 ```
 
 ## Mô tả

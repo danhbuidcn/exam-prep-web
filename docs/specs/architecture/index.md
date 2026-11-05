@@ -3,7 +3,8 @@
 | File | Nội dung |
 | --- | --- |
 | [two-projects.md](two-projects.md) | 2 project Supabase (Cá nhân + Nội dung), tốc độ làm bài |
-| [database.md](database.md) | Danh sách bảng theo sprint và project |
+| [db-personal.md](db-personal.md) | Schema cuối mọi bảng project Cá nhân |
+| [db-content.md](db-content.md) | Schema cuối mọi bảng project Nội dung (đề, bài, từ…) |
 | [ai.md](ai.md) | Lớp AI: provider, hàng chờ, hạn mức, cache, schema kết quả |
 | [speech.md](speech.md) | Nhận giọng nói, chấm Nói |
 | [content.md](content.md) | Nguồn nội dung, giấy phép, cách nạp |

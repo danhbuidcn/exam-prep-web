@@ -16,7 +16,7 @@ Built for a small group (≤10 users, in practice 1), on free tiers only
 ## Repository layout
 
 ```text
-web/        Next.js app (UI, API routes, Supabase migrations, backup scripts)
+web/        Next.js app (UI, API routes, Supabase migrations)
 content/    Learning content and build scripts (e.g. vocab A1–B1)
 docs/       Specs, architecture, sprint plans, owner decisions (Vietnamese)
 wip/        One file per task: plan, checklist, result (Vietnamese)
@@ -66,7 +66,7 @@ npx supabase db push --linked          # apply new migrations to the cloud DB
 scripts/deploy.sh                      # deploy to Vercel (from a git-free copy: Hobby blocks other commit authors)
 ```
 
-- Not available in production: local Whisper and file backups. Supabase Free pauses after 7 days without use.
+- Not available in production: local Whisper. Supabase Free pauses after 7 days without use.
 
 ## Common commands
 

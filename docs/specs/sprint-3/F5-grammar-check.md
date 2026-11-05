@@ -18,11 +18,15 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar/check`, `/run`, `/resu
 
 ## Luồng
 
-```text
-Giới thiệu → Bắt đầu với <tầng> → câu 1 … N → Xong cấp · x/N
-  ├─ ≥ 80% → Tiếp tục tầng sau / Dừng và xem bản đồ
-  └─ < 80% → Xem bản đồ
-Bản đồ → "Bắt đầu tại đây" → bài học
+```mermaid
+flowchart TD
+  A(["Giới thiệu"]) --> B["Bắt đầu với tầng đầu"] --> C["Trả lời câu 1…N"]
+  C --> D{"Xong tầng"}
+  D -->|≥ 80%| E{"Chọn"}
+  E -->|Tiếp tục| F["Tầng sau"] --> C
+  E -->|Dừng| G["Bản đồ"]
+  D -->|< 80%| G
+  G --> H["Bắt đầu tại đây"] --> I["Bài học"]
 ```
 
 ## Mô tả

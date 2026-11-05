@@ -19,10 +19,13 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/mock-tests?skill=`, `/toeic/mock-t
 
 ## Luồng
 
-```text
-Tab kỹ năng → đề → Bắt đầu
-  ├─ Nghe/Đọc → Chế độ thi (F6) với đề chọn sẵn
-  └─ Viết/Nói → "Thi cả bài" / "Luyện theo dạng câu"
+```mermaid
+flowchart TD
+  A(["Tab kỹ năng"]) --> B["Chọn đề"] --> C["Bắt đầu"] --> D{"Kỹ năng"}
+  D -->|Nghe / Đọc| E["Chế độ thi · F6, đề chọn sẵn"]
+  D -->|Viết / Nói| F{"Chọn"}
+  F --> G["Thi cả bài"]
+  F --> H["Luyện theo dạng câu"]
 ```
 
 ## Mô tả

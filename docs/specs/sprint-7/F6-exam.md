@@ -24,8 +24,12 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/mock-tests/exam`, `/toeic/exam/<at
 
 ## Luồng
 
-```text
-Chọn đề → phạm vi → Thi thật / Luyện tập → Vào phòng thi → giới thiệu → Nghe → Đọc → Kết quả (F7)
+```mermaid
+flowchart TD
+  A(["Chọn đề"]) --> B["Phạm vi"] --> C{"Chế độ"}
+  C -->|Thi thật| D["Vào phòng thi"]
+  C -->|Luyện tập| D
+  D --> E["Giới thiệu"] --> F["Nghe"] --> G["Đọc"] --> H["Kết quả · F7"]
 ```
 
 ## Mô tả

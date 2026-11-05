@@ -21,7 +21,7 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
 
   it("signup trigger creates a profile and streak row", async () => {
     const svc = admin();
-    const { data: profile } = await svc.from("profiles").select("*").eq("id", a.id).single();
+    const { data: profile } = await svc.from("profiles").select("*").eq("user_id", a.id).single();
     expect(profile?.display_name).toBe(a.email.split("@")[0]);
     expect(profile?.ai_daily_limit).toBe(8);
     const { data: streak } = await svc.from("streaks").select("user_id").eq("user_id", a.id).maybeSingle();
@@ -29,9 +29,9 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
   });
 
   it("user reads own profile but not another user's", async () => {
-    const own = await a.client.from("profiles").select("id").eq("id", a.id);
+    const own = await a.client.from("profiles").select("user_id").eq("user_id", a.id);
     expect(own.data).toHaveLength(1);
-    const other = await a.client.from("profiles").select("id").eq("id", b.id);
+    const other = await a.client.from("profiles").select("user_id").eq("user_id", b.id);
     expect(other.data).toEqual([]);
   });
 
@@ -44,8 +44,8 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
   it("user cannot write rows for another user", async () => {
     const res = await a.client.from("xp_events").insert({ user_id: b.id, kind: "x", amount: 1 });
     expect(res.error).not.toBeNull();
-    await a.client.from("profiles").update({ display_name: "hacked" }).eq("id", b.id);
-    const { data } = await admin().from("profiles").select("display_name").eq("id", b.id).single();
+    await a.client.from("profiles").update({ display_name: "hacked" }).eq("user_id", b.id);
+    const { data } = await admin().from("profiles").select("display_name").eq("user_id", b.id).single();
     expect(data?.display_name).not.toBe("hacked");
     for (const table of ["user_settings", "ielts_profiles", "toeic_profiles"] as const) {
       expect((await a.client.from(table).select("user_id").eq("user_id", b.id)).data).toEqual([]);
@@ -55,7 +55,7 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
   it("user can update own profile but not the AI daily limit", async () => {
     const ok = await a.client.from("ielts_profiles").update({ minutes_per_day: 60 }).eq("user_id", a.id).select("minutes_per_day");
     expect(ok.data?.[0].minutes_per_day).toBe(60);
-    const bad = await a.client.from("profiles").update({ ai_daily_limit: 9999 }).eq("id", a.id);
+    const bad = await a.client.from("profiles").update({ ai_daily_limit: 9999 }).eq("user_id", a.id);
     expect(bad.error).not.toBeNull();
   });
 

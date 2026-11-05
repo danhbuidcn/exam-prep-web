@@ -29,18 +29,52 @@ Thuộc: [Spec tổng](../index.md) · S6.
 
 ## Luồng tổng
 
-```text
-Shadowing: thư viện → bài → nghe từng câu → chạm từ để tra/lưu → ghi âm → so từng từ → % khớp (+10 XP)
-Phát âm: 42 âm → video → luyện 10 từ → ghi ≤ 10 giây → đạt/không + %
-Gia sư: nút nổi / trang Gia sư → hỏi → trả lời chạy dần + thẻ hành động + 2 gợi ý
-Bài học: chọn bài → chat từng phần → bài tập → xong bài (+30 XP)
-Công cụ: dán đề + bài / ghi âm → AI chấm → kết quả như S4 → Lịch sử
-Bài mẫu: tìm → bài band 9 → Vì sao band 9 · cụm từ → Chấm bài của bạn
+### Shadowing
+
+```mermaid
+flowchart TD
+  A["Thư viện"] --> B["Bài"] --> C["Nghe từng câu"] --> D["Chạm từ để tra / lưu"] --> E["Ghi âm"] --> F["So từng từ · % khớp · +10 XP"]
 ```
+
+### Phát âm
+
+```mermaid
+flowchart TD
+  A["42 âm"] --> B["Video"] --> C["Luyện 10 từ"] --> D["Ghi ≤ 10 giây"] --> E["Đạt / không + %"]
+```
+
+### Gia sư
+
+```mermaid
+flowchart TD
+  A["Nút nổi / trang Gia sư"] --> B["Hỏi"] --> C["Trả lời chạy dần + thẻ hành động + 2 gợi ý"]
+```
+
+### Bài học
+
+```mermaid
+flowchart TD
+  A["Chọn bài"] --> B["Chat từng phần"] --> C["Bài tập"] --> D["Xong bài · +30 XP"]
+```
+
+### Công cụ
+
+```mermaid
+flowchart TD
+  A["Dán đề + bài / ghi âm"] --> B["AI chấm"] --> C["Kết quả như S4"] --> D["Lịch sử"]
+```
+
+### Bài mẫu
+
+```mermaid
+flowchart TD
+  A["Tìm"] --> B["Bài band 9"] --> C["Vì sao band 9 · cụm từ"] --> D["Chấm bài của bạn"]
+```
+
 
 ## Thiết kế
 
-- [DB](design/db.md)
+- DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị
 

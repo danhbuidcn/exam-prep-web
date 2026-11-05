@@ -8,7 +8,7 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/error-log`, `?tab=map`, `?tab=ws`.
 
 ## Logic
 
-- Nộp bài → câu sai hoặc trống tính từ `attempts.answers` + đề (không có bảng riêng, xem [db.md](design/db.md)).
+- Nộp bài → câu sai hoặc trống tính từ `attempts.answers` + đề (không có bảng riêng, xem [db-personal.md](../architecture/db-personal.md)).
 - Tự gán lý do (theo luật, không AI), xét lần lượt:
 
 | # | Điều kiện | Lý do |
@@ -23,10 +23,13 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/error-log`, `?tab=map`, `?tab=ws`.
 
 ## Luồng
 
-```text
-Nộp bài → ghi câu sai + lý do → Nhật ký lỗi
-  → Đổi lý do · Xem bài làm · Luyện lại phần
-  → Bản đồ paraphrase → Lưu vào ôn từ vựng (S3)
+```mermaid
+flowchart TD
+  A(["Nộp bài"]) --> B["Ghi câu sai + lý do"] --> C["Nhật ký lỗi"]
+  C --> D["Đổi lý do"]
+  C --> E["Xem bài làm"]
+  C --> F["Luyện lại phần"]
+  C --> G["Bản đồ paraphrase"] --> H["Lưu vào ôn từ vựng · S3"]
 ```
 
 ## Mô tả

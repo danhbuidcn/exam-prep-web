@@ -67,6 +67,10 @@ Mô tả theo band làm tròn xuống: 9 Thành thạo · 8 Rất tốt · 7 T�
 
 ## Luồng
 
-```text
-Nộp → chấm từng câu → điểm thô → (cả đề) đổi band → CEFR → XP → ghi câu sai (F7)
+```mermaid
+flowchart TD
+  A(["Nộp"]) --> B["Chấm từng câu"] --> C["Điểm thô"] --> D{"Cả đề?"}
+  D -->|Có| E["Đổi band"] --> F["CEFR"] --> G["XP"]
+  D -->|Không| G
+  G --> H["Ghi câu sai · F7"]
 ```

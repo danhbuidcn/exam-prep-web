@@ -34,8 +34,9 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/tools`, `/ielts/tools/[tool]`, `/i
 
 ## Luồng
 
-```text
-/ielts/tools → chọn công cụ → nhập → Chấm / Viết bài mẫu → kết quả → Lịch sử
+```mermaid
+flowchart TD
+  A(["/ielts/tools"]) --> B["Chọn công cụ"] --> C["Nhập"] --> D["Chấm / Viết bài mẫu"] --> E["Kết quả"] --> F["Lịch sử"]
 ```
 
 ## Mô tả

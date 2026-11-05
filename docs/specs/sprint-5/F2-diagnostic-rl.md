@@ -30,8 +30,9 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/diagnostic`, `/ielts/diagnostic/ru
 
 ## Luồng
 
-```text
-Giới thiệu → Bắt đầu → 3 testlet Đọc → 3 testlet Nghe → Kết quả → Cập nhật lộ trình → /ielts/plan
+```mermaid
+flowchart TD
+  A(["Giới thiệu"]) --> B["Bắt đầu"] --> C["3 testlet Đọc"] --> D["3 testlet Nghe"] --> E["Kết quả"] --> F["Cập nhật lộ trình"] --> G["/ielts/plan"]
 ```
 
 ## Mô tả

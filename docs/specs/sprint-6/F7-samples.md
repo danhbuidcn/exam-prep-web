@@ -14,8 +14,9 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/samples`, `/ielts/samples/[slug]`.
 
 ## Luồng
 
-```text
-Danh sách → lọc / tìm → Đọc bài → Vì sao band 9 → cụm từ (Hiện / Lưu) → Chấm bài của bạn
+```mermaid
+flowchart TD
+  A(["Danh sách"]) --> B["Lọc / tìm"] --> C["Đọc bài"] --> D["Vì sao band 9"] --> E["Cụm từ · Hiện / Lưu"] --> F["Chấm bài của bạn"]
 ```
 
 ## Mô tả

@@ -18,8 +18,9 @@ Thuộc: [Sprint 5](index.md). Khối dùng chung ở Dashboard và `/ielts/plan
 
 ## Luồng
 
-```text
-Mở Dashboard → BẮT ĐẦU TỪ ĐÂY → Bắt đầu → làm bài → việc tự xong → việc tiếp theo
+```mermaid
+flowchart TD
+  A(["Mở Dashboard"]) --> B["BẮT ĐẦU TỪ ĐÂY"] --> C["Bắt đầu"] --> D["Làm bài"] --> E["Việc tự xong"] --> F["Việc tiếp theo"]
 ```
 
 ## Mô tả

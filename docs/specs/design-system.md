@@ -1,22 +1,26 @@
 # Design system
 
-Giá trị token: `web/src/app/globals.css`. Chỉ dùng token, không viết mã màu hay px rời. Mockup: [S1](sprint-1/design/mockups.html).
+Cùng phong cách với Daynest (bộ màu Bạc hà, nền ấm, bo tròn); font giữ Be Vietnam Pro. Bảng token dưới đây là nguồn duy nhất: `web/src/app/globals.css` và CSS mockup lấy giá trị từ đây. Chỉ dùng token, không viết mã màu hay px rời; mockup chạy `tools/check-tokens.sh` trước khi báo xong. Mockup: [S1 demo](sprint-1/design/demo/index.html).
 
 ## Màu
 
-| Token | Dùng cho |
-| --- | --- |
-| `background` · `foreground` | Nền trang · chữ chính |
-| `card` | Thẻ, popover |
-| `primary` (teal) | Điểm nhấn duy nhất: nút chính, mục đang chọn, link |
-| `muted` · `muted-foreground` | Nền phụ · chữ phụ |
-| `secondary` / `accent` | Nút phụ, hover |
-| `border` · `input` · `ring` | Viền · viền ô nhập · viền focus |
-| `destructive` | Chỉ lỗi và hành động nguy hiểm |
-| `sidebar` | Nền thanh bên |
-| `skill-l` sky · `skill-r` violet · `skill-w` amber · `skill-s` rose | Chỉ cho kỹ năng L/R/W/S (từ S2) |
-| `hl-yellow` `hl-green` `hl-pink` `hl-blue` | Tô sáng bài đọc (S2) |
-| `success` · `warning` | Đúng/sai, cảnh báo; chuỗi ngày `amber-500` |
+| Token | Sáng | Tối | Dùng cho |
+| --- | --- | --- | --- |
+| `background` | `#FAF8F5` | `#1B1A1E` | Nền trang |
+| `foreground` | `#2F2D33` | `#F2EFEA` | Chữ chính |
+| `card` | `#FFFFFF` | `#25232A` | Thẻ, popover |
+| `primary` | `#5BBE98` | `#5BBE98` | Nền nút chính, mục chọn, công tắc bật. Chữ trên nền này dùng `primary-foreground` |
+| `primary-foreground` | `#2F2D33` | `#1B1A1E` | Chữ trên `primary` (chữ tối, vì trắng trên mint chỉ 2,2:1) |
+| `primary-text` | `#2B7A5C` | `#7FD1B0` | Chữ, icon, link màu nhấn (đạt ≥ 4,5:1) |
+| `muted` · `muted-foreground` | `#F1ECE5` · `#6B6672` | `#2F2C34` · `#A8A3B0` | Nền phụ · chữ phụ |
+| `secondary` | `#F6F2EC` | `#2F2C34` | Nút phụ, hover |
+| `sidebar` | `#F4F0E9` | `#211F25` | Nền thanh bên |
+| `border` · `input` | `#EFEAE3` · `#D9D2C8` | `#3A3640` · `#4A4650` | Viền · viền ô nhập |
+| `ring` | = `primary` | = `primary` | Viền focus |
+| `destructive` | `#C2413F` | `#F28B8D` | Chỉ lỗi và hành động nguy hiểm |
+| `success` · `warning` | `#15803D` · `#B45309` | `#4ADE80` · `#FBBF24` | Đúng/sai, cảnh báo; chuỗi ngày `amber-500` |
+| `skill-l` sky · `skill-r` violet · `skill-w` amber · `skill-s` rose | | | Chỉ cho kỹ năng L/R/W/S (từ S2) |
+| `hl-yellow` `hl-green` `hl-pink` `hl-blue` | | | Tô sáng bài đọc (S2) |
 
 Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế độ.
 
@@ -24,8 +28,8 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 
 - Font **Be Vietnam Pro** (400–700). Số liệu: `tabular-nums`.
 - Cỡ: `text-2xl` tiêu đề trang · `text-lg` tiêu đề thẻ · `text-base` nội dung · `text-sm` menu, nhãn · `text-xs` chip, chú thích.
-- Khoảng cách bước 4px. Lề trang 16 (mobile) / 32. Nội dung `max-w-5xl`.
-- Bo: `--radius` 10px. Bóng: chỉ `shadow-sm`.
+- Khoảng cách bước 4px. Lề trang 16 (mobile) / 32. Nội dung rộng hết vùng bên phải menu, không đặt chiều rộng tối đa.
+- Bo: thẻ 20 · nút, ô nhập 16 · hộp thoại 24 · chip 999. Bóng nhẹ: `0 4 12 rgba(47,45,51,0.06)`.
 - Icon **lucide-react**, cỡ 16 / 20 / 40. Nút icon có `aria-label`.
 
 ## Bố cục
@@ -33,8 +37,9 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Vùng | Quy tắc |
 | --- | --- |
 | Thanh bên | 256px, từ ≥ 1024px; 3 nhóm Học tập · Luyện tập · Tiện ích |
-| < 1024px | ☰ mở sheet trái 288px |
-| Header | Cao 56, dính đầu: ☰ + IELTS/TOEIC · chuỗi, XP, cấp (ẩn < 640px), VI/EN, sáng/tối, ⚙ |
+| 768–1023px | ☰ mở sheet trái 288px |
+| < 768px | Thanh tab dưới cao 64: 4 tab + "Thêm" (hộp thoại giữa màn, lưới 3 cột) · header: chọn chương trình / `‹` · tên màn giữa · ảnh đại diện |
+| Header | Cao 56, dính đầu: ☰ (< 1024px) + IELTS/TOEIC · chuỗi, XP, cấp (ẩn < 640px) · ảnh đại diện (menu Tài khoản, Cài đặt, Đăng xuất). Không có icon ⚙ |
 
 ## Responsive
 
@@ -44,7 +49,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Tablet | 768px | 768–1023px | 1–2 cột, ☰ menu, lề 24 |
 | Máy tính | 1440px | ≥ 1024px | Thanh bên 256px, lề 32 |
 
-- Mỗi màn có mockup 3 file: `sprint-N/design/mockups/<màn>-mobile.html`, `<màn>-tablet.html`, `<màn>-desktop.html`.
+- Mockup mỗi sprint là 1 demo bấm được `sprint-N/design/demo/index.html`, có ô chọn 3 thiết bị; link `#/<route>?d=mobile|tablet|desktop`. Bố cục theo bề rộng khung (container query).
 - Không cuộn ngang ở cả 3 chiều rộng. Vùng bấm ≥ 44px.
 - Ảnh chụp và test bấm thử làm đủ 3 loại máy × sáng/tối.
 
@@ -52,9 +57,9 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 
 | Thành phần | Mô tả |
 | --- | --- |
-| Thẻ | `card`, viền, bo `xl`, padding 16–24 |
+| Thẻ | `card`, viền, bo 20, padding 16–24 |
 | Chip | Cao 24, bo `full`, nền `primary/10`, chữ `primary` |
-| Nút | Chính `primary` cao 36 · phụ `secondary`/outline · ghost · nguy hiểm `destructive/10` |
+| Nút | Chính `primary` + chữ `primary-foreground` 700, cao 48 · phụ `secondary`/outline · ghost · nguy hiểm `destructive/10` |
 | Công tắc nhóm | Nền `muted`; mục chọn nền `card` + chữ `primary` |
 | Vòng tiến độ | SVG 48–96, nét 6, % ở giữa |
 | Huy hiệu band | Nền màu kỹ năng 15%; band tổng nền `primary/10`; dưới sàn ghi "< 4.0" |
@@ -67,7 +72,12 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Thanh bước | Cao 6, nhãn "Bước n/N" |
 | Thẻ đăng nhập | Giữa trang, rộng 400 |
 | Dòng cảnh báo | Nền `warning/15` + icon |
-| Ô nhập | Cao 36; lỗi viền `destructive` + dòng lỗi `text-xs` bên dưới |
+| Ô nhập | Cao 48; lỗi viền `destructive` + dòng lỗi `text-xs` bên dưới |
+| Ô chọn | Không dùng `<select>` gốc. Nút giá trị + mũi tên (cao 48) · máy tính/tablet: danh sách thả xuống bo 16, bóng nhẹ, mục cao 44, chữ 15 · điện thoại: hộp thoại giữa màn, mục cao 52 · mục chọn nền `primary/10` + ✓ bên phải · ↑↓ chọn, Esc đóng |
+| Ô giờ | Tự nhập `HH:MM`, bàn phím số, tự thêm `:` |
+| Hộp thoại giữa màn | Nền mờ · hộp `card` bo 24, rộng màn − 32 (≥ 768px: 480) · đầu hộp: Huỷ/Đóng · tiêu đề · Xong · nội dung dài cuộn trong hộp |
+| Danh sách cài đặt (điện thoại) | Nhãn nhóm chữ hoa nhỏ ngoài thẻ · thẻ bo 20 · dòng cao 56: ô icon 36 bo 10 nền `primary/10` + nhãn + giá trị + `›` (hoặc công tắc) · bấm → hộp thoại sửa, lưu ngay |
+| Toast (điện thoại) | Viên thuốc nền `foreground`, chữ `background`, ở đáy trên thanh tab |
 
 ## Câu chữ
 

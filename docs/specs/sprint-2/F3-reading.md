@@ -23,8 +23,9 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/reading/[id]` (tham số như F2).
 
 ## Luồng
 
-```text
-Vào bài → đọc bên trái, trả lời bên phải → gắn cờ câu cần xem lại → Nộp → Kết quả (F5)
+```mermaid
+flowchart TD
+  A(["Vào bài"]) --> B["Đọc trái · trả lời phải"] --> C["Gắn cờ câu cần xem lại"] --> D["Nộp"] --> E["Kết quả · F5"]
 ```
 
 ## Mô tả

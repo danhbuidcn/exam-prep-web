@@ -39,7 +39,7 @@ export async function awardXp(
   const streak = nextStreak(await getStreak(), new Date(), profile.timezone);
   const { error: streakError } = await client
     .from("streaks")
-    .upsert({ user_id: userId, ...streak });
+    .upsert({ user_id: userId, ...streak }, { onConflict: "user_id" });
   if (streakError) throw streakError;
 
   const total = await totalXp();

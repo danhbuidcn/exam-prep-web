@@ -25,8 +25,12 @@ Mỗi câu xử lý ngay khi tải lên:
 
 ## Luồng
 
-```text
-Ghi câu → kiểm im lặng → whisper → đếm từ → số đo → (hết câu) → AI chấm → Kết quả
+```mermaid
+flowchart TD
+  A(["Ghi câu"]) --> B["Kiểm im lặng"] --> C["Whisper"] --> D["Đếm từ"] --> E["Số đo"]
+  E --> F{"Hết câu?"}
+  F -->|Chưa| A
+  F -->|Rồi| G["AI chấm"] --> H["Kết quả"]
 ```
 
 ## Mô tả

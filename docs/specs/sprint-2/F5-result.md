@@ -13,9 +13,12 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/{listening|reading}/[id]/result?at
 
 ## Luồng
 
-```text
-Kết quả → lọc câu sai → Vì sao → Chỉ chỗ đáp án
-        → Luyện lại Part N / Làm lại / Hỏi Gia sư AI (S6)
+```mermaid
+flowchart TD
+  A(["Kết quả"]) --> B["Lọc câu sai"] --> C["Vì sao"] --> D["Chỉ chỗ đáp án"]
+  D --> E["Luyện lại Part N"]
+  D --> F["Làm lại"]
+  D --> G["Hỏi Gia sư AI · S6"]
 ```
 
 ## Mô tả

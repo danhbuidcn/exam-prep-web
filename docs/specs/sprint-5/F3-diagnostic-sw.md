@@ -15,8 +15,9 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/diagnostic/sw`, `/sw/run`, `/sw/re
 
 ## Luồng
 
-```text
-Giới thiệu → Viết Task 2 → Nộp (AI chấm) → Nói P1–3 → tự nộp → Kết quả
+```mermaid
+flowchart TD
+  A(["Giới thiệu"]) --> B["Viết Task 2"] --> C["Nộp · AI chấm"] --> D["Nói P1–3"] --> E["Tự nộp"] --> F["Kết quả"]
 ```
 
 ## Mô tả

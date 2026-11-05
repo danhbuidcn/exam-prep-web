@@ -25,11 +25,14 @@ Thuộc: [Sprint 1](index.md).
 
 ## Luồng
 
-```text
-Xong việc → awardXp → cộng XP → cập nhật chuỗi → huy hiệu mới? → thông báo + toast
+```mermaid
+flowchart TD
+  A(["Xong việc"]) --> B["awardXp"] --> C["Cộng XP"] --> D["Cập nhật chuỗi"] --> E{"Huy hiệu mới?"}
+  E -->|Có| F["Thông báo + toast"]
+  E -->|Không| G(["Xong"])
 ```
 
 ## Mô tả
 
 - Header: 🔥 chuỗi · ✦ XP · "Cấp n".
-- Toast huy hiệu: mockup #8.
+- Toast huy hiệu: màn #8 trong [screens.md](design/screens.md).

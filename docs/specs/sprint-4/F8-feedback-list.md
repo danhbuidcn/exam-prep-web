@@ -13,9 +13,10 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback` · tab "Viết & Nói" �
 
 ## Luồng
 
-```text
-/ielts/feedback → lọc → bấm thẻ → trang kết quả (F3 / F5)
-Nhật ký lỗi → Viết & Nói → lỗi lặp → Luyện ngay
+```mermaid
+flowchart TD
+  A(["/ielts/feedback"]) --> B["Lọc"] --> C["Bấm thẻ"] --> D["Trang kết quả · F3 / F5"]
+  E(["Nhật ký lỗi"]) --> F["Viết & Nói"] --> G["Lỗi lặp"] --> H["Luyện ngay"]
 ```
 
 ## Mô tả
