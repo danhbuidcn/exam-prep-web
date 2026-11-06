@@ -31,13 +31,13 @@ flowchart TD
 
 **Màn `/ielts/mock-tests`** (trên → dưới):
 
-- Tiêu đề "Đề thi thử" + nút: Chế độ thi · Theo chủ đề · Theo dạng đề · Lịch sử.
+- Tiêu đề trang + **5 tab cố định ở góc phải**: Đề thi thử · Chế độ thi · Theo chủ đề · Theo dạng đề · Lịch sử. Dãy tab giống nhau trên cả 5 trang, tab đang mở được tô; bấm tab nào sang thẳng trang đó (không có nút "← Quay lại").
 - Tab: Reading · Listening · Writing · Speaking (W/S: "Sắp có" tới S4).
 - Thẻ **Đang làm dở**: tên đề, "đã làm x/40 câu", **Tiếp tục** / **Làm lại**. Không có → "Không có bài nào đang làm dở".
 - Thẻ **Đề ngẫu nhiên** + Bắt đầu.
 - Reading: công tắc Academic / General (mặc định theo hồ sơ).
 - Lọc nguồn đề, có đếm.
-- Thẻ đề: tên bộ, Test N, "40 câu · 32 phút" (L) / "40 câu · 60 phút" (R), nhãn "Mới" / "Đang làm dở" / "Đã luyện k/4 phần".
+- Thẻ đề: tên bộ, Test N, "40 câu · 32 phút" (L) / "40 câu · 60 phút" (R), nhãn "Mới" / "Đang làm dở" / "Đã luyện k/4 phần" (L) hoặc "k/3 phần" (R).
 
 **Hộp phạm vi:**
 

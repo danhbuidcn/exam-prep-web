@@ -56,3 +56,17 @@ Số liệu band, CEFR, route, luồng khớp nhau. Lệch / thiếu:
 - [sprint-2/index.md](../docs/specs/sprint-2/index.md): thêm link Màn hình + mockup. [design-system.md](../docs/specs/design-system.md): thêm giá trị màu skill / hl / exam.
 - Đã sửa docs theo bước 2 (Listening 32 phút, tên lý do F7, thoát F6, đề ngẫu nhiên F1).
 - Còn lại cho bạn: xem mockup, góp ý. Chưa commit.
+
+## Vòng 2 (2026-11-06): bảng số câu cho đề 120 câu + nút cờ (owner: "ok")
+
+Gốc: owner thấy 40 ô số ok, nhưng 120 câu thì tràn; nút cờ chưa rõ để làm gì.
+
+- [x] 1. F2: ghi rule bảng số câu theo phần (hiện câu của phần đang mở, chip các phần khác, "Xem tất cả") + rule nút cờ (bấm → tô cam + toast; nút "Đã đánh dấu N" nhảy tới câu đánh dấu kế tiếp; hộp nộp bài nhắc số câu đánh dấu; không ảnh hưởng điểm). F3 dẫn link.
+- [x] 2. Mockup: thanh đáy theo phần + chip + bảng "Xem tất cả"; nút cờ có chữ gợi ý, toast, nút "Đã đánh dấu N"
+- [x] 3. Màn mẫu 120 câu (`?big=1`) chỉ để xem bố cục; thêm vào `D.SCREENS`
+- [x] 5. Chạy `/tmp/s2smoke.js`, chụp lại ảnh màn làm bài, cập nhật screens.md
+- [x] 4b. (owner, giữa chừng) 5 nút góc phải màn Đề thi thử thành tab cố định: Đề thi thử · Chế độ thi · Theo chủ đề · Theo dạng đề · Lịch sử. Bấm tab nào thì sang trang đó, dãy tab không đổi. Ghi vào F1 + screens.md.
+
+**Kết quả vòng 2 (2026-11-06):** F2 + F3 + F1 sửa; mockup: thanh số câu theo phần + Xem tất cả + cờ (toast, viền cam, nút "Đã đánh dấu N"), 5 tab cố định, huy hiệu "9–10" hết tràn. `s2smoke.js` ALL OK. Chụp lại ảnh các màn Đề thi thử/Chế độ thi/Làm bài + 2 màn mới (`listening-big*`). Chưa commit.
+
+**Vòng 3 (2026-11-06):** bỏ dòng chú thích trong bảng "Xem tất cả". Footer điện thoại gọn còn 2 hàng (trước 3): hàng 1 `‹ Part · số câu ›` + cờ (chỉ icon + số) + "Tất cả"; hàng 2 các ô số, ô câu chưa làm đầu tiên có viền đậm để biết làm tiếp ở đâu. Ẩn hàng chip các phần khác trên điện thoại (đổi phần bằng ‹ ›, hoặc "Tất cả"). Máy tính/tablet giữ nguyên. `s2smoke.js` ALL OK; ảnh `listening*`, `reading*` đã chụp lại.

@@ -13,6 +13,8 @@
     ['#/ielts/mock-tests?view=history', 'Lịch sử'],
     ['#/ielts/listening/m1t1', 'Làm Listening (cả đề)'],
     ['#/ielts/listening/m1t1?parts=1&feedback=instant', 'Luyện 1 Part (kiểm tra ngay)'],
+    ['#/ielts/listening/m1t1?big=1', 'Làm bài · thanh số câu đề 120 câu'],
+    ['#/ielts/listening/m1t1?big=1&grid=1', 'Làm bài · bảng Xem tất cả (120 câu)'],
     ['#/ielts/listening/m1t1?ask=submit', 'Hộp nộp thiếu câu'],
     ['#/ielts/listening/m1t1?ask=exit', 'Hộp thoát giữa chừng'],
     ['#/ielts/reading/m1t1', 'Làm Reading'],

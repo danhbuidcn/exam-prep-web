@@ -84,15 +84,19 @@
   }
 
   // ═══ F1 · Danh sách đề ═══
+  // 5 tab cố định ở góc phải, giống nhau trên cả 5 trang; chỉ tab đang mở được tô
+  function hubNav(on) {
+    var items = [['mock', 'Đề thi thử', '#/ielts/mock-tests'], ['exam', 'Chế độ thi', '#/ielts/exam'], ['topic', 'Theo chủ đề', '#/ielts/mock-tests?view=topic'], ['type', 'Theo dạng đề', '#/ielts/mock-tests?view=type'], ['history', 'Lịch sử', '#/ielts/mock-tests?view=history']];
+    return '<nav class="seg s2hubnav" aria-label="Đề thi thử">' + items.map(function (i) { return '<a class="segb ' + (i[0] === on ? 'on' : '') + '"' + (i[0] === on ? ' aria-current="page"' : '') + ' href="' + i[2] + '">' + i[1] + '</a>'; }).join('') + '</nav>';
+  }
   function tabKind(q) { return q.tab === 'listening' ? 'L' : q.tab === 'writing' ? 'W' : q.tab === 'speaking' ? 'S' : 'R'; }
   function hub(q) {
     var kind = tabKind(q), tab = q.tab || 'reading', st = A.S.s2;
-    var acts = '<a class="btn out sm" href="#/ielts/exam">' + ic('Đề thi thử', 16) + 'Chế độ thi</a>' +
-      '<a class="btn out sm" href="#/ielts/mock-tests?view=topic">Theo chủ đề</a><a class="btn out sm" href="#/ielts/mock-tests?view=type">Theo dạng đề</a><a class="btn out sm" href="#/ielts/mock-tests?view=history">Lịch sử</a>';
+    var acts = hubNav('mock');
     var title = 'Đề thi thử';
-    if (q.view === 'history') return page('Lịch sử làm bài', '<a class="btn out sm" href="#/ielts/mock-tests">← Danh sách đề</a>', historyView());
-    if (q.view === 'topic') return page('Luyện theo chủ đề', '<a class="btn out sm" href="#/ielts/mock-tests">← Danh sách đề</a>', topicView());
-    if (q.view === 'type') return page('Luyện theo dạng đề', '<a class="btn out sm" href="#/ielts/mock-tests">← Danh sách đề</a>', typeView(kind === 'L' ? 'L' : 'R'));
+    if (q.view === 'history') return page('Lịch sử làm bài', hubNav('history'), historyView());
+    if (q.view === 'topic') return page('Luyện theo chủ đề', hubNav('topic'), topicView());
+    if (q.view === 'type') return page('Luyện theo dạng đề', hubNav('type'), typeView(kind === 'L' ? 'L' : 'R'));
     var tabs = linkSeg([['reading', 'Reading'], ['listening', 'Listening'], ['writing', 'Writing'], ['speaking', 'Speaking']], tab, function (k) { return '#/ielts/mock-tests?tab=' + k; });
     if (kind === 'W' || kind === 'S') {
       return page(title, acts, '<div class="s2bar">' + tabs + '</div><div class="card s2soon"><div class="soon">' + ic('hammer', 40) + '<h2>' + SK[kind] + '</h2><p class="big">Sắp có</p><p class="desc">Tính năng này đang được xây dựng.</p></div></div>');
@@ -152,9 +156,10 @@
     if (p[0] !== 'ielts') return '';
     if (p[1] === 'mock-tests' && q.scope) return scopeDlg(q);
     if (p[1] === 'mock-tests' && q.redo) return dlg('Làm lại đề này từ đầu?', '<p class="desc">Bài làm dở sẽ bị xoá, không hoàn tác.</p><div class="s2dact"><button type="button" class="btn out" data-act="s2:close">Giữ bài làm</button><button type="button" class="btn dng" data-act="s2:redoyes">Xoá &amp; làm lại</button></div>');
+    if ((p[1] === 'listening' || p[1] === 'reading') && p[3] !== 'result' && (q.grid === '1' || (u.take && u.take.grid))) { return gridSheet(takeState(p[1] === 'listening' ? 'L' : 'R', p[2], q, false), !!q.big); }
     if ((p[1] === 'listening' || p[1] === 'reading') && q.ask === 'submit') {
       var left = 40 - (u.take ? Object.keys(u.take.ans).length : 14);
-      return dlg('Nộp bài?', '<p class="desc">Nộp bài khi còn <b>' + left + '</b> câu chưa trả lời? Câu trống tính sai, không sửa được sau khi nộp.</p><div class="s2dact"><button type="button" class="btn out" data-act="s2:close">Tiếp tục làm</button><button type="button" class="btn pri" data-act="s2:submityes">Vẫn nộp</button></div>');
+      return dlg('Nộp bài?', '<p class="desc">Nộp bài khi còn <b>' + left + '</b> câu chưa trả lời? Câu trống tính sai, không sửa được sau khi nộp.</p>' + (u.take && flaggedList(u.take).length ? '<p class="desc s2fln">Bạn còn ' + flaggedList(u.take).length + ' câu đánh dấu xem lại: ' + flaggedList(u.take).join(', ') + '</p>' : '') + '<div class="s2dact"><button type="button" class="btn out" data-act="s2:close">Tiếp tục làm</button><button type="button" class="btn pri" data-act="s2:submityes">Vẫn nộp</button></div>');
     }
     if ((p[1] === 'listening' || p[1] === 'reading') && q.ask === 'exit') {
       return dlg('Rời khỏi bài thi này?', '<p class="desc">Bài dở sẽ không được chấm, bạn có thể làm tiếp sau.</p><div class="s2dact"><button type="button" class="btn out" data-act="s2:close">Ở lại</button><button type="button" class="btn dng" data-act="s2:exityes">Thoát</button></div>');
@@ -185,14 +190,62 @@
   }
 
   // ═══ F2 + F3 · Làm bài ═══
+  // Thanh số câu theo phần (F2): chỉ hiện câu của phần đang mở; phần khác thu thành chip
+  function gridModel(st, big) {
+    var ps = [], i, p, nums, n;
+    if (big) {
+      for (p = 1; p <= 12; p++) { nums = []; for (i = 1; i <= 10; i++) { n = (p - 1) * 10 + i; nums.push({ n: n, k: n, done: n <= 24 || n % 9 === 0, flag: n === 8 || n === 58 || n === 97 }); } ps.push({ n: p, lo: (p - 1) * 10 + 1, hi: p * 10, nums: nums }); }
+      return ps;
+    }
+    st.parts.forEach(function (pn) {
+      nums = [];
+      flat(st.skill).forEach(function (o) {
+        if (o.part !== pn) return;
+        (o.q.pair || [o.q.n]).forEach(function (nn) { nums.push({ n: nn, k: qid(o.q), done: isAnswered(st, qid(o.q)), flag: !!st.flags[qid(o.q)] }); });
+      });
+      ps.push({ n: pn, lo: nums[0].n, hi: nums[nums.length - 1].n, nums: nums });
+    });
+    return ps;
+  }
+  function numBtn(x, partN, cur, next) {
+    return '<button type="button" class="s2num' + (x.done ? ' done' : '') + (cur ? ' cur' : '') + (next ? ' next' : '') + (x.flag ? ' flag' : '') + '" data-act="s2:jump" data-n="' + x.n + '" data-part="' + partN + '" aria-label="Câu ' + x.n + (x.flag ? ', đã đánh dấu' : '') + '">' + x.n + '</button>';
+  }
+  function gridBar(st, big) {
+    var ps = gridModel(st, big), cur = big ? st.bigPart : st.part, lab = st.skill === 'L' ? 'Part ' : 'Passage ';
+    var cp = ps.filter(function (p) { return p.n === cur; })[0] || ps[0], flagged = 0;
+    var nxt = cp.nums.filter(function (x) { return !x.done; })[0];
+    ps.forEach(function (p) { p.nums.forEach(function (x) { if (x.flag) flagged++; }); });
+    var others = ps.filter(function (p) { return p !== cp; }).map(function (p) {
+      var d = p.nums.filter(function (x) { return x.done; }).length;
+      return '<button type="button" class="s2gchip' + (d === p.nums.length ? ' full' : '') + '" data-act="s2:gpart" data-to="' + p.n + '">' + lab + p.n + ' · ' + d + '/' + p.nums.length + '</button>';
+    }).join('');
+    return '<footer class="s2gridbar" aria-label="Thanh số câu"><div class="s2grow">' +
+      '<div class="s2gnav"><button type="button" class="s2gb" data-act="s2:gpart" data-d="-1" aria-label="Phần trước">' + ic('chevl', 16) + '</button><b>' + lab + cp.n + ' · ' + cp.lo + '–' + cp.hi + '</b><button type="button" class="s2gb" data-act="s2:gpart" data-d="1" aria-label="Phần sau">' + ic('chev', 16) + '</button></div>' +
+      '<div class="s2gnums">' + cp.nums.map(function (x) { return numBtn(x, cp.n, true, x === nxt); }).join('') + '</div>' +
+      '<div class="s2gact"><button type="button" class="btn out sm s2gflag" data-act="s2:flagnext"' + (flagged ? '' : ' disabled') + ' title="Nhảy tới câu bạn đã đánh dấu">' + ic('flag', 14) + '<span><span class="s2lbl">Đã đánh dấu </span>' + flagged + '</span></button>' +
+      '<button type="button" class="btn out sm" data-act="s2:gridall"><span class="s2lbl">Xem tất cả</span><span class="s2m">Tất cả</span></button></div></div>' +
+      (others ? '<div class="s2gother" aria-label="Các phần khác">' + others + '</div>' : '') + '</footer>';
+  }
+  function gridSheet(st, big) {
+    var ps = gridModel(st, big), lab = st.skill === 'L' ? 'Part ' : 'Passage ', tot = 0, dn = 0, fl = 0;
+    var body = ps.map(function (p) {
+      p.nums.forEach(function (x) { tot++; if (x.done) dn++; if (x.flag) fl++; });
+      return '<div class="s2gs"><b>' + lab + p.n + ' · ' + p.lo + '–' + p.hi + '</b><div class="s2gnums">' + p.nums.map(function (x) { return numBtn(x, p.n, false); }).join('') + '</div></div>';
+    }).join('');
+    return dlg('Tất cả câu hỏi', '<p class="hint">Đã làm ' + dn + '/' + tot + ' · Đã đánh dấu ' + fl + '</p><div class="s2gall">' + body + '</div>');
+  }
+  function flaggedList(st) {
+    return gridModel(st, false).reduce(function (a, p) { return a.concat(p.nums.filter(function (x) { return x.flag; }).map(function (x) { return x.n; })); }, []);
+  }
+
   var CLOCK = { Lfull: ['32:00', '24:18'], Rfull: ['60:00', '46:05'], practice: ['00:00', '04:12'], exam: ['60:00', '41:10'] };
   function takeState(skill, id, q, exam) {
-    var key = [skill, id, q.parts || '', q.feedback || '', exam ? 'x' : ''].join('|');
+    var key = [skill, id, q.parts || '', q.feedback || '', exam ? 'x' : '', q.big || ''].join('|');
     if (!u.take || u.take.key !== key) {
       var all = flat(skill), pre = q.feedback === 'instant' ? 3 : 14, ans = {}, got = 0;
       all.forEach(function (o) { if (got >= pre) return; ans[qid(o.q)] = o.q.kind === 'choice2' ? o.q.ans.split(',') : o.q.ans; got += o.q.pair ? 2 : 1; });
       var np = content(skill).parts.length, parts = q.parts ? q.parts.split(',').map(Number) : (function () { var r = []; for (var i = 1; i <= np; i++) r.push(i); return r; })();
-      u.take = { key: key, skill: skill, id: id, exam: !!exam, ans: ans, flags: { 5: true }, part: parts[0], parts: parts, practice: !!q.parts, fb: q.feedback || '', checked: {}, script: true, tab: 'passage', sel: null, hl: { B: skill === 'R' }, expl: null, note: false };
+      u.take = { key: key, skill: skill, id: id, exam: !!exam, ans: ans, flags: { 5: true }, part: parts[0], parts: parts, practice: !!q.parts, fb: q.feedback || '', checked: {}, script: true, tab: 'passage', sel: null, hl: { B: skill === 'R' }, expl: null, note: false, grid: false, bigPart: 3 };
     }
     return u.take;
   }
@@ -224,8 +277,8 @@
   function qBlock(o, st) {
     var q = o.q, k = qid(q), chk = st.checked[k], ok = chk && isCorrect(q, st.ans[k]);
     var fbk = chk ? '<div class="s2fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? '✓ Đúng' : '✗ Chưa đúng · Đáp án: ' + esc(ansText(q, q.kind === 'choice2' ? q.ans : q.ans))) + '</b><p><em>Vì sao:</em> ' + esc(q.loc) + '</p></div>' : '';
-    return '<div class="s2q' + (chk ? (ok ? ' ok' : ' bad') : '') + '" id="q' + k + '"><span class="s2n">' + q.n + '</span><div class="s2qb"><p class="s2qt">' + esc(q.text) + '</p>' + qCtl(q, st, !!chk) + fbk + '</div>' +
-      '<button type="button" class="s2flag' + (st.flags[k] ? ' on' : '') + '" data-act="s2:flag" data-q="' + k + '" aria-label="Gắn cờ câu ' + q.n + '">' + ic('flag', 16) + '</button></div>';
+    return '<div class="s2q' + (chk ? (ok ? ' ok' : ' bad') : '') + (st.flags[k] ? ' flagged' : '') + '" id="q' + k + '"><span class="s2n">' + q.n + '</span><div class="s2qb"><p class="s2qt">' + esc(q.text) + '</p>' + qCtl(q, st, !!chk) + fbk + '</div>' +
+      '<button type="button" class="s2flag' + (st.flags[k] ? ' on' : '') + '" data-act="s2:flag" data-q="' + k + '" aria-pressed="' + !!st.flags[k] + '" aria-label="Đánh dấu câu ' + q.n + ' để xem lại" title="Đánh dấu để xem lại"><span class="s2fi">' + ic('flag', 16) + '</span><small>' + (st.flags[k] ? 'Đã đánh dấu' : 'Đánh dấu') + '</small></button></div>';
   }
   function take(skill, id, q, exam) {
     var st = takeState(skill, id, q, exam), c = content(skill), part = c.parts[st.part - 1], cs = counts(st);
@@ -262,12 +315,8 @@
           (st.expl === pp[0] && !exam ? '<div class="s2expl"><b>Giải thích</b><p>Viết lại dễ hơn: Hải ly từng bị săn bắt đến mức biến mất ở nhiều nơi.</p><p>Dịch: Đoạn này nói về nguyên nhân hải ly biến mất khỏi nhiều con sông.</p></div>' : '') + '</div>';
       }).join('') + '<p class="hint s2legend">○ Đã trả lời · ▬ Tô sáng · ● Đã gắn cờ</p></article>';
     }
-    var grid = '<footer class="s2gridbar" aria-label="Bảng số câu">' + flat(skill).map(function (o) {
-      var out = '', nums = o.q.pair ? o.q.pair : [o.q.n];
-      nums.forEach(function (nn) { out += '<button type="button" class="s2num' + (isAnswered(st, qid(o.q)) ? ' done' : '') + (o.part === st.part ? ' cur' : '') + (st.flags[qid(o.q)] ? ' flag' : '') + '" data-act="s2:jump" data-n="' + nn + '" data-part="' + o.part + '">' + nn + '</button>'; });
-      return out;
-    }).join('') + '</footer>';
-    return '<div class="s2take sk-' + skill + ' tab-' + st.tab + '">' + hdr + tabsRow + '<div class="s2body"><section class="s2left">' + left + '</section><section class="s2right">' + noteBox + qs + '</section></div>' + grid + '</div>';
+    var grid = gridBar(st, !!q.big);
+    return '<div class="s2take sk-' + skill + ' tab-' + st.tab + '">' + hdr + tabsRow + '<div class="s2body"><section class="s2left">' + left + '</section><section class="s2right">' + noteBox + (q.big ? '<p class="hint s2bignote">Đề mẫu 120 câu: chỉ để xem thanh số câu. Câu hỏi bên dưới là của đề mẫu 40 câu.</p>' : '') + qs + '</section></div>' + grid + '</div>';
   }
 
   // ═══ F5 · Kết quả ═══
@@ -347,7 +396,7 @@
     }).join('');
     var okc = !combo[3], info = okc ? 'Nghe + Đọc · 80 câu · ~92 phút' : 'Tổ hợp này có Viết hoặc Nói, chưa làm được.';
     var summary = '<section class="card s2c s2sum"><div class="s2cb"><p class="name">' + ex.set + ' · Academic · ' + combo[1] + '</p><p class="desc">' + info + '</p><a class="btn pri' + (okc ? '' : ' dis') + '" href="' + (okc ? '#/ielts/exam/run/e1' : '#/ielts/exam') + '">Bắt đầu thi</a></div></section>';
-    return page('Chế độ thi', '<a class="btn out sm" href="#/ielts/mock-tests">← Đề thi thử</a>',
+    return page('Chế độ thi', hubNav('exam'),
       resume + '<section class="card s2c"><div class="s2ch"><h2>1. Chọn bộ đề</h2></div><div class="s2cb s2radios" role="radiogroup">' + sets + '</div></section>' +
       '<section class="card s2c"><div class="s2ch"><h2>2. Chọn tổ hợp</h2></div><div class="s2cb s2radios" role="radiogroup">' + combos + '</div></section>' + summary +
       '<p class="hint">Chỉ có band tổng khi làm đủ 4 phần trong 1 lượt. Listening và Reading chấm ngay, không dùng lượt AI.</p>');
@@ -472,8 +521,12 @@
   // ═══ Thao tác ═══
   function closeDlg() {
     var r = A.parse(), keep = [];
-    Object.keys(r.q).forEach(function (k) { if (['scope', 'redo', 'ask', 'd', 't', 'shot', 'check'].indexOf(k) < 0) keep.push(k + '=' + r.q[k]); });
+    Object.keys(r.q).forEach(function (k) { if (['scope', 'redo', 'ask', 'd', 't', 'shot', 'check', 'grid'].indexOf(k) < 0) keep.push(k + '=' + r.q[k]); });
     A.go(r.path + (keep.length ? '?' + keep.join('&') : ''));
+  }
+  function updateGrid(st) {
+    var ft = A.$('.s2gridbar', A.frame); if (!ft || !st) return;
+    ft.outerHTML = gridBar(st, !!A.parse().q.big);
   }
   function updateCounts() {
     var st = u.take; if (!st) return;
@@ -487,7 +540,7 @@
   function act(a, el, api) {
     A = api; var v = el.dataset.v, k = el.dataset.k, st = u.take, r = A.parse(), q = r.q;
     switch (a) {
-      case 'close': return closeDlg();
+      case 'close': if (st) st.grid = false; return closeDlg();
       case 'redoyes': A.S.s2.progress = null; A.save(); closeDlg(); return A.toast('Đã xoá bài làm dở');
       case 'scopemode': u.scope.mode = v; return A.render();
       case 'scopepart': var i = u.scope.parts.indexOf(+v); if (i >= 0) u.scope.parts.splice(i, 1); else u.scope.parts.push(+v); return A.render();
@@ -502,8 +555,28 @@
         A.$$('[data-act="s2:ans"]', wrap).forEach(function (b) { var cv = st.ans[qid(qq)]; b.classList.toggle('on', Array.isArray(cv) ? cv.indexOf(b.dataset.v) >= 0 : cv === b.dataset.v); });
         return updateCounts();
       }
-      case 'flag': st.flags[el.dataset.q] = !st.flags[el.dataset.q]; el.classList.toggle('on', !!st.flags[el.dataset.q]); return updateCounts();
-      case 'jump': st.part = +el.dataset.part; st.tab = 'questions'; A.render(); return setTimeout(function () { var t = A.$('#q' + (el.dataset.n), A.frame); if (t) t.scrollIntoView({ block: 'center' }); }, 20);
+      case 'flag': {
+        var on = !st.flags[el.dataset.q]; st.flags[el.dataset.q] = on;
+        var blk = el.closest('.s2q'); if (blk) blk.classList.toggle('flagged', on);
+        el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); el.querySelector('small').textContent = on ? 'Đã đánh dấu' : 'Đánh dấu';
+        updateGrid(st);
+        return A.toast(on ? 'Đã đánh dấu câu ' + (blk ? blk.querySelector('.s2n').textContent : '') : 'Đã bỏ đánh dấu', on ? 'Bấm "Đã đánh dấu" ở đáy màn hình để quay lại các câu này.' : '');
+      }
+      case 'flagnext': {
+        var fl = flaggedList(st); if (!fl.length) return;
+        var curN = st.lastFlag || 0, nx = fl.filter(function (n) { return n > curN; })[0] || fl[0]; st.lastFlag = nx;
+        var o2 = flat(st.skill).filter(function (o) { return (o.q.pair || [o.q.n]).indexOf(nx) >= 0; })[0];
+        st.part = o2.part; st.tab = 'questions'; A.render();
+        return setTimeout(function () { var t = A.$('#q' + qid(o2.q), A.frame); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('pulse'); } }, 20);
+      }
+      case 'gpart': {
+        var big = !!q.big, ps2 = gridModel(st, big), curp = big ? st.bigPart : st.part, to = el.dataset.to ? +el.dataset.to : null;
+        if (to == null) { var idx = ps2.map(function (p) { return p.n; }).indexOf(curp) + (+el.dataset.d); idx = Math.max(0, Math.min(ps2.length - 1, idx)); to = ps2[idx].n; }
+        if (big) st.bigPart = to; else { st.part = to; st.sel = null; st.expl = null; }
+        return A.render();
+      }
+      case 'gridall': if (q.grid === '1') return closeDlg(); st.grid = !st.grid; return A.render();
+      case 'jump': st.grid = false; if (q.big) { st.bigPart = +el.dataset.part; if (q.grid === '1') return closeDlg(); return A.render(); } if (q.grid === '1') closeDlg(); st.part = +el.dataset.part; st.tab = 'questions'; A.render(); return setTimeout(function () { var t = A.$('#q' + (el.dataset.n), A.frame); if (t) t.scrollIntoView({ block: 'center' }); }, 20);
       case 'part': st.part = +v; st.sel = null; st.expl = null; return A.render();
       case 'tabset': st.tab = v; return A.render();
       case 'script': st.script = !st.script; return A.render();

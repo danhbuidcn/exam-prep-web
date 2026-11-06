@@ -6,7 +6,7 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 
 | # | Màn | Link trong demo | Có gì | Chức năng |
 | --- | --- | --- | --- | --- |
-| 1 | Danh sách đề · Reading | `#/ielts/mock-tests` | Tab kỹ năng, Academic / General, thẻ Đang làm dở, Đề ngẫu nhiên, lọc nguồn, thẻ đề | [F1](../F1-mock-test-hub.md) |
+| 1 | Danh sách đề · Reading | `#/ielts/mock-tests` | 5 tab cố định góc phải (Đề thi thử · Chế độ thi · Theo chủ đề · Theo dạng đề · Lịch sử), tab kỹ năng, Academic / General, thẻ Đang làm dở, Đề ngẫu nhiên, lọc nguồn, thẻ đề | [F1](../F1-mock-test-hub.md) |
 | 2 | Danh sách đề · Listening | `#/ielts/mock-tests?tab=listening` | Như trên, thẻ đề "40 câu · 32 phút" | [F1](../F1-mock-test-hub.md) |
 | 3 | Hộp phạm vi | `#/ielts/mock-tests?tab=listening&scope=m1t1` | Cả đề · luyện từng Part · "✓ Đã luyện" · cách kiểm tra | [F1](../F1-mock-test-hub.md) |
 | 4 | Hộp làm lại | `#/ielts/mock-tests?redo=1` | "Giữ bài làm" / "Xoá & làm lại" | [F1](../F1-mock-test-hub.md) |
@@ -14,7 +14,8 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 | 6 | Lịch sử | `#/ielts/mock-tests?view=history` | Lọc, thẻ lượt làm, trạng thái rỗng | [F1](../F1-mock-test-hub.md) |
 | 7 | Làm Listening | `#/ielts/listening/m1t1` | Audio, lời thoại, câu hỏi, bảng số câu, đồng hồ 32:00 | [F2](../F2-listening.md) |
 | 8 | Luyện 1 Part (kiểm tra ngay) | `#/ielts/listening/m1t1?parts=1&feedback=instant` | Đồng hồ đếm lên, Kiểm tra → ✓ ✗ + Vì sao | [F2](../F2-listening.md) |
-| 9 | Hộp nộp thiếu câu / thoát | nút **Nộp bài** · **← Thoát** | Hỏi lại như F2 | [F2](../F2-listening.md) |
+| 9 | Hộp nộp thiếu câu / thoát | nút **Nộp bài** · **← Thoát** | Hỏi lại như F2; nộp có cờ thì nhắc số câu đánh dấu | [F2](../F2-listening.md) |
+| 9b | Thanh số câu đề 120 câu | `#/ielts/listening/m1t1?big=1` · `&grid=1` | Thanh đáy theo phần, chip các phần khác, **Đã đánh dấu N**, **Xem tất cả** (chỉ mẫu bố cục) | [F2](../F2-listening.md) |
 | 10 | Làm Reading | `#/ielts/reading/m1t1` | 2 cột (điện thoại: 2 tab), tô sáng, Giải thích, 14 dạng câu mẫu | [F3](../F3-reading.md) |
 | 11 | Kết quả cả đề | `#/ielts/listening/m1t1/result?attempt=a1` | Thẻ band, CEFR, +XP, dạng yếu, xem lại, "Vì sao" | [F5](../F5-result.md) |
 | 12 | Kết quả luyện phần | `#/ielts/reading/m1t1/result?attempt=a2` | x/N, không band, nhanh / chậm hơn mục tiêu | [F5](../F5-result.md) |

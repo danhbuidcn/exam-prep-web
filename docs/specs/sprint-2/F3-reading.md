@@ -4,12 +4,12 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/reading/[id]` (tham số như F2).
 
 ## Mục tiêu
 
-- Làm bài đọc giống thi thật. Giống [F2](F2-listening.md) ở đồng hồ, tô sáng, ghi chú, tra từ, cờ, nộp, thoát, lưu tự động.
+- Làm bài đọc giống thi thật. Giống [F2](F2-listening.md) ở đồng hồ, tô sáng, ghi chú, tra từ, cờ, thanh số câu theo phần, nộp, thoát, lưu tự động.
 
 ## Logic
 
 - Đồng hồ: cả đề đếm ngược 60:00; luyện phần đếm lên, mục tiêu 20:00 / passage.
-- **Giải thích câu (AI):** bôi 1 câu trong bài → **Giải thích** → job `explain_why` → câu viết lại dễ hơn + dịch VI. Cache theo câu. Chưa có AI → "Đang chờ AI, kết quả sẽ hiện ở đây". Tắt trong Chế độ thi.
+- **Giải thích câu (AI):** bôi 1 câu trong bài → **Giải thích** → job `explain_why` → câu viết lại dễ hơn + dịch VI. Cache theo câu. Trước S6: nút mờ, ghi "Sắp có". Tắt trong Chế độ thi.
 - General Training: 3 phần; phần 1–2 có thể gồm 2–3 bài ngắn nối tiếp.
 
 | Dạng câu | Cách nhập |
