@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { admin, createTestUser, hasSupabase, type TestUser } from "@/test/users";
+import { admin, createTestUser, hasSupabase, type TestUser } from "../test/users";
 
 describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
   let a: TestUser;

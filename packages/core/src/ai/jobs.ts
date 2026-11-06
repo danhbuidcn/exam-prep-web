@@ -1,4 +1,3 @@
-import "server-only";
 import type { z } from "zod";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import type { Json } from "@exam-prep/shared";

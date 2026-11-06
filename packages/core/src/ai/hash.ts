@@ -1,4 +1,3 @@
-import "server-only";
 import { createHash } from "node:crypto";
 
 function stable(value: unknown): unknown {

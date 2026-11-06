@@ -1,4 +1,3 @@
-import "server-only";
 import { GoogleGenAI } from "@google/genai";
 import type { z } from "zod";
 import { AiError, type AiProvider } from "./provider";

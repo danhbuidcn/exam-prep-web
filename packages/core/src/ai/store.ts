@@ -1,5 +1,4 @@
-import "server-only";
-import { db } from "@/lib/db/server";
+import { db } from "../db/admin";
 import type { Json } from "@exam-prep/shared";
 
 export type JobRow = {

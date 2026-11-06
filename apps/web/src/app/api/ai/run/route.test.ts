@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 const runPending = vi.fn();
-vi.mock("@/lib/ai/jobs", () => ({ runPending: (o: unknown) => runPending(o) }));
+vi.mock("@exam-prep/core", () => ({ runPending: (o: unknown) => runPending(o) }));
 const getUser = vi.fn();
 vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth: { getUser } }) }));
 

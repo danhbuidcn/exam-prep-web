@@ -1,4 +1,3 @@
-import "server-only";
 import { getStore } from "./store";
 
 function dailyLimit(): number {
