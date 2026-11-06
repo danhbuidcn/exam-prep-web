@@ -40,7 +40,7 @@ Same as `### Khung trả lời` in the global `~/.claude-shared/CLAUDE.md`; kept
 
 ## Skills
 
-- `playbook/skills/index.md` lists them. Superpowers is the main workflow (plugin in `.claude/settings.json`). UI work → `ui-ux-pro-max`; diagrams → `archify`.
+- `playbook/skills/index.md` lists them. Superpowers is the main workflow (plugin in `.claude/settings.json`). UI work → `ui-ux-pro-max`.
 
 ## Conventions
 

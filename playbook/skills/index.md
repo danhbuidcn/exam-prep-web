@@ -1,6 +1,6 @@
 # Skill Index
 
-Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kích hoạt** (symlink trong `.claude/skills/`, có trong git → máy nào clone về cũng có): `archify`, `ui-ux-pro-max`, `i-have-adhd`. Superpowers cài dạng plugin.
+Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kích hoạt** (symlink trong `.claude/skills/`, có trong git → máy nào clone về cũng có): `ui-ux-pro-max`. Superpowers cài dạng plugin.
 
 ## Chọn nhanh
 
@@ -8,12 +8,12 @@ Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kíc
 
 | Phase | Skill |
 | --- | --- |
-| Planning | [brainstorming, writing-plans](#superpowers), [archify](#archify) (vẽ diagram) |
+| Planning | [brainstorming, writing-plans](#superpowers) |
 | Design UI | [ui-ux-pro-max](#ui-ux-pro-max) |
 | Code | [executing-plans, subagent-driven-development, dispatching-parallel-agents, using-git-worktrees, test-driven-development](#superpowers) |
 | Review | [requesting-code-review, receiving-code-review, finishing-a-development-branch](#superpowers) |
 | Test / Debug | [systematic-debugging, verification-before-completion](#superpowers) |
-| Xuyên suốt | [i-have-adhd](#i-have-adhd) (output gọn), [headroom](#headroom) (tiết kiệm token) |
+| Xuyên suốt | [headroom](#headroom) (tiết kiệm token) |
 
 ## Kích hoạt
 
@@ -22,7 +22,6 @@ Claude Code tự nhận skill trong `.claude/skills/<tên>/SKILL.md` của proje
 ```bash
 mkdir -p .claude/skills
 ln -s ../../playbook/skills/ui-ux-pro-max .claude/skills/ui-ux-pro-max
-ln -s ../../playbook/skills/archify .claude/skills/archify
 ```
 
 - Tắt skill: xóa symlink. Không đụng vào bản gốc trong `playbook/`.
@@ -36,14 +35,6 @@ ln -s ../../playbook/skills/archify .claude/skills/archify
 
 ## Chi tiết
 
-### i-have-adhd
-
-- **Nguồn:** [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) — chỉ lấy `skills/i-have-adhd/`.
-- **Công dụng:** Ép agent trả lời thẳng: hành động kế tiếp lên đầu, đánh số các bước, bỏ lan man, ước lượng thời gian cụ thể.
-- **Dùng khi:** Muốn output ngắn, làm được ngay. Hợp khi chạy đua thời gian.
-- **Cách gọi:** Chỉ gọi tay `/i-have-adhd`, Claude không tự kích hoạt. Giữ nguyên tới khi nói `stop adhd mode`.
-- **Yêu cầu:** Không.
-
 ### ui-ux-pro-max
 
 - **Nguồn:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — chỉ lấy skill chính, bỏ 6 skill phụ và CLI.
@@ -56,20 +47,6 @@ ln -s ../../playbook/skills/archify .claude/skills/archify
   ```
 - **Yêu cầu:** Python 3, không cần cài thư viện.
 - **Lưu ý:** SKILL.md ghi đường dẫn theo dạng plugin (`${CLAUDE_PLUGIN_ROOT}/.claude/skills/...`). Khi chạy dạng skill project, dùng đường dẫn thật ở trên.
-
-### archify
-
-- **Nguồn:** [tt-a1i/archify](https://github.com/tt-a1i/archify) — chỉ lấy `archify/`, bỏ `test/` (435MB → 6.5MB).
-- **Công dụng:** Vẽ diagram architecture, workflow, sequence, data-flow, lifecycle thành 1 file HTML độc lập. Có dark/light theme, animation, export PNG/SVG. Nhận input bằng lời hoặc Mermaid.
-- **Dùng khi:** Cần diagram cho tài liệu thiết kế, slide demo.
-- **Cách gọi:** Claude tự dùng khi được yêu cầu vẽ diagram. Chạy tay:
-  ```bash
-  cd playbook/skills/archify
-  node bin/archify.mjs validate lifecycle examples/agent-run.lifecycle.json --json
-  node bin/archify.mjs deliver lifecycle examples/agent-run.lifecycle.json out.html --json
-  ```
-- **Yêu cầu:** Node ≥ 18, không cần `npm install`. Đã chạy thử `deliver` thành công.
-- **Lưu ý:** Mỗi file HTML xuất ra khoảng 800KB.
 
 ### superpowers
 
