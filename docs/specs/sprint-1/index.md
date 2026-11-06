@@ -48,15 +48,15 @@ flowchart TD
 
 ## Xong khi (DoD)
 
-- [ ] `npm test` xanh: menu IELTS 16 mục, TOEIC 14 mục, link đúng `/{program}/`.
-- [ ] User mới có `profiles`; `minutes_per_day = 300` → lỗi; 2 huy hiệu cùng mã → lỗi; user A không đọc/ghi dòng user B.
-- [ ] Kiểm form: phút 10 hoặc 300 → lỗi; ngày thi quá khứ → lỗi; band 6.3 → lỗi.
+- [x] `npm test` xanh: menu IELTS 16 mục, TOEIC 14 mục, link đúng `/{program}/`.
+- [x] User mới có `profiles`; `minutes_per_day = 300` → lỗi; 2 huy hiệu cùng mã → lỗi; user A không đọc/ghi dòng user B.
+- [x] Kiểm form: phút 10 hoặc 300 → lỗi; ngày thi quá khứ → lỗi; band 6.3 → lỗi.
 - [ ] Chưa đăng nhập → `/login`; đăng ký → mail ở Mailpit; lần đầu → `/onboarding` → dashboard.
-- [ ] Khảo sát lưu đủ trường, `onboarded_at` có giá trị.
+- [x] Khảo sát lưu đủ trường, `onboarded_at` có giá trị.
 - [ ] Đổi TOEIC → `/toeic/dashboard`; dưới 1024px menu thành sheet.
-- [ ] XP: 0 XP = cấp 1, 1551 XP = cấp 15; chuỗi tính theo múi giờ hồ sơ.
-- [ ] AI: không khoá → job chờ; hết lượt → job chờ tới hôm sau; cache không tính lượt; 5 lần lỗi → `failed`.
-- [ ] Cài đặt: lưu 90 phút, tải lại vẫn 90.
-- [ ] `npm run build` thành công.
+- [x] XP: 0 XP = cấp 1, 1551 XP = cấp 15; chuỗi tính theo múi giờ hồ sơ.
+- [x] AI: không khoá → job chờ; hết lượt → job chờ tới hôm sau; cache không tính lượt; 5 lần lỗi → `failed`.
+- [x] Cài đặt: lưu 90 phút, tải lại vẫn 90.
+- [x] `npm run build` thành công.
 
 - [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1–14) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1–15) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -59,8 +59,9 @@ Trạng thái: 🔄 đang làm (xong bước 1–14) · Tạo: 2026-11-06 · Sau
   - Kết quả (2026-11-06 16:00): [check.ts](../apps/mobile/src/features/version/check.ts) (build nhỏ hơn `minVersionCode` → màn chặn "Cần cập nhật" có nút tải; lỗi mạng → cho vào), thẻ "Phiên bản" + nút "Kiểm tra cập nhật" trong Cài đặt. Test mobile 41 xanh, tsc sạch, lint 0 lỗi. `curl /api/v1/app-version` (Docker local) trả `{"latestVersion":"0.0.0","minVersionCode":0,"updateUrl":null}`. [apps/mobile/scripts/release.sh](../apps/mobile/scripts/release.sh) build thật: `exam-prep-0.1.0-1.apk` (87 MB, `apps/mobile/dist/`, không commit), `apksigner verify` đạt, package `com.danhbuidcn.examprep`, ký khoá debug. Chưa cài lên máy/giả lập. Chưa thử màn chặn với server thật (cần đặt `min_version_code` > 1).
 
 **D. Kết thúc**
-- [ ] 15. DoD S1 ([index](../docs/specs/sprint-1/index.md)) tick hết; `npm test` ở gốc, `npm run build` xanh; cập nhật docs / README / `wip/index.md`
+- [x] 15. DoD S1 ([index](../docs/specs/sprint-1/index.md)) tick hết; `npm test` ở gốc, `npm run build` xanh; cập nhật docs / README / `wip/index.md`
+  - Kết quả (2026-11-06 16:20): `npm test` ở gốc xanh: api 20, web 45, core 50, shared 45, mobile 41. `npm run build` xanh. DoD S1: tick 8/10 mục. **Chưa tick 2 mục chưa kiểm:** (a) đăng ký → mail ở Mailpit (máy local tắt xác nhận email); (b) đổi TOEIC → `/toeic/dashboard` và menu thành sheet dưới 1024px. README không cần đổi.
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-Phần A + B (bước 1–9) xong, mobile xong bước 14. Còn lại: 15, kết thúc (15–16).
+Phần A + B (bước 1–9) xong, mobile xong bước 14. Còn lại: 16 (release), kết thúc (15–16).
