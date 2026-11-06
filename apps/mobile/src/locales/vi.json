@@ -7,5 +7,28 @@
     "passwordShort": "Mật khẩu tối thiểu 8 ký tự",
     "termsRequired": "Bạn cần đồng ý để tạo tài khoản",
     "signUpFailed": "Không tạo được tài khoản. Hãy thử lại hoặc đăng nhập."
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập",
+    "registerTitle": "Tạo tài khoản",
+    "forgotTitle": "Quên mật khẩu",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "forgot": "Quên mật khẩu?",
+    "toRegister": "Chưa có tài khoản? Đăng ký",
+    "toLogin": "Đã có tài khoản? Đăng nhập",
+    "sendReset": "Gửi link đặt lại",
+    "resetSent": "Nếu email có tài khoản, chúng tôi đã gửi link đặt lại mật khẩu.",
+    "confirmEmail": "Hãy mở email để xác nhận tài khoản, rồi đăng nhập.",
+    "consentTerms": "Tôi đồng ý Điều khoản sử dụng và Chính sách riêng tư",
+    "consentVoice": "Cho phép dùng giọng nói của tôi để chấm Speaking (không bắt buộc)",
+    "logout": "Đăng xuất",
+    "retry": "Thử lại",
+    "profileError": "Không tải được hồ sơ. Kiểm tra mạng rồi thử lại."
+  },
+  "onboarding": {
+    "title": "Khảo sát nhanh"
   }
 }

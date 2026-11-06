@@ -3,9 +3,12 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
+import { AuthProvider } from '@/features/auth/AuthProvider';
+import { useGate } from '@/features/auth/useGate';
+import { Button, ErrorText, Screen } from '@/features/auth/ui';
 import { loadSavedLanguage } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
@@ -23,18 +26,39 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <StatusBar style="auto" />
-          <HideSplashWhenReady />
-          <Stack screenOptions={{ headerShown: false }} />
+          <Routes />
         </AuthProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
   );
 }
 
-function HideSplashWhenReady() {
-  const { loading } = useAuth();
+/** One Stack; each group is reachable only in its gate, so a wrong URL redirects by itself. */
+function Routes() {
+  const { t } = useTranslation();
+  const { gate, profileError, retry } = useGate();
   useEffect(() => {
-    if (!loading) SplashScreen.hideAsync();
-  }, [loading]);
-  return null;
+    if (gate !== 'loading' || profileError) SplashScreen.hideAsync();
+  }, [gate, profileError]);
+  if (profileError)
+    return (
+      <Screen title={t('appName')}>
+        <ErrorText>{t('auth.profileError')}</ErrorText>
+        <Button label={t('auth.retry')} onPress={retry} />
+      </Screen>
+    );
+  if (gate === 'loading') return null;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={gate === 'signedOut'}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={gate === 'needsSurvey'}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={gate === 'ready'}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+    </Stack>
+  );
 }

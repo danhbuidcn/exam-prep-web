@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1–10) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1–11) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -49,7 +49,8 @@ Trạng thái: 🔄 đang làm (xong bước 1–10) · Tạo: 2026-11-06 · Sau
 **C. Mobile**
 - [x] 10. Dựng `apps/mobile`: Expo + TypeScript, TanStack Query, i18next (vi/en), Jest; client `/api/v1` gắn Bearer token; đăng nhập Supabase Auth; lưu phiên an toàn. Test client + đăng nhập
   - Kết quả (2026-11-06 17:10): [apps/mobile](../apps/mobile): Expo SDK 57 + expo-router, TanStack Query, i18next (vi/en), Jest. [apiClient](../apps/mobile/src/lib/apiClient.ts) gắn Bearer, chỉ gọi `/api/v1`, 401 → đăng xuất; [authActions](../apps/mobile/src/features/auth/authActions.ts) (đăng nhập, đăng ký gửi consents qua metadata, quên mật khẩu); phiên lưu bằng expo-secure-store. 15 test mobile xanh, `tsc` sạch, `expo-doctor` 21/21, `expo export --platform android` ra bundle (Metro đọc được `@exam-prep/shared`). Đổi: web React 19.1.0 → 19.2.3 (một bản React cho cả hai app), thêm `.npmrc` gốc `legacy-peer-deps=true` (npm không giải được peer của Expo). Test web 52, api 20, core 50, shared 38 vẫn xanh.
-- [ ] 11. Màn Đăng nhập / Đăng ký (2 ô tick) / Quên mật khẩu; điều hướng theo trạng thái (chưa đăng nhập, chưa khảo sát, đã khảo sát)
+- [x] 11. Màn Đăng nhập / Đăng ký (2 ô tick) / Quên mật khẩu; điều hướng theo trạng thái (chưa đăng nhập, chưa khảo sát, đã khảo sát)
+  - Kết quả (2026-11-06 17:40): 3 màn ở `apps/mobile/src/app/(auth)`; `onboarding.tsx` (chỗ trống cho bước 12) và `(app)/index.tsx`. Điều hướng bằng `Stack.Protected` ở [_layout](../apps/mobile/src/app/_layout.tsx), trạng thái tính ở [gate.ts](../apps/mobile/src/features/auth/gate.ts) (5 test) từ phiên + `GET /me` (`onboarded_at`). Lỗi tải hồ sơ → nút Thử lại. 20 test mobile xanh, `tsc` sạch, expo-doctor 21/21, `expo export` ra bundle. Chưa chạy trên máy/giả lập.
 - [ ] 12. Khảo sát 10 bước (dùng schema ở `packages/shared`)
 - [ ] 13. Khung: thanh tab dưới + "Thêm", header XP / chuỗi / cấp, trang "Sắp có"; Cài đặt dạng danh sách nhóm (bấm một dòng → hộp thoại, lưu ngay); Tài khoản + xoá tài khoản
 - [ ] 14. Màn Phiên bản + kiểm `/api/v1/app-version` (làm tiếp [việc 2 release](2026-11-06-release-process.md)); build APK thử
@@ -59,4 +60,4 @@ Trạng thái: 🔄 đang làm (xong bước 1–10) · Tạo: 2026-11-06 · Sau
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-Phần A + B (bước 1–9) xong, mobile xong bước 10. Còn lại: 11–14, kết thúc (15–16).
+Phần A + B (bước 1–9) xong, mobile xong bước 11. Còn lại: 12–14, kết thúc (15–16).
