@@ -35,7 +35,8 @@ Trạng thái: 🔄 đang làm (xong bước 1–4) · Tạo: 2026-11-06 · Sau 
   - Kết quả: `GET/POST /me/consents` (bản mới nhất mỗi loại, voice ghi cả `send_audio_to_ai`), `GET /me/ai-usage`, `DELETE /me` (xoá file giọng nói nếu có, rồi `auth.users`). [core](../packages/core/src/account/repo.ts), [app.ts](../apps/api/src/app.ts). Toàn bộ test: api 20, core 32, web 48, shared 37 xanh; tsc sạch.
 
 **B. Web**
-- [ ] 5. Đăng ký: 2 ô tick (bắt buộc / giọng nói), ghi consents sau khi tạo tài khoản; `/terms`, `/privacy` công khai. Test lỗi "Bạn cần đồng ý để tạo tài khoản"
+- [x] 5. Đăng ký: 2 ô tick (bắt buộc / giọng nói), ghi consents sau khi tạo tài khoản; `/terms`, `/privacy` công khai. Test lỗi "Bạn cần đồng ý để tạo tài khoản"
+  - Kết quả (2026-11-06 14:32): 2 ô tick ở [auth-form](../apps/web/src/app/(auth)/auth-form.tsx); [signUp](../apps/web/src/app/(auth)/actions.ts) chặn khi chưa tick, ghi consents khi có phiên. Nếu cần xác nhận email: lưu lựa chọn giọng nói trong user metadata, ghi consents ở [callback](../apps/web/src/app/auth/callback/route.ts). Văn bản ở [legal.ts](../apps/web/src/lib/legal.ts), trang `/terms`, `/privacy` công khai. 36 test web xanh.
 - [ ] 6. `/onboarding` 10 bước, lưu một lần ở bước cuối qua `/me/onboarding`; chưa khảo sát → `/onboarding`, đã khảo sát vào `/onboarding` → dashboard. Test luồng + lỗi giờ nhắc khoá "Hoàn tất"
 - [ ] 7. `/settings` 6 thẻ (Mục tiêu IELTS, TOEIC, Học tập & nhắc nhở, Giao diện, AI, Làm lại kiểm tra), lỗi dưới ô, toast "Đã lưu", tạm dừng 1/7/30 ngày, công tắc giọng nói ghi consents
 - [ ] 8. `/account` (email, đổi mật khẩu, Quyền của bạn, xoá tài khoản có hộp thoại xác nhận) + menu ảnh đại diện (Tài khoản · Cài đặt · Đăng xuất); bỏ phần đổi mật khẩu khỏi `/settings`

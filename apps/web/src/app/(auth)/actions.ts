@@ -3,7 +3,9 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { safeNext } from "@/lib/auth/safe-next";
+import { recordSignUpConsents } from "@/lib/api";
 import { userDb } from "@/lib/db/session";
+import { POLICY_VERSION } from "@exam-prep/shared";
 import type { MessageKey } from "@/lib/i18n";
 
 /** Message keys from `@/lib/i18n`; the form translates them. */
@@ -23,10 +25,18 @@ export async function signIn(form: FormData): Promise<AuthResult> {
 export async function signUp(form: FormData): Promise<AuthResult> {
   const password = String(form.get("password") ?? "");
   if (password.length < 8) return { error: "errPasswordShort" };
-  const { data, error } = await (await userDb()).auth.signUp({ email: text(form, "email"), password });
+  if (form.get("terms") !== "on") return { error: "errTermsRequired" };
+  const voice = form.get("voice") === "on";
+  const { data, error } = await (await userDb()).auth.signUp({
+    email: text(form, "email"),
+    password,
+    // Kept for the case where email confirmation delays the first session (see /auth/callback).
+    options: { data: { consent_voice: voice } },
+  });
   if (error) return { error: "errSignUpFailed" };
   // Without a session the project requires email confirmation first.
   if (!data.session) return { info: "infoConfirmEmail" };
+  await recordSignUpConsents(voice);
   redirect("/");
 }
 

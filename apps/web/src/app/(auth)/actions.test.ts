@@ -13,6 +13,8 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${to}`);
   },
 }));
+const recordSignUpConsents = vi.fn();
+vi.mock("@/lib/api", () => ({ recordSignUpConsents: (...a: unknown[]) => recordSignUpConsents(...a) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
 
 import { changePassword, requestPasswordReset, signIn, signOut, signUp } from "./actions";
@@ -27,21 +29,36 @@ beforeEach(() => vi.resetAllMocks());
 
 describe("signUp", () => {
   it("rejects a short password without calling Supabase", async () => {
-    const res = await signUp(form({ email: "a@b.co", password: "short" }));
+    const res = await signUp(form({ email: "a@b.co", password: "short", terms: "on" }));
     expect(res).toEqual({ error: "errPasswordShort" });
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
-  it("redirects home when a session is returned", async () => {
+  it("needs the terms tick and creates no account without it", async () => {
+    const res = await signUp(form({ email: "a@b.co", password: "longenough" }));
+    expect(res).toEqual({ error: "errTermsRequired" });
+    expect(auth.signUp).not.toHaveBeenCalled();
+  });
+
+  it("records consent and redirects home when a session is returned", async () => {
     auth.signUp.mockResolvedValue({ data: { session: {} }, error: null });
-    await expect(signUp(form({ email: "a@b.co", password: "longenough" }))).rejects.toThrow("REDIRECT:/");
+    await expect(signUp(form({ email: "a@b.co", password: "longenough", terms: "on", voice: "on" }))).rejects.toThrow("REDIRECT:/");
+    expect(recordSignUpConsents).toHaveBeenCalledWith(true);
+  });
+
+  it("keeps the voice choice in the user metadata until the email is confirmed", async () => {
+    auth.signUp.mockResolvedValue({ data: { session: null }, error: null });
+    const res = await signUp(form({ email: "a@b.co", password: "longenough", terms: "on" }));
+    expect(res).toEqual({ info: "infoConfirmEmail" });
+    expect(auth.signUp).toHaveBeenCalledWith(expect.objectContaining({ options: { data: { consent_voice: false } } }));
+    expect(recordSignUpConsents).not.toHaveBeenCalled();
   });
 });
 
 describe("signUp errors", () => {
   it("hides the raw Supabase error", async () => {
     auth.signUp.mockResolvedValue({ data: {}, error: { message: "User already registered" } });
-    expect(await signUp(form({ email: "a@b.co", password: "longenough" }))).toEqual({
+    expect(await signUp(form({ email: "a@b.co", password: "longenough", terms: "on" }))).toEqual({
       error: "errSignUpFailed",
     });
   });
