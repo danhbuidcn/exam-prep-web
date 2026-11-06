@@ -1,6 +1,6 @@
 # S1 phần 1: monorepo + API `/api/v1`
 
-Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Thay plan đã bỏ plan đã bỏ
+Trạng thái: ✅ xong phần 1 (chờ bạn thử đăng nhập bản chạy thật) · Tạo: 2026-11-06 · Thay plan đã bỏ plan đã bỏ
 
 ## Plan
 
@@ -38,8 +38,8 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - [x] 8. `apps/web` đổi sang gọi `/api/v1` (trang Cài đặt, khảo sát, Dashboard, chuyển chương trình, `/api/ai/run`); xoá code logic cũ trong web. Giữ giao diện. Auth vẫn gọi Supabase
 - [x] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
 - [x] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
-- [ ] 11. Deploy Vercel: root directory `apps/web`, kiểm bản chạy thật đăng nhập được. **Cần bạn đồng ý trước khi deploy**
-- [ ] 12. Cập nhật `wip/index.md`, báo xong. Sau đó brainstorm phần 2 (mobile)
+- [x] 11. Deploy Vercel: root directory `apps/web`, kiểm bản chạy thật đăng nhập được. **Cần bạn đồng ý trước khi deploy**
+- [x] 12. Cập nhật `wip/index.md`, báo xong. Sau đó brainstorm phần 2 (mobile)
 
 ## Kết quả
 - 2026-11-06 08:55 · Bước 1–2 xong, nhánh `s1-monorepo`: workspaces ở gốc, `web/`→`apps/web`, `web/supabase/`→`supabase/`, docker-compose ở gốc. `npm test` 86/86 xanh, `npm run build` qua.
@@ -55,3 +55,5 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - 2026-11-06 11:50 · `CLAUDE.md` đã sửa theo đề xuất. Bước 9 trọn vẹn.
 - 2026-11-06 12:10 · Bước 10 xong (kiểm bằng Docker + curl, chưa bấm bằng trình duyệt thật): `npm test` ở gốc 101 xanh (api 15, web 32, core 47, shared 7); `npm run build` qua. Docker `:3002`: chưa đăng nhập → `/login`; có cookie phiên thật → `/`→`/ielts/dashboard`, `/settings` 200, `/toeic/dashboard` 200 (đi qua `lib/api.ts`). `PATCH /me` đổi sang TOEIC + 90 phút → `/` chuyển `/toeic/dashboard`, đọc lại 90; `minutes_per_day:300` → 400. Đã trả hồ sơ seed về ielts/120 (mặc định).
 - Chưa kiểm được (web chưa có UI): đăng ký → mail Mailpit → `/onboarding`, form khảo sát, ô 90 phút trên trang Cài đặt, ô nhập band/ngày thi. API phía sau đã có test.
+- 2026-11-06 13:30 · Bước 11 xong: đặt root directory dự án Vercel `exam-prep` = `apps/web` (API Vercel); sửa `apps/web/scripts/deploy.sh` (đóng gói cả repo, trừ `.git`, `node_modules`, `content`, `ai_logs`, env; ghim org/project id). Deploy `exam-prep-one-phi.vercel.app`: `/api/v1/health` 200, `/api/v1/me` không token 401, `/` → `/login`, `/login` 200. Chưa thử đăng nhập thật (cần mật khẩu chủ) → bạn thử.
+- Ghi chú bước 12: UI còn thiếu (khảo sát `/onboarding`, Dashboard thật, ô 90 phút ở Cài đặt, form band/ngày thi) thuộc DoD S1 → làm tiếp ở S1 phần 2 (web), mobile để sau. Brainstorm phần 2 khi bạn gõ `ok`.

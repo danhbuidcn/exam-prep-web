@@ -62,7 +62,7 @@ Environment variables and all npm scripts: see [apps/web/README.md](apps/web/REA
 
 - App: https://exam-prep-one-phi.vercel.app (Vercel Hobby). Database/auth: Supabase Cloud Free project `lhgpruivqpxfnmqixtoc` (Singapore).
 - Sign-up is disabled; only the owner account can log in. Functions run in `sin1` (Singapore, next to the DB; set in `apps/web/vercel.json`).
-- Deploy (run at the repo root, tokens live in `apps/web/.env.local`):
+- Deploy (run at the repo root, tokens live in `apps/web/.env.local`; Vercel root directory is `apps/web`):
 
 ```bash
 npx supabase db push --linked          # apply new migrations to the cloud DB
