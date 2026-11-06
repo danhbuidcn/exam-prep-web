@@ -200,5 +200,16 @@
     "speaking": "Nói",
     "courses": "Khoá học",
     "progress": "Thống kê"
+  },
+  "version": {
+    "updateTitle": "Cần cập nhật",
+    "updateBody": "Bản app này đã cũ. Hãy tải bản mới để tiếp tục.",
+    "updateButton": "Tải bản mới",
+    "title": "Phiên bản",
+    "current": "Bản đang dùng",
+    "value": "{{version}} (build {{code}})",
+    "check": "Kiểm tra cập nhật",
+    "upToDate": "Bạn đang dùng bản mới nhất.",
+    "checkFailed": "Không kiểm tra được. Kiểm tra mạng rồi thử lại."
   }
 }

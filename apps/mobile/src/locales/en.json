@@ -200,5 +200,16 @@
     "speaking": "Speaking",
     "courses": "Courses",
     "progress": "Progress"
+  },
+  "version": {
+    "updateTitle": "Update required",
+    "updateBody": "This version of the app is out of date. Download the new one to continue.",
+    "updateButton": "Download update",
+    "title": "Version",
+    "current": "Installed version",
+    "value": "{{version}} (build {{code}})",
+    "check": "Check for updates",
+    "upToDate": "You have the latest version.",
+    "checkFailed": "Could not check. Check your connection and try again."
   }
 }

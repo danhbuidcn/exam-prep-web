@@ -9,6 +9,8 @@ import { Button, ErrorText, Field } from '@/features/auth/ui';
 import { Dialog, DialogOption } from '@/features/shell/Dialog';
 import { parseText, validateField, type SettingsField } from '@/features/settings/fields';
 import { BANDS, orderedSections, PAUSE_DAYS, TIMEZONES, type Row } from '@/features/settings/rows';
+import { appVersion, buildCode } from '@/features/version/build';
+import { useVersionStatus } from '@/features/version/useVersionStatus';
 import { LANGUAGES, setLanguage, type Language } from '@/i18n';
 import { api } from '@/lib/api';
 
@@ -24,6 +26,7 @@ export function SettingsScreen() {
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
   const [toast, setToast] = useState<string>();
+  const version = useVersionStatus();
   if (!me) return null;
   const today = todayInTimezone(me.timezone);
   const msgs = validationMessages[i18n.language === 'en' ? 'en' : 'vi'];
@@ -120,6 +123,16 @@ export function SettingsScreen() {
         <View style={s.card}>
           <Text style={s.cardTitle}>{t('settings.settingsRetake')}</Text>
           <Item label={t('settings.retakeTest')} value={t('settings.retake')} onPress={() => setEditing({ kind: 'retake' })} />
+        </View>
+
+        <View style={s.card}>
+          <Text style={s.cardTitle}>{t('version.title')}</Text>
+          <Item label={t('version.current')} value={t('version.value', { version: appVersion, code: buildCode })} />
+          <Item
+            label={t('version.check')}
+            value={version.isFetching ? '…' : ''}
+            onPress={() => void version.refetch().then((r) => flash(r.data?.kind === 'ok' && r.data.latestVersion ? t('version.upToDate') : t('version.checkFailed')))}
+          />
         </View>
       </ScrollView>
 

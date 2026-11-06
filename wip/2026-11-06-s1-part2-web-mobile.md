@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1–13) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1–14) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -55,11 +55,12 @@ Trạng thái: 🔄 đang làm (xong bước 1–13) · Tạo: 2026-11-06 · Sau
   - Kết quả (2026-11-06 18:00): chuyển logic bước từ web sang [onboarding-steps.ts](../packages/shared/src/onboarding-steps.ts) (+6 test chuyển theo) để web và mobile dùng chung; [Wizard.tsx](../apps/mobile/src/features/onboarding/Wizard.tsx) 10 bước, [submit.ts](../apps/mobile/src/features/onboarding/submit.ts) kiểm lại bằng `makeSurveySchema` rồi `POST /me/onboarding` (3 test). Chuỗi dịch vi/en lấy từ từ điển web (mục `survey`). Lưu xong làm mới `/me` nên cổng tự mở app. Ngày thi nhập dạng YYYY-MM-DD (chưa có bộ chọn ngày). Test: mobile 23, web 46, api 20, core 50, shared 44; tsc sạch, expo-doctor 21/21, export ra bundle. Chưa chạy trên máy/giả lập.
 - [x] 13. Khung: thanh tab dưới + "Thêm", header XP / chuỗi / cấp, trang "Sắp có"; Cài đặt dạng danh sách nhóm (bấm một dòng → hộp thoại, lưu ngay); Tài khoản + xoá tài khoản
   - Kết quả (2026-11-06 18:40): khung ở `apps/mobile/src/app/(app)`: 5 tab (Tổng quan · Lộ trình · Đề thi thử · Thống kê · Thêm), "Thêm" mở hộp thoại đủ mục theo [moreItems.ts](../apps/mobile/src/features/shell/moreItems.ts), trang "Sắp có"; [AppHeader](../apps/mobile/src/features/shell/AppHeader.tsx): nút IELTS/TOEIC (hoặc ‹), tên màn, menu ảnh đại diện (Tài khoản · Cài đặt · Đăng xuất), dòng chuỗi / XP / cấp. [Cài đặt](../apps/mobile/src/features/settings/SettingsScreen.tsx) dạng danh sách nhóm, bấm dòng → hộp thoại, lưu ngay, lỗi dưới ô theo luật `packages/shared`; [Tài khoản](../apps/mobile/src/features/settings/AccountScreen.tsx) (đổi mật khẩu, Điều khoản, Chính sách, xoá tài khoản). Chuyển dùng chung: menu → `packages/shared/src/nav.ts`, văn bản pháp lý → `legal.ts`, `addDays`. Test: mobile 37, web 45, api 20, core 50, shared 45 xanh; tsc sạch, lint 0 lỗi, expo-doctor 21/21, export ra bundle. Chưa chạy trên máy/giả lập. **Chưa làm:** Giao diện sáng/tối trên mobile (chỉ có VI/EN; app chưa có màu tối); ô ngày nhập tay YYYY-MM-DD; xoá tài khoản chưa thử với server thật.
-- [ ] 14. Màn Phiên bản + kiểm `/api/v1/app-version` (làm tiếp [việc 2 release](2026-11-06-release-process.md)); build APK thử
+- [x] 14. Màn Phiên bản + kiểm `/api/v1/app-version` (làm tiếp [việc 2 release](2026-11-06-release-process.md)); build APK thử
+  - Kết quả (2026-11-06 16:00): [check.ts](../apps/mobile/src/features/version/check.ts) (build nhỏ hơn `minVersionCode` → màn chặn "Cần cập nhật" có nút tải; lỗi mạng → cho vào), thẻ "Phiên bản" + nút "Kiểm tra cập nhật" trong Cài đặt. Test mobile 41 xanh, tsc sạch, lint 0 lỗi. `curl /api/v1/app-version` (Docker local) trả `{"latestVersion":"0.0.0","minVersionCode":0,"updateUrl":null}`. [apps/mobile/scripts/release.sh](../apps/mobile/scripts/release.sh) build thật: `exam-prep-0.1.0-1.apk` (87 MB, `apps/mobile/dist/`, không commit), `apksigner verify` đạt, package `com.danhbuidcn.examprep`, ký khoá debug. Chưa cài lên máy/giả lập. Chưa thử màn chặn với server thật (cần đặt `min_version_code` > 1).
 
 **D. Kết thúc**
 - [ ] 15. DoD S1 ([index](../docs/specs/sprint-1/index.md)) tick hết; `npm test` ở gốc, `npm run build` xanh; cập nhật docs / README / `wip/index.md`
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-Phần A + B (bước 1–9) xong, mobile xong bước 13. Còn lại: 14, kết thúc (15–16).
+Phần A + B (bước 1–9) xong, mobile xong bước 14. Còn lại: 15, kết thúc (15–16).

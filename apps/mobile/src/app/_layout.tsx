@@ -9,6 +9,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { useGate } from '@/features/auth/useGate';
 import { Button, ErrorText, Screen } from '@/features/auth/ui';
+import { UpdateScreen } from '@/features/version/UpdateScreen';
+import { useVersionStatus } from '@/features/version/useVersionStatus';
 import { loadSavedLanguage } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
@@ -37,9 +39,12 @@ export default function RootLayout() {
 function Routes() {
   const { t } = useTranslation();
   const { gate, profileError, retry } = useGate();
+  const version = useVersionStatus();
   useEffect(() => {
     if (gate !== 'loading' || profileError) SplashScreen.hideAsync();
   }, [gate, profileError]);
+  // A too-old build cannot go on; while the check runs or if it fails, the app opens as usual.
+  if (version.data?.kind === 'update') return <UpdateScreen updateUrl={version.data.updateUrl} />;
   if (profileError)
     return (
       <Screen title={t('appName')}>

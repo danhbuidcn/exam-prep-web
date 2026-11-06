@@ -17,5 +17,5 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 - `GET /api/v1/app-version` (công khai) trả `{ latestVersion, minVersionCode, updateUrl }`.
 - App so số build của nó với `minVersionCode`. Nhỏ hơn → màn chặn "Cần cập nhật" với nút mở `updateUrl` (link APK).
 - Lỗi mạng hoặc lỗi đọc → cho vào app bình thường.
-- Mục "Phiên bản" trong Cài đặt hiển thị số phiên bản hiện tại và nút kiểm tra cập nhật.
-- `apps/mobile` chưa có: tới lúc dựng app thì làm phần này (xem [wip/index.md](../wip/index.md)). Khi chưa có app, `release.sh` chỉ deploy web.
+- Mục "Phiên bản" trong Cài đặt hiển thị số phiên bản, số build và nút "Kiểm tra cập nhật".
+- Build APK riêng: `npm run release -w apps/mobile -- <version> <versionCode>` (cần JDK 17 ở `~/development/jdk-17`, Android SDK ở `~/Android/Sdk`, mất khoảng 8 phút). `version` và `versionCode` trong `apps/mobile/app.config.ts` phải khớp, nếu không script dừng. Chưa có keystore thật trong `.env` thì APK ký bằng khoá debug.
