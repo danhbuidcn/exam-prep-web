@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1–4) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1–9, web xong) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -43,7 +43,8 @@ Trạng thái: 🔄 đang làm (xong bước 1–4) · Tạo: 2026-11-06 · Sau 
   - Kết quả (2026-11-06 15:45): [settings-form](../apps/web/src/app/(app)/settings/settings-form.tsx) 6 thẻ, lỗi dưới ô, toast "Đã lưu"; luật kiểm ở [settings.ts](../apps/web/src/lib/settings.ts) dùng chung client + server ([action](../apps/web/src/app/(app)/settings/actions.ts)). Tạm dừng 1/7/30 ngày, công tắc giọng nói ghi consents. Thêm luật ngày thi TOEIC không ở quá khứ ở `packages/shared`. Test: web 46, shared 38 xanh. Phần đổi mật khẩu đã bỏ khỏi `/settings`, chuyển sang `/account` ở bước 8.
 - [x] 8. `/account` (email, đổi mật khẩu, Quyền của bạn, xoá tài khoản có hộp thoại xác nhận) + menu ảnh đại diện (Tài khoản · Cài đặt · Đăng xuất); bỏ phần đổi mật khẩu khỏi `/settings`
   - Kết quả (2026-11-06 16:05): [account](../apps/web/src/app/(app)/account/page.tsx) (email, đổi mật khẩu, Quyền của bạn, hộp thoại "Xoá vĩnh viễn"/"Huỷ"); menu ảnh đại diện trong [header](../apps/web/src/components/shell/header.tsx). Link đặt lại mật khẩu giờ về `/account`. Web 52 test xanh, tsc sạch.
-- [ ] 9. Kiểm web bằng Docker: đăng ký → Mailpit → khảo sát → dashboard → Cài đặt lưu 90 phút → tải lại vẫn 90; xoá tài khoản thử
+- [x] 9. Kiểm web bằng Docker: đăng ký → Mailpit → khảo sát → dashboard → Cài đặt lưu 90 phút → tải lại vẫn 90; xoá tài khoản thử
+  - Kết quả (2026-11-06 16:30): chạy trình duyệt thật (Playwright, script ở `/tmp/e2e/run.js`, không đưa vào repo) trên bản Docker `127.0.0.1:3002`: đăng ký chặn khi chưa tick → tick → `/onboarding` → 10 bước (giờ 07:00 khoá "Hoàn tất") → dashboard; vào lại `/onboarding` → dashboard; Cài đặt: 10 phút báo lỗi dưới ô, 90 phút lưu và còn sau khi tải lại; tạm dừng 7 ngày; menu ảnh đại diện → `/account`; "Huỷ" giữ tài khoản, "Xoá vĩnh viễn" → `/login`, đăng nhập lại báo sai. Không dùng Mailpit vì máy local tắt xác nhận email. Đã xoá 2 user test dư.
 
 **C. Mobile**
 - [ ] 10. Dựng `apps/mobile`: Expo + TypeScript, TanStack Query, i18next (vi/en), Jest; client `/api/v1` gắn Bearer token; đăng nhập Supabase Auth; lưu phiên an toàn. Test client + đăng nhập
@@ -57,4 +58,4 @@ Trạng thái: 🔄 đang làm (xong bước 1–4) · Tạo: 2026-11-06 · Sau 
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-Bước 1–4 (phần A) xong. Còn lại: 5–16.
+Phần A + B (bước 1–9) xong. Còn lại: mobile (10–14), kết thúc (15–16).
