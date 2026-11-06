@@ -1,6 +1,6 @@
 # exam-prep-web — notes for Claude
 
-Web app for exam practice (IELTS, TOEIC, JLPT, HSK). Scope now: IELTS + TOEIC. Code in `web/` (moving to a monorepo, see plan Task 9c).
+Web app for exam practice (IELTS, TOEIC, JLPT, HSK). Scope now: IELTS + TOEIC. Code is an npm-workspaces monorepo: `apps/web` (Next.js UI), `apps/api` (Hono /api/v1), `packages/core` (logic), `packages/shared` (types), `supabase/` (migrations).
 
 ## Start of every session (handoff between accounts)
 

@@ -1,6 +1,6 @@
 # Đề xuất sửa CLAUDE.md (đường dẫn monorepo)
 
-Trạng thái: ⏳ chờ `ok`
+Trạng thái: ✅ đã áp dụng 2026-11-06
 
 Sửa 1 dòng ở `CLAUDE.md`:
 
