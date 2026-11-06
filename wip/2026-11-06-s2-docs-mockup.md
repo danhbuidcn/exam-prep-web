@@ -86,7 +86,17 @@ Gốc: owner thấy 40 ô số ok, nhưng 120 câu thì tràn; nút cờ chưa r
 
 ## Vòng 5: cỡ trang 20/50/100 (todo, chờ ok)
 
-- [ ] 1. `paged()` trong `js/s2.js`: bỏ tham số `size` cố định; dùng `u.pgSize` (mặc định 20). Thanh dưới có ô chọn "20 / 50 / 100 mục mỗi trang" + dãy số trang + "tổng N mục". Đổi cỡ → về trang 1.
-- [ ] 2. `app.js`/`s2.js` handler: thêm `s2:pgsize`. CSS `.s2pager` cho ô chọn.
-- [ ] 3. Sửa phép thử smoke (chỉ có 1 trang khi ≤20 mục → thanh số có thể ẩn). Chạy `/tmp/s2smoke.js`.
-- [ ] 4. Ghi vào F7 + screens.md: mặc định 20, chọn 20/50/100.
+- [x] 1. `paged()` trong `js/s2.js`: bỏ tham số `size` cố định; dùng `u.pgSize` (mặc định 20). Thanh dưới có ô chọn "20 / 50 / 100 mục mỗi trang" + dãy số trang + "tổng N mục". Đổi cỡ → về trang 1.
+- [x] 2. `app.js`/`s2.js` handler: thêm `s2:pgsize`. CSS `.s2pager` cho ô chọn.
+- [x] 3. Sửa phép thử smoke (chỉ có 1 trang khi ≤20 mục → thanh số có thể ẩn). Chạy `/tmp/s2smoke.js`.
+- [x] 4. Ghi vào F7 + screens.md: mặc định 20, chọn 20/50/100.
+
+**Kết quả:** mặc định 20, chọn 20/50/100 (ô chọn ở thanh dưới); thanh phân trang dính đáy khung cuộn (sticky); ẩn khi ≤20 mục. Smoke ALL OK. Đã ghi vào F7 (screens.md không nhắc phân trang nên giữ nguyên). Chưa chụp ảnh.
+
+**Vòng 6 (2026-11-06):** ô chọn cỡ trang vẽ lại (mũi tên riêng, viền, hover/focus); thanh phân trang luôn hiện ở mọi màn danh sách (chỉ ẩn khi rỗng) để các màn giống nhau. Smoke ALL OK. Chưa chụp ảnh.
+
+## Vòng 7: component phân trang dùng chung (todo, chờ ok)
+
+- [x] 1. Tạo `docs/specs/sprint-2/design/components.md` (tiếng Việt): mục "Phân trang" — bố cục (tổng mục · ‹ 1 2 3 › · ô chọn cỡ), mặc định 20, chọn 20/50/100, dính đáy, ẩn khi rỗng, trạng thái (đang chọn, tắt, hover), điện thoại (ẩn tổng, dồn giữa), danh sách màn dùng.
+- [x] 2. F7 và các spec có danh sách: thay câu mô tả phân trang bằng link tới mục này (1 thông tin 1 chỗ).
+- [x] 3. Thêm 1 dòng vào `docs/specs/sprint-2/index.md` trỏ tới `components.md`.

@@ -34,11 +34,11 @@ flowchart TD
 
 ## Mô tả
 
-- Mô tả: "Mọi câu sai trong 30 ngày, kèm lý do. Sửa nguyên nhân, không chỉ sửa câu."
 - Tab kỹ năng: Tất cả · Reading · Listening · Writing · Speaking.
 - **Điểm mất ở đâu (30 ngày):** mỗi kỹ năng 1 thanh màu theo lý do + câu nhận xét ("9/10 câu do Hết giờ").
 - 3 tab: **Câu sai** · **Bản đồ paraphrase** · **Viết & Nói**.
-- **Câu sai:** lọc lý do, đề, nguồn; 10 thẻ / trang. Thẻ: dạng câu · đề · câu hỏi · **Bạn trả lời** (đỏ) · **Đáp án** (xanh) · lý do + **Đổi** · Vì sao · **Chỉ chỗ đáp án** · **Xem bài làm** · **Mở đề**.
+- **Câu sai:** lọc lý do, đề, nguồn; phân trang (xem dưới). Thẻ: dạng câu · đề · câu hỏi · **Bạn trả lời** (đỏ) · **Đáp án** (xanh) · lý do + **Đổi** · Vì sao · **Chỉ chỗ đáp án** · **Xem bài làm** · **Mở đề**.
 - **Bản đồ paraphrase:** "cụm trong câu hỏi ↔ cụm trong bài", bỏ trùng; **Lưu vào ôn từ vựng** (đã lưu → "Đã lưu").
 - **Viết & Nói:** từ S4. Trước đó: "Sắp có — lỗi lặp trong bài Viết/Nói sẽ hiện ở đây."
 - Rỗng: "Chưa có lỗi nào trong 30 ngày. Làm một đề để bắt đầu." + **Đề thi thử**.
+- **Phân trang:** dùng thành phần chung, xem [components.md](design/components.md#phân-trang).

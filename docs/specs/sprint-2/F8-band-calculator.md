@@ -21,5 +21,5 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/tools` (khối "Máy tính band").
 
 ## Mô tả
 
-- 5 thẻ, mỗi thẻ có nút **↻ Đặt lại**, đoạn "Cách tính" và 3 câu hỏi thường gặp.
+- 5 thẻ, mỗi thẻ có nút **↻ Đặt lại**. Cách tính và hỏi đáp để trong hướng dẫn sử dụng (làm sau).
 - Các khối khác trong `/ielts/tools`: "Sắp có" tới S6.

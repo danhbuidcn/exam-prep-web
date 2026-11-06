@@ -2,7 +2,7 @@
    Khung (menu, header, thiết bị, màu) lấy từ app.js; file này chỉ trả HTML và xử lý thao tác data-act="s2:...". */
 (function () {
   'use strict';
-  var D = window.DATA, T = D.S2, A, u = { take: null, scope: null, hf: 'all', page: 1, errTab: 'all', rf: 'all', tools: {}, chg: null, open: {}, resultFilter: 'all', resultPart: 1 };
+  var D = window.DATA, T = D.S2, A, u = { take: null, scope: null, hf: 'all', src: 'all', page: 1, errTab: 'all', rf: 'all', tools: {}, chg: null, open: {}, resultFilter: 'all', resultPart: 1 };
   var SK = { L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking' };
   var SKN = { L: 'Nghe', R: 'Đọc', W: 'Viết', S: 'Nói' };
   var REASONS = ['Hết giờ', 'Không biết từ', 'Dính bẫy', 'Không nhận ra paraphrase'];
@@ -55,6 +55,16 @@
   }
   function seg(items, on, mk) {
     return '<span class="seg" role="radiogroup">' + items.map(function (i) { return mk(i, i[0] === on); }).join('') + '</span>';
+  }
+  function paged(list, size, key) {
+    var sz = u.pgSize || 20;
+    if (u.pgKey !== key) { u.pgKey = key; u.page = 1; }
+    var pages = Math.max(1, Math.ceil(list.length / sz)); u.page = Math.min(u.page, pages);
+    var nums = '';
+    for (var i = 1; i <= pages; i++) nums += '<button type="button" class="s2pn' + (i === u.page ? ' on' : '') + '" data-act="s2:pg" data-v="' + (i - u.page) + '"' + (i === u.page ? ' aria-current="page"' : '') + ' aria-label="Trang ' + i + '">' + i + '</button>';
+    var opts = [20, 50, 100].map(function (n) { return '<option value="' + n + '"' + (n === sz ? ' selected' : '') + '>' + n + ' / trang</option>'; }).join('');
+    var bar = !list.length ? '' : '<nav class="s2pager" aria-label="Phân trang"><span class="hint s2pt">' + list.length + ' mục</span><span class="s2pnums"><button type="button" class="s2pn" data-act="s2:pg" data-v="-1" aria-label="Trang trước"' + (u.page <= 1 ? ' disabled' : '') + '>‹</button>' + nums + '<button type="button" class="s2pn" data-act="s2:pg" data-v="1" aria-label="Trang sau"' + (u.page >= pages ? ' disabled' : '') + '>›</button></span><select class="s2psz" data-sact="pgsize" aria-label="Số mục mỗi trang">' + opts + '</select></nav>';
+    return { items: list.slice((u.page - 1) * sz, u.page * sz), bar: bar };
   }
   function linkSeg(items, on, base) {
     return seg(items, on, function (i, o) { return '<a role="radio" aria-checked="' + o + '" class="segb ' + (o ? 'on' : '') + '" href="' + base(i[0]) + '">' + i[1] + '</a>'; });
@@ -110,44 +120,47 @@
         '<div class="s2pa"><a class="btn pri sm" href="#/ielts/' + (kind === 'L' ? 'listening' : 'reading') + '/m1t1">Tiếp tục</a><a class="btn out sm" href="#/ielts/mock-tests?tab=' + tab + '&redo=1">Làm lại</a></div></div>'
       : '<p class="desc">Không có bài nào đang làm dở</p>';
     var cardProg = '<section class="card s2c"><div class="s2ch"><h2>Đang làm dở</h2></div><div class="s2cb">' + prog + '</div></section>';
-    var cardRand = '<section class="card s2c"><div class="s2ch"><h2>Đề ngẫu nhiên</h2></div><div class="s2cb s2rand"><p class="desc">Chọn một đề ' + SK[kind] + (kind === 'R' ? ' ' + (mod === 'general' ? 'General' : 'Academic') : '') + ' bạn chưa làm.</p><a class="btn pri" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + tests[tests.length > 1 ? 1 : 0].id + '">' + ic('play', 16) + 'Bắt đầu</a></div></section>';
+    var cardRand = '<section class="card s2c"><div class="s2ch"><h2>Đề ngẫu nhiên</h2></div><div class="s2cb s2rand"><a class="btn pri" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + tests[tests.length > 1 ? 1 : 0].id + '">' + ic('play', 16) + 'Bắt đầu</a></div></section>';
     var modSwitch = kind === 'R' ? '<div class="s2mod">' + actSeg([['academic', 'Academic'], ['general', 'General']], mod, 'module') + '</div>' : '';
     var srcs = (T.SETS[tkind] || []);
-    var cnt = tests.length;
-    var filt = '<div class="s2chips" role="group" aria-label="Nguồn đề"><button type="button" class="fchip on">Tất cả (' + cnt + ')</button>' + srcs.map(function (s) { return '<button type="button" class="fchip">' + s[0] + ' (' + s[1] + ')</button>'; }).join('') + '</div>';
-    var cards = tests.map(function (t) {
+    var cnt = tests.length, src = srcs.some(function (x) { return x[0] === u.src; }) ? u.src : 'all';
+    var filt = '<div class="s2chips" role="group" aria-label="Nguồn đề"><button type="button" class="fchip' + (src === 'all' ? ' on' : '') + '" data-act="s2:src" data-v="all">Tất cả (' + cnt + ')</button>' + srcs.map(function (x) { return '<button type="button" class="fchip' + (src === x[0] ? ' on' : '') + '" data-act="s2:src" data-v="' + x[0] + '">' + x[0] + ' (' + x[1] + ')</button>'; }).join('') + '</div>';
+    var pgT = paged(tests.filter(function (t) { return src === 'all' || t.set === src; }), 6, 'tests:' + tab + mod + src);
+    var cards = pgT.items.map(function (t) {
       var done = (st.practiced[kind + ':' + t.id] || []);
       var lab = p && p.skill === kind && t.id === p.test ? chip('Đang làm dở', 'warn') : done.length ? chip('Đã luyện ' + done.length + '/' + (kind === 'L' ? 4 : 3) + ' phần', 'ok') : chip('Mới', 'new');
       return '<a class="card s2test" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + t.id + '"><span class="s2tk sk' + kind + '">' + (kind === 'L' ? ic('Chính tả', 18) : ic('book', 18)) + '</span>' +
-        '<div class="s2tb"><b>' + t.set + ' · Test ' + t.n + '</b><span class="hint">' + (kind === 'L' ? '40 câu · 32 phút' : '40 câu · 60 phút') + '</span><span class="hint">' + t.topic + '</span></div>' + lab + '</a>';
+        '<div class="s2tb"><b>' + t.set + ' · Test ' + t.n + '</b><span class="hint">' + (kind === 'L' ? '40 câu · 32 phút' : '40 câu · 60 phút') + '</span><span class="hint">' + t.topic + '</span>' + lab + '</div></a>';
     }).join('');
-    return page(title, acts, '<div class="s2bar">' + tabs + modSwitch + '</div><div class="s2two">' + cardProg + cardRand + '</div>' + filt + '<div class="s2grid3">' + cards + '</div>');
+    return page(title, acts, '<div class="s2bar">' + tabs + modSwitch + '</div><div class="s2two">' + cardProg + cardRand + '</div>' + filt + '<div class="s2grid3">' + cards + '</div>' + pgT.bar);
   }
   function topicView() {
-    return '<p class="desc">Mỗi lần luyện là 1 Part Nghe (~8 phút) hoặc 1 Passage Đọc (20 phút) theo chủ đề.</p><div class="s2grid3">' + T.TOPICS.map(function (n, i) {
+    var pgP = paged(T.TOPICS.map(function (n, i) { return [n, i]; }), 6, 'topic');
+    return '<div class="s2grid3">' + pgP.items.map(function (x) { var n = x[0], i = x[1];
       return '<div class="card s2test"><div class="s2tb"><b>' + n + '</b><span class="hint">' + (3 + (i * 5) % 7) + ' Part Nghe · ' + (2 + (i * 3) % 5) + ' Passage Đọc</span></div>' +
         '<div class="s2pa"><a class="btn out sm" href="#/ielts/listening/m1t1?parts=' + (1 + i % 4) + '&feedback=end">Nghe</a><a class="btn out sm" href="#/ielts/reading/m1t1?parts=' + (1 + i % 3) + '&feedback=end">Đọc</a></div></div>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + pgP.bar;
   }
   function typeView(k) {
-    var rows = T.TYPES[k].map(function (x) {
+    var pgY = paged(T.TYPES[k], 7, 'type' + k);
+    var rows = pgY.items.map(function (x) {
       return '<div class="s2trow"><b>' + x[0] + '</b><span class="s2pct"><i style="width:' + x[1] * 3 + '%"></i></span><span class="num">' + x[1] + '%</span><a class="btn out sm" href="#/' + 'ielts/' + (k === 'L' ? 'listening' : 'reading') + '/m1t1?parts=1&feedback=instant">Luyện</a></div>';
     }).join('');
-    return '<div class="s2bar">' + linkSeg([['R', 'Reading (14 dạng)'], ['L', 'Listening (10 dạng)']], k, function (v) { return '#/ielts/mock-tests?view=type' + (v === 'L' ? '&tab=listening' : ''); }) + '</div><section class="card s2c"><div class="s2cb">' + rows + '</div></section>' +
-      '<p class="hint">Tỉ trọng = trung bình số câu dạng đó / số câu của phần, làm tròn %.</p>';
+    return '<div class="s2bar">' + linkSeg([['R', 'Reading (14 dạng)'], ['L', 'Listening (10 dạng)']], k, function (v) { return '#/ielts/mock-tests?view=type' + (v === 'L' ? '&tab=listening' : ''); }) + '</div><section class="card s2c"><div class="s2cb">' + rows + '</div></section>' + pgY.bar;
   }
   function historyView() {
     var f = u.hf, list = T.ATTEMPTS.filter(function (a) {
       if (f === 'exam') return a.mode === 'exam'; if (f === 'full') return a.mode === 'full'; if (f === 'part') return a.mode === 'part'; if (f === 'entry') return false; return true;
     }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var filter = actSeg([['all', 'Tất cả'], ['exam', 'Chế độ thi'], ['full', 'Đề đầy đủ'], ['part', 'Luyện phần'], ['entry', 'Đầu vào']], f, 'hf');
-    var cards = list.map(function (a) {
+    var pgH = paged(list, 6, 'hist' + f);
+    var cards = pgH.items.map(function (a) {
       var mode = a.mode === 'exam' ? 'Chế độ thi' : a.mode === 'full' ? 'Đề đầy đủ' : 'Luyện phần';
       var res = a.band != null ? 'Band ' + fb(a.band) : (a.peeked ? 'Điểm thô (đã xem đáp án)' : a.score + '/' + a.total);
       return '<div class="card s2hist"><div class="s2tb"><span class="hint">' + dmy(a.date) + ' · ' + SK[a.skill] + ' · ' + mode + '</span><b>Bộ mẫu 1 · Test 1</b>' +
         '<span class="hint">Điểm ' + a.score + '/' + a.total + ' · ' + res + ' · ' + a.time + '</span></div><a class="btn out sm" href="#/ielts/' + (a.skill === 'L' ? 'listening' : 'reading') + '/m1t1/result?attempt=' + (a.id === 'e1l' ? 'a1' : a.id) + '">Xem lại →</a></div>';
     }).join('');
-    return '<div class="s2bar">' + filter + '</div>' + (cards ? '<div class="s2list">' + cards + '</div>' : '<div class="card s2empty"><p>Chưa có bài nào. Làm một đề để bắt đầu.</p><a class="btn pri" href="#/ielts/mock-tests">Đề thi thử</a></div>');
+    return '<div class="s2bar">' + filter + '</div>' + (cards ? '<div class="s2list">' + cards + '</div>' + pgH.bar : '<div class="card s2empty"><p>Chưa có bài nào. Làm một đề để bắt đầu.</p><a class="btn pri" href="#/ielts/mock-tests">Đề thi thử</a></div>');
   }
 
   // ═══ Hộp thoại (overlay) ═══
@@ -433,7 +446,7 @@
   function errorLog(q) {
     var tab = q.tab === 'map' ? 'map' : q.tab === 'ws' ? 'ws' : 'wrong';
     var tabs = linkSeg([['wrong', 'Câu sai'], ['map', 'Bản đồ paraphrase'], ['ws', 'Viết & Nói']], tab, function (k) { return '#/ielts/error-log' + (k === 'wrong' ? '' : '?tab=' + k); });
-    var intro = '<p class="desc">Mọi câu sai trong 30 ngày, kèm lý do. Sửa nguyên nhân, không chỉ sửa câu.</p>';
+    var intro = '';
     var skTabs = actSeg([['all', 'Tất cả'], ['R', 'Reading'], ['L', 'Listening'], ['W', 'Writing'], ['S', 'Speaking']], u.errTab, 'errtab');
     var errs = q.empty ? [] : allErrors();
     if (tab === 'ws') return page('Nhật ký lỗi', '', intro + '<div class="s2bar">' + tabs + '</div><div class="card s2soon"><div class="soon">' + ic('hammer', 40) + '<p class="big">Sắp có</p><p class="desc">Lỗi lặp trong bài Viết/Nói sẽ hiện ở đây.</p></div></div>');
@@ -441,12 +454,13 @@
     var scoped = errs.filter(function (e) { return u.errTab === 'all' || e.a.skill === u.errTab; });
     if (tab === 'map') {
       var seen = {}, list = scoped.filter(function (e) { return e.q.para && !seen[e.q.para[0]] && (seen[e.q.para[0]] = 1); });
-      var rows = list.map(function (e) {
+      var pgM = paged(list, 6, 'map' + u.errTab);
+      var rows = pgM.items.map(function (e) {
         var sv = A.S.s2.saved[e.q.para[0]];
         return '<div class="card s2map2"><div class="s2pp"><span class="hint">Trong câu hỏi</span><b>' + esc(e.q.para[0]) + '</b></div><span class="s2arrow">↔</span><div class="s2pp"><span class="hint">Trong bài</span><b>' + esc(e.q.para[1]) + '</b></div>' +
           '<button type="button" class="btn ' + (sv ? 'out' : 'pri') + ' sm" data-act="s2:savepara" data-k="' + esc(e.q.para[0]) + '"' + (sv ? ' aria-pressed="true"' : '') + '>' + (sv ? 'Đã lưu' : 'Lưu vào ôn từ vựng') + '</button></div>';
       }).join('');
-      return page('Nhật ký lỗi', '', intro + '<div class="s2bar">' + tabs + skTabs + '</div><div class="s2list">' + (rows || '<p class="desc">Chưa có cặp paraphrase nào.</p>') + '</div>');
+      return page('Nhật ký lỗi', '', intro + '<div class="s2bar">' + tabs + skTabs + '</div><div class="s2list">' + (rows || '<p class="desc">Chưa có cặp paraphrase nào.</p>') + '</div>' + pgM.bar);
     }
     // thanh "Điểm mất ở đâu"
     var colors = ['r0', 'r1', 'r2', 'r3'];
@@ -459,11 +473,10 @@
     var legend = '<p class="s2leg">' + REASONS.map(function (r, i) { return '<span><i class="' + colors[i] + '"></i>' + r + '</span>'; }).join('') + '</p>';
     var fl = actSeg([['all', 'Mọi lý do']].concat(REASONS.map(function (r) { return [r, r]; })), u.rf, 'rfilter');
     var shown = scoped.filter(function (e) { return u.rf === 'all' || e.r.name === u.rf; });
-    var pages = Math.max(1, Math.ceil(shown.length / 10)), pg = Math.min(u.page, pages);
-    var cards = shown.slice((pg - 1) * 10, pg * 10).map(errCard).join('');
-    var pager = '<div class="s2pager"><button type="button" class="btn out sm" data-act="s2:pg" data-v="-1"' + (pg <= 1 ? ' disabled' : '') + '>← Trước</button><span class="hint">Trang ' + pg + '/' + pages + ' · ' + shown.length + ' câu</span><button type="button" class="btn out sm" data-act="s2:pg" data-v="1"' + (pg >= pages ? ' disabled' : '') + '>Sau →</button></div>';
+    var pgE = paged(shown, 10, 'err' + u.errTab + u.rf);
+    var cards = pgE.items.map(errCard).join('');
     return page('Nhật ký lỗi', '', intro + '<div class="s2bar">' + tabs + '</div><section class="card s2c"><div class="s2ch"><h2>Điểm mất ở đâu (30 ngày)</h2></div><div class="s2cb">' + bars + legend + '</div></section>' +
-      '<div class="s2bar">' + skTabs + '</div><div class="s2bar">' + fl + '</div><div class="s2list">' + (cards || '<p class="desc">Không có câu nào khớp bộ lọc.</p>') + '</div>' + pager);
+      '<div class="s2bar">' + skTabs + '</div><div class="s2bar">' + fl + '</div><div class="s2list">' + (cards || '<p class="desc">Không có câu nào khớp bộ lọc.</p>') + '</div>' + pgE.bar);
   }
   function errCard(e) {
     var q = e.q, k = e.key, ua = userAns(e.a, q);
@@ -512,8 +525,7 @@
         return '<label class="s2f"><span class="name">' + FL[k] + '</span><input class="inp s2tin" inputmode="decimal" data-s2t="' + tl.id + '" data-f="' + k + '" value="' + esc(v[k] || '') + '" placeholder="' + (k === 'raw' ? '0–40' : '1.0–9.0') + '" aria-label="' + FL[k] + '"></label>';
       }).join('');
       return '<section class="card s2c s2tool"><div class="s2ch"><h2>' + tl.title + '</h2><button type="button" class="btn out sm" data-act="s2:toolreset" data-k="' + tl.id + '">' + ic('redo', 14) + ' Đặt lại</button></div><div class="s2cb"><div class="s2fs">' + f + '</div>' +
-        '<p class="s2res" id="res-' + tl.id + '" aria-live="polite">' + toolResult(tl) + '</p><details><summary>Cách tính</summary><p class="desc">' + tl.how + '</p></details>' +
-        '<details><summary>Câu hỏi thường gặp</summary>' + tl.faq.map(function (x) { return '<p class="desc"><b>' + x[0] + '</b> ' + x[1] + '</p>'; }).join('') + '</details></div></section>';
+        '<p class="s2res" id="res-' + tl.id + '" aria-live="polite">' + toolResult(tl) + '</p></div></section>';
     }).join('');
     return page('Công cụ', '', '<h2 class="s2sec">Máy tính band</h2><div class="s2grid2">' + cards + '</div><div class="card s2soon"><div class="soon">' + ic('hammer', 32) + '<p class="big">Sắp có</p><p class="desc">Các công cụ khác đang được xây dựng.</p></div></div>');
   }
@@ -601,6 +613,8 @@
       case 'excombo': if (el.getAttribute('aria-disabled')) return A.toast('Viết và Nói sắp có'); A.S.s2.exam.combo = v; A.save(); return A.render();
       case 'errtab': u.errTab = v; u.page = 1; return A.render();
       case 'rfilter': u.rf = v; u.page = 1; return A.render();
+      case 'src': u.src = v; return A.render();
+      case 'pgsize': u.pgSize = +el.value || 20; u.page = 1; return A.render();
       case 'pg': u.page = Math.max(1, u.page + (+v)); return A.render();
       case 'chg': u.chg = u.chg === k ? null : k; return A.render();
       case 'setreason': A.S.s2.reasons[k] = v; u.chg = null; A.save(); A.render(); return A.toast('Đã đổi lý do');

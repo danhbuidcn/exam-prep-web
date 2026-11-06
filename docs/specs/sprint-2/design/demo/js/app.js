@@ -51,7 +51,7 @@
     (i < 0 ? '' : h.slice(i + 1)).split('&').forEach(function (kv) { if (kv) { var p = kv.split('='); q[p[0]] = decodeURIComponent(p[1] || ''); } });
     return { path: path, parts: path.split('/').filter(Boolean), q: q };
   }
-  function go(path) { var q = parse().q, keep = []; ['d', 't', 'shot', 'check'].forEach(function (k) { if (q[k]) keep.push(k + '=' + q[k]); }); location.hash = path + (keep.length ? '?' + keep.join('&') : ''); }
+  function go(path) { var q = parse().q, keep = []; ['d', 't', 'shot', 'check'].forEach(function (k) { if (q[k]) keep.push(k + '=' + q[k]); }); location.hash = path + (keep.length ? (path.indexOf('?') < 0 ? '?' : '&') + keep.join('&') : ''); }
   function redirect(path) { history.replaceState(null, '', '#' + path); render(); }
 
   // ── Khung ngoài: thiết bị, màu, phóng nhỏ cho vừa màn hình ──
@@ -916,6 +916,7 @@
   });
   frame.addEventListener('change', function (ev) {
     var el = ev.target;
+    if (el.dataset.sact) return window.S2.act(el.dataset.sact, el, API());
     if (el.dataset.sv === 'exam') return render();
     if (el.dataset.act === 'showpw') { ui.showPw = el.checked; return render(); }
     if (el.dataset.act === 'noexam') { S.survey.noExam = el.checked; save(); return render(); }

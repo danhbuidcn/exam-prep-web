@@ -10,6 +10,11 @@ Thuộc: [Spec tổng](../index.md) · S2. Làm sau S3, trước S5.
 - Nhật ký lỗi: gom câu sai, tự gán lý do.
 - Máy tính band dùng chung cho các sprint sau.
 
+## Quy tắc chung
+
+- Mọi màn dạng danh sách dùng chung một thanh phân trang: xem [components.md](design/components.md#phân-trang).
+- Không chèn chữ giải thích thừa trên màn; hướng dẫn sử dụng làm sau khi xong mọi chức năng.
+
 ## Phạm vi
 
 | Mã | Chức năng | Route | Chi tiết |
@@ -56,7 +61,7 @@ flowchart TD
 
 ## Thiết kế
 
-- [Màn hình](design/screens.md) · mockup bấm được [demo/index.html](design/demo/index.html) · ảnh chụp trong `design/screenshots/`
+- [Màn hình](design/screens.md) · [Thành phần dùng chung](design/components.md) · mockup bấm được [demo/index.html](design/demo/index.html) · ảnh chụp trong `design/screenshots/`
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)
