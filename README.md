@@ -16,7 +16,11 @@ Built for a small group (≤10 users, in practice 1), on free tiers only
 ## Repository layout
 
 ```text
-web/        Next.js app (UI, API routes, Supabase migrations)
+apps/web         Next.js app (UI only; mounts the API at /api/v1)
+apps/api         Hono REST API, /api/v1 (bearer-token auth)
+packages/core    Logic: XP, streak, AI jobs, profile (no Next.js)
+packages/shared  Shared types and zod schemas
+supabase/        Migrations and seed
 content/    Learning content and build scripts (e.g. vocab A1–B1)
 docs/       Specs, architecture, sprint plans, owner decisions (Vietnamese)
 wip/        One file per task: plan, checklist, result (Vietnamese)
@@ -32,13 +36,12 @@ The app will move to a monorepo (`apps/web`, `apps/api`, `packages/core`,
 
 Requirements: Docker, Node.js (only to run the Supabase CLI).
 
-Everything runs in Docker: Supabase via its CLI (it starts its own containers), the app via `web/docker-compose.yml`.
+Everything runs in Docker: Supabase via its CLI (it starts its own containers), the app via `docker-compose.yml` at the repo root.
 
 ```bash
-cd web
-npm install                    # installs the Supabase CLI
+npm install                    # at the repo root; installs workspaces and the Supabase CLI
 npm run db:start               # local Supabase in Docker: API :54421, DB :54422 (Studio off)
-cp .env.example .env.local     # then fill in keys (the only env file; not in git)
+cp apps/web/.env.example apps/web/.env.local     # then fill in keys (the only env file; not in git)
 docker compose up -d           # app in Docker: http://localhost:3002
 docker compose logs -f web     # watch the app log
 ```
@@ -53,24 +56,24 @@ This account exists only in local Supabase. `npm run db:reset` recreates it.
 
 Without `GEMINI_API_KEY` the app runs, but AI jobs (grading, explanations) stay queued until a key is added.
 
-Environment variables and all npm scripts: see [web/README.md](web/README.md).
+Environment variables and all npm scripts: see [apps/web/README.md](apps/web/README.md).
 
 ## Production
 
 - App: https://exam-prep-one-phi.vercel.app (Vercel Hobby). Database/auth: Supabase Cloud Free project `lhgpruivqpxfnmqixtoc` (Singapore).
-- Sign-up is disabled; only the owner account can log in. Functions run in `sin1` (Singapore, next to the DB; set in `web/vercel.json`).
-- Deploy (run in `web/`, tokens live in `web/.env.local`):
+- Sign-up is disabled; only the owner account can log in. Functions run in `sin1` (Singapore, next to the DB; set in `apps/web/vercel.json`).
+- Deploy (run at the repo root, tokens live in `apps/web/.env.local`):
 
 ```bash
 npx supabase db push --linked          # apply new migrations to the cloud DB
-scripts/deploy.sh                      # deploy to Vercel (from a git-free copy: Hobby blocks other commit authors)
+apps/web/scripts/deploy.sh                      # deploy to Vercel (from a git-free copy: Hobby blocks other commit authors)
 ```
 
 - Not available in production: local Whisper. Supabase Free pauses after 7 days without use.
 
 ## Common commands
 
-Run inside `web/`:
+Run at the repo root (`npm run dev` and `npm run lint` need `-w apps/web`; `npm test` runs every workspace):
 
 | Command | What it does |
 | --- | --- |
@@ -78,7 +81,7 @@ Run inside `web/`:
 | `npm test` | Run unit tests (Vitest) |
 | `npm run lint` | Run ESLint |
 | `npm run db:reset` | Re-apply migrations and seed |
-| `npm run db:types` | Regenerate `src/lib/db/types.ts` |
+| `npm run db:types` | Regenerate `packages/shared/src/db-types.ts` |
 
 ## Documentation
 
@@ -99,4 +102,4 @@ Agent board: `python3 tools/agent-board.py` → http://localhost:4400.
 
 - Code, README, commits: English. `docs/`, `wip/`: Vietnamese.
 - File and folder names: English kebab-case.
-- Never commit secrets (`web/.env.local`).
+- Never commit secrets (`apps/web/.env.local`).

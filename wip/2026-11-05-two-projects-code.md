@@ -21,7 +21,7 @@ Trạng thái: ⏳ chờ owner duyệt · Tạo: 2026-11-05
 
 ### Plan
 
-- [ ] 0. Task 9c trước (decision 2026-11-05, cách a): monorepo `apps/web` + `apps/api` (Hono, `/api/v1`) + `packages/core` + `packages/shared`; API gắn vào route Next.js; giao diện chuyển sang gọi `/api/v1`. Đường dẫn ở các bước dưới đổi `web/` → `apps/web/` hoặc `apps/api/`.
+- [x] 0. Task 9c trước (decision 2026-11-05, cách a): monorepo `apps/web` + `apps/api` (Hono, `/api/v1`) + `packages/core` + `packages/shared`; API gắn vào route Next.js; giao diện chuyển sang gọi `/api/v1`. Đường dẫn ở các bước dưới đổi `web/` → `apps/web/` hoặc `apps/api/`.
 - [ ] 1. `web/supabase-content/`: `supabase init`, cổng 5443x, chỉ bật db, rest, storage, kong; migration đầu: hàm/RLS "mọi người `select`, không ai ghi qua anon".
 - [ ] 2. `package.json`: `db:content:start`, `db:content:reset`, `db:content:types` (sinh `web/src/lib/content/types.ts`).
 - [ ] 3. `web/src/lib/content/client.ts`: `contentDb()` (anon, chỉ đọc) + cache server; test.

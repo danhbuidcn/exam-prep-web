@@ -12,9 +12,7 @@
 
 ## Code hiện tại
 
-Hiện: 1 app Next.js trong `web/` (FE + BE chung), chạy trên Vercel. Server action và route chạy thành hàm server của Vercel (Singapore), gọi thẳng Supabase.
-
-Đích (decision 2026-11-05, cách a — sơ đồ vẽ đích này):
+Monorepo npm workspaces (decision 2026-11-05, cách a; xong 2026-11-06). Chạy trên Vercel, hàm server ở Singapore.
 
 | Phần | Chỗ | Việc |
 | --- | --- | --- |
@@ -23,19 +21,20 @@ Hiện: 1 app Next.js trong `web/` (FE + BE chung), chạy trên Vercel. Server 
 | Logic | `packages/core` | Chấm điểm, XP, AI jobs… không phụ thuộc Next.js |
 | Kiểu dữ liệu | `packages/shared` | Schema zod + kiểu chung cho web, API, mobile app / tablet |
 
-- API gắn vào route `apps/web/src/app/api/[...route]` → chung 1 project Vercel, 1 lần deploy, không cần CORS.
+- API gắn vào route `apps/web/src/app/api/v1/[[...route]]` → chung 1 project Vercel, 1 lần deploy, không cần CORS.
 - Mobile app / tablet (sau này) gọi `https://<domain>/api/v1`.
 
 | Phần | Chỗ |
 | --- | --- |
-| Giao diện | `web/src/app/`, `web/src/components/` |
-| Kiểm phiên | `web/src/middleware.ts` (chưa đăng nhập → `/login`) |
-| Logic, truy cập DB | `web/src/lib/` — `userDb()` theo phiên (RLS), `db()` service key chỉ cho worker |
-| DB, Auth | `web/supabase/migrations/` |
-| AI | Gemini, gọi từ server; worker `/api/ai/run` |
+| Giao diện | `apps/web/src/app/`, `apps/web/src/components/` |
+| Kiểm phiên | `apps/web/src/middleware.ts` (chưa đăng nhập → `/login`; `/api/v1/*` đi qua, API tự kiểm token) |
+| Web gọi API | `apps/web/src/lib/api.ts` — gọi `/api/v1` trong tiến trình với token của phiên |
+| Truy cập DB | `userDb()` theo phiên (RLS) trong `apps/web/src/lib/db/`; `db()` service key chỉ cho worker (`packages/core`) |
+| DB, Auth | `supabase/migrations/` |
+| AI | Gemini, gọi từ server; worker `/api/ai/run` (cron, `x-cron-token`) |
 
 ```text
-Trình duyệt → middleware → page / server action / route → src/lib → Supabase (Auth, Postgres, Storage)
+Trình duyệt → middleware → page / server action → lib/api.ts → apps/api (/api/v1) → packages/core → Supabase (Auth, Postgres, Storage)
 ```
 
 - Trình duyệt không nhận Gemini key, service key.

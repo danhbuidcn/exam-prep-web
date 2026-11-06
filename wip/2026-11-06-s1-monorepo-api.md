@@ -36,7 +36,7 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - [x] 6. Endpoint: `GET/PATCH /me` (hồ sơ + cài đặt), `POST /me/onboarding`, `GET /me/progress`, `POST /ai/run`. Test từng endpoint + user A không đọc dữ liệu user B
 - [x] 7. Gắn API vào `apps/web/src/app/api/[...route]/route.ts` (Hono adapter cho Next.js); dev chạy `curl` thử
 - [x] 8. `apps/web` đổi sang gọi `/api/v1` (trang Cài đặt, khảo sát, Dashboard, chuyển chương trình, `/api/ai/run`); xoá code logic cũ trong web. Giữ giao diện. Auth vẫn gọi Supabase
-- [ ] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
+- [x] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
 - [ ] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
 - [ ] 11. Deploy Vercel: root directory `apps/web`, kiểm bản chạy thật đăng nhập được. **Cần bạn đồng ý trước khi deploy**
 - [ ] 12. Cập nhật `wip/index.md`, báo xong. Sau đó brainstorm phần 2 (mobile)
@@ -51,3 +51,4 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - 2026-11-06 11:00 · Bước 7 xong: `apps/web/src/app/api/v1/[[...route]]/route.ts` (adapter `hono/vercel`). `middleware.ts` cho `/api/v1/*` đi qua (API tự kiểm bearer token; mobile không có cookie). `curl` thật qua cổng 3002: health 200, không token 401, token thật `/me/progress` 200, PATCH `/me` lưu được, `minutes_per_day:5` → 400. 101 test xanh, `npm run build` qua.
 - 2026-11-06 11:20 · Bước 8 xong: thêm `apps/web/src/lib/api.ts` (gọi `/api/v1` trong cùng tiến trình bằng Bearer token của phiên: `getProfile`, `updateProfile`, `getProgressSummary`). Layout, Cài đặt, trang chủ, chuyển chương trình/giao diện/ngôn ngữ dùng nó. Xoá `lib/profile/repo.ts`, `lib/progress/service.ts`. Web 32, core 47, shared 7 test xanh; tsc sạch; `npm run build` qua.
 - Ruling bước 8: web chưa có trang khảo sát, Dashboard, ô 90 phút → chưa có gì để đổi; API đã sẵn. `/api/ai/run` giữ nguyên (cron dùng `x-cron-token`, không có token người dùng nên không đi qua `/api/v1/ai/run`). Chưa bấm thử bằng trình duyệt (để bước 10).
+- 2026-11-06 11:40 · Bước 9 xong (trừ `CLAUDE.md`): sửa [README](../README.md), [architecture/index.md](../docs/specs/architecture/index.md), tick bước 0 ở two-projects-code. `CLAUDE.md` chờ duyệt: [đề xuất](2026-11-06-claude-md-paths.md).
