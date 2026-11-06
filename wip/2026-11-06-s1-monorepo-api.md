@@ -37,7 +37,7 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - [x] 7. Gắn API vào `apps/web/src/app/api/[...route]/route.ts` (Hono adapter cho Next.js); dev chạy `curl` thử
 - [x] 8. `apps/web` đổi sang gọi `/api/v1` (trang Cài đặt, khảo sát, Dashboard, chuyển chương trình, `/api/ai/run`); xoá code logic cũ trong web. Giữ giao diện. Auth vẫn gọi Supabase
 - [x] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
-- [ ] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
+- [x] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
 - [ ] 11. Deploy Vercel: root directory `apps/web`, kiểm bản chạy thật đăng nhập được. **Cần bạn đồng ý trước khi deploy**
 - [ ] 12. Cập nhật `wip/index.md`, báo xong. Sau đó brainstorm phần 2 (mobile)
 
@@ -53,3 +53,5 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - Ruling bước 8: web chưa có trang khảo sát, Dashboard, ô 90 phút → chưa có gì để đổi; API đã sẵn. `/api/ai/run` giữ nguyên (cron dùng `x-cron-token`, không có token người dùng nên không đi qua `/api/v1/ai/run`). Chưa bấm thử bằng trình duyệt (để bước 10).
 - 2026-11-06 11:40 · Bước 9 xong (trừ `CLAUDE.md`): sửa [README](../README.md), [architecture/index.md](../docs/specs/architecture/index.md), tick bước 0 ở two-projects-code. `CLAUDE.md` chờ duyệt: [đề xuất](2026-11-06-claude-md-paths.md).
 - 2026-11-06 11:50 · `CLAUDE.md` đã sửa theo đề xuất. Bước 9 trọn vẹn.
+- 2026-11-06 12:10 · Bước 10 xong (kiểm bằng Docker + curl, chưa bấm bằng trình duyệt thật): `npm test` ở gốc 101 xanh (api 15, web 32, core 47, shared 7); `npm run build` qua. Docker `:3002`: chưa đăng nhập → `/login`; có cookie phiên thật → `/`→`/ielts/dashboard`, `/settings` 200, `/toeic/dashboard` 200 (đi qua `lib/api.ts`). `PATCH /me` đổi sang TOEIC + 90 phút → `/` chuyển `/toeic/dashboard`, đọc lại 90; `minutes_per_day:300` → 400. Đã trả hồ sơ seed về ielts/60.
+- Chưa kiểm được (web chưa có UI): đăng ký → mail Mailpit → `/onboarding`, form khảo sát, ô 90 phút trên trang Cài đặt, ô nhập band/ngày thi. API phía sau đã có test.
