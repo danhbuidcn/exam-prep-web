@@ -24,11 +24,23 @@ export function todayInTimezone(tz: string = DEFAULT_TIMEZONE): string {
   }).format(new Date());
 }
 
-const band = z
-  .number()
-  .min(4.0)
-  .max(9.0)
-  .refine((n) => Number.isInteger(n * 2), "errBandStep");
+export const bandStep = (n: number) => Number.isInteger(n * 2);
+
+/** A band in steps of 0.5 within [min, max]. */
+export const bandBetween = (min: number, max: number) =>
+  z.number().min(min, "errBandRange").max(max, "errBandRange").refine(bandStep, "errBandStep");
+
+const band = bandBetween(4.0, 9.0);
+
+/** `HH:MM` (or `HH:MM:SS` as the database returns it) between 08:00 and 22:00. */
+export const reminderTime = z
+  .string()
+  .regex(/^\d{2}:\d{2}(:00)?$/, "errReminderRange")
+  .refine((t) => t.slice(0, 5) >= "08:00" && t.slice(0, 5) <= "22:00", "errReminderRange");
+
+export const EXAM_PURPOSES = ["study", "immigration", "work", "personal"] as const;
+export const EXAM_EXPERIENCES = ["first", "mock", "real"] as const;
+export const DIFFICULTIES = ["writing", "speaking", "listening", "reading", "time", "vocab"] as const;
 
 export function makeProfileUpdateSchema(today: string) {
   return z.object({
@@ -40,7 +52,10 @@ export function makeProfileUpdateSchema(today: string) {
     target_r: band.nullable().optional(),
     target_w: band.nullable().optional(),
     target_s: band.nullable().optional(),
-    current_band: band.nullable().optional(),
+    current_band: bandBetween(1.0, 9.0).nullable().optional(),
+    purpose: z.enum(EXAM_PURPOSES).nullable().optional(),
+    exam_experience: z.enum(EXAM_EXPERIENCES).nullable().optional(),
+    difficulties: z.array(z.enum(DIFFICULTIES)).optional(),
     exam_date: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -53,14 +68,14 @@ export function makeProfileUpdateSchema(today: string) {
       .min(15, "errMinutesRange")
       .max(240, "errMinutesRange")
       .optional(),
-    days_per_week: z.number().int().min(3).max(7).optional(),
+    days_per_week: z.number().int().min(3, "errDaysRange").max(7, "errDaysRange").optional(),
     timezone: z.string().optional(),
-    reminder_time: z.string().nullable().optional(),
+    reminder_time: reminderTime.nullable().optional(),
     paused_until: z.string().nullable().optional(),
     locale: z.enum(["vi", "en"]).optional(),
     theme: z.enum(["system", "light", "dark"]).optional(),
     send_audio_to_ai: z.boolean().optional(),
-    toeic_target: z.number().int().min(10).max(990).nullable().optional(),
+    toeic_target: z.number().int().min(10, "errToeicRange").max(990, "errToeicRange").nullable().optional(),
     toeic_exam_date: z.string().nullable().optional(),
     onboarded_at: z.string().nullable().optional(),
   });

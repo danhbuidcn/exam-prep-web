@@ -8,6 +8,7 @@ const SETTINGS = ["locale", "theme", "timezone", "reminder_time", "paused_until"
 const IELTS = [
   "target_overall", "target_l", "target_r", "target_w", "target_s",
   "current_band", "exam_date", "minutes_per_day", "days_per_week",
+  "purpose", "exam_experience", "difficulties",
 ] as const;
 
 function pick<K extends string>(patch: Record<string, unknown>, keys: readonly K[]) {

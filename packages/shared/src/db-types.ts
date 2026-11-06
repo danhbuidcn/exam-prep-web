@@ -147,14 +147,14 @@ isOneToOne: false
                   ]
                 },"ielts_profiles": {
                   Row: {
-                    "created_at": string,"current_band": number | null,"days_per_week": number,"exam_date": string | null,"id": number,"minutes_per_day": number,"module": string,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
+                    "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"minutes_per_day": number,"module": string,"purpose": string | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"exam_date"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {

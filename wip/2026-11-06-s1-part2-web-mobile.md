@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1–4) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -27,9 +27,12 @@ Trạng thái: 🔄 đang làm (xong bước 1) · Tạo: 2026-11-06 · Sau [ph�
 **A. Nền (DB, shared, API)**
 - [x] 1. Migration `consents` (chỉ thêm dòng, RLS: user chỉ đọc/ghi dòng mình) + sinh lại `db-types.ts`. Test RLS: A không thấy dòng của B
   - Kết quả (2026-11-06 14:01): [migration](../supabase/migrations/20261106000002_consents.sql), thêm `consents` (id int, kind terms|voice, granted, policy_version; chỉ select + insert). Test RLS trong `rls.int.test.ts`: 8/8 xanh. Chỉ-thêm: sửa/xoá bị chặn.
-- [ ] 2. `packages/shared`: schema khảo sát 10 bước + luật Cài đặt (thêm `HH:MM` 08:00–22:00, ngày/tuần 3–7, band kỹ năng ±0.5) + thông báo lỗi tiếng Việt/Anh. Test từng luật trong F2/F7
-- [ ] 3. `packages/shared`: hàm bước 9 (giờ/tuần, giờ cần, cảnh báo "Rất tham vọng"). Test các ca: chưa có band hiện tại, đủ giờ, thiếu giờ
-- [ ] 4. `apps/api`: `POST/GET /me/consents` (terms, voice; ghi dòng mới), `DELETE /me` (xoá `auth.users`, kéo theo bảng và file giọng nói), `GET /me/ai-usage`. Test từng endpoint + user A/B + lỗi 401/400
+- [x] 2. `packages/shared`: schema khảo sát 10 bước + luật Cài đặt (thêm `HH:MM` 08:00–22:00, ngày/tuần 3–7, band kỹ năng ±0.5) + thông báo lỗi tiếng Việt/Anh. Test từng luật trong F2/F7
+  - Kết quả (2026-11-06 14:05): [survey.ts](../packages/shared/src/survey.ts), [messages.ts](../packages/shared/src/messages.ts), `profile.ts` mở rộng (giờ nhắc, ngày/tuần, band 4.0–9.0, current_band 1.0–9.0). 37 test xanh. Thêm migration [survey_columns](../supabase/migrations/20261106000003_survey_columns.sql) (purpose, exam_experience, difficulties; chưa có trong DB, cần cho bước 6).
+- [x] 3. `packages/shared`: hàm bước 9 (giờ/tuần, giờ cần, cảnh báo "Rất tham vọng"). Test các ca: chưa có band hiện tại, đủ giờ, thiếu giờ
+  - Kết quả: [study-plan.ts](../packages/shared/src/study-plan.ts), cảnh báo khi giờ tới ngày thi < giờ tối thiểu. Test trong `survey.test.ts`.
+- [x] 4. `apps/api`: `POST/GET /me/consents` (terms, voice; ghi dòng mới), `DELETE /me` (xoá `auth.users`, kéo theo bảng và file giọng nói), `GET /me/ai-usage`. Test từng endpoint + user A/B + lỗi 401/400
+  - Kết quả: `GET/POST /me/consents` (bản mới nhất mỗi loại, voice ghi cả `send_audio_to_ai`), `GET /me/ai-usage`, `DELETE /me` (xoá file giọng nói nếu có, rồi `auth.users`). [core](../packages/core/src/account/repo.ts), [app.ts](../apps/api/src/app.ts). Toàn bộ test: api 20, core 32, web 48, shared 37 xanh; tsc sạch.
 
 **B. Web**
 - [ ] 5. Đăng ký: 2 ô tick (bắt buộc / giọng nói), ghi consents sau khi tạo tài khoản; `/terms`, `/privacy` công khai. Test lỗi "Bạn cần đồng ý để tạo tài khoản"
@@ -50,4 +53,4 @@ Trạng thái: 🔄 đang làm (xong bước 1) · Tạo: 2026-11-06 · Sau [ph�
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-Bước 1 xong. Còn lại: 2–16.
+Bước 1–4 (phần A) xong. Còn lại: 5–16.
