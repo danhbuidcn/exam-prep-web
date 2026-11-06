@@ -1,0 +1,52 @@
+# S1 phần 2: màn hình còn thiếu cho web + mobile
+
+Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+
+## Plan
+
+### Input
+- Bạn: mỗi sprint làm cả web và app. Làm theo đề xuất: gộp khảo sát + Cài đặt + phần còn thiếu của S1 vào một plan, web trước, mobile sau.
+- Spec: [F2 Cài đặt](../docs/specs/sprint-1/F2-settings.md), [F6 Đăng nhập](../docs/specs/sprint-1/F6-auth.md), [F7 Khảo sát](../docs/specs/sprint-1/F7-onboarding-survey.md), [màn hình](../docs/specs/sprint-1/design/screens.md), [mockup](../docs/specs/sprint-1/design/demo/index.html).
+- Mobile theo công nghệ Daynest: Expo, React Native, TanStack Query, i18next, Jest. Mobile chỉ gọi `/api/v1`.
+
+### Output
+- Web: đăng ký có 2 ô tick, `/terms`, `/privacy`, `/onboarding` 10 bước, `/settings` 6 thẻ, `/account` (email, đổi mật khẩu, Quyền của bạn, xoá tài khoản), menu ảnh đại diện.
+- API: thêm endpoint cho đồng ý (consents), xoá tài khoản, lượt AI hôm nay.
+- Mobile (`apps/mobile`): đăng nhập / đăng ký / quên mật khẩu, khảo sát, khung có thanh tab, Cài đặt, Tài khoản. Bản APK build được.
+- Quy tắc kiểm form (phút 15–240, band bước 0.5, ngày thi, giờ nhắc 08:00–22:00) nằm một chỗ ở `packages/shared`, web và mobile dùng chung.
+
+### Context
+- Đã có: API `/me`, `/me/onboarding`, `/me/progress`; web có đăng nhập, khung, đổi mật khẩu; bảng `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles`. Dashboard S1 chỉ là "Sắp có", đã có.
+- Chưa có: bảng `consents`, endpoint xoá tài khoản, `/account`, `/terms`, `/privacy`, `/onboarding`, `apps/mobile`.
+- Văn bản Điều khoản / Chính sách (14 và 13 mục): lấy nội dung từ mockup demo.
+- Xong mỗi bước: chạy test, commit 1 dòng, tick và ghi kết quả ở đây.
+- Cuối sprint theo [release.md](../docs/release.md): `scripts/release.sh <version> <versionCode>` (cần bạn đồng ý trước khi deploy).
+- Chưa làm: kiểm tra đầu vào (S5), khảo sát TOEIC (S7), Google OAuth, thanh toán.
+
+### Plan
+**A. Nền (DB, shared, API)**
+- [ ] 1. Migration `consents` (chỉ thêm dòng, RLS: user chỉ đọc/ghi dòng mình) + sinh lại `db-types.ts`. Test RLS: A không thấy dòng của B
+- [ ] 2. `packages/shared`: schema khảo sát 10 bước + luật Cài đặt (thêm `HH:MM` 08:00–22:00, ngày/tuần 3–7, band kỹ năng ±0.5) + thông báo lỗi tiếng Việt/Anh. Test từng luật trong F2/F7
+- [ ] 3. `packages/shared`: hàm bước 9 (giờ/tuần, giờ cần, cảnh báo "Rất tham vọng"). Test các ca: chưa có band hiện tại, đủ giờ, thiếu giờ
+- [ ] 4. `apps/api`: `POST/GET /me/consents` (terms, voice; ghi dòng mới), `DELETE /me` (xoá `auth.users`, kéo theo bảng và file giọng nói), `GET /me/ai-usage`. Test từng endpoint + user A/B + lỗi 401/400
+
+**B. Web**
+- [ ] 5. Đăng ký: 2 ô tick (bắt buộc / giọng nói), ghi consents sau khi tạo tài khoản; `/terms`, `/privacy` công khai. Test lỗi "Bạn cần đồng ý để tạo tài khoản"
+- [ ] 6. `/onboarding` 10 bước, lưu một lần ở bước cuối qua `/me/onboarding`; chưa khảo sát → `/onboarding`, đã khảo sát vào `/onboarding` → dashboard. Test luồng + lỗi giờ nhắc khoá "Hoàn tất"
+- [ ] 7. `/settings` 6 thẻ (Mục tiêu IELTS, TOEIC, Học tập & nhắc nhở, Giao diện, AI, Làm lại kiểm tra), lỗi dưới ô, toast "Đã lưu", tạm dừng 1/7/30 ngày, công tắc giọng nói ghi consents
+- [ ] 8. `/account` (email, đổi mật khẩu, Quyền của bạn, xoá tài khoản có hộp thoại xác nhận) + menu ảnh đại diện (Tài khoản · Cài đặt · Đăng xuất); bỏ phần đổi mật khẩu khỏi `/settings`
+- [ ] 9. Kiểm web bằng Docker: đăng ký → Mailpit → khảo sát → dashboard → Cài đặt lưu 90 phút → tải lại vẫn 90; xoá tài khoản thử
+
+**C. Mobile**
+- [ ] 10. Dựng `apps/mobile`: Expo + TypeScript, TanStack Query, i18next (vi/en), Jest; client `/api/v1` gắn Bearer token; đăng nhập Supabase Auth; lưu phiên an toàn. Test client + đăng nhập
+- [ ] 11. Màn Đăng nhập / Đăng ký (2 ô tick) / Quên mật khẩu; điều hướng theo trạng thái (chưa đăng nhập, chưa khảo sát, đã khảo sát)
+- [ ] 12. Khảo sát 10 bước (dùng schema ở `packages/shared`)
+- [ ] 13. Khung: thanh tab dưới + "Thêm", header XP / chuỗi / cấp, trang "Sắp có"; Cài đặt dạng danh sách nhóm (bấm một dòng → hộp thoại, lưu ngay); Tài khoản + xoá tài khoản
+- [ ] 14. Màn Phiên bản + kiểm `/api/v1/app-version` (làm tiếp [việc 2 release](2026-11-06-release-process.md)); build APK thử
+
+**D. Kết thúc**
+- [ ] 15. DoD S1 ([index](../docs/specs/sprint-1/index.md)) tick hết; `npm test` ở gốc, `npm run build` xanh; cập nhật docs / README / `wip/index.md`
+- [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
+
+## Kết quả
+(chưa làm)
