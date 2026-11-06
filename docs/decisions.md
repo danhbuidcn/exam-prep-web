@@ -29,6 +29,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 - 2026-11-05 · Supabase chia 2 project: **Cá nhân** (Auth + dữ liệu người dùng, chỉ lưu đáp án đã chọn + điểm) và **Nội dung** (đề, bài học, từ, audio; app chỉ đọc). Làm bài: tải đề 1 lần, trong lúc làm không gọi mạng, nộp 1 lần. Chi tiết: [two-projects.md](specs/architecture/two-projects.md).
 - 2026-11-05 · Code: tên biến, hàm, bảng, cột viết đủ chữ, không viết tắt khó hiểu (giữ `id`, `url`, `db`, `api`, `ai`, `srs`). Code cũ chỉ đổi khi sửa tới file đó.
 - 2026-11-05 · Mọi thiết kế phải responsive cho 3 loại máy: điện thoại 390px, tablet 768px, máy tính 1440px. Mockup mỗi sprint là 1 demo bấm được, có ô chọn 3 loại máy. Thiếu 1 loại → reviewer chặn. Quy tắc: [design-system.md](specs/design-system.md#responsive).
+- 2026-11-06 · Làm xong web của tất cả sprint trước, rồi mới làm app mobile (`apps/mobile`, đã có tới màn Phiên bản, chưa thử trên giả lập). Release S1 chỉ làm khi có app; trong lúc đó không build APK. Chi tiết: [wip](../wip/2026-11-06-s1-part2-web-mobile.md).
 - 2026-10-31 · Phạm vi: chỉ IELTS và TOEIC. JLPT, HSK để sau.
 - 2026-10-31 · Có đăng nhập + khảo sát đầu vào. Thiết kế cho ≤10 người (thực tế 1). Supabase: local khi dev, Cloud Free khi dùng thật.
 - 2026-10-31 · Chỉ dùng gói free (Supabase, Gemini, VOA, danh sách từ mở). Claude Code chạy bằng gói thuê bao, không phát sinh chi phí.

@@ -83,3 +83,10 @@ Gốc: owner thấy 40 ô số ok, nhưng 120 câu thì tràn; nút cờ chưa r
 - [x] 1. `paged()` trong `js/s2.js`: đổi thanh phân trang thành dãy số trang (‹ 1 2 3 ›), trang hiện tại tô màu; thêm `data-act="s2:pg"` với số trang tuyệt đối (sửa handler trong `app.js`).
 - [x] 2. `.s2map2` trong `css/s2.css`: cột nút rộng cố định (vd 170px) để hàng "Đã lưu" thẳng hàng với hàng "Lưu vào ôn từ vựng"; thêm CSS `.s2pager`.
 - [x] 3. Chạy `/tmp/s2smoke.js`, chụp lại ảnh màn Nhật ký lỗi. → Smoke ALL OK (đã sửa 2 phép thử cũ dò chữ "Trang 1/"). Chưa chụp lại ảnh.
+
+## Vòng 5: cỡ trang 20/50/100 (todo, chờ ok)
+
+- [ ] 1. `paged()` trong `js/s2.js`: bỏ tham số `size` cố định; dùng `u.pgSize` (mặc định 20). Thanh dưới có ô chọn "20 / 50 / 100 mục mỗi trang" + dãy số trang + "tổng N mục". Đổi cỡ → về trang 1.
+- [ ] 2. `app.js`/`s2.js` handler: thêm `s2:pgsize`. CSS `.s2pager` cho ô chọn.
+- [ ] 3. Sửa phép thử smoke (chỉ có 1 trang khi ≤20 mục → thanh số có thể ẩn). Chạy `/tmp/s2smoke.js`.
+- [ ] 4. Ghi vào F7 + screens.md: mặc định 20, chọn 20/50/100.

@@ -5,7 +5,7 @@ Trạng thái: ⏸ web xong, mobile tạm dừng (xong bước 1–15) · Tạo:
 ## Handoff (2026-11-06)
 - Bạn quyết: **làm xong web của tất cả sprint trước, rồi mới làm app mobile.** Mobile tạm dừng, không thử giả lập, không build APK nữa.
 - Mobile đã có tới bước 14 (commit `3b82c34`). Khi quay lại: tạo `apps/mobile/.env`, cho phép HTTP cho bản thử (Android chặn HTTP trong bản release), build APK, thử trên AVD `Pixel_5_API_34`.
-- Bước 16 (release S1) đang chờ bạn quyết: chỉ deploy web, hay bỏ qua tới khi có app.
+- Bước 16 (release S1): bạn quyết bỏ qua tới khi có app. Ghi vào [decisions.md](../docs/decisions.md).
 
 ## Plan
 
@@ -66,7 +66,7 @@ Trạng thái: ⏸ web xong, mobile tạm dừng (xong bước 1–15) · Tạo:
 **D. Kết thúc**
 - [x] 15. DoD S1 ([index](../docs/specs/sprint-1/index.md)) tick hết; `npm test` ở gốc, `npm run build` xanh; cập nhật docs / README / `wip/index.md`
   - Kết quả (2026-11-06 16:20): `npm test` ở gốc xanh: api 20, web 45, core 50, shared 45, mobile 41. `npm run build` xanh. DoD S1: tick 8/10 mục. **Chưa tick 2 mục chưa kiểm:** (a) đăng ký → mail ở Mailpit (máy local tắt xác nhận email); (b) đổi TOEIC → `/toeic/dashboard` và menu thành sheet dưới 1024px. README không cần đổi.
-- [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
+- [ ] 16. ⏸ (hoãn tới khi có app) Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
 Phần A + B (bước 1–9) xong, mobile xong bước 14. Còn lại: 16 (release), kết thúc (15–16).
