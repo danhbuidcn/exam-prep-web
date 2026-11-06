@@ -34,7 +34,7 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - [x] 4. `packages/core`: chuyển `progress/` (xp, streak, badges, service), `ai/`, `profile/repo.ts`; nhận client DB từ ngoài vào (không import Next.js). Chuyển cả test. Kiểm xanh
 - [x] 5. `apps/api`: Hono + middleware kiểm token + lỗi chuẩn (`{error:{code,message}}`) + `/api/v1/health`. Test: thiếu token → 401
 - [x] 6. Endpoint: `GET/PATCH /me` (hồ sơ + cài đặt), `POST /me/onboarding`, `GET /me/progress`, `POST /ai/run`. Test từng endpoint + user A không đọc dữ liệu user B
-- [ ] 7. Gắn API vào `apps/web/src/app/api/[...route]/route.ts` (Hono adapter cho Next.js); dev chạy `curl` thử
+- [x] 7. Gắn API vào `apps/web/src/app/api/[...route]/route.ts` (Hono adapter cho Next.js); dev chạy `curl` thử
 - [ ] 8. `apps/web` đổi sang gọi `/api/v1` (trang Cài đặt, khảo sát, Dashboard, chuyển chương trình, `/api/ai/run`); xoá code logic cũ trong web. Giữ giao diện. Auth vẫn gọi Supabase
 - [ ] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
 - [ ] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
@@ -48,3 +48,4 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 - 2026-11-06 09:50 · Bước 4 xong: `packages/core` (ai, progress, profile, db/admin, test tích hợp). Hàm nhận `UserContext {db, userId}` thay vì đọc session Next.js; web giữ 2 lớp mỏng `lib/profile/repo.ts`, `lib/progress/service.ts` (sẽ bỏ ở bước 8). 86/86 test xanh (web 32, core 47, shared 7), tsc sạch.
 - Việc nợ cho bước 11: `deploy.sh` đang tar riêng `apps/web`, sẽ thiếu `packages/*` → sửa khi deploy.
 - 2026-11-06 10:40 · Bước 5–6 xong: `apps/api` (Hono, `basePath /api/v1`). Middleware `requireAuth` hỏi Supabase Auth theo token rồi tạo client riêng cho user (RLS). Lỗi chuẩn `{error:{code,message}}` (401/400/404/500). Endpoint: `GET /health`, `GET/PATCH /me`, `POST /me/onboarding` (lưu đáp án + `onboarded_at`), `GET /me/progress`, `POST /ai/run`. 15 test xanh (thiếu token → 401, token sai, 400, user A/B tách nhau). Test tích hợp đọc khoá từ `apps/web/.env.local`.
+- 2026-11-06 11:00 · Bước 7 xong: `apps/web/src/app/api/v1/[[...route]]/route.ts` (adapter `hono/vercel`). `middleware.ts` cho `/api/v1/*` đi qua (API tự kiểm bearer token; mobile không có cookie). `curl` thật qua cổng 3002: health 200, không token 401, token thật `/me/progress` 200, PATCH `/me` lưu được, `minutes_per_day:5` → 400. 101 test xanh, `npm run build` qua.

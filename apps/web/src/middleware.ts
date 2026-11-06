@@ -26,9 +26,11 @@ export async function middleware(request: NextRequest) {
   const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   // The job runner checks x-cron-token itself; every other /api/* route needs a session.
+  // /api/v1 checks its own bearer token (mobile has no cookie session).
+  const isApiV1 = pathname.startsWith("/api/v1/");
   const isCronCall = pathname === "/api/ai/run" && request.headers.has("x-cron-token");
 
-  if (!data.user && !isPublic && !isCronCall) {
+  if (!data.user && !isPublic && !isCronCall && !isApiV1) {
     if (pathname.startsWith("/api/")) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     const url = request.nextUrl.clone();
     url.pathname = "/login";
