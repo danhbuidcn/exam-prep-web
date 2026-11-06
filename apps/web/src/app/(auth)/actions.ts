@@ -42,7 +42,7 @@ export async function requestPasswordReset(form: FormData): Promise<AuthResult> 
   const host = (await headers()).get("host");
   const proto = host?.startsWith("localhost") || host?.startsWith("127.") ? "http" : "https";
   await (await userDb()).auth.resetPasswordForEmail(text(form, "email"), {
-    redirectTo: `${proto}://${host}/auth/callback?next=/settings`,
+    redirectTo: `${proto}://${host}/auth/callback?next=/account`,
   });
   // Same answer whether or not the address exists.
   return { info: "infoResetSent" };

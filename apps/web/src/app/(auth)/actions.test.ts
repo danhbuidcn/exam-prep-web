@@ -90,7 +90,7 @@ describe("requestPasswordReset and signOut", () => {
     const res = await requestPasswordReset(form({ email: "a@b.co" }));
     expect(res.error).toBeUndefined();
     expect(auth.resetPasswordForEmail).toHaveBeenCalledWith("a@b.co", {
-      redirectTo: "http://localhost:3100/auth/callback?next=/settings",
+      redirectTo: "http://localhost:3100/auth/callback?next=/account",
     });
   });
 

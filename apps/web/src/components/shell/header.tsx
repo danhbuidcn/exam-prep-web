@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Flame, LogOut, Menu, Settings, Sparkles } from "lucide-react";
+import { Flame, LogOut, Menu, Settings, Sparkles, User } from "lucide-react";
 import { signOut } from "@/app/(auth)/actions";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
@@ -61,25 +62,27 @@ export function Header({
         </ul>
         <LocaleToggle locale={locale} />
         <ThemeToggle initial={theme} locale={locale} />
-        <Link
-          href="/settings"
-          aria-label={t(locale, "settings")}
-          title={t(locale, "settings")}
-          className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-        >
-          <Settings className="size-4" aria-hidden />
-        </Link>
-        <span className="hidden max-w-40 truncate text-xs text-muted-foreground md:inline" title={email}>{email}</span>
-        <form action={signOut}>
-          <button
-            type="submit"
-            aria-label={t(locale, "signOut")}
-            title={t(locale, "signOut")}
-            className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label={t(locale, "accountMenu")}
+            title={email}
+            className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold uppercase text-primary-foreground"
           >
-            <LogOut className="size-4" aria-hidden />
-          </button>
-        </form>
+            {email.charAt(0) || "?"}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem render={<Link href="/account" />}>
+              <User className="size-4" aria-hidden /> {t(locale, "account")}
+            </DropdownMenuItem>
+            <DropdownMenuItem render={<Link href="/settings" />}>
+              <Settings className="size-4" aria-hidden /> {t(locale, "settings")}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => signOut()}>
+              <LogOut className="size-4" aria-hidden /> {t(locale, "signOut")}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );
