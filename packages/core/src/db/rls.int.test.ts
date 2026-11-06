@@ -83,6 +83,33 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
     expect(data).toEqual([{ granted: true }]);
   });
 
+  it("signup metadata becomes consent rows and the voice setting", async () => {
+    const svc = admin();
+    const email = `test-${crypto.randomUUID()}@example.com`;
+    const { data, error } = await svc.auth.admin.createUser({
+      email,
+      password: "test-password-123",
+      email_confirm: true,
+      user_metadata: { consent_terms: "true", consent_voice: "true", policy_version: "2026-11" },
+    });
+    expect(error).toBeNull();
+    const id = data.user!.id;
+    const rows = await svc.from("consents").select("kind, granted, policy_version").eq("user_id", id).order("kind");
+    expect(rows.data).toEqual([
+      { kind: "terms", granted: true, policy_version: "2026-11" },
+      { kind: "voice", granted: true, policy_version: "2026-11" },
+    ]);
+    expect((await svc.from("user_settings").select("send_audio_to_ai").eq("user_id", id).single()).data?.send_audio_to_ai).toBe(true);
+    await svc.auth.admin.deleteUser(id);
+  });
+
+  it("signup without metadata writes no consent rows", async () => {
+    const fresh = await createTestUser();
+    expect((await admin().from("consents").select("id").eq("user_id", fresh.id)).data).toEqual([]);
+    expect((await admin().from("user_settings").select("send_audio_to_ai").eq("user_id", fresh.id).single()).data?.send_audio_to_ai).toBe(false);
+    await fresh.remove();
+  });
+
   it("user cannot create AI jobs directly", async () => {
     const res = await a.client
       .from("ai_jobs")

@@ -3,7 +3,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { safeNext } from "@/lib/auth/safe-next";
-import { recordSignUpConsents } from "@/lib/api";
 import { userDb } from "@/lib/db/session";
 import { POLICY_VERSION } from "@exam-prep/shared";
 import type { MessageKey } from "@/lib/i18n";
@@ -27,16 +26,15 @@ export async function signUp(form: FormData): Promise<AuthResult> {
   if (password.length < 8) return { error: "errPasswordShort" };
   if (form.get("terms") !== "on") return { error: "errTermsRequired" };
   const voice = form.get("voice") === "on";
+  // The database trigger turns this metadata into consent rows (works even when email confirmation delays the session).
   const { data, error } = await (await userDb()).auth.signUp({
     email: text(form, "email"),
     password,
-    // Kept for the case where email confirmation delays the first session (see /auth/callback).
-    options: { data: { consent_voice: voice } },
+    options: { data: { consent_terms: true, consent_voice: voice, policy_version: POLICY_VERSION } },
   });
   if (error) return { error: "errSignUpFailed" };
   // Without a session the project requires email confirmation first.
   if (!data.session) return { info: "infoConfirmEmail" };
-  await recordSignUpConsents(voice);
   redirect("/");
 }
 

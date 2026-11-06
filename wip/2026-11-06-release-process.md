@@ -1,4 +1,4 @@
-# 2026-11-06 — Quy trình release cuối sprint (web + APK + kiểm tra phiên bản) — ⏳ chờ duyệt
+# 2026-11-06 — Quy trình release cuối sprint (web + APK + kiểm tra phiên bản) — ✅ xong
 
 ## Input
 - Cuối mỗi sprint: deploy web, build APK, gắn APK vào GitHub Release → user dùng bản mới nhất.

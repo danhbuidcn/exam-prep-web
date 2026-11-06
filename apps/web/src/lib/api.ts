@@ -39,12 +39,6 @@ export const getConsents = () => call<Consents>("GET", "/me/consents");
 export const addConsent = (kind: ConsentKind, granted: boolean) =>
   call<Consents>("POST", "/me/consents", { kind, granted });
 
-/** Proof of agreement at sign-up: the terms row always, the voice row only when ticked. */
-export async function recordSignUpConsents(voice: boolean): Promise<void> {
-  await addConsent("terms", true);
-  if (voice) await addConsent("voice", true);
-}
-
 export const getAiUsage = () => call<{ used: number; limit: number }>("GET", "/me/ai-usage");
 
 export const saveOnboarding = (answers: unknown) => call<Profile>("POST", "/me/onboarding", answers);

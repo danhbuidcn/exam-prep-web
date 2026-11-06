@@ -8,7 +8,6 @@ export default function SignupPage() {
       submit="signUpSubmit"
       action={signUp}
       withConsents
-      withConsents
       links={[{ href: "/login", label: "haveAccount" }]}
     />
   );

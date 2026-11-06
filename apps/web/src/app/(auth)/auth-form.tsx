@@ -15,7 +15,6 @@ export function AuthForm({
   action,
   withPassword = true,
   withConsents = false,
-  withConsents = false,
   next,
   links,
   locale = "vi",
@@ -24,7 +23,6 @@ export function AuthForm({
   submit: MessageKey;
   action: (form: FormData) => Promise<AuthResult>;
   withPassword?: boolean;
-  withConsents?: boolean;
   withConsents?: boolean;
   next?: string;
   links: { href: string; label: MessageKey }[];
@@ -59,26 +57,6 @@ export function AuthForm({
           <div className="space-y-1.5">
             <Label htmlFor="password">{t(locale, "password")}</Label>
             <Input id="password" name="password" type="password" required autoComplete="current-password" placeholder="••••••••" className="h-10" />
-          </div>
-        )}
-        {withConsents && (
-          <div className="space-y-3 text-sm">
-            <label className="flex items-start gap-2">
-              <input type="checkbox" name="terms" className="mt-1 size-4 accent-primary" />
-              <span>
-                {t(locale, "agreeTo")}{" "}
-                <Link href="/terms" target="_blank" rel="noopener" className="font-medium text-primary hover:underline">{t(locale, "termsTitle")}</Link>{" "}
-                {t(locale, "and")}{" "}
-                <Link href="/privacy" target="_blank" rel="noopener" className="font-medium text-primary hover:underline">{t(locale, "privacyTitle")}</Link>
-              </span>
-            </label>
-            <label className="flex items-start gap-2">
-              <input type="checkbox" name="voice" className="mt-1 size-4 accent-primary" />
-              <span>
-                {t(locale, "voiceConsent")}
-                <span className="block text-xs text-muted-foreground">{t(locale, "voiceConsentHint")}</span>
-              </span>
-            </label>
           </div>
         )}
         {withConsents && (

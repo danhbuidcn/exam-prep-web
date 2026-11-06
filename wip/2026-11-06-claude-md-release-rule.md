@@ -1,4 +1,4 @@
-# Đề xuất sửa CLAUDE.md — rule release cuối sprint (đã duyệt, đã sửa)
+# Sửa CLAUDE.md — rule release cuối sprint — ✅ xong (đã duyệt, đã thêm vào CLAUDE.md)
 
 Thêm vào mục `## Conventions` của [CLAUDE.md](../CLAUDE.md) (tiếng Anh, vì CLAUDE.md viết tiếng Anh):
 

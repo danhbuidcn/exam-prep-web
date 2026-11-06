@@ -13,8 +13,6 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${to}`);
   },
 }));
-const recordSignUpConsents = vi.fn();
-vi.mock("@/lib/api", () => ({ recordSignUpConsents: (...a: unknown[]) => recordSignUpConsents(...a) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
 
 import { changePassword, requestPasswordReset, signIn, signOut, signUp } from "./actions";
@@ -40,18 +38,18 @@ describe("signUp", () => {
     expect(auth.signUp).not.toHaveBeenCalled();
   });
 
-  it("records consent and redirects home when a session is returned", async () => {
+  it("redirects home when a session is returned", async () => {
     auth.signUp.mockResolvedValue({ data: { session: {} }, error: null });
-    await expect(signUp(form({ email: "a@b.co", password: "longenough", terms: "on", voice: "on" }))).rejects.toThrow("REDIRECT:/");
-    expect(recordSignUpConsents).toHaveBeenCalledWith(true);
+    await expect(signUp(form({ email: "a@b.co", password: "longenough", terms: "on" }))).rejects.toThrow("REDIRECT:/");
   });
 
-  it("keeps the voice choice in the user metadata until the email is confirmed", async () => {
+  it("sends the ticked consents as user metadata for the database trigger", async () => {
     auth.signUp.mockResolvedValue({ data: { session: null }, error: null });
-    const res = await signUp(form({ email: "a@b.co", password: "longenough", terms: "on" }));
+    const res = await signUp(form({ email: "a@b.co", password: "longenough", terms: "on", voice: "on" }));
     expect(res).toEqual({ info: "infoConfirmEmail" });
-    expect(auth.signUp).toHaveBeenCalledWith(expect.objectContaining({ options: { data: { consent_voice: false } } }));
-    expect(recordSignUpConsents).not.toHaveBeenCalled();
+    expect(auth.signUp).toHaveBeenCalledWith(
+      expect.objectContaining({ options: { data: { consent_terms: true, consent_voice: true, policy_version: "2026-11" } } }),
+    );
   });
 });
 
