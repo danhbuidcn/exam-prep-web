@@ -5,7 +5,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
 | 2026-11-06 | S2: chốt docs + mockup bấm được (Đọc, Nghe, đề thi thử) | ✅ xong, chờ bạn xem | [2026-11-06-s2-docs-mockup.md](2026-11-06-s2-docs-mockup.md) |
-| 2026-11-06 | S1 phần 2: khảo sát, Cài đặt, Tài khoản, đăng ký (web + mobile) | 🔄 đang làm, xong bước 1–9/16 (web xong, còn mobile) | [2026-11-06-s1-part2-web-mobile.md](2026-11-06-s1-part2-web-mobile.md) |
+| 2026-11-06 | S1 phần 2: khảo sát, Cài đặt, Tài khoản, đăng ký (web + mobile) | 🔄 đang làm, xong bước 1–13/16 (web xong, mobile còn bước 14) | [2026-11-06-s1-part2-web-mobile.md](2026-11-06-s1-part2-web-mobile.md) |
 | 2026-11-06 | Việc 2: dựng app Expo (`apps/mobile`) + màn Phiên bản + `npm run release` build APK | ⏸ chưa làm (tới sprint mobile) | [2026-11-06-release-process.md](2026-11-06-release-process.md) |
 | 2026-11-06 | Quy trình release cuối sprint: deploy web + APK + API phiên bản | ✅ xong | [2026-11-06-release-process.md](2026-11-06-release-process.md) |
 | 2026-11-06 | Gỡ archify + i-have-adhd | ✅ xong | [2026-11-06-remove-archify-adhd.md](2026-11-06-remove-archify-adhd.md) |

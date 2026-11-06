@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
+import type { Profile } from '@exam-prep/shared';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { gateFor, type Gate } from '@/features/auth/gate';
 import { api } from '@/lib/api';
 
-export type Me = { onboarded_at: string | null; display_name: string | null; days_per_week: number; timezone: string };
+export type Me = Profile;
 
 export function useProfile() {
   const { session } = useAuth();

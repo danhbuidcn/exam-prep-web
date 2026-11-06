@@ -5,7 +5,7 @@ import { POLICY_VERSION } from '@exam-prep/shared';
 export type AuthErrorKey = 'badCredentials' | 'passwordShort' | 'termsRequired' | 'signUpFailed';
 export type AuthResult = { ok: true; needsEmailConfirm?: boolean } | { ok: false; error: AuthErrorKey };
 
-type Auth = Pick<SupabaseClient['auth'], 'signInWithPassword' | 'signUp' | 'resetPasswordForEmail' | 'signOut'>;
+type Auth = Pick<SupabaseClient['auth'], 'signInWithPassword' | 'signUp' | 'resetPasswordForEmail' | 'signOut' | 'updateUser'>;
 
 export async function signIn(auth: Auth, email: string, password: string): Promise<AuthResult> {
   const { error } = await auth.signInWithPassword({ email: email.trim(), password });
@@ -32,4 +32,26 @@ export async function signUp(
 export async function requestPasswordReset(auth: Auth, email: string, redirectTo?: string): Promise<AuthResult> {
   await auth.resetPasswordForEmail(email.trim(), redirectTo ? { redirectTo } : undefined);
   return { ok: true };
+}
+
+export type PasswordError = 'errPasswordShort' | 'errPasswordMismatch' | 'errPasswordChangeFailed';
+
+/** Same rules as the web: at least 8 characters, and the second box must match. `error` is a key under `account.`. */
+export async function changePassword(auth: Auth, password: string, confirm: string): Promise<{ ok: true } | { ok: false; error: PasswordError }> {
+  if (password.length < 8) return { ok: false, error: 'errPasswordShort' };
+  if (password !== confirm) return { ok: false, error: 'errPasswordMismatch' };
+  const { error } = await auth.updateUser({ password });
+  return error ? { ok: false, error: 'errPasswordChangeFailed' } : { ok: true };
+}
+
+/** Deletes the account on the server, then drops the local session. False when the server refused. */
+export async function deleteAccount(del: () => Promise<void>, auth: Pick<Auth, 'signOut'>): Promise<boolean> {
+  try {
+    await del();
+  } catch {
+    return false;
+  }
+  // The auth user is gone, so revoking the token may fail; the local session is cleared either way.
+  await auth.signOut().catch(() => undefined);
+  return true;
 }

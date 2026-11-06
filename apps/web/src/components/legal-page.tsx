@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL, LEGAL_UPDATED, type LegalKind } from "@/lib/legal";
+import { LEGAL, LEGAL_UPDATED, type LegalKind } from "@exam-prep/shared";
 
 /** Public page for the Terms or the Privacy Policy (Vietnamese text only). */
 export function LegalPage({ kind }: { kind: LegalKind }) {
