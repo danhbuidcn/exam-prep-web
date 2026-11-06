@@ -1,0 +1,11 @@
+{
+  "appName": "Exam Prep",
+  "loading": "Loading…",
+  "signedInAs": "Signed in as {{email}}",
+  "errors": {
+    "badCredentials": "Wrong email or password",
+    "passwordShort": "Password must be at least 8 characters",
+    "termsRequired": "You need to agree to create an account",
+    "signUpFailed": "Could not create the account. Try again or sign in."
+  }
+}
