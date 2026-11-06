@@ -32,4 +32,11 @@ describe("profileUpdateSchema", () => {
     expect(schema.safeParse({ toeic_target: 5 }).success).toBe(false);
     expect(schema.safeParse({ toeic_target: 800 }).success).toBe(true);
   });
+  it("rejects a past toeic_exam_date, accepts today and null", () => {
+    const r = schema.safeParse({ toeic_exam_date: "2026-10-30" });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0].message).toBe("errExamDatePast");
+    expect(schema.safeParse({ toeic_exam_date: "2026-10-31" }).success).toBe(true);
+    expect(schema.safeParse({ toeic_exam_date: null }).success).toBe(true);
+  });
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import { t } from "@/lib/i18n";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -30,6 +31,7 @@ export default function RootLayout({
         className={`${beVietnam.variable} antialiased`}
       >
         {children}
+        <Toaster position="top-center" />
       </body>
     </html>
   );

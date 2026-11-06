@@ -76,7 +76,12 @@ export function makeProfileUpdateSchema(today: string) {
     theme: z.enum(["system", "light", "dark"]).optional(),
     send_audio_to_ai: z.boolean().optional(),
     toeic_target: z.number().int().min(10, "errToeicRange").max(990, "errToeicRange").nullable().optional(),
-    toeic_exam_date: z.string().nullable().optional(),
+    toeic_exam_date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .refine((d) => d >= today, "errExamDatePast")
+      .nullable()
+      .optional(),
     onboarded_at: z.string().nullable().optional(),
   });
 }
