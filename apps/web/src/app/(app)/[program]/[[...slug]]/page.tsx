@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ComingSoon } from "@/components/coming-soon";
-import { getProfile } from "@/lib/profile/repo";
+import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
 import { isProgram, navFor } from "@/lib/nav";
 

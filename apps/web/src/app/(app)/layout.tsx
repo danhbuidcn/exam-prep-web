@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/db/session";
-import { getProfile } from "@/lib/profile/repo";
-import { getProgressSummary } from "@/lib/progress/service";
+import { getProfile } from "@/lib/api";
+import { getProgressSummary } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { toProgram } from "@/lib/nav";
 import { Header } from "@/components/shell/header";

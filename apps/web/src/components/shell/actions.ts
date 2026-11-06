@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { updateProfile } from "@/lib/profile/repo";
+import { updateProfile } from "@/lib/api";
 
 export async function setProgramAction(program: "ielts" | "toeic") {
   await updateProfile({ program });

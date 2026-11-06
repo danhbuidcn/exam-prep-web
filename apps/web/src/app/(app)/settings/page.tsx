@@ -1,5 +1,5 @@
 import { requireUser } from "@/lib/db/session";
-import { getProfile } from "@/lib/profile/repo";
+import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { signOut } from "../../(auth)/actions";

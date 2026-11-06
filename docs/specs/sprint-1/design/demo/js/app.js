@@ -510,7 +510,7 @@
           '<a class="lrow" href="#/terms"><span class="lic">' + ic('book', 20) + '</span><span class="lt"><span class="name">' + t('Điều khoản sử dụng') + '</span></span>' + ic('chev', 18) + '</a>' +
           '<a class="lrow" href="#/privacy"><span class="lic">' + ic('lock', 20) + '</span><span class="lt"><span class="name">' + t('Chính sách bảo mật') + '</span></span>' + ic('chev', 18) + '</a>' +
           '') +
-        '<div class="lcard" style="padding:12px 16px">' + delRow() + '</div></div>';
+        '<div class="lcard" style="padding:0 16px">' + delRow().replace('class="row"', 'class="row" style="border-top:0;padding:12px 0"') + '</div></div>';
     }
     var pe = ui.pwErr, pw = ui.pw;
     var field = function (k, label, err) {

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getProfile } from "@/lib/profile/repo";
+import { getProfile } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
