@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/db/session";
 import { getProfile } from "@/lib/api";
 import { getProgressSummary } from "@/lib/api";
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [user, profile, progress] = await Promise.all([requireUser(), getProfile(), getProgressSummary()]);
+  if (!profile.onboarded_at) redirect("/onboarding");
   const program = toProgram(profile.program);
   const theme = (["light", "dark"] as string[]).includes(profile.theme) ? (profile.theme as "light" | "dark") : "system";
   const locale = toLocale(profile.locale);
