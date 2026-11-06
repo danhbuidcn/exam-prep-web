@@ -254,6 +254,9 @@ mark.g { background:var(--hl-green); }
   .s2gact .btn { height:32px; padding:0 10px; }
   .s2gnums .s2num { width:34px; height:34px; }
   .s2gnums { flex-wrap:nowrap; overflow-x:auto; flex-basis:100%; order:3; padding:2px 0; }
+  .s2gridbar .s2gnums { display:none; } /* mobile: thanh mỏng 1 hàng; bảng số câu mở bằng nút Tất cả */
+  .s2gridbar { padding:4px 12px; }
+  .s2gnav { flex:1; justify-content:space-between; }
   .s2gact { margin-left:0; flex:1; justify-content:flex-end; }
   .s2flag small { display:none; }
   .s2gnums .s2num { flex:none; }
