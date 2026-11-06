@@ -30,7 +30,7 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 ### Plan
 - [x] 1. Gốc repo: `package.json` workspaces (`apps/*`, `packages/*`), `tsconfig.base.json`, cập nhật `.gitignore`
 - [x] 2. `git mv web apps/web` và `git mv apps/web/supabase supabase`; sửa đường dẫn (`db:*` scripts, docker-compose, `deploy.sh`, `vercel.json`). Kiểm: `npm test` + `npm run build` ở `apps/web` xanh như trước
-- [ ] 3. `packages/shared`: zod + kiểu (hồ sơ, cài đặt, khảo sát, tiến độ, lỗi chuẩn) lấy từ `profile/schema.ts`, `db/types.ts`. Test
+- [x] 3. `packages/shared`: zod + kiểu (hồ sơ, cài đặt, khảo sát, tiến độ, lỗi chuẩn) lấy từ `profile/schema.ts`, `db/types.ts`. Test
 - [ ] 4. `packages/core`: chuyển `progress/` (xp, streak, badges, service), `ai/`, `profile/repo.ts`; nhận client DB từ ngoài vào (không import Next.js). Chuyển cả test. Kiểm xanh
 - [ ] 5. `apps/api`: Hono + middleware kiểm token + lỗi chuẩn (`{error:{code,message}}`) + `/api/v1/health`. Test: thiếu token → 401
 - [ ] 6. Endpoint: `GET/PATCH /me` (hồ sơ + cài đặt), `POST /me/onboarding`, `GET /me/progress`, `POST /ai/run`. Test từng endpoint + user A không đọc dữ liệu user B
@@ -44,4 +44,5 @@ supabase/     migrations, seed (chuyển từ web/supabase/)
 ## Kết quả
 - 2026-11-06 08:55 · Bước 1–2 xong, nhánh `s1-monorepo`: workspaces ở gốc, `web/`→`apps/web`, `web/supabase/`→`supabase/`, docker-compose ở gốc. `npm test` 86/86 xanh, `npm run build` qua.
 - Lưu ý: `apps/web/.env.local` trỏ cổng 54321 (cũ), Supabase chạy 54421 → test tích hợp cần `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421`. Chưa sửa file env (chứa khoá).
+- 2026-11-06 09:20 · Bước 3 xong: `packages/shared` (`db-types`, `constants`, `profile` + test); web import từ `@exam-prep/shared`; `db:types` ghi vào shared. 86/86 xanh, tsc sạch. Sửa `.env.local` cổng 54421 (code vốn đã đọc từ env, không fix cứng).
 - Việc nợ cho bước 11: `deploy.sh` đang tar riêng `apps/web`, sẽ thiếu `packages/*` → sửa khi deploy.

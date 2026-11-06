@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db/server";
-import type { Json } from "@/lib/db/types";
+import type { Json } from "@exam-prep/shared";
 
 export type JobRow = {
   id: string;

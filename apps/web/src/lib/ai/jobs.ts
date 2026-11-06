@@ -1,7 +1,7 @@
 import "server-only";
 import type { z } from "zod";
-import { DEFAULT_TIMEZONE } from "@/lib/constants";
-import type { Json } from "@/lib/db/types";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
+import type { Json } from "@exam-prep/shared";
 import { countCall, quotaStatus } from "./budget";
 import { inputHash } from "./hash";
 import { AiError, getProvider, type AiProvider } from "./provider";

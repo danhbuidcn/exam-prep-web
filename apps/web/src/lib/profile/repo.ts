@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { requireUser, userDb } from "@/lib/db/session";
-import type { Database } from "@/lib/db/types";
-import { profileUpdateSchema, type Profile, type ProfileUpdate } from "./schema";
+import type { Database } from "@exam-prep/shared";
+import { profileUpdateSchema, type Profile, type ProfileUpdate } from "@exam-prep/shared";
 
 type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Update"];
 

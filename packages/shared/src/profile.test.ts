@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makeProfileUpdateSchema } from "./schema";
+import { makeProfileUpdateSchema } from "./profile";
 
 const schema = makeProfileUpdateSchema("2026-10-31");
 const MIN_MSG = "errMinutesRange";

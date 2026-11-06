@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { DEFAULT_TIMEZONE } from "@/lib/constants";
-import type { Database } from "@/lib/db/types";
+import { DEFAULT_TIMEZONE } from "./constants";
+import type { Database } from "./db-types";
 
 type Row<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Row"];
 type Without<T, K extends PropertyKey> = Omit<T, K | "user_id" | "created_at">;

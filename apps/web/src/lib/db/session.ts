@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { redirect } from "next/navigation";
-import type { Database } from "./types";
+import type { Database } from "@exam-prep/shared";
 
 /** Cookie-based client with the anon key: RLS applies as the signed-in user. */
 export async function userDb(): Promise<SupabaseClient<Database>> {
