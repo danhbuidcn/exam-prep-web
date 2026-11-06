@@ -64,6 +64,25 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
     expect((await a.client.from("ai_cache").select("*")).data).toEqual([]);
   });
 
+  it("consents: user adds and reads own rows only, never edits or deletes", async () => {
+    const add = await a.client.from("consents").insert({ user_id: a.id, kind: "terms", granted: true, policy_version: "2026-11" });
+    expect(add.error).toBeNull();
+    await admin().from("consents").insert({ user_id: b.id, kind: "terms", granted: true, policy_version: "2026-11" });
+
+    expect((await a.client.from("consents").select("id")).data).toHaveLength(1);
+    expect((await a.client.from("consents").select("id").eq("user_id", b.id)).data).toEqual([]);
+
+    const forB = await a.client.from("consents").insert({ user_id: b.id, kind: "voice", granted: true, policy_version: "2026-11" });
+    expect(forB.error).not.toBeNull();
+    const badKind = await a.client.from("consents").insert({ user_id: a.id, kind: "other", granted: true, policy_version: "x" });
+    expect(badKind.error).not.toBeNull();
+
+    await a.client.from("consents").update({ granted: false }).eq("user_id", a.id);
+    await a.client.from("consents").delete().eq("user_id", a.id);
+    const { data } = await admin().from("consents").select("granted").eq("user_id", a.id);
+    expect(data).toEqual([{ granted: true }]);
+  });
+
   it("user cannot create AI jobs directly", async () => {
     const res = await a.client
       .from("ai_jobs")

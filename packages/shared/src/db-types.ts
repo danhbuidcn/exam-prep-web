@@ -105,6 +105,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"consents": {
+                  Row: {
+                    "created_at": string,"granted": boolean,"id": number,"kind": string,"policy_version": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"granted": boolean,"id"?: never,"kind": string,"policy_version": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"granted"?: boolean,"id"?: never,"kind"?: string,"policy_version"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consents_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"content_reports": {
                   Row: {
                     "created_at": string,"id": string,"note": string,"ref": string,"resolved": boolean,"user_id": string

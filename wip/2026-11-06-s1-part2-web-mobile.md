@@ -1,6 +1,6 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: 🔄 đang làm (xong bước 1) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
 
 ## Plan
 
@@ -25,7 +25,8 @@ Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Sau [phần 1](202
 
 ### Plan
 **A. Nền (DB, shared, API)**
-- [ ] 1. Migration `consents` (chỉ thêm dòng, RLS: user chỉ đọc/ghi dòng mình) + sinh lại `db-types.ts`. Test RLS: A không thấy dòng của B
+- [x] 1. Migration `consents` (chỉ thêm dòng, RLS: user chỉ đọc/ghi dòng mình) + sinh lại `db-types.ts`. Test RLS: A không thấy dòng của B
+  - Kết quả (2026-11-06 14:01): [migration](../supabase/migrations/20261106000002_consents.sql), thêm `consents` (id int, kind terms|voice, granted, policy_version; chỉ select + insert). Test RLS trong `rls.int.test.ts`: 8/8 xanh. Chỉ-thêm: sửa/xoá bị chặn.
 - [ ] 2. `packages/shared`: schema khảo sát 10 bước + luật Cài đặt (thêm `HH:MM` 08:00–22:00, ngày/tuần 3–7, band kỹ năng ±0.5) + thông báo lỗi tiếng Việt/Anh. Test từng luật trong F2/F7
 - [ ] 3. `packages/shared`: hàm bước 9 (giờ/tuần, giờ cần, cảnh báo "Rất tham vọng"). Test các ca: chưa có band hiện tại, đủ giờ, thiếu giờ
 - [ ] 4. `apps/api`: `POST/GET /me/consents` (terms, voice; ghi dòng mới), `DELETE /me` (xoá `auth.users`, kéo theo bảng và file giọng nói), `GET /me/ai-usage`. Test từng endpoint + user A/B + lỗi 401/400
@@ -49,4 +50,4 @@ Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Sau [phần 1](202
 - [ ] 16. Release cuối sprint (`scripts/release.sh`): deploy web + APK + GitHub Release. **Cần bạn đồng ý trước**
 
 ## Kết quả
-(chưa làm)
+Bước 1 xong. Còn lại: 2–16.
