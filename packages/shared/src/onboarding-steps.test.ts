@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialDraft, planFor, stepIsValid, toAnswers } from "./steps";
+import { initialDraft, planFor, stepIsValid, toAnswers } from "./onboarding-steps";
 
 const today = "2026-11-06";
 

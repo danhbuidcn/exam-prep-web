@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { validationMessages } from "@exam-prep/shared";
+import { initialDraft, planFor, STEP_COUNT, stepIsValid, toAnswers, validationMessages, type Draft } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
 import { submitOnboarding } from "./actions";
-import { initialDraft, planFor, STEP_COUNT, stepIsValid, toAnswers, type Draft } from "./steps";
 
 const PURPOSES = ["study", "immigration", "work", "personal"] as const;
 const EXPERIENCES = ["first", "mock", "real"] as const;

@@ -1,4 +1,6 @@
-import { reminderTime, studyPlan, type SurveyAnswers } from "@exam-prep/shared";
+import { reminderTime } from "./profile";
+import { studyPlan } from "./study-plan";
+import type { SurveyAnswers } from "./survey";
 
 /** What the wizard holds while the user answers; turned into SurveyAnswers at the end. */
 export type Draft = {

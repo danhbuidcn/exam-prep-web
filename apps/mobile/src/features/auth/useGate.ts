@@ -4,7 +4,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { gateFor, type Gate } from '@/features/auth/gate';
 import { api } from '@/lib/api';
 
-type Me = { onboarded_at: string | null };
+export type Me = { onboarded_at: string | null; display_name: string | null; days_per_week: number; timezone: string };
 
 export function useProfile() {
   const { session } = useAuth();
