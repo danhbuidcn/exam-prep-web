@@ -1,6 +1,11 @@
 # S1 phần 2: màn hình còn thiếu cho web + mobile
 
-Trạng thái: 🔄 đang làm (xong bước 1–15) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+Trạng thái: ⏸ web xong, mobile tạm dừng (xong bước 1–15) · Tạo: 2026-11-06 · Sau [phần 1](2026-11-06-s1-monorepo-api.md)
+
+## Handoff (2026-11-06)
+- Bạn quyết: **làm xong web của tất cả sprint trước, rồi mới làm app mobile.** Mobile tạm dừng, không thử giả lập, không build APK nữa.
+- Mobile đã có tới bước 14 (commit `3b82c34`). Khi quay lại: tạo `apps/mobile/.env`, cho phép HTTP cho bản thử (Android chặn HTTP trong bản release), build APK, thử trên AVD `Pixel_5_API_34`.
+- Bước 16 (release S1) đang chờ bạn quyết: chỉ deploy web, hay bỏ qua tới khi có app.
 
 ## Plan
 

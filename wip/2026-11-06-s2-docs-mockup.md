@@ -70,3 +70,16 @@ Gốc: owner thấy 40 ô số ok, nhưng 120 câu thì tràn; nút cờ chưa r
 **Kết quả vòng 2 (2026-11-06):** F2 + F3 + F1 sửa; mockup: thanh số câu theo phần + Xem tất cả + cờ (toast, viền cam, nút "Đã đánh dấu N"), 5 tab cố định, huy hiệu "9–10" hết tràn. `s2smoke.js` ALL OK. Chụp lại ảnh các màn Đề thi thử/Chế độ thi/Làm bài + 2 màn mới (`listening-big*`). Chưa commit.
 
 **Vòng 3 (2026-11-06):** bỏ dòng chú thích trong bảng "Xem tất cả". Footer điện thoại gọn còn 2 hàng (trước 3): hàng 1 `‹ Part · số câu ›` + cờ (chỉ icon + số) + "Tất cả"; hàng 2 các ô số, ô câu chưa làm đầu tiên có viền đậm để biết làm tiếp ở đâu. Ẩn hàng chip các phần khác trên điện thoại (đổi phần bằng ‹ ›, hoặc "Tất cả"). Máy tính/tablet giữ nguyên. `s2smoke.js` ALL OK; ảnh `listening*`, `reading*` đã chụp lại.
+
+## Review PM + bấm thử (2026-11-06)
+
+- Đã sửa: phân trang mọi danh sách, bản đồ paraphrase tràn phải, thẻ đề lệch, padding `.s2page` -10px, chip lọc nguồn đề, bỏ chữ thừa (mô tả F7, chủ đề, dạng đề, đề ngẫu nhiên, "Cách tính" + hỏi đáp ở Máy tính band).
+- Bấm thử bản máy tính (24 màn): không lỗi JS, không tràn ngang. Nút "chết" thật: không có.
+- Lỗi còn lại: mở demo bằng link có `?d=desktop` rồi bấm **Nộp bài** / **Thoát** → hộp hỏi không hiện (đường dẫn thành `?ask=submit?d=desktop`). Chỉ ở demo; dùng ô chọn thiết bị thì đúng.
+- Chưa bấm thử: bản tablet, điện thoại.
+
+## Vòng 4: phân trang + thẳng hàng (todo, chờ ok)
+
+- [x] 1. `paged()` trong `js/s2.js`: đổi thanh phân trang thành dãy số trang (‹ 1 2 3 ›), trang hiện tại tô màu; thêm `data-act="s2:pg"` với số trang tuyệt đối (sửa handler trong `app.js`).
+- [x] 2. `.s2map2` trong `css/s2.css`: cột nút rộng cố định (vd 170px) để hàng "Đã lưu" thẳng hàng với hàng "Lưu vào ôn từ vựng"; thêm CSS `.s2pager`.
+- [x] 3. Chạy `/tmp/s2smoke.js`, chụp lại ảnh màn Nhật ký lỗi. → Smoke ALL OK (đã sửa 2 phép thử cũ dò chữ "Trang 1/"). Chưa chụp lại ảnh.
