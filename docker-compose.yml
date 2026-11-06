@@ -5,12 +5,12 @@ services:
     working_dir: /app
     # Host network: the app reaches Supabase at 127.0.0.1:54421, same URL as in the browser.
     network_mode: host
-    env_file: .env.local
-    command: sh -c "npm ci && npm run dev -- -H 127.0.0.1 -p 3002"
+    env_file: apps/web/.env.local
+    command: sh -c "npm ci && npm run dev -w apps/web -- -H 127.0.0.1 -p 3002"
     volumes:
       - .:/app
       - web_node_modules:/app/node_modules
-      - web_next:/app/.next
+      - web_next:/app/apps/web/.next
     restart: unless-stopped
 
 volumes:

@@ -1,0 +1,47 @@
+# S1 phần 1: monorepo + API `/api/v1`
+
+Trạng thái: ⏳ chờ duyệt plan · Tạo: 2026-11-06 · Thay plan đã bỏ plan đã bỏ
+
+## Plan
+
+### Input
+- Bạn: làm S1 cho web + mobile (mobile theo công nghệ Daynest: Expo, React Native, TanStack Query, i18next, Jest). Mobile gọi qua `/api/v1`. Chia 2 phần, làm phần 1 trước.
+- Cấu trúc đã duyệt (2026-11-06) theo [decisions.md](../docs/decisions.md) 2026-11-05.
+
+### Output
+```
+apps/web      Next.js, chỉ giao diện (chuyển từ web/)
+apps/api      Hono, REST /api/v1 (gắn vào route Next.js)
+apps/mobile   Expo — để phần 2
+packages/core    logic: XP, chuỗi, AI, hồ sơ
+packages/shared  kiểu + zod
+supabase/     migrations, seed (chuyển từ web/supabase/)
+```
+- Web chạy như cũ, nhưng lấy dữ liệu qua `/api/v1`. Mọi test hiện có vẫn xanh.
+
+### Context
+- Web hiện gọi thẳng Supabase qua `web/src/lib/{db,profile,progress,ai}` và server action (`(auth)/actions.ts`, `shell/actions.ts`, `api/ai/run/route.ts`).
+- Dùng npm workspaces ở gốc repo. Không thêm công cụ mới (không Turborepo).
+- Đăng ký / đăng nhập / đổi mật khẩu: client gọi thẳng Supabase Auth. API chỉ đọc `Authorization: Bearer <token>`; web gửi cookie phiên, API đổi thành token. RLS vẫn là lớp chặn dữ liệu.
+- Cổng Supabase local giữ 5442x. Cổng web 3002.
+- Chưa làm: tách 2 project Supabase (plan riêng [two-projects-code](2026-11-05-two-projects-code.md)), mobile.
+- Mỗi bước nhỏ: chạy test sau khi xong, commit 1 dòng.
+
+### Plan
+- [x] 1. Gốc repo: `package.json` workspaces (`apps/*`, `packages/*`), `tsconfig.base.json`, cập nhật `.gitignore`
+- [x] 2. `git mv web apps/web` và `git mv apps/web/supabase supabase`; sửa đường dẫn (`db:*` scripts, docker-compose, `deploy.sh`, `vercel.json`). Kiểm: `npm test` + `npm run build` ở `apps/web` xanh như trước
+- [ ] 3. `packages/shared`: zod + kiểu (hồ sơ, cài đặt, khảo sát, tiến độ, lỗi chuẩn) lấy từ `profile/schema.ts`, `db/types.ts`. Test
+- [ ] 4. `packages/core`: chuyển `progress/` (xp, streak, badges, service), `ai/`, `profile/repo.ts`; nhận client DB từ ngoài vào (không import Next.js). Chuyển cả test. Kiểm xanh
+- [ ] 5. `apps/api`: Hono + middleware kiểm token + lỗi chuẩn (`{error:{code,message}}`) + `/api/v1/health`. Test: thiếu token → 401
+- [ ] 6. Endpoint: `GET/PATCH /me` (hồ sơ + cài đặt), `POST /me/onboarding`, `GET /me/progress`, `POST /ai/run`. Test từng endpoint + user A không đọc dữ liệu user B
+- [ ] 7. Gắn API vào `apps/web/src/app/api/[...route]/route.ts` (Hono adapter cho Next.js); dev chạy `curl` thử
+- [ ] 8. `apps/web` đổi sang gọi `/api/v1` (trang Cài đặt, khảo sát, Dashboard, chuyển chương trình, `/api/ai/run`); xoá code logic cũ trong web. Giữ giao diện. Auth vẫn gọi Supabase
+- [ ] 9. Cập nhật docs: [architecture/index.md](../docs/specs/architecture/index.md) ("Code hiện tại" thành cấu trúc mới), README, `CLAUDE.md` (đường dẫn), [two-projects-code](2026-11-05-two-projects-code.md) bước 0 tick
+- [ ] 10. Kiểm cuối: DoD S1 ([index](../docs/specs/sprint-1/index.md)) xanh, `npm test` ở gốc, `npm run build`, bấm thử web (đăng ký → khảo sát → dashboard → Cài đặt lưu 90 phút) bằng Docker
+- [ ] 11. Deploy Vercel: root directory `apps/web`, kiểm bản chạy thật đăng nhập được. **Cần bạn đồng ý trước khi deploy**
+- [ ] 12. Cập nhật `wip/index.md`, báo xong. Sau đó brainstorm phần 2 (mobile)
+
+## Kết quả
+- 2026-11-06 08:55 · Bước 1–2 xong, nhánh `s1-monorepo`: workspaces ở gốc, `web/`→`apps/web`, `web/supabase/`→`supabase/`, docker-compose ở gốc. `npm test` 86/86 xanh, `npm run build` qua.
+- Lưu ý: `apps/web/.env.local` trỏ cổng 54321 (cũ), Supabase chạy 54421 → test tích hợp cần `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54421`. Chưa sửa file env (chứa khoá).
+- Việc nợ cho bước 11: `deploy.sh` đang tar riêng `apps/web`, sẽ thiếu `packages/*` → sửa khi deploy.

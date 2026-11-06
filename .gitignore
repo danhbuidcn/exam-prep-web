@@ -1,8 +1,10 @@
-web/.env.local
-web/node_modules/
-web/.next/
+apps/web/.env.local
+node_modules/
+apps/web/.next/
 .superpowers/agent-board.log
 content/vocab/raw/*.bz2
 content/vocab/raw/kaikki-extract.jsonl
 .superpowers/usage-cache.json
 ai_logs/
+supabase/.temp/
+supabase/.branches/

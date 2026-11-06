@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-06 | S1 phần 1: monorepo + API `/api/v1` (cho web + mobile) | ⏳ chờ duyệt plan | [2026-11-06-s1-monorepo-api.md](2026-11-06-s1-monorepo-api.md) |
 | 2026-11-05 | Mẫu thiết kế 8 mục, thử với F1 Từ vựng | 🔄 chờ bạn xem | [2026-11-05-design-doc-template.md](2026-11-05-design-doc-template.md) |
 | 2026-11-05 | Đổi profiles: id int + cột user_id (migration + code) | 🔄 xong bước 1–6 | [2026-11-05-profiles-user-id-migration.md](2026-11-05-profiles-user-id-migration.md) |
 | 2026-11-05 | Review S1 + đồng bộ giao diện theo Daynest | ✅ xong | [2026-11-05-s1-review-and-daynest-style.md](2026-11-05-s1-review-and-daynest-style.md) |
