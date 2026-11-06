@@ -85,3 +85,5 @@ flowchart TD
 - [ ] Nói trên Vercel: có thông báo gửi audio lần đầu; im lặng → không tốn lượt.
 - [ ] `/api/cron/keepalive` không có `CRON_SECRET` → 401; có → 200.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

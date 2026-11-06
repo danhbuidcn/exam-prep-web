@@ -78,3 +78,5 @@ flowchart TD
 - [ ] Viết: AI trả 4 cho câu thang 3 → lưu 3. Nói: im lặng → không tạo job.
 - [ ] Mọi trang `/toeic/…` mở được với dữ liệu TOEIC.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

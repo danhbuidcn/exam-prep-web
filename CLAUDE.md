@@ -47,3 +47,4 @@ Same as `### Khung trả lời` in the global `~/.claude-shared/CLAUDE.md`; kept
 - `docs/`, `wip/`: Vietnamese. Everything else (code, README, this file, commits): English. File and folder names: English kebab-case.
 - `wip/`: one file per task `wip/<YYYY-MM-DD>-<english-slug>.md` (Input · Plan checklist · Kết quả) + one row at the top of `wip/index.md`; keep both statuses in sync.
 - Tick a step and write its result as soon as it is done. Stopping mid-task → write a **Handoff** section at the top of the task file: where you are, next step, related files.
+- End of every sprint = release: follow `docs/release.md` (`scripts/release.sh <version> <versionCode>`): deploy web, build APK, GitHub Release with the APK, publish the version in `app_config`. Add this as the last todo of every sprint plan without being asked.

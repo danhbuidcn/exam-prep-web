@@ -83,3 +83,5 @@ flowchart TD
 - [ ] User A không đọc bài, kết quả, audio của B.
 - [ ] Bấm thử đủ F1–F8: biểu đồ đúng, tải lại giữ chữ, Nói 3 part giọng thật, hết lượt AI vẫn lưu bài, "Chấm lại" chạy.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

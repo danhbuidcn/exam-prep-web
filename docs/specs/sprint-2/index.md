@@ -69,3 +69,5 @@ flowchart TD
 - [ ] User A không đọc `attempts` của B; user không ghi được `tests`; 2 lượt dở cùng đề cùng chế độ → lỗi.
 - [ ] Bấm thử Listening, Reading, Kết quả, Chế độ thi L+R, Nhật ký lỗi, Máy tính band đúng như F1–F8.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

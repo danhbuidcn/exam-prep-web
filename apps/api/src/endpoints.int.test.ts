@@ -24,6 +24,17 @@ function call(method: string, path: string, tok: string, body?: unknown) {
   });
 }
 
+describe.skipIf(!hasSupabase)("app-version", () => {
+  it("is public and returns the version row", async () => {
+    const res = await app.request("/api/v1/app-version");
+    expect(res.status).toBe(200);
+    const body = await json(res);
+    expect(typeof body.latestVersion).toBe("string");
+    expect(typeof body.minVersionCode).toBe("number");
+    expect("updateUrl" in body).toBe(true);
+  });
+});
+
 describe.skipIf(!hasSupabase)("endpoints", () => {
   beforeAll(async () => {
     [a, b] = await Promise.all([createTestUser(), createTestUser()]);

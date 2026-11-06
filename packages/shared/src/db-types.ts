@@ -71,6 +71,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"app_config": {
+                  Row: {
+                    "id": boolean,"latest_version": string,"min_version_code": number,"update_url": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"latest_version": string,"min_version_code": number,"update_url"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: boolean,"latest_version"?: string,"min_version_code"?: number,"update_url"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"badges": {
                   Row: {
                     "code": string,"created_at": string,"earned_at": string,"id": string,"user_id": string

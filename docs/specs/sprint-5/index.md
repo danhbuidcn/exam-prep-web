@@ -84,3 +84,5 @@ flowchart TD
 - [ ] Việc hôm qua chưa xong → "Làm bù" hôm nay; sang tuần mới → bỏ.
 - [ ] Bấm thử đủ F1–F10; nhắc học hiện thông báo trình duyệt, không lặp trong ngày.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

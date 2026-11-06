@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { getProgressSummary, readProfile, runPending, updateProfile } from "@exam-prep/core";
+import { getProgressSummary, readAppVersion, readProfile, runPending, updateProfile } from "@exam-prep/core";
 import type { ProfileUpdate } from "@exam-prep/shared";
 
 import { requireAuth, type Env } from "./auth";
@@ -19,6 +19,9 @@ app.onError(onError);
 app.notFound((c) => c.json({ error: { code: "not_found", message: "Not found" } }, 404));
 
 app.get("/health", (c) => c.json({ ok: true }));
+
+// Public: the app checks it before login.
+app.get("/app-version", async (c) => c.json(await readAppVersion()));
 
 app.use("/me/*", requireAuth);
 app.use("/ai/*", requireAuth);

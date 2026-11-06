@@ -76,3 +76,5 @@ flowchart TD
 - [ ] Nạp: 5.021 từ, ≥ 95% có nghĩa VI; chạy 2 lần không trùng; 22 chủ đề có bài; 30 bài chính tả.
 - [ ] Bấm thử đủ luồng Từ vựng, Ngữ pháp, Chính tả; trang TOEIC hiện trạng thái rỗng.
 - [ ] `npm run build` thành công.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

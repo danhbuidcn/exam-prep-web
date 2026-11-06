@@ -94,3 +94,5 @@ flowchart TD
 - [ ] User A không đọc lượt shadowing, chat, bài tải lên của B; ai cũng đọc thư viện chung.
 - [ ] Bấm thử đủ F1–F7; `/toeic/shadowing`, `/toeic/pronunciation`, `/toeic/tutor` mở được.
 - [ ] `npm test`, `npm run build` xanh.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

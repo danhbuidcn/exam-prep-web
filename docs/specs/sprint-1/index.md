@@ -58,3 +58,5 @@ flowchart TD
 - [ ] AI: không khoá → job chờ; hết lượt → job chờ tới hôm sau; cache không tính lượt; 5 lần lỗi → `failed`.
 - [ ] Cài đặt: lưu 90 phút, tải lại vẫn 90.
 - [ ] `npm run build` thành công.
+
+- [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).
