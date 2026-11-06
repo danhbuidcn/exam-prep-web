@@ -8,7 +8,7 @@ Thuộc: [Sprint 2](index.md).
 
 ## Logic
 
-- **Đề ngẫu nhiên:** chọn đề chưa nộp lần nào; hết thì chọn đề nộp lâu nhất.
+- **Đề ngẫu nhiên:** chọn trong tab kỹ năng đang mở (Reading: theo công tắc Academic / General đang chọn); ưu tiên đề chưa nộp lần nào; hết thì chọn đề nộp lâu nhất.
 - **Đang làm dở:** lượt mới nhất có `status = 'in_progress'`.
 - **Làm lại từ đầu:** xoá lượt dở + đáp án.
 - **Theo chủ đề:** 13 chủ đề: Xã hội & Văn hoá · Kinh doanh & Công việc · Giáo dục · Nghệ thuật · Khoa học & Công nghệ · Môi trường · Sức khoẻ · Lịch sử · Du lịch & Giao thông · Động vật & Thiên nhiên · Thành phố & Kiến trúc · Tâm lý & Hành vi · Đời sống hằng ngày. Mỗi lần luyện = 1 Part (~8 phút) hoặc 1 Passage (20 phút).
@@ -37,11 +37,11 @@ flowchart TD
 - Thẻ **Đề ngẫu nhiên** + Bắt đầu.
 - Reading: công tắc Academic / General (mặc định theo hồ sơ).
 - Lọc nguồn đề, có đếm.
-- Thẻ đề: tên bộ, Test N, "40 câu · 30 phút" (L) / "40 câu · 60 phút" (R), nhãn "Mới" / "Đang làm dở" / "Đã luyện k/4 phần".
+- Thẻ đề: tên bộ, Test N, "40 câu · 32 phút" (L) / "40 câu · 60 phút" (R), nhãn "Mới" / "Đang làm dở" / "Đã luyện k/4 phần".
 
 **Hộp phạm vi:**
 
-- Cả đề: "40 câu · 30 phút · tính vào band".
+- Cả đề: "40 câu · 32 phút · tính vào band" (L: 30 phút nghe + 2 phút kiểm tra; R: 60 phút).
 - Luyện phần: L Part 1–4 (Q1–10, 11–20, 21–30, 31–40); R Passage 1–3. Phần đã luyện có "✓ Đã luyện".
 - Ghi chú: "Lưu là bài luyện, không tính band".
 

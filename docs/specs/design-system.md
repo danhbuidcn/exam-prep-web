@@ -19,8 +19,9 @@ Cùng phong cách với Daynest (bộ màu Bạc hà, nền ấm, bo tròn); fon
 | `ring` | = `primary` | = `primary` | Viền focus |
 | `destructive` | `#C2413F` | `#F28B8D` | Chỉ lỗi và hành động nguy hiểm |
 | `success` · `warning` | `#15803D` · `#B45309` | `#4ADE80` · `#FBBF24` | Đúng/sai, cảnh báo; chuỗi ngày `amber-500` |
-| `skill-l` sky · `skill-r` violet · `skill-w` amber · `skill-s` rose | | | Chỉ cho kỹ năng L/R/W/S (từ S2) |
-| `hl-yellow` `hl-green` `hl-pink` `hl-blue` | | | Tô sáng bài đọc (S2) |
+| `skill-l` sky · `skill-r` violet · `skill-w` amber · `skill-s` rose | `#0369A1` · `#6D28D9` · `#B45309` · `#BE123C` | `#7DD3FC` · `#C4B5FD` · `#FCD34D` · `#FDA4AF` | Chỉ cho kỹ năng L/R/W/S (từ S2) |
+| `hl-yellow` · `hl-green` | `#FDE68A` · `#BBF7D0` | `#6B5B14` · `#14532D` | Tô sáng bài đọc · tô chỗ đáp án (S2). `hl-pink` `hl-blue`: chưa dùng |
+| `exam` · `exam-foreground` | `#3B1D6E` · `#F5F3FF` | `#4C2A8A` · `#F5F3FF` | Header Chế độ thi (S2) |
 
 Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế độ.
 

@@ -17,7 +17,7 @@ Thuộc: [Sprint 2](index.md). Route: `/ielts/error-log`, `?tab=map`, `?tab=ws`.
 | 2 | Có từ khoá chưa thuộc (chưa ôn xong ở S3, hoặc cao hơn cấp hiện tại) | Không biết từ |
 | 3 | Câu chọn, phương án đã chọn có từ trùng với đoạn chứa đáp án | Dính bẫy |
 | 4 | Câu có cặp paraphrase (cùng ý, khác chữ) | Không nhận ra paraphrase |
-| 5 | Còn lại | Dính bẫy |
+| 5 | Còn lại (mặc định) | Dính bẫy |
 
 - Người học đổi lý do → bỏ nhãn "tự động".
 

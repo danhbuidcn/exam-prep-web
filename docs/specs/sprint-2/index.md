@@ -56,6 +56,7 @@ flowchart TD
 
 ## Thiết kế
 
+- [Màn hình](design/screens.md) · mockup bấm được [demo/index.html](design/demo/index.html) · ảnh chụp trong `design/screenshots/`
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)
@@ -64,7 +65,7 @@ flowchart TD
 - [ ] Làm tròn: 6.25 → 6.5, 6.125 → 6.0, 6.875 → 7.0; Writing (6, 7) → 6.5; thiếu 1 kỹ năng → không có band tổng.
 - [ ] Chấm câu: " Three " khớp "three"; quá giới hạn từ → sai; chọn 2 {B, D} = {D, B} → 2 điểm; trống → sai.
 - [ ] CEFR: 7.0 → C1 "Tốt"; 4.5 → B1 "Hạn chế".
-- [ ] Lý do tự gán: trống → Hết giờ; từ khoá chưa thuộc → Không biết từ; có cặp paraphrase → Paraphrase.
+- [ ] Lý do tự gán: trống → Hết giờ; từ khoá chưa thuộc → Không biết từ; có cặp paraphrase → Không nhận ra paraphrase.
 - [ ] Đã xem đáp án trong 24 giờ rồi làm cả đề → không có band, không có XP.
 - [ ] User A không đọc `attempts` của B; user không ghi được `tests`; 2 lượt dở cùng đề cùng chế độ → lỗi.
 - [ ] Bấm thử Listening, Reading, Kết quả, Chế độ thi L+R, Nhật ký lỗi, Máy tính band đúng như F1–F8.

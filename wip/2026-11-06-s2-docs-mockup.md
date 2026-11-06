@@ -1,0 +1,58 @@
+# S2: chốt docs + mockup bấm được
+
+Trạng thái:  ✅ xong 10/10 (chờ bạn xem) · Tạo: 2026-11-06 14:00
+
+## Plan
+
+### Input
+- Owner: "docs + mockup luôn" cho S2 (Đọc + Nghe + đề thi thử), làm song song S1, không đụng code S1.
+
+### Output
+- Docs S2 rà xong: [sprint-2](../docs/specs/sprint-2/index.md) F1–F8 khớp nhau, có file `design/screens.md`.
+- Mockup bấm được `docs/specs/sprint-2/design/demo/` (cùng kiểu mockup S1: `index.html` + `css` + `js`, chọn thiết bị, Sáng/Tối, link `#/...`).
+- Ảnh chụp mỗi màn × 3 thiết bị × sáng/tối.
+
+### Context
+- Dùng lại CSS/khung của [mockup S1](../docs/specs/sprint-1/design/demo/) và [design-system.md](../docs/specs/design-system.md).
+- Chỉ mockup, không viết code app. Không chép đề thi có bản quyền: dùng đề mẫu tự viết.
+- S2 làm sau S3 (xem [bảng sprint](../docs/specs/index.md)); mockup làm trước không đổi thứ tự.
+
+### Plan
+- [x] 1. Đọc F2–F8; ghi lỗi/mâu thuẫn/thiếu (route, dữ liệu, câu chữ) vào mục Kết quả. Hỏi bạn nếu có chỗ ảnh hưởng requirement
+- [x] 2. Sửa docs S2 theo bước 1 (sau khi bạn duyệt danh sách sửa)
+- [x] 3. Viết `sprint-2/design/screens.md`: danh sách màn (Danh sách đề, Lịch sử, Làm Listening, Làm Reading, Kết quả + xem lại, Chế độ thi, Nhật ký lỗi, Máy tính band) + trạng thái từng màn
+- [x] 4. Dựng khung mockup S2: copy khung S1, thêm dữ liệu mẫu (đề L/R, đáp án, lịch sử, lỗi)
+- [x] 5. Màn F1: Danh sách đề (tab, đang làm dở, hộp phạm vi, hộp làm lại) + Lịch sử
+- [x] 6. Màn F2 + F3: làm Listening (phát audio mẫu, đếm ngược) và Reading (2 cột đoạn văn / câu hỏi)
+- [x] 7. Màn F5 + F6: Kết quả (band, xem lại, "Vì sao") và Chế độ thi L → R
+- [x] 8. Màn F7 + F8: Nhật ký lỗi (đổi lý do) và Máy tính band
+- [x] 9. Chụp ảnh mọi màn × 3 thiết bị × sáng/tối; kiểm responsive, không chữ kỹ thuật
+- [x] 10. Cập nhật `sprint-2/index.md` (link design), `wip/index.md`; báo bạn xem
+
+## Kết quả
+### Bước 1 (2026-11-06 14:10): rà F1–F8
+Số liệu band, CEFR, route, luồng khớp nhau. Lệch / thiếu:
+1. **Giờ Listening:** F1 hộp phạm vi + thẻ đề ghi "30 phút"; F2 đếm ngược **32:00** (30' nghe + 2' kiểm tra); F6 ghi **30'**. → cần chọn 1 số. *Cần owner quyết (ảnh hưởng behavior).*
+2. **Thoát giữa chừng:** F2/F3 hỏi lại "Rời khỏi bài thi này?"; F6 (Chế độ thi) thoát không hỏi, đồng hồ vẫn chạy. Có thể cố ý (thi thật), nhưng F6 chưa nói rõ lý do. → đề xuất thêm 1 dòng giải thích vào F6.
+3. **F7 nhãn lý do:** bảng ghi "Không nhận ra paraphrase", DoD ghi "Paraphrase"; dòng 3 và 5 cùng nhãn "Dính bẫy" (dòng 5 là mặc định). → đề xuất thống nhất tên: Hết giờ · Không biết từ · Dính bẫy · Không nhận ra paraphrase.
+4. **Thiếu file màn hình:** `sprint-2/design/screens.md` chưa có; `sprint-2/index.md` chưa link design (S1 có). Làm ở bước 3 + 10.
+5. **F1 "Đề ngẫu nhiên":** chưa nói chọn theo kỹ năng đang mở tab hay theo Academic/General. → đề xuất: theo tab + công tắc đang chọn.
+6. **F2 tra từ** dùng bảng `words` của S3: S3 làm trước nên ổn, không cần sửa.
+
+### Bước 2 (2026-11-06 14:20): sửa docs (owner: "theo đề xuất")
+- Listening cả đề = 32 phút: sửa [F1](../docs/specs/sprint-2/F1-mock-test-hub.md) (2 chỗ), [F6](../docs/specs/sprint-2/F6-exam-mode.md) (L 32', L+R ~92 phút).
+- F6: thêm lý do thoát không hỏi. F7: dòng 5 ghi "mặc định". [index](../docs/specs/sprint-2/index.md) DoD: tên lý do "Không nhận ra paraphrase".
+- F1: "Đề ngẫu nhiên" theo tab + công tắc Academic/General.
+
+### Bước 3–8 (2026-11-06 15:10): screens.md + mockup
+- [screens.md](../docs/specs/sprint-2/design/screens.md): 22 màn.
+- Mockup [demo/](../docs/specs/sprint-2/design/demo/index.html): copy khung S1, thêm `js/s2data.js` (đề mẫu tự viết L + R 40 câu, 5 lượt làm), `js/s2.js` (22 màn), `css/s2.css`. Menu "Nhật ký lỗi" đổi slug `mistakes` → `error-log` cho khớp F7.
+- Kiểm: `node /tmp/s2smoke.js` (jsdom) 45/45 PASS (bấm phạm vi, nộp, kết quả, lọc, đổi lý do, máy tính band: 30→7.0, 9→≤3.5, 41→lỗi, 6.5/6.5/5.5/6.5→6.25→6.5, W 6,7→6.5). `tools/check-tokens.sh` OK.
+- Chụp thử desktop/mobile/dark: bố cục ổn; đã sửa header điện thoại, tắt animation khi chụp (`shot=1`).
+- Thêm token màu vào `app.css`: skill-l/r/w/s, hl-yellow/green, exam. **Cần ghi giá trị vào [design-system.md](../docs/specs/design-system.md)** (bước 10).
+
+### Bước 9–10 (2026-11-06 15:40): ảnh chụp + cập nhật docs
+- 144 ảnh (24 màn × 3 thiết bị × sáng/tối) ở `docs/specs/sprint-2/design/screenshots/`. Chụp bằng Chrome headless, cắt phần trắng cuối. Đã xem lại bằng mắt: desktop, điện thoại, tối; hộp thoại, header chế độ thi.
+- [sprint-2/index.md](../docs/specs/sprint-2/index.md): thêm link Màn hình + mockup. [design-system.md](../docs/specs/design-system.md): thêm giá trị màu skill / hl / exam.
+- Đã sửa docs theo bước 2 (Listening 32 phút, tên lý do F7, thoát F6, đề ngẫu nhiên F1).
+- Còn lại cho bạn: xem mockup, góp ý. Chưa commit.
