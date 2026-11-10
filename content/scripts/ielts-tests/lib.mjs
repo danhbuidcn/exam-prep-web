@@ -15,6 +15,8 @@ export const letters = (...texts) => texts.map((text, i) => ({ key: String.fromC
 export const romans = (...texts) => texts.map((text, i) => ({ key: ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][i], text }));
 export const choices = (...texts) => letters(...texts);
 
+const DEFAULT_OPTIONS = { true_false_not_given: TFNG, yes_no_not_given: YNNG };
+
 const sectionText = (s) => (s.paragraphs ?? s.transcript).map((p) => p.text).join("\n\n");
 
 /** Builds one test. `sections[i].groups[j].questions[k]` are plain Q()/Q2() objects. */
@@ -32,7 +34,7 @@ export function buildTest({ id, slug, skill, module = null, series, testNo, titl
         type: g.type,
         instructions: g.instructions,
         ...(g.wordLimit ? { wordLimit: g.wordLimit } : {}),
-        ...(g.options ? { options: g.options } : {}),
+        ...((g.options ?? DEFAULT_OPTIONS[g.type]) ? { options: g.options ?? DEFAULT_OPTIONS[g.type] } : {}),
         ...(g.layout ? { layout: g.layout } : {}),
         questions: g.questions.map((q) => {
           const { ev, why, kw, pp, ...rest } = q;

@@ -14,7 +14,9 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > packages/shared/src/db-types.ts",
     "db:content:start": "supabase start --workdir supabase-content",
-    "db:content:reset": "supabase db reset --workdir supabase-content"
+    "db:content:reset": "supabase db reset --workdir supabase-content",
+    "content:build": "node content/scripts/build-ielts-tests.mjs",
+    "content:seed": "node content/scripts/seed-ielts-tests.mjs"
   },
   "devDependencies": {
     "supabase": "^2.122.0"

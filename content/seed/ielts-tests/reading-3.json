@@ -1,0 +1,1091 @@
+{
+  "id": "d6f9cb5a-b0be-465d-a3fd-2ce9c9bc61cb",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "general",
+  "series": "Bộ mẫu A",
+  "test_no": 3,
+  "title": "Reading General mẫu A · Test 3",
+  "kind": "full",
+  "topics": [
+    "Đời sống hằng ngày",
+    "Kinh doanh & Công việc",
+    "Lịch sử"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Notices in the neighbourhood",
+        "topic": "Đời sống hằng ngày",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Library notice. Books can be returned to the front desk or to the box outside. Fines apply after three weeks, at 20 pence per day. Children's books are exempt from fines."
+          },
+          {
+            "label": "B",
+            "text": "Swimming pool. Lane swimming takes place from 6 to 8 am and from 5 to 7 pm. Entry is free for children under five. Lockers need a one-pound coin, which is refunded when the key is returned."
+          },
+          {
+            "label": "C",
+            "text": "Bus service 42. From 1 September the first bus leaves at 6.15 am and the last at 10.45 pm. Buses run every 20 minutes on weekdays, and every 40 minutes on Sundays."
+          },
+          {
+            "label": "D",
+            "text": "Community garden. Volunteers are wanted on Saturdays from 9 until 12. Tools are provided, but please bring gloves and a water bottle. There is free tea afterwards."
+          },
+          {
+            "label": "E",
+            "text": "Recycling centre. Open daily from 8 until 5 except on Christmas Day. Garden waste is accepted free of charge, but there is a fee for builders' rubble and old fridges. Vans need a permit."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 14,
+        "groups": [
+          {
+            "id": "ielts-r-g3-g1",
+            "sortOrder": 1,
+            "type": "matching_information",
+            "instructions": "Which notice contains the following information? Write the correct letter, A–E. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Library notice"
+              },
+              {
+                "key": "B",
+                "text": "Swimming pool"
+              },
+              {
+                "key": "C",
+                "text": "Bus service 42"
+              },
+              {
+                "key": "D",
+                "text": "Community garden"
+              },
+              {
+                "key": "E",
+                "text": "Recycling centre"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-g3-q1",
+                "number": 1,
+                "prompt": "money that will be given back",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Thông báo B: đồng xu 1 bảng ở tủ khoá được hoàn lại khi trả chìa.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 318,
+                  "end": 360,
+                  "text": "which is refunded when the key is returned"
+                },
+                "keywords": [
+                  "refund"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "given back",
+                    "passage": "refunded"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q2",
+                "number": 2,
+                "prompt": "a charge for getting rid of heavy items",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Thông báo E: tính phí với xà bần xây dựng và tủ lạnh cũ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 807,
+                  "end": 858,
+                  "text": "there is a fee for builders' rubble and old fridges"
+                },
+                "keywords": [
+                  "charge"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "charge",
+                    "passage": "fee"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q3",
+                "number": 3,
+                "prompt": "free refreshments",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Thông báo D: có trà miễn phí sau buổi làm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 662,
+                  "end": 690,
+                  "text": "There is free tea afterwards"
+                },
+                "keywords": [
+                  "refreshments"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "refreshments",
+                    "passage": "tea"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q4",
+                "number": 4,
+                "prompt": "a change to a timetable",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Thông báo C: lịch xe buýt đổi từ 1/9.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 379,
+                  "end": 427,
+                  "text": "From 1 September the first bus leaves at 6.15 am"
+                },
+                "keywords": [
+                  "timetable"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q5",
+                "number": 5,
+                "prompt": "no payment for very young children",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Thông báo B: trẻ dưới 5 tuổi vào miễn phí.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 248,
+                  "end": 285,
+                  "text": "Entry is free for children under five"
+                },
+                "keywords": [
+                  "young"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q6",
+                "number": 6,
+                "prompt": "a penalty for being late",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Thông báo A: trả sách quá ba tuần bị phạt.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 79,
+                  "end": 108,
+                  "text": "Fines apply after three weeks"
+                },
+                "keywords": [
+                  "penalty"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "penalty",
+                    "passage": "fines"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q7",
+                "number": 7,
+                "prompt": "a requirement for special permission",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Thông báo E: xe tải nhỏ cần giấy phép.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 860,
+                  "end": 878,
+                  "text": "Vans need a permit"
+                },
+                "keywords": [
+                  "permission"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "permission",
+                    "passage": "permit"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-g3-g2",
+            "sortOrder": 2,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER from the notices for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-r-g3-q8",
+                "number": 8,
+                "prompt": "Library fines start after ___ weeks.",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Phạt bắt đầu sau ba tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 79,
+                  "end": 108,
+                  "text": "Fines apply after three weeks"
+                },
+                "keywords": [
+                  "fines"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q9",
+                "number": 9,
+                "prompt": "The fine is ___ pence per day.",
+                "answers": [
+                  "20",
+                  "twenty"
+                ],
+                "explanation": "Mức phạt 20 xu mỗi ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 110,
+                  "end": 129,
+                  "text": "at 20 pence per day"
+                },
+                "keywords": [
+                  "pence"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q10",
+                "number": 10,
+                "prompt": "Evening lane swimming ends at ___ pm.",
+                "answers": [
+                  "7",
+                  "seven"
+                ],
+                "explanation": "Bơi theo làn buổi tối từ 5 đến 7 giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 232,
+                  "end": 246,
+                  "text": "from 5 to 7 pm"
+                },
+                "keywords": [
+                  "evening"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q11",
+                "number": 11,
+                "prompt": "On weekdays, buses run every ___ minutes.",
+                "answers": [
+                  "20",
+                  "twenty"
+                ],
+                "explanation": "Ngày thường 20 phút một chuyến.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 464,
+                  "end": 492,
+                  "text": "every 20 minutes on weekdays"
+                },
+                "keywords": [
+                  "weekdays"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q12",
+                "number": 12,
+                "prompt": "Garden volunteers should bring gloves and a ___ bottle.",
+                "answers": [
+                  "water"
+                ],
+                "explanation": "Tình nguyện viên mang găng tay và chai nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 622,
+                  "end": 660,
+                  "text": "please bring gloves and a water bottle"
+                },
+                "keywords": [
+                  "volunteers"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q13",
+                "number": 13,
+                "prompt": "The recycling centre is closed on ___ Day.",
+                "answers": [
+                  "Christmas"
+                ],
+                "explanation": "Trung tâm tái chế đóng cửa ngày Giáng sinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 737,
+                  "end": 760,
+                  "text": "except on Christmas Day"
+                },
+                "keywords": [
+                  "closed"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q14",
+                "number": 14,
+                "prompt": "Garden waste is accepted ___ of charge.",
+                "answers": [
+                  "free"
+                ],
+                "explanation": "Rác vườn nhận miễn phí.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 778,
+                  "end": 801,
+                  "text": "accepted free of charge"
+                },
+                "keywords": [
+                  "accepted"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Flexible working at the company",
+        "topic": "Kinh doanh & Công việc",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "All employees who have completed six months of service may apply for flexible working. This includes changing the hours you start and finish, working some days from home, or compressing a full week into four longer days."
+          },
+          {
+            "label": "B",
+            "text": "Applications must be made in writing to your line manager at least eight weeks before you wish the change to begin. You should explain what you are asking for and how you think your team's work will be affected."
+          },
+          {
+            "label": "C",
+            "text": "Your manager will meet you within fourteen days to discuss the request. You may bring a colleague or union representative. If your manager cannot agree, they must explain the business reasons in writing, for example extra costs or a drop in customer service."
+          },
+          {
+            "label": "D",
+            "text": "If a request is approved, there is a trial period of three months. During this time either side may end the arrangement with one week's notice. At the end, your manager will review how well it has worked and confirm the change in your contract if both sides are satisfied."
+          },
+          {
+            "label": "E",
+            "text": "Employees working from home are expected to be available by phone and email during agreed core hours, which are 10.00 to 15.00 on all working days. The company will provide a laptop but not furniture. You are responsible for ensuring that your workspace is safe, and an annual checklist will be sent to you."
+          },
+          {
+            "label": "F",
+            "text": "Employees may make one request in any twelve-month period. If your request is refused, you can appeal to the Human Resources department within ten days. A senior manager who was not involved in the first decision will hear your appeal."
+          }
+        ],
+        "questionFrom": 15,
+        "questionTo": 27,
+        "groups": [
+          {
+            "id": "ielts-r-g3-g3",
+            "sortOrder": 3,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "How to appeal against a refusal"
+              },
+              {
+                "key": "ii",
+                "text": "Who may ask"
+              },
+              {
+                "key": "iii",
+                "text": "Responsibilities when working at home"
+              },
+              {
+                "key": "iv",
+                "text": "The process of making a request"
+              },
+              {
+                "key": "v",
+                "text": "What happens at the meeting"
+              },
+              {
+                "key": "vi",
+                "text": "A period to test the arrangement"
+              },
+              {
+                "key": "vii",
+                "text": "Training for managers"
+              },
+              {
+                "key": "viii",
+                "text": "Pay during the trial"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-g3-q15",
+                "number": 15,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn A nói ai đủ điều kiện nộp đơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 0,
+                  "end": 64,
+                  "text": "All employees who have completed six months of service may apply"
+                },
+                "keywords": [
+                  "A"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q16",
+                "number": 16,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn B mô tả cách làm đơn đề nghị.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 222,
+                  "end": 258,
+                  "text": "Applications must be made in writing"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q17",
+                "number": 17,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn C nói về cuộc gặp với quản lý.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 435,
+                  "end": 482,
+                  "text": "Your manager will meet you within fourteen days"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q18",
+                "number": 18,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn D nói về giai đoạn thử nghiệm ba tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 721,
+                  "end": 760,
+                  "text": "there is a trial period of three months"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q19",
+                "number": 19,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn E nêu trách nhiệm khi làm việc tại nhà.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1170,
+                  "end": 1230,
+                  "text": "You are responsible for ensuring that your workspace is safe"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q20",
+                "number": 20,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn F nói cách khiếu nại khi bị từ chối.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1365,
+                  "end": 1429,
+                  "text": "you can appeal to the Human Resources department within ten days"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-g3-g4",
+            "sortOrder": 4,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the text? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-g3-q21",
+                "number": 21,
+                "prompt": "An employee needs six months of service before applying.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Phải đủ sáu tháng làm việc mới được nộp đơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 23,
+                  "end": 54,
+                  "text": "completed six months of service"
+                },
+                "keywords": [
+                  "six months"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q22",
+                "number": 22,
+                "prompt": "A request can be made by telephone.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đơn phải làm bằng văn bản.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 235,
+                  "end": 258,
+                  "text": "must be made in writing"
+                },
+                "keywords": [
+                  "telephone"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q23",
+                "number": 23,
+                "prompt": "The manager will meet the employee within two weeks.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Mười bốn ngày bằng hai tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 462,
+                  "end": 482,
+                  "text": "within fourteen days"
+                },
+                "keywords": [
+                  "two weeks"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "two weeks",
+                    "passage": "fourteen days"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q24",
+                "number": 24,
+                "prompt": "Employees may bring someone with them to the meeting.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Nhân viên có thể đưa đồng nghiệp hoặc đại diện công đoàn đi cùng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 507,
+                  "end": 556,
+                  "text": "You may bring a colleague or union representative"
+                },
+                "keywords": [
+                  "bring"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "someone",
+                    "passage": "a colleague or union representative"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q25",
+                "number": 25,
+                "prompt": "Either side can end the trial period with one week's notice.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Cả hai bên đều có thể chấm dứt với thông báo một tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 779,
+                  "end": 837,
+                  "text": "either side may end the arrangement with one week's notice"
+                },
+                "keywords": [
+                  "notice"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q26",
+                "number": 26,
+                "prompt": "The company supplies a desk and chair to home workers.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Công ty cấp máy tính xách tay, không cấp nội thất.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1117,
+                  "end": 1168,
+                  "text": "The company will provide a laptop but not furniture"
+                },
+                "keywords": [
+                  "desk"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "desk and chair",
+                    "passage": "furniture"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q27",
+                "number": 27,
+                "prompt": "Most refused requests are approved after an appeal.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài không cho biết kết quả của các lần khiếu nại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1431,
+                  "end": 1512,
+                  "text": "A senior manager who was not involved in the first decision will hear your appeal"
+                },
+                "keywords": [
+                  "most"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "The story of the postage stamp",
+        "topic": "Lịch sử",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Until the middle of the nineteenth century, sending a letter in Britain was expensive, and it was the person receiving the letter, not the sender, who paid. The cost depended on the distance travelled and the number of sheets of paper, and for a poor family a single letter could cost a day's wages. Many people refused to accept letters, and some devised secret codes written on the envelope so that the news could be read without paying."
+          },
+          {
+            "label": "B",
+            "text": "A teacher named Rowland Hill proposed a simple reform. He argued that the real cost of carrying a letter was tiny, and that most of the expense came from complicated handling. His plan was a flat rate of one penny for any letter, wherever it was going, paid in advance by the sender using a small adhesive label. Officials were doubtful, and several predicted that the post office would lose money."
+          },
+          {
+            "label": "C",
+            "text": "The Penny Black, the world's first adhesive postage stamp, went on sale in May 1840. It carried a portrait of the young Queen Victoria, chosen because her face was hard to forge. Within a year, the number of letters posted had nearly doubled, and within a decade it had more than quadrupled."
+          },
+          {
+            "label": "D",
+            "text": "Other countries quickly followed. Switzerland and Brazil issued stamps in 1843, and the United States in 1847. Early stamps had no perforations, so clerks had to cut them apart with scissors; the perforated sheet that we know today was introduced in 1854, and was invented by an Irishman, Henry Archer."
+          },
+          {
+            "label": "E",
+            "text": "Today, stamps have become a hobby for collectors, who prize errors and rarities. One well-known example is the Inverted Jenny, an American stamp from 1918 with an aeroplane printed upside down, of which only one hundred exist. One of them sold at auction for over a million dollars. Yet the volume of letters is falling in most countries, and some postal services now issue stamps mainly to be collected rather than used."
+          }
+        ],
+        "questionFrom": 28,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-g3-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-g3-q28",
+                "number": 28,
+                "prompt": "In the early nineteenth century, who normally paid for a letter in Britain?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the sender"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the person receiving it"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the post office"
+                  }
+                ],
+                "explanation": "Người nhận chứ không phải người gửi là người trả tiền.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 91,
+                  "end": 155,
+                  "text": "it was the person receiving the letter, not the sender, who paid"
+                },
+                "keywords": [
+                  "paid"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q29",
+                "number": 29,
+                "prompt": "What was Rowland Hill's main argument?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Carrying a letter costs very little."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Letters should be free."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Stamps should show the Queen."
+                  }
+                ],
+                "explanation": "Hill cho rằng chi phí thực sự để chuyển thư rất nhỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 511,
+                  "end": 554,
+                  "text": "the real cost of carrying a letter was tiny"
+                },
+                "keywords": [
+                  "argument"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q30",
+                "number": 30,
+                "prompt": "Why was Queen Victoria's portrait used on the Penny Black?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "She asked for it."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Her face was difficult to copy."
+                  },
+                  {
+                    "key": "C",
+                    "text": "She was very popular."
+                  }
+                ],
+                "explanation": "Chân dung được chọn vì khó làm giả.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 977,
+                  "end": 1018,
+                  "text": "chosen because her face was hard to forge"
+                },
+                "keywords": [
+                  "portrait"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q31",
+                "number": 31,
+                "prompt": "What happened to the number of letters after the Penny Black appeared?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It nearly doubled within a year."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It fell by half."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It stayed the same."
+                  }
+                ],
+                "explanation": "Trong vòng một năm số thư gần như tăng gấp đôi.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1035,
+                  "end": 1082,
+                  "text": "the number of letters posted had nearly doubled"
+                },
+                "keywords": [
+                  "number"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-g3-g6",
+            "sortOrder": 6,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-g3-q32",
+                "number": 32,
+                "prompt": "Some people used codes on envelopes to avoid paying.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Một số người nghĩ ra mật mã viết trên phong bì để khỏi trả tiền.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 348,
+                  "end": 392,
+                  "text": "devised secret codes written on the envelope"
+                },
+                "keywords": [
+                  "codes"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q33",
+                "number": 33,
+                "prompt": "Post office officials were enthusiastic about Hill's plan.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Các quan chức nghi ngờ chứ không hào hứng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 754,
+                  "end": 777,
+                  "text": "Officials were doubtful"
+                },
+                "keywords": [
+                  "enthusiastic"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q34",
+                "number": 34,
+                "prompt": "Switzerland issued stamps before the United States.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Thụy Sĩ phát hành năm 1843, Mỹ năm 1847.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1168,
+                  "end": 1243,
+                  "text": "Switzerland and Brazil issued stamps in 1843, and the United States in 1847"
+                },
+                "keywords": [
+                  "before"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q35",
+                "number": 35,
+                "prompt": "Henry Archer came from Scotland.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Archer là người Ireland.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1398,
+                  "end": 1435,
+                  "text": "invented by an Irishman, Henry Archer"
+                },
+                "keywords": [
+                  "Scotland"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q36",
+                "number": 36,
+                "prompt": "Rowland Hill received a reward from the government.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài không nói Hill có được thưởng hay không.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 441,
+                  "end": 494,
+                  "text": "A teacher named Rowland Hill proposed a simple reform"
+                },
+                "keywords": [
+                  "reward"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-g3-g7",
+            "sortOrder": 7,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD from the passage for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-r-g3-q37",
+                "number": 37,
+                "prompt": "The cost of a letter depended on the distance and the number of ___ of paper.",
+                "answers": [
+                  "sheets"
+                ],
+                "explanation": "Giá thư tính theo khoảng cách và số tờ giấy.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 205,
+                  "end": 234,
+                  "text": "the number of sheets of paper"
+                },
+                "keywords": [
+                  "cost"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q38",
+                "number": 38,
+                "prompt": "The Penny Black went on sale in ___ 1840.",
+                "answers": [
+                  "May"
+                ],
+                "explanation": "Penny Black phát hành tháng 5 năm 1840.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 900,
+                  "end": 924,
+                  "text": "went on sale in May 1840"
+                },
+                "keywords": [
+                  "sale"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q39",
+                "number": 39,
+                "prompt": "Early stamps had to be cut apart with ___.",
+                "answers": [
+                  "scissors"
+                ],
+                "explanation": "Tem thời đầu phải cắt rời bằng kéo.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1296,
+                  "end": 1324,
+                  "text": "cut them apart with scissors"
+                },
+                "keywords": [
+                  "cut"
+                ]
+              },
+              {
+                "id": "ielts-r-g3-q40",
+                "number": 40,
+                "prompt": "One Inverted Jenny stamp sold for over a million ___.",
+                "answers": [
+                  "dollars"
+                ],
+                "explanation": "Một tem Inverted Jenny bán được hơn một triệu đô la.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1677,
+                  "end": 1719,
+                  "text": "sold at auction for over a million dollars"
+                },
+                "keywords": [
+                  "sold"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

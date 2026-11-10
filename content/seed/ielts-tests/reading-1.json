@@ -1,0 +1,1082 @@
+{
+  "id": "efda6ebf-1f3f-4175-8f7d-f78e21ce5dee",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu A",
+  "test_no": 1,
+  "title": "Reading Academic mẫu A · Test 1",
+  "kind": "full",
+  "topics": [
+    "Động vật & Thiên nhiên",
+    "Tâm lý & Hành vi",
+    "Kinh doanh & Công việc"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "The return of the beaver",
+        "topic": "Động vật & Thiên nhiên",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Beavers were once found across most of Europe, but by the beginning of the twentieth century they had been hunted almost to extinction for their fur and for a substance called castoreum, which was used in perfume and medicine. In Britain they had disappeared by the sixteenth century."
+          },
+          {
+            "label": "B",
+            "text": "Since the 1920s, conservation groups have released beavers in more than twenty countries. The results have been better than expected. In Germany, numbers rose from about two hundred animals to over thirty thousand in less than a century, and in Poland beavers now live along almost every major river."
+          },
+          {
+            "label": "C",
+            "text": "The animals are often called ecosystem engineers because their dams change the landscape. A dam slows the flow of a stream, which creates ponds. These ponds trap sediment and clean the water, and they provide homes for fish, frogs and insects. Researchers in Scotland found that streams with beaver dams contained three times as many amphibians as nearby streams without them."
+          },
+          {
+            "label": "D",
+            "text": "Not everyone welcomes the animals, however. Farmers complain that flooded fields reduce their harvests, and some foresters say that beavers kill valuable trees. In response, several regions have introduced compensation schemes, and engineers have developed flow devices: pipes through the dam that keep the water at a safe level. Early evidence suggests that these measures reduce conflict, although they require regular maintenance."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-a1-g1",
+            "sortOrder": 1,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a1-q1",
+                "number": 1,
+                "prompt": "Beavers were hunted mainly for their meat.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài chỉ nói săn vì lông và castoreum; không nhắc đến thịt.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 107,
+                  "end": 185,
+                  "text": "hunted almost to extinction for their fur and for a substance called castoreum"
+                },
+                "keywords": [
+                  "meat"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q2",
+                "number": 2,
+                "prompt": "Beavers had disappeared from Britain before the twentieth century.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Ở Anh chúng biến mất từ thế kỷ 16.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 238,
+                  "end": 283,
+                  "text": "they had disappeared by the sixteenth century"
+                },
+                "keywords": [
+                  "disappeared"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "before the twentieth century",
+                    "passage": "by the sixteenth century"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q3",
+                "number": 3,
+                "prompt": "Conservation groups have released beavers in fewer than twenty countries.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Bài nói hơn hai mươi nước, trái với 'ít hơn'.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 345,
+                  "end": 374,
+                  "text": "in more than twenty countries"
+                },
+                "keywords": [
+                  "released"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q4",
+                "number": 4,
+                "prompt": "Beaver numbers grew faster in Germany than in Poland.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài không so sánh tốc độ tăng giữa hai nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 528,
+                  "end": 585,
+                  "text": "in Poland beavers now live along almost every major river"
+                },
+                "keywords": [
+                  "faster"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q5",
+                "number": 5,
+                "prompt": "Beaver dams make streams flow more slowly.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đập làm dòng chảy chậm lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 678,
+                  "end": 710,
+                  "text": "A dam slows the flow of a stream"
+                },
+                "keywords": [
+                  "slowly"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "flow more slowly",
+                    "passage": "slows the flow"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q6",
+                "number": 6,
+                "prompt": "Streams with beaver dams in Scotland had fewer amphibians than other streams.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Suối có đập có nhiều lưỡng cư gấp ba lần, không phải ít hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 902,
+                  "end": 932,
+                  "text": "three times as many amphibians"
+                },
+                "keywords": [
+                  "amphibians"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q7",
+                "number": 7,
+                "prompt": "All farmers support compensation schemes.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài không nói nông dân có ủng hộ hay không.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1140,
+                  "end": 1192,
+                  "text": "several regions have introduced compensation schemes"
+                },
+                "keywords": [
+                  "support"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a1-g2",
+            "sortOrder": 2,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-a1-q8",
+                "number": 8,
+                "prompt": "Beavers were hunted for their fur and for a substance called ___.",
+                "answers": [
+                  "castoreum"
+                ],
+                "explanation": "Chất đó tên là castoreum.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 157,
+                  "end": 185,
+                  "text": "a substance called castoreum"
+                },
+                "keywords": [
+                  "substance"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q9",
+                "number": 9,
+                "prompt": "Beavers are often described as ecosystem ___.",
+                "answers": [
+                  "engineers"
+                ],
+                "explanation": "Cụm gốc: ecosystem engineers.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 617,
+                  "end": 636,
+                  "text": "ecosystem engineers"
+                },
+                "keywords": [
+                  "described"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q10",
+                "number": 10,
+                "prompt": "Ponds made by dams trap ___ and clean the water.",
+                "answers": [
+                  "sediment"
+                ],
+                "explanation": "Ao chắn lại trầm tích và làm sạch nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 745,
+                  "end": 778,
+                  "text": "trap sediment and clean the water"
+                },
+                "keywords": [
+                  "trap"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q11",
+                "number": 11,
+                "prompt": "Some foresters say that beavers kill valuable ___.",
+                "answers": [
+                  "trees"
+                ],
+                "explanation": "Một số người làm rừng nói hải ly giết cây có giá trị.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1098,
+                  "end": 1125,
+                  "text": "beavers kill valuable trees"
+                },
+                "keywords": [
+                  "foresters"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q12",
+                "number": 12,
+                "prompt": "Several regions have introduced ___ schemes.",
+                "answers": [
+                  "compensation"
+                ],
+                "explanation": "Các vùng đưa ra chương trình bồi thường.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1172,
+                  "end": 1192,
+                  "text": "compensation schemes"
+                },
+                "keywords": [
+                  "regions"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q13",
+                "number": 13,
+                "prompt": "Flow devices require regular ___.",
+                "answers": [
+                  "maintenance"
+                ],
+                "explanation": "Thiết bị điều tiết cần bảo trì thường xuyên.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1371,
+                  "end": 1398,
+                  "text": "require regular maintenance"
+                },
+                "keywords": [
+                  "devices"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "The psychology of queues",
+        "topic": "Tâm lý & Hành vi",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Few people enjoy waiting, yet the average person will spend around two years of their life in queues. Psychologists who study this subject have found that the length of a wait matters less than how it feels."
+          },
+          {
+            "label": "B",
+            "text": "One well-known finding concerns occupied time. In a famous study of airport passengers, complaints fell sharply when the airline moved the baggage carousel further from the gate, so that passengers walked for six minutes and then waited only two. The wait was identical in total; it simply felt shorter because people were moving."
+          },
+          {
+            "label": "C",
+            "text": "Uncertainty is another factor. People are far more patient when they are told how long they must wait. Theme parks now display estimated waiting times beside each ride, and some deliberately overestimate them, so that visitors feel pleased when they reach the front earlier than promised."
+          },
+          {
+            "label": "D",
+            "text": "Fairness also shapes our reactions. A single line feeding several counters is generally seen as fairer than separate lines, because nobody can watch a neighbouring line move faster. Banks and post offices have used this system for decades, and many shoppers now expect it."
+          },
+          {
+            "label": "E",
+            "text": "Technology has changed the experience. Restaurants send text messages when a table is ready, allowing customers to leave and return, and hospitals use screens to show patients their position. However, researchers warn that removing the queue entirely can reduce the sense that service is worth waiting for, since a long line is sometimes taken as a sign of quality."
+          },
+          {
+            "label": "F",
+            "text": "Looking forward, some designers argue that the aim should not be to eliminate waiting but to improve it. Music, mirrors and even small gardens have been used to make waiting areas pleasant, and early results suggest that satisfaction can rise even when waiting times stay the same."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-a1-g3",
+            "sortOrder": 3,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "A surprising way to make time pass"
+              },
+              {
+                "key": "ii",
+                "text": "Why a single line seems more just"
+              },
+              {
+                "key": "iii",
+                "text": "Making waiting a better experience"
+              },
+              {
+                "key": "iv",
+                "text": "The cost of ignoring customers"
+              },
+              {
+                "key": "v",
+                "text": "Telling people how long to wait"
+              },
+              {
+                "key": "vi",
+                "text": "How devices have altered waiting"
+              },
+              {
+                "key": "vii",
+                "text": "An unpopular but unavoidable activity"
+              },
+              {
+                "key": "viii",
+                "text": "The danger of long delays"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a1-q14",
+                "number": 14,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "vii"
+                ],
+                "explanation": "Đoạn A: ít ai thích chờ nhưng ai cũng phải chờ — 'An unpopular but unavoidable activity'.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 0,
+                  "end": 24,
+                  "text": "Few people enjoy waiting"
+                },
+                "keywords": [
+                  "A"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q15",
+                "number": 15,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn B: đi bộ khiến thời gian chờ có vẻ ngắn hơn — cách làm thời gian trôi nhanh bất ngờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 489,
+                  "end": 538,
+                  "text": "it simply felt shorter because people were moving"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q16",
+                "number": 16,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn C: biết trước thời gian chờ thì kiên nhẫn hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 572,
+                  "end": 642,
+                  "text": "People are far more patient when they are told how long they must wait"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q17",
+                "number": 17,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn D: một hàng chung được xem là công bằng hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 867,
+                  "end": 933,
+                  "text": "A single line feeding several counters is generally seen as fairer"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q18",
+                "number": 18,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn E: công nghệ thay đổi trải nghiệm chờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1144,
+                  "end": 1196,
+                  "text": "Restaurants send text messages when a table is ready"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q19",
+                "number": 19,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn F: mục tiêu là cải thiện việc chờ, không phải xoá bỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1515,
+                  "end": 1575,
+                  "text": "the aim should not be to eliminate waiting but to improve it"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a1-g4",
+            "sortOrder": 4,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a1-q20",
+                "number": 20,
+                "prompt": "a reference to people being given deliberately long estimates",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: công viên giải trí cố ý báo thời gian lâu hơn thực tế.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 714,
+                  "end": 749,
+                  "text": "some deliberately overestimate them"
+                },
+                "keywords": [
+                  "estimates"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "deliberately long estimates",
+                    "passage": "deliberately overestimate"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q21",
+                "number": 21,
+                "prompt": "the amount of time people spend queuing in a lifetime",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn A: trung bình người ta mất khoảng hai năm đời mình để xếp hàng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 60,
+                  "end": 100,
+                  "text": "around two years of their life in queues"
+                },
+                "keywords": [
+                  "lifetime"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q22",
+                "number": 22,
+                "prompt": "a suggestion that making a queue disappear may harm how service is seen",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: hàng dài đôi khi được coi là dấu hiệu chất lượng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1418,
+                  "end": 1469,
+                  "text": "a long line is sometimes taken as a sign of quality"
+                },
+                "keywords": [
+                  "harm"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q23",
+                "number": 23,
+                "prompt": "a description of an experiment involving walking",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn B: thí nghiệm ở sân bay, hành khách đi bộ sáu phút.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 396,
+                  "end": 454,
+                  "text": "passengers walked for six minutes and then waited only two"
+                },
+                "keywords": [
+                  "experiment"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "experiment",
+                    "passage": "study"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q24",
+                "number": 24,
+                "prompt": "a prediction about how waiting areas could develop",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn F nhìn về tương lai thiết kế khu vực chờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1472,
+                  "end": 1487,
+                  "text": "Looking forward"
+                },
+                "keywords": [
+                  "prediction"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q25",
+                "number": 25,
+                "prompt": "a system long used in financial institutions",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: ngân hàng và bưu điện dùng hệ thống hàng đợi chung nhiều thập kỷ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1013,
+                  "end": 1069,
+                  "text": "Banks and post offices have used this system for decades"
+                },
+                "keywords": [
+                  "financial"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "financial institutions",
+                    "passage": "Banks"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q26",
+                "number": 26,
+                "prompt": "a method of alerting customers when service is ready",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: nhà hàng gửi tin nhắn khi bàn sẵn sàng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1161,
+                  "end": 1196,
+                  "text": "text messages when a table is ready"
+                },
+                "keywords": [
+                  "alerting"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Rethinking the working week",
+        "topic": "Kinh doanh & Công việc",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "The standard five-day working week is less than a century old. It became common in the 1930s, when factory owners discovered that shorter hours did not reduce output, and that rested workers made fewer mistakes. Today, a growing number of companies are asking whether the time has come for another reduction."
+          },
+          {
+            "label": "B",
+            "text": "The most extensive trial so far took place in Iceland between 2015 and 2019, involving about 2,500 workers in offices, schools and hospitals. Employees worked thirty-five to thirty-six hours instead of forty, with no cut in pay. Researchers concluded that productivity stayed the same or improved in most workplaces, while workers reported lower stress and better health."
+          },
+          {
+            "label": "C",
+            "text": "A larger British trial in 2022 involved sixty-one companies and around 2,900 employees. Participating firms used different approaches: some closed on Fridays, while others allowed staff to choose their day off. After six months, only three companies decided not to continue. Revenue, on average, rose slightly, and the number of people leaving jobs fell by more than half."
+          },
+          {
+            "label": "D",
+            "text": "Critics, however, raise several concerns. Most trials involve office-based work, which can be done in fewer, more focused hours. In hospitals or restaurants, where staff must be present for fixed periods, shorter weeks may require hiring extra workers, increasing costs. Some economists also point out that the firms joining the trials were already enthusiastic, which may explain the positive results."
+          },
+          {
+            "label": "E",
+            "text": "Supporters reply that the evidence is strong enough to justify wider experiments, and that governments should help by funding pilots. They add that the debate is not only about productivity. If people have more free time, they argue, communities may benefit through volunteering, and the environment may gain as commuting falls. Whether these claims prove correct will become clear only as more industries take part."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-a1-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-a1-q27",
+                "number": 27,
+                "prompt": "Why did factory owners accept shorter hours in the 1930s?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They wanted to employ fewer people."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They found that output did not fall."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They were required to by law."
+                  }
+                ],
+                "explanation": "Họ nhận ra giờ làm ngắn hơn không làm giảm sản lượng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 130,
+                  "end": 165,
+                  "text": "shorter hours did not reduce output"
+                },
+                "keywords": [
+                  "1930s"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q28",
+                "number": 28,
+                "prompt": "What is true of the Iceland trial?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Workers' pay was reduced."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It only involved office workers."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Workers said they felt less stressed."
+                  }
+                ],
+                "explanation": "Công nhân báo cáo ít căng thẳng hơn; lương không giảm; có cả trường học và bệnh viện.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 633,
+                  "end": 680,
+                  "text": "workers reported lower stress and better health"
+                },
+                "keywords": [
+                  "Iceland"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q29",
+                "number": 29,
+                "prompt": "What did most companies in the British trial do after six months?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They stopped the trial."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They decided to continue."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They changed to a different day off."
+                  }
+                ],
+                "explanation": "Chỉ ba trong sáu mươi mốt công ty không tiếp tục, nên đa số tiếp tục.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 912,
+                  "end": 956,
+                  "text": "only three companies decided not to continue"
+                },
+                "keywords": [
+                  "six months"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q30",
+                "number": 30,
+                "prompt": "What is the critics' concern about hospitals and restaurants?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Shorter weeks may require extra staff."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Employees dislike change."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Customers prefer longer opening hours."
+                  }
+                ],
+                "explanation": "Nơi phải có người trực cố định có thể cần thuê thêm nhân viên.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1262,
+                  "end": 1308,
+                  "text": "shorter weeks may require hiring extra workers"
+                },
+                "keywords": [
+                  "hospitals"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a1-g6",
+            "sortOrder": 6,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a1-q31",
+                "number": 31,
+                "prompt": "The five-day week has existed for more than a hundred years.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Tuần làm việc 5 ngày chưa đầy một thế kỷ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 38,
+                  "end": 61,
+                  "text": "less than a century old"
+                },
+                "keywords": [
+                  "hundred"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q32",
+                "number": 32,
+                "prompt": "The Iceland trial included people working in schools.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Thử nghiệm có văn phòng, trường học và bệnh viện.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 409,
+                  "end": 450,
+                  "text": "workers in offices, schools and hospitals"
+                },
+                "keywords": [
+                  "schools"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q33",
+                "number": 33,
+                "prompt": "Companies in the 2022 British trial earned less money on average.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Doanh thu trung bình tăng nhẹ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 958,
+                  "end": 992,
+                  "text": "Revenue, on average, rose slightly"
+                },
+                "keywords": [
+                  "earned"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "earned less money",
+                    "passage": "Revenue rose"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q34",
+                "number": 34,
+                "prompt": "In every company in the British trial, staff could choose their day off.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Chỉ một số công ty cho nhân viên chọn ngày nghỉ; số khác đóng cửa thứ Sáu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 818,
+                  "end": 892,
+                  "text": "some closed on Fridays, while others allowed staff to choose their day off"
+                },
+                "keywords": [
+                  "every"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q35",
+                "number": 35,
+                "prompt": "Governments have already agreed to fund pilot schemes.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài chỉ nói người ủng hộ cho rằng chính phủ nên tài trợ, không nói đã đồng ý.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1552,
+                  "end": 1593,
+                  "text": "governments should help by funding pilots"
+                },
+                "keywords": [
+                  "governments"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a1-g7",
+            "sortOrder": 7,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-a1-q36",
+                "number": 36,
+                "prompt": "Critics note that most trials involve ___ work, which can be done in fewer hours.",
+                "answers": [
+                  "office-based",
+                  "office based"
+                ],
+                "explanation": "Phần lớn thử nghiệm là công việc văn phòng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1119,
+                  "end": 1136,
+                  "text": "office-based work"
+                },
+                "keywords": [
+                  "critics"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q37",
+                "number": 37,
+                "prompt": "Hiring extra workers would raise ___.",
+                "answers": [
+                  "costs"
+                ],
+                "explanation": "Thuê thêm người làm chi phí tăng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1310,
+                  "end": 1326,
+                  "text": "increasing costs"
+                },
+                "keywords": [
+                  "raise"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "raise",
+                    "passage": "increasing"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q38",
+                "number": 38,
+                "prompt": "Some economists say that firms joining the trials were already ___.",
+                "answers": [
+                  "enthusiastic"
+                ],
+                "explanation": "Các công ty tham gia vốn đã nhiệt tình.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1393,
+                  "end": 1418,
+                  "text": "were already enthusiastic"
+                },
+                "keywords": [
+                  "economists"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q39",
+                "number": 39,
+                "prompt": "Supporters say ___ may benefit through volunteering.",
+                "answers": [
+                  "communities"
+                ],
+                "explanation": "Cộng đồng có thể hưởng lợi nhờ hoạt động tình nguyện.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1695,
+                  "end": 1739,
+                  "text": "communities may benefit through volunteering"
+                },
+                "keywords": [
+                  "volunteering"
+                ]
+              },
+              {
+                "id": "ielts-r-a1-q40",
+                "number": 40,
+                "prompt": "They also say the ___ may gain as commuting falls.",
+                "answers": [
+                  "environment"
+                ],
+                "explanation": "Môi trường có thể hưởng lợi khi việc đi lại giảm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1745,
+                  "end": 1788,
+                  "text": "the environment may gain as commuting falls"
+                },
+                "keywords": [
+                  "commuting"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

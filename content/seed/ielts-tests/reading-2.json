@@ -1,0 +1,1029 @@
+{
+  "id": "8b83a9e3-8152-4b88-a973-44d27dc17fdd",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu A",
+  "test_no": 2,
+  "title": "Reading Academic mẫu A · Test 2",
+  "kind": "full",
+  "topics": [
+    "Sức khoẻ",
+    "Lịch sử",
+    "Thành phố & Kiến trúc"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Why teenagers sleep late",
+        "topic": "Sức khoẻ",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Parents have long complained that teenagers sleep too late and wake too reluctantly. Research suggests that this is not laziness. During adolescence the body clock shifts: the brain releases the sleep hormone melatonin about two hours later than it does in children or adults, so a teenager may not feel sleepy until after eleven at night."
+          },
+          {
+            "label": "B",
+            "text": "Unfortunately, most schools start early, often before half past eight. Studies suggest that teenagers need between eight and ten hours of sleep, yet surveys find that the average student gets fewer than seven on school nights. The shortfall builds up during the week, and many young people try to repay it by sleeping until noon at weekends, which in turn makes it harder to fall asleep on Sunday evening."
+          },
+          {
+            "label": "C",
+            "text": "The consequences are serious. Tired students find it harder to concentrate and are more likely to feel anxious or low in mood. Researchers in the United States also found that drowsy teenage drivers are involved in a greater share of car accidents than any other age group on the road, a finding that has alarmed safety experts."
+          },
+          {
+            "label": "D",
+            "text": "Several school districts have experimented with later starts. In one American district, moving the first lesson from 7.30 to 8.30 led to a rise in attendance and a modest improvement in exam results. Critics argue that later starts disrupt after-school sport and the working hours of parents, and that the benefits may fade once students adjust their routines. The evidence on this point is still limited."
+          },
+          {
+            "label": "E",
+            "text": "Meanwhile, sleep specialists recommend that young people take simple steps themselves: keeping screens out of the bedroom, avoiding caffeine in the afternoon, and keeping a similar bedtime throughout the week. These measures cannot change the body clock, but they may reduce the damage while schedules remain as they are."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-a2-g1",
+            "sortOrder": 1,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a2-q1",
+                "number": 1,
+                "prompt": "Teenagers who sleep late are simply lazy.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Tác giả nói rõ đây không phải sự lười biếng mà do đồng hồ sinh học thay đổi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 108,
+                  "end": 128,
+                  "text": "this is not laziness"
+                },
+                "keywords": [
+                  "lazy"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q2",
+                "number": 2,
+                "prompt": "Melatonin is released later in teenagers than in children.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Não thiếu niên tiết melatonin muộn hơn khoảng hai giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 219,
+                  "end": 275,
+                  "text": "about two hours later than it does in children or adults"
+                },
+                "keywords": [
+                  "melatonin"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q3",
+                "number": 3,
+                "prompt": "Sleeping late at weekends solves the problem of lost sleep.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Ngủ bù cuối tuần làm tối Chủ nhật khó ngủ hơn, không giải quyết được vấn đề.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 697,
+                  "end": 745,
+                  "text": "makes it harder to fall asleep on Sunday evening"
+                },
+                "keywords": [
+                  "solves"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q4",
+                "number": 4,
+                "prompt": "Drowsy teenage drivers cause a larger share of accidents than other age groups.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Tài xế tuổi teen buồn ngủ gây tỷ lệ tai nạn lớn hơn mọi nhóm tuổi khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 963,
+                  "end": 1020,
+                  "text": "a greater share of car accidents than any other age group"
+                },
+                "keywords": [
+                  "accidents"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q5",
+                "number": 5,
+                "prompt": "Later school starts always bring large improvements in exam results.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Cải thiện chỉ ở mức khiêm tốn và bằng chứng còn hạn chế.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1240,
+                  "end": 1276,
+                  "text": "a modest improvement in exam results"
+                },
+                "keywords": [
+                  "always"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "large improvements",
+                    "passage": "modest improvement"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q6",
+                "number": 6,
+                "prompt": "Most parents support later school start times.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài không nói phụ huynh nói chung có ủng hộ hay không.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1278,
+                  "end": 1369,
+                  "text": "Critics argue that later starts disrupt after-school sport and the working hours of parents"
+                },
+                "keywords": [
+                  "parents"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a2-g2",
+            "sortOrder": 2,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER from the passage for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-r-a2-q7",
+                "number": 7,
+                "prompt": "Melatonin is released about ___ hours later in teenagers",
+                "answers": [
+                  "2",
+                  "two"
+                ],
+                "explanation": "Melatonin tiết muộn hơn khoảng hai giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 219,
+                  "end": 240,
+                  "text": "about two hours later"
+                },
+                "keywords": [
+                  "hours"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q8",
+                "number": 8,
+                "prompt": "A typical teenager is not sleepy until after ___ at night",
+                "answers": [
+                  "11",
+                  "eleven"
+                ],
+                "explanation": "Thiếu niên thường chưa buồn ngủ trước mười một giờ đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 311,
+                  "end": 338,
+                  "text": "until after eleven at night"
+                },
+                "keywords": [
+                  "sleepy"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q9",
+                "number": 9,
+                "prompt": "Teenagers need between eight and ___ hours of sleep",
+                "answers": [
+                  "10",
+                  "ten"
+                ],
+                "explanation": "Cần từ tám đến mười giờ ngủ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 448,
+                  "end": 484,
+                  "text": "between eight and ten hours of sleep"
+                },
+                "keywords": [
+                  "need"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q10",
+                "number": 10,
+                "prompt": "The average student gets fewer than ___ hours on school nights",
+                "answers": [
+                  "7",
+                  "seven"
+                ],
+                "explanation": "Học sinh trung bình ngủ chưa đủ bảy giờ vào đêm đi học.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 533,
+                  "end": 566,
+                  "text": "fewer than seven on school nights"
+                },
+                "keywords": [
+                  "average"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q11",
+                "number": 11,
+                "prompt": "Tired students are more likely to feel ___",
+                "answers": [
+                  "anxious"
+                ],
+                "explanation": "Học sinh mệt dễ lo âu hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 831,
+                  "end": 858,
+                  "text": "more likely to feel anxious"
+                },
+                "keywords": [
+                  "tired"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q12",
+                "number": 12,
+                "prompt": "Later starts in one district led to higher ___",
+                "answers": [
+                  "attendance"
+                ],
+                "explanation": "Đi học muộn hơn làm tỷ lệ chuyên cần tăng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1208,
+                  "end": 1235,
+                  "text": "led to a rise in attendance"
+                },
+                "keywords": [
+                  "later starts"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q13",
+                "number": 13,
+                "prompt": "Specialists advise keeping screens out of the ___",
+                "answers": [
+                  "bedroom"
+                ],
+                "explanation": "Chuyên gia khuyên không đưa màn hình vào phòng ngủ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1572,
+                  "end": 1606,
+                  "text": "keeping screens out of the bedroom"
+                },
+                "keywords": [
+                  "screens"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "The secret of Roman concrete",
+        "topic": "Lịch sử",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Many Roman buildings are still standing after two thousand years. The Pantheon in Rome, completed around AD 126, has the largest unreinforced concrete dome in the world, and harbours built by Roman engineers continue to stand in the sea. Modern concrete, by comparison, often begins to crack within fifty years."
+          },
+          {
+            "label": "B",
+            "text": "For a long time, scholars assumed that the secret lay in volcanic ash. The Romans mixed lime with ash from the area around Pozzuoli, near Naples, together with chunks of rock. When water was added, a chemical reaction formed a binding material that hardened underwater, a property that made the concrete ideal for ports."
+          },
+          {
+            "label": "C",
+            "text": "Recent research, however, points to a further factor. In 2023 a team of scientists examined samples from a wall in Privernum and found small white lumps of lime scattered through the mixture. Earlier researchers had dismissed these lumps as evidence of careless mixing. The new team suggested instead that they were deliberately included."
+          },
+          {
+            "label": "D",
+            "text": "Their reasoning was that when a crack opens and water enters, it reaches the lumps and dissolves some of the lime. The lime then recrystallises and fills the gap. In a laboratory test, concrete made by the Roman method healed a crack within two weeks, while concrete without lime lumps did not heal at all."
+          },
+          {
+            "label": "E",
+            "text": "Whether the Romans understood this process is unclear. Ancient writers describe hot mixing, in which lime is added to the mixture while still hot, and the researchers believe this explains the lumps. But no surviving text states that the aim was to repair cracks, and some historians remain doubtful."
+          },
+          {
+            "label": "F",
+            "text": "Even so, the finding has attracted the interest of the building industry. Cement production is responsible for around eight per cent of the world's carbon emissions, and concrete that lasts for centuries would need to be replaced far less often. A start-up company is now testing a self-healing concrete based on the Roman recipe, although results have not yet been published."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-a2-g3",
+            "sortOrder": 3,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a2-q14",
+                "number": 14,
+                "prompt": "The dome of the Pantheon contains steel reinforcement.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Mái vòm không có cốt thép (unreinforced).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 117,
+                  "end": 168,
+                  "text": "the largest unreinforced concrete dome in the world"
+                },
+                "keywords": [
+                  "steel"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q15",
+                "number": 15,
+                "prompt": "Modern concrete often cracks within fifty years.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Bê tông hiện đại thường bắt đầu nứt trong vòng năm mươi năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 270,
+                  "end": 310,
+                  "text": "often begins to crack within fifty years"
+                },
+                "keywords": [
+                  "modern"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q16",
+                "number": 16,
+                "prompt": "Roman concrete could harden underwater.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Chất kết dính của người La Mã cứng lại dưới nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 562,
+                  "end": 581,
+                  "text": "hardened underwater"
+                },
+                "keywords": [
+                  "underwater"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q17",
+                "number": 17,
+                "prompt": "The volcanic ash was brought from another country.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài chỉ nói tro lấy ở vùng Pozzuoli, không nói nhập từ nước khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 411,
+                  "end": 457,
+                  "text": "ash from the area around Pozzuoli, near Naples"
+                },
+                "keywords": [
+                  "country"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q18",
+                "number": 18,
+                "prompt": "The 2023 research team studied a wall in Privernum.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Nhóm nghiên cứu năm 2023 lấy mẫu từ một bức tường ở Privernum.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 727,
+                  "end": 759,
+                  "text": "samples from a wall in Privernum"
+                },
+                "keywords": [
+                  "2023"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q19",
+                "number": 19,
+                "prompt": "Earlier researchers believed the lime lumps showed careless mixing.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Các nhà nghiên cứu trước coi cục vôi là bằng chứng trộn ẩu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 851,
+                  "end": 903,
+                  "text": "dismissed these lumps as evidence of careless mixing"
+                },
+                "keywords": [
+                  "earlier"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q20",
+                "number": 20,
+                "prompt": "The researchers are certain the Romans meant to make self-healing concrete.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Bài nói chưa rõ người La Mã có hiểu quá trình này không.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1283,
+                  "end": 1336,
+                  "text": "Whether the Romans understood this process is unclear"
+                },
+                "keywords": [
+                  "certain"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a2-g4",
+            "sortOrder": 4,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-a2-q21",
+                "number": 21,
+                "prompt": "What did the Romans mix with lime?",
+                "answers": [
+                  "volcanic ash",
+                  "ash"
+                ],
+                "explanation": "Họ trộn vôi với tro núi lửa.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 384,
+                  "end": 414,
+                  "text": "The Romans mixed lime with ash"
+                },
+                "keywords": [
+                  "mix"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q22",
+                "number": 22,
+                "prompt": "What does water entering a crack partly dissolve?",
+                "answers": [
+                  "lime"
+                ],
+                "explanation": "Nước làm tan một phần vôi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1062,
+                  "end": 1088,
+                  "text": "dissolves some of the lime"
+                },
+                "keywords": [
+                  "dissolve"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q23",
+                "number": 23,
+                "prompt": "How long did the Roman-method concrete take to heal a crack in the laboratory?",
+                "answers": [
+                  "two weeks",
+                  "2 weeks"
+                ],
+                "explanation": "Bê tông kiểu La Mã tự liền vết nứt trong hai tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1194,
+                  "end": 1225,
+                  "text": "healed a crack within two weeks"
+                },
+                "keywords": [
+                  "heal"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q24",
+                "number": 24,
+                "prompt": "What kind of mixing do ancient writers describe?",
+                "answers": [
+                  "hot mixing"
+                ],
+                "explanation": "Các tác giả cổ mô tả kỹ thuật trộn nóng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1338,
+                  "end": 1373,
+                  "text": "Ancient writers describe hot mixing"
+                },
+                "keywords": [
+                  "ancient"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q25",
+                "number": 25,
+                "prompt": "What proportion of the world's carbon emissions comes from cement production?",
+                "answers": [
+                  "eight per cent",
+                  "8 per cent",
+                  "8%",
+                  "eight percent"
+                ],
+                "explanation": "Sản xuất xi măng gây khoảng 8% lượng phát thải carbon.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1696,
+                  "end": 1749,
+                  "text": "around eight per cent of the world's carbon emissions"
+                },
+                "keywords": [
+                  "emissions"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q26",
+                "number": 26,
+                "prompt": "What is a start-up company currently testing?",
+                "answers": [
+                  "self-healing concrete",
+                  "a self-healing concrete"
+                ],
+                "explanation": "Một công ty khởi nghiệp đang thử bê tông tự liền.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1857,
+                  "end": 1888,
+                  "text": "testing a self-healing concrete"
+                },
+                "keywords": [
+                  "start-up"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Moving through the city",
+        "topic": "Thành phố & Kiến trúc",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Cities have always been shaped by the way people move through them. The nineteenth-century railway brought workers in from the suburbs; the twentieth-century car pushed cities outwards, and by the 1960s many planners were building wide roads through the middle of old districts. Today the pressure is in the opposite direction. Traffic jams cost the average driver in a large city around a hundred hours a year, and air pollution from vehicles is linked to thousands of early deaths."
+          },
+          {
+            "label": "B",
+            "text": "One response has been to charge drivers for entering the centre. London introduced a congestion charge in 2003, and traffic fell by about fifteen per cent in the first year. Stockholm's scheme, launched in 2007, had an even larger effect, although it was opposed at first. When citizens were allowed to vote on it after a seven-month trial, a narrow majority supported keeping it."
+          },
+          {
+            "label": "C",
+            "text": "A second response is to make walking and cycling safer. Copenhagen, where nearly half of commuters travel by bicycle, has built separated cycle lanes on most main roads. Planners there stress that people cycle not because of a love of exercise but because it is the quickest option; when the infrastructure is right, convenience does the persuading."
+          },
+          {
+            "label": "D",
+            "text": "Public transport is a third strategy, but cost is a barrier. Building a metro line may cost over a billion dollars per ten kilometres. Some cities have therefore chosen bus rapid transit, in which buses run in dedicated lanes at a fraction of the price. Bogotá's system now carries more than two million passengers each day and has been copied across Latin America."
+          },
+          {
+            "label": "E",
+            "text": "Looking ahead, many experts expect self-driving vehicles to change the picture, but opinion is divided. Optimists believe that shared autonomous taxis could reduce the number of cars, since a car now stays parked for around ninety-five per cent of its life. Sceptics warn that cheap, comfortable robot taxis might lure people away from buses and bicycles, and so increase congestion. Which view is correct may depend less on technology than on the rules that cities decide to apply."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-a2-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-a2-q27",
+                "number": 27,
+                "prompt": "What does the writer say about the car in the twentieth century?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It reduced the size of cities."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It pushed cities outwards."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It replaced the railway completely."
+                  }
+                ],
+                "explanation": "Ô tô đẩy thành phố mở rộng ra ngoài.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 136,
+                  "end": 184,
+                  "text": "the twentieth-century car pushed cities outwards"
+                },
+                "keywords": [
+                  "car"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q28",
+                "number": 28,
+                "prompt": "In the first year of London's congestion charge, traffic",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "fell by about fifteen per cent."
+                  },
+                  {
+                    "key": "B",
+                    "text": "stayed the same."
+                  },
+                  {
+                    "key": "C",
+                    "text": "rose slightly."
+                  }
+                ],
+                "explanation": "Lưu lượng giảm khoảng 15% trong năm đầu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 601,
+                  "end": 657,
+                  "text": "traffic fell by about fifteen per cent in the first year"
+                },
+                "keywords": [
+                  "London"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q29",
+                "number": 29,
+                "prompt": "What happened after the Stockholm trial?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The scheme was cancelled."
+                  },
+                  {
+                    "key": "B",
+                    "text": "A narrow majority voted to keep it."
+                  },
+                  {
+                    "key": "C",
+                    "text": "A large majority voted against it."
+                  }
+                ],
+                "explanation": "Đa số sít sao ủng hộ giữ lại sau thời gian thử nghiệm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 826,
+                  "end": 864,
+                  "text": "a narrow majority supported keeping it"
+                },
+                "keywords": [
+                  "Stockholm"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q30",
+                "number": 30,
+                "prompt": "According to Copenhagen planners, people cycle mainly because",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "they enjoy exercise."
+                  },
+                  {
+                    "key": "B",
+                    "text": "it is the quickest way to travel."
+                  },
+                  {
+                    "key": "C",
+                    "text": "they are concerned about the environment."
+                  }
+                ],
+                "explanation": "Người dân đạp xe vì đó là cách nhanh nhất, không phải vì thích tập thể dục.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1115,
+                  "end": 1148,
+                  "text": "because it is the quickest option"
+                },
+                "keywords": [
+                  "cycle"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q31",
+                "number": 31,
+                "prompt": "What does the writer conclude about self-driving vehicles?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They will certainly reduce traffic."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They will certainly increase congestion."
+                  },
+                  {
+                    "key": "C",
+                    "text": "The result may depend on the rules cities apply."
+                  }
+                ],
+                "explanation": "Kết quả phụ thuộc vào quy định của thành phố hơn là công nghệ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1991,
+                  "end": 2066,
+                  "text": "may depend less on technology than on the rules that cities decide to apply"
+                },
+                "keywords": [
+                  "conclude"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a2-g6",
+            "sortOrder": 6,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-a2-q32",
+                "number": 32,
+                "prompt": "In the 1960s many planners built wide ___ through old districts.",
+                "answers": [
+                  "roads"
+                ],
+                "explanation": "Nhiều nhà quy hoạch xây đường rộng xuyên khu phố cổ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 222,
+                  "end": 277,
+                  "text": "building wide roads through the middle of old districts"
+                },
+                "keywords": [
+                  "1960s"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q33",
+                "number": 33,
+                "prompt": "Air pollution from vehicles is linked to thousands of ___ deaths.",
+                "answers": [
+                  "early"
+                ],
+                "explanation": "Ô nhiễm liên quan đến hàng nghìn ca tử vong sớm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 457,
+                  "end": 482,
+                  "text": "thousands of early deaths"
+                },
+                "keywords": [
+                  "pollution"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q34",
+                "number": 34,
+                "prompt": "Copenhagen has built separated ___ on most main roads.",
+                "answers": [
+                  "cycle lanes",
+                  "bicycle lanes"
+                ],
+                "explanation": "Copenhagen xây làn đường dành riêng cho xe đạp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 995,
+                  "end": 1035,
+                  "text": "separated cycle lanes on most main roads"
+                },
+                "keywords": [
+                  "Copenhagen"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q35",
+                "number": 35,
+                "prompt": "A metro line may cost over a ___ dollars per ten kilometres.",
+                "answers": [
+                  "billion"
+                ],
+                "explanation": "Một tuyến metro có thể tốn hơn một tỷ đô la cho mười ki-lô-mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1310,
+                  "end": 1351,
+                  "text": "over a billion dollars per ten kilometres"
+                },
+                "keywords": [
+                  "metro"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q36",
+                "number": 36,
+                "prompt": "In Bogotá, buses run in ___ lanes.",
+                "answers": [
+                  "dedicated"
+                ],
+                "explanation": "Xe buýt chạy trên làn riêng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1415,
+                  "end": 1443,
+                  "text": "buses run in dedicated lanes"
+                },
+                "keywords": [
+                  "Bogotá"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-a2-g7",
+            "sortOrder": 7,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-a2-q37",
+                "number": 37,
+                "prompt": "A car is parked for most of its life.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Xe hơi đỗ khoảng 95% vòng đời.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1775,
+                  "end": 1841,
+                  "text": "a car now stays parked for around ninety-five per cent of its life"
+                },
+                "keywords": [
+                  "parked"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q38",
+                "number": 38,
+                "prompt": "Bogotá's bus system has been copied in other parts of Latin America.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Hệ thống của Bogotá được nhân rộng khắp Mỹ Latinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1546,
+                  "end": 1582,
+                  "text": "has been copied across Latin America"
+                },
+                "keywords": [
+                  "copied"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q39",
+                "number": 39,
+                "prompt": "The Stockholm trial lasted for a year.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Thử nghiệm kéo dài bảy tháng, không phải một năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 805,
+                  "end": 824,
+                  "text": "a seven-month trial"
+                },
+                "keywords": [
+                  "trial"
+                ]
+              },
+              {
+                "id": "ielts-r-a2-q40",
+                "number": 40,
+                "prompt": "Most city taxi companies already use self-driving vehicles.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Bài chỉ nói các chuyên gia kỳ vọng xe tự lái thay đổi bức tranh; không nói các hãng taxi đã dùng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1600,
+                  "end": 1663,
+                  "text": "many experts expect self-driving vehicles to change the picture"
+                },
+                "keywords": [
+                  "taxi"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

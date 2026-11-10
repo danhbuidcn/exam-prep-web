@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
 
 ## Handoff
-Bước tiếp theo: bước 4 (seed đề mẫu). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+Bước tiếp theo: bước 5 (API `/api/v1/ielts/...`: core service trước, rồi route). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
 
 ## Plan
 
@@ -37,7 +37,7 @@ Bước tiếp theo: bước 4 (seed đề mẫu). Làm trên `main`, chỉ comm
 - [x] 1. Migration Nội dung: `tests` (mọi người đọc, không ai ghi qua app). Migration Cá nhân: `attempts` + RLS; test RLS (A không đọc của B, user không ghi `tests`, 2 lượt dở cùng đề → lỗi)
 - [x] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
 - [x] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
-- [ ] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
+- [x] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
 - [ ] 5. API `/api/v1`: danh sách đề, bắt đầu/tiếp tục/làm lại lượt, lưu đáp án (+ `deadline_at`), nộp, kết quả, nhật ký lỗi
 - [ ] 6. Web F1: `/ielts/mock-tests` (5 tab, đang làm dở, hộp phạm vi, lịch sử, phân trang chung)
 - [ ] 7. Web F2 + F3: màn làm bài (đồng hồ, lưu tự động, cờ, tô sáng, ghi chú, thanh số câu, các dạng câu)
@@ -56,3 +56,4 @@ Bước tiếp theo: bước 4 (seed đề mẫu). Làm trên `main`, chỉ comm
 - 2026-11-10 12:00 · Bước 2 xong: [scoring/index.ts](../packages/core/src/scoring/index.ts) — chấm câu, bảng band L/R Academic/R General, làm tròn, CEFR, mô tả band, XP; 18 test theo DoD F4. Chống xem đáp án 24h sẽ làm ở API (cần đọc DB, bước 5).
 - 2026-11-10 12:02 · Bước 3 xong: [grade-test.ts](../packages/core/src/scoring/grade-test.ts) (`gradeAttempt` điểm từng câu + từng phần, giới hạn theo phần; `guessReason` 5 luật F7) + kiểu `TestBody`/`AttemptAnswers` ở [test-body.ts](../packages/shared/src/test-body.ts). Core 84/84, tsc sạch. Quy ước: `answers` của câu chọn-2 = 2 chữ cái đúng (mỗi chữ 1 điểm); câu thường = các cách viết được chấp nhận.
 - 2026-11-10 12:10 · **0b xong** (owner cấp token mới, thấy `exam-prep`): tạo project `exam-prep-content` (ref `pjlqchdkfnrflnpwrdbi`, Free, Singapore, cùng tổ chức); `db push` migration `tests` OK; REST trả 200. Mật khẩu DB + khoá cloud lưu trong `apps/web/.env.local` (`SUPABASE_CONTENT_DB_PASSWORD`, `CLOUD_CONTENT_*`; không commit). Vercel Production có `CONTENT_SUPABASE_URL` + `CONTENT_SUPABASE_ANON_KEY` (khoá chỉ-đọc; khoá ghi KHÔNG đưa lên Vercel).
+- 2026-11-10 12:40 · Bước 4 xong (owner: "làm đầy đủ"): 5 đề × 40 câu tự viết, nội dung gốc (`source=original`): Listening A1, A2; Reading Academic A1, A2; Reading General A3. Viết bằng [content/scripts/ielts-tests/](../content/scripts/ielts-tests/) (tự tính số câu, id, vị trí đáp án trong bài), build ra [content/seed/ielts-tests/](../content/seed/ielts-tests/) (`npm run content:build`), nạp bằng `npm run content:seed` (+ `-- --cloud`). Kiểm tự động ([seed-tests.test.ts](../packages/core/src/content/seed-tests.test.ts)): đủ 40 câu, số câu liền nhau, id không trùng, mỗi câu có đáp án + giải thích + đoạn chứng cứ khớp bài, đáp án mẫu chấm đủ 40/40. Core 105/105. Đã nạp vào DB Nội dung local và cloud (anon đọc được 5 đề trên cloud). Audio: chưa có file, đề nghe dùng giọng trình duyệt đọc lời thoại (đã chốt).
