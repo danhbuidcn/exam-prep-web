@@ -85,6 +85,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"attempts": {
+                  Row: {
+                    "answers": NonNullable<Json>,"band": number | null,"band_is_floor": boolean,"band_pending": boolean,"content_version": number | null,"current_section": number | null,"deadline_at": string | null,"elapsed_seconds": number | null,"feedback_mode": string | null,"id": string,"is_review": boolean,"max_score": number | null,"mode": string,"notes": string | null,"overall_band": number | null,"parent_id": string | null,"parts": (number)[],"program": string,"raw_score": number | null,"scaled_score": Json | null,"section_deadlines": Json | null,"sections": (string)[],"skill": string | null,"started_at": string,"status": string,"submitted_at": string | null,"test_ref": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode": string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: (number)[],"program": string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode"?: string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: (number)[],"program"?: string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attempts_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"badges": {
                   Row: {
                     "code": string,"created_at": string,"earned_at": string,"id": string,"user_id": string

@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
 
 ## Handoff
-Bước tiếp theo: bước 1 (migration `attempts`). Bước 0b bị chặn: cần owner (xem Kết quả). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+Bước tiếp theo: bước 2 (`packages/core/scoring`). Bước 0b bị chặn: cần owner (xem Kết quả). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
 
 ## Plan
 
@@ -34,7 +34,7 @@ Bước tiếp theo: bước 1 (migration `attempts`). Bước 0b bị chặn: c
 ### Plan (mỗi nhóm xong: test + commit; tick ngay)
 - [x] 0a. Nền 2 project (rút từ [two-projects wip](2026-11-05-two-projects-code.md) bước 1–4, 6): `supabase-content/` local (cổng 5443x), `contentDb()` chỉ đọc + cache server, `ensureContentExists`, biến môi trường, test
 - [ ] 0b. Cloud: tạo project `exam-prep-content` (Free, Singapore), đẩy migration, thêm biến vào Vercel (cần kiểm quyền token/hạn mức Free 2 project trước)
-- [ ] 1. Migration Nội dung: `tests` (mọi người đọc, không ai ghi qua app). Migration Cá nhân: `attempts` + RLS; test RLS (A không đọc của B, user không ghi `tests`, 2 lượt dở cùng đề → lỗi)
+- [x] 1. Migration Nội dung: `tests` (mọi người đọc, không ai ghi qua app). Migration Cá nhân: `attempts` + RLS; test RLS (A không đọc của B, user không ghi `tests`, 2 lượt dở cùng đề → lỗi)
 - [ ] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
 - [ ] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
 - [ ] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
@@ -51,3 +51,5 @@ Bước tiếp theo: bước 1 (migration `attempts`). Bước 0b bị chặn: c
 ## Kết quả
 - 2026-11-10 11:49 · 0a xong: `supabase-content/` (cổng 5443x, db+rest+storage), migration `tests`, `packages/core/src/content/` (`contentDb`, `adminContentDb`, `listTests`, `getTestById` cache id+version, `ensureContentExists`). Test tích hợp 4/4 (anon đọc được, không ghi/sửa/xoá được), core 54/54, tsc sạch. Lệnh: `npm run db:content:start`. Chưa làm `check:content-refs` (chưa có bảng Cá nhân nào trỏ sang Nội dung; làm cùng `attempts`).
 - 2026-11-10 11:50 · **0b bị chặn:** `SUPABASE_ACCESS_TOKEN` trên máy chỉ thấy tổ chức `daynest` (project `daynest`), không thấy project `exam-prep` (`lhgpruivqpxfnmqixtoc`). Tạo project mới bằng token này sẽ rơi vào tổ chức sai. Cần owner: tạo project `exam-prep-content` (Free, Singapore) trong đúng tài khoản, hoặc đưa token của tài khoản đó. Làm tiếp bước 1–12 ở local trong lúc chờ.
+
+- 2026-11-10 11:52 · Bước 1 xong: migration Nội dung `tests` (0a) + Cá nhân `attempts` ([20261110000001_attempts.sql](../supabase/migrations/20261110000001_attempts.sql)); test RLS 5/5 ([attempts.int.test.ts](../packages/core/src/db/attempts.int.test.ts)): A không đọc/sửa/xoá của B, không tạo hộ B, 2 lượt dở cùng đề+chế độ → lỗi 23505, xoá user → xoá lượt. Test viết sau migration nên không có lần RED riêng.
