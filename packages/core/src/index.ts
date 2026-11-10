@@ -16,3 +16,6 @@ export type { AttemptResult, PartResult, QuestionResult } from "./scoring/grade-
 export { sectionText, validateTestBody } from "./content/validate-test";
 export { discardAttempt, getAttempt, readResult, saveProgress, startAttempt, submitAttempt, testForTaking } from "./attempts/service";
 export type { AttemptMode, AttemptRow, ResultDetail, SubmitResult } from "./attempts/service";
+export { readHistory, readTestProgress } from "./attempts/service";
+export type { HistoryItem, TestProgress } from "./attempts/service";
+export { ConflictError, NotFoundError } from "./errors";

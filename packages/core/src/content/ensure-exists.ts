@@ -1,3 +1,4 @@
+import { NotFoundError } from "../errors";
 import { contentDb } from "./client";
 
 const TABLES = ["tests"] as const;
@@ -9,5 +10,5 @@ export async function ensureContentExists(table: ContentTable, id: string, versi
   if (version !== undefined) query = query.eq("version", version);
   const { count, error } = await query;
   if (error) throw error;
-  if (!count) throw new Error(`Content not found: ${table} ${id}`);
+  if (!count) throw new NotFoundError(`Content not found: ${table} ${id}`);
 }

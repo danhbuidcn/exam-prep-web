@@ -6,6 +6,7 @@ import { awardXp } from "../progress/service";
 import type { XpKind } from "../progress/xp";
 import { bandForRawScore, cefrForBand, describeBand, type BandWord, type Cefr, type ReadingModule, type Skill } from "../scoring";
 import { gradeAttempt, type PartResult, type QuestionResult } from "../scoring/grade-test";
+import { ConflictError, NotFoundError } from "../errors";
 import type { UserContext } from "../user-context";
 
 export type AttemptMode = "practice" | "drill" | "exam";
@@ -49,7 +50,7 @@ export type SubmitResult = {
 const LIMIT_MINUTES: Record<Skill, number> = { listening: 32, reading: 60 };
 const PEEK_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-const notFound = () => new Error("Attempt not found");
+const notFound = () => new NotFoundError("Attempt not found");
 
 /** Newest non-archived version of a test. */
 async function latestVersion(testId: string): Promise<number> {
@@ -62,7 +63,7 @@ async function latestVersion(testId: string): Promise<number> {
     .limit(1)
     .maybeSingle();
   if (error) throw error;
-  if (!data) throw new Error(`Content not found: tests ${testId}`);
+  if (!data) throw new NotFoundError(`Content not found: tests ${testId}`);
   return data.version as number;
 }
 
@@ -149,7 +150,7 @@ async function hasSeenAnswers({ db }: UserContext, testId: string, exceptId: str
 
 export async function submitAttempt(ctx: UserContext, id: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<SubmitResult> {
   const attempt = await getAttempt(ctx, id);
-  if (attempt.status !== "in_progress") throw new Error("Attempt already submitted");
+  if (attempt.status !== "in_progress") throw new ConflictError("Attempt already submitted");
   const test = (await getTestById(attempt.test_ref!, attempt.content_version!)) as TestRow;
   const body = test.body;
   const skill = test.skill as Skill;
@@ -176,7 +177,7 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
     .eq("status", "in_progress")
     .select("id");
   if (error) throw error;
-  if (!updated?.length) throw new Error("Attempt already submitted");
+  if (!updated?.length) throw new ConflictError("Attempt already submitted");
 
   let xp = 0;
   if (!pending) {
@@ -203,7 +204,7 @@ const SECRET_FIELDS = ["answers", "explanation", "evidenceSpan", "paraphrasePair
 /** The test as the browser gets it. Answers, explanations and evidence are removed unless `reveal` is true. */
 export async function testForTaking(testId: string, version: number, reveal: boolean): Promise<TestRow> {
   const test = await getTestById(testId, version);
-  if (!test) throw new Error(`Content not found: tests ${testId}`);
+  if (!test) throw new NotFoundError(`Content not found: tests ${testId}`);
   if (reveal) return test;
   const body = structuredClone(test.body);
   for (const s of body.sections)
@@ -226,4 +227,51 @@ export async function readResult(ctx: UserContext, id: string): Promise<ResultDe
   const test = (await getTestById(attempt.test_ref!, attempt.content_version!))!;
   const graded = gradeAttempt(test.body, attempt.answers, attempt.parts);
   return { attempt, test, questions: graded.questions, parts: graded.parts };
+}
+
+export type TestProgress = {
+  openAttempt: { id: string; mode: string; answered: number; parts: number[] } | null;
+  practicedParts: number[];
+  submittedCount: number;
+};
+
+/** For each test: the unfinished attempt (if any) and which parts the user already practised. */
+export async function readTestProgress({ db }: UserContext, testIds: string[]): Promise<Record<string, TestProgress>> {
+  const out: Record<string, TestProgress> = Object.fromEntries(testIds.map((id) => [id, { openAttempt: null, practicedParts: [], submittedCount: 0 }]));
+  if (!testIds.length) return out;
+  const { data, error } = await db.from("attempts").select("id, test_ref, mode, status, parts, answers").in("test_ref", testIds);
+  if (error) throw error;
+  for (const row of data ?? []) {
+    const entry = out[row.test_ref!];
+    if (!entry) continue;
+    if (row.status === "in_progress") {
+      const answered = Object.values((row.answers ?? {}) as AttemptAnswers).filter((a) => (Array.isArray(a.value) ? a.value.length : (a.value ?? "").trim())).length;
+      entry.openAttempt = { id: row.id, mode: row.mode, answered, parts: row.parts };
+    } else {
+      entry.submittedCount += 1;
+      for (const part of row.parts) if (!entry.practicedParts.includes(part)) entry.practicedParts.push(part);
+    }
+  }
+  return out;
+}
+
+export type HistoryItem = Pick<AttemptRow, "id" | "test_ref" | "mode" | "skill" | "parts" | "submitted_at" | "elapsed_seconds" | "raw_score" | "max_score" | "band" | "band_is_floor" | "band_pending"> & { title: string | null };
+
+/** Submitted attempts, newest first, with the test title. */
+export async function readHistory({ db }: UserContext, limit = 100): Promise<HistoryItem[]> {
+  const { data, error } = await db
+    .from("attempts")
+    .select("id, test_ref, mode, skill, parts, submitted_at, elapsed_seconds, raw_score, max_score, band, band_is_floor, band_pending")
+    .eq("status", "submitted")
+    .order("submitted_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  const refs = [...new Set((data ?? []).map((r) => r.test_ref).filter(Boolean))] as string[];
+  const titles = new Map<string, string>();
+  if (refs.length) {
+    const { data: rows, error: e2 } = await contentDb().from("tests").select("id, title").in("id", refs);
+    if (e2) throw e2;
+    for (const r of rows ?? []) titles.set(r.id as string, r.title as string);
+  }
+  return (data ?? []).map((r) => ({ ...(r as unknown as Omit<HistoryItem, "title">), title: titles.get(r.test_ref ?? "") ?? null }));
 }

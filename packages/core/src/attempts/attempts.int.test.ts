@@ -128,3 +128,27 @@ describe.skipIf(!hasSupabase || !hasContentDb)("attempts service", () => {
     expect((shown.body.sections[0].groups[0].questions[0] as unknown as Record<string, unknown>).answers).toBeTruthy();
   });
 });
+
+describe.skipIf(!hasSupabase || !hasContentDb)("test progress and history", () => {
+  it("shows the open attempt, practised parts and a history entry with the title", async () => {
+    const { readHistory, readTestProgress } = await import("./service");
+    const u = await createTestUser();
+    const c = { db: u.client, userId: u.id };
+    try {
+      const body = (await getTestById(LISTENING_ID, 1))!.body;
+      const drill = await startAttempt(c, { testId: LISTENING_ID, mode: "drill", parts: [2] });
+      await submitAttempt(c, drill.id, correctAnswers(body, [2]), 100);
+      const open = await startAttempt(c, { testId: LISTENING_ID, mode: "practice" });
+      await saveProgress(c, open.id, { "ielts-l-a1-q1": { value: "x" }, "ielts-l-a1-q2": { value: " " } }, 5);
+      const progress = (await readTestProgress(c, [LISTENING_ID, READING_GENERAL_ID]))[LISTENING_ID];
+      expect(progress.openAttempt).toMatchObject({ id: open.id, answered: 1 });
+      expect(progress.practicedParts).toEqual([2]);
+      expect((await readTestProgress(c, [READING_GENERAL_ID]))[READING_GENERAL_ID]).toEqual({ openAttempt: null, practicedParts: [], submittedCount: 0 });
+      const history = await readHistory(c);
+      expect(history).toHaveLength(1);
+      expect(history[0]).toMatchObject({ title: "Listening mẫu A · Test 1", raw_score: 10, max_score: 10, band: null });
+    } finally {
+      await u.remove();
+    }
+  });
+});

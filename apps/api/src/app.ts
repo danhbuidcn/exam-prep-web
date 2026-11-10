@@ -1,7 +1,18 @@
 import { Hono } from "hono";
+import { z } from "zod";
 import {
   addConsent,
   deleteAccount,
+  discardAttempt,
+  getAttempt,
+  listTests,
+  readHistory,
+  readResult,
+  readTestProgress,
+  saveProgress,
+  startAttempt,
+  submitAttempt,
+  testForTaking,
   getProgressSummary,
   readAiUsage,
   readAppVersion,
@@ -35,6 +46,7 @@ app.get("/app-version", async (c) => c.json(await readAppVersion()));
 
 app.use("/me/*", requireAuth);
 app.use("/ai/*", requireAuth);
+app.use("/ielts/*", requireAuth);
 
 app.get("/me", async (c) => c.json(await readProfile(c.get("user"))));
 
@@ -71,3 +83,74 @@ app.delete("/me", async (c) => {
 app.get("/me/progress", async (c) => c.json(await getProgressSummary(c.get("user"))));
 
 app.post("/ai/run", async (c) => c.json(await runPending({ max: 5 })));
+
+// ---- IELTS mock tests (S2) ----
+
+const answersSchema = z.record(
+  z.string(),
+  z.object({
+    value: z.union([z.string(), z.array(z.string())]).optional(),
+    flagged: z.boolean().optional(),
+    reason: z.enum(["time_out", "unknown_word", "trap", "paraphrase"]).optional(),
+  }),
+);
+const startSchema = z.object({
+  testId: z.string().uuid(),
+  mode: z.enum(["practice", "drill", "exam"]),
+  parts: z.array(z.number().int().min(1).max(4)).optional(),
+  feedback: z.enum(["instant", "end"]).optional(),
+});
+const progressSchema = z.object({ answers: answersSchema, elapsedSeconds: z.number().int().min(0) });
+
+async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
+  try {
+    return await req.json();
+  } catch {
+    throw new ApiError("validation_error", "Body must be JSON");
+  }
+}
+
+// List of tests with the user's progress on each (open attempt, practised parts).
+app.get("/ielts/tests", async (c) => {
+  const skill = c.req.query("skill");
+  const module = c.req.query("module");
+  if (skill && skill !== "listening" && skill !== "reading") throw new ApiError("validation_error", "skill must be listening or reading");
+  const tests = await listTests({ program: "ielts", skill, module });
+  const progress = await readTestProgress(c.get("user"), tests.map((t) => t.id));
+  return c.json({ tests: tests.map((t) => ({ ...t, progress: progress[t.id] })) });
+});
+
+app.post("/ielts/attempts", async (c) => {
+  const input = startSchema.parse(await body(c.req));
+  return c.json(await startAttempt(c.get("user"), input), 201);
+});
+
+app.get("/ielts/attempts", async (c) => c.json({ history: await readHistory(c.get("user")) }));
+
+app.get("/ielts/attempts/:id", async (c) => c.json(await getAttempt(c.get("user"), c.req.param("id"))));
+
+// The test to take. Answers are sent only when the learner chose instant feedback (never in exam mode).
+app.get("/ielts/attempts/:id/test", async (c) => {
+  const attempt = await getAttempt(c.get("user"), c.req.param("id"));
+  const reveal = attempt.feedback_mode === "instant" && attempt.mode !== "exam";
+  return c.json(await testForTaking(attempt.test_ref!, attempt.content_version!, reveal));
+});
+
+// Leaving the page: keep the answers, do not grade.
+app.put("/ielts/attempts/:id", async (c) => {
+  const { answers, elapsedSeconds } = progressSchema.parse(await body(c.req));
+  await saveProgress(c.get("user"), c.req.param("id"), answers, elapsedSeconds);
+  return c.body(null, 204);
+});
+
+app.post("/ielts/attempts/:id/submit", async (c) => {
+  const { answers, elapsedSeconds } = progressSchema.parse(await body(c.req));
+  return c.json(await submitAttempt(c.get("user"), c.req.param("id"), answers, elapsedSeconds));
+});
+
+app.delete("/ielts/attempts/:id", async (c) => {
+  await discardAttempt(c.get("user"), c.req.param("id"));
+  return c.body(null, 204);
+});
+
+app.get("/ielts/attempts/:id/result", async (c) => c.json(await readResult(c.get("user"), c.req.param("id"))));

@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
 
 ## Handoff
-Bước tiếp theo: bước 5 (API `/api/v1/ielts/...`: core service trước, rồi route). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+Bước tiếp theo: bước 6 (web F1 `/ielts/mock-tests`). API đã xong; xem lại mockup S2 + design-system trước khi vẽ. Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
 
 ## Plan
 
@@ -31,6 +31,9 @@ Bước tiếp theo: bước 5 (API `/api/v1/ielts/...`: core service trước, 
 - Cache trình duyệt (IndexedDB, service worker, manifest — bước 5b của [two-projects wip](2026-11-05-two-projects-code.md)) để sau. S2 dùng cache server + `localStorage` cho bài đang làm. Giá nếu sai: mở lại đề chậm hơn, vẫn đúng chức năng.
 - Đáp án lưu ở `localStorage`; DB ghi khi bắt đầu, khi rời trang, khi nộp (theo [db-personal.md](../docs/specs/architecture/db-personal.md)); `deadline_at` đặt ở server khi bắt đầu.
 
+- Chống xem đáp án (F4): lượt cả đề nộp mà đã có lượt khác của cùng đề nộp trong 24 giờ → có điểm thô, không band, không XP. (Spec nói "đã xem đáp án"; app chưa theo dõi lượt mở màn kết quả, nên lấy "đã nộp 1 lượt" làm dấu hiệu — vì nộp xong là thấy đáp án.) Giá nếu sai: làm lại cùng đề trong 24 giờ mất band dù chưa xem đáp án.
+- Owner nhắn giữa chừng (ảnh DailyDictation): giao diện tối giản nhất, cải thiện UI/UX. Chính tả là S3 (agent kia) nên không đụng; áp dụng cho các màn S2: ít chữ, ít nút, 1 hành động chính mỗi màn.
+
 ### Plan (mỗi nhóm xong: test + commit; tick ngay)
 - [x] 0a. Nền 2 project (rút từ [two-projects wip](2026-11-05-two-projects-code.md) bước 1–4, 6): `supabase-content/` local (cổng 5443x), `contentDb()` chỉ đọc + cache server, `ensureContentExists`, biến môi trường, test
 - [x] 0b. Cloud: tạo project `exam-prep-content` (Free, Singapore), đẩy migration, thêm biến vào Vercel (cần kiểm quyền token/hạn mức Free 2 project trước)
@@ -38,7 +41,7 @@ Bước tiếp theo: bước 5 (API `/api/v1/ielts/...`: core service trước, 
 - [x] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
 - [x] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
 - [x] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
-- [ ] 5. API `/api/v1`: danh sách đề, bắt đầu/tiếp tục/làm lại lượt, lưu đáp án (+ `deadline_at`), nộp, kết quả, nhật ký lỗi
+- [x] 5. API `/api/v1`: danh sách đề, bắt đầu/tiếp tục/làm lại lượt, lưu đáp án (+ `deadline_at`), nộp, kết quả, nhật ký lỗi
 - [ ] 6. Web F1: `/ielts/mock-tests` (5 tab, đang làm dở, hộp phạm vi, lịch sử, phân trang chung)
 - [ ] 7. Web F2 + F3: màn làm bài (đồng hồ, lưu tự động, cờ, tô sáng, ghi chú, thanh số câu, các dạng câu)
 - [ ] 8. Web F5: kết quả + xem lại (Vì sao, Chỉ chỗ đáp án, Làm lại)
@@ -57,3 +60,4 @@ Bước tiếp theo: bước 5 (API `/api/v1/ielts/...`: core service trước, 
 - 2026-11-10 12:02 · Bước 3 xong: [grade-test.ts](../packages/core/src/scoring/grade-test.ts) (`gradeAttempt` điểm từng câu + từng phần, giới hạn theo phần; `guessReason` 5 luật F7) + kiểu `TestBody`/`AttemptAnswers` ở [test-body.ts](../packages/shared/src/test-body.ts). Core 84/84, tsc sạch. Quy ước: `answers` của câu chọn-2 = 2 chữ cái đúng (mỗi chữ 1 điểm); câu thường = các cách viết được chấp nhận.
 - 2026-11-10 12:10 · **0b xong** (owner cấp token mới, thấy `exam-prep`): tạo project `exam-prep-content` (ref `pjlqchdkfnrflnpwrdbi`, Free, Singapore, cùng tổ chức); `db push` migration `tests` OK; REST trả 200. Mật khẩu DB + khoá cloud lưu trong `apps/web/.env.local` (`SUPABASE_CONTENT_DB_PASSWORD`, `CLOUD_CONTENT_*`; không commit). Vercel Production có `CONTENT_SUPABASE_URL` + `CONTENT_SUPABASE_ANON_KEY` (khoá chỉ-đọc; khoá ghi KHÔNG đưa lên Vercel).
 - 2026-11-10 12:40 · Bước 4 xong (owner: "làm đầy đủ"): 5 đề × 40 câu tự viết, nội dung gốc (`source=original`): Listening A1, A2; Reading Academic A1, A2; Reading General A3. Viết bằng [content/scripts/ielts-tests/](../content/scripts/ielts-tests/) (tự tính số câu, id, vị trí đáp án trong bài), build ra [content/seed/ielts-tests/](../content/seed/ielts-tests/) (`npm run content:build`), nạp bằng `npm run content:seed` (+ `-- --cloud`). Kiểm tự động ([seed-tests.test.ts](../packages/core/src/content/seed-tests.test.ts)): đủ 40 câu, số câu liền nhau, id không trùng, mỗi câu có đáp án + giải thích + đoạn chứng cứ khớp bài, đáp án mẫu chấm đủ 40/40. Core 105/105. Đã nạp vào DB Nội dung local và cloud (anon đọc được 5 đề trên cloud). Audio: chưa có file, đề nghe dùng giọng trình duyệt đọc lời thoại (đã chốt).
+- 2026-11-10 13:20 · Bước 5 xong. Core: [attempts/service.ts](../packages/core/src/attempts/service.ts) (`startAttempt` tiếp tục lượt dở, hạn giờ server 32'/60', `saveProgress`, `submitAttempt` chấm + band + XP + chống xem đáp án, `discardAttempt`, `readResult`, `testForTaking` ẩn đáp án/giải thích/chứng cứ, `readTestProgress`, `readHistory`), lỗi có kiểu `NotFoundError`/`ConflictError`. API ([app.ts](../apps/api/src/app.ts)): `GET /ielts/tests`, `POST|GET /ielts/attempts`, `GET /ielts/attempts/:id` + `/test` + `/result`, `PUT` (lưu), `POST /submit`, `DELETE`; 404 khi xem lượt của người khác, 409 khi nộp 2 lần, 400 sai dữ liệu. Test: core 114/114, API 24/24 (có 4 test mới cho IELTS), tsc sạch.
