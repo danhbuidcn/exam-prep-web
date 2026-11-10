@@ -3,7 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
 import type { AttemptAnswers, ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
-import type { AttemptMode, AttemptRow, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
+import type { TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
 /**
@@ -75,3 +75,19 @@ export const discardIeltsAttempt = (id: string) => call<void>("DELETE", `/ielts/
 export const getIeltsResult = (id: string) => call<ResultDetail>("GET", `/ielts/attempts/${id}/result`);
 
 export const getIeltsHistory = () => call<{ history: HistoryItem[] }>("GET", "/ielts/attempts");
+
+export const getIeltsErrorLog = () => call<{ items: ErrorItem[] }>("GET", "/ielts/error-log");
+
+export const setIeltsReason = (attemptId: string, questionId: string, reason: string | null) =>
+  call<void>("PUT", `/ielts/attempts/${attemptId}/reason`, { questionId, reason });
+
+// ---- Exam mode ----
+
+export const getExamSeries = (module: string) => call<{ series: ExamSeries[] }>("GET", `/ielts/exam/series?module=${module}`);
+export const getOpenExam = () => call<{ open: { id: string; sectionNumber: number; sectionCount: number } | null }>("GET", "/ielts/exam/open");
+export const startExamApi = (series: string, module: string) => call<AttemptRow>("POST", "/ielts/exam", { series, module });
+export const getExamState = (id: string) => call<ExamState>("GET", `/ielts/exam/${id}`);
+export const startExamSectionApi = (id: string) => call<AttemptRow>("POST", `/ielts/exam/${id}/section`);
+export const getExamResult = (id: string) => call<ExamResult>("GET", `/ielts/exam/${id}/result`);
+
+export const getIeltsFacets = () => call<{ facets: TestFacet[] }>("GET", "/ielts/facets");

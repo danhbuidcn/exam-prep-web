@@ -8,8 +8,8 @@ export { addConsent, deleteAccount, readAiUsage, readConsents } from "./account/
 export type { ConsentState, Consents } from "./account/repo";
 export { adminContentDb, contentDb, hasContentDb } from "./content/client";
 export { ensureContentExists } from "./content/ensure-exists";
-export { clearTestCache, getTestById, listTests } from "./content/tests-repo";
-export type { TestRow, TestSummary } from "./content/tests-repo";
+export { clearTestCache, getTestById, listTestFacets, listTests } from "./content/tests-repo";
+export type { TestFacet, TestRow, TestSummary } from "./content/tests-repo";
 export * from "./scoring";
 export { gradeAttempt, guessReason } from "./scoring/grade-test";
 export type { AttemptResult, PartResult, QuestionResult } from "./scoring/grade-test";
@@ -19,3 +19,7 @@ export type { AttemptMode, AttemptRow, ResultDetail, SubmitResult } from "./atte
 export { readHistory, readTestProgress } from "./attempts/service";
 export type { HistoryItem, TestProgress } from "./attempts/service";
 export { ConflictError, NotFoundError } from "./errors";
+export { readErrorLog, setReason } from "./attempts/error-log";
+export type { ErrorItem } from "./attempts/error-log";
+export { advanceExam, findOpenExam, getExam, listExamSeries, readExamResult, startExam, startExamSection, EXAM_SECTIONS } from "./attempts/exam";
+export type { ExamResult, ExamSeries, ExamState } from "./attempts/exam";

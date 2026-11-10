@@ -4,12 +4,21 @@ import {
   addConsent,
   deleteAccount,
   discardAttempt,
+  findOpenExam,
   getAttempt,
+  getExam,
+  listExamSeries,
+  listTestFacets,
+  readExamResult,
+  startExam,
+  startExamSection,
   listTests,
+  readErrorLog,
   readHistory,
   readResult,
   readTestProgress,
   saveProgress,
+  setReason,
   startAttempt,
   submitAttempt,
   testForTaking,
@@ -120,6 +129,9 @@ app.get("/ielts/tests", async (c) => {
   return c.json({ tests: tests.map((t) => ({ ...t, progress: progress[t.id] })) });
 });
 
+// Parts of every test with their topic and question types, for the "by topic" and "by type" views.
+app.get("/ielts/facets", async (c) => c.json({ facets: await listTestFacets("ielts") }));
+
 app.post("/ielts/attempts", async (c) => {
   const input = startSchema.parse(await body(c.req));
   return c.json(await startAttempt(c.get("user"), input), 201);
@@ -154,3 +166,37 @@ app.delete("/ielts/attempts/:id", async (c) => {
 });
 
 app.get("/ielts/attempts/:id/result", async (c) => c.json(await readResult(c.get("user"), c.req.param("id"))));
+
+// Wrong and blank questions of the last 30 days, with the guessed reason.
+app.get("/ielts/error-log", async (c) => c.json({ items: await readErrorLog(c.get("user"), 30) }));
+
+// The learner changes the reason of one question; `reason: null` goes back to the guess.
+app.put("/ielts/attempts/:id/reason", async (c) => {
+  const { questionId, reason } = z
+    .object({ questionId: z.string().min(1), reason: z.enum(["time_out", "unknown_word", "trap", "paraphrase"]).nullable() })
+    .parse(await body(c.req));
+  await setReason(c.get("user"), c.req.param("id"), questionId, reason);
+  return c.body(null, 204);
+});
+
+// ---- Exam mode (F6): Listening then Reading, each with its own clock ----
+
+const moduleSchema = z.enum(["academic", "general"]);
+
+app.get("/ielts/exam/series", async (c) => {
+  const module = moduleSchema.parse(c.req.query("module") ?? "academic");
+  return c.json({ series: await listExamSeries(c.get("user"), module) });
+});
+
+app.post("/ielts/exam", async (c) => {
+  const input = z.object({ series: z.string().min(1), module: moduleSchema }).parse(await body(c.req));
+  return c.json(await startExam(c.get("user"), input), 201);
+});
+
+app.get("/ielts/exam/open", async (c) => c.json({ open: await findOpenExam(c.get("user")) }));
+
+app.get("/ielts/exam/:id", async (c) => c.json(await getExam(c.get("user"), c.req.param("id"))));
+
+app.post("/ielts/exam/:id/section", async (c) => c.json(await startExamSection(c.get("user"), c.req.param("id")), 201));
+
+app.get("/ielts/exam/:id/result", async (c) => c.json(await readExamResult(c.get("user"), c.req.param("id"))));

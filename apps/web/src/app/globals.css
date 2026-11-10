@@ -9,6 +9,8 @@
   --color-foreground: var(--foreground);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-sans);
+  --color-exam: var(--exam);
+  --color-exam-foreground: var(--exam-foreground);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-primary-text: var(--primary-text);
@@ -53,6 +55,8 @@
 }
 
 :root {
+  --exam: #3B1D6E;
+  --exam-foreground: #F5F3FF;
   --primary-text: #2B7A5C;
   --success: #15803D;
   --warning: #B45309;
@@ -93,6 +97,8 @@
 }
 
 .dark {
+  --exam: #4C2A8A;
+  --exam-foreground: #F5F3FF;
   --primary-text: #7FD1B0;
   --success: #4ADE80;
   --warning: #FBBF24;

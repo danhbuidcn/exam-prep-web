@@ -44,3 +44,37 @@ export async function getTestById(id: string, version: number): Promise<TestRow 
   cache.set(key, data as TestRow);
   return data as TestRow;
 }
+
+export type TestFacet = {
+  id: string;
+  skill: string;
+  module: string | null;
+  sections: { partNumber: number; topic: string | null; questions: number; types: Record<string, number> }[];
+};
+
+/** For each test, each part's topic and how many questions of each type it has (used by "by topic" / "by type"). */
+export async function listTestFacets(program: string): Promise<TestFacet[]> {
+  const tests = await listTests({ program });
+  const out: TestFacet[] = [];
+  for (const summary of tests) {
+    const test = await getTestById(summary.id, summary.version);
+    if (!test) continue;
+    out.push({
+      id: test.id,
+      skill: test.skill,
+      module: test.module,
+      sections: test.body.sections.map((section) => {
+        const types: Record<string, number> = {};
+        let questions = 0;
+        for (const group of section.groups)
+          for (const q of group.questions) {
+            const n = q.selectCount ?? 1;
+            types[group.type] = (types[group.type] ?? 0) + n;
+            questions += n;
+          }
+        return { partNumber: section.partNumber, topic: section.topic ?? null, questions, types };
+      }),
+    });
+  }
+  return out;
+}

@@ -35,7 +35,7 @@ describe.skipIf(!hasSupabase || !hasContent)("ielts endpoints", () => {
 
   it("lists the sample tests, filtered by skill and module", async () => {
     const all = await json(await call("GET", "/ielts/tests", tokenA));
-    expect(all.tests).toHaveLength(5);
+    expect(all.tests.filter((t: { series: string }) => t.series === "Bộ mẫu A")).toHaveLength(5);
     const reading = await json(await call("GET", "/ielts/tests?skill=reading&module=general", tokenA));
     expect(reading.tests.map((t: { title: string }) => t.title)).toEqual(["Reading General mẫu A · Test 3"]);
     expect(reading.tests[0].body).toBeUndefined();
@@ -75,5 +75,42 @@ describe.skipIf(!hasSupabase || !hasContent)("ielts endpoints", () => {
     expect((await call("POST", "/ielts/attempts", tokenA, { testId: crypto.randomUUID(), mode: "practice" })).status).toBe(404);
     expect((await call("PUT", `/ielts/attempts/${mine.id}`, tokenA, { answers: "x" })).status).toBe(400);
     expect((await call("DELETE", `/ielts/attempts/${mine.id}`, tokenA)).status).toBe(204);
+  });
+
+  it("error log lists wrong answers; the reason can be changed over the API", async () => {
+    const start = await json(await call("POST", "/ielts/attempts", tokenB, { testId: LISTENING_ID, mode: "drill", parts: [1] }));
+    await call("POST", `/ielts/attempts/${start.id}/submit`, tokenB, { answers: { "ielts-l-a1-q1": { value: "wrong" } }, elapsedSeconds: 5 });
+    const log = await json(await call("GET", "/ielts/error-log", tokenB));
+    expect(log.items).toHaveLength(10);
+    expect(log.items.find((i: { number: number }) => i.number === 1)).toMatchObject({ reason: "trap", auto: true });
+    const put = await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenB, { questionId: "ielts-l-a1-q1", reason: "paraphrase" });
+    expect(put.status).toBe(204);
+    const again = await json(await call("GET", "/ielts/error-log", tokenB));
+    expect(again.items.find((i: { number: number }) => i.number === 1)).toMatchObject({ reason: "paraphrase", auto: false });
+    expect((await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenB, { questionId: "x", reason: "nope" })).status).toBe(400);
+    expect((await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenA, { questionId: "ielts-l-a1-q1", reason: "trap" })).status).toBe(404);
+  });
+
+  it("exam mode over the API: start, section, submit, advance, result", async () => {
+    const c2 = await createTestUser();
+    const t2 = await token(c2);
+    try {
+      const series = await json(await call("GET", "/ielts/exam/series?module=academic", t2));
+      expect(series.series.find((x: { series: string }) => x.series === "Bộ mẫu A")).toMatchObject({ missing: [] });
+      const parent = await json(await call("POST", "/ielts/exam", t2, { series: "Bộ mẫu A", module: "academic" }));
+      const state = await json(await call("GET", `/ielts/exam/${parent.id}`, t2));
+      expect(state).toMatchObject({ section: "listening", sectionNumber: 1, finished: false });
+      await call("POST", `/ielts/attempts/${state.openChild.id}/submit`, t2, { answers: {}, elapsedSeconds: 1 });
+      const second = await json(await call("POST", `/ielts/exam/${parent.id}/section`, t2));
+      expect(second.skill).toBe("reading");
+      await call("POST", `/ielts/attempts/${second.id}/submit`, t2, { answers: {}, elapsedSeconds: 1 });
+      const result = await json(await call("GET", `/ielts/exam/${parent.id}/result`, t2));
+      expect(result).toMatchObject({ finished: true, overall: null });
+      expect(result.sections).toHaveLength(2);
+      expect((await call("GET", `/ielts/exam/${parent.id}`, tokenA)).status).toBe(404);
+      expect((await call("POST", "/ielts/exam", t2, { series: "Bộ mẫu A", module: "x" })).status).toBe(400);
+    } finally {
+      await c2.remove();
+    }
   });
 });

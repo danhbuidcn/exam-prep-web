@@ -6,6 +6,7 @@ import { awardXp } from "../progress/service";
 import type { XpKind } from "../progress/xp";
 import { bandForRawScore, cefrForBand, describeBand, type BandWord, type Cefr, type ReadingModule, type Skill } from "../scoring";
 import { gradeAttempt, type PartResult, type QuestionResult } from "../scoring/grade-test";
+import { advanceExam } from "./exam";
 import { ConflictError, NotFoundError } from "../errors";
 import type { UserContext } from "../user-context";
 
@@ -178,6 +179,8 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
     .select("id");
   if (error) throw error;
   if (!updated?.length) throw new ConflictError("Attempt already submitted");
+
+  if (attempt.parent_id) await advanceExam(ctx, attempt.parent_id);
 
   let xp = 0;
   if (!pending) {

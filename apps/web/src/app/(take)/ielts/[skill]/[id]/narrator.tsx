@@ -10,8 +10,11 @@ import { t, type Locale } from "@/lib/i18n";
  * Sample tests have no audio files yet, so the browser reads the transcript aloud:
  * one voice per speaker. Stops when the part changes or the page closes.
  */
-export function Narrator({ section, locale }: { section: TestSection; locale: Locale }) {
+export function Narrator({ section, locale, once = false }: { section: TestSection; locale: Locale; once?: boolean }) {
   const [playing, setPlaying] = useState(false);
+  // Exam mode: each part plays once, with no pause and no replay.
+  const [played, setPlayed] = useState<number[]>([]);
+  const done = once && played.includes(section.partNumber);
   const lines = section.transcript ?? [];
   const token = useRef(0);
 
@@ -30,6 +33,7 @@ export function Narrator({ section, locale }: { section: TestSection; locale: Lo
     const speakers = [...new Set(lines.map((l) => l.speaker))];
     const run = ++token.current;
     setPlaying(true);
+    if (once) setPlayed((cur) => [...cur, section.partNumber]);
     lines.forEach((line, index) => {
       const utterance = new SpeechSynthesisUtterance(line.text);
       utterance.lang = "en-GB";
@@ -44,9 +48,9 @@ export function Narrator({ section, locale }: { section: TestSection; locale: Lo
   };
 
   return (
-    <Button type="button" variant="outline" onClick={playing ? stop : play} className="gap-2">
+    <Button type="button" variant="outline" disabled={once && (playing || done)} onClick={playing ? stop : play} className="gap-2">
       {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-      {t(locale, playing ? "ieltsPause" : "ieltsPlay")}
+      {once ? t(locale, done || playing ? "examPlayed" : "examPlayOnce") : t(locale, playing ? "ieltsPause" : "ieltsPlay")}
     </Button>
   );
 }

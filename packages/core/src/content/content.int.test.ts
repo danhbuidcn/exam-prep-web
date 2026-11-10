@@ -61,3 +61,15 @@ describe.skipIf(!hasContentDb)("content database", () => {
     await expect(ensureContentExists("tests", randomUUID())).rejects.toThrow("Content not found");
   });
 });
+
+describe.skipIf(!hasContentDb)("test facets", () => {
+  it("gives each part's topic and question types", async () => {
+    const { listTestFacets } = await import("./tests-repo");
+    const facets = await listTestFacets("ielts");
+    const listening = facets.find((f) => f.id === "6b7731ae-691d-496a-b20d-31f171a6727a")!;
+    expect(listening.sections.map((s) => s.topic)).toEqual(["Đời sống hằng ngày", "Sức khoẻ", "Động vật & Thiên nhiên", "Môi trường"]);
+    expect(listening.sections[0]).toMatchObject({ partNumber: 1, questions: 10, types: { note_completion: 10 } });
+    expect(listening.sections[1].types).toEqual({ multiple_choice: 5, matching: 5 });
+    expect(listening.sections[2].questions).toBe(10);
+  });
+});
