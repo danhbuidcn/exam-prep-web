@@ -1,3 +1,4 @@
+import type { TestBody } from "@exam-prep/shared";
 import { contentDb } from "./client";
 
 export type TestSummary = {
@@ -14,7 +15,7 @@ export type TestSummary = {
   question_count: number;
 };
 
-export type TestRow = TestSummary & { asset_paths: string[]; body: unknown };
+export type TestRow = TestSummary & { asset_paths: string[]; body: TestBody };
 
 const SUMMARY_COLUMNS = "id, version, program, skill, module, series, test_no, title, kind, topics, question_count";
 

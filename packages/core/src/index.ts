@@ -14,3 +14,5 @@ export * from "./scoring";
 export { gradeAttempt, guessReason } from "./scoring/grade-test";
 export type { AttemptResult, PartResult, QuestionResult } from "./scoring/grade-test";
 export { sectionText, validateTestBody } from "./content/validate-test";
+export { discardAttempt, getAttempt, readResult, saveProgress, startAttempt, submitAttempt, testForTaking } from "./attempts/service";
+export type { AttemptMode, AttemptRow, ResultDetail, SubmitResult } from "./attempts/service";
