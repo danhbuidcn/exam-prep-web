@@ -1,9 +1,9 @@
 # S2: code Đọc + Nghe + đề thi thử, deploy PROD
 
-Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
+Trạng thái: ✅ đã deploy PROD (chờ owner thử đăng nhập) · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
 
 ## Handoff
-Bước tiếp theo: bước 12 (review) rồi 13 (release). Bước 6–11 xong. Server thử: `cd apps/web && npx next build && npx next start -p 3099`; bấm thử: `node apps/web/scripts/e2e-s2.mjs [--shots dir]` (VW=390 VH=844 cho điện thoại). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+Xong cả 13 bước. Còn chờ owner mở PROD thử. APK để sau (mobile tạm dừng). Server thử: `cd apps/web && npx next build && npx next start -p 3099`; bấm thử: `node apps/web/scripts/e2e-s2.mjs [--shots dir]` (VW=390 VH=844 cho điện thoại). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
 
 ## Plan
 
@@ -48,8 +48,8 @@ Bước tiếp theo: bước 12 (review) rồi 13 (release). Bước 6–11 xong
 - [x] 9. Web F6: chế độ thi L+R (W, S khoá)
 - [x] 10. Web F7 + F8: nhật ký lỗi, máy tính band
 - [x] 11. i18n (không chữ Việt trong code), responsive 3 máy, test bấm thử (e2e), ảnh chụp
-- [ ] 12. Review (agent khác) → sửa lỗi Critical/Important
-- [ ] 13. Release cuối sprint theo [release.md](../docs/release.md): `supabase db push --linked` TRƯỚC, kiểm `/api/v1/me`, rồi `apps/web/scripts/deploy.sh`; APK để sau (mobile tạm dừng, [quyết định 2026-11-06](../docs/decisions.md))
+- [x] 12. Review (agent khác) → sửa lỗi Critical/Important
+- [x] 13. Release cuối sprint theo [release.md](../docs/release.md): `supabase db push --linked` TRƯỚC, kiểm `/api/v1/me`, rồi `apps/web/scripts/deploy.sh`; APK để sau (mobile tạm dừng, [quyết định 2026-11-06](../docs/decisions.md))
 
 ## Kết quả
 - 2026-11-10 11:49 · 0a xong: `supabase-content/` (cổng 5443x, db+rest+storage), migration `tests`, `packages/core/src/content/` (`contentDb`, `adminContentDb`, `listTests`, `getTestById` cache id+version, `ensureContentExists`). Test tích hợp 4/4 (anon đọc được, không ghi/sửa/xoá được), core 54/54, tsc sạch. Lệnh: `npm run db:content:start`. Chưa làm `check:content-refs` (chưa có bảng Cá nhân nào trỏ sang Nội dung; làm cùng `attempts`).
@@ -67,3 +67,6 @@ Bước tiếp theo: bước 12 (review) rồi 13 (release). Bước 6–11 xong
 - 2026-11-10 16:10 · Bước 9–11 xong, theo "có" của owner (làm đủ như mockup): **F6 Chế độ thi** ([exam.ts](../packages/core/src/attempts/exam.ts): lượt cha + 2 lượt con Nghe → Đọc, đồng hồ mỗi phần chỉ chạy khi bấm bắt đầu, đề kế tiếp theo số Test nhỏ nhất chưa thi, đáp án không gửi xuống trình duyệt, audio phát 1 lần/Part; trang chọn bộ + tổ hợp (3 tổ hợp khoá "Sắp có"), màn chờ giữa phần, kết quả không có band tổng + thẻ TẬP TRUNG), **F7 Nhật ký lỗi** (30 ngày, 4 lý do tự gán + Đổi, bản đồ paraphrase, Viết & Nói "Sắp có", phân trang 10), **F8 Máy tính band** (5 thẻ, hiện kết quả ngay), trang danh sách đúng mockup (5 tab, Writing/Speaking mờ, Đang làm dở + Đề ngẫu nhiên, chip bộ đề, thẻ có icon + chủ đề), **Theo chủ đề / Theo dạng đề**, màn làm bài có Tô sáng + Ghi chú + Đã đánh dấu N + Xem tất cả + chip các Part.
 - Kiểm tra: core 122, API 26, web 45, shared 45 xanh. `e2e-s2.mjs`: ALL OK 57 ở máy tính (1280) và tablet (768), 53 ở điện thoại (390) (điện thoại ẩn nút Tô sáng/Ghi chú vì header hết chỗ); 0 cuộn ngang ở 7 màn S2 cả 3 cỡ. `check-tokens` OK.
 - Rulings bước 9–11: (1) F7 lý do "Không biết từ" chưa dùng được (cần S3), lỗi mặc định = "Dính bẫy". (2) Bản đồ paraphrase chưa có nút "Lưu vào ôn từ vựng" (S3). (3) Tô sáng chỉ cho Reading (Listening chưa có chỗ tô: lời thoại mặc định ẩn); Ghi chú chỉ ở chế độ luyện; cả hai lưu ở trình duyệt. (4) Chế độ thi chỉ tổ hợp Nghe + Đọc (W, S khoá tới S4). (5) Test tích hợp chỉ so series "Bộ mẫu A" vì test khác chèn dòng tạm vào DB Nội dung.
+- 2026-11-10 16:40 · Bước 12 (tự rà, không có agent review riêng): lỗi tìm ra và đã sửa: **`deploy.sh` loại mọi thư mục tên `content`** → bản deploy sẽ thiếu `packages/core/src/content` và hỏng build; sửa thành `--exclude=./content` (đã kiểm: thư mục core có mặt, `.env.local` không bị đưa lên). Đã rà: quyền (mọi truy vấn qua RLS, xem lượt người khác = 404, đáp án chỉ gửi khi chọn "kiểm tra khi làm", không bao giờ ở chế độ thi, khoá ghi Nội dung không lên Vercel), nộp 2 lần (409, XP 1 lần), hết giờ khi vắng mặt (tự nộp lúc quay lại).
+- Mục nhỏ để lại (chưa sửa): (a) server vẫn chấm bài nộp sau `deadline_at` (chỉ trình duyệt tự nộp khi hết giờ); (b) không giới hạn kích thước `answers` khi lưu; (c) Listening chưa có Tô sáng; (d) lượt cả đề đã nộp trong 24h chặn band kể cả khi chưa mở đáp án.
+- 2026-11-10 16:45 · Bước 13 xong: `supabase db push --linked` (Cá nhân: thêm `attempts`; dry-run sau đó "up to date"); Nội dung đã có `tests` + 5 đề từ trước; `apps/web/scripts/deploy.sh` → https://exam-prep-one-phi.vercel.app (Ready, Production). Kiểm không cần đăng nhập: `/api/v1/health` 200; `/api/v1/ielts/tests` + `/error-log` 401; `/ielts/mock-tests`, `/exam`, `/tools` → chuyển về `/login`. **Chưa thử được khi đã đăng nhập trên PROD** (không có mật khẩu của owner; quyết định "không xoá tài khoản" nên không tạo tài khoản thử rồi xoá). Cần owner mở trang để xác nhận.

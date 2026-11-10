@@ -4,7 +4,9 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-10 | S2: code Đọc + Nghe + đề thi thử, deploy PROD | 🔄 đang làm (bước 0a) | [2026-11-10-s2-code-and-deploy.md](2026-11-10-s2-code-and-deploy.md) |
+| 2026-11-10 | Review UX mọi sprint: màn nào quá nhiều mục, đề xuất gọn | ✅ xong, chờ bạn chọn đề xuất | [2026-11-10-ux-review-report.md](2026-11-10-ux-review-report.md) |
+| 2026-11-10 | S4: chốt docs + mockup bấm được (Viết, Nói, chấm AI, Impromptu) | 🔄 chờ owner duyệt bước 1 | [2026-11-10-s4-docs-mockup.md](2026-11-10-s4-docs-mockup.md) |
+| 2026-11-10 | S2: code Đọc + Nghe + đề thi thử, deploy PROD | ✅ đã deploy PROD, chờ bạn thử đăng nhập | [2026-11-10-s2-code-and-deploy.md](2026-11-10-s2-code-and-deploy.md) |
 | 2026-11-10 | Sửa lỗi trang dashboard bản chạy thật (DB cloud thiếu 6 migration) | ✅ xong, chờ bạn tải lại trang | [2026-11-10-fix-prod-dashboard-error.md](2026-11-10-fix-prod-dashboard-error.md) |
 | 2026-11-10 | S3: chốt docs + mockup bấm được (Từ vựng, Ngữ pháp, Chính tả) | ✅ xong, chờ bạn xem | [2026-11-10-s3-docs-mockup.md](2026-11-10-s3-docs-mockup.md) |
 | 2026-11-06 | S2: chốt docs + mockup bấm được (Đọc, Nghe, đề thi thử) | ✅ xong, chờ bạn xem | [2026-11-06-s2-docs-mockup.md](2026-11-06-s2-docs-mockup.md) |
