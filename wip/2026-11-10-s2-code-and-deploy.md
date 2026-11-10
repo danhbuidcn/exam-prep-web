@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
 
 ## Handoff
-Bước tiếp theo: bước 2 (`packages/core/scoring`). Bước 0b bị chặn: cần owner (xem Kết quả). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+Bước tiếp theo: bước 4 (seed đề mẫu). Bước 0b bị chặn: cần owner (xem Kết quả). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
 
 ## Plan
 
@@ -35,8 +35,8 @@ Bước tiếp theo: bước 2 (`packages/core/scoring`). Bước 0b bị chặn
 - [x] 0a. Nền 2 project (rút từ [two-projects wip](2026-11-05-two-projects-code.md) bước 1–4, 6): `supabase-content/` local (cổng 5443x), `contentDb()` chỉ đọc + cache server, `ensureContentExists`, biến môi trường, test
 - [ ] 0b. Cloud: tạo project `exam-prep-content` (Free, Singapore), đẩy migration, thêm biến vào Vercel (cần kiểm quyền token/hạn mức Free 2 project trước)
 - [x] 1. Migration Nội dung: `tests` (mọi người đọc, không ai ghi qua app). Migration Cá nhân: `attempts` + RLS; test RLS (A không đọc của B, user không ghi `tests`, 2 lượt dở cùng đề → lỗi)
-- [ ] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
-- [ ] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
+- [x] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
+- [x] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
 - [ ] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
 - [ ] 5. API `/api/v1`: danh sách đề, bắt đầu/tiếp tục/làm lại lượt, lưu đáp án (+ `deadline_at`), nộp, kết quả, nhật ký lỗi
 - [ ] 6. Web F1: `/ielts/mock-tests` (5 tab, đang làm dở, hộp phạm vi, lịch sử, phân trang chung)
@@ -53,3 +53,5 @@ Bước tiếp theo: bước 2 (`packages/core/scoring`). Bước 0b bị chặn
 - 2026-11-10 11:50 · **0b bị chặn:** `SUPABASE_ACCESS_TOKEN` trên máy chỉ thấy tổ chức `daynest` (project `daynest`), không thấy project `exam-prep` (`lhgpruivqpxfnmqixtoc`). Tạo project mới bằng token này sẽ rơi vào tổ chức sai. Cần owner: tạo project `exam-prep-content` (Free, Singapore) trong đúng tài khoản, hoặc đưa token của tài khoản đó. Làm tiếp bước 1–12 ở local trong lúc chờ.
 
 - 2026-11-10 11:52 · Bước 1 xong: migration Nội dung `tests` (0a) + Cá nhân `attempts` ([20261110000001_attempts.sql](../supabase/migrations/20261110000001_attempts.sql)); test RLS 5/5 ([attempts.int.test.ts](../packages/core/src/db/attempts.int.test.ts)): A không đọc/sửa/xoá của B, không tạo hộ B, 2 lượt dở cùng đề+chế độ → lỗi 23505, xoá user → xoá lượt. Test viết sau migration nên không có lần RED riêng.
+- 2026-11-10 12:00 · Bước 2 xong: [scoring/index.ts](../packages/core/src/scoring/index.ts) — chấm câu, bảng band L/R Academic/R General, làm tròn, CEFR, mô tả band, XP; 18 test theo DoD F4. Chống xem đáp án 24h sẽ làm ở API (cần đọc DB, bước 5).
+- 2026-11-10 12:02 · Bước 3 xong: [grade-test.ts](../packages/core/src/scoring/grade-test.ts) (`gradeAttempt` điểm từng câu + từng phần, giới hạn theo phần; `guessReason` 5 luật F7) + kiểu `TestBody`/`AttemptAnswers` ở [test-body.ts](../packages/shared/src/test-body.ts). Core 84/84, tsc sạch. Quy ước: `answers` của câu chọn-2 = 2 chữ cái đúng (mỗi chữ 1 điểm); câu thường = các cách viết được chấp nhận.
