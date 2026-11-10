@@ -1,0 +1,1281 @@
+{
+  "id": "6b7731ae-691d-496a-b20d-31f171a6727a",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu A",
+  "test_no": 1,
+  "title": "Listening mẫu A · Test 1",
+  "kind": "full",
+  "topics": [
+    "Đời sống hằng ngày",
+    "Sức khoẻ",
+    "Môi trường",
+    "Động vật & Thiên nhiên"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Joining a library",
+        "topic": "Đời sống hằng ngày",
+        "transcript": [
+          {
+            "speaker": "Clerk",
+            "text": "Good morning, Riverside Library. How can I help you?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hello. I'd like to join the library. I've just moved to the area."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Welcome to the neighbourhood. I'll take a few details. Could I have your surname, please?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "It's Hargreaves. That's H-A-R-G-R-E-A-V-E-S."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Thank you. And your address?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Flat fourteen, Linden Court, on Marsh Road."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Linden Court. Got it. And what do you do, Mr Hargreaves? We ask for an occupation."
+          },
+          {
+            "speaker": "Caller",
+            "text": "I'm a nurse at the children's hospital."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Lovely. Now, there are two kinds of membership. Single membership is for one person, and family membership covers up to four people."
+          },
+          {
+            "speaker": "Caller",
+            "text": "There are three of us at home, so I think the family one is the better choice."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Yes, that makes sense. It costs six pounds a month, and you can cancel at any time."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's cheaper than I expected. How many books can I take out?"
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Each member can borrow up to eight books at once, for three weeks."
+          },
+          {
+            "speaker": "Caller",
+            "text": "And when is the library open? I work shifts, so late opening would help."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "We close at five on most days, but on Thursdays we stay open until eight in the evening."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Perfect. Do you run any classes?"
+          },
+          {
+            "speaker": "Clerk",
+            "text": "We do. On Saturday mornings there is a free computer class for beginners, and it's very popular, so book early."
+          },
+          {
+            "speaker": "Caller",
+            "text": "I'll do that. What do I need to bring to collect the card?"
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Please bring a recent electricity bill with your address on it. Then we can print your card straight away, or it can be posted to you and arrive within three days."
+          },
+          {
+            "speaker": "Caller",
+            "text": "I'll come in tomorrow, then. Thank you very much."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-a1-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-a1-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Hargreaves"
+                ],
+                "explanation": "Người gọi đánh vần họ: H-A-R-G-R-E-A-V-E-S.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 236,
+                  "end": 255,
+                  "text": "H-A-R-G-R-E-A-V-E-S"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q2",
+                "number": 2,
+                "prompt": "Address: 14 ___ Court, Marsh Road",
+                "answers": [
+                  "Linden"
+                ],
+                "explanation": "Địa chỉ là Flat 14, Linden Court, Marsh Road.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 303,
+                  "end": 315,
+                  "text": "Linden Court"
+                },
+                "keywords": [
+                  "address"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q3",
+                "number": 3,
+                "prompt": "Occupation: ___",
+                "answers": [
+                  "nurse"
+                ],
+                "explanation": "Người gọi nói mình là y tá (nurse) ở bệnh viện nhi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 417,
+                  "end": 428,
+                  "text": "I'm a nurse"
+                },
+                "keywords": [
+                  "occupation"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q4",
+                "number": 4,
+                "prompt": "Type of membership: ___",
+                "answers": [
+                  "family"
+                ],
+                "explanation": "Cả nhà 3 người nên chọn gói gia đình (family).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 634,
+                  "end": 669,
+                  "text": "the family one is the better choice"
+                },
+                "keywords": [
+                  "membership"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q5",
+                "number": 5,
+                "prompt": "Cost per month: £ ___",
+                "answers": [
+                  "6",
+                  "six"
+                ],
+                "explanation": "Nhân viên nói giá là 6 bảng mỗi tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 704,
+                  "end": 722,
+                  "text": "six pounds a month"
+                },
+                "keywords": [
+                  "cost"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q6",
+                "number": 6,
+                "prompt": "Can borrow up to ___ books",
+                "answers": [
+                  "8",
+                  "eight"
+                ],
+                "explanation": "Mỗi thành viên mượn tối đa tám cuốn một lúc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 844,
+                  "end": 861,
+                  "text": "up to eight books"
+                },
+                "keywords": [
+                  "borrow"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q7",
+                "number": 7,
+                "prompt": "Open late until 8 pm on ___",
+                "answers": [
+                  "Thursday"
+                ],
+                "explanation": "Thư viện mở muộn đến 8 giờ tối vào thứ Năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 998,
+                  "end": 1035,
+                  "text": "on Thursdays we stay open until eight"
+                },
+                "keywords": [
+                  "late"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q8",
+                "number": 8,
+                "prompt": "Free Saturday class: ___ class",
+                "answers": [
+                  "computer"
+                ],
+                "explanation": "Lớp miễn phí sáng thứ Bảy là lớp vi tính cho người mới.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1124,
+                  "end": 1159,
+                  "text": "a free computer class for beginners"
+                },
+                "keywords": [
+                  "class"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q9",
+                "number": 9,
+                "prompt": "Bring a recent ___ bill",
+                "answers": [
+                  "electricity"
+                ],
+                "explanation": "Cần mang hoá đơn điện gần đây có địa chỉ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1273,
+                  "end": 1298,
+                  "text": "a recent electricity bill"
+                },
+                "keywords": [
+                  "bring"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q10",
+                "number": 10,
+                "prompt": "Card posted within ___ days",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Nếu gửi qua bưu điện thì thẻ đến trong vòng ba ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1398,
+                  "end": 1422,
+                  "text": "arrive within three days"
+                },
+                "keywords": [
+                  "posted"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Harbour Leisure Centre",
+        "topic": "Sức khoẻ",
+        "transcript": [
+          {
+            "speaker": "Manager",
+            "text": "Welcome to Harbour Leisure Centre. Before we start the tour, a few words about the building."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Many of you will be surprised to hear that this was a textile factory until the nineteen-eighties. We kept the old brick walls because members like the character they give."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Last year we made some changes. Most of them were not about getting more members. The main reason was safety: we fitted a new floor in the main hall after several people slipped on the old one."
+          },
+          {
+            "speaker": "Manager",
+            "text": "A few practical points. Parking is free for the first two hours. Lockers need a one-pound coin, which you get back, but towels are free for every member."
+          },
+          {
+            "speaker": "Manager",
+            "text": "We asked members what they like most about the centre. Many mentioned the café, and others the opening hours, but the most common answer was the temperature of the pool, which is kept at twenty-nine degrees."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Finally, our new app. It will not let you pay your fees, and it cannot show you how busy we are. What it does do is let you book classes, so you never need to queue at the desk."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Now let me tell you what happens in each room. Studio One, at the top of these stairs, is where we run the spinning classes, which are our most popular sessions."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Studio Two, next door, is for dance. We offer a different style every evening, from salsa to hip hop."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Downstairs, the sports hall is used for table tennis during the day. On weekends it's for children's parties."
+          },
+          {
+            "speaker": "Manager",
+            "text": "The upper gallery looks over the hall. It has a climbing wall, and the instructors there will help beginners."
+          },
+          {
+            "speaker": "Manager",
+            "text": "And last, the garden room, which is the quietest part of the centre. It's reserved for yoga, and phones are not allowed."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-a1-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-a1-q11",
+                "number": 11,
+                "prompt": "Before it became a leisure centre, the building was a",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "school"
+                  },
+                  {
+                    "key": "B",
+                    "text": "textile factory"
+                  },
+                  {
+                    "key": "C",
+                    "text": "warehouse"
+                  }
+                ],
+                "explanation": "Quản lý nói toà nhà từng là nhà máy dệt (textile factory).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 148,
+                  "end": 191,
+                  "text": "textile factory until the nineteen-eighties"
+                },
+                "keywords": [
+                  "building"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "before",
+                    "passage": "until the nineteen-eighties"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q12",
+                "number": 12,
+                "prompt": "The main reason for last year's changes was",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "to attract more members"
+                  },
+                  {
+                    "key": "B",
+                    "text": "to improve safety"
+                  },
+                  {
+                    "key": "C",
+                    "text": "to reduce costs"
+                  }
+                ],
+                "explanation": "Lý do chính là an toàn: thay sàn mới vì nhiều người trượt ngã.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 350,
+                  "end": 376,
+                  "text": "The main reason was safety"
+                },
+                "keywords": [
+                  "reason"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q13",
+                "number": 13,
+                "prompt": "Which of these is free for every member?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "lockers"
+                  },
+                  {
+                    "key": "B",
+                    "text": "parking for a whole day"
+                  },
+                  {
+                    "key": "C",
+                    "text": "towels"
+                  }
+                ],
+                "explanation": "Khăn tắm miễn phí; tủ khoá cần đồng 1 bảng (được trả lại); đỗ xe chỉ miễn phí 2 giờ đầu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 583,
+                  "end": 615,
+                  "text": "towels are free for every member"
+                },
+                "keywords": [
+                  "free"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q14",
+                "number": 14,
+                "prompt": "What do members like most about the centre?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the café"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the temperature of the pool"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the opening hours"
+                  }
+                ],
+                "explanation": "Café và giờ mở cửa chỉ được nhắc đến; câu trả lời phổ biến nhất là nhiệt độ hồ bơi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 732,
+                  "end": 786,
+                  "text": "the most common answer was the temperature of the pool"
+                },
+                "keywords": [
+                  "like most"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q15",
+                "number": 15,
+                "prompt": "The new app will allow members to",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "book classes"
+                  },
+                  {
+                    "key": "B",
+                    "text": "check how busy the centre is"
+                  },
+                  {
+                    "key": "C",
+                    "text": "pay their fees"
+                  }
+                ],
+                "explanation": "Ứng dụng không cho trả phí và không hiện mức đông đúc; nó cho đặt lớp.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 943,
+                  "end": 963,
+                  "text": "let you book classes"
+                },
+                "keywords": [
+                  "app"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-a1-g3",
+            "sortOrder": 3,
+            "type": "matching",
+            "instructions": "What activity takes place in each room? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "yoga"
+              },
+              {
+                "key": "B",
+                "text": "table tennis"
+              },
+              {
+                "key": "C",
+                "text": "spinning"
+              },
+              {
+                "key": "D",
+                "text": "climbing"
+              },
+              {
+                "key": "E",
+                "text": "boxing"
+              },
+              {
+                "key": "F",
+                "text": "dance"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-a1-q16",
+                "number": 16,
+                "prompt": "Studio One",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Studio One tổ chức lớp đạp xe (spinning).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1053,
+                  "end": 1129,
+                  "text": "Studio One, at the top of these stairs, is where we run the spinning classes"
+                },
+                "keywords": [
+                  "Studio One"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q17",
+                "number": 17,
+                "prompt": "Studio Two",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Studio Two dành cho khiêu vũ (dance).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1169,
+                  "end": 1204,
+                  "text": "Studio Two, next door, is for dance"
+                },
+                "keywords": [
+                  "Studio Two"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q18",
+                "number": 18,
+                "prompt": "Sports hall",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Ban ngày sảnh thể thao dùng cho bóng bàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1303,
+                  "end": 1339,
+                  "text": "used for table tennis during the day"
+                },
+                "keywords": [
+                  "hall"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q19",
+                "number": 19,
+                "prompt": "Upper gallery",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Gác trên có tường leo núi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1422,
+                  "end": 1444,
+                  "text": "It has a climbing wall"
+                },
+                "keywords": [
+                  "gallery"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q20",
+                "number": 20,
+                "prompt": "Garden room",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Phòng vườn dành cho yoga.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1563,
+                  "end": 1585,
+                  "text": "It's reserved for yoga"
+                },
+                "keywords": [
+                  "garden"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A marine biology project",
+        "topic": "Động vật & Thiên nhiên",
+        "transcript": [
+          {
+            "speaker": "Tutor",
+            "text": "Come in, Maya, Tom. You wanted to talk about your project on rock pools."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Yes. We spent two weekends on the north shore, and we collected a lot of data."
+          },
+          {
+            "speaker": "Tom",
+            "text": "The problem is that we're not sure how to organise it. We started by counting every animal in each pool."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "That's a lot of work. Why did you decide to count everything instead of sampling?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "Honestly, because the pools were small. Sampling would have given us only a handful of readings."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Fair enough. What did you find?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "The surprise was that the biggest pools did not have the most species. The pools with the most variety were the medium ones."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Interesting. Do you have an explanation?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "We think it's about the temperature. The biggest pools heated up too much in the afternoon sun, and some animals could not survive."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Good. You'll need to back that up with the temperature readings. Did you take them every hour?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Every two hours. We missed a few because the tide came in earlier than we expected."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Then say so in your report. Being honest about gaps is better than hiding them. Now, for the presentation, I'd like you to use a graph rather than a table."
+          },
+          {
+            "speaker": "Maya",
+            "text": "We thought of using photographs as well. Is that a good idea?"
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Photographs help, but only if each one makes a point. Pick two or three and explain them. Don't use them just to fill space."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Understood. We also want to compare our results with a study from another country. Where should we look?"
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Start with the university library's online database. Of the two things you could do next, read recent papers first, and only then email the authors."
+          },
+          {
+            "speaker": "Maya",
+            "text": "And what about the conclusion? Should we suggest changes to how the shore is managed?"
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Only if the data supports it. I'd rather see a short, careful conclusion than a long, ambitious one."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Then we'll finish the analysis by next Friday and send you a draft."
+          },
+          {
+            "speaker": "Tutor",
+            "text": "Do that, and book a meeting so we can go through it together. The deadline for the final version is the twentieth of June."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-a1-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-a1-q21",
+                "number": 21,
+                "prompt": "Why did Maya and Tom count every animal in the pools?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They wanted a very detailed study"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The pools were too small for sampling"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Their tutor told them to"
+                  }
+                ],
+                "explanation": "Maya nói hồ nhỏ nên lấy mẫu chỉ cho vài số liệu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 353,
+                  "end": 381,
+                  "text": "because the pools were small"
+                },
+                "keywords": [
+                  "count"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q22",
+                "number": 22,
+                "prompt": "The pools with the greatest variety of species were",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the largest"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the medium-sized ones"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the smallest"
+                  }
+                ],
+                "explanation": "Hồ cỡ vừa có nhiều loài nhất, không phải hồ lớn nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 545,
+                  "end": 597,
+                  "text": "The pools with the most variety were the medium ones"
+                },
+                "keywords": [
+                  "variety"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q23",
+                "number": 23,
+                "prompt": "What explanation do they suggest for this?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The tide covered the small pools"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Medium pools had more food"
+                  },
+                  {
+                    "key": "C",
+                    "text": "The largest pools became too hot"
+                  }
+                ],
+                "explanation": "Hồ lớn nóng lên quá mức dưới nắng chiều nên một số loài không sống được.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 679,
+                  "end": 736,
+                  "text": "The biggest pools heated up too much in the afternoon sun"
+                },
+                "keywords": [
+                  "explanation"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q24",
+                "number": 24,
+                "prompt": "Why were some temperature readings missing?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The tide arrived earlier than expected"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The thermometer broke"
+                  },
+                  {
+                    "key": "C",
+                    "text": "They forgot to take them"
+                  }
+                ],
+                "explanation": "Thủy triều lên sớm hơn dự kiến nên họ bỏ lỡ vài lần đo.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 912,
+                  "end": 953,
+                  "text": "the tide came in earlier than we expected"
+                },
+                "keywords": [
+                  "missing"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-a1-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO pieces of advice does the tutor give about the presentation?",
+            "questions": [
+              {
+                "id": "ielts-l-a1-q25",
+                "number": 25,
+                "prompt": "Advice about the presentation (1)",
+                "answers": [
+                  "B",
+                  "D"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Use a table for the main results"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Use a graph instead of a table"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Include as many photographs as possible"
+                  },
+                  {
+                    "key": "D",
+                    "text": "Explain each photograph you choose"
+                  },
+                  {
+                    "key": "E",
+                    "text": "Present the results in alphabetical order"
+                  }
+                ],
+                "explanation": "Gia sư khuyên dùng biểu đồ thay vì bảng, và chỉ chọn vài ảnh rồi giải thích từng ảnh.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1063,
+                  "end": 1110,
+                  "text": "I'd like you to use a graph rather than a table"
+                },
+                "keywords": [
+                  "presentation"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "instead of",
+                    "passage": "rather than"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-a1-g6",
+            "sortOrder": 6,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-a1-q27",
+                "number": 27,
+                "prompt": "They will compare their data with a study from another ___",
+                "answers": [
+                  "country"
+                ],
+                "explanation": "Tom muốn so sánh với nghiên cứu ở một nước khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1355,
+                  "end": 1383,
+                  "text": "a study from another country"
+                },
+                "keywords": [
+                  "study"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q28",
+                "number": 28,
+                "prompt": "They should start by using the university library's online ___",
+                "answers": [
+                  "database"
+                ],
+                "explanation": "Gia sư bảo bắt đầu từ cơ sở dữ liệu trực tuyến của thư viện.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1419,
+                  "end": 1459,
+                  "text": "the university library's online database"
+                },
+                "keywords": [
+                  "start"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q29",
+                "number": 29,
+                "prompt": "Their conclusion should be short and ___",
+                "answers": [
+                  "careful"
+                ],
+                "explanation": "Gia sư muốn kết luận ngắn và thận trọng (careful).",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1690,
+                  "end": 1717,
+                  "text": "a short, careful conclusion"
+                },
+                "keywords": [
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q30",
+                "number": 30,
+                "prompt": "The final version is due on the ___ of June",
+                "answers": [
+                  "twentieth",
+                  "20th",
+                  "20"
+                ],
+                "explanation": "Hạn nộp bản cuối là ngày 20 tháng 6.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1916,
+                  "end": 1937,
+                  "text": "the twentieth of June"
+                },
+                "keywords": [
+                  "due"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Urban beekeeping",
+        "topic": "Môi trường",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Today I'd like to talk about urban beekeeping, which has grown quickly in many cities over the last decade."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Let me begin with where the bees live. Most city hives are on rooftops, because roofs are quiet, safe from vandals, and above the height at which people walk."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "You might think the countryside is better for bees, but in fact city bees often produce more honey. The reason is the variety of flowers. Gardens, parks and balconies flower at different times, so there is food from early spring to late autumn."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In farmland, by contrast, a single crop may flower for only three weeks, and then there is nothing."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A hive in a typical city produces around twenty kilograms of honey a year, compared with about twelve in the countryside."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The honey itself is interesting. Because bees visit so many plants, urban honey has a complex flavour, and its colour changes from year to year."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "People worry about pollution, so researchers have tested city honey for heavy metals. The levels were consistently below the legal limit, which surprised many people."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "There are, however, challenges. The first is space: bees need water, and in a city the nearest source may be a fountain or a swimming pool, which can annoy neighbours."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The second challenge is disease. When hives are close together, a parasite called the varroa mite spreads easily. Beekeepers in the city therefore need to inspect their hives every week in summer."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Third, there is competition. Some cities now have so many hives that wild bees have less food. A study in one capital found that wild bee numbers fell near the busiest rooftops."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "For this reason, many city councils are now asking beekeepers to register their hives, and some limit the number allowed in each district."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "What can ordinary people do? Planting flowers that bees like, such as lavender, is the simplest way to help. You do not need to keep bees yourself."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "To conclude, urban beekeeping is a positive trend, but it works best when it is planned carefully, with the needs of wild bees in mind."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-a1-g7",
+            "sortOrder": 7,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-a1-q31",
+                "number": 31,
+                "prompt": "Most city hives are kept on ___",
+                "answers": [
+                  "rooftops"
+                ],
+                "explanation": "Phần lớn tổ ong ở thành phố đặt trên mái nhà (rooftops).",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 148,
+                  "end": 179,
+                  "text": "Most city hives are on rooftops"
+                },
+                "keywords": [
+                  "hives"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q32",
+                "number": 32,
+                "prompt": "City bees can find food from early spring to late ___",
+                "answers": [
+                  "autumn"
+                ],
+                "explanation": "Hoa nở rải rác nên có thức ăn từ đầu xuân đến cuối thu.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 480,
+                  "end": 512,
+                  "text": "from early spring to late autumn"
+                },
+                "keywords": [
+                  "food"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q33",
+                "number": 33,
+                "prompt": "A single farm crop may flower for only ___ weeks",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Một loại cây trồng ở nông trại chỉ nở hoa khoảng ba tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 570,
+                  "end": 586,
+                  "text": "only three weeks"
+                },
+                "keywords": [
+                  "crop"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q34",
+                "number": 34,
+                "prompt": "A city hive makes about ___ kg of honey a year",
+                "answers": [
+                  "20",
+                  "twenty"
+                ],
+                "explanation": "Một tổ ong thành phố cho khoảng 20 kg mỗi năm (so với 12 ở nông thôn).",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 650,
+                  "end": 689,
+                  "text": "around twenty kilograms of honey a year"
+                },
+                "keywords": [
+                  "honey"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q35",
+                "number": 35,
+                "prompt": "Urban honey's ___ changes from year to year",
+                "answers": [
+                  "colour"
+                ],
+                "explanation": "Màu mật ong thành phố thay đổi theo từng năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 846,
+                  "end": 882,
+                  "text": "its colour changes from year to year"
+                },
+                "keywords": [
+                  "colour"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q36",
+                "number": 36,
+                "prompt": "Tests found ___ metals below the legal limit",
+                "answers": [
+                  "heavy"
+                ],
+                "explanation": "Kim loại nặng trong mật ong thấp hơn giới hạn cho phép.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 935,
+                  "end": 969,
+                  "text": "tested city honey for heavy metals"
+                },
+                "keywords": [
+                  "metals"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q37",
+                "number": 37,
+                "prompt": "Bees need a source of ___ , such as a fountain",
+                "answers": [
+                  "water"
+                ],
+                "explanation": "Ong cần nước; ở thành phố có thể là đài phun nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1105,
+                  "end": 1120,
+                  "text": "bees need water"
+                },
+                "keywords": [
+                  "source"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q38",
+                "number": 38,
+                "prompt": "Beekeepers should inspect hives every ___ in summer",
+                "answers": [
+                  "week"
+                ],
+                "explanation": "Cần kiểm tra tổ ong mỗi tuần vào mùa hè để chống bọ varroa.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1377,
+                  "end": 1417,
+                  "text": "inspect their hives every week in summer"
+                },
+                "keywords": [
+                  "inspect"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q39",
+                "number": 39,
+                "prompt": "Councils ask beekeepers to ___ their hives",
+                "answers": [
+                  "register"
+                ],
+                "explanation": "Nhiều hội đồng thành phố yêu cầu đăng ký tổ ong.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1661,
+                  "end": 1684,
+                  "text": "to register their hives"
+                },
+                "keywords": [
+                  "councils"
+                ]
+              },
+              {
+                "id": "ielts-l-a1-q40",
+                "number": 40,
+                "prompt": "A simple way to help is planting ___",
+                "answers": [
+                  "lavender"
+                ],
+                "explanation": "Cách đơn giản nhất là trồng hoa mà ong thích, ví dụ oải hương (lavender).",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1801,
+                  "end": 1817,
+                  "text": "such as lavender"
+                },
+                "keywords": [
+                  "planting"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

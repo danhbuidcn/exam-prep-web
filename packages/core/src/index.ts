@@ -13,3 +13,4 @@ export type { TestRow, TestSummary } from "./content/tests-repo";
 export * from "./scoring";
 export { gradeAttempt, guessReason } from "./scoring/grade-test";
 export type { AttemptResult, PartResult, QuestionResult } from "./scoring/grade-test";
+export { sectionText, validateTestBody } from "./content/validate-test";
