@@ -40,7 +40,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Thanh bên | 256px, từ ≥ 1024px; 3 nhóm Học tập · Luyện tập · Tiện ích |
 | 768–1023px | ☰ mở sheet trái 288px |
 | < 768px | Thanh tab dưới cao 64: 4 tab (Tổng quan · Lộ trình · Đề thi thử · Từ vựng) + "Thêm" (hộp thoại giữa màn, lưới 3 cột, 4 mục) · header: chọn chương trình / `‹` · tên màn giữa · ảnh đại diện |
-| Header | Cao 56, dính đầu: ☰ (< 1024px) + IELTS/TOEIC · chuỗi, XP, cấp (ẩn < 640px) · ảnh đại diện (menu Tài khoản, Cài đặt, Đăng xuất). Không có icon ⚙ |
+| Header | Cao 56, dính đầu: ☰ (< 1024px) + chuỗi, XP, cấp (ẩn < 640px) · ảnh đại diện (menu Tài khoản, Cài đặt, Đăng xuất). Không có icon ⚙ |
 
 ## Responsive
 

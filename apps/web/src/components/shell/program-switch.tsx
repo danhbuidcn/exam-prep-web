@@ -31,7 +31,7 @@ export function ProgramSwitch({ program, locale }: { program: Program; locale: L
           }
           className={cn(
             "rounded-md px-3 py-1 font-medium uppercase transition-colors",
-            p === program ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
+            p === program ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {p}

@@ -12,6 +12,7 @@ import { setLocaleAction, setThemeAction } from "@/components/shell/actions";
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
+import { ProgramSwitch } from "@/components/shell/program-switch";
 import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "@/lib/settings";
 import { pauseStudy, saveSettings, setVoiceConsent } from "./actions";
 
@@ -59,7 +60,7 @@ function Segmented<T extends string>({ value, options, onChange, label }: { valu
           role="radio"
           aria-checked={value === v}
           onClick={() => onChange(v)}
-          className={cn("rounded-md px-3 py-1.5 text-sm transition-colors", value === v ? "bg-card font-medium text-primary shadow-sm" : "text-muted-foreground hover:text-foreground")}
+          className={cn("rounded-md px-3 py-1.5 text-sm transition-colors", value === v ? "bg-card font-medium text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground")}
         >
           {text}
         </button>
@@ -171,6 +172,9 @@ export function SettingsForm({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">{tr("settings")}</h1>
+      <Card title={tr("program")}>
+        <Row label={tr("program")}><ProgramSwitch program={program} locale={locale} /></Row>
+      </Card>
       {program === "toeic" ? [toeic, ielts] : [ielts, toeic]}
 
       <Card title={tr("settingsStudy")}>
@@ -185,7 +189,7 @@ export function SettingsForm({
         <Row label={tr("pause")}>
           {paused ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary">{tr("pausedUntil").replace("{date}", pausedUntil!)}</span>
+              <span className="rounded-full bg-primary/10 px-3 py-1 text-sm text-primary-text">{tr("pausedUntil").replace("{date}", pausedUntil!)}</span>
               <Button type="button" variant="outline" disabled={pending} onClick={() => pause(null)}>{tr("resume")}</Button>
             </div>
           ) : (

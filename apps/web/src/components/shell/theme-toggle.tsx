@@ -54,7 +54,7 @@ export function ThemeToggle({ initial, locale }: { initial: Theme; locale: Local
           }}
           className={cn(
             "rounded-md p-1.5 transition-colors",
-            theme === value ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
+            theme === value ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           <Icon className="size-4" aria-hidden />

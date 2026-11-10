@@ -25,7 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       />
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r bg-sidebar lg:block">
-        <p className="px-6 pt-5 text-lg font-semibold tracking-tight text-primary">Exam Prep</p>
+        <p className="px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">Exam Prep</p>
         <Sidebar program={program} locale={locale} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">

@@ -4,7 +4,7 @@ Thuộc: [Sprint 1](index.md).
 
 ## Mục tiêu
 
-- Có khung dùng cho mọi sprint: menu, header, đổi IELTS/TOEIC. Sáng/tối, VI/EN đổi trong Cài đặt → Giao diện.
+- Có khung dùng cho mọi sprint: menu, header. Đổi IELTS/TOEIC ở Cài đặt → Chương trình học (không có ở header). Sáng/tối, VI/EN đổi trong Cài đặt → Giao diện.
 
 ## Logic
 
@@ -17,7 +17,7 @@ Thuộc: [Sprint 1](index.md).
   - **Gia sư AI** không có mục menu: chỉ nút nổi ở góc dưới phải mọi trang ([S6 F4](../sprint-6/F4-tutor.md)); trang `/{program}/tutor` mở từ nút nổi.
   - Route không đổi: mục menu trỏ tới tab đầu; tab sau mở route cũ (ví dụ Thống kê = `/ielts/stats`, Nhật ký lỗi = `/ielts/error-log`).
 - Trang chưa làm → hiện "Sắp có".
-- Đổi IELTS/TOEIC → lưu `profiles.program`.
+- Đổi IELTS/TOEIC (ở Cài đặt → Chương trình học) → lưu `profiles.program`, rồi về Tổng quan của chương trình đó.
 - Cài đặt → Giao diện: sáng/tối lưu `user_settings.theme`, VI/EN lưu `user_settings.locale`.
 
 ## Luồng
@@ -32,6 +32,6 @@ flowchart TD
 ## Mô tả
 
 - Menu trái rộng 256px, mục đang chọn tô màu.
-- Header — Máy tính, tablet: IELTS/TOEIC · chuỗi · XP · cấp · ảnh đại diện. Không có nút VI/EN, sáng/tối. Điện thoại (< 768px): nút chọn IELTS/TOEIC (hoặc `‹` ở Cài đặt, Tài khoản) · tên màn ở giữa · ảnh đại diện; thanh tab dưới Tổng quan · Lộ trình · Đề thi thử · Từ vựng · Thêm (hộp thoại giữa màn có đủ mục). Không có icon ⚙; Cài đặt mở từ menu ảnh đại diện.
+- Header — Máy tính, tablet: chuỗi · XP · cấp · ảnh đại diện. Không có nút VI/EN, sáng/tối. Điện thoại (< 768px): `‹` ở Cài đặt, Tài khoản (các màn khác để trống) · tên màn ở giữa · ảnh đại diện; thanh tab dưới Tổng quan · Lộ trình · Đề thi thử · Từ vựng · Thêm (hộp thoại giữa màn có đủ mục). Không có icon ⚙; Cài đặt mở từ menu ảnh đại diện.
 - Menu ảnh đại diện: tên + email · Tài khoản · Cài đặt · Đăng xuất.
 - Màn hình: [screens.md](design/screens.md).

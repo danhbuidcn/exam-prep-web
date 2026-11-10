@@ -317,10 +317,9 @@
     };
     var phoneLeft = sub
       ? '<a class="ibtn back" href="#/' + S.program + '/dashboard" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a>'
-      : pickBtn('program', 'program', 'progpick');
+      : '';
     var top = '<header class="top">' +
       '<button class="ibtn burger" type="button" data-act="menu" aria-label="' + t('Mở menu') + '">' + ic('menu', 20) + '</button>' +
-      seg('progseg', [['ielts', 'IELTS'], ['toeic', 'TOEIC']], S.program, 'program') +
       '<span class="phleft">' + phoneLeft + '</span>' +
       '<span class="ttl">' + t(navLabel(active)) + '</span>' +
       '<div class="right">' +
@@ -378,7 +377,8 @@
     var goalToeic = card('target', 'Mục tiêu TOEIC', '',
       row(t('Điểm mục tiêu'), inp('toeicScore', 'number', 's', 'min="10" max="990" step="5" aria-label="' + t('Điểm mục tiêu') + '"'), '', e.toeicScore) +
       row(t('Ngày thi TOEIC'), dateField('k', 'toeicExam', d.toeicExam, { label: t('Ngày thi TOEIC'), bad: !!e.toeicExam }), '', e.toeicExam));
-    var goal = S.program === 'toeic' ? goalToeic + goalIelts : goalIelts + goalToeic;
+    var goalProg = card('target', 'Chương trình học', '', row(t('Chương trình'), segBtns([['ielts', 'IELTS'], ['toeic', 'TOEIC']], S.program, 'program')));
+    var goal = goalProg + (S.program === 'toeic' ? goalToeic + goalIelts : goalIelts + goalToeic);
     var paused = S.settings.pausedUntil && S.settings.pausedUntil > D.TODAY;
     var remind = card('bell', 'Học tập & nhắc nhở', '',
       row(t('Phút mỗi ngày'), inp('minutes', 'number', 's', 'min="15" max="240" step="5" aria-label="' + t('Phút mỗi ngày') + '"'), '', e.minutes) +
@@ -453,7 +453,7 @@
         right: '<button type="button" class="sw ' + (s.audio ? 'on' : '') + '" role="switch" aria-checked="' + !!s.audio + '" data-act="audionow" aria-label="' + t('Gửi giọng nói để AI chấm phát âm') + '"><i></i></button>' }));
     var redo = group('Làm lại kiểm tra đầu vào',
       '<a class="lrow" href="#/' + S.program + '/placement"><span class="lic">' + ic('redo', 20) + '</span><span class="lt"><span class="name">' + t('Kiểm tra đầu vào') + '</span></span>' + ic('chev', 18) + '</a>');
-    return '<div class="page lpage"><h1 class="sr">' + t('Cài đặt') + '</h1>' + (S.program === 'toeic' ? toeic + ielts : ielts + toeic) + remind + look + ai + redo + '</div>';
+    return '<div class="page lpage"><h1 class="sr">' + t('Cài đặt') + '</h1>' + group('Chương trình học', lrow('book', t('Chương trình'), labelFor('program', S.program), 'data-act="pick" data-scope="program" data-k="program" aria-haspopup="listbox"')) + (S.program === 'toeic' ? toeic + ielts : ielts + toeic) + remind + look + ai + redo + '</div>';
   }
   var EDITS = {
     examDate: { title: 'Ngày thi IELTS', type: 'date' },

@@ -45,7 +45,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
         <Icon className="size-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold">{test.title}</span>
+        <span className="line-clamp-2 font-semibold">{test.title}</span>
         <span className="block text-sm text-muted-foreground">
           {fill(tr("ieltsQuestionsMinutes"), { n: test.question_count, m: MINUTES[skill] })}
           {open && ` · ${fill(tr("ieltsAnswered"), { a: open.answered, n: test.question_count })}`}

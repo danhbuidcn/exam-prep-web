@@ -63,14 +63,14 @@ function Question({
     ? <Choices q={q} value={value} selectCount={selectCount} locked={locked} onAnswer={onAnswer} />
     : group.options
       ? <OptionKeys group={group} q={q} value={value} locked={locked} onAnswer={onAnswer} compact={longLegend} />
-      : <TextInput q={q} value={typeof value === "string" ? value : ""} locked={locked} onAnswer={onAnswer} placeholder={tr("ieltsTypeAnswer")} />;
+      : <TextInput q={q} value={typeof value === "string" ? value : ""} locked={locked} onAnswer={onAnswer} />;
 
   return (
-    <li id={`q-${q.number}`} className={cn("scroll-mt-32 rounded-2xl border bg-card p-4", answer?.flagged && "border-warning")}>
+    <li id={`q-${q.number}`} className={cn("scroll-mt-32 rounded-2xl border bg-card p-4", answer?.flagged && "border-warning border-l-4")}>
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 min-w-8 items-center justify-center rounded-full bg-primary/10 px-2 text-sm font-semibold tabular-nums text-primary-text">{label}</span>
         <div className="min-w-0 flex-1 space-y-3">
-          {(q.choices || group.options || !q.prompt.includes("___")) && <p className="text-base">{q.prompt}</p>}
+          <p className="text-base">{q.prompt}</p>
           {body}
           {points !== null && (
             <div className={cn("space-y-1 rounded-xl p-3 text-sm", points === selectCount ? "bg-success/10" : "bg-destructive/10")}>
@@ -88,9 +88,10 @@ function Question({
             onClick={() => onFlag(q.id)}
             aria-pressed={!!answer?.flagged}
             aria-label={tr("ieltsFlag")}
-            className={cn("flex size-11 items-center justify-center rounded-full", answer?.flagged ? "text-warning" : "text-muted-foreground hover:text-foreground")}
+            className={cn("flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-xs", answer?.flagged ? "text-warning" : "text-muted-foreground hover:text-foreground")}
           >
-            <Flag className="size-4" aria-hidden />
+            <Flag className={cn("size-4", answer?.flagged && "fill-current")} aria-hidden />
+            <span className="hidden sm:inline">{tr("ieltsFlagShort")}</span>
           </button>
           {hasKey && !isChecked && (
             <button type="button" onClick={() => onCheck(q.id)} className="h-11 rounded-full px-3 text-xs font-medium text-primary-text">{tr("ieltsCheck")}</button>
@@ -101,29 +102,19 @@ function Question({
   );
 }
 
-function TextInput({ q, value, locked, onAnswer, placeholder }: { q: TestQuestion; value: string; locked: boolean; onAnswer: Props["onAnswer"]; placeholder: string }) {
-  const parts = q.prompt.split("___");
-  const input = (
+function TextInput({ q, value, locked, onAnswer }: { q: TestQuestion; value: string; locked: boolean; onAnswer: Props["onAnswer"] }) {
+  return (
     <input
       type="text"
       value={value}
       disabled={locked}
       onChange={(e) => onAnswer(q.id, e.target.value)}
-      placeholder={parts.length > 1 ? "" : placeholder}
       aria-label={`${q.number}`}
       autoComplete="off"
       autoCapitalize="off"
       spellCheck={false}
-      className={cn(inputClass, parts.length > 1 ? "mx-1 h-10 w-36 max-w-full align-middle" : "w-full max-w-md")}
+      className={cn(inputClass, "w-full max-w-md")}
     />
-  );
-  if (parts.length < 2) return input;
-  return (
-    <p className="text-base leading-[2.75rem]">
-      {parts[0]}
-      {input}
-      {parts.slice(1).join("___")}
-    </p>
   );
 }
 

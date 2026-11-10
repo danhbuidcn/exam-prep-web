@@ -25,7 +25,7 @@ export function LocaleToggle({ locale }: { locale: Locale }) {
           }
           className={cn(
             "rounded-md px-2 py-1 font-semibold uppercase transition-colors",
-            l === locale ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
+            l === locale ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {l}

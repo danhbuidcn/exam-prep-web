@@ -9,9 +9,11 @@ vi.mock("./actions", () => ({
   pauseStudy: (...a: unknown[]) => pauseStudy(...a),
   setVoiceConsent: vi.fn(),
 }));
-vi.mock("@/components/shell/actions", () => ({ setThemeAction: vi.fn(), setLocaleAction: vi.fn() }));
+vi.mock("@/components/shell/actions", () => ({ setThemeAction: vi.fn(), setLocaleAction: vi.fn(), setProgramAction: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+import { setProgramAction } from "@/components/shell/actions";
 import { SettingsForm } from "./settings-form";
 
 const profile = {
@@ -47,5 +49,11 @@ describe("SettingsForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "7 ngày" }));
     await waitFor(() => expect(pauseStudy).toHaveBeenCalledWith(7));
     await screen.findByText("Tạm dừng đến 2099-01-01");
+  });
+
+  it("switches the program from the Program row", async () => {
+    renderForm();
+    fireEvent.click(screen.getByRole("button", { name: "toeic" }));
+    await waitFor(() => expect(setProgramAction).toHaveBeenCalledWith("toeic"));
   });
 });

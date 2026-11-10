@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { t } from "@/lib/i18n";
 
 const beVietnam = Be_Vietnam_Pro({
-  variable: "--font-sans",
+  variable: "--font-be-vietnam",
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
 });
@@ -23,12 +23,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang="vi" className={beVietnam.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${beVietnam.variable} antialiased`}
+        className="antialiased"
       >
         {children}
         <Toaster position="top-center" />

@@ -21,7 +21,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 const pill = (active: boolean, disabled = false) =>
-  cn("rounded-full px-4 py-2 text-sm font-medium", active ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground", !disabled && !active && "hover:text-foreground", disabled && "opacity-50");
+  cn("shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium", active ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground", !disabled && !active && "hover:text-foreground", disabled && "opacity-50");
 
 export default async function MockTestsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;
@@ -42,7 +42,7 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         {tab === "tests" ? (
-          <div className="flex gap-1 rounded-full bg-muted p-1">
+          <div className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
             <Link href={href({ skill: "reading", series: undefined })} className={pill(skill === "reading")}>{tr("ieltsReading")}</Link>
             <Link href={href({ skill: "listening", series: undefined })} className={pill(skill === "listening")}>{tr("ieltsListening")}</Link>
             {(["ieltsWriting", "ieltsSpeaking"] as const).map((key) => (

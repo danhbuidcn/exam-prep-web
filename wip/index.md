@@ -4,6 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-10 | S2: giao diện web lệch mockup (màu, phông, màn làm bài Đọc) | ✅ đã sửa màu, phông, màn Đọc; chưa commit/deploy | [2026-11-10-s2-ui-vs-mockup.md](2026-11-10-s2-ui-vs-mockup.md) |
+| 2026-11-10 | S5: chốt docs + mockup bấm được (Đầu vào, Dashboard, Lộ trình, Thống kê) | ⏳ chờ bạn `ok` | [2026-11-10-s5-docs-mockup.md](2026-11-10-s5-docs-mockup.md) |
 | 2026-11-10 | Review UX mọi sprint: màn nào quá nhiều mục, đề xuất gọn | ✅ đợt 1 + 2 xong (docs, mockup, code web), chưa deploy | [2026-11-10-ux-review-report.md](2026-11-10-ux-review-report.md) |
 | 2026-11-10 | S4: chốt docs + mockup bấm được (Viết, Nói, chấm AI, Impromptu) | ✅ xong, chờ bạn xem (64 màn, 384 ảnh) | [2026-11-10-s4-docs-mockup.md](2026-11-10-s4-docs-mockup.md) |
 | 2026-11-10 | S2: code Đọc + Nghe + đề thi thử, deploy PROD | ✅ đã deploy PROD, chờ bạn thử đăng nhập | [2026-11-10-s2-code-and-deploy.md](2026-11-10-s2-code-and-deploy.md) |

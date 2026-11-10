@@ -33,7 +33,7 @@ export function PasswordForm({ locale }: { locale: Locale }) {
         <Input id="confirm" name="confirm" type="password" required minLength={8} autoComplete="new-password" className="h-10" />
       </div>
       {result.error && <p role="alert" className="text-xs text-destructive">{t(locale, result.error)}</p>}
-      {result.info && <p role="status" className="text-xs text-primary">{t(locale, result.info)}</p>}
+      {result.info && <p role="status" className="text-xs text-primary-text">{t(locale, result.info)}</p>}
       <Button type="submit" className="mt-2 h-10 self-start" disabled={pending}>{t(locale, "savePassword")}</Button>
     </form>
   );

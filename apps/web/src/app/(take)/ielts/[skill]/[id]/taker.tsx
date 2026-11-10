@@ -318,8 +318,8 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
                   aria-label={String(n)}
                   className={cn(
                     "relative flex size-9 shrink-0 items-center justify-center rounded-lg border text-sm tabular-nums",
-                    filled(q, answers[q.id]) > i ? "border-transparent bg-primary/15 text-primary-text" : "border-border text-muted-foreground",
-                    answers[q.id]?.flagged && "border-warning",
+                    filled(q, answers[q.id]) > i ? "border-primary bg-primary font-bold text-primary-foreground" : "border-input text-muted-foreground",
+                    answers[q.id]?.flagged && "after:absolute after:-right-0.5 after:-top-0.5 after:size-2 after:rounded-full after:bg-warning",
                   )}
                 >
                   {n}
@@ -383,7 +383,7 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
               <p className="text-sm font-semibold">{partName(sec)} · {fill(tr("ieltsQuestionRange"), { from: sec.questionFrom, to: sec.questionTo })}</p>
               <div className="flex flex-wrap gap-1">
                 {sec.groups.flatMap((g) => g.questions).flatMap((q) => numbersOf(q).map((n, k) => (
-                  <button key={n} type="button" onClick={() => { setDialog(null); goToPart(i); setTimeout(() => jump(q.number), 80); }} className={cn("size-9 rounded-lg border text-sm tabular-nums", filled(q, answers[q.id]) > k ? "border-transparent bg-primary/15 text-primary-text" : "border-border text-muted-foreground", answers[q.id]?.flagged && "border-warning")}>{n}</button>
+                  <button key={n} type="button" onClick={() => { setDialog(null); goToPart(i); setTimeout(() => jump(q.number), 80); }} className={cn("size-9 rounded-lg border text-sm tabular-nums", filled(q, answers[q.id]) > k ? "border-primary bg-primary font-bold text-primary-foreground" : "border-input text-muted-foreground", answers[q.id]?.flagged && "border-warning")}>{n}</button>
                 )))}
               </div>
             </div>
