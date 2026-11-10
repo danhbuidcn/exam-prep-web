@@ -1,0 +1,53 @@
+# S2: code Đọc + Nghe + đề thi thử, deploy PROD
+
+Trạng thái: 🔄 đang làm · Tạo: 2026-11-10 · Owner chọn S2 (không phải S3 trước); `ok` 2026-11-10
+
+## Handoff
+Bước tiếp theo: bước 1 (migration `attempts`). Bước 0b bị chặn: cần owner (xem Kết quả). Làm trên `main`, chỉ commit file của mình (`apps/ packages/ supabase/ content/ wip/`); agent khác đang sửa `docs/specs/sprint-3/` + `docs/release.md` — không đụng, không `git add -A`.
+
+## Plan
+
+### Input
+- Owner: "làm tiếp và deploy lên PROD" → chọn S2. Docs + mockup S2 đã xong: [sprint-2](../docs/specs/sprint-2/index.md) F1–F8, [mockup](../docs/specs/sprint-2/design/demo/index.html).
+- Agent khác đang sửa docs/mockup S3. Không đụng `docs/specs/sprint-3/` và `docs/release.md`.
+
+### Output
+- Web chạy thật trên PROD: danh sách đề, làm Listening/Reading, chấm + band, kết quả, chế độ thi (L+R), nhật ký lỗi, máy tính band.
+- DoD của [S2](../docs/specs/sprint-2/index.md#xong-khi-dod) tick hết, `npm test` + `npm run build` xanh.
+
+### Context
+- Code hiện có: S1 (đăng nhập, khảo sát, cài đặt, tài khoản). Chưa có bảng `attempts`, `tests`; chưa có nội dung đề.
+- Cloud chỉ có 1 project Supabase; [2 project](../docs/specs/architecture/two-projects.md) mới là thiết kế, code chưa làm ([wip](2026-11-05-two-projects-code.md)).
+- S2 phụ thuộc S3 ở 2 chỗ: tra từ (`words`, SRS) và "Không biết từ" (F7). Làm S2 trước S3 → 2 chỗ này làm bản rút gọn.
+- Không chép đề IELTS thật (bản quyền) → đề mẫu tự viết.
+
+### Owner đã quyết (2026-11-10)
+1. **DB: (b) tách 2 project ngay** — Cá nhân (`exam-prep`, có sẵn) + Nội dung (`exam-prep-content`, mới). `tests` nằm ở Nội dung, `attempts` ở Cá nhân.
+2. **Nội dung đề:** đề mẫu tự viết, bao nhiêu? Đề xuất **2 đề Listening + 2 đề Reading Academic + 1 Reading General** (đủ thử mọi luồng; đề thật nạp ở S8).
+3. **Audio Listening:** đề mẫu dùng giọng trình duyệt đọc lời thoại (đúng như [F2](../docs/specs/sprint-2/F2-listening.md)), không sinh file Kokoro ở S2.
+4. **Tra từ + "Không biết từ":** S2 hiện nút Lưu nhưng chỉ ghi vào danh sách tạm; lý do #2 của F7 bỏ qua tới khi có S3. Đề xuất **chấp nhận**.
+
+### Rulings (tự quyết, ghi để owner xem)
+- Cache trình duyệt (IndexedDB, service worker, manifest — bước 5b của [two-projects wip](2026-11-05-two-projects-code.md)) để sau. S2 dùng cache server + `localStorage` cho bài đang làm. Giá nếu sai: mở lại đề chậm hơn, vẫn đúng chức năng.
+- Đáp án lưu ở `localStorage`; DB ghi khi bắt đầu, khi rời trang, khi nộp (theo [db-personal.md](../docs/specs/architecture/db-personal.md)); `deadline_at` đặt ở server khi bắt đầu.
+
+### Plan (mỗi nhóm xong: test + commit; tick ngay)
+- [x] 0a. Nền 2 project (rút từ [two-projects wip](2026-11-05-two-projects-code.md) bước 1–4, 6): `supabase-content/` local (cổng 5443x), `contentDb()` chỉ đọc + cache server, `ensureContentExists`, biến môi trường, test
+- [ ] 0b. Cloud: tạo project `exam-prep-content` (Free, Singapore), đẩy migration, thêm biến vào Vercel (cần kiểm quyền token/hạn mức Free 2 project trước)
+- [ ] 1. Migration Nội dung: `tests` (mọi người đọc, không ai ghi qua app). Migration Cá nhân: `attempts` + RLS; test RLS (A không đọc của B, user không ghi `tests`, 2 lượt dở cùng đề → lỗi)
+- [ ] 2. `packages/core/scoring`: chấm câu, bảng band L/R, làm tròn, CEFR, chống xem đáp án 24h, XP — test theo DoD F4
+- [ ] 3. `packages/core`: tự gán lý do lỗi (F7), tính điểm theo phần
+- [ ] 4. Seed đề mẫu (5 đề, tự viết) + script nạp
+- [ ] 5. API `/api/v1`: danh sách đề, bắt đầu/tiếp tục/làm lại lượt, lưu đáp án (+ `deadline_at`), nộp, kết quả, nhật ký lỗi
+- [ ] 6. Web F1: `/ielts/mock-tests` (5 tab, đang làm dở, hộp phạm vi, lịch sử, phân trang chung)
+- [ ] 7. Web F2 + F3: màn làm bài (đồng hồ, lưu tự động, cờ, tô sáng, ghi chú, thanh số câu, các dạng câu)
+- [ ] 8. Web F5: kết quả + xem lại (Vì sao, Chỉ chỗ đáp án, Làm lại)
+- [ ] 9. Web F6: chế độ thi L+R (W, S khoá)
+- [ ] 10. Web F7 + F8: nhật ký lỗi, máy tính band
+- [ ] 11. i18n (không chữ Việt trong code), responsive 3 máy, test bấm thử (e2e), ảnh chụp
+- [ ] 12. Review (agent khác) → sửa lỗi Critical/Important
+- [ ] 13. Release cuối sprint theo [release.md](../docs/release.md): `supabase db push --linked` TRƯỚC, kiểm `/api/v1/me`, rồi `apps/web/scripts/deploy.sh`; APK để sau (mobile tạm dừng, [quyết định 2026-11-06](../docs/decisions.md))
+
+## Kết quả
+- 2026-11-10 11:49 · 0a xong: `supabase-content/` (cổng 5443x, db+rest+storage), migration `tests`, `packages/core/src/content/` (`contentDb`, `adminContentDb`, `listTests`, `getTestById` cache id+version, `ensureContentExists`). Test tích hợp 4/4 (anon đọc được, không ghi/sửa/xoá được), core 54/54, tsc sạch. Lệnh: `npm run db:content:start`. Chưa làm `check:content-refs` (chưa có bảng Cá nhân nào trỏ sang Nội dung; làm cùng `attempts`).
+- 2026-11-10 11:50 · **0b bị chặn:** `SUPABASE_ACCESS_TOKEN` trên máy chỉ thấy tổ chức `daynest` (project `daynest`), không thấy project `exam-prep` (`lhgpruivqpxfnmqixtoc`). Tạo project mới bằng token này sẽ rơi vào tổ chức sai. Cần owner: tạo project `exam-prep-content` (Free, Singapore) trong đúng tài khoản, hoặc đưa token của tài khoản đó. Làm tiếp bước 1–12 ở local trong lúc chờ.

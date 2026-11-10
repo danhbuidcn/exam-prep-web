@@ -6,3 +6,7 @@ export { awardXp, getProgressSummary } from "./progress/service";
 export type { UserContext } from "./user-context";
 export { addConsent, deleteAccount, readAiUsage, readConsents } from "./account/repo";
 export type { ConsentState, Consents } from "./account/repo";
+export { adminContentDb, contentDb, hasContentDb } from "./content/client";
+export { ensureContentExists } from "./content/ensure-exists";
+export { clearTestCache, getTestById, listTests } from "./content/tests-repo";
+export type { TestRow, TestSummary } from "./content/tests-repo";
