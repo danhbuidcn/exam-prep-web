@@ -6,6 +6,7 @@ import { toLocale } from "@/lib/i18n";
 import { toProgram } from "@/lib/nav";
 import { Header } from "@/components/shell/header";
 import { Sidebar } from "@/components/shell/sidebar";
+import { GroupTabs } from "@/components/shell/group-tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           locale={locale}
           theme={theme}
         />
-        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
+          <GroupTabs program={program} locale={locale} />
+          {children}
+        </main>
       </div>
     </div>
     </>

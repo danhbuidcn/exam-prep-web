@@ -228,3 +228,15 @@ i.na { background:var(--input); }
 .s3more { display:flex; justify-content:center; padding:8px 0 4px; }
 .s3more .btn { min-width:160px; }
 @container app (max-width:767px) { .s3more .btn { width:100%; } }
+.s3sub { display:inline-flex; align-self:flex-start; max-width:100%; overflow-x:auto; }
+.s3sub .segb { white-space:nowrap; flex:none; }
+.s3toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.s3toolbar .btn { display:inline-flex; align-items:center; gap:6px; }
+.s3morewrap { position:relative; }
+.s3menu { position:absolute; right:0; top:44px; z-index:5; min-width:220px; background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:0 4px 12px rgba(47,45,51,.06); padding:6px; display:flex; flex-direction:column; }
+.s3menu button { min-height:44px; padding:0 12px; text-align:left; border-radius:12px; }
+.s3menu button:hover:not(:disabled) { background:var(--secondary); }
+.s3links { margin:8px 0 16px; }
+.s3tierbtn { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 4px; text-align:left; }
+.s3tierbtn .s3h2 { margin:0; flex:1; }
+@media (max-width: 767px) { .s3toolbar .s3search { min-width:100%; } .s3menu { left:0; right:auto; max-width:calc(100vw - 48px); } }

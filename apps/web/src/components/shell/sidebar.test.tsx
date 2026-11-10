@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Sidebar } from "./sidebar";
-import { navFor } from "@/lib/nav";
+import { menuFor } from "@/lib/nav";
 import { t } from "@/lib/i18n";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar" }));
@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar" }));
 describe("Sidebar", () => {
   it("renders all IELTS labels in VI", () => {
     render(<Sidebar program="ielts" locale="vi" />);
-    for (const i of navFor("ielts")) {
+    for (const i of menuFor("ielts")) {
       expect(screen.getByText(t("vi", i.labelKey))).toBeInTheDocument();
     }
   });

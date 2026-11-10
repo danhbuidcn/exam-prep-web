@@ -15,7 +15,7 @@
   var view = Object.assign({ device: 'desktop' }, JSON.parse(localStorage.getItem(VKEY) || '{}'));
   var ui = freshUi();
   var BANDS = []; for (var b = 4; b <= 9; b += 0.5) BANDS.push(b.toFixed(1));
-  var TABS = [['dashboard', 'Tổng quan'], ['roadmap', 'Lộ trình'], ['mock-tests', 'Đề thi thử'], ['stats', 'Thống kê']];
+  var TABS = [['dashboard', 'Tổng quan'], ['roadmap', 'Lộ trình'], ['mock-tests', 'Đề thi thử'], ['vocab', 'Từ vựng']];
 
   function freshUi() {
     return { menu: false, more: false, pop: false, draft: null, errs: {}, pw: {}, pwErr: {}, auth: {}, authErr: {}, mail: null, showPw: false,
@@ -268,22 +268,38 @@
   }
 
   // ── Khung app: menu bên + header + thanh tab dưới (điện thoại) ──
+  // Mục menu có thể gom nhiều trang: it = [slug, nhãn, icon, [[slug, nhãn]…] (tab nhóm), [slug phụ]…]
+  function onItem(it, active) { return it[0] === active || (it[3] || []).some(function (m) { return m[0] === active; }) || (it[4] || []).indexOf(active) >= 0; }
+  function navItems() { var a = []; D.NAV[S.program].forEach(function (g) { g[1].forEach(function (it) { a.push(it); }); }); return a; }
+  function groupTabs(active) {
+    var it = navItems().filter(function (x) { return onItem(x, active) && x[3] && x[3].length > 1; })[0];
+    if (!it || parse().parts.length > 2) return '';
+    return '<div class="seg gtabs" role="tablist">' + it[3].map(function (m) {
+      var on = m[0] === active || (active === 'mistakes' && m[0] === 'error-log');
+      return '<a class="segb' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" href="#/' + S.program + '/' + m[0] + '">' + t(m[1]) + '</a>';
+    }).join('') + '</div>';
+  }
+  // Đặt dải tab nhóm vào trong .page (đúng lề), nếu không có .page thì đứng trước nội dung
+  function withTabs(strip, content) {
+    if (!strip) return content;
+    return /^<div class="page/.test(content) ? content.replace(/^(<div class="page[^>]*>)/, function (m) { return m + strip; }) : strip + content;
+  }
   function navHtml(active) {
     return D.NAV[S.program].map(function (g) {
       return '<p class="grp">' + t(g[0]) + '</p>' + g[1].map(function (it) {
-        return '<a href="#/' + S.program + '/' + it[0] + '" class="' + (it[0] === active ? 'on' : '') + '"' + (it[0] === active ? ' aria-current="page"' : '') + '>' + ic(it[1], 16) + '<span>' + t(it[1]) + '</span></a>';
+        return '<a href="#/' + S.program + '/' + it[0] + '" class="' + (onItem(it, active) ? 'on' : '') + '"' + (onItem(it, active) ? ' aria-current="page"' : '') + '>' + ic(it[2] || it[1], 16) + '<span>' + t(it[1]) + '</span></a>';
       }).join('');
     }).join('');
   }
   function navLabel(slug) {
     if (slug === 'settings') return 'Cài đặt'; if (slug === 'account') return 'Tài khoản'; if (slug === 'placement') return 'Kiểm tra đầu vào';
-    var l = 'Tổng quan'; D.NAV[S.program].forEach(function (g) { g[1].forEach(function (it) { if (it[0] === slug) l = it[1]; }); }); return l;
+    var l = 'Tổng quan'; D.NAV[S.program].forEach(function (g) { g[1].forEach(function (it) { if (onItem(it, slug)) l = it[1]; }); }); return l;
   }
   function moreSheet() {
     var body = D.NAV[S.program].map(function (g) {
       return '<p class="mgrp">' + t(g[0]) + '</p><div class="mgrid">' + g[1].map(function (it) {
-        var on = render.active === it[0];
-        return '<a class="mtile' + (on ? ' on' : '') + '" href="#/' + S.program + '/' + it[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="mic">' + ic(it[1], 22) + '</span><span>' + t(it[1]) + '</span></a>';
+        var on = onItem(it, render.active);
+        return '<a class="mtile' + (on ? ' on' : '') + '" href="#/' + S.program + '/' + it[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="mic">' + ic(it[2] || it[1], 22) + '</span><span>' + t(it[1]) + '</span></a>';
       }).join('') + '</div>';
     }).join('');
     return bsheet(t('Tất cả mục'), body);
@@ -319,12 +335,12 @@
     var drawer = ui.menu ? '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">' +
       '<div class="head"><p class="logo">Exam Prep</p><button type="button" class="ibtn" data-act="close" aria-label="' + t('Đóng menu') + '">' + ic('x', 20) + '</button></div>' +
       '<nav class="nav">' + navHtml(active) + '</nav></div>' : '';
-    var inTabs = TABS.some(function (x) { return x[0] === active; });
+    var inTabs = TABS.some(function (x) { return onItem(navItems().filter(function (i) { return i[0] === x[0]; })[0] || [x[0]], active); });
     var tabbar = '<nav class="tabbar" aria-label="' + t('Thanh tab') + '">' + TABS.map(function (x) {
-      var on = x[0] === active;
+      var on = onItem(navItems().filter(function (i) { return i[0] === x[0]; })[0] || [x[0]], active);
       return '<a href="#/' + S.program + '/' + x[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(x[1], 22) + '<span>' + t(x[1]) + '</span></a>';
     }).join('') + '<button type="button" data-act="more" class="' + (!inTabs && !sub ? 'on' : '') + '" aria-haspopup="dialog">' + ic('more', 22) + '<span>' + t('Thêm') + '</span></button></nav>';
-    return '<div class="shell">' + side + '<div class="col">' + top + '<main class="scroll">' + content + '</main>' + tabbar + '</div></div>' + drawer;
+    return '<div class="shell">' + side + '<div class="col">' + top + '<main class="scroll">' + withTabs(groupTabs(active), content) + '</main>' + tabbar + '</div></div>' + drawer;
   }
 
   function soon(slug) {

@@ -19,7 +19,7 @@ Thuộc: [Spec tổng](../index.md) · S5.
 | F4 | Band dự đoán | `lib/plan/band.ts` | [F4](F4-predicted-band.md) |
 | F5 | Kế hoạch hôm nay | Dashboard + Lộ trình | [F5](F5-today-plan.md) |
 | F6 | Lộ trình tuần + mốc | `/ielts/plan` | [F6](F6-weekly-plan.md) |
-| F7 | Mastery | Dashboard | [F7](F7-mastery.md) |
+| F7 | Mastery | Thống kê | [F7](F7-mastery.md) |
 | F8 | Dashboard | `/ielts/dashboard` | [F8](F8-dashboard.md) |
 | F9 | Thông báo + nhắc học | chuông header, `/notifications` | [F9](F9-notifications.md) |
 | F10 | Thống kê | `/ielts/stats` | [F10](F10-stats.md) |

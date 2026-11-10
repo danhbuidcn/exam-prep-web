@@ -4,7 +4,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`. Luật chung: 
 
 ## Mục tiêu
 
-- Tìm và lưu từ, cụm từ, ý tưởng để học. 6 tab: Thư viện · Bộ từ · Collocations · Phrasal verbs · Từ của tôi · Ý tưởng.
+- Tìm và lưu từ, cụm từ, ý tưởng để học. 3 tab: **Thư viện** (công tắc Từ · Bộ từ) · **Cụm & ý tưởng** (công tắc Collocations · Phrasal verbs · Ý tưởng) · **Từ của tôi**. Route giữ 6 giá trị `?tab=` (lib, decks, colloc, phrasal, ideas, mine); công tắc con chỉ đổi giá trị đó.
 
 ## Logic
 
@@ -34,7 +34,9 @@ flowchart TD
 
 ## Mô tả
 
-- Đầu trang (mọi tab): "Từ vựng" + khối **Ôn tập**: "Học từ mới (N)", "Bắt đầu ôn (N)", 3 cài đặt (F3), nút (?) giải thích.
+- Đầu trang (mọi tab): "Từ vựng" + 1 dải **Hôm nay**: nút chính "Bắt đầu ôn (N)" (hoặc "Học từ mới (N)" khi N ôn = 0); 2 icon nhỏ ⚙ (cài đặt, F3) và (?) giải thích. Không có nút nào khác ở đầu trang.
+- **Bộ lọc gấp sau nút "Lọc"** (Thư viện: cấp, chủ đề; các tab khác: lọc riêng của tab). Đang lọc → nút "Lọc · 2" + chip bỏ lọc. Ô tìm luôn hiện ở Thư viện.
+- "Học 10" và "Ngẫu nhiên 10" nằm trong menu "⋯" cạnh nút Lọc, không phải 2 nút to.
 - **Thẻ từ:** từ, CEFR, loại từ, IPA, nghe UK / US, định nghĩa EN, ví dụ, nghĩa VI, chủ đề, nút lưu.
 
 | Tab | Có gì |

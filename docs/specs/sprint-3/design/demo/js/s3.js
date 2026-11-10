@@ -102,19 +102,24 @@
   }
 
   // ═══ F1 · Trang Từ vựng ═══
-  var TABS = [['library', 'Thư viện'], ['decks', 'Bộ từ'], ['colloc', 'Collocations'], ['phrasal', 'Phrasal verbs'], ['mine', 'Từ của tôi'], ['ideas', 'Ý tưởng']];
+  // 3 tab nhóm; route giữ 6 giá trị ?tab= (công tắc con chỉ đổi giá trị đó)
+  var TABS = [['library', 'Thư viện', ['library', 'decks']], ['phrases', 'Cụm & ý tưởng', ['colloc', 'phrasal', 'ideas']], ['mine', 'Từ của tôi', ['mine']]];
+  var SUBS = { library: 'Từ', decks: 'Bộ từ', colloc: 'Collocations', phrasal: 'Phrasal verbs', ideas: 'Ý tưởng' };
   function vocab(q) {
     var tab = q.tab || 'library';
     if (q.q != null && u.qFrom !== q.q) { u.qFrom = q.q; u.q = q.q; }
-    var nNew = newCount(), nDue = dueCount();
-    var review = '<section class="card s3review"><div class="s3rv"><div><b>Ôn tập</b><span class="hint">' + nDue + ' thẻ đến hạn · ' + nNew + ' mục mới</span></div>' +
-      '<span class="s3rvi"><a class="ibtn s3ib" href="#/ielts/vocab?' + (tab !== 'library' ? 'tab=' + tab + '&' : '') + 'srs=set" aria-label="Cài đặt ôn tập">' + ic('gear', 18) + '</a>' +
-      '<a class="ibtn s3ib" href="#/ielts/vocab?' + (tab !== 'library' ? 'tab=' + tab + '&' : '') + 'srs=help" aria-label="Ôn tập là gì">?</a></span></div>' +
-      '<div class="s3rva"><a class="btn out sm' + (nNew ? '' : ' dis') + '" href="#/ielts/vocab/review?kind=new">Học từ mới (' + nNew + ')</a>' +
-      '<a class="btn pri sm' + (nDue ? '' : ' dis') + '" href="#/ielts/vocab/review">Bắt đầu ôn (' + nDue + ')</a></div></section>';
-    var tabs = '<nav class="seg s3tabs" aria-label="Từ vựng">' + TABS.map(function (t) { return '<a class="segb ' + (t[0] === tab ? 'on' : '') + '"' + (t[0] === tab ? ' aria-current="page"' : '') + ' href="#/ielts/vocab' + (t[0] === 'library' ? '' : '?tab=' + t[0]) + '">' + t[1] + (t[0] === 'mine' ? ' <small>' + st().mine.length + '</small>' : '') + '</a>'; }).join('') + '</nav>';
+    var nNew = newCount(), nDue = dueCount(), pre = tab !== 'library' ? 'tab=' + tab + '&' : '';
+    var today = '<section class="card s3review"><div class="s3rv"><b>Hôm nay</b><span class="hint">' + nDue + ' thẻ đến hạn · ' + nNew + ' mục mới</span></div>' +
+      '<div class="s3rva">' + (nDue || !nNew
+        ? '<a class="btn pri sm' + (nDue ? '' : ' dis') + '" href="#/ielts/vocab/review">Bắt đầu ôn (' + nDue + ')</a>'
+        : '<a class="btn pri sm" href="#/ielts/vocab/review?kind=new">Học từ mới (' + nNew + ')</a>') +
+      '<a class="ibtn s3ib" href="#/ielts/vocab?' + pre + 'srs=set" aria-label="Cài đặt ôn tập">' + ic('gear', 18) + '</a>' +
+      '<a class="ibtn s3ib" href="#/ielts/vocab?' + pre + 'srs=help" aria-label="Ôn tập là gì">?</a></div></section>';
+    var grp = TABS.filter(function (t) { return t[2].indexOf(tab) >= 0; })[0];
+    var tabs = '<nav class="seg s3tabs" aria-label="Từ vựng">' + TABS.map(function (t) { return '<a class="segb ' + (t === grp ? 'on' : '') + '"' + (t === grp ? ' aria-current="page"' : '') + ' href="#/ielts/vocab' + (t[2][0] === 'library' ? '' : '?tab=' + t[2][0]) + '">' + t[1] + (t[0] === 'mine' ? ' <small>' + st().mine.length + '</small>' : '') + '</a>'; }).join('') + '</nav>';
+    var sub = grp[2].length > 1 ? '<nav class="seg s3sub" aria-label="' + grp[1] + '">' + grp[2].map(function (k) { return '<a class="segb ' + (k === tab ? 'on' : '') + '" href="#/ielts/vocab' + (k === 'library' ? '' : '?tab=' + k) + '">' + SUBS[k] + '</a>'; }).join('') + '</nav>' : '';
     var body = tab === 'decks' ? decks() : tab === 'colloc' ? colloc(q) : tab === 'phrasal' ? phrasal() : tab === 'mine' ? myWords(q) : tab === 'ideas' ? ideas() : library();
-    return page('Từ vựng', '', review + '<div class="s3tabwrap">' + tabs + '</div>' + body);
+    return page('Từ vựng', '', today + '<div class="s3tabwrap">' + tabs + '</div>' + sub + body);
   }
   function wordCard(w) {
     var sid = st().saved[w.id];
@@ -138,10 +143,14 @@
     var tp = chips([['all', 'Tất cả chủ đề']].concat(T.TOPICS.map(function (t) { return [t, t]; })), u.topic, 'topic', 'Chủ đề');
     var search = '<label class="s3search"><input class="inp" type="search" placeholder="Tìm từ" value="' + esc(u.q || '') + '" data-sact="search" aria-label="Tìm từ"></label>';
     var pg = more(list, 'lib' + u.lv + u.topic + u.q);
-    var acts = '<div class="s2pa"><button type="button" class="btn pri sm" data-act="s3:learn10"' + (list.length ? '' : ' disabled') + '>Học 10 từ đang lọc</button><button type="button" class="btn out sm" data-act="s3:rand10"' + (list.length ? '' : ' disabled') + '>Ngẫu nhiên 10</button></div>';
+    var nf = (u.lv !== 'all' ? 1 : 0) + (u.topic !== 'all' ? 1 : 0), fopen = u.fopen || nf > 0;
+    var menu = '<span class="s3morewrap"><button type="button" class="ibtn s3ib" data-act="s3:vmenu" aria-haspopup="menu" aria-expanded="' + !!u.vmenu + '" aria-label="Thêm">' + ic('more', 18) + '</button>' +
+      (u.vmenu ? '<div class="s3menu" role="menu"><button type="button" role="menuitem" data-act="s3:learn10"' + (list.length ? '' : ' disabled') + '>Học 10 từ đang lọc</button><button type="button" role="menuitem" data-act="s3:rand10"' + (list.length ? '' : ' disabled') + '>Ngẫu nhiên 10</button></div>' : '') + '</span>';
+    var bar = '<div class="s3toolbar">' + search + '<button type="button" class="btn out sm" data-act="s3:fopen" aria-expanded="' + fopen + '">' + ic('sliders', 16) + 'Lọc' + (nf ? ' · ' + nf : '') + '</button>' + menu + '</div>';
+    var acts = '';
     var grid = list.length ? '<div class="s2grid3 s3grid">' + pg.items.map(wordCard).join('') + '</div>' + pg.bar
       : empty('Không có từ nào khớp', '<button type="button" class="btn out" data-act="s3:clearf">Xoá bộ lọc</button>');
-    return search + lv + tp + acts + grid;
+    return bar + (fopen ? lv + tp : '') + grid;
   }
   function decks() {
     var list = T.DECKS.filter(function (d) { return u.deckLv === 'all' || d.lv === u.deckLv; });
@@ -388,18 +397,27 @@
   function grammar() {
     var tps = allTopics(), total = tps.reduce(function (s, x) { return s + x.lessons; }, 0), done = tps.reduce(function (s, x) { return s + x.done; }, 0);
     var nMist = T.MISTAKES.filter(function (m, i) { return !st().fixed[i]; }).length;
-    var top = '<div class="s2two"><a class="card s3feat" href="#/ielts/grammar/check"><b>' + ic('target', 18) + 'Tìm lỗ hổng</b><span class="hint">Mỗi bài 1 câu hỏi, biết ngay cần học bài nào</span></a>' +
-      '<a class="card s3feat" href="#/ielts/grammar/mistakes"><b>' + ic('alert', 18) + 'Lỗi sai của tôi · ' + nMist + '</b><span class="hint">Luyện lại câu đã làm sai</span></a></div>';
+    var nextT = tps.filter(function (x) { return x.lessons && x.done < x.lessons; })[0];
+    var top = (done === 0 || !nextT
+      ? '<a class="card s3feat" href="#/ielts/grammar/check"><b>' + ic('target', 18) + 'Tiếp theo: Tìm lỗ hổng</b><span class="hint">Mỗi bài 1 câu hỏi, biết ngay cần học bài nào</span></a>'
+      : '<a class="card s3feat" href="#/ielts/grammar/' + nextT.id + '/' + (nextT.done + 1) + '"><b>' + ic('play', 18) + 'Tiếp theo: ' + nextT.en + ' · bài ' + (nextT.done + 1) + '</b><span class="hint">' + nextT.vi + ' · ' + nextT.done + '/' + nextT.lessons + ' bài đã xong</span></a>') +
+      '<p class="hint s3links"><a class="lnk" href="#/ielts/grammar/mistakes">Lỗi sai của tôi · ' + nMist + '</a> · <a class="lnk" href="#/ielts/grammar/check">Tìm lỗ hổng</a> · <button type="button" class="lnk" data-act="s3:gf" aria-expanded="' + !!u.gf + '">Lọc kỹ năng' + ((u.gskill || 'all') !== 'all' ? ' · 1' : '') + '</button></p>' +
+      (u.gf || (u.gskill || 'all') !== 'all' ? actSeg([['all', 'Tất cả'], ['t1', 'Writing Task 1'], ['t2', 'Writing Task 2'], ['sp', 'Speaking']], u.gskill || 'all', 'gskill') : '');
+    var curTier = Math.max(0, T.TIERS.findIndex(function (t) { return t.topics.some(function (x) { return x.lessons && x.done < x.lessons; }); }));
     var tiers = T.TIERS.map(function (t) {
       var cards = t.topics.map(function (x) {
         if (!x.lessons) return '<div class="card s3topic soon" aria-disabled="true"><b>' + x.en + '</b><span class="hint">' + x.vi + '</span>' + chip('Sắp có', '') + '</div>';
         return '<a class="card s3topic" href="#/ielts/grammar/' + x.id + '"><b>' + x.en + '</b><span class="hint">' + x.vi + ' · band ' + t.band + '</span>' + bar3(x.done, 0, x.lessons) + '<span class="hint">' + x.done + '/' + x.lessons + ' bài</span>' + (x.mastered ? chip('✓ Đã nắm', 'ok') : '') + '</a>';
       }).join('');
-      return '<section class="s3tier"><div class="s3row"><h2 class="s3h2">' + t.name + ' <span class="hint s3inline">band ' + t.band + '</span></h2></div><div class="s2grid4 s3tgrid">' + cards + '</div>' +
+      var ti = T.TIERS.indexOf(t), isOpen = u.gtier == null ? ti === curTier : u.gtier === ti;
+      var nDone = t.topics.filter(function (x) { return x.mastered; }).length;
+      var head = '<button type="button" class="s3tierbtn" data-act="s3:gtier" data-v="' + ti + '" aria-expanded="' + isOpen + '"><h2 class="s3h2">' + t.name + ' <span class="hint s3inline">band ' + t.band + '</span></h2><span class="hint">' + t.topics.length + ' chủ đề · ' + nDone + ' ✓</span>' + ic(isOpen ? 'chevu' : 'chevd', 18) + '</button>';
+      if (!isOpen) return '<section class="s3tier">' + head + '</section>';
+      return '<section class="s3tier">' + head + '<div class="s2grid4 s3tgrid">' + cards + '</div>' +
         '<div class="card s3sets"><b>Luyện tập tổng hợp</b><span class="hint">' + t.sets + ' bộ · mỗi bộ 12 câu trộn 3–4 bài · mở khi xong hết bài nguồn</span><div class="s2pa">' +
         Array.apply(null, Array(t.sets)).map(function (_, i) { return '<span class="chip">' + ic('lock', 12) + 'Bộ ' + (i + 1) + '</span>'; }).join('') + '</div></div></section>';
     }).join('');
-    return page('Ngữ pháp', '<span class="chip ok">' + done + '/' + total + ' bài đã xong</span>', top + actSeg([['all', 'Tất cả'], ['t1', 'Writing Task 1'], ['t2', 'Writing Task 2'], ['sp', 'Speaking']], u.gskill || 'all', 'gskill') + tiers);
+    return page('Ngữ pháp', '<span class="chip ok">' + done + '/' + total + ' bài đã xong</span>', top + tiers);
   }
   function topicPage(id) {
     var x = topicById(id) || topicById('present-simple');
@@ -600,7 +618,7 @@
     res.right = right; res.n = n; res.allOk = right === n; res.xp = t.firstDone.xp;
     t.graded = res;
   }
-  var SPEEDS = ['0.25', '0.5', '0.6', '0.7', '0.8', '0.9', '1', '1.1', '1.2', '1.3', '1.4', '1.5', '1.75', '2'];
+  var SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5'];
   var REPLAYS = [['0', 'Không'], ['1', '1 lần'], ['2', '2 lần'], ['3', '3 lần'], ['inf', 'Liên tục']];
   var GAPS = [['0.5', '0.5 giây'], ['1', '1 giây'], ['2', '2 giây'], ['3', '3 giây']];
   function playLabel(on) { return ic(on ? 'pause' : 'play', 18) + (on ? 'Dừng' : 'Phát'); }
@@ -689,6 +707,10 @@
       case 'more': u.shown += STEP; return A.render();
       // Thư viện
       case 'search': u.q = el.value; u.qFrom = q.q; return A.render();
+      case 'fopen': u.fopen = !(u.fopen || u.lv !== 'all' || u.topic !== 'all'); return A.render();
+      case 'gf': u.gf = !u.gf; return A.render();
+      case 'gtier': u.gtier = u.gtier === +v ? -1 : +v; return A.render();
+      case 'vmenu': u.vmenu = !u.vmenu; return A.render();
       case 'topic': u.topic = v; return A.render();
       case 'lv': u.lv = v; return A.render();
       case 'clearf': u.q = ''; u.lv = 'all'; u.topic = 'all'; u.src = 'all'; u.kind = 'all'; u.group = null; if (q.q) return A.go('/ielts/vocab' + (q.tab ? '?tab=' + q.tab : '')); return A.render();
@@ -700,6 +722,7 @@
       case 'savecol': S3.savedColloc[v] = !S3.savedColloc[v]; A.save(); A.render(); return A.toast(S3.savedColloc[v] ? 'Đã lưu vào Từ của tôi' : 'Đã bỏ lưu');
       case 'say': return speak(v, 1, k === 'US' ? 'en-US' : 'en-GB');
       case 'learn10': case 'rand10': {
+        u.vmenu = false;
         var pick = (a === 'rand10' ? libFiltered().filter(function (w) { return !S3.saved[w.id]; }).sort(function () { return 0.5 - Math.random(); }) : libFiltered()).slice(0, 10);
         pick.forEach(function (w) { if (!S3.saved[w.id]) { var id = 'n' + w.id; S3.mine.unshift({ id: id, lib: w.id, kind: 'word', src: 'library', srcTitle: 'Thư viện', due: null }); S3.saved[w.id] = id; } });
         A.save(); A.toast('Đã lưu ' + pick.length + ' từ, bắt đầu học'); u.sess = null; return A.go('/ielts/vocab/review?kind=new');

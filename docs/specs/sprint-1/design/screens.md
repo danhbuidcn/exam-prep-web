@@ -6,8 +6,8 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`.
 
 | # | Màn | Link trong demo | Có gì | Chức năng |
 | --- | --- | --- | --- | --- |
-| 1 | Khung IELTS | `#/ielts/dashboard` | Menu 16 mục, header | [F1](../F1-app-shell.md) |
-| 2 | Khung TOEIC | `#/toeic/dashboard` | Menu 14 mục | [F1](../F1-app-shell.md) |
+| 1 | Khung IELTS | `#/ielts/dashboard` | Menu 8 mục, dải tab nhóm, header | [F1](../F1-app-shell.md) |
+| 2 | Khung TOEIC | `#/toeic/dashboard` | Menu 7 mục | [F1](../F1-app-shell.md) |
 | 3 | Menu điện thoại / tablet | `#/ielts/dashboard?menu=1` | Tablet: ☰ mở menu trái. Điện thoại: thanh tab dưới + "Thêm" mở hộp thoại đủ mục | [F1](../F1-app-shell.md) |
 | 4 | Sắp có | `#/ielts/mock-tests` | "Sắp có" + "Tính năng này đang được xây dựng." | [F1](../F1-app-shell.md) |
 | 5 | Cài đặt | `#/settings` | 6 thẻ: Mục tiêu IELTS, Mục tiêu TOEIC (thẻ của chương trình đang chọn đứng trước), Học tập & nhắc nhở, Giao diện, AI, Làm lại kiểm tra đầu vào | [F2](../F2-settings.md) |

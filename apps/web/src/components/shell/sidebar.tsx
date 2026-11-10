@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navFor, type Program } from "@/lib/nav";
+import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./nav-icon";
@@ -23,7 +23,7 @@ export function Sidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const items = navFor(program);
+  const items = menuFor(program);
   return (
     <nav aria-label={t(locale, "mainNav")} className="flex flex-col gap-4 p-3">
       {GROUPS.map(([group, labelKey]) => {
@@ -35,7 +35,7 @@ export function Sidebar({
               {t(locale, labelKey)}
             </p>
             {list.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              const active = isMenuItemActive(item, pathname);
               return (
                 <Link
                   key={item.key}

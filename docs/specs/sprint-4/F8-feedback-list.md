@@ -9,7 +9,7 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback` · tab "Viết & Nói" �
 ## Logic
 
 - Chấm xong → mỗi loại lỗi trong bài cộng 1 vào `writing_speaking_mistakes` (theo người, kỹ năng, loại lỗi). 1 bài nhiều lỗi cùng loại chỉ +1.
-- Chưa có bài → hiện 2 bài mẫu (nhãn "Mẫu", đọc từ `content/seed/feedback-samples.json`). Có bài thật → ẩn mẫu.
+- Chưa có bài → hiện 2 bài mẫu (1 Viết + 1 Nói; nhãn "Mẫu", đọc từ `content/seed/feedback-samples.json`). Bấm mẫu → mở trang kết quả [F3](F3-writing-result.md) / [F5](F5-speaking-result.md), chỉ đọc. Có bài thật → ẩn mẫu.
 
 ## Luồng
 

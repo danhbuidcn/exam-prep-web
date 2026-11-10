@@ -39,7 +39,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | --- | --- |
 | Thanh bên | 256px, từ ≥ 1024px; 3 nhóm Học tập · Luyện tập · Tiện ích |
 | 768–1023px | ☰ mở sheet trái 288px |
-| < 768px | Thanh tab dưới cao 64: 4 tab + "Thêm" (hộp thoại giữa màn, lưới 3 cột) · header: chọn chương trình / `‹` · tên màn giữa · ảnh đại diện |
+| < 768px | Thanh tab dưới cao 64: 4 tab (Tổng quan · Lộ trình · Đề thi thử · Từ vựng) + "Thêm" (hộp thoại giữa màn, lưới 3 cột, 4 mục) · header: chọn chương trình / `‹` · tên màn giữa · ảnh đại diện |
 | Header | Cao 56, dính đầu: ☰ (< 1024px) + IELTS/TOEIC · chuỗi, XP, cấp (ẩn < 640px) · ảnh đại diện (menu Tài khoản, Cài đặt, Đăng xuất). Không có icon ⚙ |
 
 ## Responsive
@@ -62,6 +62,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Chip | Cao 24, bo `full`, nền `primary/10`, chữ `primary` |
 | Nút | Chính `primary` + chữ `primary-foreground` 700, cao 48 · phụ `secondary`/outline · ghost · nguy hiểm `destructive/10` |
 | Công tắc nhóm | Nền `muted`; mục chọn nền `card` + chữ `primary` |
+| Dải tab nhóm | Đầu trang của mục menu gom nhiều trang (Tổng quan · Thống kê, Chính tả · Shadowing · Phát âm…). Dùng kiểu Công tắc nhóm; tối đa 4 tab; mỗi tab là 1 route riêng; điện thoại: cuộn ngang được trong dải (trang không cuộn ngang) |
 | Vòng tiến độ | SVG 48–96, nét 6, % ở giữa |
 | Huy hiệu band | Nền màu kỹ năng 15%; band tổng nền `primary/10`; dưới sàn ghi "< 4.0" |
 | Đồng hồ | `mm:ss`; ≤ 5 phút `warning`, ≤ 1 phút `destructive` |

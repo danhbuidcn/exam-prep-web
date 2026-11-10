@@ -27,7 +27,7 @@ flowchart TD
 
 - Đầu khối: "TUẦN n · KẾ HOẠCH HẰNG NGÀY" · "Kế hoạch hôm nay" · vòng "x/y xong" · "+N tuỳ chọn". Ở `/ielts/plan` thêm "Trọng tâm {kỹ năng}".
 - Việc chưa xong đầu tiên: nhóm **"BẮT ĐẦU TỪ ĐÂY"**, nút "Bắt đầu →".
-- Thẻ việc: icon kỹ năng, tên bài, dạng đề, "≈Band x", số phút, mastery "○○ Lần đầu trong 2 ở Band X" (W/S), "Dùng các cụm này:" 2–3 chip, "Tiếp theo: {việc sau}".
+- Thẻ việc (gọn): icon kỹ năng + tên bài · số phút · "≈Band x" · nút. Bấm "Chi tiết ▾" mới hiện: dạng đề, mastery "○○ Lần đầu trong 2 ở Band X" (W/S), "Dùng các cụm này:" 2–3 chip, "Tiếp theo: {việc sau}".
 - Việc khác: "Ôn từ vựng — N từ đến hạn" · "Tìm lỗ hổng ngữ pháp" (Bắt đầu / Để sau — hiện lại sau 3 ngày) · "Nhật ký lỗi — ôn N câu sai" (khi ≥ 5 lỗi chưa ôn trong 7 ngày).
 - **Khởi động trước** (2–5 phút, trước việc W/S): khi đã lưu ≥ 5 cụm từ cùng dạng đề.
 - **Phần còn lại trong ngày (N):** việc tuỳ chọn + Làm bù, thu gọn được.

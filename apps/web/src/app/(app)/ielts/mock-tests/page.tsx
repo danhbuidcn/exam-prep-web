@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { TestFacet } from "@exam-prep/core";
-import { IeltsTabs, type IeltsTab } from "@/components/ielts-tabs";
+import { ViewTabs, type IeltsTab } from "@/components/ielts-tabs";
 import { getIeltsFacets, getIeltsHistory, getIeltsTests, getProfile, type TestWithProgress } from "@/lib/api";
 import { clock, fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
@@ -38,7 +38,21 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{title}</h1>
-        <IeltsTabs active={tab} locale={locale} />
+        <Link href="/ielts/exam" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">{tr("ieltsTabExam")}</Link>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {tab === "tests" ? (
+          <div className="flex gap-1 rounded-full bg-muted p-1">
+            <Link href={href({ skill: "reading", series: undefined })} className={pill(skill === "reading")}>{tr("ieltsReading")}</Link>
+            <Link href={href({ skill: "listening", series: undefined })} className={pill(skill === "listening")}>{tr("ieltsListening")}</Link>
+            {(["ieltsWriting", "ieltsSpeaking"] as const).map((key) => (
+              <span key={key} title={tr("ieltsSoonTab")} aria-disabled className={cn(pill(false, true), "cursor-not-allowed")}>{tr(key)}</span>
+            ))}
+          </div>
+        ) : (
+          <span />
+        )}
+        <ViewTabs active={tab} locale={locale} />
       </div>
       {tab === "history" && <History locale={locale} />}
       {tab === "topic" && <Browse by="topic" locale={locale} readingModule={readingModule} />}
@@ -56,37 +70,29 @@ async function Tests({ locale, skill, module, series, href }: { locale: Locale; 
   const resumable = tests.filter((x) => x.progress.openAttempt);
   // Random: a test never submitted first; when all are done, the first one.
   const random: TestWithProgress | undefined = tests.find((x) => x.progress.submittedCount === 0 && !x.progress.openAttempt) ?? tests.find((x) => !x.progress.openAttempt);
-  const skillName = tr(skill === "listening" ? "ieltsListening" : "ieltsReading");
 
+  const other = module === "academic" ? "general" : "academic";
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 rounded-full bg-muted p-1">
-          <Link href={href({ skill: "reading", series: undefined })} className={pill(skill === "reading")}>{tr("ieltsReading")}</Link>
-          <Link href={href({ skill: "listening", series: undefined })} className={pill(skill === "listening")}>{tr("ieltsListening")}</Link>
-          {(["ieltsWriting", "ieltsSpeaking"] as const).map((key) => (
-            <span key={key} title={tr("ieltsSoonTab")} aria-disabled className={cn(pill(false, true), "cursor-not-allowed")}>{tr(key)}</span>
-          ))}
-        </div>
-        {skill === "reading" && (
-          <div className="flex gap-1 rounded-full bg-muted p-1">
-            <Link href={href({ module: "academic", series: undefined })} className={pill(module === "academic")}>{tr("ieltsAcademic")}</Link>
-            <Link href={href({ module: "general", series: undefined })} className={pill(module === "general")}>{tr("ieltsGeneral")}</Link>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {skill === "reading" ? (
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">{tr(module === "academic" ? "ieltsAcademic" : "ieltsGeneral")}</span>
+            {" · "}
+            <Link href={href({ module: other, series: undefined })} className="text-primary-text underline-offset-2 hover:underline">{fill(tr("ieltsSwitchTo"), { name: tr(other === "academic" ? "ieltsAcademic" : "ieltsGeneral") })}</Link>
+          </p>
+        ) : (
+          <span />
         )}
+        {random && <Link href={`/ielts/${skill}/${random.id}`} className="inline-flex h-11 items-center rounded-full border px-5 text-sm font-medium hover:bg-muted">{tr("ieltsRandom")}</Link>}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {resumable.length > 0 && (
         <section className="space-y-3 rounded-3xl border bg-card p-5">
           <h2 className="text-lg font-semibold">{tr("ieltsInProgress")}</h2>
-          {resumable.length === 0 ? <p className="text-muted-foreground">{tr("ieltsNoInProgress")}</p> : resumable.map((test) => <TestCard key={test.id} test={test} locale={locale} bare />)}
+          {resumable.map((test) => <TestCard key={test.id} test={test} locale={locale} bare />)}
         </section>
-        <section className="space-y-3 rounded-3xl border bg-card p-5">
-          <h2 className="text-lg font-semibold">{tr("ieltsRandom")}</h2>
-          <p className="text-muted-foreground">{fill(tr("ieltsRandomBody"), { skill: skillName })}</p>
-          {random && <Link href={`/ielts/${skill}/${random.id}`} className="inline-flex h-12 items-center rounded-2xl bg-primary px-6 font-semibold text-primary-foreground">{tr("ieltsStart")}</Link>}
-        </section>
-      </div>
+      )}
 
       {names.length > 0 && (
         <div className="flex flex-wrap gap-2">

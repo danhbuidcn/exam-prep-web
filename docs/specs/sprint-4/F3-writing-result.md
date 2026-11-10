@@ -36,7 +36,7 @@ Trên → dưới:
 3. **4 tiêu chí** (mở/đóng): band, nhận xét, 13 điểm thành phần ("chỉ để tham khảo").
 4. **Hướng tới Band X** (X = band + 0.5): 3 việc, việc ưu tiên đứng đầu.
 5. **Phản hồi chi tiết**, tab Task · Coherence · Vocabulary · Grammar:
-   - Trái, 5 chế độ: Bản gốc · Nhận xét (tô lỗi, đánh số) · Viết lại band +1 · Dàn ý của tôi · Bài mẫu band 9 (chưa có → "Đề này chưa có bài mẫu").
+   - Trái, 5 chế độ: Bản gốc · Nhận xét (tô lỗi, đánh số) · Viết lại band +1 · Dàn ý của tôi · Bài mẫu band 9 (S4 chưa có nội dung: luôn hiện "Đề này chưa có bài mẫu"; S6 đổ bài mẫu vào).
    - Phải: band + nhận xét + lỗi (câu sai gạch đỏ → sửa xanh, vì sao).
    - Vocabulary: phân bố A1–C2; cụm dùng lặp + 2 cách thay (bấm → lưu vào Từ của tôi).
    - Grammar: chip bài ngữ pháp liên quan.

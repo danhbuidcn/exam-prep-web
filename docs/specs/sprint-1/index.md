@@ -48,7 +48,7 @@ flowchart TD
 
 ## Xong khi (DoD)
 
-- [x] `npm test` xanh: menu IELTS 16 mục, TOEIC 14 mục, link đúng `/{program}/`.
+- [x] `npm test` xanh: menu IELTS 8 mục, TOEIC 7 mục ([F1](F1-app-shell.md)); `navFor` vẫn liệt kê đủ 16 / 14 trang (cho trang "Sắp có" và app mobile), link đúng `/{program}/`.
 - [x] User mới có `profiles`; `minutes_per_day = 300` → lỗi; 2 huy hiệu cùng mã → lỗi; user A không đọc/ghi dòng user B.
 - [x] Kiểm form: phút 10 hoặc 300 → lỗi; ngày thi quá khứ → lỗi; band 6.3 → lỗi.
 - [ ] Chưa đăng nhập → `/login`; đăng ký → mail ở Mailpit; lần đầu → `/onboarding` → dashboard.

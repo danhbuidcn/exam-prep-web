@@ -1,6 +1,6 @@
 # F7 — Mastery
 
-Thuộc: [Sprint 5](index.md). Khối trên Dashboard. Code: `lib/plan/mastery.ts`.
+Thuộc: [Sprint 5](index.md). Khối trên Thống kê ([F10](F10-stats.md)). Code: `lib/plan/mastery.ts`.
 
 ## Mục tiêu
 

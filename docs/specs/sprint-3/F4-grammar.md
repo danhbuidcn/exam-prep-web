@@ -54,7 +54,7 @@ flowchart TD
 
 ## Mô tả
 
-- **Trang Ngữ pháp:** "x/N bài đã xong"; thẻ Tìm lỗ hổng ([F5](F5-grammar-check.md)); thẻ "Lỗi sai của tôi · N"; lọc Writing Task 1 · Task 2 · Speaking; 4 tầng, mỗi tầng lưới thẻ chủ đề (tên EN + VI, band, số bài, tiến độ, "✓ Đã nắm") + Luyện tập tổng hợp.
+- **Trang Ngữ pháp** (tab "Ngữ pháp"; tab kia "Bài học" = S6 F5): "x/N bài đã xong" + **1 thẻ "Tiếp theo"**: chưa làm Tìm lỗ hổng ([F5](F5-grammar-check.md)) → thẻ này; đã làm → bài kế tiếp theo bản đồ lỗ hổng. Dưới đó: dòng nhỏ "Lỗi sai của tôi · N" (link [F6](F6-grammar-mistakes.md)) và nút lọc Writing Task 1 · Task 2 · Speaking (gấp sau nút "Lọc"). Rồi 4 tầng: **chỉ tầng hiện tại mở** (tầng của bài "Tiếp theo"), 3 tầng còn lại gấp thành 1 dòng "Nền tảng · 10 chủ đề · 3/10 ✓ ▾". Mỗi tầng mở ra: lưới thẻ chủ đề (tên EN + VI, band, số bài, tiến độ, "✓ Đã nắm") + Luyện tập tổng hợp. Tầng không khoá, bấm là mở.
 - **Trang chủ đề:** danh sách bài; bài chưa có → mờ "Sắp có".
 - **Trang bài học:**
   1. Tên EN/VI, "Trọng tâm: …".

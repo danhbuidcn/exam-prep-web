@@ -94,22 +94,23 @@
   }
 
   // ═══ F1 · Danh sách đề ═══
-  // 5 tab cố định ở góc phải, giống nhau trên cả 5 trang; chỉ tab đang mở được tô
+  // "Xem theo" (Tất cả · Chủ đề · Dạng · Lịch sử) cùng hàng với tab kỹ năng; "Chế độ thi" là nút ở dòng tiêu đề
   function hubNav(on) {
-    var items = [['mock', 'Đề thi thử', '#/ielts/mock-tests'], ['exam', 'Chế độ thi', '#/ielts/exam'], ['topic', 'Theo chủ đề', '#/ielts/mock-tests?view=topic'], ['type', 'Theo dạng đề', '#/ielts/mock-tests?view=type'], ['history', 'Lịch sử', '#/ielts/mock-tests?view=history']];
-    return '<nav class="seg s2hubnav" aria-label="Đề thi thử">' + items.map(function (i) { return '<a class="segb ' + (i[0] === on ? 'on' : '') + '"' + (i[0] === on ? ' aria-current="page"' : '') + ' href="' + i[2] + '">' + i[1] + '</a>'; }).join('') + '</nav>';
+    var items = [['mock', 'Tất cả', '#/ielts/mock-tests'], ['topic', 'Theo chủ đề', '#/ielts/mock-tests?view=topic'], ['type', 'Theo dạng đề', '#/ielts/mock-tests?view=type'], ['history', 'Lịch sử', '#/ielts/mock-tests?view=history']];
+    return '<nav class="seg s2hubnav" aria-label="Xem theo"><span class="hint s2viewby">Xem theo</span>' + items.map(function (i) { return '<a class="segb ' + (i[0] === on ? 'on' : '') + '"' + (i[0] === on ? ' aria-current="page"' : '') + ' href="' + i[2] + '">' + i[1] + '</a>'; }).join('') + '</nav>';
   }
+  var EXAM_BTN = '<a class="btn pri sm" href="#/ielts/exam">Chế độ thi</a>';
   function tabKind(q) { return q.tab === 'listening' ? 'L' : q.tab === 'writing' ? 'W' : q.tab === 'speaking' ? 'S' : 'R'; }
   function hub(q) {
     var kind = tabKind(q), tab = q.tab || 'reading', st = A.S.s2;
-    var acts = hubNav('mock');
+    var acts = EXAM_BTN;
     var title = 'Đề thi thử';
-    if (q.view === 'history') return page('Lịch sử làm bài', hubNav('history'), historyView());
-    if (q.view === 'topic') return page('Luyện theo chủ đề', hubNav('topic'), topicView());
-    if (q.view === 'type') return page('Luyện theo dạng đề', hubNav('type'), typeView(kind === 'L' ? 'L' : 'R'));
+    if (q.view === 'history') return page('Lịch sử làm bài', acts, '<div class="s2bar"><span></span>' + hubNav('history') + '</div>' + historyView());
+    if (q.view === 'topic') return page('Luyện theo chủ đề', acts, '<div class="s2bar"><span></span>' + hubNav('topic') + '</div>' + topicView());
+    if (q.view === 'type') return page('Luyện theo dạng đề', acts, '<div class="s2bar"><span></span>' + hubNav('type') + '</div>' + typeView(kind === 'L' ? 'L' : 'R'));
     var tabs = linkSeg([['reading', 'Reading'], ['listening', 'Listening'], ['writing', 'Writing'], ['speaking', 'Speaking']], tab, function (k) { return '#/ielts/mock-tests?tab=' + k; });
     if (kind === 'W' || kind === 'S') {
-      return page(title, acts, '<div class="s2bar">' + tabs + '</div><div class="card s2soon"><div class="soon">' + ic('hammer', 40) + '<h2>' + SK[kind] + '</h2><p class="big">Sắp có</p><p class="desc">Tính năng này đang được xây dựng.</p></div></div>');
+      return page(title, acts, '<div class="s2bar">' + tabs + hubNav('mock') + '</div><div class="card s2soon"><div class="soon">' + ic('hammer', 40) + '<h2>' + SK[kind] + '</h2><p class="big">Sắp có</p><p class="desc">Tính năng này đang được xây dựng.</p></div></div>');
     }
     var mod = st.module || A.S.settings.module;
     var tkind = kind === 'L' ? 'L' : (mod === 'general' ? 'G' : 'R');
@@ -118,10 +119,10 @@
     var prog = p && p.skill === kind
       ? '<div class="s2prog"><div><b>' + SK[p.skill] + ' · ' + (T.SETS[p.skill][0][0]) + ' · Test ' + p.test.slice(-1) + '</b><span class="hint">Đã làm ' + p.done + '/' + p.total + ' câu</span></div>' +
         '<div class="s2pa"><a class="btn pri sm" href="#/ielts/' + (kind === 'L' ? 'listening' : 'reading') + '/m1t1">Tiếp tục</a><a class="btn out sm" href="#/ielts/mock-tests?tab=' + tab + '&redo=1">Làm lại</a></div></div>'
-      : '<p class="desc">Không có bài nào đang làm dở</p>';
-    var cardProg = '<section class="card s2c"><div class="s2ch"><h2>Đang làm dở</h2></div><div class="s2cb">' + prog + '</div></section>';
-    var cardRand = '<section class="card s2c"><div class="s2ch"><h2>Đề ngẫu nhiên</h2></div><div class="s2cb s2rand"><a class="btn pri" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + tests[tests.length > 1 ? 1 : 0].id + '">' + ic('play', 16) + 'Bắt đầu</a></div></section>';
-    var modSwitch = kind === 'R' ? '<div class="s2mod">' + actSeg([['academic', 'Academic'], ['general', 'General']], mod, 'module') + '</div>' : '';
+      : '';
+    var cardProg = prog ? '<section class="card s2c"><div class="s2ch"><h2>Đang làm dở</h2></div><div class="s2cb">' + prog + '</div></section>' : '';
+    var rand = '<a class="btn out sm" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + tests[tests.length > 1 ? 1 : 0].id + '">Đề ngẫu nhiên</a>';
+    var modLine = kind === 'R' ? '<p class="hint s2modline"><b>' + (mod === 'general' ? 'General' : 'Academic') + '</b> · <button type="button" class="lnk" data-act="s2:module" data-v="' + (mod === 'general' ? 'academic' : 'general') + '">Đổi sang ' + (mod === 'general' ? 'Academic' : 'General') + '</button></p>' : '<span></span>';
     var srcs = (T.SETS[tkind] || []);
     var cnt = tests.length, src = srcs.some(function (x) { return x[0] === u.src; }) ? u.src : 'all';
     var filt = '<div class="s2chips" role="group" aria-label="Nguồn đề"><button type="button" class="fchip' + (src === 'all' ? ' on' : '') + '" data-act="s2:src" data-v="all">Tất cả (' + cnt + ')</button>' + srcs.map(function (x) { return '<button type="button" class="fchip' + (src === x[0] ? ' on' : '') + '" data-act="s2:src" data-v="' + x[0] + '">' + x[0] + ' (' + x[1] + ')</button>'; }).join('') + '</div>';
@@ -132,7 +133,7 @@
       return '<a class="card s2test" href="#/ielts/mock-tests?tab=' + tab + '&scope=' + t.id + '"><span class="s2tk sk' + kind + '">' + (kind === 'L' ? ic('Chính tả', 18) : ic('book', 18)) + '</span>' +
         '<div class="s2tb"><b>' + t.set + ' · Test ' + t.n + '</b><span class="hint">' + (kind === 'L' ? '40 câu · 32 phút' : '40 câu · 60 phút') + '</span><span class="hint">' + t.topic + '</span>' + lab + '</div></a>';
     }).join('');
-    return page(title, acts, '<div class="s2bar">' + tabs + modSwitch + '</div><div class="s2two">' + cardProg + cardRand + '</div>' + filt + '<div class="s2grid3">' + cards + '</div>' + pgT.bar);
+    return page(title, acts, '<div class="s2bar">' + tabs + hubNav('mock') + '</div><div class="s2bar">' + modLine + rand + '</div>' + cardProg + filt + '<div class="s2grid3">' + cards + '</div>' + pgT.bar);
   }
   function topicView() {
     var pgP = paged(T.TOPICS.map(function (n, i) { return [n, i]; }), 6, 'topic');
@@ -409,7 +410,7 @@
     }).join('');
     var okc = !combo[3], info = okc ? 'Nghe + Đọc · 80 câu · ~92 phút' : 'Tổ hợp này có Viết hoặc Nói, chưa làm được.';
     var summary = '<section class="card s2c s2sum"><div class="s2cb"><p class="name">' + ex.set + ' · Academic · ' + combo[1] + '</p><p class="desc">' + info + '</p><a class="btn pri' + (okc ? '' : ' dis') + '" href="' + (okc ? '#/ielts/exam/run/e1' : '#/ielts/exam') + '">Bắt đầu thi</a></div></section>';
-    return page('Chế độ thi', hubNav('exam'),
+    return page('Chế độ thi', '<a class="btn out sm" href="#/ielts/mock-tests">← Đề thi thử</a>',
       resume + '<section class="card s2c"><div class="s2ch"><h2>1. Chọn bộ đề</h2></div><div class="s2cb s2radios" role="radiogroup">' + sets + '</div></section>' +
       '<section class="card s2c"><div class="s2ch"><h2>2. Chọn tổ hợp</h2></div><div class="s2cb s2radios" role="radiogroup">' + combos + '</div></section>' + summary +
       '<p class="hint">Chỉ có band tổng khi làm đủ 4 phần trong 1 lượt. Listening và Reading chấm ngay, không dùng lượt AI.</p>');

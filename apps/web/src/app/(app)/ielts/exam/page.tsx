@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getExamSeries, getOpenExam, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
-import { IeltsTabs } from "@/components/ielts-tabs";
 import { ExamSelect } from "./exam-select";
 
 export default async function ExamPage() {
@@ -15,7 +14,7 @@ export default async function ExamPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{tr("examTitle")}</h1>
-        <IeltsTabs active="exam" locale={locale} />
+        <Link href="/ielts/mock-tests" className="inline-flex h-11 items-center rounded-full border px-5 text-sm font-medium hover:bg-muted">← {tr("ieltsTabTests")}</Link>
       </div>
       {open && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary bg-card p-4">

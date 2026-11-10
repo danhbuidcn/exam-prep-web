@@ -396,3 +396,9 @@ button.lrow:hover, a.lrow:hover { background:color-mix(in srgb,var(--foreground)
 }
 .frame:has(.tabbar) .toasts { bottom:84px; }
 @container app (min-width:768px) { .frame:has(.tabbar) .toasts { bottom:20px; } }
+
+/* Dải tab nhóm: đầu trang của mục menu gom nhiều trang */
+.gtabs { align-self:flex-start; max-width:100%; overflow-x:auto; }
+.gtabs .segb { display:inline-flex; align-items:center; min-height:32px; padding:0 12px; border-radius:6px; font-weight:500; color:var(--muted-fg); white-space:nowrap; flex:none; }
+.gtabs .segb.on { background:var(--card); color:var(--primary-text); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+@media (max-width: 767px) { .gtabs .segb { min-height:44px; } }

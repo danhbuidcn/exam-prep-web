@@ -11,13 +11,33 @@ window.DATA = {
 
   NAV: {
     ielts: [
-      ['Học tập', [['dashboard', 'Tổng quan'], ['tutor', 'Gia sư AI'], ['roadmap', 'Lộ trình'], ['stats', 'Thống kê'], ['lessons', 'Bài học'], ['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng']]],
-      ['Luyện tập', [['mock-tests', 'Đề thi thử'], ['feedback', 'Nhận xét'], ['mistakes', 'Nhật ký lỗi'], ['dictation', 'Chính tả'], ['impromptu', 'Impromptu'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]],
-      ['Tiện ích', [['tools', 'Công cụ'], ['samples', 'Bài mẫu']]]
+      ['Học tập', [
+        ['dashboard', 'Tổng quan', 'Tổng quan', [['dashboard', 'Tổng quan'], ['stats', 'Thống kê']]],
+        ['roadmap', 'Lộ trình'],
+        ['vocab', 'Từ vựng'],
+        ['grammar', 'Ngữ pháp', 'Ngữ pháp', [['grammar', 'Ngữ pháp'], ['lessons', 'Bài học']]]
+      ]],
+      ['Luyện tập', [
+        ['mock-tests', 'Đề thi thử', 'Đề thi thử', null, ['impromptu', 'writing', 'speaking']],
+        ['dictation', 'Nghe & Nói', 'Chính tả', [['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]],
+        ['feedback', 'Nhận xét & lỗi', 'Nhận xét', [['feedback', 'Nhận xét'], ['error-log', 'Nhật ký lỗi']], ['mistakes']]
+      ]],
+      ['Tiện ích', [
+        ['samples', 'Thư viện', 'Bài mẫu', [['samples', 'Bài mẫu'], ['tools', 'Công cụ']]]
+      ]]
     ],
     toeic: [
-      ['Học tập', [['dashboard', 'Tổng quan'], ['roadmap', 'Lộ trình'], ['courses', 'Khoá học'], ['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng'], ['tutor', 'Gia sư AI'], ['stats', 'Thống kê']]],
-      ['Luyện tập', [['mock-tests', 'Đề thi thử'], ['parts', 'Luyện Part'], ['writing', 'Viết'], ['speaking', 'Nói'], ['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]]
+      ['Học tập', [
+        ['dashboard', 'Tổng quan', 'Tổng quan', [['dashboard', 'Tổng quan'], ['stats', 'Thống kê']]],
+        ['roadmap', 'Lộ trình', 'Lộ trình', [['roadmap', 'Lộ trình'], ['courses', 'Khoá học']]],
+        ['vocab', 'Từ vựng'],
+        ['grammar', 'Ngữ pháp']
+      ]],
+      ['Luyện tập', [
+        ['mock-tests', 'Đề thi thử', 'Đề thi thử', [['mock-tests', 'Đề thi'], ['parts', 'Luyện Part']]],
+        ['writing', 'Viết & Nói', 'Viết', [['writing', 'Viết'], ['speaking', 'Nói']]],
+        ['dictation', 'Nghe & Nói', 'Chính tả', [['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]]
+      ]]
     ]
   },
 

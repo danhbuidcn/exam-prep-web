@@ -69,6 +69,7 @@ flowchart TD
 
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 - [JSON kết quả chấm](design/ai-result.md)
+- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [design/demo/](design/demo/index.html) · ảnh chụp [design/screenshots/](design/screenshots/) (64 màn × 3 thiết bị × sáng/tối)
 
 ## Xong khi (DoD)
 
@@ -79,6 +80,7 @@ flowchart TD
 - [ ] Im lặng → không gọi whisper; "yes I do" → quá ngắn; tắt whisper → bài vẫn lưu.
 - [ ] Tắt gửi audio → chấm Phát âm "ước lượng từ transcript".
 - [ ] Nộp Viết / Nói → +20 XP. Tự sửa đúng hết → +10 (gõ) / +20 (nói), chỉ 1 lần.
+- [ ] Dạng Thư chỉ hiện khi bật General; tắt → ẩn.
 - [ ] 2 bài cùng 1 loại lỗi → đếm 2; 1 bài có 3 lỗi cùng loại → đếm 1.
 - [ ] User A không đọc bài, kết quả, audio của B.
 - [ ] Bấm thử đủ F1–F8: biểu đồ đúng, tải lại giữ chữ, Nói 3 part giọng thật, hết lượt AI vẫn lưu bài, "Chấm lại" chạy.

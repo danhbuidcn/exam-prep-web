@@ -11,7 +11,7 @@ Thuộc: [Sprint 4](index.md). Dùng khung Đề thi thử của S2.
 - Đề ngẫu nhiên: ưu tiên đề chưa làm.
 - Cả đề → tính band. Tick từng Task / Part → bài luyện, không tính band.
 - Hết lượt AI hôm nay → vẫn cho làm, báo "Hết lượt AI hôm nay — bài sẽ được chấm vào ngày mai".
-- **Dạng Viết (12):** Task 1: Line · Bar · Pie · Table · Map · Process · Mixed. Task 2: Opinion · Discussion · Problem–solution · Two-part · Advantages–disadvantages.
+- **Dạng Viết (12; 13 khi bật General):** Task 1: Line · Bar · Pie · Table · Map · Process · Mixed. Task 2: Opinion · Discussion · Problem–solution · Two-part · Advantages–disadvantages. Dạng **Thư** (Formal · Semi-formal · Informal) chỉ hiện khi bật General.
 - **Nói:**
   - P1, 11 chủ đề: Bản thân & nơi ở · Học tập & công việc · Truyền thông & công nghệ · Thời gian rảnh · Mua sắm & tiền · Con người & dịp lễ · Thiên nhiên & thời tiết · Du lịch · Ăn uống · Thể thao & sức khoẻ · Đời sống hằng ngày.
   - P2, 5 loại cue card: Sự kiện · Đồ vật · Địa điểm · Người · Hoạt động.

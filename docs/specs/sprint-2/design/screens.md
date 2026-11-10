@@ -6,7 +6,7 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 
 | # | Màn | Link trong demo | Có gì | Chức năng |
 | --- | --- | --- | --- | --- |
-| 1 | Danh sách đề · Reading | `#/ielts/mock-tests` | 5 tab cố định góc phải (Đề thi thử · Chế độ thi · Theo chủ đề · Theo dạng đề · Lịch sử), tab kỹ năng, Academic / General, thẻ Đang làm dở, Đề ngẫu nhiên, lọc nguồn, thẻ đề | [F1](../F1-mock-test-hub.md) |
+| 1 | Danh sách đề · Reading | `#/ielts/mock-tests` | nút Chế độ thi, 1 hàng (tab kỹ năng + Xem theo: Tất cả · Theo chủ đề · Theo dạng đề · Lịch sử), dòng "Academic · Đổi sang General", nút Đề ngẫu nhiên, thẻ Đang làm dở (chỉ khi có), lọc nguồn, thẻ đề | [F1](../F1-mock-test-hub.md) |
 | 2 | Danh sách đề · Listening | `#/ielts/mock-tests?tab=listening` | Như trên, thẻ đề "40 câu · 32 phút" | [F1](../F1-mock-test-hub.md) |
 | 3 | Hộp phạm vi | `#/ielts/mock-tests?tab=listening&scope=m1t1` | Cả đề · luyện từng Part · "✓ Đã luyện" · cách kiểm tra | [F1](../F1-mock-test-hub.md) |
 | 4 | Hộp làm lại | `#/ielts/mock-tests?redo=1` | "Giữ bài làm" / "Xoá & làm lại" | [F1](../F1-mock-test-hub.md) |

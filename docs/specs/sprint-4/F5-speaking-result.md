@@ -12,9 +12,9 @@ Mỗi câu xử lý ngay khi tải lên:
 
 | Bước | Điều kiện | Trạng thái câu | Báo |
 | --- | --- | --- | --- |
-| Kiểm im lặng | Âm lượng dưới ngưỡng | `silent` | "Không nghe thấy giọng" + Ghi lại |
-| Whisper | Không chạy | `waiting_whisper` | "Chưa chạy whisper" + lệnh chạy; bài vẫn lưu |
-| Đếm từ | < 5 từ | `too_short` | "Câu trả lời quá ngắn để chấm" + Ghi lại |
+| Kiểm im lặng | Âm lượng dưới ngưỡng | `silent` | "Không nghe thấy giọng" (hỏi Ghi lại ngay lúc ghi, xem [F4](F4-speaking.md)) |
+| Whisper | Không chạy | `waiting_whisper` | Nhãn "Chờ nhận giọng" + "Chưa chạy whisper" + lệnh chạy; bài vẫn lưu |
+| Đếm từ | < 5 từ | `too_short` | "Câu trả lời quá ngắn để chấm"; chỉ ghi "Không chấm". Nút Ghi lại ở trang kết quả chỉ có cho P2 |
 | Số đo | Còn lại | `transcribed` | — |
 
 - Số đo mỗi câu: từ/phút, số lần lặng ≥ 0,6 giây, số uh/um/er/ah, từ nối (however, because, although…), độ tin trung bình.

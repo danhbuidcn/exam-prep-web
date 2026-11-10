@@ -6,6 +6,8 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 1. Tăng số phiên bản: `version` (MAJOR.MINOR) và `versionCode` (+1 mỗi lần).
 2. Áp migration lên Supabase thật (nếu có): `npx supabase db push`.
+   - Deploy web lẻ bằng `apps/web/scripts/deploy.sh` cũng phải làm bước này trước. Quên → web mới gọi bảng chưa có → mọi trang sau đăng nhập lỗi (sự cố 2026-11-10, [wip](../wip/2026-11-10-fix-prod-dashboard-error.md)).
+   - Kiểm tra: `npx supabase db push --remote --dry-run` phải báo không còn migration nào.
 3. Commit `chore(release): v<version>`.
 4. Chạy `scripts/release.sh <version> <versionCode>` (thêm `--dry-run` để xem trước). Script làm: test → deploy web → build APK → tag + GitHub Release kèm APK → ghi `app_config`.
 5. Cài APK lên máy thật, thử nhanh.

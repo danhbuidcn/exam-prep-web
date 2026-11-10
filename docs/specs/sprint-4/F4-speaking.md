@@ -16,6 +16,7 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/speaking/[id]?parts=1,2,3`.
 
 - Ghi bằng `MediaRecorder` (webm/opus). Tự dừng khi hết giờ, hoặc im lặng 5 giây sau khi đã nói.
 - P2 hết 1:00 chuẩn bị → không tự ghi; nút đổi thành "Bắt đầu nói · tối đa 2:00".
+- Ngay sau khi dừng, kiểm im lặng tại máy (âm lượng dưới ngưỡng). Im lặng → hỏi "Không nghe thấy giọng — Ghi lại?" trước khi sang câu sau (P1, P3 và P2).
 - "Bỏ qua câu" → câu đó không chấm.
 - Câu cuối tải xong → tự nộp. Thoát giữa chừng → giữ câu đã ghi, có "Tiếp tục".
 - Tải lên lỗi → giữ bản ghi, "Thử tải lại"; chưa lưu được thì không sang câu sau.

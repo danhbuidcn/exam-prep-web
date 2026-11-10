@@ -20,7 +20,8 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/impromptu`, `/ielts/impromptu/hist
 
 - Ghi âm và chặn im lặng / < 5 từ: như [F4](F4-speaking.md), [F5](F5-speaking-result.md). Câu cuối xong → 1 job chấm cả lượt.
 - Thoát giữa chừng: giữ câu đã ghi, không chấm.
-- Cài đặt (lưu trên máy): Âm thanh khi quay (bật) · Chuẩn bị P2: Tắt / 30 giây / 1 phút (mặc định 1 phút) · Nhận xét tiếng Việt (bật).
+- XP: nộp Impromptu +20 XP như Nói thường; tự sửa +20 như [F6](F6-rewrite.md).
+- Cài đặt (lưu trên máy, không lưu DB, khác Cài đặt S1): Âm thanh khi quay (bật) · Chuẩn bị P2: Tắt / 30 giây / 1 phút (mặc định 1 phút) · Nhận xét tiếng Việt (bật) · Hiện gợi ý ngay (tắt).
 
 ## Luồng
 
@@ -35,6 +36,5 @@ flowchart TD
 
 - Toàn màn hình, không menu trái. Header: ← Thoát (lần 1 về Sẵn sàng, lần 2 về Dashboard) · Lịch sử · sáng/tối · Cài đặt.
 - Sẵn sàng: "Nhấn Quay để nhận chủ đề" + **Quay**.
-- Mỗi câu P1/P3: "Câu n/4", gợi ý độ dài, khung, 3 chip "Thử dùng" (bấm → chèn vào ô ghi chú bên cạnh).
-- P1: link "Xem một hướng mở đầu" (2 câu mẫu + "Đừng học thuộc — nói theo cách của bạn").
+- Mỗi câu mặc định chỉ có: chủ đề / câu hỏi, đồng hồ, nút ghi, "Câu n/4". **Gợi ý** (nút bật/tắt, mặc định ẩn; Cài đặt "Hiện gợi ý ngay" bật thì hiện sẵn) mở ra: gợi ý độ dài, khung (ARE / PPF / PEEL), 3 chip "Thử dùng" (bấm → chèn vào ô ghi chú), ô ghi chú; P2 thêm ~6 cụm từ; P1 thêm link "Xem một hướng mở đầu" (2 câu mẫu + "Đừng học thuộc — nói theo cách của bạn").
 - Lịch sử: ngày, part, chủ đề, band hoặc trạng thái. Rỗng: "Chưa có lượt nào. Quay một chủ đề và ghi âm để bắt đầu."

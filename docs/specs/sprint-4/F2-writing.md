@@ -15,7 +15,7 @@ Thuộc: [Sprint 4](index.md). Route: `/ielts/writing/[id]?task=1|2`.
 - **Tự lưu:** sau 3 giây ngừng gõ và khi rời ô → lưu nháp. Mở lại → khôi phục chữ và giờ còn.
 - **Nộp:** không hỏi lại, trừ khi cả đề còn task trống ("Task 2 còn trống — vẫn nộp?").
 - **Ngưỡng chấm:** Task 1 < 75 từ, Task 2 < 125 từ → không chấm, báo "Bài quá ngắn để chấm (cần ít nhất N từ)". Từ ngưỡng tới 150 / 250 → vẫn chấm, có trừ điểm.
-- **Biểu đồ Task 1:** vẽ từ `writing_prompts.chart` (JSON); `table` vẽ thành bảng. Map/Process dùng ảnh. AI nhận biểu đồ dạng chữ, không nhận ảnh.
+- **Biểu đồ Task 1:** vẽ từ `writing_prompts.chart` (JSON); `table` vẽ thành bảng. Map/Process dùng ảnh. AI nhận biểu đồ dạng chữ, không nhận ảnh: đề Map/Process có thêm `writing_prompts.chart_text` (mô tả chữ của ảnh) gửi cho AI; người học vẫn thấy ảnh.
 
 ```text
 chart: { type: 'line'|'bar'|'pie'|'table'|'mixed', title, unit, x_label?, y_label?,

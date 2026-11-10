@@ -14,7 +14,7 @@ Thuộc: [Spec tổng](../index.md) · S3.
 
 | Mã | Chức năng | Route | Chi tiết |
 | --- | --- | --- | --- |
-| F1 | Trang Từ vựng (6 tab) | `/{program}/vocab` | [F1](F1-vocab-page.md) |
+| F1 | Trang Từ vựng (3 tab) | `/{program}/vocab` | [F1](F1-vocab-page.md) |
 | F2 | Từ của tôi | `/{program}/vocab?tab=mine` | [F2](F2-my-words.md) |
 | F3 | Phiên học / ôn | `/{program}/vocab/review` | [F3](F3-srs-session.md) |
 | F4 | Ngữ pháp | `/{program}/grammar` | [F4](F4-grammar.md) |
