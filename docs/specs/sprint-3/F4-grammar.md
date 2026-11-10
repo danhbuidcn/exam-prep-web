@@ -13,7 +13,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar`, `/<topic>`, `/<topic
 | Tầng | Band | Chủ đề |
 | --- | --- | --- |
 | A1–A2 | < 4.0 | 12: To be & There is/are · Present Simple · Present Continuous · Past Simple · Nouns & Plurals · Articles · Pronouns & Possessives · Can/Can't · Prepositions of Time & Place · Question Forms · Comparatives & Superlatives · Going to & Will |
-| Nền tảng | 5–6 | 10: Present Tenses · Past Tenses · Present Perfect · Countable & Uncountable · Articles & Determiners · Adjectives & Adverbs · Subject–Verb Agreement · Passive Voice · Sentence Types & Punctuation · Verb Forms |
+| Nền tảng | 4.0–6.0 | 10: Present Tenses · Past Tenses · Present Perfect · Countable & Uncountable · Articles & Determiners · Adjectives & Adverbs · Subject–Verb Agreement · Passive Voice · Sentence Types & Punctuation · Verb Forms |
 | Phát triển | 6.5–7 | 12: Future Tenses · Past Perfect · Modals: Ability · Modals: Obligation · Conditionals · Verb Patterns · Relative Clauses · Comparing & Contrasting · Prepositions · Complex Sentences · Academic Passive · Cohesion & Reference |
 | Nâng cao | 7.5+ | 6: Conditionals Advanced · Nominalization · Reported Speech · Inversion & Fronting · Cleft & Emphatic · Hedging |
 
@@ -42,11 +42,11 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar`, `/<topic>`, `/<topic
 
 ```mermaid
 flowchart TD
-  A(["Trang Ngữ pháp"]) --> B["Chọn chủ đề"] --> C["Bài học"] --> D["Bắt đầu 27 câu"]
+  A(["Trang Ngữ pháp"]) --> B["Chọn chủ đề"] --> C["Bài học"] --> D["Bắt đầu luyện"]
   D --> E{"Câu trả lời"}
   E -->|Đúng| F["+10 XP lần đầu"]
   E -->|Sai| G["Giải thích"] --> M["(Lỗi sai · F6)"]
-  F --> H{"Hết 27 câu?"}
+  F --> H{"Hết câu?"}
   G --> H
   H -->|Chưa| D
   H -->|Rồi| I["Tổng kết"] --> J["Bài tiếp"]
@@ -61,7 +61,8 @@ flowchart TD
   2. Công tắc giải thích **Tiếng Việt | English** (lưu theo người dùng).
   3. Các mục A/B/C: ví dụ IELTS, bảng cấu trúc, "Không nói:" ✗ → ✓, "Vì sao:", "Mẹo lấy band".
   4. 4 câu "Ví dụ band cao".
-  5. "Luyện bài này · 27 câu" → Bắt đầu / "Tiếp tục · Câu n/27" / "Xem lại đáp án".
+  5. "Luyện bài này · N câu" → Bắt đầu / "Tiếp tục · Câu n/N" / "Xem lại đáp án".
   6. **Viết câu của bạn** (AI): chấm lỗi, không XP.
-- **Màn luyện:** ✕ (lưu tiến độ) · "n/27" · dạng · đề · ô trả lời · Kiểm tra (Enter). Đúng: "✓ Chính xác" + "+10 XP"; sai: "✕ Chưa đúng" + đáp án + giải thích.
-- Tổng kết: "x/27 đúng" + "Xem lại đáp án" + "Bài tiếp →".
+- N = số câu của bài (27, bài A1–A2: 20).
+- **Màn luyện:** ✕ (lưu tiến độ) · "n/N" · dạng · đề · ô trả lời · Kiểm tra (Enter). Đúng: "✓ Chính xác" + "+10 XP"; sai: "✕ Chưa đúng" + đáp án + giải thích.
+- Tổng kết: "x/N đúng" + "Xem lại đáp án" + "Bài tiếp →".

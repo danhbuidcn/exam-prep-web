@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-10 | S3: chốt docs + mockup bấm được (Từ vựng, Ngữ pháp, Chính tả) | ✅ xong, chờ bạn xem | [2026-11-10-s3-docs-mockup.md](2026-11-10-s3-docs-mockup.md) |
 | 2026-11-06 | S2: chốt docs + mockup bấm được (Đọc, Nghe, đề thi thử) | ✅ xong, chờ bạn xem | [2026-11-06-s2-docs-mockup.md](2026-11-06-s2-docs-mockup.md) |
 | 2026-11-06 | S1 phần 2: khảo sát, Cài đặt, Tài khoản, đăng ký (web + mobile) | ⏸ web xong; mobile tạm dừng tới khi xong web mọi sprint (bước 1–15/16) | [2026-11-06-s1-part2-web-mobile.md](2026-11-06-s1-part2-web-mobile.md) |
 | 2026-11-06 | Việc 2: dựng app Expo (`apps/mobile`) + màn Phiên bản + `npm run release` build APK | ⏸ chưa làm (tới sprint mobile) | [2026-11-06-release-process.md](2026-11-06-release-process.md) |

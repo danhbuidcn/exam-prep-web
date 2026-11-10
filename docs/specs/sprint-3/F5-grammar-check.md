@@ -8,7 +8,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/grammar/check`, `/run`, `/resu
 
 ## Logic
 
-- Mỗi bài 1 câu trắc nghiệm. Không hiện đúng/sai, chỉ có bản đồ ở cuối.
+- Mỗi bài 1 câu trắc nghiệm. Chỉ hỏi bài đã có (bài "Sắp có" bỏ qua). Không hiện đúng/sai, chỉ có bản đồ ở cuối.
 - Không cộng XP, không đổi tiến độ bài. Câu sai ở đây không vào Lỗi sai.
 - Tầng bắt đầu: chưa có band hoặc < 4.0 → A1–A2; còn lại → Nền tảng.
 - Tầng sau chỉ mở khi đúng ≥ 80% tầng trước.
@@ -31,7 +31,7 @@ flowchart TD
 
 ## Mô tả
 
-- **Giới thiệu:** "Mỗi bài học 1 câu hỏi. Không hiện đáp án, chỉ có bản đồ ở cuối." ~0,3 phút/câu.
+- **Giới thiệu:** "Mỗi bài học 1 câu hỏi. Không hiện đáp án, chỉ có bản đồ ở cuối." ~20 giây/câu.
 - **Làm bài:** ✕ · "n/N" · dải 4 tầng · câu A–D · "Tôi không biết" · Tiếp.
 - **Bản đồ:**
   - 4 ô: Cấp độ · Đúng x/N · Bài cần sửa · Chủ đề đã nắm.

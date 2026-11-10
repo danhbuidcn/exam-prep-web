@@ -9,8 +9,8 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`. Luật chung: 
 ## Logic
 
 - **Thuộc:** mọi thẻ của mục đã ôn ổn định, hẹn ≥ 21 ngày. **Đang học:** có thẻ, chưa thuộc. **Mới:** chưa có thẻ.
-- Từ thiếu cả nghĩa EN và VI → không hiện, không vào phiên học.
-- **Thư viện:** xếp ABC, tải thêm 30 thẻ/lần. Tìm theo từ + biến thể, không phân biệt hoa/thường. Cấp chưa có từ → mờ "Sắp có". "Học 10" → lưu 10 từ đầu của bộ lọc rồi mở phiên học chỉ 10 từ đó.
+- Từ thiếu cả nghĩa EN và VI → không hiện ở Thư viện, không vào phiên học. Từ tự thêm chưa có nghĩa: xem [F2](F2-my-words.md).
+- **Thư viện:** xếp ABC, [phân trang chung](../sprint-2/design/components.md#phân-trang). Tìm theo từ + biến thể, không phân biệt hoa/thường. Cấp chưa có từ → mờ "Sắp có". "Học 10" → lưu 10 từ đầu của bộ lọc rồi mở phiên học chỉ 10 từ đó. "Ngẫu nhiên 10" → như "Học 10" nhưng lấy 10 từ ngẫu nhiên chưa lưu trong bộ lọc.
 - **Bộ từ:** tự sinh theo cấp × chủ đề, mỗi bộ ≤ 50 từ, từ thường gặp trước.
 - **Phrasal verbs:** xếp theo độ thường gặp.
 
@@ -43,6 +43,6 @@ flowchart TD
 | Collocations | Thẻ chủ đề: tên, 3 từ khoá, số cụm, tiến độ. Thẻ cụm: cụm, nghĩa VI, ví dụ |
 | Phrasal verbs | 3 loại: Tách được · Không tách được · Không tân ngữ. Xem theo tiểu từ hoặc chủ đề. Lọc **Dùng trong**: An toàn khi viết · Chỉ khi nói. Thẻ có nhãn xanh "Dùng được trong Task 2" hoặc vàng "Chỉ dùng khi nói — khi viết dùng <từ trang trọng>" |
 | Từ của tôi | [F2](F2-my-words.md) |
-| Ý tưởng | Thẻ chủ đề; lọc Writing Task 2 / Speaking Part 3; nhóm **Ủng hộ** / **Phản đối**. Thẻ ý: luận điểm, band, "Vì sao:", ví dụ, giải thích VI, "Viết lại theo ý tôi". **Kho ý của tôi**: ô 600 ký tự + Lưu |
+| Ý tưởng | Thẻ chủ đề; lọc Writing Task 2 / Speaking Part 3; nhóm **Ủng hộ** / **Phản đối**. Thẻ ý: luận điểm, band, "Vì sao:", ví dụ, giải thích VI, "Viết lại theo ý tôi" (mở ô có sẵn luận điểm để sửa → Lưu vào Kho ý, không dùng AI). **Kho ý của tôi**: ô 600 ký tự + Lưu |
 
 - Lỗi tải → "Thử lại".

@@ -23,7 +23,7 @@ Lưu ở `user_settings`, đổi được giữa phiên (⚙).
 ### Thẻ và hàng đợi
 
 - Mỗi mục có 2 thẻ: Nhận diện, Vận dụng. FSRS: nhớ 90%, hẹn tối đa 365 ngày.
-- **Học từ mới:** mục chưa có thẻ, lưu trước học trước. Các bước: thẻ giới thiệu → Trắc nghiệm → Gõ từ.
+- **Học từ mới:** mục chưa có thẻ, lưu trước học trước. Các bước: thẻ giới thiệu → các loại bài tập đang bật, theo thứ tự Trắc nghiệm → Gõ từ (Nhận diện không có Gõ từ).
 - **Bắt đầu ôn:** thẻ đến hạn, hạn sớm trước.
 - Sai trong phiên → mục quay lại cuối hàng 1 lần.
 
@@ -32,9 +32,9 @@ Lưu ở `user_settings`, đổi được giữa phiên (⚙).
 | Loại | Màn | Chấm |
 | --- | --- | --- |
 | Thẻ lật | Mặt trước → Lật → Quên · Khó · Nhớ · Dễ | Theo nút bấm |
-| Trắc nghiệm | Nhận diện: chọn nghĩa đúng (4 nghĩa VI). Vận dụng: chọn từ hợp chỗ trống. Phím 1–4 | Đúng → Nhớ · Sai → Quên |
+| Trắc nghiệm | Nhận diện: chọn nghĩa đúng (4 nghĩa VI). Vận dụng: chọn từ hợp chỗ trống (từ không có câu ví dụ → thấy nghĩa, chọn từ). Phím 1–4 | Đúng → Nhớ · Sai → Quên |
 | Gõ từ | Định nghĩa + nghĩa VI + "noun · 8 chữ cái"; Xem gợi ý; Mình không biết | Đúng → Nhớ · Sai → Quên |
-| Đặt câu | Chỉ thẻ đã ôn ổn định. "Viết 1 câu dùng <từ>" → AI chấm | Đúng hết → Nhớ · lỗi ngữ pháp → Khó · không dùng từ → Quên |
+| Đặt câu | Chỉ mục đã **Thuộc** ([F1](F1-vocab-page.md)). "Viết 1 câu dùng <từ>" → AI chấm | Đúng hết → Nhớ · lỗi ngữ pháp → Khó · không dùng từ → Quên |
 
 - Phương án nhiễu: cùng loại từ, CEFR gần nhất, nghĩa khác.
 - Gõ từ: không phân biệt hoa/thường, nhận biến thể.

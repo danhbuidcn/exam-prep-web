@@ -32,9 +32,9 @@ flowchart TD
 
 ## Mô tả
 
-- **Danh sách:** lọc cấp A1 · A2 · B1 và chủ đề. Thẻ bài: tên, cấp, số câu, thời lượng, chế độ, "x/n câu", điểm lần trước, Bắt đầu / Tiếp tục.
+- **Danh sách:** lọc cấp A1 · A2 · B1 và chủ đề. Thẻ bài: tên, cấp, số câu, thời lượng, chế độ, "x/n câu", điểm lần trước, Bắt đầu / Tiếp tục. [phân trang chung](../sprint-2/design/components.md#phân-trang).
 - **Màn làm:** "← Danh sách" · tên bài · "Câu n/N" · chọn chế độ. Trình phát: Phát/Dừng, nghe lại, tốc độ 0.5–1.5×.
 - Ô đúng xanh, sai đỏ + đáp án dưới ô. "Đã điền x/y từ". Gợi ý: "còn ~85% XP".
-- Phím: Space = ô sau · Ctrl/⌘+Space = phát/dừng · Enter = Chấm · Shift+Enter = nghe lại.
+- Phím: Space = ô sau · Alt+K = phát/dừng (Ctrl+Space hay bị bộ gõ tiếng Việt chiếm) · Enter = Chấm · Shift+Enter = nghe lại.
 - **Tổng kết:** độ chính xác, số gợi ý, XP, từ sai + "Lưu từ sai vào Từ của tôi", "Làm lại", "Bài tiếp".
 - Lỗi audio → "Không phát được âm thanh" + "Thử lại"; vẫn xem được câu.

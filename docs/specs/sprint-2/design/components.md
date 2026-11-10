@@ -18,4 +18,4 @@ Một thanh duy nhất cho mọi màn danh sách. Không màn nào tự làm ki�
 
 **Điện thoại:** ẩn "N mục"; nút số và ô chọn dồn giữa, xuống dòng nếu hẹp.
 
-**Màn dùng:** Đề thi thử · Theo chủ đề · Theo dạng đề · Lịch sử · Nhật ký lỗi (Câu sai, Bản đồ paraphrase).
+**Màn dùng:** Đề thi thử · Theo chủ đề · Theo dạng đề · Lịch sử · Nhật ký lỗi (Câu sai, Bản đồ paraphrase). S3: Thư viện · Bộ từ · Collocations · Từ của tôi · Lỗi sai ngữ pháp · Chính tả ([screens S3](../../sprint-3/design/screens.md)).

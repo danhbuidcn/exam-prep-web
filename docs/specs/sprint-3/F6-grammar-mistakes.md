@@ -30,4 +30,5 @@ flowchart TD
 - "N câu vẫn còn sai" + "Luyện các câu này (N)".
 - Nhóm theo chủ đề › bài, mỗi nhóm "Luyện n câu".
 - Thẻ: dạng, đề, "Bạn trả lời", "Đáp án đúng", giải thích.
+- Danh sách: [phân trang chung](../sprint-2/design/components.md#phân-trang).
 - Rỗng: "Chưa có lỗi sai nào".

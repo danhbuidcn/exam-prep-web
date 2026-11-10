@@ -260,7 +260,7 @@ Từ người học đã lưu.
 | --- | --- | --- |
 | `kind` | `text` | `word` · `collocation` · `phrasal` |
 | `content_ref` | `uuid null` | Id trong bảng Nội dung tương ứng |
-| `custom_text`, `custom_meaning_vi` | `text null` | Từ tự thêm |
+| `custom_text`, `custom_meaning_vi` | `text null` | Từ tự thêm; `custom_meaning_vi` cũng là nghĩa riêng ghi đè nghĩa thư viện (F2 Sửa nghĩa). Null cả 2 nghĩa → "Thiếu nghĩa" |
 | `source` | `text` | `library` · `deck` · `reading` · `listening` · `writing` · `speaking` · `shadowing` · `dictation` · `manual` · `import` · `feedback` · `misses` |
 | `source_ref`, `source_title` | `text null` | |
 | `contexts` | `text[]` | Câu ngữ cảnh |
@@ -271,7 +271,7 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `user_word_id` | `uuid` | → `user_words`; unique cùng `direction` |
+| `user_word_id` | `uuid` | → `user_words` (xoá từ → xoá thẻ); unique cùng `direction` |
 | `direction` | `text` | `recognition` · `production` |
 | `state` | `text` | Trạng thái FSRS |
 | `due` | `timestamptz` | Hạn ôn |
