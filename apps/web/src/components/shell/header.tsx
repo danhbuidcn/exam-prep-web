@@ -60,8 +60,10 @@ export function Header({
             {t(locale, "level")} {level}
           </li>
         </ul>
-        <LocaleToggle locale={locale} />
-        <ThemeToggle initial={theme} locale={locale} />
+        <div className="hidden items-center gap-3 sm:flex">
+          <LocaleToggle locale={locale} />
+          <ThemeToggle initial={theme} locale={locale} />
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={t(locale, "accountMenu")}

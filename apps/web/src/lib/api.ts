@@ -2,7 +2,8 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
-import type { ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
+import type { AttemptAnswers, ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
+import type { AttemptMode, AttemptRow, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
 /**
@@ -44,3 +45,33 @@ export const getAiUsage = () => call<{ used: number; limit: number }>("GET", "/m
 export const saveOnboarding = (answers: unknown) => call<Profile>("POST", "/me/onboarding", answers);
 
 export const deleteAccount = () => call<void>("DELETE", "/me");
+
+// ---- IELTS mock tests (S2) ----
+
+export type TestWithProgress = TestSummary & { progress: TestProgress };
+
+export const getIeltsTests = (skill?: string, module?: string) => {
+  const query = new URLSearchParams();
+  if (skill) query.set("skill", skill);
+  if (module) query.set("module", module);
+  return call<{ tests: TestWithProgress[] }>("GET", `/ielts/tests?${query}`);
+};
+
+export const startIeltsAttempt = (input: { testId: string; mode: AttemptMode; parts?: number[]; feedback?: "instant" | "end" }) =>
+  call<AttemptRow>("POST", "/ielts/attempts", input);
+
+export const getIeltsAttempt = (id: string) => call<AttemptRow>("GET", `/ielts/attempts/${id}`);
+
+export const getIeltsAttemptTest = (id: string) => call<TestRow>("GET", `/ielts/attempts/${id}/test`);
+
+export const saveIeltsAttempt = (id: string, answers: AttemptAnswers, elapsedSeconds: number) =>
+  call<void>("PUT", `/ielts/attempts/${id}`, { answers, elapsedSeconds });
+
+export const submitIeltsAttempt = (id: string, answers: AttemptAnswers, elapsedSeconds: number) =>
+  call<SubmitResult>("POST", `/ielts/attempts/${id}/submit`, { answers, elapsedSeconds });
+
+export const discardIeltsAttempt = (id: string) => call<void>("DELETE", `/ielts/attempts/${id}`);
+
+export const getIeltsResult = (id: string) => call<ResultDetail>("GET", `/ielts/attempts/${id}/result`);
+
+export const getIeltsHistory = () => call<{ history: HistoryItem[] }>("GET", "/ielts/attempts");
