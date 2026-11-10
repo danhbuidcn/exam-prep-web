@@ -23,11 +23,14 @@
 
   // ═════════ F1: chọn đề ═════════
   function tabs(active) {
-    var T4 = [['listening', 'Listening', false], ['reading', 'Reading', false], ['writing', 'Writing', true], ['speaking', 'Speaking', true]];
-    return '<div class="s2ptabs s4tabs" role="tablist">' + T4.map(function (t) {
-      return t[2] ? '<a role="tab" class="s2ptab' + (t[0] === active ? ' on' : '') + '" aria-selected="' + (t[0] === active) + '" href="#/ielts/mock-tests?tab=' + t[0] + '">' + t[1] + '</a>'
-        : '<span role="tab" class="s2ptab dis" aria-disabled="true" title="Làm ở Sprint 2">' + t[1] + '</span>';
-    }).join('') + '</div>';
+    var T4 = [['reading', 'Reading'], ['listening', 'Listening'], ['writing', 'Writing'], ['speaking', 'Speaking']];
+    return '<div class="s2bar"><span class="seg" role="radiogroup" aria-label="Kỹ năng">' + T4.map(function (t) {
+      return '<a role="radio" aria-checked="' + (t[0] === active) + '" class="segb' + (t[0] === active ? ' on' : '') + '" href="#/ielts/mock-tests?tab=' + t[0] + '">' + t[1] + '</a>';
+    }).join('') + '</span></div>';
+  }
+  function modLine(kind) {
+    var other = kind === 'General' ? 'Academic' : 'General';
+    return '<p class="hint s2modline"><b>' + kind + '</b> · <button type="button" class="lnk" data-act="s4:kind" data-v="' + other + '">Đổi sang ' + other + '</button></p>';
   }
   function listing(q) {
     var tab = q.tab || 'writing';
@@ -35,10 +38,8 @@
     if (q.gt) u.gt = q.gt === '1';
     if (!q.pick) u.scope = null; // mở đề khác → chọn lại cả 2 task
     var kind = u.gt ? 'General' : 'Academic';
-    var acts = '<span class="seg" role="radiogroup" aria-label="Loại bài">' + [['Academic', 'Academic'], ['General', 'General']].map(function (i) {
-      return '<button type="button" role="radio" aria-checked="' + (kind === i[0]) + '" class="' + (kind === i[0] ? 'on' : '') + '" data-act="s4:kind" data-v="' + i[0] + '">' + i[1] + '</button>';
-    }).join('') + '</span>';
-    var body = tabs(tab);
+    var acts = '<a class="btn pri sm" href="#/ielts/exam">Chế độ thi</a>';
+    var body = tabs(tab) + modLine(kind);
     if (q.quota === '0') body += '<div class="s4banner warn" role="status">' + ic('alert', 16) + '<span>Hết lượt AI hôm nay — bài sẽ được chấm vào ngày mai. Bạn vẫn làm và nộp được.</span></div>';
     var by = q.by === 'type';
     body += '<div class="s2bar"><span class="seg" role="radiogroup" aria-label="Cách chọn">' +

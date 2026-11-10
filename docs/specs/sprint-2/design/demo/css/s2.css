@@ -306,3 +306,6 @@ body.shot .frame:has(.s2dlg) .s2body { overflow:hidden; }
 .s2viewby { display:inline-flex; align-items:center; min-height:32px; padding:0 4px 0 12px; white-space:nowrap; }
 .s2modline { margin:0; }
 .s2hubnav { max-width:100%; overflow-x:auto; }
+
+/* Dải tab trong trang: canh trái, không canh giữa (chỉ header làm bài canh giữa) */
+.page .s2ptabs { margin:0; }

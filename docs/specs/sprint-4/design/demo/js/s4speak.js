@@ -28,7 +28,7 @@
     var sel = T.S_P3.filter(function (x) { return x[0] === u.p3; })[0];
     body += '<section class="card s4grp"><h2>Part 3 · 8 dạng câu</h2><div class="s2chips" role="group" aria-label="Dạng câu Part 3">' + T.S_P3.map(function (x) { return '<button type="button" class="fchip' + (u.p3 === x[0] ? ' on' : '') + '" data-act="s4:sp-p3" data-v="' + x[0] + '">' + x[0] + '</button>'; }).join('') + '</div>' +
       (sel ? '<div class="s4info ok"><b>' + sel[0] + ':</b> ' + sel[1] + ' <a class="lnk" href="' + link('p3', sel[0]) + '">Luyện dạng này</a></div>' : '<p class="hint">Chọn một dạng để xem khung trả lời gợi ý.</p>') + '</section>';
-    return H.page('Đề thi thử', '', body);
+    return H.page('Đề thi thử', '<a class="btn pri sm" href="#/ielts/exam">Chế độ thi</a>', body);
   }
   function pickDialog(id, A) {
     var t = T.S_TESTS.filter(function (x) { return x.id === id; })[0]; if (!t) return '';

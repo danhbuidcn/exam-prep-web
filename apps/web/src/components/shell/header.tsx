@@ -8,6 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
+import { ProgramSwitch } from "./program-switch";
 import { Sidebar } from "./sidebar";
 
 type Theme = "system" | "light" | "dark";

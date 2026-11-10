@@ -1,5 +1,5 @@
 /* Kiểu riêng cho màn Sprint 4. Màu lấy từ token (var(--...)); kiểu chung ở app.css, s2.css. */
-.s4page { max-width:1100px; width:100%; margin:0 auto; }
+.s4page { width:100%; }
 .s2ptabs { display:flex; gap:4px; border-bottom:1px solid var(--border); overflow-x:auto; }
 .s2ptab { min-height:40px; padding:0 14px; display:inline-flex; align-items:center; white-space:nowrap; font-weight:500; color:var(--muted-fg); border-bottom:2px solid transparent; }
 .s2ptab.on { color:var(--primary-text); border-bottom-color:var(--primary); }
@@ -102,7 +102,7 @@ a.lnk { display:inline-flex; align-items:center; gap:4px; min-height:32px; color
   .s4modes { flex-wrap:wrap; overflow:visible; } .s4modes button { min-height:44px; }
 }
 /* Nói */
-.s4sptabs { border-bottom:0; margin:0 auto; overflow:visible; } .s4done { margin-left:auto; }
+.s4sptabs { border-bottom:0; margin:0; overflow:visible; } .s4done { margin-left:auto; }
 .s4sleft { gap:14px; } .s4judge { display:flex; gap:10px; align-items:flex-start; }
 .s4jav { width:32px; height:32px; flex:none; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--muted); color:var(--muted-fg); }
 .s4q { font-size:20px; line-height:30px; font-weight:600; }

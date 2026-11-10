@@ -302,3 +302,6 @@ body.shot .frame:has(.s2dlg) .s2body { overflow:hidden; }
 .s2hubnav { max-width:100%; overflow-x:auto; flex-wrap:nowrap; }
 .s2hubnav .segb { white-space:nowrap; flex:none; }
 .s2num.next { outline:2px solid var(--primary); outline-offset:1px; }
+
+/* Dải tab trong trang: canh trái, không canh giữa (chỉ header làm bài canh giữa) */
+.page .s2ptabs { margin:0; }

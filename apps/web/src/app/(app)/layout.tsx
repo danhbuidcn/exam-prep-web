@@ -38,7 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           locale={locale}
           theme={theme}
         />
-        <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-8">
+        <main className="w-full flex-1 p-4 sm:p-8">
           <GroupTabs program={program} locale={locale} />
           {children}
         </main>
