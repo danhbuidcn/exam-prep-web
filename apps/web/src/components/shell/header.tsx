@@ -10,8 +10,6 @@ import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
 import { Sidebar } from "./sidebar";
 import { ProgramSwitch } from "./program-switch";
-import { ThemeToggle } from "./theme-toggle";
-import { LocaleToggle } from "./locale-toggle";
 
 type Theme = "system" | "light" | "dark";
 
@@ -60,10 +58,6 @@ export function Header({
             {t(locale, "level")} {level}
           </li>
         </ul>
-        <div className="hidden items-center gap-3 sm:flex">
-          <LocaleToggle locale={locale} />
-          <ThemeToggle initial={theme} locale={locale} />
-        </div>
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={t(locale, "accountMenu")}

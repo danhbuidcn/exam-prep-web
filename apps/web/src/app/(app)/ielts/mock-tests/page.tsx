@@ -24,7 +24,7 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{tr("nav.mock-tests")}</h1>
-        <nav className="flex gap-1 rounded-full bg-muted p-1" aria-label={tr("nav.mock-tests")}>
+        <nav className="flex gap-1 rounded-full border bg-card p-1" aria-label={tr("nav.mock-tests")}>
           <Link href={href({ tab: "tests" })} className={pill(tab === "tests")}>{tr("ieltsTabTests")}</Link>
           <Link href={href({ tab: "history" })} className={pill(tab === "history")}>{tr("ieltsTabHistory")}</Link>
         </nav>

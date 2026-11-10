@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Flag } from "lucide-react";
+import { ArrowLeft, Clock, Flag } from "lucide-react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
 import type { AttemptAnswer, AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
@@ -151,9 +151,11 @@ export function Taker({ attempt, test, locale }: { attempt: AttemptRow; test: Te
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-4 sm:px-6">
-          <button type="button" onClick={() => setDialog("exit")} aria-label={tr("ieltsExit")} className="flex size-11 items-center justify-center rounded-full hover:bg-muted">
+          <button type="button" onClick={() => setDialog("exit")} aria-label={tr("ieltsExit")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted">
             <ArrowLeft className="size-5" aria-hidden />
+            <span className="hidden sm:inline">{tr("ieltsExit")}</span>
           </button>
+          <p className="hidden max-w-48 truncate text-sm font-semibold xl:block">{test.title}</p>
           <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label={test.title}>
             {sections.map((s, i) => (
               <button
@@ -161,13 +163,15 @@ export function Taker({ attempt, test, locale }: { attempt: AttemptRow; test: Te
                 type="button"
                 onClick={() => goToPart(i)}
                 aria-current={i === partIndex}
-                className={cn("h-10 shrink-0 rounded-full px-4 text-sm font-medium", i === partIndex ? "bg-primary/10 text-primary-text" : "text-muted-foreground")}
+                className={cn("flex h-10 shrink-0 items-baseline gap-2 rounded-full border px-4 pt-2 text-sm font-semibold", i === partIndex ? "border-primary bg-primary/10 text-primary-text" : "border-transparent text-primary-text/80")}
               >
                 {partName(s)}
+                <span className="hidden text-xs font-normal text-muted-foreground sm:inline">{fill(tr("ieltsQuestionRange"), { from: s.questionFrom, to: s.questionTo })}</span>
               </button>
             ))}
           </nav>
-          <span className={cn("text-lg font-semibold tabular-nums", timerClass)} aria-live="off">{timerText}</span>
+          <span className={cn("flex items-center gap-1 text-lg font-semibold tabular-nums", timerClass)} aria-live="off"><Clock className="size-4" aria-hidden />{timerText}</span>
+          <span className="hidden text-sm tabular-nums text-muted-foreground sm:inline">{answeredCount}/{total}</span>
           <Button onClick={() => setDialog("submit")} disabled={pending}>{tr(attempt.parts.length ? "ieltsFinish" : "ieltsSubmit")}</Button>
         </div>
         {(saveFailed || timeUp) && (
@@ -212,7 +216,7 @@ export function Taker({ attempt, test, locale }: { attempt: AttemptRow; test: Te
               ))}
             </div>
             <div className="grid gap-8 lg:grid-cols-2">
-              <div className={cn("lg:sticky lg:top-20 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto lg:pr-2", readingTab !== "passage" && "hidden lg:block")}>{passagePane}</div>
+              <div className={cn("lg:sticky lg:top-[4.5rem] lg:h-[calc(100vh-9rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-10 lg:pr-3", readingTab !== "passage" && "hidden lg:block")}>{passagePane}</div>
               <div className={cn(readingTab !== "questions" && "hidden lg:block")}>{questionsPane}</div>
             </div>
           </>
