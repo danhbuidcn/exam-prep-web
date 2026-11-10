@@ -10,7 +10,7 @@ export VERCEL_PROJECT_ID="prj_a1L0hspRd6ftCaAOxTkWsTy8HN4I"
 SRC="$(mktemp -d)"
 trap 'rm -rf "$SRC"' EXIT
 tar --exclude=.git --exclude=node_modules --exclude=.next --exclude='.env.local' \
-  --exclude=ai_logs --exclude=.superpowers --exclude=content --exclude=supabase/.temp --exclude=supabase/.branches \
+  --exclude=ai_logs --exclude=.superpowers --exclude=./content --exclude=supabase/.temp --exclude=supabase/.branches \
   -cf - . | tar -xf - -C "$SRC"
 cd "$SRC"
 npx -y vercel@latest deploy --prod --yes --token "$TOKEN"
