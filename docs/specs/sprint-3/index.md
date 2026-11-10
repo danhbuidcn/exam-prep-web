@@ -58,7 +58,7 @@ flowchart TD
 ## Thiết kế
 
 - Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [design/demo/](design/demo/index.html)
-- Phân trang: [component chung](../sprint-2/design/components.md#phân-trang)
+- Danh sách dài: [Xem thêm](../sprint-2/design/components.md#xem-thêm)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị

@@ -18,4 +18,13 @@ Một thanh duy nhất cho mọi màn danh sách. Không màn nào tự làm ki�
 
 **Điện thoại:** ẩn "N mục"; nút số và ô chọn dồn giữa, xuống dòng nếu hẹp.
 
-**Màn dùng:** Đề thi thử · Theo chủ đề · Theo dạng đề · Lịch sử · Nhật ký lỗi (Câu sai, Bản đồ paraphrase). S3: Thư viện · Bộ từ · Collocations · Từ của tôi · Lỗi sai ngữ pháp · Chính tả ([screens S3](../../sprint-3/design/screens.md)).
+**Màn dùng:** Đề thi thử · Theo chủ đề · Theo dạng đề · Lịch sử · Nhật ký lỗi (Câu sai, Bản đồ paraphrase).
+
+## Xem thêm
+
+Dùng khi danh sách có thể dài (S3: Thư viện, Từ của tôi, Lỗi sai ngữ pháp). Không dùng thanh phân trang.
+
+- Hiện 30 mục đầu. Còn mục → nút "Xem thêm N" ở giữa, cuối danh sách (N = 30, hoặc số mục còn lại nếu ít hơn). Bấm → hiện thêm N mục ngay dưới, nút đẩy xuống. Hết mục → ẩn nút.
+- Đổi bộ lọc, ô tìm hoặc tab → về 30 mục đầu.
+- Danh sách chắc chắn dưới 100 mục (Bộ từ, Collocations, Phrasal verbs, Chính tả): hiện hết, không dùng "Xem thêm".
+- Điện thoại: nút rộng bằng màn, cao 44.

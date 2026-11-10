@@ -8,14 +8,14 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 
 | # | Màn | Link trong demo | Có gì | Chức năng |
 | --- | --- | --- | --- | --- |
-| 1 | Thư viện | `#/ielts/vocab` | Khối Ôn tập (Học từ mới N, Bắt đầu ôn N, ⚙, ?), 6 tab, ô tìm, lọc cấp (có số từ, cấp chưa có mờ "Sắp có"), lọc chủ đề, Học 10 · Ngẫu nhiên 10, lưới thẻ từ, phân trang | [F1](../F1-vocab-page.md) |
+| 1 | Thư viện | `#/ielts/vocab` | Khối Ôn tập (Học từ mới N, Bắt đầu ôn N, ⚙, ?), 6 tab, ô tìm, lọc cấp (có số từ, cấp chưa có mờ "Sắp có"), lọc chủ đề, Học 10 · Ngẫu nhiên 10, lưới thẻ từ (30 thẻ, nút "Xem thêm") | [F1](../F1-vocab-page.md) |
 | 2 | Thư viện · không tìm thấy | `#/ielts/vocab?q=zzz` | "Không có từ nào khớp" + Xoá bộ lọc | [F1](../F1-vocab-page.md) |
 | 3 | Bộ từ | `#/ielts/vocab?tab=decks` | Gợi ý "Bắt đầu với…", lọc cấp, thẻ bộ (tiến độ thuộc · đang học · mới), Xem từ, Học 10 | [F1](../F1-vocab-page.md) |
 | 4 | Collocations | `#/ielts/vocab?tab=colloc` · `&topic=env` | Thẻ chủ đề (3 từ khoá, số cụm, tiến độ) → thẻ cụm (nghĩa VI, ví dụ, lưu) | [F1](../F1-vocab-page.md) |
 | 5 | Phrasal verbs | `#/ielts/vocab?tab=phrasal` | 3 loại, xem theo tiểu từ / chủ đề, lọc Dùng trong, nhãn xanh "Dùng được trong Task 2" / vàng "Chỉ dùng khi nói" | [F1](../F1-vocab-page.md) |
 | 6 | Ý tưởng | `#/ielts/vocab?tab=ideas` | Lọc Task 2 / Speaking P3, nhóm Ủng hộ / Phản đối, thẻ ý, Kho ý của tôi (600 ký tự) | [F1](../F1-vocab-page.md) |
 | 7 | Hộp Viết lại theo ý tôi | `#/ielts/vocab?tab=ideas&rewrite=i1` | Ô có sẵn luận điểm → Lưu vào Kho ý | [F1](../F1-vocab-page.md) |
-| 8 | Từ của tôi | `#/ielts/vocab?tab=mine` | Lọc nguồn, lọc loại, thẻ nhóm theo nguồn, danh sách từ (nhãn "Thiếu nghĩa", Sửa · Xoá), phân trang | [F2](../F2-my-words.md) |
+| 8 | Từ của tôi | `#/ielts/vocab?tab=mine` | Lọc nguồn, lọc loại, thẻ nhóm theo nguồn, danh sách từ (nhãn "Thiếu nghĩa", Sửa · Xoá, "Xem thêm" khi quá 30) | [F2](../F2-my-words.md) |
 | 9 | Từ của tôi · rỗng | `#/ielts/vocab?tab=mine&empty=1` | "Chưa lưu từ nào" + nút Thư viện | [F2](../F2-my-words.md) |
 | 10 | Hộp Thêm từ · Một từ | `#/ielts/vocab?tab=mine&add=one` | Ô từ + Tra → có trong thư viện (chọn collocation) / không có (nhập nghĩa, Tra bằng AI) | [F2](../F2-my-words.md) |
 | 11 | Hộp Thêm từ · Danh sách | `#/ielts/vocab?tab=mine&add=list` | Ô nhiều dòng → xem trước 3 nhóm | [F2](../F2-my-words.md) |
@@ -41,17 +41,19 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 | 26 | Tìm lỗ hổng · giới thiệu | `#/ielts/grammar/check` | Cách làm, ~20 giây/câu, Bắt đầu | [F5](../F5-grammar-check.md) |
 | 27 | Tìm lỗ hổng · làm bài | `#/ielts/grammar/check/run` · `?tierdone=1` | Dải 4 tầng, câu A–D, "Tôi không biết", Tiếp; xong tầng ≥ 80% → hỏi Tiếp tục / Dừng | [F5](../F5-grammar-check.md) |
 | 28 | Tìm lỗ hổng · bản đồ | `#/ielts/grammar/check/result?id=c1` | 4 ô số liệu, Bắt đầu tại đây, dãy chấm theo chủ đề, Xem câu trả lời | [F5](../F5-grammar-check.md) |
-| 29 | Lỗi sai | `#/ielts/grammar/mistakes` | "N câu vẫn còn sai", nhóm chủ đề › bài, thẻ lỗi, phân trang | [F6](../F6-grammar-mistakes.md) |
+| 29 | Lỗi sai | `#/ielts/grammar/mistakes` | "N câu vẫn còn sai", nhóm chủ đề › bài, thẻ lỗi, "Xem thêm" khi quá 30 | [F6](../F6-grammar-mistakes.md) |
 | 30 | Lỗi sai · rỗng | `#/ielts/grammar/mistakes?empty=1` | "Chưa có lỗi sai nào" | [F6](../F6-grammar-mistakes.md) |
 
 ## Chính tả
 
 | # | Màn | Link trong demo | Có gì | Chức năng |
 | --- | --- | --- | --- | --- |
-| 31 | Danh sách bài | `#/ielts/dictation` | Lọc cấp, chủ đề; thẻ bài (tiến độ, điểm lần trước, Bắt đầu / Tiếp tục), phân trang | [F7](../F7-dictation.md) |
-| 32 | Làm · Chép câu | `#/ielts/dictation/d1?mode=full` | Trình phát (tốc độ 0.5–1.5×), mỗi từ 1 ô, Gợi ý, Chấm, ô xanh / đỏ + đáp án, dịch | [F7](../F7-dictation.md) |
+| 31 | Danh sách bài | `#/ielts/dictation` | Lọc cấp, chủ đề; thẻ bài (tiến độ, điểm lần trước, Bắt đầu / Tiếp tục); hiện hết 30 bài | [F7](../F7-dictation.md) |
+| 32 | Làm · Chép câu | `#/ielts/dictation/d1?mode=full` | Trình phát (Phát, Nghe lại, tốc độ), mỗi từ 1 ô, Gợi ý, Chấm, ô xanh / đỏ + đáp án, dịch; Ctrl = nghe lại | [F7](../F7-dictation.md) |
 | 33 | Làm · Điền từ | `#/ielts/dictation/d1?mode=blanks` | Câu hiện sẵn, trống 2–5 từ khoá | [F7](../F7-dictation.md) |
 | 34 | Làm · lỗi âm thanh | `#/ielts/dictation/d1?mode=full&audio=err` | "Không phát được âm thanh" + Thử lại, vẫn xem được câu | [F7](../F7-dictation.md) |
+| 34b | Làm · chọn tốc độ | `#/ielts/dictation/d1?mode=full&dd=speed` | Nút "1× ▾" → 14 mức 0.25–2× (ô chọn chung; điện thoại: hộp thoại giữa màn). Giữ trong bài, đổi bài → 1× | [F7](../F7-dictation.md) |
+| 34c | Làm · Cài đặt | `#/ielts/dictation/d1?mode=full&set=1` | ⚙ → Tự phát lại (Không · 1 · 2 · 3 lần · Liên tục), Nghỉ giữa các lần | [F7](../F7-dictation.md) |
 | 35 | Tổng kết | `#/ielts/dictation/d1?done=1` | Độ chính xác, số gợi ý, XP, từ sai + Lưu vào Từ của tôi, Làm lại, Bài tiếp | [F7](../F7-dictation.md) |
 
 ## TOEIC
@@ -60,6 +62,6 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 | --- | --- | --- | --- | --- |
 | 36 | TOEIC · Từ vựng / Ngữ pháp / Chính tả | `#/toeic/vocab` · `#/toeic/grammar` · `#/toeic/dictation` | "Nội dung TOEIC sẽ có ở bản sau" | [index](../index.md) |
 
-- Khung app (menu, header, thanh tab dưới, Cài đặt, Tài khoản) dùng lại của [S1](../../sprint-1/design/screens.md). Phân trang dùng [component chung S2](../../sprint-2/design/components.md#phân-trang).
+- Khung app (menu, header, thanh tab dưới, Cài đặt, Tài khoản) dùng lại của [S1](../../sprint-1/design/screens.md). Danh sách dài dùng [Xem thêm](../../sprint-2/design/components.md#xem-thêm); danh sách ngắn hiện hết.
 - Từ, câu ngữ pháp, câu chính tả trong mockup là mẫu tự viết; không chép nội dung có bản quyền.
 - Giao diện chỉ hiện chữ cho người học: không tên biến, file, lệnh, model AI, bảng DB, số sprint.

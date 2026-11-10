@@ -167,7 +167,6 @@ i.na { background:var(--input); }
 .s3dict { max-width:820px; }
 .s3player { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px; border-radius:var(--radius); background:var(--secondary); }
 .s3play { min-width:104px; }
-.s3speed { display:inline-flex; align-items:center; gap:6px; margin-left:auto; font-size:13px; color:var(--muted-fg); }
 .s3dline { display:flex; flex-wrap:wrap; gap:14px 8px; align-items:flex-start; font-size:17px; line-height:40px; }
 .s3dw { line-height:40px; }
 .s3dbox { display:inline-grid; grid-template-columns:auto auto; align-items:start; column-gap:1px; }
@@ -195,9 +194,6 @@ i.na { background:var(--input); }
   .s3center, .s3scroll { padding:16px 12px 32px; }
   .s3card { padding:18px 16px; }
   .s3rate { grid-template-columns:repeat(2,1fr); }
-  .s3speed { margin-left:0; width:100%; flex-direction:column; align-items:stretch; gap:4px; }
-  .s3speed .seg { flex-wrap:nowrap; width:100%; }
-  .s3speed .seg button { flex:1; padding:0 4px; justify-content:center; }
   .s3stats b { font-size:18px; }
   .s3review { padding:12px 14px; }
   .s3rv { width:100%; justify-content:space-between; }
@@ -216,3 +212,19 @@ i.na { background:var(--input); }
   .s3din { height:44px; }
   .s3dlg .lnkbtn { min-height:44px; display:inline-flex; align-items:center; }
 }
+
+/* Chính tả: ô chọn tốc độ (component ô chọn S1) — chỉ chỉnh độ rộng */
+.s3spd .pick { min-width:0; width:96px; }
+.s3spd .plist.drop { left:auto; right:0; max-height:300px; }
+.s3spd { margin-left:auto; }
+.s3setrow { display:flex; flex-direction:column; gap:6px; }
+.s3setrow.dis { opacity:.5; }
+.s3setrow .seg { flex-wrap:wrap; }
+@container app (max-width:767px) {
+  .s3player { flex-wrap:nowrap; gap:8px; }
+  .s3play { min-width:0; }
+  .s3spd .pick { width:84px; }
+}
+.s3more { display:flex; justify-content:center; padding:8px 0 4px; }
+.s3more .btn { min-width:160px; }
+@container app (max-width:767px) { .s3more .btn { width:100%; } }

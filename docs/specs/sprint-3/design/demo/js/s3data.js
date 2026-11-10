@@ -42,6 +42,8 @@
     ['#/ielts/dictation/d1?mode=full', 'Chính tả · Chép câu'],
     ['#/ielts/dictation/d1?mode=blanks', 'Chính tả · Điền từ'],
     ['#/ielts/dictation/d1?mode=full&audio=err', 'Chính tả · lỗi âm thanh'],
+    ['#/ielts/dictation/d1?mode=full&dd=speed', 'Chính tả · chọn tốc độ'],
+    ['#/ielts/dictation/d1?mode=full&set=1', 'Chính tả · Cài đặt tự phát lại'],
     ['#/ielts/dictation/d1?done=1', 'Chính tả · tổng kết'],
     ['#/toeic/vocab', 'TOEIC · Từ vựng (rỗng)'],
     ['#/toeic/grammar', 'TOEIC · Ngữ pháp (rỗng)'],
