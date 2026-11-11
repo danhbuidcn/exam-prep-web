@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
+import { Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
 import type { AttemptAnswer, AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
+import { TakeHeader } from "@/components/take/take-header";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";
@@ -219,51 +220,50 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className={cn("sticky top-0 z-20 border-b", exam ? "border-transparent bg-exam text-exam-foreground" : "bg-background/95 backdrop-blur")}>
-        <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
-          <button type="button" onClick={() => (exam ? run(async () => { await sync(); router.push("/ielts/exam"); }) : setDialog("exit"))} aria-label={tr("ieltsExit")} className={cn("flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium", exam ? "hover:bg-white/15" : "hover:bg-muted")}>
-            <ChevronLeft className="size-5" aria-hidden />
-            <span className="hidden sm:inline">{tr("ieltsExit")}</span>
-          </button>
-          <p className="hidden max-w-48 truncate text-sm font-semibold 2xl:block">{test.title}</p>
-          {exam && (
-            <span className="hidden items-center gap-2 text-sm sm:flex">
-              <span className="font-semibold">{fill(tr("examPhase"), { k: exam.number, n: exam.count })}</span>
-              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide">{tr("examBadge")}</span>
-            </span>
-          )}
-          <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={test.title}>
-            {sections.map((s, i) => (
-              <button
-                key={s.partNumber}
-                type="button"
-                onClick={() => goToPart(i)}
-                aria-current={i === partIndex}
-                className={cn("flex h-10 shrink-0 items-baseline gap-2 rounded-full border px-3 pt-2 text-sm font-semibold sm:px-4", exam ? (i === partIndex ? "border-white/40 bg-white/15 text-exam-foreground" : "border-transparent text-exam-foreground/70") : i === partIndex ? "border-primary bg-primary/10 text-primary-text" : "border-transparent text-primary-text/80")}
-              >
-                {partName(s)}
-                <span className="hidden text-xs font-normal text-muted-foreground lg:inline">{fill(tr("ieltsQuestionRange"), { from: s.questionFrom, to: s.questionTo })}</span>
-              </button>
-            ))}
-          </nav>
-          {canHighlight && (
-            <button type="button" onClick={() => setHighlightOn((v) => !v)} aria-pressed={highlightOn} className={cn("hidden h-10 items-center gap-1 rounded-full border px-3 text-sm md:flex", highlightOn ? "border-primary bg-primary/10 text-primary-text" : exam ? "border-white/30" : "border-border")}>
-              <Highlighter className="size-4" aria-hidden />{tr("ieltsHighlight")}
-            </button>
-          )}
-          {canNote && (
-            <button type="button" onClick={() => setDialog("notes")} className="hidden h-10 items-center gap-1 rounded-full border border-border px-3 text-sm md:flex">
-              <NotebookPen className="size-4" aria-hidden />{tr("ieltsNotes")}
-            </button>
-          )}
-          <span className={cn("flex items-center gap-1 text-lg font-semibold tabular-nums", timerClass)} aria-live="off" suppressHydrationWarning><Clock className="size-4" aria-hidden />{timerText}</span>
-          <span className={cn("hidden text-sm tabular-nums sm:inline", exam ? "text-exam-foreground/80" : "text-muted-foreground")}>{answeredCount}/{total}</span>
-          <Button onClick={() => setDialog("submit")} disabled={pending}>{tr(exam ? "examSubmitSection" : attempt.parts.length ? "ieltsFinish" : "ieltsSubmit")}</Button>
-        </div>
-        {(saveFailed || timeUp) && (
+      <TakeHeader
+        tone={exam ? "exam" : "default"}
+        exit={{ label: tr("ieltsExit"), onClick: () => (exam ? run(async () => { await sync(); router.push("/ielts/exam"); }) : setDialog("exit")) }}
+        title={test.title}
+        titleClassName="hidden max-w-48 2xl:block"
+        surfaceClassName="bg-background/95 backdrop-blur"
+        alert={(saveFailed || timeUp) ? (
           <p role="alert" className="bg-warning/15 px-4 py-2 text-center text-sm">{tr(timeUp ? "ieltsTimeUp" : "ieltsSaveFailed")}</p>
+        ) : null}
+      >
+        {exam && (
+          <span className="hidden items-center gap-2 text-sm sm:flex">
+            <span className="font-semibold">{fill(tr("examPhase"), { k: exam.number, n: exam.count })}</span>
+            <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide">{tr("examBadge")}</span>
+          </span>
         )}
-      </header>
+        <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={test.title}>
+          {sections.map((s, i) => (
+            <button
+              key={s.partNumber}
+              type="button"
+              onClick={() => goToPart(i)}
+              aria-current={i === partIndex}
+              className={cn("flex h-10 shrink-0 items-baseline gap-2 rounded-full border px-3 pt-2 text-sm font-semibold sm:px-4", exam ? (i === partIndex ? "border-white/40 bg-white/15 text-exam-foreground" : "border-transparent text-exam-foreground/70") : i === partIndex ? "border-primary bg-primary/10 text-primary-text" : "border-transparent text-primary-text/80")}
+            >
+              {partName(s)}
+              <span className="hidden text-xs font-normal text-muted-foreground lg:inline">{fill(tr("ieltsQuestionRange"), { from: s.questionFrom, to: s.questionTo })}</span>
+            </button>
+          ))}
+        </nav>
+        {canHighlight && (
+          <button type="button" onClick={() => setHighlightOn((v) => !v)} aria-pressed={highlightOn} className={cn("hidden h-10 items-center gap-1 rounded-full border px-3 text-sm md:flex", highlightOn ? "border-primary bg-primary/10 text-primary-text" : exam ? "border-white/30" : "border-border")}>
+            <Highlighter className="size-4" aria-hidden />{tr("ieltsHighlight")}
+          </button>
+        )}
+        {canNote && (
+          <button type="button" onClick={() => setDialog("notes")} className="hidden h-10 items-center gap-1 rounded-full border border-border px-3 text-sm md:flex">
+            <NotebookPen className="size-4" aria-hidden />{tr("ieltsNotes")}
+          </button>
+        )}
+        <span className={cn("flex items-center gap-1 text-lg font-semibold tabular-nums", timerClass)} aria-live="off" suppressHydrationWarning><Clock className="size-4" aria-hidden />{timerText}</span>
+        <span className={cn("hidden text-sm tabular-nums sm:inline", exam ? "text-exam-foreground/80" : "text-muted-foreground")}>{answeredCount}/{total}</span>
+        <Button onClick={() => setDialog("submit")} disabled={pending}>{tr(exam ? "examSubmitSection" : attempt.parts.length ? "ieltsFinish" : "ieltsSubmit")}</Button>
+      </TakeHeader>
 
       <main className="w-full flex-1 px-3 pb-32 pt-6 sm:px-6">
         {skill === "listening" ? (

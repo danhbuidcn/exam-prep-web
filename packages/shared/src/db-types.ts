@@ -483,6 +483,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            "award_xp":
+{ Args: { "p_user": string; "p_kind": string; "p_amount": number; "p_ref": string | null }; Returns: Json
+                           }
             "xp_total":
 { Args: { "p_user": string }; Returns: number
                            }

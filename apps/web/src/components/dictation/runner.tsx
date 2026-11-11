@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Button } from "@/components/ui/button";
 import { Picker } from "@/components/ui/picker";
+import { QuestionStrip } from "@/components/take/question-strip";
+import { TakeHeader } from "@/components/take/take-header";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -234,27 +236,34 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
     }
   };
 
+  const modeSwitch = (
+    <Segmented
+      full
+      label={tr("dictation.mode")}
+      value={mode}
+      options={[["full", tr("dictation.modeFull")], ["blanks", tr("dictation.modeBlanks")]]}
+      onChange={(m) => m !== mode && leave(`/ielts/dictation/${lesson.id}?mode=${m}`)}
+    />
+  );
   const header = (
-    <header className="sticky top-0 z-20 border-b bg-card">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-6">
-        <button type="button" onClick={() => leave("/ielts/dictation")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted" aria-label={tr("dictation.back")}>
-          <ChevronLeft className="size-5" aria-hidden />
-          <span className="hidden sm:inline">{tr("dictation.back")}</span>
-        </button>
-        <p className="hidden min-w-0 truncate font-semibold sm:block">{title}</p>
-        <span className="flex-1" />
-        <span className="text-sm tabular-nums text-muted-foreground">{fill(tr("dictation.counter"), { n: summary ? total : index + 1, total })}</span>
-        <div className="max-md:basis-full md:[&_button]:whitespace-nowrap">
-          <Segmented
-            full
-            label={tr("dictation.mode")}
-            value={mode}
-            options={[["full", tr("dictation.modeFull")], ["blanks", tr("dictation.modeBlanks")]]}
-            onChange={(m) => m !== mode && leave(`/ielts/dictation/${lesson.id}?mode=${m}`)}
+    <TakeHeader
+      exit={{ label: tr("dictation.back"), onClick: () => leave("/ielts/dictation") }}
+      title={title}
+      below={
+        <>
+          <div className="border-t px-3 py-2 md:hidden">{modeSwitch}</div>
+          <QuestionStrip
+            label={fill(tr("dictation.counter"), { n: summary ? total : index + 1, total })}
+            count={total}
+            current={summary ? total - 1 : index}
+            answered={(i) => summary !== null || i < index}
           />
-        </div>
-      </div>
-    </header>
+        </>
+      }
+    >
+      <span className="flex-1" />
+      <div className="hidden md:block md:[&_button]:whitespace-nowrap">{modeSwitch}</div>
+    </TakeHeader>
   );
 
   if (summary) {

@@ -18,13 +18,30 @@ export function userClient(token: string): SupabaseClient<Database> {
   });
 }
 
-/** Reads `Authorization: Bearer <token>`, asks Supabase Auth who it is, sets `user` on the context. */
-export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
-  const token = /^Bearer (.+)$/.exec(c.req.header("Authorization") ?? "")?.[1];
+function bearerToken(header: string | undefined): string {
+  const token = /^Bearer (.+)$/.exec(header ?? "")?.[1];
   if (!token) throw new ApiError("unauthorized", "Missing bearer token");
+  return token;
+}
+
+/**
+ * Reads `Authorization: Bearer <token>`, verifies the JWT locally with getClaims() (no round trip to
+ * Supabase Auth; the signing keys are cached), sets `user` on the context.
+ */
+export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
+  const token = bearerToken(c.req.header("Authorization"));
   const db = userClient(token);
-  const { data, error } = await db.auth.getUser(token);
-  if (error || !data.user) throw new ApiError("unauthorized", "Invalid or expired token");
-  c.set("user", { db, userId: data.user.id });
+  const { data, error } = await db.auth.getClaims(token);
+  const userId = data?.claims.sub;
+  if (error || !userId) throw new ApiError("unauthorized", "Invalid or expired token");
+  c.set("user", { db, userId });
+  await next();
+};
+
+/** For sensitive actions (delete account): also asks Supabase Auth, so a revoked session or deleted user is refused. */
+export const requireFreshAuth: MiddlewareHandler<Env> = async (c, next) => {
+  const token = bearerToken(c.req.header("Authorization"));
+  const { data, error } = await c.get("user").db.auth.getUser(token);
+  if (error || data.user?.id !== c.get("user").userId) throw new ApiError("unauthorized", "Invalid or expired token");
   await next();
 };

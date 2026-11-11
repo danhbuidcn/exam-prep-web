@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, Sparkles } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { TakeHeader } from "@/components/take/take-header";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Chip, EmptyCard, ListenButtons } from "@/components/vocab/parts";
@@ -199,26 +200,28 @@ export function Session({
   const modeOptions: [string, string][] = (["recognition", "production", "mixed"] as const).map((m) => [m, tr(`vocab.mode.${m}`)]);
 
   const header = (
-    <header className="sticky top-0 z-20 border-b bg-card">
-      <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
-        <Link
-          href="/ielts/vocab"
-          onClick={() => answered > 0 && !finished && toast(tr("vocab.s.savedProgress"))}
-          aria-label={tr("vocab.s.exit")}
-          className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted"
+    <TakeHeader
+      exit={{ label: tr("vocab.s.exit"), href: "/ielts/vocab", onClick: () => answered > 0 && !finished && toast(tr("vocab.s.savedProgress")) }}
+      below={
+        <div
+          className="h-1 bg-muted"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={Math.min(done, total)}
         >
-          <ChevronLeft className="size-5" aria-hidden />
-          <span className="hidden sm:inline">{tr("vocab.s.exit")}</span>
-        </Link>
-        <Picker className="hidden w-40 sm:inline-flex" align="left" label={tr("vocab.set.mode")} value={mode} options={modeOptions} onChange={changeMode} />
-        <button type="button" onClick={() => setModeOpen(true)} aria-label={tr("vocab.set.mode")} className="flex h-11 items-center gap-1 rounded-xl border bg-card px-3 text-sm font-semibold sm:hidden">
-          {tr(`vocab.mode.${mode}`)}
-          <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
-        </button>
-        <span className="flex-1" />
-        <span className="text-sm tabular-nums text-muted-foreground">{steps.length ? `${Math.min(done + 1, total)}/${total}` : "0/0"}</span>
-      </div>
-    </header>
+          <div className="h-full bg-primary transition-[width] duration-300" style={{ width: total ? `${Math.min(100, (done / total) * 100)}%` : "0%" }} />
+        </div>
+      }
+    >
+      <Picker className="hidden w-40 sm:inline-flex" align="left" label={tr("vocab.set.mode")} value={mode} options={modeOptions} onChange={changeMode} />
+      <button type="button" onClick={() => setModeOpen(true)} aria-label={tr("vocab.set.mode")} className="flex h-11 items-center gap-1 rounded-xl border bg-card px-3 text-sm font-semibold sm:hidden">
+        {tr(`vocab.mode.${mode}`)}
+        <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
+      </button>
+      <span className="flex-1" />
+      <span className="text-sm tabular-nums text-muted-foreground">{steps.length ? `${Math.min(done + 1, total)}/${total}` : "0/0"}</span>
+    </TakeHeader>
   );
 
   const frame = (children: React.ReactNode) => (

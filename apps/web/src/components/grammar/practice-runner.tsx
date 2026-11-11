@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { QuestionStrip } from "@/components/take/question-strip";
+import { TakeHeader } from "@/components/take/take-header";
 import { cn } from "@/lib/utils";
 import { answerText, btnOutline, btnPrimary, card, type AnswerResult, type Exercise, type Lang } from "./shared";
 
@@ -128,16 +129,20 @@ export function PracticeRunner({
     d.alreadyCorrect ? tr("grammar.alreadyCorrect") : answerText(ex, d.answers[0] ?? "", tr("grammar.alreadyCorrect"));
 
   const header = (
-    <header className="sticky top-0 z-20 border-b bg-card">
-      <div className="flex h-14 items-center gap-3 px-3 sm:px-6">
-        <Link href={exitHref} aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted">
-          <ChevronLeft className="size-5" aria-hidden />
-          <span className="hidden sm:inline">{tr("grammar.exit")}</span>
-        </Link>
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold">{title}</p>
-        <span className="text-sm tabular-nums text-muted-foreground">{Math.min(index + 1, N)}/{N}</span>
-      </div>
-    </header>
+    <TakeHeader
+      exit={{ label: tr("grammar.exit"), href: exitHref }}
+      title={title}
+      below={
+        <QuestionStrip
+          label={fill(tr("grammar.counter"), { n: Math.min(index + 1, N), total: N })}
+          count={N}
+          current={Math.min(index, N - 1)}
+          answered={(i) => items[i].exercise.id in results}
+        />
+      }
+    >
+      <span className="flex-1" />
+    </TakeHeader>
   );
 
   if (!item || !e) {
