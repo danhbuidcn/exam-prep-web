@@ -23,3 +23,7 @@ export { readErrorLog, setReason } from "./attempts/error-log";
 export type { ErrorItem } from "./attempts/error-log";
 export { advanceExam, findOpenExam, getExam, listExamSeries, readExamResult, startExam, startExamSection, EXAM_SECTIONS } from "./attempts/exam";
 export type { ExamResult, ExamSeries, ExamState } from "./attempts/exam";
+export * from "./study/srs";
+export * from "./study/answers";
+export * from "./study/word-list";
+export * from "./study/session";
