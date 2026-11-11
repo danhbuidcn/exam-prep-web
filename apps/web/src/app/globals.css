@@ -149,4 +149,23 @@
   html {
     @apply font-sans;
   }
+  /* Mockup feel for every button and link, including plain ones that do not use <Button>: colours ease and a press moves 1px.
+     Only paint properties and transform change, so nothing shifts the layout. Utilities (e.g. transition-none) still win: this is the base layer. */
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    [role="button"],
+    [role="tab"],
+    [role="radio"],
+    a[href] {
+      transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    button:not(:disabled):not([data-slot="button"]):active,
+    [role="button"]:not([aria-disabled="true"]):active,
+    [role="tab"]:active,
+    [role="radio"]:active {
+      transform: translateY(1px);
+    }
+  }
 }

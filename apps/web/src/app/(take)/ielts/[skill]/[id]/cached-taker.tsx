@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
+import { TakeSkeleton } from "@/components/take/take-skeleton";
 import { readCache, writeCache } from "@/lib/content-cache";
 import { t, type Locale } from "@/lib/i18n";
 import { getAttemptTestAction } from "./actions";
@@ -33,9 +34,6 @@ export function CachedTaker({ attempt, locale, exam, skill }: { attempt: Attempt
 
   if (test && skill && test.skill !== skill) return <p className="p-6 text-sm text-muted-foreground">{t(locale, "vocab.loadError")}</p>;
   if (test) return <Taker attempt={attempt} test={test} locale={locale} exam={exam} />;
-  return (
-    <div className="flex min-h-screen items-center justify-center p-6 text-sm text-muted-foreground" aria-busy={!failed}>
-      {failed ? t(locale, "vocab.loadError") : ""}
-    </div>
-  );
+  if (!failed) return <TakeSkeleton />;
+  return <p className="flex min-h-screen items-center justify-center p-6 text-sm text-muted-foreground">{t(locale, "vocab.loadError")}</p>;
 }

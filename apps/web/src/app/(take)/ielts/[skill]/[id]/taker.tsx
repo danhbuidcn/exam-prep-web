@@ -73,6 +73,11 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
       localStorage.setItem(`notes:${attempt.id}`, notes);
     } catch {}
   }, [highlights, notes, attempt.id]);
+  // The three places this screen leaves to: load them while the learner works so Submit / Exit do not wait for the next page.
+  useEffect(() => {
+    router.prefetch(exam ? `/ielts/exam/run/${exam.parentId}` : `/ielts/${skill}/${test.id}/result?attempt=${attempt.id}`);
+    router.prefetch(exam ? "/ielts/exam" : "/ielts/mock-tests");
+  }, [router, exam, skill, test.id, attempt.id]);
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);

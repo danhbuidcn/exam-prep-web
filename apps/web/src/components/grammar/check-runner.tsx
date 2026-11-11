@@ -22,6 +22,9 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
   const [error, setError] = useState(false);
   const resultHref = `/ielts/grammar/check/result?id=${state.id}`;
 
+  // The result page opens after the last answer: have it ready.
+  useEffect(() => router.prefetch(resultHref), [router, resultHref]);
+
   // Reloading must not restart again.
   useEffect(() => {
     if (clearRestart) router.replace("/ielts/grammar/check/run");
