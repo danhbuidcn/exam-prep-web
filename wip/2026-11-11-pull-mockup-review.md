@@ -45,7 +45,7 @@ Phương án: gộp 4 demo S1–S4 (197 màn, ~12,5k dòng, CSS/JS chép lặp) 
 
 ### Kết quả
 - 2026-11-11 — Bước 1: 125 ảnh → `reference/shots/` + [README](../reference/README.md) (gitignore).
-- 2026-11-11 — Bước 2: đã xoá 2 hồ sơ trình duyệt, `tools/browser/`, wip vocab cũ. Còn `web/` cũ (1,8 GB, gitignore: node_modules, .next, .env.local) — lệnh xoá bị chặn, chờ bạn. `.env.local` đã chép sang `apps/web/`. Chưa chép `web/supabase/.temp` (liên kết Supabase Cloud) sang `supabase/`.
+- 2026-11-11 — Bước 2: đã xoá 2 hồ sơ trình duyệt, `tools/browser/`, wip vocab cũ. Còn `web/` cũ (1,8 GB, gitignore: node_modules, .next, .env.local) — lệnh xoá bị chặn, chờ bạn. `.env.local` đã chép sang `apps/web/`, liên kết Supabase Cloud (`.temp`) sang `supabase/`.
 - 2026-11-11 — Bước 3: pull 81 commit (fast-forward). `npm ci` ok, `npm run build` ok. Test: unit 100% đạt; 50 test tích hợp lỗi vì DB local còn cấu trúc cũ (`migration up` lỗi ở `20261031000006`, lịch sử migration lệch) → cần `npm run db:reset` (xoá dữ liệu local).
 - 2026-11-11 — Bước 4: commit `.gitignore` + file này.
 - 2026-11-11 — Bước 2 (tiếp): `web/` cũ chỉ còn `web/.next` (root tạo bởi container cũ `web-web-1`); lệnh dừng container bị chặn → container đã không còn, app mới chạy `exam-prep-web-web-1` (cổng 3002). Chưa xoá được `web/` (cần quyền root).
