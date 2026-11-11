@@ -181,8 +181,8 @@ export function Session({
   }, [step, feedback, flipped, pending, settingsOpen, next, pick, answer]);
 
   const header = (
-    <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:gap-4 sm:px-6">
+    <header className="sticky top-0 z-20 border-b bg-card">
+      <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           href="/ielts/vocab"
           onClick={() => answered > 0 && !finished && toast(tr("vocab.s.savedProgress"))}
