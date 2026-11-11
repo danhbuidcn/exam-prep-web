@@ -1,7 +1,7 @@
 # Exam Prep Web
 
 Personal web app for exam practice.
-Current scope: **IELTS** and **TOEIC**. JLPT and HSK come later.
+Current scope: **IELTS**. TOEIC, JLPT and HSK come later.
 
 Built for a small group (≤10 users, in practice 1), on free tiers only
 (Supabase, Gemini, VOA, open word lists).
