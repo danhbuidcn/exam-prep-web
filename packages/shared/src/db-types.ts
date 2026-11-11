@@ -171,6 +171,86 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"dictation_attempts": {
+                  Row: {
+                    "accuracy": number | null,"content_version": number,"created_at": string,"current_index": number,"finished_at": string | null,"id": string,"item_ref": string,"mode": string,"results": NonNullable<Json>,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"id"?: string,"item_ref": string,"mode": string,"results"?: NonNullable<Json>,"user_id": string
+                  }
+                  Update: {
+                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"id"?: string,"item_ref"?: string,"mode"?: string,"results"?: NonNullable<Json>,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dictation_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"grammar_checks": {
+                  Row: {
+                    "answers": NonNullable<Json>,"created_at": string,"finished_at": string | null,"id": string,"reached_tier": string | null,"start_tier": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: NonNullable<Json>,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"reached_tier"?: string | null,"start_tier": string,"user_id": string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"reached_tier"?: string | null,"start_tier"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "grammar_checks_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"grammar_mistakes": {
+                  Row: {
+                    "created_at": string,"exercise_ref": string,"id": string,"lesson_ref": string,"resolved_at": string | null,"user_answer": string,"user_id": string,"wrong_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"exercise_ref": string,"id"?: string,"lesson_ref": string,"resolved_at"?: string | null,"user_answer": string,"user_id": string,"wrong_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"exercise_ref"?: string,"id"?: string,"lesson_ref"?: string,"resolved_at"?: string | null,"user_answer"?: string,"user_id"?: string,"wrong_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "grammar_mistakes_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"grammar_progress": {
+                  Row: {
+                    "answers": NonNullable<Json>,"completed_at": string | null,"content_version": number,"correct_count": number,"created_at": string,"current_index": number,"id": string,"lesson_ref": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: NonNullable<Json>,"completed_at"?: string | null,"content_version"?: number,"correct_count"?: number,"created_at"?: string,"current_index"?: number,"id"?: string,"lesson_ref": string,"user_id": string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"completed_at"?: string | null,"content_version"?: number,"correct_count"?: number,"created_at"?: string,"current_index"?: number,"id"?: string,"lesson_ref"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "grammar_progress_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"ielts_profiles": {
                   Row: {
                     "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"minutes_per_day": number,"module": string,"purpose": string | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
@@ -225,6 +305,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"review_logs": {
+                  Row: {
+                    "card_id": string,"correct": boolean,"created_at": string,"exercise": string,"id": string,"rating": number,"reviewed_at": string,"session_id": string | null,"used_hint": boolean,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "card_id": string,"correct": boolean,"created_at"?: string,"exercise": string,"id"?: string,"rating": number,"reviewed_at"?: string,"session_id"?: string | null,"used_hint"?: boolean,"user_id": string
+                  }
+                  Update: {
+                    "card_id"?: string,"correct"?: boolean,"created_at"?: string,"exercise"?: string,"id"?: string,"rating"?: number,"reviewed_at"?: string,"session_id"?: string | null,"used_hint"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "review_logs_card_id_fkey"
+      columns: ["card_id"]
+isOneToOne: false
+      referencedRelation: "srs_cards"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "review_logs_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"srs_cards": {
+                  Row: {
+                    "created_at": string,"difficulty": number,"direction": string,"due": string,"elapsed_days": number,"id": string,"lapses": number,"last_review": string | null,"reps": number,"scheduled_days": number,"stability": number,"state": string,"user_id": string,"user_word_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"difficulty"?: number,"direction": string,"due"?: string,"elapsed_days"?: number,"id"?: string,"lapses"?: number,"last_review"?: string | null,"reps"?: number,"scheduled_days"?: number,"stability"?: number,"state"?: string,"user_id": string,"user_word_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"difficulty"?: number,"direction"?: string,"due"?: string,"elapsed_days"?: number,"id"?: string,"lapses"?: number,"last_review"?: string | null,"reps"?: number,"scheduled_days"?: number,"stability"?: number,"state"?: string,"user_id"?: string,"user_word_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "srs_cards_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "srs_cards_user_word_id_fkey"
+      columns: ["user_word_id"]
+isOneToOne: false
+      referencedRelation: "user_words"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"streaks": {
                   Row: {
                     "created_at": string,"current": number,"id": number,"last_day": string | null,"longest": number,"user_id": string
@@ -265,22 +397,62 @@ isOneToOne: true
       referencedColumns: ["user_id"]
     }
                   ]
-                },"user_settings": {
+                },"user_ideas": {
                   Row: {
-                    "created_at": string,"id": number,"locale": string,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
+                    "created_at": string,"id": string,"idea_ref": string | null,"text": string,"topic": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
+                    "created_at"?: string,"id"?: string,"idea_ref"?: string | null,"text": string,"topic"?: string | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
+                    "created_at"?: string,"id"?: string,"idea_ref"?: string | null,"text"?: string,"topic"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_ideas_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"user_settings": {
+                  Row: {
+                    "created_at": string,"grammar_explain_lang": string,"id": number,"locale": string,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string,"vocab_batch": number,"vocab_exercises": (string)[],"vocab_mode": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"grammar_explain_lang"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string,"vocab_batch"?: number,"vocab_exercises"?: (string)[],"vocab_mode"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"grammar_explain_lang"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string,"vocab_batch"?: number,"vocab_exercises"?: (string)[],"vocab_mode"?: string
                   }
                   Relationships: [
                     {
       foreignKeyName: "user_settings_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"user_words": {
+                  Row: {
+                    "content_ref": string | null,"contexts": (string)[],"created_at": string,"custom_meaning_vi": string | null,"custom_text": string | null,"id": string,"kind": string,"source": string,"source_ref": string | null,"source_title": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content_ref"?: string | null,"contexts"?: (string)[],"created_at"?: string,"custom_meaning_vi"?: string | null,"custom_text"?: string | null,"id"?: string,"kind"?: string,"source": string,"source_ref"?: string | null,"source_title"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "content_ref"?: string | null,"contexts"?: (string)[],"created_at"?: string,"custom_meaning_vi"?: string | null,"custom_text"?: string | null,"id"?: string,"kind"?: string,"source"?: string,"source_ref"?: string | null,"source_title"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_words_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["user_id"]
     }

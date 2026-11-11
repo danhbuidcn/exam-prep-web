@@ -169,6 +169,7 @@ body.sections[]                        1 Part (Nghe) hoặc 1 Passage (Đọc); 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `topic_id` | `uuid` | → `grammar_topics`; null với bộ tổng hợp |
+| `tier_id` | `uuid null` | → `grammar_tiers`; tầng của bộ tổng hợp |
 | `slug`, `name_en`, `name_vi` | `text` | |
 | `kind` | `text` | `lesson` · `set` (tổng hợp) |
 | `focus` | `text null` | Trọng tâm |
