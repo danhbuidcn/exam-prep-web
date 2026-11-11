@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { getIeltsAttemptTest, getProfile, startIeltsAttempt } from "@/lib/api";
+import { getProfile, startIeltsAttempt } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
-import { Taker } from "./taker";
+import { CachedTaker } from "./cached-taker";
 
 type Search = { parts?: string; feedback?: string };
 
@@ -19,13 +19,16 @@ export default async function TakeTestPage({
   const parts = (query.parts ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 4);
 
   // Starting is the same call as resuming: the API returns the unfinished attempt if there is one.
-  const attempt = await startIeltsAttempt({
-    testId: id,
-    mode: parts.length ? "drill" : "practice",
-    parts,
-    feedback: query.feedback === "instant" ? "instant" : "end",
-  });
-  const [test, profile] = await Promise.all([getIeltsAttemptTest(attempt.id), getProfile()]);
-  if (test.skill !== skill) notFound();
-  return <Taker attempt={attempt} test={test} locale={toLocale(profile.locale)} />;
+  // The test body is not fetched here: the browser keeps it (see CachedTaker), so only the attempt is on the critical path.
+  const [attempt, profile] = await Promise.all([
+    startIeltsAttempt({
+      testId: id,
+      mode: parts.length ? "drill" : "practice",
+      parts,
+      feedback: query.feedback === "instant" ? "instant" : "end",
+    }),
+    getProfile(),
+  ]);
+  if (attempt.skill && attempt.skill !== skill) notFound();
+  return <CachedTaker key={attempt.id} attempt={attempt} locale={toLocale(profile.locale)} skill={skill} />;
 }

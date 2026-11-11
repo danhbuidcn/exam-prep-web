@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
+import { clearContentCache } from "@/lib/content-cache";
 import { t, type Locale } from "@/lib/i18n";
 import { deleteAccountAction } from "./actions";
 
@@ -26,7 +27,7 @@ export function DeleteAccount({ locale }: { locale: Locale }) {
         danger
         pending={pending}
         error={failed ? tr("deleteFailed") : undefined}
-        onConfirm={() => start(async () => { const res = await deleteAccountAction(); if (res?.failed) setFailed(true); })}
+        onConfirm={() => start(async () => { clearContentCache(); const res = await deleteAccountAction(); if (res?.failed) setFailed(true); })}
       />
     </>
   );
