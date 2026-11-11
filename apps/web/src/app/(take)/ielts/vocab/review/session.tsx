@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronDown, Sparkles, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
@@ -207,7 +207,7 @@ export function Session({
           aria-label={tr("vocab.s.exit")}
           className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted"
         >
-          <X className="size-5" aria-hidden />
+          <ChevronLeft className="size-5" aria-hidden />
           <span className="hidden sm:inline">{tr("vocab.s.exit")}</span>
         </Link>
         <Picker className="hidden w-40 sm:inline-flex" align="left" label={tr("vocab.set.mode")} value={mode} options={modeOptions} onChange={changeMode} />

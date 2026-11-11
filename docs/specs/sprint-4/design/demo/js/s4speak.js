@@ -72,19 +72,25 @@
   function micScreen(q, A) {
     var denied = q.mic === 'denied';
     var steps = '<ol class="s4steps"><li>Bấm biểu tượng ổ khoá cạnh địa chỉ trang trong Chrome.</li><li>Chọn <b>Micro</b> → <b>Cho phép</b>.</li><li>Tải lại trang rồi bấm <b>Thử lại</b>.</li></ol>';
-    return '<div class="solo s4write"><header class="s4wh"><a class="btn ghost" href="#/ielts/mock-tests?tab=speaking">' + ic(A, 'x', 16) + 'Thoát</a><b class="s4kind">SPEAKING</b></header>' +
+    return '<div class="solo s4write"><header class="s2th s3th s4th"><a class="s2x" href="#/ielts/mock-tests?tab=speaking" aria-label="Danh sách">' + ic(A, 'chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">Nói</span></header>' +
       '<div class="s4center card">' + ic(A, 'mic', 40) + (denied ? '<h2>Micro đang bị chặn</h2><p class="hint">Trang cần micro để ghi âm câu trả lời của bạn.</p>' + steps + '<a class="btn pri" href="#/ielts/speaking/' + (A.parse().parts[2] || 's1') + '?mic=ask">Thử lại</a>' : '<h2>Cho phép dùng micro</h2><p class="hint">Bài Nói cần ghi âm câu trả lời. Âm thanh chỉ dùng để nhận giọng và chấm bài của bạn.</p><button type="button" class="btn pri" data-act="s4:sp-allow" data-id="' + (A.parse().parts[2] || 's1') + '">Cho phép micro</button><a class="lnk" href="#/ielts/speaking/' + (A.parse().parts[2] || 's1') + '?mic=denied">Mô phỏng: bị từ chối</a>') + '</div></div>';
+  }
+  // Hàng 2: tiến độ câu trong phần (chỉ xem, thi thật không nhảy câu)
+  function progRow(idx, n) {
+    var b = '';
+    for (var k = 1; k <= n; k++) b += '<span class="s3sn' + (k === idx ? ' on' : k < idx ? ' done' : '') + '"' + (k === idx ? ' aria-current="step"' : '') + '>' + k + '</span>';
+    return '<nav class="s3snav s4prog" aria-label="Tiến độ"><span class="s2cnt">Câu ' + idx + '/' + n + '</span><span class="s3snl">' + b + '</span></nav>';
   }
   function screen(id, q, A) {
     if (q.mic) return micScreen(q, A);
     var s = init(id, q), cur = s.qs[s.i] || s.qs[0], part = cur.part;
     var inPart = s.qs.filter(function (x) { return x.part === part; }), idx = inPart.indexOf(cur) + 1;
     var done = {}; s.qs.forEach(function (x, k) { if (k < s.i) done[x.part] = (done[x.part] || 0) + 1; });
-    var ptabs = [1, 2, 3].map(function (p) {
+    var ptabs = '<span class="seg" role="tablist" aria-label="Part">' + [1, 2, 3].map(function (p) {
       var on = s.parts.indexOf(p) >= 0, fin = on && s.qs.filter(function (x) { return x.part === p; }).every(function (x) { return s.qs.indexOf(x) < s.i; });
-      return '<span role="tab" class="s2ptab' + (p === part ? ' on' : '') + (on ? '' : ' dis') + '" aria-selected="' + (p === part) + '">Part ' + p + (fin ? ' ' + ic(A, 'check', 14) : '') + '</span>';
-    }).join('');
-    var head = '<header class="s4wh"><a class="btn ghost" href="#/ielts/speaking/' + id + '?exit=1' + (q.parts ? '&parts=' + q.parts : '') + '">' + ic(A, 'x', 16) + '<span class="s4tx2">Thoát</span></a><b class="s4kind">SPEAKING</b><div class="s2ptabs s4sptabs" role="tablist">' + ptabs + '</div><button type="button" class="btn pri s4done" data-act="s4:sp-finish">Hoàn thành</button></header>';
+      return '<span role="tab" class="segb' + (p === part ? ' on' : '') + (on ? '' : ' dis') + '" aria-selected="' + (p === part) + '"' + (on ? '' : ' aria-disabled="true"') + '>Part ' + p + (fin ? ' ' + ic(A, 'check', 14) : '') + '</span>';
+    }).join('') + '</span>';
+    var head = '<header class="s2th s3th s4th"><a class="s2x" href="#/ielts/speaking/' + id + '?exit=1' + (q.parts ? '&parts=' + q.parts : '') + '" aria-label="Danh sách">' + ic(A, 'chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">Nói</span><span class="s3sp"></span>' + ptabs + '<button type="button" class="btn pri" data-act="s4:sp-finish">Hoàn thành</button></header>' + (cur.cue ? '' : progRow(idx, inPart.length));
     var max = T.S_MAX[part];
     var judgeTxt = idx === 1 ? T.S_EX.judge[part] : '';
     var left = '<section class="s4left s4sleft" aria-label="Giám khảo"><div class="s4judge"><span class="s4jav">' + ic(A, 'user', 18) + '</span><div><small class="hint">Giám khảo</small><p>' + (judgeTxt || '…') + '</p></div></div>' +
@@ -110,7 +116,7 @@
       main = '<button type="button" class="btn pri s4rbtn" data-act="s4:sp-start">' + ic(A, 'mic', 18) + 'Bắt đầu ghi</button><p class="hint">Dừng sau 5 giây im lặng hoặc khi hết ' + max + ' giây. Demo: dừng trước 2 giây = im lặng.</p>';
     }
     var up = s.upload ? '<div class="s4info bad" role="alert">Tải lên lỗi. Bản ghi vẫn được giữ. <button type="button" class="btn out" data-act="s4:sp-retry">Thử tải lại</button></div>' : '';
-    var right = '<section class="s4right s4sright" aria-label="Ghi âm"><div class="s4sbar"><span class="hint">' + idx + ' / ' + inPart.length + ' câu</span>' + timeLbl + '</div>' + main + up +
+    var right = '<section class="s4right s4sright" aria-label="Ghi âm"><div class="s4sbar"><span class="hint">Part ' + part + '</span>' + timeLbl + '</div>' + main + up +
       '<p class="s4tip">' + hint + '</p>' + ((s.st === 'ready' || s.st === 'prep') ? '<button type="button" class="btn ghost s4skip" data-act="s4:sp-skip">Bỏ qua câu</button>' : '') + '</section>';
     return '<div class="solo s4write">' + head + '<div class="s4split">' + left + right + '</div></div>';
   }

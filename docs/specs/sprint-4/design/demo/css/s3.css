@@ -175,7 +175,8 @@ i.na { background:var(--input); }
 .s3din.ok { border-color:var(--success); background:color-mix(in srgb,var(--success) 10%,var(--card)); }
 .s3din.bad { border-color:var(--destructive); background:color-mix(in srgb,var(--destructive) 8%,var(--card)); }
 .s3dans { font-size:12px; line-height:16px; color:var(--success); font-weight:600; }
-.s3keys { text-align:center; }
+.s3keys { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.s3keys kbd { font:inherit; font-weight:600; padding:1px 6px; margin-right:4px; border:1px solid var(--border); border-radius:6px; background:var(--card); }
 
 /* Tablet */
 @container app (max-width:1023px) {
@@ -214,17 +215,13 @@ i.na { background:var(--input); }
 }
 
 /* Chính tả: ô chọn tốc độ (component ô chọn S1) — chỉ chỉnh độ rộng */
-.s3spd .pick { min-width:0; width:96px; }
-.s3spd .plist.drop { left:auto; right:0; max-height:300px; }
-.s3spd { margin-left:auto; }
 .s3setrow { display:flex; flex-direction:column; gap:6px; }
 .s3setrow.dis { opacity:.5; }
 .s3setrow .seg { flex-wrap:wrap; }
 @container app (max-width:767px) {
   .s3player { flex-wrap:nowrap; gap:8px; }
   .s3play { min-width:0; }
-  .s3spd .pick { width:84px; }
-}
+  }
 .s3more { display:flex; justify-content:center; padding:8px 0 4px; }
 .s3more .btn { min-width:160px; }
 @container app (max-width:767px) { .s3more .btn { width:100%; } }
@@ -240,3 +237,22 @@ i.na { background:var(--input); }
 .s3tierbtn { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 4px; text-align:left; }
 .s3tierbtn .s3h2 { margin:0; flex:1; }
 @media (max-width: 767px) { .s3toolbar .s3search { min-width:100%; } .s3menu { left:0; right:auto; max-width:calc(100vw - 48px); } }
+
+/* Popover cài đặt chính tả */
+.s3dset { position:relative; }
+.s3pop { position:absolute; z-index:24; top:calc(100% + 8px); right:0; width:260px; padding:14px; display:flex; flex-direction:column; gap:12px; }
+.s3setdd .pick { width:100%; min-width:0; }
+.s3setdd { display:flex; width:100%; }
+
+/* Thanh chuyển câu */
+.s3snav { display:flex; align-items:center; gap:8px; padding:8px 20px; border-bottom:1px solid var(--border); background:var(--card); }
+.s3snl { display:flex; gap:6px; overflow-x:auto; flex:1; justify-content:center; scrollbar-width:none; }
+.s3sn { flex:none; min-width:36px; height:36px; padding:0 8px; border-radius:var(--radius); border:1px solid var(--input); background:var(--card); font-weight:600; font-variant-numeric:tabular-nums; }
+.s3sn.done { background:color-mix(in srgb,var(--success) 12%,var(--card)); border-color:var(--success); }
+.s3sn.on { background:var(--primary); color:var(--primary-fg); border-color:var(--primary); }
+.s3snav .ibtn:disabled { opacity:.35; pointer-events:none; }
+@container app (max-width:767px) {
+  .s3snav { padding:8px 12px; }
+  .s3sn { min-width:44px; height:44px; }
+  .s3snav .s2cnt { display:none; }
+}

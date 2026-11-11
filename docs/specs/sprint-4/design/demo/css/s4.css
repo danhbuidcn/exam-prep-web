@@ -167,3 +167,20 @@ button.lnk { min-height:36px; display:inline-flex; align-items:center; color:var
 @container app (max-width:767px) { .s4write .fchip, .s4rwc .fchip { min-height:44px; } button.lnk { min-height:44px; } }
 .s4hbtn { align-self:flex-start; } .s4hint { padding:14px; display:grid; gap:10px; }
 @container app (max-width:767px) { .s4hbtn { min-height:44px; } }
+
+/* Khung chung màn làm bài (theo màn Chính tả): thanh trên 1 hàng + hàng tiến độ */
+.s4th .seg { margin-left:4px; }
+.s4th .seg .segb.dis { opacity:.45; pointer-events:none; }
+.s4th .s4clock { margin-left:4px; }
+.s4tmeta { margin:-4px 0 8px; font-size:13px; font-weight:600; color:var(--muted-fg); }
+.s4prog { justify-content:flex-start; }
+.s4prog .s3snl { justify-content:flex-start; }
+.s4prog span.s3sn { display:inline-flex; align-items:center; justify-content:center; }
+.s4pbar { flex:1; height:6px; border-radius:99px; background:var(--muted); overflow:hidden; }
+.s4pbar i { display:block; height:100%; background:var(--primary); border-radius:99px; }
+@container app (max-width:767px) {
+  .s4prog .s2cnt { display:inline; }
+  .s4prog span.s3sn { min-width:32px; height:32px; }
+}
+.s3sn:disabled { opacity:.4; cursor:default; }
+.s4mode .pick { width:auto; min-width:120px; }

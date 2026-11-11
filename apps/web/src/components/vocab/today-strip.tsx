@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Settings } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -34,7 +34,7 @@ export function TodayStrip({ today, locale }: { today: Today; locale: Locale }) 
           <span aria-disabled className={cn(mainClass, "cursor-not-allowed opacity-50 hover:bg-primary")}>{fill(tr("vocab.startReview"), { n: 0 })}</span>
         )}
         <button type="button" className={iconButton} aria-label={tr("vocab.settings")} onClick={() => setDialog("settings")}>
-          <Settings className="size-[18px]" aria-hidden />
+          <SlidersHorizontal className="size-[18px]" aria-hidden />
         </button>
         <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("vocab.help")} onClick={() => setDialog("help")}>
           ?

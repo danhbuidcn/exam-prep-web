@@ -113,7 +113,7 @@
       '<div class="s3rva">' + (nDue || !nNew
         ? '<a class="btn pri sm' + (nDue ? '' : ' dis') + '" href="#/ielts/vocab/review">Bắt đầu ôn (' + nDue + ')</a>'
         : '<a class="btn pri sm" href="#/ielts/vocab/review?kind=new">Học từ mới (' + nNew + ')</a>') +
-      '<a class="ibtn s3ib" href="#/ielts/vocab?' + pre + 'srs=set" aria-label="Cài đặt ôn tập">' + ic('gear', 18) + '</a>' +
+      '<a class="ibtn s3ib" href="#/ielts/vocab?' + pre + 'srs=set" aria-label="Cài đặt ôn tập">' + ic('sliders', 18) + '</a>' +
       '<a class="ibtn s3ib" href="#/ielts/vocab?' + pre + 'srs=help" aria-label="Ôn tập là gì">?</a></div></section>';
     var grp = TABS.filter(function (t) { return t[2].indexOf(tab) >= 0; })[0];
     var tabs = '<nav class="seg s3tabs" aria-label="Từ vựng">' + TABS.map(function (t) { return '<a class="segb ' + (t === grp ? 'on' : '') + '"' + (t === grp ? ' aria-current="page"' : '') + ' href="#/ielts/vocab' + (t[2][0] === 'library' ? '' : '?tab=' + t[2][0]) + '">' + t[1] + (t[0] === 'mine' ? ' <small>' + st().mine.length + '</small>' : '') + '</a>'; }).join('') + '</nav>';
@@ -310,8 +310,11 @@
     if (!u.sess || u.sess.key !== key) { u.sess = buildSession(q); u.sess.key = key; }
     var s = u.sess, total = s.items.length;
     var hdr = function (n) {
-      return '<header class="s2th s3th"><a class="s2x" href="#/ielts/vocab" data-act="s3:sessexit" aria-label="Thoát">' + ic('x', 18) + '<span>Thoát</span></a><span class="s2tt">' + MODE[st().srs.mode] + '</span>' +
-        '<span class="s3sp"></span><span class="s2cnt">' + n + '</span><a class="ibtn" href="#/ielts/vocab/review?' + (q.ex ? 'ex=' + q.ex + '&' : '') + 'srs=set" aria-label="Cài đặt">' + ic('gear', 18) + '</a></header>';
+      var mode = dropdown('srsmode', 'Chế độ', [['recog', 'Nhận diện'], ['prod', 'Vận dụng'], ['mix', 'Kết hợp']], st().srs.mode, function (v) { st().srs.mode = v; A.save(); }, 's4mode');
+      var parts = n.split('/'), pct = +parts[1] ? Math.round(+parts[0] / +parts[1] * 100) : 0;
+      return '<header class="s2th s3th"><a class="s2x" href="#/ielts/vocab" data-act="s3:sessexit" aria-label="Danh sách">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">Ôn từ</span>' +
+        '<span class="s3sp"></span>' + mode + '</header>' +
+        '<nav class="s3snav s4prog" aria-label="Tiến độ"><span class="s2cnt">' + n + '</span><span class="s4pbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></span></nav>';
     };
     if (!total) return '<div class="s2take">' + hdr('0/0') + '<div class="s3center">' + empty('Hôm nay đã xong. Lưu thêm từ ở Thư viện hoặc Bộ từ.', '<a class="btn pri" href="#/ielts/vocab">Về trang từ vựng</a>') + '</div></div>';
     if (q.done || s.i >= total) return '<div class="s2take">' + hdr(total + '/' + total) + '<div class="s3center">' + sessDone(q.done ? { answered: 12, firstRight: 10, newN: 4, total: 12 } : { answered: s.answered, firstRight: s.firstRight, newN: s.newN, total: total }) + '</div></div>';
@@ -484,7 +487,7 @@
     var items = practiceItems(key);
     if (!u.gp || u.gp.key !== key + (q.at || '') + (q.done || '')) u.gp = { key: key + (q.at || '') + (q.done || ''), i: Math.max(0, (+q.at || 1) - 1), right: {}, fb: null, val: '', typoUsed: false };
     var g = u.gp, N = items.length, back = key === 'mist' ? '#/ielts/grammar/mistakes' : '#/ielts/grammar/' + key;
-    var hdr = '<header class="s2th s3th"><a class="s2x" href="' + back + '" data-act="s3:gpexit" aria-label="Thoát">' + ic('x', 18) + '<span>Thoát</span></a><span class="s2tt">' + (key === 'mist' ? 'Lỗi sai của tôi' : 'Present Simple · Bài 1') + '</span><span class="s3sp"></span><span class="s2cnt">' + Math.min(g.i + 1, N) + '/' + N + '</span></header>';
+    var hdr = '<header class="s2th s3th"><a class="s2x" href="' + back + '" data-act="s3:gpexit" aria-label="Danh sách">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">' + (key === 'mist' ? 'Lỗi sai của tôi' : 'Present Simple · Bài 1') + '</span></header>' + (q.done || g.i >= N || !N ? '' : gpNav(g, N));
     if (q.done || g.i >= N || !N) {
       var right = q.done ? 16 : Object.keys(g.right).length;
       var rows = items.map(function (it, i) { var ok = q.done ? [2, 8, 10, 14].indexOf(i) < 0 : g.right[i]; return '<div class="s3wrow"><span class="s3num ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><div class="s3wcol"><span>' + esc(it.q) + '</span><span class="hint">Đáp án: ' + esc(ansText(it)) + '</span></div></div>'; }).join('');
@@ -511,6 +514,18 @@
     return '<div class="s2take">' + hdr + '<div class="s3center"><div class="card s3card"><span class="hint s3exk">' + T.KIND[it.k] + '</span><p class="s3q">' + esc(it.q) + '</p>' + ans + fbh +
       (fb && fb.final ? '' : '<div class="s3acts"><button type="button" class="btn pri" data-act="s3:gcheck">Kiểm tra · Enter</button></div>') + '</div></div></div>';
   }
+  // Hàng chuyển câu luyện ngữ pháp: chỉ nhảy về câu đã làm (xem lại), không nhảy tới câu chưa làm
+  function gpNav(g, N) {
+    var b = '', top = Math.max(g.max || 0, g.i);
+    for (var k = 0; k < N; k++) {
+      var cur = k === g.i, done = k < top;
+      b += '<button type="button" class="s3sn' + (cur ? ' on' : done ? ' done' : '') + '" data-act="s3:gpgo" data-v="' + k + '"' + (cur ? ' aria-current="step"' : '') + (!done && !cur ? ' disabled' : '') + ' aria-label="Câu ' + (k + 1) + '">' + (k + 1) + '</button>';
+    }
+    return '<nav class="s3snav" aria-label="Chuyển câu"><span class="s2cnt">Câu ' + (g.i + 1) + '/' + N + '</span>' +
+      '<button type="button" class="ibtn" data-act="s3:gpgo" data-v="' + (g.i - 1) + '"' + (g.i === 0 ? ' disabled' : '') + ' aria-label="Câu trước">' + ic('chevl', 18) + '</button>' +
+      '<span class="s3snl">' + b + '</span>' +
+      '<button type="button" class="ibtn" data-act="s3:gpgo" data-v="' + (g.i + 1) + '"' + (g.i + 1 > top ? ' disabled' : '') + ' aria-label="Câu sau">' + ic('chev', 18) + '</button></nav>';
+  }
   function ansText(it) { if (it.k === 'pick') return it.a + '. ' + it.opts['ABCD'.indexOf(it.a)]; return it.a[0] === '__ok__' ? 'Câu đã đúng' : it.a[0]; }
 
   // ═══ F5 · Tìm lỗ hổng ═══
@@ -523,7 +538,7 @@
     if (!u.chk) u.chk = { i: 0, ans: {} };
     var c = u.chk, N = T.CHECK.length;
     var strip = '<div class="s3tiers" aria-label="Tầng">' + T.TIERS.map(function (t, i) { return '<span class="' + (i === 0 ? 'on' : i === 1 ? 'next' : '') + '">' + t.name + '</span>'; }).join('') + '</div>';
-    var hdr = '<header class="s2th s3th"><a class="s2x" href="#/ielts/grammar/check" aria-label="Thoát">' + ic('x', 18) + '<span>Thoát</span></a><span class="s2tt">Tìm lỗ hổng</span><span class="s3sp"></span><span class="s2cnt">' + Math.min(c.i + 1, N) + '/' + N + '</span></header>';
+    var hdr = '<header class="s2th s3th"><a class="s2x" href="#/ielts/grammar/check" aria-label="Danh sách">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">Tìm lỗ hổng</span><span class="s3sp"></span><span class="s2cnt">' + Math.min(c.i + 1, N) + '/' + N + '</span></header>';
     if (q.tierdone || c.i >= N) {
       var right = q.tierdone ? 9 : T.CHECK.filter(function (x, i) { return c.ans[i] === x[3]; }).length, pct = Math.round(right / N * 100);
       return '<div class="s2take">' + hdr + strip + '<div class="s3center"><div class="card s3done"><h2>Xong tầng A1–A2</h2><p class="s3big">' + right + '/' + N + ' · ' + pct + '%</p>' +
@@ -585,12 +600,12 @@
     if (!u.dspeed || u.dspeed.id !== d.id) u.dspeed = { id: d.id, v: '1' }; // mở bài khác → về 1×
     var t = u.dt;
     var hdr = '<header class="s2th s3th"><a class="s2x" href="#/ielts/dictation">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">' + d.name + '</span><span class="s3sp"></span>' +
-      '<span class="s2cnt">Câu ' + Math.min(t.i + 1, 8) + '/8</span><button type="button" class="ibtn" data-act="s3:dset" aria-label="Cài đặt">' + ic('gear', 18) + '</button>' + seg([['full', 'Chép câu'], ['blanks', 'Điền từ']], mode, function (i, o) { return '<a role="radio" aria-checked="' + o + '" class="segb ' + (o ? 'on' : '') + '" href="#/ielts/dictation/' + d.id + '?mode=' + i[0] + '">' + i[1] + '</a>'; }) + '</header>';
+      '<span class="pickwrap s3dset"><button type="button" class="ibtn" data-act="s3:dset" aria-haspopup="dialog" aria-expanded="' + !!u.dsetOpen + '" aria-label="Cài đặt">' + ic('sliders', 18) + '</button>' + setPop()  + '</span>' + seg([['full', 'Chép câu'], ['blanks', 'Điền từ']], mode, function (i, o) { return '<a role="radio" aria-checked="' + o + '" class="segb ' + (o ? 'on' : '') + '" href="#/ielts/dictation/' + d.id + '?mode=' + i[0] + '">' + i[1] + '</a>'; }) + '</header>';
     if (q.done || t.i >= T.SENT.length) return '<div class="s2take">' + hdr + '<div class="s3scroll">' + dictDone(d, q.done ? { acc: 88, hints: 2, xp: 66, wrong: ['ingredients', 'discount', 'basket'] } : { acc: t.all ? Math.round(t.right / t.all * 100) : 0, hints: t.totalHints, xp: t.xp, wrong: t.wrong }) + '</div></div>';
     var S = T.SENT[t.i], ws = words(S.s);
     var player = q.audio === 'err' && !t.retried
       ? '<div class="s3fb bad" role="alert"><b>Không phát được âm thanh</b><div class="s3acts"><button type="button" class="btn out sm" data-act="s3:dretry">Thử lại</button><button type="button" class="btn ghost sm" data-act="s3:dshow">Xem câu</button></div>' + (t.show ? '<p>' + esc(S.s) + '</p>' : '') + '</div>'
-      : '<div class="s3player"><button type="button" class="btn pri s3play" id="s3play" data-plays="' + (t.plays || 0) + '" data-act="s3:dplay" aria-label="' + (t.playing ? 'Dừng' : 'Phát') + '">' + playLabel(t.playing) + '</button><button type="button" class="btn out sm" data-act="s3:dreplay">' + ic('redo', 14) + 'Nghe lại</button>' + speedPicker() + '</div>';
+      : '<div class="s3player"><button type="button" class="btn pri s3play" id="s3play" data-plays="' + (t.plays || 0) + '" data-act="s3:dplay" aria-label="' + (t.playing ? 'Dừng' : 'Phát') + '">' + playLabel(t.playing) + '</button></div>';
     var gr = t.graded, boxes = ws.map(function (w, j) {
       var blank = mode === 'full' || S.k.indexOf(j) >= 0, b = bare(w), punct = w.slice(b.length);
       if (!blank) return '<span class="s3dw">' + esc(w) + '</span>';
@@ -601,9 +616,9 @@
     var blanks = ws.filter(function (w, j) { return mode === 'full' || S.k.indexOf(j) >= 0; }).length, filled = Object.keys(t.vals).filter(function (k) { return t.vals[k]; }).length;
     var foot = gr ? '<div class="s3fb ' + (gr.allOk ? 'ok' : 'bad') + '"><b>' + esc(S.s) + '</b><p>' + esc(S.vi) + '</p><p class="hint">Đúng ' + gr.right + '/' + gr.n + ' từ · +' + gr.xp + ' XP' + (gr.allOk ? '' : ' · sửa ô đỏ rồi chấm lại được, điểm tính lần đầu') + '</p>' +
         '<div class="s3acts">' + (gr.allOk ? '' : '<button type="button" class="btn out" data-act="s3:dfix">Sửa lại</button>') + '<button type="button" class="btn pri" data-act="s3:dnext" id="s3next">' + (t.i >= 7 ? 'Xem tổng kết' : 'Câu tiếp') + '</button></div></div>'
-      : '<div class="s3row"><span class="hint" id="s3filled">Đã điền ' + filled + '/' + blanks + ' từ</span><span class="s2pa"><button type="button" class="btn ghost sm" data-act="s3:dhint">Gợi ý</button><button type="button" class="btn pri" data-act="s3:dcheck">Chấm · Enter</button></span></div>';
-    return '<div class="s2take">' + hdr + '<div class="s3center"><div class="card s3card s3dict">' + player + '<div class="s3dline">' + boxes + '</div>' + foot +
-      '<p class="hint s3keys">Space: ô sau · Alt+K: phát/dừng · Enter: chấm · Ctrl: nghe lại</p></div></div></div>';
+      : '<div class="s3row"><span class="hint" id="s3filled">Đã điền ' + filled + '/' + blanks + ' từ</span><span class="s2pa"><button type="button" class="btn out" data-act="s3:dhint">Gợi ý</button><button type="button" class="btn pri" data-act="s3:dcheck">Chấm</button></span></div>';
+    return '<div class="s2take">' + hdr + sentNav(t, d) + '<div class="s3center"><div class="card s3card s3dict">' + player + '<div class="s3dline">' + boxes + '</div>' + foot +
+      '<p class="hint s3keys"><span><kbd>Space</kbd> ô sau</span><span><kbd>Alt+K</kbd> phát/dừng</span><span><kbd>Enter</kbd> chấm</span></p></div></div></div>';
   }
   function dictDone(d, r) {
     return '<div class="card s3done"><h2>Tổng kết · ' + d.name + '</h2><div class="s3stats"><div><b>' + r.acc + '%</b><span class="hint">Độ chính xác</span></div><div><b>' + r.hints + '</b><span class="hint">Gợi ý đã dùng</span></div><div><b>+' + r.xp + '</b><span class="hint">XP</span></div></div>' +
@@ -618,8 +633,8 @@
     res.right = right; res.n = n; res.allOk = right === n; res.xp = t.firstDone.xp;
     t.graded = res;
   }
-  var SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5'];
-  var REPLAYS = [['0', 'Không'], ['1', '1 lần'], ['2', '2 lần'], ['3', '3 lần'], ['inf', 'Liên tục']];
+  var SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5', '1.75', '2', '2.25', '2.5', '2.75', '3'];
+  var REPLAYS = [['0', 'Không']].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return [String(n), n + ' lần']; }), [['inf', 'Liên tục']]);
   var GAPS = [['0.5', '0.5 giây'], ['1', '1 giây'], ['2', '2 giây'], ['3', '3 giây']];
   function playLabel(on) { return ic(on ? 'pause' : 'play', 18) + (on ? 'Dừng' : 'Phát'); }
   function dset() { return st().dictSet || (st().dictSet = { replay: '0', gap: '0.5' }); }
@@ -641,7 +656,7 @@
       (u.dd === key && !A.isPhone() ? ddList(key, 'drop') : '') + '</span>';
   }
   function speedPicker() {
-    return dropdown('speed', 'Tốc độ', SPEEDS.map(function (v) { return [v, v + '×']; }), u.dspeed.v, function (v) { u.dspeed.v = v; }, 's3spd');
+    return dropdown('speed', 'Tốc độ', SPEEDS.map(function (v) { return [v, v + '×']; }), u.dspeed.v, function (v) { u.dspeed.v = v; }, 's3setdd');
   }
   function setPlaying(on) {
     var t = u.dt; if (!t) return; t.playing = on;
@@ -663,10 +678,28 @@
     };
     once();
   }
-  function setDlg() {
+  // Thanh chuyển câu: ‹ 1 2 … 8 ›, câu hiện tại nổi bật, câu đã làm có dấu
+  function sentNav(t, d) {
+    var n = T.SENT.length, reached = (st().dict[d.id] || {}).at || 0, b = '';
+    for (var k = 0; k < n; k++) {
+      var cur = k === t.i;
+      b += '<button type="button" class="s3sn' + (cur ? ' on' : k < reached ? ' done' : '') + '" data-act="s3:dgo" data-v="' + k + '"' + (cur ? ' aria-current="step"' : '') + ' aria-label="Câu ' + (k + 1) + (k < reached && !cur ? ' (đã làm)' : '') + '">' + (k + 1) + '</button>';
+    }
+    return '<nav class="s3snav" aria-label="Chuyển câu"><span class="s2cnt">Câu ' + (t.i + 1) + '/' + n + '</span>' +
+      '<button type="button" class="ibtn" data-act="s3:dgo" data-v="' + (t.i - 1) + '"' + (t.i === 0 ? ' disabled' : '') + ' aria-label="Câu trước">' + ic('chevl', 18) + '</button>' +
+      '<span class="s3snl">' + b + '</span>' +
+      '<button type="button" class="ibtn" data-act="s3:dgo" data-v="' + (t.i + 1) + '"' + (t.i >= n - 1 ? ' disabled' : '') + ' aria-label="Câu sau">' + ic('chev', 18) + '</button></nav>';
+  }
+  function setPop() {
+    if (!u.dsetOpen) return '';
     var c = dset();
-    var row = function (label, items, on, act, dis) { return '<div class="s3setrow' + (dis ? ' dis' : '') + '"><span class="name">' + label + '</span>' + seg(items, on, function (i, o) { return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? 'on' : '') + '" data-act="s3:' + act + '" data-v="' + i[0] + '"' + (dis ? ' disabled' : '') + '>' + i[1] + '</button>'; }) + '</div>'; };
-    return dlg('Cài đặt', '<div class="s3dlgb">' + row('Tự phát lại', REPLAYS, c.replay, 'dreplayset') + row('Nghỉ giữa các lần', GAPS, c.gap, 'dgapset', c.replay === '0') + '</div>');
+    var row = function (label, key, items, cur, set, dis) {
+      return '<div class="s3setrow' + (dis ? ' dis' : '') + '"><span class="name">' + label + '</span>' + dropdown(key, label, items, cur, set, 's3setdd') + '</div>';
+    };
+    return '<div class="card s3pop" role="dialog" aria-label="Cài đặt">' +
+      '<div class="s3setrow"><span class="name">Tốc độ</span>' + speedPicker() + '</div>' +
+      row('Tự phát lại', 'dreplay', REPLAYS, c.replay, function (v) { c.replay = v; A.save(); }) +
+      row('Nghỉ giữa các lần', 'dgap', GAPS, c.gap, function (v) { c.gap = v; A.save(); }, c.replay === '0') + '</div>';
   }
   function speak(text, rate, lang) {
     try { var sy = window.speechSynthesis; if (!sy) return; sy.cancel(); var m = new SpeechSynthesisUtterance(text); m.lang = lang || 'en-GB'; m.rate = +rate || 1; sy.speak(m); } catch (e) { /* trình duyệt không hỗ trợ */ }
@@ -676,7 +709,6 @@
   function overlay(api) {
     A = api; var r = A.parse(), q = r.q, p = r.parts;
     if (p[0] !== 'ielts') return '';
-    if (p[1] === 'dictation' && p[2] && u.dsetOpen) return setDlg();
     if (u.dd && DD[u.dd] && A.isPhone()) return dlg(DD[u.dd].label, ddList(u.dd, 'sheetlist'));
     if (p[1] === 'vocab' && q.srs === 'set') return srsSetDlg();
     if (p[1] === 'vocab' && q.srs === 'help') return srsHelpDlg();
@@ -814,7 +846,8 @@
         if (res.ok) { g.right[g.i] = true; if (first) { S3.gdone[key] = 1; A.S.xp += 10; } if (it2.mistake != null) S3.fixed[it2.mistake] = 1; }
         A.save(); g.fb = { ok: res.ok, final: true, xp: first }; A.render(); return focusSoon('#s3next');
       }
-      case 'gnext': { var g2 = u.gp; g2.i++; g2.fb = null; g2.val = ''; g2.typoUsed = false; A.render(); return focusSoon('[data-s3in="gp"]'); }
+      case 'gpgo': { var g3 = u.gp, to = +v; if (!(to >= 0) || to > (g3.max || 0) || to === g3.i) return; g3.i = to; g3.fb = null; g3.val = ''; g3.typoUsed = false; A.render(); return focusSoon('[data-s3in="gp"]'); }
+      case 'gnext': { var g2 = u.gp; g2.i++; g2.max = Math.max(g2.max || 0, g2.i); g2.fb = null; g2.val = ''; g2.typoUsed = false; A.render(); return focusSoon('[data-s3in="gp"]'); }
       case 'gpexit': return A.toast('Đã lưu tiến độ');
       case 'toggle': u.open[v] = !u.open[v]; return A.render();
       case 'chkpick': u.chk.ans[u.chk.i] = +v; return A.render();
@@ -825,11 +858,10 @@
       case 'dtp': u.dtp = v; return A.render();
       case 'ddopen': u.dd = u.dd === k ? null : k; return A.render();
       case 'ddpick': DD[k].pick(v); u.dd = null; return A.render();
-      case 'dset': u.dsetOpen = true; u.dd = null; return A.render();
+      case 'dset': u.dsetOpen = !u.dsetOpen; u.dd = null; return A.render();
       case 'dreplayset': dset().replay = v; A.save(); return A.render();
       case 'dgapset': dset().gap = v; A.save(); return A.render();
       case 'dplay': if (u.dt.playing) return stopPlay(); return playSentence();
-      case 'dreplay': return playSentence();
       case 'dretry': u.dt.retried = true; return A.render();
       case 'dshow': u.dt.show = !u.dt.show; return A.render();
       case 'dhint': {
@@ -843,6 +875,11 @@
       case 'dnext': {
         stopPlay(); var t4 = u.dt; t4.i++; t4.vals = {}; t4.hints = 0; t4.graded = null; t4.firstDone = null; u.lastBox = null;
         S3.dict[t4.id] = { at: Math.min(t4.i, 8) }; A.save(); A.render(); return focusSoon('.s3din');
+      }
+      case 'dgo': {
+        var gi = +v, t5 = u.dt; if (!(gi >= 0 && gi < T.SENT.length) || gi === t5.i) return;
+        stopPlay(); t5.i = gi; t5.vals = {}; t5.hints = 0; t5.graded = null; t5.firstDone = null; u.lastBox = null;
+        var pr = S3.dict[t5.id] || { at: 0 }; S3.dict[t5.id] = { at: Math.max(pr.at || 0, gi) }; A.save(); A.render(); return focusSoon('.s3din');
       }
       case 'dredo': S3.dict[u.dt.id] = { at: 0 }; A.save(); u.dt = null; return A.go(r.path + '?mode=full');
       case 'dsavewrong': A.toast('Đã lưu từ sai vào Từ của tôi'); return;
@@ -867,7 +904,7 @@
     var t = ev.target, q = A.parse().q;
     if (q.srs || q.add || q.edit || q.del || q.rewrite) return;
     var click = function (sel) { var b = A.frame.querySelector(sel); if (b && !b.disabled) { ev.preventDefault(); b.click(); return true; } return false; };
-    // Chính tả: Space = ô sau · Alt+K = phát/dừng · Enter = chấm · Ctrl (thả ra, không kèm phím khác) = nghe lại
+    // Chính tả: Space = ô sau · Alt+K = phát/dừng · Enter = chấm
     if (p[1] === 'dictation' && p[2]) {
       if (ev.altKey && (ev.key === 'k' || ev.key === 'K')) return click('[data-act="s3:dplay"]');
       if (ev.key === 'Enter') return click('#s3next') || click('[data-act="s3:dcheck"]');
@@ -886,22 +923,13 @@
     if (p[1] === 'grammar' && (p[4] === 'practice' || p[3] === 'practice') && ev.key === 'Enter') return click('#s3next') || click('[data-act="s3:gcheck"]');
   });
 
-  // Ctrl bấm rồi thả, không kèm phím nào khác → nghe lại (Ctrl+C, Ctrl+Space… không tính)
-  var ctrlAlone = false;
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Control') { ctrlAlone = !ev.repeat || ctrlAlone; return; }
-    ctrlAlone = false;
     if (ev.key === 'Escape' && (u.dd || u.dsetOpen)) { u.dd = null; u.dsetOpen = false; A.render(); }
   }, true);
-  document.addEventListener('keyup', function (ev) {
-    if (ev.key !== 'Control' || !ctrlAlone) return; ctrlAlone = false;
-    var p = A && A.parse().parts; if (!p || p[1] !== 'dictation' || !p[2] || !u.dt || u.dsetOpen) return;
-    playSentence();
-  }, true);
-  document.addEventListener('mousedown', function () { ctrlAlone = false; }, true);
   // Bấm ra ngoài danh sách tốc độ → đóng
   fr.addEventListener('click', function (ev) {
     if (u.dd && !A.isPhone() && !ev.target.closest('.s3dd')) { u.dd = null; A.render(); }
+    else if (u.dsetOpen && !u.dd && !ev.target.closest('.s3dset')) { u.dsetOpen = false; A.render(); }
   });
   function after(api) {
     A = api;

@@ -128,7 +128,12 @@ try {
   // Reload keeps answers (localStorage)
   await page.reload();
   await partButton(page, "Passage 3").click();
-  ok((await page.locator("#q-40").locator('input[type="text"]').inputValue()) === "dollars", "answers survive a reload");
+  let restored = "";
+  for (let i = 0; i < 25 && restored !== "dollars"; i++) {
+    restored = await page.locator("#q-40").locator('input[type="text"]').inputValue();
+    if (restored !== "dollars") await page.waitForTimeout(200);
+  }
+  ok(restored === "dollars", "answers survive a reload");
 
   // Submit
   await page.getByRole("button", { name: "Nộp bài" }).click();
@@ -171,7 +176,7 @@ try {
   ok((await page.getByRole("button", { name: /^Part 2( Câu|$)/ }).count()) === 0, "drill shows only the chosen part");
 
   // Leave keeps the attempt; list offers Resume
-  await page.getByRole("button", { name: "Thoát" }).click();
+  await page.getByRole("button", { name: "Danh sách" }).click();
   await page.getByRole("button", { name: "Thoát và lưu" }).click();
   await page.waitForURL(/mock-tests/);
   await page.goto(`${base}/ielts/mock-tests?skill=listening`);
@@ -196,7 +201,7 @@ try {
   await page.locator("div", { hasText: /^Sức khoẻ/ }).getByRole("link", { name: "Đọc" }).first().click();
   await page.waitForURL(/parts=\d&feedback=end/);
   ok(await visible(page.getByRole("button", { name: /^Passage \d( Câu|$)/ })), "topic link opens one passage");
-  await page.getByRole("button", { name: "Thoát" }).click();
+  await page.getByRole("button", { name: "Danh sách" }).click();
   await page.getByRole("button", { name: "Thoát và lưu" }).click();
   await page.waitForURL(/mock-tests/);
 

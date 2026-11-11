@@ -237,7 +237,7 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
   const header = (
     <header className="sticky top-0 z-20 border-b bg-card">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2 sm:px-6">
-        <button type="button" onClick={() => leave("/ielts/dictation")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold hover:bg-muted" aria-label={tr("dictation.back")}>
+        <button type="button" onClick={() => leave("/ielts/dictation")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted" aria-label={tr("dictation.back")}>
           <ChevronLeft className="size-5" aria-hidden />
           <span className="hidden sm:inline">{tr("dictation.back")}</span>
         </button>

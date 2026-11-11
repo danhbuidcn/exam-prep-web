@@ -67,6 +67,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Đồng hồ | `mm:ss`; ≤ 5 phút `warning`, ≤ 1 phút `destructive` |
 | Bảng số câu | Ô 32×32 · đã làm nền `primary/15` · đang xem viền `primary` · cờ chấm `warning` |
 | Trình phát audio | ▶/⏸, thanh tiến độ, `mm:ss`, tốc độ 0.75/1/1.25; chế độ thi ẩn tua, dừng |
+| Khung màn làm bài | Màn toàn màn hình (Chính tả, Viết, Nói, Impromptu, Ôn từ, Luyện ngữ pháp, Tìm lỗ hổng). **Thanh trên 1 hàng**, nền `card`, rộng hết màn: `‹ Danh sách` (mọi màn, kể cả màn không về danh sách; không dùng ✕ Thoát) · tên màn (VI: "Viết", "Nói", "Ôn từ"; điện thoại ẩn chữ) · … · icon thanh trượt (chỉ cài đặt riêng của màn, mở ô nổi; ⚙ chỉ dành cho Cài đặt app) · Công tắc nhóm chọn phần/chế độ (Task 1 · Task 2, Part 1 · 2 · 3, Chép câu · Điền từ) · đồng hồ · nút chính (Nộp bài / Hoàn thành). Không có hàng tab thứ 2; điện thoại: Công tắc nhóm xuống dòng dưới. **Hàng 2 (khi có nhiều câu):** "Câu x/N" + dãy số câu (đang làm nền `primary`, đã làm nền `success/12`), có ‹ › khi được nhảy câu; không nhảy được thì chỉ hiện tiến độ (số câu hoặc thanh cao 6). Không lặp nút chung của app (sáng/tối ở Cài đặt) |
 | Toast | Sonner, góc dưới phải, tự ẩn 4 giây |
 | Trang "Sắp có" | Icon búa, tiêu đề, "Sắp có", "Tính năng này đang được xây dựng." |
 | Thẻ chọn | Chọn: viền `primary` 2 + nền `primary/10` + ✓ |

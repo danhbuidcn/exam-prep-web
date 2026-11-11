@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -98,8 +98,8 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b bg-card">
         <div className="flex h-14 items-center gap-3 px-3 sm:px-6">
-          <Link href="/ielts/grammar/check" aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium hover:bg-muted">
-            <X className="size-5" aria-hidden />
+          <Link href="/ielts/grammar/check" aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted">
+            <ChevronLeft className="size-5" aria-hidden />
             <span className="hidden sm:inline">{tr("grammar.exit")}</span>
           </Link>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold max-sm:hidden">{tr("grammar.findGaps")}</p>

@@ -111,9 +111,8 @@
   function pool(part) { var p = u.imp, a = part === 2 ? IM.p2 : IM.p13, cats = part === 2 ? CAT2 : CAT13; return a.filter(function (x) { return p.cat === 'all' || x.cat === cats[+p.cat]; }); }
   function topicOf(part) { var p = u.imp; return (part === 2 ? IM.p2 : IM.p13).filter(function (x) { return x.topic === p.topic || x.title === p.topic; })[0] || pool(part)[0] || (part === 2 ? IM.p2 : IM.p13)[0]; }
   function head(A, left, extra) {
-    var dark = A.S.theme === 'dark';
-    return '<header class="s4wh s4imph"><a class="btn ghost" href="' + left[0] + '">' + A.ic('chevl', 16) + '<span class="s4tx2">' + left[1] + '</span></a><b class="s4kind">IMPROMPTU</b><span class="s4sp"></span>' +
-      '<a class="btn ghost" href="#/ielts/impromptu/history">Lịch sử</a><button type="button" class="ibtn" data-act="s4:imp-theme" aria-label="Đổi sáng / tối">' + A.ic(dark ? 'sun' : 'moon', 18) + '</button><a class="ibtn" href="#/ielts/impromptu?set=1" aria-label="Cài đặt">' + A.ic('gear', 18) + '</a></header>';
+    return '<header class="s2th s3th s4th"><a class="s2x" href="' + left[0] + '" aria-label="' + left[1] + '">' + A.ic('chevl', 18) + '<span>' + left[1] + '</span></a><span class="s2tt">Impromptu</span><span class="s3sp"></span>' +
+      '<a class="btn ghost" href="#/ielts/impromptu/history">Lịch sử</a><a class="ibtn" href="#/ielts/impromptu?set=1" aria-label="Cài đặt">' + A.ic('sliders', 18) + '</a></header>';
   }
   function ready(q, A) {
     var p = u.imp, part = p.part, cats = part === 2 ? CAT2 : CAT13;
@@ -124,7 +123,7 @@
     var tp = topicOf(part), title = part === 2 ? tp.title : tp.topic;
     var mid = p.spin ? '<div class="s4spin" id="s4spin" aria-live="polite">…</div>' : done ? '<div class="s4topic"><small class="hint">Chủ đề của bạn</small><h2>' + esc(title) + '</h2><span class="chip">' + tp.cat + '</span><div class="s4rwa"><a class="btn pri" href="#/ielts/impromptu/run?part=' + part + '">Bắt đầu</a><button type="button" class="btn out" data-act="s4:imp-spin">Quay chủ đề khác</button></div></div>'
       : '<div class="s4topic"><p class="s4big">Nhấn Quay để nhận chủ đề</p><button type="button" class="btn pri s4rbtn" data-act="s4:imp-spin">' + A.ic('redo', 18) + 'Quay</button></div>';
-    return '<div class="solo s4write s4impready">' + head(A, ['#/ielts/dashboard', 'Thoát']) + '<div class="s4center s4wide">' + seg + chips + '<div class="card s4stage">' + mid + '</div></div></div>';
+    return '<div class="solo s4write s4impready">' + head(A, ['#/ielts/dashboard', 'Danh sách']) + '<div class="s4center s4wide">' + seg + chips + '<div class="card s4stage">' + mid + '</div></div></div>';
   }
   function run(q, A) {
     var p = u.imp; if (q.part) p.part = +q.part; if (q.hint) p.hint = q.hint === '1'; var part = p.part, tp = topicOf(part), S = sets();
@@ -147,7 +146,7 @@
     else if (p.st === 'rec') tm = '<span class="s4tm rec" id="s4it">' + A.ic('mic', 16) + ' ' + mmss(p.t) + ' / ' + mmss(max) + '</span>';
     else tm = '<span class="s4tm">0:00 / ' + mmss(max) + '</span>';
     var btn = p.st === 'rec' ? '<button type="button" class="btn pri s4rbtn stop" data-act="s4:imp-stop">Dừng</button>' : '<button type="button" class="btn pri s4rbtn" data-act="s4:imp-start">' + A.ic('mic', 18) + (p.st === 'prep' ? 'Bắt đầu nói · tối đa 2:00' : 'Bắt đầu ghi') + '</button>';
-    return '<div class="solo s4write">' + head(A, ['#/ielts/impromptu', 'Thoát']) + '<div class="s4split"><section class="s4left s4sleft"><span class="chip">' + esc(part === 2 ? tp.cat : tp.topic) + '</span>' + main + '</section>' +
+    return '<div class="solo s4write">' + head(A, ['#/ielts/impromptu', 'Danh sách']) + '<div class="s4split"><section class="s4left s4sleft"><span class="chip">' + esc(part === 2 ? tp.cat : tp.topic) + '</span>' + main + '</section>' +
       '<section class="s4right s4sright"><div class="s4sbar"><span class="hint">Part ' + part + '</span>' + tm + '</div>' + btn + (p.hint ? '<label class="hint" for="s4notes">Ghi chú</label><textarea id="s4notes" class="s4rwt s4notes" rows="5" placeholder="Ghi nhanh ý của bạn…">' + esc(p.notes) + '</textarea>' : '') + '</section></div></div>';
   }
   function settingsDlg(A) {
@@ -167,7 +166,6 @@
   }
   function impAct(a, el, A) {
     var p = u.imp, S = sets();
-    if (a === 'imp-theme') { A.S.theme = A.S.theme === 'dark' ? 'light' : 'dark'; A.save(); return A.render(); }
     if (a === 'imp-part') { p.part = +el.dataset.v; p.cat = 'all'; p.topic = null; return A.go('/ielts/impromptu'); }
     if (a === 'imp-cat') { p.cat = el.dataset.v; p.topic = null; return A.go('/ielts/impromptu'); }
     if (a === 'imp-spin') {

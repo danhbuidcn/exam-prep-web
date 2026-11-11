@@ -26,7 +26,7 @@ AI chấm trong demo là kết quả mẫu cố định. Mic và whisper đượ
 | 9 | Task 1 · Map / Process | `#/ielts/writing/w2?task=1` | Đề dùng ảnh | [F2](../F2-writing.md) |
 | 10 | Task 1 · Thư (General) | `#/ielts/writing/w3?task=1` | Tình huống thư thay biểu đồ | [F2](../F2-writing.md) |
 | 11 | Task 2 | `#/ielts/writing/w1?task=2` | Đề + mẹo "5' · 30' · 5'", "x / 250 words" | [F2](../F2-writing.md) |
-| 12 | Cả đề · 2 tab | `#/ielts/writing/w1` | Tab Task 1 / Task 2, đồng hồ 60:00 chung | [F2](../F2-writing.md) |
+| 12 | Cả đề · 2 tab | `#/ielts/writing/w1` | Thanh trên 1 hàng: ‹ Danh sách · Viết · [Task 1 · Task 2] · đồng hồ 60:00 chung · Nộp bài; "Tối thiểu N từ · M phút" dưới tiêu đề đề | [F2](../F2-writing.md) |
 | 13 | Còn 5 phút | `#/ielts/writing/w1?time=low` | Đồng hồ đổi màu | [F2](../F2-writing.md) |
 | 14 | Luyện · hết giờ | `#/ielts/writing/w1?task=1&time=over` | "Hết giờ", đồng hồ đếm âm, viết tiếp được | [F2](../F2-writing.md) |
 | 15 | Dưới số từ tối thiểu | `#/ielts/writing/w1?task=2&short=1` | Cảnh báo trừ điểm; dưới 125 từ: "Bài quá ngắn để chấm (cần ít nhất N từ)" | [F2](../F2-writing.md) |
@@ -53,7 +53,7 @@ AI chấm trong demo là kết quả mẫu cố định. Mic và whisper đượ
 | --- | --- | --- | --- | --- |
 | 27 | Xin quyền micro | `#/ielts/speaking/s1?mic=ask` | Lần đầu xin quyền | [F4](../F4-speaking.md) |
 | 28 | Micro bị chặn | `#/ielts/speaking/s1?mic=denied` | Hướng dẫn mở quyền trong Chrome | [F4](../F4-speaking.md) |
-| 29 | Part 1 | `#/ielts/speaking/s1?parts=1` | Lời giám khảo, câu hỏi, Nghe lại, đồng hồ, sóng âm, "x / y câu", gợi ý độ dài | [F4](../F4-speaking.md) |
+| 29 | Part 1 | `#/ielts/speaking/s1?parts=1` | Thanh trên: ‹ Danh sách · Nói · [Part 1 · 2 · 3] · Hoàn thành; hàng 2 "Câu x/y" + dãy số câu (chỉ xem); lời giám khảo, câu hỏi, Nghe lại, đồng hồ, sóng âm, gợi ý độ dài | [F4](../F4-speaking.md) |
 | 30 | Part 2 · chuẩn bị | `#/ielts/speaking/s1?parts=2` | Cue card 4 ý, đếm 1:00 | [F4](../F4-speaking.md) |
 | 31 | Part 2 · đang nói | `#/ielts/speaking/s1?parts=2&rec=1` | "0:21 / 2:00", sóng âm | [F4](../F4-speaking.md) |
 | 32 | Part 2 · đã ghi | `#/ielts/speaking/s1?parts=2&rec=done` | "Đã ghi 0:43" + Ghi lại → Phần tiếp theo | [F4](../F4-speaking.md) |
@@ -94,7 +94,7 @@ AI chấm trong demo là kết quả mẫu cố định. Mic và whisper đượ
 | --- | --- | --- | --- | --- |
 | 53 | Sẵn sàng | `#/ielts/impromptu` | Chọn Part + danh mục, "Nhấn Quay để nhận chủ đề", Quay | [F7](../F7-impromptu.md) |
 | 54 | Đã quay | `#/ielts/impromptu?spin=done` | Chủ đề, Bắt đầu / Quay chủ đề khác | [F7](../F7-impromptu.md) |
-| 55 | Part 1 | `#/ielts/impromptu/run?part=1` | "Câu n/4", đồng hồ, nút ghi; nút **Gợi ý** mở khung ARE, 3 chip "Thử dùng", ô ghi chú, "Xem một hướng mở đầu" | [F7](../F7-impromptu.md) |
+| 55 | Part 1 | `#/ielts/impromptu/run?part=1` | Thanh trên: ‹ Danh sách · Impromptu · Lịch sử · icon thanh trượt (Cài đặt) (không có nút sáng/tối); "Câu n/4", đồng hồ, nút ghi; nút **Gợi ý** mở khung ARE, 3 chip "Thử dùng", ô ghi chú, "Xem một hướng mở đầu" | [F7](../F7-impromptu.md) |
 | 56 | Part 2 | `#/ielts/impromptu/run?part=2` | Cue card, chuẩn bị 1 phút; nút **Gợi ý** mở ~6 cụm từ + khung PPF | [F7](../F7-impromptu.md) |
 | 57 | Part 3 | `#/ielts/impromptu/run?part=3` | 3 câu; nút **Gợi ý** mở khung PEEL | [F7](../F7-impromptu.md) |
 | 58 | Cài đặt | `#/ielts/impromptu?set=1` | Âm thanh khi quay, Chuẩn bị P2 (Tắt / 30 giây / 1 phút), Nhận xét tiếng Việt, Hiện gợi ý ngay; lưu trên máy | [F7](../F7-impromptu.md) |

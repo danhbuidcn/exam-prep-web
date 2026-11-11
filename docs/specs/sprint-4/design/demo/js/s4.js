@@ -118,11 +118,12 @@
   }
   function promptHtml(id, task) {
     var p = T.pr(id);
-    if (task === 2) return '<h2>Writing Task 2</h2>' + p.t2.split('\n\n').map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<p class="hint">Write at least 250 words.</p>';
+    var meta = '<p class="s4tmeta">Tối thiểu ' + MIN[task] + ' từ · ' + (task === 1 ? 20 : 40) + ' phút</p>';
+    if (task === 2) return '<h2>Writing Task 2</h2>' + meta + p.t2.split('\n\n').map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<p class="hint">Write at least 250 words.</p>';
     var t1 = p.t1, fig = '';
     if (t1.chart) fig = t1.chart.type === 'table' ? '' : chartSvg(t1.chart);
     else if (t1.map) fig = mapSvg();
-    return '<h2>Writing Task 1</h2>' + t1.text.split('\n\n').map(function (x) { return '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>'; }).join('') + fig + '<p class="hint">Write at least ' + (t1.letter ? 150 : 150) + ' words.</p>';
+    return '<h2>Writing Task 1</h2>' + meta + t1.text.split('\n\n').map(function (x) { return '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>'; }).join('') + fig + '<p class="hint">Write at least ' + (t1.letter ? 150 : 150) + ' words.</p>';
   }
   var MIN = { 1: 150, 2: 250 }, FLOOR = { 1: 75, 2: 125 };
   function writeScreen(id, q) {
@@ -135,16 +136,16 @@
     var low = q.time === 'low', over = q.time === 'over';
     var clock = over ? '−0:42' : low ? '04:38' : (whole ? '58:12' : task === 1 ? '19:20' : '39:10');
     var cl = '<span class="s4clock' + (low || over ? ' low' : '') + '" role="timer" aria-label="Thời gian còn lại">' + ic('clock', 16) + clock + '</span>';
-    var tabsH = whole ? '<div class="s2ptabs s4wtabs" role="tablist">' + [1, 2].map(function (k) {
-      return '<button type="button" role="tab" class="s2ptab' + (task === k ? ' on' : '') + '" aria-selected="' + (task === k) + '" data-act="s4:wtask" data-v="' + k + '">Task ' + k + ' · min ' + MIN[k] + ' · ' + (k === 1 ? 20 : 40) + 'm</button>';
-    }).join('') + '</div>' : '';
+    var tabsH = whole ? '<span class="seg" role="tablist" aria-label="Task">' + [1, 2].map(function (k) {
+      return '<button type="button" role="tab" class="segb' + (task === k ? ' on' : '') + '" aria-selected="' + (task === k) + '" data-act="s4:wtask" data-v="' + k + '">Task ' + k + '</button>';
+    }).join('') + '</span>' : '';
     var tip = task === 1 ? 'Lập dàn ý 3\' · viết 15\' · soát 2\'' : 'Lập dàn ý 5\' · viết 30\' · soát 5\'';
     var warn = n < MIN[task] ? '<span class="s4warn">Dưới số từ tối thiểu sẽ bị trừ điểm</span>' : '';
     var short = n > 0 && n < FLOOR[task] ? '<div class="s4info bad" role="alert">Bài quá ngắn để chấm (cần ít nhất ' + FLOOR[task] + ' từ)</div>' : '';
     var status = q.offline === '1' ? '<span class="s4save bad">Chưa lưu — đang thử lại · giữ bản trên máy</span>' : '<span class="s4save" id="s4save">Đã tự lưu ' + nowHM() + '</span>';
     var overBanner = over ? '<div class="s4info warn" role="status">Hết giờ — bạn vẫn viết tiếp được. Đồng hồ đếm âm.</div>' : '';
-    var head = '<header class="s4wh"><a class="btn ghost" href="#/ielts/writing/' + id + (q.task ? '?task=' + q.task + '&' : '?') + 'exit=1">' + ic('x', 16) + 'Thoát</a><b class="s4kind">WRITING</b>' + cl + '<button type="button" class="btn pri" data-act="s4:submit" data-id="' + id + '">Nộp bài</button></header>';
-    return '<div class="solo s4write">' + head + tabsH +
+    var head = '<header class="s2th s3th s4th"><a class="s2x" href="#/ielts/writing/' + id + (q.task ? '?task=' + q.task + '&' : '?') + 'exit=1" aria-label="Danh sách">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">Viết</span><span class="s3sp"></span>' + tabsH + cl + '<button type="button" class="btn pri" data-act="s4:submit" data-id="' + id + '">Nộp bài</button></header>';
+    return '<div class="solo s4write">' + head +
       '<div class="s4split"><section class="s4left" aria-label="Đề bài">' + promptHtml(id, task) + '<p class="s4tip">' + tip + '</p></section>' +
       '<section class="s4right" aria-label="Bài viết"><textarea id="s4ta" class="s4ta" data-id="' + id + '" data-task="' + task + '" placeholder="Bắt đầu viết bài của bạn…" aria-label="Bài viết Task ' + task + '">' + esc(text) + '</textarea>' +
       short + overBanner + '<div class="s4foot"><span id="s4wc" class="s4wc">' + n + ' / ' + MIN[task] + ' từ</span>' + warn + status + '</div></section></div></div>';
