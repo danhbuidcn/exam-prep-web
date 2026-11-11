@@ -1,9 +1,9 @@
 # S3: code Từ vựng + Ngữ pháp + Chính tả, deploy PROD
 
-Trạng thái: 🔄 đang làm (owner `ok` 2026-11-11) · Tạo: 2026-11-11 12:00
+Trạng thái: ✅ xong, đã deploy PROD 2026-11-11 (xem [part-f](2026-11-11-s3-part-f-release.md)) · Tạo: 2026-11-11 12:00
 
 ## Handoff
-Đang ở bước 7–10 (giao diện web): 3 agent viết UI Từ vựng / Ngữ pháp / Chính tả, mỗi agent chỉ sửa `apps/web/src/app/(app|take)/ielts/<vocab|grammar|dictation>/**`, `components/<area>/`, `lib/i18n-s3/<area>.ts`. Dev server: `cd apps/web && npx next dev -p 3099`; chụp ảnh: `node apps/web/scripts/s3-shot.mjs <dir> <urls>`. Backend + nội dung đã commit (`b3feb14`, `09c94da`). Bước tiếp: review UI, e2e `e2e-s3.mjs`, review agent khác, release (đẩy 2 migration cloud → `seed-s3.mjs --cloud` → deploy).
+2026-11-11 14:30 · Giao diện 3 phần đã viết xong và commit (`2fa8120`); test + type-check xanh. Việc còn lại (bước 7–13) đã chia thành 6 phần cho nhiều phiên: xem [s3-split](2026-11-11-s3-split.md). Chưa commit: sửa thanh trên cùng ở `vocab/review/session.tsx` (phần A), `grammar/practice-runner.tsx` + `check-runner.tsx` (phần B), bản nháp `apps/web/scripts/e2e-s3.mjs` (phần D). Dev server: `http://localhost:3099`.
 
 ## Plan
 
@@ -30,13 +30,13 @@ Trạng thái: 🔄 đang làm (owner `ok` 2026-11-11) · Tạo: 2026-11-11 12:0
 - [x] 4. Nội dung viết tay: 22 chủ đề ngữ pháp A1–Nền tảng đủ bài + 1 bài mẫu mỗi tầng còn lại, collocations 12×20, phrasal 8×10, ý tưởng 2×8, chính tả 30 bài × 8 câu; kiểm tự động
 - [x] 5. Script nạp `import-vocab`, `gen-decks`, `import-grammar`, `import-dictation` (chạy 2 lần không trùng) → DB Nội dung local
 - [x] 6. API `/api/v1`: từ vựng (thư viện, bộ từ, lưu/sửa/xoá, nhập, phiên ôn), ngữ pháp (bài, luyện, lỗi sai, lỗ hổng), chính tả (danh sách, lưu lượt)
-- [ ] 7. Web F1 + F2: trang Từ vựng 3 tab, Từ của tôi, hộp Thêm từ
-- [ ] 8. Web F3: phiên học / ôn (Thẻ lật, Trắc nghiệm, Gõ từ, Đặt câu AI)
-- [ ] 9. Web F4–F6: Ngữ pháp, bài học, màn luyện, Tìm lỗ hổng, Lỗi sai
-- [ ] 10. Web F7: Chính tả (giọng trình duyệt đọc câu, tốc độ, tự phát lại, phím tắt)
-- [ ] 11. i18n, responsive 3 máy, e2e bấm thử `e2e-s3.mjs`, ảnh chụp
-- [ ] 12. Review (agent khác) → sửa lỗi Critical/Important
-- [ ] 13. Release cuối sprint theo [release.md](../docs/release.md): nạp nội dung cloud, `supabase db push --linked` (bảng mới → đẩy trước), `apps/web/scripts/deploy.sh`, kiểm `/api/v1/health`; APK để sau (mobile tạm dừng)
+- [x] 7. Web F1 + F2: trang Từ vựng 3 tab, Từ của tôi, hộp Thêm từ
+- [x] 8. Web F3: phiên học / ôn (Thẻ lật, Trắc nghiệm, Gõ từ, Đặt câu AI)
+- [x] 9. Web F4–F6: Ngữ pháp, bài học, màn luyện, Tìm lỗ hổng, Lỗi sai
+- [x] 10. Web F7: Chính tả (giọng trình duyệt đọc câu, tốc độ, tự phát lại, phím tắt)
+- [x] 11. i18n, responsive 3 máy, e2e bấm thử `e2e-s3.mjs`, ảnh chụp
+- [x] 12. Review (agent khác) → sửa lỗi Critical/Important
+- [x] 13. Release cuối sprint theo [release.md](../docs/release.md): nạp nội dung cloud, `supabase db push --linked` (bảng mới → đẩy trước), `apps/web/scripts/deploy.sh`, kiểm `/api/v1/health`; APK để sau (mobile tạm dừng)
 
 ## Kết quả
 - 2026-11-11 12:10 · Bước 0 xong: ghi quyết định vào decisions.md, commit `954930a` cùng README.

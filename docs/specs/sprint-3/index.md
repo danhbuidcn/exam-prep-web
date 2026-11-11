@@ -69,14 +69,14 @@ flowchart TD
 
 ## Xong khi (DoD)
 
-- [ ] SRS: thẻ mới + Nhớ → hẹn ≥ 1 ngày; Quên → `lapses + 1`; dùng gợi ý → hẹn đúng 1 ngày, không tăng bậc; sai trong phiên → quay lại đúng 1 lần.
-- [ ] Chấm ngữ pháp: "Do not" = "don't"; bỏ qua hoa/thường, dấu chấm cuối; sai 1 ký tự → báo sai chính tả.
-- [ ] Chính tả: "Ten" = "10"; 1 gợi ý + đúng hết → 9 XP; 7 gợi ý → 0 XP.
-- [ ] Tìm lỗ hổng: 82% → mở tầng sau; 79% → không.
-- [ ] Nhập CSV Anki (tab) và Quizlet (dấu phẩy) đúng; 501 dòng → lỗi.
-- [ ] User A không đọc từ, thẻ, tiến độ của B; user không ghi được `words`.
-- [ ] Nạp: 5.021 từ, ≥ 95% có nghĩa VI; chạy 2 lần không trùng; 22 chủ đề có bài; 30 bài chính tả.
-- [ ] Bấm thử đủ luồng Từ vựng, Ngữ pháp, Chính tả; trang TOEIC hiện trạng thái rỗng.
-- [ ] `npm run build` thành công.
+- [x] SRS: thẻ mới + Nhớ → hẹn ≥ 1 ngày; Quên → `lapses + 1`; dùng gợi ý → hẹn đúng 1 ngày, không tăng bậc; sai trong phiên → quay lại đúng 1 lần.
+- [x] Chấm ngữ pháp: "Do not" = "don't"; bỏ qua hoa/thường, dấu chấm cuối; sai 1 ký tự → báo sai chính tả.
+- [x] Chính tả: "Ten" = "10"; 1 gợi ý + đúng hết → 9 XP; 7 gợi ý → 0 XP.
+- [x] Tìm lỗ hổng: 82% → mở tầng sau; 79% → không.
+- [x] Nhập CSV Anki (tab) và Quizlet (dấu phẩy) đúng; 501 dòng → lỗi.
+- [x] User A không đọc từ, thẻ, tiến độ của B; user không ghi được `words`.
+- [x] Nạp: 5.021 từ, ≥ 95% có nghĩa VI; chạy 2 lần không trùng; 22 chủ đề có bài; 30 bài chính tả. → cloud: 5.021 từ, 5.013 có nghĩa VI (99,8%), 58 bộ, 55 bài + 11 bộ luyện, 30 chính tả.
+- [x] Bấm thử đủ luồng Từ vựng, Ngữ pháp, Chính tả; trang TOEIC hiện trạng thái rỗng. → e2e-s3 139 bước xanh; TOEIC ngoài phạm vi ([decisions](../../decisions.md) 2026-11-11).
+- [x] `npm run build` thành công. (build chạy trên Vercel khi deploy 2026-11-11: Ready)
 
 - [ ] Release cuối sprint: làm theo [release.md](../../release.md) (`scripts/release.sh <version> <versionCode>`).

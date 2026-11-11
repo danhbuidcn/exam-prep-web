@@ -4,7 +4,10 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-11 | S3: code Từ vựng + Ngữ pháp + Chính tả, deploy PROD | 🔄 đang làm | [2026-11-11-s3-code-and-deploy.md](2026-11-11-s3-code-and-deploy.md) |
+| 2026-11-11 | Nút thoát "‹ Danh sách" mọi màn làm bài + đổi icon ⚙ cài đặt riêng | ✅ xong, chưa commit/deploy | [2026-11-11-exit-button-unify.md](2026-11-11-exit-button-unify.md) |
+| 2026-11-11 | Đồng bộ các màn làm bài theo mẫu màn Chính tả (mockup S4) + chữ VI | ✅ mockup xong, chờ bạn xem | [2026-11-11-take-screens-unify.md](2026-11-11-take-screens-unify.md) |
+| 2026-11-11 | S3: chia việc còn lại thành 6 phần cho nhiều phiên | ✅ xong | [2026-11-11-s3-split.md](2026-11-11-s3-split.md) |
+| 2026-11-11 | S3: code Từ vựng + Ngữ pháp + Chính tả, deploy PROD | ✅ xong | [2026-11-11-s3-code-and-deploy.md](2026-11-11-s3-code-and-deploy.md) |
 | 2026-11-11 | Chuyển hộp thoại cũ + ô ngày khảo sát sang component dùng chung; AI 80; bỏ Tạm dừng | ✅ xong, đã deploy PROD + migration cloud | [2026-11-11-dialogs-to-shared.md](2026-11-11-dialogs-to-shared.md) |
 | 2026-11-11 | Màn Tài khoản + Cài đặt theo mockup (cả điện thoại), tách component dùng chung | ✅ xong, đã deploy PROD | [2026-11-11-settings-account-shared-ui.md](2026-11-11-settings-account-shared-ui.md) |
 | 2026-11-11 | Trang Cài đặt web lệch mockup (thẻ, ô chọn, lịch) | ✅ xong, đã deploy PROD | [2026-11-11-settings-ui-vs-mockup.md](2026-11-11-settings-ui-vs-mockup.md) |
