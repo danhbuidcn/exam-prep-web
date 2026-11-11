@@ -31,7 +31,7 @@ export default async function GrammarCheckResultPage({ searchParams }: { searchP
 
   return (
     <div className="space-y-3">
-      <PageHead title={tr("grammar.map")} action={<Link href="/ielts/grammar/check/run?restart=1" className={cn(btnOutline, "min-h-10 px-4")}>{tr("grammar.redo")}</Link>} />
+      <PageHead title={tr("grammar.map")} action={<Link href="/ielts/grammar/check/run?restart=1" className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>{tr("grammar.redo")}</Link>} />
       <BackLink href="/ielts/grammar" label={tr("grammar.title")} />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {tiles.map(([k, v]) => (

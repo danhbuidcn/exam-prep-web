@@ -133,12 +133,12 @@ function TierSection({ tier, locale, skill, open, onToggle, name }: { tier: Over
               <div className="mt-1 flex flex-wrap gap-2">
                 {tier.sets.map((s, i) =>
                   s.unlocked ? (
-                    <Link key={s.id} href={`/ielts/grammar/sets/${s.id}`} className={cn(chip, "min-h-9 px-3 text-sm", s.done ? chipTone.ok : chipTone.new, "hover:ring-1 hover:ring-primary")}>
+                    <Link key={s.id} href={`/ielts/grammar/sets/${s.id}`} className={cn(chip, "min-h-11 px-3 text-sm sm:min-h-9", s.done ? chipTone.ok : chipTone.new, "hover:ring-1 hover:ring-primary")}>
                       {s.done && "✓ "}
                       {fill(tr("grammar.set"), { n: i + 1 })}
                     </Link>
                   ) : (
-                    <span key={s.id} title={tr("grammar.setLocked")} aria-disabled className={cn(chip, "min-h-9 px-3 text-sm", chipTone.muted)}>
+                    <span key={s.id} title={tr("grammar.setLocked")} aria-disabled className={cn(chip, "min-h-11 px-3 text-sm sm:min-h-9", chipTone.muted)}>
                       <Lock className="size-3" aria-label={tr("grammar.setLocked")} />
                       {fill(tr("grammar.set"), { n: i + 1 })}
                     </span>

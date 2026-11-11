@@ -38,7 +38,7 @@ export function MistakeList({ items, locale, explainLang }: { items: Mistake[]; 
           <section key={lessonId} className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="min-w-0 font-semibold">{head}</h2>
-              <Link href={`${lessonHref(first.topicSlug, first.lessonSlug, first.lessonKind, lessonId)}/practice?mistakes=1`} className={cn(btnOutline, "min-h-10 px-4")}>
+              <Link href={`${lessonHref(first.topicSlug, first.lessonSlug, first.lessonKind, lessonId)}/practice?mistakes=1`} className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>
                 {fill(tr("grammar.practiceSome"), { n: perLesson(lessonId) })}
               </Link>
             </div>
