@@ -53,7 +53,7 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 | 33 | Làm · Điền từ | `#/ielts/dictation/d1?mode=blanks` | Câu hiện sẵn, trống 2–5 từ khoá | [F7](../F7-dictation.md) |
 | 34 | Làm · lỗi âm thanh | `#/ielts/dictation/d1?mode=full&audio=err` | "Không phát được âm thanh" + Thử lại, vẫn xem được câu | [F7](../F7-dictation.md) |
 | 34b | Làm · chọn tốc độ | `#/ielts/dictation/d1?mode=full&dd=speed` | Nút "1× ▾" → 5 mức 0.5–1.5× (ô chọn chung; điện thoại: hộp thoại giữa màn). Giữ trong bài, đổi bài → 1× | [F7](../F7-dictation.md) |
-| 34c | Làm · Cài đặt | `#/ielts/dictation/d1?mode=full&set=1` | ⚙ → Tự phát lại (Không · 1 · 2 · 3 lần · Liên tục), Nghỉ giữa các lần | [F7](../F7-dictation.md) |
+| 34c | Làm · Tự phát lại | `#/ielts/dictation/d1?mode=full&dd=replay` | Nút "🔁 Không ▾" → ô chọn chung: Không · 1 · 2 · 3 lần · Liên tục, dưới danh sách là "Nghỉ giữa các lần". Điện thoại: hộp thoại giữa màn. Không có nút ⚙ | [F7](../F7-dictation.md) |
 | 35 | Tổng kết | `#/ielts/dictation/d1?done=1` | Độ chính xác, số gợi ý, XP, từ sai + Lưu vào Từ của tôi, Làm lại, Bài tiếp | [F7](../F7-dictation.md) |
 
 ## TOEIC

@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, Pause, Play, RotateCcw, Settings } from "lucide-react";
+import { ChevronLeft, Pause, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Button } from "@/components/ui/button";
-import { EditDialog } from "@/components/ui/edit-dialog";
 import { Picker } from "@/components/ui/picker";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { lessonTitle, type DictationMode } from "./lesson-card";
+import { ReplayPicker } from "./replay-picker";
 import { usePlayerSettings, useSentencePlayer, type GapSetting, type ReplaySetting } from "./use-sentence-player";
 
 /** GET /ielts/dictation/:id (shape of core `getDictation`). */
@@ -58,7 +58,6 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
   const [summary, setSummary] = useState<Summary | null>(null);
   const [savedWrong, setSavedWrong] = useState(false);
   const [showText, setShowText] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [speed, setSpeed] = useState("1");
   const [settings, updateSettings] = usePlayerSettings();
   const [pending, run] = useTransition();
@@ -245,9 +244,6 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
         <p className="hidden min-w-0 truncate font-semibold sm:block">{title}</p>
         <span className="flex-1" />
         <span className="text-sm tabular-nums text-muted-foreground">{fill(tr("dictation.counter"), { n: summary ? total : index + 1, total })}</span>
-        <button type="button" onClick={() => setSettingsOpen(true)} aria-label={tr("dictation.settings")} className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
-          <Settings className="size-5" aria-hidden />
-        </button>
         <div className="max-md:basis-full md:[&_button]:whitespace-nowrap">
           <Segmented
             full
@@ -259,34 +255,6 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
         </div>
       </div>
     </header>
-  );
-
-  const settingsDialog = (
-    <EditDialog open={settingsOpen} onOpenChange={setSettingsOpen} title={tr("dictation.settings")} closeLabel={tr("dictation.close")}>
-      <div className="space-y-4">
-        <div className="space-y-2">
-          <p className="text-sm font-medium">{tr("dictation.autoReplay")}</p>
-          <Segmented
-            full
-            label={tr("dictation.autoReplay")}
-            value={settings.replay}
-            options={REPLAYS.map((v) => [v, v === "0" ? tr("dictation.replayOff") : v === "inf" ? tr("dictation.replayLoop") : fill(tr("dictation.replayTimes"), { n: v })])}
-            onChange={(replay) => updateSettings({ replay })}
-          />
-        </div>
-        <div className={cn("space-y-2", settings.replay === "0" && "opacity-60")}>
-          <p className="text-sm font-medium">{tr("dictation.gap")}</p>
-          <Segmented
-            full
-            label={tr("dictation.gap")}
-            value={settings.gap}
-            disabled={settings.replay === "0"}
-            options={GAPS.map((v) => [v, fill(tr("dictation.gapSeconds"), { n: v })])}
-            onChange={(gap) => updateSettings({ gap })}
-          />
-        </div>
-      </div>
-    </EditDialog>
   );
 
   if (summary) {
@@ -328,7 +296,6 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
             </div>
           </section>
         </main>
-        {settingsDialog}
       </div>
     );
   }
@@ -358,7 +325,19 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
                 <RotateCcw className="size-4" aria-hidden />
                 {tr("dictation.replay")}
               </Button>
-              <Picker className="ml-auto w-24" label={tr("dictation.speed")} value={speed} options={SPEEDS.map((v) => [v, `${v}×`])} onChange={setSpeed} />
+              <ReplayPicker
+                className="ml-auto w-36"
+                replay={settings.replay}
+                gap={settings.gap}
+                replayOptions={REPLAYS.map((v) => [v, v === "0" ? tr("dictation.replayOff") : v === "inf" ? tr("dictation.replayLoop") : fill(tr("dictation.replayTimes"), { n: v })])}
+                gapOptions={GAPS.map((v) => [v, fill(tr("dictation.gapSeconds"), { n: v })])}
+                label={tr("dictation.autoReplay")}
+                gapLabel={tr("dictation.gap")}
+                closeLabel={tr("dictation.close")}
+                onReplay={(replay) => updateSettings({ replay })}
+                onGap={(gap) => updateSettings({ gap })}
+              />
+              <Picker className="w-24" label={tr("dictation.speed")} value={speed} options={SPEEDS.map((v) => [v, `${v}×`])} onChange={setSpeed} />
             </div>
           )}
 
@@ -431,7 +410,6 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
           <p className="hidden text-center text-xs text-muted-foreground md:block">{tr("dictation.keys")}</p>
         </section>
       </main>
-      {settingsDialog}
     </div>
   );
 }

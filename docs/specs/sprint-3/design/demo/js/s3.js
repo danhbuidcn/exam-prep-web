@@ -66,8 +66,8 @@
   // ── Điều hướng chính ──
   function route(p, q, api) {
     A = api;
-    var path = A.parse().path + (q.dd ? '?dd' : '') + (q.set ? '?set' : '');
-    if (u.lastPath !== path) { if (u.lastPath && u.lastPath.indexOf('/ielts/dictation/') === 0) stopPlay(); u.dd = q.dd || null; u.dsetOpen = q.set === '1'; u.lastPath = path; } // đổi màn → đóng ô chọn, dừng phát
+    var path = A.parse().path + (q.dd ? '?dd' : '');
+    if (u.lastPath !== path) { if (u.lastPath && u.lastPath.indexOf('/ielts/dictation/') === 0) stopPlay(); u.dd = q.dd || null; u.lastPath = path; } // đổi màn → đóng ô chọn, dừng phát
     var s = p[1];
     if (p[0] === 'toeic' && (s === 'vocab' || s === 'grammar' || s === 'dictation')) return { active: s, html: toeicEmpty(s) };
     if (p[0] !== 'ielts') return null;
@@ -585,12 +585,12 @@
     if (!u.dspeed || u.dspeed.id !== d.id) u.dspeed = { id: d.id, v: '1' }; // mở bài khác → về 1×
     var t = u.dt;
     var hdr = '<header class="s2th s3th"><a class="s2x" href="#/ielts/dictation">' + ic('chevl', 18) + '<span>Danh sách</span></a><span class="s2tt">' + d.name + '</span><span class="s3sp"></span>' +
-      '<span class="s2cnt">Câu ' + Math.min(t.i + 1, 8) + '/8</span><button type="button" class="ibtn" data-act="s3:dset" aria-label="Cài đặt">' + ic('gear', 18) + '</button>' + seg([['full', 'Chép câu'], ['blanks', 'Điền từ']], mode, function (i, o) { return '<a role="radio" aria-checked="' + o + '" class="segb ' + (o ? 'on' : '') + '" href="#/ielts/dictation/' + d.id + '?mode=' + i[0] + '">' + i[1] + '</a>'; }) + '</header>';
+      '<span class="s2cnt">Câu ' + Math.min(t.i + 1, 8) + '/8</span>' + seg([['full', 'Chép câu'], ['blanks', 'Điền từ']], mode, function (i, o) { return '<a role="radio" aria-checked="' + o + '" class="segb ' + (o ? 'on' : '') + '" href="#/ielts/dictation/' + d.id + '?mode=' + i[0] + '">' + i[1] + '</a>'; }) + '</header>';
     if (q.done || t.i >= T.SENT.length) return '<div class="s2take">' + hdr + '<div class="s3scroll">' + dictDone(d, q.done ? { acc: 88, hints: 2, xp: 66, wrong: ['ingredients', 'discount', 'basket'] } : { acc: t.all ? Math.round(t.right / t.all * 100) : 0, hints: t.totalHints, xp: t.xp, wrong: t.wrong }) + '</div></div>';
     var S = T.SENT[t.i], ws = words(S.s);
     var player = q.audio === 'err' && !t.retried
       ? '<div class="s3fb bad" role="alert"><b>Không phát được âm thanh</b><div class="s3acts"><button type="button" class="btn out sm" data-act="s3:dretry">Thử lại</button><button type="button" class="btn ghost sm" data-act="s3:dshow">Xem câu</button></div>' + (t.show ? '<p>' + esc(S.s) + '</p>' : '') + '</div>'
-      : '<div class="s3player"><button type="button" class="btn pri s3play" id="s3play" data-plays="' + (t.plays || 0) + '" data-act="s3:dplay" aria-label="' + (t.playing ? 'Dừng' : 'Phát') + '">' + playLabel(t.playing) + '</button><button type="button" class="btn out sm" data-act="s3:dreplay">' + ic('redo', 14) + 'Nghe lại</button>' + speedPicker() + '</div>';
+      : '<div class="s3player"><button type="button" class="btn pri s3play" id="s3play" data-plays="' + (t.plays || 0) + '" data-act="s3:dplay" aria-label="' + (t.playing ? 'Dừng' : 'Phát') + '">' + playLabel(t.playing) + '</button><button type="button" class="btn out sm" data-act="s3:dreplay">' + ic('redo', 14) + 'Nghe lại</button>' + replayPicker() + speedPicker() + '</div>';
     var gr = t.graded, boxes = ws.map(function (w, j) {
       var blank = mode === 'full' || S.k.indexOf(j) >= 0, b = bare(w), punct = w.slice(b.length);
       if (!blank) return '<span class="s3dw">' + esc(w) + '</span>';
@@ -632,7 +632,12 @@
     return '<div class="plist ' + kind + '" role="listbox" aria-label="' + esc(c.label) + '">' + c.opts.map(function (o) {
       var on = o[0] === c.cur;
       return '<button type="button" role="option" aria-selected="' + on + '" class="po' + (on ? ' on' : '') + '" data-act="s3:ddpick" data-k="' + key + '" data-v="' + o[0] + '"><span class="pl">' + o[1] + '</span>' + (on ? ic('check', 18) : '') + '</button>';
-    }).join('') + '</div>';
+    }).join('') + (key === 'replay' ? gapRow() : '') + '</div>';
+  }
+  // Dưới danh sách "Tự phát lại": Nghỉ giữa các lần (mờ khi = Không)
+  function gapRow() {
+    var c = dset();
+    return '<div class="s3setrow s3gap' + (c.replay === '0' ? ' dis' : '') + '"><span class="name">Nghỉ giữa các lần</span>' + seg(GAPS, c.gap, function (i, o) { return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? 'on' : '') + '" data-act="s3:dgapset" data-v="' + i[0] + '"' + (c.replay === '0' ? ' disabled' : '') + '>' + i[1] + '</button>'; }) + '</div>';
   }
   function dropdown(key, label, opts, cur, onPick, cls) {
     DD[key] = { label: label, opts: opts, cur: cur, pick: onPick };
@@ -642,6 +647,9 @@
   }
   function modePicker() {
     return dropdown('mode', 'Chế độ', [['recog', MODE.recog], ['prod', MODE.prod], ['mix', MODE.mix]], st().srs.mode, function (v) { var S = st().srs; S.mode = v; if (v === 'recog') S.ex = S.ex.filter(function (x) { return x === 'flip' || x === 'mc'; }); A.save(); }, 's3md'); // đổi giữa phiên: áp dụng từ thẻ sau
+  }
+  function replayPicker() {
+    return dropdown('replay', 'Tự phát lại', REPLAYS, dset().replay, function (v) { dset().replay = v; A.save(); }, 's3rpl');
   }
   function speedPicker() {
     return dropdown('speed', 'Tốc độ', SPEEDS.map(function (v) { return [v, v + '×']; }), u.dspeed.v, function (v) { u.dspeed.v = v; }, 's3spd');
@@ -666,11 +674,6 @@
     };
     once();
   }
-  function setDlg() {
-    var c = dset();
-    var row = function (label, items, on, act, dis) { return '<div class="s3setrow' + (dis ? ' dis' : '') + '"><span class="name">' + label + '</span>' + seg(items, on, function (i, o) { return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? 'on' : '') + '" data-act="s3:' + act + '" data-v="' + i[0] + '"' + (dis ? ' disabled' : '') + '>' + i[1] + '</button>'; }) + '</div>'; };
-    return dlg('Cài đặt', '<div class="s3dlgb">' + row('Tự phát lại', REPLAYS, c.replay, 'dreplayset') + row('Nghỉ giữa các lần', GAPS, c.gap, 'dgapset', c.replay === '0') + '</div>');
-  }
   function speak(text, rate, lang) {
     try { var sy = window.speechSynthesis; if (!sy) return; sy.cancel(); var m = new SpeechSynthesisUtterance(text); m.lang = lang || 'en-GB'; m.rate = +rate || 1; sy.speak(m); } catch (e) { /* trình duyệt không hỗ trợ */ }
   }
@@ -679,7 +682,6 @@
   function overlay(api) {
     A = api; var r = A.parse(), q = r.q, p = r.parts;
     if (p[0] !== 'ielts') return '';
-    if (p[1] === 'dictation' && p[2] && u.dsetOpen) return setDlg();
     if (u.dd && DD[u.dd] && A.isPhone()) return dlg(DD[u.dd].label, ddList(u.dd, 'sheetlist'));
     if (p[1] === 'vocab' && q.srs === 'set') return srsSetDlg();
     if (p[1] === 'vocab' && q.srs === 'help') return srsHelpDlg();
@@ -706,7 +708,7 @@
   function act(a, el, api) {
     A = api; var v = el.dataset.v, k = el.dataset.k, r = A.parse(), q = r.q, S3 = st();
     switch (a) {
-      case 'close': u.add = null; if (u.dd || u.dsetOpen) { u.dd = null; u.dsetOpen = false; return A.render(); } return closeDlg();
+      case 'close': u.add = null; if (u.dd) { u.dd = null; return A.render(); } return closeDlg();
       case 'more': u.shown += STEP; return A.render();
       // Thư viện
       case 'search': u.q = el.value; u.qFrom = q.q; return A.render();
@@ -827,9 +829,7 @@
       case 'dlv': u.dlv = v; return A.render();
       case 'dtp': u.dtp = v; return A.render();
       case 'ddopen': u.dd = u.dd === k ? null : k; return A.render();
-      case 'ddpick': DD[k].pick(v); u.dd = null; return A.render();
-      case 'dset': u.dsetOpen = true; u.dd = null; return A.render();
-      case 'dreplayset': dset().replay = v; A.save(); return A.render();
+      case 'ddpick': DD[k].pick(v); if (k !== 'replay') u.dd = null; return A.render(); // Tự phát lại: giữ mở để chỉnh tiếp "Nghỉ giữa các lần"
       case 'dgapset': dset().gap = v; A.save(); return A.render();
       case 'dplay': if (u.dt.playing) return stopPlay(); return playSentence();
       case 'dreplay': return playSentence();
@@ -894,11 +894,11 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Control') { ctrlAlone = !ev.repeat || ctrlAlone; return; }
     ctrlAlone = false;
-    if (ev.key === 'Escape' && (u.dd || u.dsetOpen)) { u.dd = null; u.dsetOpen = false; A.render(); }
+    if (ev.key === 'Escape' && u.dd) { u.dd = null; A.render(); }
   }, true);
   document.addEventListener('keyup', function (ev) {
     if (ev.key !== 'Control' || !ctrlAlone) return; ctrlAlone = false;
-    var p = A && A.parse().parts; if (!p || p[1] !== 'dictation' || !p[2] || !u.dt || u.dsetOpen) return;
+    var p = A && A.parse().parts; if (!p || p[1] !== 'dictation' || !p[2] || !u.dt ) return;
     playSentence();
   }, true);
   document.addEventListener('mousedown', function () { ctrlAlone = false; }, true);

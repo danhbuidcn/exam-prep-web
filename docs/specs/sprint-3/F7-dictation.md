@@ -33,9 +33,9 @@ flowchart TD
 ## Mô tả
 
 - **Danh sách:** lọc cấp A1 · A2 · B1 và chủ đề. Thẻ bài: tên, cấp, số câu, thời lượng, chế độ, "x/n câu", điểm lần trước, Bắt đầu / Tiếp tục. Hiện hết 30 bài, không phân trang.
-- **Màn làm:** "← Danh sách" · tên bài · "Câu n/N" · chọn chế độ · ⚙. Trình phát: Phát/Dừng, nghe lại, nút tốc độ "1× ▾" (5 mức).
+- **Màn làm:** "← Danh sách" · tên bài · "Câu n/N" · chọn chế độ. Trình phát: Phát/Dừng, nghe lại, nút tự phát lại "🔁 Không ▾", nút tốc độ "1× ▾" (5 mức). Không có nút ⚙.
 - **Tốc độ:** danh sách 5 mức 0.5 · 0.75 · 1 · 1.25 · 1.5×, mức đang chọn tô màu. Áp dụng cho mọi câu của bài đang làm; mở bài khác → về 1×. Chỉ giữ ở giao diện, không lưu DB.
-- **⚙ Cài đặt:** Tự phát lại (Không · 1 lần · 2 lần · 3 lần · Liên tục; mặc định Không) · Nghỉ giữa các lần (0.5 · 1 · 2 · 3 giây; mặc định 0.5; mờ khi Tự phát lại = Không). Phát xong câu → tự phát lại theo cài đặt; gõ vào ô hoặc bấm Dừng → ngừng. Lưu ở trình duyệt, không lưu DB.
+- **Tự phát lại:** nút "🔁 Không ▾" hiện mức đang chọn (Không · 1 lần · 2 lần · 3 lần · Liên tục; mặc định Không). Bấm mở ô chọn chung như nút tốc độ (điện thoại: hộp thoại giữa màn); dưới danh sách là "Nghỉ giữa các lần" (0.5 · 1 · 2 · 3 giây; mặc định 0.5; mờ khi Tự phát lại = Không). Phát xong câu → tự phát lại theo cài đặt; gõ vào ô hoặc bấm Dừng → ngừng. Lưu ở trình duyệt, không lưu DB.
 - Ô đúng xanh, sai đỏ + đáp án dưới ô. "Đã điền x/y từ". Nút "Gợi ý".
 - Phím: Space = ô sau · Alt+K = phát/dừng (Ctrl+Space hay bị bộ gõ tiếng Việt chiếm) · Enter = Chấm · Ctrl (bấm rồi thả, không kèm phím khác) = nghe lại.
 - **Tổng kết:** độ chính xác, số gợi ý, XP, từ sai + "Lưu từ sai vào Từ của tôi", "Làm lại", "Bài tiếp".
