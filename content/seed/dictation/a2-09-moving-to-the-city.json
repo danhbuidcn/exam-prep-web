@@ -1,0 +1,83 @@
+{
+  "title": "Moving to the city",
+  "title_vi": "Chuyển lên thành phố",
+  "cefr": "A2",
+  "topic": "society",
+  "sentences": [
+    {
+      "text": "Two years ago, I moved from a village to the city.",
+      "blanks": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "vi": "Hai năm trước, tôi chuyển từ làng lên thành phố."
+    },
+    {
+      "text": "At first, the noise and traffic surprised me.",
+      "blanks": [
+        3,
+        5,
+        6
+      ],
+      "vi": "Lúc đầu, tiếng ồn và xe cộ làm tôi bất ngờ."
+    },
+    {
+      "text": "Now I rent a small flat on the eighth floor.",
+      "blanks": [
+        2,
+        5,
+        8
+      ],
+      "vi": "Giờ tôi thuê một căn hộ nhỏ ở tầng tám."
+    },
+    {
+      "text": "There is a supermarket and a pharmacy next to my building.",
+      "blanks": [
+        3,
+        6,
+        10
+      ],
+      "vi": "Cạnh tòa nhà tôi ở có siêu thị và hiệu thuốc."
+    },
+    {
+      "text": "Public transport is cheap, but the buses are often full.",
+      "blanks": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "vi": "Phương tiện công cộng rẻ nhưng xe buýt thường kín chỗ."
+    },
+    {
+      "text": "On weekends, I visit museums or walk by the lake.",
+      "blanks": [
+        1,
+        3,
+        4,
+        9
+      ],
+      "vi": "Cuối tuần, tôi đi bảo tàng hoặc đi dạo quanh hồ."
+    },
+    {
+      "text": "Living here costs more, but I earn more money too.",
+      "blanks": [
+        2,
+        6,
+        8
+      ],
+      "vi": "Sống ở đây tốn kém hơn nhưng tôi cũng kiếm được nhiều tiền hơn."
+    },
+    {
+      "text": "Sometimes I miss the quiet life in my village.",
+      "blanks": [
+        2,
+        4,
+        5
+      ],
+      "vi": "Đôi khi tôi nhớ cuộc sống yên tĩnh ở làng."
+    }
+  ]
+}

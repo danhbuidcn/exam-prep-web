@@ -1,0 +1,1682 @@
+[
+  {
+    "topic": "family",
+    "phrase": "start a family",
+    "meaning_vi": "lập gia đình và sinh con",
+    "example": "Many young couples in Vietnam wait until they are financially stable before they start a family.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "raise children",
+    "meaning_vi": "nuôi dạy con cái",
+    "example": "Raising children in a big city is becoming more and more expensive.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "extended family",
+    "meaning_vi": "đại gia đình (nhiều thế hệ)",
+    "example": "In my country, many people still live with their extended family under one roof.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "close-knit family",
+    "meaning_vi": "gia đình gắn bó",
+    "example": "I grew up in a close-knit family, so we share almost everything with each other.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "family",
+    "phrase": "single-parent family",
+    "meaning_vi": "gia đình đơn thân",
+    "example": "Children from single-parent families may need extra support at school.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "spend quality time",
+    "meaning_vi": "dành thời gian thật sự bên nhau",
+    "example": "Busy parents should try to spend quality time with their children every day.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "family values",
+    "meaning_vi": "giá trị gia đình",
+    "example": "Traditional family values are still important to many Vietnamese people.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "take care of elderly parents",
+    "meaning_vi": "chăm sóc cha mẹ già",
+    "example": "In Asia, adult children often take care of their elderly parents at home.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "the generation gap",
+    "meaning_vi": "khoảng cách thế hệ",
+    "example": "The generation gap is most obvious when it comes to using technology.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "household chores",
+    "meaning_vi": "việc nhà",
+    "example": "Both partners should share household chores fairly.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "build a strong bond",
+    "meaning_vi": "tạo sự gắn bó bền chặt",
+    "example": "Eating dinner together helps families build a strong bond.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "set a good example",
+    "meaning_vi": "làm gương tốt",
+    "example": "Parents need to set a good example if they want their children to read more.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "family",
+    "phrase": "family gathering",
+    "meaning_vi": "buổi họp mặt gia đình",
+    "example": "Tet is the biggest family gathering of the year in Vietnam.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "nuclear family",
+    "meaning_vi": "gia đình hạt nhân (bố mẹ và con)",
+    "example": "The nuclear family has become the most common type of household in modern cities.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "family",
+    "phrase": "parental guidance",
+    "meaning_vi": "sự hướng dẫn của cha mẹ",
+    "example": "Young children should only use the internet under parental guidance.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "family",
+    "phrase": "get married",
+    "meaning_vi": "kết hôn",
+    "example": "People in cities tend to get married later than they did in the past.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "family",
+    "phrase": "working parents",
+    "meaning_vi": "cha mẹ đi làm",
+    "example": "Working parents often rely on grandparents to look after their children.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "domestic responsibilities",
+    "meaning_vi": "trách nhiệm trong gia đình",
+    "example": "Women still carry most domestic responsibilities in many countries.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "family",
+    "phrase": "family support",
+    "meaning_vi": "sự hỗ trợ của gia đình",
+    "example": "Strong family support helps young people cope with exam pressure.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "family",
+    "phrase": "sibling rivalry",
+    "meaning_vi": "sự ganh đua giữa anh chị em",
+    "example": "A little sibling rivalry is normal, but parents should avoid comparing their children.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "acquire knowledge",
+    "meaning_vi": "tiếp thu kiến thức",
+    "example": "Students acquire knowledge more effectively when lessons are practical.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "pass an exam",
+    "meaning_vi": "thi đỗ",
+    "example": "She studied every evening to pass the university entrance exam.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "education",
+    "phrase": "fail an exam",
+    "meaning_vi": "thi trượt",
+    "example": "Students who fail an exam should be given a second chance.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "education",
+    "phrase": "attend classes",
+    "meaning_vi": "đi học, dự lớp",
+    "example": "Many university students attend classes in the morning and work part-time in the afternoon.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "higher education",
+    "meaning_vi": "giáo dục đại học",
+    "example": "Higher education should be affordable for students from poor families.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "gain a qualification",
+    "meaning_vi": "có được bằng cấp",
+    "example": "Adults can now gain a qualification through online courses.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "broaden horizons",
+    "meaning_vi": "mở rộng tầm nhìn",
+    "example": "Studying abroad can broaden students' horizons in many ways.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "critical thinking skills",
+    "meaning_vi": "kỹ năng tư duy phản biện",
+    "example": "Schools should help students develop critical thinking skills instead of just memorising facts.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "learn by heart",
+    "meaning_vi": "học thuộc lòng",
+    "example": "In the past, students had to learn long poems by heart.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "do homework",
+    "meaning_vi": "làm bài tập về nhà",
+    "example": "Children who do their homework regularly usually get better results.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "education",
+    "phrase": "take notes",
+    "meaning_vi": "ghi chép",
+    "example": "It is a good habit to take notes during lectures.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "education",
+    "phrase": "make progress",
+    "meaning_vi": "tiến bộ",
+    "example": "Learners make faster progress when they practise a little every day.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "education",
+    "phrase": "tuition fees",
+    "meaning_vi": "học phí",
+    "example": "Rising tuition fees prevent many talented students from going to university.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "vocational training",
+    "meaning_vi": "đào tạo nghề",
+    "example": "Vocational training prepares young people for practical, well-paid jobs.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "academic performance",
+    "meaning_vi": "kết quả học tập",
+    "example": "Lack of sleep can seriously harm students' academic performance.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "compulsory education",
+    "meaning_vi": "giáo dục bắt buộc",
+    "example": "In Vietnam, primary school is part of compulsory education.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "lifelong learning",
+    "meaning_vi": "học tập suốt đời",
+    "example": "Lifelong learning is necessary because technology changes so quickly.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "education",
+    "phrase": "sit an exam",
+    "meaning_vi": "dự thi",
+    "example": "Around one million students sit the national high school exam every June.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "drop out of school",
+    "meaning_vi": "bỏ học",
+    "example": "Some teenagers drop out of school to support their families.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "education",
+    "phrase": "earn a degree",
+    "meaning_vi": "lấy bằng đại học",
+    "example": "He earned a degree in economics before starting his own business.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "apply for a job",
+    "meaning_vi": "nộp đơn xin việc",
+    "example": "Fresh graduates often apply for dozens of jobs before they get an offer.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "work",
+    "phrase": "job satisfaction",
+    "meaning_vi": "sự hài lòng với công việc",
+    "example": "For many people, job satisfaction matters more than a high salary.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "earn a living",
+    "meaning_vi": "kiếm sống",
+    "example": "Many farmers move to big cities to earn a living.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "work long hours",
+    "meaning_vi": "làm việc nhiều giờ",
+    "example": "Employees who work long hours are more likely to suffer from stress.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "work",
+    "phrase": "meet a deadline",
+    "meaning_vi": "kịp hạn chót",
+    "example": "Our team stayed late to meet the deadline.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "career prospects",
+    "meaning_vi": "triển vọng nghề nghiệp",
+    "example": "Good English can greatly improve your career prospects.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "work",
+    "phrase": "job security",
+    "meaning_vi": "sự ổn định công việc",
+    "example": "Government jobs offer good job security but lower pay.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "work-life balance",
+    "meaning_vi": "cân bằng công việc và cuộc sống",
+    "example": "Flexible working hours help staff achieve a better work-life balance.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "gain experience",
+    "meaning_vi": "tích lũy kinh nghiệm",
+    "example": "Internships allow students to gain experience before they graduate.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "work",
+    "phrase": "heavy workload",
+    "meaning_vi": "khối lượng công việc nặng",
+    "example": "A heavy workload can lead to burnout and health problems.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "get promoted",
+    "meaning_vi": "được thăng chức",
+    "example": "She got promoted to manager after only two years.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "run a business",
+    "meaning_vi": "điều hành doanh nghiệp",
+    "example": "Running a small business requires a lot of time and energy.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "the job market",
+    "meaning_vi": "thị trường việc làm",
+    "example": "The job market is very competitive for young graduates.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "unemployment rate",
+    "meaning_vi": "tỷ lệ thất nghiệp",
+    "example": "The government aims to reduce the unemployment rate among young people.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "work",
+    "phrase": "working conditions",
+    "meaning_vi": "điều kiện làm việc",
+    "example": "Factory workers deserve safe working conditions and fair pay.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "take a day off",
+    "meaning_vi": "nghỉ một ngày",
+    "example": "I took a day off to visit my grandparents in the countryside.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "work",
+    "phrase": "hand in your notice",
+    "meaning_vi": "nộp đơn xin nghỉ việc",
+    "example": "He handed in his notice because he had found a better position.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "work",
+    "phrase": "a well-paid job",
+    "meaning_vi": "công việc lương cao",
+    "example": "Many students choose a major that leads to a well-paid job.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "work",
+    "phrase": "work remotely",
+    "meaning_vi": "làm việc từ xa",
+    "example": "Since the pandemic, more people have been able to work remotely.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "work",
+    "phrase": "make a career change",
+    "meaning_vi": "chuyển nghề",
+    "example": "It is never too late to make a career change.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "a balanced diet",
+    "meaning_vi": "chế độ ăn cân bằng",
+    "example": "A balanced diet includes plenty of fruit and vegetables.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "take regular exercise",
+    "meaning_vi": "tập thể dục đều đặn",
+    "example": "People who take regular exercise tend to live longer.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "lead a healthy lifestyle",
+    "meaning_vi": "sống lành mạnh",
+    "example": "Schools should teach children how to lead a healthy lifestyle.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "put on weight",
+    "meaning_vi": "tăng cân",
+    "example": "Many office workers put on weight because they sit all day.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "lose weight",
+    "meaning_vi": "giảm cân",
+    "example": "Cutting down on sugary drinks is an easy way to lose weight.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "mental health",
+    "meaning_vi": "sức khỏe tinh thần",
+    "example": "Social media can have a negative effect on teenagers' mental health.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "chronic disease",
+    "meaning_vi": "bệnh mãn tính",
+    "example": "Diabetes is a chronic disease that is closely linked to poor diet.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "health",
+    "phrase": "healthcare system",
+    "meaning_vi": "hệ thống y tế",
+    "example": "An ageing population puts pressure on the healthcare system.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "medical treatment",
+    "meaning_vi": "điều trị y tế",
+    "example": "Everyone should have access to affordable medical treatment.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "recover from an illness",
+    "meaning_vi": "hồi phục sau bệnh",
+    "example": "It took him a month to recover from the illness.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "boost the immune system",
+    "meaning_vi": "tăng cường hệ miễn dịch",
+    "example": "Getting enough sleep helps boost the immune system.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "health",
+    "phrase": "a sedentary lifestyle",
+    "meaning_vi": "lối sống ít vận động",
+    "example": "A sedentary lifestyle increases the risk of heart disease.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "health",
+    "phrase": "junk food",
+    "meaning_vi": "đồ ăn vặt không lành mạnh",
+    "example": "Junk food should not be sold in school canteens.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "get enough sleep",
+    "meaning_vi": "ngủ đủ giấc",
+    "example": "Students who get enough sleep concentrate better in class.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "health",
+    "phrase": "reduce stress",
+    "meaning_vi": "giảm căng thẳng",
+    "example": "Yoga and meditation can help reduce stress.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "life expectancy",
+    "meaning_vi": "tuổi thọ trung bình",
+    "example": "Life expectancy in Vietnam has risen steadily over the past few decades.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "health",
+    "phrase": "public health",
+    "meaning_vi": "sức khỏe cộng đồng",
+    "example": "Smoking in public places is a serious threat to public health.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "health insurance",
+    "meaning_vi": "bảo hiểm y tế",
+    "example": "Health insurance protects families from huge medical bills.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "prevent disease",
+    "meaning_vi": "phòng bệnh",
+    "example": "Vaccination is one of the most effective ways to prevent disease.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "health",
+    "phrase": "see a doctor",
+    "meaning_vi": "đi khám bác sĩ",
+    "example": "You should see a doctor if the pain does not go away.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "reduce pollution",
+    "meaning_vi": "giảm ô nhiễm",
+    "example": "Governments should invest in public transport to reduce pollution.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "climate change",
+    "meaning_vi": "biến đổi khí hậu",
+    "example": "Climate change is causing more serious floods in the Mekong Delta.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "global warming",
+    "meaning_vi": "sự nóng lên toàn cầu",
+    "example": "Burning fossil fuels is the main cause of global warming.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "renewable energy",
+    "meaning_vi": "năng lượng tái tạo",
+    "example": "Vietnam is investing more in renewable energy such as solar and wind power.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "fossil fuels",
+    "meaning_vi": "nhiên liệu hóa thạch",
+    "example": "We need to reduce our dependence on fossil fuels.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "carbon emissions",
+    "meaning_vi": "khí thải carbon",
+    "example": "Electric vehicles can help cut carbon emissions in big cities.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "protect the environment",
+    "meaning_vi": "bảo vệ môi trường",
+    "example": "Everyone has a duty to protect the environment.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "endangered species",
+    "meaning_vi": "loài có nguy cơ tuyệt chủng",
+    "example": "Illegal hunting has pushed many endangered species close to extinction.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "natural resources",
+    "meaning_vi": "tài nguyên thiên nhiên",
+    "example": "Natural resources such as water and forests must be used wisely.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "recycle waste",
+    "meaning_vi": "tái chế rác",
+    "example": "Households should be encouraged to recycle their waste.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "plastic waste",
+    "meaning_vi": "rác thải nhựa",
+    "example": "Plastic waste is polluting rivers and oceans all over the world.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "air quality",
+    "meaning_vi": "chất lượng không khí",
+    "example": "Air quality in Hanoi often gets worse in winter.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "environmental damage",
+    "meaning_vi": "thiệt hại môi trường",
+    "example": "Mass tourism can cause serious environmental damage to beaches and islands.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "save energy",
+    "meaning_vi": "tiết kiệm năng lượng",
+    "example": "Turning off the lights when you leave a room is a simple way to save energy.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "cut down trees",
+    "meaning_vi": "chặt cây",
+    "example": "Large areas of forest are cut down every year to make room for farms.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "natural disaster",
+    "meaning_vi": "thiên tai",
+    "example": "Storms and floods are the most common natural disasters in Vietnam.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "sustainable development",
+    "meaning_vi": "phát triển bền vững",
+    "example": "Sustainable development meets today's needs without harming future generations.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "single-use plastic",
+    "meaning_vi": "nhựa dùng một lần",
+    "example": "Many supermarkets have stopped giving out single-use plastic bags.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "environment",
+    "phrase": "raise awareness",
+    "meaning_vi": "nâng cao nhận thức",
+    "example": "Campaigns on social media can raise awareness of environmental problems.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "environment",
+    "phrase": "take action",
+    "meaning_vi": "hành động",
+    "example": "Governments must take action on climate change before it is too late.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "technological advances",
+    "meaning_vi": "những tiến bộ công nghệ",
+    "example": "Technological advances have changed the way we communicate.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "access the internet",
+    "meaning_vi": "truy cập internet",
+    "example": "Almost every teenager can access the internet on their phone.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "social media platforms",
+    "meaning_vi": "các nền tảng mạng xã hội",
+    "example": "Social media platforms make it easy to share news, both true and false.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "artificial intelligence",
+    "meaning_vi": "trí tuệ nhân tạo",
+    "example": "Artificial intelligence may replace some office jobs in the future.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "screen time",
+    "meaning_vi": "thời gian dùng màn hình",
+    "example": "Parents should limit their children's screen time.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "digital skills",
+    "meaning_vi": "kỹ năng số",
+    "example": "Older workers need training to improve their digital skills.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "personal data",
+    "meaning_vi": "dữ liệu cá nhân",
+    "example": "Tech companies must protect their users' personal data.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "online privacy",
+    "meaning_vi": "quyền riêng tư trên mạng",
+    "example": "Many people do not think carefully about their online privacy.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "download an app",
+    "meaning_vi": "tải ứng dụng",
+    "example": "You can download an app to practise English for free.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "cutting-edge technology",
+    "meaning_vi": "công nghệ tiên tiến nhất",
+    "example": "The new hospital uses cutting-edge technology to diagnose diseases.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "rely on technology",
+    "meaning_vi": "phụ thuộc vào công nghệ",
+    "example": "Students today rely on technology for almost everything.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "digital devices",
+    "meaning_vi": "thiết bị kỹ thuật số",
+    "example": "Children should not use digital devices just before bedtime.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "online fraud",
+    "meaning_vi": "lừa đảo trực tuyến",
+    "example": "Elderly people are common victims of online fraud.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "the digital divide",
+    "meaning_vi": "khoảng cách số (giữa người có và không có công nghệ)",
+    "example": "The digital divide between cities and rural areas is still wide.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "stay connected",
+    "meaning_vi": "giữ liên lạc",
+    "example": "Video calls help families stay connected when they live far apart.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "surf the web",
+    "meaning_vi": "lướt web",
+    "example": "I usually surf the web for an hour before I go to bed.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "automate tasks",
+    "meaning_vi": "tự động hóa công việc",
+    "example": "Robots can automate repetitive tasks in factories.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "technology",
+    "phrase": "send a message",
+    "meaning_vi": "gửi tin nhắn",
+    "example": "It is often faster to send a message than to make a phone call.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "face-to-face communication",
+    "meaning_vi": "giao tiếp trực tiếp",
+    "example": "Too much texting can reduce face-to-face communication between friends.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "technology",
+    "phrase": "keep up with technology",
+    "meaning_vi": "theo kịp công nghệ",
+    "example": "Older people sometimes find it hard to keep up with technology.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "go sightseeing",
+    "meaning_vi": "đi tham quan",
+    "example": "We went sightseeing in Hue for two days.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "book a flight",
+    "meaning_vi": "đặt vé máy bay",
+    "example": "It is cheaper to book a flight a few months in advance.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "tourist attraction",
+    "meaning_vi": "điểm thu hút khách du lịch",
+    "example": "Ha Long Bay is the most famous tourist attraction in northern Vietnam.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "mass tourism",
+    "meaning_vi": "du lịch đại trà",
+    "example": "Mass tourism can damage local culture and the environment.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "local culture",
+    "meaning_vi": "văn hóa địa phương",
+    "example": "Travellers should learn about and respect the local culture.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "travel abroad",
+    "meaning_vi": "đi du lịch nước ngoài",
+    "example": "More Vietnamese families can now afford to travel abroad.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "broaden your mind",
+    "meaning_vi": "mở mang đầu óc",
+    "example": "Visiting new countries can really broaden your mind.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "package holiday",
+    "meaning_vi": "tour du lịch trọn gói",
+    "example": "A package holiday is convenient for people who do not want to plan everything.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "off the beaten track",
+    "meaning_vi": "nơi ít khách du lịch biết đến",
+    "example": "I prefer places off the beaten track, away from the crowds.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "public transport",
+    "meaning_vi": "giao thông công cộng",
+    "example": "Using public transport is a cheap way to explore a new city.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "travel expenses",
+    "meaning_vi": "chi phí đi lại",
+    "example": "The company pays all travel expenses for business trips.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "a business trip",
+    "meaning_vi": "chuyến công tác",
+    "example": "My father often goes on business trips to Singapore.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "the tourism industry",
+    "meaning_vi": "ngành du lịch",
+    "example": "The tourism industry creates millions of jobs in Vietnam.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "catch a flight",
+    "meaning_vi": "kịp chuyến bay",
+    "example": "We had to get up at four to catch an early flight.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "pack a suitcase",
+    "meaning_vi": "xếp vali",
+    "example": "I always pack my suitcase the night before a trip.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "stunning scenery",
+    "meaning_vi": "phong cảnh tuyệt đẹp",
+    "example": "Sa Pa is famous for its stunning scenery and rice terraces.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "cultural exchange",
+    "meaning_vi": "giao lưu văn hóa",
+    "example": "International tourism encourages cultural exchange between countries.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "travel",
+    "phrase": "peak season",
+    "meaning_vi": "mùa cao điểm",
+    "example": "Hotels in Da Nang are fully booked in peak season.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "travel on a budget",
+    "meaning_vi": "du lịch tiết kiệm",
+    "example": "Students often travel on a budget and stay in cheap hostels.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "travel",
+    "phrase": "suffer from jet lag",
+    "meaning_vi": "bị mệt vì lệch múi giờ",
+    "example": "I suffered from jet lag for three days after flying to London.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "home-cooked meals",
+    "meaning_vi": "bữa ăn nấu tại nhà",
+    "example": "Home-cooked meals are usually healthier than takeaways.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "food",
+    "phrase": "fast food",
+    "meaning_vi": "đồ ăn nhanh",
+    "example": "Fast food is cheap but often high in fat and salt.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "food",
+    "phrase": "eat out",
+    "meaning_vi": "ăn ở ngoài (nhà hàng, quán)",
+    "example": "Young people in cities eat out several times a week.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "food",
+    "phrase": "processed food",
+    "meaning_vi": "thực phẩm chế biến sẵn",
+    "example": "Eating too much processed food can lead to health problems.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "fresh produce",
+    "meaning_vi": "nông sản tươi",
+    "example": "Local markets sell fresh produce at low prices.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "skip breakfast",
+    "meaning_vi": "bỏ bữa sáng",
+    "example": "Students who skip breakfast often find it hard to concentrate.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "traditional dishes",
+    "meaning_vi": "món ăn truyền thống",
+    "example": "Pho and banh chung are traditional dishes of Vietnam.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "food",
+    "phrase": "food safety",
+    "meaning_vi": "an toàn thực phẩm",
+    "example": "Street food stalls must follow food safety rules.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "a healthy appetite",
+    "meaning_vi": "ăn ngon miệng",
+    "example": "After a day of hiking, everyone had a healthy appetite.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "organic food",
+    "meaning_vi": "thực phẩm hữu cơ",
+    "example": "Organic food is becoming popular despite its higher price.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "eating habits",
+    "meaning_vi": "thói quen ăn uống",
+    "example": "Our eating habits have changed a lot in the last twenty years.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "cut down on sugar",
+    "meaning_vi": "cắt giảm đường",
+    "example": "Doctors advise people to cut down on sugar and salt.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "food shortages",
+    "meaning_vi": "tình trạng thiếu lương thực",
+    "example": "Climate change could cause food shortages in poor regions.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "a light meal",
+    "meaning_vi": "bữa ăn nhẹ",
+    "example": "I usually have a light meal in the evening.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "food",
+    "phrase": "street food",
+    "meaning_vi": "ẩm thực đường phố",
+    "example": "Hanoi is well known for its delicious street food.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "food",
+    "phrase": "nutritional value",
+    "meaning_vi": "giá trị dinh dưỡng",
+    "example": "Instant noodles have very little nutritional value.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "cook from scratch",
+    "meaning_vi": "nấu từ nguyên liệu tươi",
+    "example": "My mother prefers to cook from scratch instead of buying ready meals.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "food",
+    "phrase": "food waste",
+    "meaning_vi": "lãng phí thực phẩm",
+    "example": "Restaurants and supermarkets should find ways to reduce food waste.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "food",
+    "phrase": "have dinner",
+    "meaning_vi": "ăn tối",
+    "example": "My family always has dinner together at seven.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "food",
+    "phrase": "a vegetarian diet",
+    "meaning_vi": "chế độ ăn chay",
+    "example": "More people are choosing a vegetarian diet for health reasons.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "go shopping",
+    "meaning_vi": "đi mua sắm",
+    "example": "I usually go shopping with my sister at the weekend.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "online shopping",
+    "meaning_vi": "mua sắm trực tuyến",
+    "example": "Online shopping saves time but makes it easy to overspend.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "make a purchase",
+    "meaning_vi": "mua hàng",
+    "example": "Customers often read reviews before they make a purchase.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "a good bargain",
+    "meaning_vi": "món hời",
+    "example": "I got a good bargain on this jacket in the sale.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "consumer goods",
+    "meaning_vi": "hàng tiêu dùng",
+    "example": "The demand for consumer goods rises when people earn more.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "impulse buying",
+    "meaning_vi": "mua sắm bốc đồng",
+    "example": "Advertising often encourages impulse buying.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "brand loyalty",
+    "meaning_vi": "sự trung thành với thương hiệu",
+    "example": "Big companies spend a lot of money to build brand loyalty.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "pay by card",
+    "meaning_vi": "trả bằng thẻ",
+    "example": "Most shops in the city now let you pay by card or phone.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "window shopping",
+    "meaning_vi": "ngắm đồ (không mua)",
+    "example": "On Sundays, we sometimes go window shopping in the mall.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "a shopping mall",
+    "meaning_vi": "trung tâm thương mại",
+    "example": "New shopping malls are slowly replacing traditional markets.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "compare prices",
+    "meaning_vi": "so sánh giá",
+    "example": "Apps make it easy to compare prices before buying.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "a consumer society",
+    "meaning_vi": "xã hội tiêu dùng",
+    "example": "In a consumer society, people often judge success by what they own.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "spend money on",
+    "meaning_vi": "tiêu tiền vào",
+    "example": "Teenagers spend a lot of money on clothes and phones.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "get a refund",
+    "meaning_vi": "được hoàn tiền",
+    "example": "You can get a refund if the product is faulty.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "home delivery",
+    "meaning_vi": "giao hàng tận nhà",
+    "example": "Home delivery has become very popular in big cities.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "high-quality products",
+    "meaning_vi": "sản phẩm chất lượng cao",
+    "example": "Customers are willing to pay more for high-quality products.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "designer labels",
+    "meaning_vi": "hàng hiệu",
+    "example": "Some young people feel pressure to wear designer labels.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "a special offer",
+    "meaning_vi": "chương trình ưu đãi",
+    "example": "The supermarket has a special offer on rice this week.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "support local businesses",
+    "meaning_vi": "ủng hộ doanh nghiệp địa phương",
+    "example": "Buying from small shops helps support local businesses.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "shopping",
+    "phrase": "a shopping list",
+    "meaning_vi": "danh sách đồ cần mua",
+    "example": "Making a shopping list helps you avoid buying things you do not need.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "play sports",
+    "meaning_vi": "chơi thể thao",
+    "example": "Children who play sports learn teamwork from an early age.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "keep fit",
+    "meaning_vi": "giữ dáng, giữ sức khỏe",
+    "example": "I go swimming twice a week to keep fit.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "team spirit",
+    "meaning_vi": "tinh thần đồng đội",
+    "example": "Football helps students build team spirit.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "win a match",
+    "meaning_vi": "thắng trận",
+    "example": "Vietnam won the match two-nil.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "break a record",
+    "meaning_vi": "phá kỷ lục",
+    "example": "The young swimmer broke the national record.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "professional athletes",
+    "meaning_vi": "vận động viên chuyên nghiệp",
+    "example": "Professional athletes earn far more than nurses or teachers.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "sports facilities",
+    "meaning_vi": "cơ sở vật chất thể thao",
+    "example": "The city needs more sports facilities for young people.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "physical activity",
+    "meaning_vi": "hoạt động thể chất",
+    "example": "Children need at least one hour of physical activity a day.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "competitive sports",
+    "meaning_vi": "thể thao thi đấu",
+    "example": "Competitive sports can teach children how to deal with failure.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "join a gym",
+    "meaning_vi": "đăng ký tập gym",
+    "example": "Many people join a gym in January but stop going after a month.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "take up a sport",
+    "meaning_vi": "bắt đầu chơi một môn thể thao",
+    "example": "It is never too late to take up a new sport.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "host a sporting event",
+    "meaning_vi": "đăng cai sự kiện thể thao",
+    "example": "Hosting a major sporting event can boost tourism.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "extreme sports",
+    "meaning_vi": "thể thao mạo hiểm",
+    "example": "Extreme sports such as rock climbing are becoming popular among young people.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "healthy competition",
+    "meaning_vi": "sự cạnh tranh lành mạnh",
+    "example": "Sport encourages healthy competition between schools.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "lose a game",
+    "meaning_vi": "thua một trận",
+    "example": "It is important to learn how to lose a game gracefully.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "physical education",
+    "meaning_vi": "môn giáo dục thể chất",
+    "example": "Physical education should be compulsory in all schools.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "a role model",
+    "meaning_vi": "hình mẫu",
+    "example": "Famous footballers are role models for millions of children.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "sports",
+    "phrase": "train hard",
+    "meaning_vi": "tập luyện chăm chỉ",
+    "example": "She trained hard for months before the marathon.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "a sense of achievement",
+    "meaning_vi": "cảm giác thành tựu",
+    "example": "Finishing a race gives you a great sense of achievement.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "sports",
+    "phrase": "score a goal",
+    "meaning_vi": "ghi bàn",
+    "example": "He scored the winning goal in the last minute.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "do the housework",
+    "meaning_vi": "làm việc nhà",
+    "example": "I do the housework on Saturday mornings.",
+    "cefr": "A1"
+  },
+  {
+    "topic": "home",
+    "phrase": "rent a flat",
+    "meaning_vi": "thuê căn hộ",
+    "example": "Many young workers rent a flat with friends to save money.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "own a house",
+    "meaning_vi": "sở hữu nhà",
+    "example": "Owning a house is a dream for many young couples.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "affordable housing",
+    "meaning_vi": "nhà ở giá phải chăng",
+    "example": "The government should build more affordable housing in big cities.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "home",
+    "phrase": "house prices",
+    "meaning_vi": "giá nhà",
+    "example": "House prices in Ho Chi Minh City have doubled in ten years.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "a spacious apartment",
+    "meaning_vi": "căn hộ rộng rãi",
+    "example": "We moved to a spacious apartment when my brother was born.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "move house",
+    "meaning_vi": "chuyển nhà",
+    "example": "We moved house three times when I was a child.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "a residential area",
+    "meaning_vi": "khu dân cư",
+    "example": "Factories should not be built near residential areas.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "home",
+    "phrase": "home comforts",
+    "meaning_vi": "sự tiện nghi ở nhà",
+    "example": "After a long trip, I always miss my home comforts.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "home",
+    "phrase": "decorate a room",
+    "meaning_vi": "trang trí phòng",
+    "example": "I decorated my room with plants and family photos.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "pay the rent",
+    "meaning_vi": "trả tiền thuê nhà",
+    "example": "Many students work part-time to pay the rent.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "a cosy atmosphere",
+    "meaning_vi": "không khí ấm cúng",
+    "example": "Warm lights give the living room a cosy atmosphere.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "the city centre",
+    "meaning_vi": "trung tâm thành phố",
+    "example": "Living in the city centre is convenient but noisy.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "live in the suburbs",
+    "meaning_vi": "sống ở ngoại ô",
+    "example": "More families are choosing to live in the suburbs.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "high-rise buildings",
+    "meaning_vi": "nhà cao tầng",
+    "example": "High-rise buildings are replacing old houses in Hanoi.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "get on with your neighbours",
+    "meaning_vi": "hòa thuận với hàng xóm",
+    "example": "It is important to get on well with your neighbours.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "feel at home",
+    "meaning_vi": "cảm thấy như ở nhà",
+    "example": "My host family made me feel at home from the first day.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "home",
+    "phrase": "household appliances",
+    "meaning_vi": "đồ gia dụng",
+    "example": "Modern household appliances save a lot of time.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "home",
+    "phrase": "leave home",
+    "meaning_vi": "rời nhà ra ở riêng",
+    "example": "Many young people leave home when they go to university.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "home",
+    "phrase": "take out a mortgage",
+    "meaning_vi": "vay thế chấp mua nhà",
+    "example": "Young couples often take out a mortgage to buy their first home.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "social problems",
+    "meaning_vi": "vấn đề xã hội",
+    "example": "Unemployment can lead to other social problems such as crime.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "the gap between rich and poor",
+    "meaning_vi": "khoảng cách giàu nghèo",
+    "example": "The gap between rich and poor is widening in many countries.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "an ageing population",
+    "meaning_vi": "dân số già",
+    "example": "An ageing population means fewer workers have to support more retired people.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "crime rate",
+    "meaning_vi": "tỷ lệ tội phạm",
+    "example": "Better street lighting can lower the crime rate.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "equal opportunities",
+    "meaning_vi": "cơ hội bình đẳng",
+    "example": "Everyone should have equal opportunities regardless of their background.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "gender equality",
+    "meaning_vi": "bình đẳng giới",
+    "example": "Gender equality in the workplace has improved in recent years.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "cultural diversity",
+    "meaning_vi": "sự đa dạng văn hóa",
+    "example": "Big cities benefit greatly from cultural diversity.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "community service",
+    "meaning_vi": "hoạt động phục vụ cộng đồng",
+    "example": "Some schools require students to do community service.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "do voluntary work",
+    "meaning_vi": "làm tình nguyện",
+    "example": "Doing voluntary work teaches young people to care for others.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "pay taxes",
+    "meaning_vi": "đóng thuế",
+    "example": "Citizens who pay taxes expect good public services in return.",
+    "cefr": "A2"
+  },
+  {
+    "topic": "society",
+    "phrase": "public services",
+    "meaning_vi": "dịch vụ công",
+    "example": "The government should spend more on public services such as hospitals.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "traffic congestion",
+    "meaning_vi": "ùn tắc giao thông",
+    "example": "Traffic congestion is a daily problem in Hanoi.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "urban areas",
+    "meaning_vi": "khu vực thành thị",
+    "example": "More and more people are moving from the countryside to urban areas.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "rural areas",
+    "meaning_vi": "vùng nông thôn",
+    "example": "Many rural areas still lack good schools and hospitals.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "the younger generation",
+    "meaning_vi": "thế hệ trẻ",
+    "example": "The younger generation is more open to new ideas.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "break the law",
+    "meaning_vi": "phạm pháp",
+    "example": "People who break the law should face fair punishment.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "living standards",
+    "meaning_vi": "mức sống",
+    "example": "Living standards in Vietnam have risen sharply since the 1990s.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "play an important role",
+    "meaning_vi": "đóng vai trò quan trọng",
+    "example": "The media plays an important role in shaping public opinion.",
+    "cefr": "B1"
+  },
+  {
+    "topic": "society",
+    "phrase": "public opinion",
+    "meaning_vi": "dư luận",
+    "example": "Public opinion on this issue is deeply divided.",
+    "cefr": "B2"
+  },
+  {
+    "topic": "society",
+    "phrase": "a sense of community",
+    "meaning_vi": "tinh thần cộng đồng",
+    "example": "Living in a small village gives people a strong sense of community.",
+    "cefr": "B2"
+  }
+]

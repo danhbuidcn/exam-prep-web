@@ -1,0 +1,85 @@
+{
+  "title": "Booking a boat tour",
+  "title_vi": "Đặt tour du thuyền",
+  "cefr": "B1",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "Good afternoon, I'd like to book a boat tour for this weekend.",
+      "blanks": [
+        5,
+        7,
+        8,
+        11
+      ],
+      "vi": "Chào chị, tôi muốn đặt một tour du thuyền cho cuối tuần này."
+    },
+    {
+      "text": "We have two tours, one in the morning and one at sunset.",
+      "blanks": [
+        3,
+        7,
+        11
+      ],
+      "vi": "Bên em có hai tour, một vào buổi sáng và một lúc hoàng hôn."
+    },
+    {
+      "text": "The sunset tour lasts about 3 hours and includes dinner on board.",
+      "blanks": [
+        3,
+        5,
+        6,
+        9
+      ],
+      "vi": "Tour hoàng hôn kéo dài khoảng 3 tiếng và có bữa tối trên thuyền."
+    },
+    {
+      "text": "It costs 45 dollars per adult and half price for children.",
+      "blanks": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "vi": "Giá 45 đô mỗi người lớn, trẻ em được giảm nửa giá."
+    },
+    {
+      "text": "There will be two adults and one child, who is 8 years old.",
+      "blanks": [
+        4,
+        7,
+        10
+      ],
+      "vi": "Chúng tôi có hai người lớn và một bé 8 tuổi."
+    },
+    {
+      "text": "Could I have your surname and a contact number, please?",
+      "blanks": [
+        4,
+        7,
+        8
+      ],
+      "vi": "Cho em xin họ của anh và một số điện thoại liên lạc nhé?"
+    },
+    {
+      "text": "The boat leaves from Pier 4, so please arrive 15 minutes early.",
+      "blanks": [
+        1,
+        2,
+        8,
+        11
+      ],
+      "vi": "Thuyền xuất phát từ bến số 4, vì vậy anh vui lòng đến sớm 15 phút."
+    },
+    {
+      "text": "Don't forget to bring a jacket, because it gets windy on the water.",
+      "blanks": [
+        3,
+        5,
+        9,
+        12
+      ],
+      "vi": "Đừng quên mang áo khoác vì trên mặt nước gió khá to."
+    }
+  ]
+}

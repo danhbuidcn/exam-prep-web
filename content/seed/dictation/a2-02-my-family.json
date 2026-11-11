@@ -1,0 +1,80 @@
+{
+  "title": "My family",
+  "title_vi": "Gia đình tôi",
+  "cefr": "A2",
+  "topic": "family",
+  "sentences": [
+    {
+      "text": "My parents have been married for 30 years.",
+      "blanks": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "vi": "Bố mẹ tôi đã cưới nhau được 30 năm."
+    },
+    {
+      "text": "My father repairs cars in a small garage.",
+      "blanks": [
+        1,
+        2,
+        7
+      ],
+      "vi": "Bố tôi sửa ô tô ở một xưởng nhỏ."
+    },
+    {
+      "text": "My mother teaches music at a primary school.",
+      "blanks": [
+        1,
+        2,
+        3
+      ],
+      "vi": "Mẹ tôi dạy nhạc ở một trường tiểu học."
+    },
+    {
+      "text": "My older sister moved to Hanoi for her job.",
+      "blanks": [
+        2,
+        3,
+        8
+      ],
+      "vi": "Chị gái tôi chuyển ra Hà Nội vì công việc."
+    },
+    {
+      "text": "She calls us every weekend to share her news.",
+      "blanks": [
+        1,
+        4,
+        8
+      ],
+      "vi": "Cuối tuần nào chị cũng gọi về kể chuyện."
+    },
+    {
+      "text": "My little brother is learning to drive this year.",
+      "blanks": [
+        2,
+        4,
+        6
+      ],
+      "vi": "Năm nay em trai tôi đang học lái xe."
+    },
+    {
+      "text": "On holidays, we all visit our grandparents in the countryside.",
+      "blanks": [
+        1,
+        4,
+        6
+      ],
+      "vi": "Vào dịp lễ, cả nhà về quê thăm ông bà."
+    },
+    {
+      "text": "Our family is small, but we are very close.",
+      "blanks": [
+        3,
+        8
+      ],
+      "vi": "Gia đình tôi nhỏ nhưng mọi người rất gắn bó."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "The weather",
+  "title_vi": "Thời tiết",
+  "cefr": "A1",
+  "topic": "environment",
+  "sentences": [
+    {
+      "text": "It is sunny and warm today.",
+      "blanks": [
+        2,
+        4
+      ],
+      "vi": "Hôm nay trời nắng và ấm."
+    },
+    {
+      "text": "The sky is very blue.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Bầu trời rất xanh."
+    },
+    {
+      "text": "It often rains in summer.",
+      "blanks": [
+        2,
+        4
+      ],
+      "vi": "Mùa hè trời hay mưa."
+    },
+    {
+      "text": "Please take your umbrella today.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Hôm nay nhớ mang ô nhé."
+    },
+    {
+      "text": "It is 30 degrees this afternoon.",
+      "blanks": [
+        2,
+        3,
+        5
+      ],
+      "vi": "Chiều nay trời 30 độ."
+    },
+    {
+      "text": "The wind is very strong.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Gió rất mạnh."
+    },
+    {
+      "text": "In winter, it is cold here.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Ở đây mùa đông lạnh."
+    },
+    {
+      "text": "I like cool mornings best.",
+      "blanks": [
+        1,
+        2,
+        3
+      ],
+      "vi": "Tôi thích nhất những buổi sáng mát mẻ."
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+ "slug": "going-to-will",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Be going to for plans and evidence",
+   "name_vi": "Be going to cho kế hoạch và dự đoán có căn cứ",
+   "focus": "Dùng am/is/are going to + V để nói kế hoạch đã quyết định trước và dự đoán dựa trên dấu hiệu hiện tại.",
+   "content_vi": "## A. Kế hoạch đã quyết định\nDùng **be going to + V** cho việc bạn **đã quyết định** trước khi nói.\n\n*IELTS Speaking Part 1:* \"After I graduate, I'm going to work for an international company.\"\n\n| Dạng | Cấu trúc | Ví dụ |\n|---|---|---|\n| Khẳng định | S + am/is/are + going to + V | She is going to study abroad. |\n| Phủ định | S + am/is/are + not + going to + V | We aren't going to buy a car. |\n| Câu hỏi | Am/Is/Are + S + going to + V? | Are you going to take the test? |\n\n**Không nói:** ✗ I going to visit my parents. → ✓ I'm going to visit my parents.\n**Vì sao:** thiếu am; be going to luôn cần am/is/are.\n\n## B. Dự đoán có căn cứ\nDùng **be going to** khi bạn **thấy dấu hiệu** ngay bây giờ.\n\n*IELTS Writing Task 2 (mở rộng):* \"Prices are rising every month, so many families are going to have problems.\"\n\n| Dấu hiệu bây giờ | Dự đoán |\n|---|---|\n| Look at those dark clouds. | It's going to rain. |\n| The bus is very late. | We're going to miss the start. |\n| She studies every day. | She's going to pass. |\n\n**Không nói:** ✗ He is going to plays football. → ✓ He is going to play football.\n**Vì sao:** sau going to là động từ nguyên mẫu.\n\n**Mẹo lấy band:** Speaking Part 1 hay hỏi về dự định (\"What are you going to do after your course?\"). Trả lời bằng going to và thêm lý do.",
+   "content_en": "## A. Decided plans\nUse **be going to + V** for something you **decided** before you speak.\n\n*IELTS Speaking Part 1:* \"After I graduate, I'm going to work for an international company.\"\n\n| Form | Structure | Example |\n|---|---|---|\n| Positive | S + am/is/are + going to + V | She is going to study abroad. |\n| Negative | S + am/is/are + not + going to + V | We aren't going to buy a car. |\n| Question | Am/Is/Are + S + going to + V? | Are you going to take the test? |\n\n**Don't say:** ✗ I going to visit my parents. → ✓ I'm going to visit my parents.\n**Why:** am is missing; be going to always needs am/is/are.\n\n## B. Predictions with evidence\nUse **be going to** when you **can see a sign** now.\n\n*IELTS Writing Task 2 (extended):* \"Prices are rising every month, so many families are going to have problems.\"\n\n| Sign now | Prediction |\n|---|---|\n| Look at those dark clouds. | It's going to rain. |\n| The bus is very late. | We're going to miss the start. |\n| She studies every day. | She's going to pass. |\n\n**Don't say:** ✗ He is going to plays football. → ✓ He is going to play football.\n**Why:** after going to, use the base verb.\n\n**Band tip:** Speaking Part 1 often asks about plans (\"What are you going to do after your course?\"). Answer with going to and add a reason.",
+   "high_band_examples": [
+    "After I finish my degree, I'm going to look for a job in the renewable energy sector.",
+    "If sea levels keep rising at this rate, many coastal cities are going to face serious flooding.",
+    "My company is going to open a new office in Da Nang next year.",
+    "Look at the traffic — we're going to be late for the conference."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "I ___ visit my grandparents next weekend. I've already bought the bus ticket.",
+     "options": [
+      "am going to",
+      "going to",
+      "is going to",
+      "am go to"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Kế hoạch đã quyết định, chủ ngữ I → am going to.",
+     "explanation_en": "A decided plan, subject I → am going to."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Look at those black clouds! It ___ rain.",
+     "options": [
+      "is going",
+      "going to",
+      "is going to",
+      "are going to"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Dự đoán có dấu hiệu, chủ ngữ it → is going to.",
+     "explanation_en": "Prediction with evidence, subject it → is going to."
+    },
+    {
+     "type": "recognition",
+     "prompt": "My parents ___ sell their old house.",
+     "options": [
+      "is going to",
+      "are going to",
+      "am going to",
+      "going to"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Chủ ngữ số nhiều → are going to.",
+     "explanation_en": "Plural subject → are going to."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "She is going to studies law.",
+      "She going to study law.",
+      "She are going to study law.",
+      "She is going to study law."
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Is going to + V nguyên mẫu.",
+     "explanation_en": "Is going to + base verb."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ you going to take the IELTS test in June?",
+     "options": [
+      "Do",
+      "Are",
+      "Will",
+      "Is"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Câu hỏi: Are + you + going to.",
+     "explanation_en": "Question: Are + you + going to."
+    },
+    {
+     "type": "fill",
+     "prompt": "We ___ (go) to Phu Quoc on holiday this summer. We have booked the hotel.",
+     "answers": [
+      "are going to go",
+      "are going"
+     ],
+     "explanation_vi": "Kế hoạch đã sắp xếp, chủ ngữ we → are going to go.",
+     "explanation_en": "Arranged plan, subject we → are going to go."
+    },
+    {
+     "type": "fill",
+     "prompt": "He ___ (not / buy) a new phone this year. He wants to save money.",
+     "answers": [
+      "is not going to buy",
+      "will not buy"
+     ],
+     "explanation_vi": "Phủ định: is not going to + V.",
+     "explanation_en": "Negative: is not going to + verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "The driver is very tired. He ___ (have) an accident.",
+     "answers": [
+      "is going to have"
+     ],
+     "explanation_vi": "Dự đoán có dấu hiệu → is going to.",
+     "explanation_en": "Prediction from evidence → is going to."
+    },
+    {
+     "type": "fill",
+     "prompt": "I ___ (start) a new job next month.",
+     "answers": [
+      "am going to start",
+      "am starting"
+     ],
+     "explanation_vi": "Kế hoạch, chủ ngữ I → am going to.",
+     "explanation_en": "Plan, subject I → am going to."
+    },
+    {
+     "type": "fill",
+     "prompt": "We ___ (paint) the living room this weekend. We have already bought the paint.",
+     "answers": [
+      "are going to paint",
+      "are painting"
+     ],
+     "explanation_vi": "Kế hoạch đã chuẩn bị → are going to paint.",
+     "explanation_en": "A prepared plan → are going to paint."
+    },
+    {
+     "type": "correct",
+     "prompt": "I going to learn Japanese next year.",
+     "answers": [
+      "I am going to learn Japanese next year.",
+      "I'm going to learn Japanese next year."
+     ],
+     "explanation_vi": "Thiếu am trước going to.",
+     "explanation_en": "Am is missing before going to."
+    },
+    {
+     "type": "correct",
+     "prompt": "They are going to builds a new bridge.",
+     "answers": [
+      "They are going to build a new bridge."
+     ],
+     "explanation_vi": "Sau going to là V nguyên mẫu.",
+     "explanation_en": "After going to, use the base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "She are going to move to Hanoi.",
+     "answers": [
+      "She is going to move to Hanoi."
+     ],
+     "explanation_vi": "Chủ ngữ she → is.",
+     "explanation_en": "Subject she → is."
+    },
+    {
+     "type": "correct",
+     "prompt": "We are going to plant more trees in our neighbourhood.",
+     "already_correct": true,
+     "answers": [
+      "We are going to plant more trees in our neighbourhood."
+     ],
+     "explanation_vi": "Câu đã đúng: are going to + V nguyên mẫu.",
+     "explanation_en": "Already correct: are going to + base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "Is going to your brother study abroad?",
+     "answers": [
+      "Is your brother going to study abroad?"
+     ],
+     "explanation_vi": "Câu hỏi: Is + chủ ngữ + going to + V.",
+     "explanation_en": "Question: Is + subject + going to + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "I am going to buy a car. (→ phủ định)",
+     "answers": [
+      "I am not going to buy a car."
+     ],
+     "explanation_vi": "Thêm not sau am.",
+     "explanation_en": "Add not after am."
+    },
+    {
+     "type": "transform",
+     "prompt": "She is going to apply for the job. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Is she going to apply for the job?"
+     ],
+     "explanation_vi": "Đưa is lên đầu.",
+     "explanation_en": "Move is to the front."
+    },
+    {
+     "type": "transform",
+     "prompt": "They are not going to travel this year. (→ khẳng định)",
+     "answers": [
+      "They are going to travel this year."
+     ],
+     "explanation_vi": "Bỏ not.",
+     "explanation_en": "Remove not."
+    },
+    {
+     "type": "transform",
+     "prompt": "We plan to visit the museum tomorrow. (→ dùng be going to)",
+     "answers": [
+      "We are going to visit the museum tomorrow."
+     ],
+     "explanation_vi": "Kế hoạch → are going to + V.",
+     "explanation_en": "Plan → are going to + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "You are going to study medicine. (→ câu hỏi với What: hỏi môn học)",
+     "answers": [
+      "What are you going to study?"
+     ],
+     "explanation_vi": "What + are + S + going to + V.",
+     "explanation_en": "What + are + S + going to + verb."
+    }
+   ],
+   "check": {
+    "prompt": "Be careful! That glass ___ fall off the table.",
+    "options": [
+     "is going to",
+     "are going to",
+     "going to",
+     "is go to"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Will, and will vs going to",
+   "name_vi": "Will và phân biệt will với going to",
+   "focus": "Dùng will + V cho quyết định ngay lúc nói, lời hứa, lời đề nghị và dự đoán theo ý kiến; phân biệt với be going to.",
+   "content_vi": "## A. Cách dùng will\n**Will + V** (viết tắt 'll) giống nhau với mọi chủ ngữ. Dùng cho: quyết định **ngay lúc nói**, lời hứa, lời đề nghị giúp, và dự đoán theo **ý kiến** (I think..., probably).\n\n*IELTS Writing Task 2:* \"I think robots will replace many factory jobs in the future.\"\n\n| Cách dùng | Ví dụ |\n|---|---|\n| quyết định ngay | The phone is ringing. I'll answer it. |\n| lời hứa | I'll call you tonight. |\n| đề nghị giúp | Your bag looks heavy. I'll carry it. |\n| dự đoán theo ý kiến | I think prices will go up. |\n| phủ định | won't (= will not) |\n\n**Không nói:** ✗ I will to help you. → ✓ I will help you.\n**Vì sao:** sau will là động từ nguyên mẫu không có to.\n\n## B. Will hay going to?\nCâu hỏi then chốt: **đã quyết định trước chưa?** Có dấu hiệu nhìn thấy không?\n\n*IELTS Speaking:* \"I'm going to study in Australia — I've already got a place. I think I'll enjoy it.\"\n\n| Will | Be going to |\n|---|---|\n| quyết định lúc nói | kế hoạch đã có |\n| ý kiến, đoán (I think) | dấu hiệu nhìn thấy |\n| \"OK, I'll take the blue one.\" | \"I'm going to buy a blue one.\" |\n\n**Không nói:** ✗ I've booked the tickets. We will fly to Hue. → ✓ We're going to fly to Hue.\n**Vì sao:** vé đã đặt = kế hoạch có trước → going to.\n\n**Mẹo lấy band:** Trong Writing Task 2, dự đoán tương lai thường dùng will kèm từ giảm nhẹ: \"will probably\", \"is likely to\" — nghe học thuật hơn.",
+   "content_en": "## A. Using will\n**Will + V** (short form 'll) is the same for every subject. Use it for decisions made **at the moment of speaking**, promises, offers, and predictions based on **opinion** (I think..., probably).\n\n*IELTS Writing Task 2:* \"I think robots will replace many factory jobs in the future.\"\n\n| Use | Example |\n|---|---|\n| instant decision | The phone is ringing. I'll answer it. |\n| promise | I'll call you tonight. |\n| offer | Your bag looks heavy. I'll carry it. |\n| opinion prediction | I think prices will go up. |\n| negative | won't (= will not) |\n\n**Don't say:** ✗ I will to help you. → ✓ I will help you.\n**Why:** will is followed by the base verb without to.\n\n## B. Will or going to?\nThe key question: **was it decided before?** Is there a visible sign?\n\n*IELTS Speaking:* \"I'm going to study in Australia — I've already got a place. I think I'll enjoy it.\"\n\n| Will | Be going to |\n|---|---|\n| decided now | plan made before |\n| opinion, guess (I think) | visible evidence |\n| \"OK, I'll take the blue one.\" | \"I'm going to buy a blue one.\" |\n\n**Don't say:** ✗ I've booked the tickets. We will fly to Hue. → ✓ We're going to fly to Hue.\n**Why:** the tickets are booked = a plan made earlier → going to.\n\n**Band tip:** In Writing Task 2, predictions usually use will with softening words: \"will probably\", \"is likely to\" — this sounds more academic.",
+   "high_band_examples": [
+    "In the future, more people will probably work from home at least part of the week.",
+    "I believe governments will have to invest much more in clean energy.",
+    "Without stricter laws, plastic pollution will continue to harm marine life.",
+    "Online learning won't completely replace traditional schools, in my view."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "\"I'm thirsty.\" – \"Wait, I ___ get you some water.\"",
+     "options": [
+      "am going to",
+      "'ll",
+      "going to",
+      "will to"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Đề nghị giúp, quyết định ngay → 'll.",
+     "explanation_en": "An offer decided now → 'll."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I think people ___ use more electric cars in the future.",
+     "options": [
+      "will",
+      "will to",
+      "are use",
+      "wills"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Dự đoán theo ý kiến (I think) → will + V.",
+     "explanation_en": "Opinion prediction (I think) → will + verb."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Don't worry, I ___ tell anyone your secret.",
+     "options": [
+      "don't",
+      "not will",
+      "willn't",
+      "won't"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Lời hứa phủ định → won't.",
+     "explanation_en": "Negative promise → won't."
+    },
+    {
+     "type": "recognition",
+     "prompt": "We ___ move house next month. We've already signed the contract.",
+     "options": [
+      "will",
+      "'ll",
+      "are going to",
+      "will to"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Kế hoạch đã quyết định trước (đã ký) → going to.",
+     "explanation_en": "A plan decided earlier (contract signed) → going to."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "She will helps you.",
+      "She will help you.",
+      "She wills help you.",
+      "She will to help you."
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Will + V nguyên mẫu.",
+     "explanation_en": "Will + base verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "\"The doorbell is ringing.\" – \"I ___ (open) the door.\"",
+     "answers": [
+      "will open"
+     ],
+     "explanation_vi": "Quyết định ngay lúc nói → will open.",
+     "explanation_en": "Decided at the moment → will open."
+    },
+    {
+     "type": "fill",
+     "prompt": "I promise I ___ (send) you the report tomorrow.",
+     "answers": [
+      "will send"
+     ],
+     "explanation_vi": "Lời hứa → will.",
+     "explanation_en": "Promise → will."
+    },
+    {
+     "type": "fill",
+     "prompt": "In my opinion, house prices ___ (not / fall) next year.",
+     "answers": [
+      "will not fall",
+      "are not going to fall"
+     ],
+     "explanation_vi": "Dự đoán theo ý kiến, phủ định → will not.",
+     "explanation_en": "Opinion prediction, negative → will not."
+    },
+    {
+     "type": "fill",
+     "prompt": "Look at that man on the ladder! He ___ (fall).",
+     "answers": [
+      "is going to fall"
+     ],
+     "explanation_vi": "Dấu hiệu nhìn thấy → is going to.",
+     "explanation_en": "Visible evidence → is going to."
+    },
+    {
+     "type": "fill",
+     "prompt": "\"Which dress do you want?\" – \"I ___ (take) the red one, please.\"",
+     "answers": [
+      "will take"
+     ],
+     "explanation_vi": "Chọn ngay lúc nói → will.",
+     "explanation_en": "Choosing now → will."
+    },
+    {
+     "type": "correct",
+     "prompt": "I will to call you this evening.",
+     "answers": [
+      "I will call you this evening."
+     ],
+     "explanation_vi": "Sau will không có to.",
+     "explanation_en": "No to after will."
+    },
+    {
+     "type": "correct",
+     "prompt": "Maybe it rains tomorrow.",
+     "answers": [
+      "Maybe it will rain tomorrow.",
+      "It will probably rain tomorrow."
+     ],
+     "explanation_vi": "Dự đoán tương lai → will rain.",
+     "explanation_en": "Future prediction → will rain."
+    },
+    {
+     "type": "correct",
+     "prompt": "I've booked a table. We will have dinner at a Thai restaurant tonight.",
+     "answers": [
+      "I've booked a table. We are going to have dinner at a Thai restaurant tonight.",
+      "I've booked a table. We're going to have dinner at a Thai restaurant tonight."
+     ],
+     "explanation_vi": "Đã đặt bàn = kế hoạch → going to.",
+     "explanation_en": "Table booked = plan → going to."
+    },
+    {
+     "type": "correct",
+     "prompt": "I think technology will change how we learn.",
+     "already_correct": true,
+     "answers": [
+      "I think technology will change how we learn."
+     ],
+     "explanation_vi": "Câu đã đúng: dự đoán theo ý kiến dùng will + V.",
+     "explanation_en": "Already correct: an opinion prediction uses will + verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "He wills study harder next term.",
+     "answers": [
+      "He will study harder next term."
+     ],
+     "explanation_vi": "Will không thêm -s.",
+     "explanation_en": "Will never adds -s."
+    },
+    {
+     "type": "transform",
+     "prompt": "I will help you with your homework. (→ phủ định)",
+     "answers": [
+      "I will not help you with your homework.",
+      "I won't help you with your homework."
+     ],
+     "explanation_vi": "Thêm not sau will.",
+     "explanation_en": "Add not after will."
+    },
+    {
+     "type": "transform",
+     "prompt": "Robots will do housework. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Will robots do housework?"
+     ],
+     "explanation_vi": "Đưa will lên đầu.",
+     "explanation_en": "Move will to the front."
+    },
+    {
+     "type": "transform",
+     "prompt": "I am going to carry your bag. (→ đổi thành lời đề nghị ngay lúc nói, dùng will)",
+     "answers": [
+      "I will carry your bag."
+     ],
+     "explanation_vi": "Đề nghị ngay → will.",
+     "explanation_en": "Instant offer → will."
+    },
+    {
+     "type": "transform",
+     "prompt": "Prices will rise. (→ thêm ý kiến: I think)",
+     "answers": [
+      "I think prices will rise."
+     ],
+     "explanation_vi": "I think + S + will + V.",
+     "explanation_en": "I think + S + will + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "The city will build a new metro line. (→ câu hỏi với When)",
+     "answers": [
+      "When will the city build a new metro line?"
+     ],
+     "explanation_vi": "When + will + S + V.",
+     "explanation_en": "When + will + S + verb."
+    }
+   ],
+   "check": {
+    "prompt": "\"It's cold in here.\" – \"I ___ close the window.\"",
+    "options": [
+     "'ll",
+     "am going to",
+     "going to",
+     "will to"
+    ],
+    "answer": 0
+   }
+  }
+ ]
+}

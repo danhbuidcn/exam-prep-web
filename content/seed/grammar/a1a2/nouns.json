@@ -1,0 +1,487 @@
+{
+ "slug": "nouns",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Regular and irregular plurals",
+   "name_vi": "Số nhiều có quy tắc và bất quy tắc",
+   "focus": "Thêm -s/-es/-ies cho danh từ số nhiều và nhớ các dạng bất quy tắc như children, people, women.",
+   "content_vi": "## A. Số nhiều có quy tắc\nDùng khi nói về **hai thứ trở lên**. Hầu hết danh từ chỉ cần thêm -s.\n\n*IELTS Speaking:* \"My city has many parks and two big universities.\"\n\n| Đuôi từ | Cách thêm | Ví dụ |\n|---|---|---|\n| hầu hết | + s | student → students |\n| -s, -sh, -ch, -x | + es | bus → buses, box → boxes |\n| phụ âm + y | y → ies | city → cities |\n| nguyên âm + y | + s | day → days |\n| -f / -fe | → ves | life → lives |\n\n**Không nói:** ✗ two citys → ✓ two cities\n**Vì sao:** trước -y là phụ âm (t) nên đổi y thành -ies.\n\n## B. Số nhiều bất quy tắc\nMột số danh từ đổi hẳn dạng, không thêm -s.\n\n*IELTS Writing Task 1:* \"The number of children in the city rose between 2010 and 2020.\"\n\n| Số ít | Số nhiều |\n|---|---|\n| man / woman | men / women |\n| child | children |\n| person | people |\n| foot / tooth | feet / teeth |\n| sheep / fish | sheep / fish (giữ nguyên) |\n\n**Không nói:** ✗ many childrens → ✓ many children\n**Vì sao:** children đã là số nhiều, không thêm -s nữa.\n\n**Mẹo lấy band:** Writing Task 1 hay dùng people, women, men, children — viết đúng dạng số nhiều giúp tránh lỗi bị trừ điểm Grammar.",
+   "content_en": "## A. Regular plurals\nUse them for **two or more things**. Most nouns just add -s.\n\n*IELTS Speaking:* \"My city has many parks and two big universities.\"\n\n| Ending | Rule | Example |\n|---|---|---|\n| most nouns | + s | student → students |\n| -s, -sh, -ch, -x | + es | bus → buses, box → boxes |\n| consonant + y | y → ies | city → cities |\n| vowel + y | + s | day → days |\n| -f / -fe | → ves | life → lives |\n\n**Don't say:** ✗ two citys → ✓ two cities\n**Why:** the letter before -y is a consonant (t), so y becomes -ies.\n\n## B. Irregular plurals\nSome nouns change their form and do not add -s.\n\n*IELTS Writing Task 1:* \"The number of children in the city rose between 2010 and 2020.\"\n\n| Singular | Plural |\n|---|---|\n| man / woman | men / women |\n| child | children |\n| person | people |\n| foot / tooth | feet / teeth |\n| sheep / fish | sheep / fish (no change) |\n\n**Don't say:** ✗ many childrens → ✓ many children\n**Why:** children is already plural, so it takes no extra -s.\n\n**Band tip:** Writing Task 1 often uses people, women, men and children — correct plurals help you avoid losing Grammar marks.",
+   "high_band_examples": [
+    "The number of women studying engineering has doubled over the past decade.",
+    "Many cities in Asia are building more parks to improve people's lives.",
+    "Children who read every day tend to develop better vocabularies.",
+    "Most families in my hometown keep a few chickens and grow their own vegetables."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "There are three ___ in our university library.",
+     "options": [
+      "computer rooms",
+      "computer room",
+      "computers room",
+      "computer roomes"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Danh từ ghép: chỉ thêm -s vào từ cuối (rooms).",
+     "explanation_en": "Compound noun: only the last word takes -s (rooms)."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Many ___ in Hanoi ride motorbikes to work.",
+     "options": [
+      "peoples",
+      "persons",
+      "people",
+      "person"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Số nhiều thông dụng của person là people.",
+     "explanation_en": "The usual plural of person is people."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Ho Chi Minh City and Da Nang are two big ___.",
+     "options": [
+      "citys",
+      "cityes",
+      "city",
+      "cities"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Phụ âm + y → đổi y thành -ies.",
+     "explanation_en": "Consonant + y → change y to -ies."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The dentist checked all my ___.",
+     "options": [
+      "teeth",
+      "tooths",
+      "teeths",
+      "tooth"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Số nhiều của tooth là teeth.",
+     "explanation_en": "The plural of tooth is teeth."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I usually carry two ___ to school.",
+     "options": [
+      "boxs",
+      "bags",
+      "bag",
+      "bagies"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Danh từ thường chỉ cần thêm -s: bag → bags.",
+     "explanation_en": "Most nouns just add -s: bag → bags."
+    },
+    {
+     "type": "fill",
+     "prompt": "We bought three ___ (box) of books for the new classroom.",
+     "answers": [
+      "boxes"
+     ],
+     "explanation_vi": "Từ tận cùng -x → thêm -es.",
+     "explanation_en": "Nouns ending in -x add -es."
+    },
+    {
+     "type": "fill",
+     "prompt": "Our town has two ___ (library) and a big museum.",
+     "answers": [
+      "libraries"
+     ],
+     "explanation_vi": "Phụ âm + y → -ies.",
+     "explanation_en": "Consonant + y → -ies."
+    },
+    {
+     "type": "fill",
+     "prompt": "There are more ___ (woman) than men in my office.",
+     "answers": [
+      "women"
+     ],
+     "explanation_vi": "Số nhiều của woman là women.",
+     "explanation_en": "The plural of woman is women."
+    },
+    {
+     "type": "fill",
+     "prompt": "Most ___ (child) in Vietnam start school at six.",
+     "answers": [
+      "children"
+     ],
+     "explanation_vi": "Số nhiều của child là children.",
+     "explanation_en": "The plural of child is children."
+    },
+    {
+     "type": "fill",
+     "prompt": "Farmers in the village keep about fifty ___ (sheep).",
+     "answers": [
+      "sheep"
+     ],
+     "explanation_vi": "Sheep giữ nguyên ở số nhiều.",
+     "explanation_en": "Sheep does not change in the plural."
+    },
+    {
+     "type": "correct",
+     "prompt": "My brother has two babys.",
+     "answers": [
+      "My brother has two babies."
+     ],
+     "explanation_vi": "Phụ âm + y → babies.",
+     "explanation_en": "Consonant + y → babies."
+    },
+    {
+     "type": "correct",
+     "prompt": "The city built three new bus stations and two new churchs.",
+     "answers": [
+      "The city built three new bus stations and two new churches."
+     ],
+     "explanation_vi": "Từ tận cùng -ch → thêm -es: churches.",
+     "explanation_en": "Nouns ending in -ch add -es: churches."
+    },
+    {
+     "type": "correct",
+     "prompt": "Two mans are waiting outside the office.",
+     "answers": [
+      "Two men are waiting outside the office."
+     ],
+     "explanation_vi": "Số nhiều của man là men.",
+     "explanation_en": "The plural of man is men."
+    },
+    {
+     "type": "correct",
+     "prompt": "Both of my feet hurt after the long walk.",
+     "already_correct": true,
+     "answers": [
+      "Both of my feet hurt after the long walk."
+     ],
+     "explanation_vi": "Câu đã đúng: số nhiều của foot là feet.",
+     "explanation_en": "Already correct: the plural of foot is feet."
+    },
+    {
+     "type": "correct",
+     "prompt": "Our school has five hundred studentes.",
+     "answers": [
+      "Our school has five hundred students."
+     ],
+     "explanation_vi": "Student chỉ thêm -s, không thêm -es.",
+     "explanation_en": "Student just adds -s, not -es."
+    },
+    {
+     "type": "transform",
+     "prompt": "I have one key. (→ số nhiều: three)",
+     "answers": [
+      "I have three keys."
+     ],
+     "explanation_vi": "Nguyên âm + y → chỉ thêm -s: keys.",
+     "explanation_en": "Vowel + y → just add -s: keys."
+    },
+    {
+     "type": "transform",
+     "prompt": "There is a leaf on the table. (→ số nhiều: many)",
+     "answers": [
+      "There are many leaves on the table."
+     ],
+     "explanation_vi": "-f → -ves và đổi is thành are.",
+     "explanation_en": "-f → -ves, and is becomes are."
+    },
+    {
+     "type": "transform",
+     "prompt": "The child is playing in the park. (→ số nhiều)",
+     "answers": [
+      "The children are playing in the park."
+     ],
+     "explanation_vi": "Child → children, is → are.",
+     "explanation_en": "Child → children, is → are."
+    },
+    {
+     "type": "transform",
+     "prompt": "A person is waiting for the bus. (→ số nhiều: some)",
+     "answers": [
+      "Some people are waiting for the bus."
+     ],
+     "explanation_vi": "Person → people, is → are.",
+     "explanation_en": "Person → people, is → are."
+    },
+    {
+     "type": "transform",
+     "prompt": "This city has a new bridge. (→ số nhiều: two)",
+     "answers": [
+      "This city has two new bridges."
+     ],
+     "explanation_vi": "-dge → thêm -s: bridges.",
+     "explanation_en": "Ending -dge → add -s: bridges."
+    }
+   ],
+   "check": {
+    "prompt": "Many ___ in my company work from home on Fridays.",
+    "options": [
+     "womans",
+     "women",
+     "woman",
+     "womens"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Countable and uncountable nouns",
+   "name_vi": "Danh từ đếm được và không đếm được",
+   "focus": "Phân biệt danh từ đếm được (books) và không đếm được (information, advice), dùng many/much đúng.",
+   "content_vi": "## A. Đếm được và không đếm được\nDanh từ **đếm được** có số ít và số nhiều (a job → jobs). Danh từ **không đếm được** không có -s và không đi với a/an.\n\n*IELTS Speaking:* \"I need more information about the course, and my teacher gave me some useful advice.\"\n\n| Loại | Ví dụ | Động từ |\n|---|---|---|\n| Đếm được | job, book, car, idea | a job is / jobs are |\n| Không đếm được | information, advice, water, money, traffic, homework, furniture | information is |\n\n**Không nói:** ✗ some informations → ✓ some information\n**Vì sao:** information không đếm được nên không thêm -s.\n\n## B. Many / much / a lot of và đơn vị đếm\nDùng **many** với danh từ đếm được số nhiều, **much** với không đếm được (thường trong câu phủ định, câu hỏi). **A lot of** dùng cho cả hai.\n\n*IELTS Writing Task 2:* \"Big cities have a lot of traffic, and many people waste a lot of time on the road.\"\n\n| Từ | Đi với | Ví dụ |\n|---|---|---|\n| many / how many | đếm được số nhiều | many cars |\n| much / how much | không đếm được | much money |\n| a lot of | cả hai | a lot of work / a lot of jobs |\n| a piece of | không đếm được | a piece of advice |\n\n**Không nói:** ✗ How much students? → ✓ How many students?\n**Vì sao:** students đếm được, số nhiều nên dùng many.\n\n**Mẹo lấy band:** Kiểm tra lại các từ hay sai trong Writing: information, advice, research, equipment, knowledge — luôn không có -s.",
+   "content_en": "## A. Countable and uncountable\n**Countable** nouns have singular and plural forms (a job → jobs). **Uncountable** nouns take no -s and no a/an.\n\n*IELTS Speaking:* \"I need more information about the course, and my teacher gave me some useful advice.\"\n\n| Type | Examples | Verb |\n|---|---|---|\n| Countable | job, book, car, idea | a job is / jobs are |\n| Uncountable | information, advice, water, money, traffic, homework, furniture | information is |\n\n**Don't say:** ✗ some informations → ✓ some information\n**Why:** information is uncountable, so it takes no -s.\n\n## B. Many / much / a lot of and units\nUse **many** with plural countable nouns and **much** with uncountable nouns (mostly in negatives and questions). **A lot of** works with both.\n\n*IELTS Writing Task 2:* \"Big cities have a lot of traffic, and many people waste a lot of time on the road.\"\n\n| Word | Used with | Example |\n|---|---|---|\n| many / how many | plural countable | many cars |\n| much / how much | uncountable | much money |\n| a lot of | both | a lot of work / a lot of jobs |\n| a piece of | uncountable | a piece of advice |\n\n**Don't say:** ✗ How much students? → ✓ How many students?\n**Why:** students is a plural countable noun, so use many.\n\n**Band tip:** Check the common Writing mistakes: information, advice, research, equipment, knowledge — never with -s.",
+   "high_band_examples": [
+    "Online courses give students access to a great deal of information at a low cost.",
+    "My parents gave me a valuable piece of advice before I moved to the city.",
+    "There is too much traffic in the city centre during rush hour.",
+    "Many young people spend a lot of money on technology every year."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My teacher gave me some useful ___ about the IELTS test.",
+     "options": [
+      "advices",
+      "an advice",
+      "advice",
+      "advises"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Advice không đếm được: không -s, không a/an.",
+     "explanation_en": "Advice is uncountable: no -s, no a/an."
+    },
+    {
+     "type": "recognition",
+     "prompt": "How ___ students are there in your class?",
+     "options": [
+      "many",
+      "much",
+      "lot",
+      "a lot"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Students đếm được số nhiều → how many.",
+     "explanation_en": "Students is plural countable → how many."
+    },
+    {
+     "type": "recognition",
+     "prompt": "We don't have ___ time before the exam.",
+     "options": [
+      "many",
+      "a few",
+      "few",
+      "much"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Time (thời gian) không đếm được → much.",
+     "explanation_en": "Time (as a period) is uncountable → much."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The new office needs some ___.",
+     "options": [
+      "furnitures",
+      "furniture",
+      "a furniture",
+      "furnitures pieces"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Furniture không đếm được.",
+     "explanation_en": "Furniture is uncountable."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "The traffic are terrible today.",
+      "The traffics is terrible today.",
+      "The traffic is terrible today.",
+      "A traffic is terrible today."
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Traffic không đếm được → động từ số ít is.",
+     "explanation_en": "Traffic is uncountable → singular verb is."
+    },
+    {
+     "type": "fill",
+     "prompt": "There isn't ___ (much / many) water in the bottle.",
+     "answers": [
+      "much"
+     ],
+     "explanation_vi": "Water không đếm được → much.",
+     "explanation_en": "Water is uncountable → much."
+    },
+    {
+     "type": "fill",
+     "prompt": "How ___ (much / many) money do you spend on food each week?",
+     "answers": [
+      "much"
+     ],
+     "explanation_vi": "Money không đếm được → how much.",
+     "explanation_en": "Money is uncountable → how much."
+    },
+    {
+     "type": "fill",
+     "prompt": "She gave me a ___ (piece / pieces) of good advice.",
+     "answers": [
+      "piece"
+     ],
+     "explanation_vi": "a + danh từ số ít: a piece of advice.",
+     "explanation_en": "a + singular: a piece of advice."
+    },
+    {
+     "type": "fill",
+     "prompt": "The library has ___ (many / much) books about the environment.",
+     "answers": [
+      "many",
+      "a lot of",
+      "lots of"
+     ],
+     "explanation_vi": "Books đếm được số nhiều → many (hoặc a lot of).",
+     "explanation_en": "Books is plural countable → many (or a lot of)."
+    },
+    {
+     "type": "fill",
+     "prompt": "We need some new ___ (equipment) for the science lab.",
+     "answers": [
+      "equipment"
+     ],
+     "explanation_vi": "Equipment không đếm được, không thêm -s.",
+     "explanation_en": "Equipment is uncountable, no -s."
+    },
+    {
+     "type": "correct",
+     "prompt": "I have a lot of homeworks tonight.",
+     "answers": [
+      "I have a lot of homework tonight."
+     ],
+     "explanation_vi": "Homework không đếm được, bỏ -s.",
+     "explanation_en": "Homework is uncountable: remove -s."
+    },
+    {
+     "type": "correct",
+     "prompt": "The news are very bad today.",
+     "answers": [
+      "The news is very bad today."
+     ],
+     "explanation_vi": "News không đếm được, dùng is.",
+     "explanation_en": "News is uncountable, so use is."
+    },
+    {
+     "type": "correct",
+     "prompt": "There are too much cars in the city centre.",
+     "answers": [
+      "There are too many cars in the city centre.",
+      "There are a lot of cars in the city centre."
+     ],
+     "explanation_vi": "Cars đếm được số nhiều → many.",
+     "explanation_en": "Cars is plural countable → many."
+    },
+    {
+     "type": "correct",
+     "prompt": "There is a lot of rice in the kitchen.",
+     "already_correct": true,
+     "answers": [
+      "There is a lot of rice in the kitchen."
+     ],
+     "explanation_vi": "Câu đã đúng: rice không đếm được, đi với is và a lot of.",
+     "explanation_en": "Already correct: rice is uncountable and takes is and a lot of."
+    },
+    {
+     "type": "correct",
+     "prompt": "Can you give me an information about the bus times?",
+     "answers": [
+      "Can you give me some information about the bus times?",
+      "Can you give me information about the bus times?",
+      "Can you give me a piece of information about the bus times?"
+     ],
+     "explanation_vi": "Information không đi với an.",
+     "explanation_en": "Information cannot take an."
+    },
+    {
+     "type": "transform",
+     "prompt": "There are many cars on the road. (→ dùng traffic)",
+     "answers": [
+      "There is a lot of traffic on the road.",
+      "There is much traffic on the road.",
+      "There is lots of traffic on the road."
+     ],
+     "explanation_vi": "Traffic không đếm được → is + a lot of.",
+     "explanation_en": "Traffic is uncountable → is + a lot of."
+    },
+    {
+     "type": "transform",
+     "prompt": "I have a lot of money. (→ phủ định, dùng much)",
+     "answers": [
+      "I do not have much money.",
+      "I have not got much money."
+     ],
+     "explanation_vi": "Câu phủ định với danh từ không đếm được → much.",
+     "explanation_en": "Negative with an uncountable noun → much."
+    },
+    {
+     "type": "transform",
+     "prompt": "There are many students in the hall. (→ câu hỏi bắt đầu bằng How)",
+     "answers": [
+      "How many students are there in the hall?"
+     ],
+     "explanation_vi": "Students đếm được → How many ... are there?",
+     "explanation_en": "Students is countable → How many ... are there?"
+    },
+    {
+     "type": "transform",
+     "prompt": "She drinks a lot of water. (→ câu hỏi bắt đầu bằng How)",
+     "answers": [
+      "How much water does she drink?"
+     ],
+     "explanation_vi": "Water không đếm được → How much ...?",
+     "explanation_en": "Water is uncountable → How much ...?"
+    },
+    {
+     "type": "transform",
+     "prompt": "He gave me two tips. (→ dùng pieces of advice)",
+     "answers": [
+      "He gave me two pieces of advice."
+     ],
+     "explanation_vi": "Đếm advice bằng pieces of.",
+     "explanation_en": "Count advice with pieces of."
+    }
+   ],
+   "check": {
+    "prompt": "I need some ___ about the job before the interview.",
+    "options": [
+     "informations",
+     "information",
+     "an information",
+     "many information"
+    ],
+    "answer": 1
+   }
+  }
+ ]
+}

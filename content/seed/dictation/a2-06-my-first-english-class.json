@@ -1,0 +1,84 @@
+{
+  "title": "My first English class",
+  "title_vi": "Buổi học tiếng Anh đầu tiên",
+  "cefr": "A2",
+  "topic": "education",
+  "sentences": [
+    {
+      "text": "Today was my first day at a new language school.",
+      "blanks": [
+        3,
+        4,
+        8
+      ],
+      "vi": "Hôm nay là ngày đầu tiên của tôi ở trường ngoại ngữ mới."
+    },
+    {
+      "text": "I felt nervous when I entered the classroom.",
+      "blanks": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "vi": "Tôi thấy hồi hộp khi bước vào lớp."
+    },
+    {
+      "text": "There were 12 students from different cities.",
+      "blanks": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "vi": "Lớp có 12 học viên đến từ nhiều thành phố khác nhau."
+    },
+    {
+      "text": "Our teacher asked us to introduce ourselves in English.",
+      "blanks": [
+        1,
+        5,
+        6
+      ],
+      "vi": "Cô giáo bảo chúng tôi giới thiệu bản thân bằng tiếng Anh."
+    },
+    {
+      "text": "We practised speaking in pairs for half an hour.",
+      "blanks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "vi": "Chúng tôi luyện nói theo cặp trong nửa tiếng."
+    },
+    {
+      "text": "The lesson was difficult, but it was also fun.",
+      "blanks": [
+        1,
+        3,
+        8
+      ],
+      "vi": "Bài học khó nhưng cũng vui."
+    },
+    {
+      "text": "After class, I borrowed two books from the library.",
+      "blanks": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "vi": "Sau giờ học, tôi mượn hai cuốn sách ở thư viện."
+    },
+    {
+      "text": "I want to improve my English before the exam.",
+      "blanks": [
+        3,
+        5,
+        8
+      ],
+      "vi": "Tôi muốn cải thiện tiếng Anh trước kỳ thi."
+    }
+  ]
+}

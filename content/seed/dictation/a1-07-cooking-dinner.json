@@ -1,0 +1,77 @@
+{
+  "title": "Cooking dinner",
+  "title_vi": "Nấu bữa tối",
+  "cefr": "A1",
+  "topic": "food",
+  "sentences": [
+    {
+      "text": "I cook dinner for my family.",
+      "blanks": [
+        1,
+        2,
+        5
+      ],
+      "vi": "Tôi nấu bữa tối cho gia đình."
+    },
+    {
+      "text": "First, I wash the vegetables.",
+      "blanks": [
+        2,
+        4
+      ],
+      "vi": "Đầu tiên, tôi rửa rau."
+    },
+    {
+      "text": "Then I cut the chicken.",
+      "blanks": [
+        2,
+        4
+      ],
+      "vi": "Sau đó tôi chặt thịt gà."
+    },
+    {
+      "text": "I cook the rice for 20 minutes.",
+      "blanks": [
+        3,
+        5,
+        6
+      ],
+      "vi": "Tôi nấu cơm trong 20 phút."
+    },
+    {
+      "text": "My son helps me in the kitchen.",
+      "blanks": [
+        1,
+        2,
+        6
+      ],
+      "vi": "Con trai giúp tôi trong bếp."
+    },
+    {
+      "text": "The soup is hot and tasty.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Canh nóng và ngon."
+    },
+    {
+      "text": "We eat together at seven.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Cả nhà ăn cùng nhau lúc bảy giờ."
+    },
+    {
+      "text": "Everyone likes my food very much.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Mọi người rất thích món tôi nấu."
+    }
+  ]
+}

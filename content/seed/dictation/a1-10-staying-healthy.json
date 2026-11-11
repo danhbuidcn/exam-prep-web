@@ -1,0 +1,77 @@
+{
+  "title": "Staying healthy",
+  "title_vi": "Giữ sức khỏe",
+  "cefr": "A1",
+  "topic": "health",
+  "sentences": [
+    {
+      "text": "I drink water every hour.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Cứ mỗi giờ tôi lại uống nước."
+    },
+    {
+      "text": "I eat fruit for breakfast.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Tôi ăn trái cây vào bữa sáng."
+    },
+    {
+      "text": "I walk for 30 minutes a day.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Mỗi ngày tôi đi bộ 30 phút."
+    },
+    {
+      "text": "I sleep for eight hours.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Tôi ngủ tám tiếng."
+    },
+    {
+      "text": "I do not eat much sugar.",
+      "blanks": [
+        3,
+        5
+      ],
+      "vi": "Tôi không ăn nhiều đường."
+    },
+    {
+      "text": "Vegetables are good for you.",
+      "blanks": [
+        0,
+        2
+      ],
+      "vi": "Rau rất tốt cho sức khỏe."
+    },
+    {
+      "text": "I go to bed before eleven.",
+      "blanks": [
+        3,
+        5
+      ],
+      "vi": "Tôi đi ngủ trước mười một giờ."
+    },
+    {
+      "text": "Now I feel healthy and happy.",
+      "blanks": [
+        2,
+        3,
+        5
+      ],
+      "vi": "Giờ tôi thấy khỏe và vui."
+    }
+  ]
+}

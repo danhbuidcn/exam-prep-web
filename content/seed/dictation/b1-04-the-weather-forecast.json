@@ -1,0 +1,82 @@
+{
+  "title": "The weather forecast",
+  "title_vi": "Dự báo thời tiết",
+  "cefr": "B1",
+  "topic": "environment",
+  "sentences": [
+    {
+      "text": "Here is the weather forecast for the northern region tomorrow.",
+      "blanks": [
+        3,
+        4,
+        7
+      ],
+      "vi": "Sau đây là dự báo thời tiết cho khu vực phía Bắc ngày mai."
+    },
+    {
+      "text": "The morning will start foggy, especially near the coast.",
+      "blanks": [
+        1,
+        4,
+        8
+      ],
+      "vi": "Buổi sáng sẽ có sương mù, đặc biệt ở vùng ven biển."
+    },
+    {
+      "text": "By midday, the fog should clear and we expect some sunshine.",
+      "blanks": [
+        1,
+        5,
+        10
+      ],
+      "vi": "Đến trưa, sương mù sẽ tan và trời có nắng."
+    },
+    {
+      "text": "Temperatures will reach a high of 27 degrees in the city centre.",
+      "blanks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "vi": "Nhiệt độ cao nhất ở trung tâm thành phố sẽ lên tới 27 độ."
+    },
+    {
+      "text": "However, heavy rain is likely in the mountains during the late afternoon.",
+      "blanks": [
+        2,
+        4,
+        7
+      ],
+      "vi": "Tuy nhiên, vùng núi nhiều khả năng có mưa lớn vào chiều muộn."
+    },
+    {
+      "text": "Drivers should take care, as some roads may be flooded.",
+      "blanks": [
+        3,
+        6,
+        9
+      ],
+      "vi": "Người lái xe nên cẩn thận vì một số con đường có thể bị ngập."
+    },
+    {
+      "text": "The wind will become stronger overnight, with gusts of up to 60 kilometres per hour.",
+      "blanks": [
+        1,
+        4,
+        7,
+        11
+      ],
+      "vi": "Ban đêm gió sẽ mạnh lên, có lúc giật tới 60 ki-lô-mét một giờ."
+    },
+    {
+      "text": "The rest of the week looks dry, but much cooler than usual.",
+      "blanks": [
+        4,
+        6,
+        9
+      ],
+      "vi": "Những ngày còn lại trong tuần trời khô nhưng mát hơn nhiều so với bình thường."
+    }
+  ]
+}

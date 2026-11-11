@@ -121,3 +121,46 @@ async function fail(job: JobRow, error: string, now: Date): Promise<void> {
     next_run_at: new Date(now.getTime() + minutes * 60_000).toISOString(),
   });
 }
+
+export type AskResult<O> = { status: "done"; result: O } | { status: "unavailable" | "quota" | "timeout" | "failed" };
+
+/**
+ * Calls AI right away for a learner waiting on screen (S3: grammar check, word lookup, sentence check).
+ * Same cache, quota and usage counting as queued jobs. Gives up after `timeoutMs` (spec: 10 s).
+ */
+export async function askNow<I, O>(
+  handler: JobHandler<I, O>,
+  input: I,
+  userId: string,
+  opts: { provider?: AiProvider | null; now?: Date; timeoutMs?: number } = {},
+): Promise<AskResult<O>> {
+  const provider = opts.provider === undefined ? getProvider() : opts.provider;
+  if (!provider) return { status: "unavailable" };
+  const store = getStore();
+  const hash = inputHash(handler.kind, input);
+  const cached = await store.getCache(hash);
+  if (cached !== null) return { status: "done", result: cached as O };
+  const day = localDay(opts.now ?? new Date());
+  if ((await quotaStatus(day, userId)) !== "ok") return { status: "quota" };
+  const req = handler.build(input);
+  await countCall(day, req.model);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<"timeout">((resolve) => {
+    timer = setTimeout(() => resolve("timeout"), opts.timeoutMs ?? 10_000);
+  });
+  try {
+    const result = await Promise.race([provider.generateJson({ ...req, schema: handler.schema }), timeout]);
+    if (result === "timeout") return { status: "timeout" };
+    await store.putCache(hash, handler.kind, result as NonNullable<Json>);
+    return { status: "done", result: result as O };
+  } catch (e) {
+    return { status: e instanceof AiError && e.code === "quota" ? "quota" : "failed" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** True when an AI key is configured (screens hide AI buttons otherwise). */
+export function aiAvailable(): boolean {
+  return getProvider() !== null;
+}

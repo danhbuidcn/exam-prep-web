@@ -1,0 +1,84 @@
+{
+  "title": "Starting a new job",
+  "title_vi": "Ngày đầu đi làm",
+  "cefr": "B1",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "Good morning, everyone, and welcome to your first day at the company.",
+      "blanks": [
+        4,
+        7,
+        8
+      ],
+      "vi": "Chào buổi sáng mọi người, chào mừng các bạn đến với ngày làm việc đầu tiên ở công ty."
+    },
+    {
+      "text": "Your working hours are from half past eight to five, Monday to Friday.",
+      "blanks": [
+        2,
+        10,
+        12
+      ],
+      "vi": "Giờ làm việc của các bạn là từ tám rưỡi đến năm giờ, thứ Hai đến thứ Sáu."
+    },
+    {
+      "text": "You can collect your staff card from the reception desk downstairs.",
+      "blanks": [
+        2,
+        4,
+        5,
+        8
+      ],
+      "vi": "Các bạn có thể nhận thẻ nhân viên ở quầy lễ tân tầng dưới."
+    },
+    {
+      "text": "The canteen is on the third floor and serves lunch until two.",
+      "blanks": [
+        1,
+        5,
+        9
+      ],
+      "vi": "Căng tin ở tầng ba và phục vụ bữa trưa đến hai giờ."
+    },
+    {
+      "text": "Each new employee will work with a mentor for the first 3 months.",
+      "blanks": [
+        2,
+        7,
+        11,
+        12
+      ],
+      "vi": "Mỗi nhân viên mới sẽ làm việc cùng một người hướng dẫn trong 3 tháng đầu."
+    },
+    {
+      "text": "If you feel sick, please phone your manager before nine o'clock.",
+      "blanks": [
+        3,
+        5,
+        7
+      ],
+      "vi": "Nếu bị ốm, hãy gọi cho quản lý trước chín giờ."
+    },
+    {
+      "text": "We offer 20 days of paid holiday each year, plus public holidays.",
+      "blanks": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "vi": "Công ty có 20 ngày nghỉ phép có lương mỗi năm, chưa kể các ngày lễ."
+    },
+    {
+      "text": "There is a training session about our software on Thursday afternoon.",
+      "blanks": [
+        3,
+        4,
+        7,
+        9
+      ],
+      "vi": "Chiều thứ Năm có một buổi đào tạo về phần mềm của công ty."
+    }
+  ]
+}

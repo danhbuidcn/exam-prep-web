@@ -1,0 +1,720 @@
+{
+  "slug": "to-be",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Am, is, are",
+      "name_vi": "Am, is, are",
+      "focus": "Chọn đúng am / is / are theo chủ ngữ để nói về bản thân, nghề nghiệp, nơi chốn.",
+      "content_vi": "## A. Am / is / are theo chủ ngữ\nDùng to be để nói bạn là ai, làm nghề gì, ở đâu.\nIELTS Speaking: *I'm a student. My hometown is Hue. It's quiet and green.*\n\n| Chủ ngữ | to be | Ví dụ |\n|---|---|---|\n| I | am ('m) | I am a nurse. |\n| He / She / It / danh từ số ít | is ('s) | My city is busy. |\n| You / We / They / danh từ số nhiều | are ('re) | My parents are teachers. |\n\n**Không nói:** ✗ I is a student. → ✓ I am a student.\n**Vì sao:** \"I\" luôn đi với \"am\"; danh từ số nhiều đi với \"are\".\n\n## B. To be + tính từ / nơi chốn / tuổi\nSau to be có thể là danh từ (a teacher), tính từ (busy), nơi chốn (in Hanoi) hoặc tuổi.\nIELTS Speaking: *My university is in the city centre. The classes are small.*\n\n| Cấu trúc | Ví dụ |\n|---|---|\n| S + be + tính từ | The air is clean. |\n| S + be + nơi chốn | We are at home. |\n| S + be + tuổi | I am 19 (years old). |\n\n**Không nói:** ✗ My city very crowded. → ✓ My city is very crowded. / ✗ I have 19 years old. → ✓ I am 19 years old.\n**Vì sao:** Tiếng Việt không cần \"là\" trước tính từ, nhưng tiếng Anh bắt buộc có to be; tuổi cũng dùng to be, không dùng have.\n\n**Mẹo lấy band:** Khi nói, dùng dạng rút gọn (I'm, it's, they're) cho tự nhiên; khi viết Task 2, viết đầy đủ (it is, they are).",
+      "content_en": "## A. Am / is / are with the subject\nUse to be to say who you are, what you do and where you are.\nIELTS Speaking: *I'm a student. My hometown is Hue. It's quiet and green.*\n\n| Subject | to be | Example |\n|---|---|---|\n| I | am ('m) | I am a nurse. |\n| He / She / It / singular noun | is ('s) | My city is busy. |\n| You / We / They / plural noun | are ('re) | My parents are teachers. |\n\n**Don't say:** ✗ I is a student. → ✓ I am a student.\n**Why:** \"I\" always takes \"am\"; plural nouns take \"are\".\n\n## B. To be + adjective / place / age\nAfter to be you can put a noun (a teacher), an adjective (busy), a place (in Hanoi) or an age.\nIELTS Speaking: *My university is in the city centre. The classes are small.*\n\n| Structure | Example |\n|---|---|\n| S + be + adjective | The air is clean. |\n| S + be + place | We are at home. |\n| S + be + age | I am 19 (years old). |\n\n**Don't say:** ✗ My city very crowded. → ✓ My city is very crowded. / ✗ I have 19 years old. → ✓ I am 19 years old.\n**Why:** Vietnamese needs no \"là\" before an adjective, but English always needs to be; age also uses to be, not have.\n\n**Band tip:** In Speaking, use short forms (I'm, it's, they're) to sound natural; in Writing Task 2, write full forms (it is, they are).",
+      "high_band_examples": [
+        "My hometown is a coastal city that is famous for its seafood.",
+        "The people there are friendly, and the cost of living is relatively low.",
+        "I'm a final-year student, and my major is environmental science.",
+        "Public transport in Hanoi is cheap, but it is often crowded at rush hour."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ a second-year student at a university in Hanoi.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Chủ ngữ \"I\" đi với \"am\".",
+          "explanation_en": "The subject \"I\" takes \"am\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My parents ___ both teachers.",
+          "options": [
+            "is",
+            "am",
+            "be",
+            "are"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"My parents\" là số nhiều → dùng \"are\".",
+          "explanation_en": "\"My parents\" is plural → use \"are\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The air in my hometown ___ very clean.",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "be"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"The air\" là danh từ không đếm được, dùng như số ít → \"is\".",
+          "explanation_en": "\"The air\" is uncountable, treated as singular → \"is\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Ho Chi Minh City ___ in the south of Vietnam.",
+          "options": [
+            "are",
+            "am",
+            "is",
+            "be"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Tên một thành phố là số ít → \"is\".",
+          "explanation_en": "A city name is singular → \"is\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many young people ___ interested in technology.",
+          "options": [
+            "is",
+            "are",
+            "am",
+            "has"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"Many young people\" là số nhiều → \"are\".",
+          "explanation_en": "\"Many young people\" is plural → \"are\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "My brother ___ (be) a software engineer.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "\"My brother\" là số ít → \"is\".",
+          "explanation_en": "\"My brother\" is singular → \"is\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (be) at the library now.",
+          "answers": [
+            "are"
+          ],
+          "explanation_vi": "\"We\" đi với \"are\".",
+          "explanation_en": "\"We\" takes \"are\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (be) 20 years old.",
+          "answers": [
+            "am"
+          ],
+          "explanation_vi": "Nói tuổi dùng to be; \"I\" đi với \"am\".",
+          "explanation_en": "Age uses to be; \"I\" takes \"am\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "The buses in my city ___ (be) cheap but slow.",
+          "answers": [
+            "are"
+          ],
+          "explanation_vi": "Chủ ngữ chính là \"The buses\" (số nhiều) → \"are\".",
+          "explanation_en": "The main subject is \"The buses\" (plural) → \"are\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "Online shopping ___ (be) very popular in Vietnam.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "\"Online shopping\" là một hoạt động, dùng như số ít → \"is\".",
+          "explanation_en": "\"Online shopping\" is one activity, treated as singular → \"is\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "I is a nurse at a local hospital.",
+          "answers": [
+            "I am a nurse at a local hospital."
+          ],
+          "explanation_vi": "\"I\" đi với \"am\", không đi với \"is\".",
+          "explanation_en": "\"I\" takes \"am\", not \"is\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "My city very noisy at night.",
+          "answers": [
+            "My city is very noisy at night."
+          ],
+          "explanation_vi": "Trước tính từ phải có to be.",
+          "explanation_en": "An adjective needs to be before it."
+        },
+        {
+          "type": "correct",
+          "prompt": "I have 18 years old.",
+          "answers": [
+            "I am 18 years old.",
+            "I am 18."
+          ],
+          "explanation_vi": "Nói tuổi dùng to be, không dùng have.",
+          "explanation_en": "Age uses to be, not have."
+        },
+        {
+          "type": "correct",
+          "prompt": "Our teachers are very helpful.",
+          "already_correct": true,
+          "answers": [
+            "Our teachers are very helpful."
+          ],
+          "explanation_vi": "Câu đã đúng: \"Our teachers\" số nhiều đi với \"are\".",
+          "explanation_en": "Already correct: plural \"Our teachers\" takes \"are\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "The students is in the classroom.",
+          "answers": [
+            "The students are in the classroom."
+          ],
+          "explanation_vi": "\"The students\" là số nhiều → \"are\".",
+          "explanation_en": "\"The students\" is plural → \"are\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is a doctor. (→ đổi chủ ngữ thành They)",
+          "answers": [
+            "They are doctors."
+          ],
+          "explanation_vi": "\"They\" đi với \"are\" và danh từ chuyển sang số nhiều.",
+          "explanation_en": "\"They\" takes \"are\" and the noun becomes plural."
+        },
+        {
+          "type": "transform",
+          "prompt": "I am tired. (→ đổi chủ ngữ thành She)",
+          "answers": [
+            "She is tired."
+          ],
+          "explanation_vi": "\"She\" đi với \"is\".",
+          "explanation_en": "\"She\" takes \"is\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "The park is beautiful. (→ đổi chủ ngữ thành The parks)",
+          "answers": [
+            "The parks are beautiful."
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều → \"are\".",
+          "explanation_en": "Plural subject → \"are\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "We are from Da Nang. (→ đổi chủ ngữ thành I)",
+          "answers": [
+            "I am from Da Nang."
+          ],
+          "explanation_vi": "\"I\" đi với \"am\".",
+          "explanation_en": "\"I\" takes \"am\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "my sister / be / a nurse (→ viết thành câu hoàn chỉnh)",
+          "answers": [
+            "My sister is a nurse."
+          ],
+          "explanation_vi": "\"My sister\" là số ít → \"is\".",
+          "explanation_en": "\"My sister\" is singular → \"is\"."
+        }
+      ],
+      "check": {
+        "prompt": "The students in my class ___ very friendly.",
+        "options": [
+          "is",
+          "am",
+          "are",
+          "be"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Negatives and questions",
+      "name_vi": "Phủ định và câu hỏi",
+      "focus": "Dùng am / is / are + not và đảo to be lên đầu để hỏi, không dùng do / does.",
+      "content_vi": "## A. Phủ định: be + not\nThêm \"not\" ngay sau am / is / are.\nIELTS Speaking: *My hometown isn't very big, and it isn't famous.*\n\n| Chủ ngữ | Phủ định | Rút gọn |\n|---|---|---|\n| I | am not | I'm not |\n| He / She / It | is not | isn't |\n| You / We / They | are not | aren't |\n\n**Không nói:** ✗ She doesn't happy. → ✓ She isn't happy.\n**Vì sao:** Câu có to be thì phủ định bằng \"not\", không cần do / does.\n\n## B. Câu hỏi: đảo to be lên trước chủ ngữ\nCâu hỏi Có/Không: Be + S + …? Câu hỏi có từ để hỏi: Wh- + be + S + …?\nIELTS Speaking: *Is your hometown a good place for young people?*\n\n| Loại | Cấu trúc | Ví dụ |\n|---|---|---|\n| Có/Không | Is / Are + S …? | Are you a student? |\n| Wh- | Where / What + is / are + S? | Where is your school? |\n| Trả lời ngắn | Yes, S + be. / No, S + be + not. | Yes, it is. / No, it isn't. |\n\n**Không nói:** ✗ Do you are a student? → ✓ Are you a student? / ✗ Where your office is? → ✓ Where is your office?\n**Vì sao:** To be tự đứng đầu câu hỏi, không cần trợ động từ do.\n\n**Mẹo lấy band:** Trong Speaking Part 1, đừng chỉ nói \"Yes\". Hãy nói \"Yes, it is.\" rồi thêm 1–2 câu lý do.",
+      "content_en": "## A. Negatives: be + not\nPut \"not\" right after am / is / are.\nIELTS Speaking: *My hometown isn't very big, and it isn't famous.*\n\n| Subject | Negative | Short form |\n|---|---|---|\n| I | am not | I'm not |\n| He / She / It | is not | isn't |\n| You / We / They | are not | aren't |\n\n**Don't say:** ✗ She doesn't happy. → ✓ She isn't happy.\n**Why:** With to be, make the negative with \"not\"; do / does is not needed.\n\n## B. Questions: put to be before the subject\nYes/No question: Be + S + …? Wh- question: Wh- + be + S + …?\nIELTS Speaking: *Is your hometown a good place for young people?*\n\n| Type | Structure | Example |\n|---|---|---|\n| Yes/No | Is / Are + S …? | Are you a student? |\n| Wh- | Where / What + is / are + S? | Where is your school? |\n| Short answer | Yes, S + be. / No, S + be + not. | Yes, it is. / No, it isn't. |\n\n**Don't say:** ✗ Do you are a student? → ✓ Are you a student? / ✗ Where your office is? → ✓ Where is your office?\n**Why:** To be moves to the front by itself; no helper verb do is needed.\n\n**Band tip:** In Speaking Part 1, don't just say \"Yes\". Say \"Yes, it is.\" and add one or two reasons.",
+      "high_band_examples": [
+        "The city isn't as crowded as it used to be, because many factories have moved out.",
+        "Are young people today less active than their parents? I'm not sure that's true.",
+        "Living in a big city isn't cheap, but the job opportunities are much better.",
+        "The problem isn't the lack of parks; it's that people are too busy to use them."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "My job ___ boring; I enjoy it a lot.",
+          "options": [
+            "isn't",
+            "aren't",
+            "don't",
+            "not"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"My job\" số ít + to be phủ định → \"isn't\".",
+          "explanation_en": "Singular \"My job\" + negative to be → \"isn't\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ your hometown near the sea?",
+          "options": [
+            "Are",
+            "Do",
+            "Is",
+            "Does"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi với to be: đưa \"Is\" lên đầu cho chủ ngữ số ít.",
+          "explanation_en": "Question with to be: put \"Is\" first for a singular subject."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My classmates ___ from Hanoi. They're from Hai Phong.",
+          "options": [
+            "isn't",
+            "don't",
+            "not",
+            "aren't"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"My classmates\" số nhiều → \"aren't\".",
+          "explanation_en": "Plural \"My classmates\" → \"aren't\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Where ___ your university?",
+          "options": [
+            "are",
+            "is",
+            "does",
+            "do"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Wh- + is + chủ ngữ số ít.",
+          "explanation_en": "Wh- + is + singular subject."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ good at maths, but I love English.",
+          "options": [
+            "am not",
+            "not",
+            "don't",
+            "isn't"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"I\" phủ định → \"am not\".",
+          "explanation_en": "Negative with \"I\" → \"am not\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "The library ___ (be + not) open on Sundays.",
+          "answers": [
+            "is not"
+          ],
+          "explanation_vi": "Chủ ngữ số ít → \"is not\" (isn't).",
+          "explanation_en": "Singular subject → \"is not\" (isn't)."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (be + not) late for class.",
+          "answers": [
+            "are not"
+          ],
+          "explanation_vi": "\"We\" → \"are not\" (aren't).",
+          "explanation_en": "\"We\" → \"are not\" (aren't)."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (be) the buses in your city cheap?",
+          "answers": [
+            "Are"
+          ],
+          "explanation_vi": "Hỏi với chủ ngữ số nhiều → \"Are\" đứng đầu.",
+          "explanation_en": "Question with a plural subject → \"Are\" goes first."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (be + not) a morning person.",
+          "answers": [
+            "am not"
+          ],
+          "explanation_vi": "\"I\" → \"am not\" (I'm not).",
+          "explanation_en": "\"I\" → \"am not\" (I'm not)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Why ___ (be) traffic jams so common in big cities?",
+          "answers": [
+            "are"
+          ],
+          "explanation_vi": "\"traffic jams\" số nhiều → Why + are.",
+          "explanation_en": "\"traffic jams\" is plural → Why + are."
+        },
+        {
+          "type": "correct",
+          "prompt": "She doesn't happy with her job.",
+          "answers": [
+            "She isn't happy with her job."
+          ],
+          "explanation_vi": "Trước tính từ dùng to be phủ định, không dùng doesn't.",
+          "explanation_en": "Before an adjective use negative to be, not doesn't."
+        },
+        {
+          "type": "correct",
+          "prompt": "Do you a student?",
+          "answers": [
+            "Are you a student?"
+          ],
+          "explanation_vi": "Câu hỏi với danh từ/tính từ dùng \"Are you\", không dùng \"Do\".",
+          "explanation_en": "With a noun or adjective, ask \"Are you\", not \"Do\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "Where your office is?",
+          "answers": [
+            "Where is your office?"
+          ],
+          "explanation_vi": "Câu hỏi Wh-: to be đứng trước chủ ngữ.",
+          "explanation_en": "Wh- question: to be comes before the subject."
+        },
+        {
+          "type": "correct",
+          "prompt": "Is your hometown famous for anything?",
+          "already_correct": true,
+          "answers": [
+            "Is your hometown famous for anything?"
+          ],
+          "explanation_vi": "Câu đã đúng: Is + chủ ngữ số ít + tính từ.",
+          "explanation_en": "Already correct: Is + singular subject + adjective."
+        },
+        {
+          "type": "correct",
+          "prompt": "My parents isn't at home.",
+          "answers": [
+            "My parents aren't at home."
+          ],
+          "explanation_vi": "\"My parents\" số nhiều → \"aren't\".",
+          "explanation_en": "Plural \"My parents\" → \"aren't\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "The test is difficult. (→ phủ định)",
+          "answers": [
+            "The test isn't difficult."
+          ],
+          "explanation_vi": "Thêm \"not\" sau \"is\".",
+          "explanation_en": "Add \"not\" after \"is\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "They are at work. (→ câu hỏi)",
+          "answers": [
+            "Are they at work?"
+          ],
+          "explanation_vi": "Đưa \"Are\" lên trước chủ ngữ.",
+          "explanation_en": "Move \"Are\" before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "Your brother is a doctor. (→ câu hỏi)",
+          "answers": [
+            "Is your brother a doctor?"
+          ],
+          "explanation_vi": "Đưa \"Is\" lên trước chủ ngữ.",
+          "explanation_en": "Move \"Is\" before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "I am interested in politics. (→ phủ định)",
+          "answers": [
+            "I'm not interested in politics."
+          ],
+          "explanation_vi": "\"I\" phủ định → \"am not\".",
+          "explanation_en": "Negative with \"I\" → \"am not\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "Your favourite subject is history. (→ hỏi với What)",
+          "answers": [
+            "What is your favourite subject?"
+          ],
+          "explanation_vi": "What + is + chủ ngữ?",
+          "explanation_en": "What + is + subject?"
+        }
+      ],
+      "check": {
+        "prompt": "___ you from Ho Chi Minh City?",
+        "options": [
+          "Is",
+          "Do",
+          "Are",
+          "Am"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "There is / There are",
+      "name_vi": "There is / There are",
+      "focus": "Dùng there is / there are để nói cái gì có ở đâu, chia theo danh từ phía sau.",
+      "content_vi": "## A. There is / There are: nói \"có\" cái gì\nDùng để giới thiệu cái gì tồn tại ở một nơi. To be chia theo danh từ ngay sau nó.\nIELTS Speaking: *There's a big market near my house, and there are lots of street food stalls.*\n\n| Danh từ phía sau | Cấu trúc | Ví dụ |\n|---|---|---|\n| Số ít / không đếm được | There is ('s) | There is a park. / There is some traffic. |\n| Số nhiều | There are | There are many cafés. |\n\n**Không nói:** ✗ Have many parks in my city. → ✓ There are many parks in my city.\n**Vì sao:** \"Có\" (tồn tại) dịch là there is / there are, không dùng \"have\" không có chủ ngữ.\n\n## B. Phủ định và câu hỏi\nPhủ định: There isn't / There aren't any … hoặc There is / are no …. Câu hỏi: Is there …? / Are there any …?\nIELTS Speaking: *Are there enough green spaces in your city? No, there aren't.*\n\n| Loại | Số ít | Số nhiều |\n|---|---|---|\n| Phủ định | There isn't a … / There is no … | There aren't any … / There are no … |\n| Câu hỏi | Is there a …? | Are there any …? |\n\n**Không nói:** ✗ There is many cars. → ✓ There are many cars. / ✗ There aren't no buses. → ✓ There aren't any buses.\n**Vì sao:** To be chia theo danh từ phía sau; tiếng Anh chỉ dùng một từ phủ định trong câu.\n\n**Mẹo lấy band:** Task 1 dạng bản đồ dùng nhiều there is / there are: *In 2000, there was a farm; now there is a car park.* Chú ý chia đúng số ít/số nhiều.",
+      "content_en": "## A. There is / There are: saying something exists\nUse it to introduce what exists in a place. To be agrees with the noun right after it.\nIELTS Speaking: *There's a big market near my house, and there are lots of street food stalls.*\n\n| Noun after it | Structure | Example |\n|---|---|---|\n| Singular / uncountable | There is ('s) | There is a park. / There is some traffic. |\n| Plural | There are | There are many cafés. |\n\n**Don't say:** ✗ Have many parks in my city. → ✓ There are many parks in my city.\n**Why:** Vietnamese \"có\" (exist) is there is / there are; \"have\" without a subject is wrong.\n\n## B. Negatives and questions\nNegative: There isn't / There aren't any … or There is / are no …. Questions: Is there …? / Are there any …?\nIELTS Speaking: *Are there enough green spaces in your city? No, there aren't.*\n\n| Type | Singular | Plural |\n|---|---|---|\n| Negative | There isn't a … / There is no … | There aren't any … / There are no … |\n| Question | Is there a …? | Are there any …? |\n\n**Don't say:** ✗ There is many cars. → ✓ There are many cars. / ✗ There aren't no buses. → ✓ There aren't any buses.\n**Why:** To be agrees with the noun after it; English uses only one negative word in a sentence.\n\n**Band tip:** Task 1 maps use there is / there are a lot: *In 2000, there was a farm; now there is a car park.* Check singular and plural.",
+      "high_band_examples": [
+        "There are far fewer green spaces in the city centre than there were ten years ago.",
+        "There is a growing need for affordable housing in big cities.",
+        "In my neighbourhood, there isn't a single cinema, so people usually watch films online.",
+        "There are several reasons why young people move to urban areas."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "There ___ a hospital near my house.",
+          "options": [
+            "are",
+            "is",
+            "have",
+            "has"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"a hospital\" số ít → There is.",
+          "explanation_en": "\"a hospital\" is singular → There is."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There ___ many students in my class.",
+          "options": [
+            "is",
+            "has",
+            "are",
+            "have"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"many students\" số nhiều → There are.",
+          "explanation_en": "\"many students\" is plural → There are."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There ___ much traffic in my village.",
+          "options": [
+            "isn't",
+            "aren't",
+            "doesn't",
+            "hasn't"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"traffic\" không đếm được → There isn't.",
+          "explanation_en": "\"traffic\" is uncountable → There isn't."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ any parks in your neighbourhood?",
+          "options": [
+            "Is there",
+            "Have there",
+            "There are",
+            "Are there"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"parks\" số nhiều, câu hỏi → Are there.",
+          "explanation_en": "\"parks\" is plural, question → Are there."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There ___ some milk in the fridge.",
+          "options": [
+            "are",
+            "is",
+            "have",
+            "be"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"milk\" không đếm được → There is.",
+          "explanation_en": "\"milk\" is uncountable → There is."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (be) two universities in my hometown.",
+          "answers": [
+            "are"
+          ],
+          "explanation_vi": "\"two universities\" số nhiều → are.",
+          "explanation_en": "\"two universities\" is plural → are."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (be) a lot of pollution in big cities.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "\"pollution\" không đếm được → is.",
+          "explanation_en": "\"pollution\" is uncountable → is."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (be + not) any cinemas in my village.",
+          "answers": [
+            "are not"
+          ],
+          "explanation_vi": "\"cinemas\" số nhiều → aren't any.",
+          "explanation_en": "\"cinemas\" is plural → aren't any."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (be) there a gym at your university?",
+          "answers": [
+            "Is"
+          ],
+          "explanation_vi": "\"a gym\" số ít → Is there …?",
+          "explanation_en": "\"a gym\" is singular → Is there …?"
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (be) no shops near the station.",
+          "answers": [
+            "are"
+          ],
+          "explanation_vi": "\"shops\" số nhiều → There are no.",
+          "explanation_en": "\"shops\" is plural → There are no."
+        },
+        {
+          "type": "correct",
+          "prompt": "Have many motorbikes in Ho Chi Minh City.",
+          "answers": [
+            "There are many motorbikes in Ho Chi Minh City."
+          ],
+          "explanation_vi": "\"Có\" (tồn tại) → There are, không dùng Have.",
+          "explanation_en": "\"Có\" (exist) → There are, not Have."
+        },
+        {
+          "type": "correct",
+          "prompt": "There is three bedrooms in my flat.",
+          "answers": [
+            "There are three bedrooms in my flat."
+          ],
+          "explanation_vi": "\"three bedrooms\" số nhiều → There are.",
+          "explanation_en": "\"three bedrooms\" is plural → There are."
+        },
+        {
+          "type": "correct",
+          "prompt": "There are a big lake in the park.",
+          "answers": [
+            "There is a big lake in the park."
+          ],
+          "explanation_vi": "\"a big lake\" số ít → There is.",
+          "explanation_en": "\"a big lake\" is singular → There is."
+        },
+        {
+          "type": "correct",
+          "prompt": "Is there a supermarket near your home?",
+          "already_correct": true,
+          "answers": [
+            "Is there a supermarket near your home?"
+          ],
+          "explanation_vi": "Câu đã đúng: \"a supermarket\" số ít → Is there.",
+          "explanation_en": "Already correct: singular \"a supermarket\" → Is there."
+        },
+        {
+          "type": "correct",
+          "prompt": "There aren't no buses after 10 p.m.",
+          "answers": [
+            "There aren't any buses after 10 p.m.",
+            "There are no buses after 10 p.m."
+          ],
+          "explanation_vi": "Chỉ dùng một từ phủ định: aren't any hoặc are no.",
+          "explanation_en": "Use one negative only: aren't any or are no."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a library in my school. (→ phủ định)",
+          "answers": [
+            "There isn't a library in my school.",
+            "There is no library in my school."
+          ],
+          "explanation_vi": "Số ít → There isn't a … hoặc There is no ….",
+          "explanation_en": "Singular → There isn't a … or There is no …."
+        },
+        {
+          "type": "transform",
+          "prompt": "There are many tourists in Hoi An. (→ câu hỏi)",
+          "answers": [
+            "Are there many tourists in Hoi An?"
+          ],
+          "explanation_vi": "Đưa \"Are\" lên trước \"there\".",
+          "explanation_en": "Move \"Are\" before \"there\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a park near here. (→ câu hỏi)",
+          "answers": [
+            "Is there a park near here?"
+          ],
+          "explanation_vi": "Đưa \"Is\" lên trước \"there\".",
+          "explanation_en": "Move \"Is\" before \"there\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "There are some trees on my street. (→ phủ định)",
+          "answers": [
+            "There aren't any trees on my street.",
+            "There are no trees on my street."
+          ],
+          "explanation_vi": "Phủ định: some → any (aren't any) hoặc dùng are no.",
+          "explanation_en": "Negative: some → any (aren't any), or use are no."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is one hospital in the town. (→ đổi one thành three)",
+          "answers": [
+            "There are three hospitals in the town."
+          ],
+          "explanation_vi": "Danh từ số nhiều → There are + hospitals.",
+          "explanation_en": "Plural noun → There are + hospitals."
+        }
+      ],
+      "check": {
+        "prompt": "There ___ two bus stations in my city.",
+        "options": [
+          "is",
+          "are",
+          "have",
+          "has"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

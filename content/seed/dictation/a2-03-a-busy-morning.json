@@ -1,0 +1,83 @@
+{
+  "title": "A busy morning",
+  "title_vi": "Một buổi sáng bận rộn",
+  "cefr": "A2",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "Yesterday my alarm didn't ring, so I woke up late.",
+      "blanks": [
+        2,
+        4,
+        9
+      ],
+      "vi": "Hôm qua đồng hồ báo thức không kêu nên tôi dậy muộn."
+    },
+    {
+      "text": "I skipped breakfast and ran to the bus stop.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Tôi bỏ bữa sáng và chạy ra trạm xe buýt."
+    },
+    {
+      "text": "The traffic was terrible because of the rain.",
+      "blanks": [
+        1,
+        3,
+        7
+      ],
+      "vi": "Giao thông rất tệ vì trời mưa."
+    },
+    {
+      "text": "I arrived at the office 15 minutes late.",
+      "blanks": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "vi": "Tôi đến văn phòng muộn 15 phút."
+    },
+    {
+      "text": "My manager was in a meeting, so he didn't notice.",
+      "blanks": [
+        1,
+        5,
+        9
+      ],
+      "vi": "Quản lý của tôi đang họp nên không để ý."
+    },
+    {
+      "text": "I answered about 40 emails before lunch.",
+      "blanks": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "vi": "Tôi trả lời khoảng 40 email trước bữa trưa."
+    },
+    {
+      "text": "In the afternoon, I prepared a report for our new client.",
+      "blanks": [
+        2,
+        4,
+        6,
+        10
+      ],
+      "vi": "Buổi chiều tôi chuẩn bị báo cáo cho khách hàng mới."
+    },
+    {
+      "text": "Tomorrow I will set two alarms to be safe.",
+      "blanks": [
+        3,
+        5,
+        8
+      ],
+      "vi": "Ngày mai tôi sẽ đặt hai chuông báo thức cho chắc."
+    }
+  ]
+}

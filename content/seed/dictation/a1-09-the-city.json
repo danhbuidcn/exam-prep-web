@@ -1,0 +1,77 @@
+{
+  "title": "The city",
+  "title_vi": "Thành phố",
+  "cefr": "A1",
+  "topic": "society",
+  "sentences": [
+    {
+      "text": "I live in a big city.",
+      "blanks": [
+        1,
+        5
+      ],
+      "vi": "Tôi sống ở một thành phố lớn."
+    },
+    {
+      "text": "The streets are busy every day.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Ngày nào đường phố cũng đông."
+    },
+    {
+      "text": "There are many shops and cafes.",
+      "blanks": [
+        3,
+        5
+      ],
+      "vi": "Có nhiều cửa hàng và quán cà phê."
+    },
+    {
+      "text": "The park is near my house.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Công viên ở gần nhà tôi."
+    },
+    {
+      "text": "I ride my motorbike to the centre.",
+      "blanks": [
+        1,
+        3,
+        6
+      ],
+      "vi": "Tôi đi xe máy vào trung tâm."
+    },
+    {
+      "text": "The museum opens at nine.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Bảo tàng mở cửa lúc chín giờ."
+    },
+    {
+      "text": "My building has 15 floors.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Tòa nhà tôi ở có 15 tầng."
+    },
+    {
+      "text": "The city is beautiful at night.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Thành phố về đêm rất đẹp."
+    }
+  ]
+}

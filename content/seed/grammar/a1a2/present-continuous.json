@@ -1,0 +1,717 @@
+{
+  "slug": "present-continuous",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Actions happening now",
+      "name_vi": "Hành động đang diễn ra",
+      "focus": "Dùng am / is / are + V-ing cho việc đang xảy ra lúc nói hoặc tạm thời trong giai đoạn này; viết đúng đuôi -ing.",
+      "content_vi": "## A. Am / is / are + V-ing\nDùng cho việc đang xảy ra lúc nói (now, at the moment, Look!, Listen!) hoặc việc tạm thời trong giai đoạn này (this week, this year, these days).\nIELTS Speaking: *At the moment, I'm studying for my IELTS test, so I'm not working.*\n\n| Chủ ngữ | Cấu trúc | Ví dụ |\n|---|---|---|\n| I | am + V-ing | I am reading a report. |\n| He / She / It | is + V-ing | My brother is working in Singapore this year. |\n| You / We / They | are + V-ing | They are building a new bridge. |\n\n**Không nói:** ✗ I watching TV now. → ✓ I am watching TV now. / ✗ He is make a cake. → ✓ He is making a cake.\n**Vì sao:** Thì này cần đủ hai phần: to be và động từ đuôi -ing.\n\n## B. Cách thêm -ing\nIELTS Speaking: *These days, more people are cycling and fewer are driving.*\n\n| Động từ | Quy tắc | Ví dụ |\n|---|---|---|\n| hầu hết động từ | + ing | work → working |\n| tận cùng -e câm | bỏ e + ing | write → writing, make → making |\n| 1 âm tiết: phụ âm + 1 nguyên âm + phụ âm | gấp đôi phụ âm cuối | run → running, sit → sitting |\n| tận cùng -ie | ie → y + ing | lie → lying |\n\n**Không nói:** ✗ She is writting an email. → ✓ She is writing an email.\n**Vì sao:** \"write\" tận cùng -e câm nên chỉ bỏ e, không gấp đôi \"t\".\n\n**Mẹo lấy band:** Speaking Part 1 hay hỏi về hiện tại: *What are you doing these days?* Trả lời bằng *These days I'm …* để nói về việc tạm thời, nghe rất tự nhiên.",
+      "content_en": "## A. Am / is / are + V-ing\nUse it for things happening at the moment of speaking (now, at the moment, Look!, Listen!) or temporary things around now (this week, this year, these days).\nIELTS Speaking: *At the moment, I'm studying for my IELTS test, so I'm not working.*\n\n| Subject | Structure | Example |\n|---|---|---|\n| I | am + V-ing | I am reading a report. |\n| He / She / It | is + V-ing | My brother is working in Singapore this year. |\n| You / We / They | are + V-ing | They are building a new bridge. |\n\n**Don't say:** ✗ I watching TV now. → ✓ I am watching TV now. / ✗ He is make a cake. → ✓ He is making a cake.\n**Why:** This tense needs both parts: to be and a verb with -ing.\n\n## B. Adding -ing\nIELTS Speaking: *These days, more people are cycling and fewer are driving.*\n\n| Verb | Rule | Example |\n|---|---|---|\n| most verbs | + ing | work → working |\n| ends in silent -e | drop e + ing | write → writing, make → making |\n| one syllable: consonant + one vowel + consonant | double the last consonant | run → running, sit → sitting |\n| ends in -ie | ie → y + ing | lie → lying |\n\n**Don't say:** ✗ She is writting an email. → ✓ She is writing an email.\n**Why:** \"write\" ends in a silent -e, so drop the e and do not double the \"t\".\n\n**Band tip:** Speaking Part 1 often asks about now: *What are you doing these days?* Answer with *These days I'm …* for temporary activities; it sounds very natural.",
+      "high_band_examples": [
+        "At the moment, I'm preparing for the IELTS test, so I'm spending most evenings at the library.",
+        "These days, more and more people are working from home.",
+        "My hometown is changing quickly as new apartment buildings are going up everywhere.",
+        "I'm currently taking an online course in data analysis to improve my career prospects."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Look! It ___ outside.",
+          "options": [
+            "rains",
+            "is raining",
+            "rain",
+            "raining"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"Look!\" → việc đang xảy ra → is + V-ing.",
+          "explanation_en": "\"Look!\" → happening now → is + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ for my exam at the moment.",
+          "options": [
+            "am studying",
+            "study",
+            "studying",
+            "studies"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"at the moment\" → am + V-ing.",
+          "explanation_en": "\"at the moment\" → am + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My parents ___ a new house this year.",
+          "options": [
+            "build",
+            "builds",
+            "building",
+            "are building"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Việc tạm thời trong năm nay, chủ ngữ số nhiều → are + V-ing.",
+          "explanation_en": "A temporary action this year, plural subject → are + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She is ___ an email to her manager.",
+          "options": [
+            "writeing",
+            "writting",
+            "writing",
+            "write"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"write\" bỏ e câm rồi thêm -ing.",
+          "explanation_en": "\"write\": drop the silent e, then add -ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We ___ dinner right now. Can I call you later?",
+          "options": [
+            "have",
+            "are having",
+            "having",
+            "has"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"right now\" → are + V-ing.",
+          "explanation_en": "\"right now\" → are + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (read) an interesting article about climate change right now.",
+          "answers": [
+            "am reading"
+          ],
+          "explanation_vi": "\"right now\", chủ ngữ I → am reading.",
+          "explanation_en": "\"right now\", subject I → am reading."
+        },
+        {
+          "type": "fill",
+          "prompt": "The children ___ (swim) in the river.",
+          "answers": [
+            "are swimming"
+          ],
+          "explanation_vi": "\"swim\" gấp đôi m: swimming; số nhiều → are.",
+          "explanation_en": "\"swim\" doubles the m: swimming; plural → are."
+        },
+        {
+          "type": "fill",
+          "prompt": "My brother ___ (work) in Singapore this year.",
+          "answers": [
+            "is working"
+          ],
+          "explanation_vi": "Việc tạm thời trong năm nay → is working.",
+          "explanation_en": "A temporary situation this year → is working."
+        },
+        {
+          "type": "fill",
+          "prompt": "Listen! Someone ___ (knock) at the door.",
+          "answers": [
+            "is knocking"
+          ],
+          "explanation_vi": "\"Listen!\" → đang xảy ra; \"Someone\" số ít → is.",
+          "explanation_en": "\"Listen!\" → happening now; \"Someone\" is singular → is."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (plan) a trip to Da Lat at the moment.",
+          "answers": [
+            "are planning"
+          ],
+          "explanation_vi": "\"plan\" gấp đôi n: planning; \"We\" → are.",
+          "explanation_en": "\"plan\" doubles the n: planning; \"We\" → are."
+        },
+        {
+          "type": "correct",
+          "prompt": "I watching TV now.",
+          "answers": [
+            "I am watching TV now."
+          ],
+          "explanation_vi": "Thiếu to be: cần \"am\" trước V-ing.",
+          "explanation_en": "Missing to be: \"am\" is needed before V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is siting next to the window.",
+          "answers": [
+            "She is sitting next to the window."
+          ],
+          "explanation_vi": "\"sit\" gấp đôi t: sitting.",
+          "explanation_en": "\"sit\" doubles the t: sitting."
+        },
+        {
+          "type": "correct",
+          "prompt": "They is playing football in the park.",
+          "answers": [
+            "They are playing football in the park."
+          ],
+          "explanation_vi": "\"They\" đi với \"are\".",
+          "explanation_en": "\"They\" takes \"are\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "My friends are waiting for me outside.",
+          "already_correct": true,
+          "answers": [
+            "My friends are waiting for me outside."
+          ],
+          "explanation_vi": "Câu đã đúng: are + V-ing cho việc đang xảy ra.",
+          "explanation_en": "Already correct: are + V-ing for an action happening now."
+        },
+        {
+          "type": "correct",
+          "prompt": "He is make a cake for his mother.",
+          "answers": [
+            "He is making a cake for his mother."
+          ],
+          "explanation_vi": "Sau \"is\" cần V-ing: making (bỏ e).",
+          "explanation_en": "After \"is\" use V-ing: making (drop the e)."
+        },
+        {
+          "type": "transform",
+          "prompt": "I / cook / dinner / now (→ viết câu hiện tại tiếp diễn)",
+          "answers": [
+            "I am cooking dinner now."
+          ],
+          "explanation_vi": "I + am + V-ing.",
+          "explanation_en": "I + am + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "She drives to work. (→ hiện tại tiếp diễn, thêm now ở cuối câu)",
+          "answers": [
+            "She is driving to work now."
+          ],
+          "explanation_vi": "\"drive\" bỏ e: driving; She → is.",
+          "explanation_en": "\"drive\" drops the e: driving; She → is."
+        },
+        {
+          "type": "transform",
+          "prompt": "They run in the park. (→ hiện tại tiếp diễn, thêm at the moment ở cuối câu)",
+          "answers": [
+            "They are running in the park at the moment."
+          ],
+          "explanation_vi": "\"run\" gấp đôi n: running; They → are.",
+          "explanation_en": "\"run\" doubles the n: running; They → are."
+        },
+        {
+          "type": "transform",
+          "prompt": "we / study / English online / this term (→ viết câu hiện tại tiếp diễn)",
+          "answers": [
+            "We are studying English online this term."
+          ],
+          "explanation_vi": "Việc tạm thời trong học kỳ này → are studying.",
+          "explanation_en": "A temporary action this term → are studying."
+        },
+        {
+          "type": "transform",
+          "prompt": "He lies on the beach. (→ hiện tại tiếp diễn)",
+          "answers": [
+            "He is lying on the beach."
+          ],
+          "explanation_vi": "\"lie\" → \"lying\" (ie → y + ing).",
+          "explanation_en": "\"lie\" → \"lying\" (ie → y + ing)."
+        }
+      ],
+      "check": {
+        "prompt": "Be quiet! The baby ___.",
+        "options": [
+          "sleeps",
+          "is sleeping",
+          "sleep",
+          "sleeping"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Negatives and questions",
+      "name_vi": "Phủ định và câu hỏi",
+      "focus": "Phủ định bằng am / is / are + not + V-ing và hỏi bằng cách đảo am / is / are lên trước chủ ngữ.",
+      "content_vi": "## A. Phủ định: be + not + V-ing\nThêm \"not\" sau am / is / are; động từ chính vẫn giữ -ing.\nIELTS Writing: *The government isn't doing enough to reduce plastic waste.*\n\n| Chủ ngữ | Phủ định | Ví dụ |\n|---|---|---|\n| I | am not ('m not) + V-ing | I'm not working today. |\n| He / She / It | is not (isn't) + V-ing | She isn't sleeping. |\n| You / We / They | are not (aren't) + V-ing | We aren't using the car. |\n\n**Không nói:** ✗ She doesn't working at the moment. → ✓ She isn't working at the moment.\n**Vì sao:** Thì tiếp diễn dùng to be làm trợ động từ, không dùng do / does.\n\n## B. Câu hỏi: Be + S + V-ing?\nCâu hỏi Có/Không: Am / Is / Are + S + V-ing? Câu hỏi Wh-: Wh- + am / is / are + S + V-ing?\nIELTS Speaking: *What are local authorities doing to tackle traffic congestion?*\n\n| Loại | Cấu trúc | Ví dụ |\n|---|---|---|\n| Có/Không | Is / Are + S + V-ing? | Are prices going up? |\n| Wh- | What / Where / Why + is / are + S + V-ing? | What are you doing? |\n| Trả lời ngắn | Yes, S + be. / No, S + be + not. | Yes, they are. |\n\n**Không nói:** ✗ What you are doing now? → ✓ What are you doing now?\n**Vì sao:** Trong câu hỏi, to be đứng trước chủ ngữ.\n\n**Mẹo lấy band:** Trong Speaking, dùng câu hỏi tu từ để mở ý: *Are cities becoming too expensive? I think they are, because …*",
+      "content_en": "## A. Negatives: be + not + V-ing\nPut \"not\" after am / is / are; the main verb keeps -ing.\nIELTS Writing: *The government isn't doing enough to reduce plastic waste.*\n\n| Subject | Negative | Example |\n|---|---|---|\n| I | am not ('m not) + V-ing | I'm not working today. |\n| He / She / It | is not (isn't) + V-ing | She isn't sleeping. |\n| You / We / They | are not (aren't) + V-ing | We aren't using the car. |\n\n**Don't say:** ✗ She doesn't working at the moment. → ✓ She isn't working at the moment.\n**Why:** The continuous uses to be as its helper verb, not do / does.\n\n## B. Questions: Be + S + V-ing?\nYes/No question: Am / Is / Are + S + V-ing? Wh- question: Wh- + am / is / are + S + V-ing?\nIELTS Speaking: *What are local authorities doing to tackle traffic congestion?*\n\n| Type | Structure | Example |\n|---|---|---|\n| Yes/No | Is / Are + S + V-ing? | Are prices going up? |\n| Wh- | What / Where / Why + is / are + S + V-ing? | What are you doing? |\n| Short answer | Yes, S + be. / No, S + be + not. | Yes, they are. |\n\n**Don't say:** ✗ What you are doing now? → ✓ What are you doing now?\n**Why:** In questions, to be comes before the subject.\n\n**Band tip:** In Speaking, use a question to open an idea: *Are cities becoming too expensive? I think they are, because …*",
+      "high_band_examples": [
+        "The government isn't doing enough to reduce plastic waste.",
+        "Are cities becoming too expensive for young families? In my view, they are.",
+        "Young people aren't reading printed newspapers; they're getting the news from social media.",
+        "What are local authorities doing to tackle traffic congestion?"
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ working today; it's my day off.",
+          "options": [
+            "don't",
+            "am not",
+            "isn't",
+            "not"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"I\" + phủ định tiếp diễn → am not + V-ing.",
+          "explanation_en": "\"I\" + continuous negative → am not + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you listening to me?",
+          "options": [
+            "Do",
+            "Is",
+            "Are",
+            "Does"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"you\" + V-ing → Are you …?",
+          "explanation_en": "\"you\" + V-ing → Are you …?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "What ___ she doing in the kitchen?",
+          "options": [
+            "is",
+            "are",
+            "does",
+            "do"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"she\" + V-ing → What is she …?",
+          "explanation_en": "\"she\" + V-ing → What is she …?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "The students ___ wearing uniforms today.",
+          "options": [
+            "isn't",
+            "don't",
+            "doesn't",
+            "aren't"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều + V-ing → aren't.",
+          "explanation_en": "Plural subject + V-ing → aren't."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Is your brother ___ for a new job?",
+          "options": [
+            "look",
+            "looks",
+            "looking",
+            "looked"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sau Is + chủ ngữ cần V-ing.",
+          "explanation_en": "After Is + subject, use V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (not / sleep); he is just resting.",
+          "answers": [
+            "is not sleeping"
+          ],
+          "explanation_vi": "He + is not + V-ing.",
+          "explanation_en": "He + is not + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (they / build) a new bridge in your town?",
+          "answers": [
+            "Are they building"
+          ],
+          "explanation_vi": "Câu hỏi: Are + they + V-ing.",
+          "explanation_en": "Question: Are + they + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (not / use) the car this week.",
+          "answers": [
+            "are not using"
+          ],
+          "explanation_vi": "We + are not + V-ing (use bỏ e).",
+          "explanation_en": "We + are not + V-ing (use drops the e)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Why ___ (you / laugh)?",
+          "answers": [
+            "are you laughing"
+          ],
+          "explanation_vi": "Why + are + you + V-ing.",
+          "explanation_en": "Why + are + you + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "Where ___ (your sister / study) this year?",
+          "answers": [
+            "is your sister studying"
+          ],
+          "explanation_vi": "\"your sister\" số ít → is + chủ ngữ + V-ing.",
+          "explanation_en": "Singular \"your sister\" → is + subject + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "She doesn't working at the moment.",
+          "answers": [
+            "She isn't working at the moment."
+          ],
+          "explanation_vi": "Tiếp diễn phủ định dùng isn't, không dùng doesn't.",
+          "explanation_en": "The continuous negative uses isn't, not doesn't."
+        },
+        {
+          "type": "correct",
+          "prompt": "What you are doing now?",
+          "answers": [
+            "What are you doing now?"
+          ],
+          "explanation_vi": "Câu hỏi: \"are\" đứng trước \"you\".",
+          "explanation_en": "Question: \"are\" comes before \"you\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "Are they watching the football match?",
+          "already_correct": true,
+          "answers": [
+            "Are they watching the football match?"
+          ],
+          "explanation_vi": "Câu đã đúng: Are + they + V-ing.",
+          "explanation_en": "Already correct: Are + they + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "Is you coming to the party tonight?",
+          "answers": [
+            "Are you coming to the party tonight?"
+          ],
+          "explanation_vi": "\"you\" luôn đi với \"are\".",
+          "explanation_en": "\"you\" always takes \"are\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "I not feeling well today.",
+          "answers": [
+            "I'm not feeling well today."
+          ],
+          "explanation_vi": "Thiếu to be: I + am not + V-ing.",
+          "explanation_en": "Missing to be: I + am not + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is playing video games. (→ phủ định)",
+          "answers": [
+            "He isn't playing video games."
+          ],
+          "explanation_vi": "Thêm \"not\" sau \"is\".",
+          "explanation_en": "Add \"not\" after \"is\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "They are studying in the library. (→ câu hỏi)",
+          "answers": [
+            "Are they studying in the library?"
+          ],
+          "explanation_vi": "Đưa \"Are\" lên trước \"they\".",
+          "explanation_en": "Move \"Are\" before \"they\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "I am working from home today. (→ phủ định)",
+          "answers": [
+            "I'm not working from home today."
+          ],
+          "explanation_vi": "Thêm \"not\" sau \"am\".",
+          "explanation_en": "Add \"not\" after \"am\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is cooking dinner. (→ hỏi với What)",
+          "answers": [
+            "What is she cooking?"
+          ],
+          "explanation_vi": "What + is + she + V-ing; \"dinner\" được thay bằng What.",
+          "explanation_en": "What + is + she + V-ing; What replaces \"dinner\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "Prices are going up. (→ câu hỏi)",
+          "answers": [
+            "Are prices going up?"
+          ],
+          "explanation_vi": "Đưa \"Are\" lên trước chủ ngữ.",
+          "explanation_en": "Move \"Are\" before the subject."
+        }
+      ],
+      "check": {
+        "prompt": "___ your friends waiting outside?",
+        "options": [
+          "Is",
+          "Do",
+          "Does",
+          "Are"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Simple or continuous?",
+      "name_vi": "Hiện tại đơn hay tiếp diễn?",
+      "focus": "Phân biệt thói quen / sự thật (hiện tại đơn) với việc đang xảy ra / xu hướng (hiện tại tiếp diễn); động từ trạng thái không dùng -ing.",
+      "content_vi": "## A. Thói quen hay đang xảy ra?\nHiện tại đơn: thói quen, sự thật (every day, usually, always). Hiện tại tiếp diễn: lúc nói, tạm thời, xu hướng đang thay đổi (now, at the moment, this week, more and more).\nIELTS Speaking: *I usually work in an office, but this month I'm working from home.*\n\n| Hiện tại đơn | Hiện tại tiếp diễn |\n|---|---|\n| I go to work by bus every day. | I'm walking to work today. |\n| She works in Hanoi. | She is working in Hue this week. |\n| People use cars a lot. | More people are using electric bikes. |\n\n**Không nói:** ✗ She is visiting her grandmother every Sunday. → ✓ She visits her grandmother every Sunday.\n**Vì sao:** \"every Sunday\" là thói quen → hiện tại đơn.\n\n## B. Động từ trạng thái\nMột số động từ chỉ cảm xúc, suy nghĩ, sở hữu thường không dùng -ing: like, love, hate, want, need, know, understand, believe, own, prefer.\nIELTS Writing: *Most people know that fast food is unhealthy.*\n\n| Nhóm | Động từ |\n|---|---|\n| Cảm xúc | like, love, hate, prefer |\n| Suy nghĩ | know, understand, believe, think (= cho rằng) |\n| Sở hữu, nhu cầu | own, need, want |\n\n**Không nói:** ✗ I am knowing the answer. → ✓ I know the answer.\n**Vì sao:** Động từ trạng thái mô tả tình trạng, không phải hành động, nên dùng hiện tại đơn.\n\n**Mẹo lấy band:** Task 2 hay kết hợp hai thì: hiện tại đơn cho sự thật, tiếp diễn cho xu hướng: *Cities need green space, yet many parks are disappearing.*",
+      "content_en": "## A. Habit or happening now?\nPresent simple: habits and facts (every day, usually, always). Present continuous: the moment of speaking, temporary situations, changing trends (now, at the moment, this week, more and more).\nIELTS Speaking: *I usually work in an office, but this month I'm working from home.*\n\n| Present simple | Present continuous |\n|---|---|\n| I go to work by bus every day. | I'm walking to work today. |\n| She works in Hanoi. | She is working in Hue this week. |\n| People use cars a lot. | More people are using electric bikes. |\n\n**Don't say:** ✗ She is visiting her grandmother every Sunday. → ✓ She visits her grandmother every Sunday.\n**Why:** \"every Sunday\" is a habit → present simple.\n\n## B. State verbs\nSome verbs for feelings, thoughts and possession are not usually used with -ing: like, love, hate, want, need, know, understand, believe, own, prefer.\nIELTS Writing: *Most people know that fast food is unhealthy.*\n\n| Group | Verbs |\n|---|---|\n| Feelings | like, love, hate, prefer |\n| Thoughts | know, understand, believe, think (= have an opinion) |\n| Possession, needs | own, need, want |\n\n**Don't say:** ✗ I am knowing the answer. → ✓ I know the answer.\n**Why:** State verbs describe a state, not an action, so they use the present simple.\n\n**Band tip:** Task 2 often mixes both: present simple for facts, continuous for trends: *Cities need green space, yet many parks are disappearing.*",
+      "high_band_examples": [
+        "I usually work in an office, but this month I'm working from home.",
+        "Most people know that fast food is unhealthy, yet consumption is rising.",
+        "Cities normally invest in roads, but many are now building cycle lanes instead.",
+        "I believe that online learning is becoming a real alternative to traditional classes."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ to work by bus every day.",
+          "options": [
+            "am going",
+            "go",
+            "going",
+            "goes"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"every day\" là thói quen → hiện tại đơn.",
+          "explanation_en": "\"every day\" is a habit → present simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Right now, my brother ___ a shower.",
+          "options": [
+            "takes",
+            "take",
+            "is taking",
+            "taking"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"Right now\" → hiện tại tiếp diễn.",
+          "explanation_en": "\"Right now\" → present continuous."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ what you mean.",
+          "options": [
+            "understand",
+            "am understanding",
+            "understanding",
+            "understands"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"understand\" là động từ trạng thái → không dùng -ing.",
+          "explanation_en": "\"understand\" is a state verb → no -ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She usually works in Hanoi, but this week she ___ in Hue.",
+          "options": [
+            "works",
+            "work",
+            "working",
+            "is working"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"this week\" là tạm thời → is working.",
+          "explanation_en": "\"this week\" is temporary → is working."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My family ___ a small restaurant near the beach.",
+          "options": [
+            "is owning",
+            "own",
+            "owns",
+            "owning"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"own\" là động từ trạng thái; \"My family\" số ít → owns.",
+          "explanation_en": "\"own\" is a state verb; \"My family\" is singular → owns."
+        },
+        {
+          "type": "fill",
+          "prompt": "Shh! The teacher ___ (talk).",
+          "answers": [
+            "is talking"
+          ],
+          "explanation_vi": "\"Shh!\" → đang xảy ra → is talking.",
+          "explanation_en": "\"Shh!\" → happening now → is talking."
+        },
+        {
+          "type": "fill",
+          "prompt": "My father ___ (read) the newspaper every morning.",
+          "answers": [
+            "reads"
+          ],
+          "explanation_vi": "\"every morning\" là thói quen → reads.",
+          "explanation_en": "\"every morning\" is a habit → reads."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (need) a new laptop for my studies.",
+          "answers": [
+            "need"
+          ],
+          "explanation_vi": "\"need\" là động từ trạng thái → hiện tại đơn.",
+          "explanation_en": "\"need\" is a state verb → present simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "Look! The children ___ (play) in the rain.",
+          "answers": [
+            "are playing"
+          ],
+          "explanation_vi": "\"Look!\" → đang xảy ra → are playing.",
+          "explanation_en": "\"Look!\" → happening now → are playing."
+        },
+        {
+          "type": "fill",
+          "prompt": "Water ___ (freeze) at 0°C.",
+          "answers": [
+            "freezes"
+          ],
+          "explanation_vi": "Sự thật khoa học → hiện tại đơn.",
+          "explanation_en": "A scientific fact → present simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am liking this city very much.",
+          "answers": [
+            "I like this city very much."
+          ],
+          "explanation_vi": "\"like\" là động từ trạng thái → không dùng -ing.",
+          "explanation_en": "\"like\" is a state verb → no -ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is visiting her grandmother every Sunday.",
+          "answers": [
+            "She visits her grandmother every Sunday."
+          ],
+          "explanation_vi": "\"every Sunday\" là thói quen → hiện tại đơn.",
+          "explanation_en": "\"every Sunday\" is a habit → present simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "Listen! Somebody sings in the next room.",
+          "answers": [
+            "Listen! Somebody is singing in the next room."
+          ],
+          "explanation_vi": "\"Listen!\" → việc đang xảy ra → is singing.",
+          "explanation_en": "\"Listen!\" → happening now → is singing."
+        },
+        {
+          "type": "correct",
+          "prompt": "I want to live in a quieter area.",
+          "already_correct": true,
+          "answers": [
+            "I want to live in a quieter area."
+          ],
+          "explanation_vi": "Câu đã đúng: \"want\" là động từ trạng thái → hiện tại đơn.",
+          "explanation_en": "Already correct: \"want\" is a state verb → present simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "At the moment we have dinner, so I can't talk.",
+          "answers": [
+            "At the moment we are having dinner, so I can't talk."
+          ],
+          "explanation_vi": "\"At the moment\" → are having (\"have\" = ăn là hành động).",
+          "explanation_en": "\"At the moment\" → are having (\"have\" = eat is an action)."
+        },
+        {
+          "type": "transform",
+          "prompt": "I am walking to school today. (→ hiện tại đơn, đổi today thành every day)",
+          "answers": [
+            "I walk to school every day."
+          ],
+          "explanation_vi": "\"every day\" là thói quen → hiện tại đơn.",
+          "explanation_en": "\"every day\" is a habit → present simple."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is drinking coffee now. (→ hiện tại đơn, đổi now thành every morning)",
+          "answers": [
+            "He drinks coffee every morning."
+          ],
+          "explanation_vi": "Thói quen → hiện tại đơn, He → drinks.",
+          "explanation_en": "Habit → present simple, He → drinks."
+        },
+        {
+          "type": "transform",
+          "prompt": "They eat at home. (→ hiện tại tiếp diễn, thêm this week ở cuối câu)",
+          "answers": [
+            "They are eating at home this week."
+          ],
+          "explanation_vi": "\"this week\" là tạm thời → are eating.",
+          "explanation_en": "\"this week\" is temporary → are eating."
+        },
+        {
+          "type": "transform",
+          "prompt": "More people use electric bikes. (→ hiện tại tiếp diễn, nói về xu hướng hiện nay)",
+          "answers": [
+            "More people are using electric bikes.",
+            "More and more people are using electric bikes."
+          ],
+          "explanation_vi": "Xu hướng đang thay đổi → hiện tại tiếp diễn.",
+          "explanation_en": "A changing trend → present continuous."
+        },
+        {
+          "type": "transform",
+          "prompt": "My sister works in a bank. (→ hiện tại tiếp diễn, thêm this month ở cuối câu)",
+          "answers": [
+            "My sister is working in a bank this month."
+          ],
+          "explanation_vi": "\"this month\" là tạm thời → is working.",
+          "explanation_en": "\"this month\" is temporary → is working."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ coffee; I prefer tea.",
+        "options": [
+          "am not liking",
+          "don't like",
+          "not like",
+          "doesn't like"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

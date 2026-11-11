@@ -1,0 +1,480 @@
+{
+ "slug": "articles-basic",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "A and an",
+   "name_vi": "Mạo từ a và an",
+   "focus": "Dùng a/an trước danh từ đếm được số ít khi nhắc lần đầu hoặc nói nghề nghiệp; chọn a hay an theo âm đầu.",
+   "content_vi": "## A. Khi nào dùng a/an\nDùng **a/an** trước danh từ **đếm được, số ít** khi: nhắc đến lần đầu, nói \"một cái bất kỳ\", hoặc nói nghề nghiệp.\n\n*IELTS Speaking:* \"I'm a student, and I live in a small flat near the university.\"\n\n| Dùng | Ví dụ |\n|---|---|\n| nghề nghiệp | She is a nurse. |\n| nhắc lần đầu | I have a bike. |\n| một cái bất kỳ | I want to buy a laptop. |\n\n**Không nói:** ✗ I am student. → ✓ I am a student.\n**Vì sao:** nói nghề nghiệp/vai trò với danh từ số ít thì phải có a/an.\n\n## B. A hay an?\nChọn theo **âm** đầu tiên khi đọc, không theo chữ cái.\n\n*IELTS Writing Task 2:* \"Having a university degree is an advantage in the job market.\"\n\n| Âm đầu | Mạo từ | Ví dụ |\n|---|---|---|\n| phụ âm | a | a book, a university (/ju:/), a one-day trip |\n| nguyên âm | an | an apple, an engineer, an hour (h câm) |\n\n**Không nói:** ✗ an university → ✓ a university\n**Vì sao:** university đọc bắt đầu bằng âm /j/ (phụ âm).\n\n**Mẹo lấy band:** Không dùng a/an với danh từ số nhiều hoặc không đếm được (✗ a information). Đây là lỗi rất hay gặp của người Việt.",
+   "content_en": "## A. When to use a/an\nUse **a/an** before a **singular countable** noun when you mention it for the first time, mean \"any one\", or say someone's job.\n\n*IELTS Speaking:* \"I'm a student, and I live in a small flat near the university.\"\n\n| Use | Example |\n|---|---|\n| jobs | She is a nurse. |\n| first mention | I have a bike. |\n| any one | I want to buy a laptop. |\n\n**Don't say:** ✗ I am student. → ✓ I am a student.\n**Why:** a singular noun for a job or role needs a/an.\n\n## B. A or an?\nChoose by the first **sound**, not the first letter.\n\n*IELTS Writing Task 2:* \"Having a university degree is an advantage in the job market.\"\n\n| First sound | Article | Example |\n|---|---|---|\n| consonant | a | a book, a university (/ju:/), a one-day trip |\n| vowel | an | an apple, an engineer, an hour (silent h) |\n\n**Don't say:** ✗ an university → ✓ a university\n**Why:** university begins with the sound /j/, a consonant sound.\n\n**Band tip:** Never use a/an with plural or uncountable nouns (✗ a information). Vietnamese learners make this mistake very often.",
+   "high_band_examples": [
+    "Having a university degree is an advantage, but it is not a guarantee of a good job.",
+    "My father is an engineer who designs bridges for a large company.",
+    "Learning a second language is an excellent way to understand another culture.",
+    "It took me an hour to get to work because of a traffic jam."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My mother is ___ teacher at a primary school.",
+     "options": [
+      "the",
+      "a",
+      "an",
+      "—"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Nghề nghiệp, âm đầu phụ âm → a.",
+     "explanation_en": "A job, consonant sound → a."
+    },
+    {
+     "type": "recognition",
+     "prompt": "He wants to become ___ engineer.",
+     "options": [
+      "an",
+      "a",
+      "the",
+      "—"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Engineer bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "Engineer starts with a vowel sound → an."
+    },
+    {
+     "type": "recognition",
+     "prompt": "She studies at ___ university in Hue.",
+     "options": [
+      "an",
+      "—",
+      "the",
+      "a"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "University bắt đầu bằng âm /j/ → a.",
+     "explanation_en": "University starts with the /j/ sound → a."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I waited for ___ hour at the airport.",
+     "options": [
+      "a",
+      "the",
+      "an",
+      "—"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Hour có h câm, âm đầu là nguyên âm → an.",
+     "explanation_en": "Hour has a silent h, vowel sound → an."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "I bought a new phone yesterday.",
+      "I bought new phone yesterday.",
+      "I bought an new phone yesterday.",
+      "I bought a new phones yesterday."
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Danh từ đếm được số ít cần a; new bắt đầu bằng phụ âm.",
+     "explanation_en": "A singular countable noun needs a; new starts with a consonant."
+    },
+    {
+     "type": "fill",
+     "prompt": "My brother works as ___ (a / an) architect.",
+     "answers": [
+      "an"
+     ],
+     "explanation_vi": "Architect bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "Architect starts with a vowel sound → an."
+    },
+    {
+     "type": "fill",
+     "prompt": "Hanoi has ___ (a / an) very old university.",
+     "answers": [
+      "a"
+     ],
+     "explanation_vi": "Âm đầu của very là phụ âm → a.",
+     "explanation_en": "Very starts with a consonant sound → a."
+    },
+    {
+     "type": "fill",
+     "prompt": "It is ___ (a / an) honour to speak at this event.",
+     "answers": [
+      "an"
+     ],
+     "explanation_vi": "Honour có h câm → an.",
+     "explanation_en": "Honour has a silent h → an."
+    },
+    {
+     "type": "fill",
+     "prompt": "I eat ___ (a / an) egg for breakfast every day.",
+     "answers": [
+      "an"
+     ],
+     "explanation_vi": "Egg bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "Egg starts with a vowel sound → an."
+    },
+    {
+     "type": "fill",
+     "prompt": "We went on ___ (a / an) one-week trip to Da Lat.",
+     "answers": [
+      "a"
+     ],
+     "explanation_vi": "One đọc /w/ (phụ âm) → a.",
+     "explanation_en": "One begins with a /w/ sound → a."
+    },
+    {
+     "type": "correct",
+     "prompt": "My sister is doctor in Da Nang.",
+     "answers": [
+      "My sister is a doctor in Da Nang."
+     ],
+     "explanation_vi": "Nghề nghiệp số ít cần a.",
+     "explanation_en": "A singular job noun needs a."
+    },
+    {
+     "type": "correct",
+     "prompt": "I live in a apartment near the river.",
+     "answers": [
+      "I live in an apartment near the river."
+     ],
+     "explanation_vi": "Apartment bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "Apartment starts with a vowel sound → an."
+    },
+    {
+     "type": "correct",
+     "prompt": "She gave me a useful informations.",
+     "answers": [
+      "She gave me some useful information.",
+      "She gave me useful information."
+     ],
+     "explanation_vi": "Information không đếm được: không a, không -s.",
+     "explanation_en": "Information is uncountable: no a, no -s."
+    },
+    {
+     "type": "correct",
+     "prompt": "He is an honest man.",
+     "already_correct": true,
+     "answers": [
+      "He is an honest man."
+     ],
+     "explanation_vi": "Câu đã đúng: honest có h câm nên dùng an.",
+     "explanation_en": "Already correct: honest has a silent h, so an is right."
+    },
+    {
+     "type": "correct",
+     "prompt": "They have an European car.",
+     "answers": [
+      "They have a European car."
+     ],
+     "explanation_vi": "European bắt đầu bằng âm /j/ → a.",
+     "explanation_en": "European starts with the /j/ sound → a."
+    },
+    {
+     "type": "transform",
+     "prompt": "They are students. (→ số ít: He)",
+     "answers": [
+      "He is a student."
+     ],
+     "explanation_vi": "Số ít → thêm a trước student.",
+     "explanation_en": "Singular → add a before student."
+    },
+    {
+     "type": "transform",
+     "prompt": "They are engineers. (→ số ít: She)",
+     "answers": [
+      "She is an engineer."
+     ],
+     "explanation_vi": "Số ít, nguyên âm → an engineer.",
+     "explanation_en": "Singular, vowel sound → an engineer."
+    },
+    {
+     "type": "transform",
+     "prompt": "I have some apples. (→ số ít: one)",
+     "answers": [
+      "I have an apple."
+     ],
+     "explanation_vi": "Một quả, nguyên âm → an apple.",
+     "explanation_en": "One item, vowel sound → an apple."
+    },
+    {
+     "type": "transform",
+     "prompt": "We visited some museums. (→ số ít)",
+     "answers": [
+      "We visited a museum."
+     ],
+     "explanation_vi": "Museum bắt đầu bằng âm /mj/ → a.",
+     "explanation_en": "Museum starts with a consonant sound → a."
+    },
+    {
+     "type": "transform",
+     "prompt": "These are old houses. (→ số ít)",
+     "answers": [
+      "This is an old house."
+     ],
+     "explanation_vi": "Số ít; old bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "Singular; old starts with a vowel sound → an."
+    }
+   ],
+   "check": {
+    "prompt": "She works as ___ accountant in a bank.",
+    "options": [
+     "a",
+     "an",
+     "the",
+     "—"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "The and no article",
+   "name_vi": "Mạo từ the và không dùng mạo từ",
+   "focus": "Dùng the cho thứ đã biết hoặc duy nhất; không dùng mạo từ khi nói chung chung với danh từ số nhiều hoặc không đếm được.",
+   "content_vi": "## A. Dùng the\nDùng **the** khi người nghe biết bạn nói về cái nào: nhắc lần thứ hai, chỉ có một, hoặc đã xác định rõ.\n\n*IELTS Writing Task 1:* \"The chart shows the number of tourists who visited Vietnam.\"\n\n| Dùng the khi | Ví dụ |\n|---|---|\n| nhắc lần thứ hai | I bought a book. The book is about climate change. |\n| chỉ có một | the sun, the internet, the government |\n| đã xác định | the city where I grew up |\n| so sánh nhất | the biggest city |\n\n**Không nói:** ✗ Sun is very hot today. → ✓ The sun is very hot today.\n**Vì sao:** chỉ có một mặt trời nên dùng the.\n\n## B. Không dùng mạo từ\nKhi nói **chung chung** với danh từ số nhiều hoặc không đếm được, không dùng the. Cũng không dùng với hầu hết tên nước, thành phố, bữa ăn, môn học.\n\n*IELTS Writing Task 2:* \"Technology has changed education, and children now learn online.\"\n\n| Không mạo từ | Ví dụ |\n|---|---|\n| nói chung, số nhiều | Cars cause pollution. |\n| nói chung, không đếm được | Education is important. |\n| tên nước, thành phố | Vietnam, Hanoi (nhưng: the UK, the USA) |\n| bữa ăn, môn học | have lunch, study maths |\n\n**Không nói:** ✗ The education is important for everyone. → ✓ Education is important for everyone.\n**Vì sao:** nói về giáo dục nói chung nên bỏ the.\n\n**Mẹo lấy band:** Trong Writing Task 2, chủ đề chung (pollution, technology, people) thường không có the — chỉ thêm the khi đã xác định rõ.",
+   "content_en": "## A. Using the\nUse **the** when the listener knows which one you mean: second mention, only one exists, or it is clearly defined.\n\n*IELTS Writing Task 1:* \"The chart shows the number of tourists who visited Vietnam.\"\n\n| Use the for | Example |\n|---|---|\n| second mention | I bought a book. The book is about climate change. |\n| only one | the sun, the internet, the government |\n| defined | the city where I grew up |\n| superlatives | the biggest city |\n\n**Don't say:** ✗ Sun is very hot today. → ✓ The sun is very hot today.\n**Why:** there is only one sun, so use the.\n\n## B. No article\nWhen you talk **in general** with plural or uncountable nouns, do not use the. Also no article with most countries, cities, meals and school subjects.\n\n*IELTS Writing Task 2:* \"Technology has changed education, and children now learn online.\"\n\n| No article | Example |\n|---|---|\n| general, plural | Cars cause pollution. |\n| general, uncountable | Education is important. |\n| countries, cities | Vietnam, Hanoi (but: the UK, the USA) |\n| meals, subjects | have lunch, study maths |\n\n**Don't say:** ✗ The education is important for everyone. → ✓ Education is important for everyone.\n**Why:** it means education in general, so drop the.\n\n**Band tip:** In Writing Task 2, general topics (pollution, technology, people) usually take no article — add the only when the meaning is specific.",
+   "high_band_examples": [
+    "Governments should invest more in public transport to reduce air pollution.",
+    "The graph illustrates the percentage of households that owned a computer.",
+    "Technology has made it easier for people to work from home.",
+    "The city where I grew up has changed a lot over the last ten years."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "___ moon goes around the Earth.",
+     "options": [
+      "A",
+      "An",
+      "The",
+      "—"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Chỉ có một mặt trăng → the.",
+     "explanation_en": "There is only one moon → the."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I think ___ music helps people relax.",
+     "options": [
+      "—",
+      "the",
+      "a",
+      "an"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Nói về âm nhạc nói chung → không mạo từ.",
+     "explanation_en": "Music in general → no article."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I bought a laptop last week, but ___ laptop is already broken.",
+     "options": [
+      "a",
+      "an",
+      "—",
+      "the"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Nhắc lần thứ hai → the.",
+     "explanation_en": "Second mention → the."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which sentence is correct?",
+     "options": [
+      "She lives in the Hanoi.",
+      "She lives in Hanoi.",
+      "She lives in a Hanoi.",
+      "She lives in an Hanoi."
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Tên thành phố không dùng mạo từ.",
+     "explanation_en": "City names take no article."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Ho Chi Minh City is ___ biggest city in Vietnam.",
+     "options": [
+      "a",
+      "—",
+      "the",
+      "an"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "So sánh nhất → the.",
+     "explanation_en": "Superlative → the."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (A / The) government plans to build a new airport.",
+     "answers": [
+      "The"
+     ],
+     "explanation_vi": "Chính phủ (của nước mình, đã xác định) → the.",
+     "explanation_en": "The government (known, specific) → the."
+    },
+    {
+     "type": "fill",
+     "prompt": "Yesterday I read ___ (a / an / the) interesting article about climate change.",
+     "answers": [
+      "an"
+     ],
+     "explanation_vi": "Nhắc lần đầu, interesting bắt đầu bằng nguyên âm → an.",
+     "explanation_en": "First mention, interesting starts with a vowel sound → an."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (A / The) Mekong River flows through six countries.",
+     "answers": [
+      "The"
+     ],
+     "explanation_vi": "Tên sông dùng the.",
+     "explanation_en": "River names take the."
+    },
+    {
+     "type": "fill",
+     "prompt": "I visited ___ (a / the) USA last summer.",
+     "answers": [
+      "the"
+     ],
+     "explanation_vi": "Tên nước có States → the USA.",
+     "explanation_en": "Country names with States → the USA."
+    },
+    {
+     "type": "fill",
+     "prompt": "Can you close ___ (a / the) window, please?",
+     "answers": [
+      "the"
+     ],
+     "explanation_vi": "Cửa sổ trong phòng, người nghe biết cái nào → the.",
+     "explanation_en": "The window in this room, both people know which → the."
+    },
+    {
+     "type": "correct",
+     "prompt": "The pollution is a serious problem in big cities.",
+     "answers": [
+      "Pollution is a serious problem in big cities."
+     ],
+     "explanation_vi": "Ô nhiễm nói chung → bỏ the.",
+     "explanation_en": "Pollution in general → drop the."
+    },
+    {
+     "type": "correct",
+     "prompt": "I use internet every day for my studies.",
+     "answers": [
+      "I use the internet every day for my studies."
+     ],
+     "explanation_vi": "Internet chỉ có một → the internet.",
+     "explanation_en": "There is one internet → the internet."
+    },
+    {
+     "type": "correct",
+     "prompt": "She is the best student in a class.",
+     "answers": [
+      "She is the best student in the class."
+     ],
+     "explanation_vi": "Lớp đã xác định (lớp đó) → the class.",
+     "explanation_en": "A specific class → the class."
+    },
+    {
+     "type": "correct",
+     "prompt": "Children need fresh air and exercise.",
+     "already_correct": true,
+     "answers": [
+      "Children need fresh air and exercise."
+     ],
+     "explanation_vi": "Câu đã đúng: nói chung với danh từ số nhiều và không đếm được.",
+     "explanation_en": "Already correct: general plural and uncountable nouns."
+    },
+    {
+     "type": "correct",
+     "prompt": "My father works in the Japan.",
+     "answers": [
+      "My father works in Japan."
+     ],
+     "explanation_vi": "Tên nước thông thường không có the.",
+     "explanation_en": "Most country names take no article."
+    },
+    {
+     "type": "transform",
+     "prompt": "I saw a film. It was about the ocean. (→ thay It bằng danh từ)",
+     "answers": [
+      "I saw a film. The film was about the ocean."
+     ],
+     "explanation_vi": "Nhắc lần thứ hai → the film.",
+     "explanation_en": "Second mention → the film."
+    },
+    {
+     "type": "transform",
+     "prompt": "The cars in my street are noisy. (→ nói về ô tô nói chung, bỏ in my street)",
+     "answers": [
+      "Cars are noisy."
+     ],
+     "explanation_vi": "Nói chung → bỏ the và phần xác định.",
+     "explanation_en": "General statement → drop the and the specific part."
+    },
+    {
+     "type": "transform",
+     "prompt": "Fansipan is a high mountain. (→ so sánh nhất: highest, in Vietnam)",
+     "answers": [
+      "Fansipan is the highest mountain in Vietnam."
+     ],
+     "explanation_vi": "So sánh nhất → the biggest.",
+     "explanation_en": "Superlative → the biggest."
+    },
+    {
+     "type": "transform",
+     "prompt": "I like the coffee in this café. (→ nói về cà phê nói chung)",
+     "answers": [
+      "I like coffee."
+     ],
+     "explanation_vi": "Nói chung về cà phê → không mạo từ.",
+     "explanation_en": "Coffee in general → no article."
+    },
+    {
+     "type": "transform",
+     "prompt": "There is a park near my house. It is very big. (→ thay It bằng danh từ)",
+     "answers": [
+      "There is a park near my house. The park is very big."
+     ],
+     "explanation_vi": "Lần đầu dùng a, lần sau dùng the.",
+     "explanation_en": "First mention a, then the."
+    }
+   ],
+   "check": {
+    "prompt": "___ environment is everyone's responsibility.",
+    "options": [
+     "A",
+     "An",
+     "The",
+     "—"
+    ],
+    "answer": 2
+   }
+  }
+ ]
+}

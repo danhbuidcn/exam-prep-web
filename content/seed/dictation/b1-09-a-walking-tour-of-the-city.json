@@ -1,0 +1,87 @@
+{
+  "title": "A walking tour of the city",
+  "title_vi": "Tour đi bộ trong thành phố",
+  "cefr": "B1",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "Good morning, and welcome to our walking tour of the old quarter.",
+      "blanks": [
+        1,
+        6,
+        7,
+        10
+      ],
+      "vi": "Chào buổi sáng, chào mừng các bạn đến với tour đi bộ khu phố cổ."
+    },
+    {
+      "text": "The tour takes about 2 hours, and we will make three stops.",
+      "blanks": [
+        2,
+        4,
+        5,
+        11
+      ],
+      "vi": "Tour kéo dài khoảng 2 tiếng và chúng ta sẽ dừng ở ba điểm."
+    },
+    {
+      "text": "Our first stop is the temple, which was built over three hundred years ago.",
+      "blanks": [
+        2,
+        5,
+        8
+      ],
+      "vi": "Điểm dừng đầu tiên là ngôi đền được xây hơn ba trăm năm trước."
+    },
+    {
+      "text": "Please stay together, because the streets here are very narrow.",
+      "blanks": [
+        1,
+        2,
+        5,
+        9
+      ],
+      "vi": "Xin hãy đi cùng nhau vì đường phố ở đây rất hẹp."
+    },
+    {
+      "text": "Next, we will visit a family that has made silk for generations.",
+      "blanks": [
+        3,
+        5,
+        8,
+        9
+      ],
+      "vi": "Tiếp theo, chúng ta sẽ ghé thăm một gia đình làm lụa qua nhiều thế hệ."
+    },
+    {
+      "text": "You will have 20 minutes of free time to shop at the market.",
+      "blanks": [
+        3,
+        4,
+        6,
+        9
+      ],
+      "vi": "Các bạn sẽ có 20 phút tự do để mua sắm ở chợ."
+    },
+    {
+      "text": "Remember to keep your bags closed, as the market gets very crowded.",
+      "blanks": [
+        2,
+        4,
+        5,
+        11
+      ],
+      "vi": "Nhớ đóng kín túi vì chợ rất đông."
+    },
+    {
+      "text": "The tour finishes at a café by the lake, where drinks are included.",
+      "blanks": [
+        2,
+        8,
+        10,
+        12
+      ],
+      "vi": "Tour kết thúc ở một quán cà phê bên hồ, có kèm đồ uống."
+    }
+  ]
+}

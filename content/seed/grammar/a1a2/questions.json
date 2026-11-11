@@ -1,0 +1,481 @@
+{
+ "slug": "questions",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Yes/No questions",
+   "name_vi": "Câu hỏi Yes/No",
+   "focus": "Tạo câu hỏi Yes/No bằng cách đưa be lên trước chủ ngữ, hoặc thêm do/does/did khi câu có động từ thường.",
+   "content_vi": "## A. Câu hỏi với be\nNếu câu có **am / is / are / was / were**, đưa nó lên trước chủ ngữ.\n\n*IELTS Speaking Part 1:* \"Is your hometown a good place for young people?\"\n\n| Câu kể | Câu hỏi | Trả lời ngắn |\n|---|---|---|\n| She is a student. | Is she a student? | Yes, she is. |\n| They are busy. | Are they busy? | No, they aren't. |\n| It was cold. | Was it cold? | Yes, it was. |\n\n**Không nói:** ✗ You are a student? → ✓ Are you a student?\n**Vì sao:** câu hỏi cần đảo be lên trước chủ ngữ.\n\n## B. Câu hỏi với do / does / did\nNếu câu có **động từ thường**, thêm do/does/did ở đầu. Động từ chính trở về nguyên mẫu.\n\n*IELTS Speaking Part 1:* \"Do you work or are you a student?\" – \"Did you enjoy school?\"\n\n| Chủ ngữ / thì | Trợ động từ | Ví dụ |\n|---|---|---|\n| I / you / we / they (hiện tại) | Do | Do you like reading? |\n| he / she / it (hiện tại) | Does | Does he live here? |\n| mọi chủ ngữ (quá khứ) | Did | Did they visit Hue? |\n\n**Không nói:** ✗ Does she likes music? → ✓ Does she like music?\n**Vì sao:** does đã mang -s, động từ chính giữ nguyên mẫu.\n\n**Mẹo lấy band:** Speaking Part 1 toàn là câu hỏi Yes/No. Nghe rõ trợ động từ (Do / Did) để trả lời đúng thì: \"Did you...?\" → trả lời bằng quá khứ.",
+   "content_en": "## A. Questions with be\nIf the sentence has **am / is / are / was / were**, move it before the subject.\n\n*IELTS Speaking Part 1:* \"Is your hometown a good place for young people?\"\n\n| Statement | Question | Short answer |\n|---|---|---|\n| She is a student. | Is she a student? | Yes, she is. |\n| They are busy. | Are they busy? | No, they aren't. |\n| It was cold. | Was it cold? | Yes, it was. |\n\n**Don't say:** ✗ You are a student? → ✓ Are you a student?\n**Why:** a question needs be before the subject.\n\n## B. Questions with do / does / did\nIf the sentence has an **ordinary verb**, add do/does/did at the start. The main verb goes back to the base form.\n\n*IELTS Speaking Part 1:* \"Do you work or are you a student?\" – \"Did you enjoy school?\"\n\n| Subject / tense | Auxiliary | Example |\n|---|---|---|\n| I / you / we / they (present) | Do | Do you like reading? |\n| he / she / it (present) | Does | Does he live here? |\n| any subject (past) | Did | Did they visit Hue? |\n\n**Don't say:** ✗ Does she likes music? → ✓ Does she like music?\n**Why:** does already carries the -s, so the main verb stays in the base form.\n\n**Band tip:** Speaking Part 1 is full of Yes/No questions. Listen for the auxiliary (Do / Did) and answer in the right tense: \"Did you...?\" → answer in the past.",
+   "high_band_examples": [
+    "Do you think young people should live with their parents after university?",
+    "Is it true that public transport in your city is getting better?",
+    "Did the government do enough to protect the environment last year?",
+    "Does technology make people more or less sociable?"
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "___ you a university student?",
+     "options": [
+      "Do",
+      "Are",
+      "Is",
+      "Does"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Câu có be với you → Are you...?",
+     "explanation_en": "A sentence with be and you → Are you...?"
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ your brother work in a bank?",
+     "options": [
+      "Does",
+      "Do",
+      "Is",
+      "Are"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Động từ thường, chủ ngữ ngôi ba số ít → Does.",
+     "explanation_en": "Ordinary verb, third person singular → Does."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ they visit the museum last weekend?",
+     "options": [
+      "Do",
+      "Were",
+      "Does",
+      "Did"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Quá khứ (last weekend) → Did.",
+     "explanation_en": "Past (last weekend) → Did."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which question is correct?",
+     "options": [
+      "Does she lives in Hue?",
+      "Do she live in Hue?",
+      "Does she live in Hue?",
+      "Is she live in Hue?"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Does + S + V nguyên mẫu.",
+     "explanation_en": "Does + S + base verb."
+    },
+    {
+     "type": "recognition",
+     "prompt": "\"Was the exam difficult?\" – \"Yes, ___.\"",
+     "options": [
+      "it was",
+      "it is",
+      "it did",
+      "was it"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Trả lời ngắn dùng lại was.",
+     "explanation_en": "Short answers repeat was."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (do / does) your parents live in the countryside?",
+     "answers": [
+      "Do"
+     ],
+     "explanation_vi": "Chủ ngữ số nhiều → Do.",
+     "explanation_en": "Plural subject → Do."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (is / are) the city centre crowded at night?",
+     "answers": [
+      "Is"
+     ],
+     "explanation_vi": "Chủ ngữ số ít với be → Is.",
+     "explanation_en": "Singular subject with be → Is."
+    },
+    {
+     "type": "fill",
+     "prompt": "Did you ___ (enjoy) your trip to Da Lat?",
+     "answers": [
+      "enjoy"
+     ],
+     "explanation_vi": "Sau did → động từ nguyên mẫu.",
+     "explanation_en": "After did → base verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (do / does) your school have a swimming pool?",
+     "answers": [
+      "Does"
+     ],
+     "explanation_vi": "Your school = it → Does.",
+     "explanation_en": "Your school = it → Does."
+    },
+    {
+     "type": "fill",
+     "prompt": "Does your sister ___ (speak) English well?",
+     "answers": [
+      "speak"
+     ],
+     "explanation_vi": "Sau does → nguyên mẫu.",
+     "explanation_en": "After does → base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "You like your job?",
+     "answers": [
+      "Do you like your job?"
+     ],
+     "explanation_vi": "Câu hỏi với động từ thường cần Do.",
+     "explanation_en": "A question with an ordinary verb needs Do."
+    },
+    {
+     "type": "correct",
+     "prompt": "Did you went to school yesterday?",
+     "answers": [
+      "Did you go to school yesterday?"
+     ],
+     "explanation_vi": "Sau did → nguyên mẫu go.",
+     "explanation_en": "After did → base form go."
+    },
+    {
+     "type": "correct",
+     "prompt": "Do your friend play sports?",
+     "answers": [
+      "Does your friend play sports?"
+     ],
+     "explanation_vi": "Your friend số ít → Does.",
+     "explanation_en": "Your friend is singular → Does."
+    },
+    {
+     "type": "correct",
+     "prompt": "Are your classmates friendly?",
+     "already_correct": true,
+     "answers": [
+      "Are your classmates friendly?"
+     ],
+     "explanation_vi": "Câu đã đúng: Are + chủ ngữ số nhiều.",
+     "explanation_en": "Already correct: Are + plural subject."
+    },
+    {
+     "type": "correct",
+     "prompt": "Is he work at the hospital?",
+     "answers": [
+      "Does he work at the hospital?",
+      "Is he working at the hospital?"
+     ],
+     "explanation_vi": "Động từ thường work cần Does.",
+     "explanation_en": "The ordinary verb work needs Does."
+    },
+    {
+     "type": "transform",
+     "prompt": "She is a nurse. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Is she a nurse?"
+     ],
+     "explanation_vi": "Đưa is lên trước chủ ngữ.",
+     "explanation_en": "Move is before the subject."
+    },
+    {
+     "type": "transform",
+     "prompt": "They live near the river. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Do they live near the river?"
+     ],
+     "explanation_vi": "Thêm Do, động từ giữ nguyên.",
+     "explanation_en": "Add Do; the verb stays the same."
+    },
+    {
+     "type": "transform",
+     "prompt": "He plays the guitar. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Does he play the guitar?"
+     ],
+     "explanation_vi": "Thêm Does, plays → play.",
+     "explanation_en": "Add Does, plays → play."
+    },
+    {
+     "type": "transform",
+     "prompt": "You watched the news last night. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Did you watch the news last night?"
+     ],
+     "explanation_vi": "Thêm Did, watched → watch.",
+     "explanation_en": "Add Did, watched → watch."
+    },
+    {
+     "type": "transform",
+     "prompt": "The weather was nice yesterday. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Was the weather nice yesterday?"
+     ],
+     "explanation_vi": "Đưa was lên trước chủ ngữ.",
+     "explanation_en": "Move was before the subject."
+    }
+   ],
+   "check": {
+    "prompt": "___ your teacher give you a lot of homework?",
+    "options": [
+     "Do",
+     "Is",
+     "Does",
+     "Are"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Wh- questions",
+   "name_vi": "Câu hỏi có từ để hỏi",
+   "focus": "Đặt từ để hỏi (what, where, when, why, how, who) trước cấu trúc câu hỏi Yes/No; dùng how often, how long, how much đúng nghĩa.",
+   "content_vi": "## A. Cấu trúc câu hỏi Wh-\nĐặt **từ để hỏi** ở đầu, rồi dùng thứ tự của câu hỏi Yes/No (be / do / does / did + chủ ngữ).\n\n*IELTS Speaking Part 1:* \"Where do you live?\" – \"What do you do?\" – \"Why did you choose your major?\"\n\n| Từ để hỏi | Hỏi về | Ví dụ |\n|---|---|---|\n| What | cái gì | What do you study? |\n| Where | ở đâu | Where is your hometown? |\n| When | khi nào | When did you start learning English? |\n| Why | tại sao | Why do you like it? |\n| Who | ai | Who do you live with? |\n\n**Không nói:** ✗ Where you live? → ✓ Where do you live?\n**Vì sao:** thiếu trợ động từ do.\n\n## B. Câu hỏi với How\n**How** kết hợp với từ khác để hỏi về cách thức, tần suất, thời gian, số lượng.\n\n*IELTS Speaking Part 1:* \"How often do you use public transport?\"\n\n| Cụm | Hỏi về | Ví dụ |\n|---|---|---|\n| How | cách thức | How do you get to work? |\n| How often | bao lâu một lần | How often do you exercise? |\n| How long | bao lâu (thời gian) | How long does the trip take? |\n| How many / How much | số lượng | How many people live there? |\n\n**Không nói:** ✗ How often you go swimming? → ✓ How often do you go swimming?\n**Vì sao:** sau cụm từ để hỏi vẫn cần do + chủ ngữ.\n\n**Mẹo lấy band:** Khi trả lời câu hỏi Why, thêm \"because...\" và một ví dụ — câu trả lời dài hơn, tự nhiên hơn.",
+   "content_en": "## A. Wh- question structure\nPut the **question word** first, then use Yes/No question order (be / do / does / did + subject).\n\n*IELTS Speaking Part 1:* \"Where do you live?\" – \"What do you do?\" – \"Why did you choose your major?\"\n\n| Question word | Asks about | Example |\n|---|---|---|\n| What | thing | What do you study? |\n| Where | place | Where is your hometown? |\n| When | time | When did you start learning English? |\n| Why | reason | Why do you like it? |\n| Who | person | Who do you live with? |\n\n**Don't say:** ✗ Where you live? → ✓ Where do you live?\n**Why:** the auxiliary do is missing.\n\n## B. Questions with How\n**How** combines with other words to ask about manner, frequency, length of time and amount.\n\n*IELTS Speaking Part 1:* \"How often do you use public transport?\"\n\n| Phrase | Asks about | Example |\n|---|---|---|\n| How | manner | How do you get to work? |\n| How often | frequency | How often do you exercise? |\n| How long | length of time | How long does the trip take? |\n| How many / How much | amount | How many people live there? |\n\n**Don't say:** ✗ How often you go swimming? → ✓ How often do you go swimming?\n**Why:** after the question phrase you still need do + subject.\n\n**Band tip:** When you answer a Why question, add \"because...\" and an example — your answer becomes longer and more natural.",
+   "high_band_examples": [
+    "Why do so many young people want to move to big cities?",
+    "How often should children use smartphones, and who should decide this?",
+    "What can individuals do to reduce plastic waste?",
+    "How long does it take to travel from your home to the city centre?"
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "___ do you live? – In Hai Phong.",
+     "options": [
+      "What",
+      "When",
+      "Where",
+      "Who"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Hỏi nơi chốn → Where.",
+     "explanation_en": "Asking about place → Where."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ do you go to the gym? – Three times a week.",
+     "options": [
+      "How often",
+      "How long",
+      "How much",
+      "When"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Hỏi tần suất → How often.",
+     "explanation_en": "Asking about frequency → How often."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which question is correct?",
+     "options": [
+      "What you do at weekends?",
+      "What do you do at weekends?",
+      "What you does at weekends?",
+      "What are you do at weekends?"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "What + do + S + V.",
+     "explanation_en": "What + do + S + verb."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ did you choose to study economics? – Because I like business.",
+     "options": [
+      "Who",
+      "Where",
+      "How",
+      "Why"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Trả lời bằng because → hỏi Why.",
+     "explanation_en": "The answer uses because → ask Why."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ people live in your city? – About two million.",
+     "options": [
+      "How much",
+      "How long",
+      "How many",
+      "How often"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "People đếm được → How many.",
+     "explanation_en": "People is countable → How many."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (where) did you go on holiday last year?",
+     "answers": [
+      "Where"
+     ],
+     "explanation_vi": "Hỏi nơi chốn → Where.",
+     "explanation_en": "Asking about place → Where."
+    },
+    {
+     "type": "fill",
+     "prompt": "How long ___ (do / does) the bus journey take?",
+     "answers": [
+      "does"
+     ],
+     "explanation_vi": "The bus journey = it → does.",
+     "explanation_en": "The bus journey = it → does."
+    },
+    {
+     "type": "fill",
+     "prompt": "What time ___ (do / does) your classes start?",
+     "answers": [
+      "do"
+     ],
+     "explanation_vi": "Your classes số nhiều → do.",
+     "explanation_en": "Your classes is plural → do."
+    },
+    {
+     "type": "fill",
+     "prompt": "Who ___ (do / does) you live with?",
+     "answers": [
+      "do"
+     ],
+     "explanation_vi": "Chủ ngữ you → do.",
+     "explanation_en": "Subject you → do."
+    },
+    {
+     "type": "fill",
+     "prompt": "When did your family ___ (move) to Hanoi?",
+     "answers": [
+      "move"
+     ],
+     "explanation_vi": "Sau did → nguyên mẫu.",
+     "explanation_en": "After did → base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "Where you work?",
+     "answers": [
+      "Where do you work?"
+     ],
+     "explanation_vi": "Thiếu trợ động từ do.",
+     "explanation_en": "The auxiliary do is missing."
+    },
+    {
+     "type": "correct",
+     "prompt": "What does your father does?",
+     "answers": [
+      "What does your father do?"
+     ],
+     "explanation_vi": "Sau does → nguyên mẫu do.",
+     "explanation_en": "After does → base form do."
+    },
+    {
+     "type": "correct",
+     "prompt": "How much books do you read a year?",
+     "answers": [
+      "How many books do you read a year?"
+     ],
+     "explanation_vi": "Books đếm được → How many.",
+     "explanation_en": "Books is countable → How many."
+    },
+    {
+     "type": "correct",
+     "prompt": "Why did you decide to learn English?",
+     "already_correct": true,
+     "answers": [
+      "Why did you decide to learn English?"
+     ],
+     "explanation_vi": "Câu đã đúng: Why + did + S + V nguyên mẫu.",
+     "explanation_en": "Already correct: Why + did + S + base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "When you started university?",
+     "answers": [
+      "When did you start university?"
+     ],
+     "explanation_vi": "Quá khứ → When did + S + V nguyên mẫu.",
+     "explanation_en": "Past → When did + S + base verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "I live in Nha Trang. (→ câu hỏi với Where, hỏi người nghe: you)",
+     "answers": [
+      "Where do you live?"
+     ],
+     "explanation_vi": "Hỏi nơi chốn: Where + do + you + V.",
+     "explanation_en": "Place question: Where + do + you + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "She studies medicine. (→ câu hỏi với What)",
+     "answers": [
+      "What does she study?"
+     ],
+     "explanation_vi": "What + does + S + V.",
+     "explanation_en": "What + does + S + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "They visited Hue in 2020. (→ câu hỏi với When)",
+     "answers": [
+      "When did they visit Hue?"
+     ],
+     "explanation_vi": "When + did + S + V nguyên mẫu.",
+     "explanation_en": "When + did + S + base verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "He goes jogging every day. (→ câu hỏi với How often)",
+     "answers": [
+      "How often does he go jogging?"
+     ],
+     "explanation_vi": "How often + does + S + V.",
+     "explanation_en": "How often + does + S + verb."
+    },
+    {
+     "type": "transform",
+     "prompt": "We go to work by bus. (→ câu hỏi với How)",
+     "answers": [
+      "How do you go to work?",
+      "How do you get to work?"
+     ],
+     "explanation_vi": "How + do + S + V; đổi we → you khi hỏi.",
+     "explanation_en": "How + do + S + verb; we becomes you in the question."
+    }
+   ],
+   "check": {
+    "prompt": "___ does the course cost? – Five million dong.",
+    "options": [
+     "How many",
+     "How much",
+     "How often",
+     "How long"
+    ],
+    "answer": 1
+   }
+  }
+ ]
+}

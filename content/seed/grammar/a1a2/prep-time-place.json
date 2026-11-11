@@ -1,0 +1,480 @@
+{
+ "slug": "prep-time-place",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "In, on, at for time",
+   "name_vi": "In, on, at chỉ thời gian",
+   "focus": "Dùng at cho giờ, on cho ngày, in cho tháng, năm, mùa và buổi trong ngày.",
+   "content_vi": "## A. At, on, in — từ nhỏ đến lớn\nBa giới từ chỉ thời gian đi từ **điểm nhỏ** (at) đến **khoảng lớn** (in).\n\n*IELTS Speaking:* \"I usually get up at six, and on Sundays I visit my grandparents. I was born in 2001.\"\n\n| Giới từ | Dùng với | Ví dụ |\n|---|---|---|\n| at | giờ, thời điểm | at 7 o'clock, at noon, at night, at the weekend (Mỹ: on the weekend) |\n| on | ngày, thứ, ngày tháng | on Monday, on 2 September, on my birthday |\n| in | tháng, năm, mùa, thế kỷ, buổi | in May, in 2020, in summer, in the morning |\n\n**Không nói:** ✗ in Monday → ✓ on Monday\n**Vì sao:** thứ trong tuần dùng on.\n\n## B. Trường hợp đặc biệt\nCó cụm cố định cần nhớ, và có trường hợp **không dùng giới từ**.\n\n*IELTS Writing Task 1:* \"Sales rose in the first quarter and reached a peak in 2019.\"\n\n| Cụm | Ví dụ |\n|---|---|\n| in the morning / afternoon / evening | in the evening |\n| at night | at night (không nói in the night) |\n| on + buổi của ngày cụ thể | on Monday morning |\n| không giới từ trước next, last, this, every | next week, last year, every day |\n\n**Không nói:** ✗ I met him in last week. → ✓ I met him last week.\n**Vì sao:** trước last không dùng giới từ.\n\n**Mẹo lấy band:** Writing Task 1 luôn dùng in + năm (in 2010) và between ... and ... (between 2010 and 2020) — viết đúng giúp mô tả số liệu rõ ràng.",
+   "content_en": "## A. At, on, in — from small to big\nThese three time prepositions go from a **small point** (at) to a **large period** (in).\n\n*IELTS Speaking:* \"I usually get up at six, and on Sundays I visit my grandparents. I was born in 2001.\"\n\n| Preposition | Used with | Example |\n|---|---|---|\n| at | clock times, points | at 7 o'clock, at noon, at night, at the weekend (US: on the weekend) |\n| on | days, dates | on Monday, on 2 September, on my birthday |\n| in | months, years, seasons, centuries, parts of the day | in May, in 2020, in summer, in the morning |\n\n**Don't say:** ✗ in Monday → ✓ on Monday\n**Why:** days of the week take on.\n\n## B. Special cases\nSome fixed phrases need to be learnt, and some time words take **no preposition**.\n\n*IELTS Writing Task 1:* \"Sales rose in the first quarter and reached a peak in 2019.\"\n\n| Phrase | Example |\n|---|---|\n| in the morning / afternoon / evening | in the evening |\n| at night | at night (not in the night) |\n| on + part of a named day | on Monday morning |\n| no preposition before next, last, this, every | next week, last year, every day |\n\n**Don't say:** ✗ I met him in last week. → ✓ I met him last week.\n**Why:** no preposition before last.\n\n**Band tip:** Writing Task 1 always uses in + year (in 2010) and between ... and ... (between 2010 and 2020) — correct use makes your data description clear.",
+   "high_band_examples": [
+    "The number of visitors peaked in 2018 and then fell sharply in the following year.",
+    "Most offices in Vietnam close at five, but traffic stays heavy until late in the evening.",
+    "Many students feel stressed in the weeks before their exams.",
+    "On national holidays, the city centre is closed to cars."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "The lecture starts ___ 8:30.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "by"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Giờ cụ thể → at.",
+     "explanation_en": "Clock time → at."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I was born ___ 1999.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "—"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Năm → in.",
+     "explanation_en": "Year → in."
+    },
+    {
+     "type": "recognition",
+     "prompt": "We have an English class ___ Tuesday.",
+     "options": [
+      "in",
+      "at",
+      "—",
+      "on"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Thứ trong tuần → on.",
+     "explanation_en": "Day of the week → on."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The city is very hot ___ summer.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "—"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Mùa → in.",
+     "explanation_en": "Season → in."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I will finish the report ___.",
+     "options": [
+      "in next week",
+      "on next week",
+      "next week",
+      "at next week"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Trước next không dùng giới từ.",
+     "explanation_en": "No preposition before next."
+    },
+    {
+     "type": "fill",
+     "prompt": "Many people go shopping ___ (in / on / at) the weekend.",
+     "answers": [
+      "at",
+      "on"
+     ],
+     "explanation_vi": "Anh-Anh: at the weekend; Anh-Mỹ: on the weekend.",
+     "explanation_en": "British: at the weekend; American: on the weekend."
+    },
+    {
+     "type": "fill",
+     "prompt": "Vietnam's National Day is ___ (in / on / at) 2 September.",
+     "answers": [
+      "on"
+     ],
+     "explanation_vi": "Ngày tháng → on.",
+     "explanation_en": "Date → on."
+    },
+    {
+     "type": "fill",
+     "prompt": "I usually study ___ (in / on / at) the evening.",
+     "answers": [
+      "in"
+     ],
+     "explanation_vi": "Buổi trong ngày → in the evening.",
+     "explanation_en": "Part of the day → in the evening."
+    },
+    {
+     "type": "fill",
+     "prompt": "It is not safe to walk alone there ___ (in / on / at) night.",
+     "answers": [
+      "at"
+     ],
+     "explanation_vi": "Cụm cố định: at night.",
+     "explanation_en": "Fixed phrase: at night."
+    },
+    {
+     "type": "fill",
+     "prompt": "Prices increased sharply ___ (in / on / at) March.",
+     "answers": [
+      "in"
+     ],
+     "explanation_vi": "Tháng → in.",
+     "explanation_en": "Month → in."
+    },
+    {
+     "type": "correct",
+     "prompt": "The shop opens in 9 o'clock.",
+     "answers": [
+      "The shop opens at 9 o'clock."
+     ],
+     "explanation_vi": "Giờ → at.",
+     "explanation_en": "Clock time → at."
+    },
+    {
+     "type": "correct",
+     "prompt": "We met on 2015.",
+     "answers": [
+      "We met in 2015."
+     ],
+     "explanation_vi": "Năm → in.",
+     "explanation_en": "Year → in."
+    },
+    {
+     "type": "correct",
+     "prompt": "I go to the gym at Monday and Friday.",
+     "answers": [
+      "I go to the gym on Monday and Friday."
+     ],
+     "explanation_vi": "Thứ trong tuần → on.",
+     "explanation_en": "Days of the week → on."
+    },
+    {
+     "type": "correct",
+     "prompt": "We have a meeting on Friday morning.",
+     "already_correct": true,
+     "answers": [
+      "We have a meeting on Friday morning."
+     ],
+     "explanation_vi": "Câu đã đúng: buổi của một ngày cụ thể dùng on.",
+     "explanation_en": "Already correct: a part of a named day takes on."
+    },
+    {
+     "type": "correct",
+     "prompt": "She visited Hue in last summer.",
+     "answers": [
+      "She visited Hue last summer."
+     ],
+     "explanation_vi": "Trước last không dùng giới từ.",
+     "explanation_en": "No preposition before last."
+    },
+    {
+     "type": "transform",
+     "prompt": "The exam is at 9 am. (→ đổi thành ngày: 15 June)",
+     "answers": [
+      "The exam is on 15 June."
+     ],
+     "explanation_vi": "Ngày tháng → on.",
+     "explanation_en": "Date → on."
+    },
+    {
+     "type": "transform",
+     "prompt": "I play football on Sundays. (→ đổi thành buổi: the afternoon)",
+     "answers": [
+      "I play football in the afternoon."
+     ],
+     "explanation_vi": "Buổi trong ngày → in.",
+     "explanation_en": "Part of the day → in."
+    },
+    {
+     "type": "transform",
+     "prompt": "The festival is in March. (→ đổi thành: next month)",
+     "answers": [
+      "The festival is next month."
+     ],
+     "explanation_vi": "Trước next bỏ giới từ.",
+     "explanation_en": "Drop the preposition before next."
+    },
+    {
+     "type": "transform",
+     "prompt": "I moved to Hanoi in May. (→ đổi thành năm: 2019)",
+     "answers": [
+      "I moved to Hanoi in 2019."
+     ],
+     "explanation_vi": "Năm vẫn dùng in.",
+     "explanation_en": "Years also take in."
+    },
+    {
+     "type": "transform",
+     "prompt": "The bus leaves in the morning. (→ đổi thành giờ: 6:15)",
+     "answers": [
+      "The bus leaves at 6:15."
+     ],
+     "explanation_vi": "Giờ → at.",
+     "explanation_en": "Clock time → at."
+    }
+   ],
+   "check": {
+    "prompt": "The population of the city doubled ___ the 20th century.",
+    "options": [
+     "at",
+     "on",
+     "in",
+     "—"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "In, on, at for place",
+   "name_vi": "In, on, at chỉ nơi chốn",
+   "focus": "Dùng in cho không gian bao quanh (thành phố, phòng), on cho bề mặt (tường, tầng, đường), at cho một điểm (bến xe, trường).",
+   "content_vi": "## A. In, on, at cho nơi chốn\n**In** = ở bên trong một không gian. **On** = trên bề mặt hoặc một đường. **At** = tại một điểm, một địa chỉ hoặc nơi diễn ra hoạt động.\n\n*IELTS Speaking:* \"I live in Da Nang, in a flat on the fifth floor. I work at a hotel near the beach.\"\n\n| Giới từ | Dùng với | Ví dụ |\n|---|---|---|\n| in | thành phố, nước, phòng, hộp | in Vietnam, in the kitchen |\n| on | bề mặt, tầng, đường, phương tiện lớn | on the wall, on the second floor, on the bus |\n| at | điểm, địa chỉ có số, sự kiện | at the station, at 25 Le Loi Street, at a party |\n\n**Không nói:** ✗ I live at Hanoi. → ✓ I live in Hanoi.\n**Vì sao:** thành phố là không gian lớn → in.\n\n## B. Cụm cố định hay gặp\nNhiều cụm cần học thuộc vì không theo quy tắc trên.\n\n*IELTS Writing Task 2:* \"Children who spend too long on the internet may have problems at school.\"\n\n| Cụm | Ví dụ |\n|---|---|\n| at home / at work / at school / at university | She is at work. |\n| in hospital / in bed / in the city centre | He is in hospital. |\n| on the internet / on TV / on the left | I saw it on TV. |\n| in a car / in a taxi | We went in a taxi. |\n\n**Không nói:** ✗ I study in the internet. → ✓ I study on the internet.\n**Vì sao:** cụm cố định là on the internet.\n\n**Mẹo lấy band:** Writing Task 1 bản đồ hay dùng in the north of, on the left of, next to — dùng chính xác để mô tả vị trí rõ ràng.",
+   "content_en": "## A. In, on, at for place\n**In** = inside a space. **On** = on a surface or a line. **At** = at a point, an address or a place where an activity happens.\n\n*IELTS Speaking:* \"I live in Da Nang, in a flat on the fifth floor. I work at a hotel near the beach.\"\n\n| Preposition | Used with | Example |\n|---|---|---|\n| in | cities, countries, rooms, boxes | in Vietnam, in the kitchen |\n| on | surfaces, floors, streets, large transport | on the wall, on the second floor, on the bus |\n| at | points, numbered addresses, events | at the station, at 25 Le Loi Street, at a party |\n\n**Don't say:** ✗ I live at Hanoi. → ✓ I live in Hanoi.\n**Why:** a city is a large space → in.\n\n## B. Common fixed phrases\nMany phrases must be learnt because they do not follow the rules above.\n\n*IELTS Writing Task 2:* \"Children who spend too long on the internet may have problems at school.\"\n\n| Phrase | Example |\n|---|---|\n| at home / at work / at school / at university | She is at work. |\n| in hospital / in bed / in the city centre | He is in hospital. |\n| on the internet / on TV / on the left | I saw it on TV. |\n| in a car / in a taxi | We went in a taxi. |\n\n**Don't say:** ✗ I study in the internet. → ✓ I study on the internet.\n**Why:** the fixed phrase is on the internet.\n\n**Band tip:** Writing Task 1 maps often use in the north of, on the left of, next to — use them accurately to describe locations clearly.",
+   "high_band_examples": [
+    "In the north of the town, a new hospital was built on the site of an old factory.",
+    "Many young people spend several hours a day on social media.",
+    "I would rather work at home than sit in traffic for two hours.",
+    "Most of the city's museums are located in the city centre, on the east bank of the river."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My uncle lives ___ Can Tho.",
+     "options": [
+      "at",
+      "on",
+      "in",
+      "to"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Thành phố → in.",
+     "explanation_en": "City → in."
+    },
+    {
+     "type": "recognition",
+     "prompt": "There is a big map ___ the wall of our classroom.",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "into"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Bề mặt tường → on.",
+     "explanation_en": "Surface of a wall → on."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I will meet you ___ the bus station.",
+     "options": [
+      "on",
+      "in",
+      "to",
+      "at"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Một điểm hẹn → at.",
+     "explanation_en": "A meeting point → at."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Our office is ___ the third floor.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "—"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Tầng → on.",
+     "explanation_en": "Floor → on."
+    },
+    {
+     "type": "recognition",
+     "prompt": "My father is not here. He is ___ work.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "to"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Cụm cố định: at work.",
+     "explanation_en": "Fixed phrase: at work."
+    },
+    {
+     "type": "fill",
+     "prompt": "I read about the new metro line ___ (in / on / at) the internet.",
+     "answers": [
+      "on"
+     ],
+     "explanation_vi": "Cụm cố định: on the internet.",
+     "explanation_en": "Fixed phrase: on the internet."
+    },
+    {
+     "type": "fill",
+     "prompt": "She keeps her passport ___ (in / on / at) a small box.",
+     "answers": [
+      "in"
+     ],
+     "explanation_vi": "Bên trong hộp → in.",
+     "explanation_en": "Inside a box → in."
+    },
+    {
+     "type": "fill",
+     "prompt": "We stayed ___ (in / on / at) home because of the storm.",
+     "answers": [
+      "at"
+     ],
+     "explanation_vi": "Cụm cố định: at home.",
+     "explanation_en": "Fixed phrase: at home."
+    },
+    {
+     "type": "fill",
+     "prompt": "The hotel is ___ (in / on / at) 12 Tran Phu Street.",
+     "answers": [
+      "at"
+     ],
+     "explanation_vi": "Địa chỉ có số nhà → at.",
+     "explanation_en": "Numbered address → at."
+    },
+    {
+     "type": "fill",
+     "prompt": "My grandmother has been ___ (in / on / at) hospital for a week.",
+     "answers": [
+      "in"
+     ],
+     "explanation_vi": "Cụm cố định: in hospital.",
+     "explanation_en": "Fixed phrase: in hospital."
+    },
+    {
+     "type": "correct",
+     "prompt": "I met my wife on a party.",
+     "answers": [
+      "I met my wife at a party."
+     ],
+     "explanation_vi": "Sự kiện → at.",
+     "explanation_en": "Event → at."
+    },
+    {
+     "type": "correct",
+     "prompt": "There are a lot of tourists at Vietnam in summer.",
+     "answers": [
+      "There are a lot of tourists in Vietnam in summer."
+     ],
+     "explanation_vi": "Tên nước → in.",
+     "explanation_en": "Country → in."
+    },
+    {
+     "type": "correct",
+     "prompt": "The children are playing at the garden.",
+     "answers": [
+      "The children are playing in the garden."
+     ],
+     "explanation_vi": "Bên trong khu vườn → in.",
+     "explanation_en": "Inside a garden → in."
+    },
+    {
+     "type": "correct",
+     "prompt": "We watched the football match on TV.",
+     "already_correct": true,
+     "answers": [
+      "We watched the football match on TV."
+     ],
+     "explanation_vi": "Câu đã đúng: cụm cố định on TV.",
+     "explanation_en": "Already correct: fixed phrase on TV."
+    },
+    {
+     "type": "correct",
+     "prompt": "She is studying in university now.",
+     "answers": [
+      "She is studying at university now."
+     ],
+     "explanation_vi": "Cụm cố định: at university.",
+     "explanation_en": "Fixed phrase: at university."
+    },
+    {
+     "type": "transform",
+     "prompt": "The keys are in the bag. (→ đổi vị trí: the table)",
+     "answers": [
+      "The keys are on the table."
+     ],
+     "explanation_vi": "Bề mặt bàn → on.",
+     "explanation_en": "Table surface → on."
+    },
+    {
+     "type": "transform",
+     "prompt": "I live in Hue. (→ đổi thành địa chỉ: 5 Le Loi Street)",
+     "answers": [
+      "I live at 5 Le Loi Street."
+     ],
+     "explanation_vi": "Địa chỉ có số → at.",
+     "explanation_en": "Numbered address → at."
+    },
+    {
+     "type": "transform",
+     "prompt": "He is at the office. (→ đổi thành: hospital, đang nằm viện)",
+     "answers": [
+      "He is in hospital."
+     ],
+     "explanation_vi": "Nằm viện → in hospital.",
+     "explanation_en": "As a patient → in hospital."
+    },
+    {
+     "type": "transform",
+     "prompt": "We waited at the airport. (→ đổi thành: the car)",
+     "answers": [
+      "We waited in the car."
+     ],
+     "explanation_vi": "Bên trong ô tô → in.",
+     "explanation_en": "Inside a car → in."
+    },
+    {
+     "type": "transform",
+     "prompt": "My flat is in the city centre. (→ đổi thành: the tenth floor)",
+     "answers": [
+      "My flat is on the tenth floor."
+     ],
+     "explanation_vi": "Tầng → on.",
+     "explanation_en": "Floor → on."
+    }
+   ],
+   "check": {
+    "prompt": "Please look at the chart ___ page 12.",
+    "options": [
+     "in",
+     "on",
+     "at",
+     "into"
+    ],
+    "answer": 1
+   }
+  }
+ ]
+}

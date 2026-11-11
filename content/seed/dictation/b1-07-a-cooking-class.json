@@ -1,0 +1,87 @@
+{
+  "title": "A cooking class",
+  "title_vi": "Lớp học nấu ăn",
+  "cefr": "B1",
+  "topic": "food",
+  "sentences": [
+    {
+      "text": "Welcome to tonight's cooking class, where we will make fresh spring rolls.",
+      "blanks": [
+        3,
+        4,
+        10,
+        11
+      ],
+      "vi": "Chào mừng các bạn đến lớp nấu ăn tối nay, chúng ta sẽ làm gỏi cuốn."
+    },
+    {
+      "text": "Please wash your hands and put on the apron next to your station.",
+      "blanks": [
+        1,
+        3,
+        8,
+        12
+      ],
+      "vi": "Các bạn hãy rửa tay và đeo tạp dề để cạnh bàn nấu của mình."
+    },
+    {
+      "text": "On your table, you will find rice paper, prawns, herbs and noodles.",
+      "blanks": [
+        2,
+        6,
+        8,
+        9
+      ],
+      "vi": "Trên bàn, các bạn sẽ thấy bánh tráng, tôm, rau thơm và bún."
+    },
+    {
+      "text": "First, dip the rice paper in warm water for just a few seconds.",
+      "blanks": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "vi": "Đầu tiên, nhúng bánh tráng vào nước ấm chỉ vài giây thôi."
+    },
+    {
+      "text": "Then place 3 prawns and some herbs in the middle.",
+      "blanks": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "vi": "Sau đó đặt 3 con tôm và ít rau thơm vào giữa."
+    },
+    {
+      "text": "Roll it tightly, but be careful not to tear the paper.",
+      "blanks": [
+        0,
+        2,
+        5,
+        8
+      ],
+      "vi": "Cuốn thật chặt tay nhưng cẩn thận đừng làm rách bánh."
+    },
+    {
+      "text": "While the rolls rest, we will prepare a peanut sauce together.",
+      "blanks": [
+        3,
+        6,
+        8,
+        9
+      ],
+      "vi": "Trong lúc chờ, chúng ta sẽ cùng làm nước chấm đậu phộng."
+    },
+    {
+      "text": "At the end, you can take your rolls home in a box.",
+      "blanks": [
+        5,
+        8,
+        11
+      ],
+      "vi": "Cuối buổi, các bạn có thể mang gỏi cuốn về nhà trong hộp."
+    }
+  ]
+}

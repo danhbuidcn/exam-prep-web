@@ -1,0 +1,87 @@
+{
+  "title": "Joining a sports centre",
+  "title_vi": "Đăng ký trung tâm thể thao",
+  "cefr": "B1",
+  "topic": "sports",
+  "sentences": [
+    {
+      "text": "I'd like some information about joining the new sports centre.",
+      "blanks": [
+        3,
+        5,
+        8,
+        9
+      ],
+      "vi": "Tôi muốn hỏi thông tin về việc đăng ký ở trung tâm thể thao mới."
+    },
+    {
+      "text": "We have a swimming pool, a gym and four tennis courts.",
+      "blanks": [
+        3,
+        4,
+        6,
+        9
+      ],
+      "vi": "Chúng tôi có hồ bơi, phòng tập và bốn sân quần vợt."
+    },
+    {
+      "text": "Standard membership costs 35 dollars a month and includes the gym.",
+      "blanks": [
+        0,
+        1,
+        3,
+        10
+      ],
+      "vi": "Gói hội viên tiêu chuẩn giá 35 đô một tháng, đã gồm phòng tập."
+    },
+    {
+      "text": "If you want to use the pool as well, it's an extra ten dollars.",
+      "blanks": [
+        6,
+        11,
+        12
+      ],
+      "vi": "Nếu bạn muốn dùng cả hồ bơi thì trả thêm mười đô."
+    },
+    {
+      "text": "The centre is open from six in the morning until ten at night.",
+      "blanks": [
+        3,
+        5,
+        12
+      ],
+      "vi": "Trung tâm mở cửa từ sáu giờ sáng đến mười giờ tối."
+    },
+    {
+      "text": "Tennis courts must be booked at least 2 days in advance.",
+      "blanks": [
+        0,
+        4,
+        7,
+        8,
+        10
+      ],
+      "vi": "Sân quần vợt phải đặt trước ít nhất 2 ngày."
+    },
+    {
+      "text": "New members get a free session with a personal trainer.",
+      "blanks": [
+        4,
+        5,
+        8,
+        9
+      ],
+      "vi": "Hội viên mới được một buổi tập miễn phí với huấn luyện viên cá nhân."
+    },
+    {
+      "text": "Please bring a photo and proof of your address when you sign up.",
+      "blanks": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "vi": "Khi đăng ký, vui lòng mang theo ảnh và giấy tờ chứng minh địa chỉ."
+    }
+  ]
+}

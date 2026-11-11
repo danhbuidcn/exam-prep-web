@@ -1,0 +1,76 @@
+{
+  "title": "My family",
+  "title_vi": "Gia đình tôi",
+  "cefr": "A1",
+  "topic": "family",
+  "sentences": [
+    {
+      "text": "There are 5 people in my family.",
+      "blanks": [
+        2,
+        3,
+        6
+      ],
+      "vi": "Gia đình tôi có 5 người."
+    },
+    {
+      "text": "My father is a doctor.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Bố tôi là bác sĩ."
+    },
+    {
+      "text": "My mother works at a bank.",
+      "blanks": [
+        1,
+        2,
+        5
+      ],
+      "vi": "Mẹ tôi làm ở ngân hàng."
+    },
+    {
+      "text": "I have one brother and one sister.",
+      "blanks": [
+        3,
+        6
+      ],
+      "vi": "Tôi có một em trai và một chị gái."
+    },
+    {
+      "text": "My brother is 12 years old.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Em trai tôi 12 tuổi."
+    },
+    {
+      "text": "We eat dinner together every evening.",
+      "blanks": [
+        1,
+        2,
+        5
+      ],
+      "vi": "Tối nào cả nhà cũng ăn cơm cùng nhau."
+    },
+    {
+      "text": "My grandmother lives with us.",
+      "blanks": [
+        1,
+        2
+      ],
+      "vi": "Bà tôi sống cùng chúng tôi."
+    },
+    {
+      "text": "I love my family very much.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Tôi rất yêu gia đình mình."
+    }
+  ]
+}

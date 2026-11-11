@@ -26,11 +26,12 @@ export async function awardXp(
   ctx: UserContext,
   kind: XpKind,
   ref?: string,
+  amount: number = XP[kind],
 ): Promise<{ total: number; level: number; newBadges: string[] }> {
   const { db: client, userId } = ctx;
   const { error: xpError } = await client
     .from("xp_events")
-    .insert({ user_id: userId, kind, amount: XP[kind], ref: ref ?? null });
+    .insert({ user_id: userId, kind, amount, ref: ref ?? null });
   if (xpError) throw xpError;
 
   const profile = await readProfile(ctx);

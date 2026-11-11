@@ -1,0 +1,76 @@
+{
+  "title": "Going to work",
+  "title_vi": "Đi làm",
+  "cefr": "A1",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "I get up at six o'clock.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Tôi dậy lúc sáu giờ."
+    },
+    {
+      "text": "I take the bus to work.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Tôi đi làm bằng xe buýt."
+    },
+    {
+      "text": "The bus is often late.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Xe buýt hay đến muộn."
+    },
+    {
+      "text": "My office is near the river.",
+      "blanks": [
+        1,
+        5
+      ],
+      "vi": "Văn phòng tôi ở gần sông."
+    },
+    {
+      "text": "I start work at eight thirty.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Tôi bắt đầu làm việc lúc tám giờ rưỡi."
+    },
+    {
+      "text": "I have lunch with my colleagues.",
+      "blanks": [
+        2,
+        5
+      ],
+      "vi": "Tôi ăn trưa với đồng nghiệp."
+    },
+    {
+      "text": "There are 20 desks in our room.",
+      "blanks": [
+        2,
+        3,
+        6
+      ],
+      "vi": "Phòng chúng tôi có 20 cái bàn."
+    },
+    {
+      "text": "I finish work at five o'clock.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Tôi tan làm lúc năm giờ."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Signing up for a course",
+  "title_vi": "Đăng ký khóa học",
+  "cefr": "B1",
+  "topic": "education",
+  "sentences": [
+    {
+      "text": "I'm calling to ask about your evening English courses for adults.",
+      "blanks": [
+        1,
+        6,
+        8
+      ],
+      "vi": "Tôi gọi để hỏi về các khóa tiếng Anh buổi tối dành cho người lớn."
+    },
+    {
+      "text": "Our IELTS preparation course starts on the first of March.",
+      "blanks": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "vi": "Khóa luyện thi IELTS của chúng tôi khai giảng vào ngày mùng một tháng Ba."
+    },
+    {
+      "text": "Classes are on Mondays and Wednesdays from six thirty to eight thirty.",
+      "blanks": [
+        3,
+        5,
+        10
+      ],
+      "vi": "Lớp học vào thứ Hai và thứ Tư, từ sáu rưỡi đến tám rưỡi tối."
+    },
+    {
+      "text": "Each class has a maximum of 15 students, so places are limited.",
+      "blanks": [
+        1,
+        4,
+        6,
+        7,
+        11
+      ],
+      "vi": "Mỗi lớp có tối đa 15 học viên nên số chỗ có hạn."
+    },
+    {
+      "text": "Before you join, you need to take a short placement test online.",
+      "blanks": [
+        2,
+        9,
+        10
+      ],
+      "vi": "Trước khi vào học, bạn cần làm một bài kiểm tra xếp lớp ngắn trên mạng."
+    },
+    {
+      "text": "The course fee is 90 dollars a month, including all materials.",
+      "blanks": [
+        1,
+        2,
+        4,
+        10
+      ],
+      "vi": "Học phí là 90 đô một tháng, đã bao gồm toàn bộ tài liệu."
+    },
+    {
+      "text": "Students also get free access to our library and speaking club.",
+      "blanks": [
+        3,
+        4,
+        7,
+        10
+      ],
+      "vi": "Học viên còn được dùng miễn phí thư viện và câu lạc bộ nói của trung tâm."
+    },
+    {
+      "text": "You can register on our website or visit the office in person.",
+      "blanks": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "vi": "Bạn có thể đăng ký trên trang web hoặc đến văn phòng trực tiếp."
+    }
+  ]
+}

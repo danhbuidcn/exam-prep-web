@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import { ConflictError, NotFoundError } from "@exam-prep/core";
+import { ConflictError, ImportTooLargeError, NotFoundError } from "@exam-prep/core";
 import { ZodError } from "zod";
 
 export type ErrorCode = "unauthorized" | "validation_error" | "not_found" | "conflict" | "internal";
@@ -20,6 +20,7 @@ export function onError(err: Error, c: Context) {
   if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, STATUS[err.code]);
   if (err instanceof NotFoundError) return c.json({ error: { code: "not_found", message: err.message } }, 404);
   if (err instanceof ConflictError) return c.json({ error: { code: "conflict", message: err.message } }, 409);
+  if (err instanceof ImportTooLargeError) return c.json({ error: { code: "validation_error", message: err.message } }, 400);
   if (err instanceof ZodError) {
     const message = err.issues.map((i) => i.message).join("; ");
     return c.json({ error: { code: "validation_error", message } }, 400);

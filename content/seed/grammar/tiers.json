@@ -1,0 +1,446 @@
+{
+ "_note": "Tier and topic list (F4). `lessons` = number of ready lessons; topics with 0 are 'Sắp có'. Lesson files: content/seed/grammar/<tier>/<topic>.json",
+ "tiers": [
+  {
+   "code": "a1a2",
+   "name_en": "A1–A2",
+   "name_vi": "A1–A2",
+   "band_label": "< 4.0",
+   "sets": 4,
+   "topics": [
+    {
+     "slug": "to-be",
+     "name_en": "To be & There is/are",
+     "name_vi": "Động từ to be",
+     "lessons": 3,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "present-simple",
+     "name_en": "Present Simple",
+     "name_vi": "Hiện tại đơn",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "present-continuous",
+     "name_en": "Present Continuous",
+     "name_vi": "Hiện tại tiếp diễn",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "past-simple",
+     "name_en": "Past Simple",
+     "name_vi": "Quá khứ đơn",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "nouns",
+     "name_en": "Nouns & Plurals",
+     "name_vi": "Danh từ số nhiều",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "articles-basic",
+     "name_en": "Articles",
+     "name_vi": "Mạo từ",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "pronouns",
+     "name_en": "Pronouns & Possessives",
+     "name_vi": "Đại từ, sở hữu",
+     "lessons": 2,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "can",
+     "name_en": "Can/Can't",
+     "name_vi": "Can / Can't",
+     "lessons": 2,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "prep-time-place",
+     "name_en": "Prepositions of Time & Place",
+     "name_vi": "Giới từ thời gian, nơi chốn",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "questions",
+     "name_en": "Question Forms",
+     "name_vi": "Câu hỏi",
+     "lessons": 2,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "comparatives",
+     "name_en": "Comparatives & Superlatives",
+     "name_vi": "So sánh",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "going-to-will",
+     "name_en": "Going to & Will",
+     "name_vi": "Going to và Will",
+     "lessons": 2,
+     "skills": [
+      "speaking"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "foundation",
+   "name_en": "Foundation",
+   "name_vi": "Nền tảng",
+   "band_label": "4.0–6.0",
+   "sets": 7,
+   "topics": [
+    {
+     "slug": "present-tenses",
+     "name_en": "Present Tenses",
+     "name_vi": "Các thì hiện tại",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "past-tenses",
+     "name_en": "Past Tenses",
+     "name_vi": "Các thì quá khứ",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "present-perfect",
+     "name_en": "Present Perfect",
+     "name_vi": "Hiện tại hoàn thành",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "countable",
+     "name_en": "Countable & Uncountable",
+     "name_vi": "Đếm được, không đếm được",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "articles",
+     "name_en": "Articles & Determiners",
+     "name_vi": "Mạo từ, từ hạn định",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "adj-adv",
+     "name_en": "Adjectives & Adverbs",
+     "name_vi": "Tính từ, trạng từ",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "sva",
+     "name_en": "Subject–Verb Agreement",
+     "name_vi": "Hoà hợp chủ ngữ – động từ",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "passive",
+     "name_en": "Passive Voice",
+     "name_vi": "Câu bị động",
+     "lessons": 3,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "sentence-types",
+     "name_en": "Sentence Types & Punctuation",
+     "name_vi": "Loại câu, dấu câu",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "verb-forms",
+     "name_en": "Verb Forms",
+     "name_vi": "Dạng động từ",
+     "lessons": 2,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "developing",
+   "name_en": "Developing",
+   "name_vi": "Phát triển",
+   "band_label": "6.5–7",
+   "sets": 5,
+   "topics": [
+    {
+     "slug": "future",
+     "name_en": "Future Tenses",
+     "name_vi": "Các thì tương lai",
+     "lessons": 0,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "past-perfect",
+     "name_en": "Past Perfect",
+     "name_vi": "Quá khứ hoàn thành",
+     "lessons": 0,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "modal-ability",
+     "name_en": "Modals: Ability",
+     "name_vi": "Động từ khuyết thiếu: khả năng",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "modal-obligation",
+     "name_en": "Modals: Obligation",
+     "name_vi": "Động từ khuyết thiếu: bắt buộc",
+     "lessons": 0,
+     "skills": [
+      "w2"
+     ]
+    },
+    {
+     "slug": "conditionals",
+     "name_en": "Conditionals",
+     "name_vi": "Câu điều kiện",
+     "lessons": 1,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "verb-patterns",
+     "name_en": "Verb Patterns",
+     "name_vi": "Mẫu động từ",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "relative",
+     "name_en": "Relative Clauses",
+     "name_vi": "Mệnh đề quan hệ",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "comparing",
+     "name_en": "Comparing & Contrasting",
+     "name_vi": "So sánh, đối chiếu",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "prepositions",
+     "name_en": "Prepositions",
+     "name_vi": "Giới từ",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "complex",
+     "name_en": "Complex Sentences",
+     "name_vi": "Câu phức",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "academic-passive",
+     "name_en": "Academic Passive",
+     "name_vi": "Bị động học thuật",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "cohesion",
+     "name_en": "Cohesion & Reference",
+     "name_vi": "Liên kết, quy chiếu",
+     "lessons": 0,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "advanced",
+   "name_en": "Advanced",
+   "name_vi": "Nâng cao",
+   "band_label": "7.5+",
+   "sets": 2,
+   "topics": [
+    {
+     "slug": "cond-adv",
+     "name_en": "Conditionals Advanced",
+     "name_vi": "Câu điều kiện nâng cao",
+     "lessons": 0,
+     "skills": [
+      "w2"
+     ]
+    },
+    {
+     "slug": "nominalization",
+     "name_en": "Nominalization",
+     "name_vi": "Danh từ hoá",
+     "lessons": 1,
+     "skills": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "slug": "reported",
+     "name_en": "Reported Speech",
+     "name_vi": "Câu tường thuật",
+     "lessons": 0,
+     "skills": [
+      "speaking"
+     ]
+    },
+    {
+     "slug": "inversion",
+     "name_en": "Inversion & Fronting",
+     "name_vi": "Đảo ngữ",
+     "lessons": 0,
+     "skills": [
+      "w2"
+     ]
+    },
+    {
+     "slug": "cleft",
+     "name_en": "Cleft & Emphatic",
+     "name_vi": "Câu chẻ, nhấn mạnh",
+     "lessons": 0,
+     "skills": [
+      "w2",
+      "speaking"
+     ]
+    },
+    {
+     "slug": "hedging",
+     "name_en": "Hedging",
+     "name_vi": "Nói giảm, rào đón",
+     "lessons": 0,
+     "skills": [
+      "w2"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "A holiday",
+  "title_vi": "Một kỳ nghỉ",
+  "cefr": "A1",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "We are on holiday by the sea.",
+      "blanks": [
+        3,
+        6
+      ],
+      "vi": "Chúng tôi đang đi nghỉ ở biển."
+    },
+    {
+      "text": "Our hotel is near the beach.",
+      "blanks": [
+        1,
+        5
+      ],
+      "vi": "Khách sạn của chúng tôi gần bãi biển."
+    },
+    {
+      "text": "The room has a big window.",
+      "blanks": [
+        1,
+        5
+      ],
+      "vi": "Căn phòng có một cửa sổ lớn."
+    },
+    {
+      "text": "We swim in the sea every morning.",
+      "blanks": [
+        1,
+        4,
+        6
+      ],
+      "vi": "Sáng nào chúng tôi cũng bơi ở biển."
+    },
+    {
+      "text": "My sister takes a lot of photos.",
+      "blanks": [
+        1,
+        2,
+        6
+      ],
+      "vi": "Chị tôi chụp rất nhiều ảnh."
+    },
+    {
+      "text": "We stay here for 7 days.",
+      "blanks": [
+        1,
+        4,
+        5
+      ],
+      "vi": "Chúng tôi ở đây 7 ngày."
+    },
+    {
+      "text": "The seafood here is delicious.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Hải sản ở đây rất ngon."
+    },
+    {
+      "text": "I want to come back next year.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Năm sau tôi muốn quay lại."
+    }
+  ]
+}

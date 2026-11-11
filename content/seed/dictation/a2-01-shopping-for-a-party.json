@@ -1,0 +1,84 @@
+{
+  "title": "Shopping for a party",
+  "title_vi": "Đi chợ chuẩn bị tiệc",
+  "cefr": "A2",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "Last Sunday I went to the market with my aunt.",
+      "blanks": [
+        3,
+        6,
+        9
+      ],
+      "vi": "Chủ nhật tuần trước tôi đi chợ với cô tôi."
+    },
+    {
+      "text": "We needed food for a big family party.",
+      "blanks": [
+        1,
+        2,
+        7
+      ],
+      "vi": "Chúng tôi cần đồ ăn cho một bữa tiệc lớn của gia đình."
+    },
+    {
+      "text": "The market was crowded and very noisy that morning.",
+      "blanks": [
+        3,
+        6,
+        8
+      ],
+      "vi": "Sáng hôm đó chợ đông và rất ồn ào."
+    },
+    {
+      "text": "My aunt bought 3 kilos of beef and some onions.",
+      "blanks": [
+        2,
+        3,
+        4,
+        6,
+        9
+      ],
+      "vi": "Cô tôi mua 3 cân thịt bò và ít hành tây."
+    },
+    {
+      "text": "The mangoes looked sweet, so we chose ten.",
+      "blanks": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "vi": "Xoài trông ngọt nên chúng tôi chọn mười quả."
+    },
+    {
+      "text": "The seller gave us a discount because we bought a lot.",
+      "blanks": [
+        1,
+        5,
+        8
+      ],
+      "vi": "Người bán giảm giá cho chúng tôi vì chúng tôi mua nhiều."
+    },
+    {
+      "text": "I carried the heavy bags back to the car.",
+      "blanks": [
+        1,
+        3,
+        8
+      ],
+      "vi": "Tôi xách mấy túi nặng ra xe."
+    },
+    {
+      "text": "We spent 45 dollars, which was cheaper than the supermarket.",
+      "blanks": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "vi": "Chúng tôi tiêu hết 45 đô, rẻ hơn ở siêu thị."
+    }
+  ]
+}

@@ -199,6 +199,7 @@ body.sections[]                        1 Part (Nghe) hoặc 1 Passage (Đọc); 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `program`, `title` | `text` | |
+| `title_vi` | `text null` | Tên tiếng Việt |
 | `cefr`, `topic` | `text null` | |
 | `audio_url` | `text null` | File trong Storage |
 | `sentences` | `jsonb` | `[{text, start_ms, end_ms, blanks, variants, vi}]` |

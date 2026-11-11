@@ -1,0 +1,85 @@
+{
+  "title": "A family reunion",
+  "title_vi": "Họp mặt gia đình",
+  "cefr": "B1",
+  "topic": "family",
+  "sentences": [
+    {
+      "text": "This year, our whole family is planning a reunion at my grandparents' house.",
+      "blanks": [
+        4,
+        6,
+        8
+      ],
+      "vi": "Năm nay, cả đại gia đình đang lên kế hoạch họp mặt ở nhà ông bà tôi."
+    },
+    {
+      "text": "My grandfather will turn 80 in October, so we want to celebrate together.",
+      "blanks": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "vi": "Tháng Mười này ông tôi tròn 80 tuổi nên cả nhà muốn cùng nhau ăn mừng."
+    },
+    {
+      "text": "About 25 relatives are coming, including cousins who live abroad.",
+      "blanks": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "vi": "Khoảng 25 người họ hàng sẽ đến, kể cả các anh chị em họ sống ở nước ngoài."
+    },
+    {
+      "text": "My uncle has booked a restaurant near the river for the main dinner.",
+      "blanks": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "vi": "Chú tôi đã đặt một nhà hàng gần sông cho bữa tối chính."
+    },
+    {
+      "text": "My mother is responsible for ordering the cake and the flowers.",
+      "blanks": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "vi": "Mẹ tôi lo việc đặt bánh và hoa."
+    },
+    {
+      "text": "My job is to collect old photos and make a short video.",
+      "blanks": [
+        1,
+        4,
+        6,
+        11
+      ],
+      "vi": "Việc của tôi là sưu tầm ảnh cũ và làm một video ngắn."
+    },
+    {
+      "text": "We haven't seen some of these relatives for more than 5 years.",
+      "blanks": [
+        2,
+        6,
+        10
+      ],
+      "vi": "Có những người họ hàng chúng tôi đã hơn 5 năm không gặp."
+    },
+    {
+      "text": "Everyone is excited, and my grandmother has already started cooking.",
+      "blanks": [
+        2,
+        8,
+        9
+      ],
+      "vi": "Mọi người đều háo hức, còn bà tôi thì đã bắt đầu nấu nướng rồi."
+    }
+  ]
+}

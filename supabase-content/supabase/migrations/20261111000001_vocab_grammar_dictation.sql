@@ -193,6 +193,7 @@ create table public.dictation_items (
   created_at timestamptz not null default now(),
   program text not null check (program in ('ielts', 'toeic')),
   title text not null,
+  title_vi text,
   cefr text,
   topic text,
   audio_url text,

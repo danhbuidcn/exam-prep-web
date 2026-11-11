@@ -1,0 +1,77 @@
+{
+  "title": "At school",
+  "title_vi": "Ở trường",
+  "cefr": "A1",
+  "topic": "education",
+  "sentences": [
+    {
+      "text": "My school is very big.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Trường tôi rất lớn."
+    },
+    {
+      "text": "I study English every day.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Ngày nào tôi cũng học tiếng Anh."
+    },
+    {
+      "text": "There are 35 students in my class.",
+      "blanks": [
+        2,
+        3,
+        6
+      ],
+      "vi": "Lớp tôi có 35 học sinh."
+    },
+    {
+      "text": "Our teacher is kind and funny.",
+      "blanks": [
+        1,
+        5
+      ],
+      "vi": "Cô giáo chúng tôi tốt bụng và vui tính."
+    },
+    {
+      "text": "We read books in the library.",
+      "blanks": [
+        1,
+        2,
+        5
+      ],
+      "vi": "Chúng tôi đọc sách trong thư viện."
+    },
+    {
+      "text": "I play football at break time.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Giờ ra chơi tôi đá bóng."
+    },
+    {
+      "text": "My favourite subject is maths.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Môn học tôi thích nhất là toán."
+    },
+    {
+      "text": "I do my homework after dinner.",
+      "blanks": [
+        3,
+        5
+      ],
+      "vi": "Tôi làm bài tập về nhà sau bữa tối."
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+ "slug": "comparatives",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Comparatives",
+   "name_vi": "So sánh hơn",
+   "focus": "So sánh hai thứ bằng tính từ + -er + than (tính từ ngắn) hoặc more + tính từ + than (tính từ dài).",
+   "content_vi": "## A. Tính từ ngắn: -er + than\nDùng để so sánh **hai** người, vật hoặc nơi chốn. Tính từ một âm tiết (và hai âm tiết tận cùng -y) thêm **-er**.\n\n*IELTS Speaking:* \"Hanoi is colder than Ho Chi Minh City in winter, and it's busier than my hometown.\"\n\n| Tính từ | Quy tắc | So sánh hơn |\n|---|---|---|\n| cheap, old | + er | cheaper, older |\n| large, safe | + r | larger, safer |\n| big, hot | gấp đôi phụ âm + er | bigger, hotter |\n| busy, easy | y → ier | busier, easier |\n\n**Không nói:** ✗ more cheap → ✓ cheaper\n**Vì sao:** cheap là tính từ ngắn nên thêm -er.\n\n## B. Tính từ dài và bất quy tắc\nTính từ hai âm tiết trở lên (không tận cùng -y) dùng **more ... than**. Một số tính từ đổi hẳn dạng.\n\n*IELTS Writing Task 2:* \"Online courses are more flexible than traditional classes, but they are not always better.\"\n\n| Loại | Ví dụ |\n|---|---|\n| tính từ dài | expensive → more expensive, modern → more modern |\n| good / bad | better / worse |\n| far | further / farther |\n| ít hơn | less expensive than |\n\n**Không nói:** ✗ more better → ✓ better\n**Vì sao:** better đã là so sánh hơn, không thêm more.\n\n**Mẹo lấy band:** Writing Task 1 dùng so sánh hơn để đối chiếu số liệu: \"Sales in 2020 were higher than in 2015.\"",
+   "content_en": "## A. Short adjectives: -er + than\nUse comparatives to compare **two** people, things or places. One-syllable adjectives (and two-syllable ones ending in -y) add **-er**.\n\n*IELTS Speaking:* \"Hanoi is colder than Ho Chi Minh City in winter, and it's busier than my hometown.\"\n\n| Adjective | Rule | Comparative |\n|---|---|---|\n| cheap, old | + er | cheaper, older |\n| large, safe | + r | larger, safer |\n| big, hot | double consonant + er | bigger, hotter |\n| busy, easy | y → ier | busier, easier |\n\n**Don't say:** ✗ more cheap → ✓ cheaper\n**Why:** cheap is a short adjective, so it takes -er.\n\n## B. Long and irregular adjectives\nAdjectives with two or more syllables (not ending in -y) use **more ... than**. Some adjectives change completely.\n\n*IELTS Writing Task 2:* \"Online courses are more flexible than traditional classes, but they are not always better.\"\n\n| Type | Example |\n|---|---|\n| long adjective | expensive → more expensive, modern → more modern |\n| good / bad | better / worse |\n| far | further / farther |\n| less | less expensive than |\n\n**Don't say:** ✗ more better → ✓ better\n**Why:** better is already a comparative, so do not add more.\n\n**Band tip:** Writing Task 1 uses comparatives to compare data: \"Sales in 2020 were higher than in 2015.\"",
+   "high_band_examples": [
+    "Public transport is cheaper and more environmentally friendly than private cars.",
+    "Life in the countryside is often healthier but less convenient than life in the city.",
+    "The unemployment rate in 2020 was significantly higher than in 2019.",
+    "Many people believe that online shopping is easier but riskier than shopping in stores."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My new flat is ___ than my old one.",
+     "options": [
+      "big",
+      "biggest",
+      "more big",
+      "bigger"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Big → gấp đôi g + er: bigger.",
+     "explanation_en": "Big → double g + er: bigger."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Electric cars are ___ than petrol cars.",
+     "options": [
+      "more expensive",
+      "expensiver",
+      "most expensive",
+      "expensive"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Tính từ dài → more + adj.",
+     "explanation_en": "Long adjective → more + adj."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The air in the countryside is ___ than in the city.",
+     "options": [
+      "clean",
+      "cleaner",
+      "more clean",
+      "cleanest"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Tính từ ngắn → -er.",
+     "explanation_en": "Short adjective → -er."
+    },
+    {
+     "type": "recognition",
+     "prompt": "My English is ___ now than last year.",
+     "options": [
+      "more good",
+      "gooder",
+      "better",
+      "best"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "So sánh hơn của good là better.",
+     "explanation_en": "The comparative of good is better."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Life in Hanoi is ___ than life in my village.",
+     "options": [
+      "busier",
+      "busyer",
+      "more busy",
+      "busiest"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Busy → y thành ier: busier.",
+     "explanation_en": "Busy → y becomes ier: busier."
+    },
+    {
+     "type": "fill",
+     "prompt": "Traffic in the city is ___ (bad) this year than last year.",
+     "answers": [
+      "worse"
+     ],
+     "explanation_vi": "So sánh hơn của bad là worse.",
+     "explanation_en": "The comparative of bad is worse."
+    },
+    {
+     "type": "fill",
+     "prompt": "A train ticket is ___ (cheap) than a plane ticket.",
+     "answers": [
+      "cheaper"
+     ],
+     "explanation_vi": "Tính từ ngắn → cheaper.",
+     "explanation_en": "Short adjective → cheaper."
+    },
+    {
+     "type": "fill",
+     "prompt": "Studying online is ___ (convenient) than going to class.",
+     "answers": [
+      "more convenient"
+     ],
+     "explanation_vi": "Tính từ dài → more convenient.",
+     "explanation_en": "Long adjective → more convenient."
+    },
+    {
+     "type": "fill",
+     "prompt": "Summer in Hue is ___ (hot) than summer in Da Lat.",
+     "answers": [
+      "hotter"
+     ],
+     "explanation_vi": "Hot → gấp đôi t + er: hotter.",
+     "explanation_en": "Hot → double t + er: hotter."
+    },
+    {
+     "type": "fill",
+     "prompt": "The second exercise was ___ (easy) than the first one.",
+     "answers": [
+      "easier"
+     ],
+     "explanation_vi": "Easy → easier.",
+     "explanation_en": "Easy → easier."
+    },
+    {
+     "type": "correct",
+     "prompt": "My sister is more tall than me.",
+     "answers": [
+      "My sister is taller than me.",
+      "My sister is taller than I am."
+     ],
+     "explanation_vi": "Tall là tính từ ngắn → taller.",
+     "explanation_en": "Tall is short → taller."
+    },
+    {
+     "type": "correct",
+     "prompt": "This laptop is more better than that one.",
+     "answers": [
+      "This laptop is better than that one."
+     ],
+     "explanation_vi": "Better đã là so sánh hơn, bỏ more.",
+     "explanation_en": "Better is already comparative; remove more."
+    },
+    {
+     "type": "correct",
+     "prompt": "Ho Chi Minh City is larger then Hanoi.",
+     "answers": [
+      "Ho Chi Minh City is larger than Hanoi."
+     ],
+     "explanation_vi": "So sánh dùng than, không phải then.",
+     "explanation_en": "Comparisons use than, not then."
+    },
+    {
+     "type": "correct",
+     "prompt": "Cycling is healthier than driving.",
+     "already_correct": true,
+     "answers": [
+      "Cycling is healthier than driving."
+     ],
+     "explanation_vi": "Câu đã đúng: healthy → healthier + than.",
+     "explanation_en": "Already correct: healthy → healthier + than."
+    },
+    {
+     "type": "correct",
+     "prompt": "Smartphones are more cheap now than ten years ago.",
+     "answers": [
+      "Smartphones are cheaper now than ten years ago."
+     ],
+     "explanation_vi": "Cheap là tính từ ngắn → cheaper.",
+     "explanation_en": "Cheap is short → cheaper."
+    },
+    {
+     "type": "transform",
+     "prompt": "My town is small. Hanoi is big. (→ so sánh: My town ... Hanoi)",
+     "answers": [
+      "My town is smaller than Hanoi."
+     ],
+     "explanation_vi": "Small → smaller than.",
+     "explanation_en": "Small → smaller than."
+    },
+    {
+     "type": "transform",
+     "prompt": "Bikes are slow. Cars are fast. (→ so sánh: Cars ... bikes)",
+     "answers": [
+      "Cars are faster than bikes."
+     ],
+     "explanation_vi": "Fast → faster than.",
+     "explanation_en": "Fast → faster than."
+    },
+    {
+     "type": "transform",
+     "prompt": "This course is interesting. That course is boring. (→ so sánh: This course ... that course)",
+     "answers": [
+      "This course is more interesting than that course."
+     ],
+     "explanation_vi": "Tính từ dài → more interesting than.",
+     "explanation_en": "Long adjective → more interesting than."
+    },
+    {
+     "type": "transform",
+     "prompt": "Last year's exam was good. This year's exam is bad. (→ so sánh: This year's exam ... last year's)",
+     "answers": [
+      "This year's exam is worse than last year's."
+     ],
+     "explanation_vi": "Bad → worse than.",
+     "explanation_en": "Bad → worse than."
+    },
+    {
+     "type": "transform",
+     "prompt": "Hoi An is not as crowded as Hanoi. (→ dùng less ... than: Hoi An ...)",
+     "answers": [
+      "Hoi An is less crowded than Hanoi."
+     ],
+     "explanation_vi": "Not as ... as = less ... than.",
+     "explanation_en": "Not as ... as = less ... than."
+    }
+   ],
+   "check": {
+    "prompt": "Living in a city is ___ than living in the countryside.",
+    "options": [
+     "expensiver",
+     "more expensive",
+     "most expensive",
+     "expensive"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Superlatives",
+   "name_vi": "So sánh nhất",
+   "focus": "So sánh một thứ với cả nhóm bằng the + tính từ + -est (tính từ ngắn) hoặc the most + tính từ (tính từ dài).",
+   "content_vi": "## A. Tính từ ngắn: the + -est\nDùng khi so sánh một thứ với **ba thứ trở lên** hoặc với cả nhóm. Luôn có **the**.\n\n*IELTS Speaking:* \"Tet is the biggest holiday in Vietnam, and it's the busiest time of the year.\"\n\n| Tính từ | Quy tắc | So sánh nhất |\n|---|---|---|\n| cheap, old | + est | the cheapest, the oldest |\n| large, safe | + st | the largest, the safest |\n| big, hot | gấp đôi phụ âm + est | the biggest, the hottest |\n| busy, happy | y → iest | the busiest, the happiest |\n\n**Không nói:** ✗ the most cheap → ✓ the cheapest\n**Vì sao:** cheap là tính từ ngắn nên thêm -est.\n\n## B. Tính từ dài và bất quy tắc\nTính từ dài dùng **the most**. Thường đi với **in** + nơi/nhóm, hoặc **of** + số lượng.\n\n*IELTS Writing Task 1:* \"Rice was the most popular food, while bread was the least popular.\"\n\n| Loại | Ví dụ |\n|---|---|\n| tính từ dài | the most expensive, the most important |\n| good / bad / far | the best / the worst / the furthest |\n| ít nhất | the least popular |\n| đi với in / of | the tallest building in the city; the best of the three |\n\n**Không nói:** ✗ the most good → ✓ the best\n**Vì sao:** good có dạng bất quy tắc: good → better → best.\n\n**Mẹo lấy band:** Writing Task 1 luôn có số cao nhất và thấp nhất — dùng the highest, the lowest, the most / least popular để nêu điểm nổi bật.",
+   "content_en": "## A. Short adjectives: the + -est\nUse superlatives to compare one thing with **three or more** things or a whole group. Always use **the**.\n\n*IELTS Speaking:* \"Tet is the biggest holiday in Vietnam, and it's the busiest time of the year.\"\n\n| Adjective | Rule | Superlative |\n|---|---|---|\n| cheap, old | + est | the cheapest, the oldest |\n| large, safe | + st | the largest, the safest |\n| big, hot | double consonant + est | the biggest, the hottest |\n| busy, happy | y → iest | the busiest, the happiest |\n\n**Don't say:** ✗ the most cheap → ✓ the cheapest\n**Why:** cheap is short, so it takes -est.\n\n## B. Long and irregular adjectives\nLong adjectives use **the most**. They often go with **in** + place/group, or **of** + a number.\n\n*IELTS Writing Task 1:* \"Rice was the most popular food, while bread was the least popular.\"\n\n| Type | Example |\n|---|---|\n| long adjective | the most expensive, the most important |\n| good / bad / far | the best / the worst / the furthest |\n| least | the least popular |\n| with in / of | the tallest building in the city; the best of the three |\n\n**Don't say:** ✗ the most good → ✓ the best\n**Why:** good is irregular: good → better → best.\n\n**Band tip:** Writing Task 1 always has a highest and a lowest figure — use the highest, the lowest, the most / least popular to show the key features.",
+   "high_band_examples": [
+    "Of the five countries, Japan had the highest proportion of elderly people.",
+    "In my opinion, education is the most effective way to reduce poverty.",
+    "The least popular means of transport was the bicycle, at only 5%.",
+    "Ho Chi Minh City is the largest and the most dynamic economic centre in Vietnam."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "Fansipan is ___ mountain in Vietnam.",
+     "options": [
+      "the higher",
+      "highest",
+      "the highest",
+      "the most high"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "So sánh nhất tính từ ngắn: the + -est.",
+     "explanation_en": "Short adjective superlative: the + -est."
+    },
+    {
+     "type": "recognition",
+     "prompt": "This is ___ book I have ever read.",
+     "options": [
+      "the most interesting",
+      "the interestingest",
+      "more interesting",
+      "most interesting"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Tính từ dài → the most interesting.",
+     "explanation_en": "Long adjective → the most interesting."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Tet is ___ time of the year for shops.",
+     "options": [
+      "the busyest",
+      "the most busy",
+      "busier",
+      "the busiest"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Busy → the busiest.",
+     "explanation_en": "Busy → the busiest."
+    },
+    {
+     "type": "recognition",
+     "prompt": "That was ___ meal I have ever had. I felt sick afterwards.",
+     "options": [
+      "the baddest",
+      "the worst",
+      "the most bad",
+      "worse"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "So sánh nhất của bad là the worst.",
+     "explanation_en": "The superlative of bad is the worst."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Mai is the tallest student ___ our class.",
+     "options": [
+      "of",
+      "on",
+      "in",
+      "at"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Nơi/nhóm → in our class.",
+     "explanation_en": "Place or group → in our class."
+    },
+    {
+     "type": "fill",
+     "prompt": "Health is ___ (important) thing in life.",
+     "answers": [
+      "the most important"
+     ],
+     "explanation_vi": "Tính từ dài → the most important.",
+     "explanation_en": "Long adjective → the most important."
+    },
+    {
+     "type": "fill",
+     "prompt": "August is usually ___ (hot) month in Hue.",
+     "answers": [
+      "the hottest"
+     ],
+     "explanation_vi": "Hot → the hottest.",
+     "explanation_en": "Hot → the hottest."
+    },
+    {
+     "type": "fill",
+     "prompt": "She is ___ (good) student in the school.",
+     "answers": [
+      "the best"
+     ],
+     "explanation_vi": "Good → the best.",
+     "explanation_en": "Good → the best."
+    },
+    {
+     "type": "fill",
+     "prompt": "This is ___ (cheap) phone in the shop.",
+     "answers": [
+      "the cheapest"
+     ],
+     "explanation_vi": "Tính từ ngắn → the cheapest.",
+     "explanation_en": "Short adjective → the cheapest."
+    },
+    {
+     "type": "fill",
+     "prompt": "Football is ___ (popular) sport in Vietnam.",
+     "answers": [
+      "the most popular"
+     ],
+     "explanation_vi": "Tính từ dài → the most popular.",
+     "explanation_en": "Long adjective → the most popular."
+    },
+    {
+     "type": "correct",
+     "prompt": "Hanoi is the most old city in Vietnam.",
+     "answers": [
+      "Hanoi is the oldest city in Vietnam."
+     ],
+     "explanation_vi": "Old là tính từ ngắn → the oldest.",
+     "explanation_en": "Old is short → the oldest."
+    },
+    {
+     "type": "correct",
+     "prompt": "It was happiest day of my life.",
+     "answers": [
+      "It was the happiest day of my life."
+     ],
+     "explanation_vi": "So sánh nhất cần the.",
+     "explanation_en": "Superlatives need the."
+    },
+    {
+     "type": "correct",
+     "prompt": "This is the more expensive hotel in the city.",
+     "answers": [
+      "This is the most expensive hotel in the city."
+     ],
+     "explanation_vi": "So sánh nhất của tính từ dài → the most.",
+     "explanation_en": "Superlative of a long adjective → the most."
+    },
+    {
+     "type": "correct",
+     "prompt": "Of all my friends, Nam lives the furthest from school.",
+     "already_correct": true,
+     "answers": [
+      "Of all my friends, Nam lives the furthest from school."
+     ],
+     "explanation_vi": "Câu đã đúng: far → the furthest, đi với of.",
+     "explanation_en": "Already correct: far → the furthest, with of."
+    },
+    {
+     "type": "correct",
+     "prompt": "She is the cleverest student of her class.",
+     "answers": [
+      "She is the cleverest student in her class."
+     ],
+     "explanation_vi": "Nhóm/nơi (class) → in.",
+     "explanation_en": "A group or place (class) → in."
+    },
+    {
+     "type": "transform",
+     "prompt": "Ha Long Bay is very beautiful. (→ so sánh nhất: place in Vietnam)",
+     "answers": [
+      "Ha Long Bay is the most beautiful place in Vietnam."
+     ],
+     "explanation_vi": "Tính từ dài → the most beautiful.",
+     "explanation_en": "Long adjective → the most beautiful."
+    },
+    {
+     "type": "transform",
+     "prompt": "This road is very long. (→ so sánh nhất: road in the city)",
+     "answers": [
+      "This road is the longest road in the city.",
+      "This road is the longest in the city."
+     ],
+     "explanation_vi": "Long → the longest.",
+     "explanation_en": "Long → the longest."
+    },
+    {
+     "type": "transform",
+     "prompt": "My score is good. (→ so sánh nhất: in the group)",
+     "answers": [
+      "My score is the best in the group."
+     ],
+     "explanation_vi": "Good → the best.",
+     "explanation_en": "Good → the best."
+    },
+    {
+     "type": "transform",
+     "prompt": "Hai Phong is bigger than Hue and Da Lat. (→ so sánh nhất: of the three cities)",
+     "answers": [
+      "Hai Phong is the biggest of the three cities."
+     ],
+     "explanation_vi": "Big → the biggest + of + số lượng.",
+     "explanation_en": "Big → the biggest + of + a number."
+    },
+    {
+     "type": "transform",
+     "prompt": "Cycling is less popular than walking and driving. (→ so sánh nhất: the least ... of the three)",
+     "answers": [
+      "Cycling is the least popular of the three."
+     ],
+     "explanation_vi": "Ít nhất → the least + adj.",
+     "explanation_en": "Least → the least + adjective."
+    }
+   ],
+   "check": {
+    "prompt": "Of the three bags, the black one is ___.",
+    "options": [
+     "the heavier",
+     "heaviest",
+     "the heaviest",
+     "the most heavy"
+    ],
+    "answer": 2
+   }
+  }
+ ]
+}

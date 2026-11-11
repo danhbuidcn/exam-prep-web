@@ -1,0 +1,487 @@
+{
+ "slug": "can",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Can and can't for ability",
+   "name_vi": "Can và can't chỉ khả năng",
+   "focus": "Dùng can/can't + động từ nguyên mẫu để nói về việc mình làm được hay không làm được.",
+   "content_vi": "## A. Câu khẳng định và phủ định\nDùng **can** để nói về khả năng (biết làm, làm được). **Can** giống nhau với mọi chủ ngữ, động từ sau nó giữ nguyên mẫu.\n\n*IELTS Speaking:* \"I can speak English and a little Japanese, but I can't drive a car.\"\n\n| Dạng | Cấu trúc | Ví dụ |\n|---|---|---|\n| Khẳng định | S + can + V | She can swim. |\n| Phủ định | S + can't / cannot + V | He can't cook. |\n\n**Không nói:** ✗ She cans speak French. → ✓ She can speak French.\n**Vì sao:** can không thêm -s với he/she/it.\n\n## B. Câu hỏi và trả lời ngắn\nĐưa **can** lên đầu câu để hỏi. Trả lời ngắn: Yes, I can. / No, I can't.\n\n*IELTS Speaking Part 1:* \"Can you play any musical instruments?\" – \"Yes, I can. I can play the guitar.\"\n\n| Dạng | Cấu trúc | Ví dụ |\n|---|---|---|\n| Câu hỏi Yes/No | Can + S + V? | Can you use Excel? |\n| Câu hỏi Wh- | Wh- + can + S + V? | What languages can you speak? |\n| Trả lời | Yes, S can. / No, S can't. | No, I can't. |\n\n**Không nói:** ✗ Can you to swim? → ✓ Can you swim?\n**Vì sao:** sau can là động từ nguyên mẫu không có to.\n\n**Mẹo lấy band:** Khi trả lời \"Can you...?\", đừng chỉ nói \"Yes\" — thêm một câu ví dụ: \"Yes, I can. I learnt to cook from my mother.\"",
+   "content_en": "## A. Positive and negative\nUse **can** to talk about ability (things you know how to do or are able to do). **Can** is the same for every subject, and the verb after it stays in the base form.\n\n*IELTS Speaking:* \"I can speak English and a little Japanese, but I can't drive a car.\"\n\n| Form | Structure | Example |\n|---|---|---|\n| Positive | S + can + V | She can swim. |\n| Negative | S + can't / cannot + V | He can't cook. |\n\n**Don't say:** ✗ She cans speak French. → ✓ She can speak French.\n**Why:** can never adds -s with he/she/it.\n\n## B. Questions and short answers\nPut **can** first to make a question. Short answers: Yes, I can. / No, I can't.\n\n*IELTS Speaking Part 1:* \"Can you play any musical instruments?\" – \"Yes, I can. I can play the guitar.\"\n\n| Form | Structure | Example |\n|---|---|---|\n| Yes/No question | Can + S + V? | Can you use Excel? |\n| Wh- question | Wh- + can + S + V? | What languages can you speak? |\n| Answer | Yes, S can. / No, S can't. | No, I can't. |\n\n**Don't say:** ✗ Can you to swim? → ✓ Can you swim?\n**Why:** after can, use the base verb without to.\n\n**Band tip:** When you answer \"Can you...?\", don't just say \"Yes\" — add an example: \"Yes, I can. I learnt to cook from my mother.\"",
+   "high_band_examples": [
+    "Most young people can use a smartphone, but many of them can't manage their money well.",
+    "I can understand spoken English quite well, although I can't write very quickly yet.",
+    "Thanks to online maps, tourists can find their way around a new city easily.",
+    "Children who can swim are much safer near rivers and the sea."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My sister ___ three languages.",
+     "options": [
+      "can speaks",
+      "cans speak",
+      "can speak",
+      "can to speak"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Can + động từ nguyên mẫu, không thêm -s.",
+     "explanation_en": "Can + base verb, no -s."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I ___ ride a motorbike. I never learnt.",
+     "options": [
+      "can't",
+      "can",
+      "don't can",
+      "not can"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Không biết làm → can't.",
+     "explanation_en": "Not able → can't."
+    },
+    {
+     "type": "recognition",
+     "prompt": "___ you use a computer well?",
+     "options": [
+      "Do",
+      "Are",
+      "Does",
+      "Can"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Hỏi về khả năng → Can you...?",
+     "explanation_en": "Asking about ability → Can you...?"
+    },
+    {
+     "type": "recognition",
+     "prompt": "\"Can your brother cook?\" – \"No, he ___.\"",
+     "options": [
+      "doesn't",
+      "can't",
+      "isn't",
+      "not"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Trả lời ngắn dùng lại can → No, he can't.",
+     "explanation_en": "Short answers repeat can → No, he can't."
+    },
+    {
+     "type": "recognition",
+     "prompt": "What instruments ___?",
+     "options": [
+      "you can play",
+      "can you play",
+      "can you to play",
+      "you can to play"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Câu hỏi Wh-: Wh- + can + S + V.",
+     "explanation_en": "Wh- question: Wh- + can + S + V."
+    },
+    {
+     "type": "fill",
+     "prompt": "My grandfather is 80, but he ___ (can / walk) five kilometres a day.",
+     "answers": [
+      "can walk"
+     ],
+     "explanation_vi": "Khẳng định: can + V nguyên mẫu.",
+     "explanation_en": "Positive: can + base verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "I ___ (can't / come) to the meeting because I am ill.",
+     "answers": [
+      "can't come",
+      "cannot come"
+     ],
+     "explanation_vi": "Phủ định: can't + V.",
+     "explanation_en": "Negative: can't + verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "Lan ___ (can / sing) very beautifully.",
+     "answers": [
+      "can sing"
+     ],
+     "explanation_vi": "Khẳng định: can + V nguyên mẫu.",
+     "explanation_en": "Positive: can + base verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "Robots ___ (can / do) many jobs in factories now.",
+     "answers": [
+      "can do"
+     ],
+     "explanation_vi": "Can + V nguyên mẫu.",
+     "explanation_en": "Can + base verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "She ___ (can't / understand) the lecture because the speaker is too fast.",
+     "answers": [
+      "can't understand",
+      "cannot understand"
+     ],
+     "explanation_vi": "Phủ định: can't + V.",
+     "explanation_en": "Negative: can't + verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "He can plays the piano very well.",
+     "answers": [
+      "He can play the piano very well."
+     ],
+     "explanation_vi": "Sau can dùng động từ nguyên mẫu.",
+     "explanation_en": "After can, use the base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "I don't can speak Chinese.",
+     "answers": [
+      "I can't speak Chinese.",
+      "I cannot speak Chinese."
+     ],
+     "explanation_vi": "Phủ định của can là can't, không dùng don't.",
+     "explanation_en": "The negative of can is can't, not don't."
+    },
+    {
+     "type": "correct",
+     "prompt": "Can she to drive?",
+     "answers": [
+      "Can she drive?"
+     ],
+     "explanation_vi": "Sau can không có to.",
+     "explanation_en": "No to after can."
+    },
+    {
+     "type": "correct",
+     "prompt": "Can your students use the online library?",
+     "already_correct": true,
+     "answers": [
+      "Can your students use the online library?"
+     ],
+     "explanation_vi": "Câu đã đúng: Can + chủ ngữ + V nguyên mẫu.",
+     "explanation_en": "Already correct: Can + subject + base verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "My father cans fix computers.",
+     "answers": [
+      "My father can fix computers."
+     ],
+     "explanation_vi": "Can không thêm -s.",
+     "explanation_en": "Can never adds -s."
+    },
+    {
+     "type": "transform",
+     "prompt": "She can play tennis. (→ phủ định)",
+     "answers": [
+      "She can't play tennis.",
+      "She cannot play tennis."
+     ],
+     "explanation_vi": "Thêm not sau can.",
+     "explanation_en": "Add not after can."
+    },
+    {
+     "type": "transform",
+     "prompt": "You can speak Korean. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Can you speak Korean?"
+     ],
+     "explanation_vi": "Đưa can lên đầu.",
+     "explanation_en": "Move can to the front."
+    },
+    {
+     "type": "transform",
+     "prompt": "They can't swim. (→ khẳng định)",
+     "answers": [
+      "They can swim."
+     ],
+     "explanation_vi": "Bỏ not.",
+     "explanation_en": "Remove not."
+    },
+    {
+     "type": "transform",
+     "prompt": "He can repair bikes. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Can he repair bikes?"
+     ],
+     "explanation_vi": "Đưa can lên đầu.",
+     "explanation_en": "Move can to the front."
+    },
+    {
+     "type": "transform",
+     "prompt": "I can cook pho. (→ câu hỏi với What, hỏi về món ăn: you)",
+     "answers": [
+      "What can you cook?"
+     ],
+     "explanation_vi": "Wh- + can + S + V.",
+     "explanation_en": "Wh- + can + S + V."
+    }
+   ],
+   "check": {
+    "prompt": "My younger brother ___ read yet. He is only three.",
+    "options": [
+     "can",
+     "can't",
+     "doesn't can",
+     "cans"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Can for permission, requests and possibility",
+   "name_vi": "Can để xin phép, nhờ vả và nói điều có thể",
+   "focus": "Dùng Can I...? để xin phép, Can you...? để nhờ, và can/can't để nói điều được phép hoặc có thể xảy ra.",
+   "content_vi": "## A. Xin phép và nhờ vả\nDùng **Can I...?** để xin phép, **Can you...?** để nhờ người khác. **Could** lịch sự hơn.\n\n*Trong phòng thi IELTS:* \"Can I have a pencil, please?\" / \"Could you repeat the question, please?\"\n\n| Mục đích | Cấu trúc | Ví dụ |\n|---|---|---|\n| Xin phép | Can / Could I + V? | Can I sit here? |\n| Nhờ vả | Can / Could you + V? | Could you open the window? |\n| Đồng ý | Yes, of course. / Sure. | |\n| Từ chối | Sorry, you can't. | |\n\n**Không nói:** ✗ Can you repeat question? → ✓ Could you repeat the question, please?\n**Vì sao:** thiếu the; thêm please và Could cho lịch sự.\n\n## B. Được phép và có thể\nDùng **can / can't** để nói điều được phép, không được phép, hoặc có thể xảy ra nói chung.\n\n*IELTS Writing Task 2:* \"Students can borrow books for free, but they can't use phones in the library.\"\n\n| Ý nghĩa | Ví dụ |\n|---|---|\n| được phép | You can park here after 6 pm. |\n| không được phép | You can't smoke in the hospital. |\n| có thể xảy ra | Air pollution can cause health problems. |\n\n**Không nói:** ✗ Pollution can causes asthma. → ✓ Pollution can cause asthma.\n**Vì sao:** sau can luôn là động từ nguyên mẫu.\n\n**Mẹo lấy band:** Trong Speaking, nếu không nghe rõ, hãy nói \"Could you repeat the question, please?\" — giám khảo đánh giá cao cách hỏi lại tự nhiên.",
+   "content_en": "## A. Permission and requests\nUse **Can I...?** to ask for permission and **Can you...?** to ask someone to do something. **Could** is more polite.\n\n*In the IELTS exam room:* \"Can I have a pencil, please?\" / \"Could you repeat the question, please?\"\n\n| Purpose | Structure | Example |\n|---|---|---|\n| Permission | Can / Could I + V? | Can I sit here? |\n| Request | Can / Could you + V? | Could you open the window? |\n| Yes | Yes, of course. / Sure. | |\n| No | Sorry, you can't. | |\n\n**Don't say:** ✗ Can you repeat question? → ✓ Could you repeat the question, please?\n**Why:** the is missing; add please and Could to be polite.\n\n## B. Allowed and possible\nUse **can / can't** for what is allowed, not allowed, or generally possible.\n\n*IELTS Writing Task 2:* \"Students can borrow books for free, but they can't use phones in the library.\"\n\n| Meaning | Example |\n|---|---|\n| allowed | You can park here after 6 pm. |\n| not allowed | You can't smoke in the hospital. |\n| possible | Air pollution can cause health problems. |\n\n**Don't say:** ✗ Pollution can causes asthma. → ✓ Pollution can cause asthma.\n**Why:** can is always followed by the base verb.\n\n**Band tip:** In Speaking, if you did not hear clearly, say \"Could you repeat the question, please?\" — examiners accept a natural request like this.",
+   "high_band_examples": [
+    "Too much screen time can affect children's sleep and concentration.",
+    "In many countries, people can't drive until they are eighteen.",
+    "Could you explain what you mean by 'a sustainable city'?",
+    "Public libraries are useful because anyone can borrow books for free."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "___ I use your phone, please?",
+     "options": [
+      "Do",
+      "Can",
+      "Am",
+      "Does"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Xin phép → Can I...?",
+     "explanation_en": "Asking permission → Can I...?"
+    },
+    {
+     "type": "recognition",
+     "prompt": "You ___ smoke in this building. It is not allowed.",
+     "options": [
+      "can",
+      "can to",
+      "can't",
+      "don't can"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Không được phép → can't.",
+     "explanation_en": "Not allowed → can't."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Which is the most polite request?",
+     "options": [
+      "Repeat the question.",
+      "You repeat the question.",
+      "Can repeat the question?",
+      "Could you repeat the question, please?"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Could you + V + please → lịch sự nhất.",
+     "explanation_en": "Could you + verb + please → most polite."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Eating too much sugar ___ health problems.",
+     "options": [
+      "can cause",
+      "can causes",
+      "cans cause",
+      "can causing"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Có thể xảy ra: can + V nguyên mẫu.",
+     "explanation_en": "General possibility: can + base verb."
+    },
+    {
+     "type": "recognition",
+     "prompt": "\"Can I sit here?\" – \"___\"",
+     "options": [
+      "Yes, you can't.",
+      "Sure, of course.",
+      "No, I can.",
+      "Yes, I sit."
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Đồng ý lịch sự: Sure / Of course.",
+     "explanation_en": "Polite yes: Sure / Of course."
+    },
+    {
+     "type": "fill",
+     "prompt": "Students ___ (can / borrow) up to five books from the library.",
+     "answers": [
+      "can borrow"
+     ],
+     "explanation_vi": "Được phép: can + V.",
+     "explanation_en": "Allowed: can + verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "___ (Can / I) open the window? It is hot in here.",
+     "answers": [
+      "Can I"
+     ],
+     "explanation_vi": "Xin phép: Can I + V?",
+     "explanation_en": "Permission: Can I + verb?"
+    },
+    {
+     "type": "fill",
+     "prompt": "Excuse me, ___ (could / you) tell me the way to the station?",
+     "answers": [
+      "could you"
+     ],
+     "explanation_vi": "Nhờ lịch sự: could you + V?",
+     "explanation_en": "Polite request: could you + verb?"
+    },
+    {
+     "type": "fill",
+     "prompt": "You ___ (can't / park) in front of the hospital gate.",
+     "answers": [
+      "can't park",
+      "cannot park"
+     ],
+     "explanation_vi": "Không được phép: can't + V.",
+     "explanation_en": "Not allowed: can't + verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "Living near a busy road ___ (can / make) people stressed.",
+     "answers": [
+      "can make"
+     ],
+     "explanation_vi": "Có thể xảy ra: can + V.",
+     "explanation_en": "Possibility: can + verb."
+    },
+    {
+     "type": "correct",
+     "prompt": "Can I to ask a question?",
+     "answers": [
+      "Can I ask a question?"
+     ],
+     "explanation_vi": "Sau can không có to.",
+     "explanation_en": "No to after can."
+    },
+    {
+     "type": "correct",
+     "prompt": "Could you helping me with my essay?",
+     "answers": [
+      "Could you help me with my essay?"
+     ],
+     "explanation_vi": "Sau could dùng động từ nguyên mẫu.",
+     "explanation_en": "Use the base verb after could."
+    },
+    {
+     "type": "correct",
+     "prompt": "Visitors can takes photos in the museum.",
+     "answers": [
+      "Visitors can take photos in the museum."
+     ],
+     "explanation_vi": "Can + V nguyên mẫu, không -s.",
+     "explanation_en": "Can + base verb, no -s."
+    },
+    {
+     "type": "correct",
+     "prompt": "You can't use a dictionary in the IELTS test.",
+     "already_correct": true,
+     "answers": [
+      "You can't use a dictionary in the IELTS test."
+     ],
+     "explanation_vi": "Câu đã đúng: can't + V nguyên mẫu chỉ điều không được phép.",
+     "explanation_en": "Already correct: can't + base verb for something not allowed."
+    },
+    {
+     "type": "correct",
+     "prompt": "Do I can leave early today?",
+     "answers": [
+      "Can I leave early today?"
+     ],
+     "explanation_vi": "Xin phép dùng Can I, không dùng Do.",
+     "explanation_en": "Ask permission with Can I, not Do."
+    },
+    {
+     "type": "transform",
+     "prompt": "Please close the door. (→ câu nhờ lịch sự với Could you)",
+     "answers": [
+      "Could you close the door, please?",
+      "Could you please close the door?"
+     ],
+     "explanation_vi": "Could you + V + please?",
+     "explanation_en": "Could you + verb + please?"
+    },
+    {
+     "type": "transform",
+     "prompt": "I want to borrow your pen. (→ câu xin phép với Can I)",
+     "answers": [
+      "Can I borrow your pen?"
+     ],
+     "explanation_vi": "Xin phép → Can I + V?",
+     "explanation_en": "Permission → Can I + verb?"
+    },
+    {
+     "type": "transform",
+     "prompt": "You can use your phone here. (→ phủ định)",
+     "answers": [
+      "You can't use your phone here.",
+      "You cannot use your phone here."
+     ],
+     "explanation_vi": "Thêm not sau can.",
+     "explanation_en": "Add not after can."
+    },
+    {
+     "type": "transform",
+     "prompt": "Please speak more slowly. (→ câu nhờ với Can you)",
+     "answers": [
+      "Can you speak more slowly, please?",
+      "Can you please speak more slowly?"
+     ],
+     "explanation_vi": "Can you + V + please?",
+     "explanation_en": "Can you + verb + please?"
+    },
+    {
+     "type": "transform",
+     "prompt": "Students can bring food into the classroom. (→ câu hỏi Yes/No)",
+     "answers": [
+      "Can students bring food into the classroom?"
+     ],
+     "explanation_vi": "Đưa can lên đầu.",
+     "explanation_en": "Move can to the front."
+    }
+   ],
+   "check": {
+    "prompt": "Excuse me, ___ you show me where the exam room is?",
+    "options": [
+     "could",
+     "do",
+     "are",
+     "cans"
+    ],
+    "answer": 0
+   }
+  }
+ ]
+}

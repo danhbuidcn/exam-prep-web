@@ -1,0 +1,1557 @@
+[
+  {
+    "phrase": "set up",
+    "verb": "set",
+    "particle": "up",
+    "topic": "work",
+    "pattern": "set up sth / set sth up",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "establish an organisation, system or business",
+        "meaning_vi": "thành lập, thiết lập",
+        "example": "The government should set up more training centres in rural areas."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "give up",
+    "verb": "give",
+    "particle": "up",
+    "topic": "health",
+    "pattern": "give up sth / give sth up",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "quit / abandon",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "stop doing or having something",
+        "meaning_vi": "từ bỏ",
+        "example": "My father gave up smoking after his doctor warned him."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "bring up",
+    "verb": "bring",
+    "particle": "up",
+    "topic": "family",
+    "pattern": "bring up sb / bring sb up",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "raise",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "look after a child until it is an adult",
+        "meaning_vi": "nuôi dạy",
+        "example": "I was brought up by my grandparents in a small village."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "take up",
+    "verb": "take",
+    "particle": "up",
+    "topic": null,
+    "pattern": "take up sth / take sth up",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "use an amount of time or space",
+        "meaning_vi": "chiếm (thời gian, chỗ)",
+        "example": "Social media takes up too much of teenagers' free time."
+      },
+      {
+        "definition_en": "start a new hobby or activity",
+        "meaning_vi": "bắt đầu (một sở thích)",
+        "example": "Many retired people take up gardening."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "grow up",
+    "verb": "grow",
+    "particle": "up",
+    "topic": "family",
+    "pattern": "grow up",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "change from a child to an adult",
+        "meaning_vi": "lớn lên",
+        "example": "Children who grow up in poverty often have fewer opportunities."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "pick up",
+    "verb": "pick",
+    "particle": "up",
+    "topic": "education",
+    "pattern": "pick up sth / pick sth up",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "acquire",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "learn something without formal study",
+        "meaning_vi": "học lỏm, tiếp thu tự nhiên",
+        "example": "I picked up some Korean from watching TV dramas."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "look up",
+    "verb": "look",
+    "particle": "up",
+    "topic": "education",
+    "pattern": "look up sth / look sth up",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "consult / search for",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "search for information in a book or online",
+        "meaning_vi": "tra cứu",
+        "example": "If you don't know a word, look it up in a dictionary."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "end up",
+    "verb": "end",
+    "particle": "up",
+    "topic": null,
+    "pattern": "end up + V-ing / end up in sth",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "eventually + verb",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "finally be in a situation you did not plan",
+        "meaning_vi": "rốt cuộc, cuối cùng lại",
+        "example": "Many graduates end up working in jobs unrelated to their degree."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "speed up",
+    "verb": "speed",
+    "particle": "up",
+    "topic": "technology",
+    "pattern": "speed up sth / speed sth up",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "make something happen faster",
+        "meaning_vi": "đẩy nhanh",
+        "example": "Automation can speed up production in factories."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "back up",
+    "verb": "back",
+    "particle": "up",
+    "topic": null,
+    "pattern": "back up sth / back sth up",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "support an idea or claim with evidence",
+        "meaning_vi": "củng cố (bằng chứng), chứng minh",
+        "example": "Writers should back up their opinions with clear examples."
+      },
+      {
+        "definition_en": "make a copy of computer files",
+        "meaning_vi": "sao lưu",
+        "example": "Always back up your files before updating your laptop."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "cut down",
+    "verb": "cut",
+    "particle": "down",
+    "topic": "environment",
+    "pattern": "cut down sth / cut sth down",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "make a tree fall by cutting it",
+        "meaning_vi": "chặt hạ (cây)",
+        "example": "Huge areas of rainforest are cut down every year."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "break down",
+    "verb": "break",
+    "particle": "down",
+    "topic": "technology",
+    "pattern": "break down",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "stop working (a machine)",
+        "meaning_vi": "bị hỏng",
+        "example": "Old buses often break down in the middle of the road."
+      },
+      {
+        "definition_en": "fail (talks, a relationship)",
+        "meaning_vi": "đổ vỡ, thất bại",
+        "example": "Negotiations broke down after two weeks."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "turn down",
+    "verb": "turn",
+    "particle": "down",
+    "topic": "work",
+    "pattern": "turn down sth / turn sth down",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "reject / decline",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "refuse an offer or request",
+        "meaning_vi": "từ chối",
+        "example": "She turned down the job offer because the salary was too low."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "slow down",
+    "verb": "slow",
+    "particle": "down",
+    "topic": "health",
+    "pattern": "slow down sth / slow sth down",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "make something happen more slowly",
+        "meaning_vi": "làm chậm lại",
+        "example": "Regular exercise can slow down the ageing process."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "bring down",
+    "verb": "bring",
+    "particle": "down",
+    "topic": "society",
+    "pattern": "bring down sth / bring sth down",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "reduce a price, rate or level",
+        "meaning_vi": "làm giảm",
+        "example": "Better street lighting helped bring down the crime rate."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "let down",
+    "verb": "let",
+    "particle": "down",
+    "topic": null,
+    "pattern": "let down sb / let sb down",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "disappoint",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "fail to do what someone expected",
+        "meaning_vi": "làm thất vọng",
+        "example": "I felt let down when my best friend forgot my birthday."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "calm down",
+    "verb": "calm",
+    "particle": "down",
+    "topic": "health",
+    "pattern": "calm down",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "become calm / relax",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "become less angry, nervous or excited",
+        "meaning_vi": "bình tĩnh lại",
+        "example": "Before the speaking test, I took a deep breath to calm down."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "settle down",
+    "verb": "settle",
+    "particle": "down",
+    "topic": "family",
+    "pattern": "settle down",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "start a stable life",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "start living a quiet life, often by marrying or buying a home",
+        "meaning_vi": "ổn định cuộc sống, an cư",
+        "example": "Most of my friends want to settle down before they turn thirty."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "write down",
+    "verb": "write",
+    "particle": "down",
+    "topic": "education",
+    "pattern": "write down sth / write sth down",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "record / note",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "write something on paper so you remember it",
+        "meaning_vi": "ghi lại",
+        "example": "I write down new words in a small notebook."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "close down",
+    "verb": "close",
+    "particle": "down",
+    "topic": "shopping",
+    "pattern": "close down",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "stop operating permanently (a shop, business)",
+        "meaning_vi": "đóng cửa hẳn",
+        "example": "Many small shops have closed down because of online shopping."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "carry out",
+    "verb": "carry",
+    "particle": "out",
+    "topic": "work",
+    "pattern": "carry out sth / carry sth out",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "do or complete a task, study or plan",
+        "meaning_vi": "tiến hành, thực hiện",
+        "example": "Researchers carried out a study on 2,000 university students."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "point out",
+    "verb": "point",
+    "particle": "out",
+    "topic": null,
+    "pattern": "point out sth / point sth out",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "draw attention to a fact",
+        "meaning_vi": "chỉ ra",
+        "example": "Critics point out that online learning lacks social interaction."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "find out",
+    "verb": "find",
+    "particle": "out",
+    "topic": "education",
+    "pattern": "find out sth / find sth out",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "discover",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "get information about something",
+        "meaning_vi": "tìm ra, phát hiện",
+        "example": "I found out about this course from a friend."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "figure out",
+    "verb": "figure",
+    "particle": "out",
+    "topic": "technology",
+    "pattern": "figure out sth / figure sth out",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "understand / determine",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "understand or solve something after thinking",
+        "meaning_vi": "hiểu ra, tìm ra cách",
+        "example": "It took me a week to figure out how the new system works."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "run out",
+    "verb": "run",
+    "particle": "out",
+    "topic": "environment",
+    "pattern": "run out (of sth)",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "be used up; have none left",
+        "meaning_vi": "cạn kiệt, hết",
+        "example": "Fossil fuels will run out one day, so we need alternatives."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "turn out",
+    "verb": "turn",
+    "particle": "out",
+    "topic": null,
+    "pattern": "turn out to be sth / turn out that …",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "prove to be, in the end",
+        "meaning_vi": "hóa ra",
+        "example": "The new policy turned out to be very successful."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "drop out",
+    "verb": "drop",
+    "particle": "out",
+    "topic": "education",
+    "pattern": "drop out (of sth)",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "leave school or a course before finishing",
+        "meaning_vi": "bỏ học",
+        "example": "Students from poor families are more likely to drop out of university."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "work out",
+    "verb": "work",
+    "particle": "out",
+    "topic": "sports",
+    "pattern": "work out",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "exercise",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "do physical exercise",
+        "meaning_vi": "tập thể dục, tập gym",
+        "example": "I work out at the gym three times a week."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "eat out",
+    "verb": "eat",
+    "particle": "out",
+    "topic": "food",
+    "pattern": "eat out",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "dine at restaurants",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "have a meal in a restaurant, not at home",
+        "meaning_vi": "ăn ở ngoài",
+        "example": "We usually eat out on Saturday evenings."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "phase out",
+    "verb": "phase",
+    "particle": "out",
+    "topic": "environment",
+    "pattern": "phase out sth / phase sth out",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 7.0,
+    "senses": [
+      {
+        "definition_en": "stop using something gradually",
+        "meaning_vi": "loại bỏ dần",
+        "example": "Many countries plan to phase out petrol cars by 2035."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "take off",
+    "verb": "take",
+    "particle": "off",
+    "topic": "travel",
+    "pattern": "take off",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "depart / grow rapidly",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "leave the ground (a plane)",
+        "meaning_vi": "cất cánh",
+        "example": "Our plane took off an hour late."
+      },
+      {
+        "definition_en": "become successful very quickly",
+        "meaning_vi": "phát triển nhanh, thành công",
+        "example": "Online shopping really took off during the pandemic."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "put off",
+    "verb": "put",
+    "particle": "off",
+    "topic": null,
+    "pattern": "put off sth / put sth off",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "postpone",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "delay doing something until later",
+        "meaning_vi": "trì hoãn",
+        "example": "Many students put off studying until the night before the exam."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "call off",
+    "verb": "call",
+    "particle": "off",
+    "topic": "sports",
+    "pattern": "call off sth / call sth off",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "cancel",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "cancel a planned event",
+        "meaning_vi": "hủy bỏ",
+        "example": "The match was called off because of heavy rain."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "pay off",
+    "verb": "pay",
+    "particle": "off",
+    "topic": "work",
+    "pattern": "pay off",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "prove worthwhile",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "bring good results after effort",
+        "meaning_vi": "được đền đáp",
+        "example": "All her hard work paid off when she got band 7."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "lay off",
+    "verb": "lay",
+    "particle": "off",
+    "topic": "work",
+    "pattern": "lay off sb / lay sb off",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "stop employing workers because there is not enough work",
+        "meaning_vi": "cho nghỉ việc, sa thải",
+        "example": "The factory laid off 500 workers last year."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "set off",
+    "verb": "set",
+    "particle": "off",
+    "topic": "travel",
+    "pattern": "set off",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "depart",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "start a journey",
+        "meaning_vi": "khởi hành",
+        "example": "We set off at five to avoid the traffic."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "turn off",
+    "verb": "turn",
+    "particle": "off",
+    "topic": "home",
+    "pattern": "turn off sth / turn sth off",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "stop a machine or light using a switch",
+        "meaning_vi": "tắt",
+        "example": "People should turn off electrical devices when they are not using them."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "show off",
+    "verb": "show",
+    "particle": "off",
+    "topic": "society",
+    "pattern": "show off",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "boast",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "try to impress people with what you have or can do",
+        "meaning_vi": "khoe khoang",
+        "example": "Some people buy expensive cars just to show off."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "cut off",
+    "verb": "cut",
+    "particle": "off",
+    "topic": "environment",
+    "pattern": "cut off sth / cut sth off",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "isolate a place, or stop a supply",
+        "meaning_vi": "cô lập; cắt (nguồn cung)",
+        "example": "Floods cut off many villages in central Vietnam."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "drop off",
+    "verb": "drop",
+    "particle": "off",
+    "topic": "family",
+    "pattern": "drop off sb / drop sb off",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "take / deliver",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "take someone somewhere by car and leave them there",
+        "meaning_vi": "đưa (ai) đến rồi để lại",
+        "example": "My father drops me off at school on his way to work."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "rely on",
+    "verb": "rely",
+    "particle": "on",
+    "topic": "technology",
+    "pattern": "rely on sb/sth",
+    "type": "inseparable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "need someone or something to work or succeed",
+        "meaning_vi": "dựa vào, phụ thuộc vào",
+        "example": "Many people rely on their smartphones for news."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "focus on",
+    "verb": "focus",
+    "particle": "on",
+    "topic": "education",
+    "pattern": "focus on sth",
+    "type": "inseparable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "give most of your attention to something",
+        "meaning_vi": "tập trung vào",
+        "example": "Schools should focus on practical skills as well as exams."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "carry on",
+    "verb": "carry",
+    "particle": "on",
+    "topic": null,
+    "pattern": "carry on (with sth / + V-ing)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "continue",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "continue doing something",
+        "meaning_vi": "tiếp tục",
+        "example": "If we carry on using plastic like this, the oceans will fill with waste."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "go on",
+    "verb": "go",
+    "particle": "on",
+    "topic": null,
+    "pattern": "go on (+ V-ing)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "continue / occur",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "continue",
+        "meaning_vi": "tiếp tục",
+        "example": "House prices will go on rising if nothing changes."
+      },
+      {
+        "definition_en": "happen",
+        "meaning_vi": "diễn ra, xảy ra",
+        "example": "I don't know what is going on in the news lately."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "take on",
+    "verb": "take",
+    "particle": "on",
+    "topic": "work",
+    "pattern": "take on sth / take sth on",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "accept a job or responsibility",
+        "meaning_vi": "đảm nhận",
+        "example": "Women now take on more roles outside the home."
+      },
+      {
+        "definition_en": "employ someone",
+        "meaning_vi": "tuyển (người)",
+        "example": "The company took on 50 new staff this year."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "depend on",
+    "verb": "depend",
+    "particle": "on",
+    "topic": null,
+    "pattern": "depend on sb/sth",
+    "type": "inseparable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "be decided or affected by something",
+        "meaning_vi": "phụ thuộc vào",
+        "example": "Success depends on hard work as well as talent."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "put on",
+    "verb": "put",
+    "particle": "on",
+    "topic": "health",
+    "pattern": "put on sth / put sth on",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "gain (weight)",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "gain weight",
+        "meaning_vi": "tăng (cân)",
+        "example": "I put on five kilos during Tet."
+      },
+      {
+        "definition_en": "dress yourself in clothes",
+        "meaning_vi": "mặc vào",
+        "example": "Put on a jacket; it's cold outside."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "catch on",
+    "verb": "catch",
+    "particle": "on",
+    "topic": "technology",
+    "pattern": "catch on",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "become popular",
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "become popular",
+        "meaning_vi": "trở nên phổ biến",
+        "example": "Electric scooters have caught on quickly in Vietnamese cities."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "move on",
+    "verb": "move",
+    "particle": "on",
+    "topic": null,
+    "pattern": "move on (to sth)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "proceed",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "start doing or talking about something new",
+        "meaning_vi": "chuyển sang (việc, chủ đề khác)",
+        "example": "Let's move on to the next question."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "hold on",
+    "verb": "hold",
+    "particle": "on",
+    "topic": null,
+    "pattern": "hold on",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "wait",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "wait for a short time",
+        "meaning_vi": "chờ một chút",
+        "example": "Hold on, let me think about that for a second."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "take in",
+    "verb": "take",
+    "particle": "in",
+    "topic": "education",
+    "pattern": "take in sth / take sth in",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "absorb / understand",
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "understand and remember information",
+        "meaning_vi": "tiếp thu",
+        "example": "There was too much information to take in at once."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "fill in",
+    "verb": "fill",
+    "particle": "in",
+    "topic": "work",
+    "pattern": "fill in sth / fill sth in",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "complete",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "write information in the spaces on a form",
+        "meaning_vi": "điền vào",
+        "example": "Please fill in the application form and send it back."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "hand in",
+    "verb": "hand",
+    "particle": "in",
+    "topic": "education",
+    "pattern": "hand in sth / hand sth in",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "submit",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "give work to a teacher or person in charge",
+        "meaning_vi": "nộp",
+        "example": "Students must hand in their essays by Friday."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "give in",
+    "verb": "give",
+    "particle": "in",
+    "topic": "family",
+    "pattern": "give in (to sb/sth)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "yield",
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "stop resisting and agree to something",
+        "meaning_vi": "nhượng bộ, chịu thua",
+        "example": "Parents should not give in every time their child cries for a new toy."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "check in",
+    "verb": "check",
+    "particle": "in",
+    "topic": "travel",
+    "pattern": "check in",
+    "type": "intransitive",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "register at a hotel or airport",
+        "meaning_vi": "làm thủ tục (nhận phòng, lên máy bay)",
+        "example": "Passengers should check in at least two hours before an international flight."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "fit in",
+    "verb": "fit",
+    "particle": "in",
+    "topic": "society",
+    "pattern": "fit in",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "integrate",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "be accepted by a group of people",
+        "meaning_vi": "hòa nhập",
+        "example": "International students sometimes struggle to fit in."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "move in",
+    "verb": "move",
+    "particle": "in",
+    "topic": "home",
+    "pattern": "move in",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "start living (in a new home)",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "start living in a new home",
+        "meaning_vi": "dọn vào ở",
+        "example": "We moved in last month, so the flat is still a bit empty."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "break in",
+    "verb": "break",
+    "particle": "in",
+    "topic": "home",
+    "pattern": "break in",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "burgle",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "enter a building illegally, usually to steal",
+        "meaning_vi": "đột nhập",
+        "example": "Thieves broke in while the family was away on holiday."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "join in",
+    "verb": "join",
+    "particle": "in",
+    "topic": "sports",
+    "pattern": "join in (sth)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "participate",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "take part in an activity with others",
+        "meaning_vi": "tham gia (cùng mọi người)",
+        "example": "Everyone in the class joined in the game."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "result in",
+    "verb": "result",
+    "particle": "in",
+    "topic": null,
+    "pattern": "result in sth",
+    "type": "inseparable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "cause a particular situation",
+        "meaning_vi": "dẫn đến, gây ra",
+        "example": "Poor diet can result in serious health problems."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "take over",
+    "verb": "take",
+    "particle": "over",
+    "topic": "technology",
+    "pattern": "take over sth / take sth over",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "take control of something; replace",
+        "meaning_vi": "tiếp quản, thay thế",
+        "example": "Robots may take over many routine jobs in the future."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "get over",
+    "verb": "get",
+    "particle": "over",
+    "topic": "health",
+    "pattern": "get over sth",
+    "type": "inseparable",
+    "register": "speaking_only",
+    "formal_alt": "recover from / overcome",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "recover from an illness or a bad experience",
+        "meaning_vi": "vượt qua, hồi phục",
+        "example": "It took her months to get over the illness."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "look over",
+    "verb": "look",
+    "particle": "over",
+    "topic": "work",
+    "pattern": "look over sth / look sth over",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "review / examine",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "check something quickly",
+        "meaning_vi": "xem qua",
+        "example": "Could you look over my essay before I submit it?"
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "think over",
+    "verb": "think",
+    "particle": "over",
+    "topic": null,
+    "pattern": "think over sth / think sth over",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "consider",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "consider something carefully before deciding",
+        "meaning_vi": "cân nhắc kỹ",
+        "example": "I need some time to think it over."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "hand over",
+    "verb": "hand",
+    "particle": "over",
+    "topic": "work",
+    "pattern": "hand over sth / hand sth over",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "give control or responsibility to someone else",
+        "meaning_vi": "bàn giao",
+        "example": "The old manager handed over the project to a younger colleague."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "go over",
+    "verb": "go",
+    "particle": "over",
+    "topic": "education",
+    "pattern": "go over sth",
+    "type": "inseparable",
+    "register": "speaking_only",
+    "formal_alt": "review",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "check or study something carefully again",
+        "meaning_vi": "xem lại, ôn lại",
+        "example": "Let's go over the main points again before the test."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "win over",
+    "verb": "win",
+    "particle": "over",
+    "topic": "work",
+    "pattern": "win over sb / win sb over",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "persuade",
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "persuade someone to support you",
+        "meaning_vi": "thuyết phục, chinh phục",
+        "example": "The company won over customers with excellent service."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "start over",
+    "verb": "start",
+    "particle": "over",
+    "topic": null,
+    "pattern": "start over",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "begin again",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "begin something again from the start",
+        "meaning_vi": "làm lại từ đầu",
+        "example": "I made so many mistakes that I had to start over."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "fall over",
+    "verb": "fall",
+    "particle": "over",
+    "topic": "health",
+    "pattern": "fall over",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "fall",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "fall to the ground",
+        "meaning_vi": "ngã",
+        "example": "My grandmother fell over in the bathroom last year."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "pull over",
+    "verb": "pull",
+    "particle": "over",
+    "topic": "travel",
+    "pattern": "pull over",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "stop at the roadside",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "drive to the side of the road and stop",
+        "meaning_vi": "tấp vào lề",
+        "example": "The police told the driver to pull over."
+      }
+    ],
+    "freq_rank": 10
+  },
+  {
+    "phrase": "cut back",
+    "verb": "cut",
+    "particle": "back",
+    "topic": "society",
+    "pattern": "cut back sth / cut sth back",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "reduce spending or an amount",
+        "meaning_vi": "cắt giảm",
+        "example": "The government has cut back spending on public health."
+      }
+    ],
+    "freq_rank": 1
+  },
+  {
+    "phrase": "hold back",
+    "verb": "hold",
+    "particle": "back",
+    "topic": null,
+    "pattern": "hold back sth / hold sth back",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "stop something from developing",
+        "meaning_vi": "kìm hãm",
+        "example": "Poor infrastructure is holding back economic growth."
+      }
+    ],
+    "freq_rank": 2
+  },
+  {
+    "phrase": "come back",
+    "verb": "come",
+    "particle": "back",
+    "topic": "travel",
+    "pattern": "come back",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "return",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "return to a place",
+        "meaning_vi": "quay lại",
+        "example": "I would love to come back to Hoi An one day."
+      }
+    ],
+    "freq_rank": 3
+  },
+  {
+    "phrase": "give back",
+    "verb": "give",
+    "particle": "back",
+    "topic": null,
+    "pattern": "give back sth / give sth back",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "return",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "return something to its owner",
+        "meaning_vi": "trả lại",
+        "example": "Please give back the book when you have finished it."
+      }
+    ],
+    "freq_rank": 4
+  },
+  {
+    "phrase": "pay back",
+    "verb": "pay",
+    "particle": "back",
+    "topic": "shopping",
+    "pattern": "pay back sth / pay sth back",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "repay",
+    "band": 5.5,
+    "senses": [
+      {
+        "definition_en": "return money you borrowed",
+        "meaning_vi": "trả (nợ)",
+        "example": "It took him five years to pay back his student loan."
+      }
+    ],
+    "freq_rank": 5
+  },
+  {
+    "phrase": "call back",
+    "verb": "call",
+    "particle": "back",
+    "topic": "work",
+    "pattern": "call back sb / call sb back",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "return a call",
+    "band": 5.0,
+    "senses": [
+      {
+        "definition_en": "phone someone again or in return",
+        "meaning_vi": "gọi lại",
+        "example": "I'll call you back after the meeting."
+      }
+    ],
+    "freq_rank": 6
+  },
+  {
+    "phrase": "look back",
+    "verb": "look",
+    "particle": "back",
+    "topic": null,
+    "pattern": "look back (on sth)",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "reflect (on)",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "think about something in the past",
+        "meaning_vi": "nhìn lại (quá khứ)",
+        "example": "When I look back on my school days, I realise how lucky I was."
+      }
+    ],
+    "freq_rank": 7
+  },
+  {
+    "phrase": "set back",
+    "verb": "set",
+    "particle": "back",
+    "topic": null,
+    "pattern": "set back sth / set sth back",
+    "type": "separable",
+    "register": "writing_ok",
+    "formal_alt": null,
+    "band": 6.5,
+    "senses": [
+      {
+        "definition_en": "delay the progress of something",
+        "meaning_vi": "làm chậm, cản trở",
+        "example": "The pandemic set back economic development by several years."
+      }
+    ],
+    "freq_rank": 8
+  },
+  {
+    "phrase": "bring back",
+    "verb": "bring",
+    "particle": "back",
+    "topic": null,
+    "pattern": "bring back sth / bring sth back",
+    "type": "separable",
+    "register": "speaking_only",
+    "formal_alt": "restore / reintroduce",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "make you remember something; reintroduce something",
+        "meaning_vi": "gợi lại; khôi phục",
+        "example": "This song brings back memories of my school days."
+      }
+    ],
+    "freq_rank": 9
+  },
+  {
+    "phrase": "fight back",
+    "verb": "fight",
+    "particle": "back",
+    "topic": "sports",
+    "pattern": "fight back",
+    "type": "intransitive",
+    "register": "speaking_only",
+    "formal_alt": "resist",
+    "band": 6.0,
+    "senses": [
+      {
+        "definition_en": "defend yourself or try to win after losing",
+        "meaning_vi": "chống trả, gỡ lại",
+        "example": "Our team was losing two-nil but fought back to win."
+      }
+    ],
+    "freq_rank": 10
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "title": "At the market",
+  "title_vi": "Ở chợ",
+  "cefr": "A1",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "I go to the market every Saturday.",
+      "blanks": [
+        4,
+        6
+      ],
+      "vi": "Tôi đi chợ mỗi thứ Bảy."
+    },
+    {
+      "text": "The apples are very fresh today.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Hôm nay táo rất tươi."
+    },
+    {
+      "text": "I buy 6 oranges for my mother.",
+      "blanks": [
+        1,
+        2,
+        3
+      ],
+      "vi": "Tôi mua 6 quả cam cho mẹ."
+    },
+    {
+      "text": "The fish costs 10 dollars.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Con cá giá 10 đô la."
+    },
+    {
+      "text": "Can I have some bread, please?",
+      "blanks": [
+        2,
+        4
+      ],
+      "vi": "Cho tôi ít bánh mì nhé?"
+    },
+    {
+      "text": "The seller is very friendly.",
+      "blanks": [
+        1,
+        4
+      ],
+      "vi": "Người bán hàng rất thân thiện."
+    },
+    {
+      "text": "My bag is heavy now.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Giờ túi của tôi nặng rồi."
+    },
+    {
+      "text": "I walk home with my food.",
+      "blanks": [
+        1,
+        2,
+        5
+      ],
+      "vi": "Tôi đi bộ về nhà với chỗ đồ ăn."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Registering at a clinic",
+  "title_vi": "Đăng ký ở phòng khám",
+  "cefr": "B1",
+  "topic": "health",
+  "sentences": [
+    {
+      "text": "Hello, I've just moved here and I'd like to register with the clinic.",
+      "blanks": [
+        3,
+        9,
+        12
+      ],
+      "vi": "Xin chào, tôi vừa chuyển đến đây và muốn đăng ký khám ở phòng khám."
+    },
+    {
+      "text": "Could you spell your family name for me, please?",
+      "blanks": [
+        2,
+        4,
+        5
+      ],
+      "vi": "Anh đánh vần họ của mình giúp tôi được không?"
+    },
+    {
+      "text": "And what is your date of birth and current address?",
+      "blanks": [
+        4,
+        6,
+        9
+      ],
+      "vi": "Ngày sinh và địa chỉ hiện tại của anh là gì?"
+    },
+    {
+      "text": "Do you have any allergies, or are you taking any medicine at the moment?",
+      "blanks": [
+        4,
+        8,
+        10
+      ],
+      "vi": "Anh có bị dị ứng gì không, hiện có đang dùng thuốc gì không?"
+    },
+    {
+      "text": "All new patients have a free health check with a nurse.",
+      "blanks": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "vi": "Tất cả bệnh nhân mới được khám sức khỏe miễn phí với y tá."
+    },
+    {
+      "text": "The nurse will measure your blood pressure and your weight.",
+      "blanks": [
+        1,
+        3,
+        5,
+        6,
+        9
+      ],
+      "vi": "Y tá sẽ đo huyết áp và cân nặng của anh."
+    },
+    {
+      "text": "The earliest appointment we have is next Tuesday at ten fifteen.",
+      "blanks": [
+        1,
+        2,
+        7
+      ],
+      "vi": "Lịch hẹn sớm nhất của chúng tôi là thứ Ba tuần sau lúc mười giờ mười lăm."
+    },
+    {
+      "text": "Please arrive 10 minutes early to fill in a short form.",
+      "blanks": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "vi": "Vui lòng đến sớm 10 phút để điền một mẫu đơn ngắn."
+    }
+  ]
+}

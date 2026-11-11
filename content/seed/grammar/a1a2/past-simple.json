@@ -1,0 +1,717 @@
+{
+  "slug": "past-simple",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Regular verbs (-ed)",
+      "name_vi": "Động từ có quy tắc (-ed)",
+      "focus": "Dùng quá khứ đơn cho việc đã xong tại một thời điểm trong quá khứ; thêm -ed đúng chính tả.",
+      "content_vi": "## A. Việc đã xong trong quá khứ\nDùng quá khứ đơn khi có mốc thời gian đã qua: yesterday, last week, in 2015, two years ago, when I was a child. Động từ có cùng một dạng cho mọi chủ ngữ.\nIELTS Speaking Part 2: *Last summer I visited Phu Quoc with my family, and we stayed in a small hotel.*\n\n| Chủ ngữ | Cấu trúc | Ví dụ |\n|---|---|---|\n| I / You / We / They | V-ed | We moved to Hanoi in 2015. |\n| He / She / It | V-ed | She worked in a hotel last summer. |\n\n**Không nói:** ✗ I visit my grandparents last week. → ✓ I visited my grandparents last week.\n**Vì sao:** \"last week\" là thời gian đã qua → động từ phải ở quá khứ.\n\n## B. Cách thêm -ed\nIELTS Writing Task 1: *Sales increased sharply in 2020 and then stopped growing.*\n\n| Động từ | Quy tắc | Ví dụ |\n|---|---|---|\n| hầu hết động từ | + ed | work → worked |\n| tận cùng -e | + d | live → lived, close → closed |\n| phụ âm + y | y → ied | study → studied, carry → carried |\n| nguyên âm + y | + ed | play → played |\n| 1 âm tiết: phụ âm + 1 nguyên âm + phụ âm | gấp đôi phụ âm cuối | stop → stopped, plan → planned |\n\n**Không nói:** ✗ He studyed hard. → ✓ He studied hard. / ✗ We stoped. → ✓ We stopped.\n**Vì sao:** Phụ âm + y đổi thành -ied; \"stop\" ngắn, kết thúc phụ âm–nguyên âm–phụ âm nên gấp đôi \"p\".\n\n**Mẹo lấy band:** Task 1 có năm trong quá khứ (*in 2010*) → dùng quá khứ đơn: *increased, decreased, remained, peaked, dropped*.",
+      "content_en": "## A. Finished actions in the past\nUse the past simple with a finished past time: yesterday, last week, in 2015, two years ago, when I was a child. The verb has one form for every subject.\nIELTS Speaking Part 2: *Last summer I visited Phu Quoc with my family, and we stayed in a small hotel.*\n\n| Subject | Structure | Example |\n|---|---|---|\n| I / You / We / They | V-ed | We moved to Hanoi in 2015. |\n| He / She / It | V-ed | She worked in a hotel last summer. |\n\n**Don't say:** ✗ I visit my grandparents last week. → ✓ I visited my grandparents last week.\n**Why:** \"last week\" is a finished time → the verb must be past.\n\n## B. Adding -ed\nIELTS Writing Task 1: *Sales increased sharply in 2020 and then stopped growing.*\n\n| Verb | Rule | Example |\n|---|---|---|\n| most verbs | + ed | work → worked |\n| ends in -e | + d | live → lived, close → closed |\n| consonant + y | y → ied | study → studied, carry → carried |\n| vowel + y | + ed | play → played |\n| one syllable: consonant + one vowel + consonant | double the last consonant | stop → stopped, plan → planned |\n\n**Don't say:** ✗ He studyed hard. → ✓ He studied hard. / ✗ We stoped. → ✓ We stopped.\n**Why:** Consonant + y becomes -ied; \"stop\" is short and ends consonant–vowel–consonant, so the \"p\" doubles.\n\n**Band tip:** When Task 1 shows past years (*in 2010*), use the past simple: *increased, decreased, remained, peaked, dropped*.",
+      "high_band_examples": [
+        "When I was a child, my family lived in a small village and we walked to school.",
+        "In 2015, the government introduced a new law to reduce plastic bags.",
+        "The number of tourists increased sharply between 2010 and 2019.",
+        "I travelled abroad for the first time three years ago, and it completely changed my view of the world."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ my grandparents last weekend.",
+          "options": [
+            "visit",
+            "visited",
+            "visiting",
+            "am visiting"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"last weekend\" → quá khứ đơn: visited.",
+          "explanation_en": "\"last weekend\" → past simple: visited."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She ___ English in Australia in 2019.",
+          "options": [
+            "study",
+            "studies",
+            "studied",
+            "studyed"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"in 2019\" → quá khứ; phụ âm + y → -ied.",
+          "explanation_en": "\"in 2019\" → past; consonant + y → -ied."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The bus ___ suddenly, and everyone fell forward.",
+          "options": [
+            "stopped",
+            "stoped",
+            "stops",
+            "stopping"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"stop\" gấp đôi p: stopped.",
+          "explanation_en": "\"stop\" doubles the p: stopped."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We ___ football after school yesterday.",
+          "options": [
+            "play",
+            "plaied",
+            "plays",
+            "played"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Nguyên âm + y → chỉ thêm -ed: played.",
+          "explanation_en": "Vowel + y → just add -ed: played."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Sales of electric cars ___ sharply in 2020.",
+          "options": [
+            "increase",
+            "increased",
+            "increasing",
+            "are increasing"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Năm đã qua → quá khứ đơn; tận cùng -e chỉ thêm -d.",
+          "explanation_en": "A past year → past simple; ending in -e, just add -d."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (finish) my homework an hour ago.",
+          "answers": [
+            "finished"
+          ],
+          "explanation_vi": "\"an hour ago\" → quá khứ: finished.",
+          "explanation_en": "\"an hour ago\" → past: finished."
+        },
+        {
+          "type": "fill",
+          "prompt": "My family ___ (move) to Hanoi in 2015.",
+          "answers": [
+            "moved"
+          ],
+          "explanation_vi": "Tận cùng -e → thêm -d.",
+          "explanation_en": "Ending in -e → add -d."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (carry) the boxes upstairs yesterday.",
+          "answers": [
+            "carried"
+          ],
+          "explanation_vi": "Phụ âm + y → -ied.",
+          "explanation_en": "Consonant + y → -ied."
+        },
+        {
+          "type": "fill",
+          "prompt": "They ___ (plan) the trip last month.",
+          "answers": [
+            "planned"
+          ],
+          "explanation_vi": "\"plan\" gấp đôi n: planned.",
+          "explanation_en": "\"plan\" doubles the n: planned."
+        },
+        {
+          "type": "fill",
+          "prompt": "The shop ___ (close) early last night.",
+          "answers": [
+            "closed"
+          ],
+          "explanation_vi": "Tận cùng -e → thêm -d.",
+          "explanation_en": "Ending in -e → add -d."
+        },
+        {
+          "type": "correct",
+          "prompt": "I watch a good film yesterday.",
+          "answers": [
+            "I watched a good film yesterday."
+          ],
+          "explanation_vi": "\"yesterday\" → động từ quá khứ: watched.",
+          "explanation_en": "\"yesterday\" → past verb: watched."
+        },
+        {
+          "type": "correct",
+          "prompt": "He studyed hard for the exam.",
+          "answers": [
+            "He studied hard for the exam."
+          ],
+          "explanation_vi": "Phụ âm + y → -ied: studied.",
+          "explanation_en": "Consonant + y → -ied: studied."
+        },
+        {
+          "type": "correct",
+          "prompt": "We stoped at a café on the way.",
+          "answers": [
+            "We stopped at a café on the way."
+          ],
+          "explanation_vi": "\"stop\" gấp đôi p: stopped.",
+          "explanation_en": "\"stop\" doubles the p: stopped."
+        },
+        {
+          "type": "correct",
+          "prompt": "My sister worked in a hotel last summer.",
+          "already_correct": true,
+          "answers": [
+            "My sister worked in a hotel last summer."
+          ],
+          "explanation_vi": "Câu đã đúng: \"last summer\" + worked.",
+          "explanation_en": "Already correct: \"last summer\" + worked."
+        },
+        {
+          "type": "correct",
+          "prompt": "They are moved to a new apartment last year.",
+          "answers": [
+            "They moved to a new apartment last year."
+          ],
+          "explanation_vi": "Quá khứ đơn khẳng định không cần to be: moved.",
+          "explanation_en": "The positive past simple needs no to be: moved."
+        },
+        {
+          "type": "transform",
+          "prompt": "I walk to school. (→ quá khứ, thêm yesterday ở cuối câu)",
+          "answers": [
+            "I walked to school yesterday."
+          ],
+          "explanation_vi": "walk → walked.",
+          "explanation_en": "walk → walked."
+        },
+        {
+          "type": "transform",
+          "prompt": "She cleans her room. (→ quá khứ, thêm last night ở cuối câu)",
+          "answers": [
+            "She cleaned her room last night."
+          ],
+          "explanation_vi": "Quá khứ không còn -s: cleaned.",
+          "explanation_en": "The past has no -s: cleaned."
+        },
+        {
+          "type": "transform",
+          "prompt": "We try a new restaurant. (→ quá khứ, thêm last week ở cuối câu)",
+          "answers": [
+            "We tried a new restaurant last week."
+          ],
+          "explanation_vi": "Phụ âm + y → -ied: tried.",
+          "explanation_en": "Consonant + y → -ied: tried."
+        },
+        {
+          "type": "transform",
+          "prompt": "The train arrives at 9. (→ quá khứ)",
+          "answers": [
+            "The train arrived at 9.",
+            "The train arrived at nine."
+          ],
+          "explanation_vi": "Tận cùng -e → thêm -d: arrived.",
+          "explanation_en": "Ending in -e → add -d: arrived."
+        },
+        {
+          "type": "transform",
+          "prompt": "The company employs 200 workers. (→ quá khứ, thêm in 2010 ở cuối câu)",
+          "answers": [
+            "The company employed 200 workers in 2010."
+          ],
+          "explanation_vi": "Nguyên âm + y → thêm -ed: employed.",
+          "explanation_en": "Vowel + y → add -ed: employed."
+        }
+      ],
+      "check": {
+        "prompt": "We ___ in Da Nang when I was a child.",
+        "options": [
+          "live",
+          "lived",
+          "living",
+          "lives"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Irregular verbs",
+      "name_vi": "Động từ bất quy tắc",
+      "focus": "Dùng đúng dạng quá khứ của động từ bất quy tắc thường gặp và was / were.",
+      "content_vi": "## A. Động từ bất quy tắc thường gặp\nNhiều động từ không thêm -ed mà đổi hẳn dạng. Cần học thuộc.\nIELTS Speaking Part 2: *I took a gap year after school and found a part-time job in a café.*\n\n| Nguyên mẫu → Quá khứ | Nguyên mẫu → Quá khứ | Nguyên mẫu → Quá khứ |\n|---|---|---|\n| go → went | buy → bought | rise → rose |\n| have → had | take → took | fall → fell |\n| see → saw | eat → ate | grow → grew |\n| make → made | write → wrote | become → became |\n| get → got | come → came | spend → spent |\n\n**Không nói:** ✗ We goed to the museum. → ✓ We went to the museum.\n**Vì sao:** \"go\" là động từ bất quy tắc, quá khứ là \"went\".\n\n## B. Was / were\nQuá khứ của to be: I / he / she / it → was; you / we / they → were.\nIELTS Speaking: *When I was younger, my parents were very strict.*\n\n| Chủ ngữ | Quá khứ của be | Ví dụ |\n|---|---|---|\n| I / He / She / It / danh từ số ít | was | The weather was terrible. |\n| You / We / They / danh từ số nhiều | were | My parents were happy. |\n\n**Không nói:** ✗ They was late. → ✓ They were late.\n**Vì sao:** Chủ ngữ số nhiều đi với \"were\".\n\n**Mẹo lấy band:** Task 1 dùng nhiều động từ bất quy tắc: *rose, fell, grew*. Viết sai *rised, falled* làm mất điểm ngữ pháp ngay.",
+      "content_en": "## A. Common irregular verbs\nMany verbs don't add -ed; they change form. Learn them by heart.\nIELTS Speaking Part 2: *I took a gap year after school and found a part-time job in a café.*\n\n| Base → Past | Base → Past | Base → Past |\n|---|---|---|\n| go → went | buy → bought | rise → rose |\n| have → had | take → took | fall → fell |\n| see → saw | eat → ate | grow → grew |\n| make → made | write → wrote | become → became |\n| get → got | come → came | spend → spent |\n\n**Don't say:** ✗ We goed to the museum. → ✓ We went to the museum.\n**Why:** \"go\" is irregular; its past form is \"went\".\n\n## B. Was / were\nThe past of to be: I / he / she / it → was; you / we / they → were.\nIELTS Speaking: *When I was younger, my parents were very strict.*\n\n| Subject | Past of be | Example |\n|---|---|---|\n| I / He / She / It / singular noun | was | The weather was terrible. |\n| You / We / They / plural noun | were | My parents were happy. |\n\n**Don't say:** ✗ They was late. → ✓ They were late.\n**Why:** A plural subject takes \"were\".\n\n**Band tip:** Task 1 uses many irregular verbs: *rose, fell, grew*. Writing *rised, falled* loses grammar marks straight away.",
+      "high_band_examples": [
+        "The number of visitors rose to 5 million in 2018 but fell slightly the following year.",
+        "I took a gap year after high school and found a part-time job in a café.",
+        "When I was younger, I spent most of my free time outdoors.",
+        "The internet became widely available in Vietnam in the early 2000s."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "We ___ to Da Lat for our holiday last year.",
+          "options": [
+            "goed",
+            "went",
+            "gone",
+            "go"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quá khứ của \"go\" là \"went\".",
+          "explanation_en": "The past of \"go\" is \"went\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ a new laptop last month.",
+          "options": [
+            "buyed",
+            "buys",
+            "bought",
+            "buying"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Quá khứ của \"buy\" là \"bought\".",
+          "explanation_en": "The past of \"buy\" is \"bought\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The weather ___ terrible yesterday.",
+          "options": [
+            "was",
+            "were",
+            "is",
+            "be"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"The weather\" số ít + quá khứ → was.",
+          "explanation_en": "Singular \"The weather\" + past → was."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My parents ___ very happy with my exam results last year.",
+          "options": [
+            "was",
+            "are being",
+            "been",
+            "were"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"My parents\" số nhiều + quá khứ → were.",
+          "explanation_en": "Plural \"My parents\" + past → were."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She ___ a letter to the manager yesterday.",
+          "options": [
+            "writed",
+            "wrote",
+            "written",
+            "writes"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quá khứ của \"write\" là \"wrote\" (\"written\" là quá khứ phân từ).",
+          "explanation_en": "The past of \"write\" is \"wrote\" (\"written\" is the past participle)."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (see) a great documentary last night.",
+          "answers": [
+            "saw"
+          ],
+          "explanation_vi": "see → saw.",
+          "explanation_en": "see → saw."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (have) a big party for my grandmother's birthday last Sunday.",
+          "answers": [
+            "had"
+          ],
+          "explanation_vi": "have → had.",
+          "explanation_en": "have → had."
+        },
+        {
+          "type": "fill",
+          "prompt": "Unemployment ___ (fall) by 2% in 2021.",
+          "answers": [
+            "fell"
+          ],
+          "explanation_vi": "fall → fell.",
+          "explanation_en": "fall → fell."
+        },
+        {
+          "type": "fill",
+          "prompt": "They ___ (be) at the beach all day yesterday.",
+          "answers": [
+            "were"
+          ],
+          "explanation_vi": "\"They\" + quá khứ của be → were.",
+          "explanation_en": "\"They\" + past of be → were."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (take) the train to Hai Phong last weekend.",
+          "answers": [
+            "took"
+          ],
+          "explanation_vi": "take → took.",
+          "explanation_en": "take → took."
+        },
+        {
+          "type": "correct",
+          "prompt": "We goed to the museum on Sunday.",
+          "answers": [
+            "We went to the museum on Sunday."
+          ],
+          "explanation_vi": "go → went, không thêm -ed.",
+          "explanation_en": "go → went, not -ed."
+        },
+        {
+          "type": "correct",
+          "prompt": "They was late for the meeting.",
+          "answers": [
+            "They were late for the meeting."
+          ],
+          "explanation_vi": "\"They\" đi với \"were\".",
+          "explanation_en": "\"They\" takes \"were\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "I eated pho for breakfast this morning.",
+          "answers": [
+            "I ate pho for breakfast this morning."
+          ],
+          "explanation_vi": "eat → ate.",
+          "explanation_en": "eat → ate."
+        },
+        {
+          "type": "correct",
+          "prompt": "Prices rose quickly last year.",
+          "already_correct": true,
+          "answers": [
+            "Prices rose quickly last year."
+          ],
+          "explanation_vi": "Câu đã đúng: rise → rose.",
+          "explanation_en": "Already correct: rise → rose."
+        },
+        {
+          "type": "correct",
+          "prompt": "She buyed a ticket online.",
+          "answers": [
+            "She bought a ticket online."
+          ],
+          "explanation_vi": "buy → bought.",
+          "explanation_en": "buy → bought."
+        },
+        {
+          "type": "transform",
+          "prompt": "I get up early. (→ quá khứ, thêm yesterday ở cuối câu)",
+          "answers": [
+            "I got up early yesterday."
+          ],
+          "explanation_vi": "get → got.",
+          "explanation_en": "get → got."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is at home. (→ quá khứ, thêm last night ở cuối câu)",
+          "answers": [
+            "She was at home last night."
+          ],
+          "explanation_vi": "is → was.",
+          "explanation_en": "is → was."
+        },
+        {
+          "type": "transform",
+          "prompt": "We make a cake. (→ quá khứ, thêm last Sunday ở cuối câu)",
+          "answers": [
+            "We made a cake last Sunday."
+          ],
+          "explanation_vi": "make → made.",
+          "explanation_en": "make → made."
+        },
+        {
+          "type": "transform",
+          "prompt": "They come to my house. (→ quá khứ, thêm two days ago ở cuối câu)",
+          "answers": [
+            "They came to my house two days ago."
+          ],
+          "explanation_vi": "come → came.",
+          "explanation_en": "come → came."
+        },
+        {
+          "type": "transform",
+          "prompt": "The population grows quickly. (→ quá khứ, thêm in the 1990s ở cuối câu)",
+          "answers": [
+            "The population grew quickly in the 1990s."
+          ],
+          "explanation_vi": "grow → grew; quá khứ không còn -s.",
+          "explanation_en": "grow → grew; the past has no -s."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ my keys at home this morning.",
+        "options": [
+          "forgetted",
+          "forget",
+          "forgot",
+          "forgotten"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Negatives and questions",
+      "name_vi": "Phủ định và câu hỏi",
+      "focus": "Dùng didn't + V nguyên mẫu để phủ định, Did + S + V để hỏi; với to be dùng wasn't / weren't và Was / Were.",
+      "content_vi": "## A. Phủ định: didn't + V\nDùng \"did not (didn't)\" cho mọi chủ ngữ; động từ chính về nguyên mẫu. Với to be: was not (wasn't) / were not (weren't).\nIELTS Speaking: *I didn't enjoy school at first, and the classes weren't easy.*\n\n| Loại | Cấu trúc | Ví dụ |\n|---|---|---|\n| Động từ thường | S + didn't + V | He didn't pass the test. |\n| To be | S + wasn't / weren't | The hotel wasn't clean. |\n\n**Không nói:** ✗ I didn't went to class. → ✓ I didn't go to class. / ✗ He not finished. → ✓ He didn't finish.\n**Vì sao:** \"did\" đã mang nghĩa quá khứ, nên động từ sau nó về nguyên mẫu.\n\n## B. Câu hỏi: Did + S + V?\nCâu hỏi Có/Không: Did + S + V? Câu hỏi Wh-: Wh- + did + S + V? Với to be: Was / Were + S …?\nIELTS Speaking Part 1: *Where did you grow up? Did you enjoy your childhood?*\n\n| Loại | Cấu trúc | Ví dụ |\n|---|---|---|\n| Có/Không | Did + S + V? | Did you see the news? |\n| Wh- | Where / What + did + S + V? | Where did you stay? |\n| To be | Was / Were + S …? | Were they at the meeting? |\n\n**Không nói:** ✗ Where you bought that bag? → ✓ Where did you buy that bag? / ✗ Did they were there? → ✓ Were they there?\n**Vì sao:** Câu hỏi với động từ thường cần \"did\"; câu có to be thì đảo was / were, không thêm did.\n\n**Mẹo lấy band:** Part 2 hay kết thúc bằng *explain how you felt*. Dùng phủ định để tạo tương phản: *I didn't expect much, but it turned out to be amazing.*",
+      "content_en": "## A. Negatives: didn't + V\nUse \"did not (didn't)\" for every subject; the main verb is the base form. With to be: was not (wasn't) / were not (weren't).\nIELTS Speaking: *I didn't enjoy school at first, and the classes weren't easy.*\n\n| Type | Structure | Example |\n|---|---|---|\n| Ordinary verb | S + didn't + V | He didn't pass the test. |\n| To be | S + wasn't / weren't | The hotel wasn't clean. |\n\n**Don't say:** ✗ I didn't went to class. → ✓ I didn't go to class. / ✗ He not finished. → ✓ He didn't finish.\n**Why:** \"did\" already shows the past, so the verb after it is the base form.\n\n## B. Questions: Did + S + V?\nYes/No question: Did + S + V? Wh- question: Wh- + did + S + V? With to be: Was / Were + S …?\nIELTS Speaking Part 1: *Where did you grow up? Did you enjoy your childhood?*\n\n| Type | Structure | Example |\n|---|---|---|\n| Yes/No | Did + S + V? | Did you see the news? |\n| Wh- | Where / What + did + S + V? | Where did you stay? |\n| To be | Was / Were + S …? | Were they at the meeting? |\n\n**Don't say:** ✗ Where you bought that bag? → ✓ Where did you buy that bag? / ✗ Did they were there? → ✓ Were they there?\n**Why:** Questions with ordinary verbs need \"did\"; with to be, move was / were to the front and add no did.\n\n**Band tip:** Part 2 often ends with *explain how you felt*. Use a negative for contrast: *I didn't expect much, but it turned out to be amazing.*",
+      "high_band_examples": [
+        "I didn't enjoy school at first, but I gradually became more confident.",
+        "Did the government do enough to protect the environment in the past? I don't think so.",
+        "The project wasn't successful because it didn't have enough funding.",
+        "Where did you grow up, and how did that place shape you?"
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ go out last night because I was tired.",
+          "options": [
+            "don't",
+            "didn't",
+            "wasn't",
+            "not"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"last night\" + động từ thường → didn't + V.",
+          "explanation_en": "\"last night\" + ordinary verb → didn't + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you see the news yesterday?",
+          "options": [
+            "Do",
+            "Were",
+            "Did",
+            "Was"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi quá khứ với động từ thường → Did.",
+          "explanation_en": "Past question with an ordinary verb → Did."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She didn't ___ the email from her boss.",
+          "options": [
+            "read",
+            "reads",
+            "reading",
+            "readed"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Sau \"didn't\" là động từ nguyên mẫu.",
+          "explanation_en": "After \"didn't\" use the base verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Where ___ you go on holiday last summer?",
+          "options": [
+            "do",
+            "was",
+            "were",
+            "did"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Wh- + did + you + V.",
+          "explanation_en": "Wh- + did + you + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We ___ at home when the storm started.",
+          "options": [
+            "didn't",
+            "wasn't",
+            "weren't",
+            "don't"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"We\" + to be quá khứ phủ định → weren't.",
+          "explanation_en": "\"We\" + negative past to be → weren't."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (not / pass) the driving test last month.",
+          "answers": [
+            "did not pass"
+          ],
+          "explanation_vi": "did not + V nguyên mẫu.",
+          "explanation_en": "did not + base verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (you / enjoy) the concert last night?",
+          "answers": [
+            "Did you enjoy"
+          ],
+          "explanation_vi": "Did + you + V nguyên mẫu.",
+          "explanation_en": "Did + you + base verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "The hotel ___ (be + not) very clean.",
+          "answers": [
+            "was not"
+          ],
+          "explanation_vi": "\"The hotel\" số ít → was not.",
+          "explanation_en": "Singular \"The hotel\" → was not."
+        },
+        {
+          "type": "fill",
+          "prompt": "What ___ (they / buy) at the market yesterday?",
+          "answers": [
+            "did they buy"
+          ],
+          "explanation_vi": "What + did + they + V.",
+          "explanation_en": "What + did + they + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (not / have) enough time to finish the test.",
+          "answers": [
+            "did not have"
+          ],
+          "explanation_vi": "did not + have (không dùng had).",
+          "explanation_en": "did not + have (not had)."
+        },
+        {
+          "type": "correct",
+          "prompt": "I didn't went to class yesterday.",
+          "answers": [
+            "I didn't go to class yesterday."
+          ],
+          "explanation_vi": "Sau \"didn't\" dùng nguyên mẫu: go.",
+          "explanation_en": "After \"didn't\" use the base form: go."
+        },
+        {
+          "type": "correct",
+          "prompt": "Where you bought that bag?",
+          "answers": [
+            "Where did you buy that bag?"
+          ],
+          "explanation_vi": "Câu hỏi Wh- cần \"did\" và động từ nguyên mẫu.",
+          "explanation_en": "A Wh- question needs \"did\" and the base verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Did she call you last night?",
+          "already_correct": true,
+          "answers": [
+            "Did she call you last night?"
+          ],
+          "explanation_vi": "Câu đã đúng: Did + she + V nguyên mẫu.",
+          "explanation_en": "Already correct: Did + she + base verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Did they were at the meeting?",
+          "answers": [
+            "Were they at the meeting?"
+          ],
+          "explanation_vi": "Câu có to be: đảo \"Were\", không dùng \"Did\".",
+          "explanation_en": "With to be: move \"Were\" forward, no \"Did\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "He not finished the report on time.",
+          "answers": [
+            "He didn't finish the report on time."
+          ],
+          "explanation_vi": "Phủ định quá khứ cần didn't + V nguyên mẫu.",
+          "explanation_en": "A past negative needs didn't + base verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "I liked the film. (→ phủ định)",
+          "answers": [
+            "I didn't like the film."
+          ],
+          "explanation_vi": "didn't + like (bỏ -d).",
+          "explanation_en": "didn't + like (drop the -d)."
+        },
+        {
+          "type": "transform",
+          "prompt": "She went to the doctor. (→ câu hỏi)",
+          "answers": [
+            "Did she go to the doctor?"
+          ],
+          "explanation_vi": "Did + she + go (went → go).",
+          "explanation_en": "Did + she + go (went → go)."
+        },
+        {
+          "type": "transform",
+          "prompt": "They were happy with the service. (→ phủ định)",
+          "answers": [
+            "They weren't happy with the service."
+          ],
+          "explanation_vi": "were + not → weren't.",
+          "explanation_en": "were + not → weren't."
+        },
+        {
+          "type": "transform",
+          "prompt": "You stayed in a hotel. (→ hỏi với Where)",
+          "answers": [
+            "Where did you stay?"
+          ],
+          "explanation_vi": "Where + did + you + stay; \"in a hotel\" được thay bằng Where.",
+          "explanation_en": "Where + did + you + stay; Where replaces \"in a hotel\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "The test was difficult. (→ câu hỏi)",
+          "answers": [
+            "Was the test difficult?"
+          ],
+          "explanation_vi": "Đưa \"Was\" lên trước chủ ngữ.",
+          "explanation_en": "Move \"Was\" before the subject."
+        }
+      ],
+      "check": {
+        "prompt": "___ your parents visit you last weekend?",
+        "options": [
+          "Did",
+          "Were",
+          "Do",
+          "Was"
+        ],
+        "answer": 0
+      }
+    }
+  ]
+}

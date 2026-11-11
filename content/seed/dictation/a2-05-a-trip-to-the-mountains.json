@@ -1,0 +1,83 @@
+{
+  "title": "A trip to the mountains",
+  "title_vi": "Chuyến đi lên núi",
+  "cefr": "A2",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "Last summer, my friends and I travelled to Sa Pa.",
+      "blanks": [
+        1,
+        6
+      ],
+      "vi": "Mùa hè năm ngoái, tôi và các bạn đi Sa Pa."
+    },
+    {
+      "text": "We took a night train from Hanoi to Lao Cai.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Chúng tôi đi tàu đêm từ Hà Nội đến Lào Cai."
+    },
+    {
+      "text": "The journey was long, but the beds were comfortable.",
+      "blanks": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "vi": "Chuyến đi dài nhưng giường nằm thoải mái."
+    },
+    {
+      "text": "We stayed with a local family for 3 nights.",
+      "blanks": [
+        1,
+        5,
+        7,
+        8
+      ],
+      "vi": "Chúng tôi ở nhà một gia đình địa phương 3 đêm."
+    },
+    {
+      "text": "Every morning, we walked through green rice fields.",
+      "blanks": [
+        1,
+        3,
+        6
+      ],
+      "vi": "Sáng nào chúng tôi cũng đi bộ qua những ruộng lúa xanh."
+    },
+    {
+      "text": "The air was fresh, and the views were amazing.",
+      "blanks": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "vi": "Không khí trong lành và cảnh vật tuyệt đẹp."
+    },
+    {
+      "text": "I bought a colourful bag as a gift for my mother.",
+      "blanks": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "vi": "Tôi mua một chiếc túi nhiều màu làm quà cho mẹ."
+    },
+    {
+      "text": "It was the best holiday I have ever had.",
+      "blanks": [
+        3,
+        4,
+        8
+      ],
+      "vi": "Đó là kỳ nghỉ tuyệt nhất tôi từng có."
+    }
+  ]
+}

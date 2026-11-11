@@ -1,0 +1,162 @@
+[
+  {
+    "topic": "education",
+    "side": "for",
+    "claim": "Free university education gives every talented student an equal chance, regardless of family income.",
+    "reason": "When tuition fees are high, bright students from poor families often leave education early, so society loses their potential.",
+    "example": "In countries such as Germany, where public universities charge almost no tuition, students from low-income families enrol at higher rates.",
+    "explanation_vi": "Ủng hộ đại học miễn phí: học phí cao khiến sinh viên giỏi nhà nghèo bỏ học, xã hội mất nhân tài. Dùng cho đề về học phí, bình đẳng cơ hội.",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "education",
+    "side": "for",
+    "claim": "Investing in higher education brings long-term economic benefits for the whole country.",
+    "reason": "Graduates tend to earn more, pay more tax and create innovative businesses, so public spending on universities pays for itself over time.",
+    "example": "Many technology start-ups in South Korea and Singapore were founded by graduates of state-funded universities.",
+    "explanation_vi": "Chi tiền cho giáo dục đại học là khoản đầu tư: người tốt nghiệp đóng thuế nhiều hơn, lập doanh nghiệp, kinh tế tăng trưởng.",
+    "band": 7.0,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "education",
+    "side": "for",
+    "claim": "Online learning makes education more flexible and accessible for working adults.",
+    "reason": "People with jobs or families can study at their own pace without travelling or giving up their income.",
+    "example": "A nurse in a rural province can now complete an accredited English course online in the evenings after her shift.",
+    "explanation_vi": "Học trực tuyến linh hoạt, giúp người đi làm và người ở vùng xa tiếp cận giáo dục. Dùng cho đề so sánh học online và học trên lớp.",
+    "band": 6.0,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "education",
+    "side": "for",
+    "claim": "Schools should teach practical life skills alongside academic subjects.",
+    "reason": "Skills such as managing money, cooking and communicating help young people become independent and cope with adult life.",
+    "example": "Students who take a basic financial literacy course are less likely to fall into credit card debt in their twenties.",
+    "explanation_vi": "Trường học nên dạy kỹ năng sống (quản lý tiền, giao tiếp) bên cạnh môn học, giúp người trẻ tự lập.",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "education",
+    "side": "against",
+    "claim": "Making university free places a heavy burden on taxpayers, including those who never attend university.",
+    "reason": "Government money is limited, and funds spent on tuition cannot be used for healthcare, primary schools or infrastructure.",
+    "example": "A factory worker who left school at eighteen would still pay taxes that fund the degrees of future lawyers and doctors.",
+    "explanation_vi": "Phản đối đại học miễn phí: tiền thuế của cả người không học đại học bị dùng, trong khi ngân sách cho y tế, trường tiểu học bị thiếu.",
+    "band": 7.0,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "education",
+    "side": "against",
+    "claim": "Free tuition may lower the quality of university education.",
+    "reason": "If universities depend only on limited state funding, they may have overcrowded classes, fewer resources and lower teacher salaries.",
+    "example": "In some systems with free tuition, first-year lectures have hundreds of students and very little contact with professors.",
+    "explanation_vi": "Miễn học phí có thể làm giảm chất lượng: trường thiếu tiền, lớp quá đông, giảng viên lương thấp.",
+    "band": 7.0,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "education",
+    "side": "against",
+    "claim": "Online learning cannot fully replace face-to-face teaching.",
+    "reason": "Many students struggle with self-discipline at home, and they miss the direct feedback and social interaction a classroom provides.",
+    "example": "During school closures in 2020 and 2021, many teachers reported that students fell behind, especially younger children.",
+    "explanation_vi": "Học online không thay được lớp học trực tiếp: học sinh khó tự giác, thiếu tương tác và phản hồi trực tiếp từ giáo viên.",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "education",
+    "side": "against",
+    "claim": "A university degree is not the only path to a successful career.",
+    "reason": "Vocational training and apprenticeships give young people practical skills that employers need, often at a much lower cost.",
+    "example": "Skilled electricians and chefs who train through apprenticeships can earn as much as many office workers with degrees.",
+    "explanation_vi": "Không phải ai cũng cần học đại học: học nghề rẻ hơn và đáp ứng nhu cầu thị trường lao động. Dùng cho đề \"mọi người có nên học đại học\".",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "environment",
+    "side": "for",
+    "claim": "Governments should take the main responsibility for protecting the environment through strict laws.",
+    "reason": "Large-scale problems such as industrial pollution can only be solved by rules that apply to every company, not by individual choices.",
+    "example": "Bans on single-use plastic bags in many countries have cut plastic waste far more than voluntary campaigns ever did.",
+    "explanation_vi": "Chính phủ phải chịu trách nhiệm chính bằng luật: vấn đề lớn như ô nhiễm công nghiệp không thể giải quyết chỉ bằng ý thức cá nhân.",
+    "band": 6.5,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "environment",
+    "side": "for",
+    "claim": "Higher taxes on polluting activities encourage people and businesses to change their behaviour.",
+    "reason": "When pollution becomes expensive, companies look for cleaner technology and consumers choose greener products.",
+    "example": "After congestion charges were introduced in cities such as London and Stockholm, traffic and air pollution in the centre fell noticeably.",
+    "explanation_vi": "Đánh thuế vào hoạt động gây ô nhiễm khiến doanh nghiệp và người dân đổi hành vi, chọn công nghệ sạch hơn.",
+    "band": 7.0,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "environment",
+    "side": "for",
+    "claim": "Investing in public transport is one of the most effective ways to reduce urban pollution.",
+    "reason": "A reliable metro or bus network persuades people to leave their cars and motorbikes at home, which cuts emissions and congestion.",
+    "example": "The new metro lines in Hanoi and Ho Chi Minh City are expected to take thousands of motorbikes off the roads every day.",
+    "explanation_vi": "Đầu tư giao thông công cộng giảm ô nhiễm và kẹt xe ở thành phố. Ví dụ gần gũi: metro Hà Nội, TP.HCM.",
+    "band": 6.0,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "environment",
+    "side": "for",
+    "claim": "Individuals can make a real difference through their daily choices.",
+    "reason": "Small actions such as recycling, saving energy and eating less meat add up to a large impact when millions of people do them.",
+    "example": "If every household in a city of eight million switched to LED bulbs, the city would save a significant amount of electricity each year.",
+    "explanation_vi": "Mỗi cá nhân đều góp phần: hành động nhỏ (tái chế, tiết kiệm điện, ăn ít thịt) nhân lên hàng triệu người tạo khác biệt lớn.",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "environment",
+    "side": "against",
+    "claim": "Strict environmental regulations can slow economic growth and cost jobs.",
+    "reason": "Factories facing high compliance costs may cut staff, raise prices or move production to countries with weaker rules.",
+    "example": "Some manufacturers have relocated to countries with looser pollution laws, which simply moves the pollution elsewhere.",
+    "explanation_vi": "Luật môi trường quá khắt khe có thể làm chậm kinh tế, mất việc làm; nhà máy chuyển sang nước có luật lỏng hơn, ô nhiễm chỉ dời chỗ.",
+    "band": 7.0,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "environment",
+    "side": "against",
+    "claim": "Green taxes often hit low-income families the hardest.",
+    "reason": "Poorer households spend a larger share of their income on fuel, electricity and transport, so price increases affect them more.",
+    "example": "A higher fuel tax means little to a wealthy professional but can take a large share of a delivery driver's monthly income.",
+    "explanation_vi": "Thuế môi trường gây thiệt nhiều nhất cho người thu nhập thấp vì họ chi phần lớn thu nhập cho xăng, điện, đi lại.",
+    "band": 7.0,
+    "use_for": ["w2"]
+  },
+  {
+    "topic": "environment",
+    "side": "against",
+    "claim": "Individual action alone is not enough to solve environmental problems.",
+    "reason": "A small number of large companies and industries produce most emissions, so personal efforts have limited effect without wider change.",
+    "example": "One person giving up plastic straws saves very little compared with the waste produced by a single large factory.",
+    "explanation_vi": "Hành động cá nhân là chưa đủ: phần lớn khí thải đến từ doanh nghiệp lớn và công nghiệp, cần thay đổi ở tầm hệ thống.",
+    "band": 6.5,
+    "use_for": ["w2", "s3"]
+  },
+  {
+    "topic": "environment",
+    "side": "against",
+    "claim": "Developing countries should not be expected to follow the same environmental standards as rich nations.",
+    "reason": "These countries still need cheap energy and industry to reduce poverty, while rich nations caused most historical emissions.",
+    "example": "Many developing economies still depend on coal power to supply electricity to growing cities and factories.",
+    "explanation_vi": "Không nên bắt nước đang phát triển theo cùng chuẩn môi trường như nước giàu: họ cần năng lượng rẻ để thoát nghèo, còn nước giàu thải phần lớn khí thải trong lịch sử.",
+    "band": 7.5,
+    "use_for": ["w2"]
+  }
+]

@@ -1,0 +1,481 @@
+{
+ "slug": "pronouns",
+ "lessons": [
+  {
+   "slug": "1",
+   "name_en": "Subject and object pronouns",
+   "name_vi": "Đại từ chủ ngữ và tân ngữ",
+   "focus": "Dùng I/he/she/they làm chủ ngữ trước động từ và me/him/her/them làm tân ngữ sau động từ hoặc giới từ.",
+   "content_vi": "## A. Đại từ chủ ngữ\nĐại từ **chủ ngữ** đứng trước động từ, thay cho người/vật đã nhắc.\n\n*IELTS Speaking:* \"My best friend is a nurse. She works very long hours.\"\n\n| Chủ ngữ | Ví dụ |\n|---|---|\n| I / you / we / they | They live in Hue. |\n| he / she | He studies law. |\n| it | It is a busy city. |\n\n**Không nói:** ✗ My brother he is a doctor. → ✓ My brother is a doctor.\n**Vì sao:** đã có chủ ngữ (my brother) thì không thêm he.\n\n## B. Đại từ tân ngữ\nĐại từ **tân ngữ** đứng sau động từ hoặc sau giới từ (with, for, to, about).\n\n*IELTS Speaking:* \"My grandparents are very kind. I visit them every weekend.\"\n\n| Chủ ngữ | Tân ngữ | Ví dụ |\n|---|---|---|\n| I | me | Call me later. |\n| he / she | him / her | I help her with English. |\n| we / they | us / them | The teacher gave us homework. |\n| it / you | it / you | I like it. |\n\n**Không nói:** ✗ My parents always support I. → ✓ My parents always support me.\n**Vì sao:** sau động từ support phải dùng tân ngữ me.\n\n**Mẹo lấy band:** Khi nói về người, dùng he/she/they để không lặp lại tên — câu trả lời Speaking sẽ trôi chảy hơn.",
+   "content_en": "## A. Subject pronouns\nA **subject** pronoun comes before the verb and replaces a person or thing already mentioned.\n\n*IELTS Speaking:* \"My best friend is a nurse. She works very long hours.\"\n\n| Subject | Example |\n|---|---|\n| I / you / we / they | They live in Hue. |\n| he / she | He studies law. |\n| it | It is a busy city. |\n\n**Don't say:** ✗ My brother he is a doctor. → ✓ My brother is a doctor.\n**Why:** the sentence already has a subject (my brother), so do not add he.\n\n## B. Object pronouns\nAn **object** pronoun comes after a verb or a preposition (with, for, to, about).\n\n*IELTS Speaking:* \"My grandparents are very kind. I visit them every weekend.\"\n\n| Subject | Object | Example |\n|---|---|---|\n| I | me | Call me later. |\n| he / she | him / her | I help her with English. |\n| we / they | us / them | The teacher gave us homework. |\n| it / you | it / you | I like it. |\n\n**Don't say:** ✗ My parents always support I. → ✓ My parents always support me.\n**Why:** after the verb support, use the object form me.\n\n**Band tip:** When you talk about people, use he/she/they instead of repeating names — your Speaking answers will sound more fluent.",
+   "high_band_examples": [
+    "My teachers inspired me to study medicine, and I still keep in touch with them.",
+    "Social media connects us with friends, but it can also distract us from work.",
+    "When my sister moved to Hanoi, I helped her find a flat.",
+    "Tourists love Hoi An because it keeps its old character."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "My father is a farmer. ___ grows rice and vegetables.",
+     "options": [
+      "Him",
+      "She",
+      "He",
+      "His"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Chủ ngữ chỉ người nam → He.",
+     "explanation_en": "Male subject → He."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Our teacher is very kind. We all like ___.",
+     "options": [
+      "her",
+      "she",
+      "hers",
+      "they"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Sau động từ like → tân ngữ her.",
+     "explanation_en": "After the verb like → object her."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Can you help ___ with this report?",
+     "options": [
+      "I",
+      "my",
+      "mine",
+      "me"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Sau help → tân ngữ me.",
+     "explanation_en": "After help → object me."
+    },
+    {
+     "type": "recognition",
+     "prompt": "My friends and I play football. ___ play every Sunday.",
+     "options": [
+      "Us",
+      "We",
+      "They",
+      "Our"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Chủ ngữ gồm tôi và bạn → We.",
+     "explanation_en": "Subject including me → We."
+    },
+    {
+     "type": "recognition",
+     "prompt": "I have two cousins. I often talk to ___ online.",
+     "options": [
+      "they",
+      "their",
+      "them",
+      "theirs"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Sau giới từ to → tân ngữ them.",
+     "explanation_en": "After the preposition to → object them."
+    },
+    {
+     "type": "fill",
+     "prompt": "This phone is new. ___ (it) has a great camera.",
+     "answers": [
+      "It"
+     ],
+     "explanation_vi": "Chủ ngữ chỉ vật → It.",
+     "explanation_en": "Subject for a thing → It."
+    },
+    {
+     "type": "fill",
+     "prompt": "My grandmother lives with ___ (we).",
+     "answers": [
+      "us"
+     ],
+     "explanation_vi": "Sau giới từ with → us.",
+     "explanation_en": "After with → us."
+    },
+    {
+     "type": "fill",
+     "prompt": "Lan is my classmate. I study with ___ (she) every evening.",
+     "answers": [
+      "her"
+     ],
+     "explanation_vi": "Sau with → her.",
+     "explanation_en": "After with → her."
+    },
+    {
+     "type": "fill",
+     "prompt": "Mr Nam is our boss. Everyone respects ___ (he).",
+     "answers": [
+      "him"
+     ],
+     "explanation_vi": "Sau respects → him.",
+     "explanation_en": "After respects → him."
+    },
+    {
+     "type": "fill",
+     "prompt": "Where are my keys? I can't find ___ (they).",
+     "answers": [
+      "them"
+     ],
+     "explanation_vi": "Sau find → them.",
+     "explanation_en": "After find → them."
+    },
+    {
+     "type": "correct",
+     "prompt": "Me and my sister go to the same school.",
+     "answers": [
+      "My sister and I go to the same school.",
+      "I and my sister go to the same school."
+     ],
+     "explanation_vi": "Chủ ngữ dùng I, không dùng me.",
+     "explanation_en": "As a subject, use I, not me."
+    },
+    {
+     "type": "correct",
+     "prompt": "My mother she cooks every day.",
+     "answers": [
+      "My mother cooks every day.",
+      "She cooks every day."
+     ],
+     "explanation_vi": "Đã có chủ ngữ My mother, bỏ she.",
+     "explanation_en": "The subject is My mother, so remove she."
+    },
+    {
+     "type": "correct",
+     "prompt": "The manager gave we a new task.",
+     "answers": [
+      "The manager gave us a new task."
+     ],
+     "explanation_vi": "Sau gave → tân ngữ us.",
+     "explanation_en": "After gave → object us."
+    },
+    {
+     "type": "correct",
+     "prompt": "I sent him an email yesterday.",
+     "already_correct": true,
+     "answers": [
+      "I sent him an email yesterday."
+     ],
+     "explanation_vi": "Câu đã đúng: him là tân ngữ sau sent.",
+     "explanation_en": "Already correct: him is the object after sent."
+    },
+    {
+     "type": "correct",
+     "prompt": "This book is for my brother. Please give it to he.",
+     "answers": [
+      "This book is for my brother. Please give it to him."
+     ],
+     "explanation_vi": "Sau to → him.",
+     "explanation_en": "After to → him."
+    },
+    {
+     "type": "transform",
+     "prompt": "I called Minh. (→ thay Minh bằng đại từ)",
+     "answers": [
+      "I called him."
+     ],
+     "explanation_vi": "Minh là tân ngữ, nam → him.",
+     "explanation_en": "Minh is a male object → him."
+    },
+    {
+     "type": "transform",
+     "prompt": "Hoa and Mai are nurses. (→ thay Hoa and Mai bằng đại từ)",
+     "answers": [
+      "They are nurses."
+     ],
+     "explanation_vi": "Hai người, chủ ngữ → They.",
+     "explanation_en": "Two people as subject → They."
+    },
+    {
+     "type": "transform",
+     "prompt": "The students love the new library. (→ thay the new library bằng đại từ)",
+     "answers": [
+      "The students love it."
+     ],
+     "explanation_vi": "Một vật, tân ngữ → it.",
+     "explanation_en": "One thing as object → it."
+    },
+    {
+     "type": "transform",
+     "prompt": "My parents and I travel together. (→ thay My parents and I bằng đại từ)",
+     "answers": [
+      "We travel together."
+     ],
+     "explanation_vi": "Gồm tôi → We.",
+     "explanation_en": "Including me → We."
+    },
+    {
+     "type": "transform",
+     "prompt": "She talks to my brother and me. (→ thay my brother and me bằng đại từ)",
+     "answers": [
+      "She talks to us."
+     ],
+     "explanation_vi": "Sau to, gồm tôi → us.",
+     "explanation_en": "After to, including me → us."
+    }
+   ],
+   "check": {
+    "prompt": "My neighbours are friendly. I often chat with ___.",
+    "options": [
+     "they",
+     "them",
+     "their",
+     "theirs"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "slug": "2",
+   "name_en": "Possessives: my, mine and 's",
+   "name_vi": "Sở hữu: my, mine và 's",
+   "focus": "Dùng tính từ sở hữu (my, her) trước danh từ, đại từ sở hữu (mine, hers) đứng một mình, và 's để chỉ sở hữu của người.",
+   "content_vi": "## A. Tính từ sở hữu và đại từ sở hữu\n**Tính từ sở hữu** đứng trước danh từ. **Đại từ sở hữu** đứng một mình, thay cho cả cụm.\n\n*IELTS Speaking:* \"My hometown is small, but my friend's hometown is even smaller. Hers has only one street.\"\n\n| Chủ ngữ | Trước danh từ | Đứng một mình |\n|---|---|---|\n| I | my book | mine |\n| you | your book | yours |\n| he / she | his / her book | his / hers |\n| it | its colour | — |\n| we / they | our / their book | ours / theirs |\n\n**Không nói:** ✗ This laptop is my. → ✓ This laptop is mine.\n**Vì sao:** không có danh từ phía sau nên dùng mine.\n\n## B. Sở hữu cách 's\nDùng **'s** sau tên người hoặc danh từ chỉ người. Danh từ số nhiều đã có -s chỉ thêm dấu '.\n\n*IELTS Writing Task 2:* \"Parents' attitudes have a strong effect on children's education.\"\n\n| Dạng | Ví dụ |\n|---|---|\n| người số ít + 's | my mother's job |\n| số nhiều không có -s + 's | children's books, people's lives |\n| số nhiều có -s + ' | my parents' house |\n\n**Không nói:** ✗ the house of my uncle → ✓ my uncle's house\n**Vì sao:** với người, tiếng Anh dùng 's tự nhiên hơn \"of\".\n\n**Mẹo lấy band:** Đừng nhầm its (của nó) với it's (it is). Lỗi này dễ bị trừ điểm trong Writing.",
+   "content_en": "## A. Possessive adjectives and pronouns\nA **possessive adjective** comes before a noun. A **possessive pronoun** stands alone and replaces the whole phrase.\n\n*IELTS Speaking:* \"My hometown is small, but my friend's hometown is even smaller. Hers has only one street.\"\n\n| Subject | Before a noun | Alone |\n|---|---|---|\n| I | my book | mine |\n| you | your book | yours |\n| he / she | his / her book | his / hers |\n| it | its colour | — |\n| we / they | our / their book | ours / theirs |\n\n**Don't say:** ✗ This laptop is my. → ✓ This laptop is mine.\n**Why:** no noun follows, so use mine.\n\n## B. Possessive 's\nUse **'s** after a name or a noun for a person. Plural nouns that already end in -s just add '.\n\n*IELTS Writing Task 2:* \"Parents' attitudes have a strong effect on children's education.\"\n\n| Form | Example |\n|---|---|\n| singular person + 's | my mother's job |\n| plural without -s + 's | children's books, people's lives |\n| plural with -s + ' | my parents' house |\n\n**Don't say:** ✗ the house of my uncle → ✓ my uncle's house\n**Why:** for people, English uses 's more naturally than \"of\".\n\n**Band tip:** Do not confuse its (belonging to it) with it's (it is). This mistake costs marks in Writing.",
+   "high_band_examples": [
+    "Parents' attitudes towards learning have a strong effect on their children's results.",
+    "The city is famous for its street food and its friendly people.",
+    "My opinion is different from my classmates', but I respect theirs.",
+    "Technology has changed people's lives in ways our grandparents could not imagine."
+   ],
+   "exercises": [
+    {
+     "type": "recognition",
+     "prompt": "This is my bag. That one is ___.",
+     "options": [
+      "your",
+      "yours",
+      "you",
+      "you're"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Đứng một mình, không có danh từ → yours.",
+     "explanation_en": "Stands alone with no noun → yours."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The company changed ___ logo last year.",
+     "options": [
+      "its",
+      "it's",
+      "their's",
+      "it"
+     ],
+     "answers": [
+      "A"
+     ],
+     "explanation_vi": "Của công ty (vật) → its; it's = it is.",
+     "explanation_en": "Belonging to the company → its; it's = it is."
+    },
+    {
+     "type": "recognition",
+     "prompt": "We visited ___ house in Hue.",
+     "options": [
+      "my grandparent's",
+      "my grandparents's",
+      "my grandparents'",
+      "my grandparents"
+     ],
+     "answers": [
+      "C"
+     ],
+     "explanation_vi": "Số nhiều có -s → chỉ thêm '.",
+     "explanation_en": "Plural ending in -s → add only '."
+    },
+    {
+     "type": "recognition",
+     "prompt": "Is this your pen or ___?",
+     "options": [
+      "her",
+      "she",
+      "she's",
+      "hers"
+     ],
+     "answers": [
+      "D"
+     ],
+     "explanation_vi": "Đứng một mình → hers.",
+     "explanation_en": "Stands alone → hers."
+    },
+    {
+     "type": "recognition",
+     "prompt": "The ___ playground is next to the school.",
+     "options": [
+      "childrens'",
+      "children's",
+      "childs'",
+      "childrens"
+     ],
+     "answers": [
+      "B"
+     ],
+     "explanation_vi": "Children là số nhiều không -s → children's.",
+     "explanation_en": "Children is a plural without -s → children's."
+    },
+    {
+     "type": "fill",
+     "prompt": "Minh and Lan love ___ (they) new apartment.",
+     "answers": [
+      "their"
+     ],
+     "explanation_vi": "Trước danh từ apartment → their.",
+     "explanation_en": "Before the noun apartment → their."
+    },
+    {
+     "type": "fill",
+     "prompt": "I forgot my umbrella, so my friend lent me ___ (she).",
+     "answers": [
+      "hers"
+     ],
+     "explanation_vi": "Đứng một mình thay cho her umbrella → hers.",
+     "explanation_en": "Stands alone for her umbrella → hers."
+    },
+    {
+     "type": "fill",
+     "prompt": "That red car is ___ (Nam) car.",
+     "answers": [
+      "Nam's"
+     ],
+     "explanation_vi": "Sở hữu của người → Nam's.",
+     "explanation_en": "Possession by a person → Nam's."
+    },
+    {
+     "type": "fill",
+     "prompt": "The tree lost all of ___ (it) leaves in winter.",
+     "answers": [
+      "its"
+     ],
+     "explanation_vi": "Của cái cây → its.",
+     "explanation_en": "Belonging to the tree → its."
+    },
+    {
+     "type": "fill",
+     "prompt": "This classroom is ___ (we), and that one is theirs.",
+     "answers": [
+      "ours"
+     ],
+     "explanation_vi": "Đứng một mình → ours.",
+     "explanation_en": "Stands alone → ours."
+    },
+    {
+     "type": "correct",
+     "prompt": "This is the car of my father.",
+     "answers": [
+      "This is my father's car."
+     ],
+     "explanation_vi": "Với người, dùng 's tự nhiên hơn.",
+     "explanation_en": "For people, 's is more natural."
+    },
+    {
+     "type": "correct",
+     "prompt": "Is this notebook your?",
+     "answers": [
+      "Is this notebook yours?"
+     ],
+     "explanation_vi": "Đứng cuối, không có danh từ → yours.",
+     "explanation_en": "At the end with no noun → yours."
+    },
+    {
+     "type": "correct",
+     "prompt": "The hotel is famous for it's view of the sea.",
+     "answers": [
+      "The hotel is famous for its view of the sea."
+     ],
+     "explanation_vi": "Sở hữu dùng its, không phải it's.",
+     "explanation_en": "Possession is its, not it's."
+    },
+    {
+     "type": "correct",
+     "prompt": "My sister's job is very stressful.",
+     "already_correct": true,
+     "answers": [
+      "My sister's job is very stressful."
+     ],
+     "explanation_vi": "Câu đã đúng: my sister's job dùng 's đúng.",
+     "explanation_en": "Already correct: my sister's job uses 's correctly."
+    },
+    {
+     "type": "correct",
+     "prompt": "He lives with him parents in Can Tho.",
+     "answers": [
+      "He lives with his parents in Can Tho."
+     ],
+     "explanation_vi": "Trước danh từ → his.",
+     "explanation_en": "Before a noun → his."
+    },
+    {
+     "type": "transform",
+     "prompt": "This is my phone. (→ This phone is ...)",
+     "answers": [
+      "This phone is mine."
+     ],
+     "explanation_vi": "Đứng cuối → mine.",
+     "explanation_en": "At the end → mine."
+    },
+    {
+     "type": "transform",
+     "prompt": "The bike belongs to Linh. (→ dùng 's: It is ...)",
+     "answers": [
+      "It is Linh's bike."
+     ],
+     "explanation_vi": "Sở hữu của người → Linh's.",
+     "explanation_en": "Possession by a person → Linh's."
+    },
+    {
+     "type": "transform",
+     "prompt": "The garden belongs to my parents. (→ dùng sở hữu cách: It is ...)",
+     "answers": [
+      "It is my parents' garden."
+     ],
+     "explanation_vi": "Số nhiều có -s → parents'.",
+     "explanation_en": "Plural with -s → parents'."
+    },
+    {
+     "type": "transform",
+     "prompt": "These are their books. (→ These books are ...)",
+     "answers": [
+      "These books are theirs."
+     ],
+     "explanation_vi": "Đứng cuối → theirs.",
+     "explanation_en": "At the end → theirs."
+    },
+    {
+     "type": "transform",
+     "prompt": "That is her laptop. (→ That laptop is ...)",
+     "answers": [
+      "That laptop is hers."
+     ],
+     "explanation_vi": "Đứng cuối → hers.",
+     "explanation_en": "At the end → hers."
+    }
+   ],
+   "check": {
+    "prompt": "Nam's room is bigger than ___.",
+    "options": [
+     "my",
+     "me",
+     "mine",
+     "I"
+    ],
+    "answer": 2
+   }
+  }
+ ]
+}

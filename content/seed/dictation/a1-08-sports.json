@@ -1,0 +1,79 @@
+{
+  "title": "Sports",
+  "title_vi": "Thể thao",
+  "cefr": "A1",
+  "topic": "sports",
+  "sentences": [
+    {
+      "text": "I play tennis on Sundays.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Tôi chơi quần vợt vào Chủ nhật."
+    },
+    {
+      "text": "My friend runs every morning.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Bạn tôi chạy bộ mỗi sáng."
+    },
+    {
+      "text": "We swim at the pool after work.",
+      "blanks": [
+        1,
+        4,
+        6
+      ],
+      "vi": "Chúng tôi bơi ở hồ bơi sau giờ làm."
+    },
+    {
+      "text": "Football is popular in Vietnam.",
+      "blanks": [
+        0,
+        2,
+        4
+      ],
+      "vi": "Bóng đá rất phổ biến ở Việt Nam."
+    },
+    {
+      "text": "Our team has 11 players.",
+      "blanks": [
+        1,
+        3,
+        4
+      ],
+      "vi": "Đội chúng tôi có 11 cầu thủ."
+    },
+    {
+      "text": "I watch the match on TV.",
+      "blanks": [
+        1,
+        3
+      ],
+      "vi": "Tôi xem trận đấu trên TV."
+    },
+    {
+      "text": "Our team wins the game.",
+      "blanks": [
+        1,
+        2,
+        4
+      ],
+      "vi": "Đội chúng tôi thắng trận."
+    },
+    {
+      "text": "Sport makes me happy and strong.",
+      "blanks": [
+        1,
+        3,
+        5
+      ],
+      "vi": "Thể thao giúp tôi vui và khỏe."
+    }
+  ]
+}

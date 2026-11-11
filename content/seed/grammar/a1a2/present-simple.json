@@ -1,0 +1,717 @@
+{
+  "slug": "present-simple",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Habits and facts",
+      "name_vi": "Thói quen và sự thật",
+      "focus": "Dùng Present Simple cho thói quen, lịch trình và sự thật chung; đặt trạng từ tần suất đúng chỗ.",
+      "content_vi": "## A. Thói quen và trạng từ tần suất\nDùng hiện tại đơn cho việc lặp lại: hằng ngày, hằng tuần, thường xuyên.\nIELTS Speaking: *I usually go to the gym after work, and I never miss a Sunday run.*\n\n| Thành phần | Vị trí | Ví dụ |\n|---|---|---|\n| I / You / We / They + V | động từ nguyên mẫu | We walk to school. |\n| always, usually, often, never | trước động từ thường | I often cook at home. |\n| always, usually, often, never | sau to be | They are always busy. |\n| every day, on Sundays | cuối câu | I swim on Sundays. |\n\n**Không nói:** ✗ I go always to bed late. → ✓ I always go to bed late.\n**Vì sao:** Trạng từ tần suất đứng trước động từ thường, sau to be.\n\n## B. Sự thật chung và lịch trình\nDùng hiện tại đơn cho điều luôn đúng và giờ giấc cố định (tàu, xe, lớp học).\nIELTS Writing: *Trees absorb carbon dioxide. The first bus leaves at 5 a.m.*\n\n| Loại | Ví dụ |\n|---|---|\n| Sự thật khoa học | Water boils at 100°C. |\n| Điều chung của xã hội | People in Vietnam drink a lot of tea. |\n| Lịch trình | The class starts at 8. |\n\n**Không nói:** ✗ Many people in Vietnam are drinking tea every day. → ✓ Many people in Vietnam drink tea every day.\n**Vì sao:** Thói quen và sự thật chung dùng hiện tại đơn, không dùng hiện tại tiếp diễn.\n\n**Mẹo lấy band:** Câu nhận định chung trong Task 2 dùng hiện tại đơn: *Many people believe that …*, *Technology plays a key role in …*.",
+      "content_en": "## A. Habits and frequency adverbs\nUse the present simple for things you do again and again: every day, every week, often.\nIELTS Speaking: *I usually go to the gym after work, and I never miss a Sunday run.*\n\n| Part | Position | Example |\n|---|---|---|\n| I / You / We / They + V | base verb | We walk to school. |\n| always, usually, often, never | before a main verb | I often cook at home. |\n| always, usually, often, never | after to be | They are always busy. |\n| every day, on Sundays | end of sentence | I swim on Sundays. |\n\n**Don't say:** ✗ I go always to bed late. → ✓ I always go to bed late.\n**Why:** Frequency adverbs go before a main verb and after to be.\n\n## B. General facts and timetables\nUse the present simple for things that are always true and for fixed times (trains, buses, classes).\nIELTS Writing: *Trees absorb carbon dioxide. The first bus leaves at 5 a.m.*\n\n| Type | Example |\n|---|---|\n| Scientific fact | Water boils at 100°C. |\n| General social fact | People in Vietnam drink a lot of tea. |\n| Timetable | The class starts at 8. |\n\n**Don't say:** ✗ Many people in Vietnam are drinking tea every day. → ✓ Many people in Vietnam drink tea every day.\n**Why:** Habits and general facts use the present simple, not the present continuous.\n\n**Band tip:** General statements in Task 2 use the present simple: *Many people believe that …*, *Technology plays a key role in …*.",
+      "high_band_examples": [
+        "I usually cycle to work, which keeps me fit and saves money.",
+        "Most people in my city rely on motorbikes because public transport is limited.",
+        "Many families eat dinner together, even when their schedules are busy.",
+        "Trees absorb carbon dioxide and help to cool urban areas."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ to the gym three times a week.",
+          "options": [
+            "go",
+            "goes",
+            "going",
+            "to go"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thói quen với \"I\" → động từ nguyên mẫu \"go\".",
+          "explanation_en": "A habit with \"I\" → base verb \"go\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Water ___ at 100 degrees Celsius.",
+          "options": [
+            "is boiling",
+            "boil",
+            "boils",
+            "boiled"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sự thật khoa học → hiện tại đơn \"boils\".",
+          "explanation_en": "A scientific fact → present simple \"boils\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We ___ breakfast at home on weekdays.",
+          "options": [
+            "have usually",
+            "usually have",
+            "usually having",
+            "are usually have"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Trạng từ tần suất đứng trước động từ thường.",
+          "explanation_en": "A frequency adverb goes before the main verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My parents ___ in a small village near Hue.",
+          "options": [
+            "lives",
+            "living",
+            "is live",
+            "live"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"My parents\" số nhiều → \"live\".",
+          "explanation_en": "Plural \"My parents\" → \"live\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The first bus ___ at 5 a.m. every day.",
+          "options": [
+            "leave",
+            "leaving",
+            "leaves",
+            "is leave"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Lịch trình cố định → hiện tại đơn \"leaves\".",
+          "explanation_en": "A fixed timetable → present simple \"leaves\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (always / check) my email before work.",
+          "answers": [
+            "always check"
+          ],
+          "explanation_vi": "\"always\" đứng trước động từ thường.",
+          "explanation_en": "\"always\" goes before the main verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Students in my country ___ (wear) uniforms at school.",
+          "answers": [
+            "wear"
+          ],
+          "explanation_vi": "Sự thật chung, chủ ngữ số nhiều → \"wear\".",
+          "explanation_en": "A general fact with a plural subject → \"wear\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "My friends and I ___ (play) football every Sunday.",
+          "answers": [
+            "play"
+          ],
+          "explanation_vi": "\"My friends and I\" = we → \"play\".",
+          "explanation_en": "\"My friends and I\" = we → \"play\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "Bees ___ (make) honey.",
+          "answers": [
+            "make"
+          ],
+          "explanation_vi": "Sự thật chung, số nhiều → \"make\".",
+          "explanation_en": "A general fact, plural → \"make\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "They ___ (usually / take) the bus to university.",
+          "answers": [
+            "usually take"
+          ],
+          "explanation_vi": "\"usually\" đứng trước động từ thường.",
+          "explanation_en": "\"usually\" goes before the main verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "I go always to bed late.",
+          "answers": [
+            "I always go to bed late."
+          ],
+          "explanation_vi": "\"always\" đứng trước động từ thường.",
+          "explanation_en": "\"always\" goes before the main verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many people in Vietnam are drinking tea every day.",
+          "answers": [
+            "Many people in Vietnam drink tea every day."
+          ],
+          "explanation_vi": "Thói quen chung → hiện tại đơn, không dùng tiếp diễn.",
+          "explanation_en": "A general habit → present simple, not continuous."
+        },
+        {
+          "type": "correct",
+          "prompt": "We goes to the market on Saturdays.",
+          "answers": [
+            "We go to the market on Saturdays."
+          ],
+          "explanation_vi": "\"We\" đi với động từ nguyên mẫu \"go\".",
+          "explanation_en": "\"We\" takes the base verb \"go\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "I usually walk to school.",
+          "already_correct": true,
+          "answers": [
+            "I usually walk to school."
+          ],
+          "explanation_vi": "Câu đã đúng: \"usually\" trước động từ, thói quen dùng hiện tại đơn.",
+          "explanation_en": "Already correct: \"usually\" before the verb, present simple for a habit."
+        },
+        {
+          "type": "correct",
+          "prompt": "My classmates studies English every evening.",
+          "answers": [
+            "My classmates study English every evening."
+          ],
+          "explanation_vi": "\"My classmates\" số nhiều → \"study\", không thêm -es.",
+          "explanation_en": "Plural \"My classmates\" → \"study\", no -es."
+        },
+        {
+          "type": "transform",
+          "prompt": "I drink coffee in the morning. (→ thêm usually)",
+          "answers": [
+            "I usually drink coffee in the morning."
+          ],
+          "explanation_vi": "\"usually\" đặt trước động từ thường.",
+          "explanation_en": "Put \"usually\" before the main verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "We are busy on Mondays. (→ thêm always)",
+          "answers": [
+            "We are always busy on Mondays."
+          ],
+          "explanation_vi": "\"always\" đặt sau to be.",
+          "explanation_en": "Put \"always\" after to be."
+        },
+        {
+          "type": "transform",
+          "prompt": "They visit their grandparents. (→ thêm every weekend ở cuối câu)",
+          "answers": [
+            "They visit their grandparents every weekend."
+          ],
+          "explanation_vi": "Cụm chỉ tần suất như \"every weekend\" đứng cuối câu.",
+          "explanation_en": "Time phrases like \"every weekend\" go at the end."
+        },
+        {
+          "type": "transform",
+          "prompt": "I / get up / at six every day (→ viết thành câu hoàn chỉnh)",
+          "answers": [
+            "I get up at six every day.",
+            "I get up at 6 every day."
+          ],
+          "explanation_vi": "Thói quen với \"I\" → động từ nguyên mẫu.",
+          "explanation_en": "A habit with \"I\" → base verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "students / often / study / in the library (→ viết thành câu hoàn chỉnh)",
+          "answers": [
+            "Students often study in the library."
+          ],
+          "explanation_vi": "\"often\" trước động từ; chủ ngữ số nhiều → \"study\".",
+          "explanation_en": "\"often\" before the verb; plural subject → \"study\"."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ late for work.",
+        "options": [
+          "am never",
+          "never am",
+          "never be",
+          "am never be"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Negatives and questions",
+      "name_vi": "Phủ định và câu hỏi",
+      "focus": "Dùng don't / doesn't + động từ nguyên mẫu để phủ định và do / does để hỏi.",
+      "content_vi": "## A. Phủ định: don't / doesn't + V\nĐộng từ chính luôn ở dạng nguyên mẫu sau don't / doesn't.\nIELTS Speaking: *I don't watch much TV, and my father doesn't use social media.*\n\n| Chủ ngữ | Phủ định | Ví dụ |\n|---|---|---|\n| I / You / We / They | do not (don't) + V | We don't have classes on Saturday. |\n| He / She / It | does not (doesn't) + V | She doesn't eat meat. |\n\n**Không nói:** ✗ She doesn't likes cooking. → ✓ She doesn't like cooking. / ✗ I not understand. → ✓ I don't understand.\n**Vì sao:** \"does\" đã mang -s, nên động từ sau nó về nguyên mẫu; phủ định cần trợ động từ do / does.\n\n## B. Câu hỏi: Do / Does + S + V?\nCâu hỏi Có/Không: Do / Does + S + V? Câu hỏi Wh-: Wh- + do / does + S + V?\nIELTS Speaking Part 1: *Do you work or are you a student? What do you do in your free time?*\n\n| Loại | Cấu trúc | Ví dụ |\n|---|---|---|\n| Có/Không | Do / Does + S + V? | Does your city have a metro? |\n| Wh- | Where / What / How often + do / does + S + V? | Where do you live? |\n| Trả lời ngắn | Yes, S + do / does. / No, S + don't / doesn't. | Yes, I do. |\n\n**Không nói:** ✗ Where you live? → ✓ Where do you live? / ✗ Do your brother play sports? → ✓ Does your brother play sports?\n**Vì sao:** Câu hỏi với động từ thường cần do / does đứng trước chủ ngữ; he / she / it dùng does.\n\n**Mẹo lấy band:** Trả lời Part 1 bằng câu đầy đủ có tương phản: *I don't cook very often, but I do enjoy baking at weekends.*",
+      "content_en": "## A. Negatives: don't / doesn't + V\nThe main verb is always the base form after don't / doesn't.\nIELTS Speaking: *I don't watch much TV, and my father doesn't use social media.*\n\n| Subject | Negative | Example |\n|---|---|---|\n| I / You / We / They | do not (don't) + V | We don't have classes on Saturday. |\n| He / She / It | does not (doesn't) + V | She doesn't eat meat. |\n\n**Don't say:** ✗ She doesn't likes cooking. → ✓ She doesn't like cooking. / ✗ I not understand. → ✓ I don't understand.\n**Why:** \"does\" already carries the -s, so the verb after it is the base form; negatives need the helper do / does.\n\n## B. Questions: Do / Does + S + V?\nYes/No question: Do / Does + S + V? Wh- question: Wh- + do / does + S + V?\nIELTS Speaking Part 1: *Do you work or are you a student? What do you do in your free time?*\n\n| Type | Structure | Example |\n|---|---|---|\n| Yes/No | Do / Does + S + V? | Does your city have a metro? |\n| Wh- | Where / What / How often + do / does + S + V? | Where do you live? |\n| Short answer | Yes, S + do / does. / No, S + don't / doesn't. | Yes, I do. |\n\n**Don't say:** ✗ Where you live? → ✓ Where do you live? / ✗ Do your brother play sports? → ✓ Does your brother play sports?\n**Why:** Questions with ordinary verbs need do / does before the subject; he / she / it takes does.\n\n**Band tip:** Answer Part 1 in full sentences with a contrast: *I don't cook very often, but I do enjoy baking at weekends.*",
+      "high_band_examples": [
+        "I don't watch much TV these days because I prefer streaming content on my phone.",
+        "Many young people don't see the point of saving money when housing is so expensive.",
+        "Does technology really make us more productive, or does it simply distract us?",
+        "My city doesn't have a metro system yet, so traffic congestion is a serious problem."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ like crowded places.",
+          "options": [
+            "doesn't",
+            "don't",
+            "am not",
+            "not"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"I\" phủ định với động từ thường → \"don't\".",
+          "explanation_en": "Negative with \"I\" and an ordinary verb → \"don't\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ your sister work in a hospital?",
+          "options": [
+            "Do",
+            "Is",
+            "Does",
+            "Are"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"your sister\" số ít + động từ thường → \"Does\".",
+          "explanation_en": "Singular \"your sister\" + ordinary verb → \"Does\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My father ___ use social media.",
+          "options": [
+            "don't",
+            "isn't",
+            "not",
+            "doesn't"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"My father\" số ít → \"doesn't\" + V.",
+          "explanation_en": "Singular \"My father\" → \"doesn't\" + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Where ___ you usually study?",
+          "options": [
+            "do",
+            "does",
+            "are",
+            "is"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Wh- + do + you + V.",
+          "explanation_en": "Wh- + do + you + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Does he ___ to work every day?",
+          "options": [
+            "drives",
+            "drive",
+            "driving",
+            "drove"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Sau \"Does\" động từ ở dạng nguyên mẫu.",
+          "explanation_en": "After \"Does\" the verb is the base form."
+        },
+        {
+          "type": "fill",
+          "prompt": "My brother ___ (not / eat) meat.",
+          "answers": [
+            "does not eat"
+          ],
+          "explanation_vi": "Chủ ngữ số ít → does not + V nguyên mẫu.",
+          "explanation_en": "Singular subject → does not + base verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (you / live) in a house or an apartment?",
+          "answers": [
+            "Do you live"
+          ],
+          "explanation_vi": "Câu hỏi với \"you\" → Do you + V.",
+          "explanation_en": "Question with \"you\" → Do you + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (not / have) classes on Saturday.",
+          "answers": [
+            "do not have"
+          ],
+          "explanation_vi": "\"We\" → do not + V.",
+          "explanation_en": "\"We\" → do not + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "What time ___ (the shop / open)?",
+          "answers": [
+            "does the shop open"
+          ],
+          "explanation_vi": "\"the shop\" số ít → does + chủ ngữ + V.",
+          "explanation_en": "Singular \"the shop\" → does + subject + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "How often ___ (your parents / travel)?",
+          "answers": [
+            "do your parents travel"
+          ],
+          "explanation_vi": "\"your parents\" số nhiều → do + chủ ngữ + V.",
+          "explanation_en": "Plural \"your parents\" → do + subject + V."
+        },
+        {
+          "type": "correct",
+          "prompt": "She doesn't likes cooking.",
+          "answers": [
+            "She doesn't like cooking."
+          ],
+          "explanation_vi": "Sau \"doesn't\" động từ không thêm -s.",
+          "explanation_en": "After \"doesn't\" the verb takes no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "Where you work?",
+          "answers": [
+            "Where do you work?"
+          ],
+          "explanation_vi": "Câu hỏi Wh- cần \"do\" trước chủ ngữ.",
+          "explanation_en": "A Wh- question needs \"do\" before the subject."
+        },
+        {
+          "type": "correct",
+          "prompt": "Does your city have good public transport?",
+          "already_correct": true,
+          "answers": [
+            "Does your city have good public transport?"
+          ],
+          "explanation_vi": "Câu đã đúng: Does + chủ ngữ số ít + have.",
+          "explanation_en": "Already correct: Does + singular subject + have."
+        },
+        {
+          "type": "correct",
+          "prompt": "I not understand the question.",
+          "answers": [
+            "I don't understand the question."
+          ],
+          "explanation_vi": "Phủ định động từ thường cần \"don't\".",
+          "explanation_en": "A negative with an ordinary verb needs \"don't\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "Do your brother play sports?",
+          "answers": [
+            "Does your brother play sports?"
+          ],
+          "explanation_vi": "\"your brother\" số ít → \"Does\".",
+          "explanation_en": "Singular \"your brother\" → \"Does\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "I enjoy shopping online. (→ phủ định)",
+          "answers": [
+            "I don't enjoy shopping online."
+          ],
+          "explanation_vi": "\"I\" → don't + V.",
+          "explanation_en": "\"I\" → don't + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "He works at weekends. (→ phủ định)",
+          "answers": [
+            "He doesn't work at weekends."
+          ],
+          "explanation_vi": "\"He\" → doesn't + V nguyên mẫu (bỏ -s).",
+          "explanation_en": "\"He\" → doesn't + base verb (drop the -s)."
+        },
+        {
+          "type": "transform",
+          "prompt": "You speak English at work. (→ câu hỏi)",
+          "answers": [
+            "Do you speak English at work?"
+          ],
+          "explanation_vi": "Đặt \"Do\" trước \"you\".",
+          "explanation_en": "Put \"Do\" before \"you\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "She studies law. (→ câu hỏi)",
+          "answers": [
+            "Does she study law?"
+          ],
+          "explanation_vi": "\"She\" → Does she + V nguyên mẫu (studies → study).",
+          "explanation_en": "\"She\" → Does she + base verb (studies → study)."
+        },
+        {
+          "type": "transform",
+          "prompt": "They live in Can Tho. (→ hỏi với Where)",
+          "answers": [
+            "Where do they live?"
+          ],
+          "explanation_vi": "Where + do + they + V?",
+          "explanation_en": "Where + do + they + V?"
+        }
+      ],
+      "check": {
+        "prompt": "___ your friends often go to the cinema?",
+        "options": [
+          "Does",
+          "Are",
+          "Do",
+          "Is"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Third person -s",
+      "name_vi": "Ngôi thứ ba thêm -s",
+      "focus": "Thêm -s / -es / -ies cho động từ khi chủ ngữ là he / she / it hoặc danh từ số ít.",
+      "content_vi": "## A. He / She / It + V-s\nChủ ngữ số ít (he, she, it, my mother, the city) → động từ thêm -s.\nIELTS Speaking: *My mother works in a bank, and my father teaches maths.*\n\n| Động từ kết thúc bằng | Quy tắc | Ví dụ |\n|---|---|---|\n| hầu hết động từ | + s | work → works |\n| -s, -sh, -ch, -x, -o | + es | watch → watches, go → goes |\n| phụ âm + y | y → ies | study → studies |\n| nguyên âm + y | + s | play → plays |\n| have | bất quy tắc | have → has |\n\n**Không nói:** ✗ She haves two children. → ✓ She has two children. / ✗ He teachs. → ✓ He teaches.\n**Vì sao:** \"have\" đổi thành \"has\"; động từ tận cùng -ch thêm -es.\n\n## B. Chủ ngữ trông như số nhiều nhưng chia số ít\nEveryone, nobody, each student, my family, the government, tên một người → động từ thêm -s.\nIELTS Writing: *Everyone needs clean air. The government spends a lot on roads.*\n\n| Chủ ngữ | Ví dụ |\n|---|---|\n| everyone / everybody / nobody | Everyone wants a good job. |\n| each + danh từ | Each student has a laptop. |\n| danh từ tập hợp | My family lives in Hue. |\n\n**Không nói:** ✗ Everyone want a good salary. → ✓ Everyone wants a good salary.\n**Vì sao:** \"Everyone\" nghĩa là \"mọi người\" nhưng ngữ pháp là số ít.\n\n**Mẹo lấy band:** Task 1 luôn mở đầu bằng *The chart shows …*. Quên -s ở đây là lỗi dễ thấy; hãy đọc lại mọi động từ sau chủ ngữ số ít.",
+      "content_en": "## A. He / She / It + V-s\nA singular subject (he, she, it, my mother, the city) → the verb adds -s.\nIELTS Speaking: *My mother works in a bank, and my father teaches maths.*\n\n| Verb ends in | Rule | Example |\n|---|---|---|\n| most verbs | + s | work → works |\n| -s, -sh, -ch, -x, -o | + es | watch → watches, go → goes |\n| consonant + y | y → ies | study → studies |\n| vowel + y | + s | play → plays |\n| have | irregular | have → has |\n\n**Don't say:** ✗ She haves two children. → ✓ She has two children. / ✗ He teachs. → ✓ He teaches.\n**Why:** \"have\" becomes \"has\"; verbs ending in -ch add -es.\n\n## B. Subjects that look plural but take -s\nEveryone, nobody, each student, my family, the government, a person's name → the verb adds -s.\nIELTS Writing: *Everyone needs clean air. The government spends a lot on roads.*\n\n| Subject | Example |\n|---|---|\n| everyone / everybody / nobody | Everyone wants a good job. |\n| each + noun | Each student has a laptop. |\n| group noun | My family lives in Hue. |\n\n**Don't say:** ✗ Everyone want a good salary. → ✓ Everyone wants a good salary.\n**Why:** \"Everyone\" means many people, but grammatically it is singular.\n\n**Band tip:** Task 1 always starts with *The chart shows …*. A missing -s here is easy to notice; reread every verb after a singular subject.",
+      "high_band_examples": [
+        "The chart shows how much electricity each household uses per month.",
+        "Everyone wants a well-paid job, but not everyone has the right skills.",
+        "My mother still cooks traditional dishes, even though she works full-time.",
+        "Regular exercise reduces stress and improves concentration."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "My mother ___ the news every evening.",
+          "options": [
+            "watch",
+            "watchs",
+            "watches",
+            "watching"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Động từ tận cùng -ch → thêm -es.",
+          "explanation_en": "A verb ending in -ch → add -es."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Lan ___ economics at university.",
+          "options": [
+            "studys",
+            "studies",
+            "study",
+            "studyes"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Phụ âm + y → bỏ y thêm -ies.",
+          "explanation_en": "Consonant + y → change y to -ies."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Everyone in my family ___ coffee.",
+          "options": [
+            "loves",
+            "love",
+            "loving",
+            "is love"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"Everyone\" là số ít → \"loves\".",
+          "explanation_en": "\"Everyone\" is singular → \"loves\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My grandfather ___ a garden behind his house.",
+          "options": [
+            "have",
+            "haves",
+            "having",
+            "has"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"have\" với ngôi thứ ba số ít → \"has\".",
+          "explanation_en": "\"have\" with a third person singular → \"has\"."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The bus ___ to the city centre every 15 minutes.",
+          "options": [
+            "go",
+            "gos",
+            "goes",
+            "going"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Động từ tận cùng -o → thêm -es.",
+          "explanation_en": "A verb ending in -o → add -es."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (fix) computers for a living.",
+          "answers": [
+            "fixes"
+          ],
+          "explanation_vi": "Tận cùng -x → thêm -es.",
+          "explanation_en": "Ending in -x → add -es."
+        },
+        {
+          "type": "fill",
+          "prompt": "My sister ___ (try) to exercise every morning.",
+          "answers": [
+            "tries"
+          ],
+          "explanation_vi": "Phụ âm + y → -ies.",
+          "explanation_en": "Consonant + y → -ies."
+        },
+        {
+          "type": "fill",
+          "prompt": "The government ___ (spend) a lot on education.",
+          "answers": [
+            "spends"
+          ],
+          "explanation_vi": "\"The government\" số ít → thêm -s.",
+          "explanation_en": "Singular \"The government\" → add -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (do) her homework after dinner.",
+          "answers": [
+            "does"
+          ],
+          "explanation_vi": "Tận cùng -o → \"does\".",
+          "explanation_en": "Ending in -o → \"does\"."
+        },
+        {
+          "type": "fill",
+          "prompt": "This app ___ (help) students learn new words.",
+          "answers": [
+            "helps"
+          ],
+          "explanation_vi": "\"This app\" số ít → thêm -s.",
+          "explanation_en": "Singular \"This app\" → add -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "My brother play the guitar very well.",
+          "answers": [
+            "My brother plays the guitar very well."
+          ],
+          "explanation_vi": "\"My brother\" số ít → \"plays\".",
+          "explanation_en": "Singular \"My brother\" → \"plays\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "She haves two children.",
+          "answers": [
+            "She has two children."
+          ],
+          "explanation_vi": "\"have\" → \"has\", không phải \"haves\".",
+          "explanation_en": "\"have\" → \"has\", not \"haves\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "He teachs maths at a high school.",
+          "answers": [
+            "He teaches maths at a high school."
+          ],
+          "explanation_vi": "Tận cùng -ch → thêm -es: teaches.",
+          "explanation_en": "Ending in -ch → add -es: teaches."
+        },
+        {
+          "type": "correct",
+          "prompt": "Everyone needs clean air and water.",
+          "already_correct": true,
+          "answers": [
+            "Everyone needs clean air and water."
+          ],
+          "explanation_vi": "Câu đã đúng: \"Everyone\" số ít → \"needs\".",
+          "explanation_en": "Already correct: singular \"Everyone\" → \"needs\"."
+        },
+        {
+          "type": "correct",
+          "prompt": "My friend Nam go to the gym every day.",
+          "answers": [
+            "My friend Nam goes to the gym every day."
+          ],
+          "explanation_vi": "\"Nam\" số ít, tận cùng -o → \"goes\".",
+          "explanation_en": "Singular \"Nam\", verb ending in -o → \"goes\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "I watch films in English. (→ đổi chủ ngữ thành My brother)",
+          "answers": [
+            "My brother watches films in English."
+          ],
+          "explanation_vi": "Chủ ngữ số ít + tận cùng -ch → \"watches\".",
+          "explanation_en": "Singular subject + verb ending in -ch → \"watches\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "They carry heavy bags to school. (→ đổi chủ ngữ thành The boy)",
+          "answers": [
+            "The boy carries heavy bags to school."
+          ],
+          "explanation_vi": "Phụ âm + y → \"carries\".",
+          "explanation_en": "Consonant + y → \"carries\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "We have lunch at noon. (→ đổi chủ ngữ thành She)",
+          "answers": [
+            "She has lunch at noon."
+          ],
+          "explanation_vi": "\"have\" → \"has\" với \"She\".",
+          "explanation_en": "\"have\" → \"has\" with \"She\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "My parents go to work by car. (→ đổi chủ ngữ thành My father)",
+          "answers": [
+            "My father goes to work by car."
+          ],
+          "explanation_vi": "Chủ ngữ số ít → \"goes\".",
+          "explanation_en": "Singular subject → \"goes\"."
+        },
+        {
+          "type": "transform",
+          "prompt": "Smartphones make life easier. (→ đổi chủ ngữ thành Technology)",
+          "answers": [
+            "Technology makes life easier."
+          ],
+          "explanation_vi": "\"Technology\" không đếm được, chia số ít → \"makes\".",
+          "explanation_en": "Uncountable \"Technology\" is singular → \"makes\"."
+        }
+      ],
+      "check": {
+        "prompt": "My uncle ___ in a factory.",
+        "options": [
+          "work",
+          "working",
+          "works",
+          "is work"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

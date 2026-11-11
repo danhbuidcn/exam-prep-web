@@ -1,0 +1,86 @@
+{
+  "title": "At the farmers' market",
+  "title_vi": "Ở chợ nông sản",
+  "cefr": "B1",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "Welcome to the farmers' market, which opens every Saturday from six until noon.",
+      "blanks": [
+        6,
+        8,
+        12
+      ],
+      "vi": "Chào mừng đến với chợ nông sản, chợ mở cửa mỗi thứ Bảy từ sáu giờ sáng đến trưa."
+    },
+    {
+      "text": "There are about 60 stalls, and most of them sell local produce.",
+      "blanks": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "vi": "Chợ có khoảng 60 gian hàng, phần lớn bán nông sản địa phương."
+    },
+    {
+      "text": "The fruit and vegetable stalls are on the left of the main entrance.",
+      "blanks": [
+        1,
+        3,
+        8,
+        12
+      ],
+      "vi": "Các gian rau quả nằm bên trái lối vào chính."
+    },
+    {
+      "text": "If you prefer organic food, look for the stalls with a green sign.",
+      "blanks": [
+        2,
+        3,
+        11
+      ],
+      "vi": "Nếu bạn thích thực phẩm hữu cơ, hãy tìm các gian có biển màu xanh lá."
+    },
+    {
+      "text": "Most sellers accept cash, but some also take card payments.",
+      "blanks": [
+        1,
+        3,
+        8,
+        9
+      ],
+      "vi": "Phần lớn người bán nhận tiền mặt, một số cũng nhận thanh toán bằng thẻ."
+    },
+    {
+      "text": "Please bring your own bags, because plastic bags are no longer provided.",
+      "blanks": [
+        1,
+        4,
+        6,
+        11
+      ],
+      "vi": "Vui lòng mang túi riêng vì chợ không còn phát túi ni-lông nữa."
+    },
+    {
+      "text": "Free parking is available behind the library for up to 2 hours.",
+      "blanks": [
+        1,
+        3,
+        6,
+        10
+      ],
+      "vi": "Có chỗ đỗ xe miễn phí phía sau thư viện, tối đa 2 tiếng."
+    },
+    {
+      "text": "Every month, the market holds a cooking competition for local chefs.",
+      "blanks": [
+        4,
+        6,
+        7,
+        10
+      ],
+      "vi": "Mỗi tháng, chợ tổ chức một cuộc thi nấu ăn cho các đầu bếp địa phương."
+    }
+  ]
+}
