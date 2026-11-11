@@ -147,7 +147,7 @@
     return '<div class="solo s4write">' + head + tabsH +
       '<div class="s4split"><section class="s4left" aria-label="Đề bài">' + promptHtml(id, task) + '<p class="s4tip">' + tip + '</p></section>' +
       '<section class="s4right" aria-label="Bài viết"><textarea id="s4ta" class="s4ta" data-id="' + id + '" data-task="' + task + '" placeholder="Bắt đầu viết bài của bạn…" aria-label="Bài viết Task ' + task + '">' + esc(text) + '</textarea>' +
-      short + overBanner + '<div class="s4foot"><span id="s4wc" class="s4wc">' + n + ' / ' + MIN[task] + ' words</span>' + warn + status + '</div></section></div></div>';
+      short + overBanner + '<div class="s4foot"><span id="s4wc" class="s4wc">' + n + ' / ' + MIN[task] + ' từ</span>' + warn + status + '</div></section></div></div>';
   }
   function writeDialogs(path, q) {
     var id = path[2];
@@ -284,7 +284,7 @@
       fr.addEventListener('input', function (ev) {
         var el = ev.target; if (el.id !== 's4ta') return;
         var task = +el.dataset.task, d = draft(); d[el.dataset.id + ':' + task] = el.value; saveDraft(d);
-        var n = wc(el.value), c = fr.querySelector('#s4wc'); if (c) c.textContent = n + ' / ' + MIN[task] + ' words';
+        var n = wc(el.value), c = fr.querySelector('#s4wc'); if (c) c.textContent = n + ' / ' + MIN[task] + ' từ';
         var s = fr.querySelector('#s4save'); if (s) s.textContent = 'Đã tự lưu ' + nowHM();
       });
     }

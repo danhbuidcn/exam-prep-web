@@ -4,8 +4,10 @@ import { getProfile } from "@/lib/api";
 import { getProgressSummary } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { toProgram } from "@/lib/nav";
-import { Header } from "@/components/shell/header";
 import { Sidebar } from "@/components/shell/sidebar";
+import { SidebarFooter } from "@/components/shell/sidebar-footer";
+import { TabBar } from "@/components/shell/tab-bar";
+import { SubHead } from "@/components/shell/sub-head";
 import { GroupTabs } from "@/components/shell/group-tabs";
 
 export const dynamic = "force-dynamic";
@@ -24,24 +26,33 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         }}
       />
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r bg-sidebar lg:block">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
         <p className="px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">Exam Prep</p>
-        <Sidebar program={program} locale={locale} />
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Header
+        <Sidebar program={program} locale={locale} className="flex-1" />
+        <SidebarFooter
           streak={progress.streak}
           xp={progress.xp}
           level={progress.level}
+          name={profile.display_name}
           email={user.email}
-          program={program}
           locale={locale}
-          theme={theme}
         />
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
         <main className="w-full flex-1 p-4 sm:p-8">
+          <SubHead program={program} locale={locale} />
           <GroupTabs program={program} locale={locale} />
           {children}
         </main>
+        <TabBar
+          program={program}
+          locale={locale}
+          name={profile.display_name}
+          email={user.email}
+          streak={progress.streak}
+          xp={progress.xp}
+          level={progress.level}
+        />
       </div>
     </div>
     </>

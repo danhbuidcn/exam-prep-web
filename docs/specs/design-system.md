@@ -37,17 +37,16 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 
 | Vùng | Quy tắc |
 | --- | --- |
-| Thanh bên | 256px, từ ≥ 1024px; 3 nhóm Học tập · Luyện tập · Tiện ích |
-| 768–1023px | ☰ mở sheet trái 288px |
-| < 768px | Thanh tab dưới cao 64: 4 tab (Tổng quan · Lộ trình · Đề thi thử · Từ vựng) + "Thêm" (hộp thoại giữa màn, lưới 3 cột, 4 mục) · header: chọn chương trình / `‹` · tên màn giữa · ảnh đại diện |
-| Header | Cao 56, dính đầu: ☰ (< 1024px) + chuỗi, XP, cấp (ẩn < 640px) · ảnh đại diện (menu Tài khoản, Cài đặt, Đăng xuất). Không có icon ⚙ |
+| Thanh bên | 256px, từ ≥ 1024px; logo · chọn chương trình · 3 nhóm Học tập · Luyện tập · Tiện ích · chân: chuỗi, XP, cấp + tên, email + Tài khoản · Cài đặt · Đăng xuất |
+| < 1024px | Thanh tab dưới cao 64: 4 tab (Tổng quan · Lộ trình · Đề thi thử · Từ vựng) + "Thêm" (sheet: tên, email, chuỗi/XP/cấp, chọn chương trình, lưới mục, nhóm Tài khoản) |
+| Không có header trên | Màn phụ (Cài đặt, Tài khoản) < 1024px: hàng `‹` + tên màn ở đầu nội dung. Trang có tab nhóm: ẩn h1 trùng tên tab |
 
 ## Responsive
 
 | Loại máy | Chiều rộng mockup | Khoảng áp dụng | Bố cục |
 | --- | --- | --- | --- |
-| Điện thoại | 390px | < 768px | 1 cột, ☰ menu, lề 16 |
-| Tablet | 768px | 768–1023px | 1–2 cột, ☰ menu, lề 24 |
+| Điện thoại | 390px | < 768px | 1 cột, thanh tab dưới, lề 16 |
+| Tablet | 768px | 768–1023px | 1–2 cột, thanh tab dưới, lề 24 |
 | Máy tính | 1440px | ≥ 1024px | Thanh bên 256px, lề 32 |
 
 - Mockup mỗi sprint là 1 demo bấm được `sprint-N/design/demo/index.html`, có ô chọn 3 thiết bị; link `#/<route>?d=mobile|tablet|desktop`. Bố cục theo bề rộng khung (container query).

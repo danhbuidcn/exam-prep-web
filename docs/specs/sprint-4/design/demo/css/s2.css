@@ -246,7 +246,8 @@ mark.g { background:var(--hl-green); }
 }
 @container app (max-width:767px) {
   .s2th { padding:8px 12px; }
-  .s2ptabs { order:9; width:100%; margin:0; overflow-x:auto; }
+  .s2th .s2ptabs, .s4wh .s2ptabs { order:9; width:100%; margin:0; overflow-x:auto; }
+  .s2ptabs { overflow-x:auto; max-width:100%; }
   .s2hb span { display:none; }
   .s2x span { display:none; }
   .s2left, .s2right { padding:14px 16px; }

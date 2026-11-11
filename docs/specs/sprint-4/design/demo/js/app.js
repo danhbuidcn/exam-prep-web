@@ -19,7 +19,7 @@
 
   function EXT() { return [window.S4, window.S3].filter(Boolean); }
   function freshUi() {
-    return { menu: false, more: false, pop: false, draft: null, errs: {}, pw: {}, pwErr: {}, auth: {}, authErr: {}, mail: null, showPw: false,
+    return { more: false, acct: false, draft: null, errs: {}, pw: {}, pwErr: {}, auth: {}, authErr: {}, mail: null, showPw: false,
       picker: null, edit: null, editVal: null, editErr: null, delAsk: false };
   }
   function load() {
@@ -77,9 +77,9 @@
     if (q.guest && S.session) { S.session = null; save(); }
     if (q.new && S.onboarded) { S.session = S.session || D.DEMO_USER.email; S.onboarded = false; S.survey = {}; save(); }
     var keepScroll = render.last === r.path && $('.scroll', frame) ? $('.scroll', frame).scrollTop : 0;
-    if (render.last !== r.path) { ui.pop = false; ui.errs = {}; ui.picker = null; ui.edit = null; ui.more = false; ui.cal = null; }
+    if (render.last !== r.path) { ui.errs = {}; ui.picker = null; ui.edit = null; ui.more = false; ui.acct = false; ui.cal = null; }
     render.last = r.path;
-    if (q.menu === '1' && !render.menuDone) { render.menuDone = true; if (isPhone()) ui.more = true; else ui.menu = true; }
+    if (q.menu === '1' && !render.menuDone) { render.menuDone = true; ui.more = true; }
 
     var pub = ['login', 'signup', 'forgot', 'check-email', 'reset', 'privacy', 'terms'];
     var html;
@@ -235,7 +235,7 @@
   function openCal(id, value) {
     var base = value || D.TODAY; if (base < D.TODAY) base = D.TODAY;
     ui.cal = { id: id, y: +base.slice(0, 4), m: +base.slice(5, 7) - 1, mode: 'days', focus: base, refocus: '.cday[tabindex="0"]' };
-    ui.pop = false; ui.picker = null; render();
+    ui.picker = null; render();
   }
   function calMove(y, m, mode, refocus) {
     var c = ui.cal; while (m < 0) { m += 12; y--; } while (m > 11) { m -= 12; y++; }
@@ -285,7 +285,8 @@
   // Đặt dải tab nhóm vào trong .page (đúng lề), nếu không có .page thì đứng trước nội dung
   function withTabs(strip, content) {
     if (!strip) return content;
-    return /^<div class="page/.test(content) ? content.replace(/^(<div class="page[^>]*>)/, function (m) { return m + strip; }) : strip + content;
+    if (!/^<div class="page/.test(content)) return strip + content;
+    return content.replace(/^<div class="page/, '<div class="page gt').replace(/^(<div class="page[^>]*>)/, function (m) { return m + strip; });
   }
   function navHtml(active) {
     return D.NAV[S.program].map(function (g) {
@@ -298,51 +299,51 @@
     if (slug === 'settings') return 'Cài đặt'; if (slug === 'account') return 'Tài khoản'; if (slug === 'placement') return 'Kiểm tra đầu vào';
     var l = 'Tổng quan'; D.NAV[S.program].forEach(function (g) { g[1].forEach(function (it) { if (onItem(it, slug)) l = it[1]; }); }); return l;
   }
+  function statsHtml() {
+    return '<span class="stat fl" title="Chuỗi ngày học">' + ic('flame', 16) + S.streak + '</span>' +
+      '<span class="stat xp">' + ic('xp', 16) + S.xp + ' XP</span>' +
+      '<span class="chip">' + t('Cấp') + ' ' + level(S.xp) + '</span>';
+  }
+  function whoHtml() {
+    return '<div class="who"><span class="avatar sm" aria-hidden="true">' + initials(S.name) + '</span><span class="wt"><b>' + esc(S.name) + '</b><small>' + esc(S.session) + '</small></span></div>';
+  }
   function moreSheet() {
-    var body = D.NAV[S.program].map(function (g) {
-      return '<p class="mgrp">' + t(g[0]) + '</p><div class="mgrid">' + g[1].map(function (it) {
-        var on = onItem(it, render.active);
-        return '<a class="mtile' + (on ? ' on' : '') + '" href="#/' + S.program + '/' + it[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="mic">' + ic(it[2] || it[1], 22) + '</span><span>' + t(it[1]) + '</span></a>';
-      }).join('') + '</div>';
-    }).join('');
+    var body = '<div class="macct">' + whoHtml() + '<div class="mstats">' + statsHtml() + '</div></div>' +
+      D.NAV[S.program].map(function (g) {
+        return '<p class="mgrp">' + t(g[0]) + '</p><div class="mgrid">' + g[1].map(function (it) {
+          var on = onItem(it, render.active);
+          return '<a class="mtile' + (on ? ' on' : '') + '" href="#/' + S.program + '/' + it[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="mic">' + ic(it[2] || it[1], 22) + '</span><span>' + t(it[1]) + '</span></a>';
+        }).join('') + '</div>';
+      }).join('') +
+      '<p class="mgrp">' + t('Tài khoản') + '</p><div class="mgrid">' +
+      '<a class="mtile' + (render.active === 'account' ? ' on' : '') + '" href="#/account"><span class="mic">' + ic('user', 22) + '</span><span>' + t('Tài khoản') + '</span></a>' +
+      '<a class="mtile' + (render.active === 'settings' ? ' on' : '') + '" href="#/settings"><span class="mic">' + ic('gear', 22) + '</span><span>' + t('Cài đặt') + '</span></a>' +
+      '<button type="button" class="mtile dng" data-act="logout"><span class="mic">' + ic('logout', 22) + '</span><span>' + t('Đăng xuất') + '</span></button></div>';
     return bsheet(t('Tất cả mục'), body);
   }
   function shell(active, content) {
     render.active = active;
     var sub = active === 'settings' || active === 'account';
-    var seg = function (cls, items, on, act) {
-      return '<span class="seg ' + cls + '" role="radiogroup">' + items.map(function (i) {
-        return '<button type="button" role="radio" aria-checked="' + (i[0] === on) + '" class="' + (i[0] === on ? 'on' : '') + '" data-act="' + act + '" data-v="' + i[0] + '"' + (i[2] ? ' aria-label="' + i[2] + '"' : '') + '>' + i[1] + '</button>';
-      }).join('') + '</span>';
-    };
-    var phoneLeft = sub
-      ? '<a class="ibtn back" href="#/' + S.program + '/dashboard" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a>'
+    var acctMenu = ui.acct
+      ? '<div class="acctmenu" role="menu">' +
+        '<a role="menuitem" href="#/account" class="' + (active === 'account' ? 'on' : '') + '"' + (active === 'account' ? ' aria-current="page"' : '') + '>' + ic('user', 16) + '<span>' + t('Tài khoản') + '</span></a>' +
+        '<a role="menuitem" href="#/settings" class="' + (active === 'settings' ? 'on' : '') + '"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + ic('gear', 16) + '<span>' + t('Cài đặt') + '</span></a>' +
+        '<button role="menuitem" type="button" class="dng" data-act="logout">' + ic('logout', 16) + '<span>' + t('Đăng xuất') + '</span></button></div>'
       : '';
-    var top = '<header class="top">' +
-      '<button class="ibtn burger" type="button" data-act="menu" aria-label="' + t('Mở menu') + '">' + ic('menu', 20) + '</button>' +
-      '<span class="phleft">' + phoneLeft + '</span>' +
-      '<span class="ttl">' + t(navLabel(active)) + '</span>' +
-      '<div class="right">' +
-      '<span class="stat fl" title="Chuỗi ngày học">' + ic('flame', 16) + S.streak + '</span>' +
-      '<span class="stat xp">' + ic('xp', 16) + S.xp + ' XP</span>' +
-      '<span class="chip">' + t('Cấp') + ' ' + level(S.xp) + '</span>' +
-      '<div class="menuwrap"><button type="button" class="avatar" data-act="pop" aria-haspopup="menu" aria-expanded="' + ui.pop + '" aria-label="' + t('Tài khoản') + '">' + initials(S.name) + '</button>' +
-      (ui.pop ? '<div class="pop" role="menu"><div class="who"><span class="avatar sm" aria-hidden="true">' + initials(S.name) + '</span><span class="wt"><b>' + esc(S.name) + '</b><small>' + esc(S.session) + '</small></span></div>' +
-        '<a role="menuitem" href="#/account" class="' + (active === 'account' ? 'on' : '') + '">' + ic('user', 16) + t('Tài khoản') + '</a>' +
-        '<a role="menuitem" href="#/settings" class="' + (active === 'settings' ? 'on' : '') + '">' + ic('gear', 16) + t('Cài đặt') + '</a>' +
-        '<hr>' +
-        '<button role="menuitem" type="button" class="dng" data-act="logout">' + ic('logout', 16) + t('Đăng xuất') + '</button></div>' : '') +
-      '</div></div></header>';
-    var side = '<aside class="side"><p class="logo">Exam Prep</p><nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav></aside>';
-    var drawer = ui.menu ? '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">' +
-      '<div class="head"><p class="logo">Exam Prep</p><button type="button" class="ibtn" data-act="close" aria-label="' + t('Đóng menu') + '">' + ic('x', 20) + '</button></div>' +
-      '<nav class="nav">' + navHtml(active) + '</nav></div>' : '';
+    var sfoot = '<div class="sfoot">' +
+      '<div class="sstats">' + statsHtml() + '</div>' + acctMenu +
+      '<button type="button" class="who acctbtn" data-act="acct" aria-haspopup="menu" aria-expanded="' + ui.acct + '"><span class="avatar sm" aria-hidden="true">' + initials(S.name) + '</span><span class="wt"><b>' + esc(S.name) + '</b><small>' + esc(S.session) + '</small></span>' + ic(ui.acct ? 'chevd' : 'chev', 16) + '</button></div>';
+    var side = '<aside class="side"><p class="logo">Exam Prep</p>' +
+      '<nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav>' + sfoot + '</aside>';
+    var subhead = sub
+      ? '<div class="subhead"><a class="ibtn back" href="#/' + S.program + '/dashboard" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(navLabel(active)) + '</b></div>'
+      : '';
     var inTabs = TABS.some(function (x) { return onItem(navItems().filter(function (i) { return i[0] === x[0]; })[0] || [x[0]], active); });
     var tabbar = '<nav class="tabbar" aria-label="' + t('Thanh tab') + '">' + TABS.map(function (x) {
       var on = onItem(navItems().filter(function (i) { return i[0] === x[0]; })[0] || [x[0]], active);
       return '<a href="#/' + S.program + '/' + x[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(x[1], 22) + '<span>' + t(x[1]) + '</span></a>';
     }).join('') + '<button type="button" data-act="more" class="' + (!inTabs && !sub ? 'on' : '') + '" aria-haspopup="dialog">' + ic('more', 22) + '<span>' + t('Thêm') + '</span></button></nav>';
-    return '<div class="shell">' + side + '<div class="col">' + top + '<main class="scroll">' + withTabs(groupTabs(active), content) + '</main>' + tabbar + '</div></div>' + drawer;
+    return '<div class="shell">' + side + '<div class="col"><main class="scroll">' + subhead + withTabs(groupTabs(active), content) + '</main>' + tabbar + '</div></div>';
   }
 
   function soon(slug) {
@@ -849,10 +850,8 @@
     var el = ev.target.closest('[data-act]');
     if (!el) {
       var changed = false;
-      if (ui.pop && !ev.target.closest('.pop')) { ui.pop = false; changed = true; }
       if (ui.picker && !isPhone() && !ev.target.closest('.pickwrap')) { ui.picker = null; changed = true; }
       if (ui.cal && !ev.target.closest('.datewrap')) { ui.cal = null; changed = true; }
-      if (ev.target.closest('.sheet a')) ui.menu = false;
       if (ev.target.closest('.mtile')) ui.more = false;
       if (changed) render();
       return;
@@ -868,14 +867,12 @@
     if (a === 'calmode') { ui.cal.mode = 'months'; ui.cal.refocus = '.cm.on'; return render(); }
     if (a === 'calmonth') { ui.cal.mode = 'days'; return calMove(ui.cal.y, +v, 'days', '[data-act="calmode"]'); }
     if (a === 'calpick') return setDate(v);
-    if (a === 'menu') { ui.menu = true; return render(); }
     if (a === 'more') { ui.more = true; return render(); }
-    if (a === 'close') { ui.menu = false; if (parse().q.menu) return go(parse().path); return render(); }
+    if (a === 'acct') { ui.acct = !ui.acct; return render(); }
     if (a === 'sheetclose') { ui.delAsk = false; ui.cal = null; ui.picker = null; ui.edit = null; ui.more = false; ui.pwErr = {}; return render(); }
-    if (a === 'pop') { ui.pop = !ui.pop; return render(); }
     if (a === 'pick') {
       var same = ui.picker && ui.picker.scope === el.dataset.scope && ui.picker.k === k;
-      ui.picker = same ? null : { scope: el.dataset.scope, k: k }; ui.pop = false; return render();
+      ui.picker = same ? null : { scope: el.dataset.scope, k: k }; return render();
     }
     if (a === 'pickset') return setPicked(el.dataset.scope, k, v);
     if (a === 'edit') return openEdit(k);
@@ -888,7 +885,7 @@
     if (a === 'theme') { S.theme = v; save(); return render(); }
     if (a === 'delask') { ui.delAsk = true; return render(); }
     if (a === 'delyes') { S.users = S.users.filter(function (x) { return x.email !== S.session; }); S.session = null; ui.delAsk = false; save(); go('/login'); return toast(t('Đã xoá tài khoản')); }
-    if (a === 'logout') { S.session = null; ui.pop = false; ui.menu = false; save(); return go('/login'); }
+    if (a === 'logout') { S.session = null; ui.more = false; save(); return go('/login'); }
     if (a === 'draft') { ui.draft[k] = v; return render(); }
     if (a === 'audio') { ui.draft.audio = !ui.draft.audio; return render(); }
     if (a === 'pause') return setPicked('pause', 'pause', v);
@@ -949,9 +946,9 @@
         ui.cal.focus = ni; ui.cal.y = +ni.slice(0, 4); ui.cal.m = +ni.slice(5, 7) - 1; ui.cal.refocus = '.cday[tabindex="0"]'; return render();
       }
     }
-    if (ev.key === 'Escape' && (ui.menu || ui.pop || ui.picker || ui.edit || ui.more)) {
+    if (ev.key === 'Escape' && (ui.picker || ui.edit || ui.more)) {
       var back = ui.picker && !isPhone() ? $('.pick[aria-expanded="true"]', frame) : null;
-      ui.menu = false; ui.pop = false; ui.picker = null; ui.edit = null; ui.more = false; render();
+      ui.picker = null; ui.edit = null; ui.more = false; render();
       if (back) { var again = $('.pick[data-k="' + back.dataset.k + '"][data-scope="' + back.dataset.scope + '"]', frame); if (again) again.focus(); }
       return;
     }
@@ -972,10 +969,10 @@
     else if (first === 'onboarding') { S.session = S.session || D.DEMO_USER.email; S.onboarded = false; }
     else { S.session = S.session || D.DEMO_USER.email; S.onboarded = true; }
     save();
-    if (h.indexOf('menu=1') >= 0) { if (view.device === 'desktop') { view.device = 'tablet'; saveView(); } if (isPhone()) ui.more = true; else ui.menu = true; }
+    if (h.indexOf('menu=1') >= 0) { if (view.device === 'desktop') { view.device = 'tablet'; saveView(); } ui.more = true; }
     go(path);
   });
-  $('#dev').addEventListener('change', function () { view.device = this.value; saveView(); ui.picker = null; ui.edit = null; ui.more = false; ui.menu = false; var r = parse(); delete r.q.d; go(r.path); render(); });
+  $('#dev').addEventListener('change', function () { view.device = this.value; saveView(); ui.picker = null; ui.edit = null; ui.more = false; var r = parse(); delete r.q.d; go(r.path); render(); });
   $('#thm').addEventListener('change', function () { S.theme = this.value; save(); render(); });
   $('#sim').addEventListener('click', function () {
     var m = ui.mail || { email: D.DEMO_USER.email, kind: 'signup' };

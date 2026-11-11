@@ -17,15 +17,17 @@ export function Sidebar({
   program,
   locale,
   onNavigate,
+  className,
 }: {
   program: Program;
   locale: Locale;
   onNavigate?: () => void;
+  className?: string;
 }) {
   const pathname = usePathname();
   const items = menuFor(program);
   return (
-    <nav aria-label={t(locale, "mainNav")} className="flex flex-col gap-4 p-3">
+    <nav aria-label={t(locale, "mainNav")} className={cn("flex flex-col gap-4 p-3", className)}>
       {GROUPS.map(([group, labelKey]) => {
         const list = items.filter((i) => i.group === group);
         if (!list.length) return null;

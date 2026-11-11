@@ -12,7 +12,7 @@ export default async function AccountPage() {
   const row = "flex flex-col justify-between gap-4 border-t py-3 sm:flex-row sm:items-center";
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t(locale, "account")}</h1>
+      <h1 className="text-2xl font-semibold max-lg:sr-only">{t(locale, "account")}</h1>
       <section className="rounded-2xl border bg-card px-5">
         <div className={`${row} border-t-0`}>
           <div>

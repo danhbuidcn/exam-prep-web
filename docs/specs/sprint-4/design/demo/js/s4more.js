@@ -234,7 +234,7 @@
     { k: 'Nói', t: 'Word stress', n: 1, d: '09/11/2026', a: 'university', b: 'u-ni-VER-si-ty', g: '' }
   ];
   function mistakes(q, A) {
-    var tabs = '<div class="s2ptabs" role="tablist">' + ['Listening', 'Reading'].map(function (x) { return '<span role="tab" class="s2ptab dis" aria-disabled="true">' + x + '</span>'; }).join('') + '<span role="tab" class="s2ptab on" aria-selected="true">Viết & Nói</span></div>';
+    var tabs = '<div class="s2ptabs" role="tablist">' + ['Listening', 'Reading'].map(function (x) { return '<span role="tab" class="s2ptab dis" aria-disabled="true">' + x + '</span>'; }).join('') + '<span role="tab" class="s2ptab on" aria-selected="true">Writing & Speaking</span></div>';
     var rows = q.empty === '1' ? [] : ML.slice().sort(function (a, b) { return b.n - a.n; });
     var M = rows.reduce(function (s, r) { return s + r.n; }, 0);
     var body = rows.length ? '<p><b>' + rows.length + ' lỗi lặp</b> từ ' + M + ' chỗ sửa</p><div class="s4fbl">' + rows.map(function (r) {

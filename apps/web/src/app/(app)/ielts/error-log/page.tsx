@@ -42,7 +42,7 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{tr("errTitle")}</h1>
+      <h1 className="sr-only">{tr("errTitle")}</h1>
       <nav className="flex w-fit gap-1 rounded-full border bg-card p-1">
         <Link href={href({ tab: undefined, page: undefined })} className={pill(tab === "wrong")}>{tr("errTabWrong")}</Link>
         <Link href={href({ tab: "map", page: undefined })} className={pill(tab === "map")}>{tr("errTabMap")}</Link>

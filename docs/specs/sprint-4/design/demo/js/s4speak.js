@@ -169,7 +169,6 @@
     if (a === 'sp-listen') return A.toast('Đang phát bản ghi của bạn');
     if (a === 'sp-rerec') return A.go('/ielts/speaking/s1?parts=2&live=1');
     if (a === 'sp-regrade') { A.toast('Đã gửi chấm lại'); return A.go('/ielts/feedback/speaking/g5'); }
-    if (a === 'sp-copy') return A.toast('Đã sao chép lệnh');
   }
 
   // ═════════ F5: kết quả Nói ═════════
@@ -190,7 +189,7 @@
     if (job === 'wait') return state('clock', 'Đang chấm…', 'Trang tự cập nhật mỗi 15 giây.');
     if (job === 'quota') return state('alert', 'Hết lượt AI hôm nay — bài sẽ được chấm vào ngày mai', 'Bản ghi đã lưu. Bạn vẫn xem được bài.');
     if (job === 'err') return state('alert', 'Chấm lỗi: AI trả kết quả sai định dạng', '', '<button type="button" class="btn pri" data-act="s4:sp-regrade">' + ic(A, 'redo', 16) + 'Chấm lại</button>', 'err');
-    if (job === 'whisper') return state('clock', 'Chờ nhận giọng', 'Chưa chạy whisper. Bài vẫn lưu. Chạy lệnh dưới đây rồi quay lại.', '<code class="s4cmd">whisper-server --model small --port 8178</code><button type="button" class="btn out" data-act="s4:sp-copy">Sao chép lệnh</button>');
+    if (job === 'whisper') return state('clock', 'Chờ nhận giọng', 'Bài đã lưu. Hệ thống sẽ tự nhận giọng và chấm, bạn quay lại xem sau.', '');
     if (job === 'none') return state('alert', 'Không có câu nào đủ để chấm', 'Các câu đều im lặng hoặc quá ngắn. Hãy làm lại bài.', '<a class="btn pri" href="#/ielts/mock-tests?tab=speaking">Làm một đề</a>');
     var graded = job === 'mixed' ? '2/3' : R.parts;
     var body = top + bandCard(graded, A) + strong(A) + criteria(A) + target(A) + detail(ans, job, q, A) + window.S4M.rewrite('s', q, A) +
@@ -232,7 +231,7 @@
       var redo = (a.part === 2 && (a.status === 'silent' || a.status === 'too_short')) ? '<button type="button" class="btn out" data-act="s4:sp-rerec">Ghi lại</button>' : '';
       return '<div class="s4ans muted2">' + head + '<div class="s4chips"><span class="chip gray">Không chấm</span><span class="hint">' + lbl + (a.status === 'too_short' ? ' · Câu trả lời quá ngắn để chấm' : a.status === 'silent' ? ' · Không nghe thấy giọng' : '') + '</span></div>' + redo + '</div>';
     }
-    var low = a.conf < 0.6 ? '<span class="chip warn">whisper nghe không rõ</span>' : '';
+    var low = a.conf < 0.6 ? '<span class="chip warn">Nghe không rõ</span>' : '';
     var body;
     if (mode === 'better') body = '<p class="s4essay">' + A_esc(a.better) + '</p>';
     else if (mode === 'mark') {
@@ -275,7 +274,7 @@
       else right += isu.map(function (i, k) {
         return '<div class="s4issue"><span class="s4n">' + (k + 1) + '</span><div><div>Câu ' + i.a + ' · ' + (crit === 'grammar' ? '<del>' + A_esc(i.quote) + '</del> → <ins>' + A_esc(i.fix) + '</ins>' : '<b>' + A_esc(i.quote) + '</b> ' + (i.ipa ? '<span class="s4ipa">' + i.ipa + '</span>' : '')) + '</div><span class="hint">' + i.type + ' · ' + (crit === 'grammar' ? i.why : i.fix + ' · ' + i.why) + '</span></div></div>';
       }).join('');
-      if (crit === 'pronunciation') right += '<p class="hint">Ước lượng từ transcript. Câu có độ tin < 0,6 được tô vàng "whisper nghe không rõ".</p>';
+      if (crit === 'pronunciation') right += '<p class="hint">Ước lượng từ lời đã nhận. Câu máy nghe không chắc được tô vàng "Nghe không rõ".</p>';
     }
     return '<section class="card s4sec"><h2>Phản hồi chi tiết</h2>' + pt + ct + '<div class="s4dbar">' + seg + '</div><div class="s4dgrid"><div class="s4dl">' + left + '</div><div class="s4dr">' + right + '</div></div></section>';
   }

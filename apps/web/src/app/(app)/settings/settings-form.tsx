@@ -171,7 +171,7 @@ export function SettingsForm({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{tr("settings")}</h1>
+      <h1 className="text-2xl font-semibold max-lg:sr-only">{tr("settings")}</h1>
       <Card title={tr("program")}>
         <Row label={tr("program")}><ProgramSwitch program={program} locale={locale} /></Row>
       </Card>
