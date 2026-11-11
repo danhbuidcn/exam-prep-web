@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
+import { ChevronLeft, Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
 import type { AttemptAnswer, AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
@@ -32,13 +32,14 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
   const [partIndex, setPartIndex] = useState(0);
   const [answers, setAnswers] = useState<AttemptAnswers>(attempt.answers ?? {});
   const [checked, setChecked] = useState<Set<string>>(new Set());
-  const [showTranscript, setShowTranscript] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(attempt.mode !== "exam");
   const [readingTab, setReadingTab] = useState<"passage" | "questions">("questions");
   const [dialog, setDialog] = useState<"submit" | "exit" | "notes" | "all" | null>(null);
   const [highlightOn, setHighlightOn] = useState(false);
   const [highlights, setHighlights] = useState<Record<string, [number, number][]>>({});
   const [notes, setNotes] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
+  const [restored, setRestored] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
   const [pending, run] = useTransition();
   const [now, setNow] = useState(() => Date.now());
@@ -51,10 +52,13 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
       const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null") as AttemptAnswers | null;
       if (saved && Object.keys(saved).length >= Object.keys(attempt.answers ?? {}).length) setAnswers(saved);
     } catch {}
+    setRestored(true);
   }, [storageKey, attempt.answers]);
+  // Write only after the saved copy was read, or the first empty render wipes it (React Strict Mode runs effects twice).
   useEffect(() => {
+    if (!restored) return;
     try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {}
-  }, [answers, storageKey]);
+  }, [answers, storageKey, restored]);
   // Highlights and notes live only in the browser, per attempt.
   useEffect(() => {
     try {
@@ -216,9 +220,9 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
   return (
     <div className="flex min-h-screen flex-col">
       <header className={cn("sticky top-0 z-20 border-b", exam ? "border-transparent bg-exam text-exam-foreground" : "bg-background/95 backdrop-blur")}>
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-4 sm:px-6">
+        <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
           <button type="button" onClick={() => (exam ? run(async () => { await sync(); router.push("/ielts/exam"); }) : setDialog("exit"))} aria-label={tr("ieltsExit")} className={cn("flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium", exam ? "hover:bg-white/15" : "hover:bg-muted")}>
-            <ArrowLeft className="size-5" aria-hidden />
+            <ChevronLeft className="size-5" aria-hidden />
             <span className="hidden sm:inline">{tr("ieltsExit")}</span>
           </button>
           <p className="hidden max-w-48 truncate text-sm font-semibold 2xl:block">{test.title}</p>
@@ -228,17 +232,17 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
               <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide">{tr("examBadge")}</span>
             </span>
           )}
-          <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label={test.title}>
+          <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={test.title}>
             {sections.map((s, i) => (
               <button
                 key={s.partNumber}
                 type="button"
                 onClick={() => goToPart(i)}
                 aria-current={i === partIndex}
-                className={cn("flex h-10 shrink-0 items-baseline gap-2 rounded-full border px-4 pt-2 text-sm font-semibold", exam ? (i === partIndex ? "border-white/40 bg-white/15 text-exam-foreground" : "border-transparent text-exam-foreground/70") : i === partIndex ? "border-primary bg-primary/10 text-primary-text" : "border-transparent text-primary-text/80")}
+                className={cn("flex h-10 shrink-0 items-baseline gap-2 rounded-full border px-3 pt-2 text-sm font-semibold sm:px-4", exam ? (i === partIndex ? "border-white/40 bg-white/15 text-exam-foreground" : "border-transparent text-exam-foreground/70") : i === partIndex ? "border-primary bg-primary/10 text-primary-text" : "border-transparent text-primary-text/80")}
               >
                 {partName(s)}
-                <span className="hidden text-xs font-normal text-muted-foreground sm:inline">{fill(tr("ieltsQuestionRange"), { from: s.questionFrom, to: s.questionTo })}</span>
+                <span className="hidden text-xs font-normal text-muted-foreground lg:inline">{fill(tr("ieltsQuestionRange"), { from: s.questionFrom, to: s.questionTo })}</span>
               </button>
             ))}
           </nav>
@@ -252,7 +256,7 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
               <NotebookPen className="size-4" aria-hidden />{tr("ieltsNotes")}
             </button>
           )}
-          <span className={cn("flex items-center gap-1 text-lg font-semibold tabular-nums", timerClass)} aria-live="off"><Clock className="size-4" aria-hidden />{timerText}</span>
+          <span className={cn("flex items-center gap-1 text-lg font-semibold tabular-nums", timerClass)} aria-live="off" suppressHydrationWarning><Clock className="size-4" aria-hidden />{timerText}</span>
           <span className={cn("hidden text-sm tabular-nums sm:inline", exam ? "text-exam-foreground/80" : "text-muted-foreground")}>{answeredCount}/{total}</span>
           <Button onClick={() => setDialog("submit")} disabled={pending}>{tr(exam ? "examSubmitSection" : attempt.parts.length ? "ieltsFinish" : "ieltsSubmit")}</Button>
         </div>
@@ -261,24 +265,26 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3 pb-32 pt-6 sm:px-6">
+      <main className="w-full flex-1 px-3 pb-32 pt-6 sm:px-6">
         {skill === "listening" ? (
-          <div className="mx-auto max-w-3xl space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <Narrator section={section} locale={locale} once={!!exam} />
-              {attempt.mode !== "exam" && (
-                <Button type="button" variant="ghost" onClick={() => setShowTranscript((v) => !v)}>
-                  {tr(showTranscript ? "ieltsHideTranscript" : "ieltsTranscript")}
-                </Button>
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div className="space-y-4 lg:sticky lg:top-[4.5rem] lg:h-[calc(100vh-9rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pb-10 lg:pr-3">
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4">
+                <Narrator section={section} locale={locale} once={!!exam} />
+                {attempt.mode !== "exam" && (
+                  <Button type="button" variant="ghost" onClick={() => setShowTranscript((v) => !v)}>
+                    {tr(showTranscript ? "ieltsHideTranscript" : "ieltsTranscript")}
+                  </Button>
+                )}
+              </div>
+              {showTranscript && (
+                <ul className="space-y-2 rounded-2xl border bg-card p-4 text-sm">
+                  {section.transcript?.map((line, i) => (
+                    <li key={i}><span className="mr-2 font-semibold">{line.speaker}</span>{line.text}</li>
+                  ))}
+                </ul>
               )}
             </div>
-            {showTranscript && (
-              <ul className="space-y-2 rounded-2xl bg-muted p-4 text-sm">
-                {section.transcript?.map((line, i) => (
-                  <li key={i}><span className="mr-2 font-semibold">{line.speaker}</span>{line.text}</li>
-                ))}
-              </ul>
-            )}
             {questionsPane}
           </div>
         ) : (
@@ -306,9 +312,9 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
       </main>
 
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-3 py-2 sm:px-6">
+        <div className="flex items-center gap-3 px-3 py-2 sm:px-6">
           <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{answeredCount}/{total}</span>
-          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {section.groups.flatMap((g) => g.questions).flatMap((q) =>
               numbersOf(q).map((n, i) => (
                 <button
@@ -335,7 +341,7 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
           <button type="button" onClick={() => setDialog("all")} className="hidden h-11 shrink-0 rounded-full border px-3 text-sm sm:block">{tr("ieltsSeeAll")}</button>
         </div>
         {partCounts.length > 1 && (
-          <div className="mx-auto hidden max-w-6xl gap-2 px-3 pb-2 sm:flex sm:px-6">
+          <div className="hidden gap-2 px-3 pb-2 sm:flex sm:px-6">
             {partCounts.map(({ section: sec, done, total: all }, i) => (
               <button key={sec.partNumber} type="button" onClick={() => goToPart(i)} className={cn("rounded-full border px-3 py-1 text-xs tabular-nums", i === partIndex ? "border-primary text-primary-text" : "text-muted-foreground")}>
                 {partName(sec)} · {done}/{all}
