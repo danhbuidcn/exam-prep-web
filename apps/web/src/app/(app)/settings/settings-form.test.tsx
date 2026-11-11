@@ -51,9 +51,50 @@ describe("SettingsForm", () => {
     await screen.findByText("Tạm dừng đến 2099-01-01");
   });
 
+  it("picks a time zone and an exam date from the drawn pickers", async () => {
+    saveSettings.mockResolvedValue({});
+    renderForm();
+    fireEvent.click(screen.getByRole("button", { name: "Múi giờ" }));
+    fireEvent.click(screen.getByRole("option", { name: "(GMT+9) Tokyo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ngày thi IELTS" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tháng sau" }));
+    const day = screen.getAllByRole("button").find((b) => /^15\/\d\d\/\d{4}$/.test(b.getAttribute("aria-label") ?? "") && !b.hasAttribute("disabled"))!;
+    fireEvent.click(day);
+    fireEvent.click(screen.getByRole("button", { name: "Lưu" }));
+    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ timezone: "Asia/Tokyo", exam_date: expect.stringMatching(/-15$/) })));
+  });
+
   it("switches the program from the Program row", async () => {
     renderForm();
-    fireEvent.click(screen.getByRole("button", { name: "toeic" }));
+    fireEvent.click(screen.getByRole("radio", { name: "TOEIC" }));
     await waitFor(() => expect(setProgramAction).toHaveBeenCalledWith("toeic"));
+  });
+
+  it("phone list: editing minutes in the dialog saves at once", async () => {
+    saveSettings.mockResolvedValue({});
+    renderForm();
+    fireEvent.click(screen.getByRole("button", { name: /^Phút mỗi ngày\s*90 phút/ }));
+    const box = await screen.findByLabelText("Phút mỗi ngày", { selector: "[role=dialog] input" });
+    fireEvent.change(box, { target: { value: "45" } });
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ minutes_per_day: "45", timezone: "Asia/Ho_Chi_Minh" })));
+  });
+
+  it("phone list: a wrong value stays in the dialog with the error and is not saved", async () => {
+    renderForm();
+    fireEvent.click(screen.getByRole("button", { name: /^Ngày mỗi tuần/ }));
+    const box = await screen.findByLabelText("Ngày mỗi tuần", { selector: "[role=dialog] input" });
+    fireEvent.change(box, { target: { value: "9" } });
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(await screen.findByText("Số ngày học mỗi tuần phải từ 3 đến 7")).toBeTruthy();
+    expect(saveSettings).not.toHaveBeenCalled();
+  });
+
+  it("phone list: picking a time zone saves at once", async () => {
+    saveSettings.mockResolvedValue({});
+    renderForm();
+    fireEvent.click(screen.getByRole("button", { name: /^Múi giờ\s*\(GMT\+7\)/ }));
+    fireEvent.click(await screen.findByRole("option", { name: "(GMT+8) Singapore" }));
+    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ timezone: "Asia/Singapore" })));
   });
 });

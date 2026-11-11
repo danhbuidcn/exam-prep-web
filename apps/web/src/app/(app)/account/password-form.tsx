@@ -1,40 +1,65 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { t, type Locale } from "@/lib/i18n";
-import { changePassword, type AuthResult } from "../../(auth)/actions";
+import { changePassword } from "../../(auth)/actions";
 
-export function PasswordForm({ locale }: { locale: Locale }) {
-  const [result, setResult] = useState<AuthResult>({});
+/**
+ * New password + repeat + "Show password". Desktop shows its own "Save password" button;
+ * on phones the dialog's "Done" submits the form by `id` (`hideSubmit`).
+ */
+export function PasswordForm({ locale, id, hideSubmit, onSaved }: { locale: Locale; id?: string; hideSubmit?: boolean; onSaved?: () => void }) {
+  const [error, setError] = useState<string>();
+  const [show, setShow] = useState(false);
   const [pending, start] = useTransition();
+  const tr = (key: string) => t(locale, key);
+  const field = (name: string, label: string) => (
+    <label className="mt-3 block font-medium first:mt-1">
+      {label}
+      <Input
+        name={name}
+        type={show ? "text" : "password"}
+        required
+        minLength={8}
+        autoComplete="new-password"
+        aria-invalid={!!error}
+        className="mt-1.5 h-12 rounded-lg bg-card px-3 dark:bg-card"
+      />
+    </label>
+  );
   return (
     <form
-      className="flex w-full flex-col gap-1.5 sm:w-60"
+      id={id}
       onSubmit={(e) => {
         e.preventDefault();
         const el = e.currentTarget;
         const form = new FormData(el);
         start(async () => {
           const res = (await changePassword(form)) ?? {};
-          setResult(res);
-          if (res.info) el.reset();
+          setError(res.error);
+          if (res.info) {
+            el.reset();
+            toast.success(tr(res.info));
+            onSaved?.();
+          }
         });
       }}
     >
-      <div className="space-y-1">
-        <Label htmlFor="password" className="text-xs text-muted-foreground">{t(locale, "newPassword")}</Label>
-        <Input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" className="h-10" />
-      </div>
-      <div className="space-y-1">
-        <Label htmlFor="confirm" className="text-xs text-muted-foreground">{t(locale, "confirmPassword")}</Label>
-        <Input id="confirm" name="confirm" type="password" required minLength={8} autoComplete="new-password" className="h-10" />
-      </div>
-      {result.error && <p role="alert" className="text-xs text-destructive">{t(locale, result.error)}</p>}
-      {result.info && <p role="status" className="text-xs text-primary-text">{t(locale, result.info)}</p>}
-      <Button type="submit" className="mt-2 h-10 self-start" disabled={pending}>{t(locale, "savePassword")}</Button>
+      {field("password", tr("newPassword"))}
+      {field("confirm", tr("confirmPassword"))}
+      {error && <p role="alert" className="mt-1.5 text-xs text-destructive">{tr(error)}</p>}
+      <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2.5">
+        <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="size-[18px] accent-primary" />
+        {tr("showPassword")}
+      </label>
+      {!hideSubmit && (
+        <div className="mt-2 flex justify-end">
+          <Button type="submit" size="form" className="font-bold" disabled={pending}>{tr("savePassword")}</Button>
+        </div>
+      )}
     </form>
   );
 }

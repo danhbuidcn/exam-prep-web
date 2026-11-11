@@ -4,6 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-11 | Màn Tài khoản + Cài đặt theo mockup (cả điện thoại), tách component dùng chung | ✅ xong, chưa commit/deploy | [2026-11-11-settings-account-shared-ui.md](2026-11-11-settings-account-shared-ui.md) |
+| 2026-11-11 | Trang Cài đặt web lệch mockup (thẻ, ô chọn, lịch) | ✅ xong, chưa commit/deploy | [2026-11-11-settings-ui-vs-mockup.md](2026-11-11-settings-ui-vs-mockup.md) |
 | 2026-11-11 | Bỏ header.top, tài khoản sang menu bên, sửa lỗi UI mockup S4 | ✅ xong, đã deploy PROD | [2026-11-11-remove-top-header.md](2026-11-11-remove-top-header.md) |
 | 2026-11-10 | S2: giao diện web lệch mockup (màu, phông, màn làm bài Đọc) | ✅ đã sửa màu, phông, màn Đọc; chưa commit/deploy | [2026-11-10-s2-ui-vs-mockup.md](2026-11-10-s2-ui-vs-mockup.md) |
 | 2026-11-10 | S5: chốt docs + mockup bấm được (Đầu vào, Dashboard, Lộ trình, Thống kê) | ⏳ chờ bạn `ok` | [2026-11-10-s5-docs-mockup.md](2026-11-10-s5-docs-mockup.md) |

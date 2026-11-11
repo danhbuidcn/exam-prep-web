@@ -7,6 +7,7 @@ import { ChevronDown, ChevronRight, Flame, LogOut, Settings, Sparkles, User } fr
 import { signOut } from "@/app/(auth)/actions";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/ui/avatar";
 
 export function ProgressStats({ streak, xp, level, locale }: { streak: number; xp: number; level: number; locale: Locale }) {
   return (
@@ -57,9 +58,7 @@ export function AccountMenuLinks({ locale, onNavigate }: { locale: Locale; onNav
 export function UserIdentity({ name, email }: { name: string | null; email: string }) {
   return (
     <>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold uppercase text-primary-foreground">
-        {(name || email).charAt(0) || "?"}
-      </span>
+      <Avatar name={name} email={email} />
       <span className="flex min-w-0 flex-1 flex-col">
         {name && <span className="truncate text-sm font-medium">{name}</span>}
         <span className={cn("truncate", name ? "text-xs text-muted-foreground" : "text-sm font-medium")}>{email}</span>
