@@ -1,0 +1,975 @@
+{
+  "slug": "past-tenses",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Past Simple: finished actions",
+      "name_vi": "Quá khứ đơn: việc đã xong",
+      "focus": "Dùng Past Simple cho việc đã xong ở thời điểm xác định (ago, last, in 2010); dùng đúng dạng có quy tắc và bất quy tắc.",
+      "content_vi": "## A. Past Simple: việc đã xong ở thời điểm xác định\nDùng khi việc đã kết thúc và có (hoặc ngầm hiểu) thời điểm: yesterday, last year, in 2010, ... ago.\n\nVí dụ IELTS: *In 2010, the number of visitors rose to 5 million.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + V-ed / V2 (bất quy tắc) |\n| Phủ định | S + did not + V |\n| Câu hỏi | Did + S + V? |\n\n**Không nói:** ✗ I didn't went to university in Hanoi. → ✓ I didn't go to university in Hanoi.\n\n**Vì sao:** sau did / did not, động từ trở về nguyên mẫu.\n\n## B. Động từ bất quy tắc hay gặp trong IELTS\nNhiều động từ mô tả số liệu và trải nghiệm là bất quy tắc, phải học thuộc.\n\nVí dụ IELTS: *Sales fell in 2015 but grew again the following year.*\n\n| Nguyên mẫu | Quá khứ | Nguyên mẫu | Quá khứ |\n|---|---|---|---|\n| rise | rose | spend | spent |\n| fall | fell | buy | bought |\n| grow | grew | teach | taught |\n| become | became | leave | left |\n\n**Không nói:** ✗ Sales falled sharply in 2015. → ✓ Sales fell sharply in 2015.\n\n**Vì sao:** fall là động từ bất quy tắc: fall → fell.\n\n**Mẹo lấy band:** Biểu đồ Writing Task 1 có năm trong quá khứ → viết cả bài bằng Past Simple, và đổi động từ (rose, climbed, dropped, fell) để tránh lặp.",
+      "content_en": "## A. Past Simple: finished actions at a known time\nUse it when the action is finished and the time is stated or clear: yesterday, last year, in 2010, ... ago.\n\nIELTS example: *In 2010, the number of visitors rose to 5 million.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + V-ed / V2 (irregular) |\n| Negative | S + did not + V |\n| Question | Did + S + V? |\n\n**Don't say:** ✗ I didn't went to university in Hanoi. → ✓ I didn't go to university in Hanoi.\n\n**Why:** after did / did not, the verb goes back to the base form.\n\n## B. Common irregular verbs in IELTS\nMany verbs for data and experiences are irregular and must be learnt.\n\nIELTS example: *Sales fell in 2015 but grew again the following year.*\n\n| Base | Past | Base | Past |\n|---|---|---|---|\n| rise | rose | spend | spent |\n| fall | fell | buy | bought |\n| grow | grew | teach | taught |\n| become | became | leave | left |\n\n**Don't say:** ✗ Sales falled sharply in 2015. → ✓ Sales fell sharply in 2015.\n\n**Why:** fall is irregular: fall → fell.\n\n**Band tip:** If a Writing Task 1 chart shows past years, write the whole report in the Past Simple and vary your verbs (rose, climbed, dropped, fell).",
+      "high_band_examples": [
+        "Between 2000 and 2010, the proportion of households with internet access rose from 10% to over 60%.",
+        "When I left school, I decided to take a gap year and worked in a café to save money.",
+        "Coffee exports fell slightly in 2012 but recovered strongly over the next three years.",
+        "My grandparents grew up in the countryside and did not see a computer until they were in their forties."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Car sales ___ sharply in 2008 because of the economic crisis.",
+          "options": [
+            "fell",
+            "falled",
+            "fall",
+            "felt"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Năm 2008 đã qua → quá khứ; fall → fell.",
+          "explanation_en": "2008 is finished → past; fall → fell."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ my first job three years ago.",
+          "options": [
+            "get",
+            "got",
+            "have got",
+            "getting"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "\"Ago\" → quá khứ đơn: got.",
+          "explanation_en": "\"Ago\" → Past Simple: got."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you enjoy your trip to Sa Pa last summer?",
+          "options": [
+            "Do",
+            "Were",
+            "Did",
+            "Have"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi quá khứ với động từ thường → Did + S + V?",
+          "explanation_en": "Past question with a main verb → Did + S + V?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "The number of visitors ___ from 2 million in 2000 to 5 million in 2010.",
+          "options": [
+            "rises",
+            "has risen",
+            "rised",
+            "rose"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Khoảng thời gian đã kết thúc → quá khứ; rise → rose.",
+          "explanation_en": "A finished period → past; rise → rose."
+        },
+        {
+          "type": "recognition",
+          "prompt": "When I was a child, my family ___ in a small village.",
+          "options": [
+            "lived",
+            "lives",
+            "has lived",
+            "is living"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thời thơ ấu đã qua → quá khứ đơn.",
+          "explanation_en": "Childhood is finished → Past Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We ___ go out last night because it was raining.",
+          "options": [
+            "weren't",
+            "didn't",
+            "don't",
+            "haven't"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Phủ định quá khứ với động từ thường → didn't + V.",
+          "explanation_en": "Past negative with a main verb → didn't + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The government ___ a new law on plastic bags in 2019.",
+          "options": [
+            "introduce",
+            "has introduced",
+            "introduced",
+            "introducing"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Có năm cụ thể (in 2019) → quá khứ đơn.",
+          "explanation_en": "A specific year (in 2019) → Past Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My teacher ___ me a lot about essay writing when I was at school.",
+          "options": [
+            "teached",
+            "teaches",
+            "has taught",
+            "taught"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Teach là bất quy tắc: teach → taught.",
+          "explanation_en": "Teach is irregular: teach → taught."
+        },
+        {
+          "type": "fill",
+          "prompt": "In 2015, the company ___ (spend) $2 million on advertising.",
+          "answers": [
+            "spent"
+          ],
+          "explanation_vi": "Spend → spent (bất quy tắc).",
+          "explanation_en": "Spend → spent (irregular)."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (not/study) English at primary school.",
+          "answers": [
+            "did not study"
+          ],
+          "explanation_vi": "Phủ định quá khứ → did not + V nguyên mẫu.",
+          "explanation_en": "Past negative → did not + base verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Unemployment ___ (drop) to 3% in 2020.",
+          "answers": [
+            "dropped"
+          ],
+          "explanation_vi": "Drop là động từ có quy tắc, gấp đôi p rồi thêm -ed.",
+          "explanation_en": "Drop is regular: double the p and add -ed."
+        },
+        {
+          "type": "fill",
+          "prompt": "My parents ___ (buy) their first house in 1998.",
+          "answers": [
+            "bought"
+          ],
+          "explanation_vi": "Buy → bought (bất quy tắc).",
+          "explanation_en": "Buy → bought (irregular)."
+        },
+        {
+          "type": "fill",
+          "prompt": "The number of students ___ (grow) steadily between 2005 and 2015.",
+          "answers": [
+            "grew"
+          ],
+          "explanation_vi": "Grow → grew (bất quy tắc).",
+          "explanation_en": "Grow → grew (irregular)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Where ___ (you/go) on your last holiday?",
+          "answers": [
+            "did you go"
+          ],
+          "explanation_vi": "Câu hỏi quá khứ → did + S + V.",
+          "explanation_en": "Past question → did + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (decide) to study abroad after I graduated.",
+          "answers": [
+            "decided"
+          ],
+          "explanation_vi": "Việc đã xong trong quá khứ → V-ed.",
+          "explanation_en": "A finished past action → V-ed."
+        },
+        {
+          "type": "correct",
+          "prompt": "I didn't went to the party last weekend.",
+          "answers": [
+            "I didn't go to the party last weekend."
+          ],
+          "explanation_vi": "Sau didn't dùng động từ nguyên mẫu.",
+          "explanation_en": "After didn't, use the base verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Prices rised quickly in 2022.",
+          "answers": [
+            "Prices rose quickly in 2022."
+          ],
+          "explanation_vi": "Rise là bất quy tắc: rose.",
+          "explanation_en": "Rise is irregular: rose."
+        },
+        {
+          "type": "correct",
+          "prompt": "Did you watched the news yesterday?",
+          "answers": [
+            "Did you watch the news yesterday?"
+          ],
+          "explanation_vi": "Sau did dùng động từ nguyên mẫu.",
+          "explanation_en": "After did, use the base verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "I have visited Hue last year.",
+          "answers": [
+            "I visited Hue last year."
+          ],
+          "explanation_vi": "Có \"last year\" → quá khứ đơn, không dùng have + V3.",
+          "explanation_en": "\"Last year\" → Past Simple, not have + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "Exports of coffee fell slightly in 2012.",
+          "already_correct": true,
+          "answers": [
+            "Exports of coffee fell slightly in 2012."
+          ],
+          "explanation_vi": "Câu đã đúng: năm đã qua, fall → fell.",
+          "explanation_en": "Already correct: a past year, fall → fell."
+        },
+        {
+          "type": "correct",
+          "prompt": "Two years ago, my brother leaved his job in a bank.",
+          "answers": [
+            "Two years ago, my brother left his job in a bank.",
+            "Two years ago my brother left his job in a bank."
+          ],
+          "explanation_vi": "Leave là bất quy tắc: left.",
+          "explanation_en": "Leave is irregular: left."
+        },
+        {
+          "type": "transform",
+          "prompt": "She bought a new laptop. (→ phủ định)",
+          "answers": [
+            "She did not buy a new laptop."
+          ],
+          "explanation_vi": "Phủ định → did not + V nguyên mẫu (buy).",
+          "explanation_en": "Negative → did not + base verb (buy)."
+        },
+        {
+          "type": "transform",
+          "prompt": "They moved to Da Nang in 2018. (→ câu hỏi)",
+          "answers": [
+            "Did they move to Da Nang in 2018?"
+          ],
+          "explanation_vi": "Câu hỏi → Did + S + V nguyên mẫu.",
+          "explanation_en": "Question → Did + S + base verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "I take the bus to work. (→ thêm 'yesterday', đổi thì cho hợp)",
+          "answers": [
+            "I took the bus to work yesterday.",
+            "Yesterday, I took the bus to work.",
+            "Yesterday I took the bus to work."
+          ],
+          "explanation_vi": "\"Yesterday\" → quá khứ; take → took.",
+          "explanation_en": "\"Yesterday\" → past; take → took."
+        },
+        {
+          "type": "transform",
+          "prompt": "The price of rice rises. (→ thêm 'in 2010', đổi thì cho hợp)",
+          "answers": [
+            "The price of rice rose in 2010.",
+            "In 2010, the price of rice rose.",
+            "In 2010 the price of rice rose."
+          ],
+          "explanation_vi": "Năm đã qua → quá khứ; rise → rose.",
+          "explanation_en": "A past year → past; rise → rose."
+        },
+        {
+          "type": "transform",
+          "prompt": "He spent his savings on a motorbike. (→ câu hỏi)",
+          "answers": [
+            "Did he spend his savings on a motorbike?"
+          ],
+          "explanation_vi": "Câu hỏi → Did + S + spend.",
+          "explanation_en": "Question → Did + S + spend."
+        },
+        {
+          "type": "transform",
+          "prompt": "We began the project in May. (→ phủ định)",
+          "answers": [
+            "We did not begin the project in May."
+          ],
+          "explanation_vi": "Phủ định → did not + begin.",
+          "explanation_en": "Negative → did not + begin."
+        }
+      ],
+      "check": {
+        "prompt": "Sales ___ by 10% last year.",
+        "options": [
+          "grow",
+          "grew",
+          "growed",
+          "have grown"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Past Continuous and Past Simple",
+      "name_vi": "Quá khứ tiếp diễn và quá khứ đơn",
+      "focus": "Dùng Past Continuous cho việc đang diễn ra trong quá khứ (bối cảnh), Past Simple cho việc ngắn xen vào; nối bằng when/while.",
+      "content_vi": "## A. Past Continuous: đang diễn ra tại một lúc trong quá khứ\nDùng cho việc đang xảy ra tại một thời điểm trong quá khứ, hoặc để tả bối cảnh của câu chuyện.\n\nVí dụ IELTS: *At eight o'clock last night, I was revising for my test.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + was/were + V-ing |\n| Phủ định | S + was/were + not + V-ing |\n| Câu hỏi | Was/Were + S + V-ing? |\n\n**Không nói:** ✗ They was waiting for the bus. → ✓ They were waiting for the bus.\n\n**Vì sao:** they, we, you đi với were; I, he, she, it đi với was.\n\n## B. Việc dài bị việc ngắn xen vào: when / while\nViệc dài, đang diễn ra → Past Continuous. Việc ngắn xen vào → Past Simple.\n\nVí dụ IELTS: *I was walking home from work when I saw an old friend.*\n\n| Mẫu | Cấu trúc |\n|---|---|\n| when + việc ngắn | S + was/were + V-ing + when + S + V2 |\n| while + việc dài | While + S + was/were + V-ing, S + V2 |\n\n**Không nói:** ✗ While I walked home, it was starting to rain. → ✓ While I was walking home, it started to rain.\n\n**Vì sao:** đi bộ là việc dài (tiếp diễn); trời bắt đầu mưa là việc ngắn (đơn).\n\n**Mẹo lấy band:** Speaking Part 2 kể chuyện: dựng cảnh bằng Past Continuous (\"The sun was shining and people were...\") rồi kể sự việc bằng Past Simple.",
+      "content_en": "## A. Past Continuous: in progress at a past moment\nUse it for an action in progress at a point in the past, or to set the scene of a story.\n\nIELTS example: *At eight o'clock last night, I was revising for my test.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + was/were + V-ing |\n| Negative | S + was/were + not + V-ing |\n| Question | Was/Were + S + V-ing? |\n\n**Don't say:** ✗ They was waiting for the bus. → ✓ They were waiting for the bus.\n\n**Why:** they, we, you take were; I, he, she, it take was.\n\n## B. A long action interrupted: when / while\nThe long action in progress → Past Continuous. The short action that interrupts → Past Simple.\n\nIELTS example: *I was walking home from work when I saw an old friend.*\n\n| Pattern | Structure |\n|---|---|\n| when + short action | S + was/were + V-ing + when + S + V2 |\n| while + long action | While + S + was/were + V-ing, S + V2 |\n\n**Don't say:** ✗ While I walked home, it was starting to rain. → ✓ While I was walking home, it started to rain.\n\n**Why:** walking is the long action (continuous); starting to rain is the short one (simple).\n\n**Band tip:** In Speaking Part 2 stories, set the scene with the Past Continuous (\"The sun was shining and people were...\") and tell the events in the Past Simple.",
+      "high_band_examples": [
+        "I was working as a part-time tutor when I realised how much I enjoyed teaching.",
+        "While the city was expanding rapidly in the 2000s, many green spaces disappeared.",
+        "It was pouring with rain and everyone was rushing home when the power suddenly went out.",
+        "While I was studying in Melbourne, I met people from more than twenty countries."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ dinner when my manager called me.",
+          "options": [
+            "was cooking",
+            "cook",
+            "am cooking",
+            "were cooking"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Việc dài đang diễn ra bị cuộc gọi xen vào → was cooking.",
+          "explanation_en": "A long action interrupted by the call → was cooking."
+        },
+        {
+          "type": "recognition",
+          "prompt": "While we ___ along the beach, we saw a turtle.",
+          "options": [
+            "walk",
+            "were walking",
+            "was walking",
+            "are walking"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "While + việc dài; chủ ngữ we → were walking.",
+          "explanation_en": "While + long action; subject we → were walking."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The lights went out while she ___ her presentation.",
+          "options": [
+            "gives",
+            "is giving",
+            "was giving",
+            "were giving"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Việc đang diễn ra khi bị xen vào; she → was giving.",
+          "explanation_en": "In progress when interrupted; she → was giving."
+        },
+        {
+          "type": "recognition",
+          "prompt": "What ___ you doing at 10 p.m. last night?",
+          "options": [
+            "did",
+            "was",
+            "are",
+            "were"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Hỏi việc đang làm lúc đó với you → were + V-ing.",
+          "explanation_en": "Asking about an action in progress with you → were + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "At this time last year, I ___ in Japan.",
+          "options": [
+            "was working",
+            "work",
+            "were working",
+            "am working"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thời điểm cụ thể trong quá khứ → was + V-ing.",
+          "explanation_en": "A specific past moment → was + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ my phone while I was running for the bus.",
+          "options": [
+            "was losing",
+            "lost",
+            "were losing",
+            "lose"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Mất điện thoại là việc ngắn → quá khứ đơn.",
+          "explanation_en": "Losing the phone is a short action → Past Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It ___ heavily when we left the office, so we took a taxi.",
+          "options": [
+            "is raining",
+            "rains",
+            "was raining",
+            "were raining"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Bối cảnh đang diễn ra khi rời văn phòng → was raining.",
+          "explanation_en": "The background when we left → was raining."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My parents met while they ___ at the same factory.",
+          "options": [
+            "work",
+            "was working",
+            "are working",
+            "were working"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "While + việc dài; they → were working.",
+          "explanation_en": "While + long action; they → were working."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (sleep) when the earthquake started.",
+          "answers": [
+            "was sleeping"
+          ],
+          "explanation_vi": "Việc dài bị động đất xen vào → was sleeping.",
+          "explanation_en": "Long action interrupted by the earthquake → was sleeping."
+        },
+        {
+          "type": "fill",
+          "prompt": "While she was studying in Australia, she ___ (meet) her husband.",
+          "answers": [
+            "met"
+          ],
+          "explanation_vi": "Việc ngắn xen vào → quá khứ đơn: met.",
+          "explanation_en": "The short action → Past Simple: met."
+        },
+        {
+          "type": "fill",
+          "prompt": "They ___ (not/listen) when the teacher explained the task.",
+          "answers": [
+            "were not listening"
+          ],
+          "explanation_vi": "Phủ định quá khứ tiếp diễn → were not + V-ing.",
+          "explanation_en": "Past Continuous negative → were not + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "At seven o'clock yesterday morning, thousands of people ___ (travel) to work.",
+          "answers": [
+            "were travelling",
+            "were traveling"
+          ],
+          "explanation_vi": "Thời điểm cụ thể, chủ ngữ số nhiều → were + V-ing.",
+          "explanation_en": "A specific moment, plural subject → were + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "I cut my finger while I ___ (prepare) dinner.",
+          "answers": [
+            "was preparing"
+          ],
+          "explanation_vi": "While + việc dài → was + V-ing.",
+          "explanation_en": "While + long action → was + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "The fire alarm ___ (ring) while we were having a meeting.",
+          "answers": [
+            "rang"
+          ],
+          "explanation_vi": "Việc ngắn xen vào → ring → rang.",
+          "explanation_en": "The short action → ring → rang."
+        },
+        {
+          "type": "fill",
+          "prompt": "What ___ (you/do) when the accident happened?",
+          "answers": [
+            "were you doing"
+          ],
+          "explanation_vi": "Hỏi việc đang làm lúc đó → were you doing.",
+          "explanation_en": "Asking what was in progress → were you doing."
+        },
+        {
+          "type": "correct",
+          "prompt": "They was playing football when it started to rain.",
+          "answers": [
+            "They were playing football when it started to rain."
+          ],
+          "explanation_vi": "They đi với were.",
+          "explanation_en": "They takes were."
+        },
+        {
+          "type": "correct",
+          "prompt": "While I walked to school, I was seeing an accident.",
+          "answers": [
+            "While I was walking to school, I saw an accident.",
+            "While I was walking to school I saw an accident."
+          ],
+          "explanation_vi": "Việc dài dùng tiếp diễn, việc ngắn dùng đơn.",
+          "explanation_en": "Long action → continuous; short action → simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "I was reading a book when the phone was ringing.",
+          "answers": [
+            "I was reading a book when the phone rang."
+          ],
+          "explanation_vi": "Điện thoại reo là việc ngắn → rang.",
+          "explanation_en": "The phone ringing is short → rang."
+        },
+        {
+          "type": "correct",
+          "prompt": "We were having lunch when the manager arrived.",
+          "already_correct": true,
+          "answers": [
+            "We were having lunch when the manager arrived."
+          ],
+          "explanation_vi": "Câu đã đúng: việc dài (tiếp diễn) bị việc ngắn (đơn) xen vào.",
+          "explanation_en": "Already correct: a long action (continuous) interrupted by a short one (simple)."
+        },
+        {
+          "type": "correct",
+          "prompt": "What did you doing at nine o'clock last night?",
+          "answers": [
+            "What were you doing at nine o'clock last night?"
+          ],
+          "explanation_vi": "Hỏi việc đang làm → were + S + V-ing.",
+          "explanation_en": "Asking about an action in progress → were + S + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "When I arrived, my friends were wait for me outside.",
+          "answers": [
+            "When I arrived, my friends were waiting for me outside.",
+            "When I arrived my friends were waiting for me outside."
+          ],
+          "explanation_vi": "Were + V-ing, không dùng were + V nguyên mẫu.",
+          "explanation_en": "Were + V-ing, not were + base verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "He was driving to work. (→ phủ định)",
+          "answers": [
+            "He was not driving to work."
+          ],
+          "explanation_vi": "Thêm not sau was.",
+          "explanation_en": "Add not after was."
+        },
+        {
+          "type": "transform",
+          "prompt": "They were watching TV. (→ câu hỏi)",
+          "answers": [
+            "Were they watching TV?"
+          ],
+          "explanation_vi": "Đưa were lên trước chủ ngữ.",
+          "explanation_en": "Move were before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "I was walking home. I saw an old friend. (→ nối bằng 'when')",
+          "answers": [
+            "I was walking home when I saw an old friend."
+          ],
+          "explanation_vi": "Việc dài + when + việc ngắn.",
+          "explanation_en": "Long action + when + short action."
+        },
+        {
+          "type": "transform",
+          "prompt": "She was cooking. The power went off. (→ nối bằng 'while', bắt đầu bằng 'While')",
+          "answers": [
+            "While she was cooking, the power went off.",
+            "While she was cooking the power went off."
+          ],
+          "explanation_vi": "While + việc dài, việc ngắn.",
+          "explanation_en": "While + long action, short action."
+        },
+        {
+          "type": "transform",
+          "prompt": "I studied at eight o'clock yesterday evening. (→ nhấn mạnh việc đang diễn ra lúc đó)",
+          "answers": [
+            "I was studying at eight o'clock yesterday evening.",
+            "At eight o'clock yesterday evening, I was studying.",
+            "At eight o'clock yesterday evening I was studying."
+          ],
+          "explanation_vi": "Đang diễn ra tại một lúc → was + V-ing.",
+          "explanation_en": "In progress at a moment → was + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "You were sleeping when I called. (→ câu hỏi)",
+          "answers": [
+            "Were you sleeping when I called?"
+          ],
+          "explanation_vi": "Đưa were lên trước chủ ngữ.",
+          "explanation_en": "Move were before the subject."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ a shower when you rang me.",
+        "options": [
+          "had",
+          "was having",
+          "have",
+          "am having"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Used to and would",
+      "name_vi": "Used to và would: thói quen trong quá khứ",
+      "focus": "Dùng used to / would để nói thói quen hoặc trạng thái trước đây nay không còn; phân biệt với be used to + V-ing.",
+      "content_vi": "## A. Used to: thói quen và trạng thái trước đây, nay không còn\nUsed to + V nói việc thường làm hoặc tình trạng trong quá khứ mà bây giờ đã khác.\n\nVí dụ IELTS: *When I was a child, I used to play in the rice fields after school.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + used to + V |\n| Phủ định | S + did not + use to + V |\n| Câu hỏi | Did + S + use to + V? |\n\n**Không nói:** ✗ I didn't used to like vegetables. → ✓ I didn't use to like vegetables.\n\n**Vì sao:** sau did / didn't, dùng use to (không có -d).\n\n## B. Would và be used to\nWould + V cũng nói thói quen trong quá khứ, nhưng chỉ với hành động, không với trạng thái (live, have, be, like). Be/get used to + V-ing/danh từ = đã quen / dần quen với.\n\nVí dụ IELTS: *Every Tết, my grandmother would make bánh chưng for the whole family.*\n\n| Mẫu | Nghĩa | Ví dụ |\n|---|---|---|\n| would + V | thói quen (hành động) | We would swim in the river. |\n| be used to + V-ing | đã quen | I'm used to working late. |\n| get used to + V-ing | dần quen | I got used to the noise. |\n\n**Không nói:** ✗ I would live in Hue as a child. → ✓ I used to live in Hue as a child.\n\n**Vì sao:** live là trạng thái → dùng used to, không dùng would.\n\n**Mẹo lấy band:** Speaking Part 1 \"Has your hometown changed?\" → \"There used to be lots of trees, but now there are high-rise buildings everywhere.\"",
+      "content_en": "## A. Used to: past habits and states that are no longer true\nUsed to + V describes things you often did, or situations that existed, in the past but are different now.\n\nIELTS example: *When I was a child, I used to play in the rice fields after school.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + used to + V |\n| Negative | S + did not + use to + V |\n| Question | Did + S + use to + V? |\n\n**Don't say:** ✗ I didn't used to like vegetables. → ✓ I didn't use to like vegetables.\n\n**Why:** after did / didn't, write use to (no -d).\n\n## B. Would and be used to\nWould + V also describes past habits, but only actions, not states (live, have, be, like). Be/get used to + V-ing/noun = be / become accustomed to.\n\nIELTS example: *Every Tết, my grandmother would make bánh chưng for the whole family.*\n\n| Pattern | Meaning | Example |\n|---|---|---|\n| would + V | past habit (action) | We would swim in the river. |\n| be used to + V-ing | accustomed | I'm used to working late. |\n| get used to + V-ing | becoming accustomed | I got used to the noise. |\n\n**Don't say:** ✗ I would live in Hue as a child. → ✓ I used to live in Hue as a child.\n\n**Why:** live is a state → use used to, not would.\n\n**Band tip:** For Speaking Part 1 \"Has your hometown changed?\" → \"There used to be lots of trees, but now there are high-rise buildings everywhere.\"",
+      "high_band_examples": [
+        "People used to rely on letters and landlines, whereas today almost everyone communicates instantly online.",
+        "There used to be a lively street market near my house, but it was replaced by a shopping mall.",
+        "Every summer my cousins and I would spend whole afternoons flying kites on the dyke.",
+        "It took me a few months to get used to living alone, but now I really value my independence."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "There ___ be a cinema in my street, but it closed down.",
+          "options": [
+            "used to",
+            "use to",
+            "would",
+            "was used to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Trạng thái trước đây nay không còn → There used to be.",
+          "explanation_en": "A past state that is no longer true → There used to be."
+        },
+        {
+          "type": "recognition",
+          "prompt": "When I was young, I ___ swim in the river every summer.",
+          "options": [
+            "was used to",
+            "would",
+            "use",
+            "am used to"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Hành động lặp lại trong quá khứ → would + V.",
+          "explanation_en": "A repeated past action → would + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you use to walk to school?",
+          "options": [
+            "Were",
+            "Do",
+            "Did",
+            "Used"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi → Did + S + use to + V?",
+          "explanation_en": "Question → Did + S + use to + V?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ like spicy food, but now I love it.",
+          "options": [
+            "didn't used to",
+            "wouldn't",
+            "not used to",
+            "didn't use to"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Phủ định → didn't use to; like là trạng thái nên không dùng would.",
+          "explanation_en": "Negative → didn't use to; like is a state, so not would."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My grandfather ___ have a big farm, but he sold it in 2000.",
+          "options": [
+            "used to",
+            "would",
+            "is used to",
+            "uses to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Have (sở hữu) là trạng thái → used to, không dùng would.",
+          "explanation_en": "Have (own) is a state → used to, not would."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I've lived in Hanoi for years, so I ___ the noise.",
+          "options": [
+            "used to",
+            "am used to",
+            "use to",
+            "would"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Đã quen với điều gì → be used to + danh từ.",
+          "explanation_en": "Accustomed to something → be used to + noun."
+        },
+        {
+          "type": "recognition",
+          "prompt": "People ___ write letters much more before the internet.",
+          "options": [
+            "are used to",
+            "use to",
+            "used to",
+            "were used to"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Thói quen trước đây → used to + V.",
+          "explanation_en": "A past habit → used to + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "After a few months, she got used to ___ on the left.",
+          "options": [
+            "drive",
+            "drove",
+            "used to drive",
+            "driving"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Get used to + V-ing.",
+          "explanation_en": "Get used to + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "My father ___ (used to/smoke) a lot, but he gave up ten years ago.",
+          "answers": [
+            "used to smoke"
+          ],
+          "explanation_vi": "Thói quen cũ đã bỏ → used to + V.",
+          "explanation_en": "An old habit he gave up → used to + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Did you ___ (used to) have long hair at school?",
+          "answers": [
+            "use to"
+          ],
+          "explanation_vi": "Sau did → use to, không có -d.",
+          "explanation_en": "After did → use to, without -d."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (not/used to/enjoy) reading, but now I read every night.",
+          "answers": [
+            "did not use to enjoy",
+            "used not to enjoy"
+          ],
+          "explanation_vi": "Phủ định → did not use to + V.",
+          "explanation_en": "Negative → did not use to + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Every evening, my mother ___ (would/tell) us stories.",
+          "answers": [
+            "would tell"
+          ],
+          "explanation_vi": "Hành động lặp lại trong quá khứ → would + V.",
+          "explanation_en": "A repeated past action → would + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (used to/be) more green space in my city.",
+          "answers": [
+            "used to be"
+          ],
+          "explanation_vi": "Trạng thái trước đây → used to be.",
+          "explanation_en": "A past state → used to be."
+        },
+        {
+          "type": "fill",
+          "prompt": "International students soon get used to ___ (live) far from home.",
+          "answers": [
+            "living"
+          ],
+          "explanation_vi": "Get used to + V-ing.",
+          "explanation_en": "Get used to + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "Before smartphones, people ___ (used to/rely) on paper maps.",
+          "answers": [
+            "used to rely"
+          ],
+          "explanation_vi": "Thói quen trước đây → used to + V.",
+          "explanation_en": "A past habit → used to + V."
+        },
+        {
+          "type": "correct",
+          "prompt": "I use to play badminton every afternoon when I was a student.",
+          "answers": [
+            "I used to play badminton every afternoon when I was a student."
+          ],
+          "explanation_vi": "Khẳng định → used to (có -d).",
+          "explanation_en": "Positive → used to (with -d)."
+        },
+        {
+          "type": "correct",
+          "prompt": "Did you used to live near the sea?",
+          "answers": [
+            "Did you use to live near the sea?"
+          ],
+          "explanation_vi": "Sau did → use to.",
+          "explanation_en": "After did → use to."
+        },
+        {
+          "type": "correct",
+          "prompt": "My grandparents would own a small shop in the market.",
+          "answers": [
+            "My grandparents used to own a small shop in the market."
+          ],
+          "explanation_vi": "Own là trạng thái → used to, không dùng would.",
+          "explanation_en": "Own is a state → used to, not would."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am not used to get up so early.",
+          "answers": [
+            "I am not used to getting up so early."
+          ],
+          "explanation_vi": "Be used to + V-ing.",
+          "explanation_en": "Be used to + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "There used to be fewer cars on the roads in the 1990s.",
+          "already_correct": true,
+          "answers": [
+            "There used to be fewer cars on the roads in the 1990s."
+          ],
+          "explanation_vi": "Câu đã đúng: trạng thái trước đây → There used to be.",
+          "explanation_en": "Already correct: a past state → There used to be."
+        },
+        {
+          "type": "correct",
+          "prompt": "She used to working night shifts, but now she works days.",
+          "answers": [
+            "She used to work night shifts, but now she works days.",
+            "She used to work night shifts but now she works days."
+          ],
+          "explanation_vi": "Used to + V nguyên mẫu (thói quen cũ).",
+          "explanation_en": "Used to + base verb (old habit)."
+        },
+        {
+          "type": "transform",
+          "prompt": "I played video games every day as a child, but I don't now. (→ dùng 'used to', bỏ phần sau dấu phẩy)",
+          "answers": [
+            "I used to play video games every day as a child."
+          ],
+          "explanation_vi": "Thói quen cũ nay không còn → used to + V.",
+          "explanation_en": "An old habit that has stopped → used to + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "He used to eat meat. (→ phủ định)",
+          "answers": [
+            "He did not use to eat meat.",
+            "He used not to eat meat."
+          ],
+          "explanation_vi": "Phủ định → did not use to + V.",
+          "explanation_en": "Negative → did not use to + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "You used to live in the countryside. (→ câu hỏi)",
+          "answers": [
+            "Did you use to live in the countryside?"
+          ],
+          "explanation_vi": "Câu hỏi → Did + S + use to + V?",
+          "explanation_en": "Question → Did + S + use to + V?"
+        },
+        {
+          "type": "transform",
+          "prompt": "In the past, there was a market here. (→ dùng 'used to', bắt đầu bằng 'There')",
+          "answers": [
+            "There used to be a market here."
+          ],
+          "explanation_vi": "Trạng thái trước đây → There used to be.",
+          "explanation_en": "A past state → There used to be."
+        },
+        {
+          "type": "transform",
+          "prompt": "Working at night is normal for me now. (→ dùng 'be used to', bắt đầu bằng 'I')",
+          "answers": [
+            "I am used to working at night."
+          ],
+          "explanation_vi": "Đã quen → be used to + V-ing.",
+          "explanation_en": "Accustomed → be used to + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "Every Sunday we visited our grandparents. (→ dùng 'would')",
+          "answers": [
+            "Every Sunday, we would visit our grandparents.",
+            "Every Sunday we would visit our grandparents.",
+            "We would visit our grandparents every Sunday."
+          ],
+          "explanation_vi": "Hành động lặp lại trong quá khứ → would + V.",
+          "explanation_en": "A repeated past action → would + V."
+        }
+      ],
+      "check": {
+        "prompt": "When I lived in the countryside, I ___ fresh vegetables from our garden.",
+        "options": [
+          "use to eat",
+          "used to eat",
+          "am used to eat",
+          "used to eating"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

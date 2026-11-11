@@ -21,7 +21,7 @@ function guessSeparator(line: string): string | null {
 }
 
 const stripHtml = (s: string) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
-const unquote = (s: string) => s.trim().replace(/^"(.*)"$/s, "$1").replace(/""/g, '"').trim();
+const unquote = (s: string) => s.trim().replace(/^"([\s\S]*)"$/, "$1").replace(/""/g, '"').trim();
 
 /** Split one CSV line; a separator inside "double quotes" stays in the cell. */
 function splitRow(line: string, sep: string): string[] {

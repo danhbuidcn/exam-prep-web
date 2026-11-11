@@ -1,0 +1,970 @@
+{
+  "slug": "articles",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "A/an and the",
+      "name_vi": "A/an và the",
+      "focus": "Chọn a/an cho vật nói lần đầu, nghề nghiệp; the cho vật đã xác định, duy nhất, so sánh nhất và 'the number of'.",
+      "content_vi": "## A. A / an: nói lần đầu, một trong nhiều\n\nDùng **a/an** với danh từ đếm được số ít khi người nghe chưa biết vật đó, hoặc khi nói về nghề nghiệp. Chọn theo **âm đầu**, không theo chữ cái: *an hour, an MBA, a university, a European country*.\n\nVí dụ IELTS: *My father is an engineer, and he works for a small company in Da Nang.*\n\n| Âm đầu | Mạo từ | Ví dụ |\n|---|---|---|\n| phụ âm | a | a doctor, a university |\n| nguyên âm | an | an issue, an hour |\n\n**Không nói:** ✗ I want to be teacher. → ✓ I want to be a teacher.\n\n**Vì sao:** Danh từ đếm được số ít luôn cần mạo từ hoặc từ hạn định đi trước.\n\n## B. The: vật đã xác định\n\nDùng **the** khi người nghe biết đó là vật nào: đã nhắc trước đó, chỉ có một (the internet, the environment, the government), so sánh nhất, và cụm *the number of / the percentage of* trong Task 1.\n\nVí dụ IELTS: *The graph shows the number of visitors to Hoi An. The highest figure was in 2019.*\n\n| Trường hợp | Ví dụ |\n|---|---|\n| nhắc lần hai | I bought a laptop. The laptop was cheap. |\n| chỉ có một | the internet, the sun |\n| so sánh nhất | the most popular sport |\n| Task 1 | the number of, the proportion of |\n\n**Không nói:** ✗ The chart shows a number of students in each faculty. → ✓ The chart shows the number of students in each faculty.\n\n**Vì sao:** *a number of* nghĩa là \"nhiều\"; *the number of* nghĩa là \"số lượng\".\n\n**Mẹo lấy band:** Đọc lại bài viết, khoanh mọi danh từ đếm được số ít và kiểm tra nó đã có a/an/the hay chưa.",
+      "content_en": "## A. A / an: first mention, one of many\n\nUse **a/an** with a singular countable noun when the listener does not know which one yet, and for jobs. Choose by the **first sound**, not the letter: *an hour, an MBA, a university, a European country*.\n\nIELTS example: *My father is an engineer, and he works for a small company in Da Nang.*\n\n| First sound | Article | Example |\n|---|---|---|\n| consonant | a | a doctor, a university |\n| vowel | an | an issue, an hour |\n\n**Don't say:** ✗ I want to be teacher. → ✓ I want to be a teacher.\n\n**Why:** A singular countable noun always needs an article or another determiner.\n\n## B. The: something already known\n\nUse **the** when the listener knows which one: it was mentioned before, there is only one (the internet, the environment, the government), superlatives, and *the number of / the percentage of* in Task 1.\n\nIELTS example: *The graph shows the number of visitors to Hoi An. The highest figure was in 2019.*\n\n| Case | Example |\n|---|---|\n| second mention | I bought a laptop. The laptop was cheap. |\n| only one | the internet, the sun |\n| superlative | the most popular sport |\n| Task 1 | the number of, the proportion of |\n\n**Don't say:** ✗ The chart shows a number of students in each faculty. → ✓ The chart shows the number of students in each faculty.\n\n**Why:** *a number of* means \"many\"; *the number of* means \"the amount\".\n\n**Band tip:** When you check your essay, circle every singular countable noun and make sure it has a/an/the.",
+      "high_band_examples": [
+        "The number of international students in Vietnam rose sharply over the period shown.",
+        "Living in a big city has a number of advantages, the most obvious of which is access to better jobs.",
+        "I'd describe my grandmother as an incredibly patient person.",
+        "The government should take the lead in protecting the environment."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "My father works as ___ engineer in Hai Phong.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "(no article)"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Nghề nghiệp dùng a/an; 'engineer' bắt đầu bằng nguyên âm nên dùng an.",
+          "explanation_en": "Jobs take a/an; 'engineer' starts with a vowel sound, so use an."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I studied at ___ university in Ho Chi Minh City for four years.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "(no article)"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'University' bắt đầu bằng âm /j/ (phụ âm) nên dùng a.",
+          "explanation_en": "'University' starts with a /j/ consonant sound, so use a."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Online learning became popular after ___ internet was widely available.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "(no article)"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Internet là thứ duy nhất, ai cũng biết, nên dùng the.",
+          "explanation_en": "There is only one internet, so use the."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The bar chart shows ___ number of tourists who visited Da Nang between 2010 and 2020.",
+          "options": [
+            "a",
+            "an",
+            "(no article)",
+            "the"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'The number of' = số lượng; 'a number of' = nhiều.",
+          "explanation_en": "'The number of' means the amount; 'a number of' means many."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It takes about ___ hour to travel from my home to the city centre.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "(no article)"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Chữ h trong 'hour' câm, âm đầu là nguyên âm nên dùng an.",
+          "explanation_en": "The h in 'hour' is silent, so it starts with a vowel sound: an."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Building more metro lines is ___ most effective way to reduce traffic jams.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "(no article)"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "So sánh nhất luôn đi với the.",
+          "explanation_en": "Superlatives always take the."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I bought a laptop last year, but ___ laptop broke after six months.",
+          "options": [
+            "a",
+            "an",
+            "(no article)",
+            "the"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Laptop đã được nhắc ở trước nên lần hai dùng the.",
+          "explanation_en": "The laptop was mentioned before, so the second mention takes the."
+        },
+        {
+          "type": "recognition",
+          "prompt": "In my opinion, ___ government should invest more in public transport.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "(no article)"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'The government' = chính phủ của nước mình, người nghe biết là cái nào.",
+          "explanation_en": "'The government' means our country's government, so the listener knows which one."
+        },
+        {
+          "type": "fill",
+          "prompt": "Hanoi is ___ capital of Vietnam. (a/an/the)",
+          "answers": [
+            "the"
+          ],
+          "explanation_vi": "Mỗi nước chỉ có một thủ đô nên dùng the.",
+          "explanation_en": "A country has only one capital, so use the."
+        },
+        {
+          "type": "fill",
+          "prompt": "My sister wants to become ___ doctor. (a/an/the)",
+          "answers": [
+            "a"
+          ],
+          "explanation_vi": "Nghề nghiệp dùng a/an; 'doctor' bắt đầu bằng phụ âm.",
+          "explanation_en": "Jobs take a/an; 'doctor' starts with a consonant sound."
+        },
+        {
+          "type": "fill",
+          "prompt": "Plastic waste is ___ serious problem in many coastal towns. (a/an/the)",
+          "answers": [
+            "a"
+          ],
+          "explanation_vi": "Một vấn đề trong nhiều vấn đề, chưa xác định nên dùng a.",
+          "explanation_en": "It is one problem among many, not a specific one, so use a."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ highest figure in the table was for Japan, at 45%. (a/an/the)",
+          "answers": [
+            "the"
+          ],
+          "explanation_vi": "So sánh nhất (highest) đi với the.",
+          "explanation_en": "A superlative (highest) takes the."
+        },
+        {
+          "type": "fill",
+          "prompt": "Taking ___ gap year can help young people decide what to study. (a/an/the)",
+          "answers": [
+            "a"
+          ],
+          "explanation_vi": "Một năm nghỉ bất kỳ, nói lần đầu nên dùng a.",
+          "explanation_en": "Any gap year, first mention, so use a."
+        },
+        {
+          "type": "fill",
+          "prompt": "Doing ___ MBA is expensive, but it can lead to a better job. (a/an/the)",
+          "answers": [
+            "an"
+          ],
+          "explanation_vi": "'MBA' đọc là /em-bi-ei/, âm đầu là nguyên âm nên dùng an.",
+          "explanation_en": "'MBA' is read /em-bee-ay/, starting with a vowel sound, so use an."
+        },
+        {
+          "type": "fill",
+          "prompt": "I rent a small flat near my office. ___ flat has a balcony with a nice view. (a/an/the)",
+          "answers": [
+            "the"
+          ],
+          "explanation_vi": "Căn hộ đã được nhắc ở câu trước nên dùng the.",
+          "explanation_en": "The flat was mentioned in the previous sentence, so use the."
+        },
+        {
+          "type": "correct",
+          "prompt": "My brother is a honest person who never lies.",
+          "answers": [
+            "My brother is an honest person who never lies."
+          ],
+          "explanation_vi": "Chữ h trong 'honest' câm nên dùng an.",
+          "explanation_en": "The h in 'honest' is silent, so use an."
+        },
+        {
+          "type": "correct",
+          "prompt": "Sun provides a clean and unlimited source of energy.",
+          "answers": [
+            "The sun provides a clean and unlimited source of energy."
+          ],
+          "explanation_vi": "Mặt trời là duy nhất nên cần the.",
+          "explanation_en": "There is only one sun, so it needs the."
+        },
+        {
+          "type": "correct",
+          "prompt": "I would like to work for a international company after I graduate.",
+          "answers": [
+            "I would like to work for an international company after I graduate."
+          ],
+          "explanation_vi": "'International' bắt đầu bằng nguyên âm nên dùng an.",
+          "explanation_en": "'International' starts with a vowel sound, so use an."
+        },
+        {
+          "type": "correct",
+          "prompt": "The line graph shows a percentage of households with internet access.",
+          "answers": [
+            "The line graph shows the percentage of households with internet access."
+          ],
+          "explanation_vi": "Trong Task 1 dùng 'the percentage of' để chỉ tỉ lệ cụ thể.",
+          "explanation_en": "In Task 1, use 'the percentage of' for a specific figure."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is the best teacher I have ever had.",
+          "already_correct": true,
+          "answers": [
+            "She is the best teacher I have ever had."
+          ],
+          "explanation_vi": "Câu đã đúng: so sánh nhất 'the best' dùng đúng the.",
+          "explanation_en": "Already correct: the superlative 'the best' correctly takes the."
+        },
+        {
+          "type": "correct",
+          "prompt": "We visited a museum and a park. A museum was very crowded.",
+          "answers": [
+            "We visited a museum and a park. The museum was very crowded."
+          ],
+          "explanation_vi": "Bảo tàng đã nhắc ở câu trước nên lần hai dùng the.",
+          "explanation_en": "The museum was already mentioned, so the second mention takes the."
+        },
+        {
+          "type": "transform",
+          "prompt": "Ha Long Bay is a beautiful place in Vietnam. (→ so sánh nhất với 'most beautiful')",
+          "answers": [
+            "Ha Long Bay is the most beautiful place in Vietnam."
+          ],
+          "explanation_vi": "So sánh nhất cần the: the most beautiful.",
+          "explanation_en": "A superlative needs the: the most beautiful."
+        },
+        {
+          "type": "transform",
+          "prompt": "My mother teaches English. (→ dùng 'is' + nghề nghiệp)",
+          "answers": [
+            "My mother is an English teacher."
+          ],
+          "explanation_vi": "Nghề nghiệp sau 'is' cần a/an; 'English' bắt đầu bằng nguyên âm nên dùng an.",
+          "explanation_en": "A job after 'is' needs a/an; 'English' starts with a vowel sound, so use an."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a university in my hometown. It is very famous. (→ gộp thành 1 câu, bắt đầu bằng 'The university')",
+          "answers": [
+            "The university in my hometown is very famous."
+          ],
+          "explanation_vi": "Trường đã được xác định (ở quê tôi) nên dùng the.",
+          "explanation_en": "The university is now specific (in my hometown), so use the."
+        },
+        {
+          "type": "transform",
+          "prompt": "No city in Vietnam is larger than Ho Chi Minh City. (→ so sánh nhất)",
+          "answers": [
+            "Ho Chi Minh City is the largest city in Vietnam.",
+            "Ho Chi Minh City is the biggest city in Vietnam."
+          ],
+          "explanation_vi": "So sánh nhất cần the: the largest.",
+          "explanation_en": "A superlative needs the: the largest."
+        },
+        {
+          "type": "transform",
+          "prompt": "Lan has a job in a hospital. She is a nurse. (→ 1 câu, bắt đầu bằng 'Lan works as')",
+          "answers": [
+            "Lan works as a nurse in a hospital.",
+            "Lan works as a nurse at a hospital."
+          ],
+          "explanation_vi": "'Work as' + a/an + nghề nghiệp.",
+          "explanation_en": "'Work as' + a/an + job."
+        },
+        {
+          "type": "transform",
+          "prompt": "Students increased in number. (→ bắt đầu bằng 'The number of')",
+          "answers": [
+            "The number of students increased.",
+            "The number of students rose.",
+            "The number of students went up."
+          ],
+          "explanation_vi": "Task 1 dùng 'the number of' + danh từ số nhiều làm chủ ngữ.",
+          "explanation_en": "Task 1 uses 'the number of' + plural noun as the subject."
+        }
+      ],
+      "check": {
+        "prompt": "Can you recommend ___ good hotel near the beach?",
+        "options": [
+          "the",
+          "an",
+          "a",
+          "(no article)"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Zero article for general ideas",
+      "name_vi": "Không dùng mạo từ khi nói chung",
+      "focus": "Không dùng the với danh từ số nhiều / không đếm được khi nói chung, với tên nước, môn học, bữa ăn và cụm cố định như go to work.",
+      "content_vi": "## A. Nói chung: không dùng the\n\nKhi nói về một thứ **nói chung**, danh từ số nhiều và danh từ không đếm được **không** có mạo từ: *technology, money, health, children, cars*. Chỉ thêm **the** khi nói về nhóm cụ thể.\n\nVí dụ IELTS: *Technology has changed the way children learn. The children in my village, however, still have no internet.*\n\n| Ý nghĩa | Cấu trúc | Ví dụ |\n|---|---|---|\n| nói chung | danh từ (không mạo từ) | Pollution harms health. |\n| cụ thể | the + danh từ + phần xác định | The pollution in Hanoi is serious. |\n\n**Không nói:** ✗ The money cannot buy happiness. → ✓ Money cannot buy happiness.\n\n**Vì sao:** Tiếng Việt hay nói \"cái/những\"; tiếng Anh khi nói chung thì bỏ the.\n\n## B. Cụm cố định không mạo từ\n\nKhông dùng mạo từ với: tên hầu hết nước, thành phố (Vietnam, Hanoi; nhưng *the UK, the USA*), ngôn ngữ, môn học, bữa ăn, và cụm *go to work / school / bed, at home, by bus*.\n\nVí dụ IELTS: *I usually have breakfast at home and go to work by bus.*\n\n| Nhóm | Ví dụ |\n|---|---|\n| nơi chốn đúng mục đích | go to school, go to bed, at work |\n| phương tiện | by car, by bus |\n| bữa ăn, môn học | have lunch, study English |\n| nước có States/Kingdom | the United States, the UK |\n\n**Không nói:** ✗ I come from the Vietnam. → ✓ I come from Vietnam.\n\n**Vì sao:** Tên nước đơn lẻ không có the.\n\n**Mẹo lấy band:** Câu mở bài Task 2 thường nói chung: viết *Technology…, Young people…* không có the.",
+      "content_en": "## A. General meaning: no the\n\nWhen you talk about something **in general**, plural and uncountable nouns take **no** article: *technology, money, health, children, cars*. Add **the** only for a specific group.\n\nIELTS example: *Technology has changed the way children learn. The children in my village, however, still have no internet.*\n\n| Meaning | Structure | Example |\n|---|---|---|\n| general | noun (no article) | Pollution harms health. |\n| specific | the + noun + defining phrase | The pollution in Hanoi is serious. |\n\n**Don't say:** ✗ The money cannot buy happiness. → ✓ Money cannot buy happiness.\n\n**Why:** Vietnamese often says \"cái/những\"; English drops the for general ideas.\n\n## B. Fixed phrases with no article\n\nNo article with: most country and city names (Vietnam, Hanoi; but *the UK, the USA*), languages, school subjects, meals, and *go to work / school / bed, at home, by bus*.\n\nIELTS example: *I usually have breakfast at home and go to work by bus.*\n\n| Group | Example |\n|---|---|\n| places used for their purpose | go to school, go to bed, at work |\n| transport | by car, by bus |\n| meals, subjects | have lunch, study English |\n| countries with States/Kingdom | the United States, the UK |\n\n**Don't say:** ✗ I come from the Vietnam. → ✓ I come from Vietnam.\n\n**Why:** Single country names take no the.\n\n**Band tip:** Task 2 openings are usually general: write *Technology…, Young people…* with no the.",
+      "high_band_examples": [
+        "Technology has transformed the way people work, shop and even make friends.",
+        "Unemployment among young graduates remains a serious concern in many developing countries.",
+        "I usually have lunch with my colleagues and then go back to work around one.",
+        "The pollution in Hanoi has become so severe that many families now buy air purifiers."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "___ technology has changed the way people communicate.",
+          "options": [
+            "The",
+            "A",
+            "(no article)",
+            "An"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Nói chung về công nghệ nên không dùng mạo từ.",
+          "explanation_en": "Technology in general takes no article."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I usually go to ___ work by motorbike.",
+          "options": [
+            "(no article)",
+            "the",
+            "a",
+            "an"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Cụm cố định 'go to work' không có mạo từ.",
+          "explanation_en": "The fixed phrase 'go to work' has no article."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Most people believe that ___ health is more important than money.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "(no article)"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Sức khoẻ nói chung, danh từ không đếm được, không dùng mạo từ.",
+          "explanation_en": "Health in general is uncountable and takes no article."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My cousin is studying in ___ United States.",
+          "options": [
+            "(no article)",
+            "the",
+            "a",
+            "an"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Tên nước có 'States' hoặc 'Kingdom' dùng the.",
+          "explanation_en": "Country names with 'States' or 'Kingdom' take the."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ unemployment is a major problem for young graduates.",
+          "options": [
+            "(no article)",
+            "The",
+            "An",
+            "A"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thất nghiệp nói chung, không đếm được, không dùng mạo từ.",
+          "explanation_en": "Unemployment in general is uncountable and takes no article."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I have studied ___ English since I was ten.",
+          "options": [
+            "the",
+            "an",
+            "(no article)",
+            "a"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Ngôn ngữ và môn học không dùng mạo từ.",
+          "explanation_en": "Languages and school subjects take no article."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ water in this river is too polluted to drink.",
+          "options": [
+            "(no article)",
+            "The",
+            "A",
+            "An"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Nước ở con sông cụ thể này nên dùng the.",
+          "explanation_en": "This is the water in one specific river, so use the."
+        },
+        {
+          "type": "recognition",
+          "prompt": "In Vietnam, many people have ___ breakfast at a street stall.",
+          "options": [
+            "the",
+            "an",
+            "a",
+            "(no article)"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Tên bữa ăn (breakfast, lunch) không dùng mạo từ.",
+          "explanation_en": "Meals (breakfast, lunch) take no article."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (pollution) is one of the biggest problems in large cities.",
+          "answers": [
+            "pollution"
+          ],
+          "explanation_vi": "Ô nhiễm nói chung nên không thêm the.",
+          "explanation_en": "Pollution in general, so no the."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (pollution) from the new factory has killed many fish in the river.",
+          "answers": [
+            "the pollution"
+          ],
+          "explanation_vi": "Ô nhiễm cụ thể (từ nhà máy mới) nên thêm the.",
+          "explanation_en": "Specific pollution (from the new factory), so add the."
+        },
+        {
+          "type": "fill",
+          "prompt": "I think ___ (people) should recycle more.",
+          "answers": [
+            "people"
+          ],
+          "explanation_vi": "Mọi người nói chung, danh từ số nhiều, không dùng the.",
+          "explanation_en": "People in general, plural noun, no the."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (people) I work with are very friendly.",
+          "answers": [
+            "the people"
+          ],
+          "explanation_vi": "Nhóm người cụ thể (những người tôi làm cùng) nên thêm the.",
+          "explanation_en": "A specific group (the people I work with), so add the."
+        },
+        {
+          "type": "fill",
+          "prompt": "My younger brother goes to ___ (school) by bus every day.",
+          "answers": [
+            "school"
+          ],
+          "explanation_vi": "Đi học đúng mục đích học tập: 'go to school', không mạo từ.",
+          "explanation_en": "Going there to study: 'go to school', no article."
+        },
+        {
+          "type": "fill",
+          "prompt": "My parents went to ___ (school) yesterday to meet my teacher.",
+          "answers": [
+            "the school"
+          ],
+          "explanation_vi": "Bố mẹ đến trường để gặp giáo viên, không phải để học, nên dùng the.",
+          "explanation_en": "The parents visit the building, not to study, so use the."
+        },
+        {
+          "type": "fill",
+          "prompt": "Many students find ___ (mathematics) difficult.",
+          "answers": [
+            "mathematics"
+          ],
+          "explanation_vi": "Môn học không dùng mạo từ.",
+          "explanation_en": "School subjects take no article."
+        },
+        {
+          "type": "correct",
+          "prompt": "The money cannot buy happiness.",
+          "answers": [
+            "Money cannot buy happiness."
+          ],
+          "explanation_vi": "Tiền nói chung, không đếm được, bỏ the.",
+          "explanation_en": "Money in general is uncountable, so drop the."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many young people want to live in the Ho Chi Minh City.",
+          "answers": [
+            "Many young people want to live in Ho Chi Minh City."
+          ],
+          "explanation_vi": "Tên thành phố không dùng the.",
+          "explanation_en": "City names take no article."
+        },
+        {
+          "type": "correct",
+          "prompt": "I usually go to the bed at 11 p.m. on weekdays.",
+          "answers": [
+            "I usually go to bed at 11 p.m. on weekdays."
+          ],
+          "explanation_vi": "Cụm cố định 'go to bed' không có the.",
+          "explanation_en": "The fixed phrase 'go to bed' has no the."
+        },
+        {
+          "type": "correct",
+          "prompt": "Information on the internet is not always reliable.",
+          "already_correct": true,
+          "answers": [
+            "Information on the internet is not always reliable."
+          ],
+          "explanation_vi": "Câu đã đúng: 'information' nói chung không mạo từ, 'the internet' là duy nhất.",
+          "explanation_en": "Already correct: general 'information' has no article, and 'the internet' is unique."
+        },
+        {
+          "type": "correct",
+          "prompt": "The life in the countryside is quieter than in the city.",
+          "answers": [
+            "Life in the countryside is quieter than in the city."
+          ],
+          "explanation_vi": "Cuộc sống nói chung không dùng the.",
+          "explanation_en": "Life in general takes no the."
+        },
+        {
+          "type": "correct",
+          "prompt": "I come from the Vietnam, a country in Southeast Asia.",
+          "answers": [
+            "I come from Vietnam, a country in Southeast Asia."
+          ],
+          "explanation_vi": "Tên nước đơn lẻ không dùng the.",
+          "explanation_en": "Single country names take no the."
+        },
+        {
+          "type": "transform",
+          "prompt": "A smartphone is a useful tool. (→ dùng danh từ số nhiều để nói chung)",
+          "answers": [
+            "Smartphones are useful tools."
+          ],
+          "explanation_vi": "Nói chung dùng danh từ số nhiều, không mạo từ.",
+          "explanation_en": "For general ideas, use a plural noun with no article."
+        },
+        {
+          "type": "transform",
+          "prompt": "A child needs love and attention. (→ dùng danh từ số nhiều để nói chung)",
+          "answers": [
+            "Children need love and attention."
+          ],
+          "explanation_vi": "Danh từ số nhiều nói chung không có mạo từ; động từ bỏ -s.",
+          "explanation_en": "A general plural noun has no article; the verb loses -s."
+        },
+        {
+          "type": "transform",
+          "prompt": "I take a bus to work. (→ dùng 'by')",
+          "answers": [
+            "I go to work by bus.",
+            "I travel to work by bus.",
+            "I get to work by bus."
+          ],
+          "explanation_vi": "'By + phương tiện' không có mạo từ.",
+          "explanation_en": "'By + transport' has no article."
+        },
+        {
+          "type": "transform",
+          "prompt": "Doctors work long hours. (→ chỉ các bác sĩ ở bệnh viện này: 'at this hospital')",
+          "answers": [
+            "The doctors at this hospital work long hours."
+          ],
+          "explanation_vi": "Nhóm bác sĩ cụ thể nên thêm the.",
+          "explanation_en": "A specific group of doctors, so add the."
+        },
+        {
+          "type": "transform",
+          "prompt": "The students in my class like music. (→ nói chung về mọi học sinh)",
+          "answers": [
+            "Students like music."
+          ],
+          "explanation_vi": "Nói chung thì bỏ the và bỏ phần xác định.",
+          "explanation_en": "For general meaning, drop the and the defining phrase."
+        },
+        {
+          "type": "transform",
+          "prompt": "Every morning, I eat breakfast at 6:30. (→ dùng 'have')",
+          "answers": [
+            "Every morning, I have breakfast at 6:30.",
+            "Every morning I have breakfast at 6:30.",
+            "I have breakfast at 6:30 every morning."
+          ],
+          "explanation_vi": "'Have breakfast' không có mạo từ.",
+          "explanation_en": "'Have breakfast' takes no article."
+        }
+      ],
+      "check": {
+        "prompt": "I think ___ education is the key to a better future.",
+        "options": [
+          "a",
+          "the",
+          "(no article)",
+          "an"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Quantity words: much, many, few, little, each, every",
+      "name_vi": "Từ chỉ số lượng: much, many, few, little, each, every",
+      "focus": "Chọn đúng từ chỉ số lượng theo danh từ đếm được hay không đếm được, và theo nghĩa tích cực hay tiêu cực.",
+      "content_vi": "## A. Much / many / a lot of, some / any\n\n**Many** đi với danh từ đếm được số nhiều, **much** đi với danh từ không đếm được (thường trong câu phủ định, câu hỏi). **A lot of** và **some** dùng được với cả hai. **Any** dùng trong câu phủ định và câu hỏi.\n\nVí dụ IELTS: *There aren't many green spaces in my city, and there isn't much fresh air.*\n\n| Danh từ | Khẳng định | Phủ định / câu hỏi |\n|---|---|---|\n| đếm được (cars) | many, a lot of, some | many, any |\n| không đếm được (traffic) | a lot of, some | much, any |\n\n**Không nói:** ✗ There are too much cars. → ✓ There are too many cars.\n\n**Vì sao:** *Cars* đếm được nên dùng *many*.\n\n## B. A few / few, a little / little, each / every\n\n**A few / a little** = một ít (tích cực). **Few / little** = rất ít, gần như không (tiêu cực). Few đi với danh từ đếm được, little với không đếm được. **Each / every** + danh từ số ít + động từ số ít.\n\nVí dụ IELTS: *Few people in my village speak English, but each family has at least one smartphone.*\n\n| Từ | Danh từ | Nghĩa |\n|---|---|---|\n| a few / few | đếm được số nhiều | một vài / rất ít |\n| a little / little | không đếm được | một chút / rất ít |\n| each / every | đếm được số ít | mỗi |\n\n**Không nói:** ✗ Every students has a laptop. → ✓ Every student has a laptop.\n\n**Vì sao:** *Every* luôn đi với danh từ số ít.\n\n**Mẹo lấy band:** Dùng *few / little* để nêu điểm yếu ngắn gọn: *Little attention is paid to mental health.*",
+      "content_en": "## A. Much / many / a lot of, some / any\n\n**Many** goes with plural countable nouns, **much** with uncountable nouns (mostly in negatives and questions). **A lot of** and **some** work with both. **Any** is for negatives and questions.\n\nIELTS example: *There aren't many green spaces in my city, and there isn't much fresh air.*\n\n| Noun | Positive | Negative / question |\n|---|---|---|\n| countable (cars) | many, a lot of, some | many, any |\n| uncountable (traffic) | a lot of, some | much, any |\n\n**Don't say:** ✗ There are too much cars. → ✓ There are too many cars.\n\n**Why:** *Cars* is countable, so use *many*.\n\n## B. A few / few, a little / little, each / every\n\n**A few / a little** = some (positive). **Few / little** = almost none (negative). Few goes with countable nouns, little with uncountable nouns. **Each / every** + singular noun + singular verb.\n\nIELTS example: *Few people in my village speak English, but each family has at least one smartphone.*\n\n| Word | Noun | Meaning |\n|---|---|---|\n| a few / few | plural countable | some / almost none |\n| a little / little | uncountable | some / almost none |\n| each / every | singular countable | every single one |\n\n**Don't say:** ✗ Every students has a laptop. → ✓ Every student has a laptop.\n\n**Why:** *Every* always takes a singular noun.\n\n**Band tip:** Use *few / little* to state a weakness briefly: *Little attention is paid to mental health.*",
+      "high_band_examples": [
+        "Little attention is paid to the mental health of students during exam season.",
+        "Few people in rural areas can afford private healthcare.",
+        "Each member of the team brings a different set of skills.",
+        "Although the city has built a few new parks, there is still not much green space per person."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "There aren't ___ green spaces in the city centre.",
+          "options": [
+            "much",
+            "many",
+            "a little",
+            "every"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'Spaces' là danh từ đếm được số nhiều nên dùng many.",
+          "explanation_en": "'Spaces' is a plural countable noun, so use many."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Students today spend too ___ time on social media.",
+          "options": [
+            "many",
+            "few",
+            "much",
+            "each"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Time' không đếm được nên dùng much.",
+          "explanation_en": "'Time' is uncountable, so use much."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I have ___ free time at the weekend, so I often go swimming.",
+          "options": [
+            "a little",
+            "a few",
+            "many",
+            "few"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "'Time' không đếm được, nghĩa tích cực (có thời gian để bơi) nên dùng a little.",
+          "explanation_en": "'Time' is uncountable and the meaning is positive, so use a little."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ student in the class has a laptop.",
+          "options": [
+            "All",
+            "Many",
+            "Both",
+            "Every"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Danh từ số ít 'student' và động từ 'has' đi với every.",
+          "explanation_en": "Singular 'student' and the verb 'has' go with every."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Very ___ people in my village can speak English, so tourists find it hard to communicate.",
+          "options": [
+            "little",
+            "few",
+            "much",
+            "a few"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'People' đếm được, nghĩa tiêu cực (rất ít) nên dùng few.",
+          "explanation_en": "'People' is countable and the meaning is negative, so use few."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Is there ___ evidence that video games make children violent?",
+          "options": [
+            "any",
+            "many",
+            "a few",
+            "each"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "'Evidence' không đếm được, trong câu hỏi dùng any.",
+          "explanation_en": "'Evidence' is uncountable; in questions use any."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The city has built ___ new parks over the last five years.",
+          "options": [
+            "a little",
+            "much",
+            "several",
+            "every"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Parks' đếm được số nhiều nên dùng several.",
+          "explanation_en": "'Parks' is plural countable, so use several."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We received ___ useful advice from our tutor before the exam.",
+          "options": [
+            "many",
+            "a few",
+            "several",
+            "some"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'Advice' không đếm được nên dùng some.",
+          "explanation_en": "'Advice' is uncountable, so use some."
+        },
+        {
+          "type": "fill",
+          "prompt": "How ___ hours a day do you spend studying? (much/many)",
+          "answers": [
+            "many"
+          ],
+          "explanation_vi": "'Hours' đếm được nên hỏi How many.",
+          "explanation_en": "'Hours' is countable, so ask How many."
+        },
+        {
+          "type": "fill",
+          "prompt": "There is too ___ traffic in Hanoi during rush hour. (much/many)",
+          "answers": [
+            "much"
+          ],
+          "explanation_vi": "'Traffic' không đếm được nên dùng much.",
+          "explanation_en": "'Traffic' is uncountable, so use much."
+        },
+        {
+          "type": "fill",
+          "prompt": "I made ___ friends at university, so I never felt lonely. (a few/a little)",
+          "answers": [
+            "a few"
+          ],
+          "explanation_vi": "'Friends' đếm được, nghĩa tích cực nên dùng a few.",
+          "explanation_en": "'Friends' is countable and positive, so use a few."
+        },
+        {
+          "type": "fill",
+          "prompt": "Could you give me ___ information about the course? (some/any)",
+          "answers": [
+            "some"
+          ],
+          "explanation_vi": "Lời đề nghị lịch sự dùng some, kể cả trong câu hỏi.",
+          "explanation_en": "Polite requests use some, even in questions."
+        },
+        {
+          "type": "fill",
+          "prompt": "There is ___ hope that the river will be clean again soon, because the pollution is too serious. (little/a little)",
+          "answers": [
+            "little"
+          ],
+          "explanation_vi": "Nghĩa tiêu cực (gần như không có hy vọng) nên dùng little.",
+          "explanation_en": "The meaning is negative (almost no hope), so use little."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ employee in the company receives a bonus at the end of the year. (Each/All)",
+          "answers": [
+            "each"
+          ],
+          "explanation_vi": "Danh từ số ít 'employee' và động từ 'receives' đi với each.",
+          "explanation_en": "Singular 'employee' and 'receives' go with each."
+        },
+        {
+          "type": "fill",
+          "prompt": "Not ___ people use public transport in my city. (much/many)",
+          "answers": [
+            "many"
+          ],
+          "explanation_vi": "'People' đếm được nên dùng many.",
+          "explanation_en": "'People' is countable, so use many."
+        },
+        {
+          "type": "correct",
+          "prompt": "There are too much cars on the roads nowadays.",
+          "answers": [
+            "There are too many cars on the roads nowadays."
+          ],
+          "explanation_vi": "'Cars' đếm được nên dùng many.",
+          "explanation_en": "'Cars' is countable, so use many."
+        },
+        {
+          "type": "correct",
+          "prompt": "Every students must wear a uniform.",
+          "answers": [
+            "Every student must wear a uniform."
+          ],
+          "explanation_vi": "Every đi với danh từ số ít.",
+          "explanation_en": "Every takes a singular noun."
+        },
+        {
+          "type": "correct",
+          "prompt": "I don't have many money to travel abroad.",
+          "answers": [
+            "I don't have much money to travel abroad.",
+            "I don't have a lot of money to travel abroad."
+          ],
+          "explanation_vi": "'Money' không đếm được nên dùng much.",
+          "explanation_en": "'Money' is uncountable, so use much."
+        },
+        {
+          "type": "correct",
+          "prompt": "We need some informations about the new policy.",
+          "answers": [
+            "We need some information about the new policy."
+          ],
+          "explanation_vi": "'Information' không đếm được, không thêm -s.",
+          "explanation_en": "'Information' is uncountable and takes no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "Each country has its own traditions.",
+          "already_correct": true,
+          "answers": [
+            "Each country has its own traditions."
+          ],
+          "explanation_vi": "Câu đã đúng: each + danh từ số ít + động từ số ít.",
+          "explanation_en": "Already correct: each + singular noun + singular verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "She has few experience in marketing.",
+          "answers": [
+            "She has little experience in marketing.",
+            "She has a little experience in marketing."
+          ],
+          "explanation_vi": "'Experience' (kinh nghiệm) không đếm được nên dùng little.",
+          "explanation_en": "'Experience' (meaning skill) is uncountable, so use little."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a lot of traffic in my city. (→ phủ định, dùng much)",
+          "answers": [
+            "There is not much traffic in my city."
+          ],
+          "explanation_vi": "Câu phủ định với danh từ không đếm được dùng much.",
+          "explanation_en": "Negatives with uncountable nouns use much."
+        },
+        {
+          "type": "transform",
+          "prompt": "Many tourists visit Sapa every year. (→ câu hỏi bắt đầu bằng 'How many')",
+          "answers": [
+            "How many tourists visit Sapa every year?"
+          ],
+          "explanation_vi": "Hỏi số lượng danh từ đếm được dùng How many.",
+          "explanation_en": "Ask about countable nouns with How many."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is some rice in the kitchen. (→ phủ định)",
+          "answers": [
+            "There is not any rice in the kitchen.",
+            "There is no rice in the kitchen."
+          ],
+          "explanation_vi": "Câu phủ định đổi some thành any (hoặc dùng no).",
+          "explanation_en": "In negatives, some becomes any (or use no)."
+        },
+        {
+          "type": "transform",
+          "prompt": "All the students passed the test. (→ dùng 'Every')",
+          "answers": [
+            "Every student passed the test."
+          ],
+          "explanation_vi": "Every + danh từ số ít.",
+          "explanation_en": "Every + singular noun."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have a small amount of money left. (→ dùng 'a little')",
+          "answers": [
+            "I have a little money left."
+          ],
+          "explanation_vi": "A little + danh từ không đếm được = một ít.",
+          "explanation_en": "A little + uncountable noun = some."
+        },
+        {
+          "type": "transform",
+          "prompt": "Not many people attended the workshop. (→ bắt đầu bằng 'Few')",
+          "answers": [
+            "Few people attended the workshop."
+          ],
+          "explanation_vi": "Few = rất ít, nghĩa tiêu cực, đi với danh từ đếm được.",
+          "explanation_en": "Few = almost none, negative, with countable nouns."
+        }
+      ],
+      "check": {
+        "prompt": "There are only ___ seats left for the IELTS test this month.",
+        "options": [
+          "a little",
+          "much",
+          "a few",
+          "any"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

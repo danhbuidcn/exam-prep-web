@@ -1,0 +1,649 @@
+{
+  "slug": "countable",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Countable and uncountable nouns",
+      "name_vi": "Danh từ đếm được và không đếm được",
+      "focus": "Nhận biết danh từ không đếm được hay dùng trong IELTS (information, advice, research, equipment, traffic...): không thêm -s, không dùng a/an, đi với động từ số ít.",
+      "content_vi": "## A. Danh từ không đếm được hay gặp trong IELTS\nDanh từ không đếm được không có số nhiều (-s), không đi với a/an, và dùng động từ số ít.\n\nVí dụ IELTS: *The information on this website is very useful.*\n\n| | Đếm được | Không đếm được |\n|---|---|---|\n| Ví dụ | a job, two jobs | work |\n| a/an, -s | có | không |\n| Động từ | số ít hoặc số nhiều | số ít |\n\nHay gặp: information, advice, research, knowledge, equipment, furniture, traffic, pollution, homework, evidence, luggage, accommodation, news.\n\n**Không nói:** ✗ The teacher gave us many useful advices. → ✓ The teacher gave us a lot of useful advice.\n\n**Vì sao:** advice không đếm được → không thêm -s, không dùng many.\n\n## B. Cách đếm và danh từ hai nghĩa\nMuốn đếm, dùng đơn vị: a piece of advice, two pieces of information, an item of news. Một số danh từ đổi nghĩa: experience (kinh nghiệm – không đếm được / một trải nghiệm – đếm được), time (thời gian / lần), paper (giấy / tờ báo, bài báo khoa học).\n\nVí dụ IELTS: *My trip to Japan was an amazing experience, but I don't have much work experience.*\n\n| Nghĩa | Ví dụ |\n|---|---|\n| a piece of + N | a piece of advice / information |\n| experience (U) | She has a lot of experience. |\n| an experience (C) | It was a great experience. |\n\n**Không nói:** ✗ The news are very worrying. → ✓ The news is very worrying.\n\n**Vì sao:** news tận cùng bằng -s nhưng không đếm được → động từ số ít.\n\n**Mẹo lấy band:** Writing Task 2 dùng \"Research shows that...\" và \"Evidence suggests that...\" với động từ số ít — lỗi số nhiều ở đây rất dễ bị trừ điểm ngữ pháp.",
+      "content_en": "## A. Common uncountable nouns in IELTS\nUncountable nouns have no plural (-s), take no a/an, and use a singular verb.\n\nIELTS example: *The information on this website is very useful.*\n\n| | Countable | Uncountable |\n|---|---|---|\n| Example | a job, two jobs | work |\n| a/an, -s | yes | no |\n| Verb | singular or plural | singular |\n\nCommon ones: information, advice, research, knowledge, equipment, furniture, traffic, pollution, homework, evidence, luggage, accommodation, news.\n\n**Don't say:** ✗ The teacher gave us many useful advices. → ✓ The teacher gave us a lot of useful advice.\n\n**Why:** advice is uncountable → no -s, no many.\n\n## B. Counting them, and nouns with two meanings\nTo count, use a unit: a piece of advice, two pieces of information, an item of news. Some nouns change meaning: experience (skill – uncountable / an event – countable), time (time / occasions), paper (material / a newspaper or study).\n\nIELTS example: *My trip to Japan was an amazing experience, but I don't have much work experience.*\n\n| Meaning | Example |\n|---|---|\n| a piece of + N | a piece of advice / information |\n| experience (U) | She has a lot of experience. |\n| an experience (C) | It was a great experience. |\n\n**Don't say:** ✗ The news are very worrying. → ✓ The news is very worrying.\n\n**Why:** news ends in -s but is uncountable → singular verb.\n\n**Band tip:** In Writing Task 2, write \"Research shows that...\" and \"Evidence suggests that...\" with a singular verb — plural mistakes here easily cost grammar marks.",
+      "high_band_examples": [
+        "Recent research suggests that regular exercise improves both memory and concentration.",
+        "Students today have access to far more information than previous generations, but not all of it is reliable.",
+        "Heavy traffic and air pollution are the two main problems facing residents of Ho Chi Minh City.",
+        "Studying abroad was a valuable experience that gave me a great deal of practical knowledge."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Could you give me some ___ about studying in Australia?",
+          "options": [
+            "advice",
+            "advices",
+            "an advice",
+            "the advices"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Advice không đếm được → không -s, không a/an.",
+          "explanation_en": "Advice is uncountable → no -s, no a/an."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The ___ in my city is terrible during rush hour.",
+          "options": [
+            "traffics",
+            "traffic",
+            "a traffic",
+            "many traffic"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Traffic không đếm được → không thêm -s.",
+          "explanation_en": "Traffic is uncountable → no -s."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Recent ___ shows that sleep affects memory.",
+          "options": [
+            "researches",
+            "a research",
+            "research",
+            "many research"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Research không đếm được, động từ số ít (shows).",
+          "explanation_en": "Research is uncountable with a singular verb (shows)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We need more ___ about the new policy before we decide.",
+          "options": [
+            "informations",
+            "an information",
+            "many informations",
+            "information"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Information không đếm được → không -s.",
+          "explanation_en": "Information is uncountable → no -s."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The news about the floods ___ very worrying.",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "have been"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "News không đếm được → động từ số ít.",
+          "explanation_en": "News is uncountable → singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Our school bought some new ___ for the science lab.",
+          "options": [
+            "equipments",
+            "equipment",
+            "an equipment",
+            "equipment's"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Equipment không đếm được → không -s.",
+          "explanation_en": "Equipment is uncountable → no -s."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She has a lot of ___ in marketing, so she got the job.",
+          "options": [
+            "experiences",
+            "an experience",
+            "experience",
+            "many experience"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Experience = kinh nghiệm → không đếm được.",
+          "explanation_en": "Experience = skill and knowledge → uncountable."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My trip to Japan was ___ I will never forget.",
+          "options": [
+            "experience",
+            "an experiences",
+            "the experiences",
+            "an experience"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Experience = một trải nghiệm → đếm được, dùng an.",
+          "explanation_en": "Experience = an event → countable, takes an."
+        },
+        {
+          "type": "fill",
+          "prompt": "Let me give you a ___ (đơn vị đếm) of advice: start revising early.",
+          "answers": [
+            "piece",
+            "bit",
+            "word"
+          ],
+          "explanation_vi": "Đếm advice → a piece of advice.",
+          "explanation_en": "To count advice → a piece of advice."
+        },
+        {
+          "type": "fill",
+          "prompt": "The equipment in the gym ___ (be) very old.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "Equipment không đếm được → is.",
+          "explanation_en": "Equipment is uncountable → is."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ (be) a lot of traffic on the way to work this morning.",
+          "answers": [
+            "was"
+          ],
+          "explanation_vi": "Traffic không đếm được, quá khứ → was.",
+          "explanation_en": "Traffic is uncountable, past → was."
+        },
+        {
+          "type": "fill",
+          "prompt": "We need to buy two new ___ (chair) for the office.",
+          "answers": [
+            "chairs"
+          ],
+          "explanation_vi": "Chair đếm được → chairs.",
+          "explanation_en": "Chair is countable → chairs."
+        },
+        {
+          "type": "fill",
+          "prompt": "The ___ (furniture) in our new flat is quite modern.",
+          "answers": [
+            "furniture"
+          ],
+          "explanation_vi": "Furniture không đếm được → không -s.",
+          "explanation_en": "Furniture is uncountable → no -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "Air pollution ___ (cause) breathing problems for many children.",
+          "answers": [
+            "causes"
+          ],
+          "explanation_vi": "Pollution không đếm được → động từ số ít.",
+          "explanation_en": "Pollution is uncountable → singular verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Scientists have collected a lot of ___ (evidence) about climate change.",
+          "answers": [
+            "evidence"
+          ],
+          "explanation_vi": "Evidence không đếm được → không -s.",
+          "explanation_en": "Evidence is uncountable → no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "I need to find some informations about the course.",
+          "answers": [
+            "I need to find some information about the course."
+          ],
+          "explanation_vi": "Information không có -s.",
+          "explanation_en": "Information has no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "There are a lot of traffic in the city centre.",
+          "answers": [
+            "There is a lot of traffic in the city centre."
+          ],
+          "explanation_vi": "Traffic không đếm được → There is.",
+          "explanation_en": "Traffic is uncountable → There is."
+        },
+        {
+          "type": "correct",
+          "prompt": "She gave me a good advice.",
+          "answers": [
+            "She gave me good advice.",
+            "She gave me some good advice.",
+            "She gave me a good piece of advice.",
+            "She gave me a piece of good advice."
+          ],
+          "explanation_vi": "Advice không dùng a/an.",
+          "explanation_en": "Advice takes no a/an."
+        },
+        {
+          "type": "correct",
+          "prompt": "Research shows that exercise improves mood.",
+          "already_correct": true,
+          "answers": [
+            "Research shows that exercise improves mood."
+          ],
+          "explanation_vi": "Câu đã đúng: research không đếm được, động từ số ít.",
+          "explanation_en": "Already correct: research is uncountable with a singular verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "We have to carry a lot of luggages on the trip.",
+          "answers": [
+            "We have to carry a lot of luggage on the trip."
+          ],
+          "explanation_vi": "Luggage không có -s.",
+          "explanation_en": "Luggage has no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "The knowledge I gained at university are very useful.",
+          "answers": [
+            "The knowledge I gained at university is very useful."
+          ],
+          "explanation_vi": "Knowledge không đếm được → is.",
+          "explanation_en": "Knowledge is uncountable → is."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have one piece of news. (→ dùng 'two')",
+          "answers": [
+            "I have two pieces of news."
+          ],
+          "explanation_vi": "Đếm news → pieces of news; news giữ nguyên.",
+          "explanation_en": "Count news → pieces of news; news stays the same."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a lot of information online. (→ phủ định với 'much')",
+          "answers": [
+            "There is not much information online."
+          ],
+          "explanation_vi": "Danh từ không đếm được → not much.",
+          "explanation_en": "Uncountable noun → not much."
+        },
+        {
+          "type": "transform",
+          "prompt": "He gave me advice. (→ thêm 'a piece of')",
+          "answers": [
+            "He gave me a piece of advice."
+          ],
+          "explanation_vi": "A piece of + danh từ không đếm được.",
+          "explanation_en": "A piece of + uncountable noun."
+        },
+        {
+          "type": "transform",
+          "prompt": "They bought some furniture. (→ câu hỏi với 'any')",
+          "answers": [
+            "Did they buy any furniture?"
+          ],
+          "explanation_vi": "Câu hỏi dùng any; furniture không -s.",
+          "explanation_en": "Questions use any; furniture has no -s."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a lot of evidence. (→ câu hỏi với 'much')",
+          "answers": [
+            "Is there much evidence?"
+          ],
+          "explanation_vi": "Evidence không đếm được → much, động từ is.",
+          "explanation_en": "Evidence is uncountable → much, verb is."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have a lot of work experience. (→ phủ định với 'much')",
+          "answers": [
+            "I do not have much work experience.",
+            "I have not got much work experience."
+          ],
+          "explanation_vi": "Experience (kinh nghiệm) không đếm được → not much.",
+          "explanation_en": "Experience (skill) is uncountable → not much."
+        }
+      ],
+      "check": {
+        "prompt": "Tourists usually bring a lot of ___ when they travel.",
+        "options": [
+          "luggages",
+          "a luggage",
+          "luggage",
+          "luggage's"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Quantifiers: much, many, few, little",
+      "name_vi": "Từ chỉ số lượng: much, many, few, little",
+      "focus": "Chọn đúng từ chỉ số lượng: many, few, fewer, the number of với danh từ đếm được; much, little, less, the amount of với danh từ không đếm được.",
+      "content_vi": "## A. Many, much, a few, a little, few, little\nĐếm được số nhiều → many, a few, few. Không đếm được → much, a little, little. A lot of dùng cho cả hai.\n\nVí dụ IELTS: *My city offers many job opportunities, but there is little affordable housing.*\n\n| | Đếm được | Không đếm được |\n|---|---|---|\n| nhiều | many | much |\n| một vài, một ít (đủ dùng) | a few | a little |\n| rất ít (gần như không) | few | little |\n| cả hai | a lot of / lots of | a lot of / lots of |\n\n**Không nói:** ✗ There isn't many space in my flat. → ✓ There isn't much space in my flat.\n\n**Vì sao:** space (chỗ) không đếm được → much.\n\n## B. Fewer/less, the number of/the amount of\nRất hay dùng trong Writing Task 1 khi so sánh số liệu.\n\nVí dụ IELTS: *The amount of waste fell, while the number of recycling centres rose.*\n\n| Đếm được | Không đếm được |\n|---|---|\n| fewer + N số nhiều | less + N không đếm được |\n| the number of + N số nhiều | the amount of + N không đếm được |\n\n**Không nói:** ✗ Less people use public transport at weekends. → ✓ Fewer people use public transport at weekends.\n\n**Vì sao:** people đếm được → fewer.\n\n**Mẹo lấy band:** Biểu đồ Task 1 về điện, nước, rác → \"the amount of electricity/water/waste\"; về người, xe, trường → \"the number of people/cars/schools\". Chủ ngữ \"The number of + N\" đi với động từ số ít.",
+      "content_en": "## A. Many, much, a few, a little, few, little\nPlural countable → many, a few, few. Uncountable → much, a little, little. A lot of works with both.\n\nIELTS example: *My city offers many job opportunities, but there is little affordable housing.*\n\n| | Countable | Uncountable |\n|---|---|---|\n| a large quantity | many | much |\n| some (enough) | a few | a little |\n| very few (almost none) | few | little |\n| both | a lot of / lots of | a lot of / lots of |\n\n**Don't say:** ✗ There isn't many space in my flat. → ✓ There isn't much space in my flat.\n\n**Why:** space is uncountable → much.\n\n## B. Fewer/less, the number of/the amount of\nVery common in Writing Task 1 when comparing data.\n\nIELTS example: *The amount of waste fell, while the number of recycling centres rose.*\n\n| Countable | Uncountable |\n|---|---|\n| fewer + plural noun | less + uncountable noun |\n| the number of + plural noun | the amount of + uncountable noun |\n\n**Don't say:** ✗ Less people use public transport at weekends. → ✓ Fewer people use public transport at weekends.\n\n**Why:** people is countable → fewer.\n\n**Band tip:** For Task 1 charts on electricity, water or waste, write \"the amount of electricity/water/waste\"; for people, cars or schools, write \"the number of people/cars/schools\". \"The number of + N\" takes a singular verb.",
+      "high_band_examples": [
+        "The number of international students in Vietnam has risen, while the amount of funding for universities has stayed the same.",
+        "Fewer young people are buying cars, partly because there is so little parking space in city centres.",
+        "Very few rural schools have enough computers, and many teachers receive little training in technology.",
+        "If households used less electricity at peak times, the government would need fewer power stations."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "How ___ students are there in your class?",
+          "options": [
+            "many",
+            "much",
+            "little",
+            "a little"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Students đếm được số nhiều → How many.",
+          "explanation_en": "Students is plural countable → How many."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We don't have ___ time before the deadline.",
+          "options": [
+            "many",
+            "much",
+            "few",
+            "a few"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Time (thời gian) không đếm được → much.",
+          "explanation_en": "Time (as an amount) is uncountable → much."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I only have ___ friends in this city, but they are very close.",
+          "options": [
+            "a little",
+            "little",
+            "a few",
+            "much"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Friends đếm được, nghĩa \"một vài\" → a few.",
+          "explanation_en": "Friends is countable, meaning \"some\" → a few."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ people use cash nowadays than ten years ago.",
+          "options": [
+            "Less",
+            "Little",
+            "Much",
+            "Fewer"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "So sánh với danh từ đếm được → fewer.",
+          "explanation_en": "Comparing a countable noun → fewer."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The ___ of plastic waste in the oceans is growing.",
+          "options": [
+            "amount",
+            "number",
+            "many",
+            "few"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Waste không đếm được → the amount of.",
+          "explanation_en": "Waste is uncountable → the amount of."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The ___ of cars on the road has doubled.",
+          "options": [
+            "amount",
+            "number",
+            "much",
+            "little"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Cars đếm được → the number of.",
+          "explanation_en": "Cars is countable → the number of."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Unfortunately, there is ___ evidence that this policy works; most studies found no effect.",
+          "options": [
+            "few",
+            "a few",
+            "little",
+            "many"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Evidence không đếm được, nghĩa \"rất ít\" → little.",
+          "explanation_en": "Evidence is uncountable, meaning \"almost none\" → little."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Could you add ___ salt to the soup? It's a bit bland.",
+          "options": [
+            "a few",
+            "few",
+            "many",
+            "a little"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Salt không đếm được, nghĩa \"một ít\" → a little.",
+          "explanation_en": "Salt is uncountable, meaning \"some\" → a little."
+        },
+        {
+          "type": "fill",
+          "prompt": "There aren't ___ (much/many) parks in my neighbourhood.",
+          "answers": [
+            "many"
+          ],
+          "explanation_vi": "Parks đếm được → many.",
+          "explanation_en": "Parks is countable → many."
+        },
+        {
+          "type": "fill",
+          "prompt": "I spend too ___ (much/many) money on coffee.",
+          "answers": [
+            "much"
+          ],
+          "explanation_vi": "Money không đếm được → much.",
+          "explanation_en": "Money is uncountable → much."
+        },
+        {
+          "type": "fill",
+          "prompt": "Factories now produce ___ (less/fewer) pollution than in the past.",
+          "answers": [
+            "less"
+          ],
+          "explanation_vi": "Pollution không đếm được → less.",
+          "explanation_en": "Pollution is uncountable → less."
+        },
+        {
+          "type": "fill",
+          "prompt": "There were ___ (less/fewer) car accidents in 2020 than in 2019.",
+          "answers": [
+            "fewer"
+          ],
+          "explanation_vi": "Accidents đếm được → fewer.",
+          "explanation_en": "Accidents is countable → fewer."
+        },
+        {
+          "type": "fill",
+          "prompt": "The ___ (amount/number) of tourists visiting Hoi An rose sharply.",
+          "answers": [
+            "number"
+          ],
+          "explanation_vi": "Tourists đếm được → the number of.",
+          "explanation_en": "Tourists is countable → the number of."
+        },
+        {
+          "type": "fill",
+          "prompt": "She has ___ (a little/a few) experience in teaching, but not much.",
+          "answers": [
+            "a little"
+          ],
+          "explanation_vi": "Experience (kinh nghiệm) không đếm được → a little.",
+          "explanation_en": "Experience (skill) is uncountable → a little."
+        },
+        {
+          "type": "fill",
+          "prompt": "Very ___ (few/little) people walk to work in my city because it is too hot.",
+          "answers": [
+            "few"
+          ],
+          "explanation_vi": "People đếm được, nghĩa \"rất ít\" → few.",
+          "explanation_en": "People is countable, meaning \"almost none\" → few."
+        },
+        {
+          "type": "correct",
+          "prompt": "There are too much cars in big cities.",
+          "answers": [
+            "There are too many cars in big cities."
+          ],
+          "explanation_vi": "Cars đếm được → many.",
+          "explanation_en": "Cars is countable → many."
+        },
+        {
+          "type": "correct",
+          "prompt": "The amount of students at my university is increasing.",
+          "answers": [
+            "The number of students at my university is increasing."
+          ],
+          "explanation_vi": "Students đếm được → the number of.",
+          "explanation_en": "Students is countable → the number of."
+        },
+        {
+          "type": "correct",
+          "prompt": "I have a few money left, so I can buy lunch.",
+          "answers": [
+            "I have a little money left, so I can buy lunch.",
+            "I have a little money left so I can buy lunch."
+          ],
+          "explanation_vi": "Money không đếm được → a little.",
+          "explanation_en": "Money is uncountable → a little."
+        },
+        {
+          "type": "correct",
+          "prompt": "Less people smoke today than in the 1990s.",
+          "answers": [
+            "Fewer people smoke today than in the 1990s."
+          ],
+          "explanation_vi": "People đếm được → fewer.",
+          "explanation_en": "People is countable → fewer."
+        },
+        {
+          "type": "correct",
+          "prompt": "The number of visitors has risen every year since 2015.",
+          "already_correct": true,
+          "answers": [
+            "The number of visitors has risen every year since 2015."
+          ],
+          "explanation_vi": "Câu đã đúng: visitors đếm được → the number of, động từ số ít.",
+          "explanation_en": "Already correct: visitors is countable → the number of, singular verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "How much hours do you study every day?",
+          "answers": [
+            "How many hours do you study every day?"
+          ],
+          "explanation_vi": "Hours đếm được → How many.",
+          "explanation_en": "Hours is countable → How many."
+        },
+        {
+          "type": "transform",
+          "prompt": "There are a lot of cars. (→ phủ định với 'many')",
+          "answers": [
+            "There are not many cars."
+          ],
+          "explanation_vi": "Phủ định với danh từ đếm được → not many.",
+          "explanation_en": "Negative with a countable noun → not many."
+        },
+        {
+          "type": "transform",
+          "prompt": "We have a lot of time. (→ câu hỏi với 'How much')",
+          "answers": [
+            "How much time do we have?"
+          ],
+          "explanation_vi": "Time không đếm được → How much time...?",
+          "explanation_en": "Time is uncountable → How much time...?"
+        },
+        {
+          "type": "transform",
+          "prompt": "Last year more people bought bicycles than this year. (→ dùng 'fewer', bắt đầu bằng 'Fewer people')",
+          "answers": [
+            "Fewer people bought bicycles this year than last year."
+          ],
+          "explanation_vi": "People đếm được → fewer.",
+          "explanation_en": "People is countable → fewer."
+        },
+        {
+          "type": "transform",
+          "prompt": "Water use in 2020 was lower than in 2010. (→ dùng 'less water', bắt đầu bằng 'People used')",
+          "answers": [
+            "People used less water in 2020 than in 2010."
+          ],
+          "explanation_vi": "Water không đếm được → less.",
+          "explanation_en": "Water is uncountable → less."
+        },
+        {
+          "type": "transform",
+          "prompt": "There are some cafés near your office. (→ câu hỏi với 'How many')",
+          "answers": [
+            "How many cafés are there near your office?",
+            "How many cafes are there near your office?"
+          ],
+          "explanation_vi": "Cafés đếm được → How many... are there?",
+          "explanation_en": "Cafés is countable → How many... are there?"
+        },
+        {
+          "type": "transform",
+          "prompt": "There was more traffic. (→ dùng 'The amount of traffic' và 'increased')",
+          "answers": [
+            "The amount of traffic increased."
+          ],
+          "explanation_vi": "Traffic không đếm được → the amount of.",
+          "explanation_en": "Traffic is uncountable → the amount of."
+        }
+      ],
+      "check": {
+        "prompt": "There is very ___ public transport in rural areas, so most people drive.",
+        "options": [
+          "few",
+          "little",
+          "many",
+          "fewer"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

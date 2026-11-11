@@ -1,0 +1,969 @@
+{
+  "slug": "passive",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Passive in present and past simple",
+      "name_vi": "Bị động ở hiện tại đơn và quá khứ đơn",
+      "focus": "Dùng am/is/are hoặc was/were + V3 khi người làm không rõ hoặc không quan trọng; thêm by + người làm khi cần.",
+      "content_vi": "## A. Cấu trúc bị động\n\nDùng bị động khi **việc được làm** quan trọng hơn **người làm**, hoặc không biết ai làm. Cấu trúc: **be + V3 (quá khứ phân từ)**. Chỉ *be* đổi theo thì và chủ ngữ.\n\nVí dụ IELTS: *Rice **is grown** in the Mekong Delta. The Temple of Literature **was built** in 1070.*\n\n| Thì | Cấu trúc | Ví dụ |\n|---|---|---|\n| hiện tại đơn | am/is/are + V3 | Coffee is grown in Dak Lak. |\n| quá khứ đơn | was/were + V3 | The bridge was built in 1995. |\n| phủ định | is not / were not + V3 | Plastic bags are not used. |\n\n**Không nói:** ✗ Coffee is grow in Dak Lak. → ✓ Coffee is grown in Dak Lak.\n\n**Vì sao:** Sau *be* trong câu bị động phải là V3, không phải động từ nguyên mẫu.\n\n## B. Có hay không có \"by\"\n\nThêm **by + người làm** chỉ khi thông tin đó quan trọng. Bỏ *by people, by someone, by them* vì không thêm nghĩa.\n\nVí dụ IELTS: *Penicillin **was discovered by** Alexander Fleming. English **is spoken** worldwide.*\n\n| Câu chủ động | Câu bị động |\n|---|---|\n| People speak English worldwide. | English is spoken worldwide. |\n| Fleming discovered penicillin. | Penicillin was discovered by Fleming. |\n| Someone stole my bike. | My bike was stolen. |\n\n**Không nói:** ✗ The museum visited by many tourists. → ✓ The museum is visited by many tourists.\n\n**Vì sao:** Câu bị động không thể thiếu *be*.\n\n**Mẹo lấy band:** Task 2 dùng bị động để viết khách quan hơn: *It is widely believed that…*, *Students are often given too much homework.*",
+      "content_en": "## A. Passive form\n\nUse the passive when **the action** matters more than **who does it**, or when we do not know who did it. Form: **be + past participle (V3)**. Only *be* changes for tense and subject.\n\nIELTS example: *Rice **is grown** in the Mekong Delta. The Temple of Literature **was built** in 1070.*\n\n| Tense | Form | Example |\n|---|---|---|\n| present simple | am/is/are + V3 | Coffee is grown in Dak Lak. |\n| past simple | was/were + V3 | The bridge was built in 1995. |\n| negative | is not / were not + V3 | Plastic bags are not used. |\n\n**Don't say:** ✗ Coffee is grow in Dak Lak. → ✓ Coffee is grown in Dak Lak.\n\n**Why:** After *be* in the passive, use the past participle, not the base verb.\n\n## B. With or without \"by\"\n\nAdd **by + the doer** only when it is useful. Drop *by people, by someone, by them* because they add no meaning.\n\nIELTS example: *Penicillin **was discovered by** Alexander Fleming. English **is spoken** worldwide.*\n\n| Active | Passive |\n|---|---|\n| People speak English worldwide. | English is spoken worldwide. |\n| Fleming discovered penicillin. | Penicillin was discovered by Fleming. |\n| Someone stole my bike. | My bike was stolen. |\n\n**Don't say:** ✗ The museum visited by many tourists. → ✓ The museum is visited by many tourists.\n\n**Why:** A passive sentence cannot leave out *be*.\n\n**Band tip:** In Task 2, use the passive to sound more objective: *It is widely believed that…*, *Students are often given too much homework.*",
+      "high_band_examples": [
+        "It is widely believed that children are given too much homework nowadays.",
+        "The survey was carried out among 2,000 adults living in urban areas.",
+        "Most of the electricity in the country is generated from coal.",
+        "Hoi An was recognised as a World Heritage Site in 1999."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "English ___ in many countries around the world.",
+          "options": [
+            "is spoken",
+            "speaks",
+            "is speaking",
+            "spoken"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Tiếng Anh được nói (bị động): is + V3.",
+          "explanation_en": "English is spoken (passive): is + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The Temple of Literature ___ in 1070.",
+          "options": [
+            "built",
+            "is built",
+            "was built",
+            "has built"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Việc xây dựng đã xảy ra trong quá khứ: was + V3.",
+          "explanation_en": "It was built in the past: was + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Every year, thousands of tonnes of rice ___ from Vietnam.",
+          "options": [
+            "export",
+            "are exported",
+            "is exported",
+            "exporting"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Chủ ngữ 'tonnes' số nhiều, bị động hiện tại: are + V3.",
+          "explanation_en": "Plural 'tonnes', present passive: are + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The survey ___ by a group of university students last month.",
+          "options": [
+            "conducts",
+            "conducted",
+            "is conducted",
+            "was conducted"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'Last month' là quá khứ, khảo sát được thực hiện: was + V3.",
+          "explanation_en": "'Last month' is past, and the survey was done: was + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Plastic bags ___ in many supermarkets in Europe.",
+          "options": [
+            "don't use",
+            "are not used",
+            "not used",
+            "aren't using"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Phủ định bị động: are not + V3.",
+          "explanation_en": "Negative passive: are not + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The new hospital ___ by the Prime Minister in 2022.",
+          "options": [
+            "opened",
+            "opens",
+            "is opened",
+            "was opened"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Bệnh viện được khai trương năm 2022: was + V3.",
+          "explanation_en": "The hospital was opened in 2022: was + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many young people ___ by social media every day.",
+          "options": [
+            "influence",
+            "are influencing",
+            "are influenced",
+            "influenced"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Giới trẻ bị ảnh hưởng (bị động): are + V3.",
+          "explanation_en": "Young people are affected (passive): are + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Where ___ these phones made?",
+          "options": [
+            "are",
+            "do",
+            "is",
+            "does"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Câu hỏi bị động: are + chủ ngữ + V3.",
+          "explanation_en": "Passive question: are + subject + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Most smartphones ___ in Asia. (make, bị động hiện tại)",
+          "answers": [
+            "are made"
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều: are + V3.",
+          "explanation_en": "Plural subject: are + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "The bridge ___ in 1995. (build, bị động quá khứ)",
+          "answers": [
+            "was built"
+          ],
+          "explanation_vi": "Quá khứ, chủ ngữ số ít: was + V3.",
+          "explanation_en": "Past, singular subject: was + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Rubbish ___ twice a week in my neighbourhood. (collect, bị động hiện tại)",
+          "answers": [
+            "is collected"
+          ],
+          "explanation_vi": "'Rubbish' không đếm được: is + V3.",
+          "explanation_en": "'Rubbish' is uncountable: is + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Penicillin ___ by Alexander Fleming in 1928. (discover, bị động quá khứ)",
+          "answers": [
+            "was discovered"
+          ],
+          "explanation_vi": "Quá khứ, chủ ngữ số ít: was + V3.",
+          "explanation_en": "Past, singular subject: was + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "These vegetables ___ with chemicals. (not grow, bị động hiện tại)",
+          "answers": [
+            "are not grown"
+          ],
+          "explanation_vi": "Phủ định bị động: are not + V3.",
+          "explanation_en": "Negative passive: are not + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "The results ___ online last week. (publish, bị động quá khứ)",
+          "answers": [
+            "were published"
+          ],
+          "explanation_vi": "Quá khứ, chủ ngữ số nhiều: were + V3.",
+          "explanation_en": "Past, plural subject: were + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Students ___ to wear uniforms at most Vietnamese schools. (require, bị động hiện tại)",
+          "answers": [
+            "are required"
+          ],
+          "explanation_vi": "Học sinh được yêu cầu: are + V3.",
+          "explanation_en": "Students are required: are + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "The letter was wrote in English.",
+          "answers": [
+            "The letter was written in English."
+          ],
+          "explanation_vi": "Sau 'was' trong bị động dùng V3 'written'.",
+          "explanation_en": "After 'was' in the passive, use the V3 'written'."
+        },
+        {
+          "type": "correct",
+          "prompt": "Coffee is grow in the Central Highlands of Vietnam.",
+          "answers": [
+            "Coffee is grown in the Central Highlands of Vietnam."
+          ],
+          "explanation_vi": "Bị động cần V3 'grown'.",
+          "explanation_en": "The passive needs the V3 'grown'."
+        },
+        {
+          "type": "correct",
+          "prompt": "The museum visited by over a million people last year.",
+          "answers": [
+            "The museum was visited by over a million people last year."
+          ],
+          "explanation_vi": "Câu bị động thiếu 'was'.",
+          "explanation_en": "The passive is missing 'was'."
+        },
+        {
+          "type": "correct",
+          "prompt": "These houses were build in the 1990s.",
+          "answers": [
+            "These houses were built in the 1990s."
+          ],
+          "explanation_vi": "V3 của 'build' là 'built'.",
+          "explanation_en": "The V3 of 'build' is 'built'."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many trees are cut down every year to make paper.",
+          "already_correct": true,
+          "answers": [
+            "Many trees are cut down every year to make paper."
+          ],
+          "explanation_vi": "Câu đã đúng: bị động hiện tại are + V3.",
+          "explanation_en": "Already correct: present passive are + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "The meeting was cancel because of the storm.",
+          "answers": [
+            "The meeting was cancelled because of the storm.",
+            "The meeting was canceled because of the storm."
+          ],
+          "explanation_vi": "Bị động cần V3 'cancelled'.",
+          "explanation_en": "The passive needs the V3 'cancelled'."
+        },
+        {
+          "type": "transform",
+          "prompt": "People speak Vietnamese in Vietnam. (→ bị động, bỏ 'people')",
+          "answers": [
+            "Vietnamese is spoken in Vietnam."
+          ],
+          "explanation_vi": "Tân ngữ thành chủ ngữ; bỏ 'by people' vì không cần.",
+          "explanation_en": "The object becomes the subject; drop 'by people'."
+        },
+        {
+          "type": "transform",
+          "prompt": "The government built a new airport in 2020. (→ bị động, giữ 'by the government')",
+          "answers": [
+            "A new airport was built by the government in 2020.",
+            "In 2020, a new airport was built by the government.",
+            "In 2020 a new airport was built by the government."
+          ],
+          "explanation_vi": "Quá khứ đơn bị động: was + V3, thêm by + người làm.",
+          "explanation_en": "Past simple passive: was + V3, plus by + doer."
+        },
+        {
+          "type": "transform",
+          "prompt": "Farmers grow rice in the Mekong Delta. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "Rice is grown in the Mekong Delta."
+          ],
+          "explanation_vi": "Hiện tại đơn bị động: is + V3.",
+          "explanation_en": "Present simple passive: is + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Someone stole my bike yesterday. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "My bike was stolen yesterday."
+          ],
+          "explanation_vi": "Không biết ai làm nên bỏ 'by someone'.",
+          "explanation_en": "The doer is unknown, so drop 'by someone'."
+        },
+        {
+          "type": "transform",
+          "prompt": "Millions of people watch this programme. (→ bị động, giữ tác nhân)",
+          "answers": [
+            "This programme is watched by millions of people."
+          ],
+          "explanation_vi": "Hiện tại đơn bị động + by + người làm.",
+          "explanation_en": "Present simple passive + by + doer."
+        },
+        {
+          "type": "transform",
+          "prompt": "They don't allow mobile phones in the exam room. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "Mobile phones are not allowed in the exam room."
+          ],
+          "explanation_vi": "Phủ định bị động: are not + V3.",
+          "explanation_en": "Negative passive: are not + V3."
+        }
+      ],
+      "check": {
+        "prompt": "Long Bien Bridge ___ by French engineers more than 100 years ago.",
+        "options": [
+          "built",
+          "was built",
+          "is built",
+          "has built"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Passive with other tenses and modals",
+      "name_vi": "Bị động với các thì khác và động từ khuyết thiếu",
+      "focus": "Dùng bị động ở hiện tại hoàn thành, tiếp diễn, tương lai và sau can/should/must để nêu thay đổi và đề xuất giải pháp.",
+      "content_vi": "## A. Bị động ở các thì khác\n\nGiữ nguyên quy tắc **be + V3**, chỉ đổi dạng của *be* theo thì.\n\nVí dụ IELTS: *Several new metro lines **have been built** in Hanoi, and another one **is being built** now.*\n\n| Thì | Cấu trúc | Ví dụ |\n|---|---|---|\n| hiện tại hoàn thành | has/have been + V3 | Many jobs have been lost. |\n| hiện tại tiếp diễn | is/are being + V3 | The road is being repaired. |\n| quá khứ tiếp diễn | was/were being + V3 | A bridge was being built. |\n| tương lai | will be + V3 | The results will be announced. |\n\n**Không nói:** ✗ The road is being repair. → ✓ The road is being repaired.\n\n**Vì sao:** Sau *being* vẫn phải là V3.\n\n## B. Bị động với động từ khuyết thiếu\n\n**Can / should / must / could + be + V3.** Rất hữu ích trong Task 2 để đưa ra giải pháp mà không cần nói ai làm.\n\nVí dụ IELTS: *Stricter laws **should be introduced**, and plastic bottles **can be recycled** into clothes.*\n\n| Động từ | Cấu trúc | Ví dụ |\n|---|---|---|\n| should | should be + V3 | Smoking should be banned. |\n| can | can be + V3 | The problem can be solved. |\n| must | must (not) be + V3 | Junk food must not be sold near schools. |\n\n**Không nói:** ✗ Smoking should be ban in public places. → ✓ Smoking should be banned in public places.\n\n**Vì sao:** Sau *be* luôn là V3.\n\n**Mẹo lấy band:** Kết bài Task 2 bằng một câu giải pháp bị động: *More funding should be given to public hospitals.*",
+      "content_en": "## A. Passive in other tenses\n\nKeep the rule **be + V3**; only the form of *be* changes with the tense.\n\nIELTS example: *Several new metro lines **have been built** in Hanoi, and another one **is being built** now.*\n\n| Tense | Form | Example |\n|---|---|---|\n| present perfect | has/have been + V3 | Many jobs have been lost. |\n| present continuous | is/are being + V3 | The road is being repaired. |\n| past continuous | was/were being + V3 | A bridge was being built. |\n| future | will be + V3 | The results will be announced. |\n\n**Don't say:** ✗ The road is being repair. → ✓ The road is being repaired.\n\n**Why:** After *being*, you still need the V3.\n\n## B. Passive with modal verbs\n\n**Can / should / must / could + be + V3.** Very useful in Task 2 to suggest solutions without saying who should act.\n\nIELTS example: *Stricter laws **should be introduced**, and plastic bottles **can be recycled** into clothes.*\n\n| Modal | Form | Example |\n|---|---|---|\n| should | should be + V3 | Smoking should be banned. |\n| can | can be + V3 | The problem can be solved. |\n| must | must (not) be + V3 | Junk food must not be sold near schools. |\n\n**Don't say:** ✗ Smoking should be ban in public places. → ✓ Smoking should be banned in public places.\n\n**Why:** After *be*, always use the V3.\n\n**Band tip:** End your Task 2 essay with a passive solution sentence: *More funding should be given to public hospitals.*",
+      "high_band_examples": [
+        "Significant progress has been made in reducing child poverty over the past decade.",
+        "Stricter regulations should be imposed on companies that pollute rivers.",
+        "Many traditional crafts are being replaced by cheap factory-made goods.",
+        "Unless action is taken now, many coastal cities will be flooded by the end of the century."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Several new metro lines ___ in Hanoi since 2020.",
+          "options": [
+            "built",
+            "are built",
+            "have been built",
+            "have built"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Since' → hiện tại hoàn thành bị động: have been + V3.",
+          "explanation_en": "'Since' needs the present perfect passive: have been + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The old market ___ at the moment, so it is closed.",
+          "options": [
+            "is being renovated",
+            "is renovating",
+            "renovated",
+            "has renovated"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Đang được sửa chữa: is being + V3.",
+          "explanation_en": "It is being repaired now: is being + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The exam results ___ next Friday.",
+          "options": [
+            "will announce",
+            "announce",
+            "are announcing",
+            "will be announced"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Tương lai bị động: will be + V3.",
+          "explanation_en": "Future passive: will be + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Stricter laws ___ to reduce drink driving.",
+          "options": [
+            "should introduce",
+            "should be introduced",
+            "should introduced",
+            "should be introduce"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Bị động với should: should be + V3.",
+          "explanation_en": "Passive with should: should be + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Plastic bottles ___ into clothes and furniture.",
+          "options": [
+            "can be recycled",
+            "can recycle",
+            "can recycled",
+            "can be recycle"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Bị động với can: can be + V3.",
+          "explanation_en": "Passive with can: can be + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Over 200 jobs ___ since the factory closed.",
+          "options": [
+            "have lost",
+            "lost",
+            "have been lost",
+            "has been lost"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Chủ ngữ 'jobs' số nhiều, hiện tại hoàn thành bị động: have been + V3.",
+          "explanation_en": "Plural 'jobs', present perfect passive: have been + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Junk food ___ near schools.",
+          "options": [
+            "must not sell",
+            "must not be sold",
+            "must not sold",
+            "must be not sell"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Phủ định bị động với must: must not be + V3.",
+          "explanation_en": "Negative passive with must: must not be + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "A new bridge ___ across the river when I visited last year.",
+          "options": [
+            "was building",
+            "has been built",
+            "is being built",
+            "was being built"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đang được xây tại một thời điểm quá khứ: was being + V3.",
+          "explanation_en": "It was in progress at a past time: was being + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "My laptop ___, so I can use it again. (repair, bị động hiện tại hoàn thành)",
+          "answers": [
+            "has been repaired"
+          ],
+          "explanation_vi": "Hiện tại hoàn thành bị động, chủ ngữ số ít: has been + V3.",
+          "explanation_en": "Present perfect passive, singular subject: has been + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Public transport ___ more in the future. (use, bị động với will)",
+          "answers": [
+            "will be used"
+          ],
+          "explanation_vi": "Tương lai bị động: will be + V3.",
+          "explanation_en": "Future passive: will be + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Children ___ to use smartphones in class. (not allow, bị động với should)",
+          "answers": [
+            "should not be allowed"
+          ],
+          "explanation_vi": "Phủ định bị động với should: should not be + V3.",
+          "explanation_en": "Negative passive with should: should not be + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Many old buildings in the city centre ___ right now. (renovate, bị động hiện tại tiếp diễn)",
+          "answers": [
+            "are being renovated"
+          ],
+          "explanation_vi": "Đang được làm, chủ ngữ số nhiều: are being + V3.",
+          "explanation_en": "In progress, plural subject: are being + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "This problem ___ by using solar energy. (solve, bị động với can)",
+          "answers": [
+            "can be solved"
+          ],
+          "explanation_vi": "Bị động với can: can be + V3.",
+          "explanation_en": "Passive with can: can be + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "More than 1,000 trees ___ in our city this year. (plant, bị động hiện tại hoàn thành)",
+          "answers": [
+            "have been planted"
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều: have been + V3.",
+          "explanation_en": "Plural subject: have been + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "All application forms ___ before 5 p.m. on Friday. (submit, bị động với must)",
+          "answers": [
+            "must be submitted"
+          ],
+          "explanation_vi": "Bị động với must: must be + V3.",
+          "explanation_en": "Passive with must: must be + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "A new law has been introduce to protect wildlife.",
+          "answers": [
+            "A new law has been introduced to protect wildlife."
+          ],
+          "explanation_vi": "Sau 'has been' dùng V3 'introduced'.",
+          "explanation_en": "After 'has been', use the V3 'introduced'."
+        },
+        {
+          "type": "correct",
+          "prompt": "The bridge is being build at the moment.",
+          "answers": [
+            "The bridge is being built at the moment."
+          ],
+          "explanation_vi": "Sau 'being' dùng V3 'built'.",
+          "explanation_en": "After 'being', use the V3 'built'."
+        },
+        {
+          "type": "correct",
+          "prompt": "Smoking should be ban in all public places.",
+          "answers": [
+            "Smoking should be banned in all public places."
+          ],
+          "explanation_vi": "Sau 'should be' dùng V3 'banned'.",
+          "explanation_en": "After 'should be', use the V3 'banned'."
+        },
+        {
+          "type": "correct",
+          "prompt": "The new library will opened next month.",
+          "answers": [
+            "The new library will be opened next month.",
+            "The new library will open next month."
+          ],
+          "explanation_vi": "Thiếu 'be': will be + V3 (hoặc dùng chủ động 'will open').",
+          "explanation_en": "'Be' is missing: will be + V3 (or active 'will open')."
+        },
+        {
+          "type": "correct",
+          "prompt": "The road has been closed since Monday.",
+          "already_correct": true,
+          "answers": [
+            "The road has been closed since Monday."
+          ],
+          "explanation_vi": "Câu đã đúng: hiện tại hoàn thành bị động has been + V3.",
+          "explanation_en": "Already correct: present perfect passive has been + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "Rubbish must be sort before it is collected.",
+          "answers": [
+            "Rubbish must be sorted before it is collected."
+          ],
+          "explanation_vi": "Sau 'must be' dùng V3 'sorted'.",
+          "explanation_en": "After 'must be', use the V3 'sorted'."
+        },
+        {
+          "type": "transform",
+          "prompt": "They have closed the factory. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The factory has been closed."
+          ],
+          "explanation_vi": "Hiện tại hoàn thành bị động: has been + V3.",
+          "explanation_en": "Present perfect passive: has been + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "The government will build more schools. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "More schools will be built."
+          ],
+          "explanation_vi": "Tương lai bị động: will be + V3.",
+          "explanation_en": "Future passive: will be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "We should reduce car use in city centres. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "Car use should be reduced in city centres.",
+            "Car use in city centres should be reduced."
+          ],
+          "explanation_vi": "Bị động với should: should be + V3.",
+          "explanation_en": "Passive with should: should be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Workers are repairing the road. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The road is being repaired."
+          ],
+          "explanation_vi": "Hiện tại tiếp diễn bị động: is being + V3.",
+          "explanation_en": "Present continuous passive: is being + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "You can download the app for free. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The app can be downloaded for free."
+          ],
+          "explanation_vi": "Bị động với can: can be + V3.",
+          "explanation_en": "Passive with can: can be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Scientists have found plastic in deep-sea fish. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "Plastic has been found in deep-sea fish."
+          ],
+          "explanation_vi": "Hiện tại hoàn thành bị động: has been + V3.",
+          "explanation_en": "Present perfect passive: has been + V3."
+        }
+      ],
+      "check": {
+        "prompt": "More public parks ___ in crowded cities.",
+        "options": [
+          "should build",
+          "should be built",
+          "should built",
+          "should be build"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Describing a process; verbs with no passive",
+      "name_vi": "Mô tả quy trình; động từ không có bị động",
+      "focus": "Dùng bị động hiện tại đơn và từ nối thứ tự để tả quy trình Task 1; không dùng bị động với happen, occur, rise, fall, consist of.",
+      "content_vi": "## A. Mô tả quy trình (Task 1)\n\nBài quy trình (process) dùng **bị động hiện tại đơn** vì người làm không quan trọng. Nối các bước bằng *First, Next, Then, After that, Finally*.\n\nVí dụ IELTS: *First, the tea leaves **are picked** by hand. Next, they **are dried** in the sun. Finally, the tea **is packed** into boxes.*\n\n| Bước | Từ nối | Câu bị động |\n|---|---|---|\n| đầu | First / To begin with | the beans are picked |\n| giữa | Next / Then / After that | they are dried |\n| cuối | Finally | the coffee is sold |\n\n**Không nói:** ✗ The leaves pick by hand. → ✓ The leaves are picked by hand.\n\n**Vì sao:** Lá không tự hái; cần *are + V3*.\n\n## B. Động từ không có bị động\n\nCác động từ không có tân ngữ (nội động từ) **không** dùng bị động: *happen, occur, rise, fall, arrive, die, appear, remain, consist of*.\n\nVí dụ IELTS: *The number of students **rose** sharply, and many changes **have occurred** since then.*\n\n| Động từ | ✓ Đúng | ✗ Sai |\n|---|---|---|\n| happen / occur | The accident happened. | was happened |\n| rise / fall | Sales rose. | was risen |\n| consist of | The process consists of six stages. | is consisted of |\n\n**Không nói:** ✗ Something strange was happened. → ✓ Something strange happened.\n\n**Vì sao:** *Happen* không có tân ngữ nên không thể chuyển sang bị động.\n\n**Mẹo lấy band:** Mở bài quy trình bằng *The process consists of X stages, beginning with… and ending with…*.",
+      "content_en": "## A. Describing a process (Task 1)\n\nProcess diagrams use the **present simple passive** because the doer does not matter. Link the stages with *First, Next, Then, After that, Finally*.\n\nIELTS example: *First, the tea leaves **are picked** by hand. Next, they **are dried** in the sun. Finally, the tea **is packed** into boxes.*\n\n| Stage | Linker | Passive sentence |\n|---|---|---|\n| start | First / To begin with | the beans are picked |\n| middle | Next / Then / After that | they are dried |\n| end | Finally | the coffee is sold |\n\n**Don't say:** ✗ The leaves pick by hand. → ✓ The leaves are picked by hand.\n\n**Why:** The leaves do not pick themselves; you need *are + V3*.\n\n## B. Verbs with no passive\n\nVerbs with no object (intransitive verbs) have **no** passive: *happen, occur, rise, fall, arrive, die, appear, remain, consist of*.\n\nIELTS example: *The number of students **rose** sharply, and many changes **have occurred** since then.*\n\n| Verb | ✓ Right | ✗ Wrong |\n|---|---|---|\n| happen / occur | The accident happened. | was happened |\n| rise / fall | Sales rose. | was risen |\n| consist of | The process consists of six stages. | is consisted of |\n\n**Don't say:** ✗ Something strange was happened. → ✓ Something strange happened.\n\n**Why:** *Happen* has no object, so it cannot become passive.\n\n**Band tip:** Open a process answer with *The process consists of X stages, beginning with… and ending with…*.",
+      "high_band_examples": [
+        "The process consists of six stages, beginning with the collection of raw materials and ending with delivery to shops.",
+        "Once the bottles have been sorted, they are crushed and melted down.",
+        "The milk is then heated to 72°C in order to kill any harmful bacteria.",
+        "Unemployment fell steadily before rising again in the final year."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "First, the coffee beans ___ by hand.",
+          "options": [
+            "pick",
+            "are picked",
+            "picked",
+            "are picking"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quy trình dùng bị động hiện tại: are + V3.",
+          "explanation_en": "Processes use the present passive: are + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The accident ___ late at night.",
+          "options": [
+            "was happened",
+            "is happened",
+            "has been happened",
+            "happened"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'Happen' không có bị động.",
+          "explanation_en": "'Happen' has no passive form."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Next, the bottles ___ to a recycling plant.",
+          "options": [
+            "are transported",
+            "transport",
+            "transported",
+            "are transporting"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Chai được vận chuyển (bị động): are + V3.",
+          "explanation_en": "The bottles are moved (passive): are + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The number of students ___ sharply in 2015.",
+          "options": [
+            "was risen",
+            "was rose",
+            "rose",
+            "is risen"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Rise' không có bị động; quá khứ là 'rose'.",
+          "explanation_en": "'Rise' has no passive; its past form is 'rose'."
+        },
+        {
+          "type": "recognition",
+          "prompt": "After the clay ___ with water, it is put into a mould.",
+          "options": [
+            "is mix",
+            "mixes",
+            "mixed",
+            "is mixed"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đất sét được trộn (bị động): is + V3.",
+          "explanation_en": "The clay is mixed (passive): is + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The process ___ six main stages.",
+          "options": [
+            "is consisted of",
+            "consists of",
+            "is consist of",
+            "consisting"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'Consist of' không có bị động.",
+          "explanation_en": "'Consist of' has no passive form."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Finally, the finished bricks ___ to customers.",
+          "options": [
+            "are delivered",
+            "deliver",
+            "delivering",
+            "are delivering"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Gạch được giao (bị động): are + V3.",
+          "explanation_en": "The bricks are delivered (passive): are + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many changes ___ in my hometown over the last ten years.",
+          "options": [
+            "have been occurred",
+            "were occurred",
+            "have occurred",
+            "are occurred"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Occur' không có bị động.",
+          "explanation_en": "'Occur' has no passive form."
+        },
+        {
+          "type": "fill",
+          "prompt": "Then the leaves ___ in the sun for two days. (dry, bị động hiện tại)",
+          "answers": [
+            "are dried"
+          ],
+          "explanation_vi": "Quy trình, chủ ngữ số nhiều: are + V3.",
+          "explanation_en": "Process, plural subject: are + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "The water ___ to remove dirt. (filter, bị động hiện tại)",
+          "answers": [
+            "is filtered"
+          ],
+          "explanation_vi": "Quy trình, chủ ngữ số ít: is + V3.",
+          "explanation_en": "Process, singular subject: is + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "The accident ___ on the highway yesterday. (happen)",
+          "answers": [
+            "happened"
+          ],
+          "explanation_vi": "'Happen' không có bị động, dùng quá khứ đơn chủ động.",
+          "explanation_en": "'Happen' has no passive; use the active past simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "Sales ___ by 20% in the first quarter. (fall, quá khứ)",
+          "answers": [
+            "fell"
+          ],
+          "explanation_vi": "'Fall' không có bị động; quá khứ là 'fell'.",
+          "explanation_en": "'Fall' has no passive; its past form is 'fell'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Once the fish are caught, they ___ on ice. (keep, bị động hiện tại)",
+          "answers": [
+            "are kept"
+          ],
+          "explanation_vi": "Cá được giữ lạnh (bị động): are + V3.",
+          "explanation_en": "The fish are kept cold (passive): are + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "My grandfather ___ in 2018. (die, quá khứ)",
+          "answers": [
+            "died"
+          ],
+          "explanation_vi": "'Die' không có bị động.",
+          "explanation_en": "'Die' has no passive form."
+        },
+        {
+          "type": "fill",
+          "prompt": "The juice ___ into bottles and then sealed. (pour, bị động hiện tại)",
+          "answers": [
+            "is poured"
+          ],
+          "explanation_vi": "Nước ép được rót (bị động): is + V3.",
+          "explanation_en": "The juice is poured (passive): is + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "The price of rice was risen steadily between 2000 and 2010.",
+          "answers": [
+            "The price of rice rose steadily between 2000 and 2010."
+          ],
+          "explanation_vi": "'Rise' không có bị động; dùng 'rose'.",
+          "explanation_en": "'Rise' has no passive; use 'rose'."
+        },
+        {
+          "type": "correct",
+          "prompt": "Something strange was happened at school today.",
+          "answers": [
+            "Something strange happened at school today."
+          ],
+          "explanation_vi": "'Happen' không có bị động.",
+          "explanation_en": "'Happen' has no passive form."
+        },
+        {
+          "type": "correct",
+          "prompt": "Next, the glass is melt at a very high temperature.",
+          "answers": [
+            "Next, the glass is melted at a very high temperature.",
+            "Next the glass is melted at a very high temperature."
+          ],
+          "explanation_vi": "Bị động cần V3 'melted'.",
+          "explanation_en": "The passive needs the V3 'melted'."
+        },
+        {
+          "type": "correct",
+          "prompt": "The leaves pick by hand and put into baskets.",
+          "answers": [
+            "The leaves are picked by hand and put into baskets."
+          ],
+          "explanation_vi": "Lá được hái (bị động): are + V3.",
+          "explanation_en": "The leaves are picked (passive): are + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "After that, the cans are cleaned and filled with juice.",
+          "already_correct": true,
+          "answers": [
+            "After that, the cans are cleaned and filled with juice."
+          ],
+          "explanation_vi": "Câu đã đúng: bị động hiện tại are + V3.",
+          "explanation_en": "Already correct: present passive are + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "The book is consisted of ten chapters.",
+          "answers": [
+            "The book consists of ten chapters."
+          ],
+          "explanation_vi": "'Consist of' không có bị động.",
+          "explanation_en": "'Consist of' has no passive form."
+        },
+        {
+          "type": "transform",
+          "prompt": "Workers wash the potatoes. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The potatoes are washed."
+          ],
+          "explanation_vi": "Bị động hiện tại: are + V3.",
+          "explanation_en": "Present passive: are + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Machines cut the wood into small pieces. (→ bị động, giữ 'by machines')",
+          "answers": [
+            "The wood is cut into small pieces by machines.",
+            "The wood is cut by machines into small pieces."
+          ],
+          "explanation_vi": "Bị động hiện tại + by + người/vật làm.",
+          "explanation_en": "Present passive + by + doer."
+        },
+        {
+          "type": "transform",
+          "prompt": "First, farmers collect the milk. Then they heat it. (→ bị động, bỏ tác nhân, giữ First/Then)",
+          "answers": [
+            "First, the milk is collected. Then it is heated.",
+            "First the milk is collected. Then it is heated.",
+            "First, the milk is collected. Then, it is heated."
+          ],
+          "explanation_vi": "Mỗi bước dùng bị động hiện tại: is + V3.",
+          "explanation_en": "Each stage uses the present passive: is + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Lorries take the rubbish to a landfill site. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The rubbish is taken to a landfill site."
+          ],
+          "explanation_vi": "'Rubbish' không đếm được: is + V3.",
+          "explanation_en": "'Rubbish' is uncountable: is + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Somebody delivers the products to shops. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "The products are delivered to shops."
+          ],
+          "explanation_vi": "Bỏ 'somebody'; chủ ngữ số nhiều: are + V3.",
+          "explanation_en": "Drop 'somebody'; plural subject: are + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Finally, they sell the tea in supermarkets. (→ bị động, bỏ tác nhân)",
+          "answers": [
+            "Finally, the tea is sold in supermarkets.",
+            "Finally the tea is sold in supermarkets."
+          ],
+          "explanation_vi": "Bị động hiện tại: is + V3.",
+          "explanation_en": "Present passive: is + V3."
+        }
+      ],
+      "check": {
+        "prompt": "In the final stage, the cans ___ into boxes.",
+        "options": [
+          "pack",
+          "are packed",
+          "packed",
+          "are packing"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

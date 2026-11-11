@@ -1,0 +1,975 @@
+{
+  "slug": "present-tenses",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Simple or continuous?",
+      "name_vi": "Hiện tại đơn hay tiếp diễn?",
+      "focus": "Phân biệt Present Simple (thói quen, sự thật, việc lâu dài) và Present Continuous (đang xảy ra, tạm thời).",
+      "content_vi": "## A. Present Simple: thói quen, sự thật, việc lâu dài\nDùng cho việc lặp lại, sự thật chung và tình huống lâu dài (công việc, nơi ở).\n\nVí dụ IELTS: *I usually study in the library because it is quiet.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | I/you/we/they + V; he/she/it + V-s/es |\n| Phủ định | S + do/does + not + V |\n| Câu hỏi | Do/Does + S + V? |\n\n**Không nói:** ✗ Most people in my city works in offices. → ✓ Most people in my city work in offices.\n\n**Vì sao:** \"most people\" là số nhiều nên động từ không thêm -s.\n\n## B. Present Continuous: đang xảy ra, tạm thời\nDùng cho việc đang diễn ra lúc nói, hoặc việc tạm thời quanh hiện tại (now, at the moment, this week, this term).\n\nVí dụ IELTS: *At the moment I'm working part-time while I prepare for the exam.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + am/is/are + V-ing |\n| Phủ định | S + am/is/are + not + V-ing |\n| Câu hỏi | Am/Is/Are + S + V-ing? |\n\n**Không nói:** ✗ This term I take an evening course in marketing. → ✓ This term I'm taking an evening course in marketing.\n\n**Vì sao:** khoá học chỉ kéo dài trong \"this term\", là việc tạm thời → dùng tiếp diễn.\n\n**Mẹo lấy band:** Speaking Part 1 hỏi \"Do you work or study?\" → trả lời bằng cả hai thì: \"I work as an accountant, but at the moment I'm also studying for a master's degree.\"",
+      "content_en": "## A. Present Simple: habits, facts, long-term situations\nUse it for repeated actions, general truths and long-term situations (your job, where you live).\n\nIELTS example: *I usually study in the library because it is quiet.*\n\n| Form | Structure |\n|---|---|\n| Positive | I/you/we/they + V; he/she/it + V-s/es |\n| Negative | S + do/does + not + V |\n| Question | Do/Does + S + V? |\n\n**Don't say:** ✗ Most people in my city works in offices. → ✓ Most people in my city work in offices.\n\n**Why:** \"most people\" is plural, so the verb takes no -s.\n\n## B. Present Continuous: happening now, temporary\nUse it for actions in progress now, or temporary situations around now (now, at the moment, this week, this term).\n\nIELTS example: *At the moment I'm working part-time while I prepare for the exam.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + am/is/are + V-ing |\n| Negative | S + am/is/are + not + V-ing |\n| Question | Am/Is/Are + S + V-ing? |\n\n**Don't say:** ✗ This term I take an evening course in marketing. → ✓ This term I'm taking an evening course in marketing.\n\n**Why:** the course only lasts \"this term\", so it is temporary → continuous.\n\n**Band tip:** For Speaking Part 1 \"Do you work or study?\", use both tenses: \"I work as an accountant, but at the moment I'm also studying for a master's degree.\"",
+      "high_band_examples": [
+        "I work for a logistics company, but this month I'm covering for a colleague in the sales team.",
+        "Most young people in Vietnam use social media every day, and many are now spending over three hours a day online.",
+        "My hometown usually gets very hot in summer, but this year it is experiencing unusually heavy rain.",
+        "I normally cycle to work; however, I'm taking the bus this week because my bike is being repaired."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ as a nurse at a hospital in Da Nang.",
+          "options": [
+            "work",
+            "am work",
+            "working",
+            "works"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Công việc lâu dài → hiện tại đơn; chủ ngữ I không thêm -s.",
+          "explanation_en": "A long-term job → Present Simple; no -s after I."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Right now my brother ___ for his final exams, so he rarely goes out.",
+          "options": [
+            "studies",
+            "is studying",
+            "study",
+            "has study"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Việc tạm thời ở thời điểm này (right now) → hiện tại tiếp diễn.",
+          "explanation_en": "A temporary activity right now → Present Continuous."
+        },
+        {
+          "type": "recognition",
+          "prompt": "In my country, the school year ___ in September.",
+          "options": [
+            "is starting",
+            "start",
+            "starts",
+            "starting"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Lịch cố định, lặp lại mỗi năm → hiện tại đơn, thêm -s.",
+          "explanation_en": "A fixed yearly schedule → Present Simple with -s."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Please be quiet — the students ___ a listening test.",
+          "options": [
+            "take",
+            "takes",
+            "taking",
+            "are taking"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Việc đang diễn ra lúc nói → am/is/are + V-ing.",
+          "explanation_en": "An action in progress now → am/is/are + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "How often ___ you use public transport?",
+          "options": [
+            "do",
+            "are",
+            "does",
+            "is"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Hỏi về thói quen với you → Do + S + V?",
+          "explanation_en": "A question about a habit with you → Do + S + V?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "This semester I ___ two online courses in data analysis.",
+          "options": [
+            "take",
+            "am taking",
+            "takes",
+            "am take"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Việc tạm thời trong học kỳ này → hiện tại tiếp diễn.",
+          "explanation_en": "A temporary situation this semester → Present Continuous."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many families in rural areas ___ rice and vegetables for a living.",
+          "options": [
+            "are grow",
+            "growing",
+            "grow",
+            "grows"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sự thật lâu dài, chủ ngữ số nhiều → V nguyên mẫu.",
+          "explanation_en": "A long-term fact with a plural subject → base verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Sorry, I can't talk now. I ___ a report for my manager.",
+          "options": [
+            "write",
+            "writes",
+            "writing",
+            "am writing"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đang làm ngay lúc nói (now) → am + V-ing.",
+          "explanation_en": "Happening at the moment of speaking → am + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "My father ___ (not/drink) coffee; he prefers green tea.",
+          "answers": [
+            "does not drink"
+          ],
+          "explanation_vi": "Thói quen, phủ định với he → does not + V.",
+          "explanation_en": "A habit, negative with he → does not + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "My city ___ (build) a new metro line at the moment.",
+          "answers": [
+            "is building"
+          ],
+          "explanation_vi": "\"At the moment\" → hiện tại tiếp diễn.",
+          "explanation_en": "\"At the moment\" → Present Continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "Most students in my class ___ (live) with their parents.",
+          "answers": [
+            "live"
+          ],
+          "explanation_vi": "Tình huống lâu dài, chủ ngữ số nhiều → không thêm -s.",
+          "explanation_en": "A long-term situation, plural subject → no -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (stay) at a friend's flat this week because my room is being painted.",
+          "answers": [
+            "am staying"
+          ],
+          "explanation_vi": "Ở tạm trong tuần này → hiện tại tiếp diễn.",
+          "explanation_en": "A temporary stay this week → Present Continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "The library ___ (close) at 9 p.m. on weekdays.",
+          "answers": [
+            "closes"
+          ],
+          "explanation_vi": "Lịch cố định → hiện tại đơn, chủ ngữ số ít thêm -s.",
+          "explanation_en": "A fixed timetable → Present Simple, -s for a singular subject."
+        },
+        {
+          "type": "fill",
+          "prompt": "She usually takes the bus, but today she ___ (drive) to work.",
+          "answers": [
+            "is driving"
+          ],
+          "explanation_vi": "\"Today\" là ngoại lệ tạm thời so với thói quen → tiếp diễn.",
+          "explanation_en": "\"Today\" is a temporary change from the habit → continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "Air pollution ___ (cause) serious health problems in big cities.",
+          "answers": [
+            "causes"
+          ],
+          "explanation_vi": "Sự thật chung → hiện tại đơn, thêm -s.",
+          "explanation_en": "A general fact → Present Simple with -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "My mother work in a primary school.",
+          "answers": [
+            "My mother works in a primary school."
+          ],
+          "explanation_vi": "Chủ ngữ ngôi thứ ba số ít → works.",
+          "explanation_en": "Third person singular subject → works."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am usually going to the gym after work.",
+          "answers": [
+            "I usually go to the gym after work."
+          ],
+          "explanation_vi": "\"Usually\" chỉ thói quen → hiện tại đơn.",
+          "explanation_en": "\"Usually\" shows a habit → Present Simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "At the moment I study for a master's degree.",
+          "answers": [
+            "At the moment I am studying for a master's degree.",
+            "At the moment, I am studying for a master's degree."
+          ],
+          "explanation_vi": "\"At the moment\" → am + V-ing.",
+          "explanation_en": "\"At the moment\" → am + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "Does your city has a good public transport system?",
+          "answers": [
+            "Does your city have a good public transport system?"
+          ],
+          "explanation_vi": "Sau does dùng động từ nguyên mẫu.",
+          "explanation_en": "After does, use the base verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "They are working on a new project this month.",
+          "already_correct": true,
+          "answers": [
+            "They are working on a new project this month."
+          ],
+          "explanation_vi": "Câu đã đúng: việc tạm thời trong tháng này → tiếp diễn.",
+          "explanation_en": "Already correct: a temporary activity this month → continuous."
+        },
+        {
+          "type": "correct",
+          "prompt": "Every year, thousands of students moves to Hanoi to study.",
+          "answers": [
+            "Every year, thousands of students move to Hanoi to study.",
+            "Every year thousands of students move to Hanoi to study."
+          ],
+          "explanation_vi": "Chủ ngữ \"thousands of students\" số nhiều → move.",
+          "explanation_en": "The subject \"thousands of students\" is plural → move."
+        },
+        {
+          "type": "transform",
+          "prompt": "She works at the weekend. (→ phủ định)",
+          "answers": [
+            "She does not work at the weekend."
+          ],
+          "explanation_vi": "Phủ định hiện tại đơn với she → does not + V.",
+          "explanation_en": "Present Simple negative with she → does not + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "They are building a new hospital. (→ câu hỏi)",
+          "answers": [
+            "Are they building a new hospital?"
+          ],
+          "explanation_vi": "Đưa are lên trước chủ ngữ.",
+          "explanation_en": "Move are before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "You often cook at home. (→ câu hỏi)",
+          "answers": [
+            "Do you often cook at home?"
+          ],
+          "explanation_vi": "Câu hỏi hiện tại đơn → Do + S + V?",
+          "explanation_en": "Present Simple question → Do + S + V?"
+        },
+        {
+          "type": "transform",
+          "prompt": "I work from home. (→ thêm 'this week', đổi thì cho hợp)",
+          "answers": [
+            "I am working from home this week.",
+            "This week, I am working from home.",
+            "This week I am working from home."
+          ],
+          "explanation_vi": "\"This week\" → việc tạm thời → am + V-ing.",
+          "explanation_en": "\"This week\" → temporary → am + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is playing football now. (→ thay 'now' bằng 'every Sunday')",
+          "answers": [
+            "He plays football every Sunday.",
+            "Every Sunday, he plays football.",
+            "Every Sunday he plays football."
+          ],
+          "explanation_vi": "\"Every Sunday\" là thói quen → hiện tại đơn.",
+          "explanation_en": "\"Every Sunday\" is a habit → Present Simple."
+        },
+        {
+          "type": "transform",
+          "prompt": "My sister is studying abroad. (→ phủ định)",
+          "answers": [
+            "My sister is not studying abroad."
+          ],
+          "explanation_vi": "Thêm not sau is.",
+          "explanation_en": "Add not after is."
+        }
+      ],
+      "check": {
+        "prompt": "Can you call back later? I ___ a meeting right now.",
+        "options": [
+          "have",
+          "am having",
+          "has",
+          "had"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "State verbs",
+      "name_vi": "Động từ chỉ trạng thái",
+      "focus": "Không dùng tiếp diễn với động từ trạng thái (know, believe, own, need...); phân biệt think/have/see khi mang nghĩa hành động.",
+      "content_vi": "## A. Động từ trạng thái: không dùng tiếp diễn\nĐộng từ chỉ suy nghĩ, cảm xúc, sở hữu, trạng thái thường không có dạng V-ing, kể cả khi nói về \"bây giờ\".\n\nVí dụ IELTS: *I believe that university education should be free.*\n\n| Nhóm | Động từ |\n|---|---|\n| Suy nghĩ | know, believe, understand, agree, mean |\n| Cảm xúc | like, love, hate, prefer, want, need |\n| Sở hữu | own, belong, contain, consist of |\n| Trạng thái khác | seem, depend, cost |\n\n**Không nói:** ✗ I am agreeing with this opinion. → ✓ I agree with this opinion.\n\n**Vì sao:** agree là quan điểm, không phải hành động đang làm.\n\n## B. Động từ hai nghĩa: think, have, see\nKhi là trạng thái → thì đơn; khi là hành động → được dùng tiếp diễn.\n\nVí dụ IELTS: *I'm thinking about doing a master's degree, but I think it's too expensive.*\n\n| Động từ | Trạng thái (đơn) | Hành động (tiếp diễn) |\n|---|---|---|\n| think | I think = tôi cho rằng | I'm thinking about = đang cân nhắc |\n| have | I have a car = sở hữu | I'm having lunch/a meeting |\n| see | I see = tôi hiểu | I'm seeing a doctor = đi gặp |\n\n**Không nói:** ✗ I am having two brothers. → ✓ I have two brothers.\n\n**Vì sao:** have ở đây nghĩa là \"có\" (sở hữu) → trạng thái.\n\n**Mẹo lấy band:** Writing Task 2 nêu ý kiến bằng thì đơn (I believe, I would argue); Speaking nói kế hoạch bằng \"I'm thinking of + V-ing\".",
+      "content_en": "## A. State verbs: no continuous form\nVerbs for thoughts, feelings, possession and states are not normally used with -ing, even about \"now\".\n\nIELTS example: *I believe that university education should be free.*\n\n| Group | Verbs |\n|---|---|\n| Thoughts | know, believe, understand, agree, mean |\n| Feelings | like, love, hate, prefer, want, need |\n| Possession | own, belong, contain, consist of |\n| Other states | seem, depend, cost |\n\n**Don't say:** ✗ I am agreeing with this opinion. → ✓ I agree with this opinion.\n\n**Why:** agree is an opinion, not an action in progress.\n\n## B. Verbs with two meanings: think, have, see\nAs a state → simple; as an action → continuous is possible.\n\nIELTS example: *I'm thinking about doing a master's degree, but I think it's too expensive.*\n\n| Verb | State (simple) | Action (continuous) |\n|---|---|---|\n| think | I think = in my opinion | I'm thinking about = considering |\n| have | I have a car = own | I'm having lunch/a meeting |\n| see | I see = I understand | I'm seeing a doctor = meeting |\n\n**Don't say:** ✗ I am having two brothers. → ✓ I have two brothers.\n\n**Why:** have here means possession → a state.\n\n**Band tip:** In Writing Task 2 give opinions in the simple form (I believe, I would argue); in Speaking describe plans with \"I'm thinking of + V-ing\".",
+      "high_band_examples": [
+        "I firmly believe that governments should prioritise public transport over new roads.",
+        "Whether remote work suits someone depends largely on their personality and the nature of their job.",
+        "I'm currently thinking of applying for a scholarship, although I know the competition is fierce.",
+        "Many people prefer living in the suburbs because housing there costs considerably less."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ that governments should invest more in public transport.",
+          "options": [
+            "believe",
+            "am believing",
+            "believing",
+            "believes"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Believe là động từ trạng thái → thì đơn.",
+          "explanation_en": "Believe is a state verb → simple form."
+        },
+        {
+          "type": "recognition",
+          "prompt": "This book ___ to the university library, not to me.",
+          "options": [
+            "is belonging",
+            "belongs",
+            "belong",
+            "belonging"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Belong chỉ sở hữu → không dùng tiếp diễn; chủ ngữ số ít → belongs.",
+          "explanation_en": "Belong shows possession → no continuous; singular subject → belongs."
+        },
+        {
+          "type": "recognition",
+          "prompt": "At the moment I ___ about changing my job.",
+          "options": [
+            "think",
+            "thinks",
+            "am thinking",
+            "thought"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Think about = đang cân nhắc (hành động) → được dùng tiếp diễn.",
+          "explanation_en": "Think about = considering (an action) → continuous is fine."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many people ___ living in the city to living in the countryside.",
+          "options": [
+            "are preferring",
+            "prefers",
+            "preferring",
+            "prefer"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Prefer là động từ trạng thái; chủ ngữ số nhiều → prefer.",
+          "explanation_en": "Prefer is a state verb; plural subject → prefer."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Whether I cycle to work ___ on the weather.",
+          "options": [
+            "depends",
+            "is depending",
+            "depend",
+            "depending"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Depend là trạng thái → thì đơn, chủ ngữ là mệnh đề → số ít.",
+          "explanation_en": "Depend is a state → simple; a clause subject is singular."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Sorry, my manager can't come to the phone; she ___ lunch.",
+          "options": [
+            "has",
+            "is having",
+            "have",
+            "having"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Have lunch = ăn trưa (hành động) → đang diễn ra → is having.",
+          "explanation_en": "Have lunch = eat (an action) in progress → is having."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Do you ___ what the speaker means?",
+          "options": [
+            "understanding",
+            "understands",
+            "understand",
+            "are understand"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sau do dùng động từ nguyên mẫu; understand không dùng tiếp diễn.",
+          "explanation_en": "After do, use the base verb; understand has no continuous."
+        },
+        {
+          "type": "recognition",
+          "prompt": "This report ___ a lot of useful data about youth unemployment.",
+          "options": [
+            "is containing",
+            "contain",
+            "containing",
+            "contains"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Contain là trạng thái → thì đơn, thêm -s.",
+          "explanation_en": "Contain is a state → simple with -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (not/know) the exact figure, but it is quite high.",
+          "answers": [
+            "do not know"
+          ],
+          "explanation_vi": "Know là trạng thái → do not know, không dùng am not knowing.",
+          "explanation_en": "Know is a state → do not know, not am not knowing."
+        },
+        {
+          "type": "fill",
+          "prompt": "Most experts ___ (agree) that exercise improves mental health.",
+          "answers": [
+            "agree"
+          ],
+          "explanation_vi": "Agree chỉ quan điểm → thì đơn.",
+          "explanation_en": "Agree is an opinion → simple form."
+        },
+        {
+          "type": "fill",
+          "prompt": "Hang on, I ___ (think) about your question.",
+          "answers": [
+            "am thinking"
+          ],
+          "explanation_vi": "Think about = đang suy nghĩ (hành động) → tiếp diễn.",
+          "explanation_en": "Think about = considering now (an action) → continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "This flat ___ (seem) too small for a family of four.",
+          "answers": [
+            "seems"
+          ],
+          "explanation_vi": "Seem là trạng thái → thì đơn, thêm -s.",
+          "explanation_en": "Seem is a state → simple with -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "My parents ___ (own) a small restaurant in Hue.",
+          "answers": [
+            "own"
+          ],
+          "explanation_vi": "Own chỉ sở hữu → thì đơn.",
+          "explanation_en": "Own shows possession → simple form."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (have) a great time on this trip — thanks for inviting me!",
+          "answers": [
+            "am having"
+          ],
+          "explanation_vi": "Have a great time = đang trải qua (hành động) → tiếp diễn.",
+          "explanation_en": "Have a great time = an experience in progress → continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "Young people today ___ (want) more flexible working hours.",
+          "answers": [
+            "want"
+          ],
+          "explanation_vi": "Want là trạng thái → thì đơn.",
+          "explanation_en": "Want is a state → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am knowing a lot about this topic.",
+          "answers": [
+            "I know a lot about this topic."
+          ],
+          "explanation_vi": "Know không dùng tiếp diễn.",
+          "explanation_en": "Know is not used in the continuous."
+        },
+        {
+          "type": "correct",
+          "prompt": "Nowadays, many students are needing part-time jobs to pay their fees.",
+          "answers": [
+            "Nowadays, many students need part-time jobs to pay their fees.",
+            "Nowadays many students need part-time jobs to pay their fees."
+          ],
+          "explanation_vi": "Need là trạng thái → thì đơn.",
+          "explanation_en": "Need is a state → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is having a car, so she drives to work.",
+          "answers": [
+            "She has a car, so she drives to work.",
+            "She has a car so she drives to work."
+          ],
+          "explanation_vi": "Have = sở hữu → thì đơn.",
+          "explanation_en": "Have = own → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "I think that online learning is very convenient.",
+          "already_correct": true,
+          "answers": [
+            "I think that online learning is very convenient."
+          ],
+          "explanation_vi": "Câu đã đúng: think = cho rằng → thì đơn.",
+          "explanation_en": "Already correct: think = believe → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "What are you thinking about the new tax law?",
+          "answers": [
+            "What do you think about the new tax law?",
+            "What do you think of the new tax law?"
+          ],
+          "explanation_vi": "Hỏi ý kiến → What do you think...?",
+          "explanation_en": "Asking for an opinion → What do you think...?"
+        },
+        {
+          "type": "correct",
+          "prompt": "The course is consisting of ten modules.",
+          "answers": [
+            "The course consists of ten modules."
+          ],
+          "explanation_vi": "Consist of là trạng thái → thì đơn.",
+          "explanation_en": "Consist of is a state → simple form."
+        },
+        {
+          "type": "transform",
+          "prompt": "I agree with you. (→ phủ định)",
+          "answers": [
+            "I do not agree with you."
+          ],
+          "explanation_vi": "Phủ định động từ trạng thái → do not + V.",
+          "explanation_en": "Negative of a state verb → do not + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "You understand the question. (→ câu hỏi)",
+          "answers": [
+            "Do you understand the question?"
+          ],
+          "explanation_vi": "Câu hỏi → Do + S + V?",
+          "explanation_en": "Question → Do + S + V?"
+        },
+        {
+          "type": "transform",
+          "prompt": "He has a meeting with his boss. (→ thêm 'right now', đổi thì cho hợp)",
+          "answers": [
+            "He is having a meeting with his boss right now.",
+            "Right now, he is having a meeting with his boss.",
+            "Right now he is having a meeting with his boss."
+          ],
+          "explanation_vi": "Have a meeting là hành động → được dùng tiếp diễn.",
+          "explanation_en": "Have a meeting is an action → continuous is fine."
+        },
+        {
+          "type": "transform",
+          "prompt": "This bag is mine. (→ dùng 'belong to')",
+          "answers": [
+            "This bag belongs to me."
+          ],
+          "explanation_vi": "Belong to + tân ngữ, thì đơn.",
+          "explanation_en": "Belong to + object, simple form."
+        },
+        {
+          "type": "transform",
+          "prompt": "In my opinion, cars are the main cause of pollution. (→ bắt đầu bằng 'I think')",
+          "answers": [
+            "I think cars are the main cause of pollution.",
+            "I think that cars are the main cause of pollution."
+          ],
+          "explanation_vi": "I think = theo tôi → thì đơn.",
+          "explanation_en": "I think = in my opinion → simple form."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is considering a move to Ho Chi Minh City. (→ dùng 'think about')",
+          "answers": [
+            "She is thinking about moving to Ho Chi Minh City.",
+            "She is thinking about a move to Ho Chi Minh City."
+          ],
+          "explanation_vi": "Think about = cân nhắc → được dùng tiếp diễn.",
+          "explanation_en": "Think about = consider → continuous is fine."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ this new policy is a good idea.",
+        "options": [
+          "am not thinking",
+          "not think",
+          "do not think",
+          "not thinking"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Trends and changing situations",
+      "name_vi": "Xu hướng và tình huống đang thay đổi",
+      "focus": "Dùng Present Continuous cho xu hướng đang thay đổi (get, become, rise, more and more) và Present Simple cho sự thật, mô tả biểu đồ.",
+      "content_vi": "## A. Present Continuous cho xu hướng đang thay đổi\nDùng với get, become, increase, rise, fall, grow, change để nói thay đổi đang diễn ra. Hay đi với more and more, increasingly, these days, currently.\n\nVí dụ IELTS: *More and more people are working from home.*\n\n| Ý | Cấu trúc |\n|---|---|\n| Thay đổi | S + am/is/are + getting/becoming + tính từ so sánh |\n| Tăng/giảm | S + is/are + rising/falling/growing |\n| Nhấn mạnh | more and more + N / increasingly + adj |\n\n**Không nói:** ✗ These days the climate gets warmer and warmer. → ✓ These days the climate is getting warmer and warmer.\n\n**Vì sao:** thay đổi đang diễn ra quanh hiện tại → tiếp diễn.\n\n## B. Present Simple cho sự thật và mô tả biểu đồ\nDùng cho sự thật lâu dài và động từ mô tả biểu đồ ở hiện tại (show, illustrate, compare, account for).\n\nVí dụ IELTS: *The pie chart shows how a typical household spends its income.*\n\n| Ý | Cấu trúc |\n|---|---|\n| Giới thiệu biểu đồ | The chart/table + shows/illustrates/compares... |\n| Tỷ lệ | X + accounts for / makes up + % |\n| Sự thật | Trees absorb carbon dioxide. |\n\n**Không nói:** ✗ The table is showing the number of tourists. → ✓ The table shows the number of tourists.\n\n**Vì sao:** biểu đồ \"cho thấy\" là trạng thái cố định → thì đơn.\n\n**Mẹo lấy band:** Mở bài Writing Task 2 kết hợp hai thì: \"Cities are growing rapidly, and this creates serious housing problems.\"",
+      "content_en": "## A. Present Continuous for changing trends\nUse it with get, become, increase, rise, fall, grow, change for changes happening now. It often goes with more and more, increasingly, these days, currently.\n\nIELTS example: *More and more people are working from home.*\n\n| Idea | Structure |\n|---|---|\n| Change | S + am/is/are + getting/becoming + comparative |\n| Up/down | S + is/are + rising/falling/growing |\n| Emphasis | more and more + N / increasingly + adj |\n\n**Don't say:** ✗ These days the climate gets warmer and warmer. → ✓ These days the climate is getting warmer and warmer.\n\n**Why:** the change is in progress around now → continuous.\n\n## B. Present Simple for facts and describing charts\nUse it for permanent facts and for chart verbs in the present (show, illustrate, compare, account for).\n\nIELTS example: *The pie chart shows how a typical household spends its income.*\n\n| Idea | Structure |\n|---|---|\n| Introducing a chart | The chart/table + shows/illustrates/compares... |\n| Shares | X + accounts for / makes up + % |\n| Facts | Trees absorb carbon dioxide. |\n\n**Don't say:** ✗ The table is showing the number of tourists. → ✓ The table shows the number of tourists.\n\n**Why:** what a chart \"shows\" is a fixed state → simple form.\n\n**Band tip:** In a Writing Task 2 introduction, combine both tenses: \"Cities are growing rapidly, and this creates serious housing problems.\"",
+      "high_band_examples": [
+        "Housing in major cities is becoming increasingly unaffordable for young graduates.",
+        "The line graph compares the amount of electricity generated from coal and solar power.",
+        "As technology advances, more and more employers are allowing staff to work remotely.",
+        "Agriculture still accounts for around a third of employment in Vietnam, although this share is gradually falling."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "The cost of living in Hanoi ___ higher and higher these days.",
+          "options": [
+            "is getting",
+            "get",
+            "getting",
+            "has get"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thay đổi đang diễn ra (these days, higher and higher) → is getting.",
+          "explanation_en": "A change in progress (these days, higher and higher) → is getting."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The pie chart ___ how a typical household spends its income.",
+          "options": [
+            "is showing",
+            "shows",
+            "show",
+            "showing"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Mô tả biểu đồ → thì đơn: shows.",
+          "explanation_en": "Describing a chart → simple form: shows."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Nowadays, more and more young people ___ to start their own businesses.",
+          "options": [
+            "chooses",
+            "is choosing",
+            "are choosing",
+            "choosing"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Xu hướng hiện nay, chủ ngữ số nhiều → are choosing.",
+          "explanation_en": "A current trend with a plural subject → are choosing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Trees ___ carbon dioxide from the air.",
+          "options": [
+            "are absorbing",
+            "absorbing",
+            "is absorbing",
+            "absorb"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Sự thật khoa học → hiện tại đơn.",
+          "explanation_en": "A scientific fact → Present Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Online shopping ___ increasingly popular among older people.",
+          "options": [
+            "is becoming",
+            "become",
+            "are becoming",
+            "becoming"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Xu hướng (increasingly), chủ ngữ số ít → is becoming.",
+          "explanation_en": "A trend (increasingly), singular subject → is becoming."
+        },
+        {
+          "type": "recognition",
+          "prompt": "In Vietnam, motorbikes ___ the most common form of transport.",
+          "options": [
+            "are being",
+            "are",
+            "is",
+            "being"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Sự thật lâu dài, chủ ngữ số nhiều → are.",
+          "explanation_en": "A long-term fact, plural subject → are."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Because of climate change, sea levels ___ steadily.",
+          "options": [
+            "rises",
+            "rising",
+            "are rising",
+            "is rise"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Thay đổi đang diễn ra, chủ ngữ số nhiều → are rising.",
+          "explanation_en": "An ongoing change, plural subject → are rising."
+        },
+        {
+          "type": "recognition",
+          "prompt": "According to the table, agriculture ___ for 30% of the country's jobs.",
+          "options": [
+            "is accounting",
+            "account",
+            "accounting",
+            "accounts"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Account for khi đọc số liệu → thì đơn, thêm -s.",
+          "explanation_en": "Account for when reading data → simple form with -s."
+        },
+        {
+          "type": "fill",
+          "prompt": "Currently, the world's population ___ (grow) by around 70 million people a year.",
+          "answers": [
+            "is growing"
+          ],
+          "explanation_vi": "\"Currently\" + thay đổi đang diễn ra → is growing.",
+          "explanation_en": "\"Currently\" + an ongoing change → is growing."
+        },
+        {
+          "type": "fill",
+          "prompt": "The bar chart ___ (compare) the number of students in three universities.",
+          "answers": [
+            "compares"
+          ],
+          "explanation_vi": "Mô tả biểu đồ → thì đơn.",
+          "explanation_en": "Describing a chart → simple form."
+        },
+        {
+          "type": "fill",
+          "prompt": "Life in big cities ___ (become) more and more stressful.",
+          "answers": [
+            "is becoming"
+          ],
+          "explanation_vi": "\"More and more\" chỉ xu hướng → tiếp diễn.",
+          "explanation_en": "\"More and more\" shows a trend → continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "Fast food ___ (contain) a lot of salt and sugar.",
+          "answers": [
+            "contains"
+          ],
+          "explanation_vi": "Sự thật; contain là trạng thái → thì đơn.",
+          "explanation_en": "A fact; contain is a state → simple form."
+        },
+        {
+          "type": "fill",
+          "prompt": "At present, temperatures around the world ___ (rise) faster than scientists expected.",
+          "answers": [
+            "are rising"
+          ],
+          "explanation_vi": "\"At present\" + thay đổi → are rising.",
+          "explanation_en": "\"At present\" + a change → are rising."
+        },
+        {
+          "type": "fill",
+          "prompt": "Many experts ___ (believe) that remote work will become normal.",
+          "answers": [
+            "believe"
+          ],
+          "explanation_vi": "Believe là trạng thái → thì đơn.",
+          "explanation_en": "Believe is a state → simple form."
+        },
+        {
+          "type": "fill",
+          "prompt": "Right now, traffic in my city ___ (get) worse because of the new metro construction.",
+          "answers": [
+            "is getting"
+          ],
+          "explanation_vi": "Tình hình đang xấu đi lúc này → is getting.",
+          "explanation_en": "A situation getting worse now → is getting."
+        },
+        {
+          "type": "correct",
+          "prompt": "At the moment, the economy grow quickly.",
+          "answers": [
+            "At the moment, the economy is growing quickly.",
+            "At the moment the economy is growing quickly."
+          ],
+          "explanation_vi": "Thay đổi đang diễn ra → is growing.",
+          "explanation_en": "An ongoing change → is growing."
+        },
+        {
+          "type": "correct",
+          "prompt": "The graph is illustrating changes in rice exports from 2010 to 2020.",
+          "answers": [
+            "The graph illustrates changes in rice exports from 2010 to 2020."
+          ],
+          "explanation_vi": "Mô tả biểu đồ → thì đơn.",
+          "explanation_en": "Describing a chart → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "The number of cars in Ho Chi Minh City increase every year.",
+          "answers": [
+            "The number of cars in Ho Chi Minh City increases every year.",
+            "The number of cars in Ho Chi Minh City is increasing every year."
+          ],
+          "explanation_vi": "\"The number of\" là chủ ngữ số ít → increases.",
+          "explanation_en": "\"The number of\" is a singular subject → increases."
+        },
+        {
+          "type": "correct",
+          "prompt": "Air pollution is becoming a serious problem in many Asian cities.",
+          "already_correct": true,
+          "answers": [
+            "Air pollution is becoming a serious problem in many Asian cities."
+          ],
+          "explanation_vi": "Câu đã đúng: xu hướng đang diễn ra → is becoming.",
+          "explanation_en": "Already correct: an ongoing trend → is becoming."
+        },
+        {
+          "type": "correct",
+          "prompt": "Fruit and vegetables are containing many vitamins.",
+          "answers": [
+            "Fruit and vegetables contain many vitamins."
+          ],
+          "explanation_vi": "Contain là trạng thái → thì đơn.",
+          "explanation_en": "Contain is a state → simple form."
+        },
+        {
+          "type": "correct",
+          "prompt": "These days, fewer people is buying DVDs.",
+          "answers": [
+            "These days, fewer people are buying DVDs.",
+            "These days fewer people are buying DVDs."
+          ],
+          "explanation_vi": "People là số nhiều → are buying.",
+          "explanation_en": "People is plural → are buying."
+        },
+        {
+          "type": "transform",
+          "prompt": "Prices are rising. (→ phủ định)",
+          "answers": [
+            "Prices are not rising."
+          ],
+          "explanation_vi": "Thêm not sau are.",
+          "explanation_en": "Add not after are."
+        },
+        {
+          "type": "transform",
+          "prompt": "The climate is changing quickly. (→ câu hỏi)",
+          "answers": [
+            "Is the climate changing quickly?"
+          ],
+          "explanation_vi": "Đưa is lên trước chủ ngữ.",
+          "explanation_en": "Move is before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "Cities are crowded. (→ nói xu hướng: dùng 'get' + 'more and more')",
+          "answers": [
+            "Cities are getting more and more crowded."
+          ],
+          "explanation_vi": "Xu hướng → are getting + more and more + adj.",
+          "explanation_en": "A trend → are getting + more and more + adj."
+        },
+        {
+          "type": "transform",
+          "prompt": "The chart shows sales figures. (→ câu hỏi)",
+          "answers": [
+            "Does the chart show sales figures?"
+          ],
+          "explanation_vi": "Câu hỏi thì đơn → Does + S + V?",
+          "explanation_en": "Present Simple question → Does + S + V?"
+        },
+        {
+          "type": "transform",
+          "prompt": "Electric cars are popular. (→ nói xu hướng: dùng 'become' + 'increasingly')",
+          "answers": [
+            "Electric cars are becoming increasingly popular."
+          ],
+          "explanation_vi": "Xu hướng → are becoming increasingly + adj.",
+          "explanation_en": "A trend → are becoming increasingly + adj."
+        },
+        {
+          "type": "transform",
+          "prompt": "Young people are buying fewer newspapers. (→ câu hỏi)",
+          "answers": [
+            "Are young people buying fewer newspapers?"
+          ],
+          "explanation_vi": "Đưa are lên trước chủ ngữ.",
+          "explanation_en": "Move are before the subject."
+        }
+      ],
+      "check": {
+        "prompt": "These days, more students ___ online courses.",
+        "options": [
+          "takes",
+          "are taking",
+          "is taking",
+          "taken"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,977 @@
+{
+  "slug": "present-perfect",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Present Perfect or Past Simple?",
+      "name_vi": "Hiện tại hoàn thành hay quá khứ đơn?",
+      "focus": "Dùng Present Perfect cho trải nghiệm và kết quả còn liên quan tới hiện tại (không nói thời điểm); dùng Past Simple khi có thời điểm đã kết thúc.",
+      "content_vi": "## A. Present Perfect: trải nghiệm và kết quả đến bây giờ\nDùng khi nói trải nghiệm trong đời, hoặc việc trong quá khứ có kết quả còn ở hiện tại, không nói rõ thời điểm.\n\nVí dụ IELTS: *I have visited Singapore twice, so I know the city quite well.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + have/has + V3 |\n| Phủ định | S + have/has + not + V3 |\n| Câu hỏi | Have/Has + S + (ever) + V3? |\n\n**Không nói:** ✗ She has went abroad. → ✓ She has gone abroad.\n\n**Vì sao:** sau have/has dùng V3 (gone), không dùng V2 (went).\n\n## B. Present Perfect hay Past Simple?\nCó thời điểm đã kết thúc (yesterday, in 2019, ago, last year, when...?) → Past Simple. Không nói thời điểm, hoặc tính đến nay → Present Perfect.\n\nVí dụ IELTS: *I've been to Japan once. I went there in 2019 for a conference.*\n\n| Tình huống | Thì |\n|---|---|\n| Trải nghiệm, không nói khi nào | Present Perfect |\n| Kết quả còn thấy bây giờ | Present Perfect |\n| Có thời điểm đã xong | Past Simple |\n| Hỏi When...? | Past Simple |\n\n**Không nói:** ✗ I have finished university in 2020. → ✓ I finished university in 2020.\n\n**Vì sao:** \"in 2020\" là thời điểm đã kết thúc → Past Simple.\n\n**Mẹo lấy band:** Speaking: mở ý bằng Present Perfect (\"I've tried many sports\"), rồi kể chi tiết bằng Past Simple (\"Last year I joined a running club\").",
+      "content_en": "## A. Present Perfect: experience and results up to now\nUse it for life experiences, or past actions with a result now, when you do not say when.\n\nIELTS example: *I have visited Singapore twice, so I know the city quite well.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + have/has + V3 |\n| Negative | S + have/has + not + V3 |\n| Question | Have/Has + S + (ever) + V3? |\n\n**Don't say:** ✗ She has went abroad. → ✓ She has gone abroad.\n\n**Why:** after have/has use V3 (gone), not V2 (went).\n\n## B. Present Perfect or Past Simple?\nA finished time (yesterday, in 2019, ago, last year, when...?) → Past Simple. No time, or up to now → Present Perfect.\n\nIELTS example: *I've been to Japan once. I went there in 2019 for a conference.*\n\n| Situation | Tense |\n|---|---|\n| Experience, time not stated | Present Perfect |\n| Result visible now | Present Perfect |\n| Finished time stated | Past Simple |\n| Asking When...? | Past Simple |\n\n**Don't say:** ✗ I have finished university in 2020. → ✓ I finished university in 2020.\n\n**Why:** \"in 2020\" is a finished time → Past Simple.\n\n**Band tip:** In Speaking, open with the Present Perfect (\"I've tried many sports\"), then give details in the Past Simple (\"Last year I joined a running club\").",
+      "high_band_examples": [
+        "I have travelled to several Southeast Asian countries, but the trip that impressed me most was to Myanmar in 2018.",
+        "The government has banned single-use plastic bags in supermarkets, so most shoppers now bring their own.",
+        "I've never lived abroad, although I spent three months in Korea on an exchange programme.",
+        "Smartphones have transformed the way we communicate, and few people can imagine life without them."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I ___ to Thailand twice, but I've never been to Laos.",
+          "options": [
+            "have been",
+            "go",
+            "was",
+            "am"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Trải nghiệm, không nói thời điểm → have been.",
+          "explanation_en": "An experience with no time stated → have been."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She ___ her degree in 2021.",
+          "options": [
+            "has finished",
+            "finished",
+            "has finish",
+            "finishes"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Có năm đã qua (in 2021) → quá khứ đơn.",
+          "explanation_en": "A finished year (in 2021) → Past Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you ever tried street food in Bangkok?",
+          "options": [
+            "Did",
+            "Do",
+            "Have",
+            "Were"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Hỏi trải nghiệm với ever + V3 → Have.",
+          "explanation_en": "Asking about experience with ever + V3 → Have."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The government ___ a new road, so the journey is much shorter now.",
+          "options": [
+            "builds",
+            "has build",
+            "was building",
+            "has built"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Kết quả còn thấy bây giờ → has + V3 (built).",
+          "explanation_en": "A result visible now → has + V3 (built)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My brother ___ abroad three years ago.",
+          "options": [
+            "moved",
+            "has moved",
+            "has been moving",
+            "moves"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "\"Ago\" → quá khứ đơn.",
+          "explanation_en": "\"Ago\" → Past Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "This is the best book I ___ ever read.",
+          "options": [
+            "did",
+            "have",
+            "had",
+            "was"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "The best... I have ever + V3.",
+          "explanation_en": "The best... I have ever + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "When ___ you start learning English?",
+          "options": [
+            "have",
+            "has",
+            "did",
+            "were"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Hỏi When...? → quá khứ đơn: did.",
+          "explanation_en": "When...? questions → Past Simple: did."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It's the third time I ___ this film.",
+          "options": [
+            "see",
+            "saw",
+            "was seeing",
+            "have seen"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "It's the first/second/third time + Present Perfect.",
+          "explanation_en": "It's the first/second/third time + Present Perfect."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (visit) Ha Long Bay twice.",
+          "answers": [
+            "have visited"
+          ],
+          "explanation_vi": "Trải nghiệm, đếm số lần → have + V3.",
+          "explanation_en": "Experience, counting times → have + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (go) to Phu Quoc last December.",
+          "answers": [
+            "went"
+          ],
+          "explanation_vi": "\"Last December\" → quá khứ đơn.",
+          "explanation_en": "\"Last December\" → Past Simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (you/ever/work) in a team with people from other countries?",
+          "answers": [
+            "Have you ever worked"
+          ],
+          "explanation_vi": "Hỏi trải nghiệm → Have + S + ever + V3?",
+          "explanation_en": "Asking about experience → Have + S + ever + V3?"
+        },
+        {
+          "type": "fill",
+          "prompt": "My city ___ (change) a lot; there are many new buildings now.",
+          "answers": [
+            "has changed"
+          ],
+          "explanation_vi": "Kết quả thấy bây giờ → has + V3.",
+          "explanation_en": "A result visible now → has + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (never/eat) durian; I'm too scared of the smell.",
+          "answers": [
+            "have never eaten"
+          ],
+          "explanation_vi": "Chưa từng (trải nghiệm) → have never + V3.",
+          "explanation_en": "No experience → have never + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (start) her business two years ago.",
+          "answers": [
+            "started"
+          ],
+          "explanation_vi": "\"Ago\" → quá khứ đơn.",
+          "explanation_en": "\"Ago\" → Past Simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "The company ___ (lose) a lot of customers, so it needs a new strategy.",
+          "answers": [
+            "has lost"
+          ],
+          "explanation_vi": "Kết quả ảnh hưởng hiện tại → has + V3.",
+          "explanation_en": "A result affecting now → has + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "I have seen that film last week.",
+          "answers": [
+            "I saw that film last week."
+          ],
+          "explanation_vi": "\"Last week\" → quá khứ đơn.",
+          "explanation_en": "\"Last week\" → Past Simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "He has wrote three books about climate change.",
+          "answers": [
+            "He has written three books about climate change."
+          ],
+          "explanation_vi": "Sau has dùng V3: written.",
+          "explanation_en": "After has, use V3: written."
+        },
+        {
+          "type": "correct",
+          "prompt": "Have you ever went to Australia?",
+          "answers": [
+            "Have you ever been to Australia?"
+          ],
+          "explanation_vi": "Sau have dùng V3; trải nghiệm đi đâu → been to.",
+          "explanation_en": "After have, use V3; for travel experience → been to."
+        },
+        {
+          "type": "correct",
+          "prompt": "The number of tourists has increased, so hotels are full.",
+          "already_correct": true,
+          "answers": [
+            "The number of tourists has increased, so hotels are full."
+          ],
+          "explanation_vi": "Câu đã đúng: kết quả còn thấy bây giờ → has + V3.",
+          "explanation_en": "Already correct: a result visible now → has + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "When have you graduated from university?",
+          "answers": [
+            "When did you graduate from university?"
+          ],
+          "explanation_vi": "Hỏi When...? → quá khứ đơn.",
+          "explanation_en": "When...? questions → Past Simple."
+        },
+        {
+          "type": "correct",
+          "prompt": "I never have been to a music festival.",
+          "answers": [
+            "I have never been to a music festival."
+          ],
+          "explanation_vi": "Never đứng giữa have và V3.",
+          "explanation_en": "Never goes between have and V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "She has visited Japan. (→ phủ định)",
+          "answers": [
+            "She has not visited Japan."
+          ],
+          "explanation_vi": "Thêm not sau has.",
+          "explanation_en": "Add not after has."
+        },
+        {
+          "type": "transform",
+          "prompt": "You have met the new manager. (→ câu hỏi)",
+          "answers": [
+            "Have you met the new manager?"
+          ],
+          "explanation_vi": "Đưa have lên trước chủ ngữ.",
+          "explanation_en": "Move have before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "I lost my wallet. (→ hiện tại hoàn thành, nhấn mạnh kết quả bây giờ)",
+          "answers": [
+            "I have lost my wallet."
+          ],
+          "explanation_vi": "Kết quả bây giờ → have + V3 (lost).",
+          "explanation_en": "A result now → have + V3 (lost)."
+        },
+        {
+          "type": "transform",
+          "prompt": "They have opened a new library. (→ thêm 'last month', đổi thì cho hợp)",
+          "answers": [
+            "They opened a new library last month.",
+            "Last month, they opened a new library.",
+            "Last month they opened a new library."
+          ],
+          "explanation_vi": "\"Last month\" → quá khứ đơn.",
+          "explanation_en": "\"Last month\" → Past Simple."
+        },
+        {
+          "type": "transform",
+          "prompt": "He has eaten pho. (→ câu hỏi với 'ever')",
+          "answers": [
+            "Has he ever eaten pho?"
+          ],
+          "explanation_vi": "Has + S + ever + V3?",
+          "explanation_en": "Has + S + ever + V3?"
+        },
+        {
+          "type": "transform",
+          "prompt": "I went to Singapore in 2019. (→ bỏ 'in 2019', dùng 'have been to')",
+          "answers": [
+            "I have been to Singapore."
+          ],
+          "explanation_vi": "Không nói thời điểm → Present Perfect.",
+          "explanation_en": "No time stated → Present Perfect."
+        }
+      ],
+      "check": {
+        "prompt": "I ___ my phone yesterday, but I found it this morning.",
+        "options": [
+          "have lost",
+          "lost",
+          "lose",
+          "have lose"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "For, since and Present Perfect Continuous",
+      "name_vi": "For, since và hiện tại hoàn thành tiếp diễn",
+      "focus": "Dùng Present Perfect (Continuous) với for/since để nói việc bắt đầu trong quá khứ và vẫn kéo dài đến nay.",
+      "content_vi": "## A. For và since với Present Perfect\nViệc bắt đầu trong quá khứ và vẫn còn đến nay → Present Perfect. For + khoảng thời gian; since + mốc thời gian.\n\nVí dụ IELTS: *I have lived in Hanoi since 2018, so I know the city well.*\n\n| Từ | Đi với | Ví dụ |\n|---|---|---|\n| for | khoảng thời gian | for six years, for a long time |\n| since | mốc thời gian | since 2018, since I was a child |\n| How long...? | hỏi bao lâu | How long have you lived here? |\n\n**Không nói:** ✗ I live here since 2018. → ✓ I have lived here since 2018.\n\n**Vì sao:** việc bắt đầu từ quá khứ và kéo dài đến nay → Present Perfect, không dùng Present Simple.\n\n## B. Present Perfect Continuous: nhấn mạnh hoạt động kéo dài\nHave/has been + V-ing nhấn mạnh việc làm liên tục đến nay. Động từ trạng thái (know, have, believe) vẫn dùng Present Perfect đơn.\n\nVí dụ IELTS: *I have been studying English for five years, but I still find writing difficult.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | S + have/has been + V-ing |\n| Phủ định | S + have/has not been + V-ing |\n| Câu hỏi | How long + have/has + S + been + V-ing? |\n\n**Không nói:** ✗ I have been knowing him since 2010. → ✓ I have known him since 2010.\n\n**Vì sao:** know là động từ trạng thái → không dùng V-ing.\n\n**Mẹo lấy band:** Speaking Part 1 \"How long have you lived there?\" → \"I've been living there for about ten years, since my family moved from Nam Dinh.\"",
+      "content_en": "## A. For and since with the Present Perfect\nAn action that started in the past and continues now → Present Perfect. For + a period; since + a starting point.\n\nIELTS example: *I have lived in Hanoi since 2018, so I know the city well.*\n\n| Word | Used with | Example |\n|---|---|---|\n| for | a period of time | for six years, for a long time |\n| since | a starting point | since 2018, since I was a child |\n| How long...? | asking about duration | How long have you lived here? |\n\n**Don't say:** ✗ I live here since 2018. → ✓ I have lived here since 2018.\n\n**Why:** it started in the past and continues now → Present Perfect, not Present Simple.\n\n## B. Present Perfect Continuous: stressing a continuing activity\nHave/has been + V-ing stresses an activity that has gone on up to now. State verbs (know, have, believe) keep the simple Present Perfect.\n\nIELTS example: *I have been studying English for five years, but I still find writing difficult.*\n\n| Form | Structure |\n|---|---|\n| Positive | S + have/has been + V-ing |\n| Negative | S + have/has not been + V-ing |\n| Question | How long + have/has + S + been + V-ing? |\n\n**Don't say:** ✗ I have been knowing him since 2010. → ✓ I have known him since 2010.\n\n**Why:** know is a state verb → no -ing form.\n\n**Band tip:** For Speaking Part 1 \"How long have you lived there?\" → \"I've been living there for about ten years, since my family moved from Nam Dinh.\"",
+      "high_band_examples": [
+        "I have been working in marketing for nearly six years, and I have managed my own team since last spring.",
+        "Air quality in Hanoi has been deteriorating for over a decade, mainly because of traffic and construction.",
+        "Since the pandemic began, many companies have allowed their employees to work from home.",
+        "My best friend and I have known each other since primary school, so she understands me better than anyone."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I have worked here ___ 2019.",
+          "options": [
+            "since",
+            "for",
+            "from",
+            "in"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "2019 là mốc thời gian → since.",
+          "explanation_en": "2019 is a starting point → since."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She has been learning the piano ___ six years.",
+          "options": [
+            "since",
+            "for",
+            "during",
+            "ago"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Six years là khoảng thời gian → for.",
+          "explanation_en": "Six years is a period → for."
+        },
+        {
+          "type": "recognition",
+          "prompt": "How long ___ you known your best friend?",
+          "options": [
+            "do",
+            "did",
+            "have",
+            "are"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "How long + have + S + V3 (kéo dài đến nay).",
+          "explanation_en": "How long + have + S + V3 (up to now)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "They ___ for the bus for 40 minutes, and it still hasn't come.",
+          "options": [
+            "wait",
+            "waited",
+            "are waiting",
+            "have been waiting"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Hoạt động kéo dài đến nay với for → have been + V-ing.",
+          "explanation_en": "An activity continuing up to now with for → have been + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My family ___ in this neighbourhood since I was born.",
+          "options": [
+            "has lived",
+            "lives",
+            "lived",
+            "is living"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Since + mốc, kéo dài đến nay → has lived.",
+          "explanation_en": "Since + starting point, continuing now → has lived."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He ___ his car since last year.",
+          "options": [
+            "has been having",
+            "has had",
+            "have had",
+            "has"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Have (sở hữu) là trạng thái → has had, không dùng V-ing.",
+          "explanation_en": "Have (own) is a state → has had, no -ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ for this exam for three months, and I still have a lot to learn.",
+          "options": [
+            "prepare",
+            "prepared",
+            "have been preparing",
+            "was preparing"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Việc vẫn đang tiếp tục → have been + V-ing.",
+          "explanation_en": "Still continuing → have been + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It ___ since this morning, so the streets are flooded.",
+          "options": [
+            "rains",
+            "rained",
+            "is raining",
+            "has been raining"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Since + mốc, mưa kéo dài đến nay → has been raining.",
+          "explanation_en": "Since + starting point, rain continuing → has been raining."
+        },
+        {
+          "type": "fill",
+          "prompt": "I have studied English ___ (for/since) I was ten.",
+          "answers": [
+            "since"
+          ],
+          "explanation_vi": "\"I was ten\" là mốc → since.",
+          "explanation_en": "\"I was ten\" is a starting point → since."
+        },
+        {
+          "type": "fill",
+          "prompt": "We have lived in this flat ___ (for/since) five years.",
+          "answers": [
+            "for"
+          ],
+          "explanation_vi": "Five years là khoảng thời gian → for.",
+          "explanation_en": "Five years is a period → for."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (work) for the same company since 2015.",
+          "answers": [
+            "has worked",
+            "has been working"
+          ],
+          "explanation_vi": "Since + mốc → has worked / has been working.",
+          "explanation_en": "Since + starting point → has worked / has been working."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (know) my roommate for two years.",
+          "answers": [
+            "have known"
+          ],
+          "explanation_vi": "Know là trạng thái → have known.",
+          "explanation_en": "Know is a state → have known."
+        },
+        {
+          "type": "fill",
+          "prompt": "How long ___ (you/learn) English?",
+          "answers": [
+            "have you been learning",
+            "have you learned",
+            "have you learnt"
+          ],
+          "explanation_vi": "How long + have + S + been + V-ing / V3?",
+          "explanation_en": "How long + have + S + been + V-ing / V3?"
+        },
+        {
+          "type": "fill",
+          "prompt": "Air quality in the city ___ (get) worse since 2010.",
+          "answers": [
+            "has got",
+            "has gotten",
+            "has been getting"
+          ],
+          "explanation_vi": "Since 2010, thay đổi kéo dài đến nay → has got / has been getting.",
+          "explanation_en": "Since 2010, a change up to now → has got / has been getting."
+        },
+        {
+          "type": "fill",
+          "prompt": "You look tired. ___ (you/work) all night?",
+          "answers": [
+            "Have you been working"
+          ],
+          "explanation_vi": "Hoạt động kéo dài vừa xong, còn thấy dấu hiệu → have been + V-ing.",
+          "explanation_en": "A long activity with visible signs now → have been + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am living in Ho Chi Minh City since 2017.",
+          "answers": [
+            "I have lived in Ho Chi Minh City since 2017.",
+            "I have been living in Ho Chi Minh City since 2017."
+          ],
+          "explanation_vi": "Since + mốc → Present Perfect, không dùng hiện tại tiếp diễn.",
+          "explanation_en": "Since + starting point → Present Perfect, not Present Continuous."
+        },
+        {
+          "type": "correct",
+          "prompt": "She has been working here since three years.",
+          "answers": [
+            "She has been working here for three years."
+          ],
+          "explanation_vi": "Three years là khoảng thời gian → for.",
+          "explanation_en": "Three years is a period → for."
+        },
+        {
+          "type": "correct",
+          "prompt": "How long do you study at this university?",
+          "answers": [
+            "How long have you studied at this university?",
+            "How long have you been studying at this university?"
+          ],
+          "explanation_vi": "Hỏi kéo dài đến nay → How long have you...?",
+          "explanation_en": "Asking about duration up to now → How long have you...?"
+        },
+        {
+          "type": "correct",
+          "prompt": "I have been knowing my teacher for a long time.",
+          "answers": [
+            "I have known my teacher for a long time."
+          ],
+          "explanation_vi": "Know là trạng thái → have known.",
+          "explanation_en": "Know is a state → have known."
+        },
+        {
+          "type": "correct",
+          "prompt": "Prices have risen steadily since 2020.",
+          "already_correct": true,
+          "answers": [
+            "Prices have risen steadily since 2020."
+          ],
+          "explanation_vi": "Câu đã đúng: since + mốc → Present Perfect.",
+          "explanation_en": "Already correct: since + starting point → Present Perfect."
+        },
+        {
+          "type": "correct",
+          "prompt": "They have been waited for the results for weeks.",
+          "answers": [
+            "They have been waiting for the results for weeks."
+          ],
+          "explanation_vi": "Have been + V-ing.",
+          "explanation_en": "Have been + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "I started working here in 2020. I still work here. (→ dùng 'since')",
+          "answers": [
+            "I have worked here since 2020.",
+            "I have been working here since 2020."
+          ],
+          "explanation_vi": "Bắt đầu năm 2020, vẫn còn → have worked / have been working + since.",
+          "explanation_en": "Started in 2020, still true → have worked / have been working + since."
+        },
+        {
+          "type": "transform",
+          "prompt": "She began learning Korean two years ago. She is still learning it. (→ dùng 'for')",
+          "answers": [
+            "She has been learning Korean for two years.",
+            "She has learned Korean for two years.",
+            "She has learnt Korean for two years."
+          ],
+          "explanation_vi": "Two years là khoảng → for; vẫn tiếp tục → has been + V-ing.",
+          "explanation_en": "Two years is a period → for; still going → has been + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "You have lived here for a long time. (→ câu hỏi 'How long')",
+          "answers": [
+            "How long have you lived here?",
+            "How long have you been living here?"
+          ],
+          "explanation_vi": "How long + have + S + V3?",
+          "explanation_en": "How long + have + S + V3?"
+        },
+        {
+          "type": "transform",
+          "prompt": "He has been playing football since this morning. (→ phủ định)",
+          "answers": [
+            "He has not been playing football since this morning."
+          ],
+          "explanation_vi": "Thêm not sau has.",
+          "explanation_en": "Add not after has."
+        },
+        {
+          "type": "transform",
+          "prompt": "We met ten years ago and we are still friends. (→ dùng 'know each other' và 'for')",
+          "answers": [
+            "We have known each other for ten years."
+          ],
+          "explanation_vi": "Know là trạng thái → have known + for.",
+          "explanation_en": "Know is a state → have known + for."
+        },
+        {
+          "type": "transform",
+          "prompt": "It has rained all day. (→ hiện tại hoàn thành tiếp diễn)",
+          "answers": [
+            "It has been raining all day."
+          ],
+          "explanation_vi": "Has been + V-ing nhấn mạnh việc kéo dài.",
+          "explanation_en": "Has been + V-ing stresses the duration."
+        }
+      ],
+      "check": {
+        "prompt": "My sister has been a doctor ___ 2015.",
+        "options": [
+          "for",
+          "since",
+          "ago",
+          "from"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "3",
+      "name_en": "Just, already, yet and recent changes",
+      "name_vi": "Just, already, yet và thay đổi gần đây",
+      "focus": "Dùng Present Perfect với just, already, yet, ever, never và các cụm recently, so far, in recent years để nói việc vừa xảy ra hoặc thay đổi tính đến nay.",
+      "content_vi": "## A. Just, already, yet, ever, never\nPresent Perfect hay đi với các từ này để nói việc vừa xảy ra hoặc tính đến nay.\n\nVí dụ IELTS: *I've just finished my essay, but I haven't checked it yet.*\n\n| Từ | Nghĩa | Vị trí |\n|---|---|---|\n| just | vừa mới | have just + V3 |\n| already | đã rồi (sớm hơn mong đợi) | have already + V3 |\n| yet | chưa / đã ... chưa | cuối câu phủ định, câu hỏi |\n| ever / never | từng / chưa từng | have ever/never + V3 |\n\n**Không nói:** ✗ I haven't finished my homework already. → ✓ I haven't finished my homework yet.\n\n**Vì sao:** câu phủ định dùng yet, không dùng already.\n\n## B. Thay đổi gần đây: recently, so far, in recent years\nDùng Present Perfect với các cụm chỉ giai đoạn kéo dài đến nay. Rất hữu ích cho Writing Task 2 và biểu đồ có số liệu đến hiện tại.\n\nVí dụ IELTS: *In recent years, the number of electric motorbikes has increased dramatically.*\n\n| Cụm | Ví dụ |\n|---|---|\n| in recent years | In recent years, prices have risen. |\n| over the past ten years | Over the past ten years, the city has grown. |\n| so far | So far, we have planted 500 trees. |\n| recently | Air quality has improved recently. |\n\n**Không nói:** ✗ Over the past decade, the city grows rapidly. → ✓ Over the past decade, the city has grown rapidly.\n\n**Vì sao:** giai đoạn kéo dài đến nay → Present Perfect.\n\n**Mẹo lấy band:** Mở bài Writing Task 2 bằng \"In recent years, + Present Perfect\" để giới thiệu vấn đề tự nhiên.",
+      "content_en": "## A. Just, already, yet, ever, never\nThe Present Perfect often goes with these words to talk about recent actions or things up to now.\n\nIELTS example: *I've just finished my essay, but I haven't checked it yet.*\n\n| Word | Meaning | Position |\n|---|---|---|\n| just | a very short time ago | have just + V3 |\n| already | sooner than expected | have already + V3 |\n| yet | up to now (not / ?) | end of negatives and questions |\n| ever / never | at any time / at no time | have ever/never + V3 |\n\n**Don't say:** ✗ I haven't finished my homework already. → ✓ I haven't finished my homework yet.\n\n**Why:** negatives use yet, not already.\n\n## B. Recent changes: recently, so far, in recent years\nUse the Present Perfect with phrases for a period up to now. Very useful for Writing Task 2 and for charts with data up to the present.\n\nIELTS example: *In recent years, the number of electric motorbikes has increased dramatically.*\n\n| Phrase | Example |\n|---|---|\n| in recent years | In recent years, prices have risen. |\n| over the past ten years | Over the past ten years, the city has grown. |\n| so far | So far, we have planted 500 trees. |\n| recently | Air quality has improved recently. |\n\n**Don't say:** ✗ Over the past decade, the city grows rapidly. → ✓ Over the past decade, the city has grown rapidly.\n\n**Why:** a period up to now → Present Perfect.\n\n**Band tip:** Open a Writing Task 2 essay with \"In recent years, + Present Perfect\" to introduce the issue naturally.",
+      "high_band_examples": [
+        "In recent years, online learning has become a genuine alternative to traditional classroom teaching.",
+        "Over the past decade, the proportion of renewable energy in Vietnam has risen considerably.",
+        "So far, the new metro line has reduced commuting times, but it has not yet solved the city's traffic problem.",
+        "I've just started a new job, so I haven't had time to think about further study yet."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I've ___ finished my presentation — you can read it now.",
+          "options": [
+            "just",
+            "yet",
+            "ever",
+            "since"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Vừa mới xong → have just + V3.",
+          "explanation_en": "Finished a moment ago → have just + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I haven't finished the report ___.",
+          "options": [
+            "already",
+            "yet",
+            "just",
+            "ever"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Câu phủ định → yet ở cuối câu.",
+          "explanation_en": "Negative → yet at the end."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Over the past ten years, the number of tourists ___ dramatically.",
+          "options": [
+            "increases",
+            "increased",
+            "has increased",
+            "is increasing"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Giai đoạn kéo dài đến nay → has + V3.",
+          "explanation_en": "A period up to now → has + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "So far this year, the company ___ three new branches.",
+          "options": [
+            "opens",
+            "opened",
+            "is opening",
+            "has opened"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "\"So far\" → Present Perfect.",
+          "explanation_en": "\"So far\" → Present Perfect."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She has ___ been to a concert; she says it's too noisy.",
+          "options": [
+            "never",
+            "yet",
+            "ever",
+            "already"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Chưa từng → has never + V3.",
+          "explanation_en": "Not at any time → has never + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Don't worry about the tickets; I've ___ booked them.",
+          "options": [
+            "yet",
+            "already",
+            "ever",
+            "since"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Đã làm rồi → have already + V3.",
+          "explanation_en": "Done before now → have already + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "In recent years, online shopping ___ more popular.",
+          "options": [
+            "became",
+            "becomes",
+            "has become",
+            "become"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "\"In recent years\" → has + V3.",
+          "explanation_en": "\"In recent years\" → has + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Has the manager replied to your email ___?",
+          "options": [
+            "just",
+            "ever",
+            "since",
+            "yet"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Câu hỏi \"đã... chưa\" → yet ở cuối câu.",
+          "explanation_en": "\"Has it happened?\" question → yet at the end."
+        },
+        {
+          "type": "fill",
+          "prompt": "The meeting ___ (just/start), so please be quiet.",
+          "answers": [
+            "has just started"
+          ],
+          "explanation_vi": "Vừa mới bắt đầu → has just + V3.",
+          "explanation_en": "Started a moment ago → has just + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (not/decide) where to study yet.",
+          "answers": [
+            "have not decided"
+          ],
+          "explanation_vi": "Phủ định với yet → have not + V3.",
+          "explanation_en": "Negative with yet → have not + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "In recent years, many young people ___ (move) to big cities for work.",
+          "answers": [
+            "have moved"
+          ],
+          "explanation_vi": "\"In recent years\" → have + V3.",
+          "explanation_en": "\"In recent years\" → have + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (you/finish) your essay yet?",
+          "answers": [
+            "Have you finished"
+          ],
+          "explanation_vi": "Câu hỏi với yet → Have + S + V3?",
+          "explanation_en": "Question with yet → Have + S + V3?"
+        },
+        {
+          "type": "fill",
+          "prompt": "So far, the government ___ (plant) over a million trees.",
+          "answers": [
+            "has planted"
+          ],
+          "explanation_vi": "\"So far\" → has + V3.",
+          "explanation_en": "\"So far\" → has + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (already/pay) the bill, so we can leave.",
+          "answers": [
+            "have already paid"
+          ],
+          "explanation_vi": "Already đứng giữa have và V3.",
+          "explanation_en": "Already goes between have and V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Recently, air pollution ___ (become) a major concern in Hanoi.",
+          "answers": [
+            "has become"
+          ],
+          "explanation_vi": "\"Recently\" + thay đổi đến nay → has become.",
+          "explanation_en": "\"Recently\" + a change up to now → has become."
+        },
+        {
+          "type": "correct",
+          "prompt": "I haven't finished my homework already.",
+          "answers": [
+            "I haven't finished my homework yet."
+          ],
+          "explanation_vi": "Câu phủ định dùng yet.",
+          "explanation_en": "Negatives use yet."
+        },
+        {
+          "type": "correct",
+          "prompt": "She has just went out.",
+          "answers": [
+            "She has just gone out."
+          ],
+          "explanation_vi": "Sau has dùng V3: gone.",
+          "explanation_en": "After has, use V3: gone."
+        },
+        {
+          "type": "correct",
+          "prompt": "Over the last decade, the city grows very fast.",
+          "answers": [
+            "Over the last decade, the city has grown very fast.",
+            "Over the last decade the city has grown very fast."
+          ],
+          "explanation_vi": "Giai đoạn kéo dài đến nay → has + V3.",
+          "explanation_en": "A period up to now → has + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "Have you ever been to Singapore?",
+          "already_correct": true,
+          "answers": [
+            "Have you ever been to Singapore?"
+          ],
+          "explanation_vi": "Câu đã đúng: hỏi trải nghiệm → Have you ever + V3?",
+          "explanation_en": "Already correct: asking about experience → Have you ever + V3?"
+        },
+        {
+          "type": "correct",
+          "prompt": "I already have sent the application.",
+          "answers": [
+            "I have already sent the application.",
+            "I have sent the application already."
+          ],
+          "explanation_vi": "Already đứng sau have, trước V3.",
+          "explanation_en": "Already goes after have, before V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "So far, we visit five universities.",
+          "answers": [
+            "So far, we have visited five universities.",
+            "So far we have visited five universities."
+          ],
+          "explanation_vi": "\"So far\" → have + V3.",
+          "explanation_en": "\"So far\" → have + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have finished the task. (→ thêm 'just')",
+          "answers": [
+            "I have just finished the task."
+          ],
+          "explanation_vi": "Just đứng giữa have và V3.",
+          "explanation_en": "Just goes between have and V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "They have arrived. (→ phủ định với 'yet')",
+          "answers": [
+            "They have not arrived yet."
+          ],
+          "explanation_vi": "Have not + V3 + yet.",
+          "explanation_en": "Have not + V3 + yet."
+        },
+        {
+          "type": "transform",
+          "prompt": "She has paid the fees. (→ câu hỏi với 'yet')",
+          "answers": [
+            "Has she paid the fees yet?"
+          ],
+          "explanation_vi": "Has + S + V3 + yet?",
+          "explanation_en": "Has + S + V3 + yet?"
+        },
+        {
+          "type": "transform",
+          "prompt": "House prices rose a lot, and they are still high. (→ bắt đầu bằng 'In recent years')",
+          "answers": [
+            "In recent years, house prices have risen a lot.",
+            "In recent years house prices have risen a lot."
+          ],
+          "explanation_vi": "\"In recent years\" → have + V3 (risen).",
+          "explanation_en": "\"In recent years\" → have + V3 (risen)."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have booked the hotel. (→ thêm 'already')",
+          "answers": [
+            "I have already booked the hotel.",
+            "I have booked the hotel already."
+          ],
+          "explanation_vi": "Already thường đứng giữa have và V3.",
+          "explanation_en": "Already usually goes between have and V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have never tried bungee jumping. (→ câu hỏi với 'ever', chủ ngữ 'you')",
+          "answers": [
+            "Have you ever tried bungee jumping?"
+          ],
+          "explanation_vi": "Have + S + ever + V3?",
+          "explanation_en": "Have + S + ever + V3?"
+        }
+      ],
+      "check": {
+        "prompt": "We haven't received the results ___.",
+        "options": [
+          "already",
+          "just",
+          "yet",
+          "ever"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

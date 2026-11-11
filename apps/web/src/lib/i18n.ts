@@ -1,4 +1,8 @@
 import { validationMessages } from "@exam-prep/shared";
+import { dictationMessages } from "./i18n-s3/dictation";
+import { grammarMessages } from "./i18n-s3/grammar";
+import { s3SharedMessages } from "./i18n-s3/shared";
+import { vocabMessages } from "./i18n-s3/vocab";
 
 export type Locale = "vi" | "en";
 
@@ -7,6 +11,10 @@ export const toLocale = (v: string): Locale => (v === "en" ? "en" : "vi");
 const dict = {
   vi: {
     ...validationMessages.vi,
+    ...s3SharedMessages.vi,
+    ...vocabMessages.vi,
+    ...grammarMessages.vi,
+    ...dictationMessages.vi,
     comingSoon: "Sắp có",
     comingSoonDesc: "Tính năng này đang được xây dựng.",
     ieltsHighlight: "Tô sáng",
@@ -400,6 +408,10 @@ const dict = {
   },
   en: {
     ...validationMessages.en,
+    ...s3SharedMessages.en,
+    ...vocabMessages.en,
+    ...grammarMessages.en,
+    ...dictationMessages.en,
     comingSoon: "Coming soon",
     comingSoonDesc: "This feature is under construction.",
     ieltsHighlight: "Highlight",

@@ -1,0 +1,648 @@
+{
+  "slug": "adj-adv",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Adjective or adverb?",
+      "name_vi": "Tính từ hay trạng từ?",
+      "focus": "Dùng tính từ cho danh từ và sau động từ nối (be, look, feel); dùng trạng từ cho động từ và tính từ; nhớ good → well, hard, fast.",
+      "content_vi": "## A. Tính từ hay trạng từ?\n\n**Tính từ** mô tả danh từ và đứng sau động từ nối (*be, look, feel, seem, become, taste*). **Trạng từ** mô tả động từ hoặc tính từ khác, thường là tính từ + *-ly*.\n\nVí dụ IELTS: *There was a rapid increase in car ownership. Car ownership increased rapidly.*\n\n| Bổ nghĩa cho | Dùng | Ví dụ |\n|---|---|---|\n| danh từ | tính từ | a rapid increase |\n| động từ | trạng từ | increased rapidly |\n| tính từ | trạng từ | extremely important |\n| sau be / look / feel | tính từ | The city looks beautiful. |\n\n**Không nói:** ✗ The number of users rose quick. → ✓ The number of users rose quickly.\n\n**Vì sao:** *Rose* là động từ nên cần trạng từ.\n\n## B. Trạng từ đặc biệt\n\nMột số từ không theo quy tắc *-ly*: *good → well*, *fast → fast*, *hard → hard*. Chú ý: *hardly* = \"hầu như không\", *lately* = \"gần đây\", nghĩa khác hẳn.\n\nVí dụ IELTS: *My sister studies hard and speaks English well.*\n\n| Tính từ | Trạng từ | Bẫy |\n|---|---|---|\n| good | well | ✗ speak good |\n| hard | hard | hardly = hầu như không |\n| fast | fast | ✗ fastly |\n| late | late | lately = gần đây |\n\n**Không nói:** ✗ I work hardly every day. → ✓ I work hard every day.\n\n**Vì sao:** *Hardly* nghĩa là \"hầu như không\", ngược nghĩa với ý muốn nói.\n\n**Mẹo lấy band:** Task 1: đổi qua lại *a sharp rise* (tính từ + danh từ) và *rose sharply* (động từ + trạng từ) để câu đa dạng hơn.",
+      "content_en": "## A. Adjective or adverb?\n\n**Adjectives** describe nouns and come after linking verbs (*be, look, feel, seem, become, taste*). **Adverbs** describe verbs or other adjectives, usually adjective + *-ly*.\n\nIELTS example: *There was a rapid increase in car ownership. Car ownership increased rapidly.*\n\n| Describes | Use | Example |\n|---|---|---|\n| a noun | adjective | a rapid increase |\n| a verb | adverb | increased rapidly |\n| an adjective | adverb | extremely important |\n| after be / look / feel | adjective | The city looks beautiful. |\n\n**Don't say:** ✗ The number of users rose quick. → ✓ The number of users rose quickly.\n\n**Why:** *Rose* is a verb, so it needs an adverb.\n\n## B. Irregular adverbs\n\nSome words do not follow the *-ly* rule: *good → well*, *fast → fast*, *hard → hard*. Careful: *hardly* means \"almost not\" and *lately* means \"recently\".\n\nIELTS example: *My sister studies hard and speaks English well.*\n\n| Adjective | Adverb | Trap |\n|---|---|---|\n| good | well | ✗ speak good |\n| hard | hard | hardly = almost not |\n| fast | fast | ✗ fastly |\n| late | late | lately = recently |\n\n**Don't say:** ✗ I work hardly every day. → ✓ I work hard every day.\n\n**Why:** *Hardly* means \"almost not\", the opposite of what you mean.\n\n**Band tip:** In Task 1, switch between *a sharp rise* (adjective + noun) and *rose sharply* (verb + adverb) to vary your sentences.",
+      "high_band_examples": [
+        "The proportion of elderly people rose steadily, reaching almost 20% by 2050.",
+        "Remote work has become increasingly common since the pandemic.",
+        "My English improved dramatically once I started watching films without subtitles.",
+        "It is absolutely essential that governments act quickly to protect endangered species."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "The number of cars in Hanoi has increased ___ since 2015.",
+          "options": [
+            "rapid",
+            "more rapid",
+            "rapidly",
+            "rapidness"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'increased' nên dùng trạng từ.",
+          "explanation_en": "It describes the verb 'increased', so use an adverb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She speaks English very ___ because she lived in Australia for three years.",
+          "options": [
+            "well",
+            "good",
+            "fluent",
+            "best"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'speaks' nên dùng trạng từ well.",
+          "explanation_en": "It describes the verb 'speaks', so use the adverb well."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The food at that new restaurant tastes ___.",
+          "options": [
+            "deliciously",
+            "delicacy",
+            "more deliciously",
+            "delicious"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'Taste' là động từ nối nên theo sau là tính từ.",
+          "explanation_en": "'Taste' is a linking verb, so an adjective follows."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many students work ___ before the exam, but forget everything afterwards.",
+          "options": [
+            "hardly",
+            "hard",
+            "hardness",
+            "hardy"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Trạng từ của 'hard' là 'hard'; 'hardly' nghĩa là hầu như không.",
+          "explanation_en": "The adverb of 'hard' is 'hard'; 'hardly' means almost not."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Air pollution is an ___ serious problem in big cities.",
+          "options": [
+            "extreme",
+            "extremely",
+            "extremes",
+            "extremity"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Bổ nghĩa cho tính từ 'serious' nên dùng trạng từ.",
+          "explanation_en": "It describes the adjective 'serious', so use an adverb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "After the new policy, the economy grew ___ than expected.",
+          "options": [
+            "slow",
+            "slowlier",
+            "slowest",
+            "more slowly"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "So sánh hơn của trạng từ dài: more + trạng từ.",
+          "explanation_en": "The comparative of an -ly adverb is more + adverb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I feel ___ about my future career.",
+          "options": [
+            "confident",
+            "confidently",
+            "confidence",
+            "more confidently"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "'Feel' là động từ nối nên theo sau là tính từ.",
+          "explanation_en": "'Feel' is a linking verb, so an adjective follows."
+        },
+        {
+          "type": "recognition",
+          "prompt": "House prices rose ___ in 2020 and then fell slightly.",
+          "options": [
+            "sharp",
+            "sharpness",
+            "sharply",
+            "sharpen"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'rose' nên dùng trạng từ.",
+          "explanation_en": "It describes the verb 'rose', so use an adverb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Tourism in Phu Quoc has grown ___ over the past decade. (dramatic)",
+          "answers": [
+            "dramatically"
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'grown' nên dùng trạng từ.",
+          "explanation_en": "It describes the verb 'grown', so use an adverb."
+        },
+        {
+          "type": "fill",
+          "prompt": "My grandmother cooks very ___. (good)",
+          "answers": [
+            "well"
+          ],
+          "explanation_vi": "Trạng từ của 'good' là 'well'.",
+          "explanation_en": "The adverb of 'good' is 'well'."
+        },
+        {
+          "type": "fill",
+          "prompt": "This exam looks ___, but it is actually quite hard. (easy)",
+          "answers": [
+            "easy"
+          ],
+          "explanation_vi": "'Look' là động từ nối nên giữ tính từ.",
+          "explanation_en": "'Look' is a linking verb, so keep the adjective."
+        },
+        {
+          "type": "fill",
+          "prompt": "Young people today are ___ dependent on their smartphones. (heavy)",
+          "answers": [
+            "heavily"
+          ],
+          "explanation_vi": "Bổ nghĩa cho tính từ 'dependent' nên dùng trạng từ.",
+          "explanation_en": "It describes the adjective 'dependent', so use an adverb."
+        },
+        {
+          "type": "fill",
+          "prompt": "The unemployment rate fell ___ from 8% to 7.5%. (slight)",
+          "answers": [
+            "slightly"
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'fell' nên dùng trạng từ.",
+          "explanation_en": "It describes the verb 'fell', so use an adverb."
+        },
+        {
+          "type": "fill",
+          "prompt": "He drives too ___, so I always feel nervous in his car. (fast)",
+          "answers": [
+            "fast"
+          ],
+          "explanation_vi": "Trạng từ của 'fast' vẫn là 'fast'.",
+          "explanation_en": "The adverb of 'fast' is still 'fast'."
+        },
+        {
+          "type": "fill",
+          "prompt": "Online courses are becoming ___ popular among working adults. (increasing)",
+          "answers": [
+            "increasingly"
+          ],
+          "explanation_vi": "Bổ nghĩa cho tính từ 'popular' nên dùng trạng từ.",
+          "explanation_en": "It describes the adjective 'popular', so use an adverb."
+        },
+        {
+          "type": "correct",
+          "prompt": "The number of visitors increased steady over the period.",
+          "answers": [
+            "The number of visitors increased steadily over the period."
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'increased' nên dùng trạng từ 'steadily'.",
+          "explanation_en": "It describes the verb 'increased', so use the adverb 'steadily'."
+        },
+        {
+          "type": "correct",
+          "prompt": "I did very good in my final exam.",
+          "answers": [
+            "I did very well in my final exam."
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'did' nên dùng 'well'.",
+          "explanation_en": "It describes the verb 'did', so use 'well'."
+        },
+        {
+          "type": "correct",
+          "prompt": "My teacher always explains things clear.",
+          "answers": [
+            "My teacher always explains things clearly."
+          ],
+          "explanation_vi": "Bổ nghĩa cho động từ 'explains' nên dùng trạng từ.",
+          "explanation_en": "It describes the verb 'explains', so use an adverb."
+        },
+        {
+          "type": "correct",
+          "prompt": "The city looks beautifully at night.",
+          "answers": [
+            "The city looks beautiful at night."
+          ],
+          "explanation_vi": "'Look' là động từ nối nên dùng tính từ.",
+          "explanation_en": "'Look' is a linking verb, so use an adjective."
+        },
+        {
+          "type": "correct",
+          "prompt": "She has hardly any free time because she works two jobs.",
+          "already_correct": true,
+          "answers": [
+            "She has hardly any free time because she works two jobs."
+          ],
+          "explanation_vi": "Câu đã đúng: 'hardly any' = hầu như không có.",
+          "explanation_en": "Already correct: 'hardly any' means almost no."
+        },
+        {
+          "type": "correct",
+          "prompt": "It is a real important decision for young people.",
+          "answers": [
+            "It is a really important decision for young people."
+          ],
+          "explanation_vi": "Bổ nghĩa cho tính từ 'important' nên dùng trạng từ 'really'.",
+          "explanation_en": "It describes the adjective 'important', so use the adverb 'really'."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is a careful driver. (→ dùng động từ 'drives')",
+          "answers": [
+            "He drives carefully."
+          ],
+          "explanation_vi": "Tính từ + danh từ → động từ + trạng từ.",
+          "explanation_en": "Adjective + noun becomes verb + adverb."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is a fluent speaker of French. (→ dùng động từ 'speaks')",
+          "answers": [
+            "She speaks French fluently."
+          ],
+          "explanation_vi": "Tính từ 'fluent' đổi thành trạng từ 'fluently'.",
+          "explanation_en": "The adjective 'fluent' becomes the adverb 'fluently'."
+        },
+        {
+          "type": "transform",
+          "prompt": "There was a sharp rise in sales in 2019. (→ dùng động từ 'rose')",
+          "answers": [
+            "Sales rose sharply in 2019.",
+            "In 2019, sales rose sharply.",
+            "In 2019 sales rose sharply."
+          ],
+          "explanation_vi": "'A sharp rise' → 'rose sharply'.",
+          "explanation_en": "'A sharp rise' becomes 'rose sharply'."
+        },
+        {
+          "type": "transform",
+          "prompt": "There was a gradual decline in the birth rate. (→ dùng động từ 'declined')",
+          "answers": [
+            "The birth rate declined gradually.",
+            "The birth rate gradually declined."
+          ],
+          "explanation_vi": "'A gradual decline' → 'declined gradually'.",
+          "explanation_en": "'A gradual decline' becomes 'declined gradually'."
+        },
+        {
+          "type": "transform",
+          "prompt": "My brother is a good swimmer. (→ dùng động từ 'swims')",
+          "answers": [
+            "My brother swims well."
+          ],
+          "explanation_vi": "Trạng từ của 'good' là 'well'.",
+          "explanation_en": "The adverb of 'good' is 'well'."
+        },
+        {
+          "type": "transform",
+          "prompt": "He works hard. (→ dùng 'is a ... worker')",
+          "answers": [
+            "He is a hard worker."
+          ],
+          "explanation_vi": "Trạng từ 'hard' đổi thành tính từ 'hard' trước danh từ.",
+          "explanation_en": "The adverb 'hard' becomes the adjective 'hard' before the noun."
+        }
+      ],
+      "check": {
+        "prompt": "The government should act ___ to deal with climate change.",
+        "options": [
+          "quick",
+          "quickly",
+          "quickness",
+          "quickest"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "-ed/-ing adjectives, too and enough",
+      "name_vi": "Tính từ -ed/-ing, too và enough",
+      "focus": "Phân biệt -ed (cảm xúc của người) và -ing (vật gây ra cảm xúc); dùng too + tính từ và tính từ + enough.",
+      "content_vi": "## A. Tính từ -ed và -ing\n\n**-ed** nói về **cảm xúc** của người (*I am bored*). **-ing** nói về **vật hoặc người gây ra** cảm xúc đó (*The lesson is boring*).\n\nVí dụ IELTS: *I was surprised by the results, because they were really surprising.*\n\n| Dạng | Nghĩa | Ví dụ |\n|---|---|---|\n| -ed | người cảm thấy | interested, tired, worried |\n| -ing | gây ra cảm giác | interesting, tiring, worrying |\n\n**Không nói:** ✗ I am very interesting in history. → ✓ I am very interested in history.\n\n**Vì sao:** Người cảm thấy hứng thú nên dùng *-ed*; *I am interesting* nghĩa là \"tôi thú vị\".\n\n## B. Too và enough\n\n**Too** + tính từ = quá mức (thường là xấu). **Tính từ + enough** = đủ. **Enough + danh từ** = đủ cái gì. Cả hai có thể nối với *to + động từ*.\n\nVí dụ IELTS: *Rent is too expensive for students, and there are not enough cheap flats.*\n\n| Cấu trúc | Ví dụ |\n|---|---|\n| too + tính từ (+ to V) | too young to vote |\n| tính từ + enough (+ to V) | old enough to vote |\n| enough + danh từ | enough money, enough doctors |\n\n**Không nói:** ✗ My English is not enough good. → ✓ My English is not good enough.\n\n**Vì sao:** *Enough* đứng **sau** tính từ nhưng **trước** danh từ.\n\n**Mẹo lấy band:** Trong Speaking, dùng *-ing* để nhận xét (*fascinating, overwhelming*) thay cho *very good* hay *very bad*.",
+      "content_en": "## A. -ed and -ing adjectives\n\n**-ed** describes how a person **feels** (*I am bored*). **-ing** describes the thing or person that **causes** the feeling (*The lesson is boring*).\n\nIELTS example: *I was surprised by the results, because they were really surprising.*\n\n| Form | Meaning | Example |\n|---|---|---|\n| -ed | a person feels | interested, tired, worried |\n| -ing | causes the feeling | interesting, tiring, worrying |\n\n**Don't say:** ✗ I am very interesting in history. → ✓ I am very interested in history.\n\n**Why:** The person feels interest, so use *-ed*; *I am interesting* means other people find you interesting.\n\n## B. Too and enough\n\n**Too** + adjective = more than is good. **Adjective + enough** = as much as needed. **Enough + noun** = the amount needed. Both can add *to + verb*.\n\nIELTS example: *Rent is too expensive for students, and there are not enough cheap flats.*\n\n| Structure | Example |\n|---|---|\n| too + adjective (+ to V) | too young to vote |\n| adjective + enough (+ to V) | old enough to vote |\n| enough + noun | enough money, enough doctors |\n\n**Don't say:** ✗ My English is not enough good. → ✓ My English is not good enough.\n\n**Why:** *Enough* goes **after** an adjective but **before** a noun.\n\n**Band tip:** In Speaking, use *-ing* adjectives to give opinions (*fascinating, overwhelming*) instead of *very good* or *very bad*.",
+      "high_band_examples": [
+        "I find it fascinating how quickly children pick up new technology.",
+        "Many graduates feel frustrated when their degree is not relevant enough to the job market.",
+        "Housing in the city centre has become too expensive for young families to afford.",
+        "The results were rather disappointing, with only 40% of participants passing the test."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Many students find grammar lessons ___.",
+          "options": [
+            "bored",
+            "bore",
+            "boredom",
+            "boring"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Bài học gây ra cảm giác chán nên dùng -ing.",
+          "explanation_en": "The lessons cause the feeling, so use -ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I was very ___ when I received my IELTS result.",
+          "options": [
+            "surprising",
+            "surprised",
+            "surprise",
+            "surprisingly"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Người cảm thấy ngạc nhiên nên dùng -ed.",
+          "explanation_en": "The person feels surprise, so use -ed."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The documentary about plastic in the ocean was really ___.",
+          "options": [
+            "shocking",
+            "shocked",
+            "shock",
+            "shockingly"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Bộ phim gây sốc nên dùng -ing.",
+          "explanation_en": "The film causes the shock, so use -ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Office workers often feel ___ after a long day.",
+          "options": [
+            "tiring",
+            "tire",
+            "tired",
+            "tiredly"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Người cảm thấy mệt nên dùng -ed.",
+          "explanation_en": "People feel tired, so use -ed."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The rent in the city centre is ___ expensive for most students.",
+          "options": [
+            "too",
+            "enough",
+            "very much",
+            "so much"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Too + tính từ = quá mức.",
+          "explanation_en": "Too + adjective = more than is good."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My English is not ___ to study at an Australian university yet.",
+          "options": [
+            "enough good",
+            "too good",
+            "good enough",
+            "so good"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Enough đứng sau tính từ.",
+          "explanation_en": "Enough goes after an adjective."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There are not ___ in rural areas, so many patients travel to the city.",
+          "options": [
+            "doctors enough",
+            "too doctors",
+            "too many doctor",
+            "enough doctors"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Enough đứng trước danh từ.",
+          "explanation_en": "Enough goes before a noun."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I was ___ in the history lesson because the teacher told great stories.",
+          "options": [
+            "interesting",
+            "interested",
+            "interest",
+            "interestingly"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Người cảm thấy hứng thú nên dùng -ed.",
+          "explanation_en": "The person feels interest, so use -ed."
+        },
+        {
+          "type": "fill",
+          "prompt": "The traffic in Ho Chi Minh City is really ___. (annoy)",
+          "answers": [
+            "annoying"
+          ],
+          "explanation_vi": "Giao thông gây khó chịu nên dùng -ing.",
+          "explanation_en": "The traffic causes the feeling, so use -ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "I felt ___ before my first speaking test. (worry)",
+          "answers": [
+            "worried"
+          ],
+          "explanation_vi": "Người cảm thấy lo nên dùng -ed.",
+          "explanation_en": "The person feels worry, so use -ed."
+        },
+        {
+          "type": "fill",
+          "prompt": "The results of the survey were quite ___. (disappoint)",
+          "answers": [
+            "disappointing"
+          ],
+          "explanation_vi": "Kết quả gây thất vọng nên dùng -ing.",
+          "explanation_en": "The results cause the feeling, so use -ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "Children are often ___ by new technology. (fascinate)",
+          "answers": [
+            "fascinated"
+          ],
+          "explanation_vi": "Trẻ em cảm thấy cuốn hút nên dùng -ed.",
+          "explanation_en": "The children feel it, so use -ed."
+        },
+        {
+          "type": "fill",
+          "prompt": "This laptop is ___ heavy to carry to class every day. (too/enough)",
+          "answers": [
+            "too"
+          ],
+          "explanation_vi": "Too + tính từ + to V = quá … để làm gì.",
+          "explanation_en": "Too + adjective + to V = so much that you cannot."
+        },
+        {
+          "type": "fill",
+          "prompt": "Is the room big ___ for twenty students? (too/enough)",
+          "answers": [
+            "enough"
+          ],
+          "explanation_vi": "Tính từ + enough = đủ.",
+          "explanation_en": "Adjective + enough = as big as needed."
+        },
+        {
+          "type": "fill",
+          "prompt": "We don't have ___ time to finish the project this week. (too/enough)",
+          "answers": [
+            "enough"
+          ],
+          "explanation_vi": "Enough + danh từ = đủ cái gì.",
+          "explanation_en": "Enough + noun = the amount needed."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am very interesting in environmental issues.",
+          "answers": [
+            "I am very interested in environmental issues."
+          ],
+          "explanation_vi": "Người cảm thấy hứng thú nên dùng 'interested'.",
+          "explanation_en": "The person feels interest, so use 'interested'."
+        },
+        {
+          "type": "correct",
+          "prompt": "The film was so bored that I fell asleep.",
+          "answers": [
+            "The film was so boring that I fell asleep."
+          ],
+          "explanation_vi": "Bộ phim gây chán nên dùng 'boring'.",
+          "explanation_en": "The film causes boredom, so use 'boring'."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is enough old to vote.",
+          "answers": [
+            "She is old enough to vote."
+          ],
+          "explanation_vi": "Enough đứng sau tính từ.",
+          "explanation_en": "Enough goes after an adjective."
+        },
+        {
+          "type": "correct",
+          "prompt": "The water is too dirty to drink.",
+          "already_correct": true,
+          "answers": [
+            "The water is too dirty to drink."
+          ],
+          "explanation_vi": "Câu đã đúng: too + tính từ + to V.",
+          "explanation_en": "Already correct: too + adjective + to V."
+        },
+        {
+          "type": "correct",
+          "prompt": "Living in a big city can be very exhausted.",
+          "answers": [
+            "Living in a big city can be very exhausting."
+          ],
+          "explanation_vi": "Cuộc sống ở thành phố gây mệt nên dùng -ing.",
+          "explanation_en": "City life causes tiredness, so use -ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "The bus was too much crowded, so I walked.",
+          "answers": [
+            "The bus was too crowded, so I walked."
+          ],
+          "explanation_vi": "Too đứng trực tiếp trước tính từ, không thêm 'much'.",
+          "explanation_en": "Too goes directly before an adjective, without 'much'."
+        },
+        {
+          "type": "transform",
+          "prompt": "The news shocked everyone. (→ bắt đầu bằng 'Everyone was')",
+          "answers": [
+            "Everyone was shocked by the news.",
+            "Everyone was shocked at the news."
+          ],
+          "explanation_vi": "Người cảm thấy sốc nên dùng 'shocked'.",
+          "explanation_en": "People feel the shock, so use 'shocked'."
+        },
+        {
+          "type": "transform",
+          "prompt": "The lecture bored the students. (→ bắt đầu bằng 'The lecture was')",
+          "answers": [
+            "The lecture was boring.",
+            "The lecture was boring for the students."
+          ],
+          "explanation_vi": "Bài giảng gây chán nên dùng 'boring'.",
+          "explanation_en": "The lecture causes boredom, so use 'boring'."
+        },
+        {
+          "type": "transform",
+          "prompt": "The bag is very heavy. I cannot carry it. (→ dùng too … to)",
+          "answers": [
+            "The bag is too heavy for me to carry.",
+            "The bag is too heavy to carry."
+          ],
+          "explanation_vi": "Too + tính từ + to V thay cho hai câu.",
+          "explanation_en": "Too + adjective + to V joins the two sentences."
+        },
+        {
+          "type": "transform",
+          "prompt": "He is very young. He cannot drive a car. (→ dùng too … to)",
+          "answers": [
+            "He is too young to drive a car.",
+            "He is too young to drive."
+          ],
+          "explanation_vi": "Too + tính từ + to V = quá … nên không thể.",
+          "explanation_en": "Too + adjective + to V = so … that he cannot."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is very tall. She can reach the top shelf. (→ dùng enough)",
+          "answers": [
+            "She is tall enough to reach the top shelf."
+          ],
+          "explanation_vi": "Tính từ + enough + to V = đủ … để.",
+          "explanation_en": "Adjective + enough + to V = as … as needed to."
+        },
+        {
+          "type": "transform",
+          "prompt": "The town is too small to have a hospital. (→ dùng 'not big enough')",
+          "answers": [
+            "The town is not big enough to have a hospital."
+          ],
+          "explanation_vi": "'Too small' ≈ 'not big enough'.",
+          "explanation_en": "'Too small' means 'not big enough'."
+        }
+      ],
+      "check": {
+        "prompt": "I found the IELTS reading test quite ___ because the texts were very long.",
+        "options": [
+          "tired",
+          "tiring",
+          "tire",
+          "tiredly"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

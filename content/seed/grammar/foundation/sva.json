@@ -1,0 +1,652 @@
+{
+  "slug": "sva",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Finding the real subject",
+      "name_vi": "Tìm đúng chủ ngữ",
+      "focus": "Chia động từ theo danh từ chính của chủ ngữ, không theo danh từ đứng gần; nắm there is/are và the number of / a number of.",
+      "content_vi": "## A. Động từ theo danh từ chính\n\nChủ ngữ trong IELTS thường dài. Động từ chia theo **danh từ chính** (đứng đầu cụm), không theo danh từ đứng ngay trước động từ.\n\nVí dụ IELTS: *The quality of schools in rural areas **is** still low.*\n\n| Chủ ngữ | Danh từ chính | Động từ |\n|---|---|---|\n| The cost of houses in cities | cost | is |\n| People who live near the airport | people | complain |\n| One of my friends | one | works |\n\n**Không nói:** ✗ The level of pollution in big cities are dangerous. → ✓ The level of pollution in big cities is dangerous.\n\n**Vì sao:** Danh từ chính là *level* (số ít); *cities* chỉ là phần bổ sung.\n\n## B. There is/are, the number of / a number of\n\nSau **there**, động từ chia theo danh từ đứng sau nó. **The number of** + danh từ số nhiều → động từ số ít. **A number of** (= nhiều) → động từ số nhiều.\n\nVí dụ IELTS: *The number of tourists **has** doubled, and a number of new hotels **have** opened.*\n\n| Cấu trúc | Động từ | Ví dụ |\n|---|---|---|\n| there + danh từ số ít | is | There is a problem. |\n| there + danh từ số nhiều | are | There are many reasons. |\n| the number of + N số nhiều | số ít | The number of cars is rising. |\n| a number of + N số nhiều | số nhiều | A number of cars are old. |\n\n**Không nói:** ✗ The number of tourists have doubled. → ✓ The number of tourists has doubled.\n\n**Vì sao:** Danh từ chính là *number* (số ít).\n\n**Mẹo lấy band:** Khi kiểm tra bài, gạch phần *of…* hoặc *who…* trong chủ ngữ rồi mới chia động từ.",
+      "content_en": "## A. The verb follows the main noun\n\nIELTS subjects are often long. The verb agrees with the **main noun** (at the start of the phrase), not the noun just before the verb.\n\nIELTS example: *The quality of schools in rural areas **is** still low.*\n\n| Subject | Main noun | Verb |\n|---|---|---|\n| The cost of houses in cities | cost | is |\n| People who live near the airport | people | complain |\n| One of my friends | one | works |\n\n**Don't say:** ✗ The level of pollution in big cities are dangerous. → ✓ The level of pollution in big cities is dangerous.\n\n**Why:** The main noun is *level* (singular); *cities* is only extra information.\n\n## B. There is/are, the number of / a number of\n\nAfter **there**, the verb agrees with the noun that follows. **The number of** + plural noun → singular verb. **A number of** (= many) → plural verb.\n\nIELTS example: *The number of tourists **has** doubled, and a number of new hotels **have** opened.*\n\n| Structure | Verb | Example |\n|---|---|---|\n| there + singular noun | is | There is a problem. |\n| there + plural noun | are | There are many reasons. |\n| the number of + plural N | singular | The number of cars is rising. |\n| a number of + plural N | plural | A number of cars are old. |\n\n**Don't say:** ✗ The number of tourists have doubled. → ✓ The number of tourists has doubled.\n\n**Why:** The main noun is *number* (singular).\n\n**Band tip:** When you check your writing, cross out the *of…* or *who…* part of the subject before you choose the verb form.",
+      "high_band_examples": [
+        "The proportion of households with internet access has risen steadily since 2005.",
+        "There are several reasons why young people are leaving the countryside.",
+        "One of the main drawbacks of living in a big city is the high cost of housing.",
+        "A number of studies have shown that regular exercise improves concentration."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "The quality of public schools in rural areas ___ improved in recent years.",
+          "options": [
+            "has",
+            "have",
+            "are",
+            "were"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Danh từ chính là 'quality' (số ít).",
+          "explanation_en": "The main noun is 'quality' (singular)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The students in my class ___ from many different provinces.",
+          "options": [
+            "comes",
+            "is coming",
+            "has come",
+            "come"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Danh từ chính là 'students' (số nhiều).",
+          "explanation_en": "The main noun is 'students' (plural)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There ___ several reasons why people move to big cities.",
+          "options": [
+            "is",
+            "has",
+            "are",
+            "was"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sau 'there' là 'several reasons' (số nhiều) nên dùng are.",
+          "explanation_en": "'Several reasons' after 'there' is plural, so use are."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The number of cars on the roads ___ every year.",
+          "options": [
+            "increase",
+            "increases",
+            "are increasing",
+            "have increased"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'The number of' đi với động từ số ít.",
+          "explanation_en": "'The number of' takes a singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "A number of companies ___ allowing staff to work from home.",
+          "options": [
+            "is",
+            "has",
+            "was",
+            "are"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "'A number of' = nhiều, đi với động từ số nhiều.",
+          "explanation_en": "'A number of' means many and takes a plural verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "One of the biggest problems in my city ___ traffic congestion.",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "have been"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Danh từ chính là 'one' (số ít).",
+          "explanation_en": "The main noun is 'one' (singular)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The cost of living in big cities ___ too high for young people.",
+          "options": [
+            "are",
+            "is",
+            "were",
+            "have been"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Danh từ chính là 'cost' (số ít).",
+          "explanation_en": "The main noun is 'cost' (singular)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "People who live near the airport ___ about the noise.",
+          "options": [
+            "complains",
+            "has complained",
+            "complain",
+            "is complaining"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Danh từ chính là 'people' (số nhiều).",
+          "explanation_en": "The main noun is 'people' (plural)."
+        },
+        {
+          "type": "fill",
+          "prompt": "The price of houses in Hanoi ___ much higher now than ten years ago. (be)",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "Danh từ chính là 'price' (số ít), có 'now' nên dùng is.",
+          "explanation_en": "The main noun is 'price' (singular), and 'now' needs is."
+        },
+        {
+          "type": "fill",
+          "prompt": "There ___ a large park near my house. (be)",
+          "answers": [
+            "is",
+            "was"
+          ],
+          "explanation_vi": "Sau 'there' là 'a large park' (số ít).",
+          "explanation_en": "'A large park' after 'there' is singular."
+        },
+        {
+          "type": "fill",
+          "prompt": "The figures in the table ___ that Japan had the highest rate. (show)",
+          "answers": [
+            "show",
+            "showed"
+          ],
+          "explanation_vi": "Danh từ chính là 'figures' (số nhiều).",
+          "explanation_en": "The main noun is 'figures' (plural)."
+        },
+        {
+          "type": "fill",
+          "prompt": "The amount of plastic waste in the oceans ___ growing. (be)",
+          "answers": [
+            "is",
+            "was"
+          ],
+          "explanation_vi": "Danh từ chính là 'amount' (số ít).",
+          "explanation_en": "The main noun is 'amount' (singular)."
+        },
+        {
+          "type": "fill",
+          "prompt": "The teachers at my school ___ very strict, but fair. (be)",
+          "answers": [
+            "are",
+            "were"
+          ],
+          "explanation_vi": "Danh từ chính là 'teachers' (số nhiều).",
+          "explanation_en": "The main noun is 'teachers' (plural)."
+        },
+        {
+          "type": "fill",
+          "prompt": "A number of students ___ about the canteen food every term. (complain)",
+          "answers": [
+            "complain"
+          ],
+          "explanation_vi": "'A number of' đi với động từ số nhiều.",
+          "explanation_en": "'A number of' takes a plural verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "One of my friends ___ for a bank in Da Nang. (work)",
+          "answers": [
+            "works",
+            "worked"
+          ],
+          "explanation_vi": "Danh từ chính là 'one' (số ít).",
+          "explanation_en": "The main noun is 'one' (singular)."
+        },
+        {
+          "type": "correct",
+          "prompt": "The number of tourists have doubled since 2010.",
+          "answers": [
+            "The number of tourists has doubled since 2010."
+          ],
+          "explanation_vi": "'The number of' đi với động từ số ít.",
+          "explanation_en": "'The number of' takes a singular verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "There is many reasons for this trend.",
+          "answers": [
+            "There are many reasons for this trend."
+          ],
+          "explanation_vi": "'Many reasons' số nhiều nên dùng are.",
+          "explanation_en": "'Many reasons' is plural, so use are."
+        },
+        {
+          "type": "correct",
+          "prompt": "The level of pollution in big cities are dangerous.",
+          "answers": [
+            "The level of pollution in big cities is dangerous."
+          ],
+          "explanation_vi": "Danh từ chính là 'level' (số ít).",
+          "explanation_en": "The main noun is 'level' (singular)."
+        },
+        {
+          "type": "correct",
+          "prompt": "One of my neighbours keep a dog that barks all night.",
+          "answers": [
+            "One of my neighbours keeps a dog that barks all night."
+          ],
+          "explanation_vi": "Danh từ chính là 'one' (số ít).",
+          "explanation_en": "The main noun is 'one' (singular)."
+        },
+        {
+          "type": "correct",
+          "prompt": "A number of factors affect a person's health.",
+          "already_correct": true,
+          "answers": [
+            "A number of factors affect a person's health."
+          ],
+          "explanation_vi": "Câu đã đúng: 'a number of' đi với động từ số nhiều.",
+          "explanation_en": "Already correct: 'a number of' takes a plural verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Children who spend too much time online is at risk of poor eyesight.",
+          "answers": [
+            "Children who spend too much time online are at risk of poor eyesight."
+          ],
+          "explanation_vi": "Danh từ chính là 'children' (số nhiều).",
+          "explanation_en": "The main noun is 'children' (plural)."
+        },
+        {
+          "type": "transform",
+          "prompt": "The student in this class speaks English well. (→ đổi chủ ngữ thành 'The students')",
+          "answers": [
+            "The students in this class speak English well."
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều nên động từ bỏ -s.",
+          "explanation_en": "A plural subject takes a verb without -s."
+        },
+        {
+          "type": "transform",
+          "prompt": "There is a hospital in my town. (→ đổi thành 'two hospitals')",
+          "answers": [
+            "There are two hospitals in my town."
+          ],
+          "explanation_vi": "Danh từ sau 'there' số nhiều nên dùng are.",
+          "explanation_en": "The noun after 'there' is plural, so use are."
+        },
+        {
+          "type": "transform",
+          "prompt": "Many companies offer flexible working hours. (→ bắt đầu bằng 'A number of companies')",
+          "answers": [
+            "A number of companies offer flexible working hours."
+          ],
+          "explanation_vi": "'A number of' đi với động từ số nhiều.",
+          "explanation_en": "'A number of' takes a plural verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "My friends are doctors. (→ bắt đầu bằng 'One of my friends')",
+          "answers": [
+            "One of my friends is a doctor."
+          ],
+          "explanation_vi": "'One of' + danh từ số nhiều đi với động từ số ít.",
+          "explanation_en": "'One of' + plural noun takes a singular verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "Rents in the city centre rise every year. (→ bắt đầu bằng 'The cost of renting a flat in the city centre')",
+          "answers": [
+            "The cost of renting a flat in the city centre rises every year."
+          ],
+          "explanation_vi": "Danh từ chính là 'cost' (số ít) nên thêm -s.",
+          "explanation_en": "The main noun is 'cost' (singular), so add -s."
+        },
+        {
+          "type": "transform",
+          "prompt": "There are some problems with the plan. (→ đổi thành 'one problem')",
+          "answers": [
+            "There is one problem with the plan."
+          ],
+          "explanation_vi": "Danh từ sau 'there' số ít nên dùng is.",
+          "explanation_en": "The noun after 'there' is singular, so use is."
+        }
+      ],
+      "check": {
+        "prompt": "The quality of roads in many rural areas ___ poor.",
+        "options": [
+          "are",
+          "have",
+          "is",
+          "were being"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "slug": "2",
+      "name_en": "Tricky subjects: -ing, each, percentages",
+      "name_vi": "Chủ ngữ khó: -ing, each, phần trăm",
+      "focus": "Chia động từ đúng với chủ ngữ dạng -ing, each/every/everyone, danh từ không đếm được, phần trăm, both/neither.",
+      "content_vi": "## A. Chủ ngữ luôn số ít\n\nCác chủ ngữ sau đi với động từ **số ít**: cụm *-ing* (*Learning English*), *each / every / everyone / nobody*, và danh từ không đếm được (*information, money, news, furniture*).\n\nVí dụ IELTS: *Using smartphones in class **distracts** students, and everyone **knows** it.*\n\n| Chủ ngữ | Động từ | Ví dụ |\n|---|---|---|\n| V-ing … | số ít | Playing sport is healthy. |\n| each / every / everyone | số ít | Every student has a card. |\n| không đếm được | số ít | The news is good. |\n\n**Không nói:** ✗ Playing video games are popular. → ✓ Playing video games is popular.\n\n**Vì sao:** Chủ ngữ là một hoạt động (*playing*), không phải *games*.\n\n## B. Phần trăm, most of, both, neither … nor\n\nVới *50% of, half of, most of, some of, all of*, động từ chia theo **danh từ sau of**. *Both A and B* → số nhiều. *Either/Neither A or/nor B* → theo danh từ **gần động từ** nhất.\n\nVí dụ IELTS: *60% of the land **is** farmland, while 70% of people **live** in rural areas.*\n\n| Cấu trúc | Động từ | Ví dụ |\n|---|---|---|\n| % / most of + không đếm được | số ít | Most of the money is spent on rent. |\n| % / most of + số nhiều | số nhiều | 30% of students live in dorms. |\n| both A and B | số nhiều | Both Hanoi and Hue have old buildings. |\n| neither A nor B | theo B | Neither he nor his parents smoke. |\n\n**Không nói:** ✗ Most of the money are spent on rent. → ✓ Most of the money is spent on rent.\n\n**Vì sao:** *Money* không đếm được.\n\n**Mẹo lấy band:** Task 1 có rất nhiều câu phần trăm: luôn nhìn danh từ sau *of* trước khi chọn *is* hay *are*.",
+      "content_en": "## A. Subjects that are always singular\n\nThese subjects take a **singular** verb: *-ing* phrases (*Learning English*), *each / every / everyone / nobody*, and uncountable nouns (*information, money, news, furniture*).\n\nIELTS example: *Using smartphones in class **distracts** students, and everyone **knows** it.*\n\n| Subject | Verb | Example |\n|---|---|---|\n| V-ing … | singular | Playing sport is healthy. |\n| each / every / everyone | singular | Every student has a card. |\n| uncountable | singular | The news is good. |\n\n**Don't say:** ✗ Playing video games are popular. → ✓ Playing video games is popular.\n\n**Why:** The subject is an activity (*playing*), not *games*.\n\n## B. Percentages, most of, both, neither … nor\n\nWith *50% of, half of, most of, some of, all of*, the verb agrees with the **noun after of**. *Both A and B* → plural. *Either/Neither A or/nor B* → agrees with the noun **nearest the verb**.\n\nIELTS example: *60% of the land **is** farmland, while 70% of people **live** in rural areas.*\n\n| Structure | Verb | Example |\n|---|---|---|\n| % / most of + uncountable | singular | Most of the money is spent on rent. |\n| % / most of + plural | plural | 30% of students live in dorms. |\n| both A and B | plural | Both Hanoi and Hue have old buildings. |\n| neither A nor B | follows B | Neither he nor his parents smoke. |\n\n**Don't say:** ✗ Most of the money are spent on rent. → ✓ Most of the money is spent on rent.\n\n**Why:** *Money* is uncountable.\n\n**Band tip:** Task 1 has many percentage sentences: always look at the noun after *of* before choosing *is* or *are*.",
+      "high_band_examples": [
+        "Just over half of the energy consumed in the country comes from coal.",
+        "Living in a multicultural city helps young people become more open-minded.",
+        "Each of these solutions has its own drawbacks.",
+        "Neither the government nor private companies have done enough to reduce plastic waste."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Learning a foreign language ___ a lot of patience.",
+          "options": [
+            "take",
+            "takes",
+            "are taking",
+            "have taken"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Chủ ngữ dạng -ing đi với động từ số ít.",
+          "explanation_en": "An -ing subject takes a singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Everyone in my family ___ a smartphone.",
+          "options": [
+            "have",
+            "are having",
+            "has",
+            "own"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "'Everyone' đi với động từ số ít.",
+          "explanation_en": "'Everyone' takes a singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "About 60% of the land in this region ___ used for farming.",
+          "options": [
+            "is",
+            "are",
+            "have",
+            "were"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'land' (không đếm được) nên dùng số ít.",
+          "explanation_en": "The noun after 'of' is 'land' (uncountable), so use a singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Most of the students in my class ___ to study abroad.",
+          "options": [
+            "wants",
+            "is wanting",
+            "has wanted",
+            "want"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'students' (số nhiều).",
+          "explanation_en": "The noun after 'of' is 'students' (plural)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Neither the teacher nor the students ___ happy with the new timetable.",
+          "options": [
+            "is",
+            "was",
+            "were",
+            "has been"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Neither … nor: chia theo danh từ gần nhất 'students' (số nhiều).",
+          "explanation_en": "Neither … nor: the verb follows the nearest noun, 'students' (plural)."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The news about the economy ___ not very positive this month.",
+          "options": [
+            "are",
+            "is",
+            "were",
+            "have been"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "'News' không đếm được, đi với động từ số ít.",
+          "explanation_en": "'News' is uncountable and takes a singular verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Both Hanoi and Ho Chi Minh City ___ serious air pollution.",
+          "options": [
+            "has",
+            "is having",
+            "suffers",
+            "have"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Both A and B đi với động từ số nhiều.",
+          "explanation_en": "Both A and B takes a plural verb."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Each of the participants ___ a certificate at the end of the course.",
+          "options": [
+            "receives",
+            "receive",
+            "are receiving",
+            "have received"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "'Each of' đi với động từ số ít.",
+          "explanation_en": "'Each of' takes a singular verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Watching TV in the evening ___ me relax. (help)",
+          "answers": [
+            "helps",
+            "helped"
+          ],
+          "explanation_vi": "Chủ ngữ dạng -ing đi với động từ số ít.",
+          "explanation_en": "An -ing subject takes a singular verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Nobody in my office ___ to work; we all take the bus. (drive)",
+          "answers": [
+            "drives"
+          ],
+          "explanation_vi": "'Nobody' đi với động từ số ít.",
+          "explanation_en": "'Nobody' takes a singular verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "Twenty percent of the budget ___ spent on education. (be)",
+          "answers": [
+            "is",
+            "was"
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'budget' (số ít).",
+          "explanation_en": "The noun after 'of' is 'budget' (singular)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Half of the people surveyed ___ in favour of the new law. (be)",
+          "answers": [
+            "are",
+            "were"
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'people' (số nhiều).",
+          "explanation_en": "The noun after 'of' is 'people' (plural)."
+        },
+        {
+          "type": "fill",
+          "prompt": "Either my brother or my parents usually ___ me up from school. (pick)",
+          "answers": [
+            "pick",
+            "picked"
+          ],
+          "explanation_vi": "Either … or: chia theo danh từ gần nhất 'parents' (số nhiều).",
+          "explanation_en": "Either … or: the verb follows the nearest noun, 'parents' (plural)."
+        },
+        {
+          "type": "fill",
+          "prompt": "The furniture in our classroom ___ very old. (be)",
+          "answers": [
+            "is",
+            "was"
+          ],
+          "explanation_vi": "'Furniture' không đếm được, đi với động từ số ít.",
+          "explanation_en": "'Furniture' is uncountable and takes a singular verb."
+        },
+        {
+          "type": "fill",
+          "prompt": "All of the information on this website ___ out of date. (be)",
+          "answers": [
+            "is",
+            "was"
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'information' (không đếm được).",
+          "explanation_en": "The noun after 'of' is 'information' (uncountable)."
+        },
+        {
+          "type": "correct",
+          "prompt": "Playing video games are a popular hobby among teenagers.",
+          "answers": [
+            "Playing video games is a popular hobby among teenagers."
+          ],
+          "explanation_vi": "Chủ ngữ là hoạt động 'playing' nên dùng is.",
+          "explanation_en": "The subject is the activity 'playing', so use is."
+        },
+        {
+          "type": "correct",
+          "prompt": "Every student have to take an English test.",
+          "answers": [
+            "Every student has to take an English test."
+          ],
+          "explanation_vi": "'Every' đi với động từ số ít.",
+          "explanation_en": "'Every' takes a singular verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Most of the money are spent on rent.",
+          "answers": [
+            "Most of the money is spent on rent."
+          ],
+          "explanation_vi": "'Money' không đếm được nên dùng is.",
+          "explanation_en": "'Money' is uncountable, so use is."
+        },
+        {
+          "type": "correct",
+          "prompt": "The police is investigating the accident.",
+          "answers": [
+            "The police are investigating the accident."
+          ],
+          "explanation_vi": "'Police' luôn đi với động từ số nhiều.",
+          "explanation_en": "'Police' always takes a plural verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Both of my parents work in the same hospital.",
+          "already_correct": true,
+          "answers": [
+            "Both of my parents work in the same hospital."
+          ],
+          "explanation_vi": "Câu đã đúng: 'both' đi với động từ số nhiều.",
+          "explanation_en": "Already correct: 'both' takes a plural verb."
+        },
+        {
+          "type": "correct",
+          "prompt": "Thirty percent of students lives in dormitories.",
+          "answers": [
+            "Thirty percent of students live in dormitories."
+          ],
+          "explanation_vi": "Danh từ sau 'of' là 'students' (số nhiều).",
+          "explanation_en": "The noun after 'of' is 'students' (plural)."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is difficult to find a job in a big city. (→ bắt đầu bằng 'Finding a job')",
+          "answers": [
+            "Finding a job in a big city is difficult."
+          ],
+          "explanation_vi": "Chủ ngữ dạng -ing đi với động từ số ít.",
+          "explanation_en": "An -ing subject takes a singular verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "All the students have a library card. (→ bắt đầu bằng 'Every student')",
+          "answers": [
+            "Every student has a library card."
+          ],
+          "explanation_vi": "Every + danh từ số ít + động từ số ít.",
+          "explanation_en": "Every + singular noun + singular verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "All the employees are given a laptop. (→ bắt đầu bằng 'Each employee')",
+          "answers": [
+            "Each employee is given a laptop."
+          ],
+          "explanation_vi": "Each + danh từ số ít + động từ số ít.",
+          "explanation_en": "Each + singular noun + singular verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "My sister likes cooking, and my brother likes cooking too. (→ dùng Both … and)",
+          "answers": [
+            "Both my sister and my brother like cooking."
+          ],
+          "explanation_vi": "Both A and B đi với động từ số nhiều.",
+          "explanation_en": "Both A and B takes a plural verb."
+        },
+        {
+          "type": "transform",
+          "prompt": "Most students use the internet for research. (→ bắt đầu bằng 'Most of the students in my class')",
+          "answers": [
+            "Most of the students in my class use the internet for research."
+          ],
+          "explanation_vi": "Danh từ sau 'of' số nhiều nên động từ số nhiều.",
+          "explanation_en": "The noun after 'of' is plural, so the verb is plural."
+        },
+        {
+          "type": "transform",
+          "prompt": "My parents don't smoke, and my grandparents don't smoke either. (→ dùng Neither … nor)",
+          "answers": [
+            "Neither my parents nor my grandparents smoke."
+          ],
+          "explanation_vi": "Neither … nor: chia theo danh từ gần nhất (số nhiều).",
+          "explanation_en": "Neither … nor: the verb follows the nearest noun (plural)."
+        }
+      ],
+      "check": {
+        "prompt": "Reading books ___ children improve their vocabulary.",
+        "options": [
+          "help",
+          "helps",
+          "are helping",
+          "have helped"
+        ],
+        "answer": 1
+      }
+    }
+  ]
+}

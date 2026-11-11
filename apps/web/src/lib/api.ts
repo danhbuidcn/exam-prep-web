@@ -24,6 +24,9 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
+/** Raw call for S3 pages and the shared S3 server action (typed by the caller). */
+export const callApi = <T>(method: string, path: string, body?: unknown) => call<T>(method, path, body);
+
 /** Cached per request: the layout and the page share one call. */
 export const getProfile = cache(() => call<Profile>("GET", "/me"));
 
