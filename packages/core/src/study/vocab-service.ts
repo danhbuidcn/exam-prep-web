@@ -50,6 +50,16 @@ function check<T>(res: { data: T | null; error: { message: string } | null }): T
   return res.data as T;
 }
 
+/** Reads every row of a query in pages of 1000 (the API returns at most 1000 rows per request). */
+export async function pageAll<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const part = check<T[]>(await page(from, from + 999));
+    rows.push(...part);
+    if (part.length < 1000) return rows;
+  }
+}
+
 /** Content rows by id, in chunks (URL length). */
 export async function wordsByIds(ids: string[]): Promise<Map<string, LibraryWord>> {
   const out = new Map<string, LibraryWord>();
@@ -84,9 +94,17 @@ async function loadMyWords(ctx: UserContext): Promise<MyWordRow[]> {
 }
 
 /** contentRef → the learner's state, for every saved library item. */
-export async function myStates(ctx: UserContext): Promise<Map<string, MyState>> {
+export async function myStates(ctx: UserContext, refs?: string[]): Promise<Map<string, MyState>> {
   const out = new Map<string, MyState>();
-  for (const w of await loadMyWords(ctx)) if (w.content_ref) out.set(w.content_ref, { userWordId: w.id, status: masteryOf(w.srs_cards) });
+  const rows = refs
+    ? (await Promise.all(Array.from({ length: Math.ceil(refs.length / 100) }, (_, i) =>
+        ctx.db
+          .from("user_words")
+          .select("id, kind, content_ref, custom_text, custom_meaning_vi, source, source_ref, source_title, contexts, created_at, srs_cards(state, scheduled_days, due)")
+          .in("content_ref", refs.slice(i * 100, i * 100 + 100)) as unknown as PromiseLike<{ data: MyWordRow[] | null; error: { message: string } | null }>,
+      ))).flatMap((r) => check<MyWordRow[]>(r))
+    : await loadMyWords(ctx);
+  for (const w of rows) if (w.content_ref) out.set(w.content_ref, { userWordId: w.id, status: masteryOf(w.srs_cards) });
   return out;
 }
 
@@ -96,7 +114,7 @@ const stateOf = (states: Map<string, MyState>, id: string): MyState => states.ge
 
 export async function vocabToday(ctx: UserContext): Promise<{ due: number; fresh: number }> {
   const now = new Date().toISOString();
-  const due = check<{ user_word_id: string }[]>(await ctx.db.from("srs_cards").select("user_word_id").lte("due", now).gt("reps", 0));
+  const due = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").lte("due", now).order("id").range(a, b) as never);
   const mine = await loadMyWords(ctx);
   const library = await wordsByIds(mine.filter((w) => w.content_ref && w.kind === "word" && !w.srs_cards.length).map((w) => w.content_ref!));
   const fresh = mine.filter((w) => !w.srs_cards.length && hasMeaning(w, library)).length;
@@ -125,7 +143,7 @@ function libraryQuery(filter: LibraryFilter, columns: string, head = false) {
   let query = contentDb().from("words").select(columns, head ? { count: "exact", head: true } : { count: "exact" }).is("archived_at", null).eq("is_ready", true);
   if (filter.cefr?.length) query = query.in("cefr", filter.cefr);
   if (filter.topic?.length) query = query.in("topic", filter.topic);
-  const q = filter.q?.trim().toLowerCase().replace(/[%,()*]/g, "");
+  const q = filter.q?.trim().toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "");
   if (q) query = query.or(`lemma.ilike.${q}%,variants.cs.{${q}}`);
   return query;
 }
@@ -135,7 +153,7 @@ export async function listLibrary(ctx: UserContext, filter: LibraryFilter) {
   const limit = Math.min(filter.limit ?? PAGE_SIZE, 100);
   const res = await libraryQuery(filter, WORD_COLUMNS).order("lemma").order("pos").range(offset, offset + limit - 1);
   const rows = check<WordRow[]>(res as never);
-  const states = await myStates(ctx);
+  const states = await myStates(ctx, rows.map((r) => r.id));
   return {
     total: res.count ?? rows.length,
     words: rows.map((r) => ({ ...toLibraryWord(r), ...stateOf(states, r.id) })),
@@ -154,13 +172,11 @@ export async function libraryLevels(): Promise<Record<string, number>> {
  * for a session of just these words.
  */
 export async function saveTen(ctx: UserContext, filter: LibraryFilter, random: boolean): Promise<string[]> {
-  const states = await myStates(ctx);
   const rows = check<{ id: string }[]>(await libraryQuery(filter, "id").order("lemma").limit(2000) as never);
+  const states = await myStates(ctx, rows.map((r) => r.id));
   let pool = rows.map((r) => r.id).filter((id) => !states.get(id));
   if (random) pool = pool.map((id) => ({ id, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.id);
-  const ids: string[] = [];
-  for (const id of pool.slice(0, 10)) ids.push(await saveWord(ctx, { kind: "word", contentRef: id, source: "library" }));
-  return ids;
+  return Promise.all(pool.slice(0, 10).map((id) => saveWord(ctx, { kind: "word", contentRef: id, source: "library" })));
 }
 
 // ---- Decks ----
@@ -196,18 +212,14 @@ export async function deckWords(ctx: UserContext, deckId: string) {
   );
   if (!links.length) throw new NotFoundError("Deck not found");
   const words = await wordsByIds(links.map((l) => l.word_id));
-  const states = await myStates(ctx);
+  const states = await myStates(ctx, links.map((l) => l.word_id));
   return links.map((l) => words.get(l.word_id)).filter(Boolean).map((w) => ({ ...w!, ...stateOf(states, w!.id) }));
 }
 
 /** "Học 10" on a deck: saves the first 10 unsaved words of the deck. */
 export async function saveDeckTen(ctx: UserContext, deckId: string): Promise<string[]> {
   const words = await deckWords(ctx, deckId);
-  const ids: string[] = [];
-  for (const w of words.filter((x) => !x.userWordId).slice(0, 10)) {
-    ids.push(await saveWord(ctx, { kind: "word", contentRef: w.id, source: "deck", sourceRef: deckId }));
-  }
-  return ids;
+  return Promise.all(words.filter((x) => !x.userWordId).slice(0, 10).map((w) => saveWord(ctx, { kind: "word", contentRef: w.id, source: "deck", sourceRef: deckId })));
 }
 
 // ---- Collocations, phrasal verbs, ideas (small lists, no paging) ----
@@ -447,13 +459,33 @@ export async function previewWords(ctx: UserContext, raw: string, format: "list"
 /** Saves the preview rows that are not saved yet. Returns how many were added. */
 export async function importWords(ctx: UserContext, raw: string, format: "list" | "file"): Promise<number> {
   const rows = (await previewWords(ctx, raw, format)).filter((r) => r.group !== "saved");
-  for (const r of rows) {
-    if (r.contentRef) {
-      const id = await saveWord(ctx, { kind: "word", contentRef: r.contentRef, source: format === "file" ? "import" : "manual" });
-      if (r.meaning && r.meaning !== r.libraryMeaningVi) await updateMeaning(ctx, id, r.meaning);
-    } else {
-      await saveWord(ctx, { kind: "word", text: r.text, meaning: r.meaning, source: format === "file" ? "import" : "manual" });
+  const source: WordSource = format === "file" ? "import" : "manual";
+  const records: NewWord[] = rows.map((r) =>
+    r.contentRef
+      ? { user_id: ctx.userId, kind: "word", content_ref: r.contentRef, custom_text: null, custom_meaning_vi: r.meaning && r.meaning !== r.libraryMeaningVi ? r.meaning.trim() : null, source }
+      : { user_id: ctx.userId, kind: "word", content_ref: null, custom_text: r.text.trim(), custom_meaning_vi: r.meaning?.trim() || null, source },
+  );
+  // One insert per 200 rows. A parallel request may have saved some of them first → fall back to saving one by one.
+  const { error } = await insertChunks(ctx, records);
+  if (error) {
+    for (const r of rows) {
+      if (r.contentRef) {
+        const id = await saveWord(ctx, { kind: "word", contentRef: r.contentRef, source });
+        if (r.meaning && r.meaning !== r.libraryMeaningVi) await updateMeaning(ctx, id, r.meaning);
+      } else {
+        await saveWord(ctx, { kind: "word", text: r.text, meaning: r.meaning, source });
+      }
     }
   }
   return rows.length;
+}
+
+type NewWord = { user_id: string; kind: WordKind; content_ref: string | null; custom_text: string | null; custom_meaning_vi: string | null; source: WordSource };
+
+async function insertChunks(ctx: UserContext, records: NewWord[]): Promise<{ error: { message: string } | null }> {
+  for (let i = 0; i < records.length; i += 200) {
+    const { error } = await ctx.db.from("user_words").insert(records.slice(i, i + 200));
+    if (error) return { error };
+  }
+  return { error: null };
 }

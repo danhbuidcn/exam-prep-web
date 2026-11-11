@@ -131,3 +131,8 @@ begin
     execute format('create policy %I on public.%I for delete to authenticated using (user_id = auth.uid())', t || '_delete', t);
   end loop;
 end $$;
+
+-- One XP event per (user, kind, ref) for the S3 kinds: double submits cannot pay twice, and the "already paid?" lookup is indexed.
+create unique index xp_events_s3_ref_idx on public.xp_events (user_id, kind, ref)
+  where ref is not null and kind in ('vocab_session', 'grammar_correct', 'dictation_sentence');
+create index review_logs_session_idx on public.review_logs (session_id) where session_id is not null;

@@ -11,7 +11,8 @@ const ALLOWED = /^\/ielts\/(vocab|grammar|dictation)(\/|\?|$)/;
  * `revalidate`: page path to refresh after a change.
  */
 export async function s3Action<T = unknown>(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: unknown, revalidate?: string): Promise<T> {
-  if (!ALLOWED.test(path)) throw new Error("Path not allowed");
+  // No dot-segments, doubled or escaped slashes, encoded dots, or fragments: they could walk out of the allowed prefix.
+  if (!ALLOWED.test(path) || /\.\.|\/\/|\\|%2e|%2f|%5c|#/i.test(path)) throw new Error("Path not allowed");
   const result = await callApi<T>(method, path, body);
   if (revalidate) revalidatePath(revalidate);
   return result;

@@ -22,6 +22,17 @@ async function getStreak({ db: client, userId }: UserContext) {
   return data ?? { current: 0, longest: 0, last_day: null };
 }
 
+/** Like `awardXp`, but a repeated (kind, ref) pays nothing. Returns false when the event already existed. */
+export async function awardXpOnce(ctx: UserContext, kind: XpKind, ref: string, amount?: number): Promise<boolean> {
+  try {
+    await awardXp(ctx, kind, ref, amount);
+    return true;
+  } catch (e) {
+    if ((e as { code?: string }).code === "23505") return false;
+    throw e;
+  }
+}
+
 export async function awardXp(
   ctx: UserContext,
   kind: XpKind,

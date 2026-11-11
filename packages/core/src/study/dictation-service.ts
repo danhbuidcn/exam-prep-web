@@ -1,7 +1,7 @@
 // S3 F7: dictation lessons. Grading happens on the server; only the first check of a sentence scores.
 import { contentDb } from "../content/client";
 import { NotFoundError } from "../errors";
-import { awardXp } from "../progress/service";
+import { awardXpOnce } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { dictationWords, dictationXp, gradeDictation } from "./answers";
 
@@ -100,8 +100,8 @@ export async function checkDictationSentence(
   let xp = 0;
   if (!results[input.index]) {
     xp = dictationXp(correct, expected.length, input.hints);
+    if (xp > 0 && !(await awardXpOnce(ctx, "dictation_sentence", `${attemptId}:${input.index}`, xp))) xp = 0;
     results[input.index] = { answers: input.answers, marks, correct, total: expected.length, hints: input.hints, xp };
-    if (xp > 0) await awardXp(ctx, "dictation_sentence", `${attemptId}:${input.index}`, xp);
   }
   const done = it.sentences.every((_, i) => results[i]);
   const scored = results.filter(Boolean) as SentenceResult[];

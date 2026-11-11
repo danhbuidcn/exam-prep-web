@@ -2,12 +2,12 @@
 import { randomUUID } from "node:crypto";
 import { aiAvailable, askNow } from "../ai/jobs";
 import { contentDb } from "../content/client";
-import { awardXp } from "../progress/service";
+import { awardXpOnce } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { sentenceCheck } from "./ai-handlers";
 import { pickDistractors, type ChoiceWord } from "./session";
 import { daysUntil, masteryOf, newCardState, ratingNumber, reviewCard, type SrsCardState, type SrsDirection, type SrsRating } from "./srs";
-import { resolveMyWords, toLibraryWord, wordsByIds, type LibraryWord } from "./vocab-service";
+import { pageAll, resolveMyWords, toLibraryWord, wordsByIds, type LibraryWord } from "./vocab-service";
 
 export type VocabMode = "recognition" | "production" | "mixed";
 export type Exercise = "flip" | "choice" | "typing" | "sentence";
@@ -138,7 +138,7 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
   const canSentence = settings.exercises.includes("sentence") && aiAvailable();
 
   if (input.kind === "new") {
-    const cards = check<{ user_word_id: string }[]>(await ctx.db.from("srs_cards").select("user_word_id"));
+    const cards = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").order("id").range(a, b) as never);
     const withCards = new Set(cards.map((c) => c.user_word_id));
     const ids = input.userWordIds?.length ? input.userWordIds : mine.filter((w) => !withCards.has(w.id)).map((w) => w.id);
     for (const id of ids) {
@@ -153,8 +153,9 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
       }
     }
   } else {
-    const due = check<{ user_word_id: string; direction: SrsDirection; due: string }[]>(
-      await ctx.db.from("srs_cards").select("user_word_id, direction, due").lte("due", new Date().toISOString()).order("due") as never,
+    const nowIso = new Date().toISOString();
+    const due = await pageAll<{ user_word_id: string; direction: SrsDirection; due: string }>((a, b) =>
+      ctx.db.from("srs_cards").select("user_word_id, direction, due").lte("due", nowIso).order("due").order("id").range(a, b) as never,
     );
     const directions = directionsOf(settings.mode);
     for (const card of due) {
@@ -214,15 +215,12 @@ export async function answerStep(
 export async function finishSession(ctx: UserContext, sessionId: string) {
   const answered = check<{ id: string }[]>(await ctx.db.from("review_logs").select("id").eq("session_id", sessionId).limit(1));
   if (!answered.length) return { xp: 0 };
-  const already = check<{ id: string }[]>(await ctx.db.from("xp_events").select("id").eq("kind", "vocab_session").eq("ref", sessionId).limit(1));
-  if (already.length) return { xp: 0 };
-  await awardXp(ctx, "vocab_session", sessionId);
-  return { xp: 25 };
+  return (await awardXpOnce(ctx, "vocab_session", sessionId)) ? { xp: 25 } : { xp: 0 };
 }
 
 /** Count of items reviewed at least once (badges at 100 / 500 / 1000). */
 export async function reviewedItemCount(ctx: UserContext): Promise<number> {
-  const rows = check<{ user_word_id: string }[]>(await ctx.db.from("srs_cards").select("user_word_id").gt("reps", 0));
+  const rows = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").gt("reps", 0).order("id").range(a, b) as never);
   return new Set(rows.map((r) => r.user_word_id)).size;
 }
 

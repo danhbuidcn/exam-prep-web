@@ -2,7 +2,7 @@
 import { aiAvailable, askNow } from "../ai/jobs";
 import { contentDb } from "../content/client";
 import { ConflictError, NotFoundError } from "../errors";
-import { awardXp } from "../progress/service";
+import { awardXpOnce } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { grammarCheck, grammarSentence } from "./ai-handlers";
 import { gradeGrammarAnswer } from "./answers";
@@ -263,11 +263,7 @@ export async function answerGrammar(
 
   let xp = 0;
   if (g.verdict === "correct") {
-    const before = check<{ id: string }[]>(await ctx.db.from("xp_events").select("id").eq("kind", "grammar_correct").eq("ref", e.id).limit(1));
-    if (!before.length) {
-      await awardXp(ctx, "grammar_correct", e.id);
-      xp = 10;
-    }
+    if (await awardXpOnce(ctx, "grammar_correct", e.id)) xp = 10;
     if (input.fromMistakes) check(await ctx.db.from("grammar_mistakes").update({ resolved_at: new Date().toISOString() }).eq("exercise_ref", e.id));
   } else {
     const old = check<{ id: string; wrong_count: number } | null>(await ctx.db.from("grammar_mistakes").select("id, wrong_count").eq("exercise_ref", e.id).maybeSingle());
