@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-11 | Chuyển hộp thoại cũ + ô ngày khảo sát sang component dùng chung | 🔄 đang làm | [2026-11-11-dialogs-to-shared.md](2026-11-11-dialogs-to-shared.md) |
+| 2026-11-11 | Chuyển hộp thoại cũ + ô ngày khảo sát sang component dùng chung; AI 80; bỏ Tạm dừng | ✅ xong, đã deploy PROD + migration cloud | [2026-11-11-dialogs-to-shared.md](2026-11-11-dialogs-to-shared.md) |
 | 2026-11-11 | Màn Tài khoản + Cài đặt theo mockup (cả điện thoại), tách component dùng chung | ✅ xong, đã deploy PROD | [2026-11-11-settings-account-shared-ui.md](2026-11-11-settings-account-shared-ui.md) |
 | 2026-11-11 | Trang Cài đặt web lệch mockup (thẻ, ô chọn, lịch) | ✅ xong, đã deploy PROD | [2026-11-11-settings-ui-vs-mockup.md](2026-11-11-settings-ui-vs-mockup.md) |
 | 2026-11-11 | Bỏ header.top, tài khoản sang menu bên, sửa lỗi UI mockup S4 | ✅ xong, đã deploy PROD | [2026-11-11-remove-top-header.md](2026-11-11-remove-top-header.md) |

@@ -1,7 +1,6 @@
 # Chuyển hộp thoại cũ + ô ngày khảo sát sang component dùng chung
 
-Trạng thái: 🔄 đang làm
-Tạo: 2026-11-11
+Trạng thái: ✅ xong, đã deploy PROD + migration cloud
 
 ## Plan
 
@@ -25,7 +24,7 @@ Tạo: 2026-11-11
 - [x] 6. (yêu cầu thêm) Popover tài khoản ở menu bên không tự đóng khi chọn mục → đóng khi chọn, bấm ra ngoài, Esc, đổi trang.
 - [x] 7. (yêu cầu thêm) Lượt chấm AI/ngày mặc định 80 như mockup: migration đổi default + cập nhật dòng đang là 8; `DEFAULT_USER_AI_LIMIT = 80`; sửa test + docs.
 - [x] 8. (yêu cầu thêm) Bỏ chức năng Tạm dừng: bỏ ở Cài đặt web (2 bố cục) + mobile, action `pauseStudy`, chữ i18n, schema/repo; migration xoá cột `user_settings.paused_until`; sửa spec (F2, F5, F9, db-personal), mockup S4, ghi `docs/decisions.md`.
-- [ ] 9. Test, lint, tsc, build, e2e S2, chụp ảnh; đẩy migration lên cloud; commit + deploy PROD.
+- [x] 9. Test, lint, tsc, build, e2e S2, chụp ảnh; đẩy migration lên cloud; commit + deploy PROD.
 
 ## Kết quả
 
@@ -37,3 +36,4 @@ Tạo: 2026-11-11
 - AI 80/ngày: migration `20261111000001_ai_limit_80_drop_pause.sql`, `DEFAULT_USER_AI_LIMIT = 80`; user mới có `ai_daily_limit = 80`, Cài đặt hiện "0 / 80".
 - Bỏ Tạm dừng: web (2 bố cục, action, i18n, test), mobile, shared schema, core repo, cột DB; spec F2/F5/F9, db-personal, ai.md, mockup S4; ghi `docs/decisions.md`.
 - Kiểm tra: test toàn repo qua (26 + 41 + 61 + 122 + 45); lint, tsc sạch; e2e S2 57/57 (lần chạy đầu hết thời gian chờ ở bước đếm câu sai, chạy lại qua).
+- 2026-11-11 · Deploy PROD READY (https://exam-prep-one-phi.vercel.app). Sau đó `supabase db push --linked`: migration `20261111000001` đã chạy, cloud "up to date". Kiểm tra cloud: 1 profile, `ai_daily_limit = 80`; `user_settings` không còn `paused_until`; `/login`, `/api/v1/health` trả 200.
