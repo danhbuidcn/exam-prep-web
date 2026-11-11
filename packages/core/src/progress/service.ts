@@ -1,10 +1,8 @@
 import { readProfile } from "../profile/repo";
 import type { UserContext } from "../user-context";
 import { BADGES, newlyEarned } from "./badges";
-import { dayNumber, localDay, nextStreak } from "./streak";
+import { dayNumber, localDay } from "./streak";
 import { XP, levelFromXp, type XpKind } from "./xp";
-
-const FULL_TEST_KINDS: XpKind[] = ["listening_full", "reading_full"];
 
 async function totalXp({ db: client, userId }: UserContext): Promise<number> {
   const { data, error } = await client.rpc("xp_total", { p_user: userId });
@@ -33,6 +31,10 @@ export async function awardXpOnce(ctx: UserContext, kind: XpKind, ref: string, a
   }
 }
 
+/**
+ * One RPC (`award_xp`) writes the XP event and advances the streak in a single transaction and returns what
+ * the badge check needs. Badges are written after it; if that fails, the next award re-checks and pays them.
+ */
 export async function awardXp(
   ctx: UserContext,
   kind: XpKind,
@@ -40,44 +42,27 @@ export async function awardXp(
   amount: number = XP[kind],
 ): Promise<{ total: number; level: number; newBadges: string[] }> {
   const { db: client, userId } = ctx;
-  const { error: xpError } = await client
-    .from("xp_events")
-    .insert({ user_id: userId, kind, amount, ref: ref ?? null });
-  if (xpError) throw xpError;
-
-  const profile = await readProfile(ctx);
-  const streak = nextStreak(await getStreak(ctx), new Date(), profile.timezone);
-  const { error: streakError } = await client
-    .from("streaks")
-    .upsert({ user_id: userId, ...streak }, { onConflict: "user_id" });
-  if (streakError) throw streakError;
-
-  const total = await totalXp(ctx);
+  const { data, error } = await client.rpc("award_xp", {
+    p_user: userId,
+    p_kind: kind,
+    p_amount: amount,
+    p_ref: ref ?? null,
+  });
+  if (error) throw error;
+  const result = data as { total: number; streak: number; owned_badges: string[]; full_tests: number };
+  const total = Number(result.total);
   const { level } = levelFromXp(total);
-
-  const { data: owned, error: ownedError } = await client
-    .from("badges")
-    .select("code")
-    .eq("user_id", userId);
-  if (ownedError) throw ownedError;
-
-  const { count: tests, error: testsError } = await client
-    .from("xp_events")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .in("kind", FULL_TEST_KINDS);
-  if (testsError) throw testsError;
 
   // Cards and target band have no data source yet (vocab and test-result tables come later).
   const newBadges = newlyEarned(
-    { streak: streak.current, level, cards: 0, tests: tests ?? 0, bandReached: false },
-    owned.map((b) => b.code),
+    { streak: result.streak, level, cards: 0, tests: result.full_tests, bandReached: false },
+    result.owned_badges,
   );
 
   if (newBadges.length > 0) {
     const { error: badgeError } = await client
       .from("badges")
-      .insert(newBadges.map((code) => ({ user_id: userId, code })));
+      .upsert(newBadges.map((code) => ({ user_id: userId, code })), { onConflict: "user_id,code", ignoreDuplicates: true });
     if (badgeError) throw badgeError;
     const { error: notifyError } = await client.from("notifications").insert(
       newBadges.map((code) => ({

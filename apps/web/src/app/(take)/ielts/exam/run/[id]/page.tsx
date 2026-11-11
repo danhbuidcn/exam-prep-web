@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { getExamState, getIeltsAttemptTest, getProfile } from "@/lib/api";
+import { getExamState, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
-import { Taker } from "../../../[skill]/[id]/taker";
+import { CachedTaker } from "../../../[skill]/[id]/cached-taker";
 import { startSectionAction } from "./actions";
 
 const MINUTES = { listening: 32, reading: 60 } as const;
@@ -18,8 +18,7 @@ export default async function ExamRunPage({ params }: { params: Promise<{ id: st
   const skillName = (s: string) => tr(s === "listening" ? "ieltsListening" : "ieltsReading");
 
   if (state.openChild) {
-    const test = await getIeltsAttemptTest(state.openChild.id);
-    return <Taker attempt={state.openChild} test={test} locale={locale} exam={{ parentId: id, number: state.sectionNumber, count: state.sectionCount }} />;
+    return <CachedTaker key={state.openChild.id} attempt={state.openChild} locale={locale} exam={{ parentId: id, number: state.sectionNumber, count: state.sectionCount }} />;
   }
 
   // Between parts: the clock of the next part only starts when the learner says so.

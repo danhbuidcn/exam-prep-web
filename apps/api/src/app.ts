@@ -32,7 +32,7 @@ import {
 } from "@exam-prep/core";
 import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/shared";
 
-import { requireAuth, type Env } from "./auth";
+import { requireAuth, requireFreshAuth, type Env } from "./auth";
 import { ApiError, onError } from "./errors";
 import { mountS3 } from "./s3-routes";
 
@@ -85,7 +85,7 @@ app.post("/me/consents", async (c) => {
 app.get("/me/ai-usage", async (c) => c.json(await readAiUsage(c.get("user"))));
 
 // Permanent: removes the auth user and every row and voice file of the user.
-app.delete("/me", async (c) => {
+app.delete("/me", requireFreshAuth, async (c) => {
   await deleteAccount(c.get("user"));
   return c.body(null, 204);
 });

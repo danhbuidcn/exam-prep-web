@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { TakeHeader } from "@/components/take/take-header";
 import { cn } from "@/lib/utils";
 import { btnOutline, btnPrimary, card, type CheckState } from "./shared";
 
@@ -21,6 +21,9 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const resultHref = `/ielts/grammar/check/result?id=${state.id}`;
+
+  // The result page opens after the last answer: have it ready.
+  useEffect(() => router.prefetch(resultHref), [router, resultHref]);
 
   // Reloading must not restart again.
   useEffect(() => {
@@ -96,30 +99,28 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
   const pct = N ? Math.round((state.correct / N) * 100) : 0;
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b bg-card">
-        <div className="flex h-14 items-center gap-3 px-3 sm:px-6">
-          <Link href="/ielts/grammar/check" aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted">
-            <ChevronLeft className="size-5" aria-hidden />
-            <span className="hidden sm:inline">{tr("grammar.exit")}</span>
-          </Link>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold max-sm:hidden">{tr("grammar.findGaps")}</p>
-          <span className="ml-auto text-sm tabular-nums text-muted-foreground">{Math.min(state.answered + 1, N)}/{N}</span>
-        </div>
-        <div className="flex gap-1 overflow-x-auto px-3 pb-2.5 sm:px-6" aria-label={tr("grammar.tiers")}>
-          {state.tiers.map((code, i) => (
-            <span
-              key={code}
-              aria-current={i === tierIndex ? "step" : undefined}
-              className={cn(
-                "min-w-[76px] flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-xs font-semibold",
-                i === tierIndex ? "bg-primary text-primary-foreground" : i < tierIndex ? "bg-success/15 text-success" : i === tierIndex + 1 ? "bg-primary/15 text-primary-text" : "bg-muted text-muted-foreground",
-              )}
-            >
-              {tr(`grammar.tier.${code}`)}
-            </span>
-          ))}
-        </div>
-      </header>
+      <TakeHeader
+        exit={{ label: tr("grammar.exit"), href: "/ielts/grammar/check" }}
+        title={tr("grammar.findGaps")}
+        below={
+          <div className="flex gap-1 border-t overflow-x-auto px-3 py-2 sm:px-6" aria-label={tr("grammar.tiers")}>
+            {state.tiers.map((code, i) => (
+              <span
+                key={code}
+                aria-current={i === tierIndex ? "step" : undefined}
+                className={cn(
+                  "min-w-[76px] flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-xs font-semibold",
+                  i === tierIndex ? "bg-primary text-primary-foreground" : i < tierIndex ? "bg-success/15 text-success" : i === tierIndex + 1 ? "bg-primary/15 text-primary-text" : "bg-muted text-muted-foreground",
+                )}
+              >
+                {tr(`grammar.tier.${code}`)}
+              </span>
+            ))}
+          </div>
+        }
+      >
+        <span className="ml-auto text-sm tabular-nums text-muted-foreground">{Math.min(state.answered + 1, N)}/{N}</span>
+      </TakeHeader>
 
       <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
         <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-3.5 p-4 sm:p-6")}>

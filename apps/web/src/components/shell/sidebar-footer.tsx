@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Flame, LogOut, Settings, Sparkles, User } from "lucide-react";
 import { signOut } from "@/app/(auth)/actions";
+import { clearContentCache } from "@/lib/content-cache";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
@@ -27,6 +28,7 @@ export function ProgressStats({ streak, xp, level, locale }: { streak: number; x
 
 export function AccountMenuLinks({ locale, onNavigate }: { locale: Locale; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const [leaving, setLeaving] = useState(false);
   const item = (href: string, label: string, Icon: typeof User) => (
     <Link
       href={href}
@@ -46,10 +48,12 @@ export function AccountMenuLinks({ locale, onNavigate }: { locale: Locale; onNav
       {item("/settings", t(locale, "settings"), Settings)}
       <button
         type="button"
-        onClick={() => signOut()}
-        className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-destructive hover:bg-muted"
+        disabled={leaving}
+        aria-busy={leaving}
+        onClick={() => { setLeaving(true); clearContentCache(); void signOut(); }}
+        className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-destructive hover:bg-muted disabled:opacity-60"
       >
-        <LogOut className="size-4" aria-hidden /> {t(locale, "signOut")}
+        <LogOut className={cn("size-4", leaving && "animate-pulse")} aria-hidden /> {t(locale, "signOut")}
       </button>
     </>
   );

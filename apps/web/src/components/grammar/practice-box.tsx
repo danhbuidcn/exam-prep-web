@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -19,6 +19,8 @@ export function PracticeBox({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const practice = `${base}/practice`;
+  // "Làm lại" goes there after a server call: warm it up so the click does not wait for the page too.
+  useEffect(() => router.prefetch(practice), [router, practice]);
 
   const reset = async () => {
     setBusy(true);
