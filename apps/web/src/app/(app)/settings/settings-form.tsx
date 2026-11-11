@@ -19,10 +19,10 @@ import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
 import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "@/lib/settings";
-import { pauseStudy, saveSettings, setVoiceConsent } from "./actions";
+import { saveSettings, setVoiceConsent } from "./actions";
 import { SettingsList } from "./settings-list";
 import {
-  BAND_OPTIONS, PAUSE_DAYS, SKILLS, bandValue, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
+  BAND_OPTIONS, SKILLS, bandValue, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
 } from "./options";
 
 type Theme = "system" | "light" | "dark";
@@ -44,13 +44,11 @@ export function SettingsForm({
   const [saved, setSaved] = useState<SettingsDraft>(() => draftFromProfile(profile));
   const [draft, setDraft] = useState<SettingsDraft>(saved);
   const [errors, setErrors] = useState<SettingsErrors>({});
-  const [pausedUntil, setPausedUntil] = useState<string | null>(profile.paused_until);
   const [voice, setVoice] = useState(profile.send_audio_to_ai);
   const [theme, setTheme] = useState<Theme>(profile.theme === "light" || profile.theme === "dark" ? profile.theme : "system");
   const [pending, start] = useTransition();
   const tr = (key: string) => t(locale, key);
   const today = todayInTimezone(profile.timezone);
-  const paused = pausedUntil !== null && pausedUntil > today;
   const err = (f: SettingsField) => (errors[f] ? validationMessages[locale][errors[f]!] : undefined);
   const set = (patch: Partial<SettingsDraft>) => setDraft((d) => ({ ...d, ...patch }));
 
@@ -83,11 +81,6 @@ export function SettingsForm({
     toast.success(tr("saved"));
     return null;
   };
-  const pause = (days: 1 | 7 | 30 | null) =>
-    start(async () => {
-      setPausedUntil(await pauseStudy(days));
-      toast.success(tr("saved"));
-    });
   const changeVoice = (granted: boolean) => {
     setVoice(granted);
     start(async () => {
@@ -170,11 +163,9 @@ export function SettingsForm({
           today={today}
           usage={usage}
           voice={voice}
-          pausedUntil={pausedUntil}
           theme={theme}
           pending={pending}
           saveField={saveField}
-          pause={pause}
           changeVoice={changeVoice}
           changeTheme={changeTheme}
           changeLocale={changeLocale}
@@ -202,21 +193,6 @@ export function SettingsForm({
           </SettingRow>
           <SettingRow label={tr("reminderTime")} error={err("reminder_time")}>
             {text("reminder_time", tr("reminderTime"), { type: "text", inputMode: "numeric", maxLength: 5, placeholder: "HH:MM", autoComplete: "off", className: "w-[136px]" })}
-          </SettingRow>
-          <SettingRow label={tr("pause")}>
-            {paused ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-text">{tr("pausedUntil").replace("{date}", pausedUntil!)}</span>
-                <Button type="button" variant="card" size="form" disabled={pending} onClick={() => pause(null)}>{tr("resume")}</Button>
-              </div>
-            ) : (
-              <Segmented
-                label={tr("pause")}
-                disabled={pending}
-                options={PAUSE_DAYS.map((n): [string, string] => [String(n), tr("pauseDays").replace("{n}", String(n))])}
-                onChange={(v) => pause(+v as 1 | 7 | 30)}
-              />
-            )}
           </SettingRow>
         </SectionCard>
 

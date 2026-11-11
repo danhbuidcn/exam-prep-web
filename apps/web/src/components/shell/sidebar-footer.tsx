@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Flame, LogOut, Settings, Sparkles, User } from "lucide-react";
 import { signOut } from "@/app/(auth)/actions";
@@ -83,14 +83,33 @@ export function SidebarFooter({
   locale: Locale;
 }) {
   const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // Close the popover when the page changes, on a click outside it, or on Escape.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   return (
-    <div className="relative mt-auto border-t px-3 pb-4 pt-3">
+    <div ref={box} className="relative mt-auto border-t px-3 pb-4 pt-3">
       <div className="px-3 pb-2">
         <ProgressStats streak={streak} xp={xp} level={level} locale={locale} />
       </div>
       {open && (
         <div role="menu" className="absolute inset-x-2.5 bottom-16 z-20 flex flex-col gap-0.5 rounded-xl border bg-card p-1.5 shadow-lg">
-          <AccountMenuLinks locale={locale} />
+          <AccountMenuLinks locale={locale} onNavigate={() => setOpen(false)} />
         </div>
       )}
       <button

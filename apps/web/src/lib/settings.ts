@@ -83,4 +83,3 @@ export function validateSettings(d: SettingsDraft, today: string): SettingsError
   return errors;
 }
 
-export { addDays } from "@exam-prep/shared";

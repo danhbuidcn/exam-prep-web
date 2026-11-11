@@ -42,7 +42,7 @@ export type MemoryStore = JobStore & {
   limits: Map<string, number>;
 };
 
-export const DEFAULT_USER_AI_LIMIT = 8;
+export const DEFAULT_USER_AI_LIMIT = 80;
 
 export function memoryStore(): MemoryStore {
   const jobs = new Map<string, JobRow>();

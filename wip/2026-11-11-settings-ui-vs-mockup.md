@@ -1,6 +1,6 @@
 # Trang Cài đặt web lệch mockup
 
-Trạng thái: ✅ xong, chưa commit/deploy
+Trạng thái: ✅ xong, đã deploy PROD (commit a22154a)
 Tạo: 2026-11-11
 
 ## Plan

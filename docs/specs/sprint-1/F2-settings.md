@@ -17,7 +17,6 @@ Thuộc: [Sprint 1](index.md).
 | Ngày/tuần | 3–7 | — |
 | Giờ nhắc | `HH:MM`, 08:00–22:00 | Giờ nhắc phải từ 08:00 đến 22:00 |
 
-- Tạm dừng 1 / 7 / 30 ngày → `paused_until = hôm nay + N`.
 - Mật khẩu mới: ít nhất 8 ký tự, nhập lại phải khớp.
 
 ## Luồng
@@ -36,7 +35,7 @@ flowchart TD
 | --- | --- |
 | Mục tiêu IELTS | Band tổng, band 4 kỹ năng, Academic/General, ngày thi IELTS (`ielts_profiles`) |
 | Mục tiêu TOEIC | Điểm mục tiêu 10–990, ngày thi TOEIC (`toeic_profiles`) |
-| Học tập & nhắc nhở | Phút/ngày, ngày/tuần (chung IELTS + TOEIC), múi giờ, giờ nhắc, tạm dừng (`user_settings`) |
+| Học tập & nhắc nhở | Phút/ngày, ngày/tuần (chung IELTS + TOEIC), múi giờ, giờ nhắc (`user_settings`) |
 | Giao diện | Sáng / Tối / Hệ thống · VI / EN |
 | AI | Lượt chấm AI hôm nay, công tắc gửi giọng nói (= đồng ý giọng nói; bật/tắt ghi vào `consents`, tắt = rút lại đồng ý) |
 | Làm lại kiểm tra đầu vào | Nút "Làm lại" (bài kiểm tra làm ở S5) |

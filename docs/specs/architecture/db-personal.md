@@ -49,7 +49,7 @@ Storage: bucket `speaking-audio` (riêng tư, S4) file `<user_id>/<attempt_id>/<
 | `display_name` | `text null` | Mặc định: phần trước `@` của email |
 | `program` | `text` | Đang học `ielts` · `toeic`; mặc định `ielts` |
 | `onboarded_at` | `timestamptz null` | Đặt khi xong khảo sát |
-| `ai_daily_limit` | `int` | Lượt AI/ngày; mặc định `8`; người dùng không tự sửa |
+| `ai_daily_limit` | `int` | Lượt AI/ngày; mặc định `80`; người dùng không tự sửa |
 
 ### `user_settings`
 
@@ -63,7 +63,6 @@ Storage: bucket `speaking-audio` (riêng tư, S4) file `<user_id>/<attempt_id>/<
 | `reminder_time` | `time null` | Giờ nhắc 08:00–22:00; mặc định `20:00` |
 | `minutes_per_day` | `int` | Chung IELTS + TOEIC; 15–240; mặc định `120` |
 | `days_per_week` | `int` | Chung IELTS + TOEIC; 3–7; mặc định `7` |
-| `paused_until` | `date null` | Tạm dừng tới ngày |
 | `send_audio_to_ai` | `boolean` | Mặc định `false` |
 | `vocab_mode` | `text` | (S3) `recognition` · `production` · `mixed`; mặc định `mixed` |
 | `vocab_batch` | `int` | (S3) Mặc định `40`; `0` = tất cả |

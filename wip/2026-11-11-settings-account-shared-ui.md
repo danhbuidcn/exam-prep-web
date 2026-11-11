@@ -1,6 +1,6 @@
 # Màn Tài khoản + Cài đặt theo mockup, tách component dùng chung
 
-Trạng thái: ✅ xong, chưa commit/deploy
+Trạng thái: ✅ xong, đã deploy PROD (commit a22154a)
 Tạo: 2026-11-11
 
 ## Plan

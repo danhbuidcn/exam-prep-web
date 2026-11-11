@@ -19,5 +19,4 @@ export const moduleOptions = (tr: Tr): [("academic" | "general"), string][] => [
 export const programOptions: [("ielts" | "toeic"), string][] = [["ielts", "IELTS"], ["toeic", "TOEIC"]];
 export const themeOptions = (tr: Tr): [("system" | "light" | "dark"), string][] => [["system", tr("themeSystemShort")], ["light", tr("themeLight")], ["dark", tr("themeDark")]];
 export const localeOptions = (tr: Tr): [("vi" | "en"), string][] => [["vi", tr("langVi")], ["en", tr("langEn")]];
-export const PAUSE_DAYS = [1, 7, 30] as const;
 export const labelOf = (options: Option[], value: string) => options.find(([v]) => v === value)?.[1] ?? value;

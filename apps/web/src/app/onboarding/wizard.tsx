@@ -5,6 +5,7 @@ import { initialDraft, planFor, STEP_COUNT, stepIsValid, toAnswers, validationMe
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { DatePicker } from "@/components/ui/date-picker";
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
 import { submitOnboarding } from "./actions";
@@ -146,8 +147,8 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     body = (
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <Label htmlFor="exam_date">{tr("obExamDate")}</Label>
-          <Input id="exam_date" type="date" min={today} value={d.exam_date} disabled={d.no_exam_date} aria-invalid={past} className="h-10" onChange={(e) => set({ exam_date: e.target.value })} />
+          <p className="font-medium">{tr("obExamDate")}</p>
+          <DatePicker full value={d.exam_date} min={today} today={today} label={tr("obExamDate")} locale={locale} invalid={past} disabled={d.no_exam_date} onChange={(v) => set({ exam_date: v })} />
           {past && <p role="alert" className="text-sm text-destructive">{validationMessages[locale].errExamDatePast}</p>}
         </div>
         <label className="flex items-center gap-2 text-sm">

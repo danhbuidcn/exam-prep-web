@@ -4,7 +4,7 @@ import type { UserContext } from "../user-context";
 type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Update"];
 
 // The profile is stored in 4 tables; callers see one flat object.
-const SETTINGS = ["locale", "theme", "timezone", "reminder_time", "paused_until", "send_audio_to_ai"] as const;
+const SETTINGS = ["locale", "theme", "timezone", "reminder_time", "send_audio_to_ai"] as const;
 const IELTS = [
   "target_overall", "target_l", "target_r", "target_w", "target_s",
   "current_band", "exam_date", "minutes_per_day", "days_per_week",

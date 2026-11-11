@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  BellIcon, BookOpenIcon, CalendarIcon, ClockIcon, GlobeIcon, LayersIcon, MicIcon, PaletteIcon, PauseIcon, RotateCcwIcon, SparklesIcon, TargetIcon,
+  BellIcon, BookOpenIcon, CalendarIcon, ClockIcon, GlobeIcon, LayersIcon, MicIcon, PaletteIcon, RotateCcwIcon, SparklesIcon, TargetIcon,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -14,11 +14,11 @@ import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
 import type { SettingsDraft, SettingsField } from "@/lib/settings";
 import {
-  BAND_OPTIONS, PAUSE_DAYS, SKILLS, bandValue, labelOf, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
+  BAND_OPTIONS, SKILLS, bandValue, labelOf, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
 } from "./options";
 
 type Theme = "system" | "light" | "dark";
-type Pick = "target_overall" | "ielts_module" | "timezone" | "program" | "theme" | "locale" | "pause";
+type Pick = "target_overall" | "ielts_module" | "timezone" | "program" | "theme" | "locale";
 type Edit = "minutes_per_day" | "days_per_week" | "toeic_target" | "reminder_time" | "exam_date" | "toeic_exam_date" | "skills";
 
 const NUMBER_LIMITS: Partial<Record<Edit, { min: number; max: number; step: number }>> = {
@@ -47,11 +47,9 @@ export function SettingsList({
   today,
   usage,
   voice,
-  pausedUntil,
   theme,
   pending,
   saveField,
-  pause,
   changeVoice,
   changeTheme,
   changeLocale,
@@ -63,11 +61,9 @@ export function SettingsList({
   today: string;
   usage: { used: number; limit: number };
   voice: boolean;
-  pausedUntil: string | null;
   theme: Theme;
   pending: boolean;
   saveField: (patch: Partial<SettingsDraft>) => Promise<string | null>;
-  pause: (days: 1 | 7 | 30 | null) => void;
   changeVoice: (granted: boolean) => void;
   changeTheme: (v: Theme) => void;
   changeLocale: (v: Locale) => void;
@@ -79,9 +75,7 @@ export function SettingsList({
   const [value, setValue] = useState("");
   const [skills, setSkills] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
-  const paused = pausedUntil !== null && pausedUntil > today;
 
-  const pauseOptions: Option[] = [["0", tr("pauseNone")], ...PAUSE_DAYS.map((n): Option => [String(n), tr("pauseDays").replace("{n}", String(n))])];
   const picks: Record<Pick, { title: string; options: Option[]; value: string; onChange: (v: string) => void }> = {
     target_overall: { title: tr("bandOverall"), options: BAND_OPTIONS, value: bandValue(saved.target_overall), onChange: (v) => void saveField({ target_overall: v }) },
     ielts_module: { title: tr("ieltsModule"), options: moduleOptions(tr), value: saved.ielts_module, onChange: (v) => void saveField({ ielts_module: v as SettingsDraft["ielts_module"] }) },
@@ -89,7 +83,6 @@ export function SettingsList({
     program: { title: tr("program"), options: programOptions, value: program, onChange: (v) => changeProgram(v as Program) },
     theme: { title: tr("colorMode"), options: themeOptions(tr), value: theme, onChange: (v) => changeTheme(v as Theme) },
     locale: { title: tr("language"), options: localeOptions(tr), value: locale, onChange: (v) => changeLocale(v as Locale) },
-    pause: { title: tr("pause"), options: pauseOptions, value: paused ? "" : "0", onChange: (v) => pause(v === "0" ? null : (+v as 1 | 7 | 30)) },
   };
   const pickRow = (k: Pick, icon: typeof TargetIcon, label: string, shown?: string) => (
     <ListRow icon={icon} label={label} value={shown ?? labelOf(picks[k].options, picks[k].value)} ariaHaspopup="listbox" onClick={() => setPicking(k)} />
@@ -195,7 +188,6 @@ export function SettingsList({
         {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}
         {pickRow("timezone", GlobeIcon, tr("timezone"))}
         {editRow("reminder_time", BellIcon, tr("reminderTime"), saved.reminder_time || tr("notSet"))}
-        {pickRow("pause", PauseIcon, tr("pause"), paused ? tr("pausedUntilShort").replace("{date}", dmy(pausedUntil!)) : tr("pauseOff"))}
       </ListGroup>
       <ListGroup label={tr("settingsLook")}>
         {pickRow("theme", PaletteIcon, tr("colorMode"))}

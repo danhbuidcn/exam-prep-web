@@ -25,6 +25,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-11 · Bỏ chức năng Tạm dừng học (Cài đặt, `user_settings.paused_until`, spec F2/F5/F9). Lượt chấm AI mỗi người mặc định 80/ngày như mockup (trước 8).
 - 2026-11-05 · Tách web / API (cách a): code riêng `apps/web` (chỉ giao diện) + `apps/api` (Hono, REST `/api/v1`) + `packages/core` (logic). API gắn vào route Next.js → chung 1 project Vercel, 1 lần deploy. Web và mobile app / tablet cùng gọi `/api/v1`; web không gọi thẳng Supabase. Hono chạy độc lập được → sau tách `api.domain` không sửa code.
 - 2026-11-05 · Supabase chia 2 project: **Cá nhân** (Auth + dữ liệu người dùng, chỉ lưu đáp án đã chọn + điểm) và **Nội dung** (đề, bài học, từ, audio; app chỉ đọc). Làm bài: tải đề 1 lần, trong lúc làm không gọi mạng, nộp 1 lần. Chi tiết: [two-projects.md](specs/architecture/two-projects.md).
 - 2026-11-05 · Code: tên biến, hàm, bảng, cột viết đủ chữ, không viết tắt khó hiểu (giữ `id`, `url`, `db`, `api`, `ai`, `srs`). Code cũ chỉ đổi khi sửa tới file đó.

@@ -24,6 +24,7 @@ export function DatePicker({
   locale,
   invalid,
   full,
+  disabled,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -33,6 +34,7 @@ export function DatePicker({
   locale: Locale;
   invalid?: boolean;
   full?: boolean;
+  disabled?: boolean;
 }) {
   const tr = (key: string) => t(locale, key);
   const [view, setView] = useState<View | null>(null);
@@ -133,7 +135,7 @@ export function DatePicker({
             <span key={d} className="pb-1.5 pt-1 text-center text-xs font-semibold text-muted-foreground">{d}</span>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-0.5">
+        <div className="grid grid-cols-7 justify-items-center gap-0.5">
           {Array.from({ length: 42 }, (_, i) => {
             const iso = isoOf(view.y, view.m, 1 - offset + i);
             const out = +iso.slice(5, 7) - 1 !== view.m;
@@ -147,7 +149,7 @@ export function DatePicker({
                 aria-pressed={on || undefined}
                 onClick={() => pick(iso)}
                 className={cn(
-                  "h-9 rounded-full text-sm max-md:h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "size-9 rounded-full text-sm max-md:size-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent",
                   out && "text-muted-foreground opacity-55",
                   iso === today && !on && "font-semibold text-primary-text shadow-[inset_0_0_0_1.5px_var(--primary)]",
@@ -170,6 +172,7 @@ export function DatePicker({
         type="button"
         aria-haspopup="dialog"
         data-full={full}
+        disabled={disabled}
         aria-expanded={!!view}
         aria-label={value ? `${label}: ${dmy(value)}` : label}
         onClick={() => (view ? setView(null) : open())}
@@ -177,6 +180,7 @@ export function DatePicker({
           "group inline-flex h-12 min-w-[170px] data-[full=true]:w-full items-center justify-between gap-3 rounded-lg border border-input bg-card px-3 text-left transition-[border-color,box-shadow]",
           "hover:border-primary aria-expanded:border-primary aria-expanded:ring-[3px] aria-expanded:ring-primary/20",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          "disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50 disabled:hover:border-input",
           invalid && "border-destructive",
         )}
       >

@@ -13,7 +13,6 @@ Thuộc: [Sprint 5](index.md). Khối dùng chung ở Dashboard và `/ielts/plan
 - **Tự đánh dấu xong:** xong 1 hoạt động → `completePlanItems(userId, kind, ref)` đánh dấu việc khớp hôm nay. Bấm thẻ không đổi trạng thái.
 - **Bỏ lỡ:** việc bắt buộc của ngày trước trong tuần → "Làm bù" hôm nay, không phạt, không tính vào x/y; hết tuần → bỏ.
 - **Chốt bài khi đến ngày:** ngày tới chỉ có loại việc + phút; lần mở đầu của ngày mới chọn bài cụ thể.
-- **Tạm dừng:** `paused_until ≥ hôm nay` → "Đang tạm dừng tới {ngày}" + "Học lại"; không sinh việc, không nhắc.
 - Xong mọi việc bắt buộc → thông báo "Xong kế hoạch hôm nay!" ([F9](F9-notifications.md)).
 
 ## Luồng

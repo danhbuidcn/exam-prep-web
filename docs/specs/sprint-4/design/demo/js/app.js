@@ -140,7 +140,6 @@
     if (k === 'theme') return [['system', t('Hệ thống')], ['light', t('Sáng')], ['dark', t('Tối')]];
     if (k === 'locale') return [['vi', 'Tiếng Việt'], ['en', 'English']];
     if (k === 'program') return [['ielts', 'IELTS'], ['toeic', 'TOEIC']];
-    if (k === 'pause') return [['0', t('Không tạm dừng')], ['1', t('1 ngày')], ['7', t('7 ngày')], ['30', t('30 ngày')]];
     return [];
   }
   var TITLES = { band: 'Band tổng', skL: 'Nghe', skR: 'Đọc', skW: 'Viết', skS: 'Nói', current: 'Band gần nhất', tz: 'Múi giờ', module: 'Loại IELTS',
@@ -380,15 +379,11 @@
       row(t('Ngày thi TOEIC'), dateField('k', 'toeicExam', d.toeicExam, { label: t('Ngày thi TOEIC'), bad: !!e.toeicExam }), '', e.toeicExam));
     var goalProg = card('target', 'Chương trình học', '', row(t('Chương trình'), segBtns([['ielts', 'IELTS'], ['toeic', 'TOEIC']], S.program, 'program')));
     var goal = goalProg + (S.program === 'toeic' ? goalToeic + goalIelts : goalIelts + goalToeic);
-    var paused = S.settings.pausedUntil && S.settings.pausedUntil > D.TODAY;
     var remind = card('bell', 'Học tập & nhắc nhở', '',
       row(t('Phút mỗi ngày'), inp('minutes', 'number', 's', 'min="15" max="240" step="5" aria-label="' + t('Phút mỗi ngày') + '"'), '', e.minutes) +
       row(t('Ngày mỗi tuần'), inp('days', 'number', 's', 'min="3" max="7" aria-label="' + t('Ngày mỗi tuần') + '"'), '', e.days) +
       row(t('Múi giờ'), pickBtn('draft', 'tz')) +
-      row(t('Giờ nhắc'), timeInput('data-k="reminder" aria-label="' + t('Giờ nhắc') + '"', d.reminder, e.reminder), '', e.reminder) +
-      row(t('Tạm dừng'), paused
-        ? '<span class="chip">' + ic('pause', 14) + (en() ? 'Paused until ' : 'Tạm dừng đến ') + dmy(S.settings.pausedUntil) + '</span><button type="button" class="btn out" data-act="resume">' + t('Tiếp tục học') + '</button>'
-        : segBtns([['1', '1 ngày'], ['7', '7 ngày'], ['30', '30 ngày']], '', 'pause')));
+      row(t('Giờ nhắc'), timeInput('data-k="reminder" aria-label="' + t('Giờ nhắc') + '"', d.reminder, e.reminder), '', e.reminder));
     var look = card('palette', 'Giao diện', '',
       row(t('Chế độ màu'), segBtns([['system', 'Hệ thống'], ['light', 'Sáng'], ['dark', 'Tối']], S.theme, 'theme')) +
       row(t('Ngôn ngữ'), segBtns([['vi', 'Tiếng Việt'], ['en', 'English']], S.locale, 'locale')));
@@ -438,13 +433,11 @@
     var toeic = group('Mục tiêu TOEIC',
       lrow('target', t('Điểm mục tiêu'), s.toeicScore, editAttr('toeicScore')) +
       lrow('calendar', t('Ngày thi TOEIC'), s.toeicExam ? dmy(s.toeicExam) : none, editAttr('toeicExam')));
-    var paused = s.pausedUntil && s.pausedUntil > D.TODAY;
     var remind = group('Học tập & nhắc nhở',
       lrow('clock', t('Phút mỗi ngày'), s.minutes + (en() ? ' min' : ' phút'), editAttr('minutes')) +
       lrow('calendar', t('Ngày mỗi tuần'), s.days + (en() ? ' days' : ' ngày'), editAttr('days')) +
       lrow('globe', t('Múi giờ'), labelFor('tz', s.tz), pickAttr('tz')) +
-      lrow('bell', t('Giờ nhắc'), s.reminder, editAttr('reminder')) +
-      lrow('pause', t('Tạm dừng'), paused ? (en() ? 'Until ' : 'Đến ') + dmy(s.pausedUntil) : t('Không'), 'data-act="pick" data-scope="pause" data-k="pause" aria-haspopup="listbox"'));
+      lrow('bell', t('Giờ nhắc'), s.reminder, editAttr('reminder')));
     var look = group('Giao diện',
       lrow('palette', t('Chế độ màu'), labelFor('theme', S.theme), pickAttr('theme')) +
       lrow('globe', t('Ngôn ngữ'), labelFor('locale', S.locale), pickAttr('locale')));
@@ -888,8 +881,6 @@
     if (a === 'logout') { S.session = null; ui.more = false; save(); return go('/login'); }
     if (a === 'draft') { ui.draft[k] = v; return render(); }
     if (a === 'audio') { ui.draft.audio = !ui.draft.audio; return render(); }
-    if (a === 'pause') return setPicked('pause', 'pause', v);
-    if (a === 'resume') { S.settings.pausedUntil = null; if (ui.draft) ui.draft.pausedUntil = null; save(); return render(); }
     if (a === 'save') {
       ui.errs = validate(ui.draft); if (Object.keys(ui.errs).length) return render();
       S.settings = clone(ui.draft); S.settings.minutes = +S.settings.minutes; S.settings.days = +S.settings.days; S.settings.toeicScore = +S.settings.toeicScore;

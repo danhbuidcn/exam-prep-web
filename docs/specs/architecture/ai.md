@@ -30,7 +30,7 @@ runPending(max)
 
 - Lỗi hết lượt không tính vào số lần thử.
 - Worker: `GET /api/ai/run` (`max: 5`); trang có job `pending` gọi mỗi 15 giây.
-- Hạn mức: chung `AI_DAILY_LIMIT` (80/ngày) + mỗi người `profiles.ai_daily_limit` (8/ngày).
+- Hạn mức: chung `AI_DAILY_LIMIT` (80/ngày) + mỗi người `profiles.ai_daily_limit` (80/ngày).
 - Đổi prompt/schema → tăng `promptVersion` trong input để bỏ cache cũ.
 
 ## Kết quả theo `kind`

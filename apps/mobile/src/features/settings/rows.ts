@@ -61,4 +61,3 @@ export function orderedSections(program: Profile['program']): Section[] {
 }
 
 /** Pause options in days (spec F2). */
-export const PAUSE_DAYS = [1, 7, 30] as const;

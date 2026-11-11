@@ -161,7 +161,7 @@ try {
   await page.goto(`${base}/ielts/mock-tests?skill=listening`);
   await page.getByRole("button", { name: "Listening mẫu A · Test 1" }).click();
   await page.getByRole("button", { name: "Part 1" }).click();
-  await page.getByRole("button", { name: "Kiểm tra khi làm" }).click();
+  await page.getByRole("radio", { name: "Kiểm tra khi làm" }).click();
   await page.getByRole("link", { name: "Bắt đầu" }).click();
   await page.waitForURL(/parts=1/);
   await page.locator("#q-1").locator('input[type="text"]').fill("Hargreaves");
@@ -212,7 +212,7 @@ try {
   ok(await visible(page.getByText("Hết giờ").first()), "blank answers are 'Hết giờ'");
   await shot("errors");
   await page.getByRole("button", { name: "Đổi" }).first().click();
-  await page.getByRole("dialog").getByRole("button", { name: "Dính bẫy" }).click();
+  await page.getByRole("listbox").getByRole("option", { name: "Dính bẫy" }).click();
   ok(await visible(page.getByText(/Dính bẫy$/).first()), "reason changed by the learner");
   await page.goto(`${base}/ielts/error-log?tab=map`);
   ok(await visible(page.getByText("↔").first()), "paraphrase map lists pairs");

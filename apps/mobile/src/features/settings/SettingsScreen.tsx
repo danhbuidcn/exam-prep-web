@@ -2,19 +2,19 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
-import { addDays, todayInTimezone, validationMessages, type Profile } from '@exam-prep/shared';
+import { todayInTimezone, validationMessages, type Profile } from '@exam-prep/shared';
 
 import { useProfile } from '@/features/auth/useGate';
 import { Button, ErrorText, Field } from '@/features/auth/ui';
 import { Dialog, DialogOption } from '@/features/shell/Dialog';
 import { parseText, validateField, type SettingsField } from '@/features/settings/fields';
-import { BANDS, orderedSections, PAUSE_DAYS, TIMEZONES, type Row } from '@/features/settings/rows';
+import { BANDS, orderedSections, TIMEZONES, type Row } from '@/features/settings/rows';
 import { appVersion, buildCode } from '@/features/version/build';
 import { useVersionStatus } from '@/features/version/useVersionStatus';
 import { LANGUAGES, setLanguage, type Language } from '@/i18n';
 import { api } from '@/lib/api';
 
-type Editing = { kind: 'row'; row: Row } | { kind: 'pause' } | { kind: 'language' } | { kind: 'retake' };
+type Editing = { kind: 'row'; row: Row } | { kind: 'language' } | { kind: 'retake' };
 
 /** Settings as grouped lists: tap a row, change it in a box, it saves right away. */
 export function SettingsScreen() {
@@ -69,7 +69,6 @@ export function SettingsScreen() {
     setEditing({ kind: 'row', row });
   };
 
-  const paused = me.paused_until && me.paused_until >= today ? me.paused_until : null;
   const row = editing?.kind === 'row' ? editing.row : null;
 
   const choices = (r: Row): [string | number, string][] => {
@@ -87,9 +86,6 @@ export function SettingsScreen() {
             {sec.rows.map((r) => (
               <Item key={r.field} label={t(`settings.${r.label}`)} value={show(r)} onPress={() => open(r)} />
             ))}
-            {sec.id === 'study' ? (
-              <Item label={t('settings.pause')} value={paused ? t('settings.pausedUntil', { date: paused }) : t('settings.pauseOff')} onPress={() => setEditing({ kind: 'pause' })} />
-            ) : null}
           </View>
         ))}
 
@@ -159,14 +155,6 @@ export function SettingsScreen() {
           </>
         ) : null}
         {row?.kind === 'choice' ? <ErrorText>{error}</ErrorText> : null}
-      </Dialog>
-
-      <Dialog visible={editing?.kind === 'pause'} title={t('settings.pause')} onClose={close}>
-        {PAUSE_DAYS.map((d) => (
-          <DialogOption key={d} label={t('settings.pauseDays', { n: d })} onPress={() => void save({ paused_until: addDays(today, d) }).then((ok) => ok && close())} />
-        ))}
-        {paused ? <DialogOption label={t('settings.resume')} onPress={() => void save({ paused_until: null }).then((ok) => ok && close())} /> : null}
-        <ErrorText>{error}</ErrorText>
       </Dialog>
 
       <Dialog visible={editing?.kind === 'language'} title={t('settings.language')} onClose={close}>

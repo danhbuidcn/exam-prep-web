@@ -131,7 +131,7 @@ describe.skipIf(!hasSupabase)("endpoints", () => {
   });
 
   it("GET /me/ai-usage returns used and limit", async () => {
-    expect(await json(await call("GET", "/me/ai-usage", tokenA))).toEqual({ used: 0, limit: 8 });
+    expect(await json(await call("GET", "/me/ai-usage", tokenA))).toEqual({ used: 0, limit: 80 });
     expect((await call("GET", "/me/ai-usage", "bad")).status).toBe(401);
   });
 

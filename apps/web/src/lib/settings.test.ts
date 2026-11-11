@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Profile } from "@exam-prep/shared";
-import { addDays, draftFromProfile, validateSettings } from "./settings";
+import { draftFromProfile, validateSettings } from "./settings";
 
 const today = "2026-11-06";
 const profile = {
@@ -39,13 +39,5 @@ describe("validateSettings", () => {
   it("accepts the edges: 15 and 240 minutes, 08:00 and 22:00", () => {
     for (const minutes_per_day of ["15", "240"]) expect(validateSettings({ ...draft, minutes_per_day }, today)).toEqual({});
     for (const reminder_time of ["08:00", "22:00"]) expect(validateSettings({ ...draft, reminder_time }, today)).toEqual({});
-  });
-});
-
-describe("addDays", () => {
-  it("adds days across month and year ends", () => {
-    expect(addDays("2026-11-06", 1)).toBe("2026-11-07");
-    expect(addDays("2026-11-06", 30)).toBe("2026-12-06");
-    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
   });
 });

@@ -267,14 +267,14 @@ isOneToOne: true
                   ]
                 },"user_settings": {
                   Row: {
-                    "created_at": string,"id": number,"locale": string,"paused_until": string | null,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
+                    "created_at": string,"id": number,"locale": string,"reminder_time": string | null,"send_audio_to_ai": boolean,"theme": string,"timezone": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: never,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
+                    "created_at"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: never,"locale"?: string,"paused_until"?: string | null,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
+                    "created_at"?: string,"id"?: never,"locale"?: string,"reminder_time"?: string | null,"send_audio_to_ai"?: boolean,"theme"?: string,"timezone"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {

@@ -5,7 +5,8 @@ import { useState, useTransition } from "react";
 import { Check, Headphones, BookOpen } from "lucide-react";
 import type { TestProgress, TestSummary } from "@exam-prep/core";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
+import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -77,80 +78,63 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
         </button>
       )}
 
-      <Dialog open={scopeOpen} onOpenChange={setScopeOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{test.title}</DialogTitle>
-            <DialogDescription className="sr-only">{tr("ieltsStart")}</DialogDescription>
-          </DialogHeader>
-          <button
-            type="button"
-            onClick={() => setParts([])}
-            className={cn("w-full rounded-2xl border-2 p-4 text-left", parts.length === 0 ? "border-primary bg-primary/10" : "border-border")}
-          >
-            <span className="flex items-center justify-between font-medium">{tr("ieltsFullTest")}{parts.length === 0 && <Check className="size-4 text-primary-text" aria-hidden />}</span>
-            <span className="text-sm text-muted-foreground">{fill(tr("ieltsFullTestHint"), { n: test.question_count, m: MINUTES[skill] })}</span>
-          </button>
-          <div className="space-y-2">
-            <p className="text-sm font-medium">{tr("ieltsPartsOnly")}</p>
-            <div className="flex flex-wrap gap-2">
-              {Array.from({ length: PARTS[skill] }, (_, i) => i + 1).map((n) => {
-                const on = parts.includes(n);
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => toggle(n)}
-                    aria-pressed={on}
-                    className={cn("flex h-11 items-center gap-1 rounded-full border-2 px-4 text-sm", on ? "border-primary bg-primary/10 text-primary-text" : "border-border")}
-                  >
-                    {partName(n)}
-                    {test.progress.practicedParts.includes(n) && <Check className="size-3.5 text-success" aria-label={tr("ieltsPartDone")} />}
-                  </button>
-                );
-              })}
-            </div>
-            {parts.length > 0 && (
-              <div className="flex gap-1 rounded-full bg-muted p-1" role="group">
-                {(["instant", "end"] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setFeedback(mode)}
-                    aria-pressed={feedback === mode}
-                    className={cn("h-10 flex-1 rounded-full px-3 text-sm", feedback === mode ? "bg-card font-medium text-primary-text shadow-sm" : "text-muted-foreground")}
-                  >
-                    {tr(mode === "instant" ? "ieltsCheckWhile" : "ieltsCheckAtEnd")}
-                  </button>
-                ))}
-              </div>
-            )}
-            {parts.length > 0 && <p className="text-xs text-muted-foreground">{tr("ieltsPartsHint")}</p>}
+      <EditDialog open={scopeOpen} onOpenChange={setScopeOpen} title={test.title} closeLabel={tr("ieltsClose")}>
+        <button
+          type="button"
+          onClick={() => setParts([])}
+          className={cn("w-full rounded-2xl border-2 p-4 text-left", parts.length === 0 ? "border-primary bg-primary/10" : "border-border")}
+        >
+          <span className="flex items-center justify-between font-medium">{tr("ieltsFullTest")}{parts.length === 0 && <Check className="size-4 text-primary-text" aria-hidden />}</span>
+          <span className="text-sm text-muted-foreground">{fill(tr("ieltsFullTestHint"), { n: test.question_count, m: MINUTES[skill] })}</span>
+        </button>
+        <div className="mt-4 space-y-2">
+          <p className="text-sm font-medium">{tr("ieltsPartsOnly")}</p>
+          <div className="flex flex-wrap gap-2">
+            {Array.from({ length: PARTS[skill] }, (_, i) => i + 1).map((n) => {
+              const on = parts.includes(n);
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => toggle(n)}
+                  aria-pressed={on}
+                  className={cn("flex h-11 items-center gap-1 rounded-full border-2 px-4 text-sm", on ? "border-primary bg-primary/10 text-primary-text" : "border-border")}
+                >
+                  {partName(n)}
+                  {test.progress.practicedParts.includes(n) && <Check className="size-3.5 text-success" aria-label={tr("ieltsPartDone")} />}
+                </button>
+              );
+            })}
           </div>
-          <DialogFooter>
-            <Button render={<Link href={startHref} />} className="w-full">{tr("ieltsStart")}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          {parts.length > 0 && (
+            <Segmented
+              full
+              label={tr("ieltsCheckMode")}
+              value={feedback}
+              options={[["instant", tr("ieltsCheckWhile")], ["end", tr("ieltsCheckAtEnd")]]}
+              onChange={setFeedback}
+            />
+          )}
+          {parts.length > 0 && <p className="text-xs text-muted-foreground">{tr("ieltsPartsHint")}</p>}
+        </div>
+        <DialogActions>
+          <Button type="button" variant="card" size="form" onClick={() => setScopeOpen(false)}>{tr("cancel")}</Button>
+          <Button render={<Link href={startHref} />} size="form" className="font-bold">{tr("ieltsStart")}</Button>
+        </DialogActions>
+      </EditDialog>
 
-      <Dialog open={redoOpen} onOpenChange={setRedoOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{tr("ieltsRedoTitle")}</DialogTitle>
-            <DialogDescription>{tr("ieltsRedoBody")}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRedoOpen(false)}>{tr("ieltsKeep")}</Button>
-            <Button
-              variant="destructive"
-              disabled={pending}
-              onClick={() => run(async () => { await discardAttemptAction(open!.id); setRedoOpen(false); })}
-            >
-              {tr("ieltsDiscard")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfirmDialog
+        open={redoOpen}
+        onOpenChange={setRedoOpen}
+        title={tr("ieltsRedoTitle")}
+        body={tr("ieltsRedoBody")}
+        closeLabel={tr("ieltsClose")}
+        cancelLabel={tr("ieltsKeep")}
+        confirmLabel={tr("ieltsDiscard")}
+        danger
+        pending={pending}
+        onConfirm={() => run(async () => { await discardAttemptAction(open!.id); setRedoOpen(false); })}
+      />
     </div>
   );
 }

@@ -23,7 +23,7 @@ describe.skipIf(!hasSupabase)("auth schema and row-level security", () => {
     const svc = admin();
     const { data: profile } = await svc.from("profiles").select("*").eq("user_id", a.id).single();
     expect(profile?.display_name).toBe(a.email.split("@")[0]);
-    expect(profile?.ai_daily_limit).toBe(8);
+    expect(profile?.ai_daily_limit).toBe(80);
     const { data: streak } = await svc.from("streaks").select("user_id").eq("user_id", a.id).maybeSingle();
     expect(streak?.user_id).toBe(a.id);
   });

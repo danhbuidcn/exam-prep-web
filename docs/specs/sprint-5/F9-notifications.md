@@ -17,7 +17,7 @@ Thuộc: [Sprint 5](index.md). Route: chuông ở header, `/notifications`.
 | `milestone_passed` / `milestone_extended` | Sau kiểm tra mốc | Đạt band / mốc +4 tuần |
 
 - Mỗi loại tối đa 1 lần / ngày. Giờ theo `user_settings.timezone`.
-- Đang tạm dừng hoặc ngày nghỉ → không gửi `plan_reminder`, `streak_risk`.
+- Ngày nghỉ → không gửi `plan_reminder`, `streak_risk`.
 - **Thông báo trình duyệt:** service worker `/sw.js`. Bấm "Bật nhắc học" → xin quyền. Được phép + `browser_notify` bật → hiện thông báo; bấm → mở đúng trang.
 - Không có máy chủ đẩy: tab đang mở tự kiểm tra mỗi 60 giây và khi mở app. Tab đóng → không nhắc (ghi rõ trong Cài đặt).
 

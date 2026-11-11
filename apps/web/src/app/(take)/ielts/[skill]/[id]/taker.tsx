@@ -6,7 +6,7 @@ import { ArrowLeft, Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
 import type { AttemptAnswer, AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -345,39 +345,32 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
         )}
       </footer>
 
-      <Dialog open={dialog === "submit"} onOpenChange={(open) => !open && setDialog(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{blank > 0 ? fill(tr("ieltsSubmitBlank"), { n: blank }) : tr("ieltsSubmitConfirm")}</DialogTitle>
-            <DialogDescription>
-              {blank > 0 ? tr("ieltsSubmitBlankBody") : ""}
-              {flagged.length > 0 && ` ${fill(tr("ieltsSubmitFlagged"), { n: flagged.length, list: flagged.map((q) => q.number).sort((a, b) => a - b).join(", ") })}`}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog(null)}>{tr("ieltsContinue")}</Button>
-            <Button disabled={pending} onClick={() => submit()}>{blank > 0 ? tr("ieltsSubmitAnyway") : tr("ieltsSubmit")}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfirmDialog
+        open={dialog === "submit"}
+        onOpenChange={(open) => !open && setDialog(null)}
+        title={blank > 0 ? fill(tr("ieltsSubmitBlank"), { n: blank }) : tr("ieltsSubmitConfirm")}
+        body={
+          <>
+            {blank > 0 ? tr("ieltsSubmitBlankBody") : ""}
+            {flagged.length > 0 && ` ${fill(tr("ieltsSubmitFlagged"), { n: flagged.length, list: flagged.map((q) => q.number).sort((a, b) => a - b).join(", ") })}`}
+          </>
+        }
+        closeLabel={tr("ieltsClose")}
+        cancelLabel={tr("ieltsContinue")}
+        confirmLabel={blank > 0 ? tr("ieltsSubmitAnyway") : tr("ieltsSubmit")}
+        pending={pending}
+        onConfirm={() => submit()}
+      />
 
-      <Dialog open={dialog === "notes"} onOpenChange={(open) => !open && setDialog(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{tr("ieltsNotesTitle")}</DialogTitle>
-            <DialogDescription className="sr-only">{tr("ieltsNotes")}</DialogDescription>
-          </DialogHeader>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={8} aria-label={tr("ieltsNotes")} className="w-full rounded-2xl border border-input bg-card p-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/40" />
-          <DialogFooter><Button onClick={() => setDialog(null)}>{tr("ieltsClose")}</Button></DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <EditDialog open={dialog === "notes"} onOpenChange={(open) => !open && setDialog(null)} title={tr("ieltsNotesTitle")} closeLabel={tr("ieltsClose")}>
+        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={8} aria-label={tr("ieltsNotes")} className="w-full rounded-2xl border border-input bg-card p-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/40" />
+        <DialogActions>
+          <Button size="form" className="font-bold" onClick={() => setDialog(null)}>{tr("done")}</Button>
+        </DialogActions>
+      </EditDialog>
 
-      <Dialog open={dialog === "all"} onOpenChange={(open) => !open && setDialog(null)}>
-        <DialogContent className="max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>{tr("ieltsSeeAll")}</DialogTitle>
-            <DialogDescription className="sr-only">{tr("ieltsSeeAll")}</DialogDescription>
-          </DialogHeader>
+      <EditDialog open={dialog === "all"} onOpenChange={(open) => !open && setDialog(null)} title={tr("ieltsSeeAll")} closeLabel={tr("ieltsClose")}>
+        <div className="space-y-4">
           {sections.map((sec, i) => (
             <div key={sec.partNumber} className="space-y-2">
               <p className="text-sm font-semibold">{partName(sec)} · {fill(tr("ieltsQuestionRange"), { from: sec.questionFrom, to: sec.questionTo })}</p>
@@ -388,21 +381,21 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
               </div>
             </div>
           ))}
-        </DialogContent>
-      </Dialog>
+        </div>
+      </EditDialog>
 
-      <Dialog open={dialog === "exit"} onOpenChange={(open) => !open && setDialog(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{tr("ieltsExitTitle")}</DialogTitle>
-            <DialogDescription>{tr("ieltsExitBody")}</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDialog(null)}>{tr("ieltsContinue")}</Button>
-            <Button disabled={pending} onClick={() => run(async () => { await sync(); router.push("/ielts/mock-tests"); })}>{tr("ieltsLeave")}</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ConfirmDialog
+        open={dialog === "exit"}
+        onOpenChange={(open) => !open && setDialog(null)}
+        title={tr("ieltsExitTitle")}
+        body={tr("ieltsExitBody")}
+        closeLabel={tr("ieltsClose")}
+        cancelLabel={tr("ieltsContinue")}
+        confirmLabel={tr("ieltsLeave")}
+        danger
+        pending={pending}
+        onConfirm={() => run(async () => { await sync(); router.push("/ielts/mock-tests"); })}
+      />
     </div>
   );
 }

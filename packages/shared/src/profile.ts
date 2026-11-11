@@ -71,7 +71,6 @@ export function makeProfileUpdateSchema(today: string) {
     days_per_week: z.number().int().min(3, "errDaysRange").max(7, "errDaysRange").optional(),
     timezone: z.string().optional(),
     reminder_time: reminderTime.nullable().optional(),
-    paused_until: z.string().nullable().optional(),
     locale: z.enum(["vi", "en"]).optional(),
     theme: z.enum(["system", "light", "dark"]).optional(),
     send_audio_to_ai: z.boolean().optional(),

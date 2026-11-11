@@ -12,16 +12,19 @@ export function Segmented<T extends string>({
   onChange,
   label,
   disabled,
+  full,
 }: {
   value?: T;
   options: [T, string][];
   onChange: (v: T) => void;
   label: string;
   disabled?: boolean;
+  /** Stretch to the row width; pills share it equally and may wrap their text. */
+  full?: boolean;
 }) {
   const radio = value !== undefined;
   return (
-    <div role={radio ? "radiogroup" : "group"} aria-label={label} className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
+    <div role={radio ? "radiogroup" : "group"} aria-label={label} className={cn("gap-0.5 rounded-lg bg-muted p-[3px]", full ? "flex w-full" : "inline-flex")}>
       {options.map(([v, text]) => (
         <button
           key={v}
@@ -30,7 +33,7 @@ export function Segmented<T extends string>({
           aria-checked={radio ? value === v : undefined}
           disabled={disabled}
           onClick={() => onChange(v)}
-          className={cn(item, value === v ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground")}
+          className={cn(item, full && "flex-1 justify-center whitespace-normal text-center", value === v ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground")}
         >
           {text}
         </button>
