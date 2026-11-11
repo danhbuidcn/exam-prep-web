@@ -97,7 +97,7 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b bg-card">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:px-6">
+        <div className="flex h-14 items-center gap-3 px-3 sm:px-6">
           <Link href="/ielts/grammar/check" aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium hover:bg-muted">
             <X className="size-5" aria-hidden />
             <span className="hidden sm:inline">{tr("grammar.exit")}</span>
@@ -105,7 +105,7 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
           <p className="min-w-0 flex-1 truncate text-sm font-semibold max-sm:hidden">{tr("grammar.findGaps")}</p>
           <span className="ml-auto text-sm tabular-nums text-muted-foreground">{Math.min(state.answered + 1, N)}/{N}</span>
         </div>
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2.5 sm:px-6" aria-label={tr("grammar.tiers")}>
+        <div className="flex gap-1 overflow-x-auto px-3 pb-2.5 sm:px-6" aria-label={tr("grammar.tiers")}>
           {state.tiers.map((code, i) => (
             <span
               key={code}

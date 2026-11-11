@@ -129,7 +129,7 @@ export function PracticeRunner({
 
   const header = (
     <header className="sticky top-0 z-20 border-b bg-card">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:px-6">
+      <div className="flex h-14 items-center gap-3 px-3 sm:px-6">
         <Link href={exitHref} aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium hover:bg-muted">
           <X className="size-5" aria-hidden />
           <span className="hidden sm:inline">{tr("grammar.exit")}</span>
