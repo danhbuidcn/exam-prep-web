@@ -343,8 +343,8 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
             <div role="alert" className="space-y-2 rounded-2xl border border-destructive/40 bg-destructive/8 p-4">
               <b className="block text-destructive">{tr("dictation.audioError")}</b>
               <div className="flex flex-wrap justify-end gap-2">
-                <Button variant="card" className="h-10" onClick={() => void player.play()}>{tr("dictation.retry")}</Button>
-                <Button variant="ghost" className="h-10 text-destructive" onClick={() => setShowText((v) => !v)}>{tr(showText ? "dictation.hideSentence" : "dictation.showSentence")}</Button>
+                <Button variant="card" className="h-11" onClick={() => void player.play()}>{tr("dictation.retry")}</Button>
+                <Button variant="ghost" className="h-11 text-destructive" onClick={() => setShowText((v) => !v)}>{tr(showText ? "dictation.hideSentence" : "dictation.showSentence")}</Button>
               </div>
               {showText && <p lang="en">{sentence.text}</p>}
             </div>
