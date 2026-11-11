@@ -10,7 +10,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab/review`.
 
 ### Cài đặt
 
-Lưu ở `user_settings`, đổi được giữa phiên (⚙).
+Lưu ở `user_settings`. Số mục mỗi lượt và loại bài tập chỉ chỉnh ở ⚙ của dải Hôm nay (trang Từ vựng). Chế độ còn đổi được giữa phiên bằng nút chọn ở header; áp dụng từ thẻ sau và lưu ngay.
 
 | Cài đặt | Giá trị | Mặc định |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ flowchart TD
 
 ## Mô tả
 
-- Header: ✕ (thoát, lưu phần đã làm) · chế độ · "x/N" · ⚙.
+- Header: ✕ (thoát, lưu phần đã làm) · nút chọn chế độ "Kết hợp ▾" (Nhận diện · Vận dụng · Kết hợp; điện thoại: hộp giữa màn) · "x/N". Không có ⚙.
 - Sau mỗi câu: xanh "Chính xác" / đỏ "Chưa đúng" + đáp án, nghĩa VI, ví dụ, "Lần ôn tới: sau N ngày".
 - **Hoàn thành:** "Bạn đã ôn N mục và học N mục mới", **+25 XP** (nếu trả lời ≥ 1 câu), Mục mới · Đã ôn · Độ chính xác (lần đầu), "Về trang từ vựng" / "Ôn lại".
 - Huy hiệu thẻ 100 / 500 / 1000: đếm mục đã ôn ≥ 1 lần.

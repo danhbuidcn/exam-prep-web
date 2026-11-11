@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Settings, Sparkles, X } from "lucide-react";
+import { ChevronDown, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Chip, EmptyCard, ListenButtons } from "@/components/vocab/parts";
 import { withBold } from "@/components/vocab/my-words";
-import { SrsSettingsDialog } from "@/components/vocab/srs-settings-dialog";
+import { Picker, PickerDialog } from "@/components/ui/picker";
 import type { SessionStep, SrsSettings } from "@/components/vocab/types";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -49,7 +49,9 @@ export function Session({
   const [queue, setQueue] = useState(steps);
   const requeued = useRef(new Set<string>());
   const [done, setDone] = useState(0);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mode, setMode] = useState(session.settings.mode);
+  const [modeOpen, setModeOpen] = useState(false);
+  const pool = useRef<SessionStep[]>([]); // cards hidden by the current mode; they come back if the mode widens
   // Per-question state
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
@@ -65,7 +67,7 @@ export function Session({
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const step = queue[0];
-  const total = steps.length + requeued.current.size;
+  const total = done + queue.length;
   const finished = steps.length > 0 && !step;
   const retry = step ? requeued.current.has(step.key) : false;
 
@@ -157,7 +159,7 @@ export function Session({
   // Keyboard: Enter = next / flip, 1–4 = choice or rating.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!step || settingsOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!step || modeOpen || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Enter" && (feedback || step.exercise === "intro") && !(isTyping(e.target) && !feedback)) {
         if (e.target instanceof HTMLButtonElement) return; // the focused button handles Enter itself
         e.preventDefault();
@@ -178,7 +180,23 @@ export function Session({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, feedback, flipped, pending, settingsOpen, next, pick, answer]);
+  }, [step, feedback, flipped, pending, modeOpen, next, pick, answer]);
+
+  // Mode change mid-session: the card on screen stays, later cards follow the new mode. Saved right away.
+  const changeMode = (m: string) => {
+    const nextMode = m as SrsSettings["mode"];
+    if (nextMode === mode) return;
+    const fits = (c: SessionStep) => c.exercise === "intro" || nextMode === "mixed" || c.direction === nextMode;
+    const order = new Map(steps.map((c, i) => [c.key, i]));
+    const rest = [...queue.slice(1), ...pool.current];
+    const keep = rest.filter(fits).sort((a, b) => (order.get(a.key) ?? 0) - (order.get(b.key) ?? 0));
+    pool.current = rest.filter((c) => !fits(c));
+    setQueue(queue.length ? [queue[0], ...keep] : keep);
+    setMode(nextMode);
+    const exercises = session.settings.exercises.filter((e) => nextMode !== "recognition" || e === "flip" || e === "choice");
+    s3Action("PUT", "/ielts/vocab/settings", { mode: nextMode, batch: session.settings.batch, exercises: exercises.length ? exercises : ["flip", "choice"] }, "/ielts/vocab").catch(() => toast.error(tr("vocab.failed")));
+  };
+  const modeOptions: [string, string][] = (["recognition", "production", "mixed"] as const).map((m) => [m, tr(`vocab.mode.${m}`)]);
 
   const header = (
     <header className="sticky top-0 z-20 border-b bg-card">
@@ -192,12 +210,13 @@ export function Session({
           <X className="size-5" aria-hidden />
           <span className="hidden sm:inline">{tr("vocab.s.exit")}</span>
         </Link>
-        <span className="truncate text-sm font-semibold">{tr(`vocab.mode.${session.settings.mode}`)}</span>
+        <Picker className="hidden w-40 sm:inline-flex" align="left" label={tr("vocab.set.mode")} value={mode} options={modeOptions} onChange={changeMode} />
+        <button type="button" onClick={() => setModeOpen(true)} aria-label={tr("vocab.set.mode")} className="flex h-11 items-center gap-1 rounded-xl border bg-card px-3 text-sm font-semibold sm:hidden">
+          {tr(`vocab.mode.${mode}`)}
+          <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
+        </button>
         <span className="flex-1" />
         <span className="text-sm tabular-nums text-muted-foreground">{steps.length ? `${Math.min(done + 1, total)}/${total}` : "0/0"}</span>
-        <button type="button" onClick={() => setSettingsOpen(true)} aria-label={tr("vocab.settings")} className="flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground">
-          <Settings className="size-[18px]" aria-hidden />
-        </button>
       </div>
     </header>
   );
@@ -208,7 +227,7 @@ export function Session({
       <main className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
         <div className="w-full max-w-[680px]">{children}</div>
       </main>
-      <SrsSettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} locale={locale} />
+      <PickerDialog open={modeOpen} onOpenChange={setModeOpen} title={tr("vocab.set.mode")} closeLabel={tr("vocab.close")} options={modeOptions} value={mode} onChange={changeMode} />
     </div>
   );
 

@@ -310,8 +310,8 @@
     if (!u.sess || u.sess.key !== key) { u.sess = buildSession(q); u.sess.key = key; }
     var s = u.sess, total = s.items.length;
     var hdr = function (n) {
-      return '<header class="s2th s3th"><a class="s2x" href="#/ielts/vocab" data-act="s3:sessexit" aria-label="Thoát">' + ic('x', 18) + '<span>Thoát</span></a><span class="s2tt">' + MODE[st().srs.mode] + '</span>' +
-        '<span class="s3sp"></span><span class="s2cnt">' + n + '</span><a class="ibtn" href="#/ielts/vocab/review?' + (q.ex ? 'ex=' + q.ex + '&' : '') + 'srs=set" aria-label="Cài đặt">' + ic('gear', 18) + '</a></header>';
+      return '<header class="s2th s3th"><a class="s2x" href="#/ielts/vocab" data-act="s3:sessexit" aria-label="Thoát">' + ic('x', 18) + '<span>Thoát</span></a>' + modePicker() +
+        '<span class="s3sp"></span><span class="s2cnt">' + n + '</span></header>';
     };
     if (!total) return '<div class="s2take">' + hdr('0/0') + '<div class="s3center">' + empty('Hôm nay đã xong. Lưu thêm từ ở Thư viện hoặc Bộ từ.', '<a class="btn pri" href="#/ielts/vocab">Về trang từ vựng</a>') + '</div></div>';
     if (q.done || s.i >= total) return '<div class="s2take">' + hdr(total + '/' + total) + '<div class="s3center">' + sessDone(q.done ? { answered: 12, firstRight: 10, newN: 4, total: 12 } : { answered: s.answered, firstRight: s.firstRight, newN: s.newN, total: total }) + '</div></div>';
@@ -639,6 +639,9 @@
     var shown = (opts.filter(function (o) { return o[0] === cur; })[0] || opts[0])[1];
     return '<span class="pickwrap s3dd ' + (cls || '') + '"><button type="button" class="pick" data-act="s3:ddopen" data-k="' + key + '" aria-haspopup="listbox" aria-expanded="' + (u.dd === key) + '" aria-label="' + esc(label) + ': ' + shown + '"><span class="pv">' + shown + '</span>' + ic('chevd', 16) + '</button>' +
       (u.dd === key && !A.isPhone() ? ddList(key, 'drop') : '') + '</span>';
+  }
+  function modePicker() {
+    return dropdown('mode', 'Chế độ', [['recog', MODE.recog], ['prod', MODE.prod], ['mix', MODE.mix]], st().srs.mode, function (v) { var S = st().srs; S.mode = v; if (v === 'recog') S.ex = S.ex.filter(function (x) { return x === 'flip' || x === 'mc'; }); A.save(); }, 's3md'); // đổi giữa phiên: áp dụng từ thẻ sau
   }
   function speedPicker() {
     return dropdown('speed', 'Tốc độ', SPEEDS.map(function (v) { return [v, v + '×']; }), u.dspeed.v, function (v) { u.dspeed.v = v; }, 's3spd');

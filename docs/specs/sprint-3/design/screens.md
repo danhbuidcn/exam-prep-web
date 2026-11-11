@@ -21,7 +21,7 @@ Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Th
 | 11 | Hộp Thêm từ · Danh sách | `#/ielts/vocab?tab=mine&add=list` | Ô nhiều dòng → xem trước 3 nhóm | [F2](../F2-my-words.md) |
 | 12 | Hộp Thêm từ · Tải file | `#/ielts/vocab?tab=mine&add=file` | Chọn file mẫu (Anki, Quizlet, 501 dòng → lỗi) → xem trước | [F2](../F2-my-words.md) |
 | 13 | Hộp Sửa nghĩa / Xoá từ | `#/ielts/vocab?tab=mine&edit=w4` · `&del=w4` | Sửa nghĩa VI; xoá hỏi lại, báo mất tiến độ ôn | [F2](../F2-my-words.md) |
-| 14 | Cài đặt ôn tập · giải thích (?) | `#/ielts/vocab?srs=set` · `?srs=help` | Chế độ, số mục mỗi lượt, loại bài tập; tắt hết → báo lỗi. Hộp (?) giải thích Nhận diện / Vận dụng / Thuộc | [F3](../F3-srs-session.md) |
+| 14 | Cài đặt ôn tập · giải thích (?) | `#/ielts/vocab?srs=set` · `?srs=help` | Chế độ, số mục mỗi lượt, loại bài tập; tắt hết → báo lỗi. Mở từ ⚙ ở dải Hôm nay (phiên ôn không có ⚙; chế độ đổi bằng nút chọn ở header). Hộp (?) giải thích Nhận diện / Vận dụng / Thuộc | [F3](../F3-srs-session.md) |
 | 15 | Phiên ôn · Thẻ lật | `#/ielts/vocab/review?ex=flip` | Mặt trước → Lật → Quên · Khó · Nhớ · Dễ | [F3](../F3-srs-session.md) |
 | 16 | Phiên ôn · Trắc nghiệm | `#/ielts/vocab/review?ex=mc` | 4 nghĩa VI, phím 1–4, xanh "Chính xác" / đỏ "Chưa đúng" | [F3](../F3-srs-session.md) |
 | 17 | Phiên ôn · Gõ từ | `#/ielts/vocab/review?ex=type` | Định nghĩa + nghĩa VI + "noun · 8 chữ cái", Xem gợi ý, Mình không biết | [F3](../F3-srs-session.md) |
