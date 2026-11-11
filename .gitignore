@@ -8,3 +8,8 @@ content/vocab/raw/kaikki-extract.jsonl
 ai_logs/
 supabase/.temp/
 supabase/.branches/
+
+# Local-only research screenshots and browser profiles
+reference/
+.browser-profile-*/
+tools/browser/
