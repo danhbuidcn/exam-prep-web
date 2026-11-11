@@ -2,6 +2,9 @@
 
 Trạng thái: 🔄 đang làm (owner `ok` 2026-11-11) · Tạo: 2026-11-11 12:00
 
+## Handoff
+Đang ở bước 7–10 (giao diện web): 3 agent viết UI Từ vựng / Ngữ pháp / Chính tả, mỗi agent chỉ sửa `apps/web/src/app/(app|take)/ielts/<vocab|grammar|dictation>/**`, `components/<area>/`, `lib/i18n-s3/<area>.ts`. Dev server: `cd apps/web && npx next dev -p 3099`; chụp ảnh: `node apps/web/scripts/s3-shot.mjs <dir> <urls>`. Backend + nội dung đã commit (`b3feb14`, `09c94da`). Bước tiếp: review UI, e2e `e2e-s3.mjs`, review agent khác, release (đẩy 2 migration cloud → `seed-s3.mjs --cloud` → deploy).
+
 ## Plan
 
 ### Input
@@ -24,7 +27,7 @@ Trạng thái: 🔄 đang làm (owner `ok` 2026-11-11) · Tạo: 2026-11-11 12:0
 - [x] 1. Migration Nội dung (`words`, `decks`, `deck_words`, `collocations`, `phrasal_verbs`, `ideas`, `grammar_*`, `dictation_items`) + Cá nhân (8 bảng trên + `user_settings` cột SRS, `grammar_explain_lang`) + RLS; test RLS (A không đọc của B, user không ghi `words`)
 - [x] 2. Nội dung từ: script Gemini sinh `meaning_vi` + `topic` → `a1-b1.vi.jsonl` (cache theo lô); xuất 100 từ mẫu cho owner duyệt
 - [x] 3. `packages/core`: FSRS (`ts-fsrs`, hẹn tối đa 365 ngày, gợi ý → 1 ngày), hàng đợi phiên, chấm Gõ từ, chấm ngữ pháp (chuẩn hoá, lệch 1 ký tự), chấm chính tả + XP, Tìm lỗ hổng (80%), nhập CSV Anki/Quizlet (≤ 500 dòng) — test theo DoD
-- [ ] 4. Nội dung viết tay: 22 chủ đề ngữ pháp A1–Nền tảng đủ bài + 1 bài mẫu mỗi tầng còn lại, collocations 12×20, phrasal 8×10, ý tưởng 2×8, chính tả 30 bài × 8 câu; kiểm tự động
+- [x] 4. Nội dung viết tay: 22 chủ đề ngữ pháp A1–Nền tảng đủ bài + 1 bài mẫu mỗi tầng còn lại, collocations 12×20, phrasal 8×10, ý tưởng 2×8, chính tả 30 bài × 8 câu; kiểm tự động
 - [x] 5. Script nạp `import-vocab`, `gen-decks`, `import-grammar`, `import-dictation` (chạy 2 lần không trùng) → DB Nội dung local
 - [x] 6. API `/api/v1`: từ vựng (thư viện, bộ từ, lưu/sửa/xoá, nhập, phiên ôn), ngữ pháp (bài, luyện, lỗi sai, lỗ hổng), chính tả (danh sách, lưu lượt)
 - [ ] 7. Web F1 + F2: trang Từ vựng 3 tab, Từ của tôi, hộp Thêm từ
@@ -45,3 +48,5 @@ Trạng thái: 🔄 đang làm (owner `ok` 2026-11-11) · Tạo: 2026-11-11 12:0
 - 2026-11-11 14:40 · Bước 5 xong: [seed-s3.mjs](../content/scripts/seed-s3.mjs) (id cố định từ tên → chạy 2 lần không trùng; đã thử). Local: 5.021 từ, 58 bộ, 30 bài chính tả, 240 collocations, 80 phrasal. Thêm cột `dictation_items.title_vi`.
 - 2026-11-11 14:40 · Bước 6 xong: service core `study/{vocab,srs,grammar,dictation}-service.ts`, `askNow` (gọi AI ngay, chờ ≤ 10 giây, dùng cache + hạn mức) + 4 bộ xử lý AI; route [s3-routes.ts](../apps/api/src/s3-routes.ts). Test: tích hợp 6/6 (lưu từ, phiên ôn + 25 XP 1 lần, nhập danh sách, ngữ pháp +10 XP lần đầu + Lỗi sai, Tìm lỗ hổng < 80% dừng, chính tả "ten"="10" → 9 XP), core 212, API 26.
 - Bước 4: xong chính tả 30, collocations 240, phrasal 80, ý tưởng 16, ngữ pháp A1–A2 (12 chủ đề) + sentence-types, verb-forms, conditionals, nominalization. Còn 8 chủ đề Nền tảng (2 agent đang viết).
+- 2026-11-11 15:10 · Bước 4 xong: 55 bài ngữ pháp (22 chủ đề A1–Nền tảng + 2 bài mẫu) + 11 bộ tổng hợp = 1.476 câu; chính tả 30 × 8; collocations 240; phrasal 80; ý tưởng 16. Kiểm tự động 84/84. Commit `09c94da`.
+- 2026-11-11 15:10 · Nền giao diện: bản dịch S3 tách 3 file [i18n-s3/](../apps/web/src/lib/i18n-s3/) (mỗi agent 1 file), server action chung [s3-actions.ts](../apps/web/src/app/(app)/ielts/s3-actions.ts) chỉ cho đường dẫn `/ielts/vocab|grammar|dictation`.
