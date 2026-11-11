@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { Segmented } from "@/components/ui/segmented";
+import { t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { MdBlocks, parseLesson } from "./lesson-markdown";
+import { BackLink, PageHead, card, type Lang, type Lesson } from "./shared";
+
+/** Lesson page body: title + VI | EN switch (saved per learner), focus, sections A/B/C…, high-band examples. */
+export function LessonView({ lesson, locale, back, children }: { lesson: Lesson; locale: Locale; back: { href: string; label: string }; children: React.ReactNode }) {
+  const tr = (key: string) => t(locale, key);
+  const [lang, setLang] = useState<Lang>(lesson.explainLang === "en" ? "en" : "vi");
+  const text = (lang === "en" ? lesson.content_en : lesson.content_vi) ?? lesson.content_vi ?? lesson.content_en ?? "";
+  const sections = parseLesson(text);
+  const hasText = Boolean(lesson.content_vi || lesson.content_en);
+
+  const change = (v: Lang) => {
+    setLang(v);
+    void s3Action("PUT", "/ielts/grammar/lang", { lang: v }).catch(() => undefined);
+  };
+
+  return (
+    <div className="space-y-4">
+      <PageHead
+        title={lesson.name_en}
+        sub={locale === "vi" ? lesson.name_vi : undefined}
+        action={hasText ? <Segmented<Lang> value={lang} onChange={change} label={tr("grammar.lang")} options={[["vi", tr("grammar.lang.vi")], ["en", tr("grammar.lang.en")]]} /> : undefined}
+      />
+      <div className="-mt-2"><BackLink href={back.href} label={back.label} /></div>
+      {lesson.focus && (
+        <p className="rounded-xl bg-primary/8 px-4 py-3 text-[15px]">
+          <b>{tr("grammar.focus")}</b> {lesson.focus}
+        </p>
+      )}
+      {sections.map((s, i) => (
+        <section key={i} className={cn(card, "space-y-3 p-4 sm:p-5")}>
+          {s.title && <h2 className="text-lg font-semibold">{s.title}</h2>}
+          <MdBlocks blocks={s.blocks} />
+        </section>
+      ))}
+      {lesson.high_band_examples?.length > 0 && (
+        <section className={cn(card, "space-y-3 p-4 sm:p-5")}>
+          <h2 className="text-lg font-semibold">{tr("grammar.highBand")}</h2>
+          {lesson.high_band_examples.map((s, i) => (
+            <p key={i} className="text-[15px] italic leading-7 text-muted-foreground">{s}</p>
+          ))}
+        </section>
+      )}
+      {children}
+    </div>
+  );
+}

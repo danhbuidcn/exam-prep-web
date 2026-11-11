@@ -1,0 +1,293 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { fill } from "@/lib/format";
+import { t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { answerText, btnOutline, btnPrimary, card, type AnswerResult, type Exercise, type Lang } from "./shared";
+
+export type PracticeItem = { lessonId: string; exercise: Exercise };
+type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
+type Feedback = { kind: "typo" } | { kind: "final"; result: AnswerResult };
+
+const LETTERS = "ABCD";
+
+/**
+ * Practice screen (F4) and "mistakes" mode (F6): one question at a time, Kiểm tra (Enter),
+ * typo → one retry, result panel, then a summary x/N with the answer review.
+ */
+export function PracticeRunner({
+  locale, explainLang, mode, title, exitHref, items, prior, nextHref,
+}: {
+  locale: Locale;
+  explainLang: Lang;
+  mode: "lesson" | "mistakes";
+  title: string;
+  exitHref: string;
+  items: PracticeItem[];
+  /** Answers saved earlier (lesson mode): exercise id → "+answer" / "-answer". */
+  prior: Record<string, string>;
+  nextHref: string | null;
+}) {
+  const tr = (key: string) => t(locale, key);
+  const N = items.length;
+  const [results, setResults] = useState<Record<string, Done>>(() => {
+    const out: Record<string, Done> = {};
+    for (const { exercise: e } of items) {
+      const p = prior[e.id];
+      if (p === undefined) continue;
+      out[e.id] = { ok: p.startsWith("+"), answer: p.slice(1), answers: e.answers ?? [], alreadyCorrect: Boolean(e.alreadyCorrect), explanationVi: e.explanationVi ?? null, explanationEn: e.explanationEn ?? null };
+    }
+    return out;
+  });
+  const firstOpen = items.findIndex(({ exercise }) => !(exercise.id in prior));
+  const [index, setIndex] = useState(firstOpen < 0 ? N : firstOpen);
+  const [value, setValue] = useState("");
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const [review, setReview] = useState(firstOpen < 0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const item = index < N ? items[index] : null;
+  const e = item?.exercise;
+  const final = feedback?.kind === "final";
+
+  const submit = useCallback(
+    async (alreadyCorrect = false) => {
+      if (!item || !e || busy || final) return;
+      const answer = alreadyCorrect ? "" : value.trim();
+      if (!alreadyCorrect && !answer) return;
+      setBusy(true);
+      setError(false);
+      try {
+        const result = await s3Action<AnswerResult>("POST", "/ielts/grammar/answers", {
+          lessonId: item.lessonId,
+          exerciseId: e.id,
+          answer,
+          ...(alreadyCorrect ? { alreadyCorrect: true } : {}),
+          ...(feedback?.kind === "typo" ? { retry: true } : {}),
+          ...(mode === "mistakes" ? { fromMistakes: true } : {}),
+        });
+        if (result.verdict === "typo") {
+          setFeedback({ kind: "typo" });
+          inputRef.current?.focus();
+        } else {
+          setFeedback({ kind: "final", result });
+          setResults((r) => ({
+            ...r,
+            [e.id]: { ok: result.verdict === "correct", answer: alreadyCorrect ? "__ok__" : answer, answers: result.answers, alreadyCorrect: result.alreadyCorrect, explanationVi: result.explanationVi, explanationEn: result.explanationEn },
+          }));
+        }
+      } catch {
+        setError(true);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [item, e, busy, final, value, feedback, mode],
+  );
+
+  const next = useCallback(() => {
+    setFeedback(null);
+    setValue("");
+    setError(false);
+    setIndex((i) => i + 1);
+  }, []);
+
+  useEffect(() => {
+    if (e && e.type !== "recognition") inputRef.current?.focus();
+  }, [e]);
+
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      const target = ev.target as HTMLElement | null;
+      if (!e || ev.ctrlKey || ev.metaKey || ev.altKey || (target?.tagName === "BUTTON" && target.getAttribute("role") !== "radio") || target?.tagName === "TEXTAREA" || target?.tagName === "A") return;
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (final) next();
+        else void submit();
+        return;
+      }
+      if (e.type === "recognition" && !final && target?.tagName !== "INPUT") {
+        const k = ev.key.toUpperCase();
+        const i = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : "1234".indexOf(ev.key);
+        if (i >= 0 && i < (e.options?.length ?? 0)) setValue(LETTERS[i]);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [e, final, next, submit]);
+
+  const explanation = (x: { explanationVi: string | null; explanationEn: string | null }) =>
+    explainLang === "en" ? x.explanationEn ?? x.explanationVi : x.explanationVi ?? x.explanationEn;
+  const rightText = (ex: Pick<Exercise, "type" | "options">, d: { answers: string[]; alreadyCorrect: boolean }) =>
+    d.alreadyCorrect ? tr("grammar.alreadyCorrect") : answerText(ex, d.answers[0] ?? "", tr("grammar.alreadyCorrect"));
+
+  const header = (
+    <header className="sticky top-0 z-20 border-b bg-card">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-3 sm:px-6">
+        <Link href={exitHref} aria-label={tr("grammar.exit")} className="flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium hover:bg-muted">
+          <X className="size-5" aria-hidden />
+          <span className="hidden sm:inline">{tr("grammar.exit")}</span>
+        </Link>
+        <p className="min-w-0 flex-1 truncate text-sm font-semibold">{title}</p>
+        <span className="text-sm tabular-nums text-muted-foreground">{Math.min(index + 1, N)}/{N}</span>
+      </div>
+    </header>
+  );
+
+  if (!item || !e) {
+    const right = items.filter(({ exercise }) => results[exercise.id]?.ok).length;
+    return (
+      <div className="flex min-h-screen flex-col">
+        {header}
+        <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
+          <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-4 p-5 sm:p-6")}>
+            {N === 0 ? (
+              <p className="text-muted-foreground">{tr("grammar.noQuestions")}</p>
+            ) : (
+              <>
+                <h1 className="text-lg font-semibold">{tr("grammar.summary")}</h1>
+                <p className="text-[26px] font-bold leading-[34px]">{fill(tr("grammar.score"), { x: right, n: N })}</p>
+                {mode === "mistakes" && <p className="text-muted-foreground">{tr("grammar.fixedNote")}</p>}
+              </>
+            )}
+            <div className="flex flex-wrap justify-end gap-2 max-sm:[&>*]:flex-1">
+              {N > 0 && <button type="button" aria-expanded={review} onClick={() => setReview(!review)} className={btnOutline}>{tr("grammar.review")}</button>}
+              {mode === "mistakes" ? (
+                <Link href="/ielts/grammar/mistakes" className={btnPrimary}>{tr("grammar.backToMistakes")}</Link>
+              ) : nextHref ? (
+                <Link href={nextHref} className={btnPrimary}>{tr("grammar.nextLesson")}</Link>
+              ) : (
+                <Link href="/ielts/grammar" className={btnPrimary}>{tr("grammar.backToGrammar")}</Link>
+              )}
+            </div>
+            {review && N > 0 && (
+              <ul className="divide-y border-t">
+                {items.map(({ exercise: x }) => {
+                  const d = results[x.id];
+                  const ok = Boolean(d?.ok);
+                  const answers = d ?? { answers: x.answers ?? [], alreadyCorrect: Boolean(x.alreadyCorrect), explanationVi: x.explanationVi ?? null, explanationEn: x.explanationEn ?? null };
+                  return (
+                    <li key={x.id} className="flex gap-3 py-3">
+                      <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", ok ? "bg-success/15 text-success" : "bg-destructive/12 text-destructive")}>{ok ? "✓" : "✕"}</span>
+                      <div className="flex min-w-0 flex-col gap-0.5 break-words">
+                        <span>{x.prompt}</span>
+                        {d && !ok && d.answer && <s className="text-sm text-destructive">{answerText(x, d.answer, tr("grammar.alreadyCorrect"))}</s>}
+                        {(answers.answers.length > 0 || answers.alreadyCorrect) && <span className="text-sm text-muted-foreground">{tr("grammar.answerIs")} <b className="text-success">{rightText(x, answers)}</b></span>}
+                        {!ok && explanation(answers) && <span className="text-sm text-muted-foreground">{explanation(answers)}</span>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const result = feedback?.kind === "final" ? feedback.result : null;
+  const ok = result?.verdict === "correct";
+  return (
+    <div className="flex min-h-screen flex-col">
+      {header}
+      <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
+        <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-3.5 p-4 sm:p-6")}>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr(`grammar.type.${e.type}`)}</span>
+          <p className="break-words text-[17px] font-medium leading-[26px]">{e.prompt}</p>
+
+          {e.type === "recognition" ? (
+            <div className="flex flex-col gap-2" role="radiogroup" aria-label={tr("grammar.answer")}>
+              {(e.options ?? []).map((o, i) => {
+                const L = LETTERS[i];
+                const right = result?.answers[0] === L;
+                const chosen = value === L;
+                return (
+                  <button
+                    key={L}
+                    type="button"
+                    role="radio"
+                    aria-checked={chosen}
+                    disabled={final || busy}
+                    onClick={() => setValue(L)}
+                    className={cn(
+                      "flex min-h-12 items-center gap-3 rounded-2xl border border-input bg-card px-3.5 py-2 text-left disabled:cursor-default",
+                      !final && "hover:bg-muted",
+                      final ? (right ? "border-success bg-success/12" : chosen ? "border-destructive bg-destructive/10" : "") : chosen && "border-primary bg-primary/10",
+                    )}
+                  >
+                    <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted font-sans text-xs font-semibold">{L}</kbd>
+                    <span className="min-w-0 break-words">{o}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <input
+                ref={inputRef}
+                value={value}
+                onChange={(ev) => setValue(ev.target.value)}
+                disabled={final || busy}
+                maxLength={400}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-label={tr("grammar.answer")}
+                className={cn(
+                  "h-12 w-full min-w-0 shrink-0 rounded-2xl border sm:w-auto sm:flex-1 border-input bg-background px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-100",
+                  final && (ok ? "border-success" : "border-destructive"),
+                )}
+              />
+              {e.type === "correct" && !final && (
+                <button type="button" disabled={busy} onClick={() => void submit(true)} className={btnOutline}>{tr("grammar.alreadyCorrect")}</button>
+              )}
+            </div>
+          )}
+
+          {feedback?.kind === "typo" && (
+            <div role="status" className="flex flex-col gap-1 rounded-2xl border border-warning/50 bg-warning/10 px-4 py-3">
+              <b>{tr("grammar.typo")}</b>
+              <p>{tr("grammar.typoHint")}</p>
+            </div>
+          )}
+          {error && <p role="alert" className="text-sm text-destructive">{tr("grammar.error")}</p>}
+
+          {result ? (
+            <div role="status" className={cn("flex flex-col gap-1.5 rounded-2xl border px-4 py-3", ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6")}>
+              <p>
+                <b className={ok ? "text-success" : "text-destructive"}>{tr(ok ? "grammar.correct" : "grammar.wrong")}</b>
+                {ok && result.xp > 0 && <b className="ml-2 text-primary-text">{fill(tr("grammar.xp"), { n: result.xp })}</b>}
+              </p>
+              {!ok && (
+                <p className="break-words">
+                  {tr("grammar.answerIs")} <b>{rightText(e, result)}</b>
+                </p>
+              )}
+              {explanation(result) && <p className="break-words">{explanation(result)}</p>}
+              {result.aiNoteVi && <p className="break-words text-sm text-muted-foreground">{result.aiNoteVi}</p>}
+              <div className="flex justify-end pt-1 max-sm:[&>*]:flex-1">
+                <button type="button" autoFocus onClick={next} className={btnPrimary}>
+                  {index + 1 >= N ? tr("grammar.toSummary") : `${tr("grammar.nextQ")} · Enter`}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex justify-end max-sm:[&>*]:flex-1">
+              <button type="button" disabled={busy || !value.trim()} onClick={() => void submit()} className={btnPrimary}>
+                {tr("grammar.check")} · Enter
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

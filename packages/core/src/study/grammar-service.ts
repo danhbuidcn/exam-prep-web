@@ -1,5 +1,5 @@
 // S3 F4–F6: grammar lessons, practice, mistakes, gap check.
-import { askNow } from "../ai/jobs";
+import { aiAvailable, askNow } from "../ai/jobs";
 import { contentDb } from "../content/client";
 import { ConflictError, NotFoundError } from "../errors";
 import { awardXp } from "../progress/service";
@@ -141,6 +141,7 @@ export async function grammarOverview(ctx: UserContext) {
     return { ...tier, topics, sets, current: tier.id === currentTierId };
   });
   return {
+    lastCheckId: lastCheck?.id ?? null,
     totalLessons: lessons.length,
     doneLessons: lessons.filter((l) => done(l.id)).length,
     mistakes: mistakes.length,
@@ -194,7 +195,7 @@ export async function grammarLesson(ctx: UserContext, topicSlug: string, lessonS
   return {
     id: lesson.id, kind: lesson.kind, slug: lesson.slug, name_en: lesson.name_en, name_vi: lesson.name_vi, focus: lesson.focus,
     topic: topic ? { slug: topic.slug, name_en: topic.name_en, name_vi: topic.name_vi } : null,
-    ...text, explainLang: lang.grammar_explain_lang,
+    ...text, explainLang: lang.grammar_explain_lang, aiAvailable: aiAvailable(),
     questions: practiceOf(c, lesson.id).length,
     progress: { at: p?.current_index ?? 0, done: Boolean(p?.completed_at), correct: p?.correct_count ?? 0, answers: p?.answers ?? {} },
     next: next && nextTopic ? { topicSlug: nextTopic.slug, lessonSlug: next.slug, name_en: next.name_en, name_vi: next.name_vi } : null,

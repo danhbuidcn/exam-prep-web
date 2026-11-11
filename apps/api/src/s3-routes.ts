@@ -196,7 +196,11 @@ export function mountS3(app: Hono<Env>) {
     await setExplainLang(c.get("user"), lang);
     return c.body(null, 204);
   });
-  app.get("/ielts/grammar/mistakes", async (c) => c.json({ items: await grammarMistakes(c.get("user")) }));
+  app.get("/ielts/grammar/mistakes", async (c) => {
+    const user = c.get("user");
+    const lang = await user.db.from("user_settings").select("grammar_explain_lang").eq("user_id", user.userId).single();
+    return c.json({ items: await grammarMistakes(user), explainLang: lang.data?.grammar_explain_lang ?? "vi" });
+  });
   app.post("/ielts/grammar/sentence", async (c) => {
     const { lessonId, sentence } = z.object({ lessonId: z.string().uuid(), sentence: z.string().trim().min(1).max(400) }).parse(await body(c.req));
     return c.json(await checkGrammarSentence(c.get("user"), lessonId, sentence));
