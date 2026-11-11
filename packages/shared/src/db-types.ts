@@ -253,14 +253,14 @@ isOneToOne: false
                   ]
                 },"ielts_profiles": {
                   Row: {
-                    "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"minutes_per_day": number,"module": string,"purpose": string | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
+                    "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"milestone_ext": number[],"minutes_per_day": number,"module": string,"plan_start_date": string | null,"purpose": string | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"minutes_per_day"?: number,"module"?: string,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -271,6 +271,30 @@ isOneToOne: true
       referencedColumns: ["user_id"]
     }
                   ]
+                },"plan_items": {
+                  Row: {
+                    "content_parts": number[],"content_ref": string | null,"content_title": string | null,"content_type": string | null,"created_at": string,"day": string,"done_at": string | null,"id": string,"kind": string,"minutes": number,"optional": boolean,"plan_id": string,"position": number,"question_type": string | null,"skill": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day": string,"done_at"?: string | null,"id"?: string,"kind": string,"minutes": number,"optional"?: boolean,"plan_id": string,"position": number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day"?: string,"done_at"?: string | null,"id"?: string,"kind"?: string,"minutes"?: number,"optional"?: boolean,"plan_id"?: string,"position"?: number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: []
+                },"plans": {
+                  Row: {
+                    "created_at": string,"focus_skill": string | null,"id": string,"is_extension": boolean,"milestone": number | null,"program": string,"tier": string,"user_id": string,"week_index": number,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier": string,"user_id": string,"week_index": number,"week_start": string
+                  }
+                  Update: {
+                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier"?: string,"user_id"?: string,"week_index"?: number,"week_start"?: string
+                  }
+                  Relationships: []
                 },"notifications": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"kind": string,"link": string | null,"read_at": string | null,"title": string,"user_id": string
