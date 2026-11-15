@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import {
   AudioLines,
   BookOpen,
@@ -148,7 +149,7 @@ export async function settle<T>(promise: Promise<T>): Promise<T | null> {
     return await promise;
   } catch (e) {
     // Redirects (expired session) must still propagate.
-    if (e && typeof e === "object" && "digest" in e && String((e as { digest: unknown }).digest).startsWith("NEXT_REDIRECT")) throw e;
+    unstable_rethrow(e);
     console.error(e);
     return null;
   }
