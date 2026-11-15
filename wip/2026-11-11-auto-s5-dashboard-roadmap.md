@@ -31,8 +31,12 @@ Liên quan: [s5-docs-mockup](2026-11-10-s5-docs-mockup.md), `docs/specs/sprint-5
   - [e2e-s5.mjs](../apps/web/scripts/e2e-s5.mjs): F1 → Tổng quan (gợi ý, Để sau) → Lộ trình (chọn ngày, 4 tầng/mốc, Cập nhật lộ trình) → Thống kê (đổi khoảng) → Kiểm tra đầu vào (6 testlet → kết quả → cập nhật lộ trình); kiểm tra không cuộn ngang. Chạy 390/768/1440 × sáng/tối: 6 × 34 = 204 kiểm tra xanh.
   - 42 ảnh ở [sprint-5/design/screenshots](../docs/specs/sprint-5/design/screenshots/) (7 màn × 3 cỡ × 2 nền). Không có mockup S5 để so → so với spec + design-system.
   - Sửa sau khi xem ảnh: lưới Tổng quan/Thống kê ở 390px bị tràn ~500px (cột ngầm giãn theo chữ dài) → `grid-cols-1`; khối Giờ học rỗng → hiện "Chưa có bài trong khoảng này".
-- [ ] `npm test`, `tsc`, toàn bộ e2e xanh; tự review diff (sửa Critical/Important)
-- [ ] Cập nhật trạng thái S5 trong `docs/specs/index.md` và wip s5-docs-mockup
-- [ ] Không deploy (release gộp ở việc release sau)
+- [x] `npm test`, `tsc`, toàn bộ e2e xanh; tự review diff (sửa Critical/Important)
+  - Merge main (6cb93fd). `npm test` 423 xanh (web 257, core 86, api 35, shared 45); `tsc` 4 workspace sạch; e2e-s2 57, e2e-s3 153, e2e-s5 34 xanh.
+  - Review: 0 Critical, 2 Important đã sửa: link "Gần đây" ở Thống kê thiếu `test_ref` + `?attempt=` (404); thứ trong tuần viết cứng → i18n `weekday.*`. Sửa thêm: Kiểm tra đầu vào không chấm 1 testlet 2 lần khi bấm Tiếp sau lỗi tải. e2e-s3 kiểm tra nhớ ngôn ngữ chờ thay vì đọc 1 lần (lỗi chập chờn).
+- [x] Cập nhật trạng thái S5 trong `docs/specs/index.md` và wip s5-docs-mockup
+  - index: S5 code xong + test + review; wip mockup: bỏ qua.
+- [x] Không deploy (release gộp ở việc release sau)
 
 ## Kết quả
+S5 xong code + test + review. Làm tiếp F11 ở [road-candy](2026-11-15-road-candy.md).

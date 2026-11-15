@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 const SKILLS: SkillCode[] = ["r", "l", "w", "s"];
-const WEEKDAYS = { vi: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], en: ["M", "T", "W", "T", "F", "S", "S"] };
 const HEAT = ["bg-muted", "bg-primary/30", "bg-primary/60", "bg-primary"];
 const pct = (share: number | null) => (share == null ? "—" : `${Math.round(share * 100)}%`);
 
@@ -39,7 +38,7 @@ function ActivityBlock({ s, locale }: { s: StatsView; locale: Locale }) {
         {s.activity.thisWeek.map((d, i) => (
           <li key={d.day} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
             <span className={cn("size-3 rounded-full", d.count > 0 ? "bg-primary" : "bg-muted", d.day === s.today && "ring-2 ring-primary/40")} aria-hidden />
-            {WEEKDAYS[locale][i]}
+            {t(locale, `weekdayMini.${i}`)}
           </li>
         ))}
       </ol>
@@ -278,7 +277,7 @@ function RecentBlock({ s, locale }: { s: StatsView; locale: Locale }) {
           <ul className="divide-y">
             {s.recent.items.map((h) => (
               <li key={h.id}>
-                <Link href={h.skill === "reading" || h.skill === "listening" ? `/ielts/${h.skill}/${h.id}/result` : `/ielts/exam/run/${h.id}/review`} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm hover:text-primary-text">
+                <Link href={h.skill === "reading" || h.skill === "listening" ? `/ielts/${h.skill}/${h.test_ref}/result?attempt=${h.id}` : `/ielts/exam/run/${h.id}/review`} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm hover:text-primary-text">
                   <span className="min-w-0 truncate">{h.title ?? h.skill}</span>
                   <span className="shrink-0 tabular-nums text-muted-foreground">
                     {h.submitted_at?.slice(0, 10)} · <b className="text-foreground">{band(h.band == null ? null : Number(h.band))}</b>

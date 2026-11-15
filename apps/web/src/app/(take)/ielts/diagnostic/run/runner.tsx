@@ -83,7 +83,9 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
     if (!testlet) return;
     if (answeredCount(answers) === 0) return setHint(true);
     const skill = testlet.skill;
-    const all = { ...done, [skill]: [...done[skill], { ref: testlet.ref, answers }] };
+    // After a failed load the old testlet stays on screen; pressing Next again must not grade it twice.
+    const already = done[skill].some((item) => item.ref === testlet.ref);
+    const all = already ? done : { ...done, [skill]: [...done[skill], { ref: testlet.ref, answers }] };
     setDone(all);
     const after = skillAfter(skill, all[skill].length);
     if (after) load(after, all);

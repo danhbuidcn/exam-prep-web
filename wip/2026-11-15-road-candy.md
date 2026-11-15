@@ -12,7 +12,8 @@ Owner (2026-11-15): "thiết kế full hết chức năng để tôi có thể b
 
 ## Plan
 - [x] Spec F11, dòng quyết định, dòng index S5
-- [ ] Worker: xong bước còn lại của S5 (test, tsc, e2e, tự review)
+- [x] Worker: xong bước còn lại của S5 (test, tsc, e2e, tự review)
+  - Merge main; test 423, tsc sạch, e2e s2/s3/s5 xanh; review 0 Critical, 2 Important đã sửa.
 - [ ] Worker: code F11 (core + API + web + quay về từ màn làm bài) + e2e + ảnh 390/768/1440 × sáng/tối
 - [ ] Worker review riêng; sửa Critical/Important
 - [ ] Merge vào main, push

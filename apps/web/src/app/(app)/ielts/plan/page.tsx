@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 const TIERS: Tier[] = ["pre", "foundation", "format", "precision"];
-const WEEKDAYS = { vi: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] };
 
 const shortDate = (day: string, locale: Locale) =>
   new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
@@ -72,7 +71,7 @@ function WeekStrip({ view, locale }: { view: PlanView; locale: Locale }) {
                   selected && "border-2 border-primary bg-primary/10",
                 )}
               >
-                <span>{WEEKDAYS[locale][i]}</span>
+                <span>{t(locale, `weekday.${i}`)}</span>
                 <span className="text-sm">{Number(d.day.slice(8, 10))}</span>
                 <span className="flex h-2 gap-0.5" aria-hidden>
                   {d.skills.slice(0, 3).map((s) => (

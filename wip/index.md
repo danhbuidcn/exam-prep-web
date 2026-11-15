@@ -9,7 +9,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-11-15 | Worker đi qua cổng tài nguyên chung của AI_coordinator | ✅ xong | [2026-11-15-worker-shared-resource-gate.md](2026-11-15-worker-shared-resource-gate.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | ✅ xong 17/17, đã merge main; chờ release | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
 | 2026-11-11 | Tự động: C1 audio từng câu trên server (S3) | ✅ xong + review (0 Critical), đã merge main; chờ release (2 migration + seed audio) | [2026-11-11-auto-c1-server-audio.md](2026-11-11-auto-c1-server-audio.md) |
-| 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | 🔄 worker đang làm (test, review) trước F11 | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |
+| 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | ✅ xong code + test + review; chờ release cùng F11 | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |
 | 2026-11-11 | Dọn máy, pull code mới, vẽ lại mockup tất cả màn, review code | 🔄 bước 6 chờ `ok` | [2026-11-11-pull-mockup-review.md](2026-11-11-pull-mockup-review.md) |
 | 2026-11-11 | Nghe/Nói + Đề thi thử lệch mockup, cache localStorage, nút chưa mượt | ✅ xong (làm tiếp ở [auto-review-fixes-cache-buttons](2026-11-11-auto-review-fixes-cache-buttons.md)) | [2026-11-11-ui-gaps-and-cache.md](2026-11-11-ui-gaps-and-cache.md) |
 | 2026-11-11 | S3 việc còn lại: audio C1, màn lệch mockup, e2e-s2, cache nhanh, release | ⏳ chờ bạn `ok` | [2026-11-11-s3-followups-release.md](2026-11-11-s3-followups-release.md) |

@@ -1,6 +1,6 @@
 # S5: chốt docs + mockup bấm được (Đầu vào, Dashboard, Lộ trình, Thống kê)
 
-Trạng thái: ⏳ chờ owner `ok` · Tạo: 2026-11-10 
+Trạng thái: ⏭ bỏ qua — S5 code thẳng theo spec, không dựng mockup ([auto-s5](2026-11-11-auto-s5-dashboard-roadmap.md)); ảnh màn thật ở `sprint-5/design/screenshots/` · Tạo: 2026-11-10 
 
 ## Plan
 
