@@ -48,3 +48,4 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 - 2026-11-05 · Giao diện không có chữ phụ giải thích điều hiển nhiên (mô tả thẻ, ví dụ định dạng, "không bắt buộc"). Chỉ giữ chữ phụ khi liên quan quyền người dùng hoặc luật nhập liệu cần biết trước.
 - 2026-11-05 · Bỏ chức năng sao lưu (F5, `backup.sh`, `restore.sh`); đã xoá khỏi spec và code.
 - 2026-11-05 · Phút mỗi ngày, ngày mỗi tuần dùng chung IELTS + TOEIC, lưu ở `user_settings` (không còn ở `ielts_profiles`, `toeic_profiles`).
+- 2026-11-15 · Worker headless (`tools/claude-worker.sh`) đi qua cổng tài nguyên chung của AI_coordinator (`bin/health --wait`, trần 5 worker, RAM/load/swap); board hiện "⏳ chờ máy". Máy không có AI_coordinator thì chạy ngay như cũ.

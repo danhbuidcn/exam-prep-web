@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: tools/claude-worker.sh <acc1|acc2|acc3> <name> <prompt-file> [workdir] [model] [effort]
+# Usage: tools/claude-worker.sh <acc1|acc2|acc3|miichi> <name> <prompt-file> [workdir] [model] [effort]
 # Runs a headless Claude Code session on another account (spreads usage limits).
 # Output: .superpowers/workers/<name>.json (final result) and <name>.log (stderr).
 set -euo pipefail
@@ -10,6 +10,7 @@ case "$acc" in
   acc1) cfg="$HOME/.claude" ;;
   acc2) cfg="$HOME/.claude-acc2" ;;
   acc3) cfg="$HOME/.claude-acc3" ;;
+  miichi) cfg="$HOME/.claude-miichi" ;;
   *) echo "unknown account $acc"; exit 1 ;;
 esac
 pct=$(python3 -I -c "
@@ -20,6 +21,14 @@ print(int(json.load(urllib.request.urlopen(r,timeout=10))['five_hour']['utilizat
 if [ "$pct" -ge 95 ]; then echo "$acc is at $pct% of its 5-hour limit; pick another account"; exit 2; fi
 out="$root/.superpowers/workers"; mkdir -p "$out"
 printf "%s\tstart\t%s\t%s\t%s\t%s\t%s\n" "$(date -Iseconds)" "$acc" "$name" "$workdir" "$model" "$effort" >> "$out/registry.tsv"
+# Resource gate shared with AI_coordinator: wait until the machine has room (RAM/load/swap/worker cap).
+# No AI_coordinator on this machine -> run at once, as before.
+health="${COORD_ROOT:-$HOME/Documents/projects/AI_coordinator}/bin/health"
+if [ -x "$health" ]; then
+  printf '{"waiting": "cho may du tai nguyen (bin/health --wait)"}\n' >"$out/$name.json"
+  "$health" --wait >"$out/$name.gate.log" 2>&1 || true
+  rm -f "$out/$name.json"
+fi
 cd "$workdir"
 CLAUDE_CONFIG_DIR="$cfg" claude -p "$(cat "$prompt_file")" \
   --model "$model" \

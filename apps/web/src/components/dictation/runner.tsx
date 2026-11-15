@@ -23,28 +23,17 @@ export type DictationLesson = {
   id: string;
   title: string;
   titleVi: string | null;
-  sentences: { text: string; words: string[]; blanks: number[]; vi: string }[];
+  /** C1: no text before a check; `shown` is null for the words the learner types (boxes). */
+  sentences: { audioUrl: string | null; boxes: number; pieces: { lead: string; trail: string; word: number; length: number; shown: string | null }[] }[];
   attempt: { id: string; index: number; results: unknown[] } | null;
   nextId: string | null;
 };
-type CheckResult = { marks: boolean[]; expected: string[]; correct: number; total: number; firstScore: { xp: number } | null };
+type CheckResult = { marks: boolean[]; expected: string[]; correct: number; total: number; firstScore: { xp: number } | null; text: string; vi: string };
 type Summary = { accuracy: number | null; hints: number; xp: number; wrongWords: string[] };
 
 const SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5"];
 const REPLAYS: ReplaySetting[] = ["0", "1", "2", "3", "inf"];
 const GAPS: GapSetting[] = ["0.5", "1", "2", "3"];
-const stripWord = (token: string) => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "");
-
-/** Splits the sentence into shown pieces; `word` = index into `words` (same rule as core `dictationWords`). */
-function tokens(text: string) {
-  let word = 0;
-  return text.split(/\s+/).filter(Boolean).map((token) => {
-    const bare = stripWord(token);
-    if (!bare) return { lead: token, word: -1, trail: "" };
-    const start = token.indexOf(bare);
-    return { lead: token.slice(0, start), word: word++, trail: token.slice(start + bare.length) };
-  });
-}
 
 export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: DictationLesson; attempt: { id: string; index: number } | null; mode: DictationMode; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
@@ -55,11 +44,10 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
   const attemptId = useRef<string | null>(attempt?.id ?? null);
   const [index, setIndex] = useState(Math.min(Math.max(0, attempt?.index ?? 0), total - 1));
   const [values, setValues] = useState<string[]>([]);
-  const [hints, setHints] = useState(0);
   const [graded, setGraded] = useState<CheckResult | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [savedWrong, setSavedWrong] = useState(false);
-  const [showText, setShowText] = useState(false);
+  const [revealed, setRevealed] = useState<string | null>(null);
   const [speed, setSpeed] = useState("1");
   const [settings, updateSettings] = usePlayerSettings();
   const [pending, run] = useTransition();
@@ -68,9 +56,14 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const sentence = lesson.sentences[index];
-  const positions = useMemo(() => (mode === "full" ? sentence.words.map((_, i) => i) : [...sentence.blanks].sort((a, b) => a - b)), [mode, sentence]);
-  const pieces = useMemo(() => tokens(sentence.text), [sentence.text]);
-  const player = useSentencePlayer(sentence.text, Number(speed), settings);
+  // Box k = the k-th hidden word, in reading order (same order as the server's `expected`).
+  const boxOf = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const piece of sentence.pieces) if (piece.word >= 0 && piece.shown === null) map.set(piece.word, map.size);
+    return map;
+  }, [sentence]);
+  const positions = useMemo(() => Array.from({ length: sentence.boxes }, (_, k) => k), [sentence.boxes]);
+  const player = useSentencePlayer(sentence.audioUrl, Number(speed), settings);
   const filled = positions.filter((_, k) => values[k]?.trim()).length;
   const isLast = index >= total - 1;
 
@@ -137,7 +130,7 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
     if (graded || pending) return;
     run(async () => {
       try {
-        const res = await s3Action<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, { index, answers: positions.map((_, k) => values[k]?.trim() ?? ""), hints });
+        const res = await s3Action<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, { index, answers: positions.map((_, k) => values[k]?.trim() ?? "") });
         setGraded(res);
         setTimeout(() => nextRef.current?.focus(), 30);
       } catch {
@@ -169,9 +162,8 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
     }
     setIndex(index + 1);
     setValues([]);
-    setHints(0);
     setGraded(null);
-    setShowText(false);
+    setRevealed(null);
     lastBox.current = null;
     focusBox(0);
   };
@@ -187,19 +179,39 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
+  // The server gives the letter and counts the hint (each one takes 15% of the sentence's XP).
   const hint = () => {
-    if (graded) return;
+    if (graded || pending) return;
     let k = lastBox.current;
     if (k === null || k >= positions.length) k = positions.findIndex((_, x) => !values[x]?.trim());
     if (k < 0) return void toast(tr("dictation.hintPickBox"));
-    const letter = sentence.words[positions[k]].charAt(0);
-    setValues((cur) => {
-      const copy = [...cur];
-      copy[k] = letter;
-      return copy;
+    const box = k;
+    run(async () => {
+      try {
+        const { letter } = await s3Action<{ letter: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/hint`, { index, box });
+        setValues((cur) => {
+          const copy = [...cur];
+          copy[box] = letter;
+          return copy;
+        });
+        focusBox(box);
+      } catch {
+        toast.error(tr("dictation.failed"));
+      }
     });
-    setHints((h) => h + 1);
-    focusBox(k);
+  };
+
+  // Audio cannot play: the server sends the text and that sentence scores no XP.
+  const reveal = () => {
+    if (revealed !== null) return setRevealed(null);
+    run(async () => {
+      try {
+        const { text } = await s3Action<{ text: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/reveal`, { index });
+        setRevealed(text);
+      } catch {
+        toast.error(tr("dictation.failed"));
+      }
+    });
   };
 
   // The new run starts on the first check.
@@ -209,8 +221,8 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
     setSavedWrong(false);
     setIndex(0);
     setValues([]);
-    setHints(0);
     setGraded(null);
+    setRevealed(null);
     lastBox.current = null;
     focusBox(0);
   };
@@ -320,9 +332,9 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
               <b className="block text-destructive">{tr("dictation.audioError")}</b>
               <div className="flex flex-wrap justify-end gap-2">
                 <Button variant="card" className="h-11" onClick={() => void player.play()}>{tr("dictation.retry")}</Button>
-                <Button variant="ghost" className="h-11 text-destructive" onClick={() => setShowText((v) => !v)}>{tr(showText ? "dictation.hideSentence" : "dictation.showSentence")}</Button>
+                <Button variant="ghost" className="h-11 text-destructive" disabled={pending} onClick={reveal}>{tr(revealed !== null ? "dictation.hideSentence" : "dictation.showSentence")}</Button>
               </div>
-              {showText && <p lang="en">{sentence.text}</p>}
+              {revealed !== null && <p lang="en">{revealed}</p>}
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted p-3">
@@ -351,10 +363,9 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
           )}
 
           <div lang="en" className="flex flex-wrap items-start gap-x-2 gap-y-3 text-lg leading-10">
-            {pieces.map((piece, i) => {
-              const k = piece.word >= 0 ? positions.indexOf(piece.word) : -1;
-              if (k < 0) return <span key={i}>{piece.lead}{piece.word >= 0 ? sentence.words[piece.word] : ""}{piece.trail}</span>;
-              const word = sentence.words[piece.word];
+            {sentence.pieces.map((piece, i) => {
+              const k = boxOf.get(piece.word) ?? -1;
+              if (k < 0) return <span key={i}>{piece.lead}{piece.shown ?? ""}{piece.trail}</span>;
               const mark = graded ? graded.marks[k] : null;
               return (
                 <span key={i} className="inline-grid grid-cols-[auto_auto_auto] items-start">
@@ -380,7 +391,7 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
                     autoCapitalize="off"
                     autoCorrect="off"
                     spellCheck={false}
-                    style={{ width: `${Math.max(3, word.length + 1) + 1}ch` }}
+                    style={{ width: `${Math.max(3, piece.length + 1) + 1}ch` }}
                     className={cn(
                       "h-10 min-w-0 rounded-lg border border-input bg-card px-1.5 text-center text-base outline-none focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20 max-md:h-11",
                       mark === true && "border-success bg-success/10",
@@ -396,8 +407,8 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
 
           {graded ? (
             <div className={cn("space-y-2 rounded-2xl border p-4", allOk ? "border-success/40 bg-success/10" : "border-destructive/40 bg-destructive/8")}>
-              <b lang="en" className={cn("block", allOk ? "text-success" : "text-destructive")}>{sentence.text}</b>
-              <p>{sentence.vi}</p>
+              <b lang="en" className={cn("block", allOk ? "text-success" : "text-destructive")}>{graded.text}</b>
+              <p>{graded.vi}</p>
               <p className="text-sm text-muted-foreground">
                 {fill(tr("dictation.score"), { x: graded.correct, y: graded.total, xp: graded.firstScore?.xp ?? 0 })}
                 {!allOk && ` · ${tr("dictation.fixNote")}`}

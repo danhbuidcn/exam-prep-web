@@ -28,80 +28,74 @@ export function usePlayerSettings() {
   return [settings, update] as const;
 }
 
-/** Waits up to 1.5 s for the browser to load its voices. */
-function englishVoice(synth: SpeechSynthesis): Promise<SpeechSynthesisVoice | null | undefined> {
-  const pick = () => {
-    const voices = synth.getVoices();
-    if (!voices.length) return undefined;
-    return voices.find((v) => v.lang.replace("_", "-") === "en-GB") ?? voices.find((v) => v.lang.startsWith("en")) ?? null;
-  };
-  const now = pick();
-  if (now !== undefined) return Promise.resolve(now);
-  return new Promise((resolve) => {
-    const done = () => {
-      synth.removeEventListener("voiceschanged", done);
-      clearTimeout(timer);
-      resolve(pick());
-    };
-    const timer = setTimeout(done, 1500);
-    synth.addEventListener("voiceschanged", done);
-  });
-}
-
 /**
- * Reads one sentence with the browser voice (no audio files yet), like the test narrator.
- * After it ends it plays again per the auto-replay settings. `error` = speech is missing or failed.
+ * Plays one sentence's audio file from the server (C1: the browser never needs the text).
+ * After it ends it plays again per the auto-replay settings. `error` = no file, or it failed to load/play.
  */
-export function useSentencePlayer(text: string, rate: number, settings: PlayerSettings) {
+export function useSentencePlayer(audioUrl: string | null, rate: number, settings: PlayerSettings) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const token = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const left = useRef(0);
+  const audio = useRef<HTMLAudioElement | null>(null);
 
   const stop = useCallback(() => {
     token.current += 1;
     if (timer.current) clearTimeout(timer.current);
     left.current = 0;
-    if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+    audio.current?.pause();
     setPlaying(false);
   }, []);
 
   const play = useCallback(async () => {
     stop();
     const run = token.current;
-    const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
-    if (!synth) return setError(true);
-    setPlaying(true);
-    const voice = await englishVoice(synth);
-    if (token.current !== run) return;
-    if (voice === undefined) {
-      setPlaying(false);
-      return setError(true);
+    if (!audioUrl || typeof Audio === "undefined") return setError(true);
+    if (!audio.current || audio.current.dataset.src !== audioUrl) {
+      audio.current?.pause();
+      audio.current = new Audio(audioUrl);
+      audio.current.dataset.src = audioUrl;
+      audio.current.preload = "auto";
     }
-    setError(false);
+    const el = audio.current;
+    el.playbackRate = rate;
+    el.preservesPitch = true;
     left.current = settings.replay === "inf" ? Infinity : Number(settings.replay);
-    const once = () => {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-GB";
-      if (voice) utterance.voice = voice;
-      utterance.rate = rate;
-      utterance.onend = () => {
-        if (token.current !== run) return;
-        if (left.current > 0) {
-          left.current -= 1;
-          timer.current = setTimeout(once, Number(settings.gap) * 1000);
-        } else setPlaying(false);
-      };
-      utterance.onerror = (e) => {
-        if (token.current !== run || e.error === "interrupted" || e.error === "canceled") return;
-        setPlaying(false);
-        setError(true);
-      };
-      synth.speak(utterance);
+    const fail = () => {
+      if (token.current !== run) return;
+      setPlaying(false);
+      setError(true);
     };
-    once();
-  }, [rate, settings.gap, settings.replay, stop, text]);
+    el.onended = () => {
+      if (token.current !== run) return;
+      if (left.current > 0) {
+        left.current -= 1;
+        timer.current = setTimeout(() => {
+          if (token.current !== run) return;
+          el.currentTime = 0;
+          el.play().catch(fail);
+        }, Number(settings.gap) * 1000);
+      } else setPlaying(false);
+    };
+    el.onerror = fail;
+    setError(false);
+    setPlaying(true);
+    el.currentTime = 0;
+    try {
+      await el.play();
+    } catch (e) {
+      // A newer play/stop interrupted it (AbortError), or the browser wants a click first (NotAllowedError): not broken.
+      if (token.current !== run) return;
+      if (e instanceof DOMException && (e.name === "AbortError" || e.name === "NotAllowedError")) setPlaying(false);
+      else fail();
+    }
+  }, [audioUrl, rate, settings.gap, settings.replay, stop]);
+
+  // The speed picker applies to the sound already playing.
+  useEffect(() => {
+    if (audio.current) audio.current.playbackRate = rate;
+  }, [rate]);
 
   /** Typing cancels the remaining auto replays; the current play finishes. */
   const cancelReplays = useCallback(() => {
@@ -114,7 +108,7 @@ export function useSentencePlayer(text: string, rate: number, settings: PlayerSe
   }, []);
 
   // New sentence or leaving the page: silence.
-  useEffect(() => stop, [text, stop]);
+  useEffect(() => stop, [audioUrl, stop]);
 
   return { playing, error, play, stop, cancelReplays };
 }

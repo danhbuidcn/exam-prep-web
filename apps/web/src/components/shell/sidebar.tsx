@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { LinkPending } from "./link-pending";
 import { NavIcon } from "./nav-icon";
 
 const GROUPS = [
@@ -45,7 +46,7 @@ export function Sidebar({
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                    "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
                     active
                       ? "bg-primary/10 font-medium text-primary-text"
                       : "text-foreground/75 hover:bg-muted hover:text-foreground",
@@ -53,6 +54,7 @@ export function Sidebar({
                 >
                   <NavIcon name={item.icon} className="size-4" />
                   <span>{t(locale, item.labelKey)}</span>
+                  <LinkPending />
                 </Link>
               );
             })}

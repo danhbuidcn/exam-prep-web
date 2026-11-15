@@ -100,6 +100,33 @@ export function dictationWords(sentence: string): string[] {
   return sentence.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "")).filter(Boolean);
 }
 
+export type DictationPiece = {
+  /** Punctuation before the word (or the whole token when it has no letters). */
+  lead: string;
+  trail: string;
+  /** Index into `dictationWords`, -1 for a token with no letters. */
+  word: number;
+  /** Letters of the word, so the box can fit it; 0 when `word` is -1. */
+  length: number;
+  /** The word itself, only when it is not a box the learner must fill. */
+  shown: string | null;
+};
+
+/**
+ * The sentence as the screen draws it, without giving away the words to type:
+ * `hidden` word indexes become boxes (only their length is sent). Same word rule as `dictationWords`.
+ */
+export function dictationPieces(sentence: string, hidden: (word: number) => boolean): DictationPiece[] {
+  let word = 0;
+  return sentence.split(/\s+/).filter(Boolean).map((token) => {
+    const bare = token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "");
+    if (!bare) return { lead: token, trail: "", word: -1, length: 0, shown: null };
+    const start = token.indexOf(bare);
+    const index = word++;
+    return { lead: token.slice(0, start), trail: token.slice(start + bare.length), word: index, length: bare.length, shown: hidden(index) ? null : bare };
+  });
+}
+
 /** Compare position by position. `variants` = extra accepted spellings per expected word. */
 export function gradeDictation(given: string[], expected: string[], variants: Record<string, string[]> = {}): boolean[] {
   return expected.map((word, i) => {

@@ -14,3 +14,10 @@
 2026-10-31T15:16:09+07:00	start	acc1	f9	../exam-prep-wt/t9	sonnet
 2026-10-31T15:17:13+07:00	end	acc1	f9
 2026-10-31T15:25:13+07:00	end	acc3	c1
+2026-11-15T19:06:00+07:00	start	miichi	ep-resume-s5	../exam-prep-wt/s5-dashboard-roadmap	opus	high
+2026-11-15T19:06:00+07:00	start	miichi	ep-resume-review-fixes	../exam-prep-wt/review-fixes-cache-buttons	sonnet	high
+2026-11-15T19:06:00+07:00	start	miichi	ep-resume-c1-audio	../exam-prep-wt/c1-server-audio	opus	high
+2026-11-15T19:55:03+07:00	end	miichi	ep-resume-c1-audio
+2026-11-15T19:55:32+07:00	start	miichi	ep-review-c1	../exam-prep-wt/c1-server-audio	opus	high
+2026-11-15T20:01:52+07:00	end	miichi	ep-review-c1
+2026-11-15T20:45:34+07:00	end	miichi	ep-resume-review-fixes

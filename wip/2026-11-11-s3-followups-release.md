@@ -32,7 +32,8 @@ Chủ dự án quyết (2026-11-11):
   → (1440, sáng) Thư viện từ vựng, Ngữ pháp, Chính tả: khớp mockup demo chạy thật (`demo/index.html`). Ảnh PNG cũ trong `design/screenshots/` là bản trước đợt UX review nên không dùng để so. Lệch nhỏ: thẻ Chính tả thật có nút chọn Chép câu/Điền từ (mockup chỉ ghi chữ); chữ "Lọc" vs "Lọc kỹ năng"; mô tả Luyện tập tổng hợp. Chưa so: các màn con (bài học, luyện, phiên ôn, làm chính tả), 390/768, tối — cần bạn chỉ màn lệch.
 - [ ] 4. Đo chậm ở đâu (mạng, API, render) trên màn Đọc và S3 → thêm cache IndexedDB cho đề, từ, bài.
   → Đo local (dev, không đại diện PROD): trang S3 0.7–1.5s, ttfb 0.23–0.46s. PROD: `/api/v1/health` 0.29s (nóng) / 1.8s (khởi động nguội); Vercel `sin1`. Màn làm bài Đọc (`take/.../page.tsx`) gọi 3 lần nối tiếp: start attempt → (đề + hồ sơ) trước khi hiện gì. Chưa đo được trang đã đăng nhập trên PROD. Đề xuất: lưu đề (không đổi) vào IndexedDB theo id+phiên bản, hiện ngay từ cache, bản mới cập nhật nền.
-- [ ] 5. C1: thiết kế + làm audio từng câu (sinh file audio, lưu bucket Nội dung, API chấm theo audio). Mục này lớn → sẽ viết plan riêng trước khi code.
+- [x] 5. C1: thiết kế + làm audio từng câu (sinh file audio, lưu bucket Nội dung, API chấm theo audio). Mục này lớn → sẽ viết plan riêng trước khi code.
+  → Xong ở [auto-c1-server-audio](2026-11-11-auto-c1-server-audio.md) (nhánh `worker/ep-auto-c1-server-audio`): 240 audio Kokoro, chữ câu không xuống trình duyệt trước khi chấm, gợi ý server đếm. Lệnh đẩy cloud ở mục Kết quả của file đó.
 - [ ] 6. `npm test`, `tsc`, `e2e-s2`, `e2e-s3` xanh; review code.
 - [ ] 7. Release: `scripts/release.sh <version> <versionCode>` theo [release.md](../docs/release.md).
 

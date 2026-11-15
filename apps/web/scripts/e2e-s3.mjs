@@ -34,7 +34,7 @@ let page;
 try {
   const context = await browser.newContext({ viewport: { width: Number(process.env.VW ?? 1280), height: Number(process.env.VH ?? 900) } });
   page = await context.newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(Number(process.env.E2E_TIMEOUT ?? 15000)); // raise on a busy machine
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const shot = async (name) => shotsDir && (await page.screenshot({ path: path.join(shotsDir, `${name}${process.env.VW ? `-${process.env.VW}` : ""}.png`), fullPage: true }));
@@ -144,7 +144,7 @@ try {
   const exercises = seed("grammar/a1a2/to-be.json").lessons[0].exercises;
   const total = exercises.length;
   for (let i = 0; i < total; i++) {
-    await page.getByText(`${i + 1}/${total}`).first().waitFor();
+    await page.getByText(`${i + 1}/${total}`).first().waitFor().catch(async (e) => { throw new Error(`question ${i + 1}/${total} never showed: ${(await page.locator("body").innerText()).replace(/\n+/g, " | ").slice(0, 300)}\n${e.message}`); });
     const prompt = (await page.locator("p.font-medium").first().innerText()).trim();
     const exercise = exercises.find((e) => e.prompt === prompt);
     ok(Boolean(exercise), `question ${i + 1} matches the seed (${prompt})`);
@@ -201,9 +201,13 @@ try {
     const dontKnow = page.getByRole("radio", { name: "Tôi không biết" });
     if ((await dontKnow.count()) && (await dontKnow.getAttribute("aria-checked")) !== "true") {
       await dontKnow.click();
-      const prompt = await page.locator("main p, section p, p").first().innerText().catch(() => "");
+      // The "n/N" counter in the header is the one thing that changes with every question (the first <p> is now a fixed header label).
+      const counter = await page.getByText(/^\d+\/\d+$/).first().innerText().catch(() => "");
       await page.getByRole("button", { name: "Tiếp", exact: true }).click();
-      await page.waitForFunction((before) => document.querySelector("h1") || !document.body.innerText.includes(before) || before === "", prompt).catch(() => {});
+      await page.waitForFunction((before) => {
+        const el = [...document.querySelectorAll("*")].find((e) => e.children.length === 0 && /^\d+\/\d+$/.test((e.textContent ?? "").trim()));
+        return document.querySelector("h1") || !el || before === "" || el.textContent.trim() !== before;
+      }, counter).catch(() => {});
     }
     await page.waitForTimeout(120);
   }
@@ -225,16 +229,33 @@ try {
   await shot("dictation-list");
   await page.locator(`a[aria-label="Bắt đầu · ${lesson.title_vi}"]`).click();
   await page.waitForURL(/\/ielts\/dictation\/[0-9a-f-]{36}\?mode=full/);
+  // C1: the page (HTML + data) carries no sentence text or translation before a check.
+  await page.getByText(`Câu 1/${lesson.sentences.length}`).first().waitFor();
+  const html = await page.content();
+  ok(!lesson.sentences.some((s) => html.includes(s.text) || html.includes(s.vi)), "no sentence text in the page before checking");
+  // The server audio file plays (no browser voice): the button turns to Stop, then back, with no error.
+  await page.getByRole("button", { name: "Phát", exact: true }).click();
+  ok(await visible(page.getByRole("button", { name: "Dừng", exact: true }), 5000), "sentence audio starts");
+  ok(await visible(page.getByRole("button", { name: "Phát", exact: true }), 15000), "sentence audio ends");
+  ok(!(await page.getByText("Không phát được âm thanh").isVisible()), "no audio error");
   for (const [i, sentence] of lesson.sentences.entries()) {
     await page.getByText(`Câu ${i + 1}/${lesson.sentences.length}`).first().waitFor();
     const words = wordsOf(sentence.text);
     const boxes = page.getByLabel(/^Từ \d+$/);
     ok((await boxes.count()) === words.length, `sentence ${i + 1}: one box per word (${await boxes.count()} vs ${words.length})`);
     // Digits typed as words must still count ("6" = "six"); the first sentence is typed with one wrong word.
+    // Sentence 2: one hint from the server (first letter), counted there: all correct = 9 XP.
+    if (i === 1) {
+      await boxes.nth(1).click();
+      await page.getByRole("button", { name: "Gợi ý", exact: true }).click();
+      ok(await visible(page.locator(`input[aria-label="Từ 2"][value="${words[1].charAt(0)}"]`)), "hint fills the first letter");
+    }
     for (const [k, word] of words.entries()) await boxes.nth(k).fill(i === 0 && k === 0 ? "xx" : word === "6" ? "six" : word);
     if (i === 0) await shot("dictation-run");
     await page.getByRole("button", { name: "Chấm · Enter" }).click();
     ok(await visible(page.getByText(new RegExp(`Đúng ${i === 0 ? words.length - 1 : words.length}/${words.length} từ`))), `sentence ${i + 1} graded`);
+    ok(await visible(page.getByText(sentence.text, { exact: true })), `sentence ${i + 1}: text shown after the check`);
+    if (i === 1) ok(await visible(page.getByText(`Đúng ${words.length}/${words.length} từ · +9 XP`)), "a hint costs 15% XP");
     if (i === 0) await shot("dictation-graded");
     await page.getByRole("button", { name: i === lesson.sentences.length - 1 ? "Xem tổng kết" : "Câu tiếp" }).click();
   }
@@ -306,12 +327,13 @@ try {
   const body = () => page.locator("main section").first().innerText();
   await langGroup().getByRole("radio", { name: "Tiếng Việt" }).click();
   const viText = await body();
+  const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/ielts/grammar/to-be/1")); // the server action that stores the language
   await langGroup().getByRole("radio", { name: "English" }).click();
   await page.waitForFunction((before) => document.querySelector("main section")?.textContent !== before, viText);
   const enText = await body();
   ok(enText !== viText, "switching to English changes the lesson text");
   await shot("grammar-lesson-en");
-  await page.waitForTimeout(500);
+  await saved;
   await page.reload();
   ok((await langGroup().getByRole("radio", { name: "English" }).getAttribute("aria-checked")) === "true", "English is remembered after reload");
   ok((await body()) === enText, "lesson text stays English after reload");
