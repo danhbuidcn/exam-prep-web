@@ -1,0 +1,17 @@
+import { notFound, redirect } from "next/navigation";
+import { SpeakingScreen } from "@/components/ws/speaking-screen";
+import type { SpeakingTaking } from "@/components/ws/types";
+import { callApi, getProfile } from "@/lib/api";
+import { toLocale } from "@/lib/i18n";
+
+/** F4: `/ielts/speaking/[testId]?parts=1,2,3`. Opening resumes the open sitting with the same parts. */
+export default async function SpeakingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ parts?: string }> }) {
+  const { id } = await params;
+  const query = await searchParams;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const parts = [...new Set((query.parts ?? "1,2,3").split(",").map(Number).filter((n) => n >= 1 && n <= 3))];
+  const [{ attemptId }, profile] = await Promise.all([callApi<{ attemptId: string }>("POST", "/ielts/speaking/attempts", { testId: id, parts: parts.length ? parts : [1, 2, 3] }), getProfile()]);
+  const data = await callApi<SpeakingTaking>("GET", `/ielts/speaking/attempts/${attemptId}`);
+  if (data.attempt.status !== "recording") redirect(`/ielts/feedback/speaking/${attemptId}`);
+  return <SpeakingScreen key={attemptId} data={data} locale={toLocale(profile.locale)} exitHref="/ielts/mock-tests?skill=speaking" />;
+}

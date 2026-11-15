@@ -3,6 +3,7 @@ import { dictationMessages } from "./i18n-s3/dictation";
 import { grammarMessages } from "./i18n-s3/grammar";
 import { s3SharedMessages } from "./i18n-s3/shared";
 import { vocabMessages } from "./i18n-s3/vocab";
+import { s4Messages } from "./i18n-s4";
 
 export type Locale = "vi" | "en";
 
@@ -15,6 +16,7 @@ const dict = {
     ...vocabMessages.vi,
     ...grammarMessages.vi,
     ...dictationMessages.vi,
+    ...s4Messages.vi,
     comingSoon: "Sắp có",
     comingSoonDesc: "Tính năng này đang được xây dựng.",
     ieltsHighlight: "Tô sáng",
@@ -412,6 +414,7 @@ const dict = {
     ...vocabMessages.en,
     ...grammarMessages.en,
     ...dictationMessages.en,
+    ...s4Messages.en,
     comingSoon: "Coming soon",
     comingSoonDesc: "This feature is under construction.",
     ieltsHighlight: "Highlight",
