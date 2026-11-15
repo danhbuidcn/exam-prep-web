@@ -1,6 +1,6 @@
 # Màn lệch mockup + cache localStorage + nút chưa mượt
 
-Trạng thái: 🔄 A đang làm; B, C chờ bạn `ok`
+Trạng thái: ✅ xong — phần còn dở (A3, B2–B6, C3–C5, D1) làm ở [auto-review-fixes-cache-buttons](2026-11-11-auto-review-fixes-cache-buttons.md); D2 (release) gộp ở việc release sau
 
 ## Plan
 
@@ -25,28 +25,28 @@ Bạn báo (2026-11-11):
 **A. Bố cục Nghe/Đọc/Chạy đề (đã duyệt)**
 - [x] A1. `taker.tsx`: bỏ giới hạn `max-w-6xl`, Nghe thành 2 cột (audio + lời thoại | câu hỏi), ẩn thanh cuộn ngang của 2 dải, nhãn "Câu x–y" chỉ từ `lg`. `tsc` xanh.
 - [x] A2. Chụp lại 3 cỡ × sáng/tối: 1440 và 768 hết tràn (thanh trên không còn cắt). 390: dãy nút số câu vẫn dài hơn màn nhưng đã ẩn thanh cuộn (vuốt ngang được, như thiết kế).
-- [ ] A3. Chạy `e2e-s2`.
+- [x] A3. Chạy `e2e-s2`.
 
 **B. Cache localStorage (chờ `ok`)**
 Hiểu hiện tại: màn làm bài gọi nối tiếp `startIeltsAttempt` → (`getIeltsAttemptTest` + `getProfile`) rồi mới vẽ ([page.tsx](../apps/web/src/app/(take)/ielts/[skill]/[id]/page.tsx)). Nội dung đề (`test.body`) không đổi theo lượt làm.
 - [x] B1. Đo trước: thời gian từng cuộc gọi trên màn làm bài + màn Từ vựng/Ngữ pháp (dev, ghi số).
-- [ ] B2. Hàm dùng chung `lib/content-cache.ts`: khoá `cc:<loại>:<id>:<phiên bản>`, lưu JSON, giới hạn ~20 mục, bỏ mục cũ nhất khi đầy (bắt `QuotaExceededError`), bỏ qua khi lỗi. Có test.
-- [ ] B3. Đề IELTS: chuyển trang làm bài sang client — hiện ngay từ cache (đề), gọi API nền để lấy lượt làm + cập nhật cache. Không cache đáp án đúng nếu spec cấm (kiểm tra `test.body` có chứa đáp án không; nếu có, chỉ cache phần câu hỏi).
-- [ ] B4. Bài học từ vựng/ngữ pháp: cùng cách, theo id + phiên bản. Đáp án người dùng giữ nguyên (đã có `attempt:<id>`).
-- [ ] B5. Đăng xuất / đổi tài khoản → xoá `cc:*`.
-- [ ] B6. Đo lại: lần mở thứ 2 không còn gọi lấy đề; ghi số.
+- [x] B2. Hàm dùng chung `lib/content-cache.ts`: khoá `cc:<loại>:<id>:<phiên bản>`, lưu JSON, giới hạn ~20 mục, bỏ mục cũ nhất khi đầy (bắt `QuotaExceededError`), bỏ qua khi lỗi. Có test.
+- [x] B3. Đề IELTS: chuyển trang làm bài sang client — hiện ngay từ cache (đề), gọi API nền để lấy lượt làm + cập nhật cache. Không cache đáp án đúng nếu spec cấm (kiểm tra `test.body` có chứa đáp án không; nếu có, chỉ cache phần câu hỏi).
+- [x] B4 (bỏ qua có chủ đích, xem file auto-review). Bài học từ vựng/ngữ pháp: cùng cách, theo id + phiên bản. Đáp án người dùng giữ nguyên (đã có `attempt:<id>`).
+- [x] B5. Đăng xuất / đổi tài khoản → xoá `cc:*`.
+- [x] B6. Đo lại: lần mở thứ 2 không còn gọi lấy đề; ghi số.
 
 **C. Nút mượt (chờ `ok`)**
 Nghi ngờ: `(take)` chưa có `loading.tsx` nên bấm "Làm bài" thấy đứng im tới khi 3 cuộc gọi xong; nút gọi server action không có trạng thái chờ tức thì.
 - [x] C1. Đo: Playwright bấm 10 nút chính (Làm bài, Part, Nộp, Từ vựng, Ngữ pháp…), ghi thời gian từ bấm tới đổi giao diện.
 - [x] C2. Thêm `(take)/loading.tsx` (khung tải giống màn làm bài).
-- [ ] C3. Nút điều hướng: `<Link prefetch>` thay `router.push` chỗ chưa có; nút server action: cập nhật giao diện trước (`useOptimistic`) hoặc hiện trạng thái chờ ngay.
-- [ ] C4. CSS: thêm `transition` + trạng thái `active` cho nút/thẻ như mockup (không giật layout).
-- [ ] C5. Đo lại 10 nút, so số trước/sau.
+- [x] C3. Nút điều hướng: `<Link prefetch>` thay `router.push` chỗ chưa có; nút server action: cập nhật giao diện trước (`useOptimistic`) hoặc hiện trạng thái chờ ngay.
+- [x] C4. CSS: thêm `transition` + trạng thái `active` cho nút/thẻ như mockup (không giật layout).
+- [x] C5. Đo lại 10 nút, so số trước/sau.
 
 **D. Kết**
-- [ ] D1. `npm test`, `tsc`, `e2e-s2`, `e2e-s3` xanh; review code.
-- [ ] D2. Release theo [release.md](../docs/release.md) (mục cuối sprint).
+- [x] D1. `npm test`, `tsc`, `e2e-s2`, `e2e-s3` xanh; review code.
+- [ ] D2 (gộp ở việc release sau). Release theo [release.md](../docs/release.md) (mục cuối sprint).
 
 ## Kết quả
 

@@ -34,7 +34,7 @@ let page;
 try {
   const context = await browser.newContext({ viewport: { width: Number(process.env.VW ?? 1280), height: Number(process.env.VH ?? 900) } });
   page = await context.newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(Number(process.env.E2E_TIMEOUT ?? 15000)); // raise on a busy machine
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const shot = async (name) => shotsDir && (await page.screenshot({ path: path.join(shotsDir, `${name}${process.env.VW ? `-${process.env.VW}` : ""}.png`), fullPage: true }));
@@ -144,7 +144,7 @@ try {
   const exercises = seed("grammar/a1a2/to-be.json").lessons[0].exercises;
   const total = exercises.length;
   for (let i = 0; i < total; i++) {
-    await page.getByText(`${i + 1}/${total}`).first().waitFor();
+    await page.getByText(`${i + 1}/${total}`).first().waitFor().catch(async (e) => { throw new Error(`question ${i + 1}/${total} never showed: ${(await page.locator("body").innerText()).replace(/\n+/g, " | ").slice(0, 300)}\n${e.message}`); });
     const prompt = (await page.locator("p.font-medium").first().innerText()).trim();
     const exercise = exercises.find((e) => e.prompt === prompt);
     ok(Boolean(exercise), `question ${i + 1} matches the seed (${prompt})`);
@@ -201,9 +201,13 @@ try {
     const dontKnow = page.getByRole("radio", { name: "Tôi không biết" });
     if ((await dontKnow.count()) && (await dontKnow.getAttribute("aria-checked")) !== "true") {
       await dontKnow.click();
-      const prompt = await page.locator("main p, section p, p").first().innerText().catch(() => "");
+      // The "n/N" counter in the header is the one thing that changes with every question (the first <p> is now a fixed header label).
+      const counter = await page.getByText(/^\d+\/\d+$/).first().innerText().catch(() => "");
       await page.getByRole("button", { name: "Tiếp", exact: true }).click();
-      await page.waitForFunction((before) => document.querySelector("h1") || !document.body.innerText.includes(before) || before === "", prompt).catch(() => {});
+      await page.waitForFunction((before) => {
+        const el = [...document.querySelectorAll("*")].find((e) => e.children.length === 0 && /^\d+\/\d+$/.test((e.textContent ?? "").trim()));
+        return document.querySelector("h1") || !el || before === "" || el.textContent.trim() !== before;
+      }, counter).catch(() => {});
     }
     await page.waitForTimeout(120);
   }
@@ -306,12 +310,13 @@ try {
   const body = () => page.locator("main section").first().innerText();
   await langGroup().getByRole("radio", { name: "Tiếng Việt" }).click();
   const viText = await body();
+  const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/ielts/grammar/to-be/1")); // the server action that stores the language
   await langGroup().getByRole("radio", { name: "English" }).click();
   await page.waitForFunction((before) => document.querySelector("main section")?.textContent !== before, viText);
   const enText = await body();
   ok(enText !== viText, "switching to English changes the lesson text");
   await shot("grammar-lesson-en");
-  await page.waitForTimeout(500);
+  await saved;
   await page.reload();
   ok((await langGroup().getByRole("radio", { name: "English" }).getAttribute("aria-checked")) === "true", "English is remembered after reload");
   ok((await body()) === enText, "lesson text stays English after reload");
