@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 worker đang làm | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | ⏸ dở 13/17, WIP đã merge main + push (tiếp ở máy công ty) | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
 | 2026-11-11 | Tự động: C1 audio từng câu trên server (S3) | ⏸ chưa có code, chạy lại từ đầu | [2026-11-11-auto-c1-server-audio.md](2026-11-11-auto-c1-server-audio.md) |
 | 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | ⏸ dở, WIP đã merge main + push (tiếp ở máy công ty) | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |

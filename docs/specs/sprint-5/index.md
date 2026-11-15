@@ -18,11 +18,12 @@ Thuộc: [Spec tổng](../index.md) · S5.
 | F3 | Kiểm tra đầu vào Viết + Nói | `/ielts/diagnostic/sw` | [F3](F3-diagnostic-sw.md) |
 | F4 | Band dự đoán | `lib/plan/band.ts` | [F4](F4-predicted-band.md) |
 | F5 | Kế hoạch hôm nay | Dashboard + Lộ trình | [F5](F5-today-plan.md) |
-| F6 | Lộ trình tuần + mốc | `/ielts/plan` | [F6](F6-weekly-plan.md) |
+| F6 | Lộ trình tuần + mốc | `/ielts/plan/week` | [F6](F6-weekly-plan.md) |
 | F7 | Mastery | Thống kê | [F7](F7-mastery.md) |
 | F8 | Dashboard | `/ielts/dashboard` | [F8](F8-dashboard.md) |
 | F9 | Thông báo + nhắc học | chuông header, `/notifications` | [F9](F9-notifications.md) |
 | F10 | Thống kê | `/ielts/stats` | [F10](F10-stats.md) |
+| F11 | Đường học (bản đồ màn chơi) | `/ielts/plan` | [F11](F11-road.md) |
 
 - Logic ở `lib/plan/` (`band`, `tier`, `milestones`, `weekTemplate`, `generateWeek`, `pickContent`, `mastery`, `adaptive`), mỗi hàm có test.
 
