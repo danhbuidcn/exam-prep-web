@@ -28,3 +28,5 @@ Trạng thái: ⏳ chờ owner `ok` · Tạo: 2026-11-10
 - [ ] 9. Cập nhật `sprint-5/index.md`, `wip/index.md`; báo owner xem
 
 ## Kết quả
+
+- 2026-11-15 · Việc [auto S5](2026-11-11-auto-s5-dashboard-roadmap.md) đã dựng màn thật (không qua mockup) cho F1, F2, F4–F8, F10 theo spec + design-system; ảnh 3 cỡ × sáng/tối chụp bằng `apps/web/scripts/e2e-s5.mjs --shots`. Mockup S5 (bước 3–8 ở trên) không còn cần cho các màn này; F3, F9 vẫn chưa có mockup.

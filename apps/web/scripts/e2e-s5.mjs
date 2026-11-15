@@ -88,7 +88,6 @@ try {
   ok((await page.getByTestId("week-strip").getByRole("link").count()) === 7, "7 days in the week strip");
   await noSideScroll("plan");
   await shot("s5-plan");
-  const other = page.getByTestId("week-strip").getByRole("link").filter({ hasNot: page.locator('[aria-current="date"]') });
   const days = await page.getByTestId("week-strip").getByRole("link").all();
   let picked = false;
   for (const link of days) {
@@ -99,7 +98,6 @@ try {
     picked = true;
     break;
   }
-  void other;
   ok(picked, "picked another day");
   await page.goto(`${base}/ielts/plan`);
   await page.getByTestId("journey").locator("summary").click();

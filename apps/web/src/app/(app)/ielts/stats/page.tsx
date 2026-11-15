@@ -170,7 +170,7 @@ function MinutesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const top = Math.max(1, ...weeks.map((w) => Math.max(w.done, w.required)));
   return (
     <Block icon={Clock} title={t(locale, "stats.minutes")} testId="stats-minutes">
-      {weeks.length === 0 ? (
+      {weeks.every((w) => w.done === 0) ? (
         <Empty locale={locale} />
       ) : (
         <>

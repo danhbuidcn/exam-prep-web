@@ -41,7 +41,7 @@ Web cá nhân học **IELTS** (chính) và **TOEIC**: 4 kỹ năng, từ vựng,
 | 1 | [S1](sprint-1/index.md) | Khung app, đăng nhập, khảo sát, cài đặt, XP, lớp AI | 🔄 |
 | 2 | [S3](sprint-3/index.md) | Từ vựng (SRS), ngữ pháp, chính tả + nội dung thật A1–B1 | ⏳ |
 | 3 | [S2](sprint-2/index.md) | Đọc, Nghe, đề thi thử, chế độ thi, nhật ký lỗi | ⏳ |
-| 4 | [S5](sprint-5/index.md) | Kiểm tra đầu vào, dashboard, lộ trình 15 tháng, thống kê | ⏳ |
+| 4 | [S5](sprint-5/index.md) | Kiểm tra đầu vào, dashboard, lộ trình 15 tháng, thống kê | 🔄 code web F1, F2, F4–F8, F10 xong (chưa release); F3 chờ S4, F9 chưa làm |
 | 5 | [S4](sprint-4/index.md) | Viết, Nói, chấm AI, Impromptu | ⏳ |
 | 6 | [S6](sprint-6/index.md) | Shadowing, phát âm, gia sư AI, bài học, công cụ, bài mẫu | ⏳ |
 | 7 | [S7](sprint-7/index.md) | TOEIC | ⏳ |

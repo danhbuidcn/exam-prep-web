@@ -22,8 +22,15 @@ Liên quan: [s5-docs-mockup](2026-11-10-s5-docs-mockup.md), `docs/specs/sprint-5
   - Sửa: lịch nhiệt Thống kê bị 0 ở khoảng "Tuần"/"Tháng" (chỉ đọc hoạt động từ đầu khoảng) → đọc từ ngày sớm hơn giữa đầu khoảng và đầu 12 tuần.
   - API [s5-routes.ts](../apps/api/src/s5-routes.ts): `POST /ielts/diagnostic/next|finish`, `GET /ielts/bands`, `GET /ielts/plan/today`, `GET /ielts/plan?day=`, `POST /ielts/plan/regenerate`, `GET /ielts/dashboard`, `GET /ielts/resume`, `GET /ielts/stats?range=`.
   - Test: `plan/services.test.ts` (9 test mới, core plan 34 xanh); `apps/api/src/s5.int.test.ts` 9/9 xanh trên DB local. `tsc` core + api sạch.
-- [ ] Web: màn Kiểm tra đầu vào, Tổng quan, Lộ trình, Thống kê theo mockup, responsive 390/768/1440, sáng/tối; chữ trong i18n
-- [ ] Ảnh chụp 3 cỡ × sáng/tối, so mockup; e2e S5
+- [x] Web: màn Kiểm tra đầu vào, Tổng quan, Lộ trình, Thống kê theo mockup, responsive 390/768/1440, sáng/tối; chữ trong i18n
+  - Màn: `/ielts/onboarding/ready` (F1, khảo sát IELTS xong chuyển tới đây), `/ielts/diagnostic` + `/ielts/diagnostic/run` (F2, màn toàn màn hình, dùng lại `QuestionGroup`, `Narrator`, `TakeHeader` — chỉ import, không sửa), `/ielts/dashboard` (F8, 4 khối, máy tính 2 cột), `/ielts/plan` (F6 + khối F5), `/ielts/stats` (F10 + Mastery F7).
+  - Code chung: `components/plan/` (khối Kế hoạch hôm nay, thẻ gợi ý, nút Cập nhật lộ trình), chữ ở `lib/i18n-s5/plan.ts` (VI + EN), token màu kỹ năng `skill-l/r/w/s` thêm vào `globals.css` theo design-system.
+  - Tự quyết: Week 1 = tuần mở lộ trình lần đầu (trùng tuần xong khảo sát với người mới). Tuần tạo giữa tuần không sinh việc cho ngày đã qua (không bị "Làm bù" oan). Thẻ gợi ý Tiền IELTS ("Xây nền tảng") đứng trước "Tìm band khởi đầu"; "Hoàn thiện 4 kỹ năng" và "Bật nhắc học" ẩn tới S4/F9. Nút "Chỉ làm Viết & Nói" ẩn (F3 chưa có). "Dùng các cụm này", "Khởi động trước", mastery trong thẻ việc: chưa làm (cần S4).
+  - Mỗi khối Tổng quan lỗi riêng → "Không tải được · Thử lại", khối khác vẫn hiện.
+- [x] Ảnh chụp 3 cỡ × sáng/tối, so mockup; e2e S5
+  - [e2e-s5.mjs](../apps/web/scripts/e2e-s5.mjs): F1 → Tổng quan (gợi ý, Để sau) → Lộ trình (chọn ngày, 4 tầng/mốc, Cập nhật lộ trình) → Thống kê (đổi khoảng) → Kiểm tra đầu vào (6 testlet → kết quả → cập nhật lộ trình); kiểm tra không cuộn ngang. Chạy 390/768/1440 × sáng/tối: 6 × 34 = 204 kiểm tra xanh.
+  - 42 ảnh ở [sprint-5/design/screenshots](../docs/specs/sprint-5/design/screenshots/) (7 màn × 3 cỡ × 2 nền). Không có mockup S5 để so → so với spec + design-system.
+  - Sửa sau khi xem ảnh: lưới Tổng quan/Thống kê ở 390px bị tràn ~500px (cột ngầm giãn theo chữ dài) → `grid-cols-1`; khối Giờ học rỗng → hiện "Chưa có bài trong khoảng này".
 - [ ] `npm test`, `tsc`, toàn bộ e2e xanh; tự review diff (sửa Critical/Important)
 - [ ] Cập nhật trạng thái S5 trong `docs/specs/index.md` và wip s5-docs-mockup
 - [ ] Không deploy (release gộp ở việc release sau)
