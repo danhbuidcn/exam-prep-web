@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: tools/claude-worker.sh <acc1|acc2|acc3> <name> <prompt-file> [workdir] [model] [effort]
+# Usage: tools/claude-worker.sh <acc1|acc2|acc3|miichi> <name> <prompt-file> [workdir] [model] [effort]
 # Runs a headless Claude Code session on another account (spreads usage limits).
 # Output: .superpowers/workers/<name>.json (final result) and <name>.log (stderr).
 set -euo pipefail
@@ -10,6 +10,7 @@ case "$acc" in
   acc1) cfg="$HOME/.claude" ;;
   acc2) cfg="$HOME/.claude-acc2" ;;
   acc3) cfg="$HOME/.claude-acc3" ;;
+  miichi) cfg="$HOME/.claude-miichi" ;;
   *) echo "unknown account $acc"; exit 1 ;;
 esac
 pct=$(python3 -I -c "
