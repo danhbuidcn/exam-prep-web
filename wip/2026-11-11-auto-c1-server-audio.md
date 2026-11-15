@@ -40,7 +40,8 @@ Quyết định (tự chọn, ghi lại):
 Xong trên nhánh `worker/ep-auto-c1-server-audio` (chưa merge, chưa deploy).
 
 Lệnh khi release (theo thứ tự — code mới cần cột/bảng mới nên **đẩy migration trước, deploy sau**):
-1. DB Cá nhân: `npx supabase db push --linked` (migration `20261115000001_dictation_hints`).
+1. DB Cá nhân: `npx supabase db push --linked` (migration `20261115000001_dictation_hints`, `20261115000002_dictation_hint_days`).
+   Review: [2026-11-15-c1-server-audio-review.md](../docs/reviews/2026-11-15-c1-server-audio-review.md).
 2. DB Nội dung: `npx supabase db push --linked --workdir supabase-content` (migration `20261115000001_audio_bucket`).
 3. Audio + câu: `node content/scripts/seed-s3.mjs --cloud --only dictation` (tải 240 file, 5,4 MB lên bucket `audio`; ghi `audio_path` vào 30 bài).
 4. Deploy web như thường lệ (`scripts/release.sh`).
