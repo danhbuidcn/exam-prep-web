@@ -35,5 +35,5 @@ Ghi âm (MediaRecorder, webm/opus) → lưu Storage + speaking_submissions
 | --- | --- |
 | whisper.cpp (`WHISPER_URL=http://127.0.0.1:8178`, model `small`) | Nhận giọng người học khi chạy local |
 | Gemini `transcribe` | Nhận giọng trên Vercel |
-| Kokoro TTS | Sinh audio đề nghe |
-| `speechSynthesis` | Chỉ fallback "đọc từ", nội dung mẫu |
+| Kokoro TTS (`kokoro-onnx`, chạy trong Docker) | Sinh audio đề nghe, audio từng câu chính tả (`scripts/gen-dictation-audio.sh`) |
+| `speechSynthesis` | Chỉ fallback "đọc từ", nội dung mẫu; không dùng ở Chính tả |
