@@ -17,7 +17,7 @@ Thuộc: [Kiến trúc](index.md). Project Supabase **Nội dung** (luật chia,
 | Nhóm | Bảng |
 | --- | --- |
 | Đề thi (S2) | `tests` |
-| Từ vựng (S3) | `words` · `decks` · `deck_words` · `collocations` · `phrasal_verbs` · `ideas` |
+| Từ vựng (S3) | `words` · `word_groups` · `decks` · `deck_words` · `collocations` · `phrasal_verbs` · `ideas` |
 | Ngữ pháp, chính tả (S3) | `grammar_tiers` · `grammar_topics` · `grammar_lessons` · `grammar_exercises` · `dictation_items` |
 | Đề Viết, Nói (S4, S7) | `writing_prompts` · `speaking_prompts` · `toeic_speaking_writing_prompts` |
 | Luyện tập (S6) | `media` · `media_sentences` · `sounds` · `sound_words` · `lessons` · `samples` |
@@ -91,6 +91,20 @@ body.sections[]                        1 Part (Nghe) hoặc 1 Passage (Đọc); 
 | `is_ready` | `boolean` | Đủ nghĩa để học |
 | `source`, `license` | `text` | |
 | `tatoeba_id` | `text null` | Câu ví dụ |
+| `entry` | `jsonb null` | Mục từ kiểu từ điển (F9): IPA UK/US, nghĩa, ví dụ, collocation, họ từ… Định dạng: [word-groups-format.md](../../../content/seed/vocab/word-groups-format.md). null → thẻ cũ |
+
+### `word_groups` (F9)
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `program` | `text` | Unique cùng `slug` |
+| `slug`, `title_en`, `title_vi` | `text` | |
+| `cefr`, `topic` | `text` | |
+| `sort_order` | `int` | Thứ tự học: A2 → B1 → B2 → C1, xen kẽ chủ đề |
+| `word_ids` | `uuid[]` | 6–8 từ → `words` |
+| `passage_en`, `passage_vi` | `text` | Đoạn 80–120 từ; từ nhóm đánh dấu `[[dạng\|lemma]]` |
+| `contrast` | `jsonb null` | Bảng phân biệt từ gần nghĩa |
+| `source`, `license` | `text` | |
 
 ### `decks`
 

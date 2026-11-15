@@ -20,3 +20,6 @@ tools/browser/
 # Worker runtime state (registry.tsv stays tracked)
 .superpowers/workers/*.json
 .superpowers/workers/*.log
+
+# Wiktionary UK IPA cache for word-group batches (plan-batch.mjs)
+content/vocab/raw/kaikki-ipa-uk.jsonl
