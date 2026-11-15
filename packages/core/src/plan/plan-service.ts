@@ -55,6 +55,8 @@ export type TodayPlan = {
   doneCount: number;
   totalCount: number;
   requiredMinutes: number;
+  /** Predicted band of each skill (the "≈Band" of a task card). */
+  bands: Record<SkillCode, number>;
 };
 
 const ITEM_COLUMNS = "id, day, kind, skill, question_type, content_ref, content_parts, content_title, minutes, optional, position, status, done_at";
@@ -287,6 +289,7 @@ function todayOf(state: PlanState): TodayPlan {
     doneCount: required.filter((i) => i.done).length,
     totalCount: required.length,
     requiredMinutes: required.reduce((sum, i) => sum + i.minutes, 0),
+    bands: { r: learner.bands.r.band, l: learner.bands.l.band, w: learner.bands.w.band, s: learner.bands.s.band },
   };
 }
 
