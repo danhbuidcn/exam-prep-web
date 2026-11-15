@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-15 | Worker đi qua cổng tài nguyên chung của AI_coordinator | ⏳ chờ việc AI_coordinator `max-workers-5-board-cpu` | [2026-11-15-worker-shared-resource-gate.md](2026-11-15-worker-shared-resource-gate.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | 🔄 worker miichi đang làm tiếp (2026-11-15) | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
 | 2026-11-11 | Tự động: C1 audio từng câu trên server (S3) | 🔄 worker miichi đang làm (2026-11-15) | [2026-11-11-auto-c1-server-audio.md](2026-11-11-auto-c1-server-audio.md) |
 | 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | 🔄 worker miichi đang làm tiếp (2026-11-15) | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |
