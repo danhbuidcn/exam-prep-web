@@ -1,5 +1,5 @@
 // Prints word groups with their full entries as readable Markdown (for quality review).
-// Usage: node content/scripts/word-groups/print-group.mjs (--batch <name> | --slug <slug>[,<slug>]) [--out <file.md>]
+// Usage: node content/scripts/word-groups/print-group.mjs (--batch <name>[,<name>] | --slug <slug>[,<slug>]) [--out <file.md>]
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { entriesDir, groupsDir, jsonlFiles, readJsonl, root } from "./lib.mjs";
@@ -10,7 +10,7 @@ const slugs = arg("slug")?.split(",");
 if (!batch && !slugs) throw new Error("--batch <name> or --slug <slug> is required");
 
 const entries = new Map(jsonlFiles(entriesDir).flatMap(readJsonl).map((x) => [`${x.value.lemma}:${x.value.pos}`, x.value]));
-const groups = (batch ? readJsonl(path.join(groupsDir, `${batch}.jsonl`)) : jsonlFiles(groupsDir).flatMap(readJsonl))
+const groups = (batch ? batch.split(",").flatMap((b) => readJsonl(path.join(groupsDir, `${b}.jsonl`))) : jsonlFiles(groupsDir).flatMap(readJsonl))
   .map((x) => x.value)
   .filter((g) => !slugs || slugs.includes(g.slug));
 if (!groups.length) throw new Error("No group found");
@@ -39,7 +39,7 @@ function entryMd(e) {
 }
 
 const md = [
-  `# Nhóm từ — ${batch ? `lô \`${batch}\`` : slugs.join(", ")}`,
+  `# Nhóm từ — ${batch ? `lô ${batch.split(",").map((b) => `\`${b}\``).join(", ")}` : slugs.join(", ")}`,
   "",
   `Sinh bởi \`node content/scripts/word-groups/print-group.mjs ${batch ? `--batch ${batch}` : `--slug ${slugs.join(",")}`}\` từ \`content/seed/vocab/\`; không sửa tay. Định dạng: [word-groups-format.md](../../../../content/seed/vocab/word-groups-format.md).`,
   "",
