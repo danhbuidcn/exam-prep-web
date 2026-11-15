@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -23,23 +23,27 @@ function deckName(deck: Deck, locale: Locale) {
 /** Saves the first 10 unsaved words of a deck, then opens a session of just those. */
 function useDeckStudy(locale: Locale) {
   const router = useRouter();
-  const [pending, setPending] = useState<string | null>(null);
+  // `fetching` covers the request; `opened` + `navigating` keep the button busy until the review page has opened (router.push alone returns at once).
+  const [fetching, setFetching] = useState<string | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
+  const [navigating, startNavigation] = useTransition();
   const start = async (deckId: string) => {
-    setPending(deckId);
+    setFetching(deckId);
     try {
       const { userWordIds } = await s3Action<{ userWordIds: string[] }>("POST", `/ielts/vocab/decks/${deckId}/study-ten`);
       if (!userWordIds.length) {
         toast(t(locale, "vocab.noneLeft"));
         return;
       }
-      router.push(`/ielts/vocab/review?kind=new&ids=${userWordIds.join(",")}`);
+      setOpened(deckId);
+      startNavigation(() => router.push(`/ielts/vocab/review?kind=new&ids=${userWordIds.join(",")}`));
     } catch {
       toast.error(t(locale, "vocab.failed"));
     } finally {
-      setPending(null);
+      setFetching(null);
     }
   };
-  return { start, pending };
+  return { start, pending: fetching ?? (navigating ? opened : null) };
 }
 
 export function DecksView({ decks, locale }: { decks: Deck[]; locale: Locale }) {

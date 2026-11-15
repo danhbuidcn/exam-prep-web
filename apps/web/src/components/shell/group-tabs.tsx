@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { groupTabsFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { LinkPending } from "./link-pending";
 
 /** Tab strip at the top of a menu item that gathers several pages (e.g. Overview · Statistics). */
 export function GroupTabs({ program, locale }: { program: Program; locale: Locale }) {
@@ -19,11 +20,12 @@ export function GroupTabs({ program, locale }: { program: Program; locale: Local
           href={tab.href}
           aria-current={tab.href === group.active ? "page" : undefined}
           className={cn(
-            "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium",
+            "relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium",
             tab.href === group.active ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {t(locale, tab.labelKey)}
+          <LinkPending className="right-2 top-1.5" />
         </Link>
       ))}
     </nav>
