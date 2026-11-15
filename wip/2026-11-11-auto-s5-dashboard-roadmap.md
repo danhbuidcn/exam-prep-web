@@ -14,7 +14,9 @@ Liên quan: [s5-docs-mockup](2026-11-10-s5-docs-mockup.md), `docs/specs/sprint-5
   - Việc tự xong: đọc từ dữ liệu hoạt động trong ngày (xp_events, user_words, grammar_checks, attempts) khi mở kế hoạch, không sửa service S2/S3 (tránh đụng 2 việc chạy song song).
   - Mastery suy ra từ bài đã chấm (chưa có bài W/S → mọi dạng 0/2), không tạo bảng `mastery`. "Để sau" của thẻ gợi ý lưu ở trình duyệt (localStorage).
   - Kiểm tra mốc dùng band tổng của Chế độ thi (L + R) trong tuần cuối mốc.
-- [ ] DB: migration riêng cho S5 (tên file timestamp mới), RLS: `plans`, `plan_items`, `ielts_profiles.plan_start_date` + `milestone_ext`; sửa tay `db-types.ts`
+- [x] DB: migration riêng cho S5 (tên file timestamp mới), RLS: `plans`, `plan_items`, `ielts_profiles.plan_start_date` + `milestone_ext`; sửa tay `db-types.ts`
+  - Đã có ở 62d0976: `supabase/migrations/20261111500001_s5_plans.sql`, đã áp vào DB local (bảng `plans` có). `db-types.ts` đã sửa tay.
+  - `migration up` báo lỗi vì DB chung có bản 20261115000001 của việc khác → không chạy lại, không cần.
 - [ ] core + API `/api/v1`: kiểm tra đầu vào, lộ trình 15 tháng sinh bằng luật, kế hoạch hôm nay, thống kê (có test)
 - [ ] Web: màn Kiểm tra đầu vào, Tổng quan, Lộ trình, Thống kê theo mockup, responsive 390/768/1440, sáng/tối; chữ trong i18n
 - [ ] Ảnh chụp 3 cỡ × sáng/tối, so mockup; e2e S5
