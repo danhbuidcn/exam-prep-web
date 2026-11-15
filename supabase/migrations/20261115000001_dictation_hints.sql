@@ -32,5 +32,7 @@ create table if not exists public.dictation_seen (
   primary key (user_id, item_ref, sentence_index, seen_on)
 );
 alter table public.dictation_seen enable row level security;
+drop policy if exists dictation_seen_select on public.dictation_seen;
 create policy dictation_seen_select on public.dictation_seen for select to authenticated using (user_id = auth.uid());
+drop policy if exists dictation_seen_insert on public.dictation_seen;
 create policy dictation_seen_insert on public.dictation_seen for insert to authenticated with check (user_id = auth.uid());
