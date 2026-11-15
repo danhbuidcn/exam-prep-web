@@ -30,7 +30,11 @@ export function uid(name) {
   const variant = ((parseInt(h[16], 16) & 0x3) | 0x8).toString(16);
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
-const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+/** Sentence audio file name: index + text hash, never the text (same rule as gen-dictation-audio.py). */
+export function dictationAudioName(index, text) {
+  return `${index}-${createHash("sha1").update(text, "utf8").digest("hex").slice(0, 10)}.mp3`;
+}
+const read = (file) =>JSON.parse(readFileSync(file, "utf8"));
 const ORIGINAL = { source: "original", license: "CC BY 4.0 (exam-prep, written by Claude)" };
 
 async function upsert(table, rows, onConflict = "id,version") {
@@ -155,14 +159,31 @@ if (run("grammar")) {
 if (run("dictation")) {
   const dir = path.join(seed, "dictation");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : [];
-  await upsert("dictation_items", files.map((f, i) => {
+  const rows = [];
+  let uploaded = 0;
+  let missing = 0;
+  for (const [i, f] of files.entries()) {
     const d = read(path.join(dir, f));
-    return {
-      id: uid(`dictation:ielts:${f.replace(/\.json$/, "")}`), program: "ielts", title: d.title, title_vi: d.title_vi, cefr: d.cefr, topic: d.topic,
-      sentences: d.sentences.map((s) => ({ text: s.text, blanks: s.blanks, variants: s.variants ?? {}, vi: s.vi, start_ms: null, end_ms: null })),
-      sort_order: i, ...ORIGINAL,
-    };
-  }));
+    const slug = f.replace(/\.json$/, "");
+    const id = uid(`dictation:ielts:${slug}`);
+    const sentences = [];
+    for (const [n, s] of d.sentences.entries()) {
+      // Audio from content/scripts/gen-dictation-audio.py; stored as audio/dictation/<id>/<n>-<hash>.mp3.
+      const name = dictationAudioName(n, s.text);
+      const local = path.join(seed, "dictation-audio", slug, name);
+      let audioPath = null;
+      if (existsSync(local)) {
+        audioPath = `dictation/${id}/${name}`;
+        const { error } = await db.storage.from("audio").upload(audioPath, readFileSync(local), { contentType: "audio/mpeg", upsert: true, cacheControl: "31536000" });
+        if (error) throw new Error(`audio ${audioPath}: ${error.message}`);
+        uploaded += 1;
+      } else missing += 1;
+      sentences.push({ text: s.text, blanks: s.blanks, variants: s.variants ?? {}, vi: s.vi, audio_path: audioPath, start_ms: null, end_ms: null });
+    }
+    rows.push({ id, program: "ielts", title: d.title, title_vi: d.title_vi, cefr: d.cefr, topic: d.topic, sentences, sort_order: i, ...ORIGINAL });
+  }
+  await upsert("dictation_items", rows);
+  console.log(`${cloud ? "cloud" : "local"} dictation audio: ${uploaded} uploaded, ${missing} missing (run scripts/gen-dictation-audio.sh)`);
 }
 
 // ---- Collocations, phrasal verbs, ideas ----

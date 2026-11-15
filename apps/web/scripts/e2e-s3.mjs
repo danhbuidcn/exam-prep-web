@@ -225,16 +225,33 @@ try {
   await shot("dictation-list");
   await page.locator(`a[aria-label="Bắt đầu · ${lesson.title_vi}"]`).click();
   await page.waitForURL(/\/ielts\/dictation\/[0-9a-f-]{36}\?mode=full/);
+  // C1: the page (HTML + data) carries no sentence text or translation before a check.
+  await page.getByText(`Câu 1/${lesson.sentences.length}`).first().waitFor();
+  const html = await page.content();
+  ok(!lesson.sentences.some((s) => html.includes(s.text) || html.includes(s.vi)), "no sentence text in the page before checking");
+  // The server audio file plays (no browser voice): the button turns to Stop, then back, with no error.
+  await page.getByRole("button", { name: "Phát", exact: true }).click();
+  ok(await visible(page.getByRole("button", { name: "Dừng", exact: true }), 5000), "sentence audio starts");
+  ok(await visible(page.getByRole("button", { name: "Phát", exact: true }), 15000), "sentence audio ends");
+  ok(!(await page.getByText("Không phát được âm thanh").isVisible()), "no audio error");
   for (const [i, sentence] of lesson.sentences.entries()) {
     await page.getByText(`Câu ${i + 1}/${lesson.sentences.length}`).first().waitFor();
     const words = wordsOf(sentence.text);
     const boxes = page.getByLabel(/^Từ \d+$/);
     ok((await boxes.count()) === words.length, `sentence ${i + 1}: one box per word (${await boxes.count()} vs ${words.length})`);
     // Digits typed as words must still count ("6" = "six"); the first sentence is typed with one wrong word.
+    // Sentence 2: one hint from the server (first letter), counted there: all correct = 9 XP.
+    if (i === 1) {
+      await boxes.nth(1).click();
+      await page.getByRole("button", { name: "Gợi ý", exact: true }).click();
+      ok(await visible(page.locator(`input[aria-label="Từ 2"][value="${words[1].charAt(0)}"]`)), "hint fills the first letter");
+    }
     for (const [k, word] of words.entries()) await boxes.nth(k).fill(i === 0 && k === 0 ? "xx" : word === "6" ? "six" : word);
     if (i === 0) await shot("dictation-run");
     await page.getByRole("button", { name: "Chấm · Enter" }).click();
     ok(await visible(page.getByText(new RegExp(`Đúng ${i === 0 ? words.length - 1 : words.length}/${words.length} từ`))), `sentence ${i + 1} graded`);
+    ok(await visible(page.getByText(sentence.text, { exact: true })), `sentence ${i + 1}: text shown after the check`);
+    if (i === 1) ok(await visible(page.getByText(`Đúng ${words.length}/${words.length} từ · +9 XP`)), "a hint costs 15% XP");
     if (i === 0) await shot("dictation-graded");
     await page.getByRole("button", { name: i === lesson.sentences.length - 1 ? "Xem tổng kết" : "Câu tiếp" }).click();
   }

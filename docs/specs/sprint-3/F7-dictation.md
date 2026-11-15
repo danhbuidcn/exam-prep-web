@@ -39,4 +39,5 @@ flowchart TD
 - Ô đúng xanh, sai đỏ + đáp án dưới ô. "Đã điền x/y từ". Nút "Gợi ý".
 - Phím: Space = ô sau · Alt+K = phát/dừng (Ctrl+Space hay bị bộ gõ tiếng Việt chiếm) · Enter = Chấm · Ctrl (bấm rồi thả, không kèm phím khác) = nghe lại.
 - **Tổng kết:** độ chính xác, số gợi ý, XP, từ sai + "Lưu từ sai vào Từ của tôi", "Làm lại", "Bài tiếp".
-- Lỗi audio → "Không phát được âm thanh" + "Thử lại"; vẫn xem được câu.
+- Lỗi audio → "Không phát được âm thanh" + "Thử lại"; vẫn xem được câu (câu đó 0 XP).
+- Audio: mỗi câu 1 file MP3 sinh bằng Kokoro (`scripts/gen-dictation-audio.sh`), lưu bucket `audio` của project Nội dung. Trình duyệt không nhận chữ của câu trước khi chấm (chỉ nhận độ dài ô); gợi ý do server đếm; câu đã xem ở lượt khác trong cùng ngày (UTC) không cộng XP. Lý do: [C1](../../../wip/2026-11-11-auto-c1-server-audio.md).

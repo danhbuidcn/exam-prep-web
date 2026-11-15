@@ -4,7 +4,8 @@ import { contentDb, hasContentDb } from "../content/client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import type { UserContext } from "../user-context";
 import { answerGrammar, grammarCatalog, grammarExercises, grammarMistakes, grammarOverview, answerGrammarCheck, startGrammarCheck } from "./grammar-service";
-import { checkDictationSentence, getDictation, listDictation, startDictation } from "./dictation-service";
+import { dictationWords } from "./answers";
+import { checkDictationSentence, dictationHint, getDictation, listDictation, revealDictationSentence, startDictation } from "./dictation-service";
 import { answerStep, finishSession, startSession, updateSrsSettings } from "./srs-service";
 import { deleteWord, importWords, listLibrary, listMyWords, previewWords, saveWord } from "./vocab-service";
 
@@ -88,21 +89,71 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     expect((await grammarOverview(ca)).next).toMatchObject({ kind: "lesson" });
   });
 
-  it("dictation: full mode, 'ten' = '10', XP on first check only", async () => {
+  it("dictation: full mode, 'ten' = '10', server-counted hints, XP on first check only", async () => {
     const list = await listDictation(ca);
     expect(list.length).toBe(30);
     const withNumber = (await contentDb().from("dictation_items").select("id, sentences")).data!.find((d) =>
       (d.sentences as { text: string }[]).some((s) => /\b10\b/.test(s.text)),
     );
     const id = withNumber?.id ?? list[0].id;
+    const texts = (withNumber?.sentences as { text: string; vi: string }[]).map((s) => s.text);
     const lesson = await getDictation(ca, id, "full");
+    // C1: no sentence text or translation reaches the browser before a check.
+    const sent = JSON.stringify(lesson.sentences);
+    expect(sent).not.toMatch(/"(text|vi|words)"/);
+    expect(lesson.sentences.every((s) => s.pieces.every((p) => p.shown === null))).toBe(true);
+    expect(lesson.sentences.every((s) => s.audioUrl && /\/storage\/v1\/object\/public\/audio\/dictation\//.test(s.audioUrl))).toBe(true);
+    expect(lesson.sentences.every((s) => !texts.some((t) => s.audioUrl!.includes(t.split(" ")[1])))).toBe(true);
+
     const { id: attemptId } = await startDictation(ca, id, "full");
-    const index = Math.max(0, lesson.sentences.findIndex((s) => s.words.includes("10")));
-    const answers = lesson.sentences[index].words.map((w) => (w === "10" ? "ten" : w.toUpperCase()));
-    const res = await checkDictationSentence(ca, attemptId, { index, answers, hints: 1 });
+    const index = Math.max(0, texts.findIndex((t) => dictationWords(t).includes("10")));
+    const words = dictationWords(texts[index]);
+    expect(lesson.sentences[index].boxes).toBe(words.length);
+    expect((await dictationHint(ca, attemptId, { index, box: 1 })).letter).toBe(words[1].charAt(0));
+    const answers = words.map((w) => (w === "10" ? "ten" : w.toUpperCase()));
+    const res = await checkDictationSentence(ca, attemptId, { index, answers });
     expect(res.marks.every(Boolean)).toBe(true);
     expect(res.xp).toBe(9);
-    expect((await checkDictationSentence(ca, attemptId, { index, answers, hints: 0 })).xp).toBe(0);
-    await expect(checkDictationSentence(cb, attemptId, { index, answers, hints: 0 })).rejects.toThrow();
+    expect(res.text).toBe(texts[index]);
+    expect((await checkDictationSentence(ca, attemptId, { index, answers })).xp).toBe(0);
+    await expect(checkDictationSentence(cb, attemptId, { index, answers })).rejects.toThrow();
+    await expect(dictationHint(cb, attemptId, { index, box: 0 })).rejects.toThrow();
+
+    // "Show sentence" gives the text and makes that sentence worth 0 XP.
+    const other = index === 0 ? 1 : 0;
+    expect((await revealDictationSentence(ca, attemptId, other)).text).toBe(texts[other]);
+    const revealed = await checkDictationSentence(ca, attemptId, { index: other, answers: dictationWords(texts[other]) });
+    expect(revealed.marks.every(Boolean)).toBe(true);
+    expect(revealed.xp).toBe(0);
+    expect(revealed.firstScore?.hints).toBe(0);
+
+    // Peeking in one run, then redoing the lesson the same day pays nothing for the seen sentences.
+    const { id: second } = await startDictation(ca, id, "full");
+    expect((await checkDictationSentence(ca, second, { index, answers })).xp).toBe(0);
+    const fresh = [...texts.keys()].find((n) => n !== index && n !== other)!;
+    expect((await checkDictationSentence(ca, second, { index: fresh, answers: dictationWords(texts[fresh]) })).xp).toBe(10);
+  });
+
+  it("dictation: hints taken in a dropped run still count when the lesson is restarted the same day", async () => {
+    const [row] = (await contentDb().from("dictation_items").select("id, sentences").order("sort_order").range(1, 1)).data!;
+    const words = dictationWords((row.sentences as { text: string }[])[0].text);
+    const { id: first } = await startDictation(cb, row.id, "full");
+    await dictationHint(cb, first, { index: 0, box: 0 });
+    await dictationHint(cb, first, { index: 0, box: 1 });
+    // Restarting deletes the unfinished run; its two hints must not disappear with it.
+    const { id: second } = await startDictation(cb, row.id, "full");
+    const res = await checkDictationSentence(cb, second, { index: 0, answers: words });
+    expect(res.marks.every(Boolean)).toBe(true);
+    expect(res.xp).toBe(7);
+  });
+
+  it("dictation: blanks mode shows the other words and boxes only the blanks", async () => {
+    const [row] = (await contentDb().from("dictation_items").select("id, sentences").limit(1)).data!;
+    const sentence = (row.sentences as { text: string; blanks: number[] }[])[0];
+    const lesson = await getDictation(ca, row.id, "blanks");
+    const words = dictationWords(sentence.text);
+    const pieces = lesson.sentences[0].pieces.filter((p) => p.word >= 0);
+    expect(lesson.sentences[0].boxes).toBe(sentence.blanks.length);
+    pieces.forEach((p) => expect(p.shown).toBe(sentence.blanks.includes(p.word) ? null : words[p.word]));
   });
 });

@@ -1,5 +1,6 @@
 // Checks the S3 content files in content/seed/ (grammar, dictation, collocations, phrasal verbs, ideas).
 // Run one area: npx vitest run src/content/seed-s3.test.ts -t grammar
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -107,6 +108,18 @@ describe("dictation content", () => {
       if (s.blanks?.some((b) => !Number.isInteger(b) || b < 0 || b >= words.length)) problems.push(`sentence ${i + 1}: blank index out of range`);
     });
     expect(problems).toEqual([]);
+  });
+
+  it("every sentence has its audio file (scripts/gen-dictation-audio.sh), named without the text", () => {
+    const missing: string[] = [];
+    for (const f of files) {
+      const slug = f.replace(/\.json$/, "");
+      read(path.join(dir, f)).sentences.forEach((s: { text: string }, n: number) => {
+        const name = `${n}-${createHash("sha1").update(s.text, "utf8").digest("hex").slice(0, 10)}.mp3`;
+        if (!existsSync(path.join(seed, "dictation-audio", slug, name))) missing.push(`${slug}/${name}`);
+      });
+    }
+    expect(missing).toEqual([]);
   });
 
   it("has 30 lessons, 10 per level", () => {
