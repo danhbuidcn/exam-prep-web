@@ -4,6 +4,8 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
+- 2026-11-15 · Mỗi chức năng đi đúng 3 bước: (1) plan trong `wip/` → (2) mockup bấm được + tài liệu (spec, `screens.md`, ảnh) → (3) code theo mockup. Không code giao diện khi chưa có mockup.
+
 - 2026-11-11 · Owner cho phép Claude tự deploy PROD sau khi hoàn thành mỗi sprint (web + migration DB cloud). Thứ tự: deploy code trước, đẩy migration sau (trừ khi code mới cần bảng/cột mới thì ngược lại).
 
 - 2026-11-04 · Không viết chữ tiếng Việt trong code: mọi chữ hiển thị nằm trong `web/src/lib/i18n.ts`; server trả về key, giao diện dịch bằng `t()`.
@@ -27,6 +29,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-15 · Từ vựng: mục từ đầy đủ kiểu learner's dictionary (Claude tự viết, không chép Oxford) + học mới theo nhóm 6–8 từ có đoạn văn ngữ cảnh; ôn bằng câu ngữ cảnh, không "từ : nghĩa". Thêm từ B2–C1. Spec [F9](specs/sprint-3/F9-word-groups.md).
 - 2026-11-15 · Tab Lộ trình thành "Đường học" kiểu bản đồ màn chơi ([F11](specs/sprint-5/F11-road.md)): mở app vào thẳng đường, bấm nút sáng là vào đúng bài, xong tự quay về. Giai đoạn 1: S5 + F11 + deploy PROD để bắt đầu học; giai đoạn 2: code S4 (Viết/Nói) cắm vào đường.
 - 2026-11-11 · C1 (XP phát âm S3): không chấp nhận rủi ro; làm audio từng câu trên server để chấm, thay cho giọng đọc trình duyệt. Làm trong đợt này, trước release.
 - 2026-11-11 · Phạm vi hiện tại chỉ IELTS. TOEIC, JLPT, HSK để sau (thay quyết định 2026-10-31 "IELTS và TOEIC"). Màn S3 không cần trạng thái rỗng cho TOEIC.

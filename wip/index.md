@@ -4,7 +4,9 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 worker đang làm | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |
+| 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 2: mockup | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |
+| 2026-11-15 | Từ vựng: mục từ kiểu từ điển + học theo nhóm (F9) | 🔄 lô thử nội dung; giao diện chờ mockup | [2026-11-15-vocab-word-groups.md](2026-11-15-vocab-word-groups.md) |
+| 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 S5 xong; F11 đang làm mockup | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |
 | 2026-11-15 | Bỏ file trạng thái worker khỏi git (.gitignore) | ✅ xong | [2026-11-15-gitignore-worker-state.md](2026-11-15-gitignore-worker-state.md) |
 | 2026-11-15 | Worker đi qua cổng tài nguyên chung của AI_coordinator | ✅ xong | [2026-11-15-worker-shared-resource-gate.md](2026-11-15-worker-shared-resource-gate.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | ✅ xong 17/17, đã merge main; chờ release | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
