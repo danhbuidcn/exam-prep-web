@@ -1,0 +1,202 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { History, Shuffle, SlidersHorizontal, Zap } from "lucide-react";
+import { toast } from "sonner";
+import { s4Action } from "@/app/(app)/ielts/s4-actions";
+import { EditDialog } from "@/components/ui/edit-dialog";
+import { Segmented } from "@/components/ui/segmented";
+import { Switch } from "@/components/ui/switch";
+import { t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { SpeakingScreen } from "./speaking-screen";
+import type { SpeakingTaking, SpinResult } from "./types";
+import { WsHeader, outlineBtn, primaryBtn } from "./ws-header";
+
+export type ImpSettings = { sound: boolean; prep: "0" | "30" | "60"; vi: boolean; hints: boolean };
+const KEY = "ws-impromptu-settings";
+const DEFAULTS: ImpSettings = { sound: true, prep: "60", vi: true, hints: false };
+const CATS: Record<number, string[]> = {
+  1: ["random", "daily_life", "people", "travel_places", "work_money", "tech_media", "study"],
+  2: ["random", "person", "place", "object", "event", "activity"],
+  3: ["random", "daily_life", "people", "travel_places", "work_money", "tech_media", "study"],
+};
+
+/** Impromptu settings live on this device only (not in the database). */
+export function useImpSettings(): [ImpSettings, (patch: Partial<ImpSettings>) => void] {
+  const [s, setS] = useState<ImpSettings>(DEFAULTS);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) setS({ ...DEFAULTS, ...JSON.parse(raw) });
+    } catch {
+      /* defaults */
+    }
+  }, []);
+  const update = (patch: Partial<ImpSettings>) =>
+    setS((cur) => {
+      const next = { ...cur, ...patch };
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        /* still applies for this visit */
+      }
+      return next;
+    });
+  return [s, update];
+}
+
+export function SettingsButton({ settings, update, locale, initialOpen = false }: { settings: ImpSettings; update: (p: Partial<ImpSettings>) => void; locale: Locale; initialOpen?: boolean }) {
+  const tr = (key: string) => t(locale, key);
+  const [open, setOpen] = useState(initialOpen);
+  const row = (label: string, control: React.ReactNode) => (
+    <div className="flex min-h-12 items-center justify-between gap-3 border-b py-2 last:border-0">
+      <span className="text-sm">{label}</span>
+      {control}
+    </div>
+  );
+  return (
+    <>
+      <button type="button" aria-label={tr("s4.settings")} onClick={() => setOpen(true)} className="grid size-11 place-items-center rounded-full hover:bg-muted">
+        <SlidersHorizontal className="size-5" aria-hidden />
+      </button>
+      <EditDialog open={open} onOpenChange={setOpen} title={tr("s4.settings")} closeLabel={tr("s4.close")}>
+        {row(tr("s4.setSound"), <Switch checked={settings.sound} onCheckedChange={(v) => update({ sound: v })} aria-label={tr("s4.setSound")} />)}
+        <div className="space-y-2 border-b py-3">
+          <span className="text-sm">{tr("s4.setPrep")}</span>
+          <Segmented label={tr("s4.setPrep")} value={settings.prep} full onChange={(v) => update({ prep: v })} options={[["0", tr("s4.prepOff")], ["30", tr("s4.prep30")], ["60", tr("s4.prep60")]]} />
+        </div>
+        {row(tr("s4.setVi"), <Switch checked={settings.vi} onCheckedChange={(v) => update({ vi: v })} aria-label={tr("s4.setVi")} />)}
+        {row(tr("s4.setHints"), <Switch checked={settings.hints} onCheckedChange={(v) => update({ hints: v })} aria-label={tr("s4.setHints")} />)}
+        <p className="pt-2 text-xs text-muted-foreground">{tr("s4.setLocal")}</p>
+      </EditDialog>
+    </>
+  );
+}
+
+function beep() {
+  try {
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 660;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.25);
+  } catch {
+    /* no sound */
+  }
+}
+
+/** F7 ready screen: pick part + category, spin ~1 s, then start or spin again. */
+export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSettings?: boolean }) {
+  const tr = (key: string) => t(locale, key);
+  const router = useRouter();
+  const [settings, update] = useImpSettings();
+  const [part, setPart] = useState<"1" | "2" | "3">("1");
+  const [cat, setCat] = useState("random");
+  const [spinning, setSpinning] = useState(false);
+  const [topic, setTopic] = useState<SpinResult | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [exits, setExits] = useState(0);
+
+  const spin = async () => {
+    setSpinning(true);
+    setTopic(null);
+    if (settings.sound) beep();
+    try {
+      const [res] = await Promise.all([
+        s4Action<SpinResult>("GET", `/ielts/impromptu/spin?part=${part}${cat !== "random" ? `&category=${cat}` : ""}`),
+        new Promise((r) => setTimeout(r, 900)),
+      ]);
+      setTopic(res);
+    } catch {
+      toast.error(tr("s4.empty"));
+    } finally {
+      setSpinning(false);
+    }
+  };
+  const begin = async () => {
+    if (!topic) return;
+    setStarting(true);
+    try {
+      const { attemptId } = await s4Action<{ attemptId: string }>("POST", "/ielts/impromptu/attempts", { promptId: topic.id });
+      router.push(`/ielts/impromptu/run/${attemptId}`);
+    } catch {
+      setStarting(false);
+      toast.error(tr("s4.submitFailed"));
+    }
+  };
+
+  return (
+    <div className="min-h-screen">
+      <WsHeader
+        exit={{
+          label: tr("s4.list"),
+          onClick: () => {
+            if (topic && exits === 0) {
+              setTopic(null);
+              setExits(1);
+            } else router.push("/ielts/dashboard");
+          },
+        }}
+        title={tr("s4.impTitle")}
+      >
+        <Link href="/ielts/impromptu/history" className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-muted"><History className="size-4" aria-hidden /><span className="hidden sm:inline">{tr("s4.history")}</span></Link>
+        <SettingsButton settings={settings} update={update} locale={locale} initialOpen={openSettings} />
+      </WsHeader>
+      <div className="mx-auto max-w-2xl space-y-5 px-4 py-6">
+        <p className="text-sm text-muted-foreground">{tr("s4.impDesc")}</p>
+        <Segmented label="Part" value={part} full onChange={(v) => { setPart(v); setCat("random"); setTopic(null); }} options={[["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} />
+        <div role="group" aria-label={tr("s4.category")} className="flex flex-wrap gap-2">
+          {CATS[Number(part)].map((c) => (
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(c); setTopic(null); }} className={cn("inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm", cat === c ? "border-primary bg-primary/10 font-medium text-primary-text" : "bg-card hover:bg-muted")}>
+              {c === "random" ? tr("s4.catRandom") : tr(`s4.cat.${c}`)}
+            </button>
+          ))}
+        </div>
+        <section className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-6 text-center">
+          {spinning ? (
+            <>
+              <Shuffle className="size-10 animate-spin text-primary-text [animation-duration:900ms]" aria-hidden />
+              <p className="text-muted-foreground" role="status">{tr("s4.spinning")}</p>
+            </>
+          ) : topic ? (
+            <>
+              <span className="inline-flex rounded-full border px-3 py-1 text-xs font-medium">Part {topic.part}{topic.category ? ` · ${tr(`s4.cat.${topic.category}`)}` : ""}</span>
+              <p className="text-2xl font-semibold">{topic.title}</p>
+              {topic.cue && <ul className="list-disc pl-5 text-left text-sm text-muted-foreground">{topic.cue.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" className={primaryBtn} disabled={starting} onClick={() => void begin()}><Zap className="size-4" aria-hidden />{tr("s4.start")}</button>
+                <button type="button" className={outlineBtn} onClick={() => void spin()}>{tr("s4.spinAgain")}</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <Zap className="size-10 text-primary-text" aria-hidden />
+              <p className="text-muted-foreground">{tr("s4.pressSpin")}</p>
+              <button type="button" className={cn(primaryBtn, "h-14 min-w-40 text-base")} onClick={() => void spin()}><Shuffle className="size-5" aria-hidden />{tr("s4.spin")}</button>
+            </>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** F7 run: the Speaking recorder with the Impromptu hints panel and device settings. */
+export function ImpromptuRun({ data, locale }: { data: SpeakingTaking; locale: Locale }) {
+  const [settings, update] = useImpSettings();
+  return (
+    <SpeakingScreen
+      data={data}
+      locale={locale}
+      exitHref="/ielts/impromptu"
+      impromptu={{ prepSeconds: Number(settings.prep), showHints: settings.hints, settingsSlot: <SettingsButton settings={settings} update={update} locale={locale} /> }}
+    />
+  );
+}

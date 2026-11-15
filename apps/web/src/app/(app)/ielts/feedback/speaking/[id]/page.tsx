@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BackLink, BandCard, Criteria, Poller, StateCard, StrongFocus, TipBox, Towards } from "@/components/ws/result-parts";
+import { RewriteCards } from "@/components/ws/rewrite-cards";
+import { sampleCards } from "@/components/ws/sample-cards";
+import { SpeakingDetail } from "@/components/ws/speaking-detail";
+import type { CardsView, SpeakingResultView } from "@/components/ws/types";
+import { card, chip, outlineBtn } from "@/components/ws/ws-header";
+import { callApi, getProfile } from "@/lib/api";
+import { fill } from "@/lib/format";
+import { t, toLocale, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const CRITS = ["fluency", "lexical", "grammar", "pronunciation"] as const;
+const SUBS: Record<string, string[]> = {
+  fluency: ["fluency", "cohesion", "development"],
+  lexical: ["range", "accuracy", "collocation"],
+  grammar: ["range", "accuracy"],
+  pronunciation: ["sounds", "stress_rhythm", "intonation"],
+};
+
+function Answers({ data, locale }: { data: SpeakingResultView; locale: Locale }) {
+  const tr = (key: string) => t(locale, key);
+  return (
+    <section className={cn(card, "space-y-2")}>
+      {data.answers.map((a) => (
+        <div key={a.index} className="flex flex-wrap items-start justify-between gap-2 border-b py-2 last:border-0">
+          <div className="min-w-0">
+            <p className="text-xs text-muted-foreground">{fill(tr("s4.partN"), { n: a.part })} · {fill(tr("s4.answerN"), { n: a.index + 1 })}</p>
+            <p className="font-medium">{a.question}</p>
+            {a.transcript && <p className="text-sm text-muted-foreground">{a.transcript}</p>}
+          </div>
+          {a.status !== "transcribed" && <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr(`s4.status.${a.status}`)}</span>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/** F5: Speaking result of one sitting (`?tab=fluency|pron|grammar`). */
+export default async function SpeakingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; clean?: string }> }) {
+  const { id } = await params;
+  const query = await searchParams;
+  const sample = id === "sample";
+  if (!sample && !/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const [profile, data] = await Promise.all([
+    getProfile(),
+    sample ? callApi<{ speaking: SpeakingResultView }>("GET", "/ielts/feedback/samples").then((s) => s.speaking) : callApi<SpeakingResultView>("GET", `/ielts/speaking/attempts/${id}/result`),
+  ]);
+  const locale = toLocale(profile.locale);
+  const tr = (key: string) => t(locale, key);
+  const fb = data.feedback;
+  const pending = ["grading", "quota", "nokey", "waiting_whisper"].includes(data.state);
+  const cards = fb && !sample ? await callApi<CardsView>("GET", `/ielts/feedback/${fb.id}/cards`) : fb ? sampleCards("speaking", fb.result) : null;
+  const weakest = fb ? CRITS.reduce((a, c) => (fb.result.bands[c] < fb.result.bands[a] ? c : a), "fluency" as (typeof CRITS)[number]) : null;
+  const gradedParts = fb ? fb.result.parts_graded.length : 0;
+  const redoP2 = data.attempt.kind === "test" && data.answers.some((a) => a.part === 2 && a.status !== "transcribed") && data.attempt.testId;
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-4">
+      {!sample && <Poller path={`/ielts/speaking/attempts/${id}/refresh`} active={pending} />}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-2xl font-semibold">{tr("s4.sResultTitle")}</h1>
+        {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>}
+      </div>
+      <BackLink locale={locale} />
+      {data.state === "done" && fb ? (
+        <>
+          <BandCard
+            label={data.attempt.kind === "impromptu" ? "Impromptu" : data.attempt.parts.length === 3 ? tr("s4.wholeTest") : data.attempt.parts.map((p) => `Part ${p}`).join(" · ")}
+            value={fb.overall}
+            locale={locale}
+            chips={[`CEFR ${fb.result.cefr}`, fill(tr("s4.partsGraded"), { a: gradedParts, b: data.attempt.parts.length }), ...(fb.result.pronunciation_basis === "transcript" ? [tr("s4.estimated")] : [])]}
+            cells={CRITS.map((c) => [tr(`s4.short.${c}`), fb.result.bands[c]] as [string, number])}
+          />
+          <StrongFocus strengths={fb.result.strengths} focus={fb.result.focus_next} locale={locale} />
+          <Criteria
+            locale={locale}
+            items={CRITS.map((c) => ({
+              key: c,
+              band: fb.result.bands[c],
+              comment: fb.result.criteria_comments[c],
+              subs: SUBS[c].map((s) => [s, (fb.result.sub_scores as Record<string, Record<string, number>>)[c]?.[s]] as [string, number]).filter(([, v]) => typeof v === "number"),
+            }))}
+          />
+          <Towards overall={fb.overall} locale={locale} items={fb.result.improvement.map((i) => ({ title: i.title, detail: i.points.join(" "), priority: i.priority }))} />
+          <SpeakingDetail data={data} locale={locale} initialTab={query.tab} clean={query.clean === "1"} />
+          {redoP2 && <Link href={`/ielts/speaking/${data.attempt.testId}?parts=2`} className={outlineBtn}>{tr("s4.recordAgain")} · Part 2</Link>}
+          {cards && <RewriteCards data={cards} locale={locale} readOnly={sample} />}
+          {weakest && <TipBox weakest={tr(`s4.crit.${weakest}`)} locale={locale} />}
+        </>
+      ) : (
+        <>
+          {data.state !== "recording" && (
+            <StateCard state={data.state as "grading" | "quota" | "nokey" | "failed" | "waiting_whisper" | "none"} reason={data.failReason} locale={locale} regrade={{ path: `/ielts/speaking/attempts/${id}/regrade` }} />
+          )}
+          <Answers data={data} locale={locale} />
+        </>
+      )}
+    </div>
+  );
+}

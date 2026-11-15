@@ -4,6 +4,7 @@ import { getIeltsErrorLog, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { WsMistakesView } from "@/components/ws/feedback-views";
 import { ReasonPicker } from "./reason-picker";
 
 type Search = { tab?: string; skill?: string; reason?: string; page?: string };
@@ -49,7 +50,7 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
         <Link href={href({ tab: "ws", page: undefined })} className={pill(tab === "ws")}>{tr("errTabWs")}</Link>
       </nav>
 
-      {tab === "ws" && <p className="text-muted-foreground">{tr("errWsSoon")}</p>}
+      {tab === "ws" && <WsMistakesView locale={locale} />}
 
       {tab === "map" && <ParaphraseMap items={items} empty={tr("errMapEmpty")} />}
 
