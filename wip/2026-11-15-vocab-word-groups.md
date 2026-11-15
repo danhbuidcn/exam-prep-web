@@ -10,7 +10,8 @@ Owner 2026-11-15: "học từ vựng phải giải thích rõ ràng như oxford 
 ## Plan
 - [x] Worker: migration content DB (`words.entry`, `word_groups`), định dạng + script sinh theo lô + kiểm tra tự động → [format](../content/seed/vocab/word-groups-format.md), `content/scripts/word-groups/`
 - [x] Worker: lô thử 10 nhóm (5 A2, 5 B1), seed local → [word-groups-pilot.md](../docs/specs/sprint-3/design/word-groups-pilot.md)
-- [ ] Leader xem chất lượng lô thử
+- [x] Leader xem chất lượng lô thử → đạt (IPA, định nghĩa, ví dụ VN, phân biệt, lỗi hay gặp); giữ định dạng
+- [ ] Mockup F9 thêm vào `sprint-3/design/demo` + `screens.md` + ảnh (dữ liệu lô thử)
 - [ ] Worker: màn Phiên học nhóm, thẻ mục từ, ôn bằng ngữ cảnh, tab Nhóm từ (e2e + ảnh)
 - [ ] Sinh đủ ~400 nhóm A2–B2 (chạy nhiều lô song song)
 - [ ] Merge, nối `vocab_new` trên Đường học → nhóm tiếp theo, deploy + seed content cloud
