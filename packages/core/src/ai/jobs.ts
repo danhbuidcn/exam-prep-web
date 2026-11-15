@@ -85,7 +85,7 @@ export async function runPending(
       }
       const req = handler.build(job.input);
       await countCall(day, req.model);
-      const result = await provider.generateJson({ ...req, schema: handler.schema });
+      const result = await provider.generateJson({ ...req, schema: handler.schema, kind: handler.kind });
       await store.putCache(job.input_hash, job.kind, result as NonNullable<Json>);
       await store.updateJob(job.id, { status: "done", result: result as Json, last_error: null });
       ran++;
@@ -149,7 +149,7 @@ export async function askNow<I, O>(
     timer = setTimeout(() => resolve("timeout"), opts.timeoutMs ?? 10_000);
   });
   try {
-    const result = await Promise.race([provider.generateJson({ ...req, schema: handler.schema }), timeout]);
+    const result = await Promise.race([provider.generateJson({ ...req, schema: handler.schema, kind: handler.kind }), timeout]);
     if (result === "timeout") return { status: "timeout" };
     await store.putCache(hash, handler.kind, result as NonNullable<Json>);
     return { status: "done", result: result as O };

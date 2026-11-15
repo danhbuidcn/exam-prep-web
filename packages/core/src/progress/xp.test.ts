@@ -9,6 +9,8 @@ describe("XP table", () => {
       listening_full: 40,
       reading_full: 55,
       rewrite_fixed: 10,
+      writing_submit: 20,
+      speaking_submit: 20,
       rewrite_spoken: 20,
       vocab_session: 25,
       grammar_correct: 10,

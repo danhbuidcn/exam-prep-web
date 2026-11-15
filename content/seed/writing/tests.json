@@ -1,0 +1,93 @@
+[
+  {
+    "key": "w1", "name": "Writing Test 1", "variant": "academic", "topic": "education",
+    "task1": {
+      "type": "line",
+      "prompt": "The graph below shows the percentage of households with internet access in three countries between 2000 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "chart": { "type": "line", "title": "Households with internet access (%)", "unit": "%", "x_label": "Year", "y_label": "Percentage",
+        "categories": ["2000", "2005", "2010", "2015", "2020"],
+        "series": [ { "name": "Country A", "values": [10, 25, 45, 65, 80] }, { "name": "Country B", "values": [5, 15, 30, 55, 75] }, { "name": "Country C", "values": [20, 35, 50, 60, 68] } ] }
+    },
+    "task2": { "type": "opinion", "topic": "education", "prompt": "Some people think that university education should be free for all students. Others think that students should pay for it.\n\nTo what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience." }
+  },
+  {
+    "key": "w2", "name": "Writing Test 2", "variant": "academic", "topic": "city",
+    "task1": {
+      "type": "map",
+      "prompt": "The maps below show the centre of a town in 1995 and today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "image": "/s4/map-town-centre.svg", "image_alt": "Two maps of a town centre: 1995 and today",
+      "chart_text": "Map 1995: a market square in the middle, a small library to the north, a car park to the east, houses to the west, one main road from north to south. Map today: the market square is a pedestrian zone with a fountain, the library has been replaced by a shopping centre, the car park has become a bus station, the houses to the west are now a park, and a cycle lane runs beside the main road."
+    },
+    "task2": { "type": "discussion", "topic": "city", "prompt": "In many cities, people prefer to live in the city centre. Others prefer living in the suburbs.\n\nDiscuss both views and give your own opinion." }
+  },
+  {
+    "key": "w3", "name": "Writing Test 3", "variant": "general", "topic": "work",
+    "task1": {
+      "type": "letter", "tone": "formal",
+      "prompt": "You recently bought a laptop from an online shop, but it stopped working after one week.\n\nWrite a letter to the manager of the shop. In your letter:\n• explain what the problem is\n• describe what happened when you contacted the shop\n• say what you would like the shop to do\n\nBegin your letter as follows: Dear Sir or Madam,"
+    },
+    "task2": { "type": "problem_solution", "topic": "work", "prompt": "Many people find it hard to balance work and family life.\n\nWhat are the causes of this problem? What can be done to solve it?" }
+  },
+  {
+    "key": "w4", "name": "Writing Test 4", "variant": "academic", "topic": "technology",
+    "task1": {
+      "type": "bar",
+      "prompt": "The chart below shows the average number of hours per week that people in four age groups spent on social media in 2015 and 2023.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "chart": { "type": "bar", "title": "Hours per week on social media", "unit": " h", "x_label": "Age group", "y_label": "Hours",
+        "categories": ["16–24", "25–34", "35–54", "55+"],
+        "series": [ { "name": "2015", "values": [14, 10, 6, 2] }, { "name": "2023", "values": [21, 15, 9, 5] } ] }
+    },
+    "task2": { "type": "advantages_disadvantages", "topic": "technology", "prompt": "More and more people are working from home using the internet.\n\nDo the advantages of this development outweigh the disadvantages?" }
+  },
+  {
+    "key": "w5", "name": "Writing Test 5", "variant": "academic", "topic": "environment",
+    "task1": {
+      "type": "process",
+      "prompt": "The diagram below shows how plastic bottles are recycled.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "image": "/s4/process-plastic-recycling.svg", "image_alt": "Seven stages of recycling plastic bottles",
+      "chart_text": "Seven stages: 1 used bottles are collected from homes; 2 they are taken to a recycling plant by truck; 3 bottles are sorted by colour and type; 4 they are washed to remove labels and dirt; 5 they are crushed and cut into small flakes; 6 the flakes are melted and formed into pellets; 7 the pellets are used to make new products such as clothing and new bottles, which return to shops."
+    },
+    "task2": { "type": "two_part", "topic": "environment", "prompt": "In many countries, the amount of household rubbish is increasing.\n\nWhy is this happening? What can individuals do to reduce it?" }
+  },
+  {
+    "key": "w6", "name": "Writing Test 6", "variant": "general", "topic": "daily_life",
+    "task1": {
+      "type": "letter", "tone": "informal",
+      "prompt": "A friend from another country is planning to visit your city next month and has asked for your advice.\n\nWrite a letter to your friend. In your letter:\n• suggest the best time of day to arrive\n• recommend some places to visit\n• offer to help during the visit\n\nBegin your letter as follows: Dear ...,"
+    },
+    "task2": { "type": "opinion", "topic": "daily_life", "prompt": "Some people believe that children should help with housework from an early age.\n\nTo what extent do you agree or disagree?" }
+  },
+  {
+    "key": "w7", "name": "Writing Test 7", "variant": "academic", "topic": "health",
+    "task1": {
+      "type": "table",
+      "prompt": "The table below shows the percentage of adults who did regular exercise in five countries in 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "chart": { "type": "table", "title": "Adults doing regular exercise (%)", "unit": "%",
+        "categories": ["Australia", "Canada", "Japan", "Vietnam", "UK"],
+        "series": [ { "name": "2010", "values": [52, 48, 35, 22, 44] }, { "name": "2020", "values": [58, 55, 41, 37, 47] } ] }
+    },
+    "task2": { "type": "opinion", "topic": "health", "prompt": "Some people say that the government should spend more money on preventing illness rather than treating it.\n\nTo what extent do you agree or disagree?" }
+  },
+  {
+    "key": "w8", "name": "Writing Test 8", "variant": "academic", "topic": "technology",
+    "task1": {
+      "type": "pie",
+      "prompt": "The pie charts below show how a typical household in one country used electricity in 1990 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "chart": { "type": "pie", "title": "Household electricity use (%)", "unit": "%",
+        "categories": ["Heating", "Lighting", "Kitchen", "Electronics", "Other"],
+        "series": [ { "name": "1990", "values": [45, 20, 20, 5, 10] }, { "name": "2020", "values": [30, 10, 22, 28, 10] } ] }
+    },
+    "task2": { "type": "discussion", "topic": "technology", "prompt": "Some people think that robots will replace teachers in the future. Others believe that teachers will always be needed.\n\nDiscuss both views and give your own opinion." }
+  },
+  {
+    "key": "w9", "name": "Writing Test 9", "variant": "academic", "topic": "environment",
+    "task1": {
+      "type": "mixed",
+      "prompt": "The chart below shows the number of visitors to a national park and the average temperature there each month of one year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "chart": { "type": "mixed", "title": "National park: visitors (thousands) and temperature (°C)", "unit": "",
+        "categories": ["Jan", "Mar", "May", "Jul", "Sep", "Nov"],
+        "series": [ { "name": "Visitors (thousands)", "values": [8, 14, 30, 46, 25, 10], "chart": "bar" }, { "name": "Temperature (°C)", "values": [4, 10, 18, 26, 19, 8], "chart": "line" } ] }
+    },
+    "task2": { "type": "problem_solution", "topic": "environment", "prompt": "Popular tourist sites are often damaged by large numbers of visitors.\n\nWhat problems does this cause? What solutions can you suggest?" }
+  }
+]

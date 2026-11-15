@@ -770,7 +770,7 @@ isOneToOne: false
           }
           Functions: {
             "award_xp":
-{ Args: { "p_amount": number,"p_kind": string,"p_ref": string,"p_user": string }; Returns: Json
+{ Args: { "p_amount": number,"p_kind": string,"p_ref": string | null,"p_user": string }; Returns: Json
                            },
 "dictation_add_hint":
 { Args: { "p_amount"?: number,"p_attempt": string,"p_index": number }; Returns: number
