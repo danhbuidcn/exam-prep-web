@@ -5,7 +5,7 @@ Owner 2026-11-15: học IELTS sớm nhất, đi theo Đường học ([F11](../d
 
 ## Plan
 - [x] Đọc spec S4 + mockup `docs/specs/sprint-4/design/`; chốt phần treo (ghi ngắn ở đây) → xem **Chốt** dưới
-- [ ] DB: migration S4 riêng (timestamp mới), RLS, db-types.ts
+- [x] DB: migration S4 riêng (timestamp mới), RLS, db-types.ts → `supabase/migrations/20261115100001_s4_writing_speaking.sql` (7 bảng + bucket `speaking-audio`) + `supabase-content/.../20261115100001_writing_speaking_prompts.sql`; đã chạy trên DB local
 - [ ] core + API `/api/v1`: bài Viết/Nói, chấm AI qua `AiProvider`, nhận giọng, Nâng cấp diễn đạt, Nhận xét (có test)
 - [ ] Web: F1–F8 theo mockup, 390/768/1440 × sáng/tối, chữ i18n riêng `lib/i18n-s4/`
 - [ ] e2e-s4 + ảnh chụp; `npm test`, `tsc`, e2e xanh; tự review, sửa Critical/Important
