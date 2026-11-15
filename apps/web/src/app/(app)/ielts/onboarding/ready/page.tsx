@@ -44,7 +44,7 @@ export default async function PlanReadyPage() {
   const [profile, view] = await Promise.all([getProfile(), settle(callApi<PlanView>("GET", "/ielts/plan"))]);
   const locale = toLocale(profile.locale);
   if (!view) return <BlockError locale={locale} href="/ielts/onboarding/ready" />;
-  const daily = [...new Set(view.today.required.concat(view.today.optional).map((i) => i.kind))].slice(0, 4).map((k) => fill(t(locale, `kind.${k}`), { skill: "" }));
+  const daily = [...new Set(view.today.required.concat(view.today.optional).map((i) => i.kind))].slice(0, 4).map((k) => fill(t(locale, `kind.${k}`), { skill: "" }).replace(/ · $/, ""));
   return (
     <div className="mx-auto max-w-3xl space-y-4" data-testid="plan-ready">
       <h1 className="text-2xl font-semibold">

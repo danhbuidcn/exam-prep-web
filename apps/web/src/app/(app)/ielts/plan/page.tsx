@@ -91,19 +91,21 @@ function WeekStrip({ view, locale }: { view: PlanView; locale: Locale }) {
 function OtherDay({ view, locale }: { view: PlanView; locale: Locale }) {
   const today = view.today.day;
   const past = view.selectedDay < today;
-  const sunday = view.week.findIndex((d) => d.day === view.selectedDay) === 6;
+  const index = view.week.findIndex((d) => d.day === view.selectedDay);
+  const sunday = index === 6;
+  const restDay = view.week[index]?.rest ?? false;
   const missed = view.dayItems.filter((i) => !i.optional && !i.done).length;
   return (
     <section className={cn(card, "space-y-3 p-4 md:p-6")} data-testid="other-day">
       <h2 className="text-lg font-semibold">{shortDate(view.selectedDay, locale)}</h2>
       {sunday && <p className="text-sm font-medium text-primary-text">{t(locale, "plan.sundayCheck")}</p>}
-      {past ? (
+      {past || !view.dayItems.length ? (
         missed > 0 && <p className="rounded-xl bg-warning/15 p-3 text-sm">{fill(t(locale, "plan.missed"), { n: missed })}</p>
       ) : (
         <p className="text-sm text-muted-foreground">{t(locale, "plan.preview")}</p>
       )}
       {view.dayItems.length === 0 ? (
-        <p className="rounded-xl bg-muted p-3 text-sm">{t(locale, "plan.dayRest")}</p>
+        restDay && <p className="rounded-xl bg-muted p-3 text-sm">{t(locale, "plan.dayRest")}</p>
       ) : (
         <ul className="space-y-2">
           {view.dayItems.map((item) => {

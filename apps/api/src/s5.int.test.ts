@@ -42,6 +42,8 @@ describe.skipIf(!hasSupabase || !hasContent)("S5 endpoints", () => {
   it("today's plan is created once and always has tasks", async () => {
     const first = await json(await call("GET", "/ielts/plan/today", tokenA));
     expect(first.weekIndex).toBe(1);
+    // A week first opened mid-week has nothing to make up from the days before.
+    expect(first.makeup).toEqual([]);
     const second = await json(await call("GET", "/ielts/plan/today", tokenA));
     expect(second.required.map((i: { id: string }) => i.id)).toEqual(first.required.map((i: { id: string }) => i.id));
     const { count } = await admin().from("plans").select("id", { count: "exact", head: true }).eq("user_id", a.id);

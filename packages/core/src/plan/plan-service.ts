@@ -195,7 +195,8 @@ async function ensureWeek(ctx: UserContext, learner: Learner): Promise<PlanRow> 
     }
     throw inserted.error;
   }
-  await insertTasks(ctx, inserted.data.id, tasks);
+  // A week first opened mid-week starts today: days before it were never planned, so nothing is "missed".
+  await insertTasks(ctx, inserted.data.id, tasks.filter((t) => t.day >= today));
   return inserted.data as PlanRow;
 }
 

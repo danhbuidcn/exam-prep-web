@@ -319,7 +319,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       {!s ? (
         <BlockError locale={locale} href={`/ielts/stats?range=${range}`} />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <ActivityBlock s={s} locale={locale} />
           <BandBlock s={s} locale={locale} />
           <BandChart s={s} locale={locale} />
