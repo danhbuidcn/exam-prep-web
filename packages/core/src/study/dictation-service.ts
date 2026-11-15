@@ -60,16 +60,30 @@ async function attemptRow(ctx: UserContext, attemptId: string): Promise<AttemptR
  * in another run (that run's check or reveal), so this run's first score pays no XP.
  */
 async function firstSeenHere(ctx: UserContext, row: AttemptRow, index: number): Promise<boolean> {
-  const seenOn = new Date().toISOString().slice(0, 10);
+  const seenOn = utcDay();
   check(
     await ctx.db
       .from("dictation_seen")
       .upsert({ user_id: ctx.userId, item_ref: row.item_ref, sentence_index: index, seen_on: seenOn, attempt_id: row.id }, { onConflict: "user_id,item_ref,sentence_index,seen_on", ignoreDuplicates: true }),
   );
   const seen = check<{ attempt_id: string } | null>(
-    await ctx.db.from("dictation_seen").select("attempt_id").eq("item_ref", row.item_ref).eq("sentence_index", index).eq("seen_on", seenOn).maybeSingle() as never,
+    await ctx.db.from("dictation_seen").select("attempt_id").eq("user_id", ctx.userId).eq("item_ref", row.item_ref).eq("sentence_index", index).eq("seen_on", seenOn).maybeSingle() as never,
   );
   return seen?.attempt_id === row.id;
+}
+
+/** Today's date in UTC (YYYY-MM-DD), the day used by `dictation_seen` and `dictation_hint_days`. */
+const utcDay = () => new Date().toISOString().slice(0, 10);
+
+/**
+ * Hints that count for a sentence's XP: this run's count, or more if the learner took hints on the
+ * same sentence today in a run they then dropped (restarting deletes the unfinished run).
+ */
+async function hintsForXp(ctx: UserContext, row: AttemptRow, index: number): Promise<number> {
+  const day = check<{ hints: number } | null>(
+    await ctx.db.from("dictation_hint_days").select("hints").eq("user_id", ctx.userId).eq("item_ref", row.item_ref).eq("sentence_index", index).eq("used_on", utcDay()).maybeSingle() as never,
+  );
+  return Math.max(row.hints?.[index] ?? 0, day?.hints ?? 0);
 }
 
 export async function listDictation(ctx: UserContext) {
@@ -144,7 +158,7 @@ export async function checkDictationSentence(
     // Hints are the server's count (hint / reveal calls), never the browser's.
     const hints = row.hints?.[input.index] ?? 0;
     const fresh = await firstSeenHere(ctx, row, input.index);
-    xp = fresh ? dictationXp(correct, expected.length, hints) : 0;
+    xp = fresh ? dictationXp(correct, expected.length, await hintsForXp(ctx, row, input.index)) : 0;
     if (xp > 0 && !(await awardXpOnce(ctx, "dictation_sentence", `${attemptId}:${input.index}`, xp))) xp = 0;
     results[input.index] = { answers: input.answers, marks, correct, total: expected.length, hints: hints % DICTATION_REVEAL_HINTS, xp };
   }

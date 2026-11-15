@@ -134,6 +134,19 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     expect((await checkDictationSentence(ca, second, { index: fresh, answers: dictationWords(texts[fresh]) })).xp).toBe(10);
   });
 
+  it("dictation: hints taken in a dropped run still count when the lesson is restarted the same day", async () => {
+    const [row] = (await contentDb().from("dictation_items").select("id, sentences").order("sort_order").range(1, 1)).data!;
+    const words = dictationWords((row.sentences as { text: string }[])[0].text);
+    const { id: first } = await startDictation(cb, row.id, "full");
+    await dictationHint(cb, first, { index: 0, box: 0 });
+    await dictationHint(cb, first, { index: 0, box: 1 });
+    // Restarting deletes the unfinished run; its two hints must not disappear with it.
+    const { id: second } = await startDictation(cb, row.id, "full");
+    const res = await checkDictationSentence(cb, second, { index: 0, answers: words });
+    expect(res.marks.every(Boolean)).toBe(true);
+    expect(res.xp).toBe(7);
+  });
+
   it("dictation: blanks mode shows the other words and boxes only the blanks", async () => {
     const [row] = (await contentDb().from("dictation_items").select("id, sentences").limit(1)).data!;
     const sentence = (row.sentences as { text: string; blanks: number[] }[])[0];

@@ -191,6 +191,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"dictation_hint_days": {
+                  Row: {
+                    "hints": number,"item_ref": string,"sentence_index": number,"used_on": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hints"?: number,"item_ref": string,"sentence_index": number,"used_on": string,"user_id": string
+                  }
+                  Update: {
+                    "hints"?: number,"item_ref"?: string,"sentence_index"?: number,"used_on"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dictation_hint_days_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"dictation_seen": {
                   Row: {
                     "attempt_id": string,"created_at": string,"item_ref": string,"seen_on": string,"sentence_index": number,"user_id": string
