@@ -9,6 +9,7 @@ import { isMenuItemActive, menuFor, type MenuItem, type Program } from "@/lib/na
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./nav-icon";
+import { LinkPending } from "./link-pending";
 import { AccountMenuLinks, ProgressStats, UserIdentity } from "./sidebar-footer";
 
 const TAB_KEYS = ["dashboard", "plan", "mock-tests", "vocab"];
@@ -44,7 +45,7 @@ export function TabBar({
   const sub = pathname.startsWith("/settings") || pathname.startsWith("/account");
   const tabClass = (active: boolean) =>
     cn(
-      "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-4",
+      "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-4",
       active ? "font-semibold text-primary-text" : "text-muted-foreground",
     );
   return (
@@ -55,6 +56,7 @@ export function TabBar({
           <Link key={item.key} href={item.href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
             <NavIcon name={item.icon} className="size-5" />
             <span className="truncate">{t(locale, item.labelKey)}</span>
+            <LinkPending className="right-3 top-2" />
           </Link>
         );
       })}

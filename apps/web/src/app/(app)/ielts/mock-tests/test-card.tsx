@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LinkPending } from "@/components/shell/link-pending";
 import { useState, useTransition } from "react";
 import { Check, Headphones, BookOpen } from "lucide-react";
 import type { TestProgress, TestSummary } from "@exam-prep/core";
@@ -59,16 +60,17 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
   return (
     <div className={bare ? "" : "min-w-0"}>
       {open && !bare ? (
-        <Link href={resumeHref} aria-label={test.title} className="flex w-full min-w-0 items-center gap-3 rounded-2xl border border-primary bg-card p-4 text-left">
+        <Link href={resumeHref} aria-label={test.title} className="relative flex w-full min-w-0 items-center gap-3 rounded-2xl border border-primary bg-card p-4 text-left">
           {info}
           <span className="shrink-0 rounded-full bg-warning/15 px-2.5 py-1 text-xs font-medium text-warning">{tr("ieltsInProgress")}</span>
+          <LinkPending className="right-2 top-2" />
         </Link>
       ) : open ? (
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex min-w-0 flex-1 items-center gap-3">{info}</span>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setRedoOpen(true)}>{tr("ieltsRedo")}</Button>
-            <Button render={<Link href={resumeHref} />}>{tr("ieltsResume")}</Button>
+            <Button render={<Link href={resumeHref} />} className="relative">{tr("ieltsResume")}<LinkPending className="right-2 top-2" /></Button>
           </div>
         </div>
       ) : (
@@ -119,7 +121,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
         </div>
         <DialogActions>
           <Button type="button" variant="card" size="form" onClick={() => setScopeOpen(false)}>{tr("cancel")}</Button>
-          <Button render={<Link href={startHref} />} size="form" className="font-bold">{tr("ieltsStart")}</Button>
+          <Button render={<Link href={startHref} />} size="form" className="relative font-bold">{tr("ieltsStart")}<LinkPending className="right-3 top-3" /></Button>
         </DialogActions>
       </EditDialog>
 
