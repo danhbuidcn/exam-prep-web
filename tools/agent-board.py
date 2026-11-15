@@ -125,6 +125,12 @@ def load_rows():
     for r in rows.values():
         r["status"], r["result"] = "running", ""
         out = WORKERS / f"{r['name']}.json"
+        if not r["end"] and out.exists():
+            try:
+                if "waiting" in json.loads(out.read_text()):
+                    r["status"] = "gate"
+            except (OSError, ValueError):
+                pass
         if r["end"]:
             r["status"] = "error"
             try:
@@ -195,7 +201,7 @@ def minutes(r):
     return f"{(b - a).total_seconds() / 60:.0f} phút"
 
 
-LABEL = {"running": "🔄 đang chạy", "done": "✅ xong", "error": "❌ lỗi", "limit": "⛔ hết hạn mức", "retried": "↪ đã chạy lại", "waiting": "⏳ chờ"}
+LABEL = {"running": "🔄 đang chạy", "done": "✅ xong", "error": "❌ lỗi", "limit": "⛔ hết hạn mức", "retried": "↪ đã chạy lại", "waiting": "⏳ chờ", "gate": "⏳ chờ máy"}
 
 
 def page():
@@ -218,7 +224,7 @@ h2{{font-size:15px;margin:20px 0 8px}} .bar{{display:inline-block;width:120px;he
 th,td{{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{color:var(--mut);font-weight:500}} tr.running td:nth-child(3){{color:var(--run)}}
 tr.done td:nth-child(3){{color:var(--ok)}} tr.error td:nth-child(3){{color:var(--err)}}
-pre{{white-space:pre-wrap;max-width:70ch;font-size:12px}} summary{{cursor:pointer}} small{{color:var(--mut)}} tr.waiting td{{color:var(--mut)}} tr.stale td:not(:last-child){{opacity:.45}}
+pre{{white-space:pre-wrap;max-width:70ch;font-size:12px}} summary{{cursor:pointer}} small{{color:var(--mut)}} tr.waiting td,tr.gate td{{color:var(--mut)}} tr.stale td:not(:last-child){{opacity:.45}}
 </style></head><body><h1>Agent board · exam-prep-web</h1>
 <p>Leader: acc2 · Opus 5.5 (khung chat) · Worker: Sonnet 5.5 · medium<br>{running} đang chạy · {len(rows)} việc · tự làm mới mỗi 10 giây · {datetime.now():%H:%M:%S}</p>
 {usage_table()}<div class="wrap"><table><tr><th>Việc</th><th>Account</th><th>Model</th><th>Trạng thái</th><th>Bắt đầu</th><th>Thời gian</th><th>Dự kiến</th><th>Kết quả</th></tr>{body}</table></div></body></html>"""
