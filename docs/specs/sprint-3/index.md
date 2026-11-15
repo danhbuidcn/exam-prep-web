@@ -22,6 +22,7 @@ Thuộc: [Spec tổng](../index.md) · S3.
 | F6 | Lỗi sai ngữ pháp | `/{program}/grammar/mistakes` | [F6](F6-grammar-mistakes.md) |
 | F7 | Chính tả | `/{program}/dictation` | [F7](F7-dictation.md) |
 | F8 | Nội dung thật A1–B1 | `content/` | [F8](F8-content-a1-b1.md) |
+| F9 | Nhóm từ + mục từ kiểu từ điển | `/ielts/vocab/group/[slug]` | [F9](F9-word-groups.md) |
 
 - Màn dùng chung IELTS và TOEIC. Nội dung TOEIC nạp ở S7; trước đó TOEIC hiện "Nội dung TOEIC sẽ có ở bản sau".
 

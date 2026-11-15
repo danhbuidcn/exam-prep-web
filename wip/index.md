@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-15 | Từ vựng: mục từ kiểu từ điển + học theo nhóm (F9) | 🔄 worker đang làm lô thử | [2026-11-15-vocab-word-groups.md](2026-11-15-vocab-word-groups.md) |
 | 2026-11-15 | Bỏ file trạng thái worker khỏi git (.gitignore) | ✅ xong | [2026-11-15-gitignore-worker-state.md](2026-11-15-gitignore-worker-state.md) |
 | 2026-11-15 | Worker đi qua cổng tài nguyên chung của AI_coordinator | ✅ xong | [2026-11-15-worker-shared-resource-gate.md](2026-11-15-worker-shared-resource-gate.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | ✅ xong 17/17, đã merge main; chờ release | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
