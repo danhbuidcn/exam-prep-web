@@ -33,3 +33,18 @@ export * from "./study/grammar-service";
 export * from "./study/dictation-service";
 export { askNow, aiAvailable } from "./ai/jobs";
 export * from "./study/ai-handlers";
+// ---- S5: placement check, plan, dashboard, stats ----
+export * from "./plan/band";
+export * from "./plan/adaptive";
+export { MASTERY_TYPES, PASSES_TO_MASTER, firstRoundBand, masteryOf as planMasteryOf } from "./plan/mastery";
+export type { MasteryGroup, MasteryState } from "./plan/mastery";
+export type { PlanKind } from "./plan/week-template";
+export { feasibilityOf, focusSkills, readPlanView, readPredictedBands, readTodayPlan, regeneratePlan } from "./plan/plan-service";
+export type { Feasibility, PlanDay, PlanItemView, PlanView, TodayPlan, WeekCard } from "./plan/plan-service";
+export { finishPlacement, levelOfPart, nextTestlet } from "./plan/diagnostic-service";
+export type { DoneTestlet, NextTestlet, PlacementOutcome, PlacementSkill } from "./plan/diagnostic-service";
+export { activityCount, heatLevel, readStats, STATS_RANGES } from "./plan/stats-service";
+export type { StatsRange, StatsView } from "./plan/stats-service";
+export { daysToExamOf, readDashboardHeader, readResume } from "./plan/dashboard-service";
+export type { DashboardHeader, ResumeCard } from "./plan/dashboard-service";
+export type { Milestone } from "./plan/milestones";

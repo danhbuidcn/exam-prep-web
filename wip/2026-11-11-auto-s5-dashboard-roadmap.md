@@ -17,7 +17,11 @@ Liên quan: [s5-docs-mockup](2026-11-10-s5-docs-mockup.md), `docs/specs/sprint-5
 - [x] DB: migration riêng cho S5 (tên file timestamp mới), RLS: `plans`, `plan_items`, `ielts_profiles.plan_start_date` + `milestone_ext`; sửa tay `db-types.ts`
   - Đã có ở 62d0976: `supabase/migrations/20261111500001_s5_plans.sql`, đã áp vào DB local (bảng `plans` có). `db-types.ts` đã sửa tay.
   - `migration up` báo lỗi vì DB chung có bản 20261115000001 của việc khác → không chạy lại, không cần.
-- [ ] core + API `/api/v1`: kiểm tra đầu vào, lộ trình 15 tháng sinh bằng luật, kế hoạch hôm nay, thống kê (có test)
+- [x] core + API `/api/v1`: kiểm tra đầu vào, lộ trình 15 tháng sinh bằng luật, kế hoạch hôm nay, thống kê (có test)
+  - Logic + service đã có từ 62d0976/3d90986; thêm `plan/dashboard-service.ts` (khối Chào + thẻ "Tiếp tục"), export ở `core/index.ts` (`masteryOf` của S5 đổi tên `planMasteryOf` vì trùng tên SRS).
+  - Sửa: lịch nhiệt Thống kê bị 0 ở khoảng "Tuần"/"Tháng" (chỉ đọc hoạt động từ đầu khoảng) → đọc từ ngày sớm hơn giữa đầu khoảng và đầu 12 tuần.
+  - API [s5-routes.ts](../apps/api/src/s5-routes.ts): `POST /ielts/diagnostic/next|finish`, `GET /ielts/bands`, `GET /ielts/plan/today`, `GET /ielts/plan?day=`, `POST /ielts/plan/regenerate`, `GET /ielts/dashboard`, `GET /ielts/resume`, `GET /ielts/stats?range=`.
+  - Test: `plan/services.test.ts` (9 test mới, core plan 34 xanh); `apps/api/src/s5.int.test.ts` 9/9 xanh trên DB local. `tsc` core + api sạch.
 - [ ] Web: màn Kiểm tra đầu vào, Tổng quan, Lộ trình, Thống kê theo mockup, responsive 390/768/1440, sáng/tối; chữ trong i18n
 - [ ] Ảnh chụp 3 cỡ × sáng/tối, so mockup; e2e S5
 - [ ] `npm test`, `tsc`, toàn bộ e2e xanh; tự review diff (sửa Critical/Important)
