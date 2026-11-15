@@ -22,8 +22,11 @@ Quyết định (tự chọn, ghi lại):
 ## Plan
 - [x] Đọc code + spec liên quan (S3 chính tả/phát âm, `docs/specs/architecture/speech.md`, content.md); viết thiết kế ngắn vào file này
   → xem mục Thiết kế ở trên.
-- [ ] Sinh audio từng câu (free: Kokoro TTS hoặc tương đương), lưu bucket project Nội dung, migration nếu cần
-- [ ] API chấm/cộng XP dựa trên audio server, bỏ lỗ hổng XP C1; sửa I1 nếu liên quan
+- [x] Sinh audio từng câu (free: Kokoro TTS hoặc tương đương), lưu bucket project Nội dung, migration nếu cần
+  → `scripts/gen-dictation-audio.sh` (Docker + kokoro-onnx 0.4.9, giọng `bf_emma`, 15 phút CPU): 240 file MP3 64 kbps mono, 5,4 MB ở `content/seed/dictation-audio/`. Migration Nội dung `20261115000001_audio_bucket.sql` (bucket `audio` công khai). `seed-s3.mjs --only dictation` local: 240 file tải lên, URL trả 200 `audio/mpeg`. Test `seed-s3.test.ts` kiểm đủ file cho mọi câu.
+  → Ghi chú DB local dùng chung: migration `20261111100001_award_xp` có hàm nhưng chưa ghi vào bảng lịch sử → `migration up` sẽ báo lệch; mình chạy 2 migration mới bằng `psql` + ghi lịch sử bằng tay, không đụng migration khác.
+- [x] API chấm/cộng XP dựa trên audio server, bỏ lỗ hổng XP C1; sửa I1 nếu liên quan
+  → Migration Cá nhân `20261115000001_dictation_hints.sql`: cột `hints int[]`, hàm `dictation_add_hint`, bảng `dictation_seen`. `getDictation` chỉ gửi `audioUrl` + `boxes` + `pieces` (ô trống không có chữ); `check` trả `text`, `vi`; route mới `POST /attempts/:id/hint`, `/reveal`; `hints` client gửi bị bỏ qua. Xem trước câu ở lượt khác trong ngày → 0 XP (chống "xem ở lượt nháp rồi làm lại"). I1 không liên quan → để lại. Test tích hợp mới: không lộ chữ, gợi ý server đếm (9 XP), lộ câu → 0 XP, làm lại cùng ngày → 0 XP, câu chưa xem → 10 XP, chế độ Điền từ.
 - [ ] Giao diện dùng audio server thay giọng trình duyệt
 - [ ] Test unit + tích hợp + `e2e-s3` xanh; tự review diff
 - [ ] Đánh dấu bước 5 trong `2026-11-11-s3-followups-release.md` là xong (trỏ sang file này)

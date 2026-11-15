@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkTypedWord, dictationWords, dictationXp, gradeDictation, gradeGrammarAnswer } from "./answers";
+import { checkTypedWord, dictationPieces, dictationWords, dictationXp, gradeDictation, gradeGrammarAnswer } from "./answers";
 
 describe("gradeGrammarAnswer", () => {
   it('"Do not" equals "don\'t"; case and final full stop ignored', () => {
@@ -38,5 +38,17 @@ describe("dictation", () => {
     expect(dictationXp(8, 8, 1)).toBe(9);
     expect(dictationXp(8, 8, 7)).toBe(0);
     expect(dictationXp(4, 8, 0)).toBe(5);
+  });
+
+  it("pieces hide the box words and keep punctuation, aligned with dictationWords", () => {
+    const text = '"Well — it\'s 10 o\'clock," she said.';
+    const words = dictationWords(text);
+    const pieces = dictationPieces(text, (i) => i !== 0);
+    expect(pieces.filter((p) => p.word >= 0).map((p) => p.word)).toEqual(words.map((_, i) => i));
+    expect(pieces[0]).toEqual({ lead: '"', trail: "", word: 0, length: 4, shown: "Well" });
+    expect(pieces[1]).toEqual({ lead: "—", trail: "", word: -1, length: 0, shown: null });
+    expect(pieces[2]).toEqual({ lead: "", trail: "", word: 1, length: 4, shown: null });
+    expect(pieces[4]).toEqual({ lead: "", trail: ',"', word: 3, length: 7, shown: null });
+    expect(JSON.stringify(pieces)).not.toMatch(/clock|said/);
   });
 });

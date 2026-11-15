@@ -173,18 +173,38 @@ isOneToOne: false
                   ]
                 },"dictation_attempts": {
                   Row: {
-                    "accuracy": number | null,"content_version": number,"created_at": string,"current_index": number,"finished_at": string | null,"id": string,"item_ref": string,"mode": string,"results": NonNullable<Json>,"user_id": string
+                    "accuracy": number | null,"content_version": number,"created_at": string,"current_index": number,"finished_at": string | null,"hints": number[],"id": string,"item_ref": string,"mode": string,"results": NonNullable<Json>,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"id"?: string,"item_ref": string,"mode": string,"results"?: NonNullable<Json>,"user_id": string
+                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"hints"?: number[],"id"?: string,"item_ref": string,"mode": string,"results"?: NonNullable<Json>,"user_id": string
                   }
                   Update: {
-                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"id"?: string,"item_ref"?: string,"mode"?: string,"results"?: NonNullable<Json>,"user_id"?: string
+                    "accuracy"?: number | null,"content_version"?: number,"created_at"?: string,"current_index"?: number,"finished_at"?: string | null,"hints"?: number[],"id"?: string,"item_ref"?: string,"mode"?: string,"results"?: NonNullable<Json>,"user_id"?: string
                   }
                   Relationships: [
                     {
       foreignKeyName: "dictation_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"dictation_seen": {
+                  Row: {
+                    "attempt_id": string,"created_at": string,"item_ref": string,"seen_on": string,"sentence_index": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempt_id": string,"created_at"?: string,"item_ref": string,"seen_on"?: string,"sentence_index": number,"user_id": string
+                  }
+                  Update: {
+                    "attempt_id"?: string,"created_at"?: string,"item_ref"?: string,"seen_on"?: string,"sentence_index"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dictation_seen_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -509,6 +529,9 @@ isOneToOne: false
           Functions: {
             "award_xp":
 { Args: { "p_user": string; "p_kind": string; "p_amount": number; "p_ref": string | null }; Returns: Json
+                           }
+            "dictation_add_hint":
+{ Args: { "p_attempt": string; "p_index": number; "p_amount"?: number }; Returns: number
                            }
             "xp_total":
 { Args: { "p_user": string }; Returns: number
