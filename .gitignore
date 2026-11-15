@@ -13,3 +13,6 @@ supabase/.branches/
 reference/
 .browser-profile-*/
 tools/browser/
+
+# Local TTS model cache (Kokoro)
+.cache/
