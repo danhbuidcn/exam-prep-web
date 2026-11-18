@@ -22,13 +22,19 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 - [ ] `docs/specs/design/screens/s2-tests.md` + ảnh (`tools/mockup-shots.mjs --module s2-tests`)
 
 ## Mục: S3 Ngữ pháp Chính tả
-- [ ] Ngữ pháp (chủ đề, bài, luyện, kiểm tra, lỗi sai), Chính tả — từ demo sprint-3; KHÔNG làm Từ vựng (file riêng) (`s3-grammar`)
+- [x] Ngữ pháp (chủ đề, bài, luyện, kiểm tra, lỗi sai), Chính tả — từ demo sprint-3; KHÔNG làm Từ vựng (file riêng) (`s3-grammar`)
   - [x] Đọc spec F4–F7, demo cũ `sprint-3/design/demo`, khung mới (`ui.js`, `base.css`, `road.js`). Chốt: route `grammar/*` + `dictation/*`; `?node=` (từ Đường học) trả `null` để Đường học tự vẽ màn rút gọn; `lessons` là của S6.
-  - [ ] `js/screens/s3-grammar.js` + `css/s3-grammar.css`: Ngữ pháp (trang chính, chủ đề, bài học, luyện, tổng kết), Tìm lỗ hổng (giới thiệu, làm, xong tầng, bản đồ), Lỗi sai (+ rỗng, luyện lại), Chính tả (danh sách, làm 2 chế độ, tốc độ/tự phát lại, lỗi âm thanh, tổng kết); trạng thái tải/lỗi
-  - [ ] `tools/check-tokens.sh docs/specs/design/demo` sạch; `tools/mockup-shots.mjs --module s3-grammar` 0 tràn ngang, 0 lỗi console
-- [ ] screens.md + ảnh
-  - [ ] `docs/specs/design/screens/s3-grammar.md` (bảng màn, link, chức năng, "Đã tự chốt")
-  - [ ] Ảnh 3 cỡ × sáng/tối trong `docs/specs/design/screenshots/`
+  - [x] `js/screens/s3-grammar.js` + `css/s3-grammar.css`: Ngữ pháp (trang chính, chủ đề, bài học, luyện, tổng kết), Tìm lỗ hổng (giới thiệu, làm, xong tầng, bản đồ), Lỗi sai (+ rỗng, luyện lại), Chính tả (danh sách, làm 2 chế độ, tốc độ/tự phát lại, lỗi âm thanh, tổng kết); trạng thái tải/lỗi — 667 + 195 dòng, 31 màn đã có từ lần chạy trước (commit d28f3b3); kiểm tra lại bằng bấm thử (luyện chọn + điền từ +10 XP, Tìm lỗ hổng, Chép câu → Chấm): 0 lỗi console
+  - [x] `tools/check-tokens.sh docs/specs/design/demo` sạch; `tools/mockup-shots.mjs --module s3-grammar` 0 tràn ngang, 0 lỗi console — `check-tokens: OK`; 31 màn × 3 cỡ × sáng/tối (186 ảnh) `mockup-shots: OK`; đã xem ảnh trang chính, luyện, bản đồ, chính tả, bài học
+- [x] screens.md + ảnh
+  - [x] `docs/specs/design/screens/s3-grammar.md` (bảng màn, link, chức năng, "Đã tự chốt") — đã đối chiếu từng dòng với code
+  - [x] Ảnh 3 cỡ × sáng/tối trong `docs/specs/design/screenshots/` — 14 màn tiêu biểu × 6 = 84 ảnh (chụp lại đủ bằng lệnh trong screens.md)
+
+### Kết quả
+- **Làm:** hoàn tất Ngữ pháp + Chính tả (`s3-grammar.js`/`.css`, tiền tố `s3g-`, 31 màn: trang chính, chủ đề, bài học, luyện 4 dạng, tổng kết, Tìm lỗ hổng, Lỗi sai, Chính tả 2 chế độ). Tài liệu: [s3-grammar.md](../docs/specs/design/screens/s3-grammar.md).
+- **Tự chốt:** 7 điểm trong screens.md (1 bộ luyện mẫu 20 câu dùng chung; sai chính tả 1 ký tự cho sửa 1 lần; lỗi âm thanh có "Xem câu" không tính XP…). Không làm Từ vựng và các tab Bài học/Shadowing/Phát âm (S6, chỉ link). Không sửa `app.js`, `base.css`, `data.js`, `ui.js`.
+- **Cho review:** `?node=` trả `null` để Đường học tự vẽ màn rút gọn; nếu Đường học cần màn S3 đầy đủ thì đổi bên `road.js`.
+- **Còn lại:** nội dung bài thật (55 bài) và 30 bài chính tả để bước code; chỉ commit 84/186 ảnh để repo không phình.
 
 ## Mục: S4 Viết Nói
 - [x] Đọc spec F1–F8, demo sprint-4 cũ (`docs/specs/sprint-4/design/demo`), khung chung (`app.js`, `ui.js`, `base.css`); chốt cách làm (xem Kết quả): 1 file `s4-write-speak.js` + `s4-write-speak.css` (tiền tố `s4-`), màn làm bài dùng `A.ui.examFrame`, route riêng `/ielts/writing`, `/ielts/speaking` (tab Viết/Nói của Đề thi thử), `/ielts/mistakes` (Lỗi lặp Viết & Nói)
