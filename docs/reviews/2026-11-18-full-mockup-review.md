@@ -16,6 +16,33 @@ Nhánh `mockup/full`, demo chung [docs/specs/design/demo](../specs/design/demo/i
 
 **Kết luận ngắn:** từng phân hệ làm chắc (không vỡ, không tràn ngang, đủ trạng thái trống/lỗi/tải, nút/thẻ cùng kiểu). Lỗi nằm ở **chỗ nối giữa các phân hệ** và vài chỗ chạy dở. Có **2 Critical**, **9 Major**, **9 Minor**.
 
+## Trạng thái sửa (2026-11-19)
+
+Việc sửa: [wip/2026-11-18-mockup-review-fixes.md](../../wip/2026-11-18-mockup-review-fixes.md). ✅ = đã sửa · ⏳ = để lại (có lý do).
+
+| # | Trạng thái | Cách đã xử lý |
+| --- | --- | --- |
+| C1 | ✅ | S2: `from=road` → Thoát = `r:exit`; nộp bài → kết quả S2 có nút "Về Lộ trình" (`r:finish`, đánh dấu mục xong). Đọc, Nghe, Kiểm tra chặng đều vào đề thật |
+| C2 | ✅ | S4 `sp-leave` gọi `A.go('/ielts/speaking')`; bấm Thoát rời được bài Nói |
+| M1 | ✅ | S3 bỏ `if (q.node) return null`: Ngữ pháp, Chính tả, Ôn ngữ pháp từ Đường học vào màn thật, Thoát/Xong quay về đường. Bỏ dòng "Demo:" ở `road.js`. 9/9 loại mục vào màn thật (màn rút gọn của road chỉ còn là dự phòng) |
+| M2 | ✅ | `app:logout` → `go('/login')` |
+| M3 | ✅ | "Chưa có trong demo" → "Sắp có"; bỏ dòng "Demo:"; bỏ link "Mô phỏng: bị từ chối" (màn micro bị chặn vẫn mở được qua `?mic=denied`) |
+| M4 | ✅ | `ui.skillTabs()` dùng chung, nhãn Đọc · Nghe · Viết · Nói ở S2 và S4 |
+| M5 | ✅ | Điện thoại: `.btn.sm`, tab, `.qn`, chip lọc, nút lnk, ô từ Shadowing (40px, vì là chữ trong đoạn) ≥ 44px/40px; công tắc có vùng bấm mở rộng. Quét 411 màn × 390px: chỉ còn ô từ Shadowing (40px) và liên kết chữ nằm trong dòng |
+| M6 | ⏳ | Ghi vào cuối [F1](../specs/sprint-3/F1-vocab-page.md) và [F3](../specs/sprint-3/F3-srs-session.md): các phần chưa vẽ lại là việc của bước code; 2 thẻ A2 ghi "Sắp có". Chờ owner chốt 4 tab của F1 |
+| M7 | ⏳ | Chọn phương án (a): mockup giữ VI, dịch đủ khi code (ghi ở [README](../specs/design/README.md)); không dịch thêm ở mockup. Owner đổi ý sang (b) thì ẩn công tắc EN |
+| M8 | ✅ | `.ex-top` giữ 1 hàng ≥ 768px; dải Part/Passage cuộn ngang, Nộp bài và đồng hồ không xuống hàng |
+| M9 | ✅ | S4: "Cần trợ giúp?" ở màn Viết, "Hỏi gia sư" ở kết quả Viết/Nói (`EP.tutorOpen`). Đồng thời sửa `EP.tutorOpen` (gọi nhầm tên hành động `tutor-open`, nút "Hỏi Gia sư AI" của S2 trước đó cũng không mở) |
+| m1 | ✅ | `app.js` gắn lớp `dup` cho h1 trùng tên hàng ‹ → ẩn dưới 1024 |
+| m2 | ✅ | Chi tiết mục trong thẻ bước cho xuống dòng (bỏ cắt "…") |
+| m3 | ✅ | `.un` → `.road-un` (cả `-c`, `-bub`, `-cap`) |
+| m4 | ✅ | "Học 10 từ mới" → "Học nhóm từ" (road, S5) |
+| m5 | ✅ một phần | Thêm token `--page-max`, `--page-narrow`, `--h1-size/-line/-weight`; trang, tiêu đề S1 pháp lý, Từ vựng, S4 dùng chung. ⏳ Khoảng đệm đầu thẻ (14/16/20/24) chưa gom: để bước code, khi có component thẻ chung |
+| m6 | ✅ | S1 thêm màn 51 "Toast huy hiệu" và 52 "Toast lên cấp" (`?s1t=badge|level`) |
+| m7 | ✅ | `exam` thêm vào mục phụ của Đề thi thử; design-system ghi đúng thứ tự tab (Lộ trình · Tổng quan · …) |
+| m8 | ✅ | `openDialog` focus ô nhập đầu hoặc nút chính, không focus Huỷ; `.bsheet:focus` không viền |
+| m9 | ✅ | Dải chip/tab cuộn ngang mờ dần mép còn nội dung (class `fade-l`/`fade-r` do `app.js` bật khi còn nội dung ẩn) |
+
 ## Critical
 
 | # | Màn (module · nhãn) | Ảnh | Lỗi | Cách sửa |

@@ -75,7 +75,8 @@
 .s6-lt { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
 .s6-txt { font-size:16px; line-height:28px; }
 .s6-line.cur .s6-txt { font-size:20px; line-height:34px; font-weight:500; }
-.s6-w { display:inline; padding:6px 2px; margin:0 -1px; border-radius:6px; font:inherit; text-align:left; cursor:pointer; }
+.s6-w { display:inline; position:relative; padding:0 1px; border-radius:6px; font:inherit; text-align:left; cursor:pointer; }
+@container app (max-width:767px) { .s6-w::after { content:''; position:absolute; inset:-8px -2px; } }   /* vùng bấm ≥ 36px mà không đổi giãn dòng */
 .s6-w:hover { background:color-mix(in srgb,var(--primary) 14%,transparent); }
 .s6-w.hi { background:var(--hl-yellow); }
 .s6-w.ok { background:color-mix(in srgb,var(--success) 18%,transparent); color:var(--success); }
