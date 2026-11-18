@@ -35,6 +35,7 @@ import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/
 import { requireAuth, requireFreshAuth, type Env } from "./auth";
 import { ApiError, onError } from "./errors";
 import { mountS3 } from "./s3-routes";
+import { mountS5 } from "./s5-routes";
 
 async function jsonBody(req: { json(): Promise<unknown> }): Promise<ProfileUpdate> {
   try {
@@ -204,3 +205,6 @@ app.get("/ielts/exam/:id/result", async (c) => c.json(await readExamResult(c.get
 
 // ---- S3: vocabulary, grammar, dictation ----
 mountS3(app);
+
+// ---- S5: placement check, plan, dashboard, stats ----
+mountS5(app);

@@ -113,19 +113,19 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
   const sinceDay = days == null ? null : addDays(today, -(days - 1));
   const since = sinceDay ? `${sinceDay}T00:00:00Z` : null;
   const heatStart = addDays(mondayOf(today), -(HEATMAP_WEEKS - 1) * 7);
-  const activityFrom = sinceDay && sinceDay < heatStart ? sinceDay : heatStart;
+  // The heat map always shows 12 weeks, whatever the range; "All" counts active days of the last year.
+  const rangeStart = sinceDay ?? addDays(today, -365);
+  const activityFrom = rangeStart < heatStart ? rangeStart : heatStart;
 
   const [bandData, history, typeData, activity, minutes, vocab, recentItems] = await Promise.all([
     readBandInput(ctx, profile),
     readGradedBands(ctx, since ?? undefined),
     readTypeStats(ctx, since),
-    // "All" counts active days since the first heat-map week (older days only matter for the count).
-    readActivity(ctx, sinceDay ?? addDays(today, -365), today, profile.timezone),
+    readActivity(ctx, activityFrom, today, profile.timezone),
     weeklyMinutes(ctx, sinceDay),
     vocabStats(ctx, since),
     readHistory(ctx, 100),
   ]);
-  void activityFrom;
   const bands = predictBands(bandData.input);
   const recent = recentItems.filter((h) => h.mode !== "diagnostic");
   const countOf = (day: string) => activityCount(activity.get(day));

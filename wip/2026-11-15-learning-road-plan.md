@@ -23,7 +23,8 @@ Owner 2026-11-15:
 - [x] Plan này + spec [F11](../docs/specs/sprint-5/F11-road.md), [F9](../docs/specs/sprint-3/F9-word-groups.md)
 
 ### Giai đoạn 2 — Mockup + tài liệu
-- [ ] Mockup bấm được F11 ở `sprint-5/design/demo` (3 loại máy, sáng/tối) + `sprint-5/design/screens.md`: đường người mới (nút Kiểm tra đầu vào), giữa ngày, xong hết hôm nay, có ngày bỏ lỡ, thẻ việc + Bỏ qua, nút khoá rung, hiệu ứng vừa xong, máy tính có cột phải, danh sách tuần `/ielts/plan/week`
+- [x] Mockup bấm được F11 ở `sprint-5/design/demo` (3 loại máy, sáng/tối) + `sprint-5/design/screens.md`: đường người mới (nút Kiểm tra đầu vào), giữa ngày, xong hết hôm nay, có ngày bỏ lỡ, thẻ việc + Bỏ qua, nút khoá rung, hiệu ứng vừa xong, máy tính có cột phải, danh sách tuần `/ielts/plan/week`
+  - Kết quả: [demo](../docs/specs/sprint-5/design/demo/index.html) 15 màn (vòng Bắt đầu → làm bài → Về Lộ trình bấm được) · [screens.md](../docs/specs/sprint-5/design/screens.md) · 90 ảnh `screenshots/road-*` · check-tokens OK · F11 bổ sung chi tiết lộ ra từ mockup.
 - [ ] Mockup F9 thêm vào `sprint-3/design/demo` + `screens.md`: tab Nhóm từ, đọc đoạn văn, thẻ mục từ, bảng phân biệt, 5 kiểu luyện, viết câu, xong nhóm, ôn bằng câu ngữ cảnh, mục từ trong Thư viện (dữ liệu từ lô thử)
 - [ ] Ảnh chụp 3 cỡ × sáng/tối; `tools/check-tokens.sh` sạch
 - [ ] Leader review mockup + sửa spec cho khớp → báo owner xem

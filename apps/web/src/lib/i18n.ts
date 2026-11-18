@@ -1,5 +1,6 @@
 import { validationMessages } from "@exam-prep/shared";
 import { dictationMessages } from "./i18n-s3/dictation";
+import { planMessages } from "./i18n-s5/plan";
 import { grammarMessages } from "./i18n-s3/grammar";
 import { s3SharedMessages } from "./i18n-s3/shared";
 import { vocabMessages } from "./i18n-s3/vocab";
@@ -15,6 +16,7 @@ const dict = {
     ...vocabMessages.vi,
     ...grammarMessages.vi,
     ...dictationMessages.vi,
+    ...planMessages.vi,
     comingSoon: "Sắp có",
     comingSoonDesc: "Tính năng này đang được xây dựng.",
     ieltsHighlight: "Tô sáng",
@@ -412,6 +414,7 @@ const dict = {
     ...vocabMessages.en,
     ...grammarMessages.en,
     ...dictationMessages.en,
+    ...planMessages.en,
     comingSoon: "Coming soon",
     comingSoonDesc: "This feature is under construction.",
     ieltsHighlight: "Highlight",

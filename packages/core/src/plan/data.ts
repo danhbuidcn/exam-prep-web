@@ -206,7 +206,7 @@ export async function readActivity({ db }: UserContext, fromDay: string, toDay: 
     const activity = at(a.submitted_at!);
     if (!activity || a.mode === "diagnostic") continue;
     if (a.mode === "exam" && !a.parent_id) activity.exams += 1;
-    else if (a.skill === "reading" || a.skill === "listening") activity.attempts.push({ skill: SKILL_CODE[a.skill], testRef: a.test_ref });
+    else if (a.skill === "reading" || a.skill === "listening") activity.attempts.push({ skill: a.skill === "reading" ? "r" : "l", testRef: a.test_ref });
   }
   return out;
 }
