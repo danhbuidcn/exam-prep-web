@@ -7,13 +7,18 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 
 ## Mục: S1 tài khoản
 - [x] Đọc spec F2/F6/F7, demo sprint-1, khung mới (`app.js`, `ui.js`, `base.css`); chốt cách làm (xem Kết quả)
-- [ ] Đăng nhập, đăng ký (tick đồng ý), quên mật khẩu, kiểm tra email, đặt mật khẩu mới, Điều khoản, Chính sách (toàn màn, không khung app)
-- [ ] Khảo sát đầu vào 10 bước (toàn màn) + ô chọn ngày, ô giờ, ô chọn tự vẽ
-- [ ] Cài đặt (tab Học tập · AI · Quản trị) + Tài khoản (đổi mật khẩu, xoá tài khoản), điện thoại dạng danh sách + hộp thoại
-- [ ] Chạy `check-tokens.sh` + `mockup-shots.mjs --module s1-account`, sửa lỗi tràn/console
-- [ ] `docs/specs/design/screens/s1-account.md` + ảnh
+- [x] Đăng nhập, đăng ký (tick đồng ý), quên mật khẩu, kiểm tra email, đặt mật khẩu mới, Điều khoản, Chính sách (toàn màn, không khung app) — 14 màn, chạy thật (lỗi, giữ email, thư mẫu → khảo sát / đặt mật khẩu)
+- [x] Khảo sát đầu vào 10 bước (toàn màn) + ô chọn ngày, ô giờ, ô chọn tự vẽ — 15 màn, chạy trọn 10 bước → `ielts/onboarding/ready` (S5)
+- [x] Cài đặt (tab Học tập · AI · Quản trị) + Tài khoản (đổi mật khẩu, xoá tài khoản), điện thoại dạng danh sách + hộp thoại — 21 màn
+- [x] Chạy `check-tokens.sh` + `mockup-shots.mjs --module s1-account`, sửa lỗi tràn/console — `check-tokens: OK`; 50 màn × 3 cỡ × sáng/tối (300 ảnh) `mockup-shots: OK`; bấm thử playwright 3 cỡ: ALL OK (58 kiểm tra)
+- [x] `docs/specs/design/screens/s1-account.md` + ảnh — bảng màn, 12 điểm "Đã tự chốt", 132 ảnh của 22 màn tiêu biểu
 
 ### Kết quả
+- **Làm:** `js/screens/s1-account.js` + `css/s1-account.css` (tiền tố `s1-`, data-act `s1:`), 50 màn: Đăng nhập/Đăng ký (2 ô tick)/Quên mật khẩu/Kiểm tra email/Đặt mật khẩu mới/Điều khoản/Chính sách (toàn màn); Khảo sát 10 bước; Cài đặt (tab Học tập · AI · Quản trị, máy tính/tablet thẻ + Lưu, điện thoại danh sách + hộp thoại); Tài khoản (đổi mật khẩu, Quyền của bạn, xoá tài khoản). Ô chọn, ô ngày (lịch), ô giờ `HH:MM` tự vẽ. Tài liệu: [s1-account.md](../docs/specs/design/screens/s1-account.md).
+- **Tự chốt:** xem mục "Đã tự chốt" trong screens doc. Chính: bỏ TOEIC + Tạm dừng học; tab Quản trị có cấu hình AI + Báo lỗi nội dung (S8 F9); công tắc giọng nói lưu ngay; khảo sát xong → `/ielts/onboarding/ready`; thêm "Thư mẫu" để bấm tiếp ở màn Kiểm tra email; Điều khoản bỏ "TOEIC".
+- **Không sửa** `app.js`, `base.css`, `data.js`, `ui.js`. Chỉ commit 132/300 ảnh (22 màn tiêu biểu).
+- **Cho bước review / điều phối:** (1) `app:logout` chỉ báo toast, nên đổi thành `go('/login')`; (2) khảo sát và văn bản pháp lý chưa có bản EN (đăng nhập, Cài đặt, Tài khoản có).
+- **Còn lại:** không có việc dở trong phạm vi S1.
 
 ## Mục: S2 Đọc Nghe đề thi
 - [x] Đọc spec F1–F8, demo sprint-2 cũ, khung chung (`ui.js`, `base.css`, `app.js`); chốt cách làm: dữ liệu đề + lượt mẫu chuyển sang `js/screens/s2-tests.js` (chỉ ghi tên class `s2-…`), màn làm bài dùng `A.ui.examFrame`
