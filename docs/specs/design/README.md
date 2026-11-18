@@ -41,6 +41,7 @@ EP.register({
 - Mọi class CSS riêng bắt đầu bằng tiền tố phân hệ (`.s3v-…`), nằm trong `css/<module>.css`; chỉ dùng `var(--…)`, không viết mã màu.
 - Dữ liệu mẫu riêng để trong file module. Lưu trạng thái bấm thử: `A.store('<id>').get/set`. "Đặt lại dữ liệu mẫu" xoá hết khoá `ep-demo:*`.
 - Chữ hiển thị: tiếng Việt; thêm bản EN bằng `Object.assign(DATA.EN, {...})` khi màn cần.
+- Chế độ English trong mockup chỉ dịch menu, Đăng nhập, Cài đặt, Tài khoản; các màn còn lại giữ tiếng Việt. Quyết định (2026-11-19, thay owner chưa trả lời): mockup giữ VI, dịch đủ toàn bộ khi code bằng `t()`; không dịch thêm ở mockup.
 - Link đi tiếp: `A.go('/ielts/vocab')`; thông báo: `A.toast('Đã lưu')`; hộp thoại: `A.openDialog({ title, body, doneLabel, onDone })`. Xem `#/kit` để biết mỗi component trông thế nào.
 - Màn làm bài: `A.ui.examFrame({ back, title, seg, timer, primary, q, body })`; thanh trên 1 hàng + hàng chuyển câu, đúng [design-system.md](../design-system.md) · Khung màn làm bài.
 - Trạng thái đủ 3 loại cho màn có dữ liệu tải: `A.ui.loading()`, `A.ui.empty({...})`, `A.ui.error({...})`.
