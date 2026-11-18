@@ -116,8 +116,7 @@
   function ring(total, done) {
     if (!total) return '';
     var C = 2 * Math.PI * 46, gap = total > 1 ? 7 : 0, seg = C / total, on = [];
-    for (var i = 0; i < done; i++) on.push((seg - gap).toFixed(2), gap);
-    on.push(0, C.toFixed(2));
+    for (var i = 0; i < done; i++) on.push((seg - gap).toFixed(2), i < done - 1 ? gap : (C - done * seg + gap).toFixed(2));
     return '<svg class="rn-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="rr-b" cx="50" cy="50" r="46" stroke-dasharray="' + (seg - gap).toFixed(2) + ' ' + gap + '"/>' +
       (done ? '<circle class="rr-on" cx="50" cy="50" r="46" stroke-dasharray="' + on.join(' ') + '"/>' : '') + '</svg>';
   }
@@ -152,26 +151,24 @@
     var nDone = steps.filter(function (x) { return x.full; }).length, html = [], y = 56, pop = '', popY = 0;
     var selId = ui.sheet === 'cur' ? (m.cur && m.cur.id) : ui.sheet;
     var just = q.just ? findItem(m, q.just) : null, justStep = just ? stepOf(m, just.sid) : null, stepJustDone = justStep && justStep.full;
-    var bn = '<div class="ubn ' + tierCls(u) + '">' +
+    var bn = '<div class="ubw"><div class="ubn ' + tierCls(u) + (ust === 'future' ? ' fut' : '') + '">' +
       '<button type="button" class="ubn-a" data-act="r:unitgo" data-u="' + (u - 1) + '" aria-label="Chặng trước"' + (u <= 1 ? ' disabled' : '') + '>' + ic('chevl', 20) + '</button>' +
       '<button type="button" class="ubn-m" data-act="r:units" aria-expanded="' + !!ui.picker + '"><small>Chặng ' + u + ' · ' + tierOf(u) + '</small><b>' + topicOf(u) + '</b>' +
       '<span>' + (ust === 'future' ? 'Chưa mở · ' + PER + ' bước' : nDone + '/' + PER + ' bước' + (ust === 'past' ? ' · đã xong' : '')) + ic(ui.picker ? 'chevu' : 'chevd', 16) + '</span></button>' +
       '<button type="button" class="ubn-a" data-act="r:unitgo" data-u="' + (u + 1) + '" aria-label="Chặng sau"' + (u >= UNITS ? ' disabled' : '') + '>' + ic('chev', 20) + '</button></div>' +
-      (ui.picker ? picker(m, A, u) : '');
+      (ui.picker ? picker(m, A, u) : '') + '</div>';
     steps.forEach(function (s, i) {
       var lit = s.vis === 'lit', x = ZIG[i % ZIG.length], last = s.check;
       var icon = last ? 'trophy' : s.i === PER - 2 ? 'repeat' : s.vis === 'done' ? 'check' : s.vis === 'locked' ? 'lock' : 'star';
       var cls = 'un st-' + s.vis + (lit ? ' lit' : '') + (last ? ' trophy' : '') + (s.i === PER - 2 ? ' review' : '') + (selId === s.id ? ' sel' : '') + (justStep === s ? ' just' : '') + (stepJustDone && lit && justStep.i === s.i - 1 ? ' arrive' : '');
-      if (lit) y += 44;
+      if (lit) y += 76;
       html.push('<button type="button" class="' + cls + '" style="top:' + y + 'px;left:calc(50% + ' + x + 'px)" data-act="r:node" data-id="' + s.id + '" aria-label="' + esc(aria(s)) + '">' +
         (lit ? '<span class="un-bub">' + (s.done ? 'Tiếp tục' : 'Bắt đầu') + '<small>' + s.done + '/' + s.total + ' mục</small></span>' : '') +
         (lit ? ring(s.total, s.done) : '') + '<span class="un-c">' + ic(icon, last ? 34 : 30) + '</span>' +
         (last ? '<span class="un-cap">Kiểm tra chặng</span>' : s.i === PER - 2 ? '<span class="un-cap">Ôn tập</span>' : '') + '</button>');
       if (selId === s.id && !wide(A) && s.vis !== 'locked') {
-        var lx = Math.max(-1, Math.min(1, x / 72));
-        popY = y + (lit ? 96 : 88);
+        popY = y + (lit ? 112 : 96);
         pop = '<div class="upop" style="top:' + popY + 'px" role="dialog" aria-labelledby="rsh-t"><span class="upop-ar" style="left:calc(50% + ' + x + 'px)"></span>' + stepBody(m, s, A, false) + '</div>';
-        void lx;
       }
       y += last ? 150 : lit ? 120 : s.i === PER - 2 ? 124 : 92;
     });
@@ -179,12 +176,13 @@
     var foot = nx ? '<div class="udiv"><span>Chặng ' + nx + ' · ' + topicOf(nx) + '</span></div><div class="rend"><button type="button" class="btn out" data-act="r:unitgo" data-u="' + nx + '">' + (unitState(c, nx) === 'future' ? ic('lock', 16) + 'Xem trước chặng ' + nx : 'Xem chặng ' + nx) + '</button>' +
       '<button type="button" class="btn ghost" data-act="r:list">' + ic('list', 16) + 'Dạng danh sách</button></div>' : '';
     return '<div class="road' + (q.rm ? ' rm' : '') + '"><h1 class="sr">Lộ trình</h1>' + topBar(m, A) +
-      '<div class="rwrap"><div class="rcol">' + bn + '<div class="umap ' + tierCls(u) + '" style="height:' + Math.max(y + 10, popY + 460) + 'px">' + html.join('') + (pop ? '<div class="scrim upop-s" data-act="r:close" data-id="' + ui.sheet + '"></div>' + pop : '') + '</div>' + foot + '</div>' +
+      '<div class="rwrap"><div class="rcol">' + bn + '<div class="umap ' + tierCls(u) + (pop ? ' has-pop' : '') + '" style="height:' + Math.max(y + 10, popY + 460) + 'px">' + html.join('') + (pop ? '<div class="scrim upop-s" data-act="r:close" data-id="' + ui.sheet + '"></div>' + pop : '') + '</div>' + foot + '</div>' +
       side(m, A) + '</div></div>';
   }
 
+  function msPct(m) { return Math.round(((m.c.unit - 1) + m.unitDone / PER) / MS[0].unit * 100); }
   function topBar(m, A) {
-    var c = m.c, pct = Math.round(((c.unit - 1) + m.unitDone / PER) / MS[0].unit * 100);
+    var c = m.c, pct = msPct(m);
     return '<div class="rtop"><div class="rtop-in">' +
       '<span class="rband" title="Band dự đoán → mục tiêu">' + A.ic('target', 16) + '<b>' + (c.band || '—') + '</b><span class="arr">→</span>7.0</span>' +
       '<span class="rms"><span class="rms-t">Mốc 1 · Chặng ' + c.unit + '/' + MS[0].unit + '</span><span class="rbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mốc 1"><i style="width:' + Math.max(pct, 3) + '%"></i></span></span>' +
@@ -202,7 +200,7 @@
       var today = i === 6, on = today ? m.met : i >= 6 - c.streak;
       dots += '<li class="' + (on ? 'on' : '') + (today ? ' now' : '') + '"><span>' + ic(on ? 'flame' : today ? 'target' : 'minus', 14) + '</span><small>' + (today ? 'Nay' : wd[i]) + '</small></li>';
     }
-    var pct = Math.round(((c.unit - 1) + m.unitDone / PER) / MS[0].unit * 100);
+    var pct = msPct(m);
     return '<aside class="rside" aria-label="Bước, hôm nay và mục tiêu">' +
       (st ? '<section class="rcard rstep" aria-labelledby="rsp-t">' + stepBody(m, st, A, true) + '</section>' : '') +
       '<section class="rcard rday"><div class="rday-h"><span class="rday-f">' + ic('flame', 22) + '</span><div><b>' + m.streak + ' ngày liên tiếp</b>' +
@@ -229,12 +227,12 @@
     for (var i = 0; i < s.total; i++) segs += '<i class="' + (i < s.done ? 'on' : '') + '"></i>';
     var goal = '<div class="rgoal' + (s.full ? ' ok' : '') + '"><span class="rgoal-b" aria-hidden="true">' + segs + '</span><span class="rgoal-t">' +
       (s.full ? ic('check', 16) + 'Đã xong ' + s.total + '/' + s.total + ' mục' : '<b>' + s.done + '/' + s.total + '</b> mục · xong hết để mở ' + (nxt ? stepName(nxt) : 'chặng sau')) + '</span></div>';
-    var day = s.vis === 'lit' ? '<p class="rsh-day' + (m.met ? ' ok' : '') + '">' + ic(m.met ? 'check' : 'flame', 16) + (m.met ? 'Hôm nay đã đạt · ' + m.streak + ' ngày liên tiếp' : 'Xong 1 mục bất kỳ là đạt hôm nay') + '</p>' : '';
+    var day = s.vis === 'lit' && !panel ? '<p class="rsh-day' + (m.met ? ' ok' : '') + '">' + ic(m.met ? 'check' : 'flame', 16) + (m.met ? 'Hôm nay đã đạt · ' + m.streak + ' ngày liên tiếp' : 'Xong 1 mục bất kỳ là đạt hôm nay') + '</p>' : '';
     var list = '<ul class="rwl rsh-l">' + s.items.map(function (n) { return itemRow(n, A, n === s.next && s.vis === 'lit'); }).join('') + '</ul>';
     var skip = s.items.some(function (n) { return n.id === 'diag' && !n.done; }) ? '<button type="button" class="btn ghost wide" data-act="r:skip" data-id="diag">' + ic('skip', 16) + 'Bỏ qua kiểm tra đầu vào</button>' : '';
     var tid = panel ? 'rsp-t' : 'rsh-t';
     var back = panel && s !== m.cur ? '<button type="button" class="btn ghost sm" data-act="r:cur">' + ic('chevl', 16) + 'Về ' + stepName(m.cur) + '</button>' : '';
-    return '<div class="rsh-h"><span class="rsh-ic k-' + (s.check || s.i === PER - 2 ? 'a' : 'p') + '">' + ic(s.full ? 'check' : s.check ? 'flag' : 'star', 24) + '</span><div class="rsh-tt"><small>Chặng ' + s.unit + ' · ' + tierOf(s.unit) + ' · ' + topicOf(s.unit) + (s.i >= PER - 2 ? ' · Bước ' + s.no : '') + '</small>' +
+    return '<div class="rsh-h"><span class="rsh-ic ' + (s.check || s.i === PER - 2 ? 'k-a' : 'uic ' + tierCls(s.unit)) + '">' + ic(s.full ? 'check' : s.check ? 'flag' : 'star', 24) + '</span><div class="rsh-tt"><small>Chặng ' + s.unit + ' · ' + tierOf(s.unit) + ' · ' + topicOf(s.unit) + (s.i >= PER - 2 ? ' · Bước ' + s.no : '') + '</small>' +
       '<h2 id="' + tid + '">' + stepName(s) + '</h2></div>' +
       (panel ? '' : '<button type="button" class="ibtn" data-act="r:close" data-id="' + s.id + '" aria-label="Đóng">' + ic('x', 20) + '</button>') + '</div>' +
       goal + day + list + skip + back;
@@ -270,15 +268,17 @@
         '<h1>' + (n.kind === 'diagnostic' ? 'Band khởi đầu 5.0' : k.pct ? 'Đúng 7/10 · 70%' : 'Xong ' + (n.kind === 'vocab_new' ? '10 từ mới' : n.kind === 'dictation' ? '8 câu' : '24 thẻ')) + '</h1>' +
         '<p class="rmut">' + esc(nodeTitle(n)) + (n.detail ? ' · ' + esc(n.detail.split(' · ').slice(qType(n) ? 1 : 0).join(' · ')) : '') + '</p>' +
         '<p class="rres-goal' + (s.full ? ' ok' : '') + '">' + ic(s.full ? 'award' : 'star', 16) + goalTxt + '</p>' +
-        (first ? '<p class="rres-goal day">' + ic('flame', 16) + 'Đạt mục tiêu hôm nay · ' + m2.streak + ' ngày liên tiếp</p>' : '') +
+        (first ? '<p class="rres-goal day">' + ic('flame', 16) + 'Đạt hôm nay · ' + m2.streak + ' ngày liên tiếp</p>' : '') +
         '<div class="rres-b"><button type="button" class="btn pri" data-act="r:finish">' + ic('Lộ trình', 16) + (fromRoad ? 'Về Lộ trình' : 'Về danh sách') + '</button>' +
         '<button type="button" class="btn out" tabindex="-1" aria-disabled="true">' + ic('eye', 16) + 'Xem lại bài</button></div></section>';
     } else {
       var inner;
       if (k.pct && n.kind !== 'diagnostic') {
-        inner = (n.kind === 'listening' ? '<div class="rtk-audio">' + ic('play', 18) + '<span class="rbar"><i style="width:36%"></i></span><span class="rmut">02:41 / 07:20</span></div>'
-          : '<p class="rtk-pass">Urban farming has moved from a fringe hobby to a serious policy question. In several European cities, rooftop gardens now supply restaurants within walking distance, cutting both transport costs and emissions…</p>') +
-          '<ol class="rtk-q" start="4"><li>The writer suggests rooftop gardens are <span class="blank"></span></li><li>Restaurants benefit mainly because of <span class="blank"></span></li><li>The main obstacle mentioned is <span class="blank"></span></li></ol>';
+        inner = n.kind === 'listening'
+          ? '<div class="rtk-audio">' + ic('play', 18) + '<span class="rbar"><i style="width:36%"></i></span><span class="rmut">02:41 / 07:20</span></div>' +
+            '<p class="rtk-pass"><b>Riverside Sports Centre · booking form</b></p><ol class="rtk-q" start="4"><li>Name: Sarah <span class="blank"></span></li><li>Day of first lesson: <span class="blank"></span></li><li>Fee per month: £ <span class="blank"></span></li></ol>'
+          : '<p class="rtk-pass">Urban farming has moved from a fringe hobby to a serious policy question. In several European cities, rooftop gardens now supply restaurants within walking distance, cutting both transport costs and emissions…</p>' +
+            '<ol class="rtk-q" start="4"><li>The writer suggests rooftop gardens are <span class="blank"></span></li><li>Restaurants benefit mainly because of <span class="blank"></span></li><li>The main obstacle mentioned is <span class="blank"></span></li></ol>';
       } else if (n.kind === 'diagnostic') {
         inner = '<p class="rtk-pass">Tìm band khởi đầu Đọc, Nghe · ~10 phút · câu hỏi tự đổi độ khó.</p><ol class="rtk-q"><li>Choose the word that best completes the sentence <span class="blank"></span></li></ol>';
       } else if (n.kind === 'grammar') {
@@ -306,7 +306,7 @@
     return '<div class="page rweek">' +
       '<a class="rback" href="#/ielts/plan" data-act="r:toroad">' + ic('chevl', 18) + 'Lộ trình</a>' +
       '<section class="rcard rwb"><small>Còn ' + (MS[3].unit - c.unit + 1) + ' chặng tới Band 7.0</small><b class="rbig">' + (c.band || '—') + ' <span>→ 7.0</span></b>' +
-      '<p>Mốc 1: Band ' + MS[0].band + ' · Chặng ' + c.unit + '/' + MS[0].unit + '</p><span class="rbar"><i style="width:' + Math.round(c.unit / MS[0].unit * 100) + '%"></i></span></section>' +
+      '<p>Mốc 1: Band ' + MS[0].band + ' · Chặng ' + c.unit + '/' + MS[0].unit + '</p><span class="rbar"><i style="width:' + msPct(m) + '%"></i></span></section>' +
       '<section class="rcard"><h2>Chặng ' + c.unit + ' · ' + m.unitDone + '/' + PER + ' bước</h2><div class="rwts">' + tiles + '</div></section>' +
       (s ? '<section class="rcard"><small class="rcap">BƯỚC HIỆN TẠI · XONG HẾT ĐỂ MỞ BƯỚC SAU</small><div class="rch sp"><h2>' + stepName(s) + '</h2><span class="chip">' + s.done + '/' + s.total + ' mục</span></div><ul class="rwl">' + items + '</ul></section>' : '') +
       '<section class="rcard"><h2>' + MS[3].unit + ' chặng của bạn</h2><ol class="rtiers">' + tiers.map(function (t, i) { return '<li class="' + (i === 1 ? 'on' : '') + '">' + t + (i === 1 ? '<small>Bạn đang ở đây</small>' : '') + '</li>'; }).join('') + '</ol>' +
@@ -326,7 +326,13 @@
   function after(A) {
     var q = A.parse().q, sc = A.$('.scroll', A.frame), h = location.hash;
     if (ui.sheet && !wide(A)) { var b = A.$('.upop', A.frame); if (b && !b.contains(document.activeElement)) b.focus({ preventScroll: true }); }
-    if (!A.$('.road', A.frame)) return;
+    var rd = A.$('.road', A.frame);
+    if (!rd) return;
+    var tb = A.$('.rtop', A.frame);
+    if (tb) rd.style.setProperty('--rtop-h', tb.offsetHeight + 'px');
+    if (sc) rd.style.setProperty('--vh', sc.clientHeight + 'px');
+    var pk = A.$('.upk', A.frame), on = pk && A.$('.upk-i.on', pk);
+    if (on && ui.pkScrolled !== ui.unit + ':' + h) { ui.pkScrolled = ui.unit + ':' + h; pk.scrollTop = on.offsetTop - pk.clientHeight / 2 + on.offsetHeight / 2; }
     if (sc && ui.scrolled !== h) {
       ui.scrolled = h;
       var target = q.focus === 'top' ? null : q.focus === 'future' ? A.$('.rend', A.frame) : A.$('.un.sel', A.frame) || A.$('.un.lit', A.frame) || A.$('.un.just', A.frame);
@@ -361,7 +367,7 @@
       if (s.vis === 'locked') return shake(el, A);
       ui.sheet = s.id; return A.render();
     }
-    if (a === 'units') { ui.picker = !ui.picker; return A.render(); }
+    if (a === 'units') { ui.picker = !ui.picker; ui.pkScrolled = null; return A.render(); }
     if (a === 'unitgo') { ui.unit = Math.max(1, Math.min(UNITS, +el.dataset.u)); ui.picker = false; ui.sheet = null; ui.scrolled = null; return A.render(); }
     if (a === 'cur') { ui.sheet = null; return A.render(); }
     if (a === 'close') { ui.sheet = null; A.render(); var back = A.$('.un[data-id="' + id + '"]', A.frame); if (back) back.focus(); return; }
@@ -382,5 +388,6 @@
   // Bấm link "‹ Lộ trình" (thẻ <a>) cũng đi qua act để giữ kịch bản
   document.addEventListener('click', function (ev) { var a = ev.target.closest('a[data-act^="r:"]'); if (a) ev.preventDefault(); }, true);
 
-  window.ROAD = { route: route, overlay: overlay, after: after, act: act, reset: function () { L = {}; saveL(); ui.sheet = null; } };
+  function streak(r) { return r.parts[1] === 'plan' ? model(scnOf(r.q), r.q).streak : null; }
+  window.ROAD = { streak: streak, route: route, overlay: overlay, after: after, act: act, reset: function () { L = {}; saveL(); ui.sheet = null; } };
 })();

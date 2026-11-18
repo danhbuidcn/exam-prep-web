@@ -23,7 +23,7 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 4. **Bước hiện tại:** nút to hơn + vòng đoạn x/y mục quanh nút + bóng chữ nhún nhảy "TIẾP TỤC / BẮT ĐẦU · x/y mục".
 5. **Cuối chặng:** vạch chia "Chặng N+1 · chủ đề" + nút "Xem chặng N+1" (tương lai: "Xem trước", khoá) + "Dạng danh sách".
 
-- Tầng → màu: Tiền IELTS `skill-s` · Nền tảng `primary` · Định dạng `skill-l` · Chính xác `skill-r`.
+- Tầng → màu: Tiền IELTS `skill-l` · Nền tảng `primary` · Định dạng `skill-r` · Chính xác `exam` (không dùng đỏ `skill-s`: trông như lỗi). Chặng chưa mở: dải `muted`.
 - Mở trang → tự cuộn tới Bước hiện tại. Chặng quá khứ: mọi bước ✓, bấm xem/làm lại. Chặng tương lai: mọi bước khoá (xem trước).
 - Theo Duolingo: Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson. 1 Chặng = 1 chủ đề = 10 Bước: 8 bước học (3–4 mục, ~45–65 phút) + Ôn tập + Kiểm tra chặng. 46 chặng; Mốc 1–4 sau chặng 12, 28, 37, 46. Tầng: 1–2 Tiền IELTS · 3–12 Nền tảng · 13–28 Định dạng · 29–46 Chính xác.
 - Người mới chưa làm F2: Bước 1 có thêm mục "Kiểm tra đầu vào" (gợi ý đầu tiên) + nút "Bỏ qua kiểm tra đầu vào".

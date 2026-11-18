@@ -300,7 +300,8 @@
     var l = 'Tổng quan'; D.NAV[S.program].forEach(function (g) { g[1].forEach(function (it) { if (onItem(it, slug)) l = it[1]; }); }); return l;
   }
   function statsHtml() {
-    return '<span class="stat fl" title="Chuỗi ngày học">' + ic('flame', 16) + S.streak + '</span>' +
+    var rs = window.ROAD && window.ROAD.streak(parse());
+    return '<span class="stat fl" title="Chuỗi ngày học">' + ic('flame', 16) + (rs == null ? S.streak : rs) + '</span>' +
       '<span class="stat xp">' + ic('xp', 16) + S.xp + ' XP</span>' +
       '<span class="chip">' + t('Cấp') + ' ' + level(S.xp) + '</span>';
   }

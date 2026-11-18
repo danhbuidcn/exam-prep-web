@@ -16,7 +16,7 @@ body.shot.vp .frame .scroll { overflow:auto; }
 .road { min-height:100%; }
 
 /* ── Thanh trên (dính) ── */
-.rtop { position:sticky; top:0; z-index:6; background:color-mix(in srgb,var(--background) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+.rtop { position:sticky; top:0; z-index:6; background:var(--background); border-bottom:1px solid var(--border); }
 .rtop-in { margin:0; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:13px; }
 .rband { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:999px; font-weight:500;
   background:color-mix(in srgb,var(--primary) 12%,transparent); color:var(--primary-text); font-variant-numeric:tabular-nums; }
@@ -405,8 +405,9 @@ body.shot.vp .frame .scroll { overflow:auto; }
 @container app (max-width:767px) { .rwts { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 
 /* ══ Đường kiểu Duolingo (v4) ══ */
-.u-p { --u:var(--primary); --uo:var(--primary-fg); } .u-l { --u:var(--skill-l); --uo:var(--on-skill); }
-.u-r { --u:var(--skill-r); --uo:var(--on-skill); } .u-s { --u:var(--skill-s); --uo:var(--on-skill); }
+/* Màu tầng: Tiền IELTS xanh dương · Nền tảng xanh lá · Định dạng tím · Chính xác tím đậm (không dùng đỏ: trông như lỗi) */
+.u-p { --u:var(--primary); --uo:var(--primary-fg); } .u-s { --u:var(--skill-l); --uo:var(--on-skill); }
+.u-l { --u:var(--skill-r); --uo:var(--on-skill); } .u-r { --u:var(--exam); --uo:var(--exam-fg); }
 .rcol { max-width:640px; margin:0 auto; }
 @container app (min-width:1024px) { .rcol { margin:0 auto; } }
 
@@ -487,7 +488,6 @@ body.shot.vp .frame .scroll { overflow:auto; }
   background:var(--card); border:2px solid var(--u); box-shadow:0 10px 28px rgba(0,0,0,.16); }
 .upop:focus { outline:none; }
 .upop-ar { position:absolute; top:-10px; width:18px; height:18px; background:var(--card); border-left:2px solid var(--u); border-top:2px solid var(--u); transform:translateX(-50%) rotate(45deg); }
-.upop .rsh-ic { background:var(--u); color:var(--uo); }
 .upop .rsh-l { max-height:none; overflow:visible; }
 .upop-s { position:absolute; inset:0; z-index:7; background:transparent; }
 
@@ -537,3 +537,32 @@ body.shot.vp .frame .scroll { overflow:auto; }
 .upop .rsug { display:none; }
 .upop .rwi.lit { margin:0 -8px; padding:9px 8px 9px 10px; border-radius:12px; box-shadow:inset 3px 0 0 var(--primary); }
 .upop .rwi .btn.sm { flex:none; }
+
+/* ══ v4.2: sửa lỗi review ══ */
+/* Dải chặng + danh sách chặng dính ngay dưới thanh trên, nền đặc: nút cuộn qua không lộ ra khe hở */
+.ubw { position:sticky; top:var(--rtop-h,56px); z-index:5; margin:-16px -16px 0; padding:12px 16px 10px; background:var(--background); }
+.ubw .ubn { position:static; margin-bottom:0; }
+.ubw .upk { width:90%; margin:8px auto 0; max-height:min(420px, calc(var(--vh,700px) - var(--rtop-h,56px) - 140px)); overscroll-behavior:contain; }
+@container app (max-width:767px) { .ubw .upk { width:100%; } }
+@container app (min-width:1024px) { .ubw { margin:-20px 0 0; padding-top:16px; } }
+.upk-g small { font-size:12px; }
+/* Chặng chưa mở: dải xám */
+.ubn.fut { background:var(--muted); color:var(--foreground); box-shadow:0 4px 0 var(--input); }
+/* Biểu tượng bước theo màu chặng */
+.rsh-ic.uic { background:var(--u); color:var(--uo); }
+/* Nút hiện tại đã có vòng tiến độ: bỏ viền chọn để không chồng lên vòng */
+.un.sel.lit:not(:focus-visible) .un-c { outline:none; }
+/* Cột phải: dính dưới thanh trên, cao vừa khung */
+@container app (min-width:1024px) {
+  .rside { top:calc(var(--rtop-h,56px) + 16px); max-height:calc(var(--vh,900px) - var(--rtop-h,56px) - 32px); gap:12px; }
+  .rside .rcard { padding:14px 16px; gap:10px; }
+  .rsk2 { grid-template-columns:repeat(4,1fr); gap:4px; }
+  .rsk2 li { flex-direction:column; align-items:flex-start; gap:0; padding:6px 8px; font-size:12px; }
+  .rsk2 b { font-size:15px; }
+}
+/* Màn kết quả: dòng dài xuống hàng vẫn căn giữa; nút chưa dùng được trông mờ */
+.rres-goal { justify-content:center; text-align:center; border-radius:16px; }
+.btn[aria-disabled="true"] { opacity:.5; cursor:not-allowed; }
+/* Ô chi tiết đang mở: ẩn bong bóng "Tiếp tục" của nút khác (khỏi ló sau mũi nhọn); mục đã xong luôn màu xanh "xong" */
+.umap.has-pop .un:not(.sel) .un-bub { visibility:hidden; }
+.rsh-ic.sm.on { background:var(--primary); color:var(--primary-fg); }
