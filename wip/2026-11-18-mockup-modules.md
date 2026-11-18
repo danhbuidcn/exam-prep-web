@@ -45,8 +45,8 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 ## Mục: S6 Luyện thêm (mới)
 - [x] Đọc spec `docs/specs/sprint-6/` F1–F7, khung chung (`app.js`, `ui.js`, `base.css`, README); chốt: 1 file `s6-practice.js` + `s6-practice.css` (tiền tố `s6-`, data-act `s6:`); route `/ielts/shadowing[/id]`, `/ielts/pronunciation[/n[/practice]]`, `/ielts/tutor` + nút nổi/panel (overlay, mở từ module khác bằng `EP.tutorOpen(kind)`), `/ielts/lessons[/code]`, `/ielts/tools[/id|history]`, `/ielts/samples[/slug]`; màn trình phát/luyện/bài học dùng `A.ui.examFrame`/toàn màn; trạng thái xem trước qua tham số URL
 - [x] Shadowing: thư viện (tab, lọc, thêm bài, rỗng) + trình phát (tuỳ chọn, ghi âm, chấm từng từ, tra từ) — 28 màn, 0 lỗi console, chấm bằng dãy con chung dài nhất thật
-- [ ] Phát âm: danh sách 42 âm, trang âm, luyện 10 từ, màn tổng
-- [ ] Gia sư AI: trang + panel nổi + panel ngữ cảnh (trống, trả lời, hết lượt, lỗi)
+- [x] Phát âm: danh sách 42 âm, trang âm, luyện 10 từ, màn tổng — 12 màn
+- [x] Gia sư AI: trang + panel nổi + panel ngữ cảnh (trống, trả lời, hết lượt, lỗi) — 15 màn, gửi tin thật chạy được
 - [ ] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết
 - [ ] Công cụ (tổng, chấm Viết/Nói, bài mẫu, lịch sử) + Bài mẫu (danh sách, Viết, Nói)
 - [ ] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt"

@@ -448,6 +448,162 @@
     ['#/ielts/pronunciation/9', 'Trang âm /θ/ (có video)'], ['#/ielts/pronunciation/9?novideo=1', 'Trang âm · không có video'], ['#/ielts/pronunciation/9/practice?w=3', 'Luyện · sẵn sàng'], ['#/ielts/pronunciation/9/practice?w=3&s=rec', 'Luyện · đang ghi'],
     ['#/ielts/pronunciation/9/practice?w=3&s=ok', 'Luyện · đạt'], ['#/ielts/pronunciation/9/practice?w=3&s=bad', 'Luyện · không đạt'], ['#/ielts/pronunciation/9/practice?w=4&s=silent', 'Luyện · im lặng'], ['#/ielts/pronunciation/9/practice?sum=1', 'Luyện · màn tổng']
   );
+  // ═══════════════════════════════════════════════════════════════════
+  // F4 · Gia sư AI  /ielts/tutor + nút nổi + panel (mọi trang, trừ màn làm bài toàn màn hình)
+  //   trang: empty=1 (chưa có tin) · busy=1 (đang trả lời) · stopped=1 (đã dừng) · quota=0 (hết lượt) · err=1 (lỗi) · noai=1 (chưa cấu hình AI) · up=1 (nút "Tin mới nhất") · clear=1 (hỏi xoá)
+  //   panel: tutor=open (hội thoại chính) | write | result | speak (panel ngữ cảnh: màn Viết · kết quả Đọc/Nghe · kết quả Nói) — ghép với bất kỳ route nào, vd #/ielts/dashboard?tutor=open
+  // ═══════════════════════════════════════════════════════════════════
+  var ACT_CARD = { 'mock-tests': ['Đề thi thử', 'Đề thi thử', 'ielts/mock-tests'], grammar: ['Ngữ pháp', 'Ngữ pháp', 'ielts/grammar'], vocab: ['Từ vựng', 'Từ vựng', 'ielts/vocab'], shadowing: ['Shadowing', 'Shadowing', 'ielts/shadowing'], pronunciation: ['Phát âm', 'Phát âm', 'ielts/pronunciation'],
+    lessons: ['Bài học', 'Bài học', 'ielts/lessons'], 'error-log': ['Nhật ký lỗi', 'Nhật ký lỗi', 'ielts/error-log'], plan: ['Lộ trình', 'Lộ trình', 'ielts/plan'], tools: ['Công cụ', 'Công cụ', 'ielts/tools'], samples: ['Bài mẫu', 'Bài mẫu', 'ielts/samples'] };
+  var TSUG = ['Cải thiện Writing Task 2', 'Luyện Speaking Part 2', 'Mẹo đọc nhanh hơn', 'Lập kế hoạch học', 'Ôn từ vựng IELTS'];
+  function TM(r, text, o) { return Object.assign({ r: r, text: text, actions: [], suggest: [] }, o || {}); }
+  var REPLY = {
+    write: TM('t', 'Coherence & Cohesion thường mất điểm vì hai lý do: mỗi đoạn có nhiều ý, và liên từ dùng máy móc.\n\n**1.** Mỗi đoạn thân bài chỉ một ý chính + một ví dụ.\n**2.** Chọn liên từ theo quan hệ (However, As a result) thay vì "Firstly, Secondly".\n**3.** Gạch dưới câu đầu mỗi đoạn: nối lại có thành dàn ý không?\n\nVí dụ: "Remote work saves commuting time. As a result, employees can focus on their tasks."', { actions: ['lessons', 'error-log'], suggest: ['Cho mình bài tập về liên từ', 'Chữa giúp mình đoạn mở bài'] }),
+    speak: TM('t', 'Part 2 cần một khung đơn giản để nói đủ 1–2 phút:\n\n**1.** Mở: nêu thứ bạn chọn trong 1 câu.\n**2.** Giữa: 2–3 chi tiết (ai, ở đâu, khi nào) — mỗi chi tiết 1–2 câu.\n**3.** Kết: cảm nhận + lý do bạn chọn.\n\nBạn thử nói 1 phút theo khung này, mình sẽ góp ý.', { actions: ['mock-tests?skill=speaking', 'shadowing'], suggest: ['Cho mình một đề Part 2', 'Làm sao nói trôi chảy hơn?'] }),
+    vocab: TM('t', 'Với từ vựng IELTS, mỗi ngày học một nhóm nhỏ rồi dùng ngay trong câu của bạn:\n\n**1.** Chọn 6–8 từ cùng chủ đề hoặc cùng gốc.\n**2.** Viết 1 câu thật với mỗi từ.\n**3.** Ôn lại sau 1 ngày, 3 ngày, 7 ngày.', { actions: ['vocab'], suggest: ['Cho mình nhóm từ chủ đề Work', 'Cách nhớ từ lâu hơn'] }),
+    plan: TM('t', 'Mục tiêu band 7.0, còn 42 ngày — mỗi tuần nên có:\n\n**•** 3 buổi Reading/Listening (1 đề + sửa lỗi).\n**•** 2 bài Writing, 2 buổi Speaking.\n**•** 20 phút từ vựng mỗi ngày.', { actions: ['plan'], suggest: ['Tuần này mình nên ưu tiên gì?', 'Cách chia thời gian khi đi làm'] }),
+    other: TM('t', 'Mình hiểu rồi. Bạn cho mình thêm một chút bối cảnh: bạn đang ở band mấy và muốn cải thiện kỹ năng nào trước? Mình sẽ gợi ý bước đầu tiên và một bài tập ngắn.', { suggest: ['Mình đang band 6.0', 'Mình yếu Writing'] })
+  };
+  var CTX = {
+    write: [TM('u', 'Cho mình cách làm đề Writing Task 2 này: "Some people think remote work benefits both employees and employers. To what extent do you agree?" — chỉ hướng dẫn, đừng viết hộ.'),
+      TM('t', 'Đề dạng "To what extent": bạn cần nêu rõ quan điểm ngay từ mở bài.\n\n**1.** Mở bài: paraphrase đề + nêu quan điểm (vd: agree to a large extent).\n**2.** Thân bài 1: lợi ích cho nhân viên + ví dụ.\n**3.** Thân bài 2: lợi ích cho công ty và mặt hạn chế.\n**4.** Kết bài: khẳng định lại quan điểm.\n\nBạn thử viết câu mở bài, mình sẽ góp ý.', { actions: ['lessons', 'samples'], suggest: ['Cho mình gợi ý ý tưởng thân bài', 'Chấm giúp câu mở bài của mình'] })],
+    result: [TM('u', 'Mình vừa làm bài Reading: 28/40, band 6.5. Sai nhiều ở True/False/Not Given và Matching Headings.'),
+      TM('t', 'Hai dạng này đều cần đọc theo ý, không theo từ giống nhau.\n\n**True/False/Not Given** — hay nhầm giữa False và Not Given.\n1) Tìm câu chứa ý chính. 2) Hỏi: bài có nói ngược lại không (False) hay không nói gì (Not Given)? 3) Gạch từ khoá trước khi chọn.\nCâu hỏi kiểm tra: nếu bài chỉ nói "some students", câu "all students" là gì?\n\n**Matching Headings** — chọn theo ý cả đoạn.\n1) Đọc câu đầu và câu cuối. 2) Loại tiêu đề chỉ khớp một chi tiết. 3) Làm đoạn dễ trước.', { actions: ['mock-tests?skill=reading', 'error-log'], suggest: ['Cho mình 3 câu T/F/NG luyện thử', 'Mẹo đọc nhanh hơn'] })],
+    speak: [TM('u', 'Mình vừa nói Part 2, band 6.0 (Fluency 5.5, Lexical 6.0, Grammar 6.0, Pronunciation 6.5). Giúp mình sửa.'),
+      TM('t', '3 việc nên sửa trước:\n\n**1. Ngập ngừng nhiều ("um", dừng lâu)** — dùng cụm nối: "Let me think… well,".\nMẫu: "Well, one book I really enjoyed is…"\n**2. Từ vựng lặp lại ("good", "nice")** — thay bằng từ cụ thể.\nMẫu: "It was a gripping story."\n**3. Thiếu chi tiết ở phần giữa** — thêm ai/ở đâu/khi nào.\nMẫu: "I read it last summer, on a long train trip."', { actions: ['shadowing', 'pronunciation'], suggest: ['Cho mình bài tập luyện cụm nối', 'Chấm lại khi mình nói lần nữa'] })]
+  };
+  function cm(m) { return Object.assign({}, m, { actions: m.actions.slice(), suggest: m.suggest.slice() }); }
+  function seedMain() { return [TM('u', 'Mình hay mất điểm Coherence ở Writing Task 2. Làm sao cải thiện?'), cm(REPLY.write)]; }
+  function tuFresh() { return { msgs: seedMain(), ctxMsgs: {}, ctx: null, panel: false, draft: '', busy: false, mode: 'ok', speak: false, dlg: null, focus: false, scroll: false, up: false, hash: null, stoppedOn: false, timer: null }; }
+  var tt = tuFresh();
+  function tuPreview(q, onTutor) {
+    if (!onTutor && q.tutor == null) return;
+    if (tt.hash === location.hash) return; tt.hash = location.hash;
+    var any = ['empty', 'busy', 'stopped', 'quota', 'err', 'noai', 'up', 'clear', 'tutor'].some(function (k) { return q[k] != null; });
+    if (!any) return;
+    var fresh = tuFresh(); tt.msgs = q.empty ? [] : fresh.msgs; tt.mode = 'ok'; tt.busy = false; tt.up = !!q.up; tt.dlg = q.clear ? 'clear' : null; tt.draft = '';
+    if (q.busy) { tt.busy = true; }
+    if (q.stopped) { tt.msgs = tt.msgs.concat([TM('u', 'Cho mình lịch học 4 tuần'), TM('t', 'Mục tiêu band 7.0, còn 42 ngày. Tuần 1 nên tập trung vào:\n\n**•** Reading: làm 2 đề, ghi lại lỗi theo dạng câu hỏi\n**•** Từ vựng: 20 phút mỗi', { stopped: true })]); }
+    if (q.quota === '0') { tt.msgs = tt.msgs.concat([TM('u', 'Cho mình đề Writing Task 2 để luyện', { fail: 'quota' })]); tt.mode = 'quota'; }
+    if (q.err) { tt.msgs = tt.msgs.concat([TM('u', 'Giải thích giúp mình cách dùng "whereas"', { fail: 'err' })]); tt.mode = 'err'; }
+    if (q.noai) tt.mode = 'noai';
+    if (q.tutor) { tt.panel = true; tt.ctx = q.tutor === 'open' ? null : q.tutor; if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = CTX[tt.ctx].map(cm); }
+  }
+  function curMsgs() { return tt.ctx ? (tt.ctxMsgs[tt.ctx] || []) : tt.msgs; }
+  function fmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function actCard(code) {
+    var key = code.split('?')[0], c = ACT_CARD[key]; if (!c) return '';
+    return '<a class="s6-act" href="#/' + c[2] + '"><span class="s6-actic">' + ic(c[1], 18) + '</span><span><b>' + esc(c[0]) + '</b><small>Mở trang này</small></span>' + ic('chev', 16) + '</a>';
+  }
+  function msgHtml(m, i, last) {
+    if (m.r === 'u') {
+      var fail = '';
+      if (m.fail === 'quota') fail = '<div class="s6-fail" role="alert">' + ic('clock', 16) + '<span>Hết lượt AI hôm nay — gửi lại sau 0h</span>' + btn('Gửi lại', { kind: 'out', sm: true, icon: 'refresh', act: 's6:tt-resend', data: { i: i } }) + '</div>';
+      return '<div class="s6-msg u"><div class="s6-b">' + fmt(m.text) + '</div>' + fail + '</div>';
+    }
+    var h = '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">' + fmt(m.text) + (m.stopped ? ' <em class="hint">(đã dừng)</em>' : '') + '</div>';
+    if (!m.stopped) {
+      h += '<div class="s6-tb">' + A.ui.iconBtn('check', 'Hữu ích', { act: 's6:tt-fb', data: { i: i, v: 'up' }, on: m.fb === 'up', size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') +
+        A.ui.iconBtn('x', 'Chưa hữu ích', { act: 's6:tt-fb', data: { i: i, v: 'down' }, on: m.fb === 'down', size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') +
+        A.ui.iconBtn('volume', 'Đọc to', { act: 's6:tt-say', size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') + A.ui.iconBtn('trash', 'Xoá tin', { act: 's6:tt-del', data: { i: i }, size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') + '</div>';
+      if (m.actions.length) h += '<div class="s6-acts">' + m.actions.slice(0, 2).map(actCard).join('') + '</div>';
+      if (last && m.suggest.length) h += '<div class="s6-sugg"><small class="hint">Gợi ý tiếp</small><div class="s6-chips">' + m.suggest.slice(0, 2).map(function (s) { return '<button type="button" class="s6-sg" data-act="s6:tt-sug" data-v="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div></div>';
+    }
+    return h + '</div></div>';
+  }
+  function chatBody() {
+    var ms = curMsgs(), h = '';
+    if (!ms.length && !tt.busy) {
+      h = '<div class="s6-empty"><span class="s6-av big">' + ic('Gia sư AI', 28) + '</span><h2>Chào ' + esc(A.S.user.name) + '! Mình là gia sư IELTS của bạn.</h2><p class="desc">Mục tiêu: band 7.0 · còn 42 ngày</p><div class="s6-chips c">' + TSUG.map(function (s) { return '<button type="button" class="s6-sg" data-act="s6:tt-sug" data-v="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div></div>';
+    } else {
+      ms.forEach(function (m, i) { h += msgHtml(m, i, i === ms.length - 1 && !tt.busy); });
+      if (tt.busy) h += '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">Mình đang xem lại các lỗi gần đây của bạn<span class="s6-caret"></span></div></div></div>';
+      var last = ms[ms.length - 1];
+      if (tt.mode === 'err' && last && last.fail === 'err') h += '<div class="s6-fail err" role="alert">' + ic('alert', 16) + '<span>Chưa trả lời được. Thử lại — lượt AI chưa bị trừ.</span>' + btn('Thử lại', { kind: 'out', sm: true, icon: 'refresh', act: 's6:tt-resend' }) + '</div>';
+    }
+    return h;
+  }
+  function composer() {
+    if (tt.mode === 'noai') return '<div class="s6-comp"><div class="note warn" role="alert">' + ic('alert', 16) + '<span><b>Chưa cấu hình AI.</b> Nhờ quản trị viên bật AI ở Cài đặt → Quản trị.</span></div></div>';
+    return '<div class="s6-comp">' + (tt.up ? '<button type="button" class="s6-down" data-act="s6:tt-down">' + ic('chevd', 14) + 'Tin mới nhất</button>' : '') +
+      '<div class="s6-in"><textarea id="s6-tin" class="inp s6-ta" rows="1" maxlength="2000" placeholder="Hỏi gia sư về IELTS…" aria-label="Hỏi gia sư">' + esc(tt.draft) + '</textarea>' + A.ui.iconBtn('mic', 'Nói thành chữ', { act: 's6:tt-mic' }) +
+      (tt.busy ? '<button type="button" class="s6-send stop" data-act="s6:tt-stop" aria-label="Dừng">' + '<span class="s6-stop"></span></button>' : '<button type="button" class="s6-send" data-act="s6:tt-send" aria-label="Gửi">' + ic('chev', 20) + '</button>') + '</div>' +
+      '<small class="hint s6-cap">Gia sư là AI, có thể sai.</small></div>';
+  }
+  function chatHead(panel) {
+    var ctxLab = { write: 'Đang xem: màn Viết', result: 'Đang xem: kết quả Đọc/Nghe', speak: 'Đang xem: kết quả Nói' }[tt.ctx];
+    return '<header class="s6-ch"><div class="s6-chn"><b>Gia sư AI</b><small class="s6-goal"><i></i>' + (ctxLab || 'Mục tiêu band 7.0') + '</small></div><div class="s6-chb">' +
+      A.ui.iconBtn('volume', 'Tự đọc câu trả lời', { act: 's6:tt-auto', on: tt.speak, size: 18 }) +
+      A.ui.iconBtn('trash', 'Xoá hội thoại', { act: 's6:tt-clear', size: 18 }) + (panel ? A.ui.iconBtn('external', 'Mở trang Gia sư', { act: 's6:tt-page', size: 18 }) + A.ui.iconBtn('x', 'Đóng', { act: 's6:tt-close', size: 18 }) : '') + '</div></header>';
+  }
+  function tutorPage(q) {
+    tuPreview(q, true); tt.ctx = null;
+    return page('<div class="ptitle"><h1>Gia sư AI</h1></div><section class="s6-chat card">' + chatHead(false) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</section>', 's6-tpage');
+  }
+  function tutorPanel() {
+    return '<aside class="s6-panel" role="dialog" aria-label="Gia sư AI">' + chatHead(true) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</aside>';
+  }
+  function tutorFab(r) {
+    var p = r.parts; if (p[0] !== 'ielts' || p[1] === 'tutor' || tt.panel) return '';
+    return '<button type="button" class="s6-fab" data-act="s6:tt-open" data-v="free" aria-label="Mở Gia sư AI">' + ic('Gia sư AI', 24) + '</button>';
+  }
+  function ttPush(m) { curMsgs().push(m); tt.scroll = true; }
+  function ttReplyFor(text) { var t = plain(text); return t.match(/writing|viet|task|essay|coherence/) ? REPLY.write : t.match(/speak|noi|part|phat am/) ? REPLY.speak : t.match(/tu vung|vocab|word/) ? REPLY.vocab : t.match(/ke hoach|lap|plan|lich/) ? REPLY.plan : REPLY.other; }
+  function ttSend(text) {
+    text = (text || '').trim(); if (!text || tt.busy) return;
+    if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = [];
+    ttPush(TM('u', text)); tt.draft = ''; tt.busy = true; tt.focus = true; A.render();
+    if (tt.timer) clearTimeout(tt.timer);
+    tt.timer = setTimeout(function () { tt.timer = null; if (!tt.busy) return; var r = ttReplyFor(text); tt.busy = false; ttPush(Object.assign({}, r, { actions: r.actions.slice(), suggest: r.suggest.slice() })); tt.focus = true; A.render(); }, 1500);
+  }
+  ACTS['tt-open'] = function (el) {
+    var v = el.dataset.v; tt.panel = true; tt.ctx = v === 'free' || !v ? null : v; tt.busy = false;
+    if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = CTX[tt.ctx].map(cm);
+    tt.scroll = true; A.render();
+  };
+  ACTS['tt-close'] = function () { tt.panel = false; A.render(); };
+  ACTS['tt-page'] = function () { tt.panel = false; tt.ctx = null; A.go('/ielts/tutor'); };
+  ACTS['tt-sug'] = function (el) { tt.draft = el.dataset.v; tt.focus = true; A.render(); };
+  ACTS['tt-send'] = function () { var e = A.$('#s6-tin', A.frame); ttSend(e ? e.value : tt.draft); };
+  ACTS['tt-stop'] = function () {
+    if (tt.timer) { clearTimeout(tt.timer); tt.timer = null; }
+    tt.busy = false; ttPush(TM('t', 'Mình đang xem lại các lỗi gần đây của bạn', { stopped: true })); A.render();
+  };
+  ACTS['tt-resend'] = function () { var ms = curMsgs(), last = ms.filter(function (m) { return m.r === 'u'; }).pop(); tt.mode = 'ok'; if (last) { delete last.fail; ms.splice(ms.indexOf(last), 1); ttSend(last.text); } };
+  ACTS['tt-fb'] = function (el) { var m = curMsgs()[+el.dataset.i]; if (m) { m.fb = m.fb === el.dataset.v ? null : el.dataset.v; A.render(); } };
+  ACTS['tt-del'] = function (el) { curMsgs().splice(+el.dataset.i, 1); A.render(); };
+  ACTS['tt-say'] = function () { A.toast('Đang đọc câu trả lời'); };
+  ACTS['tt-auto'] = function () { tt.speak = !tt.speak; A.toast(tt.speak ? 'Tự đọc: bật' : 'Tự đọc: tắt'); A.render(); };
+  ACTS['tt-mic'] = function () { tt.draft = 'Làm sao để nói Part 2 trôi chảy hơn?'; tt.focus = true; A.toast('Đã chuyển giọng nói thành chữ'); A.render(); };
+  ACTS['tt-clear'] = function () { tt.dlg = 'clear'; A.render(); };
+  ACTS['tt-clearok'] = function () { if (tt.ctx) tt.ctxMsgs[tt.ctx] = []; else tt.msgs = []; tt.dlg = null; tt.mode = 'ok'; A.toast('Đã xoá hội thoại'); A.render(); };
+  ACTS['tt-dlgclose'] = function () { tt.dlg = null; A.render(); };
+  ACTS['tt-down'] = function () { tt.up = false; tt.scroll = true; A.render(); };
+  CHANGE['s6-tin'] = function (el) { tt.draft = el.value; };
+  INPUT['s6-tin'] = function (el) { tt.draft = el.value; el.style.height = 'auto'; el.style.height = Math.min(140, el.scrollHeight) + 'px'; };
+  INPUT['key:s6-tin'] = function (el, ev) { if (ev.type === 'keydown' && ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); tt.draft = el.value; ttSend(el.value); } };
+  ROUTES.push(function (p, q) { if (p[0] === 'ielts' && p[1] === 'tutor') return { active: '', title: 'Gia sư AI', sub: true, html: tutorPage(q) }; return null; });
+  OVERLAYS.push(function (r) {
+    if (r.parts[0] !== 'ielts') return '';
+    tuPreview(r.q, r.parts[1] === 'tutor');
+    var h = tutorFab(r);
+    if (r.parts[1] !== 'tutor' && tt.panel) h += tutorPanel();
+    if (tt.dlg === 'clear' && (tt.panel || r.parts[1] === 'tutor')) h += dlg('Xoá hội thoại?', '<p>Các tin nhắn trong hội thoại này sẽ bị xoá. Gia sư vẫn nhớ mục tiêu và lỗi của bạn.</p><div class="s6-btns">' + btn('Xoá hội thoại', { kind: 'dng', icon: 'trash', act: 's6:tt-clearok' }) + btn('Giữ lại', { kind: 'out', act: 's6:tt-dlgclose' }) + '</div>', { close: 'tt-dlgclose', closeLabel: 'Đóng' });
+    return h;
+  });
+  AFTERS.push(function (api) {
+    var fr = api.frame, ta = A.$('#s6-tin', fr);
+    if (ta && tt.focus) { tt.focus = false; ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    if (tt.scroll) { tt.scroll = false; var box = A.$('.s6-panel .s6-msgs', fr); if (box) box.scrollTop = box.scrollHeight; else { var sc = A.$('.scroll', fr); if (sc && /tutor/.test(location.hash)) sc.scrollTop = sc.scrollHeight; } }
+    var pb = A.$('.s6-panel .s6-msgs', fr); if (pb && !tt.scrollInit) { tt.scrollInit = true; pb.scrollTop = pb.scrollHeight; }
+    if (!pb) tt.scrollInit = false;
+  });
+  RESETS.push(function () { if (tt.timer) clearTimeout(tt.timer); tt = tuFresh(); });
+  SCREENS.push(
+    ['#/ielts/tutor', 'Gia sư · trang (có hội thoại)'], ['#/ielts/tutor?empty=1', 'Gia sư · trống, 5 gợi ý'], ['#/ielts/tutor?busy=1', 'Gia sư · đang trả lời'], ['#/ielts/tutor?stopped=1', 'Gia sư · đã dừng'], ['#/ielts/tutor?quota=0', 'Gia sư · hết lượt AI'],
+    ['#/ielts/tutor?err=1', 'Gia sư · lỗi, thử lại'], ['#/ielts/tutor?noai=1', 'Gia sư · chưa cấu hình AI'], ['#/ielts/tutor?up=1', 'Gia sư · cuộn lên, Tin mới nhất'], ['#/ielts/tutor?clear=1', 'Gia sư · hỏi xoá hội thoại'],
+    ['#/ielts/dashboard?tutor=open&empty=1', 'Panel nổi · trống'], ['#/ielts/dashboard?tutor=open', 'Panel nổi · hội thoại chính'], ['#/ielts/dashboard?tutor=write', 'Panel ngữ cảnh · màn Viết'], ['#/ielts/dashboard?tutor=result', 'Panel ngữ cảnh · kết quả Đọc/Nghe'], ['#/ielts/dashboard?tutor=speak', 'Panel ngữ cảnh · kết quả Nói'], ['#/ielts/plan?busy=1&tutor=open', 'Panel nổi · đang trả lời']
+  );
   // @@MORE
 
   // ═══ Đăng ký ═══
