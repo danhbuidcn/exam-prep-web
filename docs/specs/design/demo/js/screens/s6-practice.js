@@ -6,7 +6,7 @@
   'use strict';
   var ID = 's6-practice', A = null;
   var ROUTES = [], ACTS = {}, SCREENS = [], OVERLAYS = [], AFTERS = [], RESETS = [];
-  var ui = { sh: null, shHash: null, pr: null, prHash: null };
+  var ui = { sh: null, shHash: null, pr: null, prHash: null, ls: null, lsHash: null };
   var store = function () { return A.store(ID); };
 
   // ═══ Hàm dùng chung ═══
@@ -603,6 +603,206 @@
     ['#/ielts/tutor', 'Gia sư · trang (có hội thoại)'], ['#/ielts/tutor?empty=1', 'Gia sư · trống, 5 gợi ý'], ['#/ielts/tutor?busy=1', 'Gia sư · đang trả lời'], ['#/ielts/tutor?stopped=1', 'Gia sư · đã dừng'], ['#/ielts/tutor?quota=0', 'Gia sư · hết lượt AI'],
     ['#/ielts/tutor?err=1', 'Gia sư · lỗi, thử lại'], ['#/ielts/tutor?noai=1', 'Gia sư · chưa cấu hình AI'], ['#/ielts/tutor?up=1', 'Gia sư · cuộn lên, Tin mới nhất'], ['#/ielts/tutor?clear=1', 'Gia sư · hỏi xoá hội thoại'],
     ['#/ielts/dashboard?tutor=open&empty=1', 'Panel nổi · trống'], ['#/ielts/dashboard?tutor=open', 'Panel nổi · hội thoại chính'], ['#/ielts/dashboard?tutor=write', 'Panel ngữ cảnh · màn Viết'], ['#/ielts/dashboard?tutor=result', 'Panel ngữ cảnh · kết quả Đọc/Nghe'], ['#/ielts/dashboard?tutor=speak', 'Panel ngữ cảnh · kết quả Nói'], ['#/ielts/plan?busy=1&tutor=open', 'Panel nổi · đang trả lời']
+  );
+  // ═══════════════════════════════════════════════════════════════════
+  // F5 · Bài học dạng chat  /ielts/lessons[?tab=w2|a1|g1|speaking|reading|listening&criterion=coherence|lexical|fluency] · /ielts/lessons/<mã>
+  //   danh sách: state=loading|error · empty=1 (tab chưa có bài)
+  //   bài học: step=<0..7> (đang ở bước; bước trước coi như xong) · ex=wrong1|wrong2|ok|wait|quota|err (trạng thái bài tập hiện tại) · ask=1 (hỏi thêm) · outline=1 (dàn bài, màn nhỏ) · done=1 (tổng kết)
+  // ═══════════════════════════════════════════════════════════════════
+  var LTAB = [['w2', 'Writing Task 2', 'writing'], ['a1', 'Academic Task 1', 'writing'], ['g1', 'General Task 1', 'writing'], ['speaking', 'Speaking', 'speaking'], ['reading', 'Reading', 'mock-tests'], ['listening', 'Listening', 'mock-tests']];
+  var CRIT = { coherence: 'Coherence & Cohesion', lexical: 'Lexical Resource', fluency: 'Fluency & Coherence' };
+  function LS(code, tab, name, desc, lv, min, state, crit) { return { code: code, tab: tab, name: name, desc: desc, lv: lv, min: min, state: state, crit: crit || null }; }
+  var LESSONS = [
+    LS('w2-intro', 'w2', 'Mở bài Task 2: paraphrase đề', 'Biến đề bài thành câu mở bài rõ quan điểm, không chép lại đề.', 'Nền tảng', 15, 'doing'),
+    LS('w2-body', 'w2', 'Đoạn thân bài chắc ý', 'Một ý chính, một ví dụ, một câu chốt cho mỗi đoạn.', 'Nền tảng', 18, 'done'),
+    LS('w2-coherence', 'w2', 'Mạch lạc trong Task 2', 'Nối ý giữa các câu và các đoạn bằng liên từ đúng quan hệ.', 'Chuyên sâu', 20, 'new', 'coherence'),
+    LS('w2-vocab', 'w2', 'Từ học thuật thay từ quen', 'Thay "good", "bad", "big" bằng từ chính xác hơn.', 'Chuyên sâu', 20, 'new', 'lexical'),
+    LS('a1-trend', 'a1', 'Mô tả xu hướng biểu đồ đường', 'Dùng động từ và trạng từ chỉ tăng, giảm, giữ nguyên.', 'Nền tảng', 16, 'new'),
+    LS('a1-overview', 'a1', 'Viết đoạn Overview', 'Chọn 2–3 đặc điểm nổi bật nhất để tóm tắt.', 'Chuyên sâu', 18, 'new'),
+    LS('g1-tone', 'g1', 'Giọng văn thư trang trọng và thân mật', 'Chọn giọng văn đúng người nhận, đủ 3 ý của đề.', 'Nền tảng', 15, 'new'),
+    LS('sp-p2', 'speaking', 'Part 2: khung nói 1–2 phút', 'Mở, giữa, kết — đủ ý mà không cần học thuộc.', 'Nền tảng', 15, 'new', 'fluency'),
+    LS('sp-link', 'speaking', 'Cụm nối tự nhiên khi nói', 'Những cụm giúp bạn nối ý và câu giờ để nghĩ.', 'Chuyên sâu', 15, 'new', 'coherence'),
+    LS('rd-tfng', 'reading', 'True / False / Not Given', 'Phân biệt False và Not Given bằng 3 bước.', 'Nền tảng', 18, 'new'),
+    LS('ls-map', 'listening', 'Dạng bản đồ trong Listening', 'Theo dõi hướng đi và vị trí qua từ chỉ phương hướng.', 'Chuyên sâu', 17, 'new')
+  ];
+  function lsState(x) { var d = store().get('lsdone', []); return d.indexOf(x.code) >= 0 ? 'done' : x.state; }
+  function lsCard(x) {
+    var st = lsState(x), tabName = LTAB.filter(function (t) { return t[0] === x.tab; })[0][1];
+    var stChip = st === 'done' ? chip('Đã xong', 'ok') : st === 'doing' ? chip('Đang học · Phần 2/3', 'warn') : chip('Chưa học', 'mut');
+    var go = st === 'done' ? btn('Học lại', { kind: 'out', sm: true, icon: 'redo', act: 's6:ls-redo', data: { code: x.code } }) : btn(st === 'doing' ? 'Học tiếp' : 'Bắt đầu học', { kind: 'pri', sm: true, href: url('lessons/' + x.code) });
+    return '<article class="card s6-lc"><div class="cbody" style="padding-top:16px"><div class="s6-lh"><b>' + esc(x.name) + '</b>' + stChip + '</div><p class="desc">' + esc(x.desc) + '</p><div class="s6-chips">' + chip(x.lv, x.lv === 'Nền tảng' ? '' : 'sk-r') + chip(tabName, 'mut') + chip(x.min + ' phút', 'mut') + '</div><div class="s6-btns">' + go + '</div></div></article>';
+  }
+  function lsList(q) {
+    var tab = q.tab || 'w2', crit = q.criterion, list = LESSONS.filter(function (x) { return crit ? x.crit === crit : x.tab === tab; }), tinfo = LTAB.filter(function (t) { return t[0] === tab; })[0] || LTAB[0];
+    if (q.empty === '1' && !crit) list = [];
+    var doing = LESSONS.filter(function (x) { return lsState(x) === 'doing'; })[0];
+    var cont = doing && !crit ? '<div class="s6-need card"><span class="s6-nic">' + ic('bookopen', 22) + '</span><div class="s6-nt"><small>Tiếp tục chỗ bạn dừng</small><b>' + esc(doing.name) + '</b><span class="hint">Phần 2/3</span></div>' + btn('Học tiếp', { kind: 'pri', sm: true, act: 's6:ls-continue', href: url('lessons/' + doing.code, { step: 3 }), data: { code: doing.code } }) + '</div>' : '';
+    var tabs = '<div class="s6-scr"><span class="seg s6-tabs" role="tablist">' + LTAB.map(function (t) { return '<a class="segb' + (t[0] === tab && !crit ? ' on' : '') + '" role="tab" aria-selected="' + (t[0] === tab && !crit) + '" href="' + url('lessons', { tab: t[0] }) + '">' + t[1] + '</a>'; }).join('') + '</span></div>';
+    var banner = crit ? '<div class="note info">' + ic('target', 16) + '<span>Bài cho tiêu chí <b>' + esc(CRIT[crit] || crit) + '</b></span>' + btn('Bỏ lọc', { kind: 'out', sm: true, href: url('lessons') }) + '</div>' : '';
+    var body = list.length ? '<div class="s6-lgrid">' + list.map(lsCard).join('') + '</div>' + (crit ? '' : '<p class="s6-after">Học xong rồi — <a class="lnk" href="' + url(tinfo[2]) + '">thử một đề ' + (tinfo[0] === 'speaking' ? 'Speaking' : tinfo[0] === 'reading' ? 'Reading' : tinfo[0] === 'listening' ? 'Listening' : 'Writing') + ' →</a></p>')
+      : A.ui.empty({ icon: 'bookopen', title: 'Chưa có bài học cho phần này', desc: 'Bài mới sẽ được thêm sớm.', action: btn('Xem phần khác', { kind: 'out', href: url('lessons') }) });
+    return page(title('Bài học', 'Mỗi bài là một cuộc trò chuyện, gia sư dạy bạn từng phần.') + state(q, cont + tabs + banner + body));
+  }
+  // — Kịch bản bài học mẫu —
+  var PARTS = ['Hiểu đề', 'Viết câu mở bài', 'Kiểm tra nhanh'];
+  var STEPS = [
+    { p: 0, k: 'intro' },
+    { p: 0, k: 'teach', t: 'Một đề Task 2 thường có hai phần: **chủ đề** và **câu hỏi**. Câu mở bài tốt là paraphrase chủ đề rồi trả lời câu hỏi.\n\nVí dụ đề: "Many people think homework should be banned." → "It is argued by many that students should no longer be given homework."', more: ['Paraphrase nghĩa là diễn đạt lại cùng một ý bằng từ và cấu trúc khác, không thêm hay bớt ý.', 'Ví dụ khác: "Public transport should be free." → "It has been suggested that buses and trains ought to cost nothing."'] },
+    { p: 0, k: 'choice', t: 'Câu nào paraphrase tốt nhất cho: "Many people believe that cities are too crowded"?', opts: ['Many people believe cities are too crowded.', 'A large number of individuals feel that urban areas are overpopulated.', 'Cities are crowded.'], ans: 1, hint: 'Gợi ý: đáp án đúng đổi từ chính và cấu trúc nhưng vẫn giữ nguyên nghĩa.', why: 'Đáp án B đổi "many people → a large number of individuals", "cities → urban areas", "crowded → overpopulated".' },
+    { p: 1, k: 'teach', t: 'Bước 2: câu mở bài = paraphrase + quan điểm.\n\nCông thức: **It is argued that … ; I strongly agree/disagree because …**\n\nBạn hãy làm vài bài tập nhỏ để quen từ ngữ học thuật.' },
+    { p: 1, k: 'short', t: 'Gõ một từ đồng nghĩa học thuật của "important".', ok: ['significant', 'essential', 'vital', 'crucial', 'key', 'major'], hint: 'Gợi ý: bắt đầu bằng chữ "s" hoặc "c".', why: 'Đáp án gợi ý: significant (cũng nhận essential, vital, crucial, key, major).' },
+    { p: 1, k: 'dict', t: 'Nghe câu rồi gõ lại đúng từng từ.', sent: 'Many people believe that cities are too crowded.', hint: 'Gợi ý: nghe lại chậm hơn, chú ý "too crowded".', why: 'Câu đúng: "Many people believe that cities are too crowded."' },
+    { p: 2, k: 'open', t: 'Viết 1–3 câu mở bài cho đề: "Some people think remote work is better than working in an office." Nhớ nêu quan điểm.', okfb: 'Câu mở bài đã paraphrase tốt và nêu rõ quan điểm.', badfb: 'Bạn đã paraphrase tốt nhưng chưa nêu quan điểm. Thêm một câu: "I strongly believe that…"', better: 'It is often argued that employees are more productive when they work from home. I strongly agree with this view because it saves time and improves focus.' }
+  ];
+  function lsInit(q, code) {
+    var x = LESSONS.filter(function (l) { return l.code === code; })[0] || LESSONS[0], step = q.done ? STEPS.length : Math.max(0, Math.min(STEPS.length - 1, +q.step || 0));
+    var o = { code: x.code, step: step, ans: {}, extra: {}, free: q.ask ? [{ u: 'Paraphrase khác gì với đổi vài từ?', t: 'Paraphrase đổi cả từ và cấu trúc câu nhưng giữ nguyên nghĩa. Chỉ thay vài từ đơn lẻ dễ bị coi là chép lại. Đây chỉ là giải thích thêm, không đổi tiến độ bài.' }] : [], outline: !!q.outline, busy: false, draft: '', first: 0 };
+    for (var i = 0; i < Math.min(step, STEPS.length); i++) { var s = STEPS[i]; if (s.k === 'choice' || s.k === 'short' || s.k === 'dict' || s.k === 'open') { o.ans[i] = { st: 'ok', val: s.k === 'choice' ? s.ans : s.k === 'short' ? 'significant' : s.k === 'dict' ? s.sent : 'I strongly agree because it saves time.', tries: i === 4 ? 2 : 1, fb: s.k === 'open' ? s.okfb : null }; if (o.ans[i].tries === 1) o.first++; } }
+    var ex = q.ex, cur = STEPS[step];
+    if (ex && cur && cur.k !== 'intro' && cur.k !== 'teach') {
+      var a = { st: 'none', val: '', tries: 0 };
+      if (cur.k === 'choice') a.val = ex === 'ok' ? cur.ans : 0;
+      if (cur.k === 'short') a.val = ex === 'ok' ? 'significant' : 'urgent';
+      if (cur.k === 'dict') a.val = ex === 'ok' ? cur.sent : 'many people believe cities are crowded';
+      if (cur.k === 'open') a.val = 'I think remote work is good because people save time and money.';
+      if (ex === 'ok') { a.st = 'ok'; a.tries = 1; if (cur.k === 'open') a.fb = cur.okfb; }
+      else if (ex === 'wrong1') { a.st = 'hint'; a.tries = 1; }
+      else if (ex === 'wrong2') { a.st = 'reveal'; a.tries = 2; }
+      else if (ex === 'wait') { a.st = 'wait'; a.tries = 1; }
+      else if (ex === 'quota') { a.st = 'quota'; a.tries = 1; }
+      else if (ex === 'err') { a.st = 'err'; a.tries = 1; }
+      o.ans[step] = a;
+    }
+    return o;
+  }
+  function lsShape(x) { return x; }
+  function lsPct() { var o = ui.ls, partNow = o.step >= STEPS.length ? 3 : STEPS[o.step].p; return Math.round(((o.step >= STEPS.length ? STEPS.length : o.step) / STEPS.length) * 100); }
+  function lsOutline(x, o) {
+    var pn = o.step >= STEPS.length ? 3 : STEPS[o.step].p;
+    return '<div class="s6-ol"><b>Dàn bài</b><div><small class="hint">Mục tiêu</small><ul class="s6-goals"><li>Nhận ra 2 phần của đề Task 2</li><li>Paraphrase đề thành câu mở bài</li><li>Nêu quan điểm rõ ràng</li></ul></div><div><small class="hint">Các phần</small><ol class="s6-pl">' +
+      PARTS.map(function (n, i) { var st = i < pn ? 'done' : i === pn ? 'cur' : 'todo'; return '<li class="' + st + '"><span class="s6-pi2">' + (st === 'done' ? ic('check', 14) : st === 'todo' ? ic('lock', 14) : i + 1) + '</span><span>' + n + '</span></li>'; }).join('') + '</ol></div>' +
+      '<div class="s6-know"><small class="hint">Gia sư biết gì về bạn</small><p>Mục tiêu band 7.0 · hiện band 6.0. Hay mất điểm Coherence; lỗi lặp: mạo từ.</p></div></div>';
+  }
+  function exArea(i, s, a, cur) {
+    a = a || { st: 'none', val: '', tries: 0 };
+    var done = a.st === 'ok' || a.st === 'reveal', h = '';
+    if (s.k === 'choice') {
+      h = '<div class="s6-chips col">' + s.opts.map(function (o, k) { var on = a.val === k && a.st !== 'none'; return '<button type="button" class="s6-sg s6-opt' + (on ? (a.st === 'ok' || (a.st === 'reveal' && k === s.ans) ? ' ok' : ' no') : (a.st === 'reveal' && k === s.ans ? ' ok' : '')) + '" data-act="s6:ls-pick" data-v="' + k + '"' + (done || !cur ? ' disabled' : '') + '><b>' + 'ABC'[k] + '.</b> ' + esc(o) + '</button>'; }).join('') + '</div>';
+    } else if (s.k === 'short' || s.k === 'dict') {
+      h = (s.k === 'dict' ? '<div class="s6-btns">' + btn('Nghe câu', { kind: 'out', sm: true, icon: 'volume', act: 's6:ls-say' }) + btn('Nghe chậm', { kind: 'ghost', sm: true, act: 's6:ls-say' }) + '</div>' : '') +
+        '<div class="s6-ans"><input class="inp" id="s6-lsin" type="text" autocomplete="off" placeholder="' + (s.k === 'short' ? 'Gõ câu trả lời…' : 'Gõ lại câu bạn nghe…') + '" value="' + esc(done || a.st === 'hint' ? a.val : '') + '"' + (done || !cur ? ' disabled' : '') + ' aria-label="Câu trả lời">' + (done || !cur ? '' : btn('Kiểm tra', { kind: 'pri', act: 's6:ls-check' })) + '</div>';
+    } else if (s.k === 'open') {
+      h = '<textarea class="inp s6-lta" id="s6-lsin" rows="3" placeholder="Viết 1–3 câu…" aria-label="Câu trả lời"' + (a.st === 'ok' || a.st === 'wait' || !cur ? ' disabled' : '') + '>' + esc(a.val) + '</textarea>' + (a.st === 'ok' || a.st === 'wait' || !cur ? '' : '<div class="s6-btns">' + btn('Gửi cho gia sư chấm', { kind: 'pri', icon: 'sparkles', act: 's6:ls-check' }) + '</div>');
+    }
+    var fb = '';
+    if (a.st === 'ok') fb = '<div class="s6-fb ok">' + ic('check', 16) + '<span>' + (s.k === 'open' ? esc(a.fb || s.okfb) : (a.tries === 1 ? 'Chính xác!' : 'Đúng rồi.') + ' ' + esc(s.why || '')) + '</span></div>' + (s.k === 'open' && a.fb === s.badfb ? '<div class="s6-fb info">' + ic('sparkles', 16) + '<span><b>Bản gợi ý:</b> ' + esc(s.better) + '</span></div>' : '');
+    if (a.st === 'ok' && s.k === 'open' && a.fb === s.okfb) fb += '<div class="s6-fb info">' + ic('sparkles', 16) + '<span><b>Bản gợi ý:</b> ' + esc(s.better) + '</span></div>';
+    if (a.st === 'hint') fb = '<div class="s6-fb warn">' + ic('alert', 16) + '<span>Chưa đúng. ' + esc(s.hint) + ' Thử lại một lần nữa.</span></div>';
+    if (a.st === 'reveal') fb = '<div class="s6-fb info">' + ic('info', 16) + '<span>Chưa đúng lần nữa. ' + esc(s.why) + ' Mình đi tiếp nhé.</span></div>';
+    if (a.st === 'wait') fb = '<div class="s6-fb info" role="status">' + ic('sparkles', 16) + '<span>Gia sư đang đọc bài của bạn<span class="s6-caret"></span></span></div>';
+    if (a.st === 'quota') fb = '<div class="s6-fb warn" role="alert">' + ic('clock', 16) + '<span>Hết lượt AI hôm nay — bài tập này sẽ chấm sau 0h.</span>' + btn('Bỏ qua bước này', { kind: 'out', sm: true, act: 's6:ls-skipopen' }) + '</div>';
+    if (a.st === 'err') fb = '<div class="s6-fb err" role="alert">' + ic('alert', 16) + '<span>Chưa chấm được. Thử lại — lượt AI chưa bị trừ.</span>' + btn('Thử lại', { kind: 'out', sm: true, icon: 'refresh', act: 's6:ls-check' }) + '</div>';
+    return '<div class="s6-ex">' + h + fb + '</div>';
+  }
+  function lsChat(x, o) {
+    var h = '';
+    STEPS.forEach(function (s, i) {
+      if (i > o.step) return;
+      var cur = i === o.step, a = o.ans[i];
+      if (s.k === 'intro') {
+        h += '<div class="card s6-intro"><div class="cbody" style="padding-top:16px"><b>Học xong bài này bạn sẽ:</b><ul class="s6-goals"><li>Nhận ra 2 phần của đề Task 2</li><li>Paraphrase đề thành câu mở bài</li><li>Nêu quan điểm rõ ràng</li></ul><p class="hint">' + x.min + ' phút · 3 phần</p></div></div>';
+        if (cur) h += '<div class="s6-chips">' + chip('Gia sư sẽ dạy từng phần', 'mut') + '</div><div class="s6-chips"><button type="button" class="s6-sg pri" data-act="s6:ls-next">Bắt đầu</button></div>';
+        return;
+      }
+      if (i > 0 && STEPS[i - 1].p !== s.p && (STEPS[i - 1].k !== 'intro')) h += '<div class="s6-ptag"><span>Phần ' + (s.p + 1) + ' · ' + PARTS[s.p] + '</span></div>';
+      if (i === 1) h += '<div class="s6-ptag"><span>Phần 1 · ' + PARTS[0] + '</span></div>';
+      h += '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">' + fmt(s.t) + '</div>';
+      if (s.k === 'dict' || s.k === 'choice' || s.k === 'short' || s.k === 'open') h += exArea(i, s, a, cur);
+      h += '</div></div>';
+      (o.extra[i] || []).forEach(function (t) { h += '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">' + fmt(t) + '</div></div></div>'; });
+      var fin = s.k === 'teach' || (a && (a.st === 'ok' || a.st === 'reveal'));
+      if (cur && fin) {
+        var nextPart = STEPS[i + 1] && STEPS[i + 1].p !== s.p;
+        h += '<div class="s6-chips">' + (s.k === 'teach' ? '<button type="button" class="s6-sg pri" data-act="s6:ls-next">Mình sẵn sàng</button><button type="button" class="s6-sg" data-act="s6:ls-more">Giải thích thêm</button><button type="button" class="s6-sg" data-act="s6:ls-more">Cho ví dụ khác</button>' : '') +
+          (s.k !== 'teach' ? '<button type="button" class="s6-sg pri" data-act="s6:ls-next">' + (i === STEPS.length - 1 ? 'Xem tổng kết' : nextPart ? 'Sang phần tiếp' : 'Tiếp tục') + '</button><button type="button" class="s6-sg" data-act="s6:ls-more">Cho ví dụ khác</button>' : '') + '</div>';
+      }
+    });
+    o.free.forEach(function (f) { h += '<div class="s6-msg u"><div class="s6-b">' + esc(f.u) + '</div></div><div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">' + esc(f.t) + '</div></div></div>'; });
+    if (o.busy) h += '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">Gia sư đang trả lời<span class="s6-caret"></span></div></div></div>';
+    return h;
+  }
+  function lsScreen(q, code) {
+    if (ui.lsHash !== location.hash || !ui.ls) { ui.ls = lsInit(q, code); ui.lsHash = location.hash; }
+    var o = ui.ls, x = LESSONS.filter(function (l) { return l.code === code; })[0] || LESSONS[0], over = o.step >= STEPS.length;
+    var pn = over ? 2 : STEPS[o.step].p, pTitle = over ? 'Tổng kết' : (STEPS[o.step].k === 'intro' ? 'Mở đầu' : PARTS[pn]);
+    var top = '<header class="ex-top"><a class="ex-back" href="' + url('lessons') + '">' + ic('chevl', 18) + '<span>Bài học</span></a><span class="ex-title">Gia sư AI · ' + esc(x.name) + '</span><span class="ex-sp"></span><span class="chip s6-pchip">' + (over ? 'Xong bài' : (STEPS[o.step].k === 'intro' ? 'Mở đầu' : 'Phần ' + (pn + 1) + ' · ' + PARTS[pn])) + '</span><button type="button" class="ibtn s6-olbtn" data-act="s6:ls-outline" aria-label="Dàn bài">' + ic('list', 20) + '</button></header>';
+    var qrow = '<div class="ex-q"><span class="ex-cnt">' + (over ? 'Hoàn thành' : 'Phần ' + (pn + 1) + '/3') + '</span>' + A.ui.bar(lsPct()) + '</div>';
+    var main;
+    if (over) {
+      main = '<div class="card s6-sum"><div class="cbody" style="padding-top:24px">' + ic('party', 40) + '<h2>Hoàn thành bài!</h2><p class="desc">' + x.name + '</p><div class="s6-sumrow"><span><b class="num">' + o.first + ' / 4</b><small class="hint">câu đúng ngay lần đầu</small></span><span><b class="num">+30 XP</b><small class="hint">lần học đầu tiên</small></span></div><div class="s6-btns s6-btnrow">' +
+        btn('Bài tiếp theo', { kind: 'pri', icon: 'chev', act: 's6:ls-finish' }) + btn('Luyện đề', { kind: 'out', href: url('writing') }) + '</div></div></div>';
+    } else main = '<div class="s6-chatcol">' + lsChat(x, o) + '</div>';
+    var comp = over ? '' : '<div class="s6-lcomp"><div class="s6-in"><input class="inp" id="s6-lask" type="text" autocomplete="off" placeholder="Hỏi thêm về bài này…" value="' + esc(o.draft) + '" aria-label="Hỏi thêm về bài này">' + '<button type="button" class="s6-send" data-act="s6:ls-ask" aria-label="Gửi">' + ic('chev', 20) + '</button></div></div>';
+    return '<div class="exf s6-lesson">' + top + qrow + '<div class="ex-body s6-lbody"><div class="s6-lw"><div class="s6-lmain">' + main + comp + '</div><aside class="s6-lside" aria-label="Dàn bài">' + lsOutline(x, o) + '</aside></div></div></div>';
+  }
+  function lsAdvance() { var o = ui.ls; o.step++; if (o.step >= STEPS.length) { var d = store().get('lsdone', []); if (d.indexOf(o.code) < 0) { d.push(o.code); store().set('lsdone', d); } } o.scroll = true; A.render(); }
+  ACTS['ls-next'] = function () { lsAdvance(); };
+  ACTS['ls-more'] = function () { var o = ui.ls, s = STEPS[o.step], m = (s.more || ['Ví dụ khác: "Some people think that museums should be free." → "It is sometimes claimed that entry to museums ought to cost nothing."']); o.extra[o.step] = (o.extra[o.step] || []).concat([m[(o.extra[o.step] || []).length % m.length]]); A.render(); };
+  ACTS['ls-pick'] = function (el) {
+    var o = ui.ls, s = STEPS[o.step], a = o.ans[o.step] = o.ans[o.step] || { st: 'none', val: '', tries: 0 };
+    if (a.st === 'ok' || a.st === 'reveal') return; a.val = +el.dataset.v; a.tries++;
+    if (a.val === s.ans) { a.st = 'ok'; if (a.tries === 1) o.first++; } else a.st = a.tries >= 2 ? 'reveal' : 'hint';
+    A.render();
+  };
+  ACTS['ls-check'] = function () {
+    var o = ui.ls, s = STEPS[o.step], a = o.ans[o.step] = o.ans[o.step] || { st: 'none', val: '', tries: 0 }, e = A.$('#s6-lsin', A.frame), v = e ? e.value : '';
+    if (!v.trim()) return A.toast('Hãy nhập câu trả lời trước', null, 'err');
+    a.val = v; a.tries++; var ok = false;
+    if (s.k === 'short') ok = s.ok.indexOf(v.trim().toLowerCase().replace(/[^a-z' ]/g, '')) >= 0;
+    else if (s.k === 'dict') ok = grade(s.sent, v).pct >= 90;
+    else if (s.k === 'open') {
+      if (wc(v) < 3) { a.tries--; return A.toast('Viết ít nhất một câu', null, 'err'); }
+      a.st = 'wait'; A.render();
+      return setTimeout(function () { if (!ui.ls) return; a.st = 'ok'; a.fb = /agree|disagree|believe|think|argue|view|opinion/i.test(v) ? s.okfb : s.badfb; if (a.fb === s.okfb && a.tries === 1) o.first++; A.render(); }, 1300);
+    }
+    if (ok) { a.st = 'ok'; if (a.tries === 1) o.first++; } else a.st = a.tries >= 2 ? 'reveal' : 'hint';
+    A.render();
+  };
+  ACTS['ls-skipopen'] = function () { var o = ui.ls; o.ans[o.step].st = 'reveal'; lsAdvance(); };
+  ACTS['ls-say'] = function () { A.toast('Đang phát câu mẫu'); };
+  ACTS['ls-outline'] = function () { ui.ls.outline = !ui.ls.outline; A.render(); };
+  ACTS['ls-outclose'] = function () { ui.ls.outline = false; A.render(); };
+  ACTS['ls-ask'] = function () {
+    var o = ui.ls, e = A.$('#s6-lask', A.frame), v = e ? e.value.trim() : o.draft.trim(); if (!v || o.busy) return;
+    o.free.push({ u: v, t: '' }); o.draft = ''; o.busy = true; o.scroll = true; var f = o.free[o.free.length - 1]; A.render();
+    setTimeout(function () { if (!ui.ls) return; f.t = 'Câu hỏi hay! Trong phần này, hãy giữ nguyên nghĩa của đề và đổi từ khoá cùng cấu trúc câu. Đây là giải thích thêm, không đổi tiến độ bài (mỗi câu hỏi dùng 1 lượt AI).'; o.busy = false; o.scroll = true; A.render(); }, 1200);
+  };
+  ACTS['ls-finish'] = function () { A.go('/ielts/lessons/w2-coherence'); };
+  ACTS['ls-redo'] = function (el) { var d = store().get('lsdone', []).filter(function (c) { return c !== el.dataset.code; }); store().set('lsdone', d); A.toast('Đã xoá tiến độ bài này', 'XP đã nhận vẫn được giữ'); A.go('/ielts/lessons/' + el.dataset.code); };
+  ACTS['ls-continue'] = function (el) { A.go('/ielts/lessons/' + el.dataset.code + '?step=3'); };
+  INPUT['s6-lask'] = function (el) { if (ui.ls) ui.ls.draft = el.value; };
+  INPUT['key:s6-lask'] = function (el, ev) { if (ev.type === 'keydown' && ev.key === 'Enter') { ev.preventDefault(); if (ui.ls) ui.ls.draft = el.value; ACTS['ls-ask'](); } };
+  INPUT['key:s6-lsin'] = function (el, ev) { if (ev.type === 'keydown' && ev.key === 'Enter' && el.tagName === 'INPUT') { ev.preventDefault(); ACTS['ls-check'](); } };
+  ROUTES.push(function (p, q) {
+    if (p[0] !== 'ielts' || p[1] !== 'lessons') return null;
+    if (p[2]) return { full: true, html: state(q, lsScreen(q, p[2])) };
+    return { active: 'lessons', html: lsList(q) };
+  });
+  OVERLAYS.push(function (r) {
+    if (r.parts[1] !== 'lessons' || !r.parts[2] || !ui.ls || !ui.ls.outline) return '';
+    var x = LESSONS.filter(function (l) { return l.code === r.parts[2]; })[0] || LESSONS[0];
+    return dlg('Dàn bài', lsOutline(x, ui.ls), { close: 'ls-outclose', closeLabel: 'Đóng' });
+  });
+  AFTERS.push(function (api) {
+    if (ui.ls && !/lessons\/./.test(location.hash)) { ui.ls = null; ui.lsHash = null; }
+    if (ui.ls && ui.ls.scroll) { ui.ls.scroll = false; var b = A.$('.s6-lbody', api.frame); if (b) b.scrollTop = b.scrollHeight; }
+  });
+  RESETS.push(function () { ui.ls = null; ui.lsHash = null; });
+  SCREENS.push(
+    ['#/ielts/lessons', 'Bài học · danh sách (Writing Task 2)'], ['#/ielts/lessons?tab=speaking', 'Bài học · tab Speaking'], ['#/ielts/lessons?tab=listening&empty=1', 'Bài học · tab rỗng'], ['#/ielts/lessons?criterion=coherence', 'Bài học · lọc theo tiêu chí'], ['#/ielts/lessons?state=loading', 'Bài học · đang tải'], ['#/ielts/lessons?state=error', 'Bài học · lỗi tải'],
+    ['#/ielts/lessons/w2-intro?step=0', 'Bài học · thẻ mở đầu'], ['#/ielts/lessons/w2-intro?step=1', 'Bài học · phần dạy'], ['#/ielts/lessons/w2-intro?step=2', 'Bài tập · chọn đáp án'], ['#/ielts/lessons/w2-intro?step=2&ex=wrong1', 'Bài tập · sai lần 1 (gợi ý)'], ['#/ielts/lessons/w2-intro?step=2&ex=wrong2', 'Bài tập · sai lần 2 (hiện đáp án)'], ['#/ielts/lessons/w2-intro?step=2&ex=ok', 'Bài tập · đúng'],
+    ['#/ielts/lessons/w2-intro?step=4', 'Bài tập · gõ câu ngắn'], ['#/ielts/lessons/w2-intro?step=5', 'Bài tập · nghe và gõ lại'], ['#/ielts/lessons/w2-intro?step=6', 'Bài tập · viết mở (AI chấm)'], ['#/ielts/lessons/w2-intro?step=6&ex=wait', 'Bài tập mở · đang chấm'], ['#/ielts/lessons/w2-intro?step=6&ex=ok', 'Bài tập mở · phản hồi'],
+    ['#/ielts/lessons/w2-intro?step=6&ex=quota', 'Bài tập mở · hết lượt AI'], ['#/ielts/lessons/w2-intro?step=6&ex=err', 'Bài tập mở · lỗi'], ['#/ielts/lessons/w2-intro?step=3&ask=1', 'Bài học · hỏi thêm'], ['#/ielts/lessons/w2-intro?step=3&outline=1', 'Bài học · dàn bài (màn nhỏ)'], ['#/ielts/lessons/w2-intro?done=1', 'Bài học · tổng kết'], ['#/ielts/lessons/w2-intro?state=loading', 'Bài học · đang tải'], ['#/ielts/lessons/w2-intro?state=error', 'Bài học · lỗi tải']
   );
   // @@MORE
 

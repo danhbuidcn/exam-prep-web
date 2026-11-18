@@ -47,7 +47,7 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 - [x] Shadowing: thư viện (tab, lọc, thêm bài, rỗng) + trình phát (tuỳ chọn, ghi âm, chấm từng từ, tra từ) — 28 màn, 0 lỗi console, chấm bằng dãy con chung dài nhất thật
 - [x] Phát âm: danh sách 42 âm, trang âm, luyện 10 từ, màn tổng — 12 màn
 - [x] Gia sư AI: trang + panel nổi + panel ngữ cảnh (trống, trả lời, hết lượt, lỗi) — 15 màn, gửi tin thật chạy được
-- [ ] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết
+- [x] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết — 24 màn, chạy được cả bài
 - [ ] Công cụ (tổng, chấm Viết/Nói, bài mẫu, lịch sử) + Bài mẫu (danh sách, Viết, Nói)
 - [ ] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt"
 - [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s6-practice` 0 tràn ngang / 0 lỗi console
