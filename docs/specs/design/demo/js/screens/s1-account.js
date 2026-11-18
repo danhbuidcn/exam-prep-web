@@ -61,7 +61,7 @@
   function svDefault() { return { name: A().S.user.name || '', purpose: '', module: '', exp: '', current: '', target: '7.0', skills: null, hard: [], exam: '', noExam: false, minutes: '120', reminder: '20:00' }; }
   function svGet() { var s = store().get('survey', null); return s || svDefault(); }
   function svSet(s) { store().set('survey', s); }
-  function svDemo() { return { name: 'An', purpose: 'study', module: 'academic', exp: 'mock', current: '5.5', target: '7.0', skills: null, hard: ['W', 'S'], exam: '2027-02-10', noExam: false, minutes: '60', reminder: '20:00' }; }
+  function svDemo() { return { name: 'An', purpose: 'study', module: 'academic', exp: 'mock', current: '6.0', target: '7.0', skills: null, hard: ['W', 'S'], exam: '2027-05-20', noExam: false, minutes: '120', reminder: '20:00' }; }
   function stepOk(n, s) {
     if (n === 1) return !!(s.name || '').trim();
     if (n === 2) return !!s.purpose;
@@ -563,7 +563,7 @@
     return group('AI',
       lrow('sparkles', 'Lượt chấm AI hôm nay', null, { right: '<b class="num s1-lv">' + a.used + ' / ' + a.limit + '</b>' }) +
       lrow('mic', VOICE, null, { act: 'voice', hint: VOICE_HINT, right: '<span class="sw' + (a.voice ? ' on' : '') + '" aria-hidden="true"><i></i></span>', pop: null, cls: 'sw-row' }) +
-      lrow('check', 'Đồng ý giọng nói', a.voice ? T('Đã đồng ý ngày') + ' ' + dmy(a.voiceAt || TODAY) : T('Chưa đồng ý'), { cls: 'static' }));
+      lrow('check', 'Đồng ý giọng nói', a.voice ? dmy(a.voiceAt || TODAY) : T('Chưa đồng ý'), { cls: 'static' }));
   }
   function phoneAdmin() {
     var a = ui.work.admin;
@@ -917,6 +917,8 @@
     var f = ui.focus; ui.focus = '';
     var el = f === 'err' ? frame.querySelector('.inp.bad, [aria-invalid="true"]') : f === 'pick' ? (frame.querySelector('.s1-plist .s1-po.on') || frame.querySelector('.s1-plist .s1-po')) : null;
     if (el) el.focus({ preventScroll: f !== 'pick' });
+    var pop = frame.querySelector('.s1-calpop:not(.inline), .s1-plist.drop');
+    if (pop && pop.scrollIntoView) pop.scrollIntoView({ block: 'nearest' });
   }
 
   // ── Danh sách màn (menu "Màn" + ảnh chụp) ──
