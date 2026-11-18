@@ -389,7 +389,7 @@
     var svg = '', dots = '';
     ['r', 'l', 'w', 's'].forEach(function (k) {
       svg += '<polyline class="sk-' + k + '" points="' + s[k].map(function (p) { return (p[0] * 100).toFixed(2) + ',' + Y(p[1]); }).join(' ') + '"/>';
-      dots += s[k].map(function (p) { return '<i class="s5-pt sk-' + k + '" style="left:' + (p[0] * 100).toFixed(2) + '%;top:' + Y(p[1]) + '%" title="' + SK[k].n + ' · ' + p[1].toFixed(1) + '"></i>'; }).join('');
+      dots += s[k].map(function (p) { return '<i class="s5-dot sk-' + k + '" style="left:' + (p[0] * 100).toFixed(2) + '%;top:' + Y(p[1]) + '%" title="' + SK[k].n + ' · ' + p[1].toFixed(1) + '"></i>'; }).join('');
     });
     var xl = { week: ['T2', 'T3', 'T4'], month: ['21/10', '04/11', '18/11'], '3m': ['T9', 'T10', 'T11'], '6m': ['T6', 'T9', 'T11'], all: ['T3', 'T7', 'T11'] }[range];
     var legend = '<ul class="s5-lg">' + ['r', 'l', 'w', 's'].map(function (k) { return '<li class="sk-' + k + '"><i></i>' + SK[k].n + '</li>'; }).join('') + '<li class="goal"><i></i>Mục tiêu ' + GOAL + '</li></ul>';
@@ -459,9 +459,9 @@
     h.v.forEach(function (x, i) { if (x != null) last = i; });
     var bars = h.v.map(function (x, i) {
       var hrs = x == null ? 0 : x / 60;
-      return '<div class="s5-hb' + (x == null ? ' fut' : '') + '" title="' + h.lab[i] + ' · ' + hrs.toFixed(1).replace('.', ',') + ' giờ"><span class="s5-hv">' + (i === last && x ? hrs.toFixed(1).replace('.', ',') + ' giờ' : '') + '</span><i style="height:' + (x ? Math.max(2, x / max * 100) : 0) + '%"></i><small>' + h.lab[i] + '</small></div>';
+      return '<div class="s5-hb' + (x == null ? ' fut' : '') + '" title="' + h.lab[i] + ' · ' + hrs.toFixed(1).replace('.', ',') + ' giờ"><span class="s5-hv">' + (i === last && x ? hrs.toFixed(1).replace('.', ',') + ' giờ' : '') + '</span><i style="--v:' + (x ? Math.max(2, x / max * 100).toFixed(1) : 0) + '"></i><small>' + h.lab[i] + '</small></div>';
     }).join('');
-    return card('Giờ học / ' + h.unit, '<div class="s5-hrs"><span class="s5-tgt" style="bottom:calc(' + (h.tgt / max * 100).toFixed(1) + '% * var(--s5-hh) / 100 + 20px)"><small>Mục tiêu ' + (h.tgt / 60) + ' giờ</small></span>' + bars + '</div>');
+    return card('Giờ học / ' + h.unit, '<div class="s5-hrs"><span class="s5-tgt" style="--v:' + (h.tgt / max * 100).toFixed(1) + '"><small>Mục tiêu ' + (h.tgt / 60) + ' giờ</small></span>' + bars + '</div>');
   }
   function blkVocab(empty) {
     if (empty) return card('Từ vựng', '<p class="desc">Chưa có bài trong khoảng này</p>');
