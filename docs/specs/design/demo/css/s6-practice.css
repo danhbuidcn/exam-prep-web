@@ -75,7 +75,7 @@
 .s6-lt { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
 .s6-txt { font-size:16px; line-height:28px; }
 .s6-line.cur .s6-txt { font-size:20px; line-height:34px; font-weight:500; }
-.s6-w { display:inline; padding:0 1px; border-radius:6px; font:inherit; text-align:left; cursor:pointer; }
+.s6-w { display:inline; padding:6px 2px; margin:0 -1px; border-radius:6px; font:inherit; text-align:left; cursor:pointer; }
 .s6-w:hover { background:color-mix(in srgb,var(--primary) 14%,transparent); }
 .s6-w.hi { background:var(--hl-yellow); }
 .s6-w.ok { background:color-mix(in srgb,var(--success) 18%,transparent); color:var(--success); }
@@ -323,3 +323,6 @@ a.s6-lv { text-decoration:none; }
 .s6-chart { margin-bottom:12px; }
 /* @@CSS_MORE */
 .bsheet .s6-ol { border:0; padding:0; } .bsheet .s6-ol > b { display:none; }
+
+/* Điện thoại: vùng bấm ≥ 44px */
+@container app (max-width:767px) { .s6-optchip, .s6-lv, .s6-lvs .s6-lv, .s6-down { min-height:44px !important; } }

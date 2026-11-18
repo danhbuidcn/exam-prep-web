@@ -324,3 +324,12 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
 }
 
 @media (prefers-reduced-motion:reduce) { .bsheet { animation:none; } .toast { animation:none; } .sw, .sw i { transition:none; } .skel i { animation:none; } }
+
+/* Điện thoại: vùng bấm ≥ 44px (design-system: "Vùng bấm ≥ 44px"); chỉ thêm đệm, không đổi chữ */
+@container app (max-width:767px) {
+  .btn.sm { height:44px !important; }
+  .seg .segb, .seg button, .gtabs .segb { min-height:44px !important; }
+  .qn { width:44px; height:44px; }
+  .sw::after { content:''; position:absolute; inset:-10px -4px; }  /* vùng bấm 44px quanh công tắc */
+}
+.bsheet:focus { outline:none; }

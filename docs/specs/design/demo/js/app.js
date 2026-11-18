@@ -153,12 +153,17 @@
 
   // ── Hộp thoại giữa màn: A.openDialog({ title, body, closeLabel, doneLabel, onDone }) ──
   function dialogHtml(o) {
-    return '<div class="scrim" data-act="app:dialogclose"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="' + esc(o.title) + '">' +
+    return '<div class="scrim" data-act="app:dialogclose"></div><div class="bsheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(o.title) + '">' +
       '<div class="bshead"><button type="button" class="lnkbtn" data-act="app:dialogclose">' + (o.closeLabel || t('Huỷ')) + '</button><b>' + esc(o.title) + '</b>' +
       (o.doneLabel ? '<button type="button" class="lnkbtn strong" data-act="app:dialogdone">' + o.doneLabel + '</button>' : '<span class="lnkbtn ghost"></span>') + '</div>' +
       '<div class="bsbody">' + o.body + '</div></div>';
   }
-  function openDialog(o) { ui.dialog = o; render(); var b = $('.bsheet button', frame); if (b) b.focus({ preventScroll: true }); }
+  function openDialog(o) {
+    ui.dialog = o; render();
+    // Focus ô nhập đầu hoặc nút chính; không focus nút Huỷ/Đóng (tránh khung đen quanh "Huỷ")
+    var b = $('.bsheet .bsbody input, .bsheet .bsbody textarea, .bsheet .lnkbtn.strong, .bsheet .bsbody .btn.pri', frame) || $('.bsheet', frame);
+    if (b) b.focus({ preventScroll: true });
+  }
   function closeDialog() { ui.dialog = null; render(); }
 
   function overlays(active) {
@@ -232,7 +237,7 @@
     if (a === 'acct') { ui.acct = !ui.acct; return render(); }
     if (a === 'dialogclose') { ui.dialog = null; ui.more = false; return render(); }
     if (a === 'dialogdone') { var d = ui.dialog; ui.dialog = null; render(); return d && d.onDone && d.onDone(API()); }
-    if (a === 'logout') { ui.more = false; ui.acct = false; render(); return toast('Demo không có đăng nhập thật', 'Màn đăng nhập do phân hệ Tài khoản (S1) làm.'); }
+    if (a === 'logout') { ui.more = false; ui.acct = false; return go('/login'); }
     if (a === 'retry') { return render(); }
     // 'noop': chỉ để nút trong mockup bấm được mà chưa làm gì
   }

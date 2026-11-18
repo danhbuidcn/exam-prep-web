@@ -275,3 +275,6 @@ a.s3v-fi:hover { background:color-mix(in srgb,var(--primary) 12%,transparent); }
   .s3v-mt { grid-template-columns:1fr 1.5fr; gap:8px; }
 }
 @media (prefers-reduced-motion:reduce) { .s3v-gc, .s3v-rc, .s3v-cell { transition:none; } }
+
+/* Điện thoại: vùng bấm ≥ 44px */
+@container app (max-width:767px) { .s3v-gt { display:inline-flex; align-items:center; min-height:44px; } }

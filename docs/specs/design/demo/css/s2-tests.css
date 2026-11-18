@@ -44,7 +44,7 @@ a.s2-test:hover { border-color:var(--primary); }
 /* Phân trang */
 .s2-pager { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; }
 .s2-pnums { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
-.s2-pn { min-width:36px; height:36px; padding:0 10px; border:1px solid var(--border); border-radius:10px; background:var(--card); font-weight:600; }
+.s2-pn { min-width:44px; height:44px; padding:0 10px; border:1px solid var(--border); border-radius:10px; background:var(--card); font-weight:600; }
 .s2-pn:hover:not(:disabled):not(.on) { border-color:var(--primary); color:var(--primary-text); }
 .s2-pn.on { background:var(--primary); border-color:var(--primary); color:var(--primary-fg); }
 .s2-pn:disabled { opacity:.4; cursor:default; }
@@ -106,7 +106,7 @@ a.s2-test:hover { border-color:var(--primary); }
 .s2-lt { min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--input); border-radius:var(--radius); background:var(--card); font-weight:600; }
 .s2-lt.wide { padding:0 16px; font-weight:500; }
 .s2-lt.on { border-color:var(--primary); background:var(--primary); color:var(--primary-fg); }
-.s2-flag { min-width:36px; min-height:36px; flex:none; border-radius:8px; color:var(--muted-fg); display:inline-flex; align-items:center; gap:4px; padding:0 8px; }
+.s2-flag { min-width:44px; min-height:44px; flex:none; border-radius:8px; color:var(--muted-fg); display:inline-flex; align-items:center; gap:4px; padding:0 8px; }
 .s2-flag small { font-size:12px; }
 .s2-flag:hover { background:var(--muted); }
 .s2-flag.on { color:var(--amber); background:color-mix(in srgb,var(--amber) 12%,var(--card)); }
@@ -259,3 +259,6 @@ a.s2-test:hover { border-color:var(--primary); }
 body.shot .frame:has(.s2-dlg) { height:var(--h); overflow:hidden; }
 body.shot .frame:has(.s2-dlg) .shell, body.shot .frame:has(.s2-dlg) .exf { height:var(--h); min-height:0; }
 body.shot .frame:has(.s2-dlg) .scroll { overflow:hidden; height:auto; }
+
+/* Điện thoại: vùng bấm ≥ 44px */
+@container app (max-width:767px) { .s2-ra .lnkbtn, .s2-rs .lnkbtn, .lnkbtn { min-height:44px; } .s2-psz { height:44px; } .s2-fchip { min-height:44px; } .s2-float button { min-height:44px; } }

@@ -199,3 +199,6 @@ button.s1-lrow:hover, a.s1-lrow:hover { background:var(--muted); }
   .s1-rc { max-width:100%; align-items:stretch; flex:1 1 100%; }
   .s1-skgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Điện thoại: vùng bấm ≥ 44px */
+@container app (max-width:767px) { .s1-rep .btn { height:44px; } }

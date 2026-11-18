@@ -216,7 +216,7 @@
 .s5-ic.k-r { background:color-mix(in srgb,var(--skill-r) 15%,transparent); color:var(--skill-r); }
 .s5-ic.on { background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
 .s5-it.ok .s5-it-t b { color:var(--muted-fg); }
-.s5-more { align-self:flex-start; display:inline-flex; align-items:center; gap:4px; min-height:36px; margin-left:52px; padding:0 4px; font-size:12px; color:var(--muted-fg); border-radius:8px; }
+.s5-more { align-self:flex-start; display:inline-flex; align-items:center; gap:4px; min-height:44px; margin-left:52px; padding:0 4px; font-size:12px; color:var(--muted-fg); border-radius:8px; }
 .s5-more:hover { color:var(--foreground); }
 .s5-det { margin:0 0 6px 52px; padding:8px 12px; border-radius:var(--radius); background:var(--muted); font-size:13px; display:flex; flex-direction:column; gap:2px; }
 .s5-allok { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--radius); background:color-mix(in srgb,var(--success) 12%,transparent); color:var(--success); }
@@ -320,3 +320,6 @@
 .s5-rc-t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .s5-rc .ic { color:var(--muted-fg); }
 @container app (max-width:767px) { .s5-hrs { gap:4px; } .s5-lplot { height:180px; } .s5-rc-t { white-space:normal; } }
+
+/* Điện thoại: vùng bấm ≥ 44px */
+@container app (max-width:767px) { .s5-pop-h .lnkbtn { min-height:44px; } }
