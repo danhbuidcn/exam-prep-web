@@ -1,5 +1,8 @@
 # Màn hình — Sprint 4
 
+> **Mockup hiện hành:** [demo chung](../../design/demo/index.html) (cả project IELTS) · mục lục mọi màn: [design/screens.md](../../design/screens.md) · tài liệu màn của phân hệ: [design/screens/s4-write-speak.md](../../design/screens/s4-write-speak.md).
+> Thư mục `demo/` và `screenshots/` cũ của sprint này **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
+
 Thuộc: [Sprint 4](../index.md). Mockup bấm được: `demo/index.html` (chọn thiết bị, sáng/tối, màn ở thanh trên cùng; dựng ở bước 4–7).
 
 Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Thêm `&t=dark` để xem màu tối.

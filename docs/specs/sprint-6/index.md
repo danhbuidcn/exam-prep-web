@@ -74,6 +74,7 @@ flowchart TD
 
 ## Thiết kế
 
+- Mockup bấm được: [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md), tài liệu màn [s6-practice](../design/screens/s6-practice.md))
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị

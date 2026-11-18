@@ -56,7 +56,7 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 
 ## Việc cho bước review / người điều phối
 
-- Thêm mục menu **Gia sư AI** (`tutor`, biểu tượng đã có) vào `NAV` trong `data.js`: route `/ielts/tutor` đã chạy (nút nổi và panel đã là lối vào chính).
+- ~~Thêm mục menu **Gia sư AI** vào `NAV`~~: không làm, spec [S1 F1](../../sprint-1/F1-app-shell.md) ghi Gia sư AI chỉ có nút nổi, không có mục menu.
 - S2 cần vẽ `/ielts/tools/band-*` (Máy tính band) và không giữ `/ielts/tools`.
 - S4 và S2 mở panel ngữ cảnh bằng `EP.tutorOpen('write' | 'result' | 'speak')` (hoặc chỉ cần link `?tutor=write`…).
 

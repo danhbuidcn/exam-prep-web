@@ -1,6 +1,6 @@
 # F11 — Đường học (kiểu bản đồ màn chơi)
 
-Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F6). Owner 2026-11-15: chỉ quan tâm tab Lộ trình; bấm nút và đi theo đường. Mockup: [demo](design/demo/index.html) · [screens.md](design/screens.md).
+Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F6). Owner 2026-11-15: chỉ quan tâm tab Lộ trình; bấm nút và đi theo đường. Mockup: [demo chung](../design/demo/index.html) (demo cũ `design/demo` thay bởi `docs/specs/design/demo`) · [screens.md](design/screens.md) · [mục lục mọi màn](../design/screens.md).
 
 ## Mục tiêu
 

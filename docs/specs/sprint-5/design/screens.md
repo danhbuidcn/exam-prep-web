@@ -1,12 +1,15 @@
 # Màn hình — Sprint 5 · Đường học (F11)
 
+> **Mockup hiện hành:** [demo chung](../../design/demo/index.html) (cả project IELTS) · mục lục mọi màn: [design/screens.md](../../design/screens.md) · tài liệu màn của phân hệ: [design/screens/s5-plan-stats.md](../../design/screens/s5-plan-stats.md).
+> Thư mục `demo/` và `screenshots/` cũ của sprint này **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
+
 Thuộc: [Sprint 5](../index.md). Mockup bấm được: `demo/index.html` (chọn thiết bị, sáng/tối, màn ở thanh trên cùng). Khung app copy từ demo S4; màn đường ở `demo/js/road.js`, `demo/css/road.css`.
 
 Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Thêm `&t=dark` để xem màu tối.
 
 Mô hình (owner 2026-11-18, tham khảo Duolingo trên tablet): dải chặng dính có ‹ › và danh sách chặng; chỉ hiện 10 bước của chặng đang chọn (mặc định chặng hiện tại); mỗi bước = việc 1 ngày; nút tròn 3D xếp lượn; < 1024 chi tiết bước hiện ngay dưới nút, ≥ 1024 ở cột phải. Bước không gắn ngày; 1 Bước = nhiều mục; xong hết mục mới mở Bước sau; mỗi ngày xong 1 mục là đạt (chuỗi ngày). 1 Chặng = 1 chủ đề = 10 Bước (8 bước học + Ôn tập chặng + Kiểm tra chặng), mỗi bước 3–4 mục — theo cấu trúc Duolingo (Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson).
 
-Vòng bấm đủ: nút Bước hiện tại → thẻ bước → Bắt đầu 1 mục → màn làm bài rút gọn → Nộp bài → Về Lộ trình → toast + hiệu ứng. Mục đã xong lưu trên máy theo kịch bản; "Đặt lại dữ liệu mẫu" xoá.
+Vòng bấm đủ: nút Bước hiện tại → thẻ bước → Bắt đầu 1 mục → màn làm bài thật của phân hệ (S2 Đọc/Nghe, S3 Ngữ pháp/Chính tả/Từ vựng, S5 Kiểm tra đầu vào; thoát hoặc xong tự quay về đường) → Về Lộ trình → toast + hiệu ứng. Mục đã xong lưu trên máy theo kịch bản; "Đặt lại dữ liệu mẫu" xoá.
 
 Ảnh: `screenshots/road-<tên>-<mobile|tablet|desktop>-<light|dark>.png` (18 tên × 3 cỡ × 2 màu = 108 ảnh). Chụp lại: `node tools/demo-shots.mjs docs/specs/sprint-5/design/demo docs/specs/sprint-5/design/screenshots road- <tên>=<link> …`.
 

@@ -66,6 +66,7 @@ flowchart TD
 
 ## Thiết kế
 
+- Mockup bấm được: [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md)); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị

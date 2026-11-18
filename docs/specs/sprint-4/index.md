@@ -69,7 +69,7 @@ flowchart TD
 
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 - [JSON kết quả chấm](design/ai-result.md)
-- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [design/demo/](design/demo/index.html) · ảnh chụp [design/screenshots/](design/screenshots/) (64 màn × 3 thiết bị × sáng/tối)
+- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá) · ảnh chụp [design/screenshots/](design/screenshots/) (64 màn × 3 thiết bị × sáng/tối)
 
 ## Xong khi (DoD)
 

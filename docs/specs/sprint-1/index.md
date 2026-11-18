@@ -39,7 +39,7 @@ flowchart TD
 
 - [Màn hình](design/screens.md)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
-- [Mockup bấm được](design/demo/index.html)
+- [Mockup bấm được](../design/demo/index.html) (demo chung, [mục lục màn](../design/screens.md)); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá
 
 ## Bạn chuẩn bị
 

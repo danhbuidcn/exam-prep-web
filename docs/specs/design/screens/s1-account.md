@@ -43,5 +43,6 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 
 ## Cần người điều phối
 
-- `app:logout` (menu Tài khoản, sheet "Thêm") hiện chỉ báo toast. Nên đổi thành `go('/login')` (màn đã có).
-- Thêm EN cho phần khảo sát và văn bản pháp lý nếu cần (hiện có EN cho đăng nhập, Cài đặt, Tài khoản).
+- ✅ `app:logout` (menu Tài khoản, sheet "Thêm") đã đổi thành `go('/login')` (2026-11-19).
+- EN cho khảo sát và văn bản pháp lý: không làm ở mockup; dịch đủ khi code (xem [README](../README.md)).
+- Toast huy hiệu / lên cấp (F3): [huy hiệu](../demo/index.html#/ielts/dashboard?s1t=badge) · [lên cấp](../demo/index.html#/ielts/dashboard?s1t=level) (màn 51–52, thêm 2026-11-19).

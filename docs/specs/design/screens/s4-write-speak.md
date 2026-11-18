@@ -45,7 +45,7 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 7. **Điểm thành phần** (Trả lời đúng đề, Từ nối…) chỉ để tham khảo, ghi rõ trên màn; band tổng chỉ lấy từ 4 tiêu chí.
 8. **Hết lượt AI**: vẫn làm và nộp, bài vào hàng chờ chấm ngày mai; Viết lại hiện thông báo thay vì ô kiểm tra.
 9. **Dữ liệu mẫu cố định**: 1 bài Viết Task 2 (138 từ, band 6.5), 1 lượt Nói 3 part (band 6.0); đề `w1`–`w9`, `s1`.
-10. **Gia sư AI** (S6): S4 không tự vẽ panel gia sư; nút nổi của S6 hiện ở màn danh sách/kết quả, ẩn ở màn làm bài toàn màn hình. Chưa có nút "Hỏi gia sư" riêng trong màn Viết/kết quả (xem phần việc cho bước review trong `wip/`).
+10. **Gia sư AI** (S6): S4 không tự vẽ panel gia sư; nút nổi của S6 hiện ở màn danh sách/kết quả, ẩn ở màn làm bài toàn màn hình. Đã có nút "Cần trợ giúp?" ở màn Viết và "Hỏi gia sư" ở kết quả Viết/Nói, gọi `EP.tutorOpen('write' | 'speak')` (2026-11-19).
 11. **Nút Chấm của S6** (Công cụ) trỏ tới `#/ielts/feedback/writing/f1` và `#/ielts/feedback/speaking/g1`; hai route này có sẵn.
 
 ## Ảnh
