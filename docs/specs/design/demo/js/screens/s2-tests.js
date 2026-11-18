@@ -477,7 +477,7 @@
     var full = st.parts.length === c.parts.length;
     var o = {
       exam: exam, back: { label: 'Thoát', href: exam ? '#/ielts/mock-tests' : '#/ielts/mock-tests?tab=' + skPath(st.skill), act: 's2:exit' },
-      title: exam ? 'Chế độ thi · Phần ' + (st.skill === 'L' ? '1' : '2') + '/2 · ' + SK[st.skill] : c.title + ' · ' + SK[st.skill],
+      title: exam ? 'Chế độ thi · Phần ' + (st.skill === 'L' ? '1' : '2') + '/2 · ' + SK[st.skill] : SK[st.skill] + ' · Test 1',
       seg: { items: big ? [[3, lab + '3']] : st.parts.map(function (n) { return [n, lab + n]; }), on: big ? 3 : st.part, act: 's2:part' },
       timer: timeFor(st, q), primary: { label: exam ? 'Nộp phần thi' : st.practice ? 'Hoàn thành' : 'Nộp bài', act: 's2:submit' }
     };

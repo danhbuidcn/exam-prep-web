@@ -235,6 +235,7 @@ a.s2-test:hover { border-color:var(--primary); }
 
 /* Khung hẹp */
 @container app (max-width:767px) {
+  .s2-bar .seg .segb { padding:0 8px; font-size:13px; }
   .s2-grid3, .s2-grid4, .s2-radios { grid-template-columns:1fr; }
   .s2-grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .s2-trow { grid-template-columns:1fr auto; } .s2-trow .s2-pct { grid-column:1 / -1; order:3; }
