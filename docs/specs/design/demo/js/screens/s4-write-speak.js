@@ -476,8 +476,7 @@
     var steps = '<ol class="s4-steps"><li>Bấm biểu tượng ổ khoá cạnh địa chỉ trang trong Chrome.</li><li>Chọn <b>Micro</b> → <b>Cho phép</b>.</li><li>Tải lại trang rồi bấm <b>Thử lại</b>.</li></ol>';
     var body = '<div class="card s4-center">' + ic('mic', 40) + (denied
       ? '<h2>Micro đang bị chặn</h2><p class="desc">Cần micro để ghi âm câu trả lời của bạn.</p>' + steps + UI.btn('Thử lại', { kind: 'pri', href: '#/ielts/speaking/' + id + '?mic=ask' })
-      : '<h2>Cho phép dùng micro</h2><p class="desc">Giọng của bạn chỉ dùng để nhận lời và chấm bài.</p>' + UI.btn('Cho phép micro', { kind: 'pri', act: 's4:sp-allow', data: { id: id } }) +
-        '<a class="lnk" href="#/ielts/speaking/' + id + '?mic=denied">Mô phỏng: bị từ chối</a>') + '</div>';
+      : '<h2>Cho phép dùng micro</h2><p class="desc">Giọng của bạn chỉ dùng để nhận lời và chấm bài.</p>' + UI.btn('Cho phép micro', { kind: 'pri', act: 's4:sp-allow', data: { id: id } })) + '</div>';
     return UI.examFrame({ back: { label: 'Danh sách', href: '#/ielts/speaking' }, title: 'Nói', body: body });
   }
   function speakScreen(id, q, p) {
@@ -907,7 +906,7 @@
     if (a === 'sp-p3') { u.p3 = u.p3 === el.dataset.v ? null : el.dataset.v; return A.render(); }
     if (a === 'sp-allow') { u.micOk = true; return A.go('/ielts/speaking/' + el.dataset.id + '?parts=1,2,3&live=1'); }
     if (a === 'spexit') { if (u.sp) u.sp.dlg = 'exit'; return A.render(); }
-    if (a === 'sp-leave') { u.sp = null; return; }
+    if (a === 'sp-leave') { u.sp = null; return A.go('/ielts/speaking'); }
     if (a === 'sp-start') { if (!u.sp) return; u.sp.st = 'rec'; u.sp.t = 0; u.sp.stat = false; return A.render(); }
     if (a === 'sp-stop') return spStop();
     if (a === 'sp-redo') { if (!u.sp) return; u.sp.st = u.sp.qs[u.sp.i].part === 2 ? 'prep' : 'ready'; u.sp.t = 0; u.sp.stat = false; return A.render(); }
