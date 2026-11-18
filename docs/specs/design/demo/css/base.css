@@ -333,3 +333,12 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
   .sw::after { content:''; position:absolute; inset:-10px -4px; }  /* vùng bấm 44px quanh công tắc */
 }
 .bsheet:focus { outline:none; }
+
+/* Khung làm bài ≥ 768px: thanh trên giữ 1 hàng; dải Part/Passage dài thì cuộn ngang, Nộp bài/đồng hồ không xuống hàng */
+@container app (min-width:768px) {
+  .ex-top { flex-wrap:nowrap; }
+  .ex-top .ex-back, .ex-top .ex-tools, .ex-top .timer, .ex-top .btn { flex:none; }
+  .ex-top .ex-title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:0 1 auto; }
+  .ex-top .seg { flex:0 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; }
+  .ex-top .seg::-webkit-scrollbar { display:none; }
+}
