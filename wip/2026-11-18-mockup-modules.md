@@ -49,7 +49,7 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 - [x] Gia sư AI: trang + panel nổi + panel ngữ cảnh (trống, trả lời, hết lượt, lỗi) — 15 màn, gửi tin thật chạy được
 - [x] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết — 24 màn, chạy được cả bài
 - [x] Công cụ (tổng, chấm Viết/Nói, bài mẫu, lịch sử) + Bài mẫu (danh sách, Viết, Nói) — 24 + 15 màn
-- [ ] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt"
+- [x] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt" — 10 điểm đã chốt trong `docs/specs/design/screens/s6-practice.md`
 - [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s6-practice` 0 tràn ngang / 0 lỗi console
 - [ ] `docs/specs/design/screens/s6-practice.md` + ảnh
 
