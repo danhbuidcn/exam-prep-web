@@ -204,7 +204,7 @@ button.lnk.s4-lnk, .s4-page button.lnk { min-height:36px; display:inline-flex; a
 .s4-sp { flex:1; }
 .s4-frame { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
 .s4-notes { min-height:120px; flex:1; }
-.s4-h1 { font-size:22px; line-height:30px; font-weight:600; }
+.s4-h1 { font-size:var(--h1-size); line-height:var(--h1-line); font-weight:var(--h1-weight); }
 .s4-hist { padding:4px 16px; }
 .s4-hrow { display:grid; grid-template-columns:90px 70px 1fr auto; gap:10px; align-items:center; min-height:52px; border-top:1px solid var(--border); }
 .s4-hrow:first-child { border-top:0; }

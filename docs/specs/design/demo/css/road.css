@@ -486,7 +486,7 @@
 .rstep .rgoal { padding:10px 12px; }
 .rstep .rwi { gap:10px; padding:9px 0; }
 .rstep .rwi-t b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
-.rstep .rwi-t small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rstep .rwi-t small { display:block; white-space:normal; }
 .rstep .rsug { display:none; }
 .rstep .rwi.lit { margin:0 -8px; padding:9px 8px 9px 10px; border-radius:12px; box-shadow:inset 3px 0 0 var(--primary); }
 .rstep .rwi .btn.sm { height:36px; padding:0 12px; flex:none; }
@@ -516,7 +516,7 @@
 .upop .rsh-tt small { display:none; }
 .upop .rwi { gap:10px; padding:9px 0; }
 .upop .rwi-t b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
-.upop .rwi-t small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.upop .rwi-t small { display:block; white-space:normal; }
 .upop .rsug { display:none; }
 .upop .rwi.lit { margin:0 -8px; padding:9px 8px 9px 10px; border-radius:12px; box-shadow:inset 3px 0 0 var(--primary); }
 .upop .rwi .btn.sm { flex:none; }

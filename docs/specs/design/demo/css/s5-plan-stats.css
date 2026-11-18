@@ -1,8 +1,8 @@
 /* CSS riêng của phân hệ S5 · Kế hoạch & Thống kê. Mọi selector bắt đầu bằng ".s5-"; chỉ dùng token (var(--…)), không viết mã màu. */
 
 /* ── Nền chung ── */
-.s5-page { max-width:1180px; width:100%; margin:0 auto; }
-.s5-narrow { max-width:680px; }
+.s5-page { max-width:var(--page-max); width:100%; margin:0 auto; }
+.s5-narrow { max-width:var(--page-narrow); }
 .s5-pt { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
 .s5-cap { font-size:12px; line-height:16px; color:var(--muted-fg); }
 .s5-sub { color:var(--muted-fg); font-size:13px; }

@@ -4,7 +4,7 @@
 :root { --tool-bg:#16232a; --tool-fg:#e9f1f2; }
 .frame { --background:#FAF8F5; --foreground:#2F2D33; --card:#FFFFFF; --primary:#5BBE98; --primary-fg:#2F2D33; --primary-text:#2B7A5C;
   --muted:#F1ECE5; --muted-fg:#6B6672; --secondary:#F6F2EC; --border:#EFEAE3; --input:#D9D2C8; --destructive:#C2413F;
-  --sidebar:#F4F0E9; --warning:#B45309; --amber:#F59E0B; --success:#15803D; --radius:16px; --radius-card:20px; --radius-dialog:24px; }
+  --sidebar:#F4F0E9; --warning:#B45309; --amber:#F59E0B; --success:#15803D; --radius:16px; --page-max:1180px; --page-narrow:880px; --h1-size:24px; --h1-line:32px; --h1-weight:600; --radius-card:20px; --radius-dialog:24px; }
 .frame { --skill-l:#0369A1; --skill-r:#6D28D9; --skill-w:#B45309; --skill-s:#BE123C; --hl-yellow:#FDE68A; --hl-green:#BBF7D0; --exam:#3B1D6E; --exam-fg:#F5F3FF; }
 .frame.dark { --skill-l:#7DD3FC; --skill-r:#C4B5FD; --skill-w:#FCD34D; --skill-s:#FDA4AF; --hl-yellow:#6B5B14; --hl-green:#14532D; --exam:#4C2A8A; --exam-fg:#F5F3FF; }
 .frame.dark { color-scheme:dark; --background:#1B1A1E; --foreground:#F2EFEA; --card:#25232A; --primary:#5BBE98; --primary-fg:#1B1A1E; --primary-text:#7FD1B0;
@@ -128,8 +128,8 @@ body.shot.vp .frame { height:var(--h); overflow:hidden; }
 .page.gt .ptitle:not(:has(> :not(h1))) { display:none; }
 
 /* ── Thành phần dùng chung (docs/specs/design-system.md · Thành phần) ── */
-.page { padding:32px 32px 48px; display:flex; flex-direction:column; gap:20px; }
-.ptitle h1 { font-size:24px; line-height:32px; font-weight:600; }
+.page { padding:32px 32px 48px; display:flex; flex-direction:column; gap:20px; max-width:var(--page-max); width:100%; margin-inline:auto; }
+.ptitle h1 { font-size:var(--h1-size); line-height:var(--h1-line); font-weight:var(--h1-weight); }
 .desc { color:var(--muted-fg); }
 .hint { font-size:12px; line-height:16px; color:var(--muted-fg); display:block; }
 .num { font-variant-numeric:tabular-nums; }
@@ -348,3 +348,8 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
   h1.dup { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .ptitle:has(> h1.dup):not(:has(> :not(h1))) { display:none; }
 }
+
+/* Dải cuộn ngang: mờ dần mép còn nội dung (class do app.js bật) */
+.fade-r { -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to right,rgba(0,0,0,1) calc(100% - 28px),transparent); }
+.fade-l { -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to left,rgba(0,0,0,1) calc(100% - 28px),transparent); }
+.fade-l.fade-r { -webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,1) 28px,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to right,transparent,rgba(0,0,0,1) 28px,rgba(0,0,0,1) calc(100% - 28px),transparent); }

@@ -304,7 +304,7 @@ textarea.inp.s6-essay { min-height:220px; }
 .s6-sam .lnk { margin-top:auto; padding-top:4px; }
 .s6-sh6, .s6-hd { display:flex; gap:8px; flex-wrap:wrap; }
 a.s6-lv { text-decoration:none; }
-.s6-spg { max-width:880px; }
+.s6-spg { max-width:var(--page-narrow); }
 .s6-essay-v p { line-height:28px; }
 .s6-ph { padding:8px 0; border-bottom:1px solid var(--border); }
 .s6-ph:last-child { border-bottom:0; }

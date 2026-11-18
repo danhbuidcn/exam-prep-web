@@ -199,11 +199,20 @@
     $('#view', frame).innerHTML = html + overlays(render.active) + EP.modules.map(function (m) { return m.overlay ? m.overlay(A) || '' : ''; }).join('');
     var sb = $('.subhead b', frame), h1 = sb && $('.scroll h1', frame);   // hàng ‹ tên màn đã có tên → ẩn h1 trùng (< 1024)
     if (h1 && h1.textContent.trim() === sb.textContent.trim()) h1.classList.add('dup');
+    $$(STRIPS, frame).forEach(fades);
     var sc = $('.scroll', frame); if (sc) sc.scrollTop = keepScroll;
     EP.modules.forEach(function (m) { if (m.after) m.after(A); });
     $('#scr').value = matchScreen(r);
     if (q.check) setTimeout(check, 300);
   }
+  // Dải chip/tab cuộn ngang: mờ dần mép còn nội dung ẩn (gợi ý cuộn)
+  var STRIPS = '.s6-scr, .qgrid, .s4-scrollx, .s2-hubnav, .seg, .s3v-tabs, .s5-filter, .s6-row, .s3v-filt, .gtabs, .s2-scrollx';
+  function fades(el) {
+    var more = el.scrollWidth > el.clientWidth + 2;
+    el.classList.toggle('fade-r', more && el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    el.classList.toggle('fade-l', more && el.scrollLeft > 2);
+  }
+  frame.addEventListener('scroll', function (ev) { if (ev.target.matches && ev.target.matches(STRIPS)) fades(ev.target); }, true);
   function matchScreen(r) {
     var qs = Object.keys(r.q).filter(function (k) { return KEEP.indexOf(k) < 0; }).map(function (k) { return k + '=' + r.q[k]; }).join('&');
     var h = '#' + r.path + (qs ? '?' + qs : '');
