@@ -39,8 +39,13 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 - [ ] `docs/specs/design/screens/s4-write-speak.md` + ảnh
 
 ## Mục: S5 Kế hoạch Thống kê
-- [ ] Kiểm tra đầu vào (R/L, S/W), kế hoạch sẵn sàng, Tổng quan, band dự đoán, kế hoạch tuần, độ thành thạo, thông báo, Thống kê — từ demo sprint-5, khớp Đường học F11 (`s5-plan-stats`)
-- [ ] screens.md + ảnh
+- [x] Đọc spec F1–F10, khung chung (`ui.js`, `base.css`, `app.js`), `road.js`. Hiện trạng: `s5-plan-stats.js` (610 dòng, 36 màn) đã có từ lần chạy trước nhưng `s5-plan-stats.css` mới 1 dòng → còn thiếu CSS + kiểm tra + tài liệu. Chốt: giữ nguyên `road.js` (Đường học, không thuộc mục này), "kế hoạch tuần" = màn Lộ trình/`plan/week` của Đường học nên chỉ link sang.
+- [ ] Chạy thử `mockup-shots.mjs --module s5-plan-stats`, sửa lỗi JS/console (nếu có)
+- [ ] Viết `css/s5-plan-stats.css` (tiền tố `s5-`, chỉ token): kiểm tra đầu vào R/L + S/W, kế hoạch sẵn sàng, Tổng quan (chào, kế hoạch hôm nay, band dự đoán, chuông), Thông báo, Thống kê (biểu đồ, heatmap, độ thành thạo); 3 cỡ × sáng/tối
+- [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s5-plan-stats` 0 tràn ngang / 0 lỗi console, xem ảnh để sửa vỡ bố cục
+- [ ] `docs/specs/design/screens/s5-plan-stats.md` (bảng màn, "Đã tự chốt") + ảnh tiêu biểu vào `docs/specs/design/screenshots/`
+
+### Kết quả
 
 ## Mục: S6 Luyện thêm (mới)
 - [x] Đọc spec `docs/specs/sprint-6/` F1–F7, khung chung (`app.js`, `ui.js`, `base.css`, README); chốt: 1 file `s6-practice.js` + `s6-practice.css` (tiền tố `s6-`, data-act `s6:`); route `/ielts/shadowing[/id]`, `/ielts/pronunciation[/n[/practice]]`, `/ielts/tutor` + nút nổi/panel (overlay, mở từ module khác bằng `EP.tutorOpen(kind)`), `/ielts/lessons[/code]`, `/ielts/tools[/id|history]`, `/ielts/samples[/slug]`; màn trình phát/luyện/bài học dùng `A.ui.examFrame`/toàn màn; trạng thái xem trước qua tham số URL
