@@ -50,7 +50,14 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 - [x] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết — 24 màn, chạy được cả bài
 - [x] Công cụ (tổng, chấm Viết/Nói, bài mẫu, lịch sử) + Bài mẫu (danh sách, Viết, Nói) — 24 + 15 màn
 - [x] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt" — 10 điểm đã chốt trong `docs/specs/design/screens/s6-practice.md`
-- [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s6-practice` 0 tràn ngang / 0 lỗi console
-- [ ] `docs/specs/design/screens/s6-practice.md` + ảnh
+- [x] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s6-practice` 0 tràn ngang / 0 lỗi console — `check-tokens: OK`; 118 màn × 3 cỡ × sáng/tối (708 ảnh) đều `mockup-shots: OK`; kiểm tra bấm thử bằng playwright 14/14 (bài học trọn vòng, chấm shadowing, tra từ, gia sư, phát âm, công cụ, tìm kiếm)
+- [x] `docs/specs/design/screens/s6-practice.md` + ảnh — bảng màn, "Đã tự chốt", 168 ảnh của 28 màn tiêu biểu trong `docs/specs/design/screenshots/`
+
+### Kết quả
+- **Làm:** `js/screens/s6-practice.js` + `css/s6-practice.css` (tiền tố `s6-`) với 118 màn: Thư viện Shadowing + trình phát (chấm từng từ bằng dãy con chung dài nhất thật, tra từ, tuỳ chọn, thêm bài), Phát âm 42 âm, Gia sư AI (trang + nút nổi + panel ngữ cảnh, gửi tin chạy được), Bài học chat (4 dạng bài tập, chạy trọn bài), Công cụ chấm/sinh mẫu + lịch sử, Thư viện bài mẫu (Viết, Nói). Tài liệu: [s6-practice.md](../docs/specs/design/screens/s6-practice.md).
+- **Tự chốt:** 10 điểm (xem screens.md), chính: bỏ chữ "whisper" khỏi giao diện; nút nổi gia sư ẩn ở mọi màn làm bài toàn màn hình; dữ liệu mẫu dùng chung (1 hội thoại shadowing, 1 kịch bản bài học, 1 bài Task 2); chỉ 3 âm có bộ 10 từ riêng.
+- **Không sửa** `app.js`, `base.css`, `data.js`, `ui.js`. Chỉ commit 168/708 ảnh (28 màn tiêu biểu) để repo không phình; chụp lại toàn bộ bằng lệnh trong screens.md.
+- **Cho bước review / điều phối:** (1) thêm mục menu `tutor` ("Gia sư AI") vào `NAV` của `data.js`; (2) S2 vẽ `/ielts/tools/band-total|band-listening|band-reading|band-writing|band-speaking` (S6 trả `null` cho các route đó) và không giữ `/ielts/tools`; (3) S4/S2 mở panel ngữ cảnh bằng `EP.tutorOpen('write'|'result'|'speak')` hoặc link `?tutor=write|result|speak`; (4) S6 chuyển nút Chấm sang màn kết quả S4 `#/ielts/feedback/writing/f1`, `#/ielts/feedback/speaking/g1`.
+- **Còn lại:** không có việc dở trong phạm vi S6.
 
 ## Kết quả
