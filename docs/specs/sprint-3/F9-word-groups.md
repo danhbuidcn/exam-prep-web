@@ -41,8 +41,11 @@ Rút từ nghiên cứu [vocab-reel](research/vocab-reel.md). Thêm vào mục t
 | `vs[]` | cặp tối thiểu với từ gần nghĩa: 2 câu chỉ đổi một từ + giải thích khác biệt (cũng là nguồn của `contrast` nhóm) |
 | `core` (bool) | ★ từ cốt lõi cần cho nói/viết; `false` = chỉ cần nhận ra khi đọc |
 | `takeaway_vi` | "Ghi nhớ" 1 dòng chốt, hiện nền vàng cuối thẻ |
+| `parts[]` | Từ ghép bằng gốc: mỗi mảnh `{text, kind: root \| affix, meaning_vi}` (vd. suspend = `sus` affix "dưới" + `pend` root "treo"). Từ có `parts` được tô màu: gốc cam, tiền tố/hậu tố xanh dương |
+| `why_vi` | "Vì sao ra nghĩa này": 1–2 câu đi từ nghĩa các mảnh tới nghĩa của từ (sus- "dưới" + pend "treo" → treo lơ lửng → tạm dừng). Hiện **trước** nghĩa EN/VI |
+| `memo` (bool) | `true` khi nguồn gốc của 1 mảnh chỉ là mẹo nhớ, không chắc từ nguyên → thẻ ghi "Mẹo nhớ: … không chắc là từ nguyên" |
 
-- Thẻ từ hiển thị theo thứ tự: nghĩa EN + VI → Nhớ nhanh + cảnh → mẫu câu + ví dụ → mở rộng nghĩa → họ từ → so sánh `vs` → lỗi hay gặp → Ghi nhớ.
+- Thẻ từ hiển thị theo thứ tự: tiêu đề (từ tô màu, loại từ, CEFR, ★ Cốt lõi hoặc "Nhận ra khi đọc", nghe UK/US + IPA) → **cấu tạo + vì sao** (chỉ từ có `parts`) → nghĩa EN + VI + mẫu câu → Nhớ nhanh + cảnh → ví dụ → mở rộng nghĩa → họ từ → collocation → so sánh `vs` → lỗi hay gặp → mẹo IELTS → Ghi nhớ.
 - Quy ước màu: đỏ = từ khóa, xanh = ví dụ đúng, vàng = ghi nhớ, ✗ đỏ = sai.
 - Cuối nhóm lặp lại câu hỏi mở đầu ("Từ nào dùng cho…?") thành 1 câu trắc nghiệm.
 
@@ -58,21 +61,40 @@ Rút từ nghiên cứu [vocab-reel](research/vocab-reel.md). Thêm vào mục t
   | `root` | gốc / tiền tố / hậu tố | un-, dis-, re-; -tion, -ment; gốc `spect`, `dict` |
   | `collocation` | cụm hay đi cùng nhau | make a decision / take a risk / pay attention |
   | `synonym` | đồng nghĩa **có phân biệt** (bảng `contrast`) | contaminate vs pollute vs poison |
-- Mỗi nhóm có `hook_vi`: câu hỏi mở đầu / lý do gom ("Vì sao 3 từ đều là 'làm bẩn' mà không thay nhau được?").
+- Mỗi nhóm có `hook_vi`: câu hỏi mở đầu / lý do gom ("Vì sao 3 từ đều là 'làm bẩn' mà không thay nhau được?") và `link_vi`: 1 câu nói điều chung của nhóm (vd. "cả sáu từ cùng hình ảnh một vật treo lơ lửng").
+- `contrast` (mọi kiểu nhóm đều có thể có): `{ title, rows: [{ word, note_vi, example_en }] }`. Với nhóm gốc từ không cần.
+- **Sơ đồ nhóm** (hiện ở màn mở đầu phiên, mỗi kiểu một cách vẽ):
+  | `group_type` | Sơ đồ |
+  | --- | --- |
+  | `root` | Gốc to + lưới từ tô màu gốc / tiền tố / hậu tố |
+  | `topic` | Tên chủ đề ở giữa + 2–3 cụm nhỏ (vd. cái bị bỏ đi · việc người ta làm · hậu quả) |
+  | `family` | Từ gốc + các nhánh, mỗi nhánh có đuôi (-ion, -ed, -ant, -er) và nghĩa đuôi |
+  | `collocation` | Cột theo động từ (make · take · pay), mỗi cột các cụm |
+  | `synonym` | Thang mức độ (chậm → nhanh/mạnh) xếp các từ |
+- Nhóm `root` lớn hơn 8 từ chia thành nhiều nhóm (-pend-: nhóm 1 "treo" 6 từ, nhóm 2 "cân, trả" 8 từ) nhưng chung 1 gốc.
+
+## Gốc từ (`word_roots`, content DB)
+
+- Cột: `slug` (pend), `form` (-pend-), `alt_forms` (-pens-), `meaning_vi` (treo · cân · trả), `origin_note` (Latin *pendere*, *pensare*; ghi rõ phần chỉ là mẹo nhớ), `group_ids[]`, `affixes[]` (tiền tố/hậu tố xuất hiện trong gốc + nghĩa).
+- Màn **tổng quan gốc**: gốc to ở giữa, chú giải màu, bảng mọi từ cùng gốc (2 cột; bấm từ → mục từ đầy đủ), các nhóm học của gốc kèm tiến độ, bảng tiền tố/hậu tố. Ghi chú: gốc đổi dạng (pend → pens trước -ion, -ive, -ate).
+- Mẫu đầu tiên: -pend-/-pens- (14 từ, theo [ảnh của owner](research/root-pend-example.png)). Gốc khác (-spect-, -dict-) thêm sau.
+
 - Thứ tự: A2 → B1 → B2 → C1; trong cùng cấp xen kẽ chủ đề.
 - Đích lần 1: ~400 nhóm (~3.000 từ) A2–B2 chủ đề IELTS; C1 sau.
 
 ## Phiên học nhóm (`/ielts/vocab/group/[slug]`, màn làm bài)
 
-1. **Đọc đoạn văn:** đoạn có từ của nhóm tô đậm; bấm từ → mục từ thu gọn. Nút nghe cả đoạn.
+0. **Mở đầu:** loại nhóm · cấp · số từ, tên nhóm, câu hỏi `hook_vi`, sơ đồ nhóm, `link_vi`, "+N từ · ~N phút".
+1. **Đọc đoạn văn:** đoạn có từ của nhóm tô đậm; bấm từ → mục từ thu gọn. Nút nghe cả đoạn, xem bản dịch.
 2. **Thẻ mục từ** (từng từ): phiên âm + nút nghe UK/US, loại từ, CEFR, nghĩa (EN + VI), mẫu câu, 2 ví dụ, collocation, họ từ, đồng/trái nghĩa, lỗi hay gặp. "Tiếp".
 3. **Phân biệt** (nếu nhóm có `contrast`): bảng ngắn.
 4. **Luyện** (mỗi từ ≥ 2 lần, trộn thứ tự):
    - Nối từ ↔ định nghĩa EN (cả nhóm 1 màn).
    - Điền từ vào câu ngữ cảnh (chọn từ trong nhóm).
    - Chọn collocation đúng.
-   - Đổi dạng từ theo họ từ (pollute → pollution).
+   - Đổi dạng từ theo họ từ (pollute → pollution). Nhóm `root`: **đoán nghĩa từ cấu tạo** (dis- "chia ra" + pens "cân" → dispense = ?).
    - Nghe → gõ từ.
+   - Cuối luyện: **câu hỏi đầu** (lặp lại `hook_vi` thành 1 câu trắc nghiệm).
 5. **Dùng:** viết 1 câu với 2 từ bất kỳ của nhóm (AI chấm, như Đặt câu F3; không có AI → bỏ).
 6. **Xong:** "+N từ vào ôn tập", XP như F3. Từ vào SRS (2 thẻ như F3).
 
@@ -86,6 +108,7 @@ Rút từ nghiên cứu [vocab-reel](research/vocab-reel.md). Thêm vào mục t
 ## Trang Từ vựng
 
 - Thư viện: bấm từ → mục từ đầy đủ. Tab mới "Nhóm từ": danh sách nhóm theo cấp, nhóm đã học ✓.
+- Mockup ([s3-vocab.md](../design/screens/s3-vocab.md)) dùng 4 tab: **Nhóm từ** (mặc định) · **Ôn tập** · **Từ của tôi** · **Thư viện**. Tab Nhóm từ có lọc loại (Tất cả · Gốc từ · Chủ đề · Họ từ · Collocation · Đồng nghĩa) và lọc cấp; lọc "Gốc từ" hiện thẻ gốc (gốc to, nghĩa, số từ, tiến độ) → màn tổng quan gốc. Dải Hôm nay có 2 nút: "Bắt đầu ôn (N)" và "Học nhóm mới". Bộ từ / Collocations / Phrasal verbs / Ý tưởng của [F1](F1-vocab-page.md) chưa nằm trong 4 tab này: cần chốt chỗ đặt (owner).
 
 ## Sinh nội dung
 
