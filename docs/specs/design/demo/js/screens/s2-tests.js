@@ -476,7 +476,7 @@
     var exam = st.exam, c = content(st.skill), lab = st.skill === 'L' ? 'Part ' : 'Passage ', total = q.big ? 120 : 40, big = !!q.big, nm = takeNums(st), cs = counts(st);
     var full = st.parts.length === c.parts.length;
     var o = {
-      exam: exam, back: { label: 'Thoát', href: exam ? '#/ielts/mock-tests' : '#/ielts/mock-tests?tab=' + skPath(st.skill), act: 's2:exit' },
+      exam: exam, back: q.from === 'road' ? { label: 'Lộ trình', href: '#/ielts/plan', act: 'r:exit' } : { label: 'Thoát', href: exam ? '#/ielts/mock-tests' : '#/ielts/mock-tests?tab=' + skPath(st.skill), act: 's2:exit' },
       title: exam ? 'Chế độ thi · Phần ' + (st.skill === 'L' ? '1' : '2') + '/2 · ' + SK[st.skill] : SK[st.skill] + ' · Test 1',
       seg: { items: big ? [[3, lab + '3']] : st.parts.map(function (n) { return [n, lab + n]; }), on: big ? 3 : st.part, act: 's2:part' },
       timer: timeFor(st, q), primary: { label: exam ? 'Nộp phần thi' : st.practice ? 'Hoàn thành' : 'Nộp bài', act: 's2:submit' }
@@ -598,7 +598,8 @@
     var ptabs = aseg(showParts.map(function (n) { return [n, lab + n]; }), rp, 'rp');
     var rows = inScope.filter(function (o) { return o.part === rp && (u.resultFilter === 'all' || !isRight(a, o.q)); }).map(function (o) { return reviewRow(a, o, skill); }).join('') || '<p class="desc">Không có câu sai trong phần này.</p>';
     var rev = sec('Xem lại câu hỏi', '<div class="s2-bar">' + ptabs + '</div>' + rows, '<div class="s2-fl">' + aseg([['all', 'Tất cả'], ['bad', 'Sai']], u.resultFilter, 'rf') + '</div>');
-    return page(SK[skill] + ' · ' + c.title, UI.btn('Làm lại', { kind: 'out', sm: true, href: '#/ielts/mock-tests?tab=' + skPath(skill) + '&scope=' + id }),
+    var fromRoad = q.from === 'road';
+    return page(SK[skill] + ' · ' + c.title, fromRoad ? UI.btn('Về Lộ trình', { kind: 'pri', icon: 'check', act: 'r:finish' }) : UI.btn('Làm lại', { kind: 'out', sm: true, href: '#/ielts/mock-tests?tab=' + skPath(skill) + '&scope=' + id }),
       '<section class="card s2-c s2-score"><div class="s2-cb s2-sh">' + head + '</div>' + chips + '</section>' + next + rev);
   }
   function reviewRow(a, o, skill) {
@@ -790,6 +791,8 @@
   }
   function finish(st) {
     var target = st.exam ? (st.skill === 'L' ? '/ielts/exam/run/e1?wait=1' : '/ielts/exam/run/e1/review') : '/ielts/' + skPath(st.skill) + '/m1t1/result?attempt=' + (st.practice ? (st.skill === 'L' ? 'a1' : 'a2') : st.skill === 'L' ? 'a1' : 'a4');
+    var rd = A.parse().q;
+    if (rd.from === 'road' && !st.exam) { target += '&from=road&node=' + encodeURIComponent(rd.node || '') + (rd.s ? '&s=' + rd.s : '') + (rd.rm ? '&rm=' + rd.rm : ''); }   // từ Đường học: kết quả có nút "Về Lộ trình"
     save('progress', 0); u.take = null; A.go(target);
   }
   function act(a, el, api) {

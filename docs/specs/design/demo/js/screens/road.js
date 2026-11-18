@@ -408,7 +408,7 @@
     ['#/ielts/plan?s=mid&unit=4&focus=top', '9 · Xem trước chặng sau (Chặng 4)'],
     ['#/ielts/plan/week?s=mid', '10 · Dạng danh sách'],
     ['#/ielts/listening/cam15-t3?parts=3&from=road&node=b24m2&s=mid', '11 · Màn làm bài từ đường'],
-    ['#/ielts/listening/cam15-t3?parts=3&from=road&node=b24m2&s=mid&step=result', '11b · Kết quả → Về Lộ trình']
+    ['#/ielts/listening/cam15-t3/result?attempt=a1&from=road&node=b24m2&s=mid', '11b · Kết quả → Về Lộ trình']
   ];
   EP.register({ id: 'road', prefix: 'r', sprint: 'S5', title: 'Đường học', screens: SCREENS, streak: streak, route: route, overlay: overlay, after: after, act: act,
     reset: function () { L = {}; saveL(); ui.sheet = null; } });
