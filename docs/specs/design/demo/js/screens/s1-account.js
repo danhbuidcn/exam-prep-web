@@ -501,7 +501,7 @@
     if (!list.length) return UI.empty({ icon: 'inbox', title: T('Chưa có báo lỗi nào') });
     return '<ul class="s1-reports">' + list.map(function (r) {
       return '<li class="s1-rep"><div class="s1-repm"><b>' + esc(r.what) + '</b><span class="hint">' + esc(r.why) + ' · ' + dmy(r.date) + '</span></div>' +
-        (r.fixed ? '<span class="chip ok">' + ic('check', 14) + T('Đã sửa') + '</span>' : '<span class="chip warn">' + T('Đang mở') + '</span>' + UI.btn(T('Đánh dấu đã sửa'), { kind: 'out', sm: true, act: 's1:rfix', data: { id: r.id } })) + '</li>';
+        (r.fixed ? '<span class="chip ok">' + ic('check', 14) + T('Đã sửa') + '</span>' : '<span class="chip warn">' + T('Đang mở') + '</span>' + UI.btn(T('Đánh dấu đã sửa'), { kind: 'out', act: 's1:rfix', data: { id: r.id } })) + '</li>';
     }).join('') + '</ul>';
   }
   function reportsCard(phoneView) {
@@ -609,7 +609,7 @@
         fld({ name: 'pw', label: 'Mật khẩu mới', type: 'password', auto: 'new-password', err: e.pw, hint: 'Ít nhất 8 ký tự' }) +
         fld({ name: 'pw2', label: 'Nhập lại mật khẩu mới', type: 'password', auto: 'new-password', err: e.pw2 }) +
         '<div class="s1-btns"><button class="btn pri" type="submit"><span>' + T('Lưu mật khẩu') + '</span></button></div></form>');
-      var rights = card('shield', 'Quyền của bạn',
+      var rights = card('lock', 'Quyền của bạn',
         row('Điều khoản sử dụng', '<a class="btn out" href="#/terms?from=account">' + T('Xem') + ic('chev', 16) + '</a>') +
         row('Chính sách bảo mật', '<a class="btn out" href="#/privacy?from=account">' + T('Xem') + ic('chev', 16) + '</a>') +
         row(VOICE, '<a class="btn out" href="#/settings?tab=ai">' + (a.voice ? T('Đã đồng ý') : T('Chưa đồng ý')) + ic('chev', 16) + '</a>') +

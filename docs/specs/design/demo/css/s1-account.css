@@ -1,1 +1,201 @@
 /* CSS riêng của phân hệ S1 · Tài khoản. Mọi selector bắt đầu bằng ".s1-"; chỉ dùng token (var(--…)), không viết mã màu. */
+
+/* ── Màn toàn màn hình: đăng nhập, đăng ký, quên mật khẩu, điều khoản ── */
+.s1-solo { height:100%; overflow:auto; display:flex; flex-direction:column; align-items:center; padding:32px 16px; background:var(--background); }
+.s1-acard { width:100%; max-width:400px; margin:auto; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); box-shadow:0 4px 12px rgba(47,45,51,.06); padding:32px 24px; }
+.s1-acard h1 { font-size:24px; line-height:32px; font-weight:600; margin:8px 0 20px; }
+.s1-logo { font-size:18px; line-height:28px; font-weight:600; color:var(--primary-text); }
+.s1-form { display:flex; flex-direction:column; gap:16px; }
+.s1-links { text-align:center; margin-top:12px; }
+.s1-links a { display:inline-block; padding:8px 4px; }
+.s1-center { text-align:center; color:var(--muted-fg); }
+.s1-stack { display:flex; flex-direction:column; gap:8px; margin-top:20px; }
+.s1-mailic { width:56px; height:56px; border-radius:50%; margin:16px auto 8px; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--primary) 12%,transparent); color:var(--primary-text); }
+.s1-acard:has(.s1-mailic) { text-align:center; }
+.s1-acard:has(.s1-mailic) h1 { margin:8px 0 12px; }
+.s1-mail { display:flex; flex-direction:column; gap:8px; padding:4px 0 8px; }
+.s1-mail p { color:var(--muted-fg); }
+.s1-acard .state { padding:24px 0 8px; }
+
+.s1-pw { position:relative; display:block; margin-top:6px; }
+.s1-pw .inp { margin-top:0; padding-right:52px; }
+.s1-eye { position:absolute; right:2px; top:50%; transform:translateY(-50%); width:44px; height:44px; }
+.fld > label { display:block; }
+.s1-hint { margin-top:6px; font-weight:400; }
+.s1-lbl { display:block; font-weight:500; }
+.s1-lbl + .s1-pickwrap, .s1-lbl + .s1-datewrap { margin-top:6px; }
+.fld .s1-pickwrap.full { margin-top:6px; }
+
+.s1-checkwrap { display:flex; flex-direction:column; gap:4px; }
+.s1-check { display:flex; align-items:flex-start; gap:12px; min-height:44px; padding:6px 0; cursor:pointer; font-weight:400; }
+.s1-check input { width:20px; height:20px; flex:none; margin-top:1px; accent-color:var(--primary); }
+.s1-check .hint { margin-top:2px; }
+.s1-checkwrap .err { padding-left:32px; }
+
+/* Điều khoản · Chính sách */
+.s1-solo.legal { justify-content:flex-start; }
+.s1-legal { width:100%; max-width:760px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); padding:24px 32px 32px; display:flex; flex-direction:column; gap:8px; }
+.s1-legal h1 { font-size:28px; line-height:36px; font-weight:600; }
+.s1-legal h2 { font-size:16px; line-height:24px; font-weight:600; margin:20px 0 6px; }
+.s1-legal p, .s1-legal li { color:var(--muted-fg); margin:4px 0 8px; }
+.s1-legal ul { padding-left:20px; margin:4px 0 8px; }
+.s1-legal li { margin:2px 0; }
+.s1-lback { display:inline-flex; align-items:center; gap:4px; align-self:flex-start; min-height:44px; padding:0 8px 0 0; font-weight:500; color:var(--primary-text); }
+.s1-legal .note { margin:8px 0; }
+
+/* ── Khảo sát 10 bước ── */
+.s1-ob { height:100%; display:flex; flex-direction:column; background:var(--background); }
+.s1-obtop { display:flex; align-items:center; gap:24px; padding:16px max(24px,calc((100% - 560px) / 2)); background:var(--card); border-bottom:1px solid var(--border); flex:none; }
+.s1-obtop .steps { flex:1; min-width:0; }
+.s1-obbody { flex:1; overflow:auto; padding:32px 24px; }
+.s1-obin { max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+.s1-obin h1 { font-size:24px; line-height:32px; font-weight:600; }
+.s1-obdesc { color:var(--muted-fg); margin-top:-8px; }
+.s1-obnav { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px max(24px,calc((100% - 560px) / 2)); background:var(--card); border-top:1px solid var(--border); flex:none; }
+.s1-obnav .btn { min-width:128px; }
+.opts.s1-g4 { grid-template-columns:repeat(4,1fr); }
+.s1-big { display:flex; flex-direction:column; align-items:center; gap:2px; padding:24px 16px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); text-align:center; }
+.s1-big b { font-size:40px; line-height:48px; font-weight:700; color:var(--primary-text); }
+.s1-big small { color:var(--muted-fg); margin-top:6px; }
+.s1-skills { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.s1-sk { display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 8px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
+.s1-skn { font-weight:600; }
+.s1-sk small { color:var(--muted-fg); font-size:12px; line-height:16px; text-align:center; }
+.s1-stp { display:inline-flex; align-items:center; gap:4px; }
+.s1-stp b { min-width:36px; text-align:center; font-size:18px; }
+.s1-stp .ibtn:disabled { opacity:.35; cursor:not-allowed; }
+.s1-obin .note { margin-top:4px; }
+
+/* ── Ô chọn tự vẽ ── */
+.s1-pickwrap { position:relative; display:inline-block; }
+.s1-pickwrap.full { display:block; }
+.s1-pick { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-width:140px; height:48px; padding:0 12px; text-align:left;
+  background:var(--card); border:1px solid var(--input); border-radius:var(--radius); }
+.s1-pick:hover { background:var(--muted); }
+.s1-pick:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.s1-pick .ic { color:var(--muted-fg); }
+.s1-pickwrap.s .s1-pick { min-width:110px; }
+.s1-plist { display:flex; flex-direction:column; gap:2px; }
+.s1-plist.drop { position:absolute; left:0; top:calc(100% + 6px); min-width:100%; width:max-content; max-width:min(320px,calc(100cqw - 32px)); max-height:280px; overflow:auto; z-index:25;
+  padding:6px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 12px 32px rgba(0,0,0,.14); }
+.s1-row .s1-plist.drop { left:auto; right:0; }
+.s1-pickwrap.full .s1-plist.drop { right:0; width:auto; }
+.s1-mini .s1-plist.drop { left:0; right:0; width:auto; min-width:100%; }
+.s1-po { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:44px; padding:6px 12px; border-radius:8px; text-align:left; font-size:15px; line-height:20px; }
+.s1-po small { display:block; color:var(--muted-fg); font-size:12px; line-height:16px; }
+.s1-po:hover { background:var(--muted); }
+.s1-po.on { background:color-mix(in srgb,var(--primary) 10%,transparent); color:var(--primary-text); font-weight:500; }
+.s1-po:focus-visible { outline:2px solid var(--primary); outline-offset:-2px; }
+.s1-plist.sheet .s1-po { min-height:52px; }
+
+/* ── Ô chọn ngày + bảng lịch ── */
+.s1-datewrap { position:relative; display:inline-block; }
+.s1-datewrap.full { display:block; }
+.s1-datebtn { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:160px; text-align:left; cursor:pointer; }
+.s1-datebtn.empty { color:var(--muted-fg); }
+.s1-datebtn:disabled { opacity:.45; cursor:not-allowed; }
+.s1-datebtn .ic { color:var(--muted-fg); }
+.s1-calpop { position:absolute; left:0; top:calc(100% + 6px); z-index:25; width:min(320px,calc(100cqw - 32px)); padding:12px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(0,0,0,.14); }
+.s1-row .s1-calpop { left:auto; right:0; }
+.s1-calpop.inline { position:static; width:100%; box-shadow:none; border:0; padding:0; }
+.s1-calhead { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:8px; }
+.s1-calhead .ibtn:disabled { opacity:.3; cursor:not-allowed; }
+.s1-ctitle { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:0 12px; border-radius:8px; font-weight:600; }
+button.s1-ctitle:hover { background:var(--muted); }
+.s1-cwd, .s1-cgrid { display:grid; grid-template-columns:repeat(7,1fr); }
+.s1-cwd span { text-align:center; font-size:12px; line-height:24px; color:var(--muted-fg); font-weight:500; }
+.s1-cday { height:40px; border-radius:8px; font-variant-numeric:tabular-nums; }
+.s1-cday:hover:not(:disabled) { background:var(--muted); }
+.s1-cday.out { color:var(--muted-fg); }
+.s1-cday.today { box-shadow:inset 0 0 0 1px var(--primary); }
+.s1-cday.on { background:var(--primary); color:var(--primary-fg); font-weight:700; }
+.s1-cday:disabled, .s1-cm:disabled { opacity:.3; cursor:not-allowed; }
+.s1-cday:focus-visible, .s1-cm:focus-visible { outline:2px solid var(--primary); outline-offset:-2px; }
+.s1-cmonths { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.s1-cm { min-height:44px; border-radius:8px; font-weight:500; }
+.s1-cm:hover:not(:disabled) { background:var(--muted); }
+.s1-cm.on { background:var(--primary); color:var(--primary-fg); font-weight:700; }
+.s1-cfoot { display:flex; justify-content:space-between; margin-top:8px; border-top:1px solid var(--border); padding-top:4px; }
+.s1-cfoot .lnkbtn:disabled { opacity:.35; cursor:not-allowed; }
+.s1-cfoot .lnkbtn:first-child { color:var(--primary-text); }
+
+/* ── Cài đặt · Tài khoản (máy tính, tablet) ── */
+.s1-page .ptitle { margin-bottom:-4px; }
+.s1-tabs { align-self:flex-start; max-width:100%; overflow-x:auto; }
+.s1-tabs .segb { display:inline-flex; align-items:center; white-space:nowrap; flex:none; }
+.s1-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; }
+@container app (min-width:1100px) { .s1-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.s1-card .cbody { gap:0; }
+.s1-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0; }
+.s1-row + .s1-row, .s1-card .cbody > .note + .s1-row { border-top:1px solid var(--border); }
+.s1-card .cbody > .note { margin-bottom:8px; }
+.s1-rl { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.s1-rn { font-weight:500; display:block; }
+.s1-rc { display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0; max-width:60%; }
+.s1-rc b.num { font-weight:600; }
+.s1-row.block { flex-direction:column; align-items:stretch; gap:8px; }
+.s1-row.block .s1-rc { max-width:none; align-items:stretch; }
+.s1-skgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.s1-mini { display:flex; flex-direction:column; gap:4px; font-size:12px; line-height:16px; color:var(--muted-fg); font-weight:500; min-width:0; }
+.s1-mini .s1-pickwrap { display:block; }
+.s1-mini .s1-pick { min-width:0; padding:0 8px; }
+.s1-num { width:96px; }
+.s1-time { width:120px; }
+.s1-time.full { width:100%; }
+.s1-key { width:240px; max-width:100%; }
+.s1-usebar { display:block; }
+.s1-usebar .bar { width:160px; }
+.s1-btns { display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; padding-top:12px; }
+.s1-btns.end { padding-top:8px; }
+.s1-savebar { position:sticky; bottom:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius-card); box-shadow:0 4px 12px rgba(47,45,51,.06); }
+.s1-state { color:var(--muted-fg); }
+.s1-pwform { gap:12px; padding-top:12px; border-top:1px solid var(--border); }
+.s1-reports { list-style:none; display:flex; flex-direction:column; margin-top:4px; }
+.s1-rep { display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; padding:12px 0; border-top:1px solid var(--border); }
+.s1-repm { flex:1; min-width:200px; display:flex; flex-direction:column; gap:2px; }
+.s1-rep .btn { height:40px; }
+.s1-card .state { padding:32px 16px; }
+
+/* ── Cài đặt · Tài khoản (điện thoại): danh sách nhóm ── */
+.s1-glabel { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--muted-fg); padding:8px 4px 0; }
+.s1-lcard { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); overflow:hidden; box-shadow:0 4px 12px rgba(47,45,51,.06); }
+.s1-lcard.pad { padding:16px; display:flex; flex-direction:column; gap:12px; overflow:visible; }
+.s1-lcard .state { padding:24px 8px; }
+.s1-lrow { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:8px 16px; text-align:left; }
+.s1-lrow + .s1-lrow { border-top:1px solid var(--border); }
+button.s1-lrow:hover, a.s1-lrow:hover { background:var(--muted); }
+.s1-lic { width:36px; height:36px; flex:none; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--primary) 10%,transparent); color:var(--primary-text); }
+.s1-lt { flex:1; min-width:0; display:flex; flex-direction:column; }
+.s1-ln { font-weight:500; }
+.s1-lv { color:var(--muted-fg); max-width:50%; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.s1-lrow > .ic { color:var(--muted-fg); flex:none; }
+.s1-lrow .sw { display:inline-block; flex:none; }
+.s1-lrow.danger, .s1-lrow.danger .s1-ln { color:var(--destructive); }
+.s1-lrow.danger .s1-lic { background:color-mix(in srgb,var(--destructive) 10%,transparent); color:var(--destructive); }
+.s1-lnote { padding:12px 16px 0; }
+.s1-prof { display:flex; align-items:center; gap:16px; padding:4px; }
+.s1-prof > span:last-child { display:flex; flex-direction:column; min-width:0; }
+.s1-prof small { color:var(--muted-fg); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.avatar.s1-av { width:56px; height:56px; font-size:22px; }
+
+@container app (max-width:767px) {
+  .s1-solo { padding:16px; }
+  .s1-acard { padding:24px 16px; }
+  .s1-legal { padding:16px 16px 24px; }
+  .s1-legal h1 { font-size:24px; line-height:32px; }
+  .s1-obtop { padding:12px 16px; gap:16px; }
+  .s1-obbody { padding:24px 16px; }
+  .s1-obnav { padding:12px 16px; }
+  .opts.s1-g4 { grid-template-columns:repeat(2,1fr); }
+  .s1-skills { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .s1-cday { height:44px; }
+  .s1-ctitle { min-height:44px; }
+  .s1-big b { font-size:32px; line-height:40px; }
+}
+@container app (max-width:520px) {
+  .s1-row { flex-wrap:wrap; }
+  .s1-rc { max-width:100%; align-items:stretch; flex:1 1 100%; }
+  .s1-skgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
