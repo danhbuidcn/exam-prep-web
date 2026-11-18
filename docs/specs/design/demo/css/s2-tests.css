@@ -152,9 +152,8 @@ a.s2-test:hover { border-color:var(--primary); }
 @container app (max-width:1023px) {
   .s2-mtabs { display:block; margin-bottom:12px; }
   .s2-mtabs .seg { width:100%; } .s2-mtabs .seg button { flex:1; justify-content:center; }
-  .ex-in:has(.s2-split.s2-skR.tab-passage) .s2-right, .ex-in:has(.s2-split.s2-skR.tab-questions) .s2-left { display:none; }
-  .s2-split.s2-skR.tab-passage .s2-right { display:none; }
-  .s2-split.s2-skR.tab-questions .s2-left { display:none; }
+  .s2-split.s2-isR.tab-passage .s2-right { display:none; }
+  .s2-split.s2-isR.tab-questions .s2-left { display:none; }
   .s2-grid3, .s2-grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 

@@ -559,7 +559,7 @@
           (st.word === pp[0] && !exam ? '<div class="s2-expl"><b>waterlogged</b> <span class="hint">/ˈwɔːtəɡlɒɡd/ · tính từ</span><p>ngập nước, sũng nước.</p>' + UI.btn('Lưu vào ôn từ vựng', { kind: 'out', sm: true, act: 's2:saveword' }) + '</div>' : '') + '</div>';
       }).join('') + '<p class="hint s2-legend">○ Đã trả lời · ▬ Tô sáng · ● Đã gắn cờ</p></article>';
     }
-    o.body = tabs + '<div class="s2-split s2-sk' + skill + ' tab-' + st.tab + '"><section class="s2-left">' + left + '</section><section class="s2-right">' + toolbar(st, q) + noteBox + bignote + questionsHtml(st, q) + '</section></div>';
+    o.body = tabs + '<div class="s2-split s2-is' + skill + ' tab-' + st.tab + '"><section class="s2-left">' + left + '</section><section class="s2-right">' + toolbar(st, q) + noteBox + bignote + questionsHtml(st, q) + '</section></div>';
     return UI.examFrame(o);
   }
 
@@ -892,24 +892,24 @@
   // ═══ Danh sách màn (menu "Màn" và ảnh chụp) ═══
   var M = '#/ielts/mock-tests', RES = '/result?attempt=';
   var SCREENS = [
-    [M, '01 · Đề thi thử · Reading'], [M + '?tab=listening', '02 · Đề thi thử · Listening'], [M + '?tab=listening&scope=m1t1', '03 · Hộp chọn phạm vi · cả đề'], [M + '?tab=listening&scope=m1t1&mode=parts', '04 · Hộp chọn phạm vi · luyện từng phần'],
-    [M + '?redo=1', '05 · Hộp làm lại'], [M + '?view=topic', '06 · Theo chủ đề'], [M + '?view=type', '07 · Theo dạng đề · Reading'], [M + '?view=type&tab=listening', '08 · Theo dạng đề · Listening'],
-    [M + '?view=history', '09 · Lịch sử'], [M + '?view=history&empty=1', '10 · Lịch sử · trống'], [M + '?state=loading', '11 · Danh sách · đang tải'], [M + '?state=error', '12 · Danh sách · lỗi tải'], [M + '?empty=1', '13 · Danh sách · không có đề'],
-    ['#/ielts/listening/m1t1', '14 · Làm Listening · cả đề'], ['#/ielts/listening/m1t1?parts=1&feedback=instant', '15 · Luyện 1 Part · kiểm tra ngay'], ['#/ielts/listening/m1t1?parts=2&feedback=end&script=0', '16 · Luyện Part 2 · thanh số riêng'],
-    ['#/ielts/listening/m1t1?time=low', '17 · Listening · còn dưới 5 phút'], ['#/ielts/listening/m1t1?time=crit', '18 · Listening · còn dưới 1 phút'], ['#/ielts/listening/m1t1?time=out', '19 · Listening · hết giờ'],
-    ['#/ielts/listening/m1t1?ask=submit', '20 · Hộp nộp thiếu câu'], ['#/ielts/listening/m1t1?ask=exit', '21 · Hộp thoát giữa chừng'], ['#/ielts/listening/m1t1?grid=1', '22 · Bảng xem tất cả câu'],
-    ['#/ielts/listening/m1t1?big=1', '23 · Thanh số câu · đề 120 câu'], ['#/ielts/listening/m1t1?big=1&grid=1', '24 · Bảng tất cả · đề 120 câu'], ['#/ielts/listening/m1t1?note=1', '25 · Listening · có ghi chú'],
-    ['#/ielts/listening/m1t1?state=loading', '26 · Làm bài · đang tải'], ['#/ielts/listening/m1t1?state=error', '27 · Làm bài · lỗi tải đề'],
-    ['#/ielts/reading/m1t1', '28 · Làm Reading'], ['#/ielts/reading/m1t1?tab=questions&flag=1', '29 · Reading · tab câu hỏi (điện thoại)'], ['#/ielts/reading/m1t1?sel=B', '30 · Reading · chọn đoạn (tô sáng, giải thích)'],
-    ['#/ielts/reading/m1t1?sel=C&expl=C', '31 · Reading · giải thích đoạn'], ['#/ielts/reading/m1t1?parts=2&feedback=instant&tab=questions', '32 · Reading · luyện Passage 2 (ghép tiêu đề)'], ['#/ielts/reading/m1t1?parts=3&feedback=end&tab=questions', '33 · Reading · Passage 3'],
-    ['#/ielts/reading/m1t1?time=out', '34 · Reading · hết giờ'],
-    ['#/ielts/listening/m1t1' + RES + 'a1', '35 · Kết quả cả đề · Listening'], ['#/ielts/reading/m1t1' + RES + 'a2', '36 · Kết quả luyện phần · Reading'], ['#/ielts/listening/m1t1' + RES + 'a3', '37 · Kết quả · đã xem đáp án trước'],
-    ['#/ielts/reading/m1t1' + RES + 'a4', '38 · Kết quả cả đề · Reading'], ['#/ielts/reading/m1t1' + RES + 'zz', '39 · Kết quả · không tìm thấy'], ['#/ielts/reading/m1t1' + RES + 'a4&state=loading', '40 · Kết quả · đang tải'], ['#/ielts/reading/m1t1' + RES + 'a4&state=error', '41 · Kết quả · lỗi tải'],
-    ['#/ielts/exam', '42 · Chế độ thi · chọn'], ['#/ielts/exam?fresh=1', '43 · Chế độ thi · chọn (không có bài dở)'], ['#/ielts/exam/run/e1?part=L', '44 · Chế độ thi · làm Listening'], ['#/ielts/exam/run/e1', '45 · Chế độ thi · làm Reading'],
-    ['#/ielts/exam/run/e1?ask=submit', '46 · Chế độ thi · hộp nộp phần thi'], ['#/ielts/exam/run/e1?wait=1', '47 · Chế độ thi · màn chờ'], ['#/ielts/exam/run/e1/review', '48 · Chế độ thi · kết quả (một phần)'], ['#/ielts/exam/run/e1/review?full=1', '49 · Chế độ thi · kết quả (đủ 4 phần)'],
-    ['#/ielts/error-log', '50 · Nhật ký lỗi · câu sai'], ['#/ielts/error-log?tab=map', '51 · Nhật ký lỗi · bản đồ paraphrase'], ['#/ielts/error-log?empty=1', '52 · Nhật ký lỗi · trống'], ['#/ielts/error-log?state=loading', '53 · Nhật ký lỗi · đang tải'], ['#/ielts/error-log?state=error', '54 · Nhật ký lỗi · lỗi tải'],
-    ['#/ielts/tools/band-total', '55 · Máy tính · Band tổng'], ['#/ielts/tools/band-total?l=7&r=6.5&w=6&s=6.5', '56 · Band tổng · có kết quả'], ['#/ielts/tools/band-listening?raw=30', '57 · Máy tính · Listening 30/40'],
-    ['#/ielts/tools/band-reading?raw=30&mod=general', '58 · Máy tính · Reading General 30/40'], ['#/ielts/tools/band-reading?raw=45', '59 · Máy tính · Reading nhập sai'], ['#/ielts/tools/band-writing?t1=6&t2=7', '60 · Máy tính · Writing'], ['#/ielts/tools/band-speaking?fc=6&lr=6.5&gra=6', '61 · Máy tính · Speaking thiếu ô']
+    [M, 'Đề thi thử · Reading'], [M + '?tab=listening', 'Đề thi thử · Listening'], [M + '?tab=listening&scope=m1t1', 'Hộp chọn phạm vi · cả đề'], [M + '?tab=listening&scope=m1t1&mode=parts', 'Hộp chọn phạm vi · luyện từng phần'],
+    [M + '?redo=1', 'Hộp làm lại'], [M + '?view=topic', 'Theo chủ đề'], [M + '?view=type', 'Theo dạng đề · Reading'], [M + '?view=type&tab=listening', 'Theo dạng đề · Listening'],
+    [M + '?view=history', 'Lịch sử'], [M + '?view=history&empty=1', 'Lịch sử · trống'], [M + '?state=loading', 'Danh sách · đang tải'], [M + '?state=error', 'Danh sách · lỗi tải'], [M + '?empty=1', 'Danh sách · không có đề'],
+    ['#/ielts/listening/m1t1', 'Làm Listening · cả đề'], ['#/ielts/listening/m1t1?parts=1&feedback=instant', 'Luyện 1 Part · kiểm tra ngay'], ['#/ielts/listening/m1t1?parts=2&feedback=end&script=0', 'Luyện Part 2 · thanh số riêng'],
+    ['#/ielts/listening/m1t1?time=low', 'Listening · còn dưới 5 phút'], ['#/ielts/listening/m1t1?time=crit', 'Listening · còn dưới 1 phút'], ['#/ielts/listening/m1t1?time=out', 'Listening · hết giờ'],
+    ['#/ielts/listening/m1t1?ask=submit', 'Hộp nộp thiếu câu'], ['#/ielts/listening/m1t1?ask=exit', 'Hộp thoát giữa chừng'], ['#/ielts/listening/m1t1?grid=1', 'Bảng xem tất cả câu'],
+    ['#/ielts/listening/m1t1?big=1', 'Thanh số câu · đề 120 câu'], ['#/ielts/listening/m1t1?big=1&grid=1', 'Bảng tất cả · đề 120 câu'], ['#/ielts/listening/m1t1?note=1', 'Listening · có ghi chú'],
+    ['#/ielts/listening/m1t1?state=loading', 'Làm bài · đang tải'], ['#/ielts/listening/m1t1?state=error', 'Làm bài · lỗi tải đề'],
+    ['#/ielts/reading/m1t1', 'Làm Reading'], ['#/ielts/reading/m1t1?tab=questions&flag=1', 'Reading · tab câu hỏi (điện thoại)'], ['#/ielts/reading/m1t1?sel=B', 'Reading · chọn đoạn (tô sáng, giải thích)'],
+    ['#/ielts/reading/m1t1?sel=C&expl=C', 'Reading · giải thích đoạn'], ['#/ielts/reading/m1t1?parts=2&feedback=instant&tab=questions', 'Reading · luyện Passage 2 (ghép tiêu đề)'], ['#/ielts/reading/m1t1?parts=3&feedback=end&tab=questions', 'Reading · Passage 3'],
+    ['#/ielts/reading/m1t1?time=out', 'Reading · hết giờ'],
+    ['#/ielts/listening/m1t1' + RES + 'a1', 'Kết quả cả đề · Listening'], ['#/ielts/reading/m1t1' + RES + 'a2', 'Kết quả luyện phần · Reading'], ['#/ielts/listening/m1t1' + RES + 'a3', 'Kết quả · đã xem đáp án trước'],
+    ['#/ielts/reading/m1t1' + RES + 'a4', 'Kết quả cả đề · Reading'], ['#/ielts/reading/m1t1' + RES + 'zz', 'Kết quả · không tìm thấy'], ['#/ielts/reading/m1t1' + RES + 'a4&state=loading', 'Kết quả · đang tải'], ['#/ielts/reading/m1t1' + RES + 'a4&state=error', 'Kết quả · lỗi tải'],
+    ['#/ielts/exam', 'Chế độ thi · chọn'], ['#/ielts/exam?fresh=1', 'Chế độ thi · chọn (không có bài dở)'], ['#/ielts/exam/run/e1?part=L', 'Chế độ thi · làm Listening'], ['#/ielts/exam/run/e1', 'Chế độ thi · làm Reading'],
+    ['#/ielts/exam/run/e1?ask=submit', 'Chế độ thi · hộp nộp phần thi'], ['#/ielts/exam/run/e1?wait=1', 'Chế độ thi · màn chờ'], ['#/ielts/exam/run/e1/review', 'Chế độ thi · kết quả (một phần)'], ['#/ielts/exam/run/e1/review?full=1', 'Chế độ thi · kết quả (đủ 4 phần)'],
+    ['#/ielts/error-log', 'Nhật ký lỗi · câu sai'], ['#/ielts/error-log?tab=map', 'Nhật ký lỗi · bản đồ paraphrase'], ['#/ielts/error-log?empty=1', 'Nhật ký lỗi · trống'], ['#/ielts/error-log?state=loading', 'Nhật ký lỗi · đang tải'], ['#/ielts/error-log?state=error', 'Nhật ký lỗi · lỗi tải'],
+    ['#/ielts/tools/band-total', 'Máy tính · Band tổng'], ['#/ielts/tools/band-total?l=7&r=6.5&w=6&s=6.5', 'Band tổng · có kết quả'], ['#/ielts/tools/band-listening?raw=30', 'Máy tính · Listening 30/40'],
+    ['#/ielts/tools/band-reading?raw=30&mod=general', 'Máy tính · Reading General 30/40'], ['#/ielts/tools/band-reading?raw=45', 'Máy tính · Reading nhập sai'], ['#/ielts/tools/band-writing?t1=6&t2=7', 'Máy tính · Writing'], ['#/ielts/tools/band-speaking?fc=6&lr=6.5&gra=6', 'Máy tính · Speaking thiếu ô']
   ];
 
   EP.register({
