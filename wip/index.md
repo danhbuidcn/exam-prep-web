@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-19 | Từ vựng: trang chủ 2 cột như Lộ trình, khối Hôm nay nổi bật, gom Sắp có | ✅ mockup xong, chờ owner xem | [2026-11-19-vocab-home-focus.md](2026-11-19-vocab-home-focus.md) |
 | 2026-11-18 | Mockup toàn project (S1–S6) + Từ vựng mới theo nhóm (ý tưởng video reel) → review → sửa | ✅ xong, đã merge main (413 màn, Critical/Major đã sửa); chưa push, chờ owner xem | [foundation](2026-11-18-mockup-foundation.md) · [research](2026-11-18-vocab-reel-research.md) · [modules](2026-11-18-mockup-modules.md) · [vocab](2026-11-18-mockup-vocab.md) · [review](2026-11-18-mockup-review.md) · [fixes](2026-11-18-mockup-review-fixes.md) |
 | 2026-11-18 | Đường học: Bước không gắn ngày, xong bước mới mở bước sau + gom repo | 🔄 mockup xong, chờ owner xem | [2026-11-18-road-daily-step.md](2026-11-18-road-daily-step.md) |
 | 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 2: mockup | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |

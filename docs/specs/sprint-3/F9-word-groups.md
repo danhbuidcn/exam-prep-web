@@ -108,7 +108,7 @@ Rút từ nghiên cứu [vocab-reel](research/vocab-reel.md). Thêm vào mục t
 ## Trang Từ vựng
 
 - Thư viện: bấm từ → mục từ đầy đủ. Tab mới "Nhóm từ": danh sách nhóm theo cấp, nhóm đã học ✓.
-- Mockup ([s3-vocab.md](../design/screens/s3-vocab.md)) dùng 4 tab: **Nhóm từ** (mặc định) · **Ôn tập** · **Từ của tôi** · **Thư viện**. Tab Nhóm từ có lọc loại (Tất cả · Gốc từ · Chủ đề · Họ từ · Collocation · Đồng nghĩa) và lọc cấp; lọc "Gốc từ" hiện thẻ gốc (gốc to, nghĩa, số từ, tiến độ) → màn tổng quan gốc. Dải Hôm nay có 2 nút: "Bắt đầu ôn (N)" và "Học nhóm mới". Bộ từ / Collocations / Phrasal verbs / Ý tưởng của [F1](F1-vocab-page.md) chưa nằm trong 4 tab này: cần chốt chỗ đặt (owner).
+- Mockup ([s3-vocab.md](../design/screens/s3-vocab.md)) dùng 4 tab: **Nhóm từ** (mặc định) · **Ôn tập** · **Từ của tôi** · **Thư viện**. Tab Nhóm từ có lọc loại (Tất cả · Gốc từ · Chủ đề · Họ từ · Collocation · Đồng nghĩa), danh sách chia theo cấp (không có lọc cấp riêng), nhóm chưa có nội dung gom vào mục "Sắp có" thu gọn; lọc "Gốc từ" hiện thẻ gốc (gốc to, nghĩa, số từ, tiến độ) → màn tổng quan gốc. Khối Hôm nay = 2 việc theo thứ tự (Ôn N từ → Học nhóm mới), chỉ việc hiện tại có nút chính. Bộ từ / Collocations / Phrasal verbs / Ý tưởng của [F1](F1-vocab-page.md) chưa nằm trong 4 tab này: cần chốt chỗ đặt (owner).
 
 ## Sinh nội dung
 

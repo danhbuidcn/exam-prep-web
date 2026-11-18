@@ -33,8 +33,8 @@ Từ Đường học: `…/review?kind=new|review&from=road&node=…` → phiên
 
 | # | Màn | Link | Có gì |
 | --- | --- | --- | --- |
-| 1 | Nhóm từ | `#/ielts/vocab` | Dải **Hôm nay** (Bắt đầu ôn 12 · Học nhóm mới, ⚙, ?), 4 tab, lọc loại nhóm + cấp, thẻ **Gốc từ** (-pend- có tiến độ; -spect-, -dict- "Sắp có"), danh sách nhóm theo cấp (loại, số từ, 4 từ đầu, ✓ Đã học). Nhóm chưa có nội dung ghi "Chưa có trong demo" |
-| 2 | Lọc Gốc từ | `#/ielts/vocab?tab=groups&type=root` | Chỉ thẻ gốc + nhóm kiểu gốc |
+| 1 | Nhóm từ | `#/ielts/vocab` | Bố cục 2 cột như Lộ trình (máy tính ≥ 1024: cột phải 300px; hẹp hơn: ẩn cột phải). Khối **Hôm nay** (đầu xanh, 0/2 việc): 1. Ôn 12 từ (nút chính) → 2. Học nhóm mới; ôn xong thì nút chính chuyển sang việc 2. 4 tab, lọc loại nhóm (viên nhẹ; bỏ lọc cấp vì đã chia theo cấp). Thẻ gốc ngang **-pend-** (tiến độ, Xem gốc). Chỉ nhóm có nội dung, chia theo cấp; nhóm kế tiếp viền xanh + "Tiếp theo". Nhóm chưa có nội dung + gốc -dict- gom vào **Sắp có · N nhóm** (thu gọn, `?soon=1` mở sẵn). Cột phải: Lịch ôn · Tiến độ · Từ của tôi |
+| 2 | Lọc Gốc từ | `#/ielts/vocab?tab=groups&type=root` | Chỉ thẻ gốc + nhóm kiểu gốc; gốc Sắp có trong mục thu gọn |
 | 3 | Tổng quan gốc | `#/ielts/vocab/root/pend` | **-pend-** to ở giữa (-pens- nhỏ, nghĩa "treo · cân · trả"), chú giải màu, bảng 14 từ 2 cột như ảnh mẫu (bấm từ → mục từ), 2 nhóm học, bảng tiền tố/hậu tố, ghi chú nguồn nghĩa gốc |
 | 4 | Mở đầu nhóm | `#/ielts/vocab/group/pend-hang?step=hook` | Loại · cấp · số từ, tên nhóm, **câu hỏi mở đầu**, **sơ đồ nhóm** (mỗi kiểu một cách vẽ, xem dưới), 1 câu lý do gom, "+N từ, ~N phút" |
 | 5 | Đọc đoạn văn | `…?step=passage` | Đoạn văn có từ nhóm tô đậm; bấm từ → mục từ thu gọn trong hộp thoại; Nghe cả đoạn; Xem bản dịch |
