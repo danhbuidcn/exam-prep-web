@@ -6,28 +6,51 @@ Phụ thuộc: 2026-11-18-mockup-foundation.md
 Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.css` của mục mình và `docs/specs/design/screens/<module>.md`; không sửa `app.js`, `base.css`, `data.js` (thiếu gì → ghi vào Kết quả cho bước review). Bám spec sprint + quyết định trong `docs/decisions.md`; giao diện tiếng Việt, không chữ kỹ thuật, không chữ phụ thừa. Mỗi màn: 3 cỡ × sáng/tối, có trạng thái trống/lỗi khi spec nêu; bấm được từ Đường học/menu tới màn và quay về. Chụp ảnh bằng `tools/mockup-shots.mjs --module <module>`. Commit khi xong.
 
 ## Mục: S1 tài khoản
-- [ ] Đăng nhập, đăng ký (tick đồng ý), quên mật khẩu, khảo sát đầu vào 10 bước, Cài đặt (học, AI, quản trị), Tài khoản (xoá tài khoản) — chuyển từ demo sprint-1, sửa cho khớp khung mới (`s1-account`)
-- [ ] screens.md + ảnh
+- [x] Đọc spec F2/F6/F7, demo sprint-1, khung mới (`app.js`, `ui.js`, `base.css`); chốt cách làm (xem Kết quả)
+- [ ] Đăng nhập, đăng ký (tick đồng ý), quên mật khẩu, kiểm tra email, đặt mật khẩu mới, Điều khoản, Chính sách (toàn màn, không khung app)
+- [ ] Khảo sát đầu vào 10 bước (toàn màn) + ô chọn ngày, ô giờ, ô chọn tự vẽ
+- [ ] Cài đặt (tab Học tập · AI · Quản trị) + Tài khoản (đổi mật khẩu, xoá tài khoản), điện thoại dạng danh sách + hộp thoại
+- [ ] Chạy `check-tokens.sh` + `mockup-shots.mjs --module s1-account`, sửa lỗi tràn/console
+- [ ] `docs/specs/design/screens/s1-account.md` + ảnh
+
+### Kết quả
 
 ## Mục: S2 Đọc Nghe đề thi
-- [ ] Đề thi thử (danh sách, lọc), làm Nghe, làm Đọc, Chế độ thi, kết quả (band + việc nên làm tiếp), Nhật ký lỗi, tính band — từ demo sprint-2 (`s2-tests`)
-- [ ] screens.md + ảnh
+- [x] Đọc spec F1–F8, demo sprint-2 cũ, khung chung (`ui.js`, `base.css`, `app.js`); chốt cách làm: dữ liệu đề + lượt mẫu chuyển sang `js/screens/s2-tests.js` (chỉ ghi tên class `s2-…`), màn làm bài dùng `A.ui.examFrame`
+- [ ] `s2-tests.js` + `s2-tests.css`: Đề thi thử (danh sách, lọc, phạm vi, làm lại, theo chủ đề/dạng, lịch sử), làm Nghe, làm Đọc (+ hộp nộp/thoát, thanh số câu), Chế độ thi (chọn, làm, chờ, kết quả), kết quả (band + việc nên làm tiếp), Nhật ký lỗi, tính band — từ demo sprint-2 (`s2-tests`)
+- [ ] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch
+- [ ] `docs/specs/design/screens/s2-tests.md` + ảnh (`tools/mockup-shots.mjs --module s2-tests`)
 
 ## Mục: S3 Ngữ pháp Chính tả
 - [ ] Ngữ pháp (chủ đề, bài, luyện, kiểm tra, lỗi sai), Chính tả — từ demo sprint-3; KHÔNG làm Từ vựng (file riêng) (`s3-grammar`)
+  - [x] Đọc spec F4–F7, demo cũ `sprint-3/design/demo`, khung mới (`ui.js`, `base.css`, `road.js`). Chốt: route `grammar/*` + `dictation/*`; `?node=` (từ Đường học) trả `null` để Đường học tự vẽ màn rút gọn; `lessons` là của S6.
+  - [ ] `js/screens/s3-grammar.js` + `css/s3-grammar.css`: Ngữ pháp (trang chính, chủ đề, bài học, luyện, tổng kết), Tìm lỗ hổng (giới thiệu, làm, xong tầng, bản đồ), Lỗi sai (+ rỗng, luyện lại), Chính tả (danh sách, làm 2 chế độ, tốc độ/tự phát lại, lỗi âm thanh, tổng kết); trạng thái tải/lỗi
+  - [ ] `tools/check-tokens.sh docs/specs/design/demo` sạch; `tools/mockup-shots.mjs --module s3-grammar` 0 tràn ngang, 0 lỗi console
 - [ ] screens.md + ảnh
+  - [ ] `docs/specs/design/screens/s3-grammar.md` (bảng màn, link, chức năng, "Đã tự chốt")
+  - [ ] Ảnh 3 cỡ × sáng/tối trong `docs/specs/design/screenshots/`
 
 ## Mục: S4 Viết Nói
-- [ ] Chọn đề, Viết, kết quả 4 tiêu chí, viết lại, Nói Part 1–3 (ghi âm), kết quả Nói, Impromptu, danh sách nhận xét — từ demo sprint-4 (`s4-write-speak`)
-- [ ] screens.md + ảnh
+- [x] Đọc spec F1–F8, demo sprint-4 cũ (`docs/specs/sprint-4/design/demo`), khung chung (`app.js`, `ui.js`, `base.css`); chốt cách làm (xem Kết quả): 1 file `s4-write-speak.js` + `s4-write-speak.css` (tiền tố `s4-`), màn làm bài dùng `A.ui.examFrame`, route riêng `/ielts/writing`, `/ielts/speaking` (tab Viết/Nói của Đề thi thử), `/ielts/mistakes` (Lỗi lặp Viết & Nói)
+- [ ] Chọn đề Viết/Nói (F1: danh sách, theo dạng, hộp phạm vi, rỗng, hết lượt AI) + màn Viết (F2, 11 trạng thái) + kết quả Viết (F3, 4 tiêu chí, phản hồi chi tiết, trạng thái chờ/lỗi/ngắn/cả đề)
+- [ ] Nói (F4: xin micro, Part 1–3, ghi âm mô phỏng, im lặng, tải lỗi, giọng giám khảo lỗi, thoát) + kết quả Nói (F5)
+- [ ] Viết lại (F6: thẻ lỗi, kiểm tra, xem đáp án, nói lại, thẻ từ vựng, hết lượt) + Impromptu (F7: sẵn sàng, quay, Part 1–3, cài đặt, lịch sử) + danh sách Nhận xét, Lỗi lặp (F8)
+- [ ] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s4-write-speak` không tràn/không lỗi console
+- [ ] `docs/specs/design/screens/s4-write-speak.md` + ảnh
 
 ## Mục: S5 Kế hoạch Thống kê
 - [ ] Kiểm tra đầu vào (R/L, S/W), kế hoạch sẵn sàng, Tổng quan, band dự đoán, kế hoạch tuần, độ thành thạo, thông báo, Thống kê — từ demo sprint-5, khớp Đường học F11 (`s5-plan-stats`)
 - [ ] screens.md + ảnh
 
 ## Mục: S6 Luyện thêm (mới)
-- [ ] Đọc spec `docs/specs/sprint-6/` (chưa có mockup): thư viện Shadowing, máy phát Shadowing, Phát âm, Gia sư AI, Bài học, Công cụ, Bài mẫu (`s6-practice`)
+- [x] Đọc spec `docs/specs/sprint-6/` F1–F7, khung chung (`app.js`, `ui.js`, `base.css`, README); chốt: 1 file `s6-practice.js` + `s6-practice.css` (tiền tố `s6-`, data-act `s6:`); route `/ielts/shadowing[/id]`, `/ielts/pronunciation[/n[/practice]]`, `/ielts/tutor` + nút nổi/panel (overlay, mở từ module khác bằng `EP.tutorOpen(kind)`), `/ielts/lessons[/code]`, `/ielts/tools[/id|history]`, `/ielts/samples[/slug]`; màn trình phát/luyện/bài học dùng `A.ui.examFrame`/toàn màn; trạng thái xem trước qua tham số URL
+- [x] Shadowing: thư viện (tab, lọc, thêm bài, rỗng) + trình phát (tuỳ chọn, ghi âm, chấm từng từ, tra từ) — 28 màn, 0 lỗi console, chấm bằng dãy con chung dài nhất thật
+- [ ] Phát âm: danh sách 42 âm, trang âm, luyện 10 từ, màn tổng
+- [ ] Gia sư AI: trang + panel nổi + panel ngữ cảnh (trống, trả lời, hết lượt, lỗi)
+- [ ] Bài học dạng chat: danh sách + màn chat (4 dạng bài tập) + tổng kết
+- [ ] Công cụ (tổng, chấm Viết/Nói, bài mẫu, lịch sử) + Bài mẫu (danh sách, Viết, Nói)
 - [ ] Spec thiếu chi tiết → tự chốt theo design-system, ghi vào screens.md mục "Đã tự chốt"
-- [ ] screens.md + ảnh
+- [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s6-practice` 0 tràn ngang / 0 lỗi console
+- [ ] `docs/specs/design/screens/s6-practice.md` + ảnh
 
 ## Kết quả
