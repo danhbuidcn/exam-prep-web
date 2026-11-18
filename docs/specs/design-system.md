@@ -38,7 +38,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Vùng | Quy tắc |
 | --- | --- |
 | Thanh bên | 256px, từ ≥ 1024px; logo · chọn chương trình · 3 nhóm Học tập · Luyện tập · Tiện ích · chân: chuỗi, XP, cấp + tên, email + Tài khoản · Cài đặt · Đăng xuất |
-| < 1024px | Thanh tab dưới cao 64: 4 tab (Tổng quan · Lộ trình · Đề thi thử · Từ vựng) + "Thêm" (sheet: tên, email, chuỗi/XP/cấp, chọn chương trình, lưới mục, nhóm Tài khoản) |
+| < 1024px | Thanh tab dưới cao 64: 4 tab (Lộ trình · Tổng quan · Đề thi thử · Từ vựng) + "Thêm" (sheet: tên, email, chuỗi/XP/cấp, chọn chương trình, lưới mục, nhóm Tài khoản) |
 | Không có header trên | Màn phụ (Cài đặt, Tài khoản) < 1024px: hàng `‹` + tên màn ở đầu nội dung. Trang có tab nhóm: ẩn h1 trùng tên tab |
 
 ## Responsive

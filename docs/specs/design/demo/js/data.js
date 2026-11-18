@@ -20,7 +20,7 @@ window.DATA = {
       ['grammar', 'Ngữ pháp', 'Ngữ pháp', [['grammar', 'Ngữ pháp'], ['lessons', 'Bài học']]]
     ]],
     ['Luyện tập', [
-      ['mock-tests', 'Đề thi thử', 'Đề thi thử', null, ['impromptu', 'writing', 'speaking']],
+      ['mock-tests', 'Đề thi thử', 'Đề thi thử', null, ['impromptu', 'writing', 'speaking', 'exam']],
       ['dictation', 'Nghe & Nói', 'Chính tả', [['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]],
       ['feedback', 'Nhận xét & lỗi', 'Nhận xét', [['feedback', 'Nhận xét'], ['error-log', 'Nhật ký lỗi']], ['mistakes']]
     ]],

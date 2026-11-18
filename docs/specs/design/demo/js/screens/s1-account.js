@@ -908,6 +908,12 @@
   });
 
   function after(a) {
+    var tq = a.parse().q.s1t, th = location.hash;   // toast huy hiệu / lên cấp (F3): ?s1t=badge|level
+    if (tq && ui.toastFor !== th) {
+      ui.toastFor = th;
+      if (tq === 'badge') a.toast(T('Chuỗi 3 ngày'), T('Huy hiệu mới · +10 XP'), 'award');
+      else if (tq === 'level') a.toast(T('Lên cấp 13'), T('Cấp 12 → 13 · +25 XP'), 'award');
+    }
     var pn = ui.pending; ui.pending = null;
     if (pn) {
       if (pn.pick) return openPickDialog(pn.pick.scope, pn.pick.k);
@@ -942,7 +948,8 @@
     ['#/settings?tab=admin&reports=none', '41 · Quản trị · chưa có báo lỗi'], ['#/settings?tab=admin&edit=key', '42 · Quản trị · sửa khoá (điện thoại)'],
     ['#/settings?state=loading', '43 · Cài đặt · đang tải'], ['#/settings?state=error', '44 · Cài đặt · lỗi tải'],
     ['#/account', '45 · Tài khoản'], ['#/account?err=1', '46 · Tài khoản · lỗi mật khẩu'], ['#/account?edit=password', '47 · Tài khoản · đổi mật khẩu (điện thoại)'],
-    ['#/account?del=1', '48 · Tài khoản · hộp thoại xoá'], ['#/account?state=loading', '49 · Tài khoản · đang tải'], ['#/account?state=error', '50 · Tài khoản · lỗi tải']
+    ['#/account?del=1', '48 · Tài khoản · hộp thoại xoá'], ['#/account?state=loading', '49 · Tài khoản · đang tải'], ['#/account?state=error', '50 · Tài khoản · lỗi tải'],
+    ['#/ielts/dashboard?s1t=badge', '51 · Toast huy hiệu'], ['#/ielts/dashboard?s1t=level', '52 · Toast lên cấp']
   ];
 
   EP.register({
@@ -964,6 +971,6 @@
     'Khoá AI': 'AI key', 'Khoá mới': 'New key', 'Mô hình chấm bài': 'Grading model', 'Mô hình câu ngắn': 'Short-answer model', 'Kiểm tra kết nối': 'Test connection', 'Báo lỗi nội dung': 'Content reports',
     'Đang mở': 'Open', 'Đã sửa': 'Fixed', 'Đánh dấu đã sửa': 'Mark as fixed', 'Chưa đặt': 'Not set', 'Không nhớ': 'Not sure', 'Có thay đổi chưa lưu': 'Unsaved changes', 'Đã lưu': 'Saved',
     'Email': 'Email', 'Đổi mật khẩu': 'Change password', 'Email và mật khẩu': 'Email and password', 'Quyền của bạn': 'Your rights', 'Xem': 'View', 'Xoá tài khoản': 'Delete account', 'Xoá vĩnh viễn': 'Delete permanently',
-    'Đã đổi mật khẩu': 'Password changed', 'Đã xoá tài khoản': 'Account deleted', 'Hôm nay': 'Today', 'Xoá': 'Clear', 'Đang đăng nhập…': 'Signing in…'
+    'Chuỗi 3 ngày': '3-day streak', 'Huy hiệu mới · +10 XP': 'New badge · +10 XP', 'Lên cấp 13': 'Level 13', 'Cấp 12 → 13 · +25 XP': 'Level 12 → 13 · +25 XP', 'Đã đổi mật khẩu': 'Password changed', 'Đã xoá tài khoản': 'Account deleted', 'Hôm nay': 'Today', 'Xoá': 'Clear', 'Đang đăng nhập…': 'Signing in…'
   });
 })();
