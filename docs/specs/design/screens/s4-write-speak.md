@@ -1,0 +1,53 @@
+# Mockup S4 · Viết & Nói
+
+Phân hệ `s4-write-speak`: [demo](../demo/index.html) · code [s4-write-speak.js](../demo/js/screens/s4-write-speak.js) + [s4-write-speak.css](../demo/css/s4-write-speak.css). Spec: [Sprint 4](../../sprint-4/index.md) (F1–F8). Demo cũ của sprint (`sprint-4/design/demo`) đã chuyển sang khung chung.
+
+Mở demo, chọn nhóm **S4 · Viết & Nói** ở ô "Màn" để thấy 67 màn; hoặc dùng link `#/ielts/...` bên dưới. Mọi màn có 3 cỡ (390 / 768 / 1440) × sáng/tối, 0 tràn ngang, 0 lỗi console (`node tools/mockup-shots.mjs --module s4-write-speak`). AI chấm, ghi âm, nhận giọng là mô phỏng (kết quả mẫu cố định).
+
+## Bảng màn
+
+| Chức năng | Màn | Link | Chạy được khi bấm |
+| --- | --- | --- | --- |
+| F1 Chọn đề | Viết · Theo chủ đề (lọc chủ đề, Academic/General, Đề ngẫu nhiên) | [writing](../demo/index.html#/ielts/writing) | chip chủ đề, đổi Academic/General, thẻ đề → hộp phạm vi |
+| | Hộp phạm vi (tick Task 1 / Task 2, đề đầy đủ hay luyện 1 phần) | [pick](../demo/index.html#/ielts/writing?pick=w1) | bỏ tick cả hai → nút Bắt đầu tắt, báo "Chọn ít nhất 1 task" |
+| | Theo dạng (Task 1, Task 2) | [by=type](../demo/index.html#/ielts/writing?by=type) | "Luyện một đề mới" của từng dạng |
+| | Nói · danh sách + hộp phạm vi Part 1–3 | [speaking](../demo/index.html#/ielts/speaking) · [pick](../demo/index.html#/ielts/speaking?pick=s1) | tick Part, Bắt đầu |
+| | Rỗng · hết lượt AI | [rỗng](../demo/index.html#/ielts/writing?empty=1) · [hết lượt](../demo/index.html#/ielts/writing?quota=0) | Xoá bộ lọc; vẫn làm và nộp được |
+| F2 Màn Viết | Task 1 biểu đồ · Map · Thư (General) · Task 2 | [t1](../demo/index.html#/ielts/writing/w1?task=1) · [map](../demo/index.html#/ielts/writing/w2?task=1) · [thư](../demo/index.html#/ielts/writing/w3?task=1) · [t2](../demo/index.html#/ielts/writing/w1?task=2) | gõ → đếm từ thật, tự lưu nháp |
+| | Cả đề (tab Task 1 / Task 2) | [w1](../demo/index.html#/ielts/writing/w1) | đổi tab giữ chữ đã viết |
+| | Còn 5 phút · hết giờ (luyện) · dưới số từ tối thiểu · mất mạng | [low](../demo/index.html#/ielts/writing/w1?time=low) · [over](../demo/index.html#/ielts/writing/w1?task=1&time=over) · [short](../demo/index.html#/ielts/writing/w1?task=2&short=1) · [offline](../demo/index.html#/ielts/writing/w1?offline=1) | đồng hồ đổi màu, đếm âm khi hết giờ |
+| | Nộp khi task còn trống · thoát lưu nháp | [submit](../demo/index.html#/ielts/writing/w1?submit=1) · [exit](../demo/index.html#/ielts/writing/w1?exit=1) | Vẫn nộp → kết quả cả đề |
+| F3 Kết quả Viết | Xong: band, 4 ô điểm, mạnh nhất, tập trung tiếp theo, 4 tiêu chí (mở từng tiêu chí), hướng tới band cao hơn | [f1](../demo/index.html#/ielts/feedback/writing/f1) | mở/đóng tiêu chí |
+| | Phản hồi chi tiết: Bản gốc · Nhận xét (gạch lỗi theo tiêu chí) · Viết lại band +1 · Dàn ý · Bài mẫu band 9 | [grammar](../demo/index.html#/ielts/feedback/writing/f1?tab=grammar) · [model](../demo/index.html#/ielts/feedback/writing/f1?view=model) | đổi tiêu chí / chế độ xem |
+| | Đang chấm · hết lượt · chưa có khoá AI · chấm lỗi · quá ngắn · cả đề band chung | [f2](../demo/index.html#/ielts/feedback/writing/f2) · [f3](../demo/index.html#/ielts/feedback/writing/f3) · [f4](../demo/index.html#/ielts/feedback/writing/f4) · [f5](../demo/index.html#/ielts/feedback/writing/f5) · [f6](../demo/index.html#/ielts/feedback/writing/f6) · [f7](../demo/index.html#/ielts/feedback/writing/f7) | Thử lại, Xem lỗi |
+| F4 Màn Nói | Xin quyền micro · micro bị chặn (hướng dẫn mở lại) | [ask](../demo/index.html#/ielts/speaking/s1?mic=ask) · [denied](../demo/index.html#/ielts/speaking/s1?mic=denied) | Cho phép → vào Part |
+| | Part 1 · Part 2 (chuẩn bị 1 phút, đang nói, đã ghi) · Part 3 | [p1](../demo/index.html#/ielts/speaking/s1?parts=1) · [p2](../demo/index.html#/ielts/speaking/s1?parts=2) · [rec](../demo/index.html#/ielts/speaking/s1?parts=2&rec=1) · [done](../demo/index.html#/ielts/speaking/s1?parts=2&rec=done) · [p3](../demo/index.html#/ielts/speaking/s1?parts=3) | Bắt đầu ghi → Dừng → Ghi lại / Phần tiếp theo; Bỏ qua câu |
+| | Không nghe thấy giọng · tải lên lỗi · giọng giám khảo lỗi · thoát có "Tiếp tục" | [silent](../demo/index.html#/ielts/speaking/s1?parts=1&silent=1) · [upload](../demo/index.html#/ielts/speaking/s1?parts=1&upload=err) · [tts](../demo/index.html#/ielts/speaking/s1?parts=1&tts=err) · [exit](../demo/index.html#/ielts/speaking/s1?exit=1) | Thử tải lại |
+| F5 Kết quả Nói | Xong: band, 4 tiêu chí, Fluency (nhịp nói, từ nối, từ đệm), Pronunciation (IPA), Grammar (lỗi theo câu), không lỗi | [g1](../demo/index.html#/ielts/feedback/speaking/g1) · [fluency](../demo/index.html#/ielts/feedback/speaking/g1?tab=fluency) · [pron](../demo/index.html#/ielts/feedback/speaking/g1?tab=pron) · [grammar](../demo/index.html#/ielts/feedback/speaking/g1?tab=grammar) · [sạch](../demo/index.html#/ielts/feedback/speaking/g1?tab=grammar&clean=1) | đổi Part, tiêu chí, chế độ xem |
+| | Có câu không chấm · chờ nhận giọng · không câu nào đủ chấm · đang chấm · hết lượt · lỗi | [g2](../demo/index.html#/ielts/feedback/speaking/g2) · [g3](../demo/index.html#/ielts/feedback/speaking/g3) · [g4](../demo/index.html#/ielts/feedback/speaking/g4) · [g5](../demo/index.html#/ielts/feedback/speaking/g5) · [g6](../demo/index.html#/ielts/feedback/speaking/g6) · [g7](../demo/index.html#/ielts/feedback/speaking/g7) | Thử lại |
+| F6 Viết lại | Thẻ lỗi câu · kết quả kiểm tra · xem đáp án | [card](../demo/index.html#/ielts/feedback/writing/f1?card=1) · [checked](../demo/index.html#/ielts/feedback/writing/f1?card=1&checked=1) · [answer](../demo/index.html#/ielts/feedback/writing/f1?card=1&answer=1) | gõ câu sửa → Kiểm tra → Xem đáp án |
+| | Nói lại cả câu · thẻ từ vựng (dùng từ thay thế, lưu từ) · hết lượt AI | [say](../demo/index.html#/ielts/feedback/speaking/g1?card=1&say=1) · [v1](../demo/index.html#/ielts/feedback/writing/f1?card=v1) · [quota](../demo/index.html#/ielts/feedback/writing/f1?card=1&quota=0) | kiểm tra cụm từ thật trong câu |
+| F7 Impromptu | Sẵn sàng (Part, chủ đề) · đã quay | [impromptu](../demo/index.html#/ielts/impromptu) · [spin](../demo/index.html#/ielts/impromptu?spin=done) | Quay → đổi chủ đề → Bắt đầu |
+| | Quay Part 1 (gợi ý) · Part 2 · Part 3 · cài đặt · lịch sử · lịch sử rỗng | [p1](../demo/index.html#/ielts/impromptu/run?part=1&hint=1) · [p2](../demo/index.html#/ielts/impromptu/run?part=2&hint=1) · [p3](../demo/index.html#/ielts/impromptu/run?part=3) · [set](../demo/index.html#/ielts/impromptu?set=1) · [history](../demo/index.html#/ielts/impromptu/history) · [rỗng](../demo/index.html#/ielts/impromptu/history?empty=1) | Bắt đầu ghi / Dừng, ghi chú, Ẩn gợi ý |
+| F8 Nhận xét · Lỗi lặp | Danh sách Nhận xét (Viết + Nói) · rỗng kèm bài mẫu | [feedback](../demo/index.html#/ielts/feedback) · [rỗng](../demo/index.html#/ielts/feedback?empty=1) | thẻ → kết quả tương ứng |
+| | Lỗi lặp Viết & Nói (tab của Nhật ký lỗi) · rỗng | [mistakes](../demo/index.html#/ielts/mistakes) · [rỗng](../demo/index.html#/ielts/mistakes?empty=1) | "Luyện ngay" → bài ngữ pháp |
+
+## Đã tự chốt
+
+Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.md) và `docs/decisions.md`:
+
+1. **Khung làm bài dùng chung**: màn Viết, Nói, Impromptu dùng `A.ui.examFrame` (toàn màn hình, thanh trên 1 hàng); không còn thanh riêng của demo cũ.
+2. **Route**: Viết `/ielts/writing`, Nói `/ielts/speaking` (tab Viết/Nói của Đề thi thử, tab Đọc/Nghe link sang `mock-tests` của S2); kết quả `/ielts/feedback/<writing|speaking>/<id>`; Lỗi lặp `/ielts/mistakes`, S2 có thể nhúng bằng `EP.s4Mistakes(A, q)`.
+3. **Điện thoại**: màn Viết xếp đề trên, ô viết dưới và cuộn cả trang (không cuộn trong ô nhỏ), ô viết cao tối thiểu 300px; tab Task/Part nằm hàng riêng.
+4. **Không chữ kỹ thuật**: "chờ whisper" thành "Chờ nhận giọng"; "chưa có khoá AI" trỏ tới Cài đặt → Quản trị.
+5. **Hết giờ khi luyện** không khoá: đồng hồ đếm âm, vẫn viết và nộp được; chế độ thi (S2) mới khoá.
+6. **Im lặng**: dừng ghi trong dưới 2 giây → "Không nghe thấy giọng", không chấm câu đó; câu bỏ qua cũng không chấm.
+7. **Điểm thành phần** (Trả lời đúng đề, Từ nối…) chỉ để tham khảo, ghi rõ trên màn; band tổng chỉ lấy từ 4 tiêu chí.
+8. **Hết lượt AI**: vẫn làm và nộp, bài vào hàng chờ chấm ngày mai; Viết lại hiện thông báo thay vì ô kiểm tra.
+9. **Dữ liệu mẫu cố định**: 1 bài Viết Task 2 (138 từ, band 6.5), 1 lượt Nói 3 part (band 6.0); đề `w1`–`w9`, `s1`.
+10. **Gia sư AI** (S6): S4 không tự vẽ panel gia sư; nút nổi của S6 hiện ở màn danh sách/kết quả, ẩn ở màn làm bài toàn màn hình. Chưa có nút "Hỏi gia sư" riêng trong màn Viết/kết quả (xem phần việc cho bước review trong `wip/`).
+11. **Nút Chấm của S6** (Công cụ) trỏ tới `#/ielts/feedback/writing/f1` và `#/ielts/feedback/speaking/g1`; hai route này có sẵn.
+
+## Ảnh
+
+168 ảnh của 28 màn tiêu biểu (3 cỡ × sáng/tối) trong [screenshots](../screenshots/) (`s4-write-speak-*`). Chụp lại đủ 67 màn: `node tools/mockup-shots.mjs --module s4-write-speak`.
