@@ -31,6 +31,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 ## Sản phẩm
 
 - 2026-11-15 · Từ vựng: mục từ đầy đủ kiểu learner's dictionary (Claude tự viết, không chép Oxford) + học mới theo nhóm 6–8 từ có đoạn văn ngữ cảnh; ôn bằng câu ngữ cảnh, không "từ : nghĩa". Thêm từ B2–C1. Spec [F9](specs/sprint-3/F9-word-groups.md).
+- 2026-11-18 · Đường học tham khảo Duolingo (xem trên tablet): dải chặng dính + ‹ › + danh sách chặng; chỉ hiện bước của chặng đang chọn (mặc định chặng hiện tại); 1 chặng = 1 chủ đề = 10 bước (8 học + Ôn tập + Kiểm tra chặng); mỗi bước = việc 1 ngày; < 1024 chi tiết bước hiện dưới nút, ≥ 1024 ở cột phải (không pop-up); không hình minh hoạ.
 - 2026-11-18 · Đường học ([F11](specs/sprint-5/F11-road.md)) = chuỗi Bước không gắn ngày; 1 Bước nhiều mục; xong hết mục mới mở Bước sau; mỗi ngày xong 1 mục là đạt (chuỗi ngày). Bỏ sao, bỏ "bỏ lỡ/bù", bỏ "bỏ qua bài". Worktree đặt trong `.worktrees/` của repo (không còn thư mục `exam-prep-wt`).
 - 2026-11-15 · Tab Lộ trình thành "Đường học" kiểu bản đồ màn chơi ([F11](specs/sprint-5/F11-road.md)): mở app vào thẳng đường, bấm nút sáng là vào đúng bài, xong tự quay về. Giai đoạn 1: S5 + F11 + deploy PROD để bắt đầu học; giai đoạn 2: code S4 (Viết/Nói) cắm vào đường.
 - 2026-11-11 · C1 (XP phát âm S3): không chấp nhận rủi ro; làm audio từng câu trên server để chấm, thay cho giọng đọc trình duyệt. Làm trong đợt này, trước release.

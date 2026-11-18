@@ -4,42 +4,44 @@ Thuộc: [Sprint 5](../index.md). Mockup bấm được: `demo/index.html` (ch�
 
 Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Thêm `&t=dark` để xem màu tối.
 
-Mô hình (owner 2026-11-18): đường = chuỗi Bước không gắn ngày; 1 Bước = nhiều mục; xong hết mục mới mở Bước sau; mỗi ngày xong 1 mục là đạt (chuỗi ngày). 7 Bước = 1 Chặng.
+Mô hình (owner 2026-11-18, tham khảo Duolingo trên tablet): dải chặng dính có ‹ › và danh sách chặng; chỉ hiện 10 bước của chặng đang chọn (mặc định chặng hiện tại); mỗi bước = việc 1 ngày; nút tròn 3D xếp lượn; < 1024 chi tiết bước hiện ngay dưới nút, ≥ 1024 ở cột phải. Bước không gắn ngày; 1 Bước = nhiều mục; xong hết mục mới mở Bước sau; mỗi ngày xong 1 mục là đạt (chuỗi ngày). 1 Chặng = 1 chủ đề = 10 Bước (8 bước học + Ôn tập chặng + Kiểm tra chặng), mỗi bước 3–4 mục — theo cấu trúc Duolingo (Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson).
 
 Vòng bấm đủ: nút Bước hiện tại → thẻ bước → Bắt đầu 1 mục → màn làm bài rút gọn → Nộp bài → Về Lộ trình → toast + hiệu ứng. Mục đã xong lưu trên máy theo kịch bản; "Đặt lại dữ liệu mẫu" xoá.
 
-Ảnh: `screenshots/road-<tên>-<mobile|tablet|desktop>-<light|dark>.png` (17 tên × 3 cỡ × 2 màu = 102 ảnh). Chụp lại: `node tools/demo-shots.mjs docs/specs/sprint-5/design/demo docs/specs/sprint-5/design/screenshots road- <tên>=<link> …`.
+Ảnh: `screenshots/road-<tên>-<mobile|tablet|desktop>-<light|dark>.png` (18 tên × 3 cỡ × 2 màu = 108 ảnh). Chụp lại: `node tools/demo-shots.mjs docs/specs/sprint-5/design/demo docs/specs/sprint-5/design/screenshots road- <tên>=<link> …`.
 
 | # | Màn | Link trong demo | Có gì | Ảnh |
 | --- | --- | --- | --- | --- |
-| 1 | Người mới | `#/ielts/plan?s=new` | Chặng 1; Bước 1 hiện tại (0/6 mục, có Kiểm tra đầu vào); Bước 2–7 khoá | `road-new-*` |
-| 2 | Giữa chặng | `#/ielts/plan?s=mid` | Bước 15–16 xong; Bước 17 hiện tại "Tiếp tục" 2/5 mục (vòng 2 đoạn vàng); sau đó khoá; "Hôm nay: 1 mục là đạt" | `road-mid-*` |
-| 3 | Đạt hôm nay | `#/ielts/plan?s=done` | Bước 17 3/5; thẻ "Hôm nay đạt rồi" · 7 ngày liên tiếp · "Còn 2 mục để xong Bước 17" · Làm tiếp; thanh trên "✓ Đạt hôm nay" | `road-done-*` |
-| 4 | Vừa xong bước | `#/ielts/plan?s=stepdone&just=b17m4` | Bước 17 ✓ nảy lên; Bước 18 mở, phóng ra; toast "Xong Bước 17 · Đã mở Bước 18" | `road-stepdone-*` |
-| 5 | Thẻ bước | `#/ielts/plan?s=mid&sheet=cur` | "Chặng 3 · Bước 17" · thanh 2/5 "xong hết để mở Bước 18" · "Xong 1 mục bất kỳ là đạt hôm nay" · 5 mục (2 ✓ Làm lại, Nghe "Gợi ý" Bắt đầu, 2 Bắt đầu) | `road-sheet-*` |
-| 5b | Thẻ bước · đã đạt | `#/ielts/plan?s=done&sheet=cur` | Dòng "✓ Hôm nay đã đạt · 7 ngày liên tiếp" | `road-sheet-done-*` |
-| 5c | Thẻ bước · người mới | `#/ielts/plan?s=new&sheet=cur` | Kiểm tra đầu vào "Gợi ý" + nút "Bỏ qua kiểm tra đầu vào" | `road-sheet-new-*` |
-| 5d | Thẻ bước đã xong | `#/ielts/plan?s=mid&sheet=b16` | "✓ Đã xong 5/5 mục", mọi mục "Làm lại" | `road-sheet-past-*` |
-| 6 | Bấm nút khoá | `#/ielts/plan?s=mid&tap=locked` | Rung + toast "Xong Bước 17 để mở · Còn 3 mục" | `road-locked-*` |
-| 7 | Vừa xong 1 mục | `#/ielts/plan?s=mid&just=b17m2` | Vòng Bước 17 nảy lên (3/5); thẻ "Hôm nay đạt rồi" bật ra; toast "Đạt mục tiêu hôm nay" | `road-just-*` |
+| 1 | Người mới | `#/ielts/plan?s=new` | Chặng 1 "Bản thân & gia đình"; Bước 1 hiện tại (0/5 mục, có Kiểm tra đầu vào); Bước 2–8, Ôn tập chặng, Kiểm tra chặng khoá | `road-new-*` |
+| 2 | Giữa chặng | `#/ielts/plan?s=mid` | Chặng 3 "Giáo dục" (dải màu); Bước 21–23 xong; Bước 24 hiện tại "Tiếp tục" 2/4 mục; sau đó khoá; "Hôm nay: 1 mục là đạt" | `road-mid-*` |
+| 3 | Đạt hôm nay | `#/ielts/plan?s=done` | Bước 24 3/4; thẻ "Hôm nay đạt rồi" · 7 ngày liên tiếp · "Còn 1 mục để xong Bước 24" · Làm tiếp; thanh trên "✓ Đạt hôm nay" | `road-done-*` |
+| 4 | Vừa xong bước | `#/ielts/plan?s=stepdone&just=b24m3` | Bước 24 ✓; Bước 25 mở; toast "Xong Bước 24 · Đã mở Bước 25" | `road-stepdone-*` |
+| 5 | Chi tiết bước | `#/ielts/plan?s=mid&sheet=cur` | "Chặng 3 · Giáo dục · Bước 24" · thanh 2/4 "xong hết để mở Bước 25" · "Xong 1 mục bất kỳ là đạt hôm nay" · 4 mục (2 ✓ Làm lại, Nghe "Gợi ý" Bắt đầu, Ngữ pháp) | `road-sheet-*` |
+| 5b | Chi tiết bước · đã đạt | `#/ielts/plan?s=done&sheet=cur` | Dòng "✓ Hôm nay đã đạt · 7 ngày liên tiếp" | `road-sheet-done-*` |
+| 5c | Chi tiết bước · người mới | `#/ielts/plan?s=new&sheet=cur` | Kiểm tra đầu vào "Gợi ý" + nút "Bỏ qua kiểm tra đầu vào" | `road-sheet-new-*` |
+| 5d | Chi tiết bước đã xong | `#/ielts/plan?s=mid&sheet=b23` | Bước 23: "✓ Đã xong 3/3 mục", mọi mục "Làm lại" | `road-sheet-past-*` |
+| 6 | Bấm nút khoá | `#/ielts/plan?s=mid&tap=locked` | Rung + toast "Xong Bước 24 để mở · Còn 2 mục" | `road-locked-*` |
+| 7 | Vừa xong 1 mục | `#/ielts/plan?s=mid&just=b24m2` | Vòng Bước 24 nảy lên (3/4); thẻ "Hôm nay đạt rồi" bật ra; toast "Đạt mục tiêu hôm nay" | `road-just-*` |
 | 7b | Như 7 · giảm chuyển động | `…&rm=1` | Không hiệu ứng, vẫn có toast | `road-just-rm-*` |
-| 8 | Chặng đã qua mở | `#/ielts/plan?s=mid&past=open` | Chặng 1, 2: nút ✓ "7/7 bước" | `road-past-open-*` |
-| 9 | Chặng sau + cúp mốc | `#/ielts/plan?s=mid&focus=future` | Chặng 4…16 khoá; cúp "Mốc 1 · Band 5.0 · Kiểm tra mốc sau chặng 17"; Mốc 2–4 | `road-future-*` |
+| 8 | Danh sách chặng | `#/ielts/plan?s=mid&picker=1&focus=top` | Mở dưới dải: nhóm Mốc 1–4, mỗi chặng chủ đề · tầng · x/10; chặng đang chọn tô nền | `road-picker-*` |
+| 8b | Chặng đã qua | `#/ielts/plan?s=mid&unit=2` | Chặng 2 "Thói quen hằng ngày" màu Tiền IELTS, 10 nút ✓ | `road-unit-past-*` |
+| 9 | Xem trước chặng sau | `#/ielts/plan?s=mid&unit=4&focus=top` | Chặng 4 "Sức khoẻ", 10 nút khoá | `road-unit-future-*` |
 | — | Cả bản đồ | `#/ielts/plan?s=mid&full=1&shot=1` | Ảnh cả trang | `road-map-full-*` |
-| 10 | Dạng danh sách | `#/ielts/plan/week?s=mid` | 7 ô bước của chặng (số bước, x/y, chấm màu mục) · Bước hiện tại + danh sách mục · 65 chặng, 4 tầng, 4 mốc | `road-week-*` |
-| 11 | Màn làm bài từ đường | `#/ielts/listening/cam15-t3?parts=3&from=road&node=b17m2&s=mid` | "‹ Lộ trình" · Nghe · Câu 4/10 · Nộp bài | `road-take-*` |
-| 11b | Kết quả → về đường | `…&step=result` | "Đúng 7/10 · 70%" · "Bước 17 · 3/5 mục" · "Đạt mục tiêu hôm nay · 7 ngày liên tiếp" · Về Lộ trình | `road-take-result-*` |
+| 10 | Dạng danh sách | `#/ielts/plan/week?s=mid` | 10 ô bước của chặng (số bước, x/y, chấm màu mục) · Bước hiện tại + danh sách mục · 46 chặng, 4 tầng, 4 mốc | `road-week-*` |
+| 11 | Màn làm bài từ đường | `#/ielts/listening/cam15-t3?parts=3&from=road&node=b24m2&s=mid` | "‹ Lộ trình" · Nghe · Câu 4/10 · Nộp bài | `road-take-*` |
+| 11b | Kết quả → về đường | `…&step=result` | "Đúng 7/10 · 70%" · "Bước 24 · 3/4 mục" · "Đạt mục tiêu hôm nay · 7 ngày liên tiếp" · Về Lộ trình | `road-take-result-*` |
 
-Máy tính ≥ 1024: cột phải dính 300 (thẻ Mốc 1 · Band dự đoán · "Chặng 3 · 2/7 bước · lửa"). Xem ảnh `*-desktop-*`.
+Máy tính ≥ 1024: cột phải dính 360: Bước đang xem (thay pop-up) · Hôm nay (chuỗi ngày, 7 chấm) · Mục tiêu (band 2×2 + Mốc 1). Dải chặng rộng 90%. Xem ảnh `*-desktop-*`.
 
 ## Tham số demo
 
 | Tham số | Ý nghĩa |
 | --- | --- |
 | `s=new\|mid\|done\|stepdone` | Kịch bản (mặc định `mid`) |
-| `sheet=cur\|b<số bước>` | Mở thẻ bước |
+| `sheet=cur\|b<số bước>` | Mở chi tiết bước |
 | `tap=locked` | Tự bấm nút khoá đầu tiên |
 | `just=<id mục>` | Vừa xong mục đó (như quay về từ màn làm bài) |
 | `rm=1` | Giả lập giảm chuyển động |
-| `past=open` | Mở các chặng đã qua |
+| `unit=<số>` | Chặng đang xem (mặc định: chặng hiện tại) |
+| `picker=1` | Mở danh sách chặng |
 | `focus=top\|future` | Chỗ cuộn tới khi mở (mặc định: bước hiện tại) |

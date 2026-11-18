@@ -19,7 +19,8 @@ Owner 2026-11-18: "mỗi ngày 1 step. 1 step sẽ có nhiều mục, VD Duoling
 - [x] Mockup `road.js` viết lại + css + menu màn (`data.js`) + `screens.md`
 - [x] Ảnh 17 màn × 3 cỡ × sáng/tối = 102 ảnh, không lỗi trang
 - [x] Commit + push; báo owner xem
-- [ ] Owner chốt mockup → worker code F11 (core + API + web) theo spec mới
+- [x] Owner góp ý vòng 2 (cùng ngày): máy tính hiện chi tiết bước ở cột phải; đường thẳng; không trống; xem tất cả chặng; nhiều bước mỗi chặng; tham khảo Duolingo trên tablet; chỉ hiện bước của chặng chọn; cột phải gọn; dải chặng 90%; bỏ hình minh hoạ → mockup v4 (108 ảnh)
+- [ ] Owner chốt mockup v4 → worker code F11 (core + API + web) theo spec mới
 
 ## Kết quả
 - Repo duy nhất: `exam-prep-web`; worktree S4, F9 ở `.worktrees/`.
