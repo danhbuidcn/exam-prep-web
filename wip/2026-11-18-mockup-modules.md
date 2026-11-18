@@ -38,11 +38,19 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 
 ## Mục: S4 Viết Nói
 - [x] Đọc spec F1–F8, demo sprint-4 cũ (`docs/specs/sprint-4/design/demo`), khung chung (`app.js`, `ui.js`, `base.css`); chốt cách làm (xem Kết quả): 1 file `s4-write-speak.js` + `s4-write-speak.css` (tiền tố `s4-`), màn làm bài dùng `A.ui.examFrame`, route riêng `/ielts/writing`, `/ielts/speaking` (tab Viết/Nói của Đề thi thử), `/ielts/mistakes` (Lỗi lặp Viết & Nói)
-- [ ] Chọn đề Viết/Nói (F1: danh sách, theo dạng, hộp phạm vi, rỗng, hết lượt AI) + màn Viết (F2, 11 trạng thái) + kết quả Viết (F3, 4 tiêu chí, phản hồi chi tiết, trạng thái chờ/lỗi/ngắn/cả đề)
-- [ ] Nói (F4: xin micro, Part 1–3, ghi âm mô phỏng, im lặng, tải lỗi, giọng giám khảo lỗi, thoát) + kết quả Nói (F5)
-- [ ] Viết lại (F6: thẻ lỗi, kiểm tra, xem đáp án, nói lại, thẻ từ vựng, hết lượt) + Impromptu (F7: sẵn sàng, quay, Part 1–3, cài đặt, lịch sử) + danh sách Nhận xét, Lỗi lặp (F8)
-- [ ] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s4-write-speak` không tràn/không lỗi console
-- [ ] `docs/specs/design/screens/s4-write-speak.md` + ảnh
+- [x] Chọn đề Viết/Nói (F1: danh sách, theo dạng, hộp phạm vi, rỗng, hết lượt AI) + màn Viết (F2, 11 trạng thái) + kết quả Viết (F3, 4 tiêu chí, phản hồi chi tiết, trạng thái chờ/lỗi/ngắn/cả đề) — 67 màn trong 1 file JS; chạy được (chọn phạm vi, gõ đếm từ, nộp)
+- [x] Nói (F4: xin micro, Part 1–3, ghi âm mô phỏng, im lặng, tải lỗi, giọng giám khảo lỗi, thoát) + kết quả Nói (F5) — bấm thử ghi/dừng/im lặng chạy đúng
+- [x] Viết lại (F6: thẻ lỗi, kiểm tra, xem đáp án, nói lại, thẻ từ vựng, hết lượt) + Impromptu (F7: sẵn sàng, quay, Part 1–3, cài đặt, lịch sử) + danh sách Nhận xét, Lỗi lặp (F8) — Impromptu quay chủ đề, Lỗi lặp, Nhận xét chạy được
+- [x] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s4-write-speak` không tràn/không lỗi console — `check-tokens: OK`; 67 màn × 3 cỡ × sáng/tối (402 ảnh) `mockup-shots: OK`, 0 tràn, 0 lỗi console
+- [x] `docs/specs/design/screens/s4-write-speak.md` + ảnh — 11 điểm "Đã tự chốt", 168 ảnh của 28 màn
+
+### Kết quả
+- **Làm:** `js/screens/s4-write-speak.js` (67 màn, từ lần chạy trước) + `css/s4-write-speak.css` (mới, tiền tố `s4-`, chỉ token, chuyển từ CSS demo sprint-4 cũ sang class `s4-…` và bỏ phần khung riêng vì đã dùng `A.ui.examFrame`). Tài liệu: [s4-write-speak.md](../docs/specs/design/screens/s4-write-speak.md).
+- **Tự chốt:** 11 điểm trong screens.md. Chính: màn Viết trên điện thoại cuộn cả trang (đề trên, ô viết dưới); im lặng = dừng ghi dưới 2 giây; "whisper" đổi thành "Chờ nhận giọng"; hết giờ khi luyện vẫn viết/nộp được.
+- **Kiểm tra:** `check-tokens: OK`; `mockup-shots` 67 màn × 6 = 402 ảnh, 0 tràn ngang, 0 lỗi console; bấm thử bằng playwright: chọn phạm vi → màn Viết → gõ đếm từ → đổi Task → hộp nộp, ghi/dừng Nói, mở tiêu chí kết quả, quay Impromptu, Lỗi lặp.
+- **Không sửa** `app.js`, `base.css`, `data.js`, `ui.js`. Chỉ commit 168/402 ảnh (28 màn tiêu biểu); chụp lại đủ bằng lệnh trong screens.md.
+- **Cho bước review / điều phối:** (1) chưa có nút "Hỏi gia sư" trong màn Viết/kết quả — cần `EP.tutorOpen(...)` hoặc link `?tutor=` của S6 nếu muốn; (2) route `mistakes` là tab "Viết & Nói" của Nhật ký lỗi: S2 cần link tới `#/ielts/mistakes` hoặc nhúng `EP.s4Mistakes(A, q)`; (3) tab Đọc/Nghe của Đề thi thử trong S4 link sang `#/ielts/mock-tests?tab=reading|listening` (S2 phải vẽ).
+- **Còn lại:** không có việc dở trong phạm vi S4.
 
 ## Mục: S5 Kế hoạch Thống kê
 - [x] Đọc spec F1–F10, khung chung (`ui.js`, `base.css`, `app.js`), `road.js`. Hiện trạng: `s5-plan-stats.js` (610 dòng, 36 màn) đã có từ lần chạy trước nhưng `s5-plan-stats.css` mới 1 dòng → còn thiếu CSS + kiểm tra + tài liệu. Chốt: giữ nguyên `road.js` (Đường học, không thuộc mục này), "kế hoạch tuần" = màn Lộ trình/`plan/week` của Đường học nên chỉ link sang.
