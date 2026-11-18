@@ -46,12 +46,17 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 
 ## Mục: S5 Kế hoạch Thống kê
 - [x] Đọc spec F1–F10, khung chung (`ui.js`, `base.css`, `app.js`), `road.js`. Hiện trạng: `s5-plan-stats.js` (610 dòng, 36 màn) đã có từ lần chạy trước nhưng `s5-plan-stats.css` mới 1 dòng → còn thiếu CSS + kiểm tra + tài liệu. Chốt: giữ nguyên `road.js` (Đường học, không thuộc mục này), "kế hoạch tuần" = màn Lộ trình/`plan/week` của Đường học nên chỉ link sang.
-- [ ] Chạy thử `mockup-shots.mjs --module s5-plan-stats`, sửa lỗi JS/console (nếu có)
-- [ ] Viết `css/s5-plan-stats.css` (tiền tố `s5-`, chỉ token): kiểm tra đầu vào R/L + S/W, kế hoạch sẵn sàng, Tổng quan (chào, kế hoạch hôm nay, band dự đoán, chuông), Thông báo, Thống kê (biểu đồ, heatmap, độ thành thạo); 3 cỡ × sáng/tối
-- [ ] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s5-plan-stats` 0 tràn ngang / 0 lỗi console, xem ảnh để sửa vỡ bố cục
-- [ ] `docs/specs/design/screens/s5-plan-stats.md` (bảng màn, "Đã tự chốt") + ảnh tiêu biểu vào `docs/specs/design/screenshots/`
+- [x] Chạy thử `mockup-shots.mjs --module s5-plan-stats`, sửa lỗi JS/console (nếu có) — 34 màn, 0 lỗi console; sửa 2 chỗ JS: biểu đồ giờ học dùng `calc(% * px)` không hợp lệ → đổi sang biến `--v`; đổi lớp trùng `.s5-pt` (tiêu đề vs điểm biểu đồ) → `.s5-dot`
+- [x] Viết `css/s5-plan-stats.css` (tiền tố `s5-`, chỉ token): kiểm tra đầu vào R/L + S/W, kế hoạch sẵn sàng, Tổng quan (chào, kế hoạch hôm nay, band dự đoán, chuông), Thông báo, Thống kê (biểu đồ, heatmap, độ thành thạo); 3 cỡ × sáng/tối — ~330 dòng; `.s5-nt.un` trùng `.un` của road.css (position:absolute) → đổi `.s5-unread`
+- [x] `tools/check-tokens.sh` sạch, `mockup-shots.mjs --module s5-plan-stats` 0 tràn ngang / 0 lỗi console, xem ảnh để sửa vỡ bố cục — `check-tokens: OK`; 34 màn × 3 cỡ × sáng/tối (204 ảnh) `mockup-shots: OK`
+- [x] `docs/specs/design/screens/s5-plan-stats.md` (bảng màn, "Đã tự chốt") + ảnh tiêu biểu vào `docs/specs/design/screenshots/` — 9 điểm đã chốt, 90 ảnh của 15 màn tiêu biểu
 
 ### Kết quả
+- **Làm:** `css/s5-plan-stats.css` (mới, trước chỉ có 1 dòng) + sửa nhỏ `s5-plan-stats.js` (34 màn, từ lần chạy trước): Lộ trình sẵn sàng (F1), Kiểm tra đầu vào Đọc+Nghe (F2) và Viết+Nói (F3), Tổng quan có kế hoạch hôm nay, band dự đoán, chuông thông báo (F8/F5/F4), Thông báo (F9), Thống kê + độ thành thạo (F10/F7). Tài liệu: [s5-plan-stats.md](../docs/specs/design/screens/s5-plan-stats.md).
+- **Tự chốt:** kế hoạch tuần (F6) = màn Lộ trình của Đường học, S5 chỉ link sang, không vẽ lại; Tổng quan 2 cột trên máy tính, 1 cột trên tablet/điện thoại; chuông là popover; biểu đồ band bằng SVG thật. Band 5.0 và Bước 24 khớp `road.js`.
+- **Không sửa** `app.js`, `base.css`, `data.js`, `ui.js`, `road.js`. Chỉ commit 90/204 ảnh (15 màn tiêu biểu); chụp lại toàn bộ bằng `node tools/mockup-shots.mjs --module s5-plan-stats`.
+- **Cho bước review / điều phối:** `road.css` có lớp chung không tiền tố `.un` (nút chặng, `position:absolute`) dễ đụng class của phân hệ khác — nên đổi thành `.road-un` khi review.
+- **Còn lại:** không có việc dở trong phạm vi S5.
 
 ## Mục: S6 Luyện thêm (mới)
 - [x] Đọc spec `docs/specs/sprint-6/` F1–F7, khung chung (`app.js`, `ui.js`, `base.css`, README); chốt: 1 file `s6-practice.js` + `s6-practice.css` (tiền tố `s6-`, data-act `s6:`); route `/ielts/shadowing[/id]`, `/ielts/pronunciation[/n[/practice]]`, `/ielts/tutor` + nút nổi/panel (overlay, mở từ module khác bằng `EP.tutorOpen(kind)`), `/ielts/lessons[/code]`, `/ielts/tools[/id|history]`, `/ielts/samples[/slug]`; màn trình phát/luyện/bài học dùng `A.ui.examFrame`/toàn màn; trạng thái xem trước qua tham số URL
