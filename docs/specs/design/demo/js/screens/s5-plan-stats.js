@@ -305,7 +305,7 @@
   ];
   function noteLi(n, read) {
     var u = n.u && !read;
-    return '<li><a class="s5-nt' + (u ? ' un' : '') + '" href="#' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
+    return '<li><a class="s5-nt' + (u ? ' s5-unread' : '') + '" href="#' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
   }
   function bellPop(q, A) {
     var read = A.store(ID).get('read', false);
