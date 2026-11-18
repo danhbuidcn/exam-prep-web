@@ -18,7 +18,7 @@
   var K = {
     diagnostic: { short: 'Đầu vào', name: 'Kiểm tra đầu vào', c: 'p', icon: 'target', screen: 'Kiểm tra đầu vào', href: '/ielts/diagnostic', pct: true },
     vocab_review: { short: 'Ôn từ', name: 'Ôn từ vựng', c: 'p', icon: 'repeat', screen: 'Ôn từ', href: '/ielts/vocab/review?kind=review' },
-    vocab_new: { short: 'Từ mới', name: 'Học 10 từ mới', c: 'p', icon: 'Từ vựng', screen: 'Học từ mới', href: '/ielts/vocab/review?kind=new' },
+    vocab_new: { short: 'Từ mới', name: 'Học nhóm từ', c: 'p', icon: 'Từ vựng', screen: 'Học từ mới', href: '/ielts/vocab/review?kind=new' },
     grammar: { short: 'Ngữ pháp', name: 'Ngữ pháp', c: 'p', icon: 'Ngữ pháp', screen: 'Luyện ngữ pháp', href: '/ielts/grammar/present-perfect/2/practice' },
     reading: { short: 'Đọc', name: 'Đọc', c: 'r', skill: 'Đọc', icon: 'bookopen', screen: 'Đọc', href: '/ielts/reading/cam15-t2?parts=1', pct: true },
     listening: { short: 'Nghe', name: 'Nghe', c: 'l', skill: 'Nghe', icon: 'headphones', screen: 'Nghe', href: '/ielts/listening/cam15-t3?parts=3', pct: true },
@@ -261,7 +261,7 @@
       var m2 = model(scn, { just: n.id }), s = stepOf(m2, n.sid), nxt = unitSteps(m2, s.unit)[s.i + 1], first = !n.done && m.today === 0;
       var goalTxt = s.full ? 'Xong ' + stepName(s) + (nxt ? ' · mở ' + stepName(nxt) : '') : stepName(s) + ' · ' + s.done + '/' + s.total + ' mục';
       body = '<section class="rcard rres"><span class="rres-ic' + (s.full ? ' ok' : '') + '">' + ic(s.full ? 'trophy' : 'check', 40) + '</span>' +
-        '<h1>' + (n.kind === 'diagnostic' ? 'Band khởi đầu 5.0' : k.pct ? 'Đúng 7/10 · 70%' : 'Xong ' + (n.kind === 'vocab_new' ? '10 từ mới' : n.kind === 'dictation' ? '8 câu' : '24 thẻ')) + '</h1>' +
+        '<h1>' + (n.kind === 'diagnostic' ? 'Band khởi đầu 5.0' : k.pct ? 'Đúng 7/10 · 70%' : 'Xong ' + (n.kind === 'vocab_new' ? 'nhóm từ' : n.kind === 'dictation' ? '8 câu' : '24 thẻ')) + '</h1>' +
         '<p class="rmut">' + esc(nodeTitle(n)) + (n.detail ? ' · ' + esc(n.detail.split(' · ').slice(qType(n) ? 1 : 0).join(' · ')) : '') + '</p>' +
         '<p class="rres-goal' + (s.full ? ' ok' : '') + '">' + ic(s.full ? 'award' : 'star', 16) + goalTxt + '</p>' +
         (first ? '<p class="rres-goal day">' + ic('flame', 16) + 'Đạt hôm nay · ' + m2.streak + ' ngày liên tiếp</p>' : '') +
@@ -284,8 +284,7 @@
       } else {
         inner = '<div class="rtk-word"><b>sustainable</b><span class="rmut">/səˈsteɪnəb(ə)l/ · adjective</span><p>able to continue over a period of time without damaging the environment</p></div>';
       }
-      body = '<section class="rcard"><h2 class="rtk-t">' + esc(nodeTitle(n)) + (qType(n) ? ' · ' + esc(qType(n)) : '') + '</h2>' + inner + '</section>' +
-        '<p class="rtk-demo">Demo: màn làm bài rút gọn. Bấm "' + (k.pct ? 'Nộp bài' : 'Hoàn thành') + '" để xem vòng quay về đường.</p>';
+      body = '<section class="rcard"><h2 class="rtk-t">' + esc(nodeTitle(n)) + (qType(n) ? ' · ' + esc(qType(n)) : '') + '</h2>' + inner + '</section>';
     }
     var o = { back: { label: back, href: '#/ielts/plan', act: 'r:exit' }, title: k.screen, body: body };
     if (!res) {

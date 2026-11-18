@@ -707,7 +707,7 @@
   }
   function otherCard(o, A) {
     return '<article class="card s3v-gc na">' + typeIcon(o.type) + '<div class="s3v-gb"><span class="s3v-gt">' + E(o.title) + '</span><div class="s3v-gm"><span>' + TYPES[o.type][0] + '</span><span>' + o.cefr + '</span><span>' + o.n + ' từ</span></div></div>' +
-      '<div class="s3v-gs"><span class="chip mut">Chưa có trong demo</span></div></article>';
+      '<div class="s3v-gs"><span class="chip mut">Sắp có</span></div></article>';
   }
   function rootCards(A) {
     var d = done();
@@ -846,7 +846,7 @@
     if (a === 'more') { ui.lim = 999; return A.render(); }
     if (a === 'retry') return A.go('/ielts/vocab');
     if (a === 'say') { var w = d.w; return A.toast('Đang phát: ' + w, (d.v || 'UK') + (W[w] ? ' ' + (d.v === 'US' ? W[w].us || W[w].ipa : W[w].ipa) : '')); }
-    if (a === 'peek') { var lw = d.w; if (!W[lw]) return A.toast(lw, 'Chưa có mục từ trong demo'); return A.openDialog({ title: lw, body: miniEntry(lw) + '<div class="s3v-btns">' + A.ui.btn('Xem mục từ đầy đủ', { kind: 'out', sm: 1, href: '#/ielts/vocab/word/' + encodeURIComponent(lw) }) + '</div>', closeLabel: 'Đóng' }); }
+    if (a === 'peek') { var lw = d.w; if (!W[lw]) return A.toast(lw, 'Mục từ sắp có'); return A.openDialog({ title: lw, body: miniEntry(lw) + '<div class="s3v-btns">' + A.ui.btn('Xem mục từ đầy đủ', { kind: 'out', sm: 1, href: '#/ielts/vocab/word/' + encodeURIComponent(lw) }) + '</div>', closeLabel: 'Đóng' }); }
     if (a === 'trans') { ui.trans[id] = !ui.trans[id]; return A.render(); }
     if (a === 'pick') { ui.ans[id + ':' + d.k] = +d.j; return again(); }
     if (a === 'rpick') { ui.ans['rv:' + (+q.i || 0)] = +d.j; return again(); }

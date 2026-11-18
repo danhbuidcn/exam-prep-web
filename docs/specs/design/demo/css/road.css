@@ -208,7 +208,6 @@
 .rtk-opts span { padding:10px 16px; border-radius:12px; border:1px solid var(--input); background:var(--card); }
 .rtk-word b { display:block; font-size:24px; line-height:32px; }
 .rtk-word p { margin-top:8px; }
-.rtk-demo { font-size:13px; color:var(--muted-fg); padding:10px 12px; border:1px dashed var(--input); border-radius:12px; }
 .rres { align-items:center; text-align:center; padding:32px 20px; gap:12px; }
 .rres h1 { font-size:24px; line-height:32px; }
 .rres-st { display:flex; gap:6px; }

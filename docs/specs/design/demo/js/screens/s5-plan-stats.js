@@ -26,12 +26,12 @@
   var STEP1 = [
     { id: 'diag', k: 'diagnostic', t: 'Kiểm tra đầu vào', m: 10, d: 'Đọc + Nghe · tự đổi độ khó' },
     { id: 'b1m0', k: 'vocab_review', t: 'Ôn từ vựng', m: 10, d: '24 từ đến hạn' },
-    { id: 'b1m1', k: 'vocab_new', t: 'Học 10 từ mới', m: 10, d: 'Nhóm Trường học' },
+    { id: 'b1m1', k: 'vocab_new', t: 'Học nhóm từ', m: 10, d: 'Nhóm Trường học' },
     { id: 'b1m2', k: 'listening', t: 'Nghe · Section 1', m: 30, d: 'Form completion', band: '5.0' },
     { id: 'b1m3', k: 'grammar', t: 'Ngữ pháp', m: 15, d: 'Present Perfect · Bài 1' }];
   var STEP24 = [
     { id: 'b24m0', k: 'vocab_review', t: 'Ôn từ vựng', m: 10, d: '22 từ đến hạn' },
-    { id: 'b24m1', k: 'vocab_new', t: 'Học 10 từ mới', m: 10, d: 'Nhóm Giáo viên' },
+    { id: 'b24m1', k: 'vocab_new', t: 'Học nhóm từ', m: 10, d: 'Nhóm Giáo viên' },
     { id: 'b24m2', k: 'listening', t: 'Nghe · Section 1', m: 30, d: 'Note completion', band: '5.5' },
     { id: 'b24m3', k: 'grammar', t: 'Ngữ pháp', m: 15, d: 'Articles · Bài 1' }];
   var STEP25 = [
