@@ -804,6 +804,205 @@
     ['#/ielts/lessons/w2-intro?step=4', 'Bài tập · gõ câu ngắn'], ['#/ielts/lessons/w2-intro?step=5', 'Bài tập · nghe và gõ lại'], ['#/ielts/lessons/w2-intro?step=6', 'Bài tập · viết mở (AI chấm)'], ['#/ielts/lessons/w2-intro?step=6&ex=wait', 'Bài tập mở · đang chấm'], ['#/ielts/lessons/w2-intro?step=6&ex=ok', 'Bài tập mở · phản hồi'],
     ['#/ielts/lessons/w2-intro?step=6&ex=quota', 'Bài tập mở · hết lượt AI'], ['#/ielts/lessons/w2-intro?step=6&ex=err', 'Bài tập mở · lỗi'], ['#/ielts/lessons/w2-intro?step=3&ask=1', 'Bài học · hỏi thêm'], ['#/ielts/lessons/w2-intro?step=3&outline=1', 'Bài học · dàn bài (màn nhỏ)'], ['#/ielts/lessons/w2-intro?done=1', 'Bài học · tổng kết'], ['#/ielts/lessons/w2-intro?state=loading', 'Bài học · đang tải'], ['#/ielts/lessons/w2-intro?state=error', 'Bài học · lỗi tải']
   );
+  // ═══════════════════════════════════════════════════════════════════
+  // F6 · Công cụ chấm / sinh mẫu  /ielts/tools · /ielts/tools/<công cụ> · /ielts/tools/history
+  //   Máy tính band (S2) nằm ở /ielts/tools/band-total|band-listening|band-reading|band-writing|band-speaking: module này trả null cho các route đó.
+  //   chấm Viết: w=short|ok (bài dán vào) · file=1 (đã gắn biểu đồ) · quota=0 (hết lượt AI) · prompt=1 · chấm Nói: mode=rec|file · rec=1 · done=1 · err=size|len
+  //   bài mẫu: prompt=1 (đã nhập đề) · band=9|8|7 · busy=1 (đang viết) · result=1 · err=1 · noai=1 · quota=0 · history: tab=w|s · empty=1 · state=loading|error
+  // ═══════════════════════════════════════════════════════════════════
+  function T(id, group, name, o) { return Object.assign({ id: id, g: group, name: name }, o || {}); }
+  var TOOLS = [
+    T('wt2-check', 'w', 'Chấm Task 2', { m: 'check', ic: 'pen', d: 'Dán bài để chấm 4 tiêu chí.', kind: 'Viết · Task 2' }), T('wt1a-check', 'w', 'Chấm Academic Task 1', { m: 'check', ic: 'pen', chart: true, d: 'Dán bài, đính kèm biểu đồ.', kind: 'Viết · Academic Task 1' }), T('wt1g-check', 'w', 'Chấm thư General', { m: 'check', ic: 'mail', d: 'Chấm cả giọng văn và đủ 3 ý.', kind: 'Viết · General Task 1', letter: true }),
+    T('wt2-sample', 'w', 'Bài mẫu Task 2', { m: 'sample', ic: 'bookopen', d: 'Bài mẫu theo đề và band bạn chọn.', kind: 'Viết · Task 2' }), T('wt1-sample', 'w', 'Bài mẫu Task 1', { m: 'sample', ic: 'bookopen', d: 'Bài mẫu Academic Task 1.', kind: 'Viết · Task 1' }), T('wt1g-sample', 'w', 'Thư mẫu General', { m: 'sample', ic: 'mail', d: 'Thư mẫu General Task 1.', kind: 'Viết · General Task 1', letter: true }),
+    T('sp1-check', 's', 'Chấm Part 1', { m: 'check', ic: 'mic', part: 1, d: 'Ghi âm hoặc tải tệp để chấm.', kind: 'Nói · Part 1' }), T('sp2-check', 's', 'Chấm Part 2', { m: 'check', ic: 'mic', part: 2, d: 'Ghi âm hoặc tải tệp để chấm.', kind: 'Nói · Part 2' }), T('sp3-check', 's', 'Chấm Part 3', { m: 'check', ic: 'mic', part: 3, d: 'Ghi âm hoặc tải tệp để chấm.', kind: 'Nói · Part 3' }),
+    T('sp1-sample', 's', 'Bài mẫu Part 1', { m: 'sample', ic: 'volume', part: 1, d: 'Câu trả lời mẫu, có giọng đọc.', kind: 'Nói · Part 1' }), T('sp2-sample', 's', 'Bài mẫu Part 2', { m: 'sample', ic: 'volume', part: 2, d: 'Bài nói mẫu theo thẻ đề.', kind: 'Nói · Part 2' }), T('sp3-sample', 's', 'Bài mẫu Part 3', { m: 'sample', ic: 'volume', part: 3, d: 'Câu trả lời mẫu cho Part 3.', kind: 'Nói · Part 3' })
+  ];
+  function tool(id) { return TOOLS.filter(function (x) { return x.id === id; })[0]; }
+  var BANDC = [['band-total', 'Band tổng', 'target'], ['band-listening', 'Listening', 'headphones'], ['band-reading', 'Reading', 'bookopen'], ['band-writing', 'Writing', 'pen'], ['band-speaking', 'Speaking', 'mic']];
+  function tcard(x) { return '<a class="s6-tool card" href="' + url('tools/' + x.id) + '"><span class="s6-actic">' + ic(x.ic, 18) + '</span><span class="s6-tt"><b>' + esc(x.name) + '</b><small>' + esc(x.d) + '</small></span>' + chip(x.m === 'check' ? 'Chấm' : 'Mẫu', x.m === 'check' ? 'sk-w' : 'sk-r') + '</a>'; }
+  function toolsHub(q) {
+    var calc = '<div class="s6-tgrid">' + BANDC.map(function (c) { return '<a class="s6-tool card" href="' + url('tools/' + c[0]) + '"><span class="s6-actic">' + ic(c[2], 18) + '</span><span class="s6-tt"><b>' + c[1] + '</b><small>Tính band ngay</small></span>' + ic('chev', 16) + '</a>'; }).join('') + '</div>';
+    var body = '<section class="s6-grp"><h2>Máy tính band</h2>' + calc + '</section><section class="s6-grp"><h2>Công cụ Viết</h2><div class="s6-tgrid">' + TOOLS.filter(function (x) { return x.g === 'w'; }).map(tcard).join('') + '</div></section>' +
+      '<section class="s6-grp"><h2>Công cụ Nói</h2><div class="s6-tgrid">' + TOOLS.filter(function (x) { return x.g === 's'; }).map(tcard).join('') + '</div></section>';
+    return page(title('Công cụ', null) + '<div class="s6-btns">' + btn('Lịch sử', { kind: 'out', sm: true, icon: 'clock', href: url('tools/history') }) + '</div>' + state(q, body));
+  }
+  var BASE_SENT = 'Many people believe that remote work benefits both employers and employees because it saves time and reduces costs. ';
+  function fillWords(n) { var w = [], t = BASE_SENT.trim().split(/\s+/); while (w.length < n) w = w.concat(t); return w.slice(0, n).join(' ') + '.'; }
+  function noteQuota(q) { return q.quota === '0' ? '<div class="note warn" role="alert">' + ic('clock', 16) + '<span>Hết lượt AI hôm nay. Bài sẽ được chấm vào ngày mai.</span></div>' : ''; }
+  function toolCheckW(x, q) {
+    var ess = ui.tl.essay[x.id]; if (ess == null) ess = q.w === 'short' ? fillWords(64) : q.w === 'ok' ? fillWords(132) : '';
+    var n = wc(ess), ok = n >= 100 && q.quota !== '0';
+    var chart = x.chart ? '<div class="fld"><span>Biểu đồ (nếu có)</span><div class="s6-drop' + (q.file ? ' has' : '') + '">' + ic('download', 22) + (q.file ? '<b>bieu-do-internet.png</b><small class="hint">412 KB</small>' : '<b>Đính kèm ảnh biểu đồ</b><small class="hint">PNG, JPG hoặc WebP · dưới 4 MB</small>') + btn(q.file ? 'Đổi ảnh' : 'Chọn ảnh', { kind: 'out', sm: true, act: 's6:noop' }) + '</div></div>' : '';
+    var form = noteQuota(q) + A.ui.field({ label: x.letter ? 'Đề thư (nếu có)' : 'Đề bài (nếu có)', name: 's6-tprompt', multiline: true, value: q.prompt || q.w ? (x.letter ? 'You recently bought a laptop that arrived late. Write a letter to the company.' : 'Some people think remote work is better for both employees and employers. To what extent do you agree?') : '', hint: 'Có đề thì chấm tiêu chí Task đúng hơn.' }) + chart +
+      '<label class="fld" for="s6-essay">Bài viết của bạn<textarea class="inp s6-essay" id="s6-essay" rows="9" placeholder="Dán bài vào đây…">' + esc(ess) + '</textarea></label>' +
+      '<div class="s6-wcrow"><span class="s6-wc' + (n < 100 ? ' low' : '') + '" id="s6-twc">' + (n < 100 ? n + ' từ · tối thiểu 100' : n + ' từ') + '</span><button type="button" class="btn pri" id="s6-grade" data-act="s6:tl-grade" data-v="' + x.id + '"' + (ok ? '' : ' disabled') + '>' + ic('sparkles', 16) + '<span>Chấm bài</span></button></div>';
+    return form;
+  }
+  function toolCheckS(x, q) {
+    var mode = q.mode || ui.tl.mode, done = !!q.done || ui.tl.recorded, rec = !!q.rec || ui.tl.rec, er = q.err;
+    var seg = A.ui.seg([['rec', 'Ghi âm'], ['file', 'Tải tệp']], mode, 's6:tl-mode');
+    var pane;
+    if (mode === 'file') pane = '<div class="s6-drop' + (done || ui.tl.file ? ' has' : '') + '">' + ic('download', 22) + (done || ui.tl.file ? '<b>noi-part-' + x.part + '.m4a</b><small class="hint">0:48 · 0,9 MB</small>' : '<b>Chọn tệp ghi âm</b><small class="hint">Tối đa 120 giây · 4 MB</small>') + btn(done || ui.tl.file ? 'Đổi tệp' : 'Chọn tệp', { kind: 'out', sm: true, act: 's6:tl-file' }) + '</div>' + (er ? '<p class="err" role="alert">' + (er === 'size' ? 'Tệp quá lớn: tối đa 4 MB.' : 'Bản ghi quá dài: tối đa 120 giây.') + '</p>' : '');
+    else pane = '<div class="s6-micw"><button type="button" class="s6-round rec' + (rec ? ' on' : '') + '" data-act="s6:tl-rec" aria-label="' + (rec ? 'Dừng ghi' : 'Ghi âm') + '">' + (rec ? '<span class="s6-stop"></span>' : ic('mic', 28)) + '</button><span class="hint">' + (rec ? 'Đang ghi 0:31 / 2:00' : done ? 'Đã ghi 0:48' : 'Bấm để ghi — tối đa 120 giây') + '</span>' + (done && !rec ? '<div class="s6-btns">' + btn('Nghe lại', { kind: 'out', sm: true, icon: 'play', act: 's6:ls-say' }) + btn('Ghi lại', { kind: 'ghost', sm: true, act: 's6:tl-rec' }) + '</div>' : '') + '</div>';
+    var ready = (done || ui.tl.file) && !rec && q.quota !== '0' && !er;
+    return noteQuota(q) + A.ui.field({ label: 'Câu hỏi (nếu có)', name: 's6-tq', multiline: true, value: q.prompt ? (x.part === 2 ? 'Describe a book you enjoyed reading.' : 'What do you like most about your hometown?') : '' }) + '<div>' + seg + '</div>' + pane +
+      '<div class="s6-wcrow"><span></span><button type="button" class="btn pri" data-act="s6:tl-grade" data-v="' + x.id + '"' + (ready ? '' : ' disabled') + '>' + ic('sparkles', 16) + '<span>Chấm bài</span></button></div>';
+  }
+  var SAMPLE_W = ['Remote working has moved from a pandemic stopgap to a permanent feature of modern employment, and I largely agree that it benefits both workers and their employers, although the arrangement is not without drawbacks.',
+    'For employees, the most obvious gain is time. Eliminating a daily commute can free up several hours each week, which many people reinvest in exercise, family or further study. This, in turn, tends to improve well-being and, consequently, concentration at work. Employers also profit: reduced demand for office space lowers overheads, while access to a nationwide talent pool allows firms to recruit the best candidates rather than merely the closest. Moreover, studies of flexible working consistently report lower absenteeism, which translates into more reliable output. Such flexibility is also valuable for parents and carers, who might otherwise be excluded from full-time work.',
+    'Nevertheless, remote work is not a universal solution. Collaboration can suffer when colleagues rarely meet, and junior staff in particular may miss the informal mentoring that happens naturally in an office. Another concern is that the boundary between home and work becomes blurred; employees who never fully leave the office risk burnout, and managers may inadvertently encourage overwork by expecting instant replies. Companies that ignore these risks may find that short-term savings are offset by higher staff turnover. These problems, however, can be mitigated through regular video meetings, clear working hours and occasional in-person days.',
+    'In conclusion, the advantages of working from home outweigh its disadvantages for most organisations, provided that companies invest in communication, trust and sensible limits on availability.'];
+  var SAMPLE_S = ['The book I want to talk about is "The Alchemist", which I read about two years ago, during a long train journey from Hanoi to Hue.',
+    'It tells the story of a young shepherd who dreams of finding treasure and sets off across the desert to look for it. Along the way he meets people who teach him that the journey matters more than the destination, and that listening to your heart is not as easy as it sounds.',
+    'What I enjoyed most was how simple the language was, yet every chapter left me thinking. At that time I was unsure about my career, so the shepherd\'s doubts felt very familiar. I finished it in two days and, honestly, I have reread several pages since then.',
+    'I would recommend it to anyone who feels stuck, because it is short, gentle and surprisingly encouraging.'];
+  var ANALYSIS = [['Cấu trúc', [['"I largely agree … although the arrangement is not without drawbacks."', 'Nêu rõ quan điểm ngay mở bài và báo trước phần phản biện.'], ['"For employees, the most obvious gain is time."', 'Câu chủ đề mở đầu mỗi đoạn: đọc câu đầu là nắm ý cả đoạn.']]], ['Từ vựng', [['"reinvest in exercise, family or further study"', 'Cụm cụ thể thay cho "use the time for".'], ['"mitigated"', 'Từ học thuật chính xác thay cho "reduced".']]],
+    ['Ngữ pháp', [['"…, which many people reinvest in exercise…"', 'Mệnh đề quan hệ bổ sung thêm thông tin mà không cần câu mới.'], ['"provided that companies invest…"', 'Điều kiện trang trọng, thay cho "if".']]], ['Liên kết', [['"This, in turn, … consequently …"', 'Nối nhân – quả thành chuỗi.'], ['"Nevertheless … however …"', 'Đổi chiều ý rõ ràng mà không lặp một liên từ.']]]];
+  var ANALYSIS_S = [['Cấu trúc', [['"The book I want to talk about is…"', 'Mở bằng một câu giới thiệu rõ chủ đề.'], ['"What I enjoyed most was…"', 'Cụm báo hiệu chuyển ý, giúp người nghe theo kịp.']]], ['Từ vựng', [['"left me thinking"', 'Cụm tự nhiên thay cho "was interesting".'], ['"gentle and surprisingly encouraging"', 'Tính từ cụ thể thay vì "good".']]],
+    ['Ngữ pháp', [['"I finished it in two days and, honestly, I have reread several pages since then."', 'Quá khứ đơn và hiện tại hoàn thành dùng đúng chỗ.'], ['"I would recommend it to anyone who feels stuck"', 'Would + mệnh đề quan hệ trong lời khuyên.']]], ['Liên kết', [['"At that time … since then"', 'Nối các mốc thời gian mạch lạc.'], ['"…simple, yet every chapter left me thinking"', 'Nối ý tương phản bằng "yet".']]]];
+  function analysisHtml(spk) { return (spk ? ANALYSIS_S : ANALYSIS).map(function (a) { return '<div class="card s6-an"><div class="cbody" style="padding-top:16px"><h3 class="s6-h">' + a[0] + '</h3>' + a[1].map(function (r) { return '<blockquote class="s6-q">' + esc(r[0]) + '</blockquote><p>' + esc(r[1]) + '</p>'; }).join('') + '</div></div>'; }).join(''); }
+  function toolSample(x, q) {
+    var spk = x.g === 's', band = q.band || ui.tl.band || (spk ? '8' : '7'), res = q.result === '1' || ui.tl.result === x.id, busy = q.busy === '1' || ui.tl.busy === x.id;
+    var promptVal = q.prompt || res || busy ? (spk ? (x.part === 2 ? 'Describe a book you enjoyed reading.' : x.part === 3 ? 'How has reading habits changed in your country?' : 'What do you like most about your hometown?') : x.letter ? 'You recently bought a laptop that arrived late. Write a letter to the company.' : 'Some people think remote work is better for both employees and employers. To what extent do you agree?') : (ui.tl.prompt[x.id] || '');
+    var ok = promptVal.trim().length >= 10 && q.quota !== '0' && q.noai !== '1';
+    var form = noteQuota(q) + (q.noai === '1' ? '<div class="note warn" role="alert">' + ic('alert', 16) + '<span><b>Chưa cấu hình AI.</b> Nhờ quản trị viên bật AI ở Cài đặt → Quản trị.</span></div>' : '') +
+      A.ui.field({ label: spk ? 'Câu hỏi' : 'Đề bài', name: 's6-sprompt', multiline: true, value: promptVal, placeholder: 'Dán đề vào đây (ít nhất 10 ký tự)' }) + A.ui.field({ label: 'Ý của bạn', name: 's6-sidea', multiline: true, placeholder: 'Ý chính bạn muốn dùng, nếu có' }) +
+      '<div class="fld"><span>Band muốn học</span><div>' + A.ui.seg([['9', '9.0'], ['8', '8.0'], ['7', '7.0']], band, 's6:tl-band') + '</div><span class="hint" style="margin-top:6px;font-weight:400">Band để học cấu trúc, không phải điểm chính xác.</span></div>' +
+      '<div class="s6-wcrow"><span></span><button type="button" class="btn pri" id="s6-grade" data-act="s6:tl-gen" data-v="' + x.id + '"' + (ok ? '' : ' disabled') + '>' + ic('sparkles', 16) + '<span>' + (spk ? 'Viết câu trả lời mẫu' : 'Viết bài mẫu') + '</span></button></div>';
+    var out = '';
+    if (busy) out = '<div class="card"><div class="cbody" style="padding-top:20px" role="status">' + A.ui.loading() + '<p class="desc" style="text-align:center">Đang viết bài mẫu…</p></div></div>';
+    else if (q.err === '1') out = A.ui.error({ title: 'Chưa viết được', desc: 'Gia sư AI chưa phản hồi. Lượt AI chưa bị trừ.', act: 's6:tl-gen' });
+    else if (res) {
+      var text = (spk ? SAMPLE_S : SAMPLE_W), n = wc(text.join(' '));
+      out = '<div class="card s6-sres"><div class="chead"><div><h2>Bài mẫu · nhắm tới band ' + band + '.0</h2><p class="desc num">' + n + ' từ</p></div>' + (spk ? A.ui.iconBtn('volume', 'Nghe bài mẫu', { act: 's6:ls-say' }) : '') + '</div><div class="cbody">' + text.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>' +
+        '<h2 class="s6-h2">Điều gì làm nên bài này</h2><div class="s6-agrid">' + analysisHtml(spk) + '</div>' + A.ui.note('Học cấu trúc và cách dùng từ — đừng học thuộc hay nộp bài này.', 'warn') +
+        '<div class="s6-btns">' + btn('Viết lại với band khác', { kind: 'out', icon: 'refresh', act: 's6:tl-again' }) + btn('Xem lịch sử', { kind: 'ghost', href: url('tools/history') }) + '</div>';
+    }
+    return form + out;
+  }
+  function toolPage(x, q) {
+    var body = x.m === 'check' ? (x.g === 's' ? toolCheckS(x, q) : toolCheckW(x, q)) : toolSample(x, q);
+    return page(back('Công cụ', url('tools')) + '<div class="ptitle"><h1>' + esc(x.name) + '</h1></div>' + '<div class="s6-toolbody">' + state(q, body) + '</div>', 's6-tpg');
+  }
+  var HIST = [{ k: 'check', g: 'w', t: 'Viết · Task 2', b: '6.5', d: '18/11', to: '#/ielts/feedback/writing/f1' }, { k: 'sample', g: 'w', t: 'Viết · Task 2', b: '7', d: '17/11', to: url('tools/wt2-sample', { result: 1 }) }, { k: 'check', g: 'w', t: 'Viết · General Task 1', b: '6.0', d: '15/11', to: '#/ielts/feedback/writing/f1' }, { k: 'sample', g: 'w', t: 'Viết · Academic Task 1', b: '8', d: '12/11', to: url('tools/wt1-sample', { result: 1 }) },
+    { k: 'check', g: 's', t: 'Nói · Part 2', b: '6.0', d: '18/11', to: '#/ielts/feedback/speaking/g1' }, { k: 'sample', g: 's', t: 'Nói · Part 2', b: '8', d: '16/11', to: url('tools/sp2-sample', { result: 1 }) }, { k: 'check', g: 's', t: 'Nói · Part 1', b: '6.5', d: '14/11', to: '#/ielts/feedback/speaking/g1' }];
+  function toolHistory(q) {
+    var tab = q.tab || 'w', list = q.empty ? [] : HIST.filter(function (h) { return h.g === tab; });
+    var seg = '<div>' + A.ui.seg([['w', 'Viết'], ['s', 'Nói']], tab, 's6:th-tab') + '</div>';
+    var body = list.length ? '<div class="card"><ul class="s6-hl">' + list.map(function (h) { return '<li><a class="s6-hr" href="' + h.to + '"><span class="s6-tt"><b>' + h.t + '</b><small>' + h.d + '/2026</small></span>' + (h.k === 'check' ? chip('Chấm · band ' + h.b, 'sk-w') : chip('Mẫu · band ' + h.b + '.0', 'sk-r')) + ic('chev', 16) + '</a></li>'; }).join('') + '</ul></div>'
+      : A.ui.empty({ icon: 'inbox', title: 'Chưa có lần chạy nào', action: btn('Xem công cụ', { kind: 'out', href: url('tools') }) });
+    return page(back('Công cụ', url('tools')) + '<div class="ptitle"><h1>Lịch sử</h1></div>' + seg + state(q, body));
+  }
+  function wcLive(el) {
+    var id = el.dataset.tool || A.parse().parts[2], n = wc(el.value); ui.tl.essay[id] = el.value;
+    var c = A.$('#s6-twc', A.frame), b = A.$('#s6-grade', A.frame); if (c) { c.textContent = n < 100 ? n + ' từ · tối thiểu 100' : n + ' từ'; c.classList.toggle('low', n < 100); } if (b) b.disabled = n < 100 || A.parse().q.quota === '0';
+  }
+  INPUT['s6-essay'] = wcLive;
+  INPUT['f-s6-sprompt'] = function (el) { var id = A.parse().parts[2], b = A.$('#s6-grade', A.frame); ui.tl.prompt[id] = el.value; if (b) b.disabled = el.value.trim().length < 10 || A.parse().q.quota === '0'; };
+  ACTS['tl-grade'] = function (el) {
+    var x = tool(el.dataset.v); A.toast('Đang chấm bài…', 'Kết quả hiện như màn chấm trong Luyện đề');
+    setTimeout(function () { A.go(x.g === 's' ? '/ielts/feedback/speaking/g1' : '/ielts/feedback/writing/f1'); }, 600);
+  };
+  ACTS['tl-mode'] = function (el) { ui.tl.mode = el.dataset.v; goHere({ mode: el.dataset.v }, ['rec', 'done', 'err']); };
+  ACTS['tl-rec'] = function () { if (!ui.tl.rec) { ui.tl.rec = true; ui.tl.recorded = false; } else { ui.tl.rec = false; ui.tl.recorded = true; } goHere({}, ['rec', 'done']); };
+  ACTS['tl-file'] = function () { ui.tl.file = true; goHere({}, ['err']); };
+  ACTS['tl-band'] = function (el) { ui.tl.band = el.dataset.v; goHere({ band: el.dataset.v }); };
+  ACTS['tl-gen'] = function (el) {
+    var id = el ? el.dataset.v : A.parse().parts[2]; ui.tl.busy = id; ui.tl.result = null; goHere({}, ['result', 'err', 'busy']);
+    setTimeout(function () { ui.tl.busy = null; ui.tl.result = id; A.render(); }, 1400);
+  };
+  ACTS['tl-again'] = function () { ui.tl.result = null; clearParam(['result']); };
+  ACTS['th-tab'] = function (el) { goHere({ tab: el.dataset.v }, ['empty']); };
+  ROUTES.push(function (p, q) {
+    if (p[0] !== 'ielts' || p[1] !== 'tools') return null;
+    if (!p[2]) return { active: 'tools', html: toolsHub(q) };
+    if (/^band-/.test(p[2])) return null;
+    if (p[2] === 'history') return { active: 'tools', html: toolHistory(q) };
+    var x = tool(p[2]); if (!x) return { active: 'tools', html: page(back('Công cụ', url('tools')) + A.ui.empty({ title: 'Không tìm thấy công cụ' })) };
+    return { active: 'tools', html: toolPage(x, q) };
+  });
+  RESETS.push(function () { ui.tl = { essay: {}, prompt: {}, mode: 'rec', rec: false, recorded: false, file: false, band: null, busy: null, result: null }; });
+  ui.tl = { essay: {}, prompt: {}, mode: 'rec', rec: false, recorded: false, file: false, band: null, busy: null, result: null };
+  SCREENS.push(
+    ['#/ielts/tools', 'Công cụ · trang tổng'], ['#/ielts/tools?state=loading', 'Công cụ · đang tải'], ['#/ielts/tools/wt2-check', 'Chấm Task 2 · trống'], ['#/ielts/tools/wt2-check?w=short', 'Chấm Task 2 · dưới 100 từ'], ['#/ielts/tools/wt2-check?w=ok', 'Chấm Task 2 · đủ từ'], ['#/ielts/tools/wt2-check?w=ok&quota=0', 'Chấm Task 2 · hết lượt AI'],
+    ['#/ielts/tools/wt1a-check?w=ok&file=1', 'Chấm Academic Task 1 · có biểu đồ'], ['#/ielts/tools/wt1g-check?w=ok', 'Chấm thư General'], ['#/ielts/tools/sp2-check', 'Chấm Part 2 · ghi âm'], ['#/ielts/tools/sp2-check?rec=1', 'Chấm Part 2 · đang ghi'], ['#/ielts/tools/sp2-check?done=1&prompt=1', 'Chấm Part 2 · đã ghi'], ['#/ielts/tools/sp2-check?mode=file', 'Chấm Part 2 · tải tệp'], ['#/ielts/tools/sp2-check?mode=file&err=size', 'Chấm Part 2 · tệp quá lớn'],
+    ['#/ielts/tools/wt2-sample', 'Bài mẫu Task 2 · nhập đề'], ['#/ielts/tools/wt2-sample?prompt=1&band=7', 'Bài mẫu Task 2 · sẵn sàng'], ['#/ielts/tools/wt2-sample?busy=1', 'Bài mẫu · đang viết'], ['#/ielts/tools/wt2-sample?result=1&band=7', 'Bài mẫu Task 2 · kết quả'], ['#/ielts/tools/sp2-sample?result=1', 'Bài mẫu Part 2 · kết quả (có giọng đọc)'], ['#/ielts/tools/wt2-sample?prompt=1&err=1', 'Bài mẫu · lỗi'], ['#/ielts/tools/wt2-sample?noai=1', 'Bài mẫu · chưa cấu hình AI'],
+    ['#/ielts/tools/history', 'Lịch sử · Viết'], ['#/ielts/tools/history?tab=s', 'Lịch sử · Nói'], ['#/ielts/tools/history?empty=1', 'Lịch sử · trống'], ['#/ielts/tools/history?state=error', 'Lịch sử · lỗi tải']
+  );
+
+  // ═══════════════════════════════════════════════════════════════════
+  // F7 · Thư viện bài mẫu  /ielts/samples[?skill=w|s&type=t2|a1|g1&part=1|2|3&q=] · /ielts/samples/<mã>
+  //   danh sách: state=loading|error · q=<từ> (không khớp → thông báo) · bài: open=1 (mở hết nghĩa cụm từ) · state=loading|error
+  // ═══════════════════════════════════════════════════════════════════
+  function SW(id, type, name, kw) { return { id: id, g: 'w', type: type, name: name, kw: kw }; }
+  var SAMPLES = [
+    SW('w1', 't2', 'Remote work: employees and employers', 'work, technology'), SW('w2', 't2', 'Public transport or private cars', 'transport, environment'), SW('w3', 't2', 'Should university education be free?', 'education, society'),
+    SW('w4', 'a1', 'Line graph: internet use by age group', 'xu hướng, so sánh'), SW('w5', 'a1', 'Bar chart: household spending', 'số liệu, tỷ lệ'), SW('w6', 'g1', 'Letter: complaint about a late order', 'thư trang trọng'),
+    { id: 's1', g: 's', part: 1, name: 'Part 1 · Your hometown', kw: 'quê hương, đời sống' }, { id: 's2', g: 's', part: 1, name: 'Part 1 · Daily routine', kw: 'thói quen' }, { id: 's3', g: 's', part: 2, name: 'Part 2 · Describe a book you enjoyed', kw: 'sách, cảm nhận', shadow: 'm1' },
+    { id: 's4', g: 's', part: 2, name: 'Part 2 · Describe a place you want to visit', kw: 'du lịch', shadow: 'm1' }, { id: 's5', g: 's', part: 3, name: 'Part 3 · The role of books today', kw: 'xã hội, công nghệ' }
+  ];
+  var TYPELAB = { t2: 'Task 2', a1: 'Academic Task 1', g1: 'General Task 1' };
+  function sById(id) { return SAMPLES.filter(function (x) { return x.id === id; })[0]; }
+  function samCard(x) { return '<a class="s6-sam card" href="' + url('samples/' + x.id) + '"><span class="s6-sh6">' + chip(x.g === 'w' ? TYPELAB[x.type] : 'Part ' + x.part, x.g === 'w' ? 'sk-w' : 'sk-s') + chip('Band 9', 'ok') + '</span><b>' + esc(x.name) + '</b><span class="hint">' + esc(x.kw) + '</span><span class="lnk">Đọc bài →</span></a>'; }
+  function samList(q) {
+    var sk = q.skill || 'w', key = plain(q.q || ''), nw = SAMPLES.filter(function (x) { return x.g === 'w'; }).length, ns = SAMPLES.length - nw;
+    var list = SAMPLES.filter(function (x) { return x.g === sk && (!q.type || x.type === q.type) && (!q.part || String(x.part) === q.part) && (!key || plain(x.name + ' ' + x.kw).indexOf(key) >= 0); });
+    var tabs = '<div class="s6-frow">' + A.ui.seg([['w', 'Viết (' + nw + ')'], ['s', 'Nói (' + ns + ')']], sk, 's6:sm-skill') + '</div>';
+    var flt = '<div class="s6-scr"><span class="s6-lvs">' + (sk === 'w' ? [['', 'Tất cả'], ['t2', 'Task 2'], ['a1', 'Academic Task 1'], ['g1', 'General Task 1']].map(function (f) { return '<a class="s6-lv' + ((q.type || '') === f[0] ? ' on' : '') + '" href="' + url('samples', { skill: 'w', type: f[0], q: q.q }) + '">' + f[1] + '</a>'; }).join('') : [['', 'Tất cả'], ['1', 'Part 1'], ['2', 'Part 2'], ['3', 'Part 3']].map(function (f) { return '<a class="s6-lv' + ((q.part || '') === f[0] ? ' on' : '') + '" href="' + url('samples', { skill: 's', part: f[0], q: q.q }) + '">' + f[1] + '</a>'; }).join('')) + '</span></div>';
+    var cta = sk === 'w' ? btn('Chấm bài của bạn', { kind: 'out', sm: true, icon: 'pen', href: url('tools/wt2-check') }) : btn('Luyện đề Nói', { kind: 'out', sm: true, icon: 'mic', href: url('speaking') });
+    var body = list.length ? '<div class="s6-sgrid2">' + list.map(samCard).join('') + '</div>' : A.ui.empty({ icon: 'search', title: 'Không có bài mẫu khớp "' + esc(q.q || '') + '"', action: btn('Xoá tìm kiếm', { kind: 'out', href: url('samples', { skill: sk }) }) });
+    return page(title('Bài mẫu band 9', null) + '<div class="s6-search"><label class="s6-sf">' + ic('search', 18) + '<input class="inp" id="s6-sq" type="search" placeholder="Tìm theo tiêu đề hoặc từ khoá…" value="' + esc(q.q || '') + '" aria-label="Tìm bài mẫu"></label></div>' + tabs + flt + '<div>' + cta + '</div>' + state(q, body));
+  }
+  CHANGE['s6-sq'] = function (el) { goHere({ q: el.value.trim() }); };
+  var PHR = [['a permanent feature of', 'một phần cố định của…', 'Remote work is now a permanent feature of many industries.'], ['reinvest … in', 'dành lại (thời gian, tiền) cho…', 'She reinvests the saved hours in her studies.'], ['a talent pool', 'nguồn nhân lực để tuyển dụng', 'Firms can reach a much wider talent pool.'], ['outweigh', 'lớn hơn, vượt trội hơn', 'The benefits outweigh the costs.'], ['mitigate', 'giảm nhẹ', 'Regular meetings can mitigate this problem.'], ['provided that', 'với điều kiện là', 'It works, provided that staff stay in touch.']];
+  var PHR_S = [['left me thinking', 'khiến mình suy nghĩ mãi', 'The ending left me thinking for days.'], ['felt very familiar', 'nghe rất quen, rất giống mình', 'His doubts felt very familiar.'], ['I would recommend it to anyone who…', 'mình khuyên ai đó… nên đọc', 'I would recommend it to anyone who loves travel.'], ['honestly', 'thật lòng mà nói', 'Honestly, I did not expect to like it.'], ['at that time', 'vào lúc đó', 'At that time I was unsure about my career.'], ['gentle and encouraging', 'nhẹ nhàng và tiếp thêm động lực', 'It is a gentle and encouraging read.']];
+  var FAQ = [['Có nên học thuộc bài mẫu không?', 'Không. Hãy học cách tổ chức ý và cách dùng từ, rồi viết bằng ý của riêng bạn.'], ['Bài mẫu này có đạt đúng band 9 không?', 'Đây là bài viết để học, không phải điểm chính xác. Giám khảo thật còn xét ý tưởng và độ phù hợp với đề.'], ['Nên đọc bài mẫu lúc nào?', 'Sau khi tự viết và nhận chấm, để so sánh cách bạn triển khai ý với bài mẫu.']];
+  var SQA = {
+    1: [['Where is your hometown?', 'I come from Hue, a quiet city in central Vietnam known for its old imperial citadel. It is about an hour\'s flight from Hanoi.', 'Trả lời ngay rồi bổ sung một chi tiết'], ['What do you like most about it?', 'What I like most is the relaxed pace of life. People rarely rush, and in the evenings families sit by the river and chat.', 'Nêu điều thích, mở rộng bằng cảnh cụ thể'], ['Has your hometown changed much?', 'Quite a lot, actually. New cafés and wider roads have appeared over the past decade, although the old streets in the centre are still protected.', 'Trả lời rồi so sánh trước – sau'], ['Would you like to live there in the future?', 'Probably, yes. I would like to raise a family there, as it feels safe and close to nature.', 'Nêu dự định kèm lý do'], ['Is it a good place for tourists?', 'Definitely. Visitors can explore the citadel, try local dishes such as bun bo Hue, and enjoy the countryside nearby.', 'Liệt kê 2–3 ví dụ']],
+    2: [['Describe a book you enjoyed reading. You should say: what the book was, when you read it, what it was about, and explain why you enjoyed it.', SAMPLE_S.join(' '), 'Mở – giữa – kết theo gợi ý trên thẻ']],
+    3: [['How have people\'s reading habits changed in your country?', 'Fewer people buy printed books than before; many now read on their phones or listen to audiobooks during their commute.', 'Trả lời rồi nêu nguyên nhân'], ['Do you think paper books will disappear?', 'I doubt it. Many readers value the feel of paper, and books are still popular as gifts, so I expect both formats to coexist.', 'Nêu quan điểm rồi phản biện nhẹ'], ['Why is reading important for children?', 'It builds vocabulary and imagination. Children who read regularly also tend to concentrate better at school.', 'Nêu lý do 1 – 2 ý'], ['Should schools give students more time to read?', 'Yes, to a degree. A short daily reading period would help, provided it does not replace other subjects.', 'Đồng ý có điều kiện']]
+  };
+  function samplePage(x, q) {
+    if (ui.sp.hash !== location.hash) { ui.sp.hash = location.hash; ui.sp.open = q.open ? { all: true } : {}; ui.sp.faq = {}; }
+    var others = SAMPLES.filter(function (y) { return y.g === x.g && y.id !== x.id; }).slice(0, 6);
+    var PH = x.g === 's' ? PHR_S : PHR, phr = '<div class="card"><div class="chead"><span class="cic">' + ic('highlighter', 20) + '</span><div><h2>Cụm từ hữu ích</h2></div></div><div class="cbody">' + PH.map(function (p, i) {
+      var op = ui.sp.open.all || ui.sp.open[i];
+      return '<div class="s6-ph"><div class="s6-phh"><b>' + esc(p[0]) + '</b><span class="s6-btns">' + btn(op ? 'Ẩn' : 'Hiện', { kind: 'ghost', sm: true, act: 's6:sm-open', data: { i: i } }) + btn('Lưu từ', { kind: 'out', sm: true, icon: 'bookmark', act: 's6:sm-save', data: { v: p[0] } }) + '</span></div>' + (op ? '<p class="s6-phm">' + esc(p[1]) + '<br><em>' + esc(p[2]) + '</em></p>' : '') + '</div>';
+    }).join('') + '</div></div>';
+    var faq = '<div class="card"><div class="chead"><div><h2>Câu hỏi thường gặp</h2></div></div><div class="cbody">' + FAQ.map(function (f, i) { var op = ui.sp.faq[i] || q.open; return '<div class="s6-faq"><button type="button" class="s6-fq" aria-expanded="' + !!op + '" data-act="s6:sm-faq" data-i="' + i + '"><b>' + f[0] + '</b>' + ic(op ? 'chevu' : 'chevd', 16) + '</button>' + (op ? '<p>' + esc(f[1]) + '</p>' : '') + '</div>'; }).join('') + '</div></div>';
+    var more = '<div class="card"><div class="chead"><div><h2>Bài mẫu khác</h2></div></div><div class="cbody"><div class="s6-sgrid2">' + others.map(samCard).join('') + '</div></div></div>';
+    var head = '<div class="s6-hd">' + chip(x.g === 'w' ? TYPELAB[x.type] : 'Part ' + x.part, x.g === 'w' ? 'sk-w' : 'sk-s') + chip('Band 9', 'ok') + '</div><div class="ptitle"><h1>' + esc(x.name) + '</h1></div>';
+    var main;
+    if (x.g === 'w') {
+      var promptTxt = x.type === 'a1' ? 'The graph below shows how the share of people using the internet changed in three age groups between 2000 and 2020. Summarise the information by selecting and reporting the main features.' : x.type === 'g1' ? 'You recently ordered a laptop online, but it arrived two weeks late. Write a letter to the company. Explain what happened, say how it affected you, and say what you want them to do.' : 'Some people think remote work is better for both employees and employers. To what extent do you agree or disagree?';
+      var chart = x.type === 'a1' ? '<div class="s6-chart" role="img" aria-label="Biểu đồ minh hoạ">' + [30, 48, 66, 80, 91].map(function (v, i) { return '<span style="height:' + v + '%"><i>' + (2000 + i * 5) + '</i></span>'; }).join('') + '</div>' : '';
+      var essay = SAMPLE_W, n = wc(essay.join(' '));
+      main = '<div class="card"><div class="chead"><div><h2>Đề bài</h2></div></div><div class="cbody"><p>' + esc(promptTxt) + '</p>' + chart + '</div></div>' +
+        '<div class="card"><div class="chead"><div><h2>Bài mẫu band 9</h2><p class="desc num">' + n + ' từ</p></div></div><div class="cbody s6-essay-v">' + essay.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>' +
+        '<h2 class="s6-h2">Vì sao band 9</h2><div class="s6-agrid">' + analysisHtml(false) + '</div>' + phr + faq +
+        '<div class="s6-btns">' + btn('Chấm bài của bạn', { kind: 'pri', icon: 'pen', href: url('tools/wt2-check') }) + '</div>' + more;
+    } else {
+      var qa = SQA[x.part] || SQA[1];
+      var qs = qa.map(function (r) { return '<div class="card s6-qa"><div class="cbody" style="padding-top:16px"><div class="s6-qh"><p class="s6-qq">' + esc(r[0]) + '</p>' + A.ui.iconBtn('volume', 'Nghe câu trả lời', { act: 's6:ls-say' }) + '</div>' + chip(r[2], 'mut') + '<p>' + esc(r[1]) + '</p></div></div>'; }).join('');
+      main = '<div class="s6-btns">' + (x.shadow ? btn('Shadowing bài này', { kind: 'out', icon: 'headphones', href: url('shadowing/' + x.shadow) }) : '') + btn('Luyện đề Nói', { kind: 'pri', icon: 'mic', href: url('speaking') }) + '</div>' + '<h2 class="s6-h2">Câu hỏi và trả lời band 9</h2>' + qs + '<h2 class="s6-h2">Vì sao band 9</h2><div class="s6-agrid">' + analysisHtml(true) + '</div>' + phr + faq + more;
+    }
+    return page(back('Bài mẫu', url('samples', { skill: x.g })) + head + state(q, main), 's6-spg');
+  }
+  ACTS['sm-skill'] = function (el) { goHere({ skill: el.dataset.v }, ['type', 'part']); };
+  ACTS['sm-open'] = function (el) { ui.sp.open[el.dataset.i] = !(ui.sp.open[el.dataset.i] || ui.sp.open.all); ui.sp.open.all = false; A.render(); };
+  ACTS['sm-save'] = function (el) { A.toast('Đã lưu vào Từ của tôi', el.dataset.v); };
+  ACTS['sm-faq'] = function (el) { ui.sp.faq[el.dataset.i] = !ui.sp.faq[el.dataset.i]; A.render(); };
+  ui.sp = { hash: null, open: {}, faq: {} };
+  RESETS.push(function () { ui.sp = { hash: null, open: {}, faq: {} }; });
+  ROUTES.push(function (p, q) {
+    if (p[0] !== 'ielts' || p[1] !== 'samples') return null;
+    if (!p[2]) return { active: 'samples', html: samList(q) };
+    var x = sById(p[2]); return { active: 'samples', html: x ? samplePage(x, q) : page(back('Bài mẫu', url('samples')) + A.ui.empty({ title: 'Không tìm thấy bài mẫu' })) };
+  });
+  SCREENS.push(
+    ['#/ielts/samples', 'Bài mẫu · danh sách Viết'], ['#/ielts/samples?skill=s', 'Bài mẫu · danh sách Nói'], ['#/ielts/samples?skill=w&type=a1', 'Bài mẫu · lọc Academic Task 1'], ['#/ielts/samples?q=zzz', 'Bài mẫu · không khớp'], ['#/ielts/samples?state=loading', 'Bài mẫu · đang tải'], ['#/ielts/samples?state=error', 'Bài mẫu · lỗi tải'],
+    ['#/ielts/samples/w1', 'Bài mẫu Viết · Task 2'], ['#/ielts/samples/w1?open=1', 'Bài mẫu Viết · cụm từ mở nghĩa'], ['#/ielts/samples/w4', 'Bài mẫu Viết · Academic Task 1'], ['#/ielts/samples/w6', 'Bài mẫu Viết · thư General'], ['#/ielts/samples/s3', 'Bài mẫu Nói · Part 2'], ['#/ielts/samples/s1', 'Bài mẫu Nói · Part 1'], ['#/ielts/samples/s5', 'Bài mẫu Nói · Part 3'], ['#/ielts/samples/w1?state=loading', 'Bài mẫu · đang tải bài'], ['#/ielts/samples/w1?state=error', 'Bài mẫu · lỗi tải bài']
+  );
   // @@MORE
 
   // ═══ Đăng ký ═══
