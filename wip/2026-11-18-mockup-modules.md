@@ -22,9 +22,17 @@ Luật chung mọi mục: chỉ sửa `js/screens/<module>.js` + `css/<module>.c
 
 ## Mục: S2 Đọc Nghe đề thi
 - [x] Đọc spec F1–F8, demo sprint-2 cũ, khung chung (`ui.js`, `base.css`, `app.js`); chốt cách làm: dữ liệu đề + lượt mẫu chuyển sang `js/screens/s2-tests.js` (chỉ ghi tên class `s2-…`), màn làm bài dùng `A.ui.examFrame`
-- [ ] `s2-tests.js` + `s2-tests.css`: Đề thi thử (danh sách, lọc, phạm vi, làm lại, theo chủ đề/dạng, lịch sử), làm Nghe, làm Đọc (+ hộp nộp/thoát, thanh số câu), Chế độ thi (chọn, làm, chờ, kết quả), kết quả (band + việc nên làm tiếp), Nhật ký lỗi, tính band — từ demo sprint-2 (`s2-tests`)
-- [ ] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch
-- [ ] `docs/specs/design/screens/s2-tests.md` + ảnh (`tools/mockup-shots.mjs --module s2-tests`)
+- [x] `s2-tests.js` + `s2-tests.css`: Đề thi thử (danh sách, lọc, phạm vi, làm lại, theo chủ đề/dạng, lịch sử), làm Nghe, làm Đọc (+ hộp nộp/thoát, thanh số câu), Chế độ thi (chọn, làm, chờ, kết quả), kết quả (band + việc nên làm tiếp), Nhật ký lỗi, tính band — từ demo sprint-2 (`s2-tests`) — 61 màn; bấm thử bằng playwright 35/35 (gõ đáp án, cờ, nộp, kết quả, thoát lưu dở, chế độ thi, đổi lý do lỗi, máy tính band, phân trang)
+- [x] Trạng thái trống/lỗi/đang tải, 3 cỡ × sáng/tối, `tools/check-tokens.sh` sạch — `check-tokens: OK`; 61 màn × 3 cỡ × sáng/tối (366 ảnh) `mockup-shots: OK` (0 tràn ngang, 0 lỗi console)
+- [x] `docs/specs/design/screens/s2-tests.md` + ảnh (`tools/mockup-shots.mjs --module s2-tests`) — bảng màn, "Đã tự chốt", 144 ảnh của 24 màn tiêu biểu trong `docs/specs/design/screenshots/`
+
+### Kết quả
+- **Làm:** `js/screens/s2-tests.js` + `css/s2-tests.css` (tiền tố `s2-`, data-act `s2:`), 61 màn: Đề thi thử (Reading/Listening, lọc nguồn, hộp phạm vi, làm lại, theo chủ đề/dạng, lịch sử + phân trang), làm Listening/Reading bằng `A.ui.examFrame` (cờ, thanh số câu, Xem tất cả, nộp thiếu câu, thoát, hết giờ, kiểm tra ngay, đề 120 câu), Kết quả (band, Việc nên làm tiếp, xem lại), Chế độ thi (chọn, làm, chờ, kết quả một phần / đủ 4 phần), Nhật ký lỗi (câu sai, bản đồ paraphrase), 5 trang Máy tính band. Tài liệu: [s2-tests.md](../docs/specs/design/screens/s2-tests.md).
+- **Tự chốt:** xem "Đã tự chốt" trong screens doc. Chính: thanh số câu dùng hàng chuyển câu của khung chung (cuộn ngang) + nút "Đã đánh dấu N · Xem tất cả" thay thanh đáy của F2; tổ hợp thi có Viết/Nói vẫn khoá "Sắp có"; Giải thích/Tra từ trong Reading chạy (đã có Gia sư AI); máy tính band tách thành 5 trang; đồng hồ đứng yên để ảnh giống nhau.
+- **Nối phân hệ khác:** `?tab=writing|speaking` trả `null` để S4 chuyển trang; tab "Viết & Nói" của Nhật ký lỗi → `#/ielts/mistakes` (S4); S2 vẽ `/ielts/tools/band-*` (S6 trả `null`, không giữ `/ielts/tools`); "Hỏi Gia sư AI" gọi `EP.tutorOpen('result')`.
+- **Không sửa** `app.js`, `base.css`, `data.js`, `ui.js`. Chỉ commit 144/366 ảnh (24 màn tiêu biểu).
+- **Cho bước review / điều phối:** (1) cả đề Reading ở khung 768 có `Nộp bài` xuống hàng 2 của thanh trên (do `examFrame` dùng chung, tab Passage dài); (2) `NAV` của `data.js` chưa có `exam` trong mục phụ của "Đề thi thử" (S2 tự đặt `active: 'mock-tests'` nên menu vẫn đúng).
+- **Còn lại:** không có việc dở trong phạm vi S2.
 
 ## Mục: S3 Ngữ pháp Chính tả
 - [x] Ngữ pháp (chủ đề, bài, luyện, kiểm tra, lỗi sai), Chính tả — từ demo sprint-3; KHÔNG làm Từ vựng (file riêng) (`s3-grammar`)
