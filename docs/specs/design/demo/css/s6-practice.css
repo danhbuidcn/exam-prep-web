@@ -108,4 +108,49 @@
 .s6-wm { font-size:18px; font-weight:600; }
 @container app (max-width:767px) { .s6-bar { margin:8px -12px -16px; padding:10px 12px 14px; } .s6-line.cur .s6-txt { font-size:18px; line-height:30px; } .s6-sh .btn.sm { height:44px !important; } }
 @media (prefers-reduced-motion:reduce) { .s6-round.rec.on { animation:none; } }
+
+/* F3 · Phát âm */
+.s6-stats { display:flex; gap:24px; flex-wrap:wrap; }
+.s6-stats b { font-size:20px; font-weight:700; }
+.s6-need { display:flex; align-items:center; gap:14px; padding:14px 18px; min-height:72px; border:2px solid var(--primary); background:color-mix(in srgb,var(--primary) 6%,var(--card)); }
+.s6-need:hover { background:color-mix(in srgb,var(--primary) 12%,var(--card)); }
+.s6-need > .ic { color:var(--primary-text); }
+.s6-nic { width:44px; height:44px; flex:none; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--primary) 14%,transparent); color:var(--primary-text); }
+.s6-nt { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.s6-nt small { font-size:12px; line-height:16px; font-weight:600; color:var(--primary-text); text-transform:uppercase; letter-spacing:.05em; }
+.s6-nt b { font-size:16px; line-height:24px; font-weight:600; }
+.s6-sgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:12px; }
+.s6-snd { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:14px; min-height:120px; }
+.s6-snd:hover { border-color:color-mix(in srgb,var(--primary) 50%,var(--border)); }
+.s6-snd .chip { margin-top:auto; }
+.s6-ipa-big { font-size:28px; line-height:36px; font-weight:700; }
+.s6-ipa-xl { font-size:56px; line-height:64px; font-weight:700; color:var(--primary-text); }
+.s6-sound { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:24px; align-items:start; }
+.s6-sinfo { display:flex; flex-direction:column; gap:14px; }
+.s6-video { position:relative; aspect-ratio:16/9; border-radius:var(--radius-card); background:var(--foreground); color:var(--background); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.s6-video small { position:absolute; left:14px; bottom:10px; font-weight:500; }
+.s6-vp { width:64px; height:64px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--primary); color:var(--primary-fg); }
+.s6-h { font-size:16px; line-height:24px; font-weight:600; margin-bottom:4px; }
+.s6-cta .cbody { flex-direction:row; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+@container app (max-width:1023px) { .s6-sound { grid-template-columns:1fr; } }
+.s6-pairs { display:flex; flex-wrap:wrap; gap:8px; }
+.s6-pair { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border:1px solid var(--input); border-radius:999px; background:var(--card); }
+.s6-pair:hover { background:var(--muted); }
+.s6-pair .ic { color:var(--primary-text); }
+@container app (max-width:767px) { .s6-pair { min-height:44px; } .s6-ipa-xl { font-size:44px; line-height:52px; } }
+.s6-word-c .cbody { align-items:center; text-align:center; }
+.s6-big { font-size:40px; line-height:48px; font-weight:700; }
+.s6-micw { display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 0; }
+.s6-btnrow { display:flex; justify-content:center; }
+.s6-pres { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--radius-card); border:1px solid var(--border); background:var(--card); }
+.s6-pres.ok { border-color:var(--success); background:color-mix(in srgb,var(--success) 8%,var(--card)); }
+.s6-pres.bad { border-color:var(--destructive); background:color-mix(in srgb,var(--destructive) 8%,var(--card)); }
+.s6-pi { width:44px; height:44px; flex:none; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.s6-pres.ok .s6-pi { background:var(--success); color:var(--card); } .s6-pres.bad .s6-pi { background:var(--destructive); color:var(--card); }
+.s6-pres b { font-size:18px; }
+.s6-sum .cbody { align-items:center; text-align:center; }
+.s6-wl { list-style:none; display:flex; flex-direction:column; }
+.s6-wr { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); }
+.s6-wr:last-child { border-bottom:0; }
+.s6-wr small { display:block; }
 /* @@CSS_MORE */
