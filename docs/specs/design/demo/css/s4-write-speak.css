@@ -235,3 +235,4 @@ button.lnk.s4-lnk, .s4-page button.lnk { min-height:36px; display:inline-flex; a
 
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s4-lnk { min-height:44px; } }
+.s4-tipb { display:flex; flex-wrap:wrap; gap:8px; }

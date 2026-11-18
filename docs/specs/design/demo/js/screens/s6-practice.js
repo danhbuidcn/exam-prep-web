@@ -1006,7 +1006,7 @@
   // @@MORE
 
   // ═══ Đăng ký ═══
-  EP.tutorOpen = function (kind) { if (ACTS['tutor-open']) ACTS['tutor-open']({ dataset: { v: kind || 'free' } }); };
+  EP.tutorOpen = function (kind) { if (ACTS['tt-open']) ACTS['tt-open']({ dataset: { v: kind || 'free' } }); };
   EP.register({
     id: ID, prefix: 's6', sprint: 'S6', title: 'Luyện thêm', screens: SCREENS,
     route: function (p, q, api) { A = api; var x = null; ROUTES.some(function (f) { x = f(p, q); return x; }); return x; },

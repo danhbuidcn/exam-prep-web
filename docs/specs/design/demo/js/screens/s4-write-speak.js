@@ -326,7 +326,7 @@
     var body = '<div class="s4-split"><section class="s4-left" aria-label="Đề bài">' + promptHtml(id, task) + '<p class="s4-tip">' + tip + '</p></section>' +
       '<section class="s4-right" aria-label="Bài viết"><textarea id="s4-ta" class="s4-ta" data-id="' + id + '" data-task="' + task + '" placeholder="Bắt đầu viết bài của bạn…" aria-label="Bài viết Task ' + task + '">' + esc(text) + '</textarea>' +
       short + (over ? infoBar('Hết giờ — bạn vẫn viết tiếp được. Đồng hồ đếm âm.', 'warn', 'clock') : '') +
-      '<div class="s4-foot"><span id="s4-wc" class="s4-wc">' + n + ' / ' + MIN[task] + ' từ</span>' + warn + status + '</div></section></div>';
+      '<div class="s4-foot"><span id="s4-wc" class="s4-wc">' + n + ' / ' + MIN[task] + ' từ</span>' + warn + status + UI.btn('Cần trợ giúp?', { kind: 'ghost', sm: true, icon: 'sparkles', act: 's4:tutor', data: { v: 'write' } }) + '</div></section></div>';
     var html = UI.examFrame({ back: { label: 'Danh sách', href: '#/ielts/writing', act: 's4:wexit' }, title: whole ? 'Viết' : 'Viết · Task ' + task,
       seg: whole ? { items: [['1', 'Task 1'], ['2', 'Task 2']], on: String(task), act: 's4:wtask' } : null, timer: over ? 0 : sec,
       primary: { label: 'Nộp bài', act: 's4:wsubmit', data: { id: id } }, body: body });
@@ -361,7 +361,7 @@
     if (job === 'err') return page('Kết quả Viết', '', top + state('alert', 'Chấm lỗi: AI trả kết quả sai định dạng', '', UI.btn('Chấm lại', { kind: 'pri', icon: 'redo', act: 's4:regrade', data: { to: 'f2' } }), 'err') + mySubmission());
     if (job === 'short') return page('Kết quả Viết', '', top + state('alert', 'Bài quá ngắn để chấm', 'Task 2 cần ít nhất 125 từ. Bài của bạn có 96 từ.', UI.btn('Làm lại', { kind: 'out', href: '#/ielts/writing' })));
     var whole = job === 'whole';
-    return page('Kết quả Viết', '', top + bandCardW(whole) + twoCols(RW) + criteriaCard(RW, W_CRIT, W_CRIT_L, 'w') + targetCard(RW) + detailW() + rewrite('w', q) + tipCard(RW.tip));
+    return page('Kết quả Viết', '', top + bandCardW(whole) + twoCols(RW) + criteriaCard(RW, W_CRIT, W_CRIT_L, 'w') + targetCard(RW) + detailW() + rewrite('w', q) + tipCard(RW.tip, 'write'));
   }
   function bandCardW(whole) {
     var b = RW.bands, cells = W_CRIT.map(function (c) { return '<div class="s4-cell"><small>' + c[1] + '</small><b>' + band(b[c[0]]) + '</b></div>'; }).join('');
@@ -384,8 +384,8 @@
     var items = R.improvement.slice().sort(function (a, b) { return (b.priority ? 1 : 0) - (a.priority ? 1 : 0); });
     return card('<ol class="s4-todo">' + items.map(function (i) { return '<li' + (i.priority ? ' class="pri"' : '') + '><b>' + i.title + '</b>' + (i.priority ? UI.chip('Ưu tiên', 'warn') : '') + '<span class="hint">' + i.detail + '</span></li>'; }).join('') + '</ol>', 'Hướng tới Band ' + band(R.bands.overall + 0.5));
   }
-  function tipCard(tip) {
-    return '<section class="card s4-tipcard"><p>Tiêu chí kéo band xuống nhiều nhất: <b>' + tip + '</b></p>' + UI.btn('Đến đường học', { kind: 'pri', href: '#/ielts/plan' }) + '</section>';
+  function tipCard(tip, kind) {
+    return '<section class="card s4-tipcard"><p>Tiêu chí kéo band xuống nhiều nhất: <b>' + tip + '</b></p><span class="s4-tipb">' + UI.btn('Hỏi gia sư', { kind: 'out', icon: 'sparkles', act: 's4:tutor', data: { v: kind } }) + UI.btn('Đến đường học', { kind: 'pri', href: '#/ielts/plan' }) + '</span></section>';
   }
   function detailW() {
     var R = RW, crit = u.crit, modes = [['orig', 'Bản gốc'], ['mark', 'Nhận xét'], ['up', 'Viết lại band +1'], ['out', 'Dàn ý của tôi'], ['model', 'Bài mẫu band 9']];
@@ -555,7 +555,7 @@
     if (job === 'whisper') return st('clock', 'Chờ nhận giọng', 'Bài đã lưu. Máy sẽ tự nhận giọng rồi chấm; bạn quay lại xem sau.');
     if (job === 'none') return st('alert', 'Không có câu nào đủ để chấm', 'Các câu đều im lặng hoặc quá ngắn. Hãy làm lại bài.', UI.btn('Làm một đề', { kind: 'pri', href: '#/ielts/speaking' }));
     var graded = job === 'mixed' ? '2/3' : SR.parts;
-    return page('Kết quả Nói', '', top + bandCardS(graded) + twoCols(SR, S_CRIT_L) + criteriaCard(SR, S_CRIT, S_CRIT_L, 's') + targetCard(SR) + detailS(ans, q) + rewrite('s', q) + tipCard(SR.tip));
+    return page('Kết quả Nói', '', top + bandCardS(graded) + twoCols(SR, S_CRIT_L) + criteriaCard(SR, S_CRIT, S_CRIT_L, 's') + targetCard(SR) + detailS(ans, q) + rewrite('s', q) + tipCard(SR.tip, 'speak'));
   }
   function bandCardS(graded) {
     var b = SR.bands, cells = S_CRIT.map(function (c) { return '<div class="s4-cell"><small>' + c[1] + '</small><b>' + band(b[c[0]]) + '</b></div>'; }).join('');
@@ -898,6 +898,7 @@
     if (a === 'regrade') { A.toast('Đã gửi chấm lại'); return A.go('/ielts/feedback/' + (p[2] === 'speaking' ? 'speaking' : 'writing') + '/' + el.dataset.to); }
     if (a === 'fb-f') { u.fb = el.dataset.v; return A.render(); }
     // Nói
+    if (a === 'tutor') { return EP.tutorOpen ? EP.tutorOpen(el.dataset.v) : A.toast('Gia sư AI sẽ trả lời ở đây'); }
     if (a === 'sp-p3') { u.p3 = u.p3 === el.dataset.v ? null : el.dataset.v; return A.render(); }
     if (a === 'sp-allow') { u.micOk = true; return A.go('/ielts/speaking/' + el.dataset.id + '?parts=1,2,3&live=1'); }
     if (a === 'spexit') { if (u.sp) u.sp.dlg = 'exit'; return A.render(); }
