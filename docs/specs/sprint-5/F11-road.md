@@ -4,54 +4,50 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 ## Mục tiêu
 
-- Người học không phải chọn bài: 1 nút sáng = việc tiếp theo, bấm → vào thẳng bài cụ thể → xong tự quay về đường.
-- Dữ liệu lấy từ lộ trình F6 (`plans`, `plan_items`); không đổi luật sinh tuần.
+- Đường = chuỗi **Bước**, không gắn ngày. 1 Bước = nhiều mục (như bài trong 1 unit Duolingo). Owner 2026-11-18.
+- Xong **hết** mục của Bước hiện tại mới mở Bước sau. Trong 1 Bước làm mục nào trước cũng được.
+- Mục tiêu ngày: xong **1 mục** bất kỳ = đạt hôm nay (chuỗi ngày +1). Không phạt ngày không học, không có "bỏ lỡ".
+- Nội dung mục lấy từ mẫu ngày của F6 (1 Bước = 1 ngày học của F6); tiến độ theo số mục đã xong, không theo lịch.
 
 ## Vào app
 
 - `/`, sau đăng nhập, sau F1 "Lộ trình đã sẵn sàng" → `/ielts/plan`.
-- Menu: "Lộ trình" là mục đầu tiên; thanh tab dưới (< 1024): tab đầu tiên. Các tab khác giữ nguyên.
-- Nội dung cũ của F6 (banner, 4 tầng, 4 mốc, thẻ tuần) chuyển sang `/ielts/plan/week`, link "Xem dạng danh sách" ở cuối đường. Đầu trang danh sách: "‹ Lộ trình" về đường.
+- Menu: "Lộ trình" là mục đầu tiên; thanh tab dưới (< 1024): tab đầu tiên.
+- Dạng danh sách ở `/ielts/plan/week`, link "Xem dạng danh sách" ở cuối đường; đầu trang: "‹ Lộ trình".
 
 ## Bố cục (từ trên xuống)
 
-1. **Thanh trên (dính):** band dự đoán → mục tiêu (chưa có: "—") · Mốc m · Tuần w/tổng + thanh % · chuỗi ngày (icon lửa) · "Hôm nay x/y" (xong hết: ✓, chữ `success`). < 1024: 2 hàng (band · lửa · hôm nay / mốc + thanh); ≥ 1024: 1 hàng.
-2. **Các tuần đã qua:** 1 dòng gộp "Tuần 1–3 · x/y bài · ⭐ n", bấm mở ra.
-3. **Tuần này:** mỗi ngày 1 nhãn trạm ("T2 16/11", hôm nay: "Hôm nay" nền `primary`; ngày đã qua thêm "x/y": đủ → `success` + ✓, thiếu → `warning`), dưới nhãn là các nút việc bắt buộc của ngày, nối bằng đường cong lượn trái–giữa–phải (SVG). Việc tự chọn (optional) không lên đường. Ngày tới: nút chỉ có loại việc + phút (bài cụ thể chốt khi đến ngày).
-4. **Các tuần sau tới hết mốc hiện tại:** mỗi tuần 1 nút tròn khoá "Tuần N · tầng".
-5. **Mốc:** nút cúp "Mốc m · Band x" ở tuần cuối mốc. Sau mốc hiện tại: 1 dòng "Còn K tuần · Mốc m+1 … m 4" + cúp nhỏ.
-6. Link "Xem dạng danh sách".
+1. **Thanh trên (dính):** band dự đoán → mục tiêu · Mốc m · Chặng c/tổng + thanh % · chuỗi ngày (lửa) · "Hôm nay: 1 mục là đạt" / "✓ Đạt hôm nay".
+2. **Chặng đã qua:** 1 dòng gộp "Chặng 1–2 · 14 bước đã xong", bấm mở ra (mỗi chặng 1 nút ✓).
+3. **Chặng hiện tại:** nhãn "Chặng c · tầng", rồi 7 nút Bước (6 bước học + "Kiểm tra chặng" nút to màu `amber`), nối bằng đường cong lượn (SVG). Tên nút: "Bước N"; dưới: "x/y mục" (hiện tại), "Đã xong", "y mục · phút" (khoá).
+4. **Thẻ "Hôm nay đạt rồi"** (khi đã đạt và Bước hiện tại chưa xong): chuỗi ngày · số mục hôm nay · "Còn k mục để xong Bước N và mở bước sau" · nút "Làm tiếp" (mở thẻ bước).
+5. **Chặng sau tới hết mốc hiện tại:** mỗi chặng 1 nút tròn khoá "Chặng N · tầng".
+6. **Mốc:** cúp "Mốc m · Band x · Kiểm tra mốc sau chặng N". Sau đó 1 dòng "Còn K chặng · Mốc 2 → 4".
+7. Link "Xem dạng danh sách".
 
-- Mở trang → tự cuộn tới nút sáng.
-- Người mới chưa làm F2: nút đầu tiên của Tuần 1 = "Kiểm tra đầu vào" (`/ielts/diagnostic`, 10 phút, tính vào x/y hôm nay), có link "Bỏ qua" ngay dưới nút và nút "Bỏ qua kiểm tra" trong thẻ việc.
-- Đường: rộng 14, nền `input`; đoạn từ đầu tới nút sáng màu `primary`; vạch đứt `background` ở giữa. Sau cúp mốc: đường chấm mờ.
-- Màu nút: Ôn từ, Từ mới, Ngữ pháp = `primary`; Đọc = `skill-r`; Nghe, Chính tả = `skill-l`; Kiểm tra tuần = `amber` (nút 64). Cúp mốc: nền `amber` 18%, viền `amber`, icon `warning`. Không dùng emoji: lửa, sao, cúp, pháo giấy là icon.
+- Mở trang → tự cuộn tới Bước hiện tại.
+- 1 Chặng = 7 Bước (tương ứng 1 tuần F6). Mốc tính theo chặng (Mốc 1 = sau chặng 17).
+- Người mới chưa làm F2: Bước 1 có thêm mục "Kiểm tra đầu vào" (gợi ý đầu tiên) + nút "Bỏ qua kiểm tra đầu vào".
+- Vòng chia đoạn quanh nút: mỗi đoạn = 1 mục, đoạn xong màu `amber`. Không dùng emoji: lửa, cúp là icon.
 
-## Trạng thái nút
+## Trạng thái nút Bước
 
 | Trạng thái | Khi nào | Hiển thị | Bấm |
 | --- | --- | --- | --- |
-| Đã xong | `status = done` | màu kỹ năng, dấu ✓, 1–3 sao | mở lại bài (làm thêm) |
-| Nút sáng | việc bắt buộc đầu tiên chưa xong của hôm nay | to hơn, vòng nhấp nháy, nhãn "Bắt đầu" | mở thẻ việc |
-| Khoá | việc sau nút sáng trong hôm nay, ngày tới | xám, ổ khoá | rung nhẹ + toast "Xong bài trước để mở" (ngày tới: "Mở vào T5 19/11") |
-| Bỏ lỡ | ngày đã qua còn `pending` | viền đứt, nhãn "Bù" | mở thẻ việc (không chặn nút sáng) |
-| Bỏ qua | `status = skipped` | xám, dấu –, chữ gạch, "Đã bỏ qua" | mở thẻ việc |
-| Tuần sau | tuần sau tuần này | nút 48 xám, ổ khoá, "Tuần N · tầng" | rung + "Mở vào Tuần N" |
-| Cúp mốc | tuần cuối mốc | nút 80 | toast "Kiểm tra mốc 1 mở vào Chủ nhật tuần 17" |
+| Đã xong | xong hết mục | màu `primary`, ✓ | mở thẻ bước (làm lại được) |
+| Hiện tại | bước đầu tiên chưa xong hết | to hơn, vòng nhấp nháy, nhãn "Bắt đầu" (đã làm ≥ 1 mục: "Tiếp tục"), vòng đoạn x/y | mở thẻ bước |
+| Khoá | sau bước hiện tại | xám, ổ khoá | rung + toast "Xong Bước N để mở · còn k mục" |
+| Chặng sau | sau chặng hiện tại | nút 48 xám, "Chặng N · tầng" | rung + "Xong chặng N−1 để mở" |
+| Cúp mốc | cuối mốc | nút 80 | toast "Kiểm tra mốc 1 mở sau chặng 17" |
 
-- Bỏ qua tính như đã xử lý: nút sáng đi tiếp. x/y chỉ đếm `done`.
-- Hôm nay hết nút sáng → thẻ "Hôm nay xong rồi" trên đường, sau nút cuối của ngày: sao hôm nay · chuỗi ngày · "T5 19/11: 5 bài · 90 phút" · nút "Học thêm" → `/ielts/plan/week` (việc tự chọn). Nút đầu của ngày mai vẫn khoá (không học trước).
-- Ngày nghỉ → nhãn trạm "Nghỉ", không có nút.
-
-**Sao:** Đọc/Nghe/Kiểm tra tuần theo % đúng của bài làm ngày đó: < 60% = 1, 60–79% = 2, ≥ 80% = 3. Việc khác xong = 3 sao. Lưu khi đánh dấu xong (thêm cột `plan_items.stars smallint`).
-
-## Thẻ việc (bấm nút sáng / bỏ lỡ / bỏ qua)
+## Thẻ bước (bấm nút Bước)
 
 - Điện thoại: tấm dưới đáy; ≥ 768: hộp giữa màn rộng 440. Đóng: ✕, bấm nền, Esc (focus về nút).
-- "Bài 3/5 hôm nay" (ngày khác: "T3 17/11 · bài 3/5") · tên việc · chip kỹ năng · số phút · dạng đề (nếu có).
-- Nút Bù: dòng `warning` "Việc của T3 17/11 — làm bù lúc nào cũng được, không bị phạt." Nút bỏ qua: "Đã bỏ qua. Vẫn làm được nếu muốn."
-- Nút chính "Bắt đầu" → link sâu (bảng dưới) kèm `?from=road`.
-- Nút phụ "Bỏ qua bài này" (chỉ nút sáng): `status = skipped`, nút sáng sang việc sau, toast "Đã bỏ qua bài này". Dùng khi bài lỗi/không muốn làm.
+- Đầu: "Chặng c · tầng" · "Bước N" (hoặc "Kiểm tra chặng").
+- Thanh đoạn x/y + "x/y mục · xong hết để mở Bước N+1" (đã xong: "✓ Đã xong y/y mục").
+- Bước hiện tại thêm dòng mục tiêu ngày: "Xong 1 mục bất kỳ là đạt hôm nay" / "✓ Hôm nay đã đạt · n ngày liên tiếp".
+- Danh sách mục: icon kỹ năng · tên · phút · dạng đề/chi tiết · nút. Mục chưa xong đầu tiên: nhãn "Gợi ý" + nút chính "Bắt đầu"; mục chưa xong khác: "Bắt đầu" viền; mục xong: ✓ + "Làm lại".
+- "Bắt đầu" → link sâu (bảng dưới) kèm `?from=road`.
 
 ## Link sâu (`resolveRoadTarget`, ở core, chạy lúc trả `/road`)
 
@@ -71,22 +67,24 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 ## Quay về đường
 
-- Mọi màn làm bài nhận `from=road`: nút thoát đổi chữ thành "‹ Lộ trình" (hiện chữ cả trên điện thoại) và nút cuối thành "Về Lộ trình", cùng trỏ về `/ielts/plan`. Thoát giữa chừng: nút sáng giữ nguyên.
-- Về tới đường: tự cuộn tới việc vừa xong (so với tập "đã xong" lưu ở trình duyệt lần trước). Hiệu ứng (~1,6 giây): nút nảy lên + ✓, sao hiện lần lượt, "+n ★" bay lên; sau 1,1 giây nút sáng mới phóng ra. Toast "Xong: {bài}" · "n sao · tiếp theo: {việc}". `prefers-reduced-motion` → không hiệu ứng, không rung, vẫn có toast.
+- Mọi màn làm bài nhận `from=road`: nút thoát thành "‹ Lộ trình" (hiện chữ cả trên điện thoại), nút cuối "Về Lộ trình", cùng trỏ `/ielts/plan`. Thoát giữa chừng: không tính xong.
+- Màn kết quả thêm: "Bước N · x/y mục" (xong bước: cúp + "Xong Bước N · mở Bước N+1"); mục đầu tiên trong ngày: "Đạt mục tiêu hôm nay · n ngày liên tiếp".
+- Về tới đường: vòng đoạn của bước nảy lên. Toast: xong bước → "Xong Bước N · Đã mở Bước N+1" (nút mới phóng ra sau 1,1 giây); mục đầu trong ngày → "Đạt mục tiêu hôm nay"; khác → "Xong: {mục} · Bước N · x/y mục". `prefers-reduced-motion` → không hiệu ứng, vẫn có toast.
 
 ## API
 
-- `GET /api/v1/ielts/road` → `{ header, pastWeeks, days[{ date, label, isToday, rest, nodes[{ id, kind, skill, title, minutes, questionType, state, stars, href }] }], futureWeeks[{ index, tier }], milestones[{ m, band, week, current }] }`. Gọi `ensurePlan()` + đánh dấu xong như F5 trước khi trả.
-- `POST /api/v1/ielts/road/items/:id/skip` → 204.
+- `GET /api/v1/ielts/road` → `{ header{ band, target, milestone, unit, units, streak, todayDone }, pastUnits, unit{ index, tier, steps[{ no, check, state, items[{ id, kind, skill, title, minutes, questionType, done, href }] }] }, futureUnits[{ index, tier }], milestones[{ m, band, unit, current }] }`.
+- Bước hiện tại = bước đầu tiên chưa xong hết, tính từ `plan_items.status = done`; không dùng ngày. `todayDone` = số mục xong trong ngày (giờ VN) → chuỗi ngày.
+- Bỏ cột `stars` và API skip (không cần nữa).
 
 ## Giao diện
 
-- Đường rộng tối đa 480px, giữa màn. Máy tính ≥ 1024: cột phải 300 (sticky): thẻ Mốc (tuần w/tổng · còn n tuần · thanh · ngày kiểm tra mốc · 4 mốc) · thẻ Band dự đoán (4 kỹ năng, màu kỹ năng) · dòng "Tuần w · x/y bài · ★ n". < 1024 không có cột phải. 390/768/1440 × sáng/tối, không cuộn ngang.
-- Nhãn dưới nút: tên ngắn ("Ôn từ", "10 từ mới") + phút; nền `background` để không lẫn vào đường. Sao: viên thuốc `card` đè mép dưới nút.
-- Nút ≥ 56px (nút sáng 72px), vùng bấm ≥ 44px. Màu theo token `skill-*`, `primary`, `muted` ([design-system](../design-system.md)).
-- Mỗi nút là link/button có `aria-label` "Bài 3/6 hôm nay: Đọc · Passage 2 · đã xong · 2 sao".
+- Đường rộng tối đa 480px, giữa màn. Máy tính ≥ 1024: cột phải 300 (sticky): thẻ Mốc (chặng c/tổng · còn n chặng · thanh · 4 mốc) · thẻ Band dự đoán (4 kỹ năng) · dòng "Chặng c · x/7 bước · lửa n". < 1024 không có cột phải. 390/768/1440 × sáng/tối, không cuộn ngang.
+- Nhãn dưới nút: "Bước N" + "x/y mục"; nền `background` để không lẫn vào đường.
+- Nút ≥ 60px (bước hiện tại 76px), vùng bấm ≥ 44px. Màu theo token `skill-*`, `primary`, `muted` ([design-system](../design-system.md)).
+- Mỗi nút có `aria-label` "Bước 17: 5 mục · bước hiện tại, 2/5 mục, bấm để chọn mục".
 - Chữ ở `lib/i18n-s5/plan.ts` (VI + EN).
 
 ## Không làm
 
-- Học trước ngày mai, chọn tuỳ ý thứ tự (vẫn làm được qua các tab khác), nhân vật/hoạt hình phức tạp, âm thanh.
+- Mở bước sau khi chưa xong bước hiện tại (vẫn học tự do được qua các tab khác), sao, nhân vật/hoạt hình phức tạp, âm thanh.

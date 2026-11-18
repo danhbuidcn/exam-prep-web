@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-18 | Đường học: Bước không gắn ngày, xong bước mới mở bước sau + gom repo | 🔄 mockup xong, chờ owner xem | [2026-11-18-road-daily-step.md](2026-11-18-road-daily-step.md) |
 | 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 2: mockup | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |
 | 2026-11-15 | Từ vựng: mục từ kiểu từ điển + học theo nhóm (F9) | 🔄 lô thử nội dung; giao diện chờ mockup | [2026-11-15-vocab-word-groups.md](2026-11-15-vocab-word-groups.md) |
 | 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 mockup F11 xong, chờ owner xem | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |

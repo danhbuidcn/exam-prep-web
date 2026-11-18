@@ -4,37 +4,42 @@ Thuộc: [Sprint 5](../index.md). Mockup bấm được: `demo/index.html` (ch�
 
 Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`. Thêm `&t=dark` để xem màu tối.
 
-Vòng bấm đủ: nút sáng → thẻ việc → Bắt đầu → màn làm bài rút gọn → Nộp bài → Về Lộ trình → đường chạy hiệu ứng vừa xong (màn 7). Việc đã bấm (xong, bỏ qua) lưu trên máy theo kịch bản; "Đặt lại dữ liệu mẫu" xoá.
+Mô hình (owner 2026-11-18): đường = chuỗi Bước không gắn ngày; 1 Bước = nhiều mục; xong hết mục mới mở Bước sau; mỗi ngày xong 1 mục là đạt (chuỗi ngày). 7 Bước = 1 Chặng.
 
-Ảnh: `screenshots/road-<tên>-<mobile|tablet|desktop>-<light|dark>.png` (15 tên × 3 cỡ × 2 màu = 90 ảnh). Chụp lại: `node tools/demo-shots.mjs docs/specs/sprint-5/design/demo docs/specs/sprint-5/design/screenshots road- <tên>=<link> …`.
+Vòng bấm đủ: nút Bước hiện tại → thẻ bước → Bắt đầu 1 mục → màn làm bài rút gọn → Nộp bài → Về Lộ trình → toast + hiệu ứng. Mục đã xong lưu trên máy theo kịch bản; "Đặt lại dữ liệu mẫu" xoá.
 
-| # | Màn | Link trong demo | Có gì | Ảnh | Chức năng |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Người mới | `#/ielts/plan?s=new` | Tuần 1, chưa có band ("— → 7.0"); nút sáng đầu tiên = Kiểm tra đầu vào (10 phút) + link "Bỏ qua"; mọi việc sau khoá; "Hôm nay 0/6" | `road-new-*` | [F11](../F11-road.md) |
-| 2 | Giữa ngày | `#/ielts/plan?s=mid` | Thanh trên dính: band 5.0 → 7.0 · Mốc 1 · Tuần 3/17 + thanh · lửa 6 · Hôm nay 2/5. Hôm nay: 2 nút xong (✓ + sao), nút sáng Nghe (to, vòng nhấp nháy, "BẮT ĐẦU"), còn lại khoá; ngày mai khoá | `road-mid-*` | [F11](../F11-road.md) |
-| 3 | Xong hết hôm nay | `#/ielts/plan?s=done` | Thẻ "Hôm nay xong rồi": sao hôm nay · chuỗi ngày · "T5 19/11: 5 bài · 90 phút" · nút "Học thêm" (→ danh sách); thanh trên "✓ Hôm nay 5/5"; ngày mai vẫn khoá | `road-done-*` | [F11](../F11-road.md) |
-| 4 | Có ngày bỏ lỡ | `#/ielts/plan?s=missed&focus=missed` | T3 "2/5" màu cam; 2 nút viền đứt cam, nhãn "Bù", "Bù · 30 phút"; 1 nút bỏ qua (xám, dấu –, chữ gạch); nút sáng hôm nay không bị chặn | `road-missed-*` | [F11](../F11-road.md) |
-| 5 | Thẻ việc · nút sáng | `#/ielts/plan?s=mid&sheet=lit` | "Bài 3/5 hôm nay" · Nghe · Section 3 · chip Nghe / 30 phút / Dạng đề: Matching · Bắt đầu · Bỏ qua bài này. Điện thoại: tấm dưới đáy; ≥ 768: hộp giữa 440 | `road-sheet-*` | [F11](../F11-road.md) |
-| 5b | Thẻ việc · nút Bù | `#/ielts/plan?s=missed&sheet=d1n2` | "T3 17/11 · bài 3/5" · dòng cam "Việc của T3 17/11 — làm bù lúc nào cũng được, không bị phạt." · chỉ có Bắt đầu | `road-sheet-missed-*` | [F11](../F11-road.md) |
-| 6 | Bấm nút khoá | `#/ielts/plan?s=mid&tap=locked` | Nút rung nhẹ + toast "Xong bài trước để mở" (nút ngày tới: "Mở vào T5 19/11"; nút tuần sau: "Mở vào Tuần N") | `road-locked-*` | [F11](../F11-road.md) |
-| 7 | Vừa xong | `#/ielts/plan?s=mid&just=d2n2` | Nút vừa xong nảy lên + ✓, 3 sao hiện lần lượt, "+2 ★" bay lên; nút sáng mới (Ngữ pháp) phóng ra sau 1,1 giây; toast "Xong: Nghe · Section 3 · 2 sao · tiếp theo: Ngữ pháp" | `road-just-*` | [F11](../F11-road.md) |
-| 7b | Vừa xong · giảm chuyển động | `#/ielts/plan?s=mid&just=d2n2&rm=1` | Như 7 nhưng không hiệu ứng (giả lập `prefers-reduced-motion`; máy bật giảm chuyển động cũng ra như vậy); vẫn có toast | `road-just-rm-*` | [F11](../F11-road.md) |
-| 8 | Máy tính 1440 · cột phải | `#/ielts/plan?s=mid&d=desktop` | Đường giữa (≤ 480) + cột phải dính 300: thẻ Mốc 1 (Tuần 3/17 · còn 14 tuần · thanh · Kiểm tra mốc CN 28/02/2027 · 4 mốc) · thẻ Band dự đoán (4 kỹ năng màu kỹ năng) · dòng "Tuần 3 · 12/27 bài · ★ 35". < 1024: không có cột phải | `road-mid-desktop-*` | [F11](../F11-road.md) |
-| 9 | Tuần đã qua · gộp / mở | `#/ielts/plan?s=mid` · `&past=open` | Dòng gộp "Tuần 1–2 · 52/55 bài · ★ 148" ▾; mở ra: mỗi tuần 1 nút xong (✓, ★ tổng, "25/27 bài") trên đường | `road-past-open-*` | [F11](../F11-road.md) |
-| 9b | Tuần sau + cúp mốc | `#/ielts/plan?s=mid&focus=future` | CN: Kiểm tra tuần (nút to màu amber); T7 "Nghỉ"; Tuần 4…16 nút khoá "Tuần N · tầng"; cúp "Mốc 1 · Band 5.0 · Tuần 17 · CN 28/02/2027"; 3 cúp nhỏ Mốc 2–4 + "Còn 48 tuần · Mốc 2 → 4"; nút "Xem dạng danh sách" | `road-future-*` | [F11](../F11-road.md) |
-| — | Cả bản đồ | `#/ielts/plan?s=mid&full=1&shot=1` | Ảnh cả trang từ trên xuống dưới (để nhìn tổng thể) | `road-map-full-*` | [F11](../F11-road.md) |
-| 10 | Dạng danh sách | `#/ielts/plan/week?s=mid` | "‹ Lộ trình" về đường · banner "63 tuần để đạt Band 7.0" · Tuần này 7 ô (chấm màu việc) · Kế hoạch hôm nay (việc xong có sao, nút Bắt đầu / Mở) · 65 tuần của bạn (4 tầng, 4 mốc + ngày) | `road-week-*` | [F6](../F6-weekly-plan.md), [F11](../F11-road.md) |
-| 11 | Màn làm bài từ đường | `#/ielts/listening/cam15-t3?parts=3&from=road&node=d2n2&s=mid` | Thanh trên: "‹ Lộ trình" (hiện chữ cả trên điện thoại) · Nghe · Câu 4/10 · 24:13 · Nộp bài; thanh tiến độ | `road-take-*` | [F11](../F11-road.md) |
-| 11b | Kết quả → về đường | `…&step=result` | Sao theo % đúng (70% → 2 sao) · "Đúng 7/10 · 70%" · nút chính "Về Lộ trình" (→ màn 7) | `road-take-result-*` | [F11](../F11-road.md) |
+Ảnh: `screenshots/road-<tên>-<mobile|tablet|desktop>-<light|dark>.png` (17 tên × 3 cỡ × 2 màu = 102 ảnh). Chụp lại: `node tools/demo-shots.mjs docs/specs/sprint-5/design/demo docs/specs/sprint-5/design/screenshots road- <tên>=<link> …`.
+
+| # | Màn | Link trong demo | Có gì | Ảnh |
+| --- | --- | --- | --- | --- |
+| 1 | Người mới | `#/ielts/plan?s=new` | Chặng 1; Bước 1 hiện tại (0/6 mục, có Kiểm tra đầu vào); Bước 2–7 khoá | `road-new-*` |
+| 2 | Giữa chặng | `#/ielts/plan?s=mid` | Bước 15–16 xong; Bước 17 hiện tại "Tiếp tục" 2/5 mục (vòng 2 đoạn vàng); sau đó khoá; "Hôm nay: 1 mục là đạt" | `road-mid-*` |
+| 3 | Đạt hôm nay | `#/ielts/plan?s=done` | Bước 17 3/5; thẻ "Hôm nay đạt rồi" · 7 ngày liên tiếp · "Còn 2 mục để xong Bước 17" · Làm tiếp; thanh trên "✓ Đạt hôm nay" | `road-done-*` |
+| 4 | Vừa xong bước | `#/ielts/plan?s=stepdone&just=b17m4` | Bước 17 ✓ nảy lên; Bước 18 mở, phóng ra; toast "Xong Bước 17 · Đã mở Bước 18" | `road-stepdone-*` |
+| 5 | Thẻ bước | `#/ielts/plan?s=mid&sheet=cur` | "Chặng 3 · Bước 17" · thanh 2/5 "xong hết để mở Bước 18" · "Xong 1 mục bất kỳ là đạt hôm nay" · 5 mục (2 ✓ Làm lại, Nghe "Gợi ý" Bắt đầu, 2 Bắt đầu) | `road-sheet-*` |
+| 5b | Thẻ bước · đã đạt | `#/ielts/plan?s=done&sheet=cur` | Dòng "✓ Hôm nay đã đạt · 7 ngày liên tiếp" | `road-sheet-done-*` |
+| 5c | Thẻ bước · người mới | `#/ielts/plan?s=new&sheet=cur` | Kiểm tra đầu vào "Gợi ý" + nút "Bỏ qua kiểm tra đầu vào" | `road-sheet-new-*` |
+| 5d | Thẻ bước đã xong | `#/ielts/plan?s=mid&sheet=b16` | "✓ Đã xong 5/5 mục", mọi mục "Làm lại" | `road-sheet-past-*` |
+| 6 | Bấm nút khoá | `#/ielts/plan?s=mid&tap=locked` | Rung + toast "Xong Bước 17 để mở · Còn 3 mục" | `road-locked-*` |
+| 7 | Vừa xong 1 mục | `#/ielts/plan?s=mid&just=b17m2` | Vòng Bước 17 nảy lên (3/5); thẻ "Hôm nay đạt rồi" bật ra; toast "Đạt mục tiêu hôm nay" | `road-just-*` |
+| 7b | Như 7 · giảm chuyển động | `…&rm=1` | Không hiệu ứng, vẫn có toast | `road-just-rm-*` |
+| 8 | Chặng đã qua mở | `#/ielts/plan?s=mid&past=open` | Chặng 1, 2: nút ✓ "7/7 bước" | `road-past-open-*` |
+| 9 | Chặng sau + cúp mốc | `#/ielts/plan?s=mid&focus=future` | Chặng 4…16 khoá; cúp "Mốc 1 · Band 5.0 · Kiểm tra mốc sau chặng 17"; Mốc 2–4 | `road-future-*` |
+| — | Cả bản đồ | `#/ielts/plan?s=mid&full=1&shot=1` | Ảnh cả trang | `road-map-full-*` |
+| 10 | Dạng danh sách | `#/ielts/plan/week?s=mid` | 7 ô bước của chặng (số bước, x/y, chấm màu mục) · Bước hiện tại + danh sách mục · 65 chặng, 4 tầng, 4 mốc | `road-week-*` |
+| 11 | Màn làm bài từ đường | `#/ielts/listening/cam15-t3?parts=3&from=road&node=b17m2&s=mid` | "‹ Lộ trình" · Nghe · Câu 4/10 · Nộp bài | `road-take-*` |
+| 11b | Kết quả → về đường | `…&step=result` | "Đúng 7/10 · 70%" · "Bước 17 · 3/5 mục" · "Đạt mục tiêu hôm nay · 7 ngày liên tiếp" · Về Lộ trình | `road-take-result-*` |
+
+Máy tính ≥ 1024: cột phải dính 300 (thẻ Mốc 1 · Band dự đoán · "Chặng 3 · 2/7 bước · lửa"). Xem ảnh `*-desktop-*`.
 
 ## Tham số demo
 
 | Tham số | Ý nghĩa |
 | --- | --- |
-| `s=new\|mid\|done\|missed` | Kịch bản dữ liệu (mặc định `mid`) |
-| `sheet=lit\|<id nút>` | Mở thẻ việc |
+| `s=new\|mid\|done\|stepdone` | Kịch bản (mặc định `mid`) |
+| `sheet=cur\|b<số bước>` | Mở thẻ bước |
 | `tap=locked` | Tự bấm nút khoá đầu tiên |
-| `just=<id nút>` | Vừa xong nút đó (như quay về từ màn làm bài) |
+| `just=<id mục>` | Vừa xong mục đó (như quay về từ màn làm bài) |
 | `rm=1` | Giả lập giảm chuyển động |
-| `past=open` | Mở các tuần đã qua |
-| `focus=top\|future\|missed` | Chỗ cuộn tới khi mở (mặc định: nút sáng, không có thì thẻ "xong rồi") |
+| `past=open` | Mở các chặng đã qua |
+| `focus=top\|future` | Chỗ cuộn tới khi mở (mặc định: bước hiện tại) |

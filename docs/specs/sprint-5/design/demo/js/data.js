@@ -43,20 +43,22 @@ window.DATA = {
 
   // Danh sách màn cho ô "Màn" trên thanh công cụ.
   SCREENS: [
-    ['#/ielts/plan?s=new', '1 · Người mới: Kiểm tra đầu vào'],
-    ['#/ielts/plan?s=mid', '2 · Giữa ngày'],
-    ['#/ielts/plan?s=done', '3 · Xong hết hôm nay'],
-    ['#/ielts/plan?s=missed&focus=missed', '4 · Có ngày bỏ lỡ (Bù) + bỏ qua'],
-    ['#/ielts/plan?s=mid&sheet=lit', '5 · Thẻ việc trên nút sáng'],
-    ['#/ielts/plan?s=mid&sheet=d1n2', '5b · Thẻ việc nút Bù'],
-    ['#/ielts/plan?s=mid&tap=locked', '6 · Bấm nút khoá'],
-    ['#/ielts/plan?s=mid&just=d2n2', '7 · Vừa xong (hiệu ứng)'],
-    ['#/ielts/plan?s=mid&just=d2n2&rm=1', '7b · Vừa xong · giảm chuyển động'],
-    ['#/ielts/plan?s=mid&past=open', '9 · Tuần đã qua mở ra'],
-    ['#/ielts/plan?s=mid&focus=future', '9b · Tuần sau + cúp mốc'],
+    ['#/ielts/plan?s=new', '1 · Người mới: Bước 1'],
+    ['#/ielts/plan?s=mid', '2 · Giữa chặng: Bước 17 đang làm'],
+    ['#/ielts/plan?s=done', '3 · Đạt hôm nay (1 mục)'],
+    ['#/ielts/plan?s=stepdone&just=b17m4', '4 · Vừa xong bước → mở bước sau'],
+    ['#/ielts/plan?s=mid&sheet=cur', '5 · Thẻ bước: danh sách mục'],
+    ['#/ielts/plan?s=done&sheet=cur', '5b · Thẻ bước: đã đạt hôm nay'],
+    ['#/ielts/plan?s=new&sheet=cur', '5c · Thẻ bước: người mới'],
+    ['#/ielts/plan?s=mid&sheet=b16', '5d · Thẻ bước đã xong'],
+    ['#/ielts/plan?s=mid&tap=locked', '6 · Bấm bước khoá'],
+    ['#/ielts/plan?s=mid&just=b17m2', '7 · Vừa xong 1 mục (hiệu ứng)'],
+    ['#/ielts/plan?s=mid&just=b17m2&rm=1', '7b · Vừa xong · giảm chuyển động'],
+    ['#/ielts/plan?s=mid&past=open', '8 · Chặng đã qua mở ra'],
+    ['#/ielts/plan?s=mid&focus=future', '9 · Chặng sau + cúp mốc'],
     ['#/ielts/plan/week?s=mid', '10 · Dạng danh sách'],
-    ['#/ielts/listening/cam15-t3?parts=3&from=road&node=d2n2&s=mid', '11 · Màn làm bài từ đường'],
-    ['#/ielts/listening/cam15-t3?parts=3&from=road&node=d2n2&s=mid&step=result', '11b · Kết quả → Về Lộ trình']
+    ['#/ielts/listening/cam15-t3?parts=3&from=road&node=b17m2&s=mid', '11 · Màn làm bài từ đường'],
+    ['#/ielts/listening/cam15-t3?parts=3&from=road&node=b17m2&s=mid&step=result', '11b · Kết quả → Về Lộ trình']
   ],
 
   // Tài khoản mẫu (chỉ hiện trên thanh công cụ, không hiện trong app).

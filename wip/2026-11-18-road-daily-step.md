@@ -1,0 +1,26 @@
+# Đường học: mỗi ngày 1 bước, xong 1 mục là đạt + gom repo
+
+## Input
+Owner 2026-11-18: "mỗi ngày 1 step. 1 step sẽ có nhiều mục, VD Duolingo. mỗi ngày tôi chỉ cần hoàn thành 1 mục là được. … 2 repo exam-prep-web, exam-prep-wt, gom hết vào 1 repo và làm mock up trên đó."
+
+## Output
+- Chỉ còn 1 thư mục `exam-prep-web`; mockup làm thẳng trên `main`.
+- F11 + mockup đổi sang: 1 nút trên đường = 1 ngày; bấm → danh sách mục của ngày; xong 1 mục = đạt ngày (chuỗi ngày +1); làm thêm → thêm sao.
+
+## Context
+- `exam-prep-wt` không phải repo: là thư mục chứa git worktree của `exam-prep-web`.
+- S5 đã review (0 Critical, 2 Important đã sửa) → merge được vào main; S4, F9 chưa review → giữ worktree.
+
+## Plan
+- [x] Merge nhánh S5 (code S5 + mockup F11) vào main; test 302 xanh
+- [x] Xoá 3 worktree đã merge; chuyển S4, F9 vào `.worktrees/` (bỏ qua git); xoá thư mục `exam-prep-wt`
+- [x] Owner bổ sung giữa chừng: "không ghi ngày cho step. phải hoàn thành step hiện tại mới làm step tiếp theo được" → bỏ mô hình nút ngày
+- [x] Spec F11: Bước không gắn ngày, xong hết mục mới mở Bước sau, mục tiêu ngày = 1 mục; bỏ sao, bù, bỏ qua bài
+- [x] Mockup `road.js` viết lại + css + menu màn (`data.js`) + `screens.md`
+- [x] Ảnh 17 màn × 3 cỡ × sáng/tối = 102 ảnh, không lỗi trang
+- [x] Commit + push; báo owner xem
+- [ ] Owner chốt mockup → worker code F11 (core + API + web) theo spec mới
+
+## Kết quả
+- Repo duy nhất: `exam-prep-web`; worktree S4, F9 ở `.worktrees/`.
+- Mockup: `docs/specs/sprint-5/design/demo/index.html#/ielts/plan?s=mid`; ảnh `docs/specs/sprint-5/design/screenshots/road-*`.
