@@ -217,8 +217,9 @@ button.lnk.s4-lnk, .s4-page button.lnk { min-height:36px; display:inline-flex; a
 @container app (max-width:1023px) { .s4-cols { grid-template-columns:1fr; } .s4-two { grid-template-columns:1fr; } .s4-dgrid { grid-template-columns:1fr; } }
 @container app (max-width:767px) {
   .s4-split { grid-template-columns:1fr; grid-template-rows:auto 1fr; overflow:auto; height:auto; }
-  .s4-left { border-right:0; border-bottom:1px solid var(--border); max-height:42vh; padding:14px 16px; }
+  .s4-left { border-right:0; border-bottom:1px solid var(--border); max-height:none; overflow:visible; padding:14px 16px; }
   .s4-right { padding:12px 16px; }
+  .s4-ta { min-height:300px; }
   .s4-cells { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .s4-pill, .s4-tab, .s4-lis, .s4-skip, .s4-page button.lnk { min-height:44px; }
   .s4-q { font-size:18px; line-height:26px; }
