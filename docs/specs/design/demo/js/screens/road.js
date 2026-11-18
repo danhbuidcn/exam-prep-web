@@ -160,12 +160,12 @@
     steps.forEach(function (s, i) {
       var lit = s.vis === 'lit', x = ZIG[i % ZIG.length], last = s.check;
       var icon = last ? 'trophy' : s.i === PER - 2 ? 'repeat' : s.vis === 'done' ? 'check' : s.vis === 'locked' ? 'lock' : 'star';
-      var cls = 'un st-' + s.vis + (lit ? ' lit' : '') + (last ? ' trophy' : '') + (s.i === PER - 2 ? ' review' : '') + (selId === s.id ? ' sel' : '') + (justStep === s ? ' just' : '') + (stepJustDone && lit && justStep.i === s.i - 1 ? ' arrive' : '');
+      var cls = 'road-un st-' + s.vis + (lit ? ' lit' : '') + (last ? ' trophy' : '') + (s.i === PER - 2 ? ' review' : '') + (selId === s.id ? ' sel' : '') + (justStep === s ? ' just' : '') + (stepJustDone && lit && justStep.i === s.i - 1 ? ' arrive' : '');
       if (lit) y += 76;
       html.push('<button type="button" class="' + cls + '" style="top:' + y + 'px;left:calc(50% + ' + x + 'px)" data-act="r:node" data-id="' + s.id + '" aria-label="' + esc(aria(s)) + '">' +
-        (lit ? '<span class="un-bub">' + (s.done ? 'Tiếp tục' : 'Bắt đầu') + '<small>' + s.done + '/' + s.total + ' mục</small></span>' : '') +
-        (lit ? ring(s.total, s.done) : '') + '<span class="un-c">' + ic(icon, last ? 34 : 30) + '</span>' +
-        (last ? '<span class="un-cap">Kiểm tra chặng</span>' : s.i === PER - 2 ? '<span class="un-cap">Ôn tập</span>' : '') + '</button>');
+        (lit ? '<span class="road-un-bub">' + (s.done ? 'Tiếp tục' : 'Bắt đầu') + '<small>' + s.done + '/' + s.total + ' mục</small></span>' : '') +
+        (lit ? ring(s.total, s.done) : '') + '<span class="road-un-c">' + ic(icon, last ? 34 : 30) + '</span>' +
+        (last ? '<span class="road-un-cap">Kiểm tra chặng</span>' : s.i === PER - 2 ? '<span class="road-un-cap">Ôn tập</span>' : '') + '</button>');
       if (selId === s.id && !wide(A) && s.vis !== 'locked') {
         popY = y + (lit ? 112 : 96);
         pop = '<div class="upop" style="top:' + popY + 'px" role="dialog" aria-labelledby="rsh-t"><span class="upop-ar" style="left:calc(50% + ' + x + 'px)"></span>' + stepBody(m, s, A, false) + '</div>';
@@ -336,10 +336,10 @@
     if (on && ui.pkScrolled !== ui.unit + ':' + h) { ui.pkScrolled = ui.unit + ':' + h; pk.scrollTop = on.offsetTop - pk.clientHeight / 2 + on.offsetHeight / 2; }
     if (sc && ui.scrolled !== h) {
       ui.scrolled = h;
-      var target = q.focus === 'top' ? null : q.focus === 'future' ? A.$('.rend', A.frame) : A.$('.un.sel', A.frame) || A.$('.un.lit', A.frame) || A.$('.un.just', A.frame);
+      var target = q.focus === 'top' ? null : q.focus === 'future' ? A.$('.rend', A.frame) : A.$('.road-un.sel', A.frame) || A.$('.road-un.lit', A.frame) || A.$('.road-un.just', A.frame);
       if (target) { var r = target.getBoundingClientRect(), s2 = sc.getBoundingClientRect(); sc.scrollTop += r.top - s2.top - sc.clientHeight * 0.36; } else sc.scrollTop = 0;
     }
-    if (q.tap === 'locked' && ui.tapped !== h) { ui.tapped = h; var lk = A.$('.un.st-locked', A.frame); if (lk) setTimeout(function () { shake(lk, A); }, 250); }
+    if (q.tap === 'locked' && ui.tapped !== h) { ui.tapped = h; var lk = A.$('.road-un.st-locked', A.frame); if (lk) setTimeout(function () { shake(lk, A); }, 250); }
     if (q.just && ui.toasted !== h) {
       ui.toasted = h; var m = model(scnOf(q), q), n = findItem(m, q.just);
       if (n) {
@@ -371,7 +371,7 @@
     if (a === 'units') { ui.picker = !ui.picker; ui.pkScrolled = null; return A.render(); }
     if (a === 'unitgo') { ui.unit = Math.max(1, Math.min(UNITS, +el.dataset.u)); ui.picker = false; ui.sheet = null; ui.scrolled = null; return A.render(); }
     if (a === 'cur') { ui.sheet = null; return A.render(); }
-    if (a === 'close') { ui.sheet = null; A.render(); var back = A.$('.un[data-id="' + id + '"]', A.frame); if (back) back.focus(); return; }
+    if (a === 'close') { ui.sheet = null; A.render(); var back = A.$('.road-un[data-id="' + id + '"]', A.frame); if (back) back.focus(); return; }
     if (a === 'start') { ui.sheet = null; var n2 = findItem(model(scn, q), id); return A.go(withQ(K[n2.kind].href, q, { from: 'road', node: id, s: q.s, rm: q.rm })); }
     if (a === 'skip') { lv.skip[id] = 1; saveL(); A.render(); return A.toast('Đã bỏ qua Kiểm tra đầu vào', 'Làm sau ở tab Đề thi thử', 'skip'); }
     if (a === 'list') return A.go(withQ('/ielts/plan/week', q, { s: q.s }));

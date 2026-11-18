@@ -342,3 +342,9 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
   .ex-top .seg { flex:0 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; }
   .ex-top .seg::-webkit-scrollbar { display:none; }
 }
+
+/* < 1024: hàng ‹ tên màn đã hiện tên → ẩn h1 trùng (vẫn đọc được bằng trình đọc màn hình) */
+@container app (max-width:1023px) {
+  h1.dup { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .ptitle:has(> h1.dup):not(:has(> :not(h1))) { display:none; }
+}

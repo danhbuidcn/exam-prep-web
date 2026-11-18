@@ -424,33 +424,33 @@
 
 /* Bản đồ bước */
 .umap { position:relative; }
-.un { position:absolute; transform:translateX(-50%); width:80px; display:flex; flex-direction:column; align-items:center; border-radius:50%; }
-.un-c { position:relative; z-index:2; width:76px; height:68px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+.road-un { position:absolute; transform:translateX(-50%); width:80px; display:flex; flex-direction:column; align-items:center; border-radius:50%; }
+.road-un-c { position:relative; z-index:2; width:76px; height:68px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background:var(--u); color:var(--uo); box-shadow:0 8px 0 color-mix(in srgb,var(--u) 58%,var(--shade)); transition:transform .1s ease, box-shadow .1s ease; }
-.un:hover .un-c { filter:brightness(1.04); }
-.un:active .un-c { transform:translateY(6px); box-shadow:0 2px 0 color-mix(in srgb,var(--u) 58%,var(--shade)); }
-.un:focus-visible { outline:none; } .un:focus-visible .un-c, .un.sel .un-c { outline:3px solid var(--u); outline-offset:8px; }
-.un.st-done .un-c .ic { stroke-width:3; }
-.un.st-locked .un-c { background:var(--input); color:var(--muted-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--input) 70%,var(--shade)); }
-.un.review.st-done .un-c, .un.review.lit .un-c { background:var(--amber); color:var(--primary-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--amber) 58%,var(--shade)); }
-.un.trophy { width:120px; }
-.un.trophy .un-c { width:92px; height:84px; border-radius:30px 30px 46px 46px; }
-.un.trophy.st-done .un-c, .un.trophy.lit .un-c { background:var(--amber); color:var(--primary-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--amber) 58%,var(--shade)); }
-.un-cap { margin-top:14px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted-fg); white-space:nowrap; }
-.un.lit .un-c { width:84px; height:76px; }
-.un.lit .rn-ring { inset:-14px -10px -6px; width:calc(100% + 20px); height:auto; aspect-ratio:1; top:-14px; left:-10px; }
-.un .rn-ring { position:absolute; z-index:1; width:108px; height:108px; left:50%; top:38px; transform:translate(-50%,-50%) rotate(-90deg); inset:auto; }
-.un.lit .rn-ring { width:116px; height:116px; left:50%; top:38px; inset:auto; aspect-ratio:auto; transform:translate(-50%,-50%) rotate(-90deg); }
-.un-bub { position:absolute; bottom:calc(100% + 22px); left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; padding:8px 14px; border-radius:14px; white-space:nowrap;
+.road-un:hover .road-un-c { filter:brightness(1.04); }
+.road-un:active .road-un-c { transform:translateY(6px); box-shadow:0 2px 0 color-mix(in srgb,var(--u) 58%,var(--shade)); }
+.road-un:focus-visible { outline:none; } .road-un:focus-visible .road-un-c, .road-un.sel .road-un-c { outline:3px solid var(--u); outline-offset:8px; }
+.road-un.st-done .road-un-c .ic { stroke-width:3; }
+.road-un.st-locked .road-un-c { background:var(--input); color:var(--muted-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--input) 70%,var(--shade)); }
+.road-un.review.st-done .road-un-c, .road-un.review.lit .road-un-c { background:var(--amber); color:var(--primary-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--amber) 58%,var(--shade)); }
+.road-un.trophy { width:120px; }
+.road-un.trophy .road-un-c { width:92px; height:84px; border-radius:30px 30px 46px 46px; }
+.road-un.trophy.st-done .road-un-c, .road-un.trophy.lit .road-un-c { background:var(--amber); color:var(--primary-fg); box-shadow:0 8px 0 color-mix(in srgb,var(--amber) 58%,var(--shade)); }
+.road-un-cap { margin-top:14px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted-fg); white-space:nowrap; }
+.road-un.lit .road-un-c { width:84px; height:76px; }
+.road-un.lit .rn-ring { inset:-14px -10px -6px; width:calc(100% + 20px); height:auto; aspect-ratio:1; top:-14px; left:-10px; }
+.road-un .rn-ring { position:absolute; z-index:1; width:108px; height:108px; left:50%; top:38px; transform:translate(-50%,-50%) rotate(-90deg); inset:auto; }
+.road-un.lit .rn-ring { width:116px; height:116px; left:50%; top:38px; inset:auto; aspect-ratio:auto; transform:translate(-50%,-50%) rotate(-90deg); }
+.road-un-bub { position:absolute; bottom:calc(100% + 22px); left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; padding:8px 14px; border-radius:14px; white-space:nowrap;
   background:var(--card); border:2px solid var(--border); color:var(--u); font-size:14px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; animation:ubob 1.6s ease-in-out infinite; }
-.un-bub small { font-size:11px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--muted-fg); }
-.un-bub::after { content:""; position:absolute; left:50%; top:100%; width:12px; height:12px; background:var(--card); border-right:2px solid var(--border); border-bottom:2px solid var(--border); transform:translate(-50%,-6px) rotate(45deg); }
+.road-un-bub small { font-size:11px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--muted-fg); }
+.road-un-bub::after { content:""; position:absolute; left:50%; top:100%; width:12px; height:12px; background:var(--card); border-right:2px solid var(--border); border-bottom:2px solid var(--border); transform:translate(-50%,-6px) rotate(45deg); }
 @keyframes ubob { 0%,100% { transform:translate(-50%,0); } 50% { transform:translate(-50%,-5px); } }
-.shake .un-c { animation:rshake .4s ease; }
-.just .un-c { animation:rpop .6s cubic-bezier(.34,1.56,.64,1) both; }
-.arrive .un-c { animation:rarrive .5s cubic-bezier(.34,1.56,.64,1) 1.1s both; }
-.rm .un-c, .rm .un-bub { animation:none !important; }
-@media (prefers-reduced-motion:reduce) { .un-c, .un-bub { animation:none !important; transition:none !important; } }
+.shake .road-un-c { animation:rshake .4s ease; }
+.just .road-un-c { animation:rpop .6s cubic-bezier(.34,1.56,.64,1) both; }
+.arrive .road-un-c { animation:rarrive .5s cubic-bezier(.34,1.56,.64,1) 1.1s both; }
+.rm .road-un-c, .rm .road-un-bub { animation:none !important; }
+@media (prefers-reduced-motion:reduce) { .road-un-c, .road-un-bub { animation:none !important; transition:none !important; } }
 
 /* Hình minh hoạ lấp chỗ trống (không phải nhân vật Duolingo): khối tròn chồng nhau màu chặng + icon */
 .udeco { position:absolute; transform:translateX(-50%); width:120px; height:120px; pointer-events:none; }
@@ -464,8 +464,8 @@
 .udiv::before, .udiv::after { content:""; flex:1; height:2px; background:var(--border); }
 .rend { flex-wrap:wrap; gap:8px; }
 /* Vòng tiến độ đúng tâm nút */
-.un .rn-ring, .un.lit .rn-ring { inset:auto; left:50%; top:34px; width:106px; height:106px; aspect-ratio:auto; transform:translate(-50%,-50%) rotate(-90deg); }
-.un.lit .rn-ring { top:38px; width:116px; height:116px; }
+.road-un .rn-ring, .road-un.lit .rn-ring { inset:auto; left:50%; top:34px; width:106px; height:106px; aspect-ratio:auto; transform:translate(-50%,-50%) rotate(-90deg); }
+.road-un.lit .rn-ring { top:38px; width:116px; height:116px; }
 /* Ô chi tiết dưới nút (< 1024), kiểu Duolingo: thẻ màu chặng, mũi nhọn chỉ lên nút */
 .upop { position:absolute; left:0; right:0; z-index:8; display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px;
   background:var(--card); border:2px solid var(--u); box-shadow:0 10px 28px rgba(0,0,0,.16); }
@@ -534,7 +534,7 @@
 /* Biểu tượng bước theo màu chặng */
 .rsh-ic.uic { background:var(--u); color:var(--uo); }
 /* Nút hiện tại đã có vòng tiến độ: bỏ viền chọn để không chồng lên vòng */
-.un.sel.lit:not(:focus-visible) .un-c { outline:none; }
+.road-un.sel.lit:not(:focus-visible) .road-un-c { outline:none; }
 /* Cột phải: dính dưới thanh trên, cao vừa khung */
 @container app (min-width:1024px) {
   .rside { top:calc(var(--rtop-h,56px) + 16px); max-height:calc(var(--vh,900px) - var(--rtop-h,56px) - 32px); gap:12px; }
@@ -547,5 +547,5 @@
 .rres-goal { justify-content:center; text-align:center; border-radius:16px; }
 .btn[aria-disabled="true"] { opacity:.5; cursor:not-allowed; }
 /* Ô chi tiết đang mở: ẩn bong bóng "Tiếp tục" của nút khác (khỏi ló sau mũi nhọn); mục đã xong luôn màu xanh "xong" */
-.umap.has-pop .un:not(.sel) .un-bub { visibility:hidden; }
+.umap.has-pop .road-un:not(.sel) .road-un-bub { visibility:hidden; }
 .rsh-ic.sm.on { background:var(--primary); color:var(--primary-fg); }

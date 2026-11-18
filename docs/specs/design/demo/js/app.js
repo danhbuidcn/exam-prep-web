@@ -197,6 +197,8 @@
     var html = x.full ? x.html : shell(x);
     if (x.full) render.active = x.active || '';
     $('#view', frame).innerHTML = html + overlays(render.active) + EP.modules.map(function (m) { return m.overlay ? m.overlay(A) || '' : ''; }).join('');
+    var sb = $('.subhead b', frame), h1 = sb && $('.scroll h1', frame);   // hàng ‹ tên màn đã có tên → ẩn h1 trùng (< 1024)
+    if (h1 && h1.textContent.trim() === sb.textContent.trim()) h1.classList.add('dup');
     var sc = $('.scroll', frame); if (sc) sc.scrollTop = keepScroll;
     EP.modules.forEach(function (m) { if (m.after) m.after(A); });
     $('#scr').value = matchScreen(r);
