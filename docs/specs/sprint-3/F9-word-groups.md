@@ -29,10 +29,36 @@ Thuộc: [Sprint 3](index.md). Owner 2026-11-15: giải thích rõ như từ đi
 
 - 1 mục từ = 1 (lemma, pos). Thứ tự nghĩa: hay dùng nhất trước; tối đa 3 nghĩa.
 
+### Giải thích nghĩa (owner 2026-11-18: "giải thích nghĩa của từ, không chỉ 1 từ : nghĩa")
+
+Rút từ nghiên cứu [vocab-reel](research/vocab-reel.md). Thêm vào mục từ:
+
+| Trường | Nội dung |
+| --- | --- |
+| `core_idea_vi` | "Nhớ nhanh": 1 câu / 1 hình ảnh gói nghĩa cốt lõi (vd. `contaminate` = nhiễm bẩn thứ vốn sạch) |
+| `scene_vi` | 1 câu mô tả "cảnh" gắn với từ (vd. `dump` = đổ thẳng một đống rác xuống sông); tuỳ chọn ảnh minh họa sau |
+| `senses[].extends_from` | nghĩa mở rộng nối từ nghĩa cơ bản, theo khuôn "không chỉ… mà còn…" (vd. `waste` n "rác thải" → v "lãng phí") |
+| `vs[]` | cặp tối thiểu với từ gần nghĩa: 2 câu chỉ đổi một từ + giải thích khác biệt (cũng là nguồn của `contrast` nhóm) |
+| `core` (bool) | ★ từ cốt lõi cần cho nói/viết; `false` = chỉ cần nhận ra khi đọc |
+| `takeaway_vi` | "Ghi nhớ" 1 dòng chốt, hiện nền vàng cuối thẻ |
+
+- Thẻ từ hiển thị theo thứ tự: nghĩa EN + VI → Nhớ nhanh + cảnh → mẫu câu + ví dụ → mở rộng nghĩa → họ từ → so sánh `vs` → lỗi hay gặp → Ghi nhớ.
+- Quy ước màu: đỏ = từ khóa, xanh = ví dụ đúng, vàng = ghi nhớ, ✗ đỏ = sai.
+- Cuối nhóm lặp lại câu hỏi mở đầu ("Từ nào dùng cho…?") thành 1 câu trắc nghiệm.
+
 ## Nhóm từ (`word_groups`, content DB)
 
 - Cột: `slug`, `title_en`, `title_vi`, `cefr`, `topic`, `sort_order`, `word_ids[]` (6–8), `passage_en` (80–120 từ dùng hết từ trong nhóm), `passage_vi`, `contrast` (bảng phân biệt từ gần nghĩa trong nhóm, nếu có).
 - Cách gom: cùng chủ đề IELTS + cụm nghĩa (vd. "Gây ô nhiễm": pollute, emit, contaminate, exhaust fumes, waste, dump) hoặc họ từ.
+- Mỗi nhóm có `group_type` (nhóm gom theo một **logic chung** để dễ nhớ, không chỉ cùng chủ đề):
+  | `group_type` | Gom theo | Ví dụ |
+  | --- | --- | --- |
+  | `topic` | chủ đề IELTS | Environment: pollute, emit, dump, waste |
+  | `family` | họ từ (đổi dạng) | pollute → pollution → pollutant → polluter |
+  | `root` | gốc / tiền tố / hậu tố | un-, dis-, re-; -tion, -ment; gốc `spect`, `dict` |
+  | `collocation` | cụm hay đi cùng nhau | make a decision / take a risk / pay attention |
+  | `synonym` | đồng nghĩa **có phân biệt** (bảng `contrast`) | contaminate vs pollute vs poison |
+- Mỗi nhóm có `hook_vi`: câu hỏi mở đầu / lý do gom ("Vì sao 3 từ đều là 'làm bẩn' mà không thay nhau được?").
 - Thứ tự: A2 → B1 → B2 → C1; trong cùng cấp xen kẽ chủ đề.
 - Đích lần 1: ~400 nhóm (~3.000 từ) A2–B2 chủ đề IELTS; C1 sau.
 
