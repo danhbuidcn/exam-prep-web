@@ -322,3 +322,4 @@ a.s6-lv { text-decoration:none; }
 .s6-chart i { position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-style:normal; font-size:11px; color:var(--muted-fg); }
 .s6-chart { margin-bottom:12px; }
 /* @@CSS_MORE */
+.bsheet .s6-ol { border:0; padding:0; } .bsheet .s6-ol > b { display:none; }
