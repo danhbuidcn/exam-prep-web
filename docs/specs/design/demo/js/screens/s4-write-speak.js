@@ -41,12 +41,7 @@
   function card(body, title, cls) { return UI.card(body, { title: title, cls: 's4-card' + (cls ? ' ' + cls : '') }); }
   // đường dẫn hiện tại (không kèm query), dùng để đổi tham số mà giữ chỗ
   function here(p, extra) { var s = '/' + p.join('/'); return s + (extra ? '?' + extra : ''); }
-  function skillTabs(on) {
-    var T = [['reading', 'Đọc', '#/ielts/mock-tests?tab=reading'], ['listening', 'Nghe', '#/ielts/mock-tests?tab=listening'], ['writing', 'Viết', '#/ielts/writing'], ['speaking', 'Nói', '#/ielts/speaking']];
-    return '<span class="seg" role="radiogroup" aria-label="Kỹ năng">' + T.map(function (t) {
-      return '<a role="radio" aria-checked="' + (t[0] === on) + '" class="segb' + (t[0] === on ? ' on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>';
-    }).join('') + '</span>';
-  }
+  function skillTabs(on) { return UI.skillTabs(on); }
   function sheet(title, body, o) {   // hộp thoại theo deep-link (không qua A.openDialog để mở thẳng bằng link)
     o = o || {};
     return '<div class="scrim" data-act="s4:' + (o.close || 'dlgclose') + '"></div><div class="bsheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +

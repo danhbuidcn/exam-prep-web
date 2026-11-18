@@ -327,9 +327,7 @@
   var EXAM_BTN = UI.btn('Chế độ thi', { kind: 'pri', sm: true, href: '#/ielts/exam' });
   function hub(q) {
     var kind = q.tab === 'listening' ? 'L' : 'R', tab = q.tab === 'listening' ? 'listening' : 'reading';
-    var tabs = '<span class="seg" role="radiogroup" aria-label="Kỹ năng">' + [['reading', 'Reading', '#/ielts/mock-tests?tab=reading'], ['listening', 'Listening', '#/ielts/mock-tests?tab=listening'], ['writing', 'Writing', '#/ielts/writing'], ['speaking', 'Speaking', '#/ielts/speaking']].map(function (t) {
-      return '<a role="radio" aria-checked="' + (t[0] === tab) + '" class="segb' + (t[0] === tab ? ' on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>';
-    }).join('') + '</span>';
+    var tabs = UI.skillTabs(tab);
     var st;
     if (q.view === 'history') return stateOf(q, 'Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>') || page('Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>' + historyView(q));
     if (q.view === 'topic') return stateOf(q, 'Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>') || page('Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>' + topicView());

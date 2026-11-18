@@ -62,6 +62,13 @@
         return '<button type="button" role="radio" aria-checked="' + (i[0] === on) + '" class="opt' + (i[0] === on ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(i[0]) + '"><b>' + i[1] + '</b>' + (i[2] ? '<small>' + i[2] + '</small>' : '') + '</button>';
       }).join('') + '</div>';
     },
+    // Thanh tab kỹ năng của Đề thi thử (dùng chung S2 + S4): skillTabs('reading'|'listening'|'writing'|'speaking')
+    skillTabs: function (on) {
+      var T = [['reading', 'Đọc', '#/ielts/mock-tests?tab=reading'], ['listening', 'Nghe', '#/ielts/mock-tests?tab=listening'], ['writing', 'Viết', '#/ielts/writing'], ['speaking', 'Nói', '#/ielts/speaking']];
+      return '<span class="seg" role="radiogroup" aria-label="Kỹ năng">' + T.map(function (t) {
+        return '<a role="radio" aria-checked="' + (t[0] === on) + '" class="segb' + (t[0] === on ? ' on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>';
+      }).join('') + '</span>';
+    },
     bar: function (pct) { return '<span class="bar" role="progressbar" aria-valuenow="' + Math.round(pct) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>'; },
     // Vòng tiến độ SVG 48–96, nét 6, % ở giữa
     ring: function (pct, size) {
