@@ -1,6 +1,6 @@
 # Design system
 
-Cùng phong cách với Daynest (bộ màu Bạc hà, nền ấm, bo tròn); font giữ Be Vietnam Pro. Bảng token dưới đây là nguồn duy nhất: `web/src/app/globals.css` và CSS mockup lấy giá trị từ đây. Chỉ dùng token, không viết mã màu hay px rời; mockup chạy `tools/check-tokens.sh` trước khi báo xong. Mockup: [S1 demo](sprint-1/design/demo/index.html).
+Cùng phong cách với Daynest (bộ màu Bạc hà, nền ấm, bo tròn); font giữ Be Vietnam Pro. Bảng token dưới đây là nguồn duy nhất: `web/src/app/globals.css` và CSS mockup lấy giá trị từ đây. Chỉ dùng token, không viết mã màu hay px rời; mockup chạy `tools/check-tokens.sh` trước khi báo xong. Mockup: [demo chung toàn project](design/demo/index.html) ([cách làm](design/README.md)); demo cũ từng sprint giữ để tham khảo.
 
 ## Màu
 
@@ -49,7 +49,7 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | Tablet | 768px | 768–1023px | 1–2 cột, thanh tab dưới, lề 24 |
 | Máy tính | 1440px | ≥ 1024px | Thanh bên 256px, lề 32 |
 
-- Mockup mỗi sprint là 1 demo bấm được `sprint-N/design/demo/index.html`, có ô chọn 3 thiết bị; link `#/<route>?d=mobile|tablet|desktop`. Bố cục theo bề rộng khung (container query).
+- Mockup là 1 demo chung bấm được `design/demo/index.html` (mỗi phân hệ 1 file màn riêng), có ô chọn 3 thiết bị và menu "Màn"; link `#/<route>?d=mobile|tablet|desktop`. Bố cục theo bề rộng khung (container query).
 - Không cuộn ngang ở cả 3 chiều rộng. Vùng bấm ≥ 44px.
 - Ảnh chụp và test bấm thử làm đủ 3 loại máy × sáng/tối.
 
