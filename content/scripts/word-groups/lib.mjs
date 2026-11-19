@@ -8,6 +8,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const seedDir = path.join(root, "content/seed/vocab");
 export const entriesDir = path.join(seedDir, "entries");
 export const groupsDir = path.join(seedDir, "groups");
+export const rootsDir = path.join(seedDir, "roots");
 
 export const TOPICS = ["family", "education", "work", "health", "environment", "technology", "travel", "food", "shopping", "sports", "home", "society"];
 export const CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -22,6 +23,7 @@ export function uid(name) {
 }
 export const wordId = (lemma, pos) => uid(`word:${lemma}:${pos}`);
 export const groupId = (slug) => uid(`word-group:ielts:${slug}`);
+export const rootId = (slug) => uid(`word-root:ielts:${slug}`);
 
 /** [{ file, line, value }] for each non-empty line; a JSON error becomes { error }. */
 export function readJsonl(file) {
@@ -39,12 +41,18 @@ export function readJsonl(file) {
 }
 export const jsonlFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".jsonl")).sort().map((f) => path.join(dir, f)) : []);
 
-/** Words table as Map "lemma:pos" → row (same source file as seed-s3.mjs). */
-export function loadWordsTable() {
+/** Rows of the words table: a1-b1(.vi).jsonl + b2.jsonl (CEFR-J B2) + extra.jsonl (curated extras). Same files as seed-s3.mjs. */
+export function loadWordRows() {
   const dir = path.join(root, "content/vocab");
-  const file = existsSync(path.join(dir, "a1-b1.vi.jsonl")) ? "a1-b1.vi.jsonl" : "a1-b1.jsonl";
-  const rows = readFileSync(path.join(dir, file), "utf8").trim().split("\n").map((l) => JSON.parse(l));
-  return new Map(rows.map((r) => [`${r.word}:${r.pos}`, r]));
+  const base = existsSync(path.join(dir, "a1-b1.vi.jsonl")) ? "a1-b1.vi.jsonl" : "a1-b1.jsonl";
+  return [base, "b2.jsonl", "extra.jsonl"]
+    .filter((f) => existsSync(path.join(dir, f)))
+    .flatMap((f) => readFileSync(path.join(dir, f), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)));
+}
+
+/** Words table as Map "lemma:pos" → row. */
+export function loadWordsTable() {
+  return new Map(loadWordRows().map((r) => [`${r.word}:${r.pos}`, r]));
 }
 
 // ---- Word forms ----

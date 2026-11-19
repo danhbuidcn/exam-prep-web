@@ -1,4 +1,4 @@
-# A1-B1 vocabulary dataset
+# A1-B2 vocabulary dataset
 
 `a1-b1.jsonl`: 5,021 rows, one per (headword, pos). Built by `../scripts/build-vocab.py` from `raw/` (fetch with `../scripts/fetch-vocab.sh`).
 
@@ -7,6 +7,13 @@ python3 -I scripts/build-vocab.py [--skip-kaikki] [--kaikki-budget SECONDS]   # 
 ```
 
 Kaikki per-word files are fetched in parallel (~8 min) and cached in `raw/kaikki-extract.jsonl` (resumable, gitignored). `--skip-kaikki` = CMUdict IPA only, no definitions.
+
+## B2 and extra words (F9 v2)
+
+- `b2.jsonl`: 2,778 rows, the CEFR-J **B2** headwords (same file `raw/cefrj-vocabulary-profile-1.5.csv`, same licence and citation as A1–B1, see below). Same row shape as `a1-b1.jsonl`; no definition, example or Vietnamese yet (the entry written for a word group fills them). Built by `python3 -I scripts/build-b2.py` (run from `content/`; a word already in `a1-b1.jsonl` is skipped). `ipa_us` from CMUdict where available.
+- `extra.jsonl`: words that CEFR-J does not list but a word group needs (C1 words of a word root such as `pendant`, members of a word family such as `polluter`, a few IELTS topic words). Picked by hand, `cefr` set by the editor's judgment, `sources: ["curated"]`, no third-party text. Same row shape.
+- The words table used by `word-groups/validate.mjs`, `word-groups/seed.mjs` and `seed-s3.mjs` = `a1-b1(.vi).jsonl` + `b2.jsonl` + `extra.jsonl`. Counts: A1 1,164 · A2 1,411 · B1 2,446 · B2 2,778 · extra: see `wc -l extra.jsonl`.
+- CEFR-J also publishes C1/C2 lists (Octanove, CC BY-SA 4.0); not used yet.
 
 Dictionary-style entries and word groups (F9) are written on top of this table: [word-groups-format.md](../seed/vocab/word-groups-format.md). Batch briefs from `plan-batch.mjs` go to `batches/`.
 

@@ -47,7 +47,10 @@ async function upsert(table, rows, onConflict = "id,version") {
 
 // ---- Words ----
 const vocabFile = existsSync(path.join(root, "content/vocab/a1-b1.vi.jsonl")) ? "a1-b1.vi.jsonl" : "a1-b1.jsonl";
-const sourceWords = readFileSync(path.join(root, "content/vocab", vocabFile), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+// A1-B1 (CEFR-J + Wiktionary + Tatoeba) + B2 (CEFR-J) + curated extras; the last two are optional files.
+const sourceWords = [vocabFile, "b2.jsonl", "extra.jsonl"]
+  .filter((f) => existsSync(path.join(root, "content/vocab", f)))
+  .flatMap((f) => readFileSync(path.join(root, "content/vocab", f), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)));
 const wordRows = sourceWords.map((w) => ({
   id: uid(`word:${w.word}:${w.pos}`),
   lemma: w.word,
