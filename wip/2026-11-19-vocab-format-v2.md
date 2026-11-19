@@ -34,7 +34,7 @@ Owner (2026-11-19): mockup ok; "tự bổ sung đầy đủ dữ liệu full và
 - **Danh sách nhóm** [plan-v2.md](../content/vocab/batches/plan-v2.md): **357 nhóm, 2.757 từ, không trùng**. Đợt 1 = 200 nhóm chia `a2` 50 · `b1a` 50 · `b1b` 50 · `b2` 50 (mỗi phần đủ loại, b1b/b2 có nhóm gốc từ); đợt 2 = 157 nhóm (`p2-a2` 20 · `p2-b1` 59 · `p2-b2` 78). Loại: topic 287 · root 39 · synonym 15 · family 8 · collocation 8. Gốc từ: 28 gốc (+`pend` ở lô thử), dòng gốc đầy đủ ở [roots/plan-v2.jsonl](../content/seed/vocab/roots/plan-v2.jsonl).
 
 ### Quyết định tự đưa ra
-- Danh sách ~400 → **357** (hết từ B2 có ích cho IELTS trong CEFR-J mà không phải từ hiếm; thêm cho đủ 400 sẽ phải nhồi từ không hợp). Có thể bổ sung sau từ C1 (Octanove, CC BY-SA 4.0).
+- Danh sách ~400 → **357** (tôi dừng khi phần từ còn lại là từ hiếm/lẻ, chưa gom được nhóm mạch lạc; chưa duyệt hết bảng B2, còn dư địa gom thêm). Có thể bổ sung sau từ C1 (Octanove, CC BY-SA 4.0).
 - `topic: general` thêm vào danh sách chủ đề cho nhóm gốc từ / họ từ / collocation / đồng nghĩa. Slug nhóm gốc từ: `<cefr>-general-root-<id>-<tên>`.
 - Nhóm collocation: `words` = danh từ chính trong bảng từ; cụm động từ + danh từ nằm ở `diagram`, đoạn văn đánh dấu cụm `[[make a decision|decision]]`.
 - Đáp án lưu bằng chỉ số, giao diện tự xáo lựa chọn (mockup luôn để đáp án đầu).
