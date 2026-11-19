@@ -150,7 +150,7 @@ export type WritingTaskView = {
   wordCount: number;
   state: GradeState | "too_short" | "empty";
   failReason: string | null;
-  feedback: { id: string; overall: number; result: WritingResult & { issues: IssueView[] } } | null;
+  feedback: { id: string; overall: number; result: Omit<WritingResult, "issues"> & { issues: IssueView[] } } | null;
 };
 
 /** Writes feedback for every finished job of the sitting (idempotent) and marks failed ones. */
