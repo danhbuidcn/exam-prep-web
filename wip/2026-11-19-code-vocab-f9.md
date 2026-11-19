@@ -13,8 +13,18 @@ Owner (2026-11-19): mockup ok; "muốn sớm có sản phẩm nhất". Owner mu�
 - Từ Đường học: `/ielts/vocab/review?kind=new|review&from=road&node=…` (kind=new = phiên học nhóm tiếp theo); xong → nút "Về Lộ trình". Worker F11 chạy song song, chỉ dựa vào link này.
 
 ## Plan
-- [ ] Đọc spec, mockup, code S3 hiện có; ghi chỗ cần chốt (tự chốt theo mockup, ghi ngắn ở đây)
-- [ ] core + API `/api/v1`: danh sách nhóm (lọc loại, chia cấp, Sắp có), nhóm tiếp theo, phiên học nhóm (các bước hook → … → done), ghi kết quả + đưa từ vào ôn (thẻ Nhận diện + Vận dụng), ôn bằng câu ngữ cảnh, tổng quan gốc, mục từ đầy đủ (có test)
+- [x] Đọc spec, mockup, code S3 hiện có; ghi chỗ cần chốt (tự chốt theo mockup, ghi ngắn ở đây)
+  - Chốt (tự quyết, theo mockup + "sớm có sản phẩm"):
+    - DB cá nhân: migration mới `user_group_progress` (nhóm đã học, số đúng lần đầu) + thêm nguồn `group` cho `user_words.source`. DB nội dung local chưa có cột v2 → chạy migration v2 (cộng thêm, không sửa gì cũ) rồi seed 15 nhóm lô thử.
+    - "Sắp có" = gốc từ trong `word_roots` chưa có nhóm nào trong DB (DB là nguồn duy nhất; danh sách plan-v2 không nằm trong DB).
+    - 4 tab: groups · review · mine · lib. Bộ từ / Collocations / Phrasal verbs / Ý tưởng (F1) giữ nguyên code, chuyển thành thanh phụ trong tab Thư viện (chưa mất tính năng; chờ owner chốt chỗ đặt).
+    - Phiên học nhóm chạy phía trình duyệt từ 1 gói dữ liệu (nhóm + mục từ + gốc), nộp kết quả 1 lần ở "Xong nhóm" (`POST /ielts/vocab/groups/:slug/complete`): thêm từ vào Từ của tôi (nguồn `group`) + tạo 2 thẻ/từ (Nhận diện + Vận dụng, hẹn ngày mai) + 25 XP 1 lần/nhóm. Bước trong phiên là state trình duyệt (không `?step=`), mở lại từ đầu.
+    - Viết câu (bước write): dùng `checkSentence` AI hiện có cho từng từ; không có AI → "Bỏ qua".
+    - Ôn bằng câu ngữ cảnh: server dựng câu từ `entry` (ví dụ có từ) cho từ nào có entry; từ không có entry giữ cách cũ.
+    - Từ Đường học: `/ielts/vocab/review?kind=new&from=road&node=…` → chuyển sang nhóm tiếp theo (`/ielts/vocab/group/<slug>?from=road&node=…`); hết nhóm → phiên cũ.
+    - Giao diện: component dùng token màu hiện có (warning = gốc, skill-l = tiền/hậu tố…); thêm CSS vào class Tailwind, không import CSS mockup.
+- [ ] DB: migration cá nhân + áp dụng migration nội dung v2 trên máy + seed lô thử
+- [ ] core + API `/api/v1`: danh sách nhóm (lọc loại, chia cấp, Sắp có), nhóm tiếp theo, gói phiên học nhóm, ghi kết quả + đưa từ vào ôn (thẻ Nhận diện + Vận dụng), ôn bằng câu ngữ cảnh, tổng quan gốc, mục từ đầy đủ (có test)
 - [ ] Web: trang Từ vựng 4 tab, tổng quan gốc, phiên học nhóm (sơ đồ 5 loại, đọc đoạn văn, thẻ từ, phân biệt, 5 bài luyện, viết câu, xong nhóm), ôn ngữ cảnh, mục từ, Từ của tôi, Thư viện; trạng thái tải/lỗi/rỗng; 390/768/1440 × sáng/tối giống mockup
 - [ ] `from=road`: xong phiên → quay về đường
 - [ ] e2e + ảnh chụp; `npm test`, `tsc`, e2e xanh; tự review, sửa Critical/Important
