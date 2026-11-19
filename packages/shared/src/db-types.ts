@@ -293,14 +293,14 @@ isOneToOne: false
                   ]
                 },"ielts_profiles": {
                   Row: {
-                    "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"milestone_ext": number[],"minutes_per_day": number,"module": string,"plan_start_date": string | null,"purpose": string | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
+                    "created_at": string,"current_band": number | null,"days_per_week": number,"difficulties": (string)[],"exam_date": string | null,"exam_experience": string | null,"id": number,"milestone_ext": number[],"minutes_per_day": number,"module": string,"plan_start_date": string | null,"purpose": string | null,"road_start_unit": number | null,"target_l": number | null,"target_overall": number | null,"target_r": number | null,"target_s": number | null,"target_w": number | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"road_start_unit"?: number | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
+                    "created_at"?: string,"current_band"?: number | null,"days_per_week"?: number,"difficulties"?: (string)[],"exam_date"?: string | null,"exam_experience"?: string | null,"id"?: never,"milestone_ext"?: number[],"minutes_per_day"?: number,"module"?: string,"plan_start_date"?: string | null,"purpose"?: string | null,"road_start_unit"?: number | null,"target_l"?: number | null,"target_overall"?: number | null,"target_r"?: number | null,"target_s"?: number | null,"target_w"?: number | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -335,6 +335,26 @@ isOneToOne: true
                     "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier"?: string,"user_id"?: string,"week_index"?: number,"week_start"?: string
                   }
                   Relationships: []
+                },"road_item_progress": {
+                  Row: {
+                    "created_at": string,"done_at": string,"id": string,"item_key": string,"kind": string,"program": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"done_at"?: string,"id"?: string,"item_key": string,"kind": string,"program"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"done_at"?: string,"id"?: string,"item_key"?: string,"kind"?: string,"program"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "road_item_progress_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"notifications": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"kind": string,"link": string | null,"read_at": string | null,"title": string,"user_id": string
