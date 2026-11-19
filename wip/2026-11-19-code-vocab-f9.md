@@ -23,8 +23,10 @@ Owner (2026-11-19): mockup ok; "muốn sớm có sản phẩm nhất". Owner mu�
     - Ôn bằng câu ngữ cảnh: server dựng câu từ `entry` (ví dụ có từ) cho từ nào có entry; từ không có entry giữ cách cũ.
     - Từ Đường học: `/ielts/vocab/review?kind=new&from=road&node=…` → chuyển sang nhóm tiếp theo (`/ielts/vocab/group/<slug>?from=road&node=…`); hết nhóm → phiên cũ.
     - Giao diện: component dùng token màu hiện có (warning = gốc, skill-l = tiền/hậu tố…); thêm CSS vào class Tailwind, không import CSS mockup.
-- [ ] DB: migration cá nhân + áp dụng migration nội dung v2 trên máy + seed lô thử
-- [ ] core + API `/api/v1`: danh sách nhóm (lọc loại, chia cấp, Sắp có), nhóm tiếp theo, gói phiên học nhóm, ghi kết quả + đưa từ vào ôn (thẻ Nhận diện + Vận dụng), ôn bằng câu ngữ cảnh, tổng quan gốc, mục từ đầy đủ (có test)
+- [x] DB: migration cá nhân + áp dụng migration nội dung v2 trên máy + seed lô thử
+  - Kết quả: `20261119200001_word_group_progress.sql` (bảng `user_group_progress`, nguồn `group`); đã áp dụng v2 + migration mới lên 2 DB local, seed 111 mục từ · 15 nhóm · 29 gốc.
+- [x] core + API `/api/v1`: danh sách nhóm (lọc loại, chia cấp, Sắp có), nhóm tiếp theo, gói phiên học nhóm, ghi kết quả + đưa từ vào ôn (thẻ Nhận diện + Vận dụng), ôn bằng câu ngữ cảnh, tổng quan gốc, mục từ đầy đủ (có test)
+  - Kết quả: `study/group-service.ts` + `word-entry.ts` (core), 9 route `/ielts/vocab/groups…|roots|entries|next-group`; từ có `entry` tự lấy nghĩa/ví dụ từ entry (thẻ ôn dùng câu ngữ cảnh). Test: `word-entry.test.ts` 7, `group-service.int.test.ts` 7, `groups.int.test.ts` 3 xanh.
 - [ ] Web: trang Từ vựng 4 tab, tổng quan gốc, phiên học nhóm (sơ đồ 5 loại, đọc đoạn văn, thẻ từ, phân biệt, 5 bài luyện, viết câu, xong nhóm), ôn ngữ cảnh, mục từ, Từ của tôi, Thư viện; trạng thái tải/lỗi/rỗng; 390/768/1440 × sáng/tối giống mockup
 - [ ] `from=road`: xong phiên → quay về đường
 - [ ] e2e + ảnh chụp; `npm test`, `tsc`, e2e xanh; tự review, sửa Critical/Important

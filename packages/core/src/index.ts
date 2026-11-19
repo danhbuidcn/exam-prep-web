@@ -29,6 +29,8 @@ export * from "./study/word-list";
 export * from "./study/session";
 export * from "./study/vocab-service";
 export * from "./study/srs-service";
+export * from "./study/word-entry";
+export * from "./study/group-service";
 export * from "./study/grammar-service";
 export * from "./study/dictation-service";
 export { askNow, aiAvailable } from "./ai/jobs";

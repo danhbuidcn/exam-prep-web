@@ -8,6 +8,8 @@ import {
   answerStep,
   askNow,
   checkDictationSentence,
+  checkGroupSentence,
+  completeGroup,
   checkGrammarSentence,
   checkSentence,
   continueGrammarCheck,
@@ -18,6 +20,9 @@ import {
   dictationSummary,
   finishSession,
   getDictation,
+  getGroup,
+  getRoot,
+  getWordPage,
   grammarCheckResult,
   grammarExercises,
   grammarLesson,
@@ -29,11 +34,13 @@ import {
   listCollocations,
   listDecks,
   listDictation,
+  listGroups,
   listIdeas,
   listLibrary,
   listMyWords,
   listPhrasalVerbs,
   lookupLibrary,
+  nextGroupSlug,
   previewWords,
   readSrsSettings,
   resetGrammarLesson,
@@ -138,6 +145,21 @@ export function mountS3(app: Hono<Env>) {
     const { raw, format } = importSchema.parse(await body(c.req));
     return c.json({ added: await importWords(c.get("user"), raw, format) }, 201);
   });
+
+  // ---- Word groups, roots, entries (F9) ----
+  app.get("/ielts/vocab/groups", async (c) => c.json(await listGroups(c.get("user"))));
+  app.get("/ielts/vocab/next-group", async (c) => c.json({ slug: await nextGroupSlug(c.get("user")) }));
+  app.get("/ielts/vocab/groups/:slug", async (c) => c.json(await getGroup(c.get("user"), c.req.param("slug"))));
+  app.post("/ielts/vocab/groups/:slug/complete", async (c) => {
+    const input = z.object({ firstTryCorrect: z.number().int().min(0).max(100), questions: z.number().int().min(0).max(100) }).parse(await body(c.req));
+    return c.json(await completeGroup(c.get("user"), c.req.param("slug"), input), 201);
+  });
+  app.post("/ielts/vocab/groups/:slug/sentence", async (c) => {
+    const { sentence } = z.object({ sentence: z.string().trim().min(1).max(300) }).parse(await body(c.req));
+    return c.json(await checkGroupSentence(c.get("user"), c.req.param("slug"), sentence));
+  });
+  app.get("/ielts/vocab/roots/:slug", async (c) => c.json(await getRoot(c.get("user"), c.req.param("slug"))));
+  app.get("/ielts/vocab/entries/:lemma", async (c) => c.json(await getWordPage(c.get("user"), c.req.param("lemma"))));
 
   // ---- SRS session (F3) ----
   const settingsSchema = z.object({

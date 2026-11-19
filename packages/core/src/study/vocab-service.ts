@@ -3,6 +3,7 @@ import { contentDb } from "../content/client";
 import { NotFoundError } from "../errors";
 import type { UserContext } from "../user-context";
 import { masteryOf, type MasteryStatus } from "./srs";
+import { contextSentence, firstSense, wordForms, type WordEntry } from "./word-entry";
 import { parseWordFile, parseWordList, type ParsedWord } from "./word-list";
 
 export type WordKind = "word" | "collocation" | "phrasal";
@@ -23,6 +24,11 @@ export interface LibraryWord {
   meaningVi: string | null;
   topic: string | null;
   variants: string[];
+  /** F9: the word has a dictionary-style entry (words.entry). Definition, meaning and example then come from it when the plain columns are empty. */
+  hasEntry: boolean;
+  collocations: string[];
+  /** Surface forms (pollute, pollutes, polluted…), only for words with an entry. */
+  forms: string[];
 }
 
 /** The learner's state of one library item. */
@@ -31,17 +37,23 @@ export interface MyState {
   status: MasteryStatus;
 }
 
-const WORD_COLUMNS = "id, lemma, pos, cefr, ipa_us, definition_en, example_en, meaning_vi, topic, variants";
+const WORD_COLUMNS = "id, lemma, pos, cefr, ipa_us, definition_en, example_en, meaning_vi, topic, variants, entry";
 
 type WordRow = {
   id: string; lemma: string; pos: string; cefr: string | null; ipa_us: string | null; definition_en: string | null;
-  example_en: string | null; meaning_vi: string | null; topic: string | null; variants: string[] | null;
+  example_en: string | null; meaning_vi: string | null; topic: string | null; variants: string[] | null; entry?: WordEntry | null;
 };
 
 export function toLibraryWord(r: WordRow): LibraryWord {
+  const entry = r.entry ?? null;
+  const sense = firstSense(entry);
+  const forms = wordForms(r.lemma, r.pos, entry?.forms ?? []);
   return {
-    id: r.id, lemma: r.lemma, pos: r.pos, cefr: r.cefr, ipaUs: r.ipa_us, definitionEn: r.definition_en,
-    exampleEn: r.example_en, meaningVi: r.meaning_vi, topic: r.topic, variants: r.variants ?? [],
+    id: r.id, lemma: r.lemma, pos: r.pos, cefr: r.cefr, ipaUs: r.ipa_us ?? entry?.ipa_us?.replace(/^\/|\/$/g, "") ?? null,
+    definitionEn: r.definition_en ?? sense?.definition_en ?? null,
+    exampleEn: r.example_en ?? (entry ? contextSentence(entry, forms)?.en ?? sense?.examples?.[0]?.en ?? null : null),
+    meaningVi: r.meaning_vi ?? sense?.meaning_vi ?? null, topic: r.topic, variants: r.variants ?? [],
+    hasEntry: Boolean(entry), collocations: entry?.collocations ?? [], forms: entry ? forms : [],
   };
 }
 
