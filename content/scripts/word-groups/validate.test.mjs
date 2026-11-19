@@ -238,7 +238,7 @@ test("entry v2: parts must spell the lemma and need why_vi", () => {
 
 test("root group: root exists, words are in its table and have a root part in its forms", () => {
   const root = {
-    id: "wet", form: "-wet-", alt: "", forms: ["wet"], meaning_vi: "ướt", cefr: "A2", origin_note_vi: "Gốc tiếng Anh cổ nghĩa là ướt, do Claude tự viết.",
+    id: "wet", form: "-wet-", alt: "", forms: ["wet", "rain", "cloud", "storm", "sunny", "wind"], meaning_vi: "ướt", cefr: "A2", origin_note_vi: "Gốc tiếng Anh cổ nghĩa là ướt, do Claude tự viết.",
     table: [...keys], affixes: [{ text: "-y", gloss_vi: "có tính" }], groups: ["a2-environment-weather"],
   };
   const rootEntry = (k) => entry(k, { parts: [{ text: k.split(":")[0], kind: "root", gloss_vi: "gốc" }], why_vi: "Cả từ là một gốc, không có phần thêm." });
