@@ -23,6 +23,9 @@ describe("menuFor", () => {
     expect(menuFor("ielts")).toHaveLength(8);
     expect(menuFor("toeic")).toHaveLength(7);
   });
+  it("the road (Lộ trình) is the first item of the ielts menu", () => {
+    expect(menuFor("ielts")[0].key).toBe("plan");
+  });
   it.each(["ielts", "toeic"] as const)("%s: every tab route is a page of the program and keys are unique", (p) => {
     const pages = new Set(navFor(p).map((i) => i.href));
     const items = menuFor(p);

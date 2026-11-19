@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Award, BookOpen, Check, Flame, Headphones, Languages, Repeat, Search, SpellCheck, Star, Target, Trophy, type LucideIcon } from "lucide-react";
+import { Award, BookOpen, Check, Flame, Headphones, Languages, Repeat, Search, SpellCheck, Star, Target, Trophy, X, type LucideIcon } from "lucide-react";
 import type { RoadHeader, RoadItem, RoadStep } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -116,7 +116,7 @@ export function StepBody({
         </div>
         {!panel && onClose && (
           <button type="button" className="ibtn" onClick={onClose} aria-label={t(locale, "road.close")}>
-            ✕
+            <X className="size-5" aria-hidden />
           </button>
         )}
       </div>

@@ -230,9 +230,11 @@ export async function markRoadItemDone(ctx: UserContext, key: string): Promise<R
   const parsed = key === DIAGNOSTIC_KEY ? null : parseItemKey(key);
   if (key !== DIAGNOSTIC_KEY && !parsed) throw new NotFoundError("Item not found");
   const loaded = await load(ctx);
-  const { options } = loaded;
+  // The placement check can be reported again after it was done or skipped: it counts once.
+  const options: RoadOptions = key === DIAGNOSTIC_KEY ? { ...loaded.options, showDiagnostic: true } : loaded.options;
   const kind: PlanKind | "diagnostic" = parsed ? parsed.item.kind : "diagnostic";
-  const unit = parsed ? parsed.step.unit : unitOfStepNo(currentStepNo(options));
+  // The placement check sits in the first step of the start unit.
+  const unit = parsed ? parsed.step.unit : options.startUnit;
   const stepIndex = parsed ? parsed.step.index : 1;
   const before = unitSteps(unit, options).find((s) => s.step.index === stepIndex)!;
   if (before.state === "locked" || !before.keys.includes(key)) throw new ConflictError("This step is locked");

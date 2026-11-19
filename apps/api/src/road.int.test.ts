@@ -5,8 +5,10 @@ import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users"
 
 let a: TestUser;
 let b: TestUser;
+let c: TestUser;
 let tokenA: string;
 let tokenB: string;
+let tokenC: string;
 const token = async (u: TestUser) => (await u.client.auth.getSession()).data.session!.access_token;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (res: Response) => (await res.json()) as any;
@@ -14,11 +16,11 @@ const call = (method: string, path: string, tok: string) => app.request(`/api/v1
 
 describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
   beforeAll(async () => {
-    [a, b] = await Promise.all([createTestUser(), createTestUser()]);
-    [tokenA, tokenB] = await Promise.all([token(a), token(b)]);
+    [a, b, c] = await Promise.all([createTestUser(), createTestUser(), createTestUser()]);
+    [tokenA, tokenB, tokenC] = await Promise.all([token(a), token(b), token(c)]);
   });
   afterAll(async () => {
-    await Promise.all([a?.remove(), b?.remove()]);
+    await Promise.all([a?.remove(), b?.remove(), c?.remove()]);
   });
 
   it("needs a token", async () => {
@@ -67,6 +69,15 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
     expect(road.header).toMatchObject({ todayDone: keys.length, streak: 1 });
     expect(road.header.last7.at(-1)).toBe(true);
     expect(road.units[0]).toMatchObject({ state: "current", stepsDone: 1 });
+  });
+
+  it("the placement check counts as the first item of step 1 and is not counted as a study day", async () => {
+    const done = await json(await call("POST", "/ielts/road/items/diag/done", tokenC));
+    expect(done).toMatchObject({ key: "diag", stepNo: 1, stepDone: 1, firstToday: false, streak: 0 });
+    const road = await json(await call("GET", "/ielts/road", tokenC));
+    expect(road.diagnostic).toBe(false);
+    expect(road.header).toMatchObject({ todayDone: 0, streak: 0 });
+    expect(await json(await call("POST", "/ielts/road/items/diag/done", tokenC))).toMatchObject({ alreadyDone: true, stepDone: 1 });
   });
 
   it("progress belongs to its owner", async () => {
