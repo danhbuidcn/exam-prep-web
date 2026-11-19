@@ -17,7 +17,7 @@ Thuộc: [Kiến trúc](index.md). Project Supabase **Nội dung** (luật chia,
 | Nhóm | Bảng |
 | --- | --- |
 | Đề thi (S2) | `tests` |
-| Từ vựng (S3) | `words` · `word_groups` · `decks` · `deck_words` · `collocations` · `phrasal_verbs` · `ideas` |
+| Từ vựng (S3) | `words` · `word_groups` · `word_roots` · `decks` · `deck_words` · `collocations` · `phrasal_verbs` · `ideas` |
 | Ngữ pháp, chính tả (S3) | `grammar_tiers` · `grammar_topics` · `grammar_lessons` · `grammar_exercises` · `dictation_items` |
 | Đề Viết, Nói (S4, S7) | `writing_prompts` · `speaking_prompts` · `toeic_speaking_writing_prompts` |
 | Luyện tập (S6) | `media` · `media_sentences` · `sounds` · `sound_words` · `lessons` · `samples` |
@@ -103,7 +103,30 @@ body.sections[]                        1 Part (Nghe) hoặc 1 Passage (Đọc); 
 | `sort_order` | `int` | Thứ tự học: A2 → B1 → B2 → C1, xen kẽ chủ đề |
 | `word_ids` | `uuid[]` | 6–8 từ → `words` |
 | `passage_en`, `passage_vi` | `text` | Đoạn 80–120 từ; từ nhóm đánh dấu `[[dạng\|lemma]]` |
-| `contrast` | `jsonb null` | Bảng phân biệt từ gần nghĩa |
+| `contrast` | `jsonb null` | Bảng phân biệt: `{ title_vi, rows: [{ label, note_vi, example_en }] }` (nhóm cũ: mảng `[{ word, note_vi, example_en }]`) |
+| `type` | `text null` | v2: `root` · `topic` · `family` · `collocation` · `synonym`; null = nhóm cũ, hiện như chủ đề |
+| `hook_vi`, `link_vi` | `text null` | v2: câu hỏi mở đầu; 1–2 câu lý do gom nhóm |
+| `diagram` | `jsonb null` | v2: dữ liệu sơ đồ theo `type` (`buckets` · `family` · `verbs` · `scale`); null với `root` |
+| `exercises` | `jsonb null` | v2: `{ fill, coll, form, listen, recall, write }`; mỗi bài có `options`, `answer` (chỉ số), `why_vi` |
+| `minutes` | `int null` | v2: số phút học ước tính (3–15) |
+| `root_slug`, `root_part` | `text null` | Nhóm `root`: gốc từ (→ `word_roots.slug`) và phần, vd `1/2` |
+| `source`, `license` | `text` | |
+
+Mục từ (`words.entry`) v2 thêm: `parts` (tách gốc/tiền tố/hậu tố, nghĩa từng phần), `why_vi` (vì sao ra nghĩa), `memo_vi` (chỉ là mẹo nhớ), `core`, `idea_vi`, `scene_vi`, `take_vi`. Chi tiết: [word-groups-format.md](../../../content/seed/vocab/word-groups-format.md).
+
+### `word_roots` (F9 v2)
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `program` | `text` | Unique cùng `slug` |
+| `slug` | `text` | Mã gốc, vd `pend`; nhóm `root` trỏ tới bằng `word_groups.root_slug` |
+| `form`, `alt` | `text` | Gốc hiển thị (`-pend-`) và dạng khác (`-pens-`, có thể rỗng) |
+| `forms` | `text[]` | Chữ viết thường trong từ (`pend`, `pens`) |
+| `meaning_vi`, `origin_note_vi` | `text` | Nghĩa gốc; ghi chú nguồn gốc (Latin…) |
+| `cefr` | `text` | Cấp bắt đầu hữu ích |
+| `sort_order` | `int` | |
+| `word_ids` | `uuid[]` | Bảng từ tổng quan, theo thứ tự hiển thị → `words` |
+| `affixes` | `jsonb` | `[{ text, gloss_vi }]` tiền tố/hậu tố dùng trong bảng |
 | `source`, `license` | `text` | |
 
 ### `decks`
