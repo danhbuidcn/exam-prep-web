@@ -1,4 +1,4 @@
-// Run: node --test content/scripts/word-groups/
+// Run: node --test content/scripts/word-groups/*.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { containsForm, hasVietnamese, ipaStyleProblems, isIpa, normalizeIpa, parseMarks, stripMarks, wordForms } from "./lib.mjs";
