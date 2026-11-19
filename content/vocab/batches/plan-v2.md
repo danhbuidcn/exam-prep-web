@@ -14,9 +14,9 @@ Danh sách các nhóm từ cần viết theo [định dạng v2](../../seed/voca
 ## Số lượng
 
 - Đợt 1 (ra sản phẩm trước): 4 phần × 50 nhóm = **200 nhóm**: `a2` · `b1a` · `b1b` · `b2`.
-- Đợt 2: các phần `p2-*`, viết sau khi đợt 1 xong.
-- Loại nhóm: topic (chủ đề) là đa số; root (gốc từ, ~18 gốc), family (họ từ), collocation, synonym (đồng nghĩa) trộn trong từng phần.
-- Gốc từ (root) có dòng gốc trong `roots/plan-v2.jsonl` (id = `pend` ở lô thử `pilot-v2`).
+- Đợt 2: **157 nhóm** ở các phần `p2-a2` (20) · `p2-b1` (59) · `p2-b2` (78), viết sau khi đợt 1 xong. Tổng **357 nhóm**, 2.757 từ, không từ nào trùng.
+- Loại nhóm: topic (chủ đề) là đa số; root (gốc từ, 28 gốc ngoài `pend`), family (họ từ), collocation, synonym (đồng nghĩa) trộn trong từng phần.
+- Gốc từ (root) có dòng gốc trong `roots/plan-v2.jsonl` (riêng gốc `pend` nằm ở `roots/pilot-v2.jsonl` cùng lô thử `pilot-v2`).
 
 
 ## Đợt 1 · a2 (A2, 50 nhóm)
@@ -246,3 +246,181 @@ Part: `b2`
 | 48 | b2-general-synonym-improve | synonym | B2 | general | enhance:verb, boost:verb, strengthen:verb, facilitate:verb, develop:verb, advance:verb |
 | 49 | b2-general-family-create | family | B2 | general | create:verb, creative:adjective, creativity:noun, creator:noun, creation:noun, creatively:adverb |
 | 50 | b2-general-family-satisfy | family | B2 | general | satisfy:verb, satisfied:adjective, satisfaction:noun, satisfactory:adjective, unsatisfactory:adjective, dissatisfied:adjective, dissatisfaction:noun |
+
+## Đợt 2 · p2-a2 (20 nhóm)
+
+Part: `p2-a2`
+
+| # | slug | type | cefr | topic | words |
+| --- | --- | --- | --- | --- | --- |
+| 1 | a2-society-feelings-and-reactions | topic | A2 | society | bored:adjective, disappointed:adjective, grateful:adjective, pleased:adjective, relaxed:adjective, surprised:adjective, worried:adjective, amused:adjective |
+| 2 | a2-general-adverbs-of-manner | topic | A2 | general | angrily:adverb, happily:adverb, quietly:adverb, slowly:adverb, loudly:adverb, softly:adverb, sadly:adverb, badly:adverb |
+| 3 | a2-general-adverbs-of-degree | topic | A2 | general | extremely:adverb, fairly:adverb, quite:adverb, rather:adverb, hardly:adverb, nearly:adverb, mostly:adverb, roughly:adverb |
+| 4 | a2-general-linking-words | topic | A2 | general | however:adverb, therefore:adverb, instead:adverb, besides:adverb, anyway:adverb, actually:adverb, basically:adverb, indeed:adverb |
+| 5 | a2-general-time-adverbs | topic | A2 | general | recently:adverb, nowadays:adverb, someday:adverb, finally:adverb, forever:adverb, twice:adverb, anymore:adverb, ahead:adverb |
+| 6 | a2-general-shapes-and-textures | topic | A2 | general | wide:adjective, straight:adjective, square:adjective, smooth:adjective, loose:adjective, soft:adjective, simple:adjective, double:adjective |
+| 7 | a2-general-colours-and-materials | topic | A2 | general | purple:adjective, silver:adjective, golden:adjective, gold:noun, metal:noun, wooden:adjective, pink:noun, brown:noun |
+| 8 | a2-society-giving-advice | topic | A2 | society | advise:verb, invite:verb, apologize:verb, complain:verb, remind:verb, explain:verb, mention:noun, request:noun |
+| 9 | a2-education-thinking-verbs | topic | A2 | education | consider:verb, realize:verb, expect:verb, wonder:verb, wish:verb, decide:verb, appreciate:verb, trust:verb |
+| 10 | a2-general-action-verbs | topic | A2 | general | throw:verb, pull:verb, hit:verb, shoot:verb, steal:verb, rob:verb, attack:verb, avoid:verb |
+| 11 | a2-general-change-verbs | topic | A2 | general | adjust:verb, bend:verb, mix:verb, divide:verb, replace:verb, return:verb, move:verb, continue:verb |
+| 12 | a2-society-emergencies | topic | A2 | society | accident:noun, alarm:noun, emergency:noun, danger:noun, dangerous:adjective, fault:noun, escape:noun, survive:verb |
+| 13 | a2-general-big-ideas | topic | A2 | general | truth:noun, fact:noun, wisdom:noun, power:noun, purpose:noun, sense:noun, system:noun |
+| 14 | a2-travel-places-and-buildings | topic | A2 | travel | castle:noun, museum:noun, mosque:noun, village:noun, gate:noun, path:noun, kingdom:noun, downtown:adverb |
+| 15 | a2-society-types-of-people | topic | A2 | society | barber:noun, fisherman:noun, soldier:noun, guard:noun, hero:noun, killer:noun, stranger:noun, superstar:noun |
+| 16 | a2-environment-sun-and-shade | topic | A2 | environment | breeze:noun, shade:noun, shadow:noun, sunglasses:noun, sunlight:noun, snow:verb, wet:adjective, dry:verb |
+| 17 | a2-home-small-objects | topic | A2 | home | envelope:noun, stamp:noun, ring:noun, rope:noun, string:noun, tape:noun, scissors:noun, screw:noun |
+| 18 | a2-general-measurements | topic | A2 | general | centimeter:noun, meter:noun, kilometer:noun, kilo:noun, kilogram:noun, gram:noun, liter:noun, inch:noun |
+| 19 | a2-family-describing-people | topic | A2 | family | blonde:adjective, good-looking:adjective, silly:adjective, lively:adjective, mad:adjective, greedy:adjective, gentle:adjective, wise:adjective |
+| 20 | a2-society-pop-culture | topic | A2 | society | hip hop:noun, rap:noun, disco:noun, lyric:adjective, classical music:noun, comic:noun, clown:noun, magic:noun |
+
+## Đợt 2 · p2-b1 (59 nhóm)
+
+Part: `p2-b1`
+
+| # | slug | type | cefr | topic | words |
+| --- | --- | --- | --- | --- | --- |
+| 1 | b1-education-grammar-terms-2 | topic | B1 | education | adverb:noun, adverbial:adjective, definite article:noun, indefinite article:noun, infinitive:noun, participle:noun, modal verb:noun, complement:noun |
+| 2 | b1-education-school-administration | topic | B1 | education | academy:noun, institute:noun, registration:noun, noticeboard:noun, preschool:adjective, guidance:noun, preparation:noun, educate:verb |
+| 3 | b1-education-research-methods | topic | B1 | education | diagram:noun, finding:noun, brainstorming:noun, abstract:adjective, academic:adjective, derive:verb, calculation:noun |
+| 4 | b1-education-language-learning | topic | B1 | education | bilingual:adjective, fluent:adjective, fluently:adverb, accent:noun, oral:noun, spelling:noun, irregular:adjective, intermediate:adjective |
+| 5 | b1-society-positive-qualities | topic | B1 | society | courageous:adjective, bravely:adverb, generous:adjective, honest:adjective, honesty:noun, loyal:adjective, loyalty:noun, faithful:adjective |
+| 6 | b1-society-negative-qualities | topic | B1 | society | selfish:adjective, stubborn:adjective, cruel:adjective, dishonest:adjective, foolish:adjective, nasty:adjective, awkward:adjective, vain:adjective |
+| 7 | b1-society-curiosity-and-drive | topic | B1 | society | curious:adjective, curiosity:noun, confidence:noun, hesitate:verb, determination:noun, determine:verb, enthusiasm:noun, enthusiastic:adjective |
+| 8 | b1-shopping-old-and-valuable | topic | B1 | shopping | ancient:adjective, antique:noun, precious:adjective, valuable:adjective, delicate:adjective, fake:adjective, solid:adjective, rough:adjective |
+| 9 | b1-general-light-and-shine | topic | B1 | general | shiny:adjective, dazzle:noun, flash:adjective, sparkle:noun, illuminate:verb, brightly:adverb, glint:noun |
+| 10 | b1-general-sounds | topic | B1 | general | loud:adjective, loudspeaker:noun, whisper:noun, thunderous:adjective, noisily:adverb, bang:noun, silent:adjective, giggle:noun |
+| 11 | b1-work-debt-and-luxury | topic | B1 | work | owe:verb, repay:verb, deserve:verb, charge:noun, penniless:adjective, luxury:noun, purse:noun |
+| 12 | b1-society-emotional-reactions | topic | B1 | society | admire:verb, congratulate:verb, forgive:verb, scold:verb, praise:noun, blame:verb, boast:verb, insist:verb |
+| 13 | b1-general-body-movement | topic | B1 | general | bounce:verb, grab:verb, slip:verb, tumble:verb, wave:verb, twist:verb, stretch:verb, shake:verb |
+| 14 | b1-general-talking-and-laughing | topic | B1 | general | chat:noun, dialog:noun, comment:noun, chuckle:noun, laughter:noun, laugh:noun, sigh:noun, gesture:noun |
+| 15 | b1-home-repairs-and-damage | topic | B1 | home | repair:verb, mend:verb, fix:verb, damage:verb, crash:verb, burst:verb, crush:noun, ruin:noun |
+| 16 | b1-society-beliefs-and-values | topic | B1 | society | belief:noun, moral:noun, principle:noun, honor:noun, devotion:noun, passion:noun, respect:noun |
+| 17 | b1-society-safety | topic | B1 | society | safety:noun, secure:adjective, security:noun, caution:noun, cautious:adjective, helmet:noun, warning:noun, warn:verb |
+| 18 | b1-society-war-and-conflict | topic | B1 | society | army:noun, battle:noun, enemy:noun, weapon:noun, bomb:noun, conflict:noun, defend:verb, conquer:verb |
+| 19 | b1-society-history | topic | B1 | society | dynasty:noun, empire:noun, emperor:noun, historian:noun, historic:adjective, historical:adjective, era:noun, warrior:noun |
+| 20 | b1-society-celebrations | topic | B1 | society | festive:adjective, firework:noun, greeting:noun, applause:noun, applaud:verb, occasion:noun, farewell:noun, invitation:noun |
+| 21 | b1-society-stories-and-writing | topic | B1 | society | biography:noun, novelist:noun, tale:noun, proverb:noun, narrative:adjective, narrate:verb, fantasy:noun |
+| 22 | b1-environment-space-and-science | topic | B1 | environment | astronomer:noun, comet:noun, orbit:noun, universe:noun, phenomenon:noun, sphere:noun, geology:noun, diameter:noun |
+| 23 | b1-general-amounts | topic | B1 | general | amount:noun, quantity:noun, percent:noun, dozen:noun, majority:noun, average:noun, total:noun, maximum:noun |
+| 24 | b1-general-position-and-direction | topic | B1 | general | aside:adverb, nearby:adjective, opposite:adverb, southern:adjective, outer:adjective, inner:adjective, distant:adjective, edge:noun |
+| 25 | b1-general-words-with-un | topic | B1 | general | unable:adjective, unlikely:adjective, unlucky:adjective, unfair:adjective, unfortunate:adjective, unclear:adjective, unexpected:adjective, unknown:adjective |
+| 26 | b1-general-words-with-in-im | topic | B1 | general | inconvenient:adjective, incorrect:adjective, indirect:adjective, impossible:adjective, impatient:adjective, incredible:adjective, inevitable:adjective |
+| 27 | b1-general-words-with-less-ful | topic | B1 | general | endless:adjective, helpless:adjective, hopeless:adjective, useless:adjective, hopeful:adjective, hopefully:adverb |
+| 28 | b1-sports-sports-verbs | topic | B1 | sports | dive:verb, fish:verb, ski:verb, surf:verb, train:verb, bowl:verb, bat:verb, hike:noun |
+| 29 | b1-general-persuading-and-responding | topic | B1 | general | convince:verb, persuade:verb, persuasive:adjective, request:verb, respond:verb, react:verb, reply:verb, deny:verb |
+| 30 | b1-education-thinking-and-knowing | topic | B1 | education | assume:verb, guess:noun, recall:verb, realistic:adjective, conclude:verb, estimate:verb, insight:noun, notion:noun |
+| 31 | b1-society-rules-and-councils | topic | B1 | society | policy:noun, forbidden:adjective, prohibition:noun, declaration:noun, constitution:noun, council:noun, county:noun |
+| 32 | b1-home-morning-routine | topic | B1 | home | routine:noun, wake:verb, shave:verb, bathe:verb, undress:verb, dress:verb, hairdryer:noun, comb:noun |
+| 33 | b1-health-body-parts-2 | topic | B1 | health | foot:noun, forehead:noun, heel:noun, thumb:noun, wrist:noun, calf:noun, vein:noun, breast:noun |
+| 34 | b1-health-smoking-and-allergies | topic | B1 | health | smoker:noun, drunk:adjective, alcoholic:adjective, cigarette:noun, allergic:adjective, tobacco:noun, drug:noun |
+| 35 | b1-society-people-and-relationships | topic | B1 | society | acquaintance:noun, buddy:noun, brotherhood:noun, fellow:noun, gentleman:noun, mankind:noun, humanity:noun, dude:noun |
+| 36 | b1-society-legal-terms | topic | B1 | society | civil:adjective, legal:adjective, legally:adverb, illegally:adverb, lawful:adjective, outlaw:noun, sheriff:noun, detective:noun |
+| 37 | b1-society-politicians-and-offices | topic | B1 | society | governor:noun, mayor:noun, representative:noun, first lady:noun, vice president:noun, president:noun, govern:verb |
+| 38 | b1-society-freedom-and-oppression | topic | B1 | society | liberate:verb, liberation:noun, slavery:noun, oppression:noun, invasion:noun, invade:verb, reunification:noun, reunify:verb |
+| 39 | b1-society-violence-and-terror | topic | B1 | society | terrorism:noun, terrorist:noun, violence:noun, murderer:noun, murder:verb, notorious:adjective, theft:noun, burglar:noun |
+| 40 | b1-travel-vehicles | topic | B1 | travel | van:noun, wagon:noun, windscreen:noun, motorcycle:noun, parachute:noun, canteen:noun |
+| 41 | b1-home-household-chores | topic | B1 | home | ironing:noun, iron:verb, knit:verb, hang:verb, lock:verb, knock:verb, wrap:verb, fold:verb |
+| 42 | b1-home-describing-a-room | topic | B1 | home | dusty:adjective, messy:adjective, untidy:adjective, shut:adjective, upstairs:adjective, downstairs:adjective, next-door:adjective, first-floor:adjective |
+| 43 | b1-shopping-clothes-and-details | topic | B1 | shopping | accessory:noun, garment:noun, gown:noun, collar:noun, sleeve:noun, navy blue:adjective, well-dressed:adjective, mule:noun |
+| 44 | b1-shopping-buying-and-selling | topic | B1 | shopping | buyer:noun, carton:noun, register:noun, second-hand:adjective, self-service:adjective, shop:verb, tissue:noun, advert:noun |
+| 45 | b1-sports-more-sports | topic | B1 | sports | boxing:noun, handball:noun, ice hockey:noun, ice skating:noun, golfer:noun, climber:noun, sportsmanship:noun, athletic:adjective |
+| 46 | b1-environment-water-and-land | topic | B1 | environment | bay:noun, canal:noun, dam:noun, flow:noun, shallow:adjective, steep:adjective |
+| 47 | b1-environment-heat-and-cold | topic | B1 | environment | melt:verb, steam:noun, heat:verb, warmth:noun, warm:verb, boil:verb, freeze:verb |
+| 48 | b1-health-sad-feelings | topic | B1 | health | nervousness:noun, sadness:noun, anger:noun, rage:noun, despair:noun, misery:noun, sorrow:noun, boredom:noun |
+| 49 | b1-food-preserved-and-plain-food | topic | B1 | food | canned:adjective, frozen:adjective, oily:adjective, hearty:adjective, flat:adjective, ration:noun |
+| 50 | b1-general-time-and-frequency-adverbs | topic | B1 | general | annually:adverb, currently:adverb, eventually:adverb, frequently:adverb, immediately:adverb, lately:adverb, occasionally:adverb, rarely:adverb |
+| 51 | b1-general-degree-adverbs | topic | B1 | general | absolutely:adverb, altogether:adverb, entirely:adverb, completely:adverb, totally:adverb, largely:adverb, merely:adverb, barely:adverb |
+| 52 | b1-general-connectors | topic | B1 | general | furthermore:adverb, moreover:adverb, nevertheless:adverb, nonetheless:adverb, otherwise:adverb, meanwhile:adverb, thus:adverb, whenever:adverb |
+| 53 | b1-general-change-verbs-2 | topic | B1 | general | adapt:verb, modify:verb, vary:verb, renew:verb, restore:verb, rebuild:verb, rearrange:verb, enrich:verb |
+| 54 | b1-general-trends-and-numbers | topic | B1 | general | increase:noun, decrease:noun, decline:noun, rise:noun, gain:noun, loss:noun, shortage:noun |
+| 55 | b1-general-describing-charts | topic | B1 | general | graph:noun, chart:noun, proportion:noun, scale:noun, pattern:noun, measure:noun |
+| 56 | b1-general-cause-and-effect | topic | B1 | general | cause:verb, affect:verb, involve:verb, contribute:verb, lead:verb, result:verb, consequence:noun, influence:noun |
+| 57 | b1-general-comparing | topic | B1 | general | contrast:noun, similarity:noun, similarly:adverb, alike:adjective, distinction:noun, resemble:verb, mutual:adjective |
+| 58 | b1-general-problems-and-solutions | topic | B1 | general | solution:noun, crisis:noun, chaos:noun, burden:noun, remedy:noun, overcome:verb, resolve:verb |
+| 59 | b1-general-periods-of-time | topic | B1 | general | fortnight:noun, annual:adjective, monthly:adjective, weekly:adjective, daily:adjective, lifelong:adjective, temporary:adjective, permanent:adjective |
+
+## Đợt 2 · p2-b2 (78 nhóm)
+
+Part: `p2-b2`
+
+| # | slug | type | cefr | topic | words |
+| --- | --- | --- | --- | --- | --- |
+| 1 | b2-general-root-pos-put-1 | root | B2 | general | compose:verb, composition:noun, component:noun, compound:noun, expose:verb, impose:verb, deposit:verb, disposition:noun |
+| 2 | b2-general-root-pos-put-2 | root | B2 | general | oppose:verb, opponent:noun, opposition:noun, propose:verb, proponent:noun, suppose:verb, postpone:verb, pose:noun |
+| 3 | b2-general-root-ced-go | root | B2 | general | access:verb, accessible:adjective, concede:verb, concession:noun, exceed:verb, excess:noun, precede:verb, proceed:verb |
+| 4 | b2-general-root-fac-make-1 | root | B2 | general | factor:noun, factory:noun, manufacture:verb, manufacturing:noun, artificial:adjective, official:adjective, beneficial:adjective, deficiency:noun |
+| 5 | b2-general-root-fac-make-2 | root | B2 | general | effective:adjective, effectively:adverb, effectiveness:noun, ineffective:adjective, efficiency:noun, sufficient:adjective, insufficient:adjective, sufficiently:adverb |
+| 6 | b2-general-root-ply-fold | root | B2 | general | apply:verb, applicant:noun, complicate:verb, complicated:adjective, duplicate:noun, duplication:noun, multiply:verb, replica:noun |
+| 7 | b2-general-root-vent-come | root | B2 | general | advent:noun, adventurous:adjective, convention:noun, conventional:adjective, event:noun, inventor:noun, prevent:verb, prevention:noun |
+| 8 | b2-general-root-sign-mark | root | B2 | general | assign:verb, design:verb, resign:verb, resignation:noun, signature:noun, significance:noun, significantly:adverb, signify:verb |
+| 9 | b2-general-root-mot-move | root | B2 | general | emotion:noun, emotional:adjective, emotionally:adverb, motion:noun, motionless:adjective, motive:noun, remove:verb, motorist:noun |
+| 10 | b2-general-root-cid-fall-cut | root | B2 | general | coincide:verb, coincidence:noun, incident:noun, accidental:adjective, accidentally:adverb, precise:adjective, precisely:adverb, suicide:noun |
+| 11 | b2-general-root-spir-breathe | root | B2 | general | aspiration:noun, aspire:verb, inspiration:noun, inspirational:adjective, inspire:verb, perspiration:noun, respiration:noun, respiratory:adjective |
+| 12 | b2-general-root-viv-live | root | B2 | general | revival:noun, revive:verb, survival:noun, survivor:noun, vital:adjective, vitamin:noun, vivid:adjective, vividly:adverb |
+| 13 | b2-general-root-log-word | root | B2 | general | analogy:noun, apology:noun, biological:adjective, chronological:adjective, ideology:noun, logic:noun, logical:adjective, psychology:noun |
+| 14 | b2-general-family-participate | family | B2 | general | participate:verb, participation:noun, participant:noun, partial:adjective, particular:adjective, particularly:adverb |
+| 15 | b2-general-family-relate | family | B2 | general | relate:verb, relation:noun, relationship:noun, relative:adjective, relatively:adverb, related:adjective |
+| 16 | b2-general-family-general | family | B2 | general | general:adjective, generally:adverb, generalize:verb, generalization:noun, generate:verb, generosity:noun |
+| 17 | b2-general-family-electric | family | B2 | general | electric:adjective, electrical:adjective, electricity:noun, electrician:noun, electronic:adjective, electronics:noun |
+| 18 | b2-general-synonym-keep | synonym | B2 | general | maintain:verb, sustain:verb, retain:verb, keep:verb, hold:verb, safeguard:verb |
+| 19 | b2-general-synonym-hard | synonym | B2 | general | tough:adjective, tricky:adjective, demanding:adjective, exhausting:adjective, difficult:adjective, burdensome:adjective |
+| 20 | b2-society-ancient-history | topic | B2 | society | archaeologist:noun, aristocracy:noun, colonial:adjective, monastery:noun, tomb:noun, relic:noun, nobility:noun, noble:adjective |
+| 21 | b2-society-military | topic | B2 | society | battlefield:noun, bomber:noun, bombing:noun, commander:noun, guerrilla:noun, missile:noun, navy:noun, troop:noun |
+| 22 | b2-society-faith-and-worship | topic | B2 | society | altar:noun, pastor:noun, worship:noun, god:noun, hell:noun, devil:noun, immortal:adjective, mortal:adjective |
+| 23 | b2-society-courts-and-claims | topic | B2 | society | allegation:noun, condemn:verb, confess:verb, confession:noun, sue:verb, testify:verb, testimony:noun, ban:noun |
+| 24 | b2-society-diplomacy | topic | B2 | society | ambassador:noun, chancellor:noun, diplomat:noun, embassy:noun, senator:noun, federal:adjective, province:noun, tyrant:noun |
+| 25 | b2-work-business-vocabulary | topic | B2 | work | client:noun, commerce:noun, consultant:noun, corporate:adjective, merchandise:noun, outlet:noun, audit:noun, bid:verb |
+| 26 | b2-work-wealth-and-finance | topic | B2 | work | fiscal:adjective, equity:noun, stock:noun, wealthy:adjective, billion:noun, millionaire:noun, lucrative:adjective, debit:noun |
+| 27 | b2-work-job-losses-and-hiring | topic | B2 | work | redundant:adjective, downsize:verb, recruit:verb, trainee:noun, workaholic:adjective, overtime:noun, paperwork:noun, workman:noun |
+| 28 | b2-environment-crops-and-farms | topic | B2 | environment | barn:noun, berry:noun, grain:noun, hay:noun, wheat:noun, barley:noun, soybean:noun, lawn:noun |
+| 29 | b2-environment-wild-animals | topic | B2 | environment | beak:noun, donkey:noun, eagle:noun, owl:noun, penguin:noun, kangaroo:noun, leopard:noun, wolf:noun |
+| 30 | b2-environment-more-animals | topic | B2 | environment | crab:noun, clam:noun, coral:noun, wasp:noun, worm:noun, zebra:noun, crocodile:noun, rhinoceros:noun |
+| 31 | b2-environment-flowers-and-weeds | topic | B2 | environment | bud:noun, blossom:noun, dandelion:noun, orchid:noun, pine:noun, tulip:noun, weed:noun, hedge:noun |
+| 32 | b2-environment-landforms | topic | B2 | environment | creek:noun, crater:noun, gorge:noun, ridge:noun, lava:noun, wilderness:noun, coastline:noun, lowland:noun |
+| 33 | b2-environment-sky-and-weather | topic | B2 | environment | rainbow:noun, rainstorm:noun, mist:noun, hail:verb, dawn:noun, moonlight:noun, sunbeam:noun, temperate:adjective |
+| 34 | b2-society-painful-feelings | topic | B2 | society | agony:noun, anguish:noun, dread:verb, grief:noun, grieve:verb, humiliate:verb, humiliating:adjective, humiliation:noun |
+| 35 | b2-society-happy-feelings | topic | B2 | society | delight:verb, glee:noun, gaiety:noun, cheerfully:adverb, cheerfulness:noun, thrill:noun, thrilling:adjective, amazement:noun |
+| 36 | b2-family-difficult-characters | topic | B2 | family | bossy:adjective, cheeky:adjective, childish:adjective, clumsy:adjective, coward:noun, naughty:adjective, stingy:adjective, moody:adjective |
+| 37 | b2-family-likeable-characters | topic | B2 | family | admirable:adjective, caring:adjective, charming:adjective, easygoing:adjective, thoughtful:adjective, sociable:adjective, tolerant:adjective, witty:adjective |
+| 38 | b2-family-appearance | topic | B2 | family | bony:adjective, hairy:adjective, elegant:adjective, glamorous:adjective, shabby:adjective, stylish:adjective, tanned:adjective, picturesque:adjective |
+| 39 | b2-health-body-details | topic | B2 | health | artery:noun, bloodstream:noun, bruise:noun, jaw:noun, nostril:noun, thigh:noun, throat:noun, eyebrow:noun |
+| 40 | b2-health-medical-treatment | topic | B2 | health | ointment:noun, dose:noun, antibacterial:adjective, chemotherapy:noun, paralysis:noun, penicillin:noun, outpatient:noun, paramedic:adjective |
+| 41 | b2-food-preparing-food | topic | B2 | food | chop:verb, peel:verb, slice:verb, stew:noun, mixture:noun, pickle:noun, cocktail:noun, coconut:noun |
+| 42 | b2-shopping-fabrics-and-clothes | topic | B2 | shopping | cardigan:noun, denim:noun, fabric:noun, linen:noun, pajamas:noun, overcoat:noun, waistcoat:noun, bikini:noun |
+| 43 | b2-home-household-items | topic | B2 | home | laundry:noun, rug:noun, tray:noun, tub:noun, stool:noun, cabinet:noun, fireplace:noun, doorway:noun |
+| 44 | b2-travel-modern-transport | topic | B2 | travel | aircraft:noun, helicopter:noun, trolley:noun, scooter:noun, skateboard:noun, steering wheel:noun, yacht:noun, caravan:noun |
+| 45 | b2-travel-adventure-travel | topic | B2 | travel | trek:noun, stopover:noun, getaway:noun, nomad:noun, outback:noun, tribe:noun, villa:noun, pavement:noun |
+| 46 | b2-sports-martial-arts-and-more | topic | B2 | sports | boxer:noun, skateboarder:noun, cyclist:noun, judo:noun, martial art:noun, polo:noun, rally:noun, pitch:noun |
+| 47 | b2-society-music-genres | topic | B2 | society | ballad:noun, cello:noun, cellist:noun, karaoke:noun, reggae:noun, salsa:noun, soundtrack:noun, playwright:noun |
+| 48 | b2-education-punctuation-and-grammar | topic | B2 | education | apostrophe:noun, colon:noun, semicolon:noun, hyphen:noun, clause:noun, conjunction:noun, syllable:noun, slang:noun |
+| 49 | b2-education-clear-and-unclear-speech | topic | B2 | education | ambiguous:adjective, ambiguity:noun, articulate:verb, eloquent:adjective, eloquence:noun, verbal:adjective, verbally:adverb, metaphor:noun |
+| 50 | b2-education-academic-verbs | topic | B2 | education | assert:verb, attribute:verb, clarify:verb, compile:verb, justify:verb, quantify:verb, refute:verb, specify:verb |
+| 51 | b2-education-academic-nouns | topic | B2 | education | core:noun, paradox:noun, phase:noun, sector:noun, segment:noun, theme:noun, trait:noun, dimension:noun |
+| 52 | b2-society-likes-and-dislikes | topic | B2 | society | despise:verb, adore:verb, envy:verb, tolerate:verb, obey:verb, offend:verb, yearn:verb, regret:noun |
+| 53 | b2-society-pressure-and-bullying | topic | B2 | society | bully:verb, urge:verb, plead:verb, manipulate:verb, threaten:verb, torture:verb, insult:verb, betray:verb |
+| 54 | b2-general-movement-verbs-3 | topic | B2 | general | crawl:verb, dash:verb, flee:verb, kneel:verb, leap:verb, lean:verb, tiptoe:verb, stride:verb |
+| 55 | b2-general-using-hands | topic | B2 | general | clap:verb, grip:verb, pluck:verb, punch:verb, slap:verb, squeeze:verb, stroke:verb, tickle:verb |
+| 56 | b2-general-noises | topic | B2 | general | bark:verb, buzz:verb, mumble:verb, mutter:verb, roar:verb, sob:verb, snore:verb, yawn:verb |
+| 57 | b2-general-vivid-adjectives | topic | B2 | general | fierce:adjective, gloomy:adjective, grim:adjective, hilarious:adjective, breathtaking:adjective, bizarre:adjective, exotic:adjective, dreadful:adjective |
+| 58 | b2-general-negative-adjectives | topic | B2 | general | absurd:adjective, faulty:adjective, lousy:adjective, trivial:adjective, worthless:adjective, pointless:adjective, ridiculous:adjective |
+| 59 | b2-general-manner-adverbs | topic | B2 | general | admiringly:adverb, brilliantly:adverb, desperately:adverb, eagerly:adverb, frantically:adverb, furiously:adverb, nervously:adverb, hastily:adverb |
+| 60 | b2-general-opinion-adverbs | topic | B2 | general | admittedly:adverb, frankly:adverb, ironically:adverb, presumably:adverb, regrettably:adverb, undoubtedly:adverb, ideally:adverb, naturally:adverb |
+| 61 | b2-general-intensity-adverbs | topic | B2 | general | considerably:adverb, dramatically:adverb, exceptionally:adverb, extraordinarily:adverb, remarkably:adverb, tremendously:adverb, utterly:adverb, virtually:adverb |
+| 62 | b2-general-words-with-un-2 | topic | B2 | general | unfamiliar:adjective, unforeseen:adjective, unimaginable:adjective, unreliable:adjective, unrealistic:adjective, unreasonable:adjective, unwilling:adjective, unwise:adjective |
+| 63 | b2-general-words-with-ir-im-in | topic | B2 | general | irrational:adjective, irresponsible:adjective, irresistible:adjective, immoral:adjective, impractical:adjective, impartial:adjective, inadequate:adjective, inaccurate:adjective |
+| 64 | b2-general-words-with-over-under | topic | B2 | general | overlook:verb, overhear:verb, overtake:verb, overestimate:verb, underestimate:verb, overall:adjective, undergo:verb, undertake:verb |
+| 65 | b2-general-words-with-mis-dis | topic | B2 | general | misunderstand:verb, misleading:adjective, mistreat:verb, misfortune:noun, dishonesty:noun, disorder:noun, disregard:noun, discriminate:verb |
+| 66 | b2-society-printed-information | topic | B2 | society | leaflet:noun, handout:noun, caption:noun, subtitle:noun, footnote:noun, query:noun, booklet:noun, quotation:noun |
+| 67 | b2-society-ethics | topic | B2 | society | ethic:noun, morality:noun, conscience:noun, dignity:noun, virtue:noun, guilt:noun, guilty:adjective, innocent:adjective |
+| 68 | b2-general-risk-and-uncertainty | topic | B2 | general | risky:adjective, uncertain:adjective, uncertainty:noun, doubtful:adjective, gambling:noun, venture:noun, jeopardize:verb |
+| 69 | b2-society-community-and-neighbours | topic | B2 | society | community:noun, neighboring:adjective, villager:noun, islander:noun, outsider:noun, immigrant:noun, ghetto:noun, suburb:noun |
+| 70 | b2-society-urban-and-rural | topic | B2 | society | urban:adjective, rural:adjective, outskirts:noun, intersection:noun, crossroads:noun, citywide:adjective, lighting:noun |
+| 71 | b2-society-death-and-memory | topic | B2 | society | death:noun, funeral:noun, grave:noun, burial:noun, cemetery:noun, coffin:noun, gravestone:noun, memorial:noun |
+| 72 | b2-technology-scientific-instruments | topic | B2 | technology | laser:noun, radar:noun, microphone:noun, microscope:noun, telescope:noun, thermometer:noun, barometer:noun, amplifier:noun |
+| 73 | b2-education-chemistry-and-materials | topic | B2 | education | acid:noun, aluminum:noun, ammonia:noun, carbon:noun, copper:noun, kerosene:noun, sulfur:noun, ash:noun |
+| 74 | b2-education-evolution-and-genes | topic | B2 | education | evolution:noun, evolve:verb, particle:noun, DNA:noun, species:noun, gravitation:noun, germ:noun, microbe:noun |
+| 75 | b2-education-shapes-and-numbers | topic | B2 | education | equation:noun, triangle:noun, cube:noun, oval:adjective, rectangular:adjective, numerical:adjective, mathematical:adjective, percentage:noun |
+| 76 | b2-general-time-and-age | topic | B2 | general | decade:noun, daytime:noun, lifetime:noun, momentary:adjective, momentarily:adverb, timeless:adjective, hourly:adjective, wartime:noun |
+| 77 | b2-travel-describing-places | topic | B2 | travel | cozy:adjective, luxurious:adjective, vacant:adjective, bustling:adjective, lush:adjective, barren:adjective, rocky:adjective, desolation:noun |
+| 78 | b2-general-hedging-adverbs | topic | B2 | general | scarcely:adverb, seldom:adverb, somewhat:adverb, likewise:adverb, overly:adverb, ultimately:adverb, necessarily:adverb, partly:adverb |
