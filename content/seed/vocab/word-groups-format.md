@@ -100,7 +100,7 @@ node content/scripts/word-groups/print-group.mjs --batch pilot-a2,pilot-b1 --out
 | --- | --- |
 | `slug` | `<cefr>-<topic>-<english-kebab>`, unique across all batches. |
 | `cefr` | Level of the group; its words are at this level or below. |
-| `topic` | One of family, education, work, health, environment, technology, travel, food, shopping, sports, home, society. |
+| `topic` | One of family, education, work, health, environment, technology, travel, food, shopping, sports, home, society, or `general` (no single theme: root groups, and family/collocation/synonym groups across themes). |
 | `words` | 6–8 `lemma:pos`, from the words table; a word belongs to only one group. Same theme + a meaning cluster or a word family. |
 | `passage_en` | 80–120 words, a natural short text (story, email, blog, report). Uses every group word at least once, each marked `[[surface|lemma]]` (or `[[lemma]]` when the surface is the lemma). Surface = the lemma or one of its forms. |
 | `passage_vi` | Natural Vietnamese translation, no marks. |
@@ -113,8 +113,8 @@ Group ids come from the slug, word ids from (lemma, pos), so reruns update rows 
 
 ```json
 {
-  "slug": "b2-root-pend-hang", "type": "root", "root": "pend", "part": "1/2", "minutes": 8,
-  "title_en": "Root -pend-: hanging", "title_vi": "Gốc -pend-: treo", "cefr": "B2", "topic": "society",
+  "slug": "b2-general-root-pend-hang", "type": "root", "root": "pend", "part": "1/2", "minutes": 8,
+  "title_en": "Root -pend-: hanging", "title_vi": "Gốc -pend-: treo", "cefr": "B2", "topic": "general",
   "words": ["pending:adjective", "suspend:verb"],
   "hook_vi": "Vì sao \"depend\" (phụ thuộc), \"suspend\" (đình chỉ) và \"pendant\" (mặt dây chuyền) lại nghe như người nhà?",
   "link_vi": "Cả sáu từ cùng có hình ảnh một vật treo lơ lửng. …",
@@ -169,7 +169,7 @@ Answers are stored as an index; the app shuffles the options when showing them, 
   "origin_note_vi": "Gốc Latin: pendere = treo, cân; pensare = cân nhắc. Tiền tố, hậu tố và nghĩa \"vì sao\" do Claude tự viết cho người học.",
   "table": ["pending:adjective", "expense:noun", "pendant:noun"],
   "affixes": [{ "text": "sus- (sub-)", "gloss_vi": "dưới" }, { "text": "-ion / -ation", "gloss_vi": "sự …" }],
-  "groups": ["b2-root-pend-hang", "b2-root-pend-weigh"]
+  "groups": ["b2-general-root-pend-hang", "b2-general-root-pend-weigh"]
 }
 ```
 

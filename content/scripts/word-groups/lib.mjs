@@ -10,7 +10,7 @@ export const entriesDir = path.join(seedDir, "entries");
 export const groupsDir = path.join(seedDir, "groups");
 export const rootsDir = path.join(seedDir, "roots");
 
-export const TOPICS = ["family", "education", "work", "health", "environment", "technology", "travel", "food", "shopping", "sports", "home", "society"];
+export const TOPICS = ["family", "education", "work", "health", "environment", "technology", "travel", "food", "shopping", "sports", "home", "society", "general"];
 export const CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
 export const REGISTERS = [null, "formal", "informal", "academic", "spoken"];
 export const ORIGINAL = { source: "original", license: "CC BY 4.0 (exam-prep, written by Claude)" };
