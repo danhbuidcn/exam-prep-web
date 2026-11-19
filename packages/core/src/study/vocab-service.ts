@@ -7,7 +7,7 @@ import { parseWordFile, parseWordList, type ParsedWord } from "./word-list";
 
 export type WordKind = "word" | "collocation" | "phrasal";
 export type WordSource =
-  | "library" | "deck" | "reading" | "listening" | "writing" | "speaking"
+  | "library" | "deck" | "group" | "reading" | "listening" | "writing" | "speaking"
   | "shadowing" | "dictation" | "manual" | "import" | "feedback" | "misses";
 
 export const PAGE_SIZE = 30;

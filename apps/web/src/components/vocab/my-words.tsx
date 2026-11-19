@@ -14,7 +14,7 @@ import { AddWordsDialog } from "./add-words-dialog";
 import { Chip, EmptyCard, FilterChips, ShowMore } from "./parts";
 import type { MyWord, MyWordsPage, WordGroup, WordKind } from "./types";
 
-const SOURCES = ["all", "library", "deck", "reading", "listening", "writing", "speaking", "dictation", "manual"] as const;
+const SOURCES = ["all", "library", "deck", "group", "reading", "listening", "writing", "speaking", "dictation", "manual"] as const;
 type Source = (typeof SOURCES)[number];
 type Kind = "all" | WordKind;
 

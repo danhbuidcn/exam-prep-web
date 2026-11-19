@@ -335,6 +335,26 @@ isOneToOne: true
                     "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier"?: string,"user_id"?: string,"week_index"?: number,"week_start"?: string
                   }
                   Relationships: []
+                },"user_group_progress": {
+                  Row: {
+                    "completed_at": string,"created_at": string,"first_try_correct": number,"group_slug": string,"id": string,"program": string,"questions": number,"user_id": string,"words": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string,"created_at"?: string,"first_try_correct"?: number,"group_slug": string,"id"?: string,"program"?: string,"questions"?: number,"user_id": string,"words"?: number
+                  }
+                  Update: {
+                    "completed_at"?: string,"created_at"?: string,"first_try_correct"?: number,"group_slug"?: string,"id"?: string,"program"?: string,"questions"?: number,"user_id"?: string,"words"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_group_progress_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"road_item_progress": {
                   Row: {
                     "created_at": string,"done_at": string,"id": string,"item_key": string,"kind": string,"program": string,"user_id": string

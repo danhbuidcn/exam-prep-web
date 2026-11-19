@@ -66,7 +66,7 @@ async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
 const list = (v: string | undefined) => (v ? v.split(",").filter(Boolean) : undefined);
 const offsetOf = (v: string | undefined) => Math.max(0, Number(v) || 0);
 const kindSchema = z.enum(["word", "collocation", "phrasal"]);
-const sourceSchema = z.enum(["library", "deck", "reading", "listening", "writing", "speaking", "shadowing", "dictation", "manual", "import", "feedback", "misses"]);
+const sourceSchema = z.enum(["library", "deck", "group", "reading", "listening", "writing", "speaking", "shadowing", "dictation", "manual", "import", "feedback", "misses"]);
 const filterSchema = z.object({ q: z.string().max(60).optional(), cefr: z.array(z.string()).optional(), topic: z.array(z.string()).optional() });
 const importSchema = z.object({ raw: z.string().max(1_100_000), format: z.enum(["list", "file"]) });
 
