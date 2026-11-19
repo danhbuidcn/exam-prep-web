@@ -65,3 +65,7 @@ flowchart TD
 - **Hoàn thành:** "Bạn đã ôn N mục và học N mục mới", **+25 XP** (nếu trả lời ≥ 1 câu), Mục mới · Đã ôn · Độ chính xác (lần đầu), "Về trang từ vựng" / "Ôn lại".
 - Huy hiệu thẻ 100 / 500 / 1000: đếm mục đã ôn ≥ 1 lần.
 - Rỗng: "Hôm nay đã xong. Lưu thêm từ ở Thư viện hoặc Bộ từ."
+
+## Ghi chú mockup chung (2026-11-19)
+
+Demo chung chỉ vẽ kiểu ôn **bằng câu ngữ cảnh** (nhận diện, vận dụng). 3 kiểu **Thẻ lật · Gõ từ · Đặt câu (AI)** chưa vẽ lại trong demo chung, làm ở bước code theo spec này (bản tham khảo ở `sprint-3/design/demo`).

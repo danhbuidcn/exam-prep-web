@@ -4,11 +4,18 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-19 | Ra sản phẩm sớm: định dạng nội dung v2 → 4 lô nội dung đợt 1 (~200 nhóm) · code Đường học F11 · code Từ vựng F9 · hoàn tất S4 → tích hợp + release PROD | 🔄 coord-run đang chạy | [format-v2](2026-11-19-vocab-format-v2.md) · nội dung [a2](2026-11-19-vocab-content-a2.md) [b1a](2026-11-19-vocab-content-b1a.md) [b1b](2026-11-19-vocab-content-b1b.md) [b2](2026-11-19-vocab-content-b2.md) · [F11](2026-11-19-code-road-f11.md) · [F9](2026-11-19-code-vocab-f9.md) · [S4](2026-11-19-s4-finish.md) · [release](2026-11-19-integrate-release.md) |
+| 2026-11-19 | Từ vựng: trang chủ 2 cột như Lộ trình, khối Hôm nay nổi bật, gom Sắp có | ✅ mockup xong, chờ owner xem | [2026-11-19-vocab-home-focus.md](2026-11-19-vocab-home-focus.md) |
+| 2026-11-18 | Mockup toàn project (S1–S6) + Từ vựng mới theo nhóm (ý tưởng video reel) → review → sửa | ✅ xong, đã merge main (413 màn, Critical/Major đã sửa); chưa push, chờ owner xem | [foundation](2026-11-18-mockup-foundation.md) · [research](2026-11-18-vocab-reel-research.md) · [modules](2026-11-18-mockup-modules.md) · [vocab](2026-11-18-mockup-vocab.md) · [review](2026-11-18-mockup-review.md) · [fixes](2026-11-18-mockup-review-fixes.md) |
+| 2026-11-18 | Đường học: Bước không gắn ngày, xong bước mới mở bước sau + gom repo | 🔄 mockup xong, chờ owner xem | [2026-11-18-road-daily-step.md](2026-11-18-road-daily-step.md) |
+| 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 3: code (xem dòng 2026-11-19) | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |
+| 2026-11-15 | Từ vựng: mục từ kiểu từ điển + học theo nhóm (F9) | 🔄 lô thử xong (10 nhóm), đã merge main; giao diện + nội dung đủ: xem 2026-11-19 | [2026-11-15-vocab-word-groups.md](2026-11-15-vocab-word-groups.md) |
+| 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 mockup F11 xong, chờ owner xem | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |
 | 2026-11-15 | Bỏ file trạng thái worker khỏi git (.gitignore) | ✅ xong | [2026-11-15-gitignore-worker-state.md](2026-11-15-gitignore-worker-state.md) |
 | 2026-11-15 | Worker đi qua cổng tài nguyên chung của AI_coordinator | ✅ xong | [2026-11-15-worker-shared-resource-gate.md](2026-11-15-worker-shared-resource-gate.md) |
 | 2026-11-11 | Tự động: sửa lỗi review Important + cache localStorage + nút mượt | ✅ xong 17/17, đã merge main; chờ release | [2026-11-11-auto-review-fixes-cache-buttons.md](2026-11-11-auto-review-fixes-cache-buttons.md) |
 | 2026-11-11 | Tự động: C1 audio từng câu trên server (S3) | ✅ xong + review (0 Critical), đã merge main; chờ release (2 migration + seed audio) | [2026-11-11-auto-c1-server-audio.md](2026-11-11-auto-c1-server-audio.md) |
-| 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | 🔄 worker miichi đang làm tiếp (2026-11-15) | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |
+| 2026-11-11 | Tự động: S5 đầu vào, Tổng quan, Lộ trình, Thống kê | ✅ xong code + test + review; chờ release cùng F11 | [2026-11-11-auto-s5-dashboard-roadmap.md](2026-11-11-auto-s5-dashboard-roadmap.md) |
 | 2026-11-11 | Dọn máy, pull code mới, vẽ lại mockup tất cả màn, review code | 🔄 bước 6 chờ `ok` | [2026-11-11-pull-mockup-review.md](2026-11-11-pull-mockup-review.md) |
 | 2026-11-11 | Nghe/Nói + Đề thi thử lệch mockup, cache localStorage, nút chưa mượt | ✅ xong (làm tiếp ở [auto-review-fixes-cache-buttons](2026-11-11-auto-review-fixes-cache-buttons.md)) | [2026-11-11-ui-gaps-and-cache.md](2026-11-11-ui-gaps-and-cache.md) |
 | 2026-11-11 | S3 việc còn lại: audio C1, màn lệch mockup, e2e-s2, cache nhanh, release | ⏳ chờ bạn `ok` | [2026-11-11-s3-followups-release.md](2026-11-11-s3-followups-release.md) |

@@ -22,6 +22,7 @@ Thuộc: [Spec tổng](../index.md) · S3.
 | F6 | Lỗi sai ngữ pháp | `/{program}/grammar/mistakes` | [F6](F6-grammar-mistakes.md) |
 | F7 | Chính tả | `/{program}/dictation` | [F7](F7-dictation.md) |
 | F8 | Nội dung thật A1–B1 | `content/` | [F8](F8-content-a1-b1.md) |
+| F9 | Nhóm từ + mục từ kiểu từ điển | `/ielts/vocab/group/[slug]` | [F9](F9-word-groups.md) |
 
 - Màn dùng chung IELTS và TOEIC. Nội dung TOEIC nạp ở S7; trước đó TOEIC hiện "Nội dung TOEIC sẽ có ở bản sau".
 
@@ -57,7 +58,7 @@ flowchart TD
 
 ## Thiết kế
 
-- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [design/demo/](design/demo/index.html)
+- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá)
 - Danh sách dài: [Xem thêm](../sprint-2/design/components.md#xem-thêm)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 

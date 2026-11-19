@@ -1,5 +1,8 @@
 # Màn hình — Sprint 1
 
+> **Mockup hiện hành:** [demo chung](../../design/demo/index.html) (cả project IELTS) · mục lục mọi màn: [design/screens.md](../../design/screens.md) · tài liệu màn của phân hệ: [design/screens/s1-account.md](../../design/screens/s1-account.md).
+> Thư mục `demo/` và `screenshots/` cũ của sprint này **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
+
 Thuộc: [Sprint 1](../index.md). Mockup bấm được: [demo/index.html](demo/index.html) (chọn thiết bị, sáng/tối, màn ở thanh trên cùng).
 
 Link mở thẳng 1 màn: `demo/index.html#/<route>?d=desktop|tablet|mobile`.

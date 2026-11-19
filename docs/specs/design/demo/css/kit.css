@@ -1,0 +1,4 @@
+/* Bộ thành phần mẫu (Nền · Thành phần). Tiền tố .kit- */
+.kit-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.kit-col { display:flex; flex-direction:column; gap:12px; width:100%; max-width:480px; }
+.kit-p { line-height:24px; }

@@ -49,3 +49,7 @@ flowchart TD
 | Ý tưởng | Thẻ chủ đề; lọc Writing Task 2 / Speaking Part 3; nhóm **Ủng hộ** / **Phản đối**. Thẻ ý: luận điểm, band, "Vì sao:", ví dụ, giải thích VI, "Viết lại theo ý tôi" (mở ô có sẵn luận điểm để sửa → Lưu vào Kho ý, không dùng AI). **Kho ý của tôi**: ô 600 ký tự + Lưu |
 
 - Lỗi tải → "Thử lại".
+
+## Ghi chú mockup chung (2026-11-19)
+
+Demo chung [docs/specs/design/demo](../design/demo/index.html) mới vẽ lại phần **Nhóm từ** (học theo gốc/chủ đề/họ từ/collocation/đồng nghĩa, thẻ từ giải thích vì sao ra nghĩa). Các phần dưới đây của F1 **chưa vẽ lại trong demo chung**, làm ở bước code theo spec này (mockup cũ ở `sprint-3/design/demo` còn bản tham khảo): 4 tab Bộ từ · Collocations · Phrasal verbs · Ý tưởng, màn Thêm từ (nhập, tải file). 2 nhóm A2 còn ghi "Sắp có". Owner chốt khi duyệt: giữ 4 tab của F1 hay gộp vào Nhóm từ.

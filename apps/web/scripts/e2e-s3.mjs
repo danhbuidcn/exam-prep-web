@@ -335,7 +335,7 @@ try {
   await shot("grammar-lesson-en");
   await saved;
   await page.reload();
-  ok((await langGroup().getByRole("radio", { name: "English" }).getAttribute("aria-checked")) === "true", "English is remembered after reload");
+  ok(await visible(langGroup().locator('[role="radio"][aria-checked="true"]', { hasText: "English" }), 10000), "English is remembered after reload");
   ok((await body()) === enText, "lesson text stays English after reload");
   await langGroup().getByRole("radio", { name: "Tiếng Việt" }).click();
   ok((await body()) === viText, "switching back to Tiếng Việt restores the text");

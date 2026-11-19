@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Usage: tools/claude-worker.sh <acc1|acc2|acc3|miichi|personal> <name> <prompt-file> [workdir] [model] [effort]
+# Usage: tools/claude-worker.sh <acc1|acc2|acc3|miichi|personal> <name> <prompt-file> [workdir] [model] [effort] [wip-file]
+# wip-file (relative to workdir): registers the worker on the AI_coordinator panel (localhost:4401) when available.
 # Runs a headless Claude Code session on another account (spreads usage limits).
 # Output: .superpowers/workers/<name>.json (final result) and <name>.log (stderr).
 set -euo pipefail
 acc="$1"; name="$2"; prompt_file="$(realpath "$3")"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-workdir="${4:-$root}"; model="${5:-sonnet}"; effort="${6:-medium}"
+workdir="${4:-$root}"; model="${5:-sonnet}"; effort="${6:-medium}"; wip="${7:-}"
 case "$acc" in
   acc1) cfg="$HOME/.claude" ;;
   acc2) cfg="$HOME/.claude-acc2" ;;
@@ -31,6 +32,13 @@ if [ -x "$health" ]; then
   rm -f "$out/$name.json"
 fi
 cd "$workdir"
+coord="${COORD_ROOT:-$HOME/Documents/projects/AI_coordinator}/bin/register-external"
+coord_id=""
+if [ -n "$wip" ] && [ -x "$coord" ]; then
+  coord_id="ep-$name"
+  "$coord" exam-prep-web "$wip" --pid $$ --account "$acc" --worktree "$workdir" \
+    --branch "$(git -C "$workdir" branch --show-current)" --model "$model" --effort "$effort" --id "$coord_id" >/dev/null 2>&1 || coord_id=""
+fi
 CLAUDE_CONFIG_DIR="$cfg" claude -p "$(cat "$prompt_file")" \
   --model "$model" \
   --effort "$effort" \
@@ -38,4 +46,5 @@ CLAUDE_CONFIG_DIR="$cfg" claude -p "$(cat "$prompt_file")" \
   --allowedTools "Bash,Read,Edit,Write,Glob,Grep" \
   --output-format json >"$out/$name.json" 2>"$out/$name.log" || true
 printf "%s\tend\t%s\t%s\n" "$(date -Iseconds)" "$acc" "$name" >> "$out/registry.tsv"
+[ -n "$coord_id" ] && "$coord" --end "$coord_id" >/dev/null 2>&1 || true
 python3 -c "import json;d=json.load(open('$out/$name.json'));print('is_error:',d.get('is_error'));print(d.get('result','')[:3000])"
