@@ -13,7 +13,7 @@ Owner (2026-11-19): "tự bổ sung đầy đủ dữ liệu full… muốn sớ
 
 ## Plan
 - [x] Đọc định dạng v2, phần `b1b` trong plan-v2, lô thử. Kết quả: phần `b1b` = 50 nhóm, 377 từ → chia 8 lô (≤ 50 từ): 01 = nhóm 1–6, 02 = 7–12, 03 = 13–18, 04 = 19–24, 05 = 25–30, 06 = 31–36 (gốc từ struct/vis/ject/tend/form/press; dòng gốc đã có ở `roots/plan-v2.jsonl`, không thêm file roots), 07 = 37–43, 08 = 44–50. Đã chạy `plan-batch` cho 8 lô (brief `content/vocab/batches/b1b-NN.md`, IPA UK).
-- [ ] Lô 01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08 — viết theo lô ≤ 50 từ (`plan-batch.mjs --batch b1b-01 --words …` để lấy IPA UK), mỗi lô chạy `validate.mjs` xanh rồi commit ngay (dừng giữa chừng không mất việc)
+- [x] Lô 01 (48 từ, 6 nhóm, validate xanh) · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08 — viết theo lô ≤ 50 từ (`plan-batch.mjs --batch b1b-01 --words …` để lấy IPA UK), mỗi lô chạy `validate.mjs` xanh rồi commit ngay (dừng giữa chừng không mất việc)
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ: ví dụ tự nhiên, nghĩa Việt đúng, đáp án bài luyện đúng; sửa
 - [ ] `validate.mjs` (không đối số, kiểm tra trùng giữa các lô) xanh; ghi số nhóm/số từ vào Kết quả
 
