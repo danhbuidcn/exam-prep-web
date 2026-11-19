@@ -8,6 +8,8 @@ python3 -I scripts/build-vocab.py [--skip-kaikki] [--kaikki-budget SECONDS]   # 
 
 Kaikki per-word files are fetched in parallel (~8 min) and cached in `raw/kaikki-extract.jsonl` (resumable, gitignored). `--skip-kaikki` = CMUdict IPA only, no definitions.
 
+Dictionary-style entries and word groups (F9) are written on top of this table: [word-groups-format.md](../seed/vocab/word-groups-format.md). Batch briefs from `plan-batch.mjs` go to `batches/`.
+
 ## Fields
 
 `word`, `pos`, `cefr` (A1|A2|B1, CEFR-J), `variants` (other spellings, e.g. `aeroplane`), `ngsl_rank`, `ipa_us`, `definition_en`, `example_en`, `tatoeba_id`, `meaning_vi` (null), `topic` (null), `sources`.

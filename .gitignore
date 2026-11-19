@@ -23,3 +23,5 @@ tools/browser/
 
 # Git worktrees for parallel workers
 .worktrees/
+# Wiktionary UK IPA cache for word-group batches (plan-batch.mjs)
+content/vocab/raw/kaikki-ipa-uk.jsonl
