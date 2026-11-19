@@ -11,7 +11,6 @@ import type { WritingResultView } from "./types";
 import { card } from "./ws-header";
 
 type Task = WritingResultView["tasks"][number];
-type Result = NonNullable<Task["feedback"]>["result"];
 const CRITS = ["task", "coherence", "lexical", "grammar"] as const;
 const MODES = ["orig", "mark", "up", "out", "model"] as const;
 
