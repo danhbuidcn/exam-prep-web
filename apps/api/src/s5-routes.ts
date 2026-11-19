@@ -15,6 +15,7 @@ import {
 } from "@exam-prep/core";
 import type { Env } from "./auth";
 import { ApiError } from "./errors";
+import { mountRoad } from "./road-routes";
 
 async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
   try {
@@ -50,6 +51,9 @@ export function mountS5(app: Hono<Env>) {
     return c.json(await readPlanView(c.get("user"), day && daySchema.safeParse(day).success ? day : undefined));
   });
   app.post("/ielts/plan/regenerate", async (c) => c.json(await regeneratePlan(c.get("user"))));
+
+  // ---- F11: learning road ----
+  mountRoad(app);
 
   // ---- F8: dashboard ----
   app.get("/ielts/dashboard", async (c) => c.json(await readDashboardHeader(c.get("user"))));
