@@ -61,12 +61,38 @@ let shotIndex = 0;
 const shot = async (name) => {
   if (!shotsDir) return;
   shotIndex += 1;
-  await page.screenshot({ path: path.join(shotsDir, `${String(shotIndex).padStart(2, "0")}-${name}-${width}${dark ? "-dark" : ""}.png`), fullPage: true });
+  await page.screenshot({ path: path.join(shotsDir, `${String(shotIndex).padStart(2, "0")}-${name}-${width}${dark ? "-dark" : ""}.jpg`), type: "jpeg", quality: 70, fullPage: true });
 };
 const noOverflow = async (label) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(overflow <= 0, `${label}: horizontal overflow ${overflow}px`);
 };
+// Answer every question of the open sitting: record ~2 s, stop; the answer uploads by itself and moves on (the last one finishes the sitting).
+async function answerAll(withShots) {
+  for (let i = 0; i < 12; i += 1) {
+    if (/\/ielts\/feedback\/speaking\//.test(page.url())) break;
+    const start = page.getByRole("button", { name: /Bắt đầu ghi|Bắt đầu nói/ });
+    if (!(await visible(start, 15000))) break;
+    if (withShots && i === 0) {
+      await shot("speaking-take-ready");
+      await noOverflow("speaking take");
+    }
+    const counter = await page.getByRole("navigation").getByText(/^Câu \d+/).first().innerText().catch(() => "");
+    await start.first().click();
+    await page.getByRole("button", { name: "Dừng" }).first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(2200);
+    if (withShots && i === 0) await shot("speaking-recording");
+    await page.getByRole("button", { name: "Dừng" }).first().click();
+    // Moved on: the counter changed, or the sitting finished.
+    const moved = await page.waitForFunction(
+      (before) => location.pathname.includes("/feedback/speaking/") || ![...document.querySelectorAll("nav span")].some((x) => x.textContent === before),
+      counter,
+      { timeout: 30000 },
+    ).then(() => true, () => false);
+    ok(moved, `answer ${i + 1} was uploaded and the next question opened`);
+  }
+}
+
 const waitGraded = async (what) => {
   // The result page asks the server again every 15 s while the job is pending: just wait for it.
   ok(await visible(page.getByText(/Phản hồi chi tiết/), 75000), `${what}: result was not graded in time`);
@@ -191,25 +217,7 @@ try {
     await shot("speaking-mic-ask");
     await page.getByRole("button", { name: "Cho phép micro" }).click();
   }
-  // Answer every Part 1 question: record ~2 s, stop, submit/next.
-  for (let i = 0; i < 12; i += 1) {
-    const start = page.getByRole("button", { name: /Bắt đầu ghi|Bắt đầu nói/ });
-    if (!(await visible(start, 15000))) break;
-    if (i === 0) {
-      await shot("speaking-take-ready");
-      await noOverflow("speaking take");
-    }
-    await start.first().click();
-    await page.getByRole("button", { name: "Dừng" }).first().waitFor({ timeout: 15000 });
-    await page.waitForTimeout(2200);
-    await page.getByRole("button", { name: "Dừng" }).first().click();
-    const advance = page.getByRole("button", { name: /^(Nộp bài|Phần tiếp)/ });
-    ok(await visible(advance, 15000), "a recorded answer can be submitted");
-    if (i === 0) await shot("speaking-recorded");
-    const last = (await advance.first().innerText()).startsWith("Nộp");
-    await advance.first().click();
-    if (last) break;
-  }
+  await answerAll(true);
 
   // ---------- F5: Speaking result ----------
   await page.waitForURL(/\/ielts\/feedback\/speaking\/[^/]+/, { timeout: 90000 });
@@ -231,11 +239,7 @@ try {
   await page.getByRole("button", { name: /Bắt đầu|Nói ngay/ }).last().click();
   await page.waitForURL(/\/ielts\/impromptu\/run\/[^/]+/, { timeout: 30000 });
   if (await visible(page.getByRole("button", { name: "Cho phép micro" }), 5000)) await page.getByRole("button", { name: "Cho phép micro" }).click();
-  await page.getByRole("button", { name: /Bắt đầu ghi|Bắt đầu nói/ }).first().click();
-  await page.getByRole("button", { name: "Dừng" }).first().waitFor({ timeout: 15000 });
-  await page.waitForTimeout(2200);
-  await page.getByRole("button", { name: "Dừng" }).first().click();
-  await page.getByRole("button", { name: /^Nộp bài/ }).first().click();
+  await answerAll(false);
   await page.waitForURL(/\/ielts\/feedback\/speaking\/[^/]+/, { timeout: 90000 });
   await waitGraded("impromptu");
   await shot("impromptu-result");
