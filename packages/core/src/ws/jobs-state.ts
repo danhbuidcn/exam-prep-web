@@ -24,7 +24,8 @@ export async function readJobs(ids: string[]): Promise<Map<string, JobInfo>> {
 /** "Hết lượt" when today's cap (app or user) is reached, "Chưa cấu hình AI" without a key, else still grading. */
 export async function waitingState(ctx: UserContext, job: JobInfo | undefined): Promise<GradeState> {
   if (!job) return "failed";
-  if (job.status === "done") return "done";
+  // A finished job without stored feedback (e.g. answered from the AI cache at submit) is stored by the next refresh.
+  if (job.status === "done") return "grading";
   if (job.status === "failed") return "failed";
   if (!aiAvailable()) return "nokey";
   if (job.last_error === "quota" || (await quotaStatus(today(), ctx.userId)) !== "ok") return "quota";

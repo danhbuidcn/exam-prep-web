@@ -188,4 +188,16 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
       await startImpromptu(ca, topic.id);
     }
   });
+
+  it("a piece answered from the AI cache is still shown as grading until the next refresh stores its feedback", async () => {
+    const test = (await listWriting(cb, "academic")).tests.find((t) => t.name === "Writing Test 1")!;
+    const text = `${ESSAY} ${words(130 - ESSAY.split(/\s+/).length)}`;
+    // Same text as the earlier test → the grade is cached, so the job is already "done" when it is queued.
+    const { attemptId } = await startWriting(cb, { testId: test.id, tasks: [2] });
+    await submitWriting(cb, attemptId, { texts: { 2: text }, elapsedSeconds: 900 });
+    const before = await writingResult(cb, attemptId);
+    expect(before.tasks[0].state).toBe("grading");
+    const after = await refreshWriting(cb, attemptId);
+    expect(after.tasks[0].state).toBe("done");
+  });
 });

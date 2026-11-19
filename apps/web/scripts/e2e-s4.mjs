@@ -38,7 +38,7 @@ for (const [table, patch] of [
   if (setupError) throw setupError;
 }
 
-// Essay with 8 sentences (≈130 words), long enough for the Task 2 floor.
+// Essay with 9 sentences (≈140 words), long enough for the Task 2 floor.
 const ESSAY = [
   "Nowadays, many people believe that the government should pay for university education.",
   "I partly agree with this view, because free education help poor students but it also have some problems.",
@@ -47,6 +47,7 @@ const ESSAY = [
   "However, the government have to spend a huge amount of money for this.",
   "As a result, there might be less money for hospitals and roads, which is also important.",
   "In my opinion, students should pay a small part of the fee, so they will study more seriously.",
+  "Moreover, the students who study for free may feel more responsible to the society and work harder after they graduate.",
   "In conclusion, free university is good idea but it must have a limit.",
 ].join(" ");
 
@@ -67,12 +68,8 @@ const noOverflow = async (label) => {
   ok(overflow <= 0, `${label}: horizontal overflow ${overflow}px`);
 };
 const waitGraded = async (what) => {
-  // The result page polls every 15 s; reload ourselves while the job is still pending.
-  for (let i = 0; i < 8; i += 1) {
-    if (await visible(page.getByText(/Phản hồi chi tiết/), 4000)) return;
-    await page.reload({ waitUntil: "domcontentloaded" });
-  }
-  ok(false, `${what}: result was not graded in time`);
+  // The result page asks the server again every 15 s while the job is pending: just wait for it.
+  ok(await visible(page.getByText(/Phản hồi chi tiết/), 75000), `${what}: result was not graded in time`);
 };
 
 try {
@@ -80,6 +77,7 @@ try {
   page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (e) => pageErrors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && console.log("console.error:", m.text().slice(0, 300)));
   await page.goto(`${base}/login`);
   await page.fill('input[type="email"]', email);
   await page.fill('input[type="password"]', password);
@@ -185,8 +183,8 @@ try {
   await page.getByText(/Speaking Test \d/).first().click();
   ok(await visible(page.getByText("Đề đầy đủ — 3 part")), "speaking scope dialog opens");
   await shot("speaking-scope");
-  await page.getByLabel(/Part 2/).uncheck();
-  await page.getByLabel(/Part 3/).uncheck();
+  await page.getByRole("checkbox", { name: /Part 2/ }).uncheck();
+  await page.getByRole("checkbox", { name: /Part 3/ }).uncheck();
   await page.getByRole("button", { name: /Luyện 1 part|Luyện 1 phần/ }).click();
   await page.waitForURL(/\/ielts\/speaking\/[^/]+\?parts=1/, { timeout: 30000 });
   if (await visible(page.getByRole("button", { name: "Cho phép micro" }), 8000)) {
@@ -252,6 +250,12 @@ try {
   ok(pageErrors.length === 0, `page errors: ${pageErrors.join(" | ")}`);
   await context.close();
   console.log(`S4 e2e OK — ${checks} checks (${width}px${dark ? ", dark" : ""})`);
+} catch (e) {
+  if (shotsDir && page) await page.screenshot({ path: path.join(shotsDir, `FAILED-${width}.png`), fullPage: true }).catch(() => {});
+  const { data: attempts } = await admin.from("writing_attempts").select("id").eq("user_id", userId);
+  const { data: subs } = await admin.from("writing_submissions").select("task, status, word_count, ai_job_id").in("attempt_id", (attempts ?? []).map((a) => a.id));
+  console.log("writing_submissions:", JSON.stringify(subs));
+  throw e;
 } finally {
   await browser.close();
   await admin.auth.admin.deleteUser(userId).catch(() => {});
