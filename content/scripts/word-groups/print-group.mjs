@@ -48,10 +48,23 @@ const md = [
 ];
 for (const g of groups) {
   md.push(`<a id="${g.slug}"></a>`, "", `## ${g.title_en} — ${g.title_vi}`, "", `\`${g.slug}\` · ${g.cefr} · ${g.topic} · ${g.words.map((k) => k.split(":")[0]).join(", ")}`, "");
+  if (g.type) md.push(`Loại: **${g.type}**${g.root ? ` (gốc ${g.root} ${g.part})` : ""} · ${g.minutes ?? "?"} phút`, "", `**Câu hỏi mở đầu:** ${g.hook_vi}`, "", `**Vì sao gom:** ${g.link_vi}`, "");
+  if (g.diagram) md.push("### Sơ đồ", "", "```json", JSON.stringify(g.diagram), "```", "");
   md.push("### Đoạn văn", "", bold(g.passage_en), "", `> ${g.passage_vi}`, "");
   if (g.contrast) {
-    md.push("### Phân biệt", "", "| Từ | Khác nhau | Ví dụ |", "| --- | --- | --- |");
-    for (const c of g.contrast) md.push(`| ${c.word} | ${c.note_vi} | ${c.example_en} |`);
+    // v2 = { title_vi, rows: [{ label, note_vi, example_en }] }, legacy = [{ word, note_vi, example_en }]
+    const rows = Array.isArray(g.contrast) ? g.contrast.map((c) => ({ label: c.word, ...c })) : g.contrast.rows;
+    md.push(`### Phân biệt${g.contrast.title_vi ? `: ${g.contrast.title_vi}` : ""}`, "", "| Từ | Khác nhau | Ví dụ |", "| --- | --- | --- |");
+    for (const c of rows) md.push(`| ${c.label} | ${c.note_vi} | ${c.example_en} |`);
+    md.push("");
+  }
+  if (g.exercises) {
+    md.push("### Bài luyện", "");
+    for (const [name, x] of Object.entries(g.exercises)) {
+      if (name === "write") md.push(`- **write**: ${x.prompt_vi}`);
+      else if (name === "listen") md.push(`- **listen**: "${x.say}" → gõ \`${x.answer}\` (${x.hint_vi})`);
+      else md.push(`- **${name}**: ${x.q} → ${x.options.map((o, i) => (i === x.answer ? `**${o}**` : o)).join(" / ")} — ${x.why_vi}`);
+    }
     md.push("");
   }
   md.push("### Mục từ", "");
