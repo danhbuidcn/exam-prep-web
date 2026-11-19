@@ -159,3 +159,102 @@ test("passage length outside 80-120 words is an error", () => {
   const { errors } = run(keys.map((k) => entry(k)), [group({ passage_en: keys.map((k) => `[[${k.split(":")[0]}]]`).join(" ") })]);
   assert.ok(errors.some((e) => /passage_en has 6 words/.test(e)), errors.join("\n"));
 });
+
+// ---- v2 ----
+const exercises = () => ({
+  fill: { q: "Yesterday there was heavy ___ in the city.", options: ["rain", "cloud", "sunny"], answer: 0, why_vi: "Chỗ trống cần danh từ chỉ mưa: rain." },
+  coll: { q: "Chọn câu đúng:", options: ["We had heavy rain.", "We had strong rain.", "We had big rain."], answer: 0, why_vi: "Mưa lớn nói heavy rain." },
+  form: { kind_vi: "Chọn từ đúng", q: "The weather was ___ all day.", options: ["wet", "rain", "storm"], answer: 0, why_vi: "Cần tính từ: wet." },
+  listen: { say: "A strong wind blew all night.", hint_vi: "Nghe rồi gõ lại từ (gió).", answer: "wind" },
+  recall: { q: "Từ nào chỉ nước từ trên trời rơi xuống?", options: ["rain", "wind", "storm"], answer: 0, why_vi: "rain là mưa." },
+  write: { prompt_vi: "Viết 1 câu về thời tiết hôm nay, dùng ít nhất 2 từ của nhóm." },
+});
+const v2group = (extra = {}) => group({
+  type: "topic", minutes: 8, hook_vi: "Vì sao trời có mưa mà lại có cả gió và bão?", link_vi: "Cả sáu từ cùng nói về một ngày thời tiết xấu từ nắng đến bão.",
+  diagram: { kind: "buckets", buckets: [{ label_vi: "Trên trời", words: ["cloud", "wind", "storm"] }, { label_vi: "Cảm nhận", words: ["rain", "wet", "sunny"] }] },
+  contrast: { title_vi: "storm và wind", rows: [{ label: "storm", note_vi: "bão, cả mưa và gió", example_en: "A storm hit the coast." }, { label: "wind", note_vi: "chỉ là gió", example_en: "The wind was strong." }] },
+  exercises: exercises(), ...extra,
+});
+const runV2 = (g, entries = keys.map((k) => entry(k)), roots = []) => validate({ entries: wrap(entries, "e.jsonl"), groups: wrap([g], "g.jsonl"), roots: wrap(roots, "r.jsonl"), words: table });
+
+test("a clean v2 topic group has no errors", () => {
+  assert.deepEqual(runV2(v2group()).errors, []);
+});
+
+test("v2 group: hook, link, type and exercises are required", () => {
+  const { errors } = runV2(v2group({ hook_vi: "Not Vietnamese at all here", link_vi: "", type: "mixed", exercises: { fill: exercises().fill } }));
+  for (const re of [/hook_vi/, /link_vi/, /type "mixed"/, /exercises\.coll missing/, /exercises\.write missing/]) assert.ok(errors.some((e) => re.test(e)), `${re}\n${errors.join("\n")}`);
+});
+
+test("v2 exercises: answer index, blank, options and group words are checked", () => {
+  const ex = exercises();
+  ex.fill.q = "Yesterday there was heavy in the city.";
+  ex.coll.answer = 3;
+  ex.form.options = ["wet", "wet", "storm"];
+  ex.fill.options = ["tomato", "cloud", "sunny"];
+  ex.listen.answer = "snow";
+  const { errors } = runV2(v2group({ exercises: ex }));
+  for (const re of [/fill: q must contain ___/, /coll: answer must be the index/, /form: options must be distinct/, /fill: correct option "tomato" has no group word/, /listen: answer must be a form/]) {
+    assert.ok(errors.some((e) => re.test(e)), `${re}\n${errors.join("\n")}`);
+  }
+});
+
+test("v2 diagram: buckets must cover each group word exactly once", () => {
+  const g = v2group({ diagram: { kind: "buckets", buckets: [{ label_vi: "Trên trời", words: ["cloud", "wind", "storm", "storm"] }, { label_vi: "Cảm nhận", words: ["rain", "snow"] }] } });
+  const { errors } = runV2(g);
+  assert.ok(errors.some((e) => /"snow" is not a group lemma/.test(e)), errors.join("\n"));
+  assert.ok(errors.some((e) => /storm must appear exactly once/.test(e)), errors.join("\n"));
+  assert.ok(errors.some((e) => /wet must appear exactly once/.test(e)), errors.join("\n"));
+});
+
+test("v2 diagram by type: synonym scale and family forms", () => {
+  const scale = (items) => v2group({ type: "synonym", diagram: { kind: "scale", items } });
+  const all = keys.map((k) => k.split(":")[0]);
+  const ok = all.map((word, i) => ({ word, level: (i % 5) + 1, gloss_vi: "mức độ" }));
+  assert.deepEqual(runV2(scale(ok)).errors, []);
+  assert.ok(runV2(scale([...ok.slice(1), { word: "rain", level: 9, gloss_vi: "mức độ" }])).errors.some((e) => /level must be an integer 1-5/.test(e)));
+  const family = (forms) => v2group({ type: "family", diagram: { kind: "family", base: "rain", forms } });
+  assert.deepEqual(runV2(family([{ suffix: "-y", word: "wet", pos: "adjective", gloss_vi: "ướt" }, { suffix: "-s", word: "storm", pos: "noun", gloss_vi: "bão" }])).errors, []);
+  assert.ok(runV2(family([{ suffix: "-y", word: "rain", pos: "noun", gloss_vi: "mưa" }, { suffix: "-s", word: "snow", pos: "noun", gloss_vi: "tuyết" }])).errors.length >= 2);
+});
+
+test("collocation group: phrase marks and verb rows", () => {
+  const p = passage.replace("[[rain]]", "[[heavy rain|rain]]").replace("[[storm]]", "[[have a storm|storm]]");
+  const g = v2group({
+    type: "collocation", passage_en: p,
+    diagram: { kind: "verbs", rows: [{ verb: "have", gist_vi: "trải qua", phrases: ["have a storm", "heavy rain"] }, { verb: "be", gist_vi: "ở trạng thái", phrases: ["be wet", "sunny weather", "dark clouds", "strong wind"] }] },
+  });
+  assert.deepEqual(runV2(g).errors, []);
+  assert.ok(runV2({ ...g, type: "topic", diagram: v2group().diagram }).errors.some((e) => /mark "heavy rain" is not a form of rain/.test(e)));
+});
+
+test("entry v2: parts must spell the lemma and need why_vi", () => {
+  const good = entry("storm:noun", { parts: [{ text: "stor", kind: "root", gloss_vi: "gốc" }, { text: "m", kind: "affix", gloss_vi: "đuôi" }], why_vi: "Từ này được ghép từ hai phần như trên." });
+  assert.deepEqual(runV2(v2group(), keys.map((k) => (k === "storm:noun" ? good : entry(k)))).errors, []);
+  const bad = entry("storm:noun", { parts: [{ text: "sto", kind: "root", gloss_vi: "gốc" }, { text: "rn", kind: "x", gloss_vi: "" }] });
+  const { errors } = runV2(v2group(), keys.map((k) => (k === "storm:noun" ? bad : entry(k))));
+  for (const re of [/do not spell the lemma/, /kind must be root or affix/, /gloss_vi missing/, /why_vi is required/]) assert.ok(errors.some((e) => re.test(e)), `${re}\n${errors.join("\n")}`);
+});
+
+test("root group: root exists, words are in its table and have a root part in its forms", () => {
+  const root = {
+    id: "wet", form: "-wet-", alt: "", forms: ["wet"], meaning_vi: "ướt", cefr: "A2", origin_note_vi: "Gốc tiếng Anh cổ nghĩa là ướt, do Claude tự viết.",
+    table: [...keys], affixes: [{ text: "-y", gloss_vi: "có tính" }], groups: ["a2-environment-weather"],
+  };
+  const rootEntry = (k) => entry(k, { parts: [{ text: k.split(":")[0], kind: "root", gloss_vi: "gốc" }], why_vi: "Cả từ là một gốc, không có phần thêm." });
+  const g = v2group({ type: "root", root: "wet", part: "1/1", diagram: null });
+  assert.deepEqual(runV2(g, keys.map(rootEntry), [root]).errors, []);
+  const missingRoot = runV2(g, keys.map(rootEntry), []).errors;
+  assert.ok(missingRoot.some((e) => /root "wet" is not in roots/.test(e)), missingRoot.join("\n"));
+  const wrongForm = runV2(g, keys.map(rootEntry), [{ ...root, forms: ["dry"], form: "-dry-" }]).errors;
+  assert.ok(wrongForm.some((e) => /no root part in dry/.test(e)), wrongForm.join("\n"));
+  const noParts = runV2(g, keys.map((k) => entry(k)), [root]).errors;
+  assert.ok(noParts.some((e) => /needs parts \(root group\)/.test(e)), noParts.join("\n"));
+  const badRoot = runV2(v2group(), keys.map((k) => entry(k)), [{ ...root, form: "wet", forms: [], table: ["snow:noun"] }]).errors;
+  for (const re of [/form must look like/, /forms must be a list/, /table must list at least 6/]) assert.ok(badRoot.some((e) => re.test(e)), `${re}\n${badRoot.join("\n")}`);
+});
+
+test("legacy group without type is still checked the old way", () => {
+  const { errors } = run(keys.map((k) => entry(k)), [group()]);
+  assert.deepEqual(errors, []);
+});

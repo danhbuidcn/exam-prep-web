@@ -1,11 +1,11 @@
-// Loads word-group batches into the Content DB: words.entry + words.ipa_uk, and word_groups.
+// Loads word-group batches into the Content DB: words.entry + words.ipa_uk, word_groups (incl. v2 fields) and word_roots.
 // Runs the validator first and stops on any error. Words must already exist (content/scripts/seed-s3.mjs --only words).
 // Usage: node content/scripts/word-groups/seed.mjs [--cloud]
 // Keys: CONTENT_SUPABASE_URL / CONTENT_SUPABASE_SERVICE_ROLE_KEY (CLOUD_… with --cloud) from the environment or apps/web/.env.local.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { CEFR_ORDER, ORIGINAL, groupId, root, wordId } from "./lib.mjs";
+import { CEFR_ORDER, ORIGINAL, groupId, root, rootId, wordId } from "./lib.mjs";
 import { loadAll, validate } from "./validate.mjs";
 
 const input = loadAll();
@@ -48,7 +48,7 @@ if (missing.length) throw new Error(`Not in the words table yet (run seed-s3.mjs
 // lemma/pos/cefr are sent only to satisfy NOT NULL on the insert path; existing rows keep every other column.
 await upsert("words", entries.map((e, i) => {
   const { lemma, pos, cefr, ...entry } = e;
-  return { id: ids[i], version: 1, lemma, pos, cefr, ipa_uk: e.ipa_uk, entry };
+  return { id: ids[i], version: 1, lemma, pos, cefr, ipa_uk: e.ipa_uk, entry, is_ready: true };
 }));
 
 // ---- Groups: A2 → B1 → …, topics interleaved within a level (round robin in order of first appearance) ----
@@ -64,4 +64,17 @@ await upsert("word_groups", ordered.map((g, i) => ({
   id: groupId(g.slug), version: 1, program: "ielts", slug: g.slug, title_en: g.title_en, title_vi: g.title_vi, cefr: g.cefr, topic: g.topic,
   sort_order: i, word_ids: g.words.map((k) => wordId(...k.split(":"))), passage_en: g.passage_en, passage_vi: g.passage_vi,
   contrast: g.contrast ?? null, ...ORIGINAL,
+  // v2 (null for legacy groups)
+  type: g.type ?? null, hook_vi: g.hook_vi ?? null, link_vi: g.link_vi ?? null, diagram: g.diagram ?? null, exercises: g.exercises ?? null,
+  minutes: g.minutes ?? null, root_slug: g.root ?? null, root_part: g.part ?? null,
 })));
+
+// ---- Roots: ordered by level, then by file order ----
+const roots = (input.roots ?? []).map((x) => x.value);
+if (roots.length) {
+  const sorted = [...roots].sort((a, b) => CEFR_ORDER.indexOf(a.cefr) - CEFR_ORDER.indexOf(b.cefr));
+  await upsert("word_roots", sorted.map((r, i) => ({
+    id: rootId(r.id), version: 1, program: "ielts", slug: r.id, form: r.form, alt: r.alt, forms: r.forms, meaning_vi: r.meaning_vi, cefr: r.cefr,
+    origin_note_vi: r.origin_note_vi, sort_order: i, word_ids: r.table.map((k) => wordId(...k.split(":"))), affixes: r.affixes, ...ORIGINAL,
+  })));
+}
