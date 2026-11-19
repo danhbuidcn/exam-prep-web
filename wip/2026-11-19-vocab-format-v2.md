@@ -18,7 +18,7 @@ Owner (2026-11-19): mockup ok; "tự bổ sung đầy đủ dữ liệu full và
 - [x] Migration content mới (timestamp mới, không sửa migration cũ) cho trường v2 + bảng roots; cập nhật `docs/specs/architecture/db-content.md`
 - [x] validate.mjs + test: kiểm tra trường v2 (đáp án nằm trong lựa chọn, câu fill có `___`, từ nhóm có trong đoạn văn, gốc tô màu khớp parts…); seed.mjs nạp trường v2
 - [ ] Thêm từ B2: lấy từ CEFR-J Wordlist (kiểm tra giấy phép, ghi nguồn + ghi công trong `content/vocab/README.md`); không dùng được → tự chọn danh sách B2 chủ đề IELTS, ghi rõ
-- [ ] Viết lại 10 nhóm lô thử theo v2 (để worker giao diện có dữ liệu thật)
+- [x] Viết lại 10 nhóm lô thử theo v2 (để worker giao diện có dữ liệu thật)
 - [ ] `content/vocab/batches/plan-v2.md`: danh sách ~400 nhóm (slug, loại, cấp, chủ đề, 6–8 từ `lemma:pos`), không trùng từ, trộn đủ 5 loại, có ~15 gốc từ hay gặp trong IELTS. Đánh dấu **đợt 1** (~200 nhóm, ra sản phẩm trước) chia 4 phần: `a2` 50 · `b1a` 50 · `b1b` 50 · `b2` 50; còn lại = **đợt 2**
 - [ ] `node content/scripts/word-groups/validate.mjs` xanh, test xanh; commit
 
