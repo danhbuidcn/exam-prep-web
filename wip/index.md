@@ -4,10 +4,11 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-19 | Ra sản phẩm sớm: định dạng nội dung v2 → 4 lô nội dung đợt 1 (~200 nhóm) · code Đường học F11 · code Từ vựng F9 · hoàn tất S4 → tích hợp + release PROD | 🔄 coord-run đang chạy | [format-v2](2026-11-19-vocab-format-v2.md) · nội dung [a2](2026-11-19-vocab-content-a2.md) [b1a](2026-11-19-vocab-content-b1a.md) [b1b](2026-11-19-vocab-content-b1b.md) [b2](2026-11-19-vocab-content-b2.md) · [F11](2026-11-19-code-road-f11.md) · [F9](2026-11-19-code-vocab-f9.md) · [S4](2026-11-19-s4-finish.md) · [release](2026-11-19-integrate-release.md) |
 | 2026-11-19 | Từ vựng: trang chủ 2 cột như Lộ trình, khối Hôm nay nổi bật, gom Sắp có | ✅ mockup xong, chờ owner xem | [2026-11-19-vocab-home-focus.md](2026-11-19-vocab-home-focus.md) |
 | 2026-11-18 | Mockup toàn project (S1–S6) + Từ vựng mới theo nhóm (ý tưởng video reel) → review → sửa | ✅ xong, đã merge main (413 màn, Critical/Major đã sửa); chưa push, chờ owner xem | [foundation](2026-11-18-mockup-foundation.md) · [research](2026-11-18-vocab-reel-research.md) · [modules](2026-11-18-mockup-modules.md) · [vocab](2026-11-18-mockup-vocab.md) · [review](2026-11-18-mockup-review.md) · [fixes](2026-11-18-mockup-review-fixes.md) |
 | 2026-11-18 | Đường học: Bước không gắn ngày, xong bước mới mở bước sau + gom repo | 🔄 mockup xong, chờ owner xem | [2026-11-18-road-daily-step.md](2026-11-18-road-daily-step.md) |
-| 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 2: mockup | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |
+| 2026-11-15 | Plan tổng: Đường học + Từ vựng nhóm + Viết/Nói (plan → mockup → code) | 🔄 giai đoạn 3: code (xem dòng 2026-11-19) | [2026-11-15-learning-road-plan.md](2026-11-15-learning-road-plan.md) |
 | 2026-11-15 | Từ vựng: mục từ kiểu từ điển + học theo nhóm (F9) | 🔄 lô thử xong (10 nhóm), đã merge main; giao diện + nội dung đủ: xem 2026-11-19 | [2026-11-15-vocab-word-groups.md](2026-11-15-vocab-word-groups.md) |
 | 2026-11-15 | Đường học kiểu bản đồ màn chơi (F11) + release để bắt đầu học | 🔄 mockup F11 xong, chờ owner xem | [2026-11-15-road-candy.md](2026-11-15-road-candy.md) |
 | 2026-11-15 | Bỏ file trạng thái worker khỏi git (.gitignore) | ✅ xong | [2026-11-15-gitignore-worker-state.md](2026-11-15-gitignore-worker-state.md) |
