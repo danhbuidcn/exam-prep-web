@@ -1,5 +1,7 @@
 "use client";
 
+import { RoadFinish } from "@/components/road/road-finish";
+import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -35,7 +37,7 @@ const SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5"];
 const REPLAYS: ReplaySetting[] = ["0", "1", "2", "3", "inf"];
 const GAPS: GapSetting[] = ["0.5", "1", "2", "3"];
 
-export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: DictationLesson; attempt: { id: string; index: number } | null; mode: DictationMode; locale: Locale }) {
+export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null }: { lesson: DictationLesson; attempt: { id: string; index: number } | null; mode: DictationMode; locale: Locale; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const title = lessonTitle(lesson, locale);
@@ -254,12 +256,12 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
       label={tr("dictation.mode")}
       value={mode}
       options={[["full", tr("dictation.modeFull")], ["blanks", tr("dictation.modeBlanks")]]}
-      onChange={(m) => m !== mode && leave(`/ielts/dictation/${lesson.id}?mode=${m}`)}
+      onChange={(m) => m !== mode && leave(withRoadNode(`/ielts/dictation/${lesson.id}?mode=${m}`, roadNode))}
     />
   );
   const header = (
     <TakeHeader
-      exit={{ label: tr("dictation.back"), onClick: () => leave("/ielts/dictation") }}
+      exit={roadNode ? { label: tr("road.exit"), onClick: () => leave(ROAD_HREF) } : { label: tr("dictation.back"), onClick: () => leave("/ielts/dictation") }}
       title={title}
       below={
         <>
@@ -311,10 +313,11 @@ export function DictationRunner({ lesson, attempt, mode, locale }: { lesson: Dic
             )}
             <div className="flex flex-wrap justify-center gap-2">
               <Button variant="card" size="form" disabled={pending} onClick={redo}>{tr("dictation.redo")}</Button>
-              {lesson.nextId && (
+              {lesson.nextId && !roadNode && (
                 <Button size="form" className="font-bold" nativeButton={false} render={<Link href={`/ielts/dictation/${lesson.nextId}?mode=${mode}`} />}>{tr("dictation.nextLesson")}</Button>
               )}
             </div>
+            {roadNode && <RoadFinish node={roadNode} locale={locale} title={title} className="border-t pt-4" />}
           </section>
         </main>
       </div>

@@ -12,7 +12,7 @@ import { NavIcon } from "./nav-icon";
 import { LinkPending } from "./link-pending";
 import { AccountMenuLinks, ProgressStats, UserIdentity } from "./sidebar-footer";
 
-const TAB_KEYS = ["dashboard", "plan", "mock-tests", "vocab"];
+const TAB_KEYS = ["plan", "dashboard", "mock-tests", "vocab"];
 const GROUPS = [
   ["learn", "groupLearn"],
   ["practice", "groupPractice"],

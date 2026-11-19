@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { RoadFinish } from "@/components/road/road-finish";
+import { roadNodeOf } from "@/components/road/road-node";
 import { BackLink, PageHead, btnOutline, btnPrimary, card, type CheckResult } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { fill } from "@/lib/format";
@@ -9,8 +11,10 @@ import { cn } from "@/lib/utils";
 
 const dotClass = (d: boolean | null) => (d === true ? "bg-success" : d === false ? "bg-warning" : "bg-muted-foreground/30");
 
-export default async function GrammarCheckResultPage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
-  const { id } = await searchParams;
+export default async function GrammarCheckResultPage({ searchParams }: { searchParams: Promise<{ id?: string; from?: string; node?: string }> }) {
+  const query = await searchParams;
+  const { id } = query;
+  const roadNode = roadNodeOf(query);
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [locale, r] = await Promise.all([getLocale(), getOr404<CheckResult>(`/ielts/grammar/check/${id}`)]);
   const tr = (key: string) => t(locale, key);
@@ -31,6 +35,11 @@ export default async function GrammarCheckResultPage({ searchParams }: { searchP
 
   return (
     <div className="space-y-3">
+      {roadNode && (
+        <section className={cn(card, "p-4 sm:px-5")}>
+          <RoadFinish node={roadNode} locale={locale} title={tr("road.kind.grammar_check")} />
+        </section>
+      )}
       <PageHead title={tr("grammar.map")} action={<Link href="/ielts/grammar/check/run?restart=1" className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>{tr("grammar.redo")}</Link>} />
       <BackLink href="/ielts/grammar" label={tr("grammar.title")} />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">

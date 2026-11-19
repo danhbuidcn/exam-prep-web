@@ -78,7 +78,7 @@ export default async function PlanReadyPage() {
         {daily.length > 0 && <p className="text-sm text-muted-foreground">{fill(t(locale, "ready.daily"), { list: daily.join(" · ") })}</p>}
       </section>
       <div className="flex flex-wrap justify-end gap-2">
-        <Link href="/ielts/dashboard" className={btnOutline}>
+        <Link href="/ielts/plan" className={btnOutline}>
           {t(locale, "ready.skip")}
         </Link>
         <Link href="/ielts/diagnostic" className={btnPrimary}>

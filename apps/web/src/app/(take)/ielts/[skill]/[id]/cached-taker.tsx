@@ -9,7 +9,7 @@ import { getAttemptTestAction } from "./actions";
 import { Taker, type ExamInfo } from "./taker";
 
 /** Keeps the answer-free test in the browser: the 2nd time it opens at once, then a background fetch refreshes the copy. */
-export function CachedTaker({ attempt, locale, exam, skill }: { attempt: AttemptRow; locale: Locale; exam?: ExamInfo; skill?: string }) {
+export function CachedTaker({ attempt, locale, exam, skill, roadNode }: { attempt: AttemptRow; locale: Locale; exam?: ExamInfo; skill?: string; roadNode?: string | null }) {
   // With instant feedback the API sends answers: never cache that copy, never show a cached one.
   const reveal = attempt.feedback_mode === "instant" && attempt.mode !== "exam";
   const [test, setTest] = useState<TestRow | null>(null);
@@ -33,7 +33,7 @@ export function CachedTaker({ attempt, locale, exam, skill }: { attempt: Attempt
   }, [attempt.id, attempt.test_ref, attempt.content_version, reveal]);
 
   if (test && skill && test.skill !== skill) return <p className="p-6 text-sm text-muted-foreground">{t(locale, "vocab.loadError")}</p>;
-  if (test) return <Taker attempt={attempt} test={test} locale={locale} exam={exam} />;
+  if (test) return <Taker attempt={attempt} test={test} locale={locale} exam={exam} roadNode={roadNode} />;
   if (!failed) return <TakeSkeleton />;
   return <p className="flex min-h-screen items-center justify-center p-6 text-sm text-muted-foreground">{t(locale, "vocab.loadError")}</p>;
 }

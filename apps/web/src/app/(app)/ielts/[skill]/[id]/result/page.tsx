@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cefrForBand, describeBand } from "@exam-prep/core/src/scoring";
 import type { TestQuestion } from "@exam-prep/shared";
+import { RoadFinish } from "@/components/road/road-finish";
+import { roadNodeOf } from "@/components/road/road-node";
 import { Button } from "@/components/ui/button";
 import { getIeltsResult, getProfile } from "@/lib/api";
 import { clock, fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-type Search = { attempt?: string; filter?: string; part?: string; timeup?: string };
+type Search = { attempt?: string; filter?: string; part?: string; timeup?: string; from?: string; node?: string };
 
 const DESC_KEY = {
   expert: "ieltsDescExpert", very_good: "ieltsDescVeryGood", good: "ieltsDescGood", competent: "ieltsDescCompetent",
@@ -30,6 +32,7 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
   }
 
   const { attempt, test, parts, questions } = result;
+  const roadNode = roadNodeOf(query);
   const full = attempt.parts.length === 0;
   const onlyWrong = query.filter === "wrong";
   const partFilter = Number(query.part) || null;
@@ -37,7 +40,7 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
   const xp = attempt.band_pending ? 0 : XP[skill][full ? "full" : "drill"];
   const band = attempt.band;
   const hrefWith = (over: Partial<Search>) => {
-    const next = new URLSearchParams({ attempt: attempt.id, ...(onlyWrong ? { filter: "wrong" } : {}), ...(partFilter ? { part: String(partFilter) } : {}) });
+    const next = new URLSearchParams({ attempt: attempt.id, ...(roadNode ? { from: "road", node: roadNode } : {}), ...(onlyWrong ? { filter: "wrong" } : {}), ...(partFilter ? { part: String(partFilter) } : {}) });
     for (const [k, v] of Object.entries(over)) {
       if (v) next.set(k, v);
       else next.delete(k);
@@ -77,10 +80,17 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
             ))}
           </ul>
         )}
-        <div className="flex flex-wrap justify-center gap-2 pt-2">
-          <Button variant="outline" render={<Link href="/ielts/mock-tests" />}>{tr("ieltsBackToList")}</Button>
-          <Button render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
-        </div>
+        {roadNode ? (
+          <div className="flex flex-col items-center gap-3 pt-2">
+            <RoadFinish node={roadNode} locale={locale} title={test.title} />
+            <Button variant="outline" render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <Button variant="outline" render={<Link href="/ielts/mock-tests" />}>{tr("ieltsBackToList")}</Button>
+            <Button render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
+          </div>
+        )}
       </section>
 
       <section className="space-y-4">

@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { RoadFinish } from "@/components/road/road-finish";
+import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";
 import { TakeHeader } from "@/components/take/take-header";
 import { cn } from "@/lib/utils";
@@ -21,7 +23,7 @@ const LETTERS = "ABCD";
  * typo → one retry, result panel, then a summary x/N with the answer review.
  */
 export function PracticeRunner({
-  locale, explainLang, mode, title, exitHref, items, prior, nextHref,
+  locale, explainLang, mode, title, exitHref, items, prior, nextHref, roadNode = null,
 }: {
   locale: Locale;
   explainLang: Lang;
@@ -32,6 +34,8 @@ export function PracticeRunner({
   /** Answers saved earlier (lesson mode): exercise id → "+answer" / "-answer". */
   prior: Record<string, string>;
   nextHref: string | null;
+  /** Opened from the learning road (`?from=road&node=…`): the summary saves the item and leads back to the road. */
+  roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
   const N = items.length;
@@ -130,7 +134,7 @@ export function PracticeRunner({
 
   const header = (
     <TakeHeader
-      exit={{ label: tr("grammar.exit"), href: exitHref }}
+      exit={roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grammar.exit"), href: exitHref }}
       title={title}
       below={
         <QuestionStrip
@@ -163,7 +167,7 @@ export function PracticeRunner({
             )}
             <div className="flex flex-wrap justify-end gap-2 max-sm:[&>*]:flex-1">
               {N > 0 && <button type="button" aria-expanded={review} onClick={() => setReview(!review)} className={btnOutline}>{tr("grammar.review")}</button>}
-              {mode === "mistakes" ? (
+              {roadNode && mode === "lesson" ? null : mode === "mistakes" ? (
                 <Link href="/ielts/grammar/mistakes" className={btnPrimary}>{tr("grammar.backToMistakes")}</Link>
               ) : nextHref ? (
                 <Link href={nextHref} className={btnPrimary}>{tr("grammar.nextLesson")}</Link>
@@ -171,6 +175,7 @@ export function PracticeRunner({
                 <Link href="/ielts/grammar" className={btnPrimary}>{tr("grammar.backToGrammar")}</Link>
               )}
             </div>
+            {roadNode && mode === "lesson" && N > 0 && <RoadFinish node={roadNode} locale={locale} title={title} className="border-t pt-4" />}
             {review && N > 0 && (
               <ul className="divide-y border-t">
                 {items.map(({ exercise: x }) => {

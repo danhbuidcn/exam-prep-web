@@ -110,7 +110,7 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
   const toggleFlag = (id: string) => setAnswers((cur) => ({ ...cur, [id]: { ...cur[id], flagged: !cur[id]?.flagged } }));
 
   const header = (
-    <TakeHeader exit={{ label: tr("diag.exit"), href: "/ielts/dashboard" }} title={tr("diag.title")}>
+    <TakeHeader exit={{ label: tr("diag.exit"), href: "/ielts/plan" }} title={tr("diag.title")}>
       {testlet && !outcome && (
         <span className="text-sm font-semibold" data-testid="testlet-label">
           {fill(tr("diag.testlet"), { skill: tr(`skill.${SKILL_CODE[testlet.skill]}`), n: testlet.index })}

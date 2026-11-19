@@ -41,8 +41,8 @@ type MenuDef = readonly [key: string, label: string, icon: string, group: NavGro
 /** The menu: 8 items for IELTS, 7 for TOEIC. Each item with `tabs` gathers several existing routes (UX review 2026-11-10). */
 const MENU_DEFS: Record<Program, MenuDef[]> = {
   ielts: [
-    ["dashboard", "nav.dashboard", "LayoutDashboard", "learn", ["dashboard", "stats"]],
     ["plan", "nav.plan", "Route", "learn"],
+    ["dashboard", "nav.dashboard", "LayoutDashboard", "learn", ["dashboard", "stats"]],
     ["vocab", "nav.vocab", "Languages", "learn"],
     ["grammar", "nav.grammar", "SpellCheck", "learn", ["grammar", "lessons"]],
     ["mock-tests", "nav.mock-tests", "FileCheck", "practice", undefined, ["exam", "impromptu", "listening", "reading", "writing", "speaking"]],

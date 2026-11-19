@@ -1,5 +1,6 @@
 "use client";
 
+import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
@@ -21,7 +22,7 @@ const filled = (q: TestQuestion, a?: AttemptAnswer) =>
 
 export type ExamInfo = { parentId: string; number: number; count: number };
 
-export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; test: TestRow; locale: Locale; exam?: ExamInfo }) {
+export function Taker({ attempt, test, locale, exam, roadNode = null }: { attempt: AttemptRow; test: TestRow; locale: Locale; exam?: ExamInfo; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const storageKey = `attempt:${attempt.id}`;
@@ -116,9 +117,9 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
           return;
         }
         try { localStorage.removeItem(storageKey); } catch {}
-        router.push(exam ? `/ielts/exam/run/${exam.parentId}` : `/ielts/${skill}/${test.id}/result?attempt=${attempt.id}${auto ? "&timeup=1" : ""}`);
+        router.push(exam ? `/ielts/exam/run/${exam.parentId}` : withRoadNode(`/ielts/${skill}/${test.id}/result?attempt=${attempt.id}${auto ? "&timeup=1" : ""}`, roadNode));
       }),
-    [answers, attempt.id, elapsed, exam, router, skill, storageKey, test.id],
+    [answers, attempt.id, elapsed, exam, roadNode, router, skill, storageKey, test.id],
   );
 
   useEffect(() => {
@@ -227,7 +228,7 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
     <div className="flex min-h-screen flex-col">
       <TakeHeader
         tone={exam ? "exam" : "default"}
-        exit={{ label: tr("ieltsExit"), onClick: () => (exam ? run(async () => { await sync(); router.push("/ielts/exam"); }) : setDialog("exit")) }}
+        exit={{ label: roadNode ? tr("road.exit") : tr("ieltsExit"), onClick: () => (exam ? run(async () => { await sync(); router.push("/ielts/exam"); }) : setDialog("exit")) }}
         title={test.title}
         titleClassName="hidden max-w-48 2xl:block"
         surfaceClassName="bg-background/95 backdrop-blur"
@@ -405,7 +406,7 @@ export function Taker({ attempt, test, locale, exam }: { attempt: AttemptRow; te
         confirmLabel={tr("ieltsLeave")}
         danger
         pending={pending}
-        onConfirm={() => run(async () => { await sync(); router.push("/ielts/mock-tests"); })}
+        onConfirm={() => run(async () => { await sync(); router.push(roadNode ? ROAD_HREF : "/ielts/mock-tests"); })}
       />
     </div>
   );

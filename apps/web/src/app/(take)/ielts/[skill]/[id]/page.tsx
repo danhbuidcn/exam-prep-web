@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import { getProfile, startIeltsAttempt } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
+import { roadNodeOf } from "@/components/road/road-node";
 import { CachedTaker } from "./cached-taker";
 
-type Search = { parts?: string; feedback?: string };
+type Search = { parts?: string; feedback?: string; from?: string; node?: string };
 
 export default async function TakeTestPage({
   params,
@@ -30,5 +31,5 @@ export default async function TakeTestPage({
     getProfile(),
   ]);
   if (attempt.skill && attempt.skill !== skill) notFound();
-  return <CachedTaker key={attempt.id} attempt={attempt} locale={toLocale(profile.locale)} skill={skill} />;
+  return <CachedTaker key={attempt.id} attempt={attempt} locale={toLocale(profile.locale)} skill={skill} roadNode={roadNodeOf(query)} />;
 }

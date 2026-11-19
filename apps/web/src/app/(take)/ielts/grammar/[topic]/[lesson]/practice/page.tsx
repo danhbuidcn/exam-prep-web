@@ -1,14 +1,16 @@
 import { PracticeRunner } from "@/components/grammar/practice-runner";
 import { lessonHref, type Exercise, type Lesson, type Mistake } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
+import { roadNodeOf } from "@/components/road/road-node";
 import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t } from "@/lib/i18n";
 
-export default async function GrammarPracticePage({ params, searchParams }: { params: Promise<{ topic: string; lesson: string }>; searchParams: Promise<{ mistakes?: string }> }) {
+export default async function GrammarPracticePage({ params, searchParams }: { params: Promise<{ topic: string; lesson: string }>; searchParams: Promise<{ mistakes?: string; from?: string; node?: string }> }) {
   const [{ topic, lesson: slug }, query] = await Promise.all([params, searchParams]);
   const base = `/ielts/grammar/${encodeURIComponent(topic)}/${encodeURIComponent(slug)}`;
   const [locale, lesson] = await Promise.all([getLocale(), getOr404<Lesson>(`/ielts/grammar/lessons/${encodeURIComponent(topic)}/${encodeURIComponent(slug)}`)]);
+  const roadNode = roadNodeOf(query);
   const title = lesson.topic ? `${lesson.topic.name_en} · ${fill(t(locale, "grammar.lessonN"), { n: lesson.slug })}` : lesson.name_en;
   const explainLang = lesson.explainLang === "en" ? "en" : "vi";
 
@@ -43,6 +45,7 @@ export default async function GrammarPracticePage({ params, searchParams }: { pa
       items={exercises.map((exercise) => ({ lessonId: lesson.id, exercise }))}
       prior={lesson.progress.answers}
       nextHref={nextHref}
+      roadNode={roadNode}
     />
   );
 }

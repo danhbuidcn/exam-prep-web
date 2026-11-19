@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { TakeHeader } from "@/components/take/take-header";
 import { cn } from "@/lib/utils";
 import { btnOutline, btnPrimary, card, type CheckState } from "./shared";
@@ -13,22 +14,22 @@ import { btnOutline, btnPrimary, card, type CheckState } from "./shared";
 const LETTERS = "ABCD";
 
 /** Gap check (F5): tier strip, one A–D question per lesson, "Tôi không biết", tier done → continue or stop. No right/wrong shown. */
-export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale; initial: CheckState; clearRestart: boolean }) {
+export function CheckRunner({ locale, initial, clearRestart, roadNode = null }: { locale: Locale; initial: CheckState; clearRestart: boolean; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const [state, setState] = useState(initial);
   const [choice, setChoice] = useState<number | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const resultHref = `/ielts/grammar/check/result?id=${state.id}`;
+  const resultHref = withRoadNode(`/ielts/grammar/check/result?id=${state.id}`, roadNode);
 
   // The result page opens after the last answer: have it ready.
   useEffect(() => router.prefetch(resultHref), [router, resultHref]);
 
   // Reloading must not restart again.
   useEffect(() => {
-    if (clearRestart) router.replace("/ielts/grammar/check/run");
-  }, [clearRestart, router]);
+    if (clearRestart) router.replace(withRoadNode("/ielts/grammar/check/run", roadNode));
+  }, [clearRestart, roadNode, router]);
 
   const N = state.questions.length;
   const q = state.tierDone ? null : state.questions[state.answered];
@@ -100,7 +101,7 @@ export function CheckRunner({ locale, initial, clearRestart }: { locale: Locale;
   return (
     <div className="flex min-h-screen flex-col">
       <TakeHeader
-        exit={{ label: tr("grammar.exit"), href: "/ielts/grammar/check" }}
+        exit={roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grammar.exit"), href: "/ielts/grammar/check" }}
         title={tr("grammar.findGaps")}
         below={
           <div className="flex gap-1 border-t overflow-x-auto px-3 py-2 sm:px-6" aria-label={tr("grammar.tiers")}>
