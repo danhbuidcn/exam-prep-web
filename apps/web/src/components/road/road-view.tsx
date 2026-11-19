@@ -89,8 +89,8 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     } else {
       toast(fill(t(locale, "road.toastItem"), { item: info.itemTitle }), { description: fill(t(locale, "road.toastItemBody"), { step: name, x: info.stepDone, y: info.stepTotal }) });
     }
-    const clear = setTimeout(() => setJust(null), 2600);
-    return () => clearTimeout(clear);
+    // Not cleared on unmount: React StrictMode runs this effect twice in development, and the stored note is read only once.
+    setTimeout(() => setJust(null), 2600);
     // Runs once per visit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

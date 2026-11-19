@@ -87,3 +87,10 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 ## Không làm
 
 - Mở bước sau khi chưa xong bước hiện tại (vẫn học tự do được qua các tab khác), sao, nhân vật/hoạt hình phức tạp, âm thanh.
+
+## Đã code (2026-11-19)
+
+- Đường sinh bằng code từ mẫu (`packages/core/src/road/curriculum.ts`); DB chỉ lưu tiến độ: bảng `road_item_progress` + `ielts_profiles.road_start_unit`. Chặng bắt đầu theo tầng của band: Tiền IELTS 1 · Nền tảng 3 · Định dạng 13 · Chính xác 29; chặng trước đó coi là đã xong.
+- Chuỗi ngày tính từ `done_at` của mục đã xong (giờ người học). Kiểm tra đầu vào (`diag`) không tính vào chuỗi ngày.
+- API thêm `POST /ielts/road/items/:key/done` (màn kết quả gọi) và `POST /ielts/road/skip-diagnostic`; `GET /ielts/road` trả thêm `header.last7`, `header.weekday`, `header.bands`, `header.targets`, `diagnostic`.
+- Ảnh chụp bản code: `docs/reviews/2026-11-19-road-f11/`; test trình duyệt: `tools/road-e2e.mjs`.
