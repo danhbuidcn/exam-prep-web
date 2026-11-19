@@ -82,8 +82,10 @@ export function WritingScreen({ data, locale }: { data: WritingTaking; locale: L
     try {
       let at = "";
       for (const k of tasks) {
-        const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, { task: k, text: textsRef.current[k] ?? "", elapsedSeconds: elapsedRef.current });
-        dirty.current.delete(k);
+        const sent = textsRef.current[k] ?? "";
+        const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, { task: k, text: sent, elapsedSeconds: elapsedRef.current });
+        // Typing during the request keeps the task dirty, so the next save still sends it.
+        if ((textsRef.current[k] ?? "") === sent) dirty.current.delete(k);
         at = res.savedAt;
       }
       setSave({ state: "saved", at });
