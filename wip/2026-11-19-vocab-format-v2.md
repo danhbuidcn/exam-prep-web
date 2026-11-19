@@ -12,8 +12,9 @@ Owner (2026-11-19): mockup ok; "tự bổ sung đầy đủ dữ liệu full và
 - 4 worker nội dung chạy song song SAU việc này, mỗi worker chỉ đọc danh sách của mình → danh sách phải chia sẵn, không trùng từ.
 
 ## Plan
-- [ ] Đọc định dạng cũ, script, lô thử, dữ liệu mẫu trong `s3-vocab.js`
-- [ ] Định dạng v2 (`word-groups-format.md`): thêm `type`, `hook_vi`, `link_vi`, `diagram` (theo loại), `exercises` (fill, coll, form, listen, recall; mỗi câu có đáp án + `why_vi`), entry thêm `parts`, `why_vi`, `memo_vi`; file `roots/*.jsonl` cho gốc từ (form, alt, nghĩa, bảng từ, tiền tố/hậu tố). Giữ tương thích: trường cũ vẫn dùng
+- [x] Đọc định dạng cũ, script, lô thử, dữ liệu mẫu trong `s3-vocab.js`
+  - Kết quả: migration cũ nằm ở `supabase-content/supabase/migrations/`. CEFR-J 1.5 trong `content/vocab/raw/` đã có sẵn 2.778 dòng B2 (cùng giấy phép, chỉ cần ghi nguồn) → không cần tải thêm. Mockup còn dùng từ C1 / họ từ không có trong CEFR-J → thêm `content/vocab/extra.jsonl` (từ bổ sung, ghi rõ nguồn). Nhóm collocation: `words` = danh từ chính trong bảng từ, cụm nằm ở `diagram`; dấu `[[cụm|lemma]]` cho phép cụm chứa dạng của lemma. Chốt: nhóm có `type` = v2 (kiểm đủ trường), không có `type` = nhóm cũ (kiểm như trước). Thêm kiểm tra danh sách `plan-v2.md` (`check-plan.mjs`) để 4 worker nội dung không trùng từ.
+- [x] Định dạng v2 (`word-groups-format.md`): thêm `type`, `hook_vi`, `link_vi`, `diagram` (theo loại), `exercises` (fill, coll, form, listen, recall; mỗi câu có đáp án + `why_vi`), entry thêm `parts`, `why_vi`, `memo_vi`; file `roots/*.jsonl` cho gốc từ (form, alt, nghĩa, bảng từ, tiền tố/hậu tố). Giữ tương thích: trường cũ vẫn dùng
 - [ ] Migration content mới (timestamp mới, không sửa migration cũ) cho trường v2 + bảng roots; cập nhật `docs/specs/architecture/db-content.md`
 - [ ] validate.mjs + test: kiểm tra trường v2 (đáp án nằm trong lựa chọn, câu fill có `___`, từ nhóm có trong đoạn văn, gốc tô màu khớp parts…); seed.mjs nạp trường v2
 - [ ] Thêm từ B2: lấy từ CEFR-J Wordlist (kiểm tra giấy phép, ghi nguồn + ghi công trong `content/vocab/README.md`); không dùng được → tự chọn danh sách B2 chủ đề IELTS, ghi rõ
