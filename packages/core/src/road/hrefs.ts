@@ -1,6 +1,6 @@
 // F11: `resolveRoadTarget` — where "Bắt đầu" of each item goes (deep links to the take screens, F11 table "Link sâu").
 import { listDictation } from "../study/dictation-service";
-import { grammarOverview } from "../study/grammar-service";
+import { nextGrammarLesson } from "../study/grammar-service";
 import { vocabToday } from "../study/vocab-service";
 import { readPartPool, readTypeStats } from "../plan/data";
 import { addDays } from "../plan/dates";
@@ -54,12 +54,11 @@ export async function resolveRoadTargets(
 
   const [due, grammar, dictations] = await Promise.all([
     wants("vocab_review") ? safely(() => vocabToday(ctx)) : null,
-    wants("grammar") ? safely(() => grammarOverview(ctx)) : null,
+    wants("grammar") ? safely(() => nextGrammarLesson(ctx)) : null,
     wants("dictation") ? safely(() => listDictation(ctx)) : null,
   ]);
 
-  const next = grammar?.next;
-  const grammarHref = next && "lessonSlug" in next ? `/ielts/grammar/${next.topicSlug}/${next.lessonSlug}/practice` : null;
+  const grammarHref = grammar ? `/ielts/grammar/${grammar.topicSlug}/${grammar.lessonSlug}/practice` : null;
   const dictation = dictations ? (dictations.find((d) => d.open) ?? dictations.find((d) => d.lastAccuracy == null) ?? dictations[0] ?? null) : null;
 
   const pools: Partial<Record<"reading" | "listening", PartCandidate[]>> = {};

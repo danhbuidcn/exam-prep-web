@@ -152,6 +152,18 @@ export async function grammarOverview(ctx: UserContext) {
   };
 }
 
+/** The lesson the learning road (F11) sends to: gaps found by the gap check first, else the first open lesson in study order. */
+export async function nextGrammarLesson(ctx: UserContext): Promise<{ topicSlug: string; lessonSlug: string } | null> {
+  const c = await grammarCatalog();
+  const [progress, lastCheck] = await Promise.all([myProgress(ctx), latestCheck(ctx, true)]);
+  const checked = checkResults(c, lastCheck);
+  const lessons = orderedLessons(c);
+  const done = (id: string) => Boolean(progress.get(id)?.completed_at);
+  const lesson = lessons.find((l) => checked.get(l.id) === false && !done(l.id)) ?? lessons.find((l) => !done(l.id));
+  const topic = lesson ? c.topics.find((t) => t.id === lesson.topic_id) : null;
+  return lesson && topic ? { topicSlug: topic.slug, lessonSlug: lesson.slug } : null;
+}
+
 // ---- Topic + lesson pages ----
 
 export async function grammarTopic(ctx: UserContext, slug: string) {
