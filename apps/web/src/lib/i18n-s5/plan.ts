@@ -1,6 +1,9 @@
+import { roadMessages } from "./road";
+
 // Texts of the S5 screens: placement check, plan ready, dashboard, study plan, statistics.
 export const planMessages = {
   vi: {
+    ...roadMessages.vi,
     "skill.r": "Đọc",
     "skill.l": "Nghe",
     "skill.w": "Viết",
@@ -198,6 +201,7 @@ export const planMessages = {
     "mt.activity": "Activity",
   },
   en: {
+    ...roadMessages.en,
     "skill.r": "Reading",
     "skill.l": "Listening",
     "skill.w": "Writing",

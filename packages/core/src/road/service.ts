@@ -3,7 +3,7 @@ import { ConflictError, NotFoundError } from "../errors";
 import { localDay } from "../progress/streak";
 import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../plan/band";
 import { readBandInput, readPlacement, readPlanProfile, type PlanProfile } from "../plan/data";
-import { addDays } from "../plan/dates";
+import { addDays, weekdayOf } from "../plan/dates";
 import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../user-context";
 import {
@@ -16,6 +16,7 @@ import {
   UNIT_TOPICS,
   milestoneOfUnit,
   parseItemKey,
+  stepOf,
   tierOfUnit,
   type StepType,
 } from "./curriculum";
@@ -51,6 +52,8 @@ export type RoadHeader = {
   todayDone: number;
   /** Today and the 6 days before it, oldest first: did the learner finish an item that day. */
   last7: boolean[];
+  /** Weekday of today, 0 = Monday … 6 = Sunday (labels of `last7`). */
+  weekday: number;
   bands: Record<SkillCode, number>;
   targets: Record<SkillCode, number>;
   name: string | null;
@@ -166,6 +169,7 @@ function header(loaded: Loaded, currentUnit: number, unitDone: number): RoadHead
     streak: streakOf(doneDays, today),
     todayDone: loaded.todayDone,
     last7: Array.from({ length: 7 }, (_, i) => doneDays.has(addDays(today, i - 6))),
+    weekday: weekdayOf(today),
     bands: { r: bands.r.band, l: bands.l.band, w: bands.w.band, s: bands.s.band },
     targets: profile.targets,
     name: profile.name,
@@ -201,14 +205,18 @@ export async function readRoadUnit(ctx: UserContext, unit: number): Promise<{ in
   return { index: unit, steps: await stepViews(ctx, loaded, unitSteps(unit, loaded.options)) };
 }
 
+const stepOfNo = (no: number) => stepOf(Math.ceil(no / STEPS_PER_UNIT), ((no - 1) % STEPS_PER_UNIT) + 1);
+
 export type RoadDoneResult = {
   key: string;
   stepNo: number;
+  stepType: StepType;
   stepDone: number;
   stepTotal: number;
   stepComplete: boolean;
   /** Number of the step this one opened (null when the step is not finished yet or it was the last). */
   openedStepNo: number | null;
+  openedStepType: StepType | null;
   unitComplete: boolean;
   /** First finished item of today → "Đạt mục tiêu hôm nay". */
   firstToday: boolean;
@@ -243,15 +251,18 @@ export async function markRoadItemDone(ctx: UserContext, key: string): Promise<R
   const step = unitSteps(unit, after).find((s) => s.step.index === stepIndex)!;
   const stepComplete = step.state === "done";
   const nextNo = currentStepNo(after);
+  const opened = stepComplete && !alreadyDone && nextNo <= UNITS * STEPS_PER_UNIT ? nextNo : null;
   const streakDays = new Set(loaded.doneDays);
   if (!alreadyDone && key !== DIAGNOSTIC_KEY) streakDays.add(loaded.today);
   return {
     key,
     stepNo: step.step.no,
+    stepType: step.step.type,
     stepDone: step.doneCount,
     stepTotal: step.total,
     stepComplete,
-    openedStepNo: stepComplete && !alreadyDone && nextNo <= UNITS * STEPS_PER_UNIT ? nextNo : null,
+    openedStepNo: opened,
+    openedStepType: opened ? stepOfNo(opened).type : null,
     unitComplete: stepComplete && step.step.index === STEPS_PER_UNIT,
     firstToday: !alreadyDone && key !== DIAGNOSTIC_KEY && loaded.todayDone === 0,
     alreadyDone,
