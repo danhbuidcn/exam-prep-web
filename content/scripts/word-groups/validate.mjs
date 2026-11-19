@@ -339,7 +339,9 @@ function checkGroupV2(g, { lemmas, entryByKey, rootById, say, warn }) {
     if (!Number.isInteger(x.answer) || x.answer < 0 || x.answer > 2) return sayx(`answer must be the index 0-2 of the correct option`);
     if (!viText(x.why_vi)) sayx(`why_vi missing or not Vietnamese`);
     const right = x.options[x.answer];
-    if (correctMustHaveGroupForm !== "none" && !hasGroupForm(right)) (correctMustHaveGroupForm === "error" ? sayx : (m) => warn(`exercises.${name}: ${m}`))(`correct option "${right}" has no group word`);
+    // The correct option, or the sentence it completes, must show a group word (a verb that completes "___ a decision" counts).
+    const completed = x.q.includes("___") ? x.q.replace("___", right) : right;
+    if (correctMustHaveGroupForm !== "none" && !hasGroupForm(completed)) (correctMustHaveGroupForm === "error" ? sayx : (m) => warn(`exercises.${name}: ${m}`))(`correct option "${right}" has no group word`);
     if (needBlank && x.q.includes("___") && x.options.some((o, i) => i !== x.answer && o.trim().toLowerCase() === right.trim().toLowerCase())) sayx(`a wrong option equals the correct one`);
   };
   choice("fill", ex.fill, { needBlank: true, correctMustHaveGroupForm: "error" });
