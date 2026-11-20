@@ -19,7 +19,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
           {root.alt && <span className="ml-3 text-3xl text-warning/70">{root.alt}</span>}
         </p>
         <p className="text-lg font-medium">{root.meaningVi}</p>
-        <p className="flex gap-4 text-xs text-muted-foreground">
+        <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>{tr("grp.r.legend")}:</span>
           <span><b className="text-warning">■</b> {tr("grp.d.legendRoot")}</span>
           <span><b className="text-skill-l">■</b> {tr("grp.d.legendAffix")}</span>
@@ -31,7 +31,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
         <h2 className="text-lg font-bold">{fill(tr("grp.r.table"), { n: root.words.length })}</h2>
         <ul className="grid gap-2 sm:grid-cols-2" data-testid="root-table">
           {root.words.map((w) => (
-            <li key={w.id}>
+            <li key={w.id} className="min-w-0">
               {w.hasEntry ? (
                 <Link href={`/ielts/vocab/word/${encodeURIComponent(w.lemma)}`} className="flex min-h-12 items-center gap-3 rounded-2xl border bg-card px-3.5 py-2 hover:bg-muted">
                   <ColoredWord lemma={w.lemma} parts={w.parts as Part[]} className="text-[17px]" />

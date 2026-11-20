@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { contentDb, hasContentDb } from "../content/client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import type { UserContext } from "../user-context";
-import { checkGroupSentence, completeGroup, getGroup, getRoot, getWordPage, listGroups, nextGroupSlug } from "./group-service";
+import { checkGroupSentence, completeGroup, getGroup, getRoot, getWordPage, listGroups, nextGroupSlug, vocabOverview } from "./group-service";
 import { startSession } from "./srs-service";
 import { listMyWords } from "./vocab-service";
 
@@ -103,5 +103,17 @@ describe.skipIf(!ready)("F9 word groups (local Supabase)", () => {
     expect(r.status).toBe("few");
     const two = await checkGroupSentence(ca, "b2-general-root-pend-hang", "The pending order was suspended.");
     expect(two.used.sort()).toEqual(["pending", "suspend"]);
+  });
+
+  it("overview counts due cards, the next 7 days, my words and today's tasks", async () => {
+    const empty = await vocabOverview(cb, "Asia/Ho_Chi_Minh");
+    expect(empty).toMatchObject({ due: 0, mine: { total: 0 }, todayDone: { review: false, group: false } });
+    expect(empty.upcoming).toHaveLength(7);
+    const o = await vocabOverview(ca, "Asia/Ho_Chi_Minh");
+    expect(o.mine.total).toBeGreaterThan(0);
+    expect(o.groups.done).toBeGreaterThanOrEqual(1);
+    expect(o.groups.total).toBeGreaterThanOrEqual(15);
+    expect(o.todayDone.group).toBe(true);
+    expect(o.upcoming.reduce((x, y) => x + y, 0)).toBeGreaterThan(0);
   });
 });

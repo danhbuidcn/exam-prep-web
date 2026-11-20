@@ -114,7 +114,8 @@ try {
         ok(await visible(page.getByText("Đã nối đủ")), "match completes");
         await next.click();
       } else if (["fill", "coll", "form", "recall"].includes(kind)) {
-        await page.getByRole("button", { name: right(ex[kind]), exact: true }).click();
+        const escaped = right(ex[kind]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        await page.getByRole("button", { name: new RegExp(`^(\\d\\s*)?${escaped}$`) }).click();
         ok(await visible(page.getByText("Đúng rồi")), `${kind}: right answer accepted`);
         await next.click();
       } else if (kind === "listen") {
@@ -168,12 +169,12 @@ try {
   await page.goto(`${base}/ielts/vocab?tab=review`);
   ok(await visible(page.getByText(/từ đến hạn/)), "words are due");
   await page.goto(`${base}/ielts/vocab/review?kind=review`);
-  let context = false;
+  let sawContext = false;
   for (let i = 0; i < 40; i++) {
     if (await page.getByRole("heading", { name: "Hoàn thành" }).count()) break;
     const nextButton = page.getByRole("button", { name: "Tiếp · Enter" });
     if (await page.getByTestId("context-sentence").count()) {
-      context = true;
+      sawContext = true;
       if (i < 3) await shot("review-session");
       await page.keyboard.press("1");
       await nextButton.waitFor();
@@ -199,7 +200,7 @@ try {
       await page.waitForTimeout(150);
     }
   }
-  ok(context, "recognition cards show the word in a context sentence");
+  ok(sawContext, "recognition cards show the word in a context sentence");
   ok(await visible(page.getByRole("heading", { name: "Hoàn thành" })), "review reaches the summary");
 
   // ── From the road ──────────────────────────────────────────────────────────────
