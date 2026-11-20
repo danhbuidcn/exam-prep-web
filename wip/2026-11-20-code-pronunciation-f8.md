@@ -13,7 +13,17 @@ Owner (2026-11-20): code luôn sau mockup. Spec + mockup đã chốt: [F8](../do
 - Chạy song song với F9 (Từ vựng) và code-road-tiers: không sửa file chung ngoài nav + i18n riêng.
 
 ## Mục: Code F8
-- [ ] Định dạng nội dung: `content/pronunciation/units/<chặng>.json` (chặng, bước, thẻ luật, câu theo 13 dạng), script kiểm tra (IPA hợp lệ, đáp án nằm trong lựa chọn, mỗi bước 8–10 câu) + spec định dạng ngắn trong `docs/specs/architecture/content.md`
+
+### Plan chi tiết (worker đọc code xong, 2026-11-20)
+- Nội dung: `content/pronunciation/units/unit-<n>.json`; kiểm bằng `node content/scripts/check-pronunciation.mjs`; audio `content/scripts/gen-pronunciation-audio.py` (Kokoro `bf_emma`, câu có `say_ipa` sinh từ phiên âm) → `content/seed/pronunciation-audio/<sha1>.mp3`; seed `content/scripts/seed-pronunciation.mjs` (upsert + tải audio lên bucket `audio/pronunciation/`).
+- Bước Ôn tập không viết câu trong file: server ghép lúc mở bài (sổ lỗi chặng trước, thiếu thì lấy câu Kiểm tra chặng trước).
+- Thêm bảng `pronunciation_attempts` (Cá nhân) để giữ đáp án lần đầu từng câu → server chấm và tính %, trình duyệt không gửi điểm.
+- Đọc to: tải audio lên `POST /ielts/pronunciation/attempts/:id/say` → whisper (như S4) → chấm ở server. Máy không có whisper → câu không tính vào tổng (không phạt).
+- Bảng 44 âm: dữ liệu tĩnh trong `packages/core/src/pronunciation/sounds.ts`; trang âm + trang luyện F3 để sau.
+- Không sửa `components/road/*`: chỉ dùng lại `road.css`, `RoadFinish`, `roadNodeOf`.
+
+- [x] Định dạng nội dung: `content/pronunciation/units/<chặng>.json` (chặng, bước, thẻ luật, câu theo 13 dạng), script kiểm tra (IPA hợp lệ, đáp án nằm trong lựa chọn, mỗi bước 8–10 câu) + spec định dạng ngắn trong `docs/specs/architecture/content.md`
+  - Kết quả: [pronunciation-format.mjs](../content/scripts/pronunciation-format.mjs) (luật, dùng chung cho seed + test), `node content/scripts/check-pronunciation.mjs` → `1 units, 58 items, 0 problems`; spec ở [content.md](../docs/specs/architecture/content.md#lộ-trình-phát-âm-f8). Script đếm lại số âm từ `ipa` cho dạng count.
 - [ ] DB: migration Nội dung (`pronunciation_units`, `pronunciation_steps`, `pronunciation_items`) + Cá nhân (`pronunciation_progress`, `pronunciation_mistakes`, RLS), db-types, seed
 - [ ] core + API: lộ trình, mở bước (≥ 80%), chấm 13 dạng ở server, sổ lỗi, Ôn tập đầu chặng, bước tiếp theo (có test)
 - [ ] Web: lộ trình, bài (thẻ luật → bài tập → kết quả), Bảng 44 âm (F3 chuyển route), giống mockup 390/768/1440 × sáng/tối
