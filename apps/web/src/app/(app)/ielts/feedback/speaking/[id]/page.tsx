@@ -6,6 +6,8 @@ import { sampleCards } from "@/components/ws/sample-cards";
 import { SpeakingDetail } from "@/components/ws/speaking-detail";
 import type { CardsView, SpeakingResultView } from "@/components/ws/types";
 import { card, chip, outlineBtn } from "@/components/ws/ws-header";
+import { RoadFinish } from "@/components/road/road-finish";
+import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
@@ -38,7 +40,7 @@ function Answers({ data, locale }: { data: SpeakingResultView; locale: Locale })
 }
 
 /** F5: Speaking result of one sitting (`?tab=fluency|pron|grammar`). */
-export default async function SpeakingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; clean?: string }> }) {
+export default async function SpeakingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; clean?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;
   const sample = id === "sample";
@@ -49,6 +51,7 @@ export default async function SpeakingResultPage({ params, searchParams }: { par
   ]);
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
+  const roadNode = sample ? null : roadNodeOf(query);
   const fb = data.feedback;
   const pending = ["grading", "quota", "nokey", "waiting_whisper"].includes(data.state);
   const cards = fb && !sample ? await callApi<CardsView>("GET", `/ielts/feedback/${fb.id}/cards`) : fb ? sampleCards("speaking", fb.result) : null;
@@ -64,6 +67,7 @@ export default async function SpeakingResultPage({ params, searchParams }: { par
         {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>}
       </div>
       <BackLink locale={locale} />
+      {roadNode && <RoadFinish node={roadNode} locale={locale} title={tr("road.kind.speaking")} className={card} />}
       {data.state === "done" && fb ? (
         <>
           <BandCard

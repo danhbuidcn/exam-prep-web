@@ -14,7 +14,9 @@ import {
   TIER_FIRST_UNIT,
   UNITS,
   UNIT_TOPICS,
+  grammarOfUnit,
   milestoneOfUnit,
+  questionTypeOfUnit,
   parseItemKey,
   stepOf,
   tierOfUnit,
@@ -35,7 +37,16 @@ export type RoadItem = {
   href: string | null;
 };
 export type RoadStep = { no: number; index: number; type: StepType; state: StepState; done: number; total: number; minutes: number; items: RoadItem[] };
-export type RoadUnit = { index: number; tier: Tier; topic: string; state: UnitState; stepsDone: number };
+export type RoadUnit = {
+  index: number;
+  tier: Tier;
+  topic: string;
+  state: UnitState;
+  stepsDone: number;
+  /** Focus of the unit: grammar slug (foundation, `road.grammar.<slug>`), main question type (format, `road.qtype.<slug>`). */
+  grammar: string | null;
+  questionType: { skill: "reading" | "listening"; slug: string } | null;
+};
 export type RoadMilestone = { m: number; band: number; unit: number; current: boolean };
 export type RoadHeader = {
   band: number;
@@ -124,7 +135,7 @@ const minutesOf = (steps: RoadStepState) => steps.step.items.reduce((sum, i) => 
 async function stepViews(ctx: UserContext, loaded: Loaded, states: RoadStepState[]): Promise<RoadStep[]> {
   const { options, bands, today, profile } = loaded;
   const open = states.filter((s) => s.state !== "locked");
-  const requests = open.flatMap((s) => s.step.items.map((i) => ({ key: i.key, kind: i.kind, skill: i.skill, minutes: i.minutes })));
+  const requests = open.flatMap((s) => s.step.items.map((i) => ({ key: i.key, kind: i.kind, skill: i.skill, minutes: i.minutes, unit: s.step.unit, questionType: i.questionType })));
   const targets = requests.length
     ? await resolveRoadTargets(ctx, requests, { today, module: profile.module, bands: { r: bands.r.band, l: bands.l.band, w: bands.w.band, s: bands.s.band } })
     : new Map();
@@ -141,7 +152,7 @@ async function stepViews(ctx: UserContext, loaded: Loaded, states: RoadStepState
         skill: def.skill,
         title: target?.title ?? null,
         minutes: def.minutes,
-        questionType: target?.questionType ?? null,
+        questionType: target?.questionType ?? def.questionType,
         done: unitDoneOf(options, s, key),
         href: s.state === "locked" || !target ? null : withRoad(target.href, key),
       };
@@ -186,7 +197,16 @@ export async function readRoad(ctx: UserContext): Promise<RoadView> {
   const units: RoadUnit[] = Array.from({ length: UNITS }, (_, i) => {
     const index = i + 1;
     const state = unitState(index, currentUnit);
-    return { index, tier: tierOfUnit(index), topic: UNIT_TOPICS[i], state, stepsDone: state === "past" ? STEPS_PER_UNIT : state === "current" ? unitDone : 0 };
+    const main = questionTypeOfUnit(index);
+    return {
+      index,
+      tier: tierOfUnit(index),
+      topic: UNIT_TOPICS[i],
+      state,
+      stepsDone: state === "past" ? STEPS_PER_UNIT : state === "current" ? unitDone : 0,
+      grammar: grammarOfUnit(index)?.slug ?? null,
+      questionType: main ? { skill: main.skill, slug: main.slug } : null,
+    };
   });
   const milestone = milestoneOfUnit(currentUnit);
   return {

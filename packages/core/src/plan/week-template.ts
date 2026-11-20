@@ -18,7 +18,14 @@ export type PlanKind =
   | "rewrite"
   | "collocation"
   | "weekly_check"
-  | "milestone_check";
+  | "milestone_check"
+  // Tiered road (F11 "Nội dung theo tầng") and the Pre-IELTS / Foundation weeks (F6).
+  | "writing_sentence"
+  | "writing_paragraph"
+  | "listening_graded"
+  | "reading_graded"
+  | "foundation_check"
+  | "question_type_lesson";
 
 export type TemplateTask = readonly [kind: PlanKind, minutes: number];
 

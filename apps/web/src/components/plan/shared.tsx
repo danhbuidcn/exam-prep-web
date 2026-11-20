@@ -52,6 +52,12 @@ const KIND_ICON: Record<PlanKind, LucideIcon> = {
   collocation: Languages,
   weekly_check: CalendarCheck,
   milestone_check: Trophy,
+  writing_sentence: PenLine,
+  writing_paragraph: PenLine,
+  listening_graded: Headphones,
+  reading_graded: BookOpen,
+  foundation_check: CalendarCheck,
+  question_type_lesson: BookOpen,
 };
 
 export const kindIcon = (kind: PlanKind) => KIND_ICON[kind] ?? BookOpen;

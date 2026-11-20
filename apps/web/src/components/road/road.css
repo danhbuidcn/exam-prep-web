@@ -80,6 +80,7 @@
 .road .k-r { --c:var(--skill-r); --on:var(--on-skill); }
 .road .k-w { --c:var(--skill-w); --on:var(--on-skill); }
 .road .k-s { --c:var(--skill-s); --on:var(--on-skill); }
+.road .k-n { --c:var(--skill-s); --on:var(--on-skill); }
 .road .k-p { --c:var(--primary); --on:var(--primary-foreground); }
 .road .k-a { --c:var(--amber); --on:var(--primary-foreground); }
 .road .rend { display:flex; justify-content:center; padding-top:8px; }

@@ -52,7 +52,7 @@ function fixture(): RoadView {
       targets: { r: 7, l: 7, w: 7, s: 7 },
       name: "A",
     },
-    units: Array.from({ length: 46 }, (_, i) => ({ index: i + 1, tier: i < 2 ? "pre" : "foundation", topic: topics[i % 3], state: i === 0 ? "current" : "future", stepsDone: i === 0 ? 1 : 0 })),
+    units: Array.from({ length: 46 }, (_, i) => ({ index: i + 1, tier: i < 2 ? "pre" : "foundation", topic: topics[i % 3], state: i === 0 ? "current" : "future", stepsDone: i === 0 ? 1 : 0, grammar: null, questionType: null })),
     current: { index: 1, steps },
     milestones: [12, 28, 37, 46].map((unit, i) => ({ m: i + 1, band: [5, 6, 6.5, 7][i], unit, current: i === 0 })),
     diagnostic: false,

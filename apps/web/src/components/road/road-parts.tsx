@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Award, BookOpen, Check, Flame, Headphones, Languages, Repeat, Search, SpellCheck, Star, Target, Trophy, X, type LucideIcon } from "lucide-react";
+import { AudioLines, Award, BookOpen, Check, Flag, Flame, Headphones, Languages, Mic, PenLine, Repeat, Search, SpellCheck, Star, Target, Trophy, X, type LucideIcon } from "lucide-react";
 import type { RoadHeader, RoadItem, RoadStep } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -19,14 +19,40 @@ const KIND_ICON: Record<string, LucideIcon> = {
   listening: Headphones,
   dictation: Headphones,
   weekly_check: Award,
+  foundation_check: Flag,
+  milestone_check: Trophy,
+  writing_t1: PenLine,
+  writing_t2: PenLine,
+  writing_sentence: PenLine,
+  writing_paragraph: PenLine,
+  speaking: Mic,
+  pronunciation: AudioLines,
+  listening_graded: Headphones,
+  reading_graded: BookOpen,
+  question_type_lesson: BookOpen,
 };
 
-/** Tone of an item: skill colour for Reading / Listening / Dictation, `k-a` for checks, else primary. */
+const TONE: Record<string, string> = {
+  reading: "k-r",
+  reading_graded: "k-r",
+  question_type_lesson: "k-r",
+  listening: "k-l",
+  listening_graded: "k-l",
+  dictation: "k-l",
+  writing_t1: "k-w",
+  writing_t2: "k-w",
+  writing_sentence: "k-w",
+  writing_paragraph: "k-w",
+  speaking: "k-s",
+  pronunciation: "k-n",
+  weekly_check: "k-a",
+  foundation_check: "k-a",
+  milestone_check: "k-a",
+};
+
+/** Tone of an item: skill colour (Reading, Listening, Writing, Speaking, pronunciation), `k-a` for checks, else primary. */
 export function itemTone(item: Pick<RoadItem, "kind">): string {
-  if (item.kind === "reading") return "k-r";
-  if (item.kind === "listening" || item.kind === "dictation") return "k-l";
-  if (item.kind === "weekly_check") return "k-a";
-  return "k-p";
+  return TONE[item.kind] ?? "k-p";
 }
 
 /** Segmented ring around the current step: one segment per item, filled = done. */

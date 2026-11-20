@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import type { SpeakingTaking } from "./types";
 import { levelBars, useRecorder, type Recording } from "./use-recorder";
 import { HeaderTabs, WsHeader, outlineBtn, primaryBtn } from "./ws-header";
+import { withRoadNode } from "@/components/road/road-node";
 
 const MAX: Record<number, number> = { 1: 30, 2: 120, 3: 60 };
 const mmss = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
@@ -26,11 +27,14 @@ export function SpeakingScreen({
   locale,
   exitHref,
   impromptu,
+  roadNode = null,
 }: {
   data: SpeakingTaking;
   locale: Locale;
   exitHref: string;
   impromptu?: ImpromptuOptions;
+  /** Opened from the road (`?from=road&node=`): exit says "‹ Lộ trình", the result marks the item. */
+  roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -88,14 +92,14 @@ export function SpeakingScreen({
     try {
       const res = await s4Action<{ xp: number }>("POST", `/ielts/speaking/attempts/${attemptId}/finish`);
       if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
-      router.push(`/ielts/feedback/speaking/${attemptId}`);
+      router.push(withRoadNode(`/ielts/feedback/speaking/${attemptId}`, roadNode));
     } catch {
       finished.current = false;
       setFinishing(false);
       toast.error(tr("s4.submitFailed"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attemptId, router]);
+  }, [attemptId, router, roadNode]);
 
   const goNext = useCallback(
     (doneNow: Set<number>) => {
@@ -160,7 +164,7 @@ export function SpeakingScreen({
   if (mic === "prompt" || mic === "denied" || mic === "unsupported") {
     return (
       <div className="min-h-screen">
-        <WsHeader exit={{ label: tr("s4.list"), href: exitHref }} title={impromptu ? tr("s4.impTitle") : tr("s4.speak")} />
+        <WsHeader exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), href: exitHref, wide: Boolean(roadNode) }} title={impromptu ? tr("s4.impTitle") : tr("s4.speak")} />
         <div className="mx-auto mt-10 max-w-md px-4">
           <div className="flex flex-col items-center gap-3 rounded-3xl border bg-card p-6 text-center">
             <span className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary-text"><Mic className="size-8" aria-hidden /></span>
@@ -192,7 +196,7 @@ export function SpeakingScreen({
 
   const header = (
     <WsHeader
-      exit={{ label: tr("s4.list"), onClick: () => setDialog("leave") }}
+      exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), onClick: () => setDialog("leave"), wide: Boolean(roadNode) }}
       title={impromptu ? tr("s4.impTitle") : tr("s4.speak")}
       below={
         q.part !== 2 ? (

@@ -164,6 +164,24 @@ export async function nextGrammarLesson(ctx: UserContext): Promise<{ topicSlug: 
   return lesson && topic ? { topicSlug: topic.slug, lessonSlug: lesson.slug } : null;
 }
 
+/**
+ * F11 foundation units: the first lesson not done of the first topic in `topicSlugs` that has lessons
+ * (all done → its first lesson, to practise again). No such topic → null (the caller falls back).
+ */
+export async function nextGrammarLessonIn(ctx: UserContext, topicSlugs: readonly string[]): Promise<{ topicSlug: string; lessonSlug: string } | null> {
+  const c = await grammarCatalog();
+  const lessons = orderedLessons(c);
+  const progress = await myProgress(ctx);
+  for (const slug of topicSlugs) {
+    const topic = c.topics.find((t) => t.slug === slug);
+    const own = topic ? lessons.filter((l) => l.topic_id === topic.id) : [];
+    if (!topic || !own.length) continue;
+    const lesson = own.find((l) => !progress.get(l.id)?.completed_at) ?? own[0];
+    return { topicSlug: topic.slug, lessonSlug: lesson.slug };
+  }
+  return null;
+}
+
 // ---- Topic + lesson pages ----
 
 export async function grammarTopic(ctx: UserContext, slug: string) {

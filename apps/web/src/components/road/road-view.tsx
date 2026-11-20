@@ -11,7 +11,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { loadRoadUnitAction, skipDiagnosticAction } from "./actions";
-import { stepName, TIER_CLASS, tierName, type TierCode } from "./helpers";
+import { stepName, TIER_CLASS, tierName, unitFocus, type TierCode } from "./helpers";
 import { ROAD_JUST_KEY } from "./road-node";
 import { Ring, StepBody } from "./road-parts";
 
@@ -281,9 +281,11 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
                 <ChevronLeft className="size-5" aria-hidden />
               </button>
               <button type="button" className="ubn-m" onClick={() => setPicker((p) => !p)} aria-expanded={picker} data-testid="unit-banner">
-                <small>{fill(t(locale, "road.unitTag"), { n: unit, tier: tierName(locale, tier) })}</small>
+                {/* Format units name their main question type on top and the tier at the bottom (F11). */}
+                <small>{fill(t(locale, "road.unitTag"), { n: unit, tier: unitInfo.questionType ? unitFocus(locale, unitInfo) : tierName(locale, tier) })}</small>
                 <b>{t(locale, `road.topic.${topic}`)}</b>
                 <span>
+                  {unitInfo.questionType && `${tierName(locale, tier)} · `}
                   {unitState === "future"
                     ? fill(t(locale, "road.unitFuture"), { y: 10 })
                     : fill(t(locale, unitState === "past" ? "road.unitPast" : "road.unitStepsDone"), { x: stepsDone, y: 10 })}
@@ -461,7 +463,7 @@ function UnitPicker({ road, unit, locale, onPick }: { road: RoadView; unit: numb
                       <span className="upk-t">
                         <b>{fill(t(locale, "road.unitRow"), { n: u.index, topic: t(locale, `road.topic.${u.topic}`) })}</b>
                         <small>
-                          {tierName(locale, u.tier as TierCode)}
+                          {tierName(locale, u.tier as TierCode)} · {unitFocus(locale, u)}
                           {u.state === "current" && ` · ${t(locale, "road.unitNow")}`}
                         </small>
                       </span>

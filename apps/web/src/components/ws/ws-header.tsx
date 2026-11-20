@@ -12,7 +12,8 @@ export function WsHeader({
   children,
   below,
 }: {
-  exit: { label: string; href?: string; onClick?: () => void };
+  /** `wide`: the label shows on phones too (the road's "‹ Lộ trình", F11). */
+  exit: { label: string; href?: string; onClick?: () => void; wide?: boolean };
   title: string;
   children?: React.ReactNode;
   below?: React.ReactNode;
@@ -21,7 +22,7 @@ export function WsHeader({
   const inner = (
     <>
       <ChevronLeft className="size-5" aria-hidden />
-      <span className="hidden sm:inline">{exit.label}</span>
+      <span className={exit.wide ? "inline" : "hidden sm:inline"}>{exit.label}</span>
     </>
   );
   return (
