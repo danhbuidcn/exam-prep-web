@@ -327,3 +327,28 @@ a.s6-lv { text-decoration:none; }
 
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s6-optchip, .s6-lv, .s6-lvs .s6-lv, .s6-down { min-height:44px !important; } }
+
+/* F3 · Bảng 44 âm (2026-11-20): bảng 4 cột Âm · Ví dụ · Cách viết hay gặp · Điểm; < 768 mỗi âm 2 dòng */
+.pc-sec .chead { padding-bottom:8px; }
+.pc-head, .pc-row { display:grid; grid-template-columns:72px 120px minmax(0,1fr) 96px 16px; align-items:center; gap:12px; }
+.pc-head { padding:0 24px 8px; font-size:12px; font-weight:600; color:var(--muted-fg); border-bottom:1px solid var(--border); }
+.pc-head span:last-child { grid-column:4 / span 2; }
+.pc-list { list-style:none; padding:0 12px 12px; }
+.pc-row { min-height:56px; padding:8px 12px; border-radius:12px; }
+.pc-row:hover { background:var(--muted); }
+.pc-list li + li .pc-row { border-top:1px solid var(--border); border-radius:0; }
+.pc-list li + li .pc-row:hover { border-radius:12px; }
+.pc-ipa { font-size:24px; line-height:30px; font-weight:700; color:var(--primary-text); }
+.pc-eg { display:flex; flex-direction:column; }
+.pc-eg b { font-weight:600; }
+.pc-eg small { font-size:12px; color:var(--muted-fg); }
+.pc-sp { font-size:14px; line-height:20px; }
+.pc-row .chip { justify-self:start; }
+.pc-row > .ic { color:var(--muted-fg); }
+@container app (max-width:767px) {
+  .pc-head { display:none; }
+  .pc-list { padding:0 4px 8px; }
+  .pc-row { grid-template-columns:60px minmax(0,1fr) auto 16px; grid-template-areas:"ipa eg chip ch" "ipa sp sp sp"; row-gap:2px; padding:10px; }
+  .pc-ipa { grid-area:ipa; font-size:22px; } .pc-eg { grid-area:eg; flex-direction:row; align-items:baseline; gap:8px; } .pc-sp { grid-area:sp; font-size:13px; color:var(--muted-fg); }
+  .pc-row .chip { grid-area:chip; } .pc-row > .ic { grid-area:ch; }
+}

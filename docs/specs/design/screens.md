@@ -4,7 +4,7 @@ Một demo bấm được cho cả project: [demo/index.html](demo/index.html). 
 
 Demo cũ ở `docs/specs/sprint-*/design/demo` **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
 
-Danh sách sinh từ đăng ký màn (`EP.screens()`): 413 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
+Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
 
 ## Theo phân hệ
 
@@ -17,7 +17,8 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 413 màn × 3 cỡ × sá
 | `s4-write-speak` | S4 | Viết, Nói, Impromptu, Nhận xét | 67 | [s4-write-speak.md](screens/s4-write-speak.md) | [sprint-4/index.md](../sprint-4/index.md) |
 | `s5-plan-stats` | S5 | Tổng quan, Thống kê, Kiểm tra đầu vào, Thông báo | 34 | [s5-plan-stats.md](screens/s5-plan-stats.md) | [sprint-5/index.md](../sprint-5/index.md) |
 | `road` | S5 | Đường học (Lộ trình) | 17 | [screens.md](../sprint-5/design/screens.md) | [sprint-5/F11-road.md](../sprint-5/F11-road.md) |
-| `s6-practice` | S6 | Shadowing, Phát âm, Gia sư AI, Bài học, Công cụ, Bài mẫu | 118 | [s6-practice.md](screens/s6-practice.md) | [sprint-6/index.md](../sprint-6/index.md) |
+| `s6-practice` | S6 | Shadowing, Bảng 44 âm, Gia sư AI, Bài học, Công cụ, Bài mẫu | 118 | [s6-practice.md](screens/s6-practice.md) | [sprint-6/index.md](../sprint-6/index.md) |
+| `s6-pron` | S6 | Lộ trình phát âm (8 chặng, bài 13 dạng, kết quả) | 48 | [s6-practice.md](screens/s6-practice.md#f8-lộ-trình-phát-âm-s6-pron) | [sprint-6/F8-pronunciation-path.md](../sprint-6/F8-pronunciation-path.md) |
 | `kit` | Nền | Xem thành phần dùng chung | 7 | — | — |
 
 ## S1 · Tài khoản (`s1-account`)
@@ -359,18 +360,18 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 413 màn × 3 cỡ × sá
 - [Trình phát · hết bài](demo/index.html#/ielts/shadowing/c1?at=9&end=1)
 - [Bài của bạn · dịch lỗi](demo/index.html#/ielts/shadowing/u1?at=2&trs=err)
 - [Bài của bạn · chưa dịch](demo/index.html#/ielts/shadowing/u1?at=2&trs=none)
-- [Phát âm · danh sách 42 âm](demo/index.html#/ielts/pronunciation)
-- [Phát âm · tab Nguyên âm](demo/index.html#/ielts/pronunciation?family=vowel)
-- [Phát âm · đang tải](demo/index.html#/ielts/pronunciation?state=loading)
-- [Phát âm · lỗi tải](demo/index.html#/ielts/pronunciation?state=error)
-- [Trang âm /θ/ (có video)](demo/index.html#/ielts/pronunciation/9)
-- [Trang âm · không có video](demo/index.html#/ielts/pronunciation/9?novideo=1)
-- [Luyện · sẵn sàng](demo/index.html#/ielts/pronunciation/9/practice?w=3)
-- [Luyện · đang ghi](demo/index.html#/ielts/pronunciation/9/practice?w=3&s=rec)
-- [Luyện · đạt](demo/index.html#/ielts/pronunciation/9/practice?w=3&s=ok)
-- [Luyện · không đạt](demo/index.html#/ielts/pronunciation/9/practice?w=3&s=bad)
-- [Luyện · im lặng](demo/index.html#/ielts/pronunciation/9/practice?w=4&s=silent)
-- [Luyện · màn tổng](demo/index.html#/ielts/pronunciation/9/practice?sum=1)
+- [Phát âm · Bảng 44 âm](demo/index.html#/ielts/pronunciation/sounds)
+- [Phát âm · tab Nguyên âm](demo/index.html#/ielts/pronunciation/sounds?family=vowel)
+- [Phát âm · đang tải](demo/index.html#/ielts/pronunciation/sounds?state=loading)
+- [Phát âm · lỗi tải](demo/index.html#/ielts/pronunciation/sounds?state=error)
+- [Trang âm /θ/ (có video)](demo/index.html#/ielts/pronunciation/sounds/9)
+- [Trang âm · không có video](demo/index.html#/ielts/pronunciation/sounds/9?novideo=1)
+- [Luyện · sẵn sàng](demo/index.html#/ielts/pronunciation/sounds/9/practice?w=3)
+- [Luyện · đang ghi](demo/index.html#/ielts/pronunciation/sounds/9/practice?w=3&s=rec)
+- [Luyện · đạt](demo/index.html#/ielts/pronunciation/sounds/9/practice?w=3&s=ok)
+- [Luyện · không đạt](demo/index.html#/ielts/pronunciation/sounds/9/practice?w=3&s=bad)
+- [Luyện · im lặng](demo/index.html#/ielts/pronunciation/sounds/9/practice?w=4&s=silent)
+- [Luyện · màn tổng](demo/index.html#/ielts/pronunciation/sounds/9/practice?sum=1)
 - [Gia sư · trang (có hội thoại)](demo/index.html#/ielts/tutor)
 - [Gia sư · trống, 5 gợi ý](demo/index.html#/ielts/tutor?empty=1)
 - [Gia sư · đang trả lời](demo/index.html#/ielts/tutor?busy=1)
@@ -449,6 +450,57 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 413 màn × 3 cỡ × sá
 - [Bài mẫu Nói · Part 3](demo/index.html#/ielts/samples/s5)
 - [Bài mẫu · đang tải bài](demo/index.html#/ielts/samples/w1?state=loading)
 - [Bài mẫu · lỗi tải bài](demo/index.html#/ielts/samples/w1?state=error)
+
+## S6 · Lộ trình phát âm (`s6-pron`)
+
+- [Lộ trình · người mới (Chặng 0 · Bước 1)](demo/index.html#/ielts/pronunciation?s=new)
+- [Lộ trình · người mới · chi tiết bước](demo/index.html#/ielts/pronunciation?s=new&sheet=cur)
+- [Lộ trình · giữa chặng (Chặng 2 · Bước 4)](demo/index.html#/ielts/pronunciation?s=mid)
+- [Lộ trình · chi tiết bước hiện tại](demo/index.html#/ielts/pronunciation?s=mid&sheet=cur)
+- [Lộ trình · chi tiết bước đã đạt](demo/index.html#/ielts/pronunciation?s=mid&sheet=s2-2)
+- [Lộ trình · danh sách chặng](demo/index.html#/ielts/pronunciation?s=mid&picker=1&focus=top)
+- [Lộ trình · xem trước chặng sau](demo/index.html#/ielts/pronunciation?s=mid&unit=4&focus=top)
+- [Lộ trình · bấm bước khoá](demo/index.html#/ielts/pronunciation?s=mid&tap=locked)
+- [Lộ trình · vừa xong chặng](demo/index.html#/ielts/pronunciation?s=stagedone&just=s0-7)
+- [Lộ trình · vừa đạt bước → mở bước sau](demo/index.html#/ielts/pronunciation?s=new&just=s0-1)
+- [Bài · thẻ luật 1 (chữ khác âm)](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&card=1)
+- [Bài · thẻ luật 3 (through: 7 chữ, 3 âm)](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&card=3)
+- [Đếm âm · chưa trả lời](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=1)
+- [Đếm âm · đúng](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=1&ans=ok)
+- [Đếm âm · sai](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=1&ans=bad)
+- [Gom chữ thành âm · đúng](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=2&ans=ok)
+- [Gom chữ thành âm · sai](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=2&ans=bad)
+- [Chạm chữ câm (know) · đúng](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=3&ans=ok)
+- [Chạm chữ câm (lamb) · sai](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=4&ans=bad)
+- [Nghe chọn âm · đúng](demo/index.html#/ielts/pronunciation/step/s1-2?ex=2&ans=ok)
+- [Nghe chọn âm · sai](demo/index.html#/ielts/pronunciation/step/s1-2?ex=2&ans=bad)
+- [Đọc phiên âm · đúng](demo/index.html#/ielts/pronunciation/step/s1-2?ex=1&ans=ok)
+- [Đọc phiên âm (gõ từ) · sai](demo/index.html#/ielts/pronunciation/step/s1-2?ex=4&ans=bad)
+- [Chọn phiên âm · đúng](demo/index.html#/ielts/pronunciation/step/s1-2?ex=3&ans=ok)
+- [Chọn phiên âm · sai](demo/index.html#/ielts/pronunciation/step/s1-2?ex=3&ans=bad)
+- [Nghe chọn từ · đúng](demo/index.html#/ielts/pronunciation/step/s2-4?ex=1&ans=ok)
+- [Nghe chọn từ · sai](demo/index.html#/ielts/pronunciation/step/s2-4?ex=3&ans=bad)
+- [Xếp vào rổ âm · đang xếp](demo/index.html#/ielts/pronunciation/step/s3-2?ex=1)
+- [Xếp vào rổ âm · đúng](demo/index.html#/ielts/pronunciation/step/s3-2?ex=1&ans=ok)
+- [Xếp vào rổ âm · sai (laughs)](demo/index.html#/ielts/pronunciation/step/s3-2?ex=1&ans=bad)
+- [Đọc theo câu (read /red/) · đúng](demo/index.html#/ielts/pronunciation/step/s4-2?ex=1&ans=ok)
+- [Đọc theo câu (read /riːd/) · sai](demo/index.html#/ielts/pronunciation/step/s4-2?ex=2&ans=bad)
+- [Nghe chọn chữ (they're) · đúng](demo/index.html#/ielts/pronunciation/step/s5-3?ex=1&ans=ok)
+- [Nghe chọn chữ (they're) · sai](demo/index.html#/ielts/pronunciation/step/s5-3?ex=1&ans=bad)
+- [Chạm âm tiết nhấn (photography) · đúng](demo/index.html#/ielts/pronunciation/step/s6-4?ex=2&ans=ok)
+- [Chạm âm tiết nhấn (record động từ) · sai](demo/index.html#/ielts/pronunciation/step/s6-4?ex=4&ans=bad)
+- [Âm yếu (can) · đúng](demo/index.html#/ielts/pronunciation/step/s7-2?ex=1&ans=ok)
+- [Âm yếu (đếm từ đọc yếu) · sai](demo/index.html#/ielts/pronunciation/step/s7-2?ex=2&ans=bad)
+- [Đọc to · sẵn sàng](demo/index.html#/ielts/pronunciation/step/s2-4?ex=6)
+- [Đọc to · đạt](demo/index.html#/ielts/pronunciation/step/s2-4?ex=6&ans=ok)
+- [Đọc to · chưa đạt](demo/index.html#/ielts/pronunciation/step/s2-4?ex=6&ans=bad)
+- [Làm lại câu sai cuối bài](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&ex=9)
+- [Kết quả · đạt (88%)](demo/index.html#/ielts/pronunciation/step/s0-1?s=new&res=pass)
+- [Kết quả · chưa đạt (63%)](demo/index.html#/ielts/pronunciation/step/s2-4?res=fail)
+- [Kiểm tra chặng · câu đầu (không có thẻ luật)](demo/index.html#/ielts/pronunciation/step/s1-9?ex=1)
+- [Bảng 44 âm (F3, cột cách viết)](demo/index.html#/ielts/pronunciation/sounds)
+- [Bảng 44 âm · tab Nguyên âm đôi](demo/index.html#/ielts/pronunciation/sounds?family=diph)
+- [Đường học · mục "Phát âm: bước tiếp theo" (cả trang)](demo/index.html#/ielts/plan?s=mid&sheet=cur&full=1)
 
 ## Nền · Thành phần (`kit`)
 

@@ -1,5 +1,5 @@
 /* Phân hệ S6 · Luyện thêm (docs/specs/sprint-6: F1 Thư viện Shadowing, F2 Trình phát, F3 Phát âm, F4 Gia sư AI, F5 Bài học, F6 Công cụ, F7 Bài mẫu).
-   Route (đều dưới /ielts/): shadowing[/<id>] · pronunciation[/<n>[/practice]] · tutor · lessons[/<mã>] · tools[/<công cụ>|history] · samples[/<mã>].
+   Route (đều dưới /ielts/): shadowing[/<id>] · pronunciation/sounds[/<n>[/practice]] (Bảng 44 âm; lộ trình phát âm ở s6-pron.js) · tutor · lessons[/<mã>] · tools[/<công cụ>|history] · samples[/<mã>].
    Chính tả (dictation) là của S3. Gia sư AI có nút nổi + panel ở mọi trang; module khác mở panel ngữ cảnh bằng EP.tutorOpen('write'|'result'|'speak').
    Class CSS bắt đầu bằng "s6-"; data-act = "s6:<tên>". Tham số xem trước (chụp ảnh) ghi ở đầu từng khối bên dưới. */
 (function () {
@@ -335,16 +335,22 @@
   });
   CHANGE['s6-q'] = function (el) { goHere({ q: el.value.trim() }); };
   // ═══════════════════════════════════════════════════════════════════
-  // F3 · Phát âm 42 âm  /ielts/pronunciation[?family=cons|vowel|diph] · /<n> · /<n>/practice
-  //   danh sách: state=loading|error · trang âm: novideo=1 (ẩn video)
+  // F3 · Bảng 44 âm  /ielts/pronunciation/sounds[?family=vowel|diph|cons] · /sounds/<n> · /sounds/<n>/practice (2026-11-20: thành trang tham khảo của F8)
+  //   bảng: state=loading|error · trang âm: novideo=1 (ẩn video)
   //   luyện: w=<từ 1..10> · s=rec|ok|bad|silent (đang ghi · đạt · không đạt · im lặng) · sum=1 (màn tổng) · hint=1 (mở sẵn cặp từ dễ nhầm)
   // ═══════════════════════════════════════════════════════════════════
   var SND = [];
-  function addS(arr, g) { arr.forEach(function (x) { SND.push({ n: SND.length + 1, ipa: x[0], eg: x[1], g: g }); }); }
-  addS([['p', 'pen'], ['b', 'bag'], ['t', 'tea'], ['d', 'dog'], ['k', 'cat'], ['g', 'go'], ['f', 'fish'], ['v', 'very'], ['θ', 'think'], ['ð', 'this'], ['s', 'sun'], ['z', 'zoo'], ['ʃ', 'she'], ['ʒ', 'vision'], ['h', 'hat'], ['tʃ', 'chair'], ['dʒ', 'job'], ['m', 'man'], ['n', 'no'], ['ŋ', 'sing'], ['l', 'look'], ['r', 'red'], ['w', 'we'], ['j', 'yes']], 'cons');
-  addS([['iː', 'see'], ['ɪ', 'sit'], ['e', 'bed'], ['æ', 'cat'], ['ʌ', 'cup'], ['ɑː', 'car'], ['ɒ', 'hot'], ['ɔː', 'door'], ['ʊ', 'book'], ['uː', 'blue'], ['ɜː', 'bird']], 'vowel');
-  addS([['eɪ', 'day'], ['aɪ', 'my'], ['ɔɪ', 'boy'], ['əʊ', 'go'], ['aʊ', 'now'], ['ɪə', 'ear'], ['eə', 'air']], 'diph');
-  var GLAB = { cons: 'Phụ âm', vowel: 'Nguyên âm', diph: 'Nguyên âm đôi' };
+  // [IPA, ví dụ, cách viết hay gặp (ví dụ), ghi chú giọng Mỹ]. Số bài giữ như cũ: phụ âm 1–24, nguyên âm đơn 25–36, nguyên âm đôi 37–44.
+  function addS(arr, g) { arr.forEach(function (x) { SND.push({ n: SND.length + 1, ipa: x[0], eg: x[1], sp: x[2], us: x[3] || '', g: g }); }); }
+  addS([['p', 'pen', 'p, pp (happy)'], ['b', 'bag', 'b, bb (rabbit)'], ['t', 'tea', 't, tt, -ed (little, walked)'], ['d', 'dog', 'd, dd, -ed (ladder, played)'], ['k', 'cat', 'c, k, ck, ch (key, back, school)'], ['ɡ', 'go', 'g, gg, gu (egg, guest)'],
+    ['f', 'fish', 'f, ff, ph, gh (off, phone, laugh)'], ['v', 'very', 'v, f (of)'], ['θ', 'think', 'th (three, bath)'], ['ð', 'this', 'th (they, mother)'], ['s', 'sun', 's, ss, c, sc (miss, city, science)'], ['z', 'zoo', 'z, s, zz (is, buzz)'],
+    ['ʃ', 'she', 'sh, ti, ci, ch (station, special, machine)'], ['ʒ', 'vision', 's, si, ge (usually, garage)'], ['h', 'hat', 'h, wh (who)'], ['tʃ', 'chair', 'ch, tch, t (watch, future)'], ['dʒ', 'job', 'j, g, dge (age, bridge)'], ['m', 'man', 'm, mm, mb (summer, lamb)'],
+    ['n', 'no', 'n, nn, kn (dinner, know)'], ['ŋ', 'sing', 'ng, n (think)'], ['l', 'look', 'l, ll (ball)'], ['r', 'red', 'r, rr, wr (sorry, write)'], ['w', 'we', 'w, wh, u (what, quick)'], ['j', 'yes', 'y, u, ew (use, new)']], 'cons');
+  addS([['iː', 'see', 'ee, ea, e, ie, ey (sea, me, piece, key)'], ['ɪ', 'sit', 'i, y, e (gym, pretty)'], ['e', 'bed', 'e, ea (head)'], ['æ', 'cat', 'a (bad)'], ['ʌ', 'cup', 'u, o, ou (love, young)'], ['ɑː', 'car', 'ar, a, al (father, half)', 'Mỹ: /ɑːr/'],
+    ['ɒ', 'hot', 'o, a (what)', 'Mỹ: /ɑː/'], ['ɔː', 'door', 'or, aw, al, oor (short, saw, talk)'], ['ʊ', 'book', 'oo, u (put)'], ['uː', 'blue', 'oo, ue, ew, o (food, new, do)'], ['ɜː', 'bird', 'ir, er, ur, or (her, turn, work)', 'Mỹ: /ɝː/'], ['ə', 'about', 'a, er, o, u (teacher, today, support)']], 'vowel');
+  addS([['eɪ', 'day', 'a_e, ai, ay (make, rain)'], ['aɪ', 'my', 'i_e, y, igh (time, night)'], ['ɔɪ', 'boy', 'oi, oy (coin)'], ['əʊ', 'go', 'o_e, oa, ow, o (home, boat, know)', 'Mỹ: /oʊ/'], ['aʊ', 'now', 'ou, ow (out)'],
+    ['ɪə', 'ear', 'ear, eer, ere (near, deer, here)', 'Mỹ: /ɪr/'], ['eə', 'air', 'air, are, ere, ear (care, where, bear)', 'Mỹ: /er/'], ['ʊə', 'tour', 'ure, our (pure)', 'Mỹ: /ʊr/']], 'diph');
+  var GLAB = { cons: 'Phụ âm', vowel: 'Nguyên âm đơn', diph: 'Nguyên âm đôi' };
   var SCORE = { 1: 88, 2: 76, 3: 92, 7: 81, 8: 70, 9: 58, 10: 66, 11: 90, 13: 84, 25: 79, 26: 62 };
   function vdur(n) { return 120 + (n * 37) % 150; }
   function sound(n) { return SND[(+n || 1) - 1]; }
@@ -363,24 +369,27 @@
   function prList(q) {
     var fam = q.family || 'all', sc = pscores(), done = Object.keys(sc).length, avg = Math.round(Object.keys(sc).reduce(function (a, k) { return a + sc[k]; }, 0) / (done || 1));
     var low = SND.filter(function (s) { return sc[s.n] != null && sc[s.n] < 70; }).sort(function (a, b) { return sc[a.n] - sc[b.n]; })[0] || SND.filter(function (s) { return sc[s.n] == null; })[0];
-    var cnt = { all: 42, cons: 24, vowel: 11, diph: 7 };
-    var tabs = '<div class="s6-scr"><span class="seg s6-tabs" role="tablist">' + [['all', 'Tất cả'], ['cons', 'Phụ âm'], ['vowel', 'Nguyên âm'], ['diph', 'Nguyên âm đôi']].map(function (i) {
-      return '<a class="segb' + (i[0] === fam ? ' on' : '') + '" role="tab" aria-selected="' + (i[0] === fam) + '" href="' + url('pronunciation', { family: i[0] === 'all' ? '' : i[0] }) + '">' + i[1] + ' <small class="s6-n">' + cnt[i[0]] + '</small></a>';
+    var cnt = { all: 44, vowel: 12, diph: 8, cons: 24 }, ORDER = ['vowel', 'diph', 'cons'];
+    var tabs = '<div class="s6-scr"><span class="seg s6-tabs" role="tablist">' + [['all', 'Tất cả'], ['vowel', 'Nguyên âm đơn'], ['diph', 'Nguyên âm đôi'], ['cons', 'Phụ âm']].map(function (i) {
+      return '<a class="segb' + (i[0] === fam ? ' on' : '') + '" role="tab" aria-selected="' + (i[0] === fam) + '" href="' + url('pronunciation/sounds', { family: i[0] === 'all' ? '' : i[0] }) + '">' + i[1] + ' <small class="s6-n">' + cnt[i[0]] + '</small></a>';
     }).join('') + '</span></div>';
-    var tiles = SND.filter(function (s) { return fam === 'all' || s.g === fam; }).map(function (s) {
-      var v = sc[s.n];
-      return '<a class="s6-snd card" href="' + url('pronunciation/' + s.n) + '"><b class="s6-ipa-big">/' + esc(s.ipa) + '/</b><span class="hint">Bài ' + s.n + ' · ' + mmss(vdur(s.n)) + '</span>' +
-        (v != null ? '<span class="chip ' + (v >= 70 ? 'ok' : 'warn') + '">' + v + '%</span>' : '<span class="chip mut">Chưa luyện</span>') + '</a>';
+    var secs = ORDER.filter(function (g) { return fam === 'all' || fam === g; }).map(function (g) {
+      var rows = SND.filter(function (s) { return s.g === g; }).map(function (s) {
+        var v = sc[s.n];
+        return '<li><a class="pc-row" href="' + url('pronunciation/sounds/' + s.n) + '"><b class="pc-ipa">/' + esc(s.ipa) + '/</b><span class="pc-eg"><b>' + esc(s.eg) + '</b>' + (s.us ? '<small>' + esc(s.us) + '</small>' : '') + '</span>' +
+          '<span class="pc-sp">' + esc(s.sp) + '</span>' + (v != null ? '<span class="chip ' + (v >= 70 ? 'ok' : 'warn') + '">' + v + '%</span>' : '<span class="chip mut">Chưa luyện</span>') + ic('chev', 16) + '</a></li>';
+      }).join('');
+      return '<section class="card pc-sec"><div class="chead"><div><h2>' + GLAB[g] + ' · ' + cnt[g] + '</h2></div></div><div class="pc-head" aria-hidden="true"><span>Âm</span><span>Ví dụ</span><span>Cách viết hay gặp</span><span>Điểm</span></div><ul class="pc-list">' + rows + '</ul></section>';
     }).join('');
-    var next = low ? '<a class="s6-need card" href="' + url('pronunciation/' + low.n + '/practice') + '"><span class="s6-nic">' + ic('target', 22) + '</span><div class="s6-nt"><small>Âm cần luyện</small><b>/' + esc(low.ipa) + '/ · ' + esc(low.eg) + '</b>' + (sc[low.n] != null ? '<span class="hint">Điểm tốt nhất của âm này: ' + sc[low.n] + '%</span>' : '<span class="hint">Chưa luyện âm này</span>') + '</div>' + ic('chev', 20) + '</a>' : '';
-    return page(title('Phát âm', 'Học từng nguyên âm, phụ âm qua video.') + '<div class="s6-stats"><span><b class="num">' + done + '/42</b> <small class="hint">Đã luyện</small></span><span><b class="num">' + avg + '%</b> <small class="hint">Trung bình</small></span></div>' + state(q, next + tabs + '<div class="s6-sgrid">' + tiles + '</div>'));
+    var next = low ? '<a class="s6-need card" href="' + url('pronunciation/sounds/' + low.n + '/practice') + '"><span class="s6-nic">' + ic('target', 22) + '</span><div class="s6-nt"><small>Âm cần luyện</small><b>/' + esc(low.ipa) + '/ · ' + esc(low.eg) + '</b>' + (sc[low.n] != null ? '<span class="hint">Điểm tốt nhất của âm này: ' + sc[low.n] + '%</span>' : '<span class="hint">Chưa luyện âm này</span>') + '</div>' + ic('chev', 20) + '</a>' : '';
+    return page(back('Lộ trình phát âm', url('pronunciation')) + title('Bảng 44 âm') + '<div class="s6-stats"><span><b class="num">' + done + '/44</b> <small class="hint">Đã luyện</small></span><span><b class="num">' + avg + '%</b> <small class="hint">Trung bình</small></span></div>' + state(q, next + tabs + secs), 'pc-page');
   }
   function prSound(n, q) {
     var s = sound(n), sc = pscores()[s.n];
     var video = q.novideo ? '' : '<div class="s6-video" role="img" aria-label="Video hướng dẫn âm ' + esc(s.ipa) + '"><span class="s6-vp">' + ic('play', 36) + '</span><small>Video bài ' + s.n + ' · ' + mmss(vdur(s.n)) + '</small></div>';
-    return page(back('Tất cả âm', url('pronunciation')) + '<div class="s6-sound">' + video + '<div class="s6-sinfo"><b class="s6-ipa-xl">/' + esc(s.ipa) + '/</b><p class="desc">' + GLAB[s.g] + ' · ví dụ: <b>' + esc(s.eg) + '</b>' + (sc != null ? ' · điểm tốt nhất ' + sc + '%' : '') + '</p>' +
+    return page(back('Bảng 44 âm', url('pronunciation/sounds')) + '<div class="s6-sound">' + video + '<div class="s6-sinfo"><b class="s6-ipa-xl">/' + esc(s.ipa) + '/</b><p class="desc">' + GLAB[s.g] + ' · ví dụ: <b>' + esc(s.eg) + '</b> · cách viết: ' + esc(s.sp) + (s.us ? ' · ' + esc(s.us) : '') + (sc != null ? ' · điểm tốt nhất ' + sc + '%' : '') + '</p>' +
       '<div class="card s6-tipc"><div class="cbody" style="padding-top:16px"><h2 class="s6-h">Mẹo khẩu hình</h2><p>' + esc(pTip(s.n)) + '</p></div></div>' +
-      '<div class="card s6-cta"><div class="cbody" style="padding-top:16px"><div><b>Luyện âm này</b><p class="desc">Ghi âm và chấm từng từ.</p></div>' + btn('Luyện 10 từ', { kind: 'pri', icon: 'mic', href: url('pronunciation/' + s.n + '/practice') }) + '</div></div></div></div>');
+      '<div class="card s6-cta"><div class="cbody" style="padding-top:16px"><div><b>Luyện âm này</b><p class="desc">Ghi âm và chấm từng từ.</p></div>' + btn('Luyện 10 từ', { kind: 'pri', icon: 'mic', href: url('pronunciation/sounds/' + s.n + '/practice') }) + '</div></div></div></div>');
   }
   function prInit(n, q) {
     var pr = { n: +n, i: Math.max(0, Math.min(9, (+q.w || 1) - 1)), st: 'ready', sum: !!q.sum, best: {}, tries: {}, pairs: !!q.hint };
@@ -397,14 +406,14 @@
   function prAvg(pr) { var t = 0; for (var k = 0; k < 10; k++) t += pr.best[k] ? pr.best[k].score : 0; return Math.round(t / 10); }
   function prPractice(n, q) {
     if (ui.prHash !== location.hash || !ui.pr) { ui.pr = prInit(n, q); ui.prHash = location.hash; }
-    var pr = ui.pr, s = sound(n), P = pwFor(n), bk = { label: 'Âm /' + s.ipa + '/', href: url('pronunciation/' + s.n) };
+    var pr = ui.pr, s = sound(n), P = pwFor(n), bk = { label: 'Âm /' + s.ipa + '/', href: url('pronunciation/sounds/' + s.n) };
     if (pr.sum) {
       var avg = prAvg(pr), wrong = [];
       for (var k = 0; k < 10; k++) if (!pr.best[k] || !pr.best[k].ok) wrong.push(k);
       var wl = wrong.length ? wrong.map(function (k) { return '<li class="s6-wr"><div><b>' + esc(P.words[k][0]) + '</b> <span class="desc">' + P.words[k][1] + '</span><small class="hint">Máy nghe thành: ' + esc(pr.best[k] ? pr.best[k].heard : '—') + '</small></div>' + A.ui.iconBtn('volume', 'Nghe mẫu ' + P.words[k][0], { act: 's6:pr-say' }) + '</li>'; }).join('') : '<li class="desc">Bạn đọc đúng cả 10 từ.</li>';
       var body = '<div class="card s6-sum"><div class="cbody" style="padding-top:24px">' + A.ui.ring(avg, 96) + '<h2>Điểm phiên ' + avg + '%</h2><p class="desc">Âm /' + esc(s.ipa) + '/ · ' + (10 - wrong.length) + '/10 từ đạt</p></div></div>' +
         '<div class="card"><div class="chead"><div><h2>Từ cần nghe lại</h2></div></div><div class="cbody"><ul class="s6-wl">' + wl + '</ul></div></div>' +
-        '<div class="s6-btns s6-btnrow">' + btn('Luyện lại', { kind: 'pri', icon: 'redo', act: 's6:pr-again' }) + btn('Âm khác', { kind: 'out', href: url('pronunciation') }) + '</div>';
+        '<div class="s6-btns s6-btnrow">' + btn('Luyện lại', { kind: 'pri', icon: 'redo', act: 's6:pr-again' }) + btn('Âm khác', { kind: 'out', href: url('pronunciation/sounds') }) + '</div>';
       return A.ui.examFrame({ back: bk, title: 'Kết quả', q: { label: 'Xong 10/10', bar: 100 }, body: body });
     }
     var w = P.words[pr.i], r = pr.cur, tips = '<div class="card"><div class="chead"><span class="cic">' + ic('sparkles', 20) + '</span><div><h2>Cách phát âm /' + esc(s.ipa) + '/</h2></div></div><div class="cbody"><p>' + esc(pTip(s.n)) + '</p><div class="s6-btns">' + btn('Nghe âm', { kind: 'out', sm: true, icon: 'volume', act: 's6:pr-say' }) + '</div>' +
@@ -436,17 +445,17 @@
   ACTS['pr-next'] = function () { var pr = ui.pr; if (pr.i >= 9) { pr.sum = true; var sc = store().get('pscore', {}); sc[pr.n] = Math.max(sc[pr.n] || 0, prAvg(pr)); store().set('pscore', sc); return A.render(); } prGo(pr.i + 1); };
   ACTS['pr-again'] = function () { ui.pr = prInit(ui.pr.n, {}); A.render(); };
   ROUTES.push(function (p, q) {
-    if (p[0] !== 'ielts' || p[1] !== 'pronunciation') return null;
-    if (p[2] && p[3] === 'practice') return { full: true, html: prPractice(p[2], q) };
-    if (p[2]) return { active: 'pronunciation', html: prSound(p[2], q) };
+    if (p[0] !== 'ielts' || p[1] !== 'pronunciation' || p[2] !== 'sounds') return null;
+    if (p[3] && p[4] === 'practice') return { full: true, html: prPractice(p[3], q) };
+    if (p[3]) return { active: 'pronunciation', html: prSound(p[3], q) };
     return { active: 'pronunciation', html: prList(q) };
   });
-  AFTERS.push(function () { if (ui.pr && !/pronunciation\/\d+\/practice/.test(location.hash)) { ui.pr = null; ui.prHash = null; } });
+  AFTERS.push(function () { if (ui.pr && !/pronunciation\/sounds\/\d+\/practice/.test(location.hash)) { ui.pr = null; ui.prHash = null; } });
   RESETS.push(function () { ui.pr = null; ui.prHash = null; });
   SCREENS.push(
-    ['#/ielts/pronunciation', 'Phát âm · danh sách 42 âm'], ['#/ielts/pronunciation?family=vowel', 'Phát âm · tab Nguyên âm'], ['#/ielts/pronunciation?state=loading', 'Phát âm · đang tải'], ['#/ielts/pronunciation?state=error', 'Phát âm · lỗi tải'],
-    ['#/ielts/pronunciation/9', 'Trang âm /θ/ (có video)'], ['#/ielts/pronunciation/9?novideo=1', 'Trang âm · không có video'], ['#/ielts/pronunciation/9/practice?w=3', 'Luyện · sẵn sàng'], ['#/ielts/pronunciation/9/practice?w=3&s=rec', 'Luyện · đang ghi'],
-    ['#/ielts/pronunciation/9/practice?w=3&s=ok', 'Luyện · đạt'], ['#/ielts/pronunciation/9/practice?w=3&s=bad', 'Luyện · không đạt'], ['#/ielts/pronunciation/9/practice?w=4&s=silent', 'Luyện · im lặng'], ['#/ielts/pronunciation/9/practice?sum=1', 'Luyện · màn tổng']
+    ['#/ielts/pronunciation/sounds', 'Phát âm · Bảng 44 âm'], ['#/ielts/pronunciation/sounds?family=vowel', 'Phát âm · tab Nguyên âm'], ['#/ielts/pronunciation/sounds?state=loading', 'Phát âm · đang tải'], ['#/ielts/pronunciation/sounds?state=error', 'Phát âm · lỗi tải'],
+    ['#/ielts/pronunciation/sounds/9', 'Trang âm /θ/ (có video)'], ['#/ielts/pronunciation/sounds/9?novideo=1', 'Trang âm · không có video'], ['#/ielts/pronunciation/sounds/9/practice?w=3', 'Luyện · sẵn sàng'], ['#/ielts/pronunciation/sounds/9/practice?w=3&s=rec', 'Luyện · đang ghi'],
+    ['#/ielts/pronunciation/sounds/9/practice?w=3&s=ok', 'Luyện · đạt'], ['#/ielts/pronunciation/sounds/9/practice?w=3&s=bad', 'Luyện · không đạt'], ['#/ielts/pronunciation/sounds/9/practice?w=4&s=silent', 'Luyện · im lặng'], ['#/ielts/pronunciation/sounds/9/practice?sum=1', 'Luyện · màn tổng']
   );
   // ═══════════════════════════════════════════════════════════════════
   // F4 · Gia sư AI  /ielts/tutor + nút nổi + panel (mọi trang, trừ màn làm bài toàn màn hình)
