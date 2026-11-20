@@ -22,6 +22,7 @@ Thuộc: [Spec tổng](../index.md) · S4.
 | F6 | Nâng cấp cách diễn đạt | Cuối trang kết quả | [F6](F6-rewrite.md) |
 | F7 | Impromptu | `/ielts/impromptu` | [F7](F7-impromptu.md) |
 | F8 | Danh sách Nhận xét + lỗi lặp | `/ielts/feedback` | [F8](F8-feedback-list.md) |
+| F9 | Viết ngắn: Viết câu, Viết đoạn + AI nhận xét từng câu (tầng Nền tảng) | `/ielts/writing/short?mode=sentence\|paragraph` | [F9](F9-short-writing.md) |
 
 - Màn Viết và Nói dùng lại trong Chế độ thi (S2) và kiểm tra đầu vào (S5).
 

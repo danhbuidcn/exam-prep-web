@@ -4,7 +4,7 @@ Một demo bấm được cho cả project: [demo/index.html](demo/index.html). 
 
 Demo cũ ở `docs/specs/sprint-*/design/demo` **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
 
-Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
+Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
 
 ## Theo phân hệ
 
@@ -15,7 +15,9 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sá
 | `s3-grammar` | S3 | Ngữ pháp, Chính tả | 31 | [s3-grammar.md](screens/s3-grammar.md) | [sprint-3/index.md](../sprint-3/index.md) |
 | `s3-vocab` | S3 | Từ vựng (nhóm từ, gốc từ, ôn) | 26 | [s3-vocab.md](screens/s3-vocab.md) | [sprint-3/index.md](../sprint-3/index.md) |
 | `s4-write-speak` | S4 | Viết, Nói, Impromptu, Nhận xét | 67 | [s4-write-speak.md](screens/s4-write-speak.md) | [sprint-4/index.md](../sprint-4/index.md) |
+| `s4-short-writing` | S4 | Viết ngắn: Viết câu, Viết đoạn + AI nhận xét từng câu | 8 | [s4-write-speak.md](screens/s4-write-speak.md#f9--viết-ngắn-s4-short-writing-2026-11-20) | [sprint-4/F9-short-writing.md](../sprint-4/F9-short-writing.md) |
 | `s5-plan-stats` | S5 | Tổng quan, Thống kê, Kiểm tra đầu vào, Thông báo | 34 | [s5-plan-stats.md](screens/s5-plan-stats.md) | [sprint-5/index.md](../sprint-5/index.md) |
+| `s5-tiers` | S5 | Đường học theo tầng: nội dung chặng, Kiểm tra mốc, Chặng Ôn luyện, tuần Nền tảng | 25 | [s5-plan-stats.md](screens/s5-plan-stats.md#đường-học-theo-tầng-s5-tiers-2026-11-20) | [sprint-5/F11-road.md](../sprint-5/F11-road.md#nội-dung-theo-tầng) |
 | `road` | S5 | Đường học (Lộ trình) | 17 | [screens.md](../sprint-5/design/screens.md) | [sprint-5/F11-road.md](../sprint-5/F11-road.md) |
 | `s6-practice` | S6 | Shadowing, Bảng 44 âm, Gia sư AI, Bài học, Công cụ, Bài mẫu | 118 | [s6-practice.md](screens/s6-practice.md) | [sprint-6/index.md](../sprint-6/index.md) |
 | `s6-pron` | S6 | Lộ trình phát âm (8 chặng, bài 13 dạng, kết quả) | 48 | [s6-practice.md](screens/s6-practice.md#f8-lộ-trình-phát-âm-s6-pron) | [sprint-6/F8-pronunciation-path.md](../sprint-6/F8-pronunciation-path.md) |
@@ -273,6 +275,17 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sá
 - [66. Lỗi lặp Viết & Nói](demo/index.html#/ielts/mistakes)
 - [67. Lỗi lặp · rỗng](demo/index.html#/ielts/mistakes?empty=1)
 
+## S4 · Viết ngắn (`s4-short-writing`)
+
+- [1 · Viết câu: trống](demo/index.html#/ielts/writing/short?mode=sentence&st=empty&from=road&node=b24m3&s=mid)
+- [2 · Viết câu: đang gõ (2/3 câu)](demo/index.html#/ielts/writing/short?mode=sentence&st=typing&from=road&node=b24m3&s=mid)
+- [3 · Viết câu: đang chấm](demo/index.html#/ielts/writing/short?mode=sentence&st=grading&from=road&node=b24m3&s=mid)
+- [4 · Viết câu: nhận xét từng câu](demo/index.html#/ielts/writing/short?mode=sentence&st=result&from=road&node=b24m3&s=mid)
+- [5 · Viết câu: hết lượt AI (đã lưu)](demo/index.html#/ielts/writing/short?mode=sentence&st=quota&from=road&node=b24m3&s=mid)
+- [6 · Viết đoạn: trống](demo/index.html#/ielts/writing/short?mode=paragraph&st=empty&from=road&node=b82m2&s=f9)
+- [7 · Viết đoạn: đang gõ (dưới 80 từ)](demo/index.html#/ielts/writing/short?mode=paragraph&st=typing&from=road&node=b82m2&s=f9)
+- [8 · Viết đoạn: cấu trúc đoạn + từng câu](demo/index.html#/ielts/writing/short?mode=paragraph&st=result&from=road&node=b82m2&s=f9)
+
 ## S5 · Kế hoạch & Thống kê (`s5-plan-stats`)
 
 - [1 · Lộ trình sẵn sàng (khả thi)](demo/index.html#/ielts/onboarding/ready)
@@ -313,7 +326,7 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sá
 ## S5 · Đường học (`road`)
 
 - [1 · Người mới: Bước 1](demo/index.html#/ielts/plan?s=new)
-- [2 · Giữa chặng: Bước 17 đang làm](demo/index.html#/ielts/plan?s=mid)
+- [2 · Giữa chặng: Bước 24 đang làm](demo/index.html#/ielts/plan?s=mid)
 - [3 · Đạt hôm nay (1 mục)](demo/index.html#/ielts/plan?s=done)
 - [4 · Vừa xong bước → mở bước sau](demo/index.html#/ielts/plan?s=stepdone&just=b24m3)
 - [5 · Chi tiết bước (dưới nút / cột phải)](demo/index.html#/ielts/plan?s=mid&sheet=cur)
@@ -327,8 +340,36 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 461 màn × 3 cỡ × sá
 - [8b · Chặng đã qua (Chặng 2)](demo/index.html#/ielts/plan?s=mid&unit=2)
 - [9 · Xem trước chặng sau (Chặng 4)](demo/index.html#/ielts/plan?s=mid&unit=4&focus=top)
 - [10 · Dạng danh sách](demo/index.html#/ielts/plan/week?s=mid)
-- [11 · Màn làm bài từ đường](demo/index.html#/ielts/listening/cam15-t3?parts=3&from=road&node=b24m2&s=mid)
-- [11b · Kết quả → Về Lộ trình](demo/index.html#/ielts/listening/cam15-t3/result?attempt=a1&from=road&node=b24m2&s=mid)
+- [11 · Màn làm bài từ đường (Nghe theo cấp)](demo/index.html#/ielts/graded/listening/voa-a2-07?from=road&node=b24m2&s=mid)
+- [11b · Kết quả → Về Lộ trình](demo/index.html#/ielts/graded/listening/voa-a2-07?from=road&node=b24m2&s=mid&step=result)
+
+## S5 · Đường học theo tầng (`s5-tiers`)
+
+- [1 · Tiền IELTS · Chặng 1: thẻ bước](demo/index.html#/ielts/plan?s=new&sheet=cur)
+- [2 · Nền tảng · Chặng 3: Nghe theo cấp, Viết câu](demo/index.html#/ielts/plan?s=mid&sheet=cur)
+- [3 · Nền tảng · Chặng 9: Viết đoạn](demo/index.html#/ielts/plan?s=f9&sheet=cur)
+- [4 · Danh sách chặng: ngữ pháp từng chặng](demo/index.html#/ielts/plan?s=mid&picker=1&focus=top)
+- [5 · Định dạng · Chặng 14: dải dạng đề chính](demo/index.html#/ielts/plan?s=fmt)
+- [6 · Định dạng: thẻ bước luyện dạng đề](demo/index.html#/ielts/plan?s=fmt&sheet=cur)
+- [7 · Danh sách chặng: dạng đề từng chặng](demo/index.html#/ielts/plan?s=fmt&picker=1&focus=top&unit=14)
+- [8 · Màn Đọc theo cấp](demo/index.html#/ielts/graded/reading/a2-12?from=road&node=b23m1&s=mid)
+- [9 · Bài học dạng True/False/Not Given](demo/index.html#/ielts/qtype/lesson?from=road&node=b131m1&s=fmt)
+- [10 · Cúp Kiểm tra mốc 1 sáng](demo/index.html#/ielts/plan?s=ms)
+- [11 · Thẻ cúp: 3 điều kiện](demo/index.html#/ielts/plan?s=ms&sheet=M1)
+- [12 · Màn Kiểm tra mốc (Chế độ thi)](demo/index.html#/ielts/plan/milestone/1/run?from=road&node=M1m0&s=ms)
+- [13 · Kết quả mốc: đạt](demo/index.html#/ielts/plan/milestone/1?r=pass&from=road&s=ms)
+- [14 · Kết quả mốc: chưa đạt](demo/index.html#/ielts/plan/milestone/1?r=fail&from=road&s=msf)
+- [15 · Kết quả mốc: chưa đạt lần 2](demo/index.html#/ielts/plan/milestone/1?r=fail2&from=road&s=rev)
+- [16 · Đạt mốc: Mốc 2 mở, Chặng 13](demo/index.html#/ielts/plan?s=m2&ms=pass)
+- [17 · Chặng Ôn luyện trên đường](demo/index.html#/ielts/plan?s=rev&ms=fail)
+- [18 · Chặng Ôn luyện: thẻ bước](demo/index.html#/ielts/plan?s=rev&sheet=cur)
+- [19 · Danh sách chặng có Chặng Ôn luyện](demo/index.html#/ielts/plan?s=rev&picker=1&focus=top)
+- [20 · Chặng 12: cúp mốc làm lại sau Ôn luyện](demo/index.html#/ielts/plan?s=rev&unit=12&focus=future)
+- [21 · Tuần Nền tảng: hôm nay T4](demo/index.html#/ielts/plan/week?s=mid)
+- [22 · Tuần Nền tảng: xem trước CN](demo/index.html#/ielts/plan/week?s=mid&day=7)
+- [23 · CN: Kiểm tra tuần nền tảng](demo/index.html#/ielts/plan/week?s=mid&today=7)
+- [24 · Màn Kiểm tra tuần nền tảng](demo/index.html#/ielts/plan/check?from=road&node=w7m1&s=mid&today=7)
+- [25 · Kết quả kiểm tra tuần](demo/index.html#/ielts/plan/check?from=road&node=w7m1&s=mid&today=7&step=result)
 
 ## S6 · Luyện thêm (`s6-practice`)
 

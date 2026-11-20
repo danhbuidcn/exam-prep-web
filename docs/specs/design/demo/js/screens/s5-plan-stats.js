@@ -21,23 +21,29 @@
     listening: { ic: 'headphones', c: 'l', href: '/ielts/listening/cam15-t3?parts=3' },
     reading: { ic: 'bookopen', c: 'r', href: '/ielts/reading/cam15-t2?parts=1' },
     dictation: { ic: 'pen', c: 'l', href: '/ielts/dictation/d14' },
-    diagnostic: { ic: 'target', c: 'p', href: '/ielts/diagnostic' }
+    diagnostic: { ic: 'target', c: 'p', href: '/ielts/diagnostic' },
+    // Nội dung theo tầng (F11, 2026-11-20): Tiền IELTS, Nền tảng không có dạng đề IELTS
+    pron: { ic: 'Phát âm', c: 'n', href: '/ielts/pronunciation/step/next' },
+    listening_lv: { ic: 'headphones', c: 'l', href: '/ielts/graded/listening/voa-a2-07' },
+    reading_lv: { ic: 'bookopen', c: 'r', href: '/ielts/graded/reading/a2-12' },
+    writing_sentence: { ic: 'Viết', c: 'w', href: '/ielts/writing/short?mode=sentence' }
   };
   var STEP1 = [
     { id: 'diag', k: 'diagnostic', t: 'Kiểm tra đầu vào', m: 10, d: 'Đọc + Nghe · tự đổi độ khó' },
     { id: 'b1m0', k: 'vocab_review', t: 'Ôn từ vựng', m: 10, d: '24 từ đến hạn' },
     { id: 'b1m1', k: 'vocab_new', t: 'Học nhóm từ', m: 10, d: 'Nhóm Trường học' },
-    { id: 'b1m2', k: 'listening', t: 'Nghe · Section 1', m: 30, d: 'Form completion', band: '5.0' },
-    { id: 'b1m3', k: 'grammar', t: 'Ngữ pháp', m: 15, d: 'Present Perfect · Bài 1' }];
+    { id: 'b1m2', k: 'grammar', t: 'Ngữ pháp', m: 20, d: 'Động từ to be' },
+    { id: 'b1m3', k: 'pron', t: 'Phát âm: bước tiếp theo', m: 15, d: 'Lộ trình phát âm' }];
   var STEP24 = [
     { id: 'b24m0', k: 'vocab_review', t: 'Ôn từ vựng', m: 10, d: '22 từ đến hạn' },
-    { id: 'b24m1', k: 'vocab_new', t: 'Học nhóm từ', m: 10, d: 'Nhóm Giáo viên' },
-    { id: 'b24m2', k: 'listening', t: 'Nghe · Section 1', m: 30, d: 'Note completion', band: '5.5' },
-    { id: 'b24m3', k: 'grammar', t: 'Ngữ pháp', m: 15, d: 'Articles · Bài 1' }];
+    { id: 'b24m1', k: 'grammar', t: 'Ngữ pháp', m: 20, d: 'Từ loại + vị trí · Bài 2' },
+    { id: 'b24m2', k: 'listening_lv', t: 'Nghe theo cấp', m: 25, d: 'VOA · A2 · The weekend market' },
+    { id: 'b24m3', k: 'writing_sentence', t: 'Viết câu', m: 25, d: '3 câu · cuối tuần trước · vị trí từ' }];
   var STEP25 = [
-    { id: 'b25m0', k: 'vocab_review', t: 'Ôn từ vựng', m: 10, d: '19 từ đến hạn' },
-    { id: 'b25m1', k: 'reading', t: 'Đọc · Passage 2', m: 30, d: 'True/False/Not Given', band: '5.0' },
-    { id: 'b25m2', k: 'dictation', t: 'Chính tả', m: 15, d: 'Bài 17 · Lost property' }];
+    { id: 'b25m0', k: 'vocab_new', t: 'Học nhóm từ', m: 10, d: 'Nhóm Bằng cấp' },
+    { id: 'b25m1', k: 'grammar', t: 'Ngữ pháp', m: 20, d: 'Từ loại + vị trí · Bài 3' },
+    { id: 'b25m2', k: 'dictation', t: 'Chính tả', m: 15, d: 'Bài 17 · Lost property' },
+    { id: 'b25m3', k: 'pron', t: 'Phát âm: bước tiếp theo', m: 15, d: 'Lộ trình phát âm' }];
   var SC = {
     new: { no: 1, unit: 1, steps: STEP1, prog: [], today: 0, streak: 0, band: null },
     mid: { no: 24, unit: 3, steps: STEP24, prog: [1, 1], today: 0, streak: 6, band: '5.0' },

@@ -327,7 +327,7 @@
       '<section class="s4-right" aria-label="Bài viết"><textarea id="s4-ta" class="s4-ta" data-id="' + id + '" data-task="' + task + '" placeholder="Bắt đầu viết bài của bạn…" aria-label="Bài viết Task ' + task + '">' + esc(text) + '</textarea>' +
       short + (over ? infoBar('Hết giờ — bạn vẫn viết tiếp được. Đồng hồ đếm âm.', 'warn', 'clock') : '') +
       '<div class="s4-foot"><span id="s4-wc" class="s4-wc">' + n + ' / ' + MIN[task] + ' từ</span>' + warn + status + UI.btn('Cần trợ giúp?', { kind: 'ghost', sm: true, icon: 'sparkles', act: 's4:tutor', data: { v: 'write' } }) + '</div></section></div>';
-    var html = UI.examFrame({ back: { label: 'Danh sách', href: '#/ielts/writing', act: 's4:wexit' }, title: whole ? 'Viết' : 'Viết · Task ' + task,
+    var html = UI.examFrame({ back: q.from === 'road' ? { label: 'Lộ trình', href: '#/ielts/plan', act: 'r:exit' } : { label: 'Danh sách', href: '#/ielts/writing', act: 's4:wexit' }, title: whole ? 'Viết' : 'Viết · Task ' + task,
       seg: whole ? { items: [['1', 'Task 1'], ['2', 'Task 2']], on: String(task), act: 's4:wtask' } : null, timer: over ? 0 : sec,
       primary: { label: 'Nộp bài', act: 's4:wsubmit', data: { id: id } }, body: body });
     if (over) html = html.replace(/<span class="timer[^"]*">.*?<\/span>/, '<span class="timer dng">' + ic('clock', 16) + '−0:42</span>');

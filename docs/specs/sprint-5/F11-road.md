@@ -13,15 +13,15 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 - `/`, sau đăng nhập, sau F1 "Lộ trình đã sẵn sàng" → `/ielts/plan`.
 - Menu: "Lộ trình" là mục đầu tiên; thanh tab dưới (< 1024): tab đầu tiên.
-- Dạng danh sách ở `/ielts/plan/week`, link "Xem dạng danh sách" ở cuối đường; đầu trang: "‹ Lộ trình".
+- Dạng danh sách ở `/ielts/plan/week`, link "Xem dạng danh sách" ở cuối đường; đầu trang: "‹ Lộ trình". Nội dung: việc tuần này chia theo ngày theo mẫu tuần [F6](F6-weekly-plan.md#mẫu-tuần-theo-tầng-phút-b--120-theo-thứ-tự-ưu-tiên) (7 ô T2–CN, ngày tới chỉ xem trước, ngày qua không ghi bỏ lỡ; CN tầng Nền tảng = Kiểm tra tuần nền tảng) + các bước của chặng hiện tại. Tiến độ vẫn tính theo Bước.
 
 ## Bố cục (từ trên xuống) — tham khảo Duolingo (xem trên tablet 2026-11-18)
 
 1. **Thanh trên (dính):** band dự đoán → mục tiêu · Mốc m · Chặng c/tổng + thanh % · chuỗi ngày (lửa) · "Hôm nay: 1 mục là đạt" / "✓ Đạt hôm nay".
-2. **Dải chặng (dính, màu theo tầng):** "CHẶNG N · TẦNG" · tên chủ đề · "x/10 bước" ▾ · nút ‹ › đổi chặng. Bấm giữa dải → mở **danh sách chặng** ngay dưới dải (không nổi): nhóm theo Mốc, mỗi dòng "Chặng N · chủ đề · tầng · x/10"; bấm để chọn.
+2. **Dải chặng (dính, màu theo tầng):** "CHẶNG N · TẦNG" · tên chủ đề · "x/10 bước" ▾ · nút ‹ › đổi chặng. Định dạng: dòng đầu "CHẶNG N · {dạng đề chính}" (vd "Chặng 14 · Đọc True/False/Not Given"), dòng cuối "Định dạng · x/10 bước". Bấm giữa dải → mở **danh sách chặng** ngay dưới dải (không nổi): nhóm theo Mốc, mỗi dòng "Chặng N · chủ đề" + "tầng · trọng tâm" (Nền tảng: ngữ pháp của chặng; Định dạng: dạng đề chính) · x/10; bấm để chọn.
 3. **Chỉ hiện các bước của chặng đang chọn** (mặc định chặng hiện tại). Mỗi bước = việc của 1 ngày. 10 nút tròn 3D (76×68, bóng đáy 8px, màu tầng) xếp lượn ±44/72px quanh giữa; không có chữ dưới nút. Bước 9 "Ôn tập" (màu `amber`, icon lặp), bước 10 "Kiểm tra chặng" (cúp to).
 4. **Bước hiện tại:** nút to hơn + vòng đoạn x/y mục quanh nút + bóng chữ nhún nhảy "TIẾP TỤC / BẮT ĐẦU · x/y mục".
-5. **Cuối chặng:** vạch chia "Chặng N+1 · chủ đề" + nút "Xem chặng N+1" (tương lai: "Xem trước", khoá) + "Dạng danh sách".
+5. **Cuối chặng:** vạch chia "Chặng N+1 · chủ đề" + nút "Xem chặng N+1" (tương lai: "Xem trước", khoá) + "Dạng danh sách". Chặng cuối mốc: trước vạch chia có vạch "Mốc m · Band x" + nút cúp **Kiểm tra mốc** (mục Kiểm tra mốc).
 
 - Tầng → màu: Tiền IELTS `skill-l` · Nền tảng `primary` · Định dạng `skill-r` · Chính xác `exam` (không dùng đỏ `skill-s`: trông như lỗi). Chặng chưa mở: dải `muted`.
 - Mở trang → tự cuộn tới Bước hiện tại. Chặng quá khứ: mọi bước ✓, bấm xem/làm lại. Chặng tương lai: mọi bước khoá (xem trước).
@@ -56,6 +56,9 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 - Số từ: nguồn nêu ~2.000 khi rời nền tảng, 5.000–6.000 cho 6.5; mốc giữa do Claude nội suy.
 - Màn kết quả: từng điều kiện ✓/✗. Chưa đạt → chèn 1 **chặng Ôn luyện** (10 bước) dồn vào điều kiện thiếu (thiếu từ → thêm từ mới + ôn; kỹ năng thấp → việc của kỹ năng đó), rồi kiểm tra lại. Chưa đạt lần 2 → gợi ý "Tăng phút/ngày, hạ mục tiêu hoặc dời ngày thi".
+- Trên đường: cúp = nút thứ 11 của chặng cuối mốc, màu `exam`, sáng khi xong 10 bước; thẻ cúp liệt kê 3 điều kiện + số từ đã thuộc hiện tại.
+- Kết quả: `/ielts/plan/milestone/[m]` (trang thường). Đạt: cúp, band tổng/đích, 3 điều kiện ✓, thẻ "Đã mở Mốc m+1" + "Vào Chặng N"; về đường có thẻ "Đạt Mốc m" trên dải (đóng được) + toast. Chưa đạt: điều kiện thiếu ghi số còn thiếu (vd "Viết 4.0 · cần 4.5", "thiếu 80 từ"), thẻ "Đã chèn Chặng Ôn luyện" + việc dồn vào + "Bắt đầu Chặng Ôn luyện".
+- **Chặng Ôn luyện** trên đường: chèn ngay sau chặng cuối mốc; dải màu `amber` sọc chéo "Chặng Ôn luyện · Mốc m", dòng cuối "Thiếu: {điều kiện} · x/10 bước"; bước "Ôn luyện · Bước N"; bước 10 "Kiểm tra lại mốc m". Thanh trên "Mốc m · Ôn luyện". Cúp mốc cũ: xám, viền cam đứt, chữ "Làm lại sau Ôn luyện", bấm → toast.
 
 ## Trạng thái nút Bước
 
@@ -86,10 +89,13 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 | `grammar_check` | `/ielts/grammar/check/run` |
 | `dictation` | bài chính tả đầu tiên chưa làm ở cấp độ người học → `/ielts/dictation/[id]` |
 | `reading`, `listening`, `weekly_check` | bài đã chọn (`content_ref`, `content_parts`) như `taskHref` hiện tại |
-| `milestone_check` | `/ielts/exam` |
+| `milestone_check` | `/ielts/exam` (Chế độ thi) → kết quả `/ielts/plan/milestone/[m]` |
 | Diagnostic | `/ielts/diagnostic` |
 | `pronunciation` | bước F8 tiếp theo → `/ielts/pronunciation/step/[id]` |
-| `writing_sentence`, `writing_paragraph` | màn Viết ngắn (S4, cần mockup); chưa có màn → như `grammar` |
+| `writing_sentence`, `writing_paragraph` | `/ielts/writing/short?mode=sentence\|paragraph` ([S4 F9](../sprint-4/F9-short-writing.md)) |
+| `listening_graded`, `reading_graded` (Nghe/Đọc theo cấp) | bài theo cấp chưa làm ở CEFR người học → `/ielts/graded/[listening\|reading]/[id]` (bài + câu hỏi hiểu ý, kết quả "Đúng x/5") |
+| `question_type_lesson` (Định dạng bước 1) | bài học dạng đề chính của chặng (luật + mẹo + 5 câu thử) → `/ielts/lessons/[mã]` (S6 F5) |
+| `foundation_check` (Kiểm tra chặng Tiền IELTS/Nền tảng, CN Kiểm tra tuần nền tảng) | `/ielts/plan/check` (4 phần: từ, ngữ pháp, chính tả, nghe/đọc theo cấp; kết quả % + điểm từng phần, từ sai vào Ôn từ ngày mai) |
 | Việc chưa có màn (Viết, Nói, …) | đã được thay khi sinh tuần (F6); còn sót → như `vocab_new` |
 
 - Hết bài phù hợp → link danh sách tương ứng (không để nút chết).
@@ -127,5 +133,7 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 ## Cần sửa code (2026-11-20, theo mục Nội dung theo tầng)
 
-- `curriculum.ts`: bỏ Viết Task 2 và passage/section dạng đề ở chặng 1–12; thêm việc `pronunciation`, `writing_sentence`, `writing_paragraph`; ngữ pháp và dạng đề chính theo thứ tự trên.
-- Kiểm tra mốc: 3 điều kiện + chặng Ôn luyện.
+- `curriculum.ts`: bỏ Viết Task 2 và passage/section dạng đề ở chặng 1–12; thêm việc `pronunciation`, `writing_sentence`, `writing_paragraph`, `listening_graded`, `reading_graded`, `foundation_check`, `question_type_lesson`; ngữ pháp và dạng đề chính theo thứ tự trên. Mẫu bước theo mockup [road.js](../design/demo/js/screens/road.js) (`TPL`).
+- Kiểm tra mốc: 3 điều kiện + chặng Ôn luyện + màn kết quả `/ielts/plan/milestone/[m]`.
+- `/ielts/plan/week`: chia theo ngày theo mẫu tuần F6.
+- Mockup: [s5-plan-stats.md · Đường học theo tầng](../design/screens/s5-plan-stats.md#đường-học-theo-tầng-s5-tiers-2026-11-20).

@@ -1,6 +1,6 @@
 # F6 — Lộ trình tuần + mốc 15 tháng
 
-Thuộc: [Sprint 5](index.md). Route: `/ielts/plan`.
+Thuộc: [Sprint 5](index.md). Route: `/ielts/plan`, dạng danh sách theo ngày `/ielts/plan/week` ([F11](F11-road.md#vào-app)). Mockup tuần Nền tảng: [s5-plan-stats.md](../design/screens/s5-plan-stats.md#đường-học-theo-tầng-s5-tiers-2026-11-20) màn 21–25.
 
 ## Mục tiêu
 
@@ -69,6 +69,6 @@ flowchart TD
 3. **Ngày chọn:**
    - Hôm nay: khối [F5](F5-today-plan.md).
    - Ngày tới: "Xem trước — bài cụ thể chốt khi đến ngày, theo kết quả mới nhất."
-   - Ngày đã qua còn việc: "Đã bỏ lỡ N việc — làm bù bất kỳ lúc nào, không bị phạt."
-   - CN: "Kiểm tra Chủ nhật — đo cả tuần bằng đề chưa làm".
+   - Ngày đã qua: "x/y mục", không ghi bỏ lỡ (decisions 2026-11-18).
+   - CN: "Kiểm tra Chủ nhật — đo cả tuần bằng đề chưa làm". Nền tảng: khối "Kiểm tra tuần nền tảng · 60 phút" liệt kê 4 phần, nút "Bắt đầu kiểm tra" (ngày khác: "Mở vào Chủ nhật") → `/ielts/plan/check` → kết quả % + điểm từng phần → về danh sách tuần.
 4. **{N} tuần của bạn** (thu gọn): 4 tầng ("Bạn đang ở đây"), 4 mốc + ngày (kéo dài ghi "+4 tuần"), cảnh báo khả thi, thẻ từng tuần.

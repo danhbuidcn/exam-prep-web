@@ -39,9 +39,9 @@ try {
   let screens = await probe.evaluate(() => EP.screens());
   await probe.close();
   if (onlyModule) screens = screens.filter((s) => s.module === onlyModule);
-  if (match) screens = screens.filter((s) => (s.label + s.hash).includes(match));
   const counter = {};
   screens.forEach((s) => { counter[s.module] = (counter[s.module] || 0) + 1; s.name = `${s.module}-${String(counter[s.module]).padStart(2, "0")}-${slug(s.label)}`; });
+  if (match) screens = screens.filter((s) => (s.label + s.hash).includes(match)); // after numbering: --match keeps the module's file names
   console.log(`${screens.length} screens`);
   for (const [device, [width, height]] of Object.entries(devices)) {
     if (onlyDevice && onlyDevice !== device) continue;
