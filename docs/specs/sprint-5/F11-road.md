@@ -26,8 +26,36 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 - Tầng → màu: Tiền IELTS `skill-l` · Nền tảng `primary` · Định dạng `skill-r` · Chính xác `exam` (không dùng đỏ `skill-s`: trông như lỗi). Chặng chưa mở: dải `muted`.
 - Mở trang → tự cuộn tới Bước hiện tại. Chặng quá khứ: mọi bước ✓, bấm xem/làm lại. Chặng tương lai: mọi bước khoá (xem trước).
 - Theo Duolingo: Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson. 1 Chặng = 1 chủ đề = 10 Bước: 8 bước học (3–4 mục, ~45–65 phút) + Ôn tập + Kiểm tra chặng. 46 chặng; Mốc 1–4 sau chặng 12, 28, 37, 46. Tầng: 1–2 Tiền IELTS · 3–12 Nền tảng · 13–28 Định dạng · 29–46 Chính xác.
+- Nội dung từng tầng: mục **Nội dung theo tầng** bên dưới (theo [nghiên cứu 0 → 7.0](research/ielts-0-to-7-roadmaps.md), owner 2026-11-20).
 - Người mới chưa làm F2: Bước 1 có thêm mục "Kiểm tra đầu vào" (gợi ý đầu tiên) + nút "Bỏ qua kiểm tra đầu vào".
 - Không dùng emoji: lửa, cúp là icon.
+
+## Nội dung theo tầng
+
+| Tầng | Chặng | Có | Không có |
+| --- | --- | --- | --- |
+| Tiền IELTS | 1–2 | từ mới + ôn · ngữ pháp A1–A2 · Phát âm F8 chặng 0–3 (mỗi bước 1 mục) · chép chính tả · nghe/đọc dễ · Nói P1 ngắn | dạng đề IELTS, chấm band |
+| Nền tảng | 3–12 | từ mới + ôn · 1 chủ đề ngữ pháp/chặng (bảng dưới) · Phát âm F8 chặng 4–7 (2 bước 1 mục, tới khi xong F8) · chép chính tả · nghe/đọc theo cấp · Nói P1 + AI · Viết câu (3–7) → Viết đoạn (8–12) | Viết Task 1/2 đủ bài, passage/section dạng đề IELTS |
+| Định dạng | 13–28 | mỗi chặng 1 **dạng đề chính** (bảng dưới): bài học dạng đó → luyện dạng đó → Kiểm tra chặng trộn dạng đã học · Viết Task 1/2 đủ bài · Nói P1–3 | đề tính giờ đủ 4 kỹ năng |
+| Chính xác | 29–46 | đề tính giờ · dồn Viết/Nói (2 kỹ năng hay kéo điểm từ 6.0) · nhật ký lỗi | |
+
+- **Ngữ pháp Nền tảng** (chặng 3 → 12): từ loại + vị trí trong câu · thì đơn (hiện tại, quá khứ, tương lai) · thì tiếp diễn · thì hoàn thành · so sánh · liên từ + câu ghép · mệnh đề quan hệ · bị động · câu điều kiện · câu phức (mệnh đề danh từ, trạng ngữ).
+- **Dạng đề chính Định dạng** (chặng 13 → 28): Nghe Form/Note completion · Đọc True/False/Not Given · Nghe Multiple choice · Đọc Matching headings · Nghe Map/Plan labelling · Đọc Sentence/Summary completion · Nghe Matching · Đọc Multiple choice · Nghe Sentence completion · Đọc Yes/No/Not Given · Nghe Table/Flow-chart · Đọc Matching information · Đọc Table/Flow-chart/Diagram · Đọc Short answer · 2 chặng trộn (Nghe, Đọc).
+- Viết Task 1/Task 2 ở Định dạng xoay vòng dạng biểu đồ và dạng bài luận theo Mastery ([F7](F7-mastery.md)).
+
+## Kiểm tra mốc (cúp sau chặng 12, 28, 37, 46)
+
+- Đạt khi đủ cả 3: band tổng ≥ đích · mỗi kỹ năng ≥ đích − 0.5 · số từ đã thuộc (thẻ FSRS ở trạng thái Review) ≥ mức dưới.
+
+| Mốc | Đích | Từ đã thuộc |
+| --- | --- | --- |
+| 1 | 5.0 | 2.500 |
+| 2 | 6.0 | 4.000 |
+| 3 | 6.5 | 5.000 |
+| 4 | 7.0 | 6.000 |
+
+- Số từ: nguồn nêu ~2.000 khi rời nền tảng, 5.000–6.000 cho 6.5; mốc giữa do Claude nội suy.
+- Màn kết quả: từng điều kiện ✓/✗. Chưa đạt → chèn 1 **chặng Ôn luyện** (10 bước) dồn vào điều kiện thiếu (thiếu từ → thêm từ mới + ôn; kỹ năng thấp → việc của kỹ năng đó), rồi kiểm tra lại. Chưa đạt lần 2 → gợi ý "Tăng phút/ngày, hạ mục tiêu hoặc dời ngày thi".
 
 ## Trạng thái nút Bước
 
@@ -60,6 +88,8 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 | `reading`, `listening`, `weekly_check` | bài đã chọn (`content_ref`, `content_parts`) như `taskHref` hiện tại |
 | `milestone_check` | `/ielts/exam` |
 | Diagnostic | `/ielts/diagnostic` |
+| `pronunciation` | bước F8 tiếp theo → `/ielts/pronunciation/step/[id]` |
+| `writing_sentence`, `writing_paragraph` | màn Viết ngắn (S4, cần mockup); chưa có màn → như `grammar` |
 | Việc chưa có màn (Viết, Nói, …) | đã được thay khi sinh tuần (F6); còn sót → như `vocab_new` |
 
 - Hết bài phù hợp → link danh sách tương ứng (không để nút chết).
@@ -94,3 +124,8 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 - Chuỗi ngày tính từ `done_at` của mục đã xong (giờ người học). Kiểm tra đầu vào (`diag`) không tính vào chuỗi ngày.
 - API thêm `POST /ielts/road/items/:key/done` (màn kết quả gọi) và `POST /ielts/road/skip-diagnostic`; `GET /ielts/road` trả thêm `header.last7`, `header.weekday`, `header.bands`, `header.targets`, `diagnostic`.
 - Ảnh chụp bản code: `docs/reviews/2026-11-19-road-f11/`; test trình duyệt: `tools/road-e2e.mjs`.
+
+## Cần sửa code (2026-11-20, theo mục Nội dung theo tầng)
+
+- `curriculum.ts`: bỏ Viết Task 2 và passage/section dạng đề ở chặng 1–12; thêm việc `pronunciation`, `writing_sentence`, `writing_paragraph`; ngữ pháp và dạng đề chính theo thứ tự trên.
+- Kiểm tra mốc: 3 điều kiện + chặng Ôn luyện.
