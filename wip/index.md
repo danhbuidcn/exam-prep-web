@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-20 | Nghiên cứu lộ trình IELTS 0 → 7.0 để áp vào Đường học | 🔄 spec xong; mockup xếp hàng sau mockup phát âm | [2026-11-20-ielts-roadmap-research.md](2026-11-20-ielts-roadmap-research.md) |
+| 2026-11-20 | Nghiên cứu lộ trình IELTS 0 → 7.0 để áp vào Đường học | 🔄 spec + mockup xong (33 màn, 198 ảnh), chờ owner xem; code sau khi F11 gộp | [2026-11-20-ielts-roadmap-research.md](2026-11-20-ielts-roadmap-research.md) |
 | 2026-11-20 | Lộ trình phát âm: IPA, âm ≠ chữ, 1 chữ nhiều cách đọc (read/read), đồng âm, trọng âm, âm trong câu | ✅ spec + mockup xong (48 màn, 288 ảnh), đã merge main, chờ owner xem; code sau release 2026-11-19 | [2026-11-20-pronunciation-path.md](2026-11-20-pronunciation-path.md) |
 | 2026-11-19 | Ra sản phẩm sớm: định dạng nội dung v2 → 4 lô nội dung đợt 1 (~200 nhóm) · code Đường học F11 · code Từ vựng F9 · hoàn tất S4 → tích hợp + release PROD | 🔄 coord-run: ep-vocab-format-v2, ep-code-road-f11, ep-s4-finish đang chạy; F9 + 4 lô nội dung chờ format-v2; release đã bật (owner ok 2026-11-19), chạy sau cùng; tài khoản personal | [format-v2](2026-11-19-vocab-format-v2.md) · nội dung [a2](2026-11-19-vocab-content-a2.md) [b1a](2026-11-19-vocab-content-b1a.md) [b1b](2026-11-19-vocab-content-b1b.md) [b2](2026-11-19-vocab-content-b2.md) · [F11](2026-11-19-code-road-f11.md) · [F9](2026-11-19-code-vocab-f9.md) · [S4](2026-11-19-s4-finish.md) · [release](2026-11-19-integrate-release.md) |
 | 2026-11-19 | Từ vựng: trang chủ 2 cột như Lộ trình, khối Hôm nay nổi bật, gom Sắp có | ✅ mockup xong, chờ owner xem | [2026-11-19-vocab-home-focus.md](2026-11-19-vocab-home-focus.md) |

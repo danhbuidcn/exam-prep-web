@@ -1,0 +1,35 @@
+/* S5 · Đường học theo tầng: kết quả Kiểm tra mốc (3 điều kiện) + màn Kiểm tra mốc. Selector bắt đầu bằng .tr-; dùng thêm thẻ chung của road.css (.rcard, .rch, .rback). */
+.tr-ms { display:flex; flex-direction:column; gap:16px; }
+.tr-hero { align-items:center; text-align:center; padding:28px 20px; gap:8px; }
+.tr-hic { width:80px; height:80px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.tr-hero.ok .tr-hic { background:color-mix(in srgb,var(--amber) 22%,var(--card)); color:var(--warning); border:3px solid var(--amber); }
+.tr-hero.miss .tr-hic { background:var(--muted); color:var(--muted-fg); border:3px solid var(--input); }
+.tr-hero h1 { font-size:24px; line-height:32px; }
+.tr-band { display:inline-flex; align-items:baseline; gap:8px; padding:6px 16px; border-radius:999px; background:var(--muted); }
+.tr-band b { font-size:22px; line-height:28px; } .tr-band small, .tr-band span { color:var(--muted-fg); font-size:13px; }
+.tr-grid { display:grid; gap:16px; }
+@container app (min-width:1024px) { .tr-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:start; } }
+.tr-cl { list-style:none; display:flex; flex-direction:column; }
+.tr-c { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--border); }
+.tr-c:first-child { border-top:0; }
+.tr-ci { width:32px; height:32px; flex:none; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.tr-c.ok .tr-ci { background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
+.tr-c.no .tr-ci { background:color-mix(in srgb,var(--warning) 14%,transparent); color:var(--warning); }
+.tr-ct { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.tr-ct > b { font-weight:600; } .tr-ct > small { color:var(--muted-fg); }
+.tr-sk { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.tr-sk li { display:flex; flex-direction:column; align-items:center; padding:6px 4px; border-radius:10px; background:color-mix(in srgb,var(--c) 10%,transparent); font-size:12px; }
+.tr-sk li b { font-size:15px; color:var(--c); }
+.tr-sk li.low { outline:2px solid var(--warning); outline-offset:-2px; }
+.tr-wb.low i { background:var(--amber); }
+.tr-note { font-size:12px; color:var(--muted-fg); }
+.tr-ul { margin-left:18px; display:flex; flex-direction:column; gap:4px; }
+.tr-btns { display:flex; flex-wrap:wrap; gap:10px; }
+.tr-opts { display:flex; flex-wrap:wrap; gap:8px; }
+.tr-next { border-color:color-mix(in srgb,var(--skill-r) 35%,var(--border)); }
+.tr-rev { border-color:color-mix(in srgb,var(--amber) 45%,var(--border)); }
+.tr-parts { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.tr-parts li { display:flex; flex-direction:column; gap:2px; padding:10px; border-radius:12px; background:var(--muted); }
+.tr-parts li.on { background:color-mix(in srgb,var(--skill-r) 12%,transparent); outline:2px solid var(--skill-r); outline-offset:-2px; }
+.tr-pi { color:var(--muted-fg); } .tr-parts small { font-size:12px; color:var(--muted-fg); }
+@container app (max-width:767px) { .tr-parts { grid-template-columns:repeat(2,minmax(0,1fr)); } .tr-btns .btn, .tr-opts .btn { flex:1 1 100%; } }

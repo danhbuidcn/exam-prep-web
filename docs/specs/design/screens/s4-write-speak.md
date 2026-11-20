@@ -1,6 +1,6 @@
 # Mockup S4 · Viết & Nói
 
-Phân hệ `s4-write-speak`: [demo](../demo/index.html) · code [s4-write-speak.js](../demo/js/screens/s4-write-speak.js) + [s4-write-speak.css](../demo/css/s4-write-speak.css). Spec: [Sprint 4](../../sprint-4/index.md) (F1–F8). Demo cũ của sprint (`sprint-4/design/demo`) đã chuyển sang khung chung.
+Phân hệ `s4-write-speak`: [demo](../demo/index.html) · code [s4-write-speak.js](../demo/js/screens/s4-write-speak.js) + [s4-write-speak.css](../demo/css/s4-write-speak.css). Spec: [Sprint 4](../../sprint-4/index.md) (F1–F9). Demo cũ của sprint (`sprint-4/design/demo`) đã chuyển sang khung chung.
 
 Mở demo, chọn nhóm **S4 · Viết & Nói** ở ô "Màn" để thấy 67 màn; hoặc dùng link `#/ielts/...` bên dưới. Mọi màn có 3 cỡ (390 / 768 / 1440) × sáng/tối, 0 tràn ngang, 0 lỗi console (`node tools/mockup-shots.mjs --module s4-write-speak`). AI chấm, ghi âm, nhận giọng là mô phỏng (kết quả mẫu cố định).
 
@@ -31,6 +31,7 @@ Mở demo, chọn nhóm **S4 · Viết & Nói** ở ô "Màn" để thấy 67 m�
 | | Quay Part 1 (gợi ý) · Part 2 · Part 3 · cài đặt · lịch sử · lịch sử rỗng | [p1](../demo/index.html#/ielts/impromptu/run?part=1&hint=1) · [p2](../demo/index.html#/ielts/impromptu/run?part=2&hint=1) · [p3](../demo/index.html#/ielts/impromptu/run?part=3) · [set](../demo/index.html#/ielts/impromptu?set=1) · [history](../demo/index.html#/ielts/impromptu/history) · [rỗng](../demo/index.html#/ielts/impromptu/history?empty=1) | Bắt đầu ghi / Dừng, ghi chú, Ẩn gợi ý |
 | F8 Nhận xét · Lỗi lặp | Danh sách Nhận xét (Viết + Nói) · rỗng kèm bài mẫu | [feedback](../demo/index.html#/ielts/feedback) · [rỗng](../demo/index.html#/ielts/feedback?empty=1) | thẻ → kết quả tương ứng |
 | | Lỗi lặp Viết & Nói (tab của Nhật ký lỗi) · rỗng | [mistakes](../demo/index.html#/ielts/mistakes) · [rỗng](../demo/index.html#/ielts/mistakes?empty=1) | "Luyện ngay" → bài ngữ pháp |
+| F9 Viết ngắn | Viết câu · Viết đoạn: trống, đang gõ, đang chấm, nhận xét từng câu, hết lượt AI | [câu](../demo/index.html#/ielts/writing/short?mode=sentence&st=typing&from=road&node=b24m3&s=mid) · [đoạn](../demo/index.html#/ielts/writing/short?mode=paragraph&st=typing&from=road&node=b82m2&s=f9) · [kết quả](../demo/index.html#/ielts/writing/short?mode=sentence&st=result&from=road&node=b24m3&s=mid) | xem mục [F9](#f9--viết-ngắn-s4-short-writing-2026-11-20) |
 
 ## Đã tự chốt
 
@@ -51,3 +52,24 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 ## Ảnh
 
 168 ảnh của 28 màn tiêu biểu (3 cỡ × sáng/tối) trong [screenshots](../screenshots/) (`s4-write-speak-*`). Chụp lại đủ 67 màn: `node tools/mockup-shots.mjs --module s4-write-speak`.
+
+## F9 · Viết ngắn (`s4-short-writing`, 2026-11-20)
+
+Code: [s4-short-writing.js](../demo/js/screens/s4-short-writing.js) + [s4-short-writing.css](../demo/css/s4-short-writing.css) (ô viết dùng lại class màn Viết F2). Spec: [F9](../../sprint-4/F9-short-writing.md). Route `/ielts/writing/short?mode=sentence|paragraph`, mở từ Đường học (Nền tảng: Viết câu chặng 3–7, Viết đoạn chặng 8–12). Chọn nhóm **S4 · Viết ngắn** ở ô "Màn": 8 màn × 3 cỡ × sáng/tối = 48 ảnh, 0 tràn ngang, 0 lỗi console (`node tools/mockup-shots.mjs --module s4-short-writing`).
+
+Tham số: `st=empty|typing|grading|result|quota` (không có `st` = viết tự do) · `ai=0` (nộp → hết lượt) · `from=road&node=<mục>&s=<kịch bản>`. Vòng bấm: [Bước 24](../demo/index.html#/ielts/plan?s=mid&sheet=cur) → Viết câu → gõ → Nộp → đang chấm → kết quả → Về Lộ trình (mục ✓, toast).
+
+| # | Màn | Demo | Nội dung | Chức năng | Ảnh (sáng) |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Viết câu · trống | [mở](../demo/index.html#/ielts/writing/short?mode=sentence&st=empty&from=road&node=b24m3&s=mid) | đề "3 câu thì quá khứ đơn về cuối tuần trước", 3 yêu cầu, ô viết trống, "0 từ · 0/3 câu", Nộp tắt | F9 | [desktop](../screenshots/s4-short-writing-01-1-viet-cau-trong-desktop-light.png) · [tablet](../screenshots/s4-short-writing-01-1-viet-cau-trong-tablet-light.png) · [mobile](../screenshots/s4-short-writing-01-1-viet-cau-trong-mobile-light.png) |
+| 02 | Viết câu · đang gõ | [mở](../demo/index.html#/ielts/writing/short?mode=sentence&st=typing&from=road&node=b24m3&s=mid) | "15 từ · 2/3 câu" + "Cần thêm 1 câu để nộp"; gõ đủ 3 câu → yêu cầu đầu ✓, Nộp sáng | F9 | [desktop](../screenshots/s4-short-writing-02-2-viet-cau-dang-go-2-3-cau-desktop-light.png) · [tablet](../screenshots/s4-short-writing-02-2-viet-cau-dang-go-2-3-cau-tablet-light.png) · [mobile](../screenshots/s4-short-writing-02-2-viet-cau-dang-go-2-3-cau-mobile-light.png) |
+| 03 | Viết câu · đang chấm | [mở](../demo/index.html#/ielts/writing/short?mode=sentence&st=grading&from=road&node=b24m3&s=mid) | "AI đang chấm từng câu…" + khung tải + Bài của bạn; tự sang kết quả sau ~1,6 giây | F9 | [desktop](../screenshots/s4-short-writing-03-3-viet-cau-dang-cham-desktop-light.png) · [tablet](../screenshots/s4-short-writing-03-3-viet-cau-dang-cham-tablet-light.png) · [mobile](../screenshots/s4-short-writing-03-3-viet-cau-dang-cham-mobile-light.png) |
+| 04 | Viết câu · kết quả | [mở](../demo/index.html#/ielts/writing/short?mode=sentence&st=result&from=road&node=b24m3&s=mid) | 7/10 + 3 chip; từng câu: lỗi gạch đỏ → chữ sửa xanh, "Câu tốt hơn", 1 dòng vì sao; "Bước 24 · 3/4 mục", Về Lộ trình · Viết lại | F9 | [desktop](../screenshots/s4-short-writing-04-4-viet-cau-nhan-xet-tung-cau-desktop-light.png) · [tablet](../screenshots/s4-short-writing-04-4-viet-cau-nhan-xet-tung-cau-tablet-light.png) · [mobile](../screenshots/s4-short-writing-04-4-viet-cau-nhan-xet-tung-cau-mobile-light.png) |
+| 05 | Viết câu · hết lượt AI | [mở](../demo/index.html#/ielts/writing/short?mode=sentence&st=quota&from=road&node=b24m3&s=mid) | "Hết lượt AI hôm nay", bài đã lưu, chấm sau 0:00, mục vẫn tính xong | F9 | [desktop](../screenshots/s4-short-writing-05-5-viet-cau-het-luot-ai-da-luu-desktop-light.png) · [tablet](../screenshots/s4-short-writing-05-5-viet-cau-het-luot-ai-da-luu-tablet-light.png) · [mobile](../screenshots/s4-short-writing-05-5-viet-cau-het-luot-ai-da-luu-mobile-light.png) |
+| 06 | Viết đoạn · trống | [mở](../demo/index.html#/ielts/writing/short?mode=paragraph&st=empty&from=road&node=b82m2&s=f9) | đề "1 đoạn 80–120 từ về người bạn ngưỡng mộ", 5 yêu cầu (có mệnh đề quan hệ của Chặng 9) | F9 | [desktop](../screenshots/s4-short-writing-06-6-viet-doan-trong-desktop-light.png) · [tablet](../screenshots/s4-short-writing-06-6-viet-doan-trong-tablet-light.png) · [mobile](../screenshots/s4-short-writing-06-6-viet-doan-trong-mobile-light.png) |
+| 07 | Viết đoạn · đang gõ | [mở](../demo/index.html#/ielts/writing/short?mode=paragraph&st=typing&from=road&node=b82m2&s=f9) | "47 / 80–120 từ", "Cần thêm 33 từ để nộp"; > 120 từ: "Hơi dài" (vẫn nộp được) | F9 | [desktop](../screenshots/s4-short-writing-07-7-viet-doan-dang-go-duoi-80-tu-desktop-light.png) · [tablet](../screenshots/s4-short-writing-07-7-viet-doan-dang-go-duoi-80-tu-tablet-light.png) · [mobile](../screenshots/s4-short-writing-07-7-viet-doan-dang-go-duoi-80-tu-mobile-light.png) |
+| 08 | Viết đoạn · kết quả | [mở](../demo/index.html#/ielts/writing/short?mode=paragraph&st=result&from=road&node=b82m2&s=f9) | 7/10; Cấu trúc đoạn 4 ô (câu chủ đề ✓, ý hỗ trợ ✓, câu kết ✗, mệnh đề quan hệ ✓); 6 câu nhận xét | F9 | [desktop](../screenshots/s4-short-writing-08-8-viet-doan-cau-truc-doan-tung-cau-desktop-light.png) · [tablet](../screenshots/s4-short-writing-08-8-viet-doan-cau-truc-doan-tung-cau-tablet-light.png) · [mobile](../screenshots/s4-short-writing-08-8-viet-doan-cau-truc-doan-tung-cau-mobile-light.png) |
+
+Bản tối: thay `light` bằng `dark`.
+
+Đã tự chốt: điểm /10 (không band, tầng Nền tảng chưa chấm band); câu đúng vẫn có dòng nhận xét, "Câu tốt hơn" chỉ khi có cách viết hay hơn; Nộp tắt tới khi đủ 3 câu (mỗi câu ≥ 5 từ) hoặc ≥ 80 từ; hết lượt AI vẫn tính mục xong.
