@@ -24,7 +24,8 @@
     listening: { short: 'Nghe', name: 'Nghe', c: 'l', skill: 'Nghe', icon: 'headphones', screen: 'Nghe', href: '/ielts/listening/cam15-t3?parts=3', pct: true },
     dictation: { short: 'Chính tả', name: 'Chính tả', c: 'l', skill: 'Nghe', icon: 'pen', screen: 'Chính tả', href: '/ielts/dictation/d14' },
     grammar_check: { short: 'Ôn NP', name: 'Ôn ngữ pháp', c: 'p', icon: 'Ngữ pháp', screen: 'Kiểm tra ngữ pháp', href: '/ielts/grammar/check/run' },
-    weekly_check: { short: 'Kiểm tra', name: 'Kiểm tra chặng', c: 'a', icon: 'flag', screen: 'Kiểm tra chặng', href: '/ielts/reading/cam14-t1?parts=2', pct: true }
+    weekly_check: { short: 'Kiểm tra', name: 'Kiểm tra chặng', c: 'a', icon: 'flag', screen: 'Kiểm tra chặng', href: '/ielts/reading/cam14-t1?parts=2', pct: true },
+    pron: { short: 'Phát âm', name: 'Phát âm: bước tiếp theo', c: 'n', icon: 'Phát âm', screen: 'Phát âm', href: '/ielts/pronunciation/step/next' } // F8: bước hiện tại của lộ trình phát âm (s6-pron.js)
   };
   // Mẫu bước tầng Nền tảng (Viết/Nói đã thay bằng mục có màn, như F6). [loại, phút, chi tiết theo bước 0..5 trong chặng]
   // Mẫu bước (kiểu Duolingo: bước ngắn 3–4 mục). Bước 0–7 xoay vòng A/B/C; bước 8 = Ôn tập chặng; bước 9 = Kiểm tra chặng.
@@ -45,6 +46,9 @@
     check: [['vocab_review', 15, []], ['weekly_check', 60, []]]
   };
   function tplOf(i) { return i === PER - 1 ? TPL.check : i === PER - 2 ? TPL.review : [TPL.a, TPL.b, TPL.c][i % 3]; }
+  // F8: tầng Tiền IELTS / Nền tảng (chặng 1–12), mỗi bước học thêm 1 mục "Phát âm: bước tiếp theo"
+  function tplFor(u, i) { return u <= 12 && i < PER - 2 ? tplOf(i).concat([['pron', 12, []]]) : tplOf(i); }
+  function pronDetail(scn) { return EP.pronNext ? EP.pronNext(scn === 'new' ? 'new' : 'mid').label : ''; }
   var TOPICS = ['Bản thân & gia đình', 'Thói quen hằng ngày', 'Giáo dục', 'Sức khoẻ', 'Công việc', 'Môi trường', 'Du lịch', 'Công nghệ', 'Truyền thông', 'Thành phố', 'Thể thao', 'Ẩm thực'];
   function topicOf(u) { return TOPICS[(u - 1) % TOPICS.length]; }
   var PER = 10; // bước mỗi chặng: 8 bước học + Ôn tập chặng + Kiểm tra chặng
@@ -55,7 +59,7 @@
     new: { unit: 1, cur: 0, placement: true, band: null, streak: 0, today: 0, past: null, prog: [] },
     mid: { unit: 3, cur: 3, band: '5.0', streak: 6, today: 0, past: [[1, 32], [2, 32]], prog: [1, 1] },
     done: { unit: 3, cur: 3, band: '5.0', streak: 6, today: 1, past: [[1, 32], [2, 32]], prog: [1, 1, 1] },
-    stepdone: { unit: 3, cur: 3, band: '5.0', streak: 6, today: 2, past: [[1, 32], [2, 32]], prog: [1, 1, 1] }
+    stepdone: { unit: 3, cur: 3, band: '5.0', streak: 6, today: 2, past: [[1, 32], [2, 32]], prog: [1, 1, 1, 0, 1] }
   };
   var BANDS = { l: '5.5', r: '5.0', w: '4.5', s: '5.0' };
 
@@ -68,10 +72,10 @@
     var c = SC[scn], lv = live(scn), steps = [], fresh = 0;
     for (var i = 0; i < PER; i++) {
       var no = (c.unit - 1) * PER + i + 1, check = i === PER - 1;
-      var tpl = tplOf(i);
+      var tpl = tplFor(c.unit, i);
       var items = tpl.map(function (t, j) {
         return { id: 'b' + no + 'm' + j, kind: t[0], minutes: t[1], step: i, done: i < c.cur || (i === c.cur && c.prog[j] === 1),
-          detail: t[2][i] || (t[0] === 'weekly_check' ? '1 passage + 2 section' : t[0] === 'vocab_review' ? 'Từ của cả chặng' : t[0] === 'grammar_check' ? 'Ngữ pháp của cả chặng' : '') };
+          detail: t[0] === 'pron' ? pronDetail(scn) : t[2][i] || (t[0] === 'weekly_check' ? '1 passage + 2 section' : t[0] === 'vocab_review' ? 'Từ của cả chặng' : t[0] === 'grammar_check' ? 'Ngữ pháp của cả chặng' : '') };
       });
       if (c.placement && i === 0 && !lv.skip.diag) items.unshift({ id: 'diag', kind: 'diagnostic', minutes: 10, detail: 'Đọc + Nghe · tự đổi độ khó', done: false, step: 0 });
       items.forEach(function (n) { if (!n.done && (lv.done[n.id] || q.just === n.id)) { n.done = true; fresh++; } });
@@ -94,7 +98,7 @@
     if (u === m.c.unit) return m.steps;
     var past = u < m.c.unit, out = [];
     for (var i = 0; i < PER; i++) {
-      var no = (u - 1) * PER + i + 1, check = i === PER - 1, tpl = tplOf(i);
+      var no = (u - 1) * PER + i + 1, check = i === PER - 1, tpl = tplFor(u, i);
       var items = tpl.map(function (t, j) { return { id: 'b' + no + 'm' + j, kind: t[0], minutes: t[1], step: i, done: past, detail: past ? t[2][i] || '' : '' }; });
       out.push({ unit: u, i: i, no: no, id: 'b' + no, check: check, items: items, done: past ? items.length : 0, total: items.length, full: past, vis: past ? 'done' : 'locked', next: null,
         minutes: items.reduce(function (a, n) { return a + n.minutes; }, 0) });
