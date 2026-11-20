@@ -1,8 +1,9 @@
 # Tích hợp Đường học + Từ vựng + Viết/Nói, release PROD
 
-Phụ thuộc: 2026-11-19-code-road-f11.md, 2026-11-19-code-vocab-f9.md, 2026-11-19-s4-finish.md, 2026-11-19-vocab-content-a2.md, 2026-11-19-vocab-content-b1a.md, 2026-11-19-vocab-content-b1b.md, 2026-11-19-vocab-content-b2.md
+Phụ thuộc: 2026-11-19-code-road-f11.md, 2026-11-19-code-vocab-f9.md, 2026-11-20-code-pronunciation-f8.md, 2026-11-20-code-road-tiers.md, 2026-11-19-vocab-content-a2.md, 2026-11-19-vocab-content-b1a.md, 2026-11-19-vocab-content-b1b.md, 2026-11-19-vocab-content-b2.md
 
 ## Input
+Owner (2026-11-20): "xong hết thì deploy luôn" — gồm cả Phát âm F8 và Đường học theo tầng.
 Owner (2026-11-19): "muốn sớm có sản phẩm nhất" → bản PROD học được ngay: Đường học → Từ vựng nhóm / Đọc / Nghe / Ngữ pháp / Viết / Nói.
 
 ## Context
@@ -12,11 +13,12 @@ Owner (2026-11-19): "muốn sớm có sản phẩm nhất" → bản PROD học 
 - Không mua, không nhập thanh toán, không xoá tài khoản (docs/decisions.md).
 
 ## Plan
+- [x] S4 (`feature/s4-finish`) đã merge tay (6657036, leader 2026-11-20)
 - [ ] Merge các nhánh còn chờ vào main, giải xung đột; `npm test`, `tsc`, toàn bộ e2e xanh
 - [ ] Nối: `vocab_new` → nhóm tiếp theo, `vocab_review` → ôn; node Viết/Nói trên đường → màn S4 + quay về
-- [ ] Seed local đủ nội dung đợt 1 (`seed.mjs`), đi thử luồng người mới: đăng ký → đầu vào → đường → học nhóm → ôn → Viết → về đường (ảnh 390/1440)
-- [ ] Review toàn bộ thay đổi (code-review), sửa Critical/Major
-- [ ] Push main; release PROD theo `docs/release.md` (web + migration cloud + seed content cloud; không APK); kiểm tra trang PROD mở được, luồng trên chạy
+- [ ] Seed local đủ nội dung đợt 1 (`seed.mjs`) + nội dung phát âm 8 chặng + audio, đi thử luồng người mới: đăng ký → đầu vào → đường (tầng Tiền IELTS) → Phát âm → học nhóm → ôn → Viết câu → về đường; Kiểm tra mốc đạt/chưa đạt (ảnh 390/1440)
+- [ ] Review toàn bộ thay đổi (code-review độc lập, không phải tác giả), sửa Critical/Major
+- [ ] Push main; release PROD theo `docs/release.md` (web + migration cloud DB Cá nhân + Nội dung, seed content cloud gồm nhóm từ, đề S4, phát âm + audio; không APK); kiểm tra trang PROD mở được, luồng trên chạy
 - [ ] Ghi đợt 2 nội dung (~200 nhóm còn lại trong plan-v2) thành wip mới cho lần sau
 
 ## Kết quả
