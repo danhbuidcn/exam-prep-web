@@ -37,6 +37,7 @@ import { ApiError, onError } from "./errors";
 import { mountS3 } from "./s3-routes";
 import { mountS4 } from "./s4-routes";
 import { mountS5 } from "./s5-routes";
+import { mountPronunciation } from "./pronunciation-routes";
 
 async function jsonBody(req: { json(): Promise<unknown> }): Promise<ProfileUpdate> {
   try {
@@ -212,3 +213,6 @@ mountS4(app);
 
 // ---- S5: placement check, plan, dashboard, stats ----
 mountS5(app);
+
+// ---- F8: pronunciation path ----
+mountPronunciation(app);
