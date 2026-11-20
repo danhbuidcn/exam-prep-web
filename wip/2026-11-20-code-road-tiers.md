@@ -13,6 +13,12 @@ Owner (2026-11-20): áp lộ trình 0 → 7.0 vào Đường học; code luôn s
 - Chạy song song với F8 và F9: không sửa file của 2 việc đó.
 
 ## Plan
+Chi tiết (bước 1, sau khi đọc code):
+- Mục có màn chưa có trên main thì **thay tại chỗ** (giữ vị trí → khoá mục `u…s…i…` không đổi khi màn có sau): `pronunciation` → `grammar` (tới khi F8 gộp: bỏ khỏi `PENDING_SCREEN_KINDS`), `listening_graded` / `reading_graded` → chính tả / từ mới / ngữ pháp (cái đầu chưa có trong bước), `foundation_check` → `grammar_check`, `question_type_lesson` → luyện đúng dạng đề chính của chặng. Màn Nghe/Đọc theo cấp, Kiểm tra chặng nền tảng, Bài học dạng đề không thuộc việc này.
+- Định dạng: mục Đọc/Nghe mang `questionType` = dạng đề chính → `resolveRoadTargets` chọn part có dạng đó. Chính xác: mẫu riêng dồn Viết/Nói (mockup chỉ có mẫu tạm).
+- Viết Task 1/2 → `/ielts/writing/[id]?task=`, Nói → `/ielts/speaking/[id]?parts=1` (Tiền IELTS/Nền tảng) hoặc `1,2,3`; màn S4 nhận `from=road` (thoát "‹ Lộ trình", kết quả có `RoadFinish`).
+- Kiểm tra mốc: cúp = bước riêng sau chặng cuối mốc (mục `m{m}c1`); Chặng Ôn luyện lần r = 10 bước khoá `m{m}r{r}s{bước}i{mục}`, bước 10 có mục kiểm tra lại. Mỗi lần chưa đạt chèn 1 Chặng Ôn luyện; từ lần 2 thêm gợi ý. Kết quả lưu bảng `road_milestone_checks`; số từ đã thuộc = hàm SQL đếm từ có thẻ `review`. Chấm mốc cần 1 đề Chế độ thi xong sau khi cúp sáng; trang `/ielts/plan/milestone/[m]` là nơi bắt đầu (điều kiện + "Làm đề Chế độ thi") và hiện kết quả.
+
 - [ ] `curriculum.ts`: nội dung theo tầng (chặng 1–12 không dạng đề IELTS; ngữ pháp 1 chủ đề/chặng theo thứ tự F11; Phát âm F8 mỗi bước ở Tiền IELTS, 2 bước 1 mục ở Nền tảng; Viết câu 3–7 → Viết đoạn 8–12; Định dạng 1 dạng đề chính/chặng); bật Viết/Nói S4 trên đường (`ROAD_ENABLED_KINDS`); test
 - [ ] Mẫu tuần F6 (`generateWeek`) theo bảng mới của Tiền IELTS / Nền tảng; test
 - [ ] Viết câu/đoạn: API + màn `/ielts/writing/short` (chấm AI từng câu, hết lượt AI thì lưu chấm sau), `from=road`
