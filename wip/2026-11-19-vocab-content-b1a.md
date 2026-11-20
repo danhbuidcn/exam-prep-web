@@ -12,9 +12,13 @@ Owner (2026-11-19): "tự bổ sung đầy đủ dữ liệu full… muốn sớ
 - Chỉ tạo/sửa file của phần mình: `content/seed/vocab/{entries,groups,roots}/b1a-*.jsonl`, `content/vocab/batches/b1a-*.md`. Không sửa script, định dạng, plan-v2 (thấy lỗi → ghi vào Kết quả).
 
 ## Plan
-- [ ] Đọc định dạng v2, phần `b1a` trong plan-v2, lô thử
+- [x] Đọc định dạng v2, phần `b1a` trong plan-v2, lô thử
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch b1a-01 --words …` để lấy IPA UK), mỗi lô chạy `validate.mjs` xanh rồi commit ngay (dừng giữa chừng không mất việc)
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ: ví dụ tự nhiên, nghĩa Việt đúng, đáp án bài luyện đúng; sửa
 - [ ] `validate.mjs` (không đối số, kiểm tra trùng giữa các lô) xanh; ghi số nhóm/số từ vào Kết quả
+
+## Tiến độ lô
+- [x] b1a-01 (nhóm 1–6) · [x] b1a-02 (7–12) · [x] b1a-03 (13–18)
+- [ ] b1a-04 (19–24) · [ ] b1a-05 · [ ] b1a-06 · [ ] b1a-07 · [ ] b1a-08 · [ ] b1a-09 (briefs đã có trong `content/vocab/batches/`)
 
 ## Kết quả
