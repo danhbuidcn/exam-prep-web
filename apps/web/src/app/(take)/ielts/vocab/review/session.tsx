@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { RoadFinish } from "@/components/road/road-finish";
+import { ROAD_HREF } from "@/components/road/road-node";
 import { TakeHeader } from "@/components/take/take-header";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Chip, EmptyCard, ListenButtons } from "@/components/vocab/parts";
+import { KeywordText } from "@/components/vocab/mark";
 import { withBold } from "@/components/vocab/my-words";
 import { Picker, PickerDialog } from "@/components/ui/picker";
 import type { SessionStep, SrsSettings } from "@/components/vocab/types";
@@ -41,9 +44,12 @@ const isTyping = (el: EventTarget | null) => el instanceof HTMLElement && (el.ta
 export function Session({
   session,
   locale,
+  roadNode = null,
 }: {
   session: { sessionId: string; settings: SrsSettings; steps: SessionStep[] };
   locale: Locale;
+  /** Opened from the learning road: the result saves the item and leads back to the road. */
+  roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
   const { steps, sessionId } = session;
@@ -201,7 +207,7 @@ export function Session({
 
   const header = (
     <TakeHeader
-      exit={{ label: tr("vocab.s.exit"), href: "/ielts/vocab", onClick: () => answered > 0 && !finished && toast(tr("vocab.s.savedProgress")) }}
+      exit={{ label: roadNode ? tr("road.exit") : tr("vocab.s.exit"), href: roadNode ? ROAD_HREF : "/ielts/vocab", onClick: () => answered > 0 && !finished && toast(tr("vocab.s.savedProgress")) }}
       below={
         <div
           className="h-1 bg-muted"
@@ -237,7 +243,7 @@ export function Session({
   if (!steps.length) {
     return frame(
       <EmptyCard text={tr("vocab.s.empty")}>
-        <Link href="/ielts/vocab" className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{tr("vocab.s.home")}</Link>
+        <Link href={roadNode ? ROAD_HREF : "/ielts/vocab"} className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{roadNode ? tr("road.exit") : tr("vocab.s.home")}</Link>
       </EmptyCard>,
     );
   }
@@ -261,10 +267,14 @@ export function Session({
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Link href="/ielts/vocab" className="inline-flex h-12 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted">{tr("vocab.s.home")}</Link>
-          <Link href="/ielts/vocab/review?kind=review" prefetch={false} className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{tr("vocab.s.redo")}</Link>
-        </div>
+        {roadNode ? (
+          <RoadFinish node={roadNode} locale={locale} title={tr("vocab.title")} className="border-t pt-4" />
+        ) : (
+          <div className="flex flex-wrap justify-center gap-2">
+            <Link href="/ielts/vocab" className="inline-flex h-12 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted">{tr("vocab.s.home")}</Link>
+            <Link href="/ielts/vocab/review?kind=review" prefetch={false} className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{tr("vocab.s.redo")}</Link>
+          </div>
+        )}
       </section>,
     );
   }
@@ -349,7 +359,12 @@ export function Session({
     const recognition = step.direction === "recognition";
     body = (
       <>
-        {recognition ? (
+        {recognition && w.hasEntry && w.exampleEn ? (
+          <>
+            <p className="text-[19px] leading-8" data-testid="context-sentence"><KeywordText text={w.exampleEn} forms={[w.text, ...w.variants, ...(w.forms ?? [])]} /></p>
+            <p className="text-sm text-muted-foreground">{fill(tr("vocab.s.pickMeaningOf"), { w: w.text })}</p>
+          </>
+        ) : recognition ? (
           <>
             <p className={big}>{w.text}</p>
             <p className="text-sm text-muted-foreground">{tr("vocab.s.pickMeaning")}</p>
@@ -479,6 +494,7 @@ export function Session({
             {w.meaningVi}
             {w.exampleEn && <span className="italic text-muted-foreground"> · {w.exampleEn}</span>}
           </p>
+          {!!w.collocations?.length && <p className="text-sm text-muted-foreground">{w.collocations.join(" · ")}</p>}
           {feedback.nextDays !== undefined && (
             <p className="text-xs text-muted-foreground">
               {fill(tr("vocab.s.nextIn"), { n: feedback.nextDays })}

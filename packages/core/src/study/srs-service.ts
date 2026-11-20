@@ -60,6 +60,10 @@ export interface SessionWord {
   exampleEn: string | null;
   meaningVi: string | null;
   variants: string[];
+  /** F9 words with an entry: context sentence is the example (shown in bold on Recognition cards), plus a peek after each answer. */
+  hasEntry?: boolean;
+  forms?: string[];
+  collocations?: string[];
 }
 
 export interface SessionStep {
@@ -76,7 +80,7 @@ export interface SessionStep {
   cloze?: string | null;
 }
 
-function cloze(example: string | null, word: string, variants: string[]): string | null {
+export function cloze(example: string | null, word: string, variants: string[]): string | null {
   if (!example) return null;
   for (const form of [word, ...variants].sort((a, b) => b.length - a.length)) {
     const re = new RegExp(`\\b${form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
@@ -111,7 +115,7 @@ function withChoices(step: SessionStep, target: ChoiceWord, pool: ChoiceWord[], 
     ...step,
     choices: options.map((o) => (recognition ? o.meaningVi ?? "" : o.lemma)),
     answer,
-    cloze: recognition ? null : cloze(step.word.exampleEn, step.word.text, step.word.variants),
+    cloze: recognition ? null : cloze(step.word.exampleEn, step.word.text, [...step.word.variants, ...(step.word.forms ?? [])]),
   };
 }
 
@@ -131,6 +135,7 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
     return {
       text: w.text, pos: lib?.pos ?? null, cefr: lib?.cefr ?? null, ipaUs: lib?.ipaUs ?? null, definitionEn: lib?.definitionEn ?? null,
       exampleEn: lib?.exampleEn ?? null, meaningVi: w.meaningVi, variants: lib?.variants ?? [],
+      ...(lib?.hasEntry ? { hasEntry: true, forms: lib.forms, collocations: lib.collocations.slice(0, 3) } : {}),
     };
   };
   const limit = settings.batch === 0 ? Infinity : settings.batch;
