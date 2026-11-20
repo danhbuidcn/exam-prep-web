@@ -7,7 +7,8 @@ import { awardXpOnce } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { sentenceCheck } from "./ai-handlers";
 import { masteryOf, newCardState, type MasteryStatus } from "./srs";
-import { saveWord, vocabToday } from "./vocab-service";
+import { dayNumber, localDay } from "../progress/streak";
+import { pageAll, saveWord, vocabToday } from "./vocab-service";
 import {
   findForm, firstSense, hashOf, parsePassage, shuffleOptions, wordForms,
   type EntryPart, type GroupType, type PassageSegment, type WordEntry,
@@ -431,5 +432,61 @@ export async function getWordPage(ctx: UserContext, lemma: string): Promise<Word
       return { ...toGroupWord(r), userWordId: m?.id ?? null, status: m ? masteryOf(m.srs_cards) : "new" };
     }),
     group: groupRows[0] ? { slug: groupRows[0].slug, titleVi: groupRows[0].title_vi, titleEn: groupRows[0].title_en } : null,
+  };
+}
+
+// ---- Overview for the review tab and the right column ----
+
+export interface VocabOverview {
+  due: number;
+  recognition: number;
+  production: number;
+  /** Cards due on each of the next 7 days (index 0 = today, including overdue cards). */
+  upcoming: number[];
+  mine: { total: number; mastered: number; learning: number; fresh: number };
+  groups: { done: number; total: number };
+  todayDone: { review: boolean; group: boolean };
+}
+
+/** Counts for the "Ôn tập" tab and the right column of "Nhóm từ". `timezone` decides what "today" means. */
+export async function vocabOverview(ctx: UserContext, timezone: string, now = new Date()): Promise<VocabOverview> {
+  const cards = await pageAll<{ user_word_id: string; direction: "recognition" | "production"; due: string; state: string; scheduled_days: number }>((a, b) =>
+    ctx.db.from("srs_cards").select("user_word_id, direction, due, state, scheduled_days").order("id").range(a, b) as never,
+  );
+  const dayOf = (iso: string) => localDay(new Date(iso), timezone);
+  const today = localDay(now, timezone);
+  const dayIndex = (iso: string) => Math.max(0, Math.round(dayNumber(dayOf(iso)) - dayNumber(today)));
+  const upcoming = Array<number>(7).fill(0);
+  const dueNow = cards.filter((c) => new Date(c.due) <= now);
+  for (const c of cards) {
+    const i = dayIndex(c.due);
+    if (i < 7) upcoming[i]++;
+  }
+  const byWord = new Map<string, typeof cards>();
+  for (const c of cards) byWord.set(c.user_word_id, [...(byWord.get(c.user_word_id) ?? []), c]);
+  const total = check<{ id: string }[]>(await ctx.db.from("user_words").select("id").limit(5000)).length;
+  const status = [...byWord.values()].map((cs) => masteryOf(cs.map((c) => ({ state: c.state, scheduled_days: c.scheduled_days, due: c.due }))));
+  const [rows, progress, logs] = await Promise.all([
+    readGroupRows(),
+    ctx.db.from("user_group_progress").select("group_slug, completed_at").eq("program", "ielts").limit(1000),
+    ctx.db.from("review_logs").select("reviewed_at").gte("reviewed_at", new Date(now.getTime() - 2 * DAY_MS).toISOString()).limit(1000),
+  ]);
+  const progressRows = check<{ group_slug: string; completed_at: string }[]>(progress);
+  return {
+    due: new Set(dueNow.map((c) => c.user_word_id)).size,
+    recognition: dueNow.filter((c) => c.direction === "recognition").length,
+    production: dueNow.filter((c) => c.direction === "production").length,
+    upcoming,
+    mine: {
+      total,
+      mastered: status.filter((s) => s === "mastered").length,
+      learning: status.filter((s) => s === "learning").length,
+      fresh: Math.max(0, total - byWord.size),
+    },
+    groups: { done: progressRows.filter((p) => rows.some((g) => g.slug === p.group_slug)).length, total: rows.length },
+    todayDone: {
+      review: check<{ reviewed_at: string }[]>(logs).some((l) => dayOf(l.reviewed_at) === today),
+      group: progressRows.some((p) => dayOf(p.completed_at) === today),
+    },
   };
 }

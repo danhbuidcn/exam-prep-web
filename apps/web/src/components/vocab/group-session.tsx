@@ -1,0 +1,508 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, Loader2, Play, X } from "lucide-react";
+import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { RoadFinish } from "@/components/road/road-finish";
+import { ROAD_HREF } from "@/components/road/road-node";
+import { TakeHeader } from "@/components/take/take-header";
+import { Button } from "@/components/ui/button";
+import { EditDialog } from "@/components/ui/edit-dialog";
+import { fill } from "@/lib/format";
+import { t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { EntryCard } from "./entry-card";
+import { GroupDiagram, groupMeta } from "./group-diagram";
+import type { GroupDetail, GroupDone, GroupSentenceResult } from "./group-types";
+import { Chip, say } from "./parts";
+
+type StepKind = "hook" | "passage" | "card" | "contrast" | "match" | "fill" | "coll" | "form" | "listen" | "recall" | "write" | "done";
+type Step = { id: string; kind: StepKind; i?: number };
+const PRACTICE: StepKind[] = ["match", "fill", "coll", "form", "listen", "recall"];
+
+/** Steps of one group session, in the order of the F9 spec; steps without data (no contrast, no exercise) are left out. */
+export function buildSteps(group: Pick<GroupDetail, "words" | "contrast" | "exercises">): Step[] {
+  const x = group.exercises;
+  const steps: Step[] = [{ id: "hook", kind: "hook" }, { id: "passage", kind: "passage" }];
+  group.words.forEach((_, i) => steps.push({ id: `card-${i}`, kind: "card", i }));
+  if (group.contrast) steps.push({ id: "contrast", kind: "contrast" });
+  steps.push({ id: "match", kind: "match" });
+  if (x.fill) steps.push({ id: "fill", kind: "fill" });
+  if (x.coll) steps.push({ id: "coll", kind: "coll" });
+  if (x.form) steps.push({ id: "form", kind: "form" });
+  if (x.listen) steps.push({ id: "listen", kind: "listen" });
+  if (x.recall) steps.push({ id: "recall", kind: "recall" });
+  if (x.write) steps.push({ id: "write", kind: "write" });
+  steps.push({ id: "done", kind: "done" });
+  return steps;
+}
+
+const normalize = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
+
+export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; locale: Locale; roadNode: string | null }) {
+  const tr = (key: string) => t(locale, key);
+  const steps = useMemo(() => buildSteps(group), [group]);
+  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<Record<string, boolean>>({});
+  const step = steps[index];
+  const practiceIds = steps.filter((s) => PRACTICE.includes(s.kind)).map((s) => s.id);
+  const firstTryCorrect = practiceIds.filter((id) => results[id]).length;
+
+  const record = useCallback((id: string, correct: boolean) => setResults((r) => (id in r ? r : { ...r, [id]: correct })), []);
+  const next = () => setIndex((i) => Math.min(steps.length - 1, i + 1));
+  const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grp.s.exit"), href: "/ielts/vocab" };
+
+  let body: React.ReactNode = null;
+  switch (step.kind) {
+    case "hook":
+      body = <HookStep group={group} locale={locale} onNext={next} />;
+      break;
+    case "passage":
+      body = <PassageStep group={group} locale={locale} onNext={next} />;
+      break;
+    case "card":
+      body = (
+        <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{fill(tr("grp.s.wordN"), { i: step.i! + 1, n: group.words.length })}</span>
+          <EntryCard word={group.words[step.i!]} locale={locale} />
+          <NextRow label={tr("grp.s.next")} onNext={next} />
+        </section>
+      );
+      break;
+    case "contrast":
+      body = (
+        <section className="flex flex-col gap-3 rounded-[20px] border bg-card p-4 sm:p-6">
+          <h2 className="text-xl font-bold">{group.contrast?.titleVi ?? tr("grp.s.contrast")}</h2>
+          <ul className="flex flex-col gap-2">
+            {group.contrast?.rows.map((r) => (
+              <li key={r.label} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2.5">
+                <b className="text-primary-text">{r.label}</b>
+                <span>{r.noteVi}</span>
+                {r.exampleEn && <span className="italic text-muted-foreground">{r.exampleEn}</span>}
+              </li>
+            ))}
+          </ul>
+          <NextRow label={tr("grp.s.next")} onNext={next} />
+        </section>
+      );
+      break;
+    case "match":
+      body = <MatchStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+      break;
+    case "fill":
+    case "coll":
+    case "form":
+    case "recall": {
+      const mcq = group.exercises[step.kind]!;
+      const title = step.kind === "form" ? ((mcq as { kindVi?: string }).kindVi || tr("grp.s.form")) : tr(`grp.s.${step.kind}`);
+      body = <McqStep key={step.id} title={title} mcq={mcq} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+      break;
+    }
+    case "listen":
+      body = <ListenStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+      break;
+    case "write":
+      body = <WriteStep key={step.id} group={group} locale={locale} onNext={next} />;
+      break;
+    case "done":
+      body = <DoneStep group={group} locale={locale} roadNode={roadNode} firstTryCorrect={firstTryCorrect} questions={practiceIds.length} />;
+      break;
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <TakeHeader
+        exit={exit}
+        below={
+          <div className="h-1 bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length - 1} aria-valuenow={index}>
+            <div className="h-full bg-primary transition-[width] duration-300" style={{ width: `${(index / (steps.length - 1)) * 100}%` }} />
+          </div>
+        }
+      >
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">{locale === "vi" ? group.titleVi : group.titleEn}</span>
+        <span className="text-sm tabular-nums text-muted-foreground">{index + 1}/{steps.length}</span>
+      </TakeHeader>
+      <main className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
+        <div className="w-full max-w-[720px]" data-testid={`group-step-${step.kind}`}>{body}</div>
+      </main>
+    </div>
+  );
+}
+
+function NextRow({ label, onNext, disabled }: { label: string; onNext: () => void; disabled?: boolean }) {
+  return (
+    <div className="flex justify-end">
+      <Button size="form" className="rounded-2xl font-bold" disabled={disabled} onClick={onNext} autoFocus>{label}</Button>
+    </div>
+  );
+}
+
+function HookStep({ group, locale, onNext }: { group: GroupDetail; locale: Locale; onNext: () => void }) {
+  const tr = (key: string) => t(locale, key);
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <p className="flex flex-wrap items-center gap-2">
+        <Chip>{tr(`grp.type.${group.type}`)}</Chip>
+        <Chip tone="muted">{fill(tr("grp.level"), { cefr: group.cefr })}</Chip>
+        <Chip tone="muted">{fill(tr("grp.words"), { n: group.words.length })}</Chip>
+      </p>
+      <div>
+        <h1 className="text-2xl font-bold">{group.titleVi}</h1>
+        <p className="text-muted-foreground">{group.titleEn}</p>
+      </div>
+      {group.hookVi && (
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.hookLabel")}</span>
+          <p className="text-[19px] font-semibold leading-7">{group.hookVi}</p>
+        </div>
+      )}
+      <GroupDiagram group={group} locale={locale} />
+      {group.linkVi && (
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.linkLabel")}</span>
+          <p>{group.linkVi}</p>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-sm text-muted-foreground">{groupMeta(locale, group.words.length, group.minutes)}</span>
+        <NextRow label={tr("grp.s.start")} onNext={onNext} />
+      </div>
+    </section>
+  );
+}
+
+function PassageStep({ group, locale, onNext }: { group: GroupDetail; locale: Locale; onNext: () => void }) {
+  const tr = (key: string) => t(locale, key);
+  const [open, setOpen] = useState<string | null>(null);
+  const [showVi, setShowVi] = useState(false);
+  const word = group.words.find((w) => w.lemma === open);
+  const plain = group.passage.map((s) => s.text).join("");
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <div>
+        <h2 className="text-xl font-bold">{tr("grp.s.passage")}</h2>
+        <p className="text-sm text-muted-foreground">{tr("grp.s.passageHint")}</p>
+      </div>
+      <p className="text-[17px] leading-8" data-testid="passage-text">
+        {group.passage.map((seg, i) =>
+          seg.lemma ? (
+            <button key={i} type="button" onClick={() => setOpen(seg.lemma!)} className="rounded font-bold text-primary-text underline decoration-dotted underline-offset-4 hover:bg-primary/10">
+              {seg.text}
+            </button>
+          ) : (
+            <span key={i}>{seg.text}</span>
+          ),
+        )}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="card" className="h-11 rounded-2xl" onClick={() => say(plain, "en-GB")}>
+          <Play className="size-3.5" aria-hidden />
+          {tr("grp.s.listenAll")}
+        </Button>
+        <Button variant="card" className="h-11 rounded-2xl" aria-pressed={showVi} onClick={() => setShowVi((v) => !v)}>
+          {tr(showVi ? "grp.s.hideVi" : "grp.s.showVi")}
+        </Button>
+      </div>
+      {showVi && <p className="rounded-xl bg-secondary px-3 py-2.5 text-muted-foreground">{group.passageVi}</p>}
+      <NextRow label={tr("grp.s.next")} onNext={onNext} />
+      <EditDialog open={Boolean(word)} onOpenChange={(o) => !o && setOpen(null)} title={word?.lemma ?? ""} closeLabel={tr("grp.s.close")}>
+        {word && (
+          <div className="flex flex-col gap-3">
+            <EntryCard word={word} locale={locale} compact />
+            <Link href={`/ielts/vocab/word/${encodeURIComponent(word.lemma)}`} target="_blank" className="text-sm font-medium text-primary-text underline">{tr("grp.s.open")}</Link>
+          </div>
+        )}
+      </EditDialog>
+    </section>
+  );
+}
+
+function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: string; answer?: string; locale: Locale }) {
+  return (
+    <div role="status" className={cn("flex flex-col gap-1 rounded-2xl border px-4 py-3", ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6")}>
+      <b className={cn("flex items-center gap-1.5", ok ? "text-success" : "text-destructive")}>
+        {ok ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
+        {t(locale, ok ? "grp.s.correct" : "grp.s.wrong")}
+      </b>
+      {!ok && answer && <p className="text-sm">{fill(t(locale, "grp.s.answerIs"), { a: answer })}</p>}
+      {why && <p className="text-sm">{why}</p>}
+    </div>
+  );
+}
+
+function McqStep({ title, mcq, locale, onResult, onNext }: { title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const answered = picked !== null;
+  const pick = (i: number) => {
+    if (answered) return;
+    setPicked(i);
+    onResult(i === mcq.answer);
+  };
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</span>
+      <p className="text-[19px] font-semibold leading-7">{mcq.q}</p>
+      <div className="flex flex-col gap-2">
+        {mcq.options.map((o, i) => (
+          <button
+            key={o}
+            type="button"
+            disabled={answered}
+            onClick={() => pick(i)}
+            className={cn(
+              "flex min-h-12 items-center gap-3 rounded-2xl border border-input bg-card px-3.5 py-2 text-left hover:bg-muted disabled:cursor-default disabled:hover:bg-card",
+              answered && i === mcq.answer && "border-success bg-success/12 disabled:hover:bg-success/12",
+              answered && i === picked && i !== mcq.answer && "border-destructive bg-destructive/10 disabled:hover:bg-destructive/10",
+            )}
+          >
+            <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-semibold">{i + 1}</kbd>
+            <span className="min-w-0 break-words">{o}</span>
+          </button>
+        ))}
+      </div>
+      {answered && <Feedback ok={picked === mcq.answer} why={mcq.whyVi} answer={mcq.options[mcq.answer]} locale={locale} />}
+      <NextRow label={t(locale, "grp.s.next")} onNext={onNext} disabled={!answered} />
+    </section>
+  );
+}
+
+function MatchStep({ group, locale, onResult, onNext }: { group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+  const tr = (key: string) => t(locale, key);
+  const { words, definitions, match } = group.match;
+  const [selected, setSelected] = useState<number | null>(null);
+  const [matched, setMatched] = useState<Set<number>>(new Set());
+  const [wrong, setWrong] = useState<number | null>(null);
+  const [mistake, setMistake] = useState(false);
+  const complete = matched.size === words.length;
+  const usedDefs = new Set([...matched].map((w) => match[w]));
+
+  useEffect(() => {
+    if (complete) onResult(!mistake);
+  }, [complete, mistake, onResult]);
+
+  const pickDefinition = (d: number) => {
+    if (selected === null || usedDefs.has(d)) return;
+    if (match[selected] === d) {
+      setMatched((m) => new Set(m).add(selected));
+      setSelected(null);
+      setWrong(null);
+    } else {
+      setMistake(true);
+      setWrong(d);
+    }
+  };
+
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <div>
+        <h2 className="text-xl font-bold">{tr("grp.s.match")}</h2>
+        <p className="text-sm text-muted-foreground">{tr("grp.s.matchHint")}</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,180px)_1fr]">
+        <ul className="flex flex-col gap-2">
+          {words.map((w, i) => (
+            <li key={w}>
+              <button
+                type="button"
+                disabled={matched.has(i)}
+                aria-pressed={selected === i}
+                onClick={() => { setSelected(i); setWrong(null); }}
+                className={cn("min-h-11 w-full rounded-xl border px-3 py-2 text-left font-semibold", selected === i ? "border-primary bg-primary/10" : "bg-card hover:bg-muted", matched.has(i) && "border-success bg-success/12 opacity-80")}
+              >
+                {w}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <ul className="flex flex-col gap-2">
+          {definitions.map((d, i) => (
+            <li key={i}>
+              <button
+                type="button"
+                disabled={usedDefs.has(i) || selected === null}
+                onClick={() => pickDefinition(i)}
+                className={cn("min-h-11 w-full rounded-xl border px-3 py-2 text-left text-sm", usedDefs.has(i) ? "border-success bg-success/12 opacity-80" : "bg-card hover:bg-muted", wrong === i && "border-destructive bg-destructive/10")}
+              >
+                {d}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {wrong !== null && <p role="status" className="text-sm font-medium text-destructive">{tr("grp.s.matchWrong")}</p>}
+      {complete && <p role="status" className="text-sm font-medium text-success">{tr("grp.s.matchDone")}</p>}
+      <NextRow label={tr("grp.s.next")} onNext={onNext} disabled={!complete} />
+    </section>
+  );
+}
+
+function ListenStep({ group, locale, onResult, onNext }: { group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+  const tr = (key: string) => t(locale, key);
+  const x = group.exercises.listen!;
+  const [typed, setTyped] = useState("");
+  const [ok, setOk] = useState<boolean | null>(null);
+  const check = () => {
+    if (ok !== null || !typed.trim()) return;
+    const right = normalize(typed) === normalize(x.answer);
+    setOk(right);
+    onResult(right);
+  };
+  const giveUp = () => {
+    setOk(false);
+    onResult(false);
+  };
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.listen")}</span>
+      <p>{x.hintVi}</p>
+      <div>
+        <Button variant="card" className="h-12 rounded-2xl px-5" onClick={() => say(x.say, "en-GB")}>
+          <Play className="size-4" aria-hidden />
+          {tr("grp.s.listenPlay")}
+        </Button>
+      </div>
+      <input
+        autoFocus
+        value={typed}
+        disabled={ok !== null}
+        onChange={(e) => setTyped(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && check()}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        aria-label={tr("grp.s.typeHere")}
+        placeholder={tr("grp.s.typeHere")}
+        className={cn("h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50", ok === true && "border-success", ok === false && "border-destructive")}
+      />
+      {ok !== null && <Feedback ok={ok} answer={x.answer} locale={locale} />}
+      {ok === null ? (
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="ghost" className="h-11 rounded-2xl px-4" onClick={giveUp}>{tr("grp.s.skip")}</Button>
+          <Button className="h-11 rounded-2xl px-4 font-bold" disabled={!typed.trim()} onClick={check}>{tr("grp.s.check")}</Button>
+        </div>
+      ) : (
+        <NextRow label={tr("grp.s.next")} onNext={onNext} />
+      )}
+    </section>
+  );
+}
+
+function WriteStep({ group, locale, onNext }: { group: GroupDetail; locale: Locale; onNext: () => void }) {
+  const tr = (key: string) => t(locale, key);
+  const [sentence, setSentence] = useState("");
+  const [pending, setPending] = useState(false);
+  const [result, setResult] = useState<GroupSentenceResult | null>(null);
+  const check = async () => {
+    if (pending || !sentence.trim()) return;
+    setPending(true);
+    try {
+      setResult(await s3Action<GroupSentenceResult>("POST", `/ielts/vocab/groups/${group.slug}/sentence`, { sentence: sentence.trim().slice(0, 300) }));
+    } catch {
+      setResult({ status: "error", used: [] });
+    } finally {
+      setPending(false);
+    }
+  };
+  const good = result?.status === "done" && result.grammarOk;
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.write")}</span>
+      <p className="text-[19px] font-semibold leading-7">{group.exercises.write?.promptVi}</p>
+      <p className="flex flex-wrap gap-1.5">{group.words.map((w) => <span key={w.id} className="rounded-full bg-muted px-2.5 py-0.5 text-sm">{w.lemma}</span>)}</p>
+      <textarea
+        autoFocus
+        value={sentence}
+        maxLength={300}
+        onChange={(e) => { setSentence(e.target.value); setResult(null); }}
+        aria-label={tr("grp.s.writeBox")}
+        className="min-h-28 w-full rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+      />
+      {result?.status === "few" && <p role="status" className="text-sm text-destructive">{fill(tr("grp.s.writeFew"), { n: result.used.length })}</p>}
+      {result?.status === "done" && (
+        <div role="status" className={cn("rounded-2xl border px-4 py-3 text-sm", good ? "border-success/40 bg-success/8" : "border-amber-500/50 bg-amber-500/10")}>
+          <b>{tr(good ? "grp.s.writeOk" : "grp.s.writeFix")}</b> · {fill(tr("grp.s.writeUsed"), { words: result.used.join(", ") })}
+          {result.noteVi && <p className="mt-1">{result.noteVi}</p>}
+        </div>
+      )}
+      {result && ["unavailable", "quota", "timeout", "error"].includes(result.status) && <p role="status" className="text-sm text-muted-foreground">{tr("grp.s.writeNoAi")}</p>}
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="ghost" className="h-11 rounded-2xl px-4" onClick={onNext}>{tr("grp.s.skip")}</Button>
+        {result?.status === "done" ? (
+          <Button className="h-11 rounded-2xl px-4 font-bold" onClick={onNext}>{tr("grp.s.next")}</Button>
+        ) : (
+          <Button className="h-11 rounded-2xl px-4 font-bold" disabled={pending || !sentence.trim()} onClick={check}>
+            {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
+            {tr(pending ? "grp.s.checking" : "grp.s.check")}
+          </Button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function DoneStep({ group, locale, roadNode, firstTryCorrect, questions }: { group: GroupDetail; locale: Locale; roadNode: string | null; firstTryCorrect: number; questions: number }) {
+  const tr = (key: string) => t(locale, key);
+  const [state, setState] = useState<"saving" | "done" | "failed">("saving");
+  const [done, setDone] = useState<GroupDone | null>(null);
+  const started = useRef(false);
+
+  const save = useCallback(() => {
+    setState("saving");
+    s3Action<GroupDone>("POST", `/ielts/vocab/groups/${group.slug}/complete`, { firstTryCorrect, questions }, "/ielts/vocab")
+      .then((r) => { setDone(r); setState("done"); })
+      .catch(() => setState("failed"));
+  }, [group.slug, firstTryCorrect, questions]);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    save();
+  }, [save]);
+
+  const accuracy = questions ? Math.round((firstTryCorrect / questions) * 100) : 100;
+  const stats: [string | number, string][] = [
+    [done?.newWords ?? group.words.length, "grp.s.statNew"],
+    [`${accuracy}%`, "grp.s.statAccuracy"],
+    [done?.cards ?? group.words.length * 2, "grp.s.statCards"],
+  ];
+  const buttonBase = "inline-flex h-12 items-center rounded-2xl px-5 text-sm font-medium";
+  return (
+    <section className="flex flex-col gap-4 rounded-[20px] border bg-card px-4 py-7 text-center sm:px-6">
+      <h2 className="text-[22px] font-bold">{tr("grp.s.doneTitle")}</h2>
+      <p className="text-muted-foreground">{locale === "vi" ? group.titleVi : group.titleEn}</p>
+      {state === "saving" && <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden />{tr("grp.s.saving")}</p>}
+      {state === "failed" && (
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-sm text-destructive">{tr("grp.s.saveFailed")}</p>
+          <Button variant="card" className="h-11 rounded-2xl px-5" onClick={save}>{tr("grp.s.retry")}</Button>
+        </div>
+      )}
+      {done && done.xp > 0 && <p className="text-[22px] font-bold text-primary-text">{fill(tr("grp.s.xp"), { n: done.xp })}</p>}
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {stats.map(([value, key]) => (
+          <div key={key} className="flex flex-col items-center rounded-xl bg-secondary p-3">
+            <b className="text-lg tabular-nums sm:text-[22px]">{value}</b>
+            <span className="text-xs text-muted-foreground">{tr(key)}</span>
+          </div>
+        ))}
+      </div>
+      <p className="flex flex-wrap justify-center gap-1.5">
+        {group.words.map((w) => (
+          <Link key={w.id} href={`/ielts/vocab/word/${encodeURIComponent(w.lemma)}`} target="_blank" className="rounded-full border px-2.5 py-0.5 text-sm hover:bg-muted">{w.lemma}</Link>
+        ))}
+      </p>
+      {state === "done" && roadNode && <RoadFinish node={roadNode} locale={locale} title={locale === "vi" ? group.titleVi : group.titleEn} className="border-t pt-4" />}
+      {state === "done" && !roadNode && (
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link href="/ielts/vocab" className={cn(buttonBase, "border border-input bg-card hover:bg-muted")}>{tr("grp.s.toVocab")}</Link>
+          {done?.nextSlug ? (
+            <Link href={`/ielts/vocab/group/${done.nextSlug}`} className={cn(buttonBase, "bg-primary font-bold text-primary-foreground hover:bg-primary/85")}>{tr("grp.s.nextGroup")}</Link>
+          ) : (
+            <span className="self-center text-sm text-muted-foreground">{tr("grp.s.noNext")}</span>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

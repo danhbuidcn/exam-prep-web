@@ -3,6 +3,7 @@ import { dictationMessages } from "./i18n-s3/dictation";
 import { planMessages } from "./i18n-s5/plan";
 import { grammarMessages } from "./i18n-s3/grammar";
 import { s3SharedMessages } from "./i18n-s3/shared";
+import { groupMessages } from "./i18n-s3/groups";
 import { vocabMessages } from "./i18n-s3/vocab";
 
 export type Locale = "vi" | "en";
@@ -14,6 +15,7 @@ const dict = {
     ...validationMessages.vi,
     ...s3SharedMessages.vi,
     ...vocabMessages.vi,
+    ...groupMessages.vi,
     ...grammarMessages.vi,
     ...dictationMessages.vi,
     ...planMessages.vi,
@@ -412,6 +414,7 @@ const dict = {
     ...validationMessages.en,
     ...s3SharedMessages.en,
     ...vocabMessages.en,
+    ...groupMessages.en,
     ...grammarMessages.en,
     ...dictationMessages.en,
     ...planMessages.en,

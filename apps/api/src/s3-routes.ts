@@ -42,6 +42,7 @@ import {
   lookupLibrary,
   nextGroupSlug,
   previewWords,
+  readProfile,
   readSrsSettings,
   resetGrammarLesson,
   saveDeckTen,
@@ -57,6 +58,7 @@ import {
   updateMeaning,
   updateSrsSettings,
   vocabLookup,
+  vocabOverview,
   vocabToday,
 } from "@exam-prep/core";
 import type { Env } from "./auth";
@@ -148,6 +150,11 @@ export function mountS3(app: Hono<Env>) {
 
   // ---- Word groups, roots, entries (F9) ----
   app.get("/ielts/vocab/groups", async (c) => c.json(await listGroups(c.get("user"))));
+  app.get("/ielts/vocab/overview", async (c) => {
+    const user = c.get("user");
+    const profile = await readProfile(user);
+    return c.json({ ...(await vocabOverview(user, profile.timezone)), aiAvailable: aiAvailable() });
+  });
   app.get("/ielts/vocab/next-group", async (c) => c.json({ slug: await nextGroupSlug(c.get("user")) }));
   app.get("/ielts/vocab/groups/:slug", async (c) => c.json(await getGroup(c.get("user"), c.req.param("slug"))));
   app.post("/ielts/vocab/groups/:slug/complete", async (c) => {
