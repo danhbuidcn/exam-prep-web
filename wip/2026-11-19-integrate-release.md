@@ -14,6 +14,7 @@ Owner (2026-11-19): "muốn sớm có sản phẩm nhất" → bản PROD học 
 
 ## Plan
 - [x] S4 (`feature/s4-finish`) đã merge tay (6657036, leader 2026-11-20)
+- [x] F9 (`wip/code-vocab-f9`) đã merge tay (64c635e, leader 2026-11-20; sửa xung đột db-types; test 534 xanh)
 - [ ] Merge các nhánh còn chờ vào main, giải xung đột; `npm test`, `tsc`, toàn bộ e2e xanh
 - [ ] Nối: `vocab_new` → nhóm tiếp theo, `vocab_review` → ôn; node Viết/Nói trên đường → màn S4 + quay về
 - [ ] Seed local đủ nội dung đợt 1 (`seed.mjs`) + nội dung phát âm 8 chặng + audio, đi thử luồng người mới: đăng ký → đầu vào → đường (tầng Tiền IELTS) → Phát âm → học nhóm → ôn → Viết câu → về đường; Kiểm tra mốc đạt/chưa đạt (ảnh 390/1440)
