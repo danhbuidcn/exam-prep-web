@@ -33,6 +33,18 @@ export * from "./study/grammar-service";
 export * from "./study/dictation-service";
 export { askNow, aiAvailable } from "./ai/jobs";
 export * from "./study/ai-handlers";
+export * from "./ws/text";
+export * from "./ws/metrics";
+export { grammarTopicFor } from "./ws/grammar-map";
+export { aiQuota } from "./ws/jobs-state";
+export type { GradeState } from "./ws/jobs-state";
+export * from "./ws/writing-service";
+export * from "./ws/speaking-service";
+export * from "./ws/feedback-service";
+export { feedbackSamples } from "./ws/samples";
+export { clearPromptCache, flattenQuestions } from "./ws/prompts-repo";
+export type { Chart, ChartSeries, FlatQuestion, Toolkit, WritingPrompt } from "./ws/prompts-repo";
+export type { SpeakingResult, WritingResult } from "./ws/ai-handlers";
 // ---- S5: placement check, plan, dashboard, stats ----
 export * from "./plan/band";
 export * from "./plan/adaptive";

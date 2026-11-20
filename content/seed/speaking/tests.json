@@ -1,0 +1,56 @@
+[
+  {
+    "key": "s1", "name": "Speaking Test 1",
+    "part1": [
+      { "category": "self_home", "topic": "Hometown", "questions": ["Where is your hometown?", "What do you like most about your hometown?", "Is it a good place for young people?"] },
+      { "category": "study_work", "topic": "Studies", "questions": ["Do you work or are you a student?", "Why did you choose that subject?", "What do you hope to do in the future?"] }
+    ],
+    "part2": { "category": "place", "title": "Describe a place you visited that you really liked.", "bullets": ["where it is", "when you went there", "what you did there", "and explain why you liked it"] },
+    "part3": { "category": "compare", "topic": "Tourism", "questions": ["Why do people like to travel to other countries?", "How has tourism changed in your country in the last 20 years?", "What are the advantages and disadvantages of mass tourism?", "Do you think people will travel more or less in the future?"] }
+  },
+  {
+    "key": "s2", "name": "Speaking Test 2",
+    "part1": [
+      { "category": "study_work", "topic": "Work", "questions": ["What do you do?", "What is the most interesting part of your job or studies?", "Would you like to change your job in the future?"] },
+      { "category": "free_time", "topic": "Weekends", "questions": ["What do you usually do at weekends?", "Do you prefer to spend weekends alone or with others?", "Were your weekends different when you were a child?"] }
+    ],
+    "part2": { "category": "person", "title": "Describe a teacher who influenced you.", "bullets": ["who this teacher was", "what subject he or she taught", "what this teacher was like", "and explain how this teacher influenced you"] },
+    "part3": { "category": "cause", "topic": "Education", "questions": ["Why do some students lose interest in school?", "What makes a good teacher?", "Why do some people become teachers?", "How will schools change in the future?"] }
+  },
+  {
+    "key": "s3", "name": "Speaking Test 3",
+    "part1": [
+      { "category": "travel", "topic": "Travel", "questions": ["Do you like travelling?", "How do you usually travel long distances?", "Where would you like to go next?"] },
+      { "category": "weather", "topic": "Weather", "questions": ["What is the weather like where you live?", "What kind of weather do you like best?", "Does the weather change your mood?"] }
+    ],
+    "part2": { "category": "event", "title": "Describe a festival or celebration that is important in your country.", "bullets": ["what the festival is", "when it happens", "what people do", "and explain why it is important"] },
+    "part3": { "category": "predict", "topic": "Festivals", "questions": ["Why are traditional festivals important?", "How have celebrations changed in recent years?", "Will traditional festivals disappear in the future?", "Should governments spend money on festivals?"] }
+  },
+  {
+    "key": "s4", "name": "Speaking Test 4",
+    "part1": [
+      { "category": "free_time", "topic": "Hobbies", "questions": ["What do you do in your free time?", "Have your hobbies changed since you were a child?", "Is there a new hobby you would like to try?"] },
+      { "category": "people_occasions", "topic": "Friends", "questions": ["Do you have many friends?", "How often do you meet your friends?", "What do you usually do together?"] }
+    ],
+    "part2": { "category": "activity", "title": "Describe an outdoor activity you enjoy.", "bullets": ["what the activity is", "where you do it", "who you do it with", "and explain why you enjoy it"] },
+    "part3": { "category": "pros_cons", "topic": "Outdoor life", "questions": ["Why do fewer children play outside these days?", "What are the advantages and disadvantages of team sports?", "Should schools have more outdoor lessons?", "How can cities encourage people to exercise?"] }
+  },
+  {
+    "key": "s5", "name": "Speaking Test 5",
+    "part1": [
+      { "category": "food", "topic": "Food", "questions": ["What is your favourite food?", "Do you like cooking?", "Is there any food you did not like as a child?"] },
+      { "category": "shopping_money", "topic": "Shopping", "questions": ["Do you enjoy shopping?", "Do you prefer shopping online or in shops?", "What was the last thing you bought?"] }
+    ],
+    "part2": { "category": "object", "title": "Describe something useful you bought recently.", "bullets": ["what it is", "where you bought it", "how you use it", "and explain why it is useful"] },
+    "part3": { "category": "solution", "topic": "Consumers", "questions": ["Why do people buy things they do not need?", "How can people be encouraged to waste less?", "Should advertising aimed at children be banned?", "What can be done about plastic packaging?"] }
+  },
+  {
+    "key": "s6", "name": "Speaking Test 6",
+    "part1": [
+      { "category": "media_tech", "topic": "Phones", "questions": ["How often do you use your phone?", "What do you use it for most?", "Could you live without a phone for a week?"] },
+      { "category": "daily_life", "topic": "Daily routine", "questions": ["What does a normal day look like for you?", "Are you a morning person?", "Would you like to change your routine?"] }
+    ],
+    "part2": { "category": "event", "title": "Describe a time when technology helped you solve a problem.", "bullets": ["what the problem was", "what technology you used", "how it helped", "and explain how you felt about it"] },
+    "part3": { "category": "effect", "topic": "Technology", "questions": ["How has technology affected the way families communicate?", "What effects does social media have on young people?", "Do you think people rely too much on technology?", "How might technology change jobs in the future?"] }
+  }
+]

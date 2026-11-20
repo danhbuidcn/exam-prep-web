@@ -87,14 +87,14 @@ isOneToOne: false
                   ]
                 },"attempts": {
                   Row: {
-                    "answers": NonNullable<Json>,"band": number | null,"band_is_floor": boolean,"band_pending": boolean,"content_version": number | null,"current_section": number | null,"deadline_at": string | null,"elapsed_seconds": number | null,"feedback_mode": string | null,"id": string,"is_review": boolean,"max_score": number | null,"mode": string,"notes": string | null,"overall_band": number | null,"parent_id": string | null,"parts": (number)[],"program": string,"raw_score": number | null,"scaled_score": Json | null,"section_deadlines": Json | null,"sections": (string)[],"skill": string | null,"started_at": string,"status": string,"submitted_at": string | null,"test_ref": string | null,"user_id": string
+                    "answers": NonNullable<Json>,"band": number | null,"band_is_floor": boolean,"band_pending": boolean,"content_version": number | null,"current_section": number | null,"deadline_at": string | null,"elapsed_seconds": number | null,"feedback_mode": string | null,"id": string,"is_review": boolean,"max_score": number | null,"mode": string,"notes": string | null,"overall_band": number | null,"parent_id": string | null,"parts": number[],"program": string,"raw_score": number | null,"scaled_score": Json | null,"section_deadlines": Json | null,"sections": (string)[],"skill": string | null,"started_at": string,"status": string,"submitted_at": string | null,"test_ref": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode": string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: (number)[],"program": string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id": string
+                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode": string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: number[],"program": string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id": string
                   }
                   Update: {
-                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode"?: string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: (number)[],"program"?: string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id"?: string
+                    "answers"?: NonNullable<Json>,"band"?: number | null,"band_is_floor"?: boolean,"band_pending"?: boolean,"content_version"?: number | null,"current_section"?: number | null,"deadline_at"?: string | null,"elapsed_seconds"?: number | null,"feedback_mode"?: string | null,"id"?: string,"is_review"?: boolean,"max_score"?: number | null,"mode"?: string,"notes"?: string | null,"overall_band"?: number | null,"parent_id"?: string | null,"parts"?: number[],"program"?: string,"raw_score"?: number | null,"scaled_score"?: Json | null,"section_deadlines"?: Json | null,"sections"?: (string)[],"skill"?: string | null,"started_at"?: string,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -231,6 +231,44 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"feedback": {
+                  Row: {
+                    "ai_job_id": string | null,"attempt_id": string | null,"created_at": string,"id": string,"kind": string,"lang": string,"overall": number | null,"result": NonNullable<Json>,"skill": string,"user_id": string,"writing_submission_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_job_id"?: string | null,"attempt_id"?: string | null,"created_at"?: string,"id"?: string,"kind": string,"lang"?: string,"overall"?: number | null,"result": NonNullable<Json>,"skill": string,"user_id": string,"writing_submission_id"?: string | null
+                  }
+                  Update: {
+                    "ai_job_id"?: string | null,"attempt_id"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"lang"?: string,"overall"?: number | null,"result"?: NonNullable<Json>,"skill"?: string,"user_id"?: string,"writing_submission_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "feedback_ai_job_id_fkey"
+      columns: ["ai_job_id"]
+isOneToOne: false
+      referencedRelation: "ai_jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "feedback_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: true
+      referencedRelation: "speaking_attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "feedback_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "feedback_writing_submission_id_fkey"
+      columns: ["writing_submission_id"]
+isOneToOne: true
+      referencedRelation: "writing_submissions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"grammar_checks": {
                   Row: {
                     "answers": NonNullable<Json>,"created_at": string,"finished_at": string | null,"id": string,"reached_tier": string | null,"start_tier": string,"user_id": string
@@ -311,30 +349,6 @@ isOneToOne: true
       referencedColumns: ["user_id"]
     }
                   ]
-                },"plan_items": {
-                  Row: {
-                    "content_parts": number[],"content_ref": string | null,"content_title": string | null,"content_type": string | null,"created_at": string,"day": string,"done_at": string | null,"id": string,"kind": string,"minutes": number,"optional": boolean,"plan_id": string,"position": number,"question_type": string | null,"skill": string | null,"status": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day": string,"done_at"?: string | null,"id"?: string,"kind": string,"minutes": number,"optional"?: boolean,"plan_id": string,"position": number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id": string
-                  }
-                  Update: {
-                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day"?: string,"done_at"?: string | null,"id"?: string,"kind"?: string,"minutes"?: number,"optional"?: boolean,"plan_id"?: string,"position"?: number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id"?: string
-                  }
-                  Relationships: []
-                },"plans": {
-                  Row: {
-                    "created_at": string,"focus_skill": string | null,"id": string,"is_extension": boolean,"milestone": number | null,"program": string,"tier": string,"user_id": string,"week_index": number,"week_start": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier": string,"user_id": string,"week_index": number,"week_start": string
-                  }
-                  Update: {
-                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier"?: string,"user_id"?: string,"week_index"?: number,"week_start"?: string
-                  }
-                  Relationships: []
                 },"road_item_progress": {
                   Row: {
                     "created_at": string,"done_at": string,"id": string,"item_key": string,"kind": string,"program": string,"user_id": string
@@ -375,6 +389,52 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"plan_items": {
+                  Row: {
+                    "content_parts": number[],"content_ref": string | null,"content_title": string | null,"content_type": string | null,"created_at": string,"day": string,"done_at": string | null,"id": string,"kind": string,"minutes": number,"optional": boolean,"plan_id": string,"position": number,"question_type": string | null,"skill": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day": string,"done_at"?: string | null,"id"?: string,"kind": string,"minutes": number,"optional"?: boolean,"plan_id": string,"position": number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "content_parts"?: number[],"content_ref"?: string | null,"content_title"?: string | null,"content_type"?: string | null,"created_at"?: string,"day"?: string,"done_at"?: string | null,"id"?: string,"kind"?: string,"minutes"?: number,"optional"?: boolean,"plan_id"?: string,"position"?: number,"question_type"?: string | null,"skill"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_items_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_items_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"plans": {
+                  Row: {
+                    "created_at": string,"focus_skill": string | null,"id": string,"is_extension": boolean,"milestone": number | null,"program": string,"tier": string,"user_id": string,"week_index": number,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier": string,"user_id": string,"week_index": number,"week_start": string
+                  }
+                  Update: {
+                    "created_at"?: string,"focus_skill"?: string | null,"id"?: string,"is_extension"?: boolean,"milestone"?: number | null,"program"?: string,"tier"?: string,"user_id"?: string,"week_index"?: number,"week_start"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plans_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "ai_daily_limit": number,"created_at": string,"display_name": string | null,"id": number,"onboarded_at": string | null,"program": string,"user_id": string
@@ -409,6 +469,90 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "review_logs_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"rewrite_attempts": {
+                  Row: {
+                    "ai_job_id": string | null,"audio_path": string | null,"card_key": string,"created_at": string,"feedback_id": string,"fixed_count": number,"id": string,"input_mode": string,"revealed": boolean,"text": string | null,"total": number,"user_id": string,"xp_awarded": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_job_id"?: string | null,"audio_path"?: string | null,"card_key": string,"created_at"?: string,"feedback_id": string,"fixed_count"?: number,"id"?: string,"input_mode": string,"revealed"?: boolean,"text"?: string | null,"total"?: number,"user_id": string,"xp_awarded"?: boolean
+                  }
+                  Update: {
+                    "ai_job_id"?: string | null,"audio_path"?: string | null,"card_key"?: string,"created_at"?: string,"feedback_id"?: string,"fixed_count"?: number,"id"?: string,"input_mode"?: string,"revealed"?: boolean,"text"?: string | null,"total"?: number,"user_id"?: string,"xp_awarded"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "rewrite_attempts_ai_job_id_fkey"
+      columns: ["ai_job_id"]
+isOneToOne: false
+      referencedRelation: "ai_jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rewrite_attempts_feedback_id_fkey"
+      columns: ["feedback_id"]
+isOneToOne: false
+      referencedRelation: "feedback"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "rewrite_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"speaking_attempts": {
+                  Row: {
+                    "ai_job_id": string | null,"created_at": string,"id": string,"kind": string,"origin": string,"parts": number[],"prompt_ref": string | null,"status": string,"submitted_at": string | null,"test_ref": string | null,"topic": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_job_id"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"origin"?: string,"parts": number[],"prompt_ref"?: string | null,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"topic"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "ai_job_id"?: string | null,"created_at"?: string,"id"?: string,"kind"?: string,"origin"?: string,"parts"?: number[],"prompt_ref"?: string | null,"status"?: string,"submitted_at"?: string | null,"test_ref"?: string | null,"topic"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "speaking_attempts_ai_job_id_fkey"
+      columns: ["ai_job_id"]
+isOneToOne: false
+      referencedRelation: "ai_jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "speaking_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"speaking_submissions": {
+                  Row: {
+                    "answer_index": number,"attempt_id": string,"audio_path": string | null,"content_version": number,"created_at": string,"duration_ms": number | null,"id": string,"metrics": Json | null,"origin": string,"part": number,"prompt_ref": string | null,"question": string | null,"status": string,"transcript": string | null,"user_id": string,"words": Json | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer_index": number,"attempt_id": string,"audio_path"?: string | null,"content_version"?: number,"created_at"?: string,"duration_ms"?: number | null,"id"?: string,"metrics"?: Json | null,"origin"?: string,"part": number,"prompt_ref"?: string | null,"question"?: string | null,"status": string,"transcript"?: string | null,"user_id": string,"words"?: Json | null
+                  }
+                  Update: {
+                    "answer_index"?: number,"attempt_id"?: string,"audio_path"?: string | null,"content_version"?: number,"created_at"?: string,"duration_ms"?: number | null,"id"?: string,"metrics"?: Json | null,"origin"?: string,"part"?: number,"prompt_ref"?: string | null,"question"?: string | null,"status"?: string,"transcript"?: string | null,"user_id"?: string,"words"?: Json | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "speaking_submissions_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "speaking_attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "speaking_submissions_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -541,6 +685,84 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"writing_attempts": {
+                  Row: {
+                    "created_at": string,"id": string,"module": string,"origin": string,"scope": string,"status": string,"submitted_at": string | null,"tasks": number[],"test_ref": string,"time_spent_seconds": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"module"?: string,"origin"?: string,"scope": string,"status"?: string,"submitted_at"?: string | null,"tasks": number[],"test_ref": string,"time_spent_seconds"?: number | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"module"?: string,"origin"?: string,"scope"?: string,"status"?: string,"submitted_at"?: string | null,"tasks"?: number[],"test_ref"?: string,"time_spent_seconds"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "writing_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"writing_speaking_mistakes": {
+                  Row: {
+                    "count": number,"created_at": string,"criterion": string,"feedback_id": string | null,"id": string,"last_fix": string | null,"last_quote": string | null,"last_seen_at": string,"skill": string,"type": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"created_at"?: string,"criterion": string,"feedback_id"?: string | null,"id"?: string,"last_fix"?: string | null,"last_quote"?: string | null,"last_seen_at"?: string,"skill": string,"type": string,"user_id": string
+                  }
+                  Update: {
+                    "count"?: number,"created_at"?: string,"criterion"?: string,"feedback_id"?: string | null,"id"?: string,"last_fix"?: string | null,"last_quote"?: string | null,"last_seen_at"?: string,"skill"?: string,"type"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "writing_speaking_mistakes_feedback_id_fkey"
+      columns: ["feedback_id"]
+isOneToOne: false
+      referencedRelation: "feedback"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "writing_speaking_mistakes_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"writing_submissions": {
+                  Row: {
+                    "ai_job_id": string | null,"attempt_id": string,"content_version": number,"created_at": string,"id": string,"origin": string,"prompt_ref": string,"saved_at": string | null,"status": string,"submitted_at": string | null,"task": number,"text": string,"time_spent_seconds": number | null,"user_id": string,"word_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_job_id"?: string | null,"attempt_id": string,"content_version"?: number,"created_at"?: string,"id"?: string,"origin"?: string,"prompt_ref": string,"saved_at"?: string | null,"status"?: string,"submitted_at"?: string | null,"task": number,"text"?: string,"time_spent_seconds"?: number | null,"user_id": string,"word_count"?: number
+                  }
+                  Update: {
+                    "ai_job_id"?: string | null,"attempt_id"?: string,"content_version"?: number,"created_at"?: string,"id"?: string,"origin"?: string,"prompt_ref"?: string,"saved_at"?: string | null,"status"?: string,"submitted_at"?: string | null,"task"?: number,"text"?: string,"time_spent_seconds"?: number | null,"user_id"?: string,"word_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "writing_submissions_ai_job_id_fkey"
+      columns: ["ai_job_id"]
+isOneToOne: false
+      referencedRelation: "ai_jobs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "writing_submissions_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "writing_attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "writing_submissions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"xp_events": {
                   Row: {
                     "amount": number,"created_at": string,"id": string,"kind": string,"ref": string | null,"user_id": string
@@ -568,12 +790,12 @@ isOneToOne: false
           }
           Functions: {
             "award_xp":
-{ Args: { "p_user": string; "p_kind": string; "p_amount": number; "p_ref": string | null }; Returns: Json
-                           }
-            "dictation_add_hint":
-{ Args: { "p_attempt": string; "p_index": number; "p_amount"?: number }; Returns: number
-                           }
-            "xp_total":
+{ Args: { "p_amount": number,"p_kind": string,"p_ref": string | null,"p_user": string }; Returns: Json
+                           },
+"dictation_add_hint":
+{ Args: { "p_amount"?: number,"p_attempt": string,"p_index": number }; Returns: number
+                           },
+"xp_total":
 { Args: { "p_user": string }; Returns: number
                            }
           }

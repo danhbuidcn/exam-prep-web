@@ -5,9 +5,10 @@ import { getIeltsFacets, getIeltsHistory, getIeltsTests, getProfile, type TestWi
 import { clock, fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { SpeakingTab, WritingTab } from "@/components/ws/list-tabs";
 import { TestCard } from "./test-card";
 
-type Search = { tab?: string; skill?: string; module?: string; series?: string };
+type Search = { tab?: string; skill?: string; module?: string; series?: string; by?: string; topic?: string; pick?: string; empty?: string };
 
 const TOPICS = [
   "Xã hội & Văn hoá", "Kinh doanh & Công việc", "Giáo dục", "Nghệ thuật", "Khoa học & Công nghệ", "Môi trường", "Sức khoẻ",
@@ -29,9 +30,12 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
   const tab: IeltsTab = query.tab === "history" || query.tab === "topic" || query.tab === "type" ? query.tab : "tests";
-  const skill = query.skill === "listening" ? "listening" : "reading";
+  const skill = query.skill === "listening" || query.skill === "writing" || query.skill === "speaking" ? query.skill : "reading";
   const readingModule = query.module === "general" || query.module === "academic" ? query.module : profile.ielts_module === "general" ? "general" : "academic";
-  const href = (over: Search) => `/ielts/mock-tests?${new URLSearchParams({ skill, module: readingModule, ...(query.series ? { series: query.series } : {}), ...over } as Record<string, string>)}`;
+  const href = (over: Search) => {
+    const merged: Record<string, string | undefined> = { skill, module: readingModule, series: query.series, ...(skill === "writing" ? { by: query.by, topic: query.topic } : {}), ...over };
+    return `/ielts/mock-tests?${new URLSearchParams(Object.entries(merged).filter((e): e is [string, string] => Boolean(e[1])))}`;
+  };
   const title = tab === "topic" ? tr("ieltsTopicTitle") : tab === "type" ? tr("ieltsTypeTitle") : tab === "history" ? tr("ieltsTabHistory") : tr("nav.mock-tests");
 
   return (
@@ -43,21 +47,23 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
       <div className="flex flex-wrap items-center justify-between gap-3">
         {tab === "tests" ? (
           <div className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
-            <Link href={href({ skill: "reading", series: undefined })} className={pill(skill === "reading")}>{tr("ieltsReading")}</Link>
-            <Link href={href({ skill: "listening", series: undefined })} className={pill(skill === "listening")}>{tr("ieltsListening")}</Link>
-            {(["ieltsWriting", "ieltsSpeaking"] as const).map((key) => (
-              <span key={key} title={tr("ieltsSoonTab")} aria-disabled className={cn(pill(false, true), "cursor-not-allowed")}>{tr(key)}</span>
+            {(["reading", "listening", "writing", "speaking"] as const).map((key) => (
+              <Link key={key} href={href({ skill: key, series: undefined, by: undefined, topic: undefined, pick: undefined })} aria-current={skill === key ? "page" : undefined} className={pill(skill === key)}>
+                {tr(`ielts${key.charAt(0).toUpperCase()}${key.slice(1)}`)}
+              </Link>
             ))}
           </div>
         ) : (
           <span />
         )}
-        <ViewTabs active={tab} locale={locale} />
+        {skill !== "writing" && skill !== "speaking" && <ViewTabs active={tab} locale={locale} />}
       </div>
       {tab === "history" && <History locale={locale} />}
       {tab === "topic" && <Browse by="topic" locale={locale} readingModule={readingModule} />}
       {tab === "type" && <Browse by="type" locale={locale} readingModule={readingModule} />}
-      {tab === "tests" && <Tests locale={locale} skill={skill} module={readingModule} series={query.series} href={href} />}
+      {tab === "tests" && skill === "writing" && <WritingTab locale={locale} module={readingModule} query={query} href={href} />}
+      {tab === "tests" && skill === "speaking" && <SpeakingTab locale={locale} query={query} href={href} />}
+      {tab === "tests" && (skill === "reading" || skill === "listening") && <Tests locale={locale} skill={skill} module={readingModule} series={query.series} href={href} />}
     </div>
   );
 }

@@ -24,6 +24,17 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
+/** Multipart call (S4 audio uploads). */
+export async function callApiForm<T>(path: string, form: FormData): Promise<T> {
+  const { data } = await (await userDb()).auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) redirect("/login");
+  const res = await app.request(`/api/v1${path}`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+  if (res.status === 401) redirect("/login");
+  if (!res.ok) throw new Error(`API POST ${path} failed: ${res.status}`);
+  return (await res.json()) as T;
+}
+
 /** Raw call for S3 pages and the shared S3 server action (typed by the caller). */
 export const callApi = <T>(method: string, path: string, body?: unknown) => call<T>(method, path, body);
 
