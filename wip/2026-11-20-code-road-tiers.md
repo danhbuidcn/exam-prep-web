@@ -1,6 +1,6 @@
 # Code Đường học theo tầng (nghiên cứu 0 → 7.0) + Viết câu/đoạn + Kiểm tra mốc 3 điều kiện
 
-Trạng thái: ⏳ chờ mockup ep-road-tiers-mockup gộp main, rồi chạy bằng coord-run (owner ok 2026-11-20)
+Trạng thái: 🔄 coord-run (mockup tầng đã gộp main)
 
 ## Input
 Owner (2026-11-20): áp lộ trình 0 → 7.0 vào Đường học; code luôn sau mockup. Spec: [F11](../docs/specs/sprint-5/F11-road.md) (mục Nội dung theo tầng, Kiểm tra mốc, Link sâu, Cần sửa code), [F6](../docs/specs/sprint-5/F6-weekly-plan.md), Viết ngắn `docs/specs/sprint-4/F9-short-writing.md`; nghiên cứu [ielts-0-to-7-roadmaps.md](../docs/specs/sprint-5/research/ielts-0-to-7-roadmaps.md). Mockup: demo chung (đường theo tầng, `/ielts/writing/short`, `/ielts/plan/milestone/…`, chặng Ôn luyện, `/ielts/plan/week`), danh sách [s5-plan-stats.md](../docs/specs/design/screens/s5-plan-stats.md), [s4-write-speak.md](../docs/specs/design/screens/s4-write-speak.md), ảnh `s5-tiers-*`, `s4-short-writing-*`.
