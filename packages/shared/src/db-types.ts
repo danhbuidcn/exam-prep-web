@@ -369,6 +369,66 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"pronunciation_progress": {
+                  Row: {
+                    "best_percent": number,"created_at": string,"id": string,"last_percent": number,"passed_at": string | null,"step_code": string,"step_ref": string,"tries": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_percent": number,"created_at"?: string,"id"?: string,"last_percent": number,"passed_at"?: string | null,"step_code": string,"step_ref": string,"tries"?: number,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "best_percent"?: number,"created_at"?: string,"id"?: string,"last_percent"?: number,"passed_at"?: string | null,"step_code"?: string,"step_ref"?: string,"tries"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pronunciation_progress_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"pronunciation_attempts": {
+                  Row: {
+                    "answers": NonNullable<Json>,"content_version": number,"created_at": string,"finished_at": string | null,"id": string,"item_refs": string[],"passed": boolean | null,"percent": number | null,"step_code": string,"step_ref": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: NonNullable<Json>,"content_version"?: number,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"item_refs": string[],"passed"?: boolean | null,"percent"?: number | null,"step_code": string,"step_ref": string,"user_id": string
+                  }
+                  Update: {
+                    "answers"?: NonNullable<Json>,"content_version"?: number,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"item_refs"?: string[],"passed"?: boolean | null,"percent"?: number | null,"step_code"?: string,"step_ref"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pronunciation_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
+                },"pronunciation_mistakes": {
+                  Row: {
+                    "created_at": string,"fixed_at": string | null,"id": string,"item_ref": string,"label": string,"last_wrong_at": string,"step_code": string,"unit_no": number,"user_id": string,"wrong_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"fixed_at"?: string | null,"id"?: string,"item_ref": string,"label": string,"last_wrong_at"?: string,"step_code": string,"unit_no": number,"user_id": string,"wrong_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"fixed_at"?: string | null,"id"?: string,"item_ref"?: string,"label"?: string,"last_wrong_at"?: string,"step_code"?: string,"unit_no"?: number,"user_id"?: string,"wrong_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pronunciation_mistakes_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"notifications": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"kind": string,"link": string | null,"read_at": string | null,"title": string,"user_id": string

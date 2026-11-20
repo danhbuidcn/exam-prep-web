@@ -64,6 +64,16 @@ export function audioName(source) {
   return `${createHash("sha1").update(key, "utf8").digest("hex").slice(0, 12)}.mp3`;
 }
 
+/** Stable uuid from a name; same rule as `uid` in seed-s3.mjs (pron-unit:<n>, pron-step:s<n>-<no>, pron-item:s<n>-<no>:<position>). */
+export function uid(name) {
+  const h = createHash("sha1").update(`exam-prep:${name}`).digest("hex");
+  const variant = ((parseInt(h[16], 16) & 0x3) | 0x8).toString(16);
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** Exercise types of a list of items, in order of first use. */
+export const itemTypes = (items) => [...new Set((items ?? []).map((it) => it.type))];
+
 const isText = (v) => typeof v === "string" && v.trim().length > 0;
 
 function checkOptions(errors, where, options, answer, { ipa = false } = {}) {

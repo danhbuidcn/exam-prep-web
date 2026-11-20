@@ -25,7 +25,7 @@ Thuộc: [Kiến trúc](index.md). Project Supabase **Cá nhân** (luật chia, 
 | Từ vựng, ngữ pháp, chính tả (S3) | `user_ideas` · `user_words` · `srs_cards` · `review_logs` · `grammar_progress` · `grammar_mistakes` · `grammar_checks` · `dictation_attempts` |
 | Viết, Nói (S4) | `writing_submissions` · `speaking_submissions` · `feedback` · `rewrite_attempts` · `writing_speaking_mistakes` |
 | Lộ trình (S5) | `plans` · `plan_items` · `mastery` |
-| Luyện tập, gia sư (S6) | `user_media` · `media_saves` · `shadow_attempts` · `pronunciation_attempts` · `lesson_progress` · `chat_threads` · `chat_messages` · `tool_runs` |
+| Luyện tập, gia sư (S6) | `user_media` · `media_saves` · `shadow_attempts` · `sound_practice_attempts` · `pronunciation_progress` · `pronunciation_attempts` · `pronunciation_mistakes` · `lesson_progress` · `chat_threads` · `chat_messages` · `tool_runs` |
 
 Storage: bucket `speaking-audio` (riêng tư, S4) file `<user_id>/<attempt_id>/<answer_index>.webm`; audio người dùng tải lên `<user_id>/<id>.webm` (S6).
 
@@ -495,13 +495,40 @@ Bài nghe người dùng tự tải lên.
 | `result` | `jsonb` | `[{ word, status }]` |
 | `score` | `int null` | 0–100 |
 
-### `pronunciation_attempts`
+### `sound_practice_attempts` (F3, chưa làm)
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `sound_ref` | `uuid` | Id `sounds` bên Nội dung |
 | `results` | `jsonb` | `[{ word, ok, score, note }]` |
 | `score` | `int null` | 0–100 |
+
+### `pronunciation_progress` (F8)
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `step_ref`, `step_code` | `uuid`, `text` | Bước bên Nội dung (`s<chặng>-<số>`); unique cùng `user_id` |
+| `best_percent`, `last_percent` | `int` | 0–100 |
+| `tries` | `int` | Số lần nộp |
+| `passed_at` | `timestamptz null` | Lần đầu đạt ≥ 80% (mở bước sau) |
+
+### `pronunciation_attempts` (F8)
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `step_ref`, `step_code`, `content_version` | | Bước đang làm |
+| `item_refs` | `uuid[]` | Câu của lần làm này (Ôn tập ghép lúc mở bài) |
+| `answers` | `jsonb` | `{ "<thứ tự>": { value, correct, counted } }`: chỉ lần trả lời đầu, server chấm |
+| `percent`, `passed`, `finished_at` | | Có khi nộp |
+
+### `pronunciation_mistakes` (F8)
+
+| Cột | Kiểu | Ghi chú |
+| --- | --- | --- |
+| `item_ref` | `uuid` | Câu bên Nội dung; unique cùng `user_id` |
+| `step_code`, `unit_no` | | Ôn tập chặng sau lấy câu theo `unit_no` |
+| `label` | `text` | Từ / câu hiện ở thẻ Sổ lỗi |
+| `wrong_count`, `last_wrong_at`, `fixed_at` | | `fixed_at`: trả lời đúng lần đầu ở lần sau |
 
 ### `lesson_progress`
 

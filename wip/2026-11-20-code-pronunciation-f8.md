@@ -24,7 +24,8 @@ Owner (2026-11-20): code luôn sau mockup. Spec + mockup đã chốt: [F8](../do
 
 - [x] Định dạng nội dung: `content/pronunciation/units/<chặng>.json` (chặng, bước, thẻ luật, câu theo 13 dạng), script kiểm tra (IPA hợp lệ, đáp án nằm trong lựa chọn, mỗi bước 8–10 câu) + spec định dạng ngắn trong `docs/specs/architecture/content.md`
   - Kết quả: [pronunciation-format.mjs](../content/scripts/pronunciation-format.mjs) (luật, dùng chung cho seed + test), `node content/scripts/check-pronunciation.mjs` → `1 units, 58 items, 0 problems`; spec ở [content.md](../docs/specs/architecture/content.md#lộ-trình-phát-âm-f8). Script đếm lại số âm từ `ipa` cho dạng count.
-- [ ] DB: migration Nội dung (`pronunciation_units`, `pronunciation_steps`, `pronunciation_items`) + Cá nhân (`pronunciation_progress`, `pronunciation_mistakes`, RLS), db-types, seed
+- [x] DB: migration Nội dung (`pronunciation_units`, `pronunciation_steps`, `pronunciation_items`) + Cá nhân (`pronunciation_progress`, `pronunciation_mistakes`, RLS), db-types, seed
+  - Kết quả: [Nội dung](../supabase-content/supabase/migrations/20261120110001_pronunciation.sql), [Cá nhân](../supabase/migrations/20261120100001_pronunciation.sql) (thêm `pronunciation_attempts`), db-types sửa tay (chỉ 3 bảng mới), [seed-pronunciation.mjs](../content/scripts/seed-pronunciation.mjs) → local `1 units · 7 steps · 58 items`. Đã chạy 2 migration trên DB local bằng psql (CLI báo lệch vì DB chung có migration của nhánh khác). Doc: db-personal.md, db-content.md (bảng F3 cũ đổi tên `sound_practice_attempts`).
 - [ ] core + API: lộ trình, mở bước (≥ 80%), chấm 13 dạng ở server, sổ lỗi, Ôn tập đầu chặng, bước tiếp theo (có test)
 - [ ] Web: lộ trình, bài (thẻ luật → bài tập → kết quả), Bảng 44 âm (F3 chuyển route), giống mockup 390/768/1440 × sáng/tối
 - [ ] Nội dung + audio chặng 0 đủ bước (mẫu cho 2 mục nội dung sau)
