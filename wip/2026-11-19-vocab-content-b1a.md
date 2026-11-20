@@ -13,12 +13,17 @@ Owner (2026-11-19): "tự bổ sung đầy đủ dữ liệu full… muốn sớ
 
 ## Plan
 - [x] Đọc định dạng v2, phần `b1a` trong plan-v2, lô thử
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch b1a-01 --words …` để lấy IPA UK), mỗi lô chạy `validate.mjs` xanh rồi commit ngay (dừng giữa chừng không mất việc)
-- [ ] Tự đọc lại ngẫu nhiên 10% mục từ: ví dụ tự nhiên, nghĩa Việt đúng, đáp án bài luyện đúng; sửa
-- [ ] `validate.mjs` (không đối số, kiểm tra trùng giữa các lô) xanh; ghi số nhóm/số từ vào Kết quả
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch b1a-01 --words …` để lấy IPA UK), mỗi lô chạy `validate.mjs` xanh rồi commit ngay (dừng giữa chừng không mất việc)
+- [x] Tự đọc lại ngẫu nhiên 10% mục từ: ví dụ tự nhiên, nghĩa Việt đúng, đáp án bài luyện đúng; sửa
+- [x] `validate.mjs` (không đối số, kiểm tra trùng giữa các lô) xanh; ghi số nhóm/số từ vào Kết quả
 
 ## Tiến độ lô
 - [x] b1a-01 (nhóm 1–6) · [x] b1a-02 (7–12) · [x] b1a-03 (13–18)
-- [ ] b1a-04 (19–24) · [ ] b1a-05 · [ ] b1a-06 · [ ] b1a-07 · [ ] b1a-08 · [ ] b1a-09 (briefs đã có trong `content/vocab/batches/`)
+- [x] b1a-04 (19–24) · [x] b1a-05 (25–30) · [x] b1a-06 (31–36) · [x] b1a-07 (37–42) · [x] b1a-08 (43–48) · [x] b1a-09 (49–50)
 
 ## Kết quả
+- Xong 50/50 nhóm, **398 từ** (9 lô: 47+48+48+48+48+48+47+48+16). `validate.mjs` không đối số: 0 lỗi (46 cảnh báo đều ở lô `pilot-*`, không thuộc phần này). Mọi slug khớp plan-v2 phần `b1a`.
+- Lô 04–09 do 3 agent phụ viết song song (cùng định dạng/mẫu lô 03); tự đọc lại ngẫu nhiên 10 mục từ + 6 nhóm bài luyện: nghĩa Việt, ví dụ, đáp án đều đúng.
+- Quyết định: viết lại IPA theo house style khi brief sai (refuse danh từ `/ˈrefjuːs/`, tracksuit, reclaim, aerobics UK `/eəˈrəʊbɪks/`); bỏ nghĩa động từ của `cure` vì entry là `cure:noun`; sửa định nghĩa `dioxide` (≤ 20 từ).
+- Ghi chú: brief b1a-09 ghi 18 dòng nhưng thực tế 16 từ (2 nhóm). Không lỗi script/plan.
+- Còn lại: không. Seed vào DB (`seed.mjs`) do runner/coordinator.
