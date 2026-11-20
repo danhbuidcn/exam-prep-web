@@ -4,6 +4,8 @@ import { addDays, weekDays } from "./dates";
 import {
   AI_KINDS,
   FALLBACK_KINDS,
+  GRADED_PRACTICE_KIND,
+  GRADED_SWAP_KINDS,
   PRACTICE_KIND,
   REST_ORDER,
   SKILL_OF_KIND,
@@ -26,6 +28,8 @@ export type WeekInput = {
   examDays: string[];
   /** Tasks that have a screen; the rest are replaced. */
   available: PlanKind[];
+  /** Foundation writing: sentences in units 3–7 (default), a paragraph in units 8–12. */
+  shortWriting?: "writing_sentence" | "writing_paragraph";
 };
 
 export type GeneratedTask = { day: string; kind: PlanKind; skill: SkillCode | null; minutes: number; optional: boolean; position: number };
@@ -34,7 +38,17 @@ const MILESTONE_MINUTES = 100;
 const PAD_MINUTES = 20;
 const MAX_PADS = 8;
 const MAX_AI_TASKS = 3;
-const CHECK_KINDS: PlanKind[] = ["weekly_check", "milestone_check"];
+const CHECK_KINDS: PlanKind[] = ["weekly_check", "milestone_check", "foundation_check"];
+/** Sunday tasks a full mock exam replaces. */
+const EXAM_REPLACES: PlanKind[] = ["weekly_check", "foundation_check", "reading", "listening", "reading_graded", "listening_graded"];
+
+const isGradedTier = (tier: Tier) => tier === "pre" || tier === "foundation";
+
+/** Practice task of a skill: IELTS question types from the format tier, graded practice below it. */
+function practiceKind(tier: Tier, skill: SkillCode, shortWriting: PlanKind): PlanKind {
+  if (!isGradedTier(tier)) return PRACTICE_KIND[skill];
+  return skill === "w" ? shortWriting : GRADED_PRACTICE_KIND[skill];
+}
 
 type Draft = { kind: PlanKind; skill: SkillCode | null; minutes: number };
 
@@ -56,7 +70,7 @@ function templateDay(tier: Tier, weekday: number): { daily: Draft[]; column: Dra
 /** Sunday check: 1 passage + 2 listening sections; or a full mock exam on milestone Sundays. */
 function expandChecks(column: Draft[], examDay: boolean): Draft[] {
   if (examDay) {
-    const kept = column.filter((d) => d.kind !== "weekly_check" && d.kind !== "reading" && d.kind !== "listening");
+    const kept = column.filter((d) => !EXAM_REPLACES.includes(d.kind));
     return [{ kind: "milestone_check", skill: null, minutes: MILESTONE_MINUTES }, ...kept];
   }
   return column.flatMap((d) => {
@@ -70,7 +84,7 @@ function expandChecks(column: Draft[], examDay: boolean): Draft[] {
 }
 
 /** A task with no screen yet becomes the first replacement not already in the day, else focus-skill practice. */
-function substitute(tasks: Draft[], available: PlanKind[], focus: SkillCode): Draft[] {
+function substitute(tasks: Draft[], available: PlanKind[], practice: PlanKind): Draft[] {
   const out: Draft[] = [];
   for (const task of tasks) {
     if (available.includes(task.kind)) {
@@ -78,14 +92,14 @@ function substitute(tasks: Draft[], available: PlanKind[], focus: SkillCode): Dr
       continue;
     }
     const used = new Set([...out, ...tasks].map((t) => t.kind));
-    const kind = FALLBACK_KINDS.find((k) => available.includes(k) && !used.has(k)) ?? PRACTICE_KIND[focus];
+    const kind = FALLBACK_KINDS.find((k) => available.includes(k) && !used.has(k)) ?? practice;
     out.push({ kind, minutes: task.minutes, skill: SKILL_OF_KIND[kind] ?? null });
   }
   return out;
 }
 
 /** Required tasks fill the budget in priority order; the first that does not fit and all after it are optional. */
-function fitBudget(tasks: Draft[], budget: number, focus: SkillCode): Omit<GeneratedTask, "day" | "position">[] {
+function fitBudget(tasks: Draft[], budget: number, pad: Draft): Omit<GeneratedTask, "day" | "position">[] {
   let used = 0;
   let overflow = false;
   let aiTasks = 0;
@@ -98,8 +112,7 @@ function fitBudget(tasks: Draft[], budget: number, focus: SkillCode): Omit<Gener
     return { ...task, optional };
   });
   for (let pads = 0; used < budget - 10 && pads < MAX_PADS; pads++) {
-    const kind = PRACTICE_KIND[focus];
-    out.push({ kind, skill: focus, minutes: PAD_MINUTES, optional: false });
+    out.push({ ...pad, minutes: PAD_MINUTES, optional: false });
     used += PAD_MINUTES;
   }
   // Required first, optional after, each group keeping its order.
@@ -109,7 +122,19 @@ function fitBudget(tasks: Draft[], budget: number, focus: SkillCode): Omit<Gener
 export function generateWeek(input: WeekInput): GeneratedTask[] {
   const rest = restDays(input.daysPerWeek);
   const days = weekDays(input.weekStart);
-  const drafts = days.map((_, weekday) => (rest.includes(weekday) ? null : templateDay(input.tier, weekday)));
+  const graded = isGradedTier(input.tier);
+  const shortWriting: PlanKind = input.shortWriting ?? "writing_sentence";
+  const drafts = days.map((_, weekday) => {
+    if (rest.includes(weekday)) return null;
+    const day = templateDay(input.tier, weekday);
+    if (shortWriting === "writing_sentence") return day;
+    const swap = (list: Draft[]) => list.map((d) => (d.kind === "writing_sentence" ? { ...d, kind: shortWriting } : d));
+    return { daily: swap(day.daily), column: swap(day.column) };
+  });
+  const focusPractice = practiceKind(input.tier, input.focusSkill, shortWriting);
+  // Padding: focus-skill practice when it has a screen; below the format tier never an IELTS question type.
+  const padKind = input.available.includes(focusPractice) ? focusPractice : graded ? (FALLBACK_KINDS.find((k) => input.available.includes(k)) ?? focusPractice) : PRACTICE_KIND[input.focusSkill];
+  const pad: Draft = { kind: padKind, skill: SKILL_OF_KIND[padKind] ?? null, minutes: PAD_MINUTES };
 
   // Weak-skill swap: tasks of the skill closest to its target (outside the daily column, Monday–Saturday).
   if (input.nearSkill && input.nearSkill !== input.focusSkill) {
@@ -118,8 +143,10 @@ export function generateWeek(input: WeekInput): GeneratedTask[] {
       if (!day) continue;
       day.column = day.column.map((task) => {
         if (swaps <= 0 || task.skill !== input.nearSkill) return task;
+        // Pre-IELTS / foundation only swap graded listening / reading, speaking and short writing.
+        if (graded && !GRADED_SWAP_KINDS.includes(task.kind)) return task;
         swaps -= 1;
-        return { kind: PRACTICE_KIND[input.focusSkill], skill: input.focusSkill, minutes: task.minutes };
+        return { kind: focusPractice, skill: input.focusSkill, minutes: task.minutes };
       });
     }
   }
@@ -128,8 +155,8 @@ export function generateWeek(input: WeekInput): GeneratedTask[] {
     const draft = drafts[weekday];
     if (!draft) return [];
     const column = weekday === 6 ? expandChecks(draft.column, input.examDays.includes(day)) : draft.column;
-    const tasks = substitute([...draft.daily, ...column], input.available, input.focusSkill);
-    return fitBudget(tasks, input.minutesPerDay, input.focusSkill).map((task, position) => ({ ...task, day, position }));
+    const tasks = substitute([...draft.daily, ...column], input.available, input.available.includes(focusPractice) || !graded ? focusPractice : padKind);
+    return fitBudget(tasks, input.minutesPerDay, pad).map((task, position) => ({ ...task, day, position }));
   });
 }
 

@@ -41,19 +41,21 @@ type TierTemplate = {
 };
 
 export const WEEK_TEMPLATES: Record<Tier, TierTemplate> = {
+  // Pre-IELTS and foundation: no IELTS question types (F6 2026-11-20). Graded listening / reading = VOA
+  // and CEFR texts with simple comprehension questions; `writing_sentence` turns into a paragraph from unit 8.
   pre: {
-    daily: [["vocab_review", 15], ["vocab_new", 10], ["grammar", 25], ["shadowing", 20]],
-    mwf: [["pronunciation", 15], ["listening", 20], ["dictation", 15]],
-    tt: [["reading", 25], ["dictation", 15], ["speaking", 10]],
-    saturday: [["reading", 25], ["dictation", 15], ["speaking", 10]],
-    sunday: [["grammar_check", 20], ["reading", 15], ["listening", 15]],
+    daily: [["vocab_review", 15], ["vocab_new", 10], ["grammar", 25], ["pronunciation", 20]],
+    mwf: [["shadowing", 15], ["listening_graded", 20], ["dictation", 15]],
+    tt: [["reading_graded", 25], ["dictation", 15], ["speaking", 10]],
+    saturday: [["reading_graded", 25], ["dictation", 15], ["speaking", 10]],
+    sunday: [["grammar_check", 20], ["reading_graded", 15], ["listening_graded", 15]],
   },
   foundation: {
     daily: [["vocab_review", 15], ["vocab_new", 10], ["grammar", 20], ["speaking", 10]],
-    mwf: [["listening", 30], ["writing_t2", 35]],
-    tt: [["reading", 30], ["shadowing", 20], ["dictation", 15]],
-    saturday: [["reading", 30], ["shadowing", 20], ["dictation", 15]],
-    sunday: [["weekly_check", 60]],
+    mwf: [["listening_graded", 25], ["writing_sentence", 25], ["pronunciation", 15]],
+    tt: [["reading_graded", 30], ["shadowing", 20], ["dictation", 15]],
+    saturday: [["reading_graded", 30], ["shadowing", 20], ["dictation", 15]],
+    sunday: [["foundation_check", 60]],
   },
   format: {
     daily: [["vocab_review", 15], ["speaking", 15], ["collocation", 10]],
@@ -73,7 +75,11 @@ export const WEEK_TEMPLATES: Record<Tier, TierTemplate> = {
 
 export const SKILL_OF_KIND: Partial<Record<PlanKind, SkillCode>> = {
   reading: "r",
+  reading_graded: "r",
   listening: "l",
+  listening_graded: "l",
+  writing_sentence: "w",
+  writing_paragraph: "w",
   dictation: "l",
   writing_t1: "w",
   writing_t2: "w",
@@ -86,8 +92,14 @@ export const SKILL_OF_KIND: Partial<Record<PlanKind, SkillCode>> = {
 /** The main practice task of each skill (used when a task moves to the focus skill). */
 export const PRACTICE_KIND: Record<SkillCode, PlanKind> = { r: "reading", l: "listening", w: "writing_t2", s: "speaking" };
 
+/** Pre-IELTS and foundation practise without IELTS question types: graded texts, short writing, Part 1. */
+export const GRADED_PRACTICE_KIND: Record<SkillCode, PlanKind> = { r: "reading_graded", l: "listening_graded", w: "writing_sentence", s: "speaking" };
+
+/** Kinds the weak-skill swap may move in pre-IELTS and foundation weeks (F6 step 2). */
+export const GRADED_SWAP_KINDS: PlanKind[] = ["listening_graded", "reading_graded", "speaking", "writing_sentence", "writing_paragraph"];
+
 /** Tasks graded by AI (at most 3 a day are required). */
-export const AI_KINDS: PlanKind[] = ["writing_t1", "writing_t2", "speaking", "rewrite"];
+export const AI_KINDS: PlanKind[] = ["writing_t1", "writing_t2", "speaking", "rewrite", "writing_sentence", "writing_paragraph"];
 
 /**
  * Tasks that have a screen and a way to tell they are done today. Writing, speaking (S4) and
