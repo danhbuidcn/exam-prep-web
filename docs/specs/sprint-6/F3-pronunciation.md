@@ -1,4 +1,6 @@
-# F3 — Phát âm 42 âm
+# F3 — Bảng 44 âm
+
+> 2026-11-20: thành trang tham khảo của [F8 Lộ trình phát âm](F8-pronunciation-path.md); route chuyển sang `/ielts/pronunciation/sounds`. 44 âm = 12 nguyên âm đơn · 8 nguyên âm đôi · 24 phụ âm.
 
 Thuộc: [Sprint 6](index.md). Route: `/ielts/pronunciation[?family=]`, `/[id]`, `/[id]/practice`. Code: `lib/pronunciation/`.
 
@@ -8,7 +10,7 @@ Thuộc: [Sprint 6](index.md). Route: `/ielts/pronunciation[?family=]`, `/[id]`,
 
 ## Logic
 
-- 42 âm: 24 phụ âm · 11 nguyên âm · 7 nguyên âm đôi.
+- 44 âm: 24 phụ âm · 12 nguyên âm đơn · 8 nguyên âm đôi.
 - Ghi ≤ 10 giây, tự dừng khi lặng ≥ 1,5 giây sau khi đã nói. Im lặng hết → "Không nghe được giọng nói", không tính.
 - **Đạt** khi máy nghe ra đúng từ, hoặc từ cùng cách đọc (vd `sea` = `see`).
 - Điểm từ = đạt ? độ tin × 100 : 0. Tính tại máy, không gọi AI.

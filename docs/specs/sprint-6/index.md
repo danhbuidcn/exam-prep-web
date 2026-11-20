@@ -16,11 +16,12 @@ Thuộc: [Spec tổng](../index.md) · S6.
 | --- | --- | --- | --- |
 | F1 | Thư viện Shadowing | `/ielts/shadowing` | [F1](F1-shadowing-library.md) |
 | F2 | Trình phát Shadowing | `/ielts/shadowing/[id]` | [F2](F2-shadowing-player.md) |
-| F3 | Phát âm 42 âm | `/ielts/pronunciation` | [F3](F3-pronunciation.md) |
+| F3 | Bảng 44 âm | `/ielts/pronunciation/sounds` | [F3](F3-pronunciation.md) |
 | F4 | Gia sư AI | `/ielts/tutor` + panel nổi | [F4](F4-tutor.md) |
 | F5 | Bài học dạng chat | `/ielts/lessons` | [F5](F5-lessons.md) |
 | F6 | Công cụ chấm / sinh mẫu | `/ielts/tools` | [F6](F6-tools.md) |
 | F7 | Thư viện bài mẫu | `/ielts/samples` | [F7](F7-samples.md) |
+| F8 | Lộ trình phát âm (IPA → âm trong câu) | `/ielts/pronunciation` | [F8](F8-pronunciation-path.md) |
 
 - TOEIC dùng chung module (`/toeic/…`).
 - Việc gọi Gemini tính vào trần AI chung (80/ngày) + mỗi người (8/ngày). Shadowing, Phát âm chấm bằng whisper tại máy, không tốn lượt AI.

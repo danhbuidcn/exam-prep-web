@@ -30,6 +30,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-20 · Phát âm thành lộ trình ([F8](specs/sprint-6/F8-pronunciation-path.md)): âm ≠ chữ → IPA → cặp âm dễ nhầm → đuôi -s/-ed → 1 chữ nhiều cách đọc (read/read) → 1 cách đọc nhiều chữ → trọng âm → âm trong câu. Đề xuất Claude: 44 âm IPA Anh thay 42; F3 thành Bảng 44 âm.
 - 2026-11-18 · Từ vựng: giải thích **vì sao** từ có nghĩa đó (gốc + tiền tố + hậu tố, ẩn dụ/cảnh) thay vì chỉ đưa nghĩa; nhóm theo gốc từ là kiểu chính (mẫu: -pend-/-pens-, [ảnh](specs/sprint-3/research/root-pend-example.png)), bên cạnh chủ đề, họ từ, collocation, đồng nghĩa.
 - 2026-11-15 · Từ vựng: mục từ đầy đủ kiểu learner's dictionary (Claude tự viết, không chép Oxford) + học mới theo nhóm 6–8 từ có đoạn văn ngữ cảnh; ôn bằng câu ngữ cảnh, không "từ : nghĩa". Thêm từ B2–C1. Spec [F9](specs/sprint-3/F9-word-groups.md).
 - 2026-11-18 · Đường học tham khảo Duolingo (xem trên tablet): dải chặng dính + ‹ › + danh sách chặng; chỉ hiện bước của chặng đang chọn (mặc định chặng hiện tại); 1 chặng = 1 chủ đề = 10 bước (8 học + Ôn tập + Kiểm tra chặng); mỗi bước = việc 1 ngày; < 1024 chi tiết bước hiện dưới nút, ≥ 1024 ở cột phải (không pop-up); không hình minh hoạ.
