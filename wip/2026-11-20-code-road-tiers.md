@@ -21,7 +21,8 @@ Chi tiết (bước 1, sau khi đọc code):
 
 - [x] `curriculum.ts`: nội dung theo tầng (chặng 1–12 không dạng đề IELTS; ngữ pháp 1 chủ đề/chặng theo thứ tự F11; Phát âm F8 mỗi bước ở Tiền IELTS, 2 bước 1 mục ở Nền tảng; Viết câu 3–7 → Viết đoạn 8–12; Định dạng 1 dạng đề chính/chặng); bật Viết/Nói S4 trên đường (`ROAD_ENABLED_KINDS`); test
   - Kết quả: mẫu bước theo `TPL` mockup (Chính xác: mẫu riêng Đọc 40/Viết T2 · Nghe/Nói P1–3 · Viết T1/Nói); `PENDING_SCREEN_KINDS` thay tại chỗ (`buildItems`, mục giữ `planned`); `FOUNDATION_GRAMMAR` → `nextGrammarLessonIn` (chủ đề ngữ pháp có bài đầu tiên); `MAIN_QUESTION_TYPES` → `resolveRoadTargets` lọc part có dạng đó; Viết T1/T2 + Nói chọn đề chưa làm (`listWriting`/`listSpeaking`), Nói `parts=1` ở Tiền IELTS/Nền tảng. Màn S4 nhận `from=road` (thoát "‹ Lộ trình" hiện cả trên điện thoại, kết quả có `RoadFinish`). Dải chặng/danh sách chặng hiện trọng tâm (ngữ pháp/dạng đề). Test core 24/24, web road 10/10, `tsc` xanh.
-- [ ] Mẫu tuần F6 (`generateWeek`) theo bảng mới của Tiền IELTS / Nền tảng; test
+- [x] Mẫu tuần F6 (`generateWeek`) theo bảng mới của Tiền IELTS / Nền tảng; test
+  - Kết quả: `WEEK_TEMPLATES` pre/foundation theo bảng F6 (Nghe/Đọc theo cấp, Viết câu/đoạn, Phát âm, CN = `foundation_check`); đổi điểm yếu chỉ giữa Nghe/Đọc theo cấp, Nói, Viết câu/đoạn; thay thế/độn giờ không bao giờ ra dạng đề IELTS; `shortWriting` đổi Viết câu → Viết đoạn; CN thi thử thay `foundation_check`. Test plan 39/39. `AVAILABLE_KINDS` giữ nguyên (việc chưa có tín hiệu "xong hôm nay" vẫn được thay khi lưu tuần).
 - [ ] Viết câu/đoạn: API + màn `/ielts/writing/short` (chấm AI từng câu, hết lượt AI thì lưu chấm sau), `from=road`
 - [ ] Kiểm tra mốc 3 điều kiện + màn kết quả + chặng Ôn luyện chèn khi chưa đạt (DB nếu cần); test
 - [ ] Web giống mockup 390/768/1440 × sáng/tối; e2e (`tools/road-e2e.mjs` mở rộng) + ảnh `docs/reviews/2026-11-20-road-tiers/`; `npm test`, `tsc`, `lint` xanh; tự review, sửa Critical/Important
