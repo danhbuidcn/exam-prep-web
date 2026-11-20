@@ -1,6 +1,6 @@
 # Lộ trình phát âm: IPA → âm/chữ → 1 chữ nhiều cách đọc → đồng âm → trọng âm → âm trong câu
 
-Trạng thái: 🔄 spec + mockup xong; chờ review mockup
+Trạng thái: ✅ spec + mockup xong, đã merge main; chờ owner xem; code sau release 2026-11-19
 
 ### Input
 Owner (2026-11-20): lộ trình đi từ học IPA, hướng dẫn khác nhau giữa sound và letter; 1 từ nhiều cách đọc (read hiện tại – read quá khứ); 1 cách đọc nhiều từ; v.v.
@@ -23,6 +23,6 @@ Owner (2026-11-20): lộ trình đi từ học IPA, hướng dẫn khác nhau gi
   - [x] Đường học `road.js`: mục "Phát âm: bước tiếp theo" ở bước học tầng Tiền IELTS / Nền tảng
   - [x] Ảnh `screenshots/s6-pron-*` 3 cỡ × sáng/tối, tự xem, sửa vỡ/tràn ngang; `check-tokens.sh` — 0 tràn ngang, 0 lỗi console, check-tokens OK
   - [x] `screens/s6-practice.md` + chỗ thiếu của spec F8 — thêm điểm lần đầu, câu sai hiện lại 1 lần, Ôn tập/Kiểm tra chặng, số bước 60, thanh trên, token `pron`, link `step/next` từ Đường học; F3 route `/sounds`
-- [ ] Review mockup, sửa
+- [x] Review mockup (leader xem ảnh lộ trình, bài read/red, bảng 44 âm; IPA dùng đúng ː) → merge main 4eafe33. Giữ tên chặng "Âm khác chữ" (ký tự ≠ vỡ font).
 - [ ] Nội dung chặng 0–7 (worker nội dung, song song được)
 - [ ] Code (sau release 2026-11-19)
