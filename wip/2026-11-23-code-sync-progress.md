@@ -11,7 +11,11 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (3 d
 - XP: web theo loại (`XP` map) + `award_xp`; mockup theo mục, làm lại không cộng.
 
 ## Plan
+- [x] Đọc code, chỉnh plan. Kết quả: chống cộng trùng hiện có theo `ref` + unique index (chỉ kind S3/S4). Từ vựng (`group:<slug>`), ngữ pháp (id câu), chính tả (`firstSeenHere`) đã đúng "làm lại không cộng". Lệch: Nghe/Đọc (`attempts`, ref = id lượt làm, không có index), Viết và Nói theo đề (ref = id lượt làm) → làm lại cùng đề vẫn cộng. Mockup khoá theo đề: `<đề>` cả đề, `<đề>#<phần>` luyện phần. Band Viết cả đề: mockup đã dùng `(T1 + 2·T2)/3` ở `s4-write-speak.js` (viết tay), `engine.score.band('writing')` = trung bình 4 tiêu chí của 1 task (khớp `criteriaBand` web).
 - [ ] Kiểm `award_xp`/`progress/service.ts`: làm lại cùng bài không cộng XP lần 2; nếu có, thêm test, nếu không, sửa
-- [ ] Đổi band Viết ở `engine.js` + test `engine.test.mjs` + spec s4 sang công thức Task1/Task2
+  - `awardXpOnce` tự tra `xp_events` (user, kind, ref) trước khi ghi → dùng được cho mọi kind, không cần migration mới (tránh đụng plan single-db đang sắp lại migration); vẫn bắt 23505 khi có index
+  - `submitAttempt` (Nghe/Đọc), `submitWriting`, `finishSpeaking` (đề, không phải Impromptu) dùng `awardXpOnce` với ref theo đề: `test:<đề>` / `test:<đề>#<phần>`
+  - Test: unit cho `awardXpOnce` + ref; sửa test tích hợp `attempts.int.test.ts` (tra XP theo ref mới, thêm ca làm lại không cộng)
+- [ ] Đổi band Viết ở `engine.js` + test `engine.test.mjs` + spec s4 sang công thức Task1/Task2: thêm `score.writingTest(t1, t2)`, `s4-write-speak.js` gọi hàm này thay công thức viết tay
 - [ ] Ghi vào spec s2/s4 rằng band dưới hàng thấp nhất hiển thị "≤ band" (web) để mockup không lệch
 - [ ] `npm test`, `tsc`, `lint`, `node tools/engine.test.mjs` xanh
