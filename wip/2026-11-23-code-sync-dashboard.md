@@ -29,4 +29,19 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
   - Khớp sẵn: công tắc 5 khoảng, Hoạt động (số ngày, tuần, lịch 12 tuần), Band hiện tại, Từ vựng (giữ FSRS), Độ thành thạo F7, Bài gần đây, "Chưa có bài trong khoảng này".
   - Đã sửa: "Giờ học / tuần" (đọc bảng `plans` cũ, luôn rỗng với Đường học) → "XP mỗi ngày/tuần/30 ngày" ([xp-buckets.ts](../packages/core/src/plan/xp-buckets.ts): Tuần 7 ngày, Tháng 5 tuần, 3 tháng 13 tuần, 6 tháng/Tất cả 6/10 khoảng 30 ngày), vạch mục tiêu cam nét đứt = mục tiêu ngày × số ngày, cột tương lai xám, chỉ cột cuối ghi số. Viết/Nói đọc bảng `feedback` (số bài + band trung bình). Mỗi khối đọc riêng (`orNull`): khối lỗi hiện "Không tải được · Thử lại" ngay trong khối, khối khác vẫn hiện. Dạng câu < 5 câu ghi "ít dữ liệu". Biểu đồ band rộng cả hàng, câu rỗng theo mockup.
   - Test: 5 test `xp-buckets.test.ts`; test tích hợp `s5.int.test.ts` thêm `xp`, `ws`.
-- [ ] Chụp 390/1440 sáng so ảnh `s5-plan-stats-*`; `npm test`, `tsc`, `lint` xanh
+- [x] Chụp 390/1440 sáng so ảnh `s5-plan-stats-*`; `npm test`, `tsc`, `lint` xanh
+  - `npm test` (có DB local): web 108, api 49, core 325, shared 45 test xanh; `tsc` core/api/web sạch; `eslint` web sạch; `next build` OK.
+  - Script [shots-dashboard.mjs](../apps/web/scripts/shots-dashboard.mjs) (tạo người dùng có XP, chuỗi 6, 1 huy hiệu; chạy trên `next start`): 1440 = 13 kiểm tra, 390 = 14 kiểm tra, 0 lỗi trang, 0 tràn ngang. Ảnh: [docs/reviews/2026-11-23-code-sync-dashboard](../docs/reviews/2026-11-23-code-sync-dashboard/) (Tổng quan, hộp thông báo, Thông báo, Thống kê tháng/6 tháng). So mockup: thanh trên 390 (chuỗi · thanh cấp · vòng 0%), số đỏ trên avatar, hộp thông báo cạnh menu bên, trang Thông báo nhóm theo ngày + thẻ Bật nhắc học, Thống kê có "XP mỗi tuần" với vạch mục tiêu cam.
+
+## Kết quả
+
+- **Đã đổi:** core `daily-goal.ts`, `notifications.ts`, `xp-buckets.ts`, `stats-service.ts` (khối đọc riêng, XP theo kỳ, Viết/Nói); API `GET /me/progress` có `goal`, mới `GET /me/notifications`, `POST /me/notifications/read`; web: thanh trên + vòng mục tiêu, dòng "đạt hôm nay" ở Tổng quan, Thông báo ở khối tài khoản + trang `/ielts/dashboard/notifications`, Thống kê sửa 4 chỗ lệch. Chữ mới ở `i18n-s5/dashboard.ts`.
+- **Quyết định tự chốt:**
+  1. Theo mockup mới nhất (Thông báo nằm ở khối tài khoản), **không** làm chuông ở thanh trên.
+  2. Vòng mục tiêu chỉ ở thanh trên < 1024 như mockup; máy tính xem trạng thái ở thẻ Kế hoạch hôm nay + ô Chuỗi ngày.
+  3. Đạt hôm nay = chuỗi đã sang hôm nay hoặc có XP hôm nay (mỗi lần xong mục đều qua `award_xp`).
+  4. Không thêm bảng: dùng bảng `notifications` có sẵn; nhắc hôm nay dựng lại mỗi lần đọc, trạng thái đã đọc của chúng lưu trên máy (`localStorage`, như mockup), ghi chú lưu trong bảng đánh dấu bằng `read_at`.
+  5. < 1024: ô Thông báo trong sheet "Thêm" mở thẳng trang Thông báo (không làm sheet thông báo thứ hai).
+  6. "Giờ học / tuần" (đọc bảng `plans` cũ) thay bằng "XP mỗi ngày/tuần/30 ngày" như mockup.
+  7. Thêm `apps/web/.env.local` (không commit) trỏ Supabase local để chạy test tích hợp và chụp ảnh.
+- **Còn lại:** nhắc học thật (hiện thông báo trình duyệt theo giờ `reminder_time`) chưa làm, mới xin quyền; gợi ý "Bật nhắc học" ở thẻ Gợi ý Tổng quan chưa có; khối "Tiến độ Đường học" (chặng x/46, mốc kế) của mockup chưa thêm vào Thống kê (web giữ Độ thành thạo F7); chữ huy hiệu trong bảng `notifications` vẫn là tiếng Anh do `awardXp` ghi sẵn; khoá i18n `stats.minutes*` không còn dùng.
