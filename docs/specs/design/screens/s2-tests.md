@@ -88,6 +88,7 @@ Cách xem trước trạng thái bằng tham số link: `?state=loading|error` (
 - Đồng hồ thật (engine.timer): cả đề Listening 32 phút, Reading 60 phút; luyện phần 8 / 20 phút mỗi phần. Hết giờ tự nộp. Thoát giữa chừng lưu nháp (đáp án + giờ còn lại) và "Tiếp tục" ở danh sách.
 - Nghe: đề mẫu chưa có file audio nên trình duyệt đọc lời thoại (mỗi người nói một giọng). Luyện: nghe lại không giới hạn. Chế độ thi: mỗi Part phát 1 lần, không dừng.
 - Nộp → chấm theo `data/tests` → band (`score.band`; Reading General dùng bảng General) → `progress.done` (XP: luyện L 10 / R 15, cả đề L 40 / R 55; làm lại không cộng lần 2). Xem lại từng câu: đáp án, lời giải tiếng Việt, đoạn chứa đáp án.
+- Band dưới hàng thấp nhất (**theo web**, [F4](../../sprint-2/F4-scoring.md)): bảng web dừng ở hàng thấp nhất có trong bảng công khai; điểm thấp hơn là **sàn**, ở Kết quả, Chế độ thi và Máy tính band hiện "≤ 3.5" (Listening, < 10 câu), "≤ 3.0" (Reading Academic < 8, General < 12). Bảng `engine.js` kéo tới 0 và huy hiệu `UI.band` ghi "< 4.0" dưới 4 — chỉ là đơn giản hoá của mockup; code làm theo web.
 - Lịch sử và Nhật ký lỗi chỉ gồm bài bạn làm. Vào từ Đường học (`from=road`): màn kết quả có nút "Về Lộ trình".
 - Kiểm: `node tools/demo-flow-tests.mjs`.
 
