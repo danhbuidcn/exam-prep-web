@@ -1,0 +1,18 @@
+# Mockup thật (8): so web thật với mockup đã gộp, lập danh sách chênh
+
+Nhánh: mockup/real
+Phụ thuộc: 2026-11-23-mockup-real-fixes.md
+
+## Input
+Owner (2026-11-23): lên plan hết cho worker. Quy trình repo: plan → mockup → code ([decisions](../docs/decisions.md)); mockup đã xong nên bước kế là xem web thật lệch mockup chỗ nào. **Chỉ điều tra + viết plan code, KHÔNG sửa `apps/`.**
+
+## Context
+- Web thật ở `apps/web` (Next.js), logic `packages/core`, API `apps/api`. Mockup chuẩn: [demo](../docs/specs/design/demo/index.html) + `docs/specs/design/screens/*.md`.
+- Việc code F11/F9/F8/tầng đường học đã có plan riêng đang chạy hoặc đã xong ([road-tiers](2026-11-20-code-road-tiers.md), [pronunciation](2026-11-20-code-pronunciation-f8.md), [release](2026-11-19-integrate-release.md)): chênh nào thuộc các plan đó thì ghi "đã có plan", không lập lại.
+
+## Plan
+- [ ] Với mỗi phân hệ (Đường học, Từ vựng, Ngữ pháp, Đọc/Nghe/Đề thi thử, Chính tả, Viết/Nói, Phát âm, Tổng quan/Thống kê, Tài khoản/Cài đặt): chụp web thật (chạy local theo README, dữ liệu seed có sẵn) 390/1440 sáng và so với ảnh mockup cùng màn; ghi chênh về hành vi (chấm, mở khoá, ôn lặp lại, XP/chuỗi) và giao diện
+- [ ] Viết `docs/reviews/2026-11-23-web-vs-mockup-gaps.md`: bảng phân hệ · chênh · mức (Critical/Major/Minor) · plan đã có hay chưa
+- [ ] Từ các chênh chưa có plan: viết plan code `wip/2026-11-23-code-sync-<phân hệ>.md` (Input · Context · Plan checklist), mỗi plan 1 phân hệ, không phụ thuộc nhau về file; **không spawn**, chỉ thêm dòng ⏳ chờ owner `ok` vào `wip/index.md`
+- [ ] Commit, chỉ tiêu đề
+## Kết quả
