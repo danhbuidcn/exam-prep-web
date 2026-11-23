@@ -9,7 +9,7 @@ auth|auth,aut|tác giả · quyền|Latin: auctor = người tạo ra, người 
 ben|ben,bon|tốt|Latin: bene = tốt; bonus = tốt|benefit beneficial benefactor benevolent benign bonus bonanza beneficiary
 bio|bio|sự sống|Hy Lạp: bios = đời sống|biology biological biologist biography biodiversity antibiotic biosphere biotechnology autobiography biochemistry
 cap|capt,cap|nắm · bắt|Latin: capere (captum) = nắm lấy|capture captive captivity caption captivate capable capacity capability incapable
-capit|capit,cap|đầu|Latin: caput (capitis) = cái đầu|capital capitalism capitalist captain decapitate chapter capitalize chief
+capit|capit,cap,chief|đầu|Latin: caput (capitis) = cái đầu|capital capitalism capitalist captain decapitate chapter capitalize chief
 cess|cess,ceed|đi · bước tới|Latin: cedere (cessum) = đi|process access success necessary excess recess accessible successful procession accessory
 chron|chron|thời gian|Hy Lạp: khronos = thời gian|chronic chronology chronicle synchronize synchronise chronological anachronism chronometer
 cide|cide,cis|giết · cắt|Latin: caedere (-cidere) = giết, cắt|suicide pesticide genocide homicide insecticide herbicide decide decision precise
@@ -18,24 +18,24 @@ civ|civ,cit|công dân · thành phố|Latin: civis = công dân|civil civilian 
 claim|claim,clam|kêu · hô|Latin: clamare = kêu to|claim exclaim proclaim reclaim disclaim acclaim clamour exclamation proclamation declaim
 clud|clud,clus,clos|đóng|Latin: claudere (clausum) = đóng|include exclude conclude conclusion exclusive inclusive seclude closure disclose enclose
 cogn|cogn,gno,not|biết|Latin: cognoscere = biết; Hy Lạp: gignoskein = biết|recognize recognise recognition cognitive incognito ignore ignorance ignorant notion notice notify notable denote
-cord|cord,cor|trái tim|Latin: cor (cordis) = trái tim|cordial accord according record discord courage encourage encouragement discourage cordially
+cord|cord,cor,cour|trái tim|Latin: cor (cordis) = trái tim|cordial accord according record discord courage encourage encouragement discourage cordially
 corp|corp,corpor|thân thể · tập thể|Latin: corpus = thân thể|corporation corporate corpse corps incorporate corporal incorporated corporeal
 cosm|cosm|vũ trụ · trật tự|Hy Lạp: kosmos = trật tự, vũ trụ|cosmos cosmetic cosmopolitan microcosm cosmic cosmology cosmetics cosmonaut
 crat|crat,crac|cai trị · quyền lực|Hy Lạp: kratos = sức mạnh, quyền lực|democracy democrat democratic bureaucracy bureaucrat autocracy aristocracy technocrat theocracy
-cred|cred|tin|Latin: credere = tin|credit credible incredible credentials creed discredit credibility incredibly accredit
+cred|cred,creed|tin|Latin: credere = tin|credit credible incredible credentials creed discredit credibility incredibly accredit
 cur|cur|chăm sóc|Latin: cura = sự chăm sóc|cure curious curiosity accurate accuracy secure security curator procure manicure
-curr|curr,curs,cours|chạy|Latin: currere (cursum) = chạy|current currently currency curriculum cursor occur recur excursion course discourse concurrent
+curr|curr,curs,cours,cur|chạy|Latin: currere (cursum) = chạy|current currently currency curriculum cursor occur recur excursion course discourse concurrent
 cycl|cycl|vòng tròn · bánh xe|Hy Lạp: kyklos = vòng tròn|cycle bicycle recycle recycling cyclist cyclone motorcycle tricycle unicycle cyclic
 dem|dem|dân chúng|Hy Lạp: demos = dân chúng|democracy epidemic demographic pandemic endemic demography demagogue democratic
 dent|dent,dont|răng|Latin: dens (dentis) = răng|dental dentist denture orthodontist trident indent dentistry
 dom|dom,domin|nhà · làm chủ|Latin: domus = nhà; dominus = chủ|domestic dome domicile dominate dominant domain domination predominant dominion
-don|don,dat,dos|cho|Latin: donare = cho; dare (datum) = cho|donate donation donor data date pardon condone antidote dose
+don|don,dat,dos,dot|cho|Latin: donare = cho; dare (datum) = cho|donate donation donor data date pardon condone antidote dose
 dur|dur|cứng · lâu dài|Latin: durus = cứng; durare = kéo dài|during duration durable endure endurance enduring obdurate duress
 dyn|dyn,dynam|sức mạnh|Hy Lạp: dynamis = sức mạnh|dynamic dynamics dynamite dynasty dynamo dynamism aerodynamic
 equ|equ,equi|bằng nhau|Latin: aequus = bằng nhau|equal equality equation equator equivalent equity equilibrium adequate inadequate unequal equally
 err|err|đi lạc · sai|Latin: errare = lang thang, sai|error erroneous erratic aberration erroneously err
 fam|fam|tiếng tăm · nói|Latin: fama = tiếng tăm; fari = nói|famous fame infamous defame notorious infant infancy
-fid|fid,fied|tin · trung thành|Latin: fidere = tin; fides = lòng tin|confident confidence confide fidelity infidelity diffident confidential confidently faith faithful fidget
+fid|fid,fied,faith|tin · trung thành|Latin: fidere = tin; fides = lòng tin|confident confidence confide fidelity infidelity diffident confidential confidently faith faithful fidget
 fin|fin|kết thúc · giới hạn|Latin: finis = kết thúc, giới hạn|final finally finish finite define definition definite infinite finance financial refine fine confine
 flect|flect,flex|uốn cong|Latin: flectere (flexum) = uốn cong|flexible flexibility reflect reflection reflex inflexible deflect flex reflective
 flu|flu,fluct|chảy|Latin: fluere = chảy|fluent fluently fluency fluid influence influential influenza fluctuate fluctuation affluent

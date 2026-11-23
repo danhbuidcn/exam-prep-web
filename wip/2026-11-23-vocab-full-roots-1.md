@@ -18,8 +18,10 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
 ## Plan
-- [ ] Đọc phần `roots-1` của plan-full, định dạng, lô mẫu
+- [x] Đọc phần `roots-1` của plan-full, định dạng, lô mẫu
+  - KQ: validator đòi mọi từ nhóm gốc có phần gốc trùng `forms`. 8 từ không khớp: thêm cách viết vào spec `roots.txt` + `plan-full.jsonl` (giống worker roots-2): capit +chief, cord +cour, cred +creed, curr +cur, don +dot, fid +faith. `skilful` không cùng gốc art → thay bằng `art:noun` (chưa ở nhóm nào). Chia 5 lô: 01 aud…bio (7 nhóm/47 từ), 02 cap…clud (6/42), 03 cogn…curr (6/42), 04 dem…fid (6/41), 05 fin…frag (5/38). Brief IPA: `content/vocab/batches/roots-1-0N.md`.
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-1-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
+  - [ ] roots-1-01 · [ ] roots-1-02 · [ ] roots-1-03 · [ ] roots-1-04 · [ ] roots-1-05
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả
