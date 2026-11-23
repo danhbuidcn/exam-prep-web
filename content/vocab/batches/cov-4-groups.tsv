@@ -1,0 +1,105 @@
+batch	slug	topic	title_en	title_vi	words
+cov-4-01	b2-family-in-laws-and-relatives	family	In-laws and relatives	Họ hàng bên chồng, bên vợ	mother-in-law:noun, sister-in-law:noun, son-in-law:noun, mama:noun, pa:noun, housewife:noun, nursery:noun
+cov-4-01	b2-society-polite-and-rude	society	Polite and rude	Lịch sự và bất lịch sự	madam:noun, madame:noun, politeness:noun, impolite:adjective, impolitely:adverb, nicely:adverb, offhand:adverb, regard:noun
+cov-4-01	b2-society-making-laws	society	Making laws	Làm luật	legislate:verb, legislative:adjective, legislator:noun, legislature:noun, lawmaker:noun, legitimate:adjective, prime minister:noun, presidential:adjective
+cov-4-01	b2-society-political-views	society	Political views	Quan điểm chính trị	polity:noun, partisan:noun, politically:adverb, liberal:adjective, radical:noun, Soviet:noun, human rights:noun, nationwide:adjective
+cov-4-01	b2-society-revolt-and-outrage	society	Revolt and outrage	Nổi dậy và phẫn nộ	rebel:noun, rebellious:adjective, overthrow:verb, outrage:noun, outrageous:adjective, scandal:noun, openly:adverb
+cov-4-01	b2-society-breaking-the-rules	society	Breaking the rules	Vi phạm quy định	infringement:noun, offense:noun, penalize:verb, prohibit:verb, obligation:noun, oath:noun, overstep:verb, knowingly:adverb
+cov-4-02	b2-society-courts-and-prison	society	Courts and prison	Toà án và nhà tù	juror:noun, imprisonment:noun, investigate:verb, investigator:noun, sentence:verb, rape:verb, probe:noun
+cov-4-02	b2-society-violent-crime	society	Violent crime	Tội phạm bạo lực	hijack:verb, piracy:noun, pirate:noun, stab:verb, shooting:noun, rape:noun, revenge:noun
+cov-4-02	b2-society-war-and-destruction	society	War and destruction	Chiến tranh và tàn phá	holocaust:noun, massacre:noun, slaughter:noun, paratrooper:noun, ravage:noun, rubble:noun, shell:verb, retreat:noun
+cov-4-02	b2-shopping-shops-and-shoplifting	shopping	Shops and shoplifting	Cửa hàng và nạn trộm đồ	shoplift:verb, shoplifter:noun, shoplifting:noun, shopkeeper:noun, pawnbroker:noun, pawnshop:noun, sneak:verb
+cov-4-02	b2-shopping-selling-and-buying	shopping	Selling and buying	Bán và mua	salesmanship:noun, salesperson:noun, saleswoman:noun, seller:noun, purchase:verb, price:verb, priceless:adjective, make:noun
+cov-4-02	b2-home-renting-a-place	home	Renting a place	Thuê nhà	landlady:noun, lease:noun, rental:noun, roommate:noun, resident:noun, real estate:noun, mover:noun, interior:noun
+cov-4-03	b2-work-people-who-serve	work	People who work for others	Người làm thuê, phục vụ	helper:noun, housekeeper:noun, servant:noun, laborer:noun, plumber:noun, jeweler:noun, messenger:noun, personnel:noun
+cov-4-03	b2-health-a-day-at-the-spa	health	A day at the spa	Một ngày ở spa	massage:noun, masseur:noun, spa:noun, salon:noun, relaxation:noun, scent:noun, soak:noun
+cov-4-03	b2-health-hospital-care	health	Hospital care	Chăm sóc ở bệnh viện	hospice:noun, hospitalize:verb, intravenous:adjective, infected:adjective, injured:adjective, incurable:adjective, malady:noun, polio:noun
+cov-4-03	b2-health-parts-of-the-body	health	Parts of the body	Các bộ phận cơ thể	limb:noun, joint:noun, rib:noun, retina:noun, lap:noun, mustache:noun, scar:noun
+cov-4-03	b2-health-body-sounds-and-gestures	health	Body sounds and gestures	Âm thanh và cử chỉ của cơ thể	sneeze:verb, sniff:verb, snore:noun, sigh:verb, shrug:verb, nod:verb, itch:verb, pee:verb
+cov-4-03	b2-general-speaking-unclearly	general	Speaking unclearly	Nói không rõ	mumble:noun, murmur:noun, mutter:noun, stammer:verb, hush:verb, quiet:noun, sneer:noun
+cov-4-04	b2-general-hitting-and-breaking	general	Hitting and breaking	Đánh và làm vỡ	punch:noun, slap:noun, slam:verb, smash:verb, shatter:verb, snap:verb, rip:verb, pound:verb
+cov-4-04	b2-general-splashes-and-spills	general	Splashes and spills	Bắn tung toé và đổ tràn	splash:noun, splatter:noun, spray:noun, soak:verb, soaked:adjective, soaking:adjective, stain:noun, leak:noun
+cov-4-04	b2-home-cleaning-up	home	Cleaning up	Dọn dẹp	stain:verb, rub:verb, scratch:verb, polish:noun, rag:noun, muddy:adjective, mess:verb, litter:noun
+cov-4-04	b2-food-in-the-kitchen	food	In the kitchen	Trong bếp	microwave:noun, lid:noun, silverware:noun, peel:noun, roast:adjective, sparerib:noun
+cov-4-04	b2-food-fruit-and-vegetables	food	Fruit, nuts and vegetables	Trái cây, hạt và rau	peach:noun, plum:noun, papaya:noun, olive:noun, leek:noun, nut:noun, mint:noun, squash:noun
+cov-4-04	b2-food-eating-well	food	Eating well	Ăn uống lành mạnh	junk food:noun, prawn:noun, mutton:noun, ling:noun, nourish:verb, nourishment:noun, indulge:verb
+cov-4-05	b2-education-numbers-and-units	education	Numbers and units	Số và đơn vị đo	metric:adjective, millimeter:noun, micrometer:noun, nought:noun, pi:noun, pentagon:noun, mean:noun
+cov-4-05	b2-education-in-the-lab	education	In the science lab	Trong phòng thí nghiệm	microscopic:adjective, microscopy:noun, microorganism:noun, pH:noun, radium:noun, relativity:noun, inert:adjective, scientifically:adverb
+cov-4-05	b2-technology-computers-and-code	technology	Computers and code	Máy tính và lập trình	microcomputer:noun, micro:noun, nano:noun, programmer:noun, programming:noun, spreadsheet:noun, interactive:adjective, netsurfer:noun
+cov-4-05	b2-technology-modern-gadgets	technology	Modern technology	Công nghệ hiện đại	high-tech:adjective, hybrid:adjective, paperless:adjective, scan:verb, plug:verb, mechanize:verb, screen:verb
+cov-4-05	b2-society-industry-and-progress	society	Industry and progress	Công nghiệp và tiến bộ	industrialize:verb, modernize:verb, modernization:noun, preindustrial:adjective, revolutionize:verb, smokestack:noun, refinery:noun, mill:noun
+cov-4-05	b2-general-the-ancient-past	general	The ancient past	Thời xa xưa	prehistoric:adjective, prehuman:noun, iceman:noun, mausoleum:noun, remains:noun, sandstone:noun, rite:noun
+cov-4-06	b2-society-faith-and-respect	society	Faith and respect	Đức tin và sự tôn kính	reverence:noun, righteousness:noun, incense:noun, honor:verb, honorable:adjective, idolize:verb, praise:verb, sage:noun
+cov-4-06	b2-education-figures-of-speech	education	Figures of speech and poems	Biện pháp tu từ và thơ	hyperbole:noun, imagery:noun, personification:noun, personify:verb, sonnet:noun, stanza:noun, soliloquy:noun, prose:noun
+cov-4-06	b2-general-music-and-songs	general	Music and songs	Âm nhạc và bài hát	rhyme:verb, rhythmic:adjective, refrain:noun, lyrics:noun, musical:noun, orchestral:adjective, maestro:noun, repertoire:noun
+cov-4-06	b2-general-stories-and-characters	general	Stories and characters	Truyện và nhân vật	narrator:noun, Shakespearean:adjective, plot:noun, scrooge:noun, humbug:noun, riddle:noun, quotable:adjective, legendary:adjective
+cov-4-06	b2-education-grammar-terms	education	Grammar and punctuation	Ngữ pháp và dấu câu	intransitive:adjective, predicate:verb, predicative:adjective, imperative:noun, second person:noun, inverted commas:noun, italicize:verb, indent:verb
+cov-4-06	b2-education-on-the-page	education	On the page	Trên trang giấy	index:noun, margin:noun, slash:noun, reprint:noun, publication:noun, scribble:noun, outline:noun
+cov-4-07	b2-general-art-and-copies	general	Art and copies	Nghệ thuật và bản sao	impressionism:noun, impressionist:noun, paintbrush:noun, sketch:verb, miniature:adjective, ornament:noun, imitation:noun, original:noun
+cov-4-07	b2-general-on-stage	general	On stage	Trên sân khấu	rehearsal:noun, showbiz:noun, showcase:noun, presenter:noun, highlight:noun, spellbound:adjective, solo:noun
+cov-4-07	b2-sports-sport-and-competition	sports	Sport and competition	Thể thao và thi đấu	jog:noun, jump:noun, Olympiad:noun, Olympia:noun, rider:noun, pedal:noun, rival:noun, relay:noun
+cov-4-07	b2-general-doing-better-than-others	general	Doing better than others	Vượt hơn người khác	outdo:verb, outshine:verb, overshadow:verb, outlive:verb, outgrow:verb, outdistance:verb
+cov-4-07	b2-general-too-much-and-overall	general	Too much and overall	Quá mức và tổng thể	overemphasize:verb, oversize:adjective, overboard:adverb, overtime:adverb, overlap:noun, overall:adverb, hugely:adverb
+cov-4-07	b2-travel-trips-and-delays	travel	Trips and delays	Chuyến đi và trễ hẹn	overseas:adjective, overbook:verb, last-minute:adjective, standby:adjective, hijack:noun, homeward:adjective, outing:noun, route:noun
+cov-4-08	b2-travel-ships-and-the-sea	travel	Ships and the sea	Tàu và biển	liner:noun, shipwreck:noun, shipping:noun, offshore:adjective, sail:verb, row:verb, overturn:verb
+cov-4-08	b2-general-position-and-direction	general	Position and direction	Vị trí và phương hướng	northward:adverb, southward:adverb, skyward:adverb, rear:adjective, inside:adjective, outside:adjective, midst:noun, proximity:noun
+cov-4-08	b2-general-shapes-and-pieces	general	Shapes, edges and pieces	Hình dạng, mép và mảnh	inside:noun, outside:noun, hollow:adjective, rim:noun, peak:noun, patch:noun, sliver:noun, sag:noun
+cov-4-08	b2-environment-birds-and-animals	environment	Birds and animals	Chim và thú	lark:noun, skylark:noun, sparrow:noun, polar bear:noun, ox:noun, ram:noun, paw:noun, leash:noun
+cov-4-08	b2-environment-the-countryside	environment	The countryside	Vùng nông thôn	hunting:noun, ranger:noun, soil:noun, reed:noun, hemp:noun, pastoral:adjective, scythe:noun, roam:noun
+cov-4-08	b2-general-strong-feelings	general	Strong feelings	Cảm xúc mạnh	heartbreaking:adjective, heartwarming:adjective, loneliness:noun, mournful:adjective, petrified:adjective, shaken:adjective, shaky:adjective, moving:adjective
+cov-4-09	b2-general-shock-and-panic	general	Shock and panic	Sốc và hoảng loạn	startle:verb, shock:verb, panic:verb, nightmare:noun, nerves:noun, mystify:verb, madness:noun
+cov-4-09	b2-general-annoyance-and-quarrels	general	Annoyance and quarrels	Bực bội và cãi vã	irritating:adjective, irritation:noun, quarrel:noun, quarrelsome:adjective, spite:noun, petty:adjective, jealously:adverb
+cov-4-09	b2-general-habits-and-personality	general	Habits and personality	Thói quen và tính cách	impulsive:adjective, narcissistic:adjective, obsessive:adjective, picky:adjective, pedantic:adjective, posh:adjective, sloppy:adjective, neat:adjective
+cov-4-09	b2-general-character-and-attitude	general	Character and attitude	Tính cách và thái độ	self-confidence:noun, self-confident:adjective, selfless:adjective, sincerity:noun, humane:adjective, indifferent:adjective, mistrustful:adjective, keen:adjective
+cov-4-09	b2-education-school-discipline	education	School discipline	Kỷ luật ở trường	obedience:noun, obedient:adjective, prefect:noun, housemaster:noun, schoolgirl:noun, instill:verb, instruct:verb, reprove:verb
+cov-4-09	b2-general-focus-and-passion	general	Focus and passion	Tập trung và đam mê	obsess:verb, obsession:noun, preoccupy:verb, intent:adjective, passionate:adjective, passionately:adverb, purposeful:adjective
+cov-4-10	b2-education-mastering-a-skill	education	Mastering a skill	Làm chủ một kỹ năng	perseverance:noun, persistence:noun, patiently:adverb, impatiently:adverb, mastery:noun, master:noun, mentor:noun, skillful:adjective
+cov-4-10	b2-work-skill-and-experience	work	Skill and experience	Kỹ năng và kinh nghiệm	skillfully:adverb, inexperienced:adjective, nonprofessional:adjective, professional:noun, rusty:adjective, sophisticated:adjective, proven:adjective
+cov-4-10	b2-education-academic-life	education	University life	Đời sống đại học	lecturer:noun, learning:noun, intellectual:noun, scholasticism:noun, research:verb, humanist:noun, philosophical:adjective, secondary:adjective
+cov-4-10	b2-society-communicating-with-people	society	Communicating with people	Giao tiếp với mọi người	interpreter:noun, native speaker:noun, listener:noun, interpersonal:adjective, remark:noun, quote:noun, persuasion:noun, point of view:noun
+cov-4-10	b2-general-thinking-and-remembering	general	Thinking and remembering	Suy nghĩ và nhớ lại	reckon:verb, muse:verb, ponder:verb, recollect:verb, recollection:noun, reconsider:verb, realization:noun, reminder:noun
+cov-4-10	b2-general-likely-or-not	general	Likely or not	Có khả năng hay không	improbable:adjective, probable:adjective, impossibility:noun, potential:adjective, predictive:adjective, predictor:noun, invariably:adverb, readily:adverb
+cov-4-11	b2-general-needs-and-lacks	general	Needs and lacks	Nhu cầu và sự thiếu	necessity:noun, need:noun, needless:adjective, needy:adjective, indispensable:adjective, lack:verb, spare:adjective
+cov-4-11	b2-society-famine-and-disease	society	Famine and disease	Nạn đói và dịch bệnh	starvation:noun, starve:verb, starving:adjective, plague:noun, lifeless:adjective, mercy:noun, refuge:noun
+cov-4-11	b2-work-money-and-investment	work	Money and investment	Tiền và đầu tư	investor:noun, indebted:adjective, incur:verb, profitable:adjective, prosper:verb, saving:noun, mogul:noun, incentive:noun
+cov-4-11	b2-work-running-a-project	work	Running a project	Điều hành dự án	partnership:noun, manufacture:noun, process:verb, project:verb, planning:noun, implement:verb, organizer:noun, outcome:noun
+cov-4-11	b2-work-being-on-time	work	Being on time	Đúng giờ	schedule:verb, scheduled:adjective, shift:noun, punctual:adjective, punctuality:noun, promptly:adverb, last minute:noun, prompt:adjective
+cov-4-11	b2-society-news-and-publicity	society	News and publicity	Tin tức và quảng bá	publicize:verb, popularize:verb, newsworthy:adjective, obituary:noun, spokesman:noun, spokeswoman:noun, profile:noun, prominence:noun
+cov-4-12	b2-society-kings-knights-and-status	society	Kings, knights and status	Vua chúa, hiệp sĩ và địa vị	prestige:noun, prestigious:adjective, royalty:noun, nobleman:noun, privilege:noun, mighty:adjective, lance:noun, shield:noun
+cov-4-12	b2-general-ways-of-moving	general	Ways of moving	Các kiểu di chuyển	hover:verb, inch:verb, scramble:verb, slide:verb, spin:verb, skip:verb, prance:noun, stagger:noun
+cov-4-12	b2-general-loads-and-stacks	general	Loads and stacks	Hàng hoá và chồng đồ	heap:verb, stack:noun, load:verb, pallet:noun, packet:noun, packed:adjective, rack:noun, lighten:verb
+cov-4-12	b2-travel-a-luxury-hotel	travel	A luxury hotel	Khách sạn sang trọng	hospitable:adjective, hospitality:noun, luxury:adjective, lobby:noun, leisurely:adverb, specialty:noun, serene:adjective, pillowcase:noun
+cov-4-12	b2-society-going-out	society	Going out	Đi chơi	invitingly:adverb, irresistibly:adverb, socialize:verb, nightclub:noun, prom:noun, recreation:noun, hug:noun, non-smoking:adjective
+cov-4-12	b2-family-close-relationships	family	Close relationships	Những mối quan hệ thân thiết	intimate:adjective, inseparable:adjective, mate:noun, playmate:noun, sexual:adjective, sexy:adjective
+cov-4-13	b2-family-children-at-play	family	Children at play	Trẻ em chơi đùa	seesaw:noun, roll:verb, rock:verb, pitch:verb, snowball:noun, pretend:adjective
+cov-4-13	b2-general-identity-and-names	general	Identity and names	Danh tính và tên gọi	identical:adjective, identification:noun, identify:verb, individual:noun, independently:adverb, known:adjective, so-called:adjective, label:noun
+cov-4-13	b2-general-lazy-silly-and-strange	general	Lazy, silly and strange	Lười, ngốc và kỳ quặc	idiot:noun, idle:adjective, layabout:noun, lame:adjective, odd:adjective, queer:adjective
+cov-4-13	b2-general-change-and-permanence	general	Change and permanence	Thay đổi và bền vững	immortality:noun, impermanent:adjective, permanence:noun, mutability:noun, mutable:adjective, invariable:adjective, long-term:adjective, short-term:adjective
+cov-4-13	b2-general-mind-and-nature	general	Mind and nature	Tâm trí và bản tính	inborn:adjective, innate:adjective, mature:adjective, psychologically:adverb, sound:adjective, nerve:noun, possessed:adjective
+cov-4-13	b2-society-right-and-wrong	society	Right and wrong	Đúng và sai	moral:adjective, morally:adverb, rightly:adverb, innocently:adverb, prejudge:verb, indignity:noun, mortify:verb
+cov-4-13	b2-society-society-and-institutions	society	Society and institutions	Xã hội và thể chế	institution:noun, integrate:verb, mobility:noun, multiple:adjective, mass:noun, nationwide:adverb, intellectual:adjective, official:noun
+cov-4-14	b2-general-fireworks-and-noise	general	Fireworks and noise	Pháo hoa và tiếng ồn	spark:noun, sparkling:adjective, rocket:noun, pop:verb, scarlet:noun, rattle:noun
+cov-4-14	b2-home-in-the-garden-shed	home	In the garden shed	Trong nhà kho ngoài vườn	shed:noun, hook:noun, hone:noun, peg:noun, knot:noun, panel:noun, seal:noun
+cov-4-14	b2-home-home-repairs	home	Home repairs	Sửa chữa nhà cửa	screw:verb, saw:verb, mount:verb, level:verb, hook:verb, repaint:noun, rafter:noun, mortar:noun
+cov-4-14	b2-shopping-clothes-and-accessories	shopping	Clothes and accessories	Quần áo và phụ kiện	outfit:noun, hood:noun, mask:noun, pearl:noun, pin:noun, pad:noun, novelty:noun, line:verb
+cov-4-14	b2-travel-on-the-road	travel	On the road	Trên đường	motorbike:noun, speeder:noun, long-distance:adjective, jam:verb, standstill:noun, pave:verb, ramp:noun, round:verb
+cov-4-14	b2-general-size-and-length	general	Size and length	Kích thước và độ dài	lengthen:verb, lengthy:adjective, shortness:noun, span:verb, range:verb, maximise:verb, inflate:verb, lower:verb
+cov-4-15	b2-shopping-choosing-and-rating	shopping	Choosing and rating	Chọn lựa và đánh giá	rate:verb, select:verb, sort:verb, review:verb, recommendation:noun, recommendable:adjective, list:verb, standard:adjective
+cov-4-15	b2-general-splitting-and-combining	general	Splitting and combining	Tách ra và gộp lại	separate:verb, separately:adverb, split:verb, part:verb, mix:noun, solo:adverb
+cov-4-15	b2-environment-spreading-through	environment	Spreading through	Lan ra, thấm vào	leak:verb, spread:verb, spray:verb, permeate:verb, penetrate:verb, poison:verb, retard:verb
+cov-4-15	b2-general-time-and-order	general	Time and order	Thời gian và thứ tự	later:adjective, latter:adjective, previously:adverb, initial:adjective, instantly:adverb, preliminary:adjective, sharp:adverb, since:adverb
+cov-4-15	b2-general-how-it-happens	general	How it happens	Diễn ra như thế nào	loosely:adverb, narrowly:adverb, sharply:adverb, powerfully:adverb, radically:adverb, reasonably:adverb, practically:adverb, outwardly:adverb
+cov-4-15	b2-health-health-and-hygiene	health	Health and hygiene	Sức khoẻ và vệ sinh	hygiene:noun, preventive:adjective, mold:noun, prick:noun, ow:noun, shrink:noun
+cov-4-15	b2-general-taking-risks	general	Taking risks	Chấp nhận rủi ro	risk:verb, stake:noun, rash:adjective, ruinous:adjective, predicament:noun, regardless:adverb, quit:adjective
+cov-4-16	b2-environment-weather-and-the-land	environment	Weather and the land	Thời tiết và mặt đất	icy:adjective, seasonal:adjective, shower:verb, rosy:adjective, moonscape:noun, pebble:noun, softness:noun, solidity:noun
+cov-4-16	b2-education-exam-practice	education	Exam practice	Luyện thi	mock:adjective, repetition:noun, skim:verb, hint:noun, prompt:noun, simplification:noun, manual:noun
+cov-4-16	b2-general-seeing-and-showing	general	Seeing and showing	Nhìn và trình bày	photograph:verb, picture:verb, present:verb, icon:noun, mimic:noun, observer:noun, peep:noun, spot:verb
+cov-4-16	b2-work-changes-at-work	work	Changes at work	Thay đổi ở nơi làm việc	sack:verb, reorganize:verb, replacement:noun, redo:verb, proposed:adjective, reinforcement:noun, improved:adjective, improperly:adverb
+cov-4-16	b2-society-power-and-conflict	society	Power and conflict	Quyền lực và xung đột	rule:verb, rebel:verb, retreat:verb, quarrel:verb, racist:noun, inflammatory:adjective
+cov-4-16	b2-general-motivation-and-goals	general	Motivation and goals	Động lực và mục tiêu	reward:verb, spur:noun, prompt:verb, pursuit:noun, proudly:adverb, means:noun, outlook:noun
+cov-4-16	b2-general-at-the-post-office	general	At the post office	Ở bưu điện	postal:adjective, stamp:verb, queue:verb, issue:verb, holder:noun, retrieve:verb
+cov-4-17	b2-food-recipes-and-treats	food	Recipes and treats	Công thức nấu ăn và món ngon	powder:verb, squash:verb, indulgent:adjective, portion:noun, salty:adjective, ounce:noun, pint:noun
+cov-4-17	b2-environment-pets-and-creatures	environment	Pets and other creatures	Thú cưng và các sinh vật	lick:verb, leap:noun, linger:verb, inhabit:verb, inanimate:adjective, humanize:verb
+cov-4-17	b2-work-earning-a-living	work	Earning a living	Kiếm sống	living:noun, manual:adjective, mine:noun, sponsor:verb, spare:verb, keeper:noun, privately:adverb
+cov-4-17	b2-technology-watching-a-series	technology	Watching a series	Xem phim bộ	serial:adjective, resonant:adjective, refresh:noun, revelation:noun, resume:verb, remaining:adjective
+cov-4-17	b2-general-discussing-ideas	general	Discussing ideas	Bàn luận ý kiến	plus:noun, practicality:noun, nutshell:noun, say:noun, neither:adverb, slight:adjective, quote:verb, referent:adjective

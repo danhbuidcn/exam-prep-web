@@ -16,7 +16,8 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Ví dụ ở mức người học IELTS 6.0–7.5, tự nhiên.
 
 ## Plan
-- [ ] Đọc định dạng, phần `cov-4` của plan-v3, lô mẫu
+- [x] Đọc định dạng, phần `cov-4` của plan-v3, lô mẫu → 777 từ, đều B2; validator không so với plan-v3 nên gom lại nhóm trong phần này được.
+- [x] Gom lại 777 từ thành nhóm có chủ đề thật (6–8 từ, cùng lemma khác từ loại ở nhóm khác), chia 17 lô `cov-4-01…17` ≤ 50 từ; kiểm bằng script (đủ 777, không trùng, slug không đụng plan/nhóm khác) → 104 nhóm (thay 111), bảng [cov-4-groups.tsv](../content/vocab/batches/cov-4-groups.tsv); brief mỗi lô `content/vocab/batches/cov-4-NN.md` có mục "Fixed groups".
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-4-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
 - [ ] Tự đọc lại ngẫu nhiên 10%; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
