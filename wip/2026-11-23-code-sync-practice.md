@@ -12,8 +12,20 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
 - **Cần owner chốt trước khi chạy:** làm cả 5 màn hay chỉ Shadowing + Bài học (Trợ lý/Kho mẫu lớn).
 
 ## Plan
+- [x] Bước 0 (worker): đọc code, chốt phạm vi, dựng khung chung (i18n-s6, s6-routes, export core) → phạm vi ở mục dưới; khung: `apps/web/src/lib/i18n-s6/<tính năng>.ts`, `apps/api/src/s6-<tính năng>-routes.ts`, `packages/core/src/s6/<tính năng>/`; tsc 3 gói xanh
 - [ ] Shadowing: lộ trình + bài + chấm (theo mockup), nối Nghe & Nói
 - [ ] Bài học (`lessons`): danh sách + bài theo dạng đề (`qtype/lesson` đã thuộc road-tiers — dùng chung, không làm lại)
 - [ ] Trợ lý / Kho mẫu / Công cụ: làm theo phạm vi owner chốt; phần chưa làm giữ `ComingSoon`
 - [ ] Đối chiếu Impromptu và phản hồi Viết/Nói với mockup, sửa lệch
 - [ ] Chụp 390/1440 sáng so ảnh `s6-*`; `npm test`, `tsc`, `lint` xanh
+
+### Phạm vi worker chốt (owner không trả lời được → tự chốt, toàn quyền)
+Làm cả 5 màn ở mức "dùng được thật", phần cần hạ tầng mới để sau:
+- **Không thêm migration** (plan single-db đang gộp DB cùng lúc). Dữ liệu người dùng nhỏ (tim, tuỳ chọn, tiến độ bài học, lịch sử chat) lưu trên máy; XP qua `award_xp` có sẵn (`awardXpOnce`, không cộng trùng).
+- **Nội dung mẫu** nằm trong `packages/core/src/s6/*` (dữ liệu tĩnh), như mockup; nội dung thật nạp ở S8.
+- **Shadowing:** thư viện (tab loại có đếm, trình độ, tìm, ≤ 5 phút, sắp xếp, tim) + trình phát (đọc bằng giọng trình duyệt vì chưa có audio VOA; tốc độ/lặp/chờ; bản dịch) + ghi âm → `/ielts/speaking/transcribe` (whisper, không tốn lượt AI) → chấm LCS tại `core` (DoD: 83%, `5`=`five`, rỗng 0%) → +10 XP lần đầu trong ngày. "Bài của bạn" (tải tệp) để sau: cần whisper tách thời điểm từng từ.
+- **Bài học:** danh sách 6 tab + `?criterion=` + "Tiếp tục chỗ bạn dừng"; màn chat: thẻ mở đầu, dạy, bài tập choice/short/dictation (chấm tại máy, sai 1 gợi ý, sai 2 đáp án) + open (AI `lesson_check`, 1 lượt; không có AI → báo); Dàn bài; tổng kết +30 XP (`lesson_done`).
+- **Gia sư AI:** trang `/ielts/tutor` chat chạy dần (`provider.chat`), mỗi tin 1 lượt AI, hết lượt / chưa cấu hình / lỗi; tách khối `<meta>` → thẻ hành động + 2 gợi ý (khối hỏng vẫn hiện trả lời); dừng; xoá hội thoại. Nút nổi + panel ngữ cảnh để sau.
+- **Bài mẫu:** danh sách Viết/Nói, lọc loại, tìm; bài Viết (đề, bài, vì sao band 9, cụm từ Hiện/Ẩn, FAQ, bài khác) + bài Nói (Part 1/2/3, nhãn chiến thuật, 🔊 giọng trình duyệt, "Shadowing bài này").
+- **Công cụ:** giữ Máy tính band; thêm nhóm Công cụ Viết / Nói dẫn tới luồng chấm S4 có sẵn; công cụ dán bài + sinh bài mẫu + lịch sử để sau (thẻ "Sắp có").
+- `/toeic/shadowing`, `/toeic/tutor` dùng chung màn.

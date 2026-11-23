@@ -7,6 +7,7 @@ import { s3SharedMessages } from "./i18n-s3/shared";
 import { groupMessages } from "./i18n-s3/groups";
 import { vocabMessages } from "./i18n-s3/vocab";
 import { s4Messages } from "./i18n-s4";
+import { s6Messages } from "./i18n-s6";
 
 export type Locale = "vi" | "en";
 
@@ -21,6 +22,7 @@ const dict = {
     ...grammarMessages.vi,
     ...dictationMessages.vi,
     ...s4Messages.vi,
+    ...s6Messages.vi,
     ...planMessages.vi,
     ...dashboardMessages.vi,
     comingSoon: "Sắp có",
@@ -422,6 +424,7 @@ const dict = {
     ...grammarMessages.en,
     ...dictationMessages.en,
     ...s4Messages.en,
+    ...s6Messages.en,
     ...planMessages.en,
     ...dashboardMessages.en,
     comingSoon: "Coming soon",

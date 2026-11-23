@@ -69,3 +69,8 @@ export type { Milestone } from "./plan/milestones";
 export { readRoad, readRoadUnit, markRoadItemDone, skipDiagnostic, startUnitFor } from "./road/service";
 export type { RoadDoneResult, RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit, RoadView } from "./road/service";
 export { UNITS as ROAD_UNITS, STEPS_PER_UNIT as ROAD_STEPS_PER_UNIT, MILESTONE_UNITS as ROAD_MILESTONE_UNITS, UNIT_TOPICS as ROAD_TOPICS, tierOfUnit as roadTierOfUnit } from "./road/curriculum";
+// ---- S6: Shadowing, Lessons, Tutor, Samples ----
+export * from "./s6/shadowing";
+export * from "./s6/lessons";
+export * from "./s6/tutor";
+export * from "./s6/samples";

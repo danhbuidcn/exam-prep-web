@@ -1,0 +1,5 @@
+// S6 tutor routes. Mounted under /api/v1 (auth via /ielts/*).
+import type { Hono } from "hono";
+import type { Env } from "./auth";
+
+export function mountTutor(_app: Hono<Env>) {}
