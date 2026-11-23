@@ -9,6 +9,24 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   var frame = $('#frame');
+  // Bộ máy dùng chung (js/engine.js): tiến độ, XP, chuỗi, ôn lặp lại… Ngày hôm nay của demo = D.TODAY + số lần bấm "Sang ngày mai".
+  var ENG = EP.Engine.create({ storage: localStorage, today: D.TODAY, baseStreak: D.USER.streak, baseXp: D.USER.xp });
+  EP.engine = ENG; EP.on = ENG.on;
+  function syncToday() { D.TODAY = ENG.today(); }
+  syncToday();
+  var loaded = {};   // A.loadData: nạp lười data/<tên>.js (thẻ <script>, chạy được qua file://)
+  function loadData(name) {
+    window.REAL = window.REAL || {};
+    if (window.REAL[name]) return Promise.resolve(window.REAL[name]);
+    if (loaded[name]) return loaded[name];
+    loaded[name] = new Promise(function (ok, bad) {
+      var s = document.createElement('script'); s.src = 'data/' + name + '.js';
+      s.onload = function () { window.REAL[name] ? ok(window.REAL[name]) : bad(new Error('data/' + name + '.js không gán REAL.' + name)); };
+      s.onerror = function () { delete loaded[name]; bad(new Error('Không nạp được data/' + name + '.js')); };
+      document.head.appendChild(s);
+    });
+    return loaded[name];
+  }
   frame.innerHTML = '<div id="view"></div><div class="toasts" aria-live="polite"></div>';
 
   var S = load();
@@ -26,6 +44,7 @@
   var esc = UI.esc, ic = UI.ic;
   function isDark() { return S.theme === 'dark' || (S.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); }
   function isPhone() { return view.device === 'mobile' || (view.device === 'desktop' && !parse().q.shot && window.innerWidth < 768); }
+  function xpNow() { return ENG.xpTotal(); }
   function level(xp) { return Math.min(99, Math.floor(Math.sqrt(xp / 7)) + 1); }
   function levelPct(xp) { var l = level(xp), a = Math.pow(l - 1, 2) * 7, b = Math.pow(l, 2) * 7; return Math.round((xp - a) / (b - a) * 100); }
   function initials(n) { return (n || '?').trim().charAt(0).toUpperCase(); }
@@ -101,18 +120,23 @@
   function streakNow() {
     var v = null;
     EP.modules.some(function (m) { v = m.streak ? m.streak(parse(), API()) : null; return v != null; });
-    return v == null ? S.user.streak : v;
+    return v == null ? ENG.streak() : v;
   }
   function statsHtml() {
     return '<span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 16) + streakNow() + '</span>' +
-      '<span class="stat xp">' + ic('xp', 16) + S.user.xp + ' XP</span><span class="chip">' + t('Cấp') + ' ' + level(S.user.xp) + '</span>';
+      '<span class="stat xp">' + ic('xp', 16) + xpNow() + ' XP</span><span class="chip">' + t('Cấp') + ' ' + level(xpNow()) + '</span>';
   }
   function whoHtml() {
     return '<div class="who"><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span></div>';
   }
+  // Vòng "mục tiêu hôm nay": XP hôm nay / 20; xong 1 mục bất kỳ là đã đạt (chuỗi ngày)
+  function goalRing() {
+    var met = ENG.dailyGoalMet(), pct = met ? 100 : 100 * ENG.xpToday() / ENG.DAILY_XP_GOAL;
+    return '<span class="goalring' + (met ? ' met' : '') + '" title="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP" aria-label="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP">' + UI.ring(Math.min(100, pct), 40) + '</span>';
+  }
   function xpbar() {
     return '<div class="xpbar"><span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 18) + streakNow() + '</span>' +
-      '<div class="xpt">' + UI.bar(levelPct(S.user.xp)) + '<small>' + S.user.xp + ' XP · ' + t('Cấp') + ' ' + level(S.user.xp) + '</small></div></div>';
+      '<div class="xpt">' + UI.bar(levelPct(xpNow())) + '<small>' + xpNow() + ' XP · ' + t('Cấp') + ' ' + level(xpNow()) + '</small></div>' + goalRing() + '</div>';
   }
   function moreSheet(active) {
     var body = '<div class="macct">' + whoHtml() + '<div class="mstats">' + statsHtml() + '</div></div>' +
@@ -275,15 +299,20 @@
   $('#reset').addEventListener('click', function () {
     Object.keys(localStorage).filter(function (k) { return k.indexOf('ep-demo') === 0 && k !== VKEY; }).forEach(function (k) { localStorage.removeItem(k); });
     S = load(); ui = { more: false, acct: false, dialog: null };
+    ENG.reset(); syncToday();
     EP.modules.forEach(function (m) { if (m.reset) m.reset(); });
     go(DEFAULT_ROUTE); render();
   });
+  $('#nextday').addEventListener('click', function () { ENG.nextDay(); toast('Sang ngày mai', ENG.today() + ' · chuỗi ' + ENG.streak() + ' ngày'); });
+  // Mỗi lần có tiến độ mới (xong bài, ôn từ, sang ngày): vẽ lại để thanh XP/chuỗi/vòng mục tiêu và các màn đọc từ engine đổi theo
+  ENG.on('progress', function () { syncToday(); $('#nextday').textContent = 'Sang ngày mai (' + ENG.today().slice(5) + ')'; if (!ui.dialog) render(); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? ENG.timer.pauseAll() : ENG.timer.resumeAll(); });
   function qs(q) { var a = Object.keys(q).filter(function (k) { return KEEP.indexOf(k) < 0; }).map(function (k) { return k + '=' + q[k]; }); return a.length ? '?' + a.join('&') : ''; }
 
   // API đưa cho module: A.S (trạng thái chung) · A.D (dữ liệu chung) · A.ui (component) · A.store(id) · A.go/render/toast/openDialog…
   function API() {
     return { S: S, D: D, t: t, esc: esc, ic: ic, ui: UI, go: go, redirect: redirect, parse: parse, render: render, save: save, toast: toast, isPhone: isPhone, view: view,
-      $: $, $$: $$, frame: frame, clone: clone, store: store, openDialog: openDialog, closeDialog: closeDialog, level: level, shell: shell, active: function () { return render.active; } };
+      $: $, $$: $$, frame: frame, clone: clone, store: store, engine: ENG, loadData: loadData, xp: xpNow, openDialog: openDialog, closeDialog: closeDialog, level: level, shell: shell, active: function () { return render.active; } };
   }
   EP.api = API;
   window.addEventListener('hashchange', render);

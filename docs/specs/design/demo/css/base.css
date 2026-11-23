@@ -353,3 +353,8 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
 .fade-r { -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to right,rgba(0,0,0,1) calc(100% - 28px),transparent); }
 .fade-l { -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to left,rgba(0,0,0,1) calc(100% - 28px),transparent); }
 .fade-l.fade-r { -webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,1) 28px,rgba(0,0,0,1) calc(100% - 28px),transparent); mask-image:linear-gradient(to right,transparent,rgba(0,0,0,1) 28px,rgba(0,0,0,1) calc(100% - 28px),transparent); }
+
+/* Vòng mục tiêu hôm nay trong thanh XP (engine) */
+.goalring { flex:none; display:inline-flex; }
+.goalring .ring b { font-size:10px !important; }
+.goalring.met .ring .rf { stroke:var(--success, var(--primary)); }
