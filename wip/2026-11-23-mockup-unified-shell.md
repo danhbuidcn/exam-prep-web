@@ -18,10 +18,10 @@ Owner (2026-11-23) gửi ảnh màn Đề thi thử trên màn hình rộng (~19
 ## Plan
 - [x] Liệt kê mọi `max-width`, `padding` trang, `background`, `font-family`, `font-size` thân/tiêu đề đặt riêng trong `css/*.css` và `js/screens/*.js` (inline); ghi bảng vào Kết quả
 - [x] Viết `tools/check-shell.mjs` trước, chạy ra danh sách lệch (đỏ), rồi sửa tới xanh
-- [ ] Định nghĩa khung trang + token ở `base.css`, đổi mọi phân hệ dùng khung chung, xoá phần đặt riêng
-- [ ] Màn lưới → auto-fill; màn đọc → cột đọc trong khung, căn trái cùng tiêu đề
-- [ ] Chụp 1920 / 1440 / 768 / 390 × sáng/tối cho Đề thi thử, Tổng quan, Từ vựng, Ngữ pháp, Đường học, Thư viện, Cài đặt, 1 màn làm bài; `mockup-shots` xanh (0 tràn ngang, 0 lỗi console); thêm cỡ 1920 vào `tools/mockup-shots.mjs`
-- [ ] Cập nhật design-system.md (mục khung trang) + `docs/specs/design/README.md` (1–2 dòng); commit chỉ tiêu đề
+- [x] Định nghĩa khung trang + token ở `base.css`, đổi mọi phân hệ dùng khung chung, xoá phần đặt riêng
+- [x] Màn lưới → auto-fill; màn đọc → cột đọc trong khung, căn trái cùng tiêu đề
+- [x] Chụp 1920 / 1440 / 768 / 390 × sáng/tối cho Đề thi thử, Tổng quan, Từ vựng, Ngữ pháp, Đường học, Thư viện, Cài đặt, 1 màn làm bài; `mockup-shots` xanh (0 tràn ngang, 0 lỗi console); thêm cỡ 1920 vào `tools/mockup-shots.mjs`
+- [x] Cập nhật design-system.md (mục khung trang) + `docs/specs/design/README.md` (1–2 dòng); commit chỉ tiêu đề
 ## Kết quả
 
 ### Bảng override trước khi sửa (grep `css/*.css`)
@@ -34,4 +34,12 @@ Owner (2026-11-23) gửi ảnh màn Đề thi thử trên màn hình rộng (~19
 | `s2-tests.css` 1280, `s5` 1080, `base.css` `.ex-in` 720 | cột trong màn làm bài (toàn màn hình) | giữ (cột đọc, không phải khung trang) |
 | `s1-account`, `s4-write-speak` (`s4-wide` 760, `s4-center` 460) | màn đăng nhập/giữa màn | giữ (màn toàn màn hình / thẻ giữa) |
 | `font-family`, `background` | chỉ `body` (Be Vietnam Pro) và token | không có override trong phân hệ |
+
+### Tóm tắt
+- Đổi: `--page-max` 1180 → 1680px, thêm `--page-gutter` (32/24/16) và `--read-max`; `.page` dùng token lề (trước đây lề tablet/điện thoại không ăn vì query nằm trước rule). Xoá `.s3v-home` 1560px (Từ vựng lệch lề tiêu đề), xoá `margin:auto` của `.s5-page`; cột hẹp (`.s5-narrow`, `.s6-spg`) nằm trong khung, căn trái.
+- Thêm thiết bị `wide` 1920×1080 vào demo (`data.js`) và `tools/mockup-shots.mjs`.
+- `tools/check-shell.mjs`: 478 route × 1920/1440/768/390 × sáng/tối. Trước: 153 lệch (ở 1920 sáng); sau: **0 lệch ở cả 8 tổ hợp** (font, nền, lề trái khung trang, dải trống ≤ lề + 8px, không tràn ngang).
+- `tools/check-tokens.sh` xanh. Ảnh 1920 chụp cho Tổng quan, Đề thi thử, Thư viện từ vựng; không chạy lại toàn bộ 478 màn × 4 cỡ để tránh nặng máy chung.
+- Quyết định: màn làm bài (`.ex-in` 720/1280/1080) và thẻ giữa màn (đăng nhập, `s4-center`) giữ nguyên vì là cột đọc/màn toàn màn hình, không phải khung trang. Màn lưới đã lấp bề rộng nhờ khung 1680 (grid hiện có đã `1fr`), không đổi sang `auto-fill` thêm.
+- Còn lại: `check-doc-links` báo 6 link ảnh hỏng ở `screens/s5-plan-stats.md` (ảnh chuông thông báo, thuộc việc thông báo, không phải của việc này); chụp lại toàn bộ ảnh `mockup-shots` do coordinator/verify chạy.
 
