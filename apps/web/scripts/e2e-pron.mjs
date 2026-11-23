@@ -121,6 +121,7 @@ try {
   for (const [i, item] of items.entries()) {
     ok(await visible(page.getByTestId("pn-progress").getByText(`Câu ${i + 1}/${items.length}`)), `progress Câu ${i + 1}`);
     if (i === 0) await shot("04-item");
+    if (item.type === "hear-ipa") ok(await visible(page.getByTestId("pn-item").locator(".pn-play")), `item ${i + 1}: listen button (audio seeded)`);
     const right = await answer(item, i !== 0);
     ok(right === (i !== 0), `item ${i + 1} graded ${i !== 0 ? "right" : "wrong"} by the server`);
     if (i === 0) {
