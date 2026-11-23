@@ -1,6 +1,6 @@
 # Mockup S1 · Tài khoản
 
-Phân hệ `s1-account`: [demo](../demo/index.html) · code [s1-account.js](../demo/js/screens/s1-account.js) + [s1-account.css](../demo/css/s1-account.css). Spec: [F2 Cài đặt](../../sprint-1/F2-settings.md), [F6 Đăng nhập](../../sprint-1/F6-auth.md), [F7 Khảo sát](../../sprint-1/F7-onboarding-survey.md). Demo cũ: [sprint-1](../../sprint-1/design/demo/index.html).
+Phân hệ `s1-account`: [demo](../demo/index.html) · code [s1-account.js](../demo/js/screens/s1-account.js) + [s1-account.css](../demo/css/s1-account.css). Spec: [F2 Cài đặt](../../sprint-1/F2-settings.md), [F6 Đăng nhập](../../sprint-1/F6-auth.md), [F7 Khảo sát](../../sprint-1/F7-onboarding-survey.md). Demo cũ: [sprint-1](../demo/index.html).
 
 Mở demo, chọn nhóm **S1 · Tài khoản** ở ô "Màn" để thấy 50 màn; hoặc dùng link bên dưới (thêm `?d=mobile|tablet|desktop&t=light|dark`). Mọi màn có 3 cỡ (390 / 768 / 1440) × sáng/tối, 0 tràn ngang, 0 lỗi console (`node tools/mockup-shots.mjs --module s1-account`). Tài khoản mẫu: `an@example.com` / `matkhau123`.
 
@@ -26,7 +26,7 @@ Mở demo, chọn nhóm **S1 · Tài khoản** ở ô "Màn" để thấy 50 mà
 
 ## Đã tự chốt
 
-Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.md) và [decisions.md](../../decisions.md):
+Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.md) và [decisions.md](../../../decisions.md):
 
 1. **Tab Cài đặt** = Học tập · AI · Quản trị (theo plan). Giao diện (màu, ngôn ngữ) và "Làm lại kiểm tra đầu vào" nằm trong tab Học tập. Tab chuyển bằng link `?tab=` nên giữ nguyên phần chưa lưu.
 2. **Bỏ TOEIC** (chỉ IELTS, decisions 2026-11-11) và **bỏ Tạm dừng học** (decisions 2026-11-11) khỏi Cài đặt/Khảo sát.

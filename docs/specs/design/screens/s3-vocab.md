@@ -61,7 +61,7 @@ Từ Đường học: `…/review?kind=new|review&from=road&node=…` → phiên
 
 ## Còn lại (chưa làm trong màn này)
 
-- Tab Bộ từ, Collocations, Phrasal verbs, Ý tưởng của [F1](../../sprint-3/F1-vocab-page.md) và Thêm từ nhiều tab (danh sách, tải file) của [F2](../../sprint-3/F2-my-words.md): vẫn ở demo cũ [sprint-3](../../sprint-3/design/demo/index.html).
+- Tab Bộ từ, Collocations, Phrasal verbs, Ý tưởng của [F1](../../sprint-3/F1-vocab-page.md) và Thêm từ nhiều tab (danh sách, tải file) của [F2](../../sprint-3/F2-my-words.md): chưa có trong demo chung (demo cũ xem lịch sử git).
 - Phiên ôn mới chỉ có Nhận diện + Vận dụng bằng trắc nghiệm; Thẻ lật, Gõ từ, Đặt câu của [F3](../../sprint-3/F3-srs-session.md) chưa vẽ lại.
 - Bản EN của chữ trên màn: chưa thêm vào `DATA.EN`.
 - Nhãn nút trên Đường học vẫn là "Học 10 từ mới" (nằm trong `road.js`): đổi thành "Học nhóm từ" khi nối thật.
