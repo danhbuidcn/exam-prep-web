@@ -369,6 +369,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"short_writing_attempts": {
+                  Row: {
+                    "ai_job_id": string | null,"created_at": string,"id": string,"mode": string,"result": Json | null,"saved_at": string | null,"score": number | null,"status": string,"submitted_at": string | null,"text": string,"unit": number,"user_id": string,"variant": number,"word_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_job_id"?: string | null,"created_at"?: string,"id"?: string,"mode": string,"result"?: Json | null,"saved_at"?: string | null,"score"?: number | null,"status"?: string,"submitted_at"?: string | null,"text"?: string,"unit": number,"user_id": string,"variant"?: number,"word_count"?: number
+                  }
+                  Update: {
+                    "ai_job_id"?: string | null,"created_at"?: string,"id"?: string,"mode"?: string,"result"?: Json | null,"saved_at"?: string | null,"score"?: number | null,"status"?: string,"submitted_at"?: string | null,"text"?: string,"unit"?: number,"user_id"?: string,"variant"?: number,"word_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "short_writing_attempts_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"notifications": {
                   Row: {
                     "body": string,"created_at": string,"id": string,"kind": string,"link": string | null,"read_at": string | null,"title": string,"user_id": string

@@ -14,6 +14,12 @@ import {
   listSpeaking,
   listWriting,
   listWsMistakes,
+  openShortWriting,
+  refreshShortWriting,
+  regradeShortWriting,
+  saveShortWritingDraft,
+  shortWritingResult,
+  submitShortWriting,
   refreshSpeaking,
   refreshWriting,
   regradeSpeaking,
@@ -100,6 +106,23 @@ export function mountS4(app: Hono<Env>) {
     const { task } = z.object({ task: z.number().int().min(1).max(2) }).parse(await body(c.req));
     return c.json(await regradeWriting(c.get("user"), uuid.parse(c.req.param("id")), task));
   });
+
+  // ---- Short writing (F9): sentences / paragraph of the foundation tier ----
+  app.post("/ielts/writing/short", async (c) => {
+    const input = z.object({ unit: z.number().int().min(3).max(12), fresh: z.boolean().optional() }).parse(await body(c.req));
+    return c.json(await openShortWriting(c.get("user"), input.unit, { fresh: input.fresh }));
+  });
+  app.get("/ielts/writing/short/:id", async (c) => c.json(await shortWritingResult(c.get("user"), uuid.parse(c.req.param("id")))));
+  app.put("/ielts/writing/short/:id/draft", async (c) => {
+    const input = z.object({ text: z.string().max(5000) }).parse(await body(c.req));
+    return c.json(await saveShortWritingDraft(c.get("user"), uuid.parse(c.req.param("id")), input));
+  });
+  app.post("/ielts/writing/short/:id/submit", async (c) => {
+    const input = z.object({ text: z.string().max(5000) }).parse(await body(c.req));
+    return c.json(await submitShortWriting(c.get("user"), uuid.parse(c.req.param("id")), input));
+  });
+  app.post("/ielts/writing/short/:id/refresh", async (c) => c.json(await refreshShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
+  app.post("/ielts/writing/short/:id/regrade", async (c) => c.json(await regradeShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
 
   // ---- Speaking (F1, F4, F5) ----
   app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"))));
