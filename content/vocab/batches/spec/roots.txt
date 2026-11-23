@@ -45,7 +45,7 @@ fug|fug|chạy trốn|Latin: fugere = chạy trốn|refuge refugee fugitive cent
 fus|fus,fund|rót · đổ|Latin: fundere (fusum) = rót, đổ|confuse confusion confusing refuse fusion transfusion infuse diffuse profuse
 gen|gen,gener|sinh ra · loại|Latin: genus, generare = sinh ra|generate generation generator gene genetic genuine genre gender general generous generally genes
 geo|geo|đất|Hy Lạp: ge = đất|geography geographical geology geologist geometry geothermal geopolitics geometric
-gest|gest,ger|mang · đưa|Latin: gerere (gestum) = mang, thực hiện|suggest suggestion digest digestion congestion exaggerate exaggeration gesture register registration
+gest|gest,ger,gist|mang · đưa|Latin: gerere (gestum) = mang, thực hiện|suggest suggestion digest digestion congestion exaggerate exaggeration gesture register registration
 graph|graph,gram|viết · vẽ|Hy Lạp: graphein = viết|photograph photography paragraph autograph graphic graphics biography grammar telegram diagram program programme kilogram
 grat|grat,grac|biết ơn · dễ chịu|Latin: gratus = dễ chịu, biết ơn|grateful gratitude congratulate congratulations gratify ingratitude gratis grace graceful gracious
 grav|grav|nặng|Latin: gravis = nặng|gravity grave aggravate gravitation gravitational gravely gravitate
@@ -59,21 +59,21 @@ jur|jur,just|luật · công bằng|Latin: jus (juris) = luật; justus = công 
 lab|lab|làm việc|Latin: labor = công việc|labour labor laboratory elaborate collaborate collaboration laborious labourer collaborator
 later|later|bên · cạnh|Latin: latus (lateris) = bên|lateral bilateral unilateral collateral multilateral quadrilateral equilateral
 leg|leg,lex|luật|Latin: lex (legis) = luật|legal legally legislate legislation legislature legitimate illegal privilege legislative
-lect|lect,leg|chọn · đọc|Latin: legere (lectum) = chọn, đọc|select selection collect collection elect election intellect lecture neglect eligible electorate
-lev|lev,liev|nhẹ · nâng lên|Latin: levis = nhẹ; levare = nâng|elevate elevation lever relieve relief relevant relevance alleviate leverage elevator
+lect|lect,leg,lig|chọn · đọc|Latin: legere (lectum) = chọn, đọc|select selection collect collection elect election intellect lecture neglect eligible electorate
+lev|lev,liev,lief|nhẹ · nâng lên|Latin: levis = nhẹ; levare = nâng|elevate elevation lever relieve relief relevant relevance alleviate leverage elevator
 liber|liber,liv|tự do|Latin: liber = tự do|liberal liberty liberate liberation liberalism libertarian deliver delivery
 lingu|lingu|lưỡi · ngôn ngữ|Latin: lingua = lưỡi, ngôn ngữ|language bilingual linguist linguistics multilingual monolingual linguistic
 lit|lit,liter|chữ cái|Latin: littera = chữ cái|literate literacy literature literary literal literally illiterate illiteracy
 loc|loc|nơi chốn|Latin: locus = nơi chốn|local locally locate location allocate allocation relocate relocation locomotive dislocate
 loqu|loqu,locut|nói|Latin: loqui (locutus) = nói|eloquent eloquence colloquial soliloquy interlocutor loquacious elocution
-luc|luc,lum,lust|ánh sáng|Latin: lux (lucis) = ánh sáng|lucid elucidate translucent illuminate illumination luminous lunar illustrate illustration
+luc|luc,lum,lust,lun|ánh sáng|Latin: lux (lucis) = ánh sáng|lucid elucidate translucent illuminate illumination luminous lunar illustrate illustration
 magn|magn,maj|lớn|Latin: magnus = lớn; major = lớn hơn|magnify magnificent magnitude magnate magnifying majority major majesty majestic
 man|man,manu|bàn tay|Latin: manus = bàn tay|manual manually manufacture manufacturer manage manager management manipulate manuscript maneuver manner
 mar|mar|biển|Latin: mare = biển|marine submarine maritime mariner marina aquamarine ultramarine
-mater|mater,matr|mẹ|Latin: mater (matris) = mẹ|maternal maternity matrimony matriarch material matter matron maternally
+mater|mater,matr,matter|mẹ|Latin: mater (matris) = mẹ|maternal maternity matrimony matriarch material matter matron maternally
 medi|medi|ở giữa|Latin: medius = ở giữa|medium media immediate immediately mediate mediation intermediate medieval mediocre Mediterranean
 mem|mem,mn|nhớ|Latin: memor = nhớ; memoria = ký ức|memory memorize memorise memorial remember memento commemorate memorable memorise
-mens|mens,metr,meter|đo|Latin: mensura = sự đo; Hy Lạp: metron = đo|measure measurement dimension immense thermometer diameter barometer speedometer kilometre symmetry perimeter
+mens|mens,metr,meter,meas|đo|Latin: mensura = sự đo; Hy Lạp: metron = đo|measure measurement dimension immense thermometer diameter barometer speedometer kilometre symmetry perimeter
 ment|ment,mon|tâm trí · nhắc|Latin: mens (mentis) = tâm trí; monere = nhắc|mental mentally mention comment mentality demented monitor admonish monument summon demonstrate
 micro|micro|nhỏ|Hy Lạp: mikros = nhỏ|microscope microwave microphone microchip microscopic microbe microsecond microwave
 migr|migr|di chuyển nơi ở|Latin: migrare = di cư|migrate migration migrant immigrant immigration emigrate emigration migratory transmigrate
