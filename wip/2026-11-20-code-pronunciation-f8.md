@@ -55,7 +55,8 @@ Phụ thuộc: Code F8
 - Audio: đọc từ chữ; chữ đọc 2 kiểu (live, desert) dùng `say_ipa`. Chỉ thêm file JSON + mp3, không sửa code.
 
 - [x] Đọc code + định dạng chặng 0, chốt plan chi tiết (trên)
-- [ ] `unit-1.json`, `unit-2.json`, `unit-3.json`; `node content/scripts/check-pronunciation.mjs` xanh; test core (`pronunciation.test.ts`: mọi câu tự chấm đúng) xanh
+- [x] `unit-1.json`, `unit-2.json`, `unit-3.json`; `node content/scripts/check-pronunciation.mjs` xanh; test core (`pronunciation.test.ts`: mọi câu tự chấm đúng) xanh
+  - Kết quả: [unit-1](../content/pronunciation/units/unit-1.json) 9 bước / 71 câu, [unit-2](../content/pronunciation/units/unit-2.json) 10 bước / 83 câu, [unit-3](../content/pronunciation/units/unit-3.json) 6 bước / 47 câu; check 0 lỗi; core 16/16.
 - [ ] Audio: `scripts/gen-pronunciation-audio.sh` → mp3 mới; `check-pronunciation.mjs --audio` xanh; nghe thử vài file (kiểm độ dài / phiên âm)
 - [ ] Seed local `node content/scripts/seed-pronunciation.mjs` chạy được; API trả bước chặng 1–3
 - [ ] Viết nội dung + audio chặng 1 (Đọc IPA, 44 âm dễ → khó với người Việt), 2 (cặp âm dễ nhầm, âm cuối, cụm phụ âm), 3 (đuôi -s/-es, -ed) theo định dạng của chặng 0; script kiểm tra xanh; seed local chạy được

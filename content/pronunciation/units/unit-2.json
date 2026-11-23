@@ -1,0 +1,372 @@
+{
+  "unit": 2,
+  "name_vi": "Cặp âm dễ nhầm",
+  "name_en": "Easily confused sounds",
+  "steps": [
+    {
+      "no": 1,
+      "kind": "review",
+      "title_vi": "Ôn tập",
+      "title_en": "Review",
+      "minutes": 10,
+      "cards": [],
+      "items": []
+    },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "/iː/ – /ɪ/",
+      "title_en": "/iː/ – /ɪ/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/iː/ dài – /ɪ/ ngắn",
+          "body": "Đọc hai âm giống nhau là đổi nghĩa: sheep là con cừu, ship là con tàu.",
+          "examples": [
+            { "word": "sheep", "ipa": "/ʃiːp/", "note": "cừu" },
+            { "word": "ship", "ipa": "/ʃɪp/", "note": "tàu" },
+            { "word": "leave", "ipa": "/liːv/", "note": "rời đi" },
+            { "word": "live", "ipa": "/lɪv/", "note": "sống", "say_ipa": "/lɪv/" }
+          ]
+        },
+        {
+          "heading": "Khẩu hình",
+          "body": "/iː/: môi kéo như cười, lưỡi cao, giữ lâu. /ɪ/: môi thả lỏng, lưỡi thấp hơn một chút, đọc gọn.",
+          "examples": [
+            { "word": "seat", "ipa": "/siːt/", "note": "ghế" },
+            { "word": "sit", "ipa": "/sɪt/", "note": "ngồi" },
+            { "word": "feet", "ipa": "/fiːt/", "note": "bàn chân" },
+            { "word": "fit", "ipa": "/fɪt/", "note": "vừa" }
+          ]
+        },
+        {
+          "heading": "Chữ thường gặp",
+          "body": "/iː/: ee, ea, e, ie. /ɪ/: i, y, và cả e ở vài từ (pretty, English).",
+          "examples": [
+            { "word": "green", "ipa": "/ɡriːn/", "note": "ee → /iː/" },
+            { "word": "eat", "ipa": "/iːt/", "note": "ea → /iː/" },
+            { "word": "big", "ipa": "/bɪɡ/", "note": "i → /ɪ/" },
+            { "word": "gym", "ipa": "/dʒɪm/", "note": "y → /ɪ/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "ship", "options": [["ship", "/ʃɪp/"], ["sheep", "/ʃiːp/"]], "answer": "ship", "why": "Âm ngắn, môi thả lỏng → ship /ʃɪp/. sheep kéo dài /iː/." },
+        { "type": "pair", "say": "leave", "options": [["leave", "/liːv/"], ["live", "/lɪv/"]], "answer": "leave", "why": "Âm dài, môi kéo như cười → leave /liːv/." },
+        { "type": "pair", "say": "fit", "options": [["feet", "/fiːt/"], ["fit", "/fɪt/"]], "answer": "fit", "why": "Âm ngắn, gọn → fit /fɪt/. feet giữ /iː/ lâu hơn." },
+        { "type": "pair", "say": "heat", "options": [["heat", "/hiːt/"], ["hit", "/hɪt/"]], "answer": "heat", "why": "ea trong heat đọc /iː/ dài; hit là /ɪ/ ngắn." },
+        { "type": "hear-ipa", "say": "pretty", "reveal": "pretty /ˈprɪti/", "prompt": "Chữ e trong từ vừa nghe đọc là?", "options": ["/iː/", "/ɪ/", "/e/"], "answer": "/ɪ/", "why": "pretty là từ hiếm có chữ e đọc /ɪ/, như English." },
+        { "type": "pair", "say": "it", "options": [["eat", "/iːt/"], ["it", "/ɪt/"]], "answer": "it", "why": "it ngắn, môi thả lỏng; eat kéo dài /iː/." },
+        { "type": "pair", "say": "seat", "options": [["seat", "/siːt/"], ["sit", "/sɪt/"]], "answer": "seat", "why": "Âm dài → seat /siːt/ (ghế). sit /sɪt/ là ngồi." },
+        { "type": "say", "word": "sheep", "ipa": "/ʃiːp/", "why": "Kéo môi như cười và giữ /iː/ đủ lâu; đọc ngắn sẽ thành ship." },
+        { "type": "say", "word": "ship", "ipa": "/ʃɪp/", "why": "Đọc /ɪ/ gọn, môi thả lỏng; kéo dài sẽ thành sheep." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "/e/ – /æ/",
+      "title_en": "/e/ – /æ/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/e/ – /æ/",
+          "body": "/e/ mở miệng vừa như \"e\". /æ/ hạ hàm thấp hơn, miệng mở rộng sang hai bên, âm nằm giữa \"a\" và \"e\".",
+          "examples": [
+            { "word": "bed", "ipa": "/bed/", "note": "giường" },
+            { "word": "bad", "ipa": "/bæd/", "note": "tệ" },
+            { "word": "men", "ipa": "/men/", "note": "đàn ông (nhiều)" },
+            { "word": "man", "ipa": "/mæn/", "note": "đàn ông" }
+          ]
+        },
+        {
+          "heading": "Chữ thường gặp",
+          "body": "/æ/ hầu như luôn viết bằng a trước phụ âm (cat, hand). /e/ viết e, ea, ai (bed, head, said).",
+          "examples": [
+            { "word": "hand", "ipa": "/hænd/", "note": "a → /æ/" },
+            { "word": "head", "ipa": "/hed/", "note": "ea → /e/" },
+            { "word": "said", "ipa": "/sed/", "note": "ai → /e/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "bad", "options": [["bed", "/bed/"], ["bad", "/bæd/"]], "answer": "bad", "why": "/æ/ mở miệng rộng, hạ hàm nhiều hơn /e/." },
+        { "type": "pair", "say": "men", "options": [["men", "/men/"], ["man", "/mæn/"]], "answer": "men", "why": "/e/ mở miệng vừa → men. man mở rộng /æ/." },
+        { "type": "pair", "say": "pen", "options": [["pen", "/pen/"], ["pan", "/pæn/"]], "answer": "pen", "why": "pen /pen/ miệng mở vừa; pan /pæn/ hạ hàm sâu hơn." },
+        { "type": "pair", "say": "sad", "options": [["said", "/sed/"], ["sad", "/sæd/"]], "answer": "sad", "why": "sad /sæd/ mở rộng. said đọc /sed/ dù viết ai." },
+        { "type": "hear-ipa", "say": "head", "reveal": "head /hed/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/e/", "/æ/", "/iː/"], "answer": "/e/", "why": "ea trong head, bread đọc /e/, không phải /iː/." },
+        { "type": "pair", "say": "had", "options": [["head", "/hed/"], ["had", "/hæd/"]], "answer": "had", "why": "had mở miệng rộng /æ/; head là /e/." },
+        { "type": "word-ipa", "word": "said", "options": ["/sed/", "/seɪd/", "/sæd/"], "answer": "/sed/", "why": "said là ngoại lệ: ai đọc /e/, không phải /eɪ/." },
+        { "type": "pair", "say": "set", "options": [["set", "/set/"], ["sat", "/sæt/"]], "answer": "set", "why": "set /set/ miệng mở vừa; sat /sæt/ mở rộng." },
+        { "type": "say", "word": "man", "ipa": "/mæn/", "why": "Hạ hàm, mở miệng rộng sang hai bên cho /æ/; mở ít sẽ thành men." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "/θ/ – /s/ /t/",
+      "title_en": "/θ/ – /s/ /t/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/θ/ – /s/ – /t/",
+          "body": "Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi: /θ/. Lưỡi sau răng là /s/ hoặc /t/.",
+          "examples": [
+            { "word": "think", "ipa": "/θɪŋk/", "note": "lưỡi giữa răng" },
+            { "word": "sink", "ipa": "/sɪŋk/", "note": "lưỡi sau răng" },
+            { "word": "three", "ipa": "/θriː/", "note": "thổi hơi" },
+            { "word": "tree", "ipa": "/triː/", "note": "bật lưỡi" }
+          ]
+        },
+        {
+          "heading": "/θ/ cuối từ",
+          "body": "Cuối từ càng dễ thành /s/ hoặc /t/: giữ lưỡi giữa răng đến hết hơi.",
+          "examples": [
+            { "word": "mouth", "ipa": "/maʊθ/", "note": "miệng" },
+            { "word": "mouse", "ipa": "/maʊs/", "note": "chuột" },
+            { "word": "path", "ipa": "/pɑːθ/", "note": "lối đi" },
+            { "word": "pass", "ipa": "/pɑːs/", "note": "đi qua" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "think", "options": [["think", "/θɪŋk/"], ["sink", "/sɪŋk/"]], "answer": "think", "why": "/θ/: đầu lưỡi giữa hai răng, thổi hơi. /s/: lưỡi sau răng." },
+        { "type": "pair", "say": "tree", "options": [["three", "/θriː/"], ["tree", "/triː/"]], "answer": "tree", "why": "tree bật lưỡi sau răng /t/; three thổi hơi qua kẽ răng /θ/." },
+        { "type": "pair", "say": "thank", "options": [["thank", "/θæŋk/"], ["tank", "/tæŋk/"]], "answer": "thank", "why": "thank có hơi thổi qua răng /θ/; tank bật /t/." },
+        { "type": "pair", "say": "sick", "options": [["thick", "/θɪk/"], ["sick", "/sɪk/"]], "answer": "sick", "why": "sick: lưỡi sau răng, tiếng xì /s/. thick: lưỡi giữa răng." },
+        { "type": "pair", "say": "mouth", "options": [["mouth", "/maʊθ/"], ["mouse", "/maʊs/"]], "answer": "mouth", "why": "Âm cuối /θ/ nghe mềm, không có tiếng xì như /s/." },
+        { "type": "pair", "say": "path", "options": [["path", "/pɑːθ/"], ["pass", "/pɑːs/"]], "answer": "path", "why": "path kết thúc /θ/ (lưỡi giữa răng); pass kết thúc /s/." },
+        { "type": "hear-ipa", "say": "both", "reveal": "both /bəʊθ/", "prompt": "Âm cuối của từ vừa nghe là?", "options": ["/θ/", "/s/", "/t/"], "answer": "/θ/", "why": "th cuối both là /θ/; đọc /t/ sẽ thành boat." },
+        { "type": "say", "word": "think", "ipa": "/θɪŋk/", "why": "Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi cho /θ/; lưỡi sau răng sẽ thành sink." },
+        { "type": "say", "word": "three", "ipa": "/θriː/", "why": "Bắt đầu bằng lưỡi giữa răng /θ/, rồi cong lưỡi /r/; bật /t/ sẽ thành tree." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "/ð/ – /d/ /z/",
+      "title_en": "/ð/ – /d/ /z/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/ð/ là /θ/ có rung",
+          "body": "Lưỡi giữa hai răng như /θ/ nhưng cổ rung. Lưỡi sau răng thì thành /d/ hoặc /z/.",
+          "examples": [
+            { "word": "they", "ipa": "/ðeɪ/", "note": "họ" },
+            { "word": "day", "ipa": "/deɪ/", "note": "ngày" },
+            { "word": "then", "ipa": "/ðen/", "note": "rồi" },
+            { "word": "den", "ipa": "/den/", "note": "hang" }
+          ]
+        },
+        {
+          "heading": "/ð/ ở từ hay gặp",
+          "body": "the, this, that, they, there, mother, with: toàn /ð/. Sai những từ này là sai cả câu.",
+          "examples": [
+            { "word": "mother", "ipa": "/ˈmʌðə/", "note": "th giữa từ" },
+            { "word": "breathe", "ipa": "/briːð/", "note": "thở" },
+            { "word": "breeze", "ipa": "/briːz/", "note": "gió nhẹ" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "they", "options": [["they", "/ðeɪ/"], ["day", "/deɪ/"]], "answer": "they", "why": "/ð/ rung cổ, lưỡi giữa răng; /d/ bật lưỡi sau răng." },
+        { "type": "pair", "say": "den", "options": [["then", "/ðen/"], ["den", "/den/"]], "answer": "den", "why": "den bật lưỡi sau răng /d/; then có lưỡi giữa răng /ð/." },
+        { "type": "pair", "say": "though", "options": [["though", "/ðəʊ/"], ["dough", "/dəʊ/"]], "answer": "though", "why": "though bắt đầu bằng /ð/: lưỡi giữa răng, rung cổ." },
+        { "type": "pair", "say": "breathe", "options": [["breathe", "/briːð/"], ["breeze", "/briːz/"]], "answer": "breathe", "why": "Âm cuối /ð/ lưỡi giữa răng; breeze kết thúc /z/ lưỡi sau răng." },
+        { "type": "pair", "say": "those", "options": [["those", "/ðəʊz/"], ["doze", "/dəʊz/"]], "answer": "those", "why": "those bắt đầu /ð/, doze bắt đầu /d/." },
+        { "type": "hear-ipa", "say": "smooth", "reveal": "smooth /smuːð/", "prompt": "Âm cuối của từ vừa nghe là?", "options": ["/ð/", "/d/", "/z/", "/θ/"], "answer": "/ð/", "why": "th cuối smooth rung cổ: /ð/." },
+        { "type": "word-ipa", "word": "clothing", "options": ["/ˈkləʊðɪŋ/", "/ˈkləʊzɪŋ/", "/ˈkləʊθɪŋ/", "/ˈklɒðɪŋ/"], "answer": "/ˈkləʊðɪŋ/", "why": "th trong clothing rung cổ /ð/. /ˈkləʊzɪŋ/ là closing." },
+        { "type": "say", "word": "they", "ipa": "/ðeɪ/", "why": "Lưỡi giữa răng và rung cổ cho /ð/; bật lưỡi sau răng sẽ thành day." },
+        { "type": "say", "word": "mother", "ipa": "/ˈmʌðə/", "why": "th giữa từ là /ð/: lưỡi chạm răng, cổ rung; đừng đọc thành /d/." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "/ʃ/ – /s/",
+      "title_en": "/ʃ/ – /s/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/ʃ/ tròn môi, /s/ kéo môi",
+          "body": "/ʃ/: môi tròn đưa ra trước, lưỡi lùi sau, hơi nghe \"sh\". /s/: môi kéo nhẹ, lưỡi gần răng, tiếng xì.",
+          "examples": [
+            { "word": "ship", "ipa": "/ʃɪp/", "note": "/ʃ/" },
+            { "word": "sip", "ipa": "/sɪp/", "note": "/s/" },
+            { "word": "she", "ipa": "/ʃiː/", "note": "/ʃ/" },
+            { "word": "see", "ipa": "/siː/", "note": "/s/" }
+          ]
+        },
+        {
+          "heading": "Chữ nào đọc /ʃ/",
+          "body": "sh; ti, ci trong -tion, -cial; và s trong sure, sugar.",
+          "examples": [
+            { "word": "nation", "ipa": "/ˈneɪʃn/", "note": "ti → /ʃ/" },
+            { "word": "special", "ipa": "/ˈspeʃl/", "note": "ci → /ʃ/" },
+            { "word": "sugar", "ipa": "/ˈʃʊɡə/", "note": "s → /ʃ/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "sip", "options": [["ship", "/ʃɪp/"], ["sip", "/sɪp/"]], "answer": "sip", "why": "sip có tiếng xì /s/, môi không tròn." },
+        { "type": "pair", "say": "she", "options": [["she", "/ʃiː/"], ["see", "/siː/"]], "answer": "she", "why": "she tròn môi /ʃ/; see kéo môi /s/." },
+        { "type": "pair", "say": "shoe", "options": [["shoe", "/ʃuː/"], ["sue", "/suː/"]], "answer": "shoe", "why": "Âm đầu /ʃ/ nghe \"sh\" dày hơn /s/." },
+        { "type": "pair", "say": "shell", "options": [["sell", "/sel/"], ["shell", "/ʃel/"]], "answer": "shell", "why": "shell bắt đầu /ʃ/; sell bắt đầu /s/." },
+        { "type": "pair", "say": "seat", "options": [["seat", "/siːt/"], ["sheet", "/ʃiːt/"]], "answer": "seat", "why": "seat có tiếng xì /s/; sheet tròn môi /ʃ/." },
+        { "type": "pair", "say": "short", "options": [["sort", "/sɔːt/"], ["short", "/ʃɔːt/"]], "answer": "short", "why": "short bắt đầu /ʃ/ tròn môi." },
+        { "type": "hear-ipa", "say": "nation", "reveal": "nation /ˈneɪʃn/", "prompt": "Nhóm chữ ti trong từ vừa nghe đọc là?", "options": ["/ʃ/", "/s/", "/t/", "/tʃ/"], "answer": "/ʃ/", "why": "-tion đọc /ʃn/: nation, station, information." },
+        { "type": "hear-ipa", "say": "special", "reveal": "special /ˈspeʃl/", "prompt": "Nhóm chữ ci trong từ vừa nghe đọc là?", "options": ["/ʃ/", "/s/", "/k/"], "answer": "/ʃ/", "why": "-cial đọc /ʃl/: special, social." },
+        { "type": "say", "word": "she", "ipa": "/ʃiː/", "why": "Tròn môi, lưỡi lùi sau cho /ʃ/; kéo môi sẽ thành see." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "learn",
+      "title_vi": "/l/ – /n/",
+      "title_en": "/l/ – /n/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/l/ – /n/",
+          "body": "/n/: lưỡi chặn sau răng, hơi đi ra mũi (bịt mũi thì không đọc được). /l/: lưỡi chạm sau răng, hơi đi hai bên lưỡi.",
+          "examples": [
+            { "word": "light", "ipa": "/laɪt/", "note": "/l/" },
+            { "word": "night", "ipa": "/naɪt/", "note": "/n/" },
+            { "word": "low", "ipa": "/ləʊ/", "note": "/l/" },
+            { "word": "no", "ipa": "/nəʊ/", "note": "/n/" }
+          ]
+        },
+        {
+          "heading": "/l/ cuối từ",
+          "body": "/l/ cuối từ lưỡi vẫn chạm sau răng: không bỏ, không đọc thành \"u\" hay /n/.",
+          "examples": [
+            { "word": "feel", "ipa": "/fiːl/", "note": "l cuối" },
+            { "word": "school", "ipa": "/skuːl/", "note": "l cuối" },
+            { "word": "people", "ipa": "/ˈpiːpl/", "note": "l cuối" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "night", "options": [["light", "/laɪt/"], ["night", "/naɪt/"]], "answer": "night", "why": "/n/ hơi đi ra mũi; /l/ lưỡi chạm sau răng, hơi đi hai bên lưỡi." },
+        { "type": "pair", "say": "low", "options": [["low", "/ləʊ/"], ["no", "/nəʊ/"]], "answer": "low", "why": "low bắt đầu /l/: hơi đi hai bên lưỡi, không qua mũi." },
+        { "type": "pair", "say": "nice", "options": [["lice", "/laɪs/"], ["nice", "/naɪs/"]], "answer": "nice", "why": "nice bắt đầu /n/, âm vang qua mũi." },
+        { "type": "pair", "say": "line", "options": [["line", "/laɪn/"], ["nine", "/naɪn/"]], "answer": "line", "why": "line: /l/ đầu, /n/ cuối. nine: /n/ cả đầu lẫn cuối." },
+        { "type": "pair", "say": "knock", "options": [["lock", "/lɒk/"], ["knock", "/nɒk/"]], "answer": "knock", "why": "knock: k câm, âm đầu /n/." },
+        { "type": "pair", "say": "collect", "options": [["collect", "/kəˈlekt/"], ["connect", "/kəˈnekt/"]], "answer": "collect", "why": "collect có /l/ ở âm tiết nhấn; connect có /n/." },
+        { "type": "pair", "say": "nap", "options": [["lap", "/læp/"], ["nap", "/næp/"]], "answer": "nap", "why": "nap bắt đầu /n/ (ngủ trưa); lap bắt đầu /l/ (đùi)." },
+        { "type": "hear-ipa", "say": "feel", "reveal": "feel /fiːl/", "prompt": "Âm cuối của từ vừa nghe là?", "options": ["/l/", "/n/", "/ʊ/"], "answer": "/l/", "why": "l cuối từ vẫn đọc /l/: lưỡi chạm sau răng." },
+        { "type": "say", "word": "night", "ipa": "/naɪt/", "why": "Để hơi đi ra mũi cho /n/; nhớ đọc /t/ cuối." }
+      ]
+    },
+    {
+      "no": 8,
+      "kind": "learn",
+      "title_vi": "/v/ – /w/",
+      "title_en": "/v/ – /w/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/v/ răng chạm môi, /w/ tròn môi",
+          "body": "/v/: răng trên chạm nhẹ môi dưới, cổ rung. /w/: môi tròn như \"u\" rồi mở ra, răng không chạm môi.",
+          "examples": [
+            { "word": "vest", "ipa": "/vest/", "note": "/v/" },
+            { "word": "west", "ipa": "/west/", "note": "/w/" },
+            { "word": "vine", "ipa": "/vaɪn/", "note": "/v/" },
+            { "word": "wine", "ipa": "/waɪn/", "note": "/w/" }
+          ]
+        },
+        {
+          "heading": "/v/ cuối từ không thành /f/",
+          "body": "Cuối từ vẫn giữ rung cổ: leave khác leaf, save khác safe.",
+          "examples": [
+            { "word": "leave", "ipa": "/liːv/", "note": "rời đi" },
+            { "word": "leaf", "ipa": "/liːf/", "note": "lá" },
+            { "word": "save", "ipa": "/seɪv/", "note": "cứu" },
+            { "word": "safe", "ipa": "/seɪf/", "note": "an toàn" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "west", "options": [["vest", "/vest/"], ["west", "/west/"]], "answer": "west", "why": "west: môi tròn rồi mở, răng không chạm môi." },
+        { "type": "pair", "say": "vet", "options": [["vet", "/vet/"], ["wet", "/wet/"]], "answer": "vet", "why": "vet: răng trên chạm môi dưới, rung cổ /v/." },
+        { "type": "pair", "say": "wine", "options": [["vine", "/vaɪn/"], ["wine", "/waɪn/"]], "answer": "wine", "why": "wine bắt đầu /w/ tròn môi; vine bắt đầu /v/." },
+        { "type": "pair", "say": "worse", "options": [["verse", "/vɜːs/"], ["worse", "/wɜːs/"]], "answer": "worse", "why": "worse bắt đầu /w/; or sau w đọc /ɜː/." },
+        { "type": "pair", "say": "veil", "options": [["veil", "/veɪl/"], ["whale", "/weɪl/"]], "answer": "veil", "why": "veil bắt đầu /v/; whale có wh đọc /w/." },
+        { "type": "pair", "say": "leaf", "options": [["leave", "/liːv/"], ["leaf", "/liːf/"]], "answer": "leaf", "why": "leaf kết thúc /f/ không rung; leave giữ rung /v/." },
+        { "type": "pair", "say": "save", "options": [["save", "/seɪv/"], ["safe", "/seɪf/"]], "answer": "save", "why": "save kết thúc /v/ rung cổ; safe kết thúc /f/." },
+        { "type": "hear-ipa", "say": "very", "reveal": "very /ˈveri/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/v/", "/w/", "/b/"], "answer": "/v/", "why": "very: răng trên chạm môi dưới /v/." },
+        { "type": "say", "word": "wine", "ipa": "/waɪn/", "why": "Tròn môi như \"u\" rồi mở ra cho /w/; răng chạm môi sẽ thành vine." }
+      ]
+    },
+    {
+      "no": 9,
+      "kind": "learn",
+      "title_vi": "Âm cuối, cụm phụ âm",
+      "title_en": "Final sounds, consonant clusters",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Giữ âm cuối",
+          "body": "rice và rise chỉ khác âm cuối. Nuốt âm cuối là đổi nghĩa.",
+          "examples": [
+            { "word": "rice", "ipa": "/raɪs/", "note": "gạo" },
+            { "word": "rise", "ipa": "/raɪz/", "note": "tăng" },
+            { "word": "back", "ipa": "/bæk/", "note": "lưng" },
+            { "word": "bag", "ipa": "/bæɡ/", "note": "túi" }
+          ]
+        },
+        {
+          "heading": "Trước âm rung, nguyên âm dài hơn",
+          "body": "Trước /z d ɡ v/ nguyên âm kéo dài hơn một chút; trước /s t k f/ thì ngắn, dứt khoát.",
+          "examples": [
+            { "word": "write", "ipa": "/raɪt/", "note": "ngắn" },
+            { "word": "ride", "ipa": "/raɪd/", "note": "dài hơn" },
+            { "word": "bus", "ipa": "/bʌs/", "note": "ngắn" },
+            { "word": "buzz", "ipa": "/bʌz/", "note": "dài hơn" }
+          ]
+        },
+        {
+          "heading": "Cụm phụ âm: không chèn \"ơ\"",
+          "body": "Đọc liền các phụ âm, không thêm \"ơ\" xen giữa: street là 1 âm tiết, không phải \"xơ-tơ-rít\".",
+          "examples": [
+            { "word": "street", "ipa": "/striːt/", "note": "3 phụ âm đầu" },
+            { "word": "texts", "ipa": "/teksts/", "note": "4 phụ âm cuối" },
+            { "word": "months", "ipa": "/mʌnθs/", "note": "nθs" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "pair", "say": "rise", "options": [["rice", "/raɪs/"], ["rise", "/raɪz/"]], "answer": "rise", "why": "rise kết thúc /z/ (rung cổ); rice /raɪs/ kết thúc /s/." },
+        { "type": "pair", "say": "bag", "options": [["back", "/bæk/"], ["bag", "/bæɡ/"]], "answer": "bag", "why": "bag kết thúc /ɡ/ rung, nguyên âm dài hơn; back kết thúc /k/." },
+        { "type": "pair", "say": "write", "options": [["write", "/raɪt/"], ["ride", "/raɪd/"]], "answer": "write", "why": "write kết thúc /t/, nguyên âm ngắn, dứt khoát." },
+        { "type": "pair", "say": "buzz", "options": [["bus", "/bʌs/"], ["buzz", "/bʌz/"]], "answer": "buzz", "why": "buzz kết thúc /z/ rung cổ, kéo dài hơn bus." },
+        { "type": "pair", "say": "price", "options": [["price", "/praɪs/"], ["prize", "/praɪz/"]], "answer": "price", "why": "price kết thúc /s/ (giá); prize kết thúc /z/ (giải thưởng)." },
+        { "type": "count", "word": "street", "ipa": "/striːt/", "options": ["4", "5", "6"], "answer": "5", "why": "s · t · r · ee /iː/ · t: 1 âm tiết, 5 âm; không chèn \"ơ\"." },
+        { "type": "count", "word": "texts", "ipa": "/teksts/", "options": ["4", "5", "6"], "answer": "6", "why": "t · e · x /ks/ · t · s: 4 phụ âm cuối liền nhau." },
+        { "type": "hear-ipa", "say": "asked", "reveal": "asked /ɑːskt/", "prompt": "Từ vừa nghe có mấy âm tiết?", "options": ["1", "2", "3"], "answer": "1", "why": "-ed sau /k/ đọc /t/: /ɑːskt/ là 1 âm tiết." },
+        { "type": "say", "word": "months", "ipa": "/mʌnθs/", "why": "Đọc đủ /n θ s/ cuối: lưỡi chạm răng cho /θ/ rồi xì /s/." },
+        { "type": "say", "word": "street", "ipa": "/striːt/", "why": "s-t-r đọc liền, không chèn \"ơ\"; nhớ /t/ cuối." }
+      ]
+    },
+    {
+      "no": 10,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "pair", "say": "sheep", "options": [["ship", "/ʃɪp/"], ["sheep", "/ʃiːp/"]], "answer": "sheep", "why": "Âm dài, môi kéo như cười → sheep /ʃiːp/." },
+        { "type": "pair", "say": "bed", "options": [["bed", "/bed/"], ["bad", "/bæd/"]], "answer": "bed", "why": "bed mở miệng vừa /e/; bad hạ hàm sâu /æ/." },
+        { "type": "pair", "say": "sink", "options": [["think", "/θɪŋk/"], ["sink", "/sɪŋk/"]], "answer": "sink", "why": "sink có tiếng xì /s/, lưỡi sau răng." },
+        { "type": "pair", "say": "day", "options": [["they", "/ðeɪ/"], ["day", "/deɪ/"]], "answer": "day", "why": "day bật lưỡi sau răng /d/; they có lưỡi giữa răng /ð/." },
+        { "type": "pair", "say": "see", "options": [["she", "/ʃiː/"], ["see", "/siː/"]], "answer": "see", "why": "see có tiếng xì /s/, môi không tròn." },
+        { "type": "pair", "say": "no", "options": [["low", "/ləʊ/"], ["no", "/nəʊ/"]], "answer": "no", "why": "no: hơi đi ra mũi /n/." },
+        { "type": "pair", "say": "wet", "options": [["vet", "/vet/"], ["wet", "/wet/"]], "answer": "wet", "why": "wet: môi tròn rồi mở, răng không chạm môi /w/." },
+        { "type": "hear-ipa", "say": "prize", "reveal": "prize /praɪz/", "prompt": "Âm cuối của từ vừa nghe là?", "options": ["/s/", "/z/"], "answer": "/z/", "why": "prize kết thúc /z/ rung cổ; price kết thúc /s/." },
+        { "type": "count", "word": "months", "ipa": "/mʌnθs/", "options": ["4", "5", "6"], "answer": "5", "why": "m · o /ʌ/ · n · th /θ/ · s: 6 chữ, 5 âm." },
+        { "type": "say", "word": "three", "ipa": "/θriː/", "why": "Lưỡi giữa răng thổi hơi /θ/ rồi /r/; bật /t/ sẽ thành tree." }
+      ]
+    }
+  ]
+}
