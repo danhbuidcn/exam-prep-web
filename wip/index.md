@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-23 | Mockup: khung trang thống nhất (lề, nền, font) mọi màn, bỏ dải trống 2 bên | 🔄 worker | [2026-11-23-mockup-unified-shell.md](2026-11-23-mockup-unified-shell.md) |
 | 2026-11-23 | Mockup: Thông báo chuyển vào phần Tài khoản (bỏ chuông ở thẻ Chào) | 🔄 worker | [2026-11-23-mockup-notifications-in-account.md](2026-11-23-mockup-notifications-in-account.md) |
 | 2026-11-23 | Mockup: bố cục khung chat Gia sư AI theo ảnh owner (bỏ avatar, bong bóng rộng, lề thẳng) | 🔄 worker | [2026-11-23-mockup-tutor-layout.md](2026-11-23-mockup-tutor-layout.md) |
 | 2026-11-23 | Mockup chạy như app thật + dữ liệu thật (5 plan: bộ máy · dữ liệu · học · luyện · review chéo); personal + miichi | 🔄 đợt 1 xong (engine, data); đợt 2 xong; verify 🔄 → sửa lỗi → chụp ảnh + so web thật (chờ trên panel) | [fixes](2026-11-23-mockup-real-fixes.md) · [final-shots](2026-11-23-mockup-real-final-shots.md) · [gap-analysis](2026-11-23-mockup-real-gap-analysis.md) · [unify](2026-11-23-mockup-real-unify.md) · [engine](2026-11-23-mockup-real-engine.md) · [data](2026-11-23-mockup-real-data.md) · [learn](2026-11-23-mockup-real-learn.md) · [practice](2026-11-23-mockup-real-practice.md) · [verify](2026-11-23-mockup-real-verify.md) |
