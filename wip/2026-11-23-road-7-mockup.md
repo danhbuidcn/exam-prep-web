@@ -1,13 +1,13 @@
 # Lộ trình 0 → 7.0: giao diện tối giản trong mockup
 
-Nhánh: mockup/real
-Phụ thuộc: 2026-11-23-road-7-curriculum.md
+Nhánh: road/seven
+Phụ thuộc: 2026-11-23-road-7-curriculum.md, 2026-11-23-vocab-full-verify.md
 
 ## Input
 Owner (2026-11-23): "giao diện tối giản, dễ thao tác". Tự làm, không hỏi lại.
 
 ## Context
-- Mockup duy nhất ở `docs/specs/design/demo` (nhánh `mockup/real` đã merge vào `main` trước khi chạy plan này). Dữ liệu = `content/road/curriculum.json` (do [curriculum](2026-11-23-road-7-curriculum.md) tạo) nạp qua `A.loadData('road')` (thêm `tools/build-demo-data.mjs road`).
+- Mockup duy nhất ở `docs/specs/design/demo` (nhánh `mockup/real` và `content/vocab-full` đã merge vào `main` trước khi plan này chạy; branch riêng `road/seven`). Dữ liệu = `content/road/curriculum.json` (do [curriculum](2026-11-23-road-7-curriculum.md) tạo) nạp qua `A.loadData('road')` (thêm `tools/build-demo-data.mjs road`).
 - Nguyên tắc tối giản (đề xuất Claude): mở app vào **một màn "Hôm nay"** duy nhất: tiêu đề "Ngày 37 · <tên bài>", danh sách ≤ 3 mục (tên + số phút), **một nút lớn "Bắt đầu"** cho mục kế tiếp; xong hết → "Hôm nay đã xong" + chuỗi ngày, không thêm lựa chọn. Bên dưới, 1 dải nhỏ "Tuần này" (7 chấm: xong/hôm nay/sắp tới). **Lộ trình** là màn thứ hai: chỉ danh sách theo tuần, cuộn dọc; bấm tuần mở các ngày; ngày đã xong đánh dấu; ngày sau khoá mờ, không có menu lọc/tab phụ. Bỏ mọi thẻ/số liệu không giúp trả lời "hôm nay làm gì" khỏi màn này (XP, huy hiệu chuyển sang Thống kê).
 - Giữ đúng khung trang/token/3 cỡ × sáng-tối đã thống nhất; chạm ≥ 44px; mọi nút làm theo engine (`progress.done`), từ màn làm bài quay về "Hôm nay" và mục tự tick. Ngày kế tiếp mở khi "Sang ngày mai" (dev) hoặc khi xong mục bắt buộc (không mở trước ngày).
 - Màn khảo sát đầu vào quyết định ngày bắt đầu (người đã vững bỏ tầng Tiền IELTS/Nền tảng): hiển thị rõ "Bắt đầu từ ngày X vì…" 1 dòng.
