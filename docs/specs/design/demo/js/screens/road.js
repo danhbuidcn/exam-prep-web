@@ -118,7 +118,35 @@
   };
   var BANDS = { l: '5.5', r: '5.0', w: '4.5', s: '5.0' };
 
-  function scnOf(q) { return SC[q.s] ? q.s : 'mid'; }
+  // ── Kịch bản "live" (mặc định): đường dựng từ khảo sát + tiến độ thật trong engine (A.engine.progress, kind 'road') ──
+  // Mục xong = progress.isDone('road', <id mục>). Chặng bắt đầu suy ra từ band tự khai ở khảo sát (s1-account:survey.current).
+  SC.live = { unit: 1, cur: 0, placement: true, band: null, streak: 0, today: 0, prog: [] };
+  function eng() { return EP.engine; }
+  function survey() { try { return JSON.parse(localStorage.getItem('ep-demo:s1-account:survey')) || null; } catch (e) { return null; } }
+  function selfBand() { var s = survey(), n = s && s.current ? parseFloat(s.current) : NaN; return n >= 4 ? n : null; }
+  // Band tự khai → chặng bắt đầu: < 4.0 hoặc không nhớ = chặng 1; 4.0 → 3; 4.5 → 7; 5.0 → 13 (sau Mốc 1); 5.5 → 21; 6.0 → 29 (sau Mốc 2); ≥ 6.5 → 38
+  function startUnit() { var b = selfBand(); return b == null ? 1 : b >= 6.5 ? 38 : b >= 6 ? 29 : b >= 5.5 ? 21 : b >= 5 ? 13 : b >= 4.5 ? 7 : 3; }
+  function roadDone(id) { return eng().progress.isDone('road', id); }
+  function refreshLive() {
+    var E = eng(), st = startUnit(), b = selfBand(), placement = st === 1 && b == null && !live('live').skip.diag && !roadDone('diag'), unit = UNITS;
+    for (var u = st; u <= UNITS; u++) {
+      var full = stepsOf(u, 'live').every(function (s) { return s.items.every(function (n) { return roadDone(n.id); }); });
+      if (u === st && placement) full = false;
+      if (!full) { unit = u; break; }
+    }
+    var recs = E.progress.list().filter(function (r) { return r.date === E.today(); }).length, met = recs > 0;
+    var band = b != null ? b.toFixed(1) : roadDone('diag') ? '5.0' : null;
+    Object.assign(SC.live, { unit: unit, cur: 0, placement: placement, band: band, streak: E.streak() - (met ? 1 : 0), today: recs, prog: [] });
+    return SC.live;
+  }
+  // Cho màn khác (Tổng quan, Thống kê): mô hình đường live hiện tại
+  function liveModel(q) { return model('live', q || {}); }
+  // Đường dẫn bài thật của 1 mục: phân hệ đăng ký EP.real[kind] = function (A, n) → path (hoặc null = dùng bài rút gọn)
+  function hrefOf(n, A) { var f = EP.real && EP.real[n.kind], p = f ? f(A, n) : null; return p || K[n.kind].href; }
+  // XP của mục khi phân hệ chưa tự cộng (bài rút gọn của plan 4/5); từ vựng, ngữ pháp tự cộng nên node = 0
+  var OWN_XP = { vocab_new: 1, vocab_review: 1, grammar: 1, grammar_check: 1, collocation: 1 };
+
+  function scnOf(q) { return q.s && SC[q.s] ? q.s : 'live'; }
   function isR(u) { return u === 'R'; }
   function tierKey(u) { return isR(u) ? 'rev' : u <= 2 ? 'pre' : u <= 12 ? 'found' : u <= 28 ? 'fmt' : 'acc'; }
   function tierOf(u) { return { pre: 'Tiền IELTS', found: 'Nền tảng', fmt: 'Định dạng', acc: 'Chính xác', rev: 'Ôn luyện' }[tierKey(u)]; }
@@ -196,15 +224,18 @@
     return s;
   }
   function model(scn, q) {
+    var isL = scn === 'live';
+    if (isL) refreshLive();
     var c = SC[scn], lv = live(scn), fresh = 0;
     var steps = stepsOf(c.unit, scn).map(function (s) {
       s.items.forEach(function (n, j) {
+        if (isL) { n.done = roadDone(n.id) || q.just === n.id; if (q.just === n.id && !roadDone(n.id)) fresh++; return; }
         n.done = s.i < c.cur || (s.i === c.cur && c.prog[j] === 1);
         if (!n.done && (lv.done[n.id] || q.just === n.id)) { n.done = true; fresh++; }
       });
       if (c.placement && s.i === 0 && !lv.skip.diag) {
-        var dg = { id: 'diag', kind: 'diagnostic', minutes: 10, detail: 'Đọc + Nghe · tự đổi độ khó', done: !!lv.done.diag || q.just === 'diag', step: 0 };
-        if (q.just === 'diag' && !lv.done.diag) fresh++;
+        var dg = { id: 'diag', kind: 'diagnostic', minutes: 10, detail: 'Đọc + Nghe · tự đổi độ khó', done: isL ? roadDone('diag') || q.just === 'diag' : !!lv.done.diag || q.just === 'diag', step: 0 };
+        if (q.just === 'diag' && !(isL ? roadDone('diag') : lv.done.diag)) fresh++;
         s.items.unshift(dg);
       }
       return finish(s);
@@ -613,7 +644,7 @@
     if (a === 'cur') { ui.sheet = null; return A.render(); }
     if (a === 'msclose') { ui.msClosed = true; return A.render(); }
     if (a === 'close') { ui.sheet = null; A.render(); var back = A.$('.road-un[data-id="' + id + '"]', A.frame); if (back) back.focus(); return; }
-    if (a === 'start') { ui.sheet = null; var n2 = findItem(model(scn, q), id); return A.go(withQ(K[n2.kind].href, q, { from: 'road', node: id, s: q.s, rm: q.rm })); }
+    if (a === 'start') { ui.sheet = null; var n2 = findItem(model(scn, q), id); return A.go(withQ(hrefOf(n2, A), q, { from: 'road', node: id, s: q.s, rm: q.rm })); }
     if (a === 'wstart') { var w = weekItem(q, id); return A.go(withQ(K[w.kind].href, q, { from: 'road', node: id, s: q.s, today: q.today })); }
     if (a === 'wday') { return A.go(withQ('/ielts/plan/week', q, { s: q.s, today: q.today, day: el.dataset.d })); }
     if (a === 'skip') { lv.skip[id] = 1; saveL(); A.render(); return A.toast('Đã bỏ qua Kiểm tra đầu vào', 'Làm sau ở tab Đề thi thử', 'skip'); }
@@ -629,7 +660,13 @@
     if (a === 'finish') {
       if (q.from !== 'road') return A.go('/ielts/dashboard');
       if (/^w/.test(q.node || '')) { var wf = weekItem(q, q.node); live(scn).wdone[q.node] = 1; saveL(); return A.go(withQ('/ielts/plan/week', q, { s: q.s, today: q.today, day: wf && wf.day })); }
-      var was = findItem(model(scn, {}), q.node); live(scn).done[q.node] = 1; saveL();
+      var was = findItem(model(scn, {}), q.node);
+      if (scn === 'live') {
+        var E = eng(), fresh = !E.progress.isDone('road', q.node);
+        E.progress.done('road', q.node, { xp: was && !OWN_XP[was.kind] ? Math.max(5, Math.round(was.minutes / 2)) : 0 });
+        return A.go(withQ('/ielts/plan', q, fresh ? { s: q.s, rm: q.rm, just: q.node } : keep));
+      }
+      live(scn).done[q.node] = 1; saveL();
       return A.go(withQ('/ielts/plan', q, was && was.done ? keep : { s: q.s, rm: q.rm, just: q.node }));
     }
   }
@@ -640,7 +677,7 @@
   // Bấm link "‹ Lộ trình" (thẻ <a>) cũng đi qua act để giữ kịch bản
   document.addEventListener('click', function (ev) { var a = ev.target.closest('a[data-act^="r:"]'); if (a) ev.preventDefault(); }, true);
 
-  function streak(r) { return r.parts[1] === 'plan' ? model(scnOf(r.q), r.q).streak : null; }
+  function streak(r) { return r.parts[1] === 'plan' && scnOf(r.q) !== 'live' ? model(scnOf(r.q), r.q).streak : null; }
   var SCREENS = [
     ['#/ielts/plan?s=new', '1 · Người mới: Bước 1'],
     ['#/ielts/plan?s=mid', '2 · Giữa chặng: Bước 24 đang làm'],
@@ -663,5 +700,5 @@
   EP.register({ id: 'road', prefix: 'r', sprint: 'S5', title: 'Đường học', screens: SCREENS, streak: streak, route: route, after: after, act: act,
     reset: function () { L = {}; saveL(); ui.sheet = null; } });
   // Cho s5-tiers.js (kết quả Kiểm tra mốc) và s4-short-writing.js dùng chung dữ liệu kịch bản
-  EP.road = { resultGoal: resultGoal, MS: MS, SC: SC, GR: GR, GRS: GRS, QT: QT, qtName: qtName, focusOf: focusOf };
+  EP.road = { live: liveModel, startUnit: startUnit, stepName: stepName, nodeTitle: nodeTitle, hrefOf: hrefOf, resultGoal: resultGoal, MS: MS, SC: SC, GR: GR, GRS: GRS, QT: QT, qtName: qtName, focusOf: focusOf };
 })();
