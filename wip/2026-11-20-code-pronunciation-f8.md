@@ -48,10 +48,31 @@ Owner (2026-11-20): code luôn sau mockup. Spec + mockup đã chốt: [F8](../do
 
 ## Mục: Nội dung chặng 1–3
 Phụ thuộc: Code F8
+
+### Plan chi tiết (worker đọc code xong, 2026-11-23)
+- Số bước + tên bước theo mockup `s6-pron.js`: chặng 1 = 9 bước, chặng 2 = 10, chặng 3 = 6. Bước 1 = Ôn tập (`review`, không thẻ, không câu: server ghép từ sổ lỗi / Kiểm tra chặng trước), bước cuối = Kiểm tra chặng (10 câu, không thẻ).
+- Dạng bài: chặng 1 `ipa-word` (chọn + gõ), `word-ipa`, `hear-ipa`; chặng 2 `pair`, `hear-ipa`, `count` (cụm phụ âm), `say`; chặng 3 `sort`, `hear-ipa`, `word-ipa`, `ipa-word`, `say`.
+- Audio: đọc từ chữ; chữ đọc 2 kiểu (live, desert) dùng `say_ipa`. Chỉ thêm file JSON + mp3, không sửa code.
+
+- [x] Đọc code + định dạng chặng 0, chốt plan chi tiết (trên)
+- [ ] `unit-1.json`, `unit-2.json`, `unit-3.json`; `node content/scripts/check-pronunciation.mjs` xanh; test core (`pronunciation.test.ts`: mọi câu tự chấm đúng) xanh
+- [ ] Audio: `scripts/gen-pronunciation-audio.sh` → mp3 mới; `check-pronunciation.mjs --audio` xanh; nghe thử vài file (kiểm độ dài / phiên âm)
+- [ ] Seed local `node content/scripts/seed-pronunciation.mjs` chạy được; API trả bước chặng 1–3
 - [ ] Viết nội dung + audio chặng 1 (Đọc IPA, 44 âm dễ → khó với người Việt), 2 (cặp âm dễ nhầm, âm cuối, cụm phụ âm), 3 (đuôi -s/-es, -ed) theo định dạng của chặng 0; script kiểm tra xanh; seed local chạy được
 
 ## Mục: Nội dung chặng 4–7
 Phụ thuộc: Code F8
 - [ ] Viết nội dung + audio chặng 4 (1 chữ nhiều cách đọc: thì, từ loại, nghĩa), 5 (đồng âm khác chữ), 6 (trọng âm), 7 (âm trong câu); audio chặng 4 sinh từ phiên âm và nghe kiểm; script kiểm tra xanh; seed local chạy được
+
+### Plan chi tiết (worker đọc code xong, 2026-11-23)
+- Mỗi chặng 7 bước như mockup: 1 Ôn tập (không câu, server ghép) · 5 bài học (tên bước theo mockup `s6-pron.js`) · 1 Kiểm tra chặng 10 câu.
+- Audio: câu/ví dụ có từ đọc nhiều cách (read, record, tear…) dùng `say_ipa`; chặng 7 câu `weak` dùng `say_ipa` có dạng yếu (/kən/, /tə/) để audio nói đúng kiểu nói liền; ngữ điệu dùng `say` có dấu ?.
+- `say` (Đọc to) tối đa 1 câu/bài học vì máy local chưa có whisper.
+- [x] Đọc code (định dạng, chấm, giao diện, script audio/seed) + mockup chặng 4–7
+- [ ] Viết `unit-4..7.json` (4 agent song song, mỗi agent 1 file), `check-pronunciation.mjs` xanh
+- [ ] Soát IPA + nội dung từng chặng
+- [ ] Sinh audio Kokoro, `check-pronunciation.mjs --audio` xanh
+- [ ] Nghe kiểm: faster-whisper small (model đã có ở `~/.cache/huggingface`) chép lại audio chặng 4 + câu chặng 5, 7
+- [ ] Seed local + test core/web phát âm
 
 ## Kết quả
