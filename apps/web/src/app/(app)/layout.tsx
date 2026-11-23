@@ -12,6 +12,7 @@ import { SubHead } from "@/components/shell/sub-head";
 import { GroupTabs } from "@/components/shell/group-tabs";
 import { TopBar } from "@/components/shell/top-bar";
 import { levelFromXp } from "@exam-prep/core";
+import { TutorFab } from "@/components/tutor/tutor-fab";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           notifications={notifications}
         />
       </aside>
+      <TutorFab program={program} locale={locale} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
           streak={progress.streak}

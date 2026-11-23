@@ -1,0 +1,22 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Sparkles } from "lucide-react";
+import { t, type Locale } from "@/lib/i18n";
+
+/** Round button bottom right on every app page, linking to the tutor. Hidden on the tutor page itself. */
+export function TutorFab({ program, locale }: { program: string; locale: Locale }) {
+  const href = `/${program}/tutor`;
+  const pathname = usePathname();
+  if (pathname === href || pathname.startsWith(`${href}/`)) return null;
+  return (
+    <Link
+      href={href}
+      aria-label={t(locale, "s6.tutor.fab")}
+      className="fixed bottom-20 right-4 z-30 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-primary/80 lg:bottom-6 lg:right-6"
+    >
+      <Sparkles className="size-6" aria-hidden />
+    </Link>
+  );
+}
