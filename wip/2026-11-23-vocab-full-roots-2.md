@@ -22,7 +22,7 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - Kết quả: 30 nhóm / 208 từ (A2 9 · B1 29 · B2 39 · C1 131); chưa từ nào có mục từ. 7 từ không chứa dạng gốc nào trong `forms` (validator báo lỗi "no root part"): register, eligible, relief, lunar, matter, measure, measurement → thêm dạng đổi vào `forms` của 6 gốc trong `plan-full.jsonl` + `spec/roots.txt` (gest +gist, lect +lig, lev +lief, luc +lun, mater +matter, mens +meas). Sửa tay đúng 6 mảng `forms`, KHÔNG chạy lại `build-plan-full.mjs` (chạy lại sẽ dựng lại plan-v3 theo nhóm đã viết). `validate.mjs plan-full` 0 lỗi.
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-2-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
   - [x] roots-2-01: fus · geo · gest · grat · greg · her (41 từ) — `validate.mjs roots-2-01` 0 lỗi 0 cảnh báo
-  - [ ] roots-2-02: hydr · jud · junct · lab · later · lect (40 từ)
+  - [x] roots-2-02: hydr · jud · junct · lab · later · lect (40 từ) — `validate.mjs roots-2-02` 0 lỗi 0 cảnh báo
   - [ ] roots-2-03: lev · lit · loc · luc · magn · mater (44 từ)
   - [ ] roots-2-04: medi · mens · ment · min · mut · nav (40 từ)
   - [ ] roots-2-05: neg · nomin · numer · oper · or · ord (43 từ)
