@@ -104,7 +104,7 @@
     // ── Điểm ──
     var score = {
       band: function (kind, raw, total) {
-        if (kind === 'writing' || kind === 'speaking') {      // raw = mảng 4 tiêu chí (hoặc số), làm tròn 0.5
+        if (kind === 'writing' || kind === 'speaking') {      // band 1 task / 1 lượt Nói: raw = mảng 4 tiêu chí (hoặc số), làm tròn 0.5
           var a = Array.isArray(raw) ? raw : [raw];
           return round05(a.reduce(function (s, x) { return s + x; }, 0) / a.length);
         }
@@ -114,6 +114,8 @@
         for (var i = 0; i < tb.length; i++) if (r >= tb[i][0]) return tb[i][1];
         return 0;
       },
+      // Band Viết cả đề như web (writingTestBand): Task 2 tính gấp đôi, làm tròn 0.5
+      writingTest: function (t1, t2) { return round05((t1 + 2 * t2) / 3 + 1e-9); },
       overall: function (parts) {                              // trung bình 4 kỹ năng, làm tròn 0.5 (xuống nếu .25)
         var a = parts.filter(function (x) { return x != null; }); if (!a.length) return null;
         return round05(a.reduce(function (s, x) { return s + x; }, 0) / a.length + 1e-9);

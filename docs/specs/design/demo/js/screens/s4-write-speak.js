@@ -1143,7 +1143,7 @@
     Promise.all(jobs).then(function (fbs) {
       var cur = subs(), s = cur.filter(function (x) { return x.id === id; })[0]; if (!s) return;
       s.fb = {}; tasks.forEach(function (t, i) { s.fb[t] = fbs[i]; });
-      s.band = whole ? Math.round((fbs[0].band + 2 * fbs[1].band) / 3 * 2) / 2 : fbs[0].band;
+      s.band = whole ? A.engine.score.writingTest(fbs[0].band, fbs[1].band) : fbs[0].band;
       s.state = 'done'; saveSubs(cur);
       var res = A.engine.progress.done('writing', testId + ':' + tasks.join(''), { score: s.band, xp: whole ? 30 : 20 });
       s.xp = res.xp; saveSubs(cur);

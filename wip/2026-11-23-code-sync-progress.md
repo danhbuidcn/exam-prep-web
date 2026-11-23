@@ -17,6 +17,7 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (3 d
   - `submitAttempt` (Nghe/Đọc), `submitWriting`, `finishSpeaking` (đề, không phải Impromptu) dùng `awardXpOnce` với ref theo đề: `test:<đề>` / `test:<đề>#<phần>`
   - Test: unit cho `awardXpOnce` + ref; sửa test tích hợp `attempts.int.test.ts` (tra XP theo ref mới, thêm ca làm lại không cộng)
   - Kết quả: kiểm thấy **có lệch** (Nghe/Đọc/Viết/Nói theo đề cộng lại mỗi lượt) → đã sửa. Hàm mới `testXpRef` ở [service.ts](../packages/core/src/progress/service.ts). Bỏ `xpForAttempt` (trùng bảng `XP`, không ai gọi). Test: unit 5/5 (`service.unit.test.ts`), tích hợp `attempts.int.test.ts` + `ws.int.test.ts` 16/16 trên Supabase local (ca mới: luyện lại cùng phần 0 XP, phần khác vẫn +10; Viết/Nói làm lại cùng đề 0 XP).
-- [ ] Đổi band Viết ở `engine.js` + test `engine.test.mjs` + spec s4 sang công thức Task1/Task2: thêm `score.writingTest(t1, t2)`, `s4-write-speak.js` gọi hàm này thay công thức viết tay
+- [x] Đổi band Viết ở `engine.js` + test `engine.test.mjs` + spec s4 sang công thức Task1/Task2: thêm `score.writingTest(t1, t2)`, `s4-write-speak.js` gọi hàm này thay công thức viết tay
+  - Kết quả: [engine.js](../docs/specs/design/demo/js/engine.js) có `score.writingTest` (làm tròn như web); `node tools/engine.test.mjs` 10/10 (ca mới 5 phép tính); `node tools/demo-flow-write-speak.mjs --no-shots` all good; spec [s4-write-speak.md](../docs/specs/design/screens/s4-write-speak.md) ghi công thức 1 task / cả đề + XP làm lại không cộng.
 - [ ] Ghi vào spec s2/s4 rằng band dưới hàng thấp nhất hiển thị "≤ band" (web) để mockup không lệch
 - [ ] `npm test`, `tsc`, `lint`, `node tools/engine.test.mjs` xanh

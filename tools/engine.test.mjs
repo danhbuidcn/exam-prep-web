@@ -57,6 +57,14 @@ t("score.band tables", () => {
   assert.equal(e.score.band("writing", [6, 6.5, 6, 6]), 6); assert.equal(e.score.band("speaking", [7, 6.5, 6.5, 7]), 7);
   assert.equal(e.score.overall([6.5, 6.5, 6, 6]), 6.5); assert.equal(e.score.overall([6.5, 6, 6, 6]), 6);
 });
+t("score.writingTest: Task 2 counts twice, rounded to 0.5 like the web", () => {
+  const e = mk();
+  assert.equal(e.score.writingTest(6, 7), 6.5);                  // 20/3 = 6.67
+  assert.equal(e.score.writingTest(6, 6.5), 6.5);                // 19/3 = 6.33 → 6.5
+  assert.equal(e.score.writingTest(7, 6), 6.5);                  // 19/3 = 6.33 → 6.5
+  assert.equal(e.score.writingTest(5.5, 6), 6);                  // 17.5/3 = 5.83 → 6
+  assert.equal(e.score.writingTest(6.5, 6.5), 6.5);
+});
 t("ai.feedback is deterministic per text", async () => {
   const e = mk();
   const a = await e.ai.feedback("writing", "Some essay text here."), b = await e.ai.feedback("writing", "Some essay text here.");
