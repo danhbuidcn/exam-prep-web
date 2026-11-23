@@ -2,12 +2,12 @@
    Màn: Lộ trình sẵn sàng (F1) · Kiểm tra đầu vào Đọc+Nghe (F2) và Viết+Nói (F3) · Tổng quan (F8, F5, F4) · Thông báo (F9) · Thống kê (F10, F7).
    Route (đều dưới #/ielts): onboarding/ready · diagnostic[?step=run|result] · diagnostic/sw[/run|/result] · dashboard · dashboard/notifications · stats.
    Tham số demo: s=new|mid|done|stepdone (kịch bản, như Đường học) · f=ok|ambitious|very (khả thi) · n=<testlet 1–6> · pick=1 · err=audio|plan|chart ·
-   load=1 · sug=baseline|four|remind|foundation|none · bell=1 · dlg=band · r=week|month|3m|6m|all|empty · notify=empty|err · perm=ask|blocked|granted.
+   load=1 · sug=baseline|four|remind|foundation|none · bell=1 (mở hộp thông báo ở khối tài khoản) · acct=1 (mở menu tài khoản) · dlg=band · r=week|month|3m|6m|all|empty · notify=empty|err · perm=ask|blocked|granted.
    Mọi class CSS bắt đầu bằng "s5-" (css/s5-plan-stats.css). Dữ liệu mẫu riêng nằm trong file này. */
 (function () {
   'use strict';
   var ID = 's5-plan-stats';
-  var ui = { hash: null, bell: false, open: {}, dlgDone: false, rec: null, play: false };
+  var ui = { hash: null, open: {}, dlgDone: false, rec: null, play: false };
 
   // ── Dữ liệu mẫu ──
   var GOAL = '7.0';
@@ -294,24 +294,24 @@
       '<a class="lnk s5-lk" href="' + href('/ielts/plan', q) + '">Mở Lộ trình ' + ic('chev', 16) + '</a>', { cls: 's5-plan', right: right });
   }
   function greetCard(m, q, A) {
-    refreshNotes(A, m); var unread = A.store(ID).get('read', false) ? 0 : NOTES.filter(function (n) { return n.u; }).length;
-    var bell = '<button type="button" class="s5-bellb" data-act="s5:bell" aria-label="Thông báo' + (unread ? ', ' + unread + ' chưa đọc' : '') + '" aria-expanded="' + ui.bell + '">' + ic('bell', 22) + (unread ? '<i class="s5-badge">' + unread + '</i>' : '') + '</button>';
     var band = m.c.band ? '<b class="s5-tl-v">' + m.c.band + ' <span>→ ' + GOAL + '</span></b><small>Band dự đoán · ước tính</small>' : '<b class="s5-tl-v">— <span>→ ' + GOAL + '</span></b><small>Chưa có band</small>';
     var body = q.load ? A.ui.loading() :
       '<div class="s5-tiles"><div class="s5-tile fl">' + ic('flame', 24) + '<div><b class="s5-tl-v">' + m.streak + ' ngày</b><small>' + (m.met ? 'Hôm nay đã đạt' : 'Chuỗi ngày') + '</small></div></div>' +
       '<button type="button" class="s5-tile bd" data-act="s5:band" aria-label="Xem band dự đoán">' + ic('target', 24) + '<div>' + band + '</div></button></div>';
-    return '<section class="card s5-c s5-greet"><div class="s5-gh"><div><h2>Chào ' + esc(A.S.user.name || 'bạn') + '</h2><p class="desc">' + todayLine(A) + '</p></div>' + bell + '</div>' + body + (ui.bell ? bellPop(q, A) : '') + '</section>';
+    return '<section class="card s5-c s5-greet"><div class="s5-gh"><div><h2>Chào ' + esc(A.S.user.name || 'bạn') + '</h2><p class="desc">' + todayLine(A) + '</p></div></div>' + body + '</section>';
   }
   var NOTES = [];   // dựng lại từ tiến độ thật mỗi lần vẽ (refreshNotes)
   function noteLi(n, read) {
     var u = n.u && !read;
     return '<li><a class="s5-nt' + (u ? ' s5-unread' : '') + '" href="#' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
   }
-  function bellPop(q, A) {
-    var read = A.store(ID).get('read', false);
-    return '<div class="s5-pop" role="dialog" aria-label="Thông báo mới nhất"><div class="s5-pop-h"><b>Thông báo</b><button type="button" class="lnkbtn strong" data-act="s5:readall">Đánh dấu đã đọc</button></div>' +
+  // Hộp thông báo: khung app (js/app.js) đặt ở khối tài khoản; phân hệ chỉ đưa số chưa đọc + nội dung
+  function notifs(A) {
+    refreshNotes(A, planModel({}, A));
+    var read = A.store(ID).get('read', false), unread = read ? 0 : NOTES.filter(function (n) { return n.u; }).length;
+    return { unread: unread, html: '<div class="s5-pop-h"><b>Thông báo</b><button type="button" class="lnkbtn strong" data-act="s5:readall">Đánh dấu đã đọc</button></div>' +
       '<ul class="s5-nl">' + NOTES.slice(0, 4).map(function (n) { return noteLi(n, read); }).join('') + '</ul>' +
-      '<a class="lnk s5-pop-f" href="#/ielts/dashboard/notifications">Xem tất cả ' + ic('chev', 16) + '</a></div>';
+      '<a class="lnk s5-pop-f" href="#/ielts/dashboard/notifications">Xem tất cả ' + ic('chev', 16) + '</a>' };
   }
   function suggest(m, q, A) {
     if (q.load) return '<section class="card s5-c s5-sug">' + '<div class="s5-cb">' + A.ui.loading() + '</div></section>';
@@ -553,7 +553,7 @@
   function route(p, q, A) {
     if (p[0] !== 'ielts') return null;
     syncGoal();
-    if (location.hash !== ui.hash) { ui.hash = location.hash; ui.bell = !!q.bell; ui.open = {}; ui.dlgDone = false; ui.rec = null; ui.play = false; }
+    if (location.hash !== ui.hash) { ui.hash = location.hash; ui.open = {}; ui.dlgDone = false; ui.rec = null; ui.play = false; }
     var s = p[1];
     if (s === 'onboarding' && p[2] === 'ready') return { active: 'plan', html: ready(q, A) };
     if (s === 'diagnostic') {
@@ -580,8 +580,7 @@
   function act(a, el, A) {
     var q = A.parse().q, st = A.store(ID), path = A.parse().path;
     if (a === 'more') { ui.open[el.dataset.id] = !ui.open[el.dataset.id]; return A.render(); }
-    if (a === 'bell') { ui.bell = !ui.bell; return A.render(); }
-    if (a === 'readall') { st.set('read', true); ui.bell = false; A.render(); return A.toast('Đã đánh dấu đã đọc'); }
+    if (a === 'readall') { st.set('read', true); A.render(); return A.toast('Đã đánh dấu đã đọc'); }
     if (a === 'band') return A.openDialog({ title: 'Band dự đoán', body: bandDialog(q, A), closeLabel: 'Đóng' });
     if (a === 'later') { var h = st.get('later', {}); h[el.dataset.k] = 1; st.set('later', h); A.render(); return A.toast('Sẽ nhắc lại sau 7 ngày'); }
     if (a === 'retry') { return A.go(path + (q.s ? '?s=' + q.s : '')); }
@@ -639,7 +638,8 @@
     ['#/ielts/dashboard?sug=foundation', '4d · Tổng quan: tầng Tiền IELTS'],
     ['#/ielts/dashboard?err=plan', '4e · Tổng quan: khối kế hoạch lỗi'],
     ['#/ielts/dashboard?load=1', '4f · Tổng quan: đang tải'],
-    ['#/ielts/dashboard?bell=1', '4g · Chuông thông báo'],
+    ['#/ielts/dashboard?acct=1', '4g · Menu tài khoản (có Thông báo)'],
+    ['#/ielts/dashboard?bell=1', '4g2 · Hộp thông báo mở từ tài khoản'],
     ['#/ielts/dashboard?dlg=band', '4h · Band dự đoán'],
     ['#/ielts/dashboard/notifications', '5 · Thông báo'],
     ['#/ielts/dashboard/notifications?perm=blocked', '5a · Thông báo: trình duyệt chặn'],
@@ -653,7 +653,7 @@
     ['#/ielts/stats?load=1', '6e · Thống kê: đang tải']
   ];
   EP.register({
-    id: ID, prefix: 's5', sprint: 'S5', title: 'Kế hoạch & Thống kê', screens: SCREENS, route: route, act: act, overlay: overlay, after: after,
-    reset: function () { ui.bell = false; ui.open = {}; }
+    id: ID, prefix: 's5', sprint: 'S5', title: 'Kế hoạch & Thống kê', screens: SCREENS, route: route, act: act, overlay: overlay, after: after, notifs: notifs,
+    reset: function () { ui.open = {}; }
   });
 })();
