@@ -17,8 +17,10 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Ví dụ ở mức người học IELTS 6.0–7.5, tự nhiên.
 
 ## Plan
-- [ ] Đọc định dạng, phần `cov-1` của plan-v3, lô mẫu
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-1-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Đọc định dạng, phần `cov-1` của plan-v3, lô mẫu → gom lại 782 từ thành 114 nhóm có chủ đề thật, chia 17 lô: [cov-1-groups.md](../content/vocab/batches/cov-1-groups.md); brief từng lô `content/vocab/batches/cov-1-NN.md` (IPA Wiktionary + bảng nhóm cố định)
+- [ ] Viết theo lô ≤ 50 từ, mỗi lô `validate.mjs cov-1-NN` xanh rồi commit ngay (agent con viết, tối đa 6 lô song song)
+  - [ ] cov-1-01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08 · [ ] 09
+  - [ ] cov-1-10 · [ ] 11 · [ ] 12 · [ ] 13 · [ ] 14 · [ ] 15 · [ ] 16 · [ ] 17
 - [ ] Tự đọc lại ngẫu nhiên 10%; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
 ## Kết quả
