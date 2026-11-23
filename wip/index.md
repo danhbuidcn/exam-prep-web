@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-23 | Gộp 1 DB trên Cloud (PROD) + release tổng: push, deploy | ⏳ chờ single-db, từ vựng đầy đủ, lộ trình 7.0 | [single-db-cloud](2026-11-23-single-db-cloud.md) · [release-all](2026-11-23-release-all.md) |
 | 2026-11-23 | Gộp 2 project Supabase thành 1 DB (user < 10) | 🔄 worker personal | [single-db](2026-11-23-single-db.md) |
 | 2026-11-23 | Lộ trình 0→7.0 từng ngày + UI tối giản (curriculum → mockup → code) | ⏳ chờ vocab-full-scope | [curriculum](2026-11-23-road-7-curriculum.md) · [mockup](2026-11-23-road-7-mockup.md) · [code](2026-11-23-road-7-code.md) |
 | 2026-11-23 | Từ vựng + gốc từ đầy đủ để đạt 7.0 (≥150 gốc, phủ AWL + từ trong đề thật) | 🔄 scope → 4 roots + 4 cov → verify | [scope](2026-11-23-vocab-full-scope.md) · roots [1](2026-11-23-vocab-full-roots-1.md) [2](2026-11-23-vocab-full-roots-2.md) [3](2026-11-23-vocab-full-roots-3.md) [4](2026-11-23-vocab-full-roots-4.md) · cov [1](2026-11-23-vocab-full-cov-1.md) [2](2026-11-23-vocab-full-cov-2.md) [3](2026-11-23-vocab-full-cov-3.md) [4](2026-11-23-vocab-full-cov-4.md) · [verify](2026-11-23-vocab-full-verify.md) |
