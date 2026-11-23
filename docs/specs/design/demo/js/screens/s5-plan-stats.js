@@ -108,7 +108,7 @@
       return '<li class="s5-un"><small>Chặng ' + (i + 1) + '</small><b>' + t + '</b>' + EP.ui.chip(i < 2 ? 'Tiền IELTS' : 'Nền tảng', i < 2 ? 'sk-l' : '') + '</li>';
     }).join('') + '<li class="s5-un more"><b>+41 chặng</b><small>tới Band ' + GOAL + '</small></li>';
     return '<div class="page s5-page s5-ready">' +
-      '<div class="s5-hero"><span class="s5-heroic">' + ic('party', 28) + '</span><h1>Lộ trình lên Band ' + GOAL + ' của An đã sẵn sàng!</h1></div>' +
+      '<div class="s5-hero"><span class="s5-heroic">' + ic('party', 28) + '</span><h1>Lộ trình lên Band ' + GOAL + ' của ' + esc(A.S.user.name || 'bạn') + ' đã sẵn sàng!</h1></div>' +
       card('Hành trình', journey() + msHtml +
         '<div class="s5-feas"><span class="chip ' + f.cls + '">' + f.label + '</span><span>Cần ~' + f.need + ' giờ · bạn có ~' + f.have + ' giờ với ' + f.mins + ' phút/ngày</span></div>' +
         (f.ratio < 1 ? EP.ui.note(f.ratio < 0.5 ? 'Với ' + f.mins + ' phút mỗi ngày, bạn khó chạm mục tiêu đúng hạn. Tăng thời gian học hoặc dời mục tiêu ở Cài đặt.' : 'Hơi gấp so với thời gian bạn có. Thêm vài phút mỗi ngày sẽ nhẹ hơn.', 'warn') : '') +
@@ -599,7 +599,7 @@
     if (a === 'dagain') { st.set('pick', {}); return A.go(dlinkPath({}, q)); }
     if (a === 'dretry') return A.go(dlinkPath({ step: 'run', n: q.n }, q));
     if (a === 'play') { ui.play = !ui.play; return A.render(); }
-    if (a === 'update') { A.toast('Đã cập nhật lộ trình', 'Band khởi đầu 5.0'); return A.go('/ielts/plan'); }
+    if (a === 'update') { A.engine.progress.done('road', 'diag', { xp: 10, score: 5 }); A.toast('Đã cập nhật lộ trình', 'Band khởi đầu 5.0'); return A.go('/ielts/plan'); }
     if (a === 'wsubmit') { return A.go('/ielts/diagnostic/sw/run?part=s&p=1'); }
     if (a === 'rec') { var r = ui.rec || q.rec || 'idle'; ui.rec = r === 'idle' || r === 'silent' ? 'on' : r === 'on' ? 'done' : 'on'; return A.render(); }
     if (a === 'snext') { var p2 = +q.p || 1; ui.rec = null; return p2 < 3 ? A.go('/ielts/diagnostic/sw/run?part=s&p=' + (p2 + 1)) : A.go('/ielts/diagnostic/sw/result?st=grading'); }
