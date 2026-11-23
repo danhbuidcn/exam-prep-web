@@ -91,8 +91,8 @@ numer|numer,numb|số|Latin: numerus = con số|number numerous numerical numera
 oper|oper|làm việc|Latin: opus (operis) = công việc|operate operation operator operational cooperate cooperation cooperative opera operative
 or|or,ora|nói · cầu nguyện|Latin: orare = nói, cầu nguyện|oral orally oration adore adoration oracle orator oratory
 ord|ord,ordin|trật tự|Latin: ordo (ordinis) = hàng, trật tự|order ordinary ordinal coordinate coordination subordinate disorder ordinarily extraordinary orderly
-orig|orig|bắt đầu|Latin: oriri = trỗi dậy; origo = nguồn gốc|origin original originally originate originality aboriginal orient orientation
-pac|pac,peac|hoà bình|Latin: pax (pacis) = hoà bình|pacific pacify pacifist peace peaceful peacefully pact appease
+orig|orig,ori|bắt đầu|Latin: oriri = trỗi dậy; origo = nguồn gốc|origin original originally originate originality aboriginal orient orientation
+pac|pac,peac,peas|hoà bình|Latin: pax (pacis) = hoà bình|pacific pacify pacifist peace peaceful peacefully pact appease
 par|par,peer|ngang bằng|Latin: par = ngang bằng|compare comparison comparative comparable peer disparity parity compared incomparable
 part|part|phần|Latin: pars (partis) = phần|part partner partnership participate participation particle partial partially particular particularly apart depart department
 pass|pass,pas|bước|Latin: passus = bước|pass passage passenger passport compass passer bypass trespass encompass
@@ -106,21 +106,21 @@ phot|phot|ánh sáng|Hy Lạp: phos (photos) = ánh sáng|photograph photographe
 pop|pop|dân|Latin: populus = dân|popular popularity popularly population populate unpopular populous depopulate
 port|port|mang · cảng|Latin: portare = mang; portus = cảng|transport import export portable support report reporter passport important opportunity deport porter
 pot|pot|quyền lực|Latin: potens = có sức mạnh|potential potentially potent impotent omnipotent potency
-prim|prim,prin|đầu tiên|Latin: primus = đầu tiên|primary prime primitive primate prince princess principal principle prior priority
+prim|prim,prin,pri|đầu tiên|Latin: primus = đầu tiên|primary prime primitive primate prince princess principal principle prior priority
 psych|psych|tâm trí|Hy Lạp: psyche = linh hồn, tâm trí|psychology psychologist psychological psychiatrist psychiatry psychic psychosomatic psyche
 quest|quest,quer,quir,quisit|tìm · hỏi|Latin: quaerere (quaesitum) = tìm, hỏi|question questionnaire request require requirement acquire acquisition inquire inquiry query conquest exquisite
 radi|radi|tia · bán kính|Latin: radius = tia sáng|radio radiation radiate radius radiant radiator radioactive radiology
 rect|rect,reg,rig|thẳng · đúng|Latin: rectus = thẳng; regere = cai trị thẳng|correct correction direct direction director erect rectangle rectify regular regulate region regime regiment reign
 rid|rid,ris|cười|Latin: ridere = cười|ridiculous ridicule deride derision risible
 rog|rog|hỏi|Latin: rogare = hỏi|interrogate interrogation arrogant arrogance prerogative derogatory abrogate
-sacr|sacr,sanct|thiêng liêng|Latin: sacer = thiêng liêng; sanctus = thánh|sacred sacrifice sacrament sanctuary sanction saint sanctity
-sult|sult,sal|nhảy|Latin: salire (saltum) = nhảy|result resultant consult consultant consultation insult somersault exult salient assault
+sacr|sacr,sanct,saint|thiêng liêng|Latin: sacer = thiêng liêng; sanctus = thánh|sacred sacrifice sacrament sanctuary sanction saint sanctity
+sult|sult,sal,sault|nhảy|Latin: salire (saltum) = nhảy|result resultant consult consultant consultation insult somersault exult salient assault
 san|san,sanit|lành mạnh|Latin: sanus = khoẻ mạnh|sane sanity sanitary sanitation sanatorium insane insanity sanitise
 sci|sci|biết|Latin: scire = biết|science scientist scientific conscious consciousness conscience unconscious omniscient
 scop|scop|nhìn|Hy Lạp: skopein = nhìn, quan sát|telescope microscope periscope horoscope kaleidoscope stethoscope
 sect|sect,seg|cắt|Latin: secare (sectum) = cắt|section sector dissect insect intersection bisect segment sect secant sectional
 sed|sed,sid,sess|ngồi|Latin: sedere (sessum) = ngồi|sedentary president presidency resident residence residential reside preside session sediment subsidy assess
-sequ|sequ,secut|theo sau|Latin: sequi (secutus) = đi theo|sequence consequence consequently subsequent subsequently consecutive sequel persecute execute
+sequ|sequ,secut,ecut|theo sau|Latin: sequi (secutus) = đi theo|sequence consequence consequently subsequent subsequently consecutive sequel persecute execute
 serv|serv|giữ · phục vụ|Latin: servare = giữ; servire = phục vụ|serve service server conserve conservation preserve reserve reservation observe observation deserve servant
 sist|sist|đứng|Latin: sistere = đặt đứng; stare = đứng|assist assistant assistance resist resistance persist persistent insist insistence consist exist existence
 sol|sol|một mình · mặt trời|Latin: solus = một mình; sol = mặt trời|solo solitary isolate isolation solitude desolate sole solely solar
@@ -129,11 +129,11 @@ somn|somn|ngủ|Latin: somnus = giấc ngủ|insomnia somnolent somnambulist som
 son|son,phon|âm thanh|Latin: sonus = âm thanh|sonic sonar resonate resonance consonant unison sonnet ultrasonic supersonic sound
 soph|soph|khôn ngoan|Hy Lạp: sophos = khôn ngoan|philosophy sophisticated sophistication sophomore philosopher sophist
 spec|spec|loại · nhìn|Latin: species = loại, hình dáng|special specially specialist specialize specialise species specific specifically specify specification specimen spectrum
-spons|spons,spond|hứa · đáp lại|Latin: spondere (sponsum) = hứa|respond response responsible responsibility sponsor correspond correspondence spouse
+spons|spons,spond,spous|hứa · đáp lại|Latin: spondere (sponsum) = hứa|respond response responsible responsibility sponsor correspond correspondence spouse
 stat|stat,stit,sta|đứng · đặt|Latin: stare (status) = đứng|state statement station stationary static statue status stable stability establish establishment
 strict|strict,string,strain|buộc chặt|Latin: stringere (strictum) = buộc chặt|strict strictly restrict restriction constrain constraint stringent district strain
 stud|stud|hăng hái · học|Latin: studere = hăng hái, học|study student studio studious studies
-tact|tact,tang,ting|chạm|Latin: tangere (tactum) = chạm|contact tactile tangible intact contagious tact tactful tangent contingent
+tact|tact,tang,ting,tag|chạm|Latin: tangere (tactum) = chạm|contact tactile tangible intact contagious tact tactful tangent contingent
 techn|techn|kỹ năng · nghề|Hy Lạp: tekhne = nghề thủ công, kỹ năng|technology technological technique technical technician technically technocrat
 tele|tele|xa|Hy Lạp: tele = xa|telephone television telescope telegraph telepathy telecommunications teleconference telecast
 tempor|tempor,temp|thời gian|Latin: tempus (temporis) = thời gian|temporary temporarily contemporary temporal tempo extempore tense
