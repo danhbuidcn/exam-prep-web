@@ -1,7 +1,7 @@
 # Release tổng: merge, push, deploy PROD (1 DB, từ vựng đầy đủ, lộ trình 7.0, mockup)
 
 Nhánh: .
-Phụ thuộc: 2026-11-23-single-db-cloud.md, 2026-11-23-vocab-full-verify.md, 2026-11-23-road-7-code.md, 2026-11-23-mockup-real-final-shots.md
+Phụ thuộc: 2026-11-20-code-pronunciation-f8.md, 2026-11-20-code-road-tiers.md, 2026-11-23-code-sync-dashboard.md, 2026-11-23-code-sync-practice.md, 2026-11-23-code-sync-progress.md, 2026-11-23-code-sync-account.md, 2026-11-23-single-db-cloud.md, 2026-11-23-vocab-full-verify.md, 2026-11-23-road-7-code.md, 2026-11-23-mockup-real-final-shots.md
 
 ## Input
 Owner (2026-11-23): "làm xong thì tự động commit và push, deploy". Tự làm, không hỏi lại.

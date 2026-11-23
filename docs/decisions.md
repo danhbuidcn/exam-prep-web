@@ -4,6 +4,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
+- 2026-11-23 · Lộ trình đi từ begin tới 7.0, phát triển toàn diện 4 kỹ năng; "chữ ↔ âm" của từng từ (theo giảng viên) là mạch học bắt buộc ngay từ Tiền IELTS. Làm xong tất cả rồi release PROD, owner đã cho toàn quyền.
 - 2026-11-15 · Worker exam-prep phải hiện trên panel AI_coordinator (localhost:4401): `tools/claude-worker.sh ... <wip-file>` (tham số thứ 7) tự gọi `register-external` lúc bắt đầu và `--end` lúc xong.
 - 2026-11-15 · Mỗi chức năng đi đúng 3 bước: (1) plan trong `wip/` → (2) mockup bấm được + tài liệu (spec, `screens.md`, ảnh) → (3) code theo mockup. Không code giao diện khi chưa có mockup.
 
