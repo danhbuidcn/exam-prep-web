@@ -7,13 +7,19 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 1. Tăng số phiên bản: `version` (MAJOR.MINOR) và `versionCode` (+1 mỗi lần).
 2. Áp migration lên Supabase thật (nếu có): `npx supabase db push`.
    - Deploy web lẻ bằng `apps/web/scripts/deploy.sh` cũng phải làm bước này trước. Quên → web mới gọi bảng chưa có → mọi trang sau đăng nhập lỗi (sự cố 2026-11-10, [wip](../wip/2026-11-10-fix-prod-dashboard-error.md)).
-   - Kiểm tra: `npx supabase db push --remote --dry-run` phải báo không còn migration nào.
-   - **Chuyển PROD từ 2 project sang 1 (làm 1 lần, owner thực hiện; chưa làm)**: (a) `db push` đưa các migration `*_content_*` vào project `exam-prep`; (b) nạp lại nội dung: `npm run content:seed` + `seed-s3/seed-s4/word-groups/seed.mjs` với `NEXT_PUBLIC_SUPABASE_URL` và `SUPABASE_SERVICE_ROLE_KEY` của PROD, upload audio vào bucket audio của project chính; (c) trên Vercel bỏ `CONTENT_SUPABASE_*`, deploy; (d) kiểm tra app đọc đề, từ, audio; (e) owner tự xoá project `exam-prep-content` trên Supabase Cloud.
+   - Không link được project (worktree không có `supabase/.temp`) → dùng `--db-url "postgresql://postgres.lhgpruivqpxfnmqixtoc:<SUPABASE_DB_PASSWORD đã mã hoá URL>@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres"`.
+   - Kiểm tra: `npx supabase db push --dry-run` phải báo `Remote database is up to date`. `apps/web/scripts/deploy.sh` tự kiểm bước này và dừng nếu còn migration (cần `SUPABASE_DB_PASSWORD` trong env hoặc `apps/web/.env.local`).
+   - Supabase Free tự tạm dừng project sau ~7 ngày không dùng (`INACTIVE`): khôi phục bằng `POST https://api.supabase.com/v1/projects/<ref>/restore` (Bearer `SUPABASE_ACCESS_TOKEN`), đợi `ACTIVE_HEALTHY` (~3 phút).
+   - **Chuyển PROD từ 2 project sang 1 (2026-11-23)**:
+     - Đã làm: (a) sao lưu `public` của `exam-prep` (`pg_dump -n public -Fc` → `~/backups/exam-prep-web/prod-public-2026-11-23.dump`); (b) `db push` 13 migration (6 `*_content_*` + 7 cá nhân còn thiếu); (c) nạp nội dung: `node content/scripts/{seed-ielts-tests,seed-s3,seed-s4}.mjs --cloud` + `node content/scripts/word-groups/seed.mjs --cloud`, khoá truyền qua env `CLOUD_SUPABASE_URL` / `CLOUD_SUPABASE_SERVICE_ROLE_KEY` (lấy bằng `GET /v1/projects/<ref>/api-keys?reveal=true`), `seed-s3` tự tải 240 file audio chính tả lên bucket `audio`; (d) kiểm đọc nội dung qua `packages/core` với env PROD.
+     - Còn lại (runner): deploy web bằng `deploy.sh`; kiểm Từ vựng, Đề thi thử, Chính tả trên PROD; rồi xoá `CONTENT_SUPABASE_URL`, `CONTENT_SUPABASE_ANON_KEY` trên Vercel (`DELETE https://api.vercel.com/v9/projects/<project>/env/<id>?teamId=<team>`; id lấy từ `GET .../env`).
+     - Owner: tạm dừng/xoá project `exam-prep-content` khi muốn (đang `INACTIVE`, không dùng nữa).
+     - Quay lại nếu deploy mới lỗi: Vercel → Deployments → Instant Rollback về bản trước (bản cũ giữ env cũ, vẫn đọc `exam-prep-content`; cần khôi phục project đó bằng lệnh `restore` ở trên). Bảng/dữ liệu mới thêm vào `exam-prep` không ảnh hưởng code cũ. Dữ liệu cá nhân: `pg_restore` từ file sao lưu.
 3. Commit `chore(release): v<version>`.
 4. Chạy `scripts/release.sh <version> <versionCode>` (thêm `--dry-run` để xem trước). Script làm: test → deploy web → build APK → tag + GitHub Release kèm APK → ghi `app_config`.
 5. Cài APK lên máy thật, thử nhanh.
 
-Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project Cá nhân).
+Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
 ## App kiểm tra phiên bản
 
