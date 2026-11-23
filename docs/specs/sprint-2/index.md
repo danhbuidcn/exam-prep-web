@@ -61,7 +61,7 @@ flowchart TD
 
 ## Thiết kế
 
-- [Màn hình](design/screens.md) · [Thành phần dùng chung](../design/components.md) · mockup bấm được [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá) · ảnh chụp trong `design/screenshots/`
+- Mockup: [demo chung](../design/demo/index.html) (mở bằng trình duyệt) · [mục lục màn](../design/screens.md) · tài liệu màn [s2-tests](../design/screens/s2-tests.md) · [Thành phần dùng chung](../design/components.md)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)

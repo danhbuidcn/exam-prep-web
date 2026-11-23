@@ -40,5 +40,5 @@ flowchart TD
 
 ## Mô tả
 
-- Màn #12 trong [screens.md](design/screens.md): đủ 10 bước.
+- Demo `#/onboarding/1` ([tài liệu màn s1-account](../design/screens/s1-account.md)): đủ 10 bước.
 - **Không làm:** bài kiểm tra Nghe/Đọc/Viết/Nói (S5), khảo sát TOEIC (S7).

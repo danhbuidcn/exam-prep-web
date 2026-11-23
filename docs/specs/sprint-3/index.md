@@ -58,7 +58,7 @@ flowchart TD
 
 ## Thiết kế
 
-- Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá)
+- Mockup: [demo chung](../design/demo/index.html) (mở bằng trình duyệt) · [mục lục màn](../design/screens.md) · tài liệu màn [s3-vocab](../design/screens/s3-vocab.md), [s3-grammar](../design/screens/s3-grammar.md)
 - Danh sách dài: [Xem thêm](../design/components.md#xem-thêm)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 

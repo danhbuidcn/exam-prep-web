@@ -34,4 +34,4 @@ flowchart TD
 - Menu trái rộng 256px, mục đang chọn tô màu.
 - Header — Máy tính, tablet: chuỗi · XP · cấp · ảnh đại diện. Không có nút VI/EN, sáng/tối. Điện thoại (< 768px): `‹` ở Cài đặt, Tài khoản (các màn khác để trống) · tên màn ở giữa · ảnh đại diện; thanh tab dưới Tổng quan · Lộ trình · Đề thi thử · Từ vựng · Thêm (hộp thoại giữa màn có đủ mục). Không có icon ⚙; Cài đặt mở từ menu ảnh đại diện.
 - Menu ảnh đại diện: tên + email · Tài khoản · Cài đặt · Đăng xuất.
-- Màn hình: [screens.md](design/screens.md).
+- Màn hình: [mục lục màn](../design/screens.md) · [demo](../design/demo/index.html#/ielts/mock-tests).
