@@ -52,14 +52,15 @@ Bản 2026-11-23 (thay bảng 46 chặng). Mỗi ô "Bước học" = mẫu 1 ng
 
 - Đạt khi đủ cả 3: band tổng ≥ đích · mỗi kỹ năng ≥ đích − 0.5 · số từ đã thuộc (thẻ FSRS ở trạng thái Review) ≥ mức dưới.
 
-| Mốc | Đích | Từ đã thuộc |
-| --- | --- | --- |
-| 1 | 5.0 | 2.500 |
-| 2 | 6.0 | 4.000 |
-| 3 | 6.5 | 5.000 |
-| 4 | 7.0 | 6.000 |
+| Mốc | Đích | Ngày | Từ đường học đã dạy | Từ đã thuộc (cần) |
+| --- | --- | --- | --- | --- |
+| 1 | 5.0 | 141 | 1.480 | 1.100 |
+| 2 | 6.0 | 262 | 2.848 | 2.300 |
+| 3 | 6.5 | 313 | 3.350 | 2.700 |
+| 4 | 7.0 | 364 | 3.835 | 3.100 |
 
-- Số từ: nguồn nêu ~2.000 khi rời nền tảng, 5.000–6.000 cho 6.5; mốc giữa do Claude nội suy.
+- Số từ (2026-11-23, thay 2.500/4.000/5.000/6.000): mức cần = 85% số từ đường học đã dạy tới 10 ngày trước mốc (từ học trong 10 ngày cuối chưa kịp sang trạng thái Review), làm tròn xuống trăm; `milestones` trong [curriculum.json](../../../content/road/curriculum.json) tự tính lại khi sinh lại đường. Nguồn nêu ~2.000 từ khi rời nền tảng và 5.000–6.000 cho 6.5 là **tính cả ~1.300 từ A1 cơ bản và từ chức năng** (be, do, giới từ…), loại không có nhóm/thẻ trong app: 1.480 + 1.300 ≈ 2.800 và 3.835 + 1.300 ≈ 5.100, khớp nguồn.
+- 45 phút/ngày chỉ đủ 1–2 nhóm từ mới/ngày, nên đường học dạy ~3.800 trong 7.559 từ có nhóm (ưu tiên nhóm lõi plan-v2, gốc từ, từ nối, cụm động từ, từ AWL/đề thật). Nhóm còn lại vẫn học được ở tab Từ vựng.
 - Màn kết quả: từng điều kiện ✓/✗. Chưa đạt → chèn 1 **chặng Ôn luyện** (10 bước) dồn vào điều kiện thiếu (thiếu từ → thêm từ mới + ôn; kỹ năng thấp → việc của kỹ năng đó), rồi kiểm tra lại. Chưa đạt lần 2 → gợi ý "Tăng phút/ngày, hạ mục tiêu hoặc dời ngày thi".
 - Trên đường: cúp = nút thứ 11 của chặng cuối mốc, màu `exam`, sáng khi xong 10 bước; thẻ cúp liệt kê 3 điều kiện + số từ đã thuộc hiện tại.
 - Kết quả: `/ielts/plan/milestone/[m]` (trang thường). Đạt: cúp, band tổng/đích, 3 điều kiện ✓, thẻ "Đã mở Mốc m+1" + "Vào Chặng N"; về đường có thẻ "Đạt Mốc m" trên dải (đóng được) + toast. Chưa đạt: điều kiện thiếu ghi số còn thiếu (vd "Viết 4.0 · cần 4.5", "thiếu 80 từ"), thẻ "Đã chèn Chặng Ôn luyện" + việc dồn vào + "Bắt đầu Chặng Ôn luyện".
