@@ -278,7 +278,7 @@
     var el = ev.target.closest('[data-act]');
     if (!el) {
       if (ev.target.closest('.mtile')) { ui.more = false; }
-      if ((ui.notif || ui.acct) && ev.target.closest('.notifpop a, .nsheet a')) { ui.notif = false; ui.acct = false; render(); }
+      if ((ui.notif || ui.acct) && (ev.target.closest('.notifpop a, .nsheet a') || !ev.target.closest('.notifpop, .nsheet, .acctmenu, .acctbtn'))) { ui.notif = false; ui.acct = false; render(); }
       return;
     }
     if ((ui.notif || ui.acct) && !el.closest('.notifpop, .nsheet, .acctmenu, .acctbtn')) { ui.notif = false; ui.acct = false; }
@@ -298,7 +298,7 @@
     if (a === 'retry') { return render(); }
     // 'noop': chỉ để nút trong mockup bấm được mà chưa làm gì
   }
-  frame.addEventListener('keydown', function (ev) {
+  document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && (ui.dialog || ui.more || ui.notif || ui.acct)) { ui.dialog = null; ui.more = false; ui.notif = false; ui.acct = false; render(); }
   });
 

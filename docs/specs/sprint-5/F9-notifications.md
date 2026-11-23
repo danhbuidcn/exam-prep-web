@@ -33,6 +33,6 @@ flowchart TD
 
 ## Mô tả
 
-- **Chuông:** số chưa đọc; 10 thông báo mới nhất; "Đánh dấu đã đọc", "Xem tất cả".
+- **Thông báo ở khối tài khoản (không có chuông):** số chưa đọc là chấm trên ảnh đại diện + mục "Thông báo" đầu menu tài khoản; 10 thông báo mới nhất; "Đánh dấu đã đọc", "Xem tất cả".
 - **`/notifications`:** 100 thông báo gần nhất, "N chưa đọc", "Đánh dấu tất cả đã đọc", "Cấu hình nhắc". Rỗng: "Chưa có thông báo".
 - **Cài đặt** → Học tập & nhắc nhở: công tắc "Thông báo trên trình duyệt" + trạng thái quyền (Đã cho phép / Bị chặn — hướng dẫn mở lại).
