@@ -13,7 +13,11 @@ Owner (2026-11-23): "gốc từ quá ít. tôi muốn dữ liệu đầy đủ, 
 - Việc này CHỈ điều tra + lập danh sách + viết plan cho worker nội dung; không viết mục từ.
 
 ## Plan
-- [ ] Kiểm kê hiện trạng: số nhóm/từ/gốc đã viết (đếm `content/seed/vocab/*`), phần `b2` làm tới đâu; từ nào của bảng từ + AWL + từ trong đề thật chưa nằm trong nhóm nào (liệt kê vào `content/vocab/batches/coverage-gap.tsv`)
+- [x] Kiểm kê hiện trạng: số nhóm/từ/gốc đã viết (đếm `content/seed/vocab/*`), phần `b2` làm tới đâu; từ nào của bảng từ + AWL + từ trong đề thật chưa nằm trong nhóm nào (liệt kê vào `content/vocab/batches/coverage-gap.tsv`)
+  - Kết quả: đã viết 165 nhóm / 1.277 từ / 1.277 mục từ (150 nhóm plan-v2 phần a2·b1a·b1b + 15 nhóm pilot). **`b2` chưa có file nào** (0/50 nhóm; lỗi trước khi commit gì). Chưa viết: b2 50 · p2-a2 20 · p2-b1 59 · p2-b2 78 nhóm (đã nằm trong plan-v2). Gốc: 29 dòng gốc, 0 nhóm gốc viết xong ngoài pilot -pend-.
+  - Bảng từ 7.807 từ (A1 1.164 · A2 1.411 · B1 2.446 · B2 2.779 · C1 7). Ngoài phạm vi (1.301): 307 từ chức năng (be/do/have, determiner, giới từ, đại từ, liên từ, modal, số, thán từ) + A1 cơ bản ≈ 994. Trong phạm vi 6.506: đã viết 1.256 · đã có trong plan-v2 1.583 · **còn thiếu 3.667** (A2 651 · B1 1.092 · B2 1.924). Trong số thiếu: 554 từ thuộc họ AWL, 629 từ có trong đề thật.
+  - AWL: 569 gốc họ (10 sublist, `content/vocab/batches/awl-headwords.txt`); 116 chưa có trong bảng từ (đa số cách viết Anh/Mỹ: analyse/analyze… hoặc từ học thuật như hypothesis, paradigm) → thêm vào `extra.jsonl`.
+  - Công cụ: `content/scripts/word-groups/coverage-gap.mjs` (tạo lại `coverage-gap.tsv`: word, pos, cefr, status, group, awl, tests, scope).
 - [ ] Viết `content/seed/vocab/roots/plan-full.jsonl`: bảng gốc đầy đủ (≥150 gốc, 60 tiền tố, 50 hậu tố) theo định dạng dòng gốc của `plan-v2.jsonl`, mỗi gốc có bảng từ (≥6 từ có trong bảng từ); nhóm lại thành **4 phần đều nhau** `roots-1`…`roots-4` (đánh dấu `part` trong từng dòng)
 - [ ] Viết `content/vocab/batches/plan-v3.md`: các nhóm còn thiếu để phủ 100% phạm vi (loại nhóm: topic · root · family · collocation · synonym · phrasal · linking), chia **4 phần** `cov-1`…`cov-4` (khoảng bằng nhau về số từ, mỗi phần ≤ 120 nhóm); `check-plan.mjs` mở rộng nhận `plan-v3` + `plan-full` và xanh (không từ nào trùng nhóm trước)
 - [ ] Sửa/ghi file `wip/2026-11-23-vocab-full-roots-N.md` và `wip/2026-11-23-vocab-full-cov-N.md` (đã tạo sẵn khung): điền đúng phần, số nhóm/gốc, ước lượng; thêm file nếu cần > 4 phần (cùng khuôn, `Phụ thuộc: 2026-11-23-vocab-full-scope.md`)
