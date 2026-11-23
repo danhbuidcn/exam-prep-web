@@ -19,9 +19,9 @@ Owner (2026-11-23): xem [plan 1](2026-11-23-mockup-real-engine.md).
 - Tổng quan/Thống kê/Lộ trình đọc `engine` + `EP.road.live()`; Cài đặt phút/ngày → `engine.DAILY_XP_GOAL`.
 
 ## Plan
-- [ ] Đường học: dựng đường từ kết quả khảo sát đầu vào thật của người dùng (tầng + band dự đoán) theo [F11](../docs/specs/sprint-5/F11-road.md); mục mở/khoá theo `progress`; xong mục từ màn bất kỳ → quay về đường, tick, mở tiếp; xong hết mục → mở Bước sau; mục tiêu ngày = xong 1 mục
-- [ ] Từ vựng: danh sách nhóm thật (cả số lượng thật của a2→b2), học nhóm 6–8 từ có đoạn ngữ cảnh, ôn bằng câu ngữ cảnh theo `srs.due`, trả lời đúng/sai đổi hộp, kết quả phiên cộng XP; tìm từ trong toàn bộ từ điển
-- [ ] Ngữ pháp: bài học + luyện + kiểm tra thật theo chủ điểm; chấm thật, giải thích sau mỗi câu, kết quả đẩy vào `progress`
+- [x] Đường học (xong, [road.js](../docs/specs/design/demo/js/screens/road.js), kịch bản `live`; kiểm bằng playwright: mở → vào mục → xong → về đường, tick, chuỗi/XP đổi): dựng đường từ kết quả khảo sát đầu vào thật của người dùng (tầng + band dự đoán) theo [F11](../docs/specs/sprint-5/F11-road.md); mục mở/khoá theo `progress`; xong mục từ màn bất kỳ → quay về đường, tick, mở tiếp; xong hết mục → mở Bước sau; mục tiêu ngày = xong 1 mục
+- [x] Từ vựng (xong, 165 nhóm A2 50 · B1 ~100 · B2 3, 1277 mục từ; học nhóm → +25 XP → từ vào `srs`; ôn theo `srs.due`; thư viện tìm toàn bộ): danh sách nhóm thật (cả số lượng thật của a2→b2), học nhóm 6–8 từ có đoạn ngữ cảnh, ôn bằng câu ngữ cảnh theo `srs.due`, trả lời đúng/sai đổi hộp, kết quả phiên cộng XP; tìm từ trong toàn bộ từ điển
+- [x] Ngữ pháp (xong, 4 tầng, 55 bài có nội dung, luyện 20–27 câu chấm thật + giải thích, Tìm lỗ hổng 12 câu): bài học + luyện + kiểm tra thật theo chủ điểm; chấm thật, giải thích sau mỗi câu, kết quả đẩy vào `progress`
 - [ ] Tổng quan + Thống kê + Lộ trình: số liệu tính từ `progress` (XP, chuỗi, từ đã thuộc theo hộp, band đã làm), không còn số cứng; biểu đồ vẽ từ chính dữ liệu đó
 - [ ] Khảo sát đầu vào + Cài đặt + Tài khoản: câu trả lời khảo sát thật sự quyết định tầng bắt đầu của Đường học; đổi mục tiêu/phút mỗi ngày ở Cài đặt đổi mục tiêu ngày
 - [ ] Mỗi phân hệ: `tools/demo-flow-<module>.mjs` (playwright) chạy 1 luồng trọn vẹn không lỗi console, ảnh chụp 390/768/1440 × sáng/tối vào `docs/specs/design/screenshots/`; `mockup-shots` xanh
