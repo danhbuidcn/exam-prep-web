@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var ID = 's3-grammar';
-  var ui = { hash: null, tier: null, filter: false, skill: 'all', gp: null, chk: null, dt: null, dd: null, open: {}, sent: '', sentFb: null, more: false, lv: 'all', tp: 'all', dpage: 0 };
+  var ui = { rt: null, hash: null, tier: null, filter: false, skill: 'all', gp: null, chk: null, dt: null, dd: null, open: {}, sent: '', sentFb: null, more: false, lv: 'all', tp: 'all', dpage: 0 };
   var store = function () { return EP.api().store(ID); };
 
   // ═══ Dữ liệu mẫu (tự viết, không chép nội dung có bản quyền) ═══
@@ -505,11 +505,23 @@
       if (!p[2]) return { active: 'dictation', html: dictList(q, A) };
       return { full: true, active: 'dictation', html: dictRun(p[2], q, A) };
     }
-    if (!p[2]) return { active: 'grammar', html: home(q, A) };
+    if (!p[2]) { var st0 = stateView(q, 's3g-home', 'Ngữ pháp', A); if (st0) return { active: 'grammar', html: st0 }; return rgReady(A) ? { active: 'grammar', html: rgHome(q, A) } : gLoading(A, false); }
+    if (p[2] === 'next') { if (!rgReady(A)) return gLoading(A, false); var nl = nextLesson(A); return { redirect: lessonPath(nl, '', q) }; }
     if (p[2] === 'check') {
-      if (p[3] === 'run') return { full: true, active: 'grammar', html: checkRun(q, A) };
-      if (p[3] === 'result') return { active: 'grammar', html: checkResult(q, A) };
-      return { active: 'grammar', html: checkIntro(q, A) };
+      if (!rgReady(A)) return gLoading(A, p[3] === 'run', 'Tìm lỗ hổng');
+      if (p[3] === 'run') return { full: true, active: 'grammar', html: rgCheckRun(q, A) };
+      if (p[3] === 'result') { var cr = rgCheckResult(q, A); return cr ? { active: 'grammar', html: cr } : { redirect: '/ielts/grammar/check' }; }
+      return { active: 'grammar', html: rgCheckIntro(q, A) };
+    }
+    if (TIER_CODES.indexOf(p[2]) >= 0) {
+      if (!rgReady(A)) return gLoading(A, p[5] === 'practice');
+      var tr = tierOfCode(p[2]), tp = tr && tr.topics.filter(function (z) { return z.slug === p[3]; })[0];
+      if (!tp || !tp.lessons.length) return { active: 'grammar', html: page('s3g-topic-page', 'Không tìm thấy chủ điểm', '', A.ui.empty({ title: 'Chủ điểm này sắp có', action: A.ui.btn('Về Ngữ pháp', { kind: 'out', href: '#/ielts/grammar' }) })) };
+      if (!p[4]) return { active: 'grammar', html: rgTopic(tr, tp, q, A) };
+      var lx = findL(p[2], p[3], p[4]);
+      if (!lx) return { active: 'grammar', html: page('s3g-topic-page', 'Không tìm thấy bài', '', A.ui.empty({ title: 'Không tìm thấy bài', action: A.ui.btn('Về chủ điểm', { kind: 'out', href: '#/ielts/grammar/' + p[2] + '/' + p[3] }) })) };
+      if (p[5] === 'practice') return { full: true, active: 'grammar', html: rgPractice(lx, q, A) };
+      return { active: 'grammar', html: rgLesson(lx, q, A) };
     }
     if (p[2] === 'mistakes') {
       if (p[3] === 'practice') return { full: true, active: 'grammar', html: practice('mist', null, 0, q, A) };
@@ -521,10 +533,179 @@
     return { active: 'grammar', html: lessonPage(x.id, n, q, A) };
   }
 
+  // ═══ Ngữ pháp thật (data/grammar.js): 4 tầng · chủ điểm · bài học · luyện 20–27 câu · tìm lỗ hổng ═══
+  // Route: /ielts/grammar (tầng, chủ điểm) · /<tầng>/<chủ điểm> (danh sách bài) · /<tầng>/<chủ điểm>/<bài> (bài học) · …/practice (luyện) · /next (bài kế tiếp, cho Đường học) · /check, /check/run, /check/result
+  var TIER_CODES = ['a1a2', 'foundation', 'developing', 'advanced'];
+  var RG = { data: null, err: false, busy: false, flat: [] };
+  function rgReady(A) {
+    if (RG.data) return true;
+    if (!RG.busy) {
+      RG.busy = true; RG.err = false;
+      A.loadData('grammar').then(function (d) {
+        RG.data = d; RG.busy = false; RG.flat = [];
+        d.forEach(function (t) { t.topics.forEach(function (tp) { tp.lessons.forEach(function (l) { RG.flat.push({ tier: t, topic: tp, lesson: l, id: t.code + '/' + tp.slug + '/' + l.slug }); }); }); });
+        A.render();
+      }).catch(function () { RG.busy = false; RG.err = true; A.render(); });
+    }
+    return false;
+  }
+  function gLoading(A, full, title) {
+    var b = RG.err ? A.ui.error({ act: 's3g:rgretry' }) : A.ui.loading();
+    return full ? { full: true, active: 'grammar', html: A.ui.examFrame({ back: { label: 'Ngữ pháp', href: '#/ielts/grammar' }, title: title || 'Ngữ pháp', body: b }) } : { active: 'grammar', html: page('s3g-home', 'Ngữ pháp', '', b) };
+  }
+  function lDone(A, id) { return A.engine.progress.isDone('grammar_lesson', id); }
+  function nextLesson(A) { for (var i = 0; i < RG.flat.length; i++) if (!lDone(A, RG.flat[i].id)) return RG.flat[i]; return RG.flat[0] || null; }
+  function findL(tier, topic, lesson) { var id = tier + '/' + topic + '/' + lesson, r = null; RG.flat.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function tierOfCode(c) { return RG.data.filter(function (t) { return t.code === c; })[0] || null; }
+  function topicDone(A, t, tp) { return tp.lessons.filter(function (l) { return lDone(A, t.code + '/' + tp.slug + '/' + l.slug); }).length; }
+  function lessonPath(x, tail, q) { return '/ielts/grammar/' + x.id + (tail || '') + roadQ(q || {}, true); }
+  function inlineMd(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>'); }
+  // contentVi: "## A. tiêu đề" · bảng | a | b | · dòng **Không nói:** … · đoạn văn
+  function mdHtml(src) {
+    var out = [], tbl = [], para = [];
+    function flushT() { if (!tbl.length) return; var rows = tbl.filter(function (r) { return !/^\|[\s:|-]+\|?$/.test(r); }); out.push('<table class="s3g-tbl">' + rows.map(function (r, i) { var c = r.replace(/^\||\|$/g, '').split('|'); return '<tr>' + c.map(function (x) { return (i === 0 ? '<th>' : '<td>') + inlineMd(x.trim()) + (i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>'; }).join('') + '</table>'); tbl = []; }
+    function flushP() { if (para.length) { out.push('<p>' + para.map(inlineMd).join('<br>') + '</p>'); para = []; } }
+    String(src || '').split('\n').forEach(function (ln) {
+      if (/^\|/.test(ln)) { flushP(); tbl.push(ln.trim()); return; }
+      flushT();
+      if (/^##\s/.test(ln)) { flushP(); out.push('<h3 class="s3g-md-h">' + inlineMd(ln.replace(/^##\s*/, '')) + '</h3>'); }
+      else if (!ln.trim()) flushP(); else para.push(ln);
+    });
+    flushT(); flushP(); return out.join('');
+  }
+  function gSt(A, id) { return store().get('p:' + id, { a: {}, ok: {}, i: 0, res: null }); }
+  function gSave(id, st) { store().set('p:' + id, st); }
+  function qItem(ex) { return ex.type === 'recognition' ? { k: 'pick', a: 'ABCD'.charAt(0) } : { k: 'text', a: ex.answers }; }
+  function gradeEx(ex, val) {
+    if (ex.type === 'recognition') return { ok: val === ex.answers[0] };
+    return grade({ k: 'fill', a: ex.answers }, val);
+  }
+  var KIND_VI = { recognition: 'Nhận diện', fill: 'Điền từ', correct: 'Sửa lỗi', transform: 'Biến đổi câu' };
+
+  function rgHome(q, A) {
+    var tps = RG.flat, nDone = tps.filter(function (x) { return lDone(A, x.id); }).length, nx = nextLesson(A);
+    var next = nx ? '<a class="card s3g-next" href="#' + lessonPath(nx) + '"><span class="s3g-nic">' + ic('play', 22) + '</span><span class="s3g-nt"><small>' + (nDone ? 'Tiếp theo' : 'Bắt đầu từ đây') + '</small><b>' + esc(nx.topic.nameVi) + ' · ' + esc(nx.lesson.nameVi) + '</b><span class="hint">' + esc(nx.lesson.focus) + '</span></span>' + ic('chev', 18) + '</a>' : '';
+    var links = '<div class="s3g-links"><a class="lnk" href="#/ielts/grammar/check">Tìm lỗ hổng</a><a class="lnk" href="#/ielts/grammar/mistakes">Lỗi sai của tôi</a></div>';
+    var cur = nx ? RG.data.indexOf(nx.tier) : 0;
+    var tiers = RG.data.map(function (t, ti) {
+      var open = ui.rt == null ? ti === cur : ui.rt === ti, n = t.topics.reduce(function (s, tp) { return s + tp.lessons.length; }, 0), d = t.topics.reduce(function (s, tp) { return s + topicDone(A, t, tp); }, 0);
+      var head = '<button type="button" class="s3g-thead" data-act="s3g:rtier" data-v="' + ti + '" aria-expanded="' + open + '"><span class="s3g-tn"><b>' + esc(t.nameVi) + '</b><span class="hint">band ' + esc(t.bandLabel) + '</span></span><span class="hint s3g-tc">' + t.topics.length + ' chủ điểm · ' + d + '/' + n + ' bài</span>' + ic(open ? 'chevu' : 'chevd', 18) + '</button>';
+      if (!open) return '<section class="s3g-tier">' + head + '</section>';
+      var cards = t.topics.map(function (tp) {
+        if (!tp.lessons.length) return '<div class="card s3g-topic soon" aria-disabled="true"><b>' + esc(tp.nameEn) + '</b><span class="hint">' + esc(tp.nameVi) + '</span><span class="chip mut">Sắp có</span></div>';
+        var dn = topicDone(A, t, tp);
+        return '<a class="card s3g-topic" href="#/ielts/grammar/' + t.code + '/' + tp.slug + '"><b>' + esc(tp.nameEn) + '</b><span class="hint">' + esc(tp.nameVi) + '</span>' + A.ui.bar(dn / tp.lessons.length * 100) + '<span class="s3g-tf"><span class="hint">' + dn + '/' + tp.lessons.length + ' bài</span>' + (dn === tp.lessons.length ? '<span class="chip ok">✓ Xong</span>' : '') + '</span></a>';
+      }).join('');
+      return '<section class="s3g-tier open">' + head + '<div class="s3g-grid">' + cards + '</div></section>';
+    }).join('');
+    return page('s3g-home', 'Ngữ pháp', '<span class="chip ok">' + nDone + '/' + tps.length + ' bài đã xong</span>', next + links + tiers);
+  }
+  function rgTopic(t, tp, q, A) {
+    var rows = tp.lessons.map(function (l, i) {
+      var id = t.code + '/' + tp.slug + '/' + l.slug, dn = lDone(A, id), sc = A.engine.progress.get('grammar_lesson', id);
+      return '<a class="s3g-row" href="#/ielts/grammar/' + id + roadQ(q, true) + '"><span class="s3g-num">' + (i + 1) + '</span><span class="s3g-rt"><b>' + esc(l.nameEn) + '</b><span class="hint">' + esc(l.nameVi) + '</span></span>' + (dn ? '<span class="chip ok">✓ ' + (sc && sc.score != null ? sc.score + '%' : 'Xong') + '</span>' : '<span class="chip">Mới</span>') + '</a>';
+    }).join('');
+    return page('s3g-topic-page', tp.nameEn, '', back('#/ielts/grammar', 'Ngữ pháp') + '<p class="desc">' + esc(tp.nameVi) + ' · ' + topicDone(A, t, tp) + '/' + tp.lessons.length + ' bài đã xong</p><section class="card s3g-list">' + rows + '</section>');
+  }
+  function rgLesson(x, q, A) {
+    var l = x.lesson, sc = A.engine.progress.get('grammar_lesson', x.id);
+    var body = A.ui.card(mdHtml(l.contentVi), { title: l.nameVi });
+    var ex = A.ui.card('<ul class="s3g-exl">' + (l.examples || []).map(function (s) { return '<li class="s3g-ex">' + esc(s) + '</li>'; }).join('') + '</ul>', { title: 'Ví dụ band cao' });
+    var path = '#' + lessonPath(x, '/practice', q);
+    var prac = '<section class="card s3g-prac"><div><b>Luyện bài này · ' + l.exercises.length + ' câu</b><span class="hint">Nhận diện · Điền từ · Sửa lỗi · Biến đổi câu — giải thích sau mỗi câu</span></div><div class="s3g-btns">' +
+      A.ui.btn(gSt(A, x.id).i > 0 && !gSt(A, x.id).res ? 'Tiếp tục' : 'Bắt đầu', { kind: 'pri', href: path }) + (sc ? A.ui.btn('Làm lại', { kind: 'ghost', act: 's3g:rgredo', data: { id: x.id } }) : '') + '</div></section>';
+    return '<div class="page s3g s3g-lesson">' + back('#/ielts/grammar/' + x.tier.code + '/' + x.topic.slug, x.topic.nameEn) + '<div class="s3g-lh"><h1>' + esc(l.nameEn) + ' <span class="hint s3g-sub">' + esc(l.nameVi) + '</span></h1>' + (sc ? '<span class="chip ok">✓ Đã luyện · ' + sc.score + '%</span>' : '') + '</div>' +
+      '<p class="s3g-focus"><b>Trọng tâm:</b> ' + esc(l.focus) + '</p>' + body + ex + prac + '</div>';
+  }
+  function rgPractice(x, q, A) {
+    var l = x.lesson, st = gSt(A, x.id), n = l.exercises.length, fromRoad = q.from === 'road';
+    var bk = fromRoad ? { label: 'Lộ trình', href: '#/ielts/plan', act: 'r:exit' } : { label: 'Bài học', href: '#/ielts/grammar/' + x.id };
+    if (st.res) {
+      var r = st.res, btn = fromRoad ? EP.ui.btn('Về Lộ trình', { kind: 'pri', act: 'r:finish', icon: 'check', wide: 1 }) : EP.ui.btn('Về chủ điểm', { kind: 'pri', href: '#/ielts/grammar/' + x.tier.code + '/' + x.topic.slug, wide: 1 });
+      var nx = nextLesson(A), more = !fromRoad && nx && nx.id !== x.id ? EP.ui.btn('Bài tiếp theo', { kind: 'out', href: '#' + lessonPath(nx), wide: 1 }) : '';
+      var wrong = l.exercises.map(function (e, i) { return st.ok[i] ? '' : '<li><b>' + esc(e.prompt) + '</b><br><span class="hint">Đáp án: ' + esc(e.type === 'recognition' ? e.options['ABCD'.indexOf(e.answers[0])] : e.answers[0]) + ' · ' + esc(e.explainVi) + '</span></li>'; }).join('');
+      var body = '<section class="card s3g-sum"><h1>' + esc(l.nameVi) + ': xong</h1><p class="s3g-xp">' + (r.xp ? '+' + r.xp + ' XP' : 'Làm lại · không cộng XP') + '</p><div class="s3g-stats"><div><b>' + r.right + '/' + n + '</b><small>Câu đúng</small></div><div><b>' + r.pct + '%</b><small>Chính xác</small></div></div>' +
+        (wrong ? '<h2>Câu cần xem lại</h2><ul class="s3g-wl">' + wrong + '</ul>' : '<p class="hint">Đúng hết, không có câu cần xem lại.</p>') + '<div class="s3g-btns col">' + btn + more + '</div></section>';
+      return A.ui.examFrame({ back: bk, title: l.nameEn, body: body });
+    }
+    var i = Math.max(0, Math.min(n - 1, st.i | 0)), ex = l.exercises[i], ans = st.a[i] != null, ok = !!st.ok[i];
+    var inner;
+    if (ex.type === 'recognition') {
+      inner = '<div class="opts" role="group">' + ex.options.map(function (t, j) {
+        var L = 'ABCD'.charAt(j), cls = 'opt' + (ans ? (L === ex.answers[0] ? ' on' : L === st.a[i] ? ' bad' : '') : '');
+        return '<button type="button" class="' + cls + '" data-act="s3g:rgpick" data-id="' + x.id + '" data-v="' + L + '"' + (ans ? ' aria-disabled="true"' : '') + '><b>' + esc(t) + '</b></button>';
+      }).join('') + '</div>';
+    } else {
+      inner = '<label class="fld" for="f-rga">' + (ex.type === 'correct' ? 'Viết lại câu cho đúng' : ex.type === 'transform' ? 'Viết câu mới' : 'Điền từ') + '<input class="inp" id="f-rga" data-s3g="rga" type="text" autocomplete="off" value="' + esc(ans ? st.a[i] : (ex.type === 'correct' ? ex.prompt : '')) + '"' + (ans ? ' disabled' : '') + '></label>' + (ans ? '' : A.ui.btn('Kiểm tra', { kind: 'pri', act: 's3g:rgcheck', data: { id: x.id } }));
+    }
+    var fb = ans ? '<div class="s3g-fb ' + (ok ? 'ok' : 'bad') + '" role="status"><b>' + (ok ? 'Chính xác' : (st.typo && st.typo[i] ? 'Gần đúng, sai 1 ký tự' : 'Chưa đúng')) + '</b><p>' + esc(ex.explainVi) + '</p>' + (ok ? '' : '<p>Đáp án: <b>' + esc(ex.type === 'recognition' ? ex.answers[0] + '. ' + ex.options['ABCD'.indexOf(ex.answers[0])] : ex.answers[0]) + '</b></p>') + '</div>' : '';
+    var last = i + 1 >= n;
+    var foot = '<div class="s3g-pf"><span></span>' + A.ui.btn(last ? 'Xem kết quả' : 'Câu tiếp', { kind: 'pri', act: last ? 's3g:rgfin' : 's3g:rgnext', data: { id: x.id }, disabled: !ans }) + '</div>';
+    var body = '<section class="card s3g-q"><div class="s3g-qh"><span class="chip">' + KIND_VI[ex.type] + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(ex.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p>' + inner + fb + '</section>' + foot;
+    return A.ui.examFrame({ back: bk, title: l.nameEn, q: { label: 'Câu ' + (i + 1) + '/' + n, bar: Math.round(i / n * 100) }, body: body });
+  }
+  function rgFinish(A, id) {
+    var x = RG.flat.filter(function (y) { return y.id === id; })[0], st = gSt(A, id), n = x.lesson.exercises.length, right = 0;
+    x.lesson.exercises.forEach(function (e, i) { if (st.ok[i]) right++; });
+    var pct = Math.round(right / n * 100), first = !A.engine.progress.isDone('grammar_lesson', id), xp = Math.max(5, Math.round(pct / 4));
+    var r = A.engine.progress.done('grammar_lesson', id, { score: pct, xp: xp });
+    st.res = { right: right, pct: pct, xp: first ? r.xp : 0 }; gSave(id, st);
+  }
+  // ── Tìm lỗ hổng: 1 câu mỗi chủ điểm của tầng (lesson.check), đúng/sai ngay, bản đồ cuối ──
+  function chkTier(A) { var u = EP.road && EP.road.startUnit ? EP.road.startUnit() : 1; return u >= 3 ? 'foundation' : 'a1a2'; }
+  function chkItems(code) {
+    var t = tierOfCode(code), out = [];
+    t.topics.forEach(function (tp) { if (tp.lessons.length && tp.lessons[0].check) out.push({ topic: tp, lesson: tp.lessons[0], c: tp.lessons[0].check }); });
+    return out;
+  }
+  function chkState(A) { var t = chkTier(A), s = store().get('chk', null); if (!s || s.tier !== t || s.fin && s.day !== A.engine.today()) s = { tier: t, a: {}, i: 0, fin: false, day: A.engine.today() }; return s; }
+  function rgCheckIntro(q, A) {
+    var code = chkTier(A), items = chkItems(code), fr = q.from === 'road';
+    return page('s3g-check', 'Tìm lỗ hổng', '', back('#/ielts/grammar', 'Ngữ pháp') + '<section class="card"><div class="cbody"><h2>' + esc(tierOfCode(code).nameVi) + ' · ' + items.length + ' câu</h2><p class="desc">Mỗi chủ điểm 1 câu. Biết ngay chủ điểm nào cần học lại; chủ điểm sai sẽ được gợi ý bài học.</p>' + A.ui.btn('Bắt đầu', { kind: 'pri', href: '#/ielts/grammar/check/run' + roadQ(q, true) }) + '</div></section>');
+  }
+  function rgCheckRun(q, A) {
+    var s = chkState(A), items = chkItems(s.tier), n = items.length, fr = q.from === 'road';
+    var bk = fr ? { label: 'Lộ trình', href: '#/ielts/plan', act: 'r:exit' } : { label: 'Ngữ pháp', href: '#/ielts/grammar' };
+    var i = Math.max(0, Math.min(n - 1, s.i | 0)), it = items[i], ans = s.a[i] != null, c = it.c;
+    var opts = c.options.map(function (t, j) { var cls = 'opt' + (ans ? (j === c.answer ? ' on' : j === s.a[i] ? ' bad' : '') : ''); return '<button type="button" class="' + cls + '" data-act="s3g:rcpick" data-v="' + j + '"' + (ans ? ' aria-disabled="true"' : '') + '><b>' + esc(t) + '</b></button>'; }).join('');
+    var last = i + 1 >= n;
+    var body = '<section class="card s3g-q"><div class="s3g-qh"><span class="chip">' + esc(it.topic.nameVi) + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(c.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p><div class="opts" role="group">' + opts + '</div>' +
+      (ans ? '<div class="s3g-fb ' + (s.a[i] === c.answer ? 'ok' : 'bad') + '" role="status"><b>' + (s.a[i] === c.answer ? 'Chính xác' : 'Chưa đúng') + '</b><p>Đáp án: ' + esc(c.options[c.answer]) + '</p></div>' : '') + '</section><div class="s3g-pf"><span></span>' + A.ui.btn(last ? 'Xem bản đồ' : 'Câu tiếp', { kind: 'pri', act: last ? 's3g:rcfin' : 's3g:rcnext', disabled: !ans }) + '</div>';
+    return A.ui.examFrame({ back: bk, title: 'Tìm lỗ hổng', q: { label: 'Câu ' + (i + 1) + '/' + n, bar: Math.round(i / n * 100) }, body: body });
+  }
+  function rgCheckResult(q, A) {
+    var s = store().get('chk', null); if (!s || !s.fin) return null;
+    var items = chkItems(s.tier), fr = q.from === 'road', right = 0;
+    var rows = items.map(function (it, i) {
+      var ok = s.a[i] === it.c.answer; if (ok) right++;
+      return '<li class="s3g-row"><span class="s3g-rt"><b>' + esc(it.topic.nameEn) + '</b><span class="hint">' + esc(it.topic.nameVi) + '</span></span>' + (ok ? '<span class="chip ok">✓ Vững</span>' : '<a class="chip warn" href="#/ielts/grammar/' + tierOfCode(s.tier).code + '/' + it.topic.slug + '/' + it.lesson.slug + '">Cần học · bài 1</a>') + '</li>';
+    }).join('');
+    var btn = fr ? EP.ui.btn('Về Lộ trình', { kind: 'pri', act: 'r:finish', icon: 'check' }) : EP.ui.btn('Về Ngữ pháp', { kind: 'pri', href: '#/ielts/grammar' });
+    return page('s3g-check', 'Bản đồ lỗ hổng', '', '<section class="card s3g-sum"><h1>' + right + '/' + items.length + ' chủ điểm vững</h1><p class="s3g-xp">' + (s.xp ? '+' + s.xp + ' XP' : '') + '</p><ul class="s3g-list">' + rows + '</ul><div class="s3g-btns">' + btn + '</div></section>');
+  }
+
   // ═══ Thao tác ═══
   function act(a, el, A) {
     var v = el.dataset.v, q = A.parse().q;
     if (a === 'retry') return A.go(A.parse().path + (q.s ? '?s=' + q.s : ''));
+    if (a === 'rgretry') { RG.err = false; RG.busy = false; return A.render(); }
+    if (a === 'rtier') { var ri = +v, rc = ui.rt == null ? (function () { var nx0 = RG.flat.length ? nextLesson(A) : null; return nx0 ? RG.data.indexOf(nx0.tier) : 0; })() : ui.rt; ui.rt = rc === ri ? -1 : ri; return A.render(); }
+    if (a === 'rgpick') { var s1 = gSt(A, el.dataset.id), x1 = RG.flat.filter(function (y) { return y.id === el.dataset.id; })[0], i1 = s1.i | 0; if (s1.a[i1] == null) { s1.a[i1] = v; s1.ok[i1] = v === x1.lesson.exercises[i1].answers[0]; gSave(el.dataset.id, s1); } return A.render(); }
+    if (a === 'rgcheck') {
+      var s2 = gSt(A, el.dataset.id), x2 = RG.flat.filter(function (y) { return y.id === el.dataset.id; })[0], i2 = s2.i | 0, inp = A.$('#f-rga', A.frame), val = inp ? inp.value.trim() : '';
+      if (!val) return A.toast('Hãy nhập câu trả lời', null, 'err');
+      var g2 = gradeEx(x2.lesson.exercises[i2], val); s2.a[i2] = val; s2.ok[i2] = !!g2.ok; s2.typo = s2.typo || {}; if (g2.typo) s2.typo[i2] = 1; gSave(el.dataset.id, s2); return A.render();
+    }
+    if (a === 'rgnext') { var s3 = gSt(A, el.dataset.id); s3.i = (s3.i | 0) + 1; gSave(el.dataset.id, s3); return A.render(); }
+    if (a === 'rgfin') { rgFinish(A, el.dataset.id); return A.render(); }
+    if (a === 'rgredo') { gSave(el.dataset.id, { a: {}, ok: {}, i: 0, res: null }); return A.go('/ielts/grammar/' + el.dataset.id + '/practice' + roadQ(q, true)); }
+    if (a === 'rcpick') { var c1 = chkState(A); if (c1.a[c1.i] == null) { c1.a[c1.i] = +v; store().set('chk', c1); } return A.render(); }
+    if (a === 'rcnext') { var c2 = chkState(A); c2.i = (c2.i | 0) + 1; store().set('chk', c2); return A.render(); }
+    if (a === 'rcfin') {
+      var c3 = chkState(A), its = chkItems(c3.tier), rt = 0; its.forEach(function (it, i) { if (c3.a[i] === it.c.answer) rt++; });
+      var seq = A.engine.progress.list('grammar_check').length + 1, rr = A.engine.progress.done('grammar_check', c3.tier + '#' + seq, { score: Math.round(rt / its.length * 100), xp: 15 });
+      c3.fin = true; c3.xp = rr.xp; store().set('chk', c3); return A.go('/ielts/grammar/check/result' + roadQ(q, true));
+    }
     if (a === 'filter') { ui.filter = !ui.filter; return A.render(); }
     if (a === 'skill') { ui.skill = v; return A.render(); }
     if (a === 'tier') { var i = +v, cur = ui.tier == null ? (function () { var c = TIERS.findIndex(function (t) { return t.topics.some(function (x) { return x.lessons && done(x, q) < x.lessons; }); }); return Math.max(0, c); })() : ui.tier; ui.tier = cur === i ? -1 : i; return A.render(); }
@@ -623,6 +804,8 @@
 
   function after(A) {
     var q = A.parse().q;
+    if (!ui.enterBound) { ui.enterBound = true; A.frame.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target && ev.target.dataset && ev.target.dataset.s3g === 'rga') { var b = A.$('[data-act="s3g:rgcheck"]', A.frame); if (b) b.click(); } }); }
+    var ri = A.$('#f-rga:not([disabled])', A.frame); if (ri && document.activeElement !== ri && !A.isPhone()) ri.focus({ preventScroll: true });
     var inp = A.$('[data-s3g="gp"]', A.frame);
     if (inp && !inp.disabled && ui.gp && document.activeElement !== inp) inp.focus({ preventScroll: true });
     if (ui.dt && !ui.dt.graded && !q.dd && !q.audio && !A.isPhone()) {
@@ -633,24 +816,14 @@
   }
 
   var SCREENS = [
-    ['#/ielts/grammar', '1 · Ngữ pháp: trang chính'],
-    ['#/ielts/grammar?s=new', '1b · Ngữ pháp: người mới (Tiếp theo = Tìm lỗ hổng)'],
+    ['#/ielts/grammar', '1 · Ngữ pháp: 4 tầng, chủ điểm thật'],
     ['#/ielts/grammar?state=loading', '1c · Ngữ pháp: đang tải'],
     ['#/ielts/grammar?state=error', '1d · Ngữ pháp: lỗi tải'],
-    ['#/ielts/grammar/present-simple', '2 · Chủ đề: danh sách bài'],
-    ['#/ielts/grammar/present-simple/2', '3 · Bài học'],
-    ['#/ielts/grammar/present-simple/2/practice?at=1', '4 · Luyện: Nhận diện'],
-    ['#/ielts/grammar/present-simple/2/practice?at=1&r=bad', '4b · Luyện: trả lời sai'],
-    ['#/ielts/grammar/present-simple/2/practice?at=6', '5 · Luyện: Điền từ'],
-    ['#/ielts/grammar/present-simple/2/practice?at=6&r=ok', '5b · Luyện: đúng +10 XP'],
-    ['#/ielts/grammar/present-simple/2/practice?at=6&r=typo', '5c · Luyện: sai chính tả 1 ký tự'],
-    ['#/ielts/grammar/present-simple/2/practice?at=11', '6 · Luyện: Sửa lỗi'],
-    ['#/ielts/grammar/present-simple/2/practice?at=16', '7 · Luyện: Biến đổi câu'],
-    ['#/ielts/grammar/present-simple/2/practice?done=1&review=1', '8 · Tổng kết bài luyện'],
+    ['#/ielts/grammar/a1a2/present-simple', '2 · Chủ điểm: danh sách bài'],
+    ['#/ielts/grammar/a1a2/present-simple/1', '3 · Bài học'],
+    ['#/ielts/grammar/a1a2/present-simple/1/practice', '4 · Luyện: câu đầu'],
     ['#/ielts/grammar/check', '9 · Tìm lỗ hổng: giới thiệu'],
     ['#/ielts/grammar/check/run', '10 · Tìm lỗ hổng: làm bài'],
-    ['#/ielts/grammar/check/run?tierdone=1', '10b · Tìm lỗ hổng: xong tầng'],
-    ['#/ielts/grammar/check/result', '11 · Tìm lỗ hổng: bản đồ'],
     ['#/ielts/grammar/mistakes', '12 · Lỗi sai'],
     ['#/ielts/grammar/mistakes?many=1', '12b · Lỗi sai: nhiều (Xem thêm)'],
     ['#/ielts/grammar/mistakes?empty=1', '12c · Lỗi sai: rỗng'],
@@ -665,6 +838,9 @@
     ['#/ielts/dictation/d1?mode=full&dd=replay', '18 · Chính tả: tự phát lại'],
     ['#/ielts/dictation/d1?mode=full&done=1', '19 · Chính tả: tổng kết']
   ];
+  EP.real = EP.real || {};
+  EP.real.grammar = function () { return '/ielts/grammar/next'; };
+  EP.real.grammar_check = function () { return '/ielts/grammar/check'; };
   EP.register({ id: ID, prefix: 's3g', sprint: 'S3', title: 'Ngữ pháp, Chính tả', screens: SCREENS, route: route, act: act, overlay: overlay, after: after,
     reset: function () { store().clear(); ui.tier = null; ui.skill = 'all'; ui.lv = 'all'; ui.tp = 'all'; ui.sent = ''; ui.open = {}; ui.hash = null; } });
 })();
