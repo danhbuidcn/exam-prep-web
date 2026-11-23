@@ -23,6 +23,8 @@ import {
   submitAttempt,
   testForTaking,
   getProgressSummary,
+  markNotificationsRead,
+  readNotifications,
   readAiUsage,
   readAppVersion,
   readConsents,
@@ -93,6 +95,13 @@ app.delete("/me", requireFreshAuth, async (c) => {
 });
 
 app.get("/me/progress", async (c) => c.json(await getProgressSummary(c.get("user"))));
+
+// ---- F9: notifications ----
+app.get("/me/notifications", async (c) => c.json(await readNotifications(c.get("user"))));
+app.post("/me/notifications/read", async (c) => {
+  await markNotificationsRead(c.get("user"));
+  return c.body(null, 204);
+});
 
 app.post("/ai/run", async (c) => c.json(await runPending({ max: 5 })));
 

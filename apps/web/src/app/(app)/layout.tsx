@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/db/session";
 import { getProfile } from "@/lib/api";
-import { getProgressSummary } from "@/lib/api";
+import { getNotifications, getProgressSummary } from "@/lib/api";
+import { settle } from "@/components/plan/shared";
 import { toLocale } from "@/lib/i18n";
 import { toProgram } from "@/lib/nav";
 import { Sidebar } from "@/components/shell/sidebar";
@@ -15,7 +16,9 @@ import { levelFromXp } from "@exam-prep/core";
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const [user, profile, progress] = await Promise.all([requireUser(), getProfile(), getProgressSummary()]);
+  const [user, profile, progress, notes] = await Promise.all([requireUser(), getProfile(), getProgressSummary(), settle(getNotifications())]);
+  // A failed notifications read only hides the badge; the app shell still renders.
+  const notifications = notes?.items ?? [];
   if (!profile.onboarded_at) redirect("/onboarding");
   const program = toProgram(profile.program);
   const theme = (["light", "dark"] as string[]).includes(profile.theme) ? (profile.theme as "light" | "dark") : "system";
@@ -40,6 +43,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           name={profile.display_name}
           email={user.email}
           locale={locale}
+          notifications={notifications}
         />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
@@ -64,6 +68,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           streak={progress.streak}
           xp={progress.xp}
           level={progress.level}
+          notifications={notifications}
         />
       </div>
     </div>

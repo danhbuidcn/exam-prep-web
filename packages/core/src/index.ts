@@ -5,6 +5,7 @@ export { readProfile, updateProfile } from "./profile/repo";
 export { awardXp, getProgressSummary, type ProgressSummary } from "./progress/service";
 export { dailyGoalXp, goalShare, type DailyGoal } from "./progress/daily-goal";
 export { levelFromXp } from "./progress/xp";
+export { markNotificationsRead, readNotifications, type NotificationItem, type NotificationKind, type NotificationsView } from "./progress/notifications";
 export type { UserContext } from "./user-context";
 export { addConsent, deleteAccount, readAiUsage, readConsents } from "./account/repo";
 export type { ConsentState, Consents } from "./account/repo";

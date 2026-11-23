@@ -102,6 +102,15 @@ describe.skipIf(!hasSupabase)("endpoints", () => {
     expect(await json(res)).toEqual({ xp: 0, level: 1, streak: 0, goal: { xpToday: 0, goalXp: expect.any(Number), met: false } });
   });
 
+  it("GET /me/notifications lists today's reminders; POST /me/notifications/read marks stored notes read", async () => {
+    const res = await call("GET", "/me/notifications", tokenA);
+    expect(res.status).toBe(200);
+    const body = (await json(res)) as { today: string; items: { kind: string; group: number }[] };
+    expect(body.today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(body.items.every((i) => [0, 1, 2].includes(i.group))).toBe(true);
+    expect((await call("POST", "/me/notifications/read", tokenA)).status).toBe(204);
+  });
+
   it("POST /ai/run answers for a signed-in user", async () => {
     const res = await call("POST", "/ai/run", tokenA);
     expect(res.status).toBe(200);

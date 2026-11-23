@@ -13,6 +13,8 @@ describe("auth and errors (no database)", () => {
     ["PATCH", "/api/v1/me"],
     ["POST", "/api/v1/me/onboarding"],
     ["GET", "/api/v1/me/progress"],
+    ["GET", "/api/v1/me/notifications"],
+    ["POST", "/api/v1/me/notifications/read"],
     ["POST", "/api/v1/ai/run"],
   ])("%s %s without token → 401", async (method, path) => {
     const res = await app.request(path, { method });

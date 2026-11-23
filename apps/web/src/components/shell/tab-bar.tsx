@@ -10,7 +10,9 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./nav-icon";
 import { LinkPending } from "./link-pending";
+import type { NotificationItem } from "@exam-prep/core";
 import { AccountMenuLinks, ProgressStats, UserIdentity } from "./sidebar-footer";
+import { UnreadBadge, useNotificationRead } from "./notifications";
 
 const TAB_KEYS = ["plan", "dashboard", "mock-tests", "vocab"];
 const GROUPS = [
@@ -28,6 +30,7 @@ export function TabBar({
   streak,
   xp,
   level,
+  notifications = [],
 }: {
   program: Program;
   locale: Locale;
@@ -36,8 +39,10 @@ export function TabBar({
   streak: number;
   xp: number;
   level: number;
+  notifications?: NotificationItem[];
 }) {
   const pathname = usePathname();
+  const { unread } = useNotificationRead(notifications);
   const [open, setOpen] = useState(false);
   const items = menuFor(program);
   const tabs = TAB_KEYS.map((k) => items.find((i) => i.key === k)).filter(Boolean) as MenuItem[];
@@ -62,7 +67,10 @@ export function TabBar({
       })}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger aria-haspopup="dialog" className={tabClass(!inTabs && !sub)}>
-          <Ellipsis className="size-5" aria-hidden />
+          <span className="relative">
+            <Ellipsis className="size-5" aria-hidden />
+            <UnreadBadge n={unread} className="absolute -right-3 -top-2" />
+          </span>
           <span>{t(locale, "moreTab")}</span>
         </SheetTrigger>
         <SheetContent
@@ -73,7 +81,7 @@ export function TabBar({
           <SheetTitle className="pb-3 text-center text-base font-semibold">{t(locale, "allItems")}</SheetTitle>
           <div className="flex flex-col gap-2.5 border-b pb-3">
             <div className="flex items-center gap-2.5">
-              <UserIdentity name={name} email={email} />
+              <UserIdentity name={name} email={email} unread={unread} />
             </div>
             <ProgressStats streak={streak} xp={xp} level={level} locale={locale} />
           </div>
@@ -115,7 +123,7 @@ export function TabBar({
           })}
           <p className="pb-2 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(locale, "account")}</p>
           <div className="flex flex-col gap-0.5">
-            <AccountMenuLinks locale={locale} onNavigate={() => setOpen(false)} />
+            <AccountMenuLinks locale={locale} onNavigate={() => setOpen(false)} notif={{ unread }} />
           </div>
         </SheetContent>
       </Sheet>
