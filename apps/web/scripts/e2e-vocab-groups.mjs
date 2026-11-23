@@ -1,5 +1,5 @@
 // Click-through test of the F9 word-group screens against a running web app (default http://localhost:3099)
-// and local Supabase (personal + content) with the pilot groups seeded (node content/scripts/word-groups/seed.mjs).
+// and local Supabase with the pilot groups seeded (node content/scripts/word-groups/seed.mjs).
 // Usage: node apps/web/scripts/e2e-vocab-groups.mjs [--shots dir]      VW=390 VH=844 for a phone-sized run
 import { readFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -22,7 +22,7 @@ const ok = (cond, message) => {
 };
 
 const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const content = createClient(env.CONTENT_SUPABASE_URL, env.CONTENT_SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const content = admin;
 const email = `e2e-vocab-${Date.now()}@example.com`;
 const password = "test-password-123";
 const { data: created, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });

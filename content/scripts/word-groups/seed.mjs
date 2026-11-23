@@ -1,7 +1,7 @@
 // Loads word-group batches into the Content DB: words.entry + words.ipa_uk, word_groups (incl. v2 fields) and word_roots.
 // Runs the validator first and stops on any error. Words must already exist (content/scripts/seed-s3.mjs --only words).
 // Usage: node content/scripts/word-groups/seed.mjs [--cloud]
-// Keys: CONTENT_SUPABASE_URL / CONTENT_SUPABASE_SERVICE_ROLE_KEY (CLOUD_… with --cloud) from the environment or apps/web/.env.local.
+// Keys: NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (CLOUD_SUPABASE_URL / CLOUD_SUPABASE_SERVICE_ROLE_KEY with --cloud) from the environment or apps/web/.env.local.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -16,14 +16,15 @@ if (errors.length) {
 }
 
 const cloud = process.argv.includes("--cloud");
-const prefix = cloud ? "CLOUD_CONTENT_SUPABASE" : "CONTENT_SUPABASE";
+const urlName = cloud ? "CLOUD_SUPABASE_URL" : "NEXT_PUBLIC_SUPABASE_URL";
+const keyName = cloud ? "CLOUD_SUPABASE_SERVICE_ROLE_KEY" : "SUPABASE_SERVICE_ROLE_KEY";
 const envFile = path.join(root, "apps/web/.env.local");
 const fileEnv = existsSync(envFile)
   ? Object.fromEntries(readFileSync(envFile, "utf8").split("\n").filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]))
   : {};
-const url = process.env[`${prefix}_URL`] ?? fileEnv[`${prefix}_URL`];
-const key = process.env[`${prefix}_SERVICE_ROLE_KEY`] ?? fileEnv[`${prefix}_SERVICE_ROLE_KEY`];
-if (!url || !key) throw new Error(`Missing ${prefix}_URL / ${prefix}_SERVICE_ROLE_KEY (environment or apps/web/.env.local)`);
+const url = process.env[`${urlName}`] ?? fileEnv[`${urlName}`];
+const key = process.env[`${keyName}`] ?? fileEnv[`${keyName}`];
+if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} (environment or apps/web/.env.local)`);
 const db = createClient(url, key, { auth: { persistSession: false } });
 
 async function upsert(table, rows, onConflict = "id,version") {

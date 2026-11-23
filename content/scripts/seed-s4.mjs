@@ -17,10 +17,11 @@ const env = Object.fromEntries(
     .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
 );
 const cloud = process.argv.includes("--cloud");
-const prefix = cloud ? "CLOUD_CONTENT_SUPABASE" : "CONTENT_SUPABASE";
-const url = env[`${prefix}_URL`];
-const key = env[`${prefix}_SERVICE_ROLE_KEY`];
-if (!url || !key) throw new Error(`Missing ${prefix}_URL / ${prefix}_SERVICE_ROLE_KEY in ${envFile}`);
+const urlName = cloud ? "CLOUD_SUPABASE_URL" : "NEXT_PUBLIC_SUPABASE_URL";
+const keyName = cloud ? "CLOUD_SUPABASE_SERVICE_ROLE_KEY" : "SUPABASE_SERVICE_ROLE_KEY";
+const url = env[`${urlName}`];
+const key = env[`${keyName}`];
+if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} in ${envFile}`);
 const db = createClient(url, key, { auth: { persistSession: false } });
 
 /** Stable uuid (v5-style layout) from a name (same as seed-s3.mjs). */

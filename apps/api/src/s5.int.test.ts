@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users";
 
-const hasContent = Boolean(process.env.CONTENT_SUPABASE_URL && process.env.CONTENT_SUPABASE_ANON_KEY);
+const hasContent = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 let a: TestUser;
 let b: TestUser;

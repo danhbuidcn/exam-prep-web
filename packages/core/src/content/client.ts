@@ -1,31 +1,29 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { db } from "../db/admin";
 
-const url = () => process.env.CONTENT_SUPABASE_URL;
-const anonKey = () => process.env.CONTENT_SUPABASE_ANON_KEY;
-const serviceKey = () => process.env.CONTENT_SUPABASE_SERVICE_ROLE_KEY;
+// Content tables (tests, words, grammar, ...) live in the same Supabase project as user data.
+// They are read-only for the app: RLS gives anon/authenticated `select` and no write policy.
 
-/** True when the Content project is configured (integration tests skip when it is not). */
+const url = () => process.env.NEXT_PUBLIC_SUPABASE_URL;
+const anonKey = () => process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+/** True when the Supabase project is configured (integration tests skip when it is not). */
 export const hasContentDb = Boolean(
-  process.env.CONTENT_SUPABASE_URL && process.env.CONTENT_SUPABASE_ANON_KEY && process.env.CONTENT_SUPABASE_SERVICE_ROLE_KEY,
+  process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY,
 );
 
 let reader: SupabaseClient | undefined;
-let writer: SupabaseClient | undefined;
 
-/** Read-only client for the Content project (anon key; RLS allows select only). */
+/** Read-only client for content tables (anon key; RLS allows select only). */
 export function contentDb(): SupabaseClient {
   if (!reader) {
-    if (!url() || !anonKey()) throw new Error("Missing CONTENT_SUPABASE_URL / CONTENT_SUPABASE_ANON_KEY");
+    if (!url() || !anonKey()) throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY");
     reader = createClient(url()!, anonKey()!, { auth: { persistSession: false } });
   }
   return reader;
 }
 
-/** Write access to Content. Only the seed script and tests use it; never deploy this key to Vercel. */
+/** Write access to content tables (service role). Only seed scripts and tests use it. */
 export function adminContentDb(): SupabaseClient {
-  if (!writer) {
-    if (!url() || !serviceKey()) throw new Error("Missing CONTENT_SUPABASE_URL / CONTENT_SUPABASE_SERVICE_ROLE_KEY");
-    writer = createClient(url()!, serviceKey()!, { auth: { persistSession: false } });
-  }
-  return writer;
+  return db() as unknown as SupabaseClient;
 }
