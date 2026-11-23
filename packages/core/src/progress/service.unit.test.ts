@@ -2,21 +2,44 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const rpc = vi.fn();
 const maybeSingle = vi.fn();
+const events = vi.fn();
 vi.mock("../profile/repo", () => ({
-  readProfile: async () => ({ timezone: "Asia/Ho_Chi_Minh" }),
+  readProfile: async () => ({ timezone: "Asia/Ho_Chi_Minh", minutes_per_day: 60 }),
 }));
 
 import { awardXpOnce, getProgressSummary, testXpRef } from "./service";
 
 const ctx = {
   userId: "user-1",
-  db: { rpc, from: () => ({ select: () => ({ eq: () => ({ maybeSingle }) }) }) },
+  db: {
+    rpc,
+    from: (table: string) =>
+      table === "xp_events"
+        ? { select: () => ({ gte: () => ({ limit: events }) }) }
+        : { select: () => ({ eq: () => ({ maybeSingle }) }) },
+  },
 } as never;
 
 describe("getProgressSummary", () => {
   beforeEach(() => {
     rpc.mockReset();
     maybeSingle.mockReset();
+    events.mockReset();
+    events.mockResolvedValue({ data: [], error: null });
+  });
+
+  it("reports today's goal: minutes ÷ 3 XP, met once anything is done today", async () => {
+    rpc.mockResolvedValue({ data: 100, error: null });
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+    maybeSingle.mockResolvedValue({ data: { current: 2, longest: 2, last_day: today }, error: null });
+    events.mockResolvedValue({ data: [{ amount: 15, created_at: new Date().toISOString() }], error: null });
+    expect((await getProgressSummary(ctx)).goal).toEqual({ xpToday: 15, goalXp: 20, met: true });
+  });
+
+  it("is not met before the first item of the day", async () => {
+    rpc.mockResolvedValue({ data: 0, error: null });
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    expect((await getProgressSummary(ctx)).goal).toEqual({ xpToday: 0, goalXp: 20, met: false });
   });
 
   it("reads total XP through the xp_total function, not a row scan", async () => {

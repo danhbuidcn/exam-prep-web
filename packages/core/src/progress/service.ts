@@ -1,6 +1,7 @@
 import { readProfile } from "../profile/repo";
 import type { UserContext } from "../user-context";
 import { BADGES, newlyEarned } from "./badges";
+import { dailyGoalOf, xpOnDay, type DailyGoal } from "./daily-goal";
 import { dayNumber, localDay } from "./streak";
 import { XP, levelFromXp, type XpKind } from "./xp";
 
@@ -95,10 +96,21 @@ export async function awardXp(
   return { total, level, newBadges };
 }
 
-export async function getProgressSummary(ctx: UserContext): Promise<{ xp: number; level: number; streak: number }> {
-  const [xp, streak, profile] = await Promise.all([totalXp(ctx), getStreak(ctx), readProfile(ctx)]);
+/** XP events of the last ~2 days: enough to cover "today" in any time zone. */
+async function recentXpEvents({ db: client }: UserContext): Promise<{ amount: number; created_at: string }[]> {
+  const since = new Date(Date.now() - 50 * 3_600_000).toISOString();
+  const { data, error } = await client.from("xp_events").select("amount, created_at").gte("created_at", since).limit(1000);
+  if (error) throw error;
+  return data ?? [];
+}
+
+export type ProgressSummary = { xp: number; level: number; streak: number; goal: DailyGoal };
+
+export async function getProgressSummary(ctx: UserContext): Promise<ProgressSummary> {
+  const [xp, streak, profile, events] = await Promise.all([totalXp(ctx), getStreak(ctx), readProfile(ctx), recentXpEvents(ctx)]);
   const today = localDay(new Date(), profile.timezone);
   // A streak whose last day is older than yesterday has already lapsed.
   const alive = streak.last_day !== null && dayNumber(today) - dayNumber(streak.last_day) <= 1;
-  return { xp, level: levelFromXp(xp).level, streak: alive ? streak.current : 0 };
+  const goal = dailyGoalOf({ xpToday: xpOnDay(events, today, profile.timezone), minutesPerDay: profile.minutes_per_day, streakLastDay: streak.last_day, today });
+  return { xp, level: levelFromXp(xp).level, streak: alive ? streak.current : 0, goal };
 }
