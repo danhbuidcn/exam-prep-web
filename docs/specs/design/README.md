@@ -1,6 +1,6 @@
 # Mockup toàn project (demo chung)
 
-Một demo bấm được cho cả project IELTS: [demo/index.html](demo/index.html) (mở bằng trình duyệt, không cần server). Thanh công cụ trên cùng có ô **Thiết bị** (390 / 768 / 1440), **Màu** (sáng/tối) và **Màn** (liệt kê mọi màn theo sprint). Link: `#/<route>?d=mobile|tablet|desktop&t=light|dark`. Token và quy tắc bố cục: [design-system.md](../design-system.md).
+Một demo bấm được cho cả project IELTS: [demo/index.html](demo/index.html) (mở bằng trình duyệt, không cần server). Thanh công cụ trên cùng có ô **Thiết bị** (390 / 768 / 1440 / 1920), **Màu** (sáng/tối) và **Màn** (liệt kê mọi màn theo sprint). Link: `#/<route>?d=mobile|tablet|desktop|wide&t=light|dark`. Token và quy tắc bố cục: [design-system.md](../design-system.md).
 
 ## Cấu trúc
 
@@ -50,6 +50,7 @@ EP.register({
 
 ```bash
 tools/check-tokens.sh docs/specs/design/demo        # không có mã màu ngoài khối token
+node tools/check-shell.mjs                         # khung trang thống nhất: lề, nền, font giống nhau ở mọi màn, 0 dải trống
 node tools/check-doc-links.mjs                    # mọi link tương đối trong docs/**/*.md phải trỏ tới file có thật
 node tools/mockup-shots.mjs --module <id>           # ảnh 3 cỡ × sáng/tối vào docs/specs/design/screenshots/, báo tràn ngang + lỗi console
 ```
