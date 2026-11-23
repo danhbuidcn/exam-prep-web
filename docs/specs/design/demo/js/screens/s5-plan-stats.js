@@ -53,7 +53,7 @@
 
   // ── Hàm nhỏ ──
   function esc(s) { return EP.ui.esc(s); }
-  function scnOf(q) { return SC[q.s] ? q.s : 'mid'; }
+  function scnOf(q) { return q.s && SC[q.s] ? q.s : 'live'; }
   // Link nội bộ giữ các tham số kịch bản: href('/ielts/plan', q, { n: 2 }, ['s','rm','from','node'])
   function href(path, q, add, keys) {
     var parts = [];
@@ -247,7 +247,8 @@
   }
 
   // ═════════ F8 · Tổng quan (+ F5 kế hoạch hôm nay, F4 band dự đoán) ═════════
-  function planModel(q) {
+  function planModel(q, A) {
+    if (scnOf(q) === 'live') return liveModel(A || EP.api());
     var scn = scnOf(q), c = SC[scn], L = (roadState()[scn] || {}).done || {}, items = c.steps.map(function (it, j) {
       var o = Object.assign({}, it), hasDiag = c.steps[0].id === 'diag', idx = hasDiag ? j - 1 : j;
       o.done = !!L[it.id] || (!hasDiag || j > 0 ? c.prog[idx] === 1 : false);
@@ -259,11 +260,11 @@
       next: items.filter(function (o) { return !o.done; })[0] || null };
   }
   function itemHref(it, q, scn) {
-    var base = KINDS[it.k].href;
-    return '#' + base + (base.indexOf('?') < 0 ? '?' : '&') + 'from=road&node=' + it.id + '&s=' + scn;
+    var base = scn === 'live' ? EP.road.hrefOf({ kind: it.k }, EP.api()) : KINDS[it.k].href;
+    return '#' + base + (base.indexOf('?') < 0 ? '?' : '&') + 'from=road&node=' + it.id + (scn === 'live' ? '' : '&s=' + scn);
   }
   function itemRow(it, m, q, lit) {
-    var kd = KINDS[it.k], open = ui.open[it.id], sub = it.m + ' phút' + (it.band ? ' · ≈Band ' + it.band : '');
+    var kd = rkind(it.k), open = ui.open[it.id], sub = it.m + ' phút' + (it.band ? ' · ≈Band ' + it.band : '');
     var nxt = m.items.filter(function (o) { return !o.done && o.id !== it.id; })[0];
     return '<li class="s5-it' + (lit ? ' lit' : '') + (it.done ? ' ok' : '') + '"><div class="s5-it-r"><span class="s5-ic k-' + kd.c + (it.done ? ' on' : '') + '">' + ic(it.done ? 'check' : kd.ic, 20) + '</span>' +
       '<span class="s5-it-t"><b>' + esc(it.t) + '</b><small>' + sub + '</small></span>' +
@@ -275,40 +276,33 @@
     if (q.load) return card('Kế hoạch hôm nay', A.ui.loading(), { cls: 's5-plan' });
     if (q.err === 'plan') return card('Kế hoạch hôm nay', A.ui.error({ title: 'Không tải được', desc: 'Kế hoạch hôm nay chưa tải được.', act: 's5:retry' }), { cls: 's5-plan' });
     var c = m.c, pct = m.done / m.total * 100, right = '<span class="s5-ringw">' + EP.ui.ring(pct, 56) + '<small>' + m.done + '/' + m.total + ' xong</small></span>';
-    var cap = '<p class="s5-eyebrow">Bước ' + c.no + ' · Chặng ' + c.unit + '</p>';
+    var cap = '<p class="s5-eyebrow">' + (m.scn === 'live' ? esc(m.stepName) : 'Bước ' + c.no) + ' · Chặng ' + c.unit + '</p>';
     if (m.full) {
-      var nx = m.scn === 'stepdone' || m.full ? STEP25 : [];
-      var rows = nx.map(function (o) { var kd = KINDS[o.k]; return '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-' + kd.c + '">' + ic(kd.ic, 20) + '</span><span class="s5-it-t"><b>' + esc(o.t) + '</b><small>' + o.m + ' phút</small></span></div></li>'; }).join('');
-      return card('Kế hoạch hôm nay', cap + '<div class="s5-allok">' + ic('trophy', 28) + '<div><b>Xong Bước ' + c.no + '</b><small>Đã mở Bước ' + (c.no + 1) + (m.met ? ' · hôm nay đã đạt' : '') + '</small></div></div>' +
-        '<p class="s5-grp">BƯỚC ' + (c.no + 1) + ' · ' + nx.length + ' MỤC</p><ul class="s5-its">' + rows + '</ul>' +
+      var nx = m.scn === 'live' ? [] : STEP25;
+      var rows = nx.map(function (o) { var kd = rkind(o.k); return '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-' + kd.c + '">' + ic(kd.ic, 20) + '</span><span class="s5-it-t"><b>' + esc(o.t) + '</b><small>' + o.m + ' phút</small></span></div></li>'; }).join('');
+      return card('Kế hoạch hôm nay', cap + '<div class="s5-allok">' + ic('trophy', 28) + '<div><b>' + (m.scn === 'live' ? 'Xong hết các Bước đang mở' : 'Xong Bước ' + c.no) + '</b><small>' + (m.scn === 'live' ? 'Mở Lộ trình để xem Bước sau' : 'Đã mở Bước ' + (c.no + 1)) + (m.met ? ' · hôm nay đã đạt' : '') + '</small></div></div>' +
+        (nx.length ? '<p class="s5-grp">BƯỚC ' + (c.no + 1) + ' · ' + nx.length + ' MỤC</p><ul class="s5-its">' + rows + '</ul>' : '') +
         '<div class="s5-btns">' + EP.ui.btn('Mở Lộ trình →', { kind: 'pri', href: href('/ielts/plan', q) }) + '</div>', { cls: 's5-plan', right: right.replace('s5-ringw"', 's5-ringw ok"') });
     }
     var lit = m.next, rest = m.items.filter(function (o) { return o !== lit; });
     var extra = '<p class="s5-grp">VIỆC KHÁC</p><ul class="s5-its s5-extra">' +
-      '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-p">' + ic('repeat', 20) + '</span><span class="s5-it-t"><b>Ôn từ vựng</b><small>22 từ đến hạn</small></span><a class="btn out sm" href="#/ielts/vocab/review?kind=review">Bắt đầu</a></div></li>' +
-      '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-p">' + ic('Nhật ký lỗi', 20) + '</span><span class="s5-it-t"><b>Nhật ký lỗi</b><small>Ôn 6 câu sai</small></span><a class="btn out sm" href="#/ielts/error-log">Bắt đầu</a></div></li></ul>';
+      '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-p">' + ic('repeat', 20) + '</span><span class="s5-it-t"><b>Ôn từ vựng</b><small>' + A.engine.srs.due().length + ' từ đến hạn</small></span><a class="btn out sm" href="#/ielts/vocab/review?kind=review">Bắt đầu</a></div></li>' +
+      '<li class="s5-it"><div class="s5-it-r"><span class="s5-ic k-p">' + ic('Nhật ký lỗi', 20) + '</span><span class="s5-it-t"><b>Nhật ký lỗi</b><small>Xem lại câu sai</small></span><a class="btn out sm" href="#/ielts/error-log">Bắt đầu</a></div></li></ul>';
     return card('Kế hoạch hôm nay', cap + (m.met ? '<p class="s5-day ok">' + ic('check', 16) + 'Hôm nay đã đạt · ' + m.streak + ' ngày liên tiếp</p>' : '<p class="s5-day">' + ic('flame', 16) + 'Xong 1 mục bất kỳ là đạt hôm nay</p>') +
       '<p class="s5-grp">BẮT ĐẦU TỪ ĐÂY</p><ul class="s5-its">' + itemRow(lit, m, q, true) + '</ul>' +
       (rest.length ? '<p class="s5-grp">CÒN LẠI TRONG BƯỚC (' + rest.length + ')</p><ul class="s5-its">' + rest.map(function (o) { return itemRow(o, m, q, false); }).join('') + '</ul>' : '') + extra +
       '<a class="lnk s5-lk" href="' + href('/ielts/plan', q) + '">Mở Lộ trình ' + ic('chev', 16) + '</a>', { cls: 's5-plan', right: right });
   }
   function greetCard(m, q, A) {
-    var unread = A.store(ID).get('read', false) ? 0 : 3;
+    refreshNotes(A, m); var unread = A.store(ID).get('read', false) ? 0 : NOTES.filter(function (n) { return n.u; }).length;
     var bell = '<button type="button" class="s5-bellb" data-act="s5:bell" aria-label="Thông báo' + (unread ? ', ' + unread + ' chưa đọc' : '') + '" aria-expanded="' + ui.bell + '">' + ic('bell', 22) + (unread ? '<i class="s5-badge">' + unread + '</i>' : '') + '</button>';
     var band = m.c.band ? '<b class="s5-tl-v">' + m.c.band + ' <span>→ ' + GOAL + '</span></b><small>Band dự đoán · ước tính</small>' : '<b class="s5-tl-v">— <span>→ ' + GOAL + '</span></b><small>Chưa có band</small>';
     var body = q.load ? A.ui.loading() :
       '<div class="s5-tiles"><div class="s5-tile fl">' + ic('flame', 24) + '<div><b class="s5-tl-v">' + m.streak + ' ngày</b><small>' + (m.met ? 'Hôm nay đã đạt' : 'Chuỗi ngày') + '</small></div></div>' +
       '<button type="button" class="s5-tile bd" data-act="s5:band" aria-label="Xem band dự đoán">' + ic('target', 24) + '<div>' + band + '</div></button></div>';
-    return '<section class="card s5-c s5-greet"><div class="s5-gh"><div><h2>Chào An</h2><p class="desc">Thứ Tư, 18/11/2026 · còn 304 ngày đến kỳ thi</p></div>' + bell + '</div>' + body + (ui.bell ? bellPop(q, A) : '') + '</section>';
+    return '<section class="card s5-c s5-greet"><div class="s5-gh"><div><h2>Chào ' + esc(A.S.user.name || 'bạn') + '</h2><p class="desc">' + todayLine(A) + '</p></div>' + bell + '</div>' + body + (ui.bell ? bellPop(q, A) : '') + '</section>';
   }
-  var NOTES = [
-    { ic: 'calendar', t: 'Hôm nay còn 2 mục (~45 phút) để xong Bước 24', w: '19:30', g: 0, u: 1, to: '/ielts/plan' },
-    { ic: 'Từ vựng', t: 'Có 22 từ đang chờ ôn', w: '08:05', g: 0, u: 1, to: '/ielts/vocab' },
-    { ic: 'award', t: 'Xong Bước 23!', w: 'Hôm qua · 21:40', g: 1, u: 1, to: '/ielts/plan' },
-    { ic: 'flame', t: 'Còn 38 phút để giữ chuỗi 5 ngày', w: 'Hôm qua · 23:22', g: 1, u: 0, to: '/ielts/plan' },
-    { ic: 'trophy', t: 'Bạn đạt Mốc 1: Band 5.0', w: '14/11', g: 2, u: 0, to: '/ielts/stats' },
-    { ic: 'clock', t: 'Mốc 1 lùi thêm 4 tuần', w: '02/11', g: 2, u: 0, to: '/ielts/plan' }
-  ];
+  var NOTES = [];   // dựng lại từ tiến độ thật mỗi lần vẽ (refreshNotes)
   function noteLi(n, read) {
     var u = n.u && !read;
     return '<li><a class="s5-nt' + (u ? ' s5-unread' : '') + '" href="#' + n.to + '"><span class="s5-nic">' + ic(n.ic, 18) + '</span><span class="s5-nt-t"><b>' + esc(n.t) + '</b><small>' + n.w + '</small></span>' + (u ? '<i class="s5-dotu" aria-label="Chưa đọc"></i>' : '') + '</a></li>';
@@ -322,7 +316,7 @@
   function suggest(m, q, A) {
     if (q.load) return '<section class="card s5-c s5-sug">' + '<div class="s5-cb">' + A.ui.loading() + '</div></section>';
     var hidden = A.store(ID).get('later', {});
-    var kind = q.sug || ({ new: 'baseline', mid: 'four', done: 'remind', stepdone: 'none' })[m.scn];
+    var kind = q.sug || (m.scn === 'live' ? (m.c.band == null ? 'baseline' : m.met ? 'remind' : 'none') : ({ new: 'baseline', mid: 'four', done: 'remind', stepdone: 'none' })[m.scn]);
     if (kind === 'none' || hidden[kind]) return '';
     var b = { baseline: ['target', 'Tìm band khởi đầu', 'Làm bài ngắn ~10 phút để biết bạn đang ở đâu. Lộ trình cập nhật ngay.', ['Bắt đầu', dlink('/ielts/diagnostic', q)]],
       four: ['layers', 'Hoàn thiện 4 kỹ năng', 'Viết 1 bài và Nói 3 phần (~25 phút) để band đủ cả Viết, Nói.', ['Bắt đầu', dlink('/ielts/diagnostic/sw', q)]],
@@ -335,26 +329,27 @@
       (b[3][1] ? EP.ui.btn(b[3][0], { kind: 'pri', href: b[3][1] }) : EP.ui.btn(b[3][0], { kind: 'pri', act: b[3][2] })) + EP.ui.btn('Để sau', { kind: 'ghost', act: 's5:later', data: { k: kind } }) + '</div></div></section>';
   }
   function dash(q, A) {
-    var m = planModel(q);
+    var m = planModel(q, A);
     return '<div class="page s5-page s5-dash">' + head('Tổng quan') +
       '<div class="s5-a-greet">' + greetCard(m, q, A) + '</div><div class="s5-a-plan">' + planCard(m, q, A) + '</div>' +
       '<div class="s5-a-sug">' + suggest(m, q, A) + '</div>' +
       '<div class="s5-a-link"><a class="btn out wide" href="#/ielts/stats">' + ic('Thống kê', 16) + 'Xem thống kê →</a></div></div>';
   }
   function bandDialog(q, A) {
-    var isNew = scnOf(q) === 'new', src = isNew ? ['Tự khai', 'Tự khai', 'Tự khai', 'Tự khai'] : ['5 bài chấm gần nhất', '5 bài chấm gần nhất', 'Bài đầu vào', 'Tự khai'];
-    var rows = ['r', 'l', 'w', 's'].map(function (k, i) {
-      return '<li class="s5-bd-r sk-' + k + '"><span class="s5-sk-n">' + ic(SK[k].ic, 16) + SK[k].n + '</span><small>' + src[i] + '</small>' + bandOf(isNew ? '4.5' : BANDS[k], k) + '</li>';
+    var sb = skillBands(A), ov = overallBand(A);
+    var rows = ['r', 'l', 'w', 's'].map(function (k) {
+      return '<li class="s5-bd-r sk-' + k + '"><span class="s5-sk-n">' + ic(SK[k].ic, 16) + SK[k].n + '</span><small>' + (sb[k] ? sb[k].src : 'Chưa có') + '</small>' + (sb[k] ? bandOf(sb[k].v, k) : '<span class="num">—</span>') + '</li>';
     }).join('');
-    return '<ul class="s5-bd">' + rows + '</ul><div class="s5-bd-t"><span>Band tổng</span>' + bandOf(isNew ? '4.5' : '5.0') + '</div><p class="s5-cap">Tầng của bạn: <b>' + (isNew ? 'Định dạng' : 'Định dạng') + '</b>. Band còn là ước tính cho tới khi đủ bài được chấm.</p>';
+    return '<ul class="s5-bd">' + rows + '</ul><div class="s5-bd-t"><span>Band tổng</span>' + (ov ? bandOf(ov) : '<span class="num">—</span>') + '</div><p class="s5-cap">Tầng của bạn: <b>' + tierName(EP.road.live({}).c.unit) + '</b>. Band còn là ước tính cho tới khi đủ bài được chấm.</p>';
   }
 
   // ═════════ F9 · Thông báo ═════════
   function notif(q, A) {
+    refreshNotes(A, planModel({}, A));
     var read = A.store(ID).get('read', false), perm = q.perm || A.store(ID).get('perm', 'ask'), unread = read ? 0 : NOTES.filter(function (n) { return n.u; }).length;
     var body;
     if (q.notify === 'err') body = A.ui.error({ title: 'Không tải được thông báo', act: 's5:retry' });
-    else if (q.notify === 'empty') body = A.ui.empty({ icon: 'bell', title: 'Chưa có thông báo' });
+    else if (q.notify === 'empty' || !NOTES.length) body = A.ui.empty({ icon: 'bell', title: 'Chưa có thông báo', desc: 'Làm một mục trong Đường học để có thông báo đầu tiên.' });
     else {
       var gs = ['HÔM NAY', 'HÔM QUA', 'TRƯỚC ĐÓ'];
       body = [0, 1, 2].map(function (g) {
@@ -372,144 +367,192 @@
 
   // ═════════ F10 · Thống kê (+ F7 Mastery) ═════════
   var RANGES = [['week', 'Tuần'], ['month', 'Tháng'], ['3m', '3 tháng'], ['6m', '6 tháng'], ['all', 'Tất cả']];
-  function rnd(i, s) { var x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); }
-  function snap(v) { return Math.round(v * 2) / 2; }
-  function series(range) {
-    var N = { week: 3, month: 8, '3m': 16, '6m': 24, all: 30 }[range] || 8, growth = { week: 0.0, month: 0.5, '3m': 1.0, '6m': 1.5, all: 2.0 }[range];
-    var end = { r: 5.0, l: 5.5, w: 4.5, s: 5.0 }, out = {};
-    ['r', 'l', 'w', 's'].forEach(function (k, ki) {
-      var step = (k === 'w' || k === 's') ? 3 : 1, pts = [];
-      for (var i = 0; i < N; i += step) {
-        var t = N === 1 ? 1 : i / (N - 1), v = end[k] - growth * (1 - t) + (rnd(i, ki + 1) - 0.5) * 0.7;
-        pts.push([t, Math.max(3.5, Math.min(7, snap(v))), i]);
-      }
-      if (pts[pts.length - 1][0] < 1) pts.push([1, end[k], N - 1]);
-      out[k] = pts;
+  // ── Số liệu thật từ A.engine (progress, srs) + Đường học live: Tổng quan, Thống kê ──
+  var BASE_DAY = '2026-11-18', DAY_MS = 86400000;
+  var KIND_LABEL = { vocab_group: 'Học nhóm từ', vocab_review: 'Ôn từ vựng', grammar_lesson: 'Ngữ pháp', grammar_check: 'Tìm lỗ hổng ngữ pháp', reading: 'Đọc', listening: 'Nghe', writing: 'Viết', speaking: 'Nói', dictation: 'Chính tả', road: 'Mục Đường học' };
+  var KIND_HREF = { vocab_group: '/ielts/vocab', vocab_review: '/ielts/vocab?tab=review', grammar_lesson: '/ielts/grammar', grammar_check: '/ielts/grammar/check', reading: '/ielts/mock-tests', listening: '/ielts/mock-tests', writing: '/ielts/writing', speaking: '/ielts/speaking', dictation: '/ielts/dictation' };
+  var SK_KIND = { reading: 'r', listening: 'l', writing: 'w', speaking: 's' };
+  function ENGX(A) { return A.engine; }
+  function surveyOf() { try { return JSON.parse(localStorage.getItem('ep-demo:s1-account:survey')) || null; } catch (e) { return null; } }
+  function syncGoal() { var s = surveyOf(), n = s && parseFloat(s.target); GOAL = n >= 4 ? n.toFixed(1) : '7.0'; }
+  function addDays(iso, n) { return EP.Engine.fromDays(EP.Engine.toDays(iso) + n); }
+  function dow(iso) { return (new Date(EP.Engine.toDays(iso) * DAY_MS).getUTCDay() + 6) % 7; }   // 0 = T2
+  function prog(A, noRoad) { return ENGX(A).progress.list().filter(function (r) { return !(noRoad && r.kind === 'road'); }); }
+  function activeMap(A) {
+    var m = {}; prog(A).forEach(function (r) { m[r.date] = (m[r.date] || 0) + (r.kind === 'road' ? 0 : 1); });
+    Object.keys(m).forEach(function (k) { if (!m[k]) m[k] = 1; });
+    for (var k = 1; k <= (A.D.USER.streak || 0); k++) { var d = addDays(BASE_DAY, -k); m[d] = m[d] || 1; }   // chuỗi gốc của người dùng mẫu
+    return m;
+  }
+  function srsAll() { try { return JSON.parse(localStorage.getItem('ep-demo:engine:srs')) || {}; } catch (e) { return {}; } }
+  function bandRecords(A) { return prog(A, true).filter(function (r) { return SK_KIND[r.kind] && r.score != null && r.score <= 9; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); }
+  function skillBands(A) {
+    var out = { r: null, l: null, w: null, s: null }, self = null, sv = surveyOf();
+    if (sv && parseFloat(sv.current) >= 4) self = parseFloat(sv.current);
+    Object.keys(out).forEach(function (k) {
+      var rs = bandRecords(A).filter(function (r) { return SK_KIND[r.kind] === k; }).slice(-5);
+      out[k] = rs.length ? { v: (Math.round(rs.reduce(function (s, r) { return s + r.score; }, 0) / rs.length * 2) / 2).toFixed(1), src: rs.length + ' bài chấm gần nhất' } : self ? { v: self.toFixed(1), src: 'Tự khai' } : null;
     });
     return out;
   }
-  function lineChart(range) {
-    var s = series(range), lo = 3.5, hi = 7.5;
-    function Y(b) { return ((1 - (b - lo) / (hi - lo)) * 100).toFixed(2); }
-    var grid = [4, 5, 6, 7].map(function (b) { return '<span class="s5-gl' + (b === 7 ? ' goal' : '') + '" style="top:' + Y(b) + '%"><small>' + b + '.0</small></span>'; }).join('');
-    var svg = '', dots = '';
-    ['r', 'l', 'w', 's'].forEach(function (k) {
-      svg += '<polyline class="sk-' + k + '" points="' + s[k].map(function (p) { return (p[0] * 100).toFixed(2) + ',' + Y(p[1]); }).join(' ') + '"/>';
-      dots += s[k].map(function (p) { return '<i class="s5-dot sk-' + k + '" style="left:' + (p[0] * 100).toFixed(2) + '%;top:' + Y(p[1]) + '%" title="' + SK[k].n + ' · ' + p[1].toFixed(1) + '"></i>'; }).join('');
-    });
-    var xl = { week: ['T2', 'T3', 'T4'], month: ['21/10', '04/11', '18/11'], '3m': ['T9', 'T10', 'T11'], '6m': ['T6', 'T9', 'T11'], all: ['T3', 'T7', 'T11'] }[range];
-    var legend = '<ul class="s5-lg">' + ['r', 'l', 'w', 's'].map(function (k) { return '<li class="sk-' + k + '"><i></i>' + SK[k].n + '</li>'; }).join('') + '<li class="goal"><i></i>Mục tiêu ' + GOAL + '</li></ul>';
-    return legend + '<div class="s5-plotw"><div class="s5-plot s5-lplot" role="img" aria-label="Band 4 kỹ năng theo thời gian, mỗi điểm một bài">' + grid + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + svg + '</svg>' + dots + '</div>' +
-      '<div class="s5-xl"><span>' + xl[0] + '</span><span>' + xl[1] + '</span><span>' + xl[2] + '</span></div></div>';
+  function overallBand(A) {
+    var b = skillBands(A), a = ['r', 'l', 'w', 's'].map(function (k) { return b[k] ? parseFloat(b[k].v) : null; }).filter(function (x) { return x != null; });
+    return a.length ? (Math.round(a.reduce(function (s, x) { return s + x; }, 0) / a.length * 2) / 2).toFixed(1) : null;
   }
-  function heatmap() {
-    var cells = '';
+  function tierName(u) { return u <= 2 ? 'Tiền IELTS' : u <= 12 ? 'Nền tảng' : u <= 28 ? 'Định dạng' : 'Chính xác'; }
+  function recLabel(r) { return KIND_LABEL[r.kind] || r.kind; }
+  function dateVn(iso) { return iso.slice(8) + '/' + iso.slice(5, 7); }
+  function rkind(k) { var x = KINDS[k] || (EP.road && EP.road.K && EP.road.K[k]); return x ? { ic: x.ic || x.icon, c: x.c } : { ic: 'star', c: 'p' }; }
+
+  function liveModel(A) {
+    var m = EP.road.live({}), s = m.cur, items = s ? s.items.map(function (n) { return { id: n.id, k: n.kind, t: EP.road.nodeTitle(n), m: n.minutes, d: n.detail, done: n.done }; }) : [];
+    var done = items.filter(function (o) { return o.done; }).length;
+    return { scn: 'live', c: { no: s ? s.no || 1 : 0, unit: m.c.unit, band: overallBand(A) || m.c.band, steps: items }, items: items, done: done, total: items.length, full: !s || done === items.length, today: m.today, met: m.met, streak: m.streak,
+      next: items.filter(function (o) { return !o.done; })[0] || null, stepName: s ? EP.road.stepName(s) : '' };
+  }
+  function refreshNotes(A, m) {
+    NOTES.length = 0;
+    var left = m.items.filter(function (o) { return !o.done; }), due = ENGX(A).srs.due().length;
+    if (left.length) NOTES.push({ ic: 'calendar', t: 'Hôm nay còn ' + left.length + ' mục (~' + left.reduce(function (s, o) { return s + o.m; }, 0) + ' phút) để xong ' + (m.stepName || 'bước này'), w: 'Hôm nay', g: 0, u: 1, to: '/ielts/plan' });
+    if (due) NOTES.push({ ic: 'Từ vựng', t: 'Có ' + due + ' từ đang chờ ôn', w: 'Hôm nay', g: 0, u: 1, to: '/ielts/vocab?tab=review' });
+    if (m.streak >= 2) NOTES.push({ ic: 'flame', t: 'Chuỗi ' + m.streak + ' ngày liên tiếp' + (m.met ? '' : ' · làm 1 mục để giữ chuỗi'), w: 'Hôm nay', g: 0, u: m.met ? 0 : 1, to: '/ielts/plan' });
+    var t = ENGX(A).today();
+    prog(A, true).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 4).forEach(function (r) {
+      var gap = EP.Engine.toDays(t) - EP.Engine.toDays(r.date);
+      NOTES.push({ ic: 'award', t: 'Xong: ' + recLabel(r) + (r.score != null ? ' · ' + r.score + '%' : '') + (r.xp ? ' · +' + r.xp + ' XP' : ''), w: dateVn(r.date), g: gap <= 0 ? 0 : gap === 1 ? 1 : 2, u: 0, to: KIND_HREF[r.kind] || '/ielts/plan' });
+    });
+    NOTES.sort(function (a, b) { return a.g - b.g; });
+  }
+  function todayLine(A) {
+    var t = ENGX(A).today(), names = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'], sv = surveyOf(), left = '';
+    if (sv && sv.exam && !sv.noExam && sv.exam >= t) left = ' · còn ' + (EP.Engine.toDays(sv.exam) - EP.Engine.toDays(t)) + ' ngày đến kỳ thi';
+    return names[dow(t)] + ', ' + t.slice(8) + '/' + t.slice(5, 7) + '/' + t.slice(0, 4) + left;
+  }
+
+  // ── Thống kê ──
+  var RANGE_DAYS = { week: 7, month: 30, '3m': 91, '6m': 182, all: 100000 };
+  function levelOf(n) { return n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }
+  function heatmapR(A) {
+    var t = ENGX(A).today(), am = {}, cells = '', lastRow = dow(t);
+    prog(A).forEach(function (r) { am[r.date] = (am[r.date] || 0) + (r.kind === 'road' ? 0 : 1); });
+    Object.keys(am).forEach(function (k) { if (!am[k]) am[k] = 1; });
+    for (var k = 1; k <= (A.D.USER.streak || 0); k++) { var bd = addDays(BASE_DAY, -k); am[bd] = am[bd] || 1; }
     for (var row = 0; row < 7; row++) for (var col = 0; col < 12; col++) {
-      var d = col * 7 + row - (11 * 7 + 2); // ngày so với hôm nay (T4)
+      var d = col * 7 + row - (11 * 7 + lastRow);
       if (d > 0) { cells += '<i class="s5-hc fut"></i>'; continue; }
-      var lv = d >= -6 ? 1 + Math.floor(rnd(d, 3) * 3) : (d > -25 ? Math.floor(rnd(d, 3) * 4) : Math.floor(rnd(d, 3) * 3.2));
-      if (d === 0) lv = 0;
-      cells += '<i class="s5-hc l' + lv + '" title="' + (['0', '1–2', '3–5', '6+'][lv]) + ' hoạt động"></i>';
+      var n = am[addDays(t, d)] || 0;
+      cells += '<i class="s5-hc l' + levelOf(n) + '" title="' + dateVn(addDays(t, d)) + ' · ' + n + ' hoạt động"></i>';
     }
     return '<div class="s5-hm" role="img" aria-label="Lịch học 12 tuần gần đây">' + cells + '</div>' +
       '<ul class="s5-hml"><li>Ít</li><li><i class="s5-hc l0"></i>0</li><li><i class="s5-hc l1"></i>1–2</li><li><i class="s5-hc l2"></i>3–5</li><li><i class="s5-hc l3"></i>6+</li><li>hoạt động/ngày</li></ul>';
   }
-  var DAYS = { week: 6, month: 21, '3m': 58, '6m': 97, all: 131 };
-  function blkActivity(range, empty) {
+  function blkActivity(range, empty, A) {
+    var t = ENGX(A).today(), am = activeMap(A), mon = addDays(t, -dow(t)), days = 0, from = addDays(t, -(RANGE_DAYS[range] - 1));
+    Object.keys(am).forEach(function (d) { if (d >= from && d <= t) days++; });
     var week = '<ol class="s5-wk">' + ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(function (d, i) {
-      var on = !empty && i < 2, now = i === 2;
-      return '<li class="' + (on ? 'on' : '') + (now ? ' now' : '') + (i > 2 ? ' fut' : '') + '"><span>' + (on ? ic('check', 14) : '') + '</span><small>' + d + '</small></li>';
+      var date = addDays(mon, i), on = !!am[date] && date <= t, now = date === t, fut = date > t;
+      return '<li class="' + (on ? 'on' : '') + (now ? ' now' : '') + (fut ? ' fut' : '') + '"><span>' + (on ? ic('check', 14) : '') + '</span><small>' + d + '</small></li>';
     }).join('') + '</ol>';
-    var days = empty ? 0 : DAYS[range];
-    return card('Hoạt động', '<p class="s5-fig"><b class="num">' + days + '</b> ngày có học</p>' + week + heatmap(), { label: 'Hoạt động' });
+    return card('Hoạt động', '<p class="s5-fig"><b class="num">' + (empty ? 0 : days) + '</b> ngày có học</p>' + week + heatmapR(A), { label: 'Hoạt động' });
   }
-  function blkBand(empty, A) {
-    if (empty) return card('Band hiện tại', '<p class="desc">Chưa có bài trong khoảng này</p>');
-    return card('Band hiện tại', '<div class="s5-bandh"><b class="s5-bignum sm">5.0</b><div class="s5-bandc"><span class="chip">Ước tính</span><span class="chip mut">Tầng Nền tảng</span></div></div>' +
-      '<ul class="s5-sks">' + ['r', 'l', 'w', 's'].map(function (k) { return skRow(k, BANDS[k]); }).join('') + '</ul>' +
-      '<p class="s5-togoal">Còn tới mục tiêu: <b>2.0 band</b></p>', { right: '<button type="button" class="btn ghost sm" data-act="s5:band">Chi tiết</button>' });
+  function blkBand(empty, A, q) {
+    var b = skillBands(A), ov = overallBand(A), m = EP.road.live({});
+    if (empty || !ov) return card('Band hiện tại', '<p class="desc">Chưa có band: làm khảo sát hoặc một bài chấm band để có ước tính.</p>');
+    var rows = ['r', 'l', 'w', 's'].map(function (k) { return b[k] ? skRow(k, b[k].v) : '<li class="s5-sk sk-' + k + '"><span class="s5-sk-n">' + ic(SK[k].ic, 16) + SK[k].n + '</span><span class="s5-bar"><i style="width:0"></i></span><b class="num">—</b></li>'; }).join('');
+    return card('Band hiện tại', '<div class="s5-bandh"><b class="s5-bignum sm">' + ov + '</b><div class="s5-bandc"><span class="chip">Ước tính</span><span class="chip mut">Tầng ' + tierName(m.c.unit) + '</span></div></div><ul class="s5-sks">' + rows + '</ul>' +
+      '<p class="s5-togoal">Còn tới mục tiêu: <b>' + Math.max(0, parseFloat(GOAL) - parseFloat(ov)).toFixed(1) + ' band</b></p>', { right: '<button type="button" class="btn ghost sm" data-act="s5:band">Chi tiết</button>' });
+  }
+  function lineChartR(recs) {
+    var lo = 3.5, hi = 7.5, N = recs.length;
+    function Y(b) { return ((1 - (Math.max(lo, Math.min(hi, b)) - lo) / (hi - lo)) * 100).toFixed(2); }
+    var grid = [4, 5, 6, 7].map(function (b) { return '<span class="s5-gl' + (b === 7 ? ' goal' : '') + '" style="top:' + Y(b) + '%"><small>' + b + '.0</small></span>'; }).join(''), svg = '', dots = '';
+    ['r', 'l', 'w', 's'].forEach(function (k) {
+      var pts = []; recs.forEach(function (r, i) { if (SK_KIND[r.kind] === k) pts.push([N === 1 ? 0.5 : i / (N - 1), r.score]); });
+      if (!pts.length) return;
+      svg += '<polyline class="sk-' + k + '" points="' + pts.map(function (p) { return (p[0] * 100).toFixed(2) + ',' + Y(p[1]); }).join(' ') + '"/>';
+      dots += pts.map(function (p) { return '<i class="s5-dot sk-' + k + '" style="left:' + (p[0] * 100).toFixed(2) + '%;top:' + Y(p[1]) + '%" title="' + SK[k].n + ' · ' + p[1].toFixed(1) + '"></i>'; }).join('');
+    });
+    var legend = '<ul class="s5-lg">' + ['r', 'l', 'w', 's'].map(function (k) { return '<li class="sk-' + k + '"><i></i>' + SK[k].n + '</li>'; }).join('') + '<li class="goal"><i></i>Mục tiêu ' + GOAL + '</li></ul>';
+    return legend + '<div class="s5-plotw"><div class="s5-plot s5-lplot" role="img" aria-label="Band 4 kỹ năng theo thời gian, mỗi điểm một bài">' + grid + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + svg + '</svg>' + dots + '</div>' +
+      '<div class="s5-xl"><span>' + dateVn(recs[0].date) + '</span><span></span><span>' + dateVn(recs[N - 1].date) + '</span></div></div>';
   }
   function blkOverTime(range, empty, q, A) {
     if (q.err === 'chart') return card('Band theo thời gian', A.ui.error({ act: 's5:retry' }), { cls: 's5-span' });
-    return card('Band theo thời gian', empty ? '<p class="desc">Chưa có bài trong khoảng này</p>' : lineChart(range), { cls: 's5-span' });
+    var recs = bandRecords(A);
+    return card('Band theo thời gian', empty || !recs.length ? '<p class="desc">Chưa có bài chấm band. Làm một bài Đọc, Nghe, Viết hoặc Nói để thấy biểu đồ.</p>' : lineChartR(recs), { cls: 's5-span' });
   }
-  var QT = [['Matching headings', 'r', 18, 39, 71], ['Sentence completion', 'r', 24, 46, 58], ['True/False/Not Given', 'r', 30, 55, 49], ['Map labelling', 'l', 12, 58, 33], ['Multiple choice', 'l', 40, 64, 41], ['Form completion', 'l', 36, 83, 27], ['Note completion', 'l', 4, 25, 30]];
   function blkTypes(empty, q, A) {
-    if (q.err === 'chart') return card('Đúng theo dạng câu', A.ui.error({ act: 's5:retry' }), { desc: 'Đọc, Nghe' });
-    if (empty) return card('Đúng theo dạng câu', '<p class="desc">Chưa có bài trong khoảng này</p>', { desc: 'Đọc, Nghe' });
-    var rows = QT.slice().sort(function (a, b) { return a[3] - b[3]; }).map(function (x) {
-      var few = x[2] < 5;
-      return '<li class="s5-qr' + (few ? ' few' : '') + '"><span class="s5-qr-n">' + esc(x[0]) + EP.ui.chip(x[1] === 'r' ? 'Đọc' : 'Nghe', 'sk-' + x[1]) + '</span>' +
-        '<span class="s5-qr-b">' + EP.ui.bar(x[3]) + '<b class="num">' + x[3] + '%</b></span><small>' + x[2] + ' câu · ' + x[4] + ' giây/câu' + (few ? ' · ít dữ liệu' : '') + '</small></li>';
+    var by = {}; prog(A, true).forEach(function (r) { var o = by[r.kind] || (by[r.kind] = { n: 0, xp: 0, sum: 0, sc: 0 }); o.n++; o.xp += r.xp; if (r.score != null) { o.sum += r.score; o.sc++; } });
+    var keys = Object.keys(by).sort(function (a, b) { return by[b].n - by[a].n; });
+    if (empty || !keys.length) return card('Bài đã làm theo loại', '<p class="desc">Chưa có bài nào. Học một nhóm từ hoặc bài ngữ pháp để thấy số liệu ở đây.</p>');
+    var mx = Math.max.apply(null, keys.map(function (k) { return by[k].n; }));
+    return card('Bài đã làm theo loại', '<ul class="s5-qrs">' + keys.map(function (k) {
+      var o = by[k];
+      return '<li class="s5-qr"><span class="s5-qr-n">' + esc(KIND_LABEL[k] || k) + '</span><span class="s5-qr-b">' + EP.ui.bar(o.n / mx * 100) + '<b class="num">' + o.n + '</b></span><small>' + o.xp + ' XP' + (o.sc ? ' · điểm trung bình ' + Math.round(o.sum / o.sc) + '%' : '') + '</small></li>';
+    }).join('') + '</ul>', { desc: 'Số lần hoàn thành · nhiều nhất ở trên' });
+  }
+  function blkWS(empty, A) {
+    var recs = bandRecords(A);
+    var w = recs.filter(function (r) { return r.kind === 'writing'; }), s = recs.filter(function (r) { return r.kind === 'speaking'; });
+    if (empty || (!w.length && !s.length)) return card('Viết / Nói', '<p class="desc">Chưa có bài Viết hoặc Nói được chấm.</p>');
+    function avg(a) { return (a.reduce(function (t, r) { return t + r.score; }, 0) / a.length).toFixed(1); }
+    return card('Viết / Nói', '<div class="s5-two2"><div><p class="s5-sub"><b>Viết</b> · ' + w.length + ' bài</p><p class="s5-fig sm">Band trung bình: <b class="num">' + (w.length ? avg(w) : '—') + '</b></p></div><div><p class="s5-sub"><b>Nói</b> · ' + s.length + ' bài</p><p class="s5-fig sm">Band trung bình: <b class="num">' + (s.length ? avg(s) : '—') + '</b></p></div></div>');
+  }
+  function xpBuckets(range, A) {
+    var t = ENGX(A).today(), mon = addDays(t, -dow(t)), out = [], i, goal = ENGX(A).DAILY_XP_GOAL;
+    if (range === 'week') { var L = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']; for (i = 0; i < 7; i++) out.push({ lab: L[i], from: addDays(mon, i), to: addDays(mon, i) }); return { unit: 'ngày', tgt: goal, b: out }; }
+    if (range === 'month' || range === '3m') { var n = range === 'month' ? 5 : 13; for (i = n - 1; i >= 0; i--) out.push({ lab: i === 0 ? 'Tuần này' : (range === 'month' || i % 4 === 0 ? dateVn(addDays(mon, -7 * i)) : ''), from: addDays(mon, -7 * i), to: addDays(mon, -7 * i + 6) }); return { unit: 'tuần', tgt: goal * 7, b: out }; }
+    var m = range === '6m' ? 6 : 10; for (i = m - 1; i >= 0; i--) out.push({ lab: i === 0 ? 'Nay' : dateVn(addDays(t, -30 * i - 29)).slice(0, 2) + '/' + dateVn(addDays(t, -30 * i - 29)).slice(3), from: addDays(t, -30 * i - 29), to: addDays(t, -30 * i) });
+    return { unit: '30 ngày', tgt: goal * 30, b: out };
+  }
+  function blkHours(range, empty, A) {
+    var cfg = xpBuckets(range, A), t = ENGX(A).today(), recs = prog(A);
+    if (empty) return card('XP mỗi ' + cfg.unit, '<p class="desc">Chưa có bài trong khoảng này</p>');
+    var vals = cfg.b.map(function (b) { if (b.from > t) return null; return recs.reduce(function (s, r) { return s + (r.date >= b.from && r.date <= b.to ? r.xp : 0); }, 0); });
+    var max = Math.max(cfg.tgt, Math.max.apply(null, vals.map(function (x) { return x || 0; }))) * 1.15, last = -1;
+    vals.forEach(function (x, i) { if (x != null) last = i; });
+    var bars = vals.map(function (x, i) {
+      return '<div class="s5-hb' + (x == null ? ' fut' : '') + '" title="' + cfg.b[i].lab + ' · ' + (x || 0) + ' XP"><span class="s5-hv">' + (i === last && x ? x + ' XP' : '') + '</span><i style="--v:' + (x ? Math.max(2, x / max * 100).toFixed(1) : 0) + '"></i><small>' + cfg.b[i].lab + '</small></div>';
     }).join('');
-    return card('Đúng theo dạng câu', '<ul class="s5-qrs">' + rows + '</ul>', { desc: 'Đọc, Nghe · thấp nhất ở trên' });
+    return card('XP mỗi ' + cfg.unit, '<div class="s5-hrs"><span class="s5-tgt" style="--v:' + (cfg.tgt / max * 100).toFixed(1) + '"><small>Mục tiêu ' + cfg.tgt + ' XP</small></span>' + bars + '</div>');
   }
-  function critList(k, rows) {
-    return '<ul class="s5-sks s5-crits">' + rows.map(function (r) { return '<li class="s5-sk sk-' + k + '"><span class="s5-sk-n">' + r[0] + '</span><span class="s5-bar"><i style="width:' + (r[1] / 9 * 100).toFixed(0) + '%"></i></span><b class="num">' + r[1].toFixed(1) + '</b></li>'; }).join('') + '</ul>';
+  var cefrCache = null;
+  function blkVocab(empty, A) {
+    var all = srsAll(), ids = Object.keys(all), t = ENGX(A).today(), due = ids.filter(function (i) { return all[i].due <= t; }).length, strong = ids.filter(function (i) { return all[i].box >= 4; }).length;
+    if (empty || !ids.length) return card('Từ vựng', '<p class="desc">Chưa học từ nào. Học một nhóm từ để từ vào lịch ôn.</p><div class="s5-btns">' + EP.ui.btn('Học nhóm từ', { kind: 'pri', href: '#/ielts/vocab' }) + '</div>');
+    var boxes = [0, 0, 0, 0, 0]; ids.forEach(function (i) { boxes[all[i].box - 1]++; });
+    var tiles = [['Đã học', ids.length], ['Nhớ chắc (hộp 4–5)', Math.round(strong / ids.length * 100) + '%'], ['Đến hạn hôm nay', due], ['Nhóm đã học', ENGX(A).progress.list('vocab_group').length]].map(function (x) { return '<li><b class="num">' + x[1] + '</b><small>' + x[0] + '</small></li>'; }).join('');
+    var seg = boxes.map(function (c, i) { return c ? '<i class="s5-cs s' + Math.min(3, i) + '" style="flex:' + c + '" title="Hộp ' + (i + 1) + ' · ' + c + ' từ"></i>' : ''; }).join('');
+    var leg = '<ul class="s5-cl">' + boxes.map(function (c, i) { return '<li><i class="s5-cs s' + Math.min(3, i) + '"></i>Hộp ' + (i + 1) + ' <b class="num">' + c + '</b></li>'; }).join('') + '</ul>';
+    return card('Từ vựng', '<ul class="s5-vt">' + tiles + '</ul><p class="s5-sub">Theo hộp ôn lặp lại · ' + ids.length + ' từ</p><div class="s5-cefr">' + seg + '</div>' + leg);
   }
-  function blkWS(empty) {
-    if (empty) return card('Viết / Nói', '<p class="desc">Chưa có bài trong khoảng này</p>');
-    return card('Viết / Nói', '<div class="s5-two2"><div><p class="s5-sub"><b>Viết</b> · 4 bài</p>' + critList('w', [['Task Response', 4.5], ['Coherence', 5.0], ['Lexical Resource', 4.5], ['Grammar', 4.0]]) + '</div>' +
-      '<div><p class="s5-sub"><b>Nói</b> · 3 bài</p>' + critList('s', [['Fluency', 5.0], ['Lexical Resource', 5.0], ['Grammar', 4.5], ['Pronunciation', 5.5]]) + '</div></div>', { desc: 'Điểm trung bình 4 tiêu chí' });
+  function blkMastery(empty, A) {
+    var m = EP.road.live({}), c = m.c, ms = EP.road.MS, nxt = ms.filter(function (x) { return x.unit >= c.unit; })[0] || ms[ms.length - 1];
+    var body = '<div class="s5-two2"><div><p class="s5-sub"><b>Chặng</b></p><p class="s5-fig sm"><b class="num">' + c.unit + '</b> / 46 · Tầng ' + tierName(c.unit) + '</p></div><div><p class="s5-sub"><b>Mốc kế tiếp</b></p><p class="s5-fig sm"><b class="num">Mốc ' + nxt.m + '</b> · Band ' + nxt.band + ' · sau chặng ' + nxt.unit + '</p></div></div>' + EP.ui.bar(Math.round((c.unit - 1) / 46 * 100)) +
+      '<a class="lnk s5-lk" href="#/ielts/plan">Mở Đường học ' + ic('chev', 16) + '</a>';
+    return card('Tiến độ Đường học', body, { cls: 's5-span', desc: 'Xong hết mục của Bước mới mở Bước sau; mỗi Mốc cần đạt band và số từ đã thuộc.' });
   }
-  var HOURS = {
-    week: { unit: 'ngày', tgt: 60, lab: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], v: [62, 48, 0, null, null, null, null] },
-    month: { unit: 'tuần', tgt: 420, lab: ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4', 'Tuần 5'], v: [255, 310, 280, 365, 110] },
-    '3m': { unit: 'tuần', tgt: 420, lab: ['T1', '', '', '', 'T5', '', '', '', 'T9', '', '', '', 'T13'], v: [120, 180, 240, 200, 255, 300, 280, 310, 260, 330, 365, 300, 110] },
-    '6m': { unit: 'tháng', tgt: 1800, lab: ['Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11'], v: [700, 980, 1250, 1100, 1320, 940] },
-    all: { unit: 'tháng', tgt: 1800, lab: ['Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11'], v: [300, 520, 640, 800, 700, 980, 1250, 1100, 1320, 940] }
-  };
-  function blkHours(range, empty) {
-    var h = HOURS[range], max = Math.max(h.tgt, Math.max.apply(null, h.v.map(function (x) { return x || 0; }))) * 1.15, last = -1;
-    if (empty) return card('Giờ học / ' + h.unit, '<p class="desc">Chưa có bài trong khoảng này</p>');
-    h.v.forEach(function (x, i) { if (x != null) last = i; });
-    var bars = h.v.map(function (x, i) {
-      var hrs = x == null ? 0 : x / 60;
-      return '<div class="s5-hb' + (x == null ? ' fut' : '') + '" title="' + h.lab[i] + ' · ' + hrs.toFixed(1).replace('.', ',') + ' giờ"><span class="s5-hv">' + (i === last && x ? hrs.toFixed(1).replace('.', ',') + ' giờ' : '') + '</span><i style="--v:' + (x ? Math.max(2, x / max * 100).toFixed(1) : 0) + '"></i><small>' + h.lab[i] + '</small></div>';
+  function blkRecent(empty, A) {
+    var recs = prog(A, true).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    if (empty || !recs.length) return card('Bài đã làm gần đây', '<p class="desc">Chưa có bài nào. Mở Đường học và làm mục đầu tiên.</p><div class="s5-btns">' + EP.ui.btn('Mở Đường học', { kind: 'pri', href: '#/ielts/plan' }) + '</div>', { cls: 's5-span' });
+    var rows = recs.slice(0, 6).map(function (r) {
+      return '<li><a class="s5-rc" href="#' + (KIND_HREF[r.kind] || '/ielts/plan') + '"><span class="s5-rc-d num">' + dateVn(r.date) + '</span><span class="s5-rc-t">' + esc(recLabel(r)) + (r.xp ? ' · +' + r.xp + ' XP' : '') + '</span>' + (r.score != null ? '<span class="chip">' + r.score + '%</span>' : '') + ic('chev', 16) + '</a></li>';
     }).join('');
-    return card('Giờ học / ' + h.unit, '<div class="s5-hrs"><span class="s5-tgt" style="--v:' + (h.tgt / max * 100).toFixed(1) + '"><small>Mục tiêu ' + (h.tgt / 60) + ' giờ</small></span>' + bars + '</div>');
-  }
-  function blkVocab(empty) {
-    if (empty) return card('Từ vựng', '<p class="desc">Chưa có bài trong khoảng này</p>');
-    var tiles = [['Đã lưu', '312'], ['Nhớ được', '86%'], ['Đến hạn hôm nay', '22'], ['Nhận diện / Vận dụng', '214 / 98']].map(function (t) { return '<li><b class="num">' + t[1] + '</b><small>' + t[0] + '</small></li>'; }).join('');
-    var cefr = [['A2', 48], ['B1', 132], ['B2', 96], ['C1', 36]], tot = 312;
-    var seg = cefr.map(function (c, i) { return '<i class="s5-cs s' + i + '" style="flex:' + c[1] + '" title="' + c[0] + ' · ' + c[1] + ' từ"></i>'; }).join('');
-    var leg = '<ul class="s5-cl">' + cefr.map(function (c, i) { return '<li><i class="s5-cs s' + i + '"></i>' + c[0] + ' <b class="num">' + c[1] + '</b></li>'; }).join('') + '</ul>';
-    return card('Từ vựng', '<ul class="s5-vt">' + tiles + '</ul><p class="s5-sub">Theo trình độ CEFR · ' + tot + ' từ</p><div class="s5-cefr">' + seg + '</div>' + leg +
-      '<div class="s5-chips">' + EP.ui.chip('Bài đọc 120', 'mut') + EP.ui.chip('Bài nghe 64', 'mut') + EP.ui.chip('Danh sách 88', 'mut') + EP.ui.chip('Tự thêm 40', 'mut') + '</div>');
-  }
-  function mastGroup(title, band, types, cur) {
-    var chips = types.map(function (t, i) {
-      var st = i < cur ? 'done' : i === cur ? 'cur' : 'todo';
-      return '<li class="s5-mc ' + st + '">' + (st === 'done' ? ic('check', 14) : '') + esc(t) + (st === 'cur' ? '<b class="num">' + (cur === 1 && types.length === 5 && title.indexOf('Task 2') >= 0 ? '1/2' : '0/2') + '</b>' : '') + '</li>';
-    }).join('');
-    return '<div class="s5-mg"><p class="s5-mgh"><b>' + title + '</b><span>Vòng 1 · Band ' + band + '</span></p><ul class="s5-mcs">' + chips + '</ul></div>';
-  }
-  function blkMastery(empty) {
-    var body = mastGroup('Viết Task 2', '4.5 → 5.0', ['Opinion', 'Discussion', 'Two-part question', 'Advantages/disadvantages', 'Problem–solution'], 1) +
-      mastGroup('Viết Task 1 Academic', '4.5 → 5.0', ['Line', 'Bar', 'Pie', 'Table', 'Process', 'Map', 'Mixed'], 0) +
-      mastGroup('Nói Part 2', '5.0 → 5.5', ['Person', 'Place', 'Object', 'Event', 'Activity'], 1) +
-      '<p class="s5-cap">Nói Part 1 & 3 đi kèm mỗi bài, không có bậc thang.</p><a class="lnk s5-lk" href="#/ielts/writing">Luyện dạng bất kỳ ' + ic('chev', 16) + '</a>';
-    return card('Độ thành thạo', body, { cls: 's5-span', desc: 'Mỗi lần một dạng đề, ở band ngay trên mức hiện tại. 2 bài chấm đạt band đó = thành thạo; mọi dạng thành thạo → lên 0.5 band, tới khi chạm mục tiêu.' });
-  }
-  var RECENT = [['14/11', 'Đề thi thử · Cambridge 15 Test 3', '5.5', null], ['12/11', 'Nghe · Section 2', '5.5', 'l'], ['10/11', 'Đọc · Passage 1', '5.0', 'r'], ['08/11', 'Viết · Task 2', '4.5', 'w'], ['06/11', 'Nói · Part 1–3', '5.0', 's']];
-  function blkRecent(empty) {
-    if (empty) return card('Bài thi gần đây', '<p class="desc">Chưa có bài thi nào — làm một đề thi thử để thấy band ở đây.</p><div class="s5-btns">' + EP.ui.btn('Làm đề thi thử', { kind: 'pri', href: '#/ielts/mock-tests' }) + '</div>', { cls: 's5-span' });
-    var rows = RECENT.map(function (r) { return '<li><a class="s5-rc" href="#/ielts/mock-tests"><span class="s5-rc-d num">' + r[0] + '</span><span class="s5-rc-t">' + esc(r[1]) + '</span>' + bandOf(r[2], r[3]) + ic('chev', 16) + '</a></li>'; }).join('');
-    return card('Bài thi gần đây', '<p class="s5-fig sm">Số bài đã làm: <b class="num">12</b></p><ul class="s5-rcs">' + rows + '</ul><a class="lnk s5-lk" href="#/ielts/mock-tests">Xem tất cả ' + ic('chev', 16) + '</a>', { cls: 's5-span' });
+    return card('Bài đã làm gần đây', '<p class="s5-fig sm">Tổng số bài đã làm: <b class="num">' + recs.length + '</b> · Tổng XP: <b class="num">' + ENGX(A).xpTotal() + '</b></p><ul class="s5-rcs">' + rows + '</ul>', { cls: 's5-span' });
   }
   function stats(q, A) {
-    var range = q.r === 'empty' ? 'month' : (HOURS[q.r] ? q.r : 'month'), empty = q.r === 'empty';
+    var range = q.r === 'empty' ? 'month' : (RANGE_DAYS[q.r] ? q.r : 'month'), empty = q.r === 'empty';
     var seg = A.ui.seg(RANGES, empty ? 'month' : range, 's5:range');
     var skel = '<section class="card s5-c"><div class="s5-cb">' + A.ui.loading() + '</div></section>';
     var blocks = q.load ? new Array(7).join(skel) :
-      blkActivity(range, empty) + blkBand(empty, A) + blkOverTime(range, empty, q, A) + blkTypes(empty, q, A) + blkWS(empty) + blkHours(range, empty) + blkVocab(empty) + blkMastery(empty) + blkRecent(empty);
+      blkActivity(range, empty, A) + blkBand(empty, A, q) + blkOverTime(range, empty, q, A) + blkTypes(empty, q, A) + blkWS(empty, A) + blkHours(range, empty, A) + blkVocab(empty, A) + blkMastery(empty, A) + blkRecent(empty, A);
     return '<div class="page s5-page s5-stats">' + head('Thống kê', '<div class="s5-filter">' + seg + '</div>') + '<div class="s5-grid">' + blocks + '</div></div>';
   }
 
   // ═════════ Bộ định tuyến ═════════
   function route(p, q, A) {
     if (p[0] !== 'ielts') return null;
+    syncGoal();
     if (location.hash !== ui.hash) { ui.hash = location.hash; ui.bell = !!q.bell; ui.open = {}; ui.dlgDone = false; ui.rec = null; ui.play = false; }
     var s = p[1];
     if (s === 'onboarding' && p[2] === 'ready') return { active: 'plan', html: ready(q, A) };
@@ -556,7 +599,7 @@
     if (a === 'dagain') { st.set('pick', {}); return A.go(dlinkPath({}, q)); }
     if (a === 'dretry') return A.go(dlinkPath({ step: 'run', n: q.n }, q));
     if (a === 'play') { ui.play = !ui.play; return A.render(); }
-    if (a === 'update') { A.toast('Đã cập nhật lộ trình', 'Band khởi đầu 5.0'); return A.go('/ielts/plan?s=mid'); }
+    if (a === 'update') { A.toast('Đã cập nhật lộ trình', 'Band khởi đầu 5.0'); return A.go('/ielts/plan'); }
     if (a === 'wsubmit') { return A.go('/ielts/diagnostic/sw/run?part=s&p=1'); }
     if (a === 'rec') { var r = ui.rec || q.rec || 'idle'; ui.rec = r === 'idle' || r === 'silent' ? 'on' : r === 'on' ? 'done' : 'on'; return A.render(); }
     if (a === 'snext') { var p2 = +q.p || 1; ui.rec = null; return p2 < 3 ? A.go('/ielts/diagnostic/sw/run?part=s&p=' + (p2 + 1)) : A.go('/ielts/diagnostic/sw/result?st=grading'); }
