@@ -35,5 +35,5 @@ flowchart TD
 
 ## Mô tả
 
-- 3 màn: Đăng nhập · Đăng ký · Quên mật khẩu (màn #9–#11 trong [screens.md](design/screens.md)).
+- 3 màn: Đăng nhập · Đăng ký · Quên mật khẩu ([tài liệu màn s1-account](../design/screens/s1-account.md); demo `#/login`, `#/signup`, `#/forgot`).
 - 2 trang công khai, không cần đăng nhập: Điều khoản sử dụng `#/terms` (14 mục), Chính sách bảo mật `#/privacy` (13 mục) (màn #13–#14). Soạn theo Luật BVDLCN 91/2025/QH15 + NĐ 356/2025/NĐ-CP, tham khảo bố cục của ELSA Speak (bỏ phần thanh toán, giới hạn bồi thường 100 USD và hạn khiếu nại 1 năm vì không công bằng với người dùng). Là bản nháp, cần người am hiểu pháp lý duyệt; email liên hệ chưa điền.

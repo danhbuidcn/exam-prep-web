@@ -236,3 +236,20 @@ button.lnk.s4-lnk, .s4-page button.lnk { min-height:36px; display:inline-flex; a
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s4-lnk { min-height:44px; } }
 .s4-tipb { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* Đề thật: biểu đồ cột / tròn / bảng cho Task 1 */
+.s4-bf0 { fill: var(--primary); background: var(--primary); }
+.s4-bf1 { fill: var(--skill-w); background: var(--skill-w); }
+.s4-bf2 { fill: var(--amber); background: var(--amber); }
+.s4-bf3 { fill: var(--skill-s); background: var(--skill-s); }
+.s4-slice { stroke: var(--card); stroke-width: 1; }
+.s4-pies { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.s4-pie { width: 140px; height: 150px; }
+.s4-tbl { border-collapse: collapse; width: 100%; font-size: 13px; }
+.s4-tbl th, .s4-tbl td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+.s4-tbl thead th { background: var(--muted); }
+
+/* Nhật ký lỗi thật: ô luyện lại */
+.s4-mx { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.s4-mx .inp { flex: 1 1 180px; min-width: 0; }
+.s4-fixed { opacity: .75; }

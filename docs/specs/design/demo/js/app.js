@@ -9,11 +9,29 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   var frame = $('#frame');
+  // Bộ máy dùng chung (js/engine.js): tiến độ, XP, chuỗi, ôn lặp lại… Ngày hôm nay của demo = D.TODAY + số lần bấm "Sang ngày mai".
+  var ENG = EP.Engine.create({ storage: localStorage, today: D.TODAY, baseStreak: D.USER.streak, baseXp: D.USER.xp });
+  EP.engine = ENG; EP.on = ENG.on;
+  function syncToday() { D.TODAY = ENG.today(); }
+  syncToday();
+  var loaded = {};   // A.loadData: nạp lười data/<tên>.js (thẻ <script>, chạy được qua file://)
+  function loadData(name) {
+    window.REAL = window.REAL || {};
+    if (window.REAL[name]) return Promise.resolve(window.REAL[name]);
+    if (loaded[name]) return loaded[name];
+    loaded[name] = new Promise(function (ok, bad) {
+      var s = document.createElement('script'); s.src = 'data/' + name + '.js';
+      s.onload = function () { window.REAL[name] ? ok(window.REAL[name]) : bad(new Error('data/' + name + '.js không gán REAL.' + name)); };
+      s.onerror = function () { delete loaded[name]; bad(new Error('Không nạp được data/' + name + '.js')); };
+      document.head.appendChild(s);
+    });
+    return loaded[name];
+  }
   frame.innerHTML = '<div id="view"></div><div class="toasts" aria-live="polite"></div>';
 
   var S = load();
   var view = Object.assign({ device: 'desktop' }, safeJson(localStorage.getItem(VKEY)) || {});
-  var ui = { more: false, acct: false, dialog: null };
+  var ui = { more: false, acct: false, notif: false, dialog: null };
   var DEFAULT_ROUTE = '/ielts/plan';
   var KEEP = ['d', 't', 'shot', 'check', 'full'];
 
@@ -26,6 +44,7 @@
   var esc = UI.esc, ic = UI.ic;
   function isDark() { return S.theme === 'dark' || (S.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); }
   function isPhone() { return view.device === 'mobile' || (view.device === 'desktop' && !parse().q.shot && window.innerWidth < 768); }
+  function xpNow() { return ENG.xpTotal(); }
   function level(xp) { return Math.min(99, Math.floor(Math.sqrt(xp / 7)) + 1); }
   function levelPct(xp) { var l = level(xp), a = Math.pow(l - 1, 2) * 7, b = Math.pow(l, 2) * 7; return Math.round((xp - a) / (b - a) * 100); }
   function initials(n) { return (n || '?').trim().charAt(0).toUpperCase(); }
@@ -101,20 +120,34 @@
   function streakNow() {
     var v = null;
     EP.modules.some(function (m) { v = m.streak ? m.streak(parse(), API()) : null; return v != null; });
-    return v == null ? S.user.streak : v;
+    return v == null ? ENG.streak() : v;
   }
   function statsHtml() {
     return '<span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 16) + streakNow() + '</span>' +
-      '<span class="stat xp">' + ic('xp', 16) + S.user.xp + ' XP</span><span class="chip">' + t('Cấp') + ' ' + level(S.user.xp) + '</span>';
+      '<span class="stat xp">' + ic('xp', 16) + xpNow() + ' XP</span><span class="chip">' + t('Cấp') + ' ' + level(xpNow()) + '</span>';
   }
   function whoHtml() {
     return '<div class="who"><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span></div>';
   }
+  // Vòng "mục tiêu hôm nay": XP hôm nay / 20; xong 1 mục bất kỳ là đã đạt (chuỗi ngày)
+  function goalRing() {
+    var met = ENG.dailyGoalMet(), pct = met ? 100 : 100 * ENG.xpToday() / ENG.DAILY_XP_GOAL;
+    return '<span class="goalring' + (met ? ' met' : '') + '" title="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP" aria-label="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP">' + UI.ring(Math.min(100, pct), 40) + '</span>';
+  }
   function xpbar() {
     return '<div class="xpbar"><span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 18) + streakNow() + '</span>' +
-      '<div class="xpt">' + UI.bar(levelPct(S.user.xp)) + '<small>' + S.user.xp + ' XP · ' + t('Cấp') + ' ' + level(S.user.xp) + '</small></div></div>';
+      '<div class="xpt">' + UI.bar(levelPct(xpNow())) + '<small>' + xpNow() + ' XP · ' + t('Cấp') + ' ' + level(xpNow()) + '</small></div>' + goalRing() + '</div>';
   }
+  // Thông báo thuộc về người dùng: số chưa đọc + hộp danh sách do phân hệ cung cấp (module.notifs(A) → { unread, html })
+  function notifInfo() {
+    var A = API(), r = null;
+    EP.modules.some(function (m) { r = m.notifs ? m.notifs(A) : null; return r; });
+    return r || { unread: 0, html: '' };
+  }
+  function badge(n) { return n ? '<i class="nbadge" aria-hidden="true">' + (n > 9 ? '9+' : n) + '</i>' : ''; }
+  function unreadLabel(n) { return n ? ', ' + n + ' ' + t('chưa đọc') : ''; }
   function moreSheet(active) {
+    var NI = notifInfo();
     var body = '<div class="macct">' + whoHtml() + '<div class="mstats">' + statsHtml() + '</div></div>' +
       D.NAV.map(function (g) {
         return '<p class="mgrp">' + t(g[0]) + '</p><div class="mgrid">' + g[1].map(function (it) {
@@ -123,6 +156,7 @@
         }).join('') + '</div>';
       }).join('') +
       '<p class="mgrp">' + t('Tài khoản') + '</p><div class="mgrid">' +
+      '<button type="button" class="mtile" data-act="app:notif" aria-label="' + t('Thông báo') + unreadLabel(NI.unread) + '"><span class="mic mbell">' + ic('bell', 22) + badge(NI.unread) + '</span><span>' + t('Thông báo') + '</span></button>' +
       '<a class="mtile' + (active === 'account' ? ' on' : '') + '" href="#/account"><span class="mic">' + ic('user', 22) + '</span><span>' + t('Tài khoản') + '</span></a>' +
       '<a class="mtile' + (active === 'settings' ? ' on' : '') + '" href="#/settings"><span class="mic">' + ic('gear', 22) + '</span><span>' + t('Cài đặt') + '</span></a>' +
       '<button type="button" class="mtile dng" data-act="app:logout"><span class="mic">' + ic('logout', 22) + '</span><span>' + t('Đăng xuất') + '</span></button></div>';
@@ -132,14 +166,17 @@
   function shell(x) {
     var active = x.active || '';
     render.active = active;
+    var NI = notifInfo();
     var acctMenu = ui.acct
       ? '<div class="acctmenu" role="menu">' +
+        '<button role="menuitem" type="button" class="nmi" data-act="app:notif" aria-label="' + t('Thông báo') + unreadLabel(NI.unread) + '">' + ic('bell', 16) + '<span>' + t('Thông báo') + '</span>' + badge(NI.unread) + '</button>' +
         '<a role="menuitem" href="#/account" class="' + (active === 'account' ? 'on' : '') + '">' + ic('user', 16) + '<span>' + t('Tài khoản') + '</span></a>' +
         '<a role="menuitem" href="#/settings" class="' + (active === 'settings' ? 'on' : '') + '">' + ic('gear', 16) + '<span>' + t('Cài đặt') + '</span></a>' +
         '<button role="menuitem" type="button" class="dng" data-act="app:logout">' + ic('logout', 16) + '<span>' + t('Đăng xuất') + '</span></button></div>'
       : '';
-    var sfoot = '<div class="sfoot"><div class="sstats">' + statsHtml() + '</div>' + acctMenu +
-      '<button type="button" class="acctbtn" data-act="app:acct" aria-haspopup="menu" aria-expanded="' + ui.acct + '"><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic(ui.acct ? 'chevd' : 'chev', 16) + '</button></div>';
+    var npop = ui.notif ? '<div class="notifpop" role="dialog" aria-label="' + t('Thông báo') + '">' + NI.html + '</div>' : '';
+    var sfoot = '<div class="sfoot"><div class="sstats">' + statsHtml() + '</div>' + npop + acctMenu +
+      '<button type="button" class="acctbtn" data-act="app:acct" aria-haspopup="menu" aria-expanded="' + ui.acct + '"' + (NI.unread ? ' aria-label="' + esc(S.user.name) + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic(ui.acct ? 'chevd' : 'chev', 16) + '</button></div>';
     var side = '<aside class="side"><p class="logo">Exam Prep <span class="chip">IELTS</span></p><nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav>' + sfoot + '</aside>';
     var sub = x.sub || active === 'settings' || active === 'account';
     var subhead = sub ? '<div class="subhead"><a class="ibtn" href="#/ielts/dashboard" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(x.title || navLabel(active)) + '</b></div>' : '';
@@ -168,6 +205,7 @@
 
   function overlays(active) {
     if (ui.dialog) return dialogHtml(ui.dialog);
+    if (ui.notif) return '<div class="nsheet">' + dialogHtml({ title: t('Thông báo'), body: notifInfo().html, closeLabel: t('Đóng') }) + '</div>';
     if (ui.more) return moreSheet(active);
     return '';
   }
@@ -187,9 +225,11 @@
     var r = parse(), p = r.parts, q = r.q;
     applyFrame(q);
     var keepScroll = render.last === r.path && $('.scroll', frame) ? $('.scroll', frame).scrollTop : 0;
-    if (render.last !== r.path) { ui.more = false; ui.acct = false; ui.dialog = null; }
+    if (render.last !== r.path) { ui.more = false; ui.acct = false; ui.notif = false; ui.dialog = null; }
     render.last = r.path;
     if (q.menu === '1' && !render.menuDone) { render.menuDone = true; ui.more = true; }
+    if (q.acct === '1' && !render.acctDone) { render.acctDone = true; ui.acct = true; }
+    if (q.bell === '1' && !render.bellDone) { render.bellDone = true; ui.notif = true; }
     var A = API(), x = null;
     EP.modules.some(function (m) { x = m.route ? m.route(p, q, A) : null; return x; });
     if (x && x.redirect) return redirect(x.redirect);
@@ -236,7 +276,12 @@
   // ── Sự kiện: data-act="app:<tên>" do khung xử lý; "<tiền tố>:<tên>" chuyển cho phân hệ có prefix (mặc định = id) đó ──
   frame.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-act]');
-    if (!el) { if (ev.target.closest('.mtile')) { ui.more = false; } return; }
+    if (!el) {
+      if (ev.target.closest('.mtile')) { ui.more = false; }
+      if ((ui.notif || ui.acct) && (ev.target.closest('.notifpop a, .nsheet a') || !ev.target.closest('.notifpop, .nsheet, .acctmenu, .acctbtn'))) { ui.notif = false; ui.acct = false; render(); }
+      return;
+    }
+    if ((ui.notif || ui.acct) && !el.closest('.notifpop, .nsheet, .acctmenu, .acctbtn')) { ui.notif = false; ui.acct = false; }
     var a = el.dataset.act, i = a.indexOf(':'), pre = a.slice(0, i), name = a.slice(i + 1);
     if (el.tagName === 'A') ev.preventDefault(); // link có data-act: phân hệ tự điều hướng (giữ kịch bản, tham số)
     if (pre === 'app') return appAct(name, el);
@@ -245,15 +290,16 @@
   });
   function appAct(a, el) {
     if (a === 'more') { ui.more = true; return render(); }
-    if (a === 'acct') { ui.acct = !ui.acct; return render(); }
-    if (a === 'dialogclose') { ui.dialog = null; ui.more = false; return render(); }
+    if (a === 'acct') { ui.acct = !ui.acct; ui.notif = false; return render(); }
+    if (a === 'notif') { ui.notif = !ui.notif; ui.acct = false; ui.more = false; return render(); }
+    if (a === 'dialogclose') { ui.dialog = null; ui.more = false; ui.notif = false; return render(); }
     if (a === 'dialogdone') { var d = ui.dialog; ui.dialog = null; render(); return d && d.onDone && d.onDone(API()); }
-    if (a === 'logout') { ui.more = false; ui.acct = false; return go('/login'); }
+    if (a === 'logout') { ui.more = false; ui.acct = false; ui.notif = false; return go('/login'); }
     if (a === 'retry') { return render(); }
     // 'noop': chỉ để nút trong mockup bấm được mà chưa làm gì
   }
-  frame.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && (ui.dialog || ui.more)) { ui.dialog = null; ui.more = false; render(); }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && (ui.dialog || ui.more || ui.notif || ui.acct)) { ui.dialog = null; ui.more = false; ui.notif = false; ui.acct = false; render(); }
   });
 
   // ── Thanh công cụ ──
@@ -270,20 +316,25 @@
     if (h.indexOf('menu=1') >= 0 && view.device === 'desktop') { view.device = 'tablet'; saveView(); }
     go(h.slice(1));
   });
-  $('#dev').addEventListener('change', function () { view.device = this.value; saveView(); ui.more = false; ui.dialog = null; var r = parse(); delete r.q.d; go(r.path + qs(r.q)); render(); });
+  $('#dev').addEventListener('change', function () { view.device = this.value; saveView(); ui.more = false; ui.notif = false; ui.dialog = null; var r = parse(); delete r.q.d; go(r.path + qs(r.q)); render(); });
   $('#thm').addEventListener('change', function () { S.theme = this.value; save(); render(); });
   $('#reset').addEventListener('click', function () {
     Object.keys(localStorage).filter(function (k) { return k.indexOf('ep-demo') === 0 && k !== VKEY; }).forEach(function (k) { localStorage.removeItem(k); });
-    S = load(); ui = { more: false, acct: false, dialog: null };
+    S = load(); ui = { more: false, acct: false, notif: false, dialog: null };
+    ENG.reset(); syncToday();
     EP.modules.forEach(function (m) { if (m.reset) m.reset(); });
     go(DEFAULT_ROUTE); render();
   });
+  $('#nextday').addEventListener('click', function () { ENG.nextDay(); toast('Sang ngày mai', ENG.today() + ' · chuỗi ' + ENG.streak() + ' ngày'); });
+  // Mỗi lần có tiến độ mới (xong bài, ôn từ, sang ngày): vẽ lại để thanh XP/chuỗi/vòng mục tiêu và các màn đọc từ engine đổi theo
+  ENG.on('progress', function () { syncToday(); $('#nextday').textContent = 'Sang ngày mai (' + ENG.today().slice(5) + ')'; if (!ui.dialog) render(); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? ENG.timer.pauseAll() : ENG.timer.resumeAll(); });
   function qs(q) { var a = Object.keys(q).filter(function (k) { return KEEP.indexOf(k) < 0; }).map(function (k) { return k + '=' + q[k]; }); return a.length ? '?' + a.join('&') : ''; }
 
   // API đưa cho module: A.S (trạng thái chung) · A.D (dữ liệu chung) · A.ui (component) · A.store(id) · A.go/render/toast/openDialog…
   function API() {
     return { S: S, D: D, t: t, esc: esc, ic: ic, ui: UI, go: go, redirect: redirect, parse: parse, render: render, save: save, toast: toast, isPhone: isPhone, view: view,
-      $: $, $$: $$, frame: frame, clone: clone, store: store, openDialog: openDialog, closeDialog: closeDialog, level: level, shell: shell, active: function () { return render.active; } };
+      $: $, $$: $$, frame: frame, clone: clone, store: store, engine: ENG, loadData: loadData, xp: xpNow, openDialog: openDialog, closeDialog: closeDialog, level: level, shell: shell, active: function () { return render.active; } };
   }
   EP.api = API;
   window.addEventListener('hashchange', render);

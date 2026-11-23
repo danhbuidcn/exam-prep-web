@@ -669,7 +669,7 @@
       var er = validate(m)[k]; if (er) { e.err = er; return openEdit(k, true); }
       s[k] = (k === 'minutes' || k === 'days') ? +e.val : e.val;
     }
-    put('settings', s); ui.edit = null; A().render(); A().toast(T('Đã lưu'));
+    put('settings', s); applyGoal(); ui.edit = null; A().render(); A().toast(T('Đã lưu'), k === 'minutes' ? T('Mục tiêu hôm nay') + ': ' + A().engine.DAILY_XP_GOAL + ' XP' : null);
   }
 
   // ── Vào màn: đặt lại trạng thái tạm, áp tham số xem trước ──
@@ -715,7 +715,13 @@
   }
 
   // ── Đăng ký route ──
+  // Phút học mỗi ngày (Cài đặt / Khảo sát) → mục tiêu XP của vòng "hôm nay": 3 phút ≈ 1 XP, tối thiểu 5 XP
+  function applyGoal() {
+    var a = A(), m = +get('settings').minutes;
+    if (a.engine && m >= 15) a.engine.DAILY_XP_GOAL = Math.max(5, Math.round(m / 3));
+  }
   function route(p, q) {
+    applyGoal();
     var x = p[0], page = null;
     if (['login', 'signup', 'forgot', 'check-email', 'reset', 'terms', 'privacy', 'settings', 'account'].indexOf(x) >= 0 && p.length === 1) page = x;
     else if (x === 'onboarding' && /^([1-9]|10)$/.test(p[1] || '') && p.length === 2) page = 'onboarding';
@@ -783,7 +789,7 @@
         var e = validate(ui.draft); ui.err = e;
         if (Object.keys(e).length) { ui.focus = 'err'; return a.render(); }
         var out = clone(ui.draft); out.minutes = +out.minutes; out.days = +out.days; ui.draft = clone(out); ui.work.settings = out; put('settings', out);
-        a.render(); return a.toast(T('Đã lưu'));
+        applyGoal(); a.render(); return a.toast(T('Đã lưu'), T('Mục tiêu hôm nay') + ': ' + a.engine.DAILY_XP_GOAL + ' XP');
       }
       case 'voice': {
         var ai = ui.work.ai; ai.voice = !ai.voice; ai.voiceAt = ai.voice ? TODAY : ''; put('ai', ai);

@@ -8,7 +8,7 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/dashboard`, `/toeic/progress`.
 
 ## Logic
 
-- Điểm dự đoán: [scoring.md](design/scoring.md).
+- Điểm dự đoán: [scoring.md](../design/toeic-scoring.md).
 - Phút học = thời gian các lượt làm bài, ôn từ, chính tả… trong ngày; dùng chung hàm S5.
 - Thống kê dùng phần lõi S5.
 

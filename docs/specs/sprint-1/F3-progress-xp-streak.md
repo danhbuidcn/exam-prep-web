@@ -35,4 +35,4 @@ flowchart TD
 ## Mô tả
 
 - Header: 🔥 chuỗi · ✦ XP · "Cấp n".
-- Toast huy hiệu: màn #8 trong [screens.md](design/screens.md).
+- Toast huy hiệu: xem [tài liệu màn s1-account](../design/screens/s1-account.md).

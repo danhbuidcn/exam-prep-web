@@ -12,7 +12,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=mine`.
 - Từ tự thêm không có trong thư viện → vẫn lưu và học được khi có nghĩa. Chưa có nghĩa → lưu, gắn nhãn "Thiếu nghĩa", không vào phiên học tới khi thêm nghĩa.
 - **Sửa nghĩa:** sửa nghĩa VI của từ đã lưu (từ thư viện: nghĩa riêng của mình, không đổi thư viện).
 - **Xoá:** hỏi lại "Xoá <từ> khỏi Từ của tôi? Tiến độ ôn của từ này sẽ mất." → xoá từ và 2 thẻ ôn.
-- Danh sách từ: hiện 30 từ, nút "Xem thêm 30" cuối danh sách ([Xem thêm](../sprint-2/design/components.md#xem-thêm)).
+- Danh sách từ: hiện 30 từ, nút "Xem thêm 30" cuối danh sách ([Xem thêm](../design/components.md#xem-thêm)).
 - **Nhập file (.txt, .csv):**
   - Cột tách bằng tab, `,` hoặc `;` (đoán theo dòng đầu). Cột 1 = từ, cột 2 = nghĩa.
   - Bỏ dòng trống, dòng bắt đầu `#`, thẻ HTML.

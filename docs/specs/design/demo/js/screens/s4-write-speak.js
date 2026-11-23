@@ -108,6 +108,7 @@
     'In my opinion, students should pay a small part of the fee, so they will study more seriously.',
     'In conclusion, free university is good idea but it must have a limit.'
   ];
+  var RW_MOCK, SENT_MOCK, SR_MOCK;
   var RW = {
     kind: 'Task 2', scope: 'Task 2 · luyện, không tính band', words: 138, cefr: 'B2',
     bands: { task: 6.5, coherence: 6.5, lexical: 6, grammar: 6, overall: 6.5 },
@@ -153,6 +154,7 @@
     improved: 'Nowadays, many people believe that the government should pay for university education. I partly agree with this view, because free education helps poor students but it also brings some problems.\n\nFirstly, a significant number of talented students from low-income families cannot afford tuition fees. If university is free, they will have a chance to study and secure a good job in the future. In Germany, for example, public universities charge almost no tuition, and enrolment among poorer families has risen.\n\nHowever, the government has to spend a huge amount of money on this. As a result, there might be less funding for hospitals and roads, which are equally important. In my opinion, students should pay a small part of the fee, so they will study more seriously.\n\nIn conclusion, free university is a good idea, but it must have a limit.',
     tip: 'Grammar'
   };
+  RW_MOCK = RW; SENT_MOCK = SENT;
   var GRAMMAR_MAP = { 'Subject–verb agreement': 'Present simple', Article: 'Articles (a, an, the)' };
   var W_CRIT = [['task', 'Task'], ['coherence', 'Coherence'], ['lexical', 'Vocabulary'], ['grammar', 'Grammar']];
   var W_CRIT_L = { task: 'Task Achievement', coherence: 'Coherence & Cohesion', lexical: 'Lexical Resource', grammar: 'Grammar Range & Accuracy' };
@@ -228,6 +230,7 @@
     rephrase: [{ phrase: 'very good', count: 3, alt: ['excellent', 'outstanding'] }, { phrase: 'a lot of', count: 2, alt: ['plenty of', 'a great deal of'] }],
     tip: 'Grammar'
   };
+  SR_MOCK = SR;
   var S_CRIT = [['fluency', 'Fluency'], ['lexical', 'Vocabulary'], ['pronunciation', 'Pronunciation'], ['grammar', 'Grammar']];
   var S_CRIT_L = { fluency: 'Fluency & Coherence', lexical: 'Lexical Resource', grammar: 'Grammar Range & Accuracy', pronunciation: 'Pronunciation' };
 
@@ -307,18 +310,24 @@
   function promptHtml(id, task) {
     var p = prompt(id), meta = '<p class="s4-tmeta">Tối thiểu ' + MIN[task] + ' từ · ' + (task === 1 ? 20 : 40) + ' phút</p>';
     if (task === 2) return '<h2>Writing Task 2</h2>' + meta + p.t2.split('\n\n').map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '<p class="hint">Write at least 250 words.</p>';
-    var fig = p.t1.chart ? chartSvg(p.t1.chart) : p.t1.map ? mapSvg() : '';
+    var fig = p.t1.chart ? chartFig(p.t1.chart) : p.t1.map ? mapSvg() : '';
     return '<h2>Writing Task 1</h2>' + meta + p.t1.text.split('\n\n').map(function (x) { return '<p class="s4-pre">' + esc(x) + '</p>'; }).join('') + fig + '<p class="hint">Write at least 150 words.</p>';
   }
   function draftGet() { return store().get('draft', {}); }
+  function wRemain(id, task, whole) {
+    u.wstart = u.wstart || {}; var key = id + (whole ? 'W' : task), t0 = u.wstart[key] || (u.wstart[key] = Date.now());
+    return (whole ? 3600 : task === 1 ? 1200 : 2400) - Math.floor((Date.now() - t0) / 1000);
+  }
+  function timerHtml(sec) { return sec >= 0 ? UI.timer(sec) : '<span class="timer dng">' + ic('clock', 16) + '−' + mmss(-sec) + '</span>'; }
   function writeScreen(id, q, p) {
     var whole = !q.task, base = id + '|' + (q.task || '') + '|' + (q.time || '') + '|' + (q.short || '') + '|' + (q.offline || ''), s = sig(p, q);
     if (u.wbase !== base) { u.wbase = base; u.wtask = 1; }
     if (u.wsig !== s) { u.wsig = s; u.wdlg = q.submit === '1' ? 'submit' : q.exit === '1' ? 'exit' : null; }
     var task = whole ? u.wtask : +q.task, text = draftGet()[id + ':' + task] || '';
     if (q.short === '1' && !text) text = 'Some people think free university is good. I agree with this because many students are poor and cannot pay. The government should help them study.';
-    var n = wc(text), over = q.time === 'over', low = q.time === 'low';
+    var n = wc(text), over = q.time === 'over', low = q.time === 'low', realT = RL.ok && W_TESTS.some(function (t) { return t.id === id; }), neg = 0;
     var sec = low ? 278 : whole ? 3492 : task === 1 ? 1160 : 2350;
+    if (realT && !q.time) { sec = wRemain(id, task, whole); if (sec < 0) { neg = -sec; over = true; sec = 0; } }
     var tip = task === 1 ? 'Lập dàn ý 3\' · viết 15\' · soát 2\'' : 'Lập dàn ý 5\' · viết 30\' · soát 5\'';
     var warn = n < MIN[task] ? '<span class="s4-warn">Dưới số từ tối thiểu sẽ bị trừ điểm</span>' : '';
     var short = n > 0 && n < FLOOR[task] ? infoBar('Bài quá ngắn để chấm (cần ít nhất ' + FLOOR[task] + ' từ)', 'bad', 'alert') : '';
@@ -330,12 +339,12 @@
     var html = UI.examFrame({ back: q.from === 'road' ? { label: 'Lộ trình', href: '#/ielts/plan', act: 'r:exit' } : { label: 'Danh sách', href: '#/ielts/writing', act: 's4:wexit' }, title: whole ? 'Viết' : 'Viết · Task ' + task,
       seg: whole ? { items: [['1', 'Task 1'], ['2', 'Task 2']], on: String(task), act: 's4:wtask' } : null, timer: over ? 0 : sec,
       primary: { label: 'Nộp bài', act: 's4:wsubmit', data: { id: id } }, body: body });
-    if (over) html = html.replace(/<span class="timer[^"]*">.*?<\/span>/, '<span class="timer dng">' + ic('clock', 16) + '−0:42</span>');
+    if (over) html = html.replace(/<span class="timer[^"]*">.*?<\/span>/, '<span class="timer dng">' + ic('clock', 16) + '−' + (neg ? mmss(neg) : '0:42') + '</span>');
     return html;
   }
   function writeDialog(p) {
     var id = p[2];
-    if (u.wdlg === 'submit') return sheet('Nộp bài', '<p>Task 2 còn trống — vẫn nộp?</p><div class="s4-dact">' + UI.btn('Quay lại viết', { kind: 'out', act: 's4:dlgclose' }) + UI.btn('Vẫn nộp', { kind: 'pri', href: '#/ielts/feedback/writing/f7' }) + '</div>', { closeLabel: null });
+    if (u.wdlg === 'submit') return sheet('Nộp bài', '<p>Task 2 còn trống — vẫn nộp?</p><div class="s4-dact">' + UI.btn('Quay lại viết', { kind: 'out', act: 's4:dlgclose' }) + UI.btn('Vẫn nộp', { kind: 'pri', act: 's4:wforce' }) + '</div>', { closeLabel: null });
     if (u.wdlg === 'exit') return sheet('Thoát', '<p>Lưu nháp và thoát?</p><p class="hint">Lần sau mở lại, chữ và giờ còn lại được khôi phục.</p><div class="s4-dact">' + UI.btn('Ở lại', { kind: 'out', act: 's4:dlgclose' }) + UI.btn('Lưu và thoát', { kind: 'pri', href: '#/ielts/writing' }) + '</div>', { closeLabel: null });
     return '';
   }
@@ -348,6 +357,8 @@
   }
   function mySubmission() { return card('<p class="s4-essay">' + esc(SENT.join(' ')) + '</p>', 'Bài của bạn'); }
   function writeResult(id, q, p) {
+    if (/^r-/.test(id)) return realWriteResult(id, q, p);
+    RW = RW_MOCK; SENT = SENT_MOCK;
     var s = sig(p, q);
     if (u.rsig !== s) {
       u.rsig = s;
@@ -363,10 +374,42 @@
     var whole = job === 'whole';
     return page('Kết quả Viết', '', top + bandCardW(whole) + twoCols(RW) + criteriaCard(RW, W_CRIT, W_CRIT_L, 'w') + targetCard(RW) + detailW() + rewrite('w', q) + tipCard(RW.tip, 'write'));
   }
+
+  // ── Kết quả thật ──
+  function roadBtn(q) { return q.from === 'road' ? '<div class="s4-dact">' + UI.btn('Về Lộ trình', { kind: 'pri', icon: 'check', act: 'r:finish' }) + '</div>' : ''; }
+  function notFound() { return page('Kết quả', '', backLink() + state('search', 'Không tìm thấy bài', 'Bài này không còn hoặc không phải của bạn.', UI.btn('Về danh sách', { kind: 'pri', href: '#/ielts/feedback' }))); }
+  function realWriteResult(sid, q, p) {
+    var sub = subById(sid.slice(2)), top = backLink();
+    if (!sub) return notFound();
+    var tasks = sub.tasks, mt = tasks[tasks.length - 1], text = sub.texts[mt];
+    RW = RW_MOCK; SENT = sentencesOf(text);
+    if (sub.state === 'wait') return page('Kết quả Viết', '', top + state('clock', 'Đang chấm…', 'AI đang đọc bài của bạn, vài giây nữa là xong.', UI.loading()) + mySubmission());
+    var sg = sig(p, q); if (u.rsig !== sg) { u.rsig = sg; u.cards = {}; u.rwSig = null; var tb = q.tab === 'vocab' ? 'lexical' : q.tab; if (tb && W_CRIT_L[tb]) u.crit = tb; if (q.view) u.mode = q.view; }
+    RW = genRW(sub, text, mt, sub.fb[mt]);
+    var whole = tasks.length === 2;
+    if (whole) RW.whole = { t1: sub.fb[1].band, t2: sub.fb[2].band, band: sub.band };
+    RW.scope = whole ? 'Đề đầy đủ · tính band' : RW.scope;
+    var test = W_TESTS.filter(function (t) { return t.id === sub.test; })[0];
+    return page('Kết quả Viết', '', top + '<p class="hint">' + esc(test ? test.name : sub.test) + ' · ' + (whole ? 'Task 1 + 2' : 'Task ' + mt) + ' · ' + sub.date + (sub.xp ? ' · +' + sub.xp + ' XP' : '') + '</p>' +
+      bandCardW(whole) + twoCols(RW) + criteriaCard(RW, W_CRIT, W_CRIT_L, 'w') + targetCard(RW) + detailW() + rewrite('w', q) + tipCard(RW.tip, 'write') + roadBtn(q));
+  }
+  function realSpeakResult(sid, q, p) {
+    var sub = subById(sid.slice(3)), top = backLink();
+    if (!sub) return notFound();
+    SR = SR_MOCK;
+    if (sub.state === 'wait') return page('Kết quả Nói', '', top + state('clock', 'Đang chấm…', 'AI đang nghe lại câu trả lời của bạn.', UI.loading()));
+    if (sub.state === 'none') return page('Kết quả Nói', '', top + state('alert', 'Không có câu nào đủ để chấm', 'Các câu đều im lặng hoặc bị bỏ qua. Hãy làm lại bài.', UI.btn('Làm một đề', { kind: 'pri', href: '#/ielts/speaking' })));
+    var sg = sig(p, q); if (u.ssig !== sg) { u.ssig = sg; u.cards = {}; u.rwSig = null; var m = { fluency: 'fluency', vocab: 'lexical', pron: 'pronunciation', grammar: 'grammar' }[q.tab]; if (m) u.rcrit = m; }
+    SR = genSR(sub, sub.fb);
+    var test = S_TESTS.filter(function (t) { return t.id === sub.test; })[0];
+    return page('Kết quả Nói', '', top + '<p class="hint">' + esc(test ? test.name : sub.test === 'impromptu' ? 'Impromptu' : sub.test) + ' · ' + sub.date + (sub.xp ? ' · +' + sub.xp + ' XP' : '') + '</p>' +
+      bandCardS(SR.parts) + twoCols(SR, S_CRIT_L) + criteriaCard(SR, S_CRIT, S_CRIT_L, 's') + targetCard(SR) + detailS(SR.answers, q) + rewrite('s', q) + tipCard(SR.tip, 'speak') + roadBtn(q));
+  }
   function bandCardW(whole) {
     var b = RW.bands, cells = W_CRIT.map(function (c) { return '<div class="s4-cell"><small>' + c[1] + '</small><b>' + band(b[c[0]]) + '</b></div>'; }).join('');
-    var wholeRow = whole ? '<div class="s4-wb"><span>Task 1 <b>6.0</b></span><span>Task 2 <b>6.5</b></span><span class="hint">Band Viết = làm tròn (Task 1 + 2 × Task 2) / 3</span></div>' : '';
-    return '<section class="card s4-band"><div class="s4-bnum"><small>' + (whole ? 'VIẾT · CẢ ĐỀ' : 'TASK 2') + '</small><b>' + (whole ? '6.5' : band(b.overall)) + '</b></div>' +
+    var wi = RW.whole || { t1: 6.0, t2: 6.5, band: 6.5 };
+    var wholeRow = whole ? '<div class="s4-wb"><span>Task 1 <b>' + band(wi.t1) + '</b></span><span>Task 2 <b>' + band(wi.t2) + '</b></span><span class="hint">Band Viết = làm tròn (Task 1 + 2 × Task 2) / 3</span></div>' : '';
+    return '<section class="card s4-band"><div class="s4-bnum"><small>' + (whole ? 'VIẾT · CẢ ĐỀ' : 'TASK 2') + '</small><b>' + (whole ? band(wi.band) : band(b.overall)) + '</b></div>' +
       '<div class="s4-bmeta"><div class="s4-tags">' + UI.chip('CEFR ' + RW.cefr) + UI.chip(RW.words + ' từ', 'mut') + UI.chip(whole ? 'Đề đầy đủ · tính band' : RW.scope, 'mut') + '</div><div class="s4-cells">' + cells + '</div>' + wholeRow + '</div></section>';
   }
   function twoCols(R, labels) {
@@ -459,7 +502,7 @@
     if (u.sp && u.sp.sig === s) return u.sp;
     var parts = (q.parts || '1,2,3').split(',').map(Number).filter(Boolean);
     if (q.rec) parts = [2];
-    var o = { sig: s, id: id, parts: parts, qs: flat(parts), i: 0, st: 'ready', t: 0, stat: !!q.shotstat, done: 0, dlg: q.exit === '1' ? 'exit' : null, upload: q.upload === 'err', tts: q.tts === 'err', live: q.live === '1' };
+    var o = { sig: s, id: id, parts: parts, qs: flat(parts), ans: [], real: RL.ok && !!SP_RAW[id], i: 0, st: 'ready', t: 0, stat: !!q.shotstat, done: 0, dlg: q.exit === '1' ? 'exit' : null, upload: q.upload === 'err', tts: q.tts === 'err', live: q.live === '1' };
     if (q.rec === '1') { o.st = 'rec'; o.t = 21; o.stat = true; }
     else if (q.rec === 'done') { o.st = 'done'; o.t = 43; o.stat = true; }
     else if (parts[0] === 2) { o.st = 'prep'; o.t = o.live ? 0 : 18; o.stat = !o.live; }
@@ -476,6 +519,7 @@
   }
   function speakScreen(id, q, p) {
     if (q.mic) return micScreen(id, q);
+    if (RL.ok && SP_RAW[id]) useSpeakTest(id);
     var s = spInit(id, q, p), cur = s.qs[s.i] || s.qs[0], part = cur.part;
     var inPart = s.qs.filter(function (x) { return x.part === part; }), idx = inPart.indexOf(cur) + 1;
     var segItems = [1, 2, 3].map(function (k) {
@@ -526,10 +570,21 @@
     if (s.qs[s.i].part === 2) { s.st = 'done'; return A.render(); }
     spAdvance();
   }
-  function spAdvance() {
+  function spRecord(s, skipped) {
+    if (!s.real) return;
+    var cur = s.qs[s.i], st = skipped ? 'skipped' : s.t < 2 ? 'silent' : 'ok', txt = cur.cue ? SP_RAW[s.id].part2.title : cur.text;
+    s.ans[s.i] = { part: cur.part, q: txt, status: st, sec: st === 'ok' ? s.t : 0, text: st === 'ok' ? fakeSpeech(txt, cur.part, s.t) : '' };
+  }
+  function spFinish(s) {
+    var rq = roadQuery(A.parse().q), answers = s.ans.filter(Boolean), sid = submitSpeaking(s.id, answers, rq);
+    delete u.prog[s.id]; u.sp = null;
+    return A.go('/ielts/feedback/speaking/rs-' + sid + (rq ? '?' + rq : ''));
+  }
+  function spAdvance(skipped) {
     var s = u.sp; if (!s) return;
+    spRecord(s, skipped === true);
     s.done++; u.prog[s.id] = s.done;
-    if (s.i >= s.qs.length - 1) { delete u.prog[s.id]; u.sp = null; return A.go('/ielts/feedback/speaking/g1'); }
+    if (s.i >= s.qs.length - 1) { if (s.real) return spFinish(s); delete u.prog[s.id]; u.sp = null; return A.go('/ielts/feedback/speaking/g1'); }
     s.i++; s.t = 0; s.stat = false; s.upload = false; s.st = s.qs[s.i].part === 2 ? 'prep' : 'ready';
     A.render();
   }
@@ -545,6 +600,8 @@
     return ans;
   }
   function speakResult(id, q, p) {
+    if (/^rs-/.test(id)) return realSpeakResult(id, q, p);
+    SR = SR_MOCK;
     var s = sig(p, q);
     if (u.ssig !== s) { u.ssig = s; var m = { fluency: 'fluency', vocab: 'lexical', pron: 'pronunciation', grammar: 'grammar' }[q.tab]; if (m) u.rcrit = m; }
     var job = S_JOBS[id] || 'done', top = backLink(), ans = answersFor(job);
@@ -618,6 +675,10 @@
   // ═══════════════════════════ F6 · Nâng cấp cách diễn đạt ═══════════════════════════
   function model(sentence, issues) { var out = sentence; issues.forEach(function (i) { if (out.indexOf(i.quote) >= 0) out = out.replace(i.quote, i.fix); }); return out; }
   function rwCards(kind) {
+    if (kind === 's' && SR.real) {
+      var bs = {}; SR.issues.filter(function (i) { return i.crit === 'grammar' || i.crit === 'lexical'; }).forEach(function (i) { var sn = SR.answers[i.a - 1] ? sentencesOf(SR.answers[i.a - 1].text).filter(function (x) { return x.indexOf(i.quote) >= 0; })[0] : null; if (sn) (bs[sn] = bs[sn] || []).push(i); });
+      return Object.keys(bs).map(function (sn, k) { return { key: 'sc' + k, crit: bs[sn].some(function (i) { return i.crit === 'grammar'; }) ? 'Grammar' : 'Lexical', sentence: sn, issues: bs[sn] }; });
+    }
     if (kind === 's') return [
       { key: 'sc1', crit: 'Grammar', sentence: 'I go there last year with my family.', issues: [SR.issues[0]] },
       { key: 'sc2', crit: 'Grammar', sentence: 'The weather was very cool and the scenery is beautiful.', issues: [SR.issues[1]] }
@@ -659,7 +720,8 @@
       (quota ? '<p class="s4-warn">Hết lượt AI hôm nay — Kiểm tra bị khoá. Xem đáp án vẫn dùng được.</p>' : '') + resH + ansH + '</div>';
   }
   function rwVocab(kind) {
-    var rp = (kind === 's' ? SR : RW).rephrase[0], alt = rp.alt[0], st = u.cards.v1 = u.cards.v1 || { val: '', res: null };
+    var rp0 = (kind === 's' ? SR : RW).rephrase[0]; if (!rp0) return '';
+    var rp = rp0, alt = rp.alt[0], st = u.cards.v1 = u.cards.v1 || { val: '', res: null };
     var res = st.res === null ? '' : '<div class="s4-rwr" role="status">' + (st.res ? '<b class="s4-ok">✓ Đã dùng "' + alt + '" đúng chỗ.</b>' : '<b class="s4-bad">Chưa thấy cụm "' + alt + '" trong câu của bạn.</b>') + '</div>';
     return '<div class="s4-rwc" id="s4-c-v1"><div class="s4-tags">' + UI.chip('Từ vựng') + '<b>Cụm yếu: ' + rp.phrase + ' × ' + rp.count + '</b></div>' +
       '<p>Bản nâng cấp: <b>' + alt + '</b> <button type="button" class="s4-pill" data-act="s4:savewords" data-v="' + alt + '">+ Lưu</button></p>' +
@@ -674,13 +736,22 @@
       shown.map(function (c) { return rwCard(c, kind, c === best, quota); }).join('') +
       (cs.length > shown.length ? UI.btn('Hiện hết (' + cs.length + ' câu)', { kind: 'out', act: 's4:rw-all' }) : '') + rwVocab(kind), 'Nâng cấp cách diễn đạt', 's4-rw');
   }
+  function markFixed(issues) {
+    var st = A.store('real-errors'), all = st.get('list', []), ch = false;
+    issues.forEach(function (i) { all.forEach(function (e) { if ((e.src === 'writing' || e.src === 'speaking') && e.quote === i.quote && e.fix === i.fix && !e.fixed) { e.fixed = true; ch = true; } }); });
+    if (ch) st.set('list', all);
+  }
   function rwAct(a, el) {
     var kind = A.parse().parts[2] === 'speaking' ? 's' : 'w', key = el && el.dataset.v, c = rwCards(kind).filter(function (x) { return x.key === key; })[0];
     if (a === 'rw-all') { u.rwAll = true; return A.render(); }
     if (a === 'rw-check') {
       if (A.parse().q.quota === '0') return;
       var st = rwState(c); st.res = rwCheck(c, st.val);
-      if (st.res.fixed === st.res.total && !u.xp[key]) { u.xp[key] = 1; var n = kind === 's' ? 20 : 10; A.S.xp += n; A.save(); A.toast('+' + n + ' XP', 'Tự sửa câu'); }
+      if (st.res.fixed === st.res.total && !u.xp[key]) {
+        u.xp[key] = 1; var n = kind === 's' ? 20 : 10;
+        if (RW.real || SR.real) { var rs = A.engine.progress.done('rewrite', A.parse().parts[3] + ':' + key, { xp: n }); if (rs.fresh) A.toast('+' + n + ' XP', 'Tự sửa câu'); markFixed(c.issues); }
+        else { A.S.xp += n; A.save(); A.toast('+' + n + ' XP', 'Tự sửa câu'); }
+      } else if (RW.real || SR.real) { var okIs = c.issues.filter(function (i) { return norm(st.val).indexOf(norm(i.fix)) >= 0; }); markFixed(okIs); }
       return A.render();
     }
     if (a === 'rw-retry') { var s0 = rwState(c); s0.res = null; s0.ans = false; return A.render(); }
@@ -742,7 +813,7 @@
   function impRun(q, p) {
     var im = u.imp; if (q.part) im.part = +q.part;
     var s = sig(p, q), S = impSets();
-    if (im.runSig !== s) { im.runSig = s; im.i = 0; im.t = 0; im.notes = ''; im.opener = false; im.st = im.part === 2 && S.prep > 0 ? 'prep' : 'ready'; im.hint = S.hint; if (q.hint) im.hint = q.hint === '1'; }
+    if (im.runSig !== s) { im.runSig = s; im.ans = []; im.i = 0; im.t = 0; im.notes = ''; im.opener = false; im.st = im.part === 2 && S.prep > 0 ? 'prep' : 'ready'; im.hint = S.hint; if (q.hint) im.hint = q.hint === '1'; }
     var part = im.part, tp = impTopic(part), qs = part === 1 ? tp.p1 : part === 3 ? tp.p3 : [tp.title], n = qs.length, fr = FRAMES[part];
     var lenHint = part === 1 ? '2–3 câu: trả lời, lý do, 1 chi tiết' : part === 3 ? '3–5 câu: quan điểm, lý do, ví dụ' : 'Nói liên tục 1–2 phút, đủ 4 ý trên thẻ';
     var frame = '<div class="s4-frame"><b>' + fr[0] + ':</b> ' + fr[1].map(function (x, k) { return UI.chip((k + 1) + '. ' + x); }).join('<span aria-hidden="true">→</span>') + '</div>';
@@ -791,7 +862,13 @@
     if (a === 'imp-start') { im.st = 'rec'; im.t = 0; return A.render(); }
     if (a === 'imp-stop') {
       var tp = impTopic(im.part), n = im.part === 1 ? tp.p1.length : im.part === 3 ? tp.p3.length : 1;
-      if (im.i >= n - 1) { A.S.xp += 20; A.save(); A.toast('+20 XP', 'Impromptu'); im.runSig = null; return A.go('/ielts/feedback/speaking/g1'); }
+      var qsI = im.part === 1 ? tp.p1 : im.part === 3 ? tp.p3 : [tp.title];
+      if (RL.ok) { im.ans = im.ans || []; var okI = im.t >= 2; im.ans[im.i] = { part: im.part, q: qsI[im.i], status: okI ? 'ok' : 'silent', sec: okI ? im.t : 0, text: okI ? fakeSpeech(qsI[im.i], im.part, im.t) : '' }; }
+      if (im.i >= n - 1) {
+        im.runSig = null;
+        if (RL.ok) { var sidI = submitSpeaking('impromptu', im.ans.filter(Boolean), ''); im.ans = []; return A.go('/ielts/feedback/speaking/rs-' + sidI); }
+        A.S.xp += 20; A.save(); A.toast('+20 XP', 'Impromptu'); return A.go('/ielts/feedback/speaking/g1');
+      }
       im.i++; im.st = 'ready'; im.t = 0; return A.render();
     }
     if (a === 'imp-sound') { S.sound = !S.sound; impSave(S); return A.render(); }
@@ -817,7 +894,11 @@
       '<span class="hint">' + x.k + ' · ' + x.s + (x.d ? ' · ' + x.d : '') + '</span></span>' + chip + '</a>';
   }
   function feedbackList(q) {
-    var empty = q.empty === '1', f = u.fb, list = (empty ? FB_SAMPLES : FB).filter(function (x) { return f === 'all' || x.k === f; });
+    var mine = subs().slice().reverse().map(function (sb) {
+      var w = sb.kind === 'writing', tname = w ? (W_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name : sb.test === 'impromptu' ? 'Impromptu' : (S_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name;
+      return { k: w ? 'Viết' : 'Nói', t: tname, s: w ? (sb.tasks.length === 2 ? 'Cả đề · tính band' : 'Task ' + sb.tasks[0] + ' · luyện') : 'Đã nộp', d: sb.date.split('-').reverse().join('/'), st: sb.state === 'done' ? 'band' : sb.state === 'none' ? 'Không chấm được' : 'Đang chấm', b: sb.band, h: (w ? 'writing/r-' : 'speaking/rs-') + sb.id };
+    });
+    var empty = q.empty === '1', f = u.fb, list = (empty ? FB_SAMPLES : mine.concat(FB)).filter(function (x) { return f === 'all' || x.k === f; });
     var body = '<div class="s4-bar">' + UI.seg([['all', 'Tất cả'], ['Viết', 'Viết'], ['Nói', 'Nói']], f, 's4:fb-f') + '</div>' +
       (empty ? UI.note('Bạn chưa có bài nào. Đây là 2 bài mẫu, chỉ để đọc.', 'info') : '') +
       '<div class="s4-list">' + list.map(function (x) { return fbCard(x, empty); }).join('') + '</div>' +
@@ -831,18 +912,269 @@
     { k: 'Viết', t: 'Collocation', n: 2, d: '10/11/2026', a: 'money for this', b: 'money on this', g: '' },
     { k: 'Nói', t: 'Word stress', n: 1, d: '09/11/2026', a: 'university', b: 'u-ni-VER-si-ty', g: '' }
   ];
+  // Nhật ký lỗi Viết & Nói (dữ liệu thật): lỗi từ bài Viết, Nói, Chính tả, Shadowing nằm ở store dùng chung 'real-errors'.
+  // Luyện lại: gõ đúng cụm/từ → lỗi được đánh dấu "Đã sửa" (+5 XP lần đầu).
+  var SRC = { writing: ['Viết', 'sk-w'], speaking: ['Nói', 'sk-s'], dictation: ['Chính tả', 'mut'], shadow: ['Shadowing', 'mut'] };
+  function errGroups() {
+    var by = {}, order = [];
+    A.store('real-errors').get('list', []).forEach(function (e) {
+      var core = e.quote || e.word, k = e.src + '|' + String(core).toLowerCase() + '|' + (e.fix || '');
+      var g = by[k]; if (!g) { g = by[k] = { key: k, src: e.src, type: e.type || 'Từ nghe sai', a: core, b: e.fix || '', text: e.text || '', vi: e.vi || '', lesson: e.lesson, n: 0, last: e.date, fixed: true, ids: [] }; order.push(k); }
+      g.n++; if (e.date > g.last) g.last = e.date; if (!e.fixed) g.fixed = false; g.ids.push(e.key);
+    });
+    return order.map(function (k) { return by[k]; }).sort(function (a, b) { return (a.fixed ? 1 : 0) - (b.fixed ? 1 : 0) || b.n - a.n || (a.key < b.key ? -1 : 1); });
+  }
+  function errLink(g) {
+    if (g.src === 'writing') return '#/ielts/feedback/writing/r-' + String(g.lesson).split(':')[0];
+    if (g.src === 'speaking') return '#/ielts/feedback/speaking/rs-' + String(g.lesson).split(':')[0];
+    if (g.src === 'dictation') return '#/ielts/dictation/' + g.lesson;
+    return '#/ielts/shadowing/' + String(g.lesson).split(':')[0];
+  }
+  function typeable(g) { return g.src === 'dictation' || g.src === 'shadow' || (g.b && !/^(Thêm|Tách|Đọc|Đưa|Xuống|Nhấn)/.test(g.b) && g.b.indexOf('-VER-') < 0 && !/[A-Z]{2,}/.test(g.b)); }
   function mistakesBody(q) {
-    var rows = q.empty === '1' ? [] : ML.slice().sort(function (a, b) { return b.n - a.n; }), total = rows.reduce(function (s, r) { return s + r.n; }, 0);
+    var rows = q.empty === '1' ? [] : errGroups(), open = rows.filter(function (r) { return !r.fixed; }).length, total = rows.reduce(function (s, r) { return s + r.n; }, 0);
     var tabs = '<div class="s4-bar"><span class="seg" role="tablist"><a role="tab" class="segb" href="#/ielts/error-log">Nghe</a><a role="tab" class="segb" href="#/ielts/error-log">Đọc</a><a role="tab" class="segb on" aria-selected="true" href="#/ielts/mistakes">Viết & Nói</a></span></div>';
-    return tabs + (rows.length ? '<p><b>' + rows.length + ' lỗi lặp</b> từ ' + total + ' chỗ sửa</p><div class="s4-list">' + rows.map(function (r) {
-      return '<div class="card s4-mrow"><div class="s4-tags">' + UI.chip(r.k, r.k === 'Viết' ? 'sk-w' : 'sk-s') + '<b>' + r.t + '</b>' + UI.chip(r.n + ' lần', 'mut') + '<span class="hint">lần gần nhất ' + r.d + '</span></div>' +
-        '<div><del>' + esc(r.a) + '</del> → <ins>' + esc(r.b) + '</ins></div>' + (r.g ? '<div><a class="chip ok" href="#/ielts/grammar">Bài ngữ pháp: ' + r.g + '</a></div>' : '') +
-        '<div>' + UI.btn('Luyện ngay', { kind: 'out', sm: true, href: r.g ? '#/ielts/grammar' : '#/ielts/' + (r.k === 'Viết' ? 'writing' : 'speaking') }) + '</div></div>';
-    }).join('') + '</div>' : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi' }), { cls: 's4-card' }));
+    return tabs + (rows.length ? '<p><b>' + open + ' lỗi chưa sửa</b> · ' + (rows.length - open) + ' đã sửa · ' + total + ' chỗ ghi nhận</p><div class="s4-list">' + rows.map(function (r, i) {
+      var sr = SRC[r.src] || ['Khác', 'mut'], body = r.b ? '<div><del>' + esc(r.a) + '</del> → <ins>' + esc(r.b) + '</ins></div>' : '<div>Từ: <b>' + esc(r.a) + '</b></div>';
+      if (r.text) body += '<p class="hint">' + esc(r.text) + (r.vi ? ' · ' + esc(r.vi) : '') + '</p>';
+      var expect = r.src === 'dictation' || r.src === 'shadow' ? r.a : r.b;
+      var prac = r.fixed ? '' : (typeable(r) ? '<div class="s4-mx"><input class="inp" data-mx="' + i + '" placeholder="' + (r.src === 'dictation' || r.src === 'shadow' ? 'Gõ lại từ đúng' : 'Viết lại cụm đúng') + '" aria-label="Luyện lại" autocomplete="off" autocapitalize="off" spellcheck="false">' + UI.btn('Kiểm tra', { kind: 'pri', sm: true, act: 's4:mx-check', data: { v: i } }) + '</div>' : UI.btn('Đánh dấu đã sửa', { kind: 'out', sm: true, act: 's4:mx-mark', data: { v: i } }));
+      return '<div class="card s4-mrow' + (r.fixed ? ' s4-fixed' : '') + '"><div class="s4-tags">' + UI.chip(sr[0], sr[1]) + '<b>' + esc(r.type) + '</b>' + UI.chip(r.n + ' lần', 'mut') + (r.fixed ? UI.chip('Đã sửa', 'ok') : '') + '<span class="hint">lần gần nhất ' + r.last.split('-').reverse().join('/') + '</span></div>' +
+        body + prac + '<div><a class="lnk" href="' + errLink(r) + '">Mở bài gốc</a></div></div>';
+    }).join('') + '</div>' : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi', desc: 'Làm một bài Viết, Nói, Chính tả hoặc Shadowing: lỗi sẽ hiện ở đây để luyện lại.', action: UI.btn('Làm bài Viết', { kind: 'pri', href: '#/ielts/writing' }) }), { cls: 's4-card' }));
+  }
+  function fixGroup(g) {
+    var st = A.store('real-errors'), all = st.get('list', []);
+    all.forEach(function (e) { if (g.ids.indexOf(e.key) >= 0) e.fixed = true; });
+    st.set('list', all);
+    var r = A.engine.progress.done('errfix', g.key, { xp: 5 }); A.toast(r.fresh ? '+5 XP' : 'Đã sửa', 'Lỗi đã được đánh dấu đã sửa'); A.render();
   }
   EP.s4Mistakes = function (api, q) { A = api; return mistakesBody(q || {}); };
 
   // ═══════════════════════════ Định tuyến + sự kiện ═══════════════════════════
+  // ═══════════════════════════ Đề thật + chấm thật ═══════════════════════════
+  // Đề: data/writing.js (9 đề) + data/speaking.js (6 đề). Nộp bài → A.engine.ai.feedback (xác định theo bài, trễ 1,5 s) → kết quả r-<mã> / rs-<mã>,
+  // lưu ở store 'subs'; điểm vào A.engine.progress; lỗi vào store dùng chung 'real-errors' (Nhật ký lỗi của S6). Không gọi mạng, không dùng micro.
+  var RL = { ok: false, err: false, loading: false };
+  var T1_VI = { line: 'Line', bar: 'Bar', pie: 'Pie', table: 'Table', map: 'Map', process: 'Process', mixed: 'Mixed', letter: 'Thư' };
+  var T2_EN = { opinion: 'Opinion', discussion: 'Discussion', problem_solution: 'Problem–solution', two_part: 'Two-part', advantages_disadvantages: 'Advantages–disadvantages' };
+  var TOPIC_VI = { education: 'Giáo dục', city: 'Đô thị', work: 'Công việc', technology: 'Công nghệ', environment: 'Môi trường', daily_life: 'Đời sống', health: 'Sức khoẻ' };
+  var P2_VI = { place: 'Địa điểm', person: 'Người', event: 'Sự kiện', object: 'Đồ vật', activity: 'Hoạt động' };
+  var P3_VI = { compare: 'So sánh', cause: 'Nguyên nhân', predict: 'Dự đoán', pros_cons: 'Ưu–nhược', solution: 'Giải pháp', effect: 'Tác động', opinion: 'Quan điểm', change: 'Thay đổi' };
+  var P1_VI = { self_home: 'Bản thân & nơi ở', study_work: 'Học tập & công việc', media_tech: 'Truyền thông & công nghệ', free_time: 'Thời gian rảnh', food: 'Ăn uống', shopping_money: 'Mua sắm & tiền', people_occasions: 'Con người & dịp lễ', weather: 'Thiên nhiên & thời tiết', travel: 'Du lịch', daily_life: 'Đời sống hằng ngày' };
+  var SP_RAW = {};
+  function rlLoad() {
+    if (RL.ok || RL.loading) return;
+    RL.loading = true; RL.err = false;
+    Promise.all([A.loadData('writing'), A.loadData('speaking')]).then(function (r) {
+      var done = {}; (store().get('subs', [])).forEach(function (s) { if (s.state === 'done') done[s.test] = 1; });
+      W_TESTS = r[0].tests.map(function (t) {
+        var o = { id: t.id, name: t.name, kind: t.variant === 'general' ? 'General' : 'Academic', t1: T1_VI[t.task1.type] || t.task1.type, t2: T2_EN[t.task2.type] || t.task2.type, topic: TOPIC_VI[t.topic] || t.topic, isNew: !done[t.id], done: !!done[t.id] };
+        if (t.task1.type === 'letter') o.t1sub = /manager|company|council|shop|landlord/i.test(t.task1.prompt) ? 'Formal' : 'Informal';
+        W_PROMPT[t.id] = { t1: { text: t.task1.prompt, chart: ['line', 'bar', 'pie', 'table', 'mixed'].indexOf(t.task1.type) >= 0 ? t.task1.chart : null, map: t.task1.type === 'map' }, t2: t.task2.prompt };
+        return o;
+      });
+      W_TOPICS = W_TESTS.map(function (t) { return t.topic; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      S_TESTS = r[1].tests.map(function (t) {
+        SP_RAW[t.id] = t;
+        return { id: t.id, name: t.name, p1: P1_VI[t.part1[0].category] || t.part1[0].topic, p2: P2_VI[t.part2.category] || t.part2.category, p3: P3_VI[t.part3.category] || t.part3.category, isNew: !done[t.id], done: !!done[t.id] };
+      });
+      SP_IMP = (r[1].impromptu && r[1].impromptu.topics) || [];
+      RL.ok = true; RL.loading = false; A.render();
+    }, function () { RL.err = true; RL.loading = false; A.render(); });
+  }
+  function rlWait(full, title, back) {
+    rlLoad();
+    var b = RL.err ? UI.error({ act: 's4:rlretry' }) : UI.loading();
+    return full ? { full: true, html: UI.examFrame({ back: { label: 'Danh sách', href: back || '#/ielts/writing' }, title: title, body: b }) } : { active: 'feedback', html: page(title, '', b) };
+  }
+  function useSpeakTest(id) {
+    var t = SP_RAW[id]; if (!t) return;
+    S_EX.p1 = t.part1.map(function (g) { return { topic: g.topic, qs: g.questions }; });
+    S_EX.p2 = { title: t.part2.title, say: t.part2.bullets };
+    S_EX.p3 = t.part3.questions;
+  }
+  // Biểu đồ Task 1: line (có sẵn) · bar · pie · table · mixed
+  var BAR_C = ['s4-bf0', 's4-bf1', 's4-bf2', 's4-bf3'];
+  function chartFig(c) {
+    if (c.type === 'bar') {
+      var W = 460, H = 240, L = 44, B = 36, Tp = 16, R = 16, pw = W - L - R, ph = H - B - Tp, max = 0, n = c.categories.length, k = c.series.length;
+      c.series.forEach(function (s) { s.values.forEach(function (v) { max = Math.max(max, v); }); });
+      max = Math.ceil(max / 10) * 10 || 10;
+      var y = function (v) { return Tp + ph - ph * v / max; }, g = '', gw = pw / n, bw = gw * 0.8 / k;
+      for (var t = 0; t <= max; t += max / 4) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" class="s4-gl"/><text x="' + (L - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="s4-tx">' + t + '</text>';
+      c.categories.forEach(function (cat, i) {
+        g += '<text x="' + (L + gw * i + gw / 2) + '" y="' + (H - B + 16) + '" text-anchor="middle" class="s4-tx">' + esc(cat) + '</text>';
+        c.series.forEach(function (s, si) { g += '<rect x="' + (L + gw * i + gw * 0.1 + bw * si) + '" y="' + y(s.values[i]) + '" width="' + (bw - 2) + '" height="' + (Tp + ph - y(s.values[i])) + '" class="' + BAR_C[si % 4] + '"/>'; });
+      });
+      var lg = c.series.map(function (se, si) { return '<span class="s4-lg"><i class="' + BAR_C[si % 4] + '"></i>' + esc(se.name) + '</span>'; }).join('');
+      return '<figure class="s4-chart"><figcaption>' + esc(c.title) + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.title) + '">' + g + '</svg><div class="s4-legend">' + lg + '</div></figure>';
+    }
+    if (c.type === 'pie') {
+      var pies = c.series.map(function (s) {
+        var tot = s.values.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2, sl = '';
+        s.values.forEach(function (v, i) {
+          var a1 = a0 + v / tot * Math.PI * 2, x0 = 70 + 54 * Math.cos(a0), y0 = 70 + 54 * Math.sin(a0), x1 = 70 + 54 * Math.cos(a1), y1 = 70 + 54 * Math.sin(a1);
+          sl += '<path d="M70 70 L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A54 54 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" class="' + BAR_C[i % 4] + ' s4-slice"/>'; a0 = a1;
+        });
+        return '<svg viewBox="0 0 140 150" role="img" aria-label="' + esc(c.title + ' ' + s.name) + '" class="s4-pie">' + sl + '<text x="70" y="146" text-anchor="middle" class="s4-tx">' + esc(s.name) + '</text></svg>';
+      }).join('');
+      var lg2 = c.categories.map(function (cat, i) { return '<span class="s4-lg"><i class="' + BAR_C[i % 4] + '"></i>' + esc(cat) + '</span>'; }).join('');
+      return '<figure class="s4-chart"><figcaption>' + esc(c.title) + '</figcaption><div class="s4-pies">' + pies + '</div><div class="s4-legend">' + lg2 + '</div></figure>';
+    }
+    if (c.type === 'table' || c.type === 'mixed') {
+      return '<figure class="s4-chart"><figcaption>' + esc(c.title) + '</figcaption><div class="s4-scrollx"><table class="s4-tbl"><thead><tr><th></th>' + c.series.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        c.categories.map(function (cat, i) { return '<tr><th>' + esc(cat) + '</th>' + c.series.map(function (s) { return '<td>' + s.values[i] + esc(c.unit || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></figure>';
+    }
+    return chartSvg(c);
+  }
+  // ── Chấm bài Viết/Nói: tìm lỗi bằng luật đơn giản trên chính chữ của người học ──
+  function sentencesOf(text) { return String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean); }
+  var ART = /\b(is|are|have|has|get|got|take|make|be|was|had)\s+(good|great|important|big|serious|huge|new|bad|useful|difficult|easy|long)\s+(idea|job|chance|problem|reason|way|example|difference|effect|opportunity|decision)\b/i;
+  var SVA = /\b(he|she|it|government|education|everyone|everybody|technology|society|school|people who)\s+(have|do|are|help|make|cause|need|lead|give|allow)\b/i;
+  var SVA_FIX = { have: 'has', do: 'does', are: 'is', help: 'helps', make: 'makes', cause: 'causes', need: 'needs', lead: 'leads', give: 'gives', allow: 'allows' };
+  function findIssues(sents, kind, min, words) {
+    var out = [], seen = {};
+    function add(o) { var k = o.s + o.quote; if (seen[k] || out.length >= 14) return; seen[k] = 1; out.push(o); }
+    sents.forEach(function (s, si) {
+      var m;
+      if (/\bcan not\b/i.test(s)) add({ crit: 'grammar', type: 'Spelling / Form', s: si, quote: s.match(/\bcan not\b/i)[0], fix: 'cannot', why: 'Viết liền: "cannot".' });
+      if ((m = s.match(SVA)) && !/^people who$/i.test(m[1])) add({ crit: 'grammar', type: 'Subject–verb agreement', s: si, quote: m[0], fix: m[1] + ' ' + SVA_FIX[m[2].toLowerCase()], why: '"' + m[1] + '" là chủ ngữ số ít, động từ cần chia số ít.' });
+      if ((m = s.match(ART))) { var an = /^(important|easy|useful|new)/i.test(m[2]) && /^[aeiou]/i.test(m[2]) ? 'an' : 'a'; add({ crit: 'grammar', type: 'Article', s: si, quote: m[2] + ' ' + m[3], fix: an + ' ' + m[2] + ' ' + m[3], why: '"' + m[3] + '" đếm được số ít, cần mạo từ ' + an + '.' }); }
+      if ((m = s.match(/\ba lot of\b/i))) add({ crit: 'lexical', type: 'Word choice', s: si, quote: m[0], fix: 'a significant number of', why: '"a lot of" quá thân mật cho bài học thuật.' });
+      if ((m = s.match(/\bvery (good|bad|big|important)\b/i))) add({ crit: 'lexical', type: 'Word choice', s: si, quote: m[0], fix: { good: 'excellent', bad: 'terrible', big: 'enormous', important: 'crucial' }[m[1].toLowerCase()], why: 'Dùng một tính từ mạnh thay cho "very + tính từ".' });
+      if (/\bspend (\w+ )?money for\b/i.test(s)) add({ crit: 'lexical', type: 'Collocation', s: si, quote: s.match(/money for/i)[0], fix: 'money on', why: 'Collocation đúng: "spend money on".' });
+      if (s.split(/\s+/).length > 35) add({ crit: 'coherence', type: 'Long sentence', s: si, quote: s.split(/\s+/).slice(0, 5).join(' '), fix: 'Tách thành hai câu ngắn', why: 'Câu trên 35 từ khó theo dõi; tách ở từ nối.' });
+    });
+    if (words < min && sents.length) add({ crit: 'task', type: 'Development', s: sents.length - 1, quote: sents[sents.length - 1].split(/\s+/).slice(0, 4).join(' '), fix: 'Thêm một ví dụ cụ thể để đủ ' + min + ' từ', why: 'Bài ngắn hơn ' + min + ' từ nên ý chưa được phát triển đủ.' });
+    return out;
+  }
+  function applyFixes(sents, issues) {
+    return sents.map(function (s, si) { var o = s; issues.filter(function (i) { return i.s === si && (i.crit === 'grammar' || i.crit === 'lexical') && i.type !== 'Long sentence'; }).forEach(function (i) { o = o.replace(i.quote, i.fix); }); return o; });
+  }
+  function vocabDist(text) {
+    var ws = String(text).toLowerCase().match(/[a-z']+/g) || [], b = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0 };
+    ws.forEach(function (w) { var l = w.length; b[l <= 3 ? 'A1' : l === 4 ? 'A2' : l <= 6 ? 'B1' : l <= 8 ? 'B2' : l <= 10 ? 'C1' : 'C2']++; });
+    var n = ws.length || 1; Object.keys(b).forEach(function (k) { b[k] = Math.round(b[k] / n * 100); }); return b;
+  }
+  var ALTS = { good: ['beneficial', 'advantageous'], important: ['crucial', 'essential'], many: ['numerous', 'a great number of'], big: ['significant', 'considerable'], think: ['believe', 'would argue'], people: ['individuals', 'members of the public'], thing: ['aspect', 'factor'], very: ['highly', 'particularly'], 'a lot of': ['plenty of', 'a significant number of'] };
+  function rephraseOf(text) {
+    var out = []; Object.keys(ALTS).forEach(function (k) { var m = String(text).match(new RegExp('\\b' + k + '\\b', 'gi')); if (m && m.length >= (k === 'a lot of' ? 1 : 3)) out.push({ phrase: k, count: m.length, alt: ALTS[k] }); });
+    return out.sort(function (a, b) { return b.count - a.count; }).slice(0, 2);
+  }
+  var CEFR_OF = function (b) { return b >= 8.5 ? 'C2' : b >= 7 ? 'C1' : b >= 5.5 ? 'B2' : b >= 4 ? 'B1' : 'A2'; };
+  var WK = ['task', 'coherence', 'lexical', 'grammar'], SK4 = ['fluency', 'lexical', 'grammar', 'pronunciation'];
+  function subScores(b, labels) { return labels.map(function (l, i) { return [l, Math.max(4, Math.min(8, b + (i % 3 === 1 ? -0.5 : i % 3 === 2 ? 0.5 : 0)))]; }); }
+  function genRW(sub, taskText, task, fb) {
+    var sents = sentencesOf(taskText), words = wc(taskText), min = MIN[task], issues = findIssues(sents, 'w', min, words);
+    var bands = {}; WK.forEach(function (k, i) { bands[k] = fb.criteria[i]; }); bands.overall = fb.band;
+    var worst = WK.slice().sort(function (a, b) { return bands[a] - bands[b]; })[0], names = { task: 'Task', coherence: 'Coherence', lexical: 'Vocabulary', grammar: 'Grammar' };
+    var cnt = {}; issues.forEach(function (i) { cnt[i.crit] = (cnt[i.crit] || 0) + 1; });
+    var cm = function (k, ok, bad) { return cnt[k] ? bad + ' Tìm thấy ' + cnt[k] + ' chỗ cần sửa (xem tab ' + names[k] + ').' : ok; };
+    var imp = [];
+    issues.slice(0, 3).forEach(function (i, k) { imp.push({ title: i.type + ': “' + i.quote + '”', detail: i.why + ' Gợi ý: ' + i.fix + '.', priority: k === 0 }); });
+    fb.fixes.forEach(function (f) { if (imp.length < 4) imp.push({ title: f.replace(/[;.].*$/, ''), detail: f }); });
+    var paras = String(taskText).split(/\n+/).filter(function (x) { return x.trim(); });
+    return { real: true, kind: 'Task ' + task, scope: 'Task ' + task + ' · luyện, không tính band', words: words, cefr: CEFR_OF(fb.band), bands: bands,
+      sub: { task: subScores(bands.task, ['Trả lời đúng đề', 'Phát triển ý', 'Nêu quan điểm', 'Hình thức']), coherence: subScores(bands.coherence, ['Tổ chức bài', 'Chia đoạn', 'Từ nối']), lexical: subScores(bands.lexical, ['Vốn từ đa dạng', 'Dùng từ chính xác', 'Collocation']), grammar: subScores(bands.grammar, ['Đa dạng cấu trúc', 'Chính xác', 'Dấu câu']) },
+      comments: { task: cm('task', fb.strengths[0], fb.fixes[0] || 'Bài cần phát triển ý rõ hơn.'), coherence: cm('coherence', fb.strengths[1] || fb.strengths[0], 'Câu dài làm ý khó theo dõi.'), lexical: cm('lexical', fb.tips[0] || 'Từ vựng đủ dùng.', 'Còn cách dùng từ chưa tự nhiên.'), grammar: cm('grammar', 'Không phát hiện lỗi ngữ pháp rõ ràng theo các luật kiểm tra.', 'Có lỗi ngữ pháp lặp lại.') },
+      strengths: fb.strengths, focus: { crit: worst, comment: fb.fixes[0] || 'Tập trung tiêu chí điểm thấp nhất.' },
+      improvement: imp.length ? imp : [{ title: 'Giữ phong độ', detail: fb.tips[0], priority: true }], issues: issues, vocab: vocabDist(taskText), rephrase: rephraseOf(taskText),
+      outline: paras.slice(0, 3).map(function (p, i) { return { idea: (i === 0 ? 'Mở bài: ' : i === paras.length - 1 ? 'Kết bài: ' : 'Thân bài: ') + sentencesOf(p)[0].slice(0, 90), up: 'Thêm một ví dụ hoặc số liệu cụ thể ở đoạn này.' }; }),
+      improved: applyFixes(sents, issues).join(' '), tip: names[worst], sents: sents };
+  }
+  // ── Nói: lời nói giả lập (không micro) từ kho câu trả lời mẫu + gợi ý mở đầu thật ──
+  var SAYBANK = ['I would say that it depends on the situation, but in general I feel quite positive about it.', 'For example, last year I had a similar experience and it taught me a lot.', 'Uh, another reason is that it is a good way to relax and meet new people.', 'To be honest, I do not do it very often, but I would like to do it more in the future.', 'In my country, many people think that this is very important for young people.', 'Um, I think the main advantage is that it saves time and money.', 'On the other hand, there are some problems because it can be expensive.', 'Overall, I believe it has changed a lot in the last twenty years.'];
+  var STRESS = [['university', 'u-ni-VER-si-ty', '/ˌjuːnɪˈvɜːsəti/', 'Nhấn âm thứ 3.'], ['important', 'im-POR-tant', '/ɪmˈpɔːtənt/', 'Nhấn âm thứ 2.'], ['experience', 'ex-PE-ri-ence', '/ɪkˈspɪəriəns/', 'Nhấn âm thứ 2.'], ['advantage', 'ad-VAN-tage', '/ədˈvɑːntɪdʒ/', 'Nhấn âm thứ 2.'], ['situation', 'si-tu-A-tion', '/ˌsɪtʃuˈeɪʃn/', 'Nhấn âm thứ 3.'], ['particular', 'par-TI-cu-lar', '/pəˈtɪkjələ/', 'Nhấn âm thứ 2.']];
+  function fakeSpeech(qText, part, sec) {
+    var h = hashS(qText), n = Math.max(2, Math.min(part === 2 ? 9 : 5, Math.round(sec / (part === 2 ? 11 : 6)))), out = [], i;
+    var openers = [];
+    var imp = SP_IMP || []; imp.forEach(function (t) { if (t.part === part && t.openers) t.openers.forEach(function (o) { openers.push(o); }); });
+    out.push(openers.length ? openers[h % openers.length] : 'Well, I think this is an interesting question.');
+    for (i = 1; i < n; i++) out.push(SAYBANK[(h + i * 3) % SAYBANK.length]);
+    return out.join(' ');
+  }
+  var SP_IMP = null;
+  function hashS(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function genSR(sub, fb) {
+    var ans = sub.answers.map(function (a, k) {
+      if (a.status !== 'ok') return { n: k + 1, part: a.part, q: a.q, status: a.status, sec: a.sec };
+      var h = hashS(a.q + a.text), words = wc(a.text), uh = (a.text.match(/\b(uh|um)\b/gi) || []).length, sents = sentencesOf(a.text), iss = findIssues(sents, 's', 0, 99);
+      var better = applyFixes(sents, iss).join(' ').replace(/\b(Uh|Um|uh|um),?\s*/g, '');
+      return { n: k + 1, part: a.part, q: a.q, status: 'ok', sec: a.sec, wpm: Math.round(words / Math.max(a.sec, 6) * 60), pauses: h % 4, fillers: { uh: (a.text.match(/\buh\b/gi) || []).length, um: (a.text.match(/\bum\b/gi) || []).length }, conn: connOf(a.text), conf: 0.7 + (h % 25) / 100, text: a.text, better: better + (iss.length ? '' : ' (Câu trả lời đã khá tự nhiên; thử thêm một ví dụ cá nhân.)') };
+    });
+    var ok = ans.filter(function (a) { return a.status === 'ok'; }), issues = [];
+    ok.forEach(function (a) {
+      findIssues(sentencesOf(a.text), 's', 0, 99).forEach(function (i) { if (i.crit === 'grammar' || i.crit === 'lexical') issues.push({ crit: i.crit, type: i.type, a: a.n, quote: i.quote, fix: i.fix, why: i.why }); });
+      STRESS.some(function (st) { if (new RegExp('\\b' + st[0] + '\\b', 'i').test(a.text)) { issues.push({ crit: 'pronunciation', type: 'Word stress', a: a.n, quote: st[0], fix: st[1], why: st[3], ipa: st[2] }); return true; } return false; });
+    });
+    var bands = {}; SK4.forEach(function (k, i) { bands[k] = fb.criteria[i]; }); bands.overall = fb.band;
+    var worst = SK4.slice().sort(function (a, b) { return bands[a] - bands[b]; })[0], names = { fluency: 'Fluency', lexical: 'Vocabulary', grammar: 'Grammar', pronunciation: 'Pronunciation' };
+    var all = ok.map(function (a) { return a.text; }).join(' ');
+    return { real: true, cefr: CEFR_OF(fb.band), parts: ok.length + '/' + ans.length, bands: bands,
+      sub: { fluency: subScores(bands.fluency, ['Trôi chảy', 'Liên kết ý', 'Phát triển ý']), lexical: subScores(bands.lexical, ['Vốn từ đa dạng', 'Dùng từ chính xác', 'Collocation']), grammar: subScores(bands.grammar, ['Đa dạng cấu trúc', 'Chính xác']), pronunciation: subScores(bands.pronunciation, ['Âm', 'Trọng âm, nhịp', 'Ngữ điệu']) },
+      comments: { fluency: fb.strengths[0] + ' ' + (fb.fixes[0] || ''), lexical: fb.tips[0] || 'Từ vựng đủ dùng.', grammar: issues.filter(function (i) { return i.crit === 'grammar'; }).length ? 'Có ' + issues.filter(function (i) { return i.crit === 'grammar'; }).length + ' lỗi ngữ pháp trong lời bạn nói.' : 'Không phát hiện lỗi ngữ pháp rõ ràng.', pronunciation: 'Ước lượng từ lời bạn nói (chưa dùng âm thanh thật). ' + (fb.fixes[1] || '') },
+      strengths: fb.strengths, focus: { crit: worst, comment: fb.fixes[0] || 'Tập trung tiêu chí điểm thấp nhất.' },
+      improvement: fb.fixes.map(function (f, i) { return { title: f.replace(/[;.].*$/, ''), detail: f, priority: i === 0 }; }).concat([{ title: 'Luyện thêm', detail: fb.tips[0] }]), answers: ans, issues: issues, vocab: vocabDist(all), rephrase: rephraseOf(all), tip: names[worst] };
+  }
+  function connOf(t) { var o = {}; ['and', 'because', 'but', 'so', 'however', 'for example'].forEach(function (w) { var m = String(t).match(new RegExp('\\b' + w + '\\b', 'gi')); if (m) o[w] = m.length; }); return o; }
+  EP.s4Real = { sentencesOf: sentencesOf, findIssues: findIssues, applyFixes: applyFixes,
+    // Cho Công cụ (S6): chấm bài dán vào / ghi âm giả lập bằng cùng bộ chấm; trả mã bài để mở /ielts/feedback/…
+    gradeWriting: function (label, task, text, rq) { A = EP.api(); var t = {}; t[task] = text; return submitWriting(label, [task], t, rq || ''); },
+    gradeSpeaking: function (label, part, question, sec, rq) { A = EP.api(); return submitSpeaking(label, [{ part: part, q: question, status: 'ok', sec: sec, text: fakeSpeech(question, part, sec) }], rq || ''); } };
+  // ── Lưu bài + chấm ──
+  function subs() { return store().get('subs', []); }
+  function saveSubs(l) { store().set('subs', l); }
+  function subById(id) { return subs().filter(function (s) { return s.id === id; })[0]; }
+  function logErrors(src, sub, issues, texts) {
+    var st = A.store('real-errors'), all = st.get('list', []), d = A.engine.today();
+    issues.forEach(function (i) {
+      var key = sub.id + ':' + (i.s != null ? i.s : i.a) + ':' + i.quote;
+      if (all.some(function (e) { return e.key === key; })) return;
+      all.push({ src: src, key: key, type: i.type, crit: i.crit, quote: i.quote, fix: i.fix, why: i.why, text: texts && (i.s != null ? texts[i.s] : '') || '', lesson: sub.id, date: d, fixed: false });
+    });
+    st.set('list', all);
+  }
+  function submitWriting(testId, tasks, texts, fromQ) {
+    var id = 'w' + Date.now().toString(36), sub = { id: id, kind: 'writing', test: testId, tasks: tasks, texts: texts, date: A.engine.today(), time: nowHM(), state: 'wait', from: fromQ };
+    var l = subs(); l.push(sub); saveSubs(l);
+    var whole = tasks.length === 2, mainTask = tasks[tasks.length - 1], text = texts[mainTask];
+    var jobs = tasks.map(function (t) { return A.engine.ai.feedback('writing', texts[t]); });
+    Promise.all(jobs).then(function (fbs) {
+      var cur = subs(), s = cur.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+      s.fb = {}; tasks.forEach(function (t, i) { s.fb[t] = fbs[i]; });
+      s.band = whole ? Math.round((fbs[0].band + 2 * fbs[1].band) / 3 * 2) / 2 : fbs[0].band;
+      s.state = 'done'; saveSubs(cur);
+      var res = A.engine.progress.done('writing', testId + ':' + tasks.join(''), { score: s.band, xp: whole ? 30 : 20 });
+      s.xp = res.xp; saveSubs(cur);
+      logErrors('writing', s, genRW(s, text, mainTask, fbs[fbs.length - 1]).issues, sentencesOf(text));
+      if (A.parse().parts[1] === 'feedback') A.render();
+    });
+    return id;
+  }
+  function roadQuery(q) { return ['from', 'node', 's', 'rm'].filter(function (k) { return q[k]; }).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'); }
+  function doSubmitW(id, whole, tk, q, force) {
+    var d = draftGet(), tasks = whole ? [1, 2] : [tk], texts = {};
+    if (force) tasks = [1];
+    tasks.forEach(function (t) { texts[t] = d[id + ':' + t] || ''; });
+    if (whole && !wc(texts[2])) { tasks = [1]; }
+    var sid = submitWriting(id, tasks, texts, roadQuery(q)), rq = roadQuery(q);
+    tasks.forEach(function (t) { d[id + ':' + t] = ''; }); store().set('draft', d); u.wstart = {};
+    return A.go('/ielts/feedback/writing/r-' + sid + (rq ? '?' + rq : ''));
+  }
+  function submitSpeaking(testId, answers, fromQ) {
+    var id = 's' + Date.now().toString(36), sub = { id: id, kind: 'speaking', test: testId, answers: answers, date: A.engine.today(), time: nowHM(), state: 'wait', from: fromQ };
+    var l = subs(); l.push(sub); saveSubs(l);
+    var text = answers.filter(function (a) { return a.status === 'ok'; }).map(function (a) { return a.text; }).join(' ');
+    A.engine.ai.feedback('speaking', text).then(function (fb) {
+      var cur = subs(), s = cur.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+      s.fb = fb; s.band = fb.band; s.state = text ? 'done' : 'none'; saveSubs(cur);
+      if (text) { var res = A.engine.progress.done('speaking', testId + ':' + answers.map(function (a) { return a.part; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(''), { score: fb.band, xp: 30 }); s.xp = res.xp; saveSubs(cur); var sr = genSR(s, fb); logErrors('speaking', s, sr.issues, null); }
+      if (A.parse().parts[1] === 'feedback') A.render();
+    });
+    return id;
+  }
+
   function route(p, q, api) {
     A = api;
     if (p[0] !== 'ielts') return null;
@@ -851,6 +1183,8 @@
       var keep = FRAME_Q.filter(function (k) { return q[k]; }).map(function (k) { return k + '=' + q[k]; });
       return { redirect: '/ielts/' + q.tab + (keep.length ? '?' + keep.join('&') : '') };
     }
+    var needReal = !RL.ok && !q.state && (a === 'writing' || a === 'speaking' || (a === 'feedback' && c && /^r[sw]?-/.test(c)) || (a === 'impromptu' && b === 'run'));
+    if (needReal) return a === 'feedback' ? rlWait(false, 'Kết quả') : rlWait(!!b || a === 'impromptu', a === 'speaking' ? 'Nói' : a === 'impromptu' ? 'Impromptu' : 'Viết', a === 'speaking' ? '#/ielts/speaking' : '#/ielts/writing');
     if (a === 'writing') return b ? { full: true, html: writeScreen(b, q, p) } : { active: 'writing', html: writeList(q) };
     if (a === 'speaking') return b ? { full: true, html: speakScreen(b, q, p) } : { active: 'speaking', html: speakList() };
     if (a === 'feedback') {
@@ -877,6 +1211,14 @@
     A = api; var r = A.parse(), p = r.parts, q = r.q;
     if (a.indexOf('rw-') === 0) return rwAct(a, el);
     if (a.indexOf('imp-') === 0) return impAct(a, el);
+    if (a === 'rlretry') { RL.err = false; return A.render(); }
+    if (a === 'mx-check' || a === 'mx-mark') {
+      var gs = errGroups(), gg = gs[+el.dataset.v]; if (!gg) return;
+      if (a === 'mx-mark') return fixGroup(gg);
+      var inp = el.closest('.s4-mrow').querySelector('input'), val = norm(inp ? inp.value : ''), want = norm(gg.src === 'dictation' || gg.src === 'shadow' ? gg.a : gg.b);
+      if (val && (gg.src === 'dictation' || gg.src === 'shadow' ? val === want : val.indexOf(want) >= 0)) return fixGroup(gg);
+      return A.toast('Chưa đúng', 'Thử lại, hoặc mở bài gốc để xem lại câu', 'err');
+    }
     if (a === 'kind') { u.gt = el.dataset.v === 'General'; return A.render(); }
     if (a === 'topic') { u.topic = el.dataset.v; return A.render(); }
     if (a === 'scope') { u.scope = u.scope || { 1: true, 2: true }; u.scope[el.dataset.k] = !u.scope[el.dataset.k]; return A.render(); }
@@ -886,11 +1228,13 @@
     if (a === 'wexit') { u.wdlg = 'exit'; return A.render(); }
     if (a === 'wtask') { u.wtask = +el.dataset.v; return A.render(); }
     if (a === 'wsubmit') {
-      var id = el.dataset.id, d = draftGet(), whole = !q.task, tk = whole ? u.wtask : +q.task, n = wc(d[id + ':' + tk]);
+      var id = el.dataset.id || p[2], d = draftGet(), whole = !q.task, tk = whole ? u.wtask : +q.task, n = wc(d[id + ':' + tk]);
       if (whole && !wc(d[id + ':2'])) { u.wdlg = 'submit'; return A.render(); }
       if (n < FLOOR[tk]) return A.toast('Bài quá ngắn để chấm', 'Cần ít nhất ' + FLOOR[tk] + ' từ', 'err');
+      if (RL.ok && W_TESTS.some(function (t) { return t.id === id; })) return doSubmitW(id, whole, tk, q);
       return A.go('/ielts/feedback/writing/' + (whole ? 'f7' : 'f1'));
     }
+    if (a === 'wforce') { var id2 = p[2], d2 = draftGet(), q2 = q; return doSubmitW(id2, false, 1, q2, true); }
     if (a === 'open') { u.open[el.dataset.v] = !u.open[el.dataset.v]; return A.render(); }
     if (a === 'crit') { u.crit = el.dataset.v; return A.render(); }
     if (a === 'mode') { u.mode = el.dataset.v; return A.render(); }
@@ -906,9 +1250,9 @@
     if (a === 'sp-start') { if (!u.sp) return; u.sp.st = 'rec'; u.sp.t = 0; u.sp.stat = false; return A.render(); }
     if (a === 'sp-stop') return spStop();
     if (a === 'sp-redo') { if (!u.sp) return; u.sp.st = u.sp.qs[u.sp.i].part === 2 ? 'prep' : 'ready'; u.sp.t = 0; u.sp.stat = false; return A.render(); }
-    if (a === 'sp-next' || a === 'sp-retry' || a === 'sp-skip') return spAdvance();
+    if (a === 'sp-next' || a === 'sp-retry' || a === 'sp-skip') return spAdvance(a === 'sp-skip');
     if (a === 'sp-replay') return A.toast('Đang phát giọng giám khảo');
-    if (a === 'sp-finish') { u.sp = null; return A.go('/ielts/feedback/speaking/g1'); }
+    if (a === 'sp-finish') { var sf = u.sp; if (sf && sf.real) { if (sf.ans.filter(Boolean).length < 1 && sf.st !== 'ready') spRecord(sf, false); return spFinish(sf); } u.sp = null; return A.go('/ielts/feedback/speaking/g1'); }
     if (a === 'sp-rpart') { u.rpart = +el.dataset.v; return A.render(); }
     if (a === 'sp-rcrit') { u.rcrit = el.dataset.v; return A.render(); }
     if (a === 'sp-rmode') { u.rmode = el.dataset.v; return A.render(); }
@@ -922,6 +1266,12 @@
     if (u.timer) { clearInterval(u.timer); u.timer = null; }
     var onWrite = p[0] === 'ielts' && p[1] === 'writing' && p[2], onSpeak = p[0] === 'ielts' && p[1] === 'speaking' && p[2] && !q.mic, onRun = p[0] === 'ielts' && p[1] === 'impromptu' && p[2] === 'run';
     if (!onWrite) { u.wsig = null; u.wbase = null; }
+    if (onWrite && !q.time && RL.ok && W_TESTS.some(function (t) { return t.id === p[2]; })) {
+      u.timer = setInterval(function () {
+        var el = fr.querySelector('.timer'); if (!el || !u.wstart) { clearInterval(u.timer); u.timer = null; return; }
+        var whole = !q.task, task = whole ? u.wtask : +q.task; el.outerHTML = timerHtml(wRemain(p[2], task, whole));
+      }, 1000);
+    }
     if (!onSpeak) u.sp = null;
     if (!onRun) u.imp.runSig = null;
     if (onSpeak && u.sp && !u.sp.stat && (u.sp.st === 'rec' || u.sp.st === 'prep') && !u.sp.dlg) {

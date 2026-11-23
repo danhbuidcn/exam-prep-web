@@ -2,7 +2,7 @@
 # Fail if a demo CSS/JS file has a colour code outside the token block (.frame / .frame.dark)
 # or the demo toolbar (.tool, not part of the app). Usage: tools/check-tokens.sh [demo-dir...]
 set -u
-dirs=("$@"); [ ${#dirs[@]} -eq 0 ] && dirs=(docs/specs/sprint-*/design/demo docs/specs/design/demo)
+dirs=("$@"); [ ${#dirs[@]} -eq 0 ] && dirs=(docs/specs/design/demo)
 bad=0
 for d in "${dirs[@]}"; do
   [ -d "$d" ] || continue

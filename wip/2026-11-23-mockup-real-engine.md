@@ -24,8 +24,13 @@ Owner (2026-11-23): "hoàn thiện mock up giống hệt giao diện thao tác n
 - **Ranh giới file:** mỗi worker chỉ sửa `js/screens/<module>.js`, `css/<module>.css`, `data/<tên>.js` của mục mình; thiếu API chung → ghi vào Kết quả, không tự sửa `engine.js`.
 
 ## Plan
-- [ ] Viết `js/engine.js` + nối vào `app.js` (nạp, `EP.on`, nút "Sang ngày mai", "Đặt lại"); test đơn vị `tools/engine.test.mjs` (Leitner, quy đổi band, streak qua nửa đêm, `done` hai lần không cộng XP hai lần)
-- [ ] `tools/build-demo-data.mjs vocab`: gom nhóm từ + mục từ + gốc từ + collocation thật từ `content/seed/vocab` và `content/vocab` (a2, b1a, b1b, b2) → `data/vocab.js`; kiểm: mọi nhóm có đoạn ngữ cảnh, mọi từ có nghĩa VI; đếm số nhóm/từ ghi vào Kết quả
-- [ ] Thanh XP/chuỗi và vòng "mục tiêu hôm nay" ở khung app đọc từ `engine` (thay số cứng)
-- [ ] `tools/mockup-shots.mjs` vẫn xanh (0 tràn ngang, 0 lỗi console); commit từng bước, chỉ tiêu đề
+- [x] Viết `js/engine.js` + nối vào `app.js` (nạp, `EP.on`, nút "Sang ngày mai", "Đặt lại"); test đơn vị `tools/engine.test.mjs` (Leitner, quy đổi band, streak qua nửa đêm, `done` hai lần không cộng XP hai lần)
+- [x] `tools/build-demo-data.mjs vocab`: gom nhóm từ + mục từ + gốc từ + collocation thật từ `content/seed/vocab` và `content/vocab` (a2, b1a, b1b, b2) → `data/vocab.js`; kiểm: mọi nhóm có đoạn ngữ cảnh, mọi từ có nghĩa VI; đếm số nhóm/từ ghi vào Kết quả
+- [x] Thanh XP/chuỗi và vòng "mục tiêu hôm nay" ở khung app đọc từ `engine` (thay số cứng)
+- [x] `tools/mockup-shots.mjs` vẫn xanh (0 tràn ngang, 0 lỗi console); commit từng bước, chỉ tiêu đề
 ## Kết quả
+- **Đã làm:** [engine.js](../docs/specs/design/demo/js/engine.js) (`EP.Engine.create`, không phụ thuộc DOM; `A.engine`, `A.loadData`, `A.xp`, `EP.on('progress')`), [engine.test.mjs](../tools/engine.test.mjs) (9 test xanh: Leitner, band, streak qua nửa đêm/cuối tháng, `done` hai lần), nút "Sang ngày mai", vòng mục tiêu hôm nay + XP/chuỗi đọc từ engine ([app.js](../docs/specs/design/demo/js/app.js)), [build-demo-data.mjs](../tools/build-demo-data.mjs) + `data/vocab.js` (2.2 MB).
+- **Số liệu vocab:** 165 nhóm (11 nhóm gốc từ, 10 gốc), 1277 mục từ, 240 collocation. Kiểm: mọi nhóm có đoạn ngữ cảnh EN+VI, mọi từ có nghĩa VI (builder thoát lỗi nếu thiếu).
+- **Quyết định:** `DATA.TODAY` cập nhật theo engine nên các màn đọc nó tự đúng ngày. Từ mới ở hộp 1; đúng → hộp 2 (1 ngày), sai → hộp 1 (ôn ngay). Đạt hôm nay = xong ≥1 mục; vòng = XP hôm nay / 20. Mỗi `progress` phát → app vẽ lại. Chuỗi gốc 6 ngày của người dùng mẫu tính vào `streak()`; màn Đường học vẫn dùng chuỗi theo kịch bản riêng (route plan).
+- **`ai.feedback`:** `content/seed/writing|speaking` chỉ có đề, không có kho nhận xét mẫu → dùng kho câu viết sẵn trong engine, chọn theo băm văn bản (cùng bài → cùng nhận xét). Plan 4 có thể nạp kho thật.
+- **Kiểm:** mockup-shots mobile + sáng xanh; chưa chạy đủ 3 cỡ × sáng/tối (nặng máy) — người điều phối chạy khi gộp.

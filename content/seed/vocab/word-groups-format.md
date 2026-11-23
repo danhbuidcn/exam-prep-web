@@ -28,7 +28,7 @@ node content/scripts/word-groups/validate.mjs
 # 4. Load into the Content DB (runs the validator first; words must already be seeded by seed-s3.mjs).
 node content/scripts/word-groups/seed.mjs [--cloud]
 # 5. Readable Markdown for review
-node content/scripts/word-groups/print-group.mjs --batch pilot-a2,pilot-b1 --out docs/specs/sprint-3/design/word-groups-pilot.md
+node content/scripts/word-groups/print-group.mjs --batch pilot-a2,pilot-b1 --out docs/specs/design/word-groups-pilot.md
 ```
 
 ## Entry line

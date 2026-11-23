@@ -314,7 +314,8 @@
       ls.pos = clamp(want, 0, ls.queue.length - 1);
       if (q.ans) answer(ls, q.ans === 'ok');
     }
-    if (q.res) { ls.phase = 'res'; ls.saved = true; for (i = 0; i < n; i++) ls.first[i] = q.res === 'pass' ? i !== 1 : [1, 3, 4].indexOf(i) < 0; }
+    if (q.res) { ls.phase = 'res'; ls.saved = q.save !== '1';   // save=1: xem trước kết quả nhưng vẫn ghi tiến độ (dùng cho tools/demo-flow-practice.mjs)
+      for (i = 0; i < n; i++) ls.first[i] = q.res === 'pass' ? i !== 1 : [1, 3, 4].indexOf(i) < 0; }
     return ls;
   }
   function curItem(ls) { return ls.items[ls.queue[ls.pos]]; }
@@ -506,7 +507,7 @@
   }
   function save(ls, q) {
     var scn = scnOf(q), sc = score(ls);
-    if (sc.pct >= 80) { var p = st().get('passed:' + scn, {}); p[ls.id] = Math.max(p[ls.id] || 0, sc.pct); st().set('passed:' + scn, p); var t = st().get('tried:' + scn, {}); delete t[ls.id]; st().set('tried:' + scn, t); }
+    if (sc.pct >= 80) { A.engine.progress.done('pron', ls.id, { score: sc.pct, xp: 15 }); var p = st().get('passed:' + scn, {}); p[ls.id] = Math.max(p[ls.id] || 0, sc.pct); st().set('passed:' + scn, p); var t = st().get('tried:' + scn, {}); delete t[ls.id]; st().set('tried:' + scn, t); }
     else { var t2 = st().get('tried:' + scn, {}); t2[ls.id] = sc.pct; st().set('tried:' + scn, t2); }
   }
 

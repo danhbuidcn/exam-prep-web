@@ -18,7 +18,7 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sá
 | `s4-short-writing` | S4 | Viết ngắn: Viết câu, Viết đoạn + AI nhận xét từng câu | 8 | [s4-write-speak.md](screens/s4-write-speak.md#f9--viết-ngắn-s4-short-writing-2026-11-20) | [sprint-4/F9-short-writing.md](../sprint-4/F9-short-writing.md) |
 | `s5-plan-stats` | S5 | Tổng quan, Thống kê, Kiểm tra đầu vào, Thông báo | 34 | [s5-plan-stats.md](screens/s5-plan-stats.md) | [sprint-5/index.md](../sprint-5/index.md) |
 | `s5-tiers` | S5 | Đường học theo tầng: nội dung chặng, Kiểm tra mốc, Chặng Ôn luyện, tuần Nền tảng | 25 | [s5-plan-stats.md](screens/s5-plan-stats.md#đường-học-theo-tầng-s5-tiers-2026-11-20) | [sprint-5/F11-road.md](../sprint-5/F11-road.md#nội-dung-theo-tầng) |
-| `road` | S5 | Đường học (Lộ trình) | 17 | [screens.md](../sprint-5/design/screens.md) | [sprint-5/F11-road.md](../sprint-5/F11-road.md) |
+| `road` | S5 | Đường học (Lộ trình) | 17 | [screens/s5-plan-stats.md](screens/s5-plan-stats.md) | [sprint-5/F11-road.md](../sprint-5/F11-road.md) |
 | `s6-practice` | S6 | Shadowing, Bảng 44 âm, Gia sư AI, Bài học, Công cụ, Bài mẫu | 118 | [s6-practice.md](screens/s6-practice.md) | [sprint-6/index.md](../sprint-6/index.md) |
 | `s6-pron` | S6 | Lộ trình phát âm (8 chặng, bài 13 dạng, kết quả) | 48 | [s6-practice.md](screens/s6-practice.md#f8-lộ-trình-phát-âm-s6-pron) | [sprint-6/F8-pronunciation-path.md](../sprint-6/F8-pronunciation-path.md) |
 | `kit` | Nền | Xem thành phần dùng chung | 7 | — | — |
@@ -310,7 +310,8 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sá
 - [4d · Tổng quan: tầng Tiền IELTS](demo/index.html#/ielts/dashboard?sug=foundation)
 - [4e · Tổng quan: khối kế hoạch lỗi](demo/index.html#/ielts/dashboard?err=plan)
 - [4f · Tổng quan: đang tải](demo/index.html#/ielts/dashboard?load=1)
-- [4g · Chuông thông báo](demo/index.html#/ielts/dashboard?bell=1)
+- [4g · Menu tài khoản (có Thông báo)](demo/index.html#/ielts/dashboard?acct=1)
+- [4g2 · Hộp thông báo mở từ tài khoản](demo/index.html#/ielts/dashboard?bell=1)
 - [4h · Band dự đoán](demo/index.html#/ielts/dashboard?dlg=band)
 - [5 · Thông báo](demo/index.html#/ielts/dashboard/notifications)
 - [5a · Thông báo: trình duyệt chặn](demo/index.html#/ielts/dashboard/notifications?perm=blocked)

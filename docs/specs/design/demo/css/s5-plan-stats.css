@@ -1,7 +1,7 @@
 /* CSS riêng của phân hệ S5 · Kế hoạch & Thống kê. Mọi selector bắt đầu bằng ".s5-"; chỉ dùng token (var(--…)), không viết mã màu. */
 
 /* ── Nền chung ── */
-.s5-page { max-width:var(--page-max); width:100%; margin:0 auto; }
+
 .s5-narrow { max-width:var(--page-narrow); }
 .s5-pt { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
 .s5-cap { font-size:12px; line-height:16px; color:var(--muted-fg); }
@@ -94,7 +94,7 @@
 .s5-opt span { width:26px; height:26px; flex:none; border-radius:50%; border:1px solid var(--input); display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; color:var(--muted-fg); }
 .s5-opt.on { border:2px solid var(--primary); padding:7px 11px; background:color-mix(in srgb,var(--primary) 10%,transparent); }
 .s5-opt.on span { background:var(--primary); border-color:var(--primary); color:var(--primary-fg); }
-.s5-opt:focus-visible, .s5-micbtn:focus-visible, .s5-pl:focus-visible, .s5-bellb:focus-visible, .s5-tile:focus-visible, .s5-more:focus-visible, .s5-essay:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.s5-opt:focus-visible, .s5-micbtn:focus-visible, .s5-pl:focus-visible, .s5-tile:focus-visible, .s5-more:focus-visible, .s5-essay:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
 .s5-player { display:flex; align-items:center; gap:12px; padding:12px; border-radius:var(--radius); background:var(--muted); }
 .s5-pl { width:44px; height:44px; flex:none; border-radius:50%; background:var(--primary); color:var(--primary-fg); display:inline-flex; align-items:center; justify-content:center; }
 .s5-tm { font-size:12px; color:var(--muted-fg); white-space:nowrap; }
@@ -157,10 +157,6 @@
 .s5-gh { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:20px 20px 4px 24px; }
 .s5-gh h2 { font-size:20px; line-height:28px; font-weight:600; }
 .s5-greet .s5-tiles, .s5-greet > .state, .s5-greet > .skel { margin:12px 24px 20px; }
-.s5-bellb { position:relative; width:44px; height:44px; flex:none; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; color:var(--muted-fg); }
-.s5-bellb:hover, .s5-bellb[aria-expanded="true"] { background:var(--muted); color:var(--foreground); }
-.s5-badge { position:absolute; top:4px; right:4px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:var(--destructive); color:var(--card);
-  font-size:11px; line-height:18px; font-weight:700; font-style:normal; text-align:center; }
 .s5-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .s5-tile { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:var(--radius); background:var(--muted); text-align:left; min-width:0; }
 .s5-tile small { display:block; color:var(--muted-fg); font-size:12px; line-height:16px; }
@@ -170,8 +166,6 @@
 .s5-tile.bd:hover { background:color-mix(in srgb,var(--primary) 16%,transparent); }
 .s5-tl-v { display:block; font-size:18px; line-height:24px; font-weight:700; font-variant-numeric:tabular-nums; }
 .s5-tl-v span { font-weight:500; color:var(--muted-fg); font-size:14px; }
-.s5-pop { position:absolute; right:12px; top:64px; z-index:12; width:min(380px,calc(100% - 24px)); background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card);
-  box-shadow:0 12px 32px rgba(0,0,0,.18); padding:8px; }
 .s5-pop-h { display:flex; align-items:center; justify-content:space-between; padding:4px 8px 4px 12px; }
 .s5-pop-h .lnkbtn { min-height:36px; }
 .s5-pop-f { display:flex; align-items:center; justify-content:center; gap:4px; min-height:44px; }
@@ -192,9 +186,7 @@
 .s5-perm small { display:block; color:var(--muted-fg); font-size:12px; }
 @container app (max-width:767px) {
   .s5-gh { padding:16px 12px 2px 16px; } .s5-greet .s5-tiles, .s5-greet > .state, .s5-greet > .skel { margin:10px 16px 16px; }
-  .s5-pop { right:8px; left:8px; width:auto; top:60px; }
-  .s5-perm { flex-wrap:wrap; } .s5-perm .btn { flex:1 1 100%; }
-}
+  }
 
 /* Kế hoạch hôm nay */
 .s5-ringw { display:inline-flex; align-items:center; gap:10px; }

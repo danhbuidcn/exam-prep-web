@@ -4,7 +4,7 @@
    Phải nạp TRƯỚC s4-write-speak.js (route /ielts/writing/<id> của nó sẽ bắt "short"). */
 (function () {
   'use strict';
-  var ui = { hash: null, text: { sentence: null, paragraph: null }, t: null };
+  var ui = { hash: null, text: { sentence: null, paragraph: null }, t: null, res: { sentence: null, paragraph: null } };
   var P = {
     sentence: {
       title: 'Viết câu', cap: 'Chặng 3 · Nền tảng · Ngữ pháp: từ loại + vị trí',
@@ -96,7 +96,7 @@
     return out;
   }
   function result(q, A) {
-    var ic = A.ic, esc = A.esc, mode = modeOf(q), x = P[mode];
+    var ic = A.ic, esc = A.esc, mode = modeOf(q), x = ui.res[mode] ? Object.assign({}, P[mode], ui.res[mode]) : P[mode];
     var head = '<section class="rcard sw-score"><div class="sw-sn" aria-label="Điểm ' + x.score + ' trên 10"><b>' + x.score + '</b><small>/10</small></div><div class="sw-st"><h1>Chấm xong · ' + x.title + '</h1><p class="rmut">' + esc(x.summary) + '</p>' +
       '<div class="sw-chips">' + x.chips.map(function (c) { return A.ui.chip(c[0], c[1]); }).join('') + '</div></div></section>';
     var st = x.structure ? '<section class="rcard"><h2>Cấu trúc đoạn</h2><ul class="sw-struct">' + x.structure.map(function (s) {
@@ -125,7 +125,7 @@
     if (p[0] !== 'ielts' || p[1] !== 'writing' || p[2] !== 'short') return null;
     if (location.hash !== ui.hash) {
       ui.hash = location.hash; var mode = modeOf(q);
-      if (q.st === 'empty') ui.text[mode] = '';
+      if (q.st === 'empty') { ui.text[mode] = ''; ui.res[mode] = null; }
       else if (q.st === 'typing') ui.text[mode] = P[mode].typing;
       else if ((q.st === 'result' || q.st === 'quota' || q.st === 'grading') && !ui.text[mode]) ui.text[mode] = P[mode].sample;
     }
@@ -138,10 +138,31 @@
     var h = location.hash;
     ui.t = setTimeout(function () { if (location.hash === h) A.go(keep(q, { st: q.ai === '0' ? 'quota' : 'result', ai: null })); }, 1600);
   }
+  // Chấm thật trên chữ của người học: luật kiểm tra của màn Viết (EP.s4Real), cùng bài → cùng nhận xét; điểm + XP vào A.engine.progress
+  function gradeText(mode, t, A) {
+    var R = EP.s4Real; if (!R) return null;
+    var sents = R.sentencesOf(t).filter(function (x) { return words(x) >= 3; }), bad = 0;
+    var fb = sents.map(function (sn) {
+      var is = R.findIssues([sn], 'w', 0, 999).filter(function (i) { return i.type !== 'Long sentence' && i.crit !== 'coherence'; });
+      if (is.length) bad++;
+      var better = R.applyFixes([sn], is.map(function (i) { return Object.assign({}, i, { s: 0 }); }))[0];
+      return { o: sn, mk: is.map(function (i) { return [i.quote, i.fix]; }), b: is.length ? better : '', w: is.length ? is.map(function (i) { return i.why; }).join(' ') : 'Đúng. Câu rõ ràng, không thấy lỗi theo các luật kiểm tra.' };
+    });
+    var n = fb.length || 1, score = Math.max(3, Math.min(10, Math.round(10 - 7 * bad / n))), okN = fb.length - bad;
+    var res = { fb: fb, score: score, chips: [['Đủ ' + Math.min(fb.length, 3) + '/3 câu', fb.length >= 3 ? 'ok' : 'warn'], ['Câu đúng ' + okN + '/' + fb.length, okN === fb.length ? 'ok' : 'warn']],
+      summary: bad ? 'Có ' + bad + ' câu cần sửa. Xem câu tốt hơn bên dưới.' : 'Không thấy lỗi nào. Tốt lắm!' };
+    if (mode === 'paragraph') {
+      var low = t.toLowerCase(), ln = sents.length;
+      res.structure = [['Câu chủ đề', ln > 0 && words(sents[0]) >= 8, 'Câu đầu nêu rõ ai/cái gì và vì sao.'], ['Ý hỗ trợ', ln >= 4, 'Ít nhất 2–3 ý ở giữa đoạn.'], ['Ví dụ', /for example|for instance|last year|when |once /.test(low), 'Có ví dụ hoặc chi tiết cụ thể.'],
+        ['Câu kết', ln > 1 && /so |therefore|in conclusion|overall|that is why|that\'s why|because of/.test(sents[ln - 1].toLowerCase()), 'Câu cuối chốt lại ý.'], ['Mệnh đề quan hệ', /\b(who|which|that)\b/.test(low), 'Có who / which / that.']];
+    }
+    A.engine.progress.done('writing_short', mode + ':' + (A.parse().q.node || 'free'), { score: score, xp: mode === 'paragraph' ? 20 : 10 });
+    return res;
+  }
   function act(a, el, A) {
     var q = A.parse().q;
-    if (a === 'submit') { if (!valid(modeOf(q), textNow(q))) return; return A.go(keep(q, { st: 'grading' })); }
-    if (a === 'redo') { ui.text[modeOf(q)] = ''; return A.go(keep(q, { st: 'empty' })); }
+    if (a === 'submit') { var md = modeOf(q); if (!valid(md, textNow(q))) return; ui.res[md] = gradeText(md, textNow(q), A); return A.go(keep(q, { st: 'grading' })); }
+    if (a === 'redo') { ui.text[modeOf(q)] = ''; ui.res[modeOf(q)] = null; return A.go(keep(q, { st: 'empty' })); }
   }
   // Gõ: đếm từ/câu, bật nút Nộp, đánh dấu yêu cầu đếm được
   document.addEventListener('input', function (ev) {

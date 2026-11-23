@@ -13,20 +13,20 @@ Mở demo, chọn nhóm **S5 · Kế hoạch & Thống kê** ở ô "Màn" để
 | F3 Kiểm tra Viết + Nói | Giới thiệu · Viết Task 2 (đếm từ thật) · dưới 50 từ · Nói Part 1/2/3 (ghi âm mô phỏng) · im lặng | [intro](../demo/index.html#/ielts/diagnostic/sw) · [Viết](../demo/index.html#/ielts/diagnostic/sw/run?part=w) · [ngắn](../demo/index.html#/ielts/diagnostic/sw/run?part=w&w=short) · [Part 1](../demo/index.html#/ielts/diagnostic/sw/run?part=s&p=1) · [đang ghi](../demo/index.html#/ielts/diagnostic/sw/run?part=s&p=2&rec=on) | gõ bài → đếm từ và nút Nộp đổi theo; bấm mic → ghi → xong → Part sau → kết quả |
 | | Kết quả: đang chấm · xong (4 tiêu chí + "Sửa trước tiên") · hết lượt AI | [chấm](../demo/index.html#/ielts/diagnostic/sw/result?st=grading) · [xong](../demo/index.html#/ielts/diagnostic/sw/result?st=done) · [hết lượt](../demo/index.html#/ielts/diagnostic/sw/result?st=quota) | Về Tổng quan |
 | F8 Tổng quan (+ F5 kế hoạch hôm nay, F4 band dự đoán) | Giữa Bước · người mới · đã đạt hôm nay · xong Bước · tầng Tiền IELTS | [dashboard](../demo/index.html#/ielts/dashboard) · [new](../demo/index.html#/ielts/dashboard?s=new) · [done](../demo/index.html#/ielts/dashboard?s=done) · [stepdone](../demo/index.html#/ielts/dashboard?s=stepdone) · [foundation](../demo/index.html#/ielts/dashboard?sug=foundation) | "Chi tiết" mở từng mục, Bắt đầu vào đúng bài (kèm `from=road`), "Để sau" ẩn gợi ý |
-| | Khối kế hoạch lỗi · đang tải · chuông thông báo · hộp Band dự đoán | [lỗi](../demo/index.html#/ielts/dashboard?err=plan) · [tải](../demo/index.html#/ielts/dashboard?load=1) · [chuông](../demo/index.html#/ielts/dashboard?bell=1) · [band](../demo/index.html#/ielts/dashboard?dlg=band) | chuông mở danh sách, "Đánh dấu đã đọc" bỏ số đỏ; ô Band mở hộp 4 kỹ năng + nguồn |
+| | Khối kế hoạch lỗi · đang tải · menu tài khoản + hộp thông báo · hộp Band dự đoán | [lỗi](../demo/index.html#/ielts/dashboard?err=plan) · [tải](../demo/index.html#/ielts/dashboard?load=1) · [menu](../demo/index.html#/ielts/dashboard?acct=1) · [thông báo](../demo/index.html#/ielts/dashboard?bell=1) · [band](../demo/index.html#/ielts/dashboard?dlg=band) | mục Thông báo trong menu tài khoản mở danh sách, "Đánh dấu đã đọc" bỏ số đỏ trên avatar; ô Band mở hộp 4 kỹ năng + nguồn |
 | F9 Thông báo | Danh sách theo ngày · trình duyệt chặn · rỗng · lỗi | [notifications](../demo/index.html#/ielts/dashboard/notifications) · [chặn](../demo/index.html#/ielts/dashboard/notifications?perm=blocked) · [rỗng](../demo/index.html#/ielts/dashboard/notifications?notify=empty&perm=granted) · [lỗi](../demo/index.html#/ielts/dashboard/notifications?notify=err&perm=granted) | Bật nhắc học (hộp thoại), Đánh dấu tất cả đã đọc |
 | F10 Thống kê (+ F7 độ thành thạo) | Tháng · Tuần · 6 tháng · chưa có bài · khối lỗi · đang tải | [tháng](../demo/index.html#/ielts/stats) · [tuần](../demo/index.html#/ielts/stats?r=week) · [6 tháng](../demo/index.html#/ielts/stats?r=6m) · [trống](../demo/index.html#/ielts/stats?r=empty) · [lỗi](../demo/index.html#/ielts/stats?err=chart) · [tải](../demo/index.html#/ielts/stats?load=1) | công tắc Tuần / Tháng / 3 tháng / 6 tháng / Tất cả đổi mọi khối |
 
 Kế hoạch tuần (F6) là màn Lộ trình ở Đường học (`#/ielts/plan`, `#/ielts/plan/week`): các màn ở đây chỉ link sang đó, không vẽ lại. Band 5.0 (Đọc 5.0 · Nghe 5.5 · Viết 4.5 · Nói 5.0) và Bước 24 khớp `road.js`.
 
-Tham số xem trước: `s=new|mid|done|stepdone` (kịch bản, như Đường học) · `f=ok|ambitious|very` · `n=1–6` · `pick=1` · `err=audio|plan|chart` · `load=1` · `sug=…` · `bell=1` · `dlg=band` · `r=week|month|3m|6m|all|empty` · `notify=empty|err` · `perm=ask|blocked|granted`.
+Tham số xem trước: `s=new|mid|done|stepdone` (kịch bản, như Đường học) · `f=ok|ambitious|very` · `n=1–6` · `pick=1` · `err=audio|plan|chart` · `load=1` · `sug=…` · `acct=1` (mở menu tài khoản) · `bell=1` (mở hộp thông báo) · `dlg=band` · `r=week|month|3m|6m|all|empty` · `notify=empty|err` · `perm=ask|blocked|granted`.
 
 ## Đã tự chốt
 
 1. Màn làm bài kiểm tra đầu vào và Viết/Nói dùng `A.ui.examFrame` (toàn màn hình, có "‹ Lộ trình" hoặc "‹ Danh sách"); điểm số chỉ hiện sau khi nộp.
 2. "Kế hoạch tuần" không có màn riêng: là Đường học (F11); Tổng quan chỉ có "Mở Lộ trình".
 3. Tổng quan máy tính chia 2 cột (Kế hoạch hôm nay rộng | Chào + Gợi ý + Xem thống kê 380px); tablet/điện thoại xếp 1 cột: Chào → Kế hoạch → Gợi ý.
-4. Chuông thông báo là popover dưới ô Chào (điện thoại: gần full ngang), 4 thông báo mới nhất + "Xem tất cả"; số đỏ biến mất khi Đánh dấu đã đọc (lưu trên máy).
+4. Không có chuông ở thẻ Chào. Thông báo nằm ở khối tài khoản: chấm số đỏ trên avatar, mục "Thông báo" đầu menu tài khoản mở popover cạnh menu bên (< 1024: sheet; điện thoại/tablet mở từ sheet "Thêm"), 4 thông báo mới nhất + "Xem tất cả"; số đỏ biến mất khi Đánh dấu đã đọc (lưu trên máy).
 5. Biểu đồ Band theo thời gian dùng SVG thật (4 đường theo màu kỹ năng + đường mục tiêu 7.0), mỗi điểm = 1 bài; Viết/Nói thưa hơn vì chấm chậm.
 6. Độ thành thạo (F7) nằm trong Thống kê, theo nhóm (Viết Task 2 · Task 1 · Nói Part 2): ô xong (✓ xanh), ô đang làm (viền, x/2), ô chưa tới (xám).
 7. Dạng câu ít hơn 5 câu ghi "ít dữ liệu" và mờ đi; khoảng thời gian rỗng chỉ có 1 dòng "Chưa có bài trong khoảng này" (không cảnh báo lỗi).
@@ -49,7 +49,7 @@ Tham số xem trước: `s=new|mid|done|stepdone` (kịch bản, như Đường 
 | 16 Tổng quan giữa Bước | [ảnh](../screenshots/s5-plan-stats-16-4-tong-quan-buoc-giua-chung-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-16-4-tong-quan-buoc-giua-chung-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-16-4-tong-quan-buoc-giua-chung-mobile-light.png) |
 | 17 Tổng quan người mới | [ảnh](../screenshots/s5-plan-stats-17-4a-tong-quan-nguoi-moi-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-17-4a-tong-quan-nguoi-moi-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-17-4a-tong-quan-nguoi-moi-mobile-light.png) |
 | 21 Khối kế hoạch lỗi | [ảnh](../screenshots/s5-plan-stats-21-4e-tong-quan-khoi-ke-hoach-loi-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-21-4e-tong-quan-khoi-ke-hoach-loi-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-21-4e-tong-quan-khoi-ke-hoach-loi-mobile-light.png) |
-| 23 Chuông thông báo | [ảnh](../screenshots/s5-plan-stats-23-4g-chuong-thong-bao-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-23-4g-chuong-thong-bao-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-23-4g-chuong-thong-bao-mobile-light.png) |
+| 23 Chuông thông báo | [ảnh](../screenshots/s5-plan-stats-23-4g-menu-tai-khoan-co-thong-bao-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-23-4g-menu-tai-khoan-co-thong-bao-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-23-4g-menu-tai-khoan-co-thong-bao-mobile-light.png) |
 | 25 Thông báo | [ảnh](../screenshots/s5-plan-stats-25-5-thong-bao-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-25-5-thong-bao-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-25-5-thong-bao-mobile-light.png) |
 | 29 Thống kê tháng | [ảnh](../screenshots/s5-plan-stats-29-6-thong-ke-thang-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-29-6-thong-ke-thang-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-29-6-thong-ke-thang-mobile-light.png) |
 | 31 Thống kê 6 tháng | [ảnh](../screenshots/s5-plan-stats-31-6b-thong-ke-6-thang-desktop-light.png) | [ảnh](../screenshots/s5-plan-stats-31-6b-thong-ke-6-thang-tablet-light.png) | [ảnh](../screenshots/s5-plan-stats-31-6b-thong-ke-6-thang-mobile-light.png) |
@@ -109,3 +109,82 @@ Bản tối: thay `light` bằng `dark`.
 7. Dạng danh sách đổi sang theo ngày (mẫu tuần F6): 7 ô T2–CN, ngày tới chỉ xem trước, ngày qua không ghi "bỏ lỡ"; thẻ bước của chặng vẫn ở dưới.
 8. Màn Kiểm tra mốc trong demo là bản rút gọn (`/ielts/plan/milestone/1/run`); bản thật dùng Chế độ thi S2 (`/ielts/exam`).
 9. Tổng quan (`s5-plan-stats`) đổi mục mẫu Bước 1, 24, 25 cho khớp đường (không còn Nghe Section/Articles ở Nền tảng); chụp lại 7 màn Tổng quan.
+
+## Bản chạy thật (đợt mockup-real, 2026-11-23)
+
+Mặc định (URL không có `s=`) Tổng quan, Thông báo và Thống kê đọc `A.engine` + Đường học `live`, không còn số cứng. Kịch bản `s=new|mid|done|stepdone` giữ để chụp ảnh các trạng thái mẫu.
+
+- **Tổng quan:** thẻ "Kế hoạch hôm nay" = các mục của Bước hiện tại trên đường (tick theo `progress`); số từ đến hạn từ `srs`; chuỗi, "đã đạt hôm nay", ngày/thứ, số ngày đến kỳ thi (khảo sát) tính từ engine.
+- **Thông báo:** dựng từ việc còn lại hôm nay, từ đến hạn, chuỗi và các bài vừa xong.
+- **Thống kê:** Hoạt động (ngày có học, tuần này, lịch nhiệt 12 tuần) · Band (từ khảo sát hoặc bài chấm band kind `reading|listening|writing|speaking`) · Band theo thời gian (chỉ khi có bài chấm band) · Bài đã làm theo loại + XP · XP theo ngày/tuần/30 ngày · Từ vựng theo 5 hộp · Tiến độ Đường học · Bài gần đây. Chưa có dữ liệu thì hiện trạng thái rỗng.
+- Band mục tiêu lấy từ khảo sát (`target`). "Cập nhật lộ trình" sau Kiểm tra đầu vào ghi mục `diag` đã xong.
+- Luồng kiểm: [demo-flow-plan-stats.mjs](../../../../tools/demo-flow-plan-stats.mjs); ảnh `screenshots/flow-plan-stats-*`.
+
+<!-- screens:begin (generated by tools/mockup-screens-doc.mjs) -->
+
+## Danh sách route (khớp `EP.screens`)
+
+| Route | Mô tả | Module |
+| --- | --- | --- |
+| `#/ielts/onboarding/ready` | 1 · Lộ trình sẵn sàng (khả thi) | s5-plan-stats |
+| `#/ielts/onboarding/ready?f=very` | 1b · Lộ trình sẵn sàng (rất tham vọng) | s5-plan-stats |
+| `#/ielts/diagnostic` | 2 · Kiểm tra đầu vào: giới thiệu | s5-plan-stats |
+| `#/ielts/diagnostic?step=run&n=1&pick=1` | 2a · Đọc: Testlet 1/3 | s5-plan-stats |
+| `#/ielts/diagnostic?step=run&n=4&pick=1` | 2b · Nghe: Testlet 1/3 | s5-plan-stats |
+| `#/ielts/diagnostic?step=run&n=5&err=audio` | 2c · Nghe: lỗi âm thanh | s5-plan-stats |
+| `#/ielts/diagnostic?step=result` | 2d · Kết quả Đọc + Nghe | s5-plan-stats |
+| `#/ielts/diagnostic/sw` | 3 · Viết + Nói: giới thiệu | s5-plan-stats |
+| `#/ielts/diagnostic/sw/run?part=w` | 3a · Viết Task 2 | s5-plan-stats |
+| `#/ielts/diagnostic/sw/run?part=w&w=short` | 3b · Viết: dưới 50 từ | s5-plan-stats |
+| `#/ielts/diagnostic/sw/run?part=s&p=1` | 3c · Nói Part 1 | s5-plan-stats |
+| `#/ielts/diagnostic/sw/run?part=s&p=2&rec=on` | 3d · Nói Part 2: đang ghi âm | s5-plan-stats |
+| `#/ielts/diagnostic/sw/result?st=grading` | 3e · Kết quả: đang chấm | s5-plan-stats |
+| `#/ielts/diagnostic/sw/result?st=done` | 3f · Kết quả Viết + Nói | s5-plan-stats |
+| `#/ielts/diagnostic/sw/result?st=quota` | 3g · Kết quả: hết lượt AI | s5-plan-stats |
+| `#/ielts/dashboard` | 4 · Tổng quan: Bước giữa chừng | s5-plan-stats |
+| `#/ielts/dashboard?s=new` | 4a · Tổng quan: người mới | s5-plan-stats |
+| `#/ielts/dashboard?s=done` | 4b · Tổng quan: đã đạt hôm nay | s5-plan-stats |
+| `#/ielts/dashboard?s=stepdone` | 4c · Tổng quan: xong Bước | s5-plan-stats |
+| `#/ielts/dashboard?sug=foundation` | 4d · Tổng quan: tầng Tiền IELTS | s5-plan-stats |
+| `#/ielts/dashboard?err=plan` | 4e · Tổng quan: khối kế hoạch lỗi | s5-plan-stats |
+| `#/ielts/dashboard?load=1` | 4f · Tổng quan: đang tải | s5-plan-stats |
+| `#/ielts/dashboard?acct=1` | 4g · Menu tài khoản (có Thông báo) | s5-plan-stats |
+| `#/ielts/dashboard?bell=1` | 4g2 · Hộp thông báo mở từ tài khoản | s5-plan-stats |
+| `#/ielts/dashboard?dlg=band` | 4h · Band dự đoán | s5-plan-stats |
+| `#/ielts/dashboard/notifications` | 5 · Thông báo | s5-plan-stats |
+| `#/ielts/dashboard/notifications?perm=blocked` | 5a · Thông báo: trình duyệt chặn | s5-plan-stats |
+| `#/ielts/dashboard/notifications?notify=empty&perm=granted` | 5b · Thông báo: rỗng | s5-plan-stats |
+| `#/ielts/dashboard/notifications?notify=err&perm=granted` | 5c · Thông báo: lỗi | s5-plan-stats |
+| `#/ielts/stats` | 6 · Thống kê: tháng | s5-plan-stats |
+| `#/ielts/stats?r=week` | 6a · Thống kê: tuần | s5-plan-stats |
+| `#/ielts/stats?r=6m` | 6b · Thống kê: 6 tháng | s5-plan-stats |
+| `#/ielts/stats?r=empty` | 6c · Thống kê: chưa có bài | s5-plan-stats |
+| `#/ielts/stats?err=chart` | 6d · Thống kê: khối lỗi | s5-plan-stats |
+| `#/ielts/stats?load=1` | 6e · Thống kê: đang tải | s5-plan-stats |
+| `#/ielts/plan?s=new&sheet=cur` | 1 · Tiền IELTS · Chặng 1: thẻ bước | s5-tiers |
+| `#/ielts/plan?s=mid&sheet=cur` | 2 · Nền tảng · Chặng 3: Nghe theo cấp, Viết câu | s5-tiers |
+| `#/ielts/plan?s=f9&sheet=cur` | 3 · Nền tảng · Chặng 9: Viết đoạn | s5-tiers |
+| `#/ielts/plan?s=mid&picker=1&focus=top` | 4 · Danh sách chặng: ngữ pháp từng chặng | s5-tiers |
+| `#/ielts/plan?s=fmt` | 5 · Định dạng · Chặng 14: dải dạng đề chính | s5-tiers |
+| `#/ielts/plan?s=fmt&sheet=cur` | 6 · Định dạng: thẻ bước luyện dạng đề | s5-tiers |
+| `#/ielts/plan?s=fmt&picker=1&focus=top&unit=14` | 7 · Danh sách chặng: dạng đề từng chặng | s5-tiers |
+| `#/ielts/graded/reading/a2-12?from=road&node=b23m1&s=mid` | 8 · Màn Đọc theo cấp | s5-tiers |
+| `#/ielts/qtype/lesson?from=road&node=b131m1&s=fmt` | 9 · Bài học dạng True/False/Not Given | s5-tiers |
+| `#/ielts/plan?s=ms` | 10 · Cúp Kiểm tra mốc 1 sáng | s5-tiers |
+| `#/ielts/plan?s=ms&sheet=M1` | 11 · Thẻ cúp: 3 điều kiện | s5-tiers |
+| `#/ielts/plan/milestone/1/run?from=road&node=M1m0&s=ms` | 12 · Màn Kiểm tra mốc (Chế độ thi) | s5-tiers |
+| `#/ielts/plan/milestone/1?r=pass&from=road&s=ms` | 13 · Kết quả mốc: đạt | s5-tiers |
+| `#/ielts/plan/milestone/1?r=fail&from=road&s=msf` | 14 · Kết quả mốc: chưa đạt | s5-tiers |
+| `#/ielts/plan/milestone/1?r=fail2&from=road&s=rev` | 15 · Kết quả mốc: chưa đạt lần 2 | s5-tiers |
+| `#/ielts/plan?s=m2&ms=pass` | 16 · Đạt mốc: Mốc 2 mở, Chặng 13 | s5-tiers |
+| `#/ielts/plan?s=rev&ms=fail` | 17 · Chặng Ôn luyện trên đường | s5-tiers |
+| `#/ielts/plan?s=rev&sheet=cur` | 18 · Chặng Ôn luyện: thẻ bước | s5-tiers |
+| `#/ielts/plan?s=rev&picker=1&focus=top` | 19 · Danh sách chặng có Chặng Ôn luyện | s5-tiers |
+| `#/ielts/plan?s=rev&unit=12&focus=future` | 20 · Chặng 12: cúp mốc làm lại sau Ôn luyện | s5-tiers |
+| `#/ielts/plan/week?s=mid` | 21 · Tuần Nền tảng: hôm nay T4 | s5-tiers |
+| `#/ielts/plan/week?s=mid&day=7` | 22 · Tuần Nền tảng: xem trước CN | s5-tiers |
+| `#/ielts/plan/week?s=mid&today=7` | 23 · CN: Kiểm tra tuần nền tảng | s5-tiers |
+| `#/ielts/plan/check?from=road&node=w7m1&s=mid&today=7` | 24 · Màn Kiểm tra tuần nền tảng | s5-tiers |
+| `#/ielts/plan/check?from=road&node=w7m1&s=mid&today=7&step=result` | 25 · Kết quả kiểm tra tuần | s5-tiers |
+
+<!-- screens:end -->

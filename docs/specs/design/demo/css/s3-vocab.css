@@ -15,7 +15,6 @@
 
 /* ── Trang Từ vựng ── */
 /* Bố cục 2 cột như Đường học: cột chính + cột phải 300px (≥1024), rộng gần hết vùng nội dung. */
-.s3v-home { max-width:1560px; }
 .s3v-wrap { display:flex; gap:32px; align-items:flex-start; }
 .s3v-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:20px; }
 .s3v-rail { display:none; }

@@ -10,7 +10,7 @@ Thuộc: [Sprint 3](index.md). Route: `/{program}/vocab?tab=…`. Luật chung: 
 
 - **Thuộc:** mọi thẻ của mục đã ôn ổn định, hẹn ≥ 21 ngày. **Đang học:** có thẻ, chưa thuộc. **Mới:** chưa có thẻ.
 - Từ thiếu cả nghĩa EN và VI → không hiện ở Thư viện, không vào phiên học. Từ tự thêm chưa có nghĩa: xem [F2](F2-my-words.md).
-- **Thư viện:** xếp ABC, hiện 30 từ, nút "Xem thêm 30" cuối danh sách ([Xem thêm](../sprint-2/design/components.md#xem-thêm)). Tìm theo từ + biến thể, không phân biệt hoa/thường. Cấp chưa có từ → mờ "Sắp có". "Học 10" → lưu 10 từ đầu của bộ lọc rồi mở phiên học chỉ 10 từ đó. "Ngẫu nhiên 10" → như "Học 10" nhưng lấy 10 từ ngẫu nhiên chưa lưu trong bộ lọc.
+- **Thư viện:** xếp ABC, hiện 30 từ, nút "Xem thêm 30" cuối danh sách ([Xem thêm](../design/components.md#xem-thêm)). Tìm theo từ + biến thể, không phân biệt hoa/thường. Cấp chưa có từ → mờ "Sắp có". "Học 10" → lưu 10 từ đầu của bộ lọc rồi mở phiên học chỉ 10 từ đó. "Ngẫu nhiên 10" → như "Học 10" nhưng lấy 10 từ ngẫu nhiên chưa lưu trong bộ lọc.
 - Bộ từ, Collocations, Phrasal verbs, Ý tưởng: hiện hết, không phân trang (mỗi danh sách dưới 100 mục).
 - **Bộ từ:** tự sinh theo cấp × chủ đề, mỗi bộ ≤ 50 từ, từ thường gặp trước.
 - **Phrasal verbs:** xếp theo độ thường gặp.
@@ -52,4 +52,4 @@ flowchart TD
 
 ## Ghi chú mockup chung (2026-11-19)
 
-Demo chung [docs/specs/design/demo](../design/demo/index.html) mới vẽ lại phần **Nhóm từ** (học theo gốc/chủ đề/họ từ/collocation/đồng nghĩa, thẻ từ giải thích vì sao ra nghĩa). Các phần dưới đây của F1 **chưa vẽ lại trong demo chung**, làm ở bước code theo spec này (mockup cũ ở `sprint-3/design/demo` còn bản tham khảo): 4 tab Bộ từ · Collocations · Phrasal verbs · Ý tưởng, màn Thêm từ (nhập, tải file). 2 nhóm A2 còn ghi "Sắp có". Owner chốt khi duyệt: giữ 4 tab của F1 hay gộp vào Nhóm từ.
+Demo chung [docs/specs/design/demo](../design/demo/index.html) mới vẽ lại phần **Nhóm từ** (học theo gốc/chủ đề/họ từ/collocation/đồng nghĩa, thẻ từ giải thích vì sao ra nghĩa). Các phần dưới đây của F1 **chưa vẽ lại trong demo chung**, làm ở bước code theo spec này (mockup sprint cũ đã xoá, xem lịch sử git): 4 tab Bộ từ · Collocations · Phrasal verbs · Ý tưởng, màn Thêm từ (nhập, tải file). 2 nhóm A2 còn ghi "Sắp có". Owner chốt khi duyệt: giữ 4 tab của F1 hay gộp vào Nhóm từ.

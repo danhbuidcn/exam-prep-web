@@ -42,13 +42,27 @@ Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế 
 | < 1024px | Thanh tab dưới cao 64: 4 tab (Lộ trình · Tổng quan · Đề thi thử · Từ vựng) + "Thêm" (sheet: tên, email, chuỗi/XP/cấp, chọn chương trình, lưới mục, nhóm Tài khoản) |
 | Không có header trên | Màn phụ (Cài đặt, Tài khoản) < 1024px: hàng `‹` + tên màn ở đầu nội dung. Trang có tab nhóm: ẩn h1 trùng tên tab |
 
+### Khung trang thống nhất
+
+Mọi màn trong khung app dùng đúng 1 khung `.page` do `base.css` định nghĩa; phân hệ không tự đặt lại `max-width`, lề, nền, font.
+
+| Token | Giá trị | Ghi chú |
+| --- | --- | --- |
+| `--page-gutter` | 32 (máy tính) · 24 (tablet) · 16 (điện thoại) | lề trái/phải của nội dung |
+| `--page-max` | 1680px | nội dung kín chiều ngang tới 1744px; màn 1920 chỉ còn lề nhỏ, không có dải trống |
+| `--page-narrow` / `--read-max` | 880px / 760px | màn đọc nhiều chữ (bài viết, gia sư, thông báo): cột hẹp nằm **trong** khung, căn trái cùng lề với tiêu đề trang |
+
+- Màn dạng lưới/danh sách: thẻ tự giãn `repeat(auto-fill, minmax(…, 1fr))` để lấp bề rộng.
+- Nền, màu chữ, font (Be Vietnam Pro), cỡ chữ thân, `h1` (24/32, 600): cùng token ở mọi màn; màn toàn màn hình (đăng nhập, làm bài) dùng cùng nền và font, chỉ khác khung.
+- Kiểm tra: `node tools/check-shell.mjs` (mọi route × 1920/1440/768/390 × sáng/tối) phải báo 0 lệch.
+
 ## Responsive
 
 | Loại máy | Chiều rộng mockup | Khoảng áp dụng | Bố cục |
 | --- | --- | --- | --- |
 | Điện thoại | 390px | < 768px | 1 cột, thanh tab dưới, lề 16 |
 | Tablet | 768px | 768–1023px | 1–2 cột, thanh tab dưới, lề 24 |
-| Máy tính | 1440px | ≥ 1024px | Thanh bên 256px, lề 32 |
+| Máy tính | 1440px (kiểm thêm 1920px) | ≥ 1024px | Thanh bên 256px, lề 32 |
 
 - Mockup là 1 demo chung bấm được `design/demo/index.html` (mỗi phân hệ 1 file màn riêng), có ô chọn 3 thiết bị và menu "Màn"; link `#/<route>?d=mobile|tablet|desktop`. Bố cục theo bề rộng khung (container query).
 - Không cuộn ngang ở cả 3 chiều rộng. Vùng bấm ≥ 44px.

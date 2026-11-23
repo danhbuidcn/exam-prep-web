@@ -173,7 +173,13 @@
 .s6-msg.t .s6-b { background:var(--secondary); border-bottom-left-radius:4px; }
 .s6-av { width:32px; height:32px; flex:none; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--primary) 14%,transparent); color:var(--primary-text); }
 .s6-av.big { width:56px; height:56px; }
-.s6-tb { display:flex; gap:0; margin-left:-6px; }
+.s6-tb { display:flex; gap:0; margin-left:-10px; }
+@container app (max-width:767px) { .s6-tb { margin-left:-14px; } }
+/* Tutor replies: no avatar, bubble spans the content width (readable max), toolbar/cards/suggestions share its left edge */
+.s6-msg.t.nb { display:block; }
+.s6-msg.t.nb .s6-bw { width:100%; max-width:680px; }
+.s6-msg.t.nb .s6-b { max-width:none; font-size:16px; line-height:26px; }
+.s6-msg.u .s6-b { max-width:min(100%,620px); }
 .ibtn.s6-sm { width:36px; height:36px; }
 @container app (max-width:767px) { .ibtn.s6-sm { width:44px; height:44px; } }
 .s6-acts { display:flex; flex-direction:column; gap:8px; }
