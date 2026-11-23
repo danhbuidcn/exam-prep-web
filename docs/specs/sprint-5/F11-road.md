@@ -137,6 +137,13 @@ Bản 2026-11-23 (thay bảng 46 chặng). Mỗi ô "Bước học" = mẫu 1 ng
 - API thêm `POST /ielts/road/items/:key/done` (màn kết quả gọi) và `POST /ielts/road/skip-diagnostic`; `GET /ielts/road` trả thêm `header.last7`, `header.weekday`, `header.bands`, `header.targets`, `diagnostic`.
 - Ảnh chụp bản code: `docs/reviews/2026-11-19-road-f11/`; test trình duyệt: `tools/road-e2e.mjs`.
 
+## Cần sửa code (2026-11-23, theo lộ trình từng ngày)
+
+- `curriculum.ts` đọc [curriculum.json](../../../content/road/curriculum.json) thay cho mẫu `PATTERNS`: 36 chặng (`UNITS`), `TIER_FIRST_UNIT` 1/5/15/27, `MILESTONE_UNITS` 14/26/31/36, `UNIT_TOPICS` theo `units[].topic`; khoá item vẫn `u{chặng}s{bước}i{mục}`.
+- Mở Bước sau khi xong mục `required`; chuỗi ngày tính theo mục `required` (mục Mục tiêu).
+- Việc mới cần màn/link sâu: `shadowing`, `speaking_p1`, `speaking`, `writing_task1`, `writing_task2`, `writing_rewrite`, `mistake_log`, `milestone_check` (bước 11). `vocab_new` mở phiên ôn `review` trước rồi học nhóm mới `ref`; `vocab_review` ôn đúng các nhóm trong `ref`.
+- `ref` có namespace (bảng trong [sources.mjs](../../../content/road/sources.mjs) `checkRef`); `resolveRoadTarget` đổi ref → link: `grammar:` không có `#bài` = bài đầu tiên chưa xong của chủ điểm, `graded:`/`qtype:` = chọn bài chưa làm ở mức/dạng đó.
+
 ## Cần sửa code (2026-11-20, theo mục Nội dung theo tầng)
 
 - `curriculum.ts`: bỏ Viết Task 2 và passage/section dạng đề ở chặng 1–12; thêm việc `pronunciation`, `writing_sentence`, `writing_paragraph`, `listening_graded`, `reading_graded`, `foundation_check`, `question_type_lesson`; ngữ pháp và dạng đề chính theo thứ tự trên. Mẫu bước theo mockup [road.js](../design/demo/js/screens/road.js) (`TPL`).

@@ -89,7 +89,7 @@ export function loadGroups() {
     for (const { value } of readJsonl(f)) {
       if (!value?.slug) continue;
       const origin = path.basename(f).startsWith("pilot") ? "pilot" : "written";
-      add({ slug: value.slug, type: value.type, cefr: value.cefr, topic: value.topic, words: value.words, title_vi: value.title_vi ?? null }, origin);
+      add({ slug: value.slug, type: value.type, cefr: value.cefr, topic: value.topic, words: value.words, title_vi: value.title_vi ?? null, written: true }, origin);
     }
   }
   const flags = loadWordFlags();
