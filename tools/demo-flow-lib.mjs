@@ -1,12 +1,13 @@
-// Shared helpers for tools/demo-flow-<module>.mjs: one browser, one flow at a time, console errors counted, 3 sizes x light/dark shots.
-// playwright-core is resolved from the repo, or from $PW_CORE (path to its folder).
+// Shared helpers for tools/demo-flow-<module>.mjs: one Chrome, one context, a user flow in the static demo
+// (docs/specs/design/demo/index.html opened with file://), then screenshots at 390 / 768 / 1440 × light / dark.
+// Exit code 1 on a failed check, a console error or horizontal overflow. No parallel runs: one browser at a time.
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
-export const pw = (() => {
+const pw = (() => {
   for (const id of [process.env.PW_CORE, "playwright-core"].filter(Boolean)) {
     try { return require(id); } catch { /* try next */ }
   }
@@ -14,43 +15,60 @@ export const pw = (() => {
   process.exit(2);
 })();
 
-export const SIZES = { mobile: [390, 844], tablet: [768, 1024], desktop: [1440, 900] };
-export const base = pathToFileURL(path.resolve("docs/specs/design/demo/index.html")).href;
+const DEVICES = { mobile: [390, 844], tablet: [768, 1024], desktop: [1440, 900] };
+const BASE = pathToFileURL(path.resolve("docs/specs/design/demo/index.html")).href;
 
-export async function run(name, flow) {
-  const args = process.argv.slice(2);
-  const noShots = args.includes("--no-shots");
-  const outDir = args.includes("--out") ? args[args.indexOf("--out") + 1] : "docs/specs/design/screenshots";
-  if (!noShots) mkdirSync(outDir, { recursive: true });
+export async function startFlow(name, { outDir = "docs/specs/design/screenshots", noShots = process.argv.includes("--no-shots") } = {}) {
   const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
-  let problems = 0;
-  const fail = (m) => { problems++; console.log(`FAIL ${name}: ${m}`); };
-  const check = (cond, m) => { if (!cond) fail(m); else console.log(`ok   ${m}`); };
-  try {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    page.on("pageerror", (e) => fail(`pageerror ${e.message}`));
-    page.on("console", (m) => { if (m.type() === "error") fail(`console.error ${m.text()}`); });
-    const go = async (hash) => { await page.goto(`${base}${hash}`); await page.reload(); await page.waitForTimeout(300); };
-    // Shots of the current screen: sizes x themes, reload so the layout is fresh; returns to the same hash.
-    const shot = async (label) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  let failures = 0;
+  const ok = (cond, message) => { if (!cond) failures++; console.log(`${cond ? "ok  " : "FAIL"} ${message}`); };
+  page.on("pageerror", (e) => ok(false, `pageerror: ${e.message}`));
+  page.on("console", (m) => { if (m.type() === "error" && !/favicon|fonts\.g/.test(m.text())) ok(false, `console.error: ${m.text()}`); });
+  if (!noShots) mkdirSync(outDir, { recursive: true });
+
+  const f = {
+    page, ok,
+    go: async (hash, ms = 500) => { await page.goto(`${BASE}${hash}${hash.includes("?") ? "&" : "?"}d=desktop&t=light`); await page.waitForTimeout(ms); },
+    hash: () => page.evaluate(() => location.hash),
+    text: (sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\s+/g, " ").trim() : ""; }, sel),
+    count: (sel) => page.evaluate((s) => document.querySelectorAll(s).length, sel),
+    click: async (sel, ms = 250) => { await page.click(sel); await page.waitForTimeout(ms); },
+    engine: (fn, arg) => page.evaluate(`(${fn.toString()})(EP.engine, ${JSON.stringify(arg ?? null)})`),
+    // Click the primary "next" button until the page hash matches `until`; answers quiz options / typed boxes on the way.
+    async walk({ until, next, opt, type, typeBtn, max = 60 }) {
+      for (let i = 0; i < max; i++) {
+        if (until.test(await f.hash())) return true;
+        const o = opt && (await page.$(opt)); if (o) await o.click();
+        const t = type && (await page.$(type)); if (t && typeBtn) { await t.fill("x"); await page.click(typeBtn); }
+        await page.waitForTimeout(80);
+        const n = await page.$(next); if (!n) return false;
+        await n.click(); await page.waitForTimeout(150);
+      }
+      return false;
+    },
+    // Screenshots of the current state for every device × theme. `hash` is opened with ?d=…&t=…&shot=1.
+    async shots(label, hash) {
       if (noShots) return;
-      const url = page.url();
-      for (const [dev, [w, h]] of Object.entries(SIZES)) for (const t of ["light", "dark"]) {
-        await page.setViewportSize({ width: w, height: h });
-        const sep = url.includes("?") ? "&" : "?";
-        await page.goto(`${url.replace(/[?&]t=\w+/, "").replace(/[?&]d=\w+/, "")}${sep}d=${dev}&t=${t}`);
-        await page.waitForTimeout(350);
-        const over = await page.evaluate(() => { const f = document.getElementById("frame"), sc = f.querySelector(".scroll") || f.querySelector(".ex-body"); return Math.max(f.scrollWidth - f.clientWidth, sc ? sc.scrollWidth - sc.clientWidth : 0); });
-        if (over > 0) fail(`horizontal overflow ${over}px at ${label} ${dev}-${t}`);
-        await page.screenshot({ path: path.join(outDir, `flow-${name}-${label}-${dev}-${t}.png`), fullPage: false });
+      for (const [device, [w, h]] of Object.entries(DEVICES)) {
+        for (const theme of ["light", "dark"]) {
+          await page.setViewportSize({ width: w, height: h });
+          await page.goto(`${BASE}${hash}${hash.includes("?") ? "&" : "?"}d=${device}&t=${theme}&shot=1`);
+          await page.reload(); await page.waitForTimeout(500);
+          const file = path.join(outDir, `flow-${name}-${label}-${device}-${theme}.png`);
+          await page.screenshot({ path: file });
+          const over = await page.evaluate(() => { const fr = document.getElementById("frame"), sc = fr.querySelector(".scroll") || fr.querySelector(".ex-body"); return Math.max(fr.scrollWidth - fr.clientWidth, sc ? sc.scrollWidth - sc.clientWidth : 0); });
+          ok(over <= 0, `${path.basename(file)} no horizontal overflow${over > 0 ? ` (${over}px)` : ""}`);
+        }
       }
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(url); await page.waitForTimeout(250);
-    };
-    await flow({ page, go, shot, check, fail });
-    await ctx.close();
-  } finally { await browser.close(); }
-  console.log(problems ? `${name}: ${problems} problem(s)` : `${name}: all good`);
-  process.exit(problems ? 1 : 0);
+    },
+    async finish() {
+      await browser.close();
+      console.log(failures ? `demo-flow ${name}: ${failures} failure(s)` : `demo-flow ${name}: OK`);
+      process.exit(failures ? 1 : 0);
+    }
+  };
+  return f;
 }
