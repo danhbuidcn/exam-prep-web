@@ -1,6 +1,6 @@
 # Code đồng bộ: Shadowing, Bài học, Trợ lý, Kho mẫu/Công cụ (đang là "Sắp có")
 
-Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Độc lập các plan khác về file (thêm route mới + `packages/shared/src/nav.ts`).
+Trạng thái: ✅ xong (worker ep-code-sync-practice, 2026-11-23), chờ merge. Độc lập các plan khác về file (thêm route mới + `packages/shared/src/nav.ts`).
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Major: màn mockup có, web rơi vào `ComingSoon`). Mockup chuẩn: [s6-practice.md](../docs/specs/design/screens/s6-practice.md), `demo/js/screens/s6-practice.js`; spec sprint-6 tương ứng.
@@ -17,7 +17,30 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
 - [x] Bài học (`lessons`): danh sách + bài theo dạng đề (`qtype/lesson` đã thuộc road-tiers — dùng chung, không làm lại) → `/ielts/lessons` (6 tab, `?criterion=`, Tiếp tục), `/ielts/lessons/[code]` chat toàn màn + Dàn bài + tổng kết +30 XP (`lesson_done`); 7 bài tĩnh trong `packages/core/src/s6/lessons/`; chấm `grade.ts` có test; bài mở gọi AI `lesson_check` (`POST /ielts/lessons/check`)
 - [x] Trợ lý / Kho mẫu / Công cụ: làm theo phạm vi owner chốt; phần chưa làm giữ `ComingSoon` → Gia sư `/ielts/tutor` + `/toeic/tutor` (chat chạy dần `POST /ielts/tutor/chat`, tách `<meta>` có test, lượt AI/hết lượt/chưa cấu hình) + nút nổi mọi trang; Bài mẫu `/ielts/samples` + `/ielts/samples/[slug]` (3 Viết + 3 Nói, Hiện/Ẩn, Lưu từ, FAQ); Công cụ thêm nhóm Viết/Nói dẫn tới luồng chấm S4, Impromptu, Bài mẫu; dán bài chấm + sinh bài mẫu ghi "Sắp có". Không còn route nào của menu rơi vào `ComingSoon`
 - [x] Đối chiếu Impromptu và phản hồi Viết/Nói với mockup, sửa lệch → Impromptu thiếu tab "Luyện | Lịch sử" (web dùng nút biểu tượng) → đã sửa (`components/ws/impromptu-tabs.tsx`); trang Nhận xét rỗng + 2 bài mẫu khớp ảnh `s4-write-speak-65`; chấm thật bằng AI (mockup giả lập 1,5 s) là chủ ý, giữ; link "Luyện đề" của Bài học sửa về `/ielts/mock-tests?skill=…` (`/ielts/writing` không có trang)
-- [ ] Chụp 390/1440 sáng so ảnh `s6-*`; `npm test`, `tsc`, `lint` xanh
+- [x] Chụp 390/1440 sáng so ảnh `s6-*`; `npm test`, `tsc`, `lint` xanh → 22 ảnh (11 màn × 390/1440, web thật + Supabase local, `apps/web/scripts/s4-shot.mjs`): 0 lỗi trang, 0 tràn ngang, bố cục khớp ảnh `s6-practice-01/19/56/80/114`; bấm thử bằng trình duyệt: bài học (bắt đầu → bài tập), gia sư gửi tin, tra từ "market" + Lưu từ, báo chặn micro; API: chấm 100% → +10 XP, lần 2 cùng ngày 0 XP, `lesson_done` +30 rồi 0, `/toeic/tutor` + `/toeic/shadowing` mở được. vitest: shared 45 · core 351 (có test tích hợp DB) · api 46 · web 97 xanh; `tsc` core/api/web sạch; `eslint` web sạch
+
+## Kết quả
+
+**Đã đổi**
+- 5 màn hết "Sắp có": Shadowing (thư viện + trình phát ghi âm chấm từng từ), Bài học dạng chat, Gia sư AI (trang + nút nổi), Bài mẫu band 9, Công cụ (thêm nhóm Viết/Nói). TOEIC dùng chung Shadowing + Gia sư.
+- Khung chung: `packages/core/src/s6/<tính năng>/`, `apps/api/src/s6-*-routes.ts`, `apps/web/src/lib/i18n-s6/<tính năng>.ts`.
+- `awardXpOnce` tự tra trùng trước khi cộng (index unique trong DB chỉ phủ loại XP S3/S4, nên `shadow_sentence`, `lesson_done` trước đây có thể cộng 2 lần).
+- Impromptu có tab "Luyện | Lịch sử" như mockup; link "Luyện đề" của Bài học trỏ về `/ielts/mock-tests?skill=…`.
+
+**Tự chốt (owner không trả lời được)**
+- Làm cả 5 màn, mức dùng được; **không thêm migration** vì plan single-db đang gộp DB. Tim, tuỳ chọn trình phát, tiến độ bài học, lịch sử chat lưu trên máy (localStorage).
+- Bài Shadowing lấy từ 30 bài Chính tả (audio từng câu + bản dịch) và đề Nói Part 1/2/3 (giọng trình duyệt), như bản mockup chạy thật; bảng `media` VOA để S8. Mở 1 bài Shadowing gốc Chính tả sẽ đánh dấu các câu "đã xem hôm nay" để Chính tả không trả XP cho câu đó trong ngày (giữ quyết định C1).
+- Chấm Shadowing ở server từ chữ whisper nghe được (không lưu ghi âm), không tốn lượt AI.
+- Nội dung Bài học (7 bài) và Bài mẫu (3 Viết + 3 Nói) là dữ liệu tĩnh trong `core`, phần giải thích chỉ có tiếng Việt.
+- Gia sư tính lượt vào trần chung 80/ngày giống `askNow` S3; trần riêng mỗi người (đếm theo `ai_jobs`) chưa đếm lượt chat.
+
+**Còn lại**
+- Shadowing "Bài của bạn" (tải tệp, whisper tách thời điểm từng từ), tra từ hỏi AI khi từ không có trong thư viện, IPA từng câu.
+- Gia sư: panel 420px + panel ngữ cảnh (Viết/kết quả), 🎤 nói thành chữ, tự đọc, lỗi gần đây trong lời nhắc; lưu hội thoại ở DB (`chat_threads`).
+- Bài học: ô "Hỏi thêm về bài này", khối "Gia sư biết gì về bạn", tiến độ lưu DB (`lesson_progress`).
+- Công cụ: dán bài để chấm, sinh bài mẫu theo đề, lịch sử.
+- Nhiều nội dung hơn (S8). Khi có migration S6: index unique cho XP S6 và các bảng `shadow_attempts`, `lesson_progress`, `chat_*`.
+- Release cuối sprint thuộc plan release-all (coordinator).
 
 ### Phạm vi worker chốt (owner không trả lời được → tự chốt, toàn quyền)
 Làm cả 5 màn ở mức "dùng được thật", phần cần hạ tầng mới để sau:
