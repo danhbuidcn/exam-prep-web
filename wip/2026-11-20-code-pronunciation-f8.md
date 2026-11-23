@@ -70,8 +70,10 @@ Phụ thuộc: Code F8
 - Audio: câu/ví dụ có từ đọc nhiều cách (read, record, tear…) dùng `say_ipa`; chặng 7 câu `weak` dùng `say_ipa` có dạng yếu (/kən/, /tə/) để audio nói đúng kiểu nói liền; ngữ điệu dùng `say` có dấu ?.
 - `say` (Đọc to) tối đa 1 câu/bài học vì máy local chưa có whisper.
 - [x] Đọc code (định dạng, chấm, giao diện, script audio/seed) + mockup chặng 4–7
-- [ ] Viết `unit-4..7.json` (4 agent song song, mỗi agent 1 file), `check-pronunciation.mjs` xanh
-- [ ] Soát IPA + nội dung từng chặng
+- [x] Viết `unit-4..7.json` (4 agent song song, mỗi agent 1 file), `check-pronunciation.mjs` xanh
+  - Kết quả: mỗi chặng 7 bước (Ôn tập trống · 5 bài học 9–10 câu · Kiểm tra 10 câu); `check-pronunciation.mjs` → `8 units, 498 items, 0 problems`.
+- [x] Soát IPA + nội dung từng chặng
+  - Kết quả: đọc hết 4 file; sửa 3 câu chặng 5 và 1 câu chặng 6 trùng câu chặng 4; thống nhất increase (danh từ) = `/ˈɪnkriːs/` (Cambridge) ở chặng 4 và 6.
 - [ ] Sinh audio Kokoro, `check-pronunciation.mjs --audio` xanh
 - [ ] Nghe kiểm: faster-whisper small (model đã có ở `~/.cache/huggingface`) chép lại audio chặng 4 + câu chặng 5, 7
 - [ ] Seed local + test core/web phát âm
