@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ImpromptuTabs } from "@/components/ws/impromptu-tabs";
 import type { ImpromptuHistory } from "@/components/ws/types";
 import { band } from "@/components/ws/result-parts";
 import { WsHeader, card, chip, primaryBtn } from "@/components/ws/ws-header";
@@ -15,7 +16,8 @@ export default async function ImpromptuHistoryPage() {
     <div className="min-h-screen">
       <WsHeader exit={{ label: tr("s4.impTitle"), href: "/ielts/impromptu" }} title={tr("s4.history")} />
       <div className="mx-auto max-w-2xl space-y-3 px-4 py-6">
-        <h1 className="text-2xl font-semibold">{tr("s4.history")}</h1>
+        <ImpromptuTabs active="history" locale={locale} />
+        <h1 className="sr-only">{tr("s4.history")}</h1>
         {items.length === 0 ? (
           <div className={cn(card, "flex flex-col items-center gap-3 py-10 text-center")}>
             <p className="text-muted-foreground">{tr("s4.histEmpty")}</p>

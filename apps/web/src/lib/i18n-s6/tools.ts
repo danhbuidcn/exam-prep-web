@@ -16,6 +16,7 @@ export const toolsMessages = {
     "s6.tools.sSamples": "Bài mẫu Nói",
     "s6.tools.sSamplesBody": "Câu trả lời mẫu Part 1 · 2 · 3, có giọng đọc.",
     "s6.tools.soonBody": "Dán bài có sẵn để chấm và tự sinh bài mẫu theo đề đang được làm.",
+    "s6.imp.practice": "Luyện",
   },
   en: {
     "s6.tools.writing": "Writing tools",
@@ -33,5 +34,6 @@ export const toolsMessages = {
     "s6.tools.sSamples": "Speaking samples",
     "s6.tools.sSamplesBody": "Band 9 answers for Part 1 · 2 · 3, with audio.",
     "s6.tools.soonBody": "Pasting an essay to grade and generating a sample for any prompt are being built.",
+    "s6.imp.practice": "Practise",
   },
 } as const;

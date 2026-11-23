@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { History, Shuffle, SlidersHorizontal, Zap } from "lucide-react";
+import { Shuffle, SlidersHorizontal, Zap } from "lucide-react";
+import { ImpromptuTabs } from "./impromptu-tabs";
 import { toast } from "sonner";
 import { s4Action } from "@/app/(app)/ielts/s4-actions";
 import { EditDialog } from "@/components/ui/edit-dialog";
@@ -146,10 +146,10 @@ export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSe
         }}
         title={tr("s4.impTitle")}
       >
-        <Link href="/ielts/impromptu/history" className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-muted"><History className="size-4" aria-hidden /><span className="hidden sm:inline">{tr("s4.history")}</span></Link>
         <SettingsButton settings={settings} update={update} locale={locale} initialOpen={openSettings} />
       </WsHeader>
       <div className="mx-auto max-w-2xl space-y-5 px-4 py-6">
+        <ImpromptuTabs active="practice" locale={locale} />
         <p className="text-sm text-muted-foreground">{tr("s4.impDesc")}</p>
         <Segmented label="Part" value={part} full onChange={(v) => { setPart(v); setCat("random"); setTopic(null); }} options={[["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} />
         <div role="group" aria-label={tr("s4.category")} className="flex flex-wrap gap-2">
