@@ -262,3 +262,7 @@ body.shot .frame:has(.s2-dlg) .scroll { overflow:hidden; height:auto; }
 
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s2-ra .lnkbtn, .s2-rs .lnkbtn, .lnkbtn { min-height:44px; } .s2-psz { height:44px; } .s2-fchip { min-height:44px; } .s2-float button { min-height:44px; } }
+
+/* Đề thật: hộp lựa chọn chung của nhóm câu ghép (A–F, i–viii) */
+.s2-box { list-style:none; margin:4px 0 8px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--card); display:grid; gap:4px; font-size:14px; }
+.s2-box li b { display:inline-block; min-width:24px; color:var(--primary-text); }
