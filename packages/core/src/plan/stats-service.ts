@@ -1,5 +1,6 @@
 // F10: progress over time. Placement checks are left out of every block. No AI.
 import { readHistory, type HistoryItem } from "../attempts/service";
+import { dailyGoalXp } from "../progress/daily-goal";
 import { localDay } from "../progress/streak";
 import { wordsByIds } from "../study/vocab-service";
 import type { UserContext } from "../user-context";
@@ -9,6 +10,7 @@ import { readActivity, readBandInput, readGradedBands, readPlanProfile, readType
 import { addDays, mondayOf } from "./dates";
 import { masteryOf, type MasteryState } from "./mastery";
 import type { TypeStat } from "./pick-content";
+import { xpBucketBounds, xpSeries, type XpSeries } from "./xp-buckets";
 
 export const STATS_RANGES = ["week", "month", "3m", "6m", "all"] as const;
 export type StatsRange = (typeof STATS_RANGES)[number];
@@ -26,18 +28,62 @@ export type VocabStats = {
   sources: Record<string, number>;
 };
 
+export type WsSummary = Record<"writing" | "speaking", { count: number; average: number | null }>;
+
+/**
+ * Blocks read independently: one that fails to load is null and shows its own error (mockup "khối lỗi"),
+ * the others still render.
+ */
 export type StatsView = {
   range: StatsRange;
   today: string;
   activity: { daysStudied: number; thisWeek: { day: string; count: number }[]; heatmap: { day: string; count: number }[] };
   bands: PredictedBands & { targets: Record<SkillCode, number>; target: number; tier: Tier };
-  bandHistory: GradedPoint[];
-  types: (TypeStat & { share: number; secondsPerQuestion: number })[];
-  minutes: { weekStart: string; done: number; required: number }[];
-  vocab: VocabStats;
+  bandHistory: GradedPoint[] | null;
+  types: (TypeStat & { share: number; secondsPerQuestion: number })[] | null;
+  ws: WsSummary | null;
+  xp: XpSeries | null;
+  vocab: VocabStats | null;
   mastery: MasteryState[];
-  recent: { total: number; items: HistoryItem[] };
+  recent: { total: number; items: HistoryItem[] } | null;
 };
+
+/** Value of a block's read, or null when it failed (logged; the block shows an error). */
+async function orNull<T>(read: Promise<T>): Promise<T | null> {
+  try {
+    return await read;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+/** Graded Writing tasks and Speaking attempts in the range: count and average band. */
+export function wsSummaryOf(rows: { skill: string; overall: number | string | null }[]): WsSummary {
+  const of = (skill: "writing" | "speaking") => {
+    const bands = rows.filter((r) => r.skill === skill && r.overall != null).map((r) => Number(r.overall));
+    return { count: bands.length, average: bands.length ? Math.round((bands.reduce((a, b) => a + b, 0) / bands.length) * 2) / 2 : null };
+  };
+  return { writing: of("writing"), speaking: of("speaking") };
+}
+
+async function wsSummary({ db }: UserContext, since: string | null): Promise<WsSummary> {
+  let query = db.from("feedback").select("skill, overall").not("overall", "is", null).limit(2000);
+  if (since) query = query.gte("created_at", since);
+  return wsSummaryOf(check(await query) as { skill: string; overall: number | null }[]);
+}
+
+/** XP per local day from the first bucket on. */
+async function xpByDay({ db }: UserContext, fromDay: string, timezone: string): Promise<Map<string, number>> {
+  const since = new Date(Date.parse(`${fromDay}T00:00:00Z`) - 86_400_000).toISOString();
+  const rows = check(await db.from("xp_events").select("amount, created_at").gte("created_at", since).limit(20000)) as { amount: number; created_at: string }[];
+  const out = new Map<string, number>();
+  for (const r of rows) {
+    const day = localDay(new Date(r.created_at), timezone);
+    if (day >= fromDay) out.set(day, (out.get(day) ?? 0) + r.amount);
+  }
+  return out;
+}
 
 export const activityCount = (a: DayActivity | undefined) =>
   a ? a.vocabSessions + a.newWords + a.grammar + a.grammarChecks + a.dictations + a.attempts.length + a.exams : 0;
@@ -84,28 +130,6 @@ async function vocabStats({ db }: UserContext, since: string | null): Promise<Vo
   };
 }
 
-async function weeklyMinutes({ db }: UserContext, sinceDay: string | null) {
-  let query = db.from("plans").select("id, week_start").eq("program", "ielts").order("week_start", { ascending: true });
-  if (sinceDay) query = query.gte("week_start", mondayOf(sinceDay));
-  const plans = check(await query) as { id: string; week_start: string }[];
-  const recent = plans.slice(-26);
-  if (!recent.length) return [];
-  const items = check(await db.from("plan_items").select("plan_id, minutes, optional, status").in("plan_id", recent.map((p) => p.id))) as {
-    plan_id: string;
-    minutes: number;
-    optional: boolean;
-    status: string;
-  }[];
-  return recent.map((p) => {
-    const mine = items.filter((i) => i.plan_id === p.id);
-    return {
-      weekStart: p.week_start,
-      done: mine.filter((i) => i.status === "done").reduce((sum, i) => sum + i.minutes, 0),
-      required: mine.filter((i) => !i.optional).reduce((sum, i) => sum + i.minutes, 0),
-    };
-  });
-}
-
 export async function readStats(ctx: UserContext, range: StatsRange): Promise<StatsView> {
   const profile = await readPlanProfile(ctx);
   const today = localDay(new Date(), profile.timezone);
@@ -117,17 +141,19 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
   const rangeStart = sinceDay ?? addDays(today, -365);
   const activityFrom = rangeStart < heatStart ? rangeStart : heatStart;
 
-  const [bandData, history, typeData, activity, minutes, vocab, recentItems] = await Promise.all([
+  const xpFrom = xpBucketBounds(range, today).bounds[0].from;
+  const [bandData, history, typeData, activity, xpDays, ws, vocab, recentItems] = await Promise.all([
     readBandInput(ctx, profile),
-    readGradedBands(ctx, since ?? undefined),
-    readTypeStats(ctx, since),
+    orNull(readGradedBands(ctx, since ?? undefined)),
+    orNull(readTypeStats(ctx, since)),
     readActivity(ctx, activityFrom, today, profile.timezone),
-    weeklyMinutes(ctx, sinceDay),
-    vocabStats(ctx, since),
-    readHistory(ctx, 100),
+    orNull(xpByDay(ctx, xpFrom, profile.timezone)),
+    orNull(wsSummary(ctx, since)),
+    orNull(vocabStats(ctx, since)),
+    orNull(readHistory(ctx, 100)),
   ]);
   const bands = predictBands(bandData.input);
-  const recent = recentItems.filter((h) => h.mode !== "diagnostic");
+  const recent = recentItems?.filter((h) => h.mode !== "diagnostic") ?? null;
   const countOf = (day: string) => activityCount(activity.get(day));
   const studied = [...activity.entries()].filter(([day, a]) => (!sinceDay || day >= sinceDay) && activityCount(a) > 0).length;
   const monday = mondayOf(today);
@@ -141,11 +167,13 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
       heatmap: Array.from({ length: HEATMAP_WEEKS * 7 }, (_, i) => addDays(heatStart, i)).map((day) => ({ day, count: day > today ? 0 : countOf(day) })),
     },
     bands: { ...bands, targets: profile.targets, target: profile.targetOverall, tier: tierOf(bands.overall) },
-    bandHistory: [...history].reverse(),
-    types: typeData.stats
-      .map((s) => ({ ...s, share: s.questions ? s.correct / s.questions : 0, secondsPerQuestion: s.questions ? Math.round(s.seconds / s.questions) : 0 }))
-      .sort((a, b) => a.share - b.share),
-    minutes,
+    bandHistory: history ? [...history].reverse() : null,
+    types:
+      typeData?.stats
+        .map((s) => ({ ...s, share: s.questions ? s.correct / s.questions : 0, secondsPerQuestion: s.questions ? Math.round(s.seconds / s.questions) : 0 }))
+        .sort((a, b) => a.share - b.share) ?? null,
+    ws,
+    xp: xpDays ? xpSeries(range, today, dailyGoalXp(profile.minutesPerDay), xpDays) : null,
     vocab,
     // No graded Writing / Speaking yet (S4): every type starts at 0/2.
     mastery: [
@@ -153,6 +181,6 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
       masteryOf(t1, bands.w.band, profile.targets.w, []),
       masteryOf("sp2", bands.s.band, profile.targets.s, []),
     ],
-    recent: { total: recent.length, items: recent.slice(0, 5) },
+    recent: recent ? { total: recent.length, items: recent.slice(0, 5) } : null,
   };
 }

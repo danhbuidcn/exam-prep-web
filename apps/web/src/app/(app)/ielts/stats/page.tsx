@@ -27,7 +27,17 @@ function Block({ icon: Icon, title, children, className, testId }: { icon: Lucid
   );
 }
 
-const Empty = ({ locale }: { locale: Locale }) => <p className="text-sm text-muted-foreground">{t(locale, "stats.empty")}</p>;
+const Empty = ({ locale, text = "stats.empty" }: { locale: Locale; text?: string }) => <p className="text-sm text-muted-foreground">{t(locale, text)}</p>;
+
+/** One block failed to load: its own error with a retry; the other blocks still show (mockup "khối lỗi"). */
+const Failed = ({ s, locale }: { s: StatsView; locale: Locale }) => (
+  <div className="flex flex-wrap items-center justify-between gap-3" role="alert">
+    <span className="text-sm text-muted-foreground">{t(locale, "plan.loadFailed")}</span>
+    <Link href={`/ielts/stats?range=${s.range}`} className="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold hover:bg-muted">
+      {t(locale, "plan.retry")}
+    </Link>
+  </div>
+);
 
 function ActivityBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const weeks = Array.from({ length: s.activity.heatmap.length / 7 }, (_, w) => s.activity.heatmap.slice(w * 7, w * 7 + 7));
@@ -94,7 +104,9 @@ function BandBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 /** One line per skill, one point per graded test; dashed line = target. */
 function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
   const points = s.bandHistory;
-  if (!points.length) return <Block icon={LineChart} title={t(locale, "stats.bandOverTime")}><Empty locale={locale} /></Block>;
+  const wide = "md:col-span-2 xl:col-span-3";
+  if (!points) return <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart"><Failed s={s} locale={locale} /></Block>;
+  if (!points.length) return <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart"><Empty locale={locale} text="stats.bandChartEmpty" /></Block>;
   const W = 320;
   const H = 140;
   const min = 0;
@@ -103,7 +115,7 @@ function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
   const x = (i: number) => (points.length === 1 ? W / 2 : 10 + (i / (points.length - 1)) * (W - 20));
   const series = SKILLS.map((k) => ({ k, pts: points.map((p, i) => ({ p, i })).filter(({ p }) => p.skill === k) })).filter((sr) => sr.pts.length);
   return (
-    <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} testId="stats-band-chart">
+    <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t(locale, "stats.bandOverTime")}>
         {[3, 5, 7, 9].map((b) => (
           <g key={b}>
@@ -141,7 +153,9 @@ function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
 function TypesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   return (
     <Block icon={ListChecks} title={t(locale, "stats.types")} testId="stats-types">
-      {s.types.length === 0 ? (
+      {!s.types ? (
+        <Failed s={s} locale={locale} />
+      ) : s.types.length === 0 ? (
         <Empty locale={locale} />
       ) : (
         <ul className="space-y-2">
@@ -152,6 +166,7 @@ function TypesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
                   <span className={SKILL_TONE[type.skill === "listening" ? "l" : "r"].text}>{t(locale, `skill.${type.skill === "listening" ? "l" : "r"}`)}</span> · {type.type.replaceAll("_", " ")}
                 </span>
                 <span className="text-xs text-muted-foreground">
+                  {type.questions < 5 && `${t(locale, "stats.fewData")} · `}
                   {fill(t(locale, "stats.typeQuestions"), { n: type.questions })} · {fill(t(locale, "stats.typeSeconds"), { n: type.secondsPerQuestion })} · <b className="text-foreground">{pct(type.share)}</b>
                 </span>
               </div>
@@ -164,25 +179,76 @@ function TypesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   );
 }
 
-function MinutesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
-  const weeks = s.minutes.slice(-12);
-  const top = Math.max(1, ...weeks.map((w) => Math.max(w.done, w.required)));
+function xpLabel(s: StatsView, i: number, locale: Locale): string {
+  const series = s.xp!;
+  const last = i === series.buckets.length - 1;
+  const { from } = series.buckets[i];
+  if (series.unit === "day") return t(locale, `weekdayMini.${i}`);
+  if (series.unit === "week") return last ? t(locale, "stats.thisWeek") : series.buckets.length > 5 && i % 4 !== 0 ? "" : `${from.slice(8, 10)}/${from.slice(5, 7)}`;
+  return last ? t(locale, "stats.now") : `${from.slice(5, 7)}/${from.slice(2, 4)}`;
+}
+
+/** XP per day / week / 30 days with the goal as a dashed line; future buckets are grey, only the last bar shows its number. */
+function XpBlock({ s, locale }: { s: StatsView; locale: Locale }) {
+  const series = s.xp;
+  const title = t(locale, `stats.xpPer.${series?.unit ?? (s.range === "week" ? "day" : s.range === "month" || s.range === "3m" ? "week" : "month")}`);
+  if (!series) return <Block icon={Clock} title={title} testId="stats-xp"><Failed s={s} locale={locale} /></Block>;
+  const values = series.buckets.map((b) => b.xp);
+  if (values.every((v) => !v)) return <Block icon={Clock} title={title} testId="stats-xp"><Empty locale={locale} /></Block>;
+  const top = Math.max(series.goal, ...values.map((v) => v ?? 0)) * 1.15;
+  const lastFilled = values.reduce<number>((at, v, i) => (v != null ? i : at), -1);
   return (
-    <Block icon={Clock} title={t(locale, "stats.minutes")} testId="stats-minutes">
-      {weeks.every((w) => w.done === 0) ? (
-        <Empty locale={locale} />
+    <Block icon={Clock} title={title} testId="stats-xp">
+      <div className="relative mt-5 flex h-28 items-end gap-1.5">
+        <span className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-warning" style={{ bottom: `${(series.goal / top) * 100}%` }} aria-hidden>
+          <small className="absolute bottom-0.5 right-0 text-xs font-medium text-warning">{fill(t(locale, "stats.xpGoal"), { n: series.goal })}</small>
+        </span>
+        {series.buckets.map((b, i) => {
+          const height = b.xp == null ? 3 : Math.max(2, (b.xp / top) * 100);
+          return (
+            <div key={b.from} className="relative flex h-full min-w-0 flex-1 items-end" title={`${b.from}: ${b.xp ?? 0} XP`}>
+              {i === lastFilled && b.xp ? (
+                <span className="absolute inset-x-0 text-center text-[11px] font-semibold tabular-nums" style={{ bottom: `calc(${height}% + 2px)` }}>
+                  {b.xp} XP
+                </span>
+              ) : null}
+              <span className={cn("block w-full rounded-t-md", b.xp == null ? "bg-muted" : "bg-primary")} style={{ height: `${height}%` }} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex gap-1.5" aria-hidden>
+        {series.buckets.map((b, i) => (
+          <small key={b.from} className="min-w-0 flex-1 truncate text-center text-[11px] text-muted-foreground">
+            {xpLabel(s, i, locale)}
+          </small>
+        ))}
+      </div>
+    </Block>
+  );
+}
+
+function WsBlock({ s, locale }: { s: StatsView; locale: Locale }) {
+  const ws = s.ws;
+  return (
+    <Block icon={PenLine} title={t(locale, "stats.ws")} testId="stats-ws">
+      {!ws ? (
+        <Failed s={s} locale={locale} />
+      ) : ws.writing.count + ws.speaking.count === 0 ? (
+        <p className="text-sm text-muted-foreground">{t(locale, "stats.wsEmpty")}</p>
       ) : (
-        <>
-          <div className="flex h-32 items-end gap-1.5">
-            {weeks.map((w) => (
-              <div key={w.weekStart} className="relative flex h-full flex-1 items-end" title={`${w.weekStart}: ${w.done}/${w.required}`}>
-                <span className="block w-full rounded-t-md bg-primary" style={{ height: `${(w.done / top) * 100}%` }} />
-                <span className="absolute inset-x-0 border-t-2 border-foreground/60" style={{ bottom: `${(w.required / top) * 100}%` }} aria-hidden />
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">{t(locale, "stats.minutesLegend")}</p>
-        </>
+        <div className="grid grid-cols-2 gap-2">
+          {(["writing", "speaking"] as const).map((k) => (
+            <div key={k} className="rounded-2xl bg-muted p-3">
+              <p className="text-xs text-muted-foreground">
+                <b className={SKILL_TONE[k === "writing" ? "w" : "s"].text}>{t(locale, `skill.${k === "writing" ? "w" : "s"}`)}</b> · {fill(t(locale, "stats.wsCount"), { n: ws[k].count })}
+              </p>
+              <p className="text-sm">
+                {t(locale, "stats.wsAverage")}: <b className="text-lg">{band(ws[k].average)}</b>
+              </p>
+            </div>
+          ))}
+        </div>
       )}
     </Block>
   );
@@ -190,6 +256,7 @@ function MinutesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 
 function VocabBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const v = s.vocab;
+  if (!v) return <Block icon={BookA} title={t(locale, "stats.vocab")} testId="stats-vocab"><Failed s={s} locale={locale} /></Block>;
   const tile = (label: string, value: React.ReactNode) => (
     <div className="rounded-2xl bg-muted p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -269,7 +336,9 @@ function MasteryBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 function RecentBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   return (
     <Block icon={BarChart3} title={t(locale, "stats.recent")} testId="stats-recent">
-      {s.recent.total === 0 ? (
+      {!s.recent ? (
+        <Failed s={s} locale={locale} />
+      ) : s.recent.total === 0 ? (
         <p className="text-sm text-muted-foreground">{t(locale, "stats.recentEmpty")}</p>
       ) : (
         <>
@@ -323,10 +392,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           <BandBlock s={s} locale={locale} />
           <BandChart s={s} locale={locale} />
           <TypesBlock s={s} locale={locale} />
-          <Block icon={PenLine} title={t(locale, "stats.ws")}>
-            <p className="text-sm text-muted-foreground">{t(locale, "stats.wsEmpty")}</p>
-          </Block>
-          <MinutesBlock s={s} locale={locale} />
+          <WsBlock s={s} locale={locale} />
+          <XpBlock s={s} locale={locale} />
           <VocabBlock s={s} locale={locale} />
           <MasteryBlock s={s} locale={locale} />
           <RecentBlock s={s} locale={locale} />

@@ -102,7 +102,10 @@ describe.skipIf(!hasSupabase || !hasContent)("S5 endpoints", () => {
     const stats = await json(await call("GET", "/ielts/stats?range=bad", tokenB));
     expect(stats.range).toBe("month");
     expect(stats.activity.heatmap).toHaveLength(84);
-    expect(stats.recent.total).toBe(0);
+    expect(stats.recent?.total).toBe(0);
+    expect(stats.xp).toMatchObject({ unit: "week", buckets: expect.any(Array) });
+    expect(stats.xp.buckets).toHaveLength(5);
+    expect(stats.ws).toEqual({ writing: { count: 0, average: null }, speaking: { count: 0, average: null } });
     expect(stats.mastery).toHaveLength(3);
     expect(stats.mastery[0].types[0].status).toBe("learning");
   });
