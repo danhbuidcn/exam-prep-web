@@ -1,7 +1,7 @@
 // Screenshots of the whole mockup (docs/specs/design/demo): every screen in the registry × 390 / 768 / 1440 × light / dark.
 // Prints horizontal overflow and page/console errors; exit code 1 if any. Uses playwright-core + local Chrome.
 // playwright-core is resolved from the repo, or from $PW_CORE (path to its folder) when this worktree has no node_modules.
-// Usage: node tools/mockup-shots.mjs [--out dir] [--module id] [--only mobile|tablet|desktop] [--theme light|dark] [--wait 400] [--match text]
+// Usage: node tools/mockup-shots.mjs [--out dir] [--module id] [--only mobile|tablet|desktop|wide] [--theme light|dark] [--wait 400] [--match text]
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -27,7 +27,7 @@ const wait = Number(flag("--wait", 400));
 const demoDir = flag("--demo", "docs/specs/design/demo");
 mkdirSync(outDir, { recursive: true });
 const base = pathToFileURL(path.resolve(demoDir, "index.html")).href;
-const devices = { mobile: [390, 844], tablet: [768, 1024], desktop: [1440, 900] };
+const devices = { mobile: [390, 844], tablet: [768, 1024], desktop: [1440, 900], wide: [1920, 1080] };
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 
 const browser = await pw.chromium.launch({ channel: "chrome", headless: true });

@@ -7,6 +7,7 @@ window.DATA = {
 
   DEVICES: {
     desktop: { w: 1440, h: 900, label: 'Máy tính · full cửa sổ' },
+    wide: { w: 1920, h: 1080, label: 'Máy tính rộng · 1920' },
     tablet: { w: 768, h: 1024, label: 'Tablet · 768' },
     mobile: { w: 390, h: 844, label: 'Điện thoại · 390' }
   },
