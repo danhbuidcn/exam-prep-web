@@ -140,6 +140,11 @@
     words.forEach(function (w) { if (!all.some(function (e) { return e.src === 'dictation' && e.key === t.id + ':' + w; })) all.push({ src: 'dictation', key: t.id + ':' + w, word: w, text: S.s, vi: S.vi, lesson: t.id, date: d, fixed: false }); });
     st.set('list', all);
   }
+  function rdFix(lesson, word) {   // làm lại bài và gõ đúng từ từng sai → lỗi đó thành "Đã sửa"
+    var st = EP.api().store('real-errors'), all = st.get('list', []), ch = false;
+    all.forEach(function (e) { if (e.src === 'dictation' && e.key === lesson + ':' + word && !e.fixed) { e.fixed = true; ch = true; } });
+    if (ch) st.set('list', all);
+  }
   var NUM = { ten: '10', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
   var SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5'];
   var REPLAYS = [['0', 'Không'], ['1', '1 lần'], ['2', '2 lần'], ['3', '3 lần'], ['inf', 'Liên tục']];
@@ -464,6 +469,7 @@
     });
     var xp = Math.round(10 * (right / n) * Math.max(0, 1 - 0.15 * t.hints) + 1e-9);
     if (!t.firstDone) { t.xp += xp; t.right += right; t.all += n; t.firstDone = { xp: xp }; }
+    if (DICT.some(function (x) { return x.id === t.id && x.real; })) ws.forEach(function (w, j) { if (res[j] === true) rdFix(t.id, bare(w).toLowerCase()); });
     if (!t.firstDone.logged && DICT.some(function (x) { return x.id === t.id && x.real; })) { t.firstDone.logged = 1; var miss = ws.filter(function (w, j) { return res[j] === false; }).map(function (w) { return bare(w).toLowerCase(); }); if (miss.length) rdWrong(t, S, miss); }
     res.right = right; res.n = n; res.allOk = right === n; res.xp = t.firstDone.xp;
     t.graded = res;

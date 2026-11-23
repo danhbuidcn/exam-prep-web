@@ -912,14 +912,42 @@
     { k: 'Viết', t: 'Collocation', n: 2, d: '10/11/2026', a: 'money for this', b: 'money on this', g: '' },
     { k: 'Nói', t: 'Word stress', n: 1, d: '09/11/2026', a: 'university', b: 'u-ni-VER-si-ty', g: '' }
   ];
+  // Nhật ký lỗi Viết & Nói (dữ liệu thật): lỗi từ bài Viết, Nói, Chính tả, Shadowing nằm ở store dùng chung 'real-errors'.
+  // Luyện lại: gõ đúng cụm/từ → lỗi được đánh dấu "Đã sửa" (+5 XP lần đầu).
+  var SRC = { writing: ['Viết', 'sk-w'], speaking: ['Nói', 'sk-s'], dictation: ['Chính tả', 'mut'], shadow: ['Shadowing', 'mut'] };
+  function errGroups() {
+    var by = {}, order = [];
+    A.store('real-errors').get('list', []).forEach(function (e) {
+      var core = e.quote || e.word, k = e.src + '|' + String(core).toLowerCase() + '|' + (e.fix || '');
+      var g = by[k]; if (!g) { g = by[k] = { key: k, src: e.src, type: e.type || 'Từ nghe sai', a: core, b: e.fix || '', text: e.text || '', vi: e.vi || '', lesson: e.lesson, n: 0, last: e.date, fixed: true, ids: [] }; order.push(k); }
+      g.n++; if (e.date > g.last) g.last = e.date; if (!e.fixed) g.fixed = false; g.ids.push(e.key);
+    });
+    return order.map(function (k) { return by[k]; }).sort(function (a, b) { return (a.fixed ? 1 : 0) - (b.fixed ? 1 : 0) || b.n - a.n || (a.key < b.key ? -1 : 1); });
+  }
+  function errLink(g) {
+    if (g.src === 'writing') return '#/ielts/feedback/writing/r-' + String(g.lesson).split(':')[0];
+    if (g.src === 'speaking') return '#/ielts/feedback/speaking/rs-' + String(g.lesson).split(':')[0];
+    if (g.src === 'dictation') return '#/ielts/dictation/' + g.lesson;
+    return '#/ielts/shadowing/' + String(g.lesson).split(':')[0];
+  }
+  function typeable(g) { return g.src === 'dictation' || g.src === 'shadow' || (g.b && !/^(Thêm|Tách|Đọc|Đưa|Xuống|Nhấn)/.test(g.b) && g.b.indexOf('-VER-') < 0 && !/[A-Z]{2,}/.test(g.b)); }
   function mistakesBody(q) {
-    var rows = q.empty === '1' ? [] : ML.slice().sort(function (a, b) { return b.n - a.n; }), total = rows.reduce(function (s, r) { return s + r.n; }, 0);
+    var rows = q.empty === '1' ? [] : errGroups(), open = rows.filter(function (r) { return !r.fixed; }).length, total = rows.reduce(function (s, r) { return s + r.n; }, 0);
     var tabs = '<div class="s4-bar"><span class="seg" role="tablist"><a role="tab" class="segb" href="#/ielts/error-log">Nghe</a><a role="tab" class="segb" href="#/ielts/error-log">Đọc</a><a role="tab" class="segb on" aria-selected="true" href="#/ielts/mistakes">Viết & Nói</a></span></div>';
-    return tabs + (rows.length ? '<p><b>' + rows.length + ' lỗi lặp</b> từ ' + total + ' chỗ sửa</p><div class="s4-list">' + rows.map(function (r) {
-      return '<div class="card s4-mrow"><div class="s4-tags">' + UI.chip(r.k, r.k === 'Viết' ? 'sk-w' : 'sk-s') + '<b>' + r.t + '</b>' + UI.chip(r.n + ' lần', 'mut') + '<span class="hint">lần gần nhất ' + r.d + '</span></div>' +
-        '<div><del>' + esc(r.a) + '</del> → <ins>' + esc(r.b) + '</ins></div>' + (r.g ? '<div><a class="chip ok" href="#/ielts/grammar">Bài ngữ pháp: ' + r.g + '</a></div>' : '') +
-        '<div>' + UI.btn('Luyện ngay', { kind: 'out', sm: true, href: r.g ? '#/ielts/grammar' : '#/ielts/' + (r.k === 'Viết' ? 'writing' : 'speaking') }) + '</div></div>';
-    }).join('') + '</div>' : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi' }), { cls: 's4-card' }));
+    return tabs + (rows.length ? '<p><b>' + open + ' lỗi chưa sửa</b> · ' + (rows.length - open) + ' đã sửa · ' + total + ' chỗ ghi nhận</p><div class="s4-list">' + rows.map(function (r, i) {
+      var sr = SRC[r.src] || ['Khác', 'mut'], body = r.b ? '<div><del>' + esc(r.a) + '</del> → <ins>' + esc(r.b) + '</ins></div>' : '<div>Từ: <b>' + esc(r.a) + '</b></div>';
+      if (r.text) body += '<p class="hint">' + esc(r.text) + (r.vi ? ' · ' + esc(r.vi) : '') + '</p>';
+      var expect = r.src === 'dictation' || r.src === 'shadow' ? r.a : r.b;
+      var prac = r.fixed ? '' : (typeable(r) ? '<div class="s4-mx"><input class="inp" data-mx="' + i + '" placeholder="' + (r.src === 'dictation' || r.src === 'shadow' ? 'Gõ lại từ đúng' : 'Viết lại cụm đúng') + '" aria-label="Luyện lại" autocomplete="off" autocapitalize="off" spellcheck="false">' + UI.btn('Kiểm tra', { kind: 'pri', sm: true, act: 's4:mx-check', data: { v: i } }) + '</div>' : UI.btn('Đánh dấu đã sửa', { kind: 'out', sm: true, act: 's4:mx-mark', data: { v: i } }));
+      return '<div class="card s4-mrow' + (r.fixed ? ' s4-fixed' : '') + '"><div class="s4-tags">' + UI.chip(sr[0], sr[1]) + '<b>' + esc(r.type) + '</b>' + UI.chip(r.n + ' lần', 'mut') + (r.fixed ? UI.chip('Đã sửa', 'ok') : '') + '<span class="hint">lần gần nhất ' + r.last.split('-').reverse().join('/') + '</span></div>' +
+        body + prac + '<div><a class="lnk" href="' + errLink(r) + '">Mở bài gốc</a></div></div>';
+    }).join('') + '</div>' : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi', desc: 'Làm một bài Viết, Nói, Chính tả hoặc Shadowing: lỗi sẽ hiện ở đây để luyện lại.', action: UI.btn('Làm bài Viết', { kind: 'pri', href: '#/ielts/writing' }) }), { cls: 's4-card' }));
+  }
+  function fixGroup(g) {
+    var st = A.store('real-errors'), all = st.get('list', []);
+    all.forEach(function (e) { if (g.ids.indexOf(e.key) >= 0) e.fixed = true; });
+    st.set('list', all);
+    var r = A.engine.progress.done('errfix', g.key, { xp: 5 }); A.toast(r.fresh ? '+5 XP' : 'Đã sửa', 'Lỗi đã được đánh dấu đã sửa'); A.render();
   }
   EP.s4Mistakes = function (api, q) { A = api; return mistakesBody(q || {}); };
 
@@ -1090,7 +1118,10 @@
       improvement: fb.fixes.map(function (f, i) { return { title: f.replace(/[;.].*$/, ''), detail: f, priority: i === 0 }; }).concat([{ title: 'Luyện thêm', detail: fb.tips[0] }]), answers: ans, issues: issues, vocab: vocabDist(all), rephrase: rephraseOf(all), tip: names[worst] };
   }
   function connOf(t) { var o = {}; ['and', 'because', 'but', 'so', 'however', 'for example'].forEach(function (w) { var m = String(t).match(new RegExp('\\b' + w + '\\b', 'gi')); if (m) o[w] = m.length; }); return o; }
-  EP.s4Real = { sentencesOf: sentencesOf, findIssues: findIssues, applyFixes: applyFixes };
+  EP.s4Real = { sentencesOf: sentencesOf, findIssues: findIssues, applyFixes: applyFixes,
+    // Cho Công cụ (S6): chấm bài dán vào / ghi âm giả lập bằng cùng bộ chấm; trả mã bài để mở /ielts/feedback/…
+    gradeWriting: function (label, task, text, rq) { A = EP.api(); var t = {}; t[task] = text; return submitWriting(label, [task], t, rq || ''); },
+    gradeSpeaking: function (label, part, question, sec, rq) { A = EP.api(); return submitSpeaking(label, [{ part: part, q: question, status: 'ok', sec: sec, text: fakeSpeech(question, part, sec) }], rq || ''); } };
   // ── Lưu bài + chấm ──
   function subs() { return store().get('subs', []); }
   function saveSubs(l) { store().set('subs', l); }
@@ -1181,6 +1212,13 @@
     if (a.indexOf('rw-') === 0) return rwAct(a, el);
     if (a.indexOf('imp-') === 0) return impAct(a, el);
     if (a === 'rlretry') { RL.err = false; return A.render(); }
+    if (a === 'mx-check' || a === 'mx-mark') {
+      var gs = errGroups(), gg = gs[+el.dataset.v]; if (!gg) return;
+      if (a === 'mx-mark') return fixGroup(gg);
+      var inp = el.closest('.s4-mrow').querySelector('input'), val = norm(inp ? inp.value : ''), want = norm(gg.src === 'dictation' || gg.src === 'shadow' ? gg.a : gg.b);
+      if (val && (gg.src === 'dictation' || gg.src === 'shadow' ? val === want : val.indexOf(want) >= 0)) return fixGroup(gg);
+      return A.toast('Chưa đúng', 'Thử lại, hoặc mở bài gốc để xem lại câu', 'err');
+    }
     if (a === 'kind') { u.gt = el.dataset.v === 'General'; return A.render(); }
     if (a === 'topic') { u.topic = el.dataset.v; return A.render(); }
     if (a === 'scope') { u.scope = u.scope || { 1: true, 2: true }; u.scope[el.dataset.k] = !u.scope[el.dataset.k]; return A.render(); }

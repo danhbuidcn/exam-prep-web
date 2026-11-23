@@ -235,6 +235,11 @@
     });
     st.set('list', all);
   }
+  function shFix(x, at, r) {   // nói đúng lại từ từng sai → "Đã sửa" trong Nhật ký lỗi
+    var st = A.store('real-errors'), all = st.get('list', []), ws = TR[at].t.split(/\s+/), ch = false;
+    ws.forEach(function (w, k) { if (r && r.st[k] !== 'ok') return; var key = (x ? x.id : '') + ':' + at + ':' + stripw(w); all.forEach(function (e) { if (e.key === key && !e.fixed) { e.fixed = true; ch = true; } }); });
+    if (ch) st.set('list', all);
+  }
   // Âm thanh thật: câu có mp3 → phát mp3; không có → trình duyệt đọc
   var SAUD = null, SDONE = null;
   function shStop() { if (SAUD) { SAUD.onended = null; try { SAUD.pause(); } catch (e) { /* bỏ qua */ } } try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } }
@@ -335,6 +340,8 @@
     sh.res[at] = grade(TR[at].t, tx[Math.min(t, tx.length) - 1]);
     if (sh.res[at].pct >= 50) { var pr = A.engine.progress.done('shadow', sh.id + ':' + at, { score: sh.res[at].pct, xp: 10 }); if (pr.fresh) A.toast('+10 XP', 'Câu đạt từ 50% lần đầu', 'award'); }
     if (sh.res[at].pct < 100) shLog(x0, at, sh.res[at]);
+    else shFix(x0, at);
+    shFix(x0, at, sh.res[at]);
     A.render();
   };
   ACTS['sh-word'] = function (el, ev) { ui.sh.word = el.dataset.v; A.render(); };
@@ -967,8 +974,17 @@
   INPUT['s6-essay'] = wcLive;
   INPUT['f-s6-sprompt'] = function (el) { var id = A.parse().parts[2], b = A.$('#s6-grade', A.frame); ui.tl.prompt[id] = el.value; if (b) b.disabled = el.value.trim().length < 10 || A.parse().q.quota === '0'; };
   ACTS['tl-grade'] = function (el) {
-    var x = tool(el.dataset.v); A.toast('Đang chấm bài…', 'Kết quả hiện như màn chấm trong Luyện đề');
-    setTimeout(function () { A.go(x.g === 's' ? '/ielts/feedback/speaking/g1' : '/ielts/feedback/writing/f1'); }, 600);
+    var x = tool(el.dataset.v), R = EP.s4Real;
+    if (!R) { A.toast('Đang chấm bài…'); return setTimeout(function () { A.go(x.g === 's' ? '/ielts/feedback/speaking/g1' : '/ielts/feedback/writing/f1'); }, 600); }
+    // Chấm thật: cùng bộ chấm với màn Viết/Nói (kết quả xác định theo bài), mở ở Nhận xét
+    if (x.g === 's') {
+      var qq = (ui.tl.prompt[x.id] || '').trim() || (x.part === 2 ? 'Describe a book you enjoyed reading.' : x.part === 3 ? 'How have reading habits changed in your country?' : 'What do you like most about your hometown?');
+      var sid = R.gradeSpeaking('Công cụ · ' + x.name, x.part || 1, qq, x.part === 2 ? 75 : 25);
+      A.toast('Đang chấm bài…'); return A.go('/ielts/feedback/speaking/rs-' + sid);
+    }
+    var essay = ui.tl.essay[x.id]; if (essay == null || wc(essay) < 100) return A.toast('Bài cần ít nhất 100 từ', null, 'err');
+    var wid = R.gradeWriting('Công cụ · ' + x.name, /wt2/.test(x.id) ? 2 : 1, essay);
+    A.toast('Đang chấm bài…'); A.go('/ielts/feedback/writing/r-' + wid);
   };
   ACTS['tl-mode'] = function (el) { ui.tl.mode = el.dataset.v; goHere({ mode: el.dataset.v }, ['rec', 'done', 'err']); };
   ACTS['tl-rec'] = function () { if (!ui.tl.rec) { ui.tl.rec = true; ui.tl.recorded = false; } else { ui.tl.rec = false; ui.tl.recorded = true; } goHere({}, ['rec', 'done']); };
