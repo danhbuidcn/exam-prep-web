@@ -11,8 +11,14 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
 - Giá trị phút/ngày lấy từ `user_settings` (xem plan [account](2026-11-23-code-sync-account.md) cho phần lưu; ở đây chỉ đọc).
 
 ## Plan
+- [x] Bước 1: đọc code, chốt cách làm (dưới đây)
+  - Phút/ngày nằm ở `ielts_profiles.minutes_per_day` (đọc qua `readProfile`), không phải `user_settings`.
+  - Đạt hôm nay = `streaks.last_day` = hôm nay theo múi giờ người dùng (`award_xp` cập nhật chuỗi mỗi lần xong mục) hoặc XP hôm nay > 0.
+  - Vòng: mockup chỉ có ở thanh trên < 1024 (`xpbar`: chuỗi · thanh XP/cấp · vòng); máy tính không có vòng, trạng thái ngày nằm ở thẻ Kế hoạch hôm nay ("Xong 1 mục bất kỳ là đạt hôm nay" / "Hôm nay đã đạt") và ô Chuỗi ngày. Dữ liệu đi cùng `GET /me/progress` (layout đã gọi), nên cập nhật cùng XP sau mỗi action có `revalidatePath`.
+  - Thông báo: mockup mới (2026-11-23) bỏ chuông, đặt ở khối tài khoản (số đỏ trên avatar, mục "Thông báo" đầu menu tài khoản, popover 4 mục mới nhất + "Xem tất cả"; sheet "Thêm" có ô Thông báo). Bảng `notifications` đã có (huy hiệu ghi vào đó) → không cần migration. Danh sách = thông báo dựng từ dữ liệu hôm nay (mục còn lại, từ đến hạn, chuỗi) + bài vừa xong (`xp_events`) + bảng `notifications`; nhóm Hôm nay / Hôm qua / Trước đó.
+  - Thống kê: web đã có 9 khối và 5 khoảng; lệch chính: "Giờ học / tuần" đọc bảng `plans` cũ (Đường học không ghi vào đó) → đổi thành "XP mỗi ngày/tuần/30 ngày" có vạch mục tiêu; Viết/Nói luôn rỗng; không có lỗi từng khối; dạng câu < 5 câu thiếu nhãn "ít dữ liệu".
 - [ ] core: `dailyGoalXp(minutes)` + trạng thái đạt hôm nay (theo múi giờ người dùng như `streak.ts`) + test
 - [ ] API + web: vòng mục tiêu trên thanh trên/Tổng quan, cập nhật sau khi xong mục
-- [ ] Thông báo: bảng + API + màn danh sách theo ngày, chuông, trạng thái rỗng/lỗi/trình duyệt chặn (đúng mockup)
+- [ ] Thông báo: API (`GET /me/notifications`, `POST /me/notifications/read`) + màn danh sách theo ngày, mục Thông báo ở khối tài khoản (thay chuông, theo mockup mới), trạng thái rỗng/lỗi/trình duyệt chặn
 - [ ] Thống kê: đối chiếu từng khối với mockup (Tuần/Tháng/6 tháng, khối lỗi, chưa có bài), sửa chỗ lệch
 - [ ] Chụp 390/1440 sáng so ảnh `s5-plan-stats-*`; `npm test`, `tsc`, `lint` xanh
