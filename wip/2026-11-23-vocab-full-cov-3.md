@@ -16,8 +16,12 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Ví dụ ở mức người học IELTS 6.0–7.5, tự nhiên.
 
 ## Plan
-- [ ] Đọc định dạng, phần `cov-3` của plan-v3, lô mẫu
+- [x] Đọc định dạng, phần `cov-3` của plan-v3, lô mẫu
+  - Kết quả: 111 nhóm chia 16 lô theo thứ tự plan (lô 01–15: 7 nhóm · 49 từ; lô 16: 6 nhóm · 42 từ). Brief `content/vocab/batches/cov-3-01..16.md` (IPA Wiktionary + bảng nhóm plan + luật gom lại trong lô). Gom lại chỉ trong cùng lô (7 nhóm liền kề) cho gọn, vẫn đúng luật "trong phạm vi phần".
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-3-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
+  - Mỗi lô do 1 agent con viết (8 lô chạy song song mỗi đợt), agent tự validate lô của mình rồi commit 2 file jsonl.
+  - [ ] cov-3-01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08
+  - [ ] cov-3-09 · [ ] 10 · [ ] 11 · [ ] 12 · [ ] 13 · [ ] 14 · [ ] 15 · [ ] 16
 - [ ] Tự đọc lại ngẫu nhiên 10%; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
 ## Kết quả
