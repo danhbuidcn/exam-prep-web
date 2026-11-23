@@ -25,7 +25,7 @@ const measure = () => {
   const cs = (el) => getComputedStyle(el);
   const fr = frame.getBoundingClientRect();
   const sc = frame.querySelector(".scroll");
-  const page = sc && sc.querySelector(":scope > .page, :scope > [class*='-page'], :scope > div");
+  const page = sc && ([...sc.children].find((c) => c.matches(".page, [class*='-page']")) || [...sc.children].find((c) => c.getBoundingClientRect().width > 2 && !c.matches(".gtabs, .subhead")));
   const h1 = frame.querySelector(".scroll h1, .exf h1");
   const exin = frame.querySelector(".ex-in");
   const out = { full: !sc, fontBody: cs(document.body).fontFamily, fontFrame: cs(frame).fontFamily };
@@ -34,11 +34,12 @@ const measure = () => {
   out.bgToken = (() => { const t = document.createElement("i"); t.style.background = "var(--background)"; frame.appendChild(t); const c = cs(t).backgroundColor; t.remove(); return c; })();
   out.fontPage = page ? cs(page).fontFamily : out.fontFrame;
   out.sizePage = page ? cs(page).fontSize : cs(frame).fontSize;
+  out.isPage = !!(page && page.classList.contains("page"));
   if (sc && page) {
     const a = sc.getBoundingClientRect(), p = page.getBoundingClientRect();
-    out.padL = Math.round(p.left - a.left); out.padR = Math.round(a.right - sc.clientLeft - p.right + 0);
+    out.padL = Math.round(p.left + parseFloat(cs(page).paddingLeft) - a.left); out.padR = Math.round(a.right - sc.clientLeft - p.right + 0);
     out.areaW = Math.round(a.width);
-    out.gutterL = out.padL; out.gutterR = Math.round(a.right - p.right);
+    out.gutterL = Math.round(p.left - a.left); out.gutterR = Math.round(a.right - p.right);
   }
   if (h1 && sc && sc.contains(h1) && h1.getBoundingClientRect().width > 2) {
     const a = sc.getBoundingClientRect(), r = h1.getBoundingClientRect();
@@ -96,12 +97,12 @@ try {
   }
   // Same page-title left edge and strip width across all in-app screens of one viewport/theme.
   for (const dev of Object.keys(devices)) for (const theme of ["light", "dark"]) {
-    const set = rows.filter((r) => r.dev === dev && r.theme === theme && r.m.padL != null && r.m.h1Left != null);
+    const set = rows.filter((r) => r.dev === dev && r.theme === theme && r.m.padL != null && r.m.isPage);
     if (!set.length) continue;
-    const counts = {}; set.forEach((r) => { counts[r.m.h1Left] = (counts[r.m.h1Left] || 0) + 1; });
+    const counts = {}; set.forEach((r) => { counts[r.m.padL] = (counts[r.m.padL] || 0) + 1; });
     const common = Number(Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]);
     for (const r of set) {
-      if (r.m.h1Left !== common) flag(r, `page-title left ${r.m.h1Left}px ≠ common ${common}px`);
+      if (r.m.padL !== common) flag(r, `page left edge ${r.m.padL}px ≠ common ${common}px`);
       const limit = gutterOf[dev] + 8;
       if (dev === "wide" || dev === "desktop") {
         // no big empty strips: area must be filled up to the shared max
