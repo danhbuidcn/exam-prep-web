@@ -1,5 +1,7 @@
 # Code đồng bộ: khảo sát → Đường học, mục tiêu ngày, Cài đặt
 
+Read /home/thuongbv/.claude-personal/plugins/cache/pstack-claude/pstack/0.9.151/skills/poteto-mode/worker.md before anything else (bộ pstack, owner yêu cầu 2026-11-23).
+
 Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Phụ thuộc: [road-tiers](2026-11-20-code-road-tiers.md) xong trước (cùng `packages/core/src/road/service.ts`).
 
 ## Input
