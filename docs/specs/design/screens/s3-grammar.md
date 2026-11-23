@@ -63,3 +63,20 @@ Tham số xem trước: `s=new` (người mới) · `state=loading|error` · `at
 
 - Nội dung bài thật (55 bài) và 3 cấp × 10 bài chính tả: để bước code/nội dung F8.
 - Tab "Bài học" (S6) và Shadowing, Phát âm (S6) chỉ là link; không vẽ ở đây.
+
+## Bản chạy thật (đợt mockup-real, 2026-11-23)
+
+Ngữ pháp chạy trên `demo/data/grammar.js` (4 tầng, 55 bài có nội dung; tầng Phát triển và Nâng cao mới có 1 + 1 bài, còn lại "Sắp có"). Chính tả (`/ielts/dictation`) và Lỗi sai vẫn là bản mẫu cũ.
+
+| Route | Việc |
+| --- | --- |
+| `#/ielts/grammar` | Bài kế tiếp · 4 tầng, thẻ chủ điểm có tiến độ thật |
+| `#/ielts/grammar/<tầng>/<chủ điểm>` | Danh sách bài + điểm đã làm |
+| `#/ielts/grammar/<tầng>/<chủ điểm>/<bài>` | Bài học (nội dung, ví dụ band cao) → "Luyện bài này" |
+| `…/practice` | 20–27 câu (nhận diện, điền từ, sửa lỗi, biến đổi), chấm ngay, giải thích VI sau mỗi câu, tổng kết |
+| `#/ielts/grammar/next` | Chuyển tới bài chưa làm đầu tiên (Đường học dùng) |
+| `#/ielts/grammar/check`, `/check/run`, `/check/result` | Tìm lỗ hổng: 1 câu mỗi chủ điểm của tầng, bản đồ chủ điểm vững / cần học |
+
+- Chấm câu tự nhập: bỏ hoa thường, dấu cuối câu, rút gọn (don't = do not); sai đúng 1 ký tự báo "gần đúng".
+- Xong bài: `progress.done('grammar_lesson')`, XP = điểm% ÷ 4 (tối thiểu 5); làm lại không cộng lần 2. Xong Tìm lỗ hổng: +15 XP (`grammar_check`).
+- Luồng kiểm: [demo-flow-grammar.mjs](../../../../tools/demo-flow-grammar.mjs) trả lời đúng cả 20 câu bằng đáp án trong dữ liệu; ảnh `screenshots/flow-grammar-*`.

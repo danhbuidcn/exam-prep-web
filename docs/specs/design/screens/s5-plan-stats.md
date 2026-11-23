@@ -109,3 +109,13 @@ Bản tối: thay `light` bằng `dark`.
 7. Dạng danh sách đổi sang theo ngày (mẫu tuần F6): 7 ô T2–CN, ngày tới chỉ xem trước, ngày qua không ghi "bỏ lỡ"; thẻ bước của chặng vẫn ở dưới.
 8. Màn Kiểm tra mốc trong demo là bản rút gọn (`/ielts/plan/milestone/1/run`); bản thật dùng Chế độ thi S2 (`/ielts/exam`).
 9. Tổng quan (`s5-plan-stats`) đổi mục mẫu Bước 1, 24, 25 cho khớp đường (không còn Nghe Section/Articles ở Nền tảng); chụp lại 7 màn Tổng quan.
+
+## Bản chạy thật (đợt mockup-real, 2026-11-23)
+
+Mặc định (URL không có `s=`) Tổng quan, Thông báo và Thống kê đọc `A.engine` + Đường học `live`, không còn số cứng. Kịch bản `s=new|mid|done|stepdone` giữ để chụp ảnh các trạng thái mẫu.
+
+- **Tổng quan:** thẻ "Kế hoạch hôm nay" = các mục của Bước hiện tại trên đường (tick theo `progress`); số từ đến hạn từ `srs`; chuỗi, "đã đạt hôm nay", ngày/thứ, số ngày đến kỳ thi (khảo sát) tính từ engine.
+- **Thông báo:** dựng từ việc còn lại hôm nay, từ đến hạn, chuỗi và các bài vừa xong.
+- **Thống kê:** Hoạt động (ngày có học, tuần này, lịch nhiệt 12 tuần) · Band (từ khảo sát hoặc bài chấm band kind `reading|listening|writing|speaking`) · Band theo thời gian (chỉ khi có bài chấm band) · Bài đã làm theo loại + XP · XP theo ngày/tuần/30 ngày · Từ vựng theo 5 hộp · Tiến độ Đường học · Bài gần đây. Chưa có dữ liệu thì hiện trạng thái rỗng.
+- Band mục tiêu lấy từ khảo sát (`target`). "Cập nhật lộ trình" sau Kiểm tra đầu vào ghi mục `diag` đã xong.
+- Luồng kiểm: [demo-flow-plan-stats.mjs](../../../../tools/demo-flow-plan-stats.mjs); ảnh `screenshots/flow-plan-stats-*`.

@@ -46,3 +46,10 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 - ✅ `app:logout` (menu Tài khoản, sheet "Thêm") đã đổi thành `go('/login')` (2026-11-19).
 - EN cho khảo sát và văn bản pháp lý: không làm ở mockup; dịch đủ khi code (xem [README](../README.md)).
 - Toast huy hiệu / lên cấp (F3): [huy hiệu](../demo/index.html#/ielts/dashboard?s1t=badge) · [lên cấp](../demo/index.html#/ielts/dashboard?s1t=level) (màn 51–52, thêm 2026-11-19).
+
+## Bản chạy thật (đợt mockup-real, 2026-11-23)
+
+- Câu trả lời khảo sát quyết định điểm bắt đầu của Đường học: band hiện tại tự khai (`survey.current`) → chặng đầu: không nhớ / dưới 4.0 → 1 · 4.0 → 3 · 4.5 → 7 · 5.0 → 13 · 5.5 → 21 · 6.0 → 29 · từ 6.5 → 38. Chặng trước điểm bắt đầu tính là đã qua.
+- Phút mỗi ngày (khảo sát hoặc Cài đặt, 15–240) → mục tiêu hôm nay = phút ÷ 3 XP (tối thiểu 5); vòng mục tiêu ở thanh trên đổi theo ngay sau khi lưu.
+- Màn "Lộ trình sẵn sàng" dùng tên và band mục tiêu của khảo sát.
+- Luồng kiểm: [demo-flow-account.mjs](../../../../tools/demo-flow-account.mjs); ảnh `screenshots/flow-account-*`.

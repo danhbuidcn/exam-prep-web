@@ -65,3 +65,20 @@ Từ Đường học: `…/review?kind=new|review&from=road&node=…` → phiên
 - Phiên ôn mới chỉ có Nhận diện + Vận dụng bằng trắc nghiệm; Thẻ lật, Gõ từ, Đặt câu của [F3](../../sprint-3/F3-srs-session.md) chưa vẽ lại.
 - Bản EN của chữ trên màn: chưa thêm vào `DATA.EN`.
 - Nhãn nút trên Đường học vẫn là "Học 10 từ mới" (nằm trong `road.js`): đổi thành "Học nhóm từ" khi nối thật.
+
+## Bản chạy thật (đợt mockup-real, 2026-11-23)
+
+Trang chính, học nhóm, ôn và thư viện chạy trên dữ liệu thật `demo/data/vocab.js` (165 nhóm: A2 55 · B1 106 · B2 4; 1277 mục từ) và bộ máy `A.engine` (tiến độ, XP, ôn lặp lại). Nhóm mẫu cũ (`/group/pend-hang`, `/root/pend`, tab "Từ của tôi") vẫn còn để xem.
+
+| Route | Việc |
+| --- | --- |
+| `#/ielts/vocab` | Hôm nay (ôn + nhóm kế tiếp) · tab Nhóm từ (lọc cấp, loại) · Ôn tập (5 hộp) · Thư viện (tìm toàn bộ mục từ) |
+| `#/ielts/vocab/g/<slug>?step=…` | Học 1 nhóm: mở đầu → đoạn văn → thẻ từ → phân biệt → điền / chọn câu / dạng từ / nhớ lại / nghe gõ → xong |
+| `#/ielts/vocab/review?kind=review` | Ôn bằng câu ngữ cảnh theo `srs.due` (tối đa 12 thẻ), đúng → hộp cao hơn, sai → hộp 1 |
+| `#/ielts/vocab/review?kind=new` | Chuyển tới nhóm chưa học đầu tiên (Đường học dùng) |
+| `#/ielts/vocab/w/<lemma:pos>` | Mục từ đầy đủ + hộp ôn hiện tại |
+
+- Xong nhóm: +25 XP một lần (`progress.done('vocab_group')`); từ đúng vào hộp 2 (ôn sau 1 ngày), từ sai ở hộp 1 (ôn ngay). Học lại không cộng XP lần 2.
+- Ôn xong: `progress.done('vocab_review')`, XP = 5 + 2 × số thẻ (tối đa 25). Không có từ tới hạn → màn rỗng + nút về Lộ trình (mục vẫn tính xong).
+- Từ Đường học (`?from=road&node=`): nút cuối là `r:finish`.
+- Luồng kiểm bằng trình duyệt: [demo-flow-vocab.mjs](../../../../tools/demo-flow-vocab.mjs); ảnh `screenshots/flow-vocab-*`.
