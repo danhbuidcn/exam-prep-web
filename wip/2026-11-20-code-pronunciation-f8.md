@@ -32,7 +32,19 @@ Owner (2026-11-20): code luôn sau mockup. Spec + mockup đã chốt: [F8](../do
   - Kết quả: `apps/web/src/components/pronunciation/` ([path-view.tsx](../apps/web/src/components/pronunciation/path-view.tsx) dùng lại class `road.css` + màu `--pron`, [lesson.tsx](../apps/web/src/components/pronunciation/lesson.tsx) thẻ luật → bài tập → kết quả, [items.tsx](../apps/web/src/components/pronunciation/items.tsx) 13 dạng, [pron.css](../apps/web/src/components/pronunciation/pron.css), [actions.ts](../apps/web/src/components/pronunciation/actions.ts)); route `/ielts/pronunciation`, `/ielts/pronunciation/step/[code]` (`next` → bước hiện tại, giữ `from=road&node`; xong đạt → `RoadFinish`), `/ielts/pronunciation/sounds[?family=]`; chữ ở [i18n-s6/pronunciation.ts](../apps/web/src/lib/i18n-s6/pronunciation.ts). Không sửa `components/road/*`, nav đã có tab Phát âm. E2E [e2e-pron.mjs](../apps/web/scripts/e2e-pron.mjs): 1440 sáng 52 ✓, 390 sáng 51 ✓, 768 tối 52 ✓; so ảnh mockup 01/05/43 khớp.
 - [x] Nội dung + audio chặng 0 đủ bước (mẫu cho 2 mục nội dung sau)
   - Kết quả: nội dung chặng 0 đã đủ 7 bước / 58 câu từ bước 1. Thêm [gen-pronunciation-audio.py](../content/scripts/gen-pronunciation-audio.py) + [scripts/gen-pronunciation-audio.sh](../scripts/gen-pronunciation-audio.sh) (Kokoro `bf_emma`, Docker; `say_ipa` → đổi IPA Anh sang bộ âm Kokoro rồi đọc theo âm) → 57 mp3 (460 KB) trong `content/seed/pronunciation-audio/`; `check-pronunciation.mjs --audio` 0 lỗi; seed local `57 uploaded, 0 missing`, URL audio trả 200. Đường đọc từ IPA chạy được (read /red/, /riːd/, record n/v, tear…), nhưng máy không có whisper nên chưa nghe kiểm tự động.
-- [ ] e2e + ảnh `docs/reviews/2026-11-20-pronunciation-f8/`; `npm test`, `tsc`, `lint` xanh; tự review, sửa Critical/Important
+- [x] e2e + ảnh `docs/reviews/2026-11-20-pronunciation-f8/`; `npm test`, `tsc`, `lint` xanh; tự review, sửa Critical/Important
+  - Kết quả: e2e 6 cỡ (390/768/1440 × sáng/tối) xanh, 54–55 kiểm tra mỗi cỡ, 66 ảnh trong [docs/reviews/2026-11-20-pronunciation-f8/](../docs/reviews/2026-11-20-pronunciation-f8/); `npm test` xanh (web 33 file/306 test, có [items.test.tsx](../apps/web/src/components/pronunciation/items.test.tsx)); `tsc` web/api/core sạch; lint 0 lỗi (4 cảnh báo cũ ở `apps/mobile`). Tự review: [2026-11-20-pronunciation-f8.md](../docs/reviews/2026-11-20-pronunciation-f8.md), không có Critical/Important.
+
+### Kết quả
+- **Đã đổi:** web F8 đủ 3 màn (lộ trình, bài 13 dạng, Bảng 44 âm), nối Đường học qua `step/next?from=road&node=…` + `RoadFinish`; script audio Kokoro + 57 mp3 chặng 0; e2e + ảnh + unit test web.
+- **Tự quyết:**
+  - Bảng 44 âm chưa có "Đã luyện x/44", thẻ "Âm cần luyện" và trang âm/trang luyện: chưa có dữ liệu luyện F3, làm cùng F3 (đúng plan).
+  - Chặng chưa có nội dung hiện đủ số bước dự kiến, khoá, banner "Sắp có · n bước"; bấm → toast "Chặng này đang được soạn".
+  - Câu nghe không có audio thì ẩn nút nghe (không dùng giọng trình duyệt, vì có thể lộ đáp án và sai với chặng 4).
+  - Đọc to dùng lại bộ ghi S4 (`use-recorder.ts`), tự dừng sau 5 giây im lặng.
+  - Audio từ `say_ipa`: đổi IPA Anh sang bộ âm Kokoro (eɪ→A, əʊ→Q, r→ɹ, tʃ→ʧ…) rồi đọc bằng `is_phonemes`.
+  - DB Cá nhân local đã bị dựng lại (mất 3 bảng phát âm): chạy lại migration `20261120100001` bằng psql trong container.
+- **Còn lại:** nghe kiểm audio từ phiên âm (chặng 4) khi viết nội dung; máy chưa có whisper nên câu Đọc to chưa được chấm thật ở local (không tính điểm, không phạt). Nội dung chặng 1–7 thuộc 2 mục sau.
 
 ## Mục: Nội dung chặng 1–3
 Phụ thuộc: Code F8

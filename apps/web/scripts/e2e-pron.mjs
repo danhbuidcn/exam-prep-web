@@ -157,6 +157,7 @@ try {
   ok((await page.getByTestId("pn-step-s0-1").getAttribute("data-state")) === "done", "step 1 done");
   ok((await page.getByTestId("pn-step-s0-2").getAttribute("data-state")) === "current", "step 2 current");
   if (width >= 1024) ok(await visible(page.getByTestId("pn-mistakes").getByText("1 từ · ôn ở bước Ôn tập đầu chặng sau")), "mistake log card");
+  await page.waitForTimeout(2000); // the opened step's "arrive" animation starts after 1.1 s
   await shot("09-path-after");
 
   // ── Unit picker and a unit without content ──────────────────────────────────
