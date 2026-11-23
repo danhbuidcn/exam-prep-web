@@ -13,8 +13,8 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
 
 ## Plan
 - [x] Bước 0 (worker): đọc code, chốt phạm vi, dựng khung chung (i18n-s6, s6-routes, export core) → phạm vi ở mục dưới; khung: `apps/web/src/lib/i18n-s6/<tính năng>.ts`, `apps/api/src/s6-<tính năng>-routes.ts`, `packages/core/src/s6/<tính năng>/`; tsc 3 gói xanh
-- [ ] Shadowing: lộ trình + bài + chấm (theo mockup), nối Nghe & Nói
-- [ ] Bài học (`lessons`): danh sách + bài theo dạng đề (`qtype/lesson` đã thuộc road-tiers — dùng chung, không làm lại)
+- [x] Shadowing: lộ trình + bài + chấm (theo mockup), nối Nghe & Nói → `/ielts/shadowing` (tab Nghe & Nói), `/ielts/shadowing/[id]`, `/toeic/shadowing`; bài = 30 bài chính tả (audio từng câu + bản dịch, loại "Truyện") + đề Nói Part 1/2/3 (giọng trình duyệt), như bản mockup chạy thật; chấm ở server `scoreShadowSentence` (whisper qua `/ielts/speaking/transcribe`), test `score.test.ts` 7/7; tra từ + Lưu từ dùng API từ vựng S3; `awardXpOnce` nay tự kiểm trùng (index unique DB chỉ phủ loại S3/S4)
+- [x] Bài học (`lessons`): danh sách + bài theo dạng đề (`qtype/lesson` đã thuộc road-tiers — dùng chung, không làm lại) → `/ielts/lessons` (6 tab, `?criterion=`, Tiếp tục), `/ielts/lessons/[code]` chat toàn màn + Dàn bài + tổng kết +30 XP (`lesson_done`); 7 bài tĩnh trong `packages/core/src/s6/lessons/`; chấm `grade.ts` có test; bài mở gọi AI `lesson_check` (`POST /ielts/lessons/check`)
 - [ ] Trợ lý / Kho mẫu / Công cụ: làm theo phạm vi owner chốt; phần chưa làm giữ `ComingSoon`
 - [ ] Đối chiếu Impromptu và phản hồi Viết/Nói với mockup, sửa lệch
 - [ ] Chụp 390/1440 sáng so ảnh `s6-*`; `npm test`, `tsc`, `lint` xanh
