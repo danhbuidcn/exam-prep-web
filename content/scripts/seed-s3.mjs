@@ -1,4 +1,4 @@
-// Loads S3 content into the Content project: words, decks, grammar, dictation, collocations, phrasal verbs, ideas.
+// Loads S3 content into the content tables: words, decks, grammar, dictation, collocations, phrasal verbs, ideas.
 // Ids are derived from stable names (uuid from sha1), so a rerun updates rows instead of adding new ones.
 // Usage: node content/scripts/seed-s3.mjs [--cloud] [--only words,decks,grammar,dictation,extras]
 import { createHash } from "node:crypto";
@@ -20,9 +20,9 @@ const onlyArg = process.argv.includes("--only") ? process.argv[process.argv.inde
 const run = (part) => !onlyArg || onlyArg.includes(part);
 const urlName = cloud ? "CLOUD_SUPABASE_URL" : "NEXT_PUBLIC_SUPABASE_URL";
 const keyName = cloud ? "CLOUD_SUPABASE_SERVICE_ROLE_KEY" : "SUPABASE_SERVICE_ROLE_KEY";
-const url = env[`${urlName}`];
-const key = env[`${keyName}`];
-if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} in apps/web/.env.local`);
+const url = process.env[urlName] ?? env[urlName];
+const key = process.env[keyName] ?? env[keyName];
+if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} (environment or apps/web/.env.local)`);
 const db = createClient(url, key, { auth: { persistSession: false } });
 
 /** Stable uuid (v5-style layout) from a name. */

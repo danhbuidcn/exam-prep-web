@@ -1,4 +1,4 @@
-// Loads S4 content into the Content project: Writing prompts (2 per test), Speaking prompts (tests + Impromptu).
+// Loads S4 content into the content tables: Writing prompts (2 per test), Speaking prompts (tests + Impromptu).
 // Ids are derived from stable keys, so a rerun updates rows instead of adding new ones.
 // Usage: node content/scripts/seed-s4.mjs [--cloud]   (env file: apps/web/.env.local, or ENV_FILE=/path)
 import { createHash } from "node:crypto";
@@ -19,9 +19,9 @@ const env = Object.fromEntries(
 const cloud = process.argv.includes("--cloud");
 const urlName = cloud ? "CLOUD_SUPABASE_URL" : "NEXT_PUBLIC_SUPABASE_URL";
 const keyName = cloud ? "CLOUD_SUPABASE_SERVICE_ROLE_KEY" : "SUPABASE_SERVICE_ROLE_KEY";
-const url = env[`${urlName}`];
-const key = env[`${keyName}`];
-if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} in ${envFile}`);
+const url = process.env[urlName] ?? env[urlName];
+const key = process.env[keyName] ?? env[keyName];
+if (!url || !key) throw new Error(`Missing ${urlName} / ${keyName} (environment or ${envFile})`);
 const db = createClient(url, key, { auth: { persistSession: false } });
 
 /** Stable uuid (v5-style layout) from a name (same as seed-s3.mjs). */

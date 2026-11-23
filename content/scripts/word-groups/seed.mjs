@@ -1,4 +1,4 @@
-// Loads word-group batches into the Content DB: words.entry + words.ipa_uk, word_groups (incl. v2 fields) and word_roots.
+// Loads word-group batches into the content tables: words.entry + words.ipa_uk, word_groups (incl. v2 fields) and word_roots.
 // Runs the validator first and stops on any error. Words must already exist (content/scripts/seed-s3.mjs --only words).
 // Usage: node content/scripts/word-groups/seed.mjs [--cloud]
 // Keys: NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (CLOUD_SUPABASE_URL / CLOUD_SUPABASE_SERVICE_ROLE_KEY with --cloud) from the environment or apps/web/.env.local.
