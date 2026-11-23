@@ -18,6 +18,7 @@ describe("XP table", () => {
       toeic_writing: 50,
       toeic_correct: 10,
       dictation_sentence: 10,
+      lesson_done: 30,
     });
   });
 });

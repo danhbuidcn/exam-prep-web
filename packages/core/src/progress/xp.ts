@@ -12,7 +12,8 @@ export type XpKind =
   | "shadow_sentence"
   | "toeic_writing"
   | "toeic_correct"
-  | "dictation_sentence";
+  | "dictation_sentence"
+  | "lesson_done";
 
 export const XP: Record<XpKind, number> = {
   listening_drill: 10,
@@ -29,6 +30,7 @@ export const XP: Record<XpKind, number> = {
   toeic_writing: 50,
   toeic_correct: 10,
   dictation_sentence: 10,
+  lesson_done: 30,
 };
 
 const MAX_LEVEL = 99;
