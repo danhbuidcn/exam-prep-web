@@ -11,6 +11,13 @@ Owner (2026-11-23): xem [plan 1](2026-11-23-mockup-real-engine.md).
 - Mục tiêu: người bấm thử trải qua đúng vòng học thật: mở app → Đường học (nút sáng) → làm mục → điểm/XP → quay về, mục tick, mở mục/Bước tiếp, chuỗi ngày đổi; sang ngày mai → từ tới hạn ôn xuất hiện.
 - File được sửa: `screens/{road,s5-plan-stats,s5-tiers,s3-vocab,s3-grammar,s1-account}.js` + css cùng tên + `data/` nếu cần thêm trường (báo plan 2).
 
+### Thiết kế đã chốt (worker, sau khi đọc code)
+- Đường học thêm kịch bản `live` (mặc định khi URL không có `s=`); các kịch bản `s=new|mid|…` giữ nguyên để chụp ảnh. `live`: mục xong = `A.engine.progress.isDone('road', <id mục>)`; chặng hiện tại = chặng đầu tiên còn mục chưa xong, tính từ chặng bắt đầu (suy ra từ band tự khai trong khảo sát `s1-account:survey.current`); chuỗi/hôm nay đọc từ engine.
+- `r:finish` ghi `progress.done('road', node)` rồi về đường (`just=node`). Phân hệ nào đã tự cộng XP (từ vựng, ngữ pháp) thì node không cộng thêm; mục chưa thật (Đọc/Nghe/Viết… của plan 4/5) cộng XP mặc định theo loại.
+- Móc nối: `EP.real = { <kind>: function(A) → path }` để phân hệ đăng ký đường dẫn bài thật cho 1 loại mục (vocab_new, vocab_review, grammar, grammar_check).
+- Từ vựng thật: nhóm từ `data/vocab.js` (165 nhóm) học qua `/ielts/vocab/g/<slug>`; ôn qua `/ielts/vocab/review` theo `srs.due`. Ngữ pháp thật: `/ielts/grammar/real/<tầng>/<chủ điểm>/<bài>` (bài học → luyện → kết quả) từ `data/grammar.js`.
+- Tổng quan/Thống kê/Lộ trình đọc `engine` + `EP.road.live()`; Cài đặt phút/ngày → `engine.DAILY_XP_GOAL`.
+
 ## Plan
 - [ ] Đường học: dựng đường từ kết quả khảo sát đầu vào thật của người dùng (tầng + band dự đoán) theo [F11](../docs/specs/sprint-5/F11-road.md); mục mở/khoá theo `progress`; xong mục từ màn bất kỳ → quay về đường, tick, mở tiếp; xong hết mục → mở Bước sau; mục tiêu ngày = xong 1 mục
 - [ ] Từ vựng: danh sách nhóm thật (cả số lượng thật của a2→b2), học nhóm 6–8 từ có đoạn ngữ cảnh, ôn bằng câu ngữ cảnh theo `srs.due`, trả lời đúng/sai đổi hộp, kết quả phiên cộng XP; tìm từ trong toàn bộ từ điển
