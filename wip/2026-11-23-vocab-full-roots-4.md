@@ -6,6 +6,11 @@ Phụ thuộc: 2026-11-23-vocab-full-scope.md
 ## Input
 Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ để đạt 7.0". Plan này viết nội dung cho **phần `roots-4`** trong `content/seed/vocab/roots/plan-full.jsonl` (do worker scope tạo).
 
+## Phạm vi đã chốt (từ worker scope)
+- **31 nhóm gốc · 206 từ**, của 60 gốc trong `plan-full.jsonl` (các dòng có `"part": "roots-4"`); danh sách nhóm: phần `roots-4` của [plan-v3](../content/vocab/batches/plan-v3.md). Ước lượng ≈ 5 lô × 50 từ.
+- Dòng gốc đã viết sẵn trong `plan-full.jsonl` (nghĩa, từ nguyên, bảng từ, tiền tố/hậu tố): **không viết lại dòng gốc**; chỉ viết nhóm + mục từ. 17 dòng `kind: prefix` và 11 dòng `kind: suffix` của phần này là bảng tham khảo (không có nhóm), không cần viết gì.
+- `check-plan.mjs content/vocab/batches/plan-v3.md` xanh; không từ nào trùng nhóm khác.
+
 ## Context
 - Đọc [word-groups-format.md](../content/seed/vocab/word-groups-format.md) và 10 nhóm mẫu `content/seed/vocab/*/pilot-*.jsonl` (mẫu -pend-/-pens-). Mỗi gốc: dòng trong `roots/roots-4.jsonl` (nghĩa gốc, dạng đổi, từ nguyên ghi rõ phần chỉ là mẹo nhớ, bảng tiền tố/hậu tố đi kèm) + các nhóm `type: root` (6–8 từ/nhóm; gốc > 8 từ chia nhiều nhóm) trong `groups/roots-4-NN.jsonl`, `entries/roots-4-NN.jsonl`.
 - Mọi từ trong nhóm gốc: `parts` + `why_vi` đủ, phần gốc trùng 1 trong `forms` của gốc; bài luyện có "đoán nghĩa từ cấu tạo".

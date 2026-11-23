@@ -1,10 +1,15 @@
-# Từ vựng đầy đủ (phủ từ còn thiếu, phần 1/4)
+# Từ vựng đầy đủ (phủ từ còn thiếu, phần 1/5)
 
 Nhánh: content/vocab-full
 Phụ thuộc: 2026-11-23-vocab-full-scope.md
 
 ## Input
 Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viết nội dung cho **phần `cov-1`** trong `content/vocab/batches/plan-v3.md` (do worker scope tạo): các nhóm còn thiếu để mọi từ cần cho band 7.0 đều có mục từ đầy đủ.
+
+## Phạm vi đã chốt (từ worker scope)
+- Có **5 phần** `cov-1`…`cov-5` (4 phần sẽ vượt giới hạn 120 nhóm/phần). Phần này: **112 nhóm · 782 từ** (98 nhóm chủ đề/họ từ cấp A2 trở lên, 14 nhóm `phrasal`/`linking` loại `collocation`). Ước lượng ≈ 16 lô × 50 từ.
+- Nhóm xếp theo cấp rồi theo chữ cái, nên tên nhóm dạng `<cấp>-general-<từ đầu>-to-<từ cuối>`: mỗi nhóm là các từ liền kề, nhiều nhóm sẽ không có chủ đề chung. Cho phép **gom lại trong phạm vi phần này** (đổi nhóm giữa các nhóm của chính phần này, mỗi từ vẫn đúng 1 nhóm, 6–8 từ/nhóm, không từ nào ra ngoài hay thêm vào, đổi tên slug theo chủ đề mới) để nhóm có chủ đề/họ từ thật; ghi các thay đổi vào Kết quả. Từ cùng lemma khác từ loại nằm ở nhóm khác nhau (check-plan bắt trùng lemma trong 1 nhóm).
+- Loại nhóm hợp lệ chỉ có `root|topic|family|collocation|synonym` (xem validate.mjs); `phrasal` và `linking` dùng `collocation`.
 
 ## Context
 - Định dạng v2: [word-groups-format.md](../content/seed/vocab/word-groups-format.md); mẫu chất lượng: lô thử `content/seed/vocab/*/pilot-*.jsonl` + đợt 1. Giải thích kiểu learner's dictionary (nghĩa, cách dùng, ví dụ, vì sao ra nghĩa), học theo nhóm 6–8 từ có đoạn ngữ cảnh, ôn bằng câu ngữ cảnh.
