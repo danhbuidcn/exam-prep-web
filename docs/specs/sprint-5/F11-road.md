@@ -5,8 +5,8 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 ## Mục tiêu
 
 - Đường = chuỗi **Bước**, không gắn ngày. 1 Bước = nhiều mục (như bài trong 1 unit Duolingo). Owner 2026-11-18.
-- Xong **hết** mục của Bước hiện tại mới mở Bước sau. Trong 1 Bước làm mục nào trước cũng được.
-- Mục tiêu ngày: xong **1 mục** bất kỳ = đạt hôm nay (chuỗi ngày +1). Không phạt ngày không học, không có "bỏ lỡ".
+- Xong **mục bắt buộc** (mục đầu tiên) của Bước hiện tại là mở Bước sau; mục bổ sung làm lúc nào cũng được (2026-11-23, thay "xong hết mục").
+- Mục tiêu ngày: xong **mục bắt buộc** = đạt hôm nay (chuỗi ngày +1). Không phạt ngày không học, không có "bỏ lỡ".
 - Tiến độ theo số mục đã xong, không theo lịch.
 
 ## Vào app
@@ -25,25 +25,30 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan` (thay nội dung cũ của F
 
 - Tầng → màu: Tiền IELTS `skill-l` · Nền tảng `primary` · Định dạng `skill-r` · Chính xác `exam` (không dùng đỏ `skill-s`: trông như lỗi). Chặng chưa mở: dải `muted`.
 - Mở trang → tự cuộn tới Bước hiện tại. Chặng quá khứ: mọi bước ✓, bấm xem/làm lại. Chặng tương lai: mọi bước khoá (xem trước).
-- Theo Duolingo: Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson. 1 Chặng = 1 chủ đề = 10 Bước: 8 bước học (3–4 mục, ~45–65 phút) + Ôn tập + Kiểm tra chặng. 46 chặng; Mốc 1–4 sau chặng 12, 28, 37, 46. Tầng: 1–2 Tiền IELTS · 3–12 Nền tảng · 13–28 Định dạng · 29–46 Chính xác.
+- Theo Duolingo: Mốc ≈ Section, Chặng ≈ Unit, Bước ≈ level, Mục ≈ lesson. 1 Chặng = 1 chủ đề = 10 Bước: 8 bước học + Ôn tập + Kiểm tra chặng. **36 chặng = 360 ngày + 4 ngày Kiểm tra mốc = 364 ngày** (2026-11-23, thay 46 chặng); Mốc 1–4 sau chặng 14, 26, 31, 36. Tầng: 1–4 Tiền IELTS · 5–14 Nền tảng · 15–26 Định dạng · 27–36 Chính xác. Nội dung từng ngày: [curriculum.json](../../../content/road/curriculum.json), bản đọc [road-7-0-by-day.md](road-7-0-by-day.md).
+- Mỗi Bước (= 1 ngày) có **≤ 3 mục, tổng ~45 phút (40–50)**. Mục đầu tiên là **việc bắt buộc** của ngày (nhãn "Bắt buộc"); mục còn lại là bổ sung. Xong mục bắt buộc là đạt chuỗi ngày và mở Bước sau; mục bổ sung không khoá Bước sau (owner 2026-11-23: "mở app là biết hôm nay làm gì", thay luật "xong hết mục mới mở").
 - Nội dung từng tầng: mục **Nội dung theo tầng** bên dưới (theo [nghiên cứu 0 → 7.0](research/ielts-0-to-7-roadmaps.md), owner 2026-11-20).
 - Người mới chưa làm F2: Bước 1 có thêm mục "Kiểm tra đầu vào" (gợi ý đầu tiên) + nút "Bỏ qua kiểm tra đầu vào".
 - Không dùng emoji: lửa, cúp là icon.
 
 ## Nội dung theo tầng
 
-| Tầng | Chặng | Có | Không có |
-| --- | --- | --- | --- |
-| Tiền IELTS | 1–2 | từ mới + ôn · ngữ pháp A1–A2 · Phát âm F8 chặng 0–3 (mỗi bước 1 mục) · chép chính tả · nghe/đọc dễ · Nói P1 ngắn | dạng đề IELTS, chấm band |
-| Nền tảng | 3–12 | từ mới + ôn · 1 chủ đề ngữ pháp/chặng (bảng dưới) · Phát âm F8 chặng 4–7 (2 bước 1 mục, tới khi xong F8) · chép chính tả · nghe/đọc theo cấp · Nói P1 + AI · Viết câu (3–7) → Viết đoạn (8–12) | Viết Task 1/2 đủ bài, passage/section dạng đề IELTS |
-| Định dạng | 13–28 | mỗi chặng 1 **dạng đề chính** (bảng dưới): bài học dạng đó → luyện dạng đó → Kiểm tra chặng trộn dạng đã học · Viết Task 1/2 đủ bài · Nói P1–3 | đề tính giờ đủ 4 kỹ năng |
-| Chính xác | 29–46 | đề tính giờ · dồn Viết/Nói (2 kỹ năng hay kéo điểm từ 6.0) · nhật ký lỗi | |
+Bản 2026-11-23 (thay bảng 46 chặng). Mỗi ô "Bước học" = mẫu 1 ngày: **mục bắt buộc** · bổ sung · bổ sung (phút). Sinh bằng `node content/road/build.mjs`, kiểm bằng `node content/road/validate.mjs`.
 
-- **Ngữ pháp Nền tảng** (chặng 3 → 12): từ loại + vị trí trong câu · thì đơn (hiện tại, quá khứ, tương lai) · thì tiếp diễn · thì hoàn thành · so sánh · liên từ + câu ghép · mệnh đề quan hệ · bị động · câu điều kiện · câu phức (mệnh đề danh từ, trạng ngữ).
-- **Dạng đề chính Định dạng** (chặng 13 → 28): Nghe Form/Note completion · Đọc True/False/Not Given · Nghe Multiple choice · Đọc Matching headings · Nghe Map/Plan labelling · Đọc Sentence/Summary completion · Nghe Matching · Đọc Multiple choice · Nghe Sentence completion · Đọc Yes/No/Not Given · Nghe Table/Flow-chart · Đọc Matching information · Đọc Table/Flow-chart/Diagram · Đọc Short answer · 2 chặng trộn (Nghe, Đọc).
+| Tầng | Chặng · ngày | Bước học (8 ngày/chặng) | Ôn tập (bước 9) | Kiểm tra chặng (bước 10) | Không có |
+| --- | --- | --- | --- | --- | --- |
+| Tiền IELTS | 1–4 · ngày 1–40 | **Phát âm F8** chặng 0–3, mỗi ngày 1 bước (12) · ngữ pháp A1–A2, 1 bài (20) · 1 nhóm từ mới + ôn (12). Bước 8: nghe/đọc dễ thay ngữ pháp | **ôn từ cả chặng** · ôn ngữ pháp · chép chính tả A1 | **kiểm tra nền tảng** · Nói P1 ngắn | dạng đề IELTS, chấm band |
+| Nền tảng | 5–14 · ngày 41–140 | 4 ngày **ngữ pháp** (20) + Phát âm F8 chặng 4–7 (12; hết F8 → Shadowing) · 2 ngày **Viết câu** (5–9) / **Viết đoạn** (10–14) + chép chính tả · 1 ngày **nghe theo cấp** + Nói P1 · 1 ngày **đọc theo cấp** + Nói P1; mọi ngày 2 nhóm từ mới + ôn (15) | **ôn ngữ pháp** · ôn từ cả chặng · Shadowing | **kiểm tra nền tảng** · ôn từ | Viết Task 1/2 đủ bài, passage/section dạng đề |
+| Định dạng | 15–26 · ngày 141–260 | ngày 1 **bài học dạng đề chính** · 4 ngày **luyện dạng đó** · 1 ngày luyện kỹ năng kia · **Viết Task 1** · **Viết Task 2** (40) · Nói P1–3 3 lần · ngữ pháp 2 lần · chép chính tả/Shadowing; mọi ngày 2 nhóm từ (ngày Task 2: 1 nhóm) | **luyện trộn dạng đã học** · ôn từ · nhật ký lỗi | **kiểm tra chặng** trộn dạng đã học · ôn từ | đề tính giờ đủ 4 kỹ năng |
+| Chính xác | 27–36 · ngày 261–360 | 2 ngày **Viết Task 2** (40) · 1 ngày **Viết Task 1** · 2 ngày **passage tính giờ** · 2 ngày **section tính giờ** · 1 ngày **Nói P2–3** + nâng cấp diễn đạt · nhật ký lỗi; mọi ngày 1–2 nhóm từ | **nhật ký lỗi** · ôn từ · viết lại bài cũ | **kiểm tra chặng** (chặng lẻ: 1 passage + 2 section; chặng chẵn: Viết Task 2) | |
+
+- **Ngữ pháp Nền tảng** (chặng 5 → 14, mỗi chặng 4 bài): từ loại + vị trí · thì đơn · thì tiếp diễn · thì hoàn thành · so sánh + từ hạn định · liên từ + câu ghép · mệnh đề quan hệ + dạng động từ · bị động · câu điều kiện + động từ khuyết thiếu · câu phức. Tiền IELTS học hết 28 bài A1–A2 (to be → so sánh).
+- **Dạng đề chính Định dạng** (chặng 15 → 26): Nghe điền ghi chú/phiếu · Đọc True/False/Not Given · Nghe chọn đáp án · Đọc chọn tiêu đề đoạn · Nghe bản đồ/sơ đồ · Đọc hoàn thành câu/tóm tắt · Nghe nối thông tin · Đọc chọn đáp án · Nghe hoàn thành câu/bảng · Đọc Yes/No/Not Given · Đọc tìm đoạn có thông tin · Đọc bảng/sơ đồ/trả lời ngắn. Bỏ 2 chặng trộn riêng: Ôn tập và Kiểm tra mỗi chặng đã trộn dạng đã học; gộp 4 dạng nhỏ thành 2 chặng.
 - Viết Task 1/Task 2 ở Định dạng xoay vòng dạng biểu đồ và dạng bài luận theo Mastery ([F7](F7-mastery.md)).
+- **Từ vựng**: ngày học có mục nhóm từ mới; trong mục có phần ôn nhóm đã học 1, 3, 7, 16 ngày trước (hộp Leitner). Nhóm chọn theo cấp (A2 → C1), ưu tiên chủ đề của chặng và từ có trong AWL/đề thật; từ gốc học trước từ phái sinh (vd. `able` trước `unable`).
+- **Kiểm tra mốc** = nút cúp sau bước 10 của chặng 14, 26, 31, 36: 1 ngày thi thử đủ 4 kỹ năng (2 giờ 45, không theo luật 45 phút).
 
-## Kiểm tra mốc (cúp sau chặng 12, 28, 37, 46)
+## Kiểm tra mốc (cúp sau chặng 14, 26, 31, 36)
 
 - Đạt khi đủ cả 3: band tổng ≥ đích · mỗi kỹ năng ≥ đích − 0.5 · số từ đã thuộc (thẻ FSRS ở trạng thái Review) ≥ mức dưới.
 
