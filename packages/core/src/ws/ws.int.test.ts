@@ -71,6 +71,12 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     expect(subs![1].ai_job_id).toBeNull();
     await expect(submitWriting(ca, attemptId, { texts: {}, elapsedSeconds: 1 })).rejects.toThrow();
     expect(await xpOf(a.id, "writing_submit")).toBe(20);
+
+    // A retake of the same test pays no XP a second time.
+    const retake = await startWriting(ca, { testId: test.id, tasks: [1, 2] });
+    expect(retake.attemptId).not.toBe(attemptId);
+    expect((await submitWriting(ca, retake.attemptId, { texts: { 1: words(10), 2: words(10) }, elapsedSeconds: 10 })).xp).toBe(0);
+    expect(await xpOf(a.id, "writing_submit")).toBe(20);
   });
 
   it("Task 2 with 130 words gets a job; result: own overall band, word count, quotes in text; mistakes count once per piece", async () => {
@@ -155,6 +161,12 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     await expect(speakingResult(cb, attemptId)).rejects.toThrow();
     const { data: files } = await admin().storage.from("speaking-audio").list(`${a.id}/${attemptId}`);
     expect(files?.map((f) => f.name)).toEqual(["0.webm"]);
+    expect(await xpOf(a.id, "speaking_submit")).toBe(20);
+
+    // A retake of the same test and parts pays no XP a second time.
+    const retake = await startSpeaking(ca, { testId: test.id, parts: [1] });
+    expect(retake.attemptId).not.toBe(attemptId);
+    expect((await finishSpeaking(ca, retake.attemptId)).xp).toBe(0);
     expect(await xpOf(a.id, "speaking_submit")).toBe(20);
   });
 

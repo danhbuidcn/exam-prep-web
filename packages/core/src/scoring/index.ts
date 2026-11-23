@@ -87,8 +87,3 @@ export function gradeQuestion(q: GradableQuestion, given: string | string[] | un
   if (q.wordLimit !== undefined && text.split(" ").length > q.wordLimit) return 0;
   return q.answers.some((accepted) => accepted.map(normalize).includes(text)) ? 1 : 0;
 }
-
-/** XP per attempt: drill L 10, R 15; full L 40, R 55. */
-export function xpForAttempt(skill: Skill, scope: "drill" | "full"): number {
-  return scope === "full" ? (skill === "listening" ? 40 : 55) : skill === "listening" ? 10 : 15;
-}

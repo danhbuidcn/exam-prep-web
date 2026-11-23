@@ -2,8 +2,8 @@ import type { AttemptAnswers, TestQuestion } from "@exam-prep/shared";
 import { getTestById, type TestRow } from "../content/tests-repo";
 import { contentDb } from "../content/client";
 import { ensureContentExists } from "../content/ensure-exists";
-import { awardXp } from "../progress/service";
-import type { XpKind } from "../progress/xp";
+import { awardXpOnce, testXpRef } from "../progress/service";
+import { XP, type XpKind } from "../progress/xp";
 import { bandForRawScore, cefrForBand, describeBand, type BandWord, type Cefr, type ReadingModule, type Skill } from "../scoring";
 import { gradeAttempt, type PartResult, type QuestionResult } from "../scoring/grade-test";
 import { advanceExam } from "./exam";
@@ -185,8 +185,8 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
   let xp = 0;
   if (!pending) {
     const kind = `${skill}_${full ? "full" : "drill"}` as XpKind;
-    await awardXp(ctx, kind, id);
-    xp = full ? (skill === "listening" ? 40 : 55) : skill === "listening" ? 10 : 15;
+    // A retake of the same test (or the same parts of it) pays nothing.
+    if (await awardXpOnce(ctx, kind, testXpRef(attempt.test_ref!, full ? [] : attempt.parts))) xp = XP[kind];
   }
   return {
     attemptId: id,

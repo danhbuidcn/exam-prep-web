@@ -20,8 +20,25 @@ async function getStreak({ db: client, userId }: UserContext) {
   return data ?? { current: 0, longest: 0, last_day: null };
 }
 
-/** Like `awardXp`, but a repeated (kind, ref) pays nothing. Returns false when the event already existed. */
+/** Ref that makes a test pay XP once, whatever the attempt: the whole test, or one set of parts of it. */
+export function testXpRef(testRef: string, parts: readonly number[] = []): string {
+  return parts.length ? `test:${testRef}#${[...parts].sort((a, b) => a - b).join("")}` : `test:${testRef}`;
+}
+
+/**
+ * Like `awardXp`, but a repeated (kind, ref) pays nothing. Returns false when the event already existed.
+ * The lookup covers every kind; the unique index (S3/S4 kinds) also stops two concurrent calls (23505).
+ */
 export async function awardXpOnce(ctx: UserContext, kind: XpKind, ref: string, amount?: number): Promise<boolean> {
+  const { data: paid, error } = await ctx.db
+    .from("xp_events")
+    .select("id")
+    .eq("user_id", ctx.userId)
+    .eq("kind", kind)
+    .eq("ref", ref)
+    .limit(1);
+  if (error) throw error;
+  if (paid?.length) return false;
   try {
     await awardXp(ctx, kind, ref, amount);
     return true;

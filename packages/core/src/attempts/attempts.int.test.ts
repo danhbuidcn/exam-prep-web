@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers, TestBody } from "@exam-prep/shared";
 import { hasContentDb } from "../content/client";
 import { getTestById } from "../content/tests-repo";
+import { testXpRef } from "../progress/service";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import {
   discardAttempt,
@@ -73,7 +74,7 @@ describe.skipIf(!hasSupabase || !hasContentDb)("attempts service", () => {
     const res = await submitAttempt(ctx(a), att.id, correctAnswers(body), 1200);
     expect(res).toMatchObject({ rawScore: 40, maxScore: 40, band: 9, bandIsFloor: false, bandPending: false, cefr: "C2", xp: 40 });
     expect(res.parts.map((p) => p.score)).toEqual([10, 10, 10, 10]);
-    const events = await a.client.from("xp_events").select("kind, amount").eq("ref", att.id);
+    const events = await a.client.from("xp_events").select("kind, amount").eq("ref", testXpRef(LISTENING_ID));
     expect(events.data).toEqual([{ kind: "listening_full", amount: 40 }]);
     await expect(submitAttempt(ctx(a), att.id, correctAnswers(body), 1)).rejects.toThrow(/already submitted|not found/i);
   });
@@ -82,7 +83,7 @@ describe.skipIf(!hasSupabase || !hasContentDb)("attempts service", () => {
     const att = await startAttempt(ctx(a), { testId: LISTENING_ID, mode: "practice" });
     const res = await submitAttempt(ctx(a), att.id, correctAnswers(body, undefined, 10), 1000);
     expect(res).toMatchObject({ rawScore: 30, band: null, bandPending: true, xp: 0 });
-    expect((await a.client.from("xp_events").select("id").eq("ref", att.id)).data).toEqual([]);
+    expect((await a.client.from("xp_events").select("id").eq("kind", "listening_full")).data).toHaveLength(1);
   });
 
   it("a part drill gives x/N, no band, drill XP; the first full attempt of a fresh user gets a band", async () => {
@@ -91,6 +92,15 @@ describe.skipIf(!hasSupabase || !hasContentDb)("attempts service", () => {
     const res = await submitAttempt(ctx(b), drill.id, correctAnswers(body, [1], 4), 300);
     expect(res).toMatchObject({ rawScore: 6, maxScore: 10, band: null, xp: 10 });
     expect(res.parts).toHaveLength(1);
+  });
+
+  it("a retake of the same drill parts pays no XP; other parts of the same test still pay", async () => {
+    const again = await startAttempt(ctx(b), { testId: LISTENING_ID, mode: "drill", parts: [1], feedback: "end" });
+    expect((await submitAttempt(ctx(b), again.id, correctAnswers(body, [1]), 300)).xp).toBe(0);
+    const other = await startAttempt(ctx(b), { testId: LISTENING_ID, mode: "drill", parts: [2], feedback: "end" });
+    expect((await submitAttempt(ctx(b), other.id, correctAnswers(body, [2]), 300)).xp).toBe(10);
+    const events = await b.client.from("xp_events").select("ref").eq("kind", "listening_drill").order("ref");
+    expect(events.data).toEqual([{ ref: testXpRef(LISTENING_ID, [1]) }, { ref: testXpRef(LISTENING_ID, [2]) }]);
   });
 
   it("reading general: 30/40 → band 6.0; academic 30/40 → 7.0", async () => {

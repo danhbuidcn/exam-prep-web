@@ -2,7 +2,7 @@
 import { enqueue, runPending } from "../ai/jobs";
 import { db } from "../db/admin";
 import { ConflictError, NotFoundError } from "../errors";
-import { awardXpOnce } from "../progress/service";
+import { awardXpOnce, testXpRef } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { gradeSpeaking, PROMPT_VERSION, type GradeSpeakingInput, type SpeakingResult } from "./ai-handlers";
 import { finalizeSpeaking, mistakeTypes } from "./finalize";
@@ -195,7 +195,9 @@ export async function finishSpeaking(ctx: UserContext, attemptId: string) {
   check(await ctx.db.from("speaking_attempts").update({ status: "submitted", submitted_at: new Date().toISOString() }).eq("id", attemptId));
   const fresh = await readAttempt(ctx, attemptId);
   await enqueueIfReady(ctx, fresh.attempt, fresh.answers);
-  const xp = (await awardXpOnce(ctx, "speaking_submit", attemptId)) ? 20 : 0;
+  // Impromptu topics are one-offs (ref = attempt); a test retake with the same parts pays nothing.
+  const ref = attempt.kind === "test" && attempt.test_ref ? testXpRef(attempt.test_ref, attempt.parts) : attemptId;
+  const xp = (await awardXpOnce(ctx, "speaking_submit", ref)) ? 20 : 0;
   return { attemptId, xp };
 }
 

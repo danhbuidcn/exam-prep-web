@@ -1,7 +1,7 @@
 // S4 F1–F3: Writing tests, drafts, submit, grading result.
 import { enqueue, runPending } from "../ai/jobs";
 import { ConflictError, NotFoundError } from "../errors";
-import { awardXpOnce } from "../progress/service";
+import { awardXpOnce, testXpRef } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { gradeWriting, PROMPT_VERSION, type GradeWritingInput, type WritingResult } from "./ai-handlers";
 import { finalizeWriting, mistakeTypes } from "./finalize";
@@ -134,7 +134,7 @@ export async function submitWriting(ctx: UserContext, attemptId: string, input: 
     out.push({ task: sub.task, status, wordCount: words });
   }
   check(await ctx.db.from("writing_attempts").update({ status: "submitted", submitted_at: now, time_spent_seconds: input.elapsedSeconds }).eq("id", attemptId));
-  const xp = (await awardXpOnce(ctx, "writing_submit", attemptId)) ? 20 : 0;
+  const xp = (await awardXpOnce(ctx, "writing_submit", testXpRef(attempt.test_ref, attempt.tasks))) ? 20 : 0;
   return { attemptId, xp, tasks: out };
 }
 

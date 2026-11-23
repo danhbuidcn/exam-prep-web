@@ -8,7 +8,6 @@ import {
   roundBand,
   speakingBand,
   writingBand,
-  xpForAttempt,
 } from "./index";
 
 describe("roundBand", () => {
@@ -117,14 +116,5 @@ describe("gradeQuestion", () => {
     expect(gradeQuestion(q, ["A", "C"])).toBe(0);
     expect(gradeQuestion(q, [])).toBe(0);
     expect(gradeQuestion(q, ["B", "B"])).toBe(1);
-  });
-});
-
-describe("xpForAttempt", () => {
-  it("matches the F4 table", () => {
-    expect(xpForAttempt("listening", "drill")).toBe(10);
-    expect(xpForAttempt("reading", "drill")).toBe(15);
-    expect(xpForAttempt("listening", "full")).toBe(40);
-    expect(xpForAttempt("reading", "full")).toBe(55);
   });
 });
