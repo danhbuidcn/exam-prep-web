@@ -18,7 +18,9 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
 ## Plan
-- [ ] Đọc phần `roots-3` của plan-full, định dạng, lô mẫu
+- [x] Đọc phần `roots-3` của plan-full, định dạng, lô mẫu
+  - Kết quả: 30 nhóm/210 từ, dòng gốc đã có trong `plan-full.jsonl` (không cần `roots/roots-3.jsonl`). `validate.mjs` bắt **mọi** từ của nhóm gốc có phần gốc nằm trong `forms`; 10 từ không viết được: appease, prior, priority, saint, assault, execute, spouse, contagious, orient, orientation → thêm dạng chữ (đúng từ nguyên) vào `forms` của 8 gốc trong `plan-full.jsonl` + `spec/roots.txt`: orig+`ori`, pac+`peas`, prim+`pri`, sacr+`saint`, sult+`sault`, sequ+`ecut`, spons+`spous`, tact+`tag` (commit 467ce6c; không chạy lại `build-plan-full.mjs` vì nó viết lại plan-v3).
+  - Chia lô: 01 = nhóm 1–6 (43 từ) · 02 = 7–12 (42) · 03 = 13–19 (48) · 04 = 20–25 (39) · 05 = 26–30 (38).
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-3-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
