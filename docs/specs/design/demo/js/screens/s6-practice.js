@@ -575,7 +575,7 @@
       if (m.fail === 'quota') fail = '<div class="s6-fail" role="alert">' + ic('clock', 16) + '<span>Hết lượt AI hôm nay — gửi lại sau 0h</span>' + btn('Gửi lại', { kind: 'out', sm: true, icon: 'refresh', act: 's6:tt-resend', data: { i: i } }) + '</div>';
       return '<div class="s6-msg u"><div class="s6-b">' + fmt(m.text) + '</div>' + fail + '</div>';
     }
-    var h = '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">' + fmt(m.text) + (m.stopped ? ' <em class="hint">(đã dừng)</em>' : '') + '</div>';
+    var h = '<div class="s6-msg t nb"><div class="s6-bw"><div class="s6-b">' + fmt(m.text) + (m.stopped ? ' <em class="hint">(đã dừng)</em>' : '') + '</div>';
     if (!m.stopped) {
       h += '<div class="s6-tb">' + A.ui.iconBtn('check', 'Hữu ích', { act: 's6:tt-fb', data: { i: i, v: 'up' }, on: m.fb === 'up', size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') +
         A.ui.iconBtn('x', 'Chưa hữu ích', { act: 's6:tt-fb', data: { i: i, v: 'down' }, on: m.fb === 'down', size: 16 }).replace('class="ibtn', 'class="ibtn s6-sm') +
@@ -591,7 +591,7 @@
       h = '<div class="s6-empty"><span class="s6-av big">' + ic('Gia sư AI', 28) + '</span><h2>Chào ' + esc(A.S.user.name) + '! Mình là gia sư IELTS của bạn.</h2><p class="desc">Mục tiêu: band 7.0 · còn 42 ngày</p><div class="s6-chips c">' + TSUG.map(function (s) { return '<button type="button" class="s6-sg" data-act="s6:tt-sug" data-v="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div></div>';
     } else {
       ms.forEach(function (m, i) { h += msgHtml(m, i, i === ms.length - 1 && !tt.busy); });
-      if (tt.busy) h += '<div class="s6-msg t"><span class="s6-av">' + ic('Gia sư AI', 18) + '</span><div class="s6-bw"><div class="s6-b">Mình đang xem lại các lỗi gần đây của bạn<span class="s6-caret"></span></div></div></div>';
+      if (tt.busy) h += '<div class="s6-msg t nb"><div class="s6-bw"><div class="s6-b">Mình đang xem lại các lỗi gần đây của bạn<span class="s6-caret"></span></div></div></div>';
       var last = ms[ms.length - 1];
       if (tt.mode === 'err' && last && last.fail === 'err') h += '<div class="s6-fail err" role="alert">' + ic('alert', 16) + '<span>Chưa trả lời được. Thử lại — lượt AI chưa bị trừ.</span>' + btn('Thử lại', { kind: 'out', sm: true, icon: 'refresh', act: 's6:tt-resend' }) + '</div>';
     }
