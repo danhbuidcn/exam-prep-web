@@ -18,7 +18,7 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/writing`, `/toeic/writing/<promptS
 - Q8 150–299 từ → "Dưới 300 từ, điểm có thể thấp", vẫn nộp được.
 - Q1–5 thiếu từ bắt buộc → "Câu chưa có từ 'X'", vẫn nộp được.
 - 1 lần nộp (5 câu Q1–5, hoặc 1 email, hoặc 1 luận) = 1 job `toeic_grade_writing`. Thi cả bài = 1 job cho 8 câu.
-- Server kẹp điểm trong thang. Tổng 0–200 chỉ khi đủ 8 câu ([scoring.md](design/scoring.md)).
+- Server kẹp điểm trong thang. Tổng 0–200 chỉ khi đủ 8 câu ([scoring.md](../design/toeic-scoring.md)).
 - Lưu trước, chấm sau. Hết lượt → "Bài đã lưu, sẽ được chấm khi có lượt (ngày mai)". 5 lần lỗi → "Chấm lỗi" + Chấm lại.
 - Chấm xong → +50 XP (`toeic_writing`).
 

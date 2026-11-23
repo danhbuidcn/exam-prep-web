@@ -59,7 +59,7 @@ flowchart TD
 ## Thiết kế
 
 - Màn hình: [design/screens.md](design/screens.md) · mockup bấm được [demo chung](../design/demo/index.html) ([mục lục màn](../design/screens.md); demo cũ `design/demo` thay bởi `docs/specs/design/demo`, chưa xoá)
-- Danh sách dài: [Xem thêm](../sprint-2/design/components.md#xem-thêm)
+- Danh sách dài: [Xem thêm](../design/components.md#xem-thêm)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Bạn chuẩn bị

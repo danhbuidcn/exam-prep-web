@@ -65,7 +65,7 @@ flowchart TD
 
 ## Thiết kế
 
-- [Quy đổi điểm](design/scoring.md)
+- [Quy đổi điểm](../design/toeic-scoring.md)
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
 
 ## Xong khi (DoD)

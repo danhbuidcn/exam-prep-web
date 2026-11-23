@@ -1,6 +1,6 @@
 # JSON kết quả chấm — Sprint 4
 
-Thuộc: [Sprint 4](../index.md). Trường chung: [ai.md](../../architecture/ai.md). Schema zod: `lib/ai/handlers/`.
+Thuộc: [Sprint 4](../sprint-4/index.md). Trường chung: [ai.md](../architecture/ai.md). Schema zod: `lib/ai/handlers/`.
 
 - Band: 0–9, bước 0.5.
 - `criterion`: Viết `task · coherence · lexical · grammar`; Nói `fluency · lexical · grammar · pronunciation`.

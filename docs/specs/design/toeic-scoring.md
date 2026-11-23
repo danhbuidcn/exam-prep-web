@@ -1,6 +1,6 @@
 # Quy đổi điểm TOEIC
 
-Thuộc: [Sprint 7](../index.md). Code: `web/src/lib/scoring/toeic.ts`. Mọi điểm quy đổi đều ghi "ước lượng".
+Thuộc: [Sprint 7](../sprint-7/index.md). Code: `web/src/lib/scoring/toeic.ts`. Mọi điểm quy đổi đều ghi "ước lượng".
 
 | Hàm | Công thức |
 | --- | --- |

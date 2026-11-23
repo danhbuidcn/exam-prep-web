@@ -33,7 +33,7 @@ Thuộc: [Sprint 7](index.md). Route: `/toeic/onboarding`, `/toeic/placement`.
 | Nghe 12 | P1 2 · P2 4 · P3 3 · P4 3 |
 | Đọc 13 | P5 6 · P6 4 · P7 3 |
 
-- Điểm: Nghe = `toeicSectionScore(đúng, 12)`, Đọc = `toeicSectionScore(đúng, 13)` ([scoring.md](design/scoring.md)).
+- Điểm: Nghe = `toeicSectionScore(đúng, 12)`, Đọc = `toeicSectionScore(đúng, 13)` ([scoring.md](../design/toeic-scoring.md)).
 - Lưu lượt `diagnostic`. Bỏ giữa chừng → không lưu, lần sau làm lại.
 
 ## Luồng

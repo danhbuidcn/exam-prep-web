@@ -1,6 +1,6 @@
 # Nhóm từ — lô `pilot-a2`, `pilot-b1`
 
-Sinh bởi `node content/scripts/word-groups/print-group.mjs --batch pilot-a2,pilot-b1` từ `content/seed/vocab/`; không sửa tay. Định dạng: [word-groups-format.md](../../../../content/seed/vocab/word-groups-format.md).
+Sinh bởi `node content/scripts/word-groups/print-group.mjs --batch pilot-a2,pilot-b1` từ `content/seed/vocab/`; không sửa tay. Định dạng: [word-groups-format.md](../../../content/seed/vocab/word-groups-format.md).
 
 1. [Bad weather — Thời tiết xấu](#a2-environment-bad-weather) · A2 · environment · 7 từ
 2. [A trip abroad — Chuyến đi nước ngoài](#a2-travel-a-trip-abroad) · A2 · travel · 8 từ

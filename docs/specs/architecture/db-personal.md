@@ -378,7 +378,7 @@ Từ người học đã lưu.
 
 ### `feedback`
 
-Kết quả chấm. Cấu trúc `result`: [ai-result.md](../sprint-4/design/ai-result.md).
+Kết quả chấm. Cấu trúc `result`: [ai-result.md](../design/ai-result.md).
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
