@@ -101,10 +101,13 @@ export function validate({ entries, groups, roots = [], words: table, only }) {
     if (!/^[a-z]+$/.test(r.id ?? "")) say(`id must be lower-case letters`);
     if (rootById.has(r.id)) say(`duplicate root id`);
     rootById.set(r.id, r);
-    if (!/^-[a-z]+-$/.test(r.form ?? "")) say(`form must look like -pend-`);
+    // kind "prefix" (un-) and "suffix" (-ness) rows are reference tables without groups; a root (default) looks like -pend-.
+    const formRe = r.kind === "prefix" ? /^[a-z]+-$/ : r.kind === "suffix" ? /^-[a-z]+$/ : /^-[a-z]+-$/;
+    if (r.kind !== undefined && !["root", "prefix", "suffix"].includes(r.kind)) say(`kind must be root, prefix or suffix`);
+    if (!formRe.test(r.form ?? "")) say(`form must look like ${r.kind === "prefix" ? "un-" : r.kind === "suffix" ? "-ness" : "-pend-"}`);
     if (typeof r.alt !== "string" || (r.alt !== "" && !/^-[a-z]+-$/.test(r.alt))) say(`alt must be "" or look like -pens-`);
     if (!Array.isArray(r.forms) || r.forms.length < 1 || !r.forms.every((f) => /^[a-z]+$/.test(f))) say(`forms must be a list of lower-case spellings`);
-    else if (!r.forms.includes(r.form.replace(/-/g, "")) || (r.alt && !r.forms.includes(r.alt.replace(/-/g, "")))) say(`forms must include the spellings of form and alt`);
+    else if ((r.kind !== "prefix" && r.kind !== "suffix" && !r.forms.includes(r.form.replace(/-/g, ""))) || (r.alt && !r.forms.includes(r.alt.replace(/-/g, "")))) say(`forms must include the spellings of form and alt`);
     if (!hasVietnamese(r.meaning_vi) || !isText(r.meaning_vi)) say(`meaning_vi missing or not Vietnamese`);
     if (!CEFR_ORDER.includes(r.cefr)) say(`cefr "${r.cefr}" invalid`);
     if (!isText(r.origin_note_vi) || !hasVietnamese(r.origin_note_vi)) say(`origin_note_vi missing or not Vietnamese`);

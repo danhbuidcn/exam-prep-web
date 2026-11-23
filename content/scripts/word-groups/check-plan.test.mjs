@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadWordsTable } from "./lib.mjs";
-import { checkPlan, defaultPlan, parsePlan, pilotWords } from "./check-plan.mjs";
+import { checkPlan, defaultPlan, earlierWords, parsePlan, pilotWords } from "./check-plan.mjs";
 
 const table = new Map(["rain:noun:A1", "wet:adjective:A2", "cloud:noun:B1", "storm:noun:A2", "wind:noun:A2", "snow:noun:A1", "ice:noun:A2", "fog:noun:A2"].map((s) => {
   const [word, pos, cefr] = s.split(":");
@@ -49,4 +49,10 @@ test("the real plan-v2.md is clean and every part of the first release has 50 gr
   assert.deepEqual(errors, []);
   for (const part of ["a2", "b1a", "b1b", "b2"]) assert.equal(stats.byPart[part], 50, part);
   for (const type of ["root", "topic", "family", "collocation", "synonym"]) assert.ok(stats.byType[type] > 0, type);
+});
+
+test("plan-v3 reuses no word of plan-v2 or of a written group", () => {
+  const { errors, stats } = checkPlan(parsePlan(readFileSync("content/vocab/batches/plan-v3.md", "utf8")), loadWordsTable(), { usedElsewhere: earlierWords() });
+  assert.deepEqual(errors, []);
+  assert.ok(stats.groups > 0);
 });

@@ -1,0 +1,241 @@
+# id|spellings (first = form, second = alt, rest only in forms)|meaning_vi|origin|words (lemmas; every pos found in the words table is used)
+aud|aud,audi|nghe|Latin: audire = nghe|audience audible audio audition auditorium audit auditory inaudible audiovisual
+ann|ann,enn|năm|Latin: annus = năm|annual annually anniversary biennial centennial millennium perennial bicentennial annuity
+aqu|aqu,aqua|nước|Latin: aqua = nước|aquarium aquatic aqueduct aquaculture aquifer aqualung
+arch|arch,archi|đứng đầu · cai trị|Hy Lạp: arkhein = cai trị, đứng đầu|monarch monarchy anarchy hierarchy patriarch architect architecture archbishop oligarchy matriarch
+art|art,arti|kỹ năng · nghệ thuật|Latin: ars (artis) = kỹ năng, nghệ thuật|art artist artistic artificial artisan article artifact artefact skilful
+astr|astr,aster,stell|sao|Hy Lạp: astron = sao; Latin: stella = sao|astronomy astronomer astronaut asterisk disaster astrology astrologer constellation stellar
+auth|auth,aut|tác giả · quyền|Latin: auctor = người tạo ra, người có quyền|author authority authorize authorise authentic authoritarian authorship authorities
+ben|ben,bon|tốt|Latin: bene = tốt; bonus = tốt|benefit beneficial benefactor benevolent benign bonus bonanza beneficiary
+bio|bio|sự sống|Hy Lạp: bios = đời sống|biology biological biologist biography biodiversity antibiotic biosphere biotechnology autobiography biochemistry
+cap|capt,cap|nắm · bắt|Latin: capere (captum) = nắm lấy|capture captive captivity caption captivate capable capacity capability incapable
+capit|capit,cap|đầu|Latin: caput (capitis) = cái đầu|capital capitalism capitalist captain decapitate chapter capitalize chief
+cess|cess,ceed|đi · bước tới|Latin: cedere (cessum) = đi|process access success necessary excess recess accessible successful procession accessory
+chron|chron|thời gian|Hy Lạp: khronos = thời gian|chronic chronology chronicle synchronize synchronise chronological anachronism chronometer
+cide|cide,cis|giết · cắt|Latin: caedere (-cidere) = giết, cắt|suicide pesticide genocide homicide insecticide herbicide decide decision precise
+circ|circ,cir|vòng tròn|Latin: circus = vòng tròn|circle circular circuit circulate circulation circus circumstance circumference circumvent semicircle
+civ|civ,cit|công dân · thành phố|Latin: civis = công dân|civil civilian civilization civilisation citizen citizenship civic civilised civilized city
+claim|claim,clam|kêu · hô|Latin: clamare = kêu to|claim exclaim proclaim reclaim disclaim acclaim clamour exclamation proclamation declaim
+clud|clud,clus,clos|đóng|Latin: claudere (clausum) = đóng|include exclude conclude conclusion exclusive inclusive seclude closure disclose enclose
+cogn|cogn,gno,not|biết|Latin: cognoscere = biết; Hy Lạp: gignoskein = biết|recognize recognise recognition cognitive incognito ignore ignorance ignorant notion notice notify notable denote
+cord|cord,cor|trái tim|Latin: cor (cordis) = trái tim|cordial accord according record discord courage encourage encouragement discourage cordially
+corp|corp,corpor|thân thể · tập thể|Latin: corpus = thân thể|corporation corporate corpse corps incorporate corporal incorporated corporeal
+cosm|cosm|vũ trụ · trật tự|Hy Lạp: kosmos = trật tự, vũ trụ|cosmos cosmetic cosmopolitan microcosm cosmic cosmology cosmetics cosmonaut
+crat|crat,crac|cai trị · quyền lực|Hy Lạp: kratos = sức mạnh, quyền lực|democracy democrat democratic bureaucracy bureaucrat autocracy aristocracy technocrat theocracy
+cred|cred|tin|Latin: credere = tin|credit credible incredible credentials creed discredit credibility incredibly accredit
+cur|cur|chăm sóc|Latin: cura = sự chăm sóc|cure curious curiosity accurate accuracy secure security curator procure manicure
+curr|curr,curs,cours|chạy|Latin: currere (cursum) = chạy|current currently currency curriculum cursor occur recur excursion course discourse concurrent
+cycl|cycl|vòng tròn · bánh xe|Hy Lạp: kyklos = vòng tròn|cycle bicycle recycle recycling cyclist cyclone motorcycle tricycle unicycle cyclic
+dem|dem|dân chúng|Hy Lạp: demos = dân chúng|democracy epidemic demographic pandemic endemic demography demagogue democratic
+dent|dent,dont|răng|Latin: dens (dentis) = răng|dental dentist denture orthodontist trident indent dentistry
+dom|dom,domin|nhà · làm chủ|Latin: domus = nhà; dominus = chủ|domestic dome domicile dominate dominant domain domination predominant dominion
+don|don,dat,dos|cho|Latin: donare = cho; dare (datum) = cho|donate donation donor data date pardon condone antidote dose
+dur|dur|cứng · lâu dài|Latin: durus = cứng; durare = kéo dài|during duration durable endure endurance enduring obdurate duress
+dyn|dyn,dynam|sức mạnh|Hy Lạp: dynamis = sức mạnh|dynamic dynamics dynamite dynasty dynamo dynamism aerodynamic
+equ|equ,equi|bằng nhau|Latin: aequus = bằng nhau|equal equality equation equator equivalent equity equilibrium adequate inadequate unequal equally
+err|err|đi lạc · sai|Latin: errare = lang thang, sai|error erroneous erratic aberration erroneously err
+fam|fam|tiếng tăm · nói|Latin: fama = tiếng tăm; fari = nói|famous fame infamous defame notorious infant infancy
+fid|fid,fied|tin · trung thành|Latin: fidere = tin; fides = lòng tin|confident confidence confide fidelity infidelity diffident confidential confidently faith faithful fidget
+fin|fin|kết thúc · giới hạn|Latin: finis = kết thúc, giới hạn|final finally finish finite define definition definite infinite finance financial refine fine confine
+flect|flect,flex|uốn cong|Latin: flectere (flexum) = uốn cong|flexible flexibility reflect reflection reflex inflexible deflect flex reflective
+flu|flu,fluct|chảy|Latin: fluere = chảy|fluent fluently fluency fluid influence influential influenza fluctuate fluctuation affluent
+fort|fort,forc|mạnh|Latin: fortis = mạnh|effort comfort comfortable fortress fortify reinforce fortunate force fortitude enforce
+frag|frag,fract,fring|vỡ|Latin: frangere (fractum) = làm vỡ|fragile fragment fracture fraction infringe refract fragmentation fractional frail
+fug|fug|chạy trốn|Latin: fugere = chạy trốn|refuge refugee fugitive centrifugal subterfuge fugue
+fus|fus,fund|rót · đổ|Latin: fundere (fusum) = rót, đổ|confuse confusion confusing refuse fusion transfusion infuse diffuse profuse
+gen|gen,gener|sinh ra · loại|Latin: genus, generare = sinh ra|generate generation generator gene genetic genuine genre gender general generous generally genes
+geo|geo|đất|Hy Lạp: ge = đất|geography geographical geology geologist geometry geothermal geopolitics geometric
+gest|gest,ger|mang · đưa|Latin: gerere (gestum) = mang, thực hiện|suggest suggestion digest digestion congestion exaggerate exaggeration gesture register registration
+graph|graph,gram|viết · vẽ|Hy Lạp: graphein = viết|photograph photography paragraph autograph graphic graphics biography grammar telegram diagram program programme kilogram
+grat|grat,grac|biết ơn · dễ chịu|Latin: gratus = dễ chịu, biết ơn|grateful gratitude congratulate congratulations gratify ingratitude gratis grace graceful gracious
+grav|grav|nặng|Latin: gravis = nặng|gravity grave aggravate gravitation gravitational gravely gravitate
+greg|greg|bầy đàn|Latin: grex (gregis) = bầy|congregate gregarious aggregate segregate segregation congregation egregious
+hab|hab,hib|có · ở|Latin: habere (habitum) = có; habitare = ở|habit habitat habitual inhabit inhabitant exhibit exhibition prohibit prohibition inhibit
+her|her,hes|dính|Latin: haerere (haesum) = dính|adhere adhesive cohesive cohesion hesitate hesitation hesitant coherent coherence inherent
+hydr|hydr,hydro|nước|Hy Lạp: hydor = nước|hydrogen hydrate dehydrate dehydration hydroelectric hydraulic hydrant hydrophobia
+jud|jud,judic|xét xử|Latin: judex (judicis) = quan toà; judicare = xét xử|judge judgment judgement prejudice judicial judicious adjudicate judiciary
+junct|junct,join,jug|nối|Latin: jungere (junctum) = nối|junction conjunction adjunct injunction join joint adjoin rejoin conjugate
+jur|jur,just|luật · công bằng|Latin: jus (juris) = luật; justus = công bằng|jury jurisdiction perjury justice just justify justification injustice unjust adjust adjustment juror
+lab|lab|làm việc|Latin: labor = công việc|labour labor laboratory elaborate collaborate collaboration laborious labourer collaborator
+later|later|bên · cạnh|Latin: latus (lateris) = bên|lateral bilateral unilateral collateral multilateral quadrilateral equilateral
+leg|leg,lex|luật|Latin: lex (legis) = luật|legal legally legislate legislation legislature legitimate illegal privilege legislative
+lect|lect,leg|chọn · đọc|Latin: legere (lectum) = chọn, đọc|select selection collect collection elect election intellect lecture neglect eligible electorate
+lev|lev,liev|nhẹ · nâng lên|Latin: levis = nhẹ; levare = nâng|elevate elevation lever relieve relief relevant relevance alleviate leverage elevator
+liber|liber,liv|tự do|Latin: liber = tự do|liberal liberty liberate liberation liberalism libertarian deliver delivery
+lingu|lingu|lưỡi · ngôn ngữ|Latin: lingua = lưỡi, ngôn ngữ|language bilingual linguist linguistics multilingual monolingual linguistic
+lit|lit,liter|chữ cái|Latin: littera = chữ cái|literate literacy literature literary literal literally illiterate illiteracy
+loc|loc|nơi chốn|Latin: locus = nơi chốn|local locally locate location allocate allocation relocate relocation locomotive dislocate
+loqu|loqu,locut|nói|Latin: loqui (locutus) = nói|eloquent eloquence colloquial soliloquy interlocutor loquacious elocution
+luc|luc,lum,lust|ánh sáng|Latin: lux (lucis) = ánh sáng|lucid elucidate translucent illuminate illumination luminous lunar illustrate illustration
+magn|magn,maj|lớn|Latin: magnus = lớn; major = lớn hơn|magnify magnificent magnitude magnate magnifying majority major majesty majestic
+man|man,manu|bàn tay|Latin: manus = bàn tay|manual manually manufacture manufacturer manage manager management manipulate manuscript maneuver manner
+mar|mar|biển|Latin: mare = biển|marine submarine maritime mariner marina aquamarine ultramarine
+mater|mater,matr|mẹ|Latin: mater (matris) = mẹ|maternal maternity matrimony matriarch material matter matron maternally
+medi|medi|ở giữa|Latin: medius = ở giữa|medium media immediate immediately mediate mediation intermediate medieval mediocre Mediterranean
+mem|mem,mn|nhớ|Latin: memor = nhớ; memoria = ký ức|memory memorize memorise memorial remember memento commemorate memorable memorise
+mens|mens,metr,meter|đo|Latin: mensura = sự đo; Hy Lạp: metron = đo|measure measurement dimension immense thermometer diameter barometer speedometer kilometre symmetry perimeter
+ment|ment,mon|tâm trí · nhắc|Latin: mens (mentis) = tâm trí; monere = nhắc|mental mentally mention comment mentality demented monitor admonish monument summon demonstrate
+micro|micro|nhỏ|Hy Lạp: mikros = nhỏ|microscope microwave microphone microchip microscopic microbe microsecond microwave
+migr|migr|di chuyển nơi ở|Latin: migrare = di cư|migrate migration migrant immigrant immigration emigrate emigration migratory transmigrate
+min|min|nhỏ|Latin: minus = ít hơn; minor = nhỏ hơn|minor minimum minimize minimise minute minority diminish minimal minimally administer
+mir|mir|ngạc nhiên · nhìn|Latin: mirari = ngạc nhiên|admire admiration admirable miracle miraculous mirror mirage
+mort|mort,mor|chết|Latin: mors (mortis) = cái chết|mortal immortal mortality mortgage mortuary mortify immortality morgue
+mut|mut,mig|thay đổi|Latin: mutare = thay đổi|mutual mutate mutation transmute commute commuter permutation immutable
+nat|nat,nasc|sinh ra|Latin: nasci (natus) = được sinh ra|nature natural naturally native national nation nationality innate prenatal postnatal renaissance
+nav|nav,naut|tàu thuyền|Latin: navis = tàu; Hy Lạp: nautes = thủy thủ|navigate navigation navy naval navigator nautical astronaut aeronautics
+neg|neg|từ chối|Latin: negare = từ chối|negative negatively negate negation neglect renege negligible negligence
+nomin|nomin,nym,nam|tên|Latin: nomen (nominis) = tên; Hy Lạp: onyma = tên|nominate nomination nominal nominee name synonym antonym anonymous pseudonym nickname
+nomy|nom,nomy|luật · quản lý|Hy Lạp: nomos = luật, cách quản lý|economy economic economics economist astronomy autonomy gastronomy autonomous
+nov|nov|mới|Latin: novus = mới|novel novelty novice innovate innovation innovative renovate renovation novelist
+numer|numer,numb|số|Latin: numerus = con số|number numerous numerical numeral enumerate innumerable numeracy numerate
+oper|oper|làm việc|Latin: opus (operis) = công việc|operate operation operator operational cooperate cooperation cooperative opera operative
+or|or,ora|nói · cầu nguyện|Latin: orare = nói, cầu nguyện|oral orally oration adore adoration oracle orator oratory
+ord|ord,ordin|trật tự|Latin: ordo (ordinis) = hàng, trật tự|order ordinary ordinal coordinate coordination subordinate disorder ordinarily extraordinary orderly
+orig|orig|bắt đầu|Latin: oriri = trỗi dậy; origo = nguồn gốc|origin original originally originate originality aboriginal orient orientation
+pac|pac,peac|hoà bình|Latin: pax (pacis) = hoà bình|pacific pacify pacifist peace peaceful peacefully pact appease
+par|par,peer|ngang bằng|Latin: par = ngang bằng|compare comparison comparative comparable peer disparity parity compared incomparable
+part|part|phần|Latin: pars (partis) = phần|part partner partnership participate participation particle partial partially particular particularly apart depart department
+pass|pass,pas|bước|Latin: passus = bước|pass passage passenger passport compass passer bypass trespass encompass
+pater|pater,patr|cha · quê hương|Latin: pater (patris) = cha|paternal paternity patriot patriotic patriotism compatriot patriarch patron patronage
+path|path,pass,pati|cảm xúc · chịu đựng|Hy Lạp: pathos = cảm xúc, nỗi đau|sympathy sympathetic empathy pathetic apathy antipathy telepathy patient patience passion
+ped|ped,pod|chân|Latin: pes (pedis) = chân; Hy Lạp: pous = chân|pedal pedestrian pedicure impede impediment expedite expedition centipede quadruped tripod podium
+pel|pel,puls|đẩy|Latin: pellere (pulsum) = đẩy|compel expel propel repel impulse pulse compulsory expulsion repulsive propeller impulsive
+phil|phil|yêu|Hy Lạp: philos = yêu, bạn|philosophy philosopher philanthropy bibliophile philharmonic philology anglophile
+phon|phon|âm thanh|Hy Lạp: phone = âm thanh|telephone microphone phonetic phonetics symphony headphones saxophone phoneme euphoria
+phot|phot|ánh sáng|Hy Lạp: phos (photos) = ánh sáng|photograph photographer photocopy photosynthesis photon photography photogenic
+pop|pop|dân|Latin: populus = dân|popular popularity popularly population populate unpopular populous depopulate
+port|port|mang · cảng|Latin: portare = mang; portus = cảng|transport import export portable support report reporter passport important opportunity deport porter
+pot|pot|quyền lực|Latin: potens = có sức mạnh|potential potentially potent impotent omnipotent potency
+prim|prim,prin|đầu tiên|Latin: primus = đầu tiên|primary prime primitive primate prince princess principal principle prior priority
+psych|psych|tâm trí|Hy Lạp: psyche = linh hồn, tâm trí|psychology psychologist psychological psychiatrist psychiatry psychic psychosomatic psyche
+quest|quest,quer,quir,quisit|tìm · hỏi|Latin: quaerere (quaesitum) = tìm, hỏi|question questionnaire request require requirement acquire acquisition inquire inquiry query conquest exquisite
+radi|radi|tia · bán kính|Latin: radius = tia sáng|radio radiation radiate radius radiant radiator radioactive radiology
+rect|rect,reg,rig|thẳng · đúng|Latin: rectus = thẳng; regere = cai trị thẳng|correct correction direct direction director erect rectangle rectify regular regulate region regime regiment reign
+rid|rid,ris|cười|Latin: ridere = cười|ridiculous ridicule deride derision risible
+rog|rog|hỏi|Latin: rogare = hỏi|interrogate interrogation arrogant arrogance prerogative derogatory abrogate
+sacr|sacr,sanct|thiêng liêng|Latin: sacer = thiêng liêng; sanctus = thánh|sacred sacrifice sacrament sanctuary sanction saint sanctity
+sult|sult,sal|nhảy|Latin: salire (saltum) = nhảy|result resultant consult consultant consultation insult somersault exult salient assault
+san|san,sanit|lành mạnh|Latin: sanus = khoẻ mạnh|sane sanity sanitary sanitation sanatorium insane insanity sanitise
+sci|sci|biết|Latin: scire = biết|science scientist scientific conscious consciousness conscience unconscious omniscient
+scop|scop|nhìn|Hy Lạp: skopein = nhìn, quan sát|telescope microscope periscope horoscope kaleidoscope stethoscope
+sect|sect,seg|cắt|Latin: secare (sectum) = cắt|section sector dissect insect intersection bisect segment sect secant sectional
+sed|sed,sid,sess|ngồi|Latin: sedere (sessum) = ngồi|sedentary president presidency resident residence residential reside preside session sediment subsidy assess
+sequ|sequ,secut|theo sau|Latin: sequi (secutus) = đi theo|sequence consequence consequently subsequent subsequently consecutive sequel persecute execute
+serv|serv|giữ · phục vụ|Latin: servare = giữ; servire = phục vụ|serve service server conserve conservation preserve reserve reservation observe observation deserve servant
+sist|sist|đứng|Latin: sistere = đặt đứng; stare = đứng|assist assistant assistance resist resistance persist persistent insist insistence consist exist existence
+sol|sol|một mình · mặt trời|Latin: solus = một mình; sol = mặt trời|solo solitary isolate isolation solitude desolate sole solely solar
+solv|solv,solu|nới lỏng · giải|Latin: solvere (solutum) = nới lỏng, giải|solve solution resolve resolution dissolve absolve solvent insoluble solvable
+somn|somn|ngủ|Latin: somnus = giấc ngủ|insomnia somnolent somnambulist somniferous
+son|son,phon|âm thanh|Latin: sonus = âm thanh|sonic sonar resonate resonance consonant unison sonnet ultrasonic supersonic sound
+soph|soph|khôn ngoan|Hy Lạp: sophos = khôn ngoan|philosophy sophisticated sophistication sophomore philosopher sophist
+spec|spec|loại · nhìn|Latin: species = loại, hình dáng|special specially specialist specialize specialise species specific specifically specify specification specimen spectrum
+spons|spons,spond|hứa · đáp lại|Latin: spondere (sponsum) = hứa|respond response responsible responsibility sponsor correspond correspondence spouse
+stat|stat,stit,sta|đứng · đặt|Latin: stare (status) = đứng|state statement station stationary static statue status stable stability establish establishment
+strict|strict,string,strain|buộc chặt|Latin: stringere (strictum) = buộc chặt|strict strictly restrict restriction constrain constraint stringent district strain
+stud|stud|hăng hái · học|Latin: studere = hăng hái, học|study student studio studious studies
+tact|tact,tang,ting|chạm|Latin: tangere (tactum) = chạm|contact tactile tangible intact contagious tact tactful tangent contingent
+techn|techn|kỹ năng · nghề|Hy Lạp: tekhne = nghề thủ công, kỹ năng|technology technological technique technical technician technically technocrat
+tele|tele|xa|Hy Lạp: tele = xa|telephone television telescope telegraph telepathy telecommunications teleconference telecast
+tempor|tempor,temp|thời gian|Latin: tempus (temporis) = thời gian|temporary temporarily contemporary temporal tempo extempore tense
+ten|ten,tain,tin|giữ|Latin: tenere (tentum) = giữ|contain container content maintain maintenance obtain retain sustain tenant tenure entertain entertainment continue continuous
+term|term|kết thúc · giới hạn|Latin: terminus = ranh giới|terminal terminate termination determine determination exterminate terminus term
+terr|terr|đất|Latin: terra = đất|territory territorial terrain terrestrial terrace terrier extraterrestrial subterranean
+test|test|chứng kiến|Latin: testis = nhân chứng|test testify testimony contest protest attest testament detest protester
+the|the,theo|thần|Hy Lạp: theos = thần|theology theologian atheist theism enthusiasm enthusiastic monotheism theocracy
+therm|therm|nhiệt|Hy Lạp: thermos = nóng|thermometer thermal thermostat hypothermia thermos geothermal isotherm
+tort|tort,tors|xoắn|Latin: torquere (tortum) = xoắn|torture distort distortion contort torment retort tortuous torsion
+tox|tox|chất độc|Hy Lạp: toxikon = thuốc độc|toxic toxin intoxicate intoxication antitoxin detox toxicity
+trib|trib|cho · trả|Latin: tribuere = ban cho, chia|contribute contribution contributor attribute distribute distribution tribute tributary retribution
+turb|turb|rối loạn|Latin: turbare = làm rối loạn|turbulent turbulence disturb disturbance turbine perturb imperturbable
+uni|uni|một|Latin: unus = một|unite united unity unique unit union universe university uniform unify universal unison
+urb|urb|thành phố|Latin: urbs = thành phố|urban suburb suburban urbanize urbanise urbanization urbane
+vac|vac,van|trống|Latin: vacare = trống; vanus = trống rỗng|vacuum vacant vacancy vacation evacuate evacuation vacate vanish vain
+val|val,vail|giá trị · khoẻ|Latin: valere = khoẻ, có giá trị|value valuable valid validity invalid evaluate evaluation available availability prevail equivalent
+vers|vers,vert|quay|Latin: vertere (versum) = quay|reverse version convert conversion diverse diversity adverse invert advertise advertisement divert vertical universe
+vit|vit|sống|Latin: vita = sự sống|vital vitality vitamin revitalize revitalise vitally devitalize
+voc|voc,vok|gọi · giọng|Latin: vocare = gọi; vox (vocis) = giọng|vocal vocabulary voice advocate advocacy vocation invoke provoke revoke evoke convocation
+vol|vol|ý muốn|Latin: velle (voluntas) = muốn|volunteer voluntary voluntarily volition benevolent malevolent involuntary
+volv|volv,volut|cuộn|Latin: volvere (volutum) = cuộn|revolve revolution revolutionary evolve evolution involve involvement volume revolver
+vor|vor|ăn|Latin: vorare = nuốt|devour voracious carnivore herbivore omnivore voraciously carnivorous
+zo|zo,zoo|động vật|Hy Lạp: zoon = động vật|zoo zoology zoologist zoological zodiac zoom
+act|act,ag|làm · hành động|Latin: agere (actum) = làm, hành động|act action active actively activity actor actress react reaction agent agenda agency actual actually
+anthrop|anthrop|con người|Hy Lạp: anthropos = con người|anthropology anthropologist philanthropy philanthropist misanthrope anthropoid
+chrom|chrom,color|màu|Hy Lạp: khroma = màu|chrome monochrome chromosome chromatic polychrome colour color
+nym|nym|tên|Hy Lạp: onyma = tên|synonym antonym homonym anonymous pseudonym acronym eponym
+pol|pol|thành phố · công dân|Hy Lạp: polis = thành phố|politics political politician police policy polite metropolis cosmopolitan metropolitan
+sphere|sphere,sphaer|quả cầu|Hy Lạp: sphaira = quả cầu|sphere atmosphere hemisphere biosphere stratosphere spherical atmospheric
+text|text|dệt · văn bản|Latin: texere (textum) = dệt|text textile texture context contextual pretext textbook textual
+tour|tour,turn|vòng · quay|Latin: tornus = cái tiện; Pháp cổ: tourner = quay|tour tourist tourism tournament detour contour turn return
+clin|clin,cli|nghiêng|Hy Lạp: klinein = nghiêng; Latin: clinare = nghiêng|incline decline recline inclination climate climax clinic clinical disinclined
+cult|cult|trồng trọt · chăm bón|Latin: colere (cultum) = trồng trọt, chăm bón|culture cultural cultivate cultivation agriculture agricultural horticulture cult aquaculture
+fig|fig|hình dạng|Latin: figura = hình dáng; fingere = nặn|figure configure figurative disfigure transfigure fiction fictional
+flor|flor,flour|hoa|Latin: flos (floris) = hoa|flower floral florist flourish flora florid
+frater|frater|anh em|Latin: frater = anh em|fraternal fraternity fraternise fratricide
+hum|hum|đất · con người|Latin: humus = đất; homo (hominis) = con người|human humane humanity humble humid humiliate humidity humanitarian
+hosp|hosp,host|khách|Latin: hospes = khách, chủ nhà|hospital hospitality hostel host hostile hotel hostility hospice
+opt|opt|chọn · mắt|Latin: optare = chọn; Hy Lạp: optikos = về thị giác|option optional optimism optimist optimistic adopt adoption optical optician optimal opt
+plen|plen,ple,pli|đầy|Latin: plenus = đầy; plere = làm đầy|plenty plentiful plenary replenish complete completely completion implement supplement accomplish complement compliment
+pris|pris,hend,pre|bắt giữ|Latin: prehendere (prensum) = nắm, bắt|prison prisoner imprison surprise comprehend comprehensive apprehend enterprise
+quad|quad,quar|bốn|Latin: quattuor = bốn; quadrus = vuông|quadrant quadruple quadruped quarter quadrilateral quadrangle quadruplets
+simil|simil,simul,sembl|giống|Latin: similis = giống; simulare = giả vờ giống|similar similarity similarly simulate simulation assimilate simultaneous resemble resemblance
+scend|scend,scent|trèo|Latin: scandere = trèo|ascend descend transcend condescend ascent descent descendant
+tempt|tempt,tent|thử · cám dỗ|Latin: temptare = thử, dò xét|attempt tempt temptation tentative tempted tempting
+trud|trud,trus|đẩy|Latin: trudere (trusum) = đẩy|intrude intrusion extrude protrude obtrude intruder
+ultim|ultim|cuối cùng|Latin: ultimus = xa nhất, cuối cùng|ultimate ultimately ultimatum penultimate
+vest|vest|quần áo|Latin: vestis = quần áo|vest invest investment investor divest vestment investigate
+viol|viol|sức mạnh · bạo lực|Latin: vis = sức mạnh; violare = làm hại|violent violently violence violate violation nonviolent
+apt|apt,ept,adapt|vừa vặn|Latin: aptus = vừa vặn|adapt adaptation adaptable apt aptitude adept inept adaptive
+lud|lud,lus|chơi · lừa|Latin: ludere (lusum) = chơi|elude illusion allude delude ludicrous allusion collusion prelude
+merg|merg,mers|nhúng|Latin: mergere (mersum) = nhúng|emerge emergency emergence submerge immerse merge immersion merger
+mod|mod|đo · cách thức|Latin: modus = cách thức, mức độ|model modern modest modify modification moderate moderately accommodate accommodation mode
+mount|mount,mont|núi|Latin: mons (montis) = núi|mount mountain mountainous amount surmount paramount mountaineer
+pen|pen,pun,pain|hình phạt|Latin: poena = hình phạt|penalty penalise penalize punish punishment penal repent painful
+plaud|plaud,plod,plaus|vỗ tay · nổ|Latin: plaudere = vỗ tay; plodere = nổ|applaud applause explode explosion implode plausible
+pur|pur|trong sạch|Latin: purus = trong sạch|pure purify purity purge impurity purely puritan
+put|put|nghĩ · tính|Latin: putare = nghĩ, tính|compute computer computing dispute reputation deputy amputate repute computation
+rap|rap,rav|chộp lấy|Latin: rapere = chộp, cướp|rapid rapidly rapture ravage rapt abduct
+rot|rot,rol|bánh xe · quay|Latin: rota = bánh xe|rotate rotation rotor rotary roll role control
+scrut|scrut|xem xét|Latin: scrutari = xem xét kỹ|scrutiny scrutinise scrutinize inscrutable
+spic|spic,spec|nhìn thấy|Latin: specere = nhìn|conspicuous suspicious suspicion auspicious spectacle spectator
+stinct|stinct,sting|đâm · phân biệt|Latin: stinguere = đâm, dập tắt; distinguere = phân biệt|distinct distinction distinguish distinctive instinct extinct extinguish extinction instinctive
+sum|sum,sumpt|lấy|Latin: sumere (sumptum) = lấy|assume assumption consume consumption consumer resume presume summary
+surg|surg,sourc|trỗi dậy|Latin: surgere = trỗi dậy|surge resurgence insurgent resurrect source insurrection surgeon
+tard|tard|chậm|Latin: tardus = chậm|retard tardy retarded tardiness
+trem|trem|run|Latin: tremere = run|tremble tremor tremendous tremendously tremulous
+ur|urg|thúc giục|Latin: urgere = thúc ép|urge urgent urgency urgently
+ut|ut,us|dùng|Latin: uti (usus) = dùng|use usage useful utility utilize utilise utensil abuse
+vag|vag|lang thang|Latin: vagari = lang thang|vague vaguely vagabond extravagant vagrant
+veh|veh,vey|chở|Latin: vehere = chở|vehicle vehement convey conveyor
+via|via,voy|đường|Latin: via = con đường|voyage via viaduct trivial deviate obvious previous convoy envoy
+aer|aer,aero|không khí|Hy Lạp: aer = không khí|aerobic aerospace aeronautics aeroplane aerial aerodynamic aerosol
+cardi|cardi|tim|Hy Lạp: kardia = tim|cardiac cardiology cardiovascular cardiologist cardigan
+dox|dox|ý kiến|Hy Lạp: doxa = ý kiến|paradox paradoxical orthodox heterodox doxology unorthodox
+eco|eco|nhà · môi trường|Hy Lạp: oikos = nhà|ecology ecological ecosystem economy economics ecologist ecotourism
+electr|electr|điện|Hy Lạp: elektron = hổ phách (cọ vào hút vật nhẹ)|electric electrical electricity electron electronic electronics electrician electrify
+gastr|gastr|dạ dày|Hy Lạp: gaster = dạ dày|gastric gastronomy gastritis gastronomic gastroenteritis
+homo|homo|giống nhau|Hy Lạp: homos = giống nhau|homogeneous homonym homophone homosexual homogenous homogenize
+hetero|hetero|khác|Hy Lạp: heteros = khác|heterogeneous heterosexual heterodox heterogenous
+mono|mono|một|Hy Lạp: monos = một, đơn độc|monotone monotonous monopoly monolingual monarchy monologue monorail monoxide
+neo|neo|mới|Hy Lạp: neos = mới|neon neonatal neolithic neologism neoclassical neocolonial
+neur|neur|dây thần kinh|Hy Lạp: neuron = dây thần kinh|neuron neurology neurotic neurologist neuroscience neural neurosis
+ortho|ortho|thẳng · đúng|Hy Lạp: orthos = thẳng, đúng|orthodox orthodontist orthopaedic orthography orthopedic orthodoxy
+phobia|phob|sợ|Hy Lạp: phobos = nỗi sợ|phobia claustrophobia hydrophobia xenophobia xenophobic arachnophobia agoraphobia
+poly|poly|nhiều|Hy Lạp: polys = nhiều|polygon polygamy polytechnic polyglot polymer polytheism polystyrene
+petr|petr|đá|Hy Lạp: petra = đá|petrol petroleum petrify petrochemical petrified
+therap|therap|chữa trị|Hy Lạp: therapeuein = chăm sóc, chữa trị|therapy therapist therapeutic therapies therapeutics
+dec|dec|mười|Latin: decem = mười|decade decimal decagon December decimate decathlon
+cent|cent|một trăm|Latin: centum = một trăm|century percent percentage centimetre centimeter centigrade centipede centenary
+mill|mill,mil|một nghìn|Latin: mille = một nghìn|millennium million millionaire millimetre millimeter millipede billion
+bi|bi,bin|hai|Latin: bis = hai lần|bicycle bilingual biannual bisect binary binoculars biped bimonthly
+tri|tri|ba|Latin: tres = ba|triangle tricycle triple trio triathlon trilogy trimester tripod
+eth|eth|đạo đức · tập quán|Hy Lạp: ethos = tập quán, tính cách|ethic ethical ethics ethnic ethos unethical
+ethn|ethn|dân tộc|Hy Lạp: ethnos = dân tộc|ethnic ethnicity ethnography ethnocentric multiethnic
+derm|derm|da|Hy Lạp: derma = da|dermatology epidermis dermatitis hypodermic dermatologist
+carn|carn|thịt|Latin: caro (carnis) = thịt|carnivore carnival incarnate carnage carnation reincarnation
+frig|frig,cool|lạnh|Latin: frigus = cái lạnh|refrigerator refrigerate frigid frigidity fridge frigate
+lun|lun|mặt trăng|Latin: luna = mặt trăng|lunar lunatic lunacy lunch
+helio|helio|mặt trời|Hy Lạp: helios = mặt trời|helium heliocentric heliograph helicopter heliotrope
+ocul|ocul|mắt|Latin: oculus = mắt|ocular oculist binocular monocle inoculate
+pod|pod|chân|Hy Lạp: pous (podos) = chân|podium tripod octopus podiatrist antipodes
+paed|paed,ped|trẻ em|Hy Lạp: pais (paidos) = trẻ em|paediatric pediatrician pedagogy pedagogue encyclopedia encyclopaedia paediatrics
+stand|stand|đứng (gốc Anh cổ)|Anh cổ: standan = đứng|understand understanding misunderstand withstand outstanding standard standpoint standstill

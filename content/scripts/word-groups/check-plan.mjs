@@ -1,6 +1,7 @@
 // Checks content/vocab/batches/plan-v2.md: every word exists in the words table, none is used twice (also not by the pilot batches),
 // 6-8 words per group, slug pattern, valid type/topic, word level not above group level, root groups point to a root in roots/plan-v2.jsonl.
 // Usage: node content/scripts/word-groups/check-plan.mjs [path/to/plan.md]      Exit code 1 on any error.
+// Any plan other than plan-v2 (e.g. plan-v3) must also not reuse a word of plan-v2 or of a written group.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,7 +44,7 @@ export function checkPlan(rows, table, { usedElsewhere = new Map(), rootIds = ne
     if (r.type === "root") {
       const id = r.slug.split("-root-")[1]?.split("-")[0];
       if (!id) say(`root slug must contain "-root-<id>-"`);
-      else if (rootIds.size && !rootIds.has(id)) say(`root "${id}" is not in roots/plan-v2.jsonl`);
+      else if (rootIds.size && !rootIds.has(id)) say(`root "${id}" is not in roots/*.jsonl`);
     } else if (r.slug.includes("-root-")) say(`only root groups may contain "-root-" in the slug`);
     if (r.words.length < 6 || r.words.length > 8) say(`${r.words.length} words (6-8)`);
     const lemmas = new Set();
@@ -72,11 +73,20 @@ export function pilotWords() {
   return used;
 }
 
+/** Words already claimed before plan-v3: plan-v2 and every written group. A later plan (plan-v3) may not reuse them. */
+export function earlierWords(plan = defaultPlan) {
+  const used = pilotWords();
+  for (const r of parsePlan(readFileSync(plan, "utf8"))) for (const w of r.words) if (!used.has(w)) used.set(w, `plan-v2:${r.slug}`);
+  for (const f of jsonlFiles(groupsDir)) for (const { value } of readJsonl(f)) for (const k of value?.words ?? []) if (!used.has(k)) used.set(k, `written:${value.slug}`);
+  return used;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = process.argv[2] ?? defaultPlan;
+  const isLater = path.resolve(file) !== defaultPlan;
   const rows = parsePlan(readFileSync(file, "utf8"));
   const rootIds = new Set(jsonlFiles(rootsDir).flatMap(readJsonl).map((r) => r.value?.id).filter(Boolean));
-  const { errors, stats } = checkPlan(rows, loadWordsTable(), { usedElsewhere: pilotWords(), rootIds });
+  const { errors, stats } = checkPlan(rows, loadWordsTable(), { usedElsewhere: isLater ? earlierWords() : pilotWords(), rootIds });
   for (const e of errors) console.log(`ERROR ${e}`);
   console.log(`${stats.groups} groups, ${stats.words} words; parts ${JSON.stringify(stats.byPart)}; types ${JSON.stringify(stats.byType)}: ${errors.length} errors`);
   process.exit(errors.length ? 1 : 0);

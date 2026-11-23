@@ -9,8 +9,18 @@ import { parsePlan } from "./check-plan.mjs";
 
 const CLOSED = new Set(["be-verb", "determiner", "preposition", "pronoun", "conjunction", "modal auxiliary", "do-verb", "have-verb", "number", "interjection", "infinitive-to"]);
 
+/** Linking words that are in the words table as conjunction/adverb: they matter for IELTS Writing, so they are in scope. */
+export const LINKERS = {
+  contrast: ["however", "nevertheless", "nonetheless", "whereas", "although", "though", "despite", "conversely", "yet", "albeit", "notwithstanding"],
+  addition: ["moreover", "furthermore", "besides", "additionally", "likewise", "similarly", "also", "equally"],
+  result: ["therefore", "thus", "hence", "consequently", "accordingly", "thereby", "whereby", "so"],
+  sequence: ["meanwhile", "subsequently", "eventually", "finally", "otherwise", "instead", "alternatively", "firstly", "secondly", "lastly", "afterwards", "unless", "whether", "provided"],
+};
+const LINKER_SET = new Set(Object.values(LINKERS).flat());
+
 /** Scope of a table row: "in" (needs a full entry) or "out:<reason>". */
 export function scopeOf(r) {
+  if (LINKER_SET.has(r.word)) return "in";
   if (CLOSED.has(r.pos)) return "out:function-word";
   if (r.cefr === "A1") return "out:a1-basic";
   return "in";
@@ -54,20 +64,21 @@ function testFreq(rows) {
 }
 
 /** plan files whose words count as "planned": plan-v2 always, plan-v3 when it exists. */
-function plannedWords() {
+function plannedWords(files = ["plan-v2.md", "plan-v3.md"]) {
   const map = new Map();
-  for (const f of ["plan-v2.md", "plan-v3.md"]) {
+  for (const f of files) {
     const p = path.join(root, "content/vocab/batches", f);
     if (existsSync(p)) for (const r of parsePlan(readFileSync(p, "utf8"))) for (const w of r.words) if (!map.has(w)) map.set(w, `${f.replace(".md", "")}:${r.slug}`);
   }
   return map;
 }
 
-export function buildGap() {
+/** `plans` = plan files that count as "planned"; the plan-v3 builder passes only plan-v2 so a rerun does not see its own output. */
+export function buildGap({ plans } = {}) {
   const rows = loadWordRows();
   const written = new Map();
   for (const f of jsonlFiles(groupsDir)) for (const { value } of readJsonl(f)) if (value) for (const w of value.words) written.set(w, value.slug);
-  const planned = plannedWords();
+  const planned = plannedWords(plans);
   const heads = loadAwl();
   const freq = testFreq(rows);
   return rows.map((r) => {
