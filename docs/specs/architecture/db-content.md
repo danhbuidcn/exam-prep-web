@@ -1,14 +1,14 @@
 # DB Nội dung
 
-Thuộc: [Kiến trúc](index.md). Project Supabase **Nội dung** (luật chia, cache, tốc độ: [two-projects.md](two-projects.md)). Bảng Cá nhân: [db-personal.md](db-personal.md).
+Thuộc: [Kiến trúc](index.md). Nhóm bảng **Nội dung** trong project Supabase duy nhất (luật chia, cache, tốc độ: [one-project.md](one-project.md)). Bảng Cá nhân: [db-personal.md](db-personal.md).
 
-`(Sn)` = sprint thêm bảng hoặc cột. Migration: `web/supabase-content/migrations/`.
+`(Sn)` = sprint thêm bảng hoặc cột. Migration: `supabase/migrations/` (file `*_content_*`).
 
 ## Quy tắc chung
 
 - Mọi người đọc (RLS `select`); chỉ script nạp nội dung ghi (khoá service, chạy trên máy).
 - Mọi bảng có `id uuid` PK cố định (ghi trong file seed, nạp lại = upsert), `version int` (mặc định `1`; PK thật là `id` + `version`), `archived_at timestamptz null` (bản cũ / ẩn), `created_at`. Sửa nội dung → tạo bản mới, không sửa đè, không xoá.
-- FK thật (`→`) chỉ giữa các bảng trong project này. Bảng Cá nhân trỏ sang đây bằng `<tên>_ref`, không phải FK.
+- FK thật (`→`) giữa các bảng Nội dung. Bảng Cá nhân trỏ sang đây bằng `<tên>_ref`, chưa phải FK (đổi sang FK để sau).
 - `sort_order int` = thứ tự hiện. `source`, `license` = nguồn, giấy phép ([content.md](content.md)).
 - Storage: audio (Opus/MP3 64 kbps mono), ảnh; tên file có mã băm; link công khai.
 

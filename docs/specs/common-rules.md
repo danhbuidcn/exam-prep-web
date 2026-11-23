@@ -6,8 +6,8 @@ Spec từng tính năng không lặp lại các luật này. Chỉ ghi chỗ kh�
 
 - Danh sách: phân trang hoặc tải thêm (30 mục/lần). Không tải hết một lần.
 - Nội dung chung (từ, đề, bài): cache trên server theo `id + version`.
-- Làm bài: tải trước, trong lúc làm không gọi mạng ([two-projects.md](architecture/two-projects.md)).
-- Một màn không gọi cùng dữ liệu hai lần. Ghép dữ liệu 2 project bằng 2 truy vấn song song.
+- Làm bài: tải trước, trong lúc làm không gọi mạng ([one-project.md](architecture/one-project.md)).
+- Một màn không gọi cùng dữ liệu hai lần. Ghép dữ liệu bảng Cá nhân + Nội dung bằng 2 truy vấn song song.
 - Chỉ lấy cột cần dùng. Chỉ mục (index) cho cột lọc/tìm.
 
 ## Dùng lại code

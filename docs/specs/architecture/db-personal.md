@@ -1,6 +1,6 @@
 # DB Cá nhân
 
-Thuộc: [Kiến trúc](index.md). Project Supabase **Cá nhân** (luật chia, tham chiếu chéo: [two-projects.md](two-projects.md)). Bảng Nội dung: [db-content.md](db-content.md).
+Thuộc: [Kiến trúc](index.md). Nhóm bảng **Cá nhân** trong project Supabase duy nhất (luật chia: [one-project.md](one-project.md)). Bảng Nội dung: [db-content.md](db-content.md).
 
 `(Sn)` = sprint thêm bảng hoặc cột. Migration: `web/supabase/migrations/`.
 
@@ -8,7 +8,7 @@ Thuộc: [Kiến trúc](index.md). Project Supabase **Cá nhân** (luật chia, 
 
 - Mỗi bảng có `created_at timestamptz` (mặc định `now()`). Bảng người dùng có `id uuid` PK và `user_id uuid` → `profiles.user_id`, xoá theo user; không ghi lại ở dưới. Riêng `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles`, `streaks`: `id int` tăng dần + `user_id uuid` unique.
 - RLS bật mọi bảng: người dùng chỉ đọc/ghi dòng của mình. `ai_usage`, `ai_cache`: chỉ server (service key).
-- Cột trỏ sang Nội dung: `<tên>_ref uuid`, không phải FK; bảng lưu đáp án thêm `content_version int`.
+- Cột trỏ sang Nội dung: `<tên>_ref uuid`, chưa phải FK (cùng DB, có thể đổi sau); bảng lưu đáp án thêm `content_version int`.
 - Code đọc/ghi hồ sơ qua `lib/profile/repo.ts`: gộp `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles` thành 1 object.
 - `sort_order int` = thứ tự hiện.
 - Trigger: đăng ký (`auth.users` insert) → tạo `profiles`, `user_settings`, `ielts_profiles`, `toeic_profiles`, `streaks`. Sửa `profiles` từ app → chặn đổi `ai_daily_limit`.
@@ -213,7 +213,7 @@ Người học báo nội dung sai.
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `program` | `text` | |
-| `test_ref` | `uuid null` | Id đề bên Nội dung |
+| `test_ref` | `uuid null` | Id đề (bảng Nội dung) |
 | `content_version` | `int null` | Bản đề lúc làm |
 | `parent_id` | `uuid null` | → `attempts`; lượt Chế độ thi chứa lượt này |
 | `mode` | `text` | `practice` · `drill` · `exam` · `diagnostic` · `impromptu` (S4) |
@@ -247,7 +247,7 @@ Kho ý của tôi.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `idea_ref` | `uuid null` | Id `ideas` bên Nội dung |
+| `idea_ref` | `uuid null` | Id `ideas` (bảng Nội dung) |
 | `topic` | `text null` | |
 | `text` | `text` | ≤ 600 ký tự |
 
@@ -295,7 +295,7 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `lesson_ref` | `uuid` | Id `grammar_lessons` bên Nội dung; unique cùng `user_id` |
+| `lesson_ref` | `uuid` | Id `grammar_lessons` (bảng Nội dung); unique cùng `user_id` |
 | `content_version` | `int` | |
 | `current_index` | `int` | Câu đang làm |
 | `answers` | `jsonb` | Chỉ lựa chọn: `{ "<id bài tập>": "<đáp án>" }` |
@@ -326,7 +326,7 @@ Từ người học đã lưu.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `item_ref` | `uuid` | Id `dictation_items` bên Nội dung |
+| `item_ref` | `uuid` | Id `dictation_items` (bảng Nội dung) |
 | `content_version` | `int` | |
 | `mode` | `text` | `full` · `blanks` |
 | `current_index` | `int` | |
@@ -343,7 +343,7 @@ Từ người học đã lưu.
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `attempt_id` | `uuid null` | → `attempts` |
-| `prompt_ref` | `uuid null` | Id `writing_prompts` bên Nội dung |
+| `prompt_ref` | `uuid null` | Id `writing_prompts` (bảng Nội dung) |
 | `toeic_prompt_ref` | `uuid null` | (S7) Id `toeic_speaking_writing_prompts`; đúng 1 trong 2 cột đề có giá trị |
 | `content_version` | `int` | |
 | `task` | `text null` | |
@@ -362,7 +362,7 @@ Từ người học đã lưu.
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
 | `attempt_id` | `uuid null` | → `attempts` |
-| `prompt_ref` | `uuid null` | Id `speaking_prompts` bên Nội dung |
+| `prompt_ref` | `uuid null` | Id `speaking_prompts` (bảng Nội dung) |
 | `toeic_prompt_ref` | `uuid null` | (S7) Như trên |
 | `content_version` | `int` | |
 | `part` | `smallint` | |
@@ -446,7 +446,7 @@ Lỗi Viết/Nói lặp lại.
 | `kind` | `text` | `vocab_review` · `vocab_new` · `grammar` · `grammar_check` · `error_log` · `reading` · `listening` · `writing_t1` · `writing_t2` · `speaking` · `shadowing` · `pronunciation` · `dictation` · `rewrite` · `weekly_check` · `milestone_check` · `warmup` |
 | `skill` | `text` | |
 | `question_type` | `text null` | Dạng đề |
-| `content_type`, `content_ref` | `text null`, `uuid null` | Bài cụ thể bên Nội dung; null tới khi đến ngày |
+| `content_type`, `content_ref` | `text null`, `uuid null` | Bài cụ thể (bảng Nội dung); null tới khi đến ngày |
 | `title` | `text` | |
 | `minutes` | `int` | |
 | `optional` | `boolean` | Tuỳ chọn |
@@ -483,7 +483,7 @@ Bài nghe người dùng tự tải lên.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `media_ref` | `uuid` | Id `media` bên Nội dung; unique cùng `user_id` |
+| `media_ref` | `uuid` | Id `media` (bảng Nội dung); unique cùng `user_id` |
 
 ### `shadow_attempts`
 
@@ -499,7 +499,7 @@ Bài nghe người dùng tự tải lên.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `sound_ref` | `uuid` | Id `sounds` bên Nội dung |
+| `sound_ref` | `uuid` | Id `sounds` (bảng Nội dung) |
 | `results` | `jsonb` | `[{ word, ok, score, note }]` |
 | `score` | `int null` | 0–100 |
 
@@ -507,7 +507,7 @@ Bài nghe người dùng tự tải lên.
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `lesson_ref` | `uuid` | Id `lessons` bên Nội dung; unique cùng `user_id` |
+| `lesson_ref` | `uuid` | Id `lessons` (bảng Nội dung); unique cùng `user_id` |
 | `content_version` | `int` | |
 | `section_index`, `step_index` | `int` | Đang ở đâu |
 | `answers` | `jsonb` | Chỉ lựa chọn của người học |
@@ -521,7 +521,7 @@ Bài nghe người dùng tự tải lên.
 | --- | --- | --- |
 | `program` | `text` | |
 | `kind` | `text` | `tutor` · `context` · `lesson` |
-| `lesson_ref` | `uuid null` | Id `lessons` bên Nội dung |
+| `lesson_ref` | `uuid null` | Id `lessons` (bảng Nội dung) |
 | `context` | `jsonb` | Ngữ cảnh panel |
 | `title` | `text null` | |
 

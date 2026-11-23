@@ -1,49 +1,45 @@
-# 2 project Supabase: Cá nhân + Nội dung
+# 1 project Supabase: nhóm bảng Cá nhân + Nội dung
 
-Thuộc: [Kiến trúc](index.md). Decision: [decisions.md](../../decisions.md) 2026-11-05.
+Thuộc: [Kiến trúc](index.md). Decision: [decisions.md](../../decisions.md) 2026-11-23 (thay quyết định 2 project của 2026-11-05).
 
 ## Mục tiêu
 
-- Tách dữ liệu chung (đề, bài học, audio) khỏi dữ liệu người dùng.
-- Gấp đôi hạn mức Free: mỗi project 500 MB DB, 1 GB file, 5 GB tải ra.
+- Một project, một bộ migration (`supabase/migrations/`), một client, một bộ biến môi trường. Số người dùng thật dưới 10, không cần nhân đôi hạn mức Free.
 - Làm bài mượt: tải đề 1 lần, trong lúc làm không gọi mạng.
 - Dữ liệu cá nhân lưu ít nhất: đáp án đã chọn + điểm.
 
-## Chia project
+## Hai nhóm bảng
 
-| Project | Tên Cloud | Chứa | Ai ghi |
-| --- | --- | --- | --- |
-| **Cá nhân** | `exam-prep` (đang có) | Auth (đăng nhập, đăng ký) · mọi bảng có `user_id` · Storage: file ghi âm, audio người dùng tải lên | App, theo phiên người dùng (RLS) |
-| **Nội dung** | `exam-prep-content` (mới) | Đề, câu hỏi, từ, ngữ pháp, chính tả, bài học, bài mẫu, âm · Storage: audio, ảnh | Chỉ script nạp nội dung chạy trên máy |
+| Nhóm | Chứa | Ai ghi |
+| --- | --- | --- |
+| **Cá nhân** | Auth · mọi bảng có `user_id` · Storage: file ghi âm, audio người dùng tải lên | App, theo phiên người dùng (RLS theo `user_id`) |
+| **Nội dung** | Đề, câu hỏi, từ, ngữ pháp, chính tả, bài học, bài mẫu, âm · Storage: bucket audio | Chỉ script nạp nội dung chạy trên máy (khoá service) |
 
 - Luật: bảng có `user_id` → Cá nhân. Không có → Nội dung.
 - Bảng trộn → tách. `media` có `user_id` null (thư viện chung) và có giá trị (người dùng tải lên) → `media` (Nội dung) + `user_media` (Cá nhân).
 - Danh sách bảng: [db-personal.md](db-personal.md), [db-content.md](db-content.md).
 
-## Không lỗi khoá ngoại
+## Luật nội dung
 
-Khoá ngoại (FK) không chạy qua 2 DB. Thay bằng 5 luật:
-
-1. **FK thật chỉ trong cùng project.** VD `deck_words → words` (Nội dung), `srs_cards → user_words` (Cá nhân).
-2. **Id nội dung cố định.** Id ghi sẵn trong file seed ở `content/` (uuid sinh 1 lần). Nạp lại seed → upsert theo id, không sinh id mới.
-3. **Nội dung không sửa đè, không xoá.** Bảng Nội dung có `version int` + `archived_at timestamptz null`. Sửa đề/bài → tạo bản mới, bản cũ ẩn đi nhưng vẫn còn.
-4. **Bảng Cá nhân trỏ sang Nội dung bằng cột `<tên>_ref uuid`** (không phải FK). Bảng lưu đáp án cần chấm theo đề thì thêm `content_version int`. Không chép đề, không chép đáp án đúng.
-5. **App kiểm id trước khi ghi.** `ensureContentExists(table, id)` trong `web/src/lib/content/`; không có → báo lỗi, không ghi. Lệnh `npm run check:content-refs` tìm id trỏ tới nội dung không còn; chạy trong test.
+1. **Chỉ đọc với app.** RLS: `anon` và `authenticated` có `select`; không có policy `insert/update/delete`. Chỉ khoá service (script nạp, test) ghi được.
+2. **Id nội dung cố định.** Id ghi sẵn trong file seed ở `content/` (uuid sinh 1 lần). Nạp lại seed → upsert theo id.
+3. **Không sửa đè, không xoá.** Bảng Nội dung có `version int` + `archived_at timestamptz null` (`content_version`, `archived_at` giữ nguyên). Sửa đề/bài → bản mới, bản cũ ẩn đi.
+4. **Cột `<tên>_ref uuid` giữ nguyên**, chưa đổi sang FK. Bảng lưu đáp án cần chấm theo đề thì có `content_version int`. FK thật tới bảng Nội dung: để sau, làm từng chỗ.
+5. **App kiểm id trước khi ghi** (`ensureContentExists`); `npm run check:content-refs` tìm id trỏ tới nội dung không còn.
 
 ## Luồng chạy
 
 ```text
 Trình duyệt / mobile app / tablet ─▶ Vercel: Web (Next.js) ─▶ REST API /api/v1 (Hono)
-                 ├─ userDb()     ─▶ Cá nhân   (Auth, bảng người dùng, RLS)
-                 ├─ contentDb()  ─▶ Nội dung  (chỉ đọc, cache trên server)
-                 └─ Gemini (chấm Viết/Nói, gia sư) ─▶ kết quả ghi vào Cá nhân
-Trình duyệt ─▶ Storage Nội dung (tải thẳng audio, ảnh; link công khai)
-Script nạp nội dung (máy owner) ─▶ Nội dung (khoá service)
+                 ├─ userDb()     ─▶ bảng Cá nhân  (Auth, RLS theo người dùng)
+                 ├─ contentDb()  ─▶ bảng Nội dung (chỉ đọc, cache trên server)
+                 └─ Gemini (chấm Viết/Nói, gia sư) ─▶ kết quả ghi vào bảng Cá nhân
+Trình duyệt ─▶ Storage (tải thẳng audio, ảnh; link công khai)
+Script nạp nội dung (máy owner) ─▶ bảng Nội dung (khoá service)
 ```
 
-- Đăng nhập, đăng ký → Cá nhân.
-- Ghép dữ liệu 2 bên (VD danh sách bài + tiến độ): 2 truy vấn, ghép trong code.
-- Nội dung không bí mật: RLS cho phép mọi người `select`; không ai `insert/update/delete` qua app.
+- `contentDb()` dùng khoá `anon` của chính project này; `adminContentDb()` là client service-role chung.
+- Ghép dữ liệu 2 nhóm (VD danh sách bài + tiến độ): 2 truy vấn song song, ghép trong code.
 
 ## Tốc độ (yêu cầu phi chức năng)
 
@@ -103,11 +99,10 @@ Nội dung có `id + version` không bao giờ đổi → lưu lâu, không cầ
 
 | Biến | Dùng ở |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Cá nhân (như hiện tại) |
-| `CONTENT_SUPABASE_URL`, `CONTENT_SUPABASE_ANON_KEY` | Nội dung, app chỉ đọc |
-| `CONTENT_SUPABASE_SERVICE_ROLE_KEY` | Chỉ script nạp nội dung trên máy; không đưa lên Vercel |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | App (Cá nhân + đọc Nội dung) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server, script nạp nội dung; không đưa ra trình duyệt |
 
 ## Chạy local
 
-- Local: thêm `web/supabase-content/` (stack Supabase thứ 2, cổng 5443x; chỉ db, rest, storage, kong; không auth). Thêm khoảng 4 container.
-- Cả 2 project tự tạm dừng nếu 7 ngày không dùng (Free). Gói Free cho tối đa 2 project chạy cùng lúc.
+- `supabase start` ở thư mục gốc (`supabase/`, project_id `web`): 1 stack, mọi bảng. Nạp nội dung: `npm run content:seed` và các script trong `content/scripts/`.
+- Project Free tự tạm dừng nếu 7 ngày không dùng.

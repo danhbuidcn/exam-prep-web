@@ -2,13 +2,13 @@
 
 | File | Nội dung |
 | --- | --- |
-| [two-projects.md](two-projects.md) | 2 project Supabase (Cá nhân + Nội dung), tốc độ làm bài |
+| [one-project.md](one-project.md) | 1 project Supabase (nhóm bảng Cá nhân + Nội dung), tốc độ làm bài |
 | [db-personal.md](db-personal.md) | Schema cuối mọi bảng project Cá nhân |
-| [db-content.md](db-content.md) | Schema cuối mọi bảng project Nội dung (đề, bài, từ…) |
+| [db-content.md](db-content.md) | Schema cuối mọi bảng nhóm Nội dung (đề, bài, từ…) |
 | [ai.md](ai.md) | Lớp AI: provider, hàng chờ, hạn mức, cache, schema kết quả |
 | [speech.md](speech.md) | Nhận giọng nói, chấm Nói |
 | [content.md](content.md) | Nguồn nội dung, giấy phép, cách nạp |
-| [exam-prep.html](exam-prep.html) | Sơ đồ bản chạy thật: HTTPS → Vercel → 2 project Supabase Cloud |
+| [exam-prep.html](exam-prep.html) | Sơ đồ bản chạy thật: HTTPS → Vercel → Supabase Cloud |
 
 ## Code hiện tại
 
