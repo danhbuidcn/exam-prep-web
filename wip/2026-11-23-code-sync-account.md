@@ -1,6 +1,6 @@
 # Code đồng bộ: khảo sát → Đường học, mục tiêu ngày, Cài đặt
 
-Trạng thái: ⏳ chờ owner `ok`. Phụ thuộc: [road-tiers](2026-11-20-code-road-tiers.md) xong trước (cùng `packages/core/src/road/service.ts`).
+Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Phụ thuộc: [road-tiers](2026-11-20-code-road-tiers.md) xong trước (cùng `packages/core/src/road/service.ts`).
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (2 dòng Major: điểm bắt đầu theo khảo sát; phút/ngày → mục tiêu). Mockup chuẩn: [s1-account.md](../docs/specs/design/screens/s1-account.md) mục "Bản chạy thật", `demo/js/screens/s1-account.js`.

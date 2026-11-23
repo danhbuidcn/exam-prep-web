@@ -1,6 +1,6 @@
 # Code đồng bộ: Shadowing, Bài học, Trợ lý, Kho mẫu/Công cụ (đang là "Sắp có")
 
-Trạng thái: ⏳ chờ owner `ok`. Độc lập các plan khác về file (thêm route mới + `packages/shared/src/nav.ts`).
+Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Độc lập các plan khác về file (thêm route mới + `packages/shared/src/nav.ts`).
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Major: màn mockup có, web rơi vào `ComingSoon`). Mockup chuẩn: [s6-practice.md](../docs/specs/design/screens/s6-practice.md), `demo/js/screens/s6-practice.js`; spec sprint-6 tương ứng.

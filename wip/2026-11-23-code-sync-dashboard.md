@@ -1,6 +1,6 @@
 # Code đồng bộ: vòng mục tiêu hôm nay, thông báo, thống kê
 
-Trạng thái: ⏳ chờ owner `ok`. Độc lập các plan khác về file.
+Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Độc lập các plan khác về file.
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Major: vòng mục tiêu, trang Thông báo; Minor: thống kê). Mockup chuẩn: [s5-plan-stats.md](../docs/specs/design/screens/s5-plan-stats.md) (F8, F9, F10), engine `dailyGoalMet`.

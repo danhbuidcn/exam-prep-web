@@ -1,6 +1,6 @@
 # Code đồng bộ: bảng band, XP, ghi nhận lệch cố ý
 
-Trạng thái: ⏳ chờ owner `ok`. Chỉ `packages/core/src/scoring`, `progress/xp.ts`, spec/mockup; độc lập các plan khác.
+Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Chỉ `packages/core/src/scoring`, `progress/xp.ts`, spec/mockup; độc lập các plan khác.
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (3 dòng Minor: bảng band, band Viết, XP). Mockup chuẩn: `demo/js/engine.js`.
