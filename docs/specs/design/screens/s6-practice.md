@@ -194,3 +194,11 @@ Vòng bấm đầy đủ: [lộ trình người mới](../demo/index.html#/ielts
 | 44-ket-qua-chua-dat-63 | [desktop](../screenshots/s6-pron-44-ket-qua-chua-dat-63-desktop-light.png) | [tablet](../screenshots/s6-pron-44-ket-qua-chua-dat-63-tablet-light.png) | [mobile](../screenshots/s6-pron-44-ket-qua-chua-dat-63-mobile-light.png) | [mobile](../screenshots/s6-pron-44-ket-qua-chua-dat-63-mobile-dark.png) |
 | 46-bang-44-am-f3-cot-cach-viet | [desktop](../screenshots/s6-pron-46-bang-44-am-f3-cot-cach-viet-desktop-light.png) | [tablet](../screenshots/s6-pron-46-bang-44-am-f3-cot-cach-viet-tablet-light.png) | [mobile](../screenshots/s6-pron-46-bang-44-am-f3-cot-cach-viet-mobile-light.png) | [mobile](../screenshots/s6-pron-46-bang-44-am-f3-cot-cach-viet-mobile-dark.png) |
 | 48-duong-hoc-muc-phat-am-buoc-tiep-theo-ca- | [desktop](../screenshots/s6-pron-48-duong-hoc-muc-phat-am-buoc-tiep-theo-ca--desktop-light.png) | [tablet](../screenshots/s6-pron-48-duong-hoc-muc-phat-am-buoc-tiep-theo-ca--tablet-light.png) | [mobile](../screenshots/s6-pron-48-duong-hoc-muc-phat-am-buoc-tiep-theo-ca--mobile-light.png) | [mobile](../screenshots/s6-pron-48-duong-hoc-muc-phat-am-buoc-tiep-theo-ca--mobile-dark.png) |
+
+## Chạy thật (mockup-real)
+
+- Shadowing: thư viện lấy 30 bài thật từ dữ liệu Chính tả (có mp3) + Speaking mẫu từ `data/speaking.js` (trình duyệt đọc câu hỏi). Ghi âm giả lập: lần 1 nói thiếu/lệch vài từ (cố định theo câu), lần 2 đúng; chấm từng từ đúng/sai/thiếu, câu đạt ≥ 50% lần đầu +10 XP; từ sai vào Nhật ký lỗi, nói đúng lại thì "Đã sửa".
+- Công cụ → Chấm Task 1/2 và Chấm Part: dùng cùng bộ chấm với màn Viết/Nói, mở kết quả ở Nhận xét.
+- Phát âm (F8): bước đạt ≥ 80% ghi `progress.done('pron')` (+15 XP). `?res=pass&save=1` xem trước kết quả và vẫn ghi tiến độ (dùng cho test).
+- Chưa thật: Bài mẫu và Bài học chat vẫn là nội dung mẫu (repo chưa có dữ liệu bài mẫu thật).
+- Kiểm: `node tools/demo-flow-dictation.mjs` (phần Shadowing), `node tools/demo-flow-practice.mjs`.

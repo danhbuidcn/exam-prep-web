@@ -80,3 +80,10 @@ Ngữ pháp chạy trên `demo/data/grammar.js` (4 tầng, 55 bài có nội dun
 - Chấm câu tự nhập: bỏ hoa thường, dấu cuối câu, rút gọn (don't = do not); sai đúng 1 ký tự báo "gần đúng".
 - Xong bài: `progress.done('grammar_lesson')`, XP = điểm% ÷ 4 (tối thiểu 5); làm lại không cộng lần 2. Xong Tìm lỗ hổng: +15 XP (`grammar_check`).
 - Luồng kiểm: [demo-flow-grammar.mjs](../../../../tools/demo-flow-grammar.mjs) trả lời đúng cả 20 câu bằng đáp án trong dữ liệu; ảnh `screenshots/flow-grammar-*`.
+
+## Chính tả chạy thật (mockup-real, phần của kế hoạch Luyện tập)
+
+- `/ielts/dictation` đọc 30 bài thật từ `data/dictation.js` (A1/A2/B1 × 10 chủ đề, mỗi bài 8 câu, có mp3 trong `data/audio/dictation`). Nạp lười khi mở; mp3 lỗi thì đọc bằng giọng trình duyệt.
+- Chấm theo từng từ (đúng / sai), tính % và XP (10 × tỉ lệ đúng, trừ 15% mỗi gợi ý); xong bài → `progress.done('dictation')`.
+- Từ gõ sai ghi vào store dùng chung `real-errors` (hiện ở Nhật ký lỗi Viết & Nói); làm lại bài và gõ đúng thì lỗi thành "Đã sửa".
+- Kiểm: `node tools/demo-flow-dictation.mjs`.

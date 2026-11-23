@@ -80,3 +80,13 @@ Cách xem trước trạng thái bằng tham số link: `?state=loading|error` (
 | 51-nhat-ky-loi-ban-do-paraphrase | [Máy tính](../screenshots/s2-tests-51-nhat-ky-loi-ban-do-paraphrase-desktop-light.png) | [Tablet](../screenshots/s2-tests-51-nhat-ky-loi-ban-do-paraphrase-tablet-light.png) | [Điện thoại](../screenshots/s2-tests-51-nhat-ky-loi-ban-do-paraphrase-mobile-light.png) | [tối](../screenshots/s2-tests-51-nhat-ky-loi-ban-do-paraphrase-desktop-dark.png) | [tối](../screenshots/s2-tests-51-nhat-ky-loi-ban-do-paraphrase-mobile-dark.png) |
 | 55-may-tinh-band-tong | [Máy tính](../screenshots/s2-tests-55-may-tinh-band-tong-desktop-light.png) | [Tablet](../screenshots/s2-tests-55-may-tinh-band-tong-tablet-light.png) | [Điện thoại](../screenshots/s2-tests-55-may-tinh-band-tong-mobile-light.png) | [tối](../screenshots/s2-tests-55-may-tinh-band-tong-desktop-dark.png) | [tối](../screenshots/s2-tests-55-may-tinh-band-tong-mobile-dark.png) |
 | 58-may-tinh-reading-general-30-40 | [Máy tính](../screenshots/s2-tests-58-may-tinh-reading-general-30-40-desktop-light.png) | [Tablet](../screenshots/s2-tests-58-may-tinh-reading-general-30-40-tablet-light.png) | [Điện thoại](../screenshots/s2-tests-58-may-tinh-reading-general-30-40-mobile-light.png) | [tối](../screenshots/s2-tests-58-may-tinh-reading-general-30-40-desktop-dark.png) | [tối](../screenshots/s2-tests-58-may-tinh-reading-general-30-40-mobile-dark.png) |
+
+## Chạy thật (mockup-real)
+
+- 5 đề thật từ `data/tests.js`: Listening L1–L2, Reading Academic R1–R2, Reading General R3. Id cũ trong link (`cam15-t2`…) chọn đề thật theo kỹ năng; riêng `m1t1` giữ đề mẫu cũ cho các màn chụp ảnh.
+- Mọi loại câu có trong dữ liệu đều vẽ được: điền từ (note/sentence/summary/short answer, có đáp án thay thế), chọn 1 hoặc 2 đáp án, ghép (kèm hộp lựa chọn A–F, i–viii), True/False/Not Given, Yes/No/Not Given.
+- Đồng hồ thật (engine.timer): cả đề Listening 32 phút, Reading 60 phút; luyện phần 8 / 20 phút mỗi phần. Hết giờ tự nộp. Thoát giữa chừng lưu nháp (đáp án + giờ còn lại) và "Tiếp tục" ở danh sách.
+- Nghe: đề mẫu chưa có file audio nên trình duyệt đọc lời thoại (mỗi người nói một giọng). Luyện: nghe lại không giới hạn. Chế độ thi: mỗi Part phát 1 lần, không dừng.
+- Nộp → chấm theo `data/tests` → band (`score.band`; Reading General dùng bảng General) → `progress.done` (XP: luyện L 10 / R 15, cả đề L 40 / R 55; làm lại không cộng lần 2). Xem lại từng câu: đáp án, lời giải tiếng Việt, đoạn chứa đáp án.
+- Lịch sử và Nhật ký lỗi chỉ gồm bài bạn làm. Vào từ Đường học (`from=road`): màn kết quả có nút "Về Lộ trình".
+- Kiểm: `node tools/demo-flow-tests.mjs`.

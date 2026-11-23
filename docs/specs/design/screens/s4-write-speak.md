@@ -73,3 +73,12 @@ Tham số: `st=empty|typing|grading|result|quota` (không có `st` = viết tự
 Bản tối: thay `light` bằng `dark`.
 
 Đã tự chốt: điểm /10 (không band, tầng Nền tảng chưa chấm band); câu đúng vẫn có dòng nhận xét, "Câu tốt hơn" chỉ khi có cách viết hay hơn; Nộp tắt tới khi đủ 3 câu (mỗi câu ≥ 5 từ) hoặc ≥ 80 từ; hết lượt AI vẫn tính mục xong.
+
+## Chạy thật (mockup-real)
+
+- Đề thật: 9 đề Viết (`data/writing.js`, biểu đồ line / bar / pie / table / mixed / map / thư) và 6 đề Nói (`data/speaking.js`). Impromptu dùng kho chủ đề sẵn có.
+- Viết: đếm từ thật, đồng hồ đếm ngược (quá giờ đếm âm). Nói: nút ghi → đồng hồ, không dùng micro; lời nói giả lập lấy từ kho câu trả lời + gợi ý mở đầu thật.
+- Nộp → "Đang chấm…" 1,5 giây (`ai.feedback`, cùng bài cho cùng nhận xét) → 4 tiêu chí + band, lỗi gạch chân (luật kiểm tra trên chữ của người học: mạo từ, chia động từ, can not, a lot of, very + tính từ, collocation, câu quá dài, bài ngắn), bản sửa, kết quả lưu ở Nhận xét.
+- Điểm + XP vào `progress` (Viết 20 / cả đề 30 / Nói 30); lỗi vào `real-errors`. Màn Viết ngắn (`/ielts/writing/short`) chấm câu bằng cùng luật.
+- Nhật ký lỗi Viết & Nói (`/ielts/mistakes`): lỗi từ Viết, Nói, Chính tả, Shadowing; gõ lại đúng → "Đã sửa", +5 XP.
+- Kiểm: `node tools/demo-flow-write-speak.mjs`.
