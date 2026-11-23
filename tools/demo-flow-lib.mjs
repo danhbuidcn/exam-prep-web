@@ -30,7 +30,7 @@ export async function startFlow(name, { outDir = "docs/specs/design/screenshots"
 
   const f = {
     page, ok,
-    go: async (hash, ms = 500) => { await page.goto(`${BASE}${hash}${hash.includes("?") ? "&" : "?"}d=desktop&t=light`); await page.waitForTimeout(ms); },
+    go: async (hash, ms = 500) => { await page.goto(`${BASE}${hash}${hash.includes("?") ? "&" : "?"}d=desktop&t=light`); await page.reload(); await page.waitForTimeout(ms); },
     hash: () => page.evaluate(() => location.hash),
     text: (sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText.replace(/\s+/g, " ").trim() : ""; }, sel),
     count: (sel) => page.evaluate((s) => document.querySelectorAll(s).length, sel),
@@ -63,6 +63,7 @@ export async function startFlow(name, { outDir = "docs/specs/design/screenshots"
         }
       }
       await page.setViewportSize({ width: 1440, height: 900 });
+      await f.go(hash);   // back to the normal view (toolbar visible) for the next flow step
     },
     async finish() {
       await browser.close();
