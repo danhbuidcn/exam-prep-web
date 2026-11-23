@@ -18,8 +18,12 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
 ## Plan
-- [ ] Đọc phần `roots-4` của plan-full, định dạng, lô mẫu
+- [x] Đọc phần `roots-4` của plan-full, định dạng, lô mẫu
+  - Kết quả: 31 nhóm · 206 từ, chia 5 lô: `roots-4-01` (nhóm 1–7, 48 từ) · `-02` (8–14, 44) · `-03` (15–21, 45) · `-04` (22–27, 42) · `-05` (28–31, 27). Brief + IPA UK: `content/vocab/batches/roots-4-0N.md`.
+  - Dòng gốc nằm sẵn trong `plan-full.jsonl` (validate đọc mọi `roots/*.jsonl`) → không tạo `roots/roots-4.jsonl` (sẽ trùng id). Nhóm `part: "1/1"`.
+  - Lỗi dữ liệu: 4 từ không chứa dạng nào của gốc → validate sẽ báo lỗi (nhóm volv/fig/stinct còn 5 từ nếu bỏ). Sửa giống roots-1..3: thêm dạng viết vào `spec/roots.txt` và cùng dòng đó trong `plan-full.jsonl` (đã so khớp với output chạy thử `build-plan-full.mjs` ra scratchpad): volv + `volu` (volume), vor + `vour` (devour), fig + `fict` (fictional), stinct + `tingu` (extinguish).
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-4-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
+  - [ ] roots-4-01 · [ ] roots-4-02 · [ ] roots-4-03 · [ ] roots-4-04 · [ ] roots-4-05
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả

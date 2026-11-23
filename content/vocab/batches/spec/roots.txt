@@ -155,8 +155,8 @@ vers|vers,vert|quay|Latin: vertere (versum) = quay|reverse version convert conve
 vit|vit|sống|Latin: vita = sự sống|vital vitality vitamin revitalize revitalise vitally devitalize
 voc|voc,vok|gọi · giọng|Latin: vocare = gọi; vox (vocis) = giọng|vocal vocabulary voice advocate advocacy vocation invoke provoke revoke evoke convocation
 vol|vol|ý muốn|Latin: velle (voluntas) = muốn|volunteer voluntary voluntarily volition benevolent malevolent involuntary
-volv|volv,volut|cuộn|Latin: volvere (volutum) = cuộn|revolve revolution revolutionary evolve evolution involve involvement volume revolver
-vor|vor|ăn|Latin: vorare = nuốt|devour voracious carnivore herbivore omnivore voraciously carnivorous
+volv|volv,volut,volu|cuộn|Latin: volvere (volutum) = cuộn|revolve revolution revolutionary evolve evolution involve involvement volume revolver
+vor|vor,vour|ăn|Latin: vorare = nuốt|devour voracious carnivore herbivore omnivore voraciously carnivorous
 zo|zo,zoo|động vật|Hy Lạp: zoon = động vật|zoo zoology zoologist zoological zodiac zoom
 act|act,ag|làm · hành động|Latin: agere (actum) = làm, hành động|act action active actively activity actor actress react reaction agent agenda agency actual actually
 anthrop|anthrop|con người|Hy Lạp: anthropos = con người|anthropology anthropologist philanthropy philanthropist misanthrope anthropoid
@@ -168,7 +168,7 @@ text|text|dệt · văn bản|Latin: texere (textum) = dệt|text textile textur
 tour|tour,turn|vòng · quay|Latin: tornus = cái tiện; Pháp cổ: tourner = quay|tour tourist tourism tournament detour contour turn return
 clin|clin,cli|nghiêng|Hy Lạp: klinein = nghiêng; Latin: clinare = nghiêng|incline decline recline inclination climate climax clinic clinical disinclined
 cult|cult|trồng trọt · chăm bón|Latin: colere (cultum) = trồng trọt, chăm bón|culture cultural cultivate cultivation agriculture agricultural horticulture cult aquaculture
-fig|fig|hình dạng|Latin: figura = hình dáng; fingere = nặn|figure configure figurative disfigure transfigure fiction fictional
+fig|fig,fict|hình dạng|Latin: figura = hình dáng; fingere = nặn|figure configure figurative disfigure transfigure fiction fictional
 flor|flor,flour|hoa|Latin: flos (floris) = hoa|flower floral florist flourish flora florid
 frater|frater|anh em|Latin: frater = anh em|fraternal fraternity fraternise fratricide
 hum|hum|đất · con người|Latin: humus = đất; homo (hominis) = con người|human humane humanity humble humid humiliate humidity humanitarian
@@ -197,7 +197,7 @@ rap|rap,rav|chộp lấy|Latin: rapere = chộp, cướp|rapid rapidly rapture r
 rot|rot,rol|bánh xe · quay|Latin: rota = bánh xe|rotate rotation rotor rotary roll role control
 scrut|scrut|xem xét|Latin: scrutari = xem xét kỹ|scrutiny scrutinise scrutinize inscrutable
 spic|spic,spec|nhìn thấy|Latin: specere = nhìn|conspicuous suspicious suspicion auspicious spectacle spectator
-stinct|stinct,sting|đâm · phân biệt|Latin: stinguere = đâm, dập tắt; distinguere = phân biệt|distinct distinction distinguish distinctive instinct extinct extinguish extinction instinctive
+stinct|stinct,sting,tingu|đâm · phân biệt|Latin: stinguere = đâm, dập tắt; distinguere = phân biệt|distinct distinction distinguish distinctive instinct extinct extinguish extinction instinctive
 sum|sum,sumpt|lấy|Latin: sumere (sumptum) = lấy|assume assumption consume consumption consumer resume presume summary
 surg|surg,sourc|trỗi dậy|Latin: surgere = trỗi dậy|surge resurgence insurgent resurrect source insurrection surgeon
 tard|tard|chậm|Latin: tardus = chậm|retard tardy retarded tardiness
