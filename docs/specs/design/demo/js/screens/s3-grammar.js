@@ -121,6 +121,25 @@
     { s: 'The market closes at noon on Sundays.', k: [2, 4, 6], vi: 'Chợ đóng cửa lúc trưa vào Chủ nhật.' },
     { s: 'We carry everything home in a basket.', k: [1, 6], vi: 'Chúng tôi mang mọi thứ về nhà trong giỏ.' }
   ];
+  // Chính tả thật: 30 bài (data/dictation.js, có audio mp3). Nạp lười khi mở /ielts/dictation; DICT/SENT chuyển sang dữ liệu thật.
+  var RD = { ok: false, err: false, loading: false };
+  function rdLoad(A) {
+    if (RD.ok || RD.loading) return;
+    RD.loading = true; RD.err = false;
+    A.loadData('dictation').then(function (list) {
+      DICT = list.map(function (l) {
+        return { id: l.id, name: l.titleVi || l.title, lv: l.cefr, tp: l.topic, n: l.sentences.length, dur: Math.round(l.sentences.reduce(function (a, x) { return a + (x.seconds || 3); }, 0) * 2), done: 0, last: null, real: l };
+      });
+      TOPICS = DICT.map(function (d) { return d.tp; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      RD.ok = true; RD.loading = false; A.render();
+    }, function () { RD.err = true; RD.loading = false; A.render(); });
+  }
+  function rdSent(d) { return d.real ? d.real.sentences.map(function (x) { return { s: x.text, k: x.blanks, vi: x.vi, audio: x.audio }; }) : null; }
+  function rdWrong(t, S, words) {   // từ gõ sai → Nhật ký lỗi (S6) dùng chung
+    var A = EP.api(), st = A.store('real-errors'), all = st.get('list', []), d = A.engine.today();
+    words.forEach(function (w) { if (!all.some(function (e) { return e.src === 'dictation' && e.key === t.id + ':' + w; })) all.push({ src: 'dictation', key: t.id + ':' + w, word: w, text: S.s, vi: S.vi, lesson: t.id, date: d, fixed: false }); });
+    st.set('list', all);
+  }
   var NUM = { ten: '10', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
   var SPEEDS = ['0.5', '0.75', '1', '1.25', '1.5'];
   var REPLAYS = [['0', 'Không'], ['1', '1 lần'], ['2', '2 lần'], ['3', '3 lần'], ['inf', 'Liên tục']];
@@ -386,7 +405,7 @@
     var tpOpts = [['all', 'Tất cả chủ đề']].concat(TOPICS.map(function (t) { return [t, t]; }));
     var filt = '<div class="s3g-dfilt">' + A.ui.seg([['all', 'Tất cả cấp'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']], lv, 's3g:dlv') + dropdown('topic', 'Chủ đề', tpOpts, tpc, A) + '</div>';
     var cards = list.map(function (d) {
-      var at = prog[d.id] != null ? prog[d.id] : d.done, started = at > 0 && at < d.n;
+      var pg0 = A.engine.progress.get('dictation', d.id), at = prog[d.id] != null ? prog[d.id] : d.done, started = at > 0 && at < d.n; d.last = pg0 ? pg0.score : d.last;
       return '<article class="card s3g-deck"><div class="s3g-dh"><b>' + esc(d.name) + '</b><span class="chip">' + d.lv + '</span></div><span class="hint">' + d.n + ' câu · ' + Math.floor(d.dur / 60) + ':' + ('0' + d.dur % 60).slice(-2) + ' · Chép câu · Điền từ</span>' + bar3(at, d.n) +
         '<span class="hint">' + at + '/' + d.n + ' câu' + (d.last ? ' · lần trước ' + d.last + '%' : '') + '</span><div class="s3g-btns">' + A.ui.btn(started ? 'Tiếp tục' : 'Bắt đầu', { kind: started ? 'pri' : 'out', sm: true, href: '#/ielts/dictation/' + d.id + '?mode=full' }) + '</div></article>';
     }).join('');
@@ -398,16 +417,18 @@
   function dset() { return store().get('dictSet', { replay: '0', gap: '0.5' }); }
   function dictRun(id, q, A) {
     var d = DICT.filter(function (x) { return x.id === id; })[0] || DICT[0], mode = q.mode === 'blanks' ? 'blanks' : 'full';
+    if (rdSent(d)) SENT = rdSent(d);
     var key = d.id + mode + (q.done || '') + (q.at || '') + (q.g || '');
     if (!ui.dt || ui.dt.key !== key) {
       var prog = store().get('dict', {}), start = prog[d.id] != null ? prog[d.id] : d.done;
-      ui.dt = { key: key, id: d.id, mode: mode, i: q.at ? Math.max(0, Math.min(7, +q.at - 1)) : Math.min(start, 7), vals: {}, hints: 0, totalHints: 0, graded: null, firstDone: null, xp: 0, right: 0, all: 0, wrong: [], playing: false, speed: '1', retried: false, show: false };
+      ui.dt = { key: key, id: d.id, mode: mode, i: q.at ? Math.max(0, Math.min(SENT.length - 1, +q.at - 1)) : start >= SENT.length ? 0 : Math.min(start, SENT.length - 1), vals: {}, hints: 0, totalHints: 0, graded: null, firstDone: null, xp: 0, right: 0, all: 0, wrong: [], playing: false, speed: '1', retried: false, show: false };
       if (q.g) { var S0 = SENT[ui.dt.i], ws0 = words(S0.s); ws0.forEach(function (w, j) { if (mode === 'full' || S0.k.indexOf(j) >= 0) ui.dt.vals[j] = q.g === 'ok' || j % 3 ? bare(w) : bare(w).slice(0, -1) + 'x'; }); dictGrade(); }
     }
     var t = ui.dt, N = SENT.length;
     var o = { back: roadBack(q, '#/ielts/dictation'), title: d.name, seg: { items: [['full', 'Chép câu'], ['blanks', 'Điền từ']], on: mode, act: 's3g:dmode' } };
     if (q.done || t.i >= N) {
       var r = q.done ? { acc: 88, hints: 2, xp: 66, wrong: ['ingredients', 'discount', 'basket'] } : { acc: t.all ? Math.round(t.right / t.all * 100) : 0, hints: t.totalHints, xp: t.xp, wrong: t.wrong };
+      if (!q.done && !t.saved && d.real) { t.saved = A.engine.progress.done('dictation', d.id, { score: r.acc, xp: t.xp }); var st0 = store().get('dict', {}); st0[d.id] = SENT.length; store().set('dict', st0); }
       o.q = { total: N, cur: N, done: SENT.map(function (_, i) { return i + 1; }), nav: false };
       o.body = '<section class="card s3g-sum"><h2>Tổng kết · ' + esc(d.name) + '</h2><div class="s3g-stats"><div><b>' + r.acc + '%</b><span class="hint">Độ chính xác</span></div><div><b>' + r.hints + '</b><span class="hint">Gợi ý đã dùng</span></div><div><b>+' + r.xp + '</b><span class="hint">XP</span></div></div>' +
         (r.wrong.length ? '<div class="s3g-wrong"><b>Từ sai</b><p>' + r.wrong.map(esc).join(', ') + '</p>' + A.ui.btn('Lưu từ sai vào Từ của tôi', { kind: 'out', sm: true, act: 's3g:dsave' }) + '</div>' : '<p>Không sai từ nào.</p>') +
@@ -443,6 +464,7 @@
     });
     var xp = Math.round(10 * (right / n) * Math.max(0, 1 - 0.15 * t.hints) + 1e-9);
     if (!t.firstDone) { t.xp += xp; t.right += right; t.all += n; t.firstDone = { xp: xp }; }
+    if (!t.firstDone.logged && DICT.some(function (x) { return x.id === t.id && x.real; })) { t.firstDone.logged = 1; var miss = ws.filter(function (w, j) { return res[j] === false; }).map(function (w) { return bare(w).toLowerCase(); }); if (miss.length) rdWrong(t, S, miss); }
     res.right = right; res.n = n; res.allOk = right === n; res.xp = t.firstDone.xp;
     t.graded = res;
   }
@@ -481,7 +503,8 @@
     var t = ui.dt; if (!t) return; t.playing = on;
     var b = document.getElementById('s3g-play'); if (b) { b.innerHTML = playLabel(on); b.setAttribute('aria-label', on ? 'Dừng' : 'Phát'); }
   }
-  function stopPlay() { var t = ui.dt; if (!t) return; clearTimeout(t.timer); t.left = 0; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } t.playing = false; }
+  var AUD = null;
+  function stopPlay() { var t = ui.dt; if (!t) return; clearTimeout(t.timer); t.left = 0; if (AUD) { AUD.onended = null; try { AUD.pause(); } catch (e) { /* bỏ qua */ } } try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } t.playing = false; }
   function speak(text, rate) { try { var sy = window.speechSynthesis; if (!sy) return; sy.cancel(); var m = new SpeechSynthesisUtterance(text); m.lang = 'en-GB'; m.rate = +rate || 1; sy.speak(m); } catch (e) { /* bỏ qua */ } }
   function playSentence() {
     var t = ui.dt; if (!t || t.i >= SENT.length) return;
@@ -489,6 +512,14 @@
     var c = dset(); t.left = c.replay === 'inf' ? Infinity : +c.replay;
     var once = function () {
       var text = SENT[t.i].s, rate = +t.speed;
+      if (SENT[t.i].audio) {   // audio thật (mp3 trong data/audio/dictation); lỗi tải → đọc bằng giọng trình duyệt
+        if (!AUD) AUD = new Audio();
+        AUD.onended = null; AUD.src = SENT[t.i].audio; AUD.playbackRate = rate; setPlaying(true);
+        AUD.onended = function () { if (t.left > 0) { t.left--; t.timer = setTimeout(once, +c.gap * 1000); } else setPlaying(false); };
+        AUD.onerror = function () { AUD.onended = null; speak(text, rate); t.timer = setTimeout(function () { setPlaying(false); }, Math.max(800, words(text).length * 380 / rate)); };
+        var pr = AUD.play(); if (pr && pr.catch) pr.catch(function () { /* chặn tự phát: bấm Phát lại */ setPlaying(false); });
+        return;
+      }
       speak(text, rate); setPlaying(true);
       t.timer = setTimeout(function () {
         if (t.left > 0) { t.left--; t.timer = setTimeout(once, +c.gap * 1000); } else setPlaying(false);
@@ -502,6 +533,11 @@
     if (p[0] !== 'ielts' || (p[1] !== 'grammar' && p[1] !== 'dictation')) return null;
     sync(q);
     if (p[1] === 'dictation') {
+      if (!RD.ok && !q.state) {
+        rdLoad(A);
+        var wait = RD.err ? A.ui.error({ act: 's3g:rdretry' }) : A.ui.loading();
+        return p[2] ? { full: true, active: 'dictation', html: A.ui.examFrame({ back: { label: 'Chính tả', href: '#/ielts/dictation' }, title: 'Chính tả', body: wait }) } : { active: 'dictation', html: page('s3g-dict-list', 'Chính tả', '', wait) };
+      }
       if (!p[2]) return { active: 'dictation', html: dictList(q, A) };
       return { full: true, active: 'dictation', html: dictRun(p[2], q, A) };
     }
@@ -641,7 +677,7 @@
     var fb = ans ? '<div class="s3g-fb ' + (ok ? 'ok' : 'bad') + '" role="status"><b>' + (ok ? 'Chính xác' : (st.typo && st.typo[i] ? 'Gần đúng, sai 1 ký tự' : 'Chưa đúng')) + '</b><p>' + esc(ex.explainVi) + '</p>' + (ok ? '' : '<p>Đáp án: <b>' + esc(ex.type === 'recognition' ? ex.answers[0] + '. ' + ex.options['ABCD'.indexOf(ex.answers[0])] : ex.answers[0]) + '</b></p>') + '</div>' : '';
     var last = i + 1 >= n;
     var foot = '<div class="s3g-pf"><span></span>' + A.ui.btn(last ? 'Xem kết quả' : 'Câu tiếp', { kind: 'pri', act: last ? 's3g:rgfin' : 's3g:rgnext', data: { id: x.id }, disabled: !ans }) + '</div>';
-    var body = '<section class="card s3g-q"><div class="s3g-qh"><span class="chip">' + KIND_VI[ex.type] + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(ex.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p>' + inner + fb + '</section>' + foot;
+    var body = '<section class="card s3g-rq"><div class="s3g-qh"><span class="chip">' + KIND_VI[ex.type] + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(ex.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p>' + inner + fb + '</section>' + foot;
     return A.ui.examFrame({ back: bk, title: l.nameEn, q: { label: 'Câu ' + (i + 1) + '/' + n, bar: Math.round(i / n * 100) }, body: body });
   }
   function rgFinish(A, id) {
@@ -669,7 +705,7 @@
     var i = Math.max(0, Math.min(n - 1, s.i | 0)), it = items[i], ans = s.a[i] != null, c = it.c;
     var opts = c.options.map(function (t, j) { var cls = 'opt' + (ans ? (j === c.answer ? ' on' : j === s.a[i] ? ' bad' : '') : ''); return '<button type="button" class="' + cls + '" data-act="s3g:rcpick" data-v="' + j + '"' + (ans ? ' aria-disabled="true"' : '') + '><b>' + esc(t) + '</b></button>'; }).join('');
     var last = i + 1 >= n;
-    var body = '<section class="card s3g-q"><div class="s3g-qh"><span class="chip">' + esc(it.topic.nameVi) + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(c.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p><div class="opts" role="group">' + opts + '</div>' +
+    var body = '<section class="card s3g-rq"><div class="s3g-qh"><span class="chip">' + esc(it.topic.nameVi) + '</span><span class="hint">Câu ' + (i + 1) + '/' + n + '</span></div><p class="s3g-qt">' + esc(c.prompt).replace(/___/g, '<span class="blank">___</span>') + '</p><div class="opts" role="group">' + opts + '</div>' +
       (ans ? '<div class="s3g-fb ' + (s.a[i] === c.answer ? 'ok' : 'bad') + '" role="status"><b>' + (s.a[i] === c.answer ? 'Chính xác' : 'Chưa đúng') + '</b><p>Đáp án: ' + esc(c.options[c.answer]) + '</p></div>' : '') + '</section><div class="s3g-pf"><span></span>' + A.ui.btn(last ? 'Xem bản đồ' : 'Câu tiếp', { kind: 'pri', act: last ? 's3g:rcfin' : 's3g:rcnext', disabled: !ans }) + '</div>';
     return A.ui.examFrame({ back: bk, title: 'Tìm lỗ hổng', q: { label: 'Câu ' + (i + 1) + '/' + n, bar: Math.round(i / n * 100) }, body: body });
   }
@@ -688,6 +724,7 @@
   function act(a, el, A) {
     var v = el.dataset.v, q = A.parse().q;
     if (a === 'retry') return A.go(A.parse().path + (q.s ? '?s=' + q.s : ''));
+    if (a === 'rdretry') { RD.err = false; return A.render(); }
     if (a === 'rgretry') { RG.err = false; RG.busy = false; return A.render(); }
     if (a === 'rtier') { var ri = +v, rc = ui.rt == null ? (function () { var nx0 = RG.flat.length ? nextLesson(A) : null; return nx0 ? RG.data.indexOf(nx0.tier) : 0; })() : ui.rt; ui.rt = rc === ri ? -1 : ri; return A.render(); }
     if (a === 'rgpick') { var s1 = gSt(A, el.dataset.id), x1 = RG.flat.filter(function (y) { return y.id === el.dataset.id; })[0], i1 = s1.i | 0; if (s1.a[i1] == null) { s1.a[i1] = v; s1.ok[i1] = v === x1.lesson.exercises[i1].answers[0]; gSave(el.dataset.id, s1); } return A.render(); }

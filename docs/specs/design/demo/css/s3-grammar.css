@@ -193,3 +193,22 @@ a.s3g-row:hover { background:var(--muted); }
   .s3g-dfilt .s3g-dd, .s3g-dfilt .s3g-ddb { width:100%; }
   .s3g-dots i { width:12px; height:12px; }
 }
+
+/* ── Ngữ pháp thật: luyện từng câu, kết quả, bài học từ nội dung ── */
+.s3g-rq { display:flex; flex-direction:column; gap:16px; padding:20px; }
+.s3g-rq .opts { display:flex; flex-direction:column; gap:8px; }
+.s3g-rq .opt.bad { border:2px solid var(--destructive); padding:11px 15px; background:color-mix(in srgb,var(--destructive) 10%,transparent); }
+.s3g-qh { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.s3g-qt { font-size:20px; line-height:30px; font-weight:600; overflow-wrap:anywhere; }
+.s3g-qt .blank { display:inline-block; min-width:56px; padding:0 4px; border:0; border-bottom:2px solid var(--muted-fg); border-radius:0; background:none; text-align:center; color:var(--muted-fg); }
+.s3g-pf { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }
+.s3g-xp { font-size:20px; line-height:28px; font-weight:700; color:var(--primary-text); }
+.s3g-sum .s3g-stats { grid-template-columns:repeat(2,1fr); }
+.s3g-wl { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.s3g-wl li { padding:12px; border-radius:var(--radius); background:var(--secondary); overflow-wrap:anywhere; }
+.s3g-exl { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.s3g-md-h { margin:16px 0 8px; font-size:16px; line-height:24px; font-weight:600; }
+.s3g-md-h:first-child { margin-top:0; }
+.s3g-lesson .card p { margin:8px 0; overflow-wrap:anywhere; }
+.s3g-lesson .s3g-tbl { display:block; max-width:100%; overflow-x:auto; }
+@container app (max-width:767px) { .s3g-rq { padding:16px; } .s3g-qt { font-size:18px; line-height:28px; } .s3g-sum .s3g-stats { grid-template-columns:1fr 1fr; } }
