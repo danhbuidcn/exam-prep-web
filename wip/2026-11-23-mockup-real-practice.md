@@ -16,7 +16,7 @@ Owner (2026-11-23): xem [plan 1](2026-11-23-mockup-real-engine.md).
 - [x] Chính tả + Shadowing: 30 bài thật + audio, chấm theo từng từ (đúng/thiếu/sai), tính % và XP
 - [x] Viết + Nói + Impromptu: đề thật, đếm từ thật, hẹn giờ, ghi âm giả lập (nút bấm → đồng hồ, không dùng micro), nộp → `ai.feedback` (đang chấm 1.5 s → nhận xét 4 tiêu chí + band + sửa lỗi gạch chân), lưu vào Nhận xét + Nhật ký lỗi
 - [x] Phát âm (F8) + Luyện tập S6 (Nhận xét, Nhật ký lỗi, Bài mẫu, Công cụ): lỗi từ bài Viết/Chính tả vừa làm xuất hiện thật trong Nhật ký lỗi; luyện lại → lỗi được đánh dấu đã sửa
-- [ ] Mỗi phân hệ: `tools/demo-flow-<module>.mjs` chạy 1 luồng trọn vẹn (vào từ Đường học, làm, nộp, quay về) không lỗi console; ảnh chụp 3 cỡ × sáng/tối; `mockup-shots` xanh
+- [x] Mỗi phân hệ: `tools/demo-flow-<module>.mjs` chạy 1 luồng trọn vẹn (vào từ Đường học, làm, nộp, quay về) không lỗi console; ảnh chụp 3 cỡ × sáng/tối; `mockup-shots` xanh (xong: 4 flow all good, ảnh `flow-*`, mockup-shots xanh; xem Kết quả)
 - [x] Cập nhật `docs/specs/design/screens/<module>.md` (ngắn, chỉ sự thật), commit từng bước, chỉ tiêu đề
 ## Kết quả
 - **Đã làm:** Đọc/Nghe/Đề thi thử chạy trên 5 đề thật ([s2-tests.js](../docs/specs/design/demo/js/screens/s2-tests.js)); Chính tả 30 bài thật + mp3 (sửa trong [s3-grammar.js](../docs/specs/design/demo/js/screens/s3-grammar.js)); Shadowing thật ([s6-practice.js](../docs/specs/design/demo/js/screens/s6-practice.js)); Viết/Nói/Impromptu/Viết ngắn chấm thật ([s4-write-speak.js](../docs/specs/design/demo/js/screens/s4-write-speak.js), [s4-short-writing.js](../docs/specs/design/demo/js/screens/s4-short-writing.js)); Nhật ký lỗi Viết & Nói thật có luyện lại → "Đã sửa"; Công cụ chấm dùng cùng bộ chấm; Phát âm ghi `progress`.
