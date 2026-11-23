@@ -1,0 +1,287 @@
+{
+  "unit": 6,
+  "name_vi": "Trọng âm từ",
+  "name_en": "Word stress",
+  "steps": [
+    { "no": 1, "kind": "review", "title_vi": "Ôn tập", "title_en": "Review", "minutes": 10, "cards": [], "items": [] },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "2 âm tiết: danh – động",
+      "title_en": "Two syllables: noun vs verb",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Danh từ, tính từ nhấn đầu",
+          "body": "Phần lớn danh từ và tính từ 2 âm tiết nhấn âm tiết đầu. Dấu ˈ trong phiên âm đứng ngay trước âm tiết được nhấn.",
+          "examples": [
+            { "word": "table", "ipa": "/ˈteɪbl/", "note": "ˈTAble" },
+            { "word": "paper", "ipa": "/ˈpeɪpə/", "note": "ˈPAper" },
+            { "word": "window", "ipa": "/ˈwɪndəʊ/", "note": "ˈWINdow" },
+            { "word": "happy", "ipa": "/ˈhæpi/", "note": "ˈHAPpy" }
+          ]
+        },
+        {
+          "heading": "Động từ nhấn sau",
+          "body": "Phần lớn động từ 2 âm tiết nhấn âm tiết thứ hai. Âm tiết đầu đọc nhẹ.",
+          "examples": [
+            { "word": "begin", "ipa": "/bɪˈɡɪn/", "note": "beˈGIN" },
+            { "word": "decide", "ipa": "/dɪˈsaɪd/", "note": "deˈCIDE" },
+            { "word": "relax", "ipa": "/rɪˈlæks/", "note": "reˈLAX" },
+            { "word": "enjoy", "ipa": "/ɪnˈdʒɔɪ/", "note": "enˈJOY" }
+          ]
+        },
+        {
+          "heading": "Có ngoại lệ",
+          "body": "Một số động từ vẫn nhấn đầu như danh từ: visit, answer, open. Gặp từ lạ thì tra từ điển.",
+          "examples": [
+            { "word": "visit", "ipa": "/ˈvɪzɪt/", "note": "ˈVIsit" },
+            { "word": "answer", "ipa": "/ˈɑːnsə/", "note": "ˈANswer" },
+            { "word": "open", "ipa": "/ˈəʊpən/", "note": "ˈOpen" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "stress", "word": "table", "syllables": ["ta", "ble"], "answer": 0, "ipa": "/ˈteɪbl/", "why": "Danh từ 2 âm tiết thường nhấn âm tiết đầu: ˈTAble." },
+        { "type": "stress", "word": "begin", "syllables": ["be", "gin"], "answer": 1, "ipa": "/bɪˈɡɪn/", "why": "Động từ 2 âm tiết thường nhấn âm tiết sau: beˈGIN." },
+        { "type": "stress", "word": "happy", "syllables": ["hap", "py"], "answer": 0, "ipa": "/ˈhæpi/", "why": "Tính từ 2 âm tiết thường nhấn đầu như danh từ: ˈHAPpy." },
+        { "type": "stress", "word": "decide", "syllables": ["de", "cide"], "answer": 1, "ipa": "/dɪˈsaɪd/", "why": "Động từ nhấn sau: deˈCIDE; de không nhấn nên đọc nhẹ /dɪ/." },
+        { "type": "stress", "word": "window", "syllables": ["win", "dow"], "answer": 0, "ipa": "/ˈwɪndəʊ/", "why": "Danh từ 2 âm tiết thường nhấn đầu: ˈWINdow." },
+        { "type": "stress", "word": "relax", "syllables": ["re", "lax"], "answer": 1, "ipa": "/rɪˈlæks/", "why": "Động từ 2 âm tiết thường nhấn sau: reˈLAX." },
+        { "type": "stress", "word": "forget", "syllables": ["for", "get"], "answer": 1, "ipa": "/fəˈɡet/", "why": "Động từ nhấn sau: forˈGET; for không nhấn nên đọc nhẹ /fə/." },
+        { "type": "word-ipa", "word": "enjoy", "options": ["/ɪnˈdʒɔɪ/", "/ˈɪndʒɔɪ/", "/ˈendʒɔɪ/"], "answer": "/ɪnˈdʒɔɪ/", "why": "Động từ nhấn sau: enˈJOY, nên dấu ˈ đứng trước /dʒɔɪ/." },
+        { "type": "word-ipa", "word": "visit", "options": ["/ˈvɪzɪt/", "/vɪˈzɪt/"], "answer": "/ˈvɪzɪt/", "why": "visit là động từ nhưng nhấn đầu: ˈVIsit. Ngoại lệ, phải nhớ riêng." },
+        { "type": "say", "word": "explain", "ipa": "/ɪkˈspleɪn/", "why": "Động từ nhấn sau: exˈPLAIN; ex không nhấn nên đọc nhẹ /ɪk/." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "-tion, -ic, -ity",
+      "title_en": "-tion, -ic, -ity",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Hậu tố kéo trọng âm",
+          "body": "-tion, -sion, -ic, -ity: nhấn âm tiết ngay trước hậu tố, dù từ dài mấy âm tiết.",
+          "examples": [
+            { "word": "information", "ipa": "/ˌɪnfəˈmeɪʃn/", "note": "inforˈMAtion" },
+            { "word": "decision", "ipa": "/dɪˈsɪʒn/", "note": "deˈCIsion" },
+            { "word": "fantastic", "ipa": "/fænˈtæstɪk/", "note": "fanˈTAStic" },
+            { "word": "electricity", "ipa": "/ɪˌlekˈtrɪsəti/", "note": "elecˈTRIcity" }
+          ]
+        },
+        {
+          "heading": "Thêm -ical, -ian, -ious, -logy",
+          "body": "Các hậu tố này cũng nhấn âm tiết ngay trước.",
+          "examples": [
+            { "word": "practical", "ipa": "/ˈpræktɪkl/", "note": "ˈPRACtical" },
+            { "word": "musician", "ipa": "/mjuˈzɪʃn/", "note": "muˈSIcian" },
+            { "word": "mysterious", "ipa": "/mɪˈstɪəriəs/", "note": "mysˈTErious" },
+            { "word": "biology", "ipa": "/baɪˈɒlədʒi/", "note": "biˈOlogy" }
+          ]
+        },
+        {
+          "heading": "Hậu tố không đổi trọng âm",
+          "body": "-ment, -ness, -ful, -er, -ly: thêm vào thì trọng âm giữ nguyên chỗ của từ gốc.",
+          "examples": [
+            { "word": "employment", "ipa": "/ɪmˈplɔɪmənt/", "note": "như emˈPLOY" },
+            { "word": "happiness", "ipa": "/ˈhæpinəs/", "note": "như ˈHAPpy" },
+            { "word": "careful", "ipa": "/ˈkeəfl/", "note": "như ˈCARE" },
+            { "word": "teacher", "ipa": "/ˈtiːtʃə/", "note": "như ˈTEACH" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "stress", "word": "information", "syllables": ["in", "for", "ma", "tion"], "answer": 2, "ipa": "/ˌɪnfəˈmeɪʃn/", "why": "-tion nhấn âm tiết ngay trước: inforˈMAtion." },
+        { "type": "stress", "word": "electricity", "syllables": ["e", "lec", "tri", "ci", "ty"], "answer": 2, "ipa": "/ɪˌlekˈtrɪsəti/", "why": "-ity nhấn âm tiết ngay trước: elecˈTRIcity." },
+        { "type": "stress", "word": "education", "syllables": ["ed", "u", "ca", "tion"], "answer": 2, "ipa": "/ˌedʒuˈkeɪʃn/", "why": "-tion nhấn âm tiết ngay trước: eduˈCAtion." },
+        { "type": "stress", "word": "scientific", "syllables": ["sci", "en", "tif", "ic"], "answer": 2, "ipa": "/ˌsaɪənˈtɪfɪk/", "why": "-ic nhấn âm tiết ngay trước: scienˈTIFic." },
+        { "type": "stress", "word": "university", "syllables": ["u", "ni", "ver", "si", "ty"], "answer": 2, "ipa": "/ˌjuːnɪˈvɜːsəti/", "why": "-ity nhấn âm tiết ngay trước: uniˈVERsity." },
+        { "type": "stress", "word": "musician", "syllables": ["mu", "si", "cian"], "answer": 1, "ipa": "/mjuˈzɪʃn/", "why": "-ian nhấn âm tiết ngay trước: muˈSIcian." },
+        { "type": "stress", "word": "employment", "syllables": ["em", "ploy", "ment"], "answer": 1, "ipa": "/ɪmˈplɔɪmənt/", "why": "-ment không kéo trọng âm: giữ chỗ nhấn của emˈPLOY." },
+        { "type": "stress", "word": "happiness", "syllables": ["hap", "pi", "ness"], "answer": 0, "ipa": "/ˈhæpinəs/", "why": "-ness không kéo trọng âm: giữ chỗ nhấn của ˈHAPpy." },
+        { "type": "word-ipa", "word": "decision", "options": ["/dɪˈsɪʒn/", "/ˈdesɪʒn/", "/dɪˈsaɪʒn/"], "answer": "/dɪˈsɪʒn/", "why": "-sion nhấn ngay trước: deˈCIsion; i đọc /ɪ/, không /aɪ/ như decide." },
+        { "type": "say", "word": "communication", "ipa": "/kəˌmjuːnɪˈkeɪʃn/", "why": "-tion nhấn ngay trước: communiˈCAtion; com đầu đọc nhẹ /kə/." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "Họ từ photograph",
+      "title_en": "The photograph family",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Cùng họ, trọng âm dời chỗ",
+          "body": "Thêm hậu tố thì trọng âm dời theo luật của hậu tố, nên mỗi từ trong họ nhấn một chỗ khác.",
+          "examples": [
+            { "word": "photograph", "ipa": "/ˈfəʊtəɡrɑːf/", "note": "ˈPHOtograph" },
+            { "word": "photography", "ipa": "/fəˈtɒɡrəfi/", "note": "phoˈTOgraphy" },
+            { "word": "photographic", "ipa": "/ˌfəʊtəˈɡræfɪk/", "note": "photoˈGRAPHic" },
+            { "word": "photographer", "ipa": "/fəˈtɒɡrəfə/", "note": "phoˈTOgrapher" }
+          ]
+        },
+        {
+          "heading": "Mất nhấn thì đọc nhẹ /ə/",
+          "body": "Âm tiết được nhấn đọc rõ; âm tiết mất nhấn thường đọc nhẹ thành /ə/ hoặc /ɪ/.",
+          "examples": [
+            { "word": "economy", "ipa": "/ɪˈkɒnəmi/", "note": "eˈCOnomy" },
+            { "word": "economic", "ipa": "/ˌiːkəˈnɒmɪk/", "note": "ecoˈNOmic" },
+            { "word": "academy", "ipa": "/əˈkædəmi/", "note": "aˈCAdemy" },
+            { "word": "academic", "ipa": "/ˌækəˈdemɪk/", "note": "acaˈDEmic" }
+          ]
+        },
+        {
+          "heading": "Họ politics, history",
+          "examples": [
+            { "word": "politics", "ipa": "/ˈpɒlətɪks/", "note": "ˈPOlitics" },
+            { "word": "political", "ipa": "/pəˈlɪtɪkl/", "note": "poˈLItical" },
+            { "word": "politician", "ipa": "/ˌpɒləˈtɪʃn/", "note": "poliˈTIcian" },
+            { "word": "history", "ipa": "/ˈhɪstri/", "note": "ˈHIStory" },
+            { "word": "historical", "ipa": "/hɪˈstɒrɪkl/", "note": "hisˈTOrical" }
+          ]
+        },
+        {
+          "heading": "Giữ trọng âm, đổi nguyên âm",
+          "body": "nation và national cùng nhấn đầu, nhưng a đổi từ /eɪ/ sang /æ/.",
+          "examples": [
+            { "word": "nation", "ipa": "/ˈneɪʃn/", "note": "a /eɪ/" },
+            { "word": "national", "ipa": "/ˈnæʃnəl/", "note": "a /æ/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "stress", "word": "photograph", "syllables": ["pho", "to", "graph"], "answer": 0, "ipa": "/ˈfəʊtəɡrɑːf/", "why": "Từ gốc nhấn âm tiết đầu: ˈPHOtograph." },
+        { "type": "stress", "word": "photography", "syllables": ["pho", "tog", "ra", "phy"], "answer": 1, "ipa": "/fəˈtɒɡrəfi/", "why": "-graphy kéo trọng âm về âm tiết ngay trước: phoˈTOgraphy." },
+        { "type": "stress", "word": "photographic", "syllables": ["pho", "to", "graph", "ic"], "answer": 2, "ipa": "/ˌfəʊtəˈɡræfɪk/", "why": "-ic nhấn âm tiết ngay trước: photoˈGRAPHic." },
+        { "type": "stress", "word": "photographer", "syllables": ["pho", "tog", "ra", "pher"], "answer": 1, "ipa": "/fəˈtɒɡrəfə/", "why": "photographer nhấn như photography (phoˈTOgrapher), không như photograph." },
+        { "type": "stress", "word": "economic", "syllables": ["ec", "o", "nom", "ic"], "answer": 2, "ipa": "/ˌiːkəˈnɒmɪk/", "why": "-ic nhấn âm tiết ngay trước: ecoˈNOmic, khác eˈCOnomy." },
+        { "type": "stress", "word": "democratic", "syllables": ["dem", "o", "crat", "ic"], "answer": 2, "ipa": "/ˌdeməˈkrætɪk/", "why": "-ic nhấn âm tiết ngay trước: demoˈCRAtic, khác deˈMOcracy." },
+        { "type": "stress", "word": "politician", "syllables": ["pol", "i", "ti", "cian"], "answer": 2, "ipa": "/ˌpɒləˈtɪʃn/", "why": "-ian nhấn âm tiết ngay trước: poliˈTIcian, khác ˈPOlitics." },
+        { "type": "word-ipa", "word": "political", "options": ["/pəˈlɪtɪkl/", "/ˈpɒlɪtɪkl/", "/pɒˈlɪtɪkl/"], "answer": "/pəˈlɪtɪkl/", "why": "-ical nhấn ngay trước: poˈLItical; po mất nhấn nên đọc nhẹ /pə/." },
+        { "type": "word-ipa", "word": "academic", "options": ["/ˌækəˈdemɪk/", "/əˈkædəmɪk/", "/ˈækədemɪk/"], "answer": "/ˌækəˈdemɪk/", "why": "-ic nhấn ngay trước: acaˈDEmic. /əˈkæd-/ là cách đọc của academy." },
+        { "type": "say", "word": "economy", "ipa": "/ɪˈkɒnəmi/", "why": "eˈCOnomy nhấn âm tiết 2; e đầu mất nhấn nên đọc nhẹ /ɪ/." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "Từ ghép",
+      "title_en": "Compound words",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Danh từ ghép nhấn phần đầu",
+          "body": "Hai từ ghép thành một danh từ thì nhấn phần đầu, kể cả khi viết rời như bus stop.",
+          "examples": [
+            { "word": "bookshop", "ipa": "/ˈbʊkʃɒp/", "note": "ˈBOOKshop" },
+            { "word": "classroom", "ipa": "/ˈklɑːsruːm/", "note": "ˈCLASSroom" },
+            { "word": "birthday", "ipa": "/ˈbɜːθdeɪ/", "note": "ˈBIRTHday" },
+            { "word": "bus stop", "ipa": "/ˈbʌs stɒp/", "note": "ˈBUS stop" }
+          ]
+        },
+        {
+          "heading": "Tính từ ghép hay nhấn phần sau",
+          "body": "Tính từ ghép có gạch nối thường nhấn phần sau.",
+          "examples": [
+            { "word": "well-known", "ipa": "/ˌwelˈnəʊn/", "note": "well-ˈKNOWN" },
+            { "word": "old-fashioned", "ipa": "/ˌəʊldˈfæʃnd/", "note": "old-ˈFASHioned" },
+            { "word": "bad-tempered", "ipa": "/ˌbædˈtempəd/", "note": "bad-ˈTEMpered" }
+          ]
+        },
+        {
+          "heading": "Ghép hay cụm? Nghe trọng âm",
+          "body": "greenhouse (nhà kính) nhấn đầu; a green house (ngôi nhà màu xanh) nhấn house.",
+          "examples": [
+            { "word": "greenhouse", "ipa": "/ˈɡriːnhaʊs/", "note": "nhà kính" },
+            { "word": "a green house", "ipa": "/ə ˌɡriːn ˈhaʊs/", "note": "ngôi nhà màu xanh", "say_ipa": "/ə ˌɡriːn ˈhaʊs/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "stress", "word": "bookshop", "syllables": ["book", "shop"], "answer": 0, "ipa": "/ˈbʊkʃɒp/", "why": "Danh từ ghép nhấn phần đầu: ˈBOOKshop." },
+        { "type": "stress", "word": "classroom", "syllables": ["class", "room"], "answer": 0, "ipa": "/ˈklɑːsruːm/", "why": "Danh từ ghép nhấn phần đầu: ˈCLASSroom." },
+        { "type": "stress", "word": "birthday", "syllables": ["birth", "day"], "answer": 0, "ipa": "/ˈbɜːθdeɪ/", "why": "birth + day ghép thành danh từ → nhấn phần đầu: ˈBIRTHday." },
+        { "type": "stress", "word": "sunglasses", "syllables": ["sun", "glass", "es"], "answer": 0, "ipa": "/ˈsʌnɡlɑːsɪz/", "why": "Danh từ ghép nhấn phần đầu: ˈSUNglasses, dù glasses có 2 âm tiết." },
+        { "type": "stress", "word": "well-known", "syllables": ["well-", "known"], "answer": 1, "ipa": "/ˌwelˈnəʊn/", "why": "Tính từ ghép có gạch nối thường nhấn phần sau: well-ˈKNOWN." },
+        { "type": "stress", "word": "bad-tempered", "syllables": ["bad-", "tem", "pered"], "answer": 1, "ipa": "/ˌbædˈtempəd/", "why": "Tính từ ghép nhấn phần sau, đúng âm tiết nhấn của tempered: bad-ˈTEMpered." },
+        { "type": "word-ipa", "word": "bus stop", "options": ["/ˈbʌs stɒp/", "/ˌbʌs ˈstɒp/"], "answer": "/ˈbʌs stɒp/", "why": "Danh từ ghép viết rời vẫn nhấn phần đầu: ˈBUS stop." },
+        { "type": "word-ipa", "word": "old-fashioned", "options": ["/ˌəʊldˈfæʃnd/", "/ˈəʊldfæʃnd/"], "answer": "/ˌəʊldˈfæʃnd/", "why": "Tính từ ghép có gạch nối thường nhấn phần sau: old-ˈFASHioned." },
+        { "type": "word-ipa", "word": "greenhouse", "options": ["/ˈɡriːnhaʊs/", "/ˌɡriːnˈhaʊs/"], "answer": "/ˈɡriːnhaʊs/", "why": "Nhà kính là danh từ ghép → nhấn đầu. Nhấn house thì thành \"ngôi nhà xanh\"." },
+        { "type": "say", "word": "homework", "ipa": "/ˈhəʊmwɜːk/", "why": "home + work ghép thành danh từ → nhấn phần đầu: ˈHOMEwork." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "present, record",
+      "title_en": "present, record",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Danh từ nhấn đầu, động từ nhấn sau",
+          "body": "Quy tắc cho từ 2 âm tiết có cả 2 loại: cùng chữ, đổi chỗ nhấn là đổi từ loại.",
+          "examples": [
+            { "word": "present (món quà)", "ipa": "/ˈpreznt/", "note": "ˈPREsent", "say_ipa": "/ˈpreznt/" },
+            { "word": "present (trình bày)", "ipa": "/prɪˈzent/", "note": "preˈSENT", "say_ipa": "/prɪˈzent/" },
+            { "word": "record (danh từ)", "ipa": "/ˈrekɔːd/", "note": "ˈREcord", "say_ipa": "/ˈrekɔːd/" },
+            { "word": "record (động từ)", "ipa": "/rɪˈkɔːd/", "note": "reˈCORD", "say_ipa": "/rɪˈkɔːd/" }
+          ]
+        },
+        {
+          "heading": "Đổi chỗ nhấn, đổi cả nguyên âm",
+          "body": "Âm tiết mất nhấn đọc nhẹ: object danh từ có /ɒb/ rõ, động từ chỉ còn /əb/.",
+          "examples": [
+            { "word": "object (danh từ)", "ipa": "/ˈɒbdʒɪkt/", "note": "ˈOBject", "say_ipa": "/ˈɒbdʒɪkt/" },
+            { "word": "object (động từ)", "ipa": "/əbˈdʒekt/", "note": "obˈJECT", "say_ipa": "/əbˈdʒekt/" },
+            { "word": "permit (danh từ)", "ipa": "/ˈpɜːmɪt/", "note": "ˈPERmit", "say_ipa": "/ˈpɜːmɪt/" },
+            { "word": "permit (động từ)", "ipa": "/pəˈmɪt/", "note": "perˈMIT", "say_ipa": "/pəˈmɪt/" }
+          ]
+        },
+        {
+          "heading": "Các cặp hay gặp",
+          "body": "increase, export, import, project, progress, conflict, contract… đều theo luật này.",
+          "examples": [
+            { "word": "increase (danh từ)", "ipa": "/ˈɪŋkriːs/", "note": "ˈINcrease", "say_ipa": "/ˈɪŋkriːs/" },
+            { "word": "increase (động từ)", "ipa": "/ɪnˈkriːs/", "note": "inˈCREASE", "say_ipa": "/ɪnˈkriːs/" },
+            { "word": "export (danh từ)", "ipa": "/ˈekspɔːt/", "note": "ˈEXport", "say_ipa": "/ˈekspɔːt/" },
+            { "word": "export (động từ)", "ipa": "/ɪkˈspɔːt/", "note": "exˈPORT", "say_ipa": "/ɪkˈspɔːt/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "stress", "word": "present (động từ)", "syllables": ["pre", "sent"], "answer": 1, "ipa": "/prɪˈzent/", "say_ipa": "/prɪˈzent/", "why": "Động từ trình bày nhấn sau: preˈSENT. Danh từ món quà: ˈPREsent." },
+        { "type": "stress", "word": "record (danh từ)", "syllables": ["re", "cord"], "answer": 0, "ipa": "/ˈrekɔːd/", "say_ipa": "/ˈrekɔːd/", "why": "Danh từ 2 âm tiết thường nhấn đầu: ˈREcord." },
+        { "type": "stress", "word": "record (động từ)", "syllables": ["re", "cord"], "answer": 1, "ipa": "/rɪˈkɔːd/", "say_ipa": "/rɪˈkɔːd/", "why": "Động từ 2 âm tiết thường nhấn sau: reˈCORD." },
+        { "type": "stress", "word": "object (danh từ)", "syllables": ["ob", "ject"], "answer": 0, "ipa": "/ˈɒbdʒɪkt/", "say_ipa": "/ˈɒbdʒɪkt/", "why": "Danh từ đồ vật nhấn đầu: ˈOBject. Động từ phản đối: obˈJECT." },
+        { "type": "stress", "word": "increase (động từ)", "syllables": ["in", "crease"], "answer": 1, "ipa": "/ɪnˈkriːs/", "say_ipa": "/ɪnˈkriːs/", "why": "Động từ tăng nhấn sau: inˈCREASE. Danh từ sự tăng: ˈINcrease." },
+        { "type": "stress", "word": "export (danh từ)", "syllables": ["ex", "port"], "answer": 0, "ipa": "/ˈekspɔːt/", "say_ipa": "/ˈekspɔːt/", "why": "Danh từ hàng xuất khẩu nhấn đầu: ˈEXport. Động từ: exˈPORT." },
+        { "type": "context", "sentence": ["There was a big ", "increase", " in prices."], "options": ["/ˈɪŋkriːs/", "/ɪnˈkriːs/"], "answer": "/ˈɪŋkriːs/", "say_ipa": "/ðeə wəz ə ˈbɪɡ ˈɪŋkriːs ɪn ˈpraɪsɪz/", "why": "Sau a big là danh từ → nhấn đầu: ˈINcrease." },
+        { "type": "context", "sentence": ["They ", "export", " rice to many countries."], "options": ["/ˈekspɔːt/", "/ɪkˈspɔːt/"], "answer": "/ɪkˈspɔːt/", "say_ipa": "/ðeɪ ɪkˈspɔːt ˈraɪs tə ˈmeni ˈkʌntriz/", "why": "Đứng sau chủ ngữ They là động từ → nhấn sau: exˈPORT." },
+        { "type": "word-ipa", "word": "permit (động từ)", "options": ["/pəˈmɪt/", "/ˈpɜːmɪt/", "/pɜːˈmɪt/"], "answer": "/pəˈmɪt/", "say_ipa": "/pəˈmɪt/", "why": "Động từ nhấn sau: perˈMIT; per mất nhấn nên đọc nhẹ /pə/." },
+        { "type": "say", "word": "present (món quà)", "ipa": "/ˈpreznt/", "say_ipa": "/ˈpreznt/", "why": "Danh từ món quà nhấn đầu: ˈPREsent; âm tiết sau đọc nhẹ /znt/." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "stress", "word": "doctor", "syllables": ["doc", "tor"], "answer": 0, "ipa": "/ˈdɒktə/", "why": "Danh từ 2 âm tiết thường nhấn đầu: ˈDOCtor." },
+        { "type": "stress", "word": "arrive", "syllables": ["ar", "rive"], "answer": 1, "ipa": "/əˈraɪv/", "why": "Động từ 2 âm tiết thường nhấn sau: arˈRIVE; a đầu đọc nhẹ /ə/." },
+        { "type": "stress", "word": "competition", "syllables": ["com", "pe", "ti", "tion"], "answer": 2, "ipa": "/ˌkɒmpəˈtɪʃn/", "why": "-tion nhấn âm tiết ngay trước: compeˈTItion." },
+        { "type": "stress", "word": "activity", "syllables": ["ac", "tiv", "i", "ty"], "answer": 1, "ipa": "/ækˈtɪvəti/", "why": "-ity nhấn âm tiết ngay trước: acˈTIVity." },
+        { "type": "stress", "word": "geography", "syllables": ["ge", "og", "ra", "phy"], "answer": 1, "ipa": "/dʒiˈɒɡrəfi/", "why": "-graphy nhấn âm tiết ngay trước: geˈOgraphy." },
+        { "type": "word-ipa", "word": "historical", "options": ["/hɪˈstɒrɪkl/", "/ˈhɪstɒrɪkl/", "/ˈhɪstrɪkl/"], "answer": "/hɪˈstɒrɪkl/", "why": "-ical nhấn âm tiết ngay trước: hisˈTOrical, khác ˈHIStory." },
+        { "type": "stress", "word": "football", "syllables": ["foot", "ball"], "answer": 0, "ipa": "/ˈfʊtbɔːl/", "why": "foot + ball ghép thành danh từ → nhấn phần đầu: ˈFOOTball." },
+        { "type": "word-ipa", "word": "desert (sa mạc)", "options": ["/ˈdezət/", "/dɪˈzɜːt/"], "answer": "/ˈdezət/", "say_ipa": "/ˈdezət/", "why": "Danh từ sa mạc nhấn đầu: ˈDEsert. /dɪˈzɜːt/ là động từ bỏ rơi." },
+        { "type": "context", "sentence": ["Our ", "project", " starts next week."], "options": ["/ˈprɒdʒekt/", "/prəˈdʒekt/"], "answer": "/ˈprɒdʒekt/", "say_ipa": "/aʊə ˈprɒdʒekt stɑːts nekst ˈwiːk/", "why": "Sau Our (của chúng tôi) là danh từ → nhấn đầu: ˈPROject." },
+        { "type": "say", "word": "democracy", "ipa": "/dɪˈmɒkrəsi/", "why": "deˈMOcracy nhấn âm tiết 2, khác demoˈCRAtic: hậu tố đổi chỗ nhấn." }
+      ]
+    }
+  ]
+}
