@@ -97,7 +97,7 @@ export function taskHref(item: Pick<PlanItemView, "kind" | "skill" | "contentRef
 export const band = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(1));
 
 /** Progress ring (design system: SVG 48–96, stroke 6, value in the middle). */
-export function Ring({ value, size = 56, label, done }: { value: number; size?: number; label: string; done?: boolean }) {
+export function Ring({ value, size = 56, label, done, labelClassName }: { value: number; size?: number; label: string; done?: boolean; labelClassName?: string }) {
   const r = (size - 6) / 2;
   const c = 2 * Math.PI * r;
   const share = Math.max(0, Math.min(1, value));
@@ -117,7 +117,7 @@ export function Ring({ value, size = 56, label, done }: { value: number; size?: 
           className={done ? "stroke-success" : "stroke-primary"}
         />
       </svg>
-      <span className="absolute text-xs font-semibold">{label}</span>
+      <span className={cn("absolute text-xs font-semibold tabular-nums", labelClassName)}>{label}</span>
     </span>
   );
 }

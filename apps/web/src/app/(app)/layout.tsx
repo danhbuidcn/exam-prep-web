@@ -9,6 +9,8 @@ import { SidebarFooter } from "@/components/shell/sidebar-footer";
 import { TabBar } from "@/components/shell/tab-bar";
 import { SubHead } from "@/components/shell/sub-head";
 import { GroupTabs } from "@/components/shell/group-tabs";
+import { TopBar } from "@/components/shell/top-bar";
+import { levelFromXp } from "@exam-prep/core";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const program = toProgram(profile.program);
   const theme = (["light", "dark"] as string[]).includes(profile.theme) ? (profile.theme as "light" | "dark") : "system";
   const locale = toLocale(profile.locale);
+  const inLevel = levelFromXp(progress.xp);
+  const levelShare = inLevel.next > 0 ? inLevel.current / inLevel.next : 1;
   return (
     <>
       <script
@@ -39,6 +43,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar
+          streak={progress.streak}
+          xp={progress.xp}
+          level={progress.level}
+          levelShare={levelShare}
+          goal={progress.goal}
+          locale={locale}
+        />
         <main className="w-full flex-1 p-4 sm:p-8">
           <SubHead program={program} locale={locale} />
           <GroupTabs program={program} locale={locale} />

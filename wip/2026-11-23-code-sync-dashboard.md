@@ -19,7 +19,8 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (Maj
   - Thống kê: web đã có 9 khối và 5 khoảng; lệch chính: "Giờ học / tuần" đọc bảng `plans` cũ (Đường học không ghi vào đó) → đổi thành "XP mỗi ngày/tuần/30 ngày" có vạch mục tiêu; Viết/Nói luôn rỗng; không có lỗi từng khối; dạng câu < 5 câu thiếu nhãn "ít dữ liệu".
 - [x] core: `dailyGoalXp(minutes)` + trạng thái đạt hôm nay (theo múi giờ người dùng như `streak.ts`) + test
   - [daily-goal.ts](../packages/core/src/progress/daily-goal.ts): `dailyGoalXp`, `xpOnDay`, `dailyGoalOf`, `goalShare`; `getProgressSummary` trả thêm `goal { xpToday, goalXp, met }` (XP 50 giờ gần nhất lọc theo ngày địa phương). 12 test xanh, `tsc` core sạch.
-- [ ] API + web: vòng mục tiêu trên thanh trên/Tổng quan, cập nhật sau khi xong mục
+- [x] API + web: vòng mục tiêu trên thanh trên/Tổng quan, cập nhật sau khi xong mục
+  - `GET /me/progress` có thêm `goal`. [top-bar.tsx](../apps/web/src/components/shell/top-bar.tsx): thanh trên < 1024 (chuỗi · thanh cấp · vòng 40px, đầy + xanh khi đạt), gắn ở `(app)/layout.tsx`. Tổng quan: dòng "Xong 1 mục bất kỳ là đạt hôm nay" / "Hôm nay đã đạt · N ngày liên tiếp" trong thẻ Kế hoạch, ô Chuỗi ngày ghi "Hôm nay đã đạt". Chữ ở [i18n-s5/dashboard.ts](../apps/web/src/lib/i18n-s5/dashboard.ts). Layout đọc lại sau mỗi action có `revalidatePath` (vd. xong mục Đường học) nên vòng cập nhật cùng XP. 3 test `top-bar.test.tsx` xanh, `tsc` web sạch.
 - [ ] Thông báo: API (`GET /me/notifications`, `POST /me/notifications/read`) + màn danh sách theo ngày, mục Thông báo ở khối tài khoản (thay chuông, theo mockup mới), trạng thái rỗng/lỗi/trình duyệt chặn
 - [ ] Thống kê: đối chiếu từng khối với mockup (Tuần/Tháng/6 tháng, khối lỗi, chưa có bài), sửa chỗ lệch
 - [ ] Chụp 390/1440 sáng so ảnh `s5-plan-stats-*`; `npm test`, `tsc`, `lint` xanh

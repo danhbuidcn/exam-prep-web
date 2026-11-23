@@ -99,7 +99,7 @@ describe.skipIf(!hasSupabase)("endpoints", () => {
   it("GET /me/progress starts at zero", async () => {
     const res = await call("GET", "/me/progress", tokenA);
     expect(res.status).toBe(200);
-    expect(await json(res)).toEqual({ xp: 0, level: 1, streak: 0 });
+    expect(await json(res)).toEqual({ xp: 0, level: 1, streak: 0, goal: { xpToday: 0, goalXp: expect.any(Number), met: false } });
   });
 
   it("POST /ai/run answers for a signed-in user", async () => {

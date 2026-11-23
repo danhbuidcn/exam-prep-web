@@ -33,7 +33,7 @@ function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
   return out;
 }
 
-function Greeting({ header, streak, locale }: { header: DashboardHeader; streak: number | null; locale: Locale }) {
+function Greeting({ header, streak, metToday, locale }: { header: DashboardHeader; streak: number | null; metToday: boolean; locale: Locale }) {
   const date = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${header.today}T00:00:00Z`));
   return (
     <section className={cn(card, "space-y-4 p-4 md:p-6")} data-testid="greeting">
@@ -48,7 +48,7 @@ function Greeting({ header, streak, locale }: { header: DashboardHeader; streak:
         <div className="rounded-2xl bg-muted p-3">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Flame className="size-4 text-warning" aria-hidden />
-            {t(locale, "dash.streak")}
+            {t(locale, metToday ? "goal.metToday" : "dash.streak")}
           </p>
           <p className="mt-1 text-lg font-semibold">{streak == null ? "—" : fill(t(locale, "dash.streakDays"), { n: streak })}</p>
         </div>
@@ -79,10 +79,14 @@ export default async function DashboardPage() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-start lg:gap-6">
       <div className="lg:col-start-2 lg:row-start-1">
-        {header ? <Greeting header={header} streak={progress?.streak ?? null} locale={locale} /> : <BlockError locale={locale} href="/ielts/dashboard" />}
+        {header ? <Greeting header={header} streak={progress?.streak ?? null} metToday={progress?.goal.met ?? false} locale={locale} /> : <BlockError locale={locale} href="/ielts/dashboard" />}
       </div>
       <div className="lg:col-start-1 lg:row-span-3 lg:row-start-1">
-        {plan ? <TodayPlanBlock plan={plan} locale={locale} resume={resume?.resume} /> : <BlockError locale={locale} href="/ielts/dashboard" />}
+        {plan ? (
+          <TodayPlanBlock plan={plan} locale={locale} resume={resume?.resume} today={progress ? { met: progress.goal.met, streak: progress.streak } : undefined} />
+        ) : (
+          <BlockError locale={locale} href="/ielts/dashboard" />
+        )}
       </div>
       {header && (
         <div className="empty:hidden lg:col-start-2 lg:row-start-2">

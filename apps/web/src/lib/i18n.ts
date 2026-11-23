@@ -1,6 +1,7 @@
 import { validationMessages } from "@exam-prep/shared";
 import { dictationMessages } from "./i18n-s3/dictation";
 import { planMessages } from "./i18n-s5/plan";
+import { dashboardMessages } from "./i18n-s5/dashboard";
 import { grammarMessages } from "./i18n-s3/grammar";
 import { s3SharedMessages } from "./i18n-s3/shared";
 import { groupMessages } from "./i18n-s3/groups";
@@ -21,6 +22,7 @@ const dict = {
     ...dictationMessages.vi,
     ...s4Messages.vi,
     ...planMessages.vi,
+    ...dashboardMessages.vi,
     comingSoon: "Sắp có",
     comingSoonDesc: "Tính năng này đang được xây dựng.",
     ieltsHighlight: "Tô sáng",
@@ -421,6 +423,7 @@ const dict = {
     ...dictationMessages.en,
     ...s4Messages.en,
     ...planMessages.en,
+    ...dashboardMessages.en,
     comingSoon: "Coming soon",
     comingSoonDesc: "This feature is under construction.",
     ieltsHighlight: "Highlight",

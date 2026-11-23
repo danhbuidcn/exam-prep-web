@@ -3,7 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
 import type { AttemptAnswers, ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
-import type { TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
+import type { ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
 /**
@@ -43,8 +43,7 @@ export const getProfile = cache(() => call<Profile>("GET", "/me"));
 
 export const updateProfile = (patch: ProfileUpdate) => call<Profile>("PATCH", "/me", patch);
 
-export const getProgressSummary = () =>
-  call<{ xp: number; level: number; streak: number }>("GET", "/me/progress");
+export const getProgressSummary = () => call<ProgressSummary>("GET", "/me/progress");
 
 export type ConsentState = { granted: boolean; policy_version: string; created_at: string } | null;
 export type Consents = Record<ConsentKind, ConsentState>;

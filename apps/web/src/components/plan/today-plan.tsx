@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown, PlayCircle } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Flame, PlayCircle } from "lucide-react";
 import type { PlanItemView, ResumeCard, TodayPlan } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -51,7 +51,20 @@ function TaskCard({ item, plan, locale, next, primary }: { item: PlanItemView; p
 }
 
 /** F5: today's plan. Shared by the dashboard and the study plan page. */
-export function TodayPlanBlock({ plan, locale, resume, showFocus }: { plan: TodayPlan; locale: Locale; resume?: ResumeCard | null; showFocus?: boolean }) {
+export function TodayPlanBlock({
+  plan,
+  locale,
+  resume,
+  showFocus,
+  today,
+}: {
+  plan: TodayPlan;
+  locale: Locale;
+  resume?: ResumeCard | null;
+  showFocus?: boolean;
+  /** Today's goal state: finishing any one item meets it. */
+  today?: { met: boolean; streak: number };
+}) {
   const pending = plan.required.filter((i) => !i.done);
   const first = pending[0];
   const others = plan.required.filter((i) => i !== first);
@@ -71,6 +84,12 @@ export function TodayPlanBlock({ plan, locale, resume, showFocus }: { plan: Toda
               <span className={cn(chip, SKILL_TONE[plan.focusSkill].bg, SKILL_TONE[plan.focusSkill].text)}>{fill(t(locale, "plan.focus"), { skill: t(locale, `skill.${plan.focusSkill}`) })}</span>
             )}
           </p>
+          {today && (
+            <p className={cn("mt-1 flex items-center gap-1.5 text-sm", today.met ? "font-medium text-success" : "text-muted-foreground")} data-testid="goal-day">
+              {today.met ? <Check className="size-4" aria-hidden /> : <Flame className="size-4 text-warning" aria-hidden />}
+              {today.met ? fill(t(locale, "goal.metStreak"), { n: today.streak }) : t(locale, "goal.anyItem")}
+            </p>
+          )}
         </div>
         {plan.totalCount > 0 && (
           <span className="flex flex-col items-center gap-1" aria-label={fill(t(locale, "plan.doneOf"), { x: plan.doneCount, y: plan.totalCount })}>
