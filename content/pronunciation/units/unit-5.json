@@ -245,8 +245,8 @@
         }
       ],
       "items": [
-        { "type": "context", "sentence": ["The old pipes were made of ", "lead", "."], "say_ipa": "/ði ˈəʊld ˈpaɪps wə ˌmeɪd əv ˈled/", "options": ["/liːd/", "/led/"], "answer": "/led/", "why": "Ống làm bằng kim loại chì → lead đọc /led/, giống led. Dẫn đường mới là /liːd/." },
-        { "type": "context", "sentence": ["She will ", "lead", " the team."], "say_ipa": "/ʃi wɪl ˈliːd ðə ˈtiːm/", "options": ["/liːd/", "/led/"], "answer": "/liːd/", "why": "Sau will là động từ dẫn dắt → /liːd/. Chì mới đọc /led/." },
+        { "type": "context", "sentence": ["Old paint often contains ", "lead", "."], "say_ipa": "/əʊld ˈpeɪnt ˈɒfn kənˈteɪnz ˈled/", "options": ["/liːd/", "/led/"], "answer": "/led/", "why": "Sơn chứa kim loại chì → lead đọc /led/, giống led. Dẫn đường mới là /liːd/." },
+        { "type": "context", "sentence": ["Who will ", "lead", " the meeting?"], "say_ipa": "/huː wɪl ˈliːd ðə ˈmiːtɪŋ/", "options": ["/liːd/", "/led/"], "answer": "/liːd/", "why": "Sau will là động từ dẫn dắt → /liːd/. Chì mới đọc /led/." },
         { "type": "context", "sentence": ["I ", "read", " that book last year."], "say_ipa": "/aɪ ˈred ðæt ˈbʊk lɑːst ˈjɪə/", "options": ["/riːd/", "/red/"], "answer": "/red/", "why": "last year → quá khứ → read đọc /red/, giống red." },
         { "type": "spell", "say_ipa": "/ʃi ˈred ðə ˈletə ˈjestədeɪ/", "sentence": ["She ", "___", " the letter yesterday."], "options": ["read", "red"], "answer": "read", "why": "Nghe /red/ nhưng câu cần động từ quá khứ (yesterday) → read, không phải red (đỏ)." },
         { "type": "spell", "say": "Her favourite colour is red.", "sentence": ["Her favourite colour is ", "___", "."], "options": ["read", "red"], "answer": "red", "why": "Nói về màu → red (đỏ). read quá khứ cũng đọc /red/ nhưng là động từ." },
@@ -273,7 +273,7 @@
         { "type": "word-ipa", "word": "flea", "options": ["/fliː/", "/fleɪ/", "/ˈfliːə/"], "answer": "/fliː/", "why": "ea đọc /iː/ dài: flea (bọ chét) đọc giống flee (chạy trốn)." },
         { "type": "hear-ipa", "say": "knight, night", "reveal": "knight /naɪt/ · night /naɪt/", "prompt": "Nghe 2 từ knight / night: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Giống nhau", "why": "k và gh trong knight đều câm, nên đọc /naɪt/ giống night." },
         { "type": "hear-ipa", "say": "quite, quiet", "reveal": "quite /kwaɪt/ · quiet /ˈkwaɪət/", "prompt": "Nghe 2 từ quite / quiet: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Khác nhau", "why": "quite có 1 âm tiết /kwaɪt/; quiet có 2 âm tiết /ˈkwaɪət/." },
-        { "type": "context", "sentence": ["Have you ", "read", " this book?"], "say_ipa": "/həv ju ˈred ðɪs ˈbʊk/", "options": ["/riːd/", "/red/"], "answer": "/red/", "why": "Sau have là quá khứ phân từ → read đọc /red/, giống red." },
+        { "type": "context", "sentence": ["Has she ", "read", " your email?"], "say_ipa": "/həz ʃi ˈred jɔːr ˈiːmeɪl/", "options": ["/riːd/", "/red/"], "answer": "/red/", "why": "Sau has là quá khứ phân từ → read đọc /red/, giống red." },
         { "type": "say", "word": "pear", "ipa": "/peə/", "accept": ["pair", "pare"], "why": "ear trong pear đọc /eə/ giống pair, không đọc /ɪə/ như ear." }
       ]
     }
