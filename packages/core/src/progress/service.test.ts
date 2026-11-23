@@ -19,12 +19,14 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
   it("awards XP and reports a summary", async () => {
     const { awardXp, getProgressSummary } = await import("./service");
     const before = await getProgressSummary(ctx);
-    expect(before).toEqual({ xp: 0, level: 1, streak: 0 });
+    expect(before).toEqual({ xp: 0, level: 1, streak: 0, goal: { xpToday: 0, goalXp: expect.any(Number), met: false } });
     const res = await awardXp(ctx, "listening_drill", "test");
     const after = await getProgressSummary(ctx);
     expect(res.total).toBe(10);
     expect(after.xp).toBe(10);
     expect(after.streak).toBe(1);
+    // One finished item meets today's goal even below the XP target.
+    expect(after.goal).toMatchObject({ xpToday: 10, met: true });
   });
 
   it("awardXpOnce pays an event once and leaves the streak and total alone on a repeat", async () => {
