@@ -1,6 +1,6 @@
 # Code đồng bộ: bảng band, XP, ghi nhận lệch cố ý
 
-Trạng thái: 🔄 owner ok (toàn quyền, 2026-11-23). Chỉ `packages/core/src/scoring`, `progress/xp.ts`, spec/mockup; độc lập các plan khác.
+Trạng thái: ✅ xong (worker ep-code-sync-progress), chờ merge. Owner ok (toàn quyền, 2026-11-23). Chỉ `packages/core/src/scoring`, `progress/xp.ts`, spec/mockup; độc lập các plan khác.
 
 ## Input
 Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (3 dòng Minor: bảng band, band Viết, XP). Mockup chuẩn: `demo/js/engine.js`.
@@ -21,4 +21,11 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (3 d
   - Kết quả: [engine.js](../docs/specs/design/demo/js/engine.js) có `score.writingTest` (làm tròn như web); `node tools/engine.test.mjs` 10/10 (ca mới 5 phép tính); `node tools/demo-flow-write-speak.mjs --no-shots` all good; spec [s4-write-speak.md](../docs/specs/design/screens/s4-write-speak.md) ghi công thức 1 task / cả đề + XP làm lại không cộng.
 - [x] Ghi vào spec s2/s4 rằng band dưới hàng thấp nhất hiển thị "≤ band" (web) để mockup không lệch
   - Kết quả: [s2-tests.md](../docs/specs/design/screens/s2-tests.md) mục Chạy thật: sàn theo F4 ("≤ 3.5" L < 10 câu, "≤ 3.0" R Academic < 8 / General < 12) ở Kết quả, Chế độ thi, Máy tính band; bảng tới 0 + "< 4.0" của mockup chỉ là đơn giản hoá. [s4-write-speak.md](../docs/specs/design/screens/s4-write-speak.md): Viết/Nói không có sàn. Không đổi code mockup (giữ ảnh chụp). `node tools/check-doc-links.mjs` OK.
-- [ ] `npm test`, `tsc`, `lint`, `node tools/engine.test.mjs` xanh
+- [x] `npm test`, `tsc`, `lint`, `node tools/engine.test.mjs` xanh
+  - Kết quả: `npm test` exit 0 (core 234 pass, test tích hợp bỏ qua khi không có khoá; đã chạy riêng attempts + ws + progress trên Supabase local: pass); `tsc` shared/core/api/web OK; `npm run lint` 0 lỗi (4 cảnh báo cũ ở `apps/mobile`, không phải file của plan); engine 10/10.
+
+## Kết quả
+- **Đã đổi (web):** làm lại cùng đề Nghe/Đọc (cùng cả đề hoặc cùng bộ phần), Viết (cùng task), Nói theo đề (cùng part) không cộng XP lần 2 — giống mockup. `awardXpOnce` tra `xp_events` trước khi ghi nên dùng được cho mọi loại XP; ref theo đề qua `testXpRef` (`test:<đề>` / `test:<đề>#<phần>`). Bỏ `xpForAttempt` (trùng bảng `XP`).
+- **Đã đổi (mockup):** `engine.score.writingTest(t1, t2)` = (T1 + 2·T2)/3 làm tròn 0.5 như web; `s4-write-speak.js` dùng hàm này. Spec s2/s4 ghi sàn "≤ band" của web và công thức band Viết.
+- **Quyết định tự chốt:** (1) không thêm migration/unique index cho Nghe/Đọc — chặn bằng tra cứu trong code (lượt nộp đã có khoá trạng thái; plan single-db đang sắp lại migration); (2) Impromptu vẫn cộng mỗi lượt (chủ đề mới mỗi lần, mockup cũng cộng); (3) chính tả, từ vựng, ngữ pháp đã đúng, không đổi; (4) điểm cũ ghi theo id lượt làm, nên đề đã làm trước bản này có thể cộng thêm đúng 1 lần nữa — chấp nhận; (5) không đổi bảng band/huy hiệu "< 4.0" của mockup (giữ ảnh chụp), chỉ ghi chú spec.
+- **Còn lại:** số XP Viết cả đề / Nói vẫn khác (mockup 30, web 20 theo bảng `XP`) — đã ghi ở spec s4, giữ web; `writingBand` (scoring) và `writingTestBand` (ws/text) là 2 bản cùng công thức, có thể gộp sau.
