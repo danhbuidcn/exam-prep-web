@@ -1,6 +1,6 @@
 // Flow: Reading / Listening / mock tests with real data. Hub -> pick a test -> clock runs -> answer -> submit -> real band -> review -> history.
 // Also: entering from the learning road (from=road) ends with the "back to road" button. Usage: node tools/demo-flow-tests.mjs [--no-shots]
-import { run } from "./demo-flow-lib.mjs";
+import { run } from "./demo-flow-run.mjs";
 
 await run("tests", async ({ page, go, shot, check }) => {
   await go("#/ielts/mock-tests?tab=reading&d=desktop&t=light");
