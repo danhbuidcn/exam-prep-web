@@ -369,6 +369,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"road_milestone_checks": {
+                  Row: {
+                    "attempt": number,"bands": Json,"created_at": string,"focus_skills": string[],"id": string,"low_skills": string[],"milestone": number,"overall": number,"passed": boolean,"program": string,"target": number,"user_id": string,"words": number,"words_missing": number,"words_needed": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempt": number,"bands": Json,"created_at"?: string,"focus_skills"?: string[],"id"?: string,"low_skills"?: string[],"milestone": number,"overall": number,"passed": boolean,"program"?: string,"target": number,"user_id": string,"words": number,"words_missing"?: number,"words_needed": number
+                  }
+                  Update: {
+                    "attempt"?: number,"bands"?: Json,"created_at"?: string,"focus_skills"?: string[],"id"?: string,"low_skills"?: string[],"milestone"?: number,"overall"?: number,"passed"?: boolean,"program"?: string,"target"?: number,"user_id"?: string,"words"?: number,"words_missing"?: number,"words_needed"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "road_milestone_checks_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"short_writing_attempts": {
                   Row: {
                     "ai_job_id": string | null,"created_at": string,"id": string,"mode": string,"result": Json | null,"saved_at": string | null,"score": number | null,"status": string,"submitted_at": string | null,"text": string,"unit": number,"user_id": string,"variant": number,"word_count": number
@@ -814,6 +834,9 @@ isOneToOne: false
                            },
 "dictation_add_hint":
 { Args: { "p_amount"?: number,"p_attempt": string,"p_index": number }; Returns: number
+                           },
+"learned_word_count":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "xp_total":
 { Args: { "p_user": string }; Returns: number

@@ -1,4 +1,4 @@
-import type { RoadItem, RoadStep, RoadUnit } from "@exam-prep/core";
+import type { RetryFocus, RoadItem, RoadUnit, StepRef } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -7,10 +7,16 @@ export type TierCode = "pre" | "foundation" | "format" | "precision";
 /** Colour class of a tier (`.u-*` in road.css): pre-IELTS blue, foundation green, format purple, precision deep purple. */
 export const TIER_CLASS: Record<TierCode, string> = { pre: "u-s", foundation: "u-p", format: "u-l", precision: "u-r" };
 
-export function stepName(locale: Locale, step: Pick<RoadStep, "type" | "no">): string {
-  if (step.type === "check") return t(locale, "road.stepCheck");
+export function stepName(locale: Locale, step: StepRef): string {
+  if (step.type === "milestone") return fill(t(locale, "road.stepMilestone"), { m: step.milestone ?? 1 });
+  if (step.type === "check") return step.retryOf ? fill(t(locale, "road.stepRecheck"), { m: step.retryOf }) : t(locale, "road.stepCheck");
   if (step.type === "review") return t(locale, "road.stepReview");
-  return fill(t(locale, "road.stepName"), { n: step.no });
+  return step.retryOf ? fill(t(locale, "road.stepRetry"), { n: step.index }) : fill(t(locale, "road.stepName"), { n: step.no });
+}
+
+/** "từ đã thuộc, Viết": what a retry unit works on. */
+export function focusList(locale: Locale, focus: RetryFocus): string {
+  return [...focus.skills.map((s) => t(locale, `skill.${s}`)), ...(focus.words ? [t(locale, "road.missing.words")] : [])].join(", ");
 }
 
 /** "Đọc · Passage 1" style title: the kind, then the picked content when there is one. */
@@ -26,7 +32,7 @@ export function questionTypeName(locale: Locale, type: string): string {
   return text === key ? type.replace(/_/g, " ") : text;
 }
 
-const DETAIL_KINDS = new Set(["weekly_check", "diagnostic", "vocab_review", "writing_sentence", "writing_paragraph"]);
+const DETAIL_KINDS = new Set(["weekly_check", "diagnostic", "vocab_review", "writing_sentence", "writing_paragraph", "milestone_check"]);
 
 export function itemDetail(locale: Locale, item: Pick<RoadItem, "kind" | "minutes" | "questionType" | "href">): string {
   const parts = [fill(t(locale, "road.minutes"), { n: item.minutes })];
@@ -37,7 +43,8 @@ export function itemDetail(locale: Locale, item: Pick<RoadItem, "kind" | "minute
 }
 
 /** Focus of a unit (unit list, step caption): grammar (foundation), main question type (format). */
-export function unitFocus(locale: Locale, unit: Pick<RoadUnit, "tier" | "grammar" | "questionType">): string {
+export function unitFocus(locale: Locale, unit: Pick<RoadUnit, "tier" | "grammar" | "questionType" | "retry">): string {
+  if (unit.retry) return fill(t(locale, "road.retryFocus"), { m: unit.retry.m });
   if (unit.questionType) return fill(t(locale, `road.qtypeSkill.${unit.questionType.skill}`), { t: questionTypeName(locale, unit.questionType.slug) });
   if (unit.grammar) return fill(t(locale, "road.focus.foundation"), { g: t(locale, `road.grammar.${unit.grammar}`).toLowerCase() });
   return t(locale, `road.focus.${unit.tier === "format" ? "precision" : unit.tier}`);

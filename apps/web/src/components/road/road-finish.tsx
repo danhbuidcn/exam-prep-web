@@ -30,10 +30,9 @@ export function RoadFinish({ node, locale, title, className }: { node: string; l
       setResult(res.result);
       setState("done");
       const info: RoadJust = {
-        stepNo: res.result.stepNo,
+        step: res.result.step,
         stepComplete: res.result.stepComplete,
-        openedStepNo: res.result.openedStepNo,
-        openedStepType: res.result.openedStepType,
+        opened: res.result.opened,
         firstToday: res.result.firstToday,
         streak: res.result.streak,
         stepDone: res.result.stepDone,
@@ -58,13 +57,11 @@ export function RoadFinish({ node, locale, title, className }: { node: string; l
 
   const lines: { icon: React.ReactNode; text: string; tone: string }[] = [];
   if (result) {
-    const step = stepName(locale, { type: result.stepType, no: result.stepNo });
+    const step = stepName(locale, result.step);
     if (result.stepComplete) {
       lines.push({
         icon: <Trophy className="size-4" aria-hidden />,
-        text: result.openedStepNo
-          ? fill(t(locale, "road.finish.stepDoneOpen"), { step, next: stepName(locale, { type: result.openedStepType ?? "learn", no: result.openedStepNo }) })
-          : fill(t(locale, "road.finish.stepDone"), { step }),
+        text: result.opened ? fill(t(locale, "road.finish.stepDoneOpen"), { step, next: stepName(locale, result.opened) }) : fill(t(locale, "road.finish.stepDone"), { step }),
         tone: "bg-amber-500/18 text-warning",
       });
     } else {

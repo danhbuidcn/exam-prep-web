@@ -81,7 +81,7 @@ export const questionTypeOfUnit = (unit: number) => (tierOfUnit(unit) === "forma
 /** Kinds that have a screen. Every other kind of the templates is replaced in place (see `PENDING_SCREEN_KINDS`). */
 export const ROAD_ENABLED_KINDS: PlanKind[] = [
   "vocab_review", "vocab_new", "collocation", "grammar", "grammar_check", "reading", "listening", "dictation", "weekly_check",
-  "writing_t1", "writing_t2", "speaking", "writing_sentence", "writing_paragraph",
+  "writing_t1", "writing_t2", "speaking", "writing_sentence", "writing_paragraph", "milestone_check",
 ];
 
 /**
@@ -92,7 +92,7 @@ export const ROAD_ENABLED_KINDS: PlanKind[] = [
 export const PENDING_SCREEN_KINDS: PlanKind[] = ["pronunciation", "listening_graded", "reading_graded", "foundation_check", "question_type_lesson"];
 
 /** Template kind: a plan kind, `practice` (the main question type of a format unit), `short` (sentence → paragraph writing). */
-type TemplateKind = PlanKind | "practice" | "short";
+export type TemplateKind = PlanKind | "practice" | "short";
 export type ItemTemplate = readonly [kind: TemplateKind, minutes: number];
 
 // Learning steps 1–8 of each tier (mockup `road.js`, `TPL`). Pre-IELTS and precision repeat 3 patterns.
@@ -147,7 +147,8 @@ function learnTemplate(tier: Tier, index: number): ItemTemplate[] {
   return PRECISION[(index - 1) % PRECISION.length];
 }
 
-export type StepType = "learn" | "review" | "check";
+/** `milestone`: the trophy after the last unit of a milestone (Kiểm tra mốc). */
+export type StepType = "learn" | "review" | "check" | "milestone";
 
 export type ItemDef = {
   key: string;
@@ -160,7 +161,21 @@ export type ItemDef = {
   /** Main question type of the unit (format tier Reading / Listening items), `MAIN_QUESTION_TYPES` slug. */
   questionType: string | null;
 };
-export type StepDef = { unit: number; index: number; no: number; type: StepType; items: ItemDef[] };
+export type StepDef = {
+  /** Unit of the step (a retry unit belongs to the last unit of its milestone). */
+  unit: number;
+  index: number;
+  /** Unique number of the step; also "Bước N" for the steps of the 46 units. */
+  no: number;
+  type: StepType;
+  items: ItemDef[];
+  /** Key of the road unit the step is shown in: `12`, or `m1r1` for a retry unit. */
+  segment: string;
+  /** Milestone of a retry unit step (Chặng Ôn luyện), else null. */
+  retryOf: number | null;
+  /** Milestone of the trophy step, else null. */
+  milestone: number | null;
+};
 
 export const SKILL_OF_ROAD_KIND: Partial<Record<PlanKind, SkillCode>> = {
   reading: "r",
@@ -200,7 +215,13 @@ function plannedKind(kind: TemplateKind, unit: number): PlanKind {
 }
 
 /** Items of a step: each template entry keeps its position (its key); kinds with no screen are replaced. */
-export function buildItems(unit: number, index: number, templates: readonly ItemTemplate[], enabled: readonly PlanKind[] = ROAD_ENABLED_KINDS): ItemDef[] {
+export function buildItems(
+  unit: number,
+  index: number,
+  templates: readonly ItemTemplate[],
+  enabled: readonly PlanKind[] = ROAD_ENABLED_KINDS,
+  keyOf: (item: number) => string = (item) => itemKey(unit, index, item),
+): ItemDef[] {
   const main = questionTypeOfUnit(unit);
   const planned = templates.map(([kind]) => plannedKind(kind, unit));
   const kinds: PlanKind[] = [];
@@ -215,7 +236,7 @@ export function buildItems(unit: number, index: number, templates: readonly Item
   return templates.map(([, minutes], i) => {
     const kind = kinds[i];
     const typed = main && (kind === "reading" || kind === "listening") && kind === main.skill;
-    return { key: itemKey(unit, index, i + 1), kind, planned: planned[i], skill: SKILL_OF_ROAD_KIND[kind] ?? null, minutes, questionType: typed ? main.slug : null };
+    return { key: keyOf(i + 1), kind, planned: planned[i], skill: SKILL_OF_ROAD_KIND[kind] ?? null, minutes, questionType: typed ? main.slug : null };
   });
 }
 
@@ -224,21 +245,13 @@ export function stepOf(unit: number, index: number): StepDef {
   const type: StepType = index === STEPS_PER_UNIT ? "check" : index === STEPS_PER_UNIT - 1 ? "review" : "learn";
   const tier = tierOfUnit(unit);
   const templates = type === "check" ? CHECK_STEP[tier] : type === "review" ? REVIEW_STEP[tier] : learnTemplate(tier, index);
-  return { unit, index, no: stepNo(unit, index), type, items: buildItems(unit, index, templates) };
+  return { unit, index, no: stepNo(unit, index), type, items: buildItems(unit, index, templates), segment: String(unit), retryOf: null, milestone: null };
 }
 
-export const stepsOf = (unit: number): StepDef[] => Array.from({ length: STEPS_PER_UNIT }, (_, i) => stepOf(unit, i + 1));
-
-const KEY = /^u(\d{1,2})s(\d{1,2})i(\d{1,2})$/;
-
-/** The item a key names (null when no such item). `diag` is not part of the template. */
-export function parseItemKey(key: string): { step: StepDef; item: ItemDef } | null {
-  const m = KEY.exec(key);
-  if (!m) return null;
-  const unit = Number(m[1]);
-  const index = Number(m[2]);
-  if (unit < 1 || unit > UNITS || index < 1 || index > STEPS_PER_UNIT) return null;
-  const step = stepOf(unit, index);
-  const item = step.items.find((i) => i.key === key);
-  return item ? { step, item } : null;
+const unitCache = new Map<number, readonly StepDef[]>();
+/** The 10 steps of a unit (built once; do not mutate). */
+export function stepsOf(unit: number): readonly StepDef[] {
+  let steps = unitCache.get(unit);
+  if (!steps) unitCache.set(unit, (steps = Array.from({ length: STEPS_PER_UNIT }, (_, i) => stepOf(unit, i + 1))));
+  return steps;
 }

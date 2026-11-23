@@ -18,7 +18,10 @@ const step = (no: number, state: RoadStep["state"], items: RoadItem[], type: Roa
   no,
   index: no,
   type,
+  retryOf: null,
+  milestone: null,
   state,
+  redo: false,
   done: items.filter((i) => i.done).length,
   total: items.length,
   minutes: 30,
@@ -41,6 +44,7 @@ function fixture(): RoadView {
       target: 7,
       milestone: 1,
       milestoneBand: 5,
+      retrying: false,
       unit: 1,
       units: 46,
       progress: 1,
@@ -50,11 +54,12 @@ function fixture(): RoadView {
       weekday: 3,
       bands: { r: 3, l: 3, w: 3, s: 3 },
       targets: { r: 7, l: 7, w: 7, s: 7 },
+      words: 120,
       name: "A",
     },
-    units: Array.from({ length: 46 }, (_, i) => ({ index: i + 1, tier: i < 2 ? "pre" : "foundation", topic: topics[i % 3], state: i === 0 ? "current" : "future", stepsDone: i === 0 ? 1 : 0, grammar: null, questionType: null })),
-    current: { index: 1, steps },
-    milestones: [12, 28, 37, 46].map((unit, i) => ({ m: i + 1, band: [5, 6, 6.5, 7][i], unit, current: i === 0 })),
+    units: Array.from({ length: 46 }, (_, i) => ({ key: String(i + 1), index: i + 1, tier: i < 2 ? "pre" : "foundation", topic: topics[i % 3], state: i === 0 ? "current" : "future", stepsDone: i === 0 ? 1 : 0, grammar: null, questionType: null, retry: null })),
+    current: { key: "1", index: 1, steps },
+    milestones: [12, 28, 37, 46].map((unit, i) => ({ m: i + 1, band: [5, 6, 6.5, 7][i], words: [2500, 4000, 5000, 6000][i], unit, current: i === 0, passed: false })),
     diagnostic: false,
   };
 }
@@ -122,20 +127,53 @@ describe("RoadMap", () => {
     fireEvent.click(screen.getByTestId("unit-banner"));
     fireEvent.click(document.querySelector("[data-unit='3']")!);
     await waitFor(() => expect(screen.getByTestId("step-21").getAttribute("data-state")).toBe("locked"));
-    expect(actions.loadRoadUnitAction).toHaveBeenCalledWith(3);
+    expect(actions.loadRoadUnitAction).toHaveBeenCalledWith("3");
     expect(screen.getByText("Giáo dục")).toBeTruthy();
   });
 
   it("says what happened when coming back from a screen", async () => {
-    sessionStorage.setItem("road:just", JSON.stringify({ stepNo: 2, stepComplete: true, openedStepNo: 3, openedStepType: "learn", firstToday: false, streak: 2, stepDone: 3, stepTotal: 3, itemTitle: "Ngữ pháp" }));
+    const ref = (no: number) => ({ no, index: no, type: "learn", retryOf: null, milestone: null });
+    sessionStorage.setItem("road:just", JSON.stringify({ step: ref(2), stepComplete: true, opened: ref(3), firstToday: false, streak: 2, stepDone: 3, stepTotal: 3, itemTitle: "Ngữ pháp" }));
     render(<RoadMap road={fixture()} locale="vi" />);
     await waitFor(() => expect(toastMock).toHaveBeenCalledWith("Xong Bước 2", { description: "Đã mở Bước 3" }));
     expect(sessionStorage.getItem("road:just")).toBeNull();
   });
 });
 
+describe("milestone and retry unit", () => {
+  const retryRoad = (): RoadView => {
+    const road = fixture();
+    const retry = { key: "m1r1", index: 12, tier: "foundation" as const, topic: "food", state: "current" as const, stepsDone: 0, grammar: null, questionType: null, retry: { m: 1, r: 1, focus: { skills: ["w" as const], words: true } } };
+    const units: RoadView["units"] = road.units.map((u) => ({ ...u, state: u.index <= 12 ? "past" : "future" }));
+    units.splice(12, 0, retry);
+    const steps = Array.from({ length: 10 }, (_, i) =>
+      ({ ...step(100000 + 10000 + 10 + i + 1, i === 0 ? "current" : "locked", [item(`m1r1s${i + 1}i1`, { href: i === 0 ? "/ielts/vocab/review?kind=new&from=road&node=m1r1s1i1" : null })], i === 9 ? "check" : i === 8 ? "review" : "learn"), index: i + 1, retryOf: 1 }),
+    );
+    return { ...road, header: { ...road.header, unit: 12, retrying: true }, units, current: { key: "m1r1", index: 12, steps } };
+  };
+
+  it("shows the retry unit banner, its steps and what it works on", () => {
+    render(<RoadMap road={retryRoad()} locale="vi" />);
+    expect(screen.getByTestId("unit-banner").textContent).toContain("Chặng Ôn luyện · Mốc 1");
+    expect(screen.getByTestId("unit-banner").textContent).toContain("Thiếu: Viết, từ đã thuộc");
+    expect(screen.getByText("Mốc 1 · Ôn luyện")).toBeTruthy();
+    expect(screen.getByTestId("step-110011").getAttribute("aria-label")).toContain("Ôn luyện · Bước 1");
+    expect(screen.getByTestId("step-110020").getAttribute("aria-label")).toContain("Kiểm tra lại mốc 1");
+  });
+
+  it("shows the result card of a graded check once", async () => {
+    sessionStorage.setItem("road:milestone", JSON.stringify({ m: 1, passed: false, focus: { skills: ["w"], words: true }, nextUnit: 13 }));
+    render(<RoadMap road={retryRoad()} locale="vi" />);
+    expect((await screen.findByTestId("milestone-card")).textContent).toContain("Đã chèn Chặng Ôn luyện");
+    expect(toastMock).toHaveBeenCalledWith("Đã chèn Chặng Ôn luyện", { description: "10 bước dồn vào Viết, từ đã thuộc · bước cuối kiểm tra lại Mốc 1" });
+    fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByTestId("milestone-card")).toBeNull();
+  });
+});
+
 describe("RoadFinish", () => {
-  const result = { key: "u1s2i3", stepNo: 2, stepType: "learn", stepDone: 3, stepTotal: 3, stepComplete: true, openedStepNo: 3, openedStepType: "learn", unitComplete: false, firstToday: true, alreadyDone: false, streak: 4, titleKind: "dictation" };
+  const ref = (no: number) => ({ no, index: no, type: "learn", retryOf: null, milestone: null });
+  const result = { key: "u1s2i3", step: ref(2), stepDone: 3, stepTotal: 3, stepComplete: true, opened: ref(3), unitComplete: false, firstToday: true, alreadyDone: false, streak: 4, titleKind: "dictation" };
 
   it("saves the item once, reports the step and links back to the road", async () => {
     actions.markRoadDoneAction.mockResolvedValue({ ok: true, result });
@@ -144,11 +182,11 @@ describe("RoadFinish", () => {
     expect(screen.getByText("Đạt hôm nay · 4 ngày liên tiếp")).toBeTruthy();
     expect(screen.getByTestId("road-back").getAttribute("href")).toBe("/ielts/plan");
     expect(actions.markRoadDoneAction).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(sessionStorage.getItem("road:just")!)).toMatchObject({ stepNo: 2, stepComplete: true, openedStepNo: 3, itemTitle: "Chính tả" });
+    expect(JSON.parse(sessionStorage.getItem("road:just")!)).toMatchObject({ step: { no: 2 }, stepComplete: true, opened: { no: 3 }, itemTitle: "Chính tả" });
   });
 
   it("offers a retry when saving fails", async () => {
-    actions.markRoadDoneAction.mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce({ ok: true, result: { ...result, stepComplete: false, stepDone: 1, firstToday: false, openedStepNo: null } });
+    actions.markRoadDoneAction.mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce({ ok: true, result: { ...result, stepComplete: false, stepDone: 1, firstToday: false, opened: null } });
     render(<RoadFinish node="u1s2i3" locale="vi" title="Chính tả" />);
     const retry = await screen.findByRole("button", { name: /Chưa lưu được tiến độ/ });
     await act(async () => fireEvent.click(retry));

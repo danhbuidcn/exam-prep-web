@@ -1,5 +1,5 @@
-/** `?from=road&node=<key>`: the road item a take screen was opened for. */
-const NODE = /^(diag|u\d{1,2}s\d{1,2}i\d{1,2})$/;
+/** `?from=road&node=<key>`: the road item a take screen was opened for (a unit item, a retry unit item, the placement check). */
+const NODE = /^(diag|u\d{1,2}s\d{1,2}i\d{1,2}|m[1-4]r\d{1,2}s\d{1,2}i\d{1,2})$/;
 
 export const isRoadNode = (value: unknown): value is string => typeof value === "string" && NODE.test(value);
 
@@ -17,3 +17,5 @@ export function withRoadNode(path: string, node: string | null): string {
 
 export const ROAD_HREF = "/ielts/plan";
 export const ROAD_JUST_KEY = "road:just";
+/** Set by the milestone page after a graded check; the road shows the result card once. */
+export const ROAD_MILESTONE_KEY = "road:milestone";
