@@ -27,12 +27,12 @@ const btnOutline = "inline-flex min-h-11 items-center justify-center gap-2 round
 
 const TABS = ["w2", "a1", "g1", "speaking", "reading", "listening"] as const;
 const PRACTICE: Record<string, { skill: string; href: string }> = {
-  w2: { skill: "writing", href: "/ielts/writing" },
-  a1: { skill: "writing", href: "/ielts/writing" },
-  g1: { skill: "writing", href: "/ielts/writing" },
-  speaking: { skill: "speaking", href: "/ielts/speaking" },
+  w2: { skill: "writing", href: "/ielts/mock-tests?skill=writing" },
+  a1: { skill: "writing", href: "/ielts/mock-tests?skill=writing" },
+  g1: { skill: "writing", href: "/ielts/mock-tests?skill=writing" },
+  speaking: { skill: "speaking", href: "/ielts/mock-tests?skill=speaking" },
   reading: { skill: "reading", href: "/ielts/mock-tests" },
-  listening: { skill: "listening", href: "/ielts/mock-tests" },
+  listening: { skill: "listening", href: "/ielts/mock-tests?skill=listening" },
 };
 
 /** F5 list: tabs or criterion filter, "continue" card and lesson cards. Progress comes from this device. */
