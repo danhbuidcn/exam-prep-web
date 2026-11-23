@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-23 | Mockup chạy như app thật + dữ liệu thật (5 plan: bộ máy · dữ liệu · học · luyện · review chéo); personal + miichi | 🔄 đợt 1: engine (personal) + dữ liệu (miichi) | [engine](2026-11-23-mockup-real-engine.md) · [data](2026-11-23-mockup-real-data.md) · [learn](2026-11-23-mockup-real-learn.md) · [practice](2026-11-23-mockup-real-practice.md) · [verify](2026-11-23-mockup-real-verify.md) |
 | 2026-11-20 | Code Lộ trình phát âm F8 + nội dung 8 chặng | 🔄 coord-run | [2026-11-20-code-pronunciation-f8.md](2026-11-20-code-pronunciation-f8.md) |
 | 2026-11-20 | Code Đường học theo tầng + Viết câu/đoạn + Kiểm tra mốc 3 điều kiện | 🔄 coord-run; xong → release (2026-11-19 integrate-release) | [2026-11-20-code-road-tiers.md](2026-11-20-code-road-tiers.md) |
 | 2026-11-20 | Nghiên cứu lộ trình IELTS 0 → 7.0 để áp vào Đường học | 🔄 spec xong; mockup xếp hàng sau mockup phát âm | [2026-11-20-ielts-roadmap-research.md](2026-11-20-ielts-roadmap-research.md) |
