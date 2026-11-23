@@ -358,3 +358,17 @@ textarea.inp { height:auto; min-height:96px; padding:12px; resize:vertical; }
 .goalring { flex:none; display:inline-flex; }
 .goalring .ring b { font-size:10px !important; }
 .goalring.met .ring .rf { stroke:var(--success, var(--primary)); }
+
+/* Thông báo ở khối tài khoản: chấm số trên avatar, mục trong menu, popover cạnh menu bên (≥ 1024) / sheet (< 1024) */
+.avatar { position:relative; }
+.adot, .nbadge { min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:var(--destructive); color:var(--card);
+  font-size:11px; line-height:18px; font-weight:700; font-style:normal; text-align:center; font-variant-numeric:tabular-nums; }
+.adot { position:absolute; top:-6px; right:-8px; box-shadow:0 0 0 2px var(--sidebar); }
+.mic.mbell { position:relative; } .mic.mbell .nbadge { position:absolute; top:-4px; right:-4px; box-shadow:0 0 0 2px var(--card); }
+.acctmenu .nmi .nbadge { margin-left:auto; }
+.notifpop { position:absolute; left:calc(100% + 8px); bottom:8px; z-index:25; width:380px; max-height:calc(var(--h, 900px) - 32px); overflow:auto;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); box-shadow:0 12px 32px rgba(0,0,0,.18); padding:8px; }
+.nsheet { display:contents; }
+.nsheet .s5-pop-h b { display:none; } .nsheet .s5-pop-h { justify-content:flex-end; }
+@container app (min-width:1024px) { .nsheet { display:none; } }
+@container app (max-width:1023px) { .notifpop { display:none; } }
