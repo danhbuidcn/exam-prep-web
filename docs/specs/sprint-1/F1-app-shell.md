@@ -8,7 +8,7 @@ Thuộc: [Sprint 1](index.md).
 
 ## Logic
 
-- Menu ở `lib/nav.ts`. Mỗi mục menu mở 1 trang có **dải tab nhóm** ở đầu; các trang cũ giữ nguyên route, chỉ gom lại dưới 1 mục (UX review: [wip/2026-11-10-ux-review-report.md](../../wip/2026-11-10-ux-review-report.md)).
+- Menu ở `lib/nav.ts`. Mỗi mục menu mở 1 trang có **dải tab nhóm** ở đầu; các trang cũ giữ nguyên route, chỉ gom lại dưới 1 mục (UX review: [wip/2026-11-10-ux-review-report.md](../../../wip/2026-11-10-ux-review-report.md)).
   - IELTS 8 mục, 3 nhóm:
     - Học tập: **Tổng quan** (tab Tổng quan · Thống kê) · **Lộ trình** · **Từ vựng** · **Ngữ pháp** (tab Ngữ pháp · Bài học).
     - Luyện tập: **Đề thi thử** (có nút Chế độ thi, Impromptu) · **Nghe & Nói** (tab Chính tả · Shadowing · Phát âm) · **Nhận xét & lỗi** (tab Nhận xét · Nhật ký lỗi).

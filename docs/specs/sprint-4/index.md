@@ -69,7 +69,7 @@ flowchart TD
 ## Thiết kế
 
 - DB: [Cá nhân](../architecture/db-personal.md) · [Nội dung](../architecture/db-content.md)
-- [JSON kết quả chấm](design/ai-result.md)
+- [JSON kết quả chấm](../design/ai-result.md)
 - Mockup: [demo chung](../design/demo/index.html) (mở bằng trình duyệt) · [mục lục màn](../design/screens.md) · tài liệu màn [s4-write-speak](../design/screens/s4-write-speak.md)
 
 ## Xong khi (DoD)

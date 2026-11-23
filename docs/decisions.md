@@ -58,3 +58,4 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 - 2026-11-05 · Bỏ chức năng sao lưu (F5, `backup.sh`, `restore.sh`); đã xoá khỏi spec và code.
 - 2026-11-05 · Phút mỗi ngày, ngày mỗi tuần dùng chung IELTS + TOEIC, lưu ở `user_settings` (không còn ở `ielts_profiles`, `toeic_profiles`).
 - 2026-11-15 · Worker headless (`tools/claude-worker.sh`) đi qua cổng tài nguyên chung của AI_coordinator (`bin/health --wait`, trần 5 worker, RAM/load/swap); board hiện "⏳ chờ máy". Máy không có AI_coordinator thì chạy ngay như cũ.
+- 2026-11-23 · Mockup là 1 demo duy nhất ở `docs/specs/design/` (demo + `screens/<phân hệ>.md` + `screenshots/`, chụp bằng `tools/mockup-shots.mjs`); không làm demo, ảnh hay `screens.md` theo sprint. Sprint chỉ giữ spec `F*.md` và trỏ tới route trong demo chung. Kiểm link tài liệu: `node tools/check-doc-links.mjs`.

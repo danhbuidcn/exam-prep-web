@@ -41,4 +41,4 @@ flowchart TD
 - **Bản đồ paraphrase:** "cụm trong câu hỏi ↔ cụm trong bài", bỏ trùng; **Lưu vào ôn từ vựng** (đã lưu → "Đã lưu").
 - **Viết & Nói:** từ S4. Trước đó: "Sắp có — lỗi lặp trong bài Viết/Nói sẽ hiện ở đây."
 - Rỗng: "Chưa có lỗi nào trong 30 ngày. Làm một đề để bắt đầu." + **Đề thi thử**.
-- **Phân trang:** dùng thành phần chung, xem [components.md](design/components.md#phân-trang).
+- **Phân trang:** dùng thành phần chung, xem [components.md](../design/components.md#phân-trang).

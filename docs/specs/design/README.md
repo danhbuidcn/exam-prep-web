@@ -50,6 +50,7 @@ EP.register({
 
 ```bash
 tools/check-tokens.sh docs/specs/design/demo        # không có mã màu ngoài khối token
+node tools/check-doc-links.mjs                    # mọi link tương đối trong docs/**/*.md phải trỏ tới file có thật
 node tools/mockup-shots.mjs --module <id>           # ảnh 3 cỡ × sáng/tối vào docs/specs/design/screenshots/, báo tràn ngang + lỗi console
 ```
 

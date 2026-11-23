@@ -1,6 +1,6 @@
 # Thành phần dùng chung
 
-Mockup: [demo/js/s2.js](demo/js/s2.js) (`paged()`) · [demo/css/s2.css](demo/css/s2.css) (`.s2pager`, `.s2pn`, `.s2psz`).
+Mockup: [demo/js/screens/s2-tests.js](demo/js/screens/s2-tests.js) (`paged()`) · [demo/css/s2-tests.css](demo/css/s2-tests.css) (`.s2pager`, `.s2pn`, `.s2psz`).
 
 ## Phân trang
 

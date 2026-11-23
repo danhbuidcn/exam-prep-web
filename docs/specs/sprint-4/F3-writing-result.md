@@ -1,6 +1,6 @@
 # F3 — Chấm Viết + kết quả
 
-Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback/writing/[submissionId]`. JSON: [ai-result.md](design/ai-result.md).
+Thuộc: [Sprint 4](index.md). Route: `/ielts/feedback/writing/[submissionId]`. JSON: [ai-result.md](../design/ai-result.md).
 
 ## Mục tiêu
 
