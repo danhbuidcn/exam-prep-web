@@ -16,10 +16,22 @@ Owner (2026-11-23) gửi ảnh màn Đề thi thử trên màn hình rộng (~19
 - Chỉ dùng token trong [design-system.md](../docs/specs/design-system.md) (cập nhật mục bố cục/responsive cho khớp), không viết mã màu/px rời; `check-tokens.sh` xanh. Worker này được sửa `base.css`, `app.js` và css/js của mọi phân hệ cho việc này; không đổi nội dung/hành vi. Việc khác đang chạy cùng nhánh (gia sư, thông báo, verify): commit nhỏ, thường xuyên, tránh xung đột; khung chat gia sư giữ đúng bố cục đã giao ở [mockup-tutor-layout](2026-11-23-mockup-tutor-layout.md).
 
 ## Plan
-- [ ] Liệt kê mọi `max-width`, `padding` trang, `background`, `font-family`, `font-size` thân/tiêu đề đặt riêng trong `css/*.css` và `js/screens/*.js` (inline); ghi bảng vào Kết quả
-- [ ] Viết `tools/check-shell.mjs` trước, chạy ra danh sách lệch (đỏ), rồi sửa tới xanh
+- [x] Liệt kê mọi `max-width`, `padding` trang, `background`, `font-family`, `font-size` thân/tiêu đề đặt riêng trong `css/*.css` và `js/screens/*.js` (inline); ghi bảng vào Kết quả
+- [x] Viết `tools/check-shell.mjs` trước, chạy ra danh sách lệch (đỏ), rồi sửa tới xanh
 - [ ] Định nghĩa khung trang + token ở `base.css`, đổi mọi phân hệ dùng khung chung, xoá phần đặt riêng
 - [ ] Màn lưới → auto-fill; màn đọc → cột đọc trong khung, căn trái cùng tiêu đề
 - [ ] Chụp 1920 / 1440 / 768 / 390 × sáng/tối cho Đề thi thử, Tổng quan, Từ vựng, Ngữ pháp, Đường học, Thư viện, Cài đặt, 1 màn làm bài; `mockup-shots` xanh (0 tràn ngang, 0 lỗi console); thêm cỡ 1920 vào `tools/mockup-shots.mjs`
 - [ ] Cập nhật design-system.md (mục khung trang) + `docs/specs/design/README.md` (1–2 dòng); commit chỉ tiêu đề
 ## Kết quả
+
+### Bảng override trước khi sửa (grep `css/*.css`)
+| Nơi | Đặt riêng | Xử lý |
+| --- | --- | --- |
+| `base.css` `--page-max:1180px` | bề rộng khung trang | → 1680px + token `--page-gutter`, `--read-max` |
+| `base.css` `.page` padding 32/24/16 (query nằm trước rule nên không ăn) | lề | → `padding-inline:var(--page-gutter)`, query chỉ đổi token |
+| `s3-vocab.css` `.s3v-home` 1560px | rộng riêng Từ vựng (lệch tiêu đề 84px vs 274px) | xoá |
+| `s5-plan-stats.css` `.s5-page` / `.s5-narrow` · `s6-practice.css` `.s6-spg` | max-width + `margin:auto` giữa | cột hẹp nằm trong khung, căn trái |
+| `s2-tests.css` 1280, `s5` 1080, `base.css` `.ex-in` 720 | cột trong màn làm bài (toàn màn hình) | giữ (cột đọc, không phải khung trang) |
+| `s1-account`, `s4-write-speak` (`s4-wide` 760, `s4-center` 460) | màn đăng nhập/giữa màn | giữ (màn toàn màn hình / thẻ giữa) |
+| `font-family`, `background` | chỉ `body` (Be Vietnam Pro) và token | không có override trong phân hệ |
+
