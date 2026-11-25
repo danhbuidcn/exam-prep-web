@@ -6,6 +6,8 @@ import { sampleCards } from "@/components/ws/sample-cards";
 import type { CardsView, WritingResultView } from "@/components/ws/types";
 import { WritingDetail } from "@/components/ws/writing-detail";
 import { card, chip, outlineBtn } from "@/components/ws/ws-header";
+import { RoadFinish } from "@/components/road/road-finish";
+import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
@@ -29,7 +31,7 @@ function Essay({ text, locale }: { text: string; locale: Locale }) {
 }
 
 /** F3: Writing result of one sitting (`?task=` picks the task of a whole test; `?tab=` opens a criterion). */
-export default async function WritingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ task?: string; tab?: string }> }) {
+export default async function WritingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ task?: string; tab?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;
   const sample = id === "sample";
@@ -40,6 +42,7 @@ export default async function WritingResultPage({ params, searchParams }: { para
   ]);
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
+  const roadNode = sample ? null : roadNodeOf(query);
   const whole = data.attempt.scope === "full";
   const picked = data.tasks.find((x) => String(x.task) === query.task) ?? data.tasks.find((x) => x.feedback) ?? data.tasks[data.tasks.length - 1];
   const pending = data.tasks.some((x) => x.state === "grading" || x.state === "quota" || x.state === "nokey");
@@ -55,6 +58,7 @@ export default async function WritingResultPage({ params, searchParams }: { para
         {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>}
       </div>
       <BackLink locale={locale} />
+      {roadNode && <RoadFinish node={roadNode} locale={locale} title={tr(`road.kind.writing_t${picked.task}`)} className={card} />}
 
       {whole && (
         <section className={cn(card, "flex flex-wrap items-center gap-4")}>

@@ -11,6 +11,7 @@ import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { ChartView } from "./chart";
 import type { WritingTaking } from "./types";
 import { HeaderTabs, WsHeader } from "./ws-header";
@@ -36,7 +37,7 @@ function writeLocal(attemptId: string, task: number, text: string) {
 }
 const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
-export function WritingScreen({ data, locale }: { data: WritingTaking; locale: Locale }) {
+export function WritingScreen({ data, locale, roadNode = null }: { data: WritingTaking; locale: Locale; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const attemptId = data.attempt.id;
@@ -118,14 +119,14 @@ export function WritingScreen({ data, locale }: { data: WritingTaking; locale: L
         }
       }
       if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
-      router.push(`/ielts/feedback/writing/${attemptId}`);
+      router.push(withRoadNode(`/ielts/feedback/writing/${attemptId}`, roadNode));
     } catch {
       submittedRef.current = false;
       setSubmitting(false);
       toast.error(tr("s4.submitFailed"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attemptId, data.tasks, router]);
+  }, [attemptId, data.tasks, router, roadNode]);
 
   // Clock: whole test → submits itself at 0; practice → keeps counting below zero.
   useEffect(() => {
@@ -189,7 +190,7 @@ export function WritingScreen({ data, locale }: { data: WritingTaking; locale: L
 
   return (
     <div className="flex min-h-screen flex-col lg:h-screen">
-      <WsHeader exit={{ label: tr("s4.list"), onClick: () => setDialog("exit") }} title={tr("s4.write")}>
+      <WsHeader exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), onClick: () => setDialog("exit"), wide: Boolean(roadNode) }} title={tr("s4.write")}>
         {whole && (
           <HeaderTabs
             label="Task"
@@ -274,7 +275,7 @@ export function WritingScreen({ data, locale }: { data: WritingTaking; locale: L
         onConfirm={async () => {
           for (const x of data.tasks) dirty.current.add(x.task);
           await flush();
-          router.push("/ielts/mock-tests?skill=writing");
+          router.push(roadNode ? ROAD_HREF : "/ielts/mock-tests?skill=writing");
         }}
       />
     </div>

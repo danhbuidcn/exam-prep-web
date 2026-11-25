@@ -80,6 +80,7 @@
 .road .k-r { --c:var(--skill-r); --on:var(--on-skill); }
 .road .k-w { --c:var(--skill-w); --on:var(--on-skill); }
 .road .k-s { --c:var(--skill-s); --on:var(--on-skill); }
+.road .k-n { --c:var(--skill-s); --on:var(--on-skill); }
 .road .k-p { --c:var(--primary); --on:var(--primary-foreground); }
 .road .k-a { --c:var(--amber); --on:var(--primary-foreground); }
 .road .rend { display:flex; justify-content:center; padding-top:8px; }
@@ -363,3 +364,56 @@
 /* Ô chi tiết đang mở: ẩn bong bóng "Tiếp tục" của nút khác (khỏi ló sau mũi nhọn); mục đã xong luôn màu xanh "xong" */
 .road .umap.has-pop .road-un:not(.sel) .road-un-bub { visibility:hidden; }
 .road .rsh-ic.sm.on { background:var(--primary); color:var(--primary-foreground); }
+/* ── Kiểm tra mốc + Chặng Ôn luyện (mockup road.css v5, 2026-11-20) ── */
+.road .u-v { --u:var(--amber); --uo:var(--primary-foreground); }
+.road .ubn.u-v { background:repeating-linear-gradient(135deg, var(--u) 0 16px, color-mix(in srgb,var(--u) 80%,var(--card)) 16px 32px); }
+.road .upk-i.rev .upk-t b { color:var(--warning); }
+.road .msdiv { position:absolute; left:0; right:0; display:flex; justify-content:center; }
+.road .msdiv::before { content:''; position:absolute; left:6%; right:6%; top:50%; border-top:2px dashed var(--input); }
+.road .msdiv span { position:relative; display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; background:var(--background); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted-foreground); }
+.road .road-un.msn { width:150px; }
+.road .road-un.msn .road-un-c, .road .road-un.msn.lit .road-un-c { width:104px; height:96px; }
+.road .road-un.msn.lit .road-un-c, .road .road-un.msn.st-done .road-un-c { background:var(--exam); color:var(--exam-foreground); box-shadow:0 8px 0 color-mix(in srgb,var(--exam) 58%,var(--shade)); }
+.road .road-un.msn .road-un-cap { color:var(--foreground); }
+.road .road-un.msn.retry .road-un-c { background:var(--muted); color:var(--muted-foreground); box-shadow:0 8px 0 var(--input); outline:3px dashed var(--amber); outline-offset:4px; }
+.road .road-un.msn.lit .rn-ring { width:136px; height:136px; top:48px; }
+.road .rmsc { display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:12px; background:color-mix(in srgb,var(--skill-r) 8%,transparent); font-size:13px; }
+.road .rmsc li { display:flex; align-items:center; gap:8px; }
+.road .rmsc svg { color:var(--skill-r); flex:none; }
+.road .rmsb { display:flex; align-items:center; gap:12px; padding:10px 8px 10px 12px; border-radius:16px; margin-bottom:12px; border:1px solid color-mix(in srgb,var(--amber) 50%,transparent); background:color-mix(in srgb,var(--amber) 12%,var(--card)); }
+.road .rmsb-ic { width:44px; height:44px; border-radius:50%; flex:none; display:inline-flex; align-items:center; justify-content:center; background:var(--amber); color:var(--primary-foreground); }
+.road .rmsb-t { flex:1; min-width:0; } .road .rmsb-t b { display:block; font-weight:700; } .road .rmsb-t small { color:var(--muted-foreground); font-size:13px; }
+@media (min-width:768px) { .road .rmsb { width:90%; margin-left:auto; margin-right:auto; } }
+/* ── Trang Kiểm tra mốc /ielts/plan/milestone/[m] (mockup s5-tiers.css) ── */
+.road.tr-ms { padding-bottom:40px; }
+.road .chip.ok { background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
+.road .chip.warn { background:color-mix(in srgb,var(--warning) 14%,transparent); color:var(--warning); }
+.road .tr-hero { align-items:center; text-align:center; padding:28px 20px; gap:8px; }
+.road .tr-hic { width:80px; height:80px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.road .tr-hero.ok .tr-hic { background:color-mix(in srgb,var(--amber) 22%,var(--card)); color:var(--warning); border:3px solid var(--amber); }
+.road .tr-hero.miss .tr-hic, .road .tr-hero.wait .tr-hic { background:var(--muted); color:var(--muted-foreground); border:3px solid var(--input); }
+.road .tr-hero h1 { font-size:24px; line-height:32px; font-weight:700; }
+.road .tr-band { display:inline-flex; align-items:baseline; gap:8px; padding:6px 16px; border-radius:999px; background:var(--muted); }
+.road .tr-band b { font-size:22px; line-height:28px; } .road .tr-band small, .road .tr-band span { color:var(--muted-foreground); font-size:13px; }
+.road .tr-grid { display:grid; gap:16px; }
+@media (min-width:1024px) { .road .tr-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:start; } }
+.road .tr-cl { display:flex; flex-direction:column; }
+.road .tr-c { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--border); }
+.road .tr-c:first-child { border-top:0; }
+.road .tr-ci { width:32px; height:32px; flex:none; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+.road .tr-c.ok .tr-ci { background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
+.road .tr-c.no .tr-ci { background:color-mix(in srgb,var(--warning) 14%,transparent); color:var(--warning); }
+.road .tr-ct { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.road .tr-ct > b { font-weight:600; } .road .tr-ct > small { color:var(--muted-foreground); }
+.road .tr-sk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.road .tr-sk li { display:flex; flex-direction:column; align-items:center; padding:6px 4px; border-radius:10px; background:color-mix(in srgb,var(--c) 10%,transparent); font-size:12px; }
+.road .tr-sk li b { font-size:15px; color:var(--c); }
+.road .tr-sk li.low { outline:2px solid var(--warning); outline-offset:-2px; }
+.road .tr-wb.low i { background:var(--amber); }
+.road .tr-note { font-size:12px; color:var(--muted-foreground); }
+.road .tr-ul { list-style:disc; margin-left:18px; display:flex; flex-direction:column; gap:4px; }
+.road .tr-btns { display:flex; flex-wrap:wrap; gap:10px; }
+.road .tr-opts { display:flex; flex-wrap:wrap; gap:8px; }
+.road .tr-next { border-color:color-mix(in srgb,var(--skill-r) 35%,var(--border)); }
+.road .tr-rev { border-color:color-mix(in srgb,var(--amber) 45%,var(--border)); }
+@media (max-width:767px) { .road .tr-btns .btn, .road .tr-opts .btn { flex:1 1 100%; } }

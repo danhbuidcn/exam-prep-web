@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import type { RoadDoneResult, RoadStep } from "@exam-prep/core";
+import type { MilestoneView, RoadDoneResult, RoadStep } from "@exam-prep/core";
 import { callApi } from "@/lib/api";
 import { isRoadNode } from "./road-node";
 
@@ -19,11 +19,11 @@ export async function markRoadDoneAction(node: string): Promise<{ ok: true; resu
   }
 }
 
-/** Steps of another unit (the road shows one unit at a time). */
-export async function loadRoadUnitAction(index: number): Promise<RoadStep[] | null> {
-  if (!Number.isInteger(index) || index < 1 || index > 46) return null;
+/** Steps of another road unit (`13`, or `m1r1` for a retry unit; the road shows one unit at a time). */
+export async function loadRoadUnitAction(key: string): Promise<RoadStep[] | null> {
+  if (!/^(\d{1,2}|m[1-4]r\d{1,2})$/.test(key)) return null;
   try {
-    return (await callApi<{ index: number; steps: RoadStep[] }>("GET", `/ielts/road/units/${index}`)).steps;
+    return (await callApi<{ key: string; steps: RoadStep[] }>("GET", `/ielts/road/units/${key}`)).steps;
   } catch (e) {
     unstable_rethrow(e);
     return null;
@@ -38,5 +38,18 @@ export async function skipDiagnosticAction(): Promise<boolean> {
   } catch (e) {
     unstable_rethrow(e);
     return false;
+  }
+}
+
+/** "Chấm mốc": grades the 3 conditions once the exam-mode test is done. */
+export async function runMilestoneCheckAction(m: number): Promise<{ ok: true; view: MilestoneView; road: RoadDoneResult } | { ok: false }> {
+  if (!Number.isInteger(m) || m < 1 || m > 4) return { ok: false };
+  try {
+    const result = await callApi<{ view: MilestoneView; road: RoadDoneResult }>("POST", `/ielts/road/milestones/${m}/check`);
+    revalidatePath("/ielts/plan");
+    return { ok: true, ...result };
+  } catch (e) {
+    unstable_rethrow(e);
+    return { ok: false };
   }
 }

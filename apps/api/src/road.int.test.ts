@@ -56,13 +56,13 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
     expect(keys.length).toBeGreaterThanOrEqual(2);
 
     const first = await json(await call("POST", `/ielts/road/items/${keys[0]}/done`, tokenA));
-    expect(first).toMatchObject({ stepNo: 1, stepDone: 1, stepComplete: false, openedStepNo: null, firstToday: true, alreadyDone: false, streak: 1 });
+    expect(first).toMatchObject({ step: { no: 1, type: "learn" }, stepDone: 1, stepComplete: false, opened: null, firstToday: true, alreadyDone: false, streak: 1 });
     const again = await json(await call("POST", `/ielts/road/items/${keys[0]}/done`, tokenA));
     expect(again).toMatchObject({ alreadyDone: true, firstToday: false, stepDone: 1 });
 
     let last = again;
     for (const key of keys.slice(1)) last = await json(await call("POST", `/ielts/road/items/${key}/done`, tokenA));
-    expect(last).toMatchObject({ stepComplete: true, openedStepNo: 2, firstToday: false, streak: 1 });
+    expect(last).toMatchObject({ stepComplete: true, opened: { no: 2, index: 2 }, firstToday: false, streak: 1 });
 
     road = await json(await call("GET", "/ielts/road", tokenA));
     expect(road.current.steps.slice(0, 3).map((s: { state: string }) => s.state)).toEqual(["done", "current", "locked"]);
@@ -73,7 +73,7 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
 
   it("the placement check counts as the first item of step 1 and is not counted as a study day", async () => {
     const done = await json(await call("POST", "/ielts/road/items/diag/done", tokenC));
-    expect(done).toMatchObject({ key: "diag", stepNo: 1, stepDone: 1, firstToday: false, streak: 0 });
+    expect(done).toMatchObject({ key: "diag", step: { no: 1 }, stepDone: 1, firstToday: false, streak: 0 });
     const road = await json(await call("GET", "/ielts/road", tokenC));
     expect(road.diagnostic).toBe(false);
     expect(road.header).toMatchObject({ todayDone: 0, streak: 0 });

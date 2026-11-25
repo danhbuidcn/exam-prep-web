@@ -127,6 +127,31 @@ function rewriteCheck(input: { issues: { id: string; quote: string }[]; rewrite:
   return { fixed: remaining.length === 0, remaining_issues: remaining, feedback: remaining.length ? "Còn lỗi chưa sửa, xem lại phần gạch đỏ." : "Bạn đã sửa hết lỗi trong câu này." };
 }
 
+function gradeShortWriting(input: { numbered_sentences: string[]; word_count: number }) {
+  const sentences = input.numbered_sentences.map((s) => s.replace(/^\d+:\s*/, ""));
+  const rows = sentences.map((text) => {
+    const fixes = RULES.flatMap((r) => {
+      const m = text.match(r.re);
+      return m ? [{ from: m[0], to: r.fix(m[0]) }] : [];
+    });
+    return { text, fixes, better: fixes.length ? fixAll(text) : null, why: fixes.length ? "Sửa lỗi ngữ pháp trong câu." : "Câu đúng." };
+  });
+  const errors = rows.reduce((n, r) => n + r.fixes.length, 0);
+  return {
+    score: Math.max(4, 9 - errors),
+    summary: errors ? "Đúng chủ đề; sửa các lỗi ngữ pháp được đánh dấu." : "Đúng chủ đề, không có lỗi ngữ pháp.",
+    structure: input.word_count >= 60
+      ? [
+          { part: "topic", ok: true, note: "Câu 1" },
+          { part: "support", ok: sentences.length >= 3, note: `Câu 2–${Math.max(2, sentences.length - 1)}` },
+          { part: "conclusion", ok: sentences.length >= 4, note: `Câu ${sentences.length}` },
+          { part: "grammar", ok: true, note: "" },
+        ]
+      : undefined,
+    sentences: rows,
+  };
+}
+
 const S3: Record<string, (input: Record<string, unknown>) => unknown> = {
   vocab_lookup: () => ({ meaningVi: "(nghĩa thử)", pos: "noun", definitionEn: "a test meaning", example: "This is an example." }),
   grammar_check: () => ({ correct: false, noteVi: "Câu trả lời chưa khớp đáp án." }),
@@ -142,6 +167,7 @@ export class DemoProvider implements AiProvider {
       req.kind === "grade_writing" ? gradeWriting(input)
       : req.kind === "grade_speaking" ? gradeSpeaking(input)
       : req.kind === "rewrite_check" ? rewriteCheck(input)
+      : req.kind === "grade_short_writing" ? gradeShortWriting(input)
       : (S3[req.kind ?? ""] ?? (() => ({})))(input);
     return req.schema.parse(out);
   }

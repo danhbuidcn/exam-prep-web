@@ -20,10 +20,10 @@ export default async function RoadListPage() {
   const locale = toLocale(profile.locale);
   if (!road) return <BlockError locale={locale} href="/ielts/plan/week" />;
   const { header, current } = road;
-  const unit = road.units[current.index - 1];
+  const unit = road.units.find((u) => u.key === current.key) ?? road.units[current.index - 1];
   const step = current.steps.find((s) => s.state === "current") ?? null;
   const msUnit = road.milestones[header.milestone - 1].unit;
-  const pct = Math.min(100, Math.round(((current.index - 1 + unit.stepsDone / 10) / msUnit) * 100));
+  const pct = header.retrying ? unit.stepsDone * 10 : Math.min(100, Math.round(((current.index - 1 + unit.stepsDone / 10) / msUnit) * 100));
   return (
     <div className="road" style={{ margin: 0 }} data-testid="road-list">
       <div className="mx-auto flex max-w-3xl flex-col gap-3">
@@ -42,11 +42,11 @@ export default async function RoadListPage() {
           </span>
         </section>
         <section className="rcard">
-          <h2>{fill(t(locale, "road.listUnit"), { u: current.index, x: unit.stepsDone, y: 10 })}</h2>
+          <h2>{unit.retry ? `${fill(t(locale, "road.retryTag"), { m: unit.retry.m })} · ${unit.stepsDone}/10` : fill(t(locale, "road.listUnit"), { u: current.index, x: unit.stepsDone, y: 10 })}</h2>
           <div className="rwts">
             {current.steps.map((s) => (
               <div key={s.no} className={cn("rwt", s.state === "current" && "on", s.state === "locked" && "rest")}>
-                <b>{s.type === "check" ? <Flag className="size-3.5" aria-hidden /> : s.no}</b>
+                <b>{s.type === "check" || s.type === "milestone" ? <Flag className="size-3.5" aria-hidden /> : s.retryOf ? s.index : s.no}</b>
                 <small>{s.state === "done" ? t(locale, "road.aria.done") : `${s.done}/${s.total}`}</small>
               </div>
             ))}
