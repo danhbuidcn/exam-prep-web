@@ -75,7 +75,8 @@ Phụ thuộc: Code F8
   - Kết quả: mỗi chặng 7 bước (Ôn tập trống · 5 bài học 9–10 câu · Kiểm tra 10 câu); `check-pronunciation.mjs` → `8 units, 498 items, 0 problems`.
 - [x] Soát IPA + nội dung từng chặng
   - Kết quả: đọc hết 4 file; sửa 3 câu chặng 5 và 1 câu chặng 6 trùng câu chặng 4; thống nhất increase (danh từ) = `/ˈɪnkriːs/` (Cambridge) ở chặng 4 và 6.
-- [ ] Sinh audio Kokoro, `check-pronunciation.mjs --audio` xanh
+- [x] Sinh audio Kokoro, `check-pronunciation.mjs --audio` xanh
+  - Kết quả: mp3 chặng 4–7 đã sinh trước khi tạm dừng (vào main ở commit `7a2264f`); `check-pronunciation.mjs --audio` → `8 units, 498 items, 0 problems`; 589 file, không file nào < 2 KB. Chặng 4–7 dùng 352 clip (170 từ phiên âm).
 - [ ] Nghe kiểm: faster-whisper small (model đã có ở `~/.cache/huggingface`) chép lại audio chặng 4 + câu chặng 5, 7
 - [ ] Seed local + test core/web phát âm
 
