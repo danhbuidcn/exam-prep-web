@@ -1,0 +1,294 @@
+{
+  "unit": 0,
+  "name_vi": "Âm khác chữ",
+  "name_en": "Sounds are not letters",
+  "steps": [
+    {
+      "no": 1,
+      "kind": "learn",
+      "title_vi": "Chữ và âm",
+      "title_en": "Letters and sounds",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Chữ khác âm",
+          "body": "Chữ là cách viết, âm là thứ tai nghe. Tiếng Anh có 26 chữ cái nhưng 44 âm, nên một chữ có thể đọc nhiều cách.",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "c đọc /k/" },
+            { "word": "city", "ipa": "/ˈsɪti/", "note": "c đọc /s/" }
+          ]
+        },
+        {
+          "heading": "Đếm âm, không đếm chữ",
+          "body": "fish có 4 chữ nhưng 3 âm: sh là 2 chữ ghép lại đọc 1 âm /ʃ/.",
+          "split": [["f", "/f/"], ["i", "/ɪ/"], ["sh", "/ʃ/"]],
+          "examples": [
+            { "word": "fish", "ipa": "/fɪʃ/", "note": "4 chữ, 3 âm" },
+            { "word": "sheep", "ipa": "/ʃiːp/", "note": "5 chữ, 3 âm" }
+          ]
+        },
+        {
+          "heading": "Phiên âm nằm giữa / /",
+          "body": "Mỗi ký hiệu trong / / là đúng 1 âm. Chặng sau học đọc ký hiệu; chặng này chỉ cần nhìn số ký hiệu.",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "3 ký hiệu = 3 âm" },
+            { "word": "knee", "ipa": "/niː/", "note": "ː chỉ là dấu dài: 2 âm" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "count", "word": "cat", "ipa": "/kæt/", "options": ["2", "3", "4"], "answer": "3", "why": "c /k/ · a /æ/ · t /t/: mỗi chữ 1 âm." },
+        { "type": "count", "word": "fish", "ipa": "/fɪʃ/", "options": ["2", "3", "4"], "answer": "3", "why": "f /f/ · i /ɪ/ · sh /ʃ/: sh là 2 chữ nhưng 1 âm." },
+        { "type": "hear-ipa", "say": "city", "reveal": "city /ˈsɪti/", "prompt": "Chữ c trong từ vừa nghe đọc là?", "options": ["/k/", "/s/"], "answer": "/s/", "why": "c đứng trước i, e, y thường đọc /s/: city, cent, cycle." },
+        { "type": "count", "word": "sheep", "ipa": "/ʃiːp/", "options": ["3", "4", "5"], "answer": "3", "why": "sh /ʃ/ · ee /iː/ · p /p/: 5 chữ nhưng 3 âm." },
+        { "type": "hear-ipa", "say": "cat", "reveal": "cat /kæt/", "prompt": "Chữ c trong từ vừa nghe đọc là?", "options": ["/k/", "/s/"], "answer": "/k/", "why": "c đứng trước a, o, u thường đọc /k/: cat, cold, cup." },
+        { "type": "count", "word": "knee", "ipa": "/niː/", "options": ["2", "3", "4"], "answer": "2", "why": "k câm · n /n/ · ee /iː/: 4 chữ nhưng 2 âm." },
+        { "type": "group", "word": "ship", "parts": [["sh", "/ʃ/"], ["i", "/ɪ/"], ["p", "/p/"]], "target": 0, "why": "s và h ghép lại đọc 1 âm /ʃ/, không đọc riêng /s/ rồi /h/." },
+        { "type": "count", "word": "high", "ipa": "/haɪ/", "options": ["2", "3", "4"], "answer": "2", "why": "h /h/ · igh /aɪ/: 4 chữ nhưng chỉ 2 âm." }
+      ]
+    },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "1 chữ, nhiều âm",
+      "title_en": "One letter, many sounds",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "c: /k/ hay /s/",
+          "body": "c trước a, o, u đọc /k/; trước e, i, y đọc /s/.",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "/k/" },
+            { "word": "cold", "ipa": "/kəʊld/", "note": "/k/" },
+            { "word": "city", "ipa": "/ˈsɪti/", "note": "/s/" },
+            { "word": "face", "ipa": "/feɪs/", "note": "/s/" }
+          ]
+        },
+        {
+          "heading": "g và s cũng đổi âm",
+          "body": "g trước e, i, y hay đọc /dʒ/. s giữa hai nguyên âm hoặc cuối từ hay đọc /z/.",
+          "examples": [
+            { "word": "go", "ipa": "/ɡəʊ/", "note": "g /ɡ/" },
+            { "word": "giant", "ipa": "/ˈdʒaɪənt/", "note": "g /dʒ/" },
+            { "word": "sun", "ipa": "/sʌn/", "note": "s /s/" },
+            { "word": "is", "ipa": "/ɪz/", "note": "s /z/" }
+          ]
+        },
+        {
+          "heading": "Chữ a có ít nhất 4 âm",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "a /æ/" },
+            { "word": "cake", "ipa": "/keɪk/", "note": "a /eɪ/" },
+            { "word": "car", "ipa": "/kɑː/", "note": "a /ɑː/" },
+            { "word": "about", "ipa": "/əˈbaʊt/", "note": "a /ə/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "face", "reveal": "face /feɪs/", "prompt": "Chữ c trong từ vừa nghe đọc là?", "options": ["/k/", "/s/"], "answer": "/s/", "why": "c đứng trước e → /s/." },
+        { "type": "hear-ipa", "say": "cold", "reveal": "cold /kəʊld/", "prompt": "Chữ c trong từ vừa nghe đọc là?", "options": ["/k/", "/s/"], "answer": "/k/", "why": "c đứng trước o → /k/." },
+        { "type": "hear-ipa", "say": "giant", "reveal": "giant /ˈdʒaɪənt/", "prompt": "Chữ g trong từ vừa nghe đọc là?", "options": ["/ɡ/", "/dʒ/"], "answer": "/dʒ/", "why": "g đứng trước i thường đọc /dʒ/ như giant, gym." },
+        { "type": "hear-ipa", "say": "go", "reveal": "go /ɡəʊ/", "prompt": "Chữ g trong từ vừa nghe đọc là?", "options": ["/ɡ/", "/dʒ/"], "answer": "/ɡ/", "why": "g đứng trước o → /ɡ/." },
+        { "type": "hear-ipa", "say": "is", "reveal": "is /ɪz/", "prompt": "Chữ s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ʃ/"], "answer": "/z/", "why": "s cuối các từ nhỏ như is, his, was đọc /z/ (rung cổ)." },
+        { "type": "hear-ipa", "say": "sugar", "reveal": "sugar /ˈʃʊɡə/", "prompt": "Chữ s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ʃ/"], "answer": "/ʃ/", "why": "s trong sugar, sure đọc /ʃ/ như sh." },
+        { "type": "hear-ipa", "say": "cake", "reveal": "cake /keɪk/", "prompt": "Chữ a trong từ vừa nghe đọc là?", "options": ["/æ/", "/eɪ/", "/ɑː/", "/ə/"], "answer": "/eɪ/", "why": "a + phụ âm + e câm (a_e) thường đọc /eɪ/: cake, make, name." },
+        { "type": "hear-ipa", "say": "about", "reveal": "about /əˈbaʊt/", "prompt": "Chữ a đầu từ vừa nghe đọc là?", "options": ["/æ/", "/eɪ/", "/ɑː/", "/ə/"], "answer": "/ə/", "why": "a không được nhấn đọc nhẹ thành /ə/." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "1 âm, nhiều cách viết",
+      "title_en": "One sound, many spellings",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Âm /iː/ có 5 cách viết",
+          "body": "Âm /iː/ (i dài) có ít nhất 5 cách viết.",
+          "examples": [
+            { "word": "green", "ipa": "/ɡriːn/", "note": "ee" },
+            { "word": "leaf", "ipa": "/liːf/", "note": "ea" },
+            { "word": "me", "ipa": "/miː/", "note": "e" },
+            { "word": "key", "ipa": "/kiː/", "note": "ey" },
+            { "word": "field", "ipa": "/fiːld/", "note": "ie" }
+          ]
+        },
+        {
+          "heading": "Âm /f/: f, ph, gh",
+          "examples": [
+            { "word": "fish", "ipa": "/fɪʃ/", "note": "f" },
+            { "word": "phone", "ipa": "/fəʊn/", "note": "ph" },
+            { "word": "laugh", "ipa": "/lɑːf/", "note": "gh" }
+          ]
+        },
+        {
+          "heading": "Âm /k/: c, k, ck, ch",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "c" },
+            { "word": "kite", "ipa": "/kaɪt/", "note": "k" },
+            { "word": "back", "ipa": "/bæk/", "note": "ck" },
+            { "word": "school", "ipa": "/skuːl/", "note": "ch" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "key", "reveal": "key /kiː/", "prompt": "Âm /iː/ trong từ vừa nghe viết bằng chữ nào?", "options": ["ee", "ea", "ey", "ie"], "answer": "ey", "why": "key viết ey nhưng đọc /iː/ như see." },
+        { "type": "group", "word": "field", "parts": [["f", "/f/"], ["ie", "/iː/"], ["l", "/l/"], ["d", "/d/"]], "target": 1, "why": "i và e ghép lại đọc 1 âm /iː/." },
+        { "type": "hear-ipa", "say": "phone", "reveal": "phone /fəʊn/", "prompt": "Âm /f/ trong từ vừa nghe viết bằng chữ nào?", "options": ["f", "ph", "gh"], "answer": "ph", "why": "ph đọc /f/: phone, photo, elephant." },
+        { "type": "group", "word": "laugh", "parts": [["l", "/l/"], ["au", "/ɑː/"], ["gh", "/f/"]], "target": 2, "why": "gh cuối laugh, enough, cough đọc /f/." },
+        { "type": "hear-ipa", "say": "school", "reveal": "school /skuːl/", "prompt": "Âm /k/ trong từ vừa nghe viết bằng chữ nào?", "options": ["c", "k", "ck", "ch"], "answer": "ch", "why": "ch trong school, chemist đọc /k/." },
+        { "type": "group", "word": "back", "parts": [["b", "/b/"], ["a", "/æ/"], ["ck", "/k/"]], "target": 2, "why": "ck sau nguyên âm ngắn đọc 1 âm /k/." },
+        { "type": "hear-ipa", "say": "leaf", "reveal": "leaf /liːf/", "prompt": "Âm /iː/ trong từ vừa nghe viết bằng chữ nào?", "options": ["ee", "ea", "ey", "ie"], "answer": "ea", "why": "ea thường đọc /iː/: leaf, eat, teacher." },
+        { "type": "group", "word": "green", "parts": [["g", "/ɡ/"], ["r", "/r/"], ["ee", "/iː/"], ["n", "/n/"]], "target": 2, "why": "ee luôn là 1 âm /iː/ dài." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "Nhóm chữ thành 1 âm",
+      "title_en": "Letter groups, one sound",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Nhiều chữ, 1 âm",
+          "body": "through có 7 chữ nhưng chỉ 3 âm.",
+          "split": [["th", "/θ/"], ["r", "/r/"], ["ough", "/uː/"]],
+          "examples": [
+            { "word": "through", "ipa": "/θruː/", "note": "7 chữ, 3 âm" }
+          ]
+        },
+        {
+          "heading": "Cặp chữ hay gặp",
+          "body": "th, sh, ch, ph, ng: 2 chữ đọc thành 1 âm.",
+          "examples": [
+            { "word": "think", "ipa": "/θɪŋk/", "note": "th /θ/" },
+            { "word": "ship", "ipa": "/ʃɪp/", "note": "sh /ʃ/" },
+            { "word": "chair", "ipa": "/tʃeə/", "note": "ch /tʃ/" },
+            { "word": "sing", "ipa": "/sɪŋ/", "note": "ng /ŋ/" }
+          ]
+        },
+        {
+          "heading": "Cùng ough, mỗi từ một kiểu",
+          "examples": [
+            { "word": "though", "ipa": "/ðəʊ/", "note": "ough /əʊ/" },
+            { "word": "through", "ipa": "/θruː/", "note": "ough /uː/" },
+            { "word": "tough", "ipa": "/tʌf/", "note": "ough /ʌf/" },
+            { "word": "cough", "ipa": "/kɒf/", "note": "ough /ɒf/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "group", "word": "through", "parts": [["th", "/θ/"], ["r", "/r/"], ["ough", "/uː/"]], "target": 2, "why": "4 chữ o·u·g·h ghép lại chỉ đọc 1 âm /uː/." },
+        { "type": "group", "word": "night", "parts": [["n", "/n/"], ["igh", "/aɪ/"], ["t", "/t/"]], "target": 1, "why": "igh đọc 1 âm /aɪ/: night, light, high." },
+        { "type": "group", "word": "sing", "parts": [["s", "/s/"], ["i", "/ɪ/"], ["ng", "/ŋ/"]], "target": 2, "why": "ng cuối từ là 1 âm /ŋ/, không đọc /n/ rồi /ɡ/." },
+        { "type": "hear-ipa", "say": "cough", "reveal": "cough /kɒf/", "prompt": "Nhóm chữ ough trong từ vừa nghe đọc là?", "options": ["/uː/", "/əʊ/", "/ʌf/", "/ɒf/"], "answer": "/ɒf/", "why": "cough /kɒf/: ough ở đây là /ɒf/." },
+        { "type": "group", "word": "chair", "parts": [["ch", "/tʃ/"], ["air", "/eə/"]], "target": 1, "why": "air là 3 chữ nhưng 1 âm /eə/ (giọng Anh không đọc r)." },
+        { "type": "hear-ipa", "say": "tough", "reveal": "tough /tʌf/", "prompt": "Nhóm chữ ough trong từ vừa nghe đọc là?", "options": ["/uː/", "/əʊ/", "/ʌf/", "/ɒf/"], "answer": "/ʌf/", "why": "tough, enough, rough: ough đọc /ʌf/." },
+        { "type": "group", "word": "thought", "parts": [["th", "/θ/"], ["ough", "/ɔː/"], ["t", "/t/"]], "target": 1, "why": "ough trong thought, bought đọc /ɔː/." },
+        { "type": "group", "word": "watch", "parts": [["w", "/w/"], ["a", "/ɒ/"], ["tch", "/tʃ/"]], "target": 2, "why": "tch là 3 chữ nhưng 1 âm /tʃ/ như ch." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "Chữ câm",
+      "title_en": "Silent letters",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Chữ câm",
+          "body": "Có chữ viết ra nhưng không đọc.",
+          "examples": [
+            { "word": "know", "ipa": "/nəʊ/", "note": "k câm" },
+            { "word": "lamb", "ipa": "/læm/", "note": "b câm" },
+            { "word": "hour", "ipa": "/ˈaʊə/", "note": "h câm" }
+          ]
+        },
+        {
+          "heading": "Các cặp hay có chữ câm",
+          "body": "kn- (k câm), wr- (w câm), -mb (b câm), -mn (n câm), -alf/-alm (l câm).",
+          "examples": [
+            { "word": "wrist", "ipa": "/rɪst/", "note": "w câm" },
+            { "word": "climb", "ipa": "/klaɪm/", "note": "b câm" },
+            { "word": "autumn", "ipa": "/ˈɔːtəm/", "note": "n câm" },
+            { "word": "half", "ipa": "/hɑːf/", "note": "l câm" }
+          ]
+        },
+        {
+          "heading": "h câm đổi a thành an",
+          "body": "Từ bắt đầu bằng h câm thì âm đầu là nguyên âm, nên nói an hour, an honest man.",
+          "examples": [
+            { "word": "an hour", "ipa": "/ən ˈaʊə/", "note": "h câm" },
+            { "word": "honest", "ipa": "/ˈɒnɪst/", "note": "h câm" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "silent", "word": "know", "ipa": "/nəʊ/", "silent": [0], "why": "Đầu từ kn-: k câm. w đi với o thành âm /əʊ/, không câm riêng." },
+        { "type": "silent", "word": "lamb", "ipa": "/læm/", "silent": [3], "why": "Cuối từ -mb: b câm, như climb, comb." },
+        { "type": "silent", "word": "hour", "ipa": "/ˈaʊə/", "silent": [0], "why": "h câm nên từ bắt đầu bằng nguyên âm: nói \"an hour\"." },
+        { "type": "silent", "word": "wrist", "ipa": "/rɪst/", "silent": [0], "why": "Đầu từ wr-: w câm, như write, wrong." },
+        { "type": "silent", "word": "listen", "ipa": "/ˈlɪsn/", "silent": [3], "why": "t trong listen, castle, often thường câm." },
+        { "type": "silent", "word": "autumn", "ipa": "/ˈɔːtəm/", "silent": [5], "why": "Cuối từ -mn: n câm, như column." },
+        { "type": "silent", "word": "island", "ipa": "/ˈaɪlənd/", "silent": [1], "why": "s trong island câm: đọc /ˈaɪlənd/." },
+        { "type": "silent", "word": "calm", "ipa": "/kɑːm/", "silent": [2], "why": "-alm: l câm, a đọc dài /ɑː/ như palm, half." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "Đếm âm",
+      "title_en": "Counting sounds",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Đếm âm theo tai",
+          "body": "Đọc chậm từng âm rồi đếm. Chữ câm không tính, nhóm chữ đọc 1 âm tính 1.",
+          "split": [["l", "/l/"], ["au", "/ɑː/"], ["gh", "/f/"]],
+          "examples": [
+            { "word": "laugh", "ipa": "/lɑːf/", "note": "5 chữ, 3 âm" },
+            { "word": "night", "ipa": "/naɪt/", "note": "5 chữ, 3 âm" }
+          ]
+        },
+        {
+          "heading": "1 chữ có thể là 2 âm",
+          "body": "x đọc /ks/, q (qu) đọc /kw/: ít chữ nhưng nhiều âm.",
+          "examples": [
+            { "word": "box", "ipa": "/bɒks/", "note": "3 chữ, 4 âm" },
+            { "word": "queen", "ipa": "/kwiːn/", "note": "5 chữ, 4 âm" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "count", "word": "through", "ipa": "/θruː/", "options": ["3", "4", "5", "7"], "answer": "3", "why": "th /θ/ · r /r/ · ough /uː/: 7 chữ nhưng chỉ 3 âm." },
+        { "type": "count", "word": "box", "ipa": "/bɒks/", "options": ["3", "4", "5"], "answer": "4", "why": "b /b/ · o /ɒ/ · x /ks/: x là 1 chữ nhưng 2 âm." },
+        { "type": "count", "word": "laugh", "ipa": "/lɑːf/", "options": ["3", "4", "5"], "answer": "3", "why": "l /l/ · au /ɑː/ · gh /f/: gh ở cuối từ này đọc /f/." },
+        { "type": "count", "word": "think", "ipa": "/θɪŋk/", "options": ["3", "4", "5"], "answer": "4", "why": "th /θ/ · i /ɪ/ · n /ŋ/ · k /k/: n trước k đọc /ŋ/." },
+        { "type": "count", "word": "eight", "ipa": "/eɪt/", "options": ["2", "3", "5"], "answer": "2", "why": "eigh /eɪ/ · t /t/: 5 chữ nhưng 2 âm." },
+        { "type": "count", "word": "queen", "ipa": "/kwiːn/", "options": ["3", "4", "5"], "answer": "4", "why": "qu /kw/ · ee /iː/ · n /n/: qu là 2 âm /k/ /w/." },
+        { "type": "count", "word": "school", "ipa": "/skuːl/", "options": ["3", "4", "6"], "answer": "4", "why": "s /s/ · ch /k/ · oo /uː/ · l /l/." },
+        { "type": "count", "word": "watch", "ipa": "/wɒtʃ/", "options": ["3", "4", "5"], "answer": "3", "why": "w /w/ · a /ɒ/ · tch /tʃ/: tch là 3 chữ nhưng 1 âm." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "count", "word": "phone", "ipa": "/fəʊn/", "options": ["3", "4", "5"], "answer": "3", "why": "ph /f/ · o /əʊ/ · n /n/; e cuối câm." },
+        { "type": "group", "word": "phone", "parts": [["ph", "/f/"], ["o", "/əʊ/"], ["n", "/n/"], ["e", "-"]], "target": 0, "why": "ph đọc /f/ như photo. e cuối câm, làm o đọc /əʊ/." },
+        { "type": "silent", "word": "doubt", "ipa": "/daʊt/", "silent": [3], "why": "b trong doubt, debt câm." },
+        { "type": "hear-ipa", "say": "city", "reveal": "city /ˈsɪti/", "prompt": "Chữ c trong từ vừa nghe đọc là?", "options": ["/k/", "/s/"], "answer": "/s/", "why": "c đứng trước i → /s/." },
+        { "type": "count", "word": "six", "ipa": "/sɪks/", "options": ["3", "4", "5"], "answer": "4", "why": "s /s/ · i /ɪ/ · x /ks/: x là 2 âm." },
+        { "type": "group", "word": "photo", "parts": [["ph", "/f/"], ["o", "/əʊ/"], ["t", "/t/"], ["o", "/əʊ/"]], "target": 0, "why": "ph là 2 chữ nhưng 1 âm /f/." },
+        { "type": "silent", "word": "honest", "ipa": "/ˈɒnɪst/", "silent": [0], "why": "h câm: nói an honest man." },
+        { "type": "hear-ipa", "say": "though", "reveal": "though /ðəʊ/", "prompt": "Nhóm chữ ough trong từ vừa nghe đọc là?", "options": ["/uː/", "/əʊ/", "/ʌf/", "/ɒf/"], "answer": "/əʊ/", "why": "though, although: ough đọc /əʊ/." },
+        { "type": "silent", "word": "thumb", "ipa": "/θʌm/", "silent": [4], "why": "Cuối từ -mb: b câm." },
+        { "type": "count", "word": "enough", "ipa": "/ɪˈnʌf/", "options": ["4", "5", "6"], "answer": "4", "why": "e /ɪ/ · n /n/ · ou /ʌ/ · gh /f/." }
+      ]
+    }
+  ]
+}

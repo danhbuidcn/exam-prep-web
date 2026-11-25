@@ -80,3 +80,8 @@ export * from "./s6/shadowing";
 export * from "./s6/lessons";
 export * from "./s6/tutor";
 export * from "./s6/samples";
+// ---- F8: pronunciation path ----
+export * from "./pronunciation/grade";
+export * from "./pronunciation/path";
+export * from "./pronunciation/sounds";
+export * from "./pronunciation/service";

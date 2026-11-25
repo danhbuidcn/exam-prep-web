@@ -1,0 +1,367 @@
+{
+  "unit": 1,
+  "name_vi": "Đọc IPA",
+  "name_en": "Reading IPA",
+  "steps": [
+    {
+      "no": 1,
+      "kind": "review",
+      "title_vi": "Ôn tập",
+      "title_en": "Review",
+      "minutes": 10,
+      "cards": [],
+      "items": []
+    },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "Ký hiệu IPA",
+      "title_en": "IPA symbols",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Phiên âm nằm giữa / /",
+          "body": "Mỗi ký hiệu là đúng 1 âm. Đọc theo ký hiệu, không đọc theo chữ.",
+          "examples": [
+            { "word": "sheep", "ipa": "/ʃiːp/", "note": "ʃ = sh" },
+            { "word": "think", "ipa": "/θɪŋk/", "note": "θ = th, ŋ = ng" }
+          ]
+        },
+        {
+          "heading": "Ký hiệu giống chữ cái",
+          "body": "p b t d k f v s z m n l h w đọc gần như chữ cùng hình. Riêng /ɡ/ luôn là g cứng, /j/ là âm y chứ không phải chữ j.",
+          "examples": [
+            { "word": "bad", "ipa": "/bæd/", "note": "b, d như chữ" },
+            { "word": "go", "ipa": "/ɡəʊ/", "note": "ɡ cứng" },
+            { "word": "yes", "ipa": "/jes/", "note": "j = âm y" }
+          ]
+        },
+        {
+          "heading": "Ký hiệu lạ",
+          "body": "θ ð ʃ ʒ ŋ không có trong bảng chữ cái. tʃ và dʒ viết 2 ký hiệu nhưng là 1 âm.",
+          "examples": [
+            { "word": "this", "ipa": "/ðɪs/", "note": "ð = th rung cổ" },
+            { "word": "measure", "ipa": "/ˈmeʒə/", "note": "ʒ" },
+            { "word": "chin", "ipa": "/tʃɪn/", "note": "tʃ = ch" },
+            { "word": "jam", "ipa": "/dʒæm/", "note": "dʒ = chữ j" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "ipa-word", "ipa": "/ʃiːp/", "options": ["sheep", "ship", "shape", "cheap"], "answer": "sheep", "why": "ʃ = sh, iː là i dài → sheep. ship là /ʃɪp/." },
+        { "type": "ipa-word", "ipa": "/jes/", "options": ["yes", "jet", "guess", "chess"], "answer": "yes", "why": "/j/ là âm y như yes, you. Chữ j thì đọc /dʒ/." },
+        { "type": "word-ipa", "word": "think", "options": ["/θɪŋk/", "/tɪŋk/", "/ðɪŋk/", "/sɪŋk/"], "answer": "/θɪŋk/", "why": "th trong think là /θ/, không rung cổ. /ð/ là th rung như this." },
+        { "type": "hear-ipa", "say": "chin", "reveal": "chin /tʃɪn/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/tʃ/", "/ʃ/", "/dʒ/", "/t/"], "answer": "/tʃ/", "why": "ch đọc /tʃ/: 2 ký hiệu nhưng 1 âm, bật như \"ch\"." },
+        { "type": "ipa-word", "typed": true, "ipa": "/dʒæm/", "answer": "jam", "why": "dʒ = chữ j, æ = a mở rộng → jam." },
+        { "type": "word-ipa", "word": "sing", "options": ["/sɪŋ/", "/sɪn/", "/sɪŋɡ/", "/zɪŋ/"], "answer": "/sɪŋ/", "why": "ng cuối từ là 1 âm /ŋ/, không có /ɡ/ theo sau." },
+        { "type": "hear-ipa", "say": "this", "reveal": "this /ðɪs/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/θ/", "/ð/", "/d/", "/z/"], "answer": "/ð/", "why": "th trong this, that, they rung cổ: /ð/." },
+        { "type": "ipa-word", "ipa": "/ˈjeləʊ/", "options": ["yellow", "jelly", "fellow", "hello"], "answer": "yellow", "why": "/j/ = y, rồi /e/ /l/ /əʊ/ → yellow. jelly là /ˈdʒeli/." },
+        { "type": "word-ipa", "word": "go", "options": ["/ɡəʊ/", "/dʒəʊ/", "/ɡuː/", "/ɡɒ/"], "answer": "/ɡəʊ/", "why": "/ɡ/ luôn là g cứng; o cuối từ đọc /əʊ/ như no, so." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "Dấu dài ː",
+      "title_en": "The long mark ː",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Dấu ː là âm dài",
+          "body": "Cùng nguyên âm, có ː thì kéo dài hơn và khẩu hình khác. Bỏ ː là thành từ khác.",
+          "examples": [
+            { "word": "ship", "ipa": "/ʃɪp/", "note": "ngắn" },
+            { "word": "sheep", "ipa": "/ʃiːp/", "note": "dài" },
+            { "word": "full", "ipa": "/fʊl/", "note": "ngắn" },
+            { "word": "fool", "ipa": "/fuːl/", "note": "dài" }
+          ]
+        },
+        {
+          "heading": "5 nguyên âm dài",
+          "body": "Chỉ có 5 âm mang dấu ː: /iː/ /ɑː/ /ɔː/ /uː/ /ɜː/.",
+          "examples": [
+            { "word": "see", "ipa": "/siː/", "note": "/iː/" },
+            { "word": "car", "ipa": "/kɑː/", "note": "/ɑː/" },
+            { "word": "saw", "ipa": "/sɔː/", "note": "/ɔː/" },
+            { "word": "two", "ipa": "/tuː/", "note": "/uː/" },
+            { "word": "bird", "ipa": "/bɜːd/", "note": "/ɜː/" }
+          ]
+        },
+        {
+          "heading": "Dài không chỉ là kéo dài",
+          "body": "/ɒ/–/ɔː/ và /ʌ/–/ɑː/ khác cả khẩu hình: /ɔː/ tròn môi hơn, /ɑː/ mở miệng sâu hơn.",
+          "examples": [
+            { "word": "spot", "ipa": "/spɒt/", "note": "ngắn" },
+            { "word": "sport", "ipa": "/spɔːt/", "note": "dài, tròn môi" },
+            { "word": "cut", "ipa": "/kʌt/", "note": "ngắn" },
+            { "word": "cart", "ipa": "/kɑːt/", "note": "dài, mở sâu" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "ipa-word", "ipa": "/fuːl/", "options": ["fool", "full", "fall", "fell"], "answer": "fool", "why": "uː là u dài → fool. full là /fʊl/ ngắn." },
+        { "type": "ipa-word", "ipa": "/ʃɪp/", "options": ["ship", "sheep", "shop", "shape"], "answer": "ship", "why": "ɪ không có ː là i ngắn → ship." },
+        { "type": "hear-ipa", "say": "sport", "reveal": "sport /spɔːt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ɒ/", "/ɔː/"], "answer": "/ɔː/", "why": "or trong sport đọc /ɔː/: tròn môi, kéo dài. spot là /ɒ/ ngắn." },
+        { "type": "word-ipa", "word": "seat", "options": ["/siːt/", "/sɪt/", "/set/", "/seɪt/"], "answer": "/siːt/", "why": "ea trong seat đọc /iː/ dài. sit là /sɪt/." },
+        { "type": "hear-ipa", "say": "cart", "reveal": "cart /kɑːt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ʌ/", "/ɑː/"], "answer": "/ɑː/", "why": "ar đọc /ɑː/: mở miệng sâu, kéo dài. cut là /ʌ/ ngắn." },
+        { "type": "ipa-word", "typed": true, "ipa": "/pʊl/", "answer": "pull", "why": "ʊ ngắn → pull. pool là /puːl/." },
+        { "type": "hear-ipa", "say": "pool", "reveal": "pool /puːl/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ʊ/", "/uː/"], "answer": "/uː/", "why": "oo trong pool, food đọc /uː/ dài." },
+        { "type": "word-ipa", "word": "word", "options": ["/wɜːd/", "/wɔːd/", "/wɒd/", "/wʊd/"], "answer": "/wɜːd/", "why": "or sau w thường đọc /ɜː/: word, work, world. /wɔːd/ là ward." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "Trọng âm ˈ ˌ",
+      "title_en": "Stress marks ˈ ˌ",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "ˈ đứng trước âm tiết nhấn",
+          "body": "Dấu ˈ đặt trước cả âm tiết được nhấn: đọc to, dài, cao hơn các âm tiết khác.",
+          "examples": [
+            { "word": "hotel", "ipa": "/həʊˈtel/", "note": "nhấn tel" },
+            { "word": "coffee", "ipa": "/ˈkɒfi/", "note": "nhấn cof" }
+          ]
+        },
+        {
+          "heading": "ˌ là nhấn phụ",
+          "body": "Từ dài có thêm dấu ˌ ở dưới: nhẹ hơn ˈ nhưng vẫn rõ hơn âm tiết không dấu.",
+          "examples": [
+            { "word": "understand", "ipa": "/ˌʌndəˈstænd/", "note": "phụ un, chính stand" },
+            { "word": "afternoon", "ipa": "/ˌɑːftəˈnuːn/", "note": "phụ af, chính noon" }
+          ]
+        },
+        {
+          "heading": "Đổi chỗ ˈ là đổi từ",
+          "body": "desert và dessert khác chỗ nhấn, nên nguyên âm cũng đổi theo.",
+          "examples": [
+            { "word": "desert", "ipa": "/ˈdezət/", "note": "sa mạc", "say_ipa": "/ˈdezət/" },
+            { "word": "dessert", "ipa": "/dɪˈzɜːt/", "note": "món tráng miệng" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "hotel", "reveal": "hotel /həʊˈtel/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈhəʊtel/", "/həʊˈtel/"], "answer": "/həʊˈtel/", "why": "hotel nhấn âm tiết sau: hoˈTEL, nên ˈ đứng trước tel." },
+        { "type": "word-ipa", "word": "banana", "options": ["/bəˈnɑːnə/", "/ˈbænənə/", "/bænəˈnɑː/", "/ˈbɑːnɑːnə/"], "answer": "/bəˈnɑːnə/", "why": "Nhấn âm tiết giữa; hai chữ a không nhấn đọc nhẹ /ə/." },
+        { "type": "ipa-word", "ipa": "/ˈdezət/", "say_ipa": "/ˈdezət/", "options": ["desert", "dessert"], "answer": "desert", "why": "ˈ ở đầu: ˈDEsert = sa mạc. dessert nhấn sau /dɪˈzɜːt/." },
+        { "type": "hear-ipa", "say": "computer", "reveal": "computer /kəmˈpjuːtə/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈkɒmpjuːtə/", "/kəmˈpjuːtə/", "/kəmpjuːˈtə/"], "answer": "/kəmˈpjuːtə/", "why": "Nhấn âm tiết giữa: comˈPUter; com và ter đọc nhẹ /ə/." },
+        { "type": "word-ipa", "word": "afternoon", "options": ["/ˌɑːftəˈnuːn/", "/ˈɑːftəˌnuːn/", "/ɑːfˈtɜːnuːn/"], "answer": "/ˌɑːftəˈnuːn/", "why": "Nhấn chính ở noon (ˈ), nhấn phụ ở af (ˌ)." },
+        { "type": "ipa-word", "ipa": "/ɪkˈspensɪv/", "options": ["expensive", "extensive", "explosive", "excessive"], "answer": "expensive", "why": "ɪk·ˈspen·sɪv: nhấn spen → expensive." },
+        { "type": "hear-ipa", "say": "coffee", "reveal": "coffee /ˈkɒfi/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈkɒfi/", "/kɒˈfiː/"], "answer": "/ˈkɒfi/", "why": "Tiếng Anh nhấn đầu: ˈCOFfee. Nhấn cuối như \"cà phê\" là sai." },
+        { "type": "word-ipa", "word": "mistake", "options": ["/mɪˈsteɪk/", "/ˈmɪsteɪk/"], "answer": "/mɪˈsteɪk/", "why": "mistake nhấn sau: miˈSTAKE." },
+        { "type": "ipa-word", "typed": true, "ipa": "/dɪˈzɜːt/", "answer": "dessert", "why": "Nhấn sau, ɜː dài → dessert (món tráng miệng), 2 chữ s." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "Schwa /ə/",
+      "title_en": "Schwa /ə/",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "/ə/ là âm nhẹ nhất",
+          "body": "Miệng thả lỏng, đọc ngắn như \"ơ\" rất nhẹ. /ə/ không bao giờ được nhấn và là âm hay gặp nhất.",
+          "examples": [
+            { "word": "about", "ipa": "/əˈbaʊt/", "note": "a → /ə/" },
+            { "word": "sofa", "ipa": "/ˈsəʊfə/", "note": "a → /ə/" }
+          ]
+        },
+        {
+          "heading": "Chữ nào cũng có thể thành /ə/",
+          "body": "a, e, o, u, er, or, our ở âm tiết không nhấn hay đọc /ə/.",
+          "examples": [
+            { "word": "teacher", "ipa": "/ˈtiːtʃə/", "note": "er" },
+            { "word": "doctor", "ipa": "/ˈdɒktə/", "note": "or" },
+            { "word": "lemon", "ipa": "/ˈlemən/", "note": "o" },
+            { "word": "support", "ipa": "/səˈpɔːt/", "note": "u" }
+          ]
+        },
+        {
+          "heading": "Không nhấn thì co lại",
+          "body": "Âm tiết nhấn đọc rõ; âm tiết bên cạnh co lại thành /ə/.",
+          "examples": [
+            { "word": "banana", "ipa": "/bəˈnɑːnə/", "note": "2 chữ a → /ə/" },
+            { "word": "photograph", "ipa": "/ˈfəʊtəɡrɑːf/", "note": "to → /tə/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "sofa", "reveal": "sofa /ˈsəʊfə/", "prompt": "Chữ a cuối từ vừa nghe đọc là?", "options": ["/æ/", "/ɑː/", "/ə/", "/eɪ/"], "answer": "/ə/", "why": "a cuối từ, không nhấn → /ə/ nhẹ." },
+        { "type": "word-ipa", "word": "doctor", "options": ["/ˈdɒktə/", "/ˈdɒktɔː/", "/dɒkˈtɔː/", "/ˈdɒktʊə/"], "answer": "/ˈdɒktə/", "why": "or không nhấn → /ə/; giọng Anh không đọc r cuối." },
+        { "type": "ipa-word", "ipa": "/səˈpɔːt/", "options": ["support", "sport", "passport", "report"], "answer": "support", "why": "sə·ˈpɔːt: u không nhấn thành /ə/ → support. report là /rɪˈpɔːt/." },
+        { "type": "hear-ipa", "say": "lemon", "reveal": "lemon /ˈlemən/", "prompt": "Chữ o trong từ vừa nghe đọc là?", "options": ["/ɒ/", "/əʊ/", "/ə/", "/ʌ/"], "answer": "/ə/", "why": "lemon nhấn LE; o ở âm tiết sau co lại thành /ə/." },
+        { "type": "hear-ipa", "say": "banana", "reveal": "banana /bəˈnɑːnə/", "prompt": "Từ vừa nghe có mấy âm /ə/?", "options": ["1", "2", "3"], "answer": "2", "why": "ba và na cuối không nhấn → 2 âm /ə/; na giữa nhấn đọc /ɑː/." },
+        { "type": "word-ipa", "word": "teacher", "options": ["/ˈtiːtʃə/", "/ˈtiːtʃɜː/", "/tiːˈtʃə/", "/ˈtetʃə/"], "answer": "/ˈtiːtʃə/", "why": "-er cuối không nhấn đọc /ə/, không phải /ɜː/." },
+        { "type": "ipa-word", "typed": true, "ipa": "/əˈɡen/", "answer": "again", "why": "ə + ˈɡen, nhấn sau → again." },
+        { "type": "hear-ipa", "say": "problem", "reveal": "problem /ˈprɒbləm/", "prompt": "Âm tiết nào đọc /ə/?", "options": ["prob", "lem"], "answer": "lem", "why": "Nhấn PROB; lem không nhấn co lại thành /ləm/." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "12 nguyên âm đơn",
+      "title_en": "12 single vowels",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Dễ: gần tiếng Việt",
+          "body": "/iː/ gần \"i\", /e/ gần \"e\", /ɑː/ gần \"a\", /ɔː/ gần \"o\", /uː/ gần \"u\". Nhớ kéo dài âm có ː.",
+          "examples": [
+            { "word": "see", "ipa": "/siː/", "note": "/iː/" },
+            { "word": "bed", "ipa": "/bed/", "note": "/e/" },
+            { "word": "car", "ipa": "/kɑː/", "note": "/ɑː/" },
+            { "word": "saw", "ipa": "/sɔː/", "note": "/ɔː/" },
+            { "word": "food", "ipa": "/fuːd/", "note": "/uː/" }
+          ]
+        },
+        {
+          "heading": "Ngắn, gọn",
+          "body": "/ɪ/ /ʊ/ /ɒ/ /ʌ/ ngắn và gọn hơn âm Việt gần nhất. /ʌ/ gần \"â\". Giọng Mỹ đọc /ɒ/ thành /ɑː/.",
+          "examples": [
+            { "word": "sit", "ipa": "/sɪt/", "note": "/ɪ/" },
+            { "word": "put", "ipa": "/pʊt/", "note": "/ʊ/" },
+            { "word": "hot", "ipa": "/hɒt/", "note": "/ɒ/" },
+            { "word": "cup", "ipa": "/kʌp/", "note": "/ʌ/" }
+          ]
+        },
+        {
+          "heading": "Khó: /æ/ /ɜː/ /ə/",
+          "body": "/æ/ mở miệng rộng, âm giữa \"a\" và \"e\". /ɜː/ như \"ơ\" kéo dài, không cong lưỡi. /ə/ là \"ơ\" rất nhẹ.",
+          "examples": [
+            { "word": "cat", "ipa": "/kæt/", "note": "/æ/" },
+            { "word": "bird", "ipa": "/bɜːd/", "note": "/ɜː/" },
+            { "word": "ago", "ipa": "/əˈɡəʊ/", "note": "/ə/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "cup", "reveal": "cup /kʌp/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ʌ/", "/ɑː/", "/æ/", "/ɒ/"], "answer": "/ʌ/", "why": "u trong cup, bus, sun đọc /ʌ/ ngắn, gần \"â\"." },
+        { "type": "hear-ipa", "say": "cat", "reveal": "cat /kæt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/e/", "/æ/", "/ʌ/", "/ɑː/"], "answer": "/æ/", "why": "a trước phụ âm cuối thường đọc /æ/: mở miệng rộng, giữa a và e." },
+        { "type": "ipa-word", "ipa": "/hɒt/", "options": ["hot", "hat", "hut", "heart"], "answer": "hot", "why": "ɒ là o ngắn → hot. hat /hæt/, hut /hʌt/, heart /hɑːt/." },
+        { "type": "ipa-word", "ipa": "/bɜːd/", "options": ["bird", "bad", "bud", "board"], "answer": "bird", "why": "ɜː dài như \"ơ\" → bird. board là /bɔːd/." },
+        { "type": "hear-ipa", "say": "put", "reveal": "put /pʊt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ʊ/", "/uː/", "/ʌ/"], "answer": "/ʊ/", "why": "u trong put, full, push đọc /ʊ/ ngắn; but, cup đọc /ʌ/." },
+        { "type": "word-ipa", "word": "food", "options": ["/fuːd/", "/fʊd/", "/fʌd/", "/fɔːd/"], "answer": "/fuːd/", "why": "oo trong food đọc /uː/ dài (good thì ngắn /ʊ/)." },
+        { "type": "ipa-word", "typed": true, "ipa": "/bed/", "answer": "bed", "why": "/e/ đọc như \"e\" tiếng Việt → bed." },
+        { "type": "word-ipa", "word": "hat", "options": ["/hæt/", "/het/", "/hʌt/", "/hɑːt/"], "answer": "/hæt/", "why": "a trong hat đọc /æ/, mở rộng hơn /e/." },
+        { "type": "hear-ipa", "say": "heart", "reveal": "heart /hɑːt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ʌ/", "/ɑː/", "/ɜː/", "/æ/"], "answer": "/ɑː/", "why": "ear trong heart đọc /ɑː/ (hiếm gặp); thường ear là /ɪə/ như hear." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "learn",
+      "title_vi": "8 nguyên âm đôi",
+      "title_en": "8 diphthongs",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Trượt sang /ɪ/",
+          "body": "Đọc âm đầu rồi trượt nhẹ sang /ɪ/. Gần \"ây\", \"ai\", \"oi\" tiếng Việt.",
+          "examples": [
+            { "word": "day", "ipa": "/deɪ/", "note": "/eɪ/ ~ ây" },
+            { "word": "my", "ipa": "/maɪ/", "note": "/aɪ/ ~ ai" },
+            { "word": "boy", "ipa": "/bɔɪ/", "note": "/ɔɪ/ ~ oi" }
+          ]
+        },
+        {
+          "heading": "Trượt sang /ʊ/",
+          "body": "/aʊ/ gần \"ao\", /əʊ/ gần \"âu\". Giọng Mỹ đọc /əʊ/ thành /oʊ/.",
+          "examples": [
+            { "word": "now", "ipa": "/naʊ/", "note": "/aʊ/ ~ ao" },
+            { "word": "go", "ipa": "/ɡəʊ/", "note": "/əʊ/ ~ âu" }
+          ]
+        },
+        {
+          "heading": "Trượt về /ə/",
+          "body": "/ɪə/ /eə/ /ʊə/ kết thúc bằng /ə/ nhẹ; giọng Anh không đọc r cuối. /ʊə/ hiếm, nhiều người Anh đọc thành /ɔː/.",
+          "examples": [
+            { "word": "here", "ipa": "/hɪə/", "note": "/ɪə/" },
+            { "word": "hair", "ipa": "/heə/", "note": "/eə/" },
+            { "word": "tour", "ipa": "/tʊə/", "note": "/ʊə/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "rain", "reveal": "rain /reɪn/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/eɪ/", "/aɪ/", "/e/", "/iː/"], "answer": "/eɪ/", "why": "ai trong rain, wait đọc /eɪ/, trượt từ e sang ɪ." },
+        { "type": "hear-ipa", "say": "coin", "reveal": "coin /kɔɪn/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ɔɪ/", "/aɪ/", "/əʊ/", "/aʊ/"], "answer": "/ɔɪ/", "why": "oi, oy đọc /ɔɪ/: coin, boy, toy." },
+        { "type": "ipa-word", "ipa": "/naʊ/", "options": ["now", "know", "new", "no"], "answer": "now", "why": "aʊ gần \"ao\" → now. know, no là /nəʊ/; new là /njuː/." },
+        { "type": "ipa-word", "ipa": "/ɡəʊt/", "options": ["goat", "got", "gate", "gut"], "answer": "goat", "why": "əʊ gần \"âu\" → goat. got /ɡɒt/, gate /ɡeɪt/." },
+        { "type": "word-ipa", "word": "time", "options": ["/taɪm/", "/teɪm/", "/tɪm/", "/tɔɪm/"], "answer": "/taɪm/", "why": "i_e (i + phụ âm + e câm) đọc /aɪ/: time, like, five." },
+        { "type": "hear-ipa", "say": "hair", "reveal": "hair /heə/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ɪə/", "/eə/", "/aɪ/", "/eɪ/"], "answer": "/eə/", "why": "air đọc /eə/: hair, chair, fair. Không đọc r." },
+        { "type": "word-ipa", "word": "near", "options": ["/nɪə/", "/neə/", "/nɜː/", "/niːr/"], "answer": "/nɪə/", "why": "ear thường đọc /ɪə/: near, hear, year. Giọng Anh không đọc r." },
+        { "type": "ipa-word", "typed": true, "ipa": "/ˈpeɪpə/", "answer": "paper", "why": "ˈpeɪ·pə: /eɪ/ rồi /ə/ nhẹ → paper." },
+        { "type": "hear-ipa", "say": "boat", "reveal": "boat /bəʊt/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/əʊ/", "/ɒ/", "/ɔː/", "/aʊ/"], "answer": "/əʊ/", "why": "oa trong boat, road đọc /əʊ/." }
+      ]
+    },
+    {
+      "no": 8,
+      "kind": "learn",
+      "title_vi": "24 phụ âm",
+      "title_en": "24 consonants",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Dễ: gần tiếng Việt",
+          "body": "/b d k f v s m n h l/ đọc gần như tiếng Việt. Khó là ở cuối từ: phải đọc rõ, không nuốt.",
+          "examples": [
+            { "word": "bad", "ipa": "/bæd/", "note": "d cuối đọc rõ" },
+            { "word": "man", "ipa": "/mæn/", "note": "m, n" },
+            { "word": "five", "ipa": "/faɪv/", "note": "v cuối rung cổ" }
+          ]
+        },
+        {
+          "heading": "Cặp vô thanh – hữu thanh",
+          "body": "Đặt tay lên cổ: hữu thanh thì cổ rung. Mỗi cặp cùng khẩu hình: /p b/ /t d/ /k ɡ/ /f v/ /s z/ /θ ð/ /ʃ ʒ/ /tʃ dʒ/.",
+          "examples": [
+            { "word": "pea", "ipa": "/piː/", "note": "/p/ không rung" },
+            { "word": "bee", "ipa": "/biː/", "note": "/b/ rung" },
+            { "word": "sue", "ipa": "/suː/", "note": "/s/ không rung" },
+            { "word": "zoo", "ipa": "/zuː/", "note": "/z/ rung" }
+          ]
+        },
+        {
+          "heading": "Khó với người Việt",
+          "body": "/θ ð/ lưỡi giữa răng; /ʃ ʒ tʃ dʒ/ tròn môi; /r/ lưỡi cong, không chạm, không rung; /p/ đầu từ bật hơi mạnh.",
+          "examples": [
+            { "word": "three", "ipa": "/θriː/", "note": "/θ/" },
+            { "word": "she", "ipa": "/ʃiː/", "note": "/ʃ/" },
+            { "word": "red", "ipa": "/red/", "note": "/r/" },
+            { "word": "pen", "ipa": "/pen/", "note": "/p/ bật hơi" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "zoo", "reveal": "zoo /zuː/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/s/", "/z/", "/dʒ/"], "answer": "/z/", "why": "/z/ là /s/ có rung cổ: zoo, zero." },
+        { "type": "hear-ipa", "say": "vision", "reveal": "vision /ˈvɪʒn/", "prompt": "Chữ s giữa từ vừa nghe đọc là?", "options": ["/ʃ/", "/ʒ/", "/z/", "/s/"], "answer": "/ʒ/", "why": "-sion sau nguyên âm thường đọc /ʒn/: vision, television." },
+        { "type": "ipa-word", "ipa": "/dʒʌdʒ/", "options": ["judge", "church", "jug", "fudge"], "answer": "judge", "why": "dʒ đầu và cuối → judge. church là /tʃɜːtʃ/, jug là /dʒʌɡ/." },
+        { "type": "word-ipa", "word": "rice", "options": ["/raɪs/", "/laɪs/", "/zaɪs/", "/raɪz/"], "answer": "/raɪs/", "why": "r đầu từ là /r/: lưỡi cong, không chạm. Người Việt hay đọc thành /z/ hoặc /l/." },
+        { "type": "hear-ipa", "say": "pea", "reveal": "pea /piː/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/p/", "/b/"], "answer": "/p/", "why": "/p/ bật hơi mạnh, không rung cổ; bee là /b/." },
+        { "type": "ipa-word", "ipa": "/ʃuː/", "options": ["shoe", "sue", "chew", "zoo"], "answer": "shoe", "why": "ʃ = sh → shoe. sue /suː/, chew /tʃuː/." },
+        { "type": "ipa-word", "typed": true, "ipa": "/θʌm/", "answer": "thumb", "why": "θ = th, ʌ, m → thumb (b câm)." },
+        { "type": "word-ipa", "word": "mother", "options": ["/ˈmʌðə/", "/ˈmʌθə/", "/ˈmʌdə/", "/ˈmɒðə/"], "answer": "/ˈmʌðə/", "why": "th giữa từ mother rung cổ: /ð/; o đọc /ʌ/." },
+        { "type": "hear-ipa", "say": "wet", "reveal": "wet /wet/", "prompt": "Âm đầu của từ vừa nghe là?", "options": ["/w/", "/v/", "/r/"], "answer": "/w/", "why": "/w/: tròn môi rồi mở ra, răng không chạm môi. /v/ thì răng chạm môi dưới." }
+      ]
+    },
+    {
+      "no": 9,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "ipa-word", "ipa": "/θæŋk/", "options": ["thank", "tank", "sank", "think"], "answer": "thank", "why": "θ = th, æ, ŋk = nk → thank." },
+        { "type": "word-ipa", "word": "ship", "options": ["/ʃɪp/", "/ʃiːp/", "/sɪp/", "/tʃɪp/"], "answer": "/ʃɪp/", "why": "sh = /ʃ/, i ngắn = /ɪ/. /ʃiːp/ là sheep." },
+        { "type": "hear-ipa", "say": "bird", "reveal": "bird /bɜːd/", "prompt": "Nguyên âm trong từ vừa nghe là?", "options": ["/ɜː/", "/ɑː/", "/ɔː/", "/ə/"], "answer": "/ɜː/", "why": "ir, er, ur thường đọc /ɜː/: bird, her, turn. Giọng Anh không đọc r." },
+        { "type": "ipa-word", "typed": true, "ipa": "/ˈwɔːtə/", "answer": "water", "why": "ɔː là o dài, /ə/ cuối nhẹ, r không đọc → water." },
+        { "type": "word-ipa", "word": "about", "options": ["/əˈbaʊt/", "/ˈæbaʊt/", "/əˈbəʊt/", "/ʌˈbaʊt/"], "answer": "/əˈbaʊt/", "why": "a không nhấn đọc nhẹ /ə/; ˈ đứng trước âm tiết nhấn bout." },
+        { "type": "hear-ipa", "say": "boy", "reveal": "boy /bɔɪ/", "prompt": "Nguyên âm đôi trong từ vừa nghe là?", "options": ["/ɔɪ/", "/aɪ/", "/əʊ/", "/eɪ/"], "answer": "/ɔɪ/", "why": "Trượt từ /ɔ/ sang /ɪ/: boy, toy, coin." },
+        { "type": "ipa-word", "ipa": "/jʌŋ/", "options": ["young", "among", "tongue", "jump"], "answer": "young", "why": "/j/ = y, /ʌ/, /ŋ/ = ng → young." },
+        { "type": "hear-ipa", "say": "hotel", "reveal": "hotel /həʊˈtel/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈhəʊtel/", "/həʊˈtel/"], "answer": "/həʊˈtel/", "why": "Nhấn âm tiết sau nên ˈ đứng trước tel." },
+        { "type": "word-ipa", "word": "measure", "options": ["/ˈmeʒə/", "/ˈmeʃə/", "/ˈmeɪʒə/", "/ˈmezə/"], "answer": "/ˈmeʒə/", "why": "s trong measure, usual đọc /ʒ/; ea đọc /e/." },
+        { "type": "ipa-word", "ipa": "/pʊl/", "options": ["pull", "pool", "pole", "Paul"], "answer": "pull", "why": "ʊ ngắn → pull. pool /puːl/, pole /pəʊl/, Paul /pɔːl/." }
+      ]
+    }
+  ]
+}

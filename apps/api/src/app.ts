@@ -40,6 +40,7 @@ import { mountS3 } from "./s3-routes";
 import { mountS4 } from "./s4-routes";
 import { mountS5 } from "./s5-routes";
 import { mountS6 } from "./s6-routes";
+import { mountPronunciation } from "./pronunciation-routes";
 
 async function jsonBody(req: { json(): Promise<unknown> }): Promise<ProfileUpdate> {
   try {
@@ -225,3 +226,5 @@ mountS5(app);
 
 // ---- S6: shadowing, lessons, tutor ----
 mountS6(app);
+// ---- F8: pronunciation path ----
+mountPronunciation(app);

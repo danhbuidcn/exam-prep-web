@@ -8,6 +8,7 @@ import { groupMessages } from "./i18n-s3/groups";
 import { vocabMessages } from "./i18n-s3/vocab";
 import { s4Messages } from "./i18n-s4";
 import { s6Messages } from "./i18n-s6";
+import { pronunciationMessages } from "./i18n-s6/pronunciation";
 
 export type Locale = "vi" | "en";
 
@@ -25,6 +26,7 @@ const dict = {
     ...s6Messages.vi,
     ...planMessages.vi,
     ...dashboardMessages.vi,
+    ...pronunciationMessages.vi,
     comingSoon: "Sắp có",
     comingSoonDesc: "Tính năng này đang được xây dựng.",
     ieltsHighlight: "Tô sáng",
@@ -427,6 +429,7 @@ const dict = {
     ...s6Messages.en,
     ...planMessages.en,
     ...dashboardMessages.en,
+    ...pronunciationMessages.en,
     comingSoon: "Coming soon",
     comingSoonDesc: "This feature is under construction.",
     ieltsHighlight: "Highlight",

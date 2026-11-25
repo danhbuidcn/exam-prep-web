@@ -1,0 +1,281 @@
+{
+  "unit": 5,
+  "name_vi": "1 cách đọc – nhiều chữ",
+  "name_en": "One sound, many spellings: homophones",
+  "steps": [
+    {
+      "no": 1,
+      "kind": "review",
+      "title_vi": "Ôn tập",
+      "title_en": "Review",
+      "minutes": 10,
+      "cards": [],
+      "items": []
+    },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "see / sea",
+      "title_en": "see / sea",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Đồng âm: cùng âm, khác chữ",
+          "body": "see và sea đọc giống hệt /siː/. Tai không phân biệt được, chỉ nghĩa trong câu cho biết viết chữ nào.",
+          "examples": [
+            { "word": "see", "ipa": "/siː/", "note": "nhìn" },
+            { "word": "sea", "ipa": "/siː/", "note": "biển" }
+          ]
+        },
+        {
+          "heading": "ee hay ea: cùng /iː/",
+          "body": "Âm /iː/ viết ee hoặc ea, nên có nhiều cặp: một từ viết ee, một từ viết ea.",
+          "examples": [
+            { "word": "meet", "ipa": "/miːt/", "note": "gặp" },
+            { "word": "meat", "ipa": "/miːt/", "note": "thịt" },
+            { "word": "week", "ipa": "/wiːk/", "note": "tuần" },
+            { "word": "weak", "ipa": "/wiːk/", "note": "yếu" }
+          ]
+        },
+        {
+          "heading": "Thêm vài cặp /iː/",
+          "body": "ie cũng đọc /iː/: piece giống peace.",
+          "examples": [
+            { "word": "peace", "ipa": "/piːs/", "note": "hòa bình" },
+            { "word": "piece", "ipa": "/piːs/", "note": "mảnh, miếng" },
+            { "word": "steel", "ipa": "/stiːl/", "note": "thép" },
+            { "word": "steal", "ipa": "/stiːl/", "note": "ăn trộm" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "spell", "say": "We swam in the sea.", "sentence": ["We swam in the ", "___", "."], "options": ["see", "sea"], "answer": "sea", "why": "sea = biển; see = nhìn. Cùng đọc /siː/, chọn theo nghĩa." },
+        { "type": "spell", "say": "Let's meet at six.", "sentence": ["Let's ", "___", " at six."], "options": ["meet", "meat"], "answer": "meet", "why": "meet = gặp; meat = thịt. Cùng /miːt/, ở đây là hẹn gặp." },
+        { "type": "spell", "say": "I don't eat meat.", "sentence": ["I don't eat ", "___", "."], "options": ["meet", "meat"], "answer": "meat", "why": "Sau eat là đồ ăn → meat (thịt), không phải meet (gặp)." },
+        { "type": "spell", "say": "I felt weak after the flu.", "sentence": ["I felt ", "___", " after the flu."], "options": ["week", "weak"], "answer": "weak", "why": "Sau felt là tính từ chỉ cảm giác → weak (yếu); week là tuần." },
+        { "type": "spell", "say": "Can I have a piece of cake?", "sentence": ["Can I have a ", "___", " of cake?"], "options": ["peace", "piece"], "answer": "piece", "why": "a piece of = một miếng; peace = hòa bình. Cùng /piːs/." },
+        { "type": "hear-ipa", "say": "meet, meat", "reveal": "meet /miːt/ · meat /miːt/", "prompt": "Nghe 2 từ meet / meat: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Giống nhau", "why": "ee và ea đều đọc /iː/ dài, nên meet và meat là đồng âm." },
+        { "type": "hear-ipa", "say": "heel, hill", "reveal": "heel /hiːl/ · hill /hɪl/", "prompt": "Nghe 2 từ heel / hill: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Khác nhau", "why": "ee là /iː/ dài, i là /ɪ/ ngắn: khác âm nên không phải đồng âm." },
+        { "type": "ipa-word", "ipa": "/hiːl/", "options": ["heal", "hill", "hell"], "answer": "heal", "why": "ea đọc /iː/ dài: heal (chữa lành) đọc giống heel. hill là /hɪl/ ngắn." },
+        { "type": "word-ipa", "word": "piece", "options": ["/piːs/", "/peɪs/", "/paɪs/"], "answer": "/piːs/", "why": "ie trong piece đọc /iː/ dài, giống hệt peace." },
+        { "type": "say", "word": "sea", "ipa": "/siː/", "accept": ["see"], "why": "ea đọc 1 âm /iː/ dài: sea giống see, không tách thành 2 âm e rồi a." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "there / their / they're",
+      "title_en": "there / their / they're",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Cùng âm, khác chữ",
+          "body": "Nghe giống hệt nhau, chỉ phân biệt bằng nghĩa trong câu.",
+          "examples": [
+            { "word": "there", "ipa": "/ðeə/", "note": "ở đó" },
+            { "word": "their", "ipa": "/ðeə/", "note": "của họ" },
+            { "word": "they're", "ipa": "/ðeə/", "note": "= they are" }
+          ]
+        },
+        {
+          "heading": "Dấu ' là viết tắt",
+          "body": "Có dấu ' là 2 từ gộp lại: you're = you are, it's = it is. Không có dấu ' là \"của\": your, its.",
+          "examples": [
+            { "word": "your", "ipa": "/jɔː/", "note": "của bạn" },
+            { "word": "you're", "ipa": "/jɔː/", "note": "= you are" },
+            { "word": "its", "ipa": "/ɪts/", "note": "của nó" },
+            { "word": "it's", "ipa": "/ɪts/", "note": "= it is" }
+          ]
+        },
+        {
+          "heading": "whose hay who's",
+          "body": "Cùng luật dấu ': who's = who is, whose = của ai.",
+          "examples": [
+            { "word": "whose", "ipa": "/huːz/", "note": "của ai" },
+            { "word": "who's", "ipa": "/huːz/", "note": "= who is" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "spell", "say": "They're late again.", "sentence": ["", "___", " late again."], "options": ["there", "their", "they're"], "answer": "they're", "why": "they're = they are. Cả 3 đều đọc /ðeə/, chọn theo nghĩa." },
+        { "type": "spell", "say": "Put it over there.", "sentence": ["Put it over ", "___", "."], "options": ["there", "their", "they're"], "answer": "there", "why": "there = ở đó, chỉ nơi chốn." },
+        { "type": "spell", "say": "I like their house.", "sentence": ["I like ", "___", " house."], "options": ["there", "their", "they're"], "answer": "their", "why": "their = của họ, đứng trước danh từ." },
+        { "type": "spell", "say": "Is this your bag?", "sentence": ["Is this ", "___", " bag?"], "options": ["your", "you're"], "answer": "your", "why": "your = của bạn, đứng trước danh từ bag. you're = you are." },
+        { "type": "spell", "say": "You're very kind.", "sentence": ["", "___", " very kind."], "options": ["your", "you're"], "answer": "you're", "why": "Câu cần động từ: you're = you are (bạn thì rất tốt)." },
+        { "type": "spell", "say": "The dog hurt its leg.", "sentence": ["The dog hurt ", "___", " leg."], "options": ["its", "it's"], "answer": "its", "why": "its = của nó, không có dấu '. it's = it is, không hợp ở đây." },
+        { "type": "spell", "say": "Whose phone is this?", "sentence": ["", "___", " phone is this?"], "options": ["who's", "whose"], "answer": "whose", "why": "Hỏi điện thoại của ai → whose. who's = who is." },
+        { "type": "hear-ipa", "say": "were, where", "reveal": "were /wɜː/ · where /weə/", "prompt": "Nghe 2 từ were / where: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Khác nhau", "why": "were /wɜː/ khác where /weə/; where mới đồng âm với wear." },
+        { "type": "word-ipa", "word": "their", "options": ["/ðeə/", "/ðɪə/", "/ðeɪ/"], "answer": "/ðeə/", "why": "eir trong their đọc /eə/, giống there và they're." },
+        { "type": "say", "word": "you're", "ipa": "/jɔː/", "accept": ["your", "you are"], "why": "you're đọc /jɔː/ giống your, không tách ra /juː ɑː/." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "to / too / two",
+      "title_en": "to / too / two",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "to, too, two: cùng /tuː/",
+          "body": "Đọc rõ (có nhấn) thì cả 3 đều là /tuː/. to không nhấn trong câu đọc yếu /tə/ (chặng 7).",
+          "examples": [
+            { "word": "two", "ipa": "/tuː/", "note": "số 2" },
+            { "word": "too", "ipa": "/tuː/", "note": "quá, cũng" },
+            { "word": "to", "ipa": "/tuː/", "note": "đến, để (khi nhấn)" }
+          ]
+        },
+        {
+          "heading": "Số đếm và từ nhỏ",
+          "body": "Nhiều cặp đồng âm là 1 số đếm và 1 từ hay gặp.",
+          "examples": [
+            { "word": "one", "ipa": "/wʌn/", "note": "số 1" },
+            { "word": "won", "ipa": "/wʌn/", "note": "đã thắng" },
+            { "word": "four", "ipa": "/fɔː/", "note": "số 4" },
+            { "word": "for", "ipa": "/fɔː/", "note": "cho (khi nhấn; yếu /fə/)" }
+          ]
+        },
+        {
+          "heading": "by, buy, bye và son, sun",
+          "examples": [
+            { "word": "by", "ipa": "/baɪ/", "note": "bởi, cạnh" },
+            { "word": "buy", "ipa": "/baɪ/", "note": "mua" },
+            { "word": "bye", "ipa": "/baɪ/", "note": "tạm biệt" },
+            { "word": "son", "ipa": "/sʌn/", "note": "con trai" },
+            { "word": "sun", "ipa": "/sʌn/", "note": "mặt trời" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "spell", "say": "It's too hot.", "sentence": ["It's ", "___", " hot."], "options": ["to", "too", "two"], "answer": "too", "why": "too = quá, cũng. Khi nhấn, cả 3 đều đọc /tuː/." },
+        { "type": "spell", "say": "I have two sisters.", "sentence": ["I have ", "___", " sisters."], "options": ["to", "too", "two"], "answer": "two", "why": "Trước danh từ số nhiều sisters là số đếm → two (số 2)." },
+        { "type": "spell", "say": "I want to go home.", "sentence": ["I want ", "___", " go home."], "options": ["to", "too", "two"], "answer": "to", "why": "to + động từ (to go). Trong câu to đọc yếu /tə/, đó là dấu hiệu." },
+        { "type": "spell", "say": "Our team won the match.", "sentence": ["Our team ", "___", " the match."], "options": ["one", "won"], "answer": "won", "why": "Câu cần động từ: won = đã thắng (quá khứ của win). Cùng /wʌn/ với one." },
+        { "type": "spell", "say": "I need to buy some milk.", "sentence": ["I need to ", "___", " some milk."], "options": ["by", "buy", "bye"], "answer": "buy", "why": "Sau to là động từ → buy (mua). by là giới từ, bye là chào." },
+        { "type": "spell", "say": "The sun is very hot today.", "sentence": ["The ", "___", " is very hot today."], "options": ["son", "sun"], "answer": "sun", "why": "Thứ nóng là mặt trời → sun. son là con trai, cùng /sʌn/." },
+        { "type": "ipa-word", "ipa": "/wʌn/", "options": ["one", "own", "on"], "answer": "one", "why": "one đọc /wʌn/: có âm /w/ dù không viết w. own là /əʊn/, on là /ɒn/." },
+        { "type": "word-ipa", "word": "four", "options": ["/fɔː/", "/ˈfaʊə/", "/fʊə/"], "answer": "/fɔː/", "why": "our trong four đọc /ɔː/ giống for, không đọc /aʊə/ như hour." },
+        { "type": "say", "word": "won", "ipa": "/wʌn/", "accept": ["one", "1"], "why": "won đọc /wʌn/ giống one, không đọc /wɒn/ theo chữ o." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "write / right",
+      "title_en": "write / right",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Hay gặp trong IELTS",
+          "examples": [
+            { "word": "see / sea", "ipa": "/siː/", "say": "see" },
+            { "word": "to / too / two", "ipa": "/tuː/", "say": "two" },
+            { "word": "write / right", "ipa": "/raɪt/", "say": "right" },
+            { "word": "hour / our", "ipa": "/ˈaʊə/", "say": "hour" },
+            { "word": "weather / whether", "ipa": "/ˈweðə/", "say": "weather" }
+          ]
+        },
+        {
+          "heading": "Chữ câm tạo ra đồng âm",
+          "body": "Chữ câm (chặng 0) làm 2 từ viết khác đọc giống nhau.",
+          "examples": [
+            { "word": "write / right", "ipa": "/raɪt/", "note": "w câm · gh câm", "say": "write" },
+            { "word": "know / no", "ipa": "/nəʊ/", "note": "k câm", "say": "no" },
+            { "word": "knew / new", "ipa": "/njuː/", "note": "k câm", "say": "new" },
+            { "word": "whole / hole", "ipa": "/həʊl/", "note": "w câm", "say": "hole" }
+          ]
+        },
+        {
+          "heading": "Khác cách viết nguyên âm",
+          "body": "Cùng 1 nguyên âm nhưng viết air, ear, ere, ai, a_e…",
+          "examples": [
+            { "word": "wear / where", "ipa": "/weə/", "note": "mặc · ở đâu", "say": "wear" },
+            { "word": "pair / pear", "ipa": "/peə/", "note": "đôi · quả lê", "say": "pair" },
+            { "word": "plain / plane", "ipa": "/pleɪn/", "note": "đơn giản · máy bay", "say": "plane" },
+            { "word": "flour / flower", "ipa": "/ˈflaʊə/", "note": "bột mì · hoa", "say": "flower" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "spell", "say": "Please write your name.", "sentence": ["Please ", "___", " your name."], "options": ["write", "right"], "answer": "write", "why": "write = viết (w câm); right = đúng, bên phải. Cùng /raɪt/." },
+        { "type": "spell", "say": "We'll meet in an hour.", "sentence": ["We'll meet in an ", "___", "."], "options": ["hour", "our"], "answer": "hour", "why": "hour = giờ (h câm nên dùng \"an\"); our = của chúng tôi." },
+        { "type": "spell", "say": "I don't know whether to go.", "sentence": ["I don't know ", "___", " to go."], "options": ["weather", "whether"], "answer": "whether", "why": "whether = liệu; weather = thời tiết. Cùng /ˈweðə/." },
+        { "type": "spell", "say": "Turn right at the bank.", "sentence": ["Turn ", "___", " at the bank."], "options": ["write", "right"], "answer": "right", "why": "Rẽ phải → right. write là viết, cùng /raɪt/." },
+        { "type": "spell", "say": "The plane landed at noon.", "sentence": ["The ", "___", " landed at noon."], "options": ["plain", "plane"], "answer": "plane", "why": "Thứ hạ cánh là máy bay → plane. plain = đơn giản, cùng /pleɪn/." },
+        { "type": "spell", "say": "What will you wear tonight?", "sentence": ["What will you ", "___", " tonight?"], "options": ["wear", "where"], "answer": "wear", "why": "Sau will you là động từ → wear (mặc). where là từ hỏi nơi chốn." },
+        { "type": "spell", "say": "I need flour to make bread.", "sentence": ["I need ", "___", " to make bread."], "options": ["flour", "flower"], "answer": "flour", "why": "Làm bánh mì cần bột → flour. flower là hoa, cùng /ˈflaʊə/." },
+        { "type": "hear-ipa", "say": "walk, work", "reveal": "walk /wɔːk/ · work /wɜːk/", "prompt": "Nghe 2 từ walk / work: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Khác nhau", "why": "walk có l câm, đọc /wɔːk/; work là /wɜːk/. Khác nguyên âm nên không đồng âm." },
+        { "type": "word-ipa", "word": "knew", "options": ["/njuː/", "/knjuː/", "/nəʊ/"], "answer": "/njuː/", "why": "k câm, ew đọc /juː/: knew đọc giống new. /nəʊ/ là know." },
+        { "type": "say", "word": "whole", "ipa": "/həʊl/", "accept": ["hole"], "why": "w câm: whole đọc /həʊl/ giống hole, không có âm /w/." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "Homophone, homograph",
+      "title_en": "Homophone, homograph, homonym",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "3 tên dễ lẫn",
+          "body": "Homophone: cùng âm, khác chữ (see / sea). Homograph: cùng chữ, khác âm (read / read, chặng 4). Homonym: cùng chữ, cùng âm, khác nghĩa.",
+          "examples": [
+            { "word": "bank", "ipa": "/bæŋk/", "note": "ngân hàng · bờ sông" },
+            { "word": "bat", "ipa": "/bæt/", "note": "con dơi · gậy" },
+            { "word": "left", "ipa": "/left/", "note": "bên trái · đã rời đi" }
+          ]
+        },
+        {
+          "heading": "read và lead: cả hai loại",
+          "body": "read quá khứ đọc /red/ giống red. lead (chì) đọc /led/ giống led, quá khứ của lead (dẫn).",
+          "examples": [
+            { "word": "read (quá khứ)", "ipa": "/red/", "say_ipa": "/red/", "note": "giống red" },
+            { "word": "red", "ipa": "/red/", "note": "màu đỏ" },
+            { "word": "lead (chì)", "ipa": "/led/", "say_ipa": "/led/", "note": "giống led" },
+            { "word": "led", "ipa": "/led/", "say_ipa": "/led/", "note": "đã dẫn" }
+          ]
+        },
+        {
+          "heading": "Mẹo nhớ tên",
+          "body": "homo- = giống. -phone = âm, -graph = chữ viết, -nym = tên. Homophone giống âm, homograph giống chữ.",
+          "examples": [
+            { "word": "see / sea", "ipa": "/siː/", "say": "sea", "note": "homophone" },
+            { "word": "lead (dẫn)", "ipa": "/liːd/", "say_ipa": "/liːd/", "note": "homograph với lead (chì) /led/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "context", "sentence": ["Old paint often contains ", "lead", "."], "say_ipa": "/əʊld ˈpeɪnt ˈɒfn kənˈteɪnz ˈled/", "options": ["/liːd/", "/led/"], "answer": "/led/", "why": "Sơn chứa kim loại chì → lead đọc /led/, giống led. Dẫn đường mới là /liːd/." },
+        { "type": "context", "sentence": ["Who will ", "lead", " the meeting?"], "say_ipa": "/huː wɪl ˈliːd ðə ˈmiːtɪŋ/", "options": ["/liːd/", "/led/"], "answer": "/liːd/", "why": "Sau will là động từ dẫn dắt → /liːd/. Chì mới đọc /led/." },
+        { "type": "context", "sentence": ["I ", "read", " that book last year."], "say_ipa": "/aɪ ˈred ðæt ˈbʊk lɑːst ˈjɪə/", "options": ["/riːd/", "/red/"], "answer": "/red/", "why": "last year → quá khứ → read đọc /red/, giống red." },
+        { "type": "spell", "say_ipa": "/ʃi ˈred ðə ˈletə ˈjestədeɪ/", "sentence": ["She ", "___", " the letter yesterday."], "options": ["read", "red"], "answer": "read", "why": "Nghe /red/ nhưng câu cần động từ quá khứ (yesterday) → read, không phải red (đỏ)." },
+        { "type": "spell", "say": "Her favourite colour is red.", "sentence": ["Her favourite colour is ", "___", "."], "options": ["read", "red"], "answer": "red", "why": "Nói về màu → red (đỏ). read quá khứ cũng đọc /red/ nhưng là động từ." },
+        { "type": "spell", "say_ipa": "/hi ˈled əs tə ðə həʊˈtel/", "sentence": ["He ", "___", " us to the hotel."], "options": ["led", "lead"], "answer": "led", "why": "Quá khứ của lead (dẫn) viết led, đọc /led/. lead (chì) cũng đọc /led/." },
+        { "type": "hear-ipa", "say": "see, sea", "reveal": "see /siː/ · sea /siː/", "prompt": "see / sea là loại nào?", "options": ["Homophone", "Homograph", "Homonym"], "answer": "Homophone", "why": "Cùng âm /siː/ nhưng khác chữ → homophone (phone = âm)." },
+        { "type": "hear-ipa", "say_ipa": "/riːd red/", "reveal": "read /riːd/ · read /red/", "prompt": "read (hiện tại) và read (quá khứ) là loại nào?", "options": ["Homophone", "Homograph", "Homonym"], "answer": "Homograph", "why": "Cùng chữ read nhưng khác âm /riːd/ – /red/ → homograph (graph = chữ)." },
+        { "type": "hear-ipa", "say": "bank", "reveal": "bank /bæŋk/", "prompt": "bank (ngân hàng) và bank (bờ sông) là loại nào?", "options": ["Homophone", "Homograph", "Homonym"], "answer": "Homonym", "why": "Cùng chữ, cùng âm /bæŋk/, chỉ khác nghĩa → homonym." },
+        { "type": "say", "word": "led", "ipa": "/led/", "say_ipa": "/led/", "accept": ["lead"], "why": "led đọc /led/ với e ngắn, giống lead (chì); không đọc /liːd/ như lead (dẫn)." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "spell", "say": "My heel hurts.", "sentence": ["My ", "___", " hurts."], "options": ["heel", "heal"], "answer": "heel", "why": "Bộ phận cơ thể bị đau → heel (gót chân). heal = chữa lành, cùng /hiːl/." },
+        { "type": "spell", "say": "Who's coming tonight?", "sentence": ["", "___", " coming tonight?"], "options": ["who's", "whose"], "answer": "who's", "why": "Câu cần who is (ai đang đến) → who's. whose = của ai." },
+        { "type": "spell", "say": "Bye! See you soon.", "sentence": ["", "___", "! See you soon."], "options": ["by", "buy", "bye"], "answer": "bye", "why": "Lời chào tạm biệt → bye. buy là mua, by là bởi; cả 3 đều /baɪ/." },
+        { "type": "spell", "say": "Press the brake to stop.", "sentence": ["Press the ", "___", " to stop."], "options": ["break", "brake"], "answer": "brake", "why": "Đạp để dừng xe → brake (phanh). break = làm vỡ, giờ nghỉ; cùng /breɪk/." },
+        { "type": "ipa-word", "ipa": "/ˈflaʊə/", "options": ["flour", "floor", "flow"], "answer": "flour", "why": "our trong flour đọc /aʊə/ giống flower. floor là /flɔː/, flow là /fləʊ/." },
+        { "type": "word-ipa", "word": "flea", "options": ["/fliː/", "/fleɪ/", "/ˈfliːə/"], "answer": "/fliː/", "why": "ea đọc /iː/ dài: flea (bọ chét) đọc giống flee (chạy trốn)." },
+        { "type": "hear-ipa", "say": "knight, night", "reveal": "knight /naɪt/ · night /naɪt/", "prompt": "Nghe 2 từ knight / night: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Giống nhau", "why": "k và gh trong knight đều câm, nên đọc /naɪt/ giống night." },
+        { "type": "hear-ipa", "say": "quite, quiet", "reveal": "quite /kwaɪt/ · quiet /ˈkwaɪət/", "prompt": "Nghe 2 từ quite / quiet: đọc giống hay khác?", "options": ["Giống nhau", "Khác nhau"], "answer": "Khác nhau", "why": "quite có 1 âm tiết /kwaɪt/; quiet có 2 âm tiết /ˈkwaɪət/." },
+        { "type": "context", "sentence": ["Has she ", "read", " your email?"], "say_ipa": "/həz ʃi ˈred jɔːr ˈiːmeɪl/", "options": ["/riːd/", "/red/"], "answer": "/red/", "why": "Sau has là quá khứ phân từ → read đọc /red/, giống red." },
+        { "type": "say", "word": "pear", "ipa": "/peə/", "accept": ["pair", "pare"], "why": "ear trong pear đọc /eə/ giống pair, không đọc /ɪə/ như ear." }
+      ]
+    }
+  ]
+}

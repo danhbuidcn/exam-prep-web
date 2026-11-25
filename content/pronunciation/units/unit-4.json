@@ -1,0 +1,272 @@
+{
+  "unit": 4,
+  "name_vi": "1 chữ – nhiều cách đọc",
+  "name_en": "One spelling, many readings",
+  "steps": [
+    { "no": 1, "kind": "review", "title_vi": "Ôn tập", "title_en": "Review", "minutes": 10, "cards": [], "items": [] },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "Theo thì: read",
+      "title_en": "By tense: read",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Theo thì: read",
+          "body": "Cùng chữ read: hiện tại đọc /riːd/, quá khứ đọc /red/ (giống red).",
+          "examples": [
+            { "word": "read (hiện tại)", "ipa": "/riːd/", "note": "vần với need", "say_ipa": "/riːd/" },
+            { "word": "read (quá khứ)", "ipa": "/red/", "note": "giống red", "say_ipa": "/red/" }
+          ]
+        },
+        {
+          "heading": "Dấu hiệu đọc /riːd/",
+          "body": "Sau will, to, can; câu mệnh lệnh; có every day, often. Thêm s (reads) cũng là hiện tại.",
+          "examples": [
+            { "word": "will read", "ipa": "/wɪl riːd/", "note": "tương lai", "say_ipa": "/wɪl riːd/" },
+            { "word": "reads", "ipa": "/riːdz/", "note": "hiện tại, thêm s", "say_ipa": "/riːdz/" }
+          ]
+        },
+        {
+          "heading": "Dấu hiệu đọc /red/",
+          "body": "Có yesterday, last week, ago; hoặc đứng sau have, has, had (quá khứ phân từ).",
+          "examples": [
+            { "word": "read yesterday", "ipa": "/red ˈjestədeɪ/", "note": "quá khứ", "say_ipa": "/red ˈjestədeɪ/" },
+            { "word": "have read", "ipa": "/hæv red/", "note": "đã đọc xong", "say_ipa": "/hæv red/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "context", "sentence": ["I ", "read", " it yesterday."], "options": ["/riːd/", "/red/"], "answer": "/red/", "say_ipa": "/aɪ red ɪt ˈjestədeɪ/", "why": "yesterday → quá khứ → read đọc /red/, giống red." },
+        { "type": "context", "sentence": ["I ", "read", " every day."], "options": ["/riːd/", "/red/"], "answer": "/riːd/", "say_ipa": "/aɪ riːd ˈevri deɪ/", "why": "every day → thói quen ở hiện tại → /riːd/." },
+        { "type": "context", "sentence": ["She will ", "read", " the book tonight."], "options": ["/riːd/", "/red/"], "answer": "/riːd/", "say_ipa": "/ʃi wɪl riːd ðə bʊk təˈnaɪt/", "why": "Sau will là động từ nguyên mẫu → /riːd/." },
+        { "type": "context", "sentence": ["Have you ", "read", " this book?"], "options": ["/riːd/", "/red/"], "answer": "/red/", "say_ipa": "/hæv ju red ðɪs bʊk/", "why": "Sau have là quá khứ phân từ → /red/." },
+        { "type": "word-ipa", "word": "read (quá khứ)", "options": ["/red/", "/riːd/", "/reɪd/", "/rɪd/"], "answer": "/red/", "say_ipa": "/red/", "why": "Quá khứ và quá khứ phân từ của read đều đọc /red/, giống màu red." },
+        { "type": "context", "sentence": ["He ", "reads", " the news every morning."], "options": ["/riːdz/", "/redz/"], "answer": "/riːdz/", "say_ipa": "/hi riːdz ðə njuːz ˈevri ˈmɔːnɪŋ/", "why": "Có đuôi -s là hiện tại → luôn /riːd/ + /z/." },
+        { "type": "hear-ipa", "say_ipa": "/red/", "prompt": "read vừa nghe ở thì nào?", "options": ["hiện tại", "quá khứ"], "answer": "quá khứ", "reveal": "read (quá khứ) /red/", "why": "/red/ ngắn, giống màu red → quá khứ. Hiện tại kéo dài /riːd/." },
+        { "type": "context", "sentence": ["I want to ", "read", " it again."], "options": ["/riːd/", "/red/"], "answer": "/riːd/", "say_ipa": "/aɪ wɒnt tə riːd ɪt əˈɡen/", "why": "Sau to là động từ nguyên mẫu → /riːd/." },
+        { "type": "context", "sentence": ["She ", "read", " the letter and cried."], "options": ["/riːd/", "/red/"], "answer": "/red/", "say_ipa": "/ʃi red ðə ˈletə ənd kraɪd/", "why": "cried là quá khứ nên read cũng quá khứ → /red/. Hiện tại phải viết she reads." },
+        { "type": "say", "word": "read (quá khứ)", "ipa": "/red/", "say_ipa": "/red/", "accept": ["red"], "why": "Quá khứ đọc /red/ ngắn như màu red, không kéo dài /iː/." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "Danh từ – động từ",
+      "title_en": "Noun or verb: stress",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Danh từ nhấn đầu, động từ nhấn sau",
+          "body": "Từ 2 âm tiết vừa là danh từ vừa là động từ: danh từ nhấn âm tiết đầu, động từ nhấn âm tiết sau.",
+          "examples": [
+            { "word": "record (danh từ)", "ipa": "/ˈrekɔːd/", "note": "ˈREcord: bản ghi", "say_ipa": "/ˈrekɔːd/" },
+            { "word": "record (động từ)", "ipa": "/rɪˈkɔːd/", "note": "reˈCORD: ghi lại", "say_ipa": "/rɪˈkɔːd/" },
+            { "word": "present (món quà)", "ipa": "/ˈpreznt/", "note": "ˈPREsent", "say_ipa": "/ˈpreznt/" },
+            { "word": "present (trình bày)", "ipa": "/prɪˈzent/", "note": "preˈSENT", "say_ipa": "/prɪˈzent/" }
+          ]
+        },
+        {
+          "heading": "Đổi nhấn kéo theo đổi nguyên âm",
+          "body": "Âm tiết không được nhấn đọc nhẹ thành /ə/ hoặc /ɪ/, nên cả nguyên âm cũng đổi.",
+          "examples": [
+            { "word": "object (danh từ)", "ipa": "/ˈɒbdʒɪkt/", "note": "đồ vật", "say_ipa": "/ˈɒbdʒɪkt/" },
+            { "word": "object (động từ)", "ipa": "/əbˈdʒekt/", "note": "phản đối", "say_ipa": "/əbˈdʒekt/" },
+            { "word": "permit (danh từ)", "ipa": "/ˈpɜːmɪt/", "note": "giấy phép", "say_ipa": "/ˈpɜːmɪt/" },
+            { "word": "permit (động từ)", "ipa": "/pəˈmɪt/", "note": "cho phép", "say_ipa": "/pəˈmɪt/" }
+          ]
+        },
+        {
+          "heading": "Thêm vài cặp hay gặp",
+          "body": "Cùng luật với increase, export, import, project, contract, desert, insult.",
+          "examples": [
+            { "word": "increase (danh từ)", "ipa": "/ˈɪnkriːs/", "note": "sự tăng", "say_ipa": "/ˈɪnkriːs/" },
+            { "word": "increase (động từ)", "ipa": "/ɪnˈkriːs/", "note": "tăng", "say_ipa": "/ɪnˈkriːs/" },
+            { "word": "export (danh từ)", "ipa": "/ˈekspɔːt/", "note": "hàng xuất khẩu", "say_ipa": "/ˈekspɔːt/" },
+            { "word": "export (động từ)", "ipa": "/ɪkˈspɔːt/", "note": "xuất khẩu", "say_ipa": "/ɪkˈspɔːt/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "word-ipa", "word": "record (động từ)", "options": ["/rɪˈkɔːd/", "/ˈrekɔːd/", "/ˈriːkɔːd/", "/rɪˈkɒd/"], "answer": "/rɪˈkɔːd/", "say_ipa": "/rɪˈkɔːd/", "why": "Động từ nhấn sau: reˈcord. /ˈrekɔːd/ là danh từ." },
+        { "type": "context", "sentence": ["They will ", "record", " a new song."], "options": ["/ˈrekɔːd/", "/rɪˈkɔːd/"], "answer": "/rɪˈkɔːd/", "say_ipa": "/ðeɪ wɪl rɪˈkɔːd ə njuː sɒŋ/", "why": "Sau will là động từ → nhấn sau /rɪˈkɔːd/." },
+        { "type": "stress", "word": "present (món quà)", "syllables": ["pre", "sent"], "answer": 0, "ipa": "/ˈpreznt/", "say_ipa": "/ˈpreznt/", "why": "Danh từ (món quà) nhấn đầu: ˈPREsent. Động từ trình bày mới nhấn sau." },
+        { "type": "context", "sentence": ["This is a ", "present", " for you."], "options": ["/ˈpreznt/", "/prɪˈzent/"], "answer": "/ˈpreznt/", "say_ipa": "/ðɪs ɪz ə ˈpreznt fə juː/", "why": "Sau a là danh từ (món quà) → nhấn đầu /ˈpreznt/." },
+        { "type": "context", "sentence": ["Does anyone ", "object", "?"], "options": ["/ˈɒbdʒɪkt/", "/əbˈdʒekt/"], "answer": "/əbˈdʒekt/", "say_ipa": "/dʌz ˈeniwʌn əbˈdʒekt/", "why": "Sau Does anyone là động từ (phản đối) → nhấn sau /əbˈdʒekt/." },
+        { "type": "stress", "word": "permit (động từ)", "syllables": ["per", "mit"], "answer": 1, "ipa": "/pəˈmɪt/", "say_ipa": "/pəˈmɪt/", "why": "Động từ cho phép nhấn sau: perˈMIT. Giấy phép là ˈPERmit." },
+        { "type": "hear-ipa", "say_ipa": "/ˈɪnkriːs/", "prompt": "increase vừa nghe là danh từ hay động từ?", "options": ["danh từ", "động từ"], "answer": "danh từ", "reveal": "increase (danh từ) /ˈɪnkriːs/", "why": "Nhấn âm tiết đầu ˈINcrease → danh từ (sự tăng)." },
+        { "type": "context", "sentence": ["Prices ", "increase", " every year."], "options": ["/ˈɪnkriːs/", "/ɪnˈkriːs/"], "answer": "/ɪnˈkriːs/", "say_ipa": "/ˈpraɪsɪz ɪnˈkriːs ˈevri jɪə/", "why": "Đứng sau chủ ngữ Prices, làm động từ → nhấn sau /ɪnˈkriːs/." },
+        { "type": "context", "sentence": ["They ", "export", " rice to Japan."], "options": ["/ˈekspɔːt/", "/ɪkˈspɔːt/"], "answer": "/ɪkˈspɔːt/", "say_ipa": "/ðeɪ ɪkˈspɔːt raɪs tə dʒəˈpæn/", "why": "Đứng sau chủ ngữ They, làm động từ → nhấn sau /ɪkˈspɔːt/." },
+        { "type": "say", "word": "record (danh từ)", "ipa": "/ˈrekɔːd/", "say_ipa": "/ˈrekɔːd/", "accept": ["records"], "why": "Danh từ nhấn âm tiết đầu: ˈREcord." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "Đổi âm theo từ loại",
+      "title_en": "Sound change by word class",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Danh từ /s/, động từ /z/",
+          "body": "Vài từ có s: danh từ đọc /s/ (không rung cổ), động từ đọc /z/ (rung cổ).",
+          "examples": [
+            { "word": "use (danh từ)", "ipa": "/juːs/", "note": "công dụng", "say_ipa": "/juːs/" },
+            { "word": "use (động từ)", "ipa": "/juːz/", "note": "dùng", "say_ipa": "/juːz/" },
+            { "word": "house (danh từ)", "ipa": "/haʊs/", "note": "ngôi nhà", "say_ipa": "/haʊs/" },
+            { "word": "house (động từ)", "ipa": "/haʊz/", "note": "cho ở", "say_ipa": "/haʊz/" },
+            { "word": "excuse (danh từ)", "ipa": "/ɪkˈskjuːs/", "note": "lời bào chữa", "say_ipa": "/ɪkˈskjuːs/" },
+            { "word": "excuse (động từ)", "ipa": "/ɪkˈskjuːz/", "note": "Excuse me", "say_ipa": "/ɪkˈskjuːz/" }
+          ]
+        },
+        {
+          "heading": "close và live",
+          "body": "close: tính từ (gần) /kləʊs/, động từ (đóng) /kləʊz/. live: động từ (sống) /lɪv/, tính từ (trực tiếp) /laɪv/.",
+          "examples": [
+            { "word": "close (tính từ)", "ipa": "/kləʊs/", "note": "gần", "say_ipa": "/kləʊs/" },
+            { "word": "close (động từ)", "ipa": "/kləʊz/", "note": "đóng", "say_ipa": "/kləʊz/" },
+            { "word": "live (động từ)", "ipa": "/lɪv/", "note": "sống", "say_ipa": "/lɪv/" },
+            { "word": "live (tính từ)", "ipa": "/laɪv/", "note": "trực tiếp", "say_ipa": "/laɪv/" }
+          ]
+        },
+        {
+          "heading": "Đuôi -ate: /ət/ hay /eɪt/",
+          "body": "Tính từ, danh từ đuôi -ate đọc nhẹ /ət/; động từ đọc rõ /eɪt/.",
+          "examples": [
+            { "word": "separate (tính từ)", "ipa": "/ˈseprət/", "note": "riêng", "say_ipa": "/ˈseprət/" },
+            { "word": "separate (động từ)", "ipa": "/ˈsepəreɪt/", "note": "tách ra", "say_ipa": "/ˈsepəreɪt/" },
+            { "word": "estimate (danh từ)", "ipa": "/ˈestɪmət/", "note": "con số ước tính", "say_ipa": "/ˈestɪmət/" },
+            { "word": "estimate (động từ)", "ipa": "/ˈestɪmeɪt/", "note": "ước tính", "say_ipa": "/ˈestɪmeɪt/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "context", "sentence": ["What's the ", "use", " of it?"], "options": ["/juːs/", "/juːz/"], "answer": "/juːs/", "say_ipa": "/wɒts ðə juːs əv ɪt/", "why": "Sau the là danh từ → /juːs/. Động từ use đọc /juːz/." },
+        { "type": "context", "sentence": ["Can I ", "use", " your phone?"], "options": ["/juːs/", "/juːz/"], "answer": "/juːz/", "say_ipa": "/kən aɪ juːz jɔː fəʊn/", "why": "Sau Can I là động từ → /juːz/ (rung cổ)." },
+        { "type": "context", "sentence": ["The concert is ", "live", " tonight."], "options": ["/lɪv/", "/laɪv/"], "answer": "/laɪv/", "say_ipa": "/ðə ˈkɒnsət ɪz laɪv təˈnaɪt/", "why": "live là tính từ (trực tiếp) → /laɪv/; động từ sống → /lɪv/." },
+        { "type": "context", "sentence": ["Where do you ", "live", "?"], "options": ["/lɪv/", "/laɪv/"], "answer": "/lɪv/", "say_ipa": "/weə də ju lɪv/", "why": "Sau do you là động từ (sống) → /lɪv/." },
+        { "type": "context", "sentence": ["Please ", "close", " the door."], "options": ["/kləʊs/", "/kləʊz/"], "answer": "/kləʊz/", "say_ipa": "/pliːz kləʊz ðə dɔː/", "why": "Câu mệnh lệnh, close là động từ (đóng) → /kləʊz/ (rung cổ)." },
+        { "type": "context", "sentence": ["My school is ", "close", " to my house."], "options": ["/kləʊs/", "/kləʊz/"], "answer": "/kləʊs/", "say_ipa": "/maɪ skuːl ɪz kləʊs tə maɪ haʊs/", "why": "close to = gần, là tính từ → /kləʊs/ (không rung cổ)." },
+        { "type": "word-ipa", "word": "excuse (danh từ)", "options": ["/ɪkˈskjuːs/", "/ɪkˈskjuːz/", "/ˈekskjuːz/"], "answer": "/ɪkˈskjuːs/", "say_ipa": "/ɪkˈskjuːs/", "why": "Danh từ (lời bào chữa) đọc /s/; động từ như Excuse me mới đọc /z/." },
+        { "type": "hear-ipa", "say_ipa": "/haʊz/", "prompt": "house vừa nghe là danh từ hay động từ?", "options": ["danh từ (ngôi nhà)", "động từ (cho ở)"], "answer": "động từ (cho ở)", "reveal": "house (động từ) /haʊz/", "why": "Âm cuối /z/ rung cổ → động từ (cho ở). Ngôi nhà đọc /haʊs/." },
+        { "type": "word-ipa", "word": "separate (động từ)", "options": ["/ˈsepəreɪt/", "/ˈseprət/", "/ˈsepəret/"], "answer": "/ˈsepəreɪt/", "say_ipa": "/ˈsepəreɪt/", "why": "Động từ đuôi -ate đọc rõ /eɪt/; tính từ separate đọc nhẹ /ət/." },
+        { "type": "context", "sentence": ["Can you ", "estimate", " the cost?"], "options": ["/ˈestɪmət/", "/ˈestɪmeɪt/"], "answer": "/ˈestɪmeɪt/", "say_ipa": "/kən ju ˈestɪmeɪt ðə kɒst/", "why": "Sau Can you là động từ → đuôi -ate đọc rõ /eɪt/." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "Theo nghĩa",
+      "title_en": "By meaning",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Cùng chữ, khác nghĩa, khác âm",
+          "body": "Không có luật chung: nhớ nghĩa nào đi với cách đọc nào, rồi nhìn câu để đoán nghĩa.",
+          "examples": [
+            { "word": "tear (nước mắt)", "ipa": "/tɪə/", "note": "vần với ear", "say_ipa": "/tɪə/" },
+            { "word": "tear (xé)", "ipa": "/teə/", "note": "vần với hair", "say_ipa": "/teə/" },
+            { "word": "lead (dẫn dắt)", "ipa": "/liːd/", "note": "vần với need", "say_ipa": "/liːd/" },
+            { "word": "lead (chì)", "ipa": "/led/", "note": "giống led", "say_ipa": "/led/" }
+          ]
+        },
+        {
+          "heading": "ow: /aʊ/ hay /əʊ/",
+          "body": "bow và row đều có 2 cách đọc: /aʊ/ như now, /əʊ/ như go.",
+          "examples": [
+            { "word": "bow (cúi chào)", "ipa": "/baʊ/", "note": "như now", "say_ipa": "/baʊ/" },
+            { "word": "bow (cái nơ)", "ipa": "/bəʊ/", "note": "cũng là cây cung", "say_ipa": "/bəʊ/" },
+            { "word": "row (hàng)", "ipa": "/rəʊ/", "note": "cũng là chèo thuyền", "say_ipa": "/rəʊ/" },
+            { "word": "row (cãi nhau)", "ipa": "/raʊ/", "note": "như now", "say_ipa": "/raʊ/" }
+          ]
+        },
+        {
+          "heading": "wound: vết thương hay đã cuộn",
+          "body": "wound /wuːnd/ là vết thương. /waʊnd/ là quá khứ của wind /waɪnd/ (cuộn).",
+          "examples": [
+            { "word": "wound (vết thương)", "ipa": "/wuːnd/", "note": "như moon", "say_ipa": "/wuːnd/" },
+            { "word": "wound (đã cuộn)", "ipa": "/waʊnd/", "note": "như found", "say_ipa": "/waʊnd/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "context", "sentence": ["A ", "tear", " ran down her face."], "options": ["/tɪə/", "/teə/"], "answer": "/tɪə/", "say_ipa": "/ə tɪə ræn daʊn hə feɪs/", "why": "Nước mắt chảy xuống mặt → /tɪə/. Xé là /teə/." },
+        { "type": "context", "sentence": ["Don't ", "tear", " the paper."], "options": ["/tɪə/", "/teə/"], "answer": "/teə/", "say_ipa": "/dəʊnt teə ðə ˈpeɪpə/", "why": "Sau Don't là động từ xé → /teə/, vần với hair." },
+        { "type": "context", "sentence": ["These old pipes are made of ", "lead", "."], "options": ["/liːd/", "/led/"], "answer": "/led/", "say_ipa": "/ðiːz əʊld paɪps ə meɪd əv led/", "why": "made of + chất liệu → chì (kim loại) → /led/, giống led." },
+        { "type": "context", "sentence": ["She will ", "lead", " the team."], "options": ["/liːd/", "/led/"], "answer": "/liːd/", "say_ipa": "/ʃi wɪl liːd ðə tiːm/", "why": "lead the team = dẫn dắt đội (động từ) → /liːd/." },
+        { "type": "context", "sentence": ["The actors ", "bow", " at the end."], "options": ["/baʊ/", "/bəʊ/"], "answer": "/baʊ/", "say_ipa": "/ði ˈæktəz baʊ ət ði end/", "why": "Diễn viên cúi chào cuối buổi → /baʊ/ như now." },
+        { "type": "hear-ipa", "say_ipa": "/bəʊ/", "prompt": "bow vừa nghe có nghĩa là?", "options": ["cúi chào", "cái nơ"], "answer": "cái nơ", "reveal": "bow (cái nơ) /bəʊ/", "why": "/bəʊ/ như go là cái nơ, cây cung; /baʊ/ như now là cúi chào." },
+        { "type": "context", "sentence": ["We sat in the front ", "row", "."], "options": ["/rəʊ/", "/raʊ/"], "answer": "/rəʊ/", "say_ipa": "/wi sæt ɪn ðə frʌnt rəʊ/", "why": "row = hàng ghế → /rəʊ/ như go." },
+        { "type": "context", "sentence": ["They had a ", "row", " about money."], "options": ["/rəʊ/", "/raʊ/"], "answer": "/raʊ/", "say_ipa": "/ðeɪ hæd ə raʊ əˈbaʊt ˈmʌni/", "why": "had a row about money = cãi nhau vì tiền → /raʊ/ như now." },
+        { "type": "word-ipa", "word": "wound (vết thương)", "options": ["/wuːnd/", "/waʊnd/", "/wʊnd/"], "answer": "/wuːnd/", "say_ipa": "/wuːnd/", "why": "Vết thương đọc /wuːnd/ như moon; /waʊnd/ là quá khứ của wind." },
+        { "type": "say", "word": "tear (nước mắt)", "ipa": "/tɪə/", "say_ipa": "/tɪə/", "accept": ["tier"], "why": "Nước mắt đọc /tɪə/, vần với ear; /teə/ vần với hair là xé." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "minute, wind",
+      "title_en": "minute, wind",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "minute: phút hay rất nhỏ",
+          "body": "Danh từ (phút) nhấn đầu /ˈmɪnɪt/. Tính từ (rất nhỏ) nhấn sau /maɪˈnjuːt/: my + new + t.",
+          "examples": [
+            { "word": "minute (phút)", "ipa": "/ˈmɪnɪt/", "note": "ˈMInute", "say_ipa": "/ˈmɪnɪt/" },
+            { "word": "minute (rất nhỏ)", "ipa": "/maɪˈnjuːt/", "note": "miˈNUTE", "say_ipa": "/maɪˈnjuːt/" }
+          ]
+        },
+        {
+          "heading": "wind: gió hay cuộn",
+          "body": "Danh từ (gió) /wɪnd/. Động từ (cuộn, lên dây, đường uốn khúc) /waɪnd/ như find; quá khứ là wound /waʊnd/.",
+          "examples": [
+            { "word": "wind (gió)", "ipa": "/wɪnd/", "note": "i ngắn", "say_ipa": "/wɪnd/" },
+            { "word": "wind (cuộn)", "ipa": "/waɪnd/", "note": "như find", "say_ipa": "/waɪnd/" },
+            { "word": "wound (đã cuộn)", "ipa": "/waʊnd/", "note": "quá khứ", "say_ipa": "/waʊnd/" }
+          ]
+        },
+        {
+          "heading": "content: nội dung hay hài lòng",
+          "body": "Danh từ (nội dung) nhấn đầu /ˈkɒntent/. Tính từ (hài lòng) nhấn sau /kənˈtent/.",
+          "examples": [
+            { "word": "content (nội dung)", "ipa": "/ˈkɒntent/", "note": "ˈCONtent", "say_ipa": "/ˈkɒntent/" },
+            { "word": "content (hài lòng)", "ipa": "/kənˈtent/", "note": "conˈTENT", "say_ipa": "/kənˈtent/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "context", "sentence": ["Wait a ", "minute", ", please."], "options": ["/ˈmɪnɪt/", "/maɪˈnjuːt/"], "answer": "/ˈmɪnɪt/", "say_ipa": "/weɪt ə ˈmɪnɪt pliːz/", "why": "Sau a là danh từ (một phút) → /ˈmɪnɪt/, nhấn đầu." },
+        { "type": "context", "sentence": ["These cells are ", "minute", "."], "options": ["/ˈmɪnɪt/", "/maɪˈnjuːt/"], "answer": "/maɪˈnjuːt/", "say_ipa": "/ðiːz selz ə maɪˈnjuːt/", "why": "Sau are là tính từ (rất nhỏ) → /maɪˈnjuːt/, nhấn sau." },
+        { "type": "context", "sentence": ["The ", "wind", " is very strong today."], "options": ["/wɪnd/", "/waɪnd/"], "answer": "/wɪnd/", "say_ipa": "/ðə wɪnd ɪz ˈveri strɒŋ təˈdeɪ/", "why": "Sau The là danh từ (gió) → /wɪnd/." },
+        { "type": "context", "sentence": ["Don't forget to ", "wind", " the clock."], "options": ["/wɪnd/", "/waɪnd/"], "answer": "/waɪnd/", "say_ipa": "/dəʊnt fəˈɡet tə waɪnd ðə klɒk/", "why": "Sau to là động từ (lên dây) → /waɪnd/ như find." },
+        { "type": "context", "sentence": ["The road ", "winds", " through the hills."], "options": ["/wɪndz/", "/waɪndz/"], "answer": "/waɪndz/", "say_ipa": "/ðə rəʊd waɪndz θruː ðə hɪlz/", "why": "Đường uốn khúc qua đồi: động từ → /waɪndz/, không phải gió." },
+        { "type": "context", "sentence": ["She ", "wound", " the rope around the post."], "options": ["/wuːnd/", "/waʊnd/"], "answer": "/waʊnd/", "say_ipa": "/ʃi waʊnd ðə rəʊp əˈraʊnd ðə pəʊst/", "why": "Quấn dây quanh cột: quá khứ của wind → /waʊnd/; vết thương mới là /wuːnd/." },
+        { "type": "stress", "word": "minute (rất nhỏ)", "syllables": ["mi", "nute"], "answer": 1, "ipa": "/maɪˈnjuːt/", "say_ipa": "/maɪˈnjuːt/", "why": "Tính từ (rất nhỏ) nhấn sau: miˈNUTE. Phút thì nhấn đầu ˈMInute." },
+        { "type": "hear-ipa", "say_ipa": "/waɪnd/", "prompt": "wind vừa nghe có nghĩa là?", "options": ["gió", "cuộn, lên dây"], "answer": "cuộn, lên dây", "reveal": "wind (cuộn) /waɪnd/", "why": "/waɪnd/ như find là động từ cuộn; gió đọc /wɪnd/ với i ngắn." },
+        { "type": "context", "sentence": ["I'm ", "content", " with my score."], "options": ["/ˈkɒntent/", "/kənˈtent/"], "answer": "/kənˈtent/", "say_ipa": "/aɪm kənˈtent wɪð maɪ skɔː/", "why": "content with = hài lòng với (tính từ) → nhấn sau /kənˈtent/." },
+        { "type": "word-ipa", "word": "content (nội dung)", "options": ["/ˈkɒntent/", "/kənˈtent/", "/ˈkəʊntent/"], "answer": "/ˈkɒntent/", "say_ipa": "/ˈkɒntent/", "why": "Danh từ (nội dung) nhấn đầu: ˈCONtent, o đọc /ɒ/ ngắn." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "context", "sentence": ["I've ", "read", " that article twice."], "options": ["/riːd/", "/red/"], "answer": "/red/", "say_ipa": "/aɪv red ðæt ˈɑːtɪkl twaɪs/", "why": "I've = I have, sau have là quá khứ phân từ → /red/." },
+        { "type": "word-ipa", "word": "project (danh từ)", "options": ["/ˈprɒdʒekt/", "/prəˈdʒekt/", "/ˈprəʊdʒekt/"], "answer": "/ˈprɒdʒekt/", "say_ipa": "/ˈprɒdʒekt/", "why": "Danh từ 2 âm tiết nhấn đầu: ˈPROject. Động từ mới là /prəˈdʒekt/." },
+        { "type": "stress", "word": "insult (động từ)", "syllables": ["in", "sult"], "answer": 1, "ipa": "/ɪnˈsʌlt/", "say_ipa": "/ɪnˈsʌlt/", "why": "Động từ (xúc phạm) nhấn sau: inˈSULT. Danh từ (lời xúc phạm) là ˈINsult." },
+        { "type": "context", "sentence": ["The ", "desert", " is hot and dry."], "options": ["/ˈdezət/", "/dɪˈzɜːt/"], "answer": "/ˈdezət/", "say_ipa": "/ðə ˈdezət ɪz hɒt ənd draɪ/", "why": "Sau The là danh từ (sa mạc) → nhấn đầu /ˈdezət/. /dɪˈzɜːt/ là động từ bỏ rơi." },
+        { "type": "context", "sentence": ["Please sign the ", "contract", "."], "options": ["/ˈkɒntrækt/", "/kənˈtrækt/"], "answer": "/ˈkɒntrækt/", "say_ipa": "/pliːz saɪn ðə ˈkɒntrækt/", "why": "Sau the là danh từ (hợp đồng) → nhấn đầu /ˈkɒntrækt/." },
+        { "type": "context", "sentence": ["", "Excuse", " me, where is the station?"], "options": ["/ɪkˈskjuːs/", "/ɪkˈskjuːz/"], "answer": "/ɪkˈskjuːz/", "say_ipa": "/ɪkˈskjuːz miː weər ɪz ðə ˈsteɪʃn/", "why": "Excuse me: excuse là động từ → /z/ rung cổ. Lời bào chữa mới là /ɪkˈskjuːs/." },
+        { "type": "hear-ipa", "say_ipa": "/ˈɡrædʒuət/", "prompt": "graduate vừa nghe là danh từ hay động từ?", "options": ["danh từ", "động từ"], "answer": "danh từ", "reveal": "graduate (danh từ) /ˈɡrædʒuət/", "why": "Đuôi -ate đọc nhẹ /ət/ → danh từ (người tốt nghiệp). Động từ đọc /eɪt/." },
+        { "type": "context", "sentence": ["The ", "wound", " on his leg is healing."], "options": ["/wuːnd/", "/waʊnd/"], "answer": "/wuːnd/", "say_ipa": "/ðə wuːnd ɒn hɪz leɡ ɪz ˈhiːlɪŋ/", "why": "Vết thương ở chân đang lành → /wuːnd/ như moon." },
+        { "type": "say", "word": "close (động từ)", "ipa": "/kləʊz/", "say_ipa": "/kləʊz/", "accept": ["clothes"], "why": "Động từ đóng: s đọc /z/ rung cổ. Tính từ gần mới là /kləʊs/." },
+        { "type": "context", "sentence": ["It takes five ", "minutes", "."], "options": ["/ˈmɪnɪts/", "/maɪˈnjuːts/"], "answer": "/ˈmɪnɪts/", "say_ipa": "/ɪt teɪks faɪv ˈmɪnɪts/", "why": "five minutes = 5 phút (danh từ) → nhấn đầu /ˈmɪnɪts/." }
+      ]
+    }
+  ]
+}

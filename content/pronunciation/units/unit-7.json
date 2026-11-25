@@ -1,0 +1,267 @@
+{
+  "unit": 7,
+  "name_vi": "Âm trong câu",
+  "name_en": "Connected speech",
+  "steps": [
+    { "no": 1, "kind": "review", "title_vi": "Ôn tập", "title_en": "Review", "minutes": 10, "cards": [], "items": [] },
+    {
+      "no": 2,
+      "kind": "learn",
+      "title_vi": "to, of, can",
+      "title_en": "Weak forms: to, of, can",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Từ chức năng đọc yếu",
+          "body": "to, of, can, a, the… không được nhấn thì nguyên âm thành /ə/.",
+          "examples": [
+            { "word": "to", "ipa": "/tə/", "note": "mạnh /tuː/", "say_ipa": "/tə/" },
+            { "word": "of", "ipa": "/əv/", "note": "mạnh /ɒv/", "say_ipa": "/əv/" },
+            { "word": "can", "ipa": "/kən/", "note": "mạnh /kæn/", "say_ipa": "/kən/" }
+          ]
+        },
+        {
+          "heading": "Thêm từ hay đọc yếu",
+          "body": "and, for, from, at cũng lướt nhanh khi nằm giữa câu.",
+          "examples": [
+            { "word": "fish and chips", "ipa": "/ˌfɪʃ ən ˈtʃɪps/", "note": "and /ən/", "say_ipa": "/ˌfɪʃ ən ˈtʃɪps/" },
+            { "word": "for you", "ipa": "/fə ˈjuː/", "note": "for /fə/", "say_ipa": "/fə ˈjuː/" },
+            { "word": "from London", "ipa": "/frəm ˈlʌndən/", "note": "from /frəm/", "say_ipa": "/frəm ˈlʌndən/" },
+            { "word": "at home", "ipa": "/ət ˈhəʊm/", "note": "at /ət/", "say_ipa": "/ət ˈhəʊm/" }
+          ]
+        },
+        {
+          "heading": "Khi nào đọc mạnh",
+          "body": "Từ chức năng đọc mạnh khi được nhấn, khi đứng cuối câu, và can't thì luôn mạnh.",
+          "examples": [
+            { "word": "What are you looking at?", "ipa": "/ˈwɒt ə ju ˈlʊkɪŋ æt/", "note": "at cuối câu: /æt/" },
+            { "word": "Yes, I can.", "ipa": "/ˈjes aɪ ˈkæn/", "note": "can cuối câu: /kæn/", "say_ipa": "/ˈjes aɪ ˈkæn/" },
+            { "word": "I can't swim.", "ipa": "/aɪ ˈkɑːnt ˈswɪm/", "note": "can't luôn mạnh", "say_ipa": "/aɪ ˈkɑːnt ˈswɪm/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "weak", "say": "I can swim.", "say_ipa": "/aɪ kən ˈswɪm/", "sentence": ["I ", "___", " swim."], "options": ["can", "can't"], "answer": "can", "why": "can không nhấn đọc yếu /kən/; can't luôn giữ /kɑːnt/ và được nhấn." },
+        { "type": "hear-ipa", "say_ipa": "/ðeɪ ˈkɑːnt ˈkʌm/", "reveal": "They can't come. /ðeɪ ˈkɑːnt ˈkʌm/", "prompt": "Câu vừa nghe dùng can hay can't?", "options": ["can /kən/", "can't /kɑːnt/"], "answer": "can't /kɑːnt/", "why": "Nghe /ɑː/ dài và được nhấn là can't; can thì lướt nhanh thành /kən/." },
+        { "type": "hear-ipa", "say_ipa": "/aɪ ˈniːd tə ˈɡəʊ/", "reveal": "I need to go. /aɪ ˈniːd tə ˈɡəʊ/", "prompt": "Từ to trong câu vừa nghe đọc là?", "options": ["/tə/", "/tuː/", "/təʊ/"], "answer": "/tə/", "why": "to nằm giữa câu, không nhấn nên đọc ngắn /tə/." },
+        { "type": "weak", "say": "I'd like a cup of coffee.", "say_ipa": "/aɪd ˈlaɪk ə ˈkʌp əv ˈkɒfi/", "sentence": ["I'd like a cup ", "___", " coffee."], "options": ["of", "off"], "answer": "of", "why": "of đọc yếu /əv/, nói nhanh còn /ə/; off /ɒf/ không có dạng yếu." },
+        { "type": "hear-ipa", "say_ipa": "/ðə ˈtɒp əv ðə ˈpeɪdʒ/", "reveal": "the top of the page /ðə ˈtɒp əv ðə ˈpeɪdʒ/", "prompt": "Từ of trong cụm vừa nghe đọc là?", "options": ["/əv/", "/ɒv/", "/ɒf/"], "answer": "/əv/", "why": "of giữa hai danh từ không được nhấn → /əv/." },
+        { "type": "weak", "say": "I love fish and chips.", "say_ipa": "/aɪ ˈlʌv ˈfɪʃ ən ˈtʃɪps/", "sentence": ["I love fish ", "___", " chips."], "options": ["and", "an", "in"], "answer": "and", "why": "and nối hai danh từ đọc yếu /ən/, nghe giống an nhưng viết and." },
+        { "type": "weak", "say": "She's from Spain.", "say_ipa": "/ʃiːz frəm ˈspeɪn/", "sentence": ["She's ", "___", " Spain."], "options": ["from", "for", "in"], "answer": "from", "why": "from yếu /frəm/ vẫn còn /r/ và /m/; for yếu chỉ là /fə/." },
+        { "type": "word-ipa", "word": "a bottle of milk", "say_ipa": "/ə ˈbɒtl əv ˈmɪlk/", "options": ["/ə ˈbɒtl əv ˈmɪlk/", "/eɪ ˈbɒtl ɒv ˈmɪlk/", "/ə ˈbɒtl ɒv ˈmɪlk/"], "answer": "/ə ˈbɒtl əv ˈmɪlk/", "why": "a và of không được nhấn nên cả hai đọc yếu: /ə/ và /əv/." },
+        { "type": "word-ipa", "word": "Yes, I can.", "say_ipa": "/ˈjes aɪ ˈkæn/", "options": ["/ˈjes aɪ ˈkæn/", "/ˈjes aɪ kən/"], "answer": "/ˈjes aɪ ˈkæn/", "why": "can đứng cuối câu được nhấn nên đọc mạnh /kæn/." },
+        { "type": "say", "word": "a glass of water", "ipa": "/ə ˈɡlɑːs əv ˈwɔːtə/", "why": "Nhấn glass và water; a, of lướt nhanh: /ə/, /əv/." }
+      ]
+    },
+    {
+      "no": 3,
+      "kind": "learn",
+      "title_vi": "Schwa trong câu",
+      "title_en": "Schwa in sentences",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Nhấn từ nội dung, lướt từ chức năng",
+          "body": "Danh từ, động từ, tính từ được nhấn. a, the, of, to, and… lướt nhanh, nguyên âm thành /ə/ (schwa).",
+          "examples": [
+            { "word": "a piece of cake", "ipa": "/ə ˈpiːs əv ˈkeɪk/", "note": "a, of đọc yếu", "say_ipa": "/ə ˈpiːs əv ˈkeɪk/" },
+            { "word": "go to the park", "ipa": "/ˈɡəʊ tə ðə ˈpɑːk/", "note": "to, the đọc yếu", "say_ipa": "/ˈɡəʊ tə ðə ˈpɑːk/" }
+          ]
+        },
+        {
+          "heading": "was, were, have, has cũng đọc yếu",
+          "body": "Khi làm trợ động từ và không được nhấn, các từ này mất nguyên âm mạnh.",
+          "examples": [
+            { "word": "I was late.", "ipa": "/aɪ wəz ˈleɪt/", "note": "was /wəz/", "say_ipa": "/aɪ wəz ˈleɪt/" },
+            { "word": "They were here.", "ipa": "/ðeɪ wə ˈhɪə/", "note": "were /wə/", "say_ipa": "/ðeɪ wə ˈhɪə/" },
+            { "word": "I could have gone.", "ipa": "/aɪ ˈkʊd əv ˈɡɒn/", "note": "have /əv/", "say_ipa": "/aɪ ˈkʊd əv ˈɡɒn/" },
+            { "word": "Tom has left.", "ipa": "/ˈtɒm əz ˈleft/", "note": "has /əz/", "say_ipa": "/ˈtɒm əz ˈleft/" }
+          ]
+        },
+        {
+          "heading": "some, but, them",
+          "examples": [
+            { "word": "some milk", "ipa": "/səm ˈmɪlk/", "note": "some /səm/", "say_ipa": "/səm ˈmɪlk/" },
+            { "word": "small but nice", "ipa": "/ˈsmɔːl bət ˈnaɪs/", "note": "but /bət/", "say_ipa": "/ˈsmɔːl bət ˈnaɪs/" },
+            { "word": "Call them.", "ipa": "/ˈkɔːl ðəm/", "note": "them /ðəm/", "say_ipa": "/ˈkɔːl ðəm/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "weak", "count": true, "say": "a cup of tea", "say_ipa": "/ə ˈkʌp əv ˈtiː/", "options": ["1", "2", "3"], "answer": "2", "why": "a /ə/ và of /əv/ đọc yếu; cup, tea là từ nội dung nên được nhấn." },
+        { "type": "weak", "count": true, "say": "I want to go to the shop.", "say_ipa": "/aɪ ˈwɒnt tə ˈɡəʊ tə ðə ˈʃɒp/", "options": ["1", "2", "3", "4"], "answer": "3", "why": "to /tə/ hai lần và the /ðə/ đọc yếu." },
+        { "type": "weak", "say": "I was tired.", "say_ipa": "/aɪ wəz ˈtaɪəd/", "sentence": ["I ", "___", " tired."], "options": ["was", "is"], "answer": "was", "why": "was không nhấn đọc yếu /wəz/, vẫn nghe /w/ ở đầu; is là /ɪz/." },
+        { "type": "weak", "count": true, "say": "Tom was at the bank.", "say_ipa": "/ˈtɒm wəz ət ðə ˈbæŋk/", "options": ["2", "3", "4"], "answer": "3", "why": "was /wəz/, at /ət/, the /ðə/ đọc yếu; Tom, bank được nhấn." },
+        { "type": "weak", "count": true, "say": "bread and butter", "say_ipa": "/ˌbred ən ˈbʌtə/", "options": ["1", "2", "3"], "answer": "1", "why": "Chỉ and đọc yếu /ən/; bread, butter là danh từ nên được nhấn." },
+        { "type": "weak", "say": "I could have come.", "say_ipa": "/aɪ ˈkʊd əv ˈkʌm/", "sentence": ["I could ", "___", " come."], "options": ["have", "of", "off"], "answer": "have", "why": "have sau could đọc yếu /əv/, nghe giống of nhưng phải viết have." },
+        { "type": "weak", "say": "Give them some bread.", "say_ipa": "/ˈɡɪv ðəm səm ˈbred/", "sentence": ["Give them ", "___", " bread."], "options": ["some", "the", "them"], "answer": "some", "why": "some trước danh từ đọc yếu /səm/: nghe /s/ rồi /m/, không có /ð/." },
+        { "type": "weak", "say": "It's cheap but good.", "say_ipa": "/ɪts ˈtʃiːp bət ˈɡʊd/", "sentence": ["It's cheap ", "___", " good."], "options": ["but", "and", "or"], "answer": "but", "why": "but nối hai ý, không nhấn nên đọc /bət/; and yếu là /ən/, không có /b/." },
+        { "type": "weak", "say": "I'm waiting for the bus.", "say_ipa": "/aɪm ˈweɪtɪŋ fə ðə ˈbʌs/", "sentence": ["I'm waiting ", "___", " the bus."], "options": ["for", "four", "from"], "answer": "for", "why": "for không nhấn đọc /fə/; four luôn /fɔː/, from yếu còn /m/." },
+        { "type": "word-ipa", "word": "They were late.", "say_ipa": "/ðeɪ wə ˈleɪt/", "options": ["/ðeɪ wə ˈleɪt/", "/ðeɪ ˈwɜː ˈleɪt/", "/ðeɪ ˈweə ˈleɪt/"], "answer": "/ðeɪ wə ˈleɪt/", "why": "were không nhấn đọc yếu /wə/; nhấn rơi vào late." }
+      ]
+    },
+    {
+      "no": 4,
+      "kind": "learn",
+      "title_vi": "Nối âm",
+      "title_en": "Linking",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Nối âm",
+          "body": "Phụ âm cuối nối sang nguyên âm đầu của từ sau.",
+          "examples": [
+            { "word": "an apple", "ipa": "/ən ˈæpl/", "note": "an‿apple" },
+            { "word": "pick it up", "ipa": "/ˌpɪk ɪt ˈʌp/", "note": "pick‿it‿up" },
+            { "word": "turn off", "ipa": "/ˌtɜːn ˈɒf/", "note": "turn‿off" }
+          ]
+        },
+        {
+          "heading": "Nguyên âm gặp nguyên âm: chen /j/ hoặc /w/",
+          "body": "Sau âm kết thúc bằng /iː/, /aɪ/, /eɪ/ chen /j/ nhẹ; sau /uː/, /əʊ/, /aʊ/ chen /w/ nhẹ.",
+          "examples": [
+            { "word": "see it", "ipa": "/ˈsiː‿j‿ɪt/", "note": "chen /j/" },
+            { "word": "I agree", "ipa": "/aɪ‿j‿əˈɡriː/", "note": "chen /j/" },
+            { "word": "do it", "ipa": "/ˈduː‿w‿ɪt/", "note": "chen /w/" },
+            { "word": "go out", "ipa": "/ˌɡəʊ‿w‿ˈaʊt/", "note": "chen /w/" }
+          ]
+        },
+        {
+          "heading": "r nối (giọng Anh)",
+          "body": "Giọng Anh không đọc r cuối từ, nhưng nếu từ sau bắt đầu bằng nguyên âm thì /r/ hiện ra.",
+          "examples": [
+            { "word": "car", "ipa": "/kɑː/", "note": "đứng riêng: không có /r/" },
+            { "word": "car engine", "ipa": "/ˌkɑːr ˈendʒɪn/", "note": "car‿engine", "say_ipa": "/ˌkɑːr ˈendʒɪn/" },
+            { "word": "far away", "ipa": "/ˌfɑːr əˈweɪ/", "note": "far‿away", "say_ipa": "/ˌfɑːr əˈweɪ/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "say", "word": "an apple", "ipa": "/ən ˈæpl/", "why": "Nối n sang nguyên âm sau: an‿apple, không ngắt giữa hai từ." },
+        { "type": "hear-ipa", "say_ipa": "/ˌpɪk ɪt ˈʌp/", "reveal": "pick it up /ˌpɪk ɪt ˈʌp/", "prompt": "Cụm vừa nghe là?", "options": ["pick it up", "pick up", "picked up"], "answer": "pick it up", "why": "k nối sang it, t nối sang up: pi‿ki‿tup nghe liền như một từ." },
+        { "type": "hear-ipa", "say_ipa": "/ˌtɜːnd ˈɒf/", "reveal": "turned off /ˌtɜːnd ˈɒf/", "prompt": "Cụm vừa nghe là?", "options": ["turn off", "turned off", "turn it off"], "answer": "turned off", "why": "d của turned nối sang off (tur‿ndoff): có /d/ là quá khứ." },
+        { "type": "hear-ipa", "say_ipa": "/ˈlʊk ət ɪt/", "reveal": "look at it /ˈlʊk ət ɪt/", "prompt": "Cụm vừa nghe là?", "options": ["look at it", "look at", "looked at it"], "answer": "look at it", "why": "k nối at, t nối it: loo‿ka‿tit, ba từ liền một hơi." },
+        { "type": "hear-ipa", "say_ipa": "/ˌɡəʊ‿w‿ˈaʊt/", "reveal": "go out /ˌɡəʊ‿w‿ˈaʊt/", "prompt": "Nghe \"go out\": giữa hai từ chen âm nào?", "options": ["/j/", "/w/", "/r/"], "answer": "/w/", "why": "go kết thúc bằng /əʊ/ (môi tròn) nên chen /w/ nhẹ trước out." },
+        { "type": "hear-ipa", "say_ipa": "/aɪ‿j‿əˈɡriː/", "reveal": "I agree /aɪ‿j‿əˈɡriː/", "prompt": "Nghe \"I agree\": giữa hai từ chen âm nào?", "options": ["/j/", "/w/", "/r/"], "answer": "/j/", "why": "I kết thúc bằng /aɪ/ (lưỡi ở âm i) nên chen /j/ nhẹ trước agree." },
+        { "type": "hear-ipa", "say_ipa": "/ˌfɑːr əˈweɪ/", "reveal": "far away /ˌfɑːr əˈweɪ/", "prompt": "Nghe \"far away\": giữa hai từ chen âm nào?", "options": ["/j/", "/w/", "/r/"], "answer": "/r/", "why": "r cuối far chỉ đọc khi từ sau bắt đầu bằng nguyên âm: far‿away." },
+        { "type": "word-ipa", "word": "four apples", "say_ipa": "/ˌfɔːr ˈæplz/", "options": ["/ˌfɔːr ˈæplz/", "/ˌfɔː ˈæplz/"], "answer": "/ˌfɔːr ˈæplz/", "why": "four đứng riêng là /fɔː/, nhưng trước nguyên âm thì /r/ hiện ra để nối." },
+        { "type": "word-ipa", "word": "the end", "options": ["/ði ˈend/", "/ðə ˈend/", "/diː ˈend/"], "answer": "/ði ˈend/", "why": "the trước nguyên âm đọc /ði/, rồi nối /j/ nhẹ sang end." },
+        { "type": "word-ipa", "word": "hold on", "options": ["/ˌhəʊld ˈɒn/", "/ˌhəʊ ˈɒn/", "/ˌhɒld ˈɒn/"], "answer": "/ˌhəʊld ˈɒn/", "why": "Giữ /d/ cuối hold và nối sang on: hol‿don, không bỏ /ld/." }
+      ]
+    },
+    {
+      "no": 5,
+      "kind": "learn",
+      "title_vi": "Nuốt âm",
+      "title_en": "Elision",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Nuốt âm",
+          "body": "3 phụ âm liền nhau thì âm giữa hay bị bỏ.",
+          "examples": [
+            { "word": "next day", "ipa": "/ˌneks ˈdeɪ/", "note": "nex(t) day", "say_ipa": "/ˌneks ˈdeɪ/" },
+            { "word": "last night", "ipa": "/ˌlɑːs ˈnaɪt/", "note": "las(t) night", "say_ipa": "/ˌlɑːs ˈnaɪt/" }
+          ]
+        },
+        {
+          "heading": "/d/ cũng hay bị nuốt",
+          "body": "/d/ kẹp giữa hai phụ âm thường không đọc, kể cả trong một từ.",
+          "examples": [
+            { "word": "sandwich", "ipa": "/ˈsænwɪdʒ/", "note": "san(d)wich", "say_ipa": "/ˈsænwɪdʒ/" },
+            { "word": "old man", "ipa": "/ˌəʊl ˈmæn/", "note": "ol(d) man", "say_ipa": "/ˌəʊl ˈmæn/" }
+          ]
+        },
+        {
+          "heading": "Nguyên âm yếu bị nuốt",
+          "body": "Nguyên âm không nhấn ở giữa từ dài hay bị bỏ, từ mất 1 âm tiết.",
+          "examples": [
+            { "word": "chocolate", "ipa": "/ˈtʃɒklət/", "note": "choc(o)late", "say_ipa": "/ˈtʃɒklət/" },
+            { "word": "different", "ipa": "/ˈdɪfrənt/", "note": "diff(e)rent", "say_ipa": "/ˈdɪfrənt/" },
+            { "word": "camera", "ipa": "/ˈkæmrə/", "note": "cam(e)ra", "say_ipa": "/ˈkæmrə/" },
+            { "word": "every", "ipa": "/ˈevri/", "note": "ev(e)ry", "say_ipa": "/ˈevri/" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "say", "word": "next day", "ipa": "/ˌneks ˈdeɪ/", "why": "Bỏ /t/ ở giữa 3 phụ âm: nex(t) day, đọc liền một hơi." },
+        { "type": "hear-ipa", "say_ipa": "/ˌbes ˈfrend/", "reveal": "best friend /ˌbes ˈfrend/", "prompt": "Nghe \"best friend\": âm nào bị nuốt?", "options": ["/t/", "/s/", "/f/"], "answer": "/t/", "why": "/t/ kẹp giữa /s/ và /f/ nên bị bỏ: bes(t) friend." },
+        { "type": "hear-ipa", "say_ipa": "/ˈhænbæɡ/", "reveal": "handbag /ˈhænbæɡ/", "prompt": "Nghe \"handbag\": âm nào bị nuốt?", "options": ["/d/", "/n/", "/b/"], "answer": "/d/", "why": "/d/ kẹp giữa /n/ và /b/ nên bị bỏ: han(d)bag." },
+        { "type": "hear-ipa", "say_ipa": "/ˌfɑːs ˈfuːd/", "reveal": "fast food /ˌfɑːs ˈfuːd/", "prompt": "Nghe \"fast food\": âm nào bị nuốt?", "options": ["/t/", "/s/", "/d/"], "answer": "/t/", "why": "/t/ cuối fast kẹp giữa /s/ và /f/ nên bị bỏ; /d/ cuối cụm vẫn giữ." },
+        { "type": "word-ipa", "word": "mustn't", "say_ipa": "/ˈmʌsnt/", "options": ["/ˈmʌsnt/", "/ˈmʌstnt/", "/ˈmʌstənt/"], "answer": "/ˈmʌsnt/", "why": "t đầu kẹp giữa s và n nên câm: mus(t)n't." },
+        { "type": "word-ipa", "word": "Wednesday", "say_ipa": "/ˈwenzdeɪ/", "options": ["/ˈwenzdeɪ/", "/ˈwednzdeɪ/", "/ˈwedənzdeɪ/"], "answer": "/ˈwenzdeɪ/", "why": "d đầu và e giữa đều không đọc: We(d)n(e)sday còn 2 âm tiết." },
+        { "type": "word-ipa", "word": "chocolate", "say_ipa": "/ˈtʃɒklət/", "options": ["/ˈtʃɒklət/", "/ˈtʃɒkəleɪt/", "/ˈʃɒkəlɑː/"], "answer": "/ˈtʃɒklət/", "why": "o giữa bị nuốt: choc(o)late còn 2 âm tiết; -ate cuối đọc yếu /ət/." },
+        { "type": "hear-ipa", "say_ipa": "/ˈdɪfrənt/", "reveal": "different /ˈdɪfrənt/", "prompt": "Nghe \"different\": từ này có mấy âm tiết?", "options": ["2", "3", "4"], "answer": "2", "why": "e giữa f và r bị nuốt: diff(e)rent đọc 2 âm tiết." },
+        { "type": "hear-ipa", "say_ipa": "/ˈvedʒtəbl/", "reveal": "vegetable /ˈvedʒtəbl/", "prompt": "Nghe \"vegetable\": từ này có mấy âm tiết?", "options": ["2", "3", "4"], "answer": "3", "why": "e thứ hai bị nuốt: veg(e)table còn 3 âm tiết, không phải 4." },
+        { "type": "word-ipa", "word": "interesting", "say_ipa": "/ˈɪntrəstɪŋ/", "options": ["/ˈɪntrəstɪŋ/", "/ˌɪntəˈrestɪŋ/", "/ɪnˈtrestɪŋ/"], "answer": "/ˈɪntrəstɪŋ/", "why": "Nhấn âm đầu, e sau t bị nuốt: int(e)resting còn 3 âm tiết." }
+      ]
+    },
+    {
+      "no": 6,
+      "kind": "learn",
+      "title_vi": "Ngữ điệu câu hỏi",
+      "title_en": "Question intonation",
+      "minutes": 12,
+      "cards": [
+        {
+          "heading": "Ngữ điệu câu hỏi",
+          "body": "Câu hỏi Có/Không lên giọng ở cuối; câu hỏi có từ để hỏi (what, where…) xuống giọng.",
+          "examples": [
+            { "word": "Are you ready?", "ipa": "↗", "note": "lên giọng" },
+            { "word": "Where are you from?", "ipa": "↘", "note": "xuống giọng" }
+          ]
+        },
+        {
+          "heading": "Câu hỏi Có/Không: lên giọng",
+          "body": "Mở đầu bằng are, is, do, can, have… và trả lời được bằng yes hoặc no.",
+          "examples": [
+            { "word": "Do you like tea?", "ipa": "↗", "note": "trả lời yes/no" },
+            { "word": "Can you swim?", "ipa": "↗", "note": "trả lời yes/no" },
+            { "word": "Is it far?", "ipa": "↗", "note": "trả lời yes/no" }
+          ]
+        },
+        {
+          "heading": "Câu hỏi có từ để hỏi: xuống giọng",
+          "body": "what, where, when, who, why, how… hỏi thông tin, giọng đi xuống ở từ nhấn cuối.",
+          "examples": [
+            { "word": "What's your name?", "ipa": "↘", "note": "hỏi thông tin" },
+            { "word": "How old are you?", "ipa": "↘", "note": "hỏi thông tin" },
+            { "word": "Why are you late?", "ipa": "↘", "note": "hỏi thông tin" }
+          ]
+        }
+      ],
+      "items": [
+        { "type": "hear-ipa", "say": "Do you work here?", "reveal": "Do you work here? ↗", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↗ lên", "why": "Mở đầu bằng do, trả lời yes/no → lên giọng ở cuối." },
+        { "type": "hear-ipa", "say": "Where do you work?", "reveal": "Where do you work? ↘", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↘ xuống", "why": "Mở đầu bằng where, hỏi thông tin → xuống giọng ở cuối." },
+        { "type": "hear-ipa", "say": "Is this your bag?", "reveal": "Is this your bag? ↗", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↗ lên", "why": "Mở đầu bằng is, trả lời yes/no → lên giọng." },
+        { "type": "hear-ipa", "say": "What time is it?", "reveal": "What time is it? ↘", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↘ xuống", "why": "Mở đầu bằng what, hỏi giờ (thông tin) → xuống giọng." },
+        { "type": "hear-ipa", "say": "Have you been to London?", "reveal": "Have you been to London? ↗", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↗ lên", "why": "Mở đầu bằng have, trả lời yes/no → lên giọng." },
+        { "type": "hear-ipa", "say": "How much is this?", "reveal": "How much is this? ↘", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↘ xuống", "why": "Mở đầu bằng how, hỏi giá (thông tin) → xuống giọng." },
+        { "type": "hear-ipa", "say": "Are you a student?", "reveal": "Are you a student? ↗", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↗ lên", "why": "Mở đầu bằng are, trả lời yes/no → lên giọng." },
+        { "type": "hear-ipa", "say": "Who is your teacher?", "reveal": "Who is your teacher? ↘", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↘ xuống", "why": "Mở đầu bằng who, hỏi thông tin → xuống giọng." },
+        { "type": "weak", "say": "Where are you from?", "say_ipa": "/ˈweər ə ju ˈfrɒm/", "sentence": ["Where ", "___", " you from?"], "options": ["are", "were"], "answer": "are", "why": "are không nhấn đọc yếu /ə/; were yếu là /wə/, có /w/." },
+        { "type": "weak", "say": "Can you help me?", "say_ipa": "/kən ju ˈhelp mi/", "sentence": ["", "___", " you help me?"], "options": ["can", "can't"], "answer": "can", "why": "can đầu câu hỏi không nhấn → /kən/; nhấn rơi vào help." }
+      ]
+    },
+    {
+      "no": 7,
+      "kind": "check",
+      "title_vi": "Kiểm tra chặng",
+      "title_en": "Unit check",
+      "minutes": 15,
+      "cards": [],
+      "items": [
+        { "type": "weak", "say": "She can speak French.", "say_ipa": "/ʃi kən ˈspiːk ˈfrentʃ/", "sentence": ["She ", "___", " speak French."], "options": ["can", "can't"], "answer": "can", "why": "Nghe /kən/ ngắn, không nhấn → can; can't sẽ có /ɑː/ dài và /t/." },
+        { "type": "weak", "count": true, "say": "a bowl of rice", "say_ipa": "/ə ˈbəʊl əv ˈraɪs/", "options": ["1", "2", "3"], "answer": "2", "why": "a /ə/ và of /əv/ đọc yếu; bowl, rice được nhấn." },
+        { "type": "word-ipa", "word": "a lot of people", "say_ipa": "/ə ˈlɒt əv ˈpiːpl/", "options": ["/ə ˈlɒt əv ˈpiːpl/", "/eɪ ˈlɒt ɒv ˈpiːpl/", "/ə ˈlɒt ɒv ˈpiːpl/"], "answer": "/ə ˈlɒt əv ˈpiːpl/", "why": "a và of không nhấn nên đọc /ə/ và /əv/." },
+        { "type": "hear-ipa", "say_ipa": "/ˌtʃek ɪt ˈaʊt/", "reveal": "check it out /ˌtʃek ɪt ˈaʊt/", "prompt": "Cụm vừa nghe là?", "options": ["check it out", "check out", "checked out"], "answer": "check it out", "why": "k nối it, t nối out: che‿ki‿tout, it ngắn nhưng vẫn có." },
+        { "type": "hear-ipa", "say_ipa": "/ˌmɔːr ən ˈmɔː/", "reveal": "more and more /ˌmɔːr ən ˈmɔː/", "prompt": "Nghe \"more and more\": giữa more và and chen âm nào?", "options": ["/j/", "/w/", "/r/"], "answer": "/r/", "why": "r cuối more hiện ra vì and bắt đầu bằng nguyên âm; more cuối thì không có /r/." },
+        { "type": "hear-ipa", "say_ipa": "/ˌdʒʌs ˈnaʊ/", "reveal": "just now /ˌdʒʌs ˈnaʊ/", "prompt": "Nghe \"just now\": âm nào bị nuốt?", "options": ["/t/", "/s/", "/dʒ/"], "answer": "/t/", "why": "/t/ kẹp giữa /s/ và /n/ nên bị bỏ: jus(t) now." },
+        { "type": "word-ipa", "word": "family", "say_ipa": "/ˈfæmli/", "options": ["/ˈfæmli/", "/ˈfeɪmli/", "/fəˈmɪli/"], "answer": "/ˈfæmli/", "why": "i giữa bị nuốt: fam(i)ly còn 2 âm tiết, nhấn âm đầu." },
+        { "type": "hear-ipa", "say": "Is it expensive?", "reveal": "Is it expensive? ↗", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↗ lên", "why": "Mở đầu bằng is, trả lời yes/no → lên giọng." },
+        { "type": "hear-ipa", "say": "When does it start?", "reveal": "When does it start? ↘", "prompt": "Cuối câu vừa nghe, giọng lên hay xuống?", "options": ["↗ lên", "↘ xuống"], "answer": "↘ xuống", "why": "Mở đầu bằng when, hỏi thông tin → xuống giọng." },
+        { "type": "say", "word": "turn it off", "ipa": "/ˌtɜːn ɪt ˈɒf/", "why": "Nối n sang it, t sang off: tur‿ni‿toff, đọc liền một hơi." }
+      ]
+    }
+  ]
+}

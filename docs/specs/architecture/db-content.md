@@ -20,7 +20,7 @@ Thuộc: [Kiến trúc](index.md). Nhóm bảng **Nội dung** trong project Sup
 | Từ vựng (S3) | `words` · `word_groups` · `word_roots` · `decks` · `deck_words` · `collocations` · `phrasal_verbs` · `ideas` |
 | Ngữ pháp, chính tả (S3) | `grammar_tiers` · `grammar_topics` · `grammar_lessons` · `grammar_exercises` · `dictation_items` |
 | Đề Viết, Nói (S4, S7) | `writing_prompts` · `speaking_prompts` · `toeic_speaking_writing_prompts` |
-| Luyện tập (S6) | `media` · `media_sentences` · `sounds` · `sound_words` · `lessons` · `samples` |
+| Luyện tập (S6) | `media` · `media_sentences` · `sounds` · `sound_words` · `pronunciation_units` · `pronunciation_steps` · `pronunciation_items` · `lessons` · `samples` |
 
 Bảng lọc theo `program` (`ielts` · `toeic`): `tests`, `decks`, `dictation_items`, `media`, `lessons`, `samples`, các bảng đề.
 
@@ -348,6 +348,16 @@ Bài nghe shadowing của thư viện chung. Bài người dùng tự tải lên
 | `word`, `ipa` | `text` | |
 | `audio_path` | `text null` | |
 | `sort_order` | `int` | 1–10 |
+
+### `pronunciation_units`, `pronunciation_steps`, `pronunciation_items` (F8)
+
+Nạp từ `content/pronunciation/units/unit-<n>.json` bằng `content/scripts/seed-pronunciation.mjs`; định dạng ở [content.md](content.md#lộ-trình-phát-âm-f8).
+
+| Bảng | Cột chính |
+| --- | --- |
+| `pronunciation_units` | `unit_no` 0–7 · `name_vi` · `name_en` |
+| `pronunciation_steps` | `unit_id` · `unit_no` · `step_no` · `code` (`s0-1`) · `kind` learn / review / check · `title_vi` · `title_en` · `minutes` · `cards jsonb` (ví dụ có `audio_path`) · `item_types` · `item_count` |
+| `pronunciation_items` | `step_id` · `step_code` · `position` · `type` (13 dạng) · `body jsonb` (cả đáp án; API bỏ đáp án trước khi gửi) · `audio_path` |
 
 ### `lessons`
 

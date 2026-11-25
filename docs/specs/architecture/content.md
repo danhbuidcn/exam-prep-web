@@ -43,3 +43,40 @@ content/raw/ (không commit) · content/seed/ (commit) · content/scripts/
 
 - Checklist đề: đúng format, mỗi đáp án có `evidence_span`, đúng cấp CEFR, nghĩa VI đúng.
 - Supabase Free: DB 500 MB, Storage 1 GB. Audio nén mono 48 kbps trước khi tải lên.
+
+## Lộ trình phát âm (F8)
+
+Spec: [F8](../sprint-6/F8-pronunciation-path.md). Mỗi chặng 1 file `content/pronunciation/units/unit-<n>.json` (n = 0–7); mẫu: [unit-0.json](../../../content/pronunciation/units/unit-0.json).
+
+```text
+unit-<n>.json → node content/scripts/check-pronunciation.mjs (luật bên dưới)
+  → scripts/gen-pronunciation-audio.sh (Kokoro bf_emma, en-gb) → content/seed/pronunciation-audio/<sha1>.mp3 (commit)
+  → node content/scripts/seed-pronunciation.mjs [--cloud] → bảng pronunciation_* + bucket audio/pronunciation/
+```
+
+| Cấp | Trường |
+| --- | --- |
+| Chặng | `unit` · `name_vi` · `name_en` · `steps[]` (6–10) |
+| Bước | `no` (1, 2, 3…) · `kind` learn / review / check · `title_vi` · `title_en` · `minutes` · `cards[]` · `items[]` |
+| Thẻ luật | `heading` · `body`? · `split`? `[[chữ, "/âm/" hoặc "-" (câm)]]` · `examples[]` `{ word, ipa, note?, say?, say_ipa? }` |
+| Câu (mọi dạng) | `type` · `why` (1 dòng "Vì sao") · `say`? (chữ để sinh audio) · `say_ipa`? (phiên âm để sinh audio, dùng khi TTS đọc chữ dễ sai: read, record, tear…) |
+
+| `type` | Trường riêng | Đáp án |
+| --- | --- | --- |
+| count | `word` `ipa` `options` | `answer` = số âm (script đếm lại từ `ipa`) |
+| group | `word` `parts` `[[chữ, âm]]` (ghép lại = `word`) | `target` = số thứ tự phần cần chạm |
+| silent | `word` `ipa` | `silent` = vị trí chữ câm (đúng khi chạm 1 trong số đó) |
+| hear-ipa | `say` `prompt` `reveal` `options` | `answer` |
+| ipa-word | `ipa` `options` hoặc `typed: true` (+ `accept`?) | `answer` |
+| word-ipa | `word` `options` (phiên âm) | `answer` |
+| pair | `say` `options` `[[từ, phiên âm]]` | `answer` = từ |
+| sort | `prompt` `bins` (âm, không có / /) `words` `[[từ, rổ]]` | rổ của từng từ |
+| context | `sentence` `[trước, từ in đậm, sau]` `options` (phiên âm) | `answer` |
+| spell | `say` `sentence` `[trước, "___", sau]` `options` | `answer` |
+| stress | `word` `syllables` (ghép lại = từ, bỏ nhãn "(…)") `ipa` | `answer` = số thứ tự âm tiết |
+| weak | `say` + `sentence` `[trước, "___", sau]` hoặc `count: true` · `options` | `answer` |
+| say | `word` `ipa` `accept`? (từ đồng âm cũng tính đạt) | máy nghe ra đúng từ |
+
+- Luật script: IPA Anh hợp lệ (44 âm + `i` `u` yếu; dấu `ˈ ˌ ː . ‿ ( )`; `ɡ` chứ không `g`); đáp án nằm trong lựa chọn; learn 2–4 thẻ; learn, check 8–10 câu; chỉ bước cuối là check (không thẻ); chặng 1–7 bước 1 là review (không thẻ, câu để trống: server lấy từ sổ lỗi chặng trước, thiếu thì lấy câu Kiểm tra chặng trước); hear-ipa, pair, spell, weak phải có audio. `--audio`: mọi audio đã sinh.
+- Id cố định: `uid("pron-unit:<n>")`, `uid("pron-step:s<n>-<no>")`, `uid("pron-item:s<n>-<no>:<thứ tự>")`. Sửa câu giữ vị trí → giữ id (sổ lỗi vẫn trỏ đúng).
+- Chữ hiển thị của nội dung (thẻ, vì sao) chỉ có tiếng Việt; tên chặng, tên bước có `_en`.
