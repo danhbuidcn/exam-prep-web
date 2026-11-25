@@ -1,6 +1,7 @@
 // Browser test + screenshots of the learning road (F11) against a running app (web on $BASE + local Supabase).
-// Creates a throwaway user, walks the road (new learner → skip placement → finish a step → next step opens) and takes
-// screenshots at 390 / 768 / 1440 × light / dark. Exit code 1 on any failed check, horizontal overflow or console error.
+// Creates a throwaway user, walks the road (new learner → skip placement → finish a step → next step opens), sentence and
+// paragraph writing from the road, the milestone check (miss → retry unit → miss again → pass), and takes screenshots at
+// 390 / 768 / 1440 × light / dark. Needs AI_PROVIDER=fake on the app for the writing feedback. Exit code 1 on any failed check, horizontal overflow or console error.
 // Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. One browser, no parallel runs.
 // Usage: node tools/road-e2e.mjs [--base http://localhost:3011] [--out docs/reviews/2026-11-19-road-f11] [--no-shots]
 import { mkdirSync } from "node:fs";
@@ -176,6 +177,161 @@ try {
       ok((await overflow(page)) <= 0, `${device}-${theme}: no horizontal overflow on the list view`);
       await shot(page, `road-05-danh-sach-${device}-${theme}`);
       await context.close();
+    }
+  }
+
+  // ---- 5. Foundation: sentence / paragraph writing opened from the road (S4 F9) ----
+  {
+    await rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ road_start_unit: 3 }) });
+    let road = await api("GET", "/ielts/road");
+    ok(road.current.key === "3", `start unit 3: foundation (${road.current.key})`);
+    for (const item of road.current.steps[0].items.filter((i) => !i.done)) await api("POST", `/ielts/road/items/${item.id}/done`);
+    road = await api("GET", "/ielts/road");
+    const short = road.current.steps.flatMap((s) => s.items).find((i) => i.kind === "writing_sentence" && i.href);
+    ok(Boolean(short) && /\/ielts\/writing\/short\?mode=sentence&unit=3&from=road&node=u3s2i3/.test(short.href), `step 2 links sentence writing (${short?.href})`);
+    const SENTENCES = "Last weekend I go to the beach with my family. She help her mother at home every day. In the evening we watched a long film at home.";
+    const PARAGRAPH =
+      "The person who I admire most is my aunt Lan, a nurse in Hanoi. She works in a hospital which is always busy, and she always help her patients with a smile. " +
+      "Last year, when my grandfather was ill, she stayed with him every night after work. She even cooked his favourite soup and read the newspaper to him. " +
+      "She also teaches me how to stay calm when things go wrong at school or at home. I admire her because she is kind, patient and hard-working.";
+    for (const [device] of Object.entries(devices)) {
+      for (const theme of ["light", "dark"]) {
+        const tag = `${device}-${theme}`;
+        const { context, page } = await open(device, theme);
+        await page.goto(`${base}${short.href}`);
+        await page.waitForSelector("[data-testid=sw-text]");
+        ok((await page.locator("header button[aria-label='Lộ trình']").count()) === 1, `${tag}: short writing exits to "Lộ trình"`);
+        ok(await page.locator("[data-testid=sw-submit]").isDisabled(), `${tag}: submit is off while empty`);
+        ok((await overflow(page)) <= 0, `${tag}: no overflow on sentence writing`);
+        await shot(page, `sw-01-viet-cau-trong-${tag}`);
+        await page.fill("[data-testid=sw-text]", SENTENCES.split(". ").slice(0, 2).join(". ") + ".");
+        ok((await page.locator("[data-testid=sw-count]").innerText()).includes("2/3"), `${tag}: counts 2/3 sentences`);
+        await shot(page, `sw-02-viet-cau-dang-go-${tag}`);
+        await page.fill("[data-testid=sw-text]", SENTENCES);
+        await page.locator("[data-testid=sw-submit]").click();
+        await page.waitForSelector("[data-testid=sw-sentences]", { timeout: 30000 });
+        await page.waitForSelector("[data-testid=road-finish] a", { timeout: 15000 });
+        ok((await page.locator("[data-testid=sw-sentences] > li").count()) === 3, `${tag}: one comment per sentence`);
+        ok((await page.locator("[data-testid=sw-sentences] del").count()) >= 1, `${tag}: a mistake is struck through`);
+        ok((await overflow(page)) <= 0, `${tag}: no overflow on the result`);
+        await shot(page, `sw-03-viet-cau-ket-qua-${tag}`);
+        await page.goto(`${base}/ielts/writing/short?mode=paragraph&unit=9`);
+        await page.waitForSelector("[data-testid=sw-text]");
+        await page.fill("[data-testid=sw-text]", PARAGRAPH.split(". ").slice(0, 3).join(". ") + ".");
+        await shot(page, `sw-04-viet-doan-dang-go-${tag}`);
+        await page.fill("[data-testid=sw-text]", PARAGRAPH);
+        await page.locator("[data-testid=sw-submit]").click();
+        await page.waitForSelector("[data-testid=sw-sentences]", { timeout: 30000 });
+        ok((await page.getByText(/Cấu trúc đoạn/).count()) >= 1, `${tag}: paragraph result has the structure card`);
+        ok((await overflow(page)) <= 0, `${tag}: no overflow on the paragraph result`);
+        await shot(page, `sw-05-viet-doan-ket-qua-${tag}`);
+        await context.close();
+      }
+    }
+  }
+
+  // ---- 6. Milestone check: trophy, exam-mode test, miss → retry unit, miss again → ideas, pass → next milestone ----
+  {
+    await rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ road_start_unit: 12, target_overall: 7 }) });
+    const finishUnit = async (key) => {
+      for (let guard = 0; guard < 12; guard++) {
+        const unit = await api("GET", `/ielts/road/units/${key}`);
+        const step = unit.steps.find((s) => s.state === "current");
+        const open = step ? step.items.filter((i) => !i.done && i.kind !== "milestone_check") : [];
+        if (!open.length) return;
+        for (const item of open) await api("POST", `/ielts/road/items/${item.id}/done`);
+      }
+    };
+    const finishExam = () => rest("/rest/v1/attempts", { method: "POST", body: JSON.stringify({ user_id: userId, program: "ielts", mode: "exam", status: "submitted", submitted_at: new Date(Date.now() + 1000).toISOString() }) });
+    await finishUnit("12");
+    const road = await api("GET", "/ielts/road");
+    const trophy = road.current.steps.at(-1);
+    ok(trophy.type === "milestone" && trophy.state === "current", "unit 12 done: the trophy is the current step");
+
+    for (const [device] of Object.entries(devices)) {
+      for (const theme of ["light", "dark"]) {
+        const tag = `${device}-${theme}`;
+        const { context, page } = await open(device, theme);
+        await page.goto(`${base}/ielts/plan`);
+        await page.waitForSelector(`[data-testid=step-${trophy.no}]`);
+        await page.waitForTimeout(400);
+        ok((await overflow(page)) <= 0, `${tag}: no overflow with the trophy`);
+        await shot(page, `ms-01-cup-sang-${tag}`);
+        if (device !== "desktop") await page.locator(`[data-testid=step-${trophy.no}]`).click();
+        await page.waitForSelector("[data-testid=milestone-conds]");
+        ok((await page.locator("[data-testid=milestone-conds] li").count()) === 3, `${tag}: the trophy card lists the 3 conditions`);
+        await shot(page, `ms-02-the-cup-${tag}`);
+        await page.goto(`${base}/ielts/plan/milestone/1`);
+        await page.waitForSelector("[data-testid=milestone-exam]");
+        ok((await page.locator("[data-testid=milestone-exam]").getAttribute("href")) === "/ielts/exam", `${tag}: "Làm đề Chế độ thi" goes to exam mode`);
+        ok((await overflow(page)) <= 0, `${tag}: no overflow on the milestone page`);
+        await shot(page, `ms-03-truoc-de-thi-${tag}`);
+        await context.close();
+      }
+    }
+
+    // Miss: the words are short → a retry unit after unit 12.
+    await finishExam();
+    const grade = async (name, expect) => {
+      const { context, page } = await open("desktop", "light");
+      await page.goto(`${base}/ielts/plan/milestone/1`);
+      await page.locator("[data-testid=milestone-grade]").click();
+      await page.waitForSelector(`[data-testid=${expect}]`, { timeout: 30000 });
+      ok(true, `graded: ${expect}`);
+      await shot(page, `${name}-desktop-light`);
+      await page.goto(`${base}/ielts/plan`);
+      await page.waitForSelector("[data-testid=milestone-card]");
+      ok(true, "back on the road: the result card shows once");
+      await shot(page, `${name}-duong-desktop-light`);
+      await context.close();
+    };
+    await grade("ms-04-chua-dat", "milestone-retry");
+    let map = await api("GET", "/ielts/road");
+    ok(map.current.key === "m1r1" && map.header.retrying, `the road moved to the retry unit (${map.current.key})`);
+    for (const [device] of Object.entries(devices)) {
+      for (const theme of ["light", "dark"]) {
+        const tag = `${device}-${theme}`;
+        const { context, page } = await open(device, theme);
+        await page.goto(`${base}/ielts/plan/milestone/1`);
+        await page.waitForSelector("[data-testid=milestone-retry]");
+        ok((await overflow(page)) <= 0, `${tag}: no overflow on the missed result`);
+        await shot(page, `ms-05-ket-qua-chua-dat-${tag}`);
+        await page.goto(`${base}/ielts/plan`);
+        await page.waitForSelector("[data-testid=unit-banner]");
+        ok((await page.locator("[data-testid=unit-banner]").innerText()).includes("Chặng Ôn luyện"), `${tag}: the banner names the retry unit`);
+        await shot(page, `ms-06-chang-on-luyen-${tag}`);
+        await page.locator("[data-testid=unit-banner]").click();
+        await page.waitForSelector("[data-unit='m1r1']");
+        await shot(page, `ms-07-danh-sach-co-on-luyen-${tag}`);
+        await page.locator("[data-unit='12']").click();
+        await page.waitForSelector(`[data-testid=step-${trophy.no}].retry`);
+        ok(true, `${tag}: the old trophy waits for the retake`);
+        await shot(page, `ms-08-cup-lam-lai-${tag}`);
+        await context.close();
+      }
+    }
+
+    // Miss again → ideas card; then meet the 3 conditions and pass.
+    await finishUnit("m1r1");
+    await finishExam();
+    await grade("ms-09-chua-dat-lan-2", "milestone-suggest");
+    await finishUnit("m1r2");
+    await rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ current_band: 6 }) });
+    const words = await (await rest("/rest/v1/user_words", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(Array.from({ length: 2500 }, (_, i) => ({ user_id: userId, custom_text: `e2e-word-${i}`, source: "manual" }))) })).json();
+    await rest("/rest/v1/srs_cards", { method: "POST", body: JSON.stringify(words.map((w) => ({ user_id: userId, user_word_id: w.id, direction: "recognition", state: "review" }))) });
+    await finishExam();
+    await grade("ms-10-dat", "milestone-next");
+    map = await api("GET", "/ielts/road");
+    ok(map.current.key === "13" && map.header.milestone === 2, `passed: the road opens unit 13 of milestone 2 (${map.current.key})`);
+    for (const [device] of Object.entries(devices)) {
+      for (const theme of ["light", "dark"]) {
+        const { context, page } = await open(device, theme);
+        await page.goto(`${base}/ielts/plan/milestone/1`);
+        await page.waitForSelector("[data-testid=milestone-next]");
+        ok((await overflow(page)) <= 0, `${device}-${theme}: no overflow on the passed result`);
+        await shot(page, `ms-11-ket-qua-dat-${device}-${theme}`);
+        await context.close();
+      }
     }
   }
 } finally {
