@@ -59,7 +59,8 @@ Phụ thuộc: Code F8
 - [x] `unit-1.json`, `unit-2.json`, `unit-3.json`; `node content/scripts/check-pronunciation.mjs` xanh; test core (`pronunciation.test.ts`: mọi câu tự chấm đúng) xanh
   - Kết quả: [unit-1](../content/pronunciation/units/unit-1.json) 9 bước / 71 câu, [unit-2](../content/pronunciation/units/unit-2.json) 10 bước / 83 câu, [unit-3](../content/pronunciation/units/unit-3.json) 6 bước / 47 câu; check 0 lỗi; core 16/16.
 - [ ] Audio: `scripts/gen-pronunciation-audio.sh` → mp3 mới; `check-pronunciation.mjs --audio` xanh; nghe thử vài file (kiểm độ dài / phiên âm)
-- [ ] Seed local `node content/scripts/seed-pronunciation.mjs` chạy được; API trả bước chặng 1–3
+- [x] Seed local `node content/scripts/seed-pronunciation.mjs` chạy được; API trả bước chặng 1–3
+  - Kết quả: seed local `8 units · 60 steps · 498 items · 589 audio uploaded, 0 missing`; test API tạm (đã xoá) gọi `GET /ielts/pronunciation/steps/s1-1…s3-6` → 25/25 bước trả 200, `kind` khớp file; core 16/16.
 - [ ] Viết nội dung + audio chặng 1 (Đọc IPA, 44 âm dễ → khó với người Việt), 2 (cặp âm dễ nhầm, âm cuối, cụm phụ âm), 3 (đuôi -s/-es, -ed) theo định dạng của chặng 0; script kiểm tra xanh; seed local chạy được
 
 ## Mục: Nội dung chặng 4–7
