@@ -78,6 +78,8 @@ Phụ thuộc: Code F8
 - [x] Sinh audio Kokoro, `check-pronunciation.mjs --audio` xanh
   - Kết quả: mp3 chặng 4–7 đã sinh trước khi tạm dừng (vào main ở commit `7a2264f`); `check-pronunciation.mjs --audio` → `8 units, 498 items, 0 problems`; 589 file, không file nào < 2 KB. Chặng 4–7 dùng 352 clip (170 từ phiên âm).
 - [ ] Nghe kiểm: faster-whisper small (model đã có ở `~/.cache/huggingface`) chép lại audio chặng 4 + câu chặng 5, 7
-- [ ] Seed local + test core/web phát âm
+- [x] Seed local + test core/web phát âm
+  - Kết quả: `seed-pronunciation.mjs` → `8 units · 60 steps · 498 items · 589 audio uploaded, 0 missing`; DB nội dung: chặng 4/5/6/7 = 7 bước, 60/59/60/60 câu. Test core phát âm 16/16 (mọi câu tự chấm đúng, gồm chặng 4–7), web `components/pronunciation` 5/5, API int 6/6; API trả `s4-2…s7-2` (thẻ + 10 câu), chặng 4–7 `available`, 7 bước.
+  - Môi trường: API đọc bảng nội dung ở DB web (54421) nhưng seed ghi vào DB nội dung (54431), và DB web local thiếu 3 bảng `pronunciation_*` (lỗi có sẵn, API int 5/6 đỏ). Đã chạy migration `20261120110001` bằng psql vào DB web + chép dữ liệu từ DB nội dung (`pg_dump --data-only`); không sửa code.
 
 ## Kết quả
