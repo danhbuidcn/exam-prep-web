@@ -24,7 +24,7 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - [x] roots-2-01: fus · geo · gest · grat · greg · her (41 từ) — `validate.mjs roots-2-01` 0 lỗi 0 cảnh báo
   - [x] roots-2-02: hydr · jud · junct · lab · later · lect (40 từ) — `validate.mjs roots-2-02` 0 lỗi 0 cảnh báo
   - [x] roots-2-03: lev · lit · loc · luc · magn · mater (44 từ) — mục từ có sẵn từ phiên trước (sửa ielts_tip của major, định nghĩa magnifying); viết 6 nhóm; `validate.mjs roots-2-03` 0 lỗi 0 cảnh báo
-  - [ ] roots-2-04: medi · mens · ment · min · mut · nav (40 từ)
+  - [x] roots-2-04: medi · mens · ment · min · mut · nav (40 từ) — `validate.mjs roots-2-04` 0 lỗi 0 cảnh báo; tự sửa IPA Wiktionary sai (symmetry, navigator, commuter UK)
   - [ ] roots-2-05: neg · nomin · numer · oper · or · ord (43 từ)
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
