@@ -22,6 +22,15 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - KQ: validator đòi mọi từ nhóm gốc có phần gốc trùng `forms`. 8 từ không khớp: thêm cách viết vào spec `roots.txt` + `plan-full.jsonl` (giống worker roots-2): capit +chief, cord +cour, cred +creed, curr +cur, don +dot, fid +faith. `skilful` không cùng gốc art → thay bằng `art:noun` (chưa ở nhóm nào). Chia 5 lô: 01 aud…bio (7 nhóm/47 từ), 02 cap…clud (6/42), 03 cogn…curr (6/42), 04 dem…fid (6/41), 05 fin…frag (5/38). Brief IPA: `content/vocab/batches/roots-1-0N.md`.
 - [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-1-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
   - [x] roots-1-01 (7 nhóm, 47 từ, validate 0 lỗi) · [x] roots-1-02 (6 nhóm, 42 từ, 0 lỗi) · [x] roots-1-03 (6 nhóm, 42 từ, 0 lỗi) · [x] roots-1-04 (6 nhóm, 41 từ, 0 lỗi) · [x] roots-1-05 (5 nhóm, 38 từ, 0 lỗi)
-- [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
+- [x] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
+  - KQ: đọc 21/210 mục (mẫu ngẫu nhiên, đủ 5 lô) + rà các nhóm. Sửa 2 mục: `incognito` (ví dụ "in incognito" không tự nhiên → "kept her incognito", sửa cả đoạn văn nhóm cogn), `fragile` (lỗi thường gặp viết lại: fragility ↔ fragile). Còn lại đúng nghĩa, IPA, parts.
+- [x] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
+  - KQ: `validate.mjs roots-1-01 … roots-1-05`: 210 entries, 30 groups, 0 lỗi, 0 cảnh báo. Toàn bộ: 13 lỗi, đều ở lô worker khác đang viết (cov-4-16, cov-5-05, roots-2-03, roots-3-02); không lỗi/cảnh báo nào của roots-1.
 ## Kết quả
+- **Đã viết**: 30 nhóm gốc · 210 từ của 30 gốc (aud … frag), 5 lô `content/seed/vocab/{entries,groups}/roots-1-0[1-5].jsonl`; mỗi gốc 1 nhóm `part: "1/1"` (gốc nào cũng ≤ 8 từ nên không phải chia). Mọi từ có `parts` (phần gốc khớp `forms`) + `why_vi`; mỗi nhóm có bài "Đoán nghĩa từ cấu tạo" (riêng claim dùng "Đổi dạng từ" vì đã có trong `recall`/`fill`).
+- **Quyết định**:
+  - Dòng gốc giữ nguyên trong `plan-full.jsonl` (không tạo `roots/roots-1.jsonl` riêng) để tránh trùng id; chỉ bổ sung cách viết gốc (bước 1).
+  - `fortunate` (Latin fortuna = vận may) không cùng gốc fortis: giữ trong nhóm fort theo plan nhưng ghi `memo_vi` "chỉ là mẹo nhớ", bài `recall` hỏi đúng điểm này. `antidote` (Hy Lạp didonai) và nghĩa "dành cho" của `accord` cũng ghi `memo_vi`.
+  - IPA kiểu nhà: validator đòi ː cho u trước nguyên âm → `influential` /ˌɪnfluːˈenʃəl/, `fluctuate` /ˈflʌktʃuːeɪt/.
+- **Còn lại / thấy lỗi (không sửa vì ngoài phạm vi)**:
+  - `check-plan.mjs plan-v3.md` báo 209 lỗi "already in written" cho roots-1 (và tương tự các phần khác): script coi nhóm đã viết đúng slug của plan là trùng. Cần script bỏ qua nhóm written cùng slug. 209 (không phải 210) vì plan-v3 vẫn ghi `skilful`, nhóm art đã thay bằng `art:noun` (bước 1) → nên sửa dòng art trong plan-v3.
