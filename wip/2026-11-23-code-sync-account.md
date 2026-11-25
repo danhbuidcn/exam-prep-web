@@ -1,4 +1,5 @@
 # Code đồng bộ: khảo sát → Đường học, mục tiêu ngày, Cài đặt
+Nhánh: .
 
 Read /home/thuongbv/.claude-personal/plugins/cache/pstack-claude/pstack/0.9.151/skills/poteto-mode/worker.md before anything else (bộ pstack, owner yêu cầu 2026-11-23).
 

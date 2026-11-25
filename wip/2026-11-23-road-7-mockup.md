@@ -1,6 +1,6 @@
 # Lộ trình 0 → 7.0: giao diện tối giản trong mockup
 
-Nhánh: road/seven
+Nhánh: .
 Phụ thuộc: 2026-11-23-road-7-curriculum.md, 2026-11-23-vocab-full-verify.md
 
 ## Input

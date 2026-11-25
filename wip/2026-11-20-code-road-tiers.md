@@ -1,4 +1,5 @@
 # Code Đường học theo tầng (nghiên cứu 0 → 7.0) + Viết câu/đoạn + Kiểm tra mốc 3 điều kiện
+Nhánh: .
 
 Read /home/thuongbv/.claude-personal/plugins/cache/pstack-claude/pstack/0.9.151/skills/poteto-mode/worker.md before anything else (bộ pstack, owner yêu cầu 2026-11-23).
 

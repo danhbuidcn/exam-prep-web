@@ -1,6 +1,6 @@
 # Lộ trình 0 → 7.0 theo từng ngày (nội dung)
 
-Nhánh: content/vocab-full
+Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-scope.md
 Model: opus — thiết kế giáo trình từng ngày, các worker mockup/code làm theo
 

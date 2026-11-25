@@ -1,6 +1,6 @@
 # Từ vựng đầy đủ (phủ từ còn thiếu, phần 2/5)
 
-Nhánh: content/vocab-full
+Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-scope.md
 
 ## Input

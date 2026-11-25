@@ -1,6 +1,6 @@
 # Từ vựng đầy đủ để đạt IELTS 7.0 (0/N): chốt phạm vi + danh sách gốc từ đầy đủ
 
-Nhánh: content/vocab-full
+Nhánh: .
 Model: opus — thiết kế phạm vi và bảng gốc từ, các worker nội dung sau làm theo kết quả này
 
 ## Input

@@ -1,4 +1,5 @@
 # Code Lộ trình phát âm F8 + nội dung 8 chặng
+Nhánh: .
 
 Trạng thái: 🔄 chạy bằng coord-run (owner ok 2026-11-20: "worker 2 xong thì làm code luôn")
 
