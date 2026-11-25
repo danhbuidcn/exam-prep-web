@@ -6,6 +6,11 @@ Phụ thuộc: 2026-11-23-vocab-full-scope.md
 ## Input
 Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ để đạt 7.0". Plan này viết nội dung cho **phần `roots-3`** trong `content/seed/vocab/roots/plan-full.jsonl` (do worker scope tạo).
 
+## Phạm vi đã chốt (từ worker scope)
+- **30 nhóm gốc · 210 từ**, của 43 gốc trong `plan-full.jsonl` (các dòng có `"part": "roots-3"`); danh sách nhóm: phần `roots-3` của [plan-v3](../content/vocab/batches/plan-v3.md). Ước lượng ≈ 5 lô × 50 từ.
+- Dòng gốc đã viết sẵn trong `plan-full.jsonl` (nghĩa, từ nguyên, bảng từ, tiền tố/hậu tố): **không viết lại dòng gốc**; chỉ viết nhóm + mục từ. 28 dòng `kind: suffix` của phần này là bảng tham khảo (không có nhóm), không cần viết gì.
+- `check-plan.mjs content/vocab/batches/plan-v3.md` xanh; không từ nào trùng nhóm khác.
+
 ## Context
 - Đọc [word-groups-format.md](../content/seed/vocab/word-groups-format.md) và 10 nhóm mẫu `content/seed/vocab/*/pilot-*.jsonl` (mẫu -pend-/-pens-). Mỗi gốc: dòng trong `roots/roots-3.jsonl` (nghĩa gốc, dạng đổi, từ nguyên ghi rõ phần chỉ là mẹo nhớ, bảng tiền tố/hậu tố đi kèm) + các nhóm `type: root` (6–8 từ/nhóm; gốc > 8 từ chia nhiều nhóm) trong `groups/roots-3-NN.jsonl`, `entries/roots-3-NN.jsonl`.
 - Mọi từ trong nhóm gốc: `parts` + `why_vi` đủ, phần gốc trùng 1 trong `forms` của gốc; bài luyện có "đoán nghĩa từ cấu tạo".
@@ -13,7 +18,9 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
 ## Plan
-- [ ] Đọc phần `roots-3` của plan-full, định dạng, lô mẫu
+- [x] Đọc phần `roots-3` của plan-full, định dạng, lô mẫu
+  - Kết quả: 30 nhóm/210 từ, dòng gốc đã có trong `plan-full.jsonl` (không cần `roots/roots-3.jsonl`). `validate.mjs` bắt **mọi** từ của nhóm gốc có phần gốc nằm trong `forms`; 10 từ không viết được: appease, prior, priority, saint, assault, execute, spouse, contagious, orient, orientation → thêm dạng chữ (đúng từ nguyên) vào `forms` của 8 gốc trong `plan-full.jsonl` + `spec/roots.txt`: orig+`ori`, pac+`peas`, prim+`pri`, sacr+`saint`, sult+`sault`, sequ+`ecut`, spons+`spous`, tact+`tag` (commit 467ce6c; không chạy lại `build-plan-full.mjs` vì nó viết lại plan-v3).
+  - Chia lô: 01 = nhóm 1–6 (43 từ) · 02 = 7–12 (42) · 03 = 13–19 (48) · 04 = 20–25 (39) · 05 = 26–30 (38).
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-3-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả

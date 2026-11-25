@@ -1,7 +1,7 @@
 # Từ vựng đầy đủ (kiểm tra tổng + nạp vào mockup)
 
 Nhánh: content/vocab-full
-Phụ thuộc: 2026-11-23-vocab-full-roots-1.md, 2026-11-23-vocab-full-roots-2.md, 2026-11-23-vocab-full-roots-3.md, 2026-11-23-vocab-full-roots-4.md, 2026-11-23-vocab-full-cov-1.md, 2026-11-23-vocab-full-cov-2.md, 2026-11-23-vocab-full-cov-3.md, 2026-11-23-vocab-full-cov-4.md
+Phụ thuộc: 2026-11-23-vocab-full-roots-1.md, 2026-11-23-vocab-full-roots-2.md, 2026-11-23-vocab-full-roots-3.md, 2026-11-23-vocab-full-roots-4.md, 2026-11-23-vocab-full-cov-1.md, 2026-11-23-vocab-full-cov-2.md, 2026-11-23-vocab-full-cov-3.md, 2026-11-23-vocab-full-cov-4.md, 2026-11-23-vocab-full-cov-5.md
 
 ## Input
 Owner (2026-11-23): từ vựng đầy đủ để đạt 7.0. Worker khác tài khoản với người viết, review toàn bộ.

@@ -26,3 +26,21 @@ Owner (2026-11-23): "lên lộ trình đạt 7.0, viết rõ ràng từng step t
 - [ ] Viết `content/road/validate.mjs`: mọi `ref` tồn tại (bao gồm slug trong plan-v3), mỗi ngày tổng phút ≤ 45 (±5), không ngày nào không có mục bắt buộc, mỗi kỹ năng (Đọc/Nghe/Viết/Nói) xuất hiện đều từ tầng Định dạng, từ mới không dạy trước từ nền tảng của nó; chạy xanh
 - [ ] Sinh bản đọc được `docs/specs/sprint-5/road-7-0-by-day.md` (bảng Ngày · Việc phải xong · Phút; gộp theo tuần/chặng) để owner đọc; commit
 ## Kết quả
+
+### Đã làm
+- Đường 0 → 7.0 = **364 ngày**: 36 chặng × 10 bước + 4 ngày Kiểm tra mốc. Mỗi ngày ≤ 3 mục, 44–50 phút; mục 1 bắt buộc. Dữ liệu [curriculum.json](../content/road/curriculum.json), bản đọc [road-7-0-by-day.md](../docs/specs/sprint-5/road-7-0-by-day.md), cấu trúc trong [F11](../docs/specs/sprint-5/F11-road.md#nội-dung-theo-tầng) (thêm mục "Cần sửa code 2026-11-23").
+- Công cụ chạy lại được: `node content/road/build.mjs && node content/road/render.mjs && node content/road/validate.mjs`; test `node --test content/road/*.test.mjs` (9/9).
+
+### Quyết định tự chọn
+- **36 chặng thay 46**: 360 ngày học như đề xuất; giữ "1 chặng = 10 bước" của owner (8 học + Ôn tập + Kiểm tra ≈ tỉ lệ 6 học + 1 ôn/tuần). Tiền IELTS 4 chặng vì Phát âm F8 chặng 0–3 có đúng 32 bước = 32 ngày học, cộng đủ 28 bài ngữ pháp A1–A2. Định dạng 12 chặng: gộp 4 dạng nhỏ (Nghe hoàn thành câu + bảng; Đọc bảng/sơ đồ + trả lời ngắn), bỏ 2 chặng trộn (Ôn tập/Kiểm tra mỗi chặng đã trộn). Kiểm tra mốc giữ là nút thứ 11 (1 ngày thi thử 165 phút, không theo luật 45 phút) → 364 ngày.
+- **Mục bắt buộc mở Bước sau** (thay "xong hết mục"): theo yêu cầu "xong 1 mục là đạt chuỗi", mục bổ sung không khoá. Mục bắt buộc xoay vòng qua mọi kỹ năng nên bỏ mục bổ sung vẫn học đủ 4 kỹ năng.
+- **Số từ mốc hạ** 2.500/4.000/5.000/6.000 → 1.100/2.300/2.700/3.100 (85% số từ đã dạy tới 10 ngày trước mốc). 45 phút/ngày chỉ đủ 1–2 nhóm từ/ngày = 512/1.042 nhóm (3.835/7.588 từ). Nguồn nghiên cứu tính cả ~1.300 từ A1 và từ chức năng không có thẻ trong app → tổng ≈ 5.100 từ, vẫn khớp mức "5.000–6.000 cho 6.5". Nhóm được chọn theo giá trị: nhóm lõi plan-v2/pilot, gốc từ (owner: kiểu nhóm chính), từ nối, cụm động từ, mật độ từ AWL/đề thật.
+- **Từ gốc trước từ phái sinh**: luật 1 tiền tố/hậu tố (`basesOf`); nhóm chứa từ phái sinh đợi nhóm chứa từ gốc (người mới giữ cấp A2). 2 cặp nhóm cần nhau (`a2-society-crime` ↔ `b1-society-legal-terms`, `b1-health-hospital` ↔ `c1-general-root-oper-all`) dạy cùng ngày.
+- Bài chưa có (ngữ pháp 0 bài, nghe/đọc theo cấp, dạng đề hết câu) vẫn trỏ tới id thật ở mức chủ điểm/mức/dạng; app chọn bài khi có. Liệt kê ở mục "Nội dung còn thiếu" của bản đọc.
+
+### Còn lại
+- **Nội dung thiếu** (số liệu trong bản đọc): 16 chủ điểm ngữ pháp chưa có bài (35 ngày), nghe/đọc theo cấp chưa có bài (24 ngày), 12 bài học dạng đề + ngân hàng câu (37 ngày), 60 bước F8, Viết Task 2 chỉ 9 đề cho 42 lần (dùng lại ~4,7 lần), Task 1 7 đề cho 22 lần, 5 đề Nghe/Đọc cho 103 lần dùng.
+- **Rủi ro giờ học**: 364 ngày × 45 phút ≈ 270 giờ, nghiên cứu nói 7.0 cần ~700–800 giờ từ số 0. 45 phút là mức tối thiểu; người học cần thêm tab Từ vựng/luyện tự do, hoặc app thêm mục khi chọn > 45 phút/ngày (chưa làm).
+- **Chạy lại khi nội dung đổi**: worker chia lại `cov-3..5` đổi slug → `validate.mjs` báo lỗi ref → chạy lại build + render, cập nhật bảng số từ mốc trong F11.
+- **Code** (worker sau): `curriculum.ts` đọc `curriculum.json`, luật mục bắt buộc, các việc mới (xem F11 "Cần sửa code 2026-11-23"). Mockup đường học/danh sách tuần vẫn vẽ 46 chặng.
+- Test có sẵn `check-plan.test.mjs` "plan-v3 reuses no word of plan-v2 or of a written group" đỏ do nhóm gốc đã viết của worker roots (không phải thay đổi này).

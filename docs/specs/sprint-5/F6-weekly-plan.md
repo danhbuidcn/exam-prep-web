@@ -20,7 +20,7 @@ Thuộc: [Sprint 5](index.md). Route: `/ielts/plan`, dạng danh sách theo ngà
 - Tuần 1 = tuần chứa ngày xong khảo sát (lưu `plan_start_date`, thứ Hai).
 - Có ngày thi → tổng tuần = số tuần tới ngày thi (≥ 4), chia 4 : 5 : 3 : 3. 2 Chủ nhật trước ngày thi = thi thử đủ 4 kỹ năng.
 - Mục tiêu khác 7.0 → mốc 4 = mục tiêu; mốc 1–3 không vượt mục tiêu; mốc trùng thì gộp.
-- **Kiểm tra mốc:** CN tuần cuối mốc, 1 đề đủ 4 kỹ năng ở Chế độ thi. Đạt khi đủ 3 điều kiện ở [F11 Kiểm tra mốc](F11-road.md#kiểm-tra-mốc-cúp-sau-chặng-12-28-37-46) (band tổng, từng kỹ năng, số từ đã thuộc) → sang mốc sau.
+- **Kiểm tra mốc:** CN tuần cuối mốc, 1 đề đủ 4 kỹ năng ở Chế độ thi. Đạt khi đủ 3 điều kiện ở [F11 Kiểm tra mốc](F11-road.md#kiểm-tra-mốc-cúp-sau-chặng-14-26-31-36) (band tổng, từng kỹ năng, số từ đã thuộc) → sang mốc sau.
 - **Chưa đạt / không làm** → mốc +4 tuần, mốc sau lùi theo (`milestone_ext`). 4 tuần đó dồn vào điều kiện thiếu: kỹ năng thấp nhất (đổi 3 việc) hoặc từ vựng (thêm 10 từ mới/ngày). Kéo dài lần 2 → gợi ý "Tăng phút/ngày, hạ mục tiêu hoặc dời ngày thi". Lùi quá ngày thi → cảnh báo, không ép.
 
 ### Mẫu tuần theo tầng (phút, B = 120, theo thứ tự ưu tiên)

@@ -1,0 +1,110 @@
+batch	slug	topic	title_en	title_vi	words
+cov-2-01	b1-general-shock-and-fear	general	Shock and fear	Sốc và sợ hãi	shocked:adjective, shocking:adjective, scare:verb, scared:adjective, scary:adjective, fright:noun, horrify:verb, horrible:adjective
+cov-2-01	b1-general-amazement	general	Amazement	Kinh ngạc	stun:verb, daze:noun, overwhelm:verb, overwhelming:adjective, surprisingly:adverb, suddenly:adverb, fascinate:verb, remarkable:adjective
+cov-2-01	b1-general-joy-and-delight	general	Joy and delight	Niềm vui	delight:noun, delightful:adjective, ecstasy:noun, overjoyed:adjective, cheerful:adjective, enjoyable:adjective, enjoyment:noun, excitement:noun
+cov-2-01	b1-general-disappointment	general	Disappointment and frustration	Thất vọng	disappoint:verb, disappointment:noun, frustration:noun, failure:noun, desperate:adjective, bitter:adjective
+cov-2-01	b1-general-embarrassment-and-shame	general	Embarrassment and shame	Xấu hổ	embarrass:verb, embarrassment:noun, shame:noun, shameful:adjective, blush:noun, improper:adjective, offensive:adjective, rudely:adverb
+cov-2-01	b1-general-courage-and-daring	general	Courage and daring	Can đảm và táo bạo	bold:adjective, boldly:adverb, dare:verb, dangerously:adverb, encouraging:adjective, firmly:adverb
+cov-2-01	b1-family-weddings-and-funerals	family	Weddings and funerals	Đám cưới và đám tang	groom:noun, mourn:verb, remembrance:noun, fallen:adjective, bow:noun, handkerchief:noun
+cov-2-02	b1-general-eagerness	general	Eagerness and enthusiasm	Háo hức và nhiệt tình	eager:adjective, eagerness:noun, excitedly:adverb, enthusiast:noun, earnest:adjective, feverishly:adverb, desire:noun, hope:verb
+cov-2-02	b1-general-interesting-or-boring	general	Interesting or boring	Thú vị hay nhàm chán	interest:verb, bore:verb, dull:adjective, please:verb, favorable:adjective, positively:adverb, memorable:adjective, fancy:verb
+cov-2-02	b1-general-dislike-and-annoyance	general	Dislike and annoyance	Ghét và khó chịu	hate:noun, hatred:noun, dislike:verb, irritate:verb, bother:noun, fuss:noun, tease:noun
+cov-2-02	b1-health-rest-and-calm	health	Rest and calm	Nghỉ ngơi và bình tĩnh	calm:adjective, calmness:noun, soothe:verb, relaxing:adjective, rest:noun, doze:noun, healing:adjective, pause:noun
+cov-2-02	b1-health-help-and-support	health	Help and support	Giúp đỡ và hỗ trợ	support:verb, counseling:noun, dependent:adjective, behalf:noun, companion:noun, concerned:adjective, hardship:noun
+cov-2-02	b1-society-describing-people	society	Describing people	Miêu tả con người	male:adjective, middle-aged:adjective, sex:noun, gay:adjective, lean:adjective, naked:adjective
+cov-2-02	b1-general-jokes-and-humour	general	Jokes and humour	Đùa và hài hước	humor:noun, humorous:adjective, joke:verb, kid:verb, mischief:noun, entertainer:noun
+cov-2-03	b1-family-love-and-affection	family	Love and affection	Tình yêu thương	beloved:adjective, cherish:verb, fond:adjective, fondness:noun, lovingly:adverb, kiss:verb, hearted:adjective, dating:noun
+cov-2-03	b1-society-kindness-and-manners	society	Kindness and good manners	Tử tế và lịch sự	kindly:adverb, kindness:noun, friendliness:noun, politely:adverb, supportive:adjective, smile:verb, nod:noun
+cov-2-03	b1-society-meeting-people	society	Meeting people	Gặp gỡ mọi người	face to face:adverb, face-to-face:adjective, encounter:noun, handshake:noun, latecomer:noun, presence:noun, exit:verb, present:adjective
+cov-2-03	b1-general-thinking-and-reasoning	general	Thinking and reasoning	Suy nghĩ và lập luận	rational:adjective, common sense:noun, consideration:noun, regard:verb, reality:noun, conscious:adjective
+cov-2-03	b1-general-plans-and-intentions	general	Plans and intentions	Kế hoạch và ý định	intention:noun, intentionally:adverb, involuntarily:adverb, plan:verb, promise:verb, ensure:verb, dedicate:verb
+cov-2-03	b1-general-certainty-and-probability	general	Certainty and probability	Chắc chắn và khả năng	certainty:noun, definitely:adverb, surely:adverb, bound:adjective, probability:noun, possibility:noun, positive:adjective, forecast:noun
+cov-2-03	b1-society-war-and-weapons	society	War and weapons	Chiến tranh và vũ khí	bomb:verb, bullet:noun, sword:noun, explosion:noun, defense:noun, general:noun
+cov-2-04	b1-society-identity-and-the-individual	society	Identity and the individual	Danh tính và cá nhân	identity card:noun, nickname:noun, individual:adjective, independent:adjective, personally:adverb, privacy:noun, secret:adjective, initial:noun
+cov-2-04	b1-general-behaviour-and-blame	general	Behaviour and blame	Cách cư xử và lỗi lầm	behave:verb, conduct:noun, deed:noun, blame:noun, stupid:adjective, passive:adjective, casual:adjective, properly:adverb
+cov-2-04	b1-general-ways-of-talking	general	Ways of talking	Cách nói chuyện	talk:noun, talkative:adjective, recite:verb, retell:verb, storyteller:noun, swear:verb, convey:verb, loud:adverb
+cov-2-04	b1-general-proof-and-trust	general	Proof and trust	Bằng chứng và niềm tin	proof:noun, prove:verb, confirm:verb, confirmation:noun, claim:noun, reliable:adjective, rely:verb, honestly:adverb
+cov-2-04	b1-general-puzzles-and-mysteries	general	Puzzles and mysteries	Câu đố và bí ẩn	puzzle:noun, riddle:verb, curiously:adverb, strangely:adverb, peculiar:adjective, suspicion:noun
+cov-2-04	b1-general-mind-soul-existence	general	Mind, soul and existence	Tâm trí, linh hồn và sự tồn tại	soul:noun, eternal:adjective, eternity:noun, existence:noun, subconscious:adjective, innermost:adjective, essence:noun, philosopher:noun
+cov-2-05	b1-general-lies-and-tricks	general	Lies and tricks	Nói dối và lừa gạt	liar:noun, lie:noun, mislead:verb, fool:verb, secretly:adverb, supposedly:adverb, misunderstanding:noun
+cov-2-05	b1-general-spirits-and-magic	general	Spirits and magic	Ma quái và phép thuật	phantom:adjective, haunt:noun, monster:noun, magical:adjective, magician:noun, miracle:noun, superstition:noun, phoenix:noun
+cov-2-05	b1-society-heaven-and-the-divine	society	Heaven and the divine	Thiên đường và thần thánh	divine:adjective, goddess:noun, holy:adjective, heaven:noun, heavenly:adjective, blessing:noun, paradise:noun, glory:noun
+cov-2-05	b1-society-politics-and-opinions	society	Politics and opinions	Chính trị và quan điểm	conservative:adjective, controversial:adjective, neutral:adjective, nationalist:noun, critic:noun, critical:adjective, disagreement:noun
+cov-2-05	b1-society-protests	society	Protests and disturbances	Biểu tình và bạo loạn	disturbance:noun, occupy:verb, counter:verb, gall:noun, march:noun, strike:verb, supporter:noun, patrol:noun
+cov-2-05	b1-general-day-at-the-fair	general	A day at the fair	Một ngày ở hội chợ	fair:noun, pub:noun, bubble:noun, net:noun, fancy:noun, model:adjective
+cov-2-05	b1-education-learning-by-doing	education	Learning by doing	Học qua thực hành	go:noun, experience:verb, imitate:verb, prepared:adjective, process:noun, systematic:adjective
+cov-2-06	b1-society-church-and-clergy	society	Church and clergy	Nhà thờ và giáo sĩ	bishop:noun, priest:noun, monk:noun, Christian:adjective, prayer:noun, piety:noun, bless:verb, meditate:verb
+cov-2-06	b1-general-ancient-history	general	Ancient history	Lịch sử cổ đại	chariot:noun, sundial:noun, bronze:noun, pottery:noun, marble:noun, motto:noun, craft:noun
+cov-2-06	b1-society-crime-and-escape	society	Crime and escape	Tội phạm và trốn chạy	escape:verb, runaway:noun, killing:noun, fight:verb, capture:verb, chase:noun, seize:verb
+cov-2-06	b1-society-homeland-and-culture	society	Homeland and culture	Quê hương và văn hóa	motherland:noun, Englishman:noun, cultural:adjective, human:noun, settlement:noun, settle:verb, folk:noun
+cov-2-06	b1-society-public-life	society	Public life	Đời sống công cộng	public:adjective, publicly:adverb, socially:adverb, officially:adverb, formally:adverb, membership:noun, organization:noun
+cov-2-06	b1-society-connecting-and-interacting	society	Connecting and interacting	Kết nối và tương tác	connect:verb, connection:noun, link:verb, interact:verb, interaction:noun, involved:adjective, engage:verb
+cov-2-06	b1-general-pop-stars-and-hits	general	Pop stars and hits	Ngôi sao nhạc pop	idol:noun, hit:noun, single:noun, sign:verb, release:verb, DJ:noun
+cov-2-07	b1-general-ownership	general	Owning and losing	Sở hữu và mất mát	possess:verb, possession:noun, possessive:adjective, own:verb, deprive:verb, rid:verb, gain:verb, regain:verb
+cov-2-07	b1-technology-tv-and-radio	technology	TV and radio	Truyền hình và phát thanh	chat show:noun, caller:noun, series:noun, live:adjective, star:verb, channel:noun
+cov-2-07	b1-general-music-and-instruments	general	Music and instruments	Âm nhạc và nhạc cụ	classical:adjective, rap:verb, horn:noun, beat:verb, recording:noun, tape:verb, brass:noun
+cov-2-07	b1-general-film-and-stage	general	Film and stage	Phim ảnh và sân khấu	film-maker:noun, film:verb, onstage:adjective, science fiction:noun, dramatic:adjective, setting:noun, imaginary:adjective, take:noun
+cov-2-07	b1-education-books-and-publishing	education	Books and publishing	Sách và xuất bản	publisher:noun, edition:noun, print:noun, press:noun, copyright:noun, ink:noun, document:noun
+cov-2-07	b1-education-sorting-and-categories	education	Sorting and categories	Phân loại	category:noun, categorize:verb, classify:verb, group:verb, grouping:noun, sort:noun, characterize:verb, characteristic:noun
+cov-2-07	b1-general-searching-and-discovery	general	Searching and discovery	Tìm kiếm và khám phá	hunt:verb, search:verb, discovery:noun, exploration:noun, dig:verb, hidden:adjective
+cov-2-08	b1-education-study-habits	education	Study habits	Thói quen học tập	diligence:noun, procrastination:noun, concentration:noun, complete:verb, presentation:noun, improvement:noun, flunk:verb, practical:adjective
+cov-2-08	b1-education-making-a-point	education	Making a point clear	Nêu ý rõ ràng	emphasis:noun, emphasize:verb, highlight:verb, outline:verb, simplify:verb, briefly:adverb, brief:adjective
+cov-2-08	b1-general-linking-ideas	general	Linking ideas	Từ nối ý	besides:preposition, owing:adjective, occasion:verb, instance:noun, contrary:adjective, indirectly:adverb
+cov-2-08	b1-general-alike-and-different	general	Alike and different	Giống và khác	likeness:noun, opposite:noun, match:verb, exact:adjective, substitute:noun, distinctly:adverb
+cov-2-08	b1-general-joining-and-splitting	general	Joining and splitting	Kết hợp và chia tách	combination:noun, combine:verb, element:noun, divide:noun, split:noun, separation:noun, scatter:verb
+cov-2-08	b1-technology-science-and-invention	technology	Science and invention	Khoa học và phát minh	innovator:noun, breakthrough:noun, launch:verb, nuclear:adjective, chemical:noun, mathematician:noun, lab:noun, technique:noun
+cov-2-08	b1-technology-gadgets-and-digital	technology	Gadgets and digital design	Thiết bị và thiết kế số	link:noun, hand-held:adjective, slot:noun, switch:noun, graphic:adjective, logo:noun, mechanical:adjective
+cov-2-09	b1-technology-office-technology	technology	Office technology	Công nghệ văn phòng	CD-ROM:noun, fax:verb, photocopy:noun, format:verb, dial:noun, mail:verb, mailbox:noun
+cov-2-09	b1-work-jobs-and-the-workplace	work	Jobs and the workplace	Công việc và nơi làm việc	full-time:adverb, part-time:adverb, interviewee:noun, superior:adjective, bureau:noun, duty:noun, service:verb
+cov-2-09	b1-work-leading-and-managing	work	Leading and managing	Lãnh đạo và quản lý	direct:verb, control:verb, command:noun, handle:verb, deal:verb, lead:adjective
+cov-2-09	b1-sports-competition-and-prizes	sports	Competition and prizes	Thi đấu và giải thưởng	prize:noun, reward:noun, compete:verb, score:noun, race:verb, bet:verb, rank:noun, leading:adjective
+cov-2-09	b1-shopping-money-and-payments	shopping	Money and payments	Tiền và thanh toán	cashpoint:noun, exchange rate:noun, exchange:verb, bill:verb, charge:verb, fund:verb, grant:noun
+cov-2-09	b1-shopping-market-shopping	shopping	Shopping at the market	Mua sắm ở chợ	stall:noun, second-hand:adverb, pick:noun, medium:noun, handy:adjective, razor:noun, boot:noun
+cov-2-09	b1-work-supply-and-demand	work	Supply and demand	Cung và cầu	consume:verb, consumption:noun, supply:noun, demand:verb, distribute:verb, distribution:noun, deliver:verb
+cov-2-10	b1-work-booms-and-busts	work	Booms and busts	Bùng nổ và suy thoái	economics:noun, boom:noun, bust:verb, rapid:adjective, increasingly:adverb, outweigh:verb
+cov-2-10	b1-general-allowing-and-refusing	general	Allowing and refusing	Cho phép và từ chối	grant:verb, enable:verb, refusal:noun, block:verb, limit:verb, limitation:noun, excuse:verb
+cov-2-10	b1-general-amounts-and-quantities	general	Amounts and quantities	Số lượng	countless:adjective, considerable:adjective, entire:adjective, remainder:noun, count:noun, mass:adjective, bunch:noun
+cov-2-10	b1-general-degree-and-intensity	general	Degree and intensity	Mức độ	slight:noun, slightly:adverb, extreme:adjective, extra:noun, sheer:adjective, severe:adjective, severely:adverb
+cov-2-10	b1-general-importance	general	Serious and meaningful	Nghiêm trọng và có ý nghĩa	meaningful:adjective, serious:adjective, complex:adjective, marked:adjective, prominent:adjective, substantial:adjective
+cov-2-10	b1-general-order-and-ranking	general	First, second and last	Thứ tự	last:adverb, second:adverb, fifth:noun, half:adverb, least:adverb, more:adverb, primarily:adverb, highly:adverb
+cov-2-10	b1-general-speed-and-pace	general	Speed and pace	Tốc độ	pace:noun, speed:verb, rapidly:adverb, hurriedly:adverb, hasty:adjective, slow:adverb
+cov-2-11	b1-general-how-often	general	How often	Mức độ thường xuyên	frequency:noun, frequent:adjective, occasional:adjective, sometimes:adverb, monthly:adverb, repeatedly:adverb, normally:adverb, commonly:adverb
+cov-2-11	b1-general-non-stop-and-repeated	general	Non-stop and repeated	Liên tục và lặp lại	constantly:adverb, continually:adverb, continuously:adverb, continual:adjective, cycle:noun, interval:noun, round:noun
+cov-2-11	b1-general-before-and-after	general	Before, now and later	Trước, nay và sau	former:adjective, previous:adjective, past:adjective, future:adjective, newly:adverb, initially:adverb, sometime:adverb, shortly:adverb
+cov-2-11	b1-general-how-long-things-last	general	How long things last	Độ bền theo thời gian	last:verb, lasting:adjective, permanently:adverb, endure:verb, old-fashioned:adjective, out-of-date:adjective, brand-new:adjective
+cov-2-11	b1-general-stopping-and-slowing	general	Stopping and slowing down	Dừng và chậm lại	slow:verb, pause:verb, stuck:adjective, steady:adjective, steadily:adverb, delay:verb
+cov-2-11	b1-general-manner-adverbs	general	Ways of doing things	Cách làm việc	closely:adverb, directly:adverb, freely:adverb, lightly:adverb, simultaneously:adverb, evenly:adverb, somehow:adverb
+cov-2-11	b1-general-where-things-are	general	Where things are	Vị trí	near:adverb, next door:adverb, nowhere:adverb, someplace:adverb, indoors:adverb, outdoors:adverb
+cov-2-12	b1-travel-compass-points	travel	Compass points	Các phương hướng	northeast:noun, northwest:noun, southeast:noun, southwest:noun, eastern:adjective, northern:adjective, northeastern:adjective, northwestern:adjective
+cov-2-12	b1-travel-regions-of-the-world	travel	Regions of the world	Các vùng trên thế giới	northeast:adjective, northwest:adjective, southeast:adjective, southwest:adjective, regional:adjective, global:adjective, internationally:adverb, pole:noun
+cov-2-12	b1-travel-near-and-far	travel	Near and far	Gần và xa	farther:adverb, farthest:adverb, further:adverb, furthest:adverb, distance:noun, mile:noun, nearby:adverb, near:adjective
+cov-2-12	b1-general-inside-outside-and-beyond	general	Inside, outside and beyond	Trong, ngoài và xa hơn	internal:adjective, outward:adjective, downward:adjective, forth:adverb, reach:noun, scope:noun
+cov-2-12	b1-general-light-and-darkness	general	Light and darkness	Ánh sáng và bóng tối	darkness:noun, shadow:verb, shadowy:adjective, candle:noun, light:verb, lighter:noun, burn:verb, burning:adjective
+cov-2-12	b1-environment-farm-animals	environment	Farm animals	Vật nuôi	bull:noun, lamb:noun, herd:noun, flock:noun, breed:verb, breeding:noun, feed:verb, cage:noun
+cov-2-13	b1-general-size-and-measurement	general	Size and measurement	Kích thước và đo lường	height:noun, depth:noun, length:noun, broad:adjective, narrow:adjective, gallon:noun, extent:noun, maximum:adjective
+cov-2-13	b1-general-shapes-and-patterns	general	Shapes, lines and patterns	Hình dạng và họa tiết	bent:adjective, curve:noun, curly:adjective, spiral:adjective, round:adjective, dot:noun, stripe:noun
+cov-2-13	b1-general-firm-flat-or-sharp	general	Firm, flat or sharp	Cứng, phẳng hay sắc	level:adjective, even:adjective, plain:adjective, sharp:adjective, firm:adjective, liquid:adjective
+cov-2-13	b1-general-shaping-and-forming	general	Shaping and forming	Tạo hình và hình thành	form:verb, shape:verb, constitute:verb, foundation:noun, fit:verb, model:verb
+cov-2-13	b1-general-beauty-and-charm	general	Beauty and charm	Vẻ đẹp và sức hút	beautifully:adverb, gorgeous:adjective, stunning:adjective, charm:noun, jewel:noun, glorious:adjective, pleasantly:adverb
+cov-2-13	b1-general-seeing-and-noticing	general	Seeing and noticing	Nhìn và nhận ra	glance:noun, glimpse:noun, eyesight:noun, observation:noun, noticeable:adjective, obvious:adjective, obviously:adverb, display:verb
+cov-2-13	b1-travel-places-to-stay	travel	Places to stay	Chỗ ở khi đi xa	lodge:noun, cabin:noun, hut:noun, stay:noun, shelter:noun, haven:noun, overnight:adverb, room:verb
+cov-2-14	b1-health-breath-and-heart	health	Breath and heart	Hơi thở và tim	breath:noun, breathless:adjective, inhale:verb, choke:verb, drown:verb, heart attack:noun
+cov-2-14	b1-health-illness-and-injury	health	Illness and injury	Bệnh tật và chấn thương	bleed:verb, swell:verb, limp:verb, paralyze:verb, hurt:adjective, discomfort:noun, sickness:noun, collapse:noun
+cov-2-14	b1-health-medical-conditions	health	Medical conditions	Tình trạng y tế	HIV:noun, syndrome:noun, genetics:noun, genetically:adverb, deadly:adjective, organ:noun, hip:noun, pregnant:adjective
+cov-2-14	b1-environment-wild-creatures	environment	Wild creatures	Sinh vật hoang dã	crow:noun, mosquito:noun, spider:noun, swarm:noun, bite:verb, hunt:noun, scratch:noun
+cov-2-14	b1-environment-plants-growing-and-fading	environment	Plants growing and fading	Cây cối lớn lên và tàn úa	palm:noun, branch:verb, stem:verb, fade:verb, rare:adjective, pit:noun
+cov-2-14	b1-travel-hills-and-headlands	travel	Hills and headlands	Đồi núi và mũi đất	ness:noun, mount:noun, rolling:adjective, gap:noun, guide:noun, coast:verb
+cov-2-14	b1-environment-rubbish-and-dirt	environment	Waste and pollution	Rác thải và ô nhiễm	plastic:noun, eliminate:verb, dirt:noun, dustbin:noun, debris:noun, soil:verb, quality:adjective
+cov-2-15	b1-environment-nature-and-the-land	environment	Nature and the land	Thiên nhiên và đất đai	land:noun, reserve:noun, eco:noun, organic:adjective, surround:verb, surrounding:adjective, mountaintop:noun
+cov-2-15	b1-environment-disasters-and-rescue	environment	Disasters and rescue	Thảm họa và cứu hộ	devastate:verb, disastrous:adjective, damaged:adjective, rescue:verb, safeguard:noun, stricken:adjective
+cov-2-15	b1-home-pipes-and-water-flow	home	Pipes, pumps and water	Ống, bơm và nước	pipe:noun, tank:noun, pump:noun, filter:noun, flow:verb, liquid:noun, fountain:noun, stream:verb
+cov-2-15	b1-general-handling-objects	general	Handling objects	Cầm nắm đồ vật	lift:verb, push:noun, place:verb, lay:verb, fetch:verb, bump:verb, tear:verb, cut:noun
+cov-2-15	b1-travel-airport-check-in-and-delays	travel	At the airport	Ở sân bay	book:verb, check-in counter:noun, packing:noun, fasten:verb, duty-free:adjective, cancel:verb, overnight:adjective
+cov-2-15	b1-travel-road-and-rail	travel	Road and rail	Đường bộ và đường sắt	public transport:noun, rail:noun, carriage:noun, crossing:noun, roadside:noun, parking:noun, motor:noun, crash:noun
+cov-2-16	b1-home-furniture-and-rooms	home	Furniture and rooms	Nội thất và phòng ở	bedside:noun, chest of drawers:noun, first floor:noun, furnish:verb, hanging:adjective, central heating:noun, heater:noun
+cov-2-16	b1-home-housework-and-cleaning	home	Housework and cleaning	Việc nhà và dọn dẹp	housework:noun, household:noun, clear:verb, mess:noun, sponge:noun, diaper:noun
+cov-2-16	b1-general-paper-pins-and-stickers	general	Paper, pins and stickers	Giấy, ghim và nhãn dán	sheet:noun, fold:noun, pin:verb, sticker:noun, sticky:adjective, stick:verb, strip:noun
+cov-2-16	b1-food-cooking-and-flavours	food	Food and cooking	Đồ ăn và nấu nướng	courgette:noun, grill:noun, taste:noun, filling:noun, stuffed:adjective, blend:verb, spoil:verb, smell:verb
+cov-2-16	b1-general-buildings-and-facilities	general	Buildings and facilities	Tòa nhà và tiện ích	lift:noun, exit:noun, entry:noun, fire station:noun, facility:noun, opening:noun, hatch:noun
+cov-2-16	b1-sports-water-and-the-beach	sports	Water and the beach	Biển và bãi biển	dive:noun, lifeguard:noun, float:verb, sink:verb, seawater:noun, sand:noun, rescue:noun
+cov-2-16	b1-sports-snow-sports-and-gear	sports	Snow sports and gear	Thể thao tuyết và dụng cụ	snowboard:noun, glide:noun, sports:adjective, hop:noun, slip:noun, fall:noun, equipment:noun, harness:noun

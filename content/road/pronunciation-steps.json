@@ -1,0 +1,113 @@
+{
+  "_note": "F8 pronunciation path steps (docs/specs/sprint-6/F8-pronunciation-path.md, mockup s6-pron.js). Ids `s<stage>-<no>`. The road (curriculum.json) points at these ids; the F8 content worker writes the lessons under the same ids.",
+  "stages": [
+    {
+      "stage": 0,
+      "name_vi": "Âm khác chữ",
+      "steps": [
+        { "title_vi": "Chữ và âm", "goal_vi": "Hiểu tiếng Anh có 26 chữ nhưng 44 âm, nên không đọc theo mặt chữ." },
+        { "title_vi": "1 chữ, nhiều âm", "goal_vi": "Thấy 1 chữ như c đọc /k/ trong cat nhưng /s/ trong city." },
+        { "title_vi": "1 âm, nhiều cách viết", "goal_vi": "Nhận ra cùng âm /iː/ trong see, sea, me, key, piece." },
+        { "title_vi": "Nhóm chữ thành 1 âm", "goal_vi": "Gom các chữ cùng tạo 1 âm, như th, sh, ough." },
+        { "title_vi": "Chữ câm", "goal_vi": "Bỏ đúng chữ không đọc trong know, lamb, hour." },
+        { "title_vi": "Đếm âm", "goal_vi": "Đếm số âm của một từ: through có 7 chữ nhưng 3 âm." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Âm khác chữ, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 1,
+      "name_vi": "Đọc phiên âm",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "Ký hiệu phiên âm", "goal_vi": "Đọc được ký hiệu trong // của từ điển, như /ʃiːp/ là sheep." },
+        { "title_vi": "Dấu kéo dài ː", "goal_vi": "Biết dấu ː nghĩa là đọc dài hơn: /iː/ dài, /ɪ/ ngắn." },
+        { "title_vi": "Dấu trọng âm ˈ ˌ", "goal_vi": "Biết dấu ˈ đặt trước phần đọc mạnh nhất của từ." },
+        { "title_vi": "Âm /ə/ đọc nhẹ", "goal_vi": "Đọc âm ơ nhẹ /ə/, âm hay gặp nhất trong tiếng Anh." },
+        { "title_vi": "12 nguyên âm đơn", "goal_vi": "Nghe và chọn đúng 12 nguyên âm đơn." },
+        { "title_vi": "8 nguyên âm đôi", "goal_vi": "Nghe và chọn đúng 8 nguyên âm đôi như /aɪ/, /eɪ/." },
+        { "title_vi": "24 phụ âm", "goal_vi": "Nghe và chọn đúng 24 phụ âm, nhất là âm không có trong tiếng Việt." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Đọc phiên âm, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 2,
+      "name_vi": "Cặp âm dễ nhầm",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "/iː/ và /ɪ/", "goal_vi": "Nghe ra sheep với ship, và đọc khác nhau." },
+        { "title_vi": "/e/ và /æ/", "goal_vi": "Nghe ra bed với bad, và đọc khác nhau." },
+        { "title_vi": "/θ/ và /s/ /t/", "goal_vi": "Đặt lưỡi giữa răng để đọc think, không thành sink." },
+        { "title_vi": "/ð/ và /d/ /z/", "goal_vi": "Đọc đúng this, they, không thành dis, dey." },
+        { "title_vi": "/ʃ/ và /s/", "goal_vi": "Nghe ra she với see, và đọc khác nhau." },
+        { "title_vi": "/l/ và /n/", "goal_vi": "Không lẫn light với night." },
+        { "title_vi": "/v/ và /w/", "goal_vi": "Không lẫn vet với wet." },
+        { "title_vi": "Âm cuối, cụm phụ âm", "goal_vi": "Không nuốt âm cuối t d k s z v, đọc rõ street, texts." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Cặp âm dễ nhầm, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 3,
+      "name_vi": "Đuôi ngữ pháp",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "Đuôi -s: /s/ /z/ /ɪz/", "goal_vi": "Đọc đúng đuôi -s: cats /s/, dogs /z/, buses /ɪz/." },
+        { "title_vi": "Chữ cuối khác âm cuối", "goal_vi": "Chọn cách đọc -s theo âm cuối, không theo chữ: laughs đọc /s/." },
+        { "title_vi": "Đuôi -ed: /t/ /d/ /ɪd/", "goal_vi": "Đọc đúng đuôi -ed: walked /t/, played /d/, wanted /ɪd/." },
+        { "title_vi": "'s sở hữu", "goal_vi": "Đọc đúng 's trong Tom's, James's." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Đuôi ngữ pháp, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 4,
+      "name_vi": "1 chữ, nhiều cách đọc",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "Theo thì: read", "goal_vi": "Đọc read /riːd/ ở hiện tại và /red/ ở quá khứ." },
+        { "title_vi": "Danh từ và động từ", "goal_vi": "Đổi chỗ nhấn: record danh từ nhấn đầu, động từ nhấn sau." },
+        { "title_vi": "Đổi âm theo từ loại", "goal_vi": "Đọc use danh từ /juːs/, động từ /juːz/; live động từ và tính từ." },
+        { "title_vi": "Theo nghĩa", "goal_vi": "Đọc tear là xé /teə/ hay nước mắt /tɪə/ theo câu." },
+        { "title_vi": "minute, wind", "goal_vi": "Đọc đúng minute và wind theo nghĩa trong câu." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 5,
+      "name_vi": "1 cách đọc, nhiều chữ",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "see và sea", "goal_vi": "Nghe 1 âm, chọn đúng chữ theo nghĩa của câu." },
+        { "title_vi": "there, their, they're", "goal_vi": "Viết đúng there, their, they're khi nghe câu." },
+        { "title_vi": "to, too, two", "goal_vi": "Viết đúng to, too, two khi nghe câu." },
+        { "title_vi": "write và right", "goal_vi": "Viết đúng write, right, hour, our khi nghe câu." },
+        { "title_vi": "Cùng âm hay cùng chữ", "goal_vi": "Phân biệt từ cùng âm khác chữ với từ cùng chữ khác âm." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 6,
+      "name_vi": "Trọng âm từ",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "Từ 2 âm tiết", "goal_vi": "Nhấn âm đầu với danh từ, âm sau với động từ 2 âm tiết." },
+        { "title_vi": "Đuôi -tion, -ic, -ity", "goal_vi": "Nhấn ngay trước đuôi -tion, -ic, -ity." },
+        { "title_vi": "Họ từ photograph", "goal_vi": "Đổi chỗ nhấn trong photograph, photography, photographic." },
+        { "title_vi": "Từ ghép", "goal_vi": "Nhấn phần đầu của từ ghép như bookshop, bus stop." },
+        { "title_vi": "present, record", "goal_vi": "Đọc đúng present, record, object theo từ loại." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Trọng âm từ, đạt từ 80%." }
+      ]
+    },
+    {
+      "stage": 7,
+      "name_vi": "Âm trong câu",
+      "steps": [
+        { "title_vi": "Ôn tập", "goal_vi": "Ôn lại các câu sai của chặng trước." },
+        { "title_vi": "to, of, can đọc nhẹ", "goal_vi": "Đọc nhẹ to /tə/, of /əv/, can /kən/ trong câu." },
+        { "title_vi": "Âm /ə/ trong câu", "goal_vi": "Nghe ra các từ nhỏ bị đọc nhẹ thành /ə/." },
+        { "title_vi": "Nối âm", "goal_vi": "Nối phụ âm cuối với nguyên âm sau: an‿apple." },
+        { "title_vi": "Nuốt âm", "goal_vi": "Nghe ra âm bị nuốt như nex(t) day." },
+        { "title_vi": "Lên giọng khi hỏi", "goal_vi": "Lên giọng cuối câu hỏi Yes/No, xuống giọng câu hỏi có từ để hỏi." },
+        { "title_vi": "Kiểm tra chặng", "goal_vi": "Làm bài trộn cả chặng Âm trong câu, đạt từ 80%." }
+      ]
+    }
+  ]
+}
