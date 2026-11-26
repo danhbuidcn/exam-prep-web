@@ -31,21 +31,32 @@ PHONEME_MAP = [
     ("eɪ", "A"), ("aɪ", "I"), ("aʊ", "W"), ("ɔɪ", "Y"), ("əʊ", "Q"), ("eə", "ɛː"),
     ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("r", "ɹ"), ("g", "ɡ"), ("e", "ɛ"),
 ]
+VOWELS = set("AIWYQOaɑɒæəɚɛɜɪiʊuʌɔeoᵻ")
+STRESS = "ˈˌ"
 
 
 def to_phonemes(ipa: str) -> str:
+    """Kokoro wants a stress mark right before the stressed vowel (ðə pˈɑːk), not before the syllable (ðə ˈpɑːk):
+    a mark before a consonant makes it add a vowel ("the repark", "a bottle of emilk")."""
     body = ipa.replace("/", "").replace("‿", "").strip()
-    out, i = [], 0
+    out, held, i = [], "", 0
     while i < len(body):
         for src, dst in PHONEME_MAP:
             if body.startswith(src, i):
-                out.append(dst)
+                sound = dst
                 i += len(src)
                 break
         else:
-            out.append(body[i])
+            sound = body[i]
             i += 1
-    return "".join(out)
+        if sound in STRESS:
+            held = sound
+            continue
+        if held and (sound[0] in VOWELS or sound == " "):
+            out.append(held)
+            held = ""
+        out.append(sound)
+    return "".join(out) + held
 
 
 def item_source(item: dict):

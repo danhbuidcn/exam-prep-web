@@ -129,7 +129,7 @@
           "body": "Từ dài có thêm dấu ˌ ở dưới: nhẹ hơn ˈ nhưng vẫn rõ hơn âm tiết không dấu.",
           "examples": [
             { "word": "understand", "ipa": "/ˌʌndəˈstænd/", "note": "phụ un, chính stand" },
-            { "word": "afternoon", "ipa": "/ˌɑːftəˈnuːn/", "note": "phụ af, chính noon" }
+            { "word": "afternoon", "ipa": "/ˌɑːftəˈnuːn/", "note": "phụ af, chính noon", "say_ipa": "/ˌɑːftəˈnuːn/" }
           ]
         },
         {
@@ -146,7 +146,7 @@
         { "type": "word-ipa", "word": "banana", "options": ["/bəˈnɑːnə/", "/ˈbænənə/", "/bænəˈnɑː/", "/ˈbɑːnɑːnə/"], "answer": "/bəˈnɑːnə/", "why": "Nhấn âm tiết giữa; hai chữ a không nhấn đọc nhẹ /ə/." },
         { "type": "ipa-word", "ipa": "/ˈdezət/", "say_ipa": "/ˈdezət/", "options": ["desert", "dessert"], "answer": "desert", "why": "ˈ ở đầu: ˈDEsert = sa mạc. dessert nhấn sau /dɪˈzɜːt/." },
         { "type": "hear-ipa", "say": "computer", "reveal": "computer /kəmˈpjuːtə/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈkɒmpjuːtə/", "/kəmˈpjuːtə/", "/kəmpjuːˈtə/"], "answer": "/kəmˈpjuːtə/", "why": "Nhấn âm tiết giữa: comˈPUter; com và ter đọc nhẹ /ə/." },
-        { "type": "word-ipa", "word": "afternoon", "options": ["/ˌɑːftəˈnuːn/", "/ˈɑːftəˌnuːn/", "/ɑːfˈtɜːnuːn/"], "answer": "/ˌɑːftəˈnuːn/", "why": "Nhấn chính ở noon (ˈ), nhấn phụ ở af (ˌ)." },
+        { "type": "word-ipa", "word": "afternoon", "say_ipa": "/ˌɑːftəˈnuːn/", "options": ["/ˌɑːftəˈnuːn/", "/ˈɑːftəˌnuːn/", "/ɑːfˈtɜːnuːn/"], "answer": "/ˌɑːftəˈnuːn/", "why": "Nhấn chính ở noon (ˈ), nhấn phụ ở af (ˌ)." },
         { "type": "ipa-word", "ipa": "/ɪkˈspensɪv/", "options": ["expensive", "extensive", "explosive", "excessive"], "answer": "expensive", "why": "ɪk·ˈspen·sɪv: nhấn spen → expensive." },
         { "type": "hear-ipa", "say": "coffee", "reveal": "coffee /ˈkɒfi/", "prompt": "Phiên âm nào khớp với chỗ nhấn vừa nghe?", "options": ["/ˈkɒfi/", "/kɒˈfiː/"], "answer": "/ˈkɒfi/", "why": "Tiếng Anh nhấn đầu: ˈCOFfee. Nhấn cuối như \"cà phê\" là sai." },
         { "type": "word-ipa", "word": "mistake", "options": ["/mɪˈsteɪk/", "/ˈmɪsteɪk/"], "answer": "/mɪˈsteɪk/", "why": "mistake nhấn sau: miˈSTAKE." },
@@ -183,7 +183,7 @@
           "body": "Âm tiết nhấn đọc rõ; âm tiết bên cạnh co lại thành /ə/.",
           "examples": [
             { "word": "banana", "ipa": "/bəˈnɑːnə/", "note": "2 chữ a → /ə/" },
-            { "word": "photograph", "ipa": "/ˈfəʊtəɡrɑːf/", "note": "to → /tə/" }
+            { "word": "photograph", "ipa": "/ˈfəʊtəɡrɑːf/", "note": "to → /tə/", "say_ipa": "/ˈfəʊtəɡrɑːf/" }
           ]
         }
       ],

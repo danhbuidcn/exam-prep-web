@@ -71,7 +71,7 @@
           "heading": "Nhìn âm, không nhìn chữ",
           "body": "laughs kết thúc chữ h nhưng âm cuối gốc là /f/ → /s/. cakes kết thúc chữ e nhưng âm cuối gốc là /k/ → /s/.",
           "examples": [
-            { "word": "laughs", "ipa": "/lɑːfs/", "note": "gh = /f/ → /s/" },
+            { "word": "laughs", "ipa": "/lɑːfs/", "note": "gh = /f/ → /s/", "say_ipa": "/lɑːfs/" },
             { "word": "cakes", "ipa": "/keɪks/", "note": "e câm, /k/ → /s/" }
           ]
         },
@@ -95,7 +95,7 @@
         }
       ],
       "items": [
-        { "type": "hear-ipa", "say": "laughs", "reveal": "laughs /lɑːfs/", "prompt": "Đuôi -s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/s/", "why": "Chữ cuối là h nhưng âm cuối là /f/ (vô thanh) → /s/." },
+        { "type": "hear-ipa", "say": "laughs", "say_ipa": "/lɑːfs/", "reveal": "laughs /lɑːfs/", "prompt": "Đuôi -s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/s/", "why": "Chữ cuối là h nhưng âm cuối là /f/ (vô thanh) → /s/." },
         { "type": "word-ipa", "word": "cakes", "options": ["/keɪks/", "/keɪkz/", "/ˈkeɪkɪz/"], "answer": "/keɪks/", "why": "e câm không tính; âm cuối /k/ vô thanh → /s/." },
         { "type": "hear-ipa", "say": "faces", "reveal": "faces /ˈfeɪsɪz/", "prompt": "Đuôi -s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/ɪz/", "why": "face kết thúc âm /s/ (chữ e câm) → /ɪz/." },
         { "type": "sort", "prompt": "Xếp theo âm cuối, không theo chữ cuối", "bins": ["s", "z", "ɪz"], "words": [["laughs", "s"], ["cakes", "s"], ["roses", "ɪz"], ["plays", "z"], ["boxes", "ɪz"], ["phones", "z"], ["coughs", "s"], ["ages", "ɪz"]], "why": "Nhìn âm cuối: laugh, cough /f/ → /s/; phone /n/ → /z/; box /ks/, age /dʒ/ → /ɪz/." },
@@ -135,7 +135,7 @@
           "heading": "Nhìn âm cuối của gốc",
           "body": "laughed: gh = /f/ → /t/. fixed: x = /ks/ → /t/. Chữ e câm không tính.",
           "examples": [
-            { "word": "laughed", "ipa": "/lɑːft/", "note": "/f/ → /t/" },
+            { "word": "laughed", "ipa": "/lɑːft/", "note": "/f/ → /t/", "say_ipa": "/lɑːft/" },
             { "word": "fixed", "ipa": "/fɪkst/", "note": "/s/ → /t/" },
             { "word": "hoped", "ipa": "/həʊpt/", "note": "/p/ → /t/" }
           ]
@@ -146,7 +146,7 @@
         { "type": "hear-ipa", "say": "stopped", "reveal": "stopped /stɒpt/", "prompt": "Đuôi -ed trong từ vừa nghe đọc là?", "options": ["/t/", "/d/", "/ɪd/"], "answer": "/t/", "why": "stop kết thúc /p/ vô thanh → /t/." },
         { "type": "hear-ipa", "say": "cleaned", "reveal": "cleaned /kliːnd/", "prompt": "Đuôi -ed trong từ vừa nghe đọc là?", "options": ["/t/", "/d/", "/ɪd/"], "answer": "/d/", "why": "clean kết thúc /n/ rung cổ → /d/." },
         { "type": "hear-ipa", "say": "decided", "reveal": "decided /dɪˈsaɪdɪd/", "prompt": "Đuôi -ed trong từ vừa nghe đọc là?", "options": ["/t/", "/d/", "/ɪd/"], "answer": "/ɪd/", "why": "decide kết thúc /d/ → thêm âm tiết /ɪd/." },
-        { "type": "word-ipa", "word": "laughed", "options": ["/lɑːft/", "/lɑːfd/", "/ˈlɑːfɪd/", "/lɑːɡt/"], "answer": "/lɑːft/", "why": "gh đọc /f/ vô thanh → đuôi /t/." },
+        { "type": "word-ipa", "word": "laughed", "say_ipa": "/lɑːft/", "options": ["/lɑːft/", "/lɑːfd/", "/ˈlɑːfɪd/", "/lɑːɡt/"], "answer": "/lɑːft/", "why": "gh đọc /f/ vô thanh → đuôi /t/." },
         { "type": "hear-ipa", "say": "walked", "reveal": "walked /wɔːkt/", "prompt": "Từ vừa nghe có mấy âm tiết?", "options": ["1", "2"], "answer": "1", "why": "walk kết thúc /k/ → chỉ thêm /t/, vẫn 1 âm tiết." },
         { "type": "word-ipa", "word": "fixed", "options": ["/fɪkst/", "/fɪksd/", "/ˈfɪksɪd/"], "answer": "/fɪkst/", "why": "x = /ks/, âm cuối /s/ vô thanh → /t/." },
         { "type": "sort", "prompt": "Xếp tiếp theo đuôi -ed", "bins": ["t", "d", "ɪd"], "words": [["missed", "t"], ["opened", "d"], ["started", "ɪd"], ["hoped", "t"], ["called", "d"], ["ended", "ɪd"]], "why": "start, end kết thúc /t/ /d/ → /ɪd/; miss, hope vô thanh → /t/; open, call hữu thanh → /d/." },
@@ -165,7 +165,7 @@
           "heading": "'s sở hữu đọc như -s",
           "body": "Cùng luật âm cuối: vô thanh → /s/, hữu thanh → /z/, âm rít → /ɪz/.",
           "examples": [
-            { "word": "Kate's", "ipa": "/keɪts/", "note": "/s/" },
+            { "word": "Kate's", "ipa": "/keɪts/", "note": "/s/", "say_ipa": "/keɪts/" },
             { "word": "Tom's", "ipa": "/tɒmz/", "note": "/z/" },
             { "word": "James's", "ipa": "/ˈdʒeɪmzɪz/", "note": "/ɪz/" }
           ]
@@ -189,7 +189,7 @@
       ],
       "items": [
         { "type": "hear-ipa", "say": "Tom's", "reveal": "Tom's /tɒmz/", "prompt": "'s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/z/", "why": "'s sở hữu theo luật -s: /m/ hữu thanh → /z/." },
-        { "type": "hear-ipa", "say": "Kate's", "reveal": "Kate's /keɪts/", "prompt": "'s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/s/", "why": "Kate kết thúc /t/ (e câm) vô thanh → /s/." },
+        { "type": "hear-ipa", "say": "Kate's", "say_ipa": "/keɪts/", "reveal": "Kate's /keɪts/", "prompt": "'s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/s/", "why": "Kate kết thúc /t/ (e câm) vô thanh → /s/." },
         { "type": "hear-ipa", "say": "the boss's office", "reveal": "boss's /ˈbɒsɪz/", "prompt": "'s sau boss đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/ɪz/", "why": "boss kết thúc /s/ → 's thêm âm tiết /ɪz/." },
         { "type": "sort", "prompt": "Xếp tên vào rổ theo cách đọc 's", "bins": ["s", "z", "ɪz"], "words": [["Mike's", "s"], ["John's", "z"], ["Alice's", "ɪz"], ["Jack's", "s"], ["Anna's", "z"], ["George's", "ɪz"]], "why": "Mike, Jack /k/ → /s/; John /n/, Anna /ə/ → /z/; Alice /s/, George /dʒ/ → /ɪz/." },
         { "type": "word-ipa", "word": "James's", "options": ["/ˈdʒeɪmzɪz/", "/dʒeɪmz/", "/dʒeɪmzs/"], "answer": "/ˈdʒeɪmzɪz/", "why": "James kết thúc /z/ → 's thêm âm tiết /ɪz/." },
@@ -213,10 +213,10 @@
         { "type": "hear-ipa", "say": "played", "reveal": "played /pleɪd/", "prompt": "Đuôi -ed trong từ vừa nghe đọc là?", "options": ["/t/", "/d/", "/ɪd/"], "answer": "/d/", "why": "play kết thúc nguyên âm (rung cổ) → /d/." },
         { "type": "hear-ipa", "say": "hats", "reveal": "hats /hæts/", "prompt": "Đuôi -s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/s/", "why": "hat kết thúc /t/ vô thanh → /s/." },
         { "type": "hear-ipa", "say": "needed", "reveal": "needed /ˈniːdɪd/", "prompt": "Đuôi -ed trong từ vừa nghe đọc là?", "options": ["/t/", "/d/", "/ɪd/"], "answer": "/ɪd/", "why": "need kết thúc /d/ → thêm âm tiết /ɪd/." },
-        { "type": "word-ipa", "word": "laughs", "options": ["/lɑːfs/", "/lɑːfz/", "/ˈlɑːfɪz/"], "answer": "/lɑːfs/", "why": "Chữ h nhưng âm /f/ vô thanh → /s/." },
+        { "type": "word-ipa", "word": "laughs", "say_ipa": "/lɑːfs/", "options": ["/lɑːfs/", "/lɑːfz/", "/ˈlɑːfɪz/"], "answer": "/lɑːfs/", "why": "Chữ h nhưng âm /f/ vô thanh → /s/." },
         { "type": "word-ipa", "word": "watched", "options": ["/wɒtʃt/", "/ˈwɒtʃɪd/", "/wɒtʃd/"], "answer": "/wɒtʃt/", "why": "watch kết thúc /tʃ/ vô thanh → /t/, vẫn 1 âm tiết." },
         { "type": "hear-ipa", "say": "Chris's", "reveal": "Chris's /ˈkrɪsɪz/", "prompt": "'s trong từ vừa nghe đọc là?", "options": ["/s/", "/z/", "/ɪz/"], "answer": "/ɪz/", "why": "Chris kết thúc /s/ → 's thêm âm tiết /ɪz/." },
-        { "type": "say", "word": "asked", "ipa": "/ɑːskt/", "why": "1 âm tiết: /ɑːsk/ rồi /t/ ngắn; không đọc \"át-xơ-kơ\"." }
+        { "type": "say", "word": "asked", "ipa": "/ɑːskt/", "say_ipa": "/ɑːskt/", "why": "1 âm tiết: /ɑːsk/ rồi /t/ ngắn; không đọc \"át-xơ-kơ\"." }
       ]
     }
   ]

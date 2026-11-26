@@ -124,8 +124,8 @@
           "examples": [
             { "word": "mouth", "ipa": "/maʊθ/", "note": "miệng" },
             { "word": "mouse", "ipa": "/maʊs/", "note": "chuột" },
-            { "word": "path", "ipa": "/pɑːθ/", "note": "lối đi" },
-            { "word": "pass", "ipa": "/pɑːs/", "note": "đi qua" }
+            { "word": "path", "ipa": "/pɑːθ/", "note": "lối đi", "say_ipa": "/pɑːθ/" },
+            { "word": "pass", "ipa": "/pɑːs/", "note": "đi qua", "say_ipa": "/pɑːs/" }
           ]
         }
       ],
@@ -135,7 +135,7 @@
         { "type": "pair", "say": "thank", "options": [["thank", "/θæŋk/"], ["tank", "/tæŋk/"]], "answer": "thank", "why": "thank có hơi thổi qua răng /θ/; tank bật /t/." },
         { "type": "pair", "say": "sick", "options": [["thick", "/θɪk/"], ["sick", "/sɪk/"]], "answer": "sick", "why": "sick: lưỡi sau răng, tiếng xì /s/. thick: lưỡi giữa răng." },
         { "type": "pair", "say": "mouth", "options": [["mouth", "/maʊθ/"], ["mouse", "/maʊs/"]], "answer": "mouth", "why": "Âm cuối /θ/ nghe mềm, không có tiếng xì như /s/." },
-        { "type": "pair", "say": "path", "options": [["path", "/pɑːθ/"], ["pass", "/pɑːs/"]], "answer": "path", "why": "path kết thúc /θ/ (lưỡi giữa răng); pass kết thúc /s/." },
+        { "type": "pair", "say": "path", "say_ipa": "/pɑːθ/", "options": [["path", "/pɑːθ/"], ["pass", "/pɑːs/"]], "answer": "path", "why": "path kết thúc /θ/ (lưỡi giữa răng); pass kết thúc /s/." },
         { "type": "hear-ipa", "say": "both", "reveal": "both /bəʊθ/", "prompt": "Âm cuối của từ vừa nghe là?", "options": ["/θ/", "/s/", "/t/"], "answer": "/θ/", "why": "th cuối both là /θ/; đọc /t/ sẽ thành boat." },
         { "type": "say", "word": "think", "ipa": "/θɪŋk/", "why": "Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi cho /θ/; lưỡi sau răng sẽ thành sink." },
         { "type": "say", "word": "three", "ipa": "/θriː/", "why": "Bắt đầu bằng lưỡi giữa răng /θ/, rồi cong lưỡi /r/; bật /t/ sẽ thành tree." }
@@ -343,7 +343,7 @@
         { "type": "pair", "say": "price", "options": [["price", "/praɪs/"], ["prize", "/praɪz/"]], "answer": "price", "why": "price kết thúc /s/ (giá); prize kết thúc /z/ (giải thưởng)." },
         { "type": "count", "word": "street", "ipa": "/striːt/", "options": ["4", "5", "6"], "answer": "5", "why": "s · t · r · ee /iː/ · t: 1 âm tiết, 5 âm; không chèn \"ơ\"." },
         { "type": "count", "word": "texts", "ipa": "/teksts/", "options": ["4", "5", "6"], "answer": "6", "why": "t · e · x /ks/ · t · s: 4 phụ âm cuối liền nhau." },
-        { "type": "hear-ipa", "say": "asked", "reveal": "asked /ɑːskt/", "prompt": "Từ vừa nghe có mấy âm tiết?", "options": ["1", "2", "3"], "answer": "1", "why": "-ed sau /k/ đọc /t/: /ɑːskt/ là 1 âm tiết." },
+        { "type": "hear-ipa", "say": "asked", "say_ipa": "/ɑːskt/", "reveal": "asked /ɑːskt/", "prompt": "Từ vừa nghe có mấy âm tiết?", "options": ["1", "2", "3"], "answer": "1", "why": "-ed sau /k/ đọc /t/: /ɑːskt/ là 1 âm tiết." },
         { "type": "say", "word": "months", "ipa": "/mʌnθs/", "why": "Đọc đủ /n θ s/ cuối: lưỡi chạm răng cho /θ/ rồi xì /s/." },
         { "type": "say", "word": "street", "ipa": "/striːt/", "why": "s-t-r đọc liền, không chèn \"ơ\"; nhớ /t/ cuối." }
       ]
