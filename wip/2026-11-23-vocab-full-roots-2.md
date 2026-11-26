@@ -20,12 +20,12 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 ## Plan
 - [x] Đọc phần `roots-2` của plan-full, định dạng, lô mẫu
   - Kết quả: 30 nhóm / 208 từ (A2 9 · B1 29 · B2 39 · C1 131); chưa từ nào có mục từ. 7 từ không chứa dạng gốc nào trong `forms` (validator báo lỗi "no root part"): register, eligible, relief, lunar, matter, measure, measurement → thêm dạng đổi vào `forms` của 6 gốc trong `plan-full.jsonl` + `spec/roots.txt` (gest +gist, lect +lig, lev +lief, luc +lun, mater +matter, mens +meas). Sửa tay đúng 6 mảng `forms`, KHÔNG chạy lại `build-plan-full.mjs` (chạy lại sẽ dựng lại plan-v3 theo nhóm đã viết). `validate.mjs plan-full` 0 lỗi.
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-2-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-2-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
   - [x] roots-2-01: fus · geo · gest · grat · greg · her (41 từ) — `validate.mjs roots-2-01` 0 lỗi 0 cảnh báo
   - [x] roots-2-02: hydr · jud · junct · lab · later · lect (40 từ) — `validate.mjs roots-2-02` 0 lỗi 0 cảnh báo
   - [x] roots-2-03: lev · lit · loc · luc · magn · mater (44 từ) — mục từ có sẵn từ phiên trước (sửa ielts_tip của major, định nghĩa magnifying); viết 6 nhóm; `validate.mjs roots-2-03` 0 lỗi 0 cảnh báo
   - [x] roots-2-04: medi · mens · ment · min · mut · nav (40 từ) — `validate.mjs roots-2-04` 0 lỗi 0 cảnh báo; tự sửa IPA Wiktionary sai (symmetry, navigator, commuter UK)
-  - [ ] roots-2-05: neg · nomin · numer · oper · or · ord (43 từ)
+  - [x] roots-2-05: neg · nomin · numer · oper · or · ord (43 từ) — viết ở phiên trước; file bị worker khác commit kèm trong `3f7790d`. `validate.mjs roots-2-05` 0 lỗi 0 cảnh báo; 6 nhóm (7·8·6·7·7·8 từ)
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả
