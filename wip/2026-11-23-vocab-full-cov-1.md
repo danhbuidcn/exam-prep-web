@@ -22,7 +22,7 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 ## Plan
 - [x] Đọc định dạng, phần `cov-1` của plan-v3, lô mẫu → gom lại 782 từ thành 114 nhóm có chủ đề thật, chia 17 lô: [cov-1-groups.md](../content/vocab/batches/cov-1-groups.md); brief từng lô `content/vocab/batches/cov-1-NN.md` (IPA Wiktionary + bảng nhóm cố định)
 - [ ] Viết theo lô ≤ 50 từ, mỗi lô `validate.mjs cov-1-NN` xanh rồi commit ngay (agent con viết, tối đa 6 lô song song)
-  - [ ] cov-1-01 · [x] 02 · [x] 03 · [x] 04 · [x] 05 · [x] 06 · [ ] 07 · [ ] 08 · [ ] 09
+  - [ ] cov-1-01 · [x] 02 · [x] 03 · [x] 04 · [x] 05 · [x] 06 · [x] 07 · [ ] 08 · [ ] 09
   - [ ] cov-1-10 · [ ] 11 · [ ] 12 · [ ] 13 · [ ] 14 · [ ] 15 · [ ] 16 · [ ] 17
 - [ ] Tự đọc lại ngẫu nhiên 10%; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
