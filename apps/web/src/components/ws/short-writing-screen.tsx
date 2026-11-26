@@ -253,7 +253,10 @@ function Marked({ text, fixes }: { text: string; fixes: ShortResult["sentences"]
     const at = rest.indexOf(f.from);
     if (at < 0) continue;
     parts.push(rest.slice(0, at));
-    parts.push(<del key={key++} className="text-destructive decoration-2">{f.from}</del>, " ", <ins key={key++} className="font-semibold text-success no-underline">{f.to}</ins>);
+    parts.push(
+      <del key={key++} className="rounded-[3px] bg-destructive/12 px-0.5 text-destructive">{f.from}</del>,
+      <ins key={key++} className="ml-[3px] rounded-[3px] bg-success/14 px-[3px] font-semibold text-success no-underline">{f.to}</ins>,
+    );
     rest = rest.slice(at + f.from.length);
   }
   parts.push(rest);
@@ -268,10 +271,10 @@ function Result({ result, mode, title, wordCount, locale }: { result: ShortResul
   const okParts = structure.filter((p) => p.ok).length;
   return (
     <>
-      <section className={cn(card, "flex items-center gap-4")}>
-        <div className="flex size-20 shrink-0 flex-col items-center justify-center rounded-full bg-primary/12 text-primary-text" aria-label={fill(tr("sw.scoreLabel"), { n: result.score })}>
-          <b className="text-3xl leading-none tabular-nums">{result.score}</b>
-          <small className="text-xs text-muted-foreground">/10</small>
+      <section className={cn(card, "flex items-start gap-4 md:items-center")}>
+        <div className="flex size-[68px] shrink-0 items-center justify-center gap-px rounded-full border-4 border-primary md:size-[84px]" aria-label={fill(tr("sw.scoreLabel"), { n: result.score })}>
+          <b className="text-2xl tabular-nums md:text-[30px]">{result.score}</b>
+          <small className="mt-2 text-xs text-muted-foreground">/10</small>
         </div>
         <div className="min-w-0">
           <h1 className="text-lg font-bold">{fill(tr("sw.done"), { title })}</h1>
@@ -286,12 +289,12 @@ function Result({ result, mode, title, wordCount, locale }: { result: ShortResul
       {structure.length > 0 && (
         <section className={card}>
           <h2 className="font-bold">{tr("sw.structure")}</h2>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
             {structure.map((p) => (
-              <li key={p.part} className="flex items-start gap-2 text-sm">
-                {p.ok ? <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden /> : <X className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />}
+              <li key={p.part} className={cn("grid grid-cols-[auto_1fr] items-center gap-x-2 rounded-xl px-3 py-2.5 text-sm", p.ok ? "bg-muted" : "bg-warning/12")}>
+                {p.ok ? <Check className="size-4 text-success" aria-hidden /> : <X className="size-4 text-warning" aria-hidden />}
                 <b className="font-semibold">{tr(`sw.part.${p.part}`)}</b>
-                {p.note && <small className="text-muted-foreground">{p.note}</small>}
+                {p.note && <small className="col-start-2 text-xs text-muted-foreground">{p.note}</small>}
               </li>
             ))}
           </ul>
@@ -302,33 +305,33 @@ function Result({ result, mode, title, wordCount, locale }: { result: ShortResul
           <h2 className="font-bold">{tr("sw.perSentence")}</h2>
           {toFix > 0 && <span className={cn(chip, "text-muted-foreground")}>{fill(tr("sw.toFix"), { n: toFix })}</span>}
         </div>
-        <ol className="mt-3 space-y-3" data-testid="sw-sentences">
+        <ol className="mt-3 flex flex-col" data-testid="sw-sentences">
           {result.sentences.map((s, i) => {
             const fix = s.fixes.length > 0;
             return (
-              <li key={i} className={cn("flex gap-3 rounded-xl p-3", fix ? "bg-warning/8" : "bg-success/8")}>
+              <li key={i} className="flex gap-3 border-t py-3.5 first:border-t-0 first:pt-1">
                 <span
                   className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold", fix ? "bg-warning/20 text-warning" : "bg-success/20 text-success")}
                   aria-label={fill(tr(fix ? "sw.sentenceFix" : "sw.sentenceOk"), { n: i + 1 })}
                 >
                   {fix ? i + 1 : <Check className="size-3.5" aria-hidden />}
                 </span>
-                <div className="min-w-0 space-y-1.5 text-[15px]">
-                  <p className="leading-relaxed">
+                <div className="flex min-w-0 flex-1 flex-col gap-2 text-[15px]">
+                  <p className="leading-[26px]">
                     <Marked text={s.text} fixes={s.fixes} />
                   </p>
                   {s.better && (
-                    <p className="flex gap-2 text-sm">
-                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    <p className="flex items-start gap-2 rounded-xl bg-primary/10 px-3 py-2.5 text-sm">
+                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden />
                       <span>
-                        <small className="block text-xs font-semibold text-muted-foreground">{tr("sw.better")}</small>
+                        <small className="block text-[11px] font-bold tracking-wider text-primary-text uppercase">{tr("sw.better")}</small>
                         {s.better}
                       </span>
                     </p>
                   )}
                   {s.why && (
-                    <p className="flex gap-2 text-sm text-muted-foreground">
-                      <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    <p className="flex gap-1.5 text-[13px] text-muted-foreground">
+                      <Info className="mt-[3px] size-3.5 shrink-0" aria-hidden />
                       <span>{s.why}</span>
                     </p>
                   )}

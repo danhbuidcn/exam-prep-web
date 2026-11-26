@@ -3,7 +3,7 @@
 // paragraph writing from the road, the milestone check (miss → retry unit → miss again → pass), and takes screenshots at
 // 390 / 768 / 1440 × light / dark. Needs AI_PROVIDER=fake on the app for the writing feedback. Exit code 1 on any failed check, horizontal overflow or console error.
 // Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. One browser, no parallel runs.
-// Usage: node tools/road-e2e.mjs [--base http://localhost:3011] [--out docs/reviews/2026-11-19-road-f11] [--no-shots]
+// Usage: node tools/road-e2e.mjs [--base http://localhost:3011] [--out docs/reviews/2026-11-20-road-tiers] [--no-shots]
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -21,7 +21,7 @@ const pw = (() => {
 const args = process.argv.slice(2);
 const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const base = flag("--base", "http://localhost:3011");
-const outDir = flag("--out", "docs/reviews/2026-11-19-road-f11");
+const outDir = flag("--out", "docs/reviews/2026-11-20-road-tiers");
 const shots = !args.includes("--no-shots");
 const { NEXT_PUBLIC_SUPABASE_URL: sb, NEXT_PUBLIC_SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service } = process.env;
 if (!sb || !anon || !service) {
@@ -64,7 +64,14 @@ async function open(device, theme) {
   return { context, page };
 }
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-const shot = async (page, name) => { if (shots) await page.screenshot({ path: path.join(outDir, `${name}.png`) }); };
+// Playwright hides the caret with an inline style on inputs; taken before React hydrates (slow first compile in dev),
+// that style becomes a hydration mismatch. Wait until React owns every input first.
+const hydrated = (page) => page.waitForFunction(() => [...document.querySelectorAll("input,textarea")].every((el) => Object.keys(el).some((k) => k.startsWith("__reactFiber"))), null, { timeout: 30000 });
+const shot = async (page, name) => {
+  if (!shots) return;
+  await hydrated(page);
+  await page.screenshot({ path: path.join(outDir, `${name}.png`) });
+};
 
 try {
   // ---- 1. A new learner lands on the road ----
@@ -128,21 +135,39 @@ try {
 
   // ---- 3. Take screens opened from the road: exit goes back to the road ----
   {
-    // A learner placed in the "format" tier (unit 13) has Reading, Listening, review and check items.
-    await rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ road_start_unit: 13 }) });
+    // A learner placed in the "format" tier (unit 14) has Reading, Writing and check items; "precision" (unit 29) adds
+    // Listening and Speaking. Unit 14, not 13: this walk finishes the unit, and the milestone part below expects unit 13 open.
+    const placeAt = (unit) => rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ road_start_unit: unit }) });
+    await placeAt(14);
     const road = await api("GET", "/ielts/road");
-    ok(road.current.index === 13, "start unit 13: the road opens on unit 13");
+    ok(road.current.index === 14, "start unit 14: the road opens on unit 14");
+    const formatItems = road.current.steps.flatMap((s) => s.items).filter((i) => i.kind === "reading" || i.kind === "listening");
+    ok(formatItems.length > 0 && formatItems.every((i) => i.questionType), `format tier: every Reading/Listening item names its question type (${[...new Set(formatItems.map((i) => i.questionType))].join(", ")})`);
     const { context, page } = await open("desktop", "light");
-    const byKind = (kind) => road.current.steps.flatMap((s) => s.items).find((i) => i.kind === kind && i.href);
-    for (const kind of ["grammar", "dictation", "reading", "listening", "grammar_check", "weekly_check"]) {
-      const item = byKind(kind);
-      if (!item) { console.log(`skip  ${kind}: no such item in unit 1`); continue; }
-      await page.goto(`${base}${item.href}`);
-      await page.waitForLoadState("domcontentloaded");
-      const exit = page.locator("header a[aria-label='Lộ trình'], header button[aria-label='Lộ trình']");
-      await exit.first().waitFor({ timeout: 15000 }).catch(() => {});
-      ok((await exit.count()) > 0, `${kind}: exit button is "Lộ trình" (${item.href})`);
+    const kinds = ["reading", "listening", "writing_t1", "writing_t2", "speaking", "grammar_check", "weekly_check"];
+    const seen = new Set();
+    // Only the current step's items carry a link: walk each unit step by step (finishing each through the API)
+    // and open the first linked item of each kind.
+    for (const unitNo of [14, 29]) {
+      if (unitNo !== 14) await placeAt(unitNo);
+      for (let guard = 0; guard < 11 && seen.size < kinds.length; guard++) {
+        const unit = await api("GET", `/ielts/road/units/${unitNo}`);
+        const step = unit.steps.find((s) => s.state === "current");
+        if (!step) break;
+        for (const item of step.items) {
+          if (!kinds.includes(item.kind) || seen.has(item.kind) || !item.href) continue;
+          seen.add(item.kind);
+          if (item.kind === "speaking") ok(/parts=1,2,3/.test(item.href), `precision tier: speaking opens all 3 parts (${item.href})`);
+          await page.goto(`${base}${item.href}`);
+          await page.waitForLoadState("domcontentloaded");
+          const exit = page.locator("header a[aria-label='Lộ trình'], header button[aria-label='Lộ trình']");
+          await exit.first().waitFor({ timeout: 15000 }).catch(() => {});
+          ok((await exit.count()) > 0, `${item.kind}: exit button is "Lộ trình" (${item.href})`);
+        }
+        for (const item of step.items.filter((i) => !i.done)) await api("POST", `/ielts/road/items/${item.id}/done`);
+      }
     }
+    ok(seen.size === kinds.length, `every take screen was opened from the road (missing: ${kinds.filter((k) => !seen.has(k)).join(", ") || "none"})`);
     await context.close();
   }
 
@@ -211,6 +236,7 @@ try {
         await page.locator("[data-testid=sw-submit]").click();
         await page.waitForSelector("[data-testid=sw-sentences]", { timeout: 30000 });
         await page.waitForSelector("[data-testid=road-finish] a", { timeout: 15000 });
+        await page.waitForFunction(() => !document.querySelector("[data-testid=road-finish]")?.textContent?.includes("…"), null, { timeout: 15000 });
         ok((await page.locator("[data-testid=sw-sentences] > li").count()) === 3, `${tag}: one comment per sentence`);
         ok((await page.locator("[data-testid=sw-sentences] del").count()) >= 1, `${tag}: a mistake is struck through`);
         ok((await overflow(page)) <= 0, `${tag}: no overflow on the result`);
@@ -259,7 +285,9 @@ try {
         await shot(page, `ms-01-cup-sang-${tag}`);
         if (device !== "desktop") await page.locator(`[data-testid=step-${trophy.no}]`).click();
         await page.waitForSelector("[data-testid=milestone-conds]");
-        ok((await page.locator("[data-testid=milestone-conds] li").count()) === 3, `${tag}: the trophy card lists the 3 conditions`);
+        // The right column is in the DOM at every width (hidden below 1024); count the card the learner sees.
+        const card = device === "desktop" ? "[data-testid=road-side]" : ".upop";
+        ok((await page.locator(`${card} [data-testid=milestone-conds] li`).count()) === 3, `${tag}: the trophy card lists the 3 conditions`);
         await shot(page, `ms-02-the-cup-${tag}`);
         await page.goto(`${base}/ielts/plan/milestone/1`);
         await page.waitForSelector("[data-testid=milestone-exam]");
@@ -298,7 +326,7 @@ try {
         await shot(page, `ms-05-ket-qua-chua-dat-${tag}`);
         await page.goto(`${base}/ielts/plan`);
         await page.waitForSelector("[data-testid=unit-banner]");
-        ok((await page.locator("[data-testid=unit-banner]").innerText()).includes("Chặng Ôn luyện"), `${tag}: the banner names the retry unit`);
+        ok(/chặng ôn luyện/iu.test(await page.locator("[data-testid=unit-banner]").innerText()), `${tag}: the banner names the retry unit`);
         await shot(page, `ms-06-chang-on-luyen-${tag}`);
         await page.locator("[data-testid=unit-banner]").click();
         await page.waitForSelector("[data-unit='m1r1']");
