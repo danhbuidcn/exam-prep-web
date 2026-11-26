@@ -26,6 +26,13 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - [x] roots-2-03: lev · lit · loc · luc · magn · mater (44 từ) — mục từ có sẵn từ phiên trước (sửa ielts_tip của major, định nghĩa magnifying); viết 6 nhóm; `validate.mjs roots-2-03` 0 lỗi 0 cảnh báo
   - [x] roots-2-04: medi · mens · ment · min · mut · nav (40 từ) — `validate.mjs roots-2-04` 0 lỗi 0 cảnh báo; tự sửa IPA Wiktionary sai (symmetry, navigator, commuter UK)
   - [x] roots-2-05: neg · nomin · numer · oper · or · ord (43 từ) — viết ở phiên trước; file bị worker khác commit kèm trong `3f7790d`. `validate.mjs roots-2-05` 0 lỗi 0 cảnh báo; 6 nhóm (7·8·6·7·7·8 từ)
-- [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
+- [x] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
+  - Kết quả: đọc 21/208 mục (seed cố định). Sửa 5 chỗ: câu dịch ví dụ magnitude, navigation; ielts_tip naval; pattern negligence (by → of, khớp ví dụ); định nghĩa gracious viết lại cho khỏi sát từ điển. `parts` ghép lại = lemma (12 từ bỏ e câm cuối — format cho phép).
+- [x] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
+  - Kết quả: `validate.mjs roots-2-01 … roots-2-05` → 208 mục, 30 nhóm, 0 lỗi 0 cảnh báo. Toàn bộ: 4 lỗi, đều ở file worker khác (cov-4-16, cov-5-08), không phải roots-2.
 ## Kết quả
+- Phần `roots-2` xong: **30 gốc · 30 nhóm · 208 từ** trong `groups/roots-2-01..05.jsonl` + `entries/roots-2-01..05.jsonl`; 30 slug nhóm trong `plan-full.jsonl` khớp đúng 30 nhóm đã viết.
+- Quyết định: thêm dạng đổi vào `forms` của 6 gốc (gest +gist, lect +lig, lev +lief, luc +lun, mater +matter, mens +meas) cho 7 từ không chứa dạng gốc; sửa tay, không chạy lại `build-plan-full.mjs`.
+- Lỗi script ghi lại (không sửa vì ngoài phạm vi): `check-plan.mjs plan-v3.md` báo 208 lỗi roots-2 kiểu "X is already in written:<cùng slug>" — script so nhóm kế hoạch với chính nhóm đã viết cùng slug, nên sau khi viết xong luôn đỏ (roots-1/3/4, cov-* cũng bị). Nên bỏ qua trùng khi slug giống nhau.
+- File `roots-2-05` bị worker khác commit kèm trong `3f7790d` (nội dung vẫn đúng của phần này).
+- Còn lại: không.
