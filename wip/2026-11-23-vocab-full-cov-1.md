@@ -1,5 +1,8 @@
 # Từ vựng đầy đủ (phủ từ còn thiếu, phần 1/5)
 
+## Handoff
+- 2026-11-26 (lần chạy 2): entries cov-1-02…06 đã có (đã lỡ commit trong `3f7790d` của worker khác), thiếu groups. Đang viết: 01, 02 (sửa 4 lỗi + groups), 03/04 groups, 05/06 groups, 07, 08. Lô nào có đủ 2 file + `validate.mjs cov-1-NN` xanh + đã commit thì tick; còn lại viết tiếp.
+
 Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-scope.md
 
