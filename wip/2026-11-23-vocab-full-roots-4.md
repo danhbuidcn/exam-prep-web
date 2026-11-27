@@ -28,7 +28,7 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - Dòng gốc nằm sẵn trong `plan-full.jsonl` (validate đọc mọi `roots/*.jsonl`) → không tạo `roots/roots-4.jsonl` (sẽ trùng id). Nhóm `part: "1/1"`.
   - Lỗi dữ liệu: 4 từ không chứa dạng nào của gốc → validate sẽ báo lỗi (nhóm volv/fig/stinct còn 5 từ nếu bỏ). Sửa giống roots-1..3: thêm dạng viết vào `spec/roots.txt` và cùng dòng đó trong `plan-full.jsonl` (đã so khớp với output chạy thử `build-plan-full.mjs` ra scratchpad): volv + `volu` (volume), vor + `vour` (devour), fig + `fict` (fictional), stinct + `tingu` (extinguish).
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-4-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
-  - [x] roots-4-01 (7 nhóm, 48 mục; validate 0 lỗi 0 cảnh báo) · [x] roots-4-02 (7 nhóm, 44 mục; 0 lỗi 0 cảnh báo) · [ ] roots-4-03 · [ ] roots-4-04 · [ ] roots-4-05
+  - [x] roots-4-01 (7 nhóm, 48 mục; validate 0 lỗi 0 cảnh báo) · [x] roots-4-02 (7 nhóm, 44 mục; 0 lỗi 0 cảnh báo) · [x] roots-4-03 (7 nhóm, 45 mục; 0 lỗi 0 cảnh báo) · [ ] roots-4-04 · [ ] roots-4-05
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả
