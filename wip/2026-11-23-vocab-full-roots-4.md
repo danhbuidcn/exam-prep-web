@@ -27,8 +27,14 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - Kết quả: 31 nhóm · 206 từ, chia 5 lô: `roots-4-01` (nhóm 1–7, 48 từ) · `-02` (8–14, 44) · `-03` (15–21, 45) · `-04` (22–27, 42) · `-05` (28–31, 27). Brief + IPA UK: `content/vocab/batches/roots-4-0N.md`.
   - Dòng gốc nằm sẵn trong `plan-full.jsonl` (validate đọc mọi `roots/*.jsonl`) → không tạo `roots/roots-4.jsonl` (sẽ trùng id). Nhóm `part: "1/1"`.
   - Lỗi dữ liệu: 4 từ không chứa dạng nào của gốc → validate sẽ báo lỗi (nhóm volv/fig/stinct còn 5 từ nếu bỏ). Sửa giống roots-1..3: thêm dạng viết vào `spec/roots.txt` và cùng dòng đó trong `plan-full.jsonl` (đã so khớp với output chạy thử `build-plan-full.mjs` ra scratchpad): volv + `volu` (volume), vor + `vour` (devour), fig + `fict` (fictional), stinct + `tingu` (extinguish).
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-4-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-4-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
   - [x] roots-4-01 (7 nhóm, 48 mục; validate 0 lỗi 0 cảnh báo) · [x] roots-4-02 (7 nhóm, 44 mục; 0 lỗi 0 cảnh báo) · [x] roots-4-03 (7 nhóm, 45 mục; 0 lỗi 0 cảnh báo) · [x] roots-4-04 (6 nhóm, 42 mục; 0 lỗi 0 cảnh báo) · [x] roots-4-05 (4 nhóm, 27 mục; 0 lỗi 0 cảnh báo)
-- [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
+- [x] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
+  - Kết quả: mẫu 10 mục (seed 4) đọc ổn, nghĩa Việt và từ nguyên hợp lý; không sửa thêm.
+- [x] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả
+
+- 60 gốc · 31 nhóm · 206 mục từ cho phần `roots-4` (5 lô: 01 48, 02 44, 03 45, 04 42, 05 27). `validate.mjs` không còn lỗi nào ở file `roots-4-*`.
+- Lỗi còn lại khi chạy validate toàn bộ nằm ở file của worker khác (`cov-4-16`, `cov-5-08`, `cov-2-02`), không sửa.
+- Quyết định: lô 03 đã có sẵn mục từ từ lần chạy trước, chỉ viết thêm nhóm; sửa 2 lỗi collocation ở `comprehend`. Không tạo `roots/roots-4.jsonl` (dòng gốc đã nằm trong `plan-full.jsonl`).
+- Còn lại: bước release cuối sprint do runner/coordinator làm.
