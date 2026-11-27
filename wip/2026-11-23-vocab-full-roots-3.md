@@ -17,6 +17,11 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Chỉ tạo/sửa file có tiền tố `roots-3`; không sửa script/định dạng/plan (thấy lỗi → ghi Kết quả). Từ đã có ở nhóm khác thì không viết lại (`validate.mjs` bắt trùng).
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
+## Tiết kiệm token (bắt buộc)
+- Không `Read` nguyên `plan-v3.md`, `plan-full.jsonl` hay lô mẫu lớn: dùng `grep -n`/`sed -n 'a,bp'` lấy đúng phần `roots-3`, lô mẫu đọc tối đa 20 dòng.
+- Mỗi lô: 1 lệnh Bash gộp (`plan-batch` → viết file → `validate.mjs` → `git commit`); `validate` chỉ xem dòng lỗi (`| tail -20`).
+- Đã commit lô nào thì không đọc lại file lô đó; xong 4–5 lô mà context lớn → ghi `## Handoff` rồi dừng (runner resume bằng phiên mới).
+
 ## Plan
 - [x] Đọc phần `roots-3` của plan-full, định dạng, lô mẫu
   - Kết quả: 30 nhóm/210 từ, dòng gốc đã có trong `plan-full.jsonl` (không cần `roots/roots-3.jsonl`). `validate.mjs` bắt **mọi** từ của nhóm gốc có phần gốc nằm trong `forms`; 10 từ không viết được: appease, prior, priority, saint, assault, execute, spouse, contagious, orient, orientation → thêm dạng chữ (đúng từ nguyên) vào `forms` của 8 gốc trong `plan-full.jsonl` + `spec/roots.txt`: orig+`ori`, pac+`peas`, prim+`pri`, sacr+`saint`, sult+`sault`, sequ+`ecut`, spons+`spous`, tact+`tag` (commit 467ce6c; không chạy lại `build-plan-full.mjs` vì nó viết lại plan-v3).

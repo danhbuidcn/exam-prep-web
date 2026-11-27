@@ -15,6 +15,11 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 - Chỉ viết đúng các nhóm của phần `cov-2`: không thêm, bớt, đổi từ; cần đổi → ghi Kết quả. File: `content/seed/vocab/{entries,groups}/cov-2-NN.jsonl`, `content/vocab/batches/cov-2-*.md`.
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Ví dụ ở mức người học IELTS 6.0–7.5, tự nhiên.
 
+## Tiết kiệm token (bắt buộc)
+- Không `Read` nguyên `plan-v3.md`, `plan-full.jsonl` hay lô mẫu lớn: dùng `grep -n`/`sed -n 'a,bp'` lấy đúng phần `cov-2`, lô mẫu đọc tối đa 20 dòng.
+- Mỗi lô: 1 lệnh Bash gộp (`plan-batch` → viết file → `validate.mjs` → `git commit`); `validate` chỉ xem dòng lỗi (`| tail -20`).
+- Đã commit lô nào thì không đọc lại file lô đó; xong 4–5 lô mà context lớn → ghi `## Handoff` rồi dừng (runner resume bằng phiên mới).
+
 ## Plan
 - [x] Đọc định dạng, phần `cov-2` của plan-v3, lô mẫu → 777 từ, đều B1; validator không so với plan-v3 nên gom lại nhóm được tự do trong phần này.
 - [x] Gom lại 777 từ thành nhóm có chủ đề thật (6–8 từ, cùng lemma khác từ loại ở nhóm khác), chia 16 lô `cov-2-01…16` ≤ 50 từ; kiểm bằng script (đủ 777, không trùng, slug mới) → 109 nhóm (thay 111), bảng [cov-2-groups.tsv](../content/vocab/batches/cov-2-groups.tsv); brief mỗi lô `content/vocab/batches/cov-2-NN.md` có mục "Fixed groups".

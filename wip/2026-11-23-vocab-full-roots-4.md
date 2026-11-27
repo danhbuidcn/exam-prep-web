@@ -17,6 +17,11 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
 - Chỉ tạo/sửa file có tiền tố `roots-4`; không sửa script/định dạng/plan (thấy lỗi → ghi Kết quả). Từ đã có ở nhóm khác thì không viết lại (`validate.mjs` bắt trùng).
 - Tự viết, không chép/diễn lại sát từ điển có bản quyền. Người học IELTS 5.5–7.0, ví dụ tự nhiên, nghĩa Việt đúng.
 
+## Tiết kiệm token (bắt buộc)
+- Không `Read` nguyên `plan-v3.md`, `plan-full.jsonl` hay lô mẫu lớn: dùng `grep -n`/`sed -n 'a,bp'` lấy đúng phần `roots-4`, lô mẫu đọc tối đa 20 dòng.
+- Mỗi lô: 1 lệnh Bash gộp (`plan-batch` → viết file → `validate.mjs` → `git commit`); `validate` chỉ xem dòng lỗi (`| tail -20`).
+- Đã commit lô nào thì không đọc lại file lô đó; xong 4–5 lô mà context lớn → ghi `## Handoff` rồi dừng (runner resume bằng phiên mới).
+
 ## Plan
 - [x] Đọc phần `roots-4` của plan-full, định dạng, lô mẫu
   - Kết quả: 31 nhóm · 206 từ, chia 5 lô: `roots-4-01` (nhóm 1–7, 48 từ) · `-02` (8–14, 44) · `-03` (15–21, 45) · `-04` (22–27, 42) · `-05` (28–31, 27). Brief + IPA UK: `content/vocab/batches/roots-4-0N.md`.
