@@ -27,7 +27,7 @@ Owner (2026-11-23): "gốc từ quá ít, tôi muốn dữ liệu đầy đủ �
   - Kết quả: 30 nhóm/210 từ, dòng gốc đã có trong `plan-full.jsonl` (không cần `roots/roots-3.jsonl`). `validate.mjs` bắt **mọi** từ của nhóm gốc có phần gốc nằm trong `forms`; 10 từ không viết được: appease, prior, priority, saint, assault, execute, spouse, contagious, orient, orientation → thêm dạng chữ (đúng từ nguyên) vào `forms` của 8 gốc trong `plan-full.jsonl` + `spec/roots.txt`: orig+`ori`, pac+`peas`, prim+`pri`, sacr+`saint`, sult+`sault`, sequ+`ecut`, spons+`spous`, tact+`tag` (commit 467ce6c; không chạy lại `build-plan-full.mjs` vì nó viết lại plan-v3).
   - Chia lô: 01 = nhóm 1–6 (43 từ) · 02 = 7–12 (42) · 03 = 13–19 (48) · 04 = 20–25 (39) · 05 = 26–30 (38).
 - [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch roots-3-01 --words …` để lấy IPA UK); mỗi lô `validate.mjs` xanh rồi commit ngay
-  - Tiến độ: 01 ✓ (4ab0347) · 02 ✓ (e72d713) · 03 ✓ (7 nhóm, 48 từ) · 04 ✓ (6 nhóm, 39 từ) · brief IPA lô 03–05 đã tạo (`content/vocab/batches/roots-3-0{3,4,5}.md`)
+  - Tiến độ: 01 ✓ (4ab0347) · 02 ✓ (e72d713) · 03 ✓ (7 nhóm, 48 từ) · 04 ✓ (6 nhóm, 39 từ) · 05 ✓ (5 nhóm, 38 từ) · brief IPA lô 03–05 đã tạo (`content/vocab/batches/roots-3-0{3,4,5}.md`)
 - [ ] Tự đọc lại ngẫu nhiên 10% mục từ; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số gốc/nhóm/từ vào Kết quả
 ## Kết quả
