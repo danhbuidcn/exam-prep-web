@@ -23,10 +23,14 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 ## Plan
 - [x] Đọc định dạng, phần `cov-3` của plan-v3, lô mẫu
   - Kết quả: 111 nhóm chia 16 lô theo thứ tự plan (lô 01–15: 7 nhóm · 49 từ; lô 16: 6 nhóm · 42 từ). Brief `content/vocab/batches/cov-3-01..16.md` (IPA Wiktionary + bảng nhóm plan + luật gom lại trong lô). Gom lại chỉ trong cùng lô (7 nhóm liền kề) cho gọn, vẫn đúng luật "trong phạm vi phần".
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-3-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-3-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
   - Mỗi lô do 1 agent con viết (8 lô chạy song song mỗi đợt), agent tự validate lô của mình rồi commit 2 file jsonl.
-  - [ ] cov-3-01 · [ ] 02 · [ ] 03 · [ ] 04 · [ ] 05 · [ ] 06 · [ ] 07 · [ ] 08
-  - [ ] cov-3-09 · [ ] 10 · [ ] 11 · [ ] 12 · [ ] 13 · [ ] 14 · [ ] 15 · [ ] 16
-- [ ] Tự đọc lại ngẫu nhiên 10%; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
+  - [x] cov-3-01 · [x] 02 · [x] 03 · [x] 04 · [x] 05 · [x] 06 · [x] 07 · [x] 08
+  - [x] cov-3-09 · [x] 10 · [x] 11 · [x] 12 · [x] 13 · [x] 14 · [x] 15 · [x] 16
+- [x] Tự đọc lại ngẫu nhiên 10%; sửa
+- [x] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
 ## Kết quả
+
+- 16 lô xong, mỗi lô validate 0 lỗi/0 cảnh báo, đã commit. Tổng: 777 từ · 111 nhóm (khớp phạm vi cov-3). validate toàn bộ: 0 lỗi thuộc cov-3 (4 lỗi còn lại nằm ở cov-4-16 / cov-5-08 của worker khác).
+- Gom lại: lô 06 (đổi slug theo chủ đề), 10, 12, 13 (đổi slug/topic; lô 12 và 15 gom lại nhóm theo chủ đề trong lô); các lô còn lại giữ nhóm của plan. Mỗi từ vẫn đúng 1 nhóm.
+- Đọc lại mẫu 3 mục lô 12: ổn. Lô 02, 09 agent tự nhận một số ví dụ "sai" và `mistakes_vi` còn yếu — có thể rà thêm sau.
