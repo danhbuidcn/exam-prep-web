@@ -6,7 +6,9 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 - Chạy: `tools/queue-run.py` (nền, `nohup setsid`). Lấy dòng `todo` đầu tiên có mọi `Cần` đã `done`, mở 1 worker cho việc đó, chờ xong rồi mở worker việc kế. Mỗi việc một worker, hiện riêng trên panel.
 - Worker làm 1 việc: commit nhỏ, `git add <đường dẫn cụ thể>`, push, rồi đổi dòng thành `done`.
 - Việc không thành `done` (hết token hoặc `blocked`) → script dừng. Hết token: chạy lại `tools/queue-run.py` sau reset; worker đọc Handoff trong file wip và làm tiếp.
-- Không deploy, không `db push` PROD trừ Q12 và khi owner đã `ok`.
+- Không deploy, không `db push` PROD trừ Q12. Owner đã cho phép deploy (2026-11-23 và 2026-11-28: "commit, push, deploy để user dùng được sản phẩm thật"), nên Q12 tự chạy khi Q1–Q11, Q13, Q14 xong.
+- Q12 trước `db push`: sao lưu DB PROD (`pg_dump` ra thư mục ngoài repo); dry-run xanh; sau deploy kiểm PROD, lỗi thì Instant Rollback trên Vercel.
+- Giám sát: `tools/queue-supervisor.sh` chạy lại `queue-run` sau khi hết token và đánh `blocked` việc fail 3 lần liên tiếp.
 
 ## Việc
 
@@ -26,7 +28,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q10 | Lộ trình 0→7.0: mockup Hôm nay + Lộ trình | docs/specs/design, tools | Q9 | todo | [road-7-mockup](../wip/2026-11-23-road-7-mockup.md) |
 | Q11 | Lộ trình 0→7.0: code core + API + web + e2e | packages/core, apps/web | Q5 Q6 Q10 | todo | [road-7-code](../wip/2026-11-23-road-7-code.md) |
 | Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | todo | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
-| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13, Q14 + owner `ok` | blocked | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
+| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13, Q14 | todo | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
 
 ## Chưa xếp hàng
 - `2026-11-18-road-daily-step`: chờ owner chốt mockup v4.
