@@ -10,7 +10,8 @@ Owner (2026-11-28): deploy để user dùng sản phẩm thật. Q12 phát hành
 PROD có đủ nhóm từ Đợt 2; số bản ghi PROD khớp số file; trang Từ vựng chạy.
 
 ### Plan
-- [ ] Sao lưu DB PROD ra ngoài repo; `word-groups/seed.mjs` lên DB PROD; đếm khớp
+- [x] Sao lưu DB PROD ra ngoài repo; `word-groups/seed.mjs` lên DB PROD; đếm khớp
 - [ ] Tăng version, `docs/release.md`, `deploy.sh`, ghi `app_config`; commit, push
 - [ ] Kiểm PROD: danh sách nhóm Đợt 2 mở được, 1 nhóm học được; lỗi thì rollback Vercel
 ## Kết quả
+- Sao lưu: `~/backups/exam-prep-web/prod-public-2026-11-28-p2.dump` (4,8 MB). `seed.mjs --cloud`: word_groups 875 → 1032 (+157), word_roots 332, đúng số file.
