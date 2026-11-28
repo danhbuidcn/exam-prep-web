@@ -14,7 +14,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | --- | --- | --- | --- | --- | --- |
 | Q1 | Từ vựng cov-2: lô 04–14, 16; đọc lại 10%; validate | content/vocab | — | done | [cov-2](../wip/2026-11-23-vocab-full-cov-2.md) |
 | Q2 | Từ vựng cov-4: viết lô, đọc lại 10%; validate | content/vocab | — | done | [cov-4](../wip/2026-11-23-vocab-full-cov-4.md) |
-| Q3 | Từ vựng cov-5: lô 08 trở đi, đọc lại 10%; validate | content/vocab | — | todo | [cov-5](../wip/2026-11-23-vocab-full-cov-5.md) |
+| Q3 | Từ vựng cov-5: lô 08 trở đi, đọc lại 10%; validate | content/vocab | — | done | [cov-5](../wip/2026-11-23-vocab-full-cov-5.md) |
 | Q4 | Kiểm tra từ vựng đầy đủ: độ phủ, seed local, demo data, review | content/vocab, tools | Q1 Q2 Q3 | todo | [verify](../wip/2026-11-23-vocab-full-verify.md) |
 | Q5 | Đồng bộ khảo sát + Cài đặt: `startUnitFromSurvey`, phút/ngày | packages/core, apps/web | — | todo | [code-sync-account](../wip/2026-11-23-code-sync-account.md) |
 | Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | todo | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
