@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-28 | Trang Hướng dẫn sử dụng trong Tài khoản (nội dung + mockup, rồi code + deploy) | ⏳ trong hàng đợi (Q17, Q18), sau Q4b, Q15, Q16 | [mockup](2026-11-28-user-guide-mockup.md) · [code](2026-11-28-user-guide-code.md) |
 | 2026-11-28 | Kiểm bản đã release: e2e local + ảnh + review diff | ⏳ trong hàng đợi (Q16) | [release-verify](2026-11-28-release-verify.md) |
 | 2026-11-28 | Release nội dung Đợt 2 lên PROD | ⏳ trong hàng đợi (Q15) | [release-vocab-p2](2026-11-28-release-vocab-p2.md) |
 | 2026-11-28 | Docker một lệnh cho local (Supabase + web + công cụ) | ✅ xong (Q13) | [docker-one-command](2026-11-28-docker-one-command.md) |
