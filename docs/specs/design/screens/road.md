@@ -2,11 +2,22 @@
 
 Code: [road.js](../demo/js/screens/road.js) · [road.css](../demo/css/road.css). Spec: [F11](../../sprint-5/F11-road.md). Mở: `docs/specs/design/demo/index.html#/ielts/plan`. Ảnh: `screenshots/road-*` (các kịch bản) và `screenshots/flow-road-*` (luồng thật).
 
-## Hai chế độ
+## Hôm nay + Lộ trình 0→7.0 (Q10, 2026-11-28) — thay màn bản đồ ở `#/ielts/plan`
+
+Quyết định: `#/ielts/plan` giờ là **Hôm nay**, `#/ielts/plan/road` là **Lộ trình**; menu "Lộ trình" đổi thành "Hôm nay". Bản đồ cũ (46 chặng × 10 bước) chỉ còn qua `?s=live` hoặc `?s=<kịch bản>` bên dưới để code cũ tham chiếu; Q11 viết code theo màn mới. Code: [road7.js](../demo/js/screens/road7.js) · [road7.css](../demo/css/road7.css); dữ liệu `data/road.js` (`node tools/build-demo-data.mjs road` từ `content/road/curriculum.json`).
+
+- **Hôm nay**: "Ngày N / 364 · tầng", tên bài, ≤ 3 mục (tên + phút), một nút lớn "Bắt đầu" / "Làm tiếp" cho mục kế tiếp, dải 7 chấm "Tuần này". Xong mục bắt buộc → "Đã đạt hôm nay" + chuỗi (còn mục thêm: nút "Làm thêm"); xong hết → "Hôm nay đã xong". Không XP, huy hiệu, bộ lọc.
+- **Lộ trình**: danh sách 52 tuần theo tầng; bấm tuần mở các ngày; ngày đã xong có dấu ✓, hôm nay là link về Hôm nay, ngày sau khoá mờ (`aria-disabled`).
+- Ngày hiện tại = ngày đầu tiên chưa "qua"; ngày chỉ qua khi xong mục bắt buộc và đã sang ngày mới ("Sang ngày mai"), nên không mở trước ngày.
+- Khảo sát quyết định ngày bắt đầu (band 4.0→chặng 5, 4.5→8, 5.0→15, 5.5→21, 6.0→27, ≥6.5→32) kèm 1 dòng "Bắt đầu từ ngày X vì…"; chưa khảo sát → ngày 1 + link "Làm khảo sát".
+- Trạng thái: ngày đầu, đang làm dở, đã đạt, xong hết, ngày kiểm tra/ôn (chip), bắt đầu theo khảo sát, chưa khảo sát, hoàn thành toàn bộ. Kịch bản chụp ảnh `?sc=first|mid|part|done|all|rest|check|survey|nosurvey|end`.
+- Luồng kiểm: [demo-flow-road7.mjs](../../../../tools/demo-flow-road7.mjs); ảnh `screenshots/flow-road7-*`.
+
+## Hai chế độ (bản đồ cũ)
 
 | Chế độ | URL | Dữ liệu |
 | --- | --- | --- |
-| **live** (mặc định) | `#/ielts/plan` | Chặng bắt đầu từ khảo sát; mục xong = `A.engine.progress.isDone('road', <id>)`; chuỗi, "đạt hôm nay" từ engine |
+| **live** | `#/ielts/plan?s=live` | Chặng bắt đầu từ khảo sát; mục xong = `A.engine.progress.isDone('road', <id>)`; chuỗi, "đạt hôm nay" từ engine |
 | Kịch bản | `?s=new\|mid\|done\|stepdone\|f9\|ms\|msf\|rev\|m2\|fmt` | Trạng thái dựng sẵn để chụp ảnh; không ghi vào engine |
 
 ## Vòng học thật (live)

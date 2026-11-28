@@ -13,8 +13,12 @@ Owner (2026-11-23): "giao diện tối giản, dễ thao tác". Tự làm, khôn
 - Màn khảo sát đầu vào quyết định ngày bắt đầu (người đã vững bỏ tầng Tiền IELTS/Nền tảng): hiển thị rõ "Bắt đầu từ ngày X vì…" 1 dòng.
 
 ## Plan
-- [ ] `tools/build-demo-data.mjs road` → `data/road.js`; engine đọc ngày hiện tại từ `progress` + `DATA.TODAY`
-- [ ] Màn "Hôm nay" (route `/ielts/plan`) + màn "Lộ trình" (`/ielts/plan/week` hoặc route hiện có) theo Context; thay màn Đường học bản đồ cũ nếu mâu thuẫn (ghi quyết định vào Kết quả); mọi trạng thái: ngày đầu, đang làm dở, xong, ngày nghỉ/ôn, hoàn thành toàn bộ, chưa khảo sát
-- [ ] `tools/demo-flow-road7.mjs`: vào app → Hôm nay → làm 1 mục (từ vựng) → quay về → tick → xong hết → Sang ngày mai → Ngày 2; không lỗi console; ảnh 3 cỡ × sáng/tối; `mockup-shots`, `check-shell.mjs`, `check-tokens.sh` xanh
-- [ ] Cập nhật `docs/specs/design/screens/road.md` + spec F11 (1–2 dòng); commit chỉ tiêu đề
+- [x] `tools/build-demo-data.mjs road` → `data/road.js`; engine đọc ngày hiện tại từ `progress` + `DATA.TODAY`
+- [x] Màn "Hôm nay" (route `/ielts/plan`) + màn "Lộ trình" (`/ielts/plan/week` hoặc route hiện có) theo Context; thay màn Đường học bản đồ cũ nếu mâu thuẫn (ghi quyết định vào Kết quả); mọi trạng thái: ngày đầu, đang làm dở, xong, ngày nghỉ/ôn, hoàn thành toàn bộ, chưa khảo sát
+- [x] `tools/demo-flow-road7.mjs`: vào app → Hôm nay → làm 1 mục (từ vựng) → quay về → tick → xong hết → Sang ngày mai → Ngày 2; không lỗi console; ảnh 3 cỡ × sáng/tối; `mockup-shots`, `check-shell.mjs`, `check-tokens.sh` xanh
+- [x] Cập nhật `docs/specs/design/screens/road.md` + spec F11 (1–2 dòng); commit chỉ tiêu đề
 ## Kết quả
+- Dữ liệu: `data/road.js` (211 KB) từ `node tools/build-demo-data.mjs road`; ngày hiện tại suy ra từ `progress` (id `d<ngày>.<mục>`) + `DATA.TODAY`; ngày chỉ qua khi xong mục bắt buộc và đã sang ngày mới.
+- Quyết định: `/ielts/plan` = Hôm nay, `/ielts/plan/road` = Lộ trình (module mới `road7.js`, nạp trước `road.js`); bản đồ cũ chỉ còn qua `?s=live` / `?s=<kịch bản>`; menu "Lộ trình" đổi thành "Hôm nay". Các flow cũ (road, day, account, grammar, vocab) đổi sang `?s=live`.
+- Kiểm: `demo-flow-road7` OK (ngày 1 → làm mục → tick → xong hết → Lộ trình → Sang ngày mai → Ngày 2 → khảo sát band 5.5 bắt đầu ngày 202); `check-shell` 489 màn OK; `check-tokens` OK; `mockup-shots --module road7` OK; `check-doc-links` OK; flow road/day/account/grammar/vocab OK.
+- Ảnh: `screenshots/flow-road7-*` (3 cỡ × sáng/tối), `screenshots/road7-*`.

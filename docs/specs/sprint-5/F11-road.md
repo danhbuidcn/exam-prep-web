@@ -137,6 +137,10 @@ Bản 2026-11-23 (thay bảng 46 chặng). Mỗi ô "Bước học" = mẫu 1 ng
 - API thêm `POST /ielts/road/items/:key/done` (màn kết quả gọi) và `POST /ielts/road/skip-diagnostic`; `GET /ielts/road` trả thêm `header.last7`, `header.weekday`, `header.bands`, `header.targets`, `diagnostic`.
 - Ảnh chụp bản code: `docs/reviews/2026-11-19-road-f11/`; test trình duyệt: `tools/road-e2e.mjs`.
 
+## Mockup Hôm nay + Lộ trình (2026-11-28, Q10)
+
+`/road` thành màn **Hôm nay** (1 ngày, ≤ 3 mục, 1 nút lớn) và **Lộ trình** (52 tuần, bấm mở ngày, ngày sau khoá), thay bản đồ chặng; chi tiết và trạng thái: [road.md](../design/screens/road.md#hôm-nay--lộ-trình-070-q10-2026-11-28--thay-màn-bản-đồ-ở-ielts-plan).
+
 ## Cần sửa code (2026-11-23, theo lộ trình từng ngày)
 
 - `curriculum.ts` đọc [curriculum.json](../../../content/road/curriculum.json) thay cho mẫu `PATTERNS`: 36 chặng (`UNITS`), `TIER_FIRST_UNIT` 1/5/15/27, `MILESTONE_UNITS` 14/26/31/36, `UNIT_TOPICS` theo `units[].topic`; khoá item vẫn `u{chặng}s{bước}i{mục}`.
