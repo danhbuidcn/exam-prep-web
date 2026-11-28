@@ -853,7 +853,13 @@
     if (R.data) return true;
     if (!R.busy) {
       R.busy = true; R.err = false;
-      A.loadData('vocab').then(function (d) {
+      A.loadData('vocab').then(function (m) {
+        return Promise.all(m.parts.map(function (n) { return A.loadData(n); })).then(function (parts) {
+          var d = { groups: [], entries: {}, roots: m.roots, collocations: m.collocations };
+          parts.forEach(function (p) { d.groups = d.groups.concat(p.groups); Object.assign(d.entries, p.entries); });
+          return d;
+        });
+      }).then(function (d) {
         R.data = d; R.busy = false; R.by = {};
         R.order = d.groups.map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) { return (CEFR_RANK[a.g.cefr] - CEFR_RANK[b.g.cefr]) || (a.i - b.i); }).map(function (x) { return x.g; });
         R.order.forEach(function (g) { R.by[g.slug] = g; });
