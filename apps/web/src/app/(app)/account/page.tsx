@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpenIcon, ChevronRightIcon, LockIcon, MailIcon } from "lucide-react";
+import { BookOpenIcon, ChevronRightIcon, CircleHelpIcon, LockIcon, MailIcon } from "lucide-react";
 import { requireUser } from "@/lib/db/session";
 import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
@@ -37,6 +37,9 @@ export default async function AccountPage() {
           <ListRow icon={MailIcon} label={tr("email")} value={email} />
           <PasswordRow locale={locale} />
         </ListGroup>
+        <ListGroup label={tr("help")}>
+          <ListRow icon={CircleHelpIcon} label={tr("userGuide")} href="/account/guide" />
+        </ListGroup>
         <ListGroup label={tr("yourRights")}>
           <ListRow icon={BookOpenIcon} label={tr("termsLink")} href="/terms" />
           <ListRow icon={LockIcon} label={tr("privacyLink")} href="/privacy" />
@@ -57,6 +60,9 @@ export default async function AccountPage() {
           <SettingRow label={tr("changePassword")} hint={tr("passwordHint")} block>
             <PasswordForm locale={locale} id="password-form" />
           </SettingRow>
+        </SectionCard>
+        <SectionCard icon={CircleHelpIcon} title={tr("help")}>
+          <SettingRow label={tr("userGuide")}>{view("/account/guide")}</SettingRow>
         </SectionCard>
         <SectionCard icon={LockIcon} title={tr("yourRights")}>
           <SettingRow label={tr("termsLink")}>{view("/terms")}</SettingRow>
