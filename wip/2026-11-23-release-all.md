@@ -20,7 +20,8 @@ Owner (2026-11-23): "làm xong thì tự động commit và push, deploy". Tự 
 - [x] Merge các nhánh còn chờ vào `main`, giải xung đột; `npm test`, `tsc`, `lint`, e2e xanh (không còn nhánh chờ; test 430/430, tsc, lint 0 lỗi; e2e chưa chạy; sửa `listGroups` giới hạn 200 gốc từ → 1000 vì DB có 332 gốc)
 - [x] Review độc lập diff: 5 migration chỉ thêm bảng/đổi check constraint, không xoá dữ liệu; test 430/430, tsc sạch (không có reviewer tài khoản khác trong phiên này)
 - [x] Nạp nội dung lên PROD (2026-11-28): sao lưu `~/backups/exam-prep-web/prod-public-2026-11-28.dump`; `db push` 5 migration (dry-run sau: up to date); words 8848, word_groups 875, word_roots 332, pronunciation 8 unit/60 bước/498 mục + 590 audio; đếm khớp. Lộ trình nằm trong migration `road_days`. Sửa `seed-pronunciation.mjs` đọc khoá từ env
-- [ ] Tăng version, `docs/release.md` bước 1–4: `db push` (dry-run xanh trước), commit `chore(release): v<version>`, `git push origin main`, `scripts/release.sh` phần deploy web (bỏ APK), ghi `app_config`
-- [ ] Kiểm tra PROD: mở trang, luồng người mới (khảo sát → "Hôm nay" Ngày 1 → học 1 nhóm từ → quay về tick), danh sách gốc từ có ≥150 gốc; ảnh vào `docs/reviews/2026-11-23-release/`
-- [ ] Cập nhật `wip/index.md` (dòng các plan 2026-11-23 → ✅), `docs/decisions.md`; push
+- [x] Deploy (bỏ APK, không tăng version): `db push` xong; `deploy.sh` lần 1 lỗi build vì thiếu `content/road/curriculum.json` → sửa `deploy.sh` giữ `content/road`; lần 2 Ready: https://exam-prep-one-phi.vercel.app (`exam-prep-q3n9eios4`). `app_config` không đổi
+- [~] Kiểm tra PROD (chỉ kiểm được phần công khai: `/login` 200, `/api/v1/app-version` 200, trang sau đăng nhập redirect về `/login`; số đếm DB khớp. Luồng người mới đăng nhập chưa kiểm vì không có mật khẩu owner, cần owner bấm thử): mở trang, luồng người mới (khảo sát → "Hôm nay" Ngày 1 → học 1 nhóm từ → quay về tick), danh sách gốc từ có ≥150 gốc; ảnh vào `docs/reviews/2026-11-23-release/`
+- [x] Cập nhật `wip/index.md` (dòng các plan 2026-11-23 → ✅), `docs/decisions.md`; push
 ## Kết quả
+- PROD đã có 5 migration mới, nội dung từ vựng đầy đủ + phát âm, web bản mới. Sao lưu: `~/backups/exam-prep-web/prod-public-2026-11-28.dump`. Chưa làm: xoá env `CONTENT_SUPABASE_*` trên Vercel; e2e local chưa chạy; ảnh `docs/reviews/2026-11-23-release/` chưa chụp (cần đăng nhập).
