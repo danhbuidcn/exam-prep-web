@@ -6,7 +6,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 - Chạy: `tools/queue-run.py` (nền, `nohup setsid`). Lấy dòng `todo` đầu tiên có mọi `Cần` đã `done`, mở 1 worker cho việc đó, chờ xong rồi mở worker việc kế. Mỗi việc một worker, hiện riêng trên panel.
 - Worker làm 1 việc: commit nhỏ, `git add <đường dẫn cụ thể>`, push, rồi đổi dòng thành `done`.
 - Việc không thành `done` (hết token hoặc `blocked`) → script dừng. Hết token: chạy lại `tools/queue-run.py` sau reset; worker đọc Handoff trong file wip và làm tiếp.
-- Không deploy, không `db push` PROD trừ Q11 và khi owner đã `ok`.
+- Không deploy, không `db push` PROD trừ Q12 và khi owner đã `ok`.
 
 ## Việc
 

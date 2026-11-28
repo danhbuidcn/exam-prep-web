@@ -26,7 +26,7 @@ def deps(need):
 
 
 while True:
-    subprocess.run(["git", "pull", "-q", "--rebase"], cwd=root)
+    subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=root)
     rows = load()
     st = {r["id"]: r["status"] for r in rows}
     nxt = next((r for r in rows if r["status"] == "todo" and all(st.get(d) == "done" for d in deps(r["need"]))), None)
@@ -43,7 +43,7 @@ Cuối: báo cáo ngắn tiếng Việt.
 """)
     print("run", nxt["id"], flush=True)
     subprocess.run(["tools/claude-worker.sh", acc, f"ep-{nxt['id'].lower()}", str(brief), str(root), model, effort, nxt["wip"]], cwd=root)
-    subprocess.run(["git", "pull", "-q", "--rebase"], cwd=root)
+    subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=root)
     if {r["id"]: r["status"] for r in load()}[nxt["id"]] != "done":
         print(nxt["id"], "not done; stop (token limit or blocked)")
         break
