@@ -14,8 +14,9 @@ e2e xanh trên stack local; ảnh 390/1440 các màn chính; danh sách lỗi v�
 - Lỗi cần sửa trên PROD: sửa trên main, commit nhỏ, ghi vào Kết quả; việc deploy lại do owner quyết.
 
 ### Plan
-- [ ] Chạy e2e hiện có + `tools/road-e2e.mjs` (stack Docker local, Q13)
+- [x] Chạy e2e hiện có + `tools/road-e2e.mjs` (stack Docker local, Q13)
 - [ ] Chụp ảnh luồng người mới và các màn chính vào `docs/reviews/2026-11-23-release/`
 - [ ] Đọc diff từ bản PROD trước tới nay (ngoài 5 migration): tìm lỗi Critical/Major; sửa
 - [ ] Smoke PROD không đăng nhập; ghi kết quả
 ## Kết quả
+- e2e local (Docker, web :3002): `road7-e2e` 26 check xanh; `road-e2e` xanh sau khi sửa script theo route mới (đường học tầng nay ở `/ielts/plan/map`, `/ielts/plan` là Hôm nay). Ảnh: `docs/reviews/2026-11-23-release/road7`, `road`.

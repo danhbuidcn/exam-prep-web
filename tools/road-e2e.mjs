@@ -77,9 +77,9 @@ try {
   // ---- 1. A new learner lands on the road ----
   {
     const { context, page } = await open("desktop", "light");
-    await page.goto(`${base}/`);
-    await page.waitForURL(/\/ielts\/plan/, { timeout: 30000 });
-    ok(true, "/ opens the road");
+    await page.goto(`${base}/ielts/plan/map`);
+    await page.waitForURL(/\/ielts\/plan\/map/, { timeout: 30000 });
+    ok(true, "the road map opens");
     await page.waitForSelector("[data-testid=road]");
     ok((await page.locator('[data-testid=road] [data-state=current]').count()) === 1, "exactly one current step");
     ok((await page.locator('[data-state=locked]').count()) === 9, "the other 9 steps of unit 1 are locked");
@@ -123,6 +123,7 @@ try {
     await shot(page, "road-18-result-back-desktop-light");
     await page.click("[data-testid=road-back]");
     await page.waitForURL(/\/ielts\/plan$/);
+    await page.goto(`${base}/ielts/plan/map`);
     await page.waitForSelector("[data-state=current]");
     ok((await page.locator("[data-testid=step-2]").getAttribute("data-state")) === "current", "back on the road: step 2 is current");
     ok((await page.locator("[data-testid=step-1]").getAttribute("data-state")) === "done", "step 1 is done");
@@ -177,7 +178,7 @@ try {
   for (const [device] of Object.entries(devices)) {
     for (const theme of ["light", "dark"]) {
       const { context, page } = await open(device, theme);
-      await page.goto(`${base}/ielts/plan`);
+      await page.goto(`${base}/ielts/plan/map`);
       await page.waitForSelector("[data-testid=road]");
       await page.waitForTimeout(500);
       ok((await overflow(page)) <= 0, `${device}-${theme}: no horizontal overflow on the road`);
@@ -280,7 +281,7 @@ try {
       for (const theme of ["light", "dark"]) {
         const tag = `${device}-${theme}`;
         const { context, page } = await open(device, theme);
-        await page.goto(`${base}/ielts/plan`);
+        await page.goto(`${base}/ielts/plan/map`);
         await page.waitForSelector(`[data-testid=step-${trophy.no}]`);
         await page.waitForTimeout(400);
         ok((await overflow(page)) <= 0, `${tag}: no overflow with the trophy`);
@@ -309,7 +310,7 @@ try {
       await page.waitForSelector(`[data-testid=${expect}]`, { timeout: 30000 });
       ok(true, `graded: ${expect}`);
       await shot(page, `${name}-desktop-light`);
-      await page.goto(`${base}/ielts/plan`);
+      await page.goto(`${base}/ielts/plan/map`);
       await page.waitForSelector("[data-testid=milestone-card]");
       ok(true, "back on the road: the result card shows once");
       await shot(page, `${name}-duong-desktop-light`);
@@ -326,7 +327,7 @@ try {
         await page.waitForSelector("[data-testid=milestone-retry]");
         ok((await overflow(page)) <= 0, `${tag}: no overflow on the missed result`);
         await shot(page, `ms-05-ket-qua-chua-dat-${tag}`);
-        await page.goto(`${base}/ielts/plan`);
+        await page.goto(`${base}/ielts/plan/map`);
         await page.waitForSelector("[data-testid=unit-banner]");
         ok(/chặng ôn luyện/iu.test(await page.locator("[data-testid=unit-banner]").innerText()), `${tag}: the banner names the retry unit`);
         await shot(page, `ms-06-chang-on-luyen-${tag}`);
