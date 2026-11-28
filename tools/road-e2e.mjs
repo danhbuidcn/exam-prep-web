@@ -236,7 +236,9 @@ try {
         await page.locator("[data-testid=sw-submit]").click();
         await page.waitForSelector("[data-testid=sw-sentences]", { timeout: 30000 });
         await page.waitForSelector("[data-testid=road-finish] a", { timeout: 15000 });
-        await page.waitForFunction(() => !document.querySelector("[data-testid=road-finish]")?.textContent?.includes("…"), null, { timeout: 15000 });
+        await page.waitForFunction(() => !document.querySelector("[data-testid=road-finish]")?.textContent?.includes("…"), null, { timeout: 15000 }).catch(async () => {
+          ok(false, `${tag}: road finish still saving: ${(await page.locator("[data-testid=road-finish]").innerText()).replace(/\n/g, " | ")}`);
+        });
         ok((await page.locator("[data-testid=sw-sentences] > li").count()) === 3, `${tag}: one comment per sentence`);
         ok((await page.locator("[data-testid=sw-sentences] del").count()) >= 1, `${tag}: a mistake is struck through`);
         ok((await overflow(page)) <= 0, `${tag}: no overflow on the result`);
