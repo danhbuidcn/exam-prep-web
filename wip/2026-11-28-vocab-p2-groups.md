@@ -3,6 +3,13 @@
 Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-verify.md
 
+## Handoff
+- Tiến độ: `p2-a2` nhóm 1–6 xong (lô `p2-a2-01`, 48 từ). Tiếp: `p2-a2` nhóm 7–12 → lô `p2-a2-02`, … (làm theo thứ tự trong `plan-v2.md`, ~6 nhóm/lô ≤ 50 từ).
+- Máy: `content/scripts/word-groups/pick-p2.sh <part> <từ> <đến> <lô>` (brief + IPA UK) → viết file text DSL (scratchpad) → `node content/scripts/word-groups/compact-text-gen.mjs <lô> <file>` → `validate.mjs <lô>` → commit → `git pull --rebase --autostash && git push`.
+- DSL (mỗi dòng 1 việc, ngăn trường bằng `|`): `E:lemma|pos|ipa_uk|ipa_us|definition_en|meaning_vi|pattern|ex1_en|ex1_vi|ex2_en|ex2_vi|coll;coll|family w:pos;w:pos|syn w=note;..|ant;ant|wrong>right|note_vi|ielts_tip|register|extraJSON` (tính từ bỏ trống pattern → `be <từ>`; `extraJSON` cho `parts`/`why_vi` ở nhóm root). Nhóm: `@slug|hook_vi|link_vi`, `t:title_en|title_vi`, `b:nhãn=w,w;nhãn=w` (topic) hoặc `d:<json diagram>` (root null, family/collocation/synonym), `p:` passage (viết hoa đầu câu `[[Word]]` tự thành `[[Word|word]]`), `v:` bản dịch, `c:tiêu đề|label>note>ví dụ|…`, `fill:q|o1|o2|o3|ans|why`, `coll:o1|o2|o3|ans|why`, `form:kind|q|o1|o2|o3|ans|why`, `listen:say|hint|answer`, `recall:q|o1|o2|o3|ans|why`, `write:prompt`.
+- Lỗi hay gặp: IPA đuôi `-i` phải viết `ɪ` (`ˈenɪweɪ`), `ɡ` (không `g`); collocation phải chứa từ; mỗi từ trong `[[ ]]`.
+- `git pull --rebase` cần `--autostash` (registry.tsv của worker hay bị sửa).
+
 ## Input
 Q4 (kiểm tra) phát hiện 157 nhóm Đợt 2 của [plan-v2](../content/vocab/batches/plan-v2.md) chưa có mục từ (1.213 từ, 177 từ AWL, 177 từ trong đề thật), vì Q1–Q3 chỉ làm plan-v3. Cần viết để phủ 100% phạm vi. Xem [review](../docs/reviews/2026-11-23-vocab-full-review.md).
 
@@ -12,7 +19,7 @@ Q4 (kiểm tra) phát hiện 157 nhóm Đợt 2 của [plan-v2](../content/vocab
 - Tiết kiệm token như các wip cov. Xong thì chạy lại `coverage-gap.mjs` (mục tiêu: 0 từ `planned`), seed local, `node tools/build-demo-data.mjs vocab`, `tools/demo-data-check.mjs`, `tools/demo-flow-vocab.mjs`.
 
 ## Plan
-- [ ] `p2-a2` (20 nhóm)
+- [ ] `p2-a2` (20 nhóm) — xong nhóm 1–6 (lô 01)
 - [ ] `p2-b1` (59 nhóm)
 - [ ] `p2-b2` (78 nhóm)
 - [ ] `skilful`
