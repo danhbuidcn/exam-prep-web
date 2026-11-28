@@ -15,7 +15,7 @@ ok(/Band 7\.0/.test(await f.text(".s5-hero")), "ready screen uses the survey tar
 ok(/An/.test(await f.text(".s5-hero")), "ready screen uses the survey name");
 
 // Survey band 6.0 → road starts at chapter 29 (after Mốc 2)
-await f.go("#/ielts/plan");
+await f.go("#/ielts/plan?s=live");
 ok(/Chặng 29\//.test(await f.text(".rtop .rms-t")), `road starts at chapter 29 (${await f.text(".rtop .rms-t")})`);
 ok(/6\.0/.test(await f.text(".rband")), "predicted band = survey band");
 const g120 = await ring();
@@ -26,7 +26,7 @@ await f.go("#/settings", 700);
 await page.fill('[data-s1in="dr:minutes"]', "30");
 await page.waitForTimeout(150);
 await f.click('[data-act="s1:savesettings"]', 500);
-await f.go("#/ielts/plan");
+await f.go("#/ielts/plan?s=live");
 const g30 = await ring();
 ok(/\/10 XP/.test(g30), `30 min/day → daily goal 10 XP (${g30})`);
 // A value outside 15–240 is refused and the goal stays
@@ -35,7 +35,7 @@ await page.fill('[data-s1in="dr:minutes"]', "5");
 await page.waitForTimeout(150);
 await f.click('[data-act="s1:savesettings"]', 400);
 ok((await f.count(".inp.bad")) >= 1, "minutes below 15 shows an error");
-await f.go("#/ielts/plan");
+await f.go("#/ielts/plan?s=live");
 ok(/\/10 XP/.test(await ring()), "invalid value did not change the goal");
 await f.shots("settings", "#/settings");
 await f.finish();

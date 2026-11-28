@@ -21,7 +21,7 @@ await step("survey", async () => {
 
 let streak0, xp0;
 await step("road", async () => {
-  await f.go("#/ielts/plan");
+  await f.go("#/ielts/plan?s=live");
   streak0 = await eng((e) => e.streak()); xp0 = await eng((e) => e.xpToday());
   ok((await f.count(".road-un.lit")) === 1, `road: one lit step (${await f.text(".rtop .rms-t")})`);
   await f.click(".road-un.lit");
@@ -115,7 +115,7 @@ await step("writing", async () => {
 });
 
 await step("overview", async () => {
-  await f.go("#/ielts/plan", 500);
+  await f.go("#/ielts/plan?s=live", 500);
   await f.go("#/ielts/dashboard", 600).catch(() => {});
   console.log("hash:", await f.hash(), "| streak", await eng((e) => e.streak()), "| xpToday", await eng((e) => e.xpToday()), "| goal", await eng((e) => e.dailyGoalMet()));
   ok(await eng((e) => e.xpToday()) > xp0, "XP today grew");
@@ -123,7 +123,7 @@ await step("overview", async () => {
 });
 
 await step("next day", async () => {
-  await f.go("#/ielts/plan", 400);
+  await f.go("#/ielts/plan?s=live", 400);
   const s1 = await eng((e) => e.streak());
   await f.click("#nextday", 400);
   const due = await eng((e) => e.srs.due().length);

@@ -4,7 +4,7 @@ import { startFlow } from "./demo-flow-lib.mjs";
 const f = await startFlow("grammar");
 const { ok, page } = f;
 
-await f.go("#/ielts/plan");
+await f.go("#/ielts/plan?s=live");
 await f.click(".road-un.lit");
 await f.click('[data-act="r:start"][data-id="b1m2"]', 900);
 ok(/#\/ielts\/grammar\/a1a2\/to-be\/1/.test(await f.hash()), `grammar item opens the first real lesson: ${(await f.hash()).slice(0, 60)}`);

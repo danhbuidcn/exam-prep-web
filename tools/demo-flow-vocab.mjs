@@ -4,7 +4,7 @@ import { startFlow } from "./demo-flow-lib.mjs";
 const f = await startFlow("vocab");
 const { ok } = f;
 
-await f.go("#/ielts/plan");
+await f.go("#/ielts/plan?s=live");
 ok((await f.count(".road-un.lit")) === 1, "road has one lit step for a new learner");
 const xp0 = await f.engine((e) => e.xpTotal());
 
