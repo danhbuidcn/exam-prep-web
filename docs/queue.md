@@ -35,6 +35,19 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q18 | Trang Hướng dẫn sử dụng: code + deploy PROD | apps/web, docs | Q17 | done | [user-guide-code](../wip/2026-11-28-user-guide-code.md) |
 | Q19 | Sidebar chậm ~1s trên PROD: đo, tối ưu truy vấn/cache/staleTimes, deploy | apps/web, packages/core | Q18 | todo | [nav-latency](../wip/2026-11-28-nav-latency.md) |
 | Q20 | Sửa UI: ô nhập chat có scroll, chat lệch mockup, Hôm nay trống ở desktop (mockup trước, rồi code + deploy) | apps/web, docs/specs/design | Q19 | hold | [ui-fixes-chat-today](../wip/2026-11-28-ui-fixes-chat-today.md) |
+| Q21 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | docs/specs, docs/specs/design | Q20 | todo | [completeness-audit](../wip/2026-11-28-completeness-audit.md) |
+| Q22 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) 🚀 | apps/web, packages/core, apps/api | Q21 | todo | [lists-pagination](../wip/2026-11-28-lists-pagination.md) |
+| Q23 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | content/vocab, content/scripts | Q22 | todo | [roots-content](../wip/2026-11-28-roots-content.md) |
+| Q24 | Viết nội dung các chặng phát âm còn "Sắp có · N bước" | content/pronunciation, scripts | Q23 | todo | [pronunciation-units](../wip/2026-11-28-pronunciation-units.md) |
+| Q25 | Từ vựng cấp còn "Sắp có", Ngữ pháp chủ đề "Sắp có" + nạp nội dung Q23–Q25 lên PROD 🚀 | content, apps/web, scripts | Q24 | todo | [vocab-grammar-levels](../wip/2026-11-28-vocab-grammar-levels.md) |
+| Q26 | Nhật ký lỗi Viết/Nói (thay "Sắp có — lỗi lặp trong bài Viết/Nói") | apps/web, packages/core, apps/api, docs/specs/design | Q25 | todo | [error-log-ws](../wip/2026-11-28-error-log-ws.md) |
+| Q27 | Công cụ: dán bài để chấm + sinh bài mẫu (thay "Sắp có" ở Công cụ) | apps/web, packages/core, apps/api, docs/specs/design | Q26 | todo | [tools-grade-sample](../wip/2026-11-28-tools-grade-sample.md) |
+| Q28 | Shadowing: tự thêm audio riêng (thay "Adding your own audio is coming soon") | apps/web, apps/api, supabase, docs/specs/design | Q27 | todo | [shadowing-upload](../wip/2026-11-28-shadowing-upload.md) |
+| Q29 | Các mục "Sắp có" còn lại của Đề thi thử/S4/tab IELTS + deploy cả cụm Q26–Q29 🚀 | apps/web, supabase, scripts | Q28 | todo | [exam-tabs-s4soon](../wip/2026-11-28-exam-tabs-s4soon.md) |
+| Q30 | Ẩn chương trình/mục chưa làm, bỏ trang ComingSoon | apps/web, packages/shared | Q29 | todo | [hide-unbuilt-programs](../wip/2026-11-28-hide-unbuilt-programs.md) |
+| Q31 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | apps/web, docs/specs/design | Q30 | todo | [ux-polish-sweep](../wip/2026-11-28-ux-polish-sweep.md) |
+| Q32 | Tối ưu hiệu năng toàn app: ngân sách, cache nội dung, bundle, ảnh/audio | apps/web, packages/core | Q31 | todo | [performance-sweep](../wip/2026-11-28-performance-sweep.md) |
+| Q33 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện 🚀 | tools, apps/web, docs | Q32 | todo | [final-sweep-release](../wip/2026-11-28-final-sweep-release.md) |
 
 ## Chưa xếp hàng
 - `2026-11-18-road-daily-step`: chờ owner chốt mockup v4.

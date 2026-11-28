@@ -4,6 +4,19 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-28 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện | ⏳ trong hàng đợi (Q33) | [final-sweep-release](2026-11-28-final-sweep-release.md) |
+| 2026-11-28 | Tối ưu hiệu năng toàn app: ngân sách, cache nội dung, bundle, ảnh/audio | ⏳ trong hàng đợi (Q32) | [performance-sweep](2026-11-28-performance-sweep.md) |
+| 2026-11-28 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | ⏳ trong hàng đợi (Q31) | [ux-polish-sweep](2026-11-28-ux-polish-sweep.md) |
+| 2026-11-28 | Ẩn chương trình/mục chưa làm, bỏ trang ComingSoon | ⏳ trong hàng đợi (Q30) | [hide-unbuilt-programs](2026-11-28-hide-unbuilt-programs.md) |
+| 2026-11-28 | Các mục "Sắp có" còn lại của Đề thi thử/S4/tab IELTS + deploy cả cụm Q26–Q29 | ⏳ trong hàng đợi (Q29) | [exam-tabs-s4soon](2026-11-28-exam-tabs-s4soon.md) |
+| 2026-11-28 | Shadowing: tự thêm audio riêng (thay "Adding your own audio is coming soon") | ⏳ trong hàng đợi (Q28) | [shadowing-upload](2026-11-28-shadowing-upload.md) |
+| 2026-11-28 | Công cụ: dán bài để chấm + sinh bài mẫu (thay "Sắp có" ở Công cụ) | ⏳ trong hàng đợi (Q27) | [tools-grade-sample](2026-11-28-tools-grade-sample.md) |
+| 2026-11-28 | Nhật ký lỗi Viết/Nói (thay "Sắp có — lỗi lặp trong bài Viết/Nói") | ⏳ trong hàng đợi (Q26) | [error-log-ws](2026-11-28-error-log-ws.md) |
+| 2026-11-28 | Từ vựng cấp còn "Sắp có", Ngữ pháp chủ đề "Sắp có" + nạp nội dung Q23–Q25 lên PROD | ⏳ trong hàng đợi (Q25) | [vocab-grammar-levels](2026-11-28-vocab-grammar-levels.md) |
+| 2026-11-28 | Viết nội dung các chặng phát âm còn "Sắp có · N bước" | ⏳ trong hàng đợi (Q24) | [pronunciation-units](2026-11-28-pronunciation-units.md) |
+| 2026-11-28 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | ⏳ trong hàng đợi (Q23) | [roots-content](2026-11-28-roots-content.md) |
+| 2026-11-28 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) | ⏳ trong hàng đợi (Q22) | [lists-pagination](2026-11-28-lists-pagination.md) |
+| 2026-11-28 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | ⏳ trong hàng đợi (Q21) | [completeness-audit](2026-11-28-completeness-audit.md) |
 | 2026-11-28 | Sửa UI: chat (ô nhập scroll, lệch mockup) + Hôm nay trống ở desktop | ⏳ trong hàng đợi (Q20) | [ui-fixes-chat-today](2026-11-28-ui-fixes-chat-today.md) |
 | 2026-11-28 | Sidebar chậm ~1s trên PROD: đo + tối ưu + deploy | ⏳ trong hàng đợi (Q19) | [nav-latency](2026-11-28-nav-latency.md) |
 | 2026-11-28 | Trang Hướng dẫn sử dụng trong Tài khoản (nội dung + mockup, rồi code + deploy) | ✅ xong: mockup (Q17), code + deploy PROD (Q18) | [mockup](2026-11-28-user-guide-mockup.md) · [code](2026-11-28-user-guide-code.md) |
