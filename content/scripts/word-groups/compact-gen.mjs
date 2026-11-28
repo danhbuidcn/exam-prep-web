@@ -4,7 +4,7 @@ const [batch, mod] = process.argv.slice(2);
 const { E, G } = await import(mod);
 const entries = E.map(([lemma,pos,uk,us,def,vi,pattern,x1,x2,colls,fam,syn,ant,mis,tip,register=null,forms=[]]) => ({
   lemma,pos,cefr:"B1",ipa_uk:uk,ipa_us:us,forms,
-  senses:[{definition_en:def,meaning_vi:vi,pattern,register,examples:[{en:x1[0],vi:x1[1]},{en:x2[0],vi:x2[1]}]}],
+  senses:[{definition_en:def,meaning_vi:vi,pattern,register:register||null,examples:[{en:x1[0],vi:x1[1]},{en:x2[0],vi:x2[1]}]}],
   collocations:colls,
   family:fam.map(s=>{const [word,p]=s.split(":");return {word,pos:p};}),
   synonyms:syn.map(s=>{const [word,note_vi]=s.split("|");return {word,note_vi};}),
