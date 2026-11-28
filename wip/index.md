@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-28 | Docker một lệnh cho local (Supabase + web + công cụ) | ⏳ trong hàng đợi (Q13) | [docker-one-command](2026-11-28-docker-one-command.md) |
+| 2026-11-28 | Docker một lệnh cho local (Supabase + web + công cụ) | ✅ xong (Q13) | [docker-one-command](2026-11-28-docker-one-command.md) |
 | 2026-11-28 | Web lên Cloudflare Workers, giữ Supabase (bản preview) | ⏳ trong hàng đợi (Q14) | [cloudflare-hosting](2026-11-28-cloudflare-hosting.md) |
 | 2026-11-28 | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) còn thiếu | ⏳ todo (Q4b) | [vocab-p2-groups](2026-11-28-vocab-p2-groups.md) |
 | 2026-11-23 | Gộp 1 DB trên Cloud (PROD) + release tổng: push, deploy | ⏳ chờ F8 chặng nội dung, road-tiers, vocab-full, lộ trình 7.0; KHÔNG deploy cho tới khi xong | [single-db-cloud](2026-11-23-single-db-cloud.md) · [release-all](2026-11-23-release-all.md) |
