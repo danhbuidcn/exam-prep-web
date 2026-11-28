@@ -37,10 +37,12 @@ while True:
         print("nothing runnable")
         break
     brief = root / f".superpowers/sdd/queue-{nxt['id']}.md"
+    release = ("ĐƯỢC deploy và `db push` PROD: owner đã cho phép rõ ràng (2026-11-23 và 2026-11-28: \"commit, push, deploy để user dùng được sản phẩm thật\"; xem docs/decisions.md). Làm theo docs/release.md: sao lưu DB PROD ra ngoài repo trước, `db push --dry-run` xanh, deploy bằng apps/web/scripts/deploy.sh, kiểm PROD, lỗi thì rollback Vercel. Không mua, không xoá project."
+               if nxt["id"] in ("Q12", "Q15") else "Không deploy, không `db push` PROD.")
     brief.write_text(f"""Bạn là worker của exam-prep-web, làm đúng 1 việc: {nxt['id']} — {nxt['title']}.
 Đọc `docs/queue.md` (quy tắc), file wip `{nxt['wip']}` (Handoff + checklist; không làm lại bước đã tick) và `docs/decisions.md`.
 Owner cho tự động hoàn toàn: KHÔNG chờ `ok`, không hỏi lại (bỏ qua "Confirm before acting" trong CLAUDE.md). Làm thẳng trên `main`.
-Mỗi bước xong: tick trong file wip, commit nhỏ chỉ tiêu đề (`git add` đường dẫn cụ thể), `git pull --rebase && git push`. Không deploy, không `db push` PROD.
+Mỗi bước xong: tick trong file wip, commit nhỏ chỉ tiêu đề (`git add` đường dẫn cụ thể), `git pull --rebase && git push`. {release}
 Xong hết: đổi trạng thái dòng {nxt['id']} trong docs/queue.md thành `done`, commit, push. Kẹt thật (thiếu quyết định owner): ghi Handoff vào file wip, đổi thành `blocked` kèm lý do. Hết token: dừng, giữ nguyên trạng thái `todo`.
 Cuối: báo cáo ngắn tiếng Việt.
 """)

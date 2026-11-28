@@ -27,7 +27,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q10 | Lộ trình 0→7.0: mockup Hôm nay + Lộ trình | docs/specs/design, tools | Q9 | done | [road-7-mockup](../wip/2026-11-23-road-7-mockup.md) |
 | Q11 | Lộ trình 0→7.0: code core + API + web + e2e | packages/core, apps/web | Q5 Q6 Q10 | done | [road-7-code](../wip/2026-11-23-road-7-code.md) |
 | Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | skipped: bundle gzip 3137 KiB vượt trần free 3 MiB; PROD giữ Vercel, làm lại khi cắt được bundle | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
-| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13 | blocked: worker bị cấm deploy/`db push`; cần owner cho phép chạy bước PROD (xem Handoff) | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
+| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13 | todo | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
 | Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
 | Q15 | Release nội dung Đợt 2: nạp từ vựng mới lên DB PROD (`seed.mjs`), deploy, kiểm PROD | content/vocab, deploy | Q4b Q12 | todo | [release-vocab-p2](../wip/2026-11-28-release-vocab-p2.md) |
 
