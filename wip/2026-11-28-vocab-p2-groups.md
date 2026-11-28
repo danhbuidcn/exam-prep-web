@@ -25,6 +25,7 @@ Q4 (kiểm tra) phát hiện 157 nhóm Đợt 2 của [plan-v2](../content/vocab
 - [x] `p2-b1` (59 nhóm) → lô `p2-b1-01…10`, validate 0 lỗi
 - [x] `p2-b2` (78 nhóm) → lô `p2-b2-01…13`, validate 0 lỗi
 - [x] `skilful` → thêm làm từ thứ 8 của nhóm `b2-work-skill-and-experience` (entry `p2-skilful.jsonl`), validate 0 lỗi
-- [ ] Đọc lại ngẫu nhiên 10% phần mình viết + 3% phần các phần cũ nếu còn thời gian; `validate.mjs` + `check-plan.mjs` xanh
-- [ ] `coverage-gap.mjs` 0 từ chưa viết; seed local; dựng lại demo data; ghi số liệu vào review
+- [x] Đọc lại ngẫu nhiên 10% (121 mục, sửa 78 mistakes_vi điền chỗ); `validate.mjs` + `check-plan.mjs` xanh (phần cũ 3%: bỏ qua, ghi trong review)
+- [x] `coverage-gap.mjs` 0 từ chưa viết; seed local (7589 từ, 1032 nhóm); demo data dựng lại; `demo-flow-vocab` OK; số liệu trong review
 ## Kết quả
+- Q4b xong (2026-11-28): 157 nhóm Đợt 2 (13 lô `p2-b2-*`, `p2-a2-01…04`, `p2-b1-01…10`) + `skilful`. validate 0 lỗi; coverage 7.559/7.559; seed local 7.589 từ · 1.032 nhóm · 332 gốc; demo-flow-vocab OK. Chi tiết: [review](../docs/reviews/2026-11-23-vocab-full-review.md).

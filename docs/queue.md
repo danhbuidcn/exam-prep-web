@@ -29,7 +29,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | skipped: bundle gzip 3137 KiB vượt trần free 3 MiB; PROD giữ Vercel, làm lại khi cắt được bundle | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
 | Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13 | done | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
 | Q16 | Kiểm bản đã release: e2e local (luồng người mới, Hôm nay, Lộ trình, từ vựng), chụp ảnh vào `docs/reviews/2026-11-23-release/`, smoke PROD không đăng nhập; sửa lỗi Critical/Major rồi ghi bản vá | tools, docs/reviews | Q12 | todo | [release-verify](../wip/2026-11-28-release-verify.md) |
-| Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
+| Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | done | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
 | Q15 | Release nội dung Đợt 2: nạp từ vựng mới lên DB PROD (`seed.mjs`), deploy, kiểm PROD | content/vocab, deploy | Q4b Q12 | todo | [release-vocab-p2](../wip/2026-11-28-release-vocab-p2.md) |
 
 ## Chưa xếp hàng

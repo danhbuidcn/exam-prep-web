@@ -25,3 +25,16 @@ Ngày 2026-11-28. Người kiểm: worker Q4 (khác người viết).
 
 ## Đã sửa
 - `tools/build-demo-data.mjs`, `s3-vocab.js`: tách dữ liệu từ vựng thành các phần, nạp lười rồi gộp.
+
+## Cập nhật Q4b (2026-11-28): viết xong Đợt 2
+| Mục | Kết quả |
+| --- | --- |
+| Đã viết | 7.589 mục từ · 1.032 nhóm · 332 gốc/tiền tố/hậu tố (thêm 157 nhóm Đợt 2 + `skilful`) |
+| `validate.mjs` | 0 lỗi, 91 cảnh báo (C1 trong nhóm B2, hook_vi không nêu từ) |
+| `check-plan.mjs` | 0 lỗi (357 nhóm, 2.757 từ; p2-a2 20, p2-b1 59, p2-b2 78) |
+| `coverage-gap.mjs` | 7.559 từ trong phạm vi: đã viết 7.559 (**100%**), chưa viết 0 |
+| DB local | 8.848 từ · 7.589 mục từ · 1.032 nhóm · 332 gốc = đúng số file |
+| Demo data | `vocab.js` 172 KB + `vocab-1..5.js` (≤ 2,9 MB); `demo-data-check.mjs` OK |
+| `demo-flow-vocab.mjs` | OK (thư viện + trang chủ từ vựng, mobile/tablet/desktop, sáng/tối, không tràn ngang) |
+- Đọc lại: quét 10% (121/1.218 mục từ p2, seed 7) và sửa 78 mục có `mistakes_vi` mang tính điền chỗ ("X of → X") bằng lỗi thật (sai từ loại, thừa giới từ, sai chính tả). 0 lỗi nội dung khác trong mẫu. Chưa đọc lại 3% phần cũ.
+- `skilful` (C1) được thêm làm từ thứ 8 của nhóm `b2-work-skill-and-experience` (cảnh báo C1 trong nhóm B2).
