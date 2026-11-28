@@ -18,7 +18,7 @@ export default async function AccountPage() {
   const tr = (key: string) => t(locale, key);
   const email = user.email ?? "";
   const view = (href: string) => (
-    <Button render={<Link href={href} />} variant="card" size="form">
+    <Button nativeButton={false} render={<Link href={href} />} variant="card" size="form">
       {tr("view")}
       <ChevronRightIcon />
     </Button>

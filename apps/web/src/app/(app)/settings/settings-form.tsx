@@ -221,7 +221,7 @@ export function SettingsForm({
 
         <SectionCard icon={RotateCcwIcon} title={tr("settingsRetake")}>
           <SettingRow label={tr("retakeTest")}>
-            <Button render={<Link href={`/${program}/placement`} />} variant="card" size="form">
+            <Button nativeButton={false} render={<Link href={`/${program}/placement`} />} variant="card" size="form">
               {tr("retake")}
               <ChevronRightIcon />
             </Button>
