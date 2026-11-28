@@ -58,6 +58,13 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
     return () => clearInterval(id);
   }, [save.state, flush]);
 
+  // Put the attempt id in the URL once it is submitted. Done in an effect, after the road saves its progress (a child effect runs
+  // first): a navigation started before that holds the saving server action back.
+  useEffect(() => {
+    if (data.state === "draft" || new URLSearchParams(window.location.search).get("id") === data.id) return;
+    router.replace(`/ielts/writing/short?mode=${data.mode}&unit=${data.unit}&id=${data.id}${roadNode ? `&from=road&node=${roadNode}` : ""}`, { scroll: false });
+  }, [data.state, data.id, data.mode, data.unit, roadNode, router]);
+
   // While AI grades, ask again every few seconds.
   useEffect(() => {
     if (data.state !== "grading") return;
@@ -82,7 +89,6 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
       const next = await s4Action<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/submit`, { text });
       dirty.current = false;
       setData(next);
-      router.replace(`/ielts/writing/short?mode=${mode}&unit=${data.unit}&id=${data.id}${roadNode ? `&from=road&node=${roadNode}` : ""}`, { scroll: false });
       window.scrollTo({ top: 0 });
     } catch {
       toast.error(tr("s4.submitFailed"));
