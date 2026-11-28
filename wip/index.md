@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-28 | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) còn thiếu | ⏳ todo (Q4b) | [vocab-p2-groups](2026-11-28-vocab-p2-groups.md) |
 | 2026-11-23 | Gộp 1 DB trên Cloud (PROD) + release tổng: push, deploy | ⏳ chờ F8 chặng nội dung, road-tiers, vocab-full, lộ trình 7.0; KHÔNG deploy cho tới khi xong | [single-db-cloud](2026-11-23-single-db-cloud.md) · [release-all](2026-11-23-release-all.md) |
 | 2026-11-23 | Gộp 2 project Supabase thành 1 DB (user < 10) | ✅ xong, đã merge main; PROD đã ở 1 project | [single-db](2026-11-23-single-db.md) |
 | 2026-11-23 | Lộ trình 0→7.0 từng ngày + UI tối giản (curriculum → mockup → code) | ⏳ chờ vocab-full xong (đã có mạch chữ ↔ âm + 4 kỹ năng trong plan) | [curriculum](2026-11-23-road-7-curriculum.md) · [mockup](2026-11-23-road-7-mockup.md) · [code](2026-11-23-road-7-code.md) |

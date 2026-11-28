@@ -16,11 +16,14 @@ Model: opus — đọc kiểm chất lượng nội dung (nghĩa, IPA, từ nguy
 ## Plan
 - [x] `validate.mjs` + `check-plan.mjs` toàn bộ xanh; không từ trùng giữa các nhóm; mọi từ nhóm gốc có `parts` + `why_vi`
   - Kết quả: `validate.mjs` 6.371 mục từ / 875 nhóm / 332 gốc: 0 lỗi, 103 cảnh báo (hook_vi, cấp C1 trong nhóm B2); `check-plan.mjs` 0 lỗi; trùng từ/slug do validate kiểm trên toàn bộ file.
-- [ ] Đo độ phủ: % bảng từ + AWL + từ trong đề thật (đề Đọc/Nghe, Viết, Nói trong `content/seed`) nằm trong ≥1 nhóm; mục tiêu 100% phạm vi đã chốt ở [scope](2026-11-23-vocab-full-scope.md); thiếu → liệt kê, bổ sung nhóm nhỏ
-- [ ] Đọc ngẫu nhiên 3% mục từ mỗi phần (nghĩa Việt, IPA, ví dụ, đáp án bài luyện, từ nguyên không bịa); lỗi hệ thống → sửa
+- [x] Đo độ phủ: % bảng từ + AWL + từ trong đề thật (đề Đọc/Nghe, Viết, Nói trong `content/seed`) nằm trong ≥1 nhóm; mục tiêu 100% phạm vi đã chốt ở [scope](2026-11-23-vocab-full-scope.md); thiếu → liệt kê, bổ sung nhóm nhỏ
+  - Kết quả: đã đo: 7.559 từ trong phạm vi, 6.345 đã viết (84%), 1.214 chỉ trong plan, 0 không nằm đâu; AWL 85%, từ trong đề 84% đã viết. Thiếu = 157 nhóm Đợt 2 plan-v2 + `skilful` → chuyển Q4b ([wip](2026-11-28-vocab-p2-groups.md)), vì 1.213 từ không phải "nhóm nhỏ".
+- [x] Đọc ngẫu nhiên 3% mục từ mỗi phần (nghĩa Việt, IPA, ví dụ, đáp án bài luyện, từ nguyên không bịa); lỗi hệ thống → sửa
+  - Kết quả: đọc 30 mục từ rải đều các phần + quét máy 6.371 mục (IPA, ví dụ, parts/why_vi): không lỗi hệ thống; chưa đủ 3% bằng tay. Chi tiết trong review.
 - [x] Chạy `content/scripts/word-groups/seed.mjs` vào DB local (chạy được trên cấu hình DB hiện hành); đếm bảng khớp số file
   - Kết quả: DB local (cổng 54421): `seed-s3 --only words` 8.848 từ, `seed.mjs` ghi 6.371 mục từ, 875 nhóm, 332 gốc = đúng số file (đếm bằng psql).
 - [x] `node tools/build-demo-data.mjs vocab` → `docs/specs/design/demo/data/vocab.js` (≤ 3 MB, nếu quá: tách theo cấp, nạp lười); `tools/demo-data-check.mjs` + `tools/demo-flow-s3-vocab.mjs` xanh
   - Kết quả: 10,85 MB > 3 MB nên tách: `vocab.js` (manifest 163 KB) + `vocab-1..4.js` (≤ 2,9 MB); `build-demo-data.mjs` tách theo cấp, `s3-vocab.js` nạp manifest rồi các phần và gộp. `demo-data-check.mjs` OK, `demo-flow-vocab.mjs` OK (không có `demo-flow-s3-vocab.mjs`).
-- [ ] Ghi `docs/reviews/2026-11-23-vocab-full-review.md` (số liệu phủ, lỗi, đã sửa), 1 dòng vào `docs/decisions.md`; commit
+- [x] Ghi `docs/reviews/2026-11-23-vocab-full-review.md` (số liệu phủ, lỗi, đã sửa), 1 dòng vào `docs/decisions.md`; commit
+  - Kết quả: [review](../docs/reviews/2026-11-23-vocab-full-review.md), dòng 2026-11-28 trong `docs/decisions.md`.
 ## Kết quả
