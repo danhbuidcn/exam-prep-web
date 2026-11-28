@@ -1,5 +1,10 @@
 # Release tổng: merge, push, deploy PROD (1 DB, từ vựng đầy đủ, lộ trình 7.0, mockup)
 
+## Handoff (2026-11-28)
+- Xong: bước 1 (merge/test/tsc/lint). Chưa làm: review độc lập, nạp PROD, `db push`, deploy, kiểm PROD.
+- Dừng vì: prompt worker cấm "deploy, db push PROD", còn các bước còn lại đều cần deploy/`db push`/seed PROD. Cần owner (hoặc prompt worker) cho phép rõ ràng chạy Q12 gồm deploy, rồi đổi Q12 về `todo`.
+- Trước `db push`: `pg_dump` PROD ra ngoài repo, dry-run xanh. Chạy e2e trước khi deploy.
+
 Nhánh: .
 Phụ thuộc: 2026-11-20-code-pronunciation-f8.md, 2026-11-20-code-road-tiers.md, 2026-11-23-code-sync-dashboard.md, 2026-11-23-code-sync-practice.md, 2026-11-23-code-sync-progress.md, 2026-11-23-code-sync-account.md, 2026-11-23-single-db-cloud.md, 2026-11-23-vocab-full-verify.md, 2026-11-23-road-7-code.md, 2026-11-23-mockup-real-final-shots.md
 
@@ -12,7 +17,7 @@ Owner (2026-11-23): "làm xong thì tự động commit và push, deploy". Tự 
 - Không mua, không nhập thanh toán, không xoá tài khoản/project (decisions). Không build APK (quyết định 2026-11-06).
 
 ## Plan
-- [ ] Merge các nhánh còn chờ vào `main`, giải xung đột; `npm test`, `tsc`, `lint`, e2e xanh
+- [x] Merge các nhánh còn chờ vào `main`, giải xung đột; `npm test`, `tsc`, `lint`, e2e xanh (không còn nhánh chờ; test 430/430, tsc, lint 0 lỗi; e2e chưa chạy; sửa `listGroups` giới hạn 200 gốc từ → 1000 vì DB có 332 gốc)
 - [ ] Review độc lập (tài khoản khác tác giả) diff từ bản PROD trước tới nay; sửa Critical/Major
 - [ ] Nạp nội dung mới lên DB chính PROD: nhóm từ + gốc từ đầy đủ (`word-groups/seed.mjs`), chương trình lộ trình (`content/road`), audio; đếm khớp
 - [ ] Tăng version, `docs/release.md` bước 1–4: `db push` (dry-run xanh trước), commit `chore(release): v<version>`, `git push origin main`, `scripts/release.sh` phần deploy web (bỏ APK), ghi `app_config`
