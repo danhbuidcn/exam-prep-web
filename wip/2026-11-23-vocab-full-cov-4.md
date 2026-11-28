@@ -23,7 +23,9 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 ## Plan
 - [x] Đọc định dạng, phần `cov-4` của plan-v3, lô mẫu → 777 từ, đều B2; validator không so với plan-v3 nên gom lại nhóm trong phần này được.
 - [x] Gom lại 777 từ thành nhóm có chủ đề thật (6–8 từ, cùng lemma khác từ loại ở nhóm khác), chia 17 lô `cov-4-01…17` ≤ 50 từ; kiểm bằng script (đủ 777, không trùng, slug không đụng plan/nhóm khác) → 104 nhóm (thay 111), bảng [cov-4-groups.tsv](../content/vocab/batches/cov-4-groups.tsv); brief mỗi lô `content/vocab/batches/cov-4-NN.md` có mục "Fixed groups".
-- [ ] (16/17 lô xong: cov-4-01…16; còn 17) Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-4-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
-- [ ] Tự đọc lại ngẫu nhiên 10%; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-4-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Tự đọc lại ngẫu nhiên 10% (10/104 nhóm, ~80 từ); sửa 1 câu ví dụ (`stack`: There are stacks of food left)
+- [x] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
 ## Kết quả
+- 17 lô `cov-4-01…17`: 104 nhóm · 777 từ, `validate.mjs cov-4-NN` 0 lỗi mỗi lô; khớp 100% với [cov-4-groups.tsv](../content/vocab/batches/cov-4-groups.tsv).
+- Gom lại: 111 nhóm → 104 nhóm (đã ghi ở bước trước). Lỗi validate còn lại trong toàn repo chỉ ở `cov-5-08` (việc Q3).
