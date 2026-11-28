@@ -28,3 +28,10 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 - Lỗi mạng hoặc lỗi đọc → cho vào app bình thường.
 - Mục "Phiên bản" trong Cài đặt hiển thị số phiên bản, số build và nút "Kiểm tra cập nhật".
 - Build APK riêng: `npm run release -w apps/mobile -- <version> <versionCode>` (cần JDK 17 ở `~/development/jdk-17`, Android SDK ở `~/Android/Sdk`, mất khoảng 8 phút). `version` và `versionCode` trong `apps/mobile/app.config.ts` phải khớp, nếu không script dừng. Chưa có keystore thật trong `.env` thì APK ký bằng khoá debug.
+
+## Cloudflare Workers (bản preview, chưa cắt PROD)
+
+- Hosting PROD vẫn là Vercel (`apps/web/scripts/deploy.sh`). Cloudflare chỉ là bản preview `exam-prep-web-preview` (`*.workers.dev`), DB vẫn Supabase.
+- Build: `apps/web/scripts/deploy-cloudflare.sh --dry-run` (OpenNext, ~2 phút, in kích thước gzip). Deploy preview: bỏ `--dry-run` (chưa chạy lần nào).
+- Kết quả đo 2026-11-28: Worker 16,3 MB, **gzip 3137 KiB, vượt giới hạn gói free 3072 KiB (3 MiB) khoảng 65 KiB**. Gói free còn giới hạn 10 ms CPU mỗi request, SSR Next + Supabase nhiều khả năng vượt. Gói trả phí ($5/tháng, giới hạn 10 MiB) là việc owner quyết, Claude không mua.
+- Env cần: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (lúc build), `SUPABASE_SERVICE_ROLE_KEY`, khoá Gemini, `CRON_TOKEN` (`wrangler secret put`).
