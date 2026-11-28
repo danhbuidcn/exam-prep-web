@@ -19,12 +19,12 @@ Owner (2026-11-23): "lên lộ trình đạt 7.0, viết rõ ràng từng step t
 - Lộ trình phải đủ đi từ **begin (chưa biết gì) tới 7.0**: validate có tầng Tiền IELTS → band 7.0, mốc kiểm tra mỗi tầng, không khoảng trống kiến thức giữa 2 tầng.
 
 ## Plan
-- [ ] Mạch chữ ↔ âm: liệt kê cụm chữ-âm cần dạy (theo F8 + bổ sung), gắn vào từng ngày có từ mới; thêm bài F8 còn thiếu vào `content/` (làm cùng nhánh); validate `kind:"sound"` xuất hiện ≥ 4 ngày/tuần ở Tiền IELTS và Nền tảng
-- [ ] Đọc nghiên cứu + F11 + F6; chốt cấu trúc: tầng → chặng → bước (= ngày) → mục; số chặng, số ngày mỗi tầng, mốc kiểm tra (tuần/chặng/tầng); ghi vào `docs/specs/sprint-5/F11-road.md` (mục "Nội dung theo tầng": thay bảng cũ)
-- [ ] Viết `content/road/curriculum.json`: mỗi ngày `{day, tier, unit, step, title_vi, goal_vi, items:[{kind, ref, minutes}], required:true|false}`; `ref` là id/slug có thật (nhóm từ, chủ điểm ngữ pháp, đề, bài chính tả, đề Viết/Nói, bài phát âm); ngày ôn lặp từ theo hộp Leitner (ôn từ đã học 1/3/7/16 ngày trước)
-- [ ] Tiêu đề từng ngày bằng tiếng Việt đơn giản (vd. "Ngày 1 · Nghe âm /iː/ và /ɪ/"), mục tiêu 1 dòng; không chữ kỹ thuật
-- [ ] Viết `content/road/validate.mjs`: mọi `ref` tồn tại (bao gồm slug trong plan-v3), mỗi ngày tổng phút ≤ 45 (±5), không ngày nào không có mục bắt buộc, mỗi kỹ năng (Đọc/Nghe/Viết/Nói) xuất hiện đều từ tầng Định dạng, từ mới không dạy trước từ nền tảng của nó; chạy xanh
-- [ ] Sinh bản đọc được `docs/specs/sprint-5/road-7-0-by-day.md` (bảng Ngày · Việc phải xong · Phút; gộp theo tuần/chặng) để owner đọc; commit
+- [x] Mạch chữ ↔ âm: liệt kê cụm chữ-âm cần dạy (theo F8 + bổ sung), gắn vào từng ngày có từ mới; thêm bài F8 còn thiếu vào `content/` (làm cùng nhánh); validate `kind:"sound"` xuất hiện ≥ 4 ngày/tuần ở Tiền IELTS và Nền tảng
+- [x] Đọc nghiên cứu + F11 + F6; chốt cấu trúc: tầng → chặng → bước (= ngày) → mục; số chặng, số ngày mỗi tầng, mốc kiểm tra (tuần/chặng/tầng); ghi vào `docs/specs/sprint-5/F11-road.md` (mục "Nội dung theo tầng": thay bảng cũ)
+- [x] Viết `content/road/curriculum.json`: mỗi ngày `{day, tier, unit, step, title_vi, goal_vi, items:[{kind, ref, minutes}], required:true|false}`; `ref` là id/slug có thật (nhóm từ, chủ điểm ngữ pháp, đề, bài chính tả, đề Viết/Nói, bài phát âm); ngày ôn lặp từ theo hộp Leitner (ôn từ đã học 1/3/7/16 ngày trước)
+- [x] Tiêu đề từng ngày bằng tiếng Việt đơn giản (vd. "Ngày 1 · Nghe âm /iː/ và /ɪ/"), mục tiêu 1 dòng; không chữ kỹ thuật
+- [x] Viết `content/road/validate.mjs`: mọi `ref` tồn tại (bao gồm slug trong plan-v3), mỗi ngày tổng phút ≤ 45 (±5), không ngày nào không có mục bắt buộc, mỗi kỹ năng (Đọc/Nghe/Viết/Nói) xuất hiện đều từ tầng Định dạng, từ mới không dạy trước từ nền tảng của nó; chạy xanh
+- [x] Sinh bản đọc được `docs/specs/sprint-5/road-7-0-by-day.md` (bảng Ngày · Việc phải xong · Phút; gộp theo tuần/chặng) để owner đọc; commit
 ## Kết quả
 
 ### Đã làm
@@ -34,7 +34,7 @@ Owner (2026-11-23): "lên lộ trình đạt 7.0, viết rõ ràng từng step t
 ### Quyết định tự chọn
 - **36 chặng thay 46**: 360 ngày học như đề xuất; giữ "1 chặng = 10 bước" của owner (8 học + Ôn tập + Kiểm tra ≈ tỉ lệ 6 học + 1 ôn/tuần). Tiền IELTS 4 chặng vì Phát âm F8 chặng 0–3 có đúng 32 bước = 32 ngày học, cộng đủ 28 bài ngữ pháp A1–A2. Định dạng 12 chặng: gộp 4 dạng nhỏ (Nghe hoàn thành câu + bảng; Đọc bảng/sơ đồ + trả lời ngắn), bỏ 2 chặng trộn (Ôn tập/Kiểm tra mỗi chặng đã trộn). Kiểm tra mốc giữ là nút thứ 11 (1 ngày thi thử 165 phút, không theo luật 45 phút) → 364 ngày.
 - **Mục bắt buộc mở Bước sau** (thay "xong hết mục"): theo yêu cầu "xong 1 mục là đạt chuỗi", mục bổ sung không khoá. Mục bắt buộc xoay vòng qua mọi kỹ năng nên bỏ mục bổ sung vẫn học đủ 4 kỹ năng.
-- **Số từ mốc hạ** 2.500/4.000/5.000/6.000 → 1.100/2.300/2.700/3.100 (85% số từ đã dạy tới 10 ngày trước mốc). 45 phút/ngày chỉ đủ 1–2 nhóm từ/ngày = 512/1.042 nhóm (3.835/7.588 từ). Nguồn nghiên cứu tính cả ~1.300 từ A1 và từ chức năng không có thẻ trong app → tổng ≈ 5.100 từ, vẫn khớp mức "5.000–6.000 cho 6.5". Nhóm được chọn theo giá trị: nhóm lõi plan-v2/pilot, gốc từ (owner: kiểu nhóm chính), từ nối, cụm động từ, mật độ từ AWL/đề thật.
+- **Số từ mốc hạ** 2.500/4.000/5.000/6.000 → 1.100/2.300/2.700/3.100 (85% số từ đã dạy tới 10 ngày trước mốc). 45 phút/ngày chỉ đủ 1–2 nhóm từ/ngày = 512/1.042 nhóm (3.838/7.588 từ). Nguồn nghiên cứu tính cả ~1.300 từ A1 và từ chức năng không có thẻ trong app → tổng ≈ 5.100 từ, vẫn khớp mức "5.000–6.000 cho 6.5". Nhóm được chọn theo giá trị: nhóm lõi plan-v2/pilot, gốc từ (owner: kiểu nhóm chính), từ nối, cụm động từ, mật độ từ AWL/đề thật.
 - **Từ gốc trước từ phái sinh**: luật 1 tiền tố/hậu tố (`basesOf`); nhóm chứa từ phái sinh đợi nhóm chứa từ gốc (người mới giữ cấp A2). 2 cặp nhóm cần nhau (`a2-society-crime` ↔ `b1-society-legal-terms`, `b1-health-hospital` ↔ `c1-general-root-oper-all`) dạy cùng ngày.
 - Bài chưa có (ngữ pháp 0 bài, nghe/đọc theo cấp, dạng đề hết câu) vẫn trỏ tới id thật ở mức chủ điểm/mức/dạng; app chọn bài khi có. Liệt kê ở mục "Nội dung còn thiếu" của bản đọc.
 

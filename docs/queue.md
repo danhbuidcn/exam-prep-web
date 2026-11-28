@@ -24,7 +24,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | done | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
 | Q7 | Phát âm F8: audio chặng 0, nội dung chặng 1–3 | content/pronunciation, scripts | — | done | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
 | Q8 | Phát âm F8: nội dung chặng 4–7 + nghe kiểm | content/pronunciation, scripts | Q7 | done | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
-| Q9 | Lộ trình 0→7.0: curriculum.json, validate, bảng theo ngày | content/road, docs | Q4b Q8 | todo | [road-7-curriculum](../wip/2026-11-23-road-7-curriculum.md) |
+| Q9 | Lộ trình 0→7.0: curriculum.json, validate, bảng theo ngày | content/road, docs | Q4b Q8 | done | [road-7-curriculum](../wip/2026-11-23-road-7-curriculum.md) |
 | Q10 | Lộ trình 0→7.0: mockup Hôm nay + Lộ trình | docs/specs/design, tools | Q9 | todo | [road-7-mockup](../wip/2026-11-23-road-7-mockup.md) |
 | Q11 | Lộ trình 0→7.0: code core + API + web + e2e | packages/core, apps/web | Q5 Q6 Q10 | todo | [road-7-code](../wip/2026-11-23-road-7-code.md) |
 | Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | todo | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
