@@ -479,8 +479,8 @@
     var goalTxt = s.full ? 'Xong ' + stepName(s) + (nxt ? ' · mở ' + stepName(nxt) : '') : stepName(s) + ' · ' + s.done + '/' + s.total + ' mục';
     return '<p class="rres-goal' + (s.full ? ' ok' : '') + '">' + ic(s.full ? 'award' : 'star', 16) + goalTxt + '</p>' + (first ? '<p class="rres-goal day">' + ic('flame', 16) + 'Đạt hôm nay · ' + m2.streak + ' ngày liên tiếp</p>' : '');
   }
-  function take(p, q, A) {
-    var scn = scnOf(q), m = model(scn, {}), wk = /^w/.test(q.node || ''), n = wk ? weekItem(q, q.node) : findItem(m, q.node), ic = A.ic, esc = A.esc;
+  function take(p, q, A, given) {
+    var scn = scnOf(q), m = model(scn, {}), wk = !given && /^w/.test(q.node || ''), n = given || (wk ? weekItem(q, q.node) : findItem(m, q.node)), ic = A.ic, esc = A.esc;
     if (!n) return null;
     var k = K[n.kind], fromRoad = q.from === 'road', res = q.step === 'result', lv = n.kind === 'listening_lv' || n.kind === 'reading_lv';
     var back = fromRoad ? 'Lộ trình' : 'Danh sách';
@@ -700,5 +700,5 @@
   EP.register({ id: 'road', prefix: 'r', sprint: 'S5', title: 'Đường học', screens: SCREENS, streak: streak, route: route, after: after, act: act,
     reset: function () { L = {}; saveL(); ui.sheet = null; } });
   // Cho s5-tiers.js (kết quả Kiểm tra mốc) và s4-short-writing.js dùng chung dữ liệu kịch bản
-  EP.road = { live: liveModel, startUnit: startUnit, stepName: stepName, nodeTitle: nodeTitle, hrefOf: hrefOf, resultGoal: resultGoal, MS: MS, SC: SC, GR: GR, GRS: GRS, QT: QT, qtName: qtName, focusOf: focusOf };
+  EP.road = { take: take, live: liveModel, startUnit: startUnit, stepName: stepName, nodeTitle: nodeTitle, hrefOf: hrefOf, resultGoal: resultGoal, MS: MS, SC: SC, GR: GR, GRS: GRS, QT: QT, qtName: qtName, focusOf: focusOf };
 })();

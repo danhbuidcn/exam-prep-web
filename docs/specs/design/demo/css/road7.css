@@ -1,0 +1,52 @@
+/* Hôm nay + Lộ trình 0→7.0 (Q10). Chỉ dùng token từ base.css. Selector bắt đầu bằng ".r7-". */
+.page.r7 { max-width:var(--page-narrow); margin-inline:0; gap:16px; }
+.r7-tabs { align-self:flex-start; }
+.r7-tabs .segb { min-height:44px; }
+.r7-head { display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+.r7-head h1 { font-size:24px; line-height:32px; font-weight:600; }
+.r7-eyebrow { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--primary-text); }
+.r7-sub { color:var(--muted-fg); font-size:13px; line-height:20px; display:inline-flex; align-items:center; gap:4px; }
+.r7-why { font-size:14px; line-height:20px; color:var(--muted-fg); }
+.r7-lk { color:var(--primary-text); font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
+.r7-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.r7-it { display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 16px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
+.r7-it.next { border-color:var(--primary); }
+.r7-ck { width:24px; height:24px; flex:none; border-radius:999px; border:2px solid var(--input); display:inline-flex; align-items:center; justify-content:center; }
+.r7-it.ok .r7-ck { background:var(--success); border-color:var(--success); color:var(--card); }
+.r7-it.ok .r7-nm { color:var(--muted-fg); }
+.r7-nm { flex:1; min-width:0; font-weight:500; }
+.r7-min { flex:none; font-size:13px; color:var(--muted-fg); font-variant-numeric:tabular-nums; }
+.r7-tot { margin-top:-4px; }
+.r7-go { width:100%; height:56px; font-size:16px; }
+.r7-done { display:flex; align-items:center; gap:12px; }
+.r7-done > div { display:flex; flex-direction:column; }
+.r7-ok { width:44px; height:44px; flex:none; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--success) 14%,transparent); color:var(--success); }
+.r7-week { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:8px; border-top:1px solid var(--border); }
+.r7-cap { font-size:12px; line-height:16px; color:var(--muted-fg); }
+.r7-dots { display:inline-flex; gap:10px; }
+.r7-dot { width:12px; height:12px; border-radius:999px; background:var(--muted); border:1px solid var(--input); }
+.r7-dot.ok { background:var(--success); border-color:var(--success); }
+.r7-dot.now { background:var(--card); border:3px solid var(--primary); }
+.r7-dot.skip { opacity:.4; }
+.r7-hero { display:flex; flex-direction:column; align-items:center; gap:12px; padding:32px 0; text-align:center; }
+.r7-hero h1 { font-size:24px; line-height:32px; font-weight:600; }
+.r7-skip { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; color:var(--muted-fg); font-size:14px; }
+.r7-wks { display:flex; flex-direction:column; gap:8px; }
+.r7-tier { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--muted-fg); margin-top:12px; }
+.r7-wk { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.r7-wk.cur { border-color:var(--primary); }
+.r7-wkh { width:100%; min-height:56px; display:flex; align-items:center; gap:12px; padding:8px 16px; text-align:left; }
+.r7-wkh:hover { background:var(--muted); }
+.r7-wkh:focus-visible { outline:2px solid var(--primary); outline-offset:-2px; }
+.r7-wkt { flex:1; min-width:0; display:flex; flex-direction:column; }
+.r7-cnt { font-size:13px; color:var(--muted-fg); font-variant-numeric:tabular-nums; }
+.r7-wk.full .r7-cnt { color:var(--success); }
+.r7-days { list-style:none; margin:0; padding:0 8px 8px; display:flex; flex-direction:column; }
+.r7-day { display:flex; align-items:center; gap:12px; min-height:44px; padding:6px 8px; border-radius:10px; font-size:14px; }
+a.r7-day:hover { background:var(--muted); }
+.r7-day.cur { background:color-mix(in srgb,var(--primary) 8%,transparent); }
+.r7-day.locked { opacity:.5; }
+.r7-dm { width:20px; flex:none; display:inline-flex; justify-content:center; color:var(--muted-fg); }
+.r7-day.done .r7-dm { color:var(--success); }
+.r7-dn { flex:1; min-width:0; }
+@container app (max-width:767px) { .page.r7 { padding:20px 16px 32px; } }
