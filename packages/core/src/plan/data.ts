@@ -30,6 +30,8 @@ export type PlanProfile = {
   onboardedAt: string | null;
   /** First unit of the learning road, set once the learner's level is known (F11). */
   roadStartUnit: number | null;
+  /** First day of the 0 → 7.0 road (Q11), set once the survey band is known. */
+  roadStartDay: number | null;
 };
 
 export async function readPlanProfile({ db, userId }: UserContext): Promise<PlanProfile> {
@@ -56,6 +58,7 @@ export async function readPlanProfile({ db, userId }: UserContext): Promise<Plan
     milestoneExt: row.milestone_ext?.length === 4 ? row.milestone_ext : [0, 0, 0, 0],
     onboardedAt: p.data!.onboarded_at,
     roadStartUnit: row.road_start_unit ?? null,
+    roadStartDay: row.road_start_day ?? null,
   };
 }
 

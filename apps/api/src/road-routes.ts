@@ -1,6 +1,6 @@
 // F11: the learning road and its milestone checks. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
-import { markRoadItemDone, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic } from "@exam-prep/core";
+import { isDayItemKey, markDayItemDone, markRoadItemDone, readRoadDays, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic } from "@exam-prep/core";
 import type { Env } from "./auth";
 import { ApiError } from "./errors";
 
@@ -14,6 +14,10 @@ function milestoneOf(value: string): number {
 }
 
 export function mountRoad(app: Hono<Env>) {
+  // Q11: the 0 -> 7.0 road by day.
+  app.get("/ielts/road/today", async (c) => c.json(await readRoadToday(c.get("user"))));
+  app.get("/ielts/road/days", async (c) => c.json(await readRoadDays(c.get("user"))));
+
   app.get("/ielts/road", async (c) => c.json(await readRoad(c.get("user"))));
 
   app.get("/ielts/road/units/:key", async (c) => {
@@ -23,7 +27,10 @@ export function mountRoad(app: Hono<Env>) {
   });
 
   // The result screen of a take screen opened with ?from=road&node=<key> reports the item finished.
-  app.post("/ielts/road/items/:key/done", async (c) => c.json(await markRoadItemDone(c.get("user"), c.req.param("key"))));
+  app.post("/ielts/road/items/:key/done", async (c) => {
+    const key = c.req.param("key");
+    return c.json(isDayItemKey(key) ? await markDayItemDone(c.get("user"), key) : await markRoadItemDone(c.get("user"), key));
+  });
 
   app.post("/ielts/road/skip-diagnostic", async (c) => {
     await skipDiagnostic(c.get("user"));
