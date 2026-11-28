@@ -23,7 +23,7 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 ## Plan
 - [x] Đọc định dạng, phần `cov-5` của plan-v3, lô mẫu → 773 từ (301 B2 + 472 C1), chưa từ nào có mục từ; validator không so với plan-v3 nên gom lại nhóm trong phần này được.
 - [x] Gom lại 773 từ thành nhóm có chủ đề thật (6–8 từ, cùng lemma khác từ loại ở nhóm khác, từ C1 chỉ ở nhóm C1), chia 17 lô `cov-5-01…17` ≤ 50 từ; kiểm bằng script (đủ 773, không trùng, slug không đụng plan/nhóm khác) → 101 nhóm (thay 111), bảng [cov-5-groups.tsv](../content/vocab/batches/cov-5-groups.tsv); brief mỗi lô `content/vocab/batches/cov-5-NN.md` có mục "Fixed groups".
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-5-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay → đã xong: 01–09
+- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-5-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay → đã xong: 01–10
 - [ ] Tự đọc lại ngẫu nhiên 10%; sửa
 - [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
 ## Kết quả
