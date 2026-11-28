@@ -21,7 +21,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
 | Q13 | Docker một lệnh: Supabase local + web + công cụ chạy trong container | docker-compose, README | — | todo | [docker-one-command](../wip/2026-11-28-docker-one-command.md) |
 | Q5 | Đồng bộ khảo sát + Cài đặt: `startUnitFromSurvey`, phút/ngày | packages/core, apps/web | — | done | [code-sync-account](../wip/2026-11-23-code-sync-account.md) |
-| Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | todo | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
+| Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | done | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
 | Q7 | Phát âm F8: audio chặng 0, nội dung chặng 1–3 | content/pronunciation, scripts | — | todo | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
 | Q8 | Phát âm F8: nội dung chặng 4–7 + nghe kiểm | content/pronunciation, scripts | Q7 | todo | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
 | Q9 | Lộ trình 0→7.0: curriculum.json, validate, bảng theo ngày | content/road, docs | Q4b Q8 | todo | [road-7-curriculum](../wip/2026-11-23-road-7-curriculum.md) |
