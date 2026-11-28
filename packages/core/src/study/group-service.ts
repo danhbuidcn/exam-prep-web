@@ -158,7 +158,7 @@ export async function listGroups(ctx: UserContext): Promise<GroupList> {
     accuracy: accuracyOf(progress.get(g.slug)),
   }));
   const rootRows = check<{ slug: string; form: string; alt: string; meaning_vi: string; cefr: string; word_ids: string[] }[]>(
-    await contentDb().from("word_roots").select("slug, form, alt, meaning_vi, cefr, word_ids").eq("program", "ielts").is("archived_at", null).order("sort_order").limit(200),
+    await contentDb().from("word_roots").select("slug, form, alt, meaning_vi, cefr, word_ids").eq("program", "ielts").is("archived_at", null).order("sort_order").limit(1000),
   );
   const cards: RootCard[] = rootRows.map((r) => {
     const own = rows.filter((g) => g.root_slug === r.slug);
