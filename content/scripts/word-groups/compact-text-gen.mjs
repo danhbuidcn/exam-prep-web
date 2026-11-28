@@ -1,14 +1,16 @@
 // Compact text → entries/groups jsonl for plan-v2 Đợt 2 (p2-*). Usage: node content/scripts/word-groups/compact-text-gen.mjs <batch> <text-file>. DSL: see wip/2026-11-28-vocab-p2-groups.md (Handoff).
 import { readFileSync, writeFileSync } from "node:fs";
 const R = new URL("../../../", import.meta.url).pathname;
-const { loadWordsTable } = await import(R + "content/scripts/word-groups/lib.mjs");
+const { loadWordsTable, wordForms } = await import(R + "content/scripts/word-groups/lib.mjs");
 const table = loadWordsTable();
 const [batch, file] = process.argv.slice(2);
 const plan = readFileSync(R + "content/vocab/batches/plan-v2.md", "utf8");
 const planRow = (slug) => { const l = plan.split("\n").find((x) => x.includes("| " + slug + " |")); const c = l.split("|").map((s) => s.trim()); return { slug, type: c[3], cefr: c[4], topic: c[5], words: c[6].split(",").map((s) => s.trim()) }; };
 const txt = readFileSync(file, "utf8").split("\n");
 const entries = [], groups = []; let g = null;
-const sp = (s, d) => (s ?? "").split(d).map((x) => x.trim()).filter(Boolean);
+const sp = (s, d) => (s ?? "").split(d).map((x) => x.trim()).filter((x) => x && x !== "—");
+// [[surface]] without "|lemma" → find the group word it is a form of
+const resolveMarks = (text, words) => text.replace(/\[\[([^\]|]+)\]\]/g, (m, surf) => { const low = surf.toLowerCase(); const hit = words.find((w) => { const [l, p] = w.split(":"); return wordForms(l, p).has(low); }); return hit ? `[[${surf}|${hit.split(":")[0]}]]` : m; });
 const flush = () => { if (g) groups.push(g); g = null; };
 for (const raw of txt) {
   const line = raw.trimEnd(); if (!line.trim() || line.startsWith("#") || line.startsWith("E:")) continue;
@@ -20,7 +22,7 @@ for (const raw of txt) {
     if (k === "t") { g.title_en = f[0]; g.title_vi = f[1]; }
     else if (k === "b") g.diagram = { kind: "buckets", buckets: v.split(";").map((s) => { const [l, w] = s.split("="); return { label_vi: l.trim(), words: sp(w, ",") }; }) };
     else if (k === "d") g.diagram = JSON.parse(v);
-    else if (k === "p") g.passage_en = v.replace(/\[\[([A-Z][a-z]+)\]\]/g, (m, w) => "[[" + w + "|" + w.toLowerCase() + "]]"); else if (k === "v") g.passage_vi = v;
+    else if (k === "p") g.passage_en = resolveMarks(v, g.words); else if (k === "v") g.passage_vi = v;
     else if (k === "c") g.contrast = { title_vi: f[0], rows: f.slice(1).map((r) => { const [label, note_vi, example_en] = r.split(">"); return { label: label.trim(), note_vi: note_vi.trim(), example_en: example_en.trim() }; }) };
     else if (k === "fill") g.ex.fill = { q: f[0], options: f.slice(1, 4), answer: +f[4], why_vi: f[5] };
     else if (k === "coll") g.ex.coll = { q: "Chọn câu đúng:", options: f.slice(0, 3), answer: +f[3], why_vi: f[4] };
