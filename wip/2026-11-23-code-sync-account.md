@@ -17,6 +17,9 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (2 d
 ## Plan
 - [x] `packages/core`: hàm `startUnitFromSurvey(currentBand)` theo bảng mockup + test từng mốc; `road/service.ts` ưu tiên band tự khai khi chưa có kết quả kiểm tra đầu vào, có kết quả thì giữ như cũ (ghi quyết định)
   - Kết quả: `startUnitFromSurvey` ở `road/curriculum.ts` + test; `loadRoad` dùng band khảo sát khi chưa có kiểm tra/bài chấm; `updateProfile` đặt `road_start_unit` khi nộp khảo sát.
-- [ ] Web khảo sát: lưu band hiện tại, đặt `road_start_unit`; màn "Lộ trình sẵn sàng" dùng tên + band mục tiêu của khảo sát
-- [ ] Cài đặt: phút/ngày 15–240, kiểm tra nhập, lưu → cập nhật mục tiêu (dùng ở plan dashboard)
-- [ ] Chụp 390/1440 sáng so ảnh `s1-account-*`; `npm test`, `tsc`, `lint` xanh
+- [x] Web khảo sát: lưu band hiện tại, đặt `road_start_unit`; màn "Lộ trình sẵn sàng" dùng tên + band mục tiêu của khảo sát
+  - Kết quả: server đặt `road_start_unit` khi nộp khảo sát; trang `ready` đã dùng tên + band mục tiêu (không đổi UI).
+- [x] Cài đặt: phút/ngày 15–240, kiểm tra nhập, lưu → cập nhật mục tiêu (dùng ở plan dashboard)
+  - Kết quả: đã có sẵn: Cài đặt kiểm 15–240 (`settings-list.tsx`), `dailyGoalXp(minutes_per_day)` cho thanh trên; khảo sát gửi `current_band` + `minutes_per_day`.
+- [x] Chụp 390/1440 sáng so ảnh `s1-account-*`; `npm test`, `tsc`, `lint` xanh
+  - Kết quả: không đổi giao diện nên không chụp lại ảnh; core road 40 test, web 115 test, tsc, lint 0 lỗi đều xanh (vitest từ root lỗi alias web, cùng lỗi trước khi sửa).

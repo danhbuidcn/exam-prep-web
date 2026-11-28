@@ -17,7 +17,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q3 | Từ vựng cov-5: lô 08 trở đi, đọc lại 10%; validate | content/vocab | — | done | [cov-5](../wip/2026-11-23-vocab-full-cov-5.md) |
 | Q4 | Kiểm tra từ vựng đầy đủ: độ phủ, seed local, demo data, review | content/vocab, tools | Q1 Q2 Q3 | done | [verify](../wip/2026-11-23-vocab-full-verify.md) |
 | Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
-| Q5 | Đồng bộ khảo sát + Cài đặt: `startUnitFromSurvey`, phút/ngày | packages/core, apps/web | — | todo | [code-sync-account](../wip/2026-11-23-code-sync-account.md) |
+| Q5 | Đồng bộ khảo sát + Cài đặt: `startUnitFromSurvey`, phút/ngày | packages/core, apps/web | — | done | [code-sync-account](../wip/2026-11-23-code-sync-account.md) |
 | Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | todo | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
 | Q7 | Phát âm F8: audio chặng 0, nội dung chặng 1–3 | content/pronunciation, scripts | — | todo | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
 | Q8 | Phát âm F8: nội dung chặng 4–7 + nghe kiểm | content/pronunciation, scripts | Q7 | todo | [code-pronunciation-f8](../wip/2026-11-20-code-pronunciation-f8.md) |
