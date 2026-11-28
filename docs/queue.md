@@ -45,7 +45,8 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q28 | Shadowing: tự thêm audio riêng (thay "Adding your own audio is coming soon") | apps/web, apps/api, supabase, docs/specs/design | Q27 | todo | [shadowing-upload](../wip/2026-11-28-shadowing-upload.md) |
 | Q29 | Các mục "Sắp có" còn lại của Đề thi thử/S4/tab IELTS + deploy cả cụm Q26–Q29 🚀 | apps/web, supabase, scripts | Q28 | todo | [exam-tabs-s4soon](../wip/2026-11-28-exam-tabs-s4soon.md) |
 | Q30 | Ẩn chương trình/mục chưa làm, bỏ trang ComingSoon | apps/web, packages/shared | Q29 | todo | [hide-unbuilt-programs](../wip/2026-11-28-hide-unbuilt-programs.md) |
-| Q31 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | apps/web, docs/specs/design | Q30 | todo | [ux-polish-sweep](../wip/2026-11-28-ux-polish-sweep.md) |
+| Q30b | Điều hướng 2 chiều trong bài làm: quay lại bước trước, giữ đáp án, chống Enter nhầm (mockup → code) | apps/web, docs/specs/design | Q30 | todo | [step-back-navigation](../wip/2026-11-28-step-back-navigation.md) |
+| Q31 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | apps/web, docs/specs/design | Q30b | todo | [ux-polish-sweep](../wip/2026-11-28-ux-polish-sweep.md) |
 | Q32 | Tối ưu hiệu năng toàn app: ngân sách, cache nội dung, bundle, ảnh/audio | apps/web, packages/core | Q31 | todo | [performance-sweep](../wip/2026-11-28-performance-sweep.md) |
 | Q33 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện 🚀 | tools, apps/web, docs | Q32 | todo | [final-sweep-release](../wip/2026-11-28-final-sweep-release.md) |
 

@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-28 | Điều hướng 2 chiều trong bài làm (quay lại, giữ đáp án, chống Enter nhầm) | ⏳ trong hàng đợi (Q30b) | [step-back-navigation](2026-11-28-step-back-navigation.md) |
 | 2026-11-28 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện | ⏳ trong hàng đợi (Q33) | [final-sweep-release](2026-11-28-final-sweep-release.md) |
 | 2026-11-28 | Tối ưu hiệu năng toàn app: ngân sách, cache nội dung, bundle, ảnh/audio | ⏳ trong hàng đợi (Q32) | [performance-sweep](2026-11-28-performance-sweep.md) |
 | 2026-11-28 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | ⏳ trong hàng đợi (Q31) | [ux-polish-sweep](2026-11-28-ux-polish-sweep.md) |
