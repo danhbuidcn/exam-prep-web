@@ -3,10 +3,9 @@
 Một worker chạy tại một thời điểm, commit thẳng lên `main`. Việc lấy từ `wip/`; chi tiết từng việc nằm ở file wip.
 
 ## Quy tắc
-- Lấy việc: dòng `todo` đầu tiên có mọi `Cần` đã `done`.
-- Khoá: `.superpowers/queue.lock` (gitignored). Lấy khoá bằng `set -o noclobber; echo "<id> <worker> $(date -Is)" > .superpowers/queue.lock`; lỗi = đang có worker khác chạy, dừng. Xoá khoá khi xong hoặc khi bị chặn.
-- Vòng làm: `git pull --rebase` → làm 1 việc → build/test xanh → commit nhỏ, `git add <đường dẫn cụ thể>` → `git push` → đổi trạng thái dòng này thành `done` (commit + push) → xoá khoá → lấy việc kế.
-- Hết token: để nguyên khoá, `spawn --resume` sau reset (tài khoản `personal`).
+- Chạy: `tools/queue-run.py` (nền, `nohup setsid`). Lấy dòng `todo` đầu tiên có mọi `Cần` đã `done`, mở 1 worker cho việc đó, chờ xong rồi mở worker việc kế. Mỗi việc một worker, hiện riêng trên panel.
+- Worker làm 1 việc: commit nhỏ, `git add <đường dẫn cụ thể>`, push, rồi đổi dòng thành `done`.
+- Việc không thành `done` (hết token hoặc `blocked`) → script dừng. Hết token: chạy lại `tools/queue-run.py` sau reset; worker đọc Handoff trong file wip và làm tiếp.
 - Không deploy, không `db push` PROD trừ Q11 và khi owner đã `ok`.
 
 ## Việc
