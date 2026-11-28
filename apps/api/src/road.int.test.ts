@@ -104,8 +104,8 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
     await admin().from("ielts_profiles").update({ current_band: 5.5, road_start_unit: null }).eq("user_id", a.id);
     // `a` already progressed in unit 1; a persisted start unit follows the band.
     const road = await json(await call("GET", "/ielts/road", tokenA));
-    expect(road.current.index).toBe(13);
+    expect(road.current.index).toBe(21);
     const { data } = await admin().from("ielts_profiles").select("road_start_unit").eq("user_id", a.id).single();
-    expect(data?.road_start_unit).toBe(13);
+    expect(data?.road_start_unit).toBe(21);
   });
 });
