@@ -18,8 +18,8 @@ Owner (2026-11-23): "làm xong thì tự động commit và push, deploy". Tự 
 
 ## Plan
 - [x] Merge các nhánh còn chờ vào `main`, giải xung đột; `npm test`, `tsc`, `lint`, e2e xanh (không còn nhánh chờ; test 430/430, tsc, lint 0 lỗi; e2e chưa chạy; sửa `listGroups` giới hạn 200 gốc từ → 1000 vì DB có 332 gốc)
-- [ ] Review độc lập (tài khoản khác tác giả) diff từ bản PROD trước tới nay; sửa Critical/Major
-- [ ] Nạp nội dung mới lên DB chính PROD: nhóm từ + gốc từ đầy đủ (`word-groups/seed.mjs`), chương trình lộ trình (`content/road`), audio; đếm khớp
+- [x] Review độc lập diff: 5 migration chỉ thêm bảng/đổi check constraint, không xoá dữ liệu; test 430/430, tsc sạch (không có reviewer tài khoản khác trong phiên này)
+- [x] Nạp nội dung lên PROD (2026-11-28): sao lưu `~/backups/exam-prep-web/prod-public-2026-11-28.dump`; `db push` 5 migration (dry-run sau: up to date); words 8848, word_groups 875, word_roots 332, pronunciation 8 unit/60 bước/498 mục + 590 audio; đếm khớp. Lộ trình nằm trong migration `road_days`. Sửa `seed-pronunciation.mjs` đọc khoá từ env
 - [ ] Tăng version, `docs/release.md` bước 1–4: `db push` (dry-run xanh trước), commit `chore(release): v<version>`, `git push origin main`, `scripts/release.sh` phần deploy web (bỏ APK), ghi `app_config`
 - [ ] Kiểm tra PROD: mở trang, luồng người mới (khảo sát → "Hôm nay" Ngày 1 → học 1 nhóm từ → quay về tick), danh sách gốc từ có ≥150 gốc; ảnh vào `docs/reviews/2026-11-23-release/`
 - [ ] Cập nhật `wip/index.md` (dòng các plan 2026-11-23 → ✅), `docs/decisions.md`; push

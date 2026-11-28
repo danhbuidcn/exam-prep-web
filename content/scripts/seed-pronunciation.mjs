@@ -19,8 +19,8 @@ const env = Object.fromEntries(
 );
 const cloud = process.argv.includes("--cloud");
 const prefix = cloud ? "CLOUD_CONTENT_SUPABASE" : "CONTENT_SUPABASE";
-const url = env[`${prefix}_URL`];
-const key = env[`${prefix}_SERVICE_ROLE_KEY`];
+const url = process.env[`${prefix}_URL`] ?? env[`${prefix}_URL`];
+const key = process.env[`${prefix}_SERVICE_ROLE_KEY`] ?? env[`${prefix}_SERVICE_ROLE_KEY`];
 if (!url || !key) throw new Error(`Missing ${prefix}_URL / ${prefix}_SERVICE_ROLE_KEY in apps/web/.env.local`);
 const db = createClient(url, key, { auth: { persistSession: false } });
 const ORIGINAL = { source: "original", license: "CC BY 4.0 (exam-prep, written by Claude)" };
