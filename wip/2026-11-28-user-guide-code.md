@@ -14,7 +14,7 @@ Mục "Hướng dẫn sử dụng" trong Tài khoản, mở trang hướng dẫn
 
 ### Plan
 - [x] Đọc mockup + spec; tạo route trong `(app)/account/` + mục trong trang Tài khoản; nội dung từ file nội dung (i18n nếu app dùng)
-- [~] Test + e2e + ảnh; `npm test`, `tsc`, `lint` xanh (xong); e2e + ảnh chưa chạy (Supabase local không bật)
+- [x] Test + e2e + ảnh: `npm test`, `tsc`, `lint` xanh; `release-e2e` all checks passed; ảnh ở `docs/reviews/2026-11-28-user-guide/screens`
 - [ ] Release: `docs/release.md` (tăng version, `deploy.sh`, ghi `app_config`); sao lưu DB nếu có migration; kiểm PROD (`/login` 200, trang hướng dẫn mở được sau đăng nhập bằng tài khoản test local)
 - [ ] Cập nhật `wip/index.md`, `docs/decisions.md`; push
 ## Kết quả
