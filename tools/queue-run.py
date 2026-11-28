@@ -12,7 +12,7 @@ def load():
     rows = []
     for l in q.read_text().splitlines():
         c = [x.strip() for x in l.strip().strip("|").split("|")]
-        if len(c) == 6 and re.fullmatch(r"Q\d+", c[0]):
+        if len(c) == 6 and re.fullmatch(r"Q\d+[a-z]?", c[0]):
             wip = re.search(r"\(\.\./(wip/[^)]+)\)", c[5])
             rows.append(dict(id=c[0], title=c[1], need=c[3], status=c[4], wip=wip.group(1) if wip else ""))
     return rows
@@ -20,8 +20,11 @@ def load():
 
 def deps(need):
     ids = []
-    for a, b in re.findall(r"Q(\d+)(?:–Q(\d+))?", need):
-        ids += [f"Q{i}" for i in range(int(a), int(b or a) + 1)]
+    for a, b in re.findall(r"Q(\d+[a-z]?)(?:–Q(\d+))?", need):
+        if b:
+            ids += [f"Q{i}" for i in range(int(a), int(b) + 1)]
+        else:
+            ids.append(f"Q{a}")
     return ids
 
 

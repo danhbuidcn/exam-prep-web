@@ -6,7 +6,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 - Chạy: `tools/queue-run.py` (nền, `nohup setsid`). Lấy dòng `todo` đầu tiên có mọi `Cần` đã `done`, mở 1 worker cho việc đó, chờ xong rồi mở worker việc kế. Mỗi việc một worker, hiện riêng trên panel.
 - Worker làm 1 việc: commit nhỏ, `git add <đường dẫn cụ thể>`, push, rồi đổi dòng thành `done`.
 - Việc không thành `done` (hết token hoặc `blocked`) → script dừng. Hết token: chạy lại `tools/queue-run.py` sau reset; worker đọc Handoff trong file wip và làm tiếp.
-- Không deploy, không `db push` PROD trừ Q12. Owner đã cho phép deploy (2026-11-23 và 2026-11-28: "commit, push, deploy để user dùng được sản phẩm thật"), nên Q12 tự chạy khi Q1–Q11, Q13, Q14 xong.
+- Không deploy, không `db push` PROD trừ Q12. Owner đã cho phép deploy (2026-11-23 và 2026-11-28: "commit, push, deploy để user dùng được sản phẩm thật"), nên Q12 tự chạy khi Q1–Q11 và Q13 xong (Q4b làm sau, phát hành ở Q15).
 - Q12 trước `db push`: sao lưu DB PROD (`pg_dump` ra thư mục ngoài repo); dry-run xanh; sau deploy kiểm PROD, lỗi thì Instant Rollback trên Vercel.
 - Giám sát: `tools/queue-supervisor.sh` chạy lại `queue-run` sau khi hết token và đánh `blocked` việc fail 3 lần liên tiếp.
 
@@ -18,7 +18,6 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q2 | Từ vựng cov-4: viết lô, đọc lại 10%; validate | content/vocab | — | done | [cov-4](../wip/2026-11-23-vocab-full-cov-4.md) |
 | Q3 | Từ vựng cov-5: lô 08 trở đi, đọc lại 10%; validate | content/vocab | — | done | [cov-5](../wip/2026-11-23-vocab-full-cov-5.md) |
 | Q4 | Kiểm tra từ vựng đầy đủ: độ phủ, seed local, demo data, review | content/vocab, tools | Q1 Q2 Q3 | done | [verify](../wip/2026-11-23-vocab-full-verify.md) |
-| Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
 | Q13 | Docker một lệnh: Supabase local + web + công cụ chạy trong container | docker-compose, README | — | done | [docker-one-command](../wip/2026-11-28-docker-one-command.md) |
 | Q5 | Đồng bộ khảo sát + Cài đặt: `startUnitFromSurvey`, phút/ngày | packages/core, apps/web | — | done | [code-sync-account](../wip/2026-11-23-code-sync-account.md) |
 | Q6 | Đường học theo tầng: mục cuối (web = mockup, e2e, review) | apps/web, tools | — | done | [code-road-tiers](../wip/2026-11-20-code-road-tiers.md) |
@@ -27,8 +26,10 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q9 | Lộ trình 0→7.0: curriculum.json, validate, bảng theo ngày | content/road, docs | Q4b Q8 | done | [road-7-curriculum](../wip/2026-11-23-road-7-curriculum.md) |
 | Q10 | Lộ trình 0→7.0: mockup Hôm nay + Lộ trình | docs/specs/design, tools | Q9 | done | [road-7-mockup](../wip/2026-11-23-road-7-mockup.md) |
 | Q11 | Lộ trình 0→7.0: code core + API + web + e2e | packages/core, apps/web | Q5 Q6 Q10 | done | [road-7-code](../wip/2026-11-23-road-7-code.md) |
-| Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | blocked: bundle gzip 3137 KiB vượt trần free 3 MiB; chờ owner chọn (giữ Vercel / cắt bundle / gói trả phí) | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
-| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13, Q14 | todo | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
+| Q14 | Web lên Cloudflare Workers (bản preview, không cắt PROD) | apps/web, scripts, docs | Q13 | skipped: bundle gzip 3137 KiB vượt trần free 3 MiB; PROD giữ Vercel, làm lại khi cắt được bundle | [cloudflare-hosting](../wip/2026-11-28-cloudflare-hosting.md) |
+| Q12 | Release tổng lên PROD | toàn repo | Q1–Q11, Q13 | todo | [release-all](../wip/2026-11-23-release-all.md) · [single-db-cloud](../wip/2026-11-23-single-db-cloud.md) |
+| Q4b | Từ vựng: viết 157 nhóm Đợt 2 plan-v2 (p2-a2/b1/b2) + `skilful`, chạy lại độ phủ + seed + demo data | content/vocab, tools | Q4 | todo | [p2-groups](../wip/2026-11-28-vocab-p2-groups.md) |
+| Q15 | Release nội dung Đợt 2: nạp từ vựng mới lên DB PROD (`seed.mjs`), deploy, kiểm PROD | content/vocab, deploy | Q4b Q12 | todo | [release-vocab-p2](../wip/2026-11-28-release-vocab-p2.md) |
 
 ## Chưa xếp hàng
 - `2026-11-18-road-daily-step`: chờ owner chốt mockup v4.
