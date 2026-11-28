@@ -4,7 +4,7 @@ Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-verify.md
 
 ## Handoff
-- Tiến độ: `p2-a2` xong 20 nhóm (lô 01–04). `p2-b1` xong 59 nhóm. `p2-b2` nhóm 1–6 xong (lô `p2-b2-01`). Tiếp: `p2-b2` nhóm 7–12 → lô `p2-b2-02`, … (làm theo thứ tự trong `plan-v2.md`, ~6 nhóm/lô ≤ 50 từ).
+- Tiến độ: `p2-a2` xong 20 nhóm (lô 01–04). `p2-b1` xong 59 nhóm. `p2-b2` nhóm 1–12 xong (lô `p2-b2-01…02`). Tiếp: `p2-b2` nhóm 13–18 → lô `p2-b2-03`, … (làm theo thứ tự trong `plan-v2.md`, ~6 nhóm/lô ≤ 50 từ).
 - Máy: `content/scripts/word-groups/pick-p2.sh <part> <từ> <đến> <lô>` (brief + IPA UK) → viết file text DSL (scratchpad) → `node content/scripts/word-groups/compact-text-gen.mjs <lô> <file>` → `validate.mjs <lô>` → commit → `git pull --rebase --autostash && git push`.
 - DSL (mỗi dòng 1 việc, ngăn trường bằng `|`): `E:lemma|pos|ipa_uk|ipa_us|definition_en|meaning_vi|pattern|ex1_en|ex1_vi|ex2_en|ex2_vi|coll;coll|family w:pos;w:pos|syn w=note;..|ant;ant|wrong>right|note_vi|ielts_tip|register|extraJSON` (tính từ bỏ trống pattern → `be <từ>`; `extraJSON` cho `parts`/`why_vi` ở nhóm root). Nhóm: `@slug|hook_vi|link_vi`, `t:title_en|title_vi`, `b:nhãn=w,w;nhãn=w` (topic) hoặc `d:<json diagram>` (root null, family/collocation/synonym), `p:` passage (viết hoa đầu câu `[[Word]]` tự thành `[[Word|word]]`), `v:` bản dịch, `c:tiêu đề|label>note>ví dụ|…`, `fill:q|o1|o2|o3|ans|why`, `coll:o1|o2|o3|ans|why`, `form:kind|q|o1|o2|o3|ans|why`, `listen:say|hint|answer`, `recall:q|o1|o2|o3|ans|why`, `write:prompt`.
 - Generator tự thêm tiền tố "Lưu ý:/IELTS:" khi ghi chú thiếu tiếng Việt; động từ bất quy tắc: thêm `||{"forms":[…]}` cuối dòng E (nếu dòng đã kết thúc bằng `|` thì dùng `|{…}`); validator chưa nhận dạng `-es` của động từ tận cùng `e` (deserves) → dùng dạng khác.
