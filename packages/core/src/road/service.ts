@@ -1,7 +1,7 @@
 // F11: reads the learning road, finishes items, and keeps the day streak.
 import { ConflictError, NotFoundError } from "../errors";
 import { localDay } from "../progress/streak";
-import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../plan/band";
+import { SKILL_CODES, predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../plan/band";
 import { readBandInput, readPlacement, readPlanProfile, type PlanProfile } from "../plan/data";
 import { addDays, weekdayOf } from "../plan/dates";
 import type { PlanKind } from "../plan/week-template";
@@ -11,6 +11,7 @@ import {
   MILESTONE_UNITS,
   STEPS_PER_UNIT,
   TIER_FIRST_UNIT,
+  startUnitFromSurvey,
   UNITS,
   UNIT_TOPICS,
   grammarOfUnit,
@@ -155,11 +156,12 @@ export async function loadRoad(ctx: UserContext): Promise<Loaded & { checks: Che
   const done = new Set(rows.map((r) => r.item_key));
   if (placement) done.add(DIAGNOSTIC_KEY);
 
-  // The level is known once there is a placement check, a graded work or a self-reported band.
-  const known = bands.r.source !== "default" || bands.l.source !== "default";
+  // Decision: a placement check or graded work sets the start unit by the predicted band; without them the self-reported survey band decides.
+  const tested = SKILL_CODES.some((skill) => bands[skill].source === "diagnostic" || bands[skill].source === "graded");
+  const known = tested || profile.currentBand != null;
   let startUnit = profile.roadStartUnit;
   if (!startUnit) {
-    startUnit = known ? startUnitFor(bands.overall) : 1;
+    startUnit = tested ? startUnitFor(bands.overall) : startUnitFromSurvey(profile.currentBand);
     if (known) check(await ctx.db.from("ielts_profiles").update({ road_start_unit: startUnit }).eq("user_id", ctx.userId).select("user_id"));
   }
 

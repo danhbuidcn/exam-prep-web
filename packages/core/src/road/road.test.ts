@@ -9,6 +9,7 @@ import {
   questionTypeOfUnit, STEPS_PER_UNIT, UNITS, UNIT_TOPICS,
   milestoneOfUnit,
   stepOf,
+  startUnitFromSurvey,
   stepsOf,
   tierOfUnit,
 } from "./curriculum";
@@ -266,5 +267,13 @@ describe("day streak", () => {
   });
   it("works across a month change", () => {
     expect(streakOf(new Set(["2026-10-31", "2026-11-01"]), "2026-11-01")).toBe(2);
+  });
+});
+
+describe("startUnitFromSurvey (self-reported band → first unit)", () => {
+  it.each([
+    [null, 1], [3.5, 1], [3.99, 1], [4, 3], [4.25, 3], [4.5, 7], [5, 13], [5.5, 21], [6, 29], [6.5, 38], [9, 38],
+  ])("band %s → unit %s", (band, unit) => {
+    expect(startUnitFromSurvey(band)).toBe(unit);
   });
 });

@@ -69,6 +69,7 @@ export type { DashboardHeader, ResumeCard } from "./plan/dashboard-service";
 export type { Milestone } from "./plan/milestones";
 // ---- F11: learning road ----
 export { readRoad, readRoadUnit, markRoadItemDone, skipDiagnostic, startUnitFor } from "./road/service";
+export { startUnitFromSurvey } from "./road/curriculum";
 export type { RoadDoneResult, RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit, RoadView, StepRef } from "./road/service";
 export { readMilestone, runMilestoneCheck } from "./road/milestone-service";
 export type { MilestoneCheckRecord, MilestoneView } from "./road/milestone-service";

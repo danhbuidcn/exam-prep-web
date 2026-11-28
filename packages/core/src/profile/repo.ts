@@ -1,4 +1,5 @@
 import { profileUpdateSchema, type Database, type Profile, type ProfileUpdate } from "@exam-prep/shared";
+import { startUnitFromSurvey } from "../road/curriculum";
 import type { UserContext } from "../user-context";
 
 type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Update"];
@@ -42,6 +43,8 @@ export async function updateProfile(ctx: UserContext, patch: ProfileUpdate): Pro
   const profile = pick(parsed, ["display_name", "program", "onboarded_at"] as const);
   const settings = pick(parsed, SETTINGS);
   const ielts = pick(parsed, IELTS);
+  // The survey (it also marks the user onboarded) picks the first unit of the road from the band the learner reports.
+  if ("onboarded_at" in parsed && "current_band" in parsed) ielts.road_start_unit = startUnitFromSurvey(parsed.current_band as number | null);
   if ("ielts_module" in parsed) ielts.module = parsed.ielts_module;
   const toeic: Record<string, unknown> = {};
   if ("toeic_target" in parsed) toeic.target_score = parsed.toeic_target;

@@ -15,7 +15,8 @@ Báo cáo [web vs mockup](../docs/reviews/2026-11-23-web-vs-mockup-gaps.md) (2 d
 - Chữ hiển thị qua i18n, không tiếng Việt trong code. Đường học không còn lịch ngày.
 
 ## Plan
-- [ ] `packages/core`: hàm `startUnitFromSurvey(currentBand)` theo bảng mockup + test từng mốc; `road/service.ts` ưu tiên band tự khai khi chưa có kết quả kiểm tra đầu vào, có kết quả thì giữ như cũ (ghi quyết định)
+- [x] `packages/core`: hàm `startUnitFromSurvey(currentBand)` theo bảng mockup + test từng mốc; `road/service.ts` ưu tiên band tự khai khi chưa có kết quả kiểm tra đầu vào, có kết quả thì giữ như cũ (ghi quyết định)
+  - Kết quả: `startUnitFromSurvey` ở `road/curriculum.ts` + test; `loadRoad` dùng band khảo sát khi chưa có kiểm tra/bài chấm; `updateProfile` đặt `road_start_unit` khi nộp khảo sát.
 - [ ] Web khảo sát: lưu band hiện tại, đặt `road_start_unit`; màn "Lộ trình sẵn sàng" dùng tên + band mục tiêu của khảo sát
 - [ ] Cài đặt: phút/ngày 15–240, kiểm tra nhập, lưu → cập nhật mục tiêu (dùng ở plan dashboard)
 - [ ] Chụp 390/1440 sáng so ảnh `s1-account-*`; `npm test`, `tsc`, `lint` xanh

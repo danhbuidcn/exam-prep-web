@@ -11,6 +11,20 @@ export const MILESTONE_BANDS = [5.0, 6.0, 6.5, 7.0] as const;
 /** First unit of each tier: pre-IELTS 1–2, foundation 3–12, format 13–28, precision 29–46. */
 export const TIER_FIRST_UNIT: Record<Tier, number> = { pre: 1, foundation: 3, format: 13, precision: 29 };
 
+/**
+ * First unit for a self-reported band (survey): none or below 4.0 → 1, then 4.0 → 3, 4.5 → 7,
+ * 5.0 → 13, 5.5 → 21, 6.0 → 29, 6.5 and up → 38 (same table as the demo `road.js`).
+ */
+export function startUnitFromSurvey(currentBand: number | null): number {
+  if (currentBand == null || currentBand < 4) return 1;
+  if (currentBand >= 6.5) return 38;
+  if (currentBand >= 6) return 29;
+  if (currentBand >= 5.5) return 21;
+  if (currentBand >= 5) return 13;
+  if (currentBand >= 4.5) return 7;
+  return 3;
+}
+
 export function tierOfUnit(unit: number): Tier {
   return unit <= 2 ? "pre" : unit <= 12 ? "foundation" : unit <= 28 ? "format" : "precision";
 }
