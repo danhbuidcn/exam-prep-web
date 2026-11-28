@@ -34,17 +34,16 @@ The app will move to a monorepo (`apps/web`, `apps/api`, `packages/core`,
 
 ## Quick start
 
-Requirements: Docker, Node.js (only to run the Supabase CLI).
-
-Everything runs in Docker: Supabase via its CLI (it starts its own containers), the app via `docker-compose.yml` at the repo root.
+Requirements: Docker only (no Node on the host).
 
 ```bash
-npm install                    # at the repo root; installs workspaces and the Supabase CLI
-npm run db:start               # local Supabase in Docker: API :54421, DB :54422 (Studio off)
-cp apps/web/.env.example apps/web/.env.local     # then fill in keys (the only env file; not in git)
-docker compose up -d           # app in Docker: http://localhost:3002
-docker compose logs -f web     # watch the app log
+cp apps/web/.env.example apps/web/.env.local   # optional: fill in keys (not in git)
+docker compose up -d              # Supabase (API :54421, DB :54422) + app http://localhost:3002
+docker compose run --rm tools npm test                 # tests / seeds in a container
+docker compose down               # stop the app (Supabase: docker compose run --rm supabase npx supabase stop)
 ```
+
+To point at a cloud DB instead, change the Supabase variables in `apps/web/.env.local`.
 
 Local login (created by `supabase/seed.sql`, onboarding already done):
 

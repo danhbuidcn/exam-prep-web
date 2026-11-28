@@ -1,17 +1,55 @@
-# Dev app in Docker. Supabase runs separately via `npm run db:start` (its CLI starts its own containers).
+# One command: `docker compose up -d` starts local Supabase + the web app.
+# Supabase is started by its CLI running in a one-shot container; the CLI talks to the
+# host Docker through the socket and creates its own sibling containers (db, kong, auth, rest, storage).
+# `docker compose down` stops the app; `docker compose run --rm supabase npx supabase stop` stops Supabase.
+# Tools (tests, seeds) run in a container: `docker compose run --rm tools npm test`.
+x-node: &node
+  image: node:24-bookworm-slim
+  working_dir: /app
+  # Host network: the app reaches Supabase at 127.0.0.1:54421, same URL as in the browser.
+  network_mode: host
+  volumes:
+    - .:/app
+    - web_node_modules:/app/node_modules
+    - web_next:/app/apps/web/.next
+
 services:
-  web:
-    image: node:24-bookworm-slim
-    working_dir: /app
-    # Host network: the app reaches Supabase at 127.0.0.1:54421, same URL as in the browser.
-    network_mode: host
-    env_file: apps/web/.env.local
-    command: sh -c "[ -x node_modules/.bin/next ] || npm ci; npm run dev -w apps/web -- --turbopack -H 127.0.0.1 -p 3002"
+  supabase:
+    <<: *node
+    image: exam-prep-supabase-cli
+    build:
+      context: docker
+      dockerfile: supabase-cli.Dockerfile
+    # Idempotent: if Supabase is already running the CLI just says so. Applies migrations + seed on first start.
+    command: sh -c "[ -x node_modules/.bin/supabase ] || npm ci; npx supabase start"
     volumes:
       - .:/app
       - web_node_modules:/app/node_modules
-      - web_next:/app/apps/web/.next
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: "no"
+
+  web:
+    <<: *node
+    env_file:
+      - path: apps/web/.env.local
+        required: false
+    depends_on:
+      supabase:
+        condition: service_completed_successfully
+    command: sh -c "[ -x node_modules/.bin/next ] || npm ci; npm run dev -w apps/web -- --turbopack -H 127.0.0.1 -p 3002"
     restart: unless-stopped
+
+  # Not started by `up`. Examples:
+  #   docker compose run --rm tools npm test
+  #   docker compose run --rm tools npm run content:seed
+  #   docker compose run --rm tools node content/word-groups/seed.mjs
+  tools:
+    <<: *node
+    profiles: ["tools"]
+    env_file:
+      - path: apps/web/.env.local
+        required: false
+    command: npm test
 
 volumes:
   web_node_modules:
