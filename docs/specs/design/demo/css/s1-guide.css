@@ -1,0 +1,32 @@
+/* CSS riêng của Hướng dẫn sử dụng (Q17). Tiền tố ".s1g-"; chỉ dùng token. */
+.s1g-page { display:flex; flex-direction:column; gap:16px; }
+.s1g-page .ptitle { margin:0; }
+.s1g-back { display:inline-flex; align-items:center; gap:4px; align-self:flex-start; min-height:44px; color:var(--muted-fg); }
+.s1g-back:hover { color:var(--foreground); }
+.s1g-search { position:relative; display:block; max-width:480px; }
+.s1g-search .inp { padding-left:40px; width:100%; }
+.s1g-sic { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted-fg); display:flex; pointer-events:none; }
+.s1g-cols { display:grid; grid-template-columns:280px minmax(0,1fr); gap:24px; align-items:start; }
+.s1g-toc { display:flex; flex-direction:column; gap:4px; position:sticky; top:16px; }
+.s1g-toc a { display:flex; align-items:center; gap:12px; min-height:44px; padding:8px 12px; border-radius:var(--radius); color:var(--foreground); }
+.s1g-toc a:hover { background:var(--muted); }
+.s1g-toc a[aria-current="true"] { background:var(--secondary); color:var(--primary-text); font-weight:600; }
+.s1g-ic { display:inline-flex; color:var(--muted-fg); flex:none; }
+.s1g-toc a[aria-current="true"] .s1g-ic { color:var(--primary-text); }
+.s1g-art { padding:24px; display:flex; flex-direction:column; gap:16px; max-width:var(--read-max); }
+.s1g-art h2 { font-size:20px; line-height:28px; font-weight:600; margin:0; }
+.s1g-lead { font-size:16px; line-height:24px; margin:0; }
+.s1g-steps { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:12px; line-height:24px; }
+.s1g-tip { display:flex; gap:8px; align-items:flex-start; margin:0; padding:12px 16px; border-radius:var(--radius); background:var(--secondary); line-height:24px; }
+.s1g-tip .ic { flex:none; margin-top:4px; color:var(--primary-text); }
+.s1g-links { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.s1g-acc { display:flex; flex-direction:column; gap:8px; }
+.s1g-sec { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); overflow:hidden; }
+.s1g-sec summary { display:flex; align-items:center; gap:12px; min-height:56px; padding:8px 16px; cursor:pointer; list-style:none; }
+.s1g-sec summary::-webkit-details-marker { display:none; }
+.s1g-t { flex:1; font-weight:600; }
+.s1g-sec summary > .ic:last-child { color:var(--muted-fg); transition:transform .15s; }
+.s1g-sec[open] summary > .ic:last-child { transform:rotate(180deg); }
+.s1g-body { padding:0 16px 16px; display:flex; flex-direction:column; gap:16px; border-top:1px solid var(--border); padding-top:16px; }
+.s1g-page [hidden] { display:none !important; }
+@media (max-width:1023px) { .s1g-cols { grid-template-columns:1fr; } .s1g-toc { position:static; flex-direction:row; flex-wrap:wrap; } }

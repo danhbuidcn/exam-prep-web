@@ -15,8 +15,12 @@ Owner (2026-11-28): "khi làm xong tất cả thì tạo 1 trang hướng dẫn 
 - Nội dung phải khớp bản đã release: đọc lại `wip/index.md`, `docs/specs/sprint-*`, màn thật trong demo; không hứa tính năng chưa có. Không chữ kỹ thuật.
 
 ### Plan
-- [ ] Viết nội dung hướng dẫn (theo mục ở Output), kèm ảnh chụp màn thật nếu cần
-- [ ] Spec `user-guide.md`; mockup mục vào từ Tài khoản + trang hướng dẫn (mục lục, tìm nhanh, trạng thái điện thoại)
-- [ ] `mockup-shots`, `check-shell.mjs`, `check-tokens.sh`, `check-docs-links` xanh; ảnh vào `screenshots/`
-- [ ] Commit nhỏ, push
+- [x] Viết nội dung hướng dẫn (theo mục ở Output), kèm ảnh chụp màn thật nếu cần
+- [x] Spec `user-guide.md`; mockup mục vào từ Tài khoản + trang hướng dẫn (mục lục, tìm nhanh, trạng thái điện thoại)
+- [x] `mockup-shots`, `check-shell.mjs`, `check-tokens.sh`, `check-docs-links` xanh; ảnh vào `screenshots/`
+- [x] Commit nhỏ, push
 ## Kết quả
+- Nội dung 9 mục nằm trong `s1-guide.js` (khớp bản release: 364 ngày, chặng 10 bước, nhóm 6–8 từ, 44 âm IPA/8 chặng, 80 lượt AI/ngày). Không có ảnh chụp màn thật chèn vào nội dung (chữ đủ rõ).
+- Spec [user-guide.md](../docs/specs/design/screens/user-guide.md); mockup `#/guide` (5 màn × 3 cỡ × sáng/tối) + mục "Hướng dẫn sử dụng" trong Tài khoản (máy tính + điện thoại).
+- Xanh: `mockup-shots` (s1-guide, s1-account), `check-shell` (s1-guide), `check-tokens`, `check-doc-links`. Ảnh `screenshots/s1-guide-*`.
+- Q18 cần: chuyển nội dung sang i18n `t()`, link Đường học = `/ielts/plan/map`, thêm EN.

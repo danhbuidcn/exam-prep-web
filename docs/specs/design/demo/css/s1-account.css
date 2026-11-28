@@ -202,3 +202,4 @@ button.s1-lrow:hover, a.s1-lrow:hover { background:var(--muted); }
 
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s1-rep .btn { height:44px; } }
+.s1-stack0 { display:flex; flex-direction:column; gap:20px; min-width:0; }

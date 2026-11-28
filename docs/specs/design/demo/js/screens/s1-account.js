@@ -597,6 +597,7 @@
     else if (ui.state === 'error') body = UI.error({ title: T('Không tải được tài khoản') });
     else if (ph) {
       body = head + group('Đăng nhập', lrow('mail', 'Email', u.email, { cls: 'static', right: '<span class="s1-lv">' + esc(u.email) + '</span>' }) + lrow('lock', 'Đổi mật khẩu', null, ed('password'))) +
+        group('Trợ giúp', lrow('info', 'Hướng dẫn sử dụng', null, { href: '#/guide' })) +
         group('Quyền của bạn',
           lrow('book', 'Điều khoản sử dụng', null, { href: '#/terms?from=account' }) + lrow('lock', 'Chính sách bảo mật', null, { href: '#/privacy?from=account' }) +
           lrow('mic', VOICE, a.voice ? T('Đã đồng ý') : T('Chưa đồng ý'), { href: '#/settings?tab=ai' })) +
@@ -614,7 +615,8 @@
         row('Chính sách bảo mật', '<a class="btn out" href="#/privacy?from=account">' + T('Xem') + ic('chev', 16) + '</a>') +
         row(VOICE, '<a class="btn out" href="#/settings?tab=ai">' + (a.voice ? T('Đã đồng ý') : T('Chưa đồng ý')) + ic('chev', 16) + '</a>') +
         row('Xoá tài khoản', UI.btn(T('Xoá tài khoản'), { kind: 'dng', icon: 'trash', act: 's1:delask' })));
-      body = '<div class="s1-grid">' + pw + rights + '</div>';
+      var help = card('info', 'Trợ giúp', row('Hướng dẫn sử dụng', '<a class="btn out" href="#/guide">' + T('Xem') + ic('chev', 16) + '</a>'));
+      body = '<div class="s1-grid">' + pw + '<div class="s1-stack0">' + help + rights + '</div></div>';
     }
     return { active: 'account', sub: true, title: 'Tài khoản', html: '<div class="page s1-page' + (ph ? ' s1-lpage' : '') + '">' + (ph ? '<h1 class="sr">' + T('Tài khoản') + '</h1>' : UI.pageTitle(T('Tài khoản'))) + body + '</div>' };
   }
@@ -976,7 +978,7 @@
     'Lượt chấm AI hôm nay': 'AI gradings today', 'Đồng ý giọng nói': 'Voice consent', 'Đã đồng ý ngày': 'Agreed on', 'Chưa đồng ý': 'Not agreed', 'Đã đồng ý': 'Agreed', 'Cấu hình AI': 'AI setup',
     'Khoá AI': 'AI key', 'Khoá mới': 'New key', 'Mô hình chấm bài': 'Grading model', 'Mô hình câu ngắn': 'Short-answer model', 'Kiểm tra kết nối': 'Test connection', 'Báo lỗi nội dung': 'Content reports',
     'Đang mở': 'Open', 'Đã sửa': 'Fixed', 'Đánh dấu đã sửa': 'Mark as fixed', 'Chưa đặt': 'Not set', 'Không nhớ': 'Not sure', 'Có thay đổi chưa lưu': 'Unsaved changes', 'Đã lưu': 'Saved',
-    'Email': 'Email', 'Đổi mật khẩu': 'Change password', 'Email và mật khẩu': 'Email and password', 'Quyền của bạn': 'Your rights', 'Xem': 'View', 'Xoá tài khoản': 'Delete account', 'Xoá vĩnh viễn': 'Delete permanently',
+    'Email': 'Email', 'Đổi mật khẩu': 'Change password', 'Email và mật khẩu': 'Email and password', 'Quyền của bạn': 'Your rights', 'Xem': 'View', 'Xoá tài khoản': 'Delete account', 'Hướng dẫn sử dụng': 'User guide', 'Trợ giúp': 'Help', 'Xoá vĩnh viễn': 'Delete permanently',
     'Chuỗi 3 ngày': '3-day streak', 'Huy hiệu mới · +10 XP': 'New badge · +10 XP', 'Lên cấp 13': 'Level 13', 'Cấp 12 → 13 · +25 XP': 'Level 12 → 13 · +25 XP', 'Đã đổi mật khẩu': 'Password changed', 'Đã xoá tài khoản': 'Account deleted', 'Hôm nay': 'Today', 'Xoá': 'Clear', 'Đang đăng nhập…': 'Signing in…'
   });
 })();

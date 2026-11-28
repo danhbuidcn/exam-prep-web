@@ -11,6 +11,7 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sá
 | Phân hệ | Sprint | Nội dung | Màn | Tài liệu màn | Spec |
 | --- | --- | --- | --- | --- | --- |
 | `s1-account` | S1 | Tài khoản, khảo sát, cài đặt | 52 | [s1-account.md](screens/s1-account.md) | [sprint-1/index.md](../sprint-1/index.md) |
+| `s1-guide` | Q17 | Hướng dẫn sử dụng (vào từ Tài khoản) | 5 | [user-guide.md](screens/user-guide.md) | [wip](../../../wip/2026-11-28-user-guide-mockup.md) |
 | `s2-tests` | S2 | Đề thi thử, Đọc, Nghe, Chế độ thi, Nhật ký lỗi, Máy tính band | 61 | [s2-tests.md](screens/s2-tests.md) | [sprint-2/index.md](../sprint-2/index.md) |
 | `s3-grammar` | S3 | Ngữ pháp, Chính tả | 31 | [s3-grammar.md](screens/s3-grammar.md) | [sprint-3/index.md](../sprint-3/index.md) |
 | `s3-vocab` | S3 | Từ vựng (nhóm từ, gốc từ, ôn) | 26 | [s3-vocab.md](screens/s3-vocab.md) | [sprint-3/index.md](../sprint-3/index.md) |
