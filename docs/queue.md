@@ -34,6 +34,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q17 | Trang Hướng dẫn sử dụng (trong Tài khoản): nội dung + mockup | docs/specs/design, content | Q4b Q15 Q16 | done | [user-guide-mockup](../wip/2026-11-28-user-guide-mockup.md) |
 | Q18 | Trang Hướng dẫn sử dụng: code + deploy PROD | apps/web, docs | Q17 | done | [user-guide-code](../wip/2026-11-28-user-guide-code.md) |
 | Q19 | Sidebar chậm ~1s trên PROD: đo, tối ưu truy vấn/cache/staleTimes, deploy | apps/web, packages/core | Q18 | todo | [nav-latency](../wip/2026-11-28-nav-latency.md) |
+| Q20 | Sửa UI: ô nhập chat có scroll, chat lệch mockup, Hôm nay trống ở desktop (mockup trước, rồi code + deploy) | apps/web, docs/specs/design | Q19 | todo | [ui-fixes-chat-today](../wip/2026-11-28-ui-fixes-chat-today.md) |
 
 ## Chưa xếp hàng
 - `2026-11-18-road-daily-step`: chờ owner chốt mockup v4.

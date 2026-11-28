@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-28 | Sửa UI: chat (ô nhập scroll, lệch mockup) + Hôm nay trống ở desktop | ⏳ trong hàng đợi (Q20) | [ui-fixes-chat-today](2026-11-28-ui-fixes-chat-today.md) |
 | 2026-11-28 | Sidebar chậm ~1s trên PROD: đo + tối ưu + deploy | ⏳ trong hàng đợi (Q19) | [nav-latency](2026-11-28-nav-latency.md) |
 | 2026-11-28 | Trang Hướng dẫn sử dụng trong Tài khoản (nội dung + mockup, rồi code + deploy) | ✅ xong: mockup (Q17), code + deploy PROD (Q18) | [mockup](2026-11-28-user-guide-mockup.md) · [code](2026-11-28-user-guide-code.md) |
 | 2026-11-28 | Kiểm bản đã release: e2e local + ảnh + review diff | ✅ xong (Q16) | [release-verify](2026-11-28-release-verify.md) |
