@@ -12,7 +12,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 
 | ID | Việc | Phạm vi | Cần | Trạng thái | File wip |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | Từ vựng cov-2: lô 04–14, 16; đọc lại 10%; validate | content/vocab | — | todo | [cov-2](../wip/2026-11-23-vocab-full-cov-2.md) |
+| Q1 | Từ vựng cov-2: lô 04–14, 16; đọc lại 10%; validate | content/vocab | — | done | [cov-2](../wip/2026-11-23-vocab-full-cov-2.md) |
 | Q2 | Từ vựng cov-4: viết lô, đọc lại 10%; validate | content/vocab | — | todo | [cov-4](../wip/2026-11-23-vocab-full-cov-4.md) |
 | Q3 | Từ vựng cov-5: lô 08 trở đi, đọc lại 10%; validate | content/vocab | — | todo | [cov-5](../wip/2026-11-23-vocab-full-cov-5.md) |
 | Q4 | Kiểm tra từ vựng đầy đủ: độ phủ, seed local, demo data, review | content/vocab, tools | Q1 Q2 Q3 | todo | [verify](../wip/2026-11-23-vocab-full-verify.md) |

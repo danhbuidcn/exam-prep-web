@@ -3,7 +3,7 @@
 Nhánh: .
 Phụ thuộc: 2026-11-23-vocab-full-scope.md
 
-## Handoff
+## Handoff (đã xong, không còn việc)
 - Đã xong: lô 01–16. Còn lại: đọc lại 10% + validate toàn bộ; sau đó tự đọc lại 10% và validate toàn bộ.
 - Bước kế: đọc lại 10% (ngẫu nhiên) + validate (đã đọc batch cuối `content/vocab/batches/cov-2-16.md`, mục "Fixed groups").
 - Công cụ: [compact-gen.mjs](../content/scripts/word-groups/compact-gen.mjs) — `node content/scripts/word-groups/compact-gen.mjs <batch> <module.mjs>`; module xuất `E` (mục từ dạng mảng: lemma,pos,uk,us,def_en,vi,pattern,[en,vi]×2,colls,family "w:pos",syn "w|ghi chú",ant,[sai,đúng,ghi chú],tip,register?) và `G` (nhóm: slug,topic,title_en,title_vi,words,hook,link,buckets,passage,passage_vi,contrast,fill,coll,form,listen,recall,write). Xem lô 03 trong git (nội dung JSONL) để lấy mẫu.
@@ -29,8 +29,9 @@ Owner (2026-11-23): "dữ liệu đầy đủ để đạt 7.0". Plan này viế
 ## Plan
 - [x] Đọc định dạng, phần `cov-2` của plan-v3, lô mẫu → 777 từ, đều B1; validator không so với plan-v3 nên gom lại nhóm được tự do trong phần này.
 - [x] Gom lại 777 từ thành nhóm có chủ đề thật (6–8 từ, cùng lemma khác từ loại ở nhóm khác), chia 16 lô `cov-2-01…16` ≤ 50 từ; kiểm bằng script (đủ 777, không trùng, slug mới) → 109 nhóm (thay 111), bảng [cov-2-groups.tsv](../content/vocab/batches/cov-2-groups.tsv); brief mỗi lô `content/vocab/batches/cov-2-NN.md` có mục "Fixed groups".
-- [ ] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-2-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
+- [x] Viết theo lô ≤ 50 từ (`plan-batch.mjs --batch cov-2-01 --words …`), mỗi lô `validate.mjs` xanh rồi commit ngay
   - Xong (validate xanh, đã commit): 01–16
-- [ ] Tự đọc lại ngẫu nhiên 10%; sửa
-- [ ] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả
+- [x] Tự đọc lại ngẫu nhiên 10%; sửa (78/777 mục, seed 20261128; sửa 3 chỗ gượng: `film`, `holy`, `near`)
+- [x] `validate.mjs` toàn bộ xanh; ghi số nhóm/từ vào Kết quả (cov-2: 0 lỗi; 4 lỗi còn lại ở cov-4-16, cov-5-08 thuộc Q2/Q3)
 ## Kết quả
+- 2026-11-28 · Hoàn tất cov-2: 777 mục từ · 109 nhóm (16 lô, `content/seed/vocab/{entries,groups}/cov-2-01…16.jsonl`), khớp bảng cov-2-groups.tsv. `validate.mjs cov-2-*` = 0 lỗi (còn cảnh báo `hook_vi` chưa nêu từ nhóm, không chặn). Đọc lại 78 mục ngẫu nhiên, sửa 3 mục. Công cụ `compact-gen.mjs` nay chuẩn hoá `register` rỗng thành null.
