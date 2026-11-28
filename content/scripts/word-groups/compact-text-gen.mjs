@@ -46,7 +46,7 @@ for (const raw of txt) { const line = raw.trimEnd(); if (!line.startsWith("E:"))
     senses: [{ definition_en: def, meaning_vi: vi, pattern: pattern || (pos === "adjective" ? `be ${lemma}` : null), register: reg || null, examples: [{ en: x1, vi: v1 }, { en: x2, vi: v2 }] }],
     collocations: sp(colls, ";"), family: sp(fam, ";").map((s) => { const [word, p] = s.split(":"); return { word, pos: p }; }),
     synonyms: sp(syn, ";").map((s) => { const [word, note_vi] = s.split("="); return { word, note_vi }; }), antonyms: sp(ant, ";"),
-    mistakes_vi: mw ? [{ wrong: mw.trim(), right: mr.trim(), note_vi: vn(mn.trim(), "Lưu ý: ") }] : [], ielts_tip: vn(tip, "IELTS: ") };
+    mistakes_vi: mw ? [{ wrong: mw.trim(), right: mr.trim(), note_vi: vn(mn.trim(), "Lưu ý: ") }] : [], ielts_tip: vn(tip, "Mẹo IELTS: ") };
   if (extra) Object.assign(e, JSON.parse(extra));
   entries.push(e); }
 flush();
