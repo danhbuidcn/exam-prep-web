@@ -32,7 +32,7 @@ while True:
     subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=root)
     rows = load()
     st = {r["id"]: r["status"] for r in rows}
-    nxt = next((r for r in rows if r["status"] == "todo" and all(st.get(d) == "done" for d in deps(r["need"]))), None)
+    nxt = next((r for r in rows if r["status"] == "todo" and all(st.get(d, "").split(":")[0].strip() in ("done", "skipped", "blocked") for d in deps(r["need"]))), None)
     if not nxt:
         print("nothing runnable")
         break
