@@ -49,6 +49,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q31 | Rà UX toàn bộ màn (mockup → code): khoảng trống, độ rộng, trạng thái, điện thoại | apps/web, docs/specs/design | Q30b | todo | [ux-polish-sweep](../wip/2026-11-28-ux-polish-sweep.md) |
 | Q32 | Tối ưu hiệu năng toàn app: ngân sách, cache nội dung, bundle, ảnh/audio | apps/web, packages/core | Q31 | todo | [performance-sweep](../wip/2026-11-28-performance-sweep.md) |
 | Q33 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện 🚀 | tools, apps/web, docs | Q32 | todo | [final-sweep-release](../wip/2026-11-28-final-sweep-release.md) |
+| Q34 | Hướng dẫn sử dụng v2: mục đầu menu người dùng, trang riêng /guide, nội dung đầy đủ + ảnh + FAQ (mockup → code) 🚀 | apps/web, docs/specs/design, tools | Q33 | todo | [user-guide-v2](../wip/2026-11-28-user-guide-v2.md) |
 
 ## Chưa xếp hàng
 - `2026-11-18-road-daily-step`: chờ owner chốt mockup v4.
