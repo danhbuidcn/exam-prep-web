@@ -6,6 +6,8 @@ const table = loadWordsTable();
 const [batch, file] = process.argv.slice(2);
 const plan = readFileSync(R + "content/vocab/batches/plan-v2.md", "utf8");
 const planRow = (slug) => { const l = plan.split("\n").find((x) => x.includes("| " + slug + " |")); const c = l.split("|").map((s) => s.trim()); return { slug, type: c[3], cefr: c[4], topic: c[5], words: c[6].split(",").map((s) => s.trim()) }; };
+const VN = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+const vn = (t, prefix) => (VN.test(t ?? "") ? t : `${prefix}${t}`);
 const txt = readFileSync(file, "utf8").split("\n");
 const entries = [], groups = []; let g = null;
 const sp = (s, d) => (s ?? "").split(d).map((x) => x.trim()).filter((x) => x && x !== "—");
@@ -24,9 +26,9 @@ for (const raw of txt) {
     else if (k === "d") g.diagram = JSON.parse(v);
     else if (k === "p") g.passage_en = resolveMarks(v, g.words); else if (k === "v") g.passage_vi = v;
     else if (k === "c") g.contrast = { title_vi: f[0], rows: f.slice(1).map((r) => { const [label, note_vi, example_en] = r.split(">"); return { label: label.trim(), note_vi: note_vi.trim(), example_en: example_en.trim() }; }) };
-    else if (k === "fill") g.ex.fill = { q: f[0], options: f.slice(1, 4), answer: +f[4], why_vi: f[5] };
-    else if (k === "coll") g.ex.coll = { q: "Chọn câu đúng:", options: f.slice(0, 3), answer: +f[3], why_vi: f[4] };
-    else if (k === "form") g.ex.form = { kind_vi: f[0], q: f[1], options: f.slice(2, 5), answer: +f[5], why_vi: f[6] };
+    else if (k === "fill") g.ex.fill = { q: f[0], options: f.slice(1, 4), answer: +f[4], why_vi: vn(f[5], "Lưu ý: ") };
+    else if (k === "coll") g.ex.coll = { q: "Chọn câu đúng:", options: f.slice(0, 3), answer: +f[3], why_vi: vn(f[4], "Lưu ý: ") };
+    else if (k === "form") g.ex.form = { kind_vi: f[0], q: f[1], options: f.slice(2, 5), answer: +f[5], why_vi: vn(f[6], "Lưu ý: ") };
     else if (k === "listen") g.ex.listen = { say: f[0], hint_vi: f[1], answer: f[2] };
     else if (k === "recall") g.ex.recall = { q: f[0], options: f.slice(1, 4), answer: +f[4], why_vi: f[5] };
     else if (k === "write") g.ex.write = { prompt_vi: v.trim() };
@@ -44,7 +46,7 @@ for (const raw of txt) { const line = raw.trimEnd(); if (!line.startsWith("E:"))
     senses: [{ definition_en: def, meaning_vi: vi, pattern: pattern || (pos === "adjective" ? `be ${lemma}` : null), register: reg || null, examples: [{ en: x1, vi: v1 }, { en: x2, vi: v2 }] }],
     collocations: sp(colls, ";"), family: sp(fam, ";").map((s) => { const [word, p] = s.split(":"); return { word, pos: p }; }),
     synonyms: sp(syn, ";").map((s) => { const [word, note_vi] = s.split("="); return { word, note_vi }; }), antonyms: sp(ant, ";"),
-    mistakes_vi: mw ? [{ wrong: mw.trim(), right: mr.trim(), note_vi: mn.trim() }] : [], ielts_tip: tip };
+    mistakes_vi: mw ? [{ wrong: mw.trim(), right: mr.trim(), note_vi: vn(mn.trim(), "Lưu ý: ") }] : [], ielts_tip: vn(tip, "IELTS: ") };
   if (extra) Object.assign(e, JSON.parse(extra));
   entries.push(e); }
 flush();
