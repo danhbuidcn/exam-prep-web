@@ -25,10 +25,28 @@ Owner (2026-11-28): "UI chưa mượt trên PROD, bấm 1 mục trong nav thì t
 6. Cold start: hàm lạnh sau khi nhàn rỗi.
 
 ### Plan
-- [ ] Dựng bản build production local + giả lập trễ DB; đo TTFB từng trang chính (5 lần, lấy p50), ghi bảng vào Kết quả
-- [ ] Đếm truy vấn mỗi trang (log trong `call()`/`userDb`); liệt kê trang chậm nhất và vì sao
+- [x] Dựng bản build production local + giả lập trễ DB; đo TTFB từng trang chính (5 lần, lấy p50), ghi bảng vào Kết quả (`tools/nav-latency.mjs` + `tools/nav-latency-preload.cjs`)
+- [x] Đếm truy vấn mỗi trang (preload đếm fetch tới Supabase); liệt kê trang chậm nhất và vì sao
 - [ ] Sửa theo số đo (giả thuyết 1–5), mỗi sửa một commit nhỏ, đo lại; không đổi hành vi
 - [ ] `npm test`, `tsc`, `lint`, e2e (`tools/release-e2e.mjs`) xanh
 - [ ] Deploy PROD (`docs/release.md`; không có migration thì bỏ db push); kiểm PROD `/login` 200; ghi số trước/sau
 - [ ] Ghi `docs/decisions.md` (nếu đổi staleTimes/cache), `wip/index.md`; push
 ## Kết quả
+
+### Baseline (2026-11-28, `next build && next start` local, DB local + trễ giả lập 25 ms mỗi truy vấn, p50 của 5 lần, request RSC có đăng nhập)
+
+| Trang | tổng ms (p50) | số truy vấn Supabase | RSC KB |
+| --- | --- | --- | --- |
+| Hôm nay `/ielts/plan` | 255 | 27 | 18 |
+| Lộ trình `/ielts/plan/week` | 244 | 27 | 19 |
+| Dashboard | 255 | 35 | 27 |
+| Thống kê | 237 | 38 | 43 |
+| **Từ vựng** | **520** | 33 | **1166** |
+| Ngữ pháp / Mock test / Chính tả / Phát âm / Phản hồi / Thư viện | 215–231 | 25–30 | 16–28 |
+| Tài khoản / Hướng dẫn / Cài đặt | 214–222 | 25–27 | 13–29 |
+
+### Nguyên nhân (từ số đo)
+- Trang con chỉ thêm 0–10 truy vấn; **~25 truy vấn là của layout `(app)`** ở mọi lần bấm: `getProfile` (4 bảng) + `getProgressSummary` (xp_total, streaks, **đọc profile lại 4 bảng**, xp_events) + `getNotifications` (**lại** `getProgressSummary` 7 truy vấn, `readTimezone`, đếm thẻ ôn, **cả `readRoad`** ≈ 10 truy vấn nối tiếp 4–5 bước, xp_events, notifications). Hồ sơ đọc 3 lần, tiến độ 2 lần.
+- Đường găng của layout = nhánh thông báo (readRoad nối tiếp), trong khi thông báo chỉ là chấm đỏ.
+- Từ vựng: RSC 1,1 MB (danh sách nhóm/gốc), 520 ms.
+- Auth không phải thủ phạm: không có lời gọi `/auth/v1/user`; PROD có JWKS ES256, `getClaims()` kiểm cục bộ.

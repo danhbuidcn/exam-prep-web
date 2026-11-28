@@ -1,0 +1,78 @@
+// Q19: server render time of the main pages, as a client-side navigation sees it (RSC request, signed in).
+// Prints per page: p50 and max of total time (ms), time to first byte, and Supabase calls per request (needs NAV_LOG
+// set to the same file as the server's tools/nav-latency-preload.cjs). Same env as release-e2e.
+// Usage: NAV_LOG=/tmp/nav.log node tools/nav-latency.mjs [--base http://localhost:3055] [--runs 5] [--json out.json]
+import { readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { randomUUID } from "node:crypto";
+import { writeFileSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+const pw = require("playwright-core");
+const args = process.argv.slice(2);
+const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+const base = flag("--base", "http://localhost:3055");
+const runs = Number(flag("--runs", 5));
+const jsonOut = flag("--json");
+const { NEXT_PUBLIC_SUPABASE_URL: sb, NEXT_PUBLIC_SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service, NAV_LOG: navLog } = process.env;
+if (!sb || !anon || !service) { console.error("Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY"); process.exit(2); }
+const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
+
+const email = `nav-latency-${randomUUID()}@example.com`;
+const password = "nav-latency-password-1";
+const created = await (await rest("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true }) })).json();
+const userId = created.id;
+await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Nav Tester" }) });
+
+const pages = [
+  ["today", "/ielts/plan"],
+  ["road", "/ielts/plan/week"],
+  ["dashboard", "/ielts/dashboard"],
+  ["stats", "/ielts/stats"],
+  ["vocab", "/ielts/vocab"],
+  ["grammar", "/ielts/grammar"],
+  ["mock-tests", "/ielts/mock-tests"],
+  ["dictation", "/ielts/dictation"],
+  ["pron", "/ielts/pronunciation"],
+  ["feedback", "/ielts/feedback"],
+  ["samples", "/ielts/samples"],
+  ["account", "/account"],
+  ["guide", "/account/guide"],
+  ["settings", "/settings"],
+];
+
+const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
+const context = await browser.newContext();
+const page = await context.newPage();
+await page.goto(`${base}/login`);
+await page.fill("#email", email);
+await page.fill("#password", password);
+await page.click("button[type=submit]");
+await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 60000 });
+const cookie = (await context.cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
+await browser.close();
+
+const lines = () => (navLog && existsSync(navLog) ? readFileSync(navLog, "utf8").split("\n").filter(Boolean) : []);
+const p50 = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+const results = [];
+for (const [name, path] of pages) {
+  const total = [], first = [], calls = [];
+  let status = 0, bytes = 0;
+  for (let i = 0; i <= runs; i++) {
+    const before = lines().length;
+    const t0 = performance.now();
+    const res = await fetch(`${base}${path}`, { headers: { cookie, RSC: "1" }, redirect: "manual" });
+    const reader = res.body.getReader();
+    let t1 = 0, size = 0;
+    for (;;) { const { done, value } = await reader.read(); if (!t1) t1 = performance.now(); if (done) break; size += value.length; }
+    const t2 = performance.now();
+    if (i === 0) continue; // warm-up
+    status = res.status; bytes = size;
+    total.push(t2 - t0); first.push(t1 - t0); calls.push(lines().length - before);
+  }
+  const row = { name, path, status, kb: Math.round(bytes / 1024), totalP50: Math.round(p50(total)), totalMax: Math.round(Math.max(...total)), firstByteP50: Math.round(p50(first)), dbCalls: p50(calls) };
+  results.push(row);
+  console.log(`${name.padEnd(11)} ${String(row.status).padEnd(4)} total p50 ${String(row.totalP50).padStart(5)} ms  max ${String(row.totalMax).padStart(5)}  ttfb ${String(row.firstByteP50).padStart(5)}  db ${String(row.dbCalls).padStart(3)}  ${row.kb} KB  ${path}`);
+}
+if (jsonOut) writeFileSync(jsonOut, JSON.stringify(results, null, 1));
+await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
