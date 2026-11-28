@@ -1,0 +1,166 @@
+import Link from "next/link";
+import { Check, ChevronRight, Flame, Play, Trophy } from "lucide-react";
+import type { RoadDays, TodayView } from "@exam-prep/core";
+import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
+import { fill } from "@/lib/format";
+import { t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { RoadWeeks } from "./road-weeks";
+
+export function DayTabs({ active, locale }: { active: "today" | "road"; locale: Locale }) {
+  const tab = (id: "today" | "road", href: string, label: string) => (
+    <Link
+      href={href}
+      role="tab"
+      aria-selected={active === id}
+      className={cn("inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold", active === id ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}
+    >
+      {label}
+    </Link>
+  );
+  return (
+    <div role="tablist" className="inline-flex w-fit rounded-full bg-muted p-1" data-testid="day-tabs">
+      {tab("today", "/ielts/plan", t(locale, "day.tabToday"))}
+      {tab("road", "/ielts/plan/road", t(locale, "day.tabRoad"))}
+    </div>
+  );
+}
+
+function Why({ plan, locale }: { plan: TodayView; locale: Locale }) {
+  if (!plan.surveyed) {
+    return (
+      <p className="text-sm text-muted-foreground" data-testid="day-why">
+        {t(locale, "day.whyNone")}{" "}
+        <Link href="/ielts/onboarding" className="inline-flex min-h-11 items-center font-semibold text-primary">
+          {t(locale, "day.doSurvey")}
+        </Link>
+      </p>
+    );
+  }
+  if (plan.startDay <= 1) return null;
+  return (
+    <p className="text-sm text-muted-foreground" data-testid="day-why">
+      {fill(t(locale, "day.whySurvey"), { d: plan.startDay, b: plan.band?.toFixed(1) ?? "", k: plan.startDay - 1 })}
+    </p>
+  );
+}
+
+const DOT: Record<string, string> = { done: "bg-success border-success", now: "border-[3px] border-primary bg-card", later: "bg-muted border-input", skipped: "bg-muted border-input opacity-40" };
+
+/** "Hôm nay" (Q11): the day's items, one big button for the next one, the 7 days of the week. */
+export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale }) {
+  if (plan.finished) {
+    return (
+      <div className="flex max-w-xl flex-col gap-4" data-testid="day-today">
+        <DayTabs active="today" locale={locale} />
+        <section className={cn(card, "flex flex-col items-center gap-3 p-8 text-center")} data-testid="day-end">
+          <span className="flex size-14 items-center justify-center rounded-full bg-success/14 text-success">
+            <Trophy className="size-8" aria-hidden />
+          </span>
+          <h1 className="text-2xl font-semibold">{t(locale, "day.endTitle")}</h1>
+          <p className="text-sm text-muted-foreground">{fill(t(locale, "day.endSub"), { n: plan.total, s: plan.streak })}</p>
+          <Link href="/ielts/plan/road" className={btnOutline}>
+            {t(locale, "day.seeRoad")}
+          </Link>
+        </section>
+      </div>
+    );
+  }
+  const next = plan.items[plan.next];
+  const tag = plan.tag === "check" ? "day.tagCheck" : plan.tag === "review" ? "day.tagReview" : null;
+  const started = plan.items.some((i) => i.done);
+  return (
+    <div className="flex max-w-xl flex-col gap-4" data-testid="day-today">
+      <DayTabs active="today" locale={locale} />
+      <header className="flex flex-col items-start gap-1.5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary" data-testid="day-eyebrow">
+          {fill(t(locale, "day.eyebrow"), { n: plan.day, total: plan.total, tier: t(locale, `tier.${plan.tier}`) })}
+        </p>
+        <h1 className="text-2xl font-semibold" data-testid="day-title">
+          {plan.title}
+        </h1>
+        {tag && <span className={cn(chip, plan.tag === "check" ? "bg-warning/18 text-warning" : "bg-muted text-muted-foreground")}>{t(locale, tag)}</span>}
+      </header>
+      <Why plan={plan} locale={locale} />
+      <ul className="flex flex-col gap-2">
+        {plan.items.map((item, i) => (
+          <li key={item.key} data-testid="day-item" data-done={item.done} className={cn(card, "flex min-h-14 items-center gap-3 px-4 py-2", i === plan.next && "border-primary")}>
+            <span aria-hidden className={cn("flex size-6 flex-none items-center justify-center rounded-full border-2", item.done ? "border-success bg-success text-card" : "border-input")}>
+              {item.done && <Check className="size-4" />}
+            </span>
+            <span className={cn("min-w-0 flex-1 font-medium", item.done && "text-muted-foreground")}>{item.title}</span>
+            <span className="flex-none text-[13px] tabular-nums text-muted-foreground">{fill(t(locale, "day.min"), { n: item.minutes })}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="-mt-1 text-[13px] text-muted-foreground">{fill(t(locale, "day.totals"), { n: plan.items.length, m: plan.minutes })}</p>
+      {(plan.reached || plan.allDone) && (
+        <div className="flex items-center gap-3" data-testid="day-reached">
+          <span className="flex size-11 flex-none items-center justify-center rounded-full bg-success/14 text-success">
+            <Check className="size-6" aria-hidden />
+          </span>
+          <div className="flex flex-col">
+            <b>{t(locale, plan.allDone ? "day.allDone" : "day.reached")}</b>
+            <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground">
+              <Flame className="size-3.5" aria-hidden />
+              {fill(t(locale, "day.streak"), { n: plan.streak })}
+            </span>
+          </div>
+        </div>
+      )}
+      {next?.href && (
+        <Link href={next.href} className={cn(plan.reached ? btnOutline : btnPrimary, "h-14 w-full text-base")} data-testid="day-go">
+          {!plan.reached && <Play className="size-[18px]" aria-hidden />}
+          {t(locale, plan.reached ? "day.more" : started ? "day.continue" : "day.start")}
+        </Link>
+      )}
+      <div className="flex items-center justify-between gap-3 border-t pt-2" aria-label={t(locale, "day.week")}>
+        <span className="text-xs text-muted-foreground">{t(locale, "day.week")}</span>
+        <span className="inline-flex gap-2.5" data-testid="day-week">
+          {plan.week.map((d) => (
+            <span key={d.day} role="img" aria-label={fill(t(locale, `day.dot.${d.dot}`), { n: d.day })} className={cn("size-3 rounded-full border", DOT[d.dot])} />
+          ))}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** "Lộ trình" (Q11): 52 weeks by tier; a week opens its days; later days are locked. */
+export function RoadScreen({ road, locale }: { road: RoadDays; locale: Locale }) {
+  const finished = road.current > road.total;
+  const summary = finished ? t(locale, "day.roadDone") : fill(t(locale, "day.roadSummary"), { n: road.current, total: road.total, u: road.unit ?? 1, tier: t(locale, `tier.${road.tier}`) });
+  const open = road.weeks.find((w) => w.current)?.week ?? road.weeks.at(-1)?.week ?? 1;
+  return (
+    <div className="flex max-w-xl flex-col gap-4" data-testid="day-road">
+      <DayTabs active="road" locale={locale} />
+      <header className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold">{t(locale, "day.roadTitle")}</h1>
+        <p className="text-sm text-muted-foreground" data-testid="day-road-summary">
+          {summary}
+        </p>
+      </header>
+      {road.startDay > 1 && (
+        <p className="flex min-h-11 items-center gap-2 px-1 text-sm text-muted-foreground" data-testid="day-skipped">
+          <ChevronRight className="size-4" aria-hidden />
+          {fill(t(locale, "day.skipped"), { n: road.startDay - 1 })}
+        </p>
+      )}
+      <RoadWeeks
+        weeks={road.weeks}
+        openWeek={open}
+        labels={{
+          weekRow: t(locale, "day.weekRow"),
+          weekUnit: t(locale, "day.weekUnit"),
+          dayRow: t(locale, "day.dayRow"),
+          here: t(locale, "day.here"),
+          locked: t(locale, "day.locked"),
+          tiers: { pre: t(locale, "tier.pre"), foundation: t(locale, "tier.foundation"), format: t(locale, "tier.format"), precision: t(locale, "tier.precision") },
+        }}
+        vi={locale === "vi"}
+      />
+    </div>
+  );
+}
+
+

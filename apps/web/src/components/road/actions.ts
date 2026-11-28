@@ -2,9 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import type { MilestoneView, RoadDoneResult, RoadStep } from "@exam-prep/core";
+import type { DayDoneResult, MilestoneView, RoadDoneResult, RoadStep } from "@exam-prep/core";
 import { callApi } from "@/lib/api";
-import { isRoadNode } from "./road-node";
+import { isDayNode, isRoadNode } from "./road-node";
 
 /** The result screen of a take screen opened from the road reports the item finished. */
 export async function markRoadDoneAction(node: string): Promise<{ ok: true; result: RoadDoneResult } | { ok: false }> {
@@ -48,6 +48,19 @@ export async function runMilestoneCheckAction(m: number): Promise<{ ok: true; vi
     const result = await callApi<{ view: MilestoneView; road: RoadDoneResult }>("POST", `/ielts/road/milestones/${m}/check`);
     revalidatePath("/ielts/plan");
     return { ok: true, ...result };
+  } catch (e) {
+    unstable_rethrow(e);
+    return { ok: false };
+  }
+}
+
+/** Q11: the result screen of a take screen opened from "Hôm nay" reports the day item finished. */
+export async function markDayDoneAction(node: string): Promise<{ ok: true; result: DayDoneResult } | { ok: false }> {
+  if (!isDayNode(node)) return { ok: false };
+  try {
+    const result = await callApi<DayDoneResult>("POST", `/ielts/road/items/${node}/done`);
+    revalidatePath("/ielts/plan");
+    return { ok: true, result };
   } catch (e) {
     unstable_rethrow(e);
     return { ok: false };

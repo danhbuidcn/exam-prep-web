@@ -1,0 +1,78 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { RoadDays, TodayView } from "@exam-prep/core";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
+vi.mock("./actions", () => ({ markDayDoneAction: vi.fn() }));
+
+import { RoadScreen, TodayScreen } from "./day-view";
+
+const item = (n: number, over: Partial<TodayView["items"][number]> = {}) => ({
+  key: `d37i${n}`, kind: "grammar" as const, ref: "grammar:a1a2/to-be#1", title: `Mục ${n}`, minutes: 10, required: n === 1, done: false, href: `/ielts/grammar?from=road&node=d37i${n}`, ...over,
+});
+const plan = (over: Partial<TodayView> = {}): TodayView => ({
+  day: 37, total: 364, finished: false, tier: "foundation", unit: 4, title: "Ngữ pháp", goal: "x", items: [item(1), item(2), item(3)], minutes: 30, next: 0, reached: false, allDone: false, tag: null,
+  startDay: 1, streak: 3, week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })), surveyed: true, band: null, ...over,
+});
+
+describe("TodayScreen", () => {
+  it("shows the day, its items and one start button to the next item", () => {
+    render(<TodayScreen plan={plan()} locale="vi" />);
+    expect(screen.getByTestId("day-eyebrow").textContent).toContain("Ngày 37 / 364");
+    expect(screen.getAllByTestId("day-item")).toHaveLength(3);
+    const go = screen.getByTestId("day-go");
+    expect(go.textContent).toBe("Bắt đầu");
+    expect(go.getAttribute("href")).toContain("node=d37i1");
+    expect(screen.queryByTestId("day-reached")).toBeNull();
+  });
+
+  it("says continue once an item is done, and goal met when required items are done", () => {
+    const { rerender } = render(<TodayScreen plan={plan({ items: [item(1, { done: true }), item(2), item(3)], next: 1 })} locale="vi" />);
+    expect(screen.getByTestId("day-go").textContent).toBe("Làm tiếp");
+    rerender(<TodayScreen plan={plan({ items: [item(1, { done: true }), item(2), item(3)], next: 1, reached: true })} locale="vi" />);
+    expect(screen.getByTestId("day-reached").textContent).toContain("Đã đạt hôm nay");
+    expect(screen.getByTestId("day-go").textContent).toBe("Làm thêm");
+  });
+
+  it("has no button when every item is done", () => {
+    render(<TodayScreen plan={plan({ items: [item(1, { done: true })], next: -1, reached: true, allDone: true })} locale="en" />);
+    expect(screen.queryByTestId("day-go")).toBeNull();
+    expect(screen.getByTestId("day-reached").textContent).toContain("Today is done");
+  });
+
+  it("explains the start day and the missing survey", () => {
+    const { rerender } = render(<TodayScreen plan={plan({ startDay: 202, band: 5.5 })} locale="vi" />);
+    expect(screen.getByTestId("day-why").textContent).toContain("ngày 202");
+    rerender(<TodayScreen plan={plan({ surveyed: false })} locale="vi" />);
+    expect(screen.getByTestId("day-why").textContent).toContain("Chưa có khảo sát");
+  });
+
+  it("ends with the finished card", () => {
+    render(<TodayScreen plan={plan({ finished: true, day: 365, items: [], tier: null })} locale="en" />);
+    expect(screen.getByTestId("day-end").textContent).toContain("You finished");
+  });
+});
+
+describe("RoadScreen", () => {
+  const week = (n: number, current: boolean) => ({
+    week: n, tier: "pre" as const, unit: 1, topic: "family", topicVi: "Gia đình", done: 0, total: 2, current,
+    days: [
+      { day: n * 2 - 1, title: "Phát âm", state: current ? ("current" as const) : ("locked" as const) },
+      { day: n * 2, title: "Ngữ pháp", state: "locked" as const },
+    ],
+  });
+  const road: RoadDays = { current: 1, total: 364, startDay: 1, tier: "pre", unit: 1, weeks: [week(1, true), week(2, false)] };
+
+  it("opens the current week and toggles another", () => {
+    render(<RoadScreen road={road} locale="vi" />);
+    expect(screen.getAllByTestId("day-row")).toHaveLength(2);
+    expect(screen.getAllByTestId("day-row")[1].getAttribute("data-state")).toBe("locked");
+    fireEvent.click(screen.getAllByRole("button", { name: /Tuần 2/ })[0]);
+    expect(screen.getAllByTestId("day-row")).toHaveLength(4);
+  });
+
+  it("notes the days skipped by the survey", () => {
+    render(<RoadScreen road={{ ...road, startDay: 41 }} locale="en" />);
+    expect(screen.getByTestId("day-skipped").textContent).toContain("Days 1–40");
+  });
+});

@@ -9,7 +9,8 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { markRoadDoneAction } from "./actions";
 import { stepName } from "./helpers";
-import { ROAD_HREF, ROAD_JUST_KEY } from "./road-node";
+import { DayFinish } from "./day-finish";
+import { ROAD_HREF, ROAD_JUST_KEY, isDayNode } from "./road-node";
 import type { RoadJust } from "./road-view";
 
 
@@ -18,7 +19,11 @@ import type { RoadJust } from "./road-view";
  * Shown on the result of a take screen opened from the road (`?from=road&node=…`): saves the item as done,
  * says where the learner stands ("Bước N · x/y mục", step done, goal of the day) and leads back to the road.
  */
-export function RoadFinish({ node, locale, title, className }: { node: string; locale: Locale; title: string; className?: string }) {
+export function RoadFinish(props: { node: string; locale: Locale; title: string; className?: string }) {
+  return isDayNode(props.node) ? <DayFinish node={props.node} locale={props.locale} /> : <UnitFinish {...props} />;
+}
+
+function UnitFinish({ node, locale, title, className }: { node: string; locale: Locale; title: string; className?: string }) {
   const [state, setState] = useState<"saving" | "done" | "failed">("saving");
   const [result, setResult] = useState<RoadDoneResult | null>(null);
   const started = useRef(false);
