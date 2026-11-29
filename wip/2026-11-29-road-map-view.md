@@ -29,8 +29,8 @@ Owner (2026-11-29): "Road map đâu? Tôi nhớ mockup trước đó có road ch
 - [x] Đọc F11, `road.js`/`road.css`, code web Q6/Q11; ghi quyết định về bố cục "bản đồ + Hôm nay" vào Kết quả
 - [x] Mockup: đưa bản đồ F11 về làm màn Lộ trình mặc định, nối với `data/road.js` (curriculum ngày); thêm Hôm nay làm lối tắt; sửa `road.md`; mọi trạng thái (ngày đầu, đang làm dở, xong, ngày kiểm tra/ôn, xem trước chặng sau, ngày khoá); ảnh + kiểm tra xanh
 - [x] Core + API: `roadMap` (packages/core/src/road/day-map.ts), `readRoadMap`, `GET /ielts/road/map?unit=` + test (core 13, API 6 xanh)
-- [ ] Code web khớp mockup, tái dùng component hiện có; chuyển hướng đường dẫn cũ; test + e2e (mở bản đồ, bấm bước hiện tại, làm 1 mục, sang ngày mai, bước kế sáng) + ảnh
-- [ ] push
+- [x] Code web khớp mockup, tái dùng component hiện có; chuyển hướng đường dẫn cũ; test + e2e (mở bản đồ, bấm bước hiện tại, làm 1 mục, sang ngày mai, bước kế sáng) + ảnh
+- [x] push
 ## Kết quả
 
 ### Quyết định bố cục (2026-11-29, bước 1)
@@ -43,3 +43,9 @@ Owner (2026-11-29): "Road map đâu? Tôi nhớ mockup trước đó có road ch
 - `#/ielts/plan` = bản đồ (menu + tab dưới "Lộ trình"), `/plan/today` = Hôm nay (tab + nút "Hôm nay" ở thanh trên + thẻ "Hôm nay" ở cột phải), `/plan/week` = Dạng danh sách (+ "Về bản đồ"), `/plan/road` chuyển về bản đồ. Code [road7.js](../docs/specs/design/demo/js/screens/road7.js) (sửa lỗi hai hàm `side` trùng tên của bản nháp lượt trước), CSS dùng lại `road.css`.
 - Spec [road.md](../docs/specs/design/screens/road.md) viết lại (bản đồ là màn chính); 25 route `road7` trong registry; ảnh `screenshots/road7-*` (4 cỡ × sáng/tối) và `flow-road7-*`.
 - Kiểm: `node tools/demo-flow-road7.mjs` OK (bản đồ → bắt đầu mục → xong → Hôm nay → ngày mai sáng ngày 2 → chặng ‹ › + danh sách chặng → danh sách tuần → chuyển hướng cũ → khảo sát); `demo-flow-{day,account,plan-stats,grammar,vocab,road}` OK; `mockup-shots` OK (không tràn ngang); `check-doc-links` OK; `mockup-audit` không báo lỗi road7.
+
+### Kết quả bước 3 (code web, 2026-11-29)
+- Route: `/ielts/plan` = bản đồ ([day-map.tsx](../apps/web/src/components/road/day-map.tsx) + [day-map-parts.tsx](../apps/web/src/components/road/day-map-parts.tsx), tái dùng `road.css`, `Ring`), `/ielts/plan/today` = Hôm nay, `/ielts/plan/week` = Dạng danh sách (52 tuần, có "Về bản đồ"), `/ielts/plan/road` → `/week`, `/ielts/plan/map` → `/ielts/plan`. Menu + tab dưới đổi nhãn "Hôm nay" → "Lộ trình" (`nav.plan`). Xong bài về bản đồ (nút "Về Lộ trình"), toast + nút nhảy cho ngày vừa làm (`road:day-just` trong sessionStorage).
+- Hiệu năng: server chỉ gửi 36 chặng (nhỏ) + ngày/mục của MỘT chặng (`/ielts/road/map?unit=`), chặng khác tải khi mở (server action, cache theo chặng).
+- Không đụng quy tắc mở khoá/XP. Code 46 chặng cũ (`road-view.tsx`, `RoadMap`) giữ nguyên nhưng không còn route nào dùng.
+- Kiểm: web 138 test, core 435, api 73 xanh; `tsc` sạch; `eslint` (components/road, plan, nav) sạch; `tools/road7-e2e.mjs` xanh trên app thật (Docker web + Supabase local): bản đồ ngày 1 sáng → Bắt đầu mở bài với `from=road&node` → Hôm nay → xong mục bắt buộc → sang ngày sau ngày 2 sáng → ‹ › chặng + danh sách chặng + xem trước khoá → popover điện thoại → danh sách tuần + chuyển hướng cũ → khảo sát band 5.5 mở chặng 21/ngày 202; không tràn ngang ở 390/768/1440 sáng/tối. Ảnh: [docs/reviews/2026-11-29-road-map](../docs/reviews/2026-11-29-road-map/).

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { RoadDays, TodayView } from "@exam-prep/core";
 
@@ -59,6 +59,12 @@ describe("TodayScreen", () => {
     expect(side.textContent).toContain("Ngày 100");
   });
 
+  it("has the Hôm nay / Lộ trình tabs: Today is a shortcut, the road is the map", () => {
+    render(<TodayScreen plan={plan()} locale="vi" />);
+    const tabs = within(screen.getByTestId("day-tabs")).getAllByRole("tab");
+    expect(tabs.map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("aria-selected")])).toEqual([["Hôm nay", "/ielts/plan/today", "true"], ["Lộ trình", "/ielts/plan", "false"]]);
+  });
+
   it("shows the day goal and asks for one required item while the streak is not kept", () => {
     render(<TodayScreen plan={plan({ goal: "Đọc đúng 's" })} locale="vi" />);
     expect(screen.getByText("Đọc đúng 's")).toBeTruthy();
@@ -87,6 +93,15 @@ describe("RoadScreen", () => {
     expect(screen.getAllByTestId("day-row")[1].getAttribute("data-state")).toBe("locked");
     fireEvent.click(screen.getAllByRole("button", { name: /Tuần 2/ })[0]);
     expect(screen.getAllByTestId("day-row")).toHaveLength(4);
+  });
+
+  it("is the list view: a way back to the map, no Today tabs", () => {
+    render(<RoadScreen road={road} locale="vi" />);
+    expect(screen.getByTestId("day-road-back").getAttribute("href")).toBe("/ielts/plan");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Dạng danh sách");
+    expect(screen.queryByTestId("day-tabs")).toBeNull();
+    expect(screen.getAllByTestId("day-row")[0].getAttribute("data-state")).toBe("current");
+    expect(screen.getAllByTestId("day-row")[0].querySelector("a")!.getAttribute("href")).toBe("/ielts/plan/today");
   });
 
   it("notes the days skipped by the survey", () => {

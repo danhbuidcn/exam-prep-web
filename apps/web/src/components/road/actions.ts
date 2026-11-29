@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import type { DayDoneResult, MilestoneView, RoadDoneResult, RoadStep } from "@exam-prep/core";
+import type { DayDoneResult, MapDay, MilestoneView, RoadDoneResult, RoadMapData, RoadStep } from "@exam-prep/core";
 import { callApi } from "@/lib/api";
 import { isDayNode, isRoadNode } from "./road-node";
 
@@ -60,9 +60,21 @@ export async function markDayDoneAction(node: string): Promise<{ ok: true; resul
   try {
     const result = await callApi<DayDoneResult>("POST", `/ielts/road/items/${node}/done`);
     revalidatePath("/ielts/plan");
+    revalidatePath("/ielts/plan/today");
     return { ok: true, result };
   } catch (e) {
     unstable_rethrow(e);
     return { ok: false };
+  }
+}
+
+/** Q20b: the days of another unit of the map (the map draws one unit at a time). */
+export async function loadRoadMapUnitAction(unit: number): Promise<MapDay[] | null> {
+  if (!Number.isInteger(unit) || unit < 1 || unit > 36) return null;
+  try {
+    return (await callApi<RoadMapData>("GET", `/ielts/road/map?unit=${unit}`)).days;
+  } catch (e) {
+    unstable_rethrow(e);
+    return null;
   }
 }

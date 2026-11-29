@@ -52,7 +52,7 @@ export function RoadWeeks({ weeks, openWeek, labels, vi }: { weeks: RoadWeek[]; 
                     return (
                       <li key={d.day} data-testid="day-row" data-state={d.state}>
                         {d.state === "current" ? (
-                          <Link href="/ielts/plan" className={cn(row, "bg-primary/8 hover:bg-muted")}>
+                          <Link href="/ielts/plan/today" className={cn(row, "bg-primary/8 hover:bg-muted")}>
                             {inner}
                           </Link>
                         ) : (

@@ -1,5 +1,5 @@
 /* Lộ trình 0 → 7.0. Q20b (2026-11-29): `#/ielts/plan` = BẢN ĐỒ (nút 3D lượn theo ngày, chặng; F11), `#/ielts/plan/today` = Hôm nay (lối tắt),
-   `#/ielts/plan/week` = Dạng danh sách (52 tuần); `#/ielts/plan/road` chuyển về bản đồ. Dữ liệu = data/road.js (content/road/curriculum.json).
+   `#/ielts/plan/week` = Dạng danh sách (52 tuần); `#/ielts/plan/road` chuyển sang danh sách (như web). Dữ liệu = data/road.js (content/road/curriculum.json).
    Mô hình: 364 ngày; mỗi ngày ≤ 3 mục. Mục xong = progress.done('road', 'd<ngày>.<số thứ tự>'). Ngày hiện tại = ngày đầu tiên (từ ngày bắt đầu)
    chưa "qua": 1 ngày chỉ qua khi mọi mục bắt buộc xong VÀ ngày xong đã trước hôm nay (nút "Sang ngày mai"); không mở trước ngày.
    Ngày bắt đầu suy ra từ band tự khai ở khảo sát (ep-demo:s1-account:survey.current).
@@ -346,7 +346,7 @@
       if (!p[2]) return { active: 'plan', html: map(q, A) };
       if (p[2] === 'today') return { active: 'plan', html: today(q, A) };
       if (p[2] === 'week') return { active: 'plan', html: list(q, A) };
-      if (p[2] === 'road') { setTimeout(function () { A.redirect('/ielts/plan' + (q.sc ? '?sc=' + q.sc : '')); }, 0); return { active: 'plan', html: '<div class="page r7"></div>' }; }
+      if (p[2] === 'road') { setTimeout(function () { A.redirect('/ielts/plan/week' + (q.sc ? '?sc=' + q.sc : '')); }, 0); return { active: 'plan', html: '<div class="page r7"></div>' }; }
     }
     if (q.node && /^d\d+\.\d$/.test(q.node)) { var n = nodeOf(q.node, A), h = n && EP.road.take(p, q, A, n); if (h) return { full: true, html: h }; }
     return null;

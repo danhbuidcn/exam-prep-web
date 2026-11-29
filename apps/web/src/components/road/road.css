@@ -417,3 +417,12 @@
 .road .tr-next { border-color:color-mix(in srgb,var(--skill-r) 35%,var(--border)); }
 .road .tr-rev { border-color:color-mix(in srgb,var(--amber) 45%,var(--border)); }
 @media (max-width:767px) { .road .tr-btns .btn, .road .tr-opts .btn { flex:1 1 100%; } }
+
+/* Bản đồ theo ngày (Q20b): dùng lại các lớp trên; phần riêng của màn theo ngày (khớp docs/specs/design/demo/css/road7.css). */
+.road .rwi-lk { display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--muted-foreground); white-space:nowrap; }
+.r7-tgo { margin-left:auto; min-height:44px; }
+.r7-goal { font-size:14px; line-height:22px; color:var(--muted-foreground); }
+.r7-nx { display:flex; flex-direction:column; gap:2px; margin-top:4px; }
+.r7-nx small { color:var(--muted-foreground); font-size:12px; }
+.road .r7-tc .btn.wide { width:100%; }
+.road .road-un.skip .road-un-c { opacity:.55; }

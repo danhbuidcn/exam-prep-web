@@ -1,15 +1,19 @@
-import type { TodayView } from "@exam-prep/core";
+import type { RoadMapData, TodayView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
-import { TodayScreen } from "@/components/road/day-view";
+import { DayMap } from "@/components/road/day-map";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-/** "Hôm nay" (Q11, 0 → 7.0 road by day): today's items and one button for the next one. */
-export default async function TodayPage() {
-  const [profile, plan] = await Promise.all([getProfile(), settle(callApi<TodayView>("GET", "/ielts/road/today"))]);
+/** "Lộ trình" (Q20b, F11): the road as a map of buttons, one per day of the 0 → 7.0 curriculum; open the app, press the lit button. */
+export default async function RoadMapPage() {
+  const [profile, map, today] = await Promise.all([
+    getProfile(),
+    settle(callApi<RoadMapData>("GET", "/ielts/road/map")),
+    settle(callApi<TodayView>("GET", "/ielts/road/today")),
+  ]);
   const locale = toLocale(profile.locale);
-  if (!plan) return <BlockError locale={locale} href="/ielts/plan" />;
-  return <TodayScreen plan={plan} locale={locale} />;
+  if (!map || !today) return <BlockError locale={locale} href="/ielts/plan" />;
+  return <DayMap map={map} today={today} locale={locale} />;
 }

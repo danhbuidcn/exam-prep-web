@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, ChevronRight, Flame, Play, Trophy } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Flame, Play, Trophy } from "lucide-react";
 import type { RoadDays, TodayView } from "@exam-prep/core";
 import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
@@ -21,8 +21,8 @@ export function DayTabs({ active, locale }: { active: "today" | "road"; locale: 
   );
   return (
     <div role="tablist" className="inline-flex w-fit rounded-full bg-muted p-1" data-testid="day-tabs">
-      {tab("today", "/ielts/plan", t(locale, "day.tabToday"))}
-      {tab("road", "/ielts/plan/road", t(locale, "day.tabRoad"))}
+      {tab("today", "/ielts/plan/today", t(locale, "day.tabToday"))}
+      {tab("road", "/ielts/plan", t(locale, "day.tabRoad"))}
     </div>
   );
 }
@@ -60,7 +60,7 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
           </span>
           <h1 className="text-2xl font-semibold">{t(locale, "day.endTitle")}</h1>
           <p className="text-sm text-muted-foreground">{fill(t(locale, "day.endSub"), { n: plan.total, s: plan.streak })}</p>
-          <Link href="/ielts/plan/road" className={btnOutline}>
+          <Link href="/ielts/plan" className={btnOutline}>
             {t(locale, "day.seeRoad")}
           </Link>
         </section>
@@ -133,16 +133,19 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
   );
 }
 
-/** "Lộ trình" (Q11): 52 weeks by tier; a week opens its days; later days are locked. */
+/** "Dạng danh sách" (Q11, Q20b): 52 weeks by tier; a week opens its days; later days are locked. */
 export function RoadScreen({ road, locale }: { road: RoadDays; locale: Locale }) {
   const finished = road.current > road.total;
   const summary = finished ? t(locale, "day.roadDone") : fill(t(locale, "day.roadSummary"), { n: road.current, total: road.total, u: road.unit ?? 1, tier: t(locale, `tier.${road.tier}`) });
   const open = road.weeks.find((w) => w.current)?.week ?? road.weeks.at(-1)?.week ?? 1;
   return (
     <div className="flex max-w-[880px] flex-col gap-4" data-testid="day-road">
-      <DayTabs active="road" locale={locale} />
+      <Link href="/ielts/plan" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-semibold text-primary" data-testid="day-road-back">
+        <ChevronLeft className="size-4" aria-hidden />
+        {t(locale, "map.back")}
+      </Link>
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{t(locale, "day.roadTitle")}</h1>
+        <h1 className="text-2xl font-semibold">{t(locale, "map.listTitle")}</h1>
         <p className="text-sm text-muted-foreground" data-testid="day-road-summary">
           {summary}
         </p>

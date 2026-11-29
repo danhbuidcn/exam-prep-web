@@ -7,7 +7,7 @@ import type { DayDoneResult } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { markDayDoneAction } from "./actions";
-import { ROAD_HREF } from "./road-node";
+import { ROAD_DAY_JUST_KEY, ROAD_HREF, type DayJust } from "./road-node";
 
 /** Result of a take screen opened from "Hôm nay" (`?from=road&node=d{day}i{n}`): saves the item and leads back. */
 export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
@@ -21,6 +21,12 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
       if (!res.ok) return setState("failed");
       setResult(res.result);
       setState("done");
+      try {
+        const note: DayJust = { day: res.result.day, key: res.result.key, allDone: res.result.allDone };
+        sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify(note));
+      } catch {
+        /* the map just shows no toast */
+      }
     });
   };
 

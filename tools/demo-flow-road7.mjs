@@ -92,7 +92,7 @@ ok((await f.count(".r7-days")) === 2, "tapping a week opens its days");
 await f.click(".r7-back", 400);
 ok(/#\/ielts\/plan(\?|$)/.test(await f.hash()), "Về bản đồ returns to the map");
 await f.go("#/ielts/plan/road", 700);
-ok(/#\/ielts\/plan(\?|$)/.test(await f.hash()), "old /plan/road redirects to the map");
+ok(/#\/ielts\/plan\/week/.test(await f.hash()), "old /plan/road redirects to the list view");
 await f.shots("list", "#/ielts/plan/week?sc=mid");
 
 // Survey decides the start day (band 5.5 -> chapter 21)

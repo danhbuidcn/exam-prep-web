@@ -1,15 +1,6 @@
-import type { RoadDays } from "@exam-prep/core";
-import { BlockError, settle } from "@/components/plan/shared";
-import { RoadScreen } from "@/components/road/day-view";
-import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-/** "Lộ trình" (Q11): the 52 weeks of the 0 → 7.0 road. */
-export default async function RoadDaysPage() {
-  const [profile, road] = await Promise.all([getProfile(), settle(callApi<RoadDays>("GET", "/ielts/road/days"))]);
-  const locale = toLocale(profile.locale);
-  if (!road) return <BlockError locale={locale} href="/ielts/plan/road" />;
-  return <RoadScreen road={road} locale={locale} />;
+/** Old address of the 52-week list (Q11): it is the list view now. */
+export default function RoadRedirect() {
+  redirect("/ielts/plan/week");
 }

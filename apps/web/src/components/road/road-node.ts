@@ -22,3 +22,7 @@ export const ROAD_MILESTONE_KEY = "road:milestone";
 
 /** `d{day}i{n}`: an item of the 0 → 7.0 road by day (Q11). */
 export const isDayNode = (value: string): boolean => /^d\d{1,3}i[1-9]$/.test(value);
+
+/** Left by the result screen of a day item (Q20b): the map pops that day and shows a toast, once. */
+export const ROAD_DAY_JUST_KEY = "road:day-just";
+export type DayJust = { day: number; key: string; allDone: boolean };
