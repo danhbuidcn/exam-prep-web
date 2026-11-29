@@ -5,6 +5,7 @@ import { dashboardMessages } from "./i18n-s5/dashboard";
 import { grammarMessages } from "./i18n-s3/grammar";
 import { s3SharedMessages } from "./i18n-s3/shared";
 import { groupMessages } from "./i18n-s3/groups";
+import { listMessages } from "./i18n-s3/list";
 import { vocabMessages } from "./i18n-s3/vocab";
 import { s4Messages } from "./i18n-s4";
 import { s6Messages } from "./i18n-s6";
@@ -20,6 +21,7 @@ const dict = {
     ...s3SharedMessages.vi,
     ...vocabMessages.vi,
     ...groupMessages.vi,
+    ...listMessages.vi,
     ...grammarMessages.vi,
     ...dictationMessages.vi,
     ...s4Messages.vi,
@@ -431,6 +433,7 @@ const dict = {
     ...s3SharedMessages.en,
     ...vocabMessages.en,
     ...groupMessages.en,
+    ...listMessages.en,
     ...grammarMessages.en,
     ...dictationMessages.en,
     ...s4Messages.en,

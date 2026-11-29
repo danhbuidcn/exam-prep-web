@@ -47,3 +47,46 @@ describe.skipIf(!hasSupabase)("F9 word group endpoints", () => {
     expect(entry.group.slug).toMatch(/pend/);
   });
 });
+
+describe.skipIf(!hasSupabase)("L1/L2 paged group and root lists", () => {
+  let user: TestUser;
+  let token: string;
+  const get = async (path: string) => (await (await app.request(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } })).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  beforeAll(async () => {
+    user = await createTestUser();
+    token = (await user.client.auth.getSession()).data.session!.access_token;
+  });
+  afterAll(async () => {
+    await user?.remove();
+  });
+
+  it("cuts groups into pages with a total and facets", async () => {
+    const first = await get("/ielts/vocab/group-list");
+    expect(first.size).toBe(12);
+    expect(first.items).toHaveLength(12);
+    expect(first.total).toBeGreaterThan(12);
+    expect(first.facets.type.all).toBe(first.total);
+    const second = await get("/ielts/vocab/group-list?page=2");
+    expect(second.page).toBe(2);
+    expect(second.items[0].slug).not.toBe(first.items[0].slug);
+  });
+
+  it("filters by type and searches titles without accents", async () => {
+    const roots = await get("/ielts/vocab/group-list?type=root&size=100");
+    expect(roots.items.every((g: { type: string }) => g.type === "root")).toBe(true);
+    const search = await get("/ielts/vocab/group-list?q=" + encodeURIComponent("suspend"));
+    expect(search.total).toBeGreaterThan(0); // found through the word inside the group
+    expect((await get("/ielts/vocab/group-list?q=zzzzqqqq")).total).toBe(0);
+    expect((await get("/ielts/vocab/group-list?type=bogus")).total).toBe(first_total(await get("/ielts/vocab/group-list")));
+  });
+
+  it("pages roots that have written groups", async () => {
+    const roots = await get("/ielts/vocab/root-list");
+    expect(roots.items.length).toBeLessThanOrEqual(12);
+    expect(roots.items.every((r: { groupsTotal: number }) => r.groupsTotal > 0)).toBe(true);
+    const pend = await get("/ielts/vocab/root-list?q=pend");
+    expect(pend.items.some((r: { slug: string }) => r.slug === "pend")).toBe(true);
+  });
+});
+
+const first_total = (list: { total: number }) => list.total;

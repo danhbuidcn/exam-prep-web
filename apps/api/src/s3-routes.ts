@@ -34,7 +34,9 @@ import {
   listCollocations,
   listDecks,
   listDictation,
+  listGroupPage,
   listGroups,
+  listRootPage,
   listIdeas,
   listLibrary,
   listMyWords,
@@ -150,6 +152,9 @@ export function mountS3(app: Hono<Env>) {
 
   // ---- Word groups, roots, entries (F9) ----
   app.get("/ielts/vocab/groups", async (c) => c.json(await listGroups(c.get("user"))));
+  // Paged lists (search `q`, filters, `page`/`size`): docs/specs/design/lists.md
+  app.get("/ielts/vocab/group-list", async (c) => c.json(await listGroupPage(c.get("user"), c.req.query())));
+  app.get("/ielts/vocab/root-list", async (c) => c.json(await listRootPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/overview", async (c) => {
     const user = c.get("user");
     const profile = await readProfile(user);

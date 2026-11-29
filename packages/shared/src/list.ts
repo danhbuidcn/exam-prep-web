@@ -10,6 +10,8 @@ export interface ListSpec<T> {
   size: number;
   /** Text matched by the search box (accents and case are ignored). */
   text: (item: T) => string;
+  /** A second way to match the search besides `text` (e.g. a word inside a group). `needle` is already folded. */
+  extra?: (item: T, needle: string) => boolean;
   /** Filter key → the value(s) of an item for that key. An item matches a chosen value when it is one of them. */
   filters?: Record<string, (item: T) => string | readonly string[] | null | undefined>;
   /** Optional whitelist per filter key; any other value is dropped. */
@@ -34,7 +36,7 @@ export interface ListResult<T> {
   /** `more` mode only. */
   offset?: number;
   limit?: number;
-  /** Per filter key, per value: how many results the list would have if that value were chosen. */
+  /** Per filter key, per value: how many results the list would have if that value were chosen (`all`: with the key unset). */
   facets: Record<string, Record<string, number>>;
 }
 
@@ -91,7 +93,7 @@ function valuesOf<T>(spec: ListSpec<T>, key: string, item: T): readonly string[]
 }
 
 function matches<T>(spec: ListSpec<T>, item: T, needle: string, filters: Record<string, string>, skip?: string): boolean {
-  if (needle && !foldText(spec.text(item)).includes(needle)) return false;
+  if (needle && !foldText(spec.text(item)).includes(needle) && !spec.extra?.(item, needle)) return false;
   for (const [key, chosen] of Object.entries(filters)) {
     if (key !== skip && !valuesOf(spec, key, item).includes(chosen)) return false;
   }
@@ -101,13 +103,19 @@ function matches<T>(spec: ListSpec<T>, item: T, needle: string, filters: Record<
 /** Filters, searches and cuts one page out of `items` (already in the screen's stable order). */
 export function runList<T>(items: readonly T[], params: ListParams, spec: ListSpec<T>): ListResult<T> {
   const needle = foldText(params.q).trim();
+  // A value no item has (typo, stale link) is ignored instead of emptying the list.
+  const chosen = Object.fromEntries(
+    Object.entries(params.filters).filter(([key, value]) => items.some((item) => valuesOf(spec, key, item).includes(value))),
+  );
+  params = { ...params, filters: chosen };
   const hits = items.filter((item) => matches(spec, item, needle, params.filters));
 
   const facets: Record<string, Record<string, number>> = {};
   for (const key of Object.keys(spec.filters ?? {})) {
-    const counts: Record<string, number> = {};
+    const counts: Record<string, number> = { all: 0 };
     for (const item of items) {
       if (!matches(spec, item, needle, params.filters, key)) continue;
+      counts.all++;
       for (const value of valuesOf(spec, key, item)) counts[value] = (counts[value] ?? 0) + 1;
     }
     facets[key] = counts;

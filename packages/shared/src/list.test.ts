@@ -52,12 +52,16 @@ describe("listOf (page mode)", () => {
     const r = listOf(items, { q: "thuc pham" }, spec);
     expect(r.total).toBe(10);
   });
+  it("ignores a filter value that no item has", () => {
+    expect(listOf(items, { tag: "nope" }, spec).total).toBe(50);
+  });
   it("combines filters with and, and counts facets without the filter itself", () => {
     const r = listOf(items, { level: "B1", tag: "x" }, spec);
     expect(r.items.every((x) => x.level === "B1" && x.tags.includes("x"))).toBe(true);
     // level facet ignores the level filter but keeps the tag filter: 17 items with tag x, split by level.
     expect(r.facets.level.A2 + r.facets.level.B1).toBe(17);
     expect(r.facets.tag.x).toBe(r.total);
+    expect(r.facets.level.all).toBe(17);
   });
 });
 
