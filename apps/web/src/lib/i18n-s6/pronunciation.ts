@@ -18,7 +18,6 @@ export const pronunciationMessages = {
     "pron.unitSteps": "{x}/{y} bước",
     "pron.unitPast": "{x}/{y} bước · đã xong",
     "pron.unitFuture": "Chưa mở · {y} bước",
-    "pron.unitComing": "Sắp có · {y} bước",
     "pron.unitPrev": "Chặng trước",
     "pron.unitNext": "Chặng sau",
     "pron.unitList": "Các chặng",
@@ -71,7 +70,6 @@ export const pronunciationMessages = {
     "pron.toastPathDone": "Xong lộ trình phát âm",
     "pron.lockedToast": "Đạt {step} để mở",
     "pron.lockedBody": "Cần từ 80% đúng",
-    "pron.comingToast": "Chặng này đang được soạn",
     "pron.error": "Không gửi được. Thử lại sau.",
 
     "pron.exit": "Phát âm",
@@ -203,7 +201,6 @@ export const pronunciationMessages = {
     "pron.unitSteps": "{x}/{y} steps",
     "pron.unitPast": "{x}/{y} steps · done",
     "pron.unitFuture": "Locked · {y} steps",
-    "pron.unitComing": "Coming soon · {y} steps",
     "pron.unitPrev": "Previous unit",
     "pron.unitNext": "Next unit",
     "pron.unitList": "Units",
@@ -256,7 +253,6 @@ export const pronunciationMessages = {
     "pron.toastPathDone": "Pronunciation path complete",
     "pron.lockedToast": "Pass {step} to open this",
     "pron.lockedBody": "80% or more needed",
-    "pron.comingToast": "This unit is being written",
     "pron.error": "Could not send. Try again later.",
 
     "pron.exit": "Pronunciation",

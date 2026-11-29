@@ -25,14 +25,6 @@ function useWide() {
   return useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
 }
 
-/** A step of a unit without content yet: shown locked so the learner sees the unit's size. */
-function placeholderSteps(unitNo: number, count: number): PronPathStep[] {
-  return Array.from({ length: count }, (_, i) => ({
-    code: `s${unitNo}-${i + 1}`, unitNo, no: i + 1, kind: i === count - 1 ? "check" : unitNo > 0 && i === 0 ? "review" : "learn",
-    titleVi: "", titleEn: "", minutes: 0, cardCount: 0, itemCount: 0, types: [], state: "locked", best: null, last: null,
-  }));
-}
-
 export function PronPathMap({ view, locale, just: justCode }: { view: PronPathView; locale: Locale; just: string | null }) {
   const wide = useWide();
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
@@ -50,8 +42,8 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
   const scrolled = useRef(false);
 
   const unitInfo = view.units[unit];
-  const steps = unitInfo.available ? view.steps.filter((s) => s.unitNo === unit) : placeholderSteps(unit, unitInfo.stepCount);
-  const unitState = current ? (unit < current.unitNo ? "past" : unit === current.unitNo ? "current" : "future") : unitInfo.available ? "past" : "future";
+  const steps = view.steps.filter((s) => s.unitNo === unit);
+  const unitState = current ? (unit < current.unitNo ? "past" : unit === current.unitNo ? "current" : "future") : "past";
 
   useLayoutEffect(() => {
     const top = topRef.current;
@@ -102,8 +94,7 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
     if (step.state === "locked") {
       setShaken(step.code);
       setTimeout(() => setShaken(null), 450);
-      if (!unitInfo.available) toast(tr("pron.comingToast"));
-      else toast(tr("pron.lockedToast", { step: current ? stepName(locale, current) : stepName(locale, step) }), { description: tr("pron.lockedBody") });
+      toast(tr("pron.lockedToast", { step: current ? stepName(locale, current) : stepName(locale, step) }), { description: tr("pron.lockedBody") });
       return;
     }
     setSelected(step.code);
@@ -142,7 +133,7 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
         data-state={step.state}
         className={cn("road-un", `st-${vis}`, lit && "lit", last && "trophy", review && "review", selCode === step.code && "sel", isJust && "just", arrive && "arrive", shaken === step.code && "shake")}
         style={{ top: y, left: `calc(50% + ${x}px)` }}
-        aria-label={tr("pron.aria.step", { u: step.unitNo, name: unitInfo.available ? stepFull(locale, step) : stepName(locale, step), state: stateText })}
+        aria-label={tr("pron.aria.step", { u: step.unitNo, name: stepFull(locale, step), state: stateText })}
         aria-pressed={step.state === "locked" ? undefined : selCode === step.code}
         onClick={() => onStep(step)}
       >
@@ -172,7 +163,7 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
   });
 
   const done = steps.filter((s) => s.state === "done").length;
-  const unitDone = just?.kind === "check" && just.unitNo === unit && unitInfo.available && done === steps.length;
+  const unitDone = just?.kind === "check" && just.unitNo === unit && done === steps.length;
   const average = unitDone ? Math.round(steps.reduce((a, s) => a + (s.best ?? 0), 0) / steps.length) : 0;
   const nextUnit = unit < 7 ? unit + 1 : null;
   const { header } = view;
@@ -217,11 +208,9 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
                 <small>{tr("pron.unitTag", { n: unit })}</small>
                 <b>{unitName(locale, unitInfo)}</b>
                 <span>
-                  {!unitInfo.available
-                    ? tr("pron.unitComing", { y: unitInfo.stepCount })
-                    : unitState === "future"
-                      ? tr("pron.unitFuture", { y: unitInfo.stepCount })
-                      : tr(unitState === "past" ? "pron.unitPast" : "pron.unitSteps", { x: done, y: unitInfo.stepCount })}
+                  {unitState === "future"
+                    ? tr("pron.unitFuture", { y: unitInfo.stepCount })
+                    : tr(unitState === "past" ? "pron.unitPast" : "pron.unitSteps", { x: done, y: unitInfo.stepCount })}
                   {picker ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
                 </span>
               </button>
