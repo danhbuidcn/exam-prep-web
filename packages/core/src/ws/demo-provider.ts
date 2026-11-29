@@ -157,6 +157,10 @@ const S3: Record<string, (input: Record<string, unknown>) => unknown> = {
   grammar_check: () => ({ correct: false, noteVi: "Câu trả lời chưa khớp đáp án." }),
   vocab_sentence: (i) => ({ usesWord: String(i.sentence ?? "").toLowerCase().includes(String(i.word ?? "").toLowerCase()), grammarOk: true, noteVi: "Câu ổn." }),
   grammar_sentence: () => ({ ok: true, issues: [] }),
+  sample_writing: () => ({
+    text: "Some people think that remote work helps everyone, and I agree to a large extent.\n\nFirst, workers save commuting time, which they can spend on rest or study.\n\nIn conclusion, remote work is useful when companies support their staff.",
+    analysis: { structure: [{ quote: "I agree to a large extent", note: "Clear position in the first paragraph." }], vocab: [], grammar: [], cohesion: [{ quote: "In conclusion", note: "Signals the closing paragraph." }] },
+  }),
 };
 
 export class DemoProvider implements AiProvider {

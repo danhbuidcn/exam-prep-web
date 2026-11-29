@@ -45,6 +45,7 @@ export { grammarTopicFor } from "./ws/grammar-map";
 export { aiQuota } from "./ws/jobs-state";
 export type { GradeState } from "./ws/jobs-state";
 export * from "./ws/writing-service";
+export * from "./ws/tools";
 export * from "./ws/short-writing-service";
 export * from "./ws/short-text";
 export * from "./ws/speaking-service";
