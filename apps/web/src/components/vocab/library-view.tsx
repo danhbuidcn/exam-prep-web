@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -16,11 +17,8 @@ import { WordCard } from "./parts";
 import { libraryQuery, type LibraryFilter } from "./query";
 import type { LibraryItem } from "./types";
 
-// The dropdown (base-ui menu, ~30 KB gzip) loads when the library tab renders; until then a same-size button holds the place.
-const LibraryMenu = dynamic(() => import("./library-menu").then((m) => m.LibraryMenu), {
-  ssr: false,
-  loading: () => <Button variant="card" className="size-11 rounded-2xl" disabled><MoreHorizontal className="size-[18px]" aria-hidden /></Button>,
-});
+// The dropdown (base-ui menu, ~30 KB gzip) loads at the first tap on "⋯" and opens as soon as it is there.
+const LibraryMenu = dynamic(() => import("./library-menu").then((m) => m.LibraryMenu), { ssr: false });
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const PAGE = 30;
 
@@ -38,6 +36,7 @@ export function LibraryView({
 }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
+  const [armed, setArmed] = useState(false);
   const more = useLoadMore(initial.words, async (offset) => (await s3Action<{ total: number; words: LibraryItem[] }>("GET", libraryQuery(filter, offset))).words);
 
   const studyTen = async (random: boolean) => {
@@ -60,7 +59,13 @@ export function LibraryView({
     { key: "cefr", label: tr("list.f.cefr"), options: LEVELS.map((v) => ({ value: v, label: v })) },
     { key: "topic", label: tr("list.f.topic"), options: TOPICS.map((v) => ({ value: v, label: tr(`topic.${v}`) })) },
   ];
-  const menu = <LibraryMenu label={tr("vocab.more")} learn10={tr("vocab.learn10")} random10={tr("vocab.random10")} disabled={!initial.total} onStudy={studyTen} />;
+  const menu = armed ? (
+    <LibraryMenu label={tr("vocab.more")} learn10={tr("vocab.learn10")} random10={tr("vocab.random10")} disabled={!initial.total} onStudy={studyTen} />
+  ) : (
+    <Button variant="card" className="size-11 rounded-2xl" aria-label={tr("vocab.more")} onClick={() => setArmed(true)}>
+      <MoreHorizontal className="size-[18px]" aria-hidden />
+    </Button>
+  );
 
   return (
     <ListFrame
