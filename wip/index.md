@@ -20,6 +20,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-11-28 | Từ vựng cấp còn "Sắp có", Ngữ pháp chủ đề "Sắp có" + nạp nội dung Q23–Q25 lên PROD | ⏳ trong hàng đợi (Q25) | [vocab-grammar-levels](2026-11-28-vocab-grammar-levels.md) |
 | 2026-11-28 | Viết nội dung các chặng phát âm còn "Sắp có · N bước" | ⏳ trong hàng đợi (Q24) | [pronunciation-units](2026-11-28-pronunciation-units.md) |
 | 2026-11-28 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | ⏳ trong hàng đợi (Q23) | [roots-content](2026-11-28-roots-content.md) |
+| 2026-11-29 | UI mượt như mockup: phản hồi <100 ms, optimistic, prefetch | ⏳ trong hàng đợi (Q22b), sau Q22 | [instant-feel](2026-11-29-instant-feel.md) |
 | 2026-11-28 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) | ⏳ trong hàng đợi (Q22) | [lists-pagination](2026-11-28-lists-pagination.md) |
 | 2026-11-28 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | ⏳ trong hàng đợi (Q21) | [completeness-audit](2026-11-28-completeness-audit.md) |
 | 2026-11-28 | Sửa UI: chat (ô nhập scroll, lệch mockup) + Hôm nay trống ở desktop | ✅ xong (Q20), đã deploy PROD | [ui-fixes-chat-today](2026-11-28-ui-fixes-chat-today.md) |

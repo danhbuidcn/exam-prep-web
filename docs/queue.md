@@ -38,7 +38,8 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q20b | Khôi phục bản đồ "Đường học" F11 (nút 3D lượn theo bước, chặng) làm màn Lộ trình trên chương trình 0→7.0; Hôm nay là lối tắt (mockup → code) | apps/web, docs/specs/design | Q20 | todo | [road-map-view](../wip/2026-11-29-road-map-view.md) |
 | Q21 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | docs/specs, docs/specs/design | Q20 | done | [completeness-audit](../wip/2026-11-28-completeness-audit.md) |
 | Q22 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) 🚀 | apps/web, packages/core, apps/api | Q21 | todo | [lists-pagination](../wip/2026-11-28-lists-pagination.md) |
-| Q23 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | content/vocab, content/scripts | Q22 | todo | [roots-content](../wip/2026-11-28-roots-content.md) |
+| Q22b | UI mượt như mockup: bấm nav/lọc/trang kế phản hồi <100 ms, optimistic khi ghi, prefetch + cache client có vô hiệu hoá 🚀 | apps/web, packages/core | Q22 | todo | [instant-feel](../wip/2026-11-29-instant-feel.md) |
+| Q23 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | content/vocab, content/scripts | Q22b | todo | [roots-content](../wip/2026-11-28-roots-content.md) |
 | Q24 | Viết nội dung các chặng phát âm còn "Sắp có · N bước" | content/pronunciation, scripts | Q23 | todo | [pronunciation-units](../wip/2026-11-28-pronunciation-units.md) |
 | Q25 | Từ vựng cấp còn "Sắp có", Ngữ pháp chủ đề "Sắp có" + nạp nội dung Q23–Q25 lên PROD 🚀 | content, apps/web, scripts | Q24 | todo | [vocab-grammar-levels](../wip/2026-11-28-vocab-grammar-levels.md) |
 | Q26 | Nhật ký lỗi Viết/Nói (thay "Sắp có — lỗi lặp trong bài Viết/Nói") | apps/web, packages/core, apps/api, docs/specs/design | Q25 | todo | [error-log-ws](../wip/2026-11-28-error-log-ws.md) |
