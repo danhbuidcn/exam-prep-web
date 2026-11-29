@@ -129,7 +129,7 @@ try {
 
   // ── Grammar: overview → topic → lesson → practice ─────────────────────────────
   await page.goto(`${base}/ielts/grammar`);
-  ok(await visible(page.getByText("0/55 bài đã xong")), "grammar overview counts lessons");
+  ok(await visible(page.getByText("0/71 bài đã xong")), "grammar overview counts lessons");
   await shot("grammar-overview");
   await page.getByRole("link", { name: /^To be & There is\/are/ }).first().click();
   await page.waitForURL(/\/ielts\/grammar\/to-be$/);

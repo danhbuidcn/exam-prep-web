@@ -65,9 +65,6 @@ export function OverviewBody({ data, locale }: { data: Overview; locale: Locale 
       >
         <ListGrid>
           {data.list.items.map((x) => {
-            if (x.lessons === 0) {
-              return <ListCard key={x.id} kick={tierName(x.tier)} title={x.name_en} sub={locale === "vi" ? x.name_vi : undefined} chip={tr("grammar.soon")} chipTone="muted" href="#" disabled />;
-            }
             return (
               <ListCard
                 key={x.id}
