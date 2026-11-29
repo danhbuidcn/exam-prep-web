@@ -15,7 +15,7 @@ window.DATA = {
   // Menu IELTS. Mục = [slug, nhãn, icon, [[slug, nhãn]…] (dải tab nhóm), [slug phụ thuộc mục này]…]
   NAV: [
     ['Học tập', [
-      ['plan', 'Hôm nay', 'Lộ trình', null, ['reading', 'listening', 'diagnostic', 'take']],
+      ['plan', 'Lộ trình', 'Lộ trình', null, ['reading', 'listening', 'diagnostic', 'take']],
       ['dashboard', 'Tổng quan', 'Tổng quan', [['dashboard', 'Tổng quan'], ['stats', 'Thống kê']]],
       ['vocab', 'Từ vựng'],
       ['grammar', 'Ngữ pháp', 'Ngữ pháp', [['grammar', 'Ngữ pháp'], ['lessons', 'Bài học']]]
@@ -30,7 +30,7 @@ window.DATA = {
     ]]
   ],
   // 4 tab của thanh dưới (điện thoại, tablet); mục còn lại nằm trong sheet "Thêm".
-  TABS: [['plan', 'Hôm nay'], ['dashboard', 'Tổng quan'], ['mock-tests', 'Đề thi thử'], ['vocab', 'Từ vựng']],
+  TABS: [['plan', 'Lộ trình'], ['dashboard', 'Tổng quan'], ['mock-tests', 'Đề thi thử'], ['vocab', 'Từ vựng']],
 
   // Người dùng mẫu (đã đăng nhập). Màn đăng nhập/đăng ký của S1 tự quản phần của nó.
   USER: { name: 'An', email: 'an@example.com', password: 'matkhau123', xp: 860, streak: 6, goal: 'Band 7.0', band: '6.0' },

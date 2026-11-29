@@ -80,3 +80,13 @@ a.r7-day:hover { background:var(--muted); }
   .r7-side { display:flex; flex-direction:column; gap:16px; position:sticky; top:24px; }
   .r7-today .r7-main > .r7-week { display:none; }
 }
+
+/* Bản đồ Lộ trình (Q20b): dùng lại road.css (nút 3D, dải chặng, thẻ ngày, cột phải); chỉ thêm phần riêng của màn theo ngày. */
+.r7-tgo { margin-left:auto; min-height:44px; }
+.r7-back { align-self:flex-start; gap:4px; }
+.r7-goal { font-size:14px; line-height:22px; color:var(--foreground); }
+.road .r7-goal { color:var(--muted-fg); }
+.r7-nx { display:flex; flex-direction:column; gap:2px; margin-top:4px; }
+.r7-nx small { color:var(--muted-fg); font-size:12px; }
+.r7-tc .btn.wide { width:100%; }
+.road-un.skip .road-un-c { opacity:.55; }
