@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DEFAULT_TIMEZONE } from "./constants";
+import { todayInTimezone } from "./constants";
 import type { Database } from "./db-types";
 
 type Row<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Row"];
@@ -14,15 +14,6 @@ export type Profile = Row<"profiles"> &
     toeic_exam_date: Row<"toeic_profiles">["exam_date"];
   };
 export type ProfileUpdate = Partial<Omit<Profile, "id" | "created_at" | "ai_daily_limit">>;
-
-export function todayInTimezone(tz: string = DEFAULT_TIMEZONE): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: tz,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
 
 export const bandStep = (n: number) => Number.isInteger(n * 2);
 
