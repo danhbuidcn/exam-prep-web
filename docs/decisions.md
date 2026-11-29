@@ -31,6 +31,8 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-29 · Q19 (sidebar chậm): mỗi trang đích trong `(app)` có `loading.tsx` riêng (re-export `components/shell/page-loading.tsx`), vì boundary ở cấp `(app)` không hiện khi đổi giữa các trang con; trang mới thêm vào `(app)` phải làm tương tự. KHÔNG đặt `staleTimes.dynamic` (dữ liệu cũ sau khi ghi) và chưa phân trang Từ vựng; chi tiết [wip](../wip/2026-11-28-nav-latency.md).
+
 - 2026-11-28 · Q12 đã release PROD (web Vercel + 5 migration + nội dung từ vựng/phát âm). `deploy.sh` giữ `content/road` vì web import `curriculum.json`; sao lưu DB trước `db push` ở `~/backups/exam-prep-web/`.
 
 - 2026-11-20 · Đường học theo [nghiên cứu lộ trình 0 → 7.0](specs/sprint-5/research/ielts-0-to-7-roadmaps.md): Tiền IELTS + Nền tảng không có dạng đề IELTS (từ, ngữ pháp theo thứ tự, phát âm F8, chính tả, viết câu → đoạn); Định dạng mỗi chặng 1 dạng đề chính; Kiểm tra mốc thêm điều kiện từng kỹ năng và số từ đã thuộc. Spec [F11](specs/sprint-5/F11-road.md#nội-dung-theo-tầng), [F6](specs/sprint-5/F6-weekly-plan.md).

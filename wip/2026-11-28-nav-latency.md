@@ -29,8 +29,8 @@ Owner (2026-11-28): "UI chưa mượt trên PROD, bấm 1 mục trong nav thì t
 - [x] Đếm truy vấn mỗi trang (preload đếm fetch tới Supabase); liệt kê trang chậm nhất và vì sao
 - [x] Sửa theo số đo (giả thuyết 1–5), mỗi sửa một commit nhỏ, đo lại; không đổi hành vi (xem Kết quả: loading.tsx từng trang, Từ vựng client component, bớt đọc trùng hồ sơ; staleTimes KHÔNG đổi, lý do bên dưới)
 - [x] `npm test`, `tsc`, `lint`, e2e (`tools/release-e2e.mjs`) xanh (web 126 test, core 42 test, eslint 0, e2e "all checks passed" trên bản build production local)
-- [ ] Deploy PROD (`docs/release.md`; không có migration thì bỏ db push); kiểm PROD `/login` 200; ghi số trước/sau
-- [ ] Ghi `docs/decisions.md` (nếu đổi staleTimes/cache), `wip/index.md`; push
+- [x] Deploy PROD (`docs/release.md`; không có migration thì bỏ db push); kiểm PROD `/login` 200; ghi số trước/sau (sao lưu `~/backups/exam-prep-web/prod-public-2026-11-29-q19.dump` 5,3 MB, 60 bảng; `deploy.sh` dry-run xanh; deploy exam-prep-ia6j03ia3 → https://exam-prep-one-phi.vercel.app; `/login` 200, `/api/v1/app-version` 200, `/ielts/vocab` và `/ielts/plan` 307 về login. Không có tài khoản PROD nên chưa bấm thử khung chờ trực tiếp trên PROD; số đo là trên build production local)
+- [x] Ghi `docs/decisions.md` (nếu đổi staleTimes/cache), `wip/index.md`; push
 ## Kết quả
 
 ### Baseline (2026-11-28, `next build && next start` local, DB local + trễ giả lập 25 ms mỗi truy vấn, p50 của 5 lần, request RSC có đăng nhập)
@@ -64,3 +64,13 @@ Owner (2026-11-28): "UI chưa mượt trên PROD, bấm 1 mục trong nav thì t
 - `experimental.staleTimes.dynamic = 30`: bấm lại trang vừa xem sẽ tức thì, nhưng 3/17 file server action không `revalidatePath`/`redirect` và nhiều luồng ghi dữ liệu (nộp bài, chấm mục lộ trình) rồi quay về trang cũ trong 30 s sẽ thấy dữ liệu cũ (ví dụ mục chưa tick). Gọi `revalidatePath` mỗi lần ghi lại render lại trang đang mở (gồm cả lúc tự lưu bài làm). Cần quyết định/audit riêng; để làm sau.
 - Phân trang danh sách Từ vựng (875 nhóm + 332 gốc): đổi cách hiển thị, là quyết định sản phẩm. Hiện còn ~300 ms dựng thẻ phía trình duyệt.
 - Song song hoá `getProfile()` với truy vấn dữ liệu ở ~51 trang: mỗi trang đỡ 1 bước nối tiếp (~20–40 ms) nhưng đụng nhiều file; chưa cần khi khung chờ đã hiện ngay.
+
+### Trước / sau (build production local, DB local trễ 25 ms/truy vấn)
+| Việc | Trước | Sau |
+| --- | --- | --- |
+| Khung chờ hiện sau khi bấm | không hiện (trang cũ đứng im 80–1150 ms) | ~65–95 ms |
+| Từ vựng: RSC / server p50 | 1166 KB / 520 ms | 300 KB / 245 ms |
+| Từ vựng: bấm → hết khung chờ | 853–1151 ms | 560–656 ms |
+| Các trang khác: bấm → có nội dung | 150–300 ms | không đổi (khung chờ hiện trước) |
+
+Việc còn lại (để owner/lần sau quyết): staleTimes (cần audit luồng ghi), phân trang Từ vựng, song song hoá `getProfile()` ở từng trang. Đo lại trên PROD khi có tài khoản thử.
