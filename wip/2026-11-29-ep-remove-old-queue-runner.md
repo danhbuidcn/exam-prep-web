@@ -11,8 +11,13 @@ Owner (2026-11-29): giao toàn quyền. Runner mới `coord-run` đã hoàn tấ
 - Commit tiêu đề 1 dòng; quy tắc docs ngắn.
 
 ### Plan
-- [ ] Liệt kê tham chiếu tới script cũ; xoá và sửa tham chiếu; kiểm `bash -n`/lint liên quan và `docs/queue.md` còn đúng
-- [ ] So sánh lane-b với main, quyết định giữ/gỡ theo Context, ghi lý do
-- [ ] Tests liên quan xanh; ghi `### Kết quả`
+- [x] Liệt kê tham chiếu tới script cũ; xoá và sửa tham chiếu; kiểm `bash -n`/lint liên quan và `docs/queue.md` còn đúng
+- [x] So sánh lane-b với main, quyết định giữ/gỡ theo Context, ghi lý do
+- [x] Tests liên quan xanh; ghi `### Kết quả`
 
 ### Kết quả
+- Đã xoá `tools/queue-run.py`, `queue-supervisor.sh`, `queue-watchdog.sh` (commit riêng). Không còn tham chiếu sống: `queue-cutover.sh` chỉ nhắc tên trong ghi chú/bảng tên; `queue-cutover.test.sh` tự dựng bản giả; các dòng trong `docs/decisions.md` và `wip/` là lịch sử, giữ nguyên. `docs/queue.md` không nhắc tới script cũ.
+- Lane-b: nhánh không có commit riêng, nhưng cây làm việc có thay đổi dở chưa có trên main (note Q22 trong decisions/completeness/lists.md, `error.tsx`, `ielts/exp/[v]`, `list-frame.test.tsx`, ảnh review). Đã lưu ngoài git tại `AI_coordinator/state/exam-prep-web-lane-b-salvage/` (`lane-b.patch` + `lane-b-untracked.tgz`), rồi gỡ worktree bằng `--force` (đã lưu đủ). Nhánh `lane-b` còn lại, chưa xoá.
+- Kiểm: `bash -n` + `queue-cutover.test.sh` PASS, `queue-to-plan.test.py` OK, `check-doc-links` OK.
+- Còn lại: xoá `queue-cutover.sh`, `queue-cutover.test.sh`, `queue-to-plan.py` (+test) khi owner bỏ chúng (sau khi chắc cutover không cần chạy lại).
+- Quyết định: không push (theo quy tắc worker, runner merge).
