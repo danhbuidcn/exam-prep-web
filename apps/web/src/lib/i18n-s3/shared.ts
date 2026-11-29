@@ -13,6 +13,9 @@ export const s3SharedMessages = {
     "topic.sports": "Thể thao",
     "topic.home": "Nhà cửa",
     "topic.society": "Xã hội",
+    "step.back": "Quay lại",
+    "step.moved": "Đã sang bước {n}",
+    "step.goTo": "Về bước {n}",
   },
   en: {
     "topic.family": "Family",
@@ -27,6 +30,9 @@ export const s3SharedMessages = {
     "topic.sports": "Sports",
     "topic.home": "Home",
     "topic.society": "Society",
+    "step.back": "Back",
+    "step.moved": "Moved to step {n}",
+    "step.goTo": "Go to step {n}",
   },
 } as const;
 

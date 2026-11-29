@@ -1,0 +1,112 @@
+// Browser test for Q30b (step-back navigation) on the word-group session against a running app (web on $BASE + local Supabase).
+// Creates a throwaway user. Checks: Next shows the undo toast; toast Back, header Back, Alt+← and the progress segments go back;
+// going forward again keeps the position; an answered step shows read-only after back/forward; the header never overflows at 390px.
+// Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. Exit code 1 on any failed check.
+// Usage: node tools/step-back-e2e.mjs [--base http://localhost:3002] [--out docs/reviews/2026-11-29-step-back] [--no-shots]
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { randomUUID } from "node:crypto";
+
+const require = createRequire(import.meta.url);
+const pw = (() => {
+  for (const id of [process.env.PW_CORE, "playwright-core"].filter(Boolean)) {
+    try { return require(id); } catch { /* try next */ }
+  }
+  console.error("playwright-core not found: run npm install, or set PW_CORE=/path/to/node_modules/playwright-core");
+  process.exit(2);
+})();
+
+const args = process.argv.slice(2);
+const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+const base = flag("--base", "http://localhost:3002");
+const outDir = flag("--out", "docs/reviews/2026-11-29-step-back");
+const shots = !args.includes("--no-shots");
+const { NEXT_PUBLIC_SUPABASE_URL: sb, SUPABASE_SERVICE_ROLE_KEY: service } = process.env;
+if (!sb || !service) { console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"); process.exit(2); }
+if (shots) mkdirSync(outDir, { recursive: true });
+
+let failures = 0;
+const ok = (cond, message) => { if (!cond) failures++; console.log(`${cond ? "ok  " : "FAIL"} ${message}`); };
+const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
+
+const email = `step-back-e2e-${randomUUID()}@example.com`;
+const password = "step-back-e2e-password-1";
+const created = await (await rest("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true }) })).json();
+const userId = created.id;
+if (!userId) { console.error("could not create user", created); process.exit(2); }
+await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Lan" }) });
+
+const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
+try {
+  for (const [name, [width, height]] of Object.entries({ mobile: [390, 844], desktop: [1440, 900] })) {
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    page.on("pageerror", (e) => !/^Switched to client rendering/.test(e.message) /* turbopack dev noise on /ielts/plan after login */ && ok(false, `[${name}] pageerror: ${e.message.slice(0, 400)}`));
+    await page.goto(`${base}/login`);
+    await page.fill("#email", email);
+    await page.fill("#password", password);
+    await page.click("button[type=submit]");
+    await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 30000 });
+
+    await page.goto(`${base}/ielts/vocab?tab=groups`);
+    const href = await page.locator("a[href^='/ielts/vocab/group/']").first().getAttribute("href", { timeout: 60000 });
+    await page.goto(`${base}${href}`);
+    const counter = page.locator("header span.tabular-nums");
+    const pos = async () => Number((await counter.textContent()).split("/")[0]);
+    await counter.waitFor({ timeout: 60000 });
+    const nextBtn = () => page.locator("div[data-testid^='group-step-'] button.font-bold").last();
+    const toast = page.getByRole("status").filter({ hasText: /\d/ }).filter({ has: page.getByRole("button", { name: "Quay lại" }) });
+
+    ok((await pos()) === 1 && await page.locator("header").getByRole("button", { name: "Quay lại" }).isDisabled(), `[${name}] Back is disabled on the first step`);
+    for (let i = 0; i < 3; i++) await nextBtn().click();
+    ok((await pos()) === 4, `[${name}] 3 × Next → step 4`);
+    ok((await toast.count()) === 1, `[${name}] undo toast shown after moving forward`);
+    if (shots && name === "mobile") await page.screenshot({ path: path.join(outDir, "toast-390.png") });
+    await toast.getByRole("button", { name: "Quay lại" }).click();
+    ok((await pos()) === 3, `[${name}] toast Back → step 3`);
+    await page.keyboard.press("Alt+ArrowLeft");
+    ok((await pos()) === 2, `[${name}] Alt+← → step 2`);
+    await page.locator("header").getByRole("button", { name: "Quay lại" }).click();
+    ok((await pos()) === 1, `[${name}] header Back → step 1`);
+    await page.getByRole("button", { name: "Về bước 4" }).click({ force: true });
+    ok((await pos()) === 4, `[${name}] progress segment jumps to a reached step`);
+    ok((await page.getByRole("button", { name: "Về bước 6" }).isDisabled()), `[${name}] unreached segment is disabled`);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    ok(overflow <= 0, `[${name}] no horizontal overflow (${overflow})`);
+
+    if (name === "desktop") {
+      // walk to the match step, solve it, go back and forward: it stays solved
+      for (let guard = 0; guard < 30 && (await page.locator("[data-testid='group-step-match']").count()) === 0; guard++) await nextBtn().click();
+      const match = page.locator("[data-testid='group-step-match']");
+      ok((await match.count()) === 1, "[desktop] reached the match step");
+      const lists = match.locator("ul");
+      const words = lists.nth(0).locator("button");
+      const defs = lists.nth(1).locator("button");
+      for (let w = 0; w < (await words.count()); w++) {
+        await words.nth(w).click();
+        for (let d = 0; d < (await defs.count()); d++) {
+          if (await words.nth(w).isDisabled()) break;
+          if (await defs.nth(d).isEnabled()) await defs.nth(d).click();
+        }
+      }
+      ok(await match.locator("button.font-bold").isEnabled(), "[desktop] match solved, Next enabled");
+      await page.keyboard.press("Alt+ArrowLeft");
+      ok((await page.locator("[data-testid='group-step-match']").count()) === 0, "[desktop] back leaves the match step");
+      const before = await pos();
+      await nextBtn().click();
+      ok((await pos()) === before + 1, "[desktop] forward again reaches the match step");
+      const wordsAfter = page.locator("[data-testid='group-step-match'] ul").nth(0).locator("button");
+      let allDisabled = true;
+      for (let w = 0; w < (await wordsAfter.count()); w++) allDisabled &&= await wordsAfter.nth(w).isDisabled();
+      ok(allDisabled, "[desktop] the solved match step still shows its answers (read-only)");
+      if (shots) await page.screenshot({ path: path.join(outDir, "review-1440.png") });
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+  await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
+}
+console.log(failures ? `${failures} FAILED` : "all ok");
+process.exit(failures ? 1 : 0);

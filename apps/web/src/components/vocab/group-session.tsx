@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Loader2, Play, X } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Play, X } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
+import { StepToast } from "@/components/take/step-toast";
 import { TakeHeader } from "@/components/take/take-header";
+import { useStepNav } from "@/components/take/use-step-nav";
 import { Button } from "@/components/ui/button";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
@@ -43,89 +45,116 @@ const normalize = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").repl
 export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; locale: Locale; roadNode: string | null }) {
   const tr = (key: string) => t(locale, key);
   const steps = useMemo(() => buildSteps(group), [group]);
-  const [index, setIndex] = useState(0);
+  const nav = useStepNav(steps.length);
+  const { index, max } = nav;
   const [results, setResults] = useState<Record<string, boolean>>({});
-  const step = steps[index];
   const practiceIds = steps.filter((s) => PRACTICE.includes(s.kind)).map((s) => s.id);
   const firstTryCorrect = practiceIds.filter((id) => results[id]).length;
 
   const record = useCallback((id: string, correct: boolean) => setResults((r) => (id in r ? r : { ...r, [id]: correct })), []);
-  const next = () => setIndex((i) => Math.min(steps.length - 1, i + 1));
+  const next = nav.next;
   const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grp.s.exit"), href: "/ielts/vocab" };
 
-  let body: React.ReactNode = null;
-  switch (step.kind) {
-    case "hook":
-      body = <HookStep group={group} locale={locale} onNext={next} />;
-      break;
-    case "passage":
-      body = <PassageStep group={group} locale={locale} onNext={next} />;
-      break;
-    case "card":
-      body = (
-        <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{fill(tr("grp.s.wordN"), { i: step.i! + 1, n: group.words.length })}</span>
-          <EntryCard word={group.words[step.i!]} locale={locale} />
-          <NextRow label={tr("grp.s.next")} onNext={next} />
-        </section>
-      );
-      break;
-    case "contrast":
-      body = (
-        <section className="flex flex-col gap-3 rounded-[20px] border bg-card p-4 sm:p-6">
-          <h2 className="text-xl font-bold">{group.contrast?.titleVi ?? tr("grp.s.contrast")}</h2>
-          <ul className="flex flex-col gap-2">
-            {group.contrast?.rows.map((r) => (
-              <li key={r.label} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2.5">
-                <b className="text-primary-text">{r.label}</b>
-                <span>{r.noteVi}</span>
-                {r.exampleEn && <span className="italic text-muted-foreground">{r.exampleEn}</span>}
-              </li>
-            ))}
-          </ul>
-          <NextRow label={tr("grp.s.next")} onNext={next} />
-        </section>
-      );
-      break;
-    case "match":
-      body = <MatchStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
-      break;
-    case "fill":
-    case "coll":
-    case "form":
-    case "recall": {
-      const mcq = group.exercises[step.kind]!;
-      const title = step.kind === "form" ? ((mcq as { kindVi?: string }).kindVi || tr("grp.s.form")) : tr(`grp.s.${step.kind}`);
-      body = <McqStep key={step.id} title={title} mcq={mcq} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
-      break;
+  // Every reached step stays mounted (hidden when not current): its answer and result are kept, an answered step shows
+  // read-only, and nothing is graded or saved twice when the learner goes back and forward again.
+  const renderStep = (step: Step): React.ReactNode => {
+    let body: React.ReactNode = null;
+    switch (step.kind) {
+      case "hook":
+        body = <HookStep group={group} locale={locale} onNext={next} />;
+        break;
+      case "passage":
+        body = <PassageStep group={group} locale={locale} onNext={next} />;
+        break;
+      case "card":
+        body = (
+          <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{fill(tr("grp.s.wordN"), { i: step.i! + 1, n: group.words.length })}</span>
+            <EntryCard word={group.words[step.i!]} locale={locale} />
+            <NextRow label={tr("grp.s.next")} onNext={next} />
+          </section>
+        );
+        break;
+      case "contrast":
+        body = (
+          <section className="flex flex-col gap-3 rounded-[20px] border bg-card p-4 sm:p-6">
+            <h2 className="text-xl font-bold">{group.contrast?.titleVi ?? tr("grp.s.contrast")}</h2>
+            <ul className="flex flex-col gap-2">
+              {group.contrast?.rows.map((r) => (
+                <li key={r.label} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2.5">
+                  <b className="text-primary-text">{r.label}</b>
+                  <span>{r.noteVi}</span>
+                  {r.exampleEn && <span className="italic text-muted-foreground">{r.exampleEn}</span>}
+                </li>
+              ))}
+            </ul>
+            <NextRow label={tr("grp.s.next")} onNext={next} />
+          </section>
+        );
+        break;
+      case "match":
+        body = <MatchStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        break;
+      case "fill":
+      case "coll":
+      case "form":
+      case "recall": {
+        const mcq = group.exercises[step.kind]!;
+        const title = step.kind === "form" ? ((mcq as { kindVi?: string }).kindVi || tr("grp.s.form")) : tr(`grp.s.${step.kind}`);
+        body = <McqStep key={step.id} title={title} mcq={mcq} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        break;
+      }
+      case "listen":
+        body = <ListenStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        break;
+      case "write":
+        body = <WriteStep key={step.id} group={group} locale={locale} onNext={next} />;
+        break;
+      case "done":
+        body = <DoneStep group={group} locale={locale} roadNode={roadNode} firstTryCorrect={firstTryCorrect} questions={practiceIds.length} />;
+        break;
     }
-    case "listen":
-      body = <ListenStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
-      break;
-    case "write":
-      body = <WriteStep key={step.id} group={group} locale={locale} onNext={next} />;
-      break;
-    case "done":
-      body = <DoneStep group={group} locale={locale} roadNode={roadNode} firstTryCorrect={firstTryCorrect} questions={practiceIds.length} />;
-      break;
-  }
+    return body;
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
       <TakeHeader
         exit={exit}
         below={
-          <div className="h-1 bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length - 1} aria-valuenow={index}>
-            <div className="h-full bg-primary transition-[width] duration-300" style={{ width: `${(index / (steps.length - 1)) * 100}%` }} />
+          <div className="flex h-1.5 gap-0.5 bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length - 1} aria-valuenow={index}>
+            {steps.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                tabIndex={-1}
+                disabled={i > max}
+                aria-label={fill(tr("step.goTo"), { n: i + 1 })}
+                aria-current={i === index ? "step" : undefined}
+                onClick={() => nav.goTo(i)}
+                className={cn("h-full min-w-0 flex-1 transition-colors", i <= index ? "bg-primary" : i <= max ? "bg-primary/35 hover:bg-primary/60" : "bg-muted")}
+              />
+            ))}
           </div>
         }
       >
         <span className="min-w-0 flex-1 truncate text-sm font-medium">{locale === "vi" ? group.titleVi : group.titleEn}</span>
+        <button type="button" onClick={nav.back} disabled={index === 0} aria-label={tr("step.back")} title="Alt+←" className="flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent">
+          <ArrowLeft className="size-4" aria-hidden />
+          <span className="hidden sm:inline">{tr("step.back")}</span>
+        </button>
         <span className="text-sm tabular-nums text-muted-foreground">{index + 1}/{steps.length}</span>
       </TakeHeader>
       <main className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-        <div className="w-full max-w-[720px]" data-testid={`group-step-${step.kind}`}>{body}</div>
+        <div className="w-full max-w-[720px]">
+          {steps.slice(0, max + 1).map((s, i) => (
+            <div key={s.id} hidden={i !== index} data-testid={i === index ? `group-step-${s.kind}` : undefined}>
+              {renderStep(s)}
+            </div>
+          ))}
+        </div>
       </main>
+      {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
     </div>
   );
 }
