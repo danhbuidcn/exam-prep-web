@@ -1,5 +1,6 @@
 // F9: notifications. Today's reminders are built from live data each time (they change during the day);
 // finished work comes from `xp_events`; badges and other server notes are rows of `notifications`.
+import { readProfile } from "../profile/repo";
 import { readRoad } from "../road/service";
 import type { UserContext } from "../user-context";
 import { getProgressSummary } from "./service";
@@ -85,12 +86,6 @@ export function buildNotifications(input: NotificationsInput): NotificationsView
   return { today, items };
 }
 
-async function readTimezone({ db, userId }: UserContext): Promise<string> {
-  const { data, error } = await db.from("user_settings").select("timezone").eq("user_id", userId).single();
-  if (error) throw error;
-  return data.timezone;
-}
-
 async function countDue({ db }: UserContext): Promise<number> {
   const { count, error } = await db.from("srs_cards").select("id", { count: "exact", head: true }).lte("due", new Date().toISOString());
   if (error) throw error;
@@ -112,9 +107,10 @@ async function stepLeft(ctx: UserContext): Promise<NotificationsInput["stepLeft"
 
 export async function readNotifications(ctx: UserContext): Promise<NotificationsView> {
   const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
-  const [timezone, progress, due, left, events, stored] = await Promise.all([
-    readTimezone(ctx),
-    getProgressSummary(ctx),
+  const profile = readProfile(ctx);
+  const [{ timezone }, progress, due, left, events, stored] = await Promise.all([
+    profile,
+    getProgressSummary(ctx, profile),
     countDue(ctx),
     stepLeft(ctx),
     ctx.db.from("xp_events").select("kind, amount, created_at").gte("created_at", since).order("created_at", { ascending: false }).limit(RECENT_DONE),

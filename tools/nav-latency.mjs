@@ -50,10 +50,46 @@ await page.fill("#password", password);
 await page.click("button[type=submit]");
 await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 60000 });
 const cookie = (await context.cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
-await browser.close();
 
 const lines = () => (navLog && existsSync(navLog) ? readFileSync(navLog, "utf8").split("\n").filter(Boolean) : []);
-const p50 = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+// Browser clicks: what the learner feels. `url` = the address changed (the loading skeleton shows), `ready` = the skeleton is gone.
+const clicks = [];
+if (args.includes("--clicks")) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/ielts/plan`);
+  await page.waitForLoadState("networkidle");
+  const hrefs = await page.$$eval("aside nav a", (links) => links.map((a) => a.getAttribute("href")));
+  for (let round = 1; round <= 3; round++) {
+    for (const href of hrefs) {
+      // go back to the plan page between clicks so each click is a real navigation
+      const from = href === "/ielts/grammar" ? "/ielts/samples" : "/ielts/grammar";
+      await page.evaluate((h) => document.querySelector(`aside nav a[href="${h}"]`).click(), from);
+      await page.waitForFunction((h) => location.pathname.startsWith(h) && !document.querySelector('main [aria-busy="true"]'), from, { timeout: 30000 });
+      await page.waitForLoadState("networkidle"); await page.waitForTimeout(800);
+      const before = lines().length;
+      const t0 = performance.now();
+      await page.click(`aside nav a[href="${href}"]`);
+      let r = { url: 0, ready: -1, at: "" };
+      try {
+        await page.waitForFunction((h) => location.pathname.startsWith(h), href, { polling: "raf", timeout: 15000 });
+        r.url = performance.now() - t0;
+        await page.waitForFunction(() => !document.querySelector('main [aria-busy="true"]'), null, { polling: "raf", timeout: 15000 });
+        r.ready = performance.now() - t0;
+      } catch { r.at = page.url(); }
+      await page.waitForTimeout(400);
+      clicks.push({ round, href, db: lines().length - before, ...r }); if (r.ready < 0) console.log("stuck", href, r.at);
+    }
+  }
+  const by = new Map();
+  for (const c of clicks) if (c.round > 1) by.set(c.href, [...(by.get(c.href) ?? []), c]);
+  for (const [href, list] of by) {
+    const ready = list.map((c) => c.ready), url = list.map((c) => c.url);
+    console.log(`click ${href.padEnd(24)} url ${Math.round(p50(url))} ms  ready p50 ${Math.round(p50(ready))} ms  max ${Math.round(Math.max(...ready))}  db ${p50(list.map((c) => c.db))}`);
+  }
+}
+await browser.close();
+
+function p50(a) { return [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]; }
 const results = [];
 for (const [name, path] of pages) {
   const total = [], first = [], calls = [];
@@ -64,7 +100,9 @@ for (const [name, path] of pages) {
     const res = await fetch(`${base}${path}`, { headers: { cookie, RSC: "1" }, redirect: "manual" });
     const reader = res.body.getReader();
     let t1 = 0, size = 0;
-    for (;;) { const { done, value } = await reader.read(); if (!t1) t1 = performance.now(); if (done) break; size += value.length; }
+    const stamps = [];
+    for (;;) { const { done, value } = await reader.read(); if (!t1) t1 = performance.now(); if (done) break; size += value.length; stamps.push(`${Math.round(performance.now() - t0)}ms+${value.length}B`); }
+    if (args.includes("--chunks") && i === 1) console.log(`  chunks ${name}: ${stamps.join(" ")}`);
     const t2 = performance.now();
     if (i === 0) continue; // warm-up
     status = res.status; bytes = size;

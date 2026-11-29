@@ -1,3 +1,4 @@
+import type { Profile } from "@exam-prep/shared";
 import { readProfile } from "../profile/repo";
 import type { UserContext } from "../user-context";
 import { BADGES, newlyEarned } from "./badges";
@@ -106,8 +107,9 @@ async function recentXpEvents({ db: client }: UserContext): Promise<{ amount: nu
 
 export type ProgressSummary = { xp: number; level: number; streak: number; goal: DailyGoal };
 
-export async function getProgressSummary(ctx: UserContext): Promise<ProgressSummary> {
-  const [xp, streak, profile, events] = await Promise.all([totalXp(ctx), getStreak(ctx), readProfile(ctx), recentXpEvents(ctx)]);
+/** Pass the profile (or the promise of it) when the caller already reads it: it is then read once, not twice. */
+export async function getProgressSummary(ctx: UserContext, known?: Profile | Promise<Profile>): Promise<ProgressSummary> {
+  const [xp, streak, profile, events] = await Promise.all([totalXp(ctx), getStreak(ctx), known ?? readProfile(ctx), recentXpEvents(ctx)]);
   const today = localDay(new Date(), profile.timezone);
   // A streak whose last day is older than yesterday has already lapsed.
   const alive = streak.last_day !== null && dayNumber(today) - dayNumber(streak.last_day) <= 1;
