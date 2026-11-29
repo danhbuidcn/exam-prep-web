@@ -36,7 +36,7 @@ Một worker chạy tại một thời điểm, commit thẳng lên `main`. Vi�
 | Q19 | Sidebar chậm ~1s trên PROD: đo, tối ưu truy vấn/cache/staleTimes, deploy | apps/web, packages/core | Q18 | done | [nav-latency](../wip/2026-11-28-nav-latency.md) |
 | Q20 | Sửa UI: ô nhập chat có scroll, chat lệch mockup, Hôm nay trống ở desktop (mockup trước, rồi code + deploy) | apps/web, docs/specs/design | Q19 | todo | [ui-fixes-chat-today](../wip/2026-11-28-ui-fixes-chat-today.md) |
 | Q20b | Khôi phục bản đồ "Đường học" F11 (nút 3D lượn theo bước, chặng) làm màn Lộ trình trên chương trình 0→7.0; Hôm nay là lối tắt (mockup → code) | apps/web, docs/specs/design | Q20 | todo | [road-map-view](../wip/2026-11-29-road-map-view.md) |
-| Q21 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | docs/specs, docs/specs/design | Q20b | Khôi phục bản đồ "Đường học" F11 (nút 3D lượn theo bước, chặng) làm màn Lộ trình trên chương trình 0→7.0; Hôm nay là lối tắt (mockup → code) | [completeness-audit](../wip/2026-11-28-completeness-audit.md) |
+| Q21 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | docs/specs, docs/specs/design | Q20b | todo | [completeness-audit](../wip/2026-11-28-completeness-audit.md) |
 | Q22 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) 🚀 | apps/web, packages/core, apps/api | Q21 | todo | [lists-pagination](../wip/2026-11-28-lists-pagination.md) |
 | Q23 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | content/vocab, content/scripts | Q22 | todo | [roots-content](../wip/2026-11-28-roots-content.md) |
 | Q24 | Viết nội dung các chặng phát âm còn "Sắp có · N bước" | content/pronunciation, scripts | Q23 | todo | [pronunciation-units](../wip/2026-11-28-pronunciation-units.md) |
