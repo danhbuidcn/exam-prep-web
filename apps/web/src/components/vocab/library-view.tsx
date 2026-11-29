@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { TOPICS } from "@/lib/i18n-s3/shared";
 import { fill } from "@/lib/format";
@@ -16,6 +16,11 @@ import { WordCard } from "./parts";
 import { libraryQuery, type LibraryFilter } from "./query";
 import type { LibraryItem } from "./types";
 
+// The dropdown (base-ui menu, ~30 KB gzip) loads when the library tab renders; until then a same-size button holds the place.
+const LibraryMenu = dynamic(() => import("./library-menu").then((m) => m.LibraryMenu), {
+  ssr: false,
+  loading: () => <Button variant="card" className="size-11 rounded-2xl" disabled><MoreHorizontal className="size-[18px]" aria-hidden /></Button>,
+});
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const PAGE = 30;
 
@@ -55,17 +60,7 @@ export function LibraryView({
     { key: "cefr", label: tr("list.f.cefr"), options: LEVELS.map((v) => ({ value: v, label: v })) },
     { key: "topic", label: tr("list.f.topic"), options: TOPICS.map((v) => ({ value: v, label: tr(`topic.${v}`) })) },
   ];
-  const menu = (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="card" className="size-11 rounded-2xl" aria-label={tr("vocab.more")} />}>
-        <MoreHorizontal className="size-[18px]" aria-hidden />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-52">
-        <DropdownMenuItem className="min-h-11 px-3" disabled={!initial.total} onClick={() => studyTen(false)}>{tr("vocab.learn10")}</DropdownMenuItem>
-        <DropdownMenuItem className="min-h-11 px-3" disabled={!initial.total} onClick={() => studyTen(true)}>{tr("vocab.random10")}</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
+  const menu = <LibraryMenu label={tr("vocab.more")} learn10={tr("vocab.learn10")} random10={tr("vocab.random10")} disabled={!initial.total} onStudy={studyTen} />;
 
   return (
     <ListFrame
