@@ -82,7 +82,7 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
   }
   const field = "flex flex-col gap-1.5 text-sm font-medium";
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-2xl border bg-card p-4" data-testid="own-form">
+    <form onSubmit={submit} className="w-full space-y-3 rounded-2xl border bg-card p-4 text-left" data-testid="own-form">
       <label className={field}>
         {tr("s6.sh.own.file")}
         <Input type="file" accept="audio/*" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="own-file" className="h-auto py-1.5" />
