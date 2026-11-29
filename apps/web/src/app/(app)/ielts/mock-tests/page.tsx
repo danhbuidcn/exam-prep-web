@@ -1,14 +1,19 @@
 import Link from "next/link";
-import type { TestFacet } from "@exam-prep/core";
+import type { HistoryItem, TestFacet, TestProgress, TestSummary } from "@exam-prep/core";
+import type { ListResult } from "@exam-prep/shared";
 import { ViewTabs, type IeltsTab } from "@/components/ielts-tabs";
-import { getIeltsFacets, getIeltsHistory, getIeltsTests, getProfile, type TestWithProgress } from "@/lib/api";
+import { callApi, getIeltsFacets, getIeltsTests, getProfile } from "@/lib/api";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { ListGrid, ListRow, ListRows, ListTag } from "@/components/list/list-card";
+import { frameStateOf, listApiPath } from "@/components/list/server";
 import { clock, fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { SpeakingTab, WritingTab } from "@/components/ws/list-tabs";
 import { TestCard } from "./test-card";
 
-type Search = { tab?: string; skill?: string; module?: string; series?: string; by?: string; topic?: string; pick?: string; empty?: string };
+type Search = { tab?: string; skill?: string; module?: string; series?: string; by?: string; topic?: string; pick?: string; empty?: string; q?: string; page?: string; size?: string; mode?: string; type?: string };
+type TestItem = TestSummary & { progress: TestProgress };
 
 const TOPICS = [
   "Xã hội & Văn hoá", "Kinh doanh & Công việc", "Giáo dục", "Nghệ thuật", "Khoa học & Công nghệ", "Môi trường", "Sức khoẻ",
@@ -58,26 +63,27 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
         )}
         {skill !== "writing" && skill !== "speaking" && <ViewTabs active={tab} locale={locale} />}
       </div>
-      {tab === "history" && <History locale={locale} />}
+      {tab === "history" && <History locale={locale} query={query} />}
       {tab === "topic" && <Browse by="topic" locale={locale} readingModule={readingModule} />}
       {tab === "type" && <Browse by="type" locale={locale} readingModule={readingModule} />}
       {tab === "tests" && skill === "writing" && <WritingTab locale={locale} module={readingModule} query={query} href={href} />}
       {tab === "tests" && skill === "speaking" && <SpeakingTab locale={locale} query={query} href={href} />}
-      {tab === "tests" && (skill === "reading" || skill === "listening") && <Tests locale={locale} skill={skill} module={readingModule} series={query.series} href={href} />}
+      {tab === "tests" && (skill === "reading" || skill === "listening") && <Tests locale={locale} skill={skill} module={readingModule} query={query} href={href} />}
     </div>
   );
 }
 
-async function Tests({ locale, skill, module, series, href }: { locale: Locale; skill: string; module: string; series?: string; href: (o: Search) => string }) {
-  const tr = (key: string) => t(locale, key);
-  const { tests } = await getIeltsTests(skill, skill === "reading" ? module : undefined);
-  const names = [...new Set(tests.map((x) => x.series).filter(Boolean))] as string[];
-  const shown = tests.filter((x) => !series || x.series === series);
-  const resumable = tests.filter((x) => x.progress.openAttempt);
-  // Random: a test never submitted first; when all are done, the first one.
-  const random: TestWithProgress | undefined = tests.find((x) => x.progress.submittedCount === 0 && !x.progress.openAttempt) ?? tests.find((x) => !x.progress.openAttempt);
+const TESTS_PAGE = 12;
 
+async function Tests({ locale, skill, module, query, href }: { locale: Locale; skill: string; module: string; query: Search; href: (o: Search) => string }) {
+  const tr = (key: string) => t(locale, key);
+  const result = await callApi<ListResult<TestItem> & { resumable: TestItem[]; randomId: string | null; series: string[] }>(
+    "GET",
+    listApiPath("/ielts/test-list", query, ["series"], { skill, ...(skill === "reading" ? { module } : {}) }),
+  );
+  const filters: ListFilterDef[] = [{ key: "series", label: tr("list.f.series"), options: result.series.map((name) => ({ value: name, label: name })) }];
   const other = module === "academic" ? "general" : "academic";
+  const noTests = result.total === 0 && !result.q && !Object.keys(result.filters).length;
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -90,31 +96,25 @@ async function Tests({ locale, skill, module, series, href }: { locale: Locale; 
         ) : (
           <span />
         )}
-        {random && <Link href={`/ielts/${skill}/${random.id}`} className="inline-flex h-11 items-center rounded-full border px-5 text-sm font-medium hover:bg-muted">{tr("ieltsRandom")}</Link>}
+        {result.randomId && <Link href={`/ielts/${skill}/${result.randomId}`} className="inline-flex h-11 items-center rounded-full border px-5 text-sm font-medium hover:bg-muted">{tr("ieltsRandom")}</Link>}
       </div>
 
-      {resumable.length > 0 && (
+      {result.resumable.length > 0 && (
         <section className="space-y-3 rounded-3xl border bg-card p-5">
           <h2 className="text-lg font-semibold">{tr("ieltsInProgress")}</h2>
-          {resumable.map((test) => <TestCard key={test.id} test={test} locale={locale} bare />)}
+          {result.resumable.map((test) => <TestCard key={test.id} test={test} locale={locale} bare />)}
         </section>
       )}
 
-      {names.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          <Link href={href({ series: undefined })} className={cn("rounded-full border px-4 py-1.5 text-sm", !series ? "border-primary bg-primary/10 text-primary-text" : "border-border")}>{fill(tr("ieltsAllSeries"), { n: tests.length })}</Link>
-          {names.map((name) => (
-            <Link key={name} href={href({ series: name })} className={cn("rounded-full border px-4 py-1.5 text-sm", series === name ? "border-primary bg-primary/10 text-primary-text" : "border-border")}>
-              {name} ({tests.filter((x) => x.series === name).length})
-            </Link>
-          ))}
-        </div>
+      {noTests ? (
+        <p className="text-muted-foreground">{tr("ieltsEmptyTests")}</p>
+      ) : (
+        <ListFrame locale={locale} placeholder={tr("list.search.tests")} filters={filters} facets={result.facets} state={frameStateOf(result, TESTS_PAGE)} total={result.total} defaultSize={TESTS_PAGE}>
+          <ListGrid>
+            {result.items.map((test) => <TestCard key={test.id} test={test} locale={locale} />)}
+          </ListGrid>
+        </ListFrame>
       )}
-
-      {shown.length === 0 && <p className="text-muted-foreground">{tr("ieltsEmptyTests")}</p>}
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {shown.map((test) => <TestCard key={test.id} test={test} locale={locale} />)}
-      </div>
     </>
   );
 }
@@ -195,32 +195,30 @@ async function Browse({ by, locale, readingModule }: { by: "topic" | "type"; loc
   );
 }
 
-async function History({ locale }: { locale: Locale }) {
+const HISTORY_PAGE = 10;
+
+async function History({ locale, query }: { locale: Locale; query: Search }) {
   const tr = (key: string) => t(locale, key);
-  const { history } = await getIeltsHistory();
-  if (history.length === 0) return <p className="text-muted-foreground">{tr("ieltsHistoryEmpty")}</p>;
+  const result = await callApi<ListResult<HistoryItem>>("GET", listApiPath("/ielts/history", query, ["mode", "skill"]));
+  if (result.total === 0 && !result.q && !Object.keys(result.filters).length) return <p className="text-muted-foreground">{tr("ieltsHistoryEmpty")}</p>;
+  const filters: ListFilterDef[] = [
+    { key: "mode", label: tr("list.f.mode"), options: [{ value: "exam", label: tr("ieltsExamLabel") }, { value: "practice", label: tr("ieltsPracticeLabel") }, { value: "full", label: tr("ieltsFullLabel") }] },
+    { key: "skill", label: tr("list.f.skill"), options: [{ value: "reading", label: tr("ieltsReading") }, { value: "listening", label: tr("ieltsListening") }] },
+  ];
   return (
-    <ul className="space-y-3">
-      {history.map((item) => (
-        <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4">
-          <div className="min-w-0">
-            <p className="truncate font-medium">{item.title ?? "—"}</p>
-            <p className="text-sm text-muted-foreground">
-              {new Date(item.submitted_at!).toLocaleDateString(locale)} · {tr(item.mode === "exam" ? "ieltsExamLabel" : item.parts.length ? "ieltsPracticeLabel" : "ieltsFullLabel")}
-              {item.elapsed_seconds ? ` · ${clock(item.elapsed_seconds)}` : ""}
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <p className="text-lg font-semibold tabular-nums">
-              {item.band !== null ? `${tr("ieltsBand")} ${item.band.toFixed(1)}` : fill(tr("ieltsResultScore"), { a: item.raw_score ?? 0, b: item.max_score ?? 0 })}
-            </p>
-            <Link className="text-sm font-medium text-primary-text" href={`/ielts/${item.skill}/${item.test_ref}/result?attempt=${item.id}`}>
-              {tr("ieltsView")} →
-            </Link>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <ListFrame locale={locale} placeholder={tr("list.search.history")} filters={filters} facets={result.facets} state={frameStateOf(result, HISTORY_PAGE)} total={result.total} defaultSize={HISTORY_PAGE}>
+      <ListRows>
+        {result.items.map((item) => (
+          <ListRow
+            key={item.id}
+            title={item.title ?? "—"}
+            href={`/ielts/${item.skill}/${item.test_ref}/result?attempt=${item.id}`}
+            sub={`${new Date(item.submitted_at!).toLocaleDateString(locale)} · ${tr(item.mode === "exam" ? "ieltsExamLabel" : item.parts.length ? "ieltsPracticeLabel" : "ieltsFullLabel")}${item.elapsed_seconds ? ` · ${clock(item.elapsed_seconds)}` : ""}`}
+            tags={<ListTag tone="primary">{item.band !== null ? `${tr("ieltsBand")} ${item.band.toFixed(1)}` : fill(tr("ieltsResultScore"), { a: item.raw_score ?? 0, b: item.max_score ?? 0 })}</ListTag>}
+            right={<Link className="text-sm font-medium text-primary-text" href={`/ielts/${item.skill}/${item.test_ref}/result?attempt=${item.id}`}>{tr("ieltsView")} →</Link>}
+          />
+        ))}
+      </ListRows>
+    </ListFrame>
   );
 }
-

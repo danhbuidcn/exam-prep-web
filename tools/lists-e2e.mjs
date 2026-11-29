@@ -60,6 +60,16 @@ async function seedGrammarMistakes() {
   cfg.filter = ["topic", topics.find((t) => t.id === first.lesson.topic_id)?.slug];
 }
 
+/** 25 submitted attempts on the reading tests: half whole-test, half part practice. */
+async function seedHistory() {
+  const tests = await (await rest("/rest/v1/tests?select=id&skill=eq.reading&limit=2")).json();
+  const rows = Array.from({ length: 25 }, (_, i) => ({
+    user_id: userId, program: "ielts", test_ref: tests[i % tests.length].id, mode: "practice", skill: "reading", parts: i % 2 ? [1] : [], status: "submitted",
+    submitted_at: new Date(Date.now() - i * 86_400_000).toISOString(), elapsed_seconds: 600 + i, raw_score: 20 + (i % 10), max_score: 40,
+  }));
+  await rest("/rest/v1/attempts", { method: "POST", body: JSON.stringify(rows) });
+}
+
 /** One entry per list screen. `item`: selector of one list item; `max`: most items one render may have; `search`: a query with ≥ 1 and fewer hits than the list;
  *  `filter`: [key, value] that narrows the list; `paged`: "page" | "more" | null; `title`: file name of the screenshots. */
 const LISTS = [
@@ -73,6 +83,10 @@ const LISTS = [
   { id: "grammar", path: "/ielts/grammar", item: "[data-testid=list-card]", max: 12, search: "present", filter: ["tier", "a1a2"], paged: "page", title: "l8-chu-diem-ngu-phap" },
   { id: "mistakes", path: "/ielts/grammar/mistakes", item: "article", max: 30, search: "", filter: ["topic", ""], paged: "more", title: "l7-loi-sai-ngu-phap", seed: seedGrammarMistakes },
   { id: "shadowing", path: "/ielts/shadowing?q=a", item: "article", max: 24, search: "market", filter: ["level", "A2"], paged: "more", title: "l10-shadowing-xem-tat-ca" },
+  { id: "tests", path: "/ielts/mock-tests?skill=listening&size=1", item: "[data-testid=list-grid] > *", max: 1, search: "Test 1", filter: null, paged: "page", title: "l11-de-thi-thu" },
+  { id: "history", path: "/ielts/mock-tests?tab=history", item: "[data-testid=list-row]", max: 10, search: "Test 1", filter: ["mode", "practice"], paged: "page", title: "l12-lich-su-lam-bai", seed: seedHistory },
+  { id: "writing", path: "/ielts/mock-tests?skill=writing&size=3", item: "[data-testid=list-grid] > a", max: 3, search: "Test 1", filter: ["type", "opinion"], paged: "page", title: "l13-viet-danh-sach-de" },
+  { id: "speaking", path: "/ielts/mock-tests?skill=speaking&size=3", item: "[data-testid=list-grid] > a", max: 3, search: "Test 1", filter: ["topic", "p2_event"], paged: "page", title: "l14-noi-danh-sach-de" },
   { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
 

@@ -81,7 +81,7 @@ export function mountS4(app: Hono<Env>) {
   // ---- Writing (F1–F3) ----
   app.get("/ielts/writing/tests", async (c) => {
     const module = c.req.query("module") === "general" ? "general" : "academic";
-    return c.json(await listWriting(c.get("user"), module));
+    return c.json(await listWriting(c.get("user"), module, c.req.query()));
   });
   app.post("/ielts/writing/attempts", async (c) => {
     const input = z.object({ testId: uuid, tasks: z.array(z.number().int().min(1).max(2)).min(1).max(2) }).parse(await body(c.req));
@@ -125,7 +125,7 @@ export function mountS4(app: Hono<Env>) {
   app.post("/ielts/writing/short/:id/regrade", async (c) => c.json(await regradeShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
 
   // ---- Speaking (F1, F4, F5) ----
-  app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"))));
+  app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"), c.req.query())));
   app.post("/ielts/speaking/attempts", async (c) => {
     const input = z.object({ testId: uuid, parts: z.array(z.number().int().min(1).max(3)).min(1).max(3) }).parse(await body(c.req));
     return c.json(await startSpeaking(c.get("user"), input), 201);

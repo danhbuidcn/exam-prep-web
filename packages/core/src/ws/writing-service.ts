@@ -1,4 +1,5 @@
 // S4 F1–F3: Writing tests, drafts, submit, grading result.
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import { enqueue, runPending } from "../ai/jobs";
 import { ConflictError, NotFoundError } from "../errors";
 import { awardXpOnce, testXpRef } from "../progress/service";
@@ -28,7 +29,17 @@ function promptOf(test: WritingTest, task: number): WritingPrompt {
 
 // ---- F1 list ----
 
-export async function listWriting(ctx: UserContext, module: "academic" | "general") {
+type WritingListItem = { name: string; topic: string | null; task1: { type: string }; task2: { type: string } };
+
+/** L13: by Task 1 type then test number, 12 per page; search the test name; filters topic and type (Task 1 or Task 2 type). */
+export const WRITING_LIST: ListSpec<WritingListItem> = {
+  mode: "page",
+  size: 12,
+  text: (x) => x.name,
+  filters: { topic: (x) => x.topic, type: (x) => [x.task1.type, x.task2.type] },
+};
+
+export async function listWriting(ctx: UserContext, module: "academic" | "general", raw: Record<string, string | undefined> = {}) {
   const tests = await writingTests();
   const attempts = check<{ id: string; test_ref: string; status: string; tasks: number[] }[]>(
     await ctx.db.from("writing_attempts").select("id, test_ref, status, tasks").order("created_at", { ascending: false }),
@@ -49,7 +60,9 @@ export async function listWriting(ctx: UserContext, module: "academic" | "genera
   // "Mới": the two newest tests of the module that were never done.
   const shown = all.filter((t) => t.module === module);
   const fresh = new Set(shown.filter((t) => !t.done).slice(-2).map((t) => t.id));
-  return { tests: shown.map((t) => ({ ...t, isNew: fresh.has(t.id) })), ...(await aiQuota(ctx)) };
+  const cards = shown.map((t) => ({ ...t, isNew: fresh.has(t.id) }));
+  const ordered = [...cards].sort((a, b) => a.task1.type.localeCompare(b.task1.type) || a.name.localeCompare(b.name, "en", { numeric: true }) || (a.id < b.id ? -1 : 1));
+  return { tests: cards, list: listOf(ordered, raw, WRITING_LIST), ...(await aiQuota(ctx)) };
 }
 
 // ---- F2 take ----

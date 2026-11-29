@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { AlertTriangle, BookOpen, Mic, NotebookPen, Shuffle } from "lucide-react";
 import { callApi } from "@/lib/api";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { ListGrid } from "@/components/list/list-card";
+import { frameStateOf, listApiPath } from "@/components/list/server";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -40,11 +43,13 @@ function Empty({ locale, href }: { locale: Locale; href: string }) {
 /** F1 Writing tab of Mock tests: module switch, quota banner, by topic / by type, scope box. */
 export async function WritingTab({ locale, module, query, href }: { locale: Locale; module: "academic" | "general"; query: Q; href: (over: Q) => string }) {
   const tr = (key: string) => t(locale, key);
-  const list = await callApi<WritingList>("GET", `/ielts/writing/tests?module=${module}`);
+  const list = await callApi<WritingList>("GET", listApiPath("/ielts/writing/tests", query, ["topic", "type"], { module }));
   const byType = query.by === "type";
-  const topic = query.topic ?? "all";
   const topics = [...new Set(list.tests.map((x) => x.topic).filter(Boolean))] as string[];
-  const shown = list.tests.filter((x) => topic === "all" || x.topic === topic);
+  const filters: ListFilterDef[] = [
+    { key: "topic", label: tr("list.f.topic"), options: topics.map((x) => ({ value: x, label: tr(`s4.wtopic.${x}`) })) },
+    { key: "type", label: tr("list.f.type"), options: [...T1_TYPES, ...(module === "general" ? ["letter"] : []), ...T2_TYPES].map((x) => ({ value: x, label: tr(`s4.type.${x}`) })) },
+  ];
   const random = list.tests.find((x) => !x.done) ?? list.tests[0];
   const picked = query.pick ? list.tests.find((x) => x.id === query.pick) : undefined;
   const other = module === "academic" ? "general" : "academic";
@@ -98,30 +103,28 @@ export async function WritingTab({ locale, module, query, href }: { locale: Loca
         </div>
       ) : (
         <>
-          <div role="group" aria-label={tr("s4.byTopic")} className="flex flex-wrap gap-2">
-            <Link href={href({ topic: undefined, pick: undefined })} className={fchip(topic === "all")}>{tr("s4.all")}</Link>
-            {topics.map((x) => <Link key={x} href={href({ topic: x, pick: undefined })} className={fchip(topic === x)}>{tr(`s4.wtopic.${x}`)}</Link>)}
-          </div>
-          {shown.length === 0 || query.empty === "1" ? (
+          {list.tests.length === 0 || query.empty === "1" ? (
             <Empty locale={locale} href={href({ topic: undefined, empty: undefined })} />
           ) : (
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {shown.map((x) => (
-                <Link key={x.id} href={href({ pick: x.id })} scroll={false} className={cn(card, "flex gap-3 transition-colors hover:border-primary/50")}>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-text"><NotebookPen className="size-5" aria-hidden /></span>
-                  <span className="min-w-0 space-y-0.5">
-                    <b className="block">{x.name}</b>
-                    <span className="block text-sm text-muted-foreground">{tr("s4.wTestMeta")}</span>
-                    <span className="block text-sm text-muted-foreground">{typeName(x)}</span>
-                    <span className="flex flex-wrap gap-1.5 pt-1">
-                      {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("s4.new")}</span>}
-                      {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("s4.done")}</span>}
-                      {x.openAttemptId && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.continue")}</span>}
+            <ListFrame locale={locale} placeholder={tr("list.search.writing")} filters={filters} facets={list.list.facets} state={frameStateOf(list.list, 12)} total={list.list.total} defaultSize={12}>
+              <ListGrid>
+                {list.list.items.map((x) => (
+                  <Link key={x.id} href={href({ pick: x.id })} scroll={false} className={cn(card, "flex gap-3 transition-colors hover:border-primary/50")}>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-text"><NotebookPen className="size-5" aria-hidden /></span>
+                    <span className="min-w-0 space-y-0.5">
+                      <b className="block">{x.name}</b>
+                      <span className="block text-sm text-muted-foreground">{tr("s4.wTestMeta")}</span>
+                      <span className="block text-sm text-muted-foreground">{typeName(x)}</span>
+                      <span className="flex flex-wrap gap-1.5 pt-1">
+                        {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("s4.new")}</span>}
+                        {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("s4.done")}</span>}
+                        {x.openAttemptId && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.continue")}</span>}
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              ))}
-            </div>
+                  </Link>
+                ))}
+              </ListGrid>
+            </ListFrame>
           )}
         </>
       )}
@@ -135,7 +138,18 @@ export async function WritingTab({ locale, module, query, href }: { locale: Loca
 /** F1 Speaking tab: test cards, Part 1 topics, Part 2 cue card types, Part 3 question types with frames. */
 export async function SpeakingTab({ locale, query, href }: { locale: Locale; query: Q; href: (over: Q) => string }) {
   const tr = (key: string) => t(locale, key);
-  const list = await callApi<SpeakingList>("GET", "/ielts/speaking/tests");
+  const list = await callApi<SpeakingList>("GET", listApiPath("/ielts/speaking/tests", query, ["topic"]));
+  const filters: ListFilterDef[] = [
+    {
+      key: "topic",
+      label: tr("list.f.topic"),
+      options: [
+        ...P1.map((c) => ({ value: `p1_${c}`, label: `P1 · ${tr(`s4.cat.${c}`)}` })),
+        ...P2.map((c) => ({ value: `p2_${c}`, label: `P2 · ${tr(`s4.cat.${c}`)}` })),
+        ...["opinion", "cause", "effect", "pros_cons", "compare", "change", "predict", "solution"].map((c) => ({ value: `p3_${c}`, label: `P3 · ${tr(`s4.cat.${c}`)}` })),
+      ],
+    },
+  ];
   const random = list.tests.find((x) => !x.done) ?? list.tests[0];
   const picked = query.pick ? list.tests.find((x) => x.id === query.pick) : undefined;
   const first = (pred: (x: SpeakingList["tests"][number]) => boolean) => (list.tests.find((x) => pred(x) && !x.done) ?? list.tests.find(pred))?.id;
@@ -149,8 +163,9 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
       <div className="flex justify-end">
         {random && <Link href={href({ pick: random.id })} scroll={false} className={outlineBtn}><Shuffle className="size-4" aria-hidden />{tr("s4.random")}</Link>}
       </div>
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {list.tests.map((x) => (
+      <ListFrame locale={locale} placeholder={tr("list.search.speaking")} filters={filters} facets={list.list.facets} state={frameStateOf(list.list, 12)} total={list.list.total} defaultSize={12}>
+      <ListGrid>
+        {list.list.items.map((x) => (
           <Link key={x.id} href={href({ pick: x.id })} scroll={false} className={cn(card, "flex gap-3 transition-colors hover:border-primary/50")}>
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300"><Mic className="size-5" aria-hidden /></span>
             <span className="min-w-0 space-y-0.5">
@@ -165,7 +180,8 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
             </span>
           </Link>
         ))}
-      </div>
+      </ListGrid>
+      </ListFrame>
       <section className={cn(card, "space-y-3")}>
         <h2 className="text-lg font-semibold">{tr("s4.p1Topics")}</h2>
         <div className="flex flex-wrap gap-2">{P1.map((c) => chipLink(c, first((x) => x.part1.includes(c))))}</div>

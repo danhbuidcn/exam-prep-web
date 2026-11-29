@@ -23,6 +23,8 @@ import {
   submitAttempt,
   testForTaking,
   getProgressSummary,
+  historyPage,
+  testListPage,
   markNotificationsRead,
   readNotifications,
   readAiUsage,
@@ -142,6 +144,14 @@ app.get("/ielts/tests", async (c) => {
   const progress = await readTestProgress(c.get("user"), tests.map((t) => t.id));
   return c.json({ tests: tests.map((t) => ({ ...t, progress: progress[t.id] })) });
 });
+
+// Paged list of tests (search, series, page) and of the learner's history: docs/specs/design/lists.md
+app.get("/ielts/test-list", async (c) => {
+  const skill = c.req.query("skill");
+  if (skill && skill !== "listening" && skill !== "reading") throw new ApiError("validation_error", "skill must be listening or reading");
+  return c.json(await testListPage(c.get("user"), c.req.query()));
+});
+app.get("/ielts/history", async (c) => c.json(await historyPage(c.get("user"), c.req.query())));
 
 // Parts of every test with their topic and question types, for the "by topic" and "by type" views.
 app.get("/ielts/facets", async (c) => c.json({ facets: await listTestFacets("ielts") }));
