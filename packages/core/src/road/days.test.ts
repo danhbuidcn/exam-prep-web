@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { roadMap } from "./day-map";
 import { ROAD_TOTAL_DAYS, curriculum, currentDay, dayItemKey, parseDayItemKey, roadDays, startDayForBand, todayPlan } from "./days";
 
 const finishRequired = (day: number, on: string, into = new Map<string, string>()) => {
@@ -74,5 +75,54 @@ describe("road days", () => {
     const late = roadDays({ startDay: 202, doneOn: new Map(), today: "2026-12-01" });
     expect(late.weeks[0].days[0].day).toBe(202);
     expect(late.weeks.every((w) => w.days.every((d) => d.day >= 202))).toBe(true);
+  });
+});
+
+describe("road map", () => {
+  const map = (over: Partial<Parameters<typeof roadMap>[0]> = {}) => roadMap({ startDay: 1, doneOn: new Map(), today: "2026-12-01", doneDays: new Set(), unit: null, ...over });
+  it("draws only the current unit: 36 units listed, one unit's days", () => {
+    const m = map();
+    expect(m).toMatchObject({ current: 1, unit: 1, currentUnit: 1, finished: false, total: 364 });
+    expect(m.units).toHaveLength(36);
+    expect(m.days.map((d) => d.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(m.days.map((d) => d.state)).toEqual(["current", ...Array(9).fill("locked")]);
+    expect(m.days[8].kind).toBe("review");
+    expect(m.days[9].kind).toBe("check");
+    expect(m.units[0]).toMatchObject({ state: "current", done: 0, total: 10 });
+    expect(m.units[1].state).toBe("future");
+  });
+  it("follows the current day across units and marks done days", () => {
+    const doneOn = new Map<string, string>();
+    for (let d = 1; d <= 36; d++) finishRequired(d, "2026-11-01", doneOn);
+    const m = map({ doneOn, doneDays: daysOf(doneOn) });
+    expect(m.current).toBe(37);
+    expect(m.unit).toBe(4);
+    expect(m.days[5].state).toBe("done");
+    expect(m.days[6].state).toBe("current");
+    expect(m.days.slice(0, 6).every((d) => d.done === d.items.length && d.reached)).toBe(true);
+    expect(m.units.slice(0, 3).map((u) => u.state)).toEqual(["past", "past", "past"]);
+    expect(m.units[3]).toMatchObject({ state: "current", done: 6, total: 10 });
+  });
+  it("counts the current day's items and its required ones", () => {
+    const doneOn = finishRequired(1, "2026-12-01");
+    const m = map({ doneOn, doneDays: daysOf(doneOn) });
+    expect(m.current).toBe(1);
+    expect(m.days[0].reached).toBe(true);
+    expect(m.days[0].done).toBe(m.days[0].items.filter((i) => i.required).length);
+  });
+  it("picks another unit, clamps it, and marks days before the start day skipped", () => {
+    expect(map({ unit: 14 }).days.at(-1)).toMatchObject({ day: 141, kind: "milestone", milestone: 1 });
+    expect(map({ unit: 99 }).unit).toBe(36);
+    expect(map({ unit: 0 }).unit).toBe(1);
+    const m = map({ startDay: 41 });
+    expect(m.current).toBe(41);
+    expect(m.units[0].state).toBe("skipped");
+    expect(map({ startDay: 41, unit: 1 }).days.every((d) => d.state === "skipped")).toBe(true);
+  });
+  it("finishes the road", () => {
+    const doneOn = new Map<string, string>();
+    for (let d = 1; d <= ROAD_TOTAL_DAYS; d++) finishRequired(d, "2026-01-01", doneOn);
+    const m = map({ doneOn, doneDays: daysOf(doneOn) });
+    expect(m).toMatchObject({ finished: true, current: 365, unit: 36 });
   });
 });

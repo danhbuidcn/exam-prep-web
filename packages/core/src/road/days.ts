@@ -10,8 +10,9 @@ export type DayItemKind =
 export type DayTier = "pre" | "foundation" | "format" | "precision";
 export type CurriculumItem = { kind: DayItemKind; ref: string | string[]; minutes: number; required: boolean; title_vi: string; review?: string[] };
 export type CurriculumDay = { day: number; tier: DayTier; unit: number; step: number; title_vi: string; goal_vi: string; items: CurriculumItem[] };
-export type CurriculumUnit = { unit: number; tier: DayTier; topic: string; topic_vi: string; first_day: number; last_day: number };
-export type Curriculum = { days_total: number; tiers: { code: DayTier; name_vi: string }[]; units: CurriculumUnit[]; days: CurriculumDay[] };
+export type CurriculumUnit = { unit: number; tier: DayTier; topic: string; topic_vi: string; focus_vi: string; first_day: number; last_day: number };
+export type CurriculumMilestone = { m: number; band: number; unit: number; day: number };
+export type Curriculum = { days_total: number; tiers: { code: DayTier; name_vi: string }[]; milestones: CurriculumMilestone[]; units: CurriculumUnit[]; days: CurriculumDay[] };
 
 export const curriculum = curriculumJson as unknown as Curriculum;
 export const ROAD_TOTAL_DAYS = curriculum.days_total;
@@ -45,7 +46,7 @@ export const startDayForBand = (band: number | null): number => curriculum.units
 /** Where finished items stand: item key → local day it was finished on (`YYYY-MM-DD`). */
 export type DoneOn = ReadonlyMap<string, string>;
 
-const dayOf = (day: number): CurriculumDay | null => curriculum.days[day - 1] ?? null;
+export const dayOf = (day: number): CurriculumDay | null => curriculum.days[day - 1] ?? null;
 
 export function requiredDone(day: CurriculumDay, doneOn: DoneOn): boolean {
   return day.items.every((item, i) => !item.required || doneOn.has(dayItemKey(day.day, i)));
@@ -103,7 +104,7 @@ export type TodayPlan = {
 
 const CHECKS = new Set<DayItemKind>(["weekly_check", "foundation_check", "milestone_check", "grammar_check"]);
 const REVIEWS = new Set<DayItemKind>(["vocab_review", "mistake_log"]);
-const plainTitle = (title: string) => title.replace(/^Ngày \d+ · /, "");
+export const plainTitle = (title: string) => title.replace(/^Ngày \d+ · /, "");
 
 export function dotOf(day: number, current: number, startDay: number, reached: boolean): DayDot {
   if (day < startDay) return "skipped";

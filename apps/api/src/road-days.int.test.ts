@@ -52,4 +52,18 @@ describe.skipIf(!hasSupabase)("Q11 road by day endpoints", () => {
     expect(days.weeks[0].days[0].state).toBe("current");
     expect(days.weeks[0].days[1].state).toBe("locked");
   });
+
+  it("draws the map: one unit's days, other units on request, bad units are 400", async () => {
+    const map = await json(await call("GET", "/ielts/road/map"));
+    expect(map).toMatchObject({ current: 1, unit: 1, currentUnit: 1, total: 364, finished: false });
+    expect(map.units).toHaveLength(36);
+    expect(map.days).toHaveLength(10);
+    expect(map.days[0]).toMatchObject({ day: 1, state: "current", reached: true });
+    expect(map.days[1].state).toBe("locked");
+    const other = await json(await call("GET", "/ielts/road/map?unit=14"));
+    expect(other).toMatchObject({ unit: 14, currentUnit: 1 });
+    expect(other.days.at(-1)).toMatchObject({ day: 141, kind: "milestone", milestone: 1 });
+    expect((await call("GET", "/ielts/road/map?unit=37")).status).toBe(400);
+    expect((await call("GET", "/ielts/road/map?unit=x")).status).toBe(400);
+  });
 });

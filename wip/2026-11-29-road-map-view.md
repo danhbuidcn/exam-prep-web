@@ -28,6 +28,7 @@ Owner (2026-11-29): "Road map đâu? Tôi nhớ mockup trước đó có road ch
 ### Plan
 - [x] Đọc F11, `road.js`/`road.css`, code web Q6/Q11; ghi quyết định về bố cục "bản đồ + Hôm nay" vào Kết quả
 - [x] Mockup: đưa bản đồ F11 về làm màn Lộ trình mặc định, nối với `data/road.js` (curriculum ngày); thêm Hôm nay làm lối tắt; sửa `road.md`; mọi trạng thái (ngày đầu, đang làm dở, xong, ngày kiểm tra/ôn, xem trước chặng sau, ngày khoá); ảnh + kiểm tra xanh
+- [x] Core + API: `roadMap` (packages/core/src/road/day-map.ts), `readRoadMap`, `GET /ielts/road/map?unit=` + test (core 13, API 6 xanh)
 - [ ] Code web khớp mockup, tái dùng component hiện có; chuyển hướng đường dẫn cũ; test + e2e (mở bản đồ, bấm bước hiện tại, làm 1 mục, sang ngày mai, bước kế sáng) + ảnh
 - [ ] push
 ## Kết quả

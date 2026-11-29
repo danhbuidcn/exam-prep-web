@@ -1,6 +1,6 @@
 // F11: the learning road and its milestone checks. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
-import { isDayItemKey, markDayItemDone, markRoadItemDone, readRoadDays, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic } from "@exam-prep/core";
+import { isDayItemKey, markDayItemDone, markRoadItemDone, readRoadDays, readRoadMap, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic } from "@exam-prep/core";
 import type { Env } from "./auth";
 import { ApiError } from "./errors";
 
@@ -17,6 +17,13 @@ export function mountRoad(app: Hono<Env>) {
   // Q11: the 0 -> 7.0 road by day.
   app.get("/ielts/road/today", async (c) => c.json(await readRoadToday(c.get("user"))));
   app.get("/ielts/road/days", async (c) => c.json(await readRoadDays(c.get("user"))));
+  // Q20b: the map (F11) draws one unit's days at a time: ?unit=1..36 (default: the current unit).
+  app.get("/ielts/road/map", async (c) => {
+    const raw = c.req.query("unit");
+    const unit = raw == null ? null : Number(raw);
+    if (unit != null && (!Number.isInteger(unit) || unit < 1 || unit > 36)) throw new ApiError("validation_error", "Unit must be a whole number from 1 to 36");
+    return c.json(await readRoadMap(c.get("user"), unit));
+  });
 
   app.get("/ielts/road", async (c) => c.json(await readRoad(c.get("user"))));
 

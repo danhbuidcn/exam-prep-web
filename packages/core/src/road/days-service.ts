@@ -5,6 +5,7 @@ import { readPlanProfile } from "../plan/data";
 import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../user-context";
 import { MAIN_QUESTION_TYPES } from "./curriculum";
+import { roadMap, type RoadMapData } from "./day-map";
 import { curriculum, currentDay, dayItemKey, parseDayItemKey, roadDays, startDayForBand, todayPlan, type DoneOn, type RoadDays, type TodayPlan } from "./days";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./hrefs";
 
@@ -101,6 +102,12 @@ export async function readRoadToday(ctx: UserContext): Promise<TodayView> {
 export async function readRoadDays(ctx: UserContext): Promise<RoadDays> {
   const state = await loadDays(ctx);
   return roadDays({ startDay: state.startDay, doneOn: state.doneOn, today: state.today });
+}
+
+/** Q20b: the road map; `unit` picks the unit whose days are drawn (default: the current one). */
+export async function readRoadMap(ctx: UserContext, unit: number | null): Promise<RoadMapData> {
+  const state = await loadDays(ctx);
+  return roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, doneDays: state.doneDays, unit });
 }
 
 export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number };
