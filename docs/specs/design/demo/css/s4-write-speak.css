@@ -187,7 +187,7 @@ button.lnk.s4-lnk, .s4-page button.lnk { min-height:36px; display:inline-flex; a
 /* Viết lại, Impromptu, Nhận xét */
 .s4-rwc { padding:16px; display:grid; gap:10px; margin-top:4px; }
 .s4-orig { padding:10px 12px; border-radius:10px; background:color-mix(in srgb,var(--destructive) 8%,var(--card)); }
-.s4-rwt { width:100%; min-height:64px; padding:10px 12px; font:inherit; line-height:22px; border:1px solid var(--input); border-radius:12px; background:var(--card); color:var(--foreground); resize:vertical; }
+.s4-rwt { width:100%; min-height:64px; padding:10px 12px; font:inherit; line-height:22px; border:1px solid var(--input); border-radius:12px; background:var(--card); color:var(--foreground); resize:vertical; field-sizing:content; }
 .s4-rwt:focus-visible { outline:2px solid var(--primary); outline-offset:1px; }
 .s4-rwa { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .s4-rwr { padding:12px; border-radius:12px; background:var(--muted); display:grid; gap:8px; }

@@ -789,12 +789,12 @@
   function impSave(o) { store().set('imp', o); }
   function impPool(part) { var p = u.imp, a = part === 2 ? IM.p2 : IM.p13, cats = part === 2 ? CAT2 : CAT13; return a.filter(function (x) { return p.cat === 'all' || x.cat === cats[+p.cat]; }); }
   function impTopic(part) { var p = u.imp, all = part === 2 ? IM.p2 : IM.p13; return all.filter(function (x) { return x.topic === p.topic || x.title === p.topic; })[0] || impPool(part)[0] || all[0]; }
-  function impSwitch(on, act) { return '<button type="button" role="switch" aria-checked="' + !!on + '" class="sw' + (on ? ' on' : '') + '" data-act="' + act + '"><i></i></button>'; }
+  function impSwitch(on, act, label) { return '<button type="button" role="switch" aria-label="' + label + '" aria-checked="' + !!on + '" class="sw' + (on ? ' on' : '') + '" data-act="' + act + '"><i></i></button>'; }
   function impTools(S) {
     var row = function (label, ctl) { return '<div class="s4-set"><span>' + label + '</span>' + ctl + '</div>'; };
-    return '<b>Cài đặt Impromptu</b>' + row('Âm thanh khi quay', impSwitch(S.sound, 's4:imp-sound')) +
+    return '<b>Cài đặt Impromptu</b>' + row('Âm thanh khi quay', impSwitch(S.sound, 's4:imp-sound', 'Âm thanh khi quay')) +
       '<div class="s4-set col"><span>Chuẩn bị Part 2</span>' + UI.seg([['0', 'Tắt'], ['30', '30 giây'], ['60', '1 phút']], String(S.prep), 's4:imp-prep') + '</div>' +
-      row('Nhận xét tiếng Việt', impSwitch(S.vi, 's4:imp-vi')) + row('Hiện gợi ý ngay', impSwitch(S.hint, 's4:imp-shint')) + '<p class="hint">Lưu trên máy này.</p>';
+      row('Nhận xét tiếng Việt', impSwitch(S.vi, 's4:imp-vi', 'Nhận xét tiếng Việt')) + row('Hiện gợi ý ngay', impSwitch(S.hint, 's4:imp-shint', 'Hiện gợi ý ngay')) + '<p class="hint">Lưu trên máy này.</p>';
   }
   function impFrame(o, q) {
     var S = impSets();

@@ -287,7 +287,7 @@ textarea.s6-lta { min-height:88px; }
 .s6-tt small { font-size:12px; line-height:16px; color:var(--muted-fg); }
 .s6-toolbody { display:flex; flex-direction:column; gap:16px; max-width:760px; }
 .s6-tpg .ptitle h1 { font-size:24px; }
-textarea.inp.s6-essay { min-height:220px; }
+textarea.inp.s6-essay { min-height:220px; field-sizing:content; }
 .s6-wcrow { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .s6-wc { font-weight:600; font-variant-numeric:tabular-nums; }
 .s6-wc.low { color:var(--warning); }
