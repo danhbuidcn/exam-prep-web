@@ -15,8 +15,8 @@ Phụ thuộc: việc trước trong docs/queue.md
 - Nạp PROD: sao lưu DB trước, `seed.mjs` các phần mới, `db push --dry-run` nếu có migration, `deploy.sh`; kiểm PROD. Được deploy (owner đã cho phép).
 
 ### Plan
-- [ ] Liệt kê cấp từ vựng + chủ đề ngữ pháp chưa có nội dung
-- [ ] Viết nội dung, validate, seed local
-- [ ] Bỏ nhánh "Sắp có" trong UI; test + e2e xanh
+- [x] Liệt kê cấp từ vựng (vocab: chỉ còn khoá i18n chết `vocab.levelSoon`; ngữ pháp: 16 chủ đề developing/advanced chưa có bài) + chủ đề ngữ pháp chưa có nội dung
+- [x] Viết nội dung (16 bài × 27 câu, 1 bài/chủ đề), validate, seed local
+- [x] Bỏ nhánh "Sắp có" trong UI; test + e2e xanh
 - [ ] Sao lưu + seed PROD (gốc từ Q23, phát âm Q24, phần này), deploy, kiểm PROD, đếm khớp; push
 ## Kết quả
