@@ -1,0 +1,328 @@
+{
+  "slug": "academic-passive",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Passive in academic writing",
+      "name_vi": "Câu bị động trong văn bản học thuật",
+      "focus": "Dùng bị động khách quan, cấu trúc It is said/believed that… và chủ ngữ giả để viết Task 1 và Task 2 trang trọng.",
+      "content_vi": "## A. Khi nào dùng bị động\nDùng bị động khi **người làm không quan trọng** hoặc muốn nhấn mạnh kết quả; thường gặp khi mô tả quy trình, số liệu và nghiên cứu. Cấu trúc: **be + V3** (+ by + người làm nếu cần).\n\nVí dụ IELTS: *The data were collected over five years.* / *Plastic is recycled and then reused.*\n\n| Thì | Bị động |\n|---|---|\n| hiện tại đơn | is/are + V3 |\n| quá khứ đơn | was/were + V3 |\n| hiện tại hoàn thành | has/have been + V3 |\n| will | will be + V3 |\n\n**Không nói:** ✗ The experiment was conduct in 2020. → ✓ The experiment was conducted in 2020.\n\n**Vì sao:** Bị động luôn dùng V3.\n\n## B. Cấu trúc báo cáo ý kiến\n**It is believed/said/argued that…** và **S + is said/thought/believed to + V** giúp nêu quan điểm khách quan, tránh \"I think\".\n\nVí dụ IELTS: *It is widely believed that technology improves education.* / *Obesity is considered to be a major problem.*\n\n| Cấu trúc | Ví dụ |\n|---|---|\n| It is said that + clause | It is said that exercise helps. |\n| S is said to + V | Exercise is said to help. |\n| S is expected to + V | Prices are expected to rise. |\n\n**Không nói:** ✗ It is believed that technology to improve education. → ✓ It is believed that technology improves education.\n\n**Vì sao:** Sau \"that\" là một mệnh đề đầy đủ.\n\n**Mẹo lấy band:** Dùng bị động để viết mô tả quy trình Task 1 (The water is filtered, then it is stored…).",
+      "content_en": "## A. When to use the passive\nUse the passive when **the doer is unimportant** or you stress the result; typical in processes, data and research. Structure: **be + V3** (+ by + doer if needed).\n\nIELTS example: *The data were collected over five years.* / *Plastic is recycled and then reused.*\n\n| Tense | Passive |\n|---|---|\n| present simple | is/are + V3 |\n| past simple | was/were + V3 |\n| present perfect | has/have been + V3 |\n| will | will be + V3 |\n\n**Don't say:** ✗ The experiment was conduct in 2020. → ✓ The experiment was conducted in 2020.\n\n**Why:** The passive always uses V3.\n\n## B. Reporting structures\n**It is believed/said/argued that…** and **S + is said/thought/believed to + V** give an objective view and avoid \"I think\".\n\nIELTS example: *It is widely believed that technology improves education.* / *Obesity is considered to be a major problem.*\n\n| Structure | Example |\n|---|---|\n| It is said that + clause | It is said that exercise helps. |\n| S is said to + V | Exercise is said to help. |\n| S is expected to + V | Prices are expected to rise. |\n\n**Don't say:** ✗ It is believed that technology to improve education. → ✓ It is believed that technology improves education.\n\n**Why:** After \"that\" we need a full clause.\n\n**Band tip:** Use the passive for Task 1 process descriptions (The water is filtered, then it is stored…).",
+      "high_band_examples": [
+        "It is widely believed that early education shapes a child's future.",
+        "The survey was conducted among 500 university students.",
+        "Fossil fuels are expected to be replaced by renewable energy within decades.",
+        "The waste is sorted, and the plastic is then recycled."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "The bridge ___ in 2015.",
+          "options": [
+            "was built",
+            "built",
+            "is built",
+            "has build"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Quá khứ bị động → was + V3.",
+          "explanation_en": "Past passive → was + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "English ___ in many countries.",
+          "options": [
+            "speaks",
+            "is speak",
+            "spoken",
+            "is spoken"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Hiện tại bị động.",
+          "explanation_en": "Present passive."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The data ___ yet.",
+          "options": [
+            "did not analyse",
+            "are not analysing",
+            "have not been analysed",
+            "have not analysed"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Hiện tại hoàn thành bị động.",
+          "explanation_en": "Present perfect passive."
+        },
+        {
+          "type": "recognition",
+          "prompt": "A new hospital ___ next year.",
+          "options": [
+            "will build",
+            "will be built",
+            "is building",
+            "builds"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Tương lai bị động.",
+          "explanation_en": "Future passive."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It ___ that exercise improves memory.",
+          "options": [
+            "is believed",
+            "believes",
+            "is believing",
+            "believed"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "It is believed that…",
+          "explanation_en": "It is believed that…"
+        },
+        {
+          "type": "recognition",
+          "prompt": "The company ___ to open ten new offices.",
+          "options": [
+            "expects",
+            "expecting",
+            "is expecting",
+            "is expected"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Is expected to + V.",
+          "explanation_en": "Is expected to + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Rice ___ in Vietnam.",
+          "options": [
+            "grows by",
+            "is growing",
+            "is grown",
+            "grow"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Bị động hiện tại.",
+          "explanation_en": "Present passive."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The results ___ by the committee last week.",
+          "options": [
+            "announced",
+            "were announced",
+            "are announced",
+            "was announce"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quá khứ bị động, số nhiều.",
+          "explanation_en": "Past passive, plural."
+        },
+        {
+          "type": "fill",
+          "prompt": "The letters ___ (send) yesterday.",
+          "answers": [
+            "were sent"
+          ],
+          "explanation_vi": "Quá khứ bị động số nhiều.",
+          "explanation_en": "Past passive, plural."
+        },
+        {
+          "type": "fill",
+          "prompt": "English ___ (teach) in all schools.",
+          "answers": [
+            "is taught"
+          ],
+          "explanation_vi": "Hiện tại bị động.",
+          "explanation_en": "Present passive."
+        },
+        {
+          "type": "fill",
+          "prompt": "The project ___ (complete) by next month.",
+          "answers": [
+            "will be completed"
+          ],
+          "explanation_vi": "Tương lai bị động.",
+          "explanation_en": "Future passive."
+        },
+        {
+          "type": "fill",
+          "prompt": "It is ___ (say) that the economy is improving.",
+          "answers": [
+            "said"
+          ],
+          "explanation_vi": "It is said that…",
+          "explanation_en": "It is said that…"
+        },
+        {
+          "type": "fill",
+          "prompt": "Several problems ___ (identify) in the report.",
+          "answers": [
+            "were identified",
+            "have been identified"
+          ],
+          "explanation_vi": "Bị động số nhiều.",
+          "explanation_en": "Plural passive."
+        },
+        {
+          "type": "fill",
+          "prompt": "The product ___ (design) by a local team.",
+          "answers": [
+            "was designed",
+            "is designed"
+          ],
+          "explanation_vi": "Bị động + by.",
+          "explanation_en": "Passive + by."
+        },
+        {
+          "type": "fill",
+          "prompt": "Housing prices are ___ (expect) to rise.",
+          "answers": [
+            "expected"
+          ],
+          "explanation_vi": "Be expected to.",
+          "explanation_en": "Be expected to."
+        },
+        {
+          "type": "correct",
+          "prompt": "The report was write by an expert.",
+          "answers": [
+            "The report was written by an expert."
+          ],
+          "explanation_vi": "Bị động dùng V3.",
+          "explanation_en": "The passive uses V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "The results is shown in Table 1.",
+          "answers": [
+            "The results are shown in Table 1."
+          ],
+          "explanation_vi": "Chủ ngữ số nhiều → are.",
+          "explanation_en": "Plural subject → are."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many trees were cut down by people yesterday to build the road.",
+          "already_correct": true,
+          "answers": [
+            "Many trees were cut down by people yesterday to build the road."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "It is believed that technology to improve learning.",
+          "answers": [
+            "It is believed that technology improves learning."
+          ],
+          "explanation_vi": "Sau that cần mệnh đề đủ.",
+          "explanation_en": "A full clause after that."
+        },
+        {
+          "type": "correct",
+          "prompt": "The survey has conducted last year.",
+          "answers": [
+            "The survey was conducted last year."
+          ],
+          "explanation_vi": "Last year → quá khứ đơn bị động.",
+          "explanation_en": "Last year → past simple passive."
+        },
+        {
+          "type": "correct",
+          "prompt": "A new law will pass next month.",
+          "answers": [
+            "A new law will be passed next month."
+          ],
+          "explanation_vi": "Will be + V3.",
+          "explanation_en": "Will be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Scientists collected the data. (→ bị động)",
+          "answers": [
+            "The data were collected by scientists.",
+            "The data was collected by scientists."
+          ],
+          "explanation_vi": "Bị động.",
+          "explanation_en": "Passive."
+        },
+        {
+          "type": "transform",
+          "prompt": "People believe that cats are independent. (→ It is believed that…)",
+          "answers": [
+            "It is believed that cats are independent."
+          ],
+          "explanation_vi": "It is believed that…",
+          "explanation_en": "It is believed that…"
+        },
+        {
+          "type": "transform",
+          "prompt": "They will build a new airport. (→ bị động)",
+          "answers": [
+            "A new airport will be built."
+          ],
+          "explanation_vi": "Will be + V3.",
+          "explanation_en": "Will be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Experts say that the climate is changing. (→ dùng is said to)",
+          "answers": [
+            "The climate is said to be changing."
+          ],
+          "explanation_vi": "Is said to be + V-ing.",
+          "explanation_en": "Is said to be + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "The company has launched a new product. (→ bị động)",
+          "answers": [
+            "A new product has been launched by the company.",
+            "A new product has been launched."
+          ],
+          "explanation_vi": "Has been + V3.",
+          "explanation_en": "Has been + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "Farmers grow rice here. (→ bị động)",
+          "answers": [
+            "Rice is grown here by farmers.",
+            "Rice is grown here."
+          ],
+          "explanation_vi": "Is grown.",
+          "explanation_en": "Is grown."
+        }
+      ],
+      "check": {
+        "prompt": "The questionnaires ___ to 200 students last month.",
+        "options": [
+          "sent",
+          "are sending",
+          "were sent",
+          "have send"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

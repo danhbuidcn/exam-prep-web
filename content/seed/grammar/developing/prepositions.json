@@ -137,7 +137,7 @@
         },
         {
           "type": "fill",
-          "prompt": "We are waiting ___ (for) the bus.",
+          "prompt": "We are waiting ___ (điền từ thích hợp) the bus.",
           "answers": [
             "for"
           ],
@@ -146,7 +146,7 @@
         },
         {
           "type": "fill",
-          "prompt": "She is married ___ (to) a doctor.",
+          "prompt": "She is married ___ (điền từ thích hợp) a doctor.",
           "answers": [
             "to"
           ],
@@ -155,7 +155,7 @@
         },
         {
           "type": "fill",
-          "prompt": "The demand ___ (for) electric cars is growing.",
+          "prompt": "The demand ___ (điền từ thích hợp) electric cars is growing.",
           "answers": [
             "for"
           ],
@@ -164,7 +164,7 @@
         },
         {
           "type": "fill",
-          "prompt": "The number rose ___ (from) 20 to 50.",
+          "prompt": "The number rose ___ (điền từ thích hợp) 20 to 50.",
           "answers": [
             "from"
           ],
@@ -173,7 +173,7 @@
         },
         {
           "type": "fill",
-          "prompt": "I am not familiar ___ (with) this software.",
+          "prompt": "I am not familiar ___ (điền từ thích hợp) this software.",
           "answers": [
             "with"
           ],
@@ -182,7 +182,7 @@
         },
         {
           "type": "fill",
-          "prompt": "He is responsible ___ (for) the project.",
+          "prompt": "He is responsible ___ (điền từ thích hợp) the project.",
           "answers": [
             "for"
           ],
@@ -191,7 +191,7 @@
         },
         {
           "type": "fill",
-          "prompt": "Smoking has a bad effect ___ (on) health.",
+          "prompt": "Smoking has a bad effect ___ (điền từ thích hợp) health.",
           "answers": [
             "on"
           ],

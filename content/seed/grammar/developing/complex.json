@@ -1,0 +1,332 @@
+{
+  "slug": "complex",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Building complex sentences",
+      "name_vi": "Xây dựng câu phức",
+      "focus": "Nối mệnh đề bằng liên từ phụ thuộc (because, although, if, when, so that) và tránh lỗi câu cụt, câu dính liền.",
+      "content_vi": "## A. Mệnh đề chính và mệnh đề phụ\nCâu phức = mệnh đề chính + ít nhất một mệnh đề phụ (**because, although, if, when, while, since, so that, unless**). Mệnh đề phụ đứng đầu câu thì có dấu phẩy.\n\nVí dụ IELTS: *Although online learning is convenient, it lacks face-to-face interaction.* / *Cities grow because people seek jobs.*\n\n| Ý nghĩa | Liên từ |\n|---|---|\n| nguyên nhân | because, since, as |\n| nhượng bộ | although, even though, while |\n| điều kiện | if, unless, provided that |\n| mục đích | so that, in order that |\n\n**Không nói:** ✗ Although it was expensive, but I bought it. → ✓ Although it was expensive, I bought it.\n\n**Vì sao:** Không dùng although và but trong cùng một câu.\n\n## B. Lỗi câu cụt và câu dính liền\nMệnh đề phụ đứng một mình là **câu cụt**. Hai mệnh đề chính nối chỉ bằng dấu phẩy là **câu dính liền**; sửa bằng liên từ, dấu chấm hoặc chấm phẩy.\n\nVí dụ IELTS: *Because pollution is rising, governments must act.* (không viết: *Because pollution is rising.*)\n\n| Lỗi | Sửa |\n|---|---|\n| Because it rained. | Because it rained, we stayed in. |\n| It rained, we stayed in. | It rained, so we stayed in. |\n\n**Không nói:** ✗ The test was hard, many students failed. → ✓ The test was hard, so many students failed.\n\n**Vì sao:** Hai mệnh đề độc lập cần liên từ hoặc dấu chấm.\n\n**Mẹo lấy band:** Mỗi đoạn Task 2 nên có ít nhất 2–3 câu phức với liên từ khác nhau.",
+      "content_en": "## A. Main and subordinate clauses\nA complex sentence = a main clause + at least one subordinate clause (**because, although, if, when, while, since, so that, unless**). A subordinate clause at the start takes a comma.\n\nIELTS example: *Although online learning is convenient, it lacks face-to-face interaction.* / *Cities grow because people seek jobs.*\n\n| Meaning | Conjunction |\n|---|---|\n| reason | because, since, as |\n| concession | although, even though, while |\n| condition | if, unless, provided that |\n| purpose | so that, in order that |\n\n**Don't say:** ✗ Although it was expensive, but I bought it. → ✓ Although it was expensive, I bought it.\n\n**Why:** Don't use although and but in the same sentence.\n\n## B. Fragments and run-ons\nA subordinate clause alone is a **fragment**. Two main clauses joined only by a comma form a **run-on**; fix with a conjunction, a full stop or a semicolon.\n\nIELTS example: *Because pollution is rising, governments must act.* (not: *Because pollution is rising.*)\n\n| Error | Fix |\n|---|---|\n| Because it rained. | Because it rained, we stayed in. |\n| It rained, we stayed in. | It rained, so we stayed in. |\n\n**Don't say:** ✗ The test was hard, many students failed. → ✓ The test was hard, so many students failed.\n\n**Why:** Two independent clauses need a conjunction or a full stop.\n\n**Band tip:** Each Task 2 paragraph should contain 2–3 complex sentences with different conjunctions.",
+      "high_band_examples": [
+        "Although public transport is cheap, many commuters still prefer private cars.",
+        "Because the economy is slowing, companies are cutting back on recruitment.",
+        "If governments invested in rail, road congestion would fall.",
+        "While some people enjoy living in cities, others value the peace of the countryside."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "___ it was raining, we played football.",
+          "options": [
+            "Because",
+            "So",
+            "Despite",
+            "Although"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Nhượng bộ → although.",
+          "explanation_en": "Concession → although."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I stayed at home ___ I was ill.",
+          "options": [
+            "although",
+            "so that",
+            "because",
+            "unless"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Nguyên nhân → because.",
+          "explanation_en": "Reason → because."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Take an umbrella ___ it rains.",
+          "options": [
+            "although",
+            "in case",
+            "so",
+            "despite"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Phòng khi → in case.",
+          "explanation_en": "Just in case → in case."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He studies hard ___ he can get a scholarship.",
+          "options": [
+            "so that",
+            "although",
+            "because of",
+            "unless"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Mục đích → so that.",
+          "explanation_en": "Purpose → so that."
+        },
+        {
+          "type": "recognition",
+          "prompt": "You will not pass ___ you revise.",
+          "options": [
+            "if",
+            "because",
+            "while",
+            "unless"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Unless = if not.",
+          "explanation_en": "Unless = if not."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ I finished the report, I went home.",
+          "options": [
+            "Although",
+            "Unless",
+            "After",
+            "Despite"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Trình tự thời gian → after.",
+          "explanation_en": "Time sequence → after."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The road was closed, ___ we took a different route.",
+          "options": [
+            "because",
+            "so",
+            "although",
+            "unless"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Kết quả → so.",
+          "explanation_en": "Result → so."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Prices rose ___ demand increased.",
+          "options": [
+            "because",
+            "although",
+            "despite",
+            "so that"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Nguyên nhân → because.",
+          "explanation_en": "Reason → because."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) the exam was difficult, most students passed.",
+          "answers": [
+            "Although",
+            "Even though"
+          ],
+          "explanation_vi": "Nhượng bộ.",
+          "explanation_en": "Concession."
+        },
+        {
+          "type": "fill",
+          "prompt": "I took a taxi ___ (điền từ thích hợp) I wouldn't be late.",
+          "answers": [
+            "so that",
+            "in order that"
+          ],
+          "explanation_vi": "Mục đích.",
+          "explanation_en": "Purpose."
+        },
+        {
+          "type": "fill",
+          "prompt": "We will cancel the trip ___ (điền từ thích hợp) the weather improves.",
+          "answers": [
+            "unless"
+          ],
+          "explanation_vi": "Unless = if not.",
+          "explanation_en": "Unless = if not."
+        },
+        {
+          "type": "fill",
+          "prompt": "She smiled ___ (điền từ thích hợp) she was talking.",
+          "answers": [
+            "while",
+            "as"
+          ],
+          "explanation_vi": "Hai việc cùng lúc.",
+          "explanation_en": "Two simultaneous actions."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) he was tired, he went to bed early.",
+          "answers": [
+            "Since",
+            "As",
+            "Because"
+          ],
+          "explanation_vi": "Nguyên nhân.",
+          "explanation_en": "Reason."
+        },
+        {
+          "type": "fill",
+          "prompt": "He kept working ___ (điền từ thích hợp) he was ill.",
+          "answers": [
+            "even though",
+            "although"
+          ],
+          "explanation_vi": "Nhượng bộ.",
+          "explanation_en": "Concession."
+        },
+        {
+          "type": "fill",
+          "prompt": "I will call you ___ (điền từ thích hợp) I arrive.",
+          "answers": [
+            "when",
+            "as soon as"
+          ],
+          "explanation_vi": "Mệnh đề thời gian.",
+          "explanation_en": "Time clause."
+        },
+        {
+          "type": "correct",
+          "prompt": "Although it was cold, but we went out.",
+          "answers": [
+            "Although it was cold, we went out."
+          ],
+          "explanation_vi": "Không dùng although và but.",
+          "explanation_en": "Don't use although and but together."
+        },
+        {
+          "type": "correct",
+          "prompt": "Because I was late.",
+          "answers": [
+            "Because I was late, I missed the bus."
+          ],
+          "explanation_vi": "Mệnh đề phụ không đứng một mình.",
+          "explanation_en": "A subordinate clause can't stand alone."
+        },
+        {
+          "type": "correct",
+          "prompt": "The test was hard, many students failed.",
+          "answers": [
+            "The test was hard, so many students failed."
+          ],
+          "explanation_vi": "Hai mệnh đề cần liên từ.",
+          "explanation_en": "Two clauses need a conjunction."
+        },
+        {
+          "type": "correct",
+          "prompt": "He studied hard because he wanted to pass, so he succeeded.",
+          "already_correct": true,
+          "answers": [
+            "He studied hard because he wanted to pass, so he succeeded."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Unless you don't study, you will fail.",
+          "answers": [
+            "Unless you study, you will fail."
+          ],
+          "explanation_vi": "Unless đã mang nghĩa phủ định.",
+          "explanation_en": "Unless is already negative."
+        },
+        {
+          "type": "correct",
+          "prompt": "I went home early, because I felt ill, and, I slept.",
+          "answers": [
+            "I went home early because I felt ill, and I slept."
+          ],
+          "explanation_vi": "Bỏ dấu phẩy thừa.",
+          "explanation_en": "Remove the extra commas."
+        },
+        {
+          "type": "transform",
+          "prompt": "It was raining. We played outside. (→ dùng although)",
+          "answers": [
+            "Although it was raining, we played outside.",
+            "We played outside although it was raining."
+          ],
+          "explanation_vi": "Although + mệnh đề.",
+          "explanation_en": "Although + clause."
+        },
+        {
+          "type": "transform",
+          "prompt": "He worked hard. He wanted a promotion. (→ dùng because)",
+          "answers": [
+            "He worked hard because he wanted a promotion."
+          ],
+          "explanation_vi": "Because + nguyên nhân.",
+          "explanation_en": "Because + reason."
+        },
+        {
+          "type": "transform",
+          "prompt": "Study hard. You won't pass. (→ dùng unless)",
+          "answers": [
+            "You won't pass unless you study hard."
+          ],
+          "explanation_vi": "Unless.",
+          "explanation_en": "Unless."
+        },
+        {
+          "type": "transform",
+          "prompt": "I saved money. I could buy a laptop. (→ dùng so that)",
+          "answers": [
+            "I saved money so that I could buy a laptop."
+          ],
+          "explanation_vi": "So that.",
+          "explanation_en": "So that."
+        },
+        {
+          "type": "transform",
+          "prompt": "She finished work. She went home. (→ dùng after)",
+          "answers": [
+            "After she finished work, she went home.",
+            "She went home after she finished work."
+          ],
+          "explanation_vi": "After + mệnh đề.",
+          "explanation_en": "After + clause."
+        },
+        {
+          "type": "transform",
+          "prompt": "The bus was late. I missed the lecture. (→ dùng so)",
+          "answers": [
+            "The bus was late, so I missed the lecture."
+          ],
+          "explanation_vi": "So + kết quả.",
+          "explanation_en": "So + result."
+        }
+      ],
+      "check": {
+        "prompt": "___ the weather was bad, the match went ahead.",
+        "options": [
+          "Because",
+          "So",
+          "Although",
+          "Unless"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

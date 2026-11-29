@@ -1,0 +1,326 @@
+{
+  "slug": "cond-adv",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Mixed and inverted conditionals",
+      "name_vi": "Điều kiện hỗn hợp và đảo ngữ",
+      "focus": "Dùng câu điều kiện hỗn hợp, đảo ngữ (Were…, Had…, Should…) và các liên từ thay thế if để viết Task 2 band 7+.",
+      "content_vi": "## A. Điều kiện hỗn hợp\nTrộn loại 2 và 3: điều kiện thuộc một thời, kết quả thuộc thời khác.\n\nVí dụ IELTS: *If I had studied harder, I would have a better job now.* / *If she were more careful, she wouldn't have made that mistake.*\n\n| Loại | Mệnh đề if | Mệnh đề chính |\n|---|---|---|\n| quá khứ → hiện tại | had + V3 | would + V |\n| hiện tại → quá khứ | were / V2 | would have + V3 |\n\n**Không nói:** ✗ If I would have known, I would have helped. → ✓ If I had known, I would have helped.\n\n**Vì sao:** Không dùng would trong mệnh đề if.\n\n## B. Đảo ngữ và liên từ thay thế\nBỏ if, đảo trợ động từ lên đầu: **Were + S**, **Had + S + V3**, **Should + S + V**. Còn có **provided/providing (that), as long as, on condition that, otherwise**.\n\nVí dụ IELTS: *Had governments acted earlier, the damage would have been smaller.* / *Were public transport free, fewer people would drive.*\n\n| Gốc | Đảo ngữ |\n|---|---|\n| If it were … | Were it … |\n| If I had known … | Had I known … |\n| If you should need … | Should you need … |\n\n**Không nói:** ✗ Had I would known, I would have called. → ✓ Had I known, I would have called.\n\n**Vì sao:** Đảo ngữ thay thế \"if\", không thêm would.\n\n**Mẹo lấy band:** Một câu đảo ngữ điều kiện đúng trong Task 2 gây ấn tượng mạnh về range; đừng dùng quá hai lần.",
+      "content_en": "## A. Mixed conditionals\nMix types 2 and 3: the condition and the result belong to different times.\n\nIELTS example: *If I had studied harder, I would have a better job now.* / *If she were more careful, she wouldn't have made that mistake.*\n\n| Type | If clause | Main clause |\n|---|---|---|\n| past → present | had + V3 | would + V |\n| present → past | were / V2 | would have + V3 |\n\n**Don't say:** ✗ If I would have known, I would have helped. → ✓ If I had known, I would have helped.\n\n**Why:** No would in the if clause.\n\n## B. Inversion and other linkers\nDrop if and put the auxiliary first: **Were + S**, **Had + S + V3**, **Should + S + V**. Others: **provided/providing (that), as long as, on condition that, otherwise**.\n\nIELTS example: *Had governments acted earlier, the damage would have been smaller.* / *Were public transport free, fewer people would drive.*\n\n| Original | Inverted |\n|---|---|\n| If it were … | Were it … |\n| If I had known … | Had I known … |\n| If you should need … | Should you need … |\n\n**Don't say:** ✗ Had I would known, I would have called. → ✓ Had I known, I would have called.\n\n**Why:** Inversion replaces \"if\"; don't add would.\n\n**Band tip:** One correct inverted conditional in Task 2 shows strong range; don't use more than two.",
+      "high_band_examples": [
+        "Had governments invested earlier, the housing crisis would not be so severe today.",
+        "Were more people to cycle, air quality would improve significantly.",
+        "Should the trend continue, cities will need radical solutions.",
+        "Provided that taxes are fair, most citizens will accept them."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "If I ___ harder, I would have a better job now.",
+          "options": [
+            "had studied",
+            "studied",
+            "would study",
+            "have studied"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Quá khứ → hiện tại: had + V3.",
+          "explanation_en": "Past → present: had + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "If she ___ more careful, she wouldn't have made that error.",
+          "options": [
+            "is",
+            "would be",
+            "will be",
+            "were"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Hiện tại → quá khứ: were.",
+          "explanation_en": "Present → past: were."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ I known, I would have helped.",
+          "options": [
+            "If",
+            "Would",
+            "Had",
+            "Did"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Đảo ngữ: Had + S + V3.",
+          "explanation_en": "Inversion: Had + S + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ it not for the rain, we would have gone.",
+          "options": [
+            "Were",
+            "Had",
+            "Should",
+            "Did"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Had it not been for…",
+          "explanation_en": "Had it not been for…"
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you need help, call me.",
+          "options": [
+            "Should",
+            "Would",
+            "Had",
+            "Did"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Should + S + V.",
+          "explanation_en": "Should + S + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "You can borrow it ___ you return it tomorrow.",
+          "options": [
+            "unless",
+            "even if",
+            "although",
+            "as long as"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Điều kiện → as long as.",
+          "explanation_en": "Condition → as long as."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Work harder; ___, you will fail.",
+          "options": [
+            "although",
+            "moreover",
+            "otherwise",
+            "provided"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Otherwise = nếu không.",
+          "explanation_en": "Otherwise = if not."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ the government to raise taxes, prices would rise.",
+          "options": [
+            "Had",
+            "Were",
+            "Should",
+            "If were"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Were + S + to V.",
+          "explanation_en": "Were + S + to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "If I ___ (know) earlier, I would have joined.",
+          "answers": [
+            "had known"
+          ],
+          "explanation_vi": "Loại 3.",
+          "explanation_en": "Type 3."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) she left earlier, she would have caught the train.",
+          "answers": [
+            "Had"
+          ],
+          "explanation_vi": "Đảo ngữ loại 3.",
+          "explanation_en": "Type 3 inversion."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) I you, I would apply.",
+          "answers": [
+            "Were"
+          ],
+          "explanation_vi": "Đảo ngữ loại 2.",
+          "explanation_en": "Type 2 inversion."
+        },
+        {
+          "type": "fill",
+          "prompt": "If he ___ (work) harder then, he would be rich now.",
+          "answers": [
+            "had worked"
+          ],
+          "explanation_vi": "Hỗn hợp.",
+          "explanation_en": "Mixed."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) you have any questions, please ask.",
+          "answers": [
+            "Should"
+          ],
+          "explanation_vi": "Should + S + V.",
+          "explanation_en": "Should + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "You may go, ___ (điền từ thích hợp) that you finish your work.",
+          "answers": [
+            "provided",
+            "providing"
+          ],
+          "explanation_vi": "Provided that.",
+          "explanation_en": "Provided that."
+        },
+        {
+          "type": "fill",
+          "prompt": "If it ___ (be) not for his help, I would have failed.",
+          "answers": [
+            "had not been",
+            "hadn't been"
+          ],
+          "explanation_vi": "If it had not been for.",
+          "explanation_en": "If it had not been for."
+        },
+        {
+          "type": "correct",
+          "prompt": "If I would have known, I would have called.",
+          "answers": [
+            "If I had known, I would have called."
+          ],
+          "explanation_vi": "Không dùng would trong mệnh đề if.",
+          "explanation_en": "No would in the if clause."
+        },
+        {
+          "type": "correct",
+          "prompt": "Had I would known, I would have called.",
+          "answers": [
+            "Had I known, I would have called."
+          ],
+          "explanation_vi": "Đảo ngữ không thêm would.",
+          "explanation_en": "Inversion doesn't add would."
+        },
+        {
+          "type": "correct",
+          "prompt": "Were I to know, I will tell you.",
+          "answers": [
+            "Were I to know, I would tell you."
+          ],
+          "explanation_vi": "Loại 2 → would.",
+          "explanation_en": "Type 2 → would."
+        },
+        {
+          "type": "correct",
+          "prompt": "Should you need help, please call me.",
+          "already_correct": true,
+          "answers": [
+            "Should you need help, please call me."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "If I studied harder, I would passed.",
+          "answers": [
+            "If I had studied harder, I would have passed."
+          ],
+          "explanation_vi": "Loại 3.",
+          "explanation_en": "Type 3."
+        },
+        {
+          "type": "correct",
+          "prompt": "Unless you don't hurry, you will be late.",
+          "answers": [
+            "Unless you hurry, you will be late."
+          ],
+          "explanation_vi": "Unless đã phủ định.",
+          "explanation_en": "Unless is already negative."
+        },
+        {
+          "type": "transform",
+          "prompt": "If she had studied, she would have passed. (→ đảo ngữ)",
+          "answers": [
+            "Had she studied, she would have passed."
+          ],
+          "explanation_vi": "Bỏ if, đảo had.",
+          "explanation_en": "Drop if, invert had."
+        },
+        {
+          "type": "transform",
+          "prompt": "If I were rich, I would travel. (→ đảo ngữ)",
+          "answers": [
+            "Were I rich, I would travel."
+          ],
+          "explanation_vi": "Bỏ if, đảo were.",
+          "explanation_en": "Drop if, invert were."
+        },
+        {
+          "type": "transform",
+          "prompt": "If you need help, call us. (→ đảo ngữ với should)",
+          "answers": [
+            "Should you need help, call us."
+          ],
+          "explanation_vi": "Should + S + V.",
+          "explanation_en": "Should + S + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "I didn't study, so I don't have a degree now. (→ hỗn hợp)",
+          "answers": [
+            "If I had studied, I would have a degree now."
+          ],
+          "explanation_vi": "Quá khứ → hiện tại.",
+          "explanation_en": "Past → present."
+        },
+        {
+          "type": "transform",
+          "prompt": "You can go if you promise to be quiet. (→ dùng as long as)",
+          "answers": [
+            "You can go as long as you promise to be quiet."
+          ],
+          "explanation_vi": "As long as.",
+          "explanation_en": "As long as."
+        },
+        {
+          "type": "transform",
+          "prompt": "Hurry up or you will miss the train. (→ dùng otherwise)",
+          "answers": [
+            "Hurry up; otherwise, you will miss the train.",
+            "Hurry up, otherwise you will miss the train."
+          ],
+          "explanation_vi": "Otherwise.",
+          "explanation_en": "Otherwise."
+        }
+      ],
+      "check": {
+        "prompt": "___ the plan been approved earlier, the bridge would be open now.",
+        "options": [
+          "Were",
+          "Should",
+          "Had",
+          "If had"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

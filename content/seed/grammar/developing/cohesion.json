@@ -1,0 +1,340 @@
+{
+  "slug": "cohesion",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Linking words and reference",
+      "name_vi": "Từ nối và từ thay thế",
+      "focus": "Dùng từ nối (firstly, moreover, therefore) và từ thay thế (this, these, they) để bài Writing mạch lạc, không lặp từ.",
+      "content_vi": "## A. Từ nối giữa các ý\nTừ nối cho người đọc biết quan hệ giữa các ý: **thêm ý** (moreover, in addition), **đối lập** (however, nevertheless), **nguyên nhân/kết quả** (therefore, as a result, consequently), **ví dụ** (for instance), **kết luận** (in conclusion). Các từ này mở câu và theo sau là dấu phẩy.\n\nVí dụ IELTS: *Cars cause pollution. Moreover, they create traffic jams.* / *Prices rose; therefore, demand fell.*\n\n| Chức năng | Từ |\n|---|---|\n| thêm | moreover, furthermore |\n| đối lập | however, nevertheless |\n| kết quả | therefore, consequently |\n| ví dụ | for instance, for example |\n\n**Không nói:** ✗ Cars are cheap, moreover they are noisy. → ✓ Cars are cheap. Moreover, they are noisy.\n\n**Vì sao:** Moreover mở một câu mới, không nối bằng dấu phẩy.\n\n## B. Từ thay thế (reference)\nDùng **this, that, these, those, it, they, such, the former/the latter** để tránh lặp từ. Cần rõ từ đó thay cho gì.\n\nVí dụ IELTS: *Many students study abroad. This trend is growing.* / *Cars and bikes are popular; the former is faster.*\n\n| Từ | Thay cho |\n|---|---|\n| this/that + N | ý ở câu trước |\n| these/those | danh từ số nhiều |\n| the former / the latter | vật thứ nhất / thứ hai |\n\n**Không nói:** ✗ Many people lose jobs. This make them stressed. → ✓ This makes them stressed. (hoặc: This situation makes…)\n\n**Vì sao:** This số ít nên động từ thêm -s.\n\n**Mẹo lấy band:** Đừng lạm dụng từ nối; chỉ dùng khi quan hệ giữa hai ý thật sự cần được chỉ ra, và đa dạng hoá chúng.",
+      "content_en": "## A. Linking words between ideas\nLinking words show the relationship between ideas: **addition** (moreover, in addition), **contrast** (however, nevertheless), **cause/result** (therefore, as a result, consequently), **example** (for instance), **conclusion** (in conclusion). They start a sentence and are followed by a comma.\n\nIELTS example: *Cars cause pollution. Moreover, they create traffic jams.* / *Prices rose; therefore, demand fell.*\n\n| Function | Words |\n|---|---|\n| addition | moreover, furthermore |\n| contrast | however, nevertheless |\n| result | therefore, consequently |\n| example | for instance, for example |\n\n**Don't say:** ✗ Cars are cheap, moreover they are noisy. → ✓ Cars are cheap. Moreover, they are noisy.\n\n**Why:** Moreover starts a new sentence; a comma alone can't join the two.\n\n## B. Reference words\nUse **this, that, these, those, it, they, such, the former/the latter** to avoid repetition. It must be clear what the word refers to.\n\nIELTS example: *Many students study abroad. This trend is growing.* / *Cars and bikes are popular; the former is faster.*\n\n| Word | Refers to |\n|---|---|\n| this/that + N | the idea before |\n| these/those | plural nouns |\n| the former / the latter | first / second thing |\n\n**Don't say:** ✗ Many people lose jobs. This make them stressed. → ✓ This makes them stressed. (or: This situation makes…)\n\n**Why:** This is singular, so the verb takes -s.\n\n**Band tip:** Don't overuse linkers; use them only where the relation needs showing, and vary them.",
+      "high_band_examples": [
+        "Many people work from home. As a result, city centres have become less crowded.",
+        "Cars offer convenience; however, they contribute heavily to air pollution.",
+        "Online shopping is growing rapidly. This trend is likely to continue.",
+        "In conclusion, governments should invest in public transport."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Exercise is healthy. ___, it reduces stress.",
+          "options": [
+            "Moreover,",
+            "However,",
+            "Therefore,",
+            "Despite,"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Thêm ý → moreover.",
+          "explanation_en": "Addition → moreover."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The product is cheap. ___, the quality is poor.",
+          "options": [
+            "Moreover,",
+            "Therefore,",
+            "For instance,",
+            "However,"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đối lập → however.",
+          "explanation_en": "Contrast → however."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Prices rose. ___, fewer people bought cars.",
+          "options": [
+            "However,",
+            "In addition,",
+            "As a result,",
+            "Although,"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Kết quả → as a result.",
+          "explanation_en": "Result → as a result."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many sports are popular. ___, football and tennis.",
+          "options": [
+            "Moreover,",
+            "For instance,",
+            "However,",
+            "Therefore,"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Ví dụ → for instance.",
+          "explanation_en": "Example → for instance."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___, I believe governments should act.",
+          "options": [
+            "In conclusion",
+            "For instance",
+            "However",
+            "Moreover"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Kết luận → in conclusion.",
+          "explanation_en": "Conclusion → in conclusion."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Many young people leave villages. ___ trend worries local leaders.",
+          "options": [
+            "Those",
+            "These",
+            "Them",
+            "This"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "This + danh từ số ít.",
+          "explanation_en": "This + singular noun."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Trains and buses are both useful; ___ is faster, but the latter is cheaper.",
+          "options": [
+            "the later",
+            "the last",
+            "the former",
+            "the first is"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "The former / the latter.",
+          "explanation_en": "The former / the latter."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The study had few participants. ___, its results are unreliable.",
+          "options": [
+            "Moreover,",
+            "Consequently,",
+            "For example,",
+            "However,"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Kết quả → consequently.",
+          "explanation_en": "Result → consequently."
+        },
+        {
+          "type": "fill",
+          "prompt": "Fast food is cheap. ___ (điền từ thích hợp), it is unhealthy.",
+          "answers": [
+            "However",
+            "However,"
+          ],
+          "explanation_vi": "Đối lập.",
+          "explanation_en": "Contrast."
+        },
+        {
+          "type": "fill",
+          "prompt": "The company grew. ___ (điền từ thích hợp), it hired more staff.",
+          "answers": [
+            "Therefore",
+            "Therefore,",
+            "As a result",
+            "As a result,"
+          ],
+          "explanation_vi": "Kết quả.",
+          "explanation_en": "Result."
+        },
+        {
+          "type": "fill",
+          "prompt": "Pollution is increasing. ___ (điền từ thích hợp), traffic is getting worse.",
+          "answers": [
+            "Furthermore",
+            "Furthermore,",
+            "Moreover",
+            "Moreover,",
+            "In addition",
+            "In addition,"
+          ],
+          "explanation_vi": "Thêm ý.",
+          "explanation_en": "Addition."
+        },
+        {
+          "type": "fill",
+          "prompt": "Many people shop online. ___ (điền từ thích hợp) trend is growing.",
+          "answers": [
+            "This"
+          ],
+          "explanation_vi": "This + trend.",
+          "explanation_en": "This + trend."
+        },
+        {
+          "type": "fill",
+          "prompt": "Cars and bikes are popular. ___ (điền từ thích hợp) is faster.",
+          "answers": [
+            "The former",
+            "the former"
+          ],
+          "explanation_vi": "The former = cars.",
+          "explanation_en": "The former = cars."
+        },
+        {
+          "type": "fill",
+          "prompt": "There are advantages. ___ (điền từ thích hợp), it saves time.",
+          "answers": [
+            "For example",
+            "For example,",
+            "For instance",
+            "For instance,"
+          ],
+          "explanation_vi": "Ví dụ.",
+          "explanation_en": "Example."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp), cities need more green spaces.",
+          "answers": [
+            "In conclusion",
+            "In conclusion,",
+            "To conclude",
+            "To conclude,"
+          ],
+          "explanation_vi": "Kết luận.",
+          "explanation_en": "Conclusion."
+        },
+        {
+          "type": "correct",
+          "prompt": "Exercise is good, moreover it is fun.",
+          "answers": [
+            "Exercise is good. Moreover, it is fun."
+          ],
+          "explanation_vi": "Moreover mở một câu mới.",
+          "explanation_en": "Moreover starts a new sentence."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many people lose jobs. This make them stressed.",
+          "answers": [
+            "Many people lose jobs. This makes them stressed."
+          ],
+          "explanation_vi": "This số ít → makes.",
+          "explanation_en": "This is singular → makes."
+        },
+        {
+          "type": "correct",
+          "prompt": "Cars are fast, however they are expensive.",
+          "answers": [
+            "Cars are fast; however, they are expensive."
+          ],
+          "explanation_vi": "However cần chấm phẩy hoặc câu mới.",
+          "explanation_en": "However needs a semicolon or new sentence."
+        },
+        {
+          "type": "correct",
+          "prompt": "Many people use buses. This trend is growing.",
+          "already_correct": true,
+          "answers": [
+            "Many people use buses. This trend is growing."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Firstly the city is crowded. Secondly noisy.",
+          "answers": [
+            "Firstly, the city is crowded. Secondly, it is noisy."
+          ],
+          "explanation_vi": "Thêm dấu phẩy, đủ mệnh đề.",
+          "explanation_en": "Add commas and a full clause."
+        },
+        {
+          "type": "correct",
+          "prompt": "Prices rose. Therefore of this, sales fell.",
+          "answers": [
+            "Prices rose. Therefore, sales fell."
+          ],
+          "explanation_vi": "Therefore không đi với of this.",
+          "explanation_en": "Therefore doesn't take of this."
+        },
+        {
+          "type": "transform",
+          "prompt": "Cars are cheap. They are noisy. (→ nối bằng however, 2 câu)",
+          "answers": [
+            "Cars are cheap. However, they are noisy."
+          ],
+          "explanation_vi": "However + dấu phẩy.",
+          "explanation_en": "However + comma."
+        },
+        {
+          "type": "transform",
+          "prompt": "It rained heavily. The match was cancelled. (→ nối bằng as a result)",
+          "answers": [
+            "It rained heavily. As a result, the match was cancelled."
+          ],
+          "explanation_vi": "As a result + dấu phẩy.",
+          "explanation_en": "As a result + comma."
+        },
+        {
+          "type": "transform",
+          "prompt": "Many people use phones. This is a trend. (→ viết lại dùng this trend)",
+          "answers": [
+            "Many people use phones. This trend is growing.",
+            "Many people use phones, and this trend is growing."
+          ],
+          "explanation_vi": "This + danh từ.",
+          "explanation_en": "This + noun."
+        },
+        {
+          "type": "transform",
+          "prompt": "Exercise helps health. It also reduces stress. (→ nối bằng moreover)",
+          "answers": [
+            "Exercise helps health. Moreover, it reduces stress."
+          ],
+          "explanation_vi": "Moreover + dấu phẩy.",
+          "explanation_en": "Moreover + comma."
+        },
+        {
+          "type": "transform",
+          "prompt": "Buses are cheap. Taxis are fast. (→ dùng the former … the latter)",
+          "answers": [
+            "Buses are cheap, and taxis are fast; the former is cheaper, the latter is quicker."
+          ],
+          "explanation_vi": "The former/the latter.",
+          "explanation_en": "The former/the latter."
+        },
+        {
+          "type": "transform",
+          "prompt": "Some sports are risky. Rugby is one. (→ dùng for instance)",
+          "answers": [
+            "Some sports are risky. For instance, rugby is."
+          ],
+          "explanation_vi": "For instance + dấu phẩy.",
+          "explanation_en": "For instance + comma."
+        }
+      ],
+      "check": {
+        "prompt": "Prices rose; ___, fewer people bought cars.",
+        "options": [
+          "moreover",
+          "for example",
+          "therefore",
+          "however"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

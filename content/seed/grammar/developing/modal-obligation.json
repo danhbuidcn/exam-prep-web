@@ -137,7 +137,7 @@
         },
         {
           "type": "fill",
-          "prompt": "We ___ (have to) leave early tomorrow.",
+          "prompt": "We ___ (điền từ thích hợp) leave early tomorrow.",
           "answers": [
             "have to"
           ],
@@ -175,7 +175,7 @@
         },
         {
           "type": "fill",
-          "prompt": "Everyone ___ (should) eat more vegetables.",
+          "prompt": "Everyone ___ (điền từ thích hợp) eat more vegetables.",
           "answers": [
             "should"
           ],

@@ -147,7 +147,7 @@
         },
         {
           "type": "fill",
-          "prompt": "In spite ___ (of) the cost, many people bought it.",
+          "prompt": "In spite ___ (điền từ thích hợp) the cost, many people bought it.",
           "answers": [
             "of"
           ],
@@ -156,7 +156,7 @@
         },
         {
           "type": "fill",
-          "prompt": "Online learning is as effective ___ (as) classroom learning.",
+          "prompt": "Online learning is as effective ___ (điền từ thích hợp) classroom learning.",
           "answers": [
             "as"
           ],
@@ -165,7 +165,7 @@
         },
         {
           "type": "fill",
-          "prompt": "Women earn ___ (less) than men in this field.",
+          "prompt": "Women earn ___ (điền từ thích hợp) than men in this field.",
           "answers": [
             "less"
           ],
@@ -174,7 +174,7 @@
         },
         {
           "type": "fill",
-          "prompt": "___ (although) the plan was risky, it succeeded.",
+          "prompt": "___ (điền từ thích hợp) the plan was risky, it succeeded.",
           "answers": [
             "although",
             "Although"
@@ -196,7 +196,7 @@
         },
         {
           "type": "fill",
-          "prompt": "The two cities are very different ___ (from) each other.",
+          "prompt": "The two cities are very different ___ (điền từ thích hợp) each other.",
           "answers": [
             "from"
           ],

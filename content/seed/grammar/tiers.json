@@ -349,7 +349,7 @@
      "slug": "complex",
      "name_en": "Complex Sentences",
      "name_vi": "Câu phức",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w1",
       "w2"
@@ -359,7 +359,7 @@
      "slug": "academic-passive",
      "name_en": "Academic Passive",
      "name_vi": "Bị động học thuật",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w1",
       "w2"
@@ -369,7 +369,7 @@
      "slug": "cohesion",
      "name_en": "Cohesion & Reference",
      "name_vi": "Liên kết, quy chiếu",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w1",
       "w2"
@@ -388,7 +388,7 @@
      "slug": "cond-adv",
      "name_en": "Conditionals Advanced",
      "name_vi": "Câu điều kiện nâng cao",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w2"
      ]

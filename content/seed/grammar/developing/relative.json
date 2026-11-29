@@ -164,7 +164,7 @@
         },
         {
           "type": "fill",
-          "prompt": "She is the teacher ___ (whose) class I enjoy most.",
+          "prompt": "She is the teacher ___ (điền từ thích hợp) class I enjoy most.",
           "answers": [
             "whose"
           ],
@@ -193,7 +193,7 @@
         },
         {
           "type": "fill",
-          "prompt": "Education, ___ (which) is free here, is a basic right.",
+          "prompt": "Education, ___ (điền từ thích hợp) is free here, is a basic right.",
           "answers": [
             "which"
           ],
