@@ -20,7 +20,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-11-28 | Viết nốt 214 gốc từ còn lại (bỏ khối "Sắp có · N gốc") | ⏳ trong hàng đợi (Q23) | [roots-content](2026-11-28-roots-content.md) |
 | 2026-11-28 | Phân trang/tìm/lọc cho mọi danh sách dài (mockup → code) | ⏳ trong hàng đợi (Q22) | [lists-pagination](2026-11-28-lists-pagination.md) |
 | 2026-11-28 | Kiểm kê toàn bộ chỗ chưa hoàn thiện + chuẩn danh sách/phân trang (spec + mockup) | ⏳ trong hàng đợi (Q21) | [completeness-audit](2026-11-28-completeness-audit.md) |
-| 2026-11-28 | Sửa UI: chat (ô nhập scroll, lệch mockup) + Hôm nay trống ở desktop | ⏳ trong hàng đợi (Q20) | [ui-fixes-chat-today](2026-11-28-ui-fixes-chat-today.md) |
+| 2026-11-28 | Sửa UI: chat (ô nhập scroll, lệch mockup) + Hôm nay trống ở desktop | ✅ xong (Q20), đã deploy PROD | [ui-fixes-chat-today](2026-11-28-ui-fixes-chat-today.md) |
 | 2026-11-28 | Sidebar chậm ~1s trên PROD: đo + tối ưu + deploy | ✅ xong, đã deploy PROD (Q19) | [nav-latency](2026-11-28-nav-latency.md) |
 | 2026-11-28 | Trang Hướng dẫn sử dụng trong Tài khoản (nội dung + mockup, rồi code + deploy) | ✅ xong: mockup (Q17), code + deploy PROD (Q18) | [mockup](2026-11-28-user-guide-mockup.md) · [code](2026-11-28-user-guide-code.md) |
 | 2026-11-28 | Kiểm bản đã release: e2e local + ảnh + review diff | ✅ xong (Q16) | [release-verify](2026-11-28-release-verify.md) |
