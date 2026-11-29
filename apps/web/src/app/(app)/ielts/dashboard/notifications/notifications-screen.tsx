@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Bell, Settings } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
+import { foldText } from "@exam-prep/shared";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { LoadMoreFooter } from "@/components/list/load-more";
 import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
-import { NotificationRow, useNotificationRead } from "@/components/shell/notifications";
+import { NotificationRow, notificationText, useNotificationRead } from "@/components/shell/notifications";
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -69,9 +73,23 @@ function PermissionCard({ locale }: { locale: Locale }) {
   );
 }
 
+const PAGE = 20;
+
 export function NotificationsScreen({ items, locale }: { items: NotificationItem[] | null; locale: Locale }) {
-  const list = items ?? [];
+  const list = useMemo(() => items ?? [], [items]);
   const { isUnread, unread, markAll } = useNotificationRead(list);
+  // L18: search over the shown text, "unread only" filter, 20 at a time. State in the URL; read state is on the device, so it is filtered here.
+  const params = useSearchParams();
+  const q = (params.get("q") ?? "").slice(0, 60);
+  const onlyUnread = params.get("unread") === "1";
+  const [shown, setShown] = useState(PAGE);
+  const matches = useMemo(() => {
+    const needle = foldText(q).trim();
+    return list.filter((i) => (!onlyUnread || isUnread(i)) && (!needle || foldText(notificationText(locale, i)).includes(needle)));
+  }, [list, q, onlyUnread, isUnread, locale]);
+  useEffect(() => setShown(PAGE), [q, onlyUnread]);
+  const visible = matches.slice(0, shown);
+  const filters: ListFilterDef[] = [{ key: "unread", label: t(locale, "list.f.unread"), options: [{ value: "1", label: t(locale, "list.unreadOnly") }] }];
   return (
     <div className="mx-auto w-full max-w-[816px] space-y-4">
       <div className="flex items-center justify-between gap-3">
@@ -108,20 +126,31 @@ export function NotificationsScreen({ items, locale }: { items: NotificationItem
           <p className="text-sm text-muted-foreground">{t(locale, "notif.emptyDesc")}</p>
         </div>
       ) : (
-        ([0, 1, 2] as const).map((group) => {
-          const rows = list.filter((i) => i.group === group);
-          if (!rows.length) return null;
-          return (
-            <section key={group} className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(locale, `notif.group.${group}`)}</h2>
-              <ul className={cn(card, "flex flex-col gap-0.5 p-1.5")}>
-                {rows.map((item) => (
-                  <NotificationRow key={item.key} item={item} unread={isUnread(item)} locale={locale} />
-                ))}
-              </ul>
-            </section>
-          );
-        })
+        <ListFrame
+          locale={locale}
+          placeholder={t(locale, "list.search.notifications")}
+          filters={filters}
+          state={{ q, filters: onlyUnread ? { unread: "1" } : {}, page: 1, size: PAGE }}
+          total={matches.length}
+          defaultSize={PAGE}
+          paging={false}
+          footer={<LoadMoreFooter shown={visible.length} total={matches.length} batch={PAGE} pending={false} failed={false} onMore={() => setShown(shown + PAGE)} locale={locale} />}
+        >
+          {([0, 1, 2] as const).map((group) => {
+            const rows = visible.filter((i) => i.group === group);
+            if (!rows.length) return null;
+            return (
+              <section key={group} className="space-y-2 pb-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(locale, `notif.group.${group}`)}</h2>
+                <ul className={cn(card, "flex flex-col gap-0.5 p-1.5")}>
+                  {rows.map((item) => (
+                    <NotificationRow key={item.key} item={item} unread={isUnread(item)} locale={locale} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </ListFrame>
       )}
     </div>
   );

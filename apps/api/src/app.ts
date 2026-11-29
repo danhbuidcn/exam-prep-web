@@ -13,7 +13,7 @@ import {
   startExam,
   startExamSection,
   listTests,
-  readErrorLog,
+  errorLogPage,
   readHistory,
   readResult,
   readTestProgress,
@@ -192,7 +192,7 @@ app.delete("/ielts/attempts/:id", async (c) => {
 app.get("/ielts/attempts/:id/result", async (c) => c.json(await readResult(c.get("user"), c.req.param("id"))));
 
 // Wrong and blank questions of the last 30 days, with the guessed reason.
-app.get("/ielts/error-log", async (c) => c.json({ items: await readErrorLog(c.get("user"), 30) }));
+app.get("/ielts/error-log", async (c) => c.json(await errorLogPage(c.get("user"), c.req.query())));
 
 // The learner changes the reason of one question; `reason: null` goes back to the guess.
 app.put("/ielts/attempts/:id/reason", async (c) => {

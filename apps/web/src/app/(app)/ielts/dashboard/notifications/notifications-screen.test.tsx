@@ -2,6 +2,14 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NotificationItem } from "@exam-prep/core";
 
+let search = "";
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(search),
+  useRouter: () => ({ replace }),
+  usePathname: () => "/ielts/dashboard/notifications",
+}));
+
 const markRead = vi.fn();
 vi.mock("@/app/(app)/notification-actions", () => ({ markNotificationsReadAction: () => markRead() }));
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
@@ -31,6 +39,8 @@ describe("NotificationsScreen", () => {
   beforeEach(() => {
     localStorage.clear();
     markRead.mockReset();
+    replace.mockReset();
+    search = "";
   });
 
   it("lists notifications by day with the unread count", () => {
@@ -84,5 +94,27 @@ describe("NotificationsScreen", () => {
     render(<NotificationsScreen items={[]} locale="vi" />);
     expect(within(screen.getByTestId("perm-ask")).getByRole("button", { name: "Bật nhắc học" })).toBeTruthy();
     vi.unstubAllGlobals();
+  });
+
+  it("shows 20 at a time and adds the rest with 'Xem thêm'", () => {
+    const many = Array.from({ length: 27 }, (_, i) => note({ key: `n${i}`, kind: "note", params: { title: `Note ${i}`, body: "x" }, stored: true, unread: false, group: 2 }));
+    render(<NotificationsScreen items={many} locale="vi" />);
+    expect(screen.getAllByRole("listitem").length).toBe(20);
+    expect(screen.getByTestId("list-count").textContent).toBe("27 kết quả");
+    fireEvent.click(screen.getByRole("button", { name: "Xem thêm 7" }));
+    expect(screen.getAllByRole("listitem").length).toBe(27);
+  });
+
+  it("searches the shown text without accents and keeps only matches", () => {
+    search = "q=huy hieu";
+    const list = [note({ key: "n1", kind: "badge", params: { title: "Huy hiệu mới", body: "3 ngày liên tiếp" }, stored: true }), note({ key: "n2", kind: "note", params: { title: "Khác", body: "không liên quan" }, stored: true })];
+    render(<NotificationsScreen items={list} locale="vi" />);
+    expect(screen.getByTestId("list-count").textContent).toBe("1 kết quả");
+  });
+
+  it("keeps only unread notifications with ?unread=1", () => {
+    search = "unread=1";
+    render(<NotificationsScreen items={items} locale="vi" />);
+    expect(screen.getByTestId("list-count").textContent).toBe("3 kết quả");
   });
 });

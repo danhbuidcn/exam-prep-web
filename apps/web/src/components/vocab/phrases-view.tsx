@@ -1,22 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { ChevronLeft, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { Segmented } from "@/components/ui/segmented";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
-import { TOPICS } from "@/lib/i18n-s3/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import { Chip, EmptyCard, ProgressBar3, SaveButton } from "./parts";
-import type { Collocation, Idea, MyIdea, PhrasalVerb } from "./types";
-
-const card = "flex min-w-0 flex-col gap-1.5 rounded-[20px] border bg-card px-4 py-3.5";
-const grid = "grid gap-3 md:grid-cols-2 xl:grid-cols-3";
+import { Chip } from "./parts";
+import type { Idea, MyIdea } from "./types";
 
 // ---- Ideas ----
 

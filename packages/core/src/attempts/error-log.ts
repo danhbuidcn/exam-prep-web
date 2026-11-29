@@ -1,3 +1,4 @@
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import type { AttemptAnswers, ErrorReason } from "@exam-prep/shared";
 import { getTestById } from "../content/tests-repo";
 import { NotFoundError } from "../errors";
@@ -90,4 +91,17 @@ export async function setReason(ctx: UserContext, attemptId: string, questionId:
   else delete answers[questionId].reason;
   const { error } = await ctx.db.from("attempts").update({ answers: answers as never }).eq("id", attemptId);
   if (error) throw error;
+}
+
+/** L16: newest first (the order `readErrorLog` returns), 10 per page; search the question, the answers and the test title; filters skill and reason. */
+export const ERROR_LIST: ListSpec<ErrorItem> = {
+  mode: "page",
+  size: 10,
+  text: (item) => `${item.prompt} ${item.given} ${item.correct} ${item.testTitle} ${item.groupType.replace(/_/g, " ")}`,
+  filters: { skill: (item) => item.skill, reason: (item) => item.reason },
+};
+
+export async function errorLogPage(ctx: UserContext, raw: Record<string, string | undefined>) {
+  const items = await readErrorLog(ctx, 30);
+  return { items, list: listOf(items, raw, ERROR_LIST) };
 }

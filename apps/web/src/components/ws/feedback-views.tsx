@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Mic, NotebookPen } from "lucide-react";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { frameStateOf, listApiPath, type SearchParams } from "@/components/list/server";
 import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -20,27 +22,24 @@ const STATUS_TONE: Record<string, string> = {
 
 const fmtDate = (iso: string, locale: Locale) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-/** F8 list: newest first, 20 per page, filter All / Writing / Speaking; samples when nothing is graded yet. */
-export async function FeedbackListView({ locale, skill, page }: { locale: Locale; skill?: "writing" | "speaking"; page: number }) {
+const FEEDBACK_PAGE = 10;
+
+/** F8 list (L15): newest first, search the title, filter Writing / Speaking, 10 per page; samples when nothing is graded yet. */
+export async function FeedbackListView({ locale, query }: { locale: Locale; query: SearchParams }) {
   const tr = (key: string) => t(locale, key);
-  const data = await callApi<FeedbackList>("GET", `/ielts/feedback?${new URLSearchParams({ ...(skill ? { skill } : {}), offset: String((page - 1) * 20) })}`);
-  const filterHref = (s?: string) => `/ielts/feedback${s ? `?skill=${s}` : ""}`;
-  const pill = (on: boolean) => cn("rounded-full px-4 py-2 text-sm font-medium", on ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground");
-  const empty = data.items.length === 0 && page === 1;
+  const data = await callApi<FeedbackList>("GET", listApiPath("/ielts/feedback", query, ["skill"]));
+  const skill = data.filters.skill as "writing" | "speaking" | undefined;
+  const empty = data.total === 0 && !data.q && !skill;
+  const filters: ListFilterDef[] = [{ key: "skill", label: tr("list.f.skill"), options: [{ value: "writing", label: tr("s4.write") }, { value: "speaking", label: tr("s4.speak") }] }];
 
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">{tr("s4.fbTitle")}</h1>
-      <nav aria-label={tr("s4.fbTitle")} className="flex w-fit gap-1 rounded-full bg-muted p-1">
-        <Link href={filterHref()} aria-current={!skill ? "page" : undefined} className={pill(!skill)}>{tr("s4.fbAll")}</Link>
-        <Link href={filterHref("writing")} aria-current={skill === "writing" ? "page" : undefined} className={pill(skill === "writing")}>{tr("s4.write")}</Link>
-        <Link href={filterHref("speaking")} aria-current={skill === "speaking" ? "page" : undefined} className={pill(skill === "speaking")}>{tr("s4.speak")}</Link>
-      </nav>
       {empty ? (
         <>
           <p className="text-muted-foreground">{tr("s4.fbEmptyHint")}</p>
           <div className="grid gap-3 md:grid-cols-2">
-            {(["writing", "speaking"] as const).filter((s) => !skill || s === skill).map((s) => (
+            {(["writing", "speaking"] as const).map((s) => (
               <Link key={s} href={`/ielts/feedback/${s}/sample`} className={cn(card, "flex items-center gap-3 hover:border-primary/50")}>
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted">{s === "writing" ? <NotebookPen className="size-5" aria-hidden /> : <Mic className="size-5" aria-hidden />}</span>
                 <span className="min-w-0 flex-1">
@@ -54,8 +53,8 @@ export async function FeedbackListView({ locale, skill, page }: { locale: Locale
           <Link href="/ielts/mock-tests?skill=writing" className={primaryBtn}>{tr("s4.doATest")}</Link>
         </>
       ) : (
-        <>
-          <ul className="space-y-2">
+        <ListFrame locale={locale} placeholder={tr("list.search.feedback")} filters={filters} facets={data.facets} state={frameStateOf(data, FEEDBACK_PAGE)} total={data.total} defaultSize={FEEDBACK_PAGE}>
+          <ul className="space-y-2" data-testid="list-rows">
             {data.items.map((x) => {
               const scope =
                 x.scope === "full" ? tr("s4.scope.full")
@@ -63,7 +62,7 @@ export async function FeedbackListView({ locale, skill, page }: { locale: Locale
                 : x.scope === "task" ? fill(tr("s4.scope.task"), { n: x.tasks.join(", ") })
                 : fill(tr("s4.scope.parts"), { n: x.tasks.join(", ") });
               return (
-                <li key={`${x.skill}-${x.id}`}>
+                <li key={`${x.skill}-${x.id}`} data-testid="list-row">
                   <Link href={`/ielts/feedback/${x.skill}/${x.id}`} className={cn(card, "flex flex-wrap items-center gap-3 py-3 hover:border-primary/50")}>
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted">{x.skill === "writing" ? <NotebookPen className="size-5" aria-hidden /> : <Mic className="size-5" aria-hidden />}</span>
                     <span className="min-w-0 flex-1">
@@ -80,10 +79,7 @@ export async function FeedbackListView({ locale, skill, page }: { locale: Locale
               );
             })}
           </ul>
-          {data.more && (
-            <Link href={`/ielts/feedback?${new URLSearchParams({ ...(skill ? { skill } : {}), page: String(page + 1) })}`} className="block h-11 rounded-xl border text-center text-sm leading-[44px] font-medium hover:bg-muted">{tr("s4.more")}</Link>
-          )}
-        </>
+        </ListFrame>
       )}
     </div>
   );

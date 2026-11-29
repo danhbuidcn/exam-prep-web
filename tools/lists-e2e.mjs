@@ -62,9 +62,9 @@ async function seedGrammarMistakes() {
 
 /** 25 submitted attempts on the reading tests: half whole-test, half part practice. */
 async function seedHistory() {
-  const tests = await (await rest("/rest/v1/tests?select=id&skill=eq.reading&limit=2")).json();
+  const tests = await (await rest("/rest/v1/tests?select=id,version&skill=eq.reading&limit=2")).json();
   const rows = Array.from({ length: 25 }, (_, i) => ({
-    user_id: userId, program: "ielts", test_ref: tests[i % tests.length].id, mode: "practice", skill: "reading", parts: i % 2 ? [1] : [], status: "submitted",
+    user_id: userId, program: "ielts", test_ref: tests[i % tests.length].id, content_version: tests[i % tests.length].version, mode: "practice", skill: "reading", parts: i % 2 ? [1] : [], status: "submitted",
     submitted_at: new Date(Date.now() - i * 86_400_000).toISOString(), elapsed_seconds: 600 + i, raw_score: 20 + (i % 10), max_score: 40,
   }));
   await rest("/rest/v1/attempts", { method: "POST", body: JSON.stringify(rows) });
@@ -87,10 +87,24 @@ const LISTS = [
   { id: "history", path: "/ielts/mock-tests?tab=history", item: "[data-testid=list-row]", max: 10, search: "Test 1", filter: ["mode", "practice"], paged: "page", title: "l12-lich-su-lam-bai", seed: seedHistory },
   { id: "writing", path: "/ielts/mock-tests?skill=writing&size=3", item: "[data-testid=list-grid] > a", max: 3, search: "Test 1", filter: ["type", "opinion"], paged: "page", title: "l13-viet-danh-sach-de" },
   { id: "speaking", path: "/ielts/mock-tests?skill=speaking&size=3", item: "[data-testid=list-grid] > a", max: 3, search: "Test 1", filter: ["topic", "p2_event"], paged: "page", title: "l14-noi-danh-sach-de" },
+  { id: "errors", path: "/ielts/error-log", item: "[data-testid=list-frame] ul > li", max: 10, search: "Test 1", filter: null, paged: "page", title: "l16-nhat-ky-loi", seed: seedHistory },
+  { id: "samples", path: "/ielts/samples?size=2", item: "[data-testid=list-grid] > a", max: 2, search: "letter", filter: ["type", "t2"], paged: "page", title: "l17-mau-bai" },
+  { id: "sounds", path: "/ielts/pronunciation/sounds", item: "tr[data-sound]", max: 48, search: "sh", filter: ["family", "vowel"], paged: null, title: "l20-bang-44-am" },
   { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
 
-for (const cfg of LISTS.filter((l) => l.seed && (!only || only.includes(l.id)))) await cfg.seed();
+const seeded = new Set();
+for (const cfg of LISTS.filter((l) => l.seed && (!only || only.includes(l.id)))) {
+  if (seeded.has(cfg.seed)) continue; // two lists can share one seed (history + error log)
+  seeded.add(cfg.seed);
+  await cfg.seed();
+}
+
+/** Screens whose list needs graded Writing/Speaking work to fill: here only that they render (empty state) without errors. The list itself is covered by the API tests. */
+const SMOKE = [
+  { id: "feedback", path: "/ielts/feedback", selector: "h1" },
+  { id: "notifications", path: "/ielts/dashboard/notifications", selector: "[data-testid=notif-empty], [data-testid=list-frame]" },
+];
 
 const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
 const devices = { mobile: [390, 844], desktop: [1440, 900] };
@@ -171,6 +185,8 @@ async function checkList(page, cfg, device, theme) {
   await page.waitForSelector("[data-testid=list-nomatch]", { timeout: 30000 });
   ok(true, `${tag}: no-match message`);
   await page.getByRole("button", { name: "Xoá bộ lọc" }).last().click();
+  await page.waitForSelector("[data-testid=list-nomatch]", { state: "detached", timeout: 30000 });
+  await page.waitForFunction(() => !location.search.includes("q="), null, { timeout: 30000 });
   await page.waitForSelector(cfg.item, { timeout: 30000 });
 
   // filter
@@ -193,6 +209,11 @@ try {
   for (const [device, theme] of [["desktop", "light"], ["desktop", "dark"], ["mobile", "light"], ["mobile", "dark"]]) {
     const { context, page } = await open(device, theme);
     for (const cfg of LISTS.filter((l) => !only || only.includes(l.id))) await checkList(page, cfg, device, theme);
+    for (const cfg of SMOKE.filter((l) => !only || only.includes(l.id))) {
+      await page.goto(`${base}${cfg.path}`);
+      await page.waitForSelector(cfg.selector, { timeout: 60000 });
+      ok((await overflow(page)) <= 0, `${cfg.id}/${device}-${theme}: renders without horizontal overflow`);
+    }
     await context.close();
   }
 } catch (error) {

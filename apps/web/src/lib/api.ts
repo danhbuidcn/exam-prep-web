@@ -3,6 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
 import type { AttemptAnswers, ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
+import type { ListResult } from "@exam-prep/shared";
 import type { NotificationsView, ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
@@ -91,7 +92,7 @@ export const getIeltsResult = (id: string) => call<ResultDetail>("GET", `/ielts/
 
 export const getIeltsHistory = () => call<{ history: HistoryItem[] }>("GET", "/ielts/attempts");
 
-export const getIeltsErrorLog = () => call<{ items: ErrorItem[] }>("GET", "/ielts/error-log");
+export const getIeltsErrorLog = (path = "/ielts/error-log") => call<{ items: ErrorItem[]; list: ListResult<ErrorItem> }>("GET", path);
 
 export const setIeltsReason = (attemptId: string, questionId: string, reason: string | null) =>
   call<void>("PUT", `/ielts/attempts/${attemptId}/reason`, { questionId, reason });

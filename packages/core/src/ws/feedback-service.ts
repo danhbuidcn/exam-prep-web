@@ -1,4 +1,5 @@
 // S4 F6 (rewrite cards), F8 (feedback list, repeated mistakes).
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import { quotaStatus } from "../ai/budget";
 import { aiAvailable, askNow } from "../ai/jobs";
 import { NotFoundError } from "../errors";
@@ -158,13 +159,20 @@ export type FeedbackListItem = {
   status: "graded" | "grading" | "quota" | "waiting_whisper" | "failed" | "too_short" | "none";
 };
 
-export async function listFeedback(ctx: UserContext, input: { skill?: "writing" | "speaking"; offset?: number }) {
-  const offset = input.offset ?? 0;
-  const take = offset + 20;
+/** L15: newest first, 10 per page; search the title; filter by skill. */
+export const FEEDBACK_LIST: ListSpec<FeedbackListItem> = {
+  mode: "page",
+  size: 10,
+  text: (item) => item.title,
+  filters: { skill: (item) => item.skill },
+};
+
+export async function listFeedback(ctx: UserContext, raw: Record<string, string | undefined> = {}) {
+  const take = 1000;
   const quotaBlocked = !aiAvailable() || (await quotaStatus(today(), ctx.userId)) !== "ok";
   const items: FeedbackListItem[] = [];
 
-  if (input.skill !== "speaking") {
+  {
     const tests = new Map((await writingTests()).map((t) => [t.id, t.name]));
     const rows = check<{ id: string; test_ref: string; scope: "full" | "task"; tasks: number[]; submitted_at: string; writing_submissions: { id: string; task: number; status: string; ai_job_id: string | null; feedback: { overall: number }[] }[] }[]>(
       await ctx.db.from("writing_attempts").select("id, test_ref, scope, tasks, submitted_at, writing_submissions(id, task, status, ai_job_id, feedback(overall))").eq("status", "submitted").order("submitted_at", { ascending: false }).limit(take) as never,
@@ -185,7 +193,7 @@ export async function listFeedback(ctx: UserContext, input: { skill?: "writing" 
     }
   }
 
-  if (input.skill !== "writing") {
+  {
     const rows = check<{ id: string; kind: string; topic: string | null; parts: number[]; submitted_at: string; ai_job_id: string | null; test_ref: string | null; feedback: { overall: number }[]; speaking_submissions: { status: string }[] }[]>(
       await ctx.db.from("speaking_attempts").select("id, kind, topic, parts, submitted_at, ai_job_id, test_ref, feedback(overall), speaking_submissions(status)").eq("status", "submitted").order("submitted_at", { ascending: false }).limit(take) as never,
     );
@@ -207,8 +215,8 @@ export async function listFeedback(ctx: UserContext, input: { skill?: "writing" 
       });
     }
   }
-  items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return { items: items.slice(offset, offset + 20), more: items.length > offset + 20 };
+  items.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || (a.id < b.id ? -1 : 1));
+  return listOf(items, raw, FEEDBACK_LIST);
 }
 
 /** Repeated mistakes, most frequent first. */

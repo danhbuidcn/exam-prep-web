@@ -1,3 +1,4 @@
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import { SPEAKING_SAMPLES } from "./data/speaking";
 import { WRITING_SAMPLES } from "./data/writing";
 import type { Sample, SpeakingPart, SpeakingSample, WritingSample, WritingType } from "./types";
@@ -32,3 +33,14 @@ export function listSamples(kind: "writing" | "speaking", { type, part, q }: Sam
 }
 
 export const countSamples = (kind: "writing" | "speaking"): number => ALL_SAMPLES.filter((s) => s.kind === kind).length;
+
+/** L17: 12 per page, in the order the samples are written; search the title and keywords; filters writing type or speaking part. */
+export const SAMPLE_LIST: ListSpec<Sample> = {
+  mode: "page",
+  size: 12,
+  text: (s) => `${s.title} ${s.keywords.join(" ")}`,
+  filters: { type: (s) => (s.kind === "writing" ? s.type : null), part: (s) => (s.kind === "speaking" ? String(s.part) : null) },
+};
+
+/** One page of the samples of a skill (`speaking` or `writing`). */
+export const samplePage = (kind: "writing" | "speaking", raw: Record<string, string | undefined>) => listOf(listSamples(kind as "writing"), raw, SAMPLE_LIST);

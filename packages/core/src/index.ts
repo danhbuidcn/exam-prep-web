@@ -23,7 +23,7 @@ export { readHistory, readTestProgress } from "./attempts/service";
 export { historyPage, testListPage } from "./attempts/lists";
 export type { HistoryItem, TestProgress } from "./attempts/service";
 export { ConflictError, NotFoundError } from "./errors";
-export { readErrorLog, setReason } from "./attempts/error-log";
+export { errorLogPage, readErrorLog, setReason } from "./attempts/error-log";
 export type { ErrorItem } from "./attempts/error-log";
 export { advanceExam, findOpenExam, getExam, listExamSeries, readExamResult, startExam, startExamSection, EXAM_SECTIONS } from "./attempts/exam";
 export type { ExamResult, ExamSeries, ExamState } from "./attempts/exam";

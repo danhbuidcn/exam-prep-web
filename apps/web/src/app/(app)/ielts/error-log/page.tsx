@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ERROR_REASONS, type ErrorReason } from "@exam-prep/shared";
 import { getIeltsErrorLog, getProfile } from "@/lib/api";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { frameStateOf, listApiPath } from "@/components/list/server";
 import { fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { WsMistakesView } from "@/components/ws/feedback-views";
 import { ReasonPicker } from "./reason-picker";
 
-type Search = { tab?: string; skill?: string; reason?: string; page?: string };
+type Search = { tab?: string; skill?: string; reason?: string; page?: string; q?: string; size?: string };
 const PAGE_SIZE = 10;
 const COLORS: Record<ErrorReason, string> = { time_out: "bg-destructive", unknown_word: "bg-warning", trap: "bg-sky-600", paraphrase: "bg-violet-600" };
 const CHIP: Record<ErrorReason, string> = {
@@ -20,14 +22,16 @@ const pill = (active: boolean) => cn("rounded-full px-4 py-2 text-sm font-medium
 
 export default async function ErrorLogPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;
-  const [profile, { items }] = await Promise.all([getProfile(), getIeltsErrorLog()]);
+  const [profile, { items, list }] = await Promise.all([getProfile(), getIeltsErrorLog(listApiPath("/ielts/error-log", query, ["skill", "reason"]))]);
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
   const tab = query.tab === "map" || query.tab === "ws" ? query.tab : "wrong";
-  const skill = ["reading", "listening", "writing", "speaking"].includes(query.skill ?? "") ? query.skill! : "all";
-  const reason = (ERROR_REASONS as readonly string[]).includes(query.reason ?? "") ? (query.reason as ErrorReason) : null;
+  const filters: ListFilterDef[] = [
+    { key: "skill", label: tr("list.f.skill"), options: (["reading", "listening"] as const).map((v) => ({ value: v, label: tr(`ielts${v[0].toUpperCase()}${v.slice(1)}`) })) },
+    { key: "reason", label: tr("list.f.error"), options: ERROR_REASONS.map((v) => ({ value: v, label: tr(`errReason_${v}`) })) },
+  ];
   const href = (over: Search) => {
-    const next = new URLSearchParams({ ...(tab !== "wrong" ? { tab } : {}), ...(skill !== "all" ? { skill } : {}), ...(reason ? { reason } : {}) });
+    const next = new URLSearchParams(tab !== "wrong" ? { tab } : {});
     for (const [k, v] of Object.entries(over)) {
       if (v) next.set(k, v);
       else next.delete(k);
@@ -35,19 +39,13 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
     return `/ielts/error-log${next.size ? `?${next}` : ""}`;
   };
 
-  const inSkill = items.filter((i) => skill === "all" || i.skill === skill);
-  const filtered = inSkill.filter((i) => !reason || i.reason === reason);
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number(query.page) || 1), pages);
-  const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-
   return (
     <div className="space-y-6">
       <h1 className="sr-only">{tr("errTitle")}</h1>
       <nav className="flex w-fit gap-1 rounded-full border bg-card p-1">
-        <Link href={href({ tab: undefined, page: undefined })} className={pill(tab === "wrong")}>{tr("errTabWrong")}</Link>
-        <Link href={href({ tab: "map", page: undefined })} className={pill(tab === "map")}>{tr("errTabMap")}</Link>
-        <Link href={href({ tab: "ws", page: undefined })} className={pill(tab === "ws")}>{tr("errTabWs")}</Link>
+        <Link href={href({ tab: undefined })} className={pill(tab === "wrong")}>{tr("errTabWrong")}</Link>
+        <Link href={href({ tab: "map" })} className={pill(tab === "map")}>{tr("errTabMap")}</Link>
+        <Link href={href({ tab: "ws" })} className={pill(tab === "ws")}>{tr("errTabWs")}</Link>
       </nav>
 
       {tab === "ws" && <WsMistakesView locale={locale} />}
@@ -85,22 +83,9 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
             </ul>
           </section>
 
-          <div className="space-y-3">
-            <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
-              {["all", "reading", "listening", "writing", "speaking"].map((s) => (
-                <Link key={s} href={href({ skill: s === "all" ? undefined : s, page: undefined })} className={pill(skill === s)}>
-                  {s === "all" ? tr("errAllSkills") : tr(`ielts${s[0].toUpperCase()}${s.slice(1)}`)}
-                </Link>
-              ))}
-            </div>
-            <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
-              <Link href={href({ reason: undefined, page: undefined })} className={pill(!reason)}>{tr("errAllReasons")}</Link>
-              {ERROR_REASONS.map((r) => <Link key={r} href={href({ reason: r, page: undefined })} className={cn(pill(reason === r), "whitespace-nowrap")}>{tr(`errReason_${r}`)}</Link>)}
-            </div>
-          </div>
-
+          <ListFrame locale={locale} placeholder={tr("list.search.errors")} filters={filters} facets={list.facets} state={frameStateOf(list, PAGE_SIZE)} total={list.total} defaultSize={PAGE_SIZE}>
           <ul className="space-y-3">
-            {shown.map((item) => (
+            {list.items.map((item) => (
               <li key={`${item.attemptId}-${item.questionId}`} className="space-y-3 rounded-2xl border bg-card p-4">
                 <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary-text">{tr(item.skill === "reading" ? "ieltsReading" : "ieltsListening")}</span>
@@ -132,13 +117,7 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
             ))}
           </ul>
 
-          {pages > 1 && (
-            <nav className="flex items-center justify-between text-sm">
-              {page > 1 ? <Link className="rounded-full border px-4 py-2" href={href({ page: String(page - 1) })}>{tr("errPrev")}</Link> : <span />}
-              <span className="text-muted-foreground tabular-nums">{fill(tr("errPage"), { p: page, pages, n: filtered.length })}</span>
-              {page < pages ? <Link className="rounded-full border px-4 py-2" href={href({ page: String(page + 1) })}>{tr("errNext")}</Link> : <span />}
-            </nav>
-          )}
+          </ListFrame>
         </>
       )}
     </div>

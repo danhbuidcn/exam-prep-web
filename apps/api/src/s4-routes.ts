@@ -171,13 +171,7 @@ export function mountS4(app: Hono<Env>) {
   app.get("/ielts/impromptu/history", async (c) => c.json({ items: await impromptuHistory(c.get("user")) }));
 
   // ---- Feedback (F6, F8) ----
-  app.get("/ielts/feedback", async (c) => {
-    const skill = c.req.query("skill");
-    return c.json(await listFeedback(c.get("user"), {
-      skill: skill === "writing" || skill === "speaking" ? skill : undefined,
-      offset: Math.max(0, Number(c.req.query("offset")) || 0),
-    }));
-  });
+  app.get("/ielts/feedback", async (c) => c.json(await listFeedback(c.get("user"), c.req.query())));
   app.get("/ielts/feedback/samples", async (c) => c.json(await feedbackSamples()));
   app.get("/ielts/feedback/mistakes", async (c) => c.json(await listWsMistakes(c.get("user"))));
   app.get("/ielts/feedback/:id/cards", async (c) => c.json(await rewriteCards(c.get("user"), uuid.parse(c.req.param("id")))));
