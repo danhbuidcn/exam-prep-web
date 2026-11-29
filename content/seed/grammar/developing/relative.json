@@ -1,0 +1,328 @@
+{
+  "slug": "relative",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Who, which, that and where",
+      "name_vi": "Who, which, that và where",
+      "focus": "Dùng mệnh đề quan hệ xác định và không xác định để nối ý và nâng điểm Grammatical Range trong Writing và Speaking.",
+      "content_vi": "## A. Mệnh đề quan hệ xác định\nDùng **who** (người), **which** (vật), **that** (người/vật), **where** (nơi), **whose** (sở hữu). Mệnh đề xác định cần thiết để biết nói về ai/cái gì, không có dấu phẩy. Có thể bỏ who/which/that khi nó là tân ngữ.\n\nVí dụ IELTS: *People who exercise regularly live longer.* / *The book (that) I read was inspiring.*\n\n| Đại từ | Thay cho |\n|---|---|\n| who | người (chủ ngữ) |\n| which / that | vật |\n| where | nơi chốn |\n| whose | của ai |\n\n**Không nói:** ✗ The man which lives next door is a doctor. → ✓ The man who lives next door is a doctor.\n\n**Vì sao:** Người dùng who, không dùng which.\n\n## B. Mệnh đề không xác định\nThêm thông tin phụ, có **dấu phẩy** hai bên, không dùng that. **Which** còn có thể nói về cả mệnh đề trước.\n\nVí dụ IELTS: *Hanoi, which is the capital, attracts many tourists.* / *Prices rose sharply, which worried consumers.*\n\n| Loại | Dấu phẩy | that |\n|---|---|---|\n| xác định | không | được |\n| không xác định | có | không |\n\n**Không nói:** ✗ My brother, that lives in Hue, is a teacher. → ✓ My brother, who lives in Hue, is a teacher.\n\n**Vì sao:** Mệnh đề không xác định không dùng that.\n\n**Mẹo lấy band:** Dùng \"..., which means that…\" để thêm hệ quả mà không cần câu mới.",
+      "content_en": "## A. Defining relative clauses\nUse **who** (people), **which** (things), **that** (people/things), **where** (places), **whose** (possession). A defining clause is needed to know who/what we mean, with no commas. You can omit who/which/that when it is the object.\n\nIELTS example: *People who exercise regularly live longer.* / *The book (that) I read was inspiring.*\n\n| Pronoun | Refers to |\n|---|---|\n| who | a person (subject) |\n| which / that | a thing |\n| where | a place |\n| whose | possession |\n\n**Don't say:** ✗ The man which lives next door is a doctor. → ✓ The man who lives next door is a doctor.\n\n**Why:** Use who for people, not which.\n\n## B. Non-defining clauses\nExtra information, **commas** on both sides, no that. **Which** can also refer to the whole previous clause.\n\nIELTS example: *Hanoi, which is the capital, attracts many tourists.* / *Prices rose sharply, which worried consumers.*\n\n| Type | Commas | that |\n|---|---|---|\n| defining | no | allowed |\n| non-defining | yes | not allowed |\n\n**Don't say:** ✗ My brother, that lives in Hue, is a teacher. → ✓ My brother, who lives in Hue, is a teacher.\n\n**Why:** Non-defining clauses do not use that.\n\n**Band tip:** Use \"..., which means that…\" to add a consequence without a new sentence.",
+      "high_band_examples": [
+        "People who volunteer regularly tend to be happier and healthier.",
+        "Hanoi, which has a population of eight million, faces serious traffic problems.",
+        "The city where I grew up has changed beyond recognition.",
+        "Prices rose sharply, which left many families struggling."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "The woman ___ teaches me English is very kind.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Người → who.",
+          "explanation_en": "A person → who."
+        },
+        {
+          "type": "recognition",
+          "prompt": "This is the book ___ I told you about.",
+          "options": [
+            "who",
+            "where",
+            "whom is",
+            "that"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Vật → that/which.",
+          "explanation_en": "A thing → that/which."
+        },
+        {
+          "type": "recognition",
+          "prompt": "That is the café ___ we first met.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Nơi chốn → where.",
+          "explanation_en": "A place → where."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He is a writer ___ books are very popular.",
+          "options": [
+            "who",
+            "whose",
+            "which",
+            "that"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Sở hữu → whose.",
+          "explanation_en": "Possession → whose."
+        },
+        {
+          "type": "recognition",
+          "prompt": "My sister, ___ lives in Paris, is an artist.",
+          "options": [
+            "who",
+            "that",
+            "which",
+            "where is"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Không xác định, người → who.",
+          "explanation_en": "Non-defining, person → who."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The company, ___ was founded in 1990, now has 500 staff.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "which"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Không xác định, vật → which.",
+          "explanation_en": "Non-defining, thing → which."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He passed the exam, ___ surprised everyone.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "who"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Which nói về cả mệnh đề trước.",
+          "explanation_en": "Which refers to the whole clause."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The students ___ study hard usually succeed.",
+          "options": [
+            "whose",
+            "who",
+            "what",
+            "where"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Người → who.",
+          "explanation_en": "People → who."
+        },
+        {
+          "type": "fill",
+          "prompt": "The town ___ (where / who) I was born is small.",
+          "answers": [
+            "where"
+          ],
+          "explanation_vi": "Nơi chốn → where.",
+          "explanation_en": "Place → where."
+        },
+        {
+          "type": "fill",
+          "prompt": "Anyone ___ (who / which) wants to join should sign up.",
+          "answers": [
+            "who"
+          ],
+          "explanation_vi": "Người → who.",
+          "explanation_en": "Person → who."
+        },
+        {
+          "type": "fill",
+          "prompt": "The laptop ___ (which / who) I bought last week is already broken.",
+          "answers": [
+            "which"
+          ],
+          "explanation_vi": "Vật → which.",
+          "explanation_en": "Thing → which."
+        },
+        {
+          "type": "fill",
+          "prompt": "She is the teacher ___ (whose) class I enjoy most.",
+          "answers": [
+            "whose"
+          ],
+          "explanation_vi": "Sở hữu → whose.",
+          "explanation_en": "Possession → whose."
+        },
+        {
+          "type": "fill",
+          "prompt": "The report, ___ (which / that) was published in May, shows a clear trend.",
+          "answers": [
+            "which"
+          ],
+          "explanation_vi": "Không xác định không dùng that.",
+          "explanation_en": "Non-defining clauses don't use that."
+        },
+        {
+          "type": "fill",
+          "prompt": "The man ___ (who / which) I met yesterday works at a bank.",
+          "answers": [
+            "who",
+            "whom",
+            "that"
+          ],
+          "explanation_vi": "Người → who/whom/that.",
+          "explanation_en": "Person → who/whom/that."
+        },
+        {
+          "type": "fill",
+          "prompt": "Education, ___ (which) is free here, is a basic right.",
+          "answers": [
+            "which"
+          ],
+          "explanation_vi": "Không xác định → which.",
+          "explanation_en": "Non-defining → which."
+        },
+        {
+          "type": "correct",
+          "prompt": "The person which called me was a stranger.",
+          "answers": [
+            "The person who called me was a stranger."
+          ],
+          "explanation_vi": "Người dùng who.",
+          "explanation_en": "Use who for people."
+        },
+        {
+          "type": "correct",
+          "prompt": "My uncle, that lives in Hue, is a pilot.",
+          "answers": [
+            "My uncle, who lives in Hue, is a pilot."
+          ],
+          "explanation_vi": "Không xác định không dùng that.",
+          "explanation_en": "No that in non-defining clauses."
+        },
+        {
+          "type": "correct",
+          "prompt": "This is the house where I grew up it.",
+          "answers": [
+            "This is the house where I grew up."
+          ],
+          "explanation_vi": "Không thêm đại từ lặp.",
+          "explanation_en": "Don't repeat the pronoun."
+        },
+        {
+          "type": "correct",
+          "prompt": "The students who they study hard pass the exam.",
+          "answers": [
+            "The students who study hard pass the exam."
+          ],
+          "explanation_vi": "Không dùng thêm they.",
+          "explanation_en": "No extra pronoun."
+        },
+        {
+          "type": "correct",
+          "prompt": "The film that we watched last night was excellent.",
+          "already_correct": true,
+          "answers": [
+            "The film that we watched last night was excellent."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "The woman whose her car was stolen called the police.",
+          "answers": [
+            "The woman whose car was stolen called the police."
+          ],
+          "explanation_vi": "Whose đã thay cho sở hữu.",
+          "explanation_en": "Whose already shows possession."
+        },
+        {
+          "type": "transform",
+          "prompt": "I know a man. He speaks five languages. (→ nối bằng who)",
+          "answers": [
+            "I know a man who speaks five languages."
+          ],
+          "explanation_vi": "Dùng who thay cho he.",
+          "explanation_en": "Use who instead of he."
+        },
+        {
+          "type": "transform",
+          "prompt": "This is the park. We played here as children. (→ nối bằng where)",
+          "answers": [
+            "This is the park where we played as children."
+          ],
+          "explanation_vi": "Dùng where cho nơi chốn.",
+          "explanation_en": "Use where for places."
+        },
+        {
+          "type": "transform",
+          "prompt": "The book was long. I read it last week. (→ nối bằng that)",
+          "answers": [
+            "The book that I read last week was long.",
+            "The book I read last week was long."
+          ],
+          "explanation_vi": "That làm tân ngữ có thể bỏ.",
+          "explanation_en": "Object that can be omitted."
+        },
+        {
+          "type": "transform",
+          "prompt": "Mai is my cousin. Her father is a doctor. (→ nối bằng whose)",
+          "answers": [
+            "Mai, whose father is a doctor, is my cousin.",
+            "Mai is my cousin whose father is a doctor."
+          ],
+          "explanation_vi": "Whose + danh từ.",
+          "explanation_en": "Whose + noun."
+        },
+        {
+          "type": "transform",
+          "prompt": "Prices rose. This worried shoppers. (→ nối bằng which)",
+          "answers": [
+            "Prices rose, which worried shoppers."
+          ],
+          "explanation_vi": "Which thay cho cả mệnh đề trước.",
+          "explanation_en": "Which refers to the whole clause."
+        },
+        {
+          "type": "transform",
+          "prompt": "Da Nang is a coastal city. It attracts many tourists. (→ mệnh đề không xác định)",
+          "answers": [
+            "Da Nang, which is a coastal city, attracts many tourists.",
+            "Da Nang, which attracts many tourists, is a coastal city."
+          ],
+          "explanation_vi": "Thêm dấu phẩy hai bên.",
+          "explanation_en": "Add commas on both sides."
+        }
+      ],
+      "check": {
+        "prompt": "The man ___ car was stolen called the police.",
+        "options": [
+          "who",
+          "which",
+          "whose",
+          "whom"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

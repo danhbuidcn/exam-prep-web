@@ -1,0 +1,326 @@
+{
+  "slug": "prepositions",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Prepositions with verbs, adjectives and nouns",
+      "name_vi": "Giới từ đi với động từ, tính từ và danh từ",
+      "focus": "Dùng đúng giới từ đi kèm (depend on, interested in, reason for) và giới từ trong biểu đồ (in, at, by, to).",
+      "content_vi": "## A. Cụm cố định\nNhiều từ luôn đi với một giới từ nhất định, cần học thuộc theo cụm.\n\nVí dụ IELTS: *Success depends on hard work.* / *I am interested in technology.* / *There is a growing demand for skilled workers.*\n\n| Loại | Ví dụ |\n|---|---|\n| động từ | depend on, rely on, apologise for |\n| tính từ | interested in, good at, afraid of |\n| danh từ | reason for, solution to, effect on |\n\n**Không nói:** ✗ I am interested on music. → ✓ I am interested in music.\n\n**Vì sao:** Interested luôn đi với in.\n\n## B. Giới từ trong Task 1\n**Increase/decrease/rise/fall *by*** (mức chênh), **from … to** (khoảng), **at** (mức cố định), **to** (đạt tới), **in** + năm, **between … and**.\n\nVí dụ IELTS: *Sales rose by 20% to 500 units.* / *Prices stood at $10 in 2010.*\n\n| Giới từ | Dùng |\n|---|---|\n| by | mức tăng giảm |\n| to | mức đạt tới |\n| at | mức cố định |\n| from … to | khoảng thay đổi |\n\n**Không nói:** ✗ The rate increased to 5% in 2 points. → ✓ The rate increased by 2 points to 5%.\n\n**Vì sao:** By cho mức chênh, to cho mức cuối.\n\n**Mẹo lấy band:** Học giới từ theo cụm (\"a rise in\", \"an increase of\", \"a solution to\") thay vì từng từ.",
+      "content_en": "## A. Fixed phrases\nMany words always take a specific preposition; learn them as phrases.\n\nIELTS example: *Success depends on hard work.* / *I am interested in technology.* / *There is a growing demand for skilled workers.*\n\n| Type | Examples |\n|---|---|\n| verb | depend on, rely on, apologise for |\n| adjective | interested in, good at, afraid of |\n| noun | reason for, solution to, effect on |\n\n**Don't say:** ✗ I am interested on music. → ✓ I am interested in music.\n\n**Why:** Interested always takes in.\n\n## B. Prepositions in Task 1\n**Increase/decrease/rise/fall *by*** (amount), **from … to** (range), **at** (fixed level), **to** (reaching), **in** + year, **between … and**.\n\nIELTS example: *Sales rose by 20% to 500 units.* / *Prices stood at $10 in 2010.*\n\n| Preposition | Use |\n|---|---|\n| by | amount of change |\n| to | final level |\n| at | fixed level |\n| from … to | range of change |\n\n**Don't say:** ✗ The rate increased to 5% in 2 points. → ✓ The rate increased by 2 points to 5%.\n\n**Why:** By shows the difference; to shows the final level.\n\n**Band tip:** Learn prepositions in chunks (\"a rise in\", \"an increase of\", \"a solution to\") rather than one by one.",
+      "high_band_examples": [
+        "Success in the exam depends largely on regular practice.",
+        "There has been a sharp increase in the demand for online courses.",
+        "The unemployment rate fell by 2% to 5% between 2010 and 2015.",
+        "Governments must find a solution to the housing shortage."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "My grades depend ___ how much I study.",
+          "options": [
+            "on",
+            "of",
+            "in",
+            "at"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Depend on.",
+          "explanation_en": "Depend on."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She is very good ___ maths.",
+          "options": [
+            "in",
+            "on",
+            "with",
+            "at"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Good at.",
+          "explanation_en": "Good at."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There is a rise ___ the number of cyclists.",
+          "options": [
+            "of",
+            "on",
+            "in",
+            "at"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "A rise in.",
+          "explanation_en": "A rise in."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The price increased ___ 10% last year.",
+          "options": [
+            "to",
+            "by",
+            "at",
+            "of"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Tăng thêm bao nhiêu → by.",
+          "explanation_en": "Amount of increase → by."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Sales stood ___ 300 units in 2012.",
+          "options": [
+            "at",
+            "by",
+            "on",
+            "to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Mức cố định → at.",
+          "explanation_en": "Fixed level → at."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I apologise ___ the delay.",
+          "options": [
+            "of",
+            "about to",
+            "with",
+            "for"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Apologise for.",
+          "explanation_en": "Apologise for."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We need a solution ___ this problem.",
+          "options": [
+            "of",
+            "for to",
+            "to",
+            "at"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "A solution to.",
+          "explanation_en": "A solution to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He is afraid ___ spiders.",
+          "options": [
+            "from",
+            "of",
+            "at",
+            "for"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Afraid of.",
+          "explanation_en": "Afraid of."
+        },
+        {
+          "type": "fill",
+          "prompt": "We are waiting ___ (for) the bus.",
+          "answers": [
+            "for"
+          ],
+          "explanation_vi": "Wait for.",
+          "explanation_en": "Wait for."
+        },
+        {
+          "type": "fill",
+          "prompt": "She is married ___ (to) a doctor.",
+          "answers": [
+            "to"
+          ],
+          "explanation_vi": "Married to.",
+          "explanation_en": "Married to."
+        },
+        {
+          "type": "fill",
+          "prompt": "The demand ___ (for) electric cars is growing.",
+          "answers": [
+            "for"
+          ],
+          "explanation_vi": "Demand for.",
+          "explanation_en": "Demand for."
+        },
+        {
+          "type": "fill",
+          "prompt": "The number rose ___ (from) 20 to 50.",
+          "answers": [
+            "from"
+          ],
+          "explanation_vi": "From … to.",
+          "explanation_en": "From … to."
+        },
+        {
+          "type": "fill",
+          "prompt": "I am not familiar ___ (with) this software.",
+          "answers": [
+            "with"
+          ],
+          "explanation_vi": "Familiar with.",
+          "explanation_en": "Familiar with."
+        },
+        {
+          "type": "fill",
+          "prompt": "He is responsible ___ (for) the project.",
+          "answers": [
+            "for"
+          ],
+          "explanation_vi": "Responsible for.",
+          "explanation_en": "Responsible for."
+        },
+        {
+          "type": "fill",
+          "prompt": "Smoking has a bad effect ___ (on) health.",
+          "answers": [
+            "on"
+          ],
+          "explanation_vi": "Effect on.",
+          "explanation_en": "Effect on."
+        },
+        {
+          "type": "correct",
+          "prompt": "I am interested on art.",
+          "answers": [
+            "I am interested in art."
+          ],
+          "explanation_vi": "Interested in.",
+          "explanation_en": "Interested in."
+        },
+        {
+          "type": "correct",
+          "prompt": "She depends of her parents.",
+          "answers": [
+            "She depends on her parents."
+          ],
+          "explanation_vi": "Depend on.",
+          "explanation_en": "Depend on."
+        },
+        {
+          "type": "correct",
+          "prompt": "The cost increased to 3% by 2010.",
+          "answers": [
+            "The cost increased by 3% in 2010."
+          ],
+          "explanation_vi": "By cho mức tăng, in cho năm.",
+          "explanation_en": "By for amount, in for year."
+        },
+        {
+          "type": "correct",
+          "prompt": "He is good in football.",
+          "answers": [
+            "He is good at football."
+          ],
+          "explanation_vi": "Good at.",
+          "explanation_en": "Good at."
+        },
+        {
+          "type": "correct",
+          "prompt": "We are looking forward to the holiday.",
+          "already_correct": true,
+          "answers": [
+            "We are looking forward to the holiday."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "There is a reason of this delay.",
+          "answers": [
+            "There is a reason for this delay."
+          ],
+          "explanation_vi": "Reason for.",
+          "explanation_en": "Reason for."
+        },
+        {
+          "type": "transform",
+          "prompt": "The rate was 5%. It was 8%. (→ dùng from … to)",
+          "answers": [
+            "The rate rose from 5% to 8%.",
+            "The rate increased from 5% to 8%."
+          ],
+          "explanation_vi": "From … to.",
+          "explanation_en": "From … to."
+        },
+        {
+          "type": "transform",
+          "prompt": "Prices grew. The growth was 4%. (→ dùng by)",
+          "answers": [
+            "Prices grew by 4%.",
+            "Prices rose by 4%."
+          ],
+          "explanation_vi": "By + mức tăng.",
+          "explanation_en": "By + amount."
+        },
+        {
+          "type": "transform",
+          "prompt": "They need help. (→ dùng in need of)",
+          "answers": [
+            "They are in need of help."
+          ],
+          "explanation_vi": "In need of.",
+          "explanation_en": "In need of."
+        },
+        {
+          "type": "transform",
+          "prompt": "She likes art. (→ dùng interested in)",
+          "answers": [
+            "She is interested in art."
+          ],
+          "explanation_vi": "Interested in.",
+          "explanation_en": "Interested in."
+        },
+        {
+          "type": "transform",
+          "prompt": "Why did the delay happen? (→ dùng reason for)",
+          "answers": [
+            "What was the reason for the delay?"
+          ],
+          "explanation_vi": "Reason for.",
+          "explanation_en": "Reason for."
+        },
+        {
+          "type": "transform",
+          "prompt": "Unemployment dropped to 5% from 7%. (→ đổi sang dạng by)",
+          "answers": [
+            "Unemployment dropped by 2% to 5%.",
+            "Unemployment dropped by 2 percentage points to 5%."
+          ],
+          "explanation_vi": "By + mức chênh, to + mức cuối.",
+          "explanation_en": "By + difference, to + final level."
+        }
+      ],
+      "check": {
+        "prompt": "The government must find a solution ___ the housing shortage.",
+        "options": [
+          "of",
+          "at",
+          "to",
+          "with"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

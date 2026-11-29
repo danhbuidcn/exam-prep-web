@@ -1,0 +1,331 @@
+{
+  "slug": "comparing",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Comparing and contrasting ideas",
+      "name_vi": "So sánh và đối chiếu ý",
+      "focus": "Dùng liên từ và cấu trúc so sánh (whereas, while, however, similarly, as … as) để so sánh số liệu và quan điểm.",
+      "content_vi": "## A. Đối chiếu (contrast)\n**Whereas / while** nối hai vế trái ngược trong một câu. **However / On the other hand** mở câu mới và có dấu phẩy. **Although / even though** + mệnh đề; **despite / in spite of** + danh từ hoặc V-ing.\n\nVí dụ IELTS: *Rural areas are quiet, whereas cities are noisy.* / *Although it was expensive, many people bought it.*\n\n| Từ | Đi với |\n|---|---|\n| whereas, while, although | mệnh đề |\n| despite, in spite of | danh từ / V-ing |\n| however | đứng đầu câu, có dấu phẩy |\n\n**Không nói:** ✗ Despite it was raining, we went out. → ✓ Despite the rain, we went out.\n\n**Vì sao:** Despite đi với danh từ, không đi với mệnh đề.\n\n## B. Điểm giống nhau (similarity)\n**Similarly, likewise, in the same way** mở câu. **Both … and, as … as, the same as, like** dùng trong câu. So sánh hơn: **more/less … than**.\n\nVí dụ IELTS: *Both men and women prefer online shopping.* / *Train travel is as popular as bus travel.*\n\n| Cấu trúc | Ví dụ |\n|---|---|\n| as + adj + as | as cheap as |\n| the same as | the same price as |\n| similarly, | Similarly, women … |\n\n**Không nói:** ✗ Sales in 2020 were same as 2019. → ✓ Sales in 2020 were the same as in 2019.\n\n**Vì sao:** \"The same\" cần mạo từ \"the\".\n\n**Mẹo lấy band:** Trong Task 1, mỗi đoạn dùng ít nhất một cấu trúc đối chiếu (whereas, while) để thể hiện range.",
+      "content_en": "## A. Contrast\n**Whereas / while** join two opposite parts in one sentence. **However / On the other hand** start a new sentence and take a comma. **Although / even though** + clause; **despite / in spite of** + noun or V-ing.\n\nIELTS example: *Rural areas are quiet, whereas cities are noisy.* / *Although it was expensive, many people bought it.*\n\n| Word | Followed by |\n|---|---|\n| whereas, while, although | a clause |\n| despite, in spite of | noun / V-ing |\n| however | sentence start, with comma |\n\n**Don't say:** ✗ Despite it was raining, we went out. → ✓ Despite the rain, we went out.\n\n**Why:** Despite takes a noun, not a clause.\n\n## B. Similarity\n**Similarly, likewise, in the same way** start a sentence. **Both … and, as … as, the same as, like** work inside a sentence. Comparatives: **more/less … than**.\n\nIELTS example: *Both men and women prefer online shopping.* / *Train travel is as popular as bus travel.*\n\n| Structure | Example |\n|---|---|\n| as + adj + as | as cheap as |\n| the same as | the same price as |\n| similarly, | Similarly, women … |\n\n**Don't say:** ✗ Sales in 2020 were same as 2019. → ✓ Sales in 2020 were the same as in 2019.\n\n**Why:** \"The same\" needs the article \"the\".\n\n**Band tip:** In Task 1, use at least one contrast structure (whereas, while) in each paragraph to show range.",
+      "high_band_examples": [
+        "Rural areas have limited services, whereas cities offer a wide range of facilities.",
+        "Despite the rising cost of living, savings rates remained stable.",
+        "Car travel was as popular as train travel in 2010, but the gap widened afterwards.",
+        "Similarly, the proportion of older workers increased in both countries."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Tea is cheap, ___ coffee is expensive.",
+          "options": [
+            "despite",
+            "whereas",
+            "because of",
+            "in spite"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Đối chiếu hai vế → whereas.",
+          "explanation_en": "Contrast of two parts → whereas."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ the heavy traffic, we arrived on time.",
+          "options": [
+            "Despite",
+            "Although",
+            "However",
+            "Whereas"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Despite + danh từ.",
+          "explanation_en": "Despite + noun."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ he was tired, he kept working.",
+          "options": [
+            "Despite",
+            "In spite",
+            "However of",
+            "Although"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Although + mệnh đề.",
+          "explanation_en": "Although + clause."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Buses are slow. ___, they are cheap.",
+          "options": [
+            "Although",
+            "Despite",
+            "However,",
+            "Whereas,"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "However mở câu mới có dấu phẩy.",
+          "explanation_en": "However starts a new sentence with a comma."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Sales in 2020 were the same ___ in 2019.",
+          "options": [
+            "than",
+            "as",
+            "like",
+            "to"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "The same as.",
+          "explanation_en": "The same as."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Train tickets are not as expensive ___ plane tickets.",
+          "options": [
+            "as",
+            "than",
+            "like",
+            "that"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Not as … as.",
+          "explanation_en": "Not as … as."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Men prefer sports. ___, women prefer reading.",
+          "options": [
+            "Likewise,",
+            "Similarly,",
+            "Both,",
+            "On the other hand,"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đối chiếu → on the other hand.",
+          "explanation_en": "Contrast → on the other hand."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ men and women spend more time online than before.",
+          "options": [
+            "Either",
+            "Neither of",
+            "Both",
+            "Each"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Both … and.",
+          "explanation_en": "Both … and."
+        },
+        {
+          "type": "fill",
+          "prompt": "Cities are crowded, ___ (while / whereas) villages are quiet.",
+          "answers": [
+            "while",
+            "whereas"
+          ],
+          "explanation_vi": "Đối chiếu trong cùng câu.",
+          "explanation_en": "Contrast in one sentence."
+        },
+        {
+          "type": "fill",
+          "prompt": "In spite ___ (of) the cost, many people bought it.",
+          "answers": [
+            "of"
+          ],
+          "explanation_vi": "In spite of + danh từ.",
+          "explanation_en": "In spite of + noun."
+        },
+        {
+          "type": "fill",
+          "prompt": "Online learning is as effective ___ (as) classroom learning.",
+          "answers": [
+            "as"
+          ],
+          "explanation_vi": "As … as.",
+          "explanation_en": "As … as."
+        },
+        {
+          "type": "fill",
+          "prompt": "Women earn ___ (less) than men in this field.",
+          "answers": [
+            "less"
+          ],
+          "explanation_vi": "Less … than.",
+          "explanation_en": "Less … than."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (although) the plan was risky, it succeeded.",
+          "answers": [
+            "although",
+            "Although"
+          ],
+          "explanation_vi": "Although + mệnh đề.",
+          "explanation_en": "Although + clause."
+        },
+        {
+          "type": "fill",
+          "prompt": "Prices fell in 2019. ___ (similarly / however), wages remained stable.",
+          "answers": [
+            "similarly",
+            "Similarly",
+            "likewise",
+            "Likewise"
+          ],
+          "explanation_vi": "Điểm giống nhau → similarly.",
+          "explanation_en": "Similarity → similarly."
+        },
+        {
+          "type": "fill",
+          "prompt": "The two cities are very different ___ (from) each other.",
+          "answers": [
+            "from"
+          ],
+          "explanation_vi": "Different from.",
+          "explanation_en": "Different from."
+        },
+        {
+          "type": "correct",
+          "prompt": "Despite it was cold, we went swimming.",
+          "answers": [
+            "Despite the cold, we went swimming."
+          ],
+          "explanation_vi": "Despite + danh từ.",
+          "explanation_en": "Despite + noun."
+        },
+        {
+          "type": "correct",
+          "prompt": "Prices are same as last year.",
+          "answers": [
+            "Prices are the same as last year."
+          ],
+          "explanation_vi": "Thiếu mạo từ the.",
+          "explanation_en": "Missing article the."
+        },
+        {
+          "type": "correct",
+          "prompt": "Cars are faster than bikes, however bikes are cheaper.",
+          "answers": [
+            "Cars are faster than bikes; however, bikes are cheaper."
+          ],
+          "explanation_vi": "However cần dấu chấm phẩy hoặc câu mới.",
+          "explanation_en": "However needs a semicolon or new sentence."
+        },
+        {
+          "type": "correct",
+          "prompt": "Although it rained, but we played football.",
+          "answers": [
+            "Although it rained, we played football."
+          ],
+          "explanation_vi": "Không dùng although và but cùng lúc.",
+          "explanation_en": "Don't use although and but together."
+        },
+        {
+          "type": "correct",
+          "prompt": "Public transport is cheaper than driving.",
+          "already_correct": true,
+          "answers": [
+            "Public transport is cheaper than driving."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Car sales are not so high than last year.",
+          "answers": [
+            "Car sales are not as high as last year."
+          ],
+          "explanation_vi": "Not as … as.",
+          "explanation_en": "Not as … as."
+        },
+        {
+          "type": "transform",
+          "prompt": "Cats are quiet. Dogs are noisy. (→ nối bằng whereas)",
+          "answers": [
+            "Cats are quiet, whereas dogs are noisy."
+          ],
+          "explanation_vi": "Whereas nối hai vế trái ngược.",
+          "explanation_en": "Whereas joins opposite parts."
+        },
+        {
+          "type": "transform",
+          "prompt": "It was raining. We went out. (→ dùng although)",
+          "answers": [
+            "Although it was raining, we went out.",
+            "We went out although it was raining."
+          ],
+          "explanation_vi": "Although + mệnh đề.",
+          "explanation_en": "Although + clause."
+        },
+        {
+          "type": "transform",
+          "prompt": "It was raining. We went out. (→ dùng despite + danh từ)",
+          "answers": [
+            "Despite the rain, we went out.",
+            "We went out despite the rain."
+          ],
+          "explanation_vi": "Despite + danh từ.",
+          "explanation_en": "Despite + noun."
+        },
+        {
+          "type": "transform",
+          "prompt": "Trains are expensive. Buses are cheap. (→ dùng however)",
+          "answers": [
+            "Trains are expensive. However, buses are cheap.",
+            "Trains are expensive; however, buses are cheap."
+          ],
+          "explanation_vi": "However + dấu phẩy.",
+          "explanation_en": "However + comma."
+        },
+        {
+          "type": "transform",
+          "prompt": "Bus fares are low, and train fares are low. (→ dùng both … and)",
+          "answers": [
+            "Both bus fares and train fares are low."
+          ],
+          "explanation_vi": "Both … and.",
+          "explanation_en": "Both … and."
+        },
+        {
+          "type": "transform",
+          "prompt": "Her essay is better than mine. (→ dùng not as … as)",
+          "answers": [
+            "My essay is not as good as hers."
+          ],
+          "explanation_vi": "Not as … as.",
+          "explanation_en": "Not as … as."
+        }
+      ],
+      "check": {
+        "prompt": "City life is fast, ___ rural life is slow.",
+        "options": [
+          "despite",
+          "because",
+          "whereas",
+          "so that"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "slug": "verb-patterns",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Gerund or infinitive",
+      "name_vi": "Danh động từ hay nguyên mẫu",
+      "focus": "Chọn đúng V-ing hoặc to + V sau các động từ thường gặp (enjoy, decide, stop, remember) trong Speaking và Writing.",
+      "content_vi": "## A. Động từ + V-ing hoặc to + V\nMột số động từ chỉ đi với **V-ing**: enjoy, avoid, suggest, finish, consider, keep, mind. Một số chỉ đi với **to + V**: decide, hope, plan, want, agree, manage, refuse.\n\nVí dụ IELTS: *I enjoy reading novels.* / *I decided to study abroad.*\n\n| Nhóm | Ví dụ |\n|---|---|\n| + V-ing | enjoy, avoid, suggest, finish |\n| + to V | decide, hope, plan, manage |\n\n**Không nói:** ✗ I enjoy to read. → ✓ I enjoy reading.\n\n**Vì sao:** Enjoy luôn đi với V-ing.\n\n## B. Đổi nghĩa\n**Stop, remember, try, forget** đổi nghĩa theo dạng đi sau. Giới từ luôn đi với V-ing.\n\nVí dụ IELTS: *I stopped to buy water.* (dừng lại để mua) / *I stopped drinking coffee.* (bỏ hẳn) / *She is good at solving problems.*\n\n| Cụm | Nghĩa |\n|---|---|\n| stop to V | dừng lại để làm |\n| stop V-ing | ngừng làm |\n| remember to V | nhớ phải làm |\n| remember V-ing | nhớ đã làm |\n\n**Không nói:** ✗ I look forward to meet you. → ✓ I look forward to meeting you.\n\n**Vì sao:** Trong look forward to, \"to\" là giới từ nên theo sau là V-ing.\n\n**Mẹo lấy band:** Dùng \"be used to + V-ing\", \"avoid + V-ing\", \"manage to + V\" cho câu tự nhiên hơn.",
+      "content_en": "## A. Verb + V-ing or to + V\nSome verbs take only **V-ing**: enjoy, avoid, suggest, finish, consider, keep, mind. Others take only **to + V**: decide, hope, plan, want, agree, manage, refuse.\n\nIELTS example: *I enjoy reading novels.* / *I decided to study abroad.*\n\n| Group | Examples |\n|---|---|\n| + V-ing | enjoy, avoid, suggest, finish |\n| + to V | decide, hope, plan, manage |\n\n**Don't say:** ✗ I enjoy to read. → ✓ I enjoy reading.\n\n**Why:** Enjoy always takes V-ing.\n\n## B. Change of meaning\n**Stop, remember, try, forget** change meaning with the form that follows. A preposition is always followed by V-ing.\n\nIELTS example: *I stopped to buy water.* (paused in order to) / *I stopped drinking coffee.* (quit) / *She is good at solving problems.*\n\n| Phrase | Meaning |\n|---|---|\n| stop to V | pause in order to do |\n| stop V-ing | quit doing |\n| remember to V | remember what to do |\n| remember V-ing | remember a past action |\n\n**Don't say:** ✗ I look forward to meet you. → ✓ I look forward to meeting you.\n\n**Why:** In look forward to, \"to\" is a preposition, so V-ing follows.\n\n**Band tip:** Use \"be used to + V-ing\", \"avoid + V-ing\", \"manage to + V\" for more natural sentences.",
+      "high_band_examples": [
+        "I managed to complete the survey even though the deadline had been moved.",
+        "Many students avoid speaking in class because they fear making mistakes.",
+        "I am looking forward to hearing about your results.",
+        "I will never forget travelling alone for the first time."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "She enjoys ___ with children.",
+          "options": [
+            "to work",
+            "working",
+            "work",
+            "worked"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Enjoy + V-ing.",
+          "explanation_en": "Enjoy + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "We decided ___ a new car.",
+          "options": [
+            "to buy",
+            "buying",
+            "buy",
+            "bought"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Decide + to V.",
+          "explanation_en": "Decide + to V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He suggested ___ a taxi.",
+          "options": [
+            "to take",
+            "take",
+            "took",
+            "taking"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Suggest + V-ing.",
+          "explanation_en": "Suggest + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I am interested in ___ medicine.",
+          "options": [
+            "study",
+            "to study",
+            "studying",
+            "studied"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Giới từ + V-ing.",
+          "explanation_en": "Preposition + V-ing."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She managed ___ the exam despite being ill.",
+          "options": [
+            "passing",
+            "to pass",
+            "pass",
+            "passed"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Manage + to V.",
+          "explanation_en": "Manage + to V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I stopped ___ because I was tired.",
+          "options": [
+            "to rest",
+            "resting",
+            "rest",
+            "rested"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Dừng lại để làm gì → to V.",
+          "explanation_en": "Stopped in order to rest → to V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Please remember ___ the door when you leave.",
+          "options": [
+            "locking",
+            "lock",
+            "locked",
+            "to lock"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Nhớ phải làm → to V.",
+          "explanation_en": "Remember a task → to V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "They avoided ___ the main road.",
+          "options": [
+            "to use",
+            "use",
+            "using",
+            "used"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Avoid + V-ing.",
+          "explanation_en": "Avoid + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "He refused ___ (answer) the question.",
+          "answers": [
+            "to answer"
+          ],
+          "explanation_vi": "Refuse + to V.",
+          "explanation_en": "Refuse + to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "I can't help ___ (laugh) when I see that video.",
+          "answers": [
+            "laughing"
+          ],
+          "explanation_vi": "Can't help + V-ing.",
+          "explanation_en": "Can't help + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "We hope ___ (visit) Japan next year.",
+          "answers": [
+            "to visit"
+          ],
+          "explanation_vi": "Hope + to V.",
+          "explanation_en": "Hope + to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "She is afraid of ___ (fly).",
+          "answers": [
+            "flying"
+          ],
+          "explanation_vi": "Giới từ + V-ing.",
+          "explanation_en": "Preposition + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "He finished ___ (write) the essay at midnight.",
+          "answers": [
+            "writing"
+          ],
+          "explanation_vi": "Finish + V-ing.",
+          "explanation_en": "Finish + V-ing."
+        },
+        {
+          "type": "fill",
+          "prompt": "I forgot ___ (post) the letter, so it is still on my desk.",
+          "answers": [
+            "to post"
+          ],
+          "explanation_vi": "Quên phải làm → to V.",
+          "explanation_en": "Forgot a task → to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Would you mind ___ (open) the window?",
+          "answers": [
+            "opening"
+          ],
+          "explanation_vi": "Mind + V-ing.",
+          "explanation_en": "Mind + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "I enjoy to swim in the evening.",
+          "answers": [
+            "I enjoy swimming in the evening."
+          ],
+          "explanation_vi": "Enjoy + V-ing.",
+          "explanation_en": "Enjoy + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "She decided leaving the company.",
+          "answers": [
+            "She decided to leave the company."
+          ],
+          "explanation_vi": "Decide + to V.",
+          "explanation_en": "Decide + to V."
+        },
+        {
+          "type": "correct",
+          "prompt": "I look forward to see you.",
+          "answers": [
+            "I look forward to seeing you."
+          ],
+          "explanation_vi": "To là giới từ → V-ing.",
+          "explanation_en": "To is a preposition → V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "He avoided to answer the question.",
+          "answers": [
+            "He avoided answering the question."
+          ],
+          "explanation_vi": "Avoid + V-ing.",
+          "explanation_en": "Avoid + V-ing."
+        },
+        {
+          "type": "correct",
+          "prompt": "We plan to expand the business next year.",
+          "already_correct": true,
+          "answers": [
+            "We plan to expand the business next year."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is good at to solve problems.",
+          "answers": [
+            "She is good at solving problems."
+          ],
+          "explanation_vi": "Giới từ + V-ing.",
+          "explanation_en": "Preposition + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "I stopped. I bought a coffee. (→ dùng stop to)",
+          "answers": [
+            "I stopped to buy a coffee."
+          ],
+          "explanation_vi": "Stop to V = dừng để làm.",
+          "explanation_en": "Stop to V = pause in order to."
+        },
+        {
+          "type": "transform",
+          "prompt": "I no longer smoke. (→ dùng stop)",
+          "answers": [
+            "I stopped smoking.",
+            "I have stopped smoking."
+          ],
+          "explanation_vi": "Stop V-ing = bỏ hẳn.",
+          "explanation_en": "Stop V-ing = quit."
+        },
+        {
+          "type": "transform",
+          "prompt": "She wants to travel. She hopes it will happen. (→ nối bằng hope)",
+          "answers": [
+            "She hopes to travel."
+          ],
+          "explanation_vi": "Hope + to V.",
+          "explanation_en": "Hope + to V."
+        },
+        {
+          "type": "transform",
+          "prompt": "He said he would help. He agreed. (→ dùng agree)",
+          "answers": [
+            "He agreed to help."
+          ],
+          "explanation_vi": "Agree + to V.",
+          "explanation_en": "Agree + to V."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is a pleasure for me to meet you. (→ dùng looking forward)",
+          "answers": [
+            "I am looking forward to meeting you."
+          ],
+          "explanation_vi": "Look forward to + V-ing.",
+          "explanation_en": "Look forward to + V-ing."
+        },
+        {
+          "type": "transform",
+          "prompt": "Reading is something I enjoy. (→ viết lại với enjoy)",
+          "answers": [
+            "I enjoy reading."
+          ],
+          "explanation_vi": "Enjoy + V-ing.",
+          "explanation_en": "Enjoy + V-ing."
+        }
+      ],
+      "check": {
+        "prompt": "He is used to ___ up early.",
+        "options": [
+          "get",
+          "to get",
+          "getting",
+          "got"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}
