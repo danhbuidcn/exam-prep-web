@@ -216,7 +216,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
  * `footer` replaces the page bar (the "Xem thêm" button of the "Thêm" kind); `paging: false` hides the bar.
  */
 export function ListFrame({
-  locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra,
+  locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra, onFilterChange, onClear,
 }: {
   locale: Locale;
   placeholder: string;
@@ -232,13 +232,20 @@ export function ListFrame({
   empty?: React.ReactNode;
   children: React.ReactNode;
   toolbarExtra?: React.ReactNode;
+  /** Called after the user picks a filter value (e.g. to remember it on this device). */
+  onFilterChange?: (key: string, value: string) => void;
+  /** Called when the user clears the search and filters. */
+  onClear?: () => void;
 }) {
   const { go, pending } = useListNav();
   const frame = useRef<HTMLDivElement>(null);
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(locale, key), vars);
   const chosen = filters.filter((f) => !f.sticky && state.filters[f.key]);
   const any = Boolean(state.q) || chosen.length > 0;
-  const clearAll = () => go({ q: "", filters: Object.fromEntries(filters.filter((f) => !f.sticky).map((f) => [f.key, "all"])) });
+  const clearAll = () => {
+    onClear?.();
+    go({ q: "", filters: Object.fromEntries(filters.filter((f) => !f.sticky).map((f) => [f.key, "all"])) });
+  };
   const toTop = (patch: Patch) => {
     frame.current?.scrollIntoView({ block: "start" });
     go(patch);
@@ -250,7 +257,7 @@ export function ListFrame({
         {filters.length > 0 && (
           <div className="-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0">
             {filters.map((f) => (
-              <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => go({ filters: { [f.key]: v } })} />
+              <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => { onFilterChange?.(f.key, v); go({ filters: { [f.key]: v } }); }} />
             ))}
           </div>
         )}
@@ -265,7 +272,7 @@ export function ListFrame({
           return (
             <span key={f.key} className="inline-flex h-7 items-center gap-1 rounded-full bg-primary/10 pl-3 pr-1 text-xs font-medium text-primary-text">
               {f.label}: {label}
-              <button type="button" aria-label={tr("list.removeFilter", { name: f.label })} onClick={() => go({ filters: { [f.key]: "all" } })} className="grid size-5 place-items-center rounded-full hover:bg-primary/15">
+              <button type="button" aria-label={tr("list.removeFilter", { name: f.label })} onClick={() => { onFilterChange?.(f.key, "all"); go({ filters: { [f.key]: "all" } }); }} className="grid size-5 place-items-center rounded-full hover:bg-primary/15">
                 <X className="size-3" aria-hidden />
               </button>
             </span>

@@ -72,6 +72,7 @@ const LISTS = [
   { id: "dictation", path: "/ielts/dictation", item: "article", max: 12, search: "market", filter: ["level", "A1"], paged: "page", title: "l9-chinh-ta" },
   { id: "grammar", path: "/ielts/grammar", item: "[data-testid=list-card]", max: 12, search: "present", filter: ["tier", "a1a2"], paged: "page", title: "l8-chu-diem-ngu-phap" },
   { id: "mistakes", path: "/ielts/grammar/mistakes", item: "article", max: 30, search: "", filter: ["topic", ""], paged: "more", title: "l7-loi-sai-ngu-phap", seed: seedGrammarMistakes },
+  { id: "shadowing", path: "/ielts/shadowing?q=a", item: "article", max: 24, search: "market", filter: ["level", "A2"], paged: "more", title: "l10-shadowing-xem-tat-ca" },
   { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
 

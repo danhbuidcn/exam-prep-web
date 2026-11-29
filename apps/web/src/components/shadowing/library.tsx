@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { BookOpen, Bookmark, Download, Globe, Headphones, Mic, PenLine, Search, Volume2, type LucideIcon } from "lucide-react";
+import { BookOpen, Bookmark, Download, Globe, Headphones, Mic, PenLine, Volume2, type LucideIcon } from "lucide-react";
 import type { ShadowKind, ShadowLesson } from "@exam-prep/core";
 import { Button } from "@/components/ui/button";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { LoadMoreFooter } from "@/components/list/load-more";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -29,20 +31,24 @@ const TINT: Record<ShadowKind, string> = {
 const chipCls = (on: boolean) =>
   cn("inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-medium max-md:min-h-11", on ? "border-primary bg-primary/10 text-primary-text" : "bg-card hover:border-primary/60");
 
-/** F1: the shadowing library. Filters live in the URL; level and saved lessons are kept on this device. */
+const PAGE = 24;
+
+/** F1: the shadowing library (L10). Search, level and topic filters live in the URL (level also on this device); the "see all" grid shows 24 at a time. */
 export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
-  const router = useRouter();
   const params = useSearchParams();
+  const router = useRouter();
   const tab = (TABS as string[]).includes(params.get("kind") ?? "") ? (params.get("kind") as Tab) : "all";
-  const q = params.get("q") ?? "";
+  const q = (params.get("q") ?? "").slice(0, 60);
   const short = params.get("short") === "1";
   const sort = params.get("sort") ?? "new";
   const part = params.get("part") ?? "all";
+  const topic = params.get("topic") ?? "all";
   const [savedLevel, setSavedLevel] = useLocalState<string>("shadowing:level", "all");
   const level = params.get("level") ?? savedLevel;
   const [saved, setSaved] = useLocalState<string[]>("shadowing:saved", []);
-  const [query, setQuery] = useState(q);
+  const [shown, setShown] = useState(PAGE);
+  const categories = useMemo(() => [...new Set(items.map((x) => x.category).filter(Boolean))].sort((a, b) => a.localeCompare(b)), [items]);
 
   const go = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params);
@@ -74,6 +80,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
       if (tab === "user") return false;
       if (tab === "saved" ? !saved.includes(x.id) : tab !== "all" && x.kind !== tab) return false;
       if (level !== "all" && x.cefr !== level) return false;
+      if (topic !== "all" && x.category !== topic) return false;
       if (short && x.seconds > 300) return false;
       if (part !== "all" && String(x.part) !== part) return false;
       if (key && !plain(`${x.title} ${x.category}`).includes(key)) return false;
@@ -82,21 +89,16 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
     if (sort === "short") out.sort((a, b) => a.seconds - b.seconds);
     else if (sort === "level") out.sort((a, b) => CEFR_LEVELS.indexOf(a.cefr) - CEFR_LEVELS.indexOf(b.cefr));
     return out;
-  }, [items, tab, saved, level, short, part, q, sort]);
+  }, [items, tab, saved, level, topic, short, part, q, sort]);
+
+  // A new search, filter or tab starts again from the first 24.
+  const view = [tab, level, topic, short, part, q, sort].join("|");
+  useEffect(() => setShown(PAGE), [view]);
 
   const toggleSave = (x: ShadowLesson) => {
     const on = saved.includes(x.id);
     setSaved(on ? saved.filter((id) => id !== x.id) : [...saved, x.id]);
     toast(tr(on ? "s6.sh.unsaved" : "s6.sh.saved"));
-  };
-  const setLevel = (l: string) => {
-    setSavedLevel(l);
-    go({ level: l === "all" ? null : l });
-  };
-  const clear = () => {
-    setSavedLevel("all");
-    setQuery("");
-    router.replace("/ielts/shadowing");
   };
 
   const playerQuery = () => {
@@ -108,8 +110,9 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   };
   const card = (x: ShadowLesson) => <LessonCard key={x.id} item={x} locale={locale} saved={saved.includes(x.id)} onSave={() => toggleSave(x)} href={`/ielts/shadowing/${x.id}${playerQuery()}`} />;
 
+  const carousels = tab === "all" && !q && list.length > 0;
   let body: React.ReactNode;
-  if (tab === "all" && !q && list.length) {
+  if (carousels) {
     body = KINDS.map((k) => {
       const rows = list.filter((x) => x.kind === k);
       if (!rows.length) return null;
@@ -125,66 +128,66 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
         </section>
       );
     });
-  } else if (list.length) {
-    body = <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{list.map(card)}</div>;
-  } else if (tab === "saved") {
-    body = <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />;
-  } else if (tab === "user") {
-    body = <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} />;
   } else {
-    body = <Empty icon={Search} title={tr("s6.sh.emptyFilter")} action={<Button variant="outline" onClick={clear}>{tr("s6.sh.clearFilter")}</Button>} />;
+    body = <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="list-grid">{list.slice(0, shown).map(card)}</div>;
   }
+
+  const empty =
+    tab === "saved" ? <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />
+    : tab === "user" ? <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} />
+    : undefined;
+
+  const filters: ListFilterDef[] = [
+    { key: "level", label: tr("list.f.level"), options: CEFR_LEVELS.map((l) => ({ value: l, label: l })) },
+    { key: "topic", label: tr("list.f.topic"), options: categories.map((c) => ({ value: c, label: c })) },
+  ];
 
   return (
     <div className="space-y-4">
       <h1 className="sr-only">{tr("s6.sh.title")}</h1>
       <p className="text-muted-foreground">{tr("s6.sh.lead")}</p>
-      <form
-        role="search"
-        className="max-w-[480px]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          go({ q: query.trim() || null });
-        }}
+      <ListFrame
+        locale={locale}
+        placeholder={tr("s6.sh.search")}
+        filters={filters}
+        state={{ q, filters: { ...(level !== "all" && { level }), ...(topic !== "all" && { topic }) }, page: 1, size: PAGE }}
+        total={list.length}
+        defaultSize={PAGE}
+        empty={empty}
+        onFilterChange={(key, value) => key === "level" && setSavedLevel(value)}
+        onClear={() => setSavedLevel("all")}
+        paging={false}
+        footer={carousels ? undefined : <LoadMoreFooter shown={Math.min(shown, list.length)} total={list.length} batch={PAGE} pending={false} failed={false} onMore={() => setShown(shown + PAGE)} locale={locale} />}
       >
-        <label className="flex min-h-12 items-center gap-2 rounded-xl border bg-card px-3 focus-within:border-primary">
-          <Search className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("s6.sh.search")} aria-label={tr("s6.sh.search")} className="min-w-0 flex-1 bg-transparent outline-none" />
-        </label>
-      </form>
-      <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto px-1">
-        <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
-          {TABS.map((k) => (
-            <Link
-              key={k}
-              href={tabHref(k)}
-              aria-current={tab === k ? "page" : undefined}
-              className={cn("inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium max-md:min-h-11", tab === k ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground")}
-            >
-              {tr(`s6.sh.kind.${k}`)} <small className="text-xs text-muted-foreground tabular-nums">{counts[k] ?? 0}</small>
-            </Link>
-          ))}
-        </div>
-      </nav>
-      <div role="radiogroup" aria-label={tr("s6.sh.level")} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {["all", ...CEFR_LEVELS].map((l) => (
-          <button key={l} type="button" role="radio" aria-checked={level === l} onClick={() => setLevel(l)} className={chipCls(level === l)}>
-            {l === "all" ? tr("s6.sh.allLevels") : l}
-          </button>
-        ))}
-      </div>
-      {tab !== "all" && tab !== "user" && (
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" role="switch" aria-checked={short} onClick={() => go({ short: short ? null : "1" })} className={chipCls(short)}>
-            {tr("s6.sh.short")}
-          </button>
-          <Segmented label={tr("s6.sh.sort")} value={sort} options={[["new", tr("s6.sh.sort.new")], ["short", tr("s6.sh.sort.short")], ["level", tr("s6.sh.sort.level")]]} onChange={(v) => go({ sort: v === "new" ? null : v })} />
-          {tab === "speaking_mock" && (
-            <Segmented label={tr("s6.sh.part")} value={part} options={[["all", tr("s6.sh.allParts")], ["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} onChange={(v) => go({ part: v === "all" ? null : v })} />
+        <div className="space-y-4">
+          <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto px-1">
+            <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
+              {TABS.map((k) => (
+                <Link
+                  key={k}
+                  href={tabHref(k)}
+                  aria-current={tab === k ? "page" : undefined}
+                  className={cn("inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium max-md:min-h-11", tab === k ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground")}
+                >
+                  {tr(`s6.sh.kind.${k}`)} <small className="text-xs text-muted-foreground tabular-nums">{counts[k] ?? 0}</small>
+                </Link>
+              ))}
+            </div>
+          </nav>
+          {tab !== "all" && tab !== "user" && (
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" role="switch" aria-checked={short} onClick={() => go({ short: short ? null : "1" })} className={chipCls(short)}>
+                {tr("s6.sh.short")}
+              </button>
+              <Segmented label={tr("s6.sh.sort")} value={sort} options={[["new", tr("s6.sh.sort.new")], ["short", tr("s6.sh.sort.short")], ["level", tr("s6.sh.sort.level")]]} onChange={(v) => go({ sort: v === "new" ? null : v })} />
+              {tab === "speaking_mock" && (
+                <Segmented label={tr("s6.sh.part")} value={part} options={[["all", tr("s6.sh.allParts")], ["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} onChange={(v) => go({ part: v === "all" ? null : v })} />
+              )}
+            </div>
           )}
+          <div className="space-y-6">{body}</div>
         </div>
-      )}
-      <div className="space-y-6">{body}</div>
+      </ListFrame>
     </div>
   );
 }
