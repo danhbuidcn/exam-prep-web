@@ -194,11 +194,16 @@ try {
   ok(await visible(page.getByText("Writing Test 2")), "feedback list shows the graded writing");
   await shot("feedback-list");
   await noOverflow("feedback list");
-  await page.getByRole("link", { name: "Nói", exact: true }).first().click();
-  await page.waitForURL(/skill=speaking/, { timeout: 30000 });
-  ok(await visible(page.getByText(/Chưa có|Làm một bài|mẫu/i)), "speaking filter shows the empty state with samples");
+  await page.getByTestId("filter-skill").getByRole("button", { name: /^Viết/ }).click();
+  await page.waitForURL(/skill=writing/, { timeout: 30000 });
+  ok(await visible(page.getByText("Writing Test 2")), "writing filter keeps the graded writing");
   await page.goto(`${base}/ielts/error-log?tab=ws`, { waitUntil: "networkidle" });
   ok(await visible(page.getByText("Subject–verb agreement")), "error log counts repeated writing mistakes");
+  await page.goto(`${base}/ielts/error-log?tab=ws&q=zzzz`, { waitUntil: "networkidle" });
+  ok((await page.getByTestId("list-row").count()) === 0, "error log Writing/Speaking tab: a search with no match hides the cards");
+  await page.goto(`${base}/ielts/error-log?tab=ws&q=subject`, { waitUntil: "networkidle" });
+  ok(await visible(page.getByText("Subject–verb agreement")), "error log Writing/Speaking tab: search finds the mistake type");
+  await page.goto(`${base}/ielts/error-log?tab=ws`, { waitUntil: "networkidle" });
   await shot("error-log");
   await noOverflow("error log");
 
