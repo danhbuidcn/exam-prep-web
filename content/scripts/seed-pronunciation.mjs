@@ -18,7 +18,7 @@ const env = Object.fromEntries(
     .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
 );
 const cloud = process.argv.includes("--cloud");
-const prefix = cloud ? "CLOUD_CONTENT_SUPABASE" : "CONTENT_SUPABASE";
+const prefix = cloud ? "CLOUD_SUPABASE" : "CONTENT_SUPABASE"; // one PROD project since 2026-11-23
 const url = process.env[`${prefix}_URL`] ?? env[`${prefix}_URL`];
 const key = process.env[`${prefix}_SERVICE_ROLE_KEY`] ?? env[`${prefix}_SERVICE_ROLE_KEY`];
 if (!url || !key) throw new Error(`Missing ${prefix}_URL / ${prefix}_SERVICE_ROLE_KEY in apps/web/.env.local`);
