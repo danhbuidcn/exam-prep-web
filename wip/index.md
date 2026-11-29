@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-29 | Bản đồ lộ trình 0→7.0 (nhìn toàn bộ hành trình) | ⏳ trong hàng đợi (Q20b), sau Q20 | [road-map-view](2026-11-29-road-map-view.md) |
 | 2026-11-28 | Hướng dẫn sử dụng v2: trang riêng, ảnh minh hoạ, FAQ | ⏳ trong hàng đợi (Q34), sau Q33 | [user-guide-v2](2026-11-28-user-guide-v2.md) |
 | 2026-11-28 | Điều hướng 2 chiều trong bài làm (quay lại, giữ đáp án, chống Enter nhầm) | ⏳ trong hàng đợi (Q30b) | [step-back-navigation](2026-11-28-step-back-navigation.md) |
 | 2026-11-28 | Kiểm cuối: không còn chữ "Sắp có", e2e toàn bộ, deploy bản hoàn thiện | ⏳ trong hàng đợi (Q33) | [final-sweep-release](2026-11-28-final-sweep-release.md) |
