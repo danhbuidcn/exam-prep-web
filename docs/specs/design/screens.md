@@ -4,7 +4,7 @@ Một demo bấm được cho cả project: [demo/index.html](demo/index.html). 
 
 Demo cũ ở `docs/specs/sprint-*/design/demo` **thay bởi `docs/specs/design/demo`**; giữ làm tham khảo, chưa xoá (chờ owner duyệt).
 
-Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
+Danh sách sinh từ đăng ký màn (`EP.screens()`): 520 màn × 3 cỡ × sáng/tối. Ảnh chụp lại bằng `node tools/mockup-shots.mjs [--module <id>]` (ảnh mẫu đã commit ở [screenshots/](screenshots/)). Review gần nhất: [2026-11-18-full-mockup-review.md](../../reviews/2026-11-18-full-mockup-review.md).
 
 ## Theo phân hệ
 
@@ -22,6 +22,7 @@ Danh sách sinh từ đăng ký màn (`EP.screens()`): 494 màn × 3 cỡ × sá
 | `road` | S5 | Đường học (Lộ trình) | 17 | [screens/s5-plan-stats.md](screens/s5-plan-stats.md) | [sprint-5/F11-road.md](../sprint-5/F11-road.md) |
 | `s6-practice` | S6 | Shadowing, Bảng 44 âm, Gia sư AI, Bài học, Công cụ, Bài mẫu | 118 | [s6-practice.md](screens/s6-practice.md) | [sprint-6/index.md](../sprint-6/index.md) |
 | `s6-pron` | S6 | Lộ trình phát âm (8 chặng, bài 13 dạng, kết quả) | 48 | [s6-practice.md](screens/s6-practice.md#f8-lộ-trình-phát-âm-s6-pron) | [sprint-6/F8-pronunciation-path.md](../sprint-6/F8-pronunciation-path.md) |
+| `lists` | Nền | Danh sách dài: tìm, lọc, phân trang (19 danh sách, dữ liệu thật) | 26 | [lists.md](screens/lists.md) | [lists.md](lists.md) |
 | `kit` | Nền | Xem thành phần dùng chung | 7 | — | — |
 
 ## S1 · Tài khoản (`s1-account`)

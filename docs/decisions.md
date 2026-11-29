@@ -31,6 +31,8 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-11-29 · Q21 (kiểm kê + danh sách dài): không còn chữ "Sắp có" trong sản phẩm; chỗ nào của IELTS còn thiếu thì làm đủ (Q23–Q29), TOEIC/JLPT/HSK chưa có trang thì ẩn khỏi UI (Q30); bảng đủ 15 chỗ ở [completeness.md](specs/completeness.md). Mọi danh sách từ 21 mục có ô tìm + bộ lọc + phân trang ("Trang") hoặc "Xem thêm" ("Thêm"), một component và một hợp đồng URL/API (`q`, khoá lọc, `page`/`size` hoặc `offset`/`limit`, trả `total`): [lists.md](specs/design/lists.md); mockup bấm được dữ liệu thật ở `#/kit/lists/<mã>`. Q22 làm UI thật đúng mockup này. Thay quy tắc phân trang cũ ở [components.md](specs/design/components.md).
+
 - 2026-11-29 · Q20: Hôm nay từ 1024 px là 2 cột (cột phụ: chuỗi ngày, tuần này, tiến độ 4 tầng); trang nào dùng `max-w-xl` cho cả trang thì để trống nửa màn desktop, nên khung trang rộng theo mockup (`--page-narrow` 880 px cho cột đọc, `--page-max` cho trang có cột phụ). Ô nhập chat tự cao tới 5 dòng; textarea `border-box` phải cộng viền khi gán `height = scrollHeight`. Chi tiết [wip](../wip/2026-11-28-ui-fixes-chat-today.md).
 
 - 2026-11-29 · Q19 (sidebar chậm): mỗi trang đích trong `(app)` có `loading.tsx` riêng (re-export `components/shell/page-loading.tsx`), vì boundary ở cấp `(app)` không hiện khi đổi giữa các trang con; trang mới thêm vào `(app)` phải làm tương tự. KHÔNG đặt `staleTimes.dynamic` (dữ liệu cũ sau khi ghi) và chưa phân trang Từ vựng; chi tiết [wip](../wip/2026-11-28-nav-latency.md).

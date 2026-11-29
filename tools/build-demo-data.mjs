@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds docs/specs/design/demo/data/<name>.js from content/ (never hand-written).
 // Usage: node tools/build-demo-data.mjs vocab
-// vocab → window.REAL.vocab = { parts, roots, collocations } (manifest) + window.REAL['vocab-N'] = { groups, entries } (each file <= 3 MB,
+// vocab → window.REAL.vocab = { parts, roots, collocations, phrasal } (manifest) + window.REAL['vocab-N'] = { groups, entries } (each file <= 3 MB,
 //         groups in level order; the demo loads the manifest, then every part, and merges them); entry id = "lemma:pos".
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,6 +40,7 @@ function vocab() {
   // keep only entries that some group uses (the words table is bigger than the groups)
   const keep = {}; for (const w of wordsUsed) if (entries[w]) keep[w] = entries[w];
   const collocations = JSON.parse(fs.readFileSync(path.join(dir, 'collocations.json'), 'utf8'));
+  const phrasal = JSON.parse(fs.readFileSync(path.join(dir, 'phrasal-verbs.json'), 'utf8'));
 
   const problems = [];
   for (const g of groups) {
@@ -51,11 +52,11 @@ function vocab() {
     }
   }
   if (problems.length) { console.error(problems.slice(0, 30).join('\n')); console.error(`${problems.length} problems`); process.exit(1); }
-  return { data: { groups, entries: keep, roots: used, collocations }, stats: { groups: groups.length, words: Object.keys(keep).length, roots: used.length, collocations: collocations.length } };
+  return { data: { groups, entries: keep, roots: used, collocations, phrasal }, stats: { groups: groups.length, words: Object.keys(keep).length, roots: used.length, collocations: collocations.length, phrasal: phrasal.length } };
 }
 
 /** Splits the vocab build into parts of at most PART_BYTES (groups stay in level order; entries go with the first group that uses them). */
-function splitVocab({ groups, entries, roots, collocations }) {
+function splitVocab({ groups, entries, roots, collocations, phrasal }) {
   const PART_BYTES = 2.5 * 1024 * 1024;
   const parts = [{ groups: [], entries: {} }];
   let size = 0;
@@ -68,7 +69,7 @@ function splitVocab({ groups, entries, roots, collocations }) {
     for (const w of g.words) if (!parts.some((p) => w in p.entries)) part.entries[w] = entries[w];
     size += bytes;
   }
-  return { manifest: { parts: parts.map((_, i) => `vocab-${i + 1}`), roots, collocations }, parts };
+  return { manifest: { parts: parts.map((_, i) => `vocab-${i + 1}`), roots, collocations, phrasal }, parts };
 }
 
 /** road → window.REAL.road = the 0→7.0 curriculum without the per-item vocab group lists (the demo only shows titles and minutes). */

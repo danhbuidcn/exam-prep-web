@@ -18,8 +18,13 @@ Owner (2026-11-28): "muốn 1 sản phẩm hoàn thiện, không hiện text 'S�
 - Danh sách phải dựa vào quét thật (grep + mở từng màn trong demo), không chỉ danh sách trên.
 
 ### Plan
-- [ ] Quét mã + i18n + demo, lập `completeness.md` đầy đủ
-- [ ] Chốt kiểu phân trang cho từng danh sách dài (roots, nhóm từ, từ vựng, đề thi, lịch sử, nhật ký lỗi, thông báo…), ghi lý do (server-side vs tải thêm)
-- [ ] Spec + mockup component danh sách dùng chung; `mockup-shots`, `check-shell.mjs`, `check-tokens.sh`, `check-docs-links` xanh
-- [ ] Ghi `docs/decisions.md`, commit nhỏ, push
+- [x] Quét mã + i18n + demo, lập `completeness.md` đầy đủ
+- [x] Chốt kiểu phân trang cho từng danh sách dài (roots, nhóm từ, từ vựng, đề thi, lịch sử, nhật ký lỗi, thông báo…), ghi lý do (server-side vs tải thêm)
+- [x] Spec + mockup component danh sách dùng chung; `mockup-shots`, `check-shell.mjs`, `check-tokens.sh`, `check-docs-links` xanh
+- [x] Ghi `docs/decisions.md`, commit nhỏ, push
 ## Kết quả
+- Kiểm kê: [completeness.md](../docs/specs/completeness.md) — 15 chỗ "Sắp có" (quyết định + việc Q23–Q33), 22 danh sách dài (L1–L22) với kiểu, cỡ, khoá lọc.
+- Chuẩn: [lists.md](../docs/specs/design/lists.md) (bố cục, chọn kiểu Trang/Thêm, trạng thái, URL + API, truy cập). Thay phần phân trang ở [components.md](../docs/specs/design/components.md).
+- Mockup: `#/kit/lists` + 19 danh sách `#/kit/lists/<mã>` bằng `EP.list` ([list.js](../docs/specs/design/demo/js/list.js)); dữ liệu thật (1.032 nhóm, 7.589 từ, 150 gốc, 240 collocation, 80 phrasal…); thêm phrasal verbs vào `build-demo-data.mjs`. Danh sách ít hơn 21 mục thật được nhân bản (ghi ở đầu trang).
+- Kiểm: `node tools/demo-flow-lists.mjs` (31 kiểm tra xanh: tổng, cỡ trang, tìm không dấu, lọc, URL, Xem thêm, 4 trạng thái); `check-shell` (4 cỡ) xanh; `check-tokens.sh`, `check-doc-links` xanh; `mockup-shots --module lists` 390 + 1440 sáng/tối vào `docs/specs/design/screenshots/lists-*`.
+- Chưa làm (cố ý, để Q22): sửa các màn gốc trong demo (S2 `paged()`, S3 "Xem thêm") sang `EP.list`; trạng thái nội dung DB PROD (Q24/Q25 kiểm).
