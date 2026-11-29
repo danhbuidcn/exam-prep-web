@@ -31,3 +31,5 @@ supabase-content/
 # Cloudflare Workers build output
 apps/web/.open-next/
 apps/web/.wrangler/
+.superpowers/workers/
+.superpowers/sdd/

@@ -1,9 +1,0 @@
-is_error: False
-**Đã làm** (commit `ed867ac`, tests viết trước và thấy fail trước khi sửa):
-- Open redirect: thêm [safe-next.ts](web/src/lib/auth/safe-next.ts), dùng chung trong `actions.ts` và `auth/callback/route.ts`. Các input `//evil.com`, `/\evil.com`, `https://evil.com`, `/%5Cevil.com` và chuỗi rỗng đều trả về `/`.
-- `signUp` giờ trả "Không tạo được tài khoản. Hãy thử lại hoặc đăng nhập." thay cho lỗi gốc của Supabase.
-- `/api/ai/run` đòi header `x-cron-token` khớp `CRON_TOKEN`, sai thì 401. Nếu chưa đặt `CRON_TOKEN` thì chỉ user đã đăng nhập gọi được. `CRON_TOKEN` đã thêm vào `.env.example`.
-- Middleware không còn bỏ qua `/api/*`: chưa đăng nhập thì trả 401 JSON. Ngoại lệ là `/api/ai/run` kèm `x-cron-token`, vì cron không có session.
-- Migration [20261031000006_profile_guard.sql](web/supabase/migrations/20261031000006_profile_guard.sql) đã apply vào DB. Nó thay trigger cũ bằng `protect_profile_columns`, chặn user đổi `ai_daily_limit` và `role` (nếu sau này có cột `role`). Tôi chưa chạy test riêng cho trigger mới này.
-
-**Kết quả:** `vitest` 88/88 pass, `npm run build` và `npm run lint` đều sạch.
