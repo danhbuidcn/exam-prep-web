@@ -54,10 +54,11 @@ describe("SettingsForm", () => {
     await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ timezone: "Asia/Tokyo", exam_date: expect.stringMatching(/-15$/) })));
   });
 
-  it("switches the program from the Program row", async () => {
+  it("does not offer TOEIC while only IELTS is built", () => {
     renderForm();
-    fireEvent.click(screen.getByRole("radio", { name: "TOEIC" }));
-    await waitFor(() => expect(setProgramAction).toHaveBeenCalledWith("toeic"));
+    expect(screen.queryByRole("radio", { name: "TOEIC" })).toBeNull();
+    expect(screen.queryByText("TOEIC")).toBeNull();
+    expect(setProgramAction).not.toHaveBeenCalled();
   });
 
   it("phone list: editing minutes in the dialog saves at once", async () => {

@@ -17,7 +17,7 @@ import { applyTheme } from "@/components/shell/theme-toggle";
 import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/shell/actions";
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
-import type { Program } from "@/lib/nav";
+import { isProgram, type Program } from "@/lib/nav";
 import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "@/lib/settings";
 import { saveSettings, setVoiceConsent } from "./actions";
 import { SettingsList } from "./settings-list";
@@ -174,12 +174,14 @@ export function SettingsForm({
       </div>
 
       <div className="flex flex-col gap-5 max-md:hidden">
-        <SectionCard icon={TargetIcon} title={tr("settingsProgram")}>
-          <SettingRow label={tr("program")}>
-            <Segmented label={tr("program")} value={program} options={programOptions} disabled={pending} onChange={changeProgram} />
-          </SettingRow>
-        </SectionCard>
-        {program === "toeic" ? [toeic, ielts] : [ielts, toeic]}
+        {programOptions.length > 1 && (
+          <SectionCard icon={TargetIcon} title={tr("settingsProgram")}>
+            <SettingRow label={tr("program")}>
+              <Segmented label={tr("program")} value={program} options={programOptions} disabled={pending} onChange={changeProgram} />
+            </SettingRow>
+          </SectionCard>
+        )}
+        {isProgram("toeic") ? (program === "toeic" ? [toeic, ielts] : [ielts, toeic]) : ielts}
 
         <SectionCard icon={BellIcon} title={tr("settingsStudy")}>
           <SettingRow label={tr("minutesPerDay")} error={err("minutes_per_day")}>

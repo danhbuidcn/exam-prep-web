@@ -11,7 +11,7 @@ import { EditDialog } from "@/components/ui/edit-dialog";
 import { ListGroup, ListRow } from "@/components/ui/list-group";
 import { PickerDialog, type Option } from "@/components/ui/picker";
 import { t, type Locale } from "@/lib/i18n";
-import type { Program } from "@/lib/nav";
+import { isProgram, type Program } from "@/lib/nav";
 import type { SettingsDraft, SettingsField } from "@/lib/settings";
 import {
   BAND_OPTIONS, SKILLS, bandValue, labelOf, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
@@ -181,8 +181,8 @@ export function SettingsList({
 
   return (
     <div className="flex flex-col gap-2">
-      <ListGroup label={tr("settingsProgram")}>{pickRow("program", BookOpenIcon, tr("program"))}</ListGroup>
-      {program === "toeic" ? [toeic, ielts] : [ielts, toeic]}
+      {programOptions.length > 1 && <ListGroup label={tr("settingsProgram")}>{pickRow("program", BookOpenIcon, tr("program"))}</ListGroup>}
+      {isProgram("toeic") ? (program === "toeic" ? [toeic, ielts] : [ielts, toeic]) : ielts}
       <ListGroup label={tr("settingsStudy")}>
         {editRow("minutes_per_day", ClockIcon, tr("minutesPerDay"), tr("minutesValue").replace("{n}", saved.minutes_per_day))}
         {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}

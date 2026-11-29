@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupTabsFor, isMenuItemActive, menuFor, navFor } from "./nav";
+import { groupTabsFor, isMenuItemActive, isProgram, menuFor, navFor, toProgram } from "./nav";
 
 describe("navFor", () => {
   it("ielts has 16 items starting with dashboard", () => {
@@ -58,3 +58,11 @@ describe("groupTabsFor", () => {
   });
 });
 
+
+describe("programs", () => {
+  it("only IELTS is offered; TOEIC is hidden until its pages exist", () => {
+    expect(isProgram("ielts")).toBe(true);
+    expect(isProgram("toeic")).toBe(false);
+    expect(toProgram("toeic")).toBe("ielts");
+  });
+});
