@@ -9,3 +9,4 @@ export * from "./onboarding-steps";
 export * from "./nav";
 export * from "./legal";
 export * from "./test-body";
+export * from "./list";
