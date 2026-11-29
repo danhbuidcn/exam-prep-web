@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { NavLink } from "./nav-link";
 import { usePathname } from "next/navigation";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
@@ -40,7 +40,7 @@ export function Sidebar({
             {list.map((item) => {
               const active = isMenuItemActive(item, pathname);
               return (
-                <Link
+                <NavLink
                   key={item.key}
                   href={item.href}
                   onClick={onNavigate}
@@ -55,7 +55,7 @@ export function Sidebar({
                   <NavIcon name={item.icon} className="size-4" />
                   <span>{t(locale, item.labelKey)}</span>
                   <LinkPending />
-                </Link>
+                </NavLink>
               );
             })}
           </div>

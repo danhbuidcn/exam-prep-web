@@ -2,6 +2,8 @@
 // Prints per page: p50 and max of total time (ms), time to first byte, and Supabase calls per request (needs NAV_LOG
 // set to the same file as the server's tools/nav-latency-preload.cjs). Same env as release-e2e.
 // Usage: NAV_LOG=/tmp/nav.log node tools/nav-latency.mjs [--base http://localhost:3055] [--runs 5] [--json out.json]
+// --clicks: real browser clicks on the sidebar (url = address changed, ready = skeleton gone). --hover: hover each link first (warm cache).
+// --max-ready <ms>: exit 1 when any link's p50 "ready" is above it (Q22b gate: 150 with --hover, url < 100 always).
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { randomUUID } from "node:crypto";
@@ -67,6 +69,7 @@ if (args.includes("--clicks")) {
       await page.waitForFunction((h) => location.pathname.startsWith(h) && !document.querySelector('main [aria-busy="true"]'), from, { timeout: 30000 });
       await page.waitForLoadState("networkidle"); await page.waitForTimeout(800);
       const before = lines().length;
+      if (args.includes("--hover")) { await page.hover(`aside nav a[href="${href}"]`); await page.waitForTimeout(900); } // NavLink prefetches the page on hover
       const t0 = performance.now();
       await page.click(`aside nav a[href="${href}"]`);
       let r = { url: 0, ready: -1, at: "" };
@@ -84,6 +87,8 @@ if (args.includes("--clicks")) {
   for (const c of clicks) if (c.round > 1) by.set(c.href, [...(by.get(c.href) ?? []), c]);
   for (const [href, list] of by) {
     const ready = list.map((c) => c.ready), url = list.map((c) => c.url);
+    if (flag("--max-ready") && p50(ready) > Number(flag("--max-ready"))) process.exitCode = 1;
+    if (p50(url) > 100) process.exitCode = 1;
     console.log(`click ${href.padEnd(24)} url ${Math.round(p50(url))} ms  ready p50 ${Math.round(p50(ready))} ms  max ${Math.round(Math.max(...ready))}  db ${p50(list.map((c) => c.db))}`);
   }
 }

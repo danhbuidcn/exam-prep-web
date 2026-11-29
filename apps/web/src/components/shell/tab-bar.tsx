@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { NavLink } from "./nav-link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Ellipsis } from "lucide-react";
@@ -58,11 +58,11 @@ export function TabBar({
       {tabs.map((item) => {
         const active = isMenuItemActive(item, pathname);
         return (
-          <Link key={item.key} href={item.href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
+          <NavLink key={item.key} href={item.href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
             <NavIcon name={item.icon} className="size-5" />
             <span className="truncate">{t(locale, item.labelKey)}</span>
             <LinkPending className="right-3 top-2" />
-          </Link>
+          </NavLink>
         );
       })}
       <Sheet open={open} onOpenChange={setOpen}>
@@ -95,7 +95,7 @@ export function TabBar({
                   {list.map((item) => {
                     const active = isMenuItemActive(item, pathname);
                     return (
-                      <Link
+                      <NavLink
                         key={item.key}
                         href={item.href}
                         onClick={() => setOpen(false)}
@@ -114,7 +114,7 @@ export function TabBar({
                           <NavIcon name={item.icon} className="size-5" />
                         </span>
                         <span>{t(locale, item.labelKey)}</span>
-                      </Link>
+                      </NavLink>
                     );
                   })}
                 </div>

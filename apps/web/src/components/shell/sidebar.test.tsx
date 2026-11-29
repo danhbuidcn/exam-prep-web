@@ -4,7 +4,7 @@ import { Sidebar } from "./sidebar";
 import { menuFor } from "@/lib/nav";
 import { t } from "@/lib/i18n";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar", useRouter: () => ({ prefetch: () => {} }) }));
 
 describe("Sidebar", () => {
   it("renders all IELTS labels in VI", () => {

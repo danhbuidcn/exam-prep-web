@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import type { AttemptAnswers } from "@exam-prep/shared";
 import type { TestRow } from "@exam-prep/core";
 import { getIeltsAttemptTest, saveIeltsAttempt, submitIeltsAttempt } from "@/lib/api";
@@ -17,6 +18,7 @@ export async function saveAttemptAction(attemptId: string, answers: AttemptAnswe
 export async function submitAttemptAction(attemptId: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<{ ok: boolean }> {
   try {
     await submitIeltsAttempt(attemptId, answers, elapsedSeconds);
+    revalidatePath("/", "layout"); // progress, history and XP changed: drop every cached page
     return { ok: true };
   } catch {
     return { ok: false };

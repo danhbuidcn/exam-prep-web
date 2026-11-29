@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { GroupTabs } from "./group-tabs";
 
 const path = vi.hoisted(() => ({ current: "/ielts/dictation" }));
-vi.mock("next/navigation", () => ({ usePathname: () => path.current }));
+vi.mock("next/navigation", () => ({ usePathname: () => path.current, useRouter: () => ({ prefetch: () => {} }) }));
 
 describe("GroupTabs", () => {
   it("shows the tabs of the group and marks the current one", () => {
