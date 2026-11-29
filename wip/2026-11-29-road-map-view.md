@@ -26,8 +26,14 @@ Owner (2026-11-29): "Road map đâu? Tôi nhớ mockup trước đó có road ch
 - Quy trình: plan → mockup → code. Cập nhật spec, ảnh 390/768/1440 sáng/tối, kiểm tra mockup xanh.
 
 ### Plan
-- [ ] Đọc F11, `road.js`/`road.css`, code web Q6/Q11; ghi quyết định về bố cục "bản đồ + Hôm nay" vào Kết quả
+- [x] Đọc F11, `road.js`/`road.css`, code web Q6/Q11; ghi quyết định về bố cục "bản đồ + Hôm nay" vào Kết quả
 - [ ] Mockup: đưa bản đồ F11 về làm màn Lộ trình mặc định, nối với `data/road.js` (curriculum ngày); thêm Hôm nay làm lối tắt; sửa `road.md`; mọi trạng thái (ngày đầu, đang làm dở, xong, ngày kiểm tra/ôn, xem trước chặng sau, ngày khoá); ảnh + kiểm tra xanh
 - [ ] Code web khớp mockup, tái dùng component hiện có; chuyển hướng đường dẫn cũ; test + e2e (mở bản đồ, bấm bước hiện tại, làm 1 mục, sang ngày mai, bước kế sáng) + ảnh
 - [ ] push
 ## Kết quả
+
+### Quyết định bố cục (2026-11-29, bước 1)
+- Đường dẫn: `/ielts/plan` = **bản đồ** (menu "Lộ trình"); `/ielts/plan/today` = **Hôm nay** (lối tắt, tab cạnh Lộ trình trên bản đồ + nút "Hôm nay" ở thanh trên); `/ielts/plan/week` = **Dạng danh sách** (52 tuần, màn `RoadScreen` hiện có); `/ielts/plan/road` và `/ielts/plan/map` chuyển hướng (road → `/ielts/plan/week`, map → `/ielts/plan`). Ra khỏi bài làm xong vẫn về `/ielts/plan` (bản đồ), nút nhún ở bước hiện tại = nút "Bắt đầu" của Hôm nay (cùng mục kế tiếp).
+- Mô hình: 1 ngày của `curriculum.json` = 1 Bước = 1 nút; 1 `unit` = 1 chặng (36 chặng, 10 ngày + ngày 11 là Kiểm tra mốc ở chặng 14/26/31/36); tầng → màu `u-s/u-p/u-l/u-r`. Ngày cuối chặng = cúp "Kiểm tra chặng"; ngày chỉ có ôn (`vocab_review`/`mistake_log`) = biểu tượng ôn; ngày `milestone_check` = cúp lớn kèm vạch "Mốc N · Band X". Ngày bị khảo sát bỏ qua hiện mờ "đã bỏ qua".
+- Tái dùng: CSS `road.css` (nút 3D, dải chặng, thẻ bước, cột phải) cả mockup lẫn web; chỉ viết thêm lớp dữ liệu theo ngày (`roadMap` trong core + API `/ielts/road/map?unit=`) và component `DayMap` thay cho `RoadMap` kiểu 46 chặng × 10 bước (không xoá code cũ trong lượt này, chỉ ngừng dùng ở route).
+- Hiệu năng: server chỉ gửi danh sách 36 chặng (nhỏ) + ngày/mục của MỘT chặng được chọn (`?unit=`), không dựng 364 nút.
