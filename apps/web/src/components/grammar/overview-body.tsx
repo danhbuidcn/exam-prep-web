@@ -1,24 +1,26 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { ChevronDown, ChevronUp, Lock, Play, Target } from "lucide-react";
-import { Segmented } from "@/components/ui/segmented";
+import { Lock, Play, Target } from "lucide-react";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { ListCard, ListGrid } from "@/components/list/list-card";
+import { frameStateOf } from "@/components/list/server";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { card, chip, chipTone, type Overview, type OverviewTier } from "./shared";
+import { card, chip, chipTone, type Overview } from "./shared";
 
-type Skill = "all" | "w1" | "w2" | "speaking";
+export const GRAMMAR_PAGE_SIZE = 12;
+export const GRAMMAR_FILTERS = ["tier", "skill"];
 
-/** Grammar home below the title: the "Next" card, links, skill filter, 4 tiers (only the current one open). */
+/** Grammar home below the title: the "Next" card, links, then the topic list (L8: search, tier + skill filters, 12 per page) and the review sets. */
 export function OverviewBody({ data, locale }: { data: Overview; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [skill, setSkill] = useState<Skill>("all");
-  const [open, setOpen] = useState<string | null>(data.tiers.find((x) => x.current)?.id ?? data.tiers[0]?.id ?? null);
   const name = (x: { name_en: string; name_vi: string }) => (locale === "vi" ? x.name_vi : x.name_en);
   const next = data.next;
+  const filters: ListFilterDef[] = [
+    { key: "tier", label: tr("list.f.tier"), options: data.tiers.map((tier) => ({ value: tier.code, label: tier.band_label ? `${name(tier)} · ${tier.band_label}` : name(tier) })) },
+    { key: "skill", label: tr("list.f.skill"), options: (["w1", "w2", "speaking"] as const).map((s) => ({ value: s, label: tr(`grammar.skill.${s}`) })) },
+  ];
+  const tierName = (code: string) => name(data.tiers.find((x) => x.code === code) ?? { name_en: code, name_vi: code });
 
   return (
     <>
@@ -50,87 +52,46 @@ export function OverviewBody({ data, locale }: { data: Overview; locale: Locale 
             <Link href="/ielts/grammar/check" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">{tr("grammar.findGaps")}</Link>
           </>
         )}
-        <span aria-hidden>·</span>
-        <button type="button" aria-expanded={filterOpen} onClick={() => setFilterOpen(!filterOpen)} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
-          {tr(skill === "all" ? "grammar.filter" : "grammar.filterOn")}
-        </button>
       </p>
-      {(filterOpen || skill !== "all") && (
-        <div className="max-w-full overflow-x-auto">
-          <Segmented<Skill>
-            value={skill}
-            onChange={setSkill}
-            label={tr("grammar.filter")}
-            options={(["all", "w1", "w2", "speaking"] as Skill[]).map((s) => [s, tr(`grammar.skill.${s}`)])}
-          />
-        </div>
-      )}
 
-      <div className="space-y-3">
-        {data.tiers.map((tier) => (
-          <TierSection key={tier.id} tier={tier} locale={locale} skill={skill} open={open === tier.id} onToggle={() => setOpen(open === tier.id ? null : tier.id)} name={name(tier)} />
-        ))}
-      </div>
-    </>
-  );
-}
+      <ListFrame
+        locale={locale}
+        placeholder={tr("list.search.grammar")}
+        filters={filters}
+        facets={data.list.facets}
+        state={frameStateOf(data.list, GRAMMAR_PAGE_SIZE)}
+        total={data.list.total}
+        defaultSize={GRAMMAR_PAGE_SIZE}
+      >
+        <ListGrid>
+          {data.list.items.map((x) => {
+            if (x.lessons === 0) {
+              return <ListCard key={x.id} kick={tierName(x.tier)} title={x.name_en} sub={locale === "vi" ? x.name_vi : undefined} chip={tr("grammar.soon")} chipTone="muted" href="#" disabled />;
+            }
+            return (
+              <ListCard
+                key={x.id}
+                kick={tierName(x.tier)}
+                title={x.name_en}
+                sub={locale === "vi" ? x.name_vi : undefined}
+                chip={x.mastered ? tr("grammar.mastered") : undefined}
+                meta={[fill(tr("grammar.lessonsDone"), { x: x.done, n: x.lessons }), ...(x.band_chip ? [fill(tr("grammar.band"), { b: x.band_chip })] : [])]}
+                href={`/ielts/grammar/${x.slug}`}
+                action={tr("list.enter")}
+                highlight={false}
+              />
+            );
+          })}
+        </ListGrid>
+      </ListFrame>
 
-function TierSection({ tier, locale, skill, open, onToggle, name }: { tier: OverviewTier; locale: Locale; skill: Skill; open: boolean; onToggle: () => void; name: string }) {
-  const tr = (key: string) => t(locale, key);
-  const topics = tier.topics.filter((x) => skill === "all" || x.skills.includes(skill));
-  const mastered = tier.topics.filter((x) => x.mastered).length;
-  const Chevron = open ? ChevronUp : ChevronDown;
-  return (
-    <section className={cn(!open && cn(card, "px-4"))}>
-      <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-h-12 w-full items-center gap-3 py-1 text-left">
-        <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5">
-        <h2 className="text-lg font-semibold">
-          {name}
-          {tier.band_label && <span className="ml-2 text-sm font-normal text-muted-foreground">{fill(tr("grammar.band"), { b: tier.band_label })}</span>}
-        </h2>
-        <span className="text-sm text-muted-foreground">{fill(tr("grammar.tierRow"), { n: tier.topics.length, m: mastered })}</span>
-        </span>
-        <Chevron className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
-      </button>
-      {open && (
-        <div className="mt-2 space-y-3">
-          {topics.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{tr("grammar.noTopics")}</p>
-          ) : (
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
-              {topics.map((x) => {
-                const sub = locale === "vi" ? x.name_vi : null;
-                if (x.lessons === 0)
-                  return (
-                    <div key={x.id} aria-disabled className={cn(card, "flex min-w-0 flex-col gap-1.5 break-words p-3 opacity-55 sm:p-4")}>
-                      <b>{x.name_en}</b>
-                      {sub && <span className="text-sm text-muted-foreground">{sub}</span>}
-                      <span className={cn(chip, chipTone.muted)}>{tr("grammar.soon")}</span>
-                    </div>
-                  );
-                const pct = Math.round((x.done / x.lessons) * 100);
-                return (
-                  <Link key={x.id} href={`/ielts/grammar/${x.slug}`} className={cn(card, "flex min-w-0 flex-col gap-1.5 break-words p-3 hover:border-primary sm:p-4")}>
-                    <b>{x.name_en}</b>
-                    <span className="text-[13px] text-muted-foreground sm:text-sm">
-                      {sub ? `${sub} · ` : ""}
-                      {x.band_chip ? fill(tr("grammar.band"), { b: x.band_chip }) : ""}
-                    </span>
-                    <span className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-                      <span className="block h-full rounded-full bg-success" style={{ width: `${pct}%` }} />
-                    </span>
-                    <span className="text-sm text-muted-foreground">{fill(tr("grammar.lessonsDone"), { x: x.done, n: x.lessons })}</span>
-                    {x.mastered && <span className={cn(chip, chipTone.ok)}>{tr("grammar.mastered")}</span>}
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-          {tier.sets.length > 0 && (
-            <div className="flex flex-col gap-1.5 rounded-2xl border bg-secondary/60 p-4">
-              <b>{tr("grammar.sets")}</b>
-              <span className="text-sm text-muted-foreground">{fill(tr("grammar.setsHint"), { n: tier.sets.length })}</span>
-              <div className="mt-1 flex flex-wrap gap-2">
+      {data.tiers.some((tier) => tier.sets.length > 0) && (
+        <section className="flex flex-col gap-3 rounded-2xl border bg-secondary/60 p-4" data-testid="grammar-sets">
+          <b>{tr("grammar.sets")}</b>
+          {data.tiers.filter((tier) => tier.sets.length > 0).map((tier) => (
+            <div key={tier.id} className="flex flex-col gap-1.5">
+              <span className="text-sm text-muted-foreground">{name(tier)} · {fill(tr("grammar.setsHint"), { n: tier.sets.length })}</span>
+              <div className="flex flex-wrap gap-2">
                 {tier.sets.map((s, i) =>
                   s.unlocked ? (
                     <Link key={s.id} href={`/ielts/grammar/sets/${s.id}`} className={cn(chip, "min-h-11 px-3 text-sm sm:min-h-9", s.done ? chipTone.ok : chipTone.new, "hover:ring-1 hover:ring-primary")}>
@@ -146,9 +107,9 @@ function TierSection({ tier, locale, skill, open, onToggle, name }: { tier: Over
                 )}
               </div>
             </div>
-          )}
-        </div>
+          ))}
+        </section>
       )}
-    </section>
+    </>
   );
 }

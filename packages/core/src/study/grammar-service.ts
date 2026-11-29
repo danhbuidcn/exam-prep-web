@@ -366,6 +366,28 @@ export async function grammarMistakes(ctx: UserContext) {
   });
 }
 
+type GrammarMistake = Awaited<ReturnType<typeof grammarMistakes>>[number];
+
+/** L7: newest first, search over the question, topic and lesson names, filter by topic ("sets" = mixed review sets), "Xem thêm" by offset. */
+export const GRAMMAR_MISTAKE_LIST: ListSpec<GrammarMistake> = {
+  mode: "more",
+  size: 30,
+  text: (m) => `${m.exercise.prompt} ${m.topicEn ?? ""} ${m.topicVi ?? ""} ${m.lessonEn} ${m.lessonVi}`,
+  filters: { topic: (m) => m.topicSlug ?? "sets" },
+};
+
+export async function grammarMistakePage(ctx: UserContext, raw: Record<string, string | undefined>) {
+  const all = await grammarMistakes(ctx);
+  const topics = new Map<string, { slug: string; en: string; vi: string }>();
+  const lessonCounts: Record<string, number> = {};
+  for (const m of all) {
+    const slug = m.topicSlug ?? "sets";
+    if (!topics.has(slug)) topics.set(slug, { slug, en: m.topicEn ?? m.lessonEn, vi: m.topicVi ?? m.lessonVi });
+    lessonCounts[m.lessonId] = (lessonCounts[m.lessonId] ?? 0) + 1;
+  }
+  return { ...listOf(all, raw, GRAMMAR_MISTAKE_LIST), totalAll: all.length, lessonCounts, topics: [...topics.values()] };
+}
+
 // ---- Gap check (F5) ----
 
 function checkQuestions(c: Catalog, tier: GrammarTier) {

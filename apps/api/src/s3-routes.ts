@@ -26,6 +26,7 @@ import {
   grammarCheckResult,
   grammarExercises,
   grammarLesson,
+  grammarMistakePage,
   grammarMistakes,
   grammarOverview,
   grammarTopic,
@@ -238,6 +239,11 @@ export function mountS3(app: Hono<Env>) {
     const user = c.get("user");
     const lang = await user.db.from("user_settings").select("grammar_explain_lang").eq("user_id", user.userId).single();
     return c.json({ items: await grammarMistakes(user), explainLang: lang.data?.grammar_explain_lang ?? "vi" });
+  });
+  app.get("/ielts/grammar/mistake-list", async (c) => {
+    const user = c.get("user");
+    const lang = await user.db.from("user_settings").select("grammar_explain_lang").eq("user_id", user.userId).single();
+    return c.json({ ...(await grammarMistakePage(user, c.req.query())), explainLang: lang.data?.grammar_explain_lang ?? "vi" });
   });
   app.post("/ielts/grammar/sentence", async (c) => {
     const { lessonId, sentence } = z.object({ lessonId: z.string().uuid(), sentence: z.string().trim().min(1).max(400) }).parse(await body(c.req));

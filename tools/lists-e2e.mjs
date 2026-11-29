@@ -44,6 +44,22 @@ const userId = created.id;
 if (!userId) { console.error("could not create user", created); process.exit(2); }
 await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Lan" }) });
 
+/** 45 open grammar mistakes spread over many lessons, so the list has several topics and needs "Xem thêm". Sets the search word and topic filter of its entry. */
+async function seedGrammarMistakes() {
+  const get = async (p) => (await rest(`/rest/v1/${p}`)).json();
+  const [lessons, topics] = await Promise.all([get("grammar_lessons?select=id,topic_id,kind&kind=eq.lesson&limit=100"), get("grammar_topics?select=id,slug")]);
+  const picked = [];
+  for (const lesson of lessons.slice(0, 45)) {
+    const [exercise] = await get(`grammar_exercises?select=id,prompt&lesson_id=eq.${lesson.id}&limit=1`);
+    if (exercise) picked.push({ lesson, exercise });
+  }
+  await rest("/rest/v1/grammar_mistakes", { method: "POST", body: JSON.stringify(picked.map(({ lesson, exercise }) => ({ user_id: userId, exercise_ref: exercise.id, lesson_ref: lesson.id, user_answer: "x", wrong_count: 1 }))) });
+  const cfg = LISTS.find((l) => l.id === "mistakes");
+  const first = picked[0];
+  cfg.search = (first.exercise.prompt.match(/[A-Za-z]{6,}/) ?? ["the"])[0];
+  cfg.filter = ["topic", topics.find((t) => t.id === first.lesson.topic_id)?.slug];
+}
+
 /** One entry per list screen. `item`: selector of one list item; `max`: most items one render may have; `search`: a query with ≥ 1 and fewer hits than the list;
  *  `filter`: [key, value] that narrows the list; `paged`: "page" | "more" | null; `title`: file name of the screenshots. */
 const LISTS = [
@@ -54,6 +70,8 @@ const LISTS = [
   { id: "colloc", path: "/ielts/vocab?tab=colloc", item: "[data-testid=list-row]", max: 10, search: "academic", filter: ["topic", "education"], paged: "page", title: "l5-collocations" },
   { id: "phrasal", path: "/ielts/vocab?tab=phrasal", item: "[data-testid=list-row]", max: 10, search: "give up", filter: ["type", "separable"], paged: "page", title: "l6-phrasal-verbs" },
   { id: "dictation", path: "/ielts/dictation", item: "article", max: 12, search: "market", filter: ["level", "A1"], paged: "page", title: "l9-chinh-ta" },
+  { id: "grammar", path: "/ielts/grammar", item: "[data-testid=list-card]", max: 12, search: "present", filter: ["tier", "a1a2"], paged: "page", title: "l8-chu-diem-ngu-phap" },
+  { id: "mistakes", path: "/ielts/grammar/mistakes", item: "article", max: 30, search: "", filter: ["topic", ""], paged: "more", title: "l7-loi-sai-ngu-phap", seed: seedGrammarMistakes },
   { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
 

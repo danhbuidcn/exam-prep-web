@@ -1,4 +1,5 @@
-import { OverviewBody } from "@/components/grammar/overview-body";
+import { GRAMMAR_FILTERS, OverviewBody } from "@/components/grammar/overview-body";
+import { listApiPath, type SearchParams } from "@/components/list/server";
 import { PageHead, chip, chipTone, type Overview } from "@/components/grammar/shared";
 import { getLocale } from "@/components/grammar/server";
 import { callApi } from "@/lib/api";
@@ -6,8 +7,9 @@ import { fill } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export default async function GrammarPage() {
-  const [locale, data] = await Promise.all([getLocale(), callApi<Overview>("GET", "/ielts/grammar")]);
+export default async function GrammarPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const query = await searchParams;
+  const [locale, data] = await Promise.all([getLocale(), callApi<Overview>("GET", listApiPath("/ielts/grammar", query, GRAMMAR_FILTERS))]);
   return (
     <div className="space-y-4">
       <PageHead
