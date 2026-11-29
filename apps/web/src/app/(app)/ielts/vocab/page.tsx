@@ -16,7 +16,7 @@ import { ReviewTab } from "@/components/vocab/review-tab";
 import { TodayBlock } from "@/components/vocab/today-block";
 import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/components/vocab/types";
 
-type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; soon?: string; status?: string; page?: string; size?: string; use?: string; source?: string; kind?: string };
+type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; status?: string; page?: string; size?: string; use?: string; source?: string; kind?: string };
 type Tab = "groups" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
 
 // 4 top tabs (F9). The F1 lists (decks, collocations, phrasal verbs, ideas) stay under Library until the owner decides where they go.
@@ -50,7 +50,7 @@ export default async function VocabPage({ searchParams }: { searchParams: Promis
         callApi<ListResult<GroupCard | RootCard>>("GET", listApiPath(roots ? "/ielts/vocab/root-list" : "/ielts/vocab/group-list", query, roots ? ["cefr", "status"] : GROUP_FILTERS)),
       ]);
       const view: GroupsView = roots
-        ? { mode: "roots", result: result as ListResult<RootCard>, soonRoots: list.soonRoots, soonOpen: query.soon === "1" }
+        ? { mode: "roots", result: result as ListResult<RootCard> }
         : { mode: "groups", result: result as ListResult<GroupCard> };
       body = (
         <>

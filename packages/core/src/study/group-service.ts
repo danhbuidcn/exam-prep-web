@@ -56,7 +56,6 @@ export interface GroupList {
   /** Roots that have at least one written group. */
   roots: RootCard[];
   /** Roots with no group written yet ("Sắp có"). */
-  soonRoots: RootCard[];
   next: { slug: string; titleVi: string; titleEn: string; type: GroupType; cefr: string; wordCount: number } | null;
   doneCount: number;
   total: number;
@@ -184,7 +183,6 @@ export async function listGroups(ctx: UserContext): Promise<GroupList> {
   return {
     groups,
     roots: cards.filter((r) => r.groupsTotal > 0),
-    soonRoots: cards.filter((r) => r.groupsTotal === 0),
     next: next ? { slug: next.slug, titleVi: next.title_vi, titleEn: next.title_en, type: next.type ?? "topic", cefr: next.cefr, wordCount: next.word_ids.length } : null,
     doneCount: groups.filter((g) => g.status === "done").length,
     total: groups.length,

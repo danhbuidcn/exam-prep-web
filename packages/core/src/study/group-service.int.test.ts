@@ -32,7 +32,7 @@ describe.skipIf(!ready)("F9 word groups (local Supabase)", () => {
     expect(list.groups.filter((g) => g.status === "next")).toHaveLength(1);
     expect(list.next?.slug).toBe(list.groups[0].slug);
     expect(list.roots.map((r) => r.slug)).toContain("pend");
-    expect(list.soonRoots.every((r) => r.groupsTotal === 0)).toBe(true);
+    expect(list.roots.every((r) => r.groupsTotal > 0)).toBe(true);
     expect(await nextGroupSlug(ca)).toBe(list.next?.slug);
   });
 

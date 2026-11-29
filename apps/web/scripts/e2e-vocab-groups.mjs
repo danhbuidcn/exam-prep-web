@@ -62,7 +62,7 @@ try {
   ok(await visible(page.getByText("0/2 việc")), "0/2 tasks at the start");
   ok((await page.getByTestId("group-next").count()) === 1, "exactly one next group");
   ok(await visible(page.getByTestId("root-card")), "root card for -pend-");
-  ok(await visible(page.getByTestId("soon")), "coming-soon roots");
+  ok((await page.getByTestId("soon").count()) === 0, "no coming-soon block");
   ok(await visible(page.getByRole("link", { name: "Bắt đầu học" })), "main button learns the group when nothing is due");
   await shot("groups");
   await noSideScroll("groups");
@@ -70,8 +70,7 @@ try {
   await page.waitForURL(/type=root/);
   ok((await page.getByTestId("group-next").count()) + (await page.getByTestId("group-todo").count()) >= 2, "root filter lists the root groups");
   await shot("groups-root");
-  await page.getByTestId("soon").locator("summary").click();
-  ok(await visible(page.getByTestId("soon").getByText(/-dict-|-spect-|-port-/)), "soon list names planned roots");
+  ok((await page.getByTestId("soon").count()) === 0, "no coming-soon block on the roots filter");
 
   // ── Root overview + full entry ─────────────────────────────────────────────────
   await page.getByTestId("root-card").click();

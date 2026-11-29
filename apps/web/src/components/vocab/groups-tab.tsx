@@ -14,7 +14,7 @@ export const GROUPS_PAGE_SIZE = 12;
 
 export type GroupsView =
   | { mode: "groups"; result: ListResult<GroupCard> }
-  | { mode: "roots"; result: ListResult<RootCard>; soonRoots: RootCard[]; soonOpen: boolean };
+  | { mode: "roots"; result: ListResult<RootCard> };
 
 function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {
   const tr = (key: string) => t(locale, key);
@@ -86,16 +86,6 @@ export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }
           ? (view.result.items as RootCard[]).map((r) => <RootItem key={r.slug} root={r} locale={locale} />)
           : (view.result.items as GroupCard[]).map((g) => <GroupItem key={g.slug} group={g} locale={locale} />)}
       </ListGrid>
-      {view.mode === "roots" && !!view.soonRoots.length && (
-        <details open={view.soonOpen} className="mt-3 rounded-[20px] border bg-card px-4 py-3" data-testid="soon">
-          <summary className="min-h-9 cursor-pointer select-none font-medium">{fill(tr("grp.soon"), { n: view.soonRoots.length })}</summary>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {view.soonRoots.map((r) => (
-              <li key={r.slug} className="rounded-full border px-3 py-1 text-sm text-muted-foreground">{fill(tr("grp.soonRoot"), { form: r.form, meaning: r.meaningVi })}</li>
-            ))}
-          </ul>
-        </details>
-      )}
     </ListFrame>
   );
 }
