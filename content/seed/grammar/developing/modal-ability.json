@@ -1,0 +1,331 @@
+{
+  "slug": "modal-ability",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Can, could and be able to",
+      "name_vi": "Can, could và be able to",
+      "focus": "Phân biệt can, could, be able to và may/might để nói khả năng, sự cho phép và khả năng có thể xảy ra trong Speaking và Writing.",
+      "content_vi": "## A. Khả năng và sự cho phép\n**Can/could** nói khả năng nói chung. **Be able to** dùng ở mọi thì (will be able to, have been able to). Một lần thành công trong quá khứ dùng **was/were able to**, không dùng could.\n\nVí dụ IELTS: *I could swim when I was five.* / *After the course, I was able to pass the test.* / *Students will be able to access the library online.*\n\n| Nghĩa | Dạng |\n|---|---|\n| khả năng chung (quá khứ) | could + V |\n| thành công một lần (quá khứ) | was/were able to + V |\n| tương lai, hoàn thành | will be able to / have been able to |\n\n**Không nói:** ✗ I will can join you. → ✓ I will be able to join you.\n\n**Vì sao:** Can không có dạng tương lai; hai trợ động từ không đi liền nhau.\n\n## B. Khả năng có thể xảy ra\n**May/might/could** + V: có thể xảy ra. **Can't** + V: chắc chắn không. Hình thức quá khứ: may/might/could + have + V3.\n\nVí dụ IELTS: *Pollution may increase if cars are not restricted.* / *The data can't be wrong.*\n\n| Mức chắc chắn | Từ |\n|---|---|\n| có thể | may, might, could |\n| chắc không | can't |\n\n**Không nói:** ✗ She might to be late. → ✓ She might be late.\n\n**Vì sao:** Sau modal là động từ nguyên mẫu không \"to\".\n\n**Mẹo lấy band:** Trong Task 2, dùng may/might/could để tránh khẳng định tuyệt đối (\"This may lead to…\").",
+      "content_en": "## A. Ability and permission\n**Can/could** show general ability. **Be able to** works in every tense (will be able to, have been able to). One successful past action uses **was/were able to**, not could.\n\nIELTS example: *I could swim when I was five.* / *After the course, I was able to pass the test.* / *Students will be able to access the library online.*\n\n| Meaning | Form |\n|---|---|\n| general ability (past) | could + V |\n| one success (past) | was/were able to + V |\n| future, perfect | will be able to / have been able to |\n\n**Don't say:** ✗ I will can join you. → ✓ I will be able to join you.\n\n**Why:** Can has no future form; two modals cannot stand together.\n\n## B. Possibility\n**May/might/could** + V: possible. **Can't** + V: impossible. Past forms: may/might/could + have + V3.\n\nIELTS example: *Pollution may increase if cars are not restricted.* / *The data can't be wrong.*\n\n| Certainty | Word |\n|---|---|\n| possible | may, might, could |\n| certainly not | can't |\n\n**Don't say:** ✗ She might to be late. → ✓ She might be late.\n\n**Why:** After a modal use the bare infinitive.\n\n**Band tip:** In Task 2, use may/might/could to avoid absolute claims (\"This may lead to…\").",
+      "high_band_examples": [
+        "Once the new line opens, commuters will be able to reach the centre in ten minutes.",
+        "Although the weather was awful, we were able to finish the survey.",
+        "Rising sea levels could displace millions of people by 2100.",
+        "The results can't be accurate because the sample was too small."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "When I was young, I ___ run very fast.",
+          "options": [
+            "can",
+            "could",
+            "will can",
+            "am able"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Khả năng chung trong quá khứ → could.",
+          "explanation_en": "General past ability → could."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Next year I ___ drive.",
+          "options": [
+            "will be able to",
+            "will can",
+            "can to",
+            "am able to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Can không có dạng tương lai.",
+          "explanation_en": "Can has no future form."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The firefighters ___ rescue everyone from the building.",
+          "options": [
+            "could",
+            "can",
+            "are able to",
+            "were able to"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Thành công một lần trong quá khứ → was/were able to.",
+          "explanation_en": "One past success → was/were able to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It ___ rain later, so take an umbrella.",
+          "options": [
+            "might to",
+            "is might",
+            "might",
+            "mights"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Khả năng xảy ra → might + V.",
+          "explanation_en": "Possibility → might + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He ___ be at home; I just saw him at the office.",
+          "options": [
+            "mustn't",
+            "can't",
+            "may",
+            "needn't"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Chắc chắn không → can't.",
+          "explanation_en": "Certain it is not so → can't."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ I borrow your pen, please?",
+          "options": [
+            "Could",
+            "Do",
+            "Am",
+            "Should to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Xin phép lịch sự → Could I…?",
+          "explanation_en": "A polite request → Could I…?"
+        },
+        {
+          "type": "recognition",
+          "prompt": "She ___ speak three languages since she was ten.",
+          "options": [
+            "can",
+            "could to",
+            "is can",
+            "has been able to"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Hiện tại hoàn thành → have been able to.",
+          "explanation_en": "Present perfect → have been able to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Too much sugar ___ cause health problems.",
+          "options": [
+            "is can",
+            "cans",
+            "can",
+            "to"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Khả năng chung → can + V.",
+          "explanation_en": "General possibility → can + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (not / swim) when I was a child, but I can now.",
+          "answers": [
+            "couldn't",
+            "could not"
+          ],
+          "explanation_vi": "Quá khứ khả năng chung phủ định → couldn't.",
+          "explanation_en": "Negative general past ability → couldn't."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (be able to) join us tomorrow because he has a meeting.",
+          "answers": [
+            "won't be able to",
+            "will not be able to"
+          ],
+          "explanation_vi": "Tương lai phủ định → won't be able to.",
+          "explanation_en": "Future negative → won't be able to."
+        },
+        {
+          "type": "fill",
+          "prompt": "The company ___ (be able to) double its profit last year.",
+          "answers": [
+            "was able to"
+          ],
+          "explanation_vi": "Một thành tựu trong quá khứ → was able to.",
+          "explanation_en": "One achievement in the past → was able to."
+        },
+        {
+          "type": "fill",
+          "prompt": "This policy ___ (may / reduce) traffic, but nobody is sure.",
+          "answers": [
+            "may reduce",
+            "might reduce",
+            "could reduce"
+          ],
+          "explanation_vi": "Có thể xảy ra → may + V.",
+          "explanation_en": "Possible → may + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "I haven't ___ (be able to) contact him all week.",
+          "answers": [
+            "been able to"
+          ],
+          "explanation_vi": "Have + been able to.",
+          "explanation_en": "Have + been able to."
+        },
+        {
+          "type": "fill",
+          "prompt": "Yesterday I was so tired that I ___ (can / not) concentrate.",
+          "answers": [
+            "couldn't",
+            "could not"
+          ],
+          "explanation_vi": "Quá khứ phủ định → couldn't.",
+          "explanation_en": "Past negative → couldn't."
+        },
+        {
+          "type": "fill",
+          "prompt": "You ___ (can / not) be serious!",
+          "answers": [
+            "can't",
+            "cannot",
+            "can not"
+          ],
+          "explanation_vi": "Không thể như vậy → can't.",
+          "explanation_en": "Impossible → can't."
+        },
+        {
+          "type": "correct",
+          "prompt": "I will can attend the meeting.",
+          "answers": [
+            "I will be able to attend the meeting."
+          ],
+          "explanation_vi": "Can không dùng với will.",
+          "explanation_en": "Can cannot follow will."
+        },
+        {
+          "type": "correct",
+          "prompt": "She might to arrive late.",
+          "answers": [
+            "She might arrive late."
+          ],
+          "explanation_vi": "Sau modal là V nguyên mẫu.",
+          "explanation_en": "Bare infinitive after a modal."
+        },
+        {
+          "type": "correct",
+          "prompt": "Last week, I could finish the whole project in one night.",
+          "answers": [
+            "Last week, I was able to finish the whole project in one night."
+          ],
+          "explanation_vi": "Thành công một lần → was able to.",
+          "explanation_en": "One success → was able to."
+        },
+        {
+          "type": "correct",
+          "prompt": "He cans speak French.",
+          "answers": [
+            "He can speak French."
+          ],
+          "explanation_vi": "Can không thêm s.",
+          "explanation_en": "Can takes no -s."
+        },
+        {
+          "type": "correct",
+          "prompt": "Technology may help students learn faster.",
+          "already_correct": true,
+          "answers": [
+            "Technology may help students learn faster."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "They didn't can open the door.",
+          "answers": [
+            "They couldn't open the door."
+          ],
+          "explanation_vi": "Không dùng did với can; dùng couldn't.",
+          "explanation_en": "Don't use did with can; use couldn't."
+        },
+        {
+          "type": "transform",
+          "prompt": "I can speak Chinese. (→ quá khứ)",
+          "answers": [
+            "I could speak Chinese."
+          ],
+          "explanation_vi": "Quá khứ khả năng chung → could.",
+          "explanation_en": "General past ability → could."
+        },
+        {
+          "type": "transform",
+          "prompt": "She can drive. (→ tương lai)",
+          "answers": [
+            "She will be able to drive."
+          ],
+          "explanation_vi": "Tương lai dùng will be able to.",
+          "explanation_en": "Future uses will be able to."
+        },
+        {
+          "type": "transform",
+          "prompt": "He can swim. (→ câu hỏi)",
+          "answers": [
+            "Can he swim?"
+          ],
+          "explanation_vi": "Đảo can lên trước chủ ngữ.",
+          "explanation_en": "Put can before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "They could reach the top. (→ phủ định)",
+          "answers": [
+            "They could not reach the top.",
+            "They couldn't reach the top."
+          ],
+          "explanation_vi": "Phủ định: could not.",
+          "explanation_en": "Negative: could not."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is possible that prices will rise. (→ dùng might)",
+          "answers": [
+            "Prices might rise."
+          ],
+          "explanation_vi": "It is possible that → might.",
+          "explanation_en": "It is possible that → might."
+        },
+        {
+          "type": "transform",
+          "prompt": "I can finish the work today. (→ hiện tại hoàn thành, dùng be able to, thêm so far)",
+          "answers": [
+            "I have been able to finish the work so far."
+          ],
+          "explanation_vi": "Dùng have been able to.",
+          "explanation_en": "Use have been able to."
+        }
+      ],
+      "check": {
+        "prompt": "She ___ pass the test last year after studying hard.",
+        "options": [
+          "could",
+          "can",
+          "was able to",
+          "will be able to"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

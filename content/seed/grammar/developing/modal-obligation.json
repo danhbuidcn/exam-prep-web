@@ -1,0 +1,331 @@
+{
+  "slug": "modal-obligation",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Must, have to and should",
+      "name_vi": "Must, have to và should",
+      "focus": "Dùng must, have to, should, ought to, needn't và mustn't để nói bắt buộc, lời khuyên và điều cấm trong Writing Task 2 và Speaking.",
+      "content_vi": "## A. Bắt buộc và lời khuyên\n**Must**: bắt buộc từ người nói/nội quy mạnh. **Have to**: bắt buộc từ bên ngoài (luật, quy định), dùng ở mọi thì. **Should / ought to**: lời khuyên, giải pháp.\n\nVí dụ IELTS: *Governments must act now.* / *Students have to wear uniforms.* / *Schools should teach financial skills.*\n\n| Từ | Nghĩa |\n|---|---|\n| must / have to | bắt buộc |\n| should / ought to | nên |\n| had to | bắt buộc (quá khứ) |\n\n**Không nói:** ✗ Next year I must to study harder. → ✓ Next year I have to study harder.\n\n**Vì sao:** Sau must không có \"to\"; must không có dạng quá khứ nên dùng had to.\n\n## B. Cấm và không cần thiết\n**Mustn't**: cấm. **Don't have to / needn't**: không cần. Hai cụm này khác nghĩa hoàn toàn.\n\nVí dụ IELTS: *Drivers mustn't use phones.* / *You don't have to pay to enter the museum.*\n\n| Cụm | Nghĩa |\n|---|---|\n| mustn't + V | cấm |\n| don't have to + V | không cần |\n| should have + V3 | đáng lẽ nên (đã không làm) |\n\n**Không nói:** ✗ You mustn't bring a ticket; entry is free. → ✓ You don't have to bring a ticket; entry is free.\n\n**Vì sao:** Mustn't là cấm; không cần mới dùng don't have to.\n\n**Mẹo lấy band:** Trong Task 2 hãy đổi \"should\" thành \"it is essential that…\", \"governments ought to…\" để đa dạng cách nêu giải pháp.",
+      "content_en": "## A. Obligation and advice\n**Must**: obligation from the speaker or a strong rule. **Have to**: external obligation (law, rules), works in every tense. **Should / ought to**: advice, solutions.\n\nIELTS example: *Governments must act now.* / *Students have to wear uniforms.* / *Schools should teach financial skills.*\n\n| Word | Meaning |\n|---|---|\n| must / have to | obligation |\n| should / ought to | advice |\n| had to | obligation (past) |\n\n**Don't say:** ✗ Next year I must to study harder. → ✓ Next year I have to study harder.\n\n**Why:** No \"to\" after must; must has no past form, so use had to.\n\n## B. Prohibition and no need\n**Mustn't**: forbidden. **Don't have to / needn't**: not necessary. They mean very different things.\n\nIELTS example: *Drivers mustn't use phones.* / *You don't have to pay to enter the museum.*\n\n| Phrase | Meaning |\n|---|---|\n| mustn't + V | forbidden |\n| don't have to + V | not necessary |\n| should have + V3 | it was a good idea (but didn't happen) |\n\n**Don't say:** ✗ You mustn't bring a ticket; entry is free. → ✓ You don't have to bring a ticket; entry is free.\n\n**Why:** Mustn't means forbidden; \"not necessary\" is don't have to.\n\n**Band tip:** In Task 2, vary \"should\" with \"it is essential that…\" and \"governments ought to…\" when proposing solutions.",
+      "high_band_examples": [
+        "Governments must introduce stricter rules on plastic packaging.",
+        "Employees don't have to commute every day because many tasks can be done online.",
+        "Schools ought to give students more practical life skills.",
+        "Looking back, I should have started my revision much earlier."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Passengers ___ show their passports at the gate.",
+          "options": [
+            "have to",
+            "must to",
+            "are have to",
+            "has to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Quy định bên ngoài → have to.",
+          "explanation_en": "An external rule → have to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "You ___ smoke in the hospital. It is forbidden.",
+          "options": [
+            "don't have to",
+            "needn't to",
+            "shouldn't to",
+            "mustn't"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Cấm → mustn't.",
+          "explanation_en": "Forbidden → mustn't."
+        },
+        {
+          "type": "recognition",
+          "prompt": "You ___ come early; the class starts at ten.",
+          "options": [
+            "mustn't",
+            "haven't to",
+            "don't have to",
+            "mustn't to"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Không cần thiết → don't have to.",
+          "explanation_en": "Not necessary → don't have to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Yesterday I ___ work late.",
+          "options": [
+            "must",
+            "had to",
+            "musted",
+            "have to"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Must không có quá khứ → had to.",
+          "explanation_en": "Must has no past → had to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I think people ___ recycle more.",
+          "options": [
+            "should",
+            "should to",
+            "shoulds",
+            "must to"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Lời khuyên → should + V.",
+          "explanation_en": "Advice → should + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He ___ have taken the earlier bus; now he is late.",
+          "options": [
+            "must",
+            "can",
+            "may",
+            "should"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Đáng lẽ nên làm → should have + V3.",
+          "explanation_en": "He ought to have done it → should have + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ I wear a tie to the interview?",
+          "options": [
+            "Must to I",
+            "Have I to",
+            "Do I have to",
+            "Do I must"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi với have to dùng do.",
+          "explanation_en": "Questions with have to use do."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Students ___ hand in the essay before Friday.",
+          "options": [
+            "must to",
+            "must",
+            "musts",
+            "are must"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Bắt buộc → must + V.",
+          "explanation_en": "Obligation → must + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (have to) leave early tomorrow.",
+          "answers": [
+            "have to"
+          ],
+          "explanation_vi": "Bắt buộc → have to.",
+          "explanation_en": "Obligation → have to."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (not / have to) work on Sundays.",
+          "answers": [
+            "doesn't have to",
+            "does not have to"
+          ],
+          "explanation_vi": "Ngôi thứ ba → doesn't have to.",
+          "explanation_en": "Third person → doesn't have to."
+        },
+        {
+          "type": "fill",
+          "prompt": "You ___ (must / not) copy answers in the exam.",
+          "answers": [
+            "mustn't",
+            "must not"
+          ],
+          "explanation_vi": "Cấm → mustn't.",
+          "explanation_en": "Forbidden → mustn't."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (have to) finish the report last night.",
+          "answers": [
+            "had to"
+          ],
+          "explanation_vi": "Quá khứ → had to.",
+          "explanation_en": "Past → had to."
+        },
+        {
+          "type": "fill",
+          "prompt": "Everyone ___ (should) eat more vegetables.",
+          "answers": [
+            "should"
+          ],
+          "explanation_vi": "Lời khuyên → should.",
+          "explanation_en": "Advice → should."
+        },
+        {
+          "type": "fill",
+          "prompt": "You ___ (ought / to) see a doctor if the pain continues.",
+          "answers": [
+            "ought to",
+            "should"
+          ],
+          "explanation_vi": "Lời khuyên → ought to.",
+          "explanation_en": "Advice → ought to."
+        },
+        {
+          "type": "fill",
+          "prompt": "He ___ (should / not) have shouted at her.",
+          "answers": [
+            "shouldn't",
+            "should not"
+          ],
+          "explanation_vi": "Không nên làm → shouldn't have + V3.",
+          "explanation_en": "He was wrong → shouldn't have + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "You must to wear a helmet.",
+          "answers": [
+            "You must wear a helmet."
+          ],
+          "explanation_vi": "Sau must không có to.",
+          "explanation_en": "No to after must."
+        },
+        {
+          "type": "correct",
+          "prompt": "She don't have to pay for the ticket.",
+          "answers": [
+            "She doesn't have to pay for the ticket."
+          ],
+          "explanation_vi": "Ngôi thứ ba dùng doesn't.",
+          "explanation_en": "Third person uses doesn't."
+        },
+        {
+          "type": "correct",
+          "prompt": "Last year I must pass the entrance exam.",
+          "answers": [
+            "Last year I had to pass the entrance exam."
+          ],
+          "explanation_vi": "Must không có quá khứ.",
+          "explanation_en": "Must has no past form."
+        },
+        {
+          "type": "correct",
+          "prompt": "You mustn't to talk in the library.",
+          "answers": [
+            "You mustn't talk in the library."
+          ],
+          "explanation_vi": "Sau mustn't không có to.",
+          "explanation_en": "No to after mustn't."
+        },
+        {
+          "type": "correct",
+          "prompt": "Citizens should reduce their energy use.",
+          "already_correct": true,
+          "answers": [
+            "Citizens should reduce their energy use."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Do I must pay the fee?",
+          "answers": [
+            "Do I have to pay the fee?"
+          ],
+          "explanation_vi": "Must không đi với do.",
+          "explanation_en": "Don't use do with must."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is necessary for students to wear uniforms. (→ dùng have to)",
+          "answers": [
+            "Students have to wear uniforms."
+          ],
+          "explanation_vi": "Bắt buộc → have to.",
+          "explanation_en": "Obligation → have to."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is forbidden to park here. (→ dùng mustn't)",
+          "answers": [
+            "You mustn't park here.",
+            "We mustn't park here.",
+            "People mustn't park here."
+          ],
+          "explanation_vi": "Cấm → mustn't.",
+          "explanation_en": "Forbidden → mustn't."
+        },
+        {
+          "type": "transform",
+          "prompt": "It is not necessary to book in advance. (→ dùng don't have to)",
+          "answers": [
+            "You don't have to book in advance.",
+            "We don't have to book in advance."
+          ],
+          "explanation_vi": "Không cần → don't have to.",
+          "explanation_en": "Not necessary → don't have to."
+        },
+        {
+          "type": "transform",
+          "prompt": "I must finish this today. (→ quá khứ)",
+          "answers": [
+            "I had to finish this today."
+          ],
+          "explanation_vi": "Quá khứ → had to.",
+          "explanation_en": "Past → had to."
+        },
+        {
+          "type": "transform",
+          "prompt": "You should rest more. (→ câu hỏi)",
+          "answers": [
+            "Should I rest more?",
+            "Should you rest more?"
+          ],
+          "explanation_vi": "Đảo should lên trước chủ ngữ.",
+          "explanation_en": "Put should before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "I didn't revise, which was a mistake. (→ dùng should have)",
+          "answers": [
+            "I should have revised."
+          ],
+          "explanation_vi": "Đáng lẽ nên → should have + V3.",
+          "explanation_en": "Regret → should have + V3."
+        }
+      ],
+      "check": {
+        "prompt": "You ___ pay to enter this museum; it is free.",
+        "options": [
+          "mustn't",
+          "shouldn't",
+          "don't have to",
+          "can't"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

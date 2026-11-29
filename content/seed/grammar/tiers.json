@@ -257,7 +257,7 @@
      "slug": "future",
      "name_en": "Future Tenses",
      "name_vi": "Các thì tương lai",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "speaking"
      ]
@@ -266,7 +266,7 @@
      "slug": "past-perfect",
      "name_en": "Past Perfect",
      "name_vi": "Quá khứ hoàn thành",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "speaking"
      ]
@@ -275,7 +275,7 @@
      "slug": "modal-ability",
      "name_en": "Modals: Ability",
      "name_vi": "Động từ khuyết thiếu: khả năng",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w1",
       "w2",
@@ -286,7 +286,7 @@
      "slug": "modal-obligation",
      "name_en": "Modals: Obligation",
      "name_vi": "Động từ khuyết thiếu: bắt buộc",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w2"
      ]

@@ -1,0 +1,327 @@
+{
+  "slug": "future",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Predictions, plans and arrangements",
+      "name_vi": "Dự đoán, kế hoạch và sắp xếp",
+      "focus": "Chọn đúng will, be going to, Present Continuous và Present Simple để nói về tương lai trong Speaking và Writing Task 2.",
+      "content_vi": "## A. Will và be going to\n**Will**: dự đoán theo quan điểm, quyết định tại chỗ. **Be going to**: kế hoạch đã có, dự đoán dựa trên bằng chứng hiện tại.\n\nVí dụ IELTS: *I think cities will become more crowded.* / *Look at those clouds — it is going to rain.*\n\n| Dạng | Cấu trúc | Dùng khi |\n|---|---|---|\n| will | will + V | ý kiến, quyết định tức thì |\n| be going to | am/is/are going to + V | kế hoạch, bằng chứng |\n\n**Không nói:** ✗ I will to study abroad next year. → ✓ I am going to study abroad next year.\n\n**Vì sao:** Sau will là động từ nguyên mẫu không \"to\"; kế hoạch đã định dùng be going to.\n\n## B. Present Continuous và Present Simple cho tương lai\nPresent Continuous: sắp xếp đã chốt (có thời gian, người). Present Simple: lịch trình cố định. Sau when, if, as soon as, before, after dùng hiện tại, không dùng will.\n\nVí dụ IELTS: *My exam starts at nine on Friday.* / *I will call you as soon as I finish.*\n\n| Dạng | Ví dụ |\n|---|---|\n| Present Continuous | We are meeting the tutor at 4 p.m. |\n| Present Simple | The train leaves at 7:30. |\n\n**Không nói:** ✗ I will call you when I will arrive. → ✓ I will call you when I arrive.\n\n**Vì sao:** Mệnh đề thời gian nói về tương lai vẫn dùng hiện tại đơn.\n\n**Mẹo lấy band:** Trong Task 2, dùng \"is likely to / is set to / will probably\" để dự đoán có mức độ thay vì lặp \"will\".",
+      "content_en": "## A. Will and be going to\n**Will**: predictions based on opinion, instant decisions. **Be going to**: plans already made, predictions based on present evidence.\n\nIELTS example: *I think cities will become more crowded.* / *Look at those clouds — it is going to rain.*\n\n| Form | Structure | Use |\n|---|---|---|\n| will | will + V | opinion, instant decision |\n| be going to | am/is/are going to + V | plan, evidence |\n\n**Don't say:** ✗ I will to study abroad next year. → ✓ I am going to study abroad next year.\n\n**Why:** After will we use the bare infinitive; a decided plan takes be going to.\n\n## B. Present Continuous and Present Simple for the future\nPresent Continuous: fixed arrangements (time, people). Present Simple: timetables. After when, if, as soon as, before, after use the present, not will.\n\nIELTS example: *My exam starts at nine on Friday.* / *I will call you as soon as I finish.*\n\n| Form | Example |\n|---|---|\n| Present Continuous | We are meeting the tutor at 4 p.m. |\n| Present Simple | The train leaves at 7:30. |\n\n**Don't say:** ✗ I will call you when I will arrive. → ✓ I will call you when I arrive.\n\n**Why:** A time clause about the future still uses the present simple.\n\n**Band tip:** In Task 2, use \"is likely to / is set to / will probably\" to predict with a degree of certainty instead of repeating \"will\".",
+      "high_band_examples": [
+        "I think renewable energy will play a bigger role in the next decade.",
+        "I am going to apply for a scholarship as soon as the results come out.",
+        "The conference starts at nine, so we are meeting the organisers at eight.",
+        "If governments invest now, cities are likely to become much greener."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "I think robots ___ many jobs in the future.",
+          "options": [
+            "replace",
+            "are replaced",
+            "will replace",
+            "replaced"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Ý kiến về tương lai → will + V.",
+          "explanation_en": "An opinion about the future → will + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Look at the sky! It ___ rain.",
+          "options": [
+            "will to",
+            "is going to",
+            "is going",
+            "goes to"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Có bằng chứng hiện tại → be going to.",
+          "explanation_en": "Present evidence → be going to."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I ___ my cousin at the airport at six tomorrow.",
+          "options": [
+            "am meeting",
+            "meet",
+            "will meeting",
+            "am meet"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Sắp xếp đã chốt → Present Continuous.",
+          "explanation_en": "A fixed arrangement → Present Continuous."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The library ___ at 8 a.m. every day.",
+          "options": [
+            "is opening",
+            "will open",
+            "opened",
+            "opens"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Lịch cố định → Present Simple.",
+          "explanation_en": "A fixed timetable → Present Simple."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I will text you when I ___ home.",
+          "options": [
+            "will get",
+            "am getting",
+            "get",
+            "got"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Sau when dùng hiện tại, không dùng will.",
+          "explanation_en": "After when use the present, not will."
+        },
+        {
+          "type": "recognition",
+          "prompt": "A: There is no milk. B: I ___ buy some.",
+          "options": [
+            "am going to",
+            "will",
+            "am buying",
+            "buy"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quyết định tức thì → will.",
+          "explanation_en": "An instant decision → will."
+        },
+        {
+          "type": "recognition",
+          "prompt": "By 2050, most people ___ in cities.",
+          "options": [
+            "will live",
+            "live",
+            "are living",
+            "lived"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Dự đoán xa → will + V.",
+          "explanation_en": "A long-term prediction → will + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She has booked the tickets, so she ___ to Da Nang.",
+          "options": [
+            "will flying",
+            "flies",
+            "is going fly",
+            "is going to fly"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Kế hoạch đã có → be going to + V.",
+          "explanation_en": "An existing plan → be going to + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (visit) my grandparents this weekend; I have already bought the ticket.",
+          "answers": [
+            "am going to visit",
+            "am visiting"
+          ],
+          "explanation_vi": "Kế hoạch đã chốt: be going to hoặc Present Continuous.",
+          "explanation_en": "A fixed plan: be going to or Present Continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "As soon as the bell ___ (ring), the exam will begin.",
+          "answers": [
+            "rings"
+          ],
+          "explanation_vi": "Mệnh đề thời gian → hiện tại đơn.",
+          "explanation_en": "Time clause → present simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "The film ___ (start) at 7:45 tonight.",
+          "answers": [
+            "starts"
+          ],
+          "explanation_vi": "Lịch chiếu → Present Simple.",
+          "explanation_en": "A schedule → Present Simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "I think the price of petrol ___ (rise) next year.",
+          "answers": [
+            "will rise",
+            "will go up"
+          ],
+          "explanation_vi": "Dự đoán theo ý kiến → will.",
+          "explanation_en": "An opinion-based prediction → will."
+        },
+        {
+          "type": "fill",
+          "prompt": "If it ___ (rain) tomorrow, we will stay at home.",
+          "answers": [
+            "rains"
+          ],
+          "explanation_vi": "Sau if dùng hiện tại đơn.",
+          "explanation_en": "After if use the present simple."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (have) dinner with the director at eight tonight.",
+          "answers": [
+            "are having"
+          ],
+          "explanation_vi": "Sắp xếp đã chốt → Present Continuous.",
+          "explanation_en": "A fixed arrangement → Present Continuous."
+        },
+        {
+          "type": "fill",
+          "prompt": "Be careful! You ___ (fall)!",
+          "answers": [
+            "are going to fall"
+          ],
+          "explanation_vi": "Bằng chứng ngay trước mắt → be going to.",
+          "explanation_en": "Immediate evidence → be going to."
+        },
+        {
+          "type": "correct",
+          "prompt": "I will to visit Hue next month.",
+          "answers": [
+            "I will visit Hue next month."
+          ],
+          "explanation_vi": "Sau will là V nguyên mẫu không to.",
+          "explanation_en": "Bare infinitive after will."
+        },
+        {
+          "type": "correct",
+          "prompt": "I will call you when I will arrive.",
+          "answers": [
+            "I will call you when I arrive."
+          ],
+          "explanation_vi": "Mệnh đề thời gian dùng hiện tại.",
+          "explanation_en": "Time clause uses the present."
+        },
+        {
+          "type": "correct",
+          "prompt": "The train will leaves at six.",
+          "answers": [
+            "The train will leave at six."
+          ],
+          "explanation_vi": "Sau will là V nguyên mẫu.",
+          "explanation_en": "Bare infinitive after will."
+        },
+        {
+          "type": "correct",
+          "prompt": "She is going to studies abroad.",
+          "answers": [
+            "She is going to study abroad."
+          ],
+          "explanation_vi": "Sau going to là V nguyên mẫu.",
+          "explanation_en": "Bare infinitive after going to."
+        },
+        {
+          "type": "correct",
+          "prompt": "The new bridge will open next June.",
+          "already_correct": true,
+          "answers": [
+            "The new bridge will open next June."
+          ],
+          "explanation_vi": "Câu đã đúng: will + V.",
+          "explanation_en": "Already correct: will + V."
+        },
+        {
+          "type": "correct",
+          "prompt": "If the economy will grow, wages will rise.",
+          "answers": [
+            "If the economy grows, wages will rise."
+          ],
+          "explanation_vi": "Sau if dùng hiện tại đơn.",
+          "explanation_en": "After if use the present simple."
+        },
+        {
+          "type": "transform",
+          "prompt": "I will visit my aunt tomorrow. (→ phủ định)",
+          "answers": [
+            "I will not visit my aunt tomorrow.",
+            "I won't visit my aunt tomorrow."
+          ],
+          "explanation_vi": "Phủ định: will not + V.",
+          "explanation_en": "Negative: will not + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "She is going to take the exam. (→ câu hỏi)",
+          "answers": [
+            "Is she going to take the exam?"
+          ],
+          "explanation_vi": "Đảo is lên trước chủ ngữ.",
+          "explanation_en": "Put is before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "He will finish the report. (→ câu hỏi)",
+          "answers": [
+            "Will he finish the report?"
+          ],
+          "explanation_vi": "Đảo will lên trước chủ ngữ.",
+          "explanation_en": "Put will before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "They are going to build a new school. (→ phủ định)",
+          "answers": [
+            "They are not going to build a new school.",
+            "They aren't going to build a new school."
+          ],
+          "explanation_vi": "Phủ định: am/is/are not going to.",
+          "explanation_en": "Negative: am/is/are not going to."
+        },
+        {
+          "type": "transform",
+          "prompt": "I will help you after I finish work. (→ đổi vị trí mệnh đề thời gian lên đầu câu)",
+          "answers": [
+            "After I finish work, I will help you."
+          ],
+          "explanation_vi": "Mệnh đề thời gian đứng đầu thì có dấu phẩy.",
+          "explanation_en": "A fronted time clause takes a comma."
+        },
+        {
+          "type": "transform",
+          "prompt": "We meet the manager at ten. (→ nhấn mạnh sắp xếp, dùng thì tiếp diễn)",
+          "answers": [
+            "We are meeting the manager at ten."
+          ],
+          "explanation_vi": "Sắp xếp đã chốt → Present Continuous.",
+          "explanation_en": "A fixed arrangement → Present Continuous."
+        }
+      ],
+      "check": {
+        "prompt": "Thousands of jobs ___ automated within twenty years.",
+        "options": [
+          "are being",
+          "were",
+          "will be",
+          "have been"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

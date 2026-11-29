@@ -1,0 +1,326 @@
+{
+  "slug": "past-perfect",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Before another past event",
+      "name_vi": "Xảy ra trước một mốc quá khứ",
+      "focus": "Dùng Past Perfect để nói hành động xảy ra trước một mốc quá khứ khác, trong bài kể Speaking Part 2 và Writing Task 1.",
+      "content_vi": "## A. Hình thức và cách dùng\nPast Perfect = **had + V3**. Dùng cho việc xảy ra **trước** một việc/thời điểm khác trong quá khứ. Việc sau dùng Past Simple.\n\nVí dụ IELTS: *When I arrived, the lecture had already started.* / *By 2010, the city had built three new bridges.*\n\n| Dạng | Cấu trúc |\n|---|---|\n| Khẳng định | had + V3 |\n| Phủ định | had not (hadn't) + V3 |\n| Câu hỏi | Had + S + V3? |\n\n**Không nói:** ✗ When I got there, the film already started. → ✓ When I got there, the film had already started.\n\n**Vì sao:** Phim bắt đầu trước khi tôi đến nên cần had + V3.\n\n## B. Dấu hiệu và lỗi hay gặp\nHay đi với **already, just, never, by the time, before, after, until**. Nếu hai việc nối tiếp nhau và thứ tự rõ (after, before) có thể dùng Past Simple, nhưng Past Perfect an toàn hơn khi muốn nhấn mạnh thứ tự.\n\nVí dụ IELTS: *By the time I took the test, I had practised for six months.*\n\n| Mốc | Việc xảy ra trước |\n|---|---|\n| By the time + Past Simple | Past Perfect |\n| After + Past Perfect | Past Simple |\n\n**Không nói:** ✗ I had went to the market before it rained. → ✓ I had gone to the market before it rained.\n\n**Vì sao:** Had luôn đi với V3 (gone), không dùng V2 (went).\n\n**Mẹo lấy band:** Trong Speaking Part 2, dùng Past Perfect để giải thích bối cảnh (\"I had never travelled alone before that trip\").",
+      "content_en": "## A. Form and use\nPast Perfect = **had + V3**. It shows an action that happened **before** another past action or time. The later action uses Past Simple.\n\nIELTS example: *When I arrived, the lecture had already started.* / *By 2010, the city had built three new bridges.*\n\n| Form | Structure |\n|---|---|\n| Positive | had + V3 |\n| Negative | had not (hadn't) + V3 |\n| Question | Had + S + V3? |\n\n**Don't say:** ✗ When I got there, the film already started. → ✓ When I got there, the film had already started.\n\n**Why:** The film started before I arrived, so we need had + V3.\n\n## B. Signals and common mistakes\nCommon with **already, just, never, by the time, before, after, until**. When the order is clear (after, before) Past Simple is possible, but Past Perfect is safer to stress the order.\n\nIELTS example: *By the time I took the test, I had practised for six months.*\n\n| Time point | Earlier event |\n|---|---|\n| By the time + Past Simple | Past Perfect |\n| After + Past Perfect | Past Simple |\n\n**Don't say:** ✗ I had went to the market before it rained. → ✓ I had gone to the market before it rained.\n\n**Why:** Had always goes with V3 (gone), never V2 (went).\n\n**Band tip:** In Speaking Part 2, use Past Perfect to set the background (\"I had never travelled alone before that trip\").",
+      "high_band_examples": [
+        "By the time I sat the exam, I had revised every unit twice.",
+        "I had never spoken English to a foreigner before I joined the club.",
+        "After the factory had closed, many workers moved to other cities.",
+        "The team had already collected the data when the funding stopped."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "When I arrived at the station, the train ___.",
+          "options": [
+            "had left",
+            "left",
+            "has left",
+            "leaves"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Tàu rời trước khi tôi đến → had + V3.",
+          "explanation_en": "The train left before I arrived → had + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She ___ English for five years before she took IELTS.",
+          "options": [
+            "studied",
+            "has studied",
+            "studies",
+            "had studied"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Học trước mốc thi → Past Perfect.",
+          "explanation_en": "Studying came before the test → Past Perfect."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I was tired because I ___ all night.",
+          "options": [
+            "worked",
+            "have worked",
+            "had worked",
+            "was work"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Làm việc trước, mệt sau → had + V3.",
+          "explanation_en": "Work came first, tiredness later → had + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "After he ___ the report, he sent it to the manager.",
+          "options": [
+            "finishes",
+            "had finished",
+            "finish",
+            "has finish"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Việc xong trước → had + V3.",
+          "explanation_en": "The earlier action → had + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "They ___ the lights before they left.",
+          "options": [
+            "hadn't turned off",
+            "didn't turned off",
+            "haven't turned off",
+            "hadn't turn off"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Phủ định: hadn't + V3.",
+          "explanation_en": "Negative: hadn't + V3."
+        },
+        {
+          "type": "recognition",
+          "prompt": "By the time we got to the cinema, the film ___.",
+          "options": [
+            "starts",
+            "has started",
+            "was start",
+            "had started"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "By the time + Past Simple → Past Perfect.",
+          "explanation_en": "By the time + Past Simple → Past Perfect."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ you ever visited Japan before 2020?",
+          "options": [
+            "Did",
+            "Have",
+            "Had",
+            "Were"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi Past Perfect bắt đầu bằng Had.",
+          "explanation_en": "A Past Perfect question starts with Had."
+        },
+        {
+          "type": "recognition",
+          "prompt": "I realised that I ___ my passport at home.",
+          "options": [
+            "leave",
+            "had left",
+            "have left",
+            "was leaving"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Quên hộ chiếu trước lúc nhận ra → had + V3.",
+          "explanation_en": "Leaving it came before realising → had + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "He told me he ___ (see) the film already.",
+          "answers": [
+            "had seen"
+          ],
+          "explanation_vi": "Việc xem xảy ra trước lúc nói → had + V3.",
+          "explanation_en": "Seeing came before the telling → had + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "By the time the guests arrived, we ___ (cook) dinner.",
+          "answers": [
+            "had cooked"
+          ],
+          "explanation_vi": "Nấu xong trước khi khách đến.",
+          "explanation_en": "The cooking was done before the guests came."
+        },
+        {
+          "type": "fill",
+          "prompt": "She ___ (not / eat) anything before the exam, so she felt weak.",
+          "answers": [
+            "hadn't eaten",
+            "had not eaten"
+          ],
+          "explanation_vi": "Phủ định: had not + V3.",
+          "explanation_en": "Negative: had not + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "I ___ (never / try) sushi before I visited Tokyo.",
+          "answers": [
+            "had never tried"
+          ],
+          "explanation_vi": "Chưa từng làm trước mốc quá khứ.",
+          "explanation_en": "Never done before a past point."
+        },
+        {
+          "type": "fill",
+          "prompt": "After they ___ (finish) the survey, they analysed the results.",
+          "answers": [
+            "had finished"
+          ],
+          "explanation_vi": "Việc xong trước → Past Perfect.",
+          "explanation_en": "The earlier action → Past Perfect."
+        },
+        {
+          "type": "fill",
+          "prompt": "The lecture ___ (already / begin) when I walked in.",
+          "answers": [
+            "had already begun"
+          ],
+          "explanation_vi": "Bắt đầu trước khi tôi vào.",
+          "explanation_en": "It began before I walked in."
+        },
+        {
+          "type": "fill",
+          "prompt": "We ___ (live) in Hue for ten years before we moved to Hanoi.",
+          "answers": [
+            "had lived"
+          ],
+          "explanation_vi": "Sống trước khi chuyển → had + V3.",
+          "explanation_en": "Living came before moving → had + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "When I got home, my sister already left.",
+          "answers": [
+            "When I got home, my sister had already left."
+          ],
+          "explanation_vi": "Rời đi trước khi tôi về → had + V3.",
+          "explanation_en": "She left before I got home → had + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "I had went to bed before he called.",
+          "answers": [
+            "I had gone to bed before he called."
+          ],
+          "explanation_vi": "Had đi với V3 (gone).",
+          "explanation_en": "Had goes with V3 (gone)."
+        },
+        {
+          "type": "correct",
+          "prompt": "She said she has finished the work.",
+          "answers": [
+            "She said she had finished the work."
+          ],
+          "explanation_vi": "Lời kể ở quá khứ → had + V3.",
+          "explanation_en": "Reporting in the past → had + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "They had not never seen snow before.",
+          "answers": [
+            "They had never seen snow before."
+          ],
+          "explanation_vi": "Không dùng hai phủ định.",
+          "explanation_en": "Do not use a double negative."
+        },
+        {
+          "type": "correct",
+          "prompt": "By the time I called, he had already gone out.",
+          "already_correct": true,
+          "answers": [
+            "By the time I called, he had already gone out."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Had you finish the report by Friday?",
+          "answers": [
+            "Had you finished the report by Friday?"
+          ],
+          "explanation_vi": "Had + S + V3.",
+          "explanation_en": "Had + S + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "She finished the course. Then she found a job. (→ nối bằng after, dùng Past Perfect)",
+          "answers": [
+            "After she had finished the course, she found a job."
+          ],
+          "explanation_vi": "Việc xảy ra trước dùng Past Perfect.",
+          "explanation_en": "The earlier event takes Past Perfect."
+        },
+        {
+          "type": "transform",
+          "prompt": "He had paid the bill. (→ phủ định)",
+          "answers": [
+            "He had not paid the bill.",
+            "He hadn't paid the bill."
+          ],
+          "explanation_vi": "Phủ định: had not + V3.",
+          "explanation_en": "Negative: had not + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "They had left early. (→ câu hỏi)",
+          "answers": [
+            "Had they left early?"
+          ],
+          "explanation_vi": "Đảo had lên trước chủ ngữ.",
+          "explanation_en": "Put had before the subject."
+        },
+        {
+          "type": "transform",
+          "prompt": "I started work. The meeting began later. (→ nối bằng by the time)",
+          "answers": [
+            "By the time the meeting began, I had started work.",
+            "I had started work by the time the meeting began."
+          ],
+          "explanation_vi": "By the time + Past Simple, mệnh đề chính Past Perfect.",
+          "explanation_en": "By the time + Past Simple, main clause in Past Perfect."
+        },
+        {
+          "type": "transform",
+          "prompt": "She cleaned the room before the guests came. (→ dùng Past Perfect cho việc xảy ra trước)",
+          "answers": [
+            "She had cleaned the room before the guests came."
+          ],
+          "explanation_vi": "Dọn trước khi khách đến → had + V3.",
+          "explanation_en": "Cleaning came first → had + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "We had never visited Da Lat. (→ thêm before 2019)",
+          "answers": [
+            "We had never visited Da Lat before 2019."
+          ],
+          "explanation_vi": "Before + mốc quá khứ.",
+          "explanation_en": "Before + a past point."
+        }
+      ],
+      "check": {
+        "prompt": "When we reached the stadium, the match ___.",
+        "options": [
+          "already starts",
+          "has already started",
+          "had already started",
+          "was already start"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}
