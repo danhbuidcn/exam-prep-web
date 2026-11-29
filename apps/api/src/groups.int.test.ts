@@ -90,3 +90,37 @@ describe.skipIf(!hasSupabase)("L1/L2 paged group and root lists", () => {
 });
 
 const first_total = (list: { total: number }) => list.total;
+
+describe.skipIf(!hasSupabase)("L4 my words list", () => {
+  let user: TestUser;
+  let token: string;
+  beforeAll(async () => {
+    user = await createTestUser();
+    token = (await user.client.auth.getSession()).data.session!.access_token;
+  });
+  afterAll(async () => {
+    await user?.remove();
+  });
+  it("searches, filters and pages my words", async () => {
+    const call2 = (path: string) => app.request(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } });
+    for (let i = 1; i <= 35; i++) {
+      await app.request("/api/v1/ielts/vocab/words", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "word", text: `mine-word-${i}`, meaning: `nghĩa số ${i}`, source: i % 2 ? "manual" : "dictation" }),
+      });
+    }
+    const res = await call2("/ielts/vocab/words");
+    expect(res.status).toBe(200);
+    const first = (await res.json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(first.total).toBe(35);
+    expect(first.words).toHaveLength(30);
+    const rest2 = (await (await call2("/ielts/vocab/words?offset=30")).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(rest2.words).toHaveLength(5);
+    const found = (await (await call2("/ielts/vocab/words?q=nghia%20so%203")).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(found.filteredTotal).toBeGreaterThanOrEqual(1);
+    expect(found.filteredTotal).toBeLessThan(35);
+    const dictation = (await (await call2("/ielts/vocab/words?source=dictation")).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(dictation.filteredTotal).toBe(17);
+  });
+});

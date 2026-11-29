@@ -22,3 +22,7 @@ export function libraryQuery(f: LibraryFilter, offset = 0) {
   if (offset) params.set("offset", String(offset));
   return `/ielts/vocab/library?${params}`;
 }
+
+/** Filter keys and batch size of the "Từ của tôi" list (here, not in the client view: the server page needs them too). */
+export const MY_WORDS_FILTERS = ["source", "kind"];
+export const MY_WORDS_PAGE = 30;

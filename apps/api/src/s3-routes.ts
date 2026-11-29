@@ -31,15 +31,18 @@ import {
   grammarTopic,
   importWords,
   libraryLevels,
+  listCollocationPage,
   listCollocations,
   listDecks,
   listDictation,
+  listDictationPage,
   listGroupPage,
   listGroups,
   listRootPage,
   listIdeas,
   listLibrary,
   listMyWords,
+  listPhrasalPage,
   listPhrasalVerbs,
   lookupLibrary,
   nextGroupSlug,
@@ -97,6 +100,8 @@ export function mountS3(app: Hono<Env>) {
   app.post("/ielts/vocab/decks/:id/study-ten", async (c) => c.json({ userWordIds: await saveDeckTen(c.get("user"), c.req.param("id")) }));
   app.get("/ielts/vocab/collocations", async (c) => c.json({ items: await listCollocations(c.get("user")) }));
   app.get("/ielts/vocab/phrasal-verbs", async (c) => c.json({ items: await listPhrasalVerbs(c.get("user")) }));
+  app.get("/ielts/vocab/collocation-list", async (c) => c.json(await listCollocationPage(c.get("user"), c.req.query())));
+  app.get("/ielts/vocab/phrasal-list", async (c) => c.json(await listPhrasalPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/ideas", async (c) => c.json(await listIdeas(c.get("user"))));
   app.post("/ielts/vocab/ideas", async (c) => {
     const input = z.object({ text: z.string().trim().min(1).max(600), topic: z.string().nullable().optional(), ideaRef: z.string().uuid().nullable().optional() }).parse(await body(c.req));
@@ -107,10 +112,7 @@ export function mountS3(app: Hono<Env>) {
     return c.body(null, 204);
   });
 
-  app.get("/ielts/vocab/words", async (c) => {
-    const kind = c.req.query("kind");
-    return c.json(await listMyWords(c.get("user"), { source: c.req.query("source"), kind: kind ? kindSchema.parse(kind) : undefined, offset: offsetOf(c.req.query("offset")) }));
-  });
+  app.get("/ielts/vocab/words", async (c) => c.json(await listMyWords(c.get("user"), c.req.query())));
   app.post("/ielts/vocab/words", async (c) => {
     const input = z
       .object({
@@ -206,7 +208,7 @@ export function mountS3(app: Hono<Env>) {
   });
 
   // ---- Grammar (F4–F6) ----
-  app.get("/ielts/grammar", async (c) => c.json(await grammarOverview(c.get("user"))));
+  app.get("/ielts/grammar", async (c) => c.json(await grammarOverview(c.get("user"), c.req.query())));
   app.get("/ielts/grammar/topics/:slug", async (c) => c.json(await grammarTopic(c.get("user"), c.req.param("slug"))));
   app.get("/ielts/grammar/lessons/:topic/:lesson", async (c) => c.json(await grammarLesson(c.get("user"), c.req.param("topic"), c.req.param("lesson"))));
   app.get("/ielts/grammar/exercises/:lessonId", async (c) => c.json({ exercises: await grammarExercises(c.get("user"), c.req.param("lessonId")) }));
@@ -258,6 +260,7 @@ export function mountS3(app: Hono<Env>) {
   // ---- Dictation (F7) ----
   const modeSchema = z.enum(["full", "blanks"]);
   app.get("/ielts/dictation", async (c) => c.json({ items: await listDictation(c.get("user")) }));
+  app.get("/ielts/dictation-list", async (c) => c.json(await listDictationPage(c.get("user"), c.req.query())));
   app.get("/ielts/dictation/:id", async (c) => c.json(await getDictation(c.get("user"), c.req.param("id"), modeSchema.parse(c.req.query("mode") ?? "full"))));
   app.post("/ielts/dictation/:id/attempts", async (c) => {
     const { mode } = z.object({ mode: modeSchema }).parse(await body(c.req));

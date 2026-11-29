@@ -48,8 +48,16 @@ await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JS
  *  `filter`: [key, value] that narrows the list; `paged`: "page" | "more" | null; `title`: file name of the screenshots. */
 const LISTS = [
   { id: "groups", path: "/ielts/vocab?tab=groups", item: "[data-testid=list-card]", max: 12, search: "weddings", filter: ["cefr", "A2"], paged: "page", title: "l1-nhom-tu" },
+  { id: "library", path: "/ielts/vocab?tab=lib", item: "[data-testid=word-card]", max: 30, search: "abandon", filter: ["cefr", "A1"], paged: "more", title: "l3-thu-vien-tu" },
+  { id: "mine", path: "/ielts/vocab?tab=mine", item: "[data-testid=list-row]", max: 30, search: "nghia 1", filter: ["source", "dictation"], paged: "more", title: "l4-tu-cua-toi",
+    seed: () => rest("/rest/v1/user_words", { method: "POST", body: JSON.stringify(Array.from({ length: 45 }, (_, i) => ({ user_id: userId, kind: "word", custom_text: `word-${String(i + 1).padStart(2, "0")}`, custom_meaning_vi: `nghĩa ${i + 1}`, source: i % 2 ? "dictation" : "manual" }))) }) },
+  { id: "colloc", path: "/ielts/vocab?tab=colloc", item: "[data-testid=list-row]", max: 10, search: "academic", filter: ["topic", "education"], paged: "page", title: "l5-collocations" },
+  { id: "phrasal", path: "/ielts/vocab?tab=phrasal", item: "[data-testid=list-row]", max: 10, search: "give up", filter: ["type", "separable"], paged: "page", title: "l6-phrasal-verbs" },
+  { id: "dictation", path: "/ielts/dictation", item: "article", max: 12, search: "market", filter: ["level", "A1"], paged: "page", title: "l9-chinh-ta" },
   { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
+
+for (const cfg of LISTS.filter((l) => l.seed && (!only || only.includes(l.id)))) await cfg.seed();
 
 const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
 const devices = { mobile: [390, 844], desktop: [1440, 900] };
@@ -136,7 +144,8 @@ async function checkList(page, cfg, device, theme) {
   if (cfg.filter) {
     const [key, value] = cfg.filter;
     const select = page.locator(`[data-testid=filter-${key}] select`);
-    await select.selectOption(value);
+    if (await select.isVisible()) await select.selectOption(value);
+    else await page.locator(`[data-testid=filter-${key}] button`, { hasText: value }).first().click(); // ≤ 5 short values are pills on 768+
     await page.waitForURL(new RegExp(`${key}=`), { timeout: 30000 });
     await page.waitForFunction((t) => Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) !== t, total, { timeout: 30000 });
     const narrowed = await totalOf(page);

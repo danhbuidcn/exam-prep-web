@@ -9,13 +9,14 @@ import { GroupsRail, GroupsTab, type GroupsView } from "@/components/vocab/group
 import { LibraryView } from "@/components/vocab/library-view";
 import { MyWordsView } from "@/components/vocab/my-words";
 import { LinkSwitch, LoadError, WordCard } from "@/components/vocab/parts";
-import { CollocView, IdeasView, PhrasalView } from "@/components/vocab/phrases-view";
-import { libraryQuery, type LibraryFilter } from "@/components/vocab/query";
+import { IdeasView } from "@/components/vocab/phrases-view";
+import { COLLOC_FILTERS, CollocList, PHRASAL_FILTERS, PhrasalList } from "@/components/vocab/phrase-lists";
+import { libraryQuery, MY_WORDS_FILTERS, type LibraryFilter } from "@/components/vocab/query";
 import { ReviewTab } from "@/components/vocab/review-tab";
 import { TodayBlock } from "@/components/vocab/today-block";
-import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsPage, PhrasalVerb } from "@/components/vocab/types";
+import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/components/vocab/types";
 
-type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; soon?: string; status?: string; page?: string; size?: string };
+type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; soon?: string; status?: string; page?: string; size?: string; use?: string; source?: string; kind?: string };
 type Tab = "groups" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
 
 // 4 top tabs (F9). The F1 lists (decks, collocations, phrasal verbs, ideas) stay under Library until the owner decides where they go.
@@ -118,19 +119,19 @@ async function tabBody(tab: Tab, query: Search, locale: Locale): Promise<React.R
       return <DecksView decks={decks} locale={locale} />;
     }
     case "colloc": {
-      const { items } = await callApi<{ items: Collocation[] }>("GET", "/ielts/vocab/collocations");
-      return <CollocView key={query.topic ?? ""} items={items} topic={query.topic} locale={locale} />;
+      const result = await callApi<ListResult<Collocation>>("GET", listApiPath("/ielts/vocab/collocation-list", query, COLLOC_FILTERS));
+      return <CollocList result={result} locale={locale} />;
     }
     case "phrasal": {
-      const { items } = await callApi<{ items: PhrasalVerb[] }>("GET", "/ielts/vocab/phrasal-verbs");
-      return <PhrasalView items={items} locale={locale} />;
+      const result = await callApi<ListResult<PhrasalVerb>>("GET", listApiPath("/ielts/vocab/phrasal-list", query, PHRASAL_FILTERS));
+      return <PhrasalList result={result} locale={locale} />;
     }
     case "ideas": {
       const { ideas, mine } = await callApi<{ ideas: Idea[]; mine: MyIdea[] }>("GET", "/ielts/vocab/ideas");
       return <IdeasView ideas={ideas} mine={mine} locale={locale} />;
     }
     case "mine": {
-      const [page, settings] = await Promise.all([callApi<MyWordsPage>("GET", "/ielts/vocab/words"), callApi<{ aiAvailable: boolean }>("GET", "/ielts/vocab/today")]);
+      const [page, settings] = await Promise.all([callApi<MyWordsList>("GET", listApiPath("/ielts/vocab/words", query, MY_WORDS_FILTERS)), callApi<{ aiAvailable: boolean }>("GET", "/ielts/vocab/today")]);
       return <MyWordsView initial={page} aiAvailable={settings.aiAvailable} locale={locale} />;
     }
     default: {

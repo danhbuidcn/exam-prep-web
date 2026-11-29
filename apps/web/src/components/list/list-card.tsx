@@ -50,3 +50,30 @@ export function ListCard({
     </article>
   );
 }
+
+const tagTones = {
+  muted: "bg-muted text-muted-foreground",
+  primary: "bg-primary/10 text-primary-text",
+  success: "bg-success/12 text-success",
+  warning: "bg-warning/15 text-warning",
+};
+
+export type ListTagTone = keyof typeof tagTones;
+
+/** Small pill at the right of a row (level, topic, status). */
+export function ListTag({ children, tone = "muted" }: { children: React.ReactNode; tone?: ListTagTone }) {
+  return <span className={cn("inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium", tagTones[tone])}>{children}</span>;
+}
+
+/** Row of the long-list mockup (`.ls-row`): title + subtitle on the left, tags and an optional control on the right. */
+export function ListRow({ title, sub, href, tags, right }: { title: React.ReactNode; sub?: React.ReactNode; href?: string; tags?: React.ReactNode; right?: React.ReactNode }) {
+  return (
+    <li className="flex min-w-0 items-center justify-between gap-3 rounded-[20px] border bg-card px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-2" data-testid="list-row">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <b className="[overflow-wrap:anywhere]">{href ? <Link href={href} className="hover:underline">{title}</Link> : title}</b>
+        {sub && <small className="text-[13px] leading-[18px] text-muted-foreground [overflow-wrap:anywhere]">{sub}</small>}
+      </div>
+      <div className="flex flex-none flex-wrap items-center gap-2">{tags}{right}</div>
+    </li>
+  );
+}

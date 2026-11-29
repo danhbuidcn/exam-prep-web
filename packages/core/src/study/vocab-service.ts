@@ -1,4 +1,5 @@
 // S3 F1 + F2: vocabulary library, decks, collocations, phrasal verbs, ideas, "my words".
+import { listOf, type ListResult, type ListSpec } from "@exam-prep/shared";
 import { contentDb } from "../content/client";
 import { NotFoundError } from "../errors";
 import type { UserContext } from "../user-context";
@@ -156,7 +157,8 @@ function libraryQuery(filter: LibraryFilter, columns: string, head = false) {
   if (filter.cefr?.length) query = query.in("cefr", filter.cefr);
   if (filter.topic?.length) query = query.in("topic", filter.topic);
   const q = filter.q?.trim().toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "");
-  if (q) query = query.or(`lemma.ilike.${q}%,variants.cs.{${q}}`);
+  // Substring of the word or of its Vietnamese meaning (docs/specs/design/lists.md); the exact variant still matches.
+  if (q) query = query.or(`lemma.ilike.%${q}%,meaning_vi.ilike.%${q}%,variants.cs.{${q}}`);
   return query;
 }
 
@@ -244,8 +246,14 @@ export async function listCollocations(ctx: UserContext) {
   return rows.map((r) => ({ ...r, ...stateOf(states, r.id) }));
 }
 
+interface PhrasalRow {
+  id: string; phrase: string; verb: string; particle: string; topic: string | null; pattern: string | null; type: string | null;
+  register: string | null; formal_alt: string | null; band: number | null; freq_rank: number | null;
+  senses: { definition_en?: string; meaning_vi?: string; example?: string }[] | null;
+}
+
 export async function listPhrasalVerbs(ctx: UserContext) {
-  const rows = check<Record<string, unknown>[]>(
+  const rows = check<PhrasalRow[]>(
     await contentDb()
       .from("phrasal_verbs")
       .select("id, phrase, verb, particle, topic, pattern, type, register, formal_alt, band, senses, freq_rank")
@@ -254,7 +262,40 @@ export async function listPhrasalVerbs(ctx: UserContext) {
       .order("freq_rank"),
   );
   const states = await myStates(ctx);
-  return rows.map((r) => ({ ...r, ...stateOf(states, r.id as string) }));
+  return rows.map((r) => ({ ...r, senses: r.senses ?? [], ...stateOf(states, r.id) }));
+}
+
+// ---- Paged lists (L5 collocations, L6 phrasal verbs): docs/specs/design/lists.md ----
+
+type CollocationItem = Awaited<ReturnType<typeof listCollocations>>[number];
+type PhrasalItem = Awaited<ReturnType<typeof listPhrasalVerbs>>[number];
+
+export const COLLOCATION_LIST: ListSpec<CollocationItem> = {
+  mode: "page",
+  size: 10,
+  text: (c) => `${c.phrase} ${c.meaning_vi ?? ""}`,
+  filters: { topic: (c) => c.topic, cefr: (c) => c.cefr },
+};
+
+export const PHRASAL_LIST: ListSpec<PhrasalItem> = {
+  mode: "page",
+  size: 10,
+  text: (p) => `${p.phrase} ${p.senses.map((x) => x.meaning_vi ?? "").join(" ")}`,
+  filters: { type: (p) => p.type, use: (p) => p.register },
+};
+
+const byText = <T,>(key: (item: T) => string) => (a: T, b: T) => key(a).localeCompare(key(b));
+
+/** Collocations of one page: by topic, then A–Z. */
+export async function listCollocationPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<CollocationItem>> {
+  const rows = (await listCollocations(ctx)).sort((a, b) => a.topic.localeCompare(b.topic) || a.phrase.localeCompare(b.phrase) || (a.id < b.id ? -1 : 1));
+  return listOf(rows, raw, COLLOCATION_LIST);
+}
+
+/** Phrasal verbs of one page: A–Z. */
+export async function listPhrasalPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<PhrasalItem>> {
+  const rows = (await listPhrasalVerbs(ctx)).sort(byText((p) => p.phrase));
+  return listOf(rows, raw, PHRASAL_LIST);
 }
 
 export async function listIdeas(ctx: UserContext) {
@@ -396,13 +437,15 @@ export async function resolveMyWords(ctx: UserContext): Promise<MyWord[]> {
   });
 }
 
-export interface MyWordsFilter {
-  source?: string;
-  kind?: WordKind;
-  offset?: number;
-}
+export const MY_WORDS_LIST: ListSpec<MyWord> = {
+  mode: "more",
+  size: PAGE_SIZE,
+  text: (w) => `${w.text} ${w.meaningVi ?? ""}`,
+  filters: { source: (w) => (w.source === "import" ? "manual" : w.source), kind: (w) => w.kind },
+};
 
-export async function listMyWords(ctx: UserContext, filter: MyWordsFilter) {
+/** "Từ của tôi" (L4): newest first, search over the word and its meaning, filters source and kind, "Xem thêm" by offset. */
+export async function listMyWords(ctx: UserContext, raw: Record<string, string | undefined>) {
   const all = await resolveMyWords(ctx);
   const now = new Date().toISOString();
   const groupsMap = new Map<string, { source: WordSource; sourceTitle: string | null; sourceRef: string | null; total: number; due: number; fresh: number }>();
@@ -414,12 +457,8 @@ export async function listMyWords(ctx: UserContext, filter: MyWordsFilter) {
     else if (w.nextDue <= now) g.due++;
     groupsMap.set(key, g);
   }
-  const filtered = all
-    .filter((w) => !filter.source || w.source === filter.source || (filter.source === "manual" && w.source === "import"))
-    .filter((w) => !filter.kind || w.kind === filter.kind)
-    .reverse();
-  const offset = filter.offset ?? 0;
-  return { total: all.length, filteredTotal: filtered.length, groups: [...groupsMap.values()], words: filtered.slice(offset, offset + PAGE_SIZE) };
+  const page = listOf([...all].reverse(), raw, MY_WORDS_LIST);
+  return { total: all.length, filteredTotal: page.total, groups: [...groupsMap.values()], words: page.items, q: page.q, filters: page.filters, facets: page.facets, offset: page.offset ?? 0 };
 }
 
 // ---- Add words (F2 dialog) ----

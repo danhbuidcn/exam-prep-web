@@ -201,7 +201,7 @@ export function SaveButton({
 /** Word card of the library and deck lists. */
 export function WordCard({ word, locale, source }: { word: LibraryItem; locale: Locale; source?: "library" | "deck" }) {
   return (
-    <article className="flex min-w-0 flex-col gap-1.5 rounded-[20px] border bg-card px-4 py-3.5">
+    <article className="flex min-w-0 flex-col gap-1.5 rounded-[20px] border bg-card px-4 py-3.5" data-testid="word-card">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         <b className="text-lg font-bold">{word.lemma}</b>
         {word.cefr && <Chip>{word.cefr}</Chip>}

@@ -1,4 +1,5 @@
 // S3 F4–F6: grammar lessons, practice, mistakes, gap check.
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import { aiAvailable, askNow } from "../ai/jobs";
 import { contentDb } from "../content/client";
 import { ConflictError, NotFoundError } from "../errors";
@@ -105,7 +106,15 @@ function checkResults(c: Catalog, row: CheckRow | null): Map<string, boolean> {
 
 // ---- Overview (F4 grammar page) ----
 
-export async function grammarOverview(ctx: UserContext) {
+/** L8 topic list: by tier then course order (the order of the tiers and of the topics inside them), 12 per page. */
+export const GRAMMAR_TOPIC_LIST: ListSpec<{ name_en: string; name_vi: string; tier: string; skills: readonly string[] }> = {
+  mode: "page",
+  size: 12,
+  text: (topic) => `${topic.name_en} ${topic.name_vi}`,
+  filters: { tier: (topic) => topic.tier, skill: (topic) => topic.skills },
+};
+
+export async function grammarOverview(ctx: UserContext, raw: Record<string, string | undefined> = {}) {
   const c = await grammarCatalog();
   const progress = await myProgress(ctx);
   const lastCheck = await latestCheck(ctx, true);
@@ -140,7 +149,13 @@ export async function grammarOverview(ctx: UserContext) {
     }));
     return { ...tier, topics, sets, current: tier.id === currentTierId };
   });
+  const list = listOf(
+    tiers.flatMap((tier) => tier.topics.map((topic) => ({ ...topic, tier: tier.code }))),
+    raw,
+    GRAMMAR_TOPIC_LIST,
+  );
   return {
+    list,
     lastCheckId: lastCheck?.id ?? null,
     totalLessons: lessons.length,
     doneLessons: lessons.filter((l) => done(l.id)).length,

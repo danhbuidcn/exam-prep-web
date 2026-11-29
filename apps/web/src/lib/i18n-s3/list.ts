@@ -50,6 +50,11 @@ export const listMessages = {
     "topic.general": "Chung",
     "list.search.groups": "Tìm nhóm hoặc từ trong nhóm",
     "list.search.roots": "Tìm gốc, dạng khác hoặc nghĩa",
+    "list.search.colloc": "Tìm cụm hoặc nghĩa",
+    "list.search.dictation": "Tìm tên bài hoặc chủ đề",
+    "list.search.mine": "Tìm từ hoặc nghĩa",
+    "list.search.library": "Tìm từ hoặc nghĩa",
+    "list.search.phrasal": "Tìm cụm hoặc nghĩa",
   },
   en: {
     "list.search": "Search",
@@ -101,5 +106,10 @@ export const listMessages = {
     "topic.general": "General",
     "list.search.groups": "Search groups or words in a group",
     "list.search.roots": "Search roots, variants or meanings",
+    "list.search.colloc": "Search a phrase or meaning",
+    "list.search.dictation": "Search a lesson or topic",
+    "list.search.mine": "Search a word or meaning",
+    "list.search.library": "Search a word or meaning",
+    "list.search.phrasal": "Search a phrase or meaning",
   },
 };

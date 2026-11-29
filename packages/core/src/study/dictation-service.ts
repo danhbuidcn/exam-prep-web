@@ -1,6 +1,7 @@
 // S3 F7: dictation lessons. Grading happens on the server; only the first check of a sentence scores.
 // C1: the browser never gets a sentence's text before it is checked or revealed. It plays the sentence's
 // audio file, draws boxes from word lengths, and asks the server for hints, which the server counts.
+import { listOf, type ListSpec } from "@exam-prep/shared";
 import { contentDb } from "../content/client";
 import { NotFoundError } from "../errors";
 import { awardXpOnce } from "../progress/service";
@@ -101,6 +102,19 @@ export async function listDictation(ctx: UserContext) {
       lastAccuracy: lastDone?.accuracy ?? null,
     };
   });
+}
+
+export const DICTATION_LIST: ListSpec<Awaited<ReturnType<typeof listDictation>>[number]> = {
+  mode: "page",
+  size: 12,
+  text: (it) => `${it.title} ${it.titleVi ?? ""} ${it.topic ?? ""}`,
+  filters: { level: (it) => it.cefr, topic: (it) => it.topic },
+};
+
+/** Lessons of one page (L9): by level, then title. */
+export async function listDictationPage(ctx: UserContext, raw: Record<string, string | undefined>) {
+  const rows = (await listDictation(ctx)).sort((a, b) => (a.cefr ?? "").localeCompare(b.cefr ?? "") || a.title.localeCompare(b.title, "en", { numeric: true }) || (a.id < b.id ? -1 : 1));
+  return listOf(rows, raw, DICTATION_LIST);
 }
 
 /**

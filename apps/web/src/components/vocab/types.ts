@@ -42,5 +42,6 @@ export type MyIdea = { id: string; idea_ref: string | null; topic: string | null
 
 export type WordGroup = { source: WordSource; sourceTitle: string | null; sourceRef: string | null; total: number; due: number; fresh: number };
 export type MyWordsPage = { total: number; filteredTotal: number; groups: WordGroup[]; words: MyWord[] };
+export type MyWordsList = MyWordsPage & { q: string; filters: Record<string, string>; facets: Record<string, Record<string, number>> };
 
 export type SrsSettingsWithAi = SrsSettings & { aiAvailable: boolean };
