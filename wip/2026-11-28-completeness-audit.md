@@ -12,6 +12,7 @@ Owner (2026-11-28): "muốn 1 sản phẩm hoàn thiện, không hiện text 'S�
 - Spec + mockup 1 component dùng chung: phân trang/"Tải thêm", ô tìm, bộ lọc, trạng thái rỗng/lỗi/đang tải; ảnh 390/1440 sáng/tối.
 
 ### Context
+- Owner (2026-11-29, nhắc lại): MOCKUP SỬA TRƯỚC, UI thật làm theo đúng mockup. Mọi danh sách dài phải có **lọc, tìm kiếm, phân trang**; mockup phải chạy được 3 thứ này (bấm được, dữ liệu thật) cho từng màn trước khi Q22 viết code.
 - Đã thấy bằng grep ở `apps/web/src`: i18n `comingSoon`, `ieltsSoonTab`, `examSoon`, `errWsSoon` (nhật ký lỗi Viết/Nói), `toolsMoreTitle` + `s6.tools.soonBody` (dán bài để chấm, sinh bài mẫu), `grammar.soon`, `vocab.levelSoon`, `pron.unitComing` (chặng phát âm chưa có nội dung), `grp.soon` (214 gốc từ chưa viết), `s4.soon`, shadowing "thêm audio riêng", trang `[program]/[[...slug]]` dùng `ComingSoon` cho chương trình/mục chưa làm.
 - Quyết định đã chốt: phạm vi bản này là IELTS; mục của TOEIC/JLPT/HSK chưa có trang thì ẩn khỏi menu thay vì hiện "Sắp có" (ghi vào decisions). Mọi chỗ còn lại của IELTS: làm cho xong.
 - Danh sách phải dựa vào quét thật (grep + mở từng màn trong demo), không chỉ danh sách trên.

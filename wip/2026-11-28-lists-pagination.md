@@ -12,6 +12,7 @@ Theo spec Q21: danh sách dài hiện hết một lượt (ví dụ Gốc từ ~
 - Test + e2e; ảnh 390/1440; deploy PROD.
 
 ### Context
+- Owner (2026-11-29, nhắc lại): UI thật PHẢI khớp mockup Q21 (không tự làm khác). Mỗi danh sách dài có đủ **lọc + tìm kiếm + phân trang**. Chưa có mockup của màn nào thì dừng, quay lại sửa mockup trước.
 - Dùng mockup và danh sách ở `docs/specs/completeness.md`, `docs/specs/design/`.
 - Giữ `export const dynamic`/cache hiện có; không làm chậm trang (đo TTFB trước/sau, ghi vào Kết quả). Được deploy PROD (owner đã cho phép); nếu có migration thì sao lưu DB trước.
 
