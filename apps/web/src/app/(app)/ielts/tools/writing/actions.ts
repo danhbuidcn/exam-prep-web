@@ -17,5 +17,9 @@ async function ask<T extends { status: string }>(path: string, body: unknown): P
   }
 }
 
-export const gradePastedAction = (prompt: string, text: string) => ask<GradeOutcome>("/ielts/tools/grade-writing", { prompt, text });
-export const sampleAction = (prompt: string, band: 7 | 8 | 9, idea: string) => ask<SampleOutcome>("/ielts/tools/sample-writing", { prompt, band, idea });
+export async function gradePastedAction(prompt: string, text: string) {
+  return ask<GradeOutcome>("/ielts/tools/grade-writing", { prompt, text });
+}
+export async function sampleAction(prompt: string, band: 7 | 8 | 9, idea: string) {
+  return ask<SampleOutcome>("/ielts/tools/sample-writing", { prompt, band, idea });
+}
