@@ -47,6 +47,7 @@ Spec thiếu chi tiết → chốt theo [design-system.md](../../design-system.m
 6. **Bảng 44 âm (F3):** chỉ /θ/, /ʃ/, /iː/ có bộ 10 từ riêng, âm khác dùng bộ gần nhất; điểm từ hiện trong khối kết quả từng từ (không có ô riêng trên thanh trên); video là khung giả; "Bỏ qua" tính 0 điểm.
 7. **Gia sư AI:**
    - Bong bóng gia sư **không có avatar**, rộng tới tối đa 680px (kín chiều ngang ở 390); hàng icon, thẻ hành động và "Gợi ý tiếp" cùng lề trái với bong bóng.
+   - Ô nhập một dòng cao 48px, tự cao theo nội dung tới 5 dòng rồi mới hiện thanh cuộn (Q20; bản web từng thiếu 2px viền nên luôn hiện thanh cuộn). Điện thoại có dòng `‹ Gia sư AI` thay cho tiêu đề trang; nút mic ẩn khi trình duyệt không có nhận dạng giọng nói.
    - Nút nổi ẩn ở **mọi màn làm bài toàn màn hình** (khung màn làm bài), không chỉ Chế độ thi/bài tính giờ, để khỏi che nút; ở đó vào gia sư bằng "Cần trợ giúp?" / "Hỏi gia sư" (panel ngữ cảnh).
    - Panel ngữ cảnh tự có tin mở đầu + câu trả lời mẫu theo bảng spec; ẩn hẳn trong Chế độ thi.
    - 👍 👎 dùng biểu tượng dấu tích / dấu x (bộ icon chưa có ngón tay).

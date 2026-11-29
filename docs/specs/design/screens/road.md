@@ -11,6 +11,7 @@ Quyết định: `#/ielts/plan` giờ là **Hôm nay**, `#/ielts/plan/road` là 
 - Ngày hiện tại = ngày đầu tiên chưa "qua"; ngày chỉ qua khi xong mục bắt buộc và đã sang ngày mới ("Sang ngày mai"), nên không mở trước ngày.
 - Khảo sát quyết định ngày bắt đầu (band 4.0→chặng 5, 4.5→8, 5.0→15, 5.5→21, 6.0→27, ≥6.5→32) kèm 1 dòng "Bắt đầu từ ngày X vì…"; chưa khảo sát → ngày 1 + link "Làm khảo sát".
 - Trạng thái: ngày đầu, đang làm dở, đã đạt, xong hết, ngày kiểm tra/ôn (chip), bắt đầu theo khảo sát, chưa khảo sát, hoàn thành toàn bộ. Kịch bản chụp ảnh `?sc=first|mid|part|done|all|rest|check|survey|nosurvey|end`.
+- **Hôm nay từ 1024 px (Q20, 2026-11-29)**: 2 cột, dùng hết chiều rộng khung (`--page-max`). Cột chính (tối đa 880 px): tiêu đề ngày, mục tiêu của ngày (`goal_vi`), dòng "bắt đầu từ ngày…", danh sách mục, nút Bắt đầu. Cột phụ 360 px, dính khi cuộn: **Chuỗi ngày** (số ngày liên tiếp + "Đã đạt hôm nay" hoặc "Xong 1 mục bắt buộc để giữ chuỗi"), **Tuần này** (7 chấm kèm số ngày), **Tiến độ** (Ngày N / 364, thanh tiến độ, 4 tầng kèm khoảng ngày; tầng đã qua có ✓, tầng hiện tại tô nền). Dưới 1024 px giữ 1 cột, cột phụ ẩn, dải "Tuần này" ở cuối như cũ. Lộ trình giữ cột hẹp 880 px (Q20b sẽ vẽ lại thành bản đồ).
 - Luồng kiểm: [demo-flow-road7.mjs](../../../../tools/demo-flow-road7.mjs); ảnh `screenshots/flow-road7-*`.
 
 ## Hai chế độ (bản đồ cũ)

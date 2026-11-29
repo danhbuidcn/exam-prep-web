@@ -122,8 +122,28 @@
     } else {
       action = '<button type="button" class="btn pri r7-go" data-act="r7:start" data-i="' + next + '">' + ic('play', 18) + (c.done ? 'Làm tiếp' : 'Bắt đầu') + '</button>';
     }
-    return '<div class="page r7">' + tabs('today', q, A) + head + whyLine(m, A) + '<ul class="r7-list">' + rows + '</ul>' +
-      '<p class="r7-sub r7-tot">' + d.items.length + ' mục · ' + minutes + ' phút</p>' + action + weekStrip(m, A) + '</div>';
+    var goal = d.goal_vi ? '<p class="r7-goal">' + esc(d.goal_vi) + '</p>' : '';
+    // ≥ 1024: 2 cột (việc hôm nay | chuỗi, tuần, tiến độ); dưới 1024: 1 cột, dải tuần ở cuối như cũ
+    return '<div class="page r7 r7-today">' + tabs('today', q, A) + '<div class="r7-cols"><div class="r7-main">' + head + goal + whyLine(m, A) + '<ul class="r7-list">' + rows + '</ul>' +
+      '<p class="r7-sub r7-tot">' + d.items.length + ' mục · ' + minutes + ' phút</p>' + action + weekStrip(m, A) + '</div>' + side(m, d, c, A) + '</div></div>';
+  }
+  function side(m, d, c, A) {
+    var ic = A.ic, base = Math.floor((m.cur - 1) / 7) * 7 + 1, cols = '';
+    for (var i = 0; i < 7; i++) {
+      var n = base + i; if (n > CUR.days_total) break;
+      var st = dayState(m, n), cc = st === 'cur' ? counts(m, n) : null, cls = st === 'done' || (cc && cc.req) ? 'ok' : st === 'cur' ? 'now' : st === 'skipped' ? 'skip' : '';
+      cols += '<li><span class="r7-dot ' + cls + '" role="img" aria-label="Ngày ' + n + (cls === 'ok' ? ': xong' : cls === 'now' ? ': hôm nay' : st === 'skipped' ? ': bỏ qua' : ': sắp tới') + '"></span><span class="r7-cap">' + n + '</span></li>';
+    }
+    var streak = '<section class="card r7-sc"><h2 class="r7-sh">Chuỗi ngày</h2><div class="r7-streak"><span class="r7-flame">' + ic('flame', 28) + '</span><b>' + m.streak + '</b><span>ngày liên tiếp</span></div>' +
+      '<p class="r7-sub">' + (c.req ? 'Đã đạt hôm nay' : 'Xong 1 mục bắt buộc để giữ chuỗi') + '</p></section>';
+    var week = '<section class="card r7-sc"><h2 class="r7-sh">Tuần này</h2><ol class="r7-wdots">' + cols + '</ol></section>';
+    var tiers = CUR.tiers.map(function (t) {
+      var days = CUR.days.filter(function (x) { return x.tier === t.code; }), a = days[0].day, b = days[days.length - 1].day, now = t.code === d.tier, past = b < m.cur;
+      return '<li class="r7-tr' + (now ? ' now' : past ? ' past' : '') + '"><span class="r7-tm" aria-hidden="true">' + (past ? ic('check', 14) : '') + '</span><span class="r7-tn">' + esc(t.name_vi) + '</span><span class="r7-cnt">Ngày ' + a + '–' + b + '</span></li>';
+    }).join('');
+    var progress = '<section class="card r7-sc"><h2 class="r7-sh">Tiến độ</h2><p class="r7-pn"><b>Ngày ' + m.cur + '</b> / ' + CUR.days_total + '</p>' +
+      '<div class="r7-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + CUR.days_total + '" aria-valuenow="' + (m.cur - 1) + '"><i style="width:' + Math.round((m.cur - 1) / CUR.days_total * 100) + '%"></i></div><ol class="r7-tiers">' + tiers + '</ol></section>';
+    return '<aside class="r7-side" aria-label="Tiến độ của bạn">' + streak + week + progress + '</aside>';
   }
 
   // ── Màn Lộ trình: danh sách theo tuần ──

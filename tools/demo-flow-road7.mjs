@@ -29,7 +29,9 @@ ok(/ngày 1 \/ 364/i.test(await eyebrow()), `starts at day 1 (${await eyebrow()}
 ok((await f.count(".r7-list .r7-it")) >= 1 && (await f.count(".r7-list .r7-it")) <= 3, `<= 3 items (${await f.count(".r7-list .r7-it")})`);
 ok((await f.count(".r7-go")) === 1, "exactly one big button");
 ok(/Chưa có khảo sát/.test(await f.text(".r7-why")), "no-survey line shown");
-ok((await f.count(".r7-dot")) === 7, "week strip has 7 dots");
+ok((await f.count(".r7-week .r7-dot")) === 7, "week strip has 7 dots");
+ok((await f.count(".r7-wdots .r7-dot")) === 7, "side week has 7 dots");
+ok((await f.count(".r7-tiers .r7-tr")) === 4, "side progress lists the 4 tiers");
 await f.shots("today-first", "#/ielts/plan?sc=first");
 
 // Start the first item, come back, it is ticked

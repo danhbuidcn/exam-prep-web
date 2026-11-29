@@ -50,3 +50,33 @@ a.r7-day:hover { background:var(--muted); }
 .r7-day.done .r7-dm { color:var(--success); }
 .r7-dn { flex:1; min-width:0; }
 @container app (max-width:767px) { .page.r7 { padding:20px 16px 32px; } }
+
+/* Hôm nay ≥ 1024: 2 cột (Q20, 2026-11-29). Dưới 1024: 1 cột như cũ, cột phụ ẩn, dải "Tuần này" ở cuối cột chính. */
+.page.r7.r7-today { max-width:var(--page-max); }
+.r7-cols { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
+.r7-main { display:flex; flex-direction:column; gap:16px; min-width:0; max-width:var(--page-narrow); }
+.r7-goal { font-size:15px; line-height:24px; color:var(--foreground); max-width:var(--read-max); }
+.r7-side { display:none; }
+.r7-sc { display:flex; flex-direction:column; gap:12px; padding:20px; }
+.r7-sh { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--muted-fg); }
+.r7-streak { display:flex; align-items:center; gap:10px; }
+.r7-streak b { font-size:32px; line-height:36px; font-weight:600; font-variant-numeric:tabular-nums; }
+.r7-flame { color:var(--amber); display:inline-flex; }
+.r7-wdots { list-style:none; margin:0; padding:0; display:flex; justify-content:space-between; }
+.r7-wdots li { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.r7-wdots .r7-dot { width:16px; height:16px; }
+.r7-pn { font-size:14px; line-height:20px; color:var(--muted-fg); }
+.r7-pn b { color:var(--foreground); font-size:20px; line-height:28px; font-weight:600; }
+.r7-bar { height:8px; border-radius:999px; background:var(--muted); overflow:hidden; }
+.r7-bar i { display:block; height:100%; border-radius:999px; background:var(--primary); min-width:4px; }
+.r7-tiers { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.r7-tr { display:flex; align-items:center; gap:10px; min-height:36px; padding:4px 8px; border-radius:10px; font-size:14px; color:var(--muted-fg); }
+.r7-tr.now { background:color-mix(in srgb,var(--primary) 8%,transparent); color:var(--foreground); font-weight:600; }
+.r7-tr.past { color:var(--foreground); }
+.r7-tm { width:16px; flex:none; display:inline-flex; justify-content:center; color:var(--success); }
+.r7-tn { flex:1; min-width:0; }
+@container app (min-width:1024px) {
+  .r7-cols { grid-template-columns:minmax(0,1fr) 360px; gap:32px; }
+  .r7-side { display:flex; flex-direction:column; gap:16px; position:sticky; top:24px; }
+  .r7-today .r7-main > .r7-week { display:none; }
+}
