@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ArrowDown, ChevronRight, Clock, RefreshCw, Sparkles, Square, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Mic, RefreshCw, Square, Trash2, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { ModelBubble, Chip, UserBubble } from "./tutor-message";
+import { ModelBubble, Chip, UserBubble, speakText } from "./tutor-message";
+import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
+import { useDictation } from "./use-dictation";
 import { useTutorChat } from "./use-tutor-chat";
 
 const SUGGESTIONS = ["s6.tutor.sug1", "s6.tutor.sug2", "s6.tutor.sug3", "s6.tutor.sug4", "s6.tutor.sug5"];
 const MAX_CHARS = 2000;
+/** 5 lines of 24px text + 2 × 11px padding + 2 × 1px border: the box grows to here, then scrolls. */
+const INPUT_MAX_HEIGHT = 144;
+const AUTO_READ_KEY = "s6.tutor.autoread";
 
 export type TutorChatProps = {
   locale: Locale;
@@ -32,6 +37,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true);
+  const [autoRead, setAutoRead] = useState(false);
+  const draftBeforeMic = useRef("");
+  const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US", (spoken) => setDraft(`${draftBeforeMic.current}${spoken}`.slice(0, MAX_CHARS)));
 
   const { messages, busy, noai } = chat;
   const lastMessage = messages[messages.length - 1];
@@ -43,12 +51,41 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
     if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
+  // One line to start with; grows with the text to INPUT_MAX_HEIGHT and shows a scrollbar only past that.
   useEffect(() => {
     const el = input.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+    const wanted = el.scrollHeight + (el.offsetHeight - el.clientHeight); // scrollHeight leaves out the border
+    el.style.height = `${Math.min(wanted, INPUT_MAX_HEIGHT)}px`;
+    el.style.overflowY = wanted > INPUT_MAX_HEIGHT ? "auto" : "hidden";
   }, [draft]);
+
+  useEffect(() => {
+    try {
+      setAutoRead(localStorage.getItem(AUTO_READ_KEY) === "1");
+    } catch {
+      // Storage blocked: the switch just starts off.
+    }
+  }, []);
+  const toggleAutoRead = () => {
+    const next = !autoRead;
+    setAutoRead(next);
+    try {
+      localStorage.setItem(AUTO_READ_KEY, next ? "1" : "0");
+    } catch {
+      // Not saved; it still works until the page closes.
+    }
+    if (!next) window.speechSynthesis?.cancel();
+  };
+  // Read a finished answer aloud (not one that was stopped or came from storage).
+  const wasBusy = useRef(false);
+  useEffect(() => {
+    if (wasBusy.current && !busy && autoRead && lastMessage?.role === "model" && !lastMessage.stopped && lastMessage.text) {
+      speakText(parseTutorReply(lastMessage.text).text, locale);
+    }
+    wasBusy.current = busy;
+  }, [busy, autoRead, lastMessage, locale]);
 
   const onScroll = () => {
     const el = scroller.current;
@@ -65,8 +102,13 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
     setDraft(text);
     input.current?.focus();
   };
+  const toggleMic = () => {
+    draftBeforeMic.current = draft && !/\s$/.test(draft) ? `${draft} ` : draft;
+    dictation.toggle();
+  };
   const submit = () => {
     if (!draft.trim() || busy) return;
+    if (dictation.listening) dictation.toggle();
     stick.current = true;
     chat.send(draft);
     setDraft("");
@@ -77,7 +119,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
 
   return (
     <section className="flex h-[calc(100dvh-15rem)] min-h-[26rem] flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]">
-      <header className="flex items-center gap-3 border-b px-4 py-3">
+      <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
         <div className="min-w-0 flex-1">
           <b className="block text-base">{tr("s6.tutor.title")}</b>
           <small className="flex items-center gap-1.5 text-muted-foreground">
@@ -85,20 +127,30 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
             {goal}
           </small>
         </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={tr("s6.tutor.autoRead")}
+          aria-pressed={autoRead}
+          onClick={toggleAutoRead}
+          className={cn("max-md:size-11", autoRead && "bg-primary/12 text-primary-text")}
+        >
+          <Volume2 />
+        </Button>
         <Button variant="ghost" size="icon" aria-label={tr("s6.tutor.clear")} disabled={messages.length === 0} onClick={() => setConfirmClear(true)} className="max-md:size-11">
           <Trash2 />
         </Button>
       </header>
 
-      <div ref={scroller} onScroll={onScroll} role="log" aria-label={tr("s6.tutor.messages")} aria-live="polite" className="relative flex-1 space-y-4 overflow-y-auto px-4 py-4">
+      <div ref={scroller} onScroll={onScroll} role="log" aria-label={tr("s6.tutor.messages")} aria-live="polite" className="relative flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:p-5">
         {messages.length === 0 ? (
-          <div className="mx-auto flex max-w-xl flex-col items-center gap-3 py-8 text-center">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-2.5 px-2 py-8 text-center">
             <span className="flex size-14 items-center justify-center rounded-full bg-primary/12 text-primary-text">
-              <Sparkles className="size-7" aria-hidden />
+              <Bot className="size-7" aria-hidden />
             </span>
-            <h2 className="text-lg font-semibold">{name ? tr("s6.tutor.greeting", { name }) : tr("s6.tutor.greetingAnon")}</h2>
+            <h2 className="text-xl font-semibold leading-7">{name ? tr("s6.tutor.greeting", { name }) : tr("s6.tutor.greetingAnon")}</h2>
             {emptyGoal && <p className="text-sm text-muted-foreground">{emptyGoal}</p>}
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
               {SUGGESTIONS.map((k) => (
                 <Chip key={k} onClick={() => fillDraft(tr(k))}>{tr(k)}</Chip>
               ))}
@@ -133,7 +185,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
         )}
       </div>
 
-      <div className="relative border-t px-3 pb-2 pt-3 sm:px-4">
+      <div className="relative border-t px-3 pb-3 pt-2.5 sm:px-4">
         {up && (
           <button type="button" onClick={toLatest} className="absolute -top-11 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm">
             <ArrowDown className="size-3.5" aria-hidden />
@@ -149,7 +201,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
           </div>
         ) : (
           <>
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-1.5">
               <textarea
                 ref={input}
                 value={draft}
@@ -164,8 +216,20 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
                     submit();
                   }
                 }}
-                className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-input bg-transparent px-3.5 py-2.5 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+                className="min-h-12 flex-1 resize-none overflow-y-hidden rounded-2xl border border-input bg-transparent px-3 py-[11px] text-base leading-6 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
               />
+              {dictation.supported && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={tr(dictation.listening ? "s6.tutor.micStop" : "s6.tutor.mic")}
+                  aria-pressed={dictation.listening}
+                  onClick={toggleMic}
+                  className={cn("size-11", dictation.listening && "bg-destructive/10 text-destructive")}
+                >
+                  <Mic />
+                </Button>
+              )}
               {busy ? (
                 <button type="button" onClick={chat.stop} aria-label={tr("s6.tutor.stop")} className={sendClass}>
                   <Square className="size-4 fill-current" aria-hidden />
@@ -205,7 +269,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
   );
 }
 
-const sendClass = "flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80";
+const sendClass = "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80";
 
 function FailRow({ kind, locale, onRetry }: { kind: "quota" | "error"; locale: Locale; onRetry: () => void }) {
   const quota = kind === "quota";

@@ -31,10 +31,22 @@ function Rich({ text }: { text: string }) {
 
 const iconBtn = "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:size-11";
 
+/** Reads `text` aloud with the browser voice; a device without a speech engine stays silent. */
+export function speakText(text: string, locale: Locale) {
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = locale === "vi" ? "vi-VN" : "en-US";
+    window.speechSynthesis.speak(u);
+  } catch {
+    // No speech engine: nothing to do.
+  }
+}
+
 export function UserBubble({ message }: { message: ChatMessage }) {
   return (
     <div className="flex justify-end">
-      <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl bg-primary/15 px-3.5 py-2 text-[15px] leading-relaxed sm:max-w-[680px]">{message.text}</div>
+      <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-[4px] bg-primary/15 px-3.5 py-2.5 text-base leading-relaxed sm:max-w-[620px]">{message.text}</div>
     </div>
   );
 }
@@ -58,19 +70,9 @@ export function ModelBubble({
   onDelete: () => void;
 }) {
   const { text, actions, suggest } = parseTutorReply(message.text);
-  const speak = () => {
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = locale === "vi" ? "vi-VN" : "en-US";
-      window.speechSynthesis.speak(u);
-    } catch {
-      // No speech engine: nothing to do.
-    }
-  };
   return (
     <div className="max-w-[680px] space-y-2">
-      <div className="whitespace-pre-wrap break-words rounded-2xl bg-secondary px-3.5 py-2.5 text-[15px] leading-relaxed text-secondary-foreground">
+      <div className="whitespace-pre-wrap break-words rounded-2xl rounded-bl-[4px] bg-secondary px-3.5 py-2.5 text-base leading-[26px] text-secondary-foreground">
         <Rich text={text} />
         {message.stopped && <em className="ml-1 text-sm not-italic text-muted-foreground">{t(locale, "s6.tutor.stopped")}</em>}
       </div>
@@ -83,7 +85,7 @@ export function ModelBubble({
             <button type="button" className={cn(iconBtn, message.feedback === "down" && "text-destructive")} aria-pressed={message.feedback === "down"} aria-label={t(locale, "s6.tutor.notHelpful")} onClick={() => onRate("down")}>
               <X className="size-4" />
             </button>
-            <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.readAloud")} onClick={speak}>
+            <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.readAloud")} onClick={() => speakText(text, locale)}>
               <Volume2 className="size-4" />
             </button>
             <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.deleteMsg")} onClick={onDelete}>

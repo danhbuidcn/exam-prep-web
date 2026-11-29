@@ -21,10 +21,11 @@ Owner (2026-11-28, kèm 2 ảnh PROD 1440px):
 
 ### Plan
 - [x] Chụp mockup và web hiện tại cho Gia sư AI ở 390/1440; liệt kê mọi chỗ lệch
-- [ ] Sửa ô nhập (tự cao, ẩn thanh cuộn khi chưa đầy) và các chỗ lệch khác của khung chat
+- [x] Sửa ô nhập (tự cao, ẩn thanh cuộn khi chưa đầy) và các chỗ lệch khác của khung chat
 - [ ] Thiết kế lại Hôm nay desktop trong mockup (2 cột), cập nhật `road.md`; quét trang `(app)` khác có khoảng trống lớn, sửa mockup + code
 - [ ] Code khớp mockup; `npm test`, `tsc`, `lint`, e2e xanh; ảnh trước/sau vào `docs/reviews/2026-11-28-ui-fixes/`
 - [ ] Deploy PROD (`docs/release.md`), kiểm `/login` 200; `wip/index.md`, `docs/decisions.md`; push
 ## Kết quả
 - Lệch chat (web vs mockup `s6-practice.css`): (1) ô nhập có thanh cuộn: textarea `border-box` nhưng JS gán `height = scrollHeight` (không gồm viền 2px) → luôn thiếu 2px → hiện thanh cuộn; (2) thiếu nút "Tự đọc câu trả lời" ở header và nút mic "Nói thành chữ" cạnh ô nhập; (3) bong bóng 15px, mockup 16px/26px, góc "đuôi" 4px (người dùng góc dưới phải, gia sư góc dưới trái); (4) ô nhập cao 44px, mockup 48px, padding 12; nút gửi 44px, mockup 48px; (5) trạng thái trống: icon Sparkles, mockup icon bot; 5 gợi ý xuống 2 hàng ở 1440, mockup 1 hàng; (6) điện thoại: mockup có dòng "‹ Gia sư AI" (sub-page), web chỉ có h1; header chat padding mockup 10/12/10/20.
 - Hôm nay 1440: `max-w-xl` (576px) cho cả trang → phải, dưới trống (ảnh `docs/reviews/2026-11-28-ui-fixes/` sẽ có trước/sau).
+- Chat đã sửa: ô nhập 48px, cao theo nội dung tới 5 dòng (144px) rồi mới cuộn; thêm nút tự đọc + mic; bong bóng 16px có góc đuôi; icon bot; gợi ý 1 hàng; điện thoại có dòng `‹ Gia sư AI`. Kiểm bằng `tools/ui-fixes-e2e.mjs`.

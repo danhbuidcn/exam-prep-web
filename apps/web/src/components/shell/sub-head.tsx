@@ -6,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
 
-/** Below 1024px there is no sidebar: sub pages (Settings, Account, Notifications) get a back row with the page name. */
+/** Below 1024px there is no sidebar: sub pages (Settings, Account, Notifications, AI tutor) get a back row with the page name. */
 export function SubHead({ program, locale }: { program: Program; locale: Locale }) {
   const pathname = usePathname();
   const key = pathname.startsWith("/settings")
@@ -15,7 +15,9 @@ export function SubHead({ program, locale }: { program: Program; locale: Locale 
       ? "account"
       : pathname.startsWith(`/${program}/dashboard/notifications`)
         ? "notif.title"
-        : null;
+        : pathname.startsWith(`/${program}/tutor`)
+          ? "s6.tutor.title"
+          : null;
   if (!key) return null;
   return (
     <div className="mb-4 flex items-center gap-1 lg:hidden">

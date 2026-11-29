@@ -11,7 +11,7 @@ export default async function TutorPage() {
   const locale = toLocale(profile.locale);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">{t(locale, "s6.tutor.title")}</h1>
+      <h1 className="hidden text-2xl font-semibold lg:block">{t(locale, "s6.tutor.title")}</h1>
       <TutorChat
         locale={locale}
         program="ielts"
