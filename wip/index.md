@@ -4,6 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-11-29 | Chuyển hàng đợi sang `coord-run` (cutover không gián đoạn) | 🔄 chờ phụ thuộc | [ep-queue-to-coord-run](2026-11-29-ep-queue-to-coord-run.md) |
+| 2026-11-29 | Profile exam-prep-web cho AI_coordinator | 🔄 worker | [ep-profile-for-coordinator](2026-11-29-ep-profile-for-coordinator.md) |
 | 2026-11-29 | Khôi phục bản đồ Đường học F11 làm màn Lộ trình (0→7.0) | ⏳ trong hàng đợi (Q20b), sau Q20 | [road-map-view](2026-11-29-road-map-view.md) |
 | 2026-11-28 | Hướng dẫn sử dụng v2: trang riêng, ảnh minh hoạ, FAQ | ⏳ trong hàng đợi (Q34), sau Q33 | [user-guide-v2](2026-11-28-user-guide-v2.md) |
 | 2026-11-28 | Điều hướng 2 chiều trong bài làm (quay lại, giữ đáp án, chống Enter nhầm) | ⏳ trong hàng đợi (Q30b) | [step-back-navigation](2026-11-28-step-back-navigation.md) |
