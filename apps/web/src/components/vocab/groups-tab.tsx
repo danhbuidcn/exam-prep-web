@@ -1,8 +1,12 @@
+"use client";
+
+// A client component on purpose: the tab lists every group and root (~1,200 cards). As a server component each card
+// was serialized as markup (1.1 MB on every navigation); as a client component only the compact data crosses the wire.
 import Link from "next/link";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { GROUP_TYPES, type GroupCard, type GroupList, type GroupType, type OverviewWithAi, type RootCard } from "./group-types";
+import { GROUP_TYPES, type GroupCard, type GroupFilter, type GroupList, type GroupType, type OverviewWithAi, type RootCard } from "./group-types";
 import { Chip } from "./parts";
 
 const TYPE_TONE: Record<GroupType, string> = {
@@ -13,9 +17,6 @@ const TYPE_TONE: Record<GroupType, string> = {
   synonym: "bg-muted text-foreground",
 };
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-
-export type GroupFilter = GroupType | "all";
-export const toGroupFilter = (v: string | undefined): GroupFilter => (GROUP_TYPES.includes(v as GroupType) ? (v as GroupType) : "all");
 
 const href = (type: GroupFilter, soon = false) => `/ielts/vocab?tab=groups${type === "all" ? "" : `&type=${type}`}${soon ? "&soon=1" : ""}`;
 
