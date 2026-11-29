@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { createBrowserClient } from "@supabase/ssr";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
 import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@/app/(app)/ielts/s6-shadowing-actions";
@@ -55,6 +54,7 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
       if (durationSeconds > MAX_SECONDS) return setError(tr("s6.sh.own.errLong"));
       const start = await startOwnAudioAction(file.type, file.size);
       if (!start.ok) return setError(tr(start.reason === "limit" ? "s6.sh.own.errLimit" : start.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric"));
+      const { createBrowserClient } = await import("@supabase/ssr");
       const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
       const up = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, file, { contentType: file.type });
       if (up.error) return setError(tr("s6.sh.own.errGeneric"));

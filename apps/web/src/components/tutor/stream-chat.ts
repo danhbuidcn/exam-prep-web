@@ -1,5 +1,3 @@
-import { createBrowserClient } from "@supabase/ssr";
-
 export type StreamFailure = "noai" | "quota" | "error";
 
 export class TutorStreamError extends Error {
@@ -12,6 +10,8 @@ async function accessToken(): Promise<string> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new TutorStreamError("error");
+  // Loaded on first use: the Supabase browser client is ~70 KB gzip the page does not need to paint.
+  const { createBrowserClient } = await import("@supabase/ssr");
   const { data } = await createBrowserClient(url, key).auth.getSession();
   if (!data.session) throw new TutorStreamError("error");
   return data.session.access_token;
