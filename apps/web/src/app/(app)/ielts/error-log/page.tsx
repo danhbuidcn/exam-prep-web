@@ -48,7 +48,7 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
         <Link href={href({ tab: "ws" })} className={pill(tab === "ws")}>{tr("errTabWs")}</Link>
       </nav>
 
-      {tab === "ws" && <WsMistakesView locale={locale} />}
+      {tab === "ws" && <WsMistakesView locale={locale} query={query} />}
 
       {tab === "map" && <ParaphraseMap items={items} empty={tr("errMapEmpty")} />}
 

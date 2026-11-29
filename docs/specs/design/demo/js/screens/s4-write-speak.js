@@ -934,14 +934,21 @@
   function mistakesBody(q) {
     var rows = q.empty === '1' ? [] : errGroups(), open = rows.filter(function (r) { return !r.fixed; }).length, total = rows.reduce(function (s, r) { return s + r.n; }, 0);
     var tabs = '<div class="s4-bar"><span class="seg" role="tablist"><a role="tab" class="segb" href="#/ielts/error-log">Nghe</a><a role="tab" class="segb" href="#/ielts/error-log">Đọc</a><a role="tab" class="segb on" aria-selected="true" href="#/ielts/mistakes">Viết & Nói</a></span></div>';
-    return tabs + (rows.length ? '<p><b>' + open + ' lỗi chưa sửa</b> · ' + (rows.length - open) + ' đã sửa · ' + total + ' chỗ ghi nhận</p><div class="s4-list">' + rows.map(function (r, i) {
+    rows.forEach(function (r, i) { r.i = i; });
+    function rowHtml(r) {
+      var i = r.i;
       var sr = SRC[r.src] || ['Khác', 'mut'], body = r.b ? '<div><del>' + esc(r.a) + '</del> → <ins>' + esc(r.b) + '</ins></div>' : '<div>Từ: <b>' + esc(r.a) + '</b></div>';
       if (r.text) body += '<p class="hint">' + esc(r.text) + (r.vi ? ' · ' + esc(r.vi) : '') + '</p>';
       var expect = r.src === 'dictation' || r.src === 'shadow' ? r.a : r.b;
       var prac = r.fixed ? '' : (typeable(r) ? '<div class="s4-mx"><input class="inp" data-mx="' + i + '" placeholder="' + (r.src === 'dictation' || r.src === 'shadow' ? 'Gõ lại từ đúng' : 'Viết lại cụm đúng') + '" aria-label="Luyện lại" autocomplete="off" autocapitalize="off" spellcheck="false">' + UI.btn('Kiểm tra', { kind: 'pri', sm: true, act: 's4:mx-check', data: { v: i } }) + '</div>' : UI.btn('Đánh dấu đã sửa', { kind: 'out', sm: true, act: 's4:mx-mark', data: { v: i } }));
       return '<div class="card s4-mrow' + (r.fixed ? ' s4-fixed' : '') + '"><div class="s4-tags">' + UI.chip(sr[0], sr[1]) + '<b>' + esc(r.type) + '</b>' + UI.chip(r.n + ' lần', 'mut') + (r.fixed ? UI.chip('Đã sửa', 'ok') : '') + '<span class="hint">lần gần nhất ' + r.last.split('-').reverse().join('/') + '</span></div>' +
         body + prac + '<div><a class="lnk" href="' + errLink(r) + '">Mở bài gốc</a></div></div>';
-    }).join('') + '</div>' : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi', desc: 'Làm một bài Viết, Nói, Chính tả hoặc Shadowing: lỗi sẽ hiện ở đây để luyện lại.', action: UI.btn('Làm bài Viết', { kind: 'pri', href: '#/ielts/writing' }) }), { cls: 's4-card' }));
+    }
+    var list = rows.length ? EP.list.view(A, q, { id: 'wsmistakes', items: rows, kind: 'page', size: 10, layout: 'rows', placeholder: 'Tìm loại lỗi',
+      text: function (r) { return r.type + ' ' + r.a + ' ' + r.b; },
+      filters: [{ key: 'skill', label: 'Kỹ năng', options: [['all', 'Tất cả'], ['writing', 'Viết'], ['speaking', 'Nói'], ['dictation', 'Chính tả'], ['shadow', 'Shadowing']], test: function (r, v) { return r.src === v; } }],
+      row: rowHtml, empty: { title: 'Chưa có lỗi nào' } }) : '';
+    return tabs + (rows.length ? '<p><b>' + open + ' lỗi chưa sửa</b> · ' + (rows.length - open) + ' đã sửa · ' + total + ' chỗ ghi nhận</p>' + list : UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi Viết/Nói nào được ghi', desc: 'Làm một bài Viết, Nói, Chính tả hoặc Shadowing: lỗi sẽ hiện ở đây để luyện lại.', action: UI.btn('Làm bài Viết', { kind: 'pri', href: '#/ielts/writing' }) }), { cls: 's4-card' }));
   }
   function fixGroup(g) {
     var st = A.store('real-errors'), all = st.get('list', []);

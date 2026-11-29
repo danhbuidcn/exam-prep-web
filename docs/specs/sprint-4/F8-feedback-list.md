@@ -22,4 +22,4 @@ flowchart TD
 ## Mô tả
 
 - **Nhận xét:** lọc Tất cả · Viết · Nói. Thẻ: kỹ năng, task/part, phạm vi, ngày, band hoặc trạng thái (Đang chấm · Chờ lượt AI · Chờ nhận giọng · Lỗi — Chấm lại). Mới nhất trước, 20 thẻ/trang. Rỗng: bài mẫu + **Làm một đề**.
-- **Viết & Nói:** "N lỗi lặp từ M chỗ sửa". Thẻ: kỹ năng, loại lỗi, số lần, lần gần nhất, câu gốc → sửa, chip bài ngữ pháp, **Luyện ngay**. Nhiều lần nhất trước. Rỗng: "Chưa có lỗi Viết/Nói nào được ghi".
+- **Viết & Nói:** "N lỗi lặp từ M chỗ sửa". Thẻ: kỹ năng, loại lỗi, số lần, lần gần nhất, câu gốc → sửa, chip bài ngữ pháp, **Luyện ngay**. Nhiều lần nhất trước; tìm loại lỗi, lọc Viết/Nói, 10 thẻ/trang (danh sách chung). Rỗng: "Chưa có lỗi Viết/Nói nào được ghi".

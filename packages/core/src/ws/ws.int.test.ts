@@ -103,6 +103,11 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     // 3 subject–verb issues in one essay → +1.
     expect(sva.count).toBe(1);
     expect((await listWsMistakes(cb)).items).toHaveLength(0);
+    // Search, filter and paging come from the shared list; the summary counts stay overall.
+    expect((await listWsMistakes(ca, { q: "zzzz" })).items).toHaveLength(0);
+    expect((await listWsMistakes(ca, { q: "subject" })).items.map((m) => m.type)).toContain("Subject–verb agreement");
+    expect((await listWsMistakes(ca, { q: "zzzz" })).types).toBe(mistakes.types);
+    expect((await listWsMistakes(ca, { size: "2" })).items).toHaveLength(Math.min(2, mistakes.types));
     await expect(writingResult(cb, attemptId)).rejects.toThrow();
 
     // Second graded essay with the same type → 2.
