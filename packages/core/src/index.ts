@@ -73,7 +73,7 @@ export { startUnitFromSurvey } from "./road/curriculum";
 export type { RoadDoneResult, RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit, RoadView, StepRef } from "./road/service";
 export { readRoadToday, readRoadDays, markDayItemDone } from "./road/days-service";
 export type { DayDoneResult, TodayView } from "./road/days-service";
-export { ROAD_TOTAL_DAYS, startDayForBand, isDayItemKey } from "./road/days";
+export { ROAD_TOTAL_DAYS, ROAD_TIER_RANGES, startDayForBand, isDayItemKey } from "./road/days";
 export type { DayDot, DayItemView, RoadDays, RoadDayState, RoadWeek, TodayPlan as RoadTodayPlan } from "./road/days";
 export { readMilestone, runMilestoneCheck } from "./road/milestone-service";
 export type { MilestoneCheckRecord, MilestoneView } from "./road/milestone-service";

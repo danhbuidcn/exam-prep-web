@@ -5,6 +5,7 @@ import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { DaySide } from "./day-side";
 import { RoadWeeks } from "./road-weeks";
 
 export function DayTabs({ active, locale }: { active: "today" | "road"; locale: Locale }) {
@@ -70,8 +71,10 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
   const tag = plan.tag === "check" ? "day.tagCheck" : plan.tag === "review" ? "day.tagReview" : null;
   const started = plan.items.some((i) => i.done);
   return (
-    <div className="flex max-w-xl flex-col gap-4" data-testid="day-today">
+    <div className="flex flex-col gap-4" data-testid="day-today">
       <DayTabs active="today" locale={locale} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
+      <div className="flex min-w-0 max-w-[880px] flex-col gap-4">
       <header className="flex flex-col items-start gap-1.5">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary" data-testid="day-eyebrow">
           {fill(t(locale, "day.eyebrow"), { n: plan.day, total: plan.total, tier: t(locale, `tier.${plan.tier}`) })}
@@ -81,6 +84,7 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
         </h1>
         {tag && <span className={cn(chip, plan.tag === "check" ? "bg-warning/18 text-warning" : "bg-muted text-muted-foreground")}>{t(locale, tag)}</span>}
       </header>
+      {plan.goal && <p className="max-w-[760px] text-[15px] leading-6">{plan.goal}</p>}
       <Why plan={plan} locale={locale} />
       <ul className="flex flex-col gap-2">
         {plan.items.map((item, i) => (
@@ -114,13 +118,16 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
           {t(locale, plan.reached ? "day.more" : started ? "day.continue" : "day.start")}
         </Link>
       )}
-      <div className="flex items-center justify-between gap-3 border-t pt-2" aria-label={t(locale, "day.week")}>
+      <div className="flex items-center justify-between gap-3 border-t pt-2 lg:hidden" aria-label={t(locale, "day.week")}>
         <span className="text-xs text-muted-foreground">{t(locale, "day.week")}</span>
         <span className="inline-flex gap-2.5" data-testid="day-week">
           {plan.week.map((d) => (
             <span key={d.day} role="img" aria-label={fill(t(locale, `day.dot.${d.dot}`), { n: d.day })} className={cn("size-3 rounded-full border", DOT[d.dot])} />
           ))}
         </span>
+      </div>
+      </div>
+      <DaySide plan={plan} locale={locale} />
       </div>
     </div>
   );
@@ -132,7 +139,7 @@ export function RoadScreen({ road, locale }: { road: RoadDays; locale: Locale })
   const summary = finished ? t(locale, "day.roadDone") : fill(t(locale, "day.roadSummary"), { n: road.current, total: road.total, u: road.unit ?? 1, tier: t(locale, `tier.${road.tier}`) });
   const open = road.weeks.find((w) => w.current)?.week ?? road.weeks.at(-1)?.week ?? 1;
   return (
-    <div className="flex max-w-xl flex-col gap-4" data-testid="day-road">
+    <div className="flex max-w-[880px] flex-col gap-4" data-testid="day-road">
       <DayTabs active="road" locale={locale} />
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">{t(locale, "day.roadTitle")}</h1>

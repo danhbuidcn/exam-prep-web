@@ -47,6 +47,24 @@ describe("TodayScreen", () => {
     expect(screen.getByTestId("day-why").textContent).toContain("Chưa có khảo sát");
   });
 
+  it("has a right column with streak, week and the four tiers (shown from 1024px)", () => {
+    render(<TodayScreen plan={plan({ reached: true, day: 100 })} locale="vi" />);
+    const side = screen.getByTestId("day-side");
+    expect(side.textContent).toContain("Chuỗi ngày");
+    expect(side.textContent).toContain("Đã đạt hôm nay");
+    expect(screen.getByTestId("day-side-week").children).toHaveLength(7);
+    const tiers = side.querySelectorAll("[data-state]");
+    expect(tiers).toHaveLength(4);
+    expect([...tiers].map((el) => el.getAttribute("data-state"))).toEqual(["past", "now", "later", "later"]);
+    expect(side.textContent).toContain("Ngày 100");
+  });
+
+  it("shows the day goal and asks for one required item while the streak is not kept", () => {
+    render(<TodayScreen plan={plan({ goal: "Đọc đúng 's" })} locale="vi" />);
+    expect(screen.getByText("Đọc đúng 's")).toBeTruthy();
+    expect(screen.getByTestId("day-side").textContent).toContain("Xong 1 mục bắt buộc");
+  });
+
   it("ends with the finished card", () => {
     render(<TodayScreen plan={plan({ finished: true, day: 365, items: [], tier: null })} locale="en" />);
     expect(screen.getByTestId("day-end").textContent).toContain("You finished");

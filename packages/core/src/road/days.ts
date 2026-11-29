@@ -15,6 +15,11 @@ export type Curriculum = { days_total: number; tiers: { code: DayTier; name_vi: 
 
 export const curriculum = curriculumJson as unknown as Curriculum;
 export const ROAD_TOTAL_DAYS = curriculum.days_total;
+/** First and last day of each tier (pre 1–40, foundation 41–141, …), in road order. */
+export const ROAD_TIER_RANGES: { tier: DayTier; first: number; last: number }[] = curriculum.tiers.map((t) => {
+  const days = curriculum.days.filter((d) => d.tier === t.code);
+  return { tier: t.code, first: days[0].day, last: days[days.length - 1].day };
+});
 
 /** Key of item `index` (0-based) of `day`, as stored in `road_item_progress`. */
 export const dayItemKey = (day: number, index: number) => `d${day}i${index + 1}`;
