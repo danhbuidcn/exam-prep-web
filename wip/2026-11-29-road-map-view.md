@@ -1,6 +1,6 @@
 # Khôi phục "Đường học" kiểu bản đồ (F11) làm màn Lộ trình, gắn vào chương trình 0→7.0
 
-Nhánh: main.
+Nhánh: main. Trạng thái: ✅ xong (2026-11-29).
 Phụ thuộc: 2026-11-28-ui-fixes-chat-today.md
 
 ### Input
