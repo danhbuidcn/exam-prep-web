@@ -207,7 +207,7 @@ async function checkList(page, cfg, device, theme) {
 
 try {
   for (const [device, theme] of [["desktop", "light"], ["desktop", "dark"], ["mobile", "light"], ["mobile", "dark"]]) {
-    const { context, page } = await open(device, theme);
+    const { context, page } = await open(device, theme); globalThis.__lastPage = page;
     for (const cfg of LISTS.filter((l) => !only || only.includes(l.id))) await checkList(page, cfg, device, theme);
     for (const cfg of SMOKE.filter((l) => !only || only.includes(l.id))) {
       await page.goto(`${base}${cfg.path}`);
@@ -219,6 +219,7 @@ try {
 } catch (error) {
   failures++;
   console.log(`FAIL unexpected: ${String(error?.stack ?? error).slice(0, 600)}`);
+  console.log(`  at url: ${globalThis.__lastPage?.url?.()}`);
 } finally {
   await browser.close();
   await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
