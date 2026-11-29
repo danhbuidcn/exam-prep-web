@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChevronRight, Hammer, Mic, PenLine, Volume2, Zap, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronRight, ClipboardPaste, Mic, PenLine, Sparkles, Volume2, Zap, type LucideIcon } from "lucide-react";
 import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,8 @@ type Tool = { href: string; icon: LucideIcon; title: string; body: string; tag: 
 
 const WRITING: Tool[] = [
   { href: "/ielts/mock-tests?skill=writing", icon: PenLine, title: "s6.tools.wGrade", body: "s6.tools.wGradeBody", tag: "grade" },
+  { href: "/ielts/tools/writing", icon: ClipboardPaste, title: "s6.tools.pGrade", body: "s6.tools.pGradeBody", tag: "grade" },
+  { href: "/ielts/tools/writing?tab=sample", icon: Sparkles, title: "s6.tools.pSample", body: "s6.tools.pSampleBody", tag: "sample" },
   { href: "/ielts/samples", icon: BookOpen, title: "s6.tools.wSamples", body: "s6.tools.wSamplesBody", tag: "sample" },
 ];
 const SPEAKING: Tool[] = [
@@ -51,12 +53,6 @@ export default async function ToolsPage() {
       <BandCalculators locale={locale} />
       {group("s6.tools.writing", WRITING)}
       {group("s6.tools.speaking", SPEAKING)}
-      <div className="flex items-center gap-3 rounded-2xl border border-dashed bg-card p-4 text-sm text-muted-foreground">
-        <Hammer className="size-5 shrink-0" aria-hidden />
-        <span>
-          <b className="text-foreground">{tr("toolsMoreTitle")}</b> · {tr("s6.tools.soonBody")}
-        </span>
-      </div>
     </div>
   );
 }

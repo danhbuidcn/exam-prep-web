@@ -16,6 +16,8 @@ describe("auth and errors (no database)", () => {
     ["GET", "/api/v1/me/notifications"],
     ["POST", "/api/v1/me/notifications/read"],
     ["POST", "/api/v1/ai/run"],
+    ["POST", "/api/v1/ielts/tools/grade-writing"],
+    ["POST", "/api/v1/ielts/tools/sample-writing"],
   ])("%s %s without token → 401", async (method, path) => {
     const res = await app.request(path, { method });
     expect(res.status).toBe(401);
