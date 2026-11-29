@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-29 | Xoá runner hàng đợi cũ + dọn làn B | 🔄 worker | [ep-remove-old-queue-runner](2026-11-29-ep-remove-old-queue-runner.md) |
+| 2026-11-29 | Xoá runner hàng đợi cũ + dọn làn B | ✅ xong | [ep-remove-old-queue-runner](2026-11-29-ep-remove-old-queue-runner.md) |
 | 2026-11-29 | Hàng đợi Q20b–Q34 chạy bằng `coord-run` (1 file plan, mỗi việc 1 mục) | 🔄 đang chạy | [queue](2026-11-29-queue.md) |
 | 2026-11-29 | Chuyển hàng đợi sang `coord-run` (cutover không gián đoạn) | ✅ đã cutover + merge (còn: xoá script cũ sau 1 việc thật) | [ep-queue-to-coord-run](2026-11-29-ep-queue-to-coord-run.md) |
 | 2026-11-29 | Profile exam-prep-web cho AI_coordinator | 🔄 worker | [ep-profile-for-coordinator](2026-11-29-ep-profile-for-coordinator.md) |
