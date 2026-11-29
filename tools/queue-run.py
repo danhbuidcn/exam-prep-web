@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run docs/queue.md tasks one worker at a time: pick first runnable `todo`, spawn a worker, wait, repeat.
 Usage: tools/queue-run.py [account] [model] [effort]. Stops when nothing is runnable or a task did not reach `done`."""
-import re, subprocess, sys, pathlib
+import os, re, subprocess, sys, pathlib, time
+only = [x for x in os.environ.get('QUEUE_ONLY', '').split(',') if x]
+skip = [x for x in os.environ.get('QUEUE_SKIP', '').split(',') if x]
 
 root = pathlib.Path(__file__).resolve().parent.parent
 q = root / "docs/queue.md"
@@ -32,8 +34,13 @@ while True:
     subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=root)
     rows = load()
     st = {r["id"]: r["status"] for r in rows}
-    nxt = next((r for r in rows if r["status"] == "todo" and all(st.get(d, "").split(":")[0].strip() in ("done", "skipped", "blocked") for d in deps(r["need"]))), None)
+    nxt = next((r for r in rows if r["status"] == "todo" and (not only or r["id"] in only) and r["id"] not in skip and all(st.get(d, "").split(":")[0].strip() in ("done", "skipped", "blocked") for d in deps(r["need"]))), None)
     if not nxt:
+        waiting = [i for i in skip if st.get(i, "done") != "done"]
+        if waiting and any(r["status"] == "todo" for r in rows):
+            print("waiting for other lane:", waiting, flush=True)
+            time.sleep(300)
+            continue
         print("nothing runnable")
         break
     brief = root / f".superpowers/sdd/queue-{nxt['id']}.md"
