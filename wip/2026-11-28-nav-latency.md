@@ -27,8 +27,8 @@ Owner (2026-11-28): "UI chưa mượt trên PROD, bấm 1 mục trong nav thì t
 ### Plan
 - [x] Dựng bản build production local + giả lập trễ DB; đo TTFB từng trang chính (5 lần, lấy p50), ghi bảng vào Kết quả (`tools/nav-latency.mjs` + `tools/nav-latency-preload.cjs`)
 - [x] Đếm truy vấn mỗi trang (preload đếm fetch tới Supabase); liệt kê trang chậm nhất và vì sao
-- [ ] Sửa theo số đo (giả thuyết 1–5), mỗi sửa một commit nhỏ, đo lại; không đổi hành vi
-- [ ] `npm test`, `tsc`, `lint`, e2e (`tools/release-e2e.mjs`) xanh
+- [x] Sửa theo số đo (giả thuyết 1–5), mỗi sửa một commit nhỏ, đo lại; không đổi hành vi (xem Kết quả: loading.tsx từng trang, Từ vựng client component, bớt đọc trùng hồ sơ; staleTimes KHÔNG đổi, lý do bên dưới)
+- [x] `npm test`, `tsc`, `lint`, e2e (`tools/release-e2e.mjs`) xanh (web 126 test, core 42 test, eslint 0, e2e "all checks passed" trên bản build production local)
 - [ ] Deploy PROD (`docs/release.md`; không có migration thì bỏ db push); kiểm PROD `/login` 200; ghi số trước/sau
 - [ ] Ghi `docs/decisions.md` (nếu đổi staleTimes/cache), `wip/index.md`; push
 ## Kết quả
@@ -50,3 +50,17 @@ Owner (2026-11-28): "UI chưa mượt trên PROD, bấm 1 mục trong nav thì t
 - Đường găng của layout = nhánh thông báo (readRoad nối tiếp), trong khi thông báo chỉ là chấm đỏ.
 - Từ vựng: RSC 1,1 MB (danh sách nhóm/gốc), 520 ms.
 - Auth không phải thủ phạm: không có lời gọi `/auth/v1/user`; PROD có JWKS ES256, `getClaims()` kiểm cục bộ.
+
+### Phát hiện quan trọng hơn giả thuyết ban đầu
+- **Bấm nav không có phản hồi nào suốt thời gian server dựng**: `loading.tsx` chỉ nằm ở cấp `(app)`. Boundary đó đã hiện sẵn khi đổi giữa các trang con, nên React giữ trang cũ (transition) tới khi trang mới xong; prefetch cũng chỉ trả 168 byte. Đo bằng trình duyệt: bấm Từ vựng → địa chỉ đổi sau 824–1151 ms, không có khung chờ nào.
+- Khi bấm nav thật, Next **bỏ qua layout** (chỉ dựng lại trang con): 7–19 truy vấn/lần bấm, không phải 25+. Stream thông báo/`/me/shell` thử rồi **bỏ**: không giúp lần bấm (router chờ hết luồng) và thêm 4 truy vấn mỗi trang.
+
+### Sửa đã làm
+1. `loading.tsx` trong từng thư mục trang `(app)` (37 file, cùng re-export [page-loading](../apps/web/src/components/shell/page-loading.tsx)): khung chờ hiện **~65–95 ms** sau khi bấm (trước: không hiện). Prefetch của Link giờ mang khung này.
+2. Tab Nhóm từ của Từ vựng thành client component: RSC **1166 KB → 300 KB**, server **520 → 245 ms**; bấm tới hết khung chờ **853–1151 → 560–656 ms**.
+3. `readNotifications` đọc hồ sơ một lần (bỏ `readTimezone` + đọc hồ sơ lần hai trong tiến độ): bớt ~5 truy vấn mỗi lần tải trang đầu.
+
+### Không làm (và vì sao)
+- `experimental.staleTimes.dynamic = 30`: bấm lại trang vừa xem sẽ tức thì, nhưng 3/17 file server action không `revalidatePath`/`redirect` và nhiều luồng ghi dữ liệu (nộp bài, chấm mục lộ trình) rồi quay về trang cũ trong 30 s sẽ thấy dữ liệu cũ (ví dụ mục chưa tick). Gọi `revalidatePath` mỗi lần ghi lại render lại trang đang mở (gồm cả lúc tự lưu bài làm). Cần quyết định/audit riêng; để làm sau.
+- Phân trang danh sách Từ vựng (875 nhóm + 332 gốc): đổi cách hiển thị, là quyết định sản phẩm. Hiện còn ~300 ms dựng thẻ phía trình duyệt.
+- Song song hoá `getProfile()` với truy vấn dữ liệu ở ~51 trang: mỗi trang đỡ 1 bước nối tiếp (~20–40 ms) nhưng đụng nhiều file; chưa cần khi khung chờ đã hiện ngay.
