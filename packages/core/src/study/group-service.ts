@@ -132,13 +132,13 @@ const GROUP_LIST_COLUMNS = "id, slug, type, cefr, topic, title_en, title_vi, sor
 const accuracyOf = (p: ProgressRow | undefined) => (p && p.questions > 0 ? Math.round((p.first_try_correct / p.questions) * 100) : null);
 
 async function readGroupRows(): Promise<GroupRow[]> {
-  return check<GroupRow[]>(
-    await contentDb().from("word_groups").select(GROUP_LIST_COLUMNS).eq("program", "ielts").is("archived_at", null).order("sort_order").limit(1000),
+  return pageAll<GroupRow>((from, to) =>
+    contentDb().from("word_groups").select(GROUP_LIST_COLUMNS).eq("program", "ielts").is("archived_at", null).order("sort_order").order("slug").range(from, to),
   );
 }
 
 async function readProgress(ctx: UserContext): Promise<Map<string, ProgressRow>> {
-  const rows = check<ProgressRow[]>(await ctx.db.from("user_group_progress").select("group_slug, first_try_correct, questions, words").eq("program", "ielts").limit(1000));
+  const rows = await pageAll<ProgressRow>((from, to) => ctx.db.from("user_group_progress").select("group_slug, first_try_correct, questions, words").eq("program", "ielts").order("group_slug").range(from, to));
   return new Map(rows.map((r) => [r.group_slug, r]));
 }
 

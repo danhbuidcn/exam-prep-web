@@ -2,8 +2,10 @@ import { unstable_rethrow } from "next/navigation";
 import { callApi, getProfile } from "@/lib/api";
 import { t, toLocale, type Locale } from "@/lib/i18n";
 import { DeckHeader, DecksView } from "@/components/vocab/decks-view";
-import { toGroupFilter, type GroupList, type OverviewWithAi } from "@/components/vocab/group-types";
-import { GroupsRail, GroupsTab } from "@/components/vocab/groups-tab";
+import type { ListResult } from "@exam-prep/shared";
+import { listApiPath } from "@/components/list/server";
+import { type GroupCard, type GroupList, type OverviewWithAi, type RootCard } from "@/components/vocab/group-types";
+import { GroupsRail, GroupsTab, type GroupsView } from "@/components/vocab/groups-tab";
 import { LibraryView } from "@/components/vocab/library-view";
 import { MyWordsView } from "@/components/vocab/my-words";
 import { LinkSwitch, LoadError, WordCard } from "@/components/vocab/parts";
@@ -13,7 +15,7 @@ import { ReviewTab } from "@/components/vocab/review-tab";
 import { TodayBlock } from "@/components/vocab/today-block";
 import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsPage, PhrasalVerb } from "@/components/vocab/types";
 
-type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; soon?: string };
+type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; soon?: string; status?: string; page?: string; size?: string };
 type Tab = "groups" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
 
 // 4 top tabs (F9). The F1 lists (decks, collocations, phrasal verbs, ideas) stay under Library until the owner decides where they go.
@@ -26,6 +28,7 @@ const TOP: { key: "groups" | "review" | "mine" | "lib"; tabs: Tab[] }[] = [
 ];
 const tabHref = (tab: Tab) => (tab === "groups" ? "/ielts/vocab" : `/ielts/vocab?tab=${tab}`);
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const GROUP_FILTERS = ["type", "cefr", "topic", "status"];
 
 export default async function VocabPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;
@@ -39,12 +42,20 @@ export default async function VocabPage({ searchParams }: { searchParams: Promis
   let rail: React.ReactNode = null;
   try {
     if (tab === "groups") {
-      const [list, overview] = await Promise.all([callApi<GroupList>("GET", "/ielts/vocab/groups"), callApi<OverviewWithAi>("GET", "/ielts/vocab/overview")]);
+      const roots = query.type === "root";
+      const [list, overview, result] = await Promise.all([
+        callApi<GroupList>("GET", "/ielts/vocab/groups"),
+        callApi<OverviewWithAi>("GET", "/ielts/vocab/overview"),
+        callApi<ListResult<GroupCard | RootCard>>("GET", listApiPath(roots ? "/ielts/vocab/root-list" : "/ielts/vocab/group-list", query, roots ? ["cefr", "status"] : GROUP_FILTERS)),
+      ]);
+      const view: GroupsView = roots
+        ? { mode: "roots", result: result as ListResult<RootCard>, soonRoots: list.soonRoots, soonOpen: query.soon === "1" }
+        : { mode: "groups", result: result as ListResult<GroupCard> };
       body = (
         <>
           <TodayBlock list={list} overview={overview} locale={locale} />
           <Tabs top={top} tab={tab} locale={locale} />
-          <GroupsTab list={list} type={toGroupFilter(query.type)} soonOpen={query.soon === "1"} locale={locale} />
+          <GroupsTab view={view} locale={locale} />
         </>
       );
       rail = <GroupsRail overview={overview} locale={locale} />;

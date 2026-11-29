@@ -1,115 +1,102 @@
-"use client";
-
-// A client component on purpose: the tab lists every group and root (~1,200 cards). As a server component each card
-// was serialized as markup (1.1 MB on every navigation); as a client component only the compact data crosses the wire.
+// Tab "Nhóm từ": the long-list standard (docs/specs/design/lists.md, L1 groups and L2 roots): search, filters, 12 cards per page.
 import Link from "next/link";
+import type { ListResult } from "@exam-prep/shared";
+import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
+import { ListCard, ListGrid } from "@/components/list/list-card";
+import { frameStateOf, levelOptions } from "@/components/list/server";
+import { TOPICS } from "@/lib/i18n-s3/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import { GROUP_TYPES, type GroupCard, type GroupFilter, type GroupList, type GroupType, type OverviewWithAi, type RootCard } from "./group-types";
+import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "./group-types";
 import { Chip } from "./parts";
 
-const TYPE_TONE: Record<GroupType, string> = {
-  root: "bg-warning/15 text-warning",
-  topic: "bg-primary/10 text-primary-text",
-  family: "bg-skill-l/12 text-skill-l",
-  collocation: "bg-success/12 text-success",
-  synonym: "bg-muted text-foreground",
-};
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+export const GROUPS_PAGE_SIZE = 12;
 
-const href = (type: GroupFilter, soon = false) => `/ielts/vocab?tab=groups${type === "all" ? "" : `&type=${type}`}${soon ? "&soon=1" : ""}`;
+export type GroupsView =
+  | { mode: "groups"; result: ListResult<GroupCard> }
+  | { mode: "roots"; result: ListResult<RootCard>; soonRoots: RootCard[]; soonOpen: boolean };
 
-/** Type filter as light pills (links, so the filter lives in the URL). */
-function TypeFilter({ value, locale }: { value: GroupFilter; locale: Locale }) {
+function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {
+  const tr = (key: string) => t(locale, key);
+  const type: ListFilterDef = { key: "type", label: tr("list.f.type"), sticky: view.mode === "roots", options: GROUP_TYPES.map((v) => ({ value: v, label: tr(`grp.type.${v}`) })) };
+  const cefr: ListFilterDef = { key: "cefr", label: tr("list.f.cefr"), options: levelOptions(["A1", "A2", "B1", "B2", "C1"]) };
+  if (view.mode === "roots") {
+    return [type, cefr, { key: "status", label: tr("list.f.status"), options: ["new", "doing", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) }];
+  }
+  return [
+    type,
+    cefr,
+    { key: "topic", label: tr("list.f.topic"), options: [...TOPICS, "general"].map((v) => ({ value: v, label: tr(`topic.${v}`) })) },
+    { key: "status", label: tr("list.f.status"), options: ["new", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) },
+  ];
+}
+
+function RootItem({ root, locale }: { root: RootCard; locale: Locale }) {
+  const tr = (key: string) => t(locale, key);
   return (
-    <nav aria-label={t(locale, "grp.typeFilter")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-      {(["all", ...GROUP_TYPES] as GroupFilter[]).map((type) => (
-        <Link
-          key={type}
-          href={href(type)}
-          aria-current={type === value ? "page" : undefined}
-          className={cn(
-            "inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-3.5 text-sm max-md:h-11",
-            type === value ? "border-primary bg-primary/10 font-medium text-primary-text" : "border-border bg-card hover:bg-muted",
-          )}
-        >
-          {t(locale, `grp.type.${type}`)}
-        </Link>
-      ))}
-    </nav>
+    <ListCard
+      kick={tr("grp.type.root")}
+      chip={root.cefr}
+      chipTone="success"
+      title={root.alt ? `${root.form} / ${root.alt}` : root.form}
+      sub={root.meaningVi}
+      meta={[fill(tr("grp.words"), { n: root.wordCount }), fill(tr("grp.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal })]}
+      href={`/ielts/vocab/root/${root.slug}`}
+      action={tr("grp.root.view")}
+    />
   );
 }
 
-function RootCardView({ root, locale }: { root: RootCard; locale: Locale }) {
+function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
-  const pct = root.groupsTotal ? Math.round((root.groupsDone / root.groupsTotal) * 100) : 0;
+  const done = group.status === "done";
   return (
-    <Link href={`/ielts/vocab/root/${root.slug}`} className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[20px] border bg-card px-4 py-3.5 hover:bg-muted/50" data-testid="root-card">
-      <b className="text-3xl font-bold text-warning">{root.form}{root.alt && <span className="ml-1.5 text-xl text-warning/70">{root.alt}</span>}</b>
-      <span className="min-w-0 flex-1">
-        <span className="block font-medium">{root.meaningVi}</span>
-        <span className="block text-xs text-muted-foreground">{fill(tr("grp.words"), { n: root.wordCount })} · {fill(tr("grp.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal })}</span>
-        <span className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden><i className="block h-full bg-success" style={{ width: `${pct}%` }} /></span>
-      </span>
-      <span className="inline-flex h-9 items-center rounded-xl border px-3 text-sm font-medium max-md:h-11">{tr("grp.root.view")}</span>
-    </Link>
-  );
-}
-
-function GroupCardView({ group, locale }: { group: GroupCard; locale: Locale }) {
-  const tr = (key: string) => t(locale, key);
-  return (
-    <Link
+    <ListCard
+      kick={tr(`grp.type.${group.type}`)}
+      chip={done ? tr("grp.done") : group.status === "next" ? tr("grp.next") : undefined}
+      chipTone={done ? "success" : "primary"}
+      highlight={group.status === "next"}
+      title={locale === "vi" ? group.titleVi : group.titleEn}
+      sub={locale === "vi" ? group.titleEn : group.titleVi}
+      meta={[group.cefr, fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
       href={`/ielts/vocab/group/${group.slug}`}
-      className={cn("flex min-w-0 flex-col gap-1.5 rounded-[20px] border bg-card px-4 py-3.5 hover:bg-muted/50", group.status === "next" && "border-primary ring-1 ring-primary/30")}
-      data-testid={`group-${group.status}`}
-    >
-      <span className="flex flex-wrap items-center gap-2">
-        <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-xs font-medium", TYPE_TONE[group.type])}>{tr(`grp.type.${group.type}`)}</span>
-        {group.status === "next" && <Chip>{tr("grp.next")}</Chip>}
-        {group.status === "done" && <Chip tone="success">{tr("grp.done")}</Chip>}
-      </span>
-      <b className="text-base leading-snug">{locale === "vi" ? group.titleVi : group.titleEn}</b>
-      <span className="text-xs text-muted-foreground">
-        {locale === "vi" ? group.titleEn : group.titleVi} · {fill(tr("grp.words"), { n: group.wordCount })}
-        {group.minutes ? ` · ${fill(tr("grp.minutes"), { n: group.minutes })}` : ""}
-        {group.accuracy !== null ? ` · ${fill(tr("grp.accuracy"), { n: group.accuracy })}` : ""}
-      </span>
-    </Link>
+      action={done ? tr("list.relearn") : tr("list.learn")}
+    />
   );
 }
 
-/** Tab "Nhóm từ": type filter, root cards, groups by level, and the collapsed "Sắp có" roots. */
-export function GroupsTab({ list, type, soonOpen, locale }: { list: GroupList; type: GroupFilter; soonOpen: boolean; locale: Locale }) {
+export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
-  const groups = list.groups.filter((g) => type === "all" || g.type === type);
-  const showRoots = type === "all" || type === "root";
-  const levels = LEVELS.filter((l) => groups.some((g) => g.cefr === l));
+  const { result } = view;
+  // Choosing "root" opens the roots list, so the groups list shows no number on that choice.
+  const { type: typeCounts, ...otherFacets } = result.facets;
+  const facets = view.mode === "groups" ? { ...otherFacets, type: Object.fromEntries(Object.entries(typeCounts ?? {}).filter(([key]) => key !== "root")) } : otherFacets;
   return (
-    <div className="flex flex-col gap-4">
-      <TypeFilter value={type} locale={locale} />
-      {showRoots && list.roots.map((r) => <RootCardView key={r.slug} root={r} locale={locale} />)}
-      {levels.map((cefr) => (
-        <section key={cefr} className="flex flex-col gap-2.5">
-          <h2 className="text-sm font-semibold text-muted-foreground">{fill(tr("grp.level"), { cefr })}</h2>
-          <div className="grid gap-3 md:grid-cols-2">
-            {groups.filter((g) => g.cefr === cefr).map((g) => <GroupCardView key={g.slug} group={g} locale={locale} />)}
-          </div>
-        </section>
-      ))}
-      {!levels.length && !(showRoots && list.roots.length) && <p className="rounded-[20px] border bg-card px-4 py-8 text-center text-muted-foreground">{tr("grp.empty")}</p>}
-      {showRoots && !!list.soonRoots.length && (
-        <details open={soonOpen} className="rounded-[20px] border bg-card px-4 py-3" data-testid="soon">
-          <summary className="min-h-9 cursor-pointer select-none font-medium">{fill(tr("grp.soon"), { n: list.soonRoots.length })}</summary>
+    <ListFrame
+      locale={locale}
+      placeholder={tr(view.mode === "roots" ? "list.search.roots" : "list.search.groups")}
+      filters={groupFilters(view, locale)}
+      facets={facets}
+      state={frameStateOf(result, GROUPS_PAGE_SIZE)}
+      total={result.total}
+      defaultSize={GROUPS_PAGE_SIZE}
+    >
+      <ListGrid>
+        {view.mode === "roots"
+          ? (view.result.items as RootCard[]).map((r) => <RootItem key={r.slug} root={r} locale={locale} />)
+          : (view.result.items as GroupCard[]).map((g) => <GroupItem key={g.slug} group={g} locale={locale} />)}
+      </ListGrid>
+      {view.mode === "roots" && !!view.soonRoots.length && (
+        <details open={view.soonOpen} className="mt-3 rounded-[20px] border bg-card px-4 py-3" data-testid="soon">
+          <summary className="min-h-9 cursor-pointer select-none font-medium">{fill(tr("grp.soon"), { n: view.soonRoots.length })}</summary>
           <ul className="mt-2 flex flex-wrap gap-2">
-            {list.soonRoots.map((r) => (
+            {view.soonRoots.map((r) => (
               <li key={r.slug} className="rounded-full border px-3 py-1 text-sm text-muted-foreground">{fill(tr("grp.soonRoot"), { form: r.form, meaning: r.meaningVi })}</li>
             ))}
           </ul>
         </details>
       )}
-    </div>
+    </ListFrame>
   );
 }
 

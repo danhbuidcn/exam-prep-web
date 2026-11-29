@@ -30,6 +30,9 @@ export interface ListParams {
 export interface ListResult<T> {
   items: T[];
   total: number;
+  /** The search and filters that were applied (unknown values dropped), so a page can show them as chips. */
+  q: string;
+  filters: Record<string, string>;
   /** `page` mode only. */
   page?: number;
   size?: number;
@@ -124,11 +127,11 @@ export function runList<T>(items: readonly T[], params: ListParams, spec: ListSp
   const total = hits.length;
   if (spec.mode === "more") {
     const offset = Math.min(params.offset, total);
-    return { items: hits.slice(offset, offset + params.limit), total, offset, limit: params.limit, facets };
+    return { items: hits.slice(offset, offset + params.limit), total, q: params.q, filters: chosen, offset, limit: params.limit, facets };
   }
   const pages = Math.max(1, Math.ceil(total / params.size));
   const page = Math.min(params.page, pages);
-  return { items: hits.slice((page - 1) * params.size, page * params.size), total, page, size: params.size, facets };
+  return { items: hits.slice((page - 1) * params.size, page * params.size), total, q: params.q, filters: chosen, page, size: params.size, facets };
 }
 
 /** `parseListParams` + `runList` for an endpoint or server page. */

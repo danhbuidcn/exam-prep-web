@@ -16,6 +16,8 @@ export interface ListFilterDef {
   label: string;
   /** Choices without "all" (added in front). */
   options: { value: string; label: string }[];
+  /** A filter that picks which list is shown (e.g. word type "root" → the roots list): no chip, and "Xoá bộ lọc" leaves it alone. */
+  sticky?: boolean;
 }
 
 export interface ListFrameState {
@@ -64,7 +66,7 @@ function SearchBox({ value, placeholder, locale, onChange }: { value: string; pl
     if (next.trim() !== value) onChange(next);
   };
   return (
-    <div role="search" className="relative min-w-0 flex-1">
+    <div role="search" className="relative min-w-0 flex-1 basis-full md:min-w-[220px] md:basis-[280px]">
       <Search className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden />
       <input
         type="search"
@@ -81,7 +83,7 @@ function SearchBox({ value, placeholder, locale, onChange }: { value: string; pl
           timer.current = setTimeout(() => push(next), DEBOUNCE_MS);
         }}
         onKeyDown={(e) => { if (e.key === "Enter") push(text); }}
-        className="h-11 w-full rounded-2xl border border-input bg-card pl-10 pr-10 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-10 md:text-sm [&::-webkit-search-cancel-button]:hidden"
+        className="h-12 w-full rounded-xl border border-input bg-card pl-10 pr-11 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-11 md:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button
@@ -97,7 +99,7 @@ function SearchBox({ value, placeholder, locale, onChange }: { value: string; pl
   );
 }
 
-const selectClass = "h-11 min-w-0 rounded-2xl border border-input bg-card px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-10 md:text-sm";
+const selectClass = "h-11 max-w-[220px] min-w-0 rounded-[10px] border border-input bg-card pl-2.5 pr-7 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-9 md:text-sm";
 
 function FilterControl({
   def, value, counts, locale, onPick,
@@ -109,8 +111,8 @@ function FilterControl({
   // ≤ 5 values and ≤ 30 characters of labels: pills on 768+; everything else (and every filter on phones): native select.
   const pills = options.length <= 5 && options.reduce((n, o) => n + o.label.length, 0) <= 30;
   return (
-    <div className="flex items-center gap-2" role="group" aria-label={def.label} data-testid={`filter-${def.key}`}>
-      <span className="shrink-0 text-xs text-muted-foreground max-md:hidden">{def.label}</span>
+    <div className="flex min-w-0 flex-none flex-col gap-1" role="group" aria-label={def.label} data-testid={`filter-${def.key}`}>
+      <span className="text-xs font-medium leading-4 text-muted-foreground">{def.label}</span>
       {pills && (
         <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px] max-md:hidden">
           {options.map((o) => (
@@ -164,8 +166,8 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
   const cur = Math.min(page, pages);
   const nav = "grid size-9 place-items-center rounded-lg border text-sm disabled:opacity-40 max-md:size-11";
   return (
-    <nav aria-label={tr("list.pagination")} className="flex items-center justify-between gap-3 max-md:justify-center" data-testid="list-pager">
-      <span className="text-sm text-muted-foreground max-md:hidden">{tr("list.items", { n: total.toLocaleString(locale) })}</span>
+    <nav aria-label={tr("list.pagination")} className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t bg-background py-2.5 max-md:justify-center" data-testid="list-pager">
+      <span className="flex-1 text-sm text-muted-foreground max-md:hidden">{tr("list.items", { n: total.toLocaleString(locale) })}</span>
       <span className="flex items-center gap-1">
         <button type="button" className={cn(nav, "bg-card hover:bg-muted")} disabled={cur <= 1} aria-label={tr("list.prev")} onClick={() => onGo({ page: cur - 1 })}>
           <ChevronLeft className="size-4" aria-hidden />
@@ -201,7 +203,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
           try { localStorage.setItem(SIZE_KEY, String(next / defaultSize)); } catch { /* storage blocked */ }
           onSize({ size: next === defaultSize ? 0 : next });
         }}
-        className="h-9 rounded-lg border border-input bg-card px-2 text-sm max-md:hidden"
+        className="ml-auto h-9 max-w-[140px] flex-1 rounded-[10px] border border-input bg-card px-2 text-sm max-md:hidden"
       >
         {SIZE_MULTIPLIERS.map((m) => <option key={m} value={defaultSize * m}>{tr("list.perPage", { n: defaultSize * m })}</option>)}
       </select>
@@ -234,19 +236,19 @@ export function ListFrame({
   const { go, pending } = useListNav();
   const frame = useRef<HTMLDivElement>(null);
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(locale, key), vars);
-  const chosen = filters.filter((f) => state.filters[f.key]);
+  const chosen = filters.filter((f) => !f.sticky && state.filters[f.key]);
   const any = Boolean(state.q) || chosen.length > 0;
-  const clearAll = () => go({ q: "", filters: Object.fromEntries(filters.map((f) => [f.key, "all"])) });
+  const clearAll = () => go({ q: "", filters: Object.fromEntries(filters.filter((f) => !f.sticky).map((f) => [f.key, "all"])) });
   const toTop = (patch: Patch) => {
     frame.current?.scrollIntoView({ block: "start" });
     go(patch);
   };
   return (
     <div ref={frame} className="flex scroll-mt-4 flex-col gap-3" data-testid="list-frame">
-      <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         {searchable && <SearchBox value={state.q} placeholder={placeholder} locale={locale} onChange={(q) => go({ q })} />}
         {filters.length > 0 && (
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0">
             {filters.map((f) => (
               <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => go({ filters: { [f.key]: v } })} />
             ))}
