@@ -1,0 +1,328 @@
+{
+  "slug": "cleft",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Cleft sentences for emphasis",
+      "name_vi": "Câu chẻ để nhấn mạnh",
+      "focus": "Dùng It is … that …, What … is … và All … is … để nhấn mạnh thông tin chính trong Speaking và Writing.",
+      "content_vi": "## A. It-cleft\n**It is/was + phần nhấn mạnh + that/who + mệnh đề.** Dùng để nhấn mạnh người, vật, thời gian, nơi chốn.\n\nVí dụ IELTS: *It is education that reduces poverty.* / *It was in 2010 that the population peaked.* / *It was my teacher who inspired me.*\n\n| Gốc | Câu chẻ |\n|---|---|\n| Education reduces poverty. | It is education that reduces poverty. |\n| She called me. | It was she who called me. |\n\n**Không nói:** ✗ It is education what reduces poverty. → ✓ It is education that reduces poverty.\n\n**Vì sao:** Dùng that (hoặc who) sau phần nhấn mạnh, không dùng what.\n\n## B. Wh-cleft\n**What + S + V + is/was + phần nhấn mạnh.** Còn có **All (that) … is**, **The reason why … is that …**, **The thing that …**.\n\nVí dụ IELTS: *What worries me is the lack of green space.* / *All I want is a quiet place to study.* / *The reason why prices rose is that demand increased.*\n\n| Gốc | Câu chẻ |\n|---|---|\n| I need more time. | What I need is more time. |\n| Pollution worries me. | What worries me is pollution. |\n\n**Không nói:** ✗ What I need are more time. → ✓ What I need is more time.\n\n**Vì sao:** Động từ be hoà theo phần nhấn mạnh sau nó, ở đây \"more time\" số ít.\n\n**Mẹo lấy band:** Dùng một câu chẻ ở câu chủ đề hoặc kết luận để nhấn mạnh quan điểm chính.",
+      "content_en": "## A. It-cleft\n**It is/was + emphasised part + that/who + clause.** Emphasises a person, thing, time or place.\n\nIELTS example: *It is education that reduces poverty.* / *It was in 2010 that the population peaked.* / *It was my teacher who inspired me.*\n\n| Original | Cleft |\n|---|---|\n| Education reduces poverty. | It is education that reduces poverty. |\n| She called me. | It was she who called me. |\n\n**Don't say:** ✗ It is education what reduces poverty. → ✓ It is education that reduces poverty.\n\n**Why:** Use that (or who) after the emphasised part, not what.\n\n## B. Wh-cleft\n**What + S + V + is/was + emphasised part.** Also **All (that) … is**, **The reason why … is that …**, **The thing that …**.\n\nIELTS example: *What worries me is the lack of green space.* / *All I want is a quiet place to study.* / *The reason why prices rose is that demand increased.*\n\n| Original | Cleft |\n|---|---|\n| I need more time. | What I need is more time. |\n| Pollution worries me. | What worries me is pollution. |\n\n**Don't say:** ✗ What I need are more time. → ✓ What I need is more time.\n\n**Why:** Be agrees with the part after it; here \"more time\" is singular.\n\n**Band tip:** Use one cleft sentence in a topic sentence or conclusion to stress your main point.",
+      "high_band_examples": [
+        "It is education, rather than wealth, that determines long-term success.",
+        "What worries me most is the speed at which forests are disappearing.",
+        "It was the introduction of smartphones that transformed the way people communicate.",
+        "All that students need is clear guidance and regular feedback."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "It is health ___ matters most.",
+          "options": [
+            "what",
+            "that",
+            "who",
+            "which is"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "It is … that.",
+          "explanation_en": "It is … that."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It was my mother ___ taught me to cook.",
+          "options": [
+            "who",
+            "what",
+            "which",
+            "whose"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Người → who.",
+          "explanation_en": "Person → who."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ I need is a quiet room.",
+          "options": [
+            "That",
+            "It",
+            "Which",
+            "What"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "What + S + V + is.",
+          "explanation_en": "What + S + V + is."
+        },
+        {
+          "type": "recognition",
+          "prompt": "What worries me ___ the noise.",
+          "options": [
+            "are",
+            "be",
+            "is",
+            "was being"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Be hòa theo phần sau.",
+          "explanation_en": "Be agrees with what follows."
+        },
+        {
+          "type": "recognition",
+          "prompt": "All I want ___ to sleep.",
+          "options": [
+            "are",
+            "is",
+            "do",
+            "was be"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "All … is.",
+          "explanation_en": "All … is."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The reason why he left ___ that he was unhappy.",
+          "options": [
+            "is",
+            "because",
+            "be",
+            "so"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "The reason … is that.",
+          "explanation_en": "The reason … is that."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It was in 2015 ___ the company moved to Hanoi.",
+          "options": [
+            "what",
+            "where",
+            "who",
+            "that"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Thời gian → that.",
+          "explanation_en": "Time → that."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ surprised me was her honesty.",
+          "options": [
+            "Which",
+            "That",
+            "What",
+            "It"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "What + V + was.",
+          "explanation_en": "What + V + was."
+        },
+        {
+          "type": "fill",
+          "prompt": "It was Tom ___ (điền từ thích hợp) broke the window.",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "explanation_vi": "Người → who/that.",
+          "explanation_en": "Person → who/that."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ (điền từ thích hợp) I like about this city is the food.",
+          "answers": [
+            "What"
+          ],
+          "explanation_vi": "What-cleft.",
+          "explanation_en": "Wh-cleft."
+        },
+        {
+          "type": "fill",
+          "prompt": "It is the cost ___ (điền từ thích hợp) concerns most people.",
+          "answers": [
+            "that"
+          ],
+          "explanation_vi": "It is … that.",
+          "explanation_en": "It is … that."
+        },
+        {
+          "type": "fill",
+          "prompt": "All she wants ___ (be) a quiet life.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "All … is.",
+          "explanation_en": "All … is."
+        },
+        {
+          "type": "fill",
+          "prompt": "What he said ___ (be) not true.",
+          "answers": [
+            "was"
+          ],
+          "explanation_vi": "What … was.",
+          "explanation_en": "What … was."
+        },
+        {
+          "type": "fill",
+          "prompt": "It was last year ___ (điền từ thích hợp) I started learning English.",
+          "answers": [
+            "that"
+          ],
+          "explanation_vi": "Thời gian → that.",
+          "explanation_en": "Time → that."
+        },
+        {
+          "type": "fill",
+          "prompt": "What we need ___ (be) more investment in schools.",
+          "answers": [
+            "is"
+          ],
+          "explanation_vi": "Be hòa theo phần sau.",
+          "explanation_en": "Be agrees with what follows."
+        },
+        {
+          "type": "correct",
+          "prompt": "It is education what matters.",
+          "answers": [
+            "It is education that matters."
+          ],
+          "explanation_vi": "Dùng that, không dùng what.",
+          "explanation_en": "Use that, not what."
+        },
+        {
+          "type": "correct",
+          "prompt": "What I need are some rest.",
+          "answers": [
+            "What I need is some rest."
+          ],
+          "explanation_vi": "Be hòa theo some rest (không đếm được).",
+          "explanation_en": "Be agrees with uncountable rest."
+        },
+        {
+          "type": "correct",
+          "prompt": "It was me who call you.",
+          "answers": [
+            "It was I who called you.",
+            "It was me who called you."
+          ],
+          "explanation_vi": "Quá khứ → called.",
+          "explanation_en": "Past → called."
+        },
+        {
+          "type": "correct",
+          "prompt": "What worries me is the high cost of living.",
+          "already_correct": true,
+          "answers": [
+            "What worries me is the high cost of living."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "It was in 2010 when the city changed.",
+          "answers": [
+            "It was in 2010 that the city changed."
+          ],
+          "explanation_vi": "It was … that.",
+          "explanation_en": "It was … that."
+        },
+        {
+          "type": "correct",
+          "prompt": "All I wants is peace.",
+          "answers": [
+            "All I want is peace."
+          ],
+          "explanation_vi": "Chủ ngữ I → want.",
+          "explanation_en": "Subject I → want."
+        },
+        {
+          "type": "transform",
+          "prompt": "Pollution worries me. (→ dùng What)",
+          "answers": [
+            "What worries me is pollution."
+          ],
+          "explanation_vi": "What-cleft.",
+          "explanation_en": "Wh-cleft."
+        },
+        {
+          "type": "transform",
+          "prompt": "Tom broke the window. (→ It was … who)",
+          "answers": [
+            "It was Tom who broke the window.",
+            "It was Tom that broke the window."
+          ],
+          "explanation_vi": "It-cleft.",
+          "explanation_en": "It-cleft."
+        },
+        {
+          "type": "transform",
+          "prompt": "I want some peace. (→ dùng All)",
+          "answers": [
+            "All I want is some peace.",
+            "All I want is peace."
+          ],
+          "explanation_vi": "All … is.",
+          "explanation_en": "All … is."
+        },
+        {
+          "type": "transform",
+          "prompt": "The company moved in 2015. (→ It was … that)",
+          "answers": [
+            "It was in 2015 that the company moved."
+          ],
+          "explanation_vi": "It-cleft thời gian.",
+          "explanation_en": "Time it-cleft."
+        },
+        {
+          "type": "transform",
+          "prompt": "I like her honesty. (→ dùng What)",
+          "answers": [
+            "What I like is her honesty.",
+            "What I like about her is her honesty."
+          ],
+          "explanation_vi": "What-cleft.",
+          "explanation_en": "Wh-cleft."
+        },
+        {
+          "type": "transform",
+          "prompt": "Prices rose because demand grew. (→ the reason why)",
+          "answers": [
+            "The reason why prices rose is that demand grew."
+          ],
+          "explanation_vi": "The reason why … is that.",
+          "explanation_en": "The reason why … is that."
+        }
+      ],
+      "check": {
+        "prompt": "___ matters most is whether students enjoy learning.",
+        "options": [
+          "That",
+          "It",
+          "What",
+          "Which"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

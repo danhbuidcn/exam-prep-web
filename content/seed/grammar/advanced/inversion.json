@@ -1,0 +1,324 @@
+{
+  "slug": "inversion",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Inversion and fronting",
+      "name_vi": "Đảo ngữ và đưa lên đầu câu",
+      "focus": "Dùng đảo ngữ sau trạng từ phủ định (never, rarely, not only, no sooner, hardly) và trạng từ đưa lên đầu để nâng Grammatical Range.",
+      "content_vi": "## A. Đảo ngữ sau từ phủ định\nKhi đưa **never, rarely, seldom, hardly, little, not only, no sooner, under no circumstances, only when** lên đầu câu, **đảo trợ động từ trước chủ ngữ**. Nếu không có trợ động từ thì thêm do/does/did.\n\nVí dụ IELTS: *Never have I seen such a crowded city.* / *Rarely do students read the full text.*\n\n| Dạng thường | Đảo ngữ |\n|---|---|\n| I have never seen… | Never have I seen… |\n| They rarely visit… | Rarely do they visit… |\n| It not only rained… | Not only did it rain… |\n\n**Không nói:** ✗ Never I have seen it. → ✓ Never have I seen it.\n\n**Vì sao:** Trợ động từ phải đứng trước chủ ngữ.\n\n## B. Cặp cấu trúc và đảo ngữ khác\n**No sooner … than**, **hardly … when** (dùng Past Perfect ở vế đầu). **Not only … but also** (đảo ở vế đầu). **So + adj + be + S + that**, **Only after/by/when + đảo**. Cũng đảo sau **Here/There** và trạng từ nơi chốn.\n\nVí dụ IELTS: *No sooner had the law passed than protests began.* / *Only by investing in schools can we reduce inequality.*\n\n| Cấu trúc | Ví dụ |\n|---|---|\n| No sooner had S V3 than | No sooner had she left than it rained. |\n| Not only did S V but also | Not only did he win but also … |\n| Only when + clause + đảo | Only when … did I realise … |\n\n**Không nói:** ✗ Not only he won, but also he broke the record. → ✓ Not only did he win, but he also broke the record.\n\n**Vì sao:** Sau Not only ở đầu câu cần đảo trợ động từ.\n\n**Mẹo lấy band:** Chỉ dùng đảo ngữ khi đúng tuyệt đối; một lỗi đảo ngữ làm mất điểm hơn là không dùng.",
+      "content_en": "## A. Inversion after negative adverbs\nWhen **never, rarely, seldom, hardly, little, not only, no sooner, under no circumstances, only when** come first, **put the auxiliary before the subject**. If there is no auxiliary, add do/does/did.\n\nIELTS example: *Never have I seen such a crowded city.* / *Rarely do students read the full text.*\n\n| Normal | Inverted |\n|---|---|\n| I have never seen… | Never have I seen… |\n| They rarely visit… | Rarely do they visit… |\n| It not only rained… | Not only did it rain… |\n\n**Don't say:** ✗ Never I have seen it. → ✓ Never have I seen it.\n\n**Why:** The auxiliary must come before the subject.\n\n## B. Paired structures and other inversions\n**No sooner … than**, **hardly … when** (Past Perfect in the first part). **Not only … but also** (invert the first part). **So + adj + be + S + that**, **Only after/by/when + inversion**. Also after **Here/There** and place adverbs.\n\nIELTS example: *No sooner had the law passed than protests began.* / *Only by investing in schools can we reduce inequality.*\n\n| Structure | Example |\n|---|---|\n| No sooner had S V3 than | No sooner had she left than it rained. |\n| Not only did S V but also | Not only did he win but also … |\n| Only when + clause + inversion | Only when … did I realise … |\n\n**Don't say:** ✗ Not only he won, but also he broke the record. → ✓ Not only did he win, but he also broke the record.\n\n**Why:** After a fronted Not only, the auxiliary comes first.\n\n**Band tip:** Use inversion only when it is perfectly accurate; one inversion error costs more than not using it.",
+      "high_band_examples": [
+        "Rarely do governments act before a crisis becomes unavoidable.",
+        "Not only does exercise improve health, but it also boosts concentration.",
+        "No sooner had the new policy been announced than prices began to rise.",
+        "Only by investing in education can a country reduce inequality."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Never ___ such a beautiful city.",
+          "options": [
+            "I have seen",
+            "have I seen",
+            "I saw",
+            "did I seen"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Never + trợ động từ + S.",
+          "explanation_en": "Never + auxiliary + S."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Rarely ___ to the cinema.",
+          "options": [
+            "do they go",
+            "they go",
+            "go they",
+            "they do go"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Rarely + do + S + V.",
+          "explanation_en": "Rarely + do + S + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Not only ___ late, but he also forgot the documents.",
+          "options": [
+            "he arrived",
+            "arrived he",
+            "he did arrive",
+            "did he arrive"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Not only + did + S + V.",
+          "explanation_en": "Not only + did + S + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "No sooner had she arrived ___ it started to rain.",
+          "options": [
+            "when",
+            "that",
+            "than",
+            "then"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "No sooner … than.",
+          "explanation_en": "No sooner … than."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Hardly had he sat down ___ the phone rang.",
+          "options": [
+            "than",
+            "when",
+            "that",
+            "as"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Hardly … when.",
+          "explanation_en": "Hardly … when."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Only after the meeting ___ the result.",
+          "options": [
+            "did we learn",
+            "we learned",
+            "we did learn",
+            "learned we"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Only after + đảo.",
+          "explanation_en": "Only after + inversion."
+        },
+        {
+          "type": "recognition",
+          "prompt": "Under no circumstances ___ the door.",
+          "options": [
+            "you should open",
+            "open you",
+            "should open you",
+            "should you open"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Under no circumstances + đảo.",
+          "explanation_en": "Under no circumstances + inversion."
+        },
+        {
+          "type": "recognition",
+          "prompt": "So expensive ___ that few people could buy it.",
+          "options": [
+            "the car was",
+            "was car the",
+            "was the car",
+            "did the car"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "So + adj + be + S.",
+          "explanation_en": "So + adj + be + S."
+        },
+        {
+          "type": "fill",
+          "prompt": "Never ___ (I / see) such a view.",
+          "answers": [
+            "have I seen"
+          ],
+          "explanation_vi": "Never + have + S + V3.",
+          "explanation_en": "Never + have + S + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Seldom ___ (we / eat) out.",
+          "answers": [
+            "do we eat"
+          ],
+          "explanation_vi": "Seldom + do + S + V.",
+          "explanation_en": "Seldom + do + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Not only ___ (she / win), but she also broke the record.",
+          "answers": [
+            "did she win"
+          ],
+          "explanation_vi": "Not only + did + S + V.",
+          "explanation_en": "Not only + did + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "No sooner ___ (we / arrive) than it began to rain.",
+          "answers": [
+            "had we arrived"
+          ],
+          "explanation_vi": "No sooner + had + S + V3.",
+          "explanation_en": "No sooner + had + S + V3."
+        },
+        {
+          "type": "fill",
+          "prompt": "Only when she left ___ (I / realise) how much I needed her.",
+          "answers": [
+            "did I realise"
+          ],
+          "explanation_vi": "Only when + did + S + V.",
+          "explanation_en": "Only when + did + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Little ___ (he / know) that the exam was cancelled.",
+          "answers": [
+            "did he know"
+          ],
+          "explanation_vi": "Little + did + S + V.",
+          "explanation_en": "Little + did + S + V."
+        },
+        {
+          "type": "fill",
+          "prompt": "Hardly ___ (he / open) the door when the alarm sounded.",
+          "answers": [
+            "had he opened"
+          ],
+          "explanation_vi": "Hardly + had + S + V3.",
+          "explanation_en": "Hardly + had + S + V3."
+        },
+        {
+          "type": "correct",
+          "prompt": "Never I have seen such a crowd.",
+          "answers": [
+            "Never have I seen such a crowd."
+          ],
+          "explanation_vi": "Đảo trợ động từ.",
+          "explanation_en": "Invert the auxiliary."
+        },
+        {
+          "type": "correct",
+          "prompt": "Rarely they go abroad.",
+          "answers": [
+            "Rarely do they go abroad."
+          ],
+          "explanation_vi": "Rarely + do + S.",
+          "explanation_en": "Rarely + do + S."
+        },
+        {
+          "type": "correct",
+          "prompt": "Not only he won, but he also set a record.",
+          "answers": [
+            "Not only did he win, but he also set a record."
+          ],
+          "explanation_vi": "Đảo sau Not only.",
+          "explanation_en": "Invert after Not only."
+        },
+        {
+          "type": "correct",
+          "prompt": "No sooner he left than it rained.",
+          "answers": [
+            "No sooner had he left than it rained."
+          ],
+          "explanation_vi": "No sooner + had.",
+          "explanation_en": "No sooner + had."
+        },
+        {
+          "type": "correct",
+          "prompt": "Only by working hard can you succeed.",
+          "already_correct": true,
+          "answers": [
+            "Only by working hard can you succeed."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Seldom does he comes late.",
+          "answers": [
+            "Seldom does he come late."
+          ],
+          "explanation_vi": "Sau does là V nguyên mẫu.",
+          "explanation_en": "Bare infinitive after does."
+        },
+        {
+          "type": "transform",
+          "prompt": "I have never been so tired. (→ đảo ngữ)",
+          "answers": [
+            "Never have I been so tired."
+          ],
+          "explanation_vi": "Never + have + S.",
+          "explanation_en": "Never + have + S."
+        },
+        {
+          "type": "transform",
+          "prompt": "She rarely complains. (→ đảo ngữ)",
+          "answers": [
+            "Rarely does she complain."
+          ],
+          "explanation_vi": "Rarely + does + S.",
+          "explanation_en": "Rarely + does + S."
+        },
+        {
+          "type": "transform",
+          "prompt": "He not only sang but also danced. (→ đảo ngữ)",
+          "answers": [
+            "Not only did he sing, but he also danced.",
+            "Not only did he sing but also dance."
+          ],
+          "explanation_vi": "Not only + did.",
+          "explanation_en": "Not only + did."
+        },
+        {
+          "type": "transform",
+          "prompt": "As soon as he left, it rained. (→ dùng no sooner … than)",
+          "answers": [
+            "No sooner had he left than it rained."
+          ],
+          "explanation_vi": "No sooner had … than.",
+          "explanation_en": "No sooner had … than."
+        },
+        {
+          "type": "transform",
+          "prompt": "You can succeed only by working hard. (→ đảo ngữ)",
+          "answers": [
+            "Only by working hard can you succeed."
+          ],
+          "explanation_vi": "Only by + đảo.",
+          "explanation_en": "Only by + inversion."
+        },
+        {
+          "type": "transform",
+          "prompt": "I did not know that he was ill. (→ đảo với little)",
+          "answers": [
+            "Little did I know that he was ill."
+          ],
+          "explanation_vi": "Little did S V.",
+          "explanation_en": "Little did S V."
+        }
+      ],
+      "check": {
+        "prompt": "Never ___ such a difficult exam.",
+        "options": [
+          "I have taken",
+          "I took",
+          "have I taken",
+          "did I taken"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

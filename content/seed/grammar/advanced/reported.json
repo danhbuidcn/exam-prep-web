@@ -1,0 +1,327 @@
+{
+  "slug": "reported",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Reporting what was said",
+      "name_vi": "Tường thuật lời nói",
+      "focus": "Chuyển lời nói trực tiếp sang gián tiếp (lùi thì, đổi đại từ, đổi trạng từ thời gian) và dùng động từ tường thuật đa dạng.",
+      "content_vi": "## A. Lùi thì và đổi từ\nKhi động từ tường thuật ở quá khứ (said, told), thì thường **lùi một bậc**: present → past, past → past perfect, will → would, can → could. Đại từ và trạng từ cũng đổi: **now → then, today → that day, tomorrow → the next day, here → there**.\n\nVí dụ IELTS: *\"I am studying law,\" she said.* → *She said (that) she was studying law.*\n\n| Trực tiếp | Gián tiếp |\n|---|---|\n| am/is/are | was/were |\n| will | would |\n| have done | had done |\n| can | could |\n\n**Không nói:** ✗ He said me that he was tired. → ✓ He told me that he was tired. / He said that he was tired.\n\n**Vì sao:** Tell cần tân ngữ (told me), say thì không.\n\n## B. Câu hỏi, mệnh lệnh và động từ tường thuật\nCâu hỏi gián tiếp dùng **trật tự câu khẳng định** (không đảo, không do/does). Mệnh lệnh: **tell/ask + O + to V**. Động từ đa dạng: **admit, suggest, warn, advise, deny, promise**.\n\nVí dụ IELTS: *She asked me where I lived.* / *He told us to sit down.* / *The minister denied taking the money.*\n\n| Trực tiếp | Gián tiếp |\n|---|---|\n| \"Where do you live?\" | asked where I lived |\n| \"Sit down.\" | told us to sit down |\n| \"I'll help.\" | promised to help |\n\n**Không nói:** ✗ She asked me where did I live. → ✓ She asked me where I lived.\n\n**Vì sao:** Câu hỏi gián tiếp dùng trật tự câu kể.\n\n**Mẹo lấy band:** Dùng động từ như \"claimed, argued, pointed out\" thay cho \"said\" khi tường thuật quan điểm.",
+      "content_en": "## A. Backshift and changed words\nWhen the reporting verb is past (said, told), tenses usually **step back**: present → past, past → past perfect, will → would, can → could. Pronouns and time words change too: **now → then, today → that day, tomorrow → the next day, here → there**.\n\nIELTS example: *\"I am studying law,\" she said.* → *She said (that) she was studying law.*\n\n| Direct | Reported |\n|---|---|\n| am/is/are | was/were |\n| will | would |\n| have done | had done |\n| can | could |\n\n**Don't say:** ✗ He said me that he was tired. → ✓ He told me that he was tired. / He said that he was tired.\n\n**Why:** Tell needs an object (told me); say doesn't.\n\n## B. Questions, commands and reporting verbs\nReported questions use **statement word order** (no inversion, no do/does). Commands: **tell/ask + O + to V**. Varied verbs: **admit, suggest, warn, advise, deny, promise**.\n\nIELTS example: *She asked me where I lived.* / *He told us to sit down.* / *The minister denied taking the money.*\n\n| Direct | Reported |\n|---|---|\n| \"Where do you live?\" | asked where I lived |\n| \"Sit down.\" | told us to sit down |\n| \"I'll help.\" | promised to help |\n\n**Don't say:** ✗ She asked me where did I live. → ✓ She asked me where I lived.\n\n**Why:** Reported questions use statement order.\n\n**Band tip:** Use verbs such as \"claimed, argued, pointed out\" instead of \"said\" when reporting opinions.",
+      "high_band_examples": [
+        "The minister claimed that the new policy would reduce unemployment.",
+        "She asked me whether I had ever studied abroad.",
+        "The report pointed out that many graduates were struggling to find jobs.",
+        "He admitted that he had not prepared enough for the interview."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "She said, \"I am tired.\" → She said that she ___ tired.",
+          "options": [
+            "was",
+            "is",
+            "has been",
+            "will be"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Lùi thì: am → was.",
+          "explanation_en": "Backshift: am → was."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He said, \"I will help.\" → He said he ___ help.",
+          "options": [
+            "will",
+            "can",
+            "shall",
+            "would"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Will → would.",
+          "explanation_en": "Will → would."
+        },
+        {
+          "type": "recognition",
+          "prompt": "\"I have finished.\" → She said she ___ finished.",
+          "options": [
+            "has",
+            "was",
+            "had",
+            "did"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Have → had.",
+          "explanation_en": "Have → had."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He ___ me that the meeting was cancelled.",
+          "options": [
+            "said",
+            "told",
+            "spoke",
+            "say"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Tell + O.",
+          "explanation_en": "Tell + object."
+        },
+        {
+          "type": "recognition",
+          "prompt": "She asked me where I ___.",
+          "options": [
+            "lived",
+            "do live",
+            "did live",
+            "live do"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Câu hỏi gián tiếp dùng trật tự câu kể.",
+          "explanation_en": "Reported questions use statement order."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The teacher told us ___ quiet.",
+          "options": [
+            "be",
+            "being",
+            "we be",
+            "to be"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Tell + O + to V.",
+          "explanation_en": "Tell + O + to V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "He asked ___ I wanted tea.",
+          "options": [
+            "that",
+            "what if do",
+            "if",
+            "does"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Câu hỏi Yes/No → if/whether.",
+          "explanation_en": "Yes/No question → if/whether."
+        },
+        {
+          "type": "recognition",
+          "prompt": "\"Open the window,\" he said. → He ___ me to open the window.",
+          "options": [
+            "said",
+            "asked",
+            "spoke",
+            "told that"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Ask + O + to V.",
+          "explanation_en": "Ask + O + to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"I like it,\" she said. → She said she ___ (like) it.",
+          "answers": [
+            "liked"
+          ],
+          "explanation_vi": "Lùi thì.",
+          "explanation_en": "Backshift."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"I can swim,\" he said. → He said he ___ (can) swim.",
+          "answers": [
+            "could"
+          ],
+          "explanation_vi": "Can → could.",
+          "explanation_en": "Can → could."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"I saw him,\" she said. → She said she ___ (see) him.",
+          "answers": [
+            "had seen"
+          ],
+          "explanation_vi": "Past → past perfect.",
+          "explanation_en": "Past → past perfect."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"Where is the bank?\" → He asked where the bank ___ (be).",
+          "answers": [
+            "was"
+          ],
+          "explanation_vi": "Câu kể, lùi thì.",
+          "explanation_en": "Statement order, backshift."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"I'm going tomorrow,\" he said. → He said he was going ___ (điền từ thích hợp).",
+          "answers": [
+            "the next day",
+            "the following day"
+          ],
+          "explanation_vi": "Tomorrow → the next day.",
+          "explanation_en": "Tomorrow → the next day."
+        },
+        {
+          "type": "fill",
+          "prompt": "\"Don't be late,\" she told us. → She told us ___ (not / be) late.",
+          "answers": [
+            "not to be"
+          ],
+          "explanation_vi": "Phủ định: not to V.",
+          "explanation_en": "Negative: not to V."
+        },
+        {
+          "type": "fill",
+          "prompt": "The manager promised ___ (give) us a rise.",
+          "answers": [
+            "to give"
+          ],
+          "explanation_vi": "Promise + to V.",
+          "explanation_en": "Promise + to V."
+        },
+        {
+          "type": "correct",
+          "prompt": "He said me that he was busy.",
+          "answers": [
+            "He told me that he was busy."
+          ],
+          "explanation_vi": "Tell + O.",
+          "explanation_en": "Tell + O."
+        },
+        {
+          "type": "correct",
+          "prompt": "She asked where did I live.",
+          "answers": [
+            "She asked where I lived."
+          ],
+          "explanation_vi": "Không đảo ngữ trong câu hỏi gián tiếp.",
+          "explanation_en": "No inversion in reported questions."
+        },
+        {
+          "type": "correct",
+          "prompt": "He told that he would come.",
+          "answers": [
+            "He said that he would come."
+          ],
+          "explanation_vi": "Tell cần tân ngữ; dùng said.",
+          "explanation_en": "Tell needs an object; use said."
+        },
+        {
+          "type": "correct",
+          "prompt": "The teacher said us to sit down.",
+          "answers": [
+            "The teacher told us to sit down."
+          ],
+          "explanation_vi": "Tell + O + to V.",
+          "explanation_en": "Tell + O + to V."
+        },
+        {
+          "type": "correct",
+          "prompt": "He denied taking the money.",
+          "already_correct": true,
+          "answers": [
+            "He denied taking the money."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "She asked me if I will come.",
+          "answers": [
+            "She asked me if I would come."
+          ],
+          "explanation_vi": "Will → would.",
+          "explanation_en": "Will → would."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"I am happy,\" she said. (→ gián tiếp)",
+          "answers": [
+            "She said she was happy.",
+            "She said that she was happy."
+          ],
+          "explanation_vi": "Lùi thì.",
+          "explanation_en": "Backshift."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"Where do you work?\" he asked me. (→ gián tiếp)",
+          "answers": [
+            "He asked me where I worked."
+          ],
+          "explanation_vi": "Trật tự câu kể.",
+          "explanation_en": "Statement order."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"Close the door,\" she said to him. (→ gián tiếp)",
+          "answers": [
+            "She told him to close the door.",
+            "She asked him to close the door."
+          ],
+          "explanation_vi": "Tell/ask + O + to V.",
+          "explanation_en": "Tell/ask + O + to V."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"I will call you,\" he said. (→ gián tiếp, dùng promise)",
+          "answers": [
+            "He promised to call me."
+          ],
+          "explanation_vi": "Promise + to V.",
+          "explanation_en": "Promise + to V."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"Did you finish?\" she asked. (→ gián tiếp)",
+          "answers": [
+            "She asked if I had finished.",
+            "She asked whether I had finished."
+          ],
+          "explanation_vi": "If/whether + had + V3.",
+          "explanation_en": "If/whether + had + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "\"Why are you late?\" he asked. (→ gián tiếp)",
+          "answers": [
+            "He asked why I was late."
+          ],
+          "explanation_vi": "Trật tự câu kể.",
+          "explanation_en": "Statement order."
+        }
+      ],
+      "check": {
+        "prompt": "He asked me ___ I had finished the report.",
+        "options": [
+          "that",
+          "what",
+          "whether",
+          "which"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

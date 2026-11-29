@@ -1,0 +1,325 @@
+{
+  "slug": "hedging",
+  "lessons": [
+    {
+      "slug": "1",
+      "name_en": "Hedging and cautious language",
+      "name_vi": "Ngôn ngữ thận trọng (hedging)",
+      "focus": "Dùng động từ, trạng từ và modal giảm mức chắc chắn (tend to, may, probably) để tránh khẳng định tuyệt đối trong Task 2 và Speaking.",
+      "content_vi": "## A. Động từ, modal và trạng từ làm nhẹ\nTránh \"always, never, all, everyone\" khi ý kiến chưa chắc. Dùng **may, might, could**; **tend to, seem to, appear to**; **probably, possibly, generally, often, in most cases, to some extent**.\n\nVí dụ IELTS: *This may lead to higher unemployment.* / *Young people tend to prefer online shopping.* / *Governments generally respond slowly.*\n\n| Tuyệt đối | Có hedging |\n|---|---|\n| All people agree. | Most people agree. |\n| This causes crime. | This may contribute to crime. |\n| It is always wrong. | It is often wrong. |\n\n**Không nói:** ✗ Technology will definitely solve all problems. → ✓ Technology may help solve many problems.\n\n**Vì sao:** Hầu hết các tuyên bố học thuật không nên tuyệt đối.\n\n## B. Cấu trúc nêu quan điểm thận trọng\n**It seems/appears that…**, **There is evidence to suggest that…**, **It could be argued that…**, **One possible explanation is…**, **To a certain extent**, **The data suggest that…**.\n\nVí dụ IELTS: *It could be argued that cities offer more opportunities.* / *The figures suggest that demand is falling.*\n\n| Mức chắc chắn | Cụm |\n|---|---|\n| thấp | might, possibly |\n| trung bình | may, tend to, probably |\n| cao | is likely to, will probably |\n\n**Không nói:** ✗ The graph proves that sales will fall. → ✓ The graph suggests that sales will fall.\n\n**Vì sao:** Số liệu chỉ gợi ý, không \"chứng minh\" tuyệt đối.\n\n**Mẹo lấy band:** Dùng hedging có chọn lọc: quá nhiều \"may/might\" làm bài mơ hồ; thêm lý do cụ thể sau mỗi nhận định.",
+      "content_en": "## A. Softening verbs, modals and adverbs\nAvoid \"always, never, all, everyone\" when the claim is uncertain. Use **may, might, could**; **tend to, seem to, appear to**; **probably, possibly, generally, often, in most cases, to some extent**.\n\nIELTS example: *This may lead to higher unemployment.* / *Young people tend to prefer online shopping.* / *Governments generally respond slowly.*\n\n| Absolute | Hedged |\n|---|---|\n| All people agree. | Most people agree. |\n| This causes crime. | This may contribute to crime. |\n| It is always wrong. | It is often wrong. |\n\n**Don't say:** ✗ Technology will definitely solve all problems. → ✓ Technology may help solve many problems.\n\n**Why:** Most academic claims should not be absolute.\n\n## B. Cautious opinion structures\n**It seems/appears that…**, **There is evidence to suggest that…**, **It could be argued that…**, **One possible explanation is…**, **To a certain extent**, **The data suggest that…**.\n\nIELTS example: *It could be argued that cities offer more opportunities.* / *The figures suggest that demand is falling.*\n\n| Certainty | Phrase |\n|---|---|\n| low | might, possibly |\n| medium | may, tend to, probably |\n| high | is likely to, will probably |\n\n**Don't say:** ✗ The graph proves that sales will fall. → ✓ The graph suggests that sales will fall.\n\n**Why:** Data only suggest; they don't \"prove\" absolutely.\n\n**Band tip:** Hedge selectively: too many \"may/might\" make an essay vague; follow each claim with a specific reason.",
+      "high_band_examples": [
+        "It could be argued that remote work improves productivity for many employees.",
+        "Young people tend to adapt more quickly to new technology.",
+        "The figures suggest that demand for electric cars will continue to rise.",
+        "To a certain extent, social media has weakened face-to-face communication."
+      ],
+      "exercises": [
+        {
+          "type": "recognition",
+          "prompt": "Young people ___ prefer online shopping.",
+          "options": [
+            "tends",
+            "tending to",
+            "are tend to",
+            "tend to"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "Tend to + V.",
+          "explanation_en": "Tend to + V."
+        },
+        {
+          "type": "recognition",
+          "prompt": "This policy ___ reduce traffic, but it is not certain.",
+          "options": [
+            "will definitely",
+            "must",
+            "may",
+            "does"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Không chắc → may.",
+          "explanation_en": "Not certain → may."
+        },
+        {
+          "type": "recognition",
+          "prompt": "The graph ___ that sales are falling.",
+          "options": [
+            "proves",
+            "suggests",
+            "shows always",
+            "knows"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Suggest = gợi ý.",
+          "explanation_en": "Suggest = indicates."
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ people agree that education matters.",
+          "options": [
+            "Most",
+            "All",
+            "Every",
+            "Always"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "Most = hầu hết.",
+          "explanation_en": "Most = nearly all."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It ___ that prices are rising.",
+          "options": [
+            "knows",
+            "proves",
+            "is seeming",
+            "seems"
+          ],
+          "answers": [
+            "D"
+          ],
+          "explanation_vi": "It seems that…",
+          "explanation_en": "It seems that…"
+        },
+        {
+          "type": "recognition",
+          "prompt": "___ , cars cause more pollution than trains.",
+          "options": [
+            "Always",
+            "Never",
+            "Generally",
+            "Totally"
+          ],
+          "answers": [
+            "C"
+          ],
+          "explanation_vi": "Generally = nói chung.",
+          "explanation_en": "Generally = in general."
+        },
+        {
+          "type": "recognition",
+          "prompt": "There is evidence ___ suggest that diets affect mood.",
+          "options": [
+            "for",
+            "to",
+            "of",
+            "that"
+          ],
+          "answers": [
+            "B"
+          ],
+          "explanation_vi": "Evidence to suggest that.",
+          "explanation_en": "Evidence to suggest that."
+        },
+        {
+          "type": "recognition",
+          "prompt": "It could be ___ that cities are more exciting.",
+          "options": [
+            "argued",
+            "proved",
+            "known",
+            "definite"
+          ],
+          "answers": [
+            "A"
+          ],
+          "explanation_vi": "It could be argued that.",
+          "explanation_en": "It could be argued that."
+        },
+        {
+          "type": "fill",
+          "prompt": "Technology ___ (may / help) students learn faster.",
+          "answers": [
+            "may help",
+            "might help",
+            "could help"
+          ],
+          "explanation_vi": "Dùng modal.",
+          "explanation_en": "Use a modal."
+        },
+        {
+          "type": "fill",
+          "prompt": "Older people ___ (tend / be) more careful with money.",
+          "answers": [
+            "tend to be"
+          ],
+          "explanation_vi": "Tend to be.",
+          "explanation_en": "Tend to be."
+        },
+        {
+          "type": "fill",
+          "prompt": "The figures ___ (điền từ thích hợp) that the trend will continue.",
+          "answers": [
+            "suggest"
+          ],
+          "explanation_vi": "Số liệu gợi ý.",
+          "explanation_en": "Figures suggest."
+        },
+        {
+          "type": "fill",
+          "prompt": "It ___ (appear) that the economy is improving.",
+          "answers": [
+            "appears"
+          ],
+          "explanation_vi": "It appears that.",
+          "explanation_en": "It appears that."
+        },
+        {
+          "type": "fill",
+          "prompt": "This is ___ (probable) the main cause.",
+          "answers": [
+            "probably"
+          ],
+          "explanation_vi": "Probably.",
+          "explanation_en": "Probably."
+        },
+        {
+          "type": "fill",
+          "prompt": "In ___ (điền từ thích hợp) cases, higher pay leads to higher motivation.",
+          "answers": [
+            "most"
+          ],
+          "explanation_vi": "In most cases.",
+          "explanation_en": "In most cases."
+        },
+        {
+          "type": "fill",
+          "prompt": "To a ___ (điền từ thích hợp) extent, I agree.",
+          "answers": [
+            "certain"
+          ],
+          "explanation_vi": "To a certain extent.",
+          "explanation_en": "To a certain extent."
+        },
+        {
+          "type": "correct",
+          "prompt": "Everyone agrees that exams are unfair.",
+          "answers": [
+            "Many people agree that exams are unfair."
+          ],
+          "explanation_vi": "Tránh everyone.",
+          "explanation_en": "Avoid everyone."
+        },
+        {
+          "type": "correct",
+          "prompt": "Technology will definitely solve every problem.",
+          "answers": [
+            "Technology may help solve many problems."
+          ],
+          "explanation_vi": "Tránh khẳng định tuyệt đối.",
+          "explanation_en": "Avoid absolute claims."
+        },
+        {
+          "type": "correct",
+          "prompt": "The graph proves that sales will fall.",
+          "answers": [
+            "The graph suggests that sales will fall."
+          ],
+          "explanation_vi": "Số liệu chỉ gợi ý.",
+          "explanation_en": "Figures only suggest."
+        },
+        {
+          "type": "correct",
+          "prompt": "It seems that the situation is improving.",
+          "already_correct": true,
+          "answers": [
+            "It seems that the situation is improving."
+          ],
+          "explanation_vi": "Câu đã đúng.",
+          "explanation_en": "Already correct."
+        },
+        {
+          "type": "correct",
+          "prompt": "Young people tends to use phones more.",
+          "answers": [
+            "Young people tend to use phones more."
+          ],
+          "explanation_vi": "Young people số nhiều → tend.",
+          "explanation_en": "Plural subject → tend."
+        },
+        {
+          "type": "correct",
+          "prompt": "It could argued that cities are better.",
+          "answers": [
+            "It could be argued that cities are better."
+          ],
+          "explanation_vi": "Could be + V3.",
+          "explanation_en": "Could be + V3."
+        },
+        {
+          "type": "transform",
+          "prompt": "All teachers are strict. (→ thêm hedging, dùng most)",
+          "answers": [
+            "Most teachers are strict."
+          ],
+          "explanation_vi": "Most thay all.",
+          "explanation_en": "Most replaces all."
+        },
+        {
+          "type": "transform",
+          "prompt": "This causes stress. (→ dùng may contribute to)",
+          "answers": [
+            "This may contribute to stress."
+          ],
+          "explanation_vi": "May contribute to.",
+          "explanation_en": "May contribute to."
+        },
+        {
+          "type": "transform",
+          "prompt": "Young people use phones. (→ dùng tend to)",
+          "answers": [
+            "Young people tend to use phones."
+          ],
+          "explanation_vi": "Tend to + V.",
+          "explanation_en": "Tend to + V."
+        },
+        {
+          "type": "transform",
+          "prompt": "The data prove that demand is falling. (→ dùng suggest)",
+          "answers": [
+            "The data suggest that demand is falling."
+          ],
+          "explanation_vi": "Suggest.",
+          "explanation_en": "Suggest."
+        },
+        {
+          "type": "transform",
+          "prompt": "Crime always rises in cities. (→ thêm often)",
+          "answers": [
+            "Crime often rises in cities."
+          ],
+          "explanation_vi": "Often thay always.",
+          "explanation_en": "Often replaces always."
+        },
+        {
+          "type": "transform",
+          "prompt": "I think cities are better. (→ dùng It could be argued that)",
+          "answers": [
+            "It could be argued that cities are better."
+          ],
+          "explanation_vi": "It could be argued that.",
+          "explanation_en": "It could be argued that."
+        }
+      ],
+      "check": {
+        "prompt": "The data ___ that demand will keep growing.",
+        "options": [
+          "prove",
+          "know",
+          "suggest",
+          "always say"
+        ],
+        "answer": 2
+      }
+    }
+  ]
+}

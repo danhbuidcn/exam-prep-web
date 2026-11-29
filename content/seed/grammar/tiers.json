@@ -407,7 +407,7 @@
      "slug": "reported",
      "name_en": "Reported Speech",
      "name_vi": "Câu tường thuật",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "speaking"
      ]
@@ -416,7 +416,7 @@
      "slug": "inversion",
      "name_en": "Inversion & Fronting",
      "name_vi": "Đảo ngữ",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w2"
      ]
@@ -425,7 +425,7 @@
      "slug": "cleft",
      "name_en": "Cleft & Emphatic",
      "name_vi": "Câu chẻ, nhấn mạnh",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w2",
       "speaking"
@@ -435,7 +435,7 @@
      "slug": "hedging",
      "name_en": "Hedging",
      "name_vi": "Nói giảm, rào đón",
-     "lessons": 0,
+     "lessons": 1,
      "skills": [
       "w2"
      ]
