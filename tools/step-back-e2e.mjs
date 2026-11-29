@@ -102,6 +102,46 @@ try {
       ok(allDisabled, "[desktop] the solved match step still shows its answers (read-only)");
       if (shots) await page.screenshot({ path: path.join(outDir, "review-1440.png") });
     }
+    if (name === "desktop") {
+      // grammar practice: answer 2 questions, go back, the first one shows its answer read-only and Enter does not skip ahead
+      await page.goto(`${base}/ielts/grammar`);
+      await page.waitForSelector("a[href^='/ielts/grammar/']", { timeout: 60000 });
+      let lesson = null;
+      const topics = await page.locator("a[href^='/ielts/grammar/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      console.log("grammar links:", topics.slice(0, 8).join(" "));
+      lesson = topics.find((h) => /^\/ielts\/grammar\/[^/?]+\/[^/?]+$/.test(h)) ?? null;
+      if (!lesson) {
+        const topic = topics.find((h) => /^\/ielts\/grammar\/[^/?]+$/.test(h) && !/check|mistakes|sets/.test(h));
+        await page.goto(`${base}${topic}`);
+        await page.waitForSelector(`a[href^='${topic}/']`, { timeout: 60000 });
+        lesson = await page.locator(`a[href^='${topic}/']`).first().getAttribute("href");
+      }
+      await page.goto(`${base}${lesson}/practice`);
+      const label = page.locator("header span.tabular-nums");
+      await label.waitFor({ timeout: 60000 });
+      const q = async () => Number((await label.textContent()).match(/(\d+)\s*\/\s*\d+/)[1]);
+      const answer = async () => {
+        const radio = page.getByRole("radio").first();
+        if (await radio.count()) await radio.click(); else await page.getByLabel("Đáp án").fill("zzz");
+        await page.keyboard.press("Enter");
+        await page.getByRole("status").filter({ hasText: /Chính xác|Chưa đúng|Đúng|Sai/ }).first().waitFor({ timeout: 15000 });
+      };
+      const first = await q();
+      await answer();
+      await page.keyboard.press("Enter");
+      ok((await q()) === first + 1, "[grammar] Enter after the result goes to the next question");
+      await page.keyboard.press("Alt+ArrowLeft");
+      ok((await q()) === first, "[grammar] Alt+← returns to the answered question");
+      const radio = page.getByRole("radio").first();
+      const input = page.getByLabel("Đáp án");
+      ok((await radio.count()) ? await radio.isDisabled() : await input.isDisabled(), "[grammar] the answered question is read-only");
+      if ((await input.count()) && !(await radio.count())) ok((await input.inputValue()) === "zzz", "[grammar] the typed answer is still shown");
+      await page.keyboard.press("Enter");
+      ok((await q()) === first, "[grammar] Enter on a reviewed question does not skip ahead");
+      await page.locator("header ol button", { hasText: new RegExp(`^${first + 1}$`) }).click();
+      ok((await q()) === first + 1, "[grammar] the question strip jumps forward to a reached question");
+      if (shots) await page.screenshot({ path: path.join(outDir, "grammar-1440.png") });
+    }
     await context.close();
   }
 } finally {

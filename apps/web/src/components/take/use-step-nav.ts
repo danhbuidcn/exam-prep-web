@@ -22,8 +22,8 @@ export function stepNavReducer(total: number, state: StepNavState, action: Actio
 }
 
 /** Shared history for step-by-step flows: forward, back (button, Alt+←), jump to a reached step, "just moved" flag for the undo toast. */
-export function useStepNav(total: number) {
-  const [state, dispatch] = useReducer((s: StepNavState, a: Action) => stepNavReducer(total, s, a), { index: 0, max: 0, justMoved: false });
+export function useStepNav(total: number, initial = 0) {
+  const [state, dispatch] = useReducer((s: StepNavState, a: Action) => stepNavReducer(total, s, a), { index: initial, max: initial, justMoved: false });
   const next = useCallback(() => dispatch({ type: "next" }), []);
   const back = useCallback(() => dispatch({ type: "back" }), []);
   const goTo = useCallback((index: number) => dispatch({ type: "goTo", index }), []);

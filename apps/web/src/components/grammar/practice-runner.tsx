@@ -8,7 +8,10 @@ import { t, type Locale } from "@/lib/i18n";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";
+import { StepToast } from "@/components/take/step-toast";
 import { TakeHeader } from "@/components/take/take-header";
+import { useStepNav } from "@/components/take/use-step-nav";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { answerText, btnOutline, btnPrimary, card, type AnswerResult, type Exercise, type Lang } from "./shared";
 
@@ -49,7 +52,9 @@ export function PracticeRunner({
     return out;
   });
   const firstOpen = items.findIndex(({ exercise }) => !(exercise.id in prior));
-  const [index, setIndex] = useState(firstOpen < 0 ? N : firstOpen);
+  // Steps 0..N-1 are the questions, step N is the summary; every answered question can be viewed again (read-only).
+  const nav = useStepNav(N + 1, firstOpen < 0 ? N : firstOpen);
+  const { index } = nav;
   const [value, setValue] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,7 +64,9 @@ export function PracticeRunner({
 
   const item = index < N ? items[index] : null;
   const e = item?.exercise;
-  const final = feedback?.kind === "final";
+  const done = e ? results[e.id] : undefined;
+  const final = Boolean(done);
+  const shownValue = done ? (done.answer === "__ok__" ? "" : done.answer) : value;
 
   const submit = useCallback(
     async (alreadyCorrect = false) => {
@@ -96,12 +103,13 @@ export function PracticeRunner({
     [item, e, busy, final, value, feedback, mode],
   );
 
-  const next = useCallback(() => {
+  const { next } = nav;
+  // A new step starts clean: typed text, typo hint and error belong to the question you just left.
+  useEffect(() => {
     setFeedback(null);
     setValue("");
     setError(false);
-    setIndex((i) => i + 1);
-  }, []);
+  }, [index]);
 
   useEffect(() => {
     if (e && e.type !== "recognition") inputRef.current?.focus();
@@ -113,8 +121,8 @@ export function PracticeRunner({
       if (!e || ev.ctrlKey || ev.metaKey || ev.altKey || (target?.tagName === "BUTTON" && target.getAttribute("role") !== "radio") || target?.tagName === "TEXTAREA" || target?.tagName === "A") return;
       if (ev.key === "Enter") {
         ev.preventDefault();
-        if (final) next();
-        else void submit();
+        if (!final) void submit();
+        else if (index === nav.max) next();
         return;
       }
       if (e.type === "recognition" && !final && target?.tagName !== "INPUT") {
@@ -125,7 +133,7 @@ export function PracticeRunner({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [e, final, next, submit]);
+  }, [e, final, index, nav.max, next, submit]);
 
   const explanation = (x: { explanationVi: string | null; explanationEn: string | null }) =>
     explainLang === "en" ? x.explanationEn ?? x.explanationVi : x.explanationVi ?? x.explanationEn;
@@ -142,10 +150,16 @@ export function PracticeRunner({
           count={N}
           current={Math.min(index, N - 1)}
           answered={(i) => items[i].exercise.id in results}
+          onSelect={nav.goTo}
+          canSelect={(i) => i <= nav.max}
         />
       }
     >
       <span className="flex-1" />
+      <button type="button" onClick={nav.back} disabled={index === 0} aria-label={tr("step.back")} title="Alt+←" className="flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent">
+        <ArrowLeft className="size-4" aria-hidden />
+        <span className="hidden sm:inline">{tr("step.back")}</span>
+      </button>
     </TakeHeader>
   );
 
@@ -198,11 +212,12 @@ export function PracticeRunner({
             )}
           </div>
         </div>
+        {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
       </div>
     );
   }
 
-  const result = feedback?.kind === "final" ? feedback.result : null;
+  const result: AnswerResult | null = feedback?.kind === "final" ? feedback.result : done ? { verdict: done.ok ? "correct" : "wrong", answers: done.answers, alreadyCorrect: done.alreadyCorrect, explanationVi: done.explanationVi, explanationEn: done.explanationEn, xp: 0 } : null;
   const ok = result?.verdict === "correct";
   return (
     <div className="flex min-h-screen flex-col">
@@ -217,7 +232,7 @@ export function PracticeRunner({
               {(e.options ?? []).map((o, i) => {
                 const L = LETTERS[i];
                 const right = result?.answers[0] === L;
-                const chosen = value === L;
+                const chosen = shownValue === L;
                 return (
                   <button
                     key={L}
@@ -242,7 +257,7 @@ export function PracticeRunner({
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <input
                 ref={inputRef}
-                value={value}
+                value={shownValue}
                 onChange={(ev) => setValue(ev.target.value)}
                 disabled={final || busy}
                 maxLength={400}
@@ -284,7 +299,7 @@ export function PracticeRunner({
               {explanation(result) && <p className="break-words">{explanation(result)}</p>}
               {result.aiNoteVi && <p className="break-words text-sm text-muted-foreground">{result.aiNoteVi}</p>}
               <div className="flex justify-end pt-1 max-sm:[&>*]:flex-1">
-                <button type="button" autoFocus onClick={next} className={btnPrimary}>
+                <button type="button" autoFocus={index === nav.max} onClick={next} className={btnPrimary}>
                   {index + 1 >= N ? tr("grammar.toSummary") : `${tr("grammar.nextQ")} · Enter`}
                 </button>
               </div>
@@ -298,6 +313,7 @@ export function PracticeRunner({
           )}
         </div>
       </div>
+      {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
     </div>
   );
 }
