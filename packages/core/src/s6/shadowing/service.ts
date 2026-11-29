@@ -10,8 +10,10 @@ import { dictationWords } from "../../study/answers";
 import type { UserContext } from "../../user-context";
 import { speakingTests, type SpeakingTest } from "../../ws/prompts-repo";
 import { SHADOW_XP_MIN, scoreShadow, type ShadowScore } from "./score";
+import { userLessons } from "./user-audio";
 
-export type ShadowKind = "news" | "conversation" | "story" | "lesson" | "pronunciation" | "speaking_mock";
+/** `user` lessons are the learner's own audio (Q28); the library shows them in their own tab. */
+export type ShadowKind = "news" | "conversation" | "story" | "lesson" | "pronunciation" | "speaking_mock" | "user";
 export const SHADOW_KINDS: ShadowKind[] = ["news", "conversation", "story", "lesson", "pronunciation", "speaking_mock"];
 
 export type ShadowLesson = {
@@ -25,7 +27,8 @@ export type ShadowLesson = {
   sentences: number;
   part: 1 | 2 | 3 | null;
 };
-export type ShadowSentence = { text: string; vi: string | null; audioUrl: string | null; seconds: number };
+/** `start`/`end` (seconds) are set when the sentence is a range inside one longer audio file. */
+export type ShadowSentence = { text: string; vi: string | null; audioUrl: string | null; seconds: number; start?: number; end?: number };
 export type ShadowLessonDetail = ShadowLesson & { lines: ShadowSentence[] };
 
 type DictationItem = { id: string; title: string; title_vi: string | null; cefr: string | null; topic: string | null; sentences: { text: string; vi: string; audio_path?: string | null }[]; sort_order: number };
@@ -87,19 +90,19 @@ function fromSpeaking(t: SpeakingTest): ShadowLessonDetail[] {
     });
 }
 
-async function allLessons(): Promise<ShadowLessonDetail[]> {
-  const [dictation, speaking] = await Promise.all([dictationItems(), speakingTests()]);
-  return [...dictation.map(fromDictation), ...speaking.flatMap(fromSpeaking)];
+async function allLessons(ctx: UserContext): Promise<ShadowLessonDetail[]> {
+  const [dictation, speaking, own] = await Promise.all([dictationItems(), speakingTests(), userLessons(ctx)]);
+  return [...dictation.map(fromDictation), ...speaking.flatMap(fromSpeaking), ...own];
 }
 
 const summary = ({ lines: _lines, ...rest }: ShadowLessonDetail): ShadowLesson => rest;
 
-export async function listShadowing(_ctx: UserContext): Promise<ShadowLesson[]> {
-  return (await allLessons()).map(summary);
+export async function listShadowing(ctx: UserContext): Promise<ShadowLesson[]> {
+  return (await allLessons(ctx)).map(summary);
 }
 
-async function lessonById(id: string): Promise<ShadowLessonDetail> {
-  const found = (await allLessons()).find((l) => l.id === id);
+async function lessonById(ctx: UserContext, id: string): Promise<ShadowLessonDetail> {
+  const found = (await allLessons(ctx)).find((l) => l.id === id);
   if (!found) throw new NotFoundError("Shadowing lesson not found");
   return found;
 }
@@ -109,7 +112,7 @@ async function lessonById(id: string): Promise<ShadowLessonDetail> {
  * so opening it here marks its sentences as seen today: dictation then pays no XP for them until tomorrow.
  */
 export async function getShadowing(ctx: UserContext, id: string): Promise<ShadowLessonDetail & { prev: string | null; next: string | null }> {
-  const all = await allLessons();
+  const all = await allLessons(ctx);
   const at = all.findIndex((l) => l.id === id);
   if (at < 0) throw new NotFoundError("Shadowing lesson not found");
   const lesson = all[at];
@@ -129,7 +132,7 @@ export async function getShadowing(ctx: UserContext, id: string): Promise<Shadow
  * pays +10 XP (`shadow_sentence`, once per lesson, sentence and day).
  */
 export async function scoreShadowSentence(ctx: UserContext, id: string, index: number, said: string): Promise<ShadowScore & { xp: number }> {
-  const lesson = await lessonById(id);
+  const lesson = await lessonById(ctx, id);
   const line = lesson.lines[index];
   if (!line) throw new NotFoundError("Sentence not found");
   const score = scoreShadow(line.text, said);

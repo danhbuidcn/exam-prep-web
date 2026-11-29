@@ -59,6 +59,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
   const audio = useRef<HTMLAudioElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tick = useRef<number | null>(null);
+  const loadedUrl = useRef<string | null>(null);
   const durations = useRef<Record<number, number>>({});
   const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
   const optsRef = useRef(opts);
@@ -93,15 +94,26 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
         if (line.audioUrl) {
           if (!audio.current) audio.current = new Audio();
           const el = audio.current;
-          el.src = line.audioUrl;
+          // Own audio: every sentence is a time range inside one file, so keep the file loaded and seek.
+          const clip = line.start !== undefined && line.end !== undefined ? { start: line.start, end: line.end } : null;
+          if (loadedUrl.current !== line.audioUrl) {
+            el.src = line.audioUrl;
+            loadedUrl.current = line.audioUrl;
+          }
+          el.currentTime = clip?.start ?? 0;
           el.playbackRate = rate;
           const follow = () => {
             if (run.current !== token) return;
-            if (el.duration) setWord(Math.min(words - 1, Math.floor((el.currentTime / el.duration) * words)));
+            if (clip && el.currentTime >= clip.end) {
+              el.pause();
+              return resolve(true);
+            }
+            const length = clip ? clip.end - clip.start : el.duration;
+            if (length) setWord(Math.min(words - 1, Math.floor(((el.currentTime - (clip?.start ?? 0)) / length) * words)));
             tick.current = requestAnimationFrame(follow);
           };
           el.onloadedmetadata = () => {
-            if (el.duration && Number.isFinite(el.duration)) durations.current[i] = el.duration;
+            if (!clip && el.duration && Number.isFinite(el.duration)) durations.current[i] = el.duration;
           };
           el.onended = () => resolve(run.current === token);
           el.onerror = () => resolve(false);

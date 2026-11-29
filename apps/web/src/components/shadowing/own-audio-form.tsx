@@ -1,0 +1,142 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { createBrowserClient } from "@supabase/ssr";
+import { toast } from "sonner";
+import { Plus } from "lucide-react";
+import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@/app/(app)/ielts/s6-shadowing-actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { fill } from "@/lib/format";
+import { t, type Locale } from "@/lib/i18n";
+
+const MAX_BYTES = 15 * 1024 * 1024;
+const MAX_SECONDS = 600;
+const TYPES = ["audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/wav", "audio/x-wav", "audio/webm", "audio/ogg"];
+const BUCKET = "shadowing-user-audio";
+
+/** Length of an audio file in seconds, read by the browser. */
+function audioSeconds(file: File): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const el = new Audio();
+    const done = (fn: () => void) => {
+      URL.revokeObjectURL(url);
+      fn();
+    };
+    el.onloadedmetadata = () => done(() => (Number.isFinite(el.duration) ? resolve(el.duration) : reject(new Error("length"))));
+    el.onerror = () => done(() => reject(new Error("read")));
+    el.src = url;
+  });
+}
+
+/** Q28: add your own audio. The file goes straight to Storage (too big for a server action), then the lesson is saved with its transcript. */
+export function OwnAudioForm({ locale }: { locale: Locale }) {
+  const tr = (key: string) => t(locale, key);
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [title, setTitle] = useState("");
+  const [transcript, setTranscript] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!file || busy) return;
+    setError(null);
+    if (!TYPES.includes(file.type)) return setError(tr("s6.sh.own.errType"));
+    if (file.size > MAX_BYTES) return setError(tr("s6.sh.own.errSize"));
+    setBusy(true);
+    try {
+      const durationSeconds = await audioSeconds(file).catch(() => 0);
+      if (!durationSeconds) return setError(tr("s6.sh.own.errMeta"));
+      if (durationSeconds > MAX_SECONDS) return setError(tr("s6.sh.own.errLong"));
+      const start = await startOwnAudioAction(file.type, file.size);
+      if (!start.ok) return setError(tr(start.reason === "limit" ? "s6.sh.own.errLimit" : start.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric"));
+      const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+      const up = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, file, { contentType: file.type });
+      if (up.error) return setError(tr("s6.sh.own.errGeneric"));
+      const saved = await saveOwnAudioAction({ title: title.trim() || file.name.replace(/\.[^.]+$/, ""), transcript, durationSeconds, path: start.path });
+      if (!saved.ok) return setError(tr(saved.reason === "limit" ? "s6.sh.own.errLimit" : saved.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric"));
+      toast(tr("s6.sh.own.done"));
+      setOpen(false);
+      setFile(null);
+      setTitle("");
+      setTranscript("");
+      router.refresh();
+    } catch {
+      setError(tr("s6.sh.own.errGeneric"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!open) {
+    return (
+      <Button type="button" variant="outline" onClick={() => setOpen(true)} data-testid="own-add">
+        <Plus className="size-4" aria-hidden /> {tr("s6.sh.own.add")}
+      </Button>
+    );
+  }
+  const field = "flex flex-col gap-1.5 text-sm font-medium";
+  return (
+    <form onSubmit={submit} className="space-y-3 rounded-2xl border bg-card p-4" data-testid="own-form">
+      <label className={field}>
+        {tr("s6.sh.own.file")}
+        <Input type="file" accept="audio/*" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="own-file" className="h-auto py-1.5" />
+      </label>
+      <label className={field}>
+        {tr("s6.sh.own.title")}
+        <Input value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} data-testid="own-title" />
+      </label>
+      <label className={field}>
+        {tr("s6.sh.own.transcript")}
+        <textarea
+          required
+          rows={6}
+          value={transcript}
+          maxLength={30000}
+          onChange={(e) => setTranscript(e.target.value)}
+          data-testid="own-transcript"
+          className="w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
+        />
+      </label>
+      {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
+      <div className="flex gap-2">
+        <Button type="submit" disabled={busy || !file}>{busy ? tr("s6.sh.own.uploading") : tr("s6.sh.own.submit")}</Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>✕</Button>
+      </div>
+    </form>
+  );
+}
+
+/** Two taps to delete: the first asks, the second deletes. */
+export function DeleteOwnButton({ id, name, locale }: { id: string; name: string; locale: Locale }) {
+  const router = useRouter();
+  const [sure, setSure] = useState(false);
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      onClick={async () => {
+        if (!sure) return setSure(true);
+        setBusy(true);
+        const result = await deleteOwnAudioAction(id);
+        setBusy(false);
+        setSure(false);
+        if (result.ok) {
+          toast(t(locale, "s6.sh.own.deleted"));
+          router.refresh();
+        } else toast(t(locale, "s6.sh.own.errGeneric"));
+      }}
+      onBlur={() => setSure(false)}
+      aria-label={fill(t(locale, "s6.sh.own.delete"), { name })}
+      className="absolute bottom-2 right-2 rounded-md bg-card/95 px-2 text-xs font-semibold text-destructive hover:underline max-md:min-h-11"
+    >
+      {t(locale, sure ? "s6.sh.own.sure" : "s6.sh.own.deleteShort")}
+    </button>
+  );
+}

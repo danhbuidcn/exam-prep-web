@@ -13,12 +13,13 @@ import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { OwnAudioForm, DeleteOwnButton } from "./own-audio-form";
 import { CEFR_LEVELS, mmss, plain, useLocalState } from "./shared";
 
 const KINDS: ShadowKind[] = ["news", "conversation", "story", "lesson", "pronunciation", "speaking_mock"];
-type Tab = "all" | ShadowKind | "saved" | "user";
+type Tab = "all" | ShadowKind | "saved";
 const TABS: Tab[] = ["all", ...KINDS, "saved", "user"];
-const ICON: Record<ShadowKind, LucideIcon> = { news: Globe, conversation: Headphones, story: BookOpen, lesson: PenLine, pronunciation: Volume2, speaking_mock: Mic };
+const ICON: Record<ShadowKind, LucideIcon> = { news: Globe, conversation: Headphones, story: BookOpen, lesson: PenLine, pronunciation: Volume2, speaking_mock: Mic, user: Download };
 const TINT: Record<ShadowKind, string> = {
   news: "var(--skill-l)",
   conversation: "var(--skill-s)",
@@ -26,6 +27,7 @@ const TINT: Record<ShadowKind, string> = {
   lesson: "var(--skill-w)",
   pronunciation: "var(--primary-text)",
   speaking_mock: "var(--skill-s)",
+  user: "var(--primary-text)",
 };
 
 const chipCls = (on: boolean) =>
@@ -69,7 +71,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   };
 
   const counts = useMemo(() => {
-    const n: Record<string, number> = { all: items.length, saved: saved.filter((id) => items.some((x) => x.id === id)).length, user: 0 };
+    const n: Record<string, number> = { all: items.length, saved: saved.filter((id) => items.some((x) => x.id === id)).length };
     for (const x of items) n[x.kind] = (n[x.kind] ?? 0) + 1;
     return n;
   }, [items, saved]);
@@ -77,7 +79,6 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   const list = useMemo(() => {
     const key = plain(q);
     const out = items.filter((x) => {
-      if (tab === "user") return false;
       if (tab === "saved" ? !saved.includes(x.id) : tab !== "all" && x.kind !== tab) return false;
       if (level !== "all" && x.cefr !== level) return false;
       if (topic !== "all" && x.category !== topic) return false;
@@ -108,7 +109,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
     const qs = next.toString();
     return qs ? `?${qs}` : "";
   };
-  const card = (x: ShadowLesson) => <LessonCard key={x.id} item={x} locale={locale} saved={saved.includes(x.id)} onSave={() => toggleSave(x)} href={`/ielts/shadowing/${x.id}${playerQuery()}`} />;
+  const card = (x: ShadowLesson) => <LessonCard key={x.id} item={x} locale={locale} own={x.kind === "user"} saved={saved.includes(x.id)} onSave={() => toggleSave(x)} href={`/ielts/shadowing/${x.id}${playerQuery()}`} />;
 
   const carousels = tab === "all" && !q && list.length > 0;
   let body: React.ReactNode;
@@ -134,7 +135,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
 
   const empty =
     tab === "saved" ? <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />
-    : tab === "user" ? <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} />
+    : tab === "user" ? <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} action={<OwnAudioForm locale={locale} />} />
     : undefined;
 
   const filters: ListFilterDef[] = [
@@ -185,6 +186,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
               )}
             </div>
           )}
+          {tab === "user" && <OwnAudioForm locale={locale} />}
           <div className="space-y-6">{body}</div>
         </div>
       </ListFrame>
@@ -192,7 +194,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   );
 }
 
-function LessonCard({ item, locale, saved, onSave, href }: { item: ShadowLesson; locale: Locale; saved: boolean; onSave: () => void; href: string }) {
+function LessonCard({ item, locale, own, saved, onSave, href }: { item: ShadowLesson; locale: Locale; own: boolean; saved: boolean; onSave: () => void; href: string }) {
   const tr = (key: string) => t(locale, key);
   const Icon = ICON[item.kind];
   return (
@@ -200,7 +202,7 @@ function LessonCard({ item, locale, saved, onSave, href }: { item: ShadowLesson;
       <Link href={href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <span className="relative flex h-24 items-center justify-center text-[var(--k)]" style={{ background: "color-mix(in srgb, var(--k) 14%, var(--card))" }}>
           <Icon className="size-8" aria-hidden />
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-2 py-0.5 text-xs font-semibold text-foreground">{item.cefr}</span>
+          {item.cefr && <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-2 py-0.5 text-xs font-semibold text-foreground">{item.cefr}</span>}
           <span className="absolute bottom-2 right-2.5 rounded-md bg-foreground/80 px-1.5 text-xs font-semibold tabular-nums text-background">{mmss(item.seconds)}</span>
         </span>
         <span className="flex min-h-[84px] flex-col gap-1 p-3.5">
@@ -217,6 +219,7 @@ function LessonCard({ item, locale, saved, onSave, href }: { item: ShadowLesson;
       >
         <Bookmark className={cn("size-[18px]", saved && "fill-current text-primary-text")} aria-hidden />
       </button>
+      {own && <DeleteOwnButton id={item.id} name={item.title} locale={locale} />}
     </article>
   );
 }

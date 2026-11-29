@@ -389,6 +389,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"shadowing_user_audio": {
+                  Row: {
+                    "audio_path": string,"created_at": string,"duration_seconds": number,"id": string,"sentences": Json,"title": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "audio_path": string,"created_at"?: string,"duration_seconds": number,"id"?: string,"sentences": Json,"title": string,"user_id": string
+                  }
+                  Update: {
+                    "audio_path"?: string,"created_at"?: string,"duration_seconds"?: number,"id"?: string,"sentences"?: Json,"title"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shadowing_user_audio_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"pronunciation_progress": {
                   Row: {
                     "best_percent": number,"created_at": string,"id": string,"last_percent": number,"passed_at": string | null,"step_code": string,"step_ref": string,"tries": number,"updated_at": string,"user_id": string
