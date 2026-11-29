@@ -121,14 +121,14 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
       />
       <label className="block space-y-1 text-sm font-medium">
         {tab === "grade" ? tr("s6.tools.promptOptional") : tr("s6.tools.prompt")}
-        <textarea className={box} rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={tr("s6.tools.promptPlaceholder")} />
+        <textarea className={`${box} min-h-24 field-sizing-content`} rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={tr("s6.tools.promptPlaceholder")} />
       </label>
 
       {tab === "grade" ? (
         <>
           <label className="block space-y-1 text-sm font-medium">
             {tr("s6.tools.essay")}
-            <textarea className={box} rows={10} value={essay} onChange={(e) => setEssay(e.target.value)} placeholder={tr("s6.tools.essayPlaceholder")} />
+            <textarea className={`${box} min-h-60 field-sizing-content`} rows={10} value={essay} onChange={(e) => setEssay(e.target.value)} placeholder={tr("s6.tools.essayPlaceholder")} />
           </label>
           <div className="flex items-center justify-between gap-3">
             <span className={cn("text-sm", count < MIN_WORDS ? "text-warning" : "text-muted-foreground")}>
@@ -144,7 +144,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
         <>
           <label className="block space-y-1 text-sm font-medium">
             {tr("s6.tools.idea")}
-            <textarea className={box} rows={2} value={idea} onChange={(e) => setIdea(e.target.value)} />
+            <textarea className={`${box} min-h-16 field-sizing-content`} rows={2} value={idea} onChange={(e) => setIdea(e.target.value)} />
           </label>
           <div className="space-y-1 text-sm font-medium">
             {tr("s6.tools.band")}

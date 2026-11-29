@@ -454,7 +454,7 @@ export function Session({
           disabled={Boolean(feedback)}
           onChange={(e) => setSentence(e.target.value)}
           aria-label={tr("vocab.s.yourSentence")}
-          className="min-h-28 w-full rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="min-h-28 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
         {!feedback && (
           <div className="flex flex-wrap items-center justify-end gap-2">

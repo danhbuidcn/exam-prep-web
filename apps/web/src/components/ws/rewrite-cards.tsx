@@ -106,7 +106,7 @@ function SentenceCardView({ c, skill, canCheck, readOnly, locale }: { c: Sentenc
               }
             }}
             rows={2}
-            className="w-full rounded-xl border bg-background p-3 text-sm"
+            className="min-h-16 w-full field-sizing-content rounded-xl border bg-background p-3 text-sm"
           />
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className={primaryBtn} disabled={!canCheck || pending || !text.trim()} onClick={check}>

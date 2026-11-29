@@ -42,7 +42,7 @@ export function SentenceBox({ locale, lessonId, name }: { locale: Locale; lesson
         rows={3}
         aria-label={tr("grammar.mine")}
         placeholder={fill(tr("grammar.minePlaceholder"), { name })}
-        className="w-full resize-y rounded-xl border border-input bg-background px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        className="min-h-24 w-full resize-y field-sizing-content rounded-xl border border-input bg-background px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       />
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm text-muted-foreground">{tr("grammar.mineHint")}</span>

@@ -445,7 +445,7 @@ function WriteStep({ group, locale, onNext }: { group: GroupDetail; locale: Loca
         maxLength={300}
         onChange={(e) => { setSentence(e.target.value); setResult(null); }}
         aria-label={tr("grp.s.writeBox")}
-        className="min-h-28 w-full rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="min-h-28 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
       />
       {result?.status === "few" && <p role="status" className="text-sm text-destructive">{fill(tr("grp.s.writeFew"), { n: result.used.length })}</p>}
       {result?.status === "done" && (
