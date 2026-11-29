@@ -142,6 +142,25 @@ try {
       ok((await q()) === first + 1, "[grammar] the question strip jumps forward to a reached question");
       if (shots) await page.screenshot({ path: path.join(outDir, "grammar-1440.png") });
     }
+    if (name === "desktop") {
+      // dictation: grade sentence 1, move on, go back: the typed word and the result are still there, read-only
+      await page.goto(`${base}/ielts/dictation`);
+      await page.waitForSelector("a[href^='/ielts/dictation/']", { timeout: 60000 });
+      const lessonHref = await page.locator("a[href^='/ielts/dictation/']").first().getAttribute("href");
+      await page.goto(`${base}${lessonHref}${lessonHref.includes("?") ? "&" : "?"}mode=blanks`);
+      const boxes = page.locator("main input[lang], main span.inline-grid input");
+      await boxes.first().waitFor({ timeout: 60000 });
+      const n = await boxes.count();
+      for (let k = 0; k < n; k++) await boxes.nth(k).fill("zzz");
+      await page.getByRole("button", { name: /^Chấm/ }).click();
+      await page.getByRole("button", { name: "Câu tiếp" }).click({ timeout: 20000 });
+      ok(/Câu 2\//.test(await page.locator("header").innerText()), "[dictation] Next → sentence 2");
+      await page.locator("header").getByRole("button", { name: "Quay lại" }).click();
+      ok(/Câu 1\//.test(await page.locator("header").innerText()), "[dictation] Back → sentence 1");
+      ok((await boxes.first().inputValue()) === "zzz" && (await boxes.first().getAttribute("readonly")) !== null, "[dictation] the graded sentence keeps its answer, read-only");
+      ok(await page.getByRole("button", { name: "Câu tiếp" }).isVisible(), "[dictation] the result panel is shown again");
+      if (shots) await page.screenshot({ path: path.join(outDir, "dictation-1440.png") });
+    }
     await context.close();
   }
 } finally {

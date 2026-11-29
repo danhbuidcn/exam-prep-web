@@ -10,7 +10,9 @@ import { toast } from "sonner";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Button } from "@/components/ui/button";
 import { Picker } from "@/components/ui/picker";
+import { ArrowLeft } from "lucide-react";
 import { QuestionStrip } from "@/components/take/question-strip";
+import { StepToast } from "@/components/take/step-toast";
 import { TakeHeader } from "@/components/take/take-header";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
@@ -45,6 +47,9 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   // No run yet → it is created on the first check, so page re-renders never start or drop a run.
   const attemptId = useRef<string | null>(attempt?.id ?? null);
   const [index, setIndex] = useState(Math.min(Math.max(0, attempt?.index ?? 0), total - 1));
+  // Sentences finished in this visit keep their answers and result, so "Back" shows them again (read-only).
+  const snapshots = useRef<Record<number, { values: string[]; graded: CheckResult | null; revealed: string | null }>>({});
+  const [justMoved, setJustMoved] = useState(false);
   const [values, setValues] = useState<string[]>([]);
   const [graded, setGraded] = useState<CheckResult | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -105,6 +110,10 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
         if (player.playing) player.stop();
         else void player.play();
       }
+      if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        backRef.current();
+      }
       if (e.key === "Enter" && !(e.target instanceof Element && e.target.closest("input, textarea, button, a, [role=dialog]"))) checkRef.current();
     };
     const up = (e: KeyboardEvent) => {
@@ -150,6 +159,28 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     focusBox(Math.max(0, graded.marks.indexOf(false)));
   };
 
+  const go = (to: number, forward: boolean) => {
+    player.stop();
+    snapshots.current[index] = { values, graded, revealed };
+    const saved = snapshots.current[to];
+    setIndex(to);
+    setValues(saved?.values ?? []);
+    setGraded(saved?.graded ?? null);
+    setRevealed(saved?.revealed ?? null);
+    lastBox.current = null;
+    setJustMoved(forward);
+    if (!saved) focusBox(0);
+  };
+  const canBack = index > 0 && !summary && (index - 1) in snapshots.current;
+  const back = () => canBack && go(index - 1, false);
+  const backRef = useRef(back);
+  backRef.current = back;
+  useEffect(() => {
+    if (!justMoved) return;
+    const timer = setTimeout(() => setJustMoved(false), 5000);
+    return () => clearTimeout(timer);
+  }, [justMoved, index]);
+
   const next = () => {
     player.stop();
     if (isLast) {
@@ -162,12 +193,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
       });
       return;
     }
-    setIndex(index + 1);
-    setValues([]);
-    setGraded(null);
-    setRevealed(null);
-    lastBox.current = null;
-    focusBox(0);
+    go(index + 1, true);
   };
 
   // A new sentence plays by itself (the click on "Next" allows browser audio).
@@ -221,6 +247,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     attemptId.current = null;
     setSummary(null);
     setSavedWrong(false);
+    snapshots.current = {};
     setIndex(0);
     setValues([]);
     setGraded(null);
@@ -271,11 +298,17 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
             count={total}
             current={summary ? total - 1 : index}
             answered={(i) => summary !== null || i < index}
+            onSelect={(i) => go(i, i > index)}
+            canSelect={(i) => !summary && i in snapshots.current}
           />
         </>
       }
     >
       <span className="flex-1" />
+      <button type="button" onClick={back} disabled={!canBack} aria-label={tr("step.back")} title="Alt+←" className="flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent">
+        <ArrowLeft className="size-4" aria-hidden />
+        <span className="hidden sm:inline">{tr("step.back")}</span>
+      </button>
       <div className="hidden md:block md:[&_button]:whitespace-nowrap">{modeSwitch}</div>
     </TakeHeader>
   );
@@ -433,6 +466,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
           <p className="hidden text-center text-xs text-muted-foreground md:block">{tr("dictation.keys")}</p>
         </section>
       </main>
+      {justMoved && <StepToast locale={locale} step={index + 1} onBack={back} />}
     </div>
   );
 }
