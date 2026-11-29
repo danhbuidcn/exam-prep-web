@@ -83,17 +83,14 @@ export async function WritingTab({ locale, module, query, href }: { locale: Loca
                   const tests = list.tests.filter((x) => (which === "task1" ? x.task1.type : x.task2.type) === type);
                   const done = tests.filter((x) => x.done).length;
                   const next = tests.find((x) => !x.done) ?? tests[0];
+                  if (!next) return null;
                   return (
                     <li key={type} className="flex items-center justify-between gap-3 py-3">
                       <div className="min-w-0">
                         <p className="font-semibold">{tr(`s4.type.${type}`)}</p>
                         <p className="text-sm text-muted-foreground">{tr(`s4.typeDesc.${type}`)} · {fill(tr("s4.typeDone"), { a: done, b: tests.length })}</p>
                       </div>
-                      {next ? (
-                        <Link href={href({ pick: next.id })} scroll={false} className={cn(outlineBtn, "h-10 shrink-0 px-4")}>{tr("s4.practiceNew")}</Link>
-                      ) : (
-                        <span className={cn(chip, "shrink-0 text-muted-foreground")}>{tr("s4.soon")}</span>
-                      )}
+                      <Link href={href({ pick: next.id })} scroll={false} className={cn(outlineBtn, "h-10 shrink-0 px-4")}>{tr("s4.practiceNew")}</Link>
                     </li>
                   );
                 })}

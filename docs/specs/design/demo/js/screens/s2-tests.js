@@ -746,7 +746,7 @@
   }
 
   // ═══ F6 · Chế độ thi ═══
-  var COMBOS = [['full', 'Đề đầy đủ', 'L + R + W + S', true], ['written', 'Bài thi viết', 'L + R + W', true], ['speaking', 'Speaking', 'S', true], ['lr', 'Nghe + Đọc', 'L + R', false]];
+  var COMBOS = [['lr', 'Nghe + Đọc', 'L + R']];
   function examSelect(q) {
     var right = UI.btn('Đề thi thử', { kind: 'out', sm: true, icon: 'chevl', href: '#/ielts/mock-tests' });
     var st = stateOf(q, 'Chế độ thi', right); if (st) return st;
@@ -756,16 +756,12 @@
       var on = ex.set === s[0], dis = ex.combo !== 'speaking' && !s[2];
       return '<button type="button" class="s2-radio' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-act="s2:exset" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small>' + (dis ? '<em>Bộ này chưa có đề Reading</em>' : '') + '</button>';
     }).join('');
-    var combos = COMBOS.map(function (c) {
-      var on = ex.combo === c[0];
-      return '<button type="button" class="s2-radio' + (on ? ' on' : '') + (c[3] ? ' locked' : '') + '" role="radio" aria-checked="' + on + '" data-act="s2:excombo" data-v="' + c[0] + '"' + (c[3] ? ' aria-disabled="true"' : '') + '><b>' + c[1] + '</b><small>' + c[2] + '</small>' + (c[3] ? '<em>' + ic('lock', 12) + ' Sắp có</em>' : '') + '</button>';
-    }).join('');
-    var okc = !combo[3], setDis = ex.combo !== 'speaking' && ex.set === 'Bộ mẫu 3';
-    var info = setDis ? 'Bộ này chưa có đề Reading. Chọn bộ khác.' : okc ? 'Nghe + Đọc · 80 câu · ~92 phút' : 'Tổ hợp này có Viết hoặc Nói, chưa làm được.';
+    var okc = true, setDis = ex.combo !== 'speaking' && ex.set === 'Bộ mẫu 3';
+    var info = setDis ? 'Bộ này chưa có đề Reading. Chọn bộ khác.' : 'Nghe + Đọc · 80 câu · ~92 phút';
     var go = okc && !setDis;
     var summary = sec('', '<p class="s2-sumt">' + ex.set + ' · Academic · ' + combo[1] + '</p><p class="desc">' + info + '</p>' + UI.btn('Bắt đầu thi', { kind: 'pri', href: go ? '#/ielts/exam/run/e1?part=L' : '', disabled: !go }), null, 's2-sum');
-    return page('Chế độ thi', right, resume + sec('1. Chọn bộ đề', '<div class="s2-radios" role="radiogroup">' + sets + '</div>') + sec('2. Chọn tổ hợp', '<div class="s2-radios" role="radiogroup">' + combos + '</div>') + summary +
-      '<p class="hint">Chỉ có band tổng khi làm đủ 4 phần trong 1 lượt. Listening và Reading chấm ngay, không dùng lượt AI.</p>');
+    return page('Chế độ thi', right, resume + sec('Chọn bộ đề', '<div class="s2-radios" role="radiogroup">' + sets + '</div>') + summary +
+      '<p class="hint">Listening và Reading chấm ngay, không dùng lượt AI. Viết và Nói luyện ở tab riêng.</p>');
   }
   function examWait() {
     return UI.examFrame({ exam: true, back: { label: 'Thoát', href: '#/ielts/mock-tests' }, title: 'Chế độ thi · Phần 1/2 xong',
@@ -1025,7 +1021,6 @@
       case 'tomorrow': return A.toast('Đã thêm vào kế hoạch ngày mai');
       case 'tutor': if (EP.tutorOpen) return EP.tutorOpen('result'); return A.toast('Gia sư AI sẽ trả lời ở đây');
       case 'exset': { var ex = Object.assign({}, get('exam', T.SEED.exam)); ex.set = v; save('exam', ex); return A.render(); }
-      case 'excombo': { if (el.getAttribute('aria-disabled')) return A.toast('Viết và Nói trong chế độ thi sắp có'); var ex2 = Object.assign({}, get('exam', T.SEED.exam)); ex2.combo = v; save('exam', ex2); return A.render(); }
       case 'errtab': u.errTab = v; u.page = 1; return A.render();
       case 'rfilter': u.rf = v; u.page = 1; return A.render();
       case 'chg': u.chg = u.chg === k ? null : k; return A.render();

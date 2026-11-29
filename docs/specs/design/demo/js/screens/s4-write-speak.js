@@ -268,8 +268,9 @@
       return card(types.map(function (ty) {
         var all = W_TESTS.filter(function (t) { return t.kind === kind && t[which] === ty; });
         var done = all.filter(function (t) { return t.done; }).length, next = all.filter(function (t) { return !t.done; })[0] || all[0];
+        if (!next) return '';
         return '<div class="s4-trow"><div><b>' + ty + '</b><span class="hint">' + W_DESC[ty] + ' · đã làm ' + done + ' / ' + all.length + '</span></div>' +
-          (next ? UI.btn('Luyện một đề mới', { kind: 'out', sm: true, href: '#/ielts/writing?pick=' + next.id + qa }) : UI.chip('Sắp có', 'mut')) + '</div>';
+          UI.btn('Luyện một đề mới', { kind: 'out', sm: true, href: '#/ielts/writing?pick=' + next.id + qa }) + '</div>';
       }).join(''), title);
     }
     return '<div class="s4-cols">' + group('Task 1', t1, 't1') + group('Task 2', W_T2, 't2') + '</div>';

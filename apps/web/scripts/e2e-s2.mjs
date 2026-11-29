@@ -241,8 +241,8 @@ try {
 
   // Exam mode: Listening then Reading, review without an overall band
   await page.goto(`${base}/ielts/exam`);
-  ok(await visible(page.getByText("1. Chọn bộ đề")), "exam select");
-  ok((await page.getByText("Sắp có").count()) >= 3, "three locked combos");
+  ok(await visible(page.getByText("Chọn bộ đề")), "exam select");
+  ok((await page.getByText("Sắp có").count()) === 0, "no locked combos");
   await shot("exam-select");
   await page.getByRole("button", { name: "Bắt đầu thi" }).click();
   await page.waitForURL(/\/ielts\/exam\/run\/[0-9a-f-]{36}$/);

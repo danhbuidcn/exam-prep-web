@@ -1,20 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Lock } from "lucide-react";
 import type { ExamSeries } from "@exam-prep/core";
 import { Button } from "@/components/ui/button";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { startExamAction } from "../actions";
-
-const COMBOS = [
-  { key: "comboFull", parts: "L + R + W + S", locked: true },
-  { key: "comboWriting", parts: "L + R + W", locked: true },
-  { key: "comboSpeaking", parts: "S", locked: true },
-  { key: "comboLR", parts: "L + R", locked: false },
-];
 
 export function ExamSelect({ series, module, locale }: { series: ExamSeries[]; module: "academic" | "general"; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
@@ -45,19 +37,6 @@ export function ExamSelect({ series, module, locale }: { series: ExamSeries[]; m
               </button>
             );
           })}
-        </div>
-      </section>
-
-      <section className="space-y-3 rounded-3xl border bg-card p-5">
-        <h2 className="text-lg font-semibold">{tr("examPickCombo")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {COMBOS.map((c) => (
-            <div key={c.key} aria-disabled={c.locked} className={cn("space-y-1 rounded-2xl border-2 p-4", c.locked ? "opacity-60" : "border-primary bg-primary/10")}>
-              <p className="font-semibold">{tr(c.key)}</p>
-              <p className="text-sm text-muted-foreground">{c.parts}</p>
-              {c.locked && <p className="flex items-center gap-1 text-sm text-warning"><Lock className="size-3.5" aria-hidden />{tr("examSoon")}</p>}
-            </div>
-          ))}
         </div>
       </section>
 
