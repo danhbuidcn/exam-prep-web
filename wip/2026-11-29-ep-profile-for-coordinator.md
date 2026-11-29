@@ -12,10 +12,15 @@ Owner (2026-11-29): "làm tiếp profile exam-prep-web". Việc chỉ ĐỌC rep
 - Cuối cùng: ghi 1 dòng `Đã kiểm: <ngày> @ <git hash của exam-prep-web>` đầu profile để biết khi nào cũ.
 
 ### Plan
-- [ ] Đọc template + playbook của AI_coordinator, rồi cấu trúc repo này
-- [ ] Với mỗi loại việc, chọn 1 file mẫu tốt nhất (mở xác nhận) và ghi `file:dòng` + 1 câu "vì sao mẫu này"
-- [ ] Ghi quy ước (tên, thư mục, test, i18n key: không chữ Việt trong code), lệnh chạy/kiểm, các điểm cố ý khác thường kèm tham chiếu decisions
-- [ ] Viết `AI_coordinator/profiles/exam-prep-web.md` (≤ ~150 dòng); kiểm toàn bộ con trỏ còn đúng bằng script nhỏ
-- [ ] `git -C ~/Documents/projects/AI_coordinator add profiles/exam-prep-web.md`, commit riêng file đó (tiêu đề 1 dòng), `git push`; không đụng file khác ở repo đó
+- [x] Đọc template + playbook của AI_coordinator, rồi cấu trúc repo này
+- [x] Với mỗi loại việc, chọn 1 file mẫu tốt nhất (mở xác nhận) và ghi `file:dòng` + 1 câu "vì sao mẫu này"
+- [x] Ghi quy ước (tên, thư mục, test, i18n key: không chữ Việt trong code), lệnh chạy/kiểm, các điểm cố ý khác thường kèm tham chiếu decisions
+- [x] Viết `AI_coordinator/profiles/exam-prep-web.md` (≤ ~150 dòng); kiểm toàn bộ con trỏ còn đúng bằng script nhỏ
+- [x] `git -C ~/Documents/projects/AI_coordinator add profiles/exam-prep-web.md`, commit riêng file đó (tiêu đề 1 dòng), `git push`; không đụng file khác ở repo đó
 
 ## Kết quả
+
+Đã làm: [profiles/exam-prep-web.md](/home/thuongbv/Documents/projects/AI_coordinator/profiles/exam-prep-web.md) (72 dòng), commit `4f047c2` đã push lên AI_coordinator `main`; dòng `Đã kiểm: 2026-11-29 @ 6d0a07d` ở đầu file.
+- Kiểm bằng script: mọi con trỏ `file:dòng` tồn tại và dòng không vượt độ dài file; các dòng quan trọng (`lists.js:279`, `i18n.ts:846`, `list.ts:7,65,102`, `app.ts:65`, ...) đã mở xác nhận.
+- Quyết định: ghi CLAUDE.md "IELTS + TOEIC" lệch so với decisions "chỉ IELTS" vào mục cố ý lệch; chỉ đọc repo, không chạy build/test.
+- Còn lại: không (mẫu e2e/mockup chỉ trỏ, chưa chạy thử vì máy dùng chung).
