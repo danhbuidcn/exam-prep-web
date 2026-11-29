@@ -4,7 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-11-29 | Chuyển hàng đợi sang `coord-run` (cutover không gián đoạn) | 🔄 chờ phụ thuộc | [ep-queue-to-coord-run](2026-11-29-ep-queue-to-coord-run.md) |
+| 2026-11-29 | Hàng đợi Q20b–Q34 chạy bằng `coord-run` (1 file plan, mỗi việc 1 mục) | 🔄 đang chạy | [queue](2026-11-29-queue.md) |
+| 2026-11-29 | Chuyển hàng đợi sang `coord-run` (cutover không gián đoạn) | ✅ đã cutover + merge (còn: xoá script cũ sau 1 việc thật) | [ep-queue-to-coord-run](2026-11-29-ep-queue-to-coord-run.md) |
 | 2026-11-29 | Profile exam-prep-web cho AI_coordinator | 🔄 worker | [ep-profile-for-coordinator](2026-11-29-ep-profile-for-coordinator.md) |
 | 2026-11-29 | Khôi phục bản đồ Đường học F11 làm màn Lộ trình (0→7.0) | ✅ xong (Q20b) | [road-map-view](2026-11-29-road-map-view.md) |
 | 2026-11-28 | Hướng dẫn sử dụng v2: trang riêng, ảnh minh hoạ, FAQ | ⏳ trong hàng đợi (Q34), sau Q33 | [user-guide-v2](2026-11-28-user-guide-v2.md) |
