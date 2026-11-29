@@ -110,3 +110,7 @@ Trang chính, học nhóm, ôn và thư viện chạy trên dữ liệu thật `
 | `#/ielts/vocab/root/pend` | 19 · Tổng quan gốc -pend- | s3-vocab |
 
 <!-- screens:end -->
+
+## Quay lại trong phiên học (Q30b)
+
+Mockup đã có nút **Quay lại** ở chân mỗi bước (`foot`/`rFoot`). Bản code (`GroupSession`) khớp và thêm: nút ← ở thanh trên (Alt+←), thanh tiến độ chia đoạn bấm được tới bước đã qua, thông báo "Đã sang bước N · Quay lại" 5 giây sau khi bấm Tiếp. Bước đã làm giữ nguyên đáp án và hiện ở chế độ xem (không trả lời lại; bước nối từ vẫn hiện đã nối xong); XP chỉ tính một lần. Enter chỉ sang bước kế khi đang ở bước mới nhất. Cùng cơ chế dùng cho Ngữ pháp luyện tập và Chính tả (xem `useStepNav`).
