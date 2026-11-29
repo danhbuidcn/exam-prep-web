@@ -15,8 +15,10 @@ Phụ thuộc: việc trước trong docs/queue.md
 - Giữ trong giới hạn gói free; không thêm dịch vụ trả phí.
 
 ### Plan
-- [ ] Đọc chấm AI + jobs hiện có; chốt luồng 2 chức năng
-- [ ] Mockup màn Công cụ
-- [ ] Core + API + web; test với AI giả; e2e + ảnh
-- [ ] Bỏ khối "Sắp có" ở `tools/page.tsx`; push
+Quyết định (worker, không hỏi owner): gọn nhất = chấm/sinh bài **Viết Task 2** đồng bộ qua `askNow` (cùng hạn mức `AI_DAILY_LIMIT`, cache), **không** thêm bảng, không lưu lịch sử (spec F6 "Lịch sử" để sau). Mockup F6 đã có sẵn `wt2-check` / `wt2-sample` (`s6-practice.js`) → dùng lại, không vẽ mới. Chấm Nói, Task 1, thư GT: chưa làm.
+- [x] Đọc chấm AI + jobs hiện có; chốt luồng 2 chức năng
+- [x] Mockup màn Công cụ (đã có `wt2-check`, `wt2-sample` trong demo F6)
+- [ ] Core (`ws/tools.ts`: chấm bài dán dùng `gradeWriting`, handler `sample_writing`) + test AI giả
+- [ ] API `POST /ielts/tools/grade-writing`, `/sample-writing` + web trang `/ielts/tools/writing` + i18n + test
+- [ ] Bỏ khối "Sắp có" ở `tools/page.tsx`; kiểm thật (build/test); push
 ## Kết quả
