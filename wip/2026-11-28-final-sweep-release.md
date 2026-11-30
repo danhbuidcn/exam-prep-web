@@ -15,7 +15,7 @@ Chốt "sản phẩm hoàn thiện" theo yêu cầu owner.
 - Được deploy; sao lưu DB trước nếu có migration.
 
 ### Plan
-- [ ] Viết `check-no-placeholders.mjs` + đưa vào `npm test`; sửa mọi chỗ còn vi phạm
+- [x] Viết `check-no-placeholders.mjs` + đưa vào `npm test`; sửa mọi chỗ còn vi phạm
 - [ ] e2e toàn bộ + ảnh; review diff; sửa Critical/Major
 - [ ] Deploy PROD theo `docs/release.md`; kiểm PROD
 - [ ] Báo cáo cuối (số liệu, chỗ ẩn, chỗ còn thiếu); `wip/index.md`, `decisions.md`; push
