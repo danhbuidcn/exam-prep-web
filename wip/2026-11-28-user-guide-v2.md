@@ -25,10 +25,20 @@ Owner (2026-11-28, kèm ảnh menu người dùng ở chân sidebar): "Hướng 
 - Được deploy PROD (owner đã cho phép); không migration trừ khi lưu "hữu ích" vào DB (ưu tiên không lưu hoặc localStorage để khỏi migration).
 
 ### Plan
-- [ ] Tham khảo bố cục (curl vài Help Center công khai), ghi nhận xét ngắn vào Kết quả
-- [ ] Mockup: mục menu, trang chủ hướng dẫn, trang bài (mục lục, trong trang này, ảnh có chú thích, callout, FAQ, hữu ích?), tìm kiếm, điện thoại; cập nhật `user-guide.md`; ảnh 390/1440 sáng/tối; các kiểm tra mockup xanh
-- [ ] Viết toàn bộ nội dung + FAQ (vi, en nếu có i18n) theo bản cuối
-- [ ] Script `tools/guide-shots.mjs` sinh ảnh minh hoạ từ bản chạy thật; ảnh vào `public/guide/`
-- [ ] Code: menu, routes `/guide`, `/guide/[slug]`, tìm kiếm, redirect `/account/guide`; test + e2e + ảnh; `npm test`, `tsc`, `lint` xanh
-- [ ] Deploy PROD, kiểm `/login` 200 và `/guide` chuyển về đăng nhập khi chưa có phiên; `wip/index.md`, `decisions.md`; push
+- [x] Tham khảo bố cục (curl vài Help Center công khai), ghi nhận xét ngắn vào Kết quả
+- [x] Mockup: mục menu, trang chủ hướng dẫn, trang bài (mục lục, trong trang này, ảnh có chú thích, callout, FAQ, hữu ích?), tìm kiếm, điện thoại; cập nhật `user-guide.md`; ảnh 390/1440 sáng/tối; các kiểm tra mockup xanh
+- [x] Viết toàn bộ nội dung + FAQ (vi, en nếu có i18n) theo bản cuối
+- [x] Script `tools/guide-shots.mjs` sinh ảnh minh hoạ từ bản chạy thật; ảnh vào `public/guide/`
+- [x] Code: menu, routes `/guide`, `/guide/[slug]`, tìm kiếm, redirect `/account/guide`; test + e2e + ảnh; `npm test`, `tsc`, `lint` xanh
+- [x] Deploy PROD, kiểm `/login` 200 và `/guide` chuyển về đăng nhập khi chưa có phiên; `wip/index.md`, `decisions.md`; push
 ## Kết quả
+
+Xong 2026-12-03, đã deploy PROD (https://exam-prep-one-phi.vercel.app).
+
+- **Bố cục tham khảo** (Duolingo, Stripe, Linear, Notion: chỉ học bố cục, không chép nội dung; `curl` Notion lỗi mạng, Stripe 200): ô tìm kiếm to ở đầu, bắt đầu nhanh đánh số, lưới thẻ chủ đề, mục lục cố định + "Trong trang này", FAQ dạng thu gọn, "hữu ích?", bài trước/tiếp.
+- **Code**: menu người dùng có mục đầu "Hướng dẫn sử dụng" (một chỗ trong `AccountMenuLinks`, dùng chung sidebar + hộp "Thêm" điện thoại) → `/guide`; `/guide` (trang chủ + tìm kiếm không dấu, gạch chân từ khớp), `/guide/<chủ đề>` (16 bài, ảnh sáng/tối nạp lười, callout Mẹo/Lưu ý/Quan trọng, hữu ích? lưu localStorage, cập nhật lần cuối, hỏi Gia sư AI, trước/tiếp, breadcrumb), `/guide/faq` (37 câu, 6 nhóm); `/account/guide[?s=]` chuyển hướng; mục Trợ giúp bỏ khỏi Tài khoản. Vi + en. Dữ liệu: `guide-content.ts`, `guide-more.ts`, `guide-faq.ts`; giao diện `components/guide/`.
+- **Ảnh**: `node tools/guide-shots.mjs` → 22 ảnh `apps/web/public/guide/*.webp` (≤ 150 KB, 17–43 KB), khung đỏ đánh số bằng script.
+- **Kiểm**: vitest web 155 xanh (thêm `guide.test.tsx`: khớp vi/en, ≥ 30 câu, tìm không dấu, ảnh tồn tại ≤ 150 KB, "hữu ích?"), `tsc`, `eslint src` sạch, `check-doc-links` OK; `tools/guide-e2e.mjs` xanh ở 390/768/1440 × sáng/tối (menu đầu, tìm, bài, FAQ, redirect, không tràn ngang, không lỗi console), ảnh ở `docs/reviews/2026-12-03-user-guide/screens/`.
+- **PROD**: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-03-q34.dump` (61 bảng, `pg_dump` qua docker postgres:17), `db push --dry-run` "up to date" (không migration), `deploy.sh` xong; `/login` 200; `/guide`, `/guide/vocab`, `/guide/faq`, `/account/guide` chuyển về `/login?next=...` khi chưa có phiên.
+- **Tự chốt**: (1) mockup demo chỉ thêm mục menu + trang gộp, không dựng 16 trang riêng (web thật có ảnh review thay); (2) "hữu ích?" lưu localStorage, không migration; (3) giữ bài "Đọc, Nghe, Viết, Nói và chấm AI" gộp, Viết/Nói chi tiết ở bài Công cụ; (4) `/guide/<không có>` hiện trang 404 nhưng mã HTTP là 200 (do `loading.tsx` stream trước), như các trang khác; (5) test cũ "mục đầu menu là Thông báo" sửa thành "Hướng dẫn rồi Thông báo".
+- **Còn lại / lưu ý**: lỗi chuyển trang danh sách trên bản production (Q33 Handoff) chưa sửa; danh sách phân trang đã có trên PROD từ Q22 nên deploy này không làm nó tệ hơn, nhưng cũng đưa Q30–Q33 lên PROD cùng lúc. Chưa kiểm `/guide` khi đã đăng nhập trên PROD (không có tài khoản thử PROD; bản local đã kiểm đủ). Chưa build APK/đổi version (chỉ web).
