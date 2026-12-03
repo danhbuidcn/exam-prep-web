@@ -87,7 +87,7 @@
   function page(q, sel) {
     var ph = phone(), list = SECTIONS.filter(function (s) { return hit(s, q); });
     var head = ph ? '<h1 class="sr">Hướng dẫn sử dụng</h1>' : UI.pageTitle('Hướng dẫn sử dụng');
-    var back = '<a class="s1g-back" href="#/account">' + ic('chevl', 18) + '<span>Về Tài khoản</span></a>';
+    var back = '';
     var main;
     if (!list.length) main = '<div id="s1g-empty">' + emptyBox(q) + '</div>';
     else if (ph) {
@@ -100,7 +100,7 @@
         return '<a href="#/guide?s=' + s[0] + (q ? '&q=' + encodeURIComponent(q) : '') + '" data-id="' + s[0] + '"' + (s === cur ? ' aria-current="true"' : '') + '><span class="s1g-ic">' + ic(s[1], 18) + '</span><span>' + esc(s[2]) + '</span></a>';
       }).join('') + '</nav><article class="s1g-art card"><h2>' + esc(cur[2]) + '</h2>' + body(cur) + '</article></div><div id="s1g-empty" hidden></div>';
     }
-    return { active: 'account', sub: true, title: 'Hướng dẫn sử dụng', html: '<div class="page s1g-page">' + (ph ? '' : back) + head + searchBox(q) + main + '</div>' };
+    return { active: 'guide', sub: true, title: 'Hướng dẫn sử dụng', html: '<div class="page s1g-page">' + (ph ? '' : back) + head + searchBox(q) + main + '</div>' };
   }
 
   function route(p, q) {

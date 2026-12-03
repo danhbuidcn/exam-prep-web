@@ -1,45 +1,40 @@
-# Mockup · Hướng dẫn sử dụng (Q17)
+# Mockup · Hướng dẫn sử dụng (Q17, v2 ở Q34)
 
-Phân hệ `s1-guide`: [demo](../demo/index.html#/guide) · code [s1-guide.js](../demo/js/screens/s1-guide.js) + [s1-guide.css](../demo/css/s1-guide.css). Owner (2026-11-28): "khi làm xong tất cả thì tạo 1 trang hướng dẫn sử dụng, vào ở phần Account". Kế tiếp: code web + deploy ở Q18 ([wip](../../../../wip/2026-11-28-user-guide-code.md)).
+Phân hệ `s1-guide`: [demo](../demo/index.html#/guide) · code [s1-guide.js](../demo/js/screens/s1-guide.js) + [s1-guide.css](../demo/css/s1-guide.css). Bản web thật (Q34): `/guide`, `/guide/<chủ đề>`, `/guide/faq` ([wip](../../../../wip/2026-11-28-user-guide-v2.md)).
 
-## Cách vào
+## Cách vào (v2)
 
-- Tài khoản có mục **Trợ giúp → Hướng dẫn sử dụng** (máy tính: thẻ cạnh "Quyền của bạn"; điện thoại: nhóm "Trợ giúp" ở đầu danh sách quyền) → `#/guide`.
-- Nút "Về Tài khoản" (máy tính) hoặc nút ‹ trên thanh trên (điện thoại) quay lại.
+- Mục **Hướng dẫn sử dụng** nằm ĐẦU menu người dùng (trên Thông báo, trước Tài khoản, Cài đặt, Đăng xuất): popover ở chân sidebar (máy tính) và nhóm "Tài khoản" của hộp "Tất cả mục" (điện thoại). Bấm là mở **trang riêng** `/guide`. Không còn nằm trong Tài khoản; `/account/guide` chuyển hướng sang `/guide`.
+- Demo mockup chỉ có trang gộp `#/guide` (mục lục + bài đang chọn) và mục menu mới; trang riêng từng chủ đề, FAQ và ảnh chụp có ở bản web thật (xem ảnh trong [review](../../../reviews/2026-12-03-user-guide/screens)).
 
-## Bố cục
+## Bố cục bản web (học theo Help Center của Duolingo, Notion, Stripe, Linear: chỉ học bố cục)
 
-| Máy | Cách hiện |
+| Trang | Nội dung |
 | --- | --- |
-| Máy tính, tablet ≥ 1024 | Ô tìm, bên trái mục lục 9 mục, bên phải nội dung mục đang chọn (mặc định mục đầu). |
-| Điện thoại, tablet hẹp | Ô tìm rồi danh sách 9 mục dạng gập; bấm mục để mở nội dung ngay dưới. |
+| `/guide` (trang chủ) | Ô tìm kiếm to; "Bắt đầu nhanh" 5 bước đánh số; lưới thẻ 16 chủ đề (icon + mô tả 1 dòng); "Câu hỏi nổi bật" (6 câu) + liên kết xem tất cả. |
+| `/guide/<chủ đề>` | Đường dẫn breadcrumb; tiêu đề; ảnh chụp thật (sáng/tối theo giao diện, nạp lười, có chú thích khung đỏ đánh số); "Các bước" đánh số; "Mẹo và lưu ý" (khối Mẹo / Lưu ý / Quan trọng tách màu); nút mở màn hình thật; "Bài này có hữu ích không?" (lưu trên máy bằng localStorage, không gửi đi); "Cập nhật lần cuối"; "Hỏi Gia sư AI"; "Bài trước / Bài tiếp". |
+| `/guide/faq` | 37 câu hỏi 6 nhóm (Tài khoản và đăng nhập, Học và tiến độ, Chấm AI và giới hạn lượt, Âm thanh và micro, Lỗi thường gặp, Quyền riêng tư), dạng thu gọn. |
 
-Gõ vào ô tìm là lọc ngay (không tải lại): mục không khớp bị ẩn; không mục nào khớp → trạng thái "Không tìm thấy" kèm gợi ý.
+| Máy | Mục lục |
+| --- | --- |
+| Máy tính ≥ 1024 | Mục lục cố định bên trái; từ 1280 thêm "Trong trang này" bên phải. |
+| Điện thoại, tablet hẹp | Mục lục thu gọn thành danh sách "Mục lục" ở đầu trang (tự đóng khi chuyển bài). |
 
-## Nội dung 9 mục (khớp bản đã release)
+Tìm kiếm chạy phía client trên toàn bộ bài và câu hỏi (tiêu đề, nội dung, FAQ), bỏ dấu cũng khớp ("mat khau" khớp "mật khẩu"), gạch chân từ khớp, không có kết quả thì gợi ý từ khác.
 
-1. **Bắt đầu**: khảo sát, band mục tiêu, phút mỗi ngày (15–240), điểm bắt đầu theo band hiện tại.
-2. **Hôm nay và Lộ trình 0 → 7.0**: 364 ngày, xong 1 mục là đạt ngày, chuỗi ngày, vòng XP.
-3. **Đường học theo tầng**: chặng 10 bước (8 học + Ôn tập + Kiểm tra chặng), xong bước mới mở bước sau.
-4. **Từ vựng theo nhóm và gốc từ**: nhóm 6–8 từ, đoạn văn ngữ cảnh, gốc từ, ôn theo ngữ cảnh.
-5. **Phát âm**: bảng 44 âm IPA và 8 chặng.
-6. **Đọc, Nghe, Viết, Nói và chấm AI**: Nhật ký lỗi, 80 lượt chấm/ngày, quyền giọng nói.
-7. **Đề thi thử**.
-8. **Cài đặt và Tài khoản**: tab Học tập, tab AI, đổi mật khẩu, xoá tài khoản.
-9. **Mẹo học hiệu quả**.
+## Nội dung 16 chủ đề (khớp bản đã release, không hứa cái chưa có)
 
-Mỗi mục: 1 câu mở đầu, các bước đánh số, 1 ô "Mẹo" (nếu có), nút đi tới màn thật. Tiếng Việt đơn giản, không chữ kỹ thuật, không hứa tính năng chưa có (không TOEIC, không Tạm dừng học).
+Bắt đầu · Hôm nay và Lộ trình 0 → 7.0 · Đường học theo tầng · Từ vựng · Ngữ pháp · Chính tả · Phát âm · Đọc, Nghe, Viết, Nói và chấm AI · Shadowing · Đề thi thử · Công cụ và Bài mẫu · Nhật ký lỗi · Gia sư AI · Thống kê, XP, chuỗi ngày và Thông báo · Cài đặt và Tài khoản · Mẹo học hiệu quả. Có đủ tiếng Việt và English. Không có TOEIC, không Tạm dừng học.
 
-## Link xem
+## Ảnh minh hoạ
 
-[mục lục](../demo/index.html#/guide) · [Từ vựng](../demo/index.html#/guide?s=vocab) · [Cài đặt và Tài khoản](../demo/index.html#/guide?s=account) · [tìm "mật khẩu"](../demo/index.html#/guide?q=mat%20khau) · [không tìm thấy](../demo/index.html#/guide?q=zzzz). Thêm `?d=mobile|tablet|desktop&t=light|dark`.
+`node tools/guide-shots.mjs` chụp từ bản chạy thật (tài khoản tạm, 1200×750, sáng + tối) vào `apps/web/public/guide/<chủ đề>-light|dark.webp` (≤ 150 KB), kèm khung đỏ đánh số (1 = mục menu đang mở, 2 = tiêu đề hoặc tab). Chạy lại sau khi giao diện đổi. Kiểm bằng `node tools/guide-e2e.mjs`.
 
 ## Đã tự chốt
 
-- Mockup chỉ có "Đường học" ở `#/ielts/plan/road` (Lộ trình theo tuần); web thật dùng `/ielts/plan/map` ở Q18.
-- Tìm không dấu cũng khớp ("mat khau" khớp "mật khẩu").
-- Không có EN ở mockup (theo quyết định 2026-11-19); chỉ dịch tên mục trong Tài khoản. Q18 dịch đủ bằng `t()`.
-- Nội dung nằm trong module để Q18 lấy lại; Q18 chuyển thành file i18n.
+- Mockup tĩnh không dựng đủ 16 trang riêng (tốn mà không thêm thông tin): demo chỉ cập nhật mục menu + trang gộp; bố cục chi tiết được dựng ngay ở web thật và có ảnh review.
+- "Hữu ích?" lưu localStorage (không migration, không gửi dữ liệu).
+- Mục "Đọc, Nghe, Viết, Nói và chấm AI" giữ gộp 1 bài; Viết và Nói chi tiết nằm ở bài Công cụ.
 
 <!-- screens:begin (generated by tools/mockup-screens-doc.mjs) -->
 

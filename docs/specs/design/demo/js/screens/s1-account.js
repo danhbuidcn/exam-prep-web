@@ -597,7 +597,6 @@
     else if (ui.state === 'error') body = UI.error({ title: T('Không tải được tài khoản') });
     else if (ph) {
       body = head + group('Đăng nhập', lrow('mail', 'Email', u.email, { cls: 'static', right: '<span class="s1-lv">' + esc(u.email) + '</span>' }) + lrow('lock', 'Đổi mật khẩu', null, ed('password'))) +
-        group('Trợ giúp', lrow('info', 'Hướng dẫn sử dụng', null, { href: '#/guide' })) +
         group('Quyền của bạn',
           lrow('book', 'Điều khoản sử dụng', null, { href: '#/terms?from=account' }) + lrow('lock', 'Chính sách bảo mật', null, { href: '#/privacy?from=account' }) +
           lrow('mic', VOICE, a.voice ? T('Đã đồng ý') : T('Chưa đồng ý'), { href: '#/settings?tab=ai' })) +
@@ -615,8 +614,7 @@
         row('Chính sách bảo mật', '<a class="btn out" href="#/privacy?from=account">' + T('Xem') + ic('chev', 16) + '</a>') +
         row(VOICE, '<a class="btn out" href="#/settings?tab=ai">' + (a.voice ? T('Đã đồng ý') : T('Chưa đồng ý')) + ic('chev', 16) + '</a>') +
         row('Xoá tài khoản', UI.btn(T('Xoá tài khoản'), { kind: 'dng', icon: 'trash', act: 's1:delask' })));
-      var help = card('info', 'Trợ giúp', row('Hướng dẫn sử dụng', '<a class="btn out" href="#/guide">' + T('Xem') + ic('chev', 16) + '</a>'));
-      body = '<div class="s1-grid">' + pw + '<div class="s1-stack0">' + help + rights + '</div></div>';
+      body = '<div class="s1-grid">' + pw + '<div class="s1-stack0">' + rights + '</div></div>';
     }
     return { active: 'account', sub: true, title: 'Tài khoản', html: '<div class="page s1-page' + (ph ? ' s1-lpage' : '') + '">' + (ph ? '<h1 class="sr">' + T('Tài khoản') + '</h1>' : UI.pageTitle(T('Tài khoản'))) + body + '</div>' };
   }

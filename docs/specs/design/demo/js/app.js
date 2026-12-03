@@ -156,6 +156,7 @@
         }).join('') + '</div>';
       }).join('') +
       '<p class="mgrp">' + t('Tài khoản') + '</p><div class="mgrid">' +
+      '<a class="mtile' + (active === 'guide' ? ' on' : '') + '" href="#/guide"><span class="mic">' + ic('info', 22) + '</span><span>' + t('Hướng dẫn sử dụng') + '</span></a>' +
       '<button type="button" class="mtile" data-act="app:notif" aria-label="' + t('Thông báo') + unreadLabel(NI.unread) + '"><span class="mic mbell">' + ic('bell', 22) + badge(NI.unread) + '</span><span>' + t('Thông báo') + '</span></button>' +
       '<a class="mtile' + (active === 'account' ? ' on' : '') + '" href="#/account"><span class="mic">' + ic('user', 22) + '</span><span>' + t('Tài khoản') + '</span></a>' +
       '<a class="mtile' + (active === 'settings' ? ' on' : '') + '" href="#/settings"><span class="mic">' + ic('gear', 22) + '</span><span>' + t('Cài đặt') + '</span></a>' +
@@ -169,6 +170,7 @@
     var NI = notifInfo();
     var acctMenu = ui.acct
       ? '<div class="acctmenu" role="menu">' +
+        '<a role="menuitem" href="#/guide" class="' + (active === 'guide' ? 'on' : '') + '">' + ic('info', 16) + '<span>' + t('Hướng dẫn sử dụng') + '</span></a>' +
         '<button role="menuitem" type="button" class="nmi" data-act="app:notif" aria-label="' + t('Thông báo') + unreadLabel(NI.unread) + '">' + ic('bell', 16) + '<span>' + t('Thông báo') + '</span>' + badge(NI.unread) + '</button>' +
         '<a role="menuitem" href="#/account" class="' + (active === 'account' ? 'on' : '') + '">' + ic('user', 16) + '<span>' + t('Tài khoản') + '</span></a>' +
         '<a role="menuitem" href="#/settings" class="' + (active === 'settings' ? 'on' : '') + '">' + ic('gear', 16) + '<span>' + t('Cài đặt') + '</span></a>' +
