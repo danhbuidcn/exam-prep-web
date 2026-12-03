@@ -3,7 +3,8 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: Bước 1 xong công cụ; lượt chạy đầy đủ đã chạy (log `docs/reviews/2026-12-03-ui-bugs/crawl.log`, kết quả `crawl.json`). Bước 2 mockup chạy nền (xong khi có file `mockup.done`). Nếu `crawl.json` chưa có: chạy lại lệnh ở Bước 1.
+- Đang ở: Bước 1 xong, kết quả kiểm máy web đã ghi ở mục "Kiểm máy web" trong `ui-bugs/index.md`. Bước tiếp: Bước 2 (mockup). Lượt kiểm mockup có thể đã chạy nền: có file `docs/reviews/2026-12-03-ui-bugs/mockup.done` thì đọc `mockup-ux-audit.txt`, `mockup-touch.json`, `mockup-shell.log`; chưa có thì chạy lại 3 lệnh ở Bước 2.
+- Việc nhỏ cho công cụ: sửa `templateOf` trong `tools/ui-bug-crawl.mjs` để id trong `seeds.txt` khớp đúng route, rồi quét lại các route còn thiếu (`--match`).
 - Bước tiếp: làm ô chưa tick đầu tiên trong Plan. Lỗi ghi vào [ui-bugs](../docs/reviews/2026-12-03-ui-bugs/index.md), mỗi lỗi 1 dòng có mã `B-<khu>-<số>`.
 - Không sửa code trong việc này: chỉ điều tra và ghi lại (owner 2026-12-03: điều tra → ghi → plan → mới sửa).
 - Session sau: đọc mục này, đọc bảng "Tiến độ theo khu" trong Plan, làm tiếp khu chưa tick. Ảnh chụp lưu ở `docs/reviews/2026-12-03-ui-bugs/shots/` (không commit ảnh > 300 KB).
@@ -30,7 +31,8 @@ Trạng thái: 🔄 đang làm
 - [x] 1. Viết `tools/ui-bug-crawl.mjs`: đăng nhập user test, đi mọi route web (route động lấy id thật từ DB), 3 cỡ × 2 màu, chụp ảnh + kiểm máy → `docs/reviews/2026-12-03-ui-bugs/crawl.json`.
   - Lệnh: `set -a; . apps/web/.env.local; set +a; node tools/ui-bug-crawl.mjs` (~30 phút, cần Docker app :3002). Route động chưa có link: thêm id vào `docs/reviews/2026-12-03-ui-bugs/seeds.txt`. Ảnh ở `shots/` (gitignore).
   - Còn thiếu ảnh (phải mở bằng tay ở Bước 3): `/ielts/[skill]/[id]/result`, `/ielts/exam/run/[id]/review`, `/ielts/samples/[slug]`, `/ielts/lessons/[code]`, `/ielts/impromptu/run/[id]` (tạo khi bấm nút).
-- [ ] 2. Chạy kiểm máy mockup: `ux-audit`, `mockup-audit`, `check-shell` → ghi tóm tắt.
+  - Kết quả lượt 1: 366 lượt, tràn ngang 0, HTTP lỗi 0, chữ cắt 43 route, bị che 43 route, khối rỗng 3, lỗi console 3, chậm > 5 s 6 route → `ui-bugs/index.md` mục "Kiểm máy web".
+- [ ] 2. Chạy kiểm máy mockup: `node tools/ux-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-ux-audit.txt`, `node tools/mockup-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-touch.json`, `node tools/check-shell.mjs > docs/reviews/2026-12-03-ui-bugs/mockup-shell.log` → ghi tóm tắt.
 - [ ] 3. Kiểm từng khu (máy + mắt + bấm luồng), tick khu xong và ghi số lỗi:
 
 | Khu | Web route | Mockup | Xong | Số lỗi |

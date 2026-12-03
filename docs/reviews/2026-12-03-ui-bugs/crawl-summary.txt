@@ -1,0 +1,13 @@
+views 366 measure-failed 1
+overflowX: 0 routes · 
+clipped: 43 routes · /ielts/mock-tests×6, /ielts/vocab/root/civ×6, /account×4, /account/guide×2, /guide×2, /guide/faq×2, /guide/start×2, /ielts/dashboard×2, /ielts/dashboard/notifications×2, /ielts/diagnostic×2
+covered: 43 routes · /account×6, /account/guide×6, /guide×6, /guide/faq×6, /guide/start×6, /ielts/dashboard/notifications×6, /ielts/diagnostic×6, /ielts/dictation×6, /ielts/error-log×6, /ielts/exam×6
+empty: 3 routes · /account/guide×6, /guide×6, /guide/faq×6
+errors: 3 routes · /account×3, /ielts/dashboard×1, /ielts/dictation/4442785c-ddf8-59bc-9791-5eb29d398759×1
+bad: 0 routes · 
+offscreen: 7 routes · /ielts/shadowing×6, /ielts/grammar/to-be/1/practice×4, /ielts/feedback/writing/sample×2, /ielts/grammar×2, /ielts/lessons×2, /ielts/mock-tests×2, /ielts/vocab×2
+covered-by top: [('a "Đề thi thử"', 30), ('div "404 This page could not be found."', 24), ('div "0 XP · Cấp 1"', 20), ('svg ""', 18), ('a "Từ vựng"', 16)]
+clipped top: [('span "ui-crawl-e6340fe0-f151-43ac-9695-6316e82" 143/409px (e', 86), ('b "Từ mới: Học hỏi, tài năng và tiến bộ" 185/242px (ellipsis', 6), ('span "ui-crawl-e6340fe0-f151-43ac-9695-6316e82" 149/477px (e', 2), ('span "Động vật & Thiên nhiên · Tâm lý & Hành v" 214/279px (e', 2), ('span "văn minh, lịch sự (cách viết Mỹ)" 181/214px (ellipsis)', 2), ('span "Động vật & Thiên nhiên · Tâm lý & Hành v" 202/279px (e', 2)]
+errors: ["A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't", 'Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_RESET', 'Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING', 'goto: page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to "http://localhost:3002/ielts/dashboard"', 'pageerror: Switched to client rendering because the server rendering errored:\n\nModule [project]/apps/web/src/a']
+slow>5s: [('/account', 'desktop'), ('/account', 'mobile'), ('/account', 'tablet'), ('/account/guide', 'desktop'), ('/account/guide', 'mobile'), ('/account/guide', 'tablet'), ('/guide/faq', 'mobile'), ('/guide/faq', 'tablet'), ('/guide/start', 'tablet'), ('/ielts/dashboard', 'mobile'), ('/ielts/dashboard', 'tablet'), ('/ielts/dashboard/notifications', 'mobile')]
+redirected: [('/account/guide', '/guide'), ('/ielts/plan/map', '/ielts/plan'), ('/ielts/plan/road', '/ielts/plan/week'), ('/onboarding', '/ielts/plan')]
