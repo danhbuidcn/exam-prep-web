@@ -1,0 +1,11 @@
+# Concrete paths for dynamic routes the crawl cannot reach by links (ids from local DB). One per line.
+/ielts/dictation/93ccdb8b-c9c2-5a19-a07b-416309cf7e91
+/ielts/shadowing/93ccdb8b-c9c2-5a19-a07b-416309cf7e91
+/ielts/grammar/to-be
+/ielts/vocab/root/civ
+/ielts/vocab/word/family
+/ielts/plan/milestone/1
+/ielts/speaking/389f1f2f-b7e9-5379-af14-ac97a3e70baf
+/ielts/writing/d35a27b4-ae55-513e-942a-0ba81d2e5819
+/ielts/exam/run/6b7731ae-691d-496a-b20d-31f171a6727a
+/ielts/exam/run/efda6ebf-1f3f-4175-8f7d-f78e21ce5dee
