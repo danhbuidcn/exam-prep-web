@@ -10,7 +10,6 @@ const heading = "text-xs font-semibold uppercase tracking-wider text-muted-foreg
 
 /** "Hôm nay" right column from 1024px: streak, this week, progress through the four tiers. Below 1024px the page keeps one column. */
 export function DaySide({ plan, locale }: { plan: RoadTodayPlan; locale: Locale }) {
-  const kept = plan.reached || plan.allDone;
   return (
     <aside aria-label={t(locale, "day.sideLabel")} data-testid="day-side" className="hidden lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-4">
       <section className={cn(card, "flex flex-col gap-3 p-5")}>
@@ -20,7 +19,7 @@ export function DaySide({ plan, locale }: { plan: RoadTodayPlan; locale: Locale 
           <b className="text-[32px] font-semibold leading-9 tabular-nums">{plan.streak}</b>
           <span>{t(locale, "day.streakUnit")}</span>
         </div>
-        <p className="text-[13px] text-muted-foreground">{t(locale, kept ? "day.reached" : "day.streakKeep")}</p>
+        <p className="text-[13px] text-muted-foreground">{plan.reached ? t(locale, "day.reached") : fill(t(locale, "day.streakKeepN"), { n: plan.pace.minimum })}</p>
       </section>
 
       <section className={cn(card, "flex flex-col gap-3 p-5")}>

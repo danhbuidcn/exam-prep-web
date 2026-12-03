@@ -149,8 +149,8 @@ export function UnitPicker({ map, unit, onPick, locale }: { map: RoadMapData; un
                   .map((u) => (
                     <li key={u.unit}>
                       <button type="button" className={cn("upk-i", `st-${u.state === "skipped" ? "past" : u.state}`, u.unit === unit && "on")} onClick={() => onPick(u.unit)} data-unit={u.unit}>
-                        <span className={cn("upk-d", tierClass(u.tier))}>
-                          {u.state === "past" ? <Check className="size-3.5" aria-hidden /> : u.state === "skipped" ? <SkipForward className="size-3.5" aria-hidden /> : u.state === "current" ? <Star className="size-3.5" aria-hidden /> : <Lock className="size-3.5" aria-hidden />}
+                        <span className={cn("upk-d", tierClass(u.tier), u.mastered && "mst")}>
+                          {u.mastered ? <Award className="size-3.5" aria-hidden /> : u.state === "past" ? <Check className="size-3.5" aria-hidden /> : u.state === "skipped" ? <SkipForward className="size-3.5" aria-hidden /> : u.state === "current" ? <Star className="size-3.5" aria-hidden /> : <Lock className="size-3.5" aria-hidden />}
                         </span>
                         <span className="upk-t">
                           <b>{fill(t(locale, "map.unitRow"), { n: u.unit, topic: topicName(locale, u) })}</b>

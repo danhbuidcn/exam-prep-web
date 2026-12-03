@@ -426,3 +426,10 @@
 .r7-nx small { color:var(--muted-foreground); font-size:12px; }
 .road .r7-tc .btn.wide { width:100%; }
 .road .road-un.skip .road-un-c { opacity:.55; }
+
+/* Q35: unit exam entry and the "passed by exam" colour (distinct from "learned") */
+.road .r7-exb { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; padding:8px 4px 0; }
+.road .r7-exb small { color:var(--muted-foreground); font-size:12px; line-height:16px; }
+.road .r7-mst { display:flex; align-items:center; gap:6px; padding:8px 4px 0; color:var(--primary); font-size:13px; font-weight:600; }
+.road .road-un.mst .road-un-c, .road .upk-d.mst { background:var(--exam); color:var(--exam-foreground); box-shadow:0 8px 0 color-mix(in srgb,var(--exam) 58%,var(--shade)); }
+.road .upk-d.mst { box-shadow:none; }

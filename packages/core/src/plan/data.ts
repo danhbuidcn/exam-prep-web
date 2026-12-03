@@ -32,6 +32,8 @@ export type PlanProfile = {
   roadStartUnit: number | null;
   /** First day of the 0 → 7.0 road (Q11), set once the survey band is known. */
   roadStartDay: number | null;
+  /** Months the learner wants to finish the road in: 12, 9 or 6 (Q35). */
+  roadPace: number;
 };
 
 export async function readPlanProfile({ db, userId }: UserContext): Promise<PlanProfile> {
@@ -59,6 +61,7 @@ export async function readPlanProfile({ db, userId }: UserContext): Promise<Plan
     onboardedAt: p.data!.onboarded_at,
     roadStartUnit: row.road_start_unit ?? null,
     roadStartDay: row.road_start_day ?? null,
+    roadPace: row.road_pace ?? 12,
   };
 }
 

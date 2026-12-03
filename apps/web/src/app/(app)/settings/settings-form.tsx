@@ -190,6 +190,11 @@ export function SettingsForm({
           <SettingRow label={tr("daysPerWeek")} error={err("days_per_week")}>
             {text("days_per_week", tr("daysPerWeek"), { type: "number", min: 3, max: 7, step: 1, inputMode: "numeric" })}
           </SettingRow>
+          <SettingRow label={tr("pace.row")}>
+            <Link href="/ielts/plan/pace?from=account" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary" data-testid="settings-pace">
+              {tr("pace.rowHint")}
+            </Link>
+          </SettingRow>
           <SettingRow label={tr("timezone")}>
             <Picker label={tr("timezone")} className="w-[200px]" value={draft.timezone} options={timezoneOptions(tr, draft.timezone)} onChange={(v) => set({ timezone: v })} />
           </SettingRow>

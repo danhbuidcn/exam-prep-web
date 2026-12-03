@@ -1,5 +1,6 @@
 "use client";
 
+import { PaceOptions } from "@/components/road/pace-options";
 import { useState, useTransition } from "react";
 import { initialDraft, planFor, STEP_COUNT, stepIsValid, toAnswers, validationMessages, type Draft } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ const TARGET_BANDS = [5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0];
 const BAND_CHOICES = Array.from({ length: 17 }, (_, i) => 1 + i * 0.5);
 const DIFFICULTIES = ["writing", "speaking", "listening", "reading", "time", "vocab"] as const;
 const MINUTES = [15, 30, 60, 120];
+const ROAD_PACES = [12, 9, 6] as const;
 const SKILLS = [
   ["listening", 0.5],
   ["reading", 0.5],
@@ -161,10 +163,17 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
   } else if (step === 8) {
     title = tr("obQ8");
     body = (
-      <div className={grid} role="radiogroup">
-        {MINUTES.map((m) => (
-          <Option key={m} on={d.minutes_per_day === m} label={fill(tr(m === 120 ? "obMinutesMore" : "obMinutes"), { n: m })} onClick={() => set({ minutes_per_day: m })} />
-        ))}
+      <div className="space-y-6">
+        <div className={grid} role="radiogroup">
+          {MINUTES.map((m) => (
+            <Option key={m} on={d.minutes_per_day === m} label={fill(tr(m === 120 ? "obMinutesMore" : "obMinutes"), { n: m })} onClick={() => set({ minutes_per_day: m })} />
+          ))}
+        </div>
+        <div className="space-y-2">
+          <p className="font-medium">{tr("pace.surveyTitle")}</p>
+          <p className="text-sm text-muted-foreground">{tr("pace.surveySub")}</p>
+          <PaceOptions locale={locale} value={d.road_pace} onChange={(road_pace) => set({ road_pace })} options={ROAD_PACES.map((pace) => ({ pace }))} />
+        </div>
       </div>
     );
   } else if (step === 9) {

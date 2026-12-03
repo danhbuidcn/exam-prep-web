@@ -1,6 +1,6 @@
 // Q11: the 0 -> 7.0 road by day. Pure functions over content/road/curriculum.json and the set of finished item keys.
 import curriculumJson from "../../../../content/road/curriculum.json";
-import { dayNumber } from "../progress/streak";
+import { paceStatus, qualifyingDays, type PaceStatus, type RoadPace } from "./pace";
 import { streakOf } from "./progress";
 
 export type DayItemKind =
@@ -52,17 +52,10 @@ export function requiredDone(day: CurriculumDay, doneOn: DoneOn): boolean {
   return day.items.every((item, i) => !item.required || doneOn.has(dayItemKey(day.day, i)));
 }
 
-/** A day is passed once its required items are done and the last of them was finished before today: the next day never opens early. */
-export function dayPassed(day: CurriculumDay, doneOn: DoneOn, today: string): boolean {
-  if (!requiredDone(day, doneOn)) return false;
-  const dates = day.items.map((_, i) => doneOn.get(dayItemKey(day.day, i))).filter((d): d is string => d != null);
-  return dates.every((d) => dayNumber(d) < dayNumber(today));
-}
-
-/** First day from `startDay` that is not passed; `ROAD_TOTAL_DAYS + 1` once the whole road is. */
-export function currentDay(startDay: number, doneOn: DoneOn, today: string): number {
+/** First day from `startDay` whose required items are not all done (Q35: the next day opens at once); `ROAD_TOTAL_DAYS + 1` once the whole road is. */
+export function currentDay(startDay: number, doneOn: DoneOn): number {
   let day = Math.max(1, startDay);
-  while (day <= ROAD_TOTAL_DAYS && dayPassed(dayOf(day)!, doneOn, today)) day += 1;
+  while (day <= ROAD_TOTAL_DAYS && requiredDone(dayOf(day)!, doneOn)) day += 1;
   return day;
 }
 
@@ -91,8 +84,10 @@ export type TodayPlan = {
   minutes: number;
   /** Index of the first item not done, -1 when all are. */
   next: number;
-  /** Required items done: "Đã đạt hôm nay". */
+  /** Steps finished today reach the pace minimum: "Đã đạt hôm nay". */
   reached: boolean;
+  /** Pace, target of the day and standing against the plan (Q35). */
+  pace: PaceStatus;
   allDone: boolean;
   /** `check` for check days, `review` for days made only of review. */
   tag: "check" | "review" | null;
@@ -113,17 +108,40 @@ export function dotOf(day: number, current: number, startDay: number, reached: b
   return "later";
 }
 
-export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: string; doneDays: ReadonlySet<string> }): TodayPlan {
-  const { startDay, doneOn, today, doneDays } = input;
-  const day = currentDay(startDay, doneOn, today);
-  const streak = streakOf(doneDays, today);
+/** Local day each day of the road was finished on (the day its last item was done), for days whose required items are done. */
+export function finishedDays(doneOn: DoneOn, startDay: number): Map<number, string> {
+  const out = new Map<number, string>();
+  for (let day = Math.max(1, startDay); day <= ROAD_TOTAL_DAYS; day++) {
+    const spec = dayOf(day)!;
+    if (!requiredDone(spec, doneOn)) continue;
+    const dates = spec.items.map((_, i) => doneOn.get(dayItemKey(day, i))).filter((d): d is string => d != null);
+    out.set(day, dates.sort().at(-1) ?? "");
+  }
+  return out;
+}
+
+/** First local day with any finished work: study day 1. */
+export const firstWorkDay = (doneOn: DoneOn): string | null => [...doneOn.values()].sort()[0] ?? null;
+
+/** Pace, standing against the plan and the days that keep the streak (finished at least the pace minimum of steps), all from one pass over the progress. */
+export function paceOf(input: { pace: RoadPace; startDay: number; doneOn: DoneOn; today: string }) {
+  const finished = finishedDays(input.doneOn, input.startDay);
+  const first = firstWorkDay(input.doneOn);
+  return { status: paceStatus({ pace: input.pace, startDay: input.startDay, finished, first, today: input.today }), streakDays: qualifyingDays(input.pace, finished, first) };
+}
+
+export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: string; pace: RoadPace }): TodayPlan {
+  const { startDay, doneOn, today } = input;
+  const day = currentDay(startDay, doneOn);
+  const { status: pace, streakDays } = paceOf({ pace: input.pace, startDay, doneOn, today });
+  const streak = streakOf(streakDays, today);
   const spec = dayOf(day);
   const base = Math.floor((Math.min(day, ROAD_TOTAL_DAYS) - 1) / 7) * 7 + 1;
-  const reached = spec ? requiredDone(spec, doneOn) : true;
+  const reached = spec ? pace.reached : true;
   const week = Array.from({ length: 7 }, (_, i) => base + i)
     .filter((d) => d <= ROAD_TOTAL_DAYS)
     .map((d) => ({ day: d, dot: dotOf(d, day, startDay, reached) }));
-  if (!spec) return { day, total: ROAD_TOTAL_DAYS, finished: true, tier: null, unit: null, title: null, goal: null, items: [], minutes: 0, next: -1, reached: true, allDone: true, tag: null, startDay, streak, week };
+  if (!spec) return { day, total: ROAD_TOTAL_DAYS, finished: true, tier: null, unit: null, title: null, goal: null, items: [], minutes: 0, next: -1, reached: true, allDone: true, tag: null, startDay, streak, week, pace };
   const items: DayItemView[] = spec.items.map((item, i) => ({
     key: dayItemKey(day, i), kind: item.kind, ref: item.ref, title: item.title_vi, minutes: item.minutes, required: item.required, done: doneOn.has(dayItemKey(day, i)), href: null,
   }));
@@ -134,6 +152,7 @@ export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: stri
     next: items.findIndex((i) => !i.done),
     reached,
     allDone: items.every((i) => i.done),
+    pace,
     tag: kinds.some((k) => CHECKS.has(k)) ? "check" : kinds.every((k) => REVIEWS.has(k)) ? "review" : null,
     startDay, streak, week,
   };
@@ -155,9 +174,9 @@ export type RoadWeek = {
 export type RoadDays = { current: number; total: number; startDay: number; tier: DayTier | null; unit: number | null; weeks: RoadWeek[] };
 
 /** The 52 weeks with the state of each day; weeks wholly before the start day are left out (the screen says they were skipped). */
-export function roadDays(input: { startDay: number; doneOn: DoneOn; today: string }): RoadDays {
-  const { startDay, doneOn, today } = input;
-  const current = currentDay(startDay, doneOn, today);
+export function roadDays(input: { startDay: number; doneOn: DoneOn }): RoadDays {
+  const { startDay, doneOn } = input;
+  const current = currentDay(startDay, doneOn);
   const spec = dayOf(current);
   const weeks: RoadWeek[] = [];
   for (let week = 1; week <= Math.ceil(ROAD_TOTAL_DAYS / 7); week++) {

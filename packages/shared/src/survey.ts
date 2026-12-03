@@ -17,6 +17,7 @@ export function makeSurveySchema(today: string) {
       .refine((d) => d >= today, "errExamDatePast")
       .nullable(),
     minutes_per_day: z.number().int().min(15, "errMinutesRange").max(240, "errMinutesRange"),
+    road_pace: z.union([z.literal(12), z.literal(9), z.literal(6)]).optional(),
     reminder_time: reminderTime,
   });
 }

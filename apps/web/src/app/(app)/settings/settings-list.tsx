@@ -186,6 +186,7 @@ export function SettingsList({
       <ListGroup label={tr("settingsStudy")}>
         {editRow("minutes_per_day", ClockIcon, tr("minutesPerDay"), tr("minutesValue").replace("{n}", saved.minutes_per_day))}
         {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}
+        <ListRow icon={TargetIcon} label={tr("pace.row")} hint={tr("pace.rowHint")} href="/ielts/plan/pace?from=account" />
         {pickRow("timezone", GlobeIcon, tr("timezone"))}
         {editRow("reminder_time", BellIcon, tr("reminderTime"), saved.reminder_time || tr("notSet"))}
       </ListGroup>

@@ -22,7 +22,7 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
       setResult(res.result);
       setState("done");
       try {
-        const note: DayJust = { day: res.result.day, key: res.result.key, allDone: res.result.allDone };
+        const note: DayJust = { day: res.result.day, key: res.result.key, allDone: res.result.dayDone };
         sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify(note));
       } catch {
         /* the map just shows no toast */
@@ -38,7 +38,7 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const line = result ? fill(t(locale, result.allDone ? "day.finish.all" : result.reached ? "day.finish.reached" : "day.finish.saved"), { n: result.streak }) : null;
+  const line = result ? fill(t(locale, result.dayDone ? "day.finish.all" : result.reached ? "day.finish.reached" : "day.finish.saved"), { n: result.streak }) : null;
   return (
     <div className="flex flex-col items-center gap-3 text-center" data-testid="road-finish" aria-live="polite">
       {state === "saving" && (

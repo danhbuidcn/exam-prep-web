@@ -6,6 +6,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { DaySide } from "./day-side";
+import { PaceCard } from "./pace-card";
 import { RoadWeeks } from "./road-weeks";
 
 export function DayTabs({ active, locale }: { active: "today" | "road"; locale: Locale }) {
@@ -84,6 +85,7 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
         </h1>
         {tag && <span className={cn(chip, plan.tag === "check" ? "bg-warning/18 text-warning" : "bg-muted text-muted-foreground")}>{t(locale, tag)}</span>}
       </header>
+      <PaceCard pace={plan.pace} day={plan.day} last={plan.total} locale={locale} />
       {plan.goal && <p className="max-w-[760px] text-[15px] leading-6">{plan.goal}</p>}
       <Why plan={plan} locale={locale} />
       <ul className="flex flex-col gap-2">
@@ -98,13 +100,13 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
         ))}
       </ul>
       <p className="-mt-1 text-[13px] text-muted-foreground">{fill(t(locale, "day.totals"), { n: plan.items.length, m: plan.minutes })}</p>
-      {(plan.reached || plan.allDone) && (
+      {plan.reached && (
         <div className="flex items-center gap-3" data-testid="day-reached">
           <span className="flex size-11 flex-none items-center justify-center rounded-full bg-success/14 text-success">
             <Check className="size-6" aria-hidden />
           </span>
           <div className="flex flex-col">
-            <b>{t(locale, plan.allDone ? "day.allDone" : "day.reached")}</b>
+            <b>{t(locale, "day.reached")}</b>
             <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground">
               <Flame className="size-3.5" aria-hidden />
               {fill(t(locale, "day.streak"), { n: plan.streak })}
@@ -113,9 +115,9 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
         </div>
       )}
       {next?.href && (
-        <Link href={next.href} className={cn(plan.reached ? btnOutline : btnPrimary, "h-14 w-full text-base")} data-testid="day-go">
-          {!plan.reached && <Play className="size-[18px]" aria-hidden />}
-          {t(locale, plan.reached ? "day.more" : started ? "day.continue" : "day.start")}
+        <Link href={next.href} className={cn(btnPrimary, "h-14 w-full text-base")} data-testid="day-go">
+          <Play className="size-[18px]" aria-hidden />
+          {plan.reached ? fill(t(locale, "day.continueStep"), { n: plan.day }) : t(locale, started ? "day.continue" : "day.start")}
         </Link>
       )}
       <div className="flex items-center justify-between gap-3 border-t pt-2 lg:hidden" aria-label={t(locale, "day.week")}>

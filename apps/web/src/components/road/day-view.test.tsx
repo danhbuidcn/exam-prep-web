@@ -11,7 +11,7 @@ const item = (n: number, over: Partial<TodayView["items"][number]> = {}) => ({
   key: `d37i${n}`, kind: "grammar" as const, ref: "grammar:a1a2/to-be#1", title: `Mục ${n}`, minutes: 10, required: n === 1, done: false, href: `/ielts/grammar?from=road&node=d37i${n}`, ...over,
 });
 const plan = (over: Partial<TodayView> = {}): TodayView => ({
-  day: 37, total: 364, finished: false, tier: "foundation", unit: 4, title: "Ngữ pháp", goal: "x", items: [item(1), item(2), item(3)], minutes: 30, next: 0, reached: false, allDone: false, tag: null,
+  day: 37, total: 364, finished: false, tier: "foundation", unit: 4, title: "Ngữ pháp", goal: "x", items: [item(1), item(2), item(3)], minutes: 30, next: 0, reached: false, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" },
   startDay: 1, streak: 3, week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })), surveyed: true, band: null, ...over,
 });
 
@@ -26,18 +26,32 @@ describe("TodayScreen", () => {
     expect(screen.queryByTestId("day-reached")).toBeNull();
   });
 
-  it("says continue once an item is done, and goal met when required items are done", () => {
+  it("says continue once an item is done, and goal met with a button to the next step when today's target is reached", () => {
     const { rerender } = render(<TodayScreen plan={plan({ items: [item(1, { done: true }), item(2), item(3)], next: 1 })} locale="vi" />);
     expect(screen.getByTestId("day-go").textContent).toBe("Làm tiếp");
-    rerender(<TodayScreen plan={plan({ items: [item(1, { done: true }), item(2), item(3)], next: 1, reached: true })} locale="vi" />);
+    rerender(<TodayScreen plan={plan({ items: [item(1), item(2), item(3)], next: 0, reached: true, pace: { ...plan().pace, reached: true, doneToday: 1 } })} locale="vi" />);
     expect(screen.getByTestId("day-reached").textContent).toContain("Đã đạt hôm nay");
-    expect(screen.getByTestId("day-go").textContent).toBe("Làm thêm");
+    expect(screen.getByTestId("day-go").textContent).toBe("Học tiếp Bước 37");
   });
 
-  it("has no button when every item is done", () => {
+  it("shows today's goal by pace, the standing against the plan and the expected finish", () => {
+    const six = { pace: 6 as const, studyDay: 40, kind: "ahead" as const, days: 3, minimum: 2, target: 2, doneToday: 1, reached: false, finishOn: "2027-04-30" };
+    const { rerender } = render(<TodayScreen plan={plan({ pace: six })} locale="vi" />);
+    expect(screen.getByTestId("pace-goal").textContent).toBe("Hôm nay: Bước 37 → 38 (2 bước)");
+    expect(screen.getByTestId("pace-card").textContent).toContain("Tối thiểu 2 bước để giữ chuỗi · còn 1");
+    expect(screen.getByTestId("pace-chip").textContent).toBe("Đi trước 3 ngày");
+    expect(screen.getByTestId("pace-card").textContent).toContain("Dự kiến xong 30/04/2027");
+    rerender(<TodayScreen plan={plan({ pace: { ...six, kind: "behind", days: -2 } })} locale="vi" />);
+    expect(screen.getByTestId("pace-chip").textContent).toBe("Chậm 2 ngày");
+    expect(screen.getByTestId("pace-chip").getAttribute("href")).toBe("/ielts/plan/pace");
+    rerender(<TodayScreen plan={plan()} locale="en" />);
+    expect(screen.getByTestId("pace-goal").textContent).toBe("Today: Step 37 (1 step)");
+    expect(screen.getByTestId("pace-chip").textContent).toBe("On track");
+  });
+
+  it("has no button when no item is left", () => {
     render(<TodayScreen plan={plan({ items: [item(1, { done: true })], next: -1, reached: true, allDone: true })} locale="en" />);
     expect(screen.queryByTestId("day-go")).toBeNull();
-    expect(screen.getByTestId("day-reached").textContent).toContain("Today is done");
   });
 
   it("explains the start day and the missing survey", () => {
@@ -68,7 +82,7 @@ describe("TodayScreen", () => {
   it("shows the day goal and asks for one required item while the streak is not kept", () => {
     render(<TodayScreen plan={plan({ goal: "Đọc đúng 's" })} locale="vi" />);
     expect(screen.getByText("Đọc đúng 's")).toBeTruthy();
-    expect(screen.getByTestId("day-side").textContent).toContain("Xong 1 mục bắt buộc");
+    expect(screen.getByTestId("day-side").textContent).toContain("Xong 1 bước để giữ chuỗi");
   });
 
   it("ends with the finished card", () => {

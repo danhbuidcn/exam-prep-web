@@ -15,6 +15,8 @@ export type Draft = {
   exam_date: string;
   no_exam_date: boolean;
   minutes_per_day: number;
+  /** Months to finish the road in (Q35). */
+  road_pace: 12 | 9 | 6;
   reminder_time: string;
 };
 
@@ -32,6 +34,7 @@ export function initialDraft(displayName: string): Draft {
     exam_date: "",
     no_exam_date: false,
     minutes_per_day: 120,
+    road_pace: 12,
     reminder_time: "20:00",
   };
 }
@@ -62,6 +65,7 @@ export function toAnswers(d: Draft) {
     difficulties: d.difficulties,
     exam_date: d.no_exam_date || d.exam_date === "" ? null : d.exam_date,
     minutes_per_day: d.minutes_per_day,
+    road_pace: d.road_pace,
     reminder_time: d.reminder_time,
   };
 }

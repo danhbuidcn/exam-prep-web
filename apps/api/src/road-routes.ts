@@ -1,6 +1,6 @@
 // F11: the learning road and its milestone checks. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
-import { isDayItemKey, markDayItemDone, markRoadItemDone, readRoadDays, readRoadMap, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic } from "@exam-prep/core";
+import { finishUnitExam, isDayItemKey, markDayItemDone, markRoadItemDone, readPaceChoices, readRoadDays, readRoadMap, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic, startUnitExam } from "@exam-prep/core";
 import type { Env } from "./auth";
 import { ApiError } from "./errors";
 
@@ -16,6 +16,7 @@ function milestoneOf(value: string): number {
 export function mountRoad(app: Hono<Env>) {
   // Q11: the 0 -> 7.0 road by day.
   app.get("/ielts/road/today", async (c) => c.json(await readRoadToday(c.get("user"))));
+  app.get("/ielts/road/pace", async (c) => c.json(await readPaceChoices(c.get("user"))));
   app.get("/ielts/road/days", async (c) => c.json(await readRoadDays(c.get("user"))));
   // Q20b: the map (F11) draws one unit's days at a time: ?unit=1..36 (default: the current unit).
   app.get("/ielts/road/map", async (c) => {
@@ -23,6 +24,18 @@ export function mountRoad(app: Hono<Env>) {
     const unit = raw == null ? null : Number(raw);
     if (unit != null && (!Number.isInteger(unit) || unit < 1 || unit > 36)) throw new ApiError("validation_error", "Unit must be a whole number from 1 to 36");
     return c.json(await readRoadMap(c.get("user"), unit));
+  });
+
+  // Q35: "Thi vượt chặng": start (fresh questions for the unit being learned), then grade the picks once.
+  app.post("/ielts/road/exam", async (c) => {
+    const { unit } = (await c.req.json().catch(() => ({}))) as { unit?: unknown };
+    if (typeof unit !== "number" || !Number.isInteger(unit) || unit < 1 || unit > 36) throw new ApiError("validation_error", "Unit must be a whole number from 1 to 36");
+    return c.json(await startUnitExam(c.get("user"), unit));
+  });
+  app.post("/ielts/road/exam/:id/finish", async (c) => {
+    const { picks } = (await c.req.json().catch(() => ({}))) as { picks?: unknown };
+    if (!Array.isArray(picks) || picks.length > 40 || picks.some((p) => p !== null && !Number.isInteger(p))) throw new ApiError("validation_error", "Picks must be a list of option numbers");
+    return c.json(await finishUnitExam(c.get("user"), c.req.param("id"), picks as (number | null)[]));
   });
 
   app.get("/ielts/road", async (c) => c.json(await readRoad(c.get("user"))));

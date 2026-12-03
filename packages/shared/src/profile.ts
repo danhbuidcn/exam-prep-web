@@ -60,6 +60,7 @@ export function makeProfileUpdateSchema(today: string) {
       .max(240, "errMinutesRange")
       .optional(),
     days_per_week: z.number().int().min(3, "errDaysRange").max(7, "errDaysRange").optional(),
+    road_pace: z.union([z.literal(12), z.literal(9), z.literal(6)]).optional(),
     timezone: z.string().optional(),
     reminder_time: reminderTime.nullable().optional(),
     locale: z.enum(["vi", "en"]).optional(),

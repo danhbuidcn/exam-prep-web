@@ -6,7 +6,8 @@ import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../user-context";
 import { MAIN_QUESTION_TYPES } from "./curriculum";
 import { roadMap, type RoadMapData } from "./day-map";
-import { curriculum, currentDay, dayItemKey, parseDayItemKey, roadDays, startDayForBand, todayPlan, type DoneOn, type RoadDays, type TodayPlan } from "./days";
+import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, type DoneOn, type RoadDays, type TodayPlan } from "./days";
+import { DEFAULT_PACE, ROAD_PACES, isRoadPace, paceRate, type PaceStatus, type RoadPace } from "./pace";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./hrefs";
 
 function check<T>(result: { data: T | null; error: unknown }): T {
@@ -14,9 +15,9 @@ function check<T>(result: { data: T | null; error: unknown }): T {
   return result.data as T;
 }
 
-type DayState = { startDay: number; today: string; doneOn: DoneOn; doneDays: Set<string>; band: number | null; timezone: string; module: "academic" | "general"; surveyed: boolean };
+export type DayState = { startDay: number; today: string; doneOn: DoneOn; pace: RoadPace; mastered: Set<number>; band: number | null; timezone: string; module: "academic" | "general"; surveyed: boolean };
 
-async function loadDays(ctx: UserContext): Promise<DayState> {
+export async function loadDays(ctx: UserContext): Promise<DayState> {
   const profile = await readPlanProfile(ctx);
   const rows = check<{ item_key: string; done_at: string }[]>(
     (await ctx.db.from("road_item_progress").select("item_key, done_at").eq("program", "ielts").like("item_key", "d%")) as never,
@@ -33,13 +34,27 @@ async function loadDays(ctx: UserContext): Promise<DayState> {
       if (row) doneOn.set(dayItemKey(day.day, i), localDay(new Date(row.created_at), profile.timezone));
     });
   }
+  // A passed "Thi vượt chặng" counts every item of that unit as done on the day it was passed.
+  const exams = check<{ unit: number; finished_at: string }[]>(
+    (await ctx.db.from("road_unit_exams").select("unit, finished_at").eq("program", "ielts").eq("passed", true)) as never,
+  );
+  const mastered = new Set(exams.map((e) => e.unit));
+  for (const exam of exams) {
+    const unit = curriculum.units[exam.unit - 1];
+    for (let day = unit.first_day; day <= unit.last_day; day++) {
+      curriculum.days[day - 1].items.forEach((_, i) => {
+        const key = dayItemKey(day, i);
+        if (!doneOn.has(key)) doneOn.set(key, localDay(new Date(exam.finished_at), profile.timezone));
+      });
+    }
+  }
   let startDay = profile.roadStartDay;
   // The survey band decides the first day once; it is kept so the road does not jump when the survey changes later.
   if (!startDay) {
     startDay = startDayForBand(profile.currentBand);
     if (profile.currentBand != null) check(await ctx.db.from("ielts_profiles").update({ road_start_day: startDay }).eq("user_id", ctx.userId).select("user_id"));
   }
-  return { startDay, today: localDay(new Date(), profile.timezone), doneOn, doneDays: new Set(doneOn.values()), band: profile.currentBand, timezone: profile.timezone, module: profile.module, surveyed: profile.currentBand != null };
+  return { startDay, today: localDay(new Date(), profile.timezone), doneOn, pace: isRoadPace(profile.roadPace) ? profile.roadPace : DEFAULT_PACE, mastered, band: profile.currentBand, timezone: profile.timezone, module: profile.module, surveyed: profile.currentBand != null };
 }
 
 /** Where each kind of day item goes; reading, listening, writing, speaking, dictation and checks pick a test like the weekly plan does. */
@@ -95,22 +110,38 @@ export type TodayView = TodayPlan & { surveyed: boolean; band: number | null };
 
 export async function readRoadToday(ctx: UserContext): Promise<TodayView> {
   const state = await loadDays(ctx);
-  const plan = todayPlan({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, doneDays: state.doneDays });
+  const plan = todayPlan({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace });
   return { ...(await withHrefs(ctx, plan, state)), surveyed: state.surveyed, band: state.band };
 }
 
 export async function readRoadDays(ctx: UserContext): Promise<RoadDays> {
   const state = await loadDays(ctx);
-  return roadDays({ startDay: state.startDay, doneOn: state.doneOn, today: state.today });
+  return roadDays({ startDay: state.startDay, doneOn: state.doneOn });
 }
 
 /** Q20b: the road map; `unit` picks the unit whose days are drawn (default: the current one). */
 export async function readRoadMap(ctx: UserContext, unit: number | null): Promise<RoadMapData> {
   const state = await loadDays(ctx);
-  return roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, doneDays: state.doneDays, unit });
+  return roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace, mastered: state.mastered, unit });
 }
 
-export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number };
+export type PaceChoice = { pace: RoadPace; /** Expected finish date `YYYY-MM-DD` if the learner picks this pace now. */ finishOn: string; /** Study hours a day once the pace is steady. */ hours: number; status: PaceStatus };
+export type PaceChoices = { current: RoadPace; choices: PaceChoice[] };
+
+/** Q35: the three paces side by side for the "Tốc độ học" screen. */
+export async function readPaceChoices(ctx: UserContext): Promise<PaceChoices> {
+  const state = await loadDays(ctx);
+  const minutesPerDay = curriculum.days.reduce((sum, d) => sum + d.items.reduce((m, i) => m + i.minutes, 0), 0) / curriculum.days.length;
+  return {
+    current: state.pace,
+    choices: ROAD_PACES.map((pace) => {
+      const status = paceOf({ pace, startDay: state.startDay, doneOn: state.doneOn, today: state.today }).status;
+      return { pace, finishOn: status.finishOn, hours: Math.round(((minutesPerDay * paceRate(pace, 100)) / 60) * 10) / 10, status };
+    }),
+  };
+}
+
+export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number; /** The day finished with this item: its required items are all done and the next day is open. */ dayDone: boolean; current: number };
 
 /** Saves one finished item of the current day (called by the result screen of a take screen opened with `?from=road&node=d{day}i{n}`). */
 export async function markDayItemDone(ctx: UserContext, key: string): Promise<DayDoneResult> {
@@ -118,8 +149,8 @@ export async function markDayItemDone(ctx: UserContext, key: string): Promise<Da
   const spec = parsed && curriculum.days[parsed.day - 1];
   if (!parsed || !spec || !spec.items[parsed.index]) throw new NotFoundError("Item not found");
   const state = await loadDays(ctx);
-  const current = currentDay(state.startDay, state.doneOn, state.today);
-  if (parsed.day !== current) throw new ConflictError("This day is not open");
+  const current = currentDay(state.startDay, state.doneOn);
+  if (parsed.day > current || parsed.day < state.startDay) throw new ConflictError("This day is not open");
   const item = spec.items[parsed.index];
   if (item.kind === "milestone_check") throw new ConflictError("Milestone checks are finished by the check");
   const alreadyDone = state.doneOn.has(key);
@@ -133,6 +164,6 @@ export async function markDayItemDone(ctx: UserContext, key: string): Promise<Da
     );
   }
   const doneOn = new Map(state.doneOn).set(key, state.doneOn.get(key) ?? state.today);
-  const after = todayPlan({ startDay: state.startDay, doneOn, today: state.today, doneDays: new Set(doneOn.values()) });
-  return { key, day: parsed.day, alreadyDone, reached: after.reached, allDone: after.allDone, firstToday, streak: after.streak };
+  const after = todayPlan({ startDay: state.startDay, doneOn, today: state.today, pace: state.pace });
+  return { key, day: parsed.day, alreadyDone, reached: after.reached, allDone: spec.items.every((_, i) => doneOn.has(dayItemKey(parsed.day, i))), firstToday, streak: after.streak, dayDone: after.day > current, current: after.day };
 }
