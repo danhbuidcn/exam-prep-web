@@ -20,7 +20,9 @@ const btnOut = cn(btn, "border bg-card hover:bg-muted");
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 /** "Thi vượt chặng": intro → questions with instant feedback → result. The server grades the picks once. */
-export function ExamRunner({ locale, allowed, unit }: { locale: Locale; allowed: boolean; unit: UnitInfo | null }) {
+export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { locale: Locale; allowed: boolean; unit: UnitInfo | null }) {
+  // A pass refreshes the road pages, so the server says "this unit is done" while the result is on screen: keep what was true at the start.
+  const [{ allowed, unit }] = useState(() => ({ allowed: allowedNow, unit: unitNow }));
   const [stage, setStage] = useState<Stage>("intro");
   const [exam, setExam] = useState<UnitExam | null>(null);
   const [index, setIndex] = useState(0);
