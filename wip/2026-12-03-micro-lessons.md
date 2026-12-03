@@ -1,0 +1,30 @@
+# Chia nhỏ bài + giải thích dễ hiểu + tăng Nghe/Nói
+
+Trạng thái: ⏳ trong hàng đợi
+
+### Input
+- Mỗi mục hiện 10–40 phút, còn to. Nghe ~12%, Nói ~11% tổng giờ (`content/road/curriculum.json`).
+
+### Output
+- Mỗi mục ≤ 10 phút, chia thành **thẻ nhỏ** 1–3 phút (1 ý / thẻ): giải thích 1–2 câu tiếng Việt đời thường + ví dụ + câu hỏi chạm luôn. Cuối mỗi mục: tổng kết 3 ý + "Giảng lại cho mình" (Feynman: người học nói/viết lại 1 câu).
+- Ngữ pháp, dạng đề, mẹo Viết/Nói viết lại theo kiểu trên (không thuật ngữ khi chưa giải thích).
+- Tăng Nghe và Nói lên mỗi kỹ năng ≥ 25% tổng giờ: thêm mục shadowing, chép chính tả, nghe hiểu ngắn, nói Part 1/2/3 ghi âm vào các ngày (giảm phần từ vựng mới cho cân).
+- Phản hồi ngay sau mỗi thẻ (đúng/sai + vì sao), thanh tiến độ trong mục, hiệu ứng nhỏ khi xong (tôn trọng giảm chuyển động).
+
+### Context
+- Sprint "Học vượt + cuốn hút": kế hoạch chung [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md). Lịch học của owner: [six-month-plan](2026-12-03-six-month-plan.md).
+- Owner chỉ quan tâm cái người học **thấy**: đẹp, vui, dễ hiểu, nhanh, không lỗi giao diện. Owner cho toàn quyền, tự quyết rồi làm.
+- Quy trình bắt buộc (decisions 2026-11-15): plan → mockup bấm được (`docs/specs/design/demo/`) + spec + ảnh → code theo mockup. UI dùng skill `ui-ux-pro-max`.
+- Chữ hiển thị chỉ nằm trong i18n (decisions 2026-11-04). Chỉ dùng gói free (Gemini free, đã có `GEMINI_API_KEY` trong `apps/web/.env.local`).
+- Kiểm ở 390 / 768 / 1440 px × sáng / tối; không tràn chữ, không vỡ khung, không lỗi console.
+
+### Plan
+- [ ] Mockup màn học dạng thẻ (lý thuyết, câu hỏi, nghe, nói, tổng kết) + ảnh.
+- [ ] Script chia lại curriculum + validate (tỉ lệ kỹ năng, phút/mục ≤ 10) — in bảng tỉ lệ trước/sau vào Kết quả.
+- [ ] Viết lại nội dung giải thích theo thẻ (ngữ pháp, dạng đề, mẹo) — có kiểm nội dung tự động (không rỗng, có ví dụ).
+- [ ] Code màn học dạng thẻ theo mockup + e2e.
+- [ ] Ghi Kết quả.
+
+### Kết quả
+
+- (chưa có)

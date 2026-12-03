@@ -4,6 +4,8 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-03 | Sprint "Học vượt + cuốn hút": học vượt, bài thẻ nhỏ, thêm đề, AI Nói, UI/tốc độ ≥ 8/10 (Q35–Q41) | 🔄 hàng đợi | [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md) |
+| 2026-12-03 | Lộ trình cá nhân 2–3 → 6.5 trong 6 tháng (500 giờ) | ✅ lịch xong · ⏳ sửa app chờ owner | [six-month-plan](2026-12-03-six-month-plan.md) |
 | 2026-11-29 | Xoá runner hàng đợi cũ + dọn làn B | ✅ xong | [ep-remove-old-queue-runner](2026-11-29-ep-remove-old-queue-runner.md) |
 | 2026-11-29 | Hàng đợi Q20b–Q34 chạy bằng `coord-run` (1 file plan, mỗi việc 1 mục) | 🔄 đang chạy | [queue](2026-11-29-queue.md) |
 | 2026-11-29 | Chuyển hàng đợi sang `coord-run` (cutover không gián đoạn) | ✅ đã cutover + merge (còn: xoá script cũ sau 1 việc thật) | [ep-queue-to-coord-run](2026-11-29-ep-queue-to-coord-run.md) |
