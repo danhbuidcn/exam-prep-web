@@ -1,8 +1,42 @@
-// Content of the user guide (Account → Hướng dẫn sử dụng). Matches the released product; mockup: docs/specs/design/screens/user-guide.md.
+// Content of the user guide (/guide). Matches the released product; mockup: docs/specs/design/screens/user-guide.md.
+// Articles live here (vi, en) and in guide-more.ts; questions in guide-faq.ts.
+import { faqGroups } from "./guide-faq";
+import { moreEn, moreVi } from "./guide-more";
+
 export type GuideLink = { label: string; href: string };
-export type GuideSectionId = "start" | "today" | "road" | "vocab" | "pron" | "skills" | "mock" | "account" | "tips";
-export type GuideSection = { id: GuideSectionId; title: string; lead: string; steps: string[]; tip: string; links: GuideLink[] };
+export type GuideSectionId =
+  | "start" | "today" | "road" | "vocab" | "grammar" | "dictation" | "pron" | "skills" | "shadowing"
+  | "mock" | "tools" | "errorlog" | "tutor" | "progress" | "account" | "tips";
+export type GuideSection = {
+  id: GuideSectionId; title: string; lead: string; steps: string[]; tip: string;
+  /** Extra callouts shown after the tip. */
+  note?: string; important?: string; links: GuideLink[];
+};
 export type GuideLocale = "vi" | "en";
+
+/** Date of the last edit of the guide, shown as "last updated". */
+export const GUIDE_UPDATED = "2026-12-03";
+
+/** Reading order of the articles (also the order of Previous / Next and the contents list). */
+const ORDER: GuideSectionId[] = [
+  "start", "today", "road", "vocab", "grammar", "dictation", "pron", "skills", "shadowing",
+  "mock", "tools", "errorlog", "tutor", "progress", "account", "tips",
+];
+
+/** Articles that have a screenshot: `public/guide/<id>-light.webp` + `-dark.webp`, made by tools/guide-shots.mjs. */
+export const GUIDE_IMAGES: Partial<Record<GuideSectionId, { alt: Record<GuideLocale, string> }>> = {
+  today: { alt: { vi: "Màn Hôm nay: các mục học trong ngày", en: "The Today screen with the tasks of the day" } },
+  road: { alt: { vi: "Đường học chia thành các chặng và bước", en: "The study road split into stages and steps" } },
+  vocab: { alt: { vi: "Màn Từ vựng: các nhóm từ", en: "The Vocabulary screen with word groups" } },
+  grammar: { alt: { vi: "Màn Ngữ pháp: các chủ đề", en: "The Grammar screen with topics" } },
+  dictation: { alt: { vi: "Màn Chính tả: danh sách đoạn nghe", en: "The Dictation screen with the list of passages" } },
+  pron: { alt: { vi: "Màn Phát âm: 8 chặng", en: "The Pronunciation screen with 8 stages" } },
+  mock: { alt: { vi: "Màn Đề thi thử", en: "The Mock tests screen" } },
+  tools: { alt: { vi: "Màn Công cụ: Viết, Nói và máy tính band", en: "The Tools screen with Writing, Speaking and the band calculator" } },
+  errorlog: { alt: { vi: "Nhật ký lỗi với các tab Câu sai, Bản đồ paraphrase, Viết & Nói", en: "The Error log with its three tabs" } },
+  progress: { alt: { vi: "Màn Thống kê với lịch học theo ô màu", en: "The Statistics screen with the colour grid" } },
+  account: { alt: { vi: "Màn Cài đặt, tab Học tập", en: "The Settings screen, Learning tab" } },
+};
 
 const vi: GuideSection[] = [
   {
@@ -345,7 +379,8 @@ const en: GuideSection[] = [
 ];
 
 export function guideSections(locale: GuideLocale): GuideSection[] {
-  return locale === "en" ? en : vi;
+  const all = locale === "en" ? [...en, ...moreEn] : [...vi, ...moreVi];
+  return ORDER.map((id) => all.find((section) => section.id === id)!);
 }
 
 /** Lowercase, strip accents so "mat khau" finds "mật khẩu". */
@@ -353,8 +388,35 @@ export function foldText(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 }
 
+function sectionText(section: GuideSection): string {
+  return [section.title, section.lead, ...section.steps, section.tip, section.note ?? "", section.important ?? ""].join(" ");
+}
+
 export function sectionMatches(section: GuideSection, query: string): boolean {
   const needle = foldText(query.trim());
-  if (!needle) return true;
-  return foldText([section.title, section.lead, ...section.steps, section.tip].join(" ")).includes(needle);
+  return !needle || foldText(sectionText(section)).includes(needle);
+}
+
+/** Articles and questions that contain `query` (accents ignored). */
+export function searchGuide(locale: GuideLocale, query: string) {
+  const needle = foldText(query.trim());
+  const sections = guideSections(locale).filter((section) => sectionMatches(section, query));
+  const questions = faqGroups(locale).flatMap((group) => group.items.filter((item) => !needle || foldText(`${item.q} ${item.a}`).includes(needle)));
+  return { sections, questions };
+}
+
+/** Splits `text` into pieces, marking the ones that match `query` (accents ignored, same length as the original text). */
+export function highlightParts(text: string, query: string): { text: string; match: boolean }[] {
+  const needle = foldText(query.trim());
+  if (!needle) return [{ text, match: false }];
+  const folded = Array.from(text, (char) => foldText(char) || char).join("");
+  const parts: { text: string; match: boolean }[] = [];
+  let from = 0;
+  for (let at = folded.indexOf(needle); at >= 0; at = folded.indexOf(needle, from)) {
+    if (at > from) parts.push({ text: text.slice(from, at), match: false });
+    parts.push({ text: text.slice(at, at + needle.length), match: true });
+    from = at + needle.length;
+  }
+  if (from < text.length) parts.push({ text: text.slice(from), match: false });
+  return parts;
 }

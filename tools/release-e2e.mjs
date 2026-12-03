@@ -84,7 +84,7 @@ const pages = [
   ["dashboard", "/ielts/dashboard"],
   ["settings", "/settings"],
   ["account", "/account"],
-  ["guide", "/account/guide"],
+  ["guide", "/guide"],
 ];
 try {
   // ---- 1. Brand-new learner (not onboarded) goes through the survey ----

@@ -29,7 +29,7 @@ describe("SidebarFooter account popover", () => {
     expect(screen.queryByRole("menu")).toBeNull();
   });
 
-  it("notifications live in the account block: red count on the avatar, first menu item opens the box", () => {
+  it("notifications live in the account block: red count on the avatar, under the guide link, the first item opens the box", () => {
     localStorage.clear();
     const notifications = [
       { key: "srs_due:2026-11-23", kind: "srs_due" as const, params: { n: 4 }, day: "2026-11-23", group: 0 as const, unread: true, stored: false, href: "/ielts/vocab/review" },
@@ -37,7 +37,9 @@ describe("SidebarFooter account popover", () => {
     render(<SidebarFooter streak={1} xp={10} level={1} name="An" email="an@example.com" locale="vi" notifications={notifications} />);
     fireEvent.click(screen.getByRole("button", { name: "Menu tài khoản, 1 chưa đọc" }));
     const items = screen.getAllByRole("menu")[0].querySelectorAll("a, button");
-    expect(items[0].textContent).toContain("Thông báo");
+    expect(items[0].textContent).toContain("Hướng dẫn sử dụng");
+    expect(items[0].getAttribute("href")).toBe("/guide");
+    expect(items[1].textContent).toContain("Thông báo");
     fireEvent.click(screen.getByRole("button", { name: "Thông báo, 1 chưa đọc" }));
     const box = screen.getByRole("dialog", { name: "Thông báo" });
     expect(box.textContent).toContain("Có 4 từ đang chờ ôn");

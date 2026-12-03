@@ -44,7 +44,7 @@ export function TabBar({
   const items = menuFor(program);
   const tabs = TAB_KEYS.map((k) => items.find((i) => i.key === k)).filter(Boolean) as MenuItem[];
   const inTabs = tabs.some((i) => isMenuItemActive(i, pathname));
-  const sub = pathname.startsWith("/settings") || pathname.startsWith("/account");
+  const sub = pathname.startsWith("/settings") || pathname.startsWith("/account") || pathname.startsWith("/guide");
   const tabClass = (active: boolean) =>
     cn(
       "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-4",

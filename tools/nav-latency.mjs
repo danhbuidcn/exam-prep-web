@@ -39,7 +39,7 @@ const pages = [
   ["feedback", "/ielts/feedback"],
   ["samples", "/ielts/samples"],
   ["account", "/account"],
-  ["guide", "/account/guide"],
+  ["guide", "/guide"],
   ["settings", "/settings"],
 ];
 

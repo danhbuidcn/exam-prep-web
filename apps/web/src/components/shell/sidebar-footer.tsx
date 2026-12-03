@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Bell, ChevronDown, ChevronRight, Flame, LogOut, Settings, Sparkles, User } from "lucide-react";
+import { Bell, ChevronDown, ChevronRight, CircleHelp, Flame, LogOut, Settings, Sparkles, User } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
 import { signOut } from "@/app/(auth)/actions";
 import { clearContentCache } from "@/lib/content-cache";
@@ -60,6 +60,7 @@ export function AccountMenuLinks({ locale, onNavigate, notif }: { locale: Locale
   );
   return (
     <>
+      {item("/guide", t(locale, "userGuide"), CircleHelp)}
       {notif &&
         (notif.onOpen ? (
           <button type="button" onClick={notif.onOpen} aria-label={notifLabel} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-foreground/75 hover:bg-muted hover:text-foreground">

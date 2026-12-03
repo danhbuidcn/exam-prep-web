@@ -13,11 +13,13 @@ export function SubHead({ program, locale }: { program: Program; locale: Locale 
     ? "settings"
     : pathname.startsWith("/account")
       ? "account"
-      : pathname.startsWith(`/${program}/dashboard/notifications`)
-        ? "notif.title"
-        : pathname.startsWith(`/${program}/tutor`)
-          ? "s6.tutor.title"
-          : null;
+      : pathname.startsWith("/guide")
+        ? "userGuide"
+        : pathname.startsWith(`/${program}/dashboard/notifications`)
+          ? "notif.title"
+          : pathname.startsWith(`/${program}/tutor`)
+            ? "s6.tutor.title"
+            : null;
   if (!key) return null;
   return (
     <div className="mb-4 flex items-center gap-1 lg:hidden">
