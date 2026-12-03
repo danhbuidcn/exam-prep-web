@@ -45,32 +45,23 @@ await f.click(".r7-tc [data-act=\"r7:start\"]", 600);
 ok(/from=road&node=d1\.0/.test(await f.hash()), `start opens the item (${await f.hash()})`);
 ok(await doneItem(), "item screen finishes and returns to the map");
 await f.go("#/ielts/plan", 700);
-ok((await f.count(".rside .rwi.ok")) === 1, "first item ticked after returning");
+// Q35: the required item of day 1 is done, so day 2 opens at once (no waiting for a new day)
+ok(/Ngày 2 ·/.test(await sheet()), `day 2 opens right after day 1 (${await sheet()})`);
+ok((await f.count(".road-un.lit")) === 1 && (await f.count(".road-un.st-done")) >= 1, "day 1 node done, day 2 node lit");
 ok(await f.engine((e) => e.dailyGoalMet()), "daily goal met");
 
 // Today shortcut gives the same next item as the bouncing node
 await f.click(".r7-tgo", 500);
 ok(/#\/ielts\/plan\/today/.test(await f.hash()), "Hôm nay button opens Today");
-ok(/Ngày 1 \/ 364/i.test(await eyebrow()), `Today shows day 1 (${await eyebrow()})`);
+ok(/Ngày 2 \/ 364/i.test(await eyebrow()), `Today shows day 2 (${await eyebrow()})`);
+ok((await f.count("[data-testid=\"pace-card\"], .r7-pace")) === 1, "Today shows the pace card");
 ok((await f.count(".r7-tabs .segb")) === 2, "Today has the Hôm nay / Lộ trình tabs");
 await f.click('.r7-tabs a[href^="#/ielts/plan"]:not([href*="today"])', 500);
 ok(/#\/ielts\/plan(\?|$)/.test(await f.hash()), "Lộ trình tab goes back to the map");
 
-// Finish the remaining items, day 2 stays locked until tomorrow
-for (let i = 0; i < 3; i++) {
-  const b = await page.$('.r7-tc [data-act="r7:start"]');
-  if (b) { await b.click(); await page.waitForTimeout(600); await doneItem(); await f.go("#/ielts/plan", 600); }
-}
-ok((await f.count(".rside .rwi:not(.ok)")) === 0, "all items of day 1 ticked");
-ok((await f.count(".road-un.st-locked")) >= 1 && (await f.count(".road-un.lit")) === 1, "day 2 not opened early");
-ok(/Ngày 1 ·/.test(await sheet()), "still day 1 before tomorrow");
-
-// Next day -> Day 2 lit
-await f.click("#nextday", 500);
-await f.go("#/ielts/plan", 700);
-ok(/Ngày 2 ·/.test(await sheet()), `next day opens day 2 (${await sheet()})`);
-ok((await f.count(".road-un.lit")) === 1 && (await f.count(".road-un.st-done")) >= 1, "day 1 node done, day 2 node lit");
+// Learn ahead: day 2 starts unticked and can be done at once; day 3 stays locked until day 2 is done
 ok((await f.count(".rside .rwi.ok")) === 0, "day 2 starts unticked");
+ok((await f.count(".road-un.st-locked")) >= 1, "day 3 stays locked until day 2 is done");
 
 // Chapter navigation: next chapter preview (locked), picker, back
 await f.click('[data-act="r7:unitgo"][aria-label="Chặng sau"]', 400);
@@ -108,7 +99,7 @@ ok(/Bắt đầu từ ngày \d+ vì bạn khai band 5\.5/.test(await f.text(".r7
 for (const [label, hash, sel, re] of [
   ["map-mid", "#/ielts/plan?sc=mid", ".rstep", /Ngày 37/],
   ["map-sheet-part", "#/ielts/plan?sc=part&sheet=cur", ".rstep", /2\/3/],
-  ["map-sheet-done", "#/ielts/plan?sc=done&sheet=cur", ".rstep", /đã đạt hôm nay/],
+  ["map-sheet-done", "#/ielts/plan?sc=done&sheet=cur", ".rstep", /xong mục bắt buộc để mở ngày sau/],
   ["map-sheet-past", "#/ielts/plan?sc=mid&sheet=36", ".rstep", /Ngày 36/],
   ["map-lock", "#/ielts/plan?sc=mid&lock=1", ".road", /Chặng/],
   ["map-just", "#/ielts/plan?sc=mid&just=d37.1", ".road", /Chặng/],
@@ -123,7 +114,8 @@ for (const [label, hash, sel, re] of [
   ["today-first", "#/ielts/plan/today?sc=nosurvey", ".r7", /Chưa có khảo sát/],
   ["today-part", "#/ielts/plan/today?sc=mid", ".r7", /Ngày 37/],
   ["today-done", "#/ielts/plan/today?sc=done", ".r7", /Đã đạt hôm nay/],
-  ["today-all", "#/ielts/plan/today?sc=all", ".r7", /Hôm nay đã xong/],
+  ["today-ahead", "#/ielts/plan/today?sc=ahead", ".r7", /Đi trước 3 ngày/],
+  ["pace-picker", "#/ielts/plan/pace?from=survey&sc=first", ".r7", /Bạn muốn học xong trong bao lâu/],
   ["today-rest", "#/ielts/plan/today?sc=rest", ".r7", /Kiểm tra/],
   ["today-survey", "#/ielts/plan/today?sc=survey", ".r7", /Bắt đầu từ ngày/],
   ["today-end", "#/ielts/plan/today?sc=end", ".r7", /hoàn thành lộ trình/]

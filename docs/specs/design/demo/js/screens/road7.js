@@ -1,7 +1,7 @@
 /* Lộ trình 0 → 7.0. Q20b (2026-11-29): `#/ielts/plan` = BẢN ĐỒ (nút 3D lượn theo ngày, chặng; F11), `#/ielts/plan/today` = Hôm nay (lối tắt),
    `#/ielts/plan/week` = Dạng danh sách (52 tuần); `#/ielts/plan/road` chuyển sang danh sách (như web). Dữ liệu = data/road.js (content/road/curriculum.json).
    Mô hình: 364 ngày; mỗi ngày ≤ 3 mục. Mục xong = progress.done('road', 'd<ngày>.<số thứ tự>'). Ngày hiện tại = ngày đầu tiên (từ ngày bắt đầu)
-   chưa "qua": 1 ngày chỉ qua khi mọi mục bắt buộc xong VÀ ngày xong đã trước hôm nay (nút "Sang ngày mai"); không mở trước ngày.
+   chưa "qua": 1 ngày qua ngay khi mọi mục bắt buộc xong → ngày sau mở liền (Q35, học vượt; bỏ luật 1 ngày thật = 1 ngày học). Tốc độ 12/9/6 tháng (pace) chỉ đặt mục tiêu mỗi ngày.
    Ngày bắt đầu suy ra từ band tự khai ở khảo sát (ep-demo:s1-account:survey.current).
    Kịch bản chụp ảnh (không đụng engine): sc=first|mid|part|done|all|rest|check|survey|nosurvey|end ; open=<số tuần> (mở tuần ở màn Lộ trình).
    Màn làm bài: mục có màn thật (từ vựng, ngữ pháp…) dùng màn đó; mục còn lại dùng màn rút gọn của road.js (EP.road.take). Xong → r:finish → về Hôm nay. */
@@ -14,6 +14,8 @@
     milestone_check: 'milestone', dictation: 'dictation' };
   var CHECK = { weekly_check: 1, foundation_check: 1, milestone_check: 1, grammar_check: 1 };
   var REVIEW = { vocab_review: 1, mistake_log: 1 };
+  window.ICONS = window.ICONS || {};
+  window.ICONS.trend = window.ICONS.trend || '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>';
   var ui = { open: null, hash: null };
   var CUR = null;   // dữ liệu đã nạp
 
@@ -29,13 +31,36 @@
   function tierName(code) { return CUR.tiers.filter(function (t) { return t.code === code; })[0].name_vi; }
   function plainTitle(d) { return d.title_vi.replace(/^Ngày \d+ · /, ''); }
 
+  // ── Q35: tốc độ học (12 / 9 / 6 tháng). Số bước dự kiến cộng dồn sau n ngày: ngày 1–7 một bước/ngày, tăng dần tới ngày 30, rồi giữ nhịp r ──
+  var PACE_D = { 12: 364, 9: 270, 6: 180 };
+  function paceRate(p, n) { var r = 346 / (PACE_D[p] - 18); return n <= 7 ? 1 : n <= 30 ? 1 + (r - 1) * (n - 7) / 23 : r; }
+  function paceCum(p, n) { var t = 0; for (var i = 1; i <= n; i++) t += paceRate(p, i); return Math.floor(t + 1e-9); }
+  function paceMin(p, n) { return Math.max(1, Math.floor(paceRate(p, Math.max(1, n)) + 1e-9)); }
+  function paceName(p) { return p === 12 ? '12 tháng' : p === 9 ? '9 tháng' : '6 tháng'; }
+  function savedPace() { try { var v = +localStorage.getItem('ep-demo:ahead:pace'); return PACE_D[v] ? v : 12; } catch (e) { return 12; } }
+  function addDays(iso, k) { var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
+  function dmy(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4); }
+  // So bước đã học (steps) với lịch: n = ngày thứ mấy kể từ ngày học đầu tiên (tính cả hôm nay). Lệch tính theo ngày: so với mốc cuối hôm qua.
+  function paceStatus(m) {
+    var steps = Math.max(0, m.cur - m.start), n = m.n, eq = 0;
+    while (eq < 500 && paceCum(m.pace, eq + 1) <= steps) eq++;   // ngày lịch ứng với số bước đã học
+    var diff = n ? eq - (n - (m.reached ? 0 : 1)) : 0, need = Math.max(0, CUR.days_total - m.start + 1), end = 0;
+    while (end < 600 && paceCum(m.pace, end + 1) < need) end++;
+    end++;
+    return { diff: diff, kind: diff > 0 ? 'ahead' : diff < 0 ? 'behind' : 'on', end: addDays(m.todayIso, Math.max(0, end - eq - (m.reached ? 0 : 1))), min: paceMin(m.pace, Math.max(1, n)), target: Math.max(1, Math.round(paceRate(m.pace, Math.max(1, n)))) };
+  }
+  function dayDiff(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5); }
+
   // ── Mô hình trạng thái: từ engine (thật) hoặc từ kịch bản sc=… (chụp ảnh) ──
   var SC = {
     first: { start: 1, cur: 1, done: {}, streak: 0, band: false },
     mid: { start: 1, cur: 37, done: { 0: 1 }, streak: 6, band: false },
     part: { start: 1, cur: 37, done: { 0: 1, 1: 1 }, streak: 6, band: false },
-    done: { start: 1, cur: 37, done: { 0: 1 }, streak: 7, band: false, req: true },
-    all: { start: 1, cur: 37, done: { 0: 1, 1: 1, 2: 1 }, streak: 7, band: false },
+    done: { start: 1, cur: 38, done: {}, streak: 7, band: false, today: 1, n: 37 },
+    ahead: { start: 1, cur: 49, done: { 0: 1 }, streak: 12, band: false, pace: 6, n: 29, today: 3 },
+    behind: { start: 1, cur: 32, done: {}, streak: 0, band: false, pace: 6, n: 27, today: 0 },
+    pace6: { start: 1, cur: 44, done: { 0: 1 }, streak: 14, band: false, pace: 6, n: 31, today: 1 },
+    all: { start: 1, cur: 38, done: { 0: 1 }, streak: 7, band: false, today: 1, n: 37 },
     rest: { start: 1, cur: 10, done: {}, streak: 9, band: false },
     check: { start: 1, cur: 141, done: {}, streak: 9, band: false },
     survey: { start: 0, cur: 0, done: {}, streak: 0, band: 5.5 },
@@ -43,23 +68,29 @@
     end: { start: 1, cur: 365, done: {}, streak: 31, band: false }
   };
   function model(q) {
-    var m = { start: 1, cur: 1, band: null, noSurvey: false, streak: 0, isDone: null, passed: null }, sc = q && SC[q.sc];
+    var m = { start: 1, cur: 1, band: null, noSurvey: false, streak: 0, isDone: null, passed: null, pace: savedPace(), n: 0, today: 0, todayIso: '2026-12-03', mastered: {} }, sc = q && SC[q.sc];
+    if (q && PACE_D[+q.pace]) m.pace = +q.pace;
+    function finish() { m.min = paceMin(m.pace, Math.max(1, m.n)); m.reached = m.today >= m.min; return m; }
     if (sc) {
       var st = sc.band ? firstDay(startUnit(sc.band)) : sc.start;
       m.start = st; m.cur = sc.cur || st; m.band = sc.band || null; m.noSurvey = !!sc.nosurvey; m.streak = sc.streak;
+      if (!q.pace && sc.pace) m.pace = sc.pace;
+      m.today = sc.today || 0; m.n = sc.n != null ? sc.n : m.cur - m.start + 1;
+      if (q.mastered) { m.mastered[+q.mastered] = 1; var mx = unitOf(+q.mastered); if (m.cur <= mx.last_day) m.cur = mx.last_day + 1; }
       m.isDone = function (d, i) { return d === m.cur && !!sc.done[i]; };
       m.passed = function (d) { return d >= m.start && d < m.cur; };
-      return m;
+      return finish();
     }
     var E = eng(), b = selfBand(), today = E.today();
+    m.todayIso = today;
     m.band = b; m.noSurvey = !survey(); m.start = firstDay(startUnit(b));
     m.isDone = function (d, i) { return E.progress.isDone('road', itemId(d, i)); };
     function reqDone(d) { var dd = dayOf(d); return dd.items.every(function (it, i) { return !it.required || m.isDone(d, i); }); }
     function doneDate(d) { var dd = dayOf(d), best = ''; dd.items.forEach(function (it, i) { var r = E.progress.get('road', itemId(d, i)); if (r && r.date > best) best = r.date; }); return best; }
-    m.passed = function (d) { return d >= m.start && reqDone(d) && doneDate(d) < today; };
-    var c = m.start; while (c <= CUR.days_total && m.passed(c)) c++;
-    m.cur = c; m.streak = E.streak();
-    return m;
+    m.passed = function (d) { return d >= m.start && reqDone(d); };
+    var c = m.start, first = ''; while (c <= CUR.days_total && m.passed(c)) { var dt = doneDate(c); if (dt === today) m.today++; if (dt && (!first || dt < first)) first = dt; c++; }
+    m.cur = c; m.streak = E.streak(); m.n = first ? dayDiff(first, today) + 1 : 0;
+    return finish();
   }
   function dayState(m, d) {   // done | cur | locked | skipped
     if (d < m.start) return 'skipped';
@@ -106,7 +137,7 @@
         '<a class="btn out wide" href="#/ielts/plan' + (q.sc ? '?sc=' + q.sc : '') + '">Xem lộ trình</a></section>';
       return '<div class="page r7">' + tabs('today', q, A) + body + '</div>';
     }
-    var d = dayOf(m.cur), c = counts(m, m.cur), minutes = d.items.reduce(function (s, i) { return s + i.minutes; }, 0);
+    var d = dayOf(m.cur), c = counts(m, m.cur), ps = paceStatus(m), minutes = d.items.reduce(function (s, i) { return s + i.minutes; }, 0);
     var next = -1; d.items.forEach(function (it, i) { if (next < 0 && !(m.isDone(m.cur, i))) next = i; });
     var rows = d.items.map(function (it, i) {
       var ok = m.isDone(m.cur, i);
@@ -115,18 +146,27 @@
     }).join('');
     var head = '<header class="r7-head"><p class="r7-eyebrow">Ngày ' + d.day + ' / ' + CUR.days_total + ' · ' + esc(tierName(d.tier)) + '</p><h1>' + esc(plainTitle(d)) + '</h1>' + dayTag(d) + '</header>';
     var action;
-    if (c.all) {
-      action = '<div class="r7-done">' + '<span class="r7-ok">' + ic('check', 24) + '</span><div><b>Hôm nay đã xong</b><span class="r7-sub">' + ic('flame', 14) + ' Chuỗi ' + m.streak + ' ngày</span></div></div>';
-    } else if (c.req) {
-      action = '<div class="r7-done"><span class="r7-ok">' + ic('check', 24) + '</span><div><b>Đã đạt hôm nay</b><span class="r7-sub">' + ic('flame', 14) + ' Chuỗi ' + m.streak + ' ngày</span></div></div>' +
-        '<button type="button" class="btn out r7-go" data-act="r7:start" data-i="' + next + '">Làm thêm</button>';
+    if (m.reached) {
+      action = '<div class="r7-done"><span class="r7-ok">' + ic('check', 24) + '</span><div><b>Đã đạt hôm nay</b><span class="r7-sub">' + ic('flame', 14) + ' Chuỗi ' + m.streak + ' ngày · xong ' + m.today + ' bước</span></div></div>' +
+        '<button type="button" class="btn pri r7-go" data-act="r7:start" data-i="' + next + '">' + ic('play', 18) + 'Học tiếp Bước ' + m.cur + '</button>';
     } else {
       action = '<button type="button" class="btn pri r7-go" data-act="r7:start" data-i="' + next + '">' + ic('play', 18) + (c.done ? 'Làm tiếp' : 'Bắt đầu') + '</button>';
     }
     var goal = d.goal_vi ? '<p class="r7-goal">' + esc(d.goal_vi) + '</p>' : '';
     // ≥ 1024: 2 cột (việc hôm nay | chuỗi, tuần, tiến độ); dưới 1024: 1 cột, dải tuần ở cuối như cũ
-    return '<div class="page r7 r7-today">' + tabs('today', q, A) + '<div class="r7-cols"><div class="r7-main">' + head + goal + whyLine(m, A) + '<ul class="r7-list">' + rows + '</ul>' +
+    return '<div class="page r7 r7-today">' + tabs('today', q, A) + '<div class="r7-cols"><div class="r7-main">' + head + paceCard(m, ps, A, q) + goal + whyLine(m, A) + '<ul class="r7-list">' + rows + '</ul>' +
       '<p class="r7-sub r7-tot">' + d.items.length + ' mục · ' + minutes + ' phút</p>' + action + weekStrip(m, A) + '</div>' + todaySide(m, d, c, A) + '</div></div>';
+  }
+  // Q35: thẻ mục tiêu hôm nay theo tốc độ + trạng thái so với lịch (dùng ở Hôm nay; bản đồ dùng chip ở thanh trên)
+  function paceStatusText(ps) { return ps.kind === 'ahead' ? 'Đi trước ' + ps.diff + ' ngày' : ps.kind === 'behind' ? 'Chậm ' + (-ps.diff) + ' ngày' : 'Đúng tiến độ'; }
+  function paceCard(m, ps, A, q) {
+    var ic = A.ic, last = m.cur + ps.target - 1 - (m.reached ? 0 : 0), keep = q.sc ? '&sc=' + q.sc : '', todo = Math.max(0, ps.min - m.today);
+    var goal = ps.target > 1 ? 'Hôm nay: Bước ' + m.cur + ' → ' + Math.min(last, CUR.days_total) + ' (' + ps.target + ' bước)' : 'Hôm nay: Bước ' + m.cur + ' (1 bước)';
+    return '<section class="card r7-pace" aria-label="Tốc độ học"><div class="r7-pace-h"><span class="r7-pace-i" aria-hidden="true">' + ic('target', 20) + '</span><div class="r7-pace-t"><b>' + goal + '</b>' +
+      '<small>' + (m.reached ? 'Đã đạt mục tối thiểu hôm nay (' + ps.min + ' bước)' : 'Tối thiểu ' + ps.min + ' bước để giữ chuỗi' + (m.today ? ' · còn ' + todo : '')) + '</small></div></div>' +
+      '<div class="r7-pace-r"><span class="r7-st ' + ps.kind + '">' + ic(ps.kind === 'ahead' ? 'trend' : ps.kind === 'behind' ? 'clock' : 'check', 14) + paceStatusText(ps) + '</span>' +
+      '<span class="r7-sub">Dự kiến xong ' + dmy(ps.end) + '</span><a class="r7-lk" href="#/ielts/plan/pace?from=today' + keep + '">Tốc độ ' + paceName(m.pace) + '</a></div>' +
+      (ps.kind === 'behind' ? '<p class="r7-why">Không sao: tuần này học thêm 1 bước mỗi ngày là bắt kịp.</p>' : '') + '</section>';
   }
   function todaySide(m, d, c, A) {
     var ic = A.ic, base = Math.floor((m.cur - 1) / 7) * 7 + 1, cols = '';
@@ -136,7 +176,7 @@
       cols += '<li><span class="r7-dot ' + cls + '" role="img" aria-label="Ngày ' + n + (cls === 'ok' ? ': xong' : cls === 'now' ? ': hôm nay' : st === 'skipped' ? ': bỏ qua' : ': sắp tới') + '"></span><span class="r7-cap">' + n + '</span></li>';
     }
     var streak = '<section class="card r7-sc"><h2 class="r7-sh">Chuỗi ngày</h2><div class="r7-streak"><span class="r7-flame">' + ic('flame', 28) + '</span><b>' + m.streak + '</b><span>ngày liên tiếp</span></div>' +
-      '<p class="r7-sub">' + (c.req ? 'Đã đạt hôm nay' : 'Xong 1 mục bắt buộc để giữ chuỗi') + '</p></section>';
+      '<p class="r7-sub">' + (m.reached ? 'Đã đạt hôm nay' : 'Xong ' + m.min + ' bước để giữ chuỗi') + '</p></section>';
     var week = '<section class="card r7-sc"><h2 class="r7-sh">Tuần này</h2><ol class="r7-wdots">' + cols + '</ol></section>';
     var tiers = CUR.tiers.map(function (t) {
       var days = CUR.days.filter(function (x) { return x.tier === t.code; }), a = days[0].day, b = days[days.length - 1].day, now = t.code === d.tier, past = b < m.cur;
@@ -242,13 +282,19 @@
   }
   function bandHtml(m, A, u) {
     var ic = A.ic, x = unitOf(u), st = unitState(m, u), done = st === 'past' ? x.last_day - x.first_day + 1 : st === 'cur' ? Math.max(0, m.cur - x.first_day) : 0, tot = x.last_day - x.first_day + 1;
-    var line = st === 'future' ? 'Chưa mở · ' + tot + ' ngày' : st === 'skipped' ? 'Bỏ qua theo khảo sát' : done + '/' + tot + ' ngày' + (st === 'past' ? ' · đã xong' : '');
+    var mst = !!m.mastered[u], line = st === 'future' ? 'Chưa mở · ' + tot + ' ngày' : st === 'skipped' ? 'Bỏ qua theo khảo sát' : mst ? 'Đã thi vượt · ≥ 80%' : done + '/' + tot + ' ngày' + (st === 'past' ? ' · đã xong' : '');
     return '<div class="ubw"><div class="ubn ' + TIERCLS[x.tier] + (st === 'future' ? ' fut' : '') + '">' +
       '<button type="button" class="ubn-a" data-act="r7:unitgo" data-u="' + (u - 1) + '" aria-label="Chặng trước"' + (u <= 1 ? ' disabled' : '') + '>' + ic('chevl', 20) + '</button>' +
       '<button type="button" class="ubn-m" data-act="r7:units" aria-expanded="' + mu.picker + '"><small>' + esc('Chặng ' + u + ' · ' + tierName(x.tier)) + '</small><b>' + esc(x.topic_vi) + '</b>' +
       '<span>' + esc(line) + ic(mu.picker ? 'chevu' : 'chevd', 16) + '</span></button>' +
       '<button type="button" class="ubn-a" data-act="r7:unitgo" data-u="' + (u + 1) + '" aria-label="Chặng sau"' + (u >= CUR.units.length ? ' disabled' : '') + '>' + ic('chev', 20) + '</button></div>' +
-      (mu.picker ? picker(m, A, u) : '') + '</div>';
+      (mu.picker ? picker(m, A, u) : '') + '</div>' + examEntry(m, A, u, st, mst);
+  }
+  function examEntry(m, A, u, st, mst) {
+    var ic = A.ic;
+    return ''
+      + (st === 'cur' && !mst ? '<div class="r7-exb"><button type="button" class="btn out sm" data-act="r7:exam" data-u="' + u + '">' + ic('flag', 16) + 'Thi vượt chặng</button><small>' + EXAM_N + ' câu · ' + EXAM_MIN + ' phút · đạt ≥ 80% là qua cả chặng</small></div>' : '') +
+      + (mst ? '<p class="r7-mst">' + ic('award', 16) + 'Đã thi vượt chặng này</p>' : '');
   }
   function picker(m, A, u) {
     var ic = A.ic, h = '', lastMs = null;
@@ -256,19 +302,20 @@
       var ms = msOf(x.unit), st = unitState(m, x.unit), tot = x.last_day - x.first_day + 1, nd = st === 'past' ? tot : st === 'cur' ? Math.max(0, m.cur - x.first_day) : 0;
       if (ms !== lastMs) { lastMs = ms; h += '<li class="upk-g"><span>Mốc ' + ms.m + ' · Band ' + ms.band + '</span><small>Chặng ' + msFrom(ms) + '–' + ms.unit + '</small></li>'; }
       h += '<li><button type="button" class="upk-i st-' + (st === 'skipped' ? 'past' : st) + (x.unit === u ? ' on' : '') + '" data-act="r7:unitgo" data-u="' + x.unit + '">' +
-        '<span class="upk-d ' + TIERCLS[x.tier] + '">' + ic(st === 'past' ? 'check' : st === 'skipped' ? 'skip' : st === 'cur' ? 'star' : 'lock', 14) + '</span>' +
+        '<span class="upk-d ' + TIERCLS[x.tier] + (m.mastered[x.unit] ? ' mst' : '') + '">' + ic(m.mastered[x.unit] ? 'award' : st === 'past' ? 'check' : st === 'skipped' ? 'skip' : st === 'cur' ? 'star' : 'lock', 14) + '</span>' +
         '<span class="upk-t"><b>' + esc('Chặng ' + x.unit + ' · ' + x.topic_vi) + '</b><small>' + esc(tierName(x.tier) + ' · ' + x.focus_vi) + (st === 'cur' ? ' · đang học' : st === 'skipped' ? ' · bỏ qua' : '') + '</small></span>' +
         '<span class="upk-n">' + nd + '/' + tot + '</span></button></li>';
     });
     return '<div class="upk" role="region" aria-label="Các chặng"><ul>' + h + '</ul></div>';
   }
   function topBar(m, A, q) {
-    var d = Math.min(m.cur, CUR.days_total), ms = msOf(dayOf(d).unit), pct = msPct(m), c = m.cur <= CUR.days_total ? counts(m, m.cur) : { req: true };
+    var d = Math.min(m.cur, CUR.days_total), ms = msOf(dayOf(d).unit), pct = msPct(m), ps = paceStatus(m), keep = q.sc ? '&sc=' + q.sc : '';
     return '<div class="rtop"><div class="rtop-in">' +
       '<span class="rband" title="Band khai khi khảo sát → mục tiêu">' + A.ic('target', 16) + '<b>' + (m.band != null ? m.band.toFixed(1) : '—') + '</b><span class="arr">→</span>7.0</span>' +
       '<span class="rms"><span class="rms-t">Mốc ' + ms.m + ' · Chặng ' + dayOf(d).unit + '/' + ms.unit + '</span><span class="rbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mốc"><i style="width:' + Math.max(pct, 3) + '%"></i></span></span>' +
       '<span class="stat fl" title="Chuỗi ngày đạt">' + A.ic('flame', 16) + m.streak + '</span>' +
-      '<span class="rtoday' + (c.req ? ' ok' : '') + '">' + (c.req ? A.ic('check', 14) + 'Đạt hôm nay' : 'Hôm nay: xong <b>mục bắt buộc</b> là đạt') + '</span>' +
+      '<a class="r7-st ' + ps.kind + '" href="#/ielts/plan/pace?from=map' + keep + '" title="Dự kiến xong ' + dmy(ps.end) + ' · tốc độ ' + paceName(m.pace) + '">' + A.ic(ps.kind === 'ahead' ? 'trend' : ps.kind === 'behind' ? 'clock' : 'check', 14) + paceStatusText(ps) + '</a>' +
+      '<span class="rtoday' + (m.reached ? ' ok' : '') + '">' + (m.reached ? A.ic('check', 14) + 'Đạt hôm nay' : 'Hôm nay: xong <b>' + ps.min + ' bước</b> là đạt') + '</span>' +
       '<a class="btn out sm r7-tgo" href="#/ielts/plan/today' + (q.sc ? '?sc=' + q.sc : '') + '">' + A.ic('play', 14) + 'Hôm nay</a>' +
       '</div></div>';
   }
@@ -281,13 +328,13 @@
       var st = dayState(m, n), cc = st === 'cur' ? counts(m, n) : null, on = st === 'done' || (cc && cc.req);
       dots += '<li class="' + (on ? 'on' : '') + (st === 'cur' ? ' now' : '') + '"><span>' + ic(on ? 'flame' : st === 'cur' ? 'target' : 'minus', 14) + '</span><small>' + n + '</small></li>';
     }
-    var cur = fin ? null : dayOf(m.cur), c = fin ? null : counts(m, m.cur);
+    var cur = fin ? null : dayOf(m.cur), c = fin ? null : counts(m, m.cur), ps = paceStatus(m);
     var go = nx < 0 ? '' : '<p class="r7-nx"><b>' + esc(cur.items[nx].title_vi) + '</b><small>' + cur.items[nx].minutes + ' phút</small></p>' +
       '<button type="button" class="btn pri wide" data-act="r7:start" data-i="' + nx + '">' + ic('play', 16) + (c.done ? 'Làm tiếp' : 'Bắt đầu') + '</button>';
     return '<aside class="rside" aria-label="Ngày, hôm nay và mục tiêu">' +
       (panelDay ? '<section class="rcard rstep" aria-labelledby="rsp-t">' + dayBody(m, panelDay, A, true) + '</section>' : '') +
       '<section class="rcard rday r7-tc"><div class="rday-h"><span class="rday-f">' + ic('flame', 22) + '</span><div><b>' + m.streak + ' ngày liên tiếp</b>' +
-        '<small class="' + (c && c.req ? 'ok' : '') + '">' + (fin ? 'Đã hoàn thành lộ trình' : c.req ? 'Hôm nay đã đạt' : 'Hôm nay: xong mục bắt buộc là đạt') + '</small></div></div><ol class="rday-w">' + dots + '</ol>' + go +
+        '<small class="' + (m.reached ? 'ok' : '') + '">' + (fin ? 'Đã hoàn thành lộ trình' : m.reached ? 'Hôm nay đã đạt' : 'Hôm nay: xong ' + ps.min + ' bước là đạt') + '</small></div></div><ol class="rday-w">' + dots + '</ol>' + go +
         '<a class="btn ghost wide" href="#/ielts/plan/today' + keep + '">Mở Hôm nay</a></section>' +
       '<section class="rcard rgoalc"><div class="rgc-h"><div><small>Band khai khi khảo sát</small><b class="rbig">' + (m.band != null ? m.band.toFixed(1) : '—') + ' <span>→ 7.0</span></b></div><span class="rtro-s">' + ic('trophy', 20) + '</span></div>' +
         '<div class="rgc-m"><div class="rgc-mt"><b>Mốc ' + ms.m + ' · Band ' + ms.band + '</b><span>Chặng ' + dayOf(d).unit + '/' + ms.unit + '</span></div>' +
@@ -303,7 +350,7 @@
       var dd = dayOf(d), st = dayState(m, d), lit = st === 'cur', ms = dd.items.some(function (it) { return it.kind === 'milestone_check'; });
       var i = d - x.first_day, nx = ms ? 0 : ZIG[i % ZIG.length], last = dd.step === 10 && !ms, review = dd.step === 9, c = counts(m, d);
       var vis = lit ? 'lit' : st === 'skipped' ? 'done' : st, icon = ms || last ? 'trophy' : review ? 'repeat' : st === 'done' || st === 'skipped' ? 'check' : st === 'locked' ? 'lock' : 'star';
-      var cls = 'road-un st-' + vis + (lit ? ' lit' : '') + (last ? ' trophy' : '') + (ms ? ' msn' : '') + (review ? ' review' : '') + (sel === d ? ' sel' : '') + (st === 'skipped' ? ' skip' : '') +
+      var cls = 'road-un st-' + vis + (lit ? ' lit' : '') + (last ? ' trophy' : '') + (ms ? ' msn' : '') + (review ? ' review' : '') + (sel === d ? ' sel' : '') + (st === 'skipped' ? ' skip' : '') + (st === 'done' && m.mastered[dd.unit] ? ' mst' : '') +
         (justDay === d ? ' just' : '') + (justDay && justDay === d - 1 && lit ? ' arrive' : '');
       if (ms) {
         var mo = CUR.milestones.filter(function (z) { return z.day === d; })[0];
@@ -340,12 +387,81 @@
     var h = EP.road.hrefOf(n, A), mm = /^milestone:(\d)/.exec(n.raw.ref || '');
     return mm ? h.replace('/milestone/1/', '/milestone/' + mm[1] + '/') : h;
   }
+
+  // ── Q35: chọn tốc độ (khảo sát, Tài khoản, Hôm nay dùng chung 1 màn) ──
+  function avgMinutes() { var t = 0; CUR.days.forEach(function (d) { d.items.forEach(function (i) { t += i.minutes; }); }); return Math.round(t / CUR.days.length); }
+  var PACE_TXT = { 12: ['Thoải mái', 'Mỗi ngày 1 bước.'], 9: ['Vừa sức', 'Mỗi ngày 1–2 bước, tăng dần.'], 6: ['Nước rút', 'Tuần đầu 1 bước mỗi ngày, từ ngày 31 khoảng 2 bước mỗi ngày.'] };
+  function pacePage(q, A) {
+    var m = model(q), ic = A.ic, from = q.from || 'today', cur = q.pick ? +q.pick : m.pace, keep = q.sc ? '&sc=' + q.sc : '', avg = avgMinutes();
+    var back = { survey: ['#/onboarding/1', 'Khảo sát'], account: ['#/account', 'Tài khoản'], map: ['#/ielts/plan' + (q.sc ? '?sc=' + q.sc : ''), 'Lộ trình'], today: ['#/ielts/plan/today' + (q.sc ? '?sc=' + q.sc : ''), 'Hôm nay'] }[from] || ['#/ielts/plan', 'Lộ trình'];
+    var need = Math.max(0, CUR.days_total - m.start + 1);
+    var cards = [12, 9, 6].map(function (p) {
+      var e = 0; while (e < 600 && paceCum(p, e + 1) < need) e++; e++;
+      var fin = addDays(m.todayIso, e - 1), hours = (avg * (p === 12 ? 1 : p === 9 ? 1.4 : 2.1) / 60).toFixed(1).replace('.0', '');
+      return '<label class="r7-pc' + (cur === p ? ' on' : '') + '"><input type="radio" name="r7pace" class="sr" value="' + p + '"' + (cur === p ? ' checked' : '') + ' data-act="r7:pick" data-p="' + p + '">' +
+        '<span class="r7-pc-r" aria-hidden="true"></span><span class="r7-pc-b"><b>' + paceName(p) + ' <i>' + PACE_TXT[p][0] + '</i></b><small>' + PACE_TXT[p][1] + '</small>' +
+        '<small>Khoảng ' + hours + ' giờ mỗi ngày · xong khoảng ' + dmy(fin) + '</small></span></label>';
+    }).join('');
+    var title = from === 'survey' ? 'Bạn muốn học xong trong bao lâu?' : 'Tốc độ học';
+    var sub = from === 'survey' ? 'Chọn nhịp hợp với bạn. Có thể đổi sau ở Tài khoản.' : 'Đổi lúc nào cũng được. Học nhanh hơn thì bước sau mở ngay, không phải chờ sang ngày mới.';
+    return '<div class="page r7 r7-pacepg"><a class="r7-lk r7-back" href="' + back[0] + '">' + ic('chevl', 16) + back[1] + '</a><header class="r7-head"><h1>' + title + '</h1><p class="r7-sub">' + sub + '</p></header>' +
+      '<div class="r7-pcs" role="radiogroup" aria-label="Tốc độ học">' + cards + '</div>' +
+      '<p class="r7-why">Chuỗi ngày tính khi bạn xong ít nhất số bước tối thiểu của tốc độ đã chọn. Bài kiểm tra chặng dưới 70% chỉ gợi ý ôn lại, không khoá.</p>' +
+      '<button type="button" class="btn pri r7-go" data-act="r7:savepace" data-p="' + cur + '" data-from="' + from + '">Lưu tốc độ ' + paceName(cur) + '</button></div>';
+  }
+
+  // ── Q35: thi vượt chặng — 20 câu trộn (nghĩa từ + ngữ pháp) của chặng, 10 phút, đạt ≥ 80% → cả chặng ✓ (màu khác "đã học") và mở chặng sau ──
+  var EXAM_N = 20, EXAM_MIN = 10, EXAM_PASS = 16;
+  var EXQ = [
+    ['Từ “reduce” nghĩa là gì?', ['tăng lên', 'giảm bớt', 'giữ lại', 'chia sẻ'], 1, 'Từ vựng'],
+    ['She ___ to school every day.', ['go', 'goes', 'going', 'gone'], 1, 'Ngữ pháp'],
+    ['Từ “improve” nghĩa là gì?', ['làm tốt hơn', 'làm hỏng', 'bỏ qua', 'so sánh'], 0, 'Từ vựng'],
+    ['They ___ playing football now.', ['is', 'am', 'are', 'be'], 2, 'Ngữ pháp'],
+    ['Từ “journey” nghĩa là gì?', ['bữa ăn', 'chuyến đi', 'căn phòng', 'tấm vé'], 1, 'Từ vựng']
+  ];
+  var ex = { u: null, i: 0, pick: null, ok: 0, hash: null };
+  function exUnit(q, m) { return +q.unit || dayOf(Math.min(m.cur, CUR.days_total)).unit; }
+  function examPage(q, A) {
+    var m = model(q), ic = A.ic, u = exUnit(q, m), x = unitOf(u), keep = q.sc ? '&sc=' + q.sc : '';
+    if (ex.hash !== location.hash) { ex.hash = location.hash; ex.i = q.step === 'q' ? Math.max(0, (+q.n || 1) - 1) : 0; ex.pick = null; ex.ok = +q.ok || 0; }
+    var step = q.step || 'intro', top = A.ui.examFrame, name = 'Chặng ' + u + ' · ' + x.topic_vi, mapHref = '#/ielts/plan?unit=' + u + keep;
+    if (step === 'q') {
+      var Q = EXQ[ex.i % EXQ.length], i = ex.i + 1, picked = ex.pick, opts = Q[1].map(function (t, k) {
+        var cls = 'r7-op' + (picked == null ? '' : k === Q[2] ? ' right' : k === picked ? ' wrong' : '');
+        return '<button type="button" class="' + cls + '" data-act="r7:ans" data-k="' + k + '"' + (picked != null ? ' disabled' : '') + '><span class="r7-opk">' + String.fromCharCode(65 + k) + '</span><span>' + esc(t) + '</span>' +
+          (picked != null && k === Q[2] ? ic('check', 18) : picked === k ? ic('x', 18) : '') + '</button>';
+      }).join('');
+      var body = '<section class="r7-xq"><p class="r7-eyebrow">' + Q[3] + '</p><h2>' + esc(Q[0]) + '</h2><div class="r7-ops" role="group" aria-label="Đáp án">' + opts + '</div>' +
+        (picked != null ? '<div class="r7-fb ' + (picked === Q[2] ? 'ok' : 'bad') + '" role="status">' + ic(picked === Q[2] ? 'check' : 'alert', 16) + (picked === Q[2] ? 'Đúng' : 'Chưa đúng. Đáp án: ' + esc(Q[1][Q[2]])) + '</div>' : '') + '</section>' +
+        '<button type="button" class="btn pri r7-go" data-act="r7:next"' + (picked == null ? ' disabled' : '') + '>' + (i >= EXAM_N ? 'Xem kết quả' : 'Câu tiếp') + '</button>';
+      return { full: true, html: top({ back: { label: 'Thoát', href: mapHref }, title: 'Thi vượt · ' + name, timer: 10 * 60 - i * 25, q: { bar: Math.round((i - 1) / EXAM_N * 100), label: 'Câu ' + i + '/' + EXAM_N }, body: body }) };
+    }
+    var res = step === 'pass' || step === 'fail', ok = step === 'pass' ? (+q.ok || 17) : (+q.ok || 13), pass = step === 'pass';
+    if (step === 'intro') {
+      var body2 = '<div class="page r7 r7-xin"><header class="r7-head"><p class="r7-eyebrow">' + esc(name) + '</p><h1>Thi vượt chặng</h1><p class="r7-sub">Đã quen bài của chặng này? Làm một bài trộn để đi thẳng sang chặng sau.</p></header>' +
+        '<ul class="r7-xl"><li>' + ic('list', 18) + '<span><b>' + EXAM_N + ' câu</b> trộn: nghĩa từ và ngữ pháp của chặng</span></li><li>' + ic('clock', 18) + '<span><b>' + EXAM_MIN + ' phút</b>, làm một lần</span></li>' +
+        '<li>' + ic('check', 18) + '<span>Đạt <b>≥ 80%</b> (' + EXAM_PASS + '/' + EXAM_N + '): cả chặng thành ✓, chặng sau mở ngay</span></li><li>' + ic('repeat', 18) + '<span>Chưa đạt: không mất gì, học bình thường hoặc thi lại (câu hỏi đổi mỗi lần)</span></li></ul>' +
+        '<a class="btn pri r7-go" href="#/ielts/plan/exam?unit=' + u + '&step=q' + keep + '">' + ic('play', 18) + 'Bắt đầu thi</a><a class="btn ghost r7-go" href="' + mapHref + '">Để sau</a></div>';
+      return { full: true, html: top({ back: { label: 'Lộ trình', href: mapHref }, title: 'Thi vượt', body: body2 }) };
+    }
+    var pct = Math.round(ok / EXAM_N * 100), nu = u < CUR.units.length ? unitOf(u + 1) : null;
+    var weak = '<p class="r7-sub">Cần ôn thêm: <b>Ngữ pháp</b> (3 câu sai) · <b>Từ vựng</b> (4 câu sai)</p>';
+    var body3 = '<div class="page r7 r7-xres ' + (pass ? 'pass' : 'fail') + '"><span class="r7-xbig" aria-hidden="true">' + ic(pass ? 'award' : 'repeat', 40) + '</span>' +
+      '<h1>' + (pass ? 'Qua chặng ' + u + '!' : 'Chưa qua lần này') + '</h1><p class="r7-xsc"><b>' + ok + '/' + EXAM_N + '</b> · ' + pct + '%</p>' +
+      '<div class="r7-bar r7-xbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i><em style="left:80%" aria-hidden="true"></em></div><p class="r7-sub">Cần ≥ 80% (' + EXAM_PASS + '/' + EXAM_N + ')</p>' +
+      (pass ? '<p class="r7-why">Cả chặng ' + u + ' đã thành ✓ (màu riêng: thi vượt). ' + (nu ? 'Chặng ' + nu.unit + ' · ' + esc(nu.topic_vi) + ' đã mở.' : '') + '</p>' +
+          '<a class="btn pri r7-go" href="#/ielts/plan?sc=' + (q.sc || 'mid') + '&unit=' + (nu ? nu.unit : u) + '&mastered=' + u + '&just=d' + (x.last_day) + '.0">Về bản đồ</a>' :
+        weak + '<p class="r7-why">Không sao, chặng vẫn mở. Học bình thường hoặc thi lại ngay (câu hỏi đổi mỗi lần).</p><a class="btn pri r7-go" href="#/ielts/plan/exam?unit=' + u + '&step=q' + keep + '">Thi lại</a><a class="btn out r7-go" href="' + mapHref + '">Học bình thường</a>') + '</div>';
+    return { full: true, html: top({ back: { label: 'Lộ trình', href: mapHref }, title: 'Kết quả thi vượt', body: body3 }) };
+  }
   function route(p, q, A) {
     if (!CUR) return null;
     if (p[0] === 'ielts' && p[1] === 'plan' && !q.s) {
       if (!p[2]) return { active: 'plan', html: map(q, A) };
       if (p[2] === 'today') return { active: 'plan', html: today(q, A) };
       if (p[2] === 'week') return { active: 'plan', html: list(q, A) };
+      if (p[2] === 'pace') return { active: 'plan', html: pacePage(q, A) };
+      if (p[2] === 'exam') return examPage(q, A);
       if (p[2] === 'road') { setTimeout(function () { A.redirect('/ielts/plan/week' + (q.sc ? '?sc=' + q.sc : '')); }, 0); return { active: 'plan', html: '<div class="page r7"></div>' }; }
     }
     if (q.node && /^d\d+\.\d$/.test(q.node)) { var n = nodeOf(q.node, A), h = n && EP.road.take(p, q, A, n); if (h) return { full: true, html: h }; }
@@ -356,13 +472,25 @@
     if (a === 'wk') { var w = +el.dataset.w; ui.open[w] = !ui.open[w]; return A.render(); }
     if (a === 'node') {
       var m0 = model(q), d0 = +el.dataset.d;
-      if (dayState(m0, d0) === 'locked') { mu.locked = d0; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return A.toast('Xong Ngày ' + m0.cur + ' và sang ngày mới để mở', 'Còn ' + (counts(m0, m0.cur).total - counts(m0, m0.cur).done) + ' mục hôm nay', 'lock'); }
+      if (dayState(m0, d0) === 'locked') { mu.locked = d0; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return A.toast('Xong Ngày ' + m0.cur + ' để mở', 'Còn ' + (counts(m0, m0.cur).total - counts(m0, m0.cur).done) + ' mục hôm nay', 'lock'); }
       mu.sel = String(d0); return A.render();
     }
     if (a === 'close') { var back = mu.sel; mu.sel = null; A.render(); var b = A.$('.road-un[data-d="' + back + '"]', A.frame); if (b) b.focus(); return; }
     if (a === 'cur') { mu.sel = null; return A.render(); }
     if (a === 'units') { mu.picker = !mu.picker; mu.pk = null; return A.render(); }
     if (a === 'unitgo') { mu.unit = Math.max(1, Math.min(CUR.units.length, +el.dataset.u)); mu.picker = false; mu.sel = null; mu.top = true; return A.render(); }
+    if (a === 'exam') return A.go('/ielts/plan/exam?unit=' + el.dataset.u + (q.sc ? '&sc=' + q.sc : ''));
+    if (a === 'pick') { var url = '/ielts/plan/pace?from=' + (q.from || 'today') + '&pick=' + el.dataset.p + (q.sc ? '&sc=' + q.sc : ''); return A.go(url); }
+    if (a === 'savepace') {
+      try { localStorage.setItem('ep-demo:ahead:pace', el.dataset.p); } catch (e) { /* demo only */ }
+      A.toast('Đã lưu tốc độ ' + paceName(+el.dataset.p), 'Mục tiêu mỗi ngày đã cập nhật', 'check');
+      return A.go(el.dataset.from === 'survey' ? '/onboarding/1' : el.dataset.from === 'account' ? '/account' : '/ielts/plan/today' + (q.sc ? '?sc=' + q.sc : ''));
+    }
+    if (a === 'ans') { if (ex.pick == null) { ex.pick = +el.dataset.k; if (ex.pick === EXQ[ex.i % EXQ.length][2]) ex.ok++; } return A.render(); }
+    if (a === 'next') {
+      if (ex.i + 1 >= EXAM_N) return A.go('/ielts/plan/exam?unit=' + exUnit(q, model(q)) + '&step=' + (ex.ok >= EXAM_PASS ? 'pass' : 'fail') + '&ok=' + ex.ok + (q.sc ? '&sc=' + q.sc : ''));
+      ex.i++; ex.pick = null; return A.render();
+    }
     if (a === 'start') {
       var m = model(q), id = itemId(m.cur, +el.dataset.i), n = nodeOf(id, A), h = hrefFor(n, A);
       return A.go(h + (h.indexOf('?') < 0 ? '?' : '&') + 'from=road&node=' + id);
@@ -371,7 +499,7 @@
   // Nạp dữ liệu 1 lần rồi vẽ lại (route trả null cho tới khi nạp xong → màn cũ không lộ ra vì ta trả khung chờ)
   var loading = false;
   function gate(p, q, A) {
-    if (!CUR && p[0] === 'ielts' && p[1] === 'plan' && !q.s && (!p[2] || p[2] === 'today' || p[2] === 'week' || p[2] === 'road')) {
+    if (!CUR && p[0] === 'ielts' && p[1] === 'plan' && !q.s && (!p[2] || p[2] === 'today' || p[2] === 'week' || p[2] === 'road' || p[2] === 'pace' || p[2] === 'exam')) {
       if (!loading) { loading = true; A.loadData('road').then(function (d) { CUR = d; loading = false; A.render(); }, function () { loading = false; }); }
       return { active: 'plan', html: '<div class="page r7"><p class="r7-sub">Đang tải lộ trình…</p></div>' };
     }
@@ -393,7 +521,7 @@
       if (q.lock) { mu.toasted = h; var lk = A.$('.road-un.st-locked', A.frame); if (lk) setTimeout(function () { act('node', lk, A); }, 250); }
       else if (jm) {
         mu.toasted = h; var dd = dayOf(+jm[1]), c = counts(m, +jm[1]), it = dd && dd.items[+jm[2]];
-        if (it) A.toast(c.all ? 'Xong Ngày ' + dd.day : 'Xong: ' + it.title_vi, c.all ? 'Ngày sau mở khi sang ngày mới' : 'Ngày ' + dd.day + ' · ' + c.done + '/' + c.total + ' mục', 'award');
+        if (it) A.toast(+jm[1] < m.cur ? 'Xong Ngày ' + dd.day : 'Xong: ' + it.title_vi, jm && +jm[1] < m.cur ? 'Ngày ' + m.cur + ' đã mở: học tiếp ngay' : 'Ngày ' + dd.day + ' · ' + c.done + '/' + c.total + ' mục', 'award');
       }
     }
   }
@@ -416,15 +544,28 @@
     ['#/ielts/plan/today?sc=first', '16 · Hôm nay: ngày đầu'],
     ['#/ielts/plan/today?sc=mid', '17 · Hôm nay: đang làm dở'],
     ['#/ielts/plan/today?sc=done', '18 · Hôm nay: đã đạt, còn mục thêm'],
-    ['#/ielts/plan/today?sc=all', '19 · Hôm nay: đã xong hết'],
+    ['#/ielts/plan/today?sc=ahead', '19 · Hôm nay: đi trước (tốc độ 6 tháng)'],
     ['#/ielts/plan/today?sc=rest', '20 · Hôm nay: ngày kiểm tra chặng'],
     ['#/ielts/plan/today?sc=survey', '21 · Hôm nay: bắt đầu theo khảo sát'],
     ['#/ielts/plan/today?sc=nosurvey', '22 · Hôm nay: chưa khảo sát'],
     ['#/ielts/plan/today?sc=end', '23 · Hôm nay: hoàn thành toàn bộ'],
     ['#/ielts/plan/week?sc=mid', '24 · Dạng danh sách: tuần hiện tại mở'],
     ['#/ielts/plan/week?sc=survey', '25 · Dạng danh sách: bỏ qua theo khảo sát'],
-    ['#/ielts/plan/week?sc=end', '26 · Dạng danh sách: hoàn thành toàn bộ']
+    ['#/ielts/plan/week?sc=end', '26 · Dạng danh sách: hoàn thành toàn bộ'],
+    ['#/ielts/plan?sc=ahead', '27 · Bản đồ: đi trước 3 ngày (6 tháng)'],
+    ['#/ielts/plan?sc=behind', '28 · Bản đồ: chậm 2 ngày'],
+    ['#/ielts/plan/today?sc=behind', '29 · Hôm nay: chậm, mục tiêu 2 bước'],
+    ['#/ielts/plan/today?sc=pace6', '30 · Hôm nay: 6 tháng, mục tiêu Bước 44 → 45'],
+    ['#/ielts/plan?sc=done&just=d37.2', '31 · Xong bước → bước sau mở ngay'],
+    ['#/ielts/plan/pace?from=survey&sc=first', '32 · Chọn tốc độ (khảo sát)'],
+    ['#/ielts/plan/pace?from=account&pick=6&sc=mid', '33 · Chọn tốc độ (Tài khoản): 6 tháng'],
+    ['#/ielts/plan?sc=mid&unit=4', '34 · Chặng đang học có nút Thi vượt'],
+    ['#/ielts/plan/exam?unit=4&sc=mid', '35 · Thi vượt: giới thiệu'],
+    ['#/ielts/plan/exam?unit=4&sc=mid&step=q&n=7', '36 · Thi vượt: câu 7/20'],
+    ['#/ielts/plan/exam?unit=4&sc=mid&step=pass&ok=17', '37 · Thi vượt: đạt 17/20'],
+    ['#/ielts/plan/exam?unit=4&sc=mid&step=fail&ok=13', '38 · Thi vượt: chưa đạt 13/20'],
+    ['#/ielts/plan?sc=mid&unit=2&mastered=2', '39 · Chặng đã thi vượt (✓ màu riêng)']
   ];
   EP.register({ id: 'road7', prefix: 'r7', sprint: 'Q20b', title: 'Lộ trình 0→7.0: bản đồ + Hôm nay', screens: SCREENS, route: gate, act: act, streak: streak, after: after,
-    reset: function () { ui.open = null; ui.hash = null; mu.hash = null; mu.unit = null; mu.sel = null; } });
+    reset: function () { ui.open = null; ui.hash = null; mu.hash = null; mu.unit = null; mu.sel = null; ex.hash = null; } });
 })();
