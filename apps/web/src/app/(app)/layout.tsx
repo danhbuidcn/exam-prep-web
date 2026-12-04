@@ -57,7 +57,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           goal={progress.goal}
           locale={locale}
         />
-        <main className="w-full flex-1 p-4 sm:p-8">
+        <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24">
           <SubHead program={program} locale={locale} />
           <GroupTabs program={program} locale={locale} />
           {children}

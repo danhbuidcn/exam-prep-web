@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A7 xong. Bước tiếp: A8.
+- Đang ở: phần A xong (A1–A8). Bước tiếp: B2 (B1 làm trong sprint Học vượt).
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -36,7 +36,8 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
   - Kết quả: `revealOnOpen` trong `components/road/helpers.ts` (chỉ cuộn khi nút hiện tại nằm dưới mép màn) dùng cho bản đồ Lộ trình, bản đồ ngày, bản đồ Phát âm. Ảnh 390/1440: chip tiến độ, "Hôm nay", "Thi vượt chặng", tab Chính tả/Shadowing/Phát âm hiện đủ.
 - [x] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
   - Kết quả: nhãn ô tick cao 44 px (bấm cả dòng chữ), link chân form + trang pháp lý `inline-flex min-h-11`, vạch chuyển bước có vùng bấm mở rộng (`before:-inset-y-4`). Đo /signup, /privacy: 44 px. /login dùng chung `auth-form.tsx`; lúc đo máy chủ dev còn giữ bản cũ của /login, cần đo lại ở C2.
-- [ ] A8. Nút ✨: trang chừa khoảng dưới để không đè nội dung cuối (B-shell-3, B-dash-2).
+- [x] A8. Nút ✨: trang chừa khoảng dưới để không đè nội dung cuối (B-shell-3, B-dash-2).
+  - Kết quả: `main` trong `(app)/layout.tsx` thêm `pb-24` (96 px > nút 56 px + lề). Ảnh cuộn đáy 390 (ready, dashboard) và 1440 (dashboard): nút cuối và "Xem thống kê" không còn bị đè.
 
 Phần B — đổi chữ / bố cục (mockup trước, rồi code):
 - [ ] B1. Một nguồn số "hôm nay" + từ ngữ "bước/ngày", "band tự khai" (B-dash-1, B-dash-3, B-acct-3, B-road-2, B-road-5, B-shell-1) → làm trong Bước 2 của [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md).
