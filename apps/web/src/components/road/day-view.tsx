@@ -33,7 +33,7 @@ function Why({ plan, locale }: { plan: TodayView; locale: Locale }) {
     return (
       <p className="text-sm text-muted-foreground" data-testid="day-why">
         {t(locale, "day.whyNone")}{" "}
-        <Link href="/ielts/onboarding" className="inline-flex min-h-11 items-center font-semibold text-primary">
+        <Link href="/ielts/diagnostic" className="inline-flex min-h-11 items-center font-semibold text-primary">
           {t(locale, "day.doSurvey")}
         </Link>
       </p>
