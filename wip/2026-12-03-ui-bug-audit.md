@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: Bước 1 xong, kết quả kiểm máy web đã ghi ở mục "Kiểm máy web" trong `ui-bugs/index.md`. Bước tiếp: Bước 2 (mockup). Lượt kiểm mockup có thể đã chạy nền: có file `docs/reviews/2026-12-03-ui-bugs/mockup.done` thì đọc `mockup-ux-audit.txt`, `mockup-touch.json`, `mockup-shell.log`; chưa có thì chạy lại 3 lệnh ở Bước 2.
+- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `auth`.
 - Việc nhỏ cho công cụ: sửa `templateOf` trong `tools/ui-bug-crawl.mjs` để id trong `seeds.txt` khớp đúng route, rồi quét lại các route còn thiếu (`--match`).
 - Bước tiếp: làm ô chưa tick đầu tiên trong Plan. Lỗi ghi vào [ui-bugs](../docs/reviews/2026-12-03-ui-bugs/index.md), mỗi lỗi 1 dòng có mã `B-<khu>-<số>`.
 - Không sửa code trong việc này: chỉ điều tra và ghi lại (owner 2026-12-03: điều tra → ghi → plan → mới sửa).
@@ -32,7 +32,8 @@ Trạng thái: 🔄 đang làm
   - Lệnh: `set -a; . apps/web/.env.local; set +a; node tools/ui-bug-crawl.mjs` (~30 phút, cần Docker app :3002). Route động chưa có link: thêm id vào `docs/reviews/2026-12-03-ui-bugs/seeds.txt`. Ảnh ở `shots/` (gitignore).
   - Còn thiếu ảnh (phải mở bằng tay ở Bước 3): `/ielts/[skill]/[id]/result`, `/ielts/exam/run/[id]/review`, `/ielts/samples/[slug]`, `/ielts/lessons/[code]`, `/ielts/impromptu/run/[id]` (tạo khi bấm nút).
   - Kết quả lượt 1: 366 lượt, tràn ngang 0, HTTP lỗi 0, chữ cắt 43 route, bị che 43 route, khối rỗng 3, lỗi console 3, chậm > 5 s 6 route → `ui-bugs/index.md` mục "Kiểm máy web".
-- [ ] 2. Chạy kiểm máy mockup: `node tools/ux-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-ux-audit.txt`, `node tools/mockup-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-touch.json`, `node tools/check-shell.mjs > docs/reviews/2026-12-03-ui-bugs/mockup-shell.log` → ghi tóm tắt.
+- [x] 2. Chạy kiểm máy mockup: `node tools/ux-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-ux-audit.txt`, `node tools/mockup-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-touch.json`, `node tools/check-shell.mjs > docs/reviews/2026-12-03-ui-bugs/mockup-shell.log` → ghi tóm tắt.
+  - Kết quả: khung OK, ux-audit 0 lỗi, nút < 44 px ở 183/548 màn (1453 nút, 1008 là chữ Shadowing) → `ui-bugs/index.md` mục "Kiểm máy mockup".
 - [ ] 3. Kiểm từng khu (máy + mắt + bấm luồng), tick khu xong và ghi số lỗi:
 
 | Khu | Web route | Mockup | Xong | Số lỗi |

@@ -1,0 +1,2736 @@
+[
+ {
+  "module": "s1-account",
+  "label": "1 · Đăng nhập",
+  "hash": "#/login",
+  "small": [
+   "a \"Quên mật khẩu?\" 120x36",
+   "a \"Tạo tài khoản\" 103x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "2 · Đăng nhập · sai mật khẩu",
+  "hash": "#/login?err=1",
+  "small": [
+   "a \"Quên mật khẩu?\" 120x36",
+   "a \"Tạo tài khoản\" 103x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "3 · Đăng nhập · đang xử lý",
+  "hash": "#/login?busy=1",
+  "small": [
+   "a \"Quên mật khẩu?\" 120x36",
+   "a \"Tạo tài khoản\" 103x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "4 · Đăng ký (2 ô tick)",
+  "hash": "#/signup",
+  "small": [
+   "input \"\" 20x20",
+   "a \"Điều khoản sử dụng\" 134x18",
+   "a \"Chính sách bảo mật\" 138x18",
+   "input \"\" 20x20",
+   "a \"Đăng nhập\" 83x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "5 · Đăng ký · lỗi + chưa đồng ý",
+  "hash": "#/signup?err=1",
+  "small": [
+   "input \"\" 20x20",
+   "a \"Điều khoản sử dụng\" 134x18",
+   "a \"Chính sách bảo mật\" 138x18",
+   "input \"\" 20x20",
+   "a \"Đăng nhập\" 83x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "6 · Quên mật khẩu",
+  "hash": "#/forgot",
+  "small": [
+   "a \"Quay lại đăng nhập\" 142x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "7 · Quên mật khẩu · email sai",
+  "hash": "#/forgot?err=1",
+  "small": [
+   "a \"Quay lại đăng nhập\" 142x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "8 · Kiểm tra email (đăng ký)",
+  "hash": "#/check-email?kind=signup&email=hoc@example.com",
+  "small": [
+   "a \"Quay lại đăng nhập\" 142x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "9 · Kiểm tra email (đặt lại)",
+  "hash": "#/check-email?kind=reset&email=hoc@example.com",
+  "small": [
+   "a \"Quay lại đăng nhập\" 142x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "13 · Điều khoản sử dụng",
+  "hash": "#/terms",
+  "small": [
+   "a \"Chính sách bảo mật\" 146x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "14 · Chính sách bảo mật",
+  "hash": "#/privacy",
+  "small": [
+   "a \"Điều khoản sử dụng\" 142x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "23 · Khảo sát 7 · ngày thi",
+  "hash": "#/onboarding/7?s=demo",
+  "small": [
+   "input[s1:noexam] \"\" 20x20"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "24 · Khảo sát 7 · bảng lịch",
+  "hash": "#/onboarding/7?s=demo&cal=1",
+  "small": [
+   "button[s1:calpick] \"26\" 42x44",
+   "button[s1:calpick] \"27\" 42x44",
+   "button[s1:calpick] \"28\" 42x44",
+   "button[s1:calpick] \"29\" 42x44",
+   "button[s1:calpick] \"30\" 42x44",
+   "button[s1:calpick] \"1\" 42x44",
+   "button[s1:calpick] \"2\" 42x44",
+   "button[s1:calpick] \"3\" 42x44",
+   "button[s1:calpick] \"4\" 42x44",
+   "button[s1:calpick] \"5\" 42x44",
+   "button[s1:calpick] \"6\" 42x44",
+   "button[s1:calpick] \"7\" 42x44",
+   "button[s1:calpick] \"8\" 42x44",
+   "button[s1:calpick] \"9\" 42x44",
+   "button[s1:calpick] \"10\" 42x44",
+   "button[s1:calpick] \"11\" 42x44",
+   "button[s1:calpick] \"12\" 42x44",
+   "button[s1:calpick] \"13\" 42x44",
+   "button[s1:calpick] \"14\" 42x44",
+   "button[s1:calpick] \"15\" 42x44",
+   "button[s1:calpick] \"16\" 42x44",
+   "button[s1:calpick] \"17\" 42x44",
+   "button[s1:calpick] \"18\" 42x44",
+   "button[s1:calpick] \"19\" 42x44",
+   "button[s1:calpick] \"20\" 42x44",
+   "button[s1:calpick] \"21\" 42x44",
+   "button[s1:calpick] \"22\" 42x44",
+   "button[s1:calpick] \"23\" 42x44",
+   "button[s1:calpick] \"24\" 42x44",
+   "button[s1:calpick] \"25\" 42x44",
+   "button[s1:calpick] \"26\" 42x44",
+   "button[s1:calpick] \"27\" 42x44",
+   "button[s1:calpick] \"28\" 42x44",
+   "button[s1:calpick] \"29\" 42x44",
+   "button[s1:calpick] \"30\" 42x44",
+   "button[s1:calpick] \"31\" 42x44",
+   "button[s1:calpick] \"1\" 42x44",
+   "button[s1:calpick] \"2\" 42x44",
+   "button[s1:calpick] \"3\" 42x44",
+   "button[s1:calpick] \"4\" 42x44",
+   "button[s1:calpick] \"5\" 42x44",
+   "button[s1:calpick] \"6\" 42x44",
+   "input[s1:noexam] \"\" 20x20"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "30 · Cài đặt · Học tập",
+  "hash": "#/settings",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "31 · Cài đặt · lỗi nhập",
+  "hash": "#/settings?err=1",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "32 · Cài đặt · ô chọn múi giờ",
+  "hash": "#/settings?pick=tz",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "33 · Cài đặt · bảng lịch",
+  "hash": "#/settings?cal=1",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "34 · Cài đặt · hộp thoại sửa (điện thoại)",
+  "hash": "#/settings?edit=minutes",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "35 · Cài đặt · band kỹ năng (điện thoại)",
+  "hash": "#/settings?edit=skills",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "36 · Cài đặt · AI (chưa đồng ý)",
+  "hash": "#/settings?tab=ai",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "37 · Cài đặt · AI (đã đồng ý)",
+  "hash": "#/settings?tab=ai&voice=1",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "38 · Cài đặt · Quản trị",
+  "hash": "#/settings?tab=admin",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "39 · Quản trị · chưa có khoá AI",
+  "hash": "#/settings?tab=admin&ai=none",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "40 · Quản trị · báo lỗi đã sửa",
+  "hash": "#/settings?tab=admin&rf=fixed",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "41 · Quản trị · chưa có báo lỗi",
+  "hash": "#/settings?tab=admin&reports=none",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "42 · Quản trị · sửa khoá (điện thoại)",
+  "hash": "#/settings?tab=admin&edit=key",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "43 · Cài đặt · đang tải",
+  "hash": "#/settings?state=loading",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "44 · Cài đặt · lỗi tải",
+  "hash": "#/settings?state=error",
+  "small": [
+   "a \"AI\" 38x44"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "51 · Toast huy hiệu",
+  "hash": "#/ielts/dashboard?s1t=badge",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s1-account",
+  "label": "52 · Toast lên cấp",
+  "hash": "#/ielts/dashboard?s1t=level",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Đề thi thử · Reading",
+  "hash": "#/ielts/mock-tests",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44",
+   "button[s2:module] \"Đổi sang General\" 101x16"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Đề thi thử · Listening",
+  "hash": "#/ielts/mock-tests?tab=listening",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Hộp chọn phạm vi · cả đề",
+  "hash": "#/ielts/mock-tests?tab=listening&scope=m1t1",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Hộp chọn phạm vi · luyện từng phần",
+  "hash": "#/ielts/mock-tests?tab=listening&scope=m1t1&mode=parts",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Hộp làm lại",
+  "hash": "#/ielts/mock-tests?redo=1",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44",
+   "button[s2:module] \"Đổi sang General\" 101x16"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Danh sách · đang tải",
+  "hash": "#/ielts/mock-tests?state=loading",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Danh sách · lỗi tải",
+  "hash": "#/ielts/mock-tests?state=error",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Danh sách · không có đề",
+  "hash": "#/ielts/mock-tests?empty=1",
+  "small": [
+   "a \"Đọc\" 43x44",
+   "a \"Viết\" 42x44",
+   "a \"Nói\" 38x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Kết quả cả đề · Listening",
+  "hash": "#/ielts/listening/m1t1/result?attempt=a1",
+  "small": [
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Kết quả luyện phần · Reading",
+  "hash": "#/ielts/reading/m1t1/result?attempt=a2",
+  "small": [
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Kết quả · đã xem đáp án trước",
+  "hash": "#/ielts/listening/m1t1/result?attempt=a3",
+  "small": [
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44"
+  ]
+ },
+ {
+  "module": "s2-tests",
+  "label": "Kết quả cả đề · Reading",
+  "hash": "#/ielts/reading/m1t1/result?attempt=a4",
+  "small": [
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44",
+   "button[s2:open] \"Vì sao\" 43x44"
+  ]
+ },
+ {
+  "module": "s3-grammar",
+  "label": "14 · Chính tả: Chép câu",
+  "hash": "#/ielts/dictation/d1?mode=full",
+  "small": [
+   "input \"Từ 1\" 41x44",
+   "input \"Từ 2\" 41x44",
+   "input \"Từ 3\" 41x44"
+  ]
+ },
+ {
+  "module": "s3-grammar",
+  "label": "14b · Chính tả: đã chấm có ô sai",
+  "hash": "#/ielts/dictation/d1?mode=full&at=3&g=bad",
+  "small": [
+   "input \"Từ 1\" 41x44",
+   "input \"Từ 3\" 41x44",
+   "input \"Từ 6\" 41x44"
+  ]
+ },
+ {
+  "module": "s3-grammar",
+  "label": "16 · Chính tả: lỗi âm thanh",
+  "hash": "#/ielts/dictation/d1?mode=full&audio=err",
+  "small": [
+   "input \"Từ 1\" 41x44",
+   "input \"Từ 2\" 41x44",
+   "input \"Từ 3\" 41x44"
+  ]
+ },
+ {
+  "module": "s3-grammar",
+  "label": "17 · Chính tả: chọn tốc độ",
+  "hash": "#/ielts/dictation/d1?mode=full&dd=speed",
+  "small": [
+   "input \"Từ 1\" 41x44",
+   "input \"Từ 2\" 41x44",
+   "input \"Từ 3\" 41x44"
+  ]
+ },
+ {
+  "module": "s3-grammar",
+  "label": "18 · Chính tả: tự phát lại",
+  "hash": "#/ielts/dictation/d1?mode=full&dd=replay",
+  "small": [
+   "input \"Từ 1\" 41x44",
+   "input \"Từ 2\" 41x44",
+   "input \"Từ 3\" 41x44",
+   "button[s3g:dgap] \"1s\" 36x44",
+   "button[s3g:dgap] \"2s\" 39x44",
+   "button[s3g:dgap] \"3s\" 39x44"
+  ]
+ },
+ {
+  "module": "s3-vocab",
+  "label": "1 · Nhóm từ (165 nhóm thật)",
+  "hash": "#/ielts/vocab",
+  "small": [
+   "button[s3v:libLv] \"B1\" 40x44",
+   "button[s3v:libLv] \"B2\" 43x44"
+  ]
+ },
+ {
+  "module": "s3-vocab",
+  "label": "2 · Lọc Gốc từ",
+  "hash": "#/ielts/vocab?tab=groups&type=root",
+  "small": [
+   "button[s3v:libLv] \"B1\" 40x44",
+   "button[s3v:libLv] \"B2\" 43x44"
+  ]
+ },
+ {
+  "module": "s3-vocab",
+  "label": "13 · Thư viện (1277 mục từ)",
+  "hash": "#/ielts/vocab?tab=lib",
+  "small": [
+   "button[s3v:libLv] \"A2\" 44x44",
+   "button[s3v:libLv] \"B1\" 39x44",
+   "button[s3v:libLv] \"B2\" 43x44"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "19. Kết quả Viết · xong",
+  "hash": "#/ielts/feedback/writing/f1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "20. Phản hồi chi tiết",
+  "hash": "#/ielts/feedback/writing/f1?tab=grammar",
+  "small": [
+   "a \"Nhận xét\" 358x21",
+   "a \"Bài ngữ pháp: Present si\" 190x24",
+   "a \"Bài ngữ pháp: Present si\" 190x24",
+   "a \"Bài ngữ pháp: Articles (\" 219x24",
+   "a \"Bài ngữ pháp: Articles (\" 219x24",
+   "a \"Bài ngữ pháp: Present si\" 190x24",
+   "a \"Bài ngữ pháp: Articles (\" 219x24"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "21. Bài mẫu band 9",
+  "hash": "#/ielts/feedback/writing/f1?view=model",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "22. Đang chấm",
+  "hash": "#/ielts/feedback/writing/f2",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "23. Hết lượt AI",
+  "hash": "#/ielts/feedback/writing/f3",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "24. Chưa có khoá AI",
+  "hash": "#/ielts/feedback/writing/f4",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "25. Chấm lỗi",
+  "hash": "#/ielts/feedback/writing/f5",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "26. Quá ngắn",
+  "hash": "#/ielts/feedback/writing/f6",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "27. Cả đề · band chung",
+  "hash": "#/ielts/feedback/writing/f7",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "39. Kết quả Nói · xong",
+  "hash": "#/ielts/feedback/speaking/g1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "40. Fluency",
+  "hash": "#/ielts/feedback/speaking/g1?tab=fluency",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "41. Pronunciation",
+  "hash": "#/ielts/feedback/speaking/g1?tab=pron",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "42. Grammar",
+  "hash": "#/ielts/feedback/speaking/g1?tab=grammar",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "43. Grammar · không lỗi",
+  "hash": "#/ielts/feedback/speaking/g1?tab=grammar&clean=1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "44. Câu không chấm",
+  "hash": "#/ielts/feedback/speaking/g2",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "45. Chờ nhận giọng",
+  "hash": "#/ielts/feedback/speaking/g3",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "46. Không câu nào đủ chấm",
+  "hash": "#/ielts/feedback/speaking/g4",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "47. Đang chấm",
+  "hash": "#/ielts/feedback/speaking/g5",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "48. Hết lượt AI",
+  "hash": "#/ielts/feedback/speaking/g6",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "49. Chấm lỗi",
+  "hash": "#/ielts/feedback/speaking/g7",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "50. Thẻ lỗi câu",
+  "hash": "#/ielts/feedback/writing/f1?card=1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "51. Kết quả kiểm tra",
+  "hash": "#/ielts/feedback/writing/f1?card=1&checked=1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "52. Xem đáp án",
+  "hash": "#/ielts/feedback/writing/f1?card=1&answer=1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "53. Nói lại cả câu",
+  "hash": "#/ielts/feedback/speaking/g1?card=1&say=1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "54. Thẻ từ vựng",
+  "hash": "#/ielts/feedback/writing/f1?card=v1",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "55. Viết lại · hết lượt AI",
+  "hash": "#/ielts/feedback/writing/f1?card=1&quota=0",
+  "small": [
+   "a \"Nhận xét\" 358x21"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "61. Cài đặt",
+  "hash": "#/ielts/impromptu?set=1",
+  "small": [
+   "button[s4:imp-sound] \"Âm thanh khi quay\" 44x24",
+   "button[s4:imp-vi] \"Nhận xét tiếng Việt\" 44x24",
+   "button[s4:imp-shint] \"Hiện gợi ý ngay\" 44x24"
+  ]
+ },
+ {
+  "module": "s4-write-speak",
+  "label": "66. Lỗi lặp Viết & Nói",
+  "hash": "#/ielts/mistakes",
+  "small": [
+   "a \"Mở bài gốc\" 77x18",
+   "a \"Mở bài gốc\" 77x18",
+   "a \"Mở bài gốc\" 77x18"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "1 · Lộ trình sẵn sàng (khả thi)",
+  "hash": "#/ielts/onboarding/ready",
+  "small": [
+   "a \"Xem Lộ trình\" 107x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "1b · Lộ trình sẵn sàng (rất tham vọng)",
+  "hash": "#/ielts/onboarding/ready?f=very",
+  "small": [
+   "a \"Xem Lộ trình\" 107x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "2 · Kiểm tra đầu vào: giới thiệu",
+  "hash": "#/ielts/diagnostic",
+  "small": [
+   "a \"Chỉ làm Viết & Nói\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "3f · Kết quả Viết + Nói",
+  "hash": "#/ielts/diagnostic/sw/result?st=done",
+  "small": [
+   "a \"6 chỗ cần sửa\" 324x36",
+   "a \"4 chỗ cần sửa\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4 · Tổng quan: Bước giữa chừng",
+  "hash": "#/ielts/dashboard",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4a · Tổng quan: người mới",
+  "hash": "#/ielts/dashboard?s=new",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4b · Tổng quan: đã đạt hôm nay",
+  "hash": "#/ielts/dashboard?s=done",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4d · Tổng quan: tầng Tiền IELTS",
+  "hash": "#/ielts/dashboard?sug=foundation",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4g · Menu tài khoản (có Thông báo)",
+  "hash": "#/ielts/dashboard?acct=1",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4g2 · Hộp thông báo mở từ tài khoản",
+  "hash": "#/ielts/dashboard?bell=1",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "4h · Band dự đoán",
+  "hash": "#/ielts/dashboard?dlg=band",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "6 · Thống kê: tháng",
+  "hash": "#/ielts/stats",
+  "small": [
+   "a \"Mở Đường học\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "6a · Thống kê: tuần",
+  "hash": "#/ielts/stats?r=week",
+  "small": [
+   "a \"Mở Đường học\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "6b · Thống kê: 6 tháng",
+  "hash": "#/ielts/stats?r=6m",
+  "small": [
+   "a \"Mở Đường học\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "6c · Thống kê: chưa có bài",
+  "hash": "#/ielts/stats?r=empty",
+  "small": [
+   "a \"Mở Đường học\" 324x36"
+  ]
+ },
+ {
+  "module": "s5-plan-stats",
+  "label": "6d · Thống kê: khối lỗi",
+  "hash": "#/ielts/stats?err=chart",
+  "small": [
+   "a \"Mở Đường học\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Shadowing · thư viện (Tất cả)",
+  "hash": "#/ielts/shadowing",
+  "small": [
+   "a \"Xem tất cả ›\" 85x20",
+   "a \"Xem tất cả ›\" 85x20"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · nghe câu",
+  "hash": "#/ielts/shadowing/c1?at=2",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · tô từ, IPA, bản dịch",
+  "hash": "#/ielts/shadowing/c1?at=2&play=1&w=3&ipa=1&tr=1",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · đang ghi",
+  "hash": "#/ielts/shadowing/c1?at=2&mode=rec&rec=1",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · chấm Tốt",
+  "hash": "#/ielts/shadowing/c1?at=2&r=b",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · chấm Khá",
+  "hash": "#/ielts/shadowing/c1?at=2&r=a",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · chấm Thử lại",
+  "hash": "#/ielts/shadowing/c1?at=3&r=a&ipa=1",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"would\" 49x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"large\" 42x28",
+   "button[s6:sh-word] \"coffee\" 53x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"milk,\" 38x28",
+   "button[s6:sh-word] \"please.\" 58x28",
+   "button[s6:sh-word] \"Sure.\" 47x30",
+   "button[s6:sh-word] \"Would\" 58x30",
+   "button[s6:sh-word] \"you\" 34x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"anything\" 80x30",
+   "button[s6:sh-word] \"to\" 21x30",
+   "button[s6:sh-word] \"eat\" 32x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"that?\" 50x30",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · im lặng",
+  "hash": "#/ielts/shadowing/c1?at=2&mode=rec&r=silent",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · chấm lỗi",
+  "hash": "#/ielts/shadowing/c1?at=2&mode=rec&r=err",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · tuỳ chọn",
+  "hash": "#/ielts/shadowing/c1?at=2&opts=1",
+  "small": [
+   "button[s6:sh-opt] \"1×\" 36x44",
+   "button[s6:sh-opt] \"×1\" 36x44",
+   "button[s6:sh-opt] \"×2\" 40x44",
+   "button[s6:sh-opt] \"×3\" 40x44",
+   "button[s6:sh-opt] \"×5\" 40x44",
+   "button[s6:sh-opt] \"3s\" 39x44",
+   "button[s6:sh-opt] \"5s\" 39x44",
+   "button[s6:sh-ipa] \"Hiện IPA\" 44x24",
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · tra từ",
+  "hash": "#/ielts/shadowing/c1?at=2&word=coffee",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · tra từ (hỏi AI)",
+  "hash": "#/ielts/shadowing/c1?at=2&word=zzz",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Trình phát · hết bài",
+  "hash": "#/ielts/shadowing/c1?at=9&end=1",
+  "small": [
+   "button[s6:sh-tr] \"Bản dịch\" 44x24",
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"would\" 49x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"large\" 42x28",
+   "button[s6:sh-word] \"coffee\" 53x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"milk,\" 38x28",
+   "button[s6:sh-word] \"please.\" 58x28",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 49x30",
+   "button[s6:sh-word] \"this\" 35x30",
+   "button[s6:sh-word] \"way.\" 45x30",
+   "button[s6:sh-word] \"Enjoy\" 50x30",
+   "button[s6:sh-word] \"your\" 41x30",
+   "button[s6:sh-word] \"breakfast!\" 94x30"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài của bạn · dịch lỗi",
+  "hash": "#/ielts/shadowing/u1?at=2&trs=err",
+  "small": [
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài của bạn · chưa dịch",
+  "hash": "#/ielts/shadowing/u1?at=2&trs=none",
+  "small": [
+   "button[s6:sh-word] \"Good\" 45x28",
+   "button[s6:sh-word] \"morning!\" 70x28",
+   "button[s6:sh-word] \"What\" 44x28",
+   "button[s6:sh-word] \"can\" 31x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"get\" 28x28",
+   "button[s6:sh-word] \"for\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"today?\" 58x28",
+   "button[s6:sh-word] \"I\" 7x30",
+   "button[s6:sh-word] \"would\" 56x30",
+   "button[s6:sh-word] \"like\" 32x30",
+   "button[s6:sh-word] \"a\" 14x30",
+   "button[s6:sh-word] \"large\" 47x30",
+   "button[s6:sh-word] \"coffee\" 60x30",
+   "button[s6:sh-word] \"with\" 41x30",
+   "button[s6:sh-word] \"milk,\" 44x30",
+   "button[s6:sh-word] \"please.\" 67x30",
+   "button[s6:sh-word] \"Sure.\" 41x28",
+   "button[s6:sh-word] \"Would\" 51x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"like\" 28x28",
+   "button[s6:sh-word] \"anything\" 70x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"eat\" 28x28",
+   "button[s6:sh-word] \"with\" 36x28",
+   "button[s6:sh-word] \"that?\" 44x28",
+   "button[s6:sh-word] \"Yes,\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"will\" 28x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"slice\" 38x28",
+   "button[s6:sh-word] \"of\" 18x28",
+   "button[s6:sh-word] \"chocolate\" 82x28",
+   "button[s6:sh-word] \"cake.\" 44x28",
+   "button[s6:sh-word] \"That\" 39x28",
+   "button[s6:sh-word] \"comes\" 54x28",
+   "button[s6:sh-word] \"to\" 19x28",
+   "button[s6:sh-word] \"six\" 23x28",
+   "button[s6:sh-word] \"dollars\" 56x28",
+   "button[s6:sh-word] \"and\" 32x28",
+   "button[s6:sh-word] \"fifty\" 35x28",
+   "button[s6:sh-word] \"cents.\" 50x28",
+   "button[s6:sh-word] \"Can\" 34x28",
+   "button[s6:sh-word] \"I\" 6x28",
+   "button[s6:sh-word] \"pay\" 32x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"card?\" 47x28",
+   "button[s6:sh-word] \"Of\" 21x28",
+   "button[s6:sh-word] \"course.\" 60x28",
+   "button[s6:sh-word] \"Please\" 54x28",
+   "button[s6:sh-word] \"tap\" 29x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"card\" 38x28",
+   "button[s6:sh-word] \"here.\" 41x28",
+   "button[s6:sh-word] \"Thank\" 50x28",
+   "button[s6:sh-word] \"you.\" 35x28",
+   "button[s6:sh-word] \"Do\" 24x28",
+   "button[s6:sh-word] \"you\" 30x28",
+   "button[s6:sh-word] \"have\" 40x28",
+   "button[s6:sh-word] \"a\" 12x28",
+   "button[s6:sh-word] \"table\" 43x28",
+   "button[s6:sh-word] \"by\" 21x28",
+   "button[s6:sh-word] \"the\" 28x28",
+   "button[s6:sh-word] \"window?\" 73x28",
+   "button[s6:sh-word] \"Right\" 43x28",
+   "button[s6:sh-word] \"this\" 31x28",
+   "button[s6:sh-word] \"way.\" 40x28",
+   "button[s6:sh-word] \"Enjoy\" 44x28",
+   "button[s6:sh-word] \"your\" 36x28",
+   "button[s6:sh-word] \"breakfast!\" 82x28"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel nổi · trống",
+  "hash": "#/ielts/dashboard?tutor=open&empty=1",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel nổi · hội thoại chính",
+  "hash": "#/ielts/dashboard?tutor=open",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel ngữ cảnh · màn Viết",
+  "hash": "#/ielts/dashboard?tutor=write",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel ngữ cảnh · kết quả Đọc/Nghe",
+  "hash": "#/ielts/dashboard?tutor=result",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel ngữ cảnh · kết quả Nói",
+  "hash": "#/ielts/dashboard?tutor=speak",
+  "small": [
+   "a \"Mở Lộ trình\" 324x36"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Panel nổi · đang trả lời",
+  "hash": "#/ielts/plan?busy=1&tutor=open",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài học · danh sách (Writing Task 2)",
+  "hash": "#/ielts/lessons",
+  "small": [
+   "a \"thử một đề Writing →\" 146x18"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài học · tab Speaking",
+  "hash": "#/ielts/lessons?tab=speaking",
+  "small": [
+   "a \"thử một đề Speaking →\" 160x18"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài mẫu Viết · cụm từ mở nghĩa",
+  "hash": "#/ielts/samples/w1?open=1",
+  "small": [
+   "button[s6:sm-open] \"Ẩn\" 41x44",
+   "button[s6:sm-open] \"Ẩn\" 41x44",
+   "button[s6:sm-open] \"Ẩn\" 41x44",
+   "button[s6:sm-open] \"Ẩn\" 41x44",
+   "button[s6:sm-open] \"Ẩn\" 41x44",
+   "button[s6:sm-open] \"Ẩn\" 41x44"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài mẫu Nói · Part 2",
+  "hash": "#/ielts/samples/s3",
+  "small": [
+   "button[s6:ls-say] \"Nghe câu trả lời\" 20x44"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài mẫu Nói · Part 1",
+  "hash": "#/ielts/samples/s1",
+  "small": [
+   "button[s6:ls-say] \"Nghe câu trả lời\" 43x44"
+  ]
+ },
+ {
+  "module": "s6-practice",
+  "label": "Bài mẫu Nói · Part 3",
+  "hash": "#/ielts/samples/s5",
+  "small": [
+   "button[s6:ls-say] \"Nghe câu trả lời\" 30x44",
+   "button[s6:ls-say] \"Nghe câu trả lời\" 42x44",
+   "button[s6:ls-say] \"Nghe câu trả lời\" 36x44"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L1 · Nhóm từ",
+  "hash": "#/kit/lists/groups",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "a \"Đám cưới và hôn nhân\" 175x20",
+   "a \"Các thế hệ trong gia đìn\" 201x20",
+   "a \"Mùa thi\" 59x20",
+   "a \"Học hỏi, tài năng và tiế\" 217x20",
+   "a \"Trong lớp ngôn ngữ\" 152x20",
+   "a \"Đời sống nhà trường\" 160x20",
+   "a \"Cảnh quan và phong cảnh\" 206x20",
+   "a \"Cây cối và trồng trọt\" 167x20",
+   "a \"Hành tinh và tài nguyên\" 185x20",
+   "a \"Động vật hoang dã bị đe \" 231x20",
+   "a \"Trong nhà hàng\" 123x20",
+   "a \"Nguyên liệu nấu ăn\" 148x20"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L2 · Gốc từ",
+  "hash": "#/kit/lists/roots",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "a \"-act- / -ag-\" 103x20",
+   "a \"-art- / -arti-\" 107x20",
+   "a \"-circ- / -cir-\" 107x20",
+   "a \"-curr- / -curs-\" 122x20",
+   "a \"-don- / -dat-\" 113x20",
+   "a \"-fin-\" 40x20",
+   "a \"-gest- / -ger-\" 117x20",
+   "a \"-jud- / -judic-\" 118x20",
+   "a \"-junct- / -join-\" 124x20",
+   "a \"-lect- / -leg-\" 110x20",
+   "a \"-mater- / -matr-\" 140x20",
+   "a \"-min-\" 48x20"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L3 · Thư viện từ",
+  "hash": "#/kit/lists/words",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L4 · Từ của tôi",
+  "hash": "#/kit/lists/mine",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L5 · Collocations",
+  "hash": "#/kit/lists/colloc",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L6 · Phrasal verbs",
+  "hash": "#/kit/lists/phrasal",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L7 · Lỗi sai ngữ pháp",
+  "hash": "#/kit/lists/mistakes",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L8 · Chủ điểm ngữ pháp",
+  "hash": "#/kit/lists/grammar",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "a \"To be & There is/are\" 160x20",
+   "a \"Present Simple\" 119x20",
+   "a \"Present Continuous\" 155x20",
+   "a \"Past Simple\" 94x20",
+   "a \"Nouns & Plurals\" 123x20",
+   "a \"Articles\" 63x20",
+   "a \"Pronouns & Possessives\" 189x20",
+   "a \"Can/Can't\" 83x20",
+   "a \"Prepositions of Time & P\" 228x20",
+   "a \"Question Forms\" 125x20",
+   "a \"Comparatives & Superlati\" 233x20",
+   "a \"Going to & Will\" 118x20"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L9 · Chính tả",
+  "hash": "#/kit/lists/dictation",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "a \"At the market\" 109x20",
+   "a \"My family\" 77x20",
+   "a \"Going to work\" 112x20",
+   "a \"The weather\" 100x20",
+   "a \"A holiday\" 75x20",
+   "a \"At school\" 76x20",
+   "a \"Cooking dinner\" 121x20",
+   "a \"Sports\" 54x20",
+   "a \"The city\" 65x20",
+   "a \"Staying healthy\" 125x20",
+   "a \"Shopping for a party\" 165x20",
+   "a \"My family\" 77x20"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L10 · Shadowing · Xem tất cả",
+  "hash": "#/kit/lists/shadowing",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L11 · Đề thi thử",
+  "hash": "#/kit/lists/tests",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L12 · Lịch sử làm bài",
+  "hash": "#/kit/lists/history",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L13 · Viết · danh sách đề",
+  "hash": "#/kit/lists/writing",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L14 · Nói · danh sách đề",
+  "hash": "#/kit/lists/speaking",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L15 · Nhận xét Viết/Nói",
+  "hash": "#/kit/lists/feedback",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L16 · Nhật ký lỗi",
+  "hash": "#/kit/lists/errors",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L17 · Mẫu bài",
+  "hash": "#/kit/lists/samples",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L18 · Thông báo",
+  "hash": "#/kit/lists/notifications",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L20 · Bảng 44 âm",
+  "hash": "#/kit/lists/sounds",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L1 · đang tải",
+  "hash": "#/kit/lists/groups?state=loading",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L1 · lỗi",
+  "hash": "#/kit/lists/groups?state=error",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L1 · lọc không ra",
+  "hash": "#/kit/lists/groups?q=zzzz",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "button[list:clearq] \"Xoá ô tìm\" 40x40",
+   "button[list:clear] \"Xoá bộ lọc\" 82x28"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L4 · rỗng",
+  "hash": "#/kit/lists/mine?state=empty",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L1 · đang lọc, trang 2",
+  "hash": "#/kit/lists/groups?cefr=B1&type=root&page=2",
+  "small": [
+   "a \"Mọi danh sách\" 358x21",
+   "button[list:f] \"Bỏ lọc Loại\" 20x20",
+   "button[list:f] \"Bỏ lọc Cấp\" 20x20",
+   "button[list:clear] \"Xoá bộ lọc\" 82x28",
+   "a \"Gốc -struct-: xây dựng\" 186x20",
+   "a \"Gốc -vis-/-vid-: nhìn th\" 213x20",
+   "a \"Gốc -ject-: ném\" 130x20",
+   "a \"Gốc -tend-/-tens-: căng \" 224x20",
+   "a \"Gốc -form-: hình dạng\" 180x20",
+   "a \"Gốc -press-: ép, ấn\" 158x20",
+   "a \"Gốc -spect-: nhìn\" 144x20",
+   "a \"Gốc -mit-/-miss-: gửi, t\" 234x20",
+   "a \"Gốc -fer-: mang, chở\" 171x20",
+   "a \"Gốc -ten-/-tain-: giữ\" 175x20"
+  ]
+ },
+ {
+  "module": "lists",
+  "label": "L3 · lỗi khi Xem thêm",
+  "hash": "#/kit/lists/words?moreerr=1",
+  "small": [
+   "a \"Mọi danh sách\" 358x21"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Gom chữ thành âm · đúng",
+  "hash": "#/ielts/pronunciation/step/s0-1?s=new&ex=2&ans=ok",
+  "small": [
+   "button[pn:tog] \"t\" 42x56",
+   "button[pn:tog] \"h\" 42x56",
+   "button[pn:tog] \"r\" 42x56",
+   "button[pn:tog] \"o\" 42x56",
+   "button[pn:tog] \"u\" 42x56",
+   "button[pn:tog] \"g\" 42x56",
+   "button[pn:tog] \"h\" 42x56"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Gom chữ thành âm · sai",
+  "hash": "#/ielts/pronunciation/step/s0-1?s=new&ex=2&ans=bad",
+  "small": [
+   "button[pn:tog] \"t\" 42x56",
+   "button[pn:tog] \"h\" 42x56",
+   "button[pn:tog] \"r\" 42x56",
+   "button[pn:tog] \"o\" 42x56",
+   "button[pn:tog] \"u\" 42x56",
+   "button[pn:tog] \"g\" 42x56",
+   "button[pn:tog] \"h\" 42x56"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Đọc phiên âm · đúng",
+  "hash": "#/ielts/pronunciation/step/s1-2?ex=1&ans=ok",
+  "small": [
+   "button[pn:play] \"Nghe sheep\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Đọc phiên âm (gõ từ) · sai",
+  "hash": "#/ielts/pronunciation/step/s1-2?ex=4&ans=bad",
+  "small": [
+   "button[pn:play] \"Nghe think\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Chọn phiên âm · đúng",
+  "hash": "#/ielts/pronunciation/step/s1-2?ex=3&ans=ok",
+  "small": [
+   "button[pn:play] \"Nghe through\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Chọn phiên âm · sai",
+  "hash": "#/ielts/pronunciation/step/s1-2?ex=3&ans=bad",
+  "small": [
+   "button[pn:play] \"Nghe through\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Đọc theo câu (read /red/) · đúng",
+  "hash": "#/ielts/pronunciation/step/s4-2?ex=1&ans=ok",
+  "small": [
+   "button[pn:play] \"Nghe câu\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Đọc theo câu (read /riːd/) · sai",
+  "hash": "#/ielts/pronunciation/step/s4-2?ex=2&ans=bad",
+  "small": [
+   "button[pn:play] \"Nghe câu\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Chạm âm tiết nhấn (photography) · đúng",
+  "hash": "#/ielts/pronunciation/step/s6-4?ex=2&ans=ok",
+  "small": [
+   "button[pn:play] \"Nghe photography\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Chạm âm tiết nhấn (record động từ) · sai",
+  "hash": "#/ielts/pronunciation/step/s6-4?ex=4&ans=bad",
+  "small": [
+   "button[pn:play] \"Nghe record\" 52x36"
+  ]
+ },
+ {
+  "module": "s6-pron",
+  "label": "Làm lại câu sai cuối bài",
+  "hash": "#/ielts/pronunciation/step/s0-1?s=new&ex=9",
+  "small": [
+   "button[pn:tog] \"t\" 42x56",
+   "button[pn:tog] \"h\" 42x56",
+   "button[pn:tog] \"r\" 42x56",
+   "button[pn:tog] \"o\" 42x56",
+   "button[pn:tog] \"u\" 42x56",
+   "button[pn:tog] \"g\" 42x56",
+   "button[pn:tog] \"h\" 42x56"
+  ]
+ },
+ {
+  "module": "s5-tiers",
+  "label": "21 · Tuần Nền tảng: hôm nay T4",
+  "hash": "#/ielts/plan/week?s=mid",
+  "small": [
+   "button[r:wday] \"T2\" 41x102",
+   "button[r:wday] \"T3\" 41x102",
+   "button[r:wday] \"T4\n120'\nNAY\" 41x102",
+   "button[r:wday] \"T5\n120'\" 41x102",
+   "button[r:wday] \"T6\n120'\" 41x102",
+   "button[r:wday] \"T7\n120'\" 41x102",
+   "button[r:wday] \"CN\" 41x102"
+  ]
+ },
+ {
+  "module": "s5-tiers",
+  "label": "22 · Tuần Nền tảng: xem trước CN",
+  "hash": "#/ielts/plan/week?s=mid&day=7",
+  "small": [
+   "button[r:wday] \"T2\" 41x102",
+   "button[r:wday] \"T3\" 41x102",
+   "button[r:wday] \"T4\n120'\nNAY\" 41x102",
+   "button[r:wday] \"T5\n120'\" 41x102",
+   "button[r:wday] \"T6\n120'\" 41x102",
+   "button[r:wday] \"T7\n120'\" 41x102",
+   "button[r:wday] \"CN\" 41x102"
+  ]
+ },
+ {
+  "module": "s5-tiers",
+  "label": "23 · CN: Kiểm tra tuần nền tảng",
+  "hash": "#/ielts/plan/week?s=mid&today=7",
+  "small": [
+   "button[r:wday] \"T2\" 41x90",
+   "button[r:wday] \"T3\" 41x90",
+   "button[r:wday] \"T4\" 41x90",
+   "button[r:wday] \"T5\" 41x90",
+   "button[r:wday] \"T6\" 41x90",
+   "button[r:wday] \"T7\" 41x90",
+   "button[r:wday] \"CN\nNAY\" 41x90"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "1 · Lộ trình: bản đồ, ngày 37 đang làm",
+  "hash": "#/ielts/plan?sc=mid",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "2 · Lộ trình: ngày đầu",
+  "hash": "#/ielts/plan?sc=first",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "3 · Thẻ ngày: đang làm dở",
+  "hash": "#/ielts/plan?sc=part&sheet=cur",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "4 · Thẻ ngày: đã đạt, còn mục thêm",
+  "hash": "#/ielts/plan?sc=done&sheet=cur",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "5 · Thẻ ngày đã xong",
+  "hash": "#/ielts/plan?sc=mid&sheet=36",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "6 · Bấm ngày khoá",
+  "hash": "#/ielts/plan?sc=mid&lock=1",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "7 · Vừa xong 1 mục",
+  "hash": "#/ielts/plan?sc=mid&just=d37.1",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "8 · Danh sách chặng (chọn chặng)",
+  "hash": "#/ielts/plan?sc=mid&picker=1&focus=top",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "9 · Chặng đã qua (Chặng 2)",
+  "hash": "#/ielts/plan?sc=mid&unit=2&focus=top",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "10 · Xem trước chặng sau (Chặng 5)",
+  "hash": "#/ielts/plan?sc=mid&unit=5&focus=top",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "11 · Ngày Kiểm tra chặng (ngày 10)",
+  "hash": "#/ielts/plan?sc=rest",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "12 · Ngày Kiểm tra mốc 1 (ngày 141)",
+  "hash": "#/ielts/plan?sc=check&sheet=cur",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "13 · Bắt đầu theo khảo sát (bỏ qua ngày đầu)",
+  "hash": "#/ielts/plan?sc=survey",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "14 · Chưa khảo sát",
+  "hash": "#/ielts/plan?sc=nosurvey",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "15 · Hoàn thành toàn bộ",
+  "hash": "#/ielts/plan?sc=end",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "27 · Bản đồ: đi trước 3 ngày (6 tháng)",
+  "hash": "#/ielts/plan?sc=ahead",
+  "small": [
+   "a \"Đi trước 3 ngày\" 143x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "28 · Bản đồ: chậm 2 ngày",
+  "hash": "#/ielts/plan?sc=behind",
+  "small": [
+   "a \"Chậm 2 ngày\" 129x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "31 · Xong bước → bước sau mở ngay",
+  "hash": "#/ielts/plan?sc=done&just=d37.2",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "32 · Chọn tốc độ (khảo sát)",
+  "hash": "#/ielts/plan/pace?from=survey&sc=first",
+  "small": [
+   "input[r7:pick] \"\" 1x1",
+   "input[r7:pick] \"\" 1x1",
+   "input[r7:pick] \"\" 1x1"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "33 · Chọn tốc độ (Tài khoản): 6 tháng",
+  "hash": "#/ielts/plan/pace?from=account&pick=6&sc=mid",
+  "small": [
+   "input[r7:pick] \"\" 1x1",
+   "input[r7:pick] \"\" 1x1",
+   "input[r7:pick] \"\" 1x1"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "34 · Chặng đang học có nút Thi vượt",
+  "hash": "#/ielts/plan?sc=mid&unit=4",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road7",
+  "label": "39 · Chặng đã thi vượt (✓ màu riêng)",
+  "hash": "#/ielts/plan?sc=mid&unit=2&mastered=2",
+  "small": [
+   "a \"Đúng tiến độ\" 126x30"
+  ]
+ },
+ {
+  "module": "road",
+  "label": "10 · Dạng danh sách",
+  "hash": "#/ielts/plan/week?s=mid",
+  "small": [
+   "button[r:wday] \"T2\" 41x102",
+   "button[r:wday] \"T3\" 41x102",
+   "button[r:wday] \"T4\n120'\nNAY\" 41x102",
+   "button[r:wday] \"T5\n120'\" 41x102",
+   "button[r:wday] \"T6\n120'\" 41x102",
+   "button[r:wday] \"T7\n120'\" 41x102",
+   "button[r:wday] \"CN\" 41x102"
+  ]
+ }
+]

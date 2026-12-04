@@ -17,6 +17,13 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 - Chưa quét được (Bước 3 mở bằng tay): `/ielts/grammar/[topic]`, `dictation/[id]`, `shadowing/[id]`, `speaking/[id]`, `writing/[id]`, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `[skill]/[id]/result`, `exam/run/[id]/review`. Nguyên nhân phía công cụ: id trong `seeds.txt` bị khớp nhầm vào `/ielts/[skill]/[id]` (hàm `templateOf` ưu tiên route nhiều tham số) nên bị bỏ qua.
 
 
+## Kiểm máy mockup (2026-12-04)
+548 trạng thái mockup. Số liệu: `mockup-touch.json`, `mockup-ux-audit.txt`, `mockup-shell.log`.
+- Khung (thanh trên, sidebar, tab dưới) — `check-shell`: OK, không lỗi.
+- `ux-audit` (tràn ngang, chữ cắt, khoảng trống): 0 lỗi.
+- Nút nhỏ hơn 44 px: 183/548 màn, 1453 nút. Phần lớn là từ bấm được trong lời Shadowing (`s6:sh-word`, 1008 nút, cố ý là chữ trong câu) và link chữ (224, vd. "Quên mật khẩu?" 36 px cao). Đáng sửa: nút chọn ngày lịch `s1:calpick` (42), nút mở đề `s2:open` (44), `r:wday` (28), `pn:tog` (21), nút lọc/xoá của danh sách (`list:*`).
+- Theo khu (màn · nút): s1-account 30·83, s2-tests 12·70, lists 25·88, s6-practice 27·1049, s4-write-speak 28·38, s6-pron 11·29, road7 22·26, s5-tiers 3·21, s3-grammar 5·18, s5-plan-stats 16·17, s3-vocab 3·7, road 1·7.
+
 ## Lỗi
 
 | Mã | Khu | Màn / route | Cỡ | Mức | Nơi | Người dùng thấy gì | Ảnh |
