@@ -2,8 +2,24 @@
 
 Việc: [ui-bug-audit](../../../wip/2026-12-03-ui-bug-audit.md). Mức: 🔴 thấy ngay / chặn · 🟠 gây rối, làm nản · 🟡 làm đẹp thêm. Nơi: W = web, M = mockup, W+M = cả hai. Cỡ: 390 / 768 / 1440, S = sáng, T = tối.
 
-## Tổng hợp
-- (điền ở bước 4)
+## Tổng hợp (2026-12-04)
+48 lỗi (1 dòng đã rút lại): **0 🔴 · 10 🟠 · 38 🟡**, đều ở web. Mockup: khung và bố cục sạch, chỉ có nút < 44 px (mục "Kiểm máy mockup").
+
+Theo khu (🟠/🟡): auth 2/2 · onboarding 1/4 · shell 0/3 · road 1/4 · dashboard 1/3 · vocab 1/4 · grammar 1/4 · pronunciation 1/1 · listening 0/4 · write-speak 0/4 · tests 1/2 · account 1/3 · tutor 0.
+
+Nhóm theo nguyên nhân chung (sửa 1 chỗ, hết nhiều lỗi):
+1. **Hàng tab/chip tràn không báo cuộn** — B-test-1, B-vocab-4, B-ws-2, B-listen-1, B-gram-2, B-listen-4: cần 1 kiểu cuộn ngang có bóng mờ ở mép.
+2. **Bản đồ tự cuộn làm đầu trang bị che** — B-road-1, B-pron-1.
+3. **Con số không khớp nhau** (hôm nay, band, tiến độ) — B-dash-1, B-dash-3, B-acct-3, B-road-2, B-road-5, B-shell-1: cần một nguồn số chung + từ ngữ thống nhất ("bước" hay "ngày", "tự khai" hay "hiện tại").
+4. **Dấu "~" giống dấu trừ** — B-onb-1 (mọi chỗ ghi thời lượng).
+5. **Lẫn tiếng Anh** — B-dash-4, B-test-2, B-ws-1, B-ws-3, B-ws-4, B-onb-2.
+6. **Trang 404 / mở thẳng URL** — B-vocab-2 (thiếu `not-found.tsx`), B-gram-4, B-road-4.
+7. **Nút nhỏ khó bấm** — B-auth-3, B-auth-4, B-vocab-3 + 183 màn mockup.
+8. **Nút ✨ đè nội dung / cột lệch** — B-shell-3, B-dash-2, B-pron-2, B-onb-3, B-onb-5.
+9. **Lỗi render máy chủ / hydration** — B-acct-1, B-listen-3.
+10. **Chữ giữ chỗ, chữ cũ** — B-auth-1 (email liên hệ, owner đã cho), B-auth-2 (TOEIC).
+
+Chưa kiểm (cần bấm luồng thật, làm khi sửa): `/ielts/[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`. Chưa so từng màn web với ảnh mockup cùng màn.
 
 ## Kiểm máy web (lượt 1, 2026-12-03)
 Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json`. 366 lượt (61 route × 3 cỡ × 2 màu), user mới, server Docker local (chế độ dev nên thời gian tải chỉ để so sánh).
@@ -14,6 +30,7 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 - Lỗi console: `/account` (hydration không khớp), `/ielts/dashboard` (server render lỗi → chuyển sang client), 1 bài chép chính tả (mất kết nối giữa chừng).
 - Chậm > 5 s: `/account`, `/guide/*`, `/ielts/dashboard`, `/ielts/dashboard/notifications`.
 - Chuyển hướng: `/account/guide`→`/guide`, `/ielts/plan/map`→`/ielts/plan`, `/ielts/plan/road`→`/ielts/plan/week`, `/onboarding`→`/ielts/plan` (đúng thiết kế).
+- Lưu ý: `/ielts/vocab/word/family` và `/ielts/exam/run/<id>` trong `seeds.txt` là id đoán/cũ nên ra 404 — không phải lỗi app.
 - Chưa quét được (Bước 3 mở bằng tay): `/ielts/grammar/[topic]`, `dictation/[id]`, `shadowing/[id]`, `speaking/[id]`, `writing/[id]`, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `[skill]/[id]/result`, `exam/run/[id]/review`. Nguyên nhân phía công cụ: id trong `seeds.txt` bị khớp nhầm vào `/ielts/[skill]/[id]` (hàm `templateOf` ưu tiên route nhiều tham số) nên bị bỏ qua.
 
 
@@ -49,8 +66,8 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 | B-dash-2 | dashboard | /ielts/dashboard | 1440 | 🟡 | W | Cột phải lệch: khoảng trống lớn giữa thẻ chào và thẻ "Xây nền tảng trước đã", thẻ "Xem thống kê" trôi xuống đáy và bị nút ✨ đè. | ielts-dashboard-desktop-dark.jpg |
 | B-dash-3 | dashboard | /ielts/stats | mọi cỡ | 🟡 | W | "Band hiện tại 3.0" và mỗi kỹ năng 3.0/7.0 nhưng ngay dưới lại ghi "Chưa có bài chấm band" — mâu thuẫn (3.0 là band tự khai). Nên ghi "tự khai" thay "hiện tại". | ielts-stats-desktop-dark.jpg |
 | B-dash-4 | dashboard | /ielts/stats | mọi cỡ | 🟡 | W | Chữ tiếng Anh lẫn trong giao diện tiếng Việt: "Mastery", "Opinion", "Two-part question", "Line", "Person"…; ô "Nhớ –". Hàng đầu 1440 bỏ trống cột thứ 3. | ielts-stats-desktop-dark.jpg |
-| B-vocab-1 | vocab | /ielts/vocab/word/family (link từ bài học nhóm) | mọi cỡ | 🟠 | W | Bấm vào từ "family" ra trang trắng "404 This page could not be found" tiếng Anh trong khung app. Link tới từ được tạo cho mọi từ (`group-session.tsx:242,521`, `root-overview.tsx:36`, `entry-card.tsx:139`) dù từ chưa có mục từ (`getOr404`). DB local có thể thiếu nội dung: cần thử lại trên PROD. | ielts-vocab-word-family-mobile-light.jpg |
-| B-vocab-2 | vocab, chung | mọi trang dùng `getOr404` | mọi cỡ | 🟠 | W | App không có `not-found.tsx` nên mọi trang không tìm thấy hiện trang 404 mặc định tiếng Anh của Next, không có nút quay lại. | ielts-vocab-word-family-mobile-light.jpg |
+| B-vocab-1 | vocab | — | — | ~~bỏ~~ | — | Rút lại: URL /ielts/vocab/word/family là id tự thêm trong `seeds.txt`; app không link tới từ chưa có mục từ (`root-overview.tsx` kiểm `hasEntry`). | — |
+| B-vocab-2 | vocab, chung | mọi trang dùng `getOr404` | mọi cỡ | 🟡 | W | App không có `not-found.tsx` nên mọi trang không tìm thấy hiện trang 404 mặc định tiếng Anh của Next, không có nút quay lại. | ielts-vocab-word-family-mobile-light.jpg |
 | B-vocab-3 | vocab | /ielts/vocab/group/[slug] (bài học nhóm) | 390 | 🟠 | W | Chấm chuyển bước "Về bước 1…" chỉ 19×6 px, gần như không bấm được trên điện thoại. Đầu bài học: thẻ "Chủ đề · Cấp A2 · 8 từ" của trang dưới lộ ra sau thanh tiêu đề bài, phía trên bỏ trống ~130 px (cần xem trên máy thật). | ielts-vocab-group-a2-education-learning-and-talent-mobile-light.jpg |
 | B-vocab-4 | vocab | /ielts/vocab | 390 | 🟡 | W | Hàng tab "Nhóm từ · Ôn tập · Từ của tôi · Thư viện" tràn, chữ "Thư viện" bị cắt ở mép mà không có dấu hiệu cuộn ngang. | ielts-vocab-mobile-light.jpg |
 | B-vocab-5 | vocab | /ielts/vocab/review | mọi cỡ | 🟡 | W | Người mới chưa có từ nào vẫn thấy "Hôm nay đã xong" — sai ý; nên là "Chưa có từ để ôn, học nhóm đầu tiên". | ielts-vocab-review-mobile-light.jpg |
@@ -73,3 +90,8 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 | B-test-1 | tests, chung | /ielts/mock-tests, /ielts/lessons, /ielts/vocab, /ielts/shadowing, /ielts/feedback/writing/sample | 390 | 🟠 | W | Lỗi lặp nhiều màn: hàng tab/chip tràn mép phải, chữ cuối bị cắt ("Speakin", "Theo d", "Generai", "Thư việ") mà không có bóng mờ hay mũi tên báo cuộn được. /ielts/mock-tests có tới 2 hàng tab như vậy chồng nhau. | ielts-mock-tests-mobile-light.jpg, ielts-lessons-mobile-light.jpg |
 | B-test-2 | tests | /ielts/mock-tests | mọi cỡ | 🟡 | W | Chủ đề đề bị cắt "Động vật & Thiên nhiên · Tâm l…"; nhãn "Series", tab "Reading/Listening/Writing/Speaking" để tiếng Anh trong khi phần còn lại tiếng Việt. | ielts-mock-tests-mobile-light.jpg |
 | B-test-3 | tests | /ielts/mock-tests ↔ /ielts/exam | mọi cỡ | 🟡 | W | Hai lối vào thi khác nhau ("Đề thi thử" có 2 đề Reading; nút "Chế độ thi" mở "Bộ mẫu A · Nghe + Đọc 80 câu") mà không giải thích khác nhau thế nào. | ielts-exam-mobile-light.jpg |
+| B-acct-1 | account | /account | mọi cỡ | 🟠 | W | Máy chủ render lỗi (`password-row.tsx` bị nạp nhầm phía server) nên trang chuyển sang render phía trình duyệt: mở chậm 5–7 s, lỗi console, có hydration không khớp. | account-desktop-dark.jpg |
+| B-acct-2 | account | /account | 1440 | 🟡 | W | Bố cục máy tính khác hẳn điện thoại: không có thẻ tên/ảnh đại diện, form đổi mật khẩu mở sẵn với ô nhập rộng ~1070 px (quá dài cho 1 mật khẩu). | account-desktop-dark.jpg, account-mobile-light.jpg |
+| B-acct-3 | account | /settings | mọi cỡ | 🟡 | W | "Band từng kỹ năng – · – · – · –" toàn dấu gạch, trong khi Thống kê lại ghi mỗi kỹ năng 3.0 (xem B-dash-3). | settings-mobile-light.jpg |
+| B-acct-4 | account | /guide | mọi cỡ | 🟡 | W | "Bắt đầu nhanh" và "Chủ đề" lặp cùng các mục (Bắt đầu, Hôm nay và Lộ trình…); ô "Mục lục" trông như ô nhập nhưng không rõ bấm để làm gì. | guide-mobile-light.jpg |
+

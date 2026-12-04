@@ -1,13 +1,11 @@
 # Điều tra kỹ lỗi giao diện: mọi màn web + mockup
 
-Trạng thái: 🔄 đang làm
+Trạng thái: ✅ xong (điều tra) · plan sửa ở việc sau
 
 ## Handoff
-- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `tutor` (auth → tests xong). Công cụ: lọc `crawl.json` theo route, bỏ cảnh báo email ở sidebar và nút ✨ (báo nhầm).
-- Việc nhỏ cho công cụ: sửa `templateOf` trong `tools/ui-bug-crawl.mjs` để id trong `seeds.txt` khớp đúng route, rồi quét lại các route còn thiếu (`--match`).
-- Bước tiếp: làm ô chưa tick đầu tiên trong Plan. Lỗi ghi vào [ui-bugs](../docs/reviews/2026-12-03-ui-bugs/index.md), mỗi lỗi 1 dòng có mã `B-<khu>-<số>`.
-- Không sửa code trong việc này: chỉ điều tra và ghi lại (owner 2026-12-03: điều tra → ghi → plan → mới sửa).
-- Session sau: đọc mục này, đọc bảng "Tiến độ theo khu" trong Plan, làm tiếp khu chưa tick. Ảnh chụp lưu ở `docs/reviews/2026-12-03-ui-bugs/shots/` (không commit ảnh > 300 KB).
+- Xong. Danh sách lỗi + nhóm nguyên nhân: [ui-bugs/index.md](../docs/reviews/2026-12-03-ui-bugs/index.md) mục "Tổng hợp".
+- Việc tiếp theo (việc mới): plan sửa theo 10 nhóm nguyên nhân, sửa 🟠 trước; mở luồng thật cho các route động chưa kiểm (danh sách trong "Tổng hợp").
+- Còn cho công cụ: `templateOf` trong `tools/ui-bug-crawl.mjs` ưu tiên route nhiều tham số nên id trong `seeds.txt` khớp nhầm `/ielts/[skill]/[id]`; seeds `word/family`, `exam/run/<id>` là id đoán/cũ.
 
 ### Input
 - Owner muốn điều tra thật kỹ các màn web và mockup, liệt kê và ghi lại mọi lỗi, trước khi lên plan sửa. Đánh giá tổng quát đã có: [ui-ux-audit](../docs/reviews/2026-12-03-ui-ux-audit.md).
@@ -34,7 +32,7 @@ Trạng thái: 🔄 đang làm
   - Kết quả lượt 1: 366 lượt, tràn ngang 0, HTTP lỗi 0, chữ cắt 43 route, bị che 43 route, khối rỗng 3, lỗi console 3, chậm > 5 s 6 route → `ui-bugs/index.md` mục "Kiểm máy web".
 - [x] 2. Chạy kiểm máy mockup: `node tools/ux-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-ux-audit.txt`, `node tools/mockup-audit.mjs --out docs/reviews/2026-12-03-ui-bugs/mockup-touch.json`, `node tools/check-shell.mjs > docs/reviews/2026-12-03-ui-bugs/mockup-shell.log` → ghi tóm tắt.
   - Kết quả: khung OK, ux-audit 0 lỗi, nút < 44 px ở 183/548 màn (1453 nút, 1008 là chữ Shadowing) → `ui-bugs/index.md` mục "Kiểm máy mockup".
-- [ ] 3. Kiểm từng khu (máy + mắt + bấm luồng), tick khu xong và ghi số lỗi:
+- [x] 3. Kiểm từng khu (máy + mắt + bấm luồng), tick khu xong và ghi số lỗi:
 
 | Khu | Web route | Mockup | Xong | Số lỗi |
 | --- | --- | --- | --- | --- |
@@ -43,17 +41,18 @@ Trạng thái: 🔄 đang làm
 | shell | thanh trên, sidebar, tab dưới, nút ✨, thông báo | mọi màn | [x] | 3 (0🔴 0🟠 3🟡) |
 | road | /ielts/plan /plan/map /plan/today /plan/week /plan/milestone/[m] | road | [x] | 5 (0🔴 1🟠 4🟡) |
 | dashboard | /ielts/dashboard /dashboard/notifications /ielts/stats | s5-plan-stats | [x] | 4 (0🔴 1🟠 3🟡) |
-| vocab | /ielts/vocab + group, root, word, review | s3-vocab, lists | [x] | 6 (0🔴 3🟠 3🟡) |
+| vocab | /ielts/vocab + group, root, word, review | s3-vocab, lists | [x] | 5 (0🔴 1🟠 4🟡) |
 | grammar | /ielts/grammar/** | s3-grammar | [x] | 5 (0🔴 1🟠 4🟡) |
 | pronunciation | /ielts/pronunciation /sounds /step/[code] | s6-practice | [x] | 2 (0🔴 1🟠 1🟡) |
 | listening | /ielts/dictation/** /ielts/shadowing/** /ielts/[skill]/[id] (+result) | s6-practice | [x] | 4 (0🔴 0🟠 4🟡) · chưa xem: [skill]/[id], shadowing/[id] |
 | write-speak | /ielts/writing/** /ielts/speaking/[id] /ielts/impromptu/** /ielts/feedback/** /ielts/error-log /ielts/samples/** /ielts/tools/** | s4-write-speak | [x] | 4 (0🔴 0🟠 4🟡) · chưa xem: writing/[id], speaking/[id], samples/[slug], impromptu/run |
 | tests | /ielts/exam/** /ielts/mock-tests /ielts/lessons/** | s2-tests | [x] | 3 (0🔴 1🟠 2🟡) · chưa xem: exam/run/[id] (cần bấm Bắt đầu thi), review, lessons/[code] |
-| tutor | /ielts/tutor /toeic/tutor /toeic/shadowing | — | [ ] | |
-| account | /account /settings /guide/** /account/guide | s1-account, user-guide | [ ] | |
+| tutor | /ielts/tutor /toeic/tutor /toeic/shadowing | — | [x] | 0 (/toeic/* ra 404 — đúng vì TOEIC đã ẩn, chữ 404 tiếng Anh tính ở B-vocab-2) |
+| account | /account /settings /guide/** /account/guide | s1-account, user-guide | [x] | 4 (0🔴 1🟠 3🟡) |
 
-- [ ] 4. Tổng hợp: đếm theo mức và theo khu, nhóm lỗi cùng nguyên nhân, cập nhật đầu file `ui-bugs/index.md`.
-- [ ] 5. Cập nhật Handoff → "xong", báo owner danh sách lỗi; plan sửa làm ở việc sau.
+- [x] 4. Tổng hợp: đếm theo mức và theo khu, nhóm lỗi cùng nguyên nhân, cập nhật đầu file `ui-bugs/index.md`.
+  - Kết quả: 48 lỗi, 0🔴 10🟠 38🟡, 10 nhóm nguyên nhân.
+- [x] 5. Cập nhật Handoff → "xong", báo owner danh sách lỗi; plan sửa làm ở việc sau.
 
 ### Kết quả
-- (chưa có)
+- 48 lỗi giao diện web (0🔴 · 10🟠 · 38🟡) trong 12 khu, gom 10 nhóm nguyên nhân; mockup sạch trừ nút < 44 px.
