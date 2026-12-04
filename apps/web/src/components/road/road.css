@@ -294,7 +294,7 @@
 .road .rstep .rsh-ic { width:40px; height:40px; }
 .road .rstep .rgoal { padding:10px 12px; }
 .road .rstep .rwi { gap:10px; padding:9px 0; }
-.road .rstep .rwi-t b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
+.road .rstep .rwi-t b { display:block; overflow-wrap:anywhere; font-size:14px; }
 .road .rstep .rwi-t small { display:block; white-space:normal; }
 .road .rstep .rsug { display:none; }
 .road .rstep .rwi.lit { margin:0 -8px; padding:9px 8px 9px 10px; border-radius:12px; box-shadow:inset 3px 0 0 var(--primary); }
@@ -327,7 +327,7 @@
 /* Ô chi tiết dưới nút dùng cùng kiểu dòng gọn như cột phải */
 .road .upop .rsh-tt small { display:none; }
 .road .upop .rwi { gap:10px; padding:9px 0; }
-.road .upop .rwi-t b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
+.road .upop .rwi-t b { display:block; overflow-wrap:anywhere; font-size:14px; }
 .road .upop .rwi-t small { display:block; white-space:normal; }
 .road .upop .rsug { display:none; }
 .road .upop .rwi.lit { margin:0 -8px; padding:9px 8px 9px 10px; border-radius:12px; box-shadow:inset 3px 0 0 var(--primary); }

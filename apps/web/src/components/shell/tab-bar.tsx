@@ -43,8 +43,8 @@ export function TabBar({
   if (open && !used) setUsed(true);
   const items = menuFor(program);
   const tabs = TAB_KEYS.map((k) => items.find((i) => i.key === k)).filter(Boolean) as MenuItem[];
-  const inTabs = tabs.some((i) => isMenuItemActive(i, pathname));
-  const sub = pathname.startsWith("/settings") || pathname.startsWith("/account") || pathname.startsWith("/guide");
+  // "More" lights up only for pages listed in its sheet; pages outside every menu (diagnostic, onboarding) light nothing.
+  const inMore = items.some((i) => !tabs.includes(i) && isMenuItemActive(i, pathname));
   const tabClass = (active: boolean) =>
     cn(
       "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-4",
@@ -62,7 +62,7 @@ export function TabBar({
           </NavLink>
         );
       })}
-      <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={tabClass(!inTabs && !sub)}>
+      <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={tabClass(inMore)}>
         <span className="relative">
           <Ellipsis className="size-5" aria-hidden />
           <UnreadBadge n={unread} className="absolute -right-3 -top-2" />

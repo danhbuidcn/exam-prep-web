@@ -36,7 +36,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
                 <Link href={`/ielts/vocab/word/${encodeURIComponent(w.lemma)}`} className="flex min-h-12 items-center gap-3 rounded-2xl border bg-card px-3.5 py-2 hover:bg-muted">
                   <ColoredWord lemma={w.lemma} parts={w.parts as Part[]} className="text-[17px]" />
                   <span className="text-xs text-muted-foreground">{w.pos}</span>
-                  <span className="ml-auto min-w-0 truncate text-sm text-muted-foreground">{w.meaningVi}</span>
+                  <span className="ml-auto min-w-0 text-right text-sm text-muted-foreground">{w.meaningVi}</span>
                 </Link>
               ) : (
                 <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-dashed px-3.5 py-2 text-muted-foreground">

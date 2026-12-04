@@ -25,7 +25,7 @@ export function LessonView({ lesson, locale, back, children }: { lesson: Lesson;
     <div className="space-y-4">
       <PageHead
         title={lesson.name_en}
-        sub={locale === "vi" ? lesson.name_vi : undefined}
+        sub={locale === "vi" && lesson.name_vi.trim().toLowerCase() !== lesson.name_en.trim().toLowerCase() ? lesson.name_vi : undefined}
         action={hasText ? <Segmented<Lang> value={lang} onChange={change} label={tr("grammar.lang")} options={[["vi", tr("grammar.lang.vi")], ["en", tr("grammar.lang.en")]]} /> : undefined}
       />
       <div className="-mt-2"><BackLink href={back.href} label={back.label} /></div>

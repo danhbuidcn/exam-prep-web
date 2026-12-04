@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { lessonTitle, type DictationMode } from "./lesson-card";
 import { ReplayPicker } from "./replay-picker";
 import { usePlayerSettings, useSentencePlayer, type GapSetting, type ReplaySetting } from "./use-sentence-player";
+import { KbdHint } from "@/components/ui/kbd-hint";
 
 /** GET /ielts/dictation/:id (shape of core `getDictation`). */
 export type DictationLesson = {
@@ -459,7 +460,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
               <span className="text-sm text-muted-foreground" aria-live="polite">{fill(tr("dictation.filled"), { x: filled, y: positions.length })}</span>
               <span className="flex gap-2">
                 <Button variant="ghost" className="h-11 px-4 font-semibold" onClick={hint} onPointerDown={(e) => e.preventDefault()}>{tr("dictation.hint")}</Button>
-                <Button size="form" className="font-bold" disabled={pending} onClick={check}>{tr("dictation.check")}</Button>
+                <Button size="form" className="font-bold" disabled={pending} onClick={check}>{tr("dictation.check")}<KbdHint keys="Enter" /></Button>
               </span>
             </div>
           )}

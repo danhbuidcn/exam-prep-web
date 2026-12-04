@@ -17,6 +17,7 @@ import type { SessionStep, SrsSettings } from "@/components/vocab/types";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { KbdHint } from "@/components/ui/kbd-hint";
 
 type Rating = "again" | "hard" | "good" | "easy";
 type Feedback = { ok: boolean; hint?: boolean; nextDays?: number; msg?: string; later?: boolean; comesBack?: boolean };
@@ -301,7 +302,7 @@ export function Session({
         {w.definitionEn && <p>{w.definitionEn}</p>}
         {w.exampleEn && <p className="italic text-muted-foreground">{w.exampleEn}</p>}
         <div className="flex justify-end">
-          <Button ref={nextRef} autoFocus size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}</Button>
+          <Button ref={nextRef} autoFocus size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}<KbdHint keys="Enter" /></Button>
         </div>
       </>
     );
@@ -502,7 +503,7 @@ export function Session({
             </p>
           )}
           <div className="flex justify-end">
-            <Button ref={nextRef} size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}</Button>
+            <Button ref={nextRef} size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}<KbdHint keys="Enter" /></Button>
           </div>
         </div>
       )}

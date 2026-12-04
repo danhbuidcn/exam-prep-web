@@ -14,6 +14,7 @@ import { useStepNav } from "@/components/take/use-step-nav";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { answerText, btnOutline, btnPrimary, card, type AnswerResult, type Exercise, type Lang } from "./shared";
+import { KbdHint } from "@/components/ui/kbd-hint";
 
 export type PracticeItem = { lessonId: string; exercise: Exercise };
 type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
@@ -300,14 +301,14 @@ export function PracticeRunner({
               {result.aiNoteVi && <p className="break-words text-sm text-muted-foreground">{result.aiNoteVi}</p>}
               <div className="flex justify-end pt-1 max-sm:[&>*]:flex-1">
                 <button type="button" autoFocus={index === nav.max} onClick={next} className={btnPrimary}>
-                  {index + 1 >= N ? tr("grammar.toSummary") : `${tr("grammar.nextQ")} · Enter`}
+                  {index + 1 >= N ? tr("grammar.toSummary") : <>{tr("grammar.nextQ")}<KbdHint keys="Enter" /></>}
                 </button>
               </div>
             </div>
           ) : (
             <div className="flex justify-end max-sm:[&>*]:flex-1">
               <button type="button" disabled={busy || !value.trim()} onClick={() => void submit()} className={btnPrimary}>
-                {tr("grammar.check")} · Enter
+                {tr("grammar.check")}<KbdHint keys="Enter" />
               </button>
             </div>
           )}

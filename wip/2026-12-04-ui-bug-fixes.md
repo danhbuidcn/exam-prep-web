@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A8, B2 xong (23/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: B3 — sửa mockup trước (`docs/specs/design/demo/js/screens/*.js`), rồi code; B1 làm trong sprint Học vượt.
+- Đang ở: A1–A8, B2, B3a xong (30/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: B3b — sửa mockup trước (`docs/specs/design/demo/js/screens/*.js`), rồi code; B1 làm trong sprint Học vượt.
 - Kiểm tay bằng trình duyệt: script mẫu tạo user + đăng nhập như `tools/ui-bug-crawl.mjs` (hàm `login`), chụp 390/1440. Máy chủ dev Docker đôi khi giữ trang cũ (gặp ở /login) — đo lại ở C2.
 
 ### Input
@@ -45,7 +45,9 @@ Phần B — đổi chữ / bố cục (mockup trước, rồi code):
 - [x] B2. Việt hoá nhãn còn tiếng Anh (B-dash-4, B-test-2, B-ws-3, B-ws-4, B-onb-2): cập nhật mockup + i18n.
   - Quy tắc (Claude chọn): giữ thuật ngữ thi chính thức (Writing Task 2, Speaking Part 2, 4 tiêu chí chấm, tên dạng câu hỏi, paraphrase); Việt hoá nhãn giao diện: tên kỹ năng Nghe/Đọc/Viết/Nói, "Series" → "Bộ đề", "Testlet" → "Phần", "Impromptu" → "Nói ngay", "Mastery" → "Thành thạo theo dạng đề", dạng bài Viết/Nói (Biểu đồ đường, Nêu ý kiến, Người…).
   - Kết quả: 49 chuỗi vi trong `i18n*.ts`; mockup `s2-tests.js`, `s4-write-speak.js`, `s5-plan-stats.js` (nhãn hiển thị; tên dạng bài trong dữ liệu mẫu mockup để nguyên vì dùng làm khoá). vitest 159/159.
-- [ ] B3. Bố cục 🟡 còn lại: B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-vocab-5, B-vocab-6, B-gram-3, B-gram-5, B-listen-1 (ẩn bộ lọc rỗng), B-listen-2, B-shell-2, B-road-3.
+- [x] B3a. Sửa nhỏ, không đổi thiết kế: B-gram-3, B-vocab-5, B-vocab-6, B-road-3, B-gram-5, B-listen-1, B-shell-2.
+  - Kết quả: `components/ui/kbd-hint.tsx` (gợi ý phím ẩn trên màn cảm ứng) cho Kiểm tra/Tiếp/Chấm; câu ôn từ rỗng "Chưa có từ nào cần ôn lúc này…"; nghĩa gốc từ và tên mục Lộ trình xuống dòng thay vì "…" (cả mockup `road.css`); bỏ phụ đề trùng tên bài ngữ pháp; Shadowing ẩn loại 0 bài; tab "Thêm" chỉ sáng với trang trong menu Thêm. Kiểm điện thoại cảm ứng: đúng cả 5 trang; vitest 159/159.
+- [ ] B3b. Bố cục (mockup trước rồi code): B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-listen-2.
 
 Phần C — kiểm và phát hành:
 - [ ] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.

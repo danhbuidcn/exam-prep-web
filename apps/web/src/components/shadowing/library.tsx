@@ -163,7 +163,8 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
         <div className="space-y-4">
           <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto scroll-fade-x px-1">
             <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
-              {TABS.map((k) => (
+              {/* Content kinds with nothing in them yet are hidden; "all", saved and own uploads always show. */}
+              {TABS.filter((k) => k === "all" || k === "saved" || k === "user" || k === tab || (counts[k] ?? 0) > 0).map((k) => (
                 <Link
                   key={k}
                   href={tabHref(k)}
