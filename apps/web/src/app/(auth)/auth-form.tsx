@@ -61,8 +61,8 @@ export function AuthForm({
         )}
         {withConsents && (
           <div className="space-y-3 text-sm">
-            <label className="flex items-start gap-2">
-              <input type="checkbox" name="terms" className="mt-1 size-4 accent-primary" />
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+              <input type="checkbox" name="terms" className="mt-0.5 size-5 shrink-0 accent-primary" />
               <span>
                 {t(locale, "consentTermsBefore")}
                 <Link href="/terms" target="_blank" className="font-medium text-primary-text hover:underline">{t(locale, "termsLink")}</Link>
@@ -70,8 +70,8 @@ export function AuthForm({
                 <Link href="/privacy" target="_blank" className="font-medium text-primary-text hover:underline">{t(locale, "privacyLink")}</Link>
               </span>
             </label>
-            <label className="flex items-start gap-2">
-              <input type="checkbox" name="voice" className="mt-1 size-4 accent-primary" />
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
+              <input type="checkbox" name="voice" className="mt-0.5 size-5 shrink-0 accent-primary" />
               <span>{t(locale, "consentVoice")}</span>
             </label>
           </div>
@@ -81,7 +81,7 @@ export function AuthForm({
         <Button type="submit" className="h-10 w-full text-base" disabled={pending}>{t(locale, submit)}</Button>
         <nav className="flex flex-wrap justify-between gap-2 border-t pt-4 text-sm text-muted-foreground">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="font-medium text-primary-text hover:underline">{t(locale, l.label)}</Link>
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">{t(locale, l.label)}</Link>
           ))}
         </nav>
       </form>

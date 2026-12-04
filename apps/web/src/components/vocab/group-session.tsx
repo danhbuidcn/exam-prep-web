@@ -132,7 +132,7 @@ export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; 
                 aria-label={fill(tr("step.goTo"), { n: i + 1 })}
                 aria-current={i === index ? "step" : undefined}
                 onClick={() => nav.goTo(i)}
-                className={cn("h-full min-w-0 flex-1 transition-colors", i <= index ? "bg-primary" : i <= max ? "bg-primary/35 hover:bg-primary/60" : "bg-muted")}
+                className={cn("relative h-full min-w-0 flex-1 transition-colors before:absolute before:inset-x-0 before:-top-4 before:-bottom-4 before:content-['']", i <= index ? "bg-primary" : i <= max ? "bg-primary/35 hover:bg-primary/60" : "bg-muted")}
               />
             ))}
           </div>

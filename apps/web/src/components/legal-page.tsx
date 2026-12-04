@@ -24,8 +24,8 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
         </section>
       ))}
       <nav className="flex gap-4 border-t pt-4 text-sm">
-        <Link href={`/${other}`} className="font-medium text-primary-text hover:underline">{LEGAL[other].title}</Link>
-        <Link href="/" className="font-medium text-primary-text hover:underline">Quay lại</Link>
+        <Link href={`/${other}`} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">{LEGAL[other].title}</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">Quay lại</Link>
       </nav>
     </main>
   );

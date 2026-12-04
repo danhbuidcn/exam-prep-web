@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A6 xong. Bước tiếp: A7.
+- Đang ở: A1–A7 xong. Bước tiếp: A8.
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -34,7 +34,8 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
   - Kết quả: utility CSS `scroll-fade-x` (globals.css, mờ mép theo vị trí cuộn, hàng vừa khung thì không mờ) gắn vào 13 hàng cuộn ngang (tab, chip, hàng số câu, ô lọc); tab Nhật ký lỗi thành hàng cuộn 1 dòng. Ảnh 390: vocab, mock-tests, error-log, shadowing đều mờ mép phải.
 - [x] A6. Bản đồ tự cuộn chừa chỗ cho thanh trên / băng chặng dính (B-road-1, B-pron-1).
   - Kết quả: `revealOnOpen` trong `components/road/helpers.ts` (chỉ cuộn khi nút hiện tại nằm dưới mép màn) dùng cho bản đồ Lộ trình, bản đồ ngày, bản đồ Phát âm. Ảnh 390/1440: chip tiến độ, "Hôm nay", "Thi vượt chặng", tab Chính tả/Shadowing/Phát âm hiện đủ.
-- [ ] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
+- [x] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
+  - Kết quả: nhãn ô tick cao 44 px (bấm cả dòng chữ), link chân form + trang pháp lý `inline-flex min-h-11`, vạch chuyển bước có vùng bấm mở rộng (`before:-inset-y-4`). Đo /signup, /privacy: 44 px. /login dùng chung `auth-form.tsx`; lúc đo máy chủ dev còn giữ bản cũ của /login, cần đo lại ở C2.
 - [ ] A8. Nút ✨: trang chừa khoảng dưới để không đè nội dung cuối (B-shell-3, B-dash-2).
 
 Phần B — đổi chữ / bố cục (mockup trước, rồi code):
