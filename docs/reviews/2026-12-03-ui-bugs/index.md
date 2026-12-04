@@ -28,7 +28,7 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 
 | Mã | Khu | Màn / route | Cỡ | Mức | Nơi | Người dùng thấy gì | Ảnh |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-auth-1 | auth | /privacy, /terms (mục Liên hệ) | mọi cỡ | 🟠 | W | Chữ giữ chỗ "[điền email liên hệ]" hiện thẳng cho người dùng (nguồn `packages/shared/src/legal.ts:116,213`). | privacy-mobile-light.jpg |
+| B-auth-1 | auth | /privacy, /terms (mục Liên hệ) | mọi cỡ | 🟠 | W | Chữ giữ chỗ "[điền email liên hệ]" hiện thẳng cho người dùng (nguồn `packages/shared/src/legal.ts:116,213`). Owner đã cho email: danhbuidcn@gmail.com. | privacy-mobile-light.jpg |
 | B-auth-2 | auth | /login /signup /forgot | mọi cỡ | 🟡 | W | Khẩu hiệu "Học IELTS và TOEIC mỗi ngày" nhắc TOEIC dù TOEIC đã ẩn (quyết định 2026-11-11, Q30); `i18n.ts:237 appTagline`. | login-mobile-light.jpg |
 | B-auth-3 | auth | /signup | 390 | 🟠 | W | Ô tick đồng ý chỉ 13×16 px, khó bấm trên điện thoại (chữ bên cạnh có bấm được hay không cần thử). | signup-mobile-light.jpg |
 | B-auth-4 | auth | /login /signup /forgot /privacy /terms | 390 | 🟡 | W | Link chữ ("Tạo tài khoản", "Quên mật khẩu?", "Quay lại"…) cao 18–20 px, dưới 44 px. Mockup cũng 36 px. | login-mobile-light.jpg |

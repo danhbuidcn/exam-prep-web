@@ -32,6 +32,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-12-04 · Email liên hệ trên trang Chính sách bảo mật và Điều khoản: danhbuidcn@gmail.com (thay "[điền email liên hệ]" ở `packages/shared/src/legal.ts`, lỗi B-auth-1).
 - 2026-12-03 · Q35: bỏ luật khoá ngày. Xong mục bắt buộc của bước thì bước sau mở ngay (không còn "1 ngày thật = 1 ngày học", không có "Sang ngày mai"). Tốc độ 12/9/6 tháng chỉ đặt mục tiêu mỗi ngày + chip "Đúng tiến độ / Đi trước / Chậm"; chuỗi ngày tính khi xong ≥ số bước tối thiểu của tốc độ. Thi vượt chặng: 20 câu trộn, ≥ 80% → cả chặng ✓ và mở chặng sau, chỉ ở chặng đang học. Chi tiết [road.md](specs/design/screens/road.md), [wip](../wip/2026-12-03-learn-ahead.md).
 
 - 2026-11-29 · Q21 (kiểm kê + danh sách dài): không còn chữ "Sắp có" trong sản phẩm; chỗ nào của IELTS còn thiếu thì làm đủ (Q23–Q29), TOEIC/JLPT/HSK chưa có trang thì ẩn khỏi UI (Q30); bảng đủ 15 chỗ ở [completeness.md](specs/completeness.md). Mọi danh sách từ 21 mục có ô tìm + bộ lọc + phân trang ("Trang") hoặc "Xem thêm" ("Thêm"), một component và một hợp đồng URL/API (`q`, khoá lọc, `page`/`size` hoặc `offset`/`limit`, trả `total`): [lists.md](specs/design/lists.md); mockup bấm được dữ liệu thật ở `#/kit/lists/<mã>`. Q22 làm UI thật đúng mockup này. Thay quy tắc phân trang cũ ở [components.md](specs/design/components.md).
