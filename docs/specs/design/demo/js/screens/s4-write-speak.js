@@ -403,7 +403,7 @@
     var sg = sig(p, q); if (u.ssig !== sg) { u.ssig = sg; u.cards = {}; u.rwSig = null; var m = { fluency: 'fluency', vocab: 'lexical', pron: 'pronunciation', grammar: 'grammar' }[q.tab]; if (m) u.rcrit = m; }
     SR = genSR(sub, sub.fb);
     var test = S_TESTS.filter(function (t) { return t.id === sub.test; })[0];
-    return page('Kết quả Nói', '', top + '<p class="hint">' + esc(test ? test.name : sub.test === 'impromptu' ? 'Impromptu' : sub.test) + ' · ' + sub.date + (sub.xp ? ' · +' + sub.xp + ' XP' : '') + '</p>' +
+    return page('Kết quả Nói', '', top + '<p class="hint">' + esc(test ? test.name : sub.test === 'impromptu' ? 'Nói ngay' : sub.test) + ' · ' + sub.date + (sub.xp ? ' · +' + sub.xp + ' XP' : '') + '</p>' +
       bandCardS(SR.parts) + twoCols(SR, S_CRIT_L) + criteriaCard(SR, S_CRIT, S_CRIT_L, 's') + targetCard(SR) + detailS(SR.answers, q) + rewrite('s', q) + tipCard(SR.tip, 'speak') + roadBtn(q));
   }
   function bandCardW(whole) {
@@ -798,7 +798,7 @@
   }
   function impFrame(o, q) {
     var S = impSets();
-    return UI.examFrame(Object.assign({ title: 'Impromptu', tools: impTools(S), toolsOpen: u.imp.tools || q.set === '1', toolsAct: 's4:imp-tools' }, o));
+    return UI.examFrame(Object.assign({ title: 'Nói ngay', tools: impTools(S), toolsOpen: u.imp.tools || q.set === '1', toolsAct: 's4:imp-tools' }, o));
   }
   function impReady(q) {
     var p = u.imp, part = p.part, cats = part === 2 ? CAT2 : CAT13, done = q.spin === 'done';
@@ -868,7 +868,7 @@
       if (im.i >= n - 1) {
         im.runSig = null;
         if (RL.ok) { var sidI = submitSpeaking('impromptu', im.ans.filter(Boolean), ''); im.ans = []; return A.go('/ielts/feedback/speaking/rs-' + sidI); }
-        A.S.xp += 20; A.save(); A.toast('+20 XP', 'Impromptu'); return A.go('/ielts/feedback/speaking/g1');
+        A.S.xp += 20; A.save(); A.toast('+20 XP', 'Nói ngay'); return A.go('/ielts/feedback/speaking/g1');
       }
       im.i++; im.st = 'ready'; im.t = 0; return A.render();
     }
@@ -896,7 +896,7 @@
   }
   function feedbackList(q) {
     var mine = subs().slice().reverse().map(function (sb) {
-      var w = sb.kind === 'writing', tname = w ? (W_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name : sb.test === 'impromptu' ? 'Impromptu' : (S_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name;
+      var w = sb.kind === 'writing', tname = w ? (W_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name : sb.test === 'impromptu' ? 'Nói ngay' : (S_TESTS.filter(function (t) { return t.id === sb.test; })[0] || { name: sb.test }).name;
       return { k: w ? 'Viết' : 'Nói', t: tname, s: w ? (sb.tasks.length === 2 ? 'Cả đề · tính band' : 'Task ' + sb.tasks[0] + ' · luyện') : 'Đã nộp', d: sb.date.split('-').reverse().join('/'), st: sb.state === 'done' ? 'band' : sb.state === 'none' ? 'Không chấm được' : 'Đang chấm', b: sb.band, h: (w ? 'writing/r-' : 'speaking/rs-') + sb.id };
     });
     var empty = q.empty === '1', f = u.fb, list = (empty ? FB_SAMPLES : mine.concat(FB)).filter(function (x) { return f === 'all' || x.k === f; });
@@ -1192,7 +1192,7 @@
       return { redirect: '/ielts/' + q.tab + (keep.length ? '?' + keep.join('&') : '') };
     }
     var needReal = !RL.ok && !q.state && (a === 'writing' || a === 'speaking' || (a === 'feedback' && c && /^r[sw]?-/.test(c)) || (a === 'impromptu' && b === 'run'));
-    if (needReal) return a === 'feedback' ? rlWait(false, 'Kết quả') : rlWait(!!b || a === 'impromptu', a === 'speaking' ? 'Nói' : a === 'impromptu' ? 'Impromptu' : 'Viết', a === 'speaking' ? '#/ielts/speaking' : '#/ielts/writing');
+    if (needReal) return a === 'feedback' ? rlWait(false, 'Kết quả') : rlWait(!!b || a === 'impromptu', a === 'speaking' ? 'Nói' : a === 'impromptu' ? 'Nói ngay' : 'Viết', a === 'speaking' ? '#/ielts/speaking' : '#/ielts/writing');
     if (a === 'writing') return b ? { full: true, html: writeScreen(b, q, p) } : { active: 'writing', html: writeList(q) };
     if (a === 'speaking') return b ? { full: true, html: speakScreen(b, q, p) } : { active: 'speaking', html: speakList() };
     if (a === 'feedback') {

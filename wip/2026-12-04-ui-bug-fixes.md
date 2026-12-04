@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: phần A xong (A1–A8). Bước tiếp: B2 (B1 làm trong sprint Học vượt).
+- Đang ở: A1–A8, B2 xong. Bước tiếp: B3 (B1 làm trong sprint Học vượt).
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -41,7 +41,9 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
 
 Phần B — đổi chữ / bố cục (mockup trước, rồi code):
 - [ ] B1. Một nguồn số "hôm nay" + từ ngữ "bước/ngày", "band tự khai" (B-dash-1, B-dash-3, B-acct-3, B-road-2, B-road-5, B-shell-1) → làm trong Bước 2 của [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md).
-- [ ] B2. Việt hoá nhãn còn tiếng Anh (B-dash-4, B-test-2, B-ws-3, B-ws-4, B-onb-2): cập nhật mockup + i18n.
+- [x] B2. Việt hoá nhãn còn tiếng Anh (B-dash-4, B-test-2, B-ws-3, B-ws-4, B-onb-2): cập nhật mockup + i18n.
+  - Quy tắc (Claude chọn): giữ thuật ngữ thi chính thức (Writing Task 2, Speaking Part 2, 4 tiêu chí chấm, tên dạng câu hỏi, paraphrase); Việt hoá nhãn giao diện: tên kỹ năng Nghe/Đọc/Viết/Nói, "Series" → "Bộ đề", "Testlet" → "Phần", "Impromptu" → "Nói ngay", "Mastery" → "Thành thạo theo dạng đề", dạng bài Viết/Nói (Biểu đồ đường, Nêu ý kiến, Người…).
+  - Kết quả: 49 chuỗi vi trong `i18n*.ts`; mockup `s2-tests.js`, `s4-write-speak.js`, `s5-plan-stats.js` (nhãn hiển thị; tên dạng bài trong dữ liệu mẫu mockup để nguyên vì dùng làm khoá). vitest 159/159.
 - [ ] B3. Bố cục 🟡 còn lại: B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-vocab-5, B-vocab-6, B-gram-3, B-gram-5, B-listen-1 (ẩn bộ lọc rỗng), B-listen-2, B-shell-2, B-road-3.
 
 Phần C — kiểm và phát hành:

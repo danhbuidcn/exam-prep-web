@@ -46,7 +46,7 @@ export const listMessages = {
     "list.f.source": "Nguồn",
     "list.f.kind": "Loại",
     "list.f.level": "Cấp",
-    "list.f.series": "Series",
+    "list.f.series": "Bộ đề",
     "list.f.mode": "Chế độ",
     "list.f.part": "Part",
     "list.f.family": "Họ âm",

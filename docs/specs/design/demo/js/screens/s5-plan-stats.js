@@ -171,11 +171,11 @@
             '<span class="s5-bar" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100"><i style="width:24%"></i></span><span class="num s5-tm">01:12 / 04:58</span></div>') +
         '</article>';
     }
-    var body = '<div class="s5-split">' + left + '<div class="s5-right"><div class="s5-lvl">' + EP.ui.chip(SK[t.sk].n + ' · Testlet ' + k + '/3', 'sk-' + t.sk) + '</div>' + qBlock(t, n, q, A) + '</div></div>';
+    var body = '<div class="s5-split">' + left + '<div class="s5-right"><div class="s5-lvl">' + EP.ui.chip(SK[t.sk].n + ' · Phần ' + k + '/3', 'sk-' + t.sk) + '</div>' + qBlock(t, n, q, A) + '</div></div>';
     return A.ui.examFrame({
       back: diagBack(q), title: 'Đang xác định trình độ của bạn',
       primary: { label: n < 6 ? 'Tiếp' : 'Xem kết quả', act: 's5:dnext', disabled: !any },
-      q: { label: SK[t.sk].n + ' · Testlet ' + k + '/3', bar: Math.round((n - (any ? 0.5 : 1)) / 6 * 100) + 8 }, body: body
+      q: { label: SK[t.sk].n + ' · Phần ' + k + '/3', bar: Math.round((n - (any ? 0.5 : 1)) / 6 * 100) + 8 }, body: body
     });
   }
   function diagResult(q, A) {
@@ -619,8 +619,8 @@
     ['#/ielts/onboarding/ready', '1 · Lộ trình sẵn sàng (khả thi)'],
     ['#/ielts/onboarding/ready?f=very', '1b · Lộ trình sẵn sàng (rất tham vọng)'],
     ['#/ielts/diagnostic', '2 · Kiểm tra đầu vào: giới thiệu'],
-    ['#/ielts/diagnostic?step=run&n=1&pick=1', '2a · Đọc: Testlet 1/3'],
-    ['#/ielts/diagnostic?step=run&n=4&pick=1', '2b · Nghe: Testlet 1/3'],
+    ['#/ielts/diagnostic?step=run&n=1&pick=1', '2a · Đọc: Phần 1/3'],
+    ['#/ielts/diagnostic?step=run&n=4&pick=1', '2b · Nghe: Phần 1/3'],
     ['#/ielts/diagnostic?step=run&n=5&err=audio', '2c · Nghe: lỗi âm thanh'],
     ['#/ielts/diagnostic?step=result', '2d · Kết quả Đọc + Nghe'],
     ['#/ielts/diagnostic/sw', '3 · Viết + Nói: giới thiệu'],

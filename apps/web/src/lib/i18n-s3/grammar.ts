@@ -15,7 +15,7 @@ export const grammarMessages = {
     "grammar.skill.all": "Tất cả",
     "grammar.skill.w1": "Writing Task 1",
     "grammar.skill.w2": "Writing Task 2",
-    "grammar.skill.speaking": "Speaking",
+    "grammar.skill.speaking": "Nói",
     "grammar.tierRow": "{n} chủ đề · {m} ✓",
     "grammar.band": "band {b}",
     "grammar.lessonsDone": "{x}/{n} bài",

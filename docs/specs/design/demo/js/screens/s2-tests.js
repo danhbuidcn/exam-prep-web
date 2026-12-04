@@ -205,7 +205,7 @@
   T.ATTEMPTS.push({ id: 'd1', skill: 'L', test: 'm1t1', mode: 'entry', date: '2026-11-01', score: 24, band: 6.0, time: '20:00', xp: 20, wrong: {} });
 
   var A, UI = EP.ui, u = fresh();
-  var SK = { L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking' };
+  var SK = { L: 'Nghe', R: 'Đọc', W: 'Viết', S: 'Nói' };
   var REASONS = ['Hết giờ', 'Không biết từ', 'Dính bẫy', 'Không nhận ra paraphrase'];
   var DLG_KEYS = ['scope', 'redo', 'ask', 'grid', 'time', 'tab0'];
   var FRAME_Q = ['d', 't', 'shot', 'check', 'full'];
@@ -803,7 +803,7 @@
     var tabs = '<span class="seg" role="tablist">' + [['wrong', 'Câu sai', '#/ielts/error-log'], ['map', 'Bản đồ paraphrase', '#/ielts/error-log?tab=map'], ['ws', 'Viết & Nói', '#/ielts/mistakes']].map(function (t) {
       return '<a role="tab" aria-selected="' + (t[0] === tab) + '" class="segb' + (t[0] === tab ? ' on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>';
     }).join('') + '</span>';
-    var skTabs = aseg([['all', 'Tất cả'], ['R', 'Reading'], ['L', 'Listening']], u.errTab, 'errtab');
+    var skTabs = aseg([['all', 'Tất cả'], ['R', 'Đọc'], ['L', 'Nghe']], u.errTab, 'errtab');
     var st = stateOf(q, 'Nhật ký lỗi', '', '<div class="s2-bar">' + tabs + '</div>'); if (st) return st;
     var errs = q.empty ? [] : allErrors();
     if (!errs.length) return page('Nhật ký lỗi', '', '<div class="s2-bar">' + tabs + '</div>' + UI.card(UI.empty({ icon: 'check', title: 'Chưa có lỗi nào trong 30 ngày', desc: 'Làm một đề để bắt đầu.', action: UI.btn('Đề thi thử', { kind: 'pri', href: '#/ielts/mock-tests' }) }), { cls: 's2-c' }));
@@ -847,9 +847,9 @@
   var TOOLS = {
     'band-total': { title: 'Band tổng', fields: ['L', 'R', 'W', 'S'], how: 'Lấy trung bình 4 kỹ năng rồi làm tròn tới 0.5. Ví dụ 6.25 → 6.5, 6.75 → 7.0.',
       faq: [['Thiếu 1 kỹ năng thì sao?', 'Chưa có band tổng. Cần đủ 4 kỹ năng.'], ['Làm tròn thế nào?', '.25 làm tròn lên .5, .75 làm tròn lên số nguyên kế tiếp.'], ['Dùng cho TOEIC được không?', 'Không, đây là thang IELTS.']] },
-    'band-listening': { title: 'Listening', fields: ['raw'], how: 'Đổi số câu đúng (0–40) ra band theo bảng chuẩn. Ví dụ 30/40 là band 7.0.',
+    'band-listening': { title: 'Nghe', fields: ['raw'], how: 'Đổi số câu đúng (0–40) ra band theo bảng chuẩn. Ví dụ 30/40 là band 7.0.',
       faq: [['Dưới 10 câu đúng?', 'Hiện “≤ 3.5” (mức thấp nhất của bảng).'], ['Bảng có đổi theo đề không?', 'Không, dùng một bảng chung.'], ['Câu chọn 2 đáp án tính thế nào?', 'Mỗi đáp án đúng được 1 câu.']] },
-    'band-reading': { title: 'Reading', fields: ['mod', 'raw'], how: 'Chọn Academic hoặc General rồi nhập số câu đúng. Hai loại dùng bảng khác nhau: 30/40 là 7.0 (Academic) hoặc 6.0 (General).',
+    'band-reading': { title: 'Đọc', fields: ['mod', 'raw'], how: 'Chọn Academic hoặc General rồi nhập số câu đúng. Hai loại dùng bảng khác nhau: 30/40 là 7.0 (Academic) hoặc 6.0 (General).',
       faq: [['Vì sao 30/40 ra 2 band?', 'General có bảng khắt khe hơn Academic.'], ['Dưới mức thấp nhất?', 'Hiện “≤ 3.0” (Academic) hoặc “≤ 3.0” (General).'], ['Nên chọn loại nào?', 'Loại bạn sẽ thi thật.']] },
     'band-writing': { title: 'Writing', fields: ['t1', 't2'], how: '(Task 1 + 2 × Task 2) ÷ 3, làm tròn tới 0.5. Ví dụ Task 1 = 6, Task 2 = 7 → 6.67 → band 6.5.',
       faq: [['Vì sao Task 2 nặng gấp đôi?', 'Đề thi thật tính vậy.'], ['Có lưu kết quả không?', 'Không, chỉ tính tại chỗ.'], ['Muốn chấm bài Viết thật?', 'Dùng Chấm Writing trong Công cụ.']] },
