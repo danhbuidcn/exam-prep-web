@@ -3,7 +3,8 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A8, B2 xong. Bước tiếp: B3 (B1 làm trong sprint Học vượt).
+- Đang ở: A1–A8, B2 xong (23/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: B3 — sửa mockup trước (`docs/specs/design/demo/js/screens/*.js`), rồi code; B1 làm trong sprint Học vượt.
+- Kiểm tay bằng trình duyệt: script mẫu tạo user + đăng nhập như `tools/ui-bug-crawl.mjs` (hàm `login`), chụp 390/1440. Máy chủ dev Docker đôi khi giữ trang cũ (gặp ở /login) — đo lại ở C2.
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
