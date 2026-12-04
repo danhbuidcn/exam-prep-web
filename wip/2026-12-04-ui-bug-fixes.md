@@ -1,10 +1,10 @@
 # Sửa lỗi giao diện từ đợt điều tra 2026-12-03
 
-Trạng thái: 🔄 đang làm
+Trạng thái: ✅ xong · đã release v0.2.0
 
 ## Handoff
-- Đang ở: phần A, B2, B3 xong (38/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: C1 (mở luồng thật các route động chưa kiểm); B1 làm trong sprint Học vượt.
-- Kiểm tay bằng trình duyệt: script mẫu tạo user + đăng nhập như `tools/ui-bug-crawl.mjs` (hàm `login`), chụp 390/1440. Máy chủ dev Docker đôi khi giữ trang cũ (gặp ở /login) — đo lại ở C2.
+- Xong và đã release v0.2.0 (2026-12-04). Còn mở: 6 lỗi nhóm B1 (một nguồn số "hôm nay"/band) → Bước 2 của [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md); B-listen-4 (ô điền từ chưa có gợi ý), B-c1-2 (trang bài học 1440 trống) 🟡.
+- Owner quyết: repo GitHub đang private nên link tải APK trong app chỉ mở được khi đã đăng nhập GitHub; `min_version_code` để 1 (không chặn app cũ).
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -53,8 +53,11 @@ Phần B — đổi chữ / bố cục (mockup trước, rồi code):
 Phần C — kiểm và phát hành:
 - [x] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.
   - Kết quả: `templateOf` ưu tiên route ít tham số. Bấm luồng thật mở được đề Đọc/Nghe, bài mẫu, bài học, shadowing, phiên Chế độ thi (390/1440): hiển thị đúng. Lỗi mới: B-c1-1 (cảnh báo Base UI khi `Button` vẽ thành `Link`, sửa: `nativeButton={false}` ở 8 nút), B-c1-2 (trang bài học 1440 để trống nhiều, 🟡 để sau). Chưa vào được: trang kết quả sau nộp, chạy Nói ngay, đề Viết/Nói lẻ (danh sách không có link thẳng).
-- [ ] C2. Chạy lại `tools/ui-bug-crawl.mjs` + e2e, so ảnh trước/sau, cập nhật trạng thái từng mã lỗi.
-- [ ] C3. Release theo `docs/release.md` (`scripts/release.sh <version> <versionCode>`): deploy web, APK, GitHub Release, `app_config`.
+- [x] C2. Chạy lại `tools/ui-bug-crawl.mjs` + e2e, so ảnh trước/sau, cập nhật trạng thái từng mã lỗi.
+  - Kết quả: quét lại 378 lượt: tràn ngang 0, HTTP lỗi 0; route có chữ bị cắt (trừ email) 5 → 3 (còn lại là "…" cố ý); lỗi `/account` chỉ ở bản dev (Turbopack "module factory is not available"), trên PROD 0 lỗi. Kiểm PROD 11 trang bằng user tạm (đã xoá): 0 lỗi console; tìm thêm và sửa link "Làm khảo sát" ở Hôm nay trỏ tới trang không có (`/ielts/onboarding` → `/ielts/diagnostic`). `npm test`: 159 + 93 + 56 + 472 qua.
+- [x] C3. Release theo `docs/release.md` (`scripts/release.sh <version> <versionCode>`): deploy web, APK, GitHub Release, `app_config`.
+  - Kết quả: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-04-v0.2.0.dump`; `db push` migration `20261203100001_learn_ahead.sql` (Q35); deploy Vercel https://exam-prep-one-phi.vercel.app (2 lần, lần 2 kèm sửa link khảo sát); APK 0.2.0 (build 2) dựng bằng JDK 21; GitHub Release [v0.2.0](https://github.com/danhbuidcn/exam-prep-web/releases/tag/v0.2.0); `app_config` latest 0.2.0, `min_version_code` 1. `deploy.sh` bỏ `apps/mobile/{android,dist,.env}` khỏi bản tải lên.
 
 ### Kết quả
-- (chưa có)
+- 40/50 lỗi đã sửa (✅ trong `ui-bugs/index.md`), 4 lỗi rút lại/không tái hiện, còn mở 8 (6 thuộc B1 làm trong sprint Học vượt, 2 🟡).
+- Release v0.2.0: web PROD + migration Q35 + APK trên GitHub Release.

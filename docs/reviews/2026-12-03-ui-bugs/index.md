@@ -3,7 +3,7 @@
 Việc: [ui-bug-audit](../../../wip/2026-12-03-ui-bug-audit.md). Mức: 🔴 thấy ngay / chặn · 🟠 gây rối, làm nản · 🟡 làm đẹp thêm. Nơi: W = web, M = mockup, W+M = cả hai. Cỡ: 390 / 768 / 1440, S = sáng, T = tối.
 
 ## Tổng hợp (2026-12-04)
-Đã sửa (✅ trước mã lỗi): 38 lỗi ở phần A + B2 + B3; còn mở: 6 lỗi nhóm B1 (làm trong sprint Học vượt) của [ui-bug-fixes](../../../wip/2026-12-04-ui-bug-fixes.md).
+Đã sửa (✅ trước mã lỗi): 40 lỗi (phần A, B2, B3, C1), release v0.2.0 ngày 2026-12-04. Còn mở: 6 lỗi nhóm B1 (làm trong sprint Học vượt), B-listen-4 (ô điền từ chưa gợi ý), B-c1-2 của [ui-bug-fixes](../../../wip/2026-12-04-ui-bug-fixes.md).
 
 48 lỗi (1 dòng đã rút lại): **0 🔴 · 10 🟠 · 38 🟡**, đều ở web. Mockup: khung và bố cục sạch, chỉ có nút < 44 px (mục "Kiểm máy mockup").
 

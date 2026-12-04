@@ -21,6 +21,13 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_SUPABASE_SERVICE_ROLE_KEY` (project `exam-prep`).
 
+## Ghi chú v0.2.0 (2026-12-04)
+
+- APK dựng được bằng JDK 21 (`JAVA_HOME=~/.local/opt/jdk-21.0.11+10`), máy này không có JDK 17.
+- `apps/mobile/.env` (không commit) phải có `EXPO_PUBLIC_API_URL=https://exam-prep-one-phi.vercel.app`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` của project `exam-prep`; thiếu thì APK không gọi được máy chủ.
+- Repo GitHub private → link tải APK chỉ mở được khi đã đăng nhập GitHub. Vì vậy `min_version_code` để 1 (không chặn app cũ bằng một link người khác không mở được) cho tới khi owner chọn nơi để APK công khai.
+- Khoá PROD (`service_role`) lấy lúc chạy qua `GET /v1/projects/<ref>/api-keys?reveal=true`, không ghi ra file.
+
 ## App kiểm tra phiên bản
 
 - `GET /api/v1/app-version` (công khai) trả `{ latestVersion, minVersionCode, updateUrl }`.
