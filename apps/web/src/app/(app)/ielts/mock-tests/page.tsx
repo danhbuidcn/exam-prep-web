@@ -46,7 +46,10 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{title}</h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold">{title}</h1>
+          <p className="text-sm text-muted-foreground">{tr("mockExamHint")}</p>
+        </div>
         <Link href="/ielts/exam" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">{tr("ieltsTabExam")}</Link>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">

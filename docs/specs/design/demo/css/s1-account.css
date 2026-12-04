@@ -151,7 +151,7 @@ button.s1-ctitle:hover { background:var(--muted); }
 .s1-savebar { position:sticky; bottom:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:var(--card); border:1px solid var(--border);
   border-radius:var(--radius-card); box-shadow:0 4px 12px rgba(47,45,51,.06); }
 .s1-state { color:var(--muted-fg); }
-.s1-pwform { gap:12px; padding-top:12px; border-top:1px solid var(--border); }
+.s1-pwform { gap:12px; padding-top:12px; border-top:1px solid var(--border); max-width:448px; }
 .s1-reports { list-style:none; display:flex; flex-direction:column; margin-top:4px; }
 .s1-rep { display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; padding:12px 0; border-top:1px solid var(--border); }
 .s1-repm { flex:1; min-width:200px; display:flex; flex-direction:column; gap:2px; }

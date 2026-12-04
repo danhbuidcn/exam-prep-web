@@ -77,7 +77,7 @@ export default async function DashboardPage() {
   ]);
   const locale = toLocale(profile.locale);
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-start lg:gap-6">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-6">
       <div className="lg:col-start-2 lg:row-start-1">
         {header ? <Greeting header={header} streak={progress?.streak ?? null} metToday={progress?.goal.met ?? false} locale={locale} /> : <BlockError locale={locale} href="/ielts/dashboard" />}
       </div>

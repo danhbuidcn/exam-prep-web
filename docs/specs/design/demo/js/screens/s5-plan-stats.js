@@ -110,11 +110,11 @@
     return '<div class="page s5-page s5-ready">' +
       '<div class="s5-hero"><span class="s5-heroic">' + ic('party', 28) + '</span><h1>Lộ trình lên Band ' + GOAL + ' của ' + esc(A.S.user.name || 'bạn') + ' đã sẵn sàng!</h1></div>' +
       card('Hành trình', journey() + msHtml +
-        '<div class="s5-feas"><span class="chip ' + f.cls + '">' + f.label + '</span><span>Cần ~' + f.need + ' giờ · bạn có ~' + f.have + ' giờ với ' + f.mins + ' phút/ngày</span></div>' +
+        '<div class="s5-feas"><span class="chip ' + f.cls + '">' + f.label + '</span><span>Cần khoảng ' + f.need + ' giờ · bạn có khoảng ' + f.have + ' giờ với ' + f.mins + ' phút/ngày</span></div>' +
         (f.ratio < 1 ? EP.ui.note(f.ratio < 0.5 ? 'Với ' + f.mins + ' phút mỗi ngày, bạn khó chạm mục tiêu đúng hạn. Tăng thời gian học hoặc dời mục tiêu ở Cài đặt.' : 'Hơi gấp so với thời gian bạn có. Thêm vài phút mỗi ngày sẽ nhẹ hơn.', 'warn') : '') +
         '<p class="s5-cap">Đây là hành trình, không phải dự đoán. Band cập nhật theo bài được chấm.</p>') +
       card('Các chặng đầu', '<ul class="s5-uns">' + units + '</ul><p class="s5-cap">Mỗi ngày một bước: Ôn từ · Nghe · Ngữ pháp · …</p>', { right: '<a class="lnk s5-lk" href="' + href('/ielts/plan', q) + '">Xem Lộ trình ' + ic('chev', 16) + '</a>' }) +
-      '<div class="s5-cta">' + EP.ui.btn('Tìm band khởi đầu · ~10 phút', { kind: 'pri', href: dlink('/ielts/diagnostic', q), icon: 'target' }) +
+      '<div class="s5-cta">' + EP.ui.btn('Tìm band khởi đầu · khoảng 10 phút', { kind: 'pri', href: dlink('/ielts/diagnostic', q), icon: 'target' }) +
       EP.ui.btn('Bỏ qua, vào Lộ trình', { kind: 'out', href: href('/ielts/plan', q) }) + '</div></div>';
   }
 
@@ -143,7 +143,7 @@
   function diagIntro(q, A) {
     return '<div class="page s5-page s5-narrow">' +
       '<div class="s5-hero"><span class="s5-heroic">' + ic('target', 28) + '</span><h1>Tìm band khởi đầu</h1></div>' +
-      card('Kiểm tra Đọc + Nghe', '<div class="s5-chips">' + EP.ui.chip(ic('clock', 14) + '~10 phút') + EP.ui.chip('Tự đổi độ khó') + EP.ui.chip('Cập nhật lộ trình ngay') + '</div>' +
+      card('Kiểm tra Đọc + Nghe', '<div class="s5-chips">' + EP.ui.chip(ic('clock', 14) + 'khoảng 10 phút') + EP.ui.chip('Tự đổi độ khó') + EP.ui.chip('Cập nhật lộ trình ngay') + '</div>' +
         '<ol class="s5-how"><li><b>Đọc</b> 3 phần nhỏ</li><li><b>Nghe</b> 3 phần nhỏ</li><li>Xem <b>band</b> khởi đầu</li></ol>' +
         EP.ui.note('Làm một lần cho xong — tải lại trang là làm lại từ đầu.', 'warn') +
         '<div class="s5-btns">' + EP.ui.btn('Bắt đầu', { kind: 'pri', href: dlink('/ielts/diagnostic', q, { step: 'run', n: 1 }) }) +
@@ -188,7 +188,7 @@
       '<div class="s5-big"><span class="chip">Ước tính</span><b class="s5-bignum">5.0</b><span class="s5-bigl">Band khởi đầu</span></div>' +
       '<div class="s5-rss">' + cards + '</div>' +
       '<p class="s5-cap">Ước tính nhanh từ bài ngắn. Một đề thi thử được chấm luôn chính xác hơn.</p>' +
-      card('Hoàn thiện 4 kỹ năng', '<p>Viết 1 bài và Nói 3 phần để có band đủ 4 kỹ năng.</p><div class="s5-btns">' + EP.ui.btn('Bắt đầu', { kind: 'out', href: dlink('/ielts/diagnostic/sw', q) }) + '</div>', { right: '<span class="chip">~25 phút</span>' }) +
+      card('Hoàn thiện 4 kỹ năng', '<p>Viết 1 bài và Nói 3 phần để có band đủ 4 kỹ năng.</p><div class="s5-btns">' + EP.ui.btn('Bắt đầu', { kind: 'out', href: dlink('/ielts/diagnostic/sw', q) }) + '</div>', { right: '<span class="chip">khoảng 25 phút</span>' }) +
       '<div class="s5-btns">' + EP.ui.btn('Làm lại', { kind: 'out', act: 's5:dagain', icon: 'redo' }) +
       EP.ui.btn(fin.label + ' →', { kind: 'pri', act: fin.act }) + '</div></div>';
   }
@@ -200,7 +200,7 @@
     return '<div class="page s5-page s5-narrow">' +
       '<div class="s5-hero"><span class="s5-heroic">' + ic('pen', 28) + '</span><h1>Kiểm tra Viết + Nói</h1></div>' +
       card('2 phần', '<ol class="s5-how"><li><b>Viết</b> — 1 bài Task 2 (không đồng hồ)</li><li><b>Nói</b> — Part 1, 2, 3 (ghi âm, AI chấm)</li></ol>' +
-        '<div class="s5-chips">' + EP.ui.chip(ic('clock', 14) + '~20–25 phút') + EP.ui.chip(ic('sparkles', 14) + 'Dùng 2 lượt AI') + '</div>' +
+        '<div class="s5-chips">' + EP.ui.chip(ic('clock', 14) + 'khoảng 20–25 phút') + EP.ui.chip(ic('sparkles', 14) + 'Dùng 2 lượt AI') + '</div>' +
         '<div class="s5-btns">' + EP.ui.btn('Bắt đầu', { kind: 'pri', href: dlink('/ielts/diagnostic/sw/run', q, { part: 'w' }) }) + EP.ui.btn('Để sau', { kind: 'out', href: href('/ielts/dashboard', q) }) + '</div>') + '</div>';
   }
   function swRun(q, A) {
@@ -210,7 +210,7 @@
       if (txt == null) txt = q.w === 'short' ? ESSAY_SHORT : ESSAY_LONG;
       var n = words(txt), low = n < 50;
       var body = '<div class="s5-split s5-wr"><article class="s5-pass"><span class="chip sk-w">Task 2</span><h2>Đề bài</h2><p>Some people think children should start learning a foreign language at primary school. To what extent do you agree or disagree?</p>' +
-        '<p class="s5-cap">~40 phút: lập ý 5 · viết 30 · soát 5</p></article>' +
+        '<p class="s5-cap">khoảng 40 phút: lập ý 5 · viết 30 · soát 5</p></article>' +
         '<div class="s5-right"><textarea class="inp s5-essay" aria-label="Bài viết" rows="12">' + esc(txt) + '</textarea>' +
         '<div class="s5-wcrow"><span class="s5-wc num"><b>' + n + '</b> / 250 từ</span><span class="s5-saved">' + ic('check', 14) + 'Đã tự lưu</span></div>' +
         '<div class="s5-wmsg">' + (low ? EP.ui.note('Viết ít nhất 50 từ để nộp.', 'warn') : n < 250 ? '<p class="s5-cap">Dưới 250 từ sẽ bị giới hạn band.</p>' : '') + '</div></div></div>';
@@ -318,8 +318,8 @@
     var hidden = A.store(ID).get('later', {});
     var kind = q.sug || (m.scn === 'live' ? (m.c.band == null ? 'baseline' : m.met ? 'remind' : 'none') : ({ new: 'baseline', mid: 'four', done: 'remind', stepdone: 'none' })[m.scn]);
     if (kind === 'none' || hidden[kind]) return '';
-    var b = { baseline: ['target', 'Tìm band khởi đầu', 'Làm bài ngắn ~10 phút để biết bạn đang ở đâu. Lộ trình cập nhật ngay.', ['Bắt đầu', dlink('/ielts/diagnostic', q)]],
-      four: ['layers', 'Hoàn thiện 4 kỹ năng', 'Viết 1 bài và Nói 3 phần (~25 phút) để band đủ cả Viết, Nói.', ['Bắt đầu', dlink('/ielts/diagnostic/sw', q)]],
+    var b = { baseline: ['target', 'Tìm band khởi đầu', 'Làm bài ngắn khoảng 10 phút để biết bạn đang ở đâu. Lộ trình cập nhật ngay.', ['Bắt đầu', dlink('/ielts/diagnostic', q)]],
+      four: ['layers', 'Hoàn thiện 4 kỹ năng', 'Viết 1 bài và Nói 3 phần (khoảng 25 phút) để band đủ cả Viết, Nói.', ['Bắt đầu', dlink('/ielts/diagnostic/sw', q)]],
       remind: ['bell', 'Bật nhắc học', 'Nhận nhắc khi tới giờ học. Chỉ hiện khi tab đang mở.', ['Bật nhắc học', null, 's5:enable']] }[kind];
     if (kind === 'foundation') {
       return '<section class="card s5-c s5-sug"><div class="s5-ch"><h2>' + ic('layers', 20) + 'Xây nền tảng trước đã</h2></div><div class="s5-cb"><ol class="s5-fnd"><li>Ngữ pháp cơ bản</li><li>Từ vựng</li><li>Phát âm</li><li>Shadowing</li></ol>' +
@@ -413,7 +413,7 @@
   function refreshNotes(A, m) {
     NOTES.length = 0;
     var left = m.items.filter(function (o) { return !o.done; }), due = ENGX(A).srs.due().length;
-    if (left.length) NOTES.push({ ic: 'calendar', t: 'Hôm nay còn ' + left.length + ' mục (~' + left.reduce(function (s, o) { return s + o.m; }, 0) + ' phút) để xong ' + (m.stepName || 'bước này'), w: 'Hôm nay', g: 0, u: 1, to: '/ielts/plan' });
+    if (left.length) NOTES.push({ ic: 'calendar', t: 'Hôm nay còn ' + left.length + ' mục (khoảng ' + left.reduce(function (s, o) { return s + o.m; }, 0) + ' phút) để xong ' + (m.stepName || 'bước này'), w: 'Hôm nay', g: 0, u: 1, to: '/ielts/plan' });
     if (due) NOTES.push({ ic: 'Từ vựng', t: 'Có ' + due + ' từ đang chờ ôn', w: 'Hôm nay', g: 0, u: 1, to: '/ielts/vocab?tab=review' });
     if (m.streak >= 2) NOTES.push({ ic: 'flame', t: 'Chuỗi ' + m.streak + ' ngày liên tiếp' + (m.met ? '' : ' · làm 1 mục để giữ chuỗi'), w: 'Hôm nay', g: 0, u: m.met ? 0 : 1, to: '/ielts/plan' });
     var t = ENGX(A).today();

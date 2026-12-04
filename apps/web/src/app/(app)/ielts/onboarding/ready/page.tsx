@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { PlanView } from "@exam-prep/core";
-import { band, BlockError, btnOutline, btnPrimary, card, chip, SKILL_TONE, settle } from "@/components/plan/shared";
+import type { PlanView, RoadDays } from "@exam-prep/core";
+import { band, BlockError, btnOutline, btnPrimary, card, chip, settle } from "@/components/plan/shared";
 import { callApi, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
@@ -22,7 +22,7 @@ function JourneyCurve({ view, locale }: { view: PlanView; locale: Locale }) {
   const points = [{ week: 1, target: view.predicted }, ...view.milestones.map((m) => ({ week: m.endWeek, target: m.target }))];
   const path = points.map((p, i) => `${i ? "L" : "M"}${x(p.week)},${y(p.target)}`).join(" ");
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t(locale, "ready.journey")}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[480px]" role="img" aria-label={t(locale, "ready.journey")}>
       <path d={path} fill="none" className="stroke-primary" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={x(1)} cy={y(view.predicted)} r={5} className="fill-card stroke-primary" strokeWidth={2} />
       <text x={x(1)} y={y(view.predicted) + 16} className="fill-muted-foreground text-[9px]">
@@ -41,7 +41,7 @@ function JourneyCurve({ view, locale }: { view: PlanView; locale: Locale }) {
 }
 
 export default async function PlanReadyPage() {
-  const [profile, view] = await Promise.all([getProfile(), settle(callApi<PlanView>("GET", "/ielts/plan"))]);
+  const [profile, view, road] = await Promise.all([getProfile(), settle(callApi<PlanView>("GET", "/ielts/plan")), settle(callApi<RoadDays>("GET", "/ielts/road/days"))]);
   const locale = toLocale(profile.locale);
   if (!view) return <BlockError locale={locale} href="/ielts/onboarding/ready" />;
   const daily = [...new Set(view.today.required.concat(view.today.optional).map((i) => i.kind))].slice(0, 4).map((k) => fill(t(locale, `kind.${k}`), { skill: "" }).replace(/ · $/, ""));
@@ -64,24 +64,37 @@ export default async function PlanReadyPage() {
       <section className={cn(card, "space-y-3 p-4 md:p-6")}>
         <h2 className="text-lg font-semibold">{t(locale, "ready.weeks")}</h2>
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {view.weeks.slice(0, SHOWN_WEEKS).map((w) => (
-            <li key={w.week} className="rounded-2xl border p-3 text-xs">
-              <p className="text-sm font-semibold">{fill(t(locale, "plan.weekCard"), { n: w.week })}</p>
-              <p className="text-muted-foreground">{t(locale, `tier.${w.tier}`)}</p>
-              {w.focusSkill && <p className={SKILL_TONE[w.focusSkill].text}>{fill(t(locale, "plan.focus"), { skill: t(locale, `skill.${w.focusSkill}`) })}</p>}
+          {road
+            ? road.weeks.slice(0, SHOWN_WEEKS).map((w) => (
+                // What each week of the road actually teaches: its unit and first lesson.
+                <li key={w.week} className="rounded-2xl border p-3 text-xs">
+                  <p className="text-sm font-semibold">{fill(t(locale, "plan.weekCard"), { n: w.week })}</p>
+                  <p className="text-muted-foreground">{fill(t(locale, "road.unitRow"), { n: w.unit, topic: locale === "vi" ? w.topicVi : w.topic })}</p>
+                  {w.days[0] && <p className="mt-1 line-clamp-2 text-primary-text">{w.days[0].title}</p>}
+                </li>
+              ))
+            : view.weeks.slice(0, SHOWN_WEEKS).map((w) => (
+                <li key={w.week} className="rounded-2xl border p-3 text-xs">
+                  <p className="text-sm font-semibold">{fill(t(locale, "plan.weekCard"), { n: w.week })}</p>
+                  <p className="text-muted-foreground">{t(locale, `tier.${w.tier}`)}</p>
+                </li>
+              ))}
+          {(road?.weeks.length ?? view.weeks.length) > SHOWN_WEEKS && (
+            <li>
+              <Link href="/ielts/plan/week" className="flex h-full min-h-16 items-center justify-center rounded-2xl border border-dashed p-3 text-sm font-medium text-primary-text hover:bg-muted">
+                {fill(t(locale, "ready.more"), { n: (road?.weeks.length ?? view.weeks.length) - SHOWN_WEEKS })}
+              </Link>
             </li>
-          ))}
-          {view.weeks.length > SHOWN_WEEKS && (
-            <li className="flex items-center justify-center rounded-2xl border border-dashed p-3 text-sm text-muted-foreground">{fill(t(locale, "ready.more"), { n: view.weeks.length - SHOWN_WEEKS })}</li>
           )}
         </ol>
         {daily.length > 0 && <p className="text-sm text-muted-foreground">{fill(t(locale, "ready.daily"), { list: daily.join(" · ") })}</p>}
       </section>
-      <div className="flex flex-wrap justify-end gap-2">
-        <Link href="/ielts/plan" className={btnOutline}>
+      {/* Phone: the main action full width on top, "Skip" under it; wider screens: one row, right-aligned. */}
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <Link href="/ielts/plan" className={cn(btnOutline, "justify-center")}>
           {t(locale, "ready.skip")}
         </Link>
-        <Link href="/ielts/diagnostic" className={btnPrimary}>
+        <Link href="/ielts/diagnostic" className={cn(btnPrimary, "justify-center")}>
           {t(locale, "ready.find")}
           <ArrowRight className="size-4" aria-hidden />
         </Link>

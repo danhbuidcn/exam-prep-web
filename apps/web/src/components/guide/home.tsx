@@ -93,7 +93,8 @@ export function GuideHome({ locale }: { locale: Locale }) {
           <section aria-labelledby="guide-topics" className="flex flex-col gap-3">
             <h2 id="guide-topics" className="text-lg font-semibold">{t(locale, "guideTopics")}</h2>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {sections.map((section) => {
+              {/* Quick-start sections are already listed above; repeating them made the page look duplicated. */}
+              {sections.filter((section) => !QUICK_START.includes(section.id)).map((section) => {
                 const Icon = GUIDE_ICONS[section.id];
                 return (
                   <li key={section.id}>

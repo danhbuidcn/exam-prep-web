@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A8, B2, B3a xong (30/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: B3b — sửa mockup trước (`docs/specs/design/demo/js/screens/*.js`), rồi code; B1 làm trong sprint Học vượt.
+- Đang ở: phần A, B2, B3 xong (38/48 lỗi ✅ trong `ui-bugs/index.md`). Bước tiếp: C1 (mở luồng thật các route động chưa kiểm); B1 làm trong sprint Học vượt.
 - Kiểm tay bằng trình duyệt: script mẫu tạo user + đăng nhập như `tools/ui-bug-crawl.mjs` (hàm `login`), chụp 390/1440. Máy chủ dev Docker đôi khi giữ trang cũ (gặp ở /login) — đo lại ở C2.
 
 ### Input
@@ -47,7 +47,8 @@ Phần B — đổi chữ / bố cục (mockup trước, rồi code):
   - Kết quả: 49 chuỗi vi trong `i18n*.ts`; mockup `s2-tests.js`, `s4-write-speak.js`, `s5-plan-stats.js` (nhãn hiển thị; tên dạng bài trong dữ liệu mẫu mockup để nguyên vì dùng làm khoá). vitest 159/159.
 - [x] B3a. Sửa nhỏ, không đổi thiết kế: B-gram-3, B-vocab-5, B-vocab-6, B-road-3, B-gram-5, B-listen-1, B-shell-2.
   - Kết quả: `components/ui/kbd-hint.tsx` (gợi ý phím ẩn trên màn cảm ứng) cho Kiểm tra/Tiếp/Chấm; câu ôn từ rỗng "Chưa có từ nào cần ôn lúc này…"; nghĩa gốc từ và tên mục Lộ trình xuống dòng thay vì "…" (cả mockup `road.css`); bỏ phụ đề trùng tên bài ngữ pháp; Shadowing ẩn loại 0 bài; tab "Thêm" chỉ sáng với trang trong menu Thêm. Kiểm điện thoại cảm ứng: đúng cả 5 trang; vitest 159/159.
-- [ ] B3b. Bố cục (mockup trước rồi code): B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-listen-2.
+- [x] B3b. Bố cục (mockup trước rồi code): B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-listen-2.
+  - Kết quả: trang Lộ trình sẵn sàng — thẻ tuần lấy chặng + bài đầu từ `/ielts/road/days`, "+N tuần" thành link tới danh sách tuần, biểu đồ tối đa 480 px, nút chính rộng full trên điện thoại (đúng mockup sẵn có); Tổng quan cột phải `grid-rows-[auto_auto_1fr]` (đúng mockup); ô mật khẩu máy tính `max-w-md` (+ mockup); Hướng dẫn bỏ lặp mục Bắt đầu nhanh trong Chủ đề; Đề thi thử thêm 1 dòng giải thích "Chế độ thi" (+ mockup); thanh phân trang dính có bóng + nền mờ (+ mockup `lists.css`); mockup đổi hết "~" → "khoảng". B-pron-2 rút lại (đo lại: thanh dưới rộng 720 px, thẳng hàng với thẻ). Ảnh 390/1440 đúng; vitest 159/159.
 
 Phần C — kiểm và phát hành:
 - [ ] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.

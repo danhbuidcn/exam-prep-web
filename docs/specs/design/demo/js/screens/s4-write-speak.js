@@ -465,7 +465,7 @@
     var rnd = S_TESTS.filter(function (t) { return !t.done; })[0];
     var body = '<div class="s4-bar">' + skillTabs('speaking') + UI.btn('Đề ngẫu nhiên', { kind: 'out', icon: 'redo', href: '#/ielts/speaking?pick=' + rnd.id }) + '</div>';
     body += '<div class="s4-grid">' + S_TESTS.map(function (t) {
-      return testCard(t, '#/ielts/speaking?pick=' + t.id, 'mic', '3 part · ~14 phút', 'P1 ' + t.p1 + ' · P2 ' + t.p2 + ' · P3 ' + t.p3,
+      return testCard(t, '#/ielts/speaking?pick=' + t.id, 'mic', '3 part · khoảng 14 phút', 'P1 ' + t.p1 + ' · P2 ' + t.p2 + ' · P3 ' + t.p3,
         u.prog[t.id] ? UI.chip('Tiếp tục · ' + u.prog[t.id] + ' câu đã ghi', 'warn') : '');
     }).join('') + '</div>';
     body += '<div class="s4-cols">' +
@@ -480,7 +480,7 @@
     var t = S_TESTS.filter(function (x) { return x.id === id; })[0]; if (!t) return '';
     if (u.pickId !== 's:' + id) { u.pickId = 's:' + id; u.sscope = null; }
     var sel = u.sscope || { 1: true, 2: true, 3: true }, n = [1, 2, 3].filter(function (k) { return sel[k]; }), full = n.length === 3;
-    var info = full ? infoBar('Đề đầy đủ — 3 part · ~14 phút', 'ok') : n.length ? infoBar('Luyện từng part. Lưu dưới dạng bài luyện (không tính band).') : infoBar('Chọn ít nhất 1 part', 'bad');
+    var info = full ? infoBar('Đề đầy đủ — 3 part · khoảng 14 phút', 'ok') : n.length ? infoBar('Luyện từng part. Lưu dưới dạng bài luyện (không tính band).') : infoBar('Chọn ít nhất 1 part', 'bad');
     var go = '#/ielts/speaking/' + id + '?parts=' + n.join(',') + (u.micOk ? '&live=1' : '&mic=ask');
     var cont = u.prog[id] ? UI.btn('Tiếp tục', { kind: 'out', href: '#/ielts/speaking/' + id + '?parts=' + n.join(',') + '&live=1' }) : '';
     return sheet(t.name, '<p class="hint">P1 ' + t.p1 + ' · P2 ' + t.p2 + ' · P3 ' + t.p3 + '</p>' +

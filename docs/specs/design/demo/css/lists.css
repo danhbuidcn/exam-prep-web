@@ -59,7 +59,7 @@
 .ls-skc i { display: block; height: 14px; border-radius: 7px; background: var(--muted); animation: pulse 1.2s ease-in-out infinite; }
 .ls-skc i:nth-child(1) { width: 40%; } .ls-skc i:nth-child(2) { width: 85%; } .ls-skc i:nth-child(3) { width: 60%; }
 
-.ls-pager { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; background: var(--background); border-top: 1px solid var(--border); }
+.ls-pager { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; background: color-mix(in oklab, var(--background) 95%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); box-shadow: 0 -8px 16px -12px rgba(0,0,0,.25); }
 .ls-pt { flex: 1; }
 .ls-pnums { display: inline-flex; align-items: center; gap: 4px; }
 .ls-pn { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--foreground); font-weight: 500; font-variant-numeric: tabular-nums; }

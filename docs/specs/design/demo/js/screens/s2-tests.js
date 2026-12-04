@@ -421,7 +421,7 @@
     if (q.view === 'history') return stateOf(q, 'Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>') || page('Lịch sử làm bài', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('history') + '</div>' + historyView(q));
     if (q.view === 'topic') return stateOf(q, 'Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>') || page('Luyện theo chủ đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('topic') + '</div>' + topicView());
     if (q.view === 'type') return stateOf(q, 'Luyện theo dạng đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('type') + '</div>') || page('Luyện theo dạng đề', EXAM_BTN, '<div class="s2-bar"><span></span>' + hubNav('type') + '</div>' + typeView(kind));
-    var head = '<div class="s2-bar">' + tabs + hubNav('mock') + '</div>';
+    var head = '<p class="hint">Luyện từng đề lẻ ở dưới. "Chế độ thi": Nghe + Đọc liền một mạch, tính giờ như thi thật.</p><div class="s2-bar">' + tabs + hubNav('mock') + '</div>';
     if ((st = stateOf(q, 'Đề thi thử', EXAM_BTN, head))) return st;
     var mod = get('module', 'academic'), tkind = kind === 'L' ? 'L' : (mod === 'general' ? 'G' : 'R');
     var tests = RT ? realList(kind, mod).map(function (e) { return { id: e.id, set: e.src.series, n: e.src.no, topic: (e.src.topics || []).slice(0, 2).join(' · '), title: e.src.title }; }) : T.TESTS(tkind), p = get('progress', null), srcs = [];
@@ -714,7 +714,7 @@
     var low = partScore.slice().sort(function (x, y) { return x.ok / x.tot - y.ok / y.tot || y.n - x.n; })[0];
     // Việc nên làm tiếp (F5): phần thấp nhất, dạng yếu, nhật ký lỗi
     var todo = [];
-    if (full && low) todo.push('<li class="s2-todo"><div><b>Làm lại ' + lab + low.n + ' ngay</b><span class="hint">Điểm thấp nhất (' + low.ok + '/' + low.tot + ') · ~' + (skill === 'L' ? '10' : '20') + ' phút, không tính điểm</span></div><div class="s2-pa">' + UI.btn('Làm ngay', { kind: 'pri', sm: true, href: '#/ielts/' + skPath(skill) + '/' + id + '?parts=' + low.n + '&feedback=end' }) + UI.btn('Để mai', { kind: 'out', sm: true, act: 's2:tomorrow' }) + '</div></li>');
+    if (full && low) todo.push('<li class="s2-todo"><div><b>Làm lại ' + lab + low.n + ' ngay</b><span class="hint">Điểm thấp nhất (' + low.ok + '/' + low.tot + ') · khoảng ' + (skill === 'L' ? '10' : '20') + ' phút, không tính điểm</span></div><div class="s2-pa">' + UI.btn('Làm ngay', { kind: 'pri', sm: true, href: '#/ielts/' + skPath(skill) + '/' + id + '?parts=' + low.n + '&feedback=end' }) + UI.btn('Để mai', { kind: 'out', sm: true, act: 's2:tomorrow' }) + '</div></li>');
     if (weak) todo.push('<li class="s2-todo"><div><b>Luyện dạng ' + weak + '</b><span class="hint">Sai ' + byT[weak] + '/' + totT[weak] + ' câu dạng này</span></div><div class="s2-pa">' + UI.btn('Luyện dạng này', { kind: 'out', sm: true, href: '#/ielts/' + skPath(skill) + '/' + id + '?parts=1&feedback=instant' }) + UI.btn('Hỏi Gia sư AI', { kind: 'out', sm: true, icon: 'sparkles', act: 's2:tutor' }) + '</div></li>');
     todo.push('<li class="s2-todo"><div><b>Xem các câu sai trong Nhật ký lỗi</b><span class="hint">Biết vì sao mất điểm, sửa nguyên nhân</span></div><div class="s2-pa">' + UI.btn('Mở Nhật ký lỗi', { kind: 'out', sm: true, href: '#/ielts/error-log' }) + '</div></li>');
     var next = sec('Việc nên làm tiếp', '<ul class="s2-todos">' + todo.join('') + '</ul>');
@@ -757,7 +757,7 @@
       return '<button type="button" class="s2-radio' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-act="s2:exset" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small>' + (dis ? '<em>Bộ này chưa có đề Reading</em>' : '') + '</button>';
     }).join('');
     var okc = true, setDis = ex.combo !== 'speaking' && ex.set === 'Bộ mẫu 3';
-    var info = setDis ? 'Bộ này chưa có đề Reading. Chọn bộ khác.' : 'Nghe + Đọc · 80 câu · ~92 phút';
+    var info = setDis ? 'Bộ này chưa có đề Reading. Chọn bộ khác.' : 'Nghe + Đọc · 80 câu · khoảng 92 phút';
     var go = okc && !setDis;
     var summary = sec('', '<p class="s2-sumt">' + ex.set + ' · Academic · ' + combo[1] + '</p><p class="desc">' + info + '</p>' + UI.btn('Bắt đầu thi', { kind: 'pri', href: go ? '#/ielts/exam/run/e1?part=L' : '', disabled: !go }), null, 's2-sum');
     return page('Chế độ thi', right, resume + sec('Chọn bộ đề', '<div class="s2-radios" role="radiogroup">' + sets + '</div>') + summary +

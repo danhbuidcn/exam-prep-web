@@ -55,7 +55,7 @@ export default async function AccountPage() {
             <span className="tabular-nums">{email}</span>
           </SettingRow>
           <SettingRow label={tr("changePassword")} hint={tr("passwordHint")} block>
-            <PasswordForm locale={locale} id="password-form" />
+            <div className="max-w-md"><PasswordForm locale={locale} id="password-form" /></div>
           </SettingRow>
         </SectionCard>
         <SectionCard icon={LockIcon} title={tr("yourRights")}>

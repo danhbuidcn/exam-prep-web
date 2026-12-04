@@ -166,7 +166,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
   const cur = Math.min(page, pages);
   const nav = "grid size-9 place-items-center rounded-lg border text-sm disabled:opacity-40 max-md:size-11";
   return (
-    <nav aria-label={tr("list.pagination")} className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t bg-background py-2.5 max-md:justify-center" data-testid="list-pager">
+    <nav aria-label={tr("list.pagination")} className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t bg-background/95 py-2.5 shadow-[0_-8px_16px_-12px_rgba(0,0,0,.25)] backdrop-blur max-md:justify-center" data-testid="list-pager">
       <span className="flex-1 text-sm text-muted-foreground max-md:hidden">{tr("list.items", { n: total.toLocaleString(locale) })}</span>
       <span className="flex items-center gap-1">
         <button type="button" className={cn(nav, "bg-card hover:bg-muted")} disabled={cur <= 1} aria-label={tr("list.prev")} onClick={() => onGo({ page: cur - 1 })}>
