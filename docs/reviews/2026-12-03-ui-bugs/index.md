@@ -98,4 +98,5 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 | ✅ B-acct-4 | account | /guide | mọi cỡ | 🟡 | W | "Bắt đầu nhanh" và "Chủ đề" lặp cùng các mục (Bắt đầu, Hôm nay và Lộ trình…); ô "Mục lục" trông như ô nhập nhưng không rõ bấm để làm gì. | guide-mobile-light.jpg |
 | ✅ B-c1-1 | listening, tests | /ielts/shadowing/[id], kết quả đề, thẻ đề | mọi cỡ | 🟡 | W | Lỗi console Base UI: nút `Button` vẽ thành `Link` mà thiếu `nativeButton={false}` (ở bản dev hiện "1 Issue"). | — |
 | B-c1-2 | tests | /ielts/lessons/[code] | 1440 | 🟡 | W | Trang mở đầu bài học: thẻ nội dung hẹp bên trái, dàn bài bên phải, giữa trống lớn. | — |
+| ✅ B-c2-1 | road | /ielts/plan/today | mọi cỡ | 🟠 | W | Link "Làm khảo sát" trỏ tới `/ielts/onboarding` (không có trang) → bấm ra 404; tìm thấy khi kiểm PROD, đã sửa thành `/ielts/diagnostic`. | — |
 

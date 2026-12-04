@@ -59,5 +59,5 @@ Phần C — kiểm và phát hành:
   - Kết quả: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-04-v0.2.0.dump`; `db push` migration `20261203100001_learn_ahead.sql` (Q35); deploy Vercel https://exam-prep-one-phi.vercel.app (2 lần, lần 2 kèm sửa link khảo sát); APK 0.2.0 (build 2) dựng bằng JDK 21; GitHub Release [v0.2.0](https://github.com/danhbuidcn/exam-prep-web/releases/tag/v0.2.0); `app_config` latest 0.2.0, `min_version_code` 1. `deploy.sh` bỏ `apps/mobile/{android,dist,.env}` khỏi bản tải lên.
 
 ### Kết quả
-- 40/50 lỗi đã sửa (✅ trong `ui-bugs/index.md`), 4 lỗi rút lại/không tái hiện, còn mở 8 (6 thuộc B1 làm trong sprint Học vượt, 2 🟡).
+- 40/52 lỗi đã sửa (✅ trong `ui-bugs/index.md`), 4 lỗi rút lại/không tái hiện, còn mở 8 (6 thuộc B1 làm trong sprint Học vượt, 2 🟡).
 - Release v0.2.0: web PROD + migration Q35 + APK trên GitHub Release.
