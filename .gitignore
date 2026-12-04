@@ -33,3 +33,4 @@ apps/web/.open-next/
 apps/web/.wrangler/
 .superpowers/workers/
 .superpowers/sdd/
+.superpowers/*.lock

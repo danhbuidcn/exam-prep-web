@@ -44,7 +44,8 @@ const toRegex = (t) => new RegExp("^" + t.replace(/\[[^\]]+\]/g, "[^/]+") + "/?$
 const isDynamic = (t) => t.includes("[");
 // static routes beat dynamic ones ([skill]/[id] must not swallow /ielts/vocab/review)
 const templateOf = (p) => templates.filter((t) => !isDynamic(t)).find((t) => toRegex(t).test(p))
-  ?? templates.filter(isDynamic).sort((a, b) => b.split("[").length - a.split("[").length || b.length - a.length).find((t) => toRegex(t).test(p));
+  // most specific first: fewer [params] (so /ielts/dictation/[id] beats /ielts/[skill]/[id]), then the longer pattern
+  ?? templates.filter(isDynamic).sort((a, b) => a.split("[").length - b.split("[").length || b.length - a.length).find((t) => toRegex(t).test(p));
 const SKIP = new Set(["/", "/login", "/signup", "/forgot"]); // visited logged-out instead
 
 // Throwaway learner, onboarded.
