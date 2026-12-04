@@ -369,13 +369,13 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
         )}
         <div className="mt-6 flex justify-between gap-2">
           {lesson.prev ? (
-            <Button variant="outline" render={<Link href={`/ielts/shadowing/${lesson.prev}`} />}>
+            <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/shadowing/${lesson.prev}`} />}>
               <ChevronLeft className="size-4" aria-hidden />
               {tr("s6.sh.prevLesson")}
             </Button>
           ) : <span />}
           {lesson.next && (
-            <Button variant="outline" render={<Link href={`/ielts/shadowing/${lesson.next}`} />}>
+            <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/shadowing/${lesson.next}`} />}>
               {tr("s6.sh.nextLesson")}
               <ChevronRight className="size-4" aria-hidden />
             </Button>

@@ -83,12 +83,12 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
         {roadNode ? (
           <div className="flex flex-col items-center gap-3 pt-2">
             <RoadFinish node={roadNode} locale={locale} title={test.title} />
-            <Button variant="outline" render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
           </div>
         ) : (
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <Button variant="outline" render={<Link href="/ielts/mock-tests" />}>{tr("ieltsBackToList")}</Button>
-            <Button render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href="/ielts/mock-tests" />}>{tr("ieltsBackToList")}</Button>
+            <Button nativeButton={false} render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
           </div>
         )}
       </section>

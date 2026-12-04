@@ -51,7 +51,8 @@ Phần B — đổi chữ / bố cục (mockup trước, rồi code):
   - Kết quả: trang Lộ trình sẵn sàng — thẻ tuần lấy chặng + bài đầu từ `/ielts/road/days`, "+N tuần" thành link tới danh sách tuần, biểu đồ tối đa 480 px, nút chính rộng full trên điện thoại (đúng mockup sẵn có); Tổng quan cột phải `grid-rows-[auto_auto_1fr]` (đúng mockup); ô mật khẩu máy tính `max-w-md` (+ mockup); Hướng dẫn bỏ lặp mục Bắt đầu nhanh trong Chủ đề; Đề thi thử thêm 1 dòng giải thích "Chế độ thi" (+ mockup); thanh phân trang dính có bóng + nền mờ (+ mockup `lists.css`); mockup đổi hết "~" → "khoảng". B-pron-2 rút lại (đo lại: thanh dưới rộng 720 px, thẳng hàng với thẻ). Ảnh 390/1440 đúng; vitest 159/159.
 
 Phần C — kiểm và phát hành:
-- [ ] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.
+- [x] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.
+  - Kết quả: `templateOf` ưu tiên route ít tham số. Bấm luồng thật mở được đề Đọc/Nghe, bài mẫu, bài học, shadowing, phiên Chế độ thi (390/1440): hiển thị đúng. Lỗi mới: B-c1-1 (cảnh báo Base UI khi `Button` vẽ thành `Link`, sửa: `nativeButton={false}` ở 8 nút), B-c1-2 (trang bài học 1440 để trống nhiều, 🟡 để sau). Chưa vào được: trang kết quả sau nộp, chạy Nói ngay, đề Viết/Nói lẻ (danh sách không có link thẳng).
 - [ ] C2. Chạy lại `tools/ui-bug-crawl.mjs` + e2e, so ảnh trước/sau, cập nhật trạng thái từng mã lỗi.
 - [ ] C3. Release theo `docs/release.md` (`scripts/release.sh <version> <versionCode>`): deploy web, APK, GitHub Release, `app_config`.
 

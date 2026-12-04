@@ -70,7 +70,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
           <span className="flex min-w-0 flex-1 items-center gap-3">{info}</span>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setRedoOpen(true)}>{tr("ieltsRedo")}</Button>
-            <Button render={<Link href={resumeHref} />} className="relative">{tr("ieltsResume")}<LinkPending className="right-2 top-2" /></Button>
+            <Button nativeButton={false} render={<Link href={resumeHref} />} className="relative">{tr("ieltsResume")}<LinkPending className="right-2 top-2" /></Button>
           </div>
         </div>
       ) : (
@@ -121,7 +121,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
         </div>
         <DialogActions>
           <Button type="button" variant="card" size="form" onClick={() => setScopeOpen(false)}>{tr("cancel")}</Button>
-          <Button render={<Link href={startHref} />} size="form" className="relative font-bold">{tr("ieltsStart")}<LinkPending className="right-3 top-3" /></Button>
+          <Button nativeButton={false} render={<Link href={startHref} />} size="form" className="relative font-bold">{tr("ieltsStart")}<LinkPending className="right-3 top-3" /></Button>
         </DialogActions>
       </EditDialog>
 

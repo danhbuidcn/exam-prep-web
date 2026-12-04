@@ -96,4 +96,6 @@ Chi tiết: [crawl-summary.txt](crawl-summary.txt), số liệu thô `crawl.json
 | ✅ B-acct-2 | account | /account | 1440 | 🟡 | W | Bố cục máy tính khác hẳn điện thoại: không có thẻ tên/ảnh đại diện, form đổi mật khẩu mở sẵn với ô nhập rộng ~1070 px (quá dài cho 1 mật khẩu). | account-desktop-dark.jpg, account-mobile-light.jpg |
 | B-acct-3 | account | /settings | mọi cỡ | 🟡 | W | "Band từng kỹ năng – · – · – · –" toàn dấu gạch, trong khi Thống kê lại ghi mỗi kỹ năng 3.0 (xem B-dash-3). | settings-mobile-light.jpg |
 | ✅ B-acct-4 | account | /guide | mọi cỡ | 🟡 | W | "Bắt đầu nhanh" và "Chủ đề" lặp cùng các mục (Bắt đầu, Hôm nay và Lộ trình…); ô "Mục lục" trông như ô nhập nhưng không rõ bấm để làm gì. | guide-mobile-light.jpg |
+| ✅ B-c1-1 | listening, tests | /ielts/shadowing/[id], kết quả đề, thẻ đề | mọi cỡ | 🟡 | W | Lỗi console Base UI: nút `Button` vẽ thành `Link` mà thiếu `nativeButton={false}` (ở bản dev hiện "1 Issue"). | — |
+| B-c1-2 | tests | /ielts/lessons/[code] | 1440 | 🟡 | W | Trang mở đầu bài học: thẻ nội dung hẹp bên trái, dàn bài bên phải, giữa trống lớn. | — |
 

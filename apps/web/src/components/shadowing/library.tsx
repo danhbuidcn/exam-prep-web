@@ -134,7 +134,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   }
 
   const empty =
-    tab === "saved" ? <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />
+    tab === "saved" ? <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" nativeButton={false} render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />
     : tab === "user" ? <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} action={<OwnAudioForm locale={locale} />} />
     : undefined;
 
