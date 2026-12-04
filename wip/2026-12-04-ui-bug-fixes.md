@@ -1,0 +1,45 @@
+# Sửa lỗi giao diện từ đợt điều tra 2026-12-03
+
+Trạng thái: 🔄 đang làm
+
+## Handoff
+- Đang ở: plan vừa duyệt (owner `ok` 2026-12-04). Bước tiếp: A1.
+
+### Input
+- Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
+- Danh sách lỗi: [ui-bugs/index.md](../docs/reviews/2026-12-03-ui-bugs/index.md) — 48 lỗi (0🔴 · 10🟠 · 38🟡), 10 nhóm nguyên nhân.
+
+### Output
+- Hết 10 lỗi 🟠 và phần lớn 🟡; mỗi nhóm nguyên nhân sửa ở 1 chỗ chung (component/chuỗi), không vá từng màn.
+- Kiểm lại bằng `tools/ui-bug-crawl.mjs`: chữ cắt / tràn / 404 tiếng Anh không còn ở các route đã sửa; ảnh trước/sau.
+- Bản mới trên PROD theo `docs/release.md`.
+
+### Context
+- Lỗi phần A là lỗi kỹ thuật, không đổi thiết kế → không cần mockup. Phần B đổi chữ/bố cục → cập nhật mockup trước (quyết định 2026-11-15: plan → mockup → code).
+- B1 (một nguồn số "hôm nay"/band) trùng Bước 2 của sprint Học vượt ("1 Hôm nay duy nhất") → làm ở đó, đây chỉ ghi liên kết.
+- Chữ hiển thị chỉ nằm trong `apps/web/src/lib/i18n*.ts` (quyết định 2026-11-04).
+- Email liên hệ trang pháp lý: danhbuidcn@gmail.com (decisions 2026-12-04).
+
+### Plan
+Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
+- [ ] A1. Chữ giữ chỗ: email liên hệ ở `packages/shared/src/legal.ts` (B-auth-1); khẩu hiệu bỏ TOEIC (B-auth-2).
+- [ ] A2. Dấu "~" → "khoảng" ở mọi chuỗi thời lượng/giờ (B-onb-1).
+- [ ] A3. `not-found.tsx` tiếng Việt có nút về Lộ trình (B-vocab-2); mở thẳng URL thì chuyển về trang đúng: `grammar/check/result` → `check` (B-gram-4), `plan/exam` không chặng → bài thi chặng hiện tại hoặc bản đồ (B-road-4).
+- [ ] A4. `/account` lỗi render máy chủ ở `password-row.tsx` (B-acct-1); hydration không khớp ở `dictation/[id]` (B-listen-3).
+- [ ] A5. Một component hàng cuộn ngang có bóng mờ ở mép cho mọi hàng tab/chip (B-test-1, B-vocab-4, B-ws-2, B-ws-1, B-listen-1, B-gram-2, B-listen-4); ô lọc ngữ pháp tràn (B-gram-1).
+- [ ] A6. Bản đồ tự cuộn chừa chỗ cho thanh trên / băng chặng dính (B-road-1, B-pron-1).
+- [ ] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
+- [ ] A8. Nút ✨: trang chừa khoảng dưới để không đè nội dung cuối (B-shell-3, B-dash-2).
+
+Phần B — đổi chữ / bố cục (mockup trước, rồi code):
+- [ ] B1. Một nguồn số "hôm nay" + từ ngữ "bước/ngày", "band tự khai" (B-dash-1, B-dash-3, B-acct-3, B-road-2, B-road-5, B-shell-1) → làm trong Bước 2 của [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md).
+- [ ] B2. Việt hoá nhãn còn tiếng Anh (B-dash-4, B-test-2, B-ws-3, B-ws-4, B-onb-2): cập nhật mockup + i18n.
+- [ ] B3. Bố cục 🟡 còn lại: B-dash-2, B-pron-2, B-onb-3, B-onb-4, B-onb-5, B-acct-2, B-acct-4, B-test-3, B-vocab-5, B-vocab-6, B-gram-3, B-gram-5, B-listen-1 (ẩn bộ lọc rỗng), B-listen-2, B-shell-2, B-road-3.
+
+Phần C — kiểm và phát hành:
+- [ ] C1. Mở luồng thật cho route động chưa kiểm (`[skill]/[id]` + result, `exam/run/[id]` + review, `samples/[slug]`, `lessons/[code]`, `impromptu/run/[id]`, `writing/[id]`, `speaking/[id]`, `shadowing/[id]`); sửa `templateOf` trong `tools/ui-bug-crawl.mjs`; ghi lỗi mới vào `ui-bugs/index.md`.
+- [ ] C2. Chạy lại `tools/ui-bug-crawl.mjs` + e2e, so ảnh trước/sau, cập nhật trạng thái từng mã lỗi.
+- [ ] C3. Release theo `docs/release.md` (`scripts/release.sh <version> <versionCode>`): deploy web, APK, GitHub Release, `app_config`.
+
+### Kết quả
+- (chưa có)
