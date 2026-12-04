@@ -110,7 +110,7 @@
       '<a class="segb' + (active === 'road' ? ' on' : '') + '" role="tab" aria-selected="' + (active === 'road') + '" href="#/ielts/plan' + keep + '">Lộ trình</a></div>';
   }
   function whyLine(m, A) {
-    if (m.noSurvey) return '<p class="r7-why">Chưa có khảo sát đầu vào, nên bắt đầu từ ngày 1. <a class="r7-lk" href="#/onboarding/1">Làm khảo sát</a></p>';
+    if (m.noSurvey) return '<p class="r7-why">Chưa có khảo sát đầu vào, nên bắt đầu từ ngày 1. <a class="r7-lk" href="#/ielts/diagnostic">Làm khảo sát</a></p>';
     if (m.start > 1) return '<p class="r7-why">Bắt đầu từ ngày ' + m.start + ' vì bạn khai band ' + (m.band != null ? m.band.toFixed(1) : '') + ': bỏ qua ' + (m.start - 1) + ' ngày đã vững.</p>';
     return '';
   }
