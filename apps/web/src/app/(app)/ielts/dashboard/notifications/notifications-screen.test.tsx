@@ -49,7 +49,7 @@ describe("NotificationsScreen", () => {
     expect(screen.getByRole("heading", { name: "Hôm nay" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Hôm qua" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Trước đó" })).toBeTruthy();
-    expect(screen.getByText("Hôm nay còn 5 mục (~65 phút) để xong Bước 1")).toBeTruthy();
+    expect(screen.getByText("Hôm nay còn 5 mục (khoảng 65 phút) để xong Bước 1")).toBeTruthy();
     expect(screen.getByText("Chuỗi 6 ngày liên tiếp · làm 1 mục để giữ chuỗi")).toBeTruthy();
     expect(screen.getByText("Xong: Học từ vựng · +25 XP")).toBeTruthy();
     expect(screen.getByText("Huy hiệu mới: 3-day streak")).toBeTruthy();

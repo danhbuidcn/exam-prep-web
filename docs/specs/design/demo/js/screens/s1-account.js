@@ -307,7 +307,7 @@
       ['Thay đổi chính sách', [
         'Khi chính sách đổi, chúng tôi cập nhật ngày ở đầu trang và báo cho bạn. Thay đổi lớn về mục đích hoặc bên nhận dữ liệu sẽ hỏi lại đồng ý của bạn.']],
       ['Liên hệ', [
-        'Mọi câu hỏi, yêu cầu về dữ liệu cá nhân: [điền email liên hệ].']]]],
+        'Mọi câu hỏi, yêu cầu về dữ liệu cá nhân: danhbuidcn@gmail.com.']]]],
     terms: ['Điều khoản sử dụng', [
       ['Chấp nhận điều khoản', [
         'Bằng việc tạo tài khoản hoặc dùng Exam Prep, bạn đồng ý với Điều khoản này và với Chính sách bảo mật. Nếu không đồng ý, vui lòng không dùng dịch vụ.']],
@@ -344,7 +344,7 @@
       ['Luật áp dụng và giải quyết tranh chấp', [
         'Điều khoản này theo pháp luật Việt Nam. Hai bên ưu tiên thương lượng. Không thương lượng được thì đưa ra Toà án có thẩm quyền tại Việt Nam.']],
       ['Liên hệ', [
-        'Câu hỏi về Điều khoản: [điền email liên hệ].']]]]
+        'Câu hỏi về Điều khoản: danhbuidcn@gmail.com.']]]]
   };
   function legalPage(kind, q) {
     var d = LEGAL[kind], from = q.from === 'account' ? 'account' : 'signup';

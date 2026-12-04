@@ -113,7 +113,7 @@ export const LEGAL: Record<LegalKind, LegalDocument> = {
       {
         "title": "Liên hệ",
         "lines": [
-          "Mọi câu hỏi, yêu cầu về dữ liệu cá nhân: [điền email liên hệ]."
+          "Mọi câu hỏi, yêu cầu về dữ liệu cá nhân: danhbuidcn@gmail.com."
         ]
       }
     ]
@@ -210,7 +210,7 @@ export const LEGAL: Record<LegalKind, LegalDocument> = {
       {
         "title": "Liên hệ",
         "lines": [
-          "Câu hỏi về Điều khoản: [điền email liên hệ]."
+          "Câu hỏi về Điều khoản: danhbuidcn@gmail.com."
         ]
       }
     ]
