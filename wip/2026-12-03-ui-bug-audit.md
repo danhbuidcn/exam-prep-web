@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `write-speak` (auth → listening xong). Công cụ: lọc `crawl.json` theo route, bỏ cảnh báo email ở sidebar và nút ✨ (báo nhầm).
+- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `tests` (auth → write-speak xong). Công cụ: lọc `crawl.json` theo route, bỏ cảnh báo email ở sidebar và nút ✨ (báo nhầm).
 - Việc nhỏ cho công cụ: sửa `templateOf` trong `tools/ui-bug-crawl.mjs` để id trong `seeds.txt` khớp đúng route, rồi quét lại các route còn thiếu (`--match`).
 - Bước tiếp: làm ô chưa tick đầu tiên trong Plan. Lỗi ghi vào [ui-bugs](../docs/reviews/2026-12-03-ui-bugs/index.md), mỗi lỗi 1 dòng có mã `B-<khu>-<số>`.
 - Không sửa code trong việc này: chỉ điều tra và ghi lại (owner 2026-12-03: điều tra → ghi → plan → mới sửa).
@@ -47,7 +47,7 @@ Trạng thái: 🔄 đang làm
 | grammar | /ielts/grammar/** | s3-grammar | [x] | 5 (0🔴 1🟠 4🟡) |
 | pronunciation | /ielts/pronunciation /sounds /step/[code] | s6-practice | [x] | 2 (0🔴 1🟠 1🟡) |
 | listening | /ielts/dictation/** /ielts/shadowing/** /ielts/[skill]/[id] (+result) | s6-practice | [x] | 4 (0🔴 0🟠 4🟡) · chưa xem: [skill]/[id], shadowing/[id] |
-| write-speak | /ielts/writing/** /ielts/speaking/[id] /ielts/impromptu/** /ielts/feedback/** /ielts/error-log /ielts/samples/** /ielts/tools/** | s4-write-speak | [ ] | |
+| write-speak | /ielts/writing/** /ielts/speaking/[id] /ielts/impromptu/** /ielts/feedback/** /ielts/error-log /ielts/samples/** /ielts/tools/** | s4-write-speak | [x] | 4 (0🔴 0🟠 4🟡) · chưa xem: writing/[id], speaking/[id], samples/[slug], impromptu/run |
 | tests | /ielts/exam/** /ielts/mock-tests /ielts/lessons/** | s2-tests | [ ] | |
 | tutor | /ielts/tutor /toeic/tutor /toeic/shadowing | — | [ ] | |
 | account | /account /settings /guide/** /account/guide | s1-account, user-guide | [ ] | |
