@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1, A2 xong. Bước tiếp: A3.
+- Đang ở: A1–A3 xong. Bước tiếp: A4.
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -26,7 +26,8 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
   - Kết quả: email ở web + mockup `s1-account.js`; khẩu hiệu "Học IELTS mỗi ngày".
 - [x] A2. Dấu "~" → "khoảng" ở mọi chuỗi thời lượng/giờ (B-onb-1).
   - Kết quả: 24 chuỗi trong `i18n*.ts` (vi "khoảng", en "about"); vitest web 159/159 qua.
-- [ ] A3. `not-found.tsx` tiếng Việt có nút về Lộ trình (B-vocab-2); mở thẳng URL thì chuyển về trang đúng: `grammar/check/result` → `check` (B-gram-4), `plan/exam` không chặng → bài thi chặng hiện tại hoặc bản đồ (B-road-4).
+- [x] A3. `not-found.tsx` tiếng Việt có nút về Lộ trình (B-vocab-2); mở thẳng URL thì chuyển về trang đúng: `grammar/check/result` → `check` (B-gram-4), `plan/exam` không chặng → bài thi chặng hiện tại hoặc bản đồ (B-road-4).
+  - Kết quả: `components/shell/not-found-view.tsx` + `app/not-found.tsx` + `app/(app)/not-found.tsx` (trong khung app); kiểm trình duyệt: URL lạ → "Không tìm thấy trang này · Về Lộ trình", `check/result` → `check`, `plan/exam` → `?unit=1`.
 - [ ] A4. `/account` lỗi render máy chủ ở `password-row.tsx` (B-acct-1); hydration không khớp ở `dictation/[id]` (B-listen-3).
 - [ ] A5. Một component hàng cuộn ngang có bóng mờ ở mép cho mọi hàng tab/chip (B-test-1, B-vocab-4, B-ws-2, B-ws-1, B-listen-1, B-gram-2, B-listen-4); ô lọc ngữ pháp tràn (B-gram-1).
 - [ ] A6. Bản đồ tự cuộn chừa chỗ cho thanh trên / băng chặng dính (B-road-1, B-pron-1).
