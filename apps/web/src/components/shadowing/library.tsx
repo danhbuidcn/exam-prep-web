@@ -123,7 +123,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
             <h2 className="text-lg font-semibold">{tr(`s6.sh.kind.${k}`)}</h2>
             <Link href={tabHref(k)} className="text-sm font-medium text-primary-text hover:underline">{tr("s6.sh.seeAll")}</Link>
           </div>
-          <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
+          <div className="-mx-1 flex snap-x gap-3 overflow-x-auto scroll-fade-x px-1 pb-2">
             {rows.slice(0, 10).map((x) => <div key={x.id} className="w-[220px] shrink-0 snap-start">{card(x)}</div>)}
           </div>
         </section>
@@ -161,7 +161,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
         footer={carousels ? undefined : <LoadMoreFooter shown={Math.min(shown, list.length)} total={list.length} batch={PAGE} pending={false} failed={false} onMore={() => setShown(shown + PAGE)} locale={locale} />}
       >
         <div className="space-y-4">
-          <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto px-1">
+          <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto scroll-fade-x px-1">
             <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
               {TABS.map((k) => (
                 <Link

@@ -101,7 +101,7 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
       </div>
       <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
         <div className="min-w-0 space-y-3">
-          <div role="radiogroup" className="flex max-w-full gap-0.5 overflow-x-auto rounded-lg bg-muted p-[3px]">
+          <div role="radiogroup" className="flex max-w-full gap-0.5 overflow-x-auto scroll-fade-x rounded-lg bg-muted p-[3px]">
             {MODES.map((m) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={segCls(mode === m)}>{tr(`s4.mode.${m}`)}</button>)}
           </div>
           <ol className="space-y-3">

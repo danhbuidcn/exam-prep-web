@@ -79,7 +79,7 @@ export function LessonsList({ lessons, allLessons, tab, criterion, locale }: { l
       )}
 
       {!criterion && (
-        <nav className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1" aria-label={tr("tabs.label")}>
+        <nav className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1" aria-label={tr("tabs.label")}>
           {TABS.map((k) => (
             <Link
               key={k}

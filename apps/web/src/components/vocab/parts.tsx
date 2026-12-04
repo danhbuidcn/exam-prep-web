@@ -70,7 +70,7 @@ export function FilterChips<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+    <div role="group" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto scroll-fade-x px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
       {options.map((o) => (
         <button
           key={o.value}
@@ -94,7 +94,7 @@ export function FilterChips<T extends string>({
 /** Pill switch whose items are links (tabs that change the URL). */
 export function LinkSwitch({ label, items }: { label: string; items: { href: string; label: React.ReactNode; active: boolean }[] }) {
   return (
-    <nav aria-label={label} className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1 sm:w-fit">
+    <nav aria-label={label} className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1 sm:w-fit">
       {items.map((item) => (
         <Link
           key={item.href}

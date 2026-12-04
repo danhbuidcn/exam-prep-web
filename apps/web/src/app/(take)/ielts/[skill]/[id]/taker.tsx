@@ -242,7 +242,7 @@ export function Taker({ attempt, test, locale, exam, roadNode = null }: { attemp
             <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide">{tr("examBadge")}</span>
           </span>
         )}
-        <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={test.title}>
+        <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={test.title}>
           {sections.map((s, i) => (
             <button
               key={s.partNumber}
@@ -320,7 +320,7 @@ export function Taker({ attempt, test, locale, exam, roadNode = null }: { attemp
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 backdrop-blur">
         <div className="flex items-center gap-3 px-3 py-2 sm:px-6">
           <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{answeredCount}/{total}</span>
-          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {section.groups.flatMap((g) => g.questions).flatMap((q) =>
               numbersOf(q).map((n, i) => (
                 <button

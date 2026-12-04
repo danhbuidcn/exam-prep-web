@@ -18,7 +18,7 @@ const CHIP: Record<ErrorReason, string> = {
   trap: "bg-sky-600/10 text-sky-700 dark:text-sky-300",
   paraphrase: "bg-violet-600/10 text-violet-700 dark:text-violet-300",
 };
-const pill = (active: boolean) => cn("rounded-full px-4 py-2 text-sm font-medium", active ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground");
+const pill = (active: boolean) => cn("shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium", active ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground");
 
 export default async function ErrorLogPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;
@@ -42,7 +42,7 @@ export default async function ErrorLogPage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-6">
       <h1 className="sr-only">{tr("errTitle")}</h1>
-      <nav className="flex w-fit gap-1 rounded-full border bg-card p-1">
+      <nav className="flex w-fit max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full border bg-card p-1">
         <Link href={href({ tab: undefined })} className={pill(tab === "wrong")}>{tr("errTabWrong")}</Link>
         <Link href={href({ tab: "map" })} className={pill(tab === "map")}>{tr("errTabMap")}</Link>
         <Link href={href({ tab: "ws" })} className={pill(tab === "ws")}>{tr("errTabWs")}</Link>

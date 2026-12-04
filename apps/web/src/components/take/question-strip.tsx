@@ -29,7 +29,7 @@ export function QuestionStrip({
   return (
     <div className={cn("flex items-center gap-3 border-t px-3 py-2 sm:px-6", className)}>
       <span className="shrink-0 text-sm font-medium tabular-nums text-muted-foreground">{label}</span>
-      <ol className="flex min-w-0 flex-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol className="flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-fade-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {Array.from({ length: count }, (_, i) => {
           const isCurrent = i === current;
           const done = answered?.(i) ?? false;

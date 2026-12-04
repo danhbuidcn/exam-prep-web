@@ -104,7 +104,7 @@ export function CheckRunner({ locale, initial, clearRestart, roadNode = null }: 
         exit={roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grammar.exit"), href: "/ielts/grammar/check" }}
         title={tr("grammar.findGaps")}
         below={
-          <div className="flex gap-1 border-t overflow-x-auto px-3 py-2 sm:px-6" aria-label={tr("grammar.tiers")}>
+          <div className="flex gap-1 border-t overflow-x-auto scroll-fade-x px-3 py-2 sm:px-6" aria-label={tr("grammar.tiers")}>
             {state.tiers.map((code, i) => (
               <span
                 key={code}

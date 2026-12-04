@@ -13,7 +13,7 @@ export function GroupTabs({ program, locale }: { program: Program; locale: Local
   const group = groupTabsFor(program, pathname);
   if (!group) return null;
   return (
-    <nav className="mb-6 flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1 sm:w-fit" aria-label={t(locale, "mainNav")}>
+    <nav className="mb-6 flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1 sm:w-fit" aria-label={t(locale, "mainNav")}>
       {group.tabs.map((tab) => (
         <NavLink
           key={tab.key}

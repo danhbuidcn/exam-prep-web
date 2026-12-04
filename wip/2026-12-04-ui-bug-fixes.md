@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A4 xong. Bước tiếp: A5.
+- Đang ở: A1–A5 xong. Bước tiếp: A6.
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -30,7 +30,8 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
   - Kết quả: `components/shell/not-found-view.tsx` + `app/not-found.tsx` + `app/(app)/not-found.tsx` (trong khung app); kiểm trình duyệt: URL lạ → "Không tìm thấy trang này · Về Lộ trình", `check/result` → `check`, `plan/exam` → `?unit=1`.
 - [x] A4. `/account` lỗi render máy chủ ở `password-row.tsx` (B-acct-1); hydration không khớp ở `dictation/[id]` (B-listen-3).
   - Kết quả: không tái hiện (mở lại 1440, bắt console: 0 lỗi ở `/account` ×2 và `dictation/[id]`). Lỗi lúc quét là module bị nạp lại giữa chừng trên máy chủ dev → không sửa code.
-- [ ] A5. Một component hàng cuộn ngang có bóng mờ ở mép cho mọi hàng tab/chip (B-test-1, B-vocab-4, B-ws-2, B-ws-1, B-listen-1, B-gram-2, B-listen-4); ô lọc ngữ pháp tràn (B-gram-1).
+- [x] A5. Một component hàng cuộn ngang có bóng mờ ở mép cho mọi hàng tab/chip (B-test-1, B-vocab-4, B-ws-2, B-ws-1, B-listen-1, B-gram-2, B-listen-4); ô lọc ngữ pháp tràn (B-gram-1).
+  - Kết quả: utility CSS `scroll-fade-x` (globals.css, mờ mép theo vị trí cuộn, hàng vừa khung thì không mờ) gắn vào 13 hàng cuộn ngang (tab, chip, hàng số câu, ô lọc); tab Nhật ký lỗi thành hàng cuộn 1 dòng. Ảnh 390: vocab, mock-tests, error-log, shadowing đều mờ mép phải.
 - [ ] A6. Bản đồ tự cuộn chừa chỗ cho thanh trên / băng chặng dính (B-road-1, B-pron-1).
 - [ ] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
 - [ ] A8. Nút ✨: trang chừa khoảng dưới để không đè nội dung cuối (B-shell-3, B-dash-2).

@@ -14,7 +14,7 @@ const TABS: { key: IeltsTab; href: string; label: string }[] = [
 /** "View by" switch of the mock-test hub: all tests · by topic · by question type · history. */
 export function ViewTabs({ active, locale }: { active: IeltsTab; locale: Locale }) {
   return (
-    <nav className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-muted p-1" aria-label={t(locale, "ieltsViewBy")}>
+    <nav className="flex max-w-full items-center gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1" aria-label={t(locale, "ieltsViewBy")}>
       <span className="whitespace-nowrap pl-3 pr-1 text-sm text-muted-foreground">{t(locale, "ieltsViewBy")}</span>
       {TABS.map((tab) => (
         <Link

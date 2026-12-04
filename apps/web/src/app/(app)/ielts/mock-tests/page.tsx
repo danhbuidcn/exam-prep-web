@@ -51,7 +51,7 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         {tab === "tests" ? (
-          <div className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
+          <div className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1">
             {(["reading", "listening", "writing", "speaking"] as const).map((key) => (
               <Link key={key} href={href({ skill: key, series: undefined, by: undefined, topic: undefined, pick: undefined })} aria-current={skill === key ? "page" : undefined} className={pill(skill === key)}>
                 {tr(`ielts${key.charAt(0).toUpperCase()}${key.slice(1)}`)}

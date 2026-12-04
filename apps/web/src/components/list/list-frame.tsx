@@ -255,7 +255,7 @@ export function ListFrame({
       <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         {searchable && <SearchBox value={state.q} placeholder={placeholder} locale={locale} onChange={(q) => go({ q })} />}
         {filters.length > 0 && (
-          <div className="-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto scroll-fade-x px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0">
             {filters.map((f) => (
               <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => { onFilterChange?.(f.key, v); go({ filters: { [f.key]: v } }); }} />
             ))}
