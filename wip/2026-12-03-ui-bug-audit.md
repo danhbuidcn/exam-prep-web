@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `dashboard` (auth, onboarding, shell, road xong). Công cụ: `/tmp/.../area.py` không còn sau reboot — lọc `crawl.json` theo route, bỏ cảnh báo email ở sidebar và nút ✨ (báo nhầm).
+- Đang ở: Bước 1 + 2 xong (kiểm máy web + mockup ghi trong `ui-bugs/index.md`). Bước tiếp: Bước 3, khu `vocab` (auth, onboarding, shell, road, dashboard xong). Công cụ: lọc `crawl.json` theo route, bỏ cảnh báo email ở sidebar và nút ✨ (báo nhầm).
 - Việc nhỏ cho công cụ: sửa `templateOf` trong `tools/ui-bug-crawl.mjs` để id trong `seeds.txt` khớp đúng route, rồi quét lại các route còn thiếu (`--match`).
 - Bước tiếp: làm ô chưa tick đầu tiên trong Plan. Lỗi ghi vào [ui-bugs](../docs/reviews/2026-12-03-ui-bugs/index.md), mỗi lỗi 1 dòng có mã `B-<khu>-<số>`.
 - Không sửa code trong việc này: chỉ điều tra và ghi lại (owner 2026-12-03: điều tra → ghi → plan → mới sửa).
@@ -42,7 +42,7 @@ Trạng thái: 🔄 đang làm
 | onboarding | /onboarding /ielts/onboarding/ready /ielts/diagnostic/* | s1-account | [x] | 5 (0🔴 1🟠 4🟡) |
 | shell | thanh trên, sidebar, tab dưới, nút ✨, thông báo | mọi màn | [x] | 3 (0🔴 0🟠 3🟡) |
 | road | /ielts/plan /plan/map /plan/today /plan/week /plan/milestone/[m] | road | [x] | 5 (0🔴 1🟠 4🟡) |
-| dashboard | /ielts/dashboard /dashboard/notifications /ielts/stats | s5-plan-stats | [ ] | |
+| dashboard | /ielts/dashboard /dashboard/notifications /ielts/stats | s5-plan-stats | [x] | 4 (0🔴 1🟠 3🟡) |
 | vocab | /ielts/vocab + group, root, word, review | s3-vocab, lists | [ ] | |
 | grammar | /ielts/grammar/** | s3-grammar | [ ] | |
 | pronunciation | /ielts/pronunciation /sounds /step/[code] | s6-practice | [ ] | |
