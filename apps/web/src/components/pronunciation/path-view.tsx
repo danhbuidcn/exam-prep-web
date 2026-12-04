@@ -11,6 +11,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { nextName, PRON_HREF, SOUNDS_HREF, stepFull, stepName, unitName } from "./helpers";
+import { revealOnOpen } from "@/components/road/helpers";
 
 /** Left offset (px) of each step button, repeating: the path winds around the middle (as on the learning road). */
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
@@ -69,8 +70,7 @@ export function PronPathMap({ view, locale, just: justCode }: { view: PronPathVi
     const target = rootRef.current?.querySelector<HTMLElement>(".pn-sdone") ?? rootRef.current?.querySelector<HTMLElement>(".road-un.lit");
     if (!target) return;
     scrolled.current = true;
-    const rect = target.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + rect.top - window.innerHeight * 0.36 });
+    revealOnOpen(target);
   }, [unit]);
 
   useEffect(() => {

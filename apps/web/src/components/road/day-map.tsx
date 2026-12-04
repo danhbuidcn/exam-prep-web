@@ -14,6 +14,7 @@ import { DayCard, tierClass, tierLabel, topicName, UnitPicker } from "./day-map-
 import { ROAD_DAY_JUST_KEY, type DayJust } from "./road-node";
 import { PaceChip } from "./pace-card";
 import { Ring } from "./road-parts";
+import { revealOnOpen } from "./helpers";
 
 /** Left offset (px) of each node, repeating: the path winds around the middle. */
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
@@ -71,7 +72,7 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     const target = rootRef.current?.querySelector<HTMLElement>(".road-un.lit");
     if (!target) return;
     scrolled.current = true;
-    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - window.innerHeight * 0.36 });
+    revealOnOpen(target);
   }, [days]);
 
   const goUnit = useCallback(

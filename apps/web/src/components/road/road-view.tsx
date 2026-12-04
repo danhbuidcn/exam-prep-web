@@ -11,7 +11,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { loadRoadUnitAction, skipDiagnosticAction } from "./actions";
-import { focusList, stepName, TIER_CLASS, tierName, unitFocus, type TierCode } from "./helpers";
+import { focusList, revealOnOpen, stepName, TIER_CLASS, tierName, unitFocus, type TierCode } from "./helpers";
 import { ROAD_JUST_KEY, ROAD_MILESTONE_KEY } from "./road-node";
 import { Ring, StepBody } from "./road-parts";
 
@@ -112,8 +112,7 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     const target = rootRef.current?.querySelector<HTMLElement>(".road-un.lit") ?? rootRef.current?.querySelector<HTMLElement>(".road-un.just");
     if (!target) return;
     scrolled.current = true;
-    const rect = target.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + rect.top - window.innerHeight * 0.36 });
+    revealOnOpen(target);
   }, [steps]);
 
   /** Shows the road unit at `next` (a position in `road.units`: retry units sit between the numbered ones). */
