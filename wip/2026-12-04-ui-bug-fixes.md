@@ -3,7 +3,7 @@
 Trạng thái: 🔄 đang làm
 
 ## Handoff
-- Đang ở: A1–A3 xong. Bước tiếp: A4.
+- Đang ở: A1–A4 xong. Bước tiếp: A5.
 
 ### Input
 - Owner 2026-12-04: `ok` — sửa lỗi giao diện trước, rồi mới quay lại sprint "Học vượt" ([sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md)).
@@ -28,7 +28,8 @@ Phần A — lỗi kỹ thuật, không cần mockup (🟠 trước):
   - Kết quả: 24 chuỗi trong `i18n*.ts` (vi "khoảng", en "about"); vitest web 159/159 qua.
 - [x] A3. `not-found.tsx` tiếng Việt có nút về Lộ trình (B-vocab-2); mở thẳng URL thì chuyển về trang đúng: `grammar/check/result` → `check` (B-gram-4), `plan/exam` không chặng → bài thi chặng hiện tại hoặc bản đồ (B-road-4).
   - Kết quả: `components/shell/not-found-view.tsx` + `app/not-found.tsx` + `app/(app)/not-found.tsx` (trong khung app); kiểm trình duyệt: URL lạ → "Không tìm thấy trang này · Về Lộ trình", `check/result` → `check`, `plan/exam` → `?unit=1`.
-- [ ] A4. `/account` lỗi render máy chủ ở `password-row.tsx` (B-acct-1); hydration không khớp ở `dictation/[id]` (B-listen-3).
+- [x] A4. `/account` lỗi render máy chủ ở `password-row.tsx` (B-acct-1); hydration không khớp ở `dictation/[id]` (B-listen-3).
+  - Kết quả: không tái hiện (mở lại 1440, bắt console: 0 lỗi ở `/account` ×2 và `dictation/[id]`). Lỗi lúc quét là module bị nạp lại giữa chừng trên máy chủ dev → không sửa code.
 - [ ] A5. Một component hàng cuộn ngang có bóng mờ ở mép cho mọi hàng tab/chip (B-test-1, B-vocab-4, B-ws-2, B-ws-1, B-listen-1, B-gram-2, B-listen-4); ô lọc ngữ pháp tràn (B-gram-1).
 - [ ] A6. Bản đồ tự cuộn chừa chỗ cho thanh trên / băng chặng dính (B-road-1, B-pron-1).
 - [ ] A7. Vùng bấm ≥ 44 px: ô tick đăng ký, link chữ trang đăng nhập, chấm chuyển bước bài từ vựng (B-auth-3, B-auth-4, B-vocab-3).
