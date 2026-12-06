@@ -2,6 +2,9 @@
 export const pronunciationMessages = {
   vi: {
     "pron.title": "Lộ trình phát âm",
+    "pron.listTitle": "Phát âm",
+    "pron.doNext": "Làm bước tiếp",
+    "pron.soon": "Sắp có",
     "pron.unitN": "Chặng {n}",
     "pron.stepOf": "Bước {x}/{y}",
     "pron.pathDone": "Xong lộ trình",
@@ -185,6 +188,9 @@ export const pronunciationMessages = {
   },
   en: {
     "pron.title": "Pronunciation path",
+    "pron.listTitle": "Pronunciation",
+    "pron.doNext": "Do the next step",
+    "pron.soon": "Soon",
     "pron.unitN": "Unit {n}",
     "pron.stepOf": "Step {x}/{y}",
     "pron.pathDone": "Path complete",

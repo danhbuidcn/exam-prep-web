@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Flame, Target } from "lucide-react";
-import type { DashboardHeader, ResumeCard, TodayPlan } from "@exam-prep/core";
+import type { DashboardHeader, ResumeCard, TodayView } from "@exam-prep/core";
 import { BlockError, band, card, settle } from "@/components/plan/shared";
 import { SuggestionCard, type Suggestion } from "@/components/plan/suggestion-card";
-import { TodayPlanBlock } from "@/components/plan/today-plan";
+import { TodayTasksCard } from "@/components/plan/today-tasks";
 import { callApi, getProfile, getProgressSummary } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@/lib/i18n";
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
   const [profile, header, plan, resume, progress] = await Promise.all([
     getProfile(),
     settle(callApi<DashboardHeader>("GET", "/ielts/dashboard")),
-    settle(callApi<TodayPlan>("GET", "/ielts/plan/today")),
+    settle(callApi<TodayView>("GET", "/ielts/road/today")),
     settle(callApi<{ resume: ResumeCard | null }>("GET", "/ielts/resume")),
     settle(getProgressSummary()),
   ]);
@@ -83,7 +83,7 @@ export default async function DashboardPage() {
       </div>
       <div className="lg:col-start-1 lg:row-span-3 lg:row-start-1">
         {plan ? (
-          <TodayPlanBlock plan={plan} locale={locale} resume={resume?.resume} today={progress ? { met: progress.goal.met, streak: progress.streak } : undefined} />
+          <TodayTasksCard plan={plan} locale={locale} resume={resume?.resume} />
         ) : (
           <BlockError locale={locale} href="/ielts/dashboard" />
         )}

@@ -15,7 +15,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { answerPronAction, finishPronAction, sayPronAction, startPronAction } from "./actions";
-import { JUST_PARAM, nextName, PRON_HREF, stepFull, stepName } from "./helpers";
+import { nextName, PRON_HREF, stepFull, stepName } from "./helpers";
 import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Checked, type Draft } from "./items";
 
 type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };
@@ -390,7 +390,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
           setRun(null);
           window.scrollTo({ top: 0 });
         }}
-        onContinue={() => router.push(`${PRON_HREF}?${JUST_PARAM}=${step.code}`)}
+        onContinue={() => router.push(PRON_HREF)}
       />
     );
   }

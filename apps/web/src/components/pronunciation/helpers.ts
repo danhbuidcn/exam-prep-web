@@ -29,4 +29,3 @@ export function nextName(locale: Locale, from: Pick<PronStepRef, "unitNo">, next
   return next.unitNo !== from.unitNo ? fill(t(locale, "pron.unitN"), { n: next.unitNo }) : stepName(locale, next);
 }
 
-export const JUST_PARAM = "just";
