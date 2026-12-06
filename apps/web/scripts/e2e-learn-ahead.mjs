@@ -67,7 +67,7 @@ try {
   await page.getByTestId("pace-card").waitFor();
   ok((await text("pace-goal")) === "Hôm nay: Bước 1 (1 bước)", "day 1 goal: Bước 1 (1 bước)");
   ok((await text("pace-chip")) === "Đúng tiến độ", "on track before any work");
-  ok((await text("day-eyebrow")).includes("NGÀY 1 / 364"), "Today is day 1");
+  ok((await text("day-eyebrow")).includes("BƯỚC 1 / 364"), "Today is day 1");
   await noSideScroll("today day 1");
   await shot("today-first");
 
@@ -76,7 +76,7 @@ try {
   for (const item of today1.items.filter((i) => i.required)) await api("POST", `/ielts/road/items/${item.key}/done`);
   await page.reload();
   await page.getByTestId("day-reached").waitFor();
-  ok((await text("day-eyebrow")).includes("NGÀY 2 / 364"), "day 2 is open the same day");
+  ok((await text("day-eyebrow")).includes("BƯỚC 2 / 364"), "day 2 is open the same day");
   ok((await text("day-reached")).includes("Đã đạt hôm nay"), "goal reached today");
   ok((await text("day-go")) === "Học tiếp Bước 2", "button says 'Học tiếp Bước 2'");
   ok((await text("pace-card")).includes("Đã đạt mức tối thiểu hôm nay (1 bước)"), "pace card says the minimum is done");
@@ -158,7 +158,7 @@ try {
   await shot("map-after");
   await page.goto(`${base}/ielts/plan/today`);
   await page.getByTestId("pace-card").waitFor();
-  ok((await text("day-eyebrow")).includes("NGÀY 11 / 364"), "Today page is day 11");
+  ok((await text("day-eyebrow")).includes("BƯỚC 11 / 364"), "Today page is day 11");
   await noSideScroll("today after exam");
 
   ok(errors.length === 0, `no page errors (${errors.join(" | ")})`);

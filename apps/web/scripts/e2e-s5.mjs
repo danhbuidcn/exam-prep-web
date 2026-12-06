@@ -70,11 +70,8 @@ try {
   await page.waitForURL(/\/ielts\/dashboard/, { timeout: 180000 });
   ok(await visible(page.getByRole("heading", { name: "Chào Lan" })), "greeting");
   ok(await visible(page.getByTestId("band-pair").getByText("3.0 → 6.5")), "predicted → target band");
-  ok(await visible(page.getByTestId("today-plan")), "today's plan block");
-  const tasks = await page.getByTestId("plan-task").count();
-  const restDay = await visible(page.getByText("Hôm nay là ngày nghỉ"), 1000);
-  ok(tasks > 0 || restDay, "today has tasks (or is a rest day)");
-  if (tasks > 0) ok(await visible(page.getByText("BẮT ĐẦU TỪ ĐÂY")), "start-here group");
+  ok(await visible(page.getByTestId("today-tasks")), "today's tasks card (the current step of the road)");
+  ok((await page.getByTestId("today-task").count()) > 0, "today has 1–3 tasks");
   // Pre-IELTS learner: the suggestion is "Build the basics first"; "Later" moves to the next one.
   ok(await visible(page.getByTestId("suggestion").getByText("Xây nền tảng trước đã")), "pre-IELTS suggestion");
   await noSideScroll("dashboard");

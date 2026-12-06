@@ -21,7 +21,7 @@ Trạng thái: ⏳ trong hàng đợi (Q35b)
 ### Plan
 - [x] Mockup bấm được: Hôm nay mới, thanh 4 tab (mobile dưới, desktop bên), thanh trên có nhãn, bản đồ có Phát âm, danh sách tuần gọn + ảnh 4 cỡ × sáng/tối; cập nhật spec.
 - [x] Core: một hàm "việc hôm nay" (≤ 3 việc của bước hiện tại) dùng chung cho Hôm nay, Tổng quan, thông báo, thẻ cột phải + test.
-- [ ] Code điều hướng 4 tab + chuyển hướng trang cũ + e2e không 404.
+- [x] Code điều hướng 4 tab + chuyển hướng trang cũ + e2e không 404.
 - [ ] Code Hôm nay, thanh trên, bản đồ gộp Phát âm, danh sách tuần gọn theo mockup; sửa 6 lỗi trên, đánh ✅ trong bảng lỗi.
 - [ ] Toàn bộ test + quét giao diện 390/768/1440 × sáng/tối; ghi Kết quả.
 
