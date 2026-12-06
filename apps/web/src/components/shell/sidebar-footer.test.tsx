@@ -8,7 +8,8 @@ vi.mock("@/app/(auth)/actions", () => ({ signOut: vi.fn() }));
 import { readCache, writeCache } from "@/lib/content-cache";
 import { SidebarFooter } from "./sidebar-footer";
 
-const renderFooter = () => render(<SidebarFooter streak={1} xp={10} level={1} name="An" email="an@example.com" locale="vi" />);
+const status = { streak: 1, tasks: { done: 0, total: 3 }, roadShare: 0, target: "7.0" };
+const renderFooter = () => render(<SidebarFooter status={status} name="An" email="an@example.com" locale="vi" />);
 
 describe("SidebarFooter account popover", () => {
   it("closes after picking an item", () => {
@@ -34,7 +35,7 @@ describe("SidebarFooter account popover", () => {
     const notifications = [
       { key: "srs_due:2026-11-23", kind: "srs_due" as const, params: { n: 4 }, day: "2026-11-23", group: 0 as const, unread: true, stored: false, href: "/ielts/vocab/review" },
     ];
-    render(<SidebarFooter streak={1} xp={10} level={1} name="An" email="an@example.com" locale="vi" notifications={notifications} />);
+    render(<SidebarFooter status={status} name="An" email="an@example.com" locale="vi" notifications={notifications} />);
     fireEvent.click(screen.getByRole("button", { name: "Menu tài khoản, 1 chưa đọc" }));
     const items = screen.getAllByRole("menu")[0].querySelectorAll("a, button");
     expect(items[0].textContent).toContain("Hướng dẫn sử dụng");

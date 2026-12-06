@@ -1,27 +1,37 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { TopBar } from "./top-bar";
+import { shellStatus } from "./shell-status";
 
-const renderBar = (goal: { xpToday: number; goalXp: number; met: boolean }) =>
-  render(<TopBar streak={6} xp={860} level={12} levelShare={0.1} goal={goal} locale="vi" />);
+const today = (done: number, total = 3, day = 13) => ({ day, total: 364, finished: false, items: Array.from({ length: total }, (_, i) => ({ done: i < done })) });
+const bar = (status: ReturnType<typeof shellStatus>) => render(<TopBar status={status} program="ielts" locale="vi" />);
 
-describe("TopBar goal ring", () => {
-  it("shows XP today against the goal before anything is done", () => {
-    renderBar({ xpToday: 0, goalXp: 40, met: false });
-    const ring = screen.getByRole("img", { name: "Mục tiêu hôm nay: 0/40 XP" });
-    expect(ring.dataset.met).toBe("false");
-    expect(ring.textContent).toBe("0%");
+describe("TopBar", () => {
+  it("labels each number: streak, today's tasks and progress to the target band", () => {
+    bar(shellStatus(6, today(1)));
+    const text = screen.getByTestId("top-bar").textContent;
+    expect(text).toContain("Tới band 7.0 · 3%");
+    expect(screen.getByRole("link", { name: "Hôm nay 1/3 việc" })).toHaveAttribute("href", "/ielts/plan/today");
+    expect(text).not.toContain("XP");
   });
 
-  it("is full once any item is done today, even below the XP goal", () => {
-    renderBar({ xpToday: 10, goalXp: 40, met: true });
-    const ring = screen.getByRole("img", { name: "Mục tiêu hôm nay: 10/40 XP" });
-    expect(ring.dataset.met).toBe("true");
-    expect(ring.textContent).toBe("100%");
+  it("links the AI tutor from the bar", () => {
+    bar(shellStatus(0, today(0)));
+    expect(screen.getByRole("link", { name: "Mở Gia sư AI" })).toHaveAttribute("href", "/ielts/tutor");
   });
 
-  it("shows streak, XP and level", () => {
-    renderBar({ xpToday: 0, goalXp: 40, met: false });
-    expect(screen.getByTestId("top-bar").textContent).toContain("860 XP · Cấp 12");
+  it("still renders when today cannot be read", () => {
+    bar(shellStatus(2, null));
+    expect(screen.getByRole("link", { name: "Hôm nay" })).toBeInTheDocument();
+  });
+});
+
+describe("shellStatus", () => {
+  it("counts the finished items of the current step and the steps already passed", () => {
+    expect(shellStatus(1, today(2, 3, 91))).toMatchObject({ tasks: { done: 2, total: 3 }, target: "7.0" });
+    expect(shellStatus(1, today(2, 3, 91)).roadShare).toBeCloseTo(90 / 364);
+  });
+  it("is full once the whole road is finished", () => {
+    expect(shellStatus(1, { ...today(0, 0, 365), finished: true }).roadShare).toBe(1);
   });
 });

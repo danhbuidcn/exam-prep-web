@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {
   const profile = await getProfile();
-  if (profile.onboarded_at) redirect(profile.program === "ielts" ? "/ielts/plan" : `/${profile.program}/dashboard`);
+  if (profile.onboarded_at) redirect(profile.program === "ielts" ? "/ielts/plan/today" : `/${profile.program}/dashboard`);
   return (
     <Wizard
       locale={toLocale(profile.locale)}

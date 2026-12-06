@@ -7,7 +7,7 @@ import { t } from "@/lib/i18n";
 vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar", useRouter: () => ({ prefetch: () => {} }) }));
 
 describe("Sidebar", () => {
-  it("renders all IELTS labels in VI", () => {
+  it("renders the 4 tabs in VI", () => {
     render(<Sidebar program="ielts" locale="vi" />);
     for (const i of menuFor("ielts")) {
       expect(screen.getByText(t("vi", i.labelKey))).toBeInTheDocument();
@@ -15,11 +15,11 @@ describe("Sidebar", () => {
   });
   it("shows English labels", () => {
     render(<Sidebar program="ielts" locale="en" />);
-    expect(screen.getByText("Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("Practice")).toBeInTheDocument();
   });
   it("marks the active item", () => {
     render(<Sidebar program="ielts" locale="vi" />);
-    expect(screen.getByRole("link", { name: t("vi", "nav.grammar") })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: /Tổng quan/ })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Luyện tập" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Lộ trình" })).not.toHaveAttribute("aria-current");
   });
 });

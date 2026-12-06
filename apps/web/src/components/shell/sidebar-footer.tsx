@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Bell, ChevronDown, ChevronRight, CircleHelp, Flame, LogOut, Settings, Sparkles, User } from "lucide-react";
+import { Bell, ChevronDown, ChevronRight, CircleHelp, LogOut, Settings, User } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
 import { signOut } from "@/app/(auth)/actions";
 import { clearContentCache } from "@/lib/content-cache";
@@ -12,22 +12,7 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { NotificationPopover, UnreadBadge, useNotificationRead } from "./notifications";
-
-export function ProgressStats({ streak, xp, level, locale }: { streak: number; xp: number; level: number; locale: Locale }) {
-  return (
-    <ul className="flex items-center gap-3 text-sm" aria-label={t(locale, "progress")}>
-      <li className="flex items-center gap-1 font-medium" title={t(locale, "streak")}>
-        <Flame className="size-4 text-amber-500" aria-hidden /> {streak}
-      </li>
-      <li className="flex items-center gap-1 font-medium" title={t(locale, "xp")}>
-        <Sparkles className="size-4 text-primary-text" aria-hidden /> {xp} XP
-      </li>
-      <li className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-text">
-        {t(locale, "level")} {level}
-      </li>
-    </ul>
-  );
-}
+import { ShellStatusRow, type ShellStatus } from "./shell-status";
 
 /** `notif`: first item "Notifications"; `onOpen` opens the popover (desktop), else it links to the page. */
 export function AccountMenuLinks({ locale, onNavigate, notif }: { locale: Locale; onNavigate?: () => void; notif?: { unread: number; onOpen?: () => void } }) {
@@ -100,17 +85,13 @@ export function UserIdentity({ name, email, unread = 0 }: { name: string | null;
 }
 
 export function SidebarFooter({
-  streak,
-  xp,
-  level,
+  status,
   name,
   email,
   locale,
   notifications = [],
 }: {
-  streak: number;
-  xp: number;
-  level: number;
+  status: ShellStatus;
   name: string | null;
   email: string;
   locale: Locale;
@@ -141,8 +122,8 @@ export function SidebarFooter({
   }, [open]);
   return (
     <div ref={box} className="relative mt-auto border-t px-3 pb-4 pt-3">
-      <div className="px-3 pb-2">
-        <ProgressStats streak={streak} xp={xp} level={level} locale={locale} />
+      <div className="px-3 pb-3">
+        <ShellStatusRow status={status} locale={locale} />
       </div>
       {panel === "menu" && (
         <div role="menu" className="absolute inset-x-2.5 bottom-16 z-20 flex flex-col gap-0.5 rounded-xl border bg-card p-1.5 shadow-lg">

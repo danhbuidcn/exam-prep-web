@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupTabsFor, isMenuItemActive, isProgram, menuFor, navFor, toProgram } from "./nav";
+import { groupTabsFor, isMenuItemActive, isProgram, menuFor, navFor, practiceFor, toProgram } from "./nav";
 
 describe("navFor", () => {
   it("ielts has 16 items starting with dashboard", () => {
@@ -19,33 +19,43 @@ describe("navFor", () => {
 });
 
 describe("menuFor", () => {
-  it("ielts menu has 8 items, toeic 7", () => {
-    expect(menuFor("ielts")).toHaveLength(8);
-    expect(menuFor("toeic")).toHaveLength(7);
+  it("has 4 tabs: Today, Road, Practice, Me", () => {
+    for (const p of ["ielts", "toeic"] as const) expect(menuFor(p).map((i) => i.key)).toEqual(["today", "plan", "practice", "me"]);
+    expect(menuFor("ielts").map((i) => i.href)).toEqual(["/ielts/plan/today", "/ielts/plan", "/ielts/practice", "/ielts/me"]);
   });
-  it("the road (Lộ trình) is the first item of the ielts menu", () => {
-    expect(menuFor("ielts")[0].key).toBe("plan");
-  });
-  it.each(["ielts", "toeic"] as const)("%s: every tab route is a page of the program and keys are unique", (p) => {
-    const pages = new Set(navFor(p).map((i) => i.href));
-    const items = menuFor(p);
-    for (const item of items) for (const tab of item.tabs) expect(pages.has(tab.href)).toBe(true);
-    expect(new Set(items.map((i) => i.key)).size).toBe(items.length);
-  });
-  it("every page except the tutor is reachable from a menu item", () => {
+  it("lights exactly one tab on every page of a program, except pages outside the app tabs", () => {
     for (const p of ["ielts", "toeic"] as const) {
-      const reachable = new Set(menuFor(p).flatMap((i) => [i.href, ...i.tabs.map((x) => x.href), ...i.alsoActive]));
-      const missing = navFor(p).map((i) => i.href).filter((h) => !reachable.has(h));
-      expect(missing).toEqual([`/${p}/tutor`]);
+      const items = menuFor(p);
+      for (const page of navFor(p)) {
+        const lit = items.filter((i) => isMenuItemActive(i, page.href) || isMenuItemActive(i, `${page.href}/sub`));
+        expect(lit.map((i) => i.key), page.href).toHaveLength(1);
+      }
     }
   });
-  it("keeps the menu item active on a grouped page and its sub-pages", () => {
-    const feedback = menuFor("ielts").find((i) => i.key === "feedback")!;
-    expect(isMenuItemActive(feedback, "/ielts/error-log")).toBe(true);
-    expect(isMenuItemActive(feedback, "/ielts/error-log/x")).toBe(true);
-    expect(isMenuItemActive(feedback, "/ielts/vocab")).toBe(false);
-    const mock = menuFor("ielts").find((i) => i.key === "mock-tests")!;
-    expect(isMenuItemActive(mock, "/ielts/reading/abc")).toBe(true);
+  it("keeps Today and the Road apart although Today lives under /plan", () => {
+    const [today, road] = menuFor("ielts");
+    expect(isMenuItemActive(today, "/ielts/plan/today")).toBe(true);
+    expect(isMenuItemActive(road, "/ielts/plan/today")).toBe(false);
+    expect(isMenuItemActive(road, "/ielts/plan")).toBe(true);
+    expect(isMenuItemActive(road, "/ielts/plan/milestone/2")).toBe(true);
+  });
+  it("Practice holds the old learning pages and test runs; Me holds overview, account and settings", () => {
+    const [, , practice, me] = menuFor("ielts");
+    for (const path of ["/ielts/vocab/word/x", "/ielts/error-log", "/ielts/reading/abc", "/ielts/exam/run/1", "/ielts/pronunciation"]) expect(isMenuItemActive(practice, path), path).toBe(true);
+    for (const path of ["/ielts/dashboard/notifications", "/ielts/stats", "/account", "/settings", "/guide/faq", "/ielts/tutor"]) expect(isMenuItemActive(me, path), path).toBe(true);
+    expect(isMenuItemActive(me, "/ielts/vocab")).toBe(false);
+  });
+  it("the diagnostic and onboarding lie outside every tab", () => {
+    expect(menuFor("ielts").some((i) => isMenuItemActive(i, "/ielts/diagnostic") || isMenuItemActive(i, "/ielts/onboarding/ready"))).toBe(false);
+  });
+});
+
+describe("practiceFor", () => {
+  it("lists the learning and practice pages, not the tabs or the tutor", () => {
+    const keys = practiceFor("ielts").map((i) => i.key);
+    expect(keys).toContain("vocab");
+    expect(keys).toContain("pronunciation");
+    for (const k of ["dashboard", "plan", "tutor", "stats"]) expect(keys).not.toContain(k);
   });
 });
 
