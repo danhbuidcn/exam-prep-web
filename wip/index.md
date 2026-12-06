@@ -4,9 +4,10 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-06 | Cấu trúc gọn: 1 Hôm nay, 4 tab, gộp bản đồ Phát âm + 6 lỗi còn mở (Q35b) | ⏳ trong hàng đợi | [simple-structure](2026-12-06-simple-structure.md) |
 | 2026-12-04 | Sửa lỗi giao diện từ đợt điều tra (48 lỗi, 10 nhóm) | ✅ xong · release v0.2.0 | [ui-bug-fixes](2026-12-04-ui-bug-fixes.md) |
 | 2026-12-03 | Điều tra kỹ lỗi giao diện mọi màn web + mockup | ✅ xong · 48 lỗi, chờ plan sửa | [ui-bug-audit](2026-12-03-ui-bug-audit.md) |
-| 2026-12-03 | Sprint "Học vượt + cuốn hút": học vượt, bài thẻ nhỏ, thêm đề, AI Nói, UI/tốc độ ≥ 8/10 (Q35–Q41) | ⏸ tạm dừng, chờ điều tra lỗi | [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md) |
+| 2026-12-03 | Sprint "Học vượt + cuốn hút": học vượt, bài thẻ nhỏ, thêm đề, AI Nói, UI/tốc độ ≥ 8/10 (Q35–Q41) | 🔄 đang chạy (hàng đợi Q35b → Q41) | [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md) |
 | 2026-12-03 | Lộ trình cá nhân 2–3 → 6.5 trong 6 tháng (500 giờ) | ✅ lịch xong · ⏳ sửa app chờ owner | [six-month-plan](2026-12-03-six-month-plan.md) |
 | 2026-11-29 | Xoá runner hàng đợi cũ + dọn làn B | ✅ xong | [ep-remove-old-queue-runner](2026-11-29-ep-remove-old-queue-runner.md) |
 | 2026-11-29 | Hàng đợi Q20b–Q34 chạy bằng `coord-run` (1 file plan, mỗi việc 1 mục) | 🔄 đang chạy | [queue](2026-11-29-queue.md) |

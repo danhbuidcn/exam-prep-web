@@ -17,6 +17,7 @@ Trạng thái: ⏳ trong hàng đợi
 - Kiểm ở 390 / 768 / 1440 px × sáng / tối; không tràn chữ, không vỡ khung, không lỗi console.
 
 ### Plan
+- [ ] Sửa lỗi "Trang 2" không chuyển trang trên bản production (colloc, phrasal, history, grammar, errors; xem Handoff Q33 trong `wip/2026-11-29-queue.md`), `tools/lists-e2e.mjs` xanh trên `next start`.
 - [ ] e2e + chụp ảnh toàn bộ, sửa lỗi giao diện.
 - [ ] Release theo `docs/release.md`, kiểm PROD.
 - [ ] Ghi Kết quả.
