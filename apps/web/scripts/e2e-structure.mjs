@@ -55,7 +55,7 @@ try {
   const phone = vw < 1024;
   const noSideScroll = async (where) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${where}: no horizontal overflow`);
   const bar = () => page.locator(phone ? '[data-testid="top-bar"]' : "aside").first();
-  const menu = () => page.locator('nav[aria-label="Điều hướng chính"]:visible').first();
+  const menu = () => page.locator('nav[aria-label="Điều hướng chính"]:visible').filter({ has: page.locator('a[href="/ielts/me"]') }).first();
 
   await page.goto(`${base}/login`);
   await page.fill('input[type="email"]', email);
@@ -67,8 +67,8 @@ try {
   await page.goto(`${base}/`);
   await page.waitForURL(/\/ielts\/plan\/today$/);
   const labels = await menu().locator("a").allInnerTexts();
-  ok(JSON.stringify(labels.map((l) => l.trim())) === JSON.stringify(["Hôm nay", "Lộ trình", "Luyện tập", "Tôi"]), `4 tabs, got ${JSON.stringify(labels)}`);
-  ok((await menu().locator('a[aria-current="page"]').innerText()).trim() === "Hôm nay", "Today tab is lit on Today");
+  ok(JSON.stringify(labels.map((l) => l.trim().split("\n").pop())) === JSON.stringify(["Hôm nay", "Lộ trình", "Luyện tập", "Tôi"]), `4 tabs, got ${JSON.stringify(labels)}`);
+  ok((await menu().locator('a[aria-current="page"]').innerText()).trim().split("\n").pop() === "Hôm nay", "Today tab is lit on Today");
   await noSideScroll("today");
   await shot("today");
 
@@ -106,7 +106,7 @@ try {
     const r = await page.goto(`${base}${route}`);
     ok(r && r.status() < 400, `${route} opens (${r?.status()})`);
     ok(!(await page.locator("main").innerText()).includes("This page could not be found"), `${route} is not a 404 view`);
-    return (await menu().locator('a[aria-current="page"]').allInnerTexts()).map((x) => x.trim()).join(",");
+    return (await menu().locator('a[aria-current="page"]').allInnerTexts()).map((x) => x.trim().split("\n").pop()).join(",");
   };
   for (const [route, tab] of [
     ["/ielts/plan", "Lộ trình"], ["/ielts/plan/week", "Lộ trình"],
@@ -121,6 +121,7 @@ try {
   }
   for (const [route, to] of [["/ielts/plan/road", /\/ielts\/plan\/week$/], ["/ielts/plan/map", /\/ielts\/plan$/]]) {
     await page.goto(`${base}${route}`);
+    await page.waitForURL(to, { timeout: 30000 }); // a redirect inside a streamed layout is done by the client
     ok(to.test(page.url()), `${route} redirects`);
   }
 

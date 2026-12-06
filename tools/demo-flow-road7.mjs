@@ -29,7 +29,7 @@ await reset();
 await f.go("#/ielts/plan", 900);
 ok((await f.count(".road .umap .road-un")) === 10, `map draws one chapter only (${await f.count(".road .umap .road-un")} nodes)`);
 ok((await f.count(".road-un.lit")) === 1, "exactly one lit node (current day)");
-ok(/Ngày 1 ·/.test(await sheet()), `right column shows Day 1 card (${await sheet()})`);
+ok(/Bước 1 ·/.test(await sheet()), `right column shows Day 1 card (${await sheet()})`);
 ok(/CHẶNG 1|Chặng 1/.test(await f.text(".ubn-m")), "chapter strip shows chapter 1");
 ok((await f.count(".rtop .rband")) === 1 && (await f.count(".rtop .r7-tgo")) === 1, "top bar has band and the Today shortcut");
 ok((await f.count(".rside .r7-tc")) === 1, "right column has the Today shortcut card");
@@ -46,14 +46,14 @@ ok(/from=road&node=d1\.0/.test(await f.hash()), `start opens the item (${await f
 ok(await doneItem(), "item screen finishes and returns to the map");
 await f.go("#/ielts/plan", 700);
 // Q35: the required item of day 1 is done, so day 2 opens at once (no waiting for a new day)
-ok(/Ngày 2 ·/.test(await sheet()), `day 2 opens right after day 1 (${await sheet()})`);
+ok(/Bước 2 ·/.test(await sheet()), `day 2 opens right after day 1 (${await sheet()})`);
 ok((await f.count(".road-un.lit")) === 1 && (await f.count(".road-un.st-done")) >= 1, "day 1 node done, day 2 node lit");
 ok(await f.engine((e) => e.dailyGoalMet()), "daily goal met");
 
 // Today shortcut gives the same next item as the bouncing node
 await f.click(".r7-tgo", 500);
 ok(/#\/ielts\/plan\/today/.test(await f.hash()), "Hôm nay button opens Today");
-ok(/Ngày 2 \/ 364/i.test(await eyebrow()), `Today shows day 2 (${await eyebrow()})`);
+ok(/Bước 2 \/ 364/i.test(await eyebrow()), `Today shows day 2 (${await eyebrow()})`);
 ok((await f.count("[data-testid=\"pace-card\"], .r7-pace")) === 1, "Today shows the pace card");
 ok((await f.count(".r7-tabs .segb")) === 2, "Today has the Hôm nay / Lộ trình tabs");
 await f.click('.r7-tabs a[href^="#/ielts/plan"]:not([href*="today"])', 500);
@@ -97,22 +97,22 @@ ok(/Bắt đầu từ ngày \d+ vì bạn khai band 5\.5/.test(await f.text(".r7
 
 // Other states (screenshots + sanity)
 for (const [label, hash, sel, re] of [
-  ["map-mid", "#/ielts/plan?sc=mid", ".rstep", /Ngày 37/],
+  ["map-mid", "#/ielts/plan?sc=mid", ".rstep", /Bước 37/],
   ["map-sheet-part", "#/ielts/plan?sc=part&sheet=cur", ".rstep", /2\/3/],
   ["map-sheet-done", "#/ielts/plan?sc=done&sheet=cur", ".rstep", /xong mục bắt buộc để mở ngày sau/],
-  ["map-sheet-past", "#/ielts/plan?sc=mid&sheet=36", ".rstep", /Ngày 36/],
+  ["map-sheet-past", "#/ielts/plan?sc=mid&sheet=36", ".rstep", /Bước 36/],
   ["map-lock", "#/ielts/plan?sc=mid&lock=1", ".road", /Chặng/],
   ["map-just", "#/ielts/plan?sc=mid&just=d37.1", ".road", /Chặng/],
   ["map-picker", "#/ielts/plan?sc=mid&picker=1&focus=top", ".upk", /Mốc 1/i],
   ["map-past-unit", "#/ielts/plan?sc=mid&unit=2&focus=top", ".ubn", /Chặng 2/i],
   ["map-future-unit", "#/ielts/plan?sc=mid&unit=5&focus=top", ".ubn", /Chặng 5/i],
   ["map-unit-test", "#/ielts/plan?sc=rest", ".rtop", /Mốc 1/],
-  ["map-milestone", "#/ielts/plan?sc=check&sheet=cur", ".rstep", /Ngày 141/],
+  ["map-milestone", "#/ielts/plan?sc=check&sheet=cur", ".rstep", /Bước 141/],
   ["map-survey", "#/ielts/plan?sc=survey", ".ubn", /Chặng 21/i],
   ["map-nosurvey", "#/ielts/plan?sc=nosurvey", ".rtop", /—/],
   ["map-end", "#/ielts/plan?sc=end", ".rtop", /Mốc/],
   ["today-first", "#/ielts/plan/today?sc=nosurvey", ".r7", /Chưa có khảo sát/],
-  ["today-part", "#/ielts/plan/today?sc=mid", ".r7", /Ngày 37/],
+  ["today-part", "#/ielts/plan/today?sc=mid", ".r7", /Bước 37/],
   ["today-done", "#/ielts/plan/today?sc=done", ".r7", /Đã đạt hôm nay/],
   ["today-ahead", "#/ielts/plan/today?sc=ahead", ".r7", /Đi trước 3 ngày/],
   ["pace-picker", "#/ielts/plan/pace?from=survey&sc=first", ".r7", /Bạn muốn học xong trong bao lâu/],

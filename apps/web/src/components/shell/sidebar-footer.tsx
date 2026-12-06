@@ -123,7 +123,7 @@ export function SidebarFooter({
   return (
     <div ref={box} className="relative mt-auto border-t px-3 pb-4 pt-3">
       <div className="px-3 pb-3">
-        <ShellStatusRow status={status} locale={locale} />
+        <ShellStatusRow status={status} locale={locale} stacked />
       </div>
       {panel === "menu" && (
         <div role="menu" className="absolute inset-x-2.5 bottom-16 z-20 flex flex-col gap-0.5 rounded-xl border bg-card p-1.5 shadow-lg">

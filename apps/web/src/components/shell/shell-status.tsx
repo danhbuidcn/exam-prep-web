@@ -17,26 +17,43 @@ export function shellStatus(streak: number, today: { day: number; total: number;
 }
 
 /** Streak 🔥 · progress bar to the target band (labelled) · "Today x/y tasks" chip that opens Today. */
-export function ShellStatusRow({ status, locale, className }: { status: ShellStatus; locale: Locale; className?: string }) {
+export function ShellStatusRow({ status, locale, className, stacked }: { status: ShellStatus; locale: Locale; className?: string; stacked?: boolean }) {
   const { tasks } = status;
   const pct = Math.round(status.roadShare * 100);
   const complete = tasks.total > 0 && tasks.done >= tasks.total;
-  return (
-    <div className={cn("flex items-center gap-3", className)} data-testid="shell-status">
-      <span className="flex items-center gap-1 font-semibold" title={t(locale, "streak")}>
-        <Flame className="size-[18px] text-warning" aria-hidden />
-        {status.streak}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <Bar value={pct} />
-        <small className="truncate text-xs tabular-nums text-muted-foreground">{fill(t(locale, "status.toBand"), { band: status.target, pct })}</small>
+  const chip = (
+    <Link
+      href="/ielts/plan/today"
+      className={cn("flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold tabular-nums", complete ? "bg-success/15 text-success" : "bg-muted text-foreground")}
+    >
+      {tasks.total ? fill(t(locale, "status.today"), { done: tasks.done, total: tasks.total }) : t(locale, "status.noTasks")}
+    </Link>
+  );
+  const streak = (
+    <span className="flex items-center gap-1 font-semibold" title={t(locale, "streak")}>
+      <Flame className="size-[18px] text-warning" aria-hidden />
+      {status.streak}
+    </span>
+  );
+  const progress = (
+    <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <Bar value={pct} />
+      <small className="truncate text-xs tabular-nums text-muted-foreground">{fill(t(locale, "status.toBand"), { band: status.target, pct })}</small>
+    </div>
+  );
+  return stacked ? (
+    <div className={cn("flex flex-col gap-2", className)} data-testid="shell-status">
+      <div className="flex items-center justify-between gap-3">
+        {streak}
+        {chip}
       </div>
-      <Link
-        href="/ielts/plan/today"
-        className={cn("flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold tabular-nums", complete ? "bg-success/15 text-success" : "bg-muted text-foreground")}
-      >
-        {tasks.total ? fill(t(locale, "status.today"), { done: tasks.done, total: tasks.total }) : t(locale, "status.noTasks")}
-      </Link>
+      {progress}
+    </div>
+  ) : (
+    <div className={cn("flex items-center gap-3", className)} data-testid="shell-status">
+      {streak}
+      {progress}
+      {chip}
     </div>
   );
 }
