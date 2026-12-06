@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-06 | Cấu trúc gọn: 1 Hôm nay, 4 tab, gộp bản đồ Phát âm + 6 lỗi còn mở (Q35b) | ⏳ trong hàng đợi | [simple-structure](2026-12-06-simple-structure.md) |
+| 2026-12-06 | Cấu trúc gọn: 1 Hôm nay, 4 tab, gộp bản đồ Phát âm + 6 lỗi còn mở (Q35b) | ✅ xong · đã deploy PROD | [simple-structure](2026-12-06-simple-structure.md) |
 | 2026-12-04 | Sửa lỗi giao diện từ đợt điều tra (48 lỗi, 10 nhóm) | ✅ xong · release v0.2.0 | [ui-bug-fixes](2026-12-04-ui-bug-fixes.md) |
 | 2026-12-03 | Điều tra kỹ lỗi giao diện mọi màn web + mockup | ✅ xong · 48 lỗi, chờ plan sửa | [ui-bug-audit](2026-12-03-ui-bug-audit.md) |
 | 2026-12-03 | Sprint "Học vượt + cuốn hút": học vượt, bài thẻ nhỏ, thêm đề, AI Nói, UI/tốc độ ≥ 8/10 (Q35–Q41) | 🔄 đang chạy (hàng đợi Q35b → Q41) | [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md) |
