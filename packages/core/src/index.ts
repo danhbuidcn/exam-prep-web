@@ -32,6 +32,7 @@ export * from "./study/answers";
 export * from "./study/word-list";
 export * from "./study/session";
 export * from "./study/vocab-service";
+export * from "./study/grammar-cards";
 export * from "./study/srs-service";
 export * from "./study/word-entry";
 export * from "./study/group-service";
