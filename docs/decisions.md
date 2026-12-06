@@ -32,6 +32,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-12-06 · Mỗi việc của sprint Học vượt (Q35b–Q40) xong là deploy PROD ngay, không chờ Q41.
 - 2026-12-06 · Repo GitHub `danhbuidcn/exam-prep-web` chuyển sang public để link APK trên GitHub Release tải được khi chưa đăng nhập (đã quét lịch sử git: không có khoá bí mật). Thay quyết định 2026-12-04 về `min_version_code` = 1.
 - 2026-12-04 · Release v0.2.0 (web + migration Q35 + APK build 2). Owner: "tự động làm và release, chỉ quan tâm kết quả cuối". Repo private nên `min_version_code` = 1 (link APK cần đăng nhập GitHub).
 - 2026-12-04 · Email liên hệ trên trang Chính sách bảo mật và Điều khoản: danhbuidcn@gmail.com (thay "[điền email liên hệ]" ở `packages/shared/src/legal.ts`, lỗi B-auth-1).
