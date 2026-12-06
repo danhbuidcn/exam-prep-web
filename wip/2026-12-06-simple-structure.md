@@ -1,6 +1,6 @@
 # Cấu trúc gọn: 1 "Hôm nay", 4 tab, 1 bản đồ (Bước 2 sprint Học vượt)
 
-Trạng thái: ⏳ trong hàng đợi (Q35b)
+Trạng thái: ✅ xong (Q35b, 2026-12-06); chưa deploy PROD
 
 ### Input
 - Bước 2 của [sprint-learn-ahead](2026-12-03-sprint-learn-ahead.md): mục #1–4, #8, #9, #10 trong [ui-ux-audit](../docs/reviews/2026-12-03-ui-ux-audit.md).
@@ -22,9 +22,14 @@ Trạng thái: ⏳ trong hàng đợi (Q35b)
 - [x] Mockup bấm được: Hôm nay mới, thanh 4 tab (mobile dưới, desktop bên), thanh trên có nhãn, bản đồ có Phát âm, danh sách tuần gọn + ảnh 4 cỡ × sáng/tối; cập nhật spec.
 - [x] Core: một hàm "việc hôm nay" (≤ 3 việc của bước hiện tại) dùng chung cho Hôm nay, Tổng quan, thông báo, thẻ cột phải + test.
 - [x] Code điều hướng 4 tab + chuyển hướng trang cũ + e2e không 404.
-- [ ] Code Hôm nay, thanh trên, bản đồ gộp Phát âm, danh sách tuần gọn theo mockup; sửa 6 lỗi trên, đánh ✅ trong bảng lỗi.
-- [ ] Toàn bộ test + quét giao diện 390/768/1440 × sáng/tối; ghi Kết quả.
+- [x] Code Hôm nay, thanh trên, bản đồ gộp Phát âm, danh sách tuần gọn theo mockup; sửa 6 lỗi trên, đánh ✅ trong bảng lỗi.
+- [x] Toàn bộ test + quét giao diện 390/768/1440 × sáng/tối; ghi Kết quả.
 
 ### Kết quả
-- Mockup xong: [structure.js](../docs/specs/design/demo/js/screens/structure.js), spec cuối [road.md](../docs/specs/design/screens/road.md) mục Q35b, ảnh `screenshots/structure-*` (4 cỡ × sáng/tối). Quyết định tự đặt: ✨ chỉ nổi ở ≥ 1024, dưới đó là nút trên thanh trên; Tổng quan + Thống kê + Thông báo nằm trong tab Tôi.
-- (còn lại: xem các bước chưa tick)
+- **Mockup**: [structure.js](../docs/specs/design/demo/js/screens/structure.js) (hub Luyện tập, hub Tôi), menu 4 tab + thanh trên có nhãn trong `app.js`/`data.js`, Phát âm dạng danh sách (`s6-pron.js`), hook `topbar` ở `road7.js`; spec [road.md](../docs/specs/design/screens/road.md) mục Q35b; ảnh `docs/specs/design/screenshots/structure-*`.
+- **Core**: `todayTasks()` (`packages/core/src/road/days.ts`) + `readTodayTasks`; thông báo "còn N mục" đọc từ cùng nguồn (bỏ đường đọc `readRoad` cũ). Test core 474 (thêm 2).
+- **Web**: menu 4 tab (`lib/nav.ts`; sidebar + tab dưới, bỏ sheet "Thêm"), trang mới `/ielts/practice` và `/ielts/me`, `/` và sau đăng nhập vào `/ielts/plan/today`. Thanh trên: chuỗi ngày · "Tới band 7.0 · x%" · "Hôm nay x/y việc" (+ nút Gia sư AI; ✨ nổi chỉ ở ≥ 1024). Tổng quan dùng `TodayTasksCard` (cùng việc với Hôm nay), xoá `today-plan.tsx`. Phát âm: `PronPathList` thay bản đồ riêng (xoá `path-view.tsx`). Một từ "bước" trong i18n road (vi + en); band tự khai ghi "tự khai", chưa có band → "Chưa có band · làm khảo sát"; Cài đặt không còn hàng dấu gạch.
+- **6 lỗi** B-dash-1, B-shell-1, B-road-2, B-road-5, B-dash-3, B-acct-3: ✅ trong [bảng lỗi](../docs/reviews/2026-12-03-ui-bugs/index.md).
+- **Kiểm (bản chạy thật, Supabase local)**: [e2e-structure.mjs](../apps/web/scripts/e2e-structure.mjs) 124–125 kiểm × 390/768/1440 × sáng/tối đều xanh (4 tab, số "Hôm nay" khớp ở thanh trên / Hôm nay / Tổng quan / thông báo, 21 trang cũ mở được và sáng đúng tab, chuyển hướng cũ, không tràn ngang, không lỗi trang, nút ✨ không nổi dưới 1024). `e2e-learn-ahead` 36 kiểm xanh; web vitest 161, api 93, `tools/demo-flow-road7.mjs`, `check-tokens`, `check-doc-links` xanh. Ảnh: `docs/reviews/2026-12-06-simple-structure/`.
+- **Quyết định tự đặt**: Tổng quan + Thống kê + Thông báo nằm trong tab Tôi (không thêm tab); trang cũ giữ route, không chuyển hướng (đã tới được từ Luyện tập/Tôi); danh sách tuần giữ như cũ (chỉ tuần hiện tại mở, tuần khác 1 dòng — đã đúng yêu cầu). Ghi vào [decisions](../docs/decisions.md) (2026-12-06).
+- **Chưa làm / còn lại**: không deploy PROD (chỉ dẫn của runner: không deploy; cờ `Deploy: có` của mục để runner làm sau, không có migration mới). API `/ielts/plan/today` (kế hoạch 7 mục cũ) và các khoá i18n `plan.*`, `pron.*` chỉ phục vụ bản đồ/khối cũ chưa xoá (app mobile có thể còn dùng). `e2e-s5.mjs` đã cũ từ trước (nhiều bước của trang Lộ trình cũ), chỉ sửa phần Tổng quan. Một lần dọn cuối tôi chạy `pkill -f next-server` làm tắt cả dev server `next` của user khác (nếu có) trên máy chung.
