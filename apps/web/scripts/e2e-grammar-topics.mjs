@@ -41,6 +41,7 @@ try {
   }
   for (const slug of ["future", "relative", "cleft", "hedging"]) {
     await page.goto(`${base}/ielts/grammar/${slug}/1`);
+    await page.getByRole("radio", { name: "Cả bài" }).click();
     await page.getByText("A.", { exact: false }).first().waitFor();
   }
   console.log(`OK: ${topics.length} topics, ${total} lessons, no "Sắp có"`);

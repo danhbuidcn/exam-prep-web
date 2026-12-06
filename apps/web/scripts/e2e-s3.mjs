@@ -136,7 +136,9 @@ try {
   await shot("grammar-topic");
   await page.locator('a[href="/ielts/grammar/to-be/1"]').click();
   await page.waitForURL(/\/ielts\/grammar\/to-be\/1$/);
-  ok(await visible(page.getByText("Trọng tâm:")), "lesson shows the focus line");
+  ok(await visible(page.getByText(/^Thẻ 1\/\d+$/)), "lesson opens as cards");
+  await page.getByRole("radio", { name: "Cả bài" }).click();
+  ok(await visible(page.getByText("Trọng tâm:")), "whole-lesson view shows the focus line");
   await shot("grammar-lesson");
   await page.getByRole("link", { name: "Bắt đầu" }).click();
   await page.waitForURL(/\/to-be\/1\/practice$/);
@@ -322,6 +324,7 @@ try {
 
   // Grammar lesson language: Vietnamese ↔ English, remembered after reload
   await page.goto(`${base}/ielts/grammar/to-be/1`);
+  await page.getByRole("radio", { name: "Cả bài" }).click();
   const langGroup = () => page.getByRole("radiogroup", { name: "Ngôn ngữ giải thích" });
   await langGroup().waitFor();
   const body = () => page.locator("main section").first().innerText();
