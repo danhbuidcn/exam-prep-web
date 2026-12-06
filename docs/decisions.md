@@ -32,6 +32,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-12-06 · Repo GitHub `danhbuidcn/exam-prep-web` chuyển sang public để link APK trên GitHub Release tải được khi chưa đăng nhập (đã quét lịch sử git: không có khoá bí mật). Thay quyết định 2026-12-04 về `min_version_code` = 1.
 - 2026-12-04 · Release v0.2.0 (web + migration Q35 + APK build 2). Owner: "tự động làm và release, chỉ quan tâm kết quả cuối". Repo private nên `min_version_code` = 1 (link APK cần đăng nhập GitHub).
 - 2026-12-04 · Email liên hệ trên trang Chính sách bảo mật và Điều khoản: danhbuidcn@gmail.com (thay "[điền email liên hệ]" ở `packages/shared/src/legal.ts`, lỗi B-auth-1).
 - 2026-12-03 · Q35: bỏ luật khoá ngày. Xong mục bắt buộc của bước thì bước sau mở ngay (không còn "1 ngày thật = 1 ngày học", không có "Sang ngày mai"). Tốc độ 12/9/6 tháng chỉ đặt mục tiêu mỗi ngày + chip "Đúng tiến độ / Đi trước / Chậm"; chuỗi ngày tính khi xong ≥ số bước tối thiểu của tốc độ. Thi vượt chặng: 20 câu trộn, ≥ 80% → cả chặng ✓ và mở chặng sau, chỉ ở chặng đang học. Chi tiết [road.md](specs/design/screens/road.md), [wip](../wip/2026-12-03-learn-ahead.md).
