@@ -111,7 +111,7 @@
   }
   function navHtml(active) {
     return D.NAV.map(function (g) {
-      return '<p class="grp">' + t(g[0]) + '</p>' + g[1].map(function (it) {
+      return (g[0] ? '<p class="grp">' + t(g[0]) + '</p>' : '') + g[1].map(function (it) {
         var on = onItem(it, active);
         return '<a href="#/ielts/' + it[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(it[2] || it[1], 16) + '<span>' + t(it[1]) + '</span></a>';
       }).join('');
@@ -129,14 +129,18 @@
   function whoHtml() {
     return '<div class="who"><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span></div>';
   }
-  // Vòng "mục tiêu hôm nay": XP hôm nay / 20; xong 1 mục bất kỳ là đã đạt (chuỗi ngày)
-  function goalRing() {
-    var met = ENG.dailyGoalMet(), pct = met ? 100 : 100 * ENG.xpToday() / ENG.DAILY_XP_GOAL;
-    return '<span class="goalring' + (met ? ' met' : '') + '" title="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP" aria-label="' + t('Mục tiêu hôm nay') + ': ' + ENG.xpToday() + '/' + ENG.DAILY_XP_GOAL + ' XP">' + UI.ring(Math.min(100, pct), 40) + '</span>';
+  // Thanh trên (< 1024): chuỗi ngày · "Hôm nay x/y việc" (cùng nguồn với Hôm nay) · tiến độ tới band mục tiêu, có nhãn
+  function topInfo() {
+    var A = API(), r = null;
+    EP.modules.some(function (m) { r = m.topbar ? m.topbar(parse(), A) : null; return r; });
+    return r || { done: 0, total: 3, pct: 0, target: '7.0' };
   }
   function xpbar() {
+    var i = topInfo();
     return '<div class="xpbar"><span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 18) + streakNow() + '</span>' +
-      '<div class="xpt">' + UI.bar(levelPct(xpNow())) + '<small>' + xpNow() + ' XP · ' + t('Cấp') + ' ' + level(xpNow()) + '</small></div>' + goalRing() + '</div>';
+      '<div class="xpt">' + UI.bar(i.pct) + '<small>' + t('Tới band') + ' ' + i.target + ' · ' + i.pct + '%</small></div>' +
+      '<a class="tdchip' + (i.done >= i.total ? ' ok' : '') + '" href="#/ielts/plan/today">' + t('Hôm nay') + ' ' + i.done + '/' + i.total + ' ' + t('việc') + '</a>' +
+      '<button type="button" class="ibtn tdai" data-act="s6:tt-open" data-v="free" aria-label="' + t('Mở Gia sư AI') + '">' + ic('Gia sư AI', 22) + '</button></div>';
   }
   // Thông báo thuộc về người dùng: số chưa đọc + hộp danh sách do phân hệ cung cấp (module.notifs(A) → { unread, html })
   function notifInfo() {
@@ -181,12 +185,12 @@
       '<button type="button" class="acctbtn" data-act="app:acct" aria-haspopup="menu" aria-expanded="' + ui.acct + '"' + (NI.unread ? ' aria-label="' + esc(S.user.name) + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic(ui.acct ? 'chevd' : 'chev', 16) + '</button></div>';
     var side = '<aside class="side"><p class="logo">Exam Prep <span class="chip">IELTS</span></p><nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav>' + sfoot + '</aside>';
     var sub = x.sub || active === 'settings' || active === 'account';
-    var subhead = sub ? '<div class="subhead"><a class="ibtn" href="#/ielts/dashboard" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(x.title || navLabel(active)) + '</b></div>' : '';
+    var subhead = sub ? '<div class="subhead"><a class="ibtn" href="#/ielts/me" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(x.title || navLabel(active)) + '</b></div>' : '';
     var inTabs = D.TABS.some(function (tb) { return onItem(navItems().filter(function (i) { return i[0] === tb[0]; })[0] || [tb[0]], active); });
     var tabbar = '<nav class="tabbar" aria-label="' + t('Thanh tab') + '">' + D.TABS.map(function (tb) {
       var on = onItem(navItems().filter(function (i) { return i[0] === tb[0]; })[0] || [tb[0]], active);
       return '<a href="#/ielts/' + tb[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(tb[1], 22) + '<span>' + t(tb[1]) + '</span></a>';
-    }).join('') + '<button type="button" data-act="app:more" class="' + (!inTabs && !sub ? 'on' : '') + '" aria-haspopup="dialog">' + ic('more', 22) + '<span>' + t('Thêm') + '</span></button></nav>';
+    }).join('') + '</nav>';
     return '<div class="shell">' + side + '<div class="col">' + (x.noxp ? '' : xpbar()) + '<main class="scroll">' + subhead + withTabs(groupTabs(active), x.html) + '</main>' + tabbar + '</div></div>';
   }
 

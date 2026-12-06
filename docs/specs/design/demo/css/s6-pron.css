@@ -177,3 +177,22 @@
 /* Đã chấm: màu đúng / sai thắng màu đang chọn */
 .pn-stage .pn-o.ok, .pn-stage .pn-l.ok, .pn-stage .pn-chip.ok { border-color:var(--success); background:color-mix(in srgb,var(--success) 12%,var(--card)); box-shadow:0 3px 0 var(--success); color:var(--success); }
 .pn-stage .pn-o.bad, .pn-stage .pn-l.bad, .pn-stage .pn-chip.bad { border-color:var(--destructive); background:color-mix(in srgb,var(--destructive) 10%,var(--card)); box-shadow:0 3px 0 var(--destructive); color:var(--destructive); }
+
+/* Q35b: luyện thêm phát âm = danh sách chặng (không còn bản đồ riêng) */
+.pnl { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+.pnl-head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.pnl-head h1 { margin: 0; }
+.pnl-sub { margin: 0; color: var(--muted-fg); }
+.pnl-units { display: flex; flex-direction: column; gap: 8px; }
+.pnl-u { padding: 0; overflow: hidden; }
+.pnl-u summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; cursor: pointer; list-style: none; }
+.pnl-u summary::-webkit-details-marker { display: none; }
+.pnl-ut { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pnl-ut small, .pnl-c { color: var(--muted-fg); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pnl-l { list-style: none; margin: 0; padding: 0 8px 8px; display: flex; flex-direction: column; }
+.pnl-s { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 8px; border-radius: 10px; color: inherit; text-decoration: none; }
+a.pnl-s:hover { background: var(--muted); }
+.pnl-s.lock { opacity: .5; }
+.pnl-m { width: 20px; display: inline-flex; justify-content: center; color: var(--muted-fg); }
+.pnl-n { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pnl-p { color: var(--muted-fg); font-size: 13px; font-variant-numeric: tabular-nums; }

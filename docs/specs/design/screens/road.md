@@ -69,3 +69,15 @@ Luồng kiểm: [demo-flow-road.mjs](../../../../tools/demo-flow-road.mjs).
 | `#/ielts/graded/listening/voa-a2-07?from=road&node=b24m2&s=mid&step=result` | 11b · Kết quả → Về Lộ trình | road |
 
 <!-- screens:end -->
+
+## Cấu trúc gọn: 4 tab, 1 "Hôm nay" (Q35b, 2026-12-06)
+
+Mockup: [structure.js](../demo/js/screens/structure.js) · [structure.css](../demo/css/structure.css); khung `app.js` / `data.js` (menu), `road7.js` (hook `topbar`), `s6-pron.js` (`listPage`). Ảnh `screenshots/structure-*` (390/768/1440/1920 × sáng/tối). Đánh giá gốc: [ui-ux-audit](../../../reviews/2026-12-03-ui-ux-audit.md) mục #1–4, #8–10.
+
+- **4 tab**: Hôm nay (`/ielts/plan/today`) · Lộ trình (`/ielts/plan`) · Luyện tập (`/ielts/practice`: Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi thử, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (`/ielts/me`: Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn). Điện thoại/tablet: thanh tab dưới (không còn "Thêm"); máy tính: menu bên 4 mục. Mở app vào thẳng Hôm nay. Trang cũ vẫn mở được (nằm dưới Luyện tập / Tôi và làm sáng tab tương ứng).
+- **1 "Hôm nay"**: = bước hiện tại của Lộ trình (≤ 3 mục). Tổng quan, thông báo "còn N mục", thẻ cột phải và thanh trên dùng cùng một nguồn số (mục xong / tổng của bước hiện tại). Tổng quan không còn kế hoạch 7 mục riêng.
+- **Thanh trên** (< 1024; máy tính: chân menu bên): chuỗi ngày 🔥 · thanh "Tới band 7.0 · x%" · chip "Hôm nay x/y việc" (bấm → Hôm nay) · nút Gia sư AI (✨ chỉ nổi ở ≥ 1024, dưới đó nằm trên thanh trên nên không đè nội dung). Không còn "XP · Cấp" và vòng % không nhãn.
+- **Một từ "bước"** cho mỗi ngày của lộ trình: "Bước 12 / 364", "Bước 12 · Phát âm". "Ngày" chỉ còn cho ngày lịch (chuỗi ngày, ngày xong dự kiến).
+- **Band**: tự khai ghi "(tự khai)"; chưa có → "Chưa có band · làm khảo sát" (không dùng dấu gạch).
+- **Phát âm** không còn bản đồ riêng: các bước Phát âm đã nằm trong bản đồ chính; `/ielts/pronunciation` là danh sách luyện thêm (chặng đang học mở, chặng khác 1 dòng).
+- **Danh sách tuần** (`/ielts/plan/week`): chỉ tuần hiện tại mở, tuần khác 1 dòng (đã có từ Q11).

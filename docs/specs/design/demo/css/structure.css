@@ -1,0 +1,17 @@
+/* Cấu trúc gọn (Q35b) · tiền tố .stx- · chỉ dùng token */
+.stx { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+.stx h1 { margin: 0; }
+.stx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.stx-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 96px; padding: 16px; color: inherit; text-decoration: none; }
+.stx-tile:hover { background: var(--muted); }
+.stx-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary-text); }
+.stx-who { display: flex; align-items: center; gap: 12px; padding: 16px; }
+.stx-who span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.stx-who small { color: var(--muted-fg); overflow-wrap: anywhere; }
+.stx-band { margin: 0; color: var(--muted-fg); }
+.stx-list { list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; }
+.stx-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: 10px; color: inherit; text-decoration: none; }
+.stx-row span { flex: 1; }
+.stx-row:hover { background: var(--muted); }
+.tdai { flex: none; color: var(--primary-text); }
+@container app (min-width:1024px) { .tdai { display: none; } }

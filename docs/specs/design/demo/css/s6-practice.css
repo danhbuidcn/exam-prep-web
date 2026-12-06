@@ -213,7 +213,7 @@ textarea.inp.s6-ta { flex:1; height:48px; min-height:48px; max-height:140px; res
 @container app (max-width:767px) { .s6-panel { width:100%; border-left:0; } .s6-chat { min-height:0; } .s6-msgs { padding:16px 12px; } }
 .s6-fab { position:absolute; right:20px; bottom:20px; z-index:25; width:56px; height:56px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--primary); color:var(--primary-fg); box-shadow:0 8px 24px rgba(0,0,0,.2); }
 .s6-fab:hover { filter:brightness(1.08); }
-@container app (max-width:1023px) { .s6-fab { bottom:84px; } }
+@container app (max-width:1023px) { .s6-fab { display:none; } }   /* Q35b: < 1024 nút Gia sư AI nằm ở thanh trên, không đè nội dung */
 @container app (max-width:767px) { .s6-fab { right:16px; width:56px; height:56px; } }
 .frame:has(.exf) .s6-fab, .frame:has(.s6-panel) .s6-fab { display:none; }
 .frame:has(.ex-top.exam) .s6-panel { display:none; }

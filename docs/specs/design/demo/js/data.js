@@ -14,30 +14,22 @@ window.DATA = {
 
   // Menu IELTS. Mục = [slug, nhãn, icon, [[slug, nhãn]…] (dải tab nhóm), [slug phụ thuộc mục này]…]
   NAV: [
-    ['Học tập', [
+    ['', [
+      ['today', 'Hôm nay', 'calendar'],
       ['plan', 'Lộ trình', 'Lộ trình', null, ['reading', 'listening', 'diagnostic', 'take']],
-      ['dashboard', 'Tổng quan', 'Tổng quan', [['dashboard', 'Tổng quan'], ['stats', 'Thống kê']]],
-      ['vocab', 'Từ vựng'],
-      ['grammar', 'Ngữ pháp', 'Ngữ pháp', [['grammar', 'Ngữ pháp'], ['lessons', 'Bài học']]]
-    ]],
-    ['Luyện tập', [
-      ['mock-tests', 'Đề thi thử', 'Đề thi thử', null, ['impromptu', 'writing', 'speaking', 'exam']],
-      ['dictation', 'Nghe & Nói', 'Chính tả', [['dictation', 'Chính tả'], ['shadowing', 'Shadowing'], ['pronunciation', 'Phát âm']]],
-      ['feedback', 'Nhận xét & lỗi', 'Nhận xét', [['feedback', 'Nhận xét'], ['error-log', 'Nhật ký lỗi']], ['mistakes']]
-    ]],
-    ['Tiện ích', [
-      ['samples', 'Thư viện', 'Bài mẫu', [['samples', 'Bài mẫu'], ['tools', 'Công cụ']]]
+      ['practice', 'Luyện tập', 'Chính tả', null, ['vocab', 'grammar', 'lessons', 'mock-tests', 'impromptu', 'writing', 'speaking', 'exam', 'dictation', 'shadowing', 'pronunciation', 'feedback', 'mistakes', 'error-log', 'samples', 'tools']],
+      ['me', 'Tôi', 'user', null, ['dashboard', 'stats', 'account', 'settings', 'guide']]
     ]]
   ],
-  // 4 tab của thanh dưới (điện thoại, tablet); mục còn lại nằm trong sheet "Thêm".
-  TABS: [['plan', 'Lộ trình'], ['dashboard', 'Tổng quan'], ['mock-tests', 'Đề thi thử'], ['vocab', 'Từ vựng']],
+  // 4 tab của thanh dưới (điện thoại, tablet) và của menu bên (máy tính). Không còn "Thêm".
+  TABS: [['today', 'Hôm nay'], ['plan', 'Lộ trình'], ['practice', 'Luyện tập'], ['me', 'Tôi']],
 
   // Người dùng mẫu (đã đăng nhập). Màn đăng nhập/đăng ký của S1 tự quản phần của nó.
   USER: { name: 'An', email: 'an@example.com', password: 'matkhau123', xp: 860, streak: 6, goal: 'Band 7.0', band: '6.0' },
 
   // Bản dịch EN (khoá = chuỗi tiếng Việt). Module thêm khoá của mình bằng Object.assign(DATA.EN, {...}).
   EN: {
-    'Học tập': 'Learn', 'Luyện tập': 'Practice', 'Tiện ích': 'Tools',
+    'Học tập': 'Learn', 'Tôi': 'Me', 'Luyện tập': 'Practice', 'Tiện ích': 'Tools',
     'Tổng quan': 'Overview', 'Hôm nay': 'Today', 'Lộ trình': 'Roadmap', 'Thống kê': 'Stats', 'Bài học': 'Lessons',
     'Ngữ pháp': 'Grammar', 'Từ vựng': 'Vocabulary', 'Đề thi thử': 'Mock tests', 'Nhận xét': 'Feedback', 'Nhật ký lỗi': 'Mistake log',
     'Nghe & Nói': 'Listening & Speaking', 'Nhận xét & lỗi': 'Feedback & mistakes', 'Thư viện': 'Library',

@@ -201,6 +201,23 @@
     return { id: s.id, label: 'Chặng ' + s.k + ' · ' + stepFull(s) };
   };
 
+  // ══ Luyện thêm phát âm (Q35b): danh sách, không còn bản đồ riêng; bản đồ chính của Lộ trình đã có các bước Phát âm ══
+  function listPage(q) {
+    var m = model(scnOf(q), q), nextId = m.cur ? m.cur.s.id : null;
+    var head = '<header class="pnl-head"><h1>Phát âm</h1><p class="pnl-sub">' + m.nPassed + '/' + STEPS.length + ' bước · bước kế tiếp của Lộ trình nằm ở Hôm nay</p>' +
+      (nextId ? '<a class="btn pri" href="#/ielts/pronunciation/step/' + nextId + '">' + ic('play', 16) + 'Làm bước tiếp</a>' : '') + '</header>';
+    var rows = STAGES.map(function (g, k) {
+      var ss = stageState(m, k), open = ss === 'cur';
+      var steps = g.steps.map(function (st0) {
+        var x = m.by[st0.id], lock = x.vis === 'locked', mark = x.passed ? ic('check', 16) : lock ? ic('lock', 14) : ic('play', 14);
+        var inner = '<span class="pnl-m" aria-hidden="true">' + mark + '</span><span class="pnl-n">' + esc(stepFull(st0)) + '</span>' + (x.pct != null ? '<span class="pnl-p">' + x.pct + '%</span>' : '');
+        return lock ? '<li><div class="pnl-s lock" aria-disabled="true">' + inner + '</div></li>' : '<li><a class="pnl-s" href="#/ielts/pronunciation/step/' + st0.id + '">' + inner + '</a></li>';
+      }).join('');
+      return '<details class="pnl-u card"' + (open ? ' open' : '') + '><summary><span class="pnl-ut"><small>Chặng ' + k + '</small><b>' + esc(g.name) + '</b></span><span class="pnl-c">' + stageDone(m, k) + '/' + g.steps.length + '</span>' + ic('chevd', 16) + '</summary><ul class="pnl-l">' + steps + '</ul></details>';
+    }).join('');
+    return '<div class="page pnl">' + head + '<div class="pnl-units">' + rows + '</div></div>';
+  }
+
   // ══ Màn Lộ trình ══
   var ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
   function wide() { return A.frame.clientWidth >= 1024; }
@@ -516,7 +533,7 @@
     if (p[0] !== 'ielts' || p[1] !== 'pronunciation') return null;
     if (!p[2]) {
       if (location.hash !== ui.hash) { ui.hash = location.hash; ui.sheet = q.sheet || null; ui.unit = null; ui.picker = !!q.picker; }
-      return { active: 'pronunciation', html: pathPage(q) };
+      return { active: 'pronunciation', html: listPage(q) };
     }
     if (p[2] === 'step' && p[3]) {
       if (p[3] === 'next') { var nx = EP.pronNext(scnOf(q)).id, h = location.hash.replace(/^#/, ''); return { redirect: h.replace('/step/next', '/step/' + nx) }; }

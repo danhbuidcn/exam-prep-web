@@ -72,6 +72,8 @@ body.shot.vp .frame { height:var(--h); overflow:hidden; }
 .xpbar .xpt { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
 .xpbar .xpt small { color:var(--muted-fg); font-size:12px; line-height:16px; font-variant-numeric:tabular-nums; }
 .xpbar .bar { width:100%; }
+.tdchip { flex:none; display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:999px; background:var(--muted); color:var(--foreground); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tdchip.ok { background:color-mix(in srgb, var(--success, var(--primary)) 16%, transparent); color:var(--success, var(--primary-text)); }
 
 .ibtn { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; color:var(--muted-fg); }
 .ibtn:hover { background:var(--muted); color:var(--foreground); }

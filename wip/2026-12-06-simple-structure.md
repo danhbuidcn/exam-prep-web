@@ -19,11 +19,12 @@ Trạng thái: ⏳ trong hàng đợi (Q35b)
 - Kiểm ở 390 / 768 / 1440 px × sáng / tối; không tràn chữ, không lỗi console. Không deploy (release ở Q41).
 
 ### Plan
-- [ ] Mockup bấm được: Hôm nay mới, thanh 4 tab (mobile dưới, desktop bên), thanh trên có nhãn, bản đồ có Phát âm, danh sách tuần gọn + ảnh 4 cỡ × sáng/tối; cập nhật spec.
+- [x] Mockup bấm được: Hôm nay mới, thanh 4 tab (mobile dưới, desktop bên), thanh trên có nhãn, bản đồ có Phát âm, danh sách tuần gọn + ảnh 4 cỡ × sáng/tối; cập nhật spec.
 - [ ] Core: một hàm "việc hôm nay" (≤ 3 việc của bước hiện tại) dùng chung cho Hôm nay, Tổng quan, thông báo, thẻ cột phải + test.
 - [ ] Code điều hướng 4 tab + chuyển hướng trang cũ + e2e không 404.
 - [ ] Code Hôm nay, thanh trên, bản đồ gộp Phát âm, danh sách tuần gọn theo mockup; sửa 6 lỗi trên, đánh ✅ trong bảng lỗi.
 - [ ] Toàn bộ test + quét giao diện 390/768/1440 × sáng/tối; ghi Kết quả.
 
 ### Kết quả
-- (chưa có)
+- Mockup xong: [structure.js](../docs/specs/design/demo/js/screens/structure.js), spec cuối [road.md](../docs/specs/design/screens/road.md) mục Q35b, ảnh `screenshots/structure-*` (4 cỡ × sáng/tối). Quyết định tự đặt: ✨ chỉ nổi ở ≥ 1024, dưới đó là nút trên thanh trên; Tổng quan + Thống kê + Thông báo nằm trong tab Tôi.
+- (còn lại: xem các bước chưa tick)
