@@ -6,7 +6,7 @@ import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../user-context";
 import { MAIN_QUESTION_TYPES } from "./curriculum";
 import { roadMap, type RoadMapData } from "./day-map";
-import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, type DoneOn, type RoadDays, type TodayPlan } from "./days";
+import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, todayTasks, type DoneOn, type RoadDays, type TodayPlan, type TodayTasks } from "./days";
 import { DEFAULT_PACE, ROAD_PACES, isRoadPace, paceRate, type PaceStatus, type RoadPace } from "./pace";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./hrefs";
 
@@ -113,6 +113,8 @@ export async function readRoadToday(ctx: UserContext): Promise<TodayView> {
   const plan = todayPlan({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace });
   return { ...(await withHrefs(ctx, plan, state)), surveyed: state.surveyed, band: state.band };
 }
+
+export const readTodayTasks = async (ctx: UserContext): Promise<TodayTasks> => todayTasks(await readRoadToday(ctx));
 
 export async function readRoadDays(ctx: UserContext): Promise<RoadDays> {
   const state = await loadDays(ctx);

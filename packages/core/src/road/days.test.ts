@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { roadMap } from "./day-map";
-import { ROAD_TOTAL_DAYS, curriculum, currentDay, dayItemKey, parseDayItemKey, roadDays, startDayForBand, todayPlan } from "./days";
+import { ROAD_TOTAL_DAYS, curriculum, currentDay, dayItemKey, parseDayItemKey, roadDays, startDayForBand, todayPlan, todayTasks } from "./days";
 
 const finishRequired = (day: number, on: string, into = new Map<string, string>()) => {
   curriculum.days[day - 1].items.forEach((item, i) => item.required && into.set(dayItemKey(day, i), on));
@@ -143,5 +143,16 @@ describe("road map", () => {
     for (let d = 1; d <= ROAD_TOTAL_DAYS; d++) finishRequired(d, "2026-01-01", doneOn);
     const m = map({ doneOn, pace: 12 });
     expect(m).toMatchObject({ finished: true, current: 365, unit: 36 });
+  });
+});
+
+describe("todayTasks", () => {
+  const item = (key: string, minutes: number, done: boolean) => ({ key, kind: "grammar" as const, ref: "x", title: `t-${key}`, minutes, required: true, done, href: `/h/${key}` });
+  it("counts what is left of the step and points at the first unfinished item", () => {
+    const tasks = todayTasks({ day: 7, items: [item("a", 12, true), item("b", 20, false), item("c", 10, false)] });
+    expect(tasks).toEqual({ step: 7, done: 1, total: 3, left: 2, minutesLeft: 30, next: { title: "t-b", href: "/h/b" } });
+  });
+  it("has no next item once the step is done", () => {
+    expect(todayTasks({ day: 7, items: [item("a", 12, true)] })).toMatchObject({ left: 0, minutesLeft: 0, next: null });
   });
 });

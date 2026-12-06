@@ -158,6 +158,22 @@ export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: stri
   };
 }
 
+/** The one "today" the whole app shows (Today, Overview, top bar, notifications): the unfinished work of the current step. */
+export type TodayTasks = { step: number; done: number; total: number; left: number; minutesLeft: number; next: { title: string; href: string | null } | null };
+
+export function todayTasks(plan: Pick<TodayPlan, "day" | "items">): TodayTasks {
+  const left = plan.items.filter((item) => !item.done);
+  const next = left[0] ?? null;
+  return {
+    step: plan.day,
+    done: plan.items.length - left.length,
+    total: plan.items.length,
+    left: left.length,
+    minutesLeft: left.reduce((sum, item) => sum + item.minutes, 0),
+    next: next && { title: next.title, href: next.href },
+  };
+}
+
 export type RoadDayState = "done" | "current" | "locked" | "skipped";
 export type RoadWeek = {
   week: number;

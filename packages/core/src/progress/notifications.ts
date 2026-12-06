@@ -1,7 +1,7 @@
 // F9: notifications. Today's reminders are built from live data each time (they change during the day);
 // finished work comes from `xp_events`; badges and other server notes are rows of `notifications`.
 import { readProfile } from "../profile/repo";
-import { readRoad } from "../road/service";
+import { readTodayTasks } from "../road/days-service";
 import type { UserContext } from "../user-context";
 import { getProgressSummary } from "./service";
 import { dayNumber, localDay } from "./streak";
@@ -29,7 +29,7 @@ export type NotificationsView = { today: string; items: NotificationItem[] };
 export type NotificationsInput = {
   today: string;
   timezone: string;
-  /** Unfinished items of the current road step, or null without a road. */
+  /** Unfinished items of the current road step (Today), or null when it cannot be read. */
   stepLeft: { count: number; minutes: number; step: number } | null;
   due: number;
   streak: number;
@@ -92,14 +92,11 @@ async function countDue({ db }: UserContext): Promise<number> {
   return count ?? 0;
 }
 
-/** Current road step left to do; a learner without a road yet simply gets no such reminder. */
+/** What is left of today's step (same source as the Today screen); a failed read only hides this reminder. */
 async function stepLeft(ctx: UserContext): Promise<NotificationsInput["stepLeft"]> {
   try {
-    const road = await readRoad(ctx);
-    const step = road.current.steps.find((s) => s.state === "current");
-    if (!step) return null;
-    const left = step.items.filter((i) => !i.done);
-    return { count: left.length, minutes: left.reduce((sum, i) => sum + i.minutes, 0), step: step.no };
+    const tasks = await readTodayTasks(ctx);
+    return { count: tasks.left, minutes: tasks.minutesLeft, step: tasks.step };
   } catch {
     return null;
   }
