@@ -231,7 +231,7 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
         : unit.mastered
           ? t(locale, "exam.unitMastered")
           : fill(t(locale, unit.state === "past" ? "map.unitPast" : "map.unitProgress"), { x: unit.done, y: unit.total });
-  const band = today.band != null ? today.band.toFixed(1) : "—";
+  const band = today.band != null ? today.band.toFixed(1) : null;
 
   return (
     <div className="road" ref={rootRef} data-testid="day-map">
@@ -240,9 +240,21 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
         <div className="rtop-in">
           <span className="rband" title={t(locale, "map.bandTitle")}>
             <Target className="size-4" aria-hidden />
-            <b>{band}</b>
-            <span className="arr">→</span>
-            7.0
+            {band ? (
+              <>
+                <b>{band}</b>
+                <span className="arr">→</span>
+                7.0
+              </>
+            ) : (
+              <>
+                <b>{t(locale, "band.none")}</b>
+                <span className="arr">·</span>
+                <Link href="/ielts/diagnostic" className="underline">
+                  {t(locale, "band.doSurvey")}
+                </Link>
+              </>
+            )}
           </span>
           <span className="rms">
             <span className="rms-t">{fill(t(locale, "map.milestoneLine"), { m: curMs.m, u: map.currentUnit, n: curMs.unit })}</span>
@@ -406,7 +418,18 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
               <div>
                 <small>{t(locale, "map.band")}</small>
                 <b className="rbig">
-                  {band} <span>→ 7.0</span>
+                  {band ? (
+                    <>
+                      {band} <span>→ 7.0</span>
+                    </>
+                  ) : (
+                    <>
+                      {t(locale, "band.none")} <span>·</span>{" "}
+                      <Link href="/ielts/diagnostic" className="text-base underline">
+                        {t(locale, "band.doSurvey")}
+                      </Link>
+                    </>
+                  )}
                 </b>
               </div>
               <span className="rtro-s">

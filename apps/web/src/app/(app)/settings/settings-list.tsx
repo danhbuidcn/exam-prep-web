@@ -167,7 +167,7 @@ export function SettingsList({
   const ielts = (
     <ListGroup key="ielts" label={tr("settingsIelts")}>
       {pickRow("target_overall", TargetIcon, tr("bandOverall"))}
-      {editRow("skills", LayersIcon, tr("bandSkills"), SKILLS.map(([f]) => bandValue(saved[f]) || "—").join(" · "))}
+      {editRow("skills", LayersIcon, tr("bandSkills"), SKILLS.some(([f]) => saved[f]) ? SKILLS.map(([f]) => bandValue(saved[f]) || "—").join(" · ") : tr("notSet"))}
       {pickRow("ielts_module", BookOpenIcon, tr("ieltsModule"))}
       {editRow("exam_date", CalendarIcon, tr("ieltsExamDate"), date(saved.exam_date))}
     </ListGroup>

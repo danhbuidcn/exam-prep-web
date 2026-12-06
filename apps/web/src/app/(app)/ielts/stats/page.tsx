@@ -77,12 +77,11 @@ function ActivityBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 function BandBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const gap = Math.max(0, s.bands.target - s.bands.overall);
   return (
-    <Block icon={Trophy} title={t(locale, "stats.currentBand")} testId="stats-band">
+    <Block icon={Trophy} title={t(locale, s.bands.estimated ? "stats.selfBand" : "stats.currentBand")} testId="stats-band">
       <p className="flex items-baseline gap-2">
         <span className="text-3xl font-semibold">{band(s.bands.overall)}</span>
         <span className="text-sm text-muted-foreground">
           → {band(s.bands.target)}
-          {s.bands.estimated && ` · ${t(locale, "plan.estimated")}`}
         </span>
       </p>
       <p className="text-sm font-medium">{gap > 0 ? fill(t(locale, "stats.toTarget"), { n: gap.toFixed(1) }) : t(locale, "stats.targetReached")}</p>

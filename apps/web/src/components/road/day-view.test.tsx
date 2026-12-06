@@ -18,7 +18,7 @@ const plan = (over: Partial<TodayView> = {}): TodayView => ({
 describe("TodayScreen", () => {
   it("shows the day, its items and one start button to the next item", () => {
     render(<TodayScreen plan={plan()} locale="vi" />);
-    expect(screen.getByTestId("day-eyebrow").textContent).toContain("Ngày 37 / 364");
+    expect(screen.getByTestId("day-eyebrow").textContent).toContain("Bước 37 / 364");
     expect(screen.getAllByTestId("day-item")).toHaveLength(3);
     const go = screen.getByTestId("day-go");
     expect(go.textContent).toBe("Bắt đầu");
@@ -56,7 +56,7 @@ describe("TodayScreen", () => {
 
   it("explains the start day and the missing survey", () => {
     const { rerender } = render(<TodayScreen plan={plan({ startDay: 202, band: 5.5 })} locale="vi" />);
-    expect(screen.getByTestId("day-why").textContent).toContain("ngày 202");
+    expect(screen.getByTestId("day-why").textContent).toContain("bước 202");
     rerender(<TodayScreen plan={plan({ surveyed: false })} locale="vi" />);
     expect(screen.getByTestId("day-why").textContent).toContain("Chưa có khảo sát");
   });
@@ -70,7 +70,7 @@ describe("TodayScreen", () => {
     const tiers = side.querySelectorAll("[data-state]");
     expect(tiers).toHaveLength(4);
     expect([...tiers].map((el) => el.getAttribute("data-state"))).toEqual(["past", "now", "later", "later"]);
-    expect(side.textContent).toContain("Ngày 100");
+    expect(side.textContent).toContain("Bước 100");
   });
 
   it("has the Hôm nay / Lộ trình tabs: Today is a shortcut, the road is the map", () => {

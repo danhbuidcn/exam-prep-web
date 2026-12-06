@@ -44,13 +44,13 @@ describe("DayMap", () => {
     render(<DayMap map={map()} today={today()} locale="vi" />);
     expect(document.querySelectorAll(".road-un")).toHaveLength(10);
     expect(document.querySelectorAll(".road-un.lit")).toHaveLength(1);
-    expect(screen.getByTestId("day-37").getAttribute("aria-label")).toBe("Ngày 37 · Bài 37: 3 mục · ngày hôm nay, 1/3 mục, bấm để xem mục");
+    expect(screen.getByTestId("day-37").getAttribute("aria-label")).toBe("Bước 37 · Bài 37: 3 mục · bước hôm nay, 1/3 mục, bấm để xem mục");
     expect(screen.getByTestId("day-38").getAttribute("aria-label")).toContain("đang khoá");
     expect(screen.getByText("Kiểm tra chặng")).toBeTruthy();
     expect(screen.getByText("Ôn tập")).toBeTruthy();
     expect(screen.getByText("Tiếp tục")).toBeTruthy();
     expect(screen.getByTestId("unit-banner").textContent).toContain("Chặng 4");
-    expect(screen.getByTestId("unit-banner").textContent).toContain("6/10 ngày");
+    expect(screen.getByTestId("unit-banner").textContent).toContain("6/10 bước");
   });
 
   it("has the top bar (band, milestone, streak, Today link) and the right column with the Today shortcut", () => {
@@ -60,20 +60,20 @@ describe("DayMap", () => {
     expect(screen.getByTestId("map-streak").textContent).toBe("6");
     expect(screen.getByTestId("map-today-link").getAttribute("href")).toBe("/ielts/plan/today");
     // The right column shows the card of the current day and starts the same item the Today screen would.
-    expect(screen.getByTestId("map-card").textContent).toContain("Ngày 37 · Bài 37");
+    expect(screen.getByTestId("map-card").textContent).toContain("Bước 37 · Bài 37");
     expect(screen.getByTestId("map-today-go").getAttribute("href")).toContain("node=d37i2");
     expect(screen.getByTestId("map-today-go").textContent).toBe("Làm tiếp");
-    expect(screen.getByTestId("map-side").textContent).toContain("Kiểm tra mốc ở ngày 141");
+    expect(screen.getByTestId("map-side").textContent).toContain("Kiểm tra mốc ở bước 141");
   });
 
   it("a locked node only shakes and toasts; a done node opens its card under the node", () => {
     render(<DayMap map={map()} today={today()} locale="vi" />);
     fireEvent.click(screen.getByTestId("day-38"));
-    expect(toastMock).toHaveBeenCalledWith("Xong Ngày 37 để mở", { description: "Còn 2 mục hôm nay" });
+    expect(toastMock).toHaveBeenCalledWith("Xong Bước 37 để mở", { description: "Còn 2 mục hôm nay" });
     expect(document.querySelector(".upop")).toBeNull();
     fireEvent.click(screen.getByTestId("day-36"));
     const pop = document.querySelector(".upop")!;
-    expect(pop.textContent).toContain("Ngày 36 · Bài 36");
+    expect(pop.textContent).toContain("Bước 36 · Bài 36");
     expect(pop.textContent).toContain("Đã xong 3/3 mục");
     expect(pop.querySelectorAll("a")).toHaveLength(0);
     fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
@@ -100,7 +100,7 @@ describe("DayMap", () => {
     expect(screen.getByTestId("unit-banner").textContent).toContain("Chặng 3");
     expect(screen.getByTestId("unit-banner").textContent).toContain("đã xong");
     // The right column still follows the current day while another unit is shown.
-    expect(screen.getByTestId("map-card").textContent).toContain("Ngày 37");
+    expect(screen.getByTestId("map-card").textContent).toContain("Bước 37");
     fireEvent.click(screen.getByRole("button", { name: "Chặng sau" }));
     expect(actions.loadRoadMapUnitAction).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("day-37")).toBeTruthy();
@@ -111,7 +111,7 @@ describe("DayMap", () => {
     render(<DayMap map={map()} today={today()} locale="vi" />);
     fireEvent.click(screen.getByRole("button", { name: /Xem trước chặng 5/ }));
     await waitFor(() => expect(screen.getByTestId("day-41")).toBeTruthy());
-    expect(screen.getByTestId("unit-banner").textContent).toContain("Chưa mở · 10 ngày");
+    expect(screen.getByTestId("unit-banner").textContent).toContain("Chưa mở · 10 bước");
     expect(document.querySelectorAll(".road-un.st-locked")).toHaveLength(10);
   });
 
@@ -119,7 +119,7 @@ describe("DayMap", () => {
     sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify({ day: 37, key: "d37i1", allDone: false }));
     render(<DayMap map={map()} today={today()} locale="vi" />);
     await act(async () => {});
-    expect(toastMock).toHaveBeenCalledWith("Xong: Mục 1 của ngày 37", { description: "Ngày 37 · 1/3 mục" });
+    expect(toastMock).toHaveBeenCalledWith("Xong: Mục 1 của ngày 37", { description: "Bước 37 · 1/3 mục" });
     expect(screen.getByTestId("day-37").className).toContain("just");
     expect(sessionStorage.getItem(ROAD_DAY_JUST_KEY)).toBeNull();
   });

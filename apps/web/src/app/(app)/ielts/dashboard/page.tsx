@@ -60,7 +60,7 @@ function Greeting({ header, streak, metToday, locale }: { header: DashboardHeade
           <p className="mt-1 text-lg font-semibold" data-testid="band-pair">
             {band(header.predicted)} → {band(header.target)}
           </p>
-          {header.estimated && <p className="text-xs text-muted-foreground">{t(locale, "plan.estimated")}</p>}
+          {header.estimated && <p className="text-xs text-muted-foreground">{t(locale, "band.selfDeclared")}</p>}
         </div>
       </div>
     </section>
