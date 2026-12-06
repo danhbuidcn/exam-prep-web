@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildCurriculum } from "./build.mjs";
 import { basesOf, checkRef, loadSources } from "./sources.mjs";
-import { validate } from "./validate.mjs";
+import { MAX_LESSON_MINUTES, MIN_SKILL_SHARE, skillShares, validate } from "./validate.mjs";
 
 const src = loadSources();
 const built = buildCurriculum(src);
@@ -95,4 +95,19 @@ test("word bases come from one prefix or suffix", () => {
   assert.deepEqual(basesOf("happily", known), ["happy"]);
   assert.deepEqual(basesOf("untidy", known), ["tidy"]);
   assert.deepEqual(basesOf("table", known), []);
+});
+
+test("Listening and Speaking each take at least a quarter of all minutes", () => {
+  const shares = skillShares(built);
+  assert.ok(shares.listening >= MIN_SKILL_SHARE && shares.speaking >= MIN_SKILL_SHARE, JSON.stringify(shares));
+  const c = copy();
+  for (const d of c.days) for (const i of d.items) if (i.kind === "shadowing" || i.kind === "dictation") i.kind = "mistake_log";
+  assert.ok(errorsOf(c).some((e) => e.startsWith("listening is")));
+});
+
+test("a card lesson over its minute cap is an error", () => {
+  const c = copy();
+  const item = c.days.flatMap((d) => d.items).find((i) => i.kind === "grammar");
+  item.minutes = MAX_LESSON_MINUTES + 8;
+  assert.ok(errorsOf(c).some((e) => e.includes(`grammar takes ${item.minutes} minutes`)));
 });

@@ -170,7 +170,7 @@ export function buildCurriculum(src = loadSources()) {
     return { kind: "writing_task2", ref, minutes: 40, title_vi: `Viết Task 2: bài ${TASK2_VI[w.task2] ?? w.task2}, chủ đề ${TOPIC_VI[w.topic] ?? w.topic}`, goal_vi: "Viết 250 từ trong 40 phút, AI chấm band theo 4 tiêu chí." };
   };
   const qtypeLesson = (skill, type) => ({
-    kind: "question_type_lesson", ref: `qtype:${skill}/${type}`, minutes: 20,
+    kind: "question_type_lesson", ref: `qtype:${skill}/${type}`, minutes: 12,
     title_vi: `Học dạng bài: ${SKILL_VI[skill]} · ${QUESTION_TYPES[type].name_vi}`,
     goal_vi: `Biết luật, mẹo và làm thử 5 câu dạng ${QUESTION_TYPES[type].name_vi.toLowerCase()}.`,
   });
@@ -199,8 +199,8 @@ export function buildCurriculum(src = loadSources()) {
     const ref = pick(task2);
     return { kind: "writing_rewrite", ref, minutes: 15, title_vi: "Viết lại bài Task 2 đã viết", goal_vi: "Sửa bài cũ theo nhận xét, viết lại các câu yếu nhất." };
   };
-  /** New word groups (filled by assignVocab); 1 group = 12 minutes with its review, 10 on a Task 2 day; 2 groups = 15. */
-  const vocab = (count, minutes = count === 1 ? 12 : 15) => ({ kind: "vocab_new", ref: [], count, minutes });
+  /** New word groups (filled by assignVocab); 1 group = 12 minutes with its review, 10 on a Task 2 day; 2 groups = 16. */
+  const vocab = (count, minutes = count === 1 ? 12 : 16) => ({ kind: "vocab_new", ref: [], count, minutes });
 
   // ---- Days ----
   const units = [];
@@ -216,12 +216,18 @@ export function buildCurriculum(src = loadSources()) {
       if (unit === 1) pronQueue = pronIn([0, 1, 2, 3]);
       focus_vi = "Phát âm, ngữ pháp A1–A2, từ cơ bản";
       grammarRefs = PRE_GRAMMAR.slice((unit - 1) * 7, unit * 7);
-      for (let s = 1; s <= 8; s++) {
-        const third = s <= 7 ? grammarItem(grammarRefs[s - 1], 20) : gradedItem(unit % 2 ? "listening" : "reading", unit <= 2 ? "A1" : "A2");
-        steps.push([pronItem(pronQueue.shift()), third, vocab(1)]);
-      }
-      steps.push([{ kind: "vocab_review", ref: "unit", minutes: 15 }, { kind: "grammar_check", ref: grammarRefs, minutes: 15 }, dictationItem(15)]);
-      steps.push([{ kind: "foundation_check", minutes: 35 }, speakingItem(1, 10)]);
+      steps.push(
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[0], 12), dictationItem(16)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[1], 12), vocab(2)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[2], 12), shadowingItem(16)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[3], 12), vocab(2)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[4], 12), vocab(2)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[5], 12), dictationItem(16)],
+        [pronItem(pronQueue.shift()), grammarItem(grammarRefs[6], 12), shadowingItem(16)],
+        [pronItem(pronQueue.shift()), gradedItem("listening", unit <= 2 ? "A1" : "A2"), speakingItem(1, 12)],
+        [vocab(2), { kind: "grammar_check", ref: grammarRefs, minutes: 15 }, dictationItem(15)],
+        [{ kind: "foundation_check", minutes: 35 }, speakingItem(1, 10)],
+      );
     } else if (tier === "foundation") {
       if (unit === 5) pronQueue = pronIn([4, 5, 6, 7]);
       const g = FOUNDATION_GRAMMAR[unit - 5];
@@ -230,16 +236,16 @@ export function buildCurriculum(src = loadSources()) {
       const level = unit <= 9 ? "A2" : "B1";
       const pronOrShadow = () => (pronQueue.length ? pronItem(pronQueue.shift()) : shadowingItem(12));
       steps.push(
-        [grammarItem(g.refs[0], 20), vocab(2), pronOrShadow()],
-        [gradedItem("listening", level), vocab(2), speakingItem(1, 10)],
-        [grammarItem(g.refs[1], 20), vocab(2), pronOrShadow()],
-        [writingShort(unit, g.refs[0], topic.name_vi), vocab(2), dictationItem(12)],
-        [grammarItem(g.refs[2], 20), vocab(2), pronOrShadow()],
-        [gradedItem("reading", level), vocab(2), speakingItem(1, 10)],
-        [grammarItem(g.refs[3], 20), vocab(2), pronOrShadow()],
+        [grammarItem(g.refs[0], 12), vocab(2), pronOrShadow()],
+        [gradedItem("listening", level), speakingItem(1, 12), vocab(1)],
+        [grammarItem(g.refs[1], 12), dictationItem(16), pronOrShadow()],
+        [writingShort(unit, g.refs[0], topic.name_vi), vocab(2), shadowingItem(12)],
+        [grammarItem(g.refs[2], 12), vocab(2), shadowingItem(12)],
+        [gradedItem("reading", level), dictationItem(16), shadowingItem(12)],
+        [grammarItem(g.refs[3], 12), shadowingItem(16), pronOrShadow()],
         [writingShort(unit, g.refs[2], topic.name_vi), vocab(2), dictationItem(12)],
-        [{ kind: "grammar_check", ref: g.refs, minutes: 15 }, { kind: "vocab_review", ref: "unit", minutes: 15 }, shadowingItem(15)],
-        [{ kind: "foundation_check", minutes: 35 }, { kind: "vocab_review", ref: "previous", minutes: 10 }],
+        [{ kind: "grammar_check", ref: g.refs, minutes: 15 }, vocab(2), shadowingItem(15)],
+        [{ kind: "foundation_check", minutes: 35 }, vocab(1, 10)],
       );
     } else if (tier === "format") {
       const f = FORMAT_UNITS[unit - 15];
@@ -249,32 +255,32 @@ export function buildCurriculum(src = loadSources()) {
       focus_vi = `${SKILL_VI[f.skill]} · ${QUESTION_TYPES[f.types[0]].name_vi}`;
       grammarRefs = [FORMAT_GRAMMAR[gi % FORMAT_GRAMMAR.length], FORMAT_GRAMMAR[(gi + 1) % FORMAT_GRAMMAR.length]];
       const otherPractice = learnedOther.length ? practiceItem(other, learnedOther) : sectionItem(other, false);
-      const listenExtra = () => (unit <= 20 ? dictationItem(10) : shadowingItem(10, pick(sections("listening"))));
+      const listenExtra = () => (unit <= 20 ? dictationItem(12) : shadowingItem(12, pick(sections("listening"))));
       steps.push(
-        [qtypeLesson(f.skill, f.types[0]), vocab(2), speakingItem(1, 10)],
+        [qtypeLesson(f.skill, f.types[0]), speakingItem(1, 12), shadowingItem(16)],
         [practiceItem(f.skill, f.types), vocab(2), grammarItem(grammarRefs[0], 12)],
-        [task1Item(), vocab(2), speakingItem(2, 10)],
-        [practiceItem(f.skill, f.types), vocab(2), listenExtra()],
+        [task1Item(), speakingItem(2, 12), listenExtra()],
+        [practiceItem(f.skill, f.types), speakingItem(1, 12), listenExtra()],
         [task2Item(), vocab(1, 10)],
-        [otherPractice, vocab(2), speakingItem(3, 10)],
-        [practiceItem(f.skill, f.types), vocab(2), grammarItem(grammarRefs[1], 12)],
-        [speakingItem(2, 15), vocab(2), practiceItem(f.skill, f.types)],
-        [sectionItem(other, false), { kind: "vocab_review", ref: "unit", minutes: 15 }, mistakeItem(10)],
-        [{ kind: "weekly_check", minutes: 40 }, { kind: "vocab_review", ref: "previous", minutes: 10 }],
+        [otherPractice, vocab(2), speakingItem(3, 12)],
+        [practiceItem(f.skill, f.types), shadowingItem(12, pick(sections("listening"))), grammarItem(grammarRefs[1], 12)],
+        [speakingItem(2, 15), practiceItem(f.skill, f.types), shadowingItem(12)],
+        [sectionItem(other, false), vocab(2), mistakeItem(10)],
+        [{ kind: "weekly_check", minutes: 40 }, vocab(1, 10)],
       );
     } else {
       focus_vi = "Đề tính giờ, dồn Viết và Nói, nhật ký lỗi";
       grammarRefs = [PRECISION_GRAMMAR[(unit - 27) % PRECISION_GRAMMAR.length]];
       steps.push(
+        [task2Item(), speakingItem(1, 10)],
+        [sectionItem("reading", true), shadowingItem(12, pick(sections("listening"))), speakingItem(1, 12)],
+        [sectionItem("listening", true), speakingItem(2, 12), shadowingItem(12)],
+        [speakingItem(2, 15), grammarItem(grammarRefs[0], 12), dictationItem(16)],
         [task2Item(), vocab(1, 10)],
-        [sectionItem("reading", true), vocab(2), speakingItem(1, 10)],
-        [sectionItem("listening", true), vocab(2), shadowingItem(10, pick(sections("listening")))],
-        [speakingItem(2, 15), grammarItem(grammarRefs[0], 15), vocab(2)],
-        [task2Item(), vocab(1, 10)],
-        [sectionItem("reading", true), vocab(2), mistakeItem(10, "reading")],
-        [task1Item(), vocab(2), speakingItem(3, 10)],
-        [sectionItem("listening", true), vocab(2), mistakeItem(10, "listening")],
-        [mistakeItem(15), { kind: "vocab_review", ref: "unit", minutes: 15 }, rewriteItem()],
+        [sectionItem("reading", true), mistakeItem(10, "reading"), speakingItem(3, 12)],
+        [task1Item(), speakingItem(3, 12), shadowingItem(12, pick(sections("listening")))],
+        [sectionItem("listening", true), mistakeItem(10, "listening"), shadowingItem(12)],
+        [mistakeItem(15), vocab(2), rewriteItem()],
         [{ kind: "weekly_check", minutes: 45 }],
       );
     }

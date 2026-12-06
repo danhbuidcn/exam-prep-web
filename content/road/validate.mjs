@@ -27,6 +27,26 @@ export const SKILLS_FROM_TIER = ["format", "precision"];
 /** Each of the 4 skills appears at least this often in every unit from the Format tier on. */
 export const MIN_SKILL_ITEMS = 2;
 
+/** Listening and Speaking each get at least this share of all road minutes (wip/2026-12-03-micro-lessons.md). */
+export const MIN_SKILL_SHARE = 25;
+/** Card lessons (grammar, pronunciation, question-type lessons): ≤ 12 minutes = ≤ 10 minutes of cards + the recap. */
+export const LESSON_KINDS = ["grammar", "pronunciation", "question_type_lesson"];
+export const MAX_LESSON_MINUTES = 12;
+/** Skills a kind trains for the share count: shadowing is listening and speaking, pronunciation is speaking. */
+export const shareSkillsOf = (item) => {
+  if (item.kind === "shadowing") return ["listening", "speaking"];
+  if (item.kind === "pronunciation") return ["speaking"];
+  const skill = skillOf(item);
+  return skill === "listening" || skill === "speaking" ? [skill] : [];
+};
+/** Percent of all road minutes that train `listening` and `speaking`. */
+export function skillShares(c) {
+  const total = c.days.reduce((n, d) => n + d.items.reduce((m, i) => m + i.minutes, 0), 0);
+  const minutes = { listening: 0, speaking: 0 };
+  for (const d of c.days) for (const i of d.items) for (const skill of shareSkillsOf(i)) minutes[skill] += i.minutes;
+  return { listening: (100 * minutes.listening) / total, speaking: (100 * minutes.speaking) / total };
+}
+
 const refsOf = (item) => [...[item.ref].flat(), ...(item.review ?? [])];
 export const skillOf = (item) => SKILL_OF_KIND[item.kind] ?? (item.kind === "question_type_lesson" ? item.ref.split(":")[1].split("/")[0] : null);
 
@@ -66,6 +86,7 @@ export function validate(c, src) {
     for (const item of d.items) {
       if (!KIND_REFS[item.kind]) { errors.push(`${at}: unknown kind ${item.kind}`); continue; }
       if (!item.title_vi) errors.push(`${at}: ${item.kind} has no title_vi`);
+      if (LESSON_KINDS.includes(item.kind) && item.minutes > MAX_LESSON_MINUTES) errors.push(`${at}: ${item.kind} takes ${item.minutes} minutes (≤ ${MAX_LESSON_MINUTES})`);
       const refs = refsOf(item);
       if (!refs.length) errors.push(`${at}: ${item.kind} has no ref`);
       for (const ref of refs) {
@@ -107,6 +128,9 @@ export function validate(c, src) {
     skillsByUnit[u.unit] = counts;
     for (const [skill, n] of Object.entries(counts)) if (n < MIN_SKILL_ITEMS) errors.push(`unit ${u.unit}: ${skill} appears ${n} times (≥ ${MIN_SKILL_ITEMS})`);
   }
+
+  // Listening and Speaking each take at least a quarter of all minutes.
+  for (const [skill, share] of Object.entries(skillShares(c))) if (share < MIN_SKILL_SHARE) errors.push(`${skill} is ${share.toFixed(1)}% of all minutes (≥ ${MIN_SKILL_SHARE}%)`);
 
   // Content gaps: refs the app can open but whose content is still missing or reused.
   const grammarPlanned = [...usage.keys()].filter((r) => r.startsWith("grammar:") && !r.includes("#") && !src.grammar.get(r.slice(8)).lessons.length);
