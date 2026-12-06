@@ -19,12 +19,12 @@ Trạng thái: ⏳ trong hàng đợi
 - Kiểm ở 390 / 768 / 1440 px × sáng / tối; không tràn chữ, không vỡ khung, không lỗi console.
 
 ### Plan
-- [ ] Mockup màn học dạng thẻ (lý thuyết, câu hỏi, nghe, nói, tổng kết) + ảnh.
-- [ ] Script chia lại curriculum + validate (tỉ lệ kỹ năng, phút/mục ≤ 10) — in bảng tỉ lệ trước/sau vào Kết quả.
-- [ ] Viết lại nội dung giải thích theo thẻ (ngữ pháp, dạng đề, mẹo) — có kiểm nội dung tự động (không rỗng, có ví dụ).
-- [ ] Code màn học dạng thẻ theo mockup + e2e.
-- [ ] Ghi Kết quả.
+- [x] Mockup màn học dạng thẻ (lý thuyết, câu hỏi, nghe, nói, tổng kết) + ảnh. → [cards.md](../docs/specs/design/screens/cards.md), demo `#/ielts/cards/<n>`, ảnh `docs/specs/design/screenshots/cards-*` (390/768/1440/1920 × sáng/tối).
+- [x] Script chia lại curriculum + validate (tỉ lệ kỹ năng, phút/mục ≤ 10) — in bảng tỉ lệ trước/sau vào Kết quả.
+- [x] Viết lại nội dung giải thích theo thẻ (ngữ pháp, dạng đề, mẹo) — có kiểm nội dung tự động (không rỗng, có ví dụ).
+- [x] Code màn học dạng thẻ theo mockup + e2e.
+- [x] Ghi Kết quả.
 
 ### Kết quả
 
-- (chưa có)
+(xem bảng ở dưới; chi tiết quyết định trong `docs/decisions.md` dòng 2026-12-06 Q36)
