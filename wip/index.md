@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-07 | Màn học: căn đều, Ctrl nghe lại + tốc độ, nhập lại khi sai, giữ trạng thái (Q36c) | ⏳ trong hàng đợi | [lesson-screens](2026-12-07-lesson-screens.md) |
 | 2026-12-07 | Rà lại UI/UX một lượt + sửa góp ý owner trên PROD (Q36b) | ⏳ trong hàng đợi | [ui-ux-pass](2026-12-07-ui-ux-pass.md) |
 | 2026-12-06 | Cấu trúc gọn: 1 Hôm nay, 4 tab, gộp bản đồ Phát âm + 6 lỗi còn mở (Q35b) | ✅ xong · đã deploy PROD | [simple-structure](2026-12-06-simple-structure.md) |
 | 2026-12-04 | Sửa lỗi giao diện từ đợt điều tra (48 lỗi, 10 nhóm) | ✅ xong · release v0.2.0 | [ui-bug-fixes](2026-12-04-ui-bug-fixes.md) |
