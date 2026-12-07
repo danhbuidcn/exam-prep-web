@@ -1,0 +1,1089 @@
+{
+  "id": "a878b9f2-6def-49ee-9f7c-6f6e44f05efb",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 8,
+  "title": "Reading Academic mẫu B · Test 8",
+  "kind": "full",
+  "topics": [
+    "Ngôn ngữ & Văn hoá",
+    "Dinh dưỡng",
+    "Thiên văn học"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "When a language falls silent",
+        "topic": "Ngôn ngữ & Văn hoá",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "There are currently around seven thousand languages in the world, but they are very unevenly distributed. Fewer than two hundred of them are spoken by more than a million people, while about half have fewer than ten thousand speakers. Linguists estimate that, unless current trends change, between a third and a half of all languages may fall out of use by the end of this century, and in some regions a language is lost on average every few weeks."
+          },
+          {
+            "label": "B",
+            "text": "Languages seldom disappear because of a single event. More often, the process is gradual and follows a recognisable pattern. Parents begin using a dominant language, often the language of school and employment, with their children, who learn the older language only partially. The next generation hears it rarely and speaks it not at all. Within three generations, a community that was fully fluent may retain only a few elderly speakers."
+          },
+          {
+            "label": "C",
+            "text": "Economic pressure is the most common cause. Speakers who migrate to cities in search of work find that the minority language has no value in offices and shops, and parents come to see it as a handicap for their children. Government policy has sometimes added to the pressure: in several countries during the twentieth century, children were punished for speaking their home language at school, and a sense of shame still surrounds the language in some families."
+          },
+          {
+            "label": "D",
+            "text": "Why should the loss matter? One argument concerns knowledge. Many small languages contain detailed vocabulary for local plants, animals and weather, which reflects generations of observation. When the language disappears, this information may be lost with it, unless it has been written down. A second argument concerns identity: for many communities a language carries songs, stories and humour that are difficult to translate and that bind people together."
+          },
+          {
+            "label": "E",
+            "text": "Some sceptics reply that language loss is a natural process that has occurred throughout history, and that a world with fewer languages would communicate more easily. Linguists answer that the present rate is far higher than in earlier periods, and that nothing prevents people from speaking two languages. Indeed, research on bilingual children suggests that they may find it easier to switch attention between tasks, so there is no evidence that keeping a heritage language holds a child back."
+          },
+          {
+            "label": "F",
+            "text": "Revival efforts show that decline is not always irreversible. In New Zealand, immersion nurseries run by community members have helped to raise the number of young speakers, and in Wales the language is now taught to all school pupils. Technology also helps: recording projects, mobile keyboards and dictionary applications allow small communities to create material for their own use. Even so, specialists warn that revival needs time, funding and, above all, the commitment of families to speak the language at home."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b8-g1",
+            "sortOrder": 1,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b8-q1",
+                "number": 1,
+                "prompt": "Most of the world's languages have more than a million speakers.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn A: chưa đến hai trăm ngôn ngữ có hơn một triệu người nói, nên đa số không phải vậy.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 106,
+                  "end": 177,
+                  "text": "Fewer than two hundred of them are spoken by more than a million people"
+                },
+                "keywords": [
+                  "million"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q2",
+                "number": 2,
+                "prompt": "Languages usually disappear because of one sudden event.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn B: ngôn ngữ hiếm khi biến mất vì một sự kiện duy nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 450,
+                  "end": 502,
+                  "text": "Languages seldom disappear because of a single event"
+                },
+                "keywords": [
+                  "sudden",
+                  "single event"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "one sudden event",
+                    "passage": "a single event"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q3",
+                "number": 3,
+                "prompt": "Economic pressure is the main reason why minority languages are abandoned.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn C: áp lực kinh tế là nguyên nhân phổ biến nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 890,
+                  "end": 932,
+                  "text": "Economic pressure is the most common cause"
+                },
+                "keywords": [
+                  "economic"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "the main reason",
+                    "passage": "the most common cause"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q4",
+                "number": 4,
+                "prompt": "It was wrong for governments to punish children for speaking their home language.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn C chỉ nêu sự việc; tác giả không đưa ra nhận định đúng hay sai.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1217,
+                  "end": 1282,
+                  "text": "children were punished for speaking their home language at school"
+                },
+                "keywords": [
+                  "punish"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q5",
+                "number": 5,
+                "prompt": "Bilingual children are held back in their learning.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn E: không có bằng chứng cho thấy giữ tiếng mẹ đẻ gây cản trở cho trẻ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2244,
+                  "end": 2307,
+                  "text": "no evidence that keeping a heritage language holds a child back"
+                },
+                "keywords": [
+                  "bilingual"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q6",
+                "number": 6,
+                "prompt": "The revival of a language depends greatly on families speaking it at home.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn F: điều quan trọng nhất là sự cam kết của các gia đình dùng ngôn ngữ ở nhà.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2771,
+                  "end": 2827,
+                  "text": "the commitment of families to speak the language at home"
+                },
+                "keywords": [
+                  "families"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g2",
+            "sortOrder": 2,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b8-q7",
+                "number": 7,
+                "prompt": "Number of languages in the world: about ___",
+                "answers": [
+                  "seven thousand",
+                  "7,000",
+                  "7000"
+                ],
+                "explanation": "Đoạn A: khoảng bảy nghìn ngôn ngữ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 20,
+                  "end": 64,
+                  "text": "around seven thousand languages in the world"
+                },
+                "keywords": [
+                  "number"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q8",
+                "number": 8,
+                "prompt": "About half have fewer than ___ speakers",
+                "answers": [
+                  "ten thousand",
+                  "10,000",
+                  "10000"
+                ],
+                "explanation": "Đoạn A: khoảng một nửa có chưa đến mười nghìn người nói.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 201,
+                  "end": 233,
+                  "text": "fewer than ten thousand speakers"
+                },
+                "keywords": [
+                  "half"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q9",
+                "number": 9,
+                "prompt": "Parents use the language of ___ and employment with their children",
+                "answers": [
+                  "school"
+                ],
+                "explanation": "Đoạn B: cha mẹ dùng ngôn ngữ của trường học và việc làm với con.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 622,
+                  "end": 659,
+                  "text": "the language of school and employment"
+                },
+                "keywords": [
+                  "parents"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q10",
+                "number": 10,
+                "prompt": "A fluent community may keep only a few elderly speakers within ___ generations",
+                "answers": [
+                  "three",
+                  "3"
+                ],
+                "explanation": "Đoạn B: trong vòng ba thế hệ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 789,
+                  "end": 813,
+                  "text": "Within three generations"
+                },
+                "keywords": [
+                  "generations"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q11",
+                "number": 11,
+                "prompt": "Migrants find the minority language has no value in ___ and shops",
+                "answers": [
+                  "offices"
+                ],
+                "explanation": "Đoạn C: ngôn ngữ thiểu số không có giá trị ở văn phòng và cửa hàng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1019,
+                  "end": 1048,
+                  "text": "no value in offices and shops"
+                },
+                "keywords": [
+                  "migrate"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q12",
+                "number": 12,
+                "prompt": "Small languages have detailed words for plants, animals and ___",
+                "answers": [
+                  "weather"
+                ],
+                "explanation": "Đoạn D: từ vựng chi tiết về thực vật, động vật và thời tiết.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1467,
+                  "end": 1500,
+                  "text": "local plants, animals and weather"
+                },
+                "keywords": [
+                  "vocabulary"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q13",
+                "number": 13,
+                "prompt": "In New Zealand, immersion ___ have helped to raise the number of young speakers",
+                "answers": [
+                  "nurseries"
+                ],
+                "explanation": "Đoạn F: các nhà trẻ hoà nhập ngôn ngữ do cộng đồng điều hành.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2388,
+                  "end": 2432,
+                  "text": "immersion nurseries run by community members"
+                },
+                "keywords": [
+                  "New Zealand"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Eating by the clock",
+        "topic": "Dinh dưỡng",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Most people think about nutrition in terms of what they eat, but a growing number of researchers are asking when. The field, sometimes called chrononutrition, starts from the observation that almost every organ in the body follows a daily rhythm controlled by internal clocks. These clocks prepare the body for activity at certain times: the digestive system, for instance, is more ready to process food during the day than in the middle of the night."
+          },
+          {
+            "label": "B",
+            "text": "Evidence comes from studies of shift workers, who eat at times that conflict with their body clocks. Compared with people working regular daytime hours, shift workers have higher rates of weight gain and of conditions that affect blood sugar. This might simply reflect lifestyle, since night workers sleep less and may choose convenient, unhealthy foods. To separate these factors, researchers have carried out laboratory experiments in which volunteers ate identical meals at different times of day under controlled conditions."
+          },
+          {
+            "label": "C",
+            "text": "The results were striking. When the same meal was eaten in the evening rather than the morning, blood sugar levels rose higher and stayed elevated for longer, and the body burned slightly fewer calories in digesting it. Volunteers who were forced to eat late at night also reported feeling hungrier the next day. Scientists suggest that this occurs because hormones that regulate appetite are themselves affected by the clock."
+          },
+          {
+            "label": "D",
+            "text": "Several trials have therefore tested whether eating within a limited number of hours each day, known as time-restricted eating, brings benefits. In one trial, participants who limited their meals to a ten-hour window lost a small amount of weight and slept better, even though they were not asked to reduce calories. Other trials found no advantage over simply eating less, and the differences between studies are probably due to variations in how the groups were selected and how long they were followed."
+          },
+          {
+            "label": "E",
+            "text": "Specialists caution against drawing firm conclusions. Most trials last only a few weeks or months, involve small numbers of people, and rely on participants to report what they ate honestly. Moreover, the best timing may differ from person to person: some people are naturally early risers, while others function best late in the day, and a schedule that suits one type could be unsuitable for the other."
+          },
+          {
+            "label": "F",
+            "text": "For now, researchers offer modest advice. Eating the largest meal earlier in the day and avoiding heavy food shortly before bedtime appear to be sensible, low-risk habits, and they match what traditional diets in many countries already do. But nutrition scientists emphasise that timing is likely to be less important than the overall quality and quantity of food, and that no schedule can compensate for a poor diet."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b8-g3",
+            "sortOrder": 3,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b8-q14",
+                "number": 14,
+                "prompt": "What is the starting point of chrononutrition?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "People eat too much late at night."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Almost every organ follows a daily rhythm."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Digestion is slower in children."
+                  }
+                ],
+                "explanation": "Đoạn A: gần như mọi cơ quan đều theo nhịp ngày đêm do đồng hồ nội tại điều khiển.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 192,
+                  "end": 275,
+                  "text": "almost every organ in the body follows a daily rhythm controlled by internal clocks"
+                },
+                "keywords": [
+                  "rhythm"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q15",
+                "number": 15,
+                "prompt": "Why did researchers carry out laboratory experiments?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "to separate the effect of body clocks from lifestyle"
+                  },
+                  {
+                    "key": "B",
+                    "text": "to prove that night workers sleep less"
+                  },
+                  {
+                    "key": "C",
+                    "text": "to test new kinds of food"
+                  }
+                ],
+                "explanation": "Đoạn B: thí nghiệm giúp tách tác động của đồng hồ sinh học khỏi lối sống.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 808,
+                  "end": 886,
+                  "text": "To separate these factors, researchers have carried out laboratory experiments"
+                },
+                "keywords": [
+                  "experiments"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q16",
+                "number": 16,
+                "prompt": "What happened when the same meal was eaten in the evening?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Blood sugar rose higher."
+                  },
+                  {
+                    "key": "B",
+                    "text": "More calories were burned."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Volunteers felt less hungry."
+                  }
+                ],
+                "explanation": "Đoạn C: ăn buổi tối làm đường huyết tăng cao hơn và kéo dài hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1079,
+                  "end": 1140,
+                  "text": "blood sugar levels rose higher and stayed elevated for longer"
+                },
+                "keywords": [
+                  "evening"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO reasons do specialists give for caution about the results?",
+            "questions": [
+              {
+                "id": "ielts-r-b8-q17",
+                "number": 17,
+                "prompt": "Reasons for caution",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Most trials last only a short time."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Participants were not allowed to sleep."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Trials usually involve small numbers of people."
+                  },
+                  {
+                    "key": "D",
+                    "text": "The meals used were unusual."
+                  },
+                  {
+                    "key": "E",
+                    "text": "Researchers disagree about how to measure calories."
+                  }
+                ],
+                "explanation": "Đoạn E: các thử nghiệm ngắn và có ít người tham gia nên chưa thể kết luận chắc chắn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1972,
+                  "end": 2048,
+                  "text": "Most trials last only a few weeks or months, involve small numbers of people"
+                },
+                "keywords": [
+                  "trials",
+                  "small numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g5",
+            "sortOrder": 5,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b8-q19",
+                "number": 19,
+                "prompt": "a reference to people whose working hours conflict with their natural rhythms",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn B: công nhân làm ca ăn vào giờ trái với đồng hồ sinh học.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 484,
+                  "end": 552,
+                  "text": "shift workers, who eat at times that conflict with their body clocks"
+                },
+                "keywords": [
+                  "shift workers"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q20",
+                "number": 20,
+                "prompt": "an explanation of why the findings of different studies may vary",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: khác biệt giữa các nghiên cứu có thể do cách chọn nhóm và thời gian theo dõi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1789,
+                  "end": 1883,
+                  "text": "the differences between studies are probably due to variations in how the groups were selected"
+                },
+                "keywords": [
+                  "differences"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "findings may vary",
+                    "passage": "differences between studies"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q21",
+                "number": 21,
+                "prompt": "a statement that a recommended habit matches traditional practice",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn F: thói quen được khuyên khớp với chế độ ăn truyền thống ở nhiều nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2500,
+                  "end": 2562,
+                  "text": "they match what traditional diets in many countries already do"
+                },
+                "keywords": [
+                  "traditional"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q22",
+                "number": 22,
+                "prompt": "a suggestion that the best schedule may depend on the type of person",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: thời điểm ăn tốt nhất có thể khác nhau tuỳ người.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2119,
+                  "end": 2167,
+                  "text": "the best timing may differ from person to person"
+                },
+                "keywords": [
+                  "person to person"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g6",
+            "sortOrder": 6,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b8-q23",
+                "number": 23,
+                "prompt": "The digestive system is better prepared for food in the daytime than at midnight.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: hệ tiêu hoá sẵn sàng xử lý thức ăn vào ban ngày hơn giữa đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 377,
+                  "end": 450,
+                  "text": "more ready to process food during the day than in the middle of the night"
+                },
+                "keywords": [
+                  "digestive"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q24",
+                "number": 24,
+                "prompt": "Night workers generally sleep more than daytime workers.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: người làm đêm ngủ ít hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 739,
+                  "end": 763,
+                  "text": "night workers sleep less"
+                },
+                "keywords": [
+                  "sleep"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q25",
+                "number": 25,
+                "prompt": "Participants in the ten-hour trial were told to reduce their calories.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn D: họ không được yêu cầu giảm calo.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1676,
+                  "end": 1726,
+                  "text": "even though they were not asked to reduce calories"
+                },
+                "keywords": [
+                  "ten-hour"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q26",
+                "number": 26,
+                "prompt": "Early risers are healthier than people who function best late in the day.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn E chỉ nói có người dậy sớm, có người làm việc tốt vào buổi tối; không so sánh sức khoẻ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2169,
+                  "end": 2251,
+                  "text": "some people are naturally early risers, while others function best late in the day"
+                },
+                "keywords": [
+                  "early risers"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Seeing the invisible universe",
+        "topic": "Thiên văn học",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For most of history, astronomy meant looking at the sky with the eye, and later with telescopes that gather visible light. But visible light is only a narrow band of the electromagnetic spectrum, which also includes radio waves, infrared, ultraviolet, X-rays and gamma rays. Objects in space emit energy across this whole range, and each type of radiation carries different information. Observing in only one band is like trying to appreciate an orchestra by listening to the violins alone."
+          },
+          {
+            "label": "B",
+            "text": "The first observations beyond visible light came in the 1930s, when an engineer investigating interference on radio communications detected a steady hiss that rose and fell once a day, and traced it to the centre of the Milky Way. Radio astronomy grew rapidly after the Second World War, using large dishes to detect signals from gas clouds, distant galaxies and the glow left over from the early universe. Radio waves pass easily through dust, so these instruments can reveal regions hidden from ordinary telescopes."
+          },
+          {
+            "label": "C",
+            "text": "Other wavelengths posed a greater problem, because the atmosphere blocks most of them. X-rays and gamma rays are absorbed high above the ground, and much of the infrared is absorbed by water vapour. Astronomers therefore had to place instruments on mountains, in balloons and eventually on satellites. The move into space was costly, but it revealed features of the universe that nobody had predicted, including violent events in which stars collapse and material spirals into black holes, heated to millions of degrees."
+          },
+          {
+            "label": "D",
+            "text": "Infrared telescopes have proved especially valuable for studying the birth of stars and planets. Young stars form inside thick clouds of dust that block visible light but allow infrared to pass, so a picture that appears black in one wavelength may be crowded with objects in another. Infrared also allows astronomers to observe very distant galaxies, since the expansion of the universe stretches light from them into longer wavelengths, shifting it from the visible towards the infrared."
+          },
+          {
+            "label": "E",
+            "text": "Combining observations from different instruments is now routine. A single exploding star may be studied by radio dishes, optical telescopes and X-ray satellites within hours of its discovery, each contributing a separate part of the story. Computers merge the data into composite images in which colours represent wavelengths the eye cannot see, a process that some astronomers admit involves choices about presentation as well as measurement."
+          },
+          {
+            "label": "F",
+            "text": "The most recent addition is not a form of light at all. Detectors that sense ripples in space itself, caused by the collision of massive objects such as black holes, have opened a new channel of observation. Astronomers hope to combine these signals with traditional observations, and the first events seen both ways have already helped to settle questions about the origin of heavy elements such as gold. Many believe that future discoveries will come less from larger telescopes than from the combination of different kinds of information."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b8-g7",
+            "sortOrder": 7,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "An obstacle that pushed instruments into space"
+              },
+              {
+                "key": "ii",
+                "text": "Why one type of light is not enough"
+              },
+              {
+                "key": "iii",
+                "text": "A signal that began a new branch of astronomy"
+              },
+              {
+                "key": "iv",
+                "text": "Mapping the stars of the southern hemisphere"
+              },
+              {
+                "key": "v",
+                "text": "Seeing through dust to the birth of stars"
+              },
+              {
+                "key": "vi",
+                "text": "Merging data from several sources"
+              },
+              {
+                "key": "vii",
+                "text": "A different way of detecting events in space"
+              },
+              {
+                "key": "viii",
+                "text": "The cost of building large mirrors"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b8-q27",
+                "number": 27,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn A: chỉ quan sát một dải ánh sáng là không đủ, ví như chỉ nghe violin của cả dàn nhạc.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 387,
+                  "end": 489,
+                  "text": "Observing in only one band is like trying to appreciate an orchestra by listening to the violins alone"
+                },
+                "keywords": [
+                  "A"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q28",
+                "number": 28,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn B: một tín hiệu radio được phát hiện đã mở ra ngành thiên văn vô tuyến.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 623,
+                  "end": 675,
+                  "text": "detected a steady hiss that rose and fell once a day"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q29",
+                "number": 29,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn C: khí quyển chặn phần lớn bước sóng nên phải đưa thiết bị lên vũ trụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1011,
+                  "end": 1096,
+                  "text": "Other wavelengths posed a greater problem, because the atmosphere blocks most of them"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q30",
+                "number": 30,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn D: hồng ngoại xuyên qua bụi để nhìn thấy sự ra đời của các ngôi sao.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1630,
+                  "end": 1674,
+                  "text": "Young stars form inside thick clouds of dust"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q31",
+                "number": 31,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn E: máy tính hợp nhất dữ liệu từ nhiều thiết bị.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2265,
+                  "end": 2311,
+                  "text": "Computers merge the data into composite images"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q32",
+                "number": 32,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "vii"
+                ],
+                "explanation": "Đoạn F: máy dò sóng trong chính không gian là cách quan sát hoàn toàn mới.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2526,
+                  "end": 2570,
+                  "text": "Detectors that sense ripples in space itself"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g8",
+            "sortOrder": 8,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b8-q33",
+                "number": 33,
+                "prompt": "Radio waves pass easily through ___, so radio telescopes can reveal hidden regions.",
+                "answers": [
+                  "dust"
+                ],
+                "explanation": "Đoạn B: sóng vô tuyến xuyên qua bụi nên thấy được vùng bị che khuất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 899,
+                  "end": 935,
+                  "text": "Radio waves pass easily through dust"
+                },
+                "keywords": [
+                  "radio waves"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q34",
+                "number": 34,
+                "prompt": "Because the atmosphere blocks most wavelengths, instruments were placed on mountains, in ___ and on satellites.",
+                "answers": [
+                  "balloons"
+                ],
+                "explanation": "Đoạn C: thiết bị được đặt trên núi, khinh khí cầu rồi vệ tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1257,
+                  "end": 1311,
+                  "text": "on mountains, in balloons and eventually on satellites"
+                },
+                "keywords": [
+                  "mountains"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q35",
+                "number": 35,
+                "prompt": "Much of the infrared is absorbed by ___.",
+                "answers": [
+                  "water vapour"
+                ],
+                "explanation": "Đoạn C: phần lớn tia hồng ngoại bị hơi nước hấp thụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1160,
+                  "end": 1208,
+                  "text": "much of the infrared is absorbed by water vapour"
+                },
+                "keywords": [
+                  "infrared"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q36",
+                "number": 36,
+                "prompt": "Young stars form inside dust clouds that block ___ light but allow infrared to pass.",
+                "answers": [
+                  "visible"
+                ],
+                "explanation": "Đoạn D: đám mây bụi chặn ánh sáng nhìn thấy nhưng cho hồng ngoại đi qua.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1680,
+                  "end": 1726,
+                  "text": "block visible light but allow infrared to pass"
+                },
+                "keywords": [
+                  "dust clouds"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q37",
+                "number": 37,
+                "prompt": "The expansion of the universe stretches light from distant galaxies into longer ___.",
+                "answers": [
+                  "wavelengths"
+                ],
+                "explanation": "Đoạn D: sự giãn nở của vũ trụ kéo giãn ánh sáng thành bước sóng dài hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1921,
+                  "end": 1970,
+                  "text": "stretches light from them into longer wavelengths"
+                },
+                "keywords": [
+                  "expansion"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b8-g9",
+            "sortOrder": 9,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-b8-q38",
+                "number": 38,
+                "prompt": "What kind of signal, rising and falling once a day, was detected by an engineer in the 1930s?",
+                "answers": [
+                  "a steady hiss",
+                  "steady hiss",
+                  "hiss"
+                ],
+                "explanation": "Đoạn B: kỹ sư phát hiện một tiếng rì rì ổn định lên xuống mỗi ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 623,
+                  "end": 675,
+                  "text": "detected a steady hiss that rose and fell once a day"
+                },
+                "keywords": [
+                  "1930s",
+                  "engineer"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q39",
+                "number": 39,
+                "prompt": "What do computers merge into composite images?",
+                "answers": [
+                  "the data",
+                  "data"
+                ],
+                "explanation": "Đoạn E: máy tính hợp nhất dữ liệu thành ảnh tổng hợp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2265,
+                  "end": 2311,
+                  "text": "Computers merge the data into composite images"
+                },
+                "keywords": [
+                  "composite"
+                ]
+              },
+              {
+                "id": "ielts-r-b8-q40",
+                "number": 40,
+                "prompt": "What do the newest detectors sense ripples in?",
+                "answers": [
+                  "space itself"
+                ],
+                "explanation": "Đoạn F: máy dò mới cảm nhận gợn sóng trong chính không gian.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2541,
+                  "end": 2570,
+                  "text": "sense ripples in space itself"
+                },
+                "keywords": [
+                  "ripples"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

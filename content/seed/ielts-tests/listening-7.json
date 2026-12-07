@@ -1,0 +1,1269 @@
+{
+  "id": "8ca1b0d2-48a5-4916-a418-e95836a06989",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 5,
+  "title": "Listening mẫu B · Test 5",
+  "kind": "full",
+  "topics": [
+    "Du lịch & Giao thông",
+    "Môi trường & Cộng đồng",
+    "Kiến trúc & Xây dựng",
+    "Lịch sử"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Booking a city break",
+        "topic": "Du lịch & Giao thông",
+        "transcript": [
+          {
+            "speaker": "Agent",
+            "text": "Good morning, Compass Travel, Ellie speaking. How can I help you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hello. I'd like to book a short city break in Lisbon for my wife and me. It's for her birthday."
+          },
+          {
+            "speaker": "Agent",
+            "text": "How lovely. Could I take your surname, please?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, it's Whitlock. That's W-H-I-T-L-O-C-K."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Thank you, Mr Whitlock. When would you like to fly out?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "I was thinking of the twelfth of March, but I've just noticed that's a Thursday, and flights are dearer midweek. Is the fourteenth any cheaper?"
+          },
+          {
+            "speaker": "Agent",
+            "text": "Yes, the fourteenth is a Saturday, and the flight is about forty pounds cheaper."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Then let's go on the fourteenth. We'd like to stay four nights."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Four nights, so you'd fly home on the eighteenth. For the hotel, I'd recommend the Miradouro. That's M-I-R-A-D-O-U-R-O. It's in the old Alfama district, right above the river."
+          },
+          {
+            "speaker": "Customer",
+            "text": "That sounds perfect. We'd like a double room, please."
+          },
+          {
+            "speaker": "Agent",
+            "text": "I'm afraid the doubles are fully booked for those dates, but I can offer you a twin room with two separate beds. The view is exactly the same."
+          },
+          {
+            "speaker": "Customer",
+            "text": "That's fine. My wife won't mind. We'll take the twin."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Now, which airport would you prefer? There are flights from Stansted, but also from Bristol."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Bristol, definitely. Stansted is a three-hour drive for us, and the parking there is very expensive."
+          },
+          {
+            "speaker": "Agent",
+            "text": "And would you like a transfer from the airport in Lisbon? A taxi is about thirty pounds, or we can book a minibus to the hotel at fifteen pounds each."
+          },
+          {
+            "speaker": "Customer",
+            "text": "We'll have quite a lot of luggage, so let's book the minibus."
+          },
+          {
+            "speaker": "Agent",
+            "text": "The total price is four hundred and eighty-five pounds per person, including the flights and breakfast every morning."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Do I have to pay everything today?"
+          },
+          {
+            "speaker": "Agent",
+            "text": "No, a deposit of twenty per cent is enough today, and I'll email the confirmation to you this afternoon."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Wonderful. Thank you very much, Ellie. You've been really helpful."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b5-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b5-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Whitlock"
+                ],
+                "explanation": "Khách đánh vần họ là W-H-I-T-L-O-C-K.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 239,
+                  "end": 254,
+                  "text": "W-H-I-T-L-O-C-K"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q2",
+                "number": 2,
+                "prompt": "Departure date: ___ March",
+                "answers": [
+                  "14",
+                  "14th",
+                  "fourteenth"
+                ],
+                "explanation": "Khách định đi ngày 12 nhưng đổi sang ngày 14 vì vé rẻ hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 541,
+                  "end": 572,
+                  "text": "Then let's go on the fourteenth"
+                },
+                "keywords": [
+                  "fly out"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "departure",
+                    "passage": "fly out"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q3",
+                "number": 3,
+                "prompt": "Number of nights: ___",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Khách muốn ở bốn đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 574,
+                  "end": 603,
+                  "text": "We'd like to stay four nights"
+                },
+                "keywords": [
+                  "nights"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q4",
+                "number": 4,
+                "prompt": "Hotel: ___",
+                "answers": [
+                  "Miradouro"
+                ],
+                "explanation": "Tên khách sạn được đánh vần M-I-R-A-D-O-U-R-O.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 707,
+                  "end": 724,
+                  "text": "M-I-R-A-D-O-U-R-O"
+                },
+                "keywords": [
+                  "hotel"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q5",
+                "number": 5,
+                "prompt": "The hotel is in the old ___ district",
+                "answers": [
+                  "Alfama"
+                ],
+                "explanation": "Nhân viên nói khách sạn ở khu phố cổ Alfama.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 726,
+                  "end": 757,
+                  "text": "It's in the old Alfama district"
+                },
+                "keywords": [
+                  "district"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q6",
+                "number": 6,
+                "prompt": "Type of room: ___ room",
+                "answers": [
+                  "twin"
+                ],
+                "explanation": "Phòng đôi hết chỗ nên khách chọn phòng hai giường đơn (twin).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1015,
+                  "end": 1034,
+                  "text": "We'll take the twin"
+                },
+                "keywords": [
+                  "room"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q7",
+                "number": 7,
+                "prompt": "Flying from ___ airport",
+                "answers": [
+                  "Bristol"
+                ],
+                "explanation": "Khách chọn sân bay Bristol vì Stansted quá xa.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1131,
+                  "end": 1150,
+                  "text": "Bristol, definitely"
+                },
+                "keywords": [
+                  "airport"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q8",
+                "number": 8,
+                "prompt": "Transfer to hotel by ___",
+                "answers": [
+                  "minibus"
+                ],
+                "explanation": "Khách đặt xe minibus thay vì taxi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1423,
+                  "end": 1445,
+                  "text": "let's book the minibus"
+                },
+                "keywords": [
+                  "transfer"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q9",
+                "number": 9,
+                "prompt": "Price per person: £ ___",
+                "answers": [
+                  "485",
+                  "four hundred and eighty-five",
+                  "four hundred and eighty five"
+                ],
+                "explanation": "Tổng giá là 485 bảng mỗi người, đã gồm vé máy bay và bữa sáng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1467,
+                  "end": 1513,
+                  "text": "four hundred and eighty-five pounds per person"
+                },
+                "keywords": [
+                  "price"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q10",
+                "number": 10,
+                "prompt": "Deposit today: ___ per cent",
+                "answers": [
+                  "20",
+                  "twenty"
+                ],
+                "explanation": "Hôm nay chỉ cần đặt cọc 20 phần trăm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1607,
+                  "end": 1635,
+                  "text": "a deposit of twenty per cent"
+                },
+                "keywords": [
+                  "deposit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Willowbank Community Garden",
+        "topic": "Môi trường & Cộng đồng",
+        "transcript": [
+          {
+            "speaker": "Coordinator",
+            "text": "Good evening, everyone, and welcome to Willowbank Community Garden. I'm Rosa Delgado, the coordinator, and I'll spend a few minutes explaining how the garden works before we walk round."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "The garden opened six years ago on a piece of land that used to be a car park. The council has given us a lease for ten years, so we have another four to run, and we are hoping to have it extended."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Many people assume the membership fee is charged per household, but it is actually per person. It is five pounds a month, and students pay half that."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "The gate is unlocked from eight in the morning until dusk. Tools are kept in the wooden shed, and the code for the shed changes every month. You'll receive it by text message, so please make sure we have your mobile number."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "A word about water. There is no mains supply on the far side of the garden, so we collect rainwater in barrels. Please use the watering cans and keep the hose for emergencies, because it drains the barrels very quickly."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "People often ask what the biggest problem has been. You might expect vandalism or slugs, but neither is serious. Last summer the real difficulty was that too few members turned up to water the beds during the school holidays."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Now let me describe the layout. The north beds, along the fence, are rented by two local cafés, which grow herbs for their kitchens. If you smell mint, that's where it comes from."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "The glasshouse in the middle is where we hold the seed swap on the first Saturday of every month. Bring any spare seeds and take home something new."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "At the far end is the orchard. Under the apple trees you'll see the beehives, which are looked after by a small team of experienced members, so please do not go near them without a guide."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Beside the orchard there's a small pond. Local primary school classes visit every Wednesday to go pond dipping, so please keep that area tidy and free of tools."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "And finally, behind the shed you will find the compost bins. We have three, and each is labelled, so please read the signs before you empty anything into them."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "There is also a picnic area by the gate, but it is not part of the tour. I'll hand out the rota now, so please sign up for at least one watering shift."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b5-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b5-q11",
+                "number": 11,
+                "prompt": "The council's lease on the garden has",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "two years left"
+                  },
+                  {
+                    "key": "B",
+                    "text": "four years left"
+                  },
+                  {
+                    "key": "C",
+                    "text": "ten years left"
+                  }
+                ],
+                "explanation": "Hợp đồng thuê 10 năm, vườn mở 6 năm trước nên còn 4 năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 314,
+                  "end": 344,
+                  "text": "so we have another four to run"
+                },
+                "keywords": [
+                  "lease"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q12",
+                "number": 12,
+                "prompt": "The membership fee is charged",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "per household"
+                  },
+                  {
+                    "key": "B",
+                    "text": "per person"
+                  },
+                  {
+                    "key": "C",
+                    "text": "per plot"
+                  }
+                ],
+                "explanation": "Phí thành viên tính theo từng người, không phải theo hộ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 454,
+                  "end": 479,
+                  "text": "it is actually per person"
+                },
+                "keywords": [
+                  "fee"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q13",
+                "number": 13,
+                "prompt": "Members are sent the code for the shed by",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "text message"
+                  },
+                  {
+                    "key": "B",
+                    "text": "email"
+                  },
+                  {
+                    "key": "C",
+                    "text": "letter"
+                  }
+                ],
+                "explanation": "Mã tủ dụng cụ được gửi qua tin nhắn điện thoại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 678,
+                  "end": 711,
+                  "text": "You'll receive it by text message"
+                },
+                "keywords": [
+                  "code"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q14",
+                "number": 14,
+                "prompt": "Members are asked to water the beds using",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the hose"
+                  },
+                  {
+                    "key": "B",
+                    "text": "buckets"
+                  },
+                  {
+                    "key": "C",
+                    "text": "watering cans"
+                  }
+                ],
+                "explanation": "Vòi chỉ dùng khi khẩn cấp; hãy dùng bình tưới.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 874,
+                  "end": 902,
+                  "text": "Please use the watering cans"
+                },
+                "keywords": [
+                  "water"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q15",
+                "number": 15,
+                "prompt": "What was the biggest problem last summer?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "vandalism"
+                  },
+                  {
+                    "key": "B",
+                    "text": "slugs"
+                  },
+                  {
+                    "key": "C",
+                    "text": "too few people watering"
+                  }
+                ],
+                "explanation": "Phá hoại và sên không nghiêm trọng; vấn đề thật là thiếu người tưới nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1137,
+                  "end": 1180,
+                  "text": "too few members turned up to water the beds"
+                },
+                "keywords": [
+                  "problem"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b5-g3",
+            "sortOrder": 3,
+            "type": "matching",
+            "instructions": "Which feature is found in each part of the garden? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Herbs for local cafés"
+              },
+              {
+                "key": "B",
+                "text": "School lessons"
+              },
+              {
+                "key": "C",
+                "text": "Beehives"
+              },
+              {
+                "key": "D",
+                "text": "Compost bins"
+              },
+              {
+                "key": "E",
+                "text": "Seed swapping"
+              },
+              {
+                "key": "F",
+                "text": "Picnic area"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b5-q16",
+                "number": 16,
+                "prompt": "North beds",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Luống phía bắc do hai quán cà phê thuê để trồng thảo mộc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1279,
+                  "end": 1304,
+                  "text": "rented by two local cafés"
+                },
+                "keywords": [
+                  "north"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q17",
+                "number": 17,
+                "prompt": "Glasshouse",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Nhà kính là nơi tổ chức trao đổi hạt giống.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1423,
+                  "end": 1450,
+                  "text": "where we hold the seed swap"
+                },
+                "keywords": [
+                  "glasshouse"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q18",
+                "number": 18,
+                "prompt": "Orchard",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Dưới những cây táo có các tổ ong.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1594,
+                  "end": 1617,
+                  "text": "you'll see the beehives"
+                },
+                "keywords": [
+                  "orchard"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q19",
+                "number": 19,
+                "prompt": "Pond",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Các lớp tiểu học đến ao vào thứ Tư để học.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1771,
+                  "end": 1821,
+                  "text": "Local primary school classes visit every Wednesday"
+                },
+                "keywords": [
+                  "pond"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q20",
+                "number": 20,
+                "prompt": "Area behind the shed",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Sau nhà kho có các thùng ủ phân.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1905,
+                  "end": 1951,
+                  "text": "behind the shed you will find the compost bins"
+                },
+                "keywords": [
+                  "behind"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A timber housing project",
+        "topic": "Kiến trúc & Xây dựng",
+        "transcript": [
+          {
+            "speaker": "Dr Barrett",
+            "text": "Come in, Hana, Marcus. I've read your outline for the housing block, so let's go through it. Why did you choose cross-laminated timber?"
+          },
+          {
+            "speaker": "Hana",
+            "text": "Mainly because the panels can be made in a factory and delivered ready to assemble, which means less waste on site. People say it's greener than concrete, but for us the speed was the deciding factor."
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "Fine. The first thing a planning committee will ask is about fire. What will you say?"
+          },
+          {
+            "speaker": "Marcus",
+            "text": "That thick timber behaves in a surprising way. The outer layer chars, and that charred layer protects the core, so the structure keeps its strength for an hour or more."
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "Good, but quote the test results, don't just say it. What about the site? You've picked the plot by the river."
+          },
+          {
+            "speaker": "Hana",
+            "text": "Yes, and the ground there is soft clay. Timber weighs about a quarter as much as concrete, so the building puts far less load on the soil. That's a big advantage."
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "I agree. Now, cost? Is it going to be much more expensive?"
+          },
+          {
+            "speaker": "Marcus",
+            "text": "We found it's usually within ten per cent of a concrete building."
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "Then cost doesn't worry me. What worries me is noise. Footsteps travel very easily through wooden floors, and residents complain about it."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "We've thought about that. Our solution is a layer of sand, about five centimetres thick, under the floor surface. Sand is heavy, so it absorbs the vibration."
+          },
+          {
+            "speaker": "Hana",
+            "text": "Another risk is moisture. If the panels get wet during construction they can swell. So each one will be wrapped in waterproof plastic at the factory and only unwrapped when the roof is on."
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "Sensible. Now, how will you present this to the council? Don't rely on a computer animation. Councillors trust what they can touch, so build a physical model."
+          },
+          {
+            "speaker": "Hana",
+            "text": "What scale would you suggest?"
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "One to fifty. That is big enough to show the stairwell and small enough to carry into the committee room."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "And when is the presentation?"
+          },
+          {
+            "speaker": "Dr Barrett",
+            "text": "The planning committee meets next Tuesday, so I'd like to see the model on Friday afternoon, before you take it in."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b5-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b5-q21",
+                "number": 21,
+                "prompt": "Why did the students choose cross-laminated timber?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It is better for the environment"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The panels are made off site"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It is cheaper than concrete"
+                  }
+                ],
+                "explanation": "Hana nói yếu tố quyết định là tấm gỗ làm sẵn tại nhà máy, nhanh hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 152,
+                  "end": 187,
+                  "text": "the panels can be made in a factory"
+                },
+                "keywords": [
+                  "chose"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q22",
+                "number": 22,
+                "prompt": "What do the students say about fire safety?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The outer layer protects the inside"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Special paint is applied"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Sprinklers will be fitted"
+                  }
+                ],
+                "explanation": "Lớp gỗ ngoài cháy thành than và bảo vệ phần lõi.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 500,
+                  "end": 536,
+                  "text": "that charred layer protects the core"
+                },
+                "keywords": [
+                  "fire"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q23",
+                "number": 23,
+                "prompt": "Why is timber a good choice for the site?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It resists damp from the river"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is light enough for soft ground"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It can be found locally"
+                  }
+                ],
+                "explanation": "Gỗ nhẹ hơn bê tông nên ít tải lên nền đất sét mềm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 815,
+                  "end": 845,
+                  "text": "puts far less load on the soil"
+                },
+                "keywords": [
+                  "soil"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q24",
+                "number": 24,
+                "prompt": "What is the tutor most worried about?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the cost"
+                  },
+                  {
+                    "key": "B",
+                    "text": "noise between floors"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the appearance"
+                  }
+                ],
+                "explanation": "Giáo viên nói chi phí không đáng lo, điều đáng lo là tiếng ồn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1027,
+                  "end": 1051,
+                  "text": "What worries me is noise"
+                },
+                "keywords": [
+                  "worries"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "worried",
+                    "passage": "worries"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q25",
+                "number": 25,
+                "prompt": "What does the tutor advise for the presentation?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "a computer animation"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a physical model"
+                  },
+                  {
+                    "key": "C",
+                    "text": "a written report"
+                  }
+                ],
+                "explanation": "Giáo viên khuyên làm mô hình vật lý vì hội đồng tin vào thứ họ chạm được.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1623,
+                  "end": 1645,
+                  "text": "build a physical model"
+                },
+                "keywords": [
+                  "model"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b5-g5",
+            "sortOrder": 5,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b5-q26",
+                "number": 26,
+                "prompt": "To reduce footstep noise, they will put a layer of ___ under the floor surface",
+                "answers": [
+                  "sand"
+                ],
+                "explanation": "Marcus nói giải pháp là lớp cát dưới mặt sàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1181,
+                  "end": 1196,
+                  "text": "a layer of sand"
+                },
+                "keywords": [
+                  "layer"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q27",
+                "number": 27,
+                "prompt": "The layer will be about ___ centimetres thick",
+                "answers": [
+                  "5",
+                  "five"
+                ],
+                "explanation": "Lớp cát dày khoảng năm xăng-ti-mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1198,
+                  "end": 1226,
+                  "text": "about five centimetres thick"
+                },
+                "keywords": [
+                  "thick"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q28",
+                "number": 28,
+                "prompt": "Each panel will be wrapped in waterproof ___ at the factory",
+                "answers": [
+                  "plastic"
+                ],
+                "explanation": "Mỗi tấm được bọc nhựa chống thấm tại nhà máy.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1402,
+                  "end": 1431,
+                  "text": "wrapped in waterproof plastic"
+                },
+                "keywords": [
+                  "wrapped"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q29",
+                "number": 29,
+                "prompt": "The model should be made at a scale of one to ___",
+                "answers": [
+                  "50",
+                  "fifty"
+                ],
+                "explanation": "Giáo viên đề nghị tỉ lệ 1:50.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1679,
+                  "end": 1691,
+                  "text": "One to fifty"
+                },
+                "keywords": [
+                  "scale"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q30",
+                "number": 30,
+                "prompt": "The tutor wants to see the model on ___ afternoon",
+                "answers": [
+                  "Friday"
+                ],
+                "explanation": "Giáo viên muốn xem mô hình vào chiều thứ Sáu, trước buổi họp thứ Ba.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1889,
+                  "end": 1908,
+                  "text": "on Friday afternoon"
+                },
+                "keywords": [
+                  "model"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "The incense route",
+        "topic": "Lịch sử",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Today I want to talk about one of the oldest trade routes in the world, the incense route, which carried frankincense and myrrh from southern Arabia to the Mediterranean."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Let's begin with the product. Frankincense is a resin, a sticky sap that is collected from the bark of certain trees, and when it is burned it gives off a sweet smell. For many ancient peoples it was as valuable as gold."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The trade depended on an animal. Camels were domesticated in Arabia around one thousand BC, and once caravans could cross the desert with heavy loads, the route took shape."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Caravans travelled mostly at night to avoid the heat, and they followed a chain of oases. The journey from the harvesting areas in the south to the port of Gaza took roughly seventy days."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Who controlled the route? For several centuries, the answer was the Nabataeans, an Arab people whose capital was the rock-cut city of Petra. They knew where every well was hidden, and that knowledge gave them power."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Merchants did not simply pay once. Each kingdom they crossed charged a toll, and some tolls were paid in goods rather than money. By the time the incense reached the Mediterranean, its price was many times higher than at the start."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Demand came mainly from Rome. Historians estimate that the empire imported about three thousand tonnes of incense and spices each year, for temples, funerals and perfumes."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A famous example is the emperor Nero, who is said to have burned more than a year's supply of incense at his wife's funeral."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "What ended the trade? Not one event, but several. First, Roman sailors learned to use the seasonal monsoon winds to cross the Indian Ocean, so goods could travel by sea much faster and more cheaply than by camel."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Second, when the empire later adopted Christianity, ceremonial burning of incense declined for a time, and the market shrank."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "What remains today? Archaeologists have found stone-lined wells in the desert, some of them still holding water, and the ruins of the caravan towns that once grew rich on the trade."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Some of these places are now protected as World Heritage sites, so visitors can walk the same paths that the camel drivers once followed."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b5-g6",
+            "sortOrder": 6,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b5-q31",
+                "number": 31,
+                "prompt": "Frankincense is a type of ___ taken from tree bark",
+                "answers": [
+                  "resin"
+                ],
+                "explanation": "Nhựa thơm (frankincense) là một loại nhựa cây lấy từ vỏ cây.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 202,
+                  "end": 225,
+                  "text": "Frankincense is a resin"
+                },
+                "keywords": [
+                  "frankincense"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q32",
+                "number": 32,
+                "prompt": "Camels were domesticated around ___ BC",
+                "answers": [
+                  "1000",
+                  "one thousand"
+                ],
+                "explanation": "Lạc đà được thuần hoá vào khoảng năm 1000 trước Công nguyên.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 462,
+                  "end": 484,
+                  "text": "around one thousand BC"
+                },
+                "keywords": [
+                  "camels"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q33",
+                "number": 33,
+                "prompt": "Caravans mostly travelled at ___",
+                "answers": [
+                  "night"
+                ],
+                "explanation": "Đoàn buôn đi chủ yếu vào ban đêm để tránh nóng.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 577,
+                  "end": 602,
+                  "text": "travelled mostly at night"
+                },
+                "keywords": [
+                  "caravans"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q34",
+                "number": 34,
+                "prompt": "The journey to Gaza took about ___ days",
+                "answers": [
+                  "70",
+                  "seventy"
+                ],
+                "explanation": "Hành trình đến cảng Gaza mất khoảng bảy mươi ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 734,
+                  "end": 754,
+                  "text": "roughly seventy days"
+                },
+                "keywords": [
+                  "journey"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q35",
+                "number": 35,
+                "prompt": "The Nabataean capital was ___",
+                "answers": [
+                  "Petra"
+                ],
+                "explanation": "Thủ đô của người Nabataean là thành Petra khoét trong đá.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 870,
+                  "end": 896,
+                  "text": "the rock-cut city of Petra"
+                },
+                "keywords": [
+                  "capital"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q36",
+                "number": 36,
+                "prompt": "Each kingdom charged a ___",
+                "answers": [
+                  "toll"
+                ],
+                "explanation": "Mỗi vương quốc thu một khoản phí qua đường (toll).",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1035,
+                  "end": 1049,
+                  "text": "charged a toll"
+                },
+                "keywords": [
+                  "kingdom"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q37",
+                "number": 37,
+                "prompt": "Rome imported about ___ tonnes a year",
+                "answers": [
+                  "3000",
+                  "three thousand"
+                ],
+                "explanation": "Đế quốc La Mã nhập khoảng ba nghìn tấn mỗi năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1282,
+                  "end": 1309,
+                  "text": "about three thousand tonnes"
+                },
+                "keywords": [
+                  "imported"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q38",
+                "number": 38,
+                "prompt": "Nero burned a year's supply at his wife's ___",
+                "answers": [
+                  "funeral"
+                ],
+                "explanation": "Nero được cho là đốt hơn một năm hương liệu trong tang lễ của vợ.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1482,
+                  "end": 1503,
+                  "text": "at his wife's funeral"
+                },
+                "keywords": [
+                  "Nero"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q39",
+                "number": 39,
+                "prompt": "Sailors learned to use the seasonal ___ winds",
+                "answers": [
+                  "monsoon"
+                ],
+                "explanation": "Thuỷ thủ La Mã biết dùng gió mùa để vượt Ấn Độ Dương.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1596,
+                  "end": 1618,
+                  "text": "seasonal monsoon winds"
+                },
+                "keywords": [
+                  "sailors"
+                ]
+              },
+              {
+                "id": "ielts-l-b5-q40",
+                "number": 40,
+                "prompt": "Archaeologists found stone-lined ___ in the desert",
+                "answers": [
+                  "wells"
+                ],
+                "explanation": "Các nhà khảo cổ tìm thấy giếng lát đá trong sa mạc.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1893,
+                  "end": 1910,
+                  "text": "stone-lined wells"
+                },
+                "keywords": [
+                  "archaeologists"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

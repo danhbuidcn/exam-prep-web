@@ -1,0 +1,1133 @@
+{
+  "id": "b77db6c0-b079-489f-bd22-943426d4df64",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 5,
+  "title": "Reading Academic mẫu B · Test 5",
+  "kind": "full",
+  "topics": [
+    "Khí hậu & Môi trường",
+    "Lịch sử y học",
+    "Công nghệ & Việc làm"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "The slow retreat of the mountain glaciers",
+        "topic": "Khí hậu & Môi trường",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Glaciers are large bodies of ice that form where more snow falls in winter than melts in summer. Over many years, the weight of the upper layers presses the lower snow into dense ice, and when the mass becomes thick enough it begins to flow slowly downhill under its own weight. There are around 200,000 glaciers worldwide outside the two great ice sheets of Greenland and Antarctica, and together they hold enough water to raise global sea level by about thirty centimetres if they melted completely."
+          },
+          {
+            "label": "B",
+            "text": "Scientists measure the health of a glacier by its mass balance, which is the difference between the snow it gains and the ice it loses in a year. For most of the twentieth century, many glaciers were close to balance, with gains and losses roughly equal. Since the 1990s, however, the great majority have been losing more than they gain. Satellite records show that the rate of loss has roughly doubled over two decades, and in some mountain ranges, such as the European Alps, small glaciers are likely to disappear before the end of this century."
+          },
+          {
+            "label": "C",
+            "text": "The consequences reach well beyond the mountains. Millions of people in valleys and on plains depend on glacial meltwater for drinking, farming and electricity. In the short term, melting increases river flow, which can seem like a benefit. In the longer term, however, a glacier that has shrunk past a certain point produces less water each year, a stage known as peak water. Several river systems in Central Asia and South America are thought to be approaching this point or to have already passed it."
+          },
+          {
+            "label": "D",
+            "text": "Melting also creates hazards. Water collects at the front of a retreating glacier and forms lakes that are held back only by loose piles of rock and gravel. If such a barrier collapses, the lake can empty within hours, sending a wall of water and debris down the valley. Authorities in several countries now use satellite images to identify the lakes most at risk and have installed alarm systems that warn villages downstream."
+          },
+          {
+            "label": "E",
+            "text": "Researchers also study glaciers as archives of the past. Each year's snowfall traps tiny bubbles of air, and by drilling long cylinders of ice, scientists can analyse the gases in the bubbles to reconstruct the atmosphere of hundreds of thousands of years ago. As glaciers shrink, this record is disappearing, and a few teams have begun to store ice cores in a frozen vault in Antarctica so that future generations can still examine them."
+          },
+          {
+            "label": "F",
+            "text": "Slowing the retreat will depend mainly on reducing greenhouse gas emissions, but some communities are trying more direct measures. In Peru and Switzerland, for instance, farmers and engineers have covered small areas of ice with white blankets that reflect sunlight, and in the Himalayas villagers have built artificial ice structures to store winter water for spring planting. These efforts are small in scale, and experts agree that they can protect a few sites at most rather than reverse a global trend."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b5-g1",
+            "sortOrder": 1,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b5-q1",
+                "number": 1,
+                "prompt": "Glaciers form in places where winter snowfall exceeds summer melting.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: băng hà hình thành nơi tuyết rơi mùa đông nhiều hơn lượng tan mùa hè.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 43,
+                  "end": 95,
+                  "text": "where more snow falls in winter than melts in summer"
+                },
+                "keywords": [
+                  "form",
+                  "snow"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "winter snowfall exceeds summer melting",
+                    "passage": "more snow falls in winter than melts in summer"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q2",
+                "number": 2,
+                "prompt": "The figure of 200,000 glaciers includes the ice sheets of Greenland and Antarctica.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn A: con số 200.000 là các băng hà nằm ngoài hai tảng băng lớn, nên không bao gồm chúng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 323,
+                  "end": 383,
+                  "text": "outside the two great ice sheets of Greenland and Antarctica"
+                },
+                "keywords": [
+                  "200,000"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q3",
+                "number": 3,
+                "prompt": "Throughout the twentieth century, glaciers lost more ice than they gained.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: trong phần lớn thế kỷ 20 nhiều băng hà gần như cân bằng; mất băng nhiều hơn chỉ từ thập niên 1990.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 684,
+                  "end": 756,
+                  "text": "many glaciers were close to balance, with gains and losses roughly equal"
+                },
+                "keywords": [
+                  "twentieth century"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q4",
+                "number": 4,
+                "prompt": "The Alps are losing ice faster than any other mountain range.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn B chỉ nêu dãy Alps là ví dụ; không so sánh tốc độ mất băng với nơi khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 928,
+                  "end": 978,
+                  "text": "in some mountain ranges, such as the European Alps"
+                },
+                "keywords": [
+                  "Alps"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q5",
+                "number": 5,
+                "prompt": "Higher river flow caused by melting is not expected to last.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn C: ngắn hạn dòng chảy tăng, nhưng về lâu dài băng hà đã thu nhỏ cho ít nước hơn mỗi năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1322,
+                  "end": 1398,
+                  "text": "a glacier that has shrunk past a certain point produces less water each year"
+                },
+                "keywords": [
+                  "river flow"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "not expected to last",
+                    "passage": "In the longer term"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q6",
+                "number": 6,
+                "prompt": "Some authorities have set up alarm systems to warn people about lake floods.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn D: một số nước đã lắp hệ thống cảnh báo cho các làng phía hạ lưu.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1925,
+                  "end": 1983,
+                  "text": "have installed alarm systems that warn villages downstream"
+                },
+                "keywords": [
+                  "alarm"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b5-g2",
+            "sortOrder": 2,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER from the passage for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-r-b5-q7",
+                "number": 7,
+                "prompt": "The weight of the upper layers presses the lower snow into dense ___",
+                "answers": [
+                  "ice"
+                ],
+                "explanation": "Đoạn A: sức nặng nén tuyết bên dưới thành băng đặc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 145,
+                  "end": 182,
+                  "text": "presses the lower snow into dense ice"
+                },
+                "keywords": [
+                  "dense"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q8",
+                "number": 8,
+                "prompt": "If all glaciers melted, sea level could rise by about ___ centimetres",
+                "answers": [
+                  "30",
+                  "thirty"
+                ],
+                "explanation": "Đoạn A: mực nước biển tăng khoảng ba mươi centimet.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 447,
+                  "end": 474,
+                  "text": "by about thirty centimetres"
+                },
+                "keywords": [
+                  "sea level"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q9",
+                "number": 9,
+                "prompt": "Since the 1990s the rate of loss has roughly ___",
+                "answers": [
+                  "doubled"
+                ],
+                "explanation": "Đoạn B: tốc độ mất băng đã tăng gấp đôi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 886,
+                  "end": 922,
+                  "text": "has roughly doubled over two decades"
+                },
+                "keywords": [
+                  "rate"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q10",
+                "number": 10,
+                "prompt": "Meltwater is used for drinking, farming and ___",
+                "answers": [
+                  "electricity"
+                ],
+                "explanation": "Đoạn C: nước băng tan dùng để uống, tưới tiêu và làm điện.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1178,
+                  "end": 1211,
+                  "text": "drinking, farming and electricity"
+                },
+                "keywords": [
+                  "meltwater"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q11",
+                "number": 11,
+                "prompt": "Retreating glaciers form ___ held back by loose rock and gravel",
+                "answers": [
+                  "lakes"
+                ],
+                "explanation": "Đoạn D: băng hà lùi tạo ra các hồ bị chặn bởi đá rời.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1643,
+                  "end": 1693,
+                  "text": "forms lakes that are held back only by loose piles"
+                },
+                "keywords": [
+                  "retreating"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q12",
+                "number": 12,
+                "prompt": "Ice traps tiny bubbles of ___ which scientists analyse",
+                "answers": [
+                  "air"
+                ],
+                "explanation": "Đoạn E: tuyết mỗi năm giữ lại các bọt khí nhỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2064,
+                  "end": 2089,
+                  "text": "traps tiny bubbles of air"
+                },
+                "keywords": [
+                  "bubbles"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q13",
+                "number": 13,
+                "prompt": "Artificial ice structures store winter water for spring ___",
+                "answers": [
+                  "planting"
+                ],
+                "explanation": "Đoạn F: dân làng trữ nước mùa đông để dùng cho vụ gieo trồng mùa xuân.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2764,
+                  "end": 2802,
+                  "text": "store winter water for spring planting"
+                },
+                "keywords": [
+                  "spring"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "How hospitals learned to be clean",
+        "topic": "Lịch sử y học",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Until the middle of the nineteenth century, a hospital was a place many patients feared rather than trusted. Wards were crowded and poorly ventilated, and surgeons often operated in everyday clothes, wiping their instruments on aprons that were stiff with the stains of earlier operations. Wealthy families preferred to be treated at home, and it was common for more than one patient in four to die after major surgery, usually from infection rather than from the operation itself."
+          },
+          {
+            "label": "B",
+            "text": "At that time the dominant explanation of disease was the theory of miasma, the belief that illness was caused by foul air rising from rotting matter. Doctors therefore concentrated on ventilation and on removing bad smells, which sometimes helped by accident, since cleaner wards also contained fewer germs. The idea that tiny living organisms could be carried from one patient to another on hands and tools was, for many years, regarded as unlikely and even insulting to the medical profession."
+          },
+          {
+            "label": "C",
+            "text": "Evidence against the old view accumulated slowly. Some physicians noticed that women who gave birth in hospitals where doctors moved directly from examining the dead to delivering babies fell ill far more often than those attended by midwives. When the doctors began washing their hands in a chlorine solution, deaths in these wards fell sharply. Yet the practice spread slowly, partly because the explanation offered for it did not fit the accepted theory."
+          },
+          {
+            "label": "D",
+            "text": "A more complete argument was made when laboratory work showed that microscopic organisms were responsible for decay and for many diseases. A surgeon who learned of this work began spraying carbolic acid over wounds and instruments, and he later reported that infections in his ward had almost disappeared. Not every colleague was convinced, and the heavy spray irritated the skin and lungs of the staff, so the method was gradually replaced by heating instruments in steam, a procedure called sterilisation."
+          },
+          {
+            "label": "E",
+            "text": "By the 1890s, rubber gloves, surgical masks and gowns that could be boiled had become part of the routine in many operating theatres. Nursing also changed. Training schools taught nurses to keep records, to clean floors and bedding on a fixed timetable, and to isolate patients with infectious diseases; hospital death rates fell as a result, and nursing gained recognition as a respected profession."
+          },
+          {
+            "label": "F",
+            "text": "The lesson of this history is not that the problem has been solved. Modern hospitals still report that a significant number of patients acquire an infection during treatment, and studies show that staff clean their hands on fewer than half of the occasions when they should. Hospitals now use reminders, electronic monitoring and even competition between wards to improve the figure, and the results suggest that changing habits is harder than discovering facts."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b5-g3",
+            "sortOrder": 3,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "The persistence of old habits today"
+              },
+              {
+                "key": "ii",
+                "text": "A theory based on the air"
+              },
+              {
+                "key": "iii",
+                "text": "Frightening places for the sick"
+              },
+              {
+                "key": "iv",
+                "text": "A chemical answer from the laboratory"
+              },
+              {
+                "key": "v",
+                "text": "Observations that challenged accepted ideas"
+              },
+              {
+                "key": "vi",
+                "text": "New routines and a respected new profession"
+              },
+              {
+                "key": "vii",
+                "text": "The cost of building modern hospitals"
+              },
+              {
+                "key": "viii",
+                "text": "The invention of the microscope"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b5-q14",
+                "number": 14,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn A: bệnh viện là nơi bệnh nhân sợ hơn là tin — 'Frightening places for the sick'.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 44,
+                  "end": 107,
+                  "text": "a hospital was a place many patients feared rather than trusted"
+                },
+                "keywords": [
+                  "A"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q15",
+                "number": 15,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn B: thuyết miasma cho rằng bệnh do không khí hôi — một lý thuyết dựa trên không khí.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 536,
+                  "end": 604,
+                  "text": "the theory of miasma, the belief that illness was caused by foul air"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q16",
+                "number": 16,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn C: các quan sát dần phản bác quan điểm cũ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 980,
+                  "end": 1028,
+                  "text": "Evidence against the old view accumulated slowly"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q17",
+                "number": 17,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn D: phun axit carbolic, một giải pháp hoá học dựa trên nghiên cứu phòng thí nghiệm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1613,
+                  "end": 1669,
+                  "text": "began spraying carbolic acid over wounds and instruments"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q18",
+                "number": 18,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn E: quy trình mới và nghề điều dưỡng được công nhận.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2104,
+                  "end": 2150,
+                  "text": "Training schools taught nurses to keep records"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q19",
+                "number": 19,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn F: thói quen cũ vẫn còn đến nay; thay đổi thói quen khó hơn khám phá sự thật.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2763,
+                  "end": 2811,
+                  "text": "changing habits is harder than discovering facts"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b5-g4",
+            "sortOrder": 4,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b5-q20",
+                "number": 20,
+                "prompt": "a substance that was applied to wounds by spraying",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: axit carbolic được phun lên vết thương và dụng cụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1619,
+                  "end": 1669,
+                  "text": "spraying carbolic acid over wounds and instruments"
+                },
+                "keywords": [
+                  "spraying"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q21",
+                "number": 21,
+                "prompt": "a comparison between two groups of mothers",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: sản phụ sinh ở nơi bác sĩ khám tử thi bị bệnh nhiều hơn nhóm có nữ hộ sinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1167,
+                  "end": 1222,
+                  "text": "fell ill far more often than those attended by midwives"
+                },
+                "keywords": [
+                  "comparison"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "groups of mothers",
+                    "passage": "women who gave birth"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q22",
+                "number": 22,
+                "prompt": "a statement that a high proportion of patients died after operations",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn A: hơn một phần tư bệnh nhân chết sau đại phẫu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 362,
+                  "end": 418,
+                  "text": "more than one patient in four to die after major surgery"
+                },
+                "keywords": [
+                  "proportion"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "died after operations",
+                    "passage": "die after major surgery"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q23",
+                "number": 23,
+                "prompt": "a figure showing how often hygiene rules are followed today",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn F: nhân viên rửa tay chưa đến một nửa số lần cần thiết.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2547,
+                  "end": 2623,
+                  "text": "staff clean their hands on fewer than half of the occasions when they should"
+                },
+                "keywords": [
+                  "hygiene"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q24",
+                "number": 24,
+                "prompt": "a belief that was thought to be offensive to doctors",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn B: ý tưởng vi sinh vật lây qua tay bị coi là xúc phạm giới y khoa.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 912,
+                  "end": 977,
+                  "text": "regarded as unlikely and even insulting to the medical profession"
+                },
+                "keywords": [
+                  "offensive"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "offensive",
+                    "passage": "insulting"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q25",
+                "number": 25,
+                "prompt": "a disadvantage of a method that was later abandoned",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: phun nhiều gây kích ứng da và phổi nhân viên nên bị thay thế.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1784,
+                  "end": 1841,
+                  "text": "the heavy spray irritated the skin and lungs of the staff"
+                },
+                "keywords": [
+                  "disadvantage"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q26",
+                "number": 26,
+                "prompt": "a reference to the training of nursing staff",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: các trường đào tạo dạy điều dưỡng ghi chép và vệ sinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2104,
+                  "end": 2150,
+                  "text": "Training schools taught nurses to keep records"
+                },
+                "keywords": [
+                  "training"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Machines at work: rethinking automation",
+        "topic": "Công nghệ & Việc làm",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Every wave of automation has provoked the same fear: that machines will take away the work that people rely on for a living. Nineteenth-century textile workers broke looms in protest, and in the twentieth century the arrival of computers prompted similar anxiety. The latest technologies, particularly systems able to write, translate and analyse images, have revived the debate, because they threaten not only routine manual tasks but also tasks once considered to require education and judgement."
+          },
+          {
+            "label": "B",
+            "text": "Economists have traditionally argued that fears of mass unemployment are exaggerated. Their reasoning is that technology lowers the cost of production, so prices fall, consumers have more to spend, and new industries emerge to employ displaced workers. History appears to support this view: most of the occupations that exist today, from software testing to wind-turbine maintenance, were unknown a century ago. However, the same economists admit that the transition can be painful, since the new jobs often appear in different places and demand different skills from the ones that disappeared."
+          },
+          {
+            "label": "C",
+            "text": "A more detailed approach is to study tasks rather than whole occupations. Most jobs consist of a bundle of activities, and automation tends to take over some of them while leaving others untouched. A radiologist, for example, may spend part of the day studying scans, which software can increasingly do, and the rest of the day talking to patients and colleagues, which it cannot. Researchers who analyse jobs this way usually find that few occupations are likely to vanish completely; many more will be reshaped, with people spending less time on routine duties and more on the remainder."
+          },
+          {
+            "label": "D",
+            "text": "This reshaping is not necessarily beneficial for workers. If a tool allows a junior employee to perform at the level of an experienced one, the employer may decide that fewer experienced staff are needed, and wages for the group may stagnate. Some studies suggest that the benefits of new tools go first to the least experienced, narrowing the gap within a firm, while others warn that gains flow mainly to the owners of the technology. The evidence is mixed, partly because the tools are changing faster than researchers can measure their effects."
+          },
+          {
+            "label": "E",
+            "text": "Education systems face an uncomfortable question. If factual knowledge and basic writing are easy to produce by machine, what should schools emphasise? A growing number of educators propose that the answer lies in skills that are harder to automate, such as working in teams, evaluating the reliability of information and adapting to unfamiliar problems. Sceptics reply that such skills cannot be taught in the abstract; they develop only through deep knowledge of a subject, which is precisely what the new tools may tempt students to skip."
+          },
+          {
+            "label": "F",
+            "text": "Ultimately, the outcome will be determined less by what machines are capable of than by decisions that societies make. Governments can choose whether to tax labour or capital more heavily, firms can choose whether to use technology to replace staff or to support them, and workers can organise to influence the pace of change. To treat the future of work as a matter of technical destiny, therefore, is to overlook the part that human choices play."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b5-g5",
+            "sortOrder": 5,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b5-q27",
+                "number": 27,
+                "prompt": "The newest technologies threaten only routine manual tasks.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn A: công nghệ mới đe doạ cả việc cần học vấn và phán đoán, không chỉ việc tay chân.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 388,
+                  "end": 497,
+                  "text": "they threaten not only routine manual tasks but also tasks once considered to require education and judgement"
+                },
+                "keywords": [
+                  "only",
+                  "manual"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q28",
+                "number": 28,
+                "prompt": "Past experience gives some support to the view that new jobs replace old ones.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn B: lịch sử dường như ủng hộ quan điểm kinh tế học truyền thống.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 753,
+                  "end": 789,
+                  "text": "History appears to support this view"
+                },
+                "keywords": [
+                  "history"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "Past experience",
+                    "passage": "History"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q29",
+                "number": 29,
+                "prompt": "Most occupations will disappear completely because of automation.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn C: rất ít nghề biến mất hoàn toàn; phần lớn được định hình lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1533,
+                  "end": 1580,
+                  "text": "few occupations are likely to vanish completely"
+                },
+                "keywords": [
+                  "disappear"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "disappear completely",
+                    "passage": "vanish completely"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q30",
+                "number": 30,
+                "prompt": "The effect of new tools on pay is still uncertain.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn D: bằng chứng còn lẫn lộn nên tác động chưa rõ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2124,
+                  "end": 2145,
+                  "text": "The evidence is mixed"
+                },
+                "keywords": [
+                  "uncertain"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "uncertain",
+                    "passage": "mixed"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q31",
+                "number": 31,
+                "prompt": "Schools should stop teaching basic writing.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn E chỉ đặt câu hỏi nên nhấn mạnh gì; tác giả không nói nên bỏ dạy viết cơ bản.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2287,
+                  "end": 2388,
+                  "text": "If factual knowledge and basic writing are easy to produce by machine, what should schools emphasise?"
+                },
+                "keywords": [
+                  "schools"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b5-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b5-q32",
+                "number": 32,
+                "prompt": "What do economists admit about the effects of technology?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Their predictions have been proved wrong."
+                  },
+                  {
+                    "key": "B",
+                    "text": "The change may be hard for some workers."
+                  },
+                  {
+                    "key": "C",
+                    "text": "New jobs usually appear in the same places."
+                  }
+                ],
+                "explanation": "Đoạn B: các nhà kinh tế thừa nhận giai đoạn chuyển đổi có thể đau đớn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 952,
+                  "end": 981,
+                  "text": "the transition can be painful"
+                },
+                "keywords": [
+                  "economists",
+                  "transition"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q33",
+                "number": 33,
+                "prompt": "The radiologist is mentioned in paragraph C to show that",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "a job contains tasks that differ in how easily they can be automated."
+                  },
+                  {
+                    "key": "B",
+                    "text": "doctors will soon be replaced by software."
+                  },
+                  {
+                    "key": "C",
+                    "text": "talking to patients is a routine duty."
+                  }
+                ],
+                "explanation": "Đoạn C: một phần công việc có thể tự động hoá, phần còn lại thì không.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1364,
+                  "end": 1475,
+                  "text": "which software can increasingly do, and the rest of the day talking to patients and colleagues, which it cannot"
+                },
+                "keywords": [
+                  "radiologist"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q34",
+                "number": 34,
+                "prompt": "According to sceptics, skills such as teamwork",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "are already performed by machines."
+                  },
+                  {
+                    "key": "B",
+                    "text": "should be taught as separate subjects."
+                  },
+                  {
+                    "key": "C",
+                    "text": "grow out of deep knowledge of a subject."
+                  }
+                ],
+                "explanation": "Đoạn E: người hoài nghi nói các kỹ năng chỉ phát triển nhờ kiến thức sâu về một môn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2658,
+                  "end": 2711,
+                  "text": "they develop only through deep knowledge of a subject"
+                },
+                "keywords": [
+                  "sceptics"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b5-g7",
+            "sortOrder": 7,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO choices does the writer say can influence the effects of technology?",
+            "questions": [
+              {
+                "id": "ielts-r-b5-q35",
+                "number": 35,
+                "prompt": "Choices that influence the effects of technology",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "whether labour or capital is taxed more heavily"
+                  },
+                  {
+                    "key": "B",
+                    "text": "whether new machines are banned"
+                  },
+                  {
+                    "key": "C",
+                    "text": "whether firms use technology to replace staff or support them"
+                  },
+                  {
+                    "key": "D",
+                    "text": "whether children learn to write by hand"
+                  },
+                  {
+                    "key": "E",
+                    "text": "whether universities slow down their research"
+                  }
+                ],
+                "explanation": "Đoạn F: chính phủ chọn đánh thuế lao động hay vốn; doanh nghiệp chọn thay thế hay hỗ trợ nhân viên.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2899,
+                  "end": 3047,
+                  "text": "Governments can choose whether to tax labour or capital more heavily, firms can choose whether to use technology to replace staff or to support them"
+                },
+                "keywords": [
+                  "choose",
+                  "tax"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b5-g8",
+            "sortOrder": 8,
+            "type": "summary_completion",
+            "instructions": "Complete the summary using the list of words, A–G, below. Write the correct letter, A–G.",
+            "options": [
+              {
+                "key": "A",
+                "text": "cost"
+              },
+              {
+                "key": "B",
+                "text": "places"
+              },
+              {
+                "key": "C",
+                "text": "skills"
+              },
+              {
+                "key": "D",
+                "text": "tasks"
+              },
+              {
+                "key": "E",
+                "text": "wages"
+              },
+              {
+                "key": "F",
+                "text": "industries"
+              },
+              {
+                "key": "G",
+                "text": "buildings"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b5-q37",
+                "number": 37,
+                "prompt": "Economists argue that technology lowers the ___ of production, so prices fall.",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn B: công nghệ làm giảm chi phí sản xuất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 610,
+                  "end": 650,
+                  "text": "technology lowers the cost of production"
+                },
+                "keywords": [
+                  "lowers"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q38",
+                "number": 38,
+                "prompt": "New jobs often appear in different ___ from the ones that disappeared.",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn B: việc mới thường xuất hiện ở những nơi khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1008,
+                  "end": 1034,
+                  "text": "appear in different places"
+                },
+                "keywords": [
+                  "different"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q39",
+                "number": 39,
+                "prompt": "New jobs also demand different ___ from the old ones.",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn B: việc mới đòi hỏi kỹ năng khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1039,
+                  "end": 1093,
+                  "text": "demand different skills from the ones that disappeared"
+                },
+                "keywords": [
+                  "demand"
+                ]
+              },
+              {
+                "id": "ielts-r-b5-q40",
+                "number": 40,
+                "prompt": "Researchers now study ___ rather than whole occupations.",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn C: cách tiếp cận chi tiết hơn là xem xét từng nhiệm vụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1124,
+                  "end": 1168,
+                  "text": "to study tasks rather than whole occupations"
+                },
+                "keywords": [
+                  "study"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1332 @@
+{
+  "id": "1af3c3be-6d07-4921-8588-b53f580ffd51",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 2,
+  "title": "Listening mẫu B · Test 2",
+  "kind": "full",
+  "topics": [
+    "Giáo dục",
+    "Đời sống hằng ngày",
+    "Lịch sử",
+    "Động vật & Thiên nhiên"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Enquiring about a Spanish course",
+        "topic": "Giáo dục",
+        "transcript": [
+          {
+            "speaker": "Receptionist",
+            "text": "Good afternoon, Westbridge Language Centre. How can I help?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hello. I'm calling about your evening courses. I was thinking of French, but actually my partner's family is from Chile, so I'd like to learn Spanish."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "That's a good reason. We have a beginners' Spanish course starting soon. Can I take your name first?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Yes, it's Sarah Brennan. Brennan is B-R-E-N-N-A-N."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Thank you, Ms Brennan. The next course starts on the sixteenth of January."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Oh good. What days are the classes?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "They are on Tuesdays and Thursdays. Each class lasts two hours, from seven until nine in the evening."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's a bit late for me. Is there anything earlier?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "I'm afraid not for beginners, but the Saturday group begins in March, if that helps."
+          },
+          {
+            "speaker": "Caller",
+            "text": "I think evenings will be all right. How long is the course?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "It runs for ten weeks, with a short test at the end, and you receive a certificate if you pass."
+          },
+          {
+            "speaker": "Caller",
+            "text": "And what does it cost?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "The normal fee is one hundred and fifty pounds. However, if you book before the first of December, there is a reduced price of one hundred and thirty-five pounds."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's helpful. Does that include books?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "No, the textbook is extra. It costs twenty-two pounds, and you can buy it from the office on your first evening."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Who will be teaching the course?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Ms Valdés. That's V-A-L-D-E-S. She's from Madrid and she's very popular with our students."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Where do the lessons take place?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "In Room twelve, on the second floor. There's a lift, and the car park behind the building is free after six o'clock."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Wonderful. How do I register?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "You can fill in the form on our website, or come into the office with a form of identification. I'll also send you an email confirmation today."
+          },
+          {
+            "speaker": "Caller",
+            "text": "I'll do it online tonight. Thank you very much for your help."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b2-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the enquiry notes. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b2-q1",
+                "number": 1,
+                "prompt": "Caller's surname: ___",
+                "answers": [
+                  "Brennan"
+                ],
+                "explanation": "Người gọi đánh vần họ: B-R-E-N-N-A-N.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 351,
+                  "end": 364,
+                  "text": "B-R-E-N-N-A-N"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q2",
+                "number": 2,
+                "prompt": "Language chosen: ___ (beginners)",
+                "answers": [
+                  "Spanish"
+                ],
+                "explanation": "Ban đầu định học tiếng Pháp nhưng cuối cùng chọn tiếng Tây Ban Nha.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 185,
+                  "end": 210,
+                  "text": "I'd like to learn Spanish"
+                },
+                "keywords": [
+                  "language"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q3",
+                "number": 3,
+                "prompt": "Course starts on ___ January",
+                "answers": [
+                  "16",
+                  "16th",
+                  "sixteenth"
+                ],
+                "explanation": "Khoá học bắt đầu vào ngày 16 tháng 1.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 406,
+                  "end": 440,
+                  "text": "starts on the sixteenth of January"
+                },
+                "keywords": [
+                  "starts"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "begins",
+                    "passage": "starts"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q4",
+                "number": 4,
+                "prompt": "Classes on Tuesdays and ___",
+                "answers": [
+                  "Thursday",
+                  "Thursdays"
+                ],
+                "explanation": "Lớp học vào thứ Ba và thứ Năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 492,
+                  "end": 514,
+                  "text": "Tuesdays and Thursdays"
+                },
+                "keywords": [
+                  "days"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q5",
+                "number": 5,
+                "prompt": "Classes begin at ___ p.m.",
+                "answers": [
+                  "7",
+                  "seven",
+                  "7.00"
+                ],
+                "explanation": "Mỗi buổi học kéo dài hai giờ, từ bảy đến chín giờ tối.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 544,
+                  "end": 580,
+                  "text": "from seven until nine in the evening"
+                },
+                "keywords": [
+                  "time"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q6",
+                "number": 6,
+                "prompt": "Length of course: ___ weeks",
+                "answers": [
+                  "10",
+                  "ten"
+                ],
+                "explanation": "Khoá học kéo dài mười tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 784,
+                  "end": 805,
+                  "text": "It runs for ten weeks"
+                },
+                "keywords": [
+                  "length"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "length",
+                    "passage": "runs for"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q7",
+                "number": 7,
+                "prompt": "Reduced fee for early booking: £ ___",
+                "answers": [
+                  "135",
+                  "one hundred and thirty-five",
+                  "one hundred thirty-five"
+                ],
+                "explanation": "Giá thường là 150 bảng, đặt trước ngày 1/12 thì còn 135 bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1013,
+                  "end": 1066,
+                  "text": "a reduced price of one hundred and thirty-five pounds"
+                },
+                "keywords": [
+                  "fee"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "fee",
+                    "passage": "price"
+                  },
+                  {
+                    "question": "early booking",
+                    "passage": "book before the first of December"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q8",
+                "number": 8,
+                "prompt": "Textbook costs £ ___",
+                "answers": [
+                  "22",
+                  "twenty-two",
+                  "twenty two"
+                ],
+                "explanation": "Sách giáo trình tính riêng, giá 22 bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1138,
+                  "end": 1164,
+                  "text": "It costs twenty-two pounds"
+                },
+                "keywords": [
+                  "textbook"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q9",
+                "number": 9,
+                "prompt": "Teacher: Ms ___",
+                "answers": [
+                  "Valdes",
+                  "Valdés"
+                ],
+                "explanation": "Giáo viên là cô Valdés, được đánh vần V-A-L-D-E-S.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1277,
+                  "end": 1288,
+                  "text": "V-A-L-D-E-S"
+                },
+                "keywords": [
+                  "teacher"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q10",
+                "number": 10,
+                "prompt": "Room number: ___",
+                "answers": [
+                  "12",
+                  "twelve"
+                ],
+                "explanation": "Lớp học ở phòng 12, tầng hai.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1385,
+                  "end": 1420,
+                  "text": "In Room twelve, on the second floor"
+                },
+                "keywords": [
+                  "room"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Welcome to Hallam Court",
+        "topic": "Đời sống hằng ngày",
+        "transcript": [
+          {
+            "speaker": "Warden",
+            "text": "Good evening, everyone, and welcome to Hallam Court. I'm Gerald Pryce, the warden, and I'd like to spend a few minutes explaining how things work here."
+          },
+          {
+            "speaker": "Warden",
+            "text": "First, a bit about the community. This year we have two hundred and ten residents, and more than half of you have come from abroad, so you'll hear many different languages in the corridors."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Let's start with the kitchens. Last year residents cleaned them on a rota, which caused arguments. This year, contractors will clean the communal kitchens every Friday morning, but you must still wash your own plates and pans."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Bicycles. Please don't keep them in your rooms, or in the corridors, because they block the fire exits. There is a covered store behind the main building, and it's locked with a code that reception will give you."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Now the laundry. The laundry room is in the basement, and it's open from seven in the morning until eleven at night. You pay with the Hallam app, and each wash costs one pound fifty. Dryers are free."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Our quiet hours begin at eleven p.m. every night. We know that students like to socialise, but please remember that others may have exams the next morning."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Guests are welcome, but they may stay overnight for a maximum of three nights a month. You must sign them in at reception."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Safety is very important. The fire alarm is tested every Tuesday at ten o'clock in the morning, so don't be alarmed. If it rings at any other time, leave the building immediately."
+          },
+          {
+            "speaker": "Warden",
+            "text": "If you lose your room key, tell reception straight away. A replacement costs twenty-five pounds, and it takes a day or two to be made."
+          },
+          {
+            "speaker": "Warden",
+            "text": "Finally, the welcome dinner. It will be on Saturday evening at seven. Normally it takes place in the dining hall, but the roof is being repaired, so we will hold it in a large tent in the garden. I do hope the weather will be kind."
+          },
+          {
+            "speaker": "Warden",
+            "text": "That's all from me. Reception is open twenty-four hours a day, so please come and ask if you have any problems. Enjoy your first week."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b2-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b2-q11",
+                "number": 11,
+                "prompt": "More than half of the residents are",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "first-year undergraduates"
+                  },
+                  {
+                    "key": "B",
+                    "text": "postgraduates"
+                  },
+                  {
+                    "key": "C",
+                    "text": "international students"
+                  }
+                ],
+                "explanation": "Hơn một nửa cư dân đến từ nước ngoài, tức là sinh viên quốc tế.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 240,
+                  "end": 283,
+                  "text": "more than half of you have come from abroad"
+                },
+                "keywords": [
+                  "residents"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "international",
+                    "passage": "from abroad"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q12",
+                "number": 12,
+                "prompt": "Who will clean the communal kitchens this year?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "residents on a rota"
+                  },
+                  {
+                    "key": "B",
+                    "text": "contractors"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the warden"
+                  }
+                ],
+                "explanation": "Năm ngoái cư dân tự dọn theo lịch, năm nay nhà thầu dọn mỗi sáng thứ Sáu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 454,
+                  "end": 519,
+                  "text": "contractors will clean the communal kitchens every Friday morning"
+                },
+                "keywords": [
+                  "kitchens"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q13",
+                "number": 13,
+                "prompt": "Where should residents keep their bicycles?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "in their rooms"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in the corridors"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in a store behind the main building"
+                  }
+                ],
+                "explanation": "Không để xe trong phòng hay hành lang; có kho có mái che phía sau toà nhà chính.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 676,
+                  "end": 725,
+                  "text": "There is a covered store behind the main building"
+                },
+                "keywords": [
+                  "bicycles"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q14",
+                "number": 14,
+                "prompt": "Where will the welcome dinner be held?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "in the dining hall"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in a tent in the garden"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in the sports centre"
+                  }
+                ],
+                "explanation": "Thường tổ chức ở phòng ăn nhưng mái đang sửa nên dùng lều lớn ngoài vườn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1734,
+                  "end": 1779,
+                  "text": "we will hold it in a large tent in the garden"
+                },
+                "keywords": [
+                  "dinner"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b2-g3",
+            "sortOrder": 3,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b2-q15",
+                "number": 15,
+                "prompt": "The laundry room is in the ___",
+                "answers": [
+                  "basement"
+                ],
+                "explanation": "Phòng giặt nằm ở tầng hầm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 803,
+                  "end": 838,
+                  "text": "The laundry room is in the basement"
+                },
+                "keywords": [
+                  "laundry"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q16",
+                "number": 16,
+                "prompt": "Each wash costs £ ___",
+                "answers": [
+                  "1.50",
+                  "1.5",
+                  "one pound fifty"
+                ],
+                "explanation": "Mỗi lần giặt giá một bảng năm mươi pence; máy sấy miễn phí.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 936,
+                  "end": 967,
+                  "text": "each wash costs one pound fifty"
+                },
+                "keywords": [
+                  "wash"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q17",
+                "number": 17,
+                "prompt": "Quiet hours begin at ___ p.m.",
+                "answers": [
+                  "11",
+                  "eleven"
+                ],
+                "explanation": "Giờ yên tĩnh bắt đầu lúc 11 giờ tối.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 987,
+                  "end": 1023,
+                  "text": "Our quiet hours begin at eleven p.m."
+                },
+                "keywords": [
+                  "quiet hours"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q18",
+                "number": 18,
+                "prompt": "Guests may stay a maximum of ___ nights a month",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Khách được ở lại tối đa ba đêm mỗi tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1196,
+                  "end": 1229,
+                  "text": "a maximum of three nights a month"
+                },
+                "keywords": [
+                  "guests"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q19",
+                "number": 19,
+                "prompt": "The fire alarm is tested every ___ morning",
+                "answers": [
+                  "Tuesday"
+                ],
+                "explanation": "Chuông báo cháy được kiểm tra vào sáng thứ Ba.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1312,
+                  "end": 1347,
+                  "text": "tested every Tuesday at ten o'clock"
+                },
+                "keywords": [
+                  "fire alarm"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q20",
+                "number": 20,
+                "prompt": "A replacement key costs £ ___",
+                "answers": [
+                  "25",
+                  "twenty-five",
+                  "twenty five"
+                ],
+                "explanation": "Chìa khoá thay thế giá 25 bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1506,
+                  "end": 1544,
+                  "text": "A replacement costs twenty-five pounds"
+                },
+                "keywords": [
+                  "key"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A presentation on the printing press",
+        "topic": "Lịch sử",
+        "transcript": [
+          {
+            "speaker": "Dr Ellis",
+            "text": "Right, Chloe, Marcus, let's go through your plan for the presentation on the printing press."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "Thanks. We chose this topic because we both did a module on medieval Europe last year, and we realised we knew very little about how books were produced."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "Also, there's so much material. The library has an entire collection about early printing, including a facsimile of the Gutenberg Bible."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "Good. How have you divided the talk? You have fifteen minutes, remember."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "We have five parts: an introduction, Gutenberg's invention, how printing spread to Italy, its effect on literacy, and a conclusion."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "Let's take them one by one. Start with the introduction. What do you plan to say?"
+          },
+          {
+            "speaker": "Marcus",
+            "text": "A short story about a monk copying a manuscript by hand, which took months, compared with printing."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "It's a nice idea, but I'd rather you opened with something the audience can see. Bring a printed page from the library's collection and pass it round."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "For Gutenberg's invention, we have a lot of technical detail about the metal type and the ink."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "That section needs more evidence. You explain the machine, but you haven't said how we know when it was built. Add a source, perhaps a contemporary letter."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "Okay. The part on Italy is where we've got a map showing the printing centres."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "Excellent, the map is clear and makes your point at once. Don't change that."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "For literacy, we weren't sure whether to include figures about how many people could read."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "The figures are unreliable for that period, so I'd cut them completely and talk about the growth in the number of books instead."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "That makes sense. And for the conclusion, we haven't written much."
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "It's too long at the moment. Aim for thirty seconds, and end with a single memorable idea."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "Who should prepare the slides?"
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "Marcus, you're better with design, so you take the slides, and Chloe, you could handle the script."
+          },
+          {
+            "speaker": "Marcus",
+            "text": "Fine. And should we rehearse in front of other students?"
+          },
+          {
+            "speaker": "Dr Ellis",
+            "text": "Yes, absolutely. Try it out on your classmates in next week's seminar, then come and see me on the twelfth."
+          },
+          {
+            "speaker": "Chloe",
+            "text": "Will do. Thank you, Dr Ellis."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b2-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b2-q21",
+                "number": 21,
+                "prompt": "Why did Chloe and Marcus choose this topic?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Dr Ellis suggested it"
+                  },
+                  {
+                    "key": "B",
+                    "text": "They knew little about how books were produced"
+                  },
+                  {
+                    "key": "C",
+                    "text": "They had seen a museum exhibition"
+                  }
+                ],
+                "explanation": "Chloe nói họ biết rất ít về cách sách được làm ra.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 197,
+                  "end": 246,
+                  "text": "we knew very little about how books were produced"
+                },
+                "keywords": [
+                  "topic"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q22",
+                "number": 22,
+                "prompt": "What does Marcus say about the library?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It has a collection about early printing"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is closed for repairs"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It has very little on the subject"
+                  }
+                ],
+                "explanation": "Marcus nói thư viện có cả một bộ sưu tập về in ấn thời kỳ đầu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 297,
+                  "end": 338,
+                  "text": "an entire collection about early printing"
+                },
+                "keywords": [
+                  "library"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q23",
+                "number": 23,
+                "prompt": "How long is the presentation?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "ten minutes"
+                  },
+                  {
+                    "key": "B",
+                    "text": "fifteen minutes"
+                  },
+                  {
+                    "key": "C",
+                    "text": "twenty minutes"
+                  }
+                ],
+                "explanation": "Dr Ellis nhắc bài thuyết trình dài mười lăm phút.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 424,
+                  "end": 458,
+                  "text": "You have fifteen minutes, remember"
+                },
+                "keywords": [
+                  "long"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b2-g5",
+            "sortOrder": 5,
+            "type": "matching",
+            "instructions": "What does Dr Ellis say about each part of the presentation? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Make it shorter"
+              },
+              {
+                "key": "B",
+                "text": "Add more evidence"
+              },
+              {
+                "key": "C",
+                "text": "Leave it unchanged"
+              },
+              {
+                "key": "D",
+                "text": "Remove the figures"
+              },
+              {
+                "key": "E",
+                "text": "Open with an object"
+              },
+              {
+                "key": "F",
+                "text": "Divide it into two parts"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b2-q24",
+                "number": 24,
+                "prompt": "Introduction",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Thầy muốn phần mở đầu dùng một vật cụ thể khán giả nhìn thấy được.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 800,
+                  "end": 857,
+                  "text": "I'd rather you opened with something the audience can see"
+                },
+                "keywords": [
+                  "introduction"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q25",
+                "number": 25,
+                "prompt": "Gutenberg's invention",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Phần này cần thêm bằng chứng và nguồn tư liệu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1026,
+                  "end": 1058,
+                  "text": "That section needs more evidence"
+                },
+                "keywords": [
+                  "Gutenberg"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q26",
+                "number": 26,
+                "prompt": "Printing in Italy",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Bản đồ rõ ràng nên thầy bảo đừng thay đổi.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1274,
+                  "end": 1319,
+                  "text": "the map is clear and makes your point at once"
+                },
+                "keywords": [
+                  "Italy"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q27",
+                "number": 27,
+                "prompt": "Effect on literacy",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Số liệu không đáng tin nên thầy bảo bỏ hoàn toàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1480,
+                  "end": 1503,
+                  "text": "I'd cut them completely"
+                },
+                "keywords": [
+                  "literacy"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "remove",
+                    "passage": "cut"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q28",
+                "number": 28,
+                "prompt": "Conclusion",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Phần kết quá dài nên thầy bảo rút còn khoảng 30 giây.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1660,
+                  "end": 1682,
+                  "text": "Aim for thirty seconds"
+                },
+                "keywords": [
+                  "conclusion"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "make shorter",
+                    "passage": "too long"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b2-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b2-q29",
+                "number": 29,
+                "prompt": "Who will prepare the slides?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Chloe"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Marcus"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Dr Ellis"
+                  }
+                ],
+                "explanation": "Marcus giỏi thiết kế nên làm phần slide; Chloe viết kịch bản.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1755,
+                  "end": 1812,
+                  "text": "Marcus, you're better with design, so you take the slides"
+                },
+                "keywords": [
+                  "slides"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q30",
+                "number": 30,
+                "prompt": "Where will they practise the presentation?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "in a seminar with classmates"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in Dr Ellis's office"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in the library"
+                  }
+                ],
+                "explanation": "Họ sẽ thử trình bày trước bạn cùng lớp trong buổi seminar tuần sau.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1930,
+                  "end": 1982,
+                  "text": "Try it out on your classmates in next week's seminar"
+                },
+                "keywords": [
+                  "practise"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "practise",
+                    "passage": "try it out"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Bird migration",
+        "topic": "Động vật & Thiên nhiên",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Good morning. Today I want to look at one of the most remarkable journeys in the natural world: bird migration."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Let's start with the numbers. The Arctic tern holds the record for the longest migration. It flies from the Arctic to the Antarctic and back every year, a round trip of about seventy thousand kilometres."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Another champion is the bar-tailed godwit. One bird was tracked flying from Alaska to New Zealand without stopping once. The flight took eleven days, and the bird covered over twelve thousand kilometres."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "How do birds prepare? Before they set off, many species eat so much that they roughly double their body weight. This fat is their fuel, and it can last for days."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Navigation is the next question. Birds use several methods at once. They watch the position of the sun by day and the stars by night, and they can also sense the Earth's magnetic field, almost like having a built-in compass."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A surprising discovery concerns sleep. Birds on long flights cannot rest in the usual way, so some species sleep with only half of their brain at a time, while the other half stays awake and controls flying."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The champion here is the common swift. After leaving the nest, a young swift may stay in the air for up to ten months, feeding and even sleeping while flying."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "How do we know all this? Until recently, we only knew where birds started and finished. Now researchers fit tiny devices called geolocators, which weigh about one gram, and record light levels so the bird's position can be worked out."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Of course, migration is increasingly dangerous. One problem is light pollution. Bright cities confuse birds at night, and thousands collide with tall buildings each year."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Another problem is the loss of stopover sites. Many birds rest in wetlands along their route, and these are being drained for farmland. If a single site disappears, a whole population can be affected."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "So what can be done? The most effective approach has been agreements between countries. Because birds cross many borders, international treaties are the best way to protect their routes."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In the next lecture, we'll look at how climate change is shifting the timing of migration."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b2-g7",
+            "sortOrder": 7,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b2-q31",
+                "number": 31,
+                "prompt": "Arctic tern: round trip of about ___ km",
+                "answers": [
+                  "70,000",
+                  "70000",
+                  "seventy thousand"
+                ],
+                "explanation": "Nhạn biển Bắc Cực bay khứ hồi khoảng 70.000 km.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 282,
+                  "end": 315,
+                  "text": "about seventy thousand kilometres"
+                },
+                "keywords": [
+                  "tern"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q32",
+                "number": 32,
+                "prompt": "Bar-tailed godwit: flight took ___ days",
+                "answers": [
+                  "11",
+                  "eleven"
+                ],
+                "explanation": "Chuyến bay từ Alaska đến New Zealand kéo dài mười một ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 439,
+                  "end": 466,
+                  "text": "The flight took eleven days"
+                },
+                "keywords": [
+                  "godwit"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q33",
+                "number": 33,
+                "prompt": "Before migrating, birds roughly double their body ___",
+                "answers": [
+                  "weight"
+                ],
+                "explanation": "Trước khi di cư nhiều loài ăn nhiều đến mức tăng gấp đôi trọng lượng.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 601,
+                  "end": 633,
+                  "text": "roughly double their body weight"
+                },
+                "keywords": [
+                  "prepare"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q34",
+                "number": 34,
+                "prompt": "Birds sense the Earth's ___ field",
+                "answers": [
+                  "magnetic"
+                ],
+                "explanation": "Chim cảm nhận từ trường Trái Đất như một chiếc la bàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 844,
+                  "end": 870,
+                  "text": "the Earth's magnetic field"
+                },
+                "keywords": [
+                  "navigation"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q35",
+                "number": 35,
+                "prompt": "Some species sleep with half of their ___",
+                "answers": [
+                  "brain"
+                ],
+                "explanation": "Một số loài chỉ ngủ một nửa bộ não mỗi lúc.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1030,
+                  "end": 1064,
+                  "text": "only half of their brain at a time"
+                },
+                "keywords": [
+                  "sleep"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q36",
+                "number": 36,
+                "prompt": "A young swift may stay in the air for up to ___ months",
+                "answers": [
+                  "10",
+                  "ten"
+                ],
+                "explanation": "Chim yến non có thể bay liên tục tới mười tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1222,
+                  "end": 1238,
+                  "text": "up to ten months"
+                },
+                "keywords": [
+                  "swift"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q37",
+                "number": 37,
+                "prompt": "Researchers fit tiny ___ weighing about one gram",
+                "answers": [
+                  "geolocators"
+                ],
+                "explanation": "Thiết bị nhỏ gọi là geolocator nặng khoảng một gam.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1389,
+                  "end": 1420,
+                  "text": "tiny devices called geolocators"
+                },
+                "keywords": [
+                  "devices"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q38",
+                "number": 38,
+                "prompt": "___ pollution from cities confuses birds at night",
+                "answers": [
+                  "Light"
+                ],
+                "explanation": "Ô nhiễm ánh sáng từ thành phố làm chim bị mất phương hướng ban đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1565,
+                  "end": 1595,
+                  "text": "One problem is light pollution"
+                },
+                "keywords": [
+                  "pollution"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q39",
+                "number": 39,
+                "prompt": "Stopover wetlands are being drained for ___",
+                "answers": [
+                  "farmland"
+                ],
+                "explanation": "Các vùng đất ngập nước nơi chim nghỉ đang bị rút nước để làm đất canh tác.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1797,
+                  "end": 1823,
+                  "text": "being drained for farmland"
+                },
+                "keywords": [
+                  "wetlands"
+                ]
+              },
+              {
+                "id": "ielts-l-b2-q40",
+                "number": 40,
+                "prompt": "International ___ are the best way to protect routes",
+                "answers": [
+                  "treaties"
+                ],
+                "explanation": "Vì chim bay qua nhiều biên giới nên hiệp ước quốc tế là cách bảo vệ tốt nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2013,
+                  "end": 2052,
+                  "text": "international treaties are the best way"
+                },
+                "keywords": [
+                  "protect"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

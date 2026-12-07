@@ -116,7 +116,10 @@ export function buildCurriculum(src = loadSources()) {
   const pronIn = (stages) => pron.filter((id) => stages.includes(src.pronunciation.get(id).stage));
   const testGroups = (skill, types) =>
     [...src.tests.entries()].filter(([, t]) => t.skill === skill).flatMap(([file, t]) => t.sections.flatMap((s) => s.groups.filter((g) => types.includes(g.type)).map((g) => ({ ref: `test:${file}#${g.id}`, g, s }))));
-  const sections = (skill) => [...src.tests.entries()].filter(([, t]) => t.skill === skill).flatMap(([file, t]) => t.sections.map((s) => `test:${file}#s${s.no}`));
+  /** Section refs, part 1 of every test first, then part 2, …: when sections run short, every test still gets used. */
+  const sections = (skill) =>
+    [...src.tests.entries()].filter(([, t]) => t.skill === skill).flatMap(([file, t]) => t.sections.map((s) => ({ ref: `test:${file}#s${s.no}`, no: s.no })))
+      .sort((a, b) => a.no - b.no).map((s) => s.ref);
   const sectionOf = (ref) => { const [file, part] = ref.slice(5).split("#"); return src.tests.get(file).sections.find((s) => `s${s.no}` === part); };
 
   // ---- Item builders: { kind, ref, minutes, title_vi, goal_vi } ----

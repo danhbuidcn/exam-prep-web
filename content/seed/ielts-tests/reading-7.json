@@ -1,0 +1,1217 @@
+{
+  "id": "48cc88ad-315c-4772-b323-d46575cb17ab",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 4,
+  "title": "Reading Academic mẫu B · Test 4",
+  "kind": "full",
+  "topics": [
+    "Vật liệu & Môi trường",
+    "Lịch sử & Khoa học",
+    "Đại dương & Khoa học"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Bamboo as a building material",
+        "topic": "Vật liệu & Môi trường",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Bamboo is technically a grass, yet some species grow taller than a three-storey building and can add up to a metre in height in a single day. This speed is its greatest attraction as a building material. A timber tree may need decades to mature, whereas a bamboo plant reaches usable size in three to five years, and when its stems are cut, the root system continues to produce new shoots without replanting."
+          },
+          {
+            "label": "B",
+            "text": "The strength of bamboo has long been recognised in the regions where it grows naturally. Its stems are hollow and divided by solid joints, a structure that resists bending and allows slender poles to carry heavy loads. Tests in engineering laboratories have shown that, weight for weight, the tensile strength of some bamboo fibres is comparable with that of steel, although individual poles vary considerably and must be graded before use."
+          },
+          {
+            "label": "C",
+            "text": "Using bamboo in buildings presents difficulties. Untreated stems are attacked by insects and fungi, and in damp conditions a pole may last only a few years. Traditional builders soaked cut poles in water or smoked them over fires, while modern workshops apply borax-based solutions that make the sugars in the stem unattractive to pests. Another problem is the round, tapering shape of the stems, which makes it hard to join them securely. Steel bolts and cement-filled joints have been developed to solve this."
+          },
+          {
+            "label": "D",
+            "text": "A more recent development is engineered bamboo, in which stems are split into strips, treated, and glued under pressure to form boards and beams of uniform size. These products can be handled with ordinary carpentry tools and are accepted more easily by building regulations, which were written for standard materials. The process, however, uses adhesives and considerable energy, and critics note that it reduces some of the environmental advantages of the plant in its natural form."
+          },
+          {
+            "label": "E",
+            "text": "Whether bamboo will become widely used outside its home regions depends on several factors. Growers need guaranteed buyers before planting large areas, and designers need reliable data on strength and durability. Governments could encourage the industry by including bamboo in official building codes. Supporters believe that, if these obstacles are removed, the plant could replace a meaningful share of the concrete and steel currently used in housing, with a lower impact on the climate. Sceptics reply that transporting poles over long distances would cancel much of that benefit."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b4-g1",
+            "sortOrder": 1,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–E from the list of headings below. Write the correct number, i–vii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "Manufactured boards as an alternative to raw poles"
+              },
+              {
+                "key": "ii",
+                "text": "The decline of the timber industry"
+              },
+              {
+                "key": "iii",
+                "text": "Overcoming problems of decay and construction"
+              },
+              {
+                "key": "iv",
+                "text": "A plant that grows with remarkable speed"
+              },
+              {
+                "key": "v",
+                "text": "Conditions needed for wider adoption"
+              },
+              {
+                "key": "vi",
+                "text": "A comparison of bamboo with the cost of steel"
+              },
+              {
+                "key": "vii",
+                "text": "Natural features that give bamboo its strength"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b4-q1",
+                "number": 1,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn A: tre lớn rất nhanh, đạt kích cỡ dùng được sau 3–5 năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 254,
+                  "end": 311,
+                  "text": "a bamboo plant reaches usable size in three to five years"
+                },
+                "keywords": [
+                  "speed",
+                  "years"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q2",
+                "number": 2,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "vii"
+                ],
+                "explanation": "Đoạn B: cấu trúc rỗng có đốt đặc tạo nên độ bền tự nhiên.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 549,
+                  "end": 627,
+                  "text": "a structure that resists bending and allows slender poles to carry heavy loads"
+                },
+                "keywords": [
+                  "strength",
+                  "hollow"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q3",
+                "number": 3,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn C: nêu vấn đề mối mọt, nấm và khó nối, cùng cách khắc phục.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 901,
+                  "end": 950,
+                  "text": "Untreated stems are attacked by insects and fungi"
+                },
+                "keywords": [
+                  "problems",
+                  "treated"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q4",
+                "number": 4,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn D: tre ép thành ván, dầm công nghiệp.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1394,
+                  "end": 1449,
+                  "text": "engineered bamboo, in which stems are split into strips"
+                },
+                "keywords": [
+                  "engineered",
+                  "boards"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q5",
+                "number": 5,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn E: những điều kiện cần có để tre được dùng rộng rãi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1943,
+                  "end": 2001,
+                  "text": "Growers need guaranteed buyers before planting large areas"
+                },
+                "keywords": [
+                  "factors",
+                  "depends"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g2",
+            "sortOrder": 2,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b4-q6",
+                "number": 6,
+                "prompt": "Some bamboo plants can grow very quickly.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: có loài tre cao thêm tới một mét trong một ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 93,
+                  "end": 140,
+                  "text": "can add up to a metre in height in a single day"
+                },
+                "keywords": [
+                  "grow",
+                  "quickly"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "grow very quickly",
+                    "passage": "add up to a metre in a single day"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q7",
+                "number": 7,
+                "prompt": "Bamboo roots must be replanted after the stems are cut.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn A: rễ tiếp tục mọc chồi mới mà không cần trồng lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 341,
+                  "end": 407,
+                  "text": "the root system continues to produce new shoots without replanting"
+                },
+                "keywords": [
+                  "replanted",
+                  "roots"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q8",
+                "number": 8,
+                "prompt": "Bamboo poles must be graded because their strength varies.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn B: từng cây khác nhau nhiều nên phải phân loại trước khi dùng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 785,
+                  "end": 849,
+                  "text": "individual poles vary considerably and must be graded before use"
+                },
+                "keywords": [
+                  "graded",
+                  "vary"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q9",
+                "number": 9,
+                "prompt": "Engineered bamboo costs less than ordinary timber.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn D không đề cập giá của tre công nghiệp so với gỗ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1527,
+                  "end": 1586,
+                  "text": "These products can be handled with ordinary carpentry tools"
+                },
+                "keywords": [
+                  "cost",
+                  "timber"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g3",
+            "sortOrder": 3,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-b4-q10",
+                "number": 10,
+                "prompt": "What are bamboo stems divided by, helping them to resist bending?",
+                "answers": [
+                  "solid joints"
+                ],
+                "explanation": "Đoạn B: thân tre rỗng nhưng chia bởi các đốt đặc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 524,
+                  "end": 547,
+                  "text": "divided by solid joints"
+                },
+                "keywords": [
+                  "divided",
+                  "joints"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q11",
+                "number": 11,
+                "prompt": "What kind of solutions do modern workshops apply to protect poles from pests?",
+                "answers": [
+                  "borax-based solutions",
+                  "borax-based"
+                ],
+                "explanation": "Đoạn C: xưởng hiện đại dùng dung dịch gốc borax.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1106,
+                  "end": 1133,
+                  "text": "apply borax-based solutions"
+                },
+                "keywords": [
+                  "workshops",
+                  "pests"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q12",
+                "number": 12,
+                "prompt": "What do critics say engineered bamboo reduces?",
+                "answers": [
+                  "environmental advantages"
+                ],
+                "explanation": "Đoạn D: người phê bình nói nó làm giảm lợi thế môi trường của cây.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1771,
+                  "end": 1828,
+                  "text": "reduces some of the environmental advantages of the plant"
+                },
+                "keywords": [
+                  "critics",
+                  "reduces"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "critics say",
+                    "passage": "critics note"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q13",
+                "number": 13,
+                "prompt": "What could governments include bamboo in to encourage the industry?",
+                "answers": [
+                  "building codes",
+                  "official building codes"
+                ],
+                "explanation": "Đoạn E: chính phủ có thể đưa tre vào quy chuẩn xây dựng chính thức.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2108,
+                  "end": 2151,
+                  "text": "including bamboo in official building codes"
+                },
+                "keywords": [
+                  "governments",
+                  "encourage"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "The long search for a standard measure",
+        "topic": "Lịch sử & Khoa học",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Every society that trades needs units of measurement, and the earliest were taken from the human body. The cubit, used in ancient Egypt and Mesopotamia, was the distance from the elbow to the tip of the middle finger, while the foot, the hand and the pace need no explanation. The difficulty was obvious: bodies differ, and a merchant with long arms could cheat a customer without breaking any rule."
+          },
+          {
+            "label": "B",
+            "text": "To limit such disputes, rulers began to fix their own standards. A royal cubit was kept as a rod of black granite in ancient Egypt, and official copies were issued to builders, who were expected to check their working rods against it regularly. In medieval Europe, local lords and towns kept metal bars and weights in public buildings, but the values often differed from one market to the next, so a pound in one city might be heavier than in another."
+          },
+          {
+            "label": "C",
+            "text": "Variety within a single country created serious inefficiencies. By the eighteenth century, one large European state was thought to use hundreds of thousands of different units, many with the same name but different values. Tax collectors, engineers and scientists complained that the system hindered trade and made it difficult to compare results from different laboratories."
+          },
+          {
+            "label": "D",
+            "text": "The turning point came in the 1790s, when a group of scientists proposed a decimal system, in which each unit is related to the next by a factor of ten. The base unit of length, the metre, was defined as a fraction of the distance from the pole to the equator along a meridian, a choice intended to make the standard 'for all people, for all time' because it did not rely on any ruler or country. Two surveyors spent several years measuring an arc of the meridian in order to fix its value."
+          },
+          {
+            "label": "E",
+            "text": "Adoption was slow. Many citizens kept using old units, and in some countries legislation was needed before the new system was accepted. During the nineteenth century, however, scientific societies and international exhibitions promoted its advantages, and an international treaty in 1875 established an organisation to maintain common standards. Prototype bars and cylinders of metal were distributed to member states and compared periodically with a master copy."
+          },
+          {
+            "label": "F",
+            "text": "Modern definitions depend on constants of nature rather than objects. The metre is now defined by the distance light travels in a tiny fraction of a second, and the second itself by the vibrations of atoms. Because these properties are the same everywhere, any laboratory with suitable equipment can reproduce the standard without referring to a physical artefact that might be damaged, lost or slowly change in mass."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b4-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B, C or D.",
+            "questions": [
+              {
+                "id": "ielts-r-b4-q14",
+                "number": 14,
+                "prompt": "What problem with units based on the body does the writer identify?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They were too small for large objects."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Differences between people allowed unfair dealing."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They were quickly forgotten by traders."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Rulers banned their use in markets."
+                  }
+                ],
+                "explanation": "Đoạn A: cơ thể mỗi người khác nhau nên thương nhân tay dài có thể gian lận mà không phạm luật.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 324,
+                  "end": 398,
+                  "text": "a merchant with long arms could cheat a customer without breaking any rule"
+                },
+                "keywords": [
+                  "body",
+                  "cheat"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q15",
+                "number": 15,
+                "prompt": "What were builders in ancient Egypt expected to do with their copies of the royal cubit?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Keep them hidden from merchants."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Return them each year to the ruler."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Check their working rods against them regularly."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Sell them to builders in other cities."
+                  }
+                ],
+                "explanation": "Đoạn B: thợ xây phải đối chiếu thước làm việc với bản chuẩn thường xuyên.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 587,
+                  "end": 644,
+                  "text": "expected to check their working rods against it regularly"
+                },
+                "keywords": [
+                  "builders",
+                  "check"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q16",
+                "number": 16,
+                "prompt": "Why was the metre defined as a fraction of a meridian?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "So that it would not depend on any one ruler or country."
+                  },
+                  {
+                    "key": "B",
+                    "text": "So that it could be copied easily by builders."
+                  },
+                  {
+                    "key": "C",
+                    "text": "So that it matched the old unit used by tax collectors."
+                  },
+                  {
+                    "key": "D",
+                    "text": "So that surveyors could complete their work quickly."
+                  }
+                ],
+                "explanation": "Đoạn D: để chuẩn không phụ thuộc vào bất kỳ nhà cai trị hay quốc gia nào.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1579,
+                  "end": 1626,
+                  "text": "because it did not rely on any ruler or country"
+                },
+                "keywords": [
+                  "metre",
+                  "meridian"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "not depend on",
+                    "passage": "did not rely on"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q17",
+                "number": 17,
+                "prompt": "What is the main advantage of modern definitions based on constants of nature?",
+                "answers": [
+                  "D"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They use fewer units than older systems."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They are cheaper to teach in schools."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They no longer need international agreement."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They can be reproduced by any suitably equipped laboratory."
+                  }
+                ],
+                "explanation": "Đoạn F: phòng thí nghiệm nào có thiết bị phù hợp cũng tái tạo được chuẩn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2445,
+                  "end": 2510,
+                  "text": "any laboratory with suitable equipment can reproduce the standard"
+                },
+                "keywords": [
+                  "reproduce",
+                  "laboratory"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g5",
+            "sortOrder": 5,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b4-q18",
+                "number": 18,
+                "prompt": "Cubit: distance from the elbow to the tip of the ___ finger",
+                "answers": [
+                  "middle"
+                ],
+                "explanation": "Đoạn A: khuỷu tay đến đầu ngón giữa.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 192,
+                  "end": 216,
+                  "text": "tip of the middle finger"
+                },
+                "keywords": [
+                  "cubit",
+                  "elbow"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q19",
+                "number": 19,
+                "prompt": "Royal cubit in Egypt: a rod of black ___",
+                "answers": [
+                  "granite"
+                ],
+                "explanation": "Đoạn B: thước vua làm bằng đá granit đen.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 501,
+                  "end": 514,
+                  "text": "black granite"
+                },
+                "keywords": [
+                  "royal cubit",
+                  "rod"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q20",
+                "number": 20,
+                "prompt": "Medieval Europe: metal bars and weights kept in ___ buildings",
+                "answers": [
+                  "public"
+                ],
+                "explanation": "Đoạn B: thanh kim loại và quả cân được giữ trong các toà nhà công cộng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 688,
+                  "end": 735,
+                  "text": "kept metal bars and weights in public buildings"
+                },
+                "keywords": [
+                  "medieval",
+                  "weights"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q21",
+                "number": 21,
+                "prompt": "Decimal system: each unit is related to the next by a factor of ___",
+                "answers": [
+                  "ten"
+                ],
+                "explanation": "Đoạn D: mỗi đơn vị liên hệ với đơn vị kế tiếp theo hệ số mười.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1367,
+                  "end": 1382,
+                  "text": "a factor of ten"
+                },
+                "keywords": [
+                  "decimal",
+                  "factor"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q22",
+                "number": 22,
+                "prompt": "1875 treaty: set up an ___ to maintain common standards",
+                "answers": [
+                  "organisation",
+                  "organization"
+                ],
+                "explanation": "Đoạn E: hiệp ước năm 1875 lập ra một tổ chức duy trì chuẩn chung.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2011,
+                  "end": 2067,
+                  "text": "established an organisation to maintain common standards"
+                },
+                "keywords": [
+                  "treaty",
+                  "1875"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g6",
+            "sortOrder": 6,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b4-q23",
+                "number": 23,
+                "prompt": "a reference to difficulties caused by different units sharing the same name",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: nhiều đơn vị trùng tên nhưng giá trị khác nhau.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1031,
+                  "end": 1075,
+                  "text": "many with the same name but different values"
+                },
+                "keywords": [
+                  "same name",
+                  "different values"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q24",
+                "number": 24,
+                "prompt": "an explanation of how copies of a standard were shared between countries",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: các mẫu chuẩn bằng kim loại được chuyển tới các nước thành viên.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2069,
+                  "end": 2140,
+                  "text": "Prototype bars and cylinders of metal were distributed to member states"
+                },
+                "keywords": [
+                  "copies",
+                  "distributed"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "shared",
+                    "passage": "distributed"
+                  },
+                  {
+                    "question": "countries",
+                    "passage": "member states"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q25",
+                "number": 25,
+                "prompt": "a description of the effort needed to determine the value of a new unit",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: hai nhà trắc địa mất nhiều năm đo cung kinh tuyến.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1628,
+                  "end": 1694,
+                  "text": "Two surveyors spent several years measuring an arc of the meridian"
+                },
+                "keywords": [
+                  "effort",
+                  "surveyors"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q26",
+                "number": 26,
+                "prompt": "a mention of the use of parts of the body as a basis for measurement",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn A: các đơn vị đầu tiên lấy từ cơ thể người.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 58,
+                  "end": 101,
+                  "text": "the earliest were taken from the human body"
+                },
+                "keywords": [
+                  "body",
+                  "earliest"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Listening to the sea",
+        "topic": "Đại dương & Khoa học",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "The ocean is far from silent. Beneath the surface, waves, rain, earthquakes and the calls of animals create a constant background of noise, and because water carries sound about four times faster than air, these signals can travel enormous distances. Marine scientists have therefore turned to underwater microphones, known as hydrophones, as a way of studying places that are too deep, too remote or too dark to observe directly."
+          },
+          {
+            "label": "B",
+            "text": "Hydrophones have transformed the study of whales. Many species depend on sound for navigation, hunting and communication, and a single recorder anchored to the seabed can monitor the calls of animals over an area of hundreds of square kilometres for months. Researchers can identify species from the pattern of their calls, count individuals, and track seasonal movements without ever seeing the animals. In some regions, recordings have revealed whales in places where visual surveys had found none."
+          },
+          {
+            "label": "C",
+            "text": "Sound can also reveal the health of other ecosystems. A healthy coral reef is surprisingly noisy, filled with the snapping and grunting of shrimps and fish, and young fish larvae have been shown to swim towards reef sounds when choosing a place to settle. Damaged reefs are much quieter. Some teams have placed loudspeakers on degraded reefs to broadcast recordings of healthy ones, and early trials suggest that this attracts more fish than silent control sites, though it is not clear whether the effect lasts."
+          },
+          {
+            "label": "D",
+            "text": "Human activity has made the ocean louder. Commercial shipping produces low-frequency noise that spreads across entire basins, and the seismic surveys used to search for oil and gas generate powerful blasts every few seconds. Studies suggest that noise can cause animals to change their calls, to leave important feeding areas, or to lose the ability to detect predators. Because the effects are gradual and difficult to see, they have long received less attention than visible forms of pollution such as plastic."
+          },
+          {
+            "label": "E",
+            "text": "Possible solutions exist. Ships can be fitted with propellers designed to reduce bubbles, which are a major source of noise, and slowing a vessel by a few knots can cut its noise considerably. Some ports offer lower fees to quieter ships, and shipping lanes can be moved away from habitats where animals feed or breed. Such measures are inexpensive compared with the cost of redesigning entire fleets, though they depend on agreement between countries."
+          },
+          {
+            "label": "F",
+            "text": "Listening technology continues to advance. Cheaper recorders and artificial intelligence programs that can sort millions of hours of recordings automatically are now available, which allows small research groups to take part in work that once required large budgets. Scientists emphasise, however, that sound should be combined with other kinds of observation, since silence does not necessarily mean absence, and an animal may be present but quiet."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b4-g7",
+            "sortOrder": 7,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b4-q27",
+                "number": 27,
+                "prompt": "Sound travels faster through water than through air.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn A: nước truyền âm nhanh gấp khoảng bốn lần không khí.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 152,
+                  "end": 204,
+                  "text": "water carries sound about four times faster than air"
+                },
+                "keywords": [
+                  "faster",
+                  "water"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q28",
+                "number": 28,
+                "prompt": "Hydrophones are useful in places that are difficult to observe directly.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn A: chúng dùng cho nơi quá sâu, xa hoặc tối để quan sát trực tiếp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 377,
+                  "end": 429,
+                  "text": "too deep, too remote or too dark to observe directly"
+                },
+                "keywords": [
+                  "hydrophones",
+                  "difficult"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q29",
+                "number": 29,
+                "prompt": "Visual surveys find whales more reliably than sound recordings do.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn B: ghi âm phát hiện cá voi ở nơi khảo sát bằng mắt không thấy.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 854,
+                  "end": 931,
+                  "text": "recordings have revealed whales in places where visual surveys had found none"
+                },
+                "keywords": [
+                  "visual surveys",
+                  "recordings"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q30",
+                "number": 30,
+                "prompt": "Fish larvae prefer to settle on reefs with a lot of plant growth.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn C chỉ nói ấu trùng bơi về phía âm thanh rạn san hô, không nhắc đến thực vật.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1095,
+                  "end": 1188,
+                  "text": "young fish larvae have been shown to swim towards reef sounds when choosing a place to settle"
+                },
+                "keywords": [
+                  "larvae",
+                  "plant"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q31",
+                "number": 31,
+                "prompt": "Noise pollution has received as much attention as plastic pollution.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn D: ô nhiễm tiếng ồn lâu nay ít được chú ý hơn rác nhựa.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1878,
+                  "end": 1959,
+                  "text": "have long received less attention than visible forms of pollution such as plastic"
+                },
+                "keywords": [
+                  "attention",
+                  "plastic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g8",
+            "sortOrder": 8,
+            "type": "summary_completion",
+            "instructions": "Complete the summary using the list of words, A–G, below. Write the correct letter.",
+            "options": [
+              {
+                "key": "A",
+                "text": "bubbles"
+              },
+              {
+                "key": "B",
+                "text": "fees"
+              },
+              {
+                "key": "C",
+                "text": "lanes"
+              },
+              {
+                "key": "D",
+                "text": "speeds"
+              },
+              {
+                "key": "E",
+                "text": "programs"
+              },
+              {
+                "key": "F",
+                "text": "fleets"
+              },
+              {
+                "key": "G",
+                "text": "recorders"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b4-q32",
+                "number": 32,
+                "prompt": "Propellers can be designed to reduce ___, which are a major source of noise.",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn E: chân vịt thiết kế để giảm bọt khí, nguồn gây ồn lớn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2036,
+                  "end": 2085,
+                  "text": "reduce bubbles, which are a major source of noise"
+                },
+                "keywords": [
+                  "propellers",
+                  "noise"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q33",
+                "number": 33,
+                "prompt": "Some ports offer lower ___ to quieter ships.",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn E: một số cảng giảm phí cho tàu êm hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2172,
+                  "end": 2199,
+                  "text": "lower fees to quieter ships"
+                },
+                "keywords": [
+                  "ports",
+                  "quieter"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q34",
+                "number": 34,
+                "prompt": "Shipping ___ can be moved away from habitats where animals feed or breed.",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn E: có thể dời tuyến hàng hải khỏi nơi động vật kiếm ăn hoặc sinh sản.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2205,
+                  "end": 2251,
+                  "text": "shipping lanes can be moved away from habitats"
+                },
+                "keywords": [
+                  "moved",
+                  "habitats"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q35",
+                "number": 35,
+                "prompt": "Artificial intelligence ___ can sort millions of hours of recordings automatically.",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn F: chương trình trí tuệ nhân tạo tự động phân loại hàng triệu giờ ghi âm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2481,
+                  "end": 2559,
+                  "text": "artificial intelligence programs that can sort millions of hours of recordings"
+                },
+                "keywords": [
+                  "artificial intelligence",
+                  "sort"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q36",
+                "number": 36,
+                "prompt": "Cheaper ___ now allow small research groups to take part in the work.",
+                "answers": [
+                  "G"
+                ],
+                "explanation": "Đoạn F: máy ghi rẻ hơn giúp nhóm nghiên cứu nhỏ tham gia.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2459,
+                  "end": 2476,
+                  "text": "Cheaper recorders"
+                },
+                "keywords": [
+                  "cheaper",
+                  "small research groups"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g9",
+            "sortOrder": 9,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E.",
+            "questions": [
+              {
+                "id": "ielts-r-b4-q37",
+                "number": 37,
+                "prompt": "Which TWO effects of noise on animals are mentioned in paragraph D?",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They may change their calls."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They may stop breeding entirely."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They may leave important feeding areas."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They may grow to a larger size."
+                  },
+                  {
+                    "key": "E",
+                    "text": "They may migrate earlier in the year."
+                  }
+                ],
+                "explanation": "Đoạn D nêu hai tác động: đổi tiếng kêu và rời khu kiếm ăn quan trọng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1718,
+                  "end": 1773,
+                  "text": "to change their calls, to leave important feeding areas"
+                },
+                "keywords": [
+                  "noise",
+                  "animals"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b4-g10",
+            "sortOrder": 10,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b4-q39",
+                "number": 39,
+                "prompt": "What can researchers do with the pattern of whale calls?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Measure the depth of the ocean."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Identify the species of whale."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Predict the arrival of storms."
+                  }
+                ],
+                "explanation": "Đoạn B: dựa vào mẫu tiếng kêu để xác định loài.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 706,
+                  "end": 754,
+                  "text": "identify species from the pattern of their calls"
+                },
+                "keywords": [
+                  "pattern",
+                  "calls"
+                ]
+              },
+              {
+                "id": "ielts-r-b4-q40",
+                "number": 40,
+                "prompt": "What do scientists emphasise about sound in paragraph F?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It should replace all visual methods."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is only useful for studying whales."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It should be combined with other kinds of observation."
+                  }
+                ],
+                "explanation": "Đoạn F: nên kết hợp âm thanh với các hình thức quan sát khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2719,
+                  "end": 2775,
+                  "text": "sound should be combined with other kinds of observation"
+                },
+                "keywords": [
+                  "emphasise",
+                  "combined"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

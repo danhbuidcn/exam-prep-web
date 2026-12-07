@@ -1,0 +1,1270 @@
+{
+  "id": "c43fc58c-f40d-4a77-9dce-4155565b5187",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 7,
+  "title": "Listening mẫu B · Test 7",
+  "kind": "full",
+  "topics": [
+    "Sức khoẻ",
+    "Văn hoá & Giải trí",
+    "Xã hội học",
+    "Năng lượng"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Joining a gym",
+        "topic": "Sức khoẻ",
+        "transcript": [
+          {
+            "speaker": "Advisor",
+            "text": "Good evening, Pulse Fitness, you're through to Marco. How can I help?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hi, I saw your advert and I'm interested in joining. Could you tell me about the membership options?"
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Of course. May I take your surname first, so I can set up a file?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Kowalczyk. It's K-O-W-A-L-C-Z-Y-K."
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Thank you. Are you a student? We have a reduced rate."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Yes, I'm in my second year at the university."
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Then the student membership is twenty-eight pounds a month. The standard one is thirty-five, but you won't need that."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Is there a contract? I might go home for the summer."
+          },
+          {
+            "speaker": "Advisor",
+            "text": "The contract runs for twelve months, but you can freeze it for up to three months if you're away. You just need to tell us two weeks in advance."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's helpful. Do I have to pay to join?"
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Normally there's a joining fee of forty pounds, but we've waived it this month, so you'd pay nothing."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Excellent. What happens when I first arrive?"
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Every new member has a free induction session. The next one is on Wednesday at six in the evening. It lasts about an hour, and you'll meet your personal trainer, whose name is Marisol. That's M-A-R-I-S-O-L."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Great. What should I bring?"
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Please wear clean indoor trainers, as outdoor shoes aren't allowed on the gym floor. We provide towels and there are free lockers."
+          },
+          {
+            "speaker": "Caller",
+            "text": "And what are the opening hours? I'd like to swim after lectures."
+          },
+          {
+            "speaker": "Advisor",
+            "text": "The gym is open from six in the morning until ten at night, but the pool closes earlier, at eight on Fridays."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's fine. I usually go on Tuesdays anyway."
+          },
+          {
+            "speaker": "Advisor",
+            "text": "Perfect. Bring your student card with you on Wednesday, and I'll finalise the membership then."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Thanks very much. I'll see you then."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b7-g1",
+            "sortOrder": 1,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b7-q1",
+                "number": 1,
+                "prompt": "The caller's surname is ___",
+                "answers": [
+                  "Kowalczyk"
+                ],
+                "explanation": "Người gọi đánh vần họ là K-O-W-A-L-C-Z-Y-K.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 256,
+                  "end": 273,
+                  "text": "K-O-W-A-L-C-Z-Y-K"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q2",
+                "number": 2,
+                "prompt": "Student membership costs £ ___ a month",
+                "answers": [
+                  "28",
+                  "twenty-eight",
+                  "twenty eight"
+                ],
+                "explanation": "Gói sinh viên giá 28 bảng một tháng (gói thường là 35).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 409,
+                  "end": 436,
+                  "text": "twenty-eight pounds a month"
+                },
+                "keywords": [
+                  "student"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q3",
+                "number": 3,
+                "prompt": "The contract lasts ___ months",
+                "answers": [
+                  "12",
+                  "twelve"
+                ],
+                "explanation": "Hợp đồng kéo dài mười hai tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 551,
+                  "end": 586,
+                  "text": "The contract runs for twelve months"
+                },
+                "keywords": [
+                  "contract"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q4",
+                "number": 4,
+                "prompt": "Membership can be frozen for up to ___ months",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Có thể tạm dừng thẻ tối đa ba tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 600,
+                  "end": 632,
+                  "text": "freeze it for up to three months"
+                },
+                "keywords": [
+                  "freeze"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q5",
+                "number": 5,
+                "prompt": "Members must give ___ weeks' notice to freeze",
+                "answers": [
+                  "2",
+                  "two"
+                ],
+                "explanation": "Phải báo trước hai tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 674,
+                  "end": 694,
+                  "text": "two weeks in advance"
+                },
+                "keywords": [
+                  "notice"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "notice",
+                    "passage": "in advance"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q6",
+                "number": 6,
+                "prompt": "The normal joining fee is £ ___",
+                "answers": [
+                  "40",
+                  "forty"
+                ],
+                "explanation": "Phí gia nhập thông thường là 40 bảng nhưng tháng này được miễn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 757,
+                  "end": 786,
+                  "text": "a joining fee of forty pounds"
+                },
+                "keywords": [
+                  "joining fee"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q7",
+                "number": 7,
+                "prompt": "The induction session is on ___ at six",
+                "answers": [
+                  "Wednesday"
+                ],
+                "explanation": "Buổi hướng dẫn kế tiếp diễn ra vào thứ Tư lúc 6 giờ chiều.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 936,
+                  "end": 986,
+                  "text": "The next one is on Wednesday at six in the evening"
+                },
+                "keywords": [
+                  "induction"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q8",
+                "number": 8,
+                "prompt": "The personal trainer's name is ___",
+                "answers": [
+                  "Marisol"
+                ],
+                "explanation": "Tên huấn luyện viên được đánh vần M-A-R-I-S-O-L.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1081,
+                  "end": 1094,
+                  "text": "M-A-R-I-S-O-L"
+                },
+                "keywords": [
+                  "trainer"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q9",
+                "number": 9,
+                "prompt": "Members must wear clean indoor ___ on the gym floor",
+                "answers": [
+                  "trainers"
+                ],
+                "explanation": "Phải đi giày tập sạch trong nhà, không được đi giày ngoài đường.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1138,
+                  "end": 1159,
+                  "text": "clean indoor trainers"
+                },
+                "keywords": [
+                  "wear"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q10",
+                "number": 10,
+                "prompt": "The pool closes at ___ pm on Fridays",
+                "answers": [
+                  "8",
+                  "eight"
+                ],
+                "explanation": "Hồ bơi đóng cửa lúc 8 giờ tối vào thứ Sáu.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1413,
+                  "end": 1432,
+                  "text": "at eight on Fridays"
+                },
+                "keywords": [
+                  "pool"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "The Orchard Film Club",
+        "topic": "Văn hoá & Giải trí",
+        "transcript": [
+          {
+            "speaker": "Chair",
+            "text": "Good evening, everyone, and welcome to the first meeting of the Orchard Film Club's new season. I'm Henrik Lund, the chair, and I'll start by saying a little about who we are."
+          },
+          {
+            "speaker": "Chair",
+            "text": "The club began twenty years ago, with just eight members and a borrowed projector in somebody's living room. Today we have over a hundred and fifty, and we meet in the church hall on the second Thursday of every month."
+          },
+          {
+            "speaker": "Chair",
+            "text": "Screenings begin at seven thirty. Doors open at seven, which gives you time to find a seat and buy a drink from the bar, where all the profits go towards new equipment."
+          },
+          {
+            "speaker": "Chair",
+            "text": "Several things are new this year. We've bought a new projector, which is much brighter than the old one, so we no longer need to close every curtain. And you can now book seats online instead of phoning the secretary."
+          },
+          {
+            "speaker": "Chair",
+            "text": "I should also mention what has not changed. Membership is still fifteen pounds a year, and we are not planning a larger hall, although some of you have asked, because we like the atmosphere here. Parking remains free in the car park behind the church."
+          },
+          {
+            "speaker": "Chair",
+            "text": "How do we choose the films? Every member can suggest one, and we vote at the summer meeting. Last year the winner was a comedy from Iceland, which we never expected, because most people think of us as a club for serious dramas."
+          },
+          {
+            "speaker": "Chair",
+            "text": "Now let me tell you what's planned. In October we're showing a silent classic, and a pianist, Elena Rossi, will play the music live."
+          },
+          {
+            "speaker": "Chair",
+            "text": "In November, we have a documentary about bees, and the director has agreed to come and answer your questions afterwards."
+          },
+          {
+            "speaker": "Chair",
+            "text": "December is our social evening, so there will be a quiz about film trivia with a bottle of wine as the prize. Bring a friend."
+          },
+          {
+            "speaker": "Chair",
+            "text": "In January we're showing a French thriller, and as the dialogue is quick, we'll offer printed notes with a translation of the key phrases at the door."
+          },
+          {
+            "speaker": "Chair",
+            "text": "And in February, the last film of the season is a new Korean comedy. Afterwards we'll walk to the café on Mill Street for a discussion, and the first coffee is on the club."
+          },
+          {
+            "speaker": "Chair",
+            "text": "If you'd like to join, there are forms on the table by the door. Please fill one in tonight, and welcome again."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b7-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b7-q11",
+                "number": 11,
+                "prompt": "The club began",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "in a cinema"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in a member's living room"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in the church hall"
+                  }
+                ],
+                "explanation": "Câu lạc bộ bắt đầu với tám thành viên và một máy chiếu mượn trong phòng khách.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 238,
+                  "end": 284,
+                  "text": "a borrowed projector in somebody's living room"
+                },
+                "keywords": [
+                  "began"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q12",
+                "number": 12,
+                "prompt": "The club meets on the",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "first Thursday of the month"
+                  },
+                  {
+                    "key": "B",
+                    "text": "second Thursday of the month"
+                  },
+                  {
+                    "key": "C",
+                    "text": "last Friday of the month"
+                  }
+                ],
+                "explanation": "Họ họp vào thứ Năm thứ hai mỗi tháng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 360,
+                  "end": 394,
+                  "text": "the second Thursday of every month"
+                },
+                "keywords": [
+                  "meets"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q13",
+                "number": 13,
+                "prompt": "Profits from the bar are used to",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "pay the rent"
+                  },
+                  {
+                    "key": "B",
+                    "text": "fund trips"
+                  },
+                  {
+                    "key": "C",
+                    "text": "buy new equipment"
+                  }
+                ],
+                "explanation": "Toàn bộ lợi nhuận quầy bar dùng mua thiết bị mới.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 524,
+                  "end": 564,
+                  "text": "all the profits go towards new equipment"
+                },
+                "keywords": [
+                  "profits"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b7-g3",
+            "sortOrder": 3,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO things are new this year?",
+            "questions": [
+              {
+                "id": "ielts-l-b7-q14",
+                "number": 14,
+                "prompt": "New this year",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "a brighter projector"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a larger hall"
+                  },
+                  {
+                    "key": "C",
+                    "text": "online seat booking"
+                  },
+                  {
+                    "key": "D",
+                    "text": "free parking"
+                  },
+                  {
+                    "key": "E",
+                    "text": "a lower membership fee"
+                  }
+                ],
+                "explanation": "Có máy chiếu mới và đặt chỗ trực tuyến; hội trường, phí và bãi đỗ xe không đổi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 601,
+                  "end": 629,
+                  "text": "We've bought a new projector"
+                },
+                "keywords": [
+                  "new"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b7-g4",
+            "sortOrder": 4,
+            "type": "matching",
+            "instructions": "What will be offered with each month's film? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Live music"
+              },
+              {
+                "key": "B",
+                "text": "Talk by the director"
+              },
+              {
+                "key": "C",
+                "text": "Quiz"
+              },
+              {
+                "key": "D",
+                "text": "Translation notes"
+              },
+              {
+                "key": "E",
+                "text": "Discussion in a café"
+              },
+              {
+                "key": "F",
+                "text": "Free popcorn"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b7-q16",
+                "number": 16,
+                "prompt": "October",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Tháng 10 có nghệ sĩ dương cầm chơi nhạc sống.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1351,
+                  "end": 1399,
+                  "text": "a pianist, Elena Rossi, will play the music live"
+                },
+                "keywords": [
+                  "October"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q17",
+                "number": 17,
+                "prompt": "November",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Tháng 11 đạo diễn đến trả lời câu hỏi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1453,
+                  "end": 1521,
+                  "text": "the director has agreed to come and answer your questions afterwards"
+                },
+                "keywords": [
+                  "November"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q18",
+                "number": 18,
+                "prompt": "December",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Tháng 12 là buổi giao lưu có đố vui về phim.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1559,
+                  "end": 1597,
+                  "text": "there will be a quiz about film trivia"
+                },
+                "keywords": [
+                  "December"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q19",
+                "number": 19,
+                "prompt": "January",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Tháng 1 phát ghi chú in sẵn có dịch các cụm từ chính.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1725,
+                  "end": 1788,
+                  "text": "we'll offer printed notes with a translation of the key phrases"
+                },
+                "keywords": [
+                  "January"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q20",
+                "number": 20,
+                "prompt": "February",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Tháng 2 cả nhóm đến quán cà phê để thảo luận.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1883,
+                  "end": 1937,
+                  "text": "we'll walk to the café on Mill Street for a discussion"
+                },
+                "keywords": [
+                  "February"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Neighbourliness in the city",
+        "topic": "Xã hội học",
+        "transcript": [
+          {
+            "speaker": "Dr Haldane",
+            "text": "Mei, Tobias, thanks for coming. I read your draft on neighbourliness in different kinds of housing. What exactly were you measuring?"
+          },
+          {
+            "speaker": "Mei",
+            "text": "We asked residents how well they knew the people living next door, and how often they did favours for one another, like borrowing tools or watching a child."
+          },
+          {
+            "speaker": "Tobias",
+            "text": "We surveyed five areas, and the contrast was bigger than we expected. The first was Elm Court, a tall apartment block. People there barely knew each other, and nearly half had never spoken to the person in the next flat."
+          },
+          {
+            "speaker": "Mei",
+            "text": "Park Lane was the opposite. It's a street of terraced houses with small front gardens, and almost everybody said they chatted with neighbours over the fence."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "That fits a lot of the research. What about the Docklands development?"
+          },
+          {
+            "speaker": "Tobias",
+            "text": "That one has the highest turnover. Most residents had moved in within the last two years, and that's why trust was lowest. People simply hadn't had time to build relationships."
+          },
+          {
+            "speaker": "Mei",
+            "text": "Millbrook estate is a different story. It has a community centre and a lot of events, so it scored highest for shared activities, even though the housing itself is quite basic."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "Interesting. And the fifth area?"
+          },
+          {
+            "speaker": "Tobias",
+            "text": "Church Street, in the old town. It has many elderly residents living alone, and a surprising number said they could go for days without speaking to anyone."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "Then what conclusion are you drawing? I'd be careful not to blame the building type alone."
+          },
+          {
+            "speaker": "Mei",
+            "text": "Agreed. In the discussion we say that design helps, but what really matters is how long people stay, and whether they have places to meet."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "Good. Which previous study will you cite for that idea of shared places?"
+          },
+          {
+            "speaker": "Tobias",
+            "text": "A book by an American sociologist who called cafés and parks 'third places', after home and work."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "Right. One weakness is your sample. Only sixty people answered in total, and they were mostly women. How will you deal with that?"
+          },
+          {
+            "speaker": "Mei",
+            "text": "We'll state it openly as a limitation, and suggest a larger study using door-to-door interviews rather than an online form."
+          },
+          {
+            "speaker": "Dr Haldane",
+            "text": "Sensible. You still have room under the word limit for a short section on policy, so think about what a council could actually do."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b7-g5",
+            "sortOrder": 5,
+            "type": "matching",
+            "instructions": "What did the students find in each area? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "People hardly know one another"
+              },
+              {
+                "key": "B",
+                "text": "Neighbours talk over garden fences"
+              },
+              {
+                "key": "C",
+                "text": "Lowest level of trust"
+              },
+              {
+                "key": "D",
+                "text": "Most shared activities"
+              },
+              {
+                "key": "E",
+                "text": "Many lonely older residents"
+              },
+              {
+                "key": "F",
+                "text": "Highest car ownership"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b7-q21",
+                "number": 21,
+                "prompt": "Elm Court",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Ở Elm Court, cư dân gần như không biết nhau.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 411,
+                  "end": 446,
+                  "text": "People there barely knew each other"
+                },
+                "keywords": [
+                  "Elm Court"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q22",
+                "number": 22,
+                "prompt": "Park Lane",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Ở Park Lane hầu hết mọi người trò chuyện với hàng xóm qua hàng rào.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 605,
+                  "end": 670,
+                  "text": "almost everybody said they chatted with neighbours over the fence"
+                },
+                "keywords": [
+                  "Park Lane"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q23",
+                "number": 23,
+                "prompt": "Docklands development",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Docklands có người ở thay đổi nhiều nên mức tin cậy thấp nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 839,
+                  "end": 866,
+                  "text": "that's why trust was lowest"
+                },
+                "keywords": [
+                  "Docklands"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q24",
+                "number": 24,
+                "prompt": "Millbrook estate",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Millbrook có trung tâm cộng đồng nên điểm hoạt động chung cao nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1012,
+                  "end": 1051,
+                  "text": "it scored highest for shared activities"
+                },
+                "keywords": [
+                  "Millbrook"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q25",
+                "number": 25,
+                "prompt": "Church Street",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Phố Church có nhiều người già sống một mình, có người nhiều ngày không nói chuyện.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1174,
+                  "end": 1209,
+                  "text": "many elderly residents living alone"
+                },
+                "keywords": [
+                  "Church Street"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b7-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b7-q26",
+                "number": 26,
+                "prompt": "What do the students conclude is most important?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the height of the buildings"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the age of the residents"
+                  },
+                  {
+                    "key": "C",
+                    "text": "how long people stay and where they can meet"
+                  }
+                ],
+                "explanation": "Họ kết luận điều quan trọng là thời gian cư trú và nơi gặp gỡ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1440,
+                  "end": 1521,
+                  "text": "what really matters is how long people stay, and whether they have places to meet"
+                },
+                "keywords": [
+                  "conclusion"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q27",
+                "number": 27,
+                "prompt": "What does Dr Haldane warn them about?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "blaming only the type of building"
+                  },
+                  {
+                    "key": "B",
+                    "text": "using too many statistics"
+                  },
+                  {
+                    "key": "C",
+                    "text": "ignoring the council's views"
+                  }
+                ],
+                "explanation": "Giáo viên dặn đừng chỉ đổ lỗi cho loại nhà ở.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1330,
+                  "end": 1381,
+                  "text": "I'd be careful not to blame the building type alone"
+                },
+                "keywords": [
+                  "careful"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q28",
+                "number": 28,
+                "prompt": "The phrase 'third places' refers to",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "workplaces"
+                  },
+                  {
+                    "key": "B",
+                    "text": "cafés and parks"
+                  },
+                  {
+                    "key": "C",
+                    "text": "private gardens"
+                  }
+                ],
+                "explanation": "'Third places' là quán cà phê và công viên, ngoài nhà và nơi làm việc.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1636,
+                  "end": 1673,
+                  "text": "called cafés and parks 'third places'"
+                },
+                "keywords": [
+                  "third places"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q29",
+                "number": 29,
+                "prompt": "What is the weakness of the sample?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It was small and mostly women"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It included only students"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It had too many older people"
+                  }
+                ],
+                "explanation": "Chỉ có sáu mươi người trả lời và đa số là nữ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1733,
+                  "end": 1796,
+                  "text": "Only sixty people answered in total, and they were mostly women"
+                },
+                "keywords": [
+                  "sample"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q30",
+                "number": 30,
+                "prompt": "What do the students suggest for a future study?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "a longer questionnaire"
+                  },
+                  {
+                    "key": "B",
+                    "text": "door-to-door interviews"
+                  },
+                  {
+                    "key": "C",
+                    "text": "offering a prize"
+                  }
+                ],
+                "explanation": "Họ đề xuất phỏng vấn tận nhà thay vì biểu mẫu trực tuyến.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1900,
+                  "end": 1950,
+                  "text": "door-to-door interviews rather than an online form"
+                },
+                "keywords": [
+                  "future"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Tidal energy",
+        "topic": "Năng lượng",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Today I want to look at tidal energy. Unlike wind and solar power, tides are completely predictable, because they are driven by the gravity of the Moon, so engineers know years in advance exactly when every high tide will arrive."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The strongest tides occur where the sea is squeezed into a narrow bay. In the Bay of Fundy, in Canada, the water level rises and falls by more than fifteen metres twice a day, which is the highest tidal range in the world."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The first large tidal power station was built at La Rance, in France, and it opened in nineteen sixty-six. It is a barrage, a kind of dam built across an estuary, and it still produces electricity today."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Barrages do have a serious drawback. They change the flow of water, and that can destroy the mudflats where wading birds feed. For this reason, few new barrages have been approved in recent years."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The newer approach is the tidal turbine, which looks like a wind turbine but sits underwater. Water is about eight hundred times denser than air, so even a slow current carries a great deal of energy."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Turbines are fixed to the seabed, so they do not spoil the view, and ships can pass safely overhead. The difficulty is maintenance. Sea water is extremely corrosive, and a repair may mean lifting a heavy machine out of the water, which is expensive and depends on the weather."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A third idea is the tidal lagoon, a walled area of sea which fills and empties through turbines. A lagoon was planned at Swansea Bay in Wales, but the project was cancelled in two thousand eighteen because the government decided it was too expensive."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Even so, tidal power has an advantage in its lifespan. Wind turbines are usually replaced after about twenty-five years, whereas a well-built barrage can keep working for a century."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The remaining problem is that the tide does not always match demand, so the energy has to be stored in large batteries or used to make hydrogen. Tidal power is unlikely to replace other sources, but it will be a useful partner to them."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Next week we'll look at the other major marine option, wave power, and ask why it has been so much harder to develop."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b7-g7",
+            "sortOrder": 7,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b7-q31",
+                "number": 31,
+                "prompt": "Tides are predictable because they are driven by the ___",
+                "answers": [
+                  "Moon"
+                ],
+                "explanation": "Thuỷ triều do lực hấp dẫn của Mặt Trăng nên dự đoán được.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 118,
+                  "end": 151,
+                  "text": "driven by the gravity of the Moon"
+                },
+                "keywords": [
+                  "predictable"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q32",
+                "number": 32,
+                "prompt": "Bay of Fundy tidal range: more than ___ metres",
+                "answers": [
+                  "15",
+                  "fifteen"
+                ],
+                "explanation": "Mực nước ở vịnh Fundy lên xuống hơn mười lăm mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 366,
+                  "end": 405,
+                  "text": "by more than fifteen metres twice a day"
+                },
+                "keywords": [
+                  "Fundy"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q33",
+                "number": 33,
+                "prompt": "La Rance power station opened in ___",
+                "answers": [
+                  "1966",
+                  "nineteen sixty-six",
+                  "nineteen sixty six"
+                ],
+                "explanation": "Nhà máy La Rance khai trương năm 1966.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 529,
+                  "end": 560,
+                  "text": "it opened in nineteen sixty-six"
+                },
+                "keywords": [
+                  "La Rance"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q34",
+                "number": 34,
+                "prompt": "A barrage is built across an ___",
+                "answers": [
+                  "estuary"
+                ],
+                "explanation": "Đập chắn thuỷ triều được xây ngang cửa sông.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 579,
+                  "end": 616,
+                  "text": "a kind of dam built across an estuary"
+                },
+                "keywords": [
+                  "barrage"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q35",
+                "number": 35,
+                "prompt": "Barrages can destroy the ___ where birds feed",
+                "answers": [
+                  "mudflats"
+                ],
+                "explanation": "Đập có thể phá các bãi bùn nơi chim lội kiếm ăn.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 741,
+                  "end": 785,
+                  "text": "destroy the mudflats where wading birds feed"
+                },
+                "keywords": [
+                  "birds"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q36",
+                "number": 36,
+                "prompt": "Water is about ___ times denser than air",
+                "answers": [
+                  "800",
+                  "eight hundred"
+                ],
+                "explanation": "Nước đặc hơn không khí khoảng tám trăm lần.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 961,
+                  "end": 1002,
+                  "text": "about eight hundred times denser than air"
+                },
+                "keywords": [
+                  "denser"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q37",
+                "number": 37,
+                "prompt": "Turbines are fixed to the ___",
+                "answers": [
+                  "seabed"
+                ],
+                "explanation": "Tua-bin được gắn vào đáy biển nên không làm hỏng cảnh quan.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1073,
+                  "end": 1092,
+                  "text": "fixed to the seabed"
+                },
+                "keywords": [
+                  "fixed"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q38",
+                "number": 38,
+                "prompt": "Maintenance is difficult because ___ water is corrosive",
+                "answers": [
+                  "sea"
+                ],
+                "explanation": "Nước biển ăn mòn rất mạnh nên việc bảo trì khó khăn.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1192,
+                  "end": 1224,
+                  "text": "Sea water is extremely corrosive"
+                },
+                "keywords": [
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q39",
+                "number": 39,
+                "prompt": "The Swansea Bay lagoon was cancelled in ___",
+                "answers": [
+                  "2018",
+                  "two thousand eighteen",
+                  "two thousand and eighteen"
+                ],
+                "explanation": "Dự án đầm triều ở Swansea bị huỷ năm 2018 vì quá đắt.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1501,
+                  "end": 1535,
+                  "text": "cancelled in two thousand eighteen"
+                },
+                "keywords": [
+                  "cancelled"
+                ]
+              },
+              {
+                "id": "ielts-l-b7-q40",
+                "number": 40,
+                "prompt": "Wind turbines are replaced after about ___ years",
+                "answers": [
+                  "25",
+                  "twenty-five",
+                  "twenty five"
+                ],
+                "explanation": "Tua-bin gió thường được thay sau khoảng 25 năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1671,
+                  "end": 1709,
+                  "text": "replaced after about twenty-five years"
+                },
+                "keywords": [
+                  "replaced"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

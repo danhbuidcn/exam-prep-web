@@ -1,0 +1,1095 @@
+{
+  "id": "662a5002-63d7-4ad2-a0ce-b193e513c1a1",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 7,
+  "title": "Reading Academic mẫu B · Test 7",
+  "kind": "full",
+  "topics": [
+    "Du lịch & Di sản",
+    "Khoa học thần kinh",
+    "Vũ trụ"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Tourism and the future of heritage sites",
+        "topic": "Du lịch & Di sản",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Heritage sites such as ancient cities, cathedrals and national parks attract hundreds of millions of visitors each year. For local economies the benefits are obvious: visitors pay for hotels, guides and meals, and in some regions tourism provides more than a third of all jobs. Yet the very popularity that supports these places is increasingly seen as a threat to them, and the problem has acquired a name: overtourism."
+          },
+          {
+            "label": "B",
+            "text": "The damage takes several forms. Physical wear is the most visible: millions of footsteps polish stone floors until the surface is lost, and the breath and body heat of crowds raise humidity inside caves and tombs, encouraging mould to grow on painted walls. Some sites have already responded by closing their original chambers and opening exact replicas nearby, so that visitors can still see the art without harming it."
+          },
+          {
+            "label": "C",
+            "text": "Less obvious is the damage to communities. In several popular historic towns, rents have risen so sharply that long-term residents can no longer afford to live in their own neighbourhoods. Shops that once sold bread and tools are replaced by those selling souvenirs, and the town gradually becomes a stage set rather than a living place. Some residents report that they avoid the centre in summer because the narrow streets are too crowded to cross."
+          },
+          {
+            "label": "D",
+            "text": "Authorities have tried various remedies. Limiting the number of daily tickets is the most direct, and several sites now require visitors to reserve a time slot weeks in advance. Others raise prices at peak periods, on the principle that the visitors who pay more will be fewer. A third approach is to charge a daily fee to visitors who stay only a few hours, such as cruise passengers, since they spend little in local businesses yet add considerably to the crowds."
+          },
+          {
+            "label": "E",
+            "text": "Each remedy has critics. Quotas can be unfair to young and low-income travellers who cannot book far in advance, and higher prices may mean that heritage becomes a luxury of the wealthy. Some tourism specialists therefore recommend spreading demand rather than reducing it: promoting lesser-known sites, encouraging travel outside the summer months and publishing real-time crowd information so that visitors can choose quieter hours. Early trials of such schemes show that visitors are willing to change plans when they are given clear information."
+          },
+          {
+            "label": "F",
+            "text": "There is also a more philosophical question about what visitors seek. Surveys suggest that many travellers value an experience they regard as authentic, yet the arrival of large numbers of them tends to change the thing they came to see. Managers of heritage sites increasingly argue that the aim should not be to preserve a place unchanged but to find a balance in which visitors, residents and the monument itself can all continue to exist."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b7-g1",
+            "sortOrder": 1,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b7-q1",
+                "number": 1,
+                "prompt": "Tourism provides more than a third of all jobs in every region that has heritage sites.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn A: chỉ ở một số vùng, không phải mọi vùng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 214,
+                  "end": 276,
+                  "text": "in some regions tourism provides more than a third of all jobs"
+                },
+                "keywords": [
+                  "third",
+                  "jobs"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q2",
+                "number": 2,
+                "prompt": "The popularity of heritage sites is now seen by many people as a danger to them.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: sự nổi tiếng ngày càng bị xem là mối đe doạ với chính các di sản.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 329,
+                  "end": 369,
+                  "text": "is increasingly seen as a threat to them"
+                },
+                "keywords": [
+                  "threat"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "a danger",
+                    "passage": "a threat"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q3",
+                "number": 3,
+                "prompt": "Visitors prefer replicas of painted chambers to the original ones.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn B nói có nơi mở bản sao, nhưng không nói du khách thích bản sao hơn bản gốc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 753,
+                  "end": 841,
+                  "text": "opening exact replicas nearby, so that visitors can still see the art without harming it"
+                },
+                "keywords": [
+                  "replicas"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q4",
+                "number": 4,
+                "prompt": "Residents of popular historic towns have gained from rising rents.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn C: giá thuê tăng khiến cư dân lâu năm không còn đủ tiền ở lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 922,
+                  "end": 1031,
+                  "text": "rents have risen so sharply that long-term residents can no longer afford to live in their own neighbourhoods"
+                },
+                "keywords": [
+                  "rents"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q5",
+                "number": 5,
+                "prompt": "Some authorities charge a daily fee to visitors who stay only a few hours.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn D: một cách là thu phí hằng ngày với khách chỉ ở vài giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1596,
+                  "end": 1652,
+                  "text": "charge a daily fee to visitors who stay only a few hours"
+                },
+                "keywords": [
+                  "daily fee"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q6",
+                "number": 6,
+                "prompt": "Limiting daily tickets has halved the crowds at most sites.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn D chỉ nói giới hạn vé là cách trực tiếp nhất, không nêu kết quả giảm một nửa.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1336,
+                  "end": 1391,
+                  "text": "Limiting the number of daily tickets is the most direct"
+                },
+                "keywords": [
+                  "tickets"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q7",
+                "number": 7,
+                "prompt": "Visitors will change their plans if they are given clear information.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn E: các thử nghiệm sớm cho thấy du khách sẵn lòng đổi kế hoạch khi có thông tin rõ ràng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2236,
+                  "end": 2310,
+                  "text": "visitors are willing to change plans when they are given clear information"
+                },
+                "keywords": [
+                  "plans"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "will change their plans",
+                    "passage": "are willing to change plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g2",
+            "sortOrder": 2,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b7-q8",
+                "number": 8,
+                "prompt": "Visitors pay for hotels, guides and ___.",
+                "answers": [
+                  "meals"
+                ],
+                "explanation": "Đoạn A: du khách trả tiền khách sạn, hướng dẫn viên và bữa ăn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 184,
+                  "end": 208,
+                  "text": "hotels, guides and meals"
+                },
+                "keywords": [
+                  "pay"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q9",
+                "number": 9,
+                "prompt": "Millions of footsteps polish stone ___ until the surface is lost.",
+                "answers": [
+                  "floors"
+                ],
+                "explanation": "Đoạn B: hàng triệu bước chân làm mòn sàn đá.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 511,
+                  "end": 530,
+                  "text": "polish stone floors"
+                },
+                "keywords": [
+                  "footsteps"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q10",
+                "number": 10,
+                "prompt": "Humidity encourages ___ to grow on painted walls.",
+                "answers": [
+                  "mould"
+                ],
+                "explanation": "Đoạn B: độ ẩm khiến nấm mốc phát triển trên tường vẽ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 636,
+                  "end": 678,
+                  "text": "encouraging mould to grow on painted walls"
+                },
+                "keywords": [
+                  "humidity"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q11",
+                "number": 11,
+                "prompt": "Shops that sold bread and tools are replaced by those selling ___.",
+                "answers": [
+                  "souvenirs"
+                ],
+                "explanation": "Đoạn C: cửa hàng bánh mì và dụng cụ bị thay bằng cửa hàng quà lưu niệm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1086,
+                  "end": 1109,
+                  "text": "those selling souvenirs"
+                },
+                "keywords": [
+                  "shops"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q12",
+                "number": 12,
+                "prompt": "Several sites require visitors to reserve a ___ weeks in advance.",
+                "answers": [
+                  "time slot"
+                ],
+                "explanation": "Đoạn D: du khách phải đặt trước một khung giờ nhiều tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1435,
+                  "end": 1471,
+                  "text": "reserve a time slot weeks in advance"
+                },
+                "keywords": [
+                  "reserve"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q13",
+                "number": 13,
+                "prompt": "Quotas can be unfair to young and ___ travellers.",
+                "answers": [
+                  "low-income",
+                  "low income"
+                ],
+                "explanation": "Đoạn E: hạn ngạch bất công với du khách trẻ và thu nhập thấp.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1811,
+                  "end": 1842,
+                  "text": "young and low-income travellers"
+                },
+                "keywords": [
+                  "unfair"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Why music moves us",
+        "topic": "Khoa học thần kinh",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Music exists in every known human society, and archaeologists have found flutes made from bird bone and mammoth ivory that are more than thirty thousand years old. This universality has led some researchers to ask whether music is merely a pleasant by-product of other abilities or an adaptation with a purpose of its own. The question remains unresolved, but brain imaging has begun to show how music is processed, and the findings suggest that listening is far from a passive activity."
+          },
+          {
+            "label": "B",
+            "text": "Unlike a spoken sentence, which is handled mainly in a few specialised regions, a piece of music engages many parts of the brain at once. Separate areas analyse pitch, rhythm and volume, others store memories linked to a tune, and still others control movement, which explains why listeners tap their feet without intending to. When people play an instrument, the activity is even wider, since hearing, touch, vision and fine movement must be coordinated within fractions of a second."
+          },
+          {
+            "label": "C",
+            "text": "Music also affects emotion. When listeners hear a passage they find especially moving, scans show activity in regions associated with reward, the same regions that respond to food and other pleasures. In one experiment, volunteers reported shivers down the spine at certain moments in a piece, and these moments were often points where the music did something unexpected, such as a sudden change of key. Researchers conclude that part of the pleasure lies in the balance between prediction and surprise: the brain constantly anticipates what comes next, and is rewarded when expectation is met in an unexpected way."
+          },
+          {
+            "label": "D",
+            "text": "Training in music appears to have lasting effects. Children who take regular lessons for several years show differences in brain structure compared with those who do not, particularly in areas that link hearing to movement. Some studies also report that these children perform better in tests of memory and of recognising speech in noisy rooms. It is not yet clear, however, whether lessons cause these advantages or whether children who already have strong abilities are more likely to be given lessons, and researchers urge caution."
+          },
+          {
+            "label": "E",
+            "text": "Music has also found a place in medicine. Patients recovering from stroke who have lost the ability to speak can sometimes sing familiar songs, apparently because singing uses different networks from speech, and therapists use this fact to help them rebuild words. In care homes, playing songs from their youth can calm people with dementia and prompt memories that conversation cannot reach. Such outcomes have encouraged hospitals in several countries to employ trained music therapists."
+          },
+          {
+            "label": "F",
+            "text": "Despite these promising results, specialists warn against exaggeration. The popular claim that listening to classical music makes babies more intelligent has not been supported by careful research, and effects found in the laboratory are often small. What the evidence does support is more modest but still significant: music is a powerful tool for attention, emotion and memory, and the opportunity to learn it should not depend on a family's wealth."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b7-g3",
+            "sortOrder": 3,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs B–F from the list of headings below. Write the correct number, i–vii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "The wide range of brain regions involved"
+              },
+              {
+                "key": "ii",
+                "text": "Emotion, reward and the role of surprise"
+              },
+              {
+                "key": "iii",
+                "text": "Lasting changes linked to lessons"
+              },
+              {
+                "key": "iv",
+                "text": "Applications in healthcare"
+              },
+              {
+                "key": "v",
+                "text": "A cautious conclusion"
+              },
+              {
+                "key": "vi",
+                "text": "The origins of the first instruments"
+              },
+              {
+                "key": "vii",
+                "text": "How musicians earn a living"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b7-q14",
+                "number": 14,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn B: âm nhạc huy động nhiều vùng não cùng lúc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 569,
+                  "end": 625,
+                  "text": "a piece of music engages many parts of the brain at once"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q15",
+                "number": 15,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn C: cảm xúc, hệ thưởng và vai trò của sự bất ngờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1434,
+                  "end": 1477,
+                  "text": "the balance between prediction and surprise"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q16",
+                "number": 16,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn D: học nhạc có tác động lâu dài lên cấu trúc não.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1592,
+                  "end": 1641,
+                  "text": "Training in music appears to have lasting effects"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q17",
+                "number": 17,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn E: âm nhạc được dùng trong y tế và chăm sóc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2128,
+                  "end": 2168,
+                  "text": "Music has also found a place in medicine"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q18",
+                "number": 18,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn F: các chuyên gia khuyên thận trọng, tránh phóng đại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2652,
+                  "end": 2689,
+                  "text": "specialists warn against exaggeration"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g4",
+            "sortOrder": 4,
+            "type": "summary_completion",
+            "instructions": "Complete the summary using the list of words, A–H, below. Write the correct letter, A–H.",
+            "options": [
+              {
+                "key": "A",
+                "text": "structure"
+              },
+              {
+                "key": "B",
+                "text": "movement"
+              },
+              {
+                "key": "C",
+                "text": "sing"
+              },
+              {
+                "key": "D",
+                "text": "dementia"
+              },
+              {
+                "key": "E",
+                "text": "speech"
+              },
+              {
+                "key": "F",
+                "text": "noise"
+              },
+              {
+                "key": "G",
+                "text": "hospital"
+              },
+              {
+                "key": "H",
+                "text": "wealth"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b7-q19",
+                "number": 19,
+                "prompt": "Children who take regular lessons show differences in brain ___.",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn D: trẻ học nhạc có khác biệt về cấu trúc não.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1700,
+                  "end": 1761,
+                  "text": "differences in brain structure compared with those who do not"
+                },
+                "keywords": [
+                  "lessons"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q20",
+                "number": 20,
+                "prompt": "These differences are found in areas that link hearing to ___.",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn D: các vùng nối thính giác với vận động.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1779,
+                  "end": 1814,
+                  "text": "areas that link hearing to movement"
+                },
+                "keywords": [
+                  "link"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q21",
+                "number": 21,
+                "prompt": "After a stroke, some patients who cannot speak can still ___ familiar songs.",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn E: bệnh nhân đột quỵ mất khả năng nói đôi khi vẫn hát được.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2237,
+                  "end": 2270,
+                  "text": "can sometimes sing familiar songs"
+                },
+                "keywords": [
+                  "stroke"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q22",
+                "number": 22,
+                "prompt": "In care homes, songs from their youth can calm people with ___.",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn E: nhạc thời trẻ làm dịu người bị sa sút trí tuệ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2443,
+                  "end": 2468,
+                  "text": "calm people with dementia"
+                },
+                "keywords": [
+                  "care homes"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g5",
+            "sortOrder": 5,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-b7-q23",
+                "number": 23,
+                "prompt": "Besides bird bone, what were some ancient flutes made from?",
+                "answers": [
+                  "mammoth ivory"
+                ],
+                "explanation": "Đoạn A: sáo cổ làm từ xương chim và ngà voi ma mút.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 73,
+                  "end": 117,
+                  "text": "flutes made from bird bone and mammoth ivory"
+                },
+                "keywords": [
+                  "flutes"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q24",
+                "number": 24,
+                "prompt": "What do listeners do without intending to?",
+                "answers": [
+                  "tap their feet",
+                  "tap feet"
+                ],
+                "explanation": "Đoạn B: người nghe vô thức gõ chân theo nhạc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 770,
+                  "end": 815,
+                  "text": "listeners tap their feet without intending to"
+                },
+                "keywords": [
+                  "intending"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "without intending to",
+                    "passage": "without intending to"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q25",
+                "number": 25,
+                "prompt": "What kind of change in a piece often caused shivers?",
+                "answers": [
+                  "change of key",
+                  "a change of key",
+                  "sudden change of key",
+                  "a sudden change of key"
+                ],
+                "explanation": "Đoạn C: những thời điểm bất ngờ như đổi giọng đột ngột gây nổi da gà.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1347,
+                  "end": 1377,
+                  "text": "such as a sudden change of key"
+                },
+                "keywords": [
+                  "shivers"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q26",
+                "number": 26,
+                "prompt": "Which trained professionals are employed by hospitals in several countries?",
+                "answers": [
+                  "music therapists"
+                ],
+                "explanation": "Đoạn E: bệnh viện thuê các nhà trị liệu bằng âm nhạc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2585,
+                  "end": 2616,
+                  "text": "employ trained music therapists"
+                },
+                "keywords": [
+                  "hospitals"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "The crowded sky above us",
+        "topic": "Vũ trụ",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Since the first satellite was launched in 1957, humans have placed many thousands of objects into orbit. Most of them are no longer active. Abandoned rocket stages, dead satellites and fragments from collisions continue to circle the Earth at speeds of around seven kilometres a second, fast enough for a paint fleck to damage a spacecraft window. Tracking networks currently follow tens of thousands of pieces larger than a mobile phone, but estimates suggest there are millions of smaller fragments that cannot be tracked."
+          },
+          {
+            "label": "B",
+            "text": "The danger lies not in any single object but in the possibility of chain reactions. When two objects collide, they break into hundreds of fragments, each of which can strike others and produce still more fragments. This scenario, in which collisions generate debris faster than it can fall back to Earth, was first described by a scientist in the late 1970s and is known as the cascade effect. Many experts believe that in the busiest orbits, around eight hundred kilometres above the planet, the process may already have begun."
+          },
+          {
+            "label": "C",
+            "text": "Orbit height determines how long debris remains. In low orbits, thin traces of atmosphere slow the objects gradually and pull them down to burn up within a few years. Above about a thousand kilometres, however, this drag is negligible, and debris can circle for centuries. Consequently, a satellite left in a high orbit effectively becomes a permanent hazard unless it is moved."
+          },
+          {
+            "label": "D",
+            "text": "The risk has grown as the number of satellites has increased. Companies are now launching networks of thousands of small satellites to provide internet access, and the number of active satellites has more than doubled in a few years. Operators insist that their satellites are designed to manoeuvre automatically around threats and to descend and burn up at the end of their lives. Critics reply that these systems must work perfectly for years, and that a failure in one satellite could threaten many others."
+          },
+          {
+            "label": "E",
+            "text": "Regulators have introduced rules, but enforcement is difficult. Guidelines recommend that satellites in low orbit be removed within a fixed number of years after the end of their mission. Several countries have since shortened the period, though compliance is uneven, and there is no international body with the power to impose penalties. Space is also a domain where activities by one nation can affect all others, which makes agreement hard to reach when countries disagree about military and commercial priorities."
+          },
+          {
+            "label": "F",
+            "text": "Technical solutions are under development. Some companies are testing spacecraft equipped with nets, harpoons or robotic arms to capture large dead objects and drag them into the atmosphere. Such missions are expensive and raise legal questions, since a satellite remains the property of its owner even when it no longer functions, and removing it without permission could be treated as an act of aggression. Many specialists therefore argue that the cheapest and most effective policy is prevention: designing satellites that can be disposed of safely before they are launched."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b7-g6",
+            "sortOrder": 6,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b7-q27",
+                "number": 27,
+                "prompt": "Most objects now in orbit are still active.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn A: phần lớn vật thể trên quỹ đạo không còn hoạt động.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 105,
+                  "end": 138,
+                  "text": "Most of them are no longer active"
+                },
+                "keywords": [
+                  "active"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q28",
+                "number": 28,
+                "prompt": "A tiny fleck of paint is capable of damaging a spacecraft.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: một mảnh sơn nhỏ cũng đủ làm hỏng cửa sổ tàu vũ trụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 287,
+                  "end": 346,
+                  "text": "fast enough for a paint fleck to damage a spacecraft window"
+                },
+                "keywords": [
+                  "paint"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q29",
+                "number": 29,
+                "prompt": "The cascade effect was first described in the twenty-first century.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: hiệu ứng dây chuyền được mô tả từ cuối thập niên 1970.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 831,
+                  "end": 883,
+                  "text": "was first described by a scientist in the late 1970s"
+                },
+                "keywords": [
+                  "cascade"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q30",
+                "number": 30,
+                "prompt": "Debris in very high orbits can remain there for hundreds of years.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn C: trên khoảng một nghìn ki-lô-mét, mảnh vỡ có thể quay hàng thế kỷ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1296,
+                  "end": 1327,
+                  "text": "debris can circle for centuries"
+                },
+                "keywords": [
+                  "centuries"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "hundreds of years",
+                    "passage": "centuries"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q31",
+                "number": 31,
+                "prompt": "Satellite internet companies launch more satellites than government agencies do.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn D không so sánh số vệ tinh của công ty với cơ quan chính phủ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1498,
+                  "end": 1594,
+                  "text": "Companies are now launching networks of thousands of small satellites to provide internet access"
+                },
+                "keywords": [
+                  "companies"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g7",
+            "sortOrder": 7,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b7-q32",
+                "number": 32,
+                "prompt": "According to paragraph B, what makes the situation dangerous?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the size of individual objects"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the possibility of chain reactions of collisions"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the rising number of launches"
+                  }
+                ],
+                "explanation": "Đoạn B: nguy hiểm nằm ở khả năng phản ứng dây chuyền, không phải từng vật.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 526,
+                  "end": 608,
+                  "text": "The danger lies not in any single object but in the possibility of chain reactions"
+                },
+                "keywords": [
+                  "danger"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q33",
+                "number": 33,
+                "prompt": "What does the writer say about objects in low orbits?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They remain for centuries."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They are pulled down within a few years."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They cannot be tracked."
+                  }
+                ],
+                "explanation": "Đoạn C: ở quỹ đạo thấp, khí quyển kéo vật thể xuống trong vài năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1177,
+                  "end": 1221,
+                  "text": "pull them down to burn up within a few years"
+                },
+                "keywords": [
+                  "low orbits"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q34",
+                "number": 34,
+                "prompt": "What do critics say about the systems designed by satellite operators?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They have to work reliably for a long time."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They are too small to manoeuvre."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They stop satellites from descending."
+                  }
+                ],
+                "explanation": "Đoạn D: người phê bình nói các hệ thống phải hoạt động hoàn hảo nhiều năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1837,
+                  "end": 1880,
+                  "text": "these systems must work perfectly for years"
+                },
+                "keywords": [
+                  "critics"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g8",
+            "sortOrder": 8,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO difficulties of removing dead satellites are mentioned?",
+            "questions": [
+              {
+                "id": "ielts-r-b7-q35",
+                "number": 35,
+                "prompt": "Difficulties of removing dead satellites",
+                "answers": [
+                  "A",
+                  "B"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The missions are expensive."
+                  },
+                  {
+                    "key": "B",
+                    "text": "There are legal questions about ownership."
+                  },
+                  {
+                    "key": "C",
+                    "text": "The nets break in the atmosphere."
+                  },
+                  {
+                    "key": "D",
+                    "text": "There are too few dead satellites to test on."
+                  },
+                  {
+                    "key": "E",
+                    "text": "The atmosphere is too thin to help."
+                  }
+                ],
+                "explanation": "Đoạn F: các nhiệm vụ đắt đỏ và gây ra vấn đề pháp lý về quyền sở hữu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2657,
+                  "end": 2710,
+                  "text": "Such missions are expensive and raise legal questions"
+                },
+                "keywords": [
+                  "expensive",
+                  "legal"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b7-g9",
+            "sortOrder": 9,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b7-q37",
+                "number": 37,
+                "prompt": "Debris circles the Earth at around seven ___ a second.",
+                "answers": [
+                  "kilometres"
+                ],
+                "explanation": "Đoạn A: mảnh vỡ bay khoảng bảy ki-lô-mét mỗi giây.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 253,
+                  "end": 285,
+                  "text": "around seven kilometres a second"
+                },
+                "keywords": [
+                  "speed"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q38",
+                "number": 38,
+                "prompt": "In low orbits, thin traces of ___ slow the objects gradually.",
+                "answers": [
+                  "atmosphere"
+                ],
+                "explanation": "Đoạn C: khí quyển loãng làm vật thể chậm dần.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1120,
+                  "end": 1162,
+                  "text": "thin traces of atmosphere slow the objects"
+                },
+                "keywords": [
+                  "slow"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q39",
+                "number": 39,
+                "prompt": "There is no international ___ with the power to impose penalties.",
+                "answers": [
+                  "body"
+                ],
+                "explanation": "Đoạn E: không có cơ quan quốc tế nào đủ quyền xử phạt.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2228,
+                  "end": 2284,
+                  "text": "no international body with the power to impose penalties"
+                },
+                "keywords": [
+                  "penalties"
+                ]
+              },
+              {
+                "id": "ielts-r-b7-q40",
+                "number": 40,
+                "prompt": "Some spacecraft use nets, harpoons or robotic ___ to capture large dead objects.",
+                "answers": [
+                  "arms"
+                ],
+                "explanation": "Đoạn F: tàu vũ trụ dùng lưới, lao hoặc cánh tay robot.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2561,
+                  "end": 2591,
+                  "text": "nets, harpoons or robotic arms"
+                },
+                "keywords": [
+                  "capture"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

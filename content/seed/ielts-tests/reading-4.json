@@ -1,0 +1,1131 @@
+{
+  "id": "9c26859a-941a-4264-b2c6-4c34f8da7aa5",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 1,
+  "title": "Reading Academic mẫu B · Test 1",
+  "kind": "full",
+  "topics": [
+    "Đại dương & Khoa học",
+    "Lịch sử & Văn hoá",
+    "Tâm lý & Hành vi"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Mapping the deep ocean floor",
+        "topic": "Đại dương & Khoa học",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Although oceans cover more than seventy per cent of the planet, the seabed is mapped in far less detail than the surface of the Moon. Until the twentieth century, sailors measured depth by lowering a weighted rope, a slow task that produced only one reading at a time. A voyage of several weeks might yield a few hundred measurements, and large regions of the deep sea were simply left blank on charts."
+          },
+          {
+            "label": "B",
+            "text": "The first major change came with echo sounding in the 1920s. A ship sends a pulse of sound downwards and records how long it takes to return from the bottom; since the speed of sound in water is known, the depth can be calculated. Early devices measured a single point beneath the hull, but modern multibeam systems send out a fan of beams and can survey a strip of seabed several kilometres wide in one pass."
+          },
+          {
+            "label": "C",
+            "text": "Satellites offer a different approach. They cannot see through water, but the pull of gravity is slightly stronger above large underwater mountains, which attract extra water and cause the sea surface to rise by a few metres. Radar instruments detect these tiny bumps, and scientists convert them into a rough picture of the terrain below. The resolution is poor, showing features no smaller than about five kilometres across, but it covers the entire globe."
+          },
+          {
+            "label": "D",
+            "text": "To fill in the detail, a collaborative programme was launched with the aim of producing a complete map of the seabed within two decades. Organisers have asked commercial ships, which already cross the oceans, to switch on their sonar and share the data they collect. They are also encouraging the use of autonomous vessels, which can travel for months without a crew. So far, about one fifth of the ocean floor has been mapped at high resolution, up from six per cent when the programme began."
+          },
+          {
+            "label": "E",
+            "text": "A complete map would have practical uses. Engineers need accurate seabed data to lay telecommunications cables and to avoid areas prone to underwater landslides. Climate scientists use it to model how deep currents carry heat around the planet, since ridges and valleys steer the flow of water. Some researchers also hope that detailed charts will help locate unknown species, because many animals gather around seamounts, where nutrients are brought to the surface. Even so, mapping alone cannot explain what lives in the deep; that will require expeditions with cameras and sample collectors."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b1-g1",
+            "sortOrder": 1,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b1-q1",
+                "number": 1,
+                "prompt": "Measuring depth with a weighted rope gave one reading at a time.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: dùng dây có vật nặng thì mỗi lần chỉ đo được một điểm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 215,
+                  "end": 267,
+                  "text": "a slow task that produced only one reading at a time"
+                },
+                "keywords": [
+                  "rope",
+                  "one reading"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "gave one reading at a time",
+                    "passage": "produced only one reading at a time"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q2",
+                "number": 2,
+                "prompt": "Echo sounding was first used in the nineteenth century.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: dò âm xuất hiện vào thập niên 1920, tức thế kỷ 20.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 404,
+                  "end": 463,
+                  "text": "The first major change came with echo sounding in the 1920s"
+                },
+                "keywords": [
+                  "echo sounding"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q3",
+                "number": 3,
+                "prompt": "Multibeam systems can survey a wider area than early echo sounders.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn B: thiết bị cũ chỉ đo một điểm, đa tia quét cả dải rộng nhiều ki-lô-mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 720,
+                  "end": 812,
+                  "text": "send out a fan of beams and can survey a strip of seabed several kilometres wide in one pass"
+                },
+                "keywords": [
+                  "multibeam",
+                  "wider"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q4",
+                "number": 4,
+                "prompt": "Satellites can see the seabed directly through the water.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn C: vệ tinh không nhìn xuyên được nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 854,
+                  "end": 883,
+                  "text": "They cannot see through water"
+                },
+                "keywords": [
+                  "satellites",
+                  "see through"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q5",
+                "number": 5,
+                "prompt": "Autonomous vessels are cheaper to operate than crewed ships.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn D chỉ nói tàu tự hành đi được nhiều tháng không cần thuỷ thủ đoàn; không so sánh chi phí.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1579,
+                  "end": 1641,
+                  "text": "autonomous vessels, which can travel for months without a crew"
+                },
+                "keywords": [
+                  "cheaper"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q6",
+                "number": 6,
+                "prompt": "Commercial ships have been asked to share their sonar data.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn D: các tàu thương mại được đề nghị bật sonar và chia sẻ dữ liệu.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1428,
+                  "end": 1540,
+                  "text": "asked commercial ships, which already cross the oceans, to switch on their sonar and share the data they collect"
+                },
+                "keywords": [
+                  "commercial ships",
+                  "share"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b1-g2",
+            "sortOrder": 2,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b1-q7",
+                "number": 7,
+                "prompt": "The speed of sound in water is ___, so depth can be worked out from the return time of a pulse.",
+                "answers": [
+                  "known"
+                ],
+                "explanation": "Đoạn B: vì tốc độ âm thanh trong nước đã biết nên tính được độ sâu.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 562,
+                  "end": 604,
+                  "text": "since the speed of sound in water is known"
+                },
+                "keywords": [
+                  "speed of sound"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q8",
+                "number": 8,
+                "prompt": "Modern multibeam systems send out a ___ of beams.",
+                "answers": [
+                  "fan"
+                ],
+                "explanation": "Đoạn B: hệ thống phát ra một chùm tia hình quạt.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 720,
+                  "end": 743,
+                  "text": "send out a fan of beams"
+                },
+                "keywords": [
+                  "beams"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q9",
+                "number": 9,
+                "prompt": "Large underwater mountains attract extra ___, which raises the sea surface.",
+                "answers": [
+                  "water"
+                ],
+                "explanation": "Đoạn C: núi ngầm hút thêm nước làm mặt biển nhô lên.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 964,
+                  "end": 1023,
+                  "text": "which attract extra water and cause the sea surface to rise"
+                },
+                "keywords": [
+                  "mountains",
+                  "sea surface"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q10",
+                "number": 10,
+                "prompt": "Satellite radar picks up tiny ___ on the sea surface.",
+                "answers": [
+                  "bumps"
+                ],
+                "explanation": "Đoạn C: radar phát hiện những chỗ nhô nhỏ trên mặt biển.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1041,
+                  "end": 1082,
+                  "text": "Radar instruments detect these tiny bumps"
+                },
+                "keywords": [
+                  "radar",
+                  "tiny"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q11",
+                "number": 11,
+                "prompt": "Engineers use seabed data to lay ___.",
+                "answers": [
+                  "telecommunications cables"
+                ],
+                "explanation": "Đoạn E: kỹ sư cần dữ liệu để đặt cáp viễn thông.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1848,
+                  "end": 1880,
+                  "text": "to lay telecommunications cables"
+                },
+                "keywords": [
+                  "engineers",
+                  "lay"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q12",
+                "number": 12,
+                "prompt": "Climate scientists study how deep currents carry ___ around the planet.",
+                "answers": [
+                  "heat"
+                ],
+                "explanation": "Đoạn E: dòng chảy sâu mang nhiệt đi khắp hành tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1967,
+                  "end": 2013,
+                  "text": "how deep currents carry heat around the planet"
+                },
+                "keywords": [
+                  "climate",
+                  "currents"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q13",
+                "number": 13,
+                "prompt": "Many animals gather around ___, where nutrients rise to the surface.",
+                "answers": [
+                  "seamounts"
+                ],
+                "explanation": "Đoạn E: nhiều loài tụ tập quanh núi ngầm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2155,
+                  "end": 2191,
+                  "text": "many animals gather around seamounts"
+                },
+                "keywords": [
+                  "animals",
+                  "gather"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "The spread of the printing press",
+        "topic": "Lịch sử & Văn hoá",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Before the middle of the fifteenth century, every book in Europe was copied by hand. Monks and professional scribes could produce only a few pages a day, so a single volume might take months and cost as much as a house. Libraries were therefore small, and most people never owned a book at all."
+          },
+          {
+            "label": "B",
+            "text": "Around 1450, a goldsmith in the German city of Mainz developed a printing system based on movable metal type. Individual letters were cast in an alloy of lead, tin and antimony, arranged in a frame, inked and pressed onto paper. After a page had been printed, the letters could be taken apart and reused. Earlier printers in East Asia had used carved blocks and ceramic type, but the metal alphabet suited the small number of characters in European scripts."
+          },
+          {
+            "label": "C",
+            "text": "The new technology spread with remarkable speed. By 1500, printing workshops had been established in more than 250 towns, and historians estimate that between ten and twenty million volumes had been produced. Most of the early printers were merchants as well as craftsmen, and they chose cities with good trade links, such as Venice, Paris and Lyon, so that their books could be sold over a wide area."
+          },
+          {
+            "label": "D",
+            "text": "Prices fell sharply. A printed book cost perhaps one tenth of a handwritten copy, and this allowed universities, lawyers and prosperous traders to build private collections. Printers also began to standardise spelling and punctuation, because a single typeface and a fixed layout were easier to produce than the individual styles of scribes. Over time, regional spellings became closer to one another."
+          },
+          {
+            "label": "E",
+            "text": "Not everyone welcomed the change. Some scribes lost their income, and a number of religious and political authorities feared that cheap pamphlets would spread ideas they could not control. Several governments introduced licensing systems that required printers to obtain permission before publishing, and a few books were banned entirely. These controls were often difficult to enforce, since a banned text could be reprinted in another town within weeks."
+          },
+          {
+            "label": "F",
+            "text": "The long-term effects were considerable. As more people learned to read, demand grew for schools, and scientific results could be shared accurately, with identical diagrams and tables appearing in every copy. Historians disagree about how far the press itself caused the great intellectual changes of the period, but most accept that it made them far harder to suppress."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b1-g3",
+            "sortOrder": 3,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "Efforts to limit what could be printed"
+              },
+              {
+                "key": "ii",
+                "text": "A time when books were rare and expensive"
+              },
+              {
+                "key": "iii",
+                "text": "The first use of paper in Europe"
+              },
+              {
+                "key": "iv",
+                "text": "Rapid growth in workshops and output"
+              },
+              {
+                "key": "v",
+                "text": "Lasting consequences for education and science"
+              },
+              {
+                "key": "vi",
+                "text": "An invention using reusable metal letters"
+              },
+              {
+                "key": "vii",
+                "text": "Cheaper books and more regular language"
+              },
+              {
+                "key": "viii",
+                "text": "A rivalry between printers and merchants"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b1-q14",
+                "number": 14,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn A: sách chép tay, mất nhiều tháng và đắt như một căn nhà, nên rất hiếm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 44,
+                  "end": 83,
+                  "text": "every book in Europe was copied by hand"
+                },
+                "keywords": [
+                  "rare",
+                  "expensive"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q15",
+                "number": 15,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn B: phát minh chữ kim loại có thể tháo ra dùng lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 386,
+                  "end": 404,
+                  "text": "movable metal type"
+                },
+                "keywords": [
+                  "metal",
+                  "reused"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q16",
+                "number": 16,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn C: xưởng in mọc lên nhanh, sản lượng tăng mạnh.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 813,
+                  "end": 875,
+                  "text": "printing workshops had been established in more than 250 towns"
+                },
+                "keywords": [
+                  "workshops",
+                  "growth"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q17",
+                "number": 17,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "vii"
+                ],
+                "explanation": "Đoạn D: sách rẻ hơn và chính tả dần thống nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1332,
+                  "end": 1391,
+                  "text": "Printers also began to standardise spelling and punctuation"
+                },
+                "keywords": [
+                  "cheaper",
+                  "spelling"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q18",
+                "number": 18,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn E: nhà nước đưa ra giấy phép và cấm sách để hạn chế in ấn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1750,
+                  "end": 1798,
+                  "text": "Several governments introduced licensing systems"
+                },
+                "keywords": [
+                  "limit",
+                  "licensing"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q19",
+                "number": 19,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn F: hệ quả lâu dài với giáo dục và khoa học.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2059,
+                  "end": 2114,
+                  "text": "As more people learned to read, demand grew for schools"
+                },
+                "keywords": [
+                  "schools",
+                  "scientific"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b1-g4",
+            "sortOrder": 4,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b1-q20",
+                "number": 20,
+                "prompt": "Before printing, a single handwritten volume might cost as much as a ___.",
+                "answers": [
+                  "house"
+                ],
+                "explanation": "Đoạn A: một cuốn sách chép tay có thể đắt bằng một căn nhà.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 195,
+                  "end": 218,
+                  "text": "cost as much as a house"
+                },
+                "keywords": [
+                  "cost",
+                  "handwritten"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q21",
+                "number": 21,
+                "prompt": "The letters used in Mainz were cast in an ___ of lead, tin and antimony.",
+                "answers": [
+                  "alloy"
+                ],
+                "explanation": "Đoạn B: chữ đúc từ hợp kim chì, thiếc và antimon.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 438,
+                  "end": 472,
+                  "text": "an alloy of lead, tin and antimony"
+                },
+                "keywords": [
+                  "cast",
+                  "lead"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q22",
+                "number": 22,
+                "prompt": "Early printers chose cities with good trade ___.",
+                "answers": [
+                  "links"
+                ],
+                "explanation": "Đoạn C: họ chọn thành phố có đường buôn bán thuận lợi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1055,
+                  "end": 1071,
+                  "text": "good trade links"
+                },
+                "keywords": [
+                  "cities",
+                  "trade"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q23",
+                "number": 23,
+                "prompt": "Cheaper books let prosperous traders build private ___.",
+                "answers": [
+                  "collections"
+                ],
+                "explanation": "Đoạn D: thương nhân giàu có xây dựng bộ sưu tập sách riêng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1305,
+                  "end": 1330,
+                  "text": "build private collections"
+                },
+                "keywords": [
+                  "traders",
+                  "private"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q24",
+                "number": 24,
+                "prompt": "Several governments introduced ___ systems that required permission before publishing.",
+                "answers": [
+                  "licensing"
+                ],
+                "explanation": "Đoạn E: chính phủ lập hệ thống cấp phép.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1781,
+                  "end": 1842,
+                  "text": "licensing systems that required printers to obtain permission"
+                },
+                "keywords": [
+                  "permission",
+                  "governments"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "required permission",
+                    "passage": "required printers to obtain permission"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b1-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E.",
+            "questions": [
+              {
+                "id": "ielts-r-b1-q25",
+                "number": 25,
+                "prompt": "Which TWO actions taken by authorities are mentioned in paragraph E?",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Some books were banned entirely."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Printing workshops were closed down."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Printers had to obtain permission to publish."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Paper was taxed more heavily."
+                  },
+                  {
+                    "key": "E",
+                    "text": "Scribes were given new jobs."
+                  }
+                ],
+                "explanation": "Đoạn E nêu hai biện pháp: bắt xin phép trước khi xuất bản và cấm hẳn một vài cuốn sách.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1781,
+                  "end": 1898,
+                  "text": "licensing systems that required printers to obtain permission before publishing, and a few books were banned entirely"
+                },
+                "keywords": [
+                  "authorities",
+                  "banned",
+                  "permission"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "How memories are rebuilt",
+        "topic": "Tâm lý & Hành vi",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Most people imagine that memory works like a recording: an experience is stored in the brain and later played back unchanged. Psychologists have long rejected this picture. A memory is better described as a reconstruction, assembled each time it is recalled from fragments of sensory detail, emotion and general knowledge. This explains why two people who witness the same event can give accounts that differ in important respects, with both feeling entirely certain they are correct."
+          },
+          {
+            "label": "B",
+            "text": "The reconstructive view gained support from experiments in which volunteers watched film of a traffic accident and were then asked questions containing different verbs. Those asked how fast the cars were going when they 'smashed' into each other gave higher estimates than those who heard the word 'hit', and a week later many of the first group recalled seeing broken glass that had never appeared. The wording of a question, it seems, can leave a trace within the memory itself."
+          },
+          {
+            "label": "C",
+            "text": "Confidence is not a reliable guide to accuracy. In studies of vivid recollections of public events, such as the announcement of a major disaster, participants were asked to write down their experiences within days and again several years later. Many produced detailed new versions that contradicted the originals, yet rated themselves as highly confident. The vividness of such 'flashbulb' memories seems to reflect the emotion felt at the time rather than the truth of the details."
+          },
+          {
+            "label": "D",
+            "text": "Why would the brain work in this way? One proposal is that the system evolved to serve the future rather than the past. Remembering is useful mainly because it helps us imagine and plan; a flexible store of building blocks can be recombined to picture events that have not yet happened. Brain-scanning studies lend some support to this idea, since largely the same regions become active when people recall a past event as when they imagine a future one."
+          },
+          {
+            "label": "E",
+            "text": "The same flexibility creates risks in the legal system. Eyewitness testimony has traditionally been treated as powerful evidence, yet reviews of wrongful convictions have found that mistaken identification played a part in a large proportion of cases. Some courts now advise juries that confidence is a poor indicator of accuracy, and police forces in several countries have changed the way they conduct line-ups, for example by showing faces one at a time rather than together."
+          },
+          {
+            "label": "F",
+            "text": "Not all researchers accept the most extreme conclusions. Some argue that the emphasis on error is exaggerated, pointing out that everyday memory is generally accurate about the broad outline of events, and that serious distortions occur mainly under conditions such as long delays or leading questions. Others add that it is unhelpful to describe the system as faulty, since occasional mistakes may be the price of a design that is efficient and adaptable. The debate is likely to continue as imaging techniques improve."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b1-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B, C or D.",
+            "questions": [
+              {
+                "id": "ielts-r-b1-q27",
+                "number": 27,
+                "prompt": "According to paragraph A, two witnesses of the same event may",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "both give completely accurate accounts."
+                  },
+                  {
+                    "key": "B",
+                    "text": "give different accounts while feeling certain they are right."
+                  },
+                  {
+                    "key": "C",
+                    "text": "deliberately change the facts of what they saw."
+                  },
+                  {
+                    "key": "D",
+                    "text": "forget the event entirely within days."
+                  }
+                ],
+                "explanation": "Đoạn A: hai nhân chứng kể khác nhau nhưng đều chắc chắn mình đúng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 379,
+                  "end": 483,
+                  "text": "can give accounts that differ in important respects, with both feeling entirely certain they are correct"
+                },
+                "keywords": [
+                  "witnesses",
+                  "certain"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q28",
+                "number": 28,
+                "prompt": "What happened to volunteers who heard the word 'smashed'?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They gave higher estimates of speed."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They refused to answer the question."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They remembered less of the film."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They gave lower estimates of speed."
+                  }
+                ],
+                "explanation": "Đoạn B: nhóm nghe từ 'smashed' ước tính tốc độ cao hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 732,
+                  "end": 789,
+                  "text": "gave higher estimates than those who heard the word 'hit'"
+                },
+                "keywords": [
+                  "smashed",
+                  "estimates"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q29",
+                "number": 29,
+                "prompt": "What does the writer suggest about 'flashbulb' memories?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They are always accurate."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Their vividness reflects emotion rather than truth."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They fade within a few days."
+                  },
+                  {
+                    "key": "D",
+                    "text": "They are shared by large groups of people."
+                  }
+                ],
+                "explanation": "Đoạn C: độ sống động phản ánh cảm xúc lúc đó chứ không phải độ chính xác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1376,
+                  "end": 1449,
+                  "text": "reflect the emotion felt at the time rather than the truth of the details"
+                },
+                "keywords": [
+                  "flashbulb",
+                  "emotion"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q30",
+                "number": 30,
+                "prompt": "What is the main idea of the proposal in paragraph D?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Memory mainly exists to record the past."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Memory is chiefly useful for planning the future."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Imagination interferes with memory."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Future events are easy to predict."
+                  }
+                ],
+                "explanation": "Đoạn D: trí nhớ tiến hoá để phục vụ tương lai.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1511,
+                  "end": 1570,
+                  "text": "the system evolved to serve the future rather than the past"
+                },
+                "keywords": [
+                  "future",
+                  "proposal"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b1-g7",
+            "sortOrder": 7,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b1-q31",
+                "number": 31,
+                "prompt": "Psychologists today generally see memory as a reconstruction rather than a recording.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn A: các nhà tâm lý bác bỏ hình ảnh 'ghi âm' và coi trí nhớ là sự tái dựng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 173,
+                  "end": 221,
+                  "text": "A memory is better described as a reconstruction"
+                },
+                "keywords": [
+                  "reconstruction"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q32",
+                "number": 32,
+                "prompt": "People who feel certain about a memory are usually accurate.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn C: sự tự tin không phải thước đo đáng tin về độ chính xác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 968,
+                  "end": 1014,
+                  "text": "Confidence is not a reliable guide to accuracy"
+                },
+                "keywords": [
+                  "confidence",
+                  "accuracy"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q33",
+                "number": 33,
+                "prompt": "More than a hundred volunteers took part in the traffic accident experiments.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn B không nói số lượng người tham gia.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 551,
+                  "end": 596,
+                  "text": "volunteers watched film of a traffic accident"
+                },
+                "keywords": [
+                  "volunteers"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q34",
+                "number": 34,
+                "prompt": "The brain is similarly active when recalling the past and imagining the future.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn D: các vùng não gần như giống nhau trong hai trường hợp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1800,
+                  "end": 1904,
+                  "text": "largely the same regions become active when people recall a past event as when they imagine a future one"
+                },
+                "keywords": [
+                  "brain",
+                  "regions"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "similarly active",
+                    "passage": "largely the same regions become active"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q35",
+                "number": 35,
+                "prompt": "Eyewitness evidence has caused more wrongful convictions than any other kind of evidence.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn E chỉ nói nhận dạng sai góp phần trong nhiều vụ, không so sánh với loại bằng chứng khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2089,
+                  "end": 2157,
+                  "text": "mistaken identification played a part in a large proportion of cases"
+                },
+                "keywords": [
+                  "wrongful convictions"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q36",
+                "number": 36,
+                "prompt": "All researchers accept the most extreme conclusions about memory error.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn F: không phải mọi nhà nghiên cứu chấp nhận kết luận cực đoan.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2387,
+                  "end": 2442,
+                  "text": "Not all researchers accept the most extreme conclusions"
+                },
+                "keywords": [
+                  "researchers",
+                  "extreme"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b1-g8",
+            "sortOrder": 8,
+            "type": "summary_completion",
+            "instructions": "Complete the summary using the list of words, A–G, below. Write the correct letter.",
+            "options": [
+              {
+                "key": "A",
+                "text": "emotion"
+              },
+              {
+                "key": "B",
+                "text": "experiments"
+              },
+              {
+                "key": "C",
+                "text": "confidence"
+              },
+              {
+                "key": "D",
+                "text": "line-ups"
+              },
+              {
+                "key": "E",
+                "text": "delays"
+              },
+              {
+                "key": "F",
+                "text": "identification"
+              },
+              {
+                "key": "G",
+                "text": "fragments"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b1-q37",
+                "number": 37,
+                "prompt": "Memory is assembled from ___ of sensory detail, emotion and knowledge.",
+                "answers": [
+                  "G"
+                ],
+                "explanation": "Đoạn A: trí nhớ được ghép lại từ các mảnh chi tiết giác quan.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 223,
+                  "end": 290,
+                  "text": "assembled each time it is recalled from fragments of sensory detail"
+                },
+                "keywords": [
+                  "assembled",
+                  "fragments"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q38",
+                "number": 38,
+                "prompt": "In studies of public events, many people produced new versions of their memories yet showed high ___.",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: họ vẫn tự đánh giá là rất tự tin.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1286,
+                  "end": 1322,
+                  "text": "rated themselves as highly confident"
+                },
+                "keywords": [
+                  "confident"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q39",
+                "number": 39,
+                "prompt": "Some police forces have changed the way they conduct ___.",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn E: cảnh sát đổi cách tổ chức nhận dạng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2290,
+                  "end": 2319,
+                  "text": "the way they conduct line-ups"
+                },
+                "keywords": [
+                  "police",
+                  "conduct"
+                ]
+              },
+              {
+                "id": "ielts-r-b1-q40",
+                "number": 40,
+                "prompt": "Serious distortions occur mainly under conditions such as long ___ or leading questions.",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn F: sai lệch nghiêm trọng chủ yếu khi để quá lâu hoặc bị hỏi gợi ý.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2648,
+                  "end": 2688,
+                  "text": "such as long delays or leading questions"
+                },
+                "keywords": [
+                  "distortions",
+                  "long"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1336 @@
+{
+  "id": "60b2b182-9b32-468b-b9e8-662cf042dd67",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 1,
+  "title": "Listening mẫu B · Test 1",
+  "kind": "full",
+  "topics": [
+    "Du lịch & Giao thông",
+    "Lịch sử",
+    "Kinh tế & Kinh doanh",
+    "Môi trường"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Hiring bicycles",
+        "topic": "Du lịch & Giao thông",
+        "transcript": [
+          {
+            "speaker": "Assistant",
+            "text": "Good morning, Pennine Cycle Hire. How can I help you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hello. I'd like to hire a couple of bikes for a long weekend. I'm visiting the area with my brother."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Of course. Let me take a few details first. Could I have your surname, please?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "It's Okonkwo. That's O-K-O-N-K-W-O."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Thank you, Mr Okonkwo. What kind of bikes were you thinking of? We have road bikes, mountain bikes and electric bikes."
+          },
+          {
+            "speaker": "Customer",
+            "text": "I've heard the hills around here are quite steep, so I think an electric bike would be best for me. My brother would prefer a mountain bike, though."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "That's no problem. Electric bikes are twenty-five pounds a day and mountain bikes are fifteen. Both include a helmet and a lock."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Good. We'd like to start on the fourth of October. Three days, I think. Actually, make it four, because we've decided to stay until the Monday."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Four days, then. Let me check availability. Yes, we have both types for those dates."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Great. Could you recommend a route? We're reasonably fit, but we don't want anything too extreme."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Most visitors enjoy the Lakeland Loop. It's a circular trail of forty-two kilometres, and it takes about five hours with a few stops. There's a lovely café in the village of Thornby, that's T-H-O-R-N-B-Y, which is roughly halfway round."
+          },
+          {
+            "speaker": "Customer",
+            "text": "That sounds perfect. Is it very busy?"
+          },
+          {
+            "speaker": "Assistant",
+            "text": "It's quiet on weekdays, but on Saturdays you may meet a lot of walkers, so please ring your bell when you pass them."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Understood. And what happens if we get a puncture?"
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Every bike has a repair kit, and you can call our helpline at any time. We'll send someone out within an hour."
+          },
+          {
+            "speaker": "Customer",
+            "text": "How do we pay? Do we need to leave anything with you?"
+          },
+          {
+            "speaker": "Assistant",
+            "text": "We take a deposit of fifty pounds on each bike, which is returned when you bring the bikes back. The rest you can pay on the day you collect them."
+          },
+          {
+            "speaker": "Customer",
+            "text": "And what time do you close? I don't want to be late on the last day."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "We open at half past eight, but the bikes must be back here by six o'clock, because we check them in before we lock up."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Fine. We'll see you on the fourth. Thanks for your help."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "You're welcome. Enjoy your trip, and I hope the weather stays dry."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b1-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the booking form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b1-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Okonkwo"
+                ],
+                "explanation": "Khách đánh vần họ: O-K-O-N-K-W-O.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 258,
+                  "end": 271,
+                  "text": "O-K-O-N-K-W-O"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q2",
+                "number": 2,
+                "prompt": "Type of bike for the customer: ___ bike",
+                "answers": [
+                  "electric"
+                ],
+                "explanation": "Khách chọn xe đạp điện vì đồi dốc; em trai mới chọn xe leo núi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 455,
+                  "end": 492,
+                  "text": "an electric bike would be best for me"
+                },
+                "keywords": [
+                  "bike"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q3",
+                "number": 3,
+                "prompt": "Price per day for this bike: £ ___",
+                "answers": [
+                  "25",
+                  "twenty-five",
+                  "twenty five"
+                ],
+                "explanation": "Xe đạp điện giá 25 bảng mỗi ngày (xe leo núi là 15).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 563,
+                  "end": 606,
+                  "text": "Electric bikes are twenty-five pounds a day"
+                },
+                "keywords": [
+                  "price"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "per day",
+                    "passage": "a day"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q4",
+                "number": 4,
+                "prompt": "Start date: ___ October",
+                "answers": [
+                  "4",
+                  "4th",
+                  "fourth"
+                ],
+                "explanation": "Khách muốn bắt đầu vào ngày 4 tháng 10.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 693,
+                  "end": 723,
+                  "text": "start on the fourth of October"
+                },
+                "keywords": [
+                  "start"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q5",
+                "number": 5,
+                "prompt": "Number of days: ___",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Khách nói ba ngày nhưng sửa lại thành bốn ngày vì ở đến thứ Hai.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 756,
+                  "end": 768,
+                  "text": "make it four"
+                },
+                "keywords": [
+                  "days"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q6",
+                "number": 6,
+                "prompt": "Both bikes include a helmet and a ___",
+                "answers": [
+                  "lock"
+                ],
+                "explanation": "Cả hai loại xe đều kèm mũ bảo hiểm và khoá.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 652,
+                  "end": 671,
+                  "text": "a helmet and a lock"
+                },
+                "keywords": [
+                  "include"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q7",
+                "number": 7,
+                "prompt": "The Lakeland Loop is ___ km long",
+                "answers": [
+                  "42",
+                  "forty-two",
+                  "forty two"
+                ],
+                "explanation": "Tuyến vòng tròn dài 42 ki-lô-mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1068,
+                  "end": 1088,
+                  "text": "forty-two kilometres"
+                },
+                "keywords": [
+                  "route"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q8",
+                "number": 8,
+                "prompt": "Café stop in the village of ___",
+                "answers": [
+                  "Thornby"
+                ],
+                "explanation": "Quán cà phê nằm ở làng Thornby, được đánh vần T-H-O-R-N-B-Y.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1163,
+                  "end": 1185,
+                  "text": "the village of Thornby"
+                },
+                "keywords": [
+                  "café"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q9",
+                "number": 9,
+                "prompt": "Deposit for each bike: £ ___",
+                "answers": [
+                  "50",
+                  "fifty"
+                ],
+                "explanation": "Tiền đặt cọc là 50 bảng cho mỗi xe và được trả lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1626,
+                  "end": 1664,
+                  "text": "a deposit of fifty pounds on each bike"
+                },
+                "keywords": [
+                  "deposit"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q10",
+                "number": 10,
+                "prompt": "Bikes must be returned by ___ p.m.",
+                "answers": [
+                  "6",
+                  "six"
+                ],
+                "explanation": "Phải trả xe trước 6 giờ vì cửa hàng kiểm tra xe trước khi đóng cửa.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1886,
+                  "end": 1910,
+                  "text": "back here by six o'clock"
+                },
+                "keywords": [
+                  "return"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Harbourside Maritime Museum",
+        "topic": "Lịch sử",
+        "transcript": [
+          {
+            "speaker": "Guide",
+            "text": "Good morning, everyone, and welcome to the Harbourside Maritime Museum. I'm Sandra, and I'll be showing you around for the next hour."
+          },
+          {
+            "speaker": "Guide",
+            "text": "First, a little background. The museum opened in nineteen ninety-eight in what used to be the town's customs house. Before that, the building had stood empty for years, and many people thought it would be pulled down."
+          },
+          {
+            "speaker": "Guide",
+            "text": "You might expect July to be our busiest month, but in fact the most visitors arrive during the week in late October when schools are on holiday. If you can, come on a weekday morning, when it is much quieter."
+          },
+          {
+            "speaker": "Guide",
+            "text": "A word about tickets. Your ticket today is valid for twelve months, so you can come back as often as you like. Many local people do exactly that, especially in winter."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Some visitors ask about audio guides. We do hire them for three pounds, but I'd suggest downloading our free app instead. It has more information and works in six languages."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Photography is welcome throughout the museum, with one exception. In the Wreck Room, the treasure is lit very carefully, so cameras are not allowed there."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Now let me tell you what you can do in each area. As you come through the main doors, you are in the Navigation Hall. Here you can steer a full-size ship simulator, and it's a favourite with teenagers."
+          },
+          {
+            "speaker": "Guide",
+            "text": "On your left is the Storm Theatre. Every twenty minutes a short film shows what it is like to sail through a hurricane, and the seats shake just a little."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Straight ahead is the Rope Room, where a volunteer will teach you to tie sailors' knots. Most people can manage the simplest one in a few minutes."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Down the stairs is the Wreck Room, which houses gold coins and jewellery recovered from a Spanish ship that sank off our coast in sixteen-forty."
+          },
+          {
+            "speaker": "Guide",
+            "text": "And at the far end, the Rescue Bay has a real lifeboat. You are welcome to climb aboard and sit inside it, which children love."
+          },
+          {
+            "speaker": "Guide",
+            "text": "The café is on the top floor, and it has a wonderful view of the harbour. Please try the fish soup."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Finally, the shop closes fifteen minutes before the museum itself, so please buy your souvenirs early. If you have any questions, I'll be near the Rescue Bay at the end of the tour."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b1-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b1-q11",
+                "number": 11,
+                "prompt": "Before it became a museum, the building was a",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "lighthouse"
+                  },
+                  {
+                    "key": "B",
+                    "text": "customs house"
+                  },
+                  {
+                    "key": "C",
+                    "text": "shipyard"
+                  }
+                ],
+                "explanation": "Hướng dẫn viên nói toà nhà từng là nhà hải quan (customs house).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 209,
+                  "end": 249,
+                  "text": "what used to be the town's customs house"
+                },
+                "keywords": [
+                  "building"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "before it became",
+                    "passage": "used to be"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q12",
+                "number": 12,
+                "prompt": "When does the museum receive most visitors?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "in July"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in the late October school holiday"
+                  },
+                  {
+                    "key": "C",
+                    "text": "on weekend afternoons"
+                  }
+                ],
+                "explanation": "Dù tưởng tháng Bảy đông nhất, thực tế đông nhất là tuần nghỉ học cuối tháng Mười.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 438,
+                  "end": 497,
+                  "text": "during the week in late October when schools are on holiday"
+                },
+                "keywords": [
+                  "most visitors"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q13",
+                "number": 13,
+                "prompt": "What is special about today's ticket?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It is valid for a year"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It includes an audio guide"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It includes a meal in the café"
+                  }
+                ],
+                "explanation": "Vé có giá trị mười hai tháng nên có thể quay lại nhiều lần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 607,
+                  "end": 630,
+                  "text": "valid for twelve months"
+                },
+                "keywords": [
+                  "ticket"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "a year",
+                    "passage": "twelve months"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q14",
+                "number": 14,
+                "prompt": "The guide recommends that visitors",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "hire an audio guide"
+                  },
+                  {
+                    "key": "B",
+                    "text": "download the free app"
+                  },
+                  {
+                    "key": "C",
+                    "text": "buy a printed guidebook"
+                  }
+                ],
+                "explanation": "Cô khuyên tải ứng dụng miễn phí thay vì thuê máy nghe hướng dẫn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 809,
+                  "end": 853,
+                  "text": "I'd suggest downloading our free app instead"
+                },
+                "keywords": [
+                  "recommend"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q15",
+                "number": 15,
+                "prompt": "Visitors may not take photographs in the",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Navigation Hall"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Wreck Room"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Rescue Bay"
+                  }
+                ],
+                "explanation": "Trong Wreck Room không được dùng máy ảnh vì kho báu được chiếu sáng cẩn thận.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 974,
+                  "end": 1061,
+                  "text": "In the Wreck Room, the treasure is lit very carefully, so cameras are not allowed there"
+                },
+                "keywords": [
+                  "photographs"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "photographs",
+                    "passage": "cameras"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b1-g3",
+            "sortOrder": 3,
+            "type": "matching",
+            "instructions": "What can visitors do in each area? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Learn to tie knots"
+              },
+              {
+                "key": "B",
+                "text": "Sit in a lifeboat"
+              },
+              {
+                "key": "C",
+                "text": "See treasure from a ship"
+              },
+              {
+                "key": "D",
+                "text": "Watch a film about a storm"
+              },
+              {
+                "key": "E",
+                "text": "Steer a ship simulator"
+              },
+              {
+                "key": "F",
+                "text": "Look at old maps"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b1-q16",
+                "number": 16,
+                "prompt": "Navigation Hall",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Ở Navigation Hall khách có thể điều khiển máy mô phỏng tàu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1182,
+                  "end": 1227,
+                  "text": "Here you can steer a full-size ship simulator"
+                },
+                "keywords": [
+                  "Navigation Hall"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q17",
+                "number": 17,
+                "prompt": "Storm Theatre",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Storm Theatre chiếu phim ngắn về việc đi tàu qua bão.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1323,
+                  "end": 1385,
+                  "text": "a short film shows what it is like to sail through a hurricane"
+                },
+                "keywords": [
+                  "Storm Theatre"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q18",
+                "number": 18,
+                "prompt": "Rope Room",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Tình nguyện viên dạy thắt nút của thuỷ thủ ở Rope Room.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1462,
+                  "end": 1510,
+                  "text": "a volunteer will teach you to tie sailors' knots"
+                },
+                "keywords": [
+                  "Rope Room"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q19",
+                "number": 19,
+                "prompt": "Wreck Room",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Wreck Room trưng bày vàng và đồ trang sức vớt từ tàu Tây Ban Nha.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1619,
+                  "end": 1673,
+                  "text": "gold coins and jewellery recovered from a Spanish ship"
+                },
+                "keywords": [
+                  "Wreck Room"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "treasure",
+                    "passage": "gold coins and jewellery"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q20",
+                "number": 20,
+                "prompt": "Rescue Bay",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Ở Rescue Bay khách được leo lên và ngồi trong xuồng cứu hộ thật.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1773,
+                  "end": 1822,
+                  "text": "You are welcome to climb aboard and sit inside it"
+                },
+                "keywords": [
+                  "Rescue Bay"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A market research project",
+        "topic": "Kinh tế & Kinh doanh",
+        "transcript": [
+          {
+            "speaker": "Dr Raman",
+            "text": "Hello, Hannah, Luis. Sit down. I understand you've made a start on your market research project."
+          },
+          {
+            "speaker": "Hannah",
+            "text": "Yes. We decided to study the Saturday farmers' market on Bridge Street. Luis thought of it because it's only ten minutes' walk from the campus."
+          },
+          {
+            "speaker": "Luis",
+            "text": "That was part of it, but the real reason was that the stallholders agreed to help us. Other businesses we asked didn't reply."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Good. And what exactly are you trying to find out?"
+          },
+          {
+            "speaker": "Hannah",
+            "text": "Why people shop there instead of the supermarket. We expected price to be the main factor, but our early results suggest it's the quality of the food."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "That's interesting. How many people did you interview?"
+          },
+          {
+            "speaker": "Luis",
+            "text": "Eighty-five so far. We wanted a hundred, but two of the Saturdays were very wet, and a lot of shoppers just wanted to get home."
+          },
+          {
+            "speaker": "Hannah",
+            "text": "Also, many people were in a hurry and refused to answer, so we had to approach a lot of people to get each interview."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Those are common problems. Was the questionnaire too long?"
+          },
+          {
+            "speaker": "Luis",
+            "text": "At first, yes. It took twelve minutes, so we cut it down to eight questions, which takes about four minutes."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Much better. Are you recording the answers on paper?"
+          },
+          {
+            "speaker": "Hannah",
+            "text": "We started with paper, but the pages kept blowing about, so now we use a tablet."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Sensible. Now, you mentioned the market manager. Have you spoken to her?"
+          },
+          {
+            "speaker": "Luis",
+            "text": "Not yet. We're hoping to interview the manager, Mrs Fenwick, next Tuesday."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Good idea. Now, about the report. It should be no longer than three thousand words, so you will have to be selective."
+          },
+          {
+            "speaker": "Hannah",
+            "text": "Should we include all of the charts we've made?"
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "I'd use bar charts for your main results. Pie charts look nice, but they make comparisons hard to read."
+          },
+          {
+            "speaker": "Luis",
+            "text": "And when is the first draft due?"
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "The fourteenth of November. Send it to me by email and I'll give you feedback within a week."
+          },
+          {
+            "speaker": "Hannah",
+            "text": "Thank you. We'll get on with the interviews this weekend."
+          },
+          {
+            "speaker": "Dr Raman",
+            "text": "Excellent. If anything changes, come and see me. My office hours are on Wednesday afternoons."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b1-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b1-q21",
+                "number": 21,
+                "prompt": "Why did Hannah and Luis choose the farmers' market?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It was close to the campus"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The stallholders agreed to help"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Dr Raman suggested it"
+                  }
+                ],
+                "explanation": "Gần trường chỉ là một phần; lý do thật là các chủ quầy đồng ý giúp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 268,
+                  "end": 327,
+                  "text": "the real reason was that the stallholders agreed to help us"
+                },
+                "keywords": [
+                  "chose"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q22",
+                "number": 22,
+                "prompt": "What do the early results suggest is the main reason people shop there?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the price"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the quality of the food"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the convenient location"
+                  }
+                ],
+                "explanation": "Họ tưởng là giá nhưng kết quả ban đầu cho thấy là chất lượng thực phẩm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 543,
+                  "end": 571,
+                  "text": "it's the quality of the food"
+                },
+                "keywords": [
+                  "main reason"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "main reason",
+                    "passage": "main factor"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q23",
+                "number": 23,
+                "prompt": "How long does the questionnaire take now?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "about four minutes"
+                  },
+                  {
+                    "key": "B",
+                    "text": "about eight minutes"
+                  },
+                  {
+                    "key": "C",
+                    "text": "about twelve minutes"
+                  }
+                ],
+                "explanation": "Bản cũ mất 12 phút; bản mới gồm 8 câu và chỉ mất khoảng 4 phút.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1015,
+                  "end": 1045,
+                  "text": "which takes about four minutes"
+                },
+                "keywords": [
+                  "questionnaire"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q24",
+                "number": 24,
+                "prompt": "Why did they stop recording answers on paper?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The pages blew about"
+                  },
+                  {
+                    "key": "B",
+                    "text": "They ran out of paper"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Dr Raman disliked it"
+                  }
+                ],
+                "explanation": "Các tờ giấy cứ bị gió thổi bay nên họ chuyển sang máy tính bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1129,
+                  "end": 1157,
+                  "text": "the pages kept blowing about"
+                },
+                "keywords": [
+                  "paper"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b1-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO problems did they have when collecting interviews?",
+            "questions": [
+              {
+                "id": "ielts-l-b1-q25",
+                "number": 25,
+                "prompt": "Problems collecting interviews",
+                "answers": [
+                  "B",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The stallholders were unfriendly"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Bad weather affected the number of shoppers"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Many shoppers were in a hurry and refused"
+                  },
+                  {
+                    "key": "D",
+                    "text": "The questionnaire was in the wrong language"
+                  },
+                  {
+                    "key": "E",
+                    "text": "Too many tourists were shopping"
+                  }
+                ],
+                "explanation": "Hai ngày thứ Bảy mưa lớn, và nhiều người vội nên từ chối trả lời.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 675,
+                  "end": 756,
+                  "text": "two of the Saturdays were very wet, and a lot of shoppers just wanted to get home"
+                },
+                "keywords": [
+                  "problems"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "bad weather",
+                    "passage": "very wet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b1-g6",
+            "sortOrder": 6,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b1-q27",
+                "number": 27,
+                "prompt": "They hope to interview the market manager, Mrs ___",
+                "answers": [
+                  "Fenwick"
+                ],
+                "explanation": "Họ hy vọng phỏng vấn quản lý chợ là bà Fenwick vào thứ Ba tới.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1293,
+                  "end": 1317,
+                  "text": "the manager, Mrs Fenwick"
+                },
+                "keywords": [
+                  "manager"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q28",
+                "number": 28,
+                "prompt": "The report should be no longer than ___ words",
+                "answers": [
+                  "3000",
+                  "3,000",
+                  "three thousand"
+                ],
+                "explanation": "Giảng viên giới hạn báo cáo tối đa ba nghìn từ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1381,
+                  "end": 1416,
+                  "text": "no longer than three thousand words"
+                },
+                "keywords": [
+                  "report"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q29",
+                "number": 29,
+                "prompt": "Dr Raman suggests using ___ charts for the main results",
+                "answers": [
+                  "bar"
+                ],
+                "explanation": "Thầy khuyên dùng biểu đồ cột vì biểu đồ tròn khó so sánh.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1502,
+                  "end": 1542,
+                  "text": "I'd use bar charts for your main results"
+                },
+                "keywords": [
+                  "charts"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q30",
+                "number": 30,
+                "prompt": "The first draft is due on ___ November",
+                "answers": [
+                  "14",
+                  "14th",
+                  "fourteenth"
+                ],
+                "explanation": "Bản nháp đầu tiên phải nộp vào ngày 14 tháng 11.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1641,
+                  "end": 1667,
+                  "text": "The fourteenth of November"
+                },
+                "keywords": [
+                  "draft"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Harnessing the tides",
+        "topic": "Môi trường",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Good afternoon. Today's lecture is about tidal power, one of the oldest ideas in renewable energy, but one of the least developed."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Let's begin with the basic science. Tides are caused mainly by the gravity of the moon pulling on the oceans. In most coastal places the sea rises and falls twice a day, and this pattern is the same year after year."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "That brings us to the great advantage of tidal energy. Wind and solar power depend on the weather, so engineers cannot be sure how much they will produce. Tides, in contrast, are completely predictable. We can calculate the exact times of high water decades ahead."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The first large tidal power station was built across the estuary of the River Rance in France, and it opened in nineteen sixty-six. It uses a barrage, which is a kind of dam, with turbines inside. It still produces around two hundred and forty megawatts, enough for a small city."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Despite this success, there are very few similar stations in the world. The main reason is cost. Building a barrage across a river mouth takes many years and a great deal of money."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "There are also environmental concerns. A barrage changes the flow of water, so mud and sand collect behind it, and fish can be injured by the turbines. At La Rance, researchers found that some species of fish disappeared from the estuary."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Because of these problems, engineers have developed alternatives. The most promising are tidal stream turbines, which look rather like underwater windmills. They sit on the sea bed, and the moving water turns the blades."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Their big advantage is that they are much cheaper to install than a barrage, and they leave the estuary open for wildlife. One of the best sites is the Pentland Firth, off the north coast of Scotland, where the currents are among the strongest in Europe."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A third idea is the tidal lagoon, a circular wall built in the sea that traps the water at high tide. A scheme was proposed for Swansea Bay in Wales, but it was cancelled in twenty-eighteen because the government thought the electricity would be too expensive."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Turbines do have their own problems. Salt water is very corrosive, so the machines need regular maintenance, and repairs underwater are difficult and costly."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Nevertheless, experts believe that tidal stream power could supply around ten per cent of the electricity in the United Kingdom, if the technology continues to improve."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "To summarise, tides give us a reliable source of clean energy, but cost remains the key obstacle. For next week, please read chapter six, which deals with wave power."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b1-g7",
+            "sortOrder": 7,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b1-q31",
+                "number": 31,
+                "prompt": "Tides are caused mainly by the gravity of the ___",
+                "answers": [
+                  "moon"
+                ],
+                "explanation": "Thuỷ triều chủ yếu do lực hấp dẫn của mặt trăng kéo đại dương.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 195,
+                  "end": 240,
+                  "text": "the gravity of the moon pulling on the oceans"
+                },
+                "keywords": [
+                  "tides"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q32",
+                "number": 32,
+                "prompt": "Unlike wind and solar power, tides are completely ___",
+                "answers": [
+                  "predictable"
+                ],
+                "explanation": "Khác với gió và mặt trời, thuỷ triều hoàn toàn có thể dự đoán.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 504,
+                  "end": 550,
+                  "text": "Tides, in contrast, are completely predictable"
+                },
+                "keywords": [
+                  "predictable"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q33",
+                "number": 33,
+                "prompt": "The first large station was built on the River ___ in France",
+                "answers": [
+                  "Rance"
+                ],
+                "explanation": "Nhà máy lớn đầu tiên nằm ở cửa sông Rance (Pháp), mở năm 1966.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 668,
+                  "end": 708,
+                  "text": "the estuary of the River Rance in France"
+                },
+                "keywords": [
+                  "first"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q34",
+                "number": 34,
+                "prompt": "A barrage is a kind of ___ with turbines inside",
+                "answers": [
+                  "dam"
+                ],
+                "explanation": "Đập chắn (barrage) là một loại đập có tua-bin bên trong.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 775,
+                  "end": 810,
+                  "text": "a kind of dam, with turbines inside"
+                },
+                "keywords": [
+                  "barrage"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q35",
+                "number": 35,
+                "prompt": "The main reason for so few stations is ___",
+                "answers": [
+                  "cost"
+                ],
+                "explanation": "Lý do chính khiến có ít nhà máy là chi phí xây dựng cao.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 968,
+                  "end": 991,
+                  "text": "The main reason is cost"
+                },
+                "keywords": [
+                  "reason"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "cost",
+                    "passage": "a great deal of money"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q36",
+                "number": 36,
+                "prompt": "At La Rance, some species of ___ disappeared from the estuary",
+                "answers": [
+                  "fish"
+                ],
+                "explanation": "Nhà nghiên cứu thấy vài loài cá biến mất khỏi cửa sông.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1266,
+                  "end": 1315,
+                  "text": "some species of fish disappeared from the estuary"
+                },
+                "keywords": [
+                  "species"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q37",
+                "number": 37,
+                "prompt": "Tidal stream turbines look like underwater ___",
+                "answers": [
+                  "windmills"
+                ],
+                "explanation": "Tua-bin dòng triều trông giống cối xay gió dưới nước.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1441,
+                  "end": 1473,
+                  "text": "rather like underwater windmills"
+                },
+                "keywords": [
+                  "turbines"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q38",
+                "number": 38,
+                "prompt": "The Swansea Bay lagoon was cancelled because the electricity would be too ___",
+                "answers": [
+                  "expensive"
+                ],
+                "explanation": "Dự án bị huỷ năm 2018 vì chính phủ cho rằng điện quá đắt.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2017,
+                  "end": 2055,
+                  "text": "the electricity would be too expensive"
+                },
+                "keywords": [
+                  "cancelled"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q39",
+                "number": 39,
+                "prompt": "Salt water is very ___, so machines need regular maintenance",
+                "answers": [
+                  "corrosive"
+                ],
+                "explanation": "Nước mặn ăn mòn mạnh nên máy móc cần bảo dưỡng thường xuyên.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2095,
+                  "end": 2123,
+                  "text": "Salt water is very corrosive"
+                },
+                "keywords": [
+                  "salt water"
+                ]
+              },
+              {
+                "id": "ielts-l-b1-q40",
+                "number": 40,
+                "prompt": "Tidal stream power could supply about ___ per cent of UK electricity",
+                "answers": [
+                  "10",
+                  "ten"
+                ],
+                "explanation": "Các chuyên gia tin rằng điện thuỷ triều có thể cung cấp khoảng 10% điện cho Anh.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2284,
+                  "end": 2322,
+                  "text": "around ten per cent of the electricity"
+                },
+                "keywords": [
+                  "supply"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

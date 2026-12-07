@@ -1,0 +1,1198 @@
+{
+  "id": "16894b9d-4165-4f51-b391-39cd0612c0ba",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 6,
+  "title": "Listening mẫu B · Test 6",
+  "kind": "full",
+  "topics": [
+    "Du lịch & Giao thông",
+    "Văn hoá & Bảo tàng",
+    "Ngôn ngữ học",
+    "Thiên văn học"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Booking a hostel",
+        "topic": "Du lịch & Giao thông",
+        "transcript": [
+          {
+            "speaker": "Receptionist",
+            "text": "Good afternoon, Harbour Hostel in Cork. Can I help you?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hi, I'd like to book accommodation for a few friends. We're coming to Ireland for a cycling holiday."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Of course. What name is the booking under?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Brandt. That's B-R-A-N-D-T. First name Anneliese."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Thank you, Anneliese. How many people are in your group?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Three of us at the moment, but my brother may join us, so let's say four."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Four, that's fine. When do you plan to arrive?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "On the twenty-second of June, and we'll stay three nights."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Right. We have a mixed dormitory with eight beds, which costs nineteen pounds a night per person, or a private room for four, which is twenty-six pounds each."
+          },
+          {
+            "speaker": "Caller",
+            "text": "We'd prefer some privacy, because we'll have a lot of bicycle equipment. Let's take the private room."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Good choice. So that's twenty-six pounds per person per night. Breakfast isn't included, but you can add it for four pounds."
+          },
+          {
+            "speaker": "Caller",
+            "text": "We'll do that on the first day only, I think. We'd like to try the café down the road after that."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "No problem. There's also a shared kitchen, so you can cook if you want to. Lockers are free, but you need to bring your own padlock, or you can buy one from us for three pounds."
+          },
+          {
+            "speaker": "Caller",
+            "text": "We have padlocks already. What time does reception close? We might arrive late because the ferry gets in at ten thirty."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Reception closes at eleven at night, but if you're later than that, ring this number and we'll tell you the door code."
+          },
+          {
+            "speaker": "Caller",
+            "text": "That's helpful. And do you run any activities for guests?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "There's a free walking tour on the first morning. It leaves at half past nine from the front door, and it's very popular, so please be on time."
+          },
+          {
+            "speaker": "Caller",
+            "text": "We'll definitely come. Is there somewhere safe to keep the bikes?"
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Yes, there's a locked shed at the back, and the key is kept at the desk."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Excellent. I'll send the deposit by bank transfer this evening."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b6-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the booking notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b6-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Brandt"
+                ],
+                "explanation": "Khách đánh vần họ là B-R-A-N-D-T.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 218,
+                  "end": 229,
+                  "text": "B-R-A-N-D-T"
+                },
+                "keywords": [
+                  "name"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q2",
+                "number": 2,
+                "prompt": "Number of people: ___",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Ban đầu ba người, nhưng anh trai có thể đi cùng nên chốt bốn người.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 367,
+                  "end": 384,
+                  "text": "so let's say four"
+                },
+                "keywords": [
+                  "group"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q3",
+                "number": 3,
+                "prompt": "Arrival date: ___ June",
+                "answers": [
+                  "22",
+                  "22nd",
+                  "twenty-second",
+                  "twenty second"
+                ],
+                "explanation": "Khách đến vào ngày 22 tháng 6.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 435,
+                  "end": 463,
+                  "text": "On the twenty-second of June"
+                },
+                "keywords": [
+                  "arrive"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q4",
+                "number": 4,
+                "prompt": "Number of nights: ___",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Họ sẽ ở ba đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 469,
+                  "end": 492,
+                  "text": "we'll stay three nights"
+                },
+                "keywords": [
+                  "nights"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q5",
+                "number": 5,
+                "prompt": "Type of room: ___ room for four",
+                "answers": [
+                  "private"
+                ],
+                "explanation": "Khách chọn phòng riêng thay vì ký túc xá vì có nhiều đồ xe đạp.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 728,
+                  "end": 755,
+                  "text": "Let's take the private room"
+                },
+                "keywords": [
+                  "room"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q6",
+                "number": 6,
+                "prompt": "Price per person per night: £ ___",
+                "answers": [
+                  "26",
+                  "twenty-six",
+                  "twenty six"
+                ],
+                "explanation": "Phòng riêng giá 26 bảng mỗi người mỗi đêm (ký túc xá là 19).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 771,
+                  "end": 819,
+                  "text": "So that's twenty-six pounds per person per night"
+                },
+                "keywords": [
+                  "price"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q7",
+                "number": 7,
+                "prompt": "Breakfast costs £ ___ extra",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Bữa sáng không gồm sẵn, thêm bốn bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 851,
+                  "end": 881,
+                  "text": "you can add it for four pounds"
+                },
+                "keywords": [
+                  "breakfast"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q8",
+                "number": 8,
+                "prompt": "Guests must bring their own ___ for the lockers",
+                "answers": [
+                  "padlock"
+                ],
+                "explanation": "Tủ khoá miễn phí nhưng phải tự mang ổ khoá.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1092,
+                  "end": 1114,
+                  "text": "bring your own padlock"
+                },
+                "keywords": [
+                  "lockers"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q9",
+                "number": 9,
+                "prompt": "Reception closes at ___ at night",
+                "answers": [
+                  "11",
+                  "eleven"
+                ],
+                "explanation": "Quầy lễ tân đóng cửa lúc 11 giờ đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1283,
+                  "end": 1318,
+                  "text": "Reception closes at eleven at night"
+                },
+                "keywords": [
+                  "closes"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q10",
+                "number": 10,
+                "prompt": "Free ___ tour on the first morning",
+                "answers": [
+                  "walking"
+                ],
+                "explanation": "Có chuyến đi bộ tham quan miễn phí vào sáng đầu tiên.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1462,
+                  "end": 1510,
+                  "text": "There's a free walking tour on the first morning"
+                },
+                "keywords": [
+                  "tour"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Harlow Maritime Museum",
+        "topic": "Văn hoá & Bảo tàng",
+        "transcript": [
+          {
+            "speaker": "Guide",
+            "text": "Good morning, everyone, and welcome to the Harlow Maritime Museum. My name is Callum, and I'll be your guide for the next forty-five minutes."
+          },
+          {
+            "speaker": "Guide",
+            "text": "A little background first. The museum was founded in nineteen fifty-two by a group of retired sailors, who wanted somewhere to keep the objects they had collected over the years. It started in a single room and now fills the whole building."
+          },
+          {
+            "speaker": "Guide",
+            "text": "A few practical points. Please leave any large bags in the cloakroom by the entrance. It's free, and you only need to show your ticket when you collect them."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Photography is allowed everywhere, but please do not use a flash, because it damages the older paintings. Audio guides are available at the desk in six languages, including Spanish and Mandarin."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Now, our route. We begin here in the entrance hall. Look up and you'll see the figurehead from the sailing ship Marianne. It is carved from oak, and it's over two hundred years old."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Next, Gallery One, on your left, is all about navigation. You can see old compasses and charts, and a sextant that belonged to a captain from this town."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Gallery Two is the most unusual. It contains the complete skeleton of a young whale which was washed up on the local beach in nineteen ninety-eight. It's twelve metres long."
+          },
+          {
+            "speaker": "Guide",
+            "text": "From there we cross to the annexe, where we have diving equipment from different eras, including a heavy brass helmet from the eighteen-hundreds. You can try on a modern mask if you like."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Finally, the courtyard. We have turned it into an activity area for children, with ropes for tying knots and a small model harbour where they can sail toy boats."
+          },
+          {
+            "speaker": "Guide",
+            "text": "There is also a short film about the lifeboat service, which is shown in the cinema room upstairs every hour, but that is not part of this tour."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Right, if you have any questions, please ask as we walk. Shall we make a start?"
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b6-g2",
+            "sortOrder": 2,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b6-q11",
+                "number": 11,
+                "prompt": "The museum was founded in ___ by retired sailors",
+                "answers": [
+                  "1952",
+                  "nineteen fifty-two",
+                  "nineteen fifty two"
+                ],
+                "explanation": "Bảo tàng được thành lập năm 1952 bởi các thuỷ thủ đã nghỉ hưu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 185,
+                  "end": 214,
+                  "text": "founded in nineteen fifty-two"
+                },
+                "keywords": [
+                  "founded"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q12",
+                "number": 12,
+                "prompt": "Visitors should leave large bags in the ___",
+                "answers": [
+                  "cloakroom"
+                ],
+                "explanation": "Túi lớn được gửi miễn phí ở phòng giữ đồ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 416,
+                  "end": 453,
+                  "text": "leave any large bags in the cloakroom"
+                },
+                "keywords": [
+                  "bags"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q13",
+                "number": 13,
+                "prompt": "Photographers must not use a ___",
+                "answers": [
+                  "flash"
+                ],
+                "explanation": "Không được dùng đèn flash vì làm hỏng các bức tranh cũ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 583,
+                  "end": 608,
+                  "text": "please do not use a flash"
+                },
+                "keywords": [
+                  "photography"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q14",
+                "number": 14,
+                "prompt": "Audio guides are available in ___ languages",
+                "answers": [
+                  "6",
+                  "six"
+                ],
+                "explanation": "Có hướng dẫn âm thanh bằng sáu thứ tiếng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 677,
+                  "end": 705,
+                  "text": "at the desk in six languages"
+                },
+                "keywords": [
+                  "audio"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q15",
+                "number": 15,
+                "prompt": "The tour lasts ___ minutes",
+                "answers": [
+                  "45",
+                  "forty-five",
+                  "forty five"
+                ],
+                "explanation": "Hướng dẫn viên nói chuyến tham quan kéo dài 45 phút.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 109,
+                  "end": 140,
+                  "text": "for the next forty-five minutes"
+                },
+                "keywords": [
+                  "tour"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b6-g3",
+            "sortOrder": 3,
+            "type": "matching",
+            "instructions": "What can be seen in each part of the museum? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Figurehead from a ship"
+              },
+              {
+                "key": "B",
+                "text": "Navigation instruments"
+              },
+              {
+                "key": "C",
+                "text": "Whale skeleton"
+              },
+              {
+                "key": "D",
+                "text": "Diving equipment"
+              },
+              {
+                "key": "E",
+                "text": "Children's activity area"
+              },
+              {
+                "key": "F",
+                "text": "Film about the lifeboat service"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b6-q16",
+                "number": 16,
+                "prompt": "Entrance hall",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Ở sảnh vào có tượng mũi tàu của con tàu Marianne.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 815,
+                  "end": 860,
+                  "text": "the figurehead from the sailing ship Marianne"
+                },
+                "keywords": [
+                  "entrance"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q17",
+                "number": 17,
+                "prompt": "Gallery One",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Phòng trưng bày số 1 nói về hàng hải, có la bàn và hải đồ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 929,
+                  "end": 979,
+                  "text": "Gallery One, on your left, is all about navigation"
+                },
+                "keywords": [
+                  "navigation"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q18",
+                "number": 18,
+                "prompt": "Gallery Two",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Phòng số 2 có bộ xương cá voi non.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1122,
+                  "end": 1160,
+                  "text": "the complete skeleton of a young whale"
+                },
+                "keywords": [
+                  "skeleton"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q19",
+                "number": 19,
+                "prompt": "The annexe",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Nhà phụ trưng bày đồ lặn qua nhiều thời kỳ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1301,
+                  "end": 1337,
+                  "text": "diving equipment from different eras"
+                },
+                "keywords": [
+                  "annexe"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q20",
+                "number": 20,
+                "prompt": "The courtyard",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Sân trong được biến thành khu hoạt động cho trẻ em.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1488,
+                  "end": 1517,
+                  "text": "an activity area for children"
+                },
+                "keywords": [
+                  "courtyard"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A dialect research project",
+        "topic": "Ngôn ngữ học",
+        "transcript": [
+          {
+            "speaker": "Dr Okoye",
+            "text": "Ines, Joel, welcome. You wanted to discuss your dialect project. Remind me of your research question."
+          },
+          {
+            "speaker": "Ines",
+            "text": "We're looking at whether teenagers in our town now speak differently from their grandparents. Older people here pronounce the word 'bath' with a short vowel, but we suspect younger people use a longer one."
+          },
+          {
+            "speaker": "Joel",
+            "text": "To test that, we used two methods. First, we recorded short interviews, and second, we asked people to read a list of words aloud. We had also planned a written questionnaire, but we dropped it because few people finished it."
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "Sensible. How many speakers did you record?"
+          },
+          {
+            "speaker": "Ines",
+            "text": "Forty in total, twenty teenagers and twenty people over seventy. We found most of the older speakers through a local choir."
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "Did that cause any difficulty? A choir might make people more careful about pronunciation."
+          },
+          {
+            "speaker": "Joel",
+            "text": "Actually that's a good point. Singers tend to pay attention to vowels, so some of them may have been unusually careful. We should mention it as a limitation."
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "What did you find?"
+          },
+          {
+            "speaker": "Ines",
+            "text": "The result surprised us. We expected a clear difference by age, but only about half of the teenagers used the longer vowel. The rest sounded like their grandparents."
+          },
+          {
+            "speaker": "Joel",
+            "text": "When we looked more closely, the difference depended on where their parents grew up. Teenagers with one parent from the south of the country were far more likely to use the long vowel."
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "So migration matters more than age. That's a more interesting finding than the one you set out to prove."
+          },
+          {
+            "speaker": "Ines",
+            "text": "Should we change our title?"
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "Yes, I would. And when you write up the analysis, use a chart showing the percentage for each group, rather than just a list of numbers."
+          },
+          {
+            "speaker": "Joel",
+            "text": "What about the recordings? Do we have to hand in the audio files?"
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "Yes, put them on a memory stick, together with the transcripts. And make sure every speaker signed a consent form."
+          },
+          {
+            "speaker": "Ines",
+            "text": "We have those for everyone except two of the older speakers."
+          },
+          {
+            "speaker": "Dr Okoye",
+            "text": "Then please collect them before the seminar. The report is due on the third of November, and I'll expect a draft a week before that."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b6-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO methods did the students use to collect their data?",
+            "questions": [
+              {
+                "id": "ielts-l-b6-q21",
+                "number": 21,
+                "prompt": "Methods used to collect data",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Recorded interviews"
+                  },
+                  {
+                    "key": "B",
+                    "text": "A written questionnaire"
+                  },
+                  {
+                    "key": "C",
+                    "text": "A word-reading task"
+                  },
+                  {
+                    "key": "D",
+                    "text": "Observing conversations in cafés"
+                  },
+                  {
+                    "key": "E",
+                    "text": "An online survey"
+                  }
+                ],
+                "explanation": "Họ ghi âm phỏng vấn và cho đọc to danh sách từ; bảng câu hỏi đã bị bỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 394,
+                  "end": 439,
+                  "text": "we asked people to read a list of words aloud"
+                },
+                "keywords": [
+                  "methods"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b6-g5",
+            "sortOrder": 5,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b6-q23",
+                "number": 23,
+                "prompt": "Why did they drop the questionnaire?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Few people completed it"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It took too long to analyse"
+                  },
+                  {
+                    "key": "C",
+                    "text": "The tutor advised against it"
+                  }
+                ],
+                "explanation": "Họ bỏ bảng câu hỏi vì ít người điền xong.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 512,
+                  "end": 534,
+                  "text": "few people finished it"
+                },
+                "keywords": [
+                  "questionnaire"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "completed",
+                    "passage": "finished"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q24",
+                "number": 24,
+                "prompt": "Why might the choir members be a problem?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They were all very old"
+                  },
+                  {
+                    "key": "B",
+                    "text": "They may have spoken unusually carefully"
+                  },
+                  {
+                    "key": "C",
+                    "text": "They came from one village"
+                  }
+                ],
+                "explanation": "Ca sĩ chú ý đến nguyên âm nên có thể phát âm cẩn thận hơn bình thường.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 873,
+                  "end": 917,
+                  "text": "some of them may have been unusually careful"
+                },
+                "keywords": [
+                  "choir"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q25",
+                "number": 25,
+                "prompt": "What was surprising about the result?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "All the teenagers used the long vowel"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Only about half of the teenagers used the long vowel"
+                  },
+                  {
+                    "key": "C",
+                    "text": "The older speakers varied widely"
+                  }
+                ],
+                "explanation": "Chỉ khoảng một nửa thanh thiếu niên dùng nguyên âm dài.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1046,
+                  "end": 1100,
+                  "text": "only about half of the teenagers used the longer vowel"
+                },
+                "keywords": [
+                  "result"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q26",
+                "number": 26,
+                "prompt": "The pronunciation depended mainly on",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the speaker's age"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the speaker's school"
+                  },
+                  {
+                    "key": "C",
+                    "text": "where the speaker's parents grew up"
+                  }
+                ],
+                "explanation": "Sự khác biệt phụ thuộc vào nơi cha mẹ lớn lên.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1174,
+                  "end": 1228,
+                  "text": "the difference depended on where their parents grew up"
+                },
+                "keywords": [
+                  "depended"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b6-g6",
+            "sortOrder": 6,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b6-q27",
+                "number": 27,
+                "prompt": "The students should show the percentages in a ___",
+                "answers": [
+                  "chart"
+                ],
+                "explanation": "Giáo viên khuyên dùng biểu đồ thay vì chỉ liệt kê số.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1516,
+                  "end": 1550,
+                  "text": "use a chart showing the percentage"
+                },
+                "keywords": [
+                  "percentage"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q28",
+                "number": 28,
+                "prompt": "The recordings must be handed in on a memory ___",
+                "answers": [
+                  "stick"
+                ],
+                "explanation": "Bản ghi âm phải nộp trên thẻ nhớ cùng bản chép lời.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1676,
+                  "end": 1702,
+                  "text": "put them on a memory stick"
+                },
+                "keywords": [
+                  "recordings"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q29",
+                "number": 29,
+                "prompt": "Every speaker must have signed a ___ form",
+                "answers": [
+                  "consent"
+                ],
+                "explanation": "Mọi người tham gia phải ký phiếu đồng ý.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1749,
+                  "end": 1784,
+                  "text": "every speaker signed a consent form"
+                },
+                "keywords": [
+                  "form"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q30",
+                "number": 30,
+                "prompt": "The report is due on the ___ of November",
+                "answers": [
+                  "3",
+                  "3rd",
+                  "third"
+                ],
+                "explanation": "Hạn nộp báo cáo là ngày mùng 3 tháng 11.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1908,
+                  "end": 1936,
+                  "text": "due on the third of November"
+                },
+                "keywords": [
+                  "due"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Finding planets around other stars",
+        "topic": "Thiên văn học",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Until the nineteen-nineties, we knew of planets around only one star, our own Sun. Today I want to explain how astronomers detect planets around other stars, which we call exoplanets."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The first exoplanet orbiting a Sun-like star was found in nineteen ninety-five by two Swiss astronomers, Michel Mayor and Didier Queloz. The planet was about as massive as Jupiter, yet it orbited closer to its star than Mercury does to the Sun."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Planets are tiny and faint, and the star's glare hides them, so direct photographs are rare. Instead, astronomers use indirect methods. The first is the wobble method. A planet's gravity makes its star move slightly, and that movement changes the colour of the star's light, shifting it a little towards blue and then towards red."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The second method is the transit method. When a planet passes in front of its star, the star appears to become slightly dimmer. For a planet as large as Jupiter, the dip is about one per cent, but for an Earth-sized planet it is only about a hundredth of that."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In two thousand nine, NASA launched the Kepler space telescope, which stared at a single patch of sky for four years. It found more than two thousand confirmed planets, and showed us that planets are far more common than anyone had guessed."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Finding a planet is only the first step. We want to know whether it could support life, so we look for planets in the habitable zone, the region where temperatures allow liquid water to exist."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Telescopes can also analyse a planet's atmosphere. When a planet crosses its star, a tiny amount of starlight passes through the atmosphere, and the gases there leave a pattern in the light, which we call a spectrum."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The James Webb Space Telescope, launched in two thousand twenty-one, is very good at this work, and it has already found carbon dioxide in the atmosphere of a giant planet."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The next generation of telescopes will search for oxygen, because on Earth most of it is produced by living things. If we find it together with methane on another world, that would be a strong hint of life."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "We are still a long way from certainty, but for the first time in history, the question of whether we are alone can be tested with data."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b6-g7",
+            "sortOrder": 7,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b6-q31",
+                "number": 31,
+                "prompt": "The first exoplanet around a Sun-like star was found in ___",
+                "answers": [
+                  "1995",
+                  "nineteen ninety-five",
+                  "nineteen ninety five"
+                ],
+                "explanation": "Hành tinh ngoài hệ đầu tiên quanh một ngôi sao giống Mặt Trời được phát hiện năm 1995.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 234,
+                  "end": 263,
+                  "text": "found in nineteen ninety-five"
+                },
+                "keywords": [
+                  "first"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q32",
+                "number": 32,
+                "prompt": "The wobble method detects a change in the ___ of the star's light",
+                "answers": [
+                  "colour"
+                ],
+                "explanation": "Phương pháp dao động phát hiện ánh sáng sao đổi màu.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 666,
+                  "end": 704,
+                  "text": "changes the colour of the star's light"
+                },
+                "keywords": [
+                  "wobble"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q33",
+                "number": 33,
+                "prompt": "A Jupiter-sized planet makes its star dimmer by about ___ per cent",
+                "answers": [
+                  "1",
+                  "one"
+                ],
+                "explanation": "Hành tinh cỡ sao Mộc làm sao mờ đi khoảng 1 phần trăm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 925,
+                  "end": 954,
+                  "text": "the dip is about one per cent"
+                },
+                "keywords": [
+                  "Jupiter"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q34",
+                "number": 34,
+                "prompt": "In the transit method, the star appears ___ when a planet passes in front",
+                "answers": [
+                  "dimmer"
+                ],
+                "explanation": "Khi hành tinh đi ngang qua, ngôi sao có vẻ mờ đi một chút.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 847,
+                  "end": 889,
+                  "text": "the star appears to become slightly dimmer"
+                },
+                "keywords": [
+                  "transit"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q35",
+                "number": 35,
+                "prompt": "The Kepler telescope watched a single patch of sky for ___ years",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Kepler quan sát một vùng trời trong bốn năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1127,
+                  "end": 1141,
+                  "text": "for four years"
+                },
+                "keywords": [
+                  "Kepler"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q36",
+                "number": 36,
+                "prompt": "Kepler found more than ___ confirmed planets",
+                "answers": [
+                  "2000",
+                  "two thousand"
+                ],
+                "explanation": "Kepler tìm thấy hơn hai nghìn hành tinh đã được xác nhận.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1152,
+                  "end": 1192,
+                  "text": "more than two thousand confirmed planets"
+                },
+                "keywords": [
+                  "planets"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q37",
+                "number": 37,
+                "prompt": "In the habitable zone, temperatures allow liquid ___ to exist",
+                "answers": [
+                  "water"
+                ],
+                "explanation": "Vùng sống được là nơi nhiệt độ cho phép nước lỏng tồn tại.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1418,
+                  "end": 1458,
+                  "text": "temperatures allow liquid water to exist"
+                },
+                "keywords": [
+                  "habitable"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q38",
+                "number": 38,
+                "prompt": "Gases in a planet's atmosphere leave a pattern called a ___",
+                "answers": [
+                  "spectrum"
+                ],
+                "explanation": "Các chất khí để lại mẫu hình trong ánh sáng gọi là quang phổ.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1652,
+                  "end": 1676,
+                  "text": "which we call a spectrum"
+                },
+                "keywords": [
+                  "pattern"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q39",
+                "number": 39,
+                "prompt": "The James Webb telescope was launched in ___",
+                "answers": [
+                  "2021",
+                  "two thousand twenty-one",
+                  "two thousand and twenty-one"
+                ],
+                "explanation": "Kính James Webb được phóng năm 2021.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1711,
+                  "end": 1746,
+                  "text": "launched in two thousand twenty-one"
+                },
+                "keywords": [
+                  "Webb"
+                ]
+              },
+              {
+                "id": "ielts-l-b6-q40",
+                "number": 40,
+                "prompt": "Future telescopes will search for ___ as a sign of life",
+                "answers": [
+                  "oxygen"
+                ],
+                "explanation": "Kính thiên văn thế hệ mới sẽ tìm khí oxy vì trên Trái Đất phần lớn do sinh vật tạo ra.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1887,
+                  "end": 1909,
+                  "text": "will search for oxygen"
+                },
+                "keywords": [
+                  "oxygen"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

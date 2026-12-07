@@ -1,0 +1,1390 @@
+{
+  "id": "5d7f14e0-231f-4542-ba83-10d056686fe9",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 4,
+  "title": "Listening mẫu B · Test 4",
+  "kind": "full",
+  "topics": [
+    "Đời sống hằng ngày",
+    "Nông nghiệp & Thực phẩm",
+    "Kỹ thuật",
+    "Thiên văn học"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Booking a party venue",
+        "topic": "Đời sống hằng ngày",
+        "transcript": [
+          {
+            "speaker": "Manager",
+            "text": "Good morning, Ashworth House. Events office speaking."
+          },
+          {
+            "speaker": "Client",
+            "text": "Hello. I'm hoping to book a room for a retirement party. My father retires next month after thirty years as a teacher."
+          },
+          {
+            "speaker": "Manager",
+            "text": "How lovely. Could I take a surname for the booking?"
+          },
+          {
+            "speaker": "Client",
+            "text": "Prentice. P-R-E-N-T-I-C-E."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Thank you, Ms Prentice. What date did you have in mind?"
+          },
+          {
+            "speaker": "Client",
+            "text": "The fifteenth of June, a Saturday, I thought. Oh, hold on. My uncle can't come then. Could we do the twenty-second instead?"
+          },
+          {
+            "speaker": "Manager",
+            "text": "Let me check. Yes, the twenty-second is free."
+          },
+          {
+            "speaker": "Manager",
+            "text": "And how many guests are you expecting?"
+          },
+          {
+            "speaker": "Client",
+            "text": "I'd say fifty, but my mother has just told me about extra relatives, so let's say sixty."
+          },
+          {
+            "speaker": "Manager",
+            "text": "For sixty guests, I'd suggest the Orangery. It has big windows facing the garden, and it holds up to eighty people."
+          },
+          {
+            "speaker": "Client",
+            "text": "That sounds lovely. What time could we start?"
+          },
+          {
+            "speaker": "Manager",
+            "text": "Evening events normally begin at half past six, and you have the room until midnight."
+          },
+          {
+            "speaker": "Client",
+            "text": "Perfect. What about food?"
+          },
+          {
+            "speaker": "Manager",
+            "text": "We offer a sit-down dinner or a buffet. For a party like this, most clients prefer the buffet, because people can move around and chat."
+          },
+          {
+            "speaker": "Client",
+            "text": "Then we'll take the buffet. How much is it?"
+          },
+          {
+            "speaker": "Manager",
+            "text": "It's twenty-eight pounds per person, and that includes a glass of sparkling wine on arrival."
+          },
+          {
+            "speaker": "Client",
+            "text": "Fine. Can we have some music? My father loves jazz."
+          },
+          {
+            "speaker": "Manager",
+            "text": "We can recommend a jazz trio who often play here. They charge separately, but they're very good."
+          },
+          {
+            "speaker": "Client",
+            "text": "Excellent. Do you need a deposit?"
+          },
+          {
+            "speaker": "Manager",
+            "text": "Yes, a deposit of two hundred pounds secures the booking. The balance is due a week before the party."
+          },
+          {
+            "speaker": "Client",
+            "text": "I'll pay by card now, if that's all right."
+          },
+          {
+            "speaker": "Manager",
+            "text": "Of course. And could I have an email address so I can send you the confirmation and menu options?"
+          },
+          {
+            "speaker": "Client",
+            "text": "Certainly. I'll spell it slowly, and thank you for being so helpful."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b4-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the booking form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b4-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Prentice"
+                ],
+                "explanation": "Khách đánh vần họ: P-R-E-N-T-I-C-E.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 238,
+                  "end": 253,
+                  "text": "P-R-E-N-T-I-C-E"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q2",
+                "number": 2,
+                "prompt": "Type of event: ___ party",
+                "answers": [
+                  "retirement"
+                ],
+                "explanation": "Khách muốn đặt phòng cho tiệc về hưu của cha.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 92,
+                  "end": 110,
+                  "text": "a retirement party"
+                },
+                "keywords": [
+                  "event"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q3",
+                "number": 3,
+                "prompt": "Date: ___ June",
+                "answers": [
+                  "22",
+                  "22nd",
+                  "twenty-second"
+                ],
+                "explanation": "Ban đầu chọn ngày 15 nhưng chú không đi được nên đổi sang ngày 22 tháng 6.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 452,
+                  "end": 482,
+                  "text": "Yes, the twenty-second is free"
+                },
+                "keywords": [
+                  "date"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q4",
+                "number": 4,
+                "prompt": "Number of guests: ___",
+                "answers": [
+                  "60",
+                  "sixty"
+                ],
+                "explanation": "Khách nói năm mươi người rồi đổi thành sáu mươi vì có thêm họ hàng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 594,
+                  "end": 612,
+                  "text": "so let's say sixty"
+                },
+                "keywords": [
+                  "guests"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q5",
+                "number": 5,
+                "prompt": "Room: the ___",
+                "answers": [
+                  "Orangery"
+                ],
+                "explanation": "Nhân viên gợi ý phòng Orangery cho sáu mươi khách.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 633,
+                  "end": 657,
+                  "text": "I'd suggest the Orangery"
+                },
+                "keywords": [
+                  "room"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q6",
+                "number": 6,
+                "prompt": "Start time: ___ p.m.",
+                "answers": [
+                  "6.30",
+                  "6:30",
+                  "half past six"
+                ],
+                "explanation": "Sự kiện buổi tối thường bắt đầu lúc sáu giờ rưỡi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 803,
+                  "end": 825,
+                  "text": "begin at half past six"
+                },
+                "keywords": [
+                  "start"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q7",
+                "number": 7,
+                "prompt": "Food: ___",
+                "answers": [
+                  "buffet"
+                ],
+                "explanation": "Khách chọn tiệc buffet thay vì bữa tối ngồi bàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1030,
+                  "end": 1056,
+                  "text": "Then we'll take the buffet"
+                },
+                "keywords": [
+                  "food"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q8",
+                "number": 8,
+                "prompt": "Price per person: £ ___",
+                "answers": [
+                  "28",
+                  "twenty-eight"
+                ],
+                "explanation": "Giá 28 bảng mỗi người, gồm một ly rượu sâm-panh.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1080,
+                  "end": 1110,
+                  "text": "twenty-eight pounds per person"
+                },
+                "keywords": [
+                  "price"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q9",
+                "number": 9,
+                "prompt": "Music: a jazz ___",
+                "answers": [
+                  "trio"
+                ],
+                "explanation": "Nhân viên giới thiệu một ban nhạc jazz ba người (trio).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1239,
+                  "end": 1270,
+                  "text": "a jazz trio who often play here"
+                },
+                "keywords": [
+                  "music"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q10",
+                "number": 10,
+                "prompt": "Deposit: £ ___",
+                "answers": [
+                  "200",
+                  "two hundred"
+                ],
+                "explanation": "Tiền đặt cọc 200 bảng để giữ chỗ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1360,
+                  "end": 1391,
+                  "text": "a deposit of two hundred pounds"
+                },
+                "keywords": [
+                  "deposit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "A visit to Bramley Farm",
+        "topic": "Nông nghiệp & Thực phẩm",
+        "transcript": [
+          {
+            "speaker": "Owner",
+            "text": "Hello, everyone, and welcome to Bramley Farm. I'm Janet Moss, and my family has run this farm for four generations. Before you head out into the fields, let me explain how pick-your-own works."
+          },
+          {
+            "speaker": "Owner",
+            "text": "The farm began in nineteen fifty-five as a dairy farm, but my father switched to fruit in the eighties, because milk prices had fallen. Today we grow strawberries, raspberries, plums and apples."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Many people think the strawberry season is the busiest, but the biggest crowds actually come in September, when the apples are ready and families come for the harvest weekend."
+          },
+          {
+            "speaker": "Owner",
+            "text": "You'll be given a basket at the entrance. Please do not bring your own containers, because we need to weigh everything the same way. Fruit is charged by weight, and you pay at the farm shop on your way out."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Dogs are not allowed in the fields for hygiene reasons, but they can come into the café garden, where there is a water bowl."
+          },
+          {
+            "speaker": "Owner",
+            "text": "This year we have introduced something new: a small train that takes visitors from the car park to the far fields. It is free for children, and adults pay one pound."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Now, two activities that need to be booked in advance, because places are limited. The first is the tractor tour, which lasts forty minutes and shows the whole farm. The second is the jam-making workshop in the kitchen, where you take home what you make. Everything else, such as the sunflower maze and the animal corner, you can just turn up for."
+          },
+          {
+            "speaker": "Owner",
+            "text": "A few safety tips. The ground can be muddy, so wear sturdy shoes, and please keep children away from the ladders in the apple orchard."
+          },
+          {
+            "speaker": "Owner",
+            "text": "In the farm shop you can buy our own honey, eggs and apple juice. The juice is pressed on the farm every Thursday, so it's freshest then."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Opening hours are from nine until five, seven days a week, until the end of October. Our last entry is at four o'clock."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Parking is free, but the lower car park is for coach parties only. So please use the one by the farm shop, which is signposted from the road."
+          },
+          {
+            "speaker": "Owner",
+            "text": "If you'd like to hear about future events, you can join our mailing list at the shop. We send one email a month, and never share your details."
+          },
+          {
+            "speaker": "Owner",
+            "text": "Finally, if you enjoy the day, please tell your friends. Now, grab a basket, and enjoy the fruit."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b4-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b4-q11",
+                "number": 11,
+                "prompt": "When it began, the farm was a",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "dairy farm"
+                  },
+                  {
+                    "key": "B",
+                    "text": "fruit farm"
+                  },
+                  {
+                    "key": "C",
+                    "text": "vegetable farm"
+                  }
+                ],
+                "explanation": "Trang trại khởi đầu năm 1955 là trang trại bò sữa, sau đó chuyển sang trái cây.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 203,
+                  "end": 247,
+                  "text": "began in nineteen fifty-five as a dairy farm"
+                },
+                "keywords": [
+                  "began"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q12",
+                "number": 12,
+                "prompt": "When does the farm receive the biggest crowds?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "during the strawberry season"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in September"
+                  },
+                  {
+                    "key": "C",
+                    "text": "in the summer holidays"
+                  }
+                ],
+                "explanation": "Dù tưởng mùa dâu đông nhất, thực tế tháng Chín đông nhất vì mùa táo.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 450,
+                  "end": 495,
+                  "text": "the biggest crowds actually come in September"
+                },
+                "keywords": [
+                  "crowds"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "busiest",
+                    "passage": "biggest crowds"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q13",
+                "number": 13,
+                "prompt": "How do visitors pay for the fruit?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "by the basket"
+                  },
+                  {
+                    "key": "B",
+                    "text": "by weight at the farm shop"
+                  },
+                  {
+                    "key": "C",
+                    "text": "at the field gate"
+                  }
+                ],
+                "explanation": "Trái cây tính theo cân và trả tiền ở cửa hàng khi ra về.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 700,
+                  "end": 772,
+                  "text": "Fruit is charged by weight, and you pay at the farm shop on your way out"
+                },
+                "keywords": [
+                  "pay"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q14",
+                "number": 14,
+                "prompt": "Dogs are allowed in the",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "fields"
+                  },
+                  {
+                    "key": "B",
+                    "text": "café garden"
+                  },
+                  {
+                    "key": "C",
+                    "text": "farm shop"
+                  }
+                ],
+                "explanation": "Chó không được vào ruộng nhưng được vào khu vườn quán cà phê.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 835,
+                  "end": 869,
+                  "text": "they can come into the café garden"
+                },
+                "keywords": [
+                  "dogs"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q15",
+                "number": 15,
+                "prompt": "What is new at the farm this year?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "a small train to the far fields"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a sunflower maze"
+                  },
+                  {
+                    "key": "C",
+                    "text": "a jam-making workshop"
+                  }
+                ],
+                "explanation": "Điều mới năm nay là chuyến tàu nhỏ chở khách ra các cánh đồng xa.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 911,
+                  "end": 1014,
+                  "text": "we have introduced something new: a small train that takes visitors from the car park to the far fields"
+                },
+                "keywords": [
+                  "new"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "new",
+                    "passage": "introduced"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b4-g3",
+            "sortOrder": 3,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO activities must be booked in advance?",
+            "questions": [
+              {
+                "id": "ielts-l-b4-q16",
+                "number": 16,
+                "prompt": "Activities that must be booked",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the tractor tour"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the sunflower maze"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the jam-making workshop"
+                  },
+                  {
+                    "key": "D",
+                    "text": "the animal corner"
+                  },
+                  {
+                    "key": "E",
+                    "text": "the farm train"
+                  }
+                ],
+                "explanation": "Chuyến xe máy cày và buổi làm mứt cần đặt trước; mê cung và khu động vật thì không.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1073,
+                  "end": 1121,
+                  "text": "two activities that need to be booked in advance"
+                },
+                "keywords": [
+                  "booked"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "booked",
+                    "passage": "need to be booked in advance"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b4-g4",
+            "sortOrder": 4,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b4-q18",
+                "number": 18,
+                "prompt": "Apple juice is pressed on the farm every ___",
+                "answers": [
+                  "Thursday"
+                ],
+                "explanation": "Nước táo được ép tại trang trại vào thứ Năm hằng tuần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1632,
+                  "end": 1666,
+                  "text": "pressed on the farm every Thursday"
+                },
+                "keywords": [
+                  "juice"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q19",
+                "number": 19,
+                "prompt": "The last entry is at ___ o'clock",
+                "answers": [
+                  "4",
+                  "four"
+                ],
+                "explanation": "Giờ vào cửa cuối cùng là bốn giờ chiều.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1777,
+                  "end": 1810,
+                  "text": "Our last entry is at four o'clock"
+                },
+                "keywords": [
+                  "last entry"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q20",
+                "number": 20,
+                "prompt": "The ___ car park is for coach parties only",
+                "answers": [
+                  "lower"
+                ],
+                "explanation": "Bãi đỗ xe dưới chỉ dành cho xe khách đoàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1834,
+                  "end": 1878,
+                  "text": "the lower car park is for coach parties only"
+                },
+                "keywords": [
+                  "car park"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A model bridge project",
+        "topic": "Kỹ thuật",
+        "transcript": [
+          {
+            "speaker": "Mr Barlow",
+            "text": "Come in, Nadia, Joel. I wanted to hear how your model bridge is going before the test day."
+          },
+          {
+            "speaker": "Nadia",
+            "text": "It's going quite well. The main difficulty was choosing materials. We tried five before we decided."
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "Tell me about them."
+          },
+          {
+            "speaker": "Joel",
+            "text": "We started with balsa wood, because it's light and easy to shape, but a metre of it cost far more than we expected, so we dropped it."
+          },
+          {
+            "speaker": "Nadia",
+            "text": "Then we tried cardboard tubes. They were cheap, but they soaked up water when we sprayed them to test wet weather, and went soft."
+          },
+          {
+            "speaker": "Joel",
+            "text": "Plastic drinking straws were next. They look like a good idea, but they bent so easily that the bridge wobbled."
+          },
+          {
+            "speaker": "Nadia",
+            "text": "We also used thin steel wire, which was strong, but we couldn't cut it with the tools in the lab."
+          },
+          {
+            "speaker": "Joel",
+            "text": "Finally, strips of pine wood. They worked best overall, even though they were heavier than we wanted."
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "So pine it is. How strong is the bridge?"
+          },
+          {
+            "speaker": "Nadia",
+            "text": "We tested a smaller version until it broke. It carried eighteen kilograms before it snapped."
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "That's good for a model. Where did it fail?"
+          },
+          {
+            "speaker": "Joel",
+            "text": "At the joints, where the strips meet. The glue didn't hold, so we're now using small metal pins as well."
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "Sensible. The triangle shape is the key. Have you used triangles throughout?"
+          },
+          {
+            "speaker": "Nadia",
+            "text": "Only in the centre. The ends are rectangular because it was easier to build."
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "Then I'd add triangles at the ends too. Triangles stay rigid, and rectangles tend to collapse sideways."
+          },
+          {
+            "speaker": "Joel",
+            "text": "We'll do that. What should go into the report?"
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "Include photographs of the failed tests. Examiners love to see what went wrong, and what you learned from it."
+          },
+          {
+            "speaker": "Nadia",
+            "text": "And when is the test day?"
+          },
+          {
+            "speaker": "Mr Barlow",
+            "text": "It's on the twenty-sixth of May, in the main workshop. Be there by nine, because each team has only twenty minutes."
+          },
+          {
+            "speaker": "Joel",
+            "text": "Understood. Thanks for your advice."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b4-g5",
+            "sortOrder": 5,
+            "type": "matching",
+            "instructions": "What problem did Nadia and Joel find with each material? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "too heavy"
+              },
+              {
+                "key": "B",
+                "text": "too expensive"
+              },
+              {
+                "key": "C",
+                "text": "snapped under a load"
+              },
+              {
+                "key": "D",
+                "text": "hard to cut"
+              },
+              {
+                "key": "E",
+                "text": "absorbed water"
+              },
+              {
+                "key": "F",
+                "text": "bent too easily"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b4-q21",
+                "number": 21,
+                "prompt": "Balsa wood",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Gỗ balsa đắt hơn dự kiến rất nhiều nên họ bỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 298,
+                  "end": 328,
+                  "text": "cost far more than we expected"
+                },
+                "keywords": [
+                  "balsa"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "too expensive",
+                    "passage": "cost far more than we expected"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q22",
+                "number": 22,
+                "prompt": "Cardboard tubes",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Ống các-tông hút nước khi phun thử mưa nên bị mềm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 401,
+                  "end": 421,
+                  "text": "they soaked up water"
+                },
+                "keywords": [
+                  "cardboard"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "absorbed",
+                    "passage": "soaked up"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q23",
+                "number": 23,
+                "prompt": "Plastic straws",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Ống hút nhựa quá dễ uốn nên cầu bị lung lay.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 547,
+                  "end": 590,
+                  "text": "they bent so easily that the bridge wobbled"
+                },
+                "keywords": [
+                  "straws"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q24",
+                "number": 24,
+                "prompt": "Steel wire",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Dây thép khoẻ nhưng không cắt được bằng dụng cụ trong phòng thí nghiệm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 645,
+                  "end": 689,
+                  "text": "we couldn't cut it with the tools in the lab"
+                },
+                "keywords": [
+                  "steel"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q25",
+                "number": 25,
+                "prompt": "Pine strips",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Gỗ thông tốt nhất nhưng nặng hơn mong muốn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 748,
+                  "end": 792,
+                  "text": "even though they were heavier than we wanted"
+                },
+                "keywords": [
+                  "pine"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b4-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b4-q26",
+                "number": 26,
+                "prompt": "How much did the smaller bridge carry before it failed?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "eight kilograms"
+                  },
+                  {
+                    "key": "B",
+                    "text": "eighteen kilograms"
+                  },
+                  {
+                    "key": "C",
+                    "text": "twenty-eight kilograms"
+                  }
+                ],
+                "explanation": "Cầu nhỏ chịu được 18 ki-lô-gam trước khi gãy.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 881,
+                  "end": 928,
+                  "text": "It carried eighteen kilograms before it snapped"
+                },
+                "keywords": [
+                  "carried"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q27",
+                "number": 27,
+                "prompt": "Where did the bridge fail?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "at the joints"
+                  },
+                  {
+                    "key": "B",
+                    "text": "in the centre"
+                  },
+                  {
+                    "key": "C",
+                    "text": "at the ends"
+                  }
+                ],
+                "explanation": "Cầu gãy ở các mối nối nơi các thanh gặp nhau.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 976,
+                  "end": 1012,
+                  "text": "At the joints, where the strips meet"
+                },
+                "keywords": [
+                  "fail"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q28",
+                "number": 28,
+                "prompt": "What have they added to strengthen the joints?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "more glue"
+                  },
+                  {
+                    "key": "B",
+                    "text": "small metal pins"
+                  },
+                  {
+                    "key": "C",
+                    "text": "tape"
+                  }
+                ],
+                "explanation": "Keo không đủ chắc nên họ dùng thêm đinh ghim kim loại nhỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1039,
+                  "end": 1079,
+                  "text": "we're now using small metal pins as well"
+                },
+                "keywords": [
+                  "strengthen"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q29",
+                "number": 29,
+                "prompt": "Mr Barlow advises them to add triangles",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "at the ends"
+                  },
+                  {
+                    "key": "B",
+                    "text": "underneath the bridge"
+                  },
+                  {
+                    "key": "C",
+                    "text": "only in the centre"
+                  }
+                ],
+                "explanation": "Chỉ phần giữa có tam giác; thầy khuyên thêm tam giác ở hai đầu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1243,
+                  "end": 1276,
+                  "text": "I'd add triangles at the ends too"
+                },
+                "keywords": [
+                  "triangles"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q30",
+                "number": 30,
+                "prompt": "What does Mr Barlow say about photographs in the report?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They are not necessary"
+                  },
+                  {
+                    "key": "B",
+                    "text": "They should show the failed tests"
+                  },
+                  {
+                    "key": "C",
+                    "text": "They should all be in colour"
+                  }
+                ],
+                "explanation": "Thầy muốn ảnh các lần thử thất bại và bài học rút ra.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1391,
+                  "end": 1430,
+                  "text": "Include photographs of the failed tests"
+                },
+                "keywords": [
+                  "photographs"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Planets around other stars",
+        "topic": "Thiên văn học",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Good morning. For thousands of years people have wondered whether there are planets around other stars. Today I want to explain how we now know the answer is yes, and how we find them."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The first planet around a sun-like star was found in nineteen ninety-five by two Swiss astronomers, Michel Mayor and Didier Queloz. They later won the Nobel Prize for it. Since then, more than five thousand have been confirmed."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The problem is that planets are tiny and faint, and a star is billions of times brighter, so astronomers almost never see a planet directly. Instead they look for indirect signs."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The first method is the wobble method. As a planet orbits, its gravity makes the star move slightly, and astronomers detect this by looking at the star's light. This method works best for large planets close to their stars."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The second, and now the most productive, is the transit method. When a planet passes in front of its star, the star's light dims very slightly, by about one per cent for a large planet. The Kepler space telescope used the transit method and found thousands of planets."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "What have we learned? One surprise was how common planets are. Statistics suggest that almost every star has at least one planet. Another surprise was how strange they can be: there are hot Jupiters, giant planets which orbit closer to their star than Mercury is to our sun."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Of course, the question everybody asks is whether any of these worlds could support life. For that, a planet must be in the habitable zone, the region where temperatures allow liquid water to exist."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A famous example is Proxima b, which orbits the nearest star to us, four point two light years away. It lies in the habitable zone, but its star sends out strong flares that may strip away any atmosphere."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The newest tool is the James Webb Space Telescope, which can analyse the light passing through a planet's atmosphere and identify gases such as water vapour and carbon dioxide."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Some scientists hope that within the next twenty years we will find gases produced by living things, such as oxygen combined with methane, although this would not be proof."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "To sum up, we've gone from not knowing of a single exoplanet to thousands within a generation. Next week we'll consider how life could begin on other worlds."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b4-g7",
+            "sortOrder": 7,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b4-q31",
+                "number": 31,
+                "prompt": "The first planet around a sun-like star was found in",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "1985"
+                  },
+                  {
+                    "key": "B",
+                    "text": "1995"
+                  },
+                  {
+                    "key": "C",
+                    "text": "2005"
+                  }
+                ],
+                "explanation": "Hai nhà thiên văn Thuỵ Sĩ tìm ra hành tinh đầu tiên năm 1995.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 230,
+                  "end": 259,
+                  "text": "found in nineteen ninety-five"
+                },
+                "keywords": [
+                  "first planet"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q32",
+                "number": 32,
+                "prompt": "Why do astronomers almost never see planets directly?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Planets are too far away"
+                  },
+                  {
+                    "key": "B",
+                    "text": "A star is billions of times brighter"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Telescopes are too small"
+                  }
+                ],
+                "explanation": "Hành tinh nhỏ và mờ còn ngôi sao sáng hơn hàng tỷ lần.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 467,
+                  "end": 503,
+                  "text": "a star is billions of times brighter"
+                },
+                "keywords": [
+                  "directly"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q33",
+                "number": 33,
+                "prompt": "The wobble method works best for",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "small planets far from their stars"
+                  },
+                  {
+                    "key": "B",
+                    "text": "large planets close to their stars"
+                  },
+                  {
+                    "key": "C",
+                    "text": "planets with many moons"
+                  }
+                ],
+                "explanation": "Phương pháp dao động hiệu quả nhất với hành tinh lớn ở gần sao.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 768,
+                  "end": 817,
+                  "text": "works best for large planets close to their stars"
+                },
+                "keywords": [
+                  "wobble"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q34",
+                "number": 34,
+                "prompt": "The Kepler telescope used",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the wobble method"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the transit method"
+                  },
+                  {
+                    "key": "C",
+                    "text": "direct photography"
+                  }
+                ],
+                "explanation": "Kepler dùng phương pháp quá cảnh để tìm hàng nghìn hành tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1006,
+                  "end": 1056,
+                  "text": "The Kepler space telescope used the transit method"
+                },
+                "keywords": [
+                  "Kepler"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b4-g8",
+            "sortOrder": 8,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write NO MORE THAN TWO WORDS for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b4-q35",
+                "number": 35,
+                "prompt": "Statistics suggest that almost every star has at least one ___",
+                "answers": [
+                  "planet"
+                ],
+                "explanation": "Thống kê cho thấy hầu như mọi ngôi sao đều có ít nhất một hành tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1177,
+                  "end": 1218,
+                  "text": "almost every star has at least one planet"
+                },
+                "keywords": [
+                  "statistics"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q36",
+                "number": 36,
+                "prompt": "Hot Jupiters orbit closer to their star than ___ is to our sun",
+                "answers": [
+                  "Mercury"
+                ],
+                "explanation": "Sao Mộc nóng quay gần sao hơn khoảng cách sao Thuỷ tới Mặt Trời.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1316,
+                  "end": 1363,
+                  "text": "closer to their star than Mercury is to our sun"
+                },
+                "keywords": [
+                  "hot Jupiters"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q37",
+                "number": 37,
+                "prompt": "Life needs a planet in the ___ zone, where liquid water can exist",
+                "answers": [
+                  "habitable"
+                ],
+                "explanation": "Hành tinh phải nằm trong vùng có thể sống được (habitable zone).",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1466,
+                  "end": 1504,
+                  "text": "a planet must be in the habitable zone"
+                },
+                "keywords": [
+                  "liquid water"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q38",
+                "number": 38,
+                "prompt": "Proxima b's star sends out strong ___",
+                "answers": [
+                  "flares"
+                ],
+                "explanation": "Ngôi sao của Proxima b phát ra các vụ bùng nổ mạnh có thể thổi bay khí quyển.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1721,
+                  "end": 1769,
+                  "text": "strong flares that may strip away any atmosphere"
+                },
+                "keywords": [
+                  "Proxima"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q39",
+                "number": 39,
+                "prompt": "The James Webb Telescope analyses light passing through a planet's ___",
+                "answers": [
+                  "atmosphere"
+                ],
+                "explanation": "Kính James Webb phân tích ánh sáng đi qua khí quyển hành tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1851,
+                  "end": 1888,
+                  "text": "passing through a planet's atmosphere"
+                },
+                "keywords": [
+                  "Webb"
+                ]
+              },
+              {
+                "id": "ielts-l-b4-q40",
+                "number": 40,
+                "prompt": "Scientists hope to find oxygen combined with ___",
+                "answers": [
+                  "methane"
+                ],
+                "explanation": "Họ hy vọng tìm thấy khí oxy kết hợp với mê-tan, dấu hiệu có thể của sự sống.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2059,
+                  "end": 2087,
+                  "text": "oxygen combined with methane"
+                },
+                "keywords": [
+                  "gases"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

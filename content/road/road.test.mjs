@@ -111,3 +111,15 @@ test("a card lesson over its minute cap is an error", () => {
   item.minutes = MAX_LESSON_MINUTES + 8;
   assert.ok(errorsOf(c).some((e) => e.includes(`grammar takes ${item.minutes} minutes`)));
 });
+
+test("no test section is used more than twice on the road", () => {
+  const uses = new Map();
+  for (const d of built.days) for (const i of d.items) if (typeof i.ref === "string" && /^test:[^#]+#s\d+$/.test(i.ref)) uses.set(i.ref, (uses.get(i.ref) ?? 0) + 1);
+  const over = [...uses].filter(([, n]) => n > 2);
+  assert.deepEqual(over, []);
+});
+
+test("every IELTS test is used on the road", () => {
+  const used = new Set(built.days.flatMap((d) => d.items).map((i) => (typeof i.ref === "string" && i.ref.match(/^test:([^#]+)#s\d+$/))?.[1]));
+  assert.deepEqual([...src.tests.keys()].filter((file) => !used.has(file)), []);
+});

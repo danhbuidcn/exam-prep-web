@@ -1,0 +1,1414 @@
+{
+  "id": "f7c96ed3-7281-49fe-9580-5a8d3d4c2de1",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 3,
+  "title": "Listening mẫu B · Test 3",
+  "kind": "full",
+  "topics": [
+    "Du lịch & Giao thông",
+    "Nghệ thuật & Giải trí",
+    "Khoa học",
+    "Môi trường"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Reporting lost luggage",
+        "topic": "Du lịch & Giao thông",
+        "transcript": [
+          {
+            "speaker": "Agent",
+            "text": "Good evening. Baggage Services. How can I help you?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Hello. My suitcase didn't arrive on the carousel, and I've been waiting for nearly an hour."
+          },
+          {
+            "speaker": "Agent",
+            "text": "I'm sorry about that. It happens more often than you'd think, and most missing bags are found within two days. Let's fill in a report. Could I have your surname?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "It's Whitcombe. W-H-I-T-C-O-M-B-E."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Thank you, Mr Whitcombe. Which flight were you on?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "I arrived from Lisbon, on the evening flight, about seven o'clock."
+          },
+          {
+            "speaker": "Agent",
+            "text": "And that was today, the twelfth of March?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Yes, that's right. The twelfth."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Now, can you describe the bag? What colour is it?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "It's blue. Oh, no, wait. The blue one is my wife's. Mine is green, a dark green."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Dark green. Is it a suitcase or a rucksack?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "A medium-sized suitcase with wheels, a hard one made of plastic."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Is there anything that would help us recognise it?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Yes, there's a yellow ribbon tied to the handle, because there are lots of similar bags."
+          },
+          {
+            "speaker": "Agent",
+            "text": "That's very helpful. What was inside?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Mostly clothes, and my walking boots, which are quite expensive. I also had a camera, but I kept that in my hand luggage."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Good. Where would you like the bag delivered if we find it?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "I'm staying at the Marlowe Hotel in the city centre, on Quay Street, for the next six nights."
+          },
+          {
+            "speaker": "Agent",
+            "text": "Fine. We'll deliver it free of charge within twenty-four hours of finding it. Your reference number is L-B-four-seven-two-nine. Please keep it safe."
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Four-seven-two-nine. Can I buy things I need in the meantime?"
+          },
+          {
+            "speaker": "Agent",
+            "text": "Yes, you may claim for essentials such as toiletries and a change of clothes, up to eighty pounds, but keep all of your receipts."
+          },
+          {
+            "speaker": "Passenger",
+            "text": "I will. Thank you for your help."
+          },
+          {
+            "speaker": "Agent",
+            "text": "You're welcome. I do hope we find it soon, and I'm sorry again for the trouble this evening."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b3-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the lost property report. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-l-b3-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Whitcombe"
+                ],
+                "explanation": "Hành khách đánh vần họ: W-H-I-T-C-O-M-B-E.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 325,
+                  "end": 342,
+                  "text": "W-H-I-T-C-O-M-B-E"
+                },
+                "keywords": [
+                  "surname"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q2",
+                "number": 2,
+                "prompt": "Arrived from: ___",
+                "answers": [
+                  "Lisbon"
+                ],
+                "explanation": "Hành khách đáp chuyến bay buổi tối từ Lisbon.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 397,
+                  "end": 418,
+                  "text": "I arrived from Lisbon"
+                },
+                "keywords": [
+                  "flight"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q3",
+                "number": 3,
+                "prompt": "Date of arrival: ___ March",
+                "answers": [
+                  "12",
+                  "12th",
+                  "twelfth"
+                ],
+                "explanation": "Nhân viên xác nhận hôm nay là ngày 12 tháng 3.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 485,
+                  "end": 505,
+                  "text": "the twelfth of March"
+                },
+                "keywords": [
+                  "date"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q4",
+                "number": 4,
+                "prompt": "Colour of bag: dark ___",
+                "answers": [
+                  "green"
+                ],
+                "explanation": "Anh ta nói xanh dương trước nhưng sửa lại: túi của anh là xanh lá đậm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 644,
+                  "end": 671,
+                  "text": "Mine is green, a dark green"
+                },
+                "keywords": [
+                  "colour"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q5",
+                "number": 5,
+                "prompt": "Size of bag: ___",
+                "answers": [
+                  "medium",
+                  "medium-sized",
+                  "medium sized"
+                ],
+                "explanation": "Đó là va li cỡ vừa, có bánh xe.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 719,
+                  "end": 754,
+                  "text": "A medium-sized suitcase with wheels"
+                },
+                "keywords": [
+                  "size"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q6",
+                "number": 6,
+                "prompt": "Distinguishing feature: a yellow ___ on the handle",
+                "answers": [
+                  "ribbon"
+                ],
+                "explanation": "Có dải ruy-băng vàng buộc ở tay cầm để dễ nhận ra.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 850,
+                  "end": 884,
+                  "text": "a yellow ribbon tied to the handle"
+                },
+                "keywords": [
+                  "recognise"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "on the handle",
+                    "passage": "tied to the handle"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q7",
+                "number": 7,
+                "prompt": "Contents: clothes and walking ___",
+                "answers": [
+                  "boots"
+                ],
+                "explanation": "Trong vali chủ yếu là quần áo và giày đi bộ đường dài; máy ảnh để trong hành lý xách tay.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 986,
+                  "end": 1002,
+                  "text": "my walking boots"
+                },
+                "keywords": [
+                  "inside"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "contents",
+                    "passage": "inside"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q8",
+                "number": 8,
+                "prompt": "Deliver to the ___ Hotel",
+                "answers": [
+                  "Marlowe"
+                ],
+                "explanation": "Hành khách ở khách sạn Marlowe trong trung tâm thành phố.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1165,
+                  "end": 1201,
+                  "text": "the Marlowe Hotel in the city centre"
+                },
+                "keywords": [
+                  "delivered"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q9",
+                "number": 9,
+                "prompt": "Reference number: LB ___",
+                "answers": [
+                  "4729",
+                  "four seven two nine"
+                ],
+                "explanation": "Mã tham chiếu đọc từng chữ số: L-B bốn-bảy-hai-chín.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1348,
+                  "end": 1371,
+                  "text": "L-B-four-seven-two-nine"
+                },
+                "keywords": [
+                  "reference"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q10",
+                "number": 10,
+                "prompt": "Can claim for essentials up to £ ___",
+                "answers": [
+                  "80",
+                  "eighty"
+                ],
+                "explanation": "Có thể xin hoàn tiền đồ dùng thiết yếu tối đa 80 bảng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1536,
+                  "end": 1555,
+                  "text": "up to eighty pounds"
+                },
+                "keywords": [
+                  "claim"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Behind the scenes at the Alder Theatre",
+        "topic": "Nghệ thuật & Giải trí",
+        "transcript": [
+          {
+            "speaker": "Guide",
+            "text": "Welcome to the Alder Theatre. My name is Tom, and I'll be taking you behind the scenes this morning. Please stay together, and keep your voices low when we pass the stage, because a rehearsal is in progress."
+          },
+          {
+            "speaker": "Guide",
+            "text": "A little history first. The theatre was built in eighteen ninety-four as a music hall, and in nineteen twenty-one it was badly damaged by a fire. It was rebuilt within two years, and the main hall has looked the same ever since."
+          },
+          {
+            "speaker": "Guide",
+            "text": "The auditorium seats six hundred and forty people, which is small compared with theatres in the capital, but many actors prefer that, because they can see the faces in the audience."
+          },
+          {
+            "speaker": "Guide",
+            "text": "What is our most popular show? You would think it's the Christmas pantomime, which sells out every year, but last year it was actually the summer musical, which ran for eleven weeks."
+          },
+          {
+            "speaker": "Guide",
+            "text": "We are a charity, so ticket sales cover only about half of our costs. The rest comes from donations and from our café, so I hope you'll buy a coffee later."
+          },
+          {
+            "speaker": "Guide",
+            "text": "We also run workshops for schoolchildren on Saturday mornings, and these are free, thanks to a grant from the local council."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Now let's look at the areas we'll visit. We'll begin in the basement, which is where all the costumes are kept. We have over four thousand items, and some date back to the nineteen thirties."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Next, up the stairs behind the stage, is the workshop. Carpenters build all the scenery here, and a large set can take three weeks to make."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Above the stage, in the roof space, is the control room, where the lighting is operated. It's a tight space, and you need a head for heights."
+          },
+          {
+            "speaker": "Guide",
+            "text": "On the first floor you will find Studio Two, a large room with a mirrored wall, where the actors rehearse before moving to the stage."
+          },
+          {
+            "speaker": "Guide",
+            "text": "And finally, the small room beside the stage door is where the make-up artists work. Each actor sits there for up to an hour before every performance."
+          },
+          {
+            "speaker": "Guide",
+            "text": "Before we start, any questions? No? Then please follow me down to the basement."
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b3-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q11",
+                "number": 11,
+                "prompt": "The theatre was originally built as a",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "cinema"
+                  },
+                  {
+                    "key": "B",
+                    "text": "music hall"
+                  },
+                  {
+                    "key": "C",
+                    "text": "church hall"
+                  }
+                ],
+                "explanation": "Nhà hát xây năm 1894 làm nhà ca nhạc (music hall).",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 249,
+                  "end": 294,
+                  "text": "built in eighteen ninety-four as a music hall"
+                },
+                "keywords": [
+                  "built"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q12",
+                "number": 12,
+                "prompt": "In 1921 the theatre was",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "sold to a charity"
+                  },
+                  {
+                    "key": "B",
+                    "text": "damaged by a fire"
+                  },
+                  {
+                    "key": "C",
+                    "text": "extended"
+                  }
+                ],
+                "explanation": "Năm 1921 nhà hát bị hư hại nặng vì hoả hoạn rồi được xây lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 300,
+                  "end": 353,
+                  "text": "in nineteen twenty-one it was badly damaged by a fire"
+                },
+                "keywords": [
+                  "1921"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q13",
+                "number": 13,
+                "prompt": "How many people does the auditorium seat?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "four hundred and sixty"
+                  },
+                  {
+                    "key": "B",
+                    "text": "six hundred and forty"
+                  },
+                  {
+                    "key": "C",
+                    "text": "one thousand four hundred"
+                  }
+                ],
+                "explanation": "Khán phòng có 640 chỗ ngồi.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 454,
+                  "end": 488,
+                  "text": "seats six hundred and forty people"
+                },
+                "keywords": [
+                  "seats"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q14",
+                "number": 14,
+                "prompt": "Which show was the most popular last year?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the Christmas pantomime"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the summer musical"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the autumn drama"
+                  }
+                ],
+                "explanation": "Kịch hề Giáng sinh luôn kín chỗ nhưng năm ngoái vở nhạc kịch mùa hè nổi tiếng nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 731,
+                  "end": 775,
+                  "text": "last year it was actually the summer musical"
+                },
+                "keywords": [
+                  "popular"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q15",
+                "number": 15,
+                "prompt": "The Saturday workshops for schoolchildren are",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "free"
+                  },
+                  {
+                    "key": "B",
+                    "text": "cheap but not free"
+                  },
+                  {
+                    "key": "C",
+                    "text": "only held in summer"
+                  }
+                ],
+                "explanation": "Các buổi workshop sáng thứ Bảy miễn phí nhờ khoản tài trợ của hội đồng địa phương.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1030,
+                  "end": 1086,
+                  "text": "these are free, thanks to a grant from the local council"
+                },
+                "keywords": [
+                  "workshops"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g3",
+            "sortOrder": 3,
+            "type": "matching",
+            "instructions": "What happens in each part of the theatre? Choose FIVE answers from the box and write the correct letter, A–F.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Costumes are stored"
+              },
+              {
+                "key": "B",
+                "text": "Scenery is built"
+              },
+              {
+                "key": "C",
+                "text": "Lights are controlled"
+              },
+              {
+                "key": "D",
+                "text": "Actors rehearse"
+              },
+              {
+                "key": "E",
+                "text": "Make-up is applied"
+              },
+              {
+                "key": "F",
+                "text": "Tickets are sold"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-l-b3-q16",
+                "number": 16,
+                "prompt": "The basement",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Tầng hầm là nơi cất giữ trang phục.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1145,
+                  "end": 1199,
+                  "text": "the basement, which is where all the costumes are kept"
+                },
+                "keywords": [
+                  "basement"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q17",
+                "number": 17,
+                "prompt": "The workshop",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Thợ mộc làm toàn bộ phông cảnh ở xưởng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1336,
+                  "end": 1373,
+                  "text": "Carpenters build all the scenery here"
+                },
+                "keywords": [
+                  "workshop"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q18",
+                "number": 18,
+                "prompt": "The control room",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Phòng điều khiển là nơi vận hành ánh sáng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1461,
+                  "end": 1509,
+                  "text": "the control room, where the lighting is operated"
+                },
+                "keywords": [
+                  "control room"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q19",
+                "number": 19,
+                "prompt": "Studio Two",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Diễn viên tập dượt ở Studio Two trước khi lên sân khấu.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1645,
+                  "end": 1697,
+                  "text": "where the actors rehearse before moving to the stage"
+                },
+                "keywords": [
+                  "Studio Two"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q20",
+                "number": 20,
+                "prompt": "The room beside the stage door",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Phòng cạnh cửa sân khấu là nơi chuyên viên trang điểm làm việc.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1759,
+                  "end": 1783,
+                  "text": "the make-up artists work"
+                },
+                "keywords": [
+                  "stage door"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A bread-making experiment",
+        "topic": "Khoa học",
+        "transcript": [
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Morning, you two. Let's talk about your bread-making experiment. Aisha, remind me of your research question."
+          },
+          {
+            "speaker": "Aisha",
+            "text": "We want to know how temperature affects the way dough rises. We read that it makes a difference, but we couldn't find actual figures."
+          },
+          {
+            "speaker": "Ben",
+            "text": "At first we planned to compare three types of yeast, but the lab only had two, so we're sticking with temperature."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "That's wiser. Too many variables spoil an experiment. What flour did you use?"
+          },
+          {
+            "speaker": "Aisha",
+            "text": "We tried white flour first, but the dough rose so fast that we couldn't measure it. So we switched to rye flour, which rises more slowly."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Good thinking. And the yeast?"
+          },
+          {
+            "speaker": "Ben",
+            "text": "Dried yeast, because fresh yeast varies a lot from one packet to another."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Right. How did you measure the rise?"
+          },
+          {
+            "speaker": "Aisha",
+            "text": "We put the dough in tall glass jars and marked the level with a pen every hour."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Why not use a ruler on a screen, or take photographs?"
+          },
+          {
+            "speaker": "Ben",
+            "text": "We considered that, but the jars were easier to read and cheaper."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Fine. What temperatures did you test?"
+          },
+          {
+            "speaker": "Ben",
+            "text": "Fifteen, twenty-eight and forty degrees. The best result was at twenty-eight degrees, where the dough doubled in size in six hours."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "And at forty?"
+          },
+          {
+            "speaker": "Aisha",
+            "text": "That was a surprise. It rose quickly at first, then collapsed, probably because the yeast died."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Interesting. Now, which things do you think limit the reliability of your results?"
+          },
+          {
+            "speaker": "Aisha",
+            "text": "We only made one batch of dough at each temperature, so we can't be sure it's repeatable."
+          },
+          {
+            "speaker": "Ben",
+            "text": "And the lab got warmer in the afternoon, so the readings for the jar left on the bench may be a bit high."
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "Then say so in the report. In the discussion, you should also suggest repeating each test three times."
+          },
+          {
+            "speaker": "Ben",
+            "text": "Will do. Could we have until Monday to hand in the report?"
+          },
+          {
+            "speaker": "Dr Kowalski",
+            "text": "No, it's due on Friday, and I want a printed copy as well as the electronic one."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b3-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q21",
+                "number": 21,
+                "prompt": "Why did they give up the idea of comparing types of yeast?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It was too expensive"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The lab only had two types"
+                  },
+                  {
+                    "key": "C",
+                    "text": "Their tutor advised against it"
+                  }
+                ],
+                "explanation": "Phòng thí nghiệm chỉ có hai loại men nên họ chỉ giữ biến nhiệt độ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 302,
+                  "end": 322,
+                  "text": "the lab only had two"
+                },
+                "keywords": [
+                  "yeast"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g5",
+            "sortOrder": 5,
+            "type": "note_completion",
+            "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b3-q22",
+                "number": 22,
+                "prompt": "Flour used: ___ flour",
+                "answers": [
+                  "rye"
+                ],
+                "explanation": "Bột mì trắng nở quá nhanh nên họ chuyển sang bột lúa mạch đen.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 527,
+                  "end": 551,
+                  "text": "we switched to rye flour"
+                },
+                "keywords": [
+                  "flour"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q23",
+                "number": 23,
+                "prompt": "Yeast used: ___ yeast",
+                "answers": [
+                  "dried"
+                ],
+                "explanation": "Họ dùng men khô vì men tươi thay đổi nhiều giữa các gói.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 610,
+                  "end": 649,
+                  "text": "Dried yeast, because fresh yeast varies"
+                },
+                "keywords": [
+                  "yeast"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "dried",
+                    "passage": "not fresh"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q24",
+                "number": 24,
+                "prompt": "The rise was measured in tall glass ___",
+                "answers": [
+                  "jars"
+                ],
+                "explanation": "Họ cho bột vào lọ thuỷ tinh cao và đánh dấu mức bột.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 743,
+                  "end": 758,
+                  "text": "tall glass jars"
+                },
+                "keywords": [
+                  "measure"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q25",
+                "number": 25,
+                "prompt": "Best temperature: ___ degrees",
+                "answers": [
+                  "28",
+                  "twenty-eight"
+                ],
+                "explanation": "Kết quả tốt nhất ở 28 độ, bột nở gấp đôi sau sáu giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1006,
+                  "end": 1049,
+                  "text": "The best result was at twenty-eight degrees"
+                },
+                "keywords": [
+                  "best"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q26",
+                "number": 26,
+                "prompt": "What happened to the dough at forty degrees?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It did not rise at all"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It rose quickly and then collapsed"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It rose higher than at any other temperature"
+                  }
+                ],
+                "explanation": "Ở 40 độ bột nở nhanh lúc đầu rồi xẹp xuống, có thể vì men chết.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1134,
+                  "end": 1174,
+                  "text": "It rose quickly at first, then collapsed"
+                },
+                "keywords": [
+                  "forty"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g7",
+            "sortOrder": 7,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO things limit the reliability of the results?",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q27",
+                "number": 27,
+                "prompt": "Limits on reliability",
+                "answers": [
+                  "A",
+                  "B"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Only one batch of dough was made at each temperature"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The laboratory became warmer in the afternoon"
+                  },
+                  {
+                    "key": "C",
+                    "text": "The jars were different sizes"
+                  },
+                  {
+                    "key": "D",
+                    "text": "The scales were old"
+                  },
+                  {
+                    "key": "E",
+                    "text": "The yeast was out of date"
+                  }
+                ],
+                "explanation": "Chỉ làm một mẻ ở mỗi nhiệt độ, và phòng thí nghiệm ấm lên vào buổi chiều.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1294,
+                  "end": 1345,
+                  "text": "We only made one batch of dough at each temperature"
+                },
+                "keywords": [
+                  "reliability"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "reliability",
+                    "passage": "repeatable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g8",
+            "sortOrder": 8,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q29",
+                "number": 29,
+                "prompt": "What does Dr Kowalski suggest they should recommend in the discussion?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "repeating each test three times"
+                  },
+                  {
+                    "key": "B",
+                    "text": "using white flour again"
+                  },
+                  {
+                    "key": "C",
+                    "text": "testing more temperatures"
+                  }
+                ],
+                "explanation": "Thầy khuyên phần thảo luận nên đề xuất lặp lại mỗi thí nghiệm ba lần.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1538,
+                  "end": 1593,
+                  "text": "you should also suggest repeating each test three times"
+                },
+                "keywords": [
+                  "discussion"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q30",
+                "number": 30,
+                "prompt": "When must the report be handed in?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "on Monday"
+                  },
+                  {
+                    "key": "B",
+                    "text": "on Friday"
+                  },
+                  {
+                    "key": "C",
+                    "text": "on Wednesday"
+                  }
+                ],
+                "explanation": "Ben xin đến thứ Hai nhưng Dr Kowalski nói hạn là thứ Sáu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1660,
+                  "end": 1678,
+                  "text": "it's due on Friday"
+                },
+                "keywords": [
+                  "report"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "handed in",
+                    "passage": "due"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "Why plastic recycling is difficult",
+        "topic": "Môi trường",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Good afternoon. In this lecture I'm going to talk about plastic recycling, and why it's more difficult than most people imagine."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "To begin, some figures. Since nineteen fifty, humans have produced around eight billion tonnes of plastic. Only about nine per cent of it has been recycled. Most of the rest is in landfill or in the environment."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Why is the rate so low? Many people assume it's because we don't collect enough plastic. In fact, the main problem is sorting. There are seven major types of plastic, and they have to be separated before they can be recycled, because mixed plastic produces a weak, poor-quality material."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Households are asked to rinse containers, but even a small amount of food can spoil a whole batch. In one study, nearly a quarter of what people put in recycling bins was unsuitable and had to be thrown away."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Let's consider the two commonest plastics. The first is PET, which is used for drink bottles. It's the most successful example: about half of PET bottles in Europe are recycled, and they're often turned into new bottles or polyester clothing."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "The second is polythene, used for shopping bags and packaging film. It's much harder because it's thin, and it jams in the machines at sorting plants. Supermarkets now offer collection points for these bags, but few people use them."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Another difficulty is that plastic can only be recycled a limited number of times. Each time, the fibres become shorter and weaker, so after three or four cycles the material is usually too poor in quality for further use."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Economics also matters. When oil is cheap, new plastic costs less than recycled plastic, so manufacturers don't want recycled material. A few years ago, when the price of oil fell sharply, many recycling firms in Europe closed."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "For a long time, wealthy countries solved this problem by exporting their waste. For example, up to half of the plastic collected in Britain was shipped to China. In twenty-seventeen China banned most imports, and the system was suddenly under pressure."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "So what are the solutions? One is better design. If companies use just one type of plastic in a product, and avoid mixing colours, then recycling becomes simpler."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "A second solution is chemical recycling, which breaks plastic down into its original chemicals. It is still expensive, but several pilot plants now operate in Germany and the Netherlands."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "And a third is to use less plastic. Some supermarkets are experimenting with refill stations, where customers bring their own containers."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In the seminar this week, we'll discuss which of these solutions is the most realistic. Please prepare by reading the two articles on the course website."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b3-g9",
+            "sortOrder": 9,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b3-q31",
+                "number": 31,
+                "prompt": "How much of the plastic produced since 1950 has been recycled?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "about nine per cent"
+                  },
+                  {
+                    "key": "B",
+                    "text": "about nineteen per cent"
+                  },
+                  {
+                    "key": "C",
+                    "text": "about ninety per cent"
+                  }
+                ],
+                "explanation": "Chỉ khoảng 9% nhựa sản xuất từ năm 1950 được tái chế.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 237,
+                  "end": 285,
+                  "text": "Only about nine per cent of it has been recycled"
+                },
+                "keywords": [
+                  "recycled"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q32",
+                "number": 32,
+                "prompt": "According to the lecturer, the main problem with recycling is",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "collecting enough plastic"
+                  },
+                  {
+                    "key": "B",
+                    "text": "sorting different types"
+                  },
+                  {
+                    "key": "C",
+                    "text": "transporting the waste"
+                  }
+                ],
+                "explanation": "Nhiều người nghĩ thiếu thu gom, nhưng vấn đề chính là phân loại.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 441,
+                  "end": 468,
+                  "text": "the main problem is sorting"
+                },
+                "keywords": [
+                  "main problem"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q33",
+                "number": 33,
+                "prompt": "Why is polythene hard to recycle?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It is thin and jams the machines"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is poisonous"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It is too expensive to collect"
+                  }
+                ],
+                "explanation": "Polythene mỏng nên kẹt trong máy ở nhà máy phân loại.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1179,
+                  "end": 1235,
+                  "text": "it's thin, and it jams in the machines at sorting plants"
+                },
+                "keywords": [
+                  "polythene"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q34",
+                "number": 34,
+                "prompt": "What happens to plastic each time it is recycled?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Its fibres become shorter and weaker"
+                  },
+                  {
+                    "key": "B",
+                    "text": "It changes colour"
+                  },
+                  {
+                    "key": "C",
+                    "text": "It becomes heavier"
+                  }
+                ],
+                "explanation": "Mỗi lần tái chế, sợi nhựa ngắn và yếu hơn, nên chỉ tái chế được vài lần.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1414,
+                  "end": 1450,
+                  "text": "the fibres become shorter and weaker"
+                },
+                "keywords": [
+                  "each time"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q35",
+                "number": 35,
+                "prompt": "Why did many recycling firms in Europe close?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The price of oil fell"
+                  },
+                  {
+                    "key": "B",
+                    "text": "China bought more waste"
+                  },
+                  {
+                    "key": "C",
+                    "text": "New laws were introduced"
+                  }
+                ],
+                "explanation": "Khi giá dầu giảm mạnh, nhựa mới rẻ hơn nên nhiều công ty tái chế đóng cửa.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1697,
+                  "end": 1770,
+                  "text": "when the price of oil fell sharply, many recycling firms in Europe closed"
+                },
+                "keywords": [
+                  "close"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b3-g10",
+            "sortOrder": 10,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b3-q36",
+                "number": 36,
+                "prompt": "In 2017, ___ banned most imports of plastic waste",
+                "answers": [
+                  "China"
+                ],
+                "explanation": "Năm 2017 Trung Quốc cấm hầu hết việc nhập khẩu rác nhựa.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1936,
+                  "end": 1981,
+                  "text": "In twenty-seventeen China banned most imports"
+                },
+                "keywords": [
+                  "banned"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q37",
+                "number": 37,
+                "prompt": "Recycling is simpler if companies use just ___ type of plastic in a product",
+                "answers": [
+                  "one",
+                  "1"
+                ],
+                "explanation": "Chỉ dùng một loại nhựa trong sản phẩm sẽ giúp tái chế dễ hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2090,
+                  "end": 2131,
+                  "text": "use just one type of plastic in a product"
+                },
+                "keywords": [
+                  "design"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q38",
+                "number": 38,
+                "prompt": "Chemical recycling breaks plastic down into its original ___",
+                "answers": [
+                  "chemicals"
+                ],
+                "explanation": "Tái chế hoá học phân tách nhựa thành các hoá chất ban đầu.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2264,
+                  "end": 2286,
+                  "text": "its original chemicals"
+                },
+                "keywords": [
+                  "chemical"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q39",
+                "number": 39,
+                "prompt": "Pilot plants operate in Germany and the ___",
+                "answers": [
+                  "Netherlands"
+                ],
+                "explanation": "Các nhà máy thử nghiệm hoạt động ở Đức và Hà Lan.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2351,
+                  "end": 2378,
+                  "text": "Germany and the Netherlands"
+                },
+                "keywords": [
+                  "pilot"
+                ]
+              },
+              {
+                "id": "ielts-l-b3-q40",
+                "number": 40,
+                "prompt": "Some supermarkets are testing ___ stations",
+                "answers": [
+                  "refill"
+                ],
+                "explanation": "Một số siêu thị thử nghiệm các trạm đổ đầy để khách mang hộp riêng.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 2458,
+                  "end": 2473,
+                  "text": "refill stations"
+                },
+                "keywords": [
+                  "supermarkets"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

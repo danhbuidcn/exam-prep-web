@@ -1,0 +1,1118 @@
+{
+  "id": "28e46819-6c67-4767-a926-c7824d6c0236",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 2,
+  "title": "Reading Academic mẫu B · Test 2",
+  "kind": "full",
+  "topics": [
+    "Đô thị & Nông nghiệp",
+    "Động vật & Thiên nhiên",
+    "Kinh tế & Xã hội"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Farming in the city",
+        "topic": "Đô thị & Nông nghiệp",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "By 2050, it is expected that about two thirds of the world's people will live in towns and cities, and feeding them will require food to travel ever greater distances. Urban agriculture, which means growing food within or close to built-up areas, is one response. It ranges from small vegetable plots on allotments to large commercial farms housed in disused warehouses, and it has attracted growing interest from planners and investors alike."
+          },
+          {
+            "label": "B",
+            "text": "The simplest form is the community garden. Residents of a neighbourhood share a patch of land, often a vacant lot, and divide the harvest. Studies in several cities report that such gardens improve diets because people eat more fresh vegetables when they have grown them personally. Organisers also point to social benefits, since neighbours who might never otherwise meet work side by side. However, yields are generally modest, and a garden seldom supplies more than a small fraction of a family's food."
+          },
+          {
+            "label": "C",
+            "text": "Rooftop farms make use of space that would otherwise be wasted. A layer of soil on a flat roof provides insulation, reducing the energy needed to heat a building in winter and cool it in summer, and plants absorb rainwater that would otherwise rush into overloaded drains. Against this, the weight of a rooftop garden can be considerable, and many older buildings cannot support it without expensive strengthening."
+          },
+          {
+            "label": "D",
+            "text": "The most technologically advanced approach is the vertical farm, where crops are stacked in layers under artificial light, with roots supplied with water and nutrients rather than soil. Because the environment is fully controlled, such farms can produce harvests throughout the year, use up to ninety per cent less water than open fields, and avoid pesticides. Their weakness is energy. Lighting and climate control are costly, and several early companies closed after electricity prices rose."
+          },
+          {
+            "label": "E",
+            "text": "Because of this cost, vertical farms tend to concentrate on crops with high value and a short life on the shelf, such as salad leaves and herbs, rather than staple foods like wheat or rice. Supporters accept that cities will never become self-sufficient. Their argument is that fresh produce grown close to customers can reduce waste, since less is lost during transport, and may build resilience if supply chains are disrupted by storms or strikes."
+          },
+          {
+            "label": "F",
+            "text": "Policy makers have begun to respond. Some municipalities now relax planning rules to allow farming on public land, while others offer tax reductions to building owners who convert unused roofs. Experts caution, however, that urban agriculture should be judged by realistic goals. Its greatest value may lie not in the quantity of food produced but in educating city residents about where their meals come from."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b2-g1",
+            "sortOrder": 1,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b2-q1",
+                "number": 1,
+                "prompt": "a comparison between the water used in indoor farms and in open fields",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: trang trại thẳng đứng dùng ít nước hơn tới 90% so với ruộng ngoài trời.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1652,
+                  "end": 1705,
+                  "text": "use up to ninety per cent less water than open fields"
+                },
+                "keywords": [
+                  "water",
+                  "open fields"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q2",
+                "number": 2,
+                "prompt": "a reference to the social contact that gardening encourages",
+                "answers": [
+                  "B"
+                ],
+                "explanation": "Đoạn B: hàng xóm vốn không gặp nhau nay làm việc cạnh nhau.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 776,
+                  "end": 835,
+                  "text": "neighbours who might never otherwise meet work side by side"
+                },
+                "keywords": [
+                  "social",
+                  "neighbours"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "social contact",
+                    "passage": "neighbours who might never otherwise meet"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q3",
+                "number": 3,
+                "prompt": "an explanation of why a building may need reinforcing before it can host plants",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: nhiều toà nhà cũ không chịu nổi sức nặng nếu không gia cố tốn kém.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1295,
+                  "end": 1365,
+                  "text": "many older buildings cannot support it without expensive strengthening"
+                },
+                "keywords": [
+                  "reinforcing"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "reinforcing",
+                    "passage": "strengthening"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q4",
+                "number": 4,
+                "prompt": "a statement that urban farms cannot meet all of a city's food needs",
+                "answers": [
+                  "E"
+                ],
+                "explanation": "Đoạn E: những người ủng hộ thừa nhận thành phố sẽ không bao giờ tự cung tự cấp.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2076,
+                  "end": 2116,
+                  "text": "cities will never become self-sufficient"
+                },
+                "keywords": [
+                  "self-sufficient"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q5",
+                "number": 5,
+                "prompt": "mention of financial incentives offered to property owners",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn F: giảm thuế cho chủ nhà biến mái trống thành nơi trồng trọt.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2448,
+                  "end": 2506,
+                  "text": "tax reductions to building owners who convert unused roofs"
+                },
+                "keywords": [
+                  "financial",
+                  "owners"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "financial incentives",
+                    "passage": "tax reductions"
+                  },
+                  {
+                    "question": "property owners",
+                    "passage": "building owners"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q6",
+                "number": 6,
+                "prompt": "a prediction about the proportion of people living in cities",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn A: dự kiến khoảng hai phần ba dân số thế giới sống ở đô thị.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 29,
+                  "end": 97,
+                  "text": "about two thirds of the world's people will live in towns and cities"
+                },
+                "keywords": [
+                  "prediction",
+                  "two thirds"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g2",
+            "sortOrder": 2,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b2-q7",
+                "number": 7,
+                "prompt": "Vertical farms grow crops in stacked layers under ___ light.",
+                "answers": [
+                  "artificial"
+                ],
+                "explanation": "Đoạn D: cây xếp tầng dưới ánh sáng nhân tạo.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1449,
+                  "end": 1489,
+                  "text": "stacked in layers under artificial light"
+                },
+                "keywords": [
+                  "stacked",
+                  "light"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q8",
+                "number": 8,
+                "prompt": "Their roots are supplied with water and ___ rather than soil.",
+                "answers": [
+                  "nutrients"
+                ],
+                "explanation": "Đoạn D: rễ được cấp nước và chất dinh dưỡng thay vì đất.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1516,
+                  "end": 1552,
+                  "text": "water and nutrients rather than soil"
+                },
+                "keywords": [
+                  "roots",
+                  "soil"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q9",
+                "number": 9,
+                "prompt": "Because conditions are controlled, farms can produce harvests throughout the ___.",
+                "answers": [
+                  "year"
+                ],
+                "explanation": "Đoạn D: môi trường kiểm soát nên thu hoạch quanh năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1614,
+                  "end": 1650,
+                  "text": "produce harvests throughout the year"
+                },
+                "keywords": [
+                  "harvests"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q10",
+                "number": 10,
+                "prompt": "The main weakness of vertical farms is ___.",
+                "answers": [
+                  "energy"
+                ],
+                "explanation": "Đoạn D: điểm yếu là năng lượng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1729,
+                  "end": 1753,
+                  "text": "Their weakness is energy"
+                },
+                "keywords": [
+                  "weakness"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q11",
+                "number": 11,
+                "prompt": "Vertical farms often focus on crops such as salad leaves and ___.",
+                "answers": [
+                  "herbs"
+                ],
+                "explanation": "Đoạn E: chủ yếu rau xà lách và các loại thảo mộc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1976,
+                  "end": 2006,
+                  "text": "such as salad leaves and herbs"
+                },
+                "keywords": [
+                  "salad leaves"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g3",
+            "sortOrder": 3,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b2-q12",
+                "number": 12,
+                "prompt": "What does the writer say about the yield of community gardens?",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It is greater than that of rooftop farms."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is enough to feed most families."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It is usually a small part of a family's food."
+                  }
+                ],
+                "explanation": "Đoạn B: một khu vườn hiếm khi cung cấp quá một phần nhỏ thực phẩm của gia đình.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 879,
+                  "end": 949,
+                  "text": "a garden seldom supplies more than a small fraction of a family's food"
+                },
+                "keywords": [
+                  "yield",
+                  "fraction"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q13",
+                "number": 13,
+                "prompt": "According to experts, urban agriculture is most valuable for",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "replacing farming in the countryside."
+                  },
+                  {
+                    "key": "B",
+                    "text": "teaching city residents about food."
+                  },
+                  {
+                    "key": "C",
+                    "text": "producing staple crops cheaply."
+                  }
+                ],
+                "explanation": "Đoạn F: giá trị lớn nhất là giáo dục cư dân thành phố về nguồn gốc thực phẩm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2665,
+                  "end": 2723,
+                  "text": "educating city residents about where their meals come from"
+                },
+                "keywords": [
+                  "educating",
+                  "value"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "How birds find their way",
+        "topic": "Động vật & Thiên nhiên",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Every year, billions of birds travel between breeding grounds in the north and wintering areas thousands of kilometres to the south. Some journeys are extraordinary. A small seabird may cover more than seventy thousand kilometres in a round trip, while certain songbirds, weighing less than a coin, cross entire oceans without stopping. How such creatures find their way has puzzled observers for centuries."
+          },
+          {
+            "label": "B",
+            "text": "Early naturalists assumed that migration was learned, with young birds following their parents. Careful observation soon showed otherwise. In many species, the young leave after the adults and travel alone, yet they reach the correct destination. Experiments with caged birds revealed that they become restless at the right season and orient themselves in the direction of their normal route, which suggests that at least part of the plan is inherited."
+          },
+          {
+            "label": "C",
+            "text": "The sun provides one guide. Birds that fly by day can judge direction from the position of the sun, allowing for the time of day by means of an internal clock. At night, many species use the pattern of stars; in laboratory tests, birds shown an artificial sky that was rotated adjusted their direction as expected. Interestingly, young birds appear to learn the centre of rotation of the stars during their first summer rather than memorise particular constellations."
+          },
+          {
+            "label": "D",
+            "text": "A third source of information is the Earth's magnetic field. Researchers believe that some birds possess light-sensitive molecules in their eyes that react to the field, effectively allowing them to see its direction, although the exact mechanism remains under debate. Other evidence points to tiny particles of iron in the beak. Both systems may operate together, and they probably act as a back-up when clouds hide the sun and stars."
+          },
+          {
+            "label": "E",
+            "text": "Experience improves accuracy. Studies of tracked birds show that inexperienced individuals tend to drift off course in strong winds, whereas adults correct their route and arrive more precisely. Older birds may also remember landmarks, such as coastlines and mountain ranges, and use smell to recognise places near their destination. The combination of inherited direction and learned detail therefore seems to give the best results."
+          },
+          {
+            "label": "F",
+            "text": "Human activity now interferes with these skills. Bright lights in cities attract and confuse night migrants, causing many to collide with buildings, and electromagnetic noise from equipment has been shown in tests to disturb the orientation of some species. Conservation groups encourage cities to switch off unnecessary lighting during peak migration weeks, a simple measure that has reduced collisions in several places."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b2-g4",
+            "sortOrder": 4,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b2-q14",
+                "number": 14,
+                "prompt": "Some songbirds can cross oceans without stopping.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: một số chim hót bay qua cả đại dương không nghỉ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 299,
+                  "end": 335,
+                  "text": "cross entire oceans without stopping"
+                },
+                "keywords": [
+                  "songbirds",
+                  "oceans"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q15",
+                "number": 15,
+                "prompt": "Young birds always travel together with their parents.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: ở nhiều loài chim non đi sau và đi một mình.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 565,
+                  "end": 614,
+                  "text": "the young leave after the adults and travel alone"
+                },
+                "keywords": [
+                  "parents",
+                  "alone"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q16",
+                "number": 16,
+                "prompt": "Caged birds become restless at the time of year when migration normally takes place.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn B: chim nuôi nhốt trở nên bồn chồn đúng mùa di cư.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 699,
+                  "end": 739,
+                  "text": "they become restless at the right season"
+                },
+                "keywords": [
+                  "restless",
+                  "season"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "time of year when migration normally takes place",
+                    "passage": "the right season"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q17",
+                "number": 17,
+                "prompt": "Young birds memorise particular constellations during their first summer.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn C: chim non học tâm quay của các vì sao, không phải ghi nhớ từng chòm sao.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1283,
+                  "end": 1329,
+                  "text": "rather than memorise particular constellations"
+                },
+                "keywords": [
+                  "constellations"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q18",
+                "number": 18,
+                "prompt": "Scientists fully understand how birds sense the magnetic field.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn D: cơ chế chính xác vẫn còn tranh luận.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1559,
+                  "end": 1599,
+                  "text": "the exact mechanism remains under debate"
+                },
+                "keywords": [
+                  "mechanism",
+                  "understand"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q19",
+                "number": 19,
+                "prompt": "More birds migrate at night than during the day.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn C chỉ nói nhiều loài dùng sao vào ban đêm, không so sánh số lượng ngày và đêm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1023,
+                  "end": 1070,
+                  "text": "At night, many species use the pattern of stars"
+                },
+                "keywords": [
+                  "night",
+                  "more"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g5",
+            "sortOrder": 5,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-b2-q20",
+                "number": 20,
+                "prompt": "How far may a small seabird travel in a round trip?",
+                "answers": [
+                  "seventy thousand kilometres",
+                  "70,000 kilometres",
+                  "70 000 kilometres"
+                ],
+                "explanation": "Đoạn A: một loài chim biển nhỏ bay hơn bảy mươi nghìn ki-lô-mét.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 192,
+                  "end": 245,
+                  "text": "more than seventy thousand kilometres in a round trip"
+                },
+                "keywords": [
+                  "seabird",
+                  "round trip"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q21",
+                "number": 21,
+                "prompt": "What do day-flying birds use to allow for the time of day?",
+                "answers": [
+                  "internal clock"
+                ],
+                "explanation": "Đoạn C: đồng hồ sinh học bên trong giúp chim tính theo giờ trong ngày.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 992,
+                  "end": 1021,
+                  "text": "by means of an internal clock"
+                },
+                "keywords": [
+                  "time of day"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q22",
+                "number": 22,
+                "prompt": "What do some birds have in their eyes that react to the magnetic field?",
+                "answers": [
+                  "light-sensitive molecules"
+                ],
+                "explanation": "Đoạn D: các phân tử nhạy sáng trong mắt phản ứng với từ trường.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1437,
+                  "end": 1476,
+                  "text": "light-sensitive molecules in their eyes"
+                },
+                "keywords": [
+                  "eyes",
+                  "molecules"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q23",
+                "number": 23,
+                "prompt": "What do adult birds do in strong winds that inexperienced birds do not?",
+                "answers": [
+                  "correct their route",
+                  "correct route"
+                ],
+                "explanation": "Đoạn E: chim trưởng thành chỉnh lại lộ trình, chim non thì trôi lệch.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1910,
+                  "end": 1936,
+                  "text": "adults correct their route"
+                },
+                "keywords": [
+                  "strong winds",
+                  "adults"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q24",
+                "number": 24,
+                "prompt": "What do older birds use to recognise places near their destination?",
+                "answers": [
+                  "smell"
+                ],
+                "explanation": "Đoạn E: chim già dùng khứu giác để nhận ra nơi gần đích.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2049,
+                  "end": 2101,
+                  "text": "use smell to recognise places near their destination"
+                },
+                "keywords": [
+                  "recognise",
+                  "destination"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g6",
+            "sortOrder": 6,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E.",
+            "questions": [
+              {
+                "id": "ielts-r-b2-q25",
+                "number": 25,
+                "prompt": "Which TWO effects of human activity on migrating birds are mentioned in paragraph F?",
+                "answers": [
+                  "A",
+                  "C"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "Many birds collide with buildings."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Birds lose their sense of smell."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Equipment can disturb the orientation of some species."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Birds leave cities for colder regions."
+                  },
+                  {
+                    "key": "E",
+                    "text": "Nesting sites are destroyed."
+                  }
+                ],
+                "explanation": "Đoạn F nêu hai tác động: va vào toà nhà và nhiễu điện từ làm chim lệch hướng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2313,
+                  "end": 2460,
+                  "text": "causing many to collide with buildings, and electromagnetic noise from equipment has been shown in tests to disturb the orientation of some species"
+                },
+                "keywords": [
+                  "collide",
+                  "orientation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "Why cities make people richer",
+        "topic": "Kinh tế & Xã hội",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Economists have long observed that cities are more productive than rural areas. Workers in large cities typically earn more than similar workers elsewhere, and a doubling of a city's population is often associated with a rise in output per person of several per cent. Understanding why has become a central question in the study of regional development, since the answer influences decisions about where governments invest in housing and transport."
+          },
+          {
+            "label": "B",
+            "text": "One explanation is sharing. In a city, a large number of firms can use the same facilities, such as ports, universities and specialised repair services, which would be too costly for a small town to maintain. A second explanation is matching. A larger labour market makes it easier for employers to find workers with exactly the right skills, and for workers to find jobs that suit them, so less talent is wasted."
+          },
+          {
+            "label": "C",
+            "text": "The third explanation, learning, is harder to measure. When many people work in the same area, ideas pass between them through casual conversation, shared suppliers and movement of staff from one company to another. Studies of firms in dense business districts suggest that those located close together are more likely to adopt new methods than isolated ones, although it is difficult to separate the effect of learning from that of simple competition."
+          },
+          {
+            "label": "D",
+            "text": "Critics point out that the benefits of density come with costs. Housing in successful cities is expensive, and in some places the extra income earned by workers is largely absorbed by rent. Long commutes and congestion also reduce the advantage. Some economists therefore argue that the measured gain in productivity overstates the real gain in well-being, particularly for people on lower incomes."
+          },
+          {
+            "label": "E",
+            "text": "Some of these costs result from policy rather than from density itself. Where planning rules limit the height of buildings or the amount of land available for development, housing supply cannot respond to demand, and prices rise sharply. Several studies indicate that relaxing such restrictions would allow more people to move to productive cities, raising national output, although local residents often oppose new construction near their homes."
+          },
+          {
+            "label": "F",
+            "text": "A final question concerns the effect of remote work. If employees can perform their tasks from anywhere, the benefits of proximity may weaken. Early surveys suggest, however, that many firms still value face-to-face contact for training and creative projects, and that workers in the early stage of their careers gain most from being present. The likely outcome is not the disappearance of cities but a more flexible pattern in which people attend the office on some days and work elsewhere on others."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b2-g7",
+            "sortOrder": 7,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "How regulation can raise the price of housing"
+              },
+              {
+                "key": "ii",
+                "text": "Why small towns are growing faster"
+              },
+              {
+                "key": "iii",
+                "text": "A pattern linking city size and output"
+              },
+              {
+                "key": "iv",
+                "text": "When higher pay is cancelled out by living costs"
+              },
+              {
+                "key": "v",
+                "text": "Ideas that spread through contact"
+              },
+              {
+                "key": "vi",
+                "text": "The history of urban planning laws"
+              },
+              {
+                "key": "vii",
+                "text": "Will working from home change the picture?"
+              },
+              {
+                "key": "viii",
+                "text": "Shared resources and a better fit between worker and job"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b2-q27",
+                "number": 27,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn A: dân số thành phố tăng gấp đôi đi cùng năng suất bình quân tăng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 160,
+                  "end": 246,
+                  "text": "a doubling of a city's population is often associated with a rise in output per person"
+                },
+                "keywords": [
+                  "size",
+                  "output"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q28",
+                "number": 28,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "viii"
+                ],
+                "explanation": "Đoạn B: dùng chung cơ sở vật chất và ghép đúng người đúng việc.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 693,
+                  "end": 761,
+                  "text": "A larger labour market makes it easier for employers to find workers"
+                },
+                "keywords": [
+                  "sharing",
+                  "matching"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q29",
+                "number": 29,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn C: ý tưởng lan truyền nhờ tiếp xúc giữa người với người.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 960,
+                  "end": 1011,
+                  "text": "ideas pass between them through casual conversation"
+                },
+                "keywords": [
+                  "ideas",
+                  "learning"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q30",
+                "number": 30,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn D: lương cao hơn bị tiền thuê nhà nuốt mất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1445,
+                  "end": 1507,
+                  "text": "the extra income earned by workers is largely absorbed by rent"
+                },
+                "keywords": [
+                  "rent",
+                  "costs"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q31",
+                "number": 31,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn E: quy định quy hoạch hạn chế xây dựng đẩy giá nhà lên.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1791,
+                  "end": 1841,
+                  "text": "Where planning rules limit the height of buildings"
+                },
+                "keywords": [
+                  "planning rules",
+                  "prices"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q32",
+                "number": 32,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "vii"
+                ],
+                "explanation": "Đoạn F: làm việc từ xa có làm thay đổi bức tranh không.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2220,
+                  "end": 2270,
+                  "text": "If employees can perform their tasks from anywhere"
+                },
+                "keywords": [
+                  "remote work"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g8",
+            "sortOrder": 8,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b2-q33",
+                "number": 33,
+                "prompt": "Workers in large cities generally earn more than similar workers elsewhere.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn A: người lao động ở thành phố lớn thường kiếm nhiều hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 80,
+                  "end": 154,
+                  "text": "Workers in large cities typically earn more than similar workers elsewhere"
+                },
+                "keywords": [
+                  "earn more"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q34",
+                "number": 34,
+                "prompt": "A small town could easily afford to maintain a port or a university.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn B: những thứ này quá tốn kém với một thị trấn nhỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 603,
+                  "end": 657,
+                  "text": "which would be too costly for a small town to maintain"
+                },
+                "keywords": [
+                  "small town",
+                  "costly"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "could easily afford",
+                    "passage": "too costly"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q35",
+                "number": 35,
+                "prompt": "In some places, housing costs take up much of the extra income city workers earn.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn D: thu nhập tăng thêm phần lớn bị tiền thuê nhà hấp thụ.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1445,
+                  "end": 1507,
+                  "text": "the extra income earned by workers is largely absorbed by rent"
+                },
+                "keywords": [
+                  "rent",
+                  "income"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "take up",
+                    "passage": "absorbed"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q36",
+                "number": 36,
+                "prompt": "Governments should remove all limits on building height.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn E chỉ nêu các nghiên cứu về việc nới lỏng, tác giả không đề xuất bỏ hết giới hạn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1957,
+                  "end": 2066,
+                  "text": "Several studies indicate that relaxing such restrictions would allow more people to move to productive cities"
+                },
+                "keywords": [
+                  "governments",
+                  "remove"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q37",
+                "number": 37,
+                "prompt": "Remote work will probably cause cities to disappear.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn F: kết quả khả dĩ không phải là thành phố biến mất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2510,
+                  "end": 2563,
+                  "text": "The likely outcome is not the disappearance of cities"
+                },
+                "keywords": [
+                  "disappear"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b2-g9",
+            "sortOrder": 9,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD from the passage for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-r-b2-q38",
+                "number": 38,
+                "prompt": "Firms located close together are more likely to adopt new ___ than isolated ones.",
+                "answers": [
+                  "methods"
+                ],
+                "explanation": "Đoạn C: doanh nghiệp gần nhau dễ áp dụng phương pháp mới hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1172,
+                  "end": 1223,
+                  "text": "more likely to adopt new methods than isolated ones"
+                },
+                "keywords": [
+                  "adopt",
+                  "isolated"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q39",
+                "number": 39,
+                "prompt": "Local residents often oppose new ___ near their homes.",
+                "answers": [
+                  "construction"
+                ],
+                "explanation": "Đoạn E: cư dân địa phương hay phản đối xây dựng mới gần nhà.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2124,
+                  "end": 2164,
+                  "text": "oppose new construction near their homes"
+                },
+                "keywords": [
+                  "oppose",
+                  "homes"
+                ]
+              },
+              {
+                "id": "ielts-r-b2-q40",
+                "number": 40,
+                "prompt": "Workers in the early stage of their careers gain most from being ___.",
+                "answers": [
+                  "present"
+                ],
+                "explanation": "Đoạn F: người mới vào nghề được lợi nhất khi có mặt tại văn phòng.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2480,
+                  "end": 2508,
+                  "text": "gain most from being present"
+                },
+                "keywords": [
+                  "early stage",
+                  "careers"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

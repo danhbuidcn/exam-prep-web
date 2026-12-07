@@ -1,0 +1,1233 @@
+{
+  "id": "b434236d-3c55-4d8b-b6c9-5cb5525aca8a",
+  "version": 1,
+  "program": "ielts",
+  "skill": "listening",
+  "module": null,
+  "series": "Bộ mẫu B",
+  "test_no": 8,
+  "title": "Listening mẫu B · Test 8",
+  "kind": "full",
+  "topics": [
+    "Việc làm",
+    "Hoạt động tình nguyện",
+    "Công nghệ & Robot",
+    "Khoa học thực phẩm"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Registering with a recruitment agency",
+        "topic": "Việc làm",
+        "transcript": [
+          {
+            "speaker": "Consultant",
+            "text": "Good morning, Brightpath Recruitment, Nadia speaking."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hello, I'm looking for temporary work in an office. A friend told me you could help."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "We can. I'll need to register you first. May I have your full name?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "It's Tomas Reinholt. Tomas without an accent, and Reinholt is spelled R-E-I-N-H-O-L-T."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "Thank you. Could you tell me about your last job?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "I worked as a receptionist at a dental clinic. I was there for two years, until the clinic closed in January."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "That's useful experience. Do you speak any languages besides English?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Yes, German. My mother is Austrian, so I speak it fluently."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "Excellent, that will help. And which computer programs are you comfortable with?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "I use Excel every day, and I can type very quickly. I haven't used Access, though."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "No problem. When would you be able to start?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Right away, but I have a short holiday booked, so officially from the first of April."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "And are you looking for full-time or part-time work?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Part-time, please. I'm studying in the afternoons, so I can work three days a week, mornings only."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "Understood. What hourly rate would you be hoping for?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "I was earning eleven pounds at the clinic, but I'd like twelve if possible."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "We'll certainly try. How far are you prepared to travel? Where do you live?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "In Hatfield. I don't have a car, so I'd prefer to stay within ten miles, ideally on a bus route."
+          },
+          {
+            "speaker": "Consultant",
+            "text": "That narrows it down but there are several offices that match. Please come in on Thursday at ten for a short interview, and bring your passport, so that we can check your right to work."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Thursday at ten, with my passport. Thank you very much."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 10,
+        "groups": [
+          {
+            "id": "ielts-l-b8-g1",
+            "sortOrder": 1,
+            "type": "note_completion",
+            "instructions": "Complete the registration notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b8-q1",
+                "number": 1,
+                "prompt": "Surname: ___",
+                "answers": [
+                  "Reinholt"
+                ],
+                "explanation": "Họ được đánh vần R-E-I-N-H-O-L-T.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 280,
+                  "end": 295,
+                  "text": "R-E-I-N-H-O-L-T"
+                },
+                "keywords": [
+                  "name"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q2",
+                "number": 2,
+                "prompt": "Previous job: ___",
+                "answers": [
+                  "receptionist"
+                ],
+                "explanation": "Anh từng làm lễ tân ở một phòng khám nha khoa.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 349,
+                  "end": 394,
+                  "text": "I worked as a receptionist at a dental clinic"
+                },
+                "keywords": [
+                  "last job"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q3",
+                "number": 3,
+                "prompt": "Time in last job: ___ years",
+                "answers": [
+                  "2",
+                  "two"
+                ],
+                "explanation": "Anh làm ở đó hai năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 396,
+                  "end": 421,
+                  "text": "I was there for two years"
+                },
+                "keywords": [
+                  "years"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q4",
+                "number": 4,
+                "prompt": "Language besides English: ___",
+                "answers": [
+                  "German"
+                ],
+                "explanation": "Anh nói được tiếng Đức vì mẹ là người Áo.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 531,
+                  "end": 542,
+                  "text": "Yes, German"
+                },
+                "keywords": [
+                  "languages"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q5",
+                "number": 5,
+                "prompt": "Computer program used daily: ___",
+                "answers": [
+                  "Excel"
+                ],
+                "explanation": "Anh dùng Excel hằng ngày (chưa dùng Access).",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 674,
+                  "end": 695,
+                  "text": "I use Excel every day"
+                },
+                "keywords": [
+                  "program"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q6",
+                "number": 6,
+                "prompt": "Start date: ___ April",
+                "answers": [
+                  "1",
+                  "1st",
+                  "first"
+                ],
+                "explanation": "Anh chính thức bắt đầu từ ngày 1 tháng 4.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 854,
+                  "end": 888,
+                  "text": "officially from the first of April"
+                },
+                "keywords": [
+                  "start"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q7",
+                "number": 7,
+                "prompt": "Available ___ days a week (mornings only)",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Anh làm ba ngày mỗi tuần, chỉ buổi sáng.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 999,
+                  "end": 1042,
+                  "text": "I can work three days a week, mornings only"
+                },
+                "keywords": [
+                  "days"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q8",
+                "number": 8,
+                "prompt": "Hoped-for hourly rate: £ ___",
+                "answers": [
+                  "12",
+                  "twelve"
+                ],
+                "explanation": "Hiện anh nhận 11 bảng nhưng muốn 12 bảng một giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1147,
+                  "end": 1174,
+                  "text": "I'd like twelve if possible"
+                },
+                "keywords": [
+                  "rate"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "hourly rate",
+                    "passage": "pounds"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q9",
+                "number": 9,
+                "prompt": "Prefers work within ___ miles of home",
+                "answers": [
+                  "10",
+                  "ten"
+                ],
+                "explanation": "Anh muốn làm trong vòng mười dặm vì không có xe.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1290,
+                  "end": 1325,
+                  "text": "I'd prefer to stay within ten miles"
+                },
+                "keywords": [
+                  "travel"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q10",
+                "number": 10,
+                "prompt": "Bring your ___ to the interview",
+                "answers": [
+                  "passport"
+                ],
+                "explanation": "Cần mang hộ chiếu đến buổi phỏng vấn để kiểm tra quyền làm việc.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1476,
+                  "end": 1495,
+                  "text": "bring your passport"
+                },
+                "keywords": [
+                  "bring"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Volunteering at a food bank",
+        "topic": "Hoạt động tình nguyện",
+        "transcript": [
+          {
+            "speaker": "Coordinator",
+            "text": "Hello, everyone, and thank you for volunteering with Riverside Food Bank. My name is Grace Mbeki, and I'm the volunteer coordinator. I'm going to cover the main things you need to know before your first shift."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "First, some background. We were set up eleven years ago by a local church, but we are now an independent charity. Last year we gave out parcels of food to nearly nine thousand people, which was a rise of a quarter on the year before."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Where does the food come from? Many people assume it mostly comes from supermarkets, but in fact the largest share comes from donations by ordinary people, collected in boxes at schools and offices."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Shifts are three hours long. There are morning shifts that start at nine, and afternoon shifts that start at one, and you can choose any two a week. If you can't make a shift, please phone us at least a day ahead and don't just send a text."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Now, the jobs. Most new volunteers begin in the sorting room, checking the dates on tins and packets. Nothing past its date goes out, so please be strict."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "After a month, you can move to the packing table, where volunteers fill the parcels according to the size of each family. Or, if you have a driving licence, you can join the delivery team, which takes parcels to people who can't travel."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "A few rules. Always wear the green apron and gloves, which are kept in the cupboard by the door. Never take photographs of clients, because many of them are in a difficult situation and we want them to feel respected."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Training: every volunteer has to complete a food hygiene course. It takes about two hours, and we run it on the first Monday of each month in the hall next door. It's free, and you will receive a certificate."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "You will also get a free lunch on every shift, though we ask you to bring your own mug. It saves on plastic cups."
+          },
+          {
+            "speaker": "Coordinator",
+            "text": "Finally, parking is limited, so please walk, cycle, or take the number twelve bus, which stops outside. Now, are there any questions?"
+          }
+        ],
+        "questionFrom": 11,
+        "questionTo": 20,
+        "groups": [
+          {
+            "id": "ielts-l-b8-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b8-q11",
+                "number": 11,
+                "prompt": "The food bank was set up by",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the council"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a church"
+                  },
+                  {
+                    "key": "C",
+                    "text": "a supermarket"
+                  }
+                ],
+                "explanation": "Ngân hàng thực phẩm do một nhà thờ địa phương lập ra cách đây 11 năm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 243,
+                  "end": 284,
+                  "text": "set up eleven years ago by a local church"
+                },
+                "keywords": [
+                  "set up"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q12",
+                "number": 12,
+                "prompt": "Most of the food comes from",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "supermarkets"
+                  },
+                  {
+                    "key": "B",
+                    "text": "farms"
+                  },
+                  {
+                    "key": "C",
+                    "text": "donations by ordinary people"
+                  }
+                ],
+                "explanation": "Nhiều người nghĩ từ siêu thị nhưng phần lớn đến từ quyên góp của người dân.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 543,
+                  "end": 600,
+                  "text": "the largest share comes from donations by ordinary people"
+                },
+                "keywords": [
+                  "food"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q13",
+                "number": 13,
+                "prompt": "If a volunteer cannot attend a shift, they should",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "phone at least a day ahead"
+                  },
+                  {
+                    "key": "B",
+                    "text": "send a text message"
+                  },
+                  {
+                    "key": "C",
+                    "text": "find a replacement"
+                  }
+                ],
+                "explanation": "Phải gọi điện trước ít nhất một ngày, không chỉ nhắn tin.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 822,
+                  "end": 858,
+                  "text": "please phone us at least a day ahead"
+                },
+                "keywords": [
+                  "shift"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q14",
+                "number": 14,
+                "prompt": "New volunteers usually start in the",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "sorting room"
+                  },
+                  {
+                    "key": "B",
+                    "text": "packing area"
+                  },
+                  {
+                    "key": "C",
+                    "text": "delivery team"
+                  }
+                ],
+                "explanation": "Tình nguyện viên mới thường bắt đầu ở phòng phân loại.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 903,
+                  "end": 948,
+                  "text": "Most new volunteers begin in the sorting room"
+                },
+                "keywords": [
+                  "start"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "start",
+                    "passage": "begin"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q15",
+                "number": 15,
+                "prompt": "Volunteers must not",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "talk to clients"
+                  },
+                  {
+                    "key": "B",
+                    "text": "accept gifts"
+                  },
+                  {
+                    "key": "C",
+                    "text": "photograph clients"
+                  }
+                ],
+                "explanation": "Tuyệt đối không được chụp ảnh khách nhận thực phẩm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1379,
+                  "end": 1412,
+                  "text": "Never take photographs of clients"
+                },
+                "keywords": [
+                  "rules"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b8-g3",
+            "sortOrder": 3,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b8-q16",
+                "number": 16,
+                "prompt": "Each shift lasts ___ hours",
+                "answers": [
+                  "3",
+                  "three"
+                ],
+                "explanation": "Mỗi ca kéo dài ba tiếng.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 646,
+                  "end": 673,
+                  "text": "Shifts are three hours long"
+                },
+                "keywords": [
+                  "shifts"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q17",
+                "number": 17,
+                "prompt": "Morning shifts start at ___",
+                "answers": [
+                  "9",
+                  "nine"
+                ],
+                "explanation": "Ca sáng bắt đầu lúc 9 giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 685,
+                  "end": 718,
+                  "text": "morning shifts that start at nine"
+                },
+                "keywords": [
+                  "morning"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q18",
+                "number": 18,
+                "prompt": "Delivery volunteers need a ___ licence",
+                "answers": [
+                  "driving"
+                ],
+                "explanation": "Muốn vào đội giao hàng cần có bằng lái xe.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1170,
+                  "end": 1199,
+                  "text": "if you have a driving licence"
+                },
+                "keywords": [
+                  "delivery"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q19",
+                "number": 19,
+                "prompt": "The food hygiene course takes about ___ hours",
+                "answers": [
+                  "2",
+                  "two"
+                ],
+                "explanation": "Khoá vệ sinh thực phẩm kéo dài khoảng hai giờ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1566,
+                  "end": 1590,
+                  "text": "It takes about two hours"
+                },
+                "keywords": [
+                  "course"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q20",
+                "number": 20,
+                "prompt": "Volunteers should bring their own ___ to lunch",
+                "answers": [
+                  "mug"
+                ],
+                "explanation": "Mỗi người tự mang cốc để đỡ dùng cốc nhựa.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1779,
+                  "end": 1797,
+                  "text": "bring your own mug"
+                },
+                "keywords": [
+                  "lunch"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "A fruit-picking robot",
+        "topic": "Công nghệ & Robot",
+        "transcript": [
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Kenji, Lara, take a seat. I hear the robot for the fruit-picking competition is nearly built. How is it going?"
+          },
+          {
+            "speaker": "Lara",
+            "text": "Mostly well. The arm works and the camera can recognise ripe strawberries by their colour, which was the part we were worried about. The problem now is the gripper."
+          },
+          {
+            "speaker": "Kenji",
+            "text": "Right, our first gripper was made of hard plastic and it crushed about one berry in five. We have changed to soft silicone fingers, and the damage rate has dropped to almost nothing."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Good. What about speed? The competition rules give you ten minutes to pick as many berries as possible."
+          },
+          {
+            "speaker": "Lara",
+            "text": "In our tests the robot picks one berry every nine seconds, which would give about sixty-six in ten minutes. Last year's winner managed ninety."
+          },
+          {
+            "speaker": "Kenji",
+            "text": "We could speed it up by moving the arm faster, but then the camera image blurs. So we're thinking of adding a second arm instead."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "A second arm would double your weight and your cost. And you must keep to the limit of eight kilograms. Have you weighed it?"
+          },
+          {
+            "speaker": "Kenji",
+            "text": "It's currently six point five, so there's some room, but not enough for a second arm with its motor."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Then I'd suggest improving the software first. Does the robot waste time travelling between plants?"
+          },
+          {
+            "speaker": "Lara",
+            "text": "Actually, yes. It follows a fixed route along the rows, even when there are no ripe berries nearby."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "So program it to head for the nearest ripe fruit. That is a simple change that could save you minutes."
+          },
+          {
+            "speaker": "Kenji",
+            "text": "We hadn't thought of that. We were using a line-following sensor, but we can switch to using the camera to decide."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Exactly. Another point is battery life. How long does a full charge last?"
+          },
+          {
+            "speaker": "Lara",
+            "text": "About forty minutes, which is plenty for the competition, but the robot slows down when the battery is low."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Then replace the battery before each run. Now, the competition is in Rotterdam on the fifth of May. Have you booked your travel?"
+          },
+          {
+            "speaker": "Kenji",
+            "text": "Not yet. The university is paying for the train, but we need to send them the names by the end of this month."
+          },
+          {
+            "speaker": "Dr Mahlangu",
+            "text": "Do it this week. And before you go, I want you to run a full ten-minute test in the greenhouse, with real plants rather than plastic ones."
+          }
+        ],
+        "questionFrom": 21,
+        "questionTo": 30,
+        "groups": [
+          {
+            "id": "ielts-l-b8-g4",
+            "sortOrder": 4,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-l-b8-q21",
+                "number": 21,
+                "prompt": "Which part of the robot had the students been most worried about?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "the arm"
+                  },
+                  {
+                    "key": "B",
+                    "text": "the camera"
+                  },
+                  {
+                    "key": "C",
+                    "text": "the gripper"
+                  }
+                ],
+                "explanation": "Camera nhận biết dâu chín theo màu là phần họ từng lo nhất; vấn đề hiện tại là bộ kẹp.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 203,
+                  "end": 243,
+                  "text": "which was the part we were worried about"
+                },
+                "keywords": [
+                  "worried"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q22",
+                "number": 22,
+                "prompt": "How did they solve the problem with the first gripper?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "They used softer material"
+                  },
+                  {
+                    "key": "B",
+                    "text": "They made the fingers smaller"
+                  },
+                  {
+                    "key": "C",
+                    "text": "They slowed the arm down"
+                  }
+                ],
+                "explanation": "Họ đổi từ nhựa cứng sang ngón tay silicone mềm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 376,
+                  "end": 408,
+                  "text": "changed to soft silicone fingers"
+                },
+                "keywords": [
+                  "gripper"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q23",
+                "number": 23,
+                "prompt": "Why do they not simply move the arm faster?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The motor is too weak"
+                  },
+                  {
+                    "key": "B",
+                    "text": "The camera image becomes blurred"
+                  },
+                  {
+                    "key": "C",
+                    "text": "More berries would fall"
+                  }
+                ],
+                "explanation": "Nếu tay máy nhanh hơn, ảnh từ camera bị nhoè.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 762,
+                  "end": 789,
+                  "text": "then the camera image blurs"
+                },
+                "keywords": [
+                  "faster"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q24",
+                "number": 24,
+                "prompt": "What does the tutor suggest instead of a second arm?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "improving the software"
+                  },
+                  {
+                    "key": "B",
+                    "text": "reducing the weight"
+                  },
+                  {
+                    "key": "C",
+                    "text": "using a bigger battery"
+                  }
+                ],
+                "explanation": "Giáo viên khuyên cải thiện phần mềm trước, ví dụ chọn quả chín gần nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1075,
+                  "end": 1115,
+                  "text": "I'd suggest improving the software first"
+                },
+                "keywords": [
+                  "suggest"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q25",
+                "number": 25,
+                "prompt": "What does the tutor advise about the battery?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "buy a larger one"
+                  },
+                  {
+                    "key": "B",
+                    "text": "replace it before each run"
+                  },
+                  {
+                    "key": "C",
+                    "text": "charge it overnight"
+                  }
+                ],
+                "explanation": "Giáo viên bảo thay pin trước mỗi lượt chạy vì robot chậm lại khi pin yếu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1681,
+                  "end": 1716,
+                  "text": "replace the battery before each run"
+                },
+                "keywords": [
+                  "battery"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-l-b8-g5",
+            "sortOrder": 5,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b8-q26",
+                "number": 26,
+                "prompt": "The robot picks one berry every ___ seconds",
+                "answers": [
+                  "9",
+                  "nine"
+                ],
+                "explanation": "Robot hái một quả mỗi chín giây.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 596,
+                  "end": 624,
+                  "text": "one berry every nine seconds"
+                },
+                "keywords": [
+                  "every"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q27",
+                "number": 27,
+                "prompt": "The robot must weigh no more than ___ kilograms",
+                "answers": [
+                  "8",
+                  "eight"
+                ],
+                "explanation": "Luật cho phép tối đa tám ki-lô-gam.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 916,
+                  "end": 944,
+                  "text": "the limit of eight kilograms"
+                },
+                "keywords": [
+                  "limit"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q28",
+                "number": 28,
+                "prompt": "At present the robot weighs ___ kilograms",
+                "answers": [
+                  "6.5",
+                  "six point five"
+                ],
+                "explanation": "Hiện tại robot nặng 6,5 kg.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 968,
+                  "end": 997,
+                  "text": "It's currently six point five"
+                },
+                "keywords": [
+                  "weighs"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q29",
+                "number": 29,
+                "prompt": "The competition will be held in ___",
+                "answers": [
+                  "Rotterdam"
+                ],
+                "explanation": "Cuộc thi diễn ra ở Rotterdam vào ngày 5 tháng 5.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1723,
+                  "end": 1754,
+                  "text": "the competition is in Rotterdam"
+                },
+                "keywords": [
+                  "competition"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q30",
+                "number": 30,
+                "prompt": "The final test should take place in the ___",
+                "answers": [
+                  "greenhouse"
+                ],
+                "explanation": "Giáo viên muốn họ chạy thử đủ mười phút trong nhà kính với cây thật.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1971,
+                  "end": 2011,
+                  "text": "a full ten-minute test in the greenhouse"
+                },
+                "keywords": [
+                  "test"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 4,
+        "title": "The science of fermentation",
+        "topic": "Khoa học thực phẩm",
+        "transcript": [
+          {
+            "speaker": "Lecturer",
+            "text": "Today's lecture is about fermentation, one of the oldest food technologies, used to make bread, cheese, yoghurt, soy sauce and pickled vegetables."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In simple terms, fermentation happens when microorganisms such as bacteria, yeast or mould break down sugars in food. The first people to use it probably did so by accident, perhaps ten thousand years ago, when stored milk or grain began to change."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Take yoghurt. Two types of bacteria turn the lactose in milk into lactic acid. The acid makes the milk thicken and gives it a sour taste. Lactic acid also stops harmful bacteria from growing, which is why fermented foods last longer."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Bread is different. Here, yeast feeds on sugar and releases carbon dioxide, which forms bubbles in the dough. The dough rises, and the heat of the oven makes the bubbles expand and sets the structure of the loaf."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Fermentation can also improve nutrition. Soya beans contain compounds that prevent the body absorbing minerals, but fermentation breaks them down, which is why fermented soya products such as miso are healthier than raw beans."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Temperature matters a great deal for flavour. Cabbage fermenting at five degrees takes several weeks and gives a mild taste, whereas at twenty degrees it takes only a few days but becomes much sourer."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Salt is also vital. In pickling, about two per cent salt by weight is used. This discourages unwanted microbes, but it still allows the useful bacteria to survive."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "Finally, what about health? Some studies suggest that eating fermented foods increases the variety of bacteria in the gut, which may help digestion, but the evidence is still developing."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "One warning, though. Heating or pasteurising a product kills the live cultures, so the shop-bought pickles on a supermarket shelf may not have the same effect as the home-made kind."
+          },
+          {
+            "speaker": "Lecturer",
+            "text": "In the next lecture, I'll show you how modern laboratories use these microbes to produce proteins that can replace meat."
+          }
+        ],
+        "questionFrom": 31,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-l-b8-g6",
+            "sortOrder": 6,
+            "type": "summary_completion",
+            "instructions": "Complete the summary. Write ONE WORD for each answer.",
+            "wordLimit": 1,
+            "questions": [
+              {
+                "id": "ielts-l-b8-q31",
+                "number": 31,
+                "prompt": "Microorganisms break down ___ in the food",
+                "answers": [
+                  "sugars"
+                ],
+                "explanation": "Vi sinh vật phân giải đường trong thực phẩm.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 239,
+                  "end": 264,
+                  "text": "break down sugars in food"
+                },
+                "keywords": [
+                  "microorganisms"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q32",
+                "number": 32,
+                "prompt": "In yoghurt, bacteria turn ___ into lactic acid",
+                "answers": [
+                  "lactose"
+                ],
+                "explanation": "Vi khuẩn biến lactose trong sữa thành axit lactic.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 434,
+                  "end": 475,
+                  "text": "turn the lactose in milk into lactic acid"
+                },
+                "keywords": [
+                  "yoghurt"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q33",
+                "number": 33,
+                "prompt": "Lactic acid stops ___ bacteria from growing",
+                "answers": [
+                  "harmful"
+                ],
+                "explanation": "Axit lactic ngăn vi khuẩn có hại phát triển nên thực phẩm giữ được lâu.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 553,
+                  "end": 588,
+                  "text": "stops harmful bacteria from growing"
+                },
+                "keywords": [
+                  "lactic acid"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q34",
+                "number": 34,
+                "prompt": "In bread, yeast releases ___ dioxide",
+                "answers": [
+                  "carbon"
+                ],
+                "explanation": "Men bánh mì giải phóng khí carbon dioxide tạo bọt trong bột.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 684,
+                  "end": 707,
+                  "text": "releases carbon dioxide"
+                },
+                "keywords": [
+                  "yeast"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q35",
+                "number": 35,
+                "prompt": "Fermentation breaks down compounds that prevent the absorption of ___",
+                "answers": [
+                  "minerals"
+                ],
+                "explanation": "Quá trình lên men phá các hợp chất cản trở cơ thể hấp thu khoáng chất.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 922,
+                  "end": 957,
+                  "text": "prevent the body absorbing minerals"
+                },
+                "keywords": [
+                  "soya"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q36",
+                "number": 36,
+                "prompt": "At five degrees, cabbage takes several ___ to ferment",
+                "answers": [
+                  "weeks"
+                ],
+                "explanation": "Ở 5 độ, bắp cải lên men mất vài tuần và vị nhẹ.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1156,
+                  "end": 1198,
+                  "text": "takes several weeks and gives a mild taste"
+                },
+                "keywords": [
+                  "cabbage"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q37",
+                "number": 37,
+                "prompt": "At twenty degrees, the cabbage becomes much ___",
+                "answers": [
+                  "sourer"
+                ],
+                "explanation": "Ở 20 độ lên men nhanh trong vài ngày nhưng chua hơn nhiều.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1255,
+                  "end": 1274,
+                  "text": "becomes much sourer"
+                },
+                "keywords": [
+                  "twenty"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q38",
+                "number": 38,
+                "prompt": "Pickling uses about two per cent ___ by weight",
+                "answers": [
+                  "salt"
+                ],
+                "explanation": "Khi muối chua dùng khoảng hai phần trăm muối theo khối lượng.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1310,
+                  "end": 1343,
+                  "text": "about two per cent salt by weight"
+                },
+                "keywords": [
+                  "pickling"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q39",
+                "number": 39,
+                "prompt": "Fermented foods may increase the variety of bacteria in the ___",
+                "answers": [
+                  "gut"
+                ],
+                "explanation": "Thực phẩm lên men có thể làm tăng sự đa dạng vi khuẩn trong ruột.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1533,
+                  "end": 1563,
+                  "text": "variety of bacteria in the gut"
+                },
+                "keywords": [
+                  "health"
+                ]
+              },
+              {
+                "id": "ielts-l-b8-q40",
+                "number": 40,
+                "prompt": "Heating or pasteurising kills the live ___",
+                "answers": [
+                  "cultures"
+                ],
+                "explanation": "Đun nóng hoặc thanh trùng giết chết các vi sinh vật sống.",
+                "evidenceSpan": {
+                  "sectionIndex": 3,
+                  "start": 1685,
+                  "end": 1708,
+                  "text": "kills the live cultures"
+                },
+                "keywords": [
+                  "pasteurising"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

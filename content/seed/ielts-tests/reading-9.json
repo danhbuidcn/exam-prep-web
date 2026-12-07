@@ -1,0 +1,1156 @@
+{
+  "id": "89f1dd90-0493-4b2e-a2c4-7816f93c5e92",
+  "version": 1,
+  "program": "ielts",
+  "skill": "reading",
+  "module": "academic",
+  "series": "Bộ mẫu B",
+  "test_no": 6,
+  "title": "Reading Academic mẫu B · Test 6",
+  "kind": "full",
+  "topics": [
+    "Giáo dục",
+    "Địa chất & Thiên tai",
+    "Kinh tế & Thương mại"
+  ],
+  "question_count": 40,
+  "asset_paths": [],
+  "source": "original",
+  "license": "Written for this project (own work)",
+  "body": {
+    "sections": [
+      {
+        "partNumber": 1,
+        "title": "Learning through play",
+        "topic": "Giáo dục",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "For much of the twentieth century, nurseries were regarded mainly as places where children were kept safe while their parents worked. Education was thought to begin at school, and activities such as building with blocks or pretending to run a shop were seen as amusements that filled time before real lessons started. That view has changed considerably, and many countries now treat the years from birth to five as the most important period for learning."
+          },
+          {
+            "label": "B",
+            "text": "The change owes much to brain research. At birth, a baby's brain contains far more connections between nerve cells than it will need, and during the first years the connections that are used often become stronger while those that are not are gradually removed. Because this process is fastest in early childhood, experiences during these years have an unusually large influence on later abilities. Researchers stress, however, that development continues throughout life, and that early disadvantage can be reduced by later support."
+          },
+          {
+            "label": "C",
+            "text": "Play is central to this learning. When children take turns in a game, they practise waiting and listening; when they invent a story with a doll or a toy car, they use new words and imagine other people's feelings. A long-term study followed groups of children who attended nurseries emphasising free play and compared them with groups who had more formal teaching at the same age. By the age of ten, the children who had been allowed to play showed similar reading levels but were rated by teachers as more cooperative and more confident in solving problems."
+          },
+          {
+            "label": "D",
+            "text": "Not all play is equally valuable, and educators distinguish between free play, which children direct themselves, and guided play, in which an adult sets up a space and asks occasional questions. Evidence suggests that guided play is particularly effective for early mathematics: a teacher who places a set of shells and trays in a sand area and asks how many more are needed prompts counting without turning the activity into a lesson. Too much adult control, on the other hand, can remove the enjoyment that makes children persist."
+          },
+          {
+            "label": "E",
+            "text": "The role of parents is also being reconsidered. Surveys show that many parents feel under pressure to buy educational toys and to teach letters and numbers before their child enters school. Specialists respond that the most useful thing at home is conversation: children whose parents talk with them regularly, ask questions and read aloud learn vocabulary faster than those who are simply given expensive equipment. A simple routine, such as sharing a book before bed, can be more valuable than any device."
+          },
+          {
+            "label": "F",
+            "text": "Policy makers face practical difficulties. High-quality early education requires well-trained staff, small groups and safe spaces, all of which are expensive, and in many countries nursery workers are among the lowest-paid in the education system. Some governments have responded by raising qualifications and salaries, but critics point out that the benefits will appear only years later, which makes it difficult for politicians to attract public support."
+          }
+        ],
+        "questionFrom": 1,
+        "questionTo": 13,
+        "groups": [
+          {
+            "id": "ielts-r-b6-g1",
+            "sortOrder": 1,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b6-q1",
+                "number": 1,
+                "prompt": "In the past, nurseries were mainly seen as",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "places to teach reading."
+                  },
+                  {
+                    "key": "B",
+                    "text": "places for children to stay safe while parents worked."
+                  },
+                  {
+                    "key": "C",
+                    "text": "places for research into the brain."
+                  }
+                ],
+                "explanation": "Đoạn A: nhà trẻ từng chỉ được coi là nơi giữ trẻ an toàn khi cha mẹ đi làm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 69,
+                  "end": 132,
+                  "text": "places where children were kept safe while their parents worked"
+                },
+                "keywords": [
+                  "nurseries"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q2",
+                "number": 2,
+                "prompt": "What happens to the connections in a baby's brain?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "The ones that are not used become stronger."
+                  },
+                  {
+                    "key": "B",
+                    "text": "The ones that are used often become stronger."
+                  },
+                  {
+                    "key": "C",
+                    "text": "There are fewer of them at birth than later."
+                  }
+                ],
+                "explanation": "Đoạn B: các kết nối được dùng thường xuyên trở nên mạnh hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 617,
+                  "end": 668,
+                  "text": "the connections that are used often become stronger"
+                },
+                "keywords": [
+                  "connections"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q3",
+                "number": 3,
+                "prompt": "By the age of ten, the children who had played freely were",
+                "answers": [
+                  "C"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "reading better than other children."
+                  },
+                  {
+                    "key": "B",
+                    "text": "better at mathematics."
+                  },
+                  {
+                    "key": "C",
+                    "text": "rated by teachers as more cooperative."
+                  }
+                ],
+                "explanation": "Đoạn C: giáo viên đánh giá nhóm chơi tự do hợp tác tốt hơn; trình độ đọc tương tự.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1465,
+                  "end": 1507,
+                  "text": "were rated by teachers as more cooperative"
+                },
+                "keywords": [
+                  "ten"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g2",
+            "sortOrder": 2,
+            "type": "multiple_choice",
+            "instructions": "Choose TWO letters, A–E. Which TWO things do specialists say are most useful at home?",
+            "questions": [
+              {
+                "id": "ielts-r-b6-q4",
+                "number": 4,
+                "prompt": "Most useful things at home",
+                "answers": [
+                  "A",
+                  "D"
+                ],
+                "selectCount": 2,
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "regular conversation with children"
+                  },
+                  {
+                    "key": "B",
+                    "text": "buying educational toys"
+                  },
+                  {
+                    "key": "C",
+                    "text": "teaching numbers before school"
+                  },
+                  {
+                    "key": "D",
+                    "text": "reading aloud"
+                  },
+                  {
+                    "key": "E",
+                    "text": "using electronic devices"
+                  }
+                ],
+                "explanation": "Đoạn E: cha mẹ trò chuyện thường xuyên và đọc to giúp trẻ học từ vựng nhanh hơn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2345,
+                  "end": 2446,
+                  "text": "children whose parents talk with them regularly, ask questions and read aloud learn vocabulary faster"
+                },
+                "keywords": [
+                  "talk",
+                  "read aloud"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "regular conversation",
+                    "passage": "talk with them regularly"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g3",
+            "sortOrder": 3,
+            "type": "true_false_not_given",
+            "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.",
+            "options": [
+              {
+                "key": "T",
+                "text": "True"
+              },
+              {
+                "key": "F",
+                "text": "False"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b6-q6",
+                "number": 6,
+                "prompt": "Many countries now see the years before the age of five as especially important for learning.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn A: nhiều nước coi giai đoạn từ sơ sinh đến 5 tuổi là quan trọng nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 358,
+                  "end": 453,
+                  "text": "many countries now treat the years from birth to five as the most important period for learning"
+                },
+                "keywords": [
+                  "important"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q7",
+                "number": 7,
+                "prompt": "Early disadvantage can never be reduced.",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn B: bất lợi thuở nhỏ có thể được giảm bằng hỗ trợ về sau.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 936,
+                  "end": 986,
+                  "text": "early disadvantage can be reduced by later support"
+                },
+                "keywords": [
+                  "disadvantage"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q8",
+                "number": 8,
+                "prompt": "Guided play can help young children learn early mathematics.",
+                "answers": [
+                  "T"
+                ],
+                "explanation": "Đoạn D: chơi có hướng dẫn đặc biệt hiệu quả với toán sớm.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1767,
+                  "end": 1826,
+                  "text": "guided play is particularly effective for early mathematics"
+                },
+                "keywords": [
+                  "guided play"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q9",
+                "number": 9,
+                "prompt": "Most governments have raised the salaries of nursery staff.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn F chỉ nói một số chính phủ làm vậy; không nói phần lớn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2840,
+                  "end": 2910,
+                  "text": "Some governments have responded by raising qualifications and salaries"
+                },
+                "keywords": [
+                  "governments"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g4",
+            "sortOrder": 4,
+            "type": "short_answer",
+            "instructions": "Answer the questions. Write NO MORE THAN THREE WORDS from the passage for each answer.",
+            "wordLimit": 3,
+            "questions": [
+              {
+                "id": "ielts-r-b6-q10",
+                "number": 10,
+                "prompt": "What kind of play involves an adult who asks occasional questions?",
+                "answers": [
+                  "guided play"
+                ],
+                "explanation": "Đoạn D: người lớn đặt câu hỏi thỉnh thoảng là chơi có hướng dẫn.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1666,
+                  "end": 1742,
+                  "text": "guided play, in which an adult sets up a space and asks occasional questions"
+                },
+                "keywords": [
+                  "adult",
+                  "questions"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q11",
+                "number": 11,
+                "prompt": "What do children invent with a doll or a toy car?",
+                "answers": [
+                  "a story",
+                  "story"
+                ],
+                "explanation": "Đoạn C: trẻ bịa ra một câu chuyện với búp bê hay xe đồ chơi.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 1106,
+                  "end": 1145,
+                  "text": "invent a story with a doll or a toy car"
+                },
+                "keywords": [
+                  "invent"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q12",
+                "number": 12,
+                "prompt": "What bedtime routine is described as more valuable than any device?",
+                "answers": [
+                  "sharing a book",
+                  "sharing a book before bed"
+                ],
+                "explanation": "Đoạn E: cùng đọc sách trước khi ngủ có thể giá trị hơn mọi thiết bị.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2526,
+                  "end": 2551,
+                  "text": "sharing a book before bed"
+                },
+                "keywords": [
+                  "bedtime"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "bedtime",
+                    "passage": "before bed"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q13",
+                "number": 13,
+                "prompt": "Which workers are among the lowest-paid in the education system?",
+                "answers": [
+                  "nursery workers",
+                  "nursery staff"
+                ],
+                "explanation": "Đoạn F: nhân viên nhà trẻ thuộc nhóm lương thấp nhất ngành giáo dục.",
+                "evidenceSpan": {
+                  "sectionIndex": 0,
+                  "start": 2773,
+                  "end": 2814,
+                  "text": "nursery workers are among the lowest-paid"
+                },
+                "keywords": [
+                  "lowest-paid"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 2,
+        "title": "Listening to a sleeping volcano",
+        "topic": "Địa chất & Thiên tai",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Volcanic eruptions have shaped human history, burying towns, cooling the climate and, in some cases, fertilising farmland for centuries afterwards. Hundreds of millions of people live within a hundred kilometres of an active volcano, and many of them are in countries with limited resources for emergency planning. Because eruptions cannot be prevented, the best protection is a reliable warning, and this has become the main goal of modern volcano science."
+          },
+          {
+            "label": "B",
+            "text": "Before an eruption, magma, the molten rock beneath the surface, rises through cracks in the crust. This movement produces small earthquakes, and instruments called seismometers record them. A sudden increase in the number of tremors, or a change in their pattern from sharp snaps to a continuous hum, often signals that magma is moving close to the surface. Seismic monitoring is therefore the foundation of most warning systems."
+          },
+          {
+            "label": "C",
+            "text": "Other signs are visible in the shape of the ground itself. As magma gathers, the slopes of a volcano may swell by a few centimetres, a change too small to see but easily detected by satellite radar and by precise positioning devices fixed to the rock. Scientists also measure the gases released from vents. A rise in the proportion of sulphur dioxide compared with carbon dioxide, for instance, may indicate that fresh magma is near, since sulphur dioxide escapes only when the molten rock is close to the surface."
+          },
+          {
+            "label": "D",
+            "text": "Even so, forecasting remains uncertain. Many volcanoes show restlessness for months or years without erupting, while others give only a few hours' notice. A warning that proves false carries a cost: communities are evacuated, farms are abandoned and trust is damaged, so that people may ignore the next alert. Officials therefore use alert levels, from green to red, which describe the state of the volcano without insisting on a prediction of exact timing."
+          },
+          {
+            "label": "E",
+            "text": "In recent years, scientists have added new techniques. Drones fly into crater areas that are too dangerous for people and collect gas samples and thermal images. Machine-learning programs examine years of seismic records to look for patterns that humans might miss. A few observatories are also experimenting with fibre-optic cables, which can turn an ordinary telecommunications line into thousands of tiny sensors along its length."
+          },
+          {
+            "label": "F",
+            "text": "Technology alone, however, does not save lives. Studies of past disasters show that casualties were highest where residents did not understand the alert system or did not trust the authorities, even when the instruments had worked correctly. Programmes that teach schoolchildren evacuation routes and invite villagers to help maintain the monitoring equipment have therefore become an important part of preparation."
+          }
+        ],
+        "questionFrom": 14,
+        "questionTo": 26,
+        "groups": [
+          {
+            "id": "ielts-r-b6-g5",
+            "sortOrder": 5,
+            "type": "matching_headings",
+            "instructions": "Choose the correct heading for paragraphs A–F from the list of headings below. Write the correct number, i–viii.",
+            "options": [
+              {
+                "key": "i",
+                "text": "Tremors as an early signal"
+              },
+              {
+                "key": "ii",
+                "text": "Why a warning matters more than prevention"
+              },
+              {
+                "key": "iii",
+                "text": "Changes in the ground and in gas"
+              },
+              {
+                "key": "iv",
+                "text": "The uncertainty and cost of forecasting"
+              },
+              {
+                "key": "v",
+                "text": "New tools for an old problem"
+              },
+              {
+                "key": "vi",
+                "text": "Public understanding as part of safety"
+              },
+              {
+                "key": "vii",
+                "text": "The history of famous eruptions"
+              },
+              {
+                "key": "viii",
+                "text": "How volcanic ash improves farmland"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b6-q14",
+                "number": 14,
+                "prompt": "Paragraph A",
+                "answers": [
+                  "ii"
+                ],
+                "explanation": "Đoạn A: không thể ngăn núi lửa phun nên cảnh báo đáng tin mới là bảo vệ tốt nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 354,
+                  "end": 395,
+                  "text": "the best protection is a reliable warning"
+                },
+                "keywords": [
+                  "A"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q15",
+                "number": 15,
+                "prompt": "Paragraph B",
+                "answers": [
+                  "i"
+                ],
+                "explanation": "Đoạn B: các cơn rung chấn tăng đột ngột là dấu hiệu sớm.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 649,
+                  "end": 691,
+                  "text": "A sudden increase in the number of tremors"
+                },
+                "keywords": [
+                  "B"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q16",
+                "number": 16,
+                "prompt": "Paragraph C",
+                "answers": [
+                  "iii"
+                ],
+                "explanation": "Đoạn C: đo sự thay đổi của mặt đất và của khí thải.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 967,
+                  "end": 1021,
+                  "text": "the slopes of a volcano may swell by a few centimetres"
+                },
+                "keywords": [
+                  "C"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q17",
+                "number": 17,
+                "prompt": "Paragraph D",
+                "answers": [
+                  "iv"
+                ],
+                "explanation": "Đoạn D: dự báo còn bất định và cảnh báo sai gây tốn kém.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1561,
+                  "end": 1603,
+                  "text": "A warning that proves false carries a cost"
+                },
+                "keywords": [
+                  "D"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q18",
+                "number": 18,
+                "prompt": "Paragraph E",
+                "answers": [
+                  "v"
+                ],
+                "explanation": "Đoạn E: các kỹ thuật mới như máy bay không người lái và cáp quang.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1882,
+                  "end": 1918,
+                  "text": "scientists have added new techniques"
+                },
+                "keywords": [
+                  "E"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q19",
+                "number": 19,
+                "prompt": "Paragraph F",
+                "answers": [
+                  "vi"
+                ],
+                "explanation": "Đoạn F: hiểu biết và niềm tin của người dân quan trọng cho an toàn.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2384,
+                  "end": 2459,
+                  "text": "casualties were highest where residents did not understand the alert system"
+                },
+                "keywords": [
+                  "F"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g6",
+            "sortOrder": 6,
+            "type": "sentence_completion",
+            "instructions": "Complete the sentences. Write NO MORE THAN TWO WORDS from the passage for each answer.",
+            "wordLimit": 2,
+            "questions": [
+              {
+                "id": "ielts-r-b6-q20",
+                "number": 20,
+                "prompt": "The foundation of most warning systems is ___ monitoring.",
+                "answers": [
+                  "seismic"
+                ],
+                "explanation": "Đoạn B: giám sát địa chấn là nền tảng của hầu hết hệ thống cảnh báo.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 817,
+                  "end": 887,
+                  "text": "Seismic monitoring is therefore the foundation of most warning systems"
+                },
+                "keywords": [
+                  "foundation"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q21",
+                "number": 21,
+                "prompt": "Magma rises through cracks in the ___.",
+                "answers": [
+                  "crust"
+                ],
+                "explanation": "Đoạn B: magma dâng lên qua các vết nứt trong vỏ Trái Đất.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 523,
+                  "end": 556,
+                  "text": "rises through cracks in the crust"
+                },
+                "keywords": [
+                  "cracks"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q22",
+                "number": 22,
+                "prompt": "Changes in the shape of the ground can be detected by satellite ___.",
+                "answers": [
+                  "radar"
+                ],
+                "explanation": "Đoạn C: thay đổi nhỏ của sườn núi được phát hiện bằng radar vệ tinh.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1060,
+                  "end": 1087,
+                  "text": "detected by satellite radar"
+                },
+                "keywords": [
+                  "satellite"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q23",
+                "number": 23,
+                "prompt": "A rise in ___ compared with carbon dioxide may show that fresh magma is near.",
+                "answers": [
+                  "sulphur dioxide"
+                ],
+                "explanation": "Đoạn C: tỉ lệ lưu huỳnh đioxit tăng cho thấy magma mới ở gần.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1197,
+                  "end": 1269,
+                  "text": "A rise in the proportion of sulphur dioxide compared with carbon dioxide"
+                },
+                "keywords": [
+                  "gas"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q24",
+                "number": 24,
+                "prompt": "A false warning can damage ___.",
+                "answers": [
+                  "trust"
+                ],
+                "explanation": "Đoạn D: cảnh báo sai làm mất lòng tin của người dân.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1656,
+                  "end": 1672,
+                  "text": "trust is damaged"
+                },
+                "keywords": [
+                  "false"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q25",
+                "number": 25,
+                "prompt": "Drones collect gas samples and ___ images.",
+                "answers": [
+                  "thermal"
+                ],
+                "explanation": "Đoạn E: máy bay không người lái thu mẫu khí và ảnh nhiệt.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 1995,
+                  "end": 2025,
+                  "text": "gas samples and thermal images"
+                },
+                "keywords": [
+                  "drones"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q26",
+                "number": 26,
+                "prompt": "Fibre-optic cables can act as thousands of tiny ___.",
+                "answers": [
+                  "sensors"
+                ],
+                "explanation": "Đoạn E: cáp quang có thể biến thành hàng nghìn cảm biến nhỏ.",
+                "evidenceSpan": {
+                  "sectionIndex": 1,
+                  "start": 2255,
+                  "end": 2280,
+                  "text": "thousands of tiny sensors"
+                },
+                "keywords": [
+                  "fibre-optic"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": 3,
+        "title": "The hidden fragility of global supply chains",
+        "topic": "Kinh tế & Thương mại",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "A modern smartphone contains parts from dozens of countries, and a single delay at one factory can halt production on another continent. Such arrangements, known as global supply chains, developed rapidly from the 1980s as falling transport costs and the removal of trade barriers made it cheaper to produce each component wherever it could be made best. The result was a long period of low prices for consumers and rising profits for firms, and for several decades few managers had reason to question the system."
+          },
+          {
+            "label": "B",
+            "text": "The dominant management philosophy of this period was just-in-time production, in which companies hold very small stocks of materials and order parts only when they are needed. This approach reduces storage costs and the risk of being left with unsold goods. Its weakness is that it leaves little margin for error: when a port closes, a factory floods or a pandemic stops workers from travelling, shortages appear within days. The disruptions of the early 2020s, when shipping containers were stranded far from where they were needed, demonstrated this vividly."
+          },
+          {
+            "label": "C",
+            "text": "Economists describe the underlying problem as a trade-off between efficiency and resilience. An efficient chain is lean, with no spare capacity; a resilient chain keeps extra stock, extra suppliers and extra routes, all of which cost money in normal times. Since the benefits of resilience appear only when something goes wrong, individual firms have tended to underinvest in it. Each company hopes that a crisis will strike its rivals rather than itself, and few customers are willing to pay a higher price for protection against events that may never occur."
+          },
+          {
+            "label": "D",
+            "text": "A further difficulty is that firms often know little about their suppliers' own suppliers. A manufacturer may have contracts with ten companies it trusts, yet discover during a crisis that eight of them depend on a single small factory for one key component. Such hidden concentrations of risk are hard to detect because relationships beyond the first tier are rarely recorded. Some companies have begun to employ software that maps supplier networks using shipping and customs data, but the information remains incomplete."
+          },
+          {
+            "label": "E",
+            "text": "Responses to these weaknesses vary. Some firms are moving production closer to their main markets, a strategy known as reshoring or nearshoring, while others are simply adding more suppliers in different regions. Governments have joined in, offering subsidies for domestic production of items regarded as strategically important, such as medical supplies and semiconductors. Critics warn that such policies could raise prices, provoke retaliation from trading partners and, paradoxically, create new concentrations of risk if they encourage the building of too few large factories."
+          },
+          {
+            "label": "F",
+            "text": "It is unlikely, in the view of most analysts, that global supply chains will simply be reversed. The advantages of specialisation are too large, and no country can produce everything efficiently. The more probable outcome is a gradual rebalancing, in which firms accept somewhat higher costs in exchange for greater flexibility, and in which information about supplier networks becomes an asset as valuable as the products themselves."
+          }
+        ],
+        "questionFrom": 27,
+        "questionTo": 40,
+        "groups": [
+          {
+            "id": "ielts-r-b6-g7",
+            "sortOrder": 7,
+            "type": "yes_no_not_given",
+            "instructions": "Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.",
+            "options": [
+              {
+                "key": "Y",
+                "text": "Yes"
+              },
+              {
+                "key": "N",
+                "text": "No"
+              },
+              {
+                "key": "NG",
+                "text": "Not Given"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b6-q27",
+                "number": 27,
+                "prompt": "Global supply chains grew partly because moving goods became cheaper.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn A: chi phí vận tải giảm và rào cản thương mại được bỏ giúp chuỗi cung ứng phát triển.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 223,
+                  "end": 307,
+                  "text": "falling transport costs and the removal of trade barriers made it cheaper to produce"
+                },
+                "keywords": [
+                  "transport"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "moving goods became cheaper",
+                    "passage": "falling transport costs"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q28",
+                "number": 28,
+                "prompt": "Just-in-time production removes all the risks that a company faces.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn B: phương pháp này giảm một số rủi ro nhưng để lại rất ít khoảng an toàn khi có sự cố.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 795,
+                  "end": 828,
+                  "text": "it leaves little margin for error"
+                },
+                "keywords": [
+                  "risk"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q29",
+                "number": 29,
+                "prompt": "Firms have generally spent too little on resilience.",
+                "answers": [
+                  "Y"
+                ],
+                "explanation": "Đoạn C: các công ty có xu hướng đầu tư chưa đủ cho khả năng chống chịu.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1407,
+                  "end": 1456,
+                  "text": "individual firms have tended to underinvest in it"
+                },
+                "keywords": [
+                  "resilience"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "spent too little",
+                    "passage": "underinvest"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q30",
+                "number": 30,
+                "prompt": "Customers are generally willing to pay more for protection against rare events.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn C: rất ít khách hàng chịu trả giá cao hơn để phòng sự kiện hiếm.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1538,
+                  "end": 1585,
+                  "text": "few customers are willing to pay a higher price"
+                },
+                "keywords": [
+                  "customers"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q31",
+                "number": 31,
+                "prompt": "Companies that use supplier-mapping software have avoided shortages.",
+                "answers": [
+                  "NG"
+                ],
+                "explanation": "Đoạn D chỉ nói một số công ty bắt đầu dùng phần mềm; không nói họ tránh được thiếu hụt.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2017,
+                  "end": 2089,
+                  "text": "Some companies have begun to employ software that maps supplier networks"
+                },
+                "keywords": [
+                  "software"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q32",
+                "number": 32,
+                "prompt": "Global supply chains are likely to be largely reversed.",
+                "answers": [
+                  "N"
+                ],
+                "explanation": "Đoạn F: đa số nhà phân tích cho rằng chuỗi cung ứng toàn cầu khó bị đảo ngược.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2747,
+                  "end": 2842,
+                  "text": "It is unlikely, in the view of most analysts, that global supply chains will simply be reversed"
+                },
+                "keywords": [
+                  "reversed"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g8",
+            "sortOrder": 8,
+            "type": "matching_information",
+            "instructions": "Which paragraph contains the following information? Write the correct letter, A–F. You may use any letter more than once.",
+            "options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "questions": [
+              {
+                "id": "ielts-r-b6-q33",
+                "number": 33,
+                "prompt": "an example of a problem in one place stopping work elsewhere",
+                "answers": [
+                  "A"
+                ],
+                "explanation": "Đoạn A: một sự chậm trễ ở một nhà máy làm dừng sản xuất ở châu lục khác.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 65,
+                  "end": 135,
+                  "text": "a single delay at one factory can halt production on another continent"
+                },
+                "keywords": [
+                  "delay"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "stopping work elsewhere",
+                    "passage": "halt production on another continent"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q34",
+                "number": 34,
+                "prompt": "a risk that firms fail to see because relationships are not recorded",
+                "answers": [
+                  "D"
+                ],
+                "explanation": "Đoạn D: rủi ro tập trung bị che giấu vì các mối quan hệ ngoài nhà cung cấp cấp một ít được ghi lại.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1960,
+                  "end": 2015,
+                  "text": "relationships beyond the first tier are rarely recorded"
+                },
+                "keywords": [
+                  "recorded"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q35",
+                "number": 35,
+                "prompt": "a reason why a company may not pay for extra protection",
+                "answers": [
+                  "C"
+                ],
+                "explanation": "Đoạn C: mỗi công ty hy vọng khủng hoảng sẽ ảnh hưởng đối thủ chứ không phải mình.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1458,
+                  "end": 1532,
+                  "text": "Each company hopes that a crisis will strike its rivals rather than itself"
+                },
+                "keywords": [
+                  "rivals"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q36",
+                "number": 36,
+                "prompt": "a forecast about the likely long-term outcome",
+                "answers": [
+                  "F"
+                ],
+                "explanation": "Đoạn F: kết quả khả dĩ hơn là sự tái cân bằng dần dần.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2943,
+                  "end": 2993,
+                  "text": "The more probable outcome is a gradual rebalancing"
+                },
+                "keywords": [
+                  "outcome"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ielts-r-b6-g9",
+            "sortOrder": 9,
+            "type": "multiple_choice",
+            "instructions": "Choose the correct letter, A, B or C.",
+            "questions": [
+              {
+                "id": "ielts-r-b6-q37",
+                "number": 37,
+                "prompt": "What weakness of just-in-time production does the writer identify?",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It makes storage very expensive."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It leaves little room for mistakes."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It relies on slow ships."
+                  }
+                ],
+                "explanation": "Đoạn B: điểm yếu là gần như không có biên độ cho sai sót.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 798,
+                  "end": 828,
+                  "text": "leaves little margin for error"
+                },
+                "keywords": [
+                  "weakness"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q38",
+                "number": 38,
+                "prompt": "What does the writer say about a resilient supply chain?",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "It involves costs even when nothing goes wrong."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is cheaper than an efficient chain."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It needs fewer suppliers."
+                  }
+                ],
+                "explanation": "Đoạn C: chuỗi chống chịu tốn tiền cả khi thời bình.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1294,
+                  "end": 1333,
+                  "text": "all of which cost money in normal times"
+                },
+                "keywords": [
+                  "resilient"
+                ],
+                "paraphrasePairs": [
+                  {
+                    "question": "even when nothing goes wrong",
+                    "passage": "in normal times"
+                  }
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q39",
+                "number": 39,
+                "prompt": "The example of the manufacturer with ten suppliers shows that",
+                "answers": [
+                  "A"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "risk may be concentrated in an unexpected place."
+                  },
+                  {
+                    "key": "B",
+                    "text": "firms deliberately hide information."
+                  },
+                  {
+                    "key": "C",
+                    "text": "ten suppliers are too few."
+                  }
+                ],
+                "explanation": "Đoạn D: tám trong mười nhà cung cấp phụ thuộc vào một nhà máy nhỏ duy nhất.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 1828,
+                  "end": 1896,
+                  "text": "eight of them depend on a single small factory for one key component"
+                },
+                "keywords": [
+                  "suppliers"
+                ]
+              },
+              {
+                "id": "ielts-r-b6-q40",
+                "number": 40,
+                "prompt": "According to critics, government subsidies might",
+                "answers": [
+                  "B"
+                ],
+                "choices": [
+                  {
+                    "key": "A",
+                    "text": "lower prices."
+                  },
+                  {
+                    "key": "B",
+                    "text": "provoke retaliation from trading partners."
+                  },
+                  {
+                    "key": "C",
+                    "text": "reduce the number of medical supplies."
+                  }
+                ],
+                "explanation": "Đoạn E: người phê bình cảnh báo trợ cấp có thể gây trả đũa từ đối tác thương mại.",
+                "evidenceSpan": {
+                  "sectionIndex": 2,
+                  "start": 2591,
+                  "end": 2632,
+                  "text": "provoke retaliation from trading partners"
+                },
+                "keywords": [
+                  "critics"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
