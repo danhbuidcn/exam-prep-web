@@ -20,7 +20,7 @@ Owner xem PROD 2026-12-07 (bài nhóm từ `/ielts/vocab/group/a2-family-wedding
 - Không sửa điều hướng, Luyện tập, Từ vựng (danh sách/Gốc từ), Nói ngay, Gia sư AI (Q36b đang làm); không sửa đề thi (Q37).
 
 ### Plan
-- [ ] Mockup + spec cho màn học chung (nối, nghe gõ, sai → thử lại, thanh audio có tốc độ) + ảnh.
+- [x] Mockup + spec cho màn học chung (nối, nghe gõ, sai → thử lại, thanh audio có tốc độ) + ảnh. → [lesson-screens.md](../docs/specs/design/lesson-screens.md), mockup bước Nghe và gõ (tốc độ, Ctrl, Thử lại) + 14 ảnh.
 - [ ] Component audio chung (Ctrl, tốc độ) + nhập lại khi sai, dùng ở mọi bài gõ/nghe; test.
 - [ ] Bố cục màn học (bỏ toast trùng, căn đều, bớt trống, bài nối thẳng hàng) + giữ trạng thái qua reload; e2e (reload ở bước 5).
 - [ ] Toàn bộ test + quét 4 cỡ × sáng/tối; ghi Kết quả; deploy PROD.

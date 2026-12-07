@@ -943,12 +943,24 @@
     return { ok: ans, html: '<section class="card s3v-qc"><div class="s3v-qh"><span class="chip">' + E(lab) + '</span></div><p class="s3v-qt">' + q + '</p><div class="opts s3v-opts" role="group">' + opts + '</div>' +
       (ans ? fbBox(ch === ex.answer, E(ex.why_vi)) + (k === 'fill' || k === 'recall' ? realMini(win) : '') : '') + '</section>' };
   }
+  // Nghe và gõ: nút Nghe + tốc độ (nhớ lựa chọn) + gợi ý Ctrl; sai thì ô vẫn sửa được, "Thử lại"; đáp án chỉ lộ sau 2 lần sai
+  var SPEEDS = ['0.5', '0.75', '1', '1.25'];
+  function rate() { try { return localStorage.getItem('ep-audio-rate') || '1'; } catch (e) { return '1'; } }
+  function speedChips() {
+    var cur = rate();
+    return '<div class="s3v-speed" role="group" aria-label="Tốc độ nói">' + SPEEDS.map(function (v) {
+      return '<button type="button" class="s3v-sp-chip" data-act="s3v:rate" data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + v + '×</button>';
+    }).join('') + '</div>';
+  }
   function rListen(A, g, st) {
-    var ex = g.exercises.listen, t = st.t.listen, ans = !!t;
+    var ex = g.exercises.listen, t = st.t.listen, tries = t ? t.n || 0 : 0, right = !!(t && t.ok), open = right || tries >= 2, ans = right || open;
+    var fb = right ? fbBox(true, 'Câu nghe: <i>' + E(ex.say) + '</i><br>Đáp án: <b>' + E(ex.answer) + '</b>') + realMini(winnerId(g, ex.answer))
+      : open ? fbBox(false, 'Câu nghe: <i>' + E(ex.say) + '</i><br>Đáp án: <b>' + E(ex.answer) + '</b>') + realMini(winnerId(g, ex.answer))
+      : tries ? fbBox(false, 'Chưa đúng. Nghe lại và sửa ô bên trên (gợi ý: ' + E(ex.answer.charAt(0)) + '… ' + ex.answer.length + ' chữ).') : '';
+    var btn = ans ? '' : EP.ui.btn(tries ? 'Thử lại' : 'Kiểm tra', { kind: 'pri', act: 's3v:gcheck', data: { slug: g.slug } });
     return { ok: ans, html: '<section class="card s3v-qc"><div class="s3v-qh"><span class="chip">Nghe và gõ từ</span></div><p class="hint">' + E(ex.hint_vi) + '</p>' +
-      '<button type="button" class="btn out" data-act="s3v:rsay" data-t="' + E(ex.say) + '">' + IC('volume', 16) + '<span>Phát câu</span></button>' +
-      '<label class="fld" for="f-ans">Từ bạn nghe được<input class="inp" id="f-ans" name="ans" type="text" autocomplete="off" value="' + E(t ? t.v : '') + '"' + (ans ? ' disabled' : '') + '></label>' +
-      (ans ? fbBox(t.ok, 'Câu nghe: <i>' + E(ex.say) + '</i><br>Đáp án: <b>' + E(ex.answer) + '</b>') + realMini(winnerId(g, ex.answer)) : EP.ui.btn('Kiểm tra', { kind: 'pri', act: 's3v:gcheck', data: { slug: g.slug } })) + '</section>' };
+      '<div class="s3v-audio"><button type="button" class="btn out" data-act="s3v:rsay" data-t="' + E(ex.say) + '">' + IC('volume', 16) + '<span>Nghe</span></button>' + speedChips() + '<span class="hint">Ctrl: nghe lại</span></div>' +
+      '<label class="fld" for="f-ans">Từ bạn nghe được<input class="inp" id="f-ans" name="ans" type="text" autocomplete="off" value="' + E(t ? t.v : '') + '"' + (ans ? ' disabled' : '') + '></label>' + fb + btn + '</section>' };
   }
   function rSession(q, A, slug) {
     var g = R.by[slug]; if (!g) return null;
@@ -1183,11 +1195,12 @@
     if (a === 'go') return A.go(d.p);
     if (a === 'gpick') { var gs = gst(A, d.slug); if (gs.a[d.k] == null) { gs.a[d.k] = +d.j; gsave(A, d.slug, gs); } return again(); }
     if (a === 'gtrans') { var gt = gst(A, d.slug); gt.vi = !gt.vi; gsave(A, d.slug, gt); return A.render(); }
-    if (a === 'gcheck') { var inp0 = A.$('#f-ans', A.frame), v0 = inp0 ? inp0.value.trim() : ''; if (!v0) return A.toast('Hãy gõ từ bạn nghe được', null, 'err'); var g0 = R.by[d.slug], gs0 = gst(A, d.slug); gs0.t.listen = { v: v0, ok: v0.toLowerCase() === g0.exercises.listen.answer.toLowerCase() }; gsave(A, d.slug, gs0); return again(); }
+    if (a === 'gcheck') { var inp0 = A.$('#f-ans', A.frame), v0 = inp0 ? inp0.value.trim() : ''; if (!v0) return A.toast('Hãy gõ từ bạn nghe được', null, 'err'); var g0 = R.by[d.slug], gs0 = gst(A, d.slug), n0 = ((gs0.t.listen || {}).n || 0) + 1; gs0.t.listen = { v: v0, n: n0, ok: v0.toLowerCase() === g0.exercises.listen.answer.toLowerCase() }; gsave(A, d.slug, gs0); return again(); }
     if (a === 'gfinish') { gFinish(A, d.slug); return A.go(rUrl(d.slug, 'done', null, q)); }
     if (a === 'rrpick') { var st1 = revSession(A), i1 = +q.i || 0, it1 = st1.items[i1]; if (st1.ans[i1] == null) { st1.ans[i1] = +d.j; revSave(A, st1); A.engine.srs.schedule(it1.id, +d.j === it1.a); } return again(); }
     if (a === 'rfin') return revFinish(A, q);
-    if (a === 'rsay') { try { var sy = window.speechSynthesis; if (sy) { sy.cancel(); var ut = new SpeechSynthesisUtterance(d.t); ut.lang = d.v === 'US' ? 'en-US' : 'en-GB'; ut.rate = 0.9; sy.speak(ut); return; } } catch (e0) { /* bỏ qua */ } return A.toast('Đang phát', d.t); }
+    if (a === 'rate') { try { localStorage.setItem('ep-audio-rate', d.v); } catch (e1) { /* bỏ qua */ } return again(); }
+    if (a === 'rsay') { try { var sy = window.speechSynthesis; if (sy) { sy.cancel(); var ut = new SpeechSynthesisUtterance(d.t); ut.lang = d.v === 'US' ? 'en-US' : 'en-GB'; ut.rate = +rate(); sy.speak(ut); return; } } catch (e0) { /* bỏ qua */ } return A.toast('Đang phát', d.t); }
     if (a === 'tab') return A.go(url('/ielts/vocab', { tab: d.v === 'groups' ? '' : d.v }, {}));
     if (a === 'type') { ui.typ = d.v; return A.render(); }
     if (a === 'src') { ui.src = d.v; return A.render(); }

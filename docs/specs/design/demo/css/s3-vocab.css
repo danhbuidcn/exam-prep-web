@@ -343,3 +343,8 @@ a.s3v-fi:hover { background:color-mix(in srgb,var(--primary) 12%,transparent); }
 
 /* Điện thoại: vùng bấm ≥ 44px */
 @container app (max-width:767px) { .s3v-gt { display:inline-flex; align-items:center; min-height:44px; } }
+
+.s3v-audio { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.s3v-speed { display:flex; gap:4px; }
+.s3v-sp-chip { min-height:44px; min-width:44px; padding:0 10px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--fg); font-weight:600; cursor:pointer; }
+.s3v-sp-chip[aria-pressed="true"] { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 12%,transparent); }
