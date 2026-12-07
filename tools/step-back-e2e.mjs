@@ -1,5 +1,5 @@
 // Browser test for Q30b (step-back navigation) on the word-group session against a running app (web on $BASE + local Supabase).
-// Creates a throwaway user. Checks: Next shows the undo toast; toast Back, header Back, Alt+← and the progress segments go back;
+// Creates a throwaway user. Checks: no step toast; header Back, Alt+← and the progress segments go back; a reload keeps the step and the answers;
 // going forward again keeps the position; an answered step shows read-only after back/forward; the header never overflows at 390px.
 // Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. Exit code 1 on any failed check.
 // Usage: node tools/step-back-e2e.mjs [--base http://localhost:3002] [--out docs/reviews/2026-11-29-step-back] [--no-shots]
@@ -56,15 +56,13 @@ try {
     const pos = async () => Number((await counter.textContent()).split("/")[0]);
     await counter.waitFor({ timeout: 60000 });
     const nextBtn = () => page.locator("div[data-testid^='group-step-'] button.font-bold").last();
-    const toast = page.getByRole("status").filter({ hasText: /\d/ }).filter({ has: page.getByRole("button", { name: "Quay lại" }) });
 
     ok((await pos()) === 1 && await page.locator("header").getByRole("button", { name: "Quay lại" }).isDisabled(), `[${name}] Back is disabled on the first step`);
     for (let i = 0; i < 3; i++) await nextBtn().click();
     ok((await pos()) === 4, `[${name}] 3 × Next → step 4`);
-    ok((await toast.count()) === 1, `[${name}] undo toast shown after moving forward`);
-    if (shots && name === "mobile") await page.screenshot({ path: path.join(outDir, "toast-390.png") });
-    await toast.getByRole("button", { name: "Quay lại" }).click();
-    ok((await pos()) === 3, `[${name}] toast Back → step 3`);
+    ok((await page.getByText(/Đã sang bước/).count()) === 0, `[${name}] no "moved to step" toast`);
+    await page.keyboard.press("Alt+ArrowLeft");
+    ok((await pos()) === 3, `[${name}] Alt+← → step 3`);
     await page.keyboard.press("Alt+ArrowLeft");
     ok((await pos()) === 2, `[${name}] Alt+← → step 2`);
     await page.locator("header").getByRole("button", { name: "Quay lại" }).click();
@@ -80,26 +78,33 @@ try {
       for (let guard = 0; guard < 30 && (await page.locator("[data-testid='group-step-match']").count()) === 0; guard++) await nextBtn().click();
       const match = page.locator("[data-testid='group-step-match']");
       ok((await match.count()) === 1, "[desktop] reached the match step");
-      const lists = match.locator("ul");
-      const words = lists.nth(0).locator("button");
-      const defs = lists.nth(1).locator("button");
-      for (let w = 0; w < (await words.count()); w++) {
-        await words.nth(w).click();
-        for (let d = 0; d < (await defs.count()); d++) {
-          if (await words.nth(w).isDisabled()) break;
-          if (await defs.nth(d).isEnabled()) await defs.nth(d).click();
-        }
+      // each row = word + meaning; a matched pair moves to the top, so always take the first open word
+      const openWords = match.locator("li > button:first-child:not([disabled])");
+      const openDefs = match.locator("li > button:last-child:not([disabled])");
+      for (let guard = 0; guard < 40 && (await openWords.count()) > 0; guard++) {
+        const left = await openWords.count();
+        await openWords.first().click();
+        for (let d = 0; d < (await openDefs.count()) && (await openWords.count()) === left; d++) await openDefs.nth(d).click();
       }
+      const rows = await match.locator("li").evaluateAll((items) => items.map((li) => li.querySelectorAll("button")[0].getBoundingClientRect().top === li.querySelectorAll("button")[1].getBoundingClientRect().top && li.querySelectorAll("button")[0].getBoundingClientRect().height === li.querySelectorAll("button")[1].getBoundingClientRect().height));
+      ok(rows.length > 0 && rows.every(Boolean), "[desktop] both cells of every row share the same top and height");
       ok(await match.locator("button.font-bold").isEnabled(), "[desktop] match solved, Next enabled");
       await page.keyboard.press("Alt+ArrowLeft");
       ok((await page.locator("[data-testid='group-step-match']").count()) === 0, "[desktop] back leaves the match step");
       const before = await pos();
       await nextBtn().click();
       ok((await pos()) === before + 1, "[desktop] forward again reaches the match step");
-      const wordsAfter = page.locator("[data-testid='group-step-match'] ul").nth(0).locator("button");
-      let allDisabled = true;
-      for (let w = 0; w < (await wordsAfter.count()); w++) allDisabled &&= await wordsAfter.nth(w).isDisabled();
+      const allDisabled = (await page.locator("[data-testid='group-step-match'] li > button:not([disabled])").count()) === 0;
       ok(allDisabled, "[desktop] the solved match step still shows its answers (read-only)");
+      // reload: same step, answers still there, Back still works
+      const stepNow = await pos();
+      await page.reload();
+      await counter.waitFor({ timeout: 60000 });
+      for (let wait = 0; wait < 50 && (await pos()) !== stepNow; wait++) await page.waitForTimeout(100); // the saved place is applied right after load
+      ok((await pos()) === stepNow, `[desktop] reload keeps step ${stepNow}`);
+      ok((await page.locator("[data-testid='group-step-match'] li > button:not([disabled])").count()) === 0 && (await page.locator("[data-testid='group-step-match'] button.font-bold").isEnabled()), "[desktop] reload keeps the solved match");
+      await page.keyboard.press("Alt+ArrowLeft");
+      ok((await pos()) === stepNow - 1, "[desktop] Back works after a reload");
       if (shots) await page.screenshot({ path: path.join(outDir, "review-1440.png") });
     }
     if (name === "desktop") {

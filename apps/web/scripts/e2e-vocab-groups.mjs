@@ -118,8 +118,13 @@ try {
         ok(await visible(page.getByText("Đúng rồi")), `${kind}: right answer accepted`);
         await next.click();
       } else if (kind === "listen") {
-        await page.getByLabel("Gõ từ bạn nghe được").fill(ex.listen.answer);
+        // a wrong answer stays editable: hint first, no answer yet, "Thử lại" checks again
+        await page.getByLabel("Gõ từ bạn nghe được").fill("zzzz");
         await page.getByRole("button", { name: "Kiểm tra" }).click();
+        ok(await visible(page.getByText(/Gợi ý: bắt đầu bằng/)), "listen: first wrong answer gives a hint");
+        ok((await page.getByText(/Đáp án:/).count()) === 0 && (await page.getByLabel("Gõ từ bạn nghe được").isEditable()), "listen: answer hidden, box still editable");
+        await page.getByLabel("Gõ từ bạn nghe được").fill(ex.listen.answer);
+        await page.getByRole("button", { name: "Thử lại" }).click();
         ok(await visible(page.getByText("Đúng rồi")), "listen: typed answer accepted");
         await next.click();
       } else if (kind === "write") {

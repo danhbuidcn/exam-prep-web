@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { buildGrammarCards } from "@exam-prep/core/src/study/grammar-cards";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { SavedScope, lessonScope } from "@/components/take/saved-state";
 import { Segmented } from "@/components/ui/segmented";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ import { MdBlocks, parseLesson } from "./lesson-markdown";
 import { BackLink, PageHead, card, type Lang, type Lesson } from "./shared";
 
 /** Lesson page body: title + VI | EN switch (saved per learner), focus, sections A/B/C…, high-band examples. */
-export function LessonView({ lesson, locale, back, children }: { lesson: Lesson; locale: Locale; back: { href: string; label: string }; children: React.ReactNode }) {
+export function LessonView({ lesson, locale, back, userId, children }: { lesson: Lesson; locale: Locale; back: { href: string; label: string }; userId: string; children: React.ReactNode }) {
   const tr = (key: string) => t(locale, key);
   const [lang, setLang] = useState<Lang>(lesson.explainLang === "en" ? "en" : "vi");
   const text = (lang === "en" ? lesson.content_en : lesson.content_vi) ?? lesson.content_vi ?? lesson.content_en ?? "";
@@ -39,7 +40,7 @@ export function LessonView({ lesson, locale, back, children }: { lesson: Lesson;
         ) : undefined}
       />
       <div className="-mt-2"><BackLink href={back.href} label={back.label} /></div>
-      {asCards && <LessonCards cards={cards} locale={locale}>{children}</LessonCards>}
+      {asCards && <SavedScope scope={lessonScope(userId, "grammar", lesson.id)}><LessonCards cards={cards} locale={locale}>{children}</LessonCards></SavedScope>}
       {!asCards && lesson.focus && (
         <p className="rounded-xl bg-primary/8 px-4 py-3 text-[15px]">
           <b>{tr("grammar.focus")}</b> {lesson.focus}

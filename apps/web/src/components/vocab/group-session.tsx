@@ -8,6 +8,7 @@ import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { AudioBar } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
+import { clearSaved, lessonScope, SavedScope, useSavedScope, useSavedState } from "@/components/take/saved-state";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { Button } from "@/components/ui/button";
 import { EditDialog } from "@/components/ui/edit-dialog";
@@ -42,16 +43,27 @@ export function buildSteps(group: Pick<GroupDetail, "words" | "contrast" | "exer
 
 const normalize = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
 
-export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; locale: Locale; roadNode: string | null }) {
+/** One word-group lesson. Place and answers are kept in this browser across a reload until the lesson is finished. */
+export function GroupSession({ group, locale, roadNode, userId }: { group: GroupDetail; locale: Locale; roadNode: string | null; userId: string }) {
+  return (
+    <SavedScope scope={lessonScope(userId, "group", group.slug)}>
+      <GroupLesson group={group} locale={locale} roadNode={roadNode} />
+    </SavedScope>
+  );
+}
+
+const isBooleanRecord = (saved: unknown): saved is Record<string, boolean> => typeof saved === "object" && saved !== null && !Array.isArray(saved);
+
+function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: Locale; roadNode: string | null }) {
   const tr = (key: string) => t(locale, key);
   const steps = useMemo(() => buildSteps(group), [group]);
   const nav = useStepNav(steps.length);
   const { index, max } = nav;
-  const [results, setResults] = useState<Record<string, boolean>>({});
+  const [results, setResults] = useSavedState<Record<string, boolean>>("results", {}, isBooleanRecord);
   const practiceIds = steps.filter((s) => PRACTICE.includes(s.kind)).map((s) => s.id);
   const firstTryCorrect = practiceIds.filter((id) => results[id]).length;
 
-  const record = useCallback((id: string, correct: boolean) => setResults((r) => (id in r ? r : { ...r, [id]: correct })), []);
+  const record = useCallback((id: string, correct: boolean) => setResults((r) => (id in r ? r : { ...r, [id]: correct })), [setResults]);
   const next = nav.next;
   const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grp.s.exit"), href: "/ielts/vocab" };
 
@@ -93,7 +105,7 @@ export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; 
         );
         break;
       case "match":
-        body = <MatchStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        body = <MatchStep key={step.id} id={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
         break;
       case "fill":
       case "coll":
@@ -101,14 +113,14 @@ export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; 
       case "recall": {
         const mcq = group.exercises[step.kind]!;
         const title = step.kind === "form" ? ((mcq as { kindVi?: string }).kindVi || tr("grp.s.form")) : tr(`grp.s.${step.kind}`);
-        body = <McqStep key={step.id} title={title} mcq={mcq} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        body = <McqStep key={step.id} id={step.id} title={title} mcq={mcq} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
         break;
       }
       case "listen":
-        body = <ListenStep key={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
+        body = <ListenStep key={step.id} id={step.id} group={group} locale={locale} onResult={(ok) => record(step.id, ok)} onNext={next} />;
         break;
       case "write":
-        body = <WriteStep key={step.id} group={group} locale={locale} onNext={next} />;
+        body = <WriteStep key={step.id} id={step.id} group={group} locale={locale} onNext={next} />;
         break;
       case "done":
         body = <DoneStep group={group} locale={locale} roadNode={roadNode} firstTryCorrect={firstTryCorrect} questions={practiceIds.length} />;
@@ -145,8 +157,8 @@ export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; 
         </button>
         <span className="text-sm tabular-nums text-muted-foreground">{index + 1}/{steps.length}</span>
       </TakeHeader>
-      <main className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-        <div className="w-full max-w-[720px]">
+      <main className={cn("flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8 min-[1440px]:pt-14", !nav.ready && "invisible")}>
+        <div className="w-full max-w-[720px] min-[1440px]:max-w-[920px]">
           {steps.slice(0, max + 1).map((s, i) => (
             <div key={s.id} hidden={i !== index} data-testid={i === index ? `group-step-${s.kind}` : undefined}>
               {renderStep(s)}
@@ -257,8 +269,8 @@ function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: string; answ
   );
 }
 
-function McqStep({ title, mcq, locale, onResult, onNext }: { title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
-  const [picked, setPicked] = useState<number | null>(null);
+function McqStep({ id, title, mcq, locale, onResult, onNext }: { id: string; title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+  const [picked, setPicked] = useSavedState<number | null>(`pick:${id}`, null, (saved): saved is number => Number.isInteger(saved));
   const answered = picked !== null;
   const pick = (i: number) => {
     if (answered) return;
@@ -293,15 +305,18 @@ function McqStep({ title, mcq, locale, onResult, onNext }: { title: string; mcq:
   );
 }
 
-function MatchStep({ group, locale, onResult, onNext }: { group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+/** Pairs: the matched ones move to the top, each pair on one numbered row; the rest wait below in their order. Every row is as tall as its taller cell. */
+function MatchStep({ id, group, locale, onResult, onNext }: { id: string; group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
   const { words, definitions, match } = group.match;
   const [selected, setSelected] = useState<number | null>(null);
-  const [matched, setMatched] = useState<Set<number>>(new Set());
+  const [matched, setMatched] = useSavedState<number[]>(`${id}:matched`, [], (saved): saved is number[] => Array.isArray(saved) && saved.every((w) => Number.isInteger(w) && w >= 0 && w < words.length));
   const [wrong, setWrong] = useState<number | null>(null);
-  const [mistake, setMistake] = useState(false);
-  const complete = matched.size === words.length;
-  const usedDefs = new Set([...matched].map((w) => match[w]));
+  const [mistake, setMistake] = useSavedState(`${id}:mistake`, false, (saved): saved is boolean => typeof saved === "boolean");
+  const complete = matched.length === words.length;
+  const usedDefs = new Set(matched.map((w) => match[w]));
+  const leftRows = [...matched, ...words.map((_, i) => i).filter((i) => !matched.includes(i))];
+  const rightRows = [...matched.map((w) => match[w]), ...definitions.map((_, i) => i).filter((i) => !usedDefs.has(i))];
 
   useEffect(() => {
     if (complete) onResult(!mistake);
@@ -310,7 +325,7 @@ function MatchStep({ group, locale, onResult, onNext }: { group: GroupDetail; lo
   const pickDefinition = (d: number) => {
     if (selected === null || usedDefs.has(d)) return;
     if (match[selected] === d) {
-      setMatched((m) => new Set(m).add(selected));
+      setMatched([...matched, selected]);
       setSelected(null);
       setWrong(null);
     } else {
@@ -325,52 +340,51 @@ function MatchStep({ group, locale, onResult, onNext }: { group: GroupDetail; lo
         <h2 className="text-xl font-bold">{tr("grp.s.match")}</h2>
         <p className="text-sm text-muted-foreground">{tr("grp.s.matchHint")}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,180px)_1fr]">
-        <ul className="flex flex-col gap-2">
-          {words.map((w, i) => (
-            <li key={w}>
+      <ul className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:grid-cols-[minmax(0,180px)_1fr] sm:gap-3">
+        {leftRows.map((word, row) => {
+          const done = row < matched.length;
+          const definition = rightRows[row];
+          return (
+            <li key={word} className="contents">
               <button
                 type="button"
-                disabled={matched.has(i)}
-                aria-pressed={selected === i}
-                onClick={() => { setSelected(i); setWrong(null); }}
-                className={cn("min-h-11 w-full rounded-xl border px-3 py-2 text-left font-semibold", selected === i ? "border-primary bg-primary/10" : "bg-card hover:bg-muted", matched.has(i) && "border-success bg-success/12 opacity-80")}
+                disabled={done}
+                aria-pressed={selected === word}
+                onClick={() => { setSelected(word); setWrong(null); }}
+                className={cn("flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left font-semibold", selected === word ? "border-primary bg-primary/10" : "bg-card hover:bg-muted", done && "border-success bg-success/12")}
               >
-                {w}
+                {done && <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-xs text-white" aria-hidden>{row + 1}</span>}
+                <span className="min-w-0 break-words">{words[word]}</span>
               </button>
-            </li>
-          ))}
-        </ul>
-        <ul className="flex flex-col gap-2">
-          {definitions.map((d, i) => (
-            <li key={i}>
               <button
                 type="button"
-                disabled={usedDefs.has(i) || selected === null}
-                onClick={() => pickDefinition(i)}
-                className={cn("min-h-11 w-full rounded-xl border px-3 py-2 text-left text-sm", usedDefs.has(i) ? "border-success bg-success/12 opacity-80" : "bg-card hover:bg-muted", wrong === i && "border-destructive bg-destructive/10")}
+                disabled={done || selected === null}
+                onClick={() => pickDefinition(definition)}
+                className={cn("flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm", done ? "border-success bg-success/12" : "bg-card hover:bg-muted", wrong === definition && "border-destructive bg-destructive/10")}
               >
-                {d}
+                {done && <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-xs text-white" aria-hidden>{row + 1}</span>}
+                <span className="min-w-0 break-words">{definitions[definition]}</span>
               </button>
             </li>
-          ))}
-        </ul>
+          );
+        })}
+      </ul>
+      <div className="flex min-h-11 items-center justify-between gap-3">
+        <p role="status" className={cn("text-sm font-medium", complete ? "text-success" : "text-destructive")}>{complete ? tr("grp.s.matchDone") : wrong !== null ? tr("grp.s.matchWrong") : ""}</p>
+        <Button size="form" className="rounded-2xl font-bold" disabled={!complete} onClick={onNext} autoFocus>{tr("grp.s.next")}</Button>
       </div>
-      {wrong !== null && <p role="status" className="text-sm font-medium text-destructive">{tr("grp.s.matchWrong")}</p>}
-      {complete && <p role="status" className="text-sm font-medium text-success">{tr("grp.s.matchDone")}</p>}
-      <NextRow label={tr("grp.s.next")} onNext={onNext} disabled={!complete} />
     </section>
   );
 }
 
 const LISTEN_TRIES = 2;
 
-function ListenStep({ group, locale, onResult, onNext }: { group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+function ListenStep({ id, group, locale, onResult, onNext }: { id: string; group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
   const x = group.exercises.listen!;
-  const [typed, setTyped] = useState("");
-  const [tries, setTries] = useState(0);
-  const [ok, setOk] = useState<boolean | null>(null);
+  const [typed, setTyped] = useSavedState(`${id}:typed`, "", (saved): saved is string => typeof saved === "string");
+  const [tries, setTries] = useSavedState(`${id}:tries`, 0, (saved): saved is number => Number.isInteger(saved));
+  const [ok, setOk] = useSavedState<boolean | null>(`${id}:ok`, null, (saved): saved is boolean => typeof saved === "boolean");
   const finish = (right: boolean, firstTry: boolean) => {
     setOk(right);
     onResult(right && firstTry);
@@ -416,9 +430,9 @@ function ListenStep({ group, locale, onResult, onNext }: { group: GroupDetail; l
   );
 }
 
-function WriteStep({ group, locale, onNext }: { group: GroupDetail; locale: Locale; onNext: () => void }) {
+function WriteStep({ id, group, locale, onNext }: { id: string; group: GroupDetail; locale: Locale; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
-  const [sentence, setSentence] = useState("");
+  const [sentence, setSentence] = useSavedState(`${id}:sentence`, "", (saved): saved is string => typeof saved === "string");
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<GroupSentenceResult | null>(null);
   const check = async () => {
@@ -474,13 +488,14 @@ function DoneStep({ group, locale, roadNode, firstTryCorrect, questions }: { gro
   const [state, setState] = useState<"saving" | "done" | "failed">("saving");
   const [done, setDone] = useState<GroupDone | null>(null);
   const started = useRef(false);
+  const scope = useSavedScope();
 
   const save = useCallback(() => {
     setState("saving");
     s3Action<GroupDone>("POST", `/ielts/vocab/groups/${group.slug}/complete`, { firstTryCorrect, questions }, "/ielts/vocab")
-      .then((r) => { setDone(r); setState("done"); })
+      .then((r) => { setDone(r); setState("done"); clearSaved(scope); })
       .catch(() => setState("failed"));
-  }, [group.slug, firstTryCorrect, questions]);
+  }, [group.slug, firstTryCorrect, questions, scope]);
 
   useEffect(() => {
     if (started.current) return;

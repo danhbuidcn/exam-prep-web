@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect } from "react";
+import { useSavedState } from "./saved-state";
 
 /** Where the learner is in a multi-step flow. `max` = furthest step reached; steps up to it stay reviewable. */
 export type StepNavState = { index: number; max: number };
@@ -19,12 +20,19 @@ export function stepNavReducer(total: number, state: StepNavState, action: Actio
   }
 }
 
-/** Shared history for step-by-step flows: forward, back (button, Alt+←), jump to a reached step. */
+/**
+ * Shared history for step-by-step flows: forward, back (button, Alt+←), jump to a reached step.
+ * Inside a `SavedScope` the place is kept across a reload; `ready` turns true once it is restored.
+ */
 export function useStepNav(total: number, initial = 0) {
-  const [state, dispatch] = useReducer((s: StepNavState, a: Action) => stepNavReducer(total, s, a), { index: initial, max: initial });
-  const next = useCallback(() => dispatch({ type: "next" }), []);
-  const back = useCallback(() => dispatch({ type: "back" }), []);
-  const goTo = useCallback((index: number) => dispatch({ type: "goTo", index }), []);
+  const [state, setState, ready] = useSavedState<StepNavState>("nav", { index: initial, max: initial }, (saved): saved is StepNavState => {
+    const s = saved as Partial<StepNavState> | undefined;
+    return Number.isInteger(s?.index) && Number.isInteger(s?.max) && s!.index! >= 0 && s!.index! <= s!.max! && s!.max! < total;
+  });
+  const dispatch = useCallback((action: Action) => setState((current) => stepNavReducer(total, current, action)), [setState, total]);
+  const next = useCallback(() => dispatch({ type: "next" }), [dispatch]);
+  const back = useCallback(() => dispatch({ type: "back" }), [dispatch]);
+  const goTo = useCallback((index: number) => dispatch({ type: "goTo", index }), [dispatch]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -35,7 +43,7 @@ export function useStepNav(total: number, initial = 0) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [dispatch]);
 
-  return { ...state, next, back, goTo };
+  return { ...state, ready, next, back, goTo };
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
+import { clearSaved, useSavedScope, useSavedState } from "@/components/take/saved-state";
 import { Check, PartyPopper, TriangleAlert } from "lucide-react";
 import type { Card } from "@exam-prep/core/src/study/grammar-cards";
 import { fill } from "@/lib/format";
@@ -19,11 +20,16 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
     const text = t(locale, `grammar.cards.${key}`);
     return vars ? fill(text, vars) : text;
   };
-  const [at, setAt] = useState(0);
-  const [picked, setPicked] = useState<Record<number, number>>({});
-  const [said, setSaid] = useState("");
   const total = cards.length;
+  const scope = useSavedScope();
+  const [at, setAt] = useSavedState("at", 0, (saved): saved is number => Number.isInteger(saved) && (saved as number) >= 0 && (saved as number) <= total);
+  const [picked, setPicked] = useSavedState<Record<number, number>>("picked", {}, (saved): saved is Record<number, number> => typeof saved === "object" && saved !== null && !Array.isArray(saved));
+  const [said, setSaid] = useSavedState("said", "", (saved): saved is string => typeof saved === "string");
   const finished = at >= total;
+  // A finished lesson starts over next time.
+  useEffect(() => {
+    if (finished) clearSaved(scope);
+  }, [finished, scope]);
   const current = finished ? null : cards[at];
   const mustPick = current?.kind === "check" && picked[at] === undefined;
   const checks = cards.map((c, i) => [c, i] as const).filter(([c]) => c.kind === "check");
