@@ -154,7 +154,7 @@ export function mountS4(app: Hono<Env>) {
   app.post("/ielts/speaking/transcribe", async (c) => {
     const { audio, mimeType, durationMs } = await audioForm(c.req);
     if (!audio) throw new ApiError("validation_error", "audio is required");
-    if (durationMs > 46_000) throw new ApiError("validation_error", "At most 45 seconds");
+    if (durationMs > 125_000) throw new ApiError("validation_error", "At most 2 minutes");
     return c.json(await transcribeOnce(audio, mimeType, durationMs));
   });
 
