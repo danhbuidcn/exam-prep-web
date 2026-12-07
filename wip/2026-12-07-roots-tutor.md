@@ -1,6 +1,6 @@
 # Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e)
 
-Trạng thái: ⏳ trong hàng đợi (Q36e)
+Trạng thái: ✅ xong, đã deploy PROD (Q36e)
 
 ### Input
 Tách từ Q36b ([ui-ux-pass](2026-12-07-ui-ux-pass.md), mục 5 và 6), owner 2026-12-07:
@@ -17,10 +17,15 @@ Tách từ Q36b ([ui-ux-pass](2026-12-07-ui-ux-pass.md), mục 5 và 6), owner 2
 - Chạy song song với Q36b trong cùng thư mục: chỉ `git add` file của mình, không đụng sidebar/Tôi/Ngữ pháp/Nói ngay/Phát âm.
 
 ### Plan
-- [ ] Mockup + spec: tab Gốc từ, Hôm nay không có việc rỗng, Gia sư cột giữa + thu gọn/phóng to.
-- [ ] Code Từ vựng (Gốc từ, thẻ nhóm, Hôm nay) + test.
-- [ ] Code Gia sư (độ rộng, Markdown, thẻ gợi ý, thu gọn/phóng to) + test.
-- [ ] e2e + ảnh 3 cỡ × sáng/tối; deploy PROD từ worktree sạch; ghi Kết quả.
+- [x] Mockup + spec: tab Gốc từ, Hôm nay không có việc rỗng, Gia sư cột giữa + thu gọn/phóng to.
+- [x] Code Từ vựng (Gốc từ, thẻ nhóm, Hôm nay) + test.
+- [x] Code Gia sư (độ rộng, Markdown, thẻ gợi ý, thu gọn/phóng to) + test.
+- [x] e2e + ảnh 3 cỡ × sáng/tối; deploy PROD từ worktree sạch; ghi Kết quả.
 
 ### Kết quả
-- (chưa có)
+- Mockup: demo có tab Gốc từ (`?tab=roots`) + nút ⤢ Gia sư; spec s3-vocab / s6-practice cập nhật.
+- Từ vựng: tab riêng "Gốc từ" (`?tab=roots`), bỏ ô lọc Loại trên tab này và bỏ lựa chọn "Gốc từ" khỏi lọc Loại của Nhóm từ; thẻ nhóm có gốc hiện "Gốc -x-"; Hôm nay không liệt kê/đếm việc "Chưa có từ đến hạn" (đếm n/1 hoặc n/2).
+- Gia sư: cột ≤ 880 px ở giữa, nút phóng to/thu gọn (≥ 1024 px, nhớ bằng localStorage `s6.tutor.wide`); Markdown tự viết `lib/markdown.ts` (không thêm thư viện, có test); thẻ hành động nói rõ mở gì (`s6.tutor.actDesc.*`, thay "Mở trang này").
+- Quyết định: thẻ gợi ý chỉ mang mã trang (không có id bài) nên thay chữ phụ chung bằng mô tả theo trang, không đổi định dạng `<meta>`; không thêm thư viện Markdown (ngân sách JS 250 KB).
+- Kiểm: `apps/web/scripts/e2e-roots-tutor.mjs` 19 kiểm tra xanh (sáng + tối), vitest 174 xanh; ảnh 390/1440/1920 × sáng/tối ở `docs/reviews/2026-12-07-q36e-roots-tutor/`. `e2e-vocab-groups.mjs` đã lỗi thời từ trước (tìm `root-card`, `0/2 việc`), không sửa.
+- Deploy PROD: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-07-q36e.dump`, `deploy.sh` từ worktree sạch ở 4340379 (không migration). Vercel `exam-prep-9y30mvugs` READY, alias `exam-prep-one-phi.vercel.app`; `/login` 200, `/api/v1/app-version` 200. Chưa mở trang sau đăng nhập trên PROD.
