@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, ChevronDown, List, Lock, Play } from "lucide-react";
+import { Check, ChevronDown, List, Play } from "lucide-react";
 import type { PronPathView } from "@exam-prep/core";
 import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
@@ -11,7 +11,7 @@ const stepHref = (code: string) => `/ielts/pronunciation/step/${code}`;
 
 /**
  * Extra pronunciation practice (Q35b): the 8 units as a list, not a map of its own. The road map already carries the pronunciation
- * steps; the unit being learned is open, the others are one line. A step opens at 80% on the one before it (unchanged).
+ * steps; the unit being learned is open, the others are one line. Every step is open to practise; the road still counts progress by the 80% pass.
  */
 export function PronPathList({ view, locale }: { view: PronPathView; locale: Locale }) {
   const { header } = view;
@@ -46,7 +46,7 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
                   const inner = (
                     <>
                       <span aria-hidden className={cn("flex w-5 shrink-0 justify-center", step.state === "done" ? "text-success" : "text-muted-foreground")}>
-                        {step.state === "done" ? <Check className="size-4" /> : step.state === "locked" ? <Lock className="size-3.5" /> : <Play className="size-3.5" />}
+                        {step.state === "done" ? <Check className="size-4" /> : <Play className="size-3.5" />}
                       </span>
                       <span className="min-w-0 flex-1 break-words">{stepFull(locale, step)}</span>
                       {step.best != null && <span className="text-[13px] tabular-nums text-muted-foreground">{step.best}%</span>}
@@ -55,15 +55,9 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
                   const row = "flex min-h-11 items-center gap-3 rounded-[10px] px-2 py-1.5 text-sm";
                   return (
                     <li key={step.code} data-state={step.state}>
-                      {step.state === "locked" ? (
-                        <div className={cn(row, "opacity-50")} aria-disabled>
-                          {inner}
-                        </div>
-                      ) : (
-                        <Link href={stepHref(step.code)} className={cn(row, "hover:bg-muted", step.code === view.current && "bg-primary/8")}>
-                          {inner}
-                        </Link>
-                      )}
+                      <Link href={stepHref(step.code)} className={cn(row, "hover:bg-muted", step.code === view.current && "bg-primary/8")}>
+                        {inner}
+                      </Link>
                     </li>
                   );
                 })}

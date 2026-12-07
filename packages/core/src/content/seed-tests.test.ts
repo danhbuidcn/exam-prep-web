@@ -11,11 +11,13 @@ const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
 type Seed = { id: string; skill: "listening" | "reading"; module: string | null; question_count: number; body: TestBody };
 
 describe("sample IELTS tests in content/seed", () => {
-  it("has the 5 sample tests", () => {
-    expect(files.sort()).toEqual(["listening-1.json", "listening-2.json", "reading-1.json", "reading-2.json", "reading-3.json"]);
+  const seeds = files.map((f) => [f, JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Seed] as const);
+
+  it("has at least 10 Listening and 10 Reading Academic tests", () => {
+    expect(seeds.filter(([, s]) => s.skill === "listening").length).toBeGreaterThanOrEqual(10);
+    expect(seeds.filter(([, s]) => s.skill === "reading" && s.module === "academic").length).toBeGreaterThanOrEqual(10);
   });
 
-  const seeds = files.map((f) => [f, JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Seed] as const);
   it.each(seeds)("%s is a valid 40-question test", (_file, seed) => {
     expect(validateTestBody(seed.body, seed.skill)).toEqual([]);
     expect(seed.question_count).toBe(40);

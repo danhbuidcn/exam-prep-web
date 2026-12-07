@@ -28,6 +28,5 @@ export default async function PronStepPage({ params, searchParams }: { params: P
     getProfile(),
   ]);
   if (!step) notFound();
-  if (step.state === "locked") redirect(PRON_HREF);
   return <PronLesson key={code} step={step} locale={toLocale(profile.locale)} roadNode={roadNode} />;
 }

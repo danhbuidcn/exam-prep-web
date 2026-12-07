@@ -106,10 +106,10 @@ function checkResults(c: Catalog, row: CheckRow | null): Map<string, boolean> {
 
 // ---- Overview (F4 grammar page) ----
 
-/** L8 topic list: by tier then course order (the order of the tiers and of the topics inside them), 12 per page. */
+/** L8 topic list: by tier then course order (the order of the tiers and of the topics inside them). All topics in one page (the page groups them by tier). */
 export const GRAMMAR_TOPIC_LIST: ListSpec<{ name_en: string; name_vi: string; tier: string; skills: readonly string[] }> = {
   mode: "page",
-  size: 12,
+  size: 100,
   text: (topic) => `${topic.name_en} ${topic.name_vi}`,
   filters: { tier: (topic) => topic.tier, skill: (topic) => topic.skills },
 };
@@ -145,7 +145,7 @@ export async function grammarOverview(ctx: UserContext, raw: Record<string, stri
     });
     const sets = c.lessons.filter((l) => l.kind === "set" && l.tier_id === tier.id).map((s) => ({
       id: s.id, slug: s.slug, name_en: s.name_en, name_vi: s.name_vi, questions: practiceOf(c, s.id).length,
-      unlocked: s.set_lesson_ids.every(done), done: done(s.id),
+      done: done(s.id),
     }));
     return { ...tier, topics, sets, current: tier.id === currentTierId };
   });

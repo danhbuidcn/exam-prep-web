@@ -211,11 +211,9 @@ const learnerItem = (row: ItemRow, index: number): PronLearnerItem => ({
   audioUrl: audioBeforeAnswer(row.type) ? audioUrl(row.audio_path) : null,
 });
 
-/** Starts a run of a step (an unfinished run of the same step is dropped). A locked step cannot start. */
+/** Starts a run of a step (an unfinished run of the same step is dropped). */
 export async function startPronunciationAttempt(ctx: UserContext, code: string): Promise<{ id: string; items: PronLearnerItem[] }> {
   const { c, step } = await stepOrThrow(code);
-  const states = stepStates(c.steps, await progressRows(ctx));
-  if (states.get(code)?.state === "locked") throw new ConflictError("Pass the step before to open this one");
   const refs = await runItems(ctx, c, step);
   if (!refs.length) throw new NotFoundError("This step has no items yet");
   check(await ctx.db.from("pronunciation_attempts").delete().eq("user_id", ctx.userId).eq("step_code", code).is("finished_at", null));
