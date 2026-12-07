@@ -24,7 +24,7 @@ export default async function AccountPage() {
     </Button>
   );
   return (
-    <div className="flex flex-col gap-4 md:gap-5">
+    <div className="flex max-w-[880px] flex-col gap-4 md:gap-5">
       <PageTitle>{tr("account")}</PageTitle>
 
       <div className="flex flex-col gap-2 md:hidden">

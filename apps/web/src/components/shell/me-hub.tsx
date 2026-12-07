@@ -7,28 +7,28 @@ import { t, type Locale } from "@/lib/i18n";
 import { card } from "@/components/plan/shared";
 import { cn } from "@/lib/utils";
 import { useNotificationRead } from "./notifications";
-import { AccountMenuLinks, UserIdentity } from "./sidebar-footer";
+import { AccountMenuLinks, ME_ROW, UserIdentity } from "./sidebar-footer";
 
-/** "Tôi" (Q35b): who I am, my overview and statistics, notifications, account, settings, guide, sign out. */
+/** "Tôi" (Q35b, Q39e look): one narrow left-aligned column: who I am, then one list of rows (overview, statistics, notifications, account, settings, guide, sign out). */
 export function MeHub({ name, email, locale, notifications }: { name: string | null; email: string; locale: Locale; notifications: NotificationItem[] }) {
   const { unread } = useNotificationRead(notifications);
-  const row = "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground/75 hover:bg-muted hover:text-foreground";
+  const row = cn(ME_ROW, "text-foreground hover:bg-muted");
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
+    <div className="flex max-w-[880px] flex-col gap-4">
       <h1 className="text-2xl font-semibold">{t(locale, "me.title")}</h1>
-      <section className={cn(card, "flex items-center gap-3 p-4")}>
+      <section className={cn(card, "flex items-center gap-3.5 px-5 py-4")}>
         <UserIdentity name={name} email={email} />
       </section>
-      <nav className={cn(card, "flex flex-col gap-0.5 p-2")} aria-label={t(locale, "me.title")}>
+      <nav className={cn(card, "flex flex-col gap-0.5 p-1.5")} aria-label={t(locale, "me.title")}>
         <Link href="/ielts/dashboard" className={row}>
-          <LayoutDashboard className="size-4" aria-hidden />
+          <LayoutDashboard className="size-5" aria-hidden />
           <span className="flex-1">{t(locale, "nav.dashboard")}</span>
-          <ChevronRight className="size-4" aria-hidden />
+          <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
         </Link>
         <Link href="/ielts/stats" className={row}>
-          <ChartColumn className="size-4" aria-hidden />
+          <ChartColumn className="size-5" aria-hidden />
           <span className="flex-1">{t(locale, "nav.stats")}</span>
-          <ChevronRight className="size-4" aria-hidden />
+          <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
         </Link>
         <AccountMenuLinks locale={locale} unread={unread} />
       </nav>

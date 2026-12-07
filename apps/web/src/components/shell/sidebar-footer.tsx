@@ -14,6 +14,9 @@ import { Avatar } from "@/components/ui/avatar";
 import { UnreadBadge, useNotificationRead } from "./notifications";
 import { ShellStatusRow, type ShellStatus } from "./shell-status";
 
+/** One row of "Me": 52px tall, 20px icon, chevron at the end (mockup `rd-rows`). */
+export const ME_ROW = "flex min-h-13 items-center gap-3.5 rounded-[14px] px-3.5 text-base";
+
 /** The account rows of "Me": guide, notifications (with the unread count), account, settings, sign out. */
 export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: number }) {
   const pathname = usePathname();
@@ -24,13 +27,14 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
       aria-label={ariaLabel}
       aria-current={pathname.startsWith(href) ? "page" : undefined}
       className={cn(
-        "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm",
-        pathname.startsWith(href) ? "bg-primary/10 font-medium text-primary-text" : "text-foreground/75 hover:bg-muted hover:text-foreground",
+        ME_ROW,
+        pathname.startsWith(href) ? "bg-primary/10 font-medium text-primary-text" : "text-foreground hover:bg-muted",
       )}
     >
       {inner ?? (
         <>
-          <Icon className="size-4" aria-hidden /> {label}
+          <Icon className="size-5" aria-hidden /> <span className="flex-1">{label}</span>
+          <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
         </>
       )}
     </Link>
@@ -38,8 +42,9 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
   const notifLabel = unread ? `${t(locale, "notif.title")}, ${fill(t(locale, "notif.unread"), { n: unread })}` : undefined;
   const notifInner = (
     <>
-      <Bell className="size-4" aria-hidden /> <span className="flex-1">{t(locale, "notif.title")}</span>
+      <Bell className="size-5" aria-hidden /> <span className="flex-1">{t(locale, "notif.title")}</span>
       <UnreadBadge n={unread} />
+      <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
     </>
   );
   return (
@@ -53,9 +58,9 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
         disabled={leaving}
         aria-busy={leaving}
         onClick={() => { setLeaving(true); clearContentCache(); void signOut(); }}
-        className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-destructive hover:bg-muted disabled:opacity-60"
+        className={cn(ME_ROW, "w-full text-left font-semibold text-destructive disabled:opacity-60")}
       >
-        <LogOut className={cn("size-4", leaving && "animate-pulse")} aria-hidden /> {t(locale, "signOut")}
+        <LogOut className={cn("size-5", leaving && "animate-pulse")} aria-hidden /> {t(locale, "signOut")}
       </button>
     </>
   );

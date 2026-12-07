@@ -1,0 +1,9 @@
+/* Shimmer skeleton lines for loading cards (Q39e). Only tokens; the sweep stops under prefers-reduced-motion. */
+.state-skel { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.state-skel > i { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, var(--muted), var(--border), var(--muted)); background-size: 200% 100%; }
+.state-skel > i:nth-child(2) { width: 80%; }
+.state-skel > i:nth-child(3) { width: 55%; }
+@keyframes state-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .state-skel > i { animation: state-shimmer var(--dur-slow) linear infinite; animation-duration: 1.4s; }
+}

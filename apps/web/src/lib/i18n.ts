@@ -10,6 +10,7 @@ import { vocabMessages } from "./i18n-s3/vocab";
 import { s4Messages } from "./i18n-s4";
 import { s6Messages } from "./i18n-s6";
 import { pronunciationMessages } from "./i18n-s6/pronunciation";
+import { q39eMessages } from "./i18n-q39e";
 
 export type Locale = "vi" | "en";
 
@@ -29,6 +30,7 @@ const dict = {
     ...planMessages.vi,
     ...dashboardMessages.vi,
     ...pronunciationMessages.vi,
+    ...q39eMessages.vi,
     ieltsHighlight: "Tô sáng",
     ieltsNotes: "Ghi chú",
     ieltsNotesTitle: "Ghi chú của bạn",
@@ -203,10 +205,10 @@ const dict = {
     ieltsWhy: "Vì sao",
     ieltsShowEvidence: "Chỉ chỗ đáp án",
     ieltsRetry: "Làm lại đề",
-    ieltsBackToList: "Danh sách đề",
-    ieltsDescExpert: "Thành thạo",
     ieltsResultGreat: "Tốt lắm!",
     ieltsResultAlmost: "Gần được rồi",
+    ieltsBackToList: "Danh sách đề",
+    ieltsDescExpert: "Thành thạo",
     ieltsDescVeryGood: "Rất tốt",
     ieltsDescGood: "Tốt",
     ieltsDescCompetent: "Khá",
@@ -457,6 +459,7 @@ const dict = {
     ...planMessages.en,
     ...dashboardMessages.en,
     ...pronunciationMessages.en,
+    ...q39eMessages.en,
     ieltsHighlight: "Highlight",
     ieltsNotes: "Notes",
     ieltsNotesTitle: "Your notes",
@@ -631,11 +634,11 @@ const dict = {
     ieltsWhy: "Why",
     ieltsShowEvidence: "Show in text",
     ieltsRetry: "Retake",
+    ieltsResultGreat: "Great job!",
+    ieltsResultAlmost: "Almost there",
     ieltsBackToList: "All tests",
     ieltsDescExpert: "Expert",
     ieltsDescVeryGood: "Very good",
-    ieltsResultGreat: "Great job!",
-    ieltsResultAlmost: "Almost there",
     ieltsDescGood: "Good",
     ieltsDescCompetent: "Competent",
     ieltsDescModest: "Modest",
