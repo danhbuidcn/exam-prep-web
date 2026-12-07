@@ -80,7 +80,7 @@ const LISTS = [
   { id: "colloc", path: "/ielts/vocab?tab=colloc", item: "[data-testid=list-row]", max: 10, search: "academic", filter: ["topic", "education"], paged: "page", title: "l5-collocations" },
   { id: "phrasal", path: "/ielts/vocab?tab=phrasal", item: "[data-testid=list-row]", max: 10, search: "give up", filter: ["type", "separable"], paged: "page", title: "l6-phrasal-verbs" },
   { id: "dictation", path: "/ielts/dictation", item: "article", max: 12, search: "market", filter: ["level", "A1"], paged: "page", title: "l9-chinh-ta" },
-  { id: "grammar", path: "/ielts/grammar", item: "[data-testid=list-card]", max: 12, search: "present", filter: ["tier", "a1a2"], paged: "page", title: "l8-chu-diem-ngu-phap" },
+  { id: "grammar", path: "/ielts/grammar", item: "[data-testid=list-card]", max: 100, search: "present", filter: ["skill", "speaking"], paged: null, title: "l8-chu-diem-ngu-phap" },
   { id: "mistakes", path: "/ielts/grammar/mistakes", item: "article", max: 30, search: "", filter: ["topic", ""], paged: "more", title: "l7-loi-sai-ngu-phap", seed: seedGrammarMistakes },
   { id: "shadowing", path: "/ielts/shadowing?q=a", item: "article", max: 24, search: "market", filter: ["level", "A2"], paged: "more", title: "l10-shadowing-xem-tat-ca" },
   { id: "tests", path: "/ielts/mock-tests?skill=listening&size=1", item: "[data-testid=list-grid] > *", max: 1, search: "Test 1", filter: null, paged: "page", title: "l11-de-thi-thu" },

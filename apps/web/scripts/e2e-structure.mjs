@@ -156,13 +156,15 @@ try {
   await page.goto(`${base}/settings`);
   ok(!/–\s*·\s*–/.test(await page.locator("main").innerText()), "settings: no row of dashes for the skill bands");
 
-  // ── The tutor button never covers the page on a phone ───────────────────────
+  // ── The AI tutor has one entry: top bar on a phone, sidebar on wide screens; no floating button ─────
   await page.goto(`${base}/ielts/plan/today`);
-  const fab = page.locator('a.fixed[href="/ielts/tutor"]');
-  if (phone) {
-    ok(!(await fab.isVisible()), "no floating tutor button below 1024px");
-    ok(await page.locator('[data-testid="top-bar"] a[href="/ielts/tutor"]').isVisible(), "tutor button is in the top bar");
-  } else ok(await fab.isVisible(), "floating tutor button on wide screens");
+  ok((await page.locator('a.fixed[href="/ielts/tutor"]').count()) === 0, "no floating tutor button");
+  if (phone) ok(await page.locator('[data-testid="top-bar"] a[href="/ielts/tutor"]').isVisible(), "tutor button is in the top bar");
+  else {
+    ok(await page.locator('aside a[href="/ielts/tutor"]').isVisible(), "tutor link is in the sidebar");
+    ok((await page.locator('aside a[href="/ielts/me"]').count()) === 2, "sidebar: Me tab + the account block, both plain links to Me");
+    ok((await page.locator('aside [role="menu"]').count()) === 0, "sidebar: no popover menu");
+  }
 
   ok(errors.length === 0, `no page errors: ${errors.join(" | ")}`);
   console.log(`e2e-structure OK (${checks} checks, ${vw}px${dark ? ", dark" : ""})`);
