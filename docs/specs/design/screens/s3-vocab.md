@@ -21,7 +21,7 @@ Mở demo: `docs/specs/design/demo/index.html#/ielts/vocab`. Thêm `?d=mobile|ta
 
 | Route | Màn |
 | --- | --- |
-| `/ielts/vocab?tab=groups\|review\|mine\|lib` | Trang Từ vựng, 4 tab (mặc định Nhóm từ). `?type=root\|topic\|family\|collocation\|synonym`, `?lv=A2\|B1\|B2` lọc nhóm |
+| `/ielts/vocab?tab=groups\|roots\|review\|mine\|lib` | Trang Từ vựng, 5 tab (mặc định Nhóm từ; **Gốc từ** là tab riêng, 2026-12-07). `?type=topic\|family\|collocation\|synonym`, `?lv=A2\|B1\|B2` lọc nhóm |
 | `/ielts/vocab/root/pend` | Tổng quan gốc -pend-/-pens- |
 | `/ielts/vocab/group/<id>?step=…` | Phiên học nhóm (màn làm bài). `step` = hook · passage · card (+`i`) · contrast · match · fill · coll · form · listen · recall · write · done |
 | `/ielts/vocab/word/<từ>` | Mục từ đầy đủ (từ Thư viện hoặc bảng gốc) |
@@ -34,7 +34,7 @@ Từ Đường học: `…/review?kind=new|review&from=road&node=…` → phiên
 | # | Màn | Link | Có gì |
 | --- | --- | --- | --- |
 | 1 | Nhóm từ | `#/ielts/vocab` | Bố cục 2 cột như Lộ trình (máy tính ≥ 1024: cột phải 300px; hẹp hơn: ẩn cột phải). Khối **Hôm nay** (đầu xanh, 0/2 việc): 1. Ôn 12 từ (nút chính) → 2. Học nhóm mới; ôn xong thì nút chính chuyển sang việc 2. 4 tab, lọc loại nhóm (viên nhẹ; bỏ lọc cấp vì đã chia theo cấp). Thẻ gốc ngang **-pend-** (tiến độ, Xem gốc). Chỉ nhóm có nội dung, chia theo cấp; nhóm kế tiếp viền xanh + "Tiếp theo". Nhóm chưa có nội dung + gốc -dict- gom vào **Sắp có · N nhóm** (thu gọn, `?soon=1` mở sẵn). Cột phải: Lịch ôn · Tiến độ · Từ của tôi |
-| 2 | Lọc Gốc từ | `#/ielts/vocab?tab=groups&type=root` | Chỉ thẻ gốc + nhóm kiểu gốc; gốc Sắp có trong mục thu gọn |
+| 2 | Tab Gốc từ | `#/ielts/vocab?tab=roots` | Chỉ thẻ gốc + nhóm kiểu gốc; gốc Sắp có trong mục thu gọn |
 | 3 | Tổng quan gốc | `#/ielts/vocab/root/pend` | **-pend-** to ở giữa (-pens- nhỏ, nghĩa "treo · cân · trả"), chú giải màu, bảng 14 từ 2 cột như ảnh mẫu (bấm từ → mục từ), 2 nhóm học, bảng tiền tố/hậu tố, ghi chú nguồn nghĩa gốc |
 | 4 | Mở đầu nhóm | `#/ielts/vocab/group/pend-hang?step=hook` | Loại · cấp · số từ, tên nhóm, **câu hỏi mở đầu**, **sơ đồ nhóm** (mỗi kiểu một cách vẽ, xem dưới), 1 câu lý do gom, "+N từ, ~N phút" |
 | 5 | Đọc đoạn văn | `…?step=passage` | Đoạn văn có từ nhóm tô đậm; bấm từ → mục từ thu gọn trong hộp thoại; Nghe cả đoạn; Xem bản dịch |
@@ -90,7 +90,7 @@ Trang chính, học nhóm, ôn và thư viện chạy trên dữ liệu thật `
 | Route | Mô tả | Module |
 | --- | --- | --- |
 | `#/ielts/vocab` | 1 · Nhóm từ (165 nhóm thật) | s3-vocab |
-| `#/ielts/vocab?tab=groups&type=root` | 2 · Lọc Gốc từ | s3-vocab |
+| `#/ielts/vocab?tab=roots` | 2 · Tab Gốc từ | s3-vocab |
 | `#/ielts/vocab/g/a2-family-wedding-and-marriage?step=hook` | 3 · Mở đầu nhóm | s3-vocab |
 | `#/ielts/vocab/g/a2-family-wedding-and-marriage?step=passage` | 4 · Đọc đoạn văn | s3-vocab |
 | `#/ielts/vocab/g/a2-family-wedding-and-marriage?step=card&i=0` | 5 · Thẻ từ đầu tiên | s3-vocab |

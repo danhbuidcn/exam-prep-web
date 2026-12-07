@@ -608,11 +608,11 @@
     var ctxLab = { write: 'Đang xem: màn Viết', result: 'Đang xem: kết quả Đọc/Nghe', speak: 'Đang xem: kết quả Nói' }[tt.ctx];
     return '<header class="s6-ch"><div class="s6-chn"><b>Gia sư AI</b><small class="s6-goal"><i></i>' + (ctxLab || 'Mục tiêu band 7.0') + '</small></div><div class="s6-chb">' +
       A.ui.iconBtn('volume', 'Tự đọc câu trả lời', { act: 's6:tt-auto', on: tt.speak, size: 18 }) +
-      A.ui.iconBtn('trash', 'Xoá hội thoại', { act: 's6:tt-clear', size: 18 }) + (panel ? A.ui.iconBtn('external', 'Mở trang Gia sư', { act: 's6:tt-page', size: 18 }) + A.ui.iconBtn('x', 'Đóng', { act: 's6:tt-close', size: 18 }) : '') + '</div></header>';
+      A.ui.iconBtn('trash', 'Xoá hội thoại', { act: 's6:tt-clear', size: 18 }) + (panel ? '' : A.ui.iconBtn(tt.wide ? 'minimize' : 'maximize', tt.wide ? 'Thu gọn khung chat' : 'Phóng to khung chat', { act: 's6:tt-wide', size: 18 })) + (panel ? A.ui.iconBtn('external', 'Mở trang Gia sư', { act: 's6:tt-page', size: 18 }) + A.ui.iconBtn('x', 'Đóng', { act: 's6:tt-close', size: 18 }) : '') + '</div></header>';
   }
   function tutorPage(q) {
     tuPreview(q, true); tt.ctx = null;
-    return page('<div class="ptitle"><h1>Gia sư AI</h1></div><section class="s6-chat card">' + chatHead(false) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</section>', 's6-tpage');
+    return page('<div class="ptitle"><h1>Gia sư AI</h1></div><section class="s6-chat card' + (tt.wide ? ' wide' : '') + '">' + chatHead(false) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</section>', 's6-tpage');
   }
   function tutorPanel() {
     return '<aside class="s6-panel" role="dialog" aria-label="Gia sư AI">' + chatHead(true) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</aside>';
@@ -636,6 +636,7 @@
     tt.scroll = true; A.render();
   };
   ACTS['tt-close'] = function () { tt.panel = false; A.render(); };
+  ACTS['tt-wide'] = function () { tt.wide = !tt.wide; A.render(); };
   ACTS['tt-page'] = function () { tt.panel = false; tt.ctx = null; A.go('/ielts/tutor'); };
   ACTS['tt-sug'] = function (el) { tt.draft = el.dataset.v; tt.focus = true; A.render(); };
   ACTS['tt-send'] = function () { var e = A.$('#s6-tin', A.frame); ttSend(e ? e.value : tt.draft); };

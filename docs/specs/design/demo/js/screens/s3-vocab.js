@@ -791,11 +791,11 @@
     }).join('') + '</ul>' + (shown.length < f.length ? '<div class="s3v-btns">' + A.ui.btn('Xem thêm ' + Math.min(24, f.length - shown.length), { kind: 'out', act: 's3v:more' }) + '</div>' : '');
   }
   function home(q, A) {
-    var tab = ['groups', 'review', 'mine', 'lib'].indexOf(q.tab) >= 0 ? q.tab : 'groups';
+    var tab = ['groups', 'roots', 'review', 'mine', 'lib'].indexOf(q.tab) >= 0 ? q.tab : 'groups';
     var right = '<span class="s3v-hb">' + A.ui.iconBtn('gear', 'Cài đặt ôn tập', { act: 's3v:settings' }) + A.ui.iconBtn('info', 'Cách học từ vựng', { act: 's3v:help' }) + '</span>';
-    var tabs = A.ui.seg([['groups', 'Nhóm từ'], ['review', 'Ôn tập'], ['mine', 'Từ của tôi'], ['lib', 'Thư viện']], tab, 's3v:tab');
+    var tabs = A.ui.seg([['groups', 'Nhóm từ'], ['roots', 'Gốc từ'], ['review', 'Ôn tập'], ['mine', 'Từ của tôi'], ['lib', 'Thư viện']], tab, 's3v:tab');
     var body = q.state === 'loading' ? A.ui.loading() : q.state === 'error' ? A.ui.error({ act: 's3v:retry' })
-      : tab === 'groups' ? groupsTab(q, A) : tab === 'review' ? reviewTab(A) : tab === 'mine' ? mineTab(q, A) : libTab(q, A);
+      : tab === 'groups' || tab === 'roots' ? groupsTab(q, A) : tab === 'review' ? reviewTab(A) : tab === 'mine' ? mineTab(q, A) : libTab(q, A);
     return '<div class="page s3v-page s3v-home">' + A.ui.pageTitle('Từ vựng', right) + '<div class="s3v-wrap"><div class="s3v-main">' + today(A) + '<div class="s3v-tabs">' + tabs + '</div>' + body + '</div>' + rail(A) + '</div></div>';
   }
   // ═══ Tổng quan gốc ═══
@@ -804,7 +804,7 @@
       return '<a class="s3v-cell" href="#/ielts/vocab/word/' + encodeURIComponent(w) + '?from=root"><b>' + colored(w) + '</b><small>' + E(W[w].vi.split(';')[0].split(',')[0]) + '</small></a>';
     }).join('');
     var groups = ['pend-hang', 'pend-weigh'].map(function (id) { return groupCard(id, A); }).join('');
-    return '<div class="page s3v-page s3v-rootp"><a class="s3v-back" href="#/ielts/vocab?tab=groups&type=root">' + IC('chevl', 18) + '<span>Từ vựng</span></a>' +
+    return '<div class="page s3v-page s3v-rootp"><a class="s3v-back" href="#/ielts/vocab?tab=roots">' + IC('chevl', 18) + '<span>Từ vựng</span></a>' +
       '<section class="card s3v-rh"><div class="s3v-rl"><span class="s3v-bigroot"><span class="s3v-r">-pend-</span></span><small class="s3v-alt">-pens-</small><p class="s3v-mean">treo · cân · trả</p>' +
       '<p class="desc">Latin pendere (treo, cân) và pensare (cân nhắc). Gốc đổi pend → pens khi thêm -ion, -ive, -ate.</p><div class="s3v-leg"><span><i class="s3v-sw r"></i>gốc</span><span><i class="s3v-sw a"></i>tiền tố, hậu tố</span></div></div>' +
       '<div class="s3v-rr"><h2 class="s3v-h2">14 từ cùng gốc</h2><div class="s3v-cells">' + cells + '</div></div></section>' +
@@ -1117,11 +1117,11 @@
   }
   function realGroups(q, A) {
     var lv = ui.libLv, typ = ui.typ, lvs = [['all', 'Mọi cấp'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']];
-    var types = [['all', 'Tất cả'], ['topic', 'Chủ đề'], ['root', 'Gốc từ'], ['family', 'Họ từ'], ['collocation', 'Collocation'], ['synonym', 'Đồng nghĩa']];
+    var types = [['all', 'Tất cả'], ['topic', 'Chủ đề'], ['family', 'Họ từ'], ['collocation', 'Collocation'], ['synonym', 'Đồng nghĩa']];
     var list = R.order.filter(function (g) { return (lv === 'all' || g.cefr === lv) && (typ === 'all' || g.type === typ); });
     var shown = ui.lim > 24 ? list : list.slice(0, 24);
     var counts = {}; R.order.forEach(function (g) { counts[g.cefr] = (counts[g.cefr] || 0) + 1; });
-    return '<div class="s3v-filt pills">' + A.ui.seg(lvs, lv, 's3v:libLv') + '</div><div class="s3v-filt pills">' + A.ui.seg(types, typ, 's3v:type') + '</div>' +
+    return '<div class="s3v-filt pills">' + A.ui.seg(lvs, lv, 's3v:libLv') + '</div>' + (typ === 'root' ? '' : '<div class="s3v-filt pills">' + A.ui.seg(types, typ, 's3v:type') + '</div>') +
       '<p class="hint">' + list.length + ' nhóm (A2: ' + (counts.A2 || 0) + ' · B1: ' + (counts.B1 || 0) + ' · B2: ' + (counts.B2 || 0) + ') · tổng ' + R.data.groups.reduce(function (s, g) { return s + g.words.length; }, 0) + ' từ</p>' +
       (list.length ? '<div class="s3v-glist">' + shown.map(function (g) { return realGroupCard(g, A); }).join('') + '</div>' : A.ui.empty({ title: 'Chưa có nhóm loại này', icon: 'layers' })) +
       (shown.length < list.length ? '<div class="s3v-btns">' + A.ui.btn('Xem thêm ' + Math.min(24, list.length - shown.length), { kind: 'out', act: 's3v:more' }) + '</div>' : '');
@@ -1149,13 +1149,13 @@
     }).join('') + '</ul>' + (shown.length < f.length ? '<div class="s3v-btns">' + A.ui.btn('Xem thêm ' + Math.min(24, f.length - shown.length), { kind: 'out', act: 's3v:more' }) + '</div>' : '');
   }
   function realHome(q, A) {
-    var tab = ['groups', 'review', 'mine', 'lib'].indexOf(q.tab) >= 0 ? q.tab : 'groups';
+    var tab = ['groups', 'roots', 'review', 'mine', 'lib'].indexOf(q.tab) >= 0 ? q.tab : 'groups';
     var right = '<span class="s3v-hb">' + A.ui.iconBtn('info', 'Cách học từ vựng', { act: 's3v:help' }) + '</span>';
-    var tabs = A.ui.seg([['groups', 'Nhóm từ'], ['review', 'Ôn tập'], ['mine', 'Từ của tôi'], ['lib', 'Thư viện']], tab, 's3v:tab');
+    var tabs = A.ui.seg([['groups', 'Nhóm từ'], ['roots', 'Gốc từ'], ['review', 'Ôn tập'], ['mine', 'Từ của tôi'], ['lib', 'Thư viện']], tab, 's3v:tab');
     var ready = realReady(A), body;
     if (q.state === 'loading' || (!ready && !R.err)) body = A.ui.loading();
     else if (q.state === 'error' || R.err) body = A.ui.error({ act: 's3v:retry' });
-    else body = tab === 'groups' ? realGroups(q, A) : tab === 'review' ? realReviewTab(A) : tab === 'mine' ? mineTab(q, A) : realLib(q, A);
+    else body = tab === 'groups' || tab === 'roots' ? (ui.typ = tab === 'roots' ? 'root' : (ui.typ === 'root' ? 'all' : ui.typ), realGroups(q, A)) : tab === 'review' ? realReviewTab(A) : tab === 'mine' ? mineTab(q, A) : realLib(q, A);
     var data = ready && !q.state;
     return '<div class="page s3v-page s3v-home">' + A.ui.pageTitle('Từ vựng', right) + '<div class="s3v-wrap"><div class="s3v-main">' + (data ? realToday(A) : '') + '<div class="s3v-tabs">' + tabs + '</div>' + body + '</div>' + (data ? realRail(A) : '') + '</div></div>';
   }
@@ -1246,7 +1246,7 @@
 
   var SCREENS = [
     ['#/ielts/vocab', '1 · Nhóm từ (165 nhóm thật)'],
-    ['#/ielts/vocab?tab=groups&type=root', '2 · Lọc Gốc từ'],
+    ['#/ielts/vocab?tab=roots', '2 · Tab Gốc từ'],
     ['#/ielts/vocab/g/a2-family-wedding-and-marriage?step=hook', '3 · Mở đầu nhóm'],
     ['#/ielts/vocab/g/a2-family-wedding-and-marriage?step=passage', '4 · Đọc đoạn văn'],
     ['#/ielts/vocab/g/a2-family-wedding-and-marriage?step=card&i=0', '5 · Thẻ từ đầu tiên'],
