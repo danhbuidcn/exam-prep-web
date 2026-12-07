@@ -1,6 +1,6 @@
 # Chia nhỏ bài + giải thích dễ hiểu + tăng Nghe/Nói
 
-Trạng thái: ⏳ trong hàng đợi
+Trạng thái: ✅ xong · đã deploy PROD
 
 ### Input
 - Mỗi mục hiện 10–40 phút, còn to. Nghe ~12%, Nói ~11% tổng giờ (`content/road/curriculum.json`).
@@ -27,4 +27,8 @@ Trạng thái: ⏳ trong hàng đợi
 
 ### Kết quả
 
-(xem bảng ở dưới; chi tiết quyết định trong `docs/decisions.md` dòng 2026-12-06 Q36)
+- Làm xong: lộ trình rebalance (Nghe và Nói mỗi kỹ năng ≥ 25% phút, mục ≤ 12 phút; validator chặn nếu thấp hơn), 71 bài ngữ pháp cắt thành thẻ (`buildGrammarCards`, kiểm nội dung tự động), màn thẻ `LessonCards` (câu hỏi chạm đúng/sai + vì sao, thanh tiến độ, tổng kết 3 ý, "Giảng lại cho mình") + e2e `apps/web/scripts/e2e-cards.mjs`. Quyết định: [docs/decisions.md](../docs/decisions.md) dòng 2026-12-06 Q36.
+- Dọn thêm: xoá trạng thái "Sắp có" của unit Phát âm (code chết Q35b để lại, làm `npm test` đỏ ở cổng placeholder).
+- Kiểm: `npm test` xanh (801 test), `tsc` web sạch.
+- Deploy PROD 2026-12-07: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-07-q36.dump` (5,4 MB, `pg_dump` qua docker postgres:17), `db push --dry-run` "up to date" (không migration mới), `deploy.sh` → Vercel `exam-prep-akbtkc1me` READY; `/login` 200, `/api/v1/app-version` 200, `/ielts/lessons` và `/ielts/grammar` chuyển về `/login` khi chưa đăng nhập. Chưa kiểm trang sau đăng nhập trên PROD.
+- Còn lại: bài dạng đề giữ nguyên (đã là bước giảng + bài tập); từ vựng/mẹo chưa chia thẻ.
