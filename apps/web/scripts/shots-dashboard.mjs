@@ -81,15 +81,10 @@ try {
   await noSideScroll("dashboard");
   await shot("01-dashboard");
 
-  // ── Account block: badge + notifications box (desktop) ──
-  if (!phone) {
-    await page.getByRole("button", { name: /Menu tài khoản, \d+ chưa đọc/ }).click();
-    await shot("02-account-menu");
-    await page.getByRole("button", { name: /^Thông báo, \d+ chưa đọc/ }).click();
-    await page.getByTestId("notification-popover").waitFor();
-    await shot("03-notification-box");
-    await page.keyboard.press("Escape");
-  }
+  // ── Me page: one unread count on the Notifications row ──
+  await page.goto(`${base}/ielts/me`);
+  await page.getByRole("link", { name: /^Thông báo, \d+ chưa đọc/ }).waitFor();
+  await shot("02-me");
 
   // ── Notifications page ──
   await page.goto(`${base}/ielts/dashboard/notifications`);

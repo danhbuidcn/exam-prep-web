@@ -17,7 +17,7 @@ export function MeHub({ name, email, locale, notifications }: { name: string | n
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <h1 className="text-2xl font-semibold">{t(locale, "me.title")}</h1>
       <section className={cn(card, "flex items-center gap-3 p-4")}>
-        <UserIdentity name={name} email={email} unread={unread} />
+        <UserIdentity name={name} email={email} />
       </section>
       <nav className={cn(card, "flex flex-col gap-0.5 p-2")} aria-label={t(locale, "me.title")}>
         <Link href="/ielts/dashboard" className={row}>
@@ -30,7 +30,7 @@ export function MeHub({ name, email, locale, notifications }: { name: string | n
           <span className="flex-1">{t(locale, "nav.stats")}</span>
           <ChevronRight className="size-4" aria-hidden />
         </Link>
-        <AccountMenuLinks locale={locale} notif={{ unread }} />
+        <AccountMenuLinks locale={locale} unread={unread} />
       </nav>
     </div>
   );

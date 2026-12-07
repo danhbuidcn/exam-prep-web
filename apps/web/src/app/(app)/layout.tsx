@@ -13,7 +13,6 @@ import { SubHead } from "@/components/shell/sub-head";
 import { GroupTabs } from "@/components/shell/group-tabs";
 import { TopBar } from "@/components/shell/top-bar";
 import { shellStatus } from "@/components/shell/shell-status";
-import { TutorFab } from "@/components/tutor/tutor-fab";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +42,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           name={profile.display_name}
           email={user.email}
           locale={locale}
+          program={program}
           notifications={notifications}
         />
       </aside>
-      <TutorFab program={program} locale={locale} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar status={status} program={program} locale={locale} />
         <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24">

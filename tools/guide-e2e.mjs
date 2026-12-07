@@ -59,13 +59,13 @@ try {
       const snap = (name) => shots ? page.screenshot({ path: path.join(outDir, `${name}-${device}-${theme}.png`) }) : null;
 
       if (theme === "light") {
-        // menu entry: first item of the user menu, above Notifications
-        if (device === "mobile" || device === "tablet") await page.getByRole("button", { name: /Thêm|More/ }).click();
-        else await page.getByRole("button", { name: /Menu tài khoản/ }).click();
-        const first = page.locator('[role=menu] a, [role=dialog] a[href="/guide"]').first();
-        ok((await first.getAttribute("href")) === "/guide", `${tag}: "Hướng dẫn sử dụng" is the first item of the user menu`);
+        // entry: the first row of "Me", above Notifications
+        await page.goto(`${base}/ielts/me`);
+        await page.waitForSelector('a[href="/guide"]');
+        const first = page.locator('nav a[href="/guide"], nav a[href="/ielts/dashboard/notifications"]').first();
+        ok((await first.getAttribute("href")) === "/guide", `${tag}: "Hướng dẫn sử dụng" is the first account row of Me`);
         const guideBox = await page.locator('a[href="/guide"]:visible').first().boundingBox();
-        const notifBox = await page.getByText("Thông báo", { exact: true }).locator("visible=true").first().boundingBox();
+        const notifBox = await page.locator('a[href="/ielts/dashboard/notifications"]:visible').first().boundingBox();
         ok(guideBox && notifBox && guideBox.y < notifBox.y, `${tag}: guide entry sits above Thông báo`);
         await page.locator('a[href="/guide"]:visible').first().click();
         await page.waitForURL(/\/guide$/, { timeout: 30000 });
