@@ -38,7 +38,7 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
                   <small className="text-xs text-muted-foreground">{fill(t(locale, "pron.unitN"), { n: unit.no })}</small>
                   <b className="truncate">{unitName(locale, unit)}</b>
                 </span>
-                <span className="text-[13px] tabular-nums text-muted-foreground">{unit.available ? `${unit.done}/${unit.stepCount}` : t(locale, "pron.soon")}</span>
+                <span className="text-[13px] tabular-nums text-muted-foreground">{`${unit.done}/${unit.stepCount}`}</span>
                 <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <ul className="flex flex-col px-2 pb-2">
