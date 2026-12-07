@@ -47,6 +47,8 @@ Số mục mỗi trang (mặc định `d`): thẻ lưới **12** (chia hết cho
 
 Không có chữ "Sắp có" trong bất kỳ trạng thái nào.
 
+Ngoại lệ có lý do (Q36b): lưới có nhóm sẵn theo cấp (Ngữ pháp, 40 chủ đề) hiện **đủ mọi mục, không phân trang**, mỗi nhóm có tiêu đề; trang 12 mục trên lưới 5 cột làm hàng cuối lẻ và khó tìm. Chi tiết: [ui-ux-pass.md](ui-ux-pass.md#2-ngữ-pháp-luyện-tập).
+
 ## Hợp đồng URL + API
 
 URL giữ trạng thái để chia sẻ/quay lại: `?q=thực phẩm&cefr=B1&topic=food&page=3&size=24`. Giá trị mặc định không ghi vào URL. Kiểu *Thêm* chỉ giữ `q` và bộ lọc (số mục đã hiện không vào URL). Trang vượt quá cuối → về trang cuối.

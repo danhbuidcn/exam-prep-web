@@ -172,17 +172,10 @@
     var active = x.active || '';
     render.active = active;
     var NI = notifInfo();
-    var acctMenu = ui.acct
-      ? '<div class="acctmenu" role="menu">' +
-        '<a role="menuitem" href="#/guide" class="' + (active === 'guide' ? 'on' : '') + '">' + ic('info', 16) + '<span>' + t('Hướng dẫn sử dụng') + '</span></a>' +
-        '<button role="menuitem" type="button" class="nmi" data-act="app:notif" aria-label="' + t('Thông báo') + unreadLabel(NI.unread) + '">' + ic('bell', 16) + '<span>' + t('Thông báo') + '</span>' + badge(NI.unread) + '</button>' +
-        '<a role="menuitem" href="#/account" class="' + (active === 'account' ? 'on' : '') + '">' + ic('user', 16) + '<span>' + t('Tài khoản') + '</span></a>' +
-        '<a role="menuitem" href="#/settings" class="' + (active === 'settings' ? 'on' : '') + '">' + ic('gear', 16) + '<span>' + t('Cài đặt') + '</span></a>' +
-        '<button role="menuitem" type="button" class="dng" data-act="app:logout">' + ic('logout', 16) + '<span>' + t('Đăng xuất') + '</span></button></div>'
-      : '';
-    var npop = ui.notif ? '<div class="notifpop" role="dialog" aria-label="' + t('Thông báo') + '">' + NI.html + '</div>' : '';
-    var sfoot = '<div class="sfoot"><div class="sstats">' + statsHtml() + '</div>' + npop + acctMenu +
-      '<button type="button" class="acctbtn" data-act="app:acct" aria-haspopup="menu" aria-expanded="' + ui.acct + '"' + (NI.unread ? ' aria-label="' + esc(S.user.name) + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic(ui.acct ? 'chevd' : 'chev', 16) + '</button></div>';
+    // Q36b: the account block is one link to "Tôi" (which lists guide, notifications, account, settings, sign out). No popover menu.
+    var onMe = active === 'me';
+    var sfoot = '<div class="sfoot"><div class="sstats">' + statsHtml() + '</div>' +
+      '<a class="acctbtn" href="#/ielts/me"' + (NI.unread && !onMe ? ' aria-label="' + t('Tôi') + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread && !onMe ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic('chev', 16) + '</a></div>';
     var side = '<aside class="side"><p class="logo">Exam Prep <span class="chip">IELTS</span></p><nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav>' + sfoot + '</aside>';
     var sub = x.sub || active === 'settings' || active === 'account';
     var subhead = sub ? '<div class="subhead"><a class="ibtn" href="#/ielts/me" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(x.title || navLabel(active)) + '</b></div>' : '';
