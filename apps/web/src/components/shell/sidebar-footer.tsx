@@ -24,7 +24,7 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
       aria-label={ariaLabel}
       aria-current={pathname.startsWith(href) ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm",
+        "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm",
         pathname.startsWith(href) ? "bg-primary/10 font-medium text-primary-text" : "text-foreground/75 hover:bg-muted hover:text-foreground",
       )}
     >
@@ -53,7 +53,7 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
         disabled={leaving}
         aria-busy={leaving}
         onClick={() => { setLeaving(true); clearContentCache(); void signOut(); }}
-        className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-destructive hover:bg-muted disabled:opacity-60"
+        className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-destructive hover:bg-muted disabled:opacity-60"
       >
         <LogOut className={cn("size-4", leaving && "animate-pulse")} aria-hidden /> {t(locale, "signOut")}
       </button>

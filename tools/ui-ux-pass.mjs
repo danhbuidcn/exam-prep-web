@@ -19,7 +19,7 @@ const routes = [
   "/ielts/error-log", "/ielts/tools", "/ielts/tools/writing", "/ielts/tutor", "/ielts/feedback", "/ielts/diagnostic", "/account", "/settings", "/guide", "/guide/faq",
   "/ielts/impromptu", "/ielts/impromptu/history",
 ].filter((r) => !only || r.includes(only));
-const runs = [[390, 844, "light"], [768, 1024, "light"], [1440, 900, "light"], [1920, 1080, "light"], [390, 844, "dark"], [1440, 900, "dark"]];
+const runs = (process.env.RUNS ?? "390:light,768:light,1440:light,1920:light,390:dark,1440:dark").split(",").map((r) => { const [w, th] = r.split(":"); return [Number(w), Number(w) < 700 ? 844 : Number(w) < 1000 ? 1024 : Number(w) < 1800 ? 900 : 1080, th]; });
 const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const email = `uxpass-${Date.now()}@example.com`;
 const { data: created, error } = await admin.auth.admin.createUser({ email, password: "test-password-123", email_confirm: true });
@@ -41,10 +41,10 @@ try {
     for (const route of routes) {
       errors.length = 0;
       const tag = `${route} ${width}/${theme}`;
-      const flag = (kind, note = "") => findings.push({ route, size: `${width}`, theme, kind, note });
+      const flag = (kind, note = "") => { findings.push({ route, size: `${width}`, theme, kind, note }); console.log(`${kind.padEnd(11)} ${route} ${width}/${theme} ${note}`); };
       try {
         const res = await page.goto(`${base}${route}`, { waitUntil: "load", timeout: 60000 });
-        await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+        await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
         if (!res || res.status() >= 400) flag("http", String(res?.status()));
         const m = await page.evaluate(() => {
           const main = document.querySelector("main") ?? document.body;
@@ -71,7 +71,7 @@ try {
       } catch (e) {
         flag("load-failed", String(e).slice(0, 100));
       }
-      process.stdout.write(".");
+      
     }
     await context.close();
   }
@@ -80,5 +80,4 @@ try {
   await admin.auth.admin.deleteUser(created.user.id);
 }
 writeFileSync(path.join(out, "findings.json"), JSON.stringify(findings, null, 1));
-console.log(`\n${findings.length} findings`);
-for (const f of findings) console.log(`${f.kind.padEnd(11)} ${f.route} ${f.size}/${f.theme} ${f.note}`);
+console.log(`${findings.length} findings`);
