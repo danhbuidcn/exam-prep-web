@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-07 | Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e) | 🔄 worker miichi | [roots-tutor](2026-12-07-roots-tutor.md) |
+| 2026-12-07 | Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e) | ⏳ trong hàng đợi | [roots-tutor](2026-12-07-roots-tutor.md) |
 | 2026-12-07 | Lộ trình: bỏ cuộn lồng cột phải, banner không che nút (Q36d) | ⏳ trong hàng đợi | [road-side-scroll](2026-12-07-road-side-scroll.md) |
 | 2026-12-07 | Màn học: căn đều, Ctrl nghe lại + tốc độ, nhập lại khi sai, giữ trạng thái (Q36c) | ⏳ trong hàng đợi | [lesson-screens](2026-12-07-lesson-screens.md) |
 | 2026-12-07 | Rà lại UI/UX một lượt + sửa góp ý owner trên PROD (Q36b) | ⏳ trong hàng đợi | [ui-ux-pass](2026-12-07-ui-ux-pass.md) |

@@ -1,6 +1,6 @@
 # Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e)
 
-Trạng thái: 🔄 worker `ep-q36e` (account miichi), worktree `.worktrees/q36e`
+Trạng thái: ⏳ trong hàng đợi (Q36e)
 
 ### Input
 Tách từ Q36b ([ui-ux-pass](2026-12-07-ui-ux-pass.md), mục 5 và 6), owner 2026-12-07:
@@ -14,13 +14,13 @@ Tách từ Q36b ([ui-ux-pass](2026-12-07-ui-ux-pass.md), mục 5 và 6), owner 2
 
 ### Context
 - Quy trình: mockup bấm được (`docs/specs/design/demo/`) + spec → code. Chữ hiển thị chỉ trong i18n. Skill `ui-ux-pro-max`.
-- Chạy song song với Q36b (cùng repo): làm trong worktree riêng, không đụng sidebar/Tôi/Ngữ pháp/Nói ngay/Phát âm.
+- Chạy song song với Q36b trong cùng thư mục: chỉ `git add` file của mình, không đụng sidebar/Tôi/Ngữ pháp/Nói ngay/Phát âm.
 
 ### Plan
 - [ ] Mockup + spec: tab Gốc từ, Hôm nay không có việc rỗng, Gia sư cột giữa + thu gọn/phóng to.
 - [ ] Code Từ vựng (Gốc từ, thẻ nhóm, Hôm nay) + test.
 - [ ] Code Gia sư (độ rộng, Markdown, thẻ gợi ý, thu gọn/phóng to) + test.
-- [ ] e2e + ảnh 3 cỡ × sáng/tối; gộp vào main; deploy PROD từ worktree sạch; ghi Kết quả.
+- [ ] e2e + ảnh 3 cỡ × sáng/tối; deploy PROD từ worktree sạch; ghi Kết quả.
 
 ### Kết quả
 - (chưa có)
