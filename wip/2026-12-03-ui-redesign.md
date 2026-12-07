@@ -1,6 +1,6 @@
 # Làm mới giao diện: sinh động, cuốn hút, dễ dùng (6 → ≥ 8/10)
 
-Trạng thái: ⏳ trong hàng đợi
+Trạng thái: 🔄 bước 1–2 xong (Q39a); bước 3 chia cho Q39b–e
 
 ### Input
 - Owner chấm UI hiện tại 6/10.
@@ -19,12 +19,22 @@ Trạng thái: ⏳ trong hàng đợi
 - Kiểm ở 390 / 768 / 1440 px × sáng / tối; không tràn chữ, không vỡ khung, không lỗi console.
 
 ### Plan
-- [ ] Chấm điểm hiện tại từng màn (ảnh + bảng).
-- [ ] Mockup hướng mới (design system cập nhật + các màn ưu tiên) + ảnh 4 cỡ × sáng/tối.
-- [ ] Code theo mockup, từng màn một, e2e + so ảnh.
+- [x] Chấm điểm hiện tại từng màn (ảnh + bảng): [bảng điểm](../docs/reviews/2026-12-08-ui-redesign-baseline/index.md) — 11 màn, trung bình **5,9/10**; ảnh 1440 sáng + 390 tối cùng thư mục.
+- [x] Mockup hướng mới (design system cập nhật + các màn ưu tiên) + ảnh: demo `#/redesign/*` ([screens/redesign.md](../docs/specs/design/screens/redesign.md)), 11 màn × 390/768/1440 × sáng/tối (`screenshots/redesign-*`; ảnh 1920 không lưu, như quy ước repo). Token mới ở [design-system.md](../docs/specs/design-system.md) + `globals.css`.
+- [ ] Code theo mockup, từng màn một, e2e + so ảnh. Chia nhóm (mỗi worker chỉ sửa file của nhóm mình; token/`globals.css` đã xong ở Q39a, **không sửa lại**):
+  - **Q39b — Bản đồ lộ trình + Hôm nay + điều hướng điện thoại.** Mockup `#/redesign/today`, `#/redesign/road` (+ tab dưới). File: `apps/web/src/components/road/` (`road-view.tsx`, `road-parts.tsx`, `road-node.ts`, `road.css`, `day-view.tsx`, `day-map*.tsx`, `day-side.tsx`, `day-finish.tsx`, `road-finish.tsx`, `milestone-screen.tsx`, `pace-*.tsx`, `road-weeks.tsx`), `components/plan/` (`today-tasks.tsx`, `suggestion-card.tsx`, `shared.tsx`), `components/shell/tab-bar.tsx` + `top-bar.tsx`, trang `app/(app)/ielts/plan/**`. Chữ mới: `i18n.ts` khoá `road.*`/`plan.*` chỉ khi cần.
+  - **Q39c — Màn học thẻ + màn kết quả bài.** Mockup `#/redesign/result` (+ thẻ hiện có `#/ielts/cards/*`). File: `components/grammar/lesson-cards.tsx`, `lesson-view.tsx`, `practice-runner.tsx`, `check-runner.tsx`, `components/lessons/lesson-screen.tsx`, `exercise-block.tsx`, `components/ws/result-parts.tsx`, `components/take/take-header.tsx`, trang `app/(app)/ielts/[skill]/[id]/result`, `grammar/check/result`.
+  - **Q39d — Từ vựng + Đề thi thử.** Mockup `#/redesign/vocab`, `#/redesign/exam`. File: `components/vocab/` (`groups-tab.tsx`, `decks-view.tsx`, `entry-card.tsx`, `library-view.tsx`, `group-session.tsx`), `app/(app)/ielts/vocab/**`, `app/(app)/ielts/exam/**` (`exam-select.tsx`), `app/(app)/ielts/mock-tests/**` (`test-card.tsx`), `components/list/` chỉ phần thẻ.
+  - **Q39e — Tài khoản / Tôi / Cài đặt + Luyện tập hub + trạng thái trống-tải-lỗi chung.** Mockup `#/redesign/me`, `#/redesign/practice`, `#/redesign/states`. File: `components/shell/me-hub.tsx`, `page-loading.tsx`, `not-found-view.tsx`, `sub-head.tsx`, **thêm** `components/ui/state-card.tsx` (thẻ trạng thái: hình mầm + câu + nút; Q39b–d dùng lại sau khi Q39e xong, trong lúc chờ giữ nguyên trạng thái hiện có), `app/(app)/ielts/me/`, `ielts/practice/`, `account/`, `settings/`, `app/(app)/loading.tsx`, `not-found.tsx`.
+  - Luật chung cho cả 4 nhóm: bám [screens/redesign.md](../docs/specs/design/screens/redesign.md) (7 luật), chỉ dùng token, chữ mới vào `i18n.ts` cả vi + en, hiệu ứng tắt khi giảm chuyển động, e2e + ảnh 390/768/1440/1920 × sáng/tối.
 - [ ] Chấm lại → bảng trước/sau.
 - [ ] Ghi Kết quả.
 
 ### Kết quả
 
-- (chưa có)
+**Q39a (bước 1–2), 2026-12-08**
+- Bảng điểm trước: trung bình **5,9/10** trên 11 màn (thấp nhất: trạng thái chung 5, Hôm nay/Kết quả/Từ vựng/Đề thi/Luyện tập/Tôi 5,5). 5 nguyên nhân chung: phẳng một sắc, thiếu "khoảnh khắc", khung không thống nhất, thừa điều khiển đầu trang, trạng thái phụ không có thiết kế chung. Chi tiết: [bảng điểm](../docs/reviews/2026-12-08-ui-redesign-baseline/index.md).
+- Design system: thêm mục "Hướng mới Mint Play" ở [design-system.md](../docs/specs/design-system.md); token `elev-card`, `elev-lift`, `radius-hero`, `dur-*`, `ease-pop` đã vào `apps/web/src/app/globals.css` (chỉ thêm, giao diện hiện tại không đổi).
+- Mockup: module `redesign` trong demo chung, 11 màn × 3 cỡ × sáng/tối, 0 tràn ngang, 0 lỗi console; `check-tokens` và `check-doc-links` xanh.
+- Quyết định tự đưa: giữ bộ màu Bạc hà (không đổi thương hiệu); thêm màu kỹ năng vào ô icon thay vì màu mới; hình minh hoạ là SVG mầm cây tự vẽ bằng token (không ảnh ngoài); không đụng route cũ của mockup (route mới `#/redesign/*`) để các worker song song không xung đột; ảnh 1920 không lưu (quy ước repo giữ 3 cỡ).
+- Còn lại: bước 3 (Q39b–e, nhóm file ở trên), bước 4 chấm lại (so với cột "Mục tiêu" trong bảng điểm), bước 5 ghi kết quả cuối.

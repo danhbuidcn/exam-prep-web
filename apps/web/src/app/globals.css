@@ -58,6 +58,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-hero: 1.75rem;
+  --shadow-card: var(--elev-card);
+  --shadow-lift: var(--elev-lift);
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -96,6 +100,11 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 1rem;
+  --elev-card: 0 4px 12px rgb(47 45 51 / 0.06);
+  --elev-lift: 0 10px 24px rgb(47 45 51 / 0.12);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
   --sidebar: #F4F0E9;
   --sidebar-foreground: #2F2D33;
   --sidebar-primary: #5BBE98;
@@ -107,6 +116,8 @@
 }
 
 .dark {
+  --elev-card: 0 4px 12px rgb(0 0 0 / 0.3);
+  --elev-lift: 0 10px 24px rgb(0 0 0 / 0.45);
   --exam: #4C2A8A;
   --skill-l: #7DD3FC;
   --skill-r: #C4B5FD;

@@ -1,6 +1,6 @@
 /* Làm mới giao diện (Q39a) · tiền tố .rd- · chỉ dùng token.
-   Token mới (cũng ghi ở design-system.md và apps/web globals.css): --shadow-card, --shadow-lift, --radius-hero, --ease-out, --dur-fast/--dur/--dur-slow, màu nền nhạt theo kỹ năng --k (color-mix). */
-.frame { --shadow-card:0 4px 12px rgba(47,45,51,.06); --shadow-lift:0 10px 24px rgba(47,45,51,.12); --radius-hero:28px; --ease-out:cubic-bezier(.22,1,.36,1); --dur-fast:150ms; --dur:240ms; --dur-slow:480ms; }
+   Token mới (cũng ghi ở design-system.md và apps/web globals.css): --elev-card, --elev-lift, --radius-hero, --ease-pop, --dur-fast/--dur/--dur-slow, màu nền nhạt theo kỹ năng --k (color-mix). */
+.frame { --elev-card:0 4px 12px rgba(47,45,51,.06); --elev-lift:0 10px 24px rgba(47,45,51,.12); --radius-hero:28px; --ease-pop:cubic-bezier(.22,1,.36,1); --dur-fast:150ms; --dur-base:240ms; --dur-slow:480ms; }
 .rd { display:flex; flex-direction:column; gap:20px; }
 .rd.rd-narrow { max-width:var(--page-narrow); }
 .rd.rd-center { align-items:center; text-align:center; position:relative; }
@@ -12,12 +12,12 @@
 
 /* Hero: nền gradient bạc hà nhạt, một nút chính */
 .rd-hero { position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px 20px; padding:24px; border-radius:var(--radius-hero); overflow:hidden;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 22%,var(--card)),var(--card) 70%); border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border)); box-shadow:var(--shadow-card); }
+  background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 22%,var(--card)),var(--card) 70%); border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border)); box-shadow:var(--elev-card); }
 .rd-hero h2 { font-size:22px; line-height:30px; font-weight:700; } .rd-hero p { color:var(--muted-fg); margin-top:2px; }
 .rd-htxt { min-width:0; } .rd-hring { display:flex; }
 .rd-streak { display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 12px; border-radius:999px; background:color-mix(in srgb,var(--amber) 18%,transparent); color:var(--warning); font-weight:700; }
-.rd-go { grid-column:1 / -1; width:100%; height:52px; font-size:16px; box-shadow:var(--shadow-card); transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast); }
-.rd-go:hover { transform:translateY(-1px); box-shadow:var(--shadow-lift); } .rd-go:active { transform:translateY(1px); }
+.rd-go { grid-column:1 / -1; width:100%; height:52px; font-size:16px; box-shadow:var(--elev-card); transition:transform var(--dur-fast) var(--ease-pop), box-shadow var(--dur-fast); }
+.rd-go:hover { transform:translateY(-1px); box-shadow:var(--elev-lift); } .rd-go:active { transform:translateY(1px); }
 .rd-slim { padding:16px 20px; } .rd-slim .rd-go { grid-column:auto; width:auto; height:48px; }
 @container app (min-width:768px) { .rd-hero:not(.rd-win):not(.rd-slim) { grid-template-columns:auto 1fr auto auto; } .rd-hero:not(.rd-slim) .rd-go { grid-column:auto; width:auto; padding:0 28px; } }
 @container app (max-width:520px) { .rd-slim { grid-template-columns:auto 1fr; } .rd-slim .rd-go { grid-column:1 / -1; width:100%; } }
@@ -26,26 +26,26 @@
 
 /* Việc trong ngày: ô icon theo màu kỹ năng */
 .rd-list { display:flex; flex-direction:column; gap:10px; }
-.rd-task { display:flex; align-items:center; gap:14px; min-height:68px; padding:12px 16px; border-radius:20px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-card);
-  transition:transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast); }
+.rd-task { display:flex; align-items:center; gap:14px; min-height:68px; padding:12px 16px; border-radius:20px; background:var(--card); border:1px solid var(--border); box-shadow:var(--elev-card);
+  transition:transform var(--dur-fast) var(--ease-pop), border-color var(--dur-fast); }
 .rd-task:hover { transform:translateY(-1px); border-color:color-mix(in srgb,var(--k) 45%,var(--border)); }
 .rd-ticon { flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:color-mix(in srgb,var(--k,var(--primary-text)) 14%,transparent); color:var(--k,var(--primary-text)); }
 .rd-tbody { flex:1; min-width:0; display:flex; flex-direction:column; } .rd-tbody b { font-weight:600; font-size:15px; } .rd-tbody small { color:var(--muted-fg); }
 .rd-check { flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--input); display:inline-flex; align-items:center; justify-content:center; color:var(--primary-fg); }
-.rd-task.done .rd-check { background:var(--primary); border-color:var(--primary); animation:rd-pop var(--dur-slow) var(--ease-out); } .rd-task.done .rd-tbody b { color:var(--muted-fg); text-decoration:line-through; }
+.rd-task.done .rd-check { background:var(--primary); border-color:var(--primary); animation:rd-pop var(--dur-slow) var(--ease-pop); } .rd-task.done .rd-tbody b { color:var(--muted-fg); text-decoration:line-through; }
 
 /* Lộ trình */
 .rd-banner { padding:20px 24px; border-radius:var(--radius-hero); background:color-mix(in srgb,var(--skill-l) 16%,var(--card)); border:1px solid color-mix(in srgb,var(--skill-l) 30%,var(--border)); display:flex; flex-direction:column; gap:6px; }
 .rd-banner h2 { font-size:22px; line-height:30px; font-weight:700; } .rd-banner small { color:var(--muted-fg); }
 .rd-bar { height:8px; border-radius:999px; background:color-mix(in srgb,var(--foreground) 10%,transparent); overflow:hidden; } .rd-bar i { display:block; height:100%; border-radius:inherit; background:var(--primary); }
 .rd-path { display:flex; flex-direction:column; align-items:center; gap:18px; padding:8px 0 24px; }
-.rd-node { position:relative; transform:translateX(var(--off)); } .rd-node button { width:76px; height:76px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 6px 0 color-mix(in srgb,var(--foreground) 22%,transparent); transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast); }
+.rd-node { position:relative; transform:translateX(var(--off)); } .rd-node button { width:76px; height:76px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 6px 0 color-mix(in srgb,var(--foreground) 22%,transparent); transition:transform var(--dur-fast) var(--ease-pop), box-shadow var(--dur-fast); }
 .rd-node button:active { transform:translateY(4px); box-shadow:0 2px 0 color-mix(in srgb,var(--foreground) 22%,transparent); }
 .rd-node.done button { background:var(--primary); color:var(--primary-fg); } .rd-node.now button { background:var(--skill-l); color:var(--card); width:88px; height:88px; }
 .rd-node.lock button { background:var(--muted); color:var(--muted-fg); box-shadow:0 6px 0 var(--border); }
-.rd-node.now::before { content:""; position:absolute; inset:-8px; border-radius:50%; border:3px solid color-mix(in srgb,var(--skill-l) 55%,transparent); animation:rd-pulse 1.8s var(--ease-out) infinite; }
-.rd-node.fresh button { animation:rd-unlock var(--dur-slow) var(--ease-out); background:var(--primary); color:var(--primary-fg); }
-.rd-tip { position:absolute; right:calc(100% + 16px); top:50%; transform:translateY(-50%); white-space:nowrap; padding:6px 14px; border-radius:14px; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow-card); font-weight:700; text-align:center; }
+.rd-node.now::before { content:""; position:absolute; inset:-8px; border-radius:50%; border:3px solid color-mix(in srgb,var(--skill-l) 55%,transparent); animation:rd-pulse 1.8s var(--ease-pop) infinite; }
+.rd-node.fresh button { animation:rd-unlock var(--dur-slow) var(--ease-pop); background:var(--primary); color:var(--primary-fg); }
+.rd-tip { position:absolute; right:calc(100% + 16px); top:50%; transform:translateY(-50%); white-space:nowrap; padding:6px 14px; border-radius:14px; background:var(--card); border:1px solid var(--border); box-shadow:var(--elev-card); font-weight:700; text-align:center; }
 .rd-tip small { display:block; font-weight:400; color:var(--muted-fg); font-size:12px; }
 
 /* Luyện tập: nhóm theo kỹ năng, lưới tự giãn lấp bề rộng */
@@ -54,13 +54,13 @@
 .rd-group { display:flex; flex-direction:column; gap:10px; } .rd-group h2 { font-size:13px; line-height:16px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:var(--k); }
 .rd-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:24px 32px; align-items:start; }
 .rd-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
-.rd-tile { display:flex; flex-direction:column; gap:12px; min-height:104px; padding:16px; transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast); }
-.rd-tile:hover { transform:translateY(-2px); box-shadow:var(--shadow-lift); }
+.rd-tile { display:flex; flex-direction:column; gap:12px; min-height:104px; padding:16px; transition:transform var(--dur-fast) var(--ease-pop), box-shadow var(--dur-fast); }
+.rd-tile:hover { transform:translateY(-2px); box-shadow:var(--elev-lift); }
 
 /* Từ vựng */
 .rd-chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; } .rd-chips .chip { height:40px; padding:0 16px; font-size:14px; flex:none; } .rd-chips .chip.on { background:var(--primary); color:var(--primary-fg); font-weight:700; }
 .rd-vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
-.rd-vcard { position:relative; display:flex; flex-direction:column; gap:4px; padding:18px 18px 16px 22px; overflow:hidden; transition:transform var(--dur-fast) var(--ease-out); }
+.rd-vcard { position:relative; display:flex; flex-direction:column; gap:4px; padding:18px 18px 16px 22px; overflow:hidden; transition:transform var(--dur-fast) var(--ease-pop); }
 .rd-vcard::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--skill-r); } .rd-vcard:hover { transform:translateY(-2px); }
 .rd-vcard.next { border-color:var(--primary); } .rd-vcard b { font-size:16px; line-height:22px; } .rd-vcard small { color:var(--muted-fg); }
 .rd-lvl { align-self:flex-start; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; background:color-mix(in srgb,var(--skill-r) 14%,transparent); color:var(--skill-r); }
@@ -81,7 +81,7 @@
 .rd-stats .card { display:flex; flex-direction:column; padding:14px 8px; } .rd-stats b { font-size:20px; line-height:28px; font-variant-numeric:tabular-nums; } .rd-stats small { color:var(--muted-fg); }
 .rd-actions { display:flex; flex-direction:column; gap:10px; width:100%; max-width:360px; }
 .rd-burst { position:absolute; left:50%; top:96px; width:0; height:0; pointer-events:none; } .rd-win .rd-burst { left:60px; top:50%; }
-.rd-burst i { position:absolute; width:10px; height:10px; border-radius:3px; background:var(--primary); opacity:0; animation:rd-burst 900ms var(--ease-out) 1 both; }
+.rd-burst i { position:absolute; width:10px; height:10px; border-radius:3px; background:var(--primary); opacity:0; animation:rd-burst 900ms var(--ease-pop) 1 both; }
 .rd-burst i:nth-child(2) { background:var(--skill-w); --dx:-70px; --dy:-50px; animation-delay:40ms; } .rd-burst i:nth-child(3) { background:var(--skill-s); --dx:70px; --dy:-60px; animation-delay:80ms; }
 .rd-burst i:nth-child(4) { background:var(--skill-l); --dx:-40px; --dy:-90px; animation-delay:60ms; } .rd-burst i:nth-child(5) { background:var(--skill-r); --dx:48px; --dy:-86px; animation-delay:100ms; } .rd-burst i:nth-child(6) { --dx:0px; --dy:-100px; animation-delay:20ms; } .rd-burst i:nth-child(1) { --dx:-88px; --dy:-20px; }
 
@@ -94,7 +94,7 @@
 
 /* Thanh tab dưới (điện thoại, tablet): mục đang chọn có viên thuốc nền */
 @container app (max-width:1023px) {
-  .shell:has(.rd) .tabbar a, .shell:has(.rd) .tabbar button { position:relative; }
+  .shell:has(.rd) .tabbar a, .shell:has(.rd) .tabbar button { position:relative; font-size:12px; line-height:16px; }
   .shell:has(.rd) .tabbar .on::before { content:""; position:absolute; top:6px; width:56px; height:30px; border-radius:999px; background:color-mix(in srgb,var(--primary) 20%,transparent); z-index:-1; }
 }
 @keyframes rd-pop { 0% { transform:scale(.6); } 60% { transform:scale(1.2); } 100% { transform:scale(1); } }

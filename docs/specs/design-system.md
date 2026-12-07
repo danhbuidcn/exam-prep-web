@@ -26,6 +26,23 @@ Cùng phong cách với Daynest (bộ màu Bạc hà, nền ấm, bo tròn); fon
 
 Tối: class `dark` trên `<html>`. Tương phản chữ ≥ 4,5:1 cả 2 chế độ.
 
+## Hướng mới "Mint Play" (Q39a, 2026-12-08)
+
+Giữ bảng màu trên; thêm token (ở `apps/web/src/app/globals.css` và mockup `redesign.css`) và luật dùng. Chi tiết + demo: [screens/redesign.md](design/screens/redesign.md).
+
+| Token | Giá trị | Dùng cho |
+| --- | --- | --- |
+| `elev-card` · `elev-lift` (Tailwind `shadow-card` · `shadow-lift`) | sáng `0 4 12 rgb(47 45 51 / .06)` · `0 10 24 / .12`; tối `rgb(0 0 0 / .3)` · `/ .45` | Bóng thẻ · bóng khi rê/nổi |
+| `radius-hero` (`rounded-hero`) | 1.75rem (28) | Khối hero đầu màn, banner chặng |
+| `dur-fast` · `dur-base` · `dur-slow` | 150 · 240 · 480 ms | Rê/bấm · chuyển cảnh · hiệu ứng "xong" |
+| `ease-pop` | `cubic-bezier(.22,1,.36,1)` | Mọi chuyển động nảy nhẹ |
+| Nền nhạt theo kỹ năng | `color-mix(in srgb, var(--skill-x) 14%, transparent)` | Ô icon 44×44 bo 14, chip, dải nhấn thẻ |
+| Hero | gradient `primary` 22% → `card`, viền `primary` 30%, bo 28 | Khối "việc chính" của màn |
+
+- Mỗi màn: 1 nút chính cao 52 (hero) hoặc 48; hiệu ứng chỉ cho tick xong, mở khoá, xong bài, và đều tắt khi `prefers-reduced-motion`.
+- Tab dưới: mục đang chọn có viên thuốc nền `primary/20`, nhãn 12 px.
+- Component dùng chung mới (Q39e viết): thẻ trạng thái (hình mầm + câu + nút) và khung chờ lướt sáng; Q39b–d dùng lại.
+
 ## Chữ, khoảng cách, icon
 
 - Font **Be Vietnam Pro** (400–700). Số liệu: `tabular-nums`.

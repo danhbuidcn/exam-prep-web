@@ -59,7 +59,7 @@
       return '<a class="card rd-vcard' + (c[4] ? ' next' : '') + '" href="#/ielts/vocab"><span class="rd-lvl">' + c[2] + '</span><b>' + c[0] + '</b><small>' + c[1] + '</small><span class="rd-vmeta">' + c[3] + ' từ · khoảng ' + c[3] + ' phút' + (c[4] ? ' <em>Tiếp theo</em>' : '') + '</span></a>';
     }).join('');
     return '<div class="page rd">' + head(A, 'Từ vựng') + '<section class="rd-hero rd-slim"><div class="rd-hring">' + A.ui.ring(0, 72) + '</div><div class="rd-htxt"><h2>Học nhóm mới</h2><p>Đám cưới và hôn nhân · 7 từ</p></div><a class="btn pri rd-go" href="#/ielts/vocab"><span>Bắt đầu học</span></a></section>' +
-      '<div class="rd-chips"><button class="chip on">Nhóm từ</button><button class="chip mut">Gốc từ</button><button class="chip mut">Ôn tập</button><button class="chip mut">Từ của tôi</button></div><div class="rd-vgrid">' + list + '</div></div>';
+      '<div class="rd-chips"><button class="chip on">Nhóm từ</button><button class="chip mut">Gốc từ</button><button class="chip mut">Ôn tập</button><button class="chip mut">Từ của tôi</button><button class="chip mut">' + A.ic('sliders', 14) + 'Lọc</button></div><div class="rd-vgrid">' + list + '</div></div>';
   }
   /* 5 · Đề thi thử: bộ đề dạng thẻ, một việc chính mỗi thẻ */
   function exam(q, A) {
