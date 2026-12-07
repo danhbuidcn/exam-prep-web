@@ -92,7 +92,7 @@ const LISTS = [
   { id: "errors", path: "/ielts/error-log", item: "[data-testid=list-frame] ul > li", max: 10, search: "Test 1", filter: null, paged: "page", title: "l16-nhat-ky-loi", seed: seedHistory },
   { id: "samples", path: "/ielts/samples?size=2", item: "[data-testid=list-grid] > a", max: 2, search: "letter", filter: ["type", "t2"], paged: "page", title: "l17-mau-bai" },
   { id: "sounds", path: "/ielts/pronunciation/sounds", item: "tr[data-sound]", max: 48, search: "sh", filter: ["family", "vowel"], paged: null, title: "l20-bang-44-am" },
-  { id: "roots", path: "/ielts/vocab?tab=groups&type=root", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
+  { id: "roots", path: "/ielts/vocab?tab=roots", item: "[data-testid=list-card]", max: 12, search: "chạy", filter: ["cefr", "B1"], paged: "page", title: "l2-goc-tu" },
 ];
 
 const seeded = new Set();
