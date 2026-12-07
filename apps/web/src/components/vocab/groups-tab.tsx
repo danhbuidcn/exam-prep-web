@@ -18,10 +18,10 @@ export type GroupsView =
 
 function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {
   const tr = (key: string) => t(locale, key);
-  const type: ListFilterDef = { key: "type", label: tr("list.f.type"), sticky: view.mode === "roots", options: GROUP_TYPES.map((v) => ({ value: v, label: tr(`grp.type.${v}`) })) };
+  const type: ListFilterDef = { key: "type", label: tr("list.f.type"), options: GROUP_TYPES.filter((v) => v !== "root").map((v) => ({ value: v, label: tr(`grp.type.${v}`) })) };
   const cefr: ListFilterDef = { key: "cefr", label: tr("list.f.cefr"), options: levelOptions(["A1", "A2", "B1", "B2", "C1"]) };
   if (view.mode === "roots") {
-    return [type, cefr, { key: "status", label: tr("list.f.status"), options: ["new", "doing", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) }];
+    return [cefr, { key: "status", label: tr("list.f.status"), options: ["new", "doing", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) }];
   }
   return [
     type,
@@ -58,7 +58,7 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
       highlight={group.status === "next"}
       title={locale === "vi" ? group.titleVi : group.titleEn}
       sub={locale === "vi" ? group.titleEn : group.titleVi}
-      meta={[group.cefr, fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
+      meta={[group.cefr, ...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []), fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
       href={`/ielts/vocab/group/${group.slug}`}
       action={done ? tr("list.relearn") : tr("list.learn")}
     />
@@ -68,7 +68,7 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
 export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const { result } = view;
-  // Choosing "root" opens the roots list, so the groups list shows no number on that choice.
+  // Roots have their own tab, so the type filter of the groups list has no "root" choice and no number for it.
   const { type: typeCounts, ...otherFacets } = result.facets;
   const facets = view.mode === "groups" ? { ...otherFacets, type: Object.fromEntries(Object.entries(typeCounts ?? {}).filter(([key]) => key !== "root")) } : otherFacets;
   return (

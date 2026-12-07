@@ -17,12 +17,13 @@ import { TodayBlock } from "@/components/vocab/today-block";
 import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/components/vocab/types";
 
 type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; status?: string; page?: string; size?: string; use?: string; source?: string; kind?: string };
-type Tab = "groups" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
+type Tab = "groups" | "roots" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
 
-// 4 top tabs (F9). The F1 lists (decks, collocations, phrasal verbs, ideas) stay under Library until the owner decides where they go.
-const TABS: Tab[] = ["groups", "review", "mine", "lib", "decks", "colloc", "phrasal", "ideas"];
-const TOP: { key: "groups" | "review" | "mine" | "lib"; tabs: Tab[] }[] = [
+// 5 top tabs (F9; Roots is its own tab since 2026-12-07). The F1 lists (decks, collocations, phrasal verbs, ideas) stay under Library until the owner decides where they go.
+const TABS: Tab[] = ["groups", "roots", "review", "mine", "lib", "decks", "colloc", "phrasal", "ideas"];
+const TOP: { key: "groups" | "roots" | "review" | "mine" | "lib"; tabs: Tab[] }[] = [
   { key: "groups", tabs: ["groups"] },
+  { key: "roots", tabs: ["roots"] },
   { key: "review", tabs: ["review"] },
   { key: "mine", tabs: ["mine"] },
   { key: "lib", tabs: ["lib", "decks", "colloc", "phrasal", "ideas"] },
@@ -42,8 +43,8 @@ export default async function VocabPage({ searchParams }: { searchParams: Promis
   let body: React.ReactNode;
   let rail: React.ReactNode = null;
   try {
-    if (tab === "groups") {
-      const roots = query.type === "root";
+    if (tab === "groups" || tab === "roots") {
+      const roots = tab === "roots";
       const [list, overview, result] = await Promise.all([
         callApi<GroupList>("GET", "/ielts/vocab/groups"),
         callApi<OverviewWithAi>("GET", "/ielts/vocab/overview"),

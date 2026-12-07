@@ -14,15 +14,17 @@ const iconButton = "flex size-9 shrink-0 items-center justify-center rounded-xl 
 const mainButton = "inline-flex h-10 shrink-0 items-center justify-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/80 max-md:h-11";
 
 /**
- * "Hôm nay" block: 2 tasks in order — review the due words, then learn the next group.
- * Only the current task has the main button; when nothing is due the group is the current task.
+ * "Hôm nay" block: review the due words (only when some are due or it was done today), then learn the next group.
+ * Only the current task has the main button. "Nothing due" is not a task, so it is not listed or counted.
  */
 export function TodayBlock({ list, overview, locale }: { list: GroupList; overview: VocabOverview; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [dialog, setDialog] = useState<"settings" | "help" | null>(null);
-  const reviewDone = overview.todayDone.review || overview.due === 0;
+  const showReview = overview.due > 0 || overview.todayDone.review;
+  const reviewDone = !showReview || overview.todayDone.review;
   const groupDone = overview.todayDone.group || !list.next;
   const count = Number(overview.todayDone.review) + Number(overview.todayDone.group);
+  const total = Number(showReview) + 1;
   const reviewCurrent = !reviewDone;
   const groupCurrent = reviewDone && !groupDone;
 
@@ -45,7 +47,7 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
     <section className="flex flex-col gap-3 rounded-[20px] border bg-card px-4 py-3.5 shadow-[0_4px_12px_rgba(47,45,51,0.06)] sm:px-5" data-testid="today-block">
       <div className="flex items-center gap-2">
         <b className="text-base">{tr("grp.today")}</b>
-        <span className="text-xs text-muted-foreground">{fill(tr("grp.todayCount"), { n: count })}</span>
+        <span className="text-xs text-muted-foreground">{fill(tr("grp.todayCount"), { n: count, total })}</span>
         <span className="flex-1" />
         <button type="button" className={iconButton} aria-label={tr("vocab.settings")} onClick={() => setDialog("settings")}>
           <SlidersHorizontal className="size-[18px]" aria-hidden />
@@ -53,16 +55,17 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
         <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("grp.help")} onClick={() => setDialog("help")}>?</button>
       </div>
       <ol className="flex flex-col gap-2">
+        {showReview &&
+          row(
+            1,
+            overview.todayDone.review,
+            reviewCurrent,
+            fill(tr("grp.todayReview"), { n: overview.due }),
+            null,
+            reviewCurrent ? <Link href="/ielts/vocab/review?kind=review" className={mainButton}>{tr("grp.startReview")}</Link> : null,
+          )}
         {row(
-          1,
-          overview.todayDone.review,
-          reviewCurrent,
-          overview.due > 0 ? fill(tr("grp.todayReview"), { n: overview.due }) : tr("grp.todayReviewNone"),
-          null,
-          reviewCurrent ? <Link href="/ielts/vocab/review?kind=review" className={mainButton}>{tr("grp.startReview")}</Link> : null,
-        )}
-        {row(
-          2,
+          total,
           overview.todayDone.group,
           groupCurrent,
           list.next ? tr("grp.todayLearn") : tr("grp.todayLearnNone"),
