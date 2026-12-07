@@ -50,6 +50,7 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
   const [, startTransition] = useTransition();
   const topRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const sideRef = useRef<HTMLElement>(null);
   const scrolled = useRef(false);
 
   // A new server snapshot (after finishing an item) replaces what was cached for the current unit; other units are fetched again when opened.
@@ -61,6 +62,25 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     const top = topRef.current;
     if (top) rootRef.current?.style.setProperty("--rtop-h", `${top.offsetHeight}px`);
   });
+
+  // Right column: sticky under the top bar; when taller than the window its bottom sticks instead, so it scrolls with the page (no inner scrollbar).
+  useEffect(() => {
+    const side = sideRef.current;
+    const root = rootRef.current;
+    if (!side || !root) return;
+    const place = () => {
+      const below = (topRef.current?.offsetHeight ?? 56) + 16;
+      root.style.setProperty("--rside-top", `${Math.min(below, window.innerHeight - side.offsetHeight - 16)}px`);
+    };
+    place();
+    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
+    watch?.observe(side);
+    window.addEventListener("resize", place);
+    return () => {
+      watch?.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, []);
 
   const days = cache[unitNo] ?? null;
   const unit = map.units[unitNo - 1];
@@ -358,7 +378,7 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
           </div>
         </div>
 
-        <aside className="rside" aria-label={t(locale, "map.sideLabel")} data-testid="map-side">
+        <aside className="rside" ref={sideRef} aria-label={t(locale, "map.sideLabel")} data-testid="map-side">
           {panelDay && (
             <section className="rcard rstep" aria-labelledby="rsp-t" data-testid="map-card">
               <DayCard
@@ -424,8 +444,8 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
                     </>
                   ) : (
                     <>
-                      {t(locale, "band.none")} <span>·</span>{" "}
-                      <Link href="/ielts/diagnostic" className="text-base underline">
+                      {t(locale, "band.none")}
+                      <Link href="/ielts/diagnostic" className="block text-base underline">
                         {t(locale, "band.doSurvey")}
                       </Link>
                     </>

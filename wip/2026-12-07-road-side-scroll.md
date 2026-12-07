@@ -18,7 +18,7 @@ Owner 2026-12-07 (`/ielts/plan`, 1920 px, ảnh: cuộn bị nhảy):
 - Theo mockup [road.md](../docs/specs/design/screens/road.md); mockup cũng sai thì sửa mockup trước. Chữ chỉ trong i18n. Không sửa màn học (Q36c), Luyện tập/Từ vựng/Nói/Gia sư (Q36b).
 
 ### Plan
-- [ ] Sửa mockup (nếu cần) + code cột phải, banner, thanh trên; quét cả `(app)` tìm cuộn lồng khác và sửa.
+- [x] Sửa mockup (nếu cần) + code cột phải, banner, thanh trên; quét cả `(app)` tìm cuộn lồng khác và sửa.
 - [ ] e2e + ảnh 4 cỡ × sáng/tối; ghi Kết quả; deploy PROD.
 
 ### Kết quả

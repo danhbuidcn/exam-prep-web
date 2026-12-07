@@ -37,7 +37,7 @@
 /* ── Thanh trên (dính) ── */
 .road .rtop { position:sticky; top:0; z-index:6; background:var(--background); border-bottom:1px solid var(--border); }
 .road .rtop-in { margin:0; padding:10px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:13px; }
-.road .rband { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:999px; font-weight:500;
+.road .rband { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; height:30px; padding:0 12px; border-radius:999px; font-weight:500;
   background:color-mix(in srgb,var(--primary) 12%,transparent); color:var(--primary-text); font-variant-numeric:tabular-nums; }
 .road .rband b { font-weight:700; }
 .road .rband .arr { color:var(--muted-foreground); }
@@ -70,6 +70,7 @@
 .road .rch small { display:block; color:var(--muted-foreground); font-size:12px; }
 .road .rtro-s { width:40px; height:40px; border-radius:12px; flex:none; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--amber) 16%,transparent); color:var(--warning); }
 .road .rbig { font-size:28px; line-height:36px; font-weight:700; font-variant-numeric:tabular-nums; }
+.road .rbig a { white-space:nowrap; }
 .road .rbig span { font-size:16px; font-weight:500; color:var(--muted-foreground); }
 .road .rmsl { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
 .road .rmsl li { display:flex; flex-direction:column; align-items:center; padding:6px 4px; border-radius:12px; background:var(--muted); font-size:12px; color:var(--muted-foreground); text-align:center; }
@@ -187,9 +188,6 @@
 .road .rstep .rsh-l { max-height:none; overflow:visible; }
 .road .rstep .rsh-tt h2 { font-size:18px; }
 .road .rstep > .btn.ghost.sm { align-self:flex-start; height:36px; padding:0 10px; color:var(--primary-text); }
-@media (min-width:1024px) {
-.road .rside { max-height:calc(100vh - 96px); overflow:auto; overscroll-behavior:contain; padding-bottom:8px; }
-}
 /* Nhãn không đè lên nút/vòng: chừa chỗ cho vòng đoạn (−10px), bóng nút (5px) và viền chọn */
 @media (max-width:767px) {
 .road .rwts { grid-template-columns:repeat(5,minmax(0,1fr)); }
@@ -350,9 +348,11 @@
 .road .rsh-ic.uic { background:var(--u); color:var(--uo); }
 /* Nút hiện tại đã có vòng tiến độ: bỏ viền chọn để không chồng lên vòng */
 .road .road-un.sel.lit:not(:focus-visible) .road-un-c { outline:none; }
-/* Cột phải: dính dưới thanh trên, cao vừa khung */
+/* Cột phải: dính dưới thanh trên; cao hơn khung thì cuộn theo trang (không có thanh cuộn riêng), --rside-top do day-map.tsx tính */
 @media (min-width:1024px) {
-.road .rside { top:calc(var(--rtop-h,56px) + 16px); max-height:calc(var(--vh,900px) - var(--rtop-h,56px) - 32px); gap:12px; }
+.road .rside { top:var(--rside-top,calc(var(--rtop-h,56px) + 16px)); gap:12px; }
+/* Thanh trên ở máy tính chỉ còn chip tiến độ + nút Hôm nay: band, mốc, chuỗi, mục tiêu hôm nay đã nằm ở cột phải */
+.road .rtop .rband, .road .rtop .rms, .road .rtop .fl, .road .rtop .rtoday { display:none; }
 .road .rside .rcard { padding:14px 16px; gap:10px; }
 .road .rsk2 { grid-template-columns:repeat(4,1fr); gap:4px; }
 .road .rsk2 li { flex-direction:column; align-items:flex-start; gap:0; padding:6px 8px; font-size:12px; }

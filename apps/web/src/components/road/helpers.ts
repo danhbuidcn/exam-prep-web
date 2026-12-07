@@ -59,6 +59,8 @@ export const tierName = (locale: Locale, tier: TierCode) => t(locale, `road.tier
 export function revealOnOpen(target: HTMLElement) {
   const rect = target.getBoundingClientRect();
   const bottomBars = 96; // tab bar + FAB margin on phones; harmless on desktop
-  if (rect.top >= 0 && rect.bottom <= window.innerHeight - bottomBars) return;
+  // Visible means below the sticky unit banner too, not just inside the window.
+  const covered = document.querySelector(".road .ubw")?.getBoundingClientRect().bottom ?? 0;
+  if (rect.top >= Math.max(0, covered) && rect.bottom <= window.innerHeight - bottomBars) return;
   window.scrollTo({ top: window.scrollY + rect.top - window.innerHeight * 0.36 });
 }
