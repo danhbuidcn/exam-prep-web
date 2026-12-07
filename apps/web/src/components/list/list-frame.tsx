@@ -5,7 +5,7 @@
 // rendered on the server from the same parameters, so this component only edits the URL.
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { pageCount, pageNumbers, SIZE_MULTIPLIERS } from "@exam-prep/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -226,7 +226,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
  * `footer` replaces the page bar (the "Xem thêm" button of the "Thêm" kind); `paging: false` hides the bar.
  */
 export function ListFrame({
-  locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra, onFilterChange, onClear,
+  locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra, onFilterChange, onClear, collapseFilters,
 }: {
   locale: Locale;
   placeholder: string;
@@ -246,8 +246,11 @@ export function ListFrame({
   onFilterChange?: (key: string, value: string) => void;
   /** Called when the user clears the search and filters. */
   onClear?: () => void;
+  /** One row on top (rule 5 of the new look): the filters hide behind a "Lọc" button, open while one is chosen. */
+  collapseFilters?: boolean;
 }) {
   const { go, pending } = useListNav();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(locale, key), vars);
   const chosen = filters.filter((f) => !f.sticky && state.filters[f.key]);
@@ -264,8 +267,20 @@ export function ListFrame({
     <div ref={frame} className="flex scroll-mt-4 flex-col gap-3" data-testid="list-frame">
       <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         {searchable && <SearchBox value={state.q} placeholder={placeholder} locale={locale} onChange={(q) => go({ q })} />}
-        {filters.length > 0 && (
-          <div className="-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto scroll-fade-x px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0">
+        {collapseFilters && filters.length > 0 && (
+          <button
+            type="button"
+            aria-expanded={filtersOpen || chosen.length > 0}
+            data-testid="filters-toggle"
+            onClick={() => setFiltersOpen((open) => !open)}
+            className="inline-flex h-12 items-center gap-2 rounded-xl border bg-card px-4 text-sm font-medium hover:bg-muted md:h-11"
+          >
+            <SlidersHorizontal className="size-4" aria-hidden />
+            {tr("list.filter")}{chosen.length > 0 && ` · ${chosen.length}`}
+          </button>
+        )}
+        {filters.length > 0 && (!collapseFilters || filtersOpen || chosen.length > 0) && (
+          <div className={cn("-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto scroll-fade-x px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0", collapseFilters && "basis-full")}>
             {filters.map((f) => (
               <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => { onFilterChange?.(f.key, v); go({ filters: { [f.key]: v } }); }} />
             ))}

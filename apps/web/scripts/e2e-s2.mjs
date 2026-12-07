@@ -244,7 +244,7 @@ try {
   ok(await visible(page.getByText("Chọn bộ đề")), "exam select");
   ok((await page.getByText("Sắp có").count()) === 0, "no locked combos");
   await shot("exam-select");
-  await page.getByRole("button", { name: "Bắt đầu thi" }).click();
+  await page.getByRole("button", { name: "Bắt đầu thi" }).first().click();
   await page.waitForURL(/\/ielts\/exam\/run\/[0-9a-f-]{36}$/);
   ok(Number(process.env.VW ?? 1280) < 640 || (await visible(page.getByText("CHẾ ĐỘ THI").first())), "exam header badge");
   ok((await page.getByRole("button", { name: "Tô sáng" }).count()) === 0, "no highlight tool in exam mode");

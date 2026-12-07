@@ -43,7 +43,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
   const Icon = skill === "listening" ? Headphones : BookOpen;
   const info = (
     <>
-      <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl", skill === "listening" ? "bg-sky-600/10 text-sky-700 dark:text-sky-300" : "bg-violet-600/10 text-violet-700 dark:text-violet-300")}>
+      <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl", skill === "listening" ? "bg-skill-l/15 text-skill-l" : "bg-skill-r/15 text-skill-r")}>
         <Icon className="size-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
@@ -52,6 +52,11 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
           {fill(tr("ieltsQuestionsMinutes"), { n: test.question_count, m: MINUTES[skill] })}
           {open && ` · ${fill(tr("ieltsAnswered"), { a: open.answered, n: test.question_count })}`}
         </span>
+        {open && test.question_count > 0 && (
+          <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <i className="block h-full rounded-full bg-primary" style={{ width: `${Math.min(100, Math.round((open.answered / test.question_count) * 100))}%` }} />
+          </span>
+        )}
         {!bare && test.topics.length > 0 && <span className="block truncate text-sm text-muted-foreground">{[...new Set(test.topics)].slice(0, 2).join(" · ")}</span>}
       </span>
     </>
@@ -74,7 +79,7 @@ export function TestCard({ test, locale, bare }: { test: TestSummary & { progres
           </div>
         </div>
       ) : (
-        <button type="button" onClick={() => setScopeOpen(true)} aria-label={test.title} className="flex w-full min-w-0 items-center gap-3 rounded-2xl border bg-card p-4 text-left hover:border-primary/60">
+        <button type="button" onClick={() => setScopeOpen(true)} aria-label={test.title} className="flex w-full min-w-0 items-center gap-3 rounded-[20px] border bg-card p-4 text-left transition-[transform,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-pop)] hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-card motion-reduce:transition-none">
           {info}
           {badge && <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-text">{badge}</span>}
         </button>

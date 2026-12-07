@@ -194,6 +194,8 @@ async function checkList(page, cfg, device, theme) {
   // filter
   if (cfg.filter) {
     const [key, value] = cfg.filter;
+    const toggle = page.locator("[data-testid=filters-toggle]"); // lists with collapsed filters (groups)
+    if ((await toggle.count()) && !(await page.locator(`[data-testid=filter-${key}]`).count())) await toggle.click();
     const select = page.locator(`[data-testid=filter-${key}] select`);
     if (await select.isVisible()) await select.selectOption(value);
     else await page.locator(`[data-testid=filter-${key}] button`, { hasText: value }).first().click(); // ≤ 5 short values are pills on 768+

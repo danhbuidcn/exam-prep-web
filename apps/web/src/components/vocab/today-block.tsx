@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
+import { Ring } from "@/components/plan/shared";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -11,7 +12,7 @@ import type { GroupList, VocabOverview } from "./group-types";
 import { SrsSettingsDialog } from "./srs-settings-dialog";
 
 const iconButton = "flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground max-md:size-11";
-const mainButton = "inline-flex h-10 shrink-0 items-center justify-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/80 max-md:h-11";
+const mainButton = "inline-flex h-[52px] w-full items-center justify-center rounded-2xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-card transition-[transform,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-pop)] hover:-translate-y-px hover:bg-primary/90 hover:shadow-lift active:translate-y-px motion-reduce:transition-none";
 
 /**
  * "Hôm nay" block: review the due words (only when some are due or it was done today), then learn the next group.
@@ -28,51 +29,32 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
   const reviewCurrent = !reviewDone;
   const groupCurrent = reviewDone && !groupDone;
 
-  const row = (n: number, done: boolean, current: boolean, title: string, sub: string | null, action: React.ReactNode) => (
-    <li className={cn("flex flex-wrap items-center gap-3 rounded-2xl border px-3 py-2.5 max-md:flex-col max-md:items-stretch", current ? "border-primary/40 bg-primary/5" : "bg-card")}>
-      <span className="flex min-w-0 flex-1 items-center gap-3">
-        <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold", done ? "bg-success text-white" : current ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
-          {done ? <Check className="size-4" aria-hidden /> : n}
-        </span>
-        <span className="min-w-0">
-          <b className="block truncate">{title}</b>
-          {sub && <span className="block truncate text-xs text-muted-foreground">{sub}</span>}
-        </span>
-      </span>
-      {action}
-    </li>
-  );
+  const finished = reviewDone && groupDone;
+  const next = list.next ? (locale === "vi" ? list.next.titleVi : list.next.titleEn) : null;
+  const percent = overview.groups.total ? overview.groups.done / overview.groups.total : 0;
+  const title = reviewCurrent ? fill(tr("grp.todayReview"), { n: overview.due }) : groupCurrent ? tr("grp.todayLearn") : overview.todayDone.group ? tr("grp.todayAllDone") : tr("grp.todayLearnNone");
+  const sub = reviewCurrent ? null : groupCurrent ? next : null;
+  const action = reviewCurrent ? (
+    <Link href="/ielts/vocab/review?kind=review" className={mainButton}>{tr("grp.startReview")}</Link>
+  ) : groupCurrent && list.next ? (
+    <Link href={`/ielts/vocab/group/${list.next.slug}`} className={mainButton}>{tr("grp.startGroup")}</Link>
+  ) : null;
 
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] border bg-card px-4 py-3.5 shadow-[0_4px_12px_rgba(47,45,51,0.06)] sm:px-5" data-testid="today-block">
-      <div className="flex items-center gap-2">
-        <b className="text-base">{tr("grp.today")}</b>
-        <span className="text-xs text-muted-foreground">{fill(tr("grp.todayCount"), { n: count, total })}</span>
-        <span className="flex-1" />
+    <section className="flex flex-col gap-3 rounded-[var(--radius-hero)] bg-gradient-to-br from-primary/20 via-primary/10 to-card p-5 shadow-card sm:p-6" data-testid="today-block">
+      <div className="flex items-center gap-4">
+        <Ring value={finished ? 1 : percent} size={72} done={finished} label={finished ? "✓" : `${Math.round(percent * 100)}%`} labelClassName="text-sm" />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-medium text-muted-foreground">{tr("grp.today")} · {fill(tr("grp.todayCount"), { n: count, total })}</p>
+          <h2 className="text-xl font-bold leading-7 [overflow-wrap:anywhere]">{title}</h2>
+          {sub && <p className="truncate text-muted-foreground">{sub}{list.next ? ` · ${fill(tr("grp.words"), { n: list.next.wordCount })}` : ""}</p>}
+        </div>
         <button type="button" className={iconButton} aria-label={tr("vocab.settings")} onClick={() => setDialog("settings")}>
           <SlidersHorizontal className="size-[18px]" aria-hidden />
         </button>
         <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("grp.help")} onClick={() => setDialog("help")}>?</button>
       </div>
-      <ol className="flex flex-col gap-2">
-        {showReview &&
-          row(
-            1,
-            overview.todayDone.review,
-            reviewCurrent,
-            fill(tr("grp.todayReview"), { n: overview.due }),
-            null,
-            reviewCurrent ? <Link href="/ielts/vocab/review?kind=review" className={mainButton}>{tr("grp.startReview")}</Link> : null,
-          )}
-        {row(
-          total,
-          overview.todayDone.group,
-          groupCurrent,
-          list.next ? tr("grp.todayLearn") : tr("grp.todayLearnNone"),
-          list.next ? (locale === "vi" ? list.next.titleVi : list.next.titleEn) : null,
-          groupCurrent && list.next ? <Link href={`/ielts/vocab/group/${list.next.slug}`} className={mainButton}>{tr("grp.startGroup")}</Link> : null,
-        )}
-      </ol>
+      {action}
       <SrsSettingsDialog open={dialog === "settings"} onOpenChange={(o) => setDialog(o ? "settings" : null)} locale={locale} />
       <EditDialog open={dialog === "help"} onOpenChange={(o) => setDialog(o ? "help" : null)} title={tr("grp.help")} closeLabel={tr("vocab.close")}>
         <div className="flex flex-col gap-3 text-sm">

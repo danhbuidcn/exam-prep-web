@@ -38,7 +38,7 @@ export function ListCard({
 }) {
   const tones = { success: "bg-success/12 text-success", primary: "bg-primary/10 text-primary-text", muted: "bg-muted text-muted-foreground" };
   return (
-    <article className={cn("flex min-w-0 flex-col gap-2 rounded-[20px] border bg-card p-4", highlight && "border-primary ring-1 ring-primary/30", disabled && "opacity-55")} data-disabled={disabled || undefined} data-testid="list-card">
+    <article className={cn("relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-[20px] border bg-card py-4 pl-5 pr-4 transition-[transform,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-pop)] before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:bg-primary/40 motion-reduce:transition-none", !disabled && "hover:-translate-y-0.5 hover:shadow-card", highlight && "border-primary ring-1 ring-primary/30 before:bg-primary", disabled && "opacity-55")} data-disabled={disabled || undefined} data-testid="list-card">
       <div className="flex min-h-6 items-center justify-between gap-2">
         <span className="text-xs font-semibold leading-4 text-muted-foreground">{kick}</span>
         {chip && <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[chipTone])}>{chip}</span>}

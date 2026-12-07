@@ -50,7 +50,7 @@ export default async function MockTestsPage({ searchParams }: { searchParams: Pr
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="text-sm text-muted-foreground">{tr("mockExamHint")}</p>
         </div>
-        <Link href="/ielts/exam" className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground">{tr("ieltsTabExam")}</Link>
+        <Link href="/ielts/exam" className="inline-flex h-[52px] items-center rounded-2xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-card hover:bg-primary/90 max-sm:w-full max-sm:justify-center">{tr("ieltsTabExam")}</Link>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         {tab === "tests" ? (

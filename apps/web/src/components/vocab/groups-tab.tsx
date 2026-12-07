@@ -52,13 +52,13 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
   const done = group.status === "done";
   return (
     <ListCard
-      kick={tr(`grp.type.${group.type}`)}
+      kick={group.type === "topic" ? group.cefr : `${group.cefr} · ${tr(`grp.type.${group.type}`)}`}
       chip={done ? tr("grp.done") : group.status === "next" ? tr("grp.next") : undefined}
       chipTone={done ? "success" : "primary"}
       highlight={group.status === "next"}
       title={locale === "vi" ? group.titleVi : group.titleEn}
       sub={locale === "vi" ? group.titleEn : group.titleVi}
-      meta={[group.cefr, ...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []), fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
+      meta={[...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []), fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
       href={`/ielts/vocab/group/${group.slug}`}
       action={done ? tr("list.relearn") : tr("list.learn")}
     />
@@ -80,6 +80,7 @@ export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }
       state={frameStateOf(result, GROUPS_PAGE_SIZE)}
       total={result.total}
       defaultSize={GROUPS_PAGE_SIZE}
+      collapseFilters
     >
       <ListGrid>
         {view.mode === "roots"
