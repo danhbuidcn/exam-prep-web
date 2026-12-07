@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { P3Frames } from "./p3-frames";
 import { ScopeDialog } from "./scope-dialog";
 import type { SpeakingList, WritingList } from "./types";
-import { card, chip, outlineBtn } from "./ws-header";
+import { card, chip, outlineBtn, primaryBtn } from "./ws-header";
 
 type Q = Record<string, string | undefined>;
 const T1_TYPES = ["line", "bar", "pie", "table", "map", "process", "mixed"];
@@ -157,6 +157,14 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
   return (
     <>
       <QuotaBanner list={list} locale={locale} />
+      <section aria-label={tr("s4.exam.enter")} className={cn(card, "flex flex-wrap items-center gap-3")}>
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-text"><Mic className="size-5" aria-hidden /></span>
+        <span className="min-w-0 flex-1 basis-56"><b className="block">{tr("s4.exam.enter")}</b><span className="block text-sm text-muted-foreground">{tr("s4.exam.enterHint")}</span></span>
+        <span className="flex flex-wrap gap-2">
+          <Link href="/ielts/speaking/exam?mode=quick" className={primaryBtn}>{tr("s4.exam.enterQuick")}</Link>
+          <Link href="/ielts/speaking/exam?mode=full" className={outlineBtn}>{tr("s4.exam.enterFull")}</Link>
+        </span>
+      </section>
       <div className="flex justify-end">
         {random && <Link href={href({ pick: random.id })} scroll={false} className={outlineBtn}><Shuffle className="size-4" aria-hidden />{tr("s4.random")}</Link>}
       </div>

@@ -1,7 +1,6 @@
 // F11: `resolveRoadTarget` — where "Bắt đầu" of each item goes (deep links to the take screens, F11 table "Link sâu").
 import { listDictation } from "../study/dictation-service";
 import { nextGrammarLesson, nextGrammarLessonIn } from "../study/grammar-service";
-import { listSpeaking } from "../ws/speaking-service";
 import { listWriting } from "../ws/writing-service";
 import { vocabToday } from "../study/vocab-service";
 import { readPartPool, readTypeStats } from "../plan/data";
@@ -10,7 +9,7 @@ import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate }
 import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../user-context";
 import type { SkillCode } from "../plan/band";
-import { MAIN_QUESTION_TYPES, grammarOfUnit, tierOfUnit } from "./curriculum";
+import { MAIN_QUESTION_TYPES, grammarOfUnit } from "./curriculum";
 
 export type RoadTarget = { href: string; title: string | null; questionType: string | null };
 export type TargetRequest = {
@@ -73,12 +72,11 @@ export async function resolveRoadTargets(
     const grammar = item.kind === "grammar" ? grammarOfUnit(item.unit) : null;
     if (grammar) unitTopics.set(item.unit, grammar.topics);
   }
-  const [due, grammar, dictations, writing, speaking, unitGrammar] = await Promise.all([
+  const [due, grammar, dictations, writing, unitGrammar] = await Promise.all([
     wants("vocab_review") ? safely(() => vocabToday(ctx)) : null,
     wants("grammar") ? safely(() => nextGrammarLesson(ctx)) : null,
     wants("dictation") ? safely(() => listDictation(ctx)) : null,
     wants("writing_t1", "writing_t2") ? safely(() => listWriting(ctx, context.module)) : null,
-    wants("speaking") ? safely(() => listSpeaking(ctx)) : null,
     Promise.all([...unitTopics].map(async ([unit, topics]) => [unit, await safely(() => nextGrammarLessonIn(ctx, topics))] as const)),
   ]);
 
@@ -121,13 +119,10 @@ export async function resolveRoadTargets(
         out.set(item.key, test ? { href: `/ielts/writing/${test.id}?task=${item.kind === "writing_t1" ? 1 : 2}`, title: test.name, questionType: null } : plain(fallback));
         break;
       }
-      case "speaking": {
-        const test = pickTest(speaking?.tests);
-        const tier = tierOfUnit(item.unit);
-        const parts = tier === "pre" || tier === "foundation" ? "1" : "1,2,3";
-        out.set(item.key, test ? { href: `/ielts/speaking/${test.id}?parts=${parts}`, title: test.name, questionType: null } : plain(fallback));
+      case "speaking":
+        // Q38: the daily speaking item is the AI examiner's quick round (3 questions).
+        out.set(item.key, plain("/ielts/speaking/exam?mode=quick"));
         break;
-      }
       case "writing_sentence":
       case "writing_paragraph":
         out.set(item.key, plain(`/ielts/writing/short?mode=${item.kind === "writing_sentence" ? "sentence" : "paragraph"}&unit=${item.unit}`));

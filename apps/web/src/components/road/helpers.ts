@@ -38,7 +38,7 @@ export function itemDetail(locale: Locale, item: Pick<RoadItem, "kind" | "minute
   const parts = [fill(t(locale, "road.minutes"), { n: item.minutes })];
   if (item.questionType) parts.push(questionTypeName(locale, item.questionType));
   else if (DETAIL_KINDS.has(item.kind)) parts.push(t(locale, `road.detail.${item.kind}`));
-  else if (item.kind === "speaking") parts.push(t(locale, item.href?.includes("parts=1&") || item.href?.endsWith("parts=1") ? "road.detail.speaking1" : "road.detail.speaking3"));
+  else if (item.kind === "speaking") parts.push(t(locale, item.href?.includes("/speaking/exam") ? "road.detail.speakingQuick" : item.href?.includes("parts=1&") || item.href?.endsWith("parts=1") ? "road.detail.speaking1" : "road.detail.speaking3"));
   return parts.join(" · ");
 }
 
