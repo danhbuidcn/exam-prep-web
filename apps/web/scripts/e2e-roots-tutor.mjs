@@ -47,6 +47,7 @@ try {
   ok((await page.getByRole("button", { name: /Loại/ }).count()) === 0, "no type filter on the Roots tab");
   if (shotsDir) await page.screenshot({ path: path.join(shotsDir, `vocab-roots-1440${suffix}.png`) });
   await page.goto(`${base}/ielts/vocab`);
+  await page.getByRole("link", { name: "Gốc từ", exact: true }).waitFor({ timeout: 30000 }); // the page streams after `load`
   ok((await page.getByRole("link", { name: "Gốc từ", exact: true }).count()) === 1, "Roots tab link on groups tab");
 
   // Tutor: seeded conversation with Markdown + a lessons card.
