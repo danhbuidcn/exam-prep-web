@@ -1,4 +1,5 @@
 // S4 texts: Writing, Speaking, AI feedback, rewrite cards, Impromptu, Feedback list.
+import { examMessages } from "./exam";
 const vi = {
   // Shared
   "s4.writing": "Writing",
@@ -867,4 +868,4 @@ const en: Record<keyof typeof vi, string> = {
   "sw.redo": "Write again",
 };
 
-export const s4Messages = { vi, en } as const;
+export const s4Messages = { vi: { ...vi, ...examMessages.vi }, en: { ...en, ...examMessages.en } } as const;
