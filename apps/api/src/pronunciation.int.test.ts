@@ -36,7 +36,7 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     expect((await app.request("/api/v1/ielts/pronunciation")).status).toBe(401);
   });
 
-  it("a new learner starts at unit 0, step 1; later steps are locked", async () => {
+  it("a new learner starts at unit 0, step 1; later steps are not passed yet but open to practise", async () => {
     const view = await json(await call("GET", "/ielts/pronunciation", tokenA));
     expect(view.current).toBe("s0-1");
     expect(view.units).toHaveLength(8);
@@ -46,7 +46,7 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     expect(view.steps[1].state).toBe("locked");
     expect(view.mistakes.count).toBe(0);
     expect(await json(await call("GET", "/ielts/pronunciation/next", tokenA))).toEqual({ code: "s0-1" });
-    expect((await call("POST", "/ielts/pronunciation/steps/s0-2/attempts", tokenA)).status).toBe(409);
+    expect((await call("POST", "/ielts/pronunciation/steps/s0-2/attempts", tokenA)).status).toBe(201);
     expect((await call("GET", "/ielts/pronunciation/steps/s9-1", tokenA)).status).toBe(400);
     expect((await call("GET", "/ielts/pronunciation/steps/s7-9", tokenA)).status).toBe(404);
   });
