@@ -10,6 +10,7 @@ import { ListFrame, useListNav, type ListFilterDef } from "@/components/list/lis
 import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
 import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -162,7 +163,7 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
     { key: "kind", label: tr("list.f.kind"), options: KINDS.map((v) => ({ value: v, label: tr(`vocab.kind.${v}`) })) },
   ];
   const words = more.items;
-  const dateOf = (iso: string) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit" });
+  const dateOf = (iso: string) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", timeZone: DEFAULT_TIMEZONE }); // fixed zone: server and browser must print the same text
 
   return (
     <div className="flex flex-col gap-4">

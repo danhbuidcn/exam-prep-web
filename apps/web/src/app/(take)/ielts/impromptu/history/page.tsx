@@ -6,6 +6,7 @@ import { WsHeader, card, chip, primaryBtn } from "@/components/ws/ws-header";
 import { callApi, getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 /** F7 history: date, part, topic, band or status. */
 export default async function ImpromptuHistoryPage() {
@@ -30,7 +31,7 @@ export default async function ImpromptuHistoryPage() {
                 <Link href={x.status === "recording" ? `/ielts/impromptu/run/${x.id}` : `/ielts/feedback/speaking/${x.id}`} className={cn(card, "flex items-center gap-3 py-3 hover:border-primary/50")}>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate">{x.topic}</b>
-                    <span className="text-sm text-muted-foreground">{new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB")} · Part {x.part}</span>
+                    <span className="text-sm text-muted-foreground">{new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { timeZone: DEFAULT_TIMEZONE })} · Part {x.part}</span>
                   </span>
                   {x.band !== null ? <b className="tabular-nums">{tr("s4.band")} {band(x.band)}</b> : <span className={cn(chip, "text-muted-foreground")}>{x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}</span>}
                 </Link>

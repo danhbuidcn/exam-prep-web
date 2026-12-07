@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { band } from "./result-parts";
 import type { FeedbackList, WsMistakes } from "./types";
 import { card, chip, primaryBtn } from "./ws-header";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 const STATUS_TONE: Record<string, string> = {
   graded: "border-success/40 text-success",
@@ -20,7 +21,7 @@ const STATUS_TONE: Record<string, string> = {
   none: "text-muted-foreground",
 };
 
-const fmtDate = (iso: string, locale: Locale) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+const fmtDate = (iso: string, locale: Locale) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: DEFAULT_TIMEZONE });
 
 const FEEDBACK_PAGE = 10;
 const WS_MISTAKES_PAGE = 10;

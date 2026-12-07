@@ -16,6 +16,7 @@ import { SpeakingScreen } from "./speaking-screen";
 import type { ImpromptuHistory, SpeakingTaking, SpinResult } from "./types";
 import { band } from "./result-parts";
 import { WsHeader, outlineBtn, primaryBtn } from "./ws-header";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 export type ImpSettings = { sound: boolean; prep: "0" | "30" | "60"; vi: boolean; hints: boolean };
 const KEY = "ws-impromptu-settings";
@@ -201,7 +202,7 @@ export function ImpromptuHome({ locale, openSettings, recent = [] }: { locale: L
                   <Link href={x.status === "recording" ? `/ielts/impromptu/run/${x.id}` : `/ielts/feedback/speaking/${x.id}`} className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 hover:border-primary/50">
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-sm">{x.topic}</b>
-                      <span className="text-xs text-muted-foreground">{new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB")} · Part {x.part}</span>
+                      <span className="text-xs text-muted-foreground">{new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { timeZone: DEFAULT_TIMEZONE })} · Part {x.part}</span>
                     </span>
                     {x.band !== null ? <b className="text-sm tabular-nums">{band(x.band)}</b> : <span className="text-xs text-muted-foreground">{x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}</span>}
                   </Link>

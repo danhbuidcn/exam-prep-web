@@ -15,9 +15,10 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { card, chip, outlineBtn, primaryBtn, WsHeader } from "./ws-header";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 type Save = { state: "idle" | "saving" | "saved" | "offline"; at?: string };
-const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIMEZONE });
 const WRITING_HREF = "/ielts/mock-tests?skill=writing";
 const POLL_MS = 3000;
 

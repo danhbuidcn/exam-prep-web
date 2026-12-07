@@ -15,6 +15,7 @@ import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { ChartView } from "./chart";
 import type { WritingTaking } from "./types";
 import { HeaderTabs, WsHeader } from "./ws-header";
+import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 const FLOOR: Record<number, number> = { 1: 75, 2: 125 };
 type Save = { state: "idle" | "saving" | "saved" | "offline"; at?: string };
@@ -35,7 +36,7 @@ function writeLocal(attemptId: string, task: number, text: string) {
     /* storage full or blocked: the server copy still saves */
   }
 }
-const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIMEZONE });
 
 export function WritingScreen({ data, locale, roadNode = null }: { data: WritingTaking; locale: Locale; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
