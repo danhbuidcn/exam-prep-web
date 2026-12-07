@@ -158,9 +158,13 @@ try {
           "--chrome-flags=--headless=new --no-sandbox", `--extra-headers=${JSON.stringify({ Cookie: cookie })}`], { maxBuffer: 64 * 1024 * 1024, timeout: 180000, env: { ...process.env, CHROME_PATH: "/usr/bin/google-chrome" } });
         const j = JSON.parse(out.toString());
         const a = j.audits;
-        const row = { name, score: Math.round((j.categories.performance.score ?? 0) * 100), lcp: r0(a["largest-contentful-paint"].numericValue), tbt: r0(a["total-blocking-time"].numericValue), cls: Math.round(1000 * a["cumulative-layout-shift"].numericValue) / 1000, si: r0(a["speed-index"].numericValue), finalUrl: new URL(j.finalDisplayedUrl).pathname };
+        const row = { name, score: Math.round((j.categories.performance.score ?? 0) * 100), lcp: r0(a["largest-contentful-paint"].numericValue), tbt: r0(a["total-blocking-time"].numericValue), cls: Math.round(1000 * a["cumulative-layout-shift"].numericValue) / 1000, si: r0(a["speed-index"].numericValue), finalUrl: new URL(j.finalDisplayedUrl).pathname,
+          // what to fix first: the LCP element and the scripts that cost the most main-thread time
+          lcpElement: (a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet ?? "").slice(0, 110),
+          topScripts: (a["bootup-time"]?.details?.items ?? []).slice(0, 3).map((i) => `${i.url.split("/").pop().slice(0, 40)} ${r0(i.total)}ms (script ${r0(i.scripting)})`),
+          unusedJsKb: r0((a["unused-javascript"]?.details?.items ?? []).reduce((x, i) => x + i.wastedBytes, 0) / 1024), mainThreadMs: r0(a["mainthread-work-breakdown"]?.numericValue) };
         results.lighthouse.push(row);
-        console.log(`lighthouse ${name.padEnd(13)} score ${row.score}  lcp ${row.lcp}  tbt ${row.tbt}  cls ${row.cls}  si ${row.si}${row.finalUrl === path ? "" : "  →" + row.finalUrl}`);
+        console.log(`lighthouse ${name.padEnd(13)} score ${row.score}  lcp ${row.lcp}  tbt ${row.tbt}  cls ${row.cls}  si ${row.si}  main ${row.mainThreadMs}ms  unusedJs ${row.unusedJsKb}KB  lcpEl ${row.lcpElement}  top ${row.topScripts.join(" | ")}${row.finalUrl === path ? "" : "  →" + row.finalUrl}`);
       } catch (e) { console.log(`lighthouse ${name} failed: ${String(e.message).split("\n")[0].slice(0, 120)}`); }
     }
   }
