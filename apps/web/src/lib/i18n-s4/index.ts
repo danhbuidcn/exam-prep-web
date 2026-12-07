@@ -372,6 +372,7 @@ const vi = {
   "s4.setHints": "Hiện gợi ý ngay",
   "s4.setLocal": "Lưu trên máy này.",
   "s4.histEmpty": "Chưa có lượt nào. Quay một chủ đề và ghi âm để bắt đầu.",
+  "s4.recent": "Gần đây",
   "s4.unfinished": "Chưa xong",
   "s4.view": "Xem",
 
@@ -776,6 +777,7 @@ const en: Record<keyof typeof vi, string> = {
   "s4.setHints": "Show hints right away",
   "s4.setLocal": "Saved on this device.",
   "s4.histEmpty": "No sessions yet. Spin a topic and record to start.",
+  "s4.recent": "Recent",
   "s4.unfinished": "Unfinished",
   "s4.view": "View",
   "s4.fbTitle": "Feedback",

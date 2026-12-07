@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Shuffle, SlidersHorizontal, Zap } from "lucide-react";
 import { ImpromptuTabs } from "./impromptu-tabs";
@@ -12,7 +13,8 @@ import { Switch } from "@/components/ui/switch";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { SpeakingScreen } from "./speaking-screen";
-import type { SpeakingTaking, SpinResult } from "./types";
+import type { ImpromptuHistory, SpeakingTaking, SpinResult } from "./types";
+import { band } from "./result-parts";
 import { WsHeader, outlineBtn, primaryBtn } from "./ws-header";
 
 export type ImpSettings = { sound: boolean; prep: "0" | "30" | "60"; vi: boolean; hints: boolean };
@@ -93,7 +95,7 @@ function beep() {
 }
 
 /** F7 ready screen: pick part + category, spin ~1 s, then start or spin again. */
-export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSettings?: boolean }) {
+export function ImpromptuHome({ locale, openSettings, recent = [] }: { locale: Locale; openSettings?: boolean; recent?: ImpromptuHistory }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const [settings, update] = useImpSettings();
@@ -148,7 +150,8 @@ export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSe
       >
         <SettingsButton settings={settings} update={update} locale={locale} initialOpen={openSettings} />
       </WsHeader>
-      <div className="mx-auto max-w-2xl space-y-5 px-4 py-6">
+      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="min-w-0 space-y-5">
         <ImpromptuTabs active="practice" locale={locale} />
         <p className="text-sm text-muted-foreground">{tr("s4.impDesc")}</p>
         <Segmented label="Part" value={part} full onChange={(v) => { setPart(v); setCat("random"); setTopic(null); }} options={[["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} />
@@ -159,7 +162,7 @@ export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSe
             </button>
           ))}
         </div>
-        <section className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-6 text-center">
+        <section className="flex min-h-64 flex-col lg:min-h-96 items-center justify-center gap-4 rounded-3xl border bg-card p-6 text-center">
           {spinning ? (
             <>
               <Shuffle className="size-10 animate-spin text-primary-text [animation-duration:900ms]" aria-hidden />
@@ -183,6 +186,30 @@ export function ImpromptuHome({ locale, openSettings }: { locale: Locale; openSe
             </>
           )}
         </section>
+        </div>
+        <aside aria-label={tr("s4.recent")} className="min-w-0 space-y-2 lg:sticky lg:top-20">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">{tr("s4.recent")}</h2>
+            <Link href="/ielts/impromptu/history" className="inline-flex min-h-9 items-center text-sm font-medium text-primary-text hover:underline">{tr("s4.history")}</Link>
+          </div>
+          {recent.length === 0 ? (
+            <p className="rounded-2xl border bg-card p-4 text-sm text-muted-foreground">{tr("s4.histEmpty")}</p>
+          ) : (
+            <ul className="space-y-2">
+              {recent.map((x) => (
+                <li key={x.id}>
+                  <Link href={x.status === "recording" ? `/ielts/impromptu/run/${x.id}` : `/ielts/feedback/speaking/${x.id}`} className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 hover:border-primary/50">
+                    <span className="min-w-0 flex-1">
+                      <b className="block truncate text-sm">{x.topic}</b>
+                      <span className="text-xs text-muted-foreground">{new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB")} · Part {x.part}</span>
+                    </span>
+                    {x.band !== null ? <b className="text-sm tabular-nums">{band(x.band)}</b> : <span className="text-xs text-muted-foreground">{x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
       </div>
     </div>
   );
