@@ -132,13 +132,13 @@ const WRITING_GUIDE = `Marking guide (IELTS Writing band descriptors, summarised
 - Lexical Resource: band 9 wide, natural and sophisticated, rare slips; band 7 enough range for flexibility and precision, some less common items and collocation awareness, occasional errors in word choice/spelling; band 6 adequate range, attempts less common words with some inaccuracy, errors do not impede communication; band 5 limited range, noticeable errors that may cause difficulty.
 - Grammatical Range & Accuracy: band 9 wide range, full flexibility and accuracy; band 7 variety of complex structures, frequent error-free sentences, a few errors; band 6 mix of simple and complex forms, some errors that rarely reduce communication; band 5 limited range, complex sentences attempted but less accurate, frequent errors.`;
 
-const SPEAKING_GUIDE = `Marking guide (IELTS Speaking band descriptors, summarised):
+export const SPEAKING_GUIDE = `Marking guide (IELTS Speaking band descriptors, summarised):
 - Fluency & Coherence: band 9 speaks fluently with only rare repetition or self-correction, fully coherent; band 7 speaks at length without noticeable effort, some hesitation or repetition, flexible connectives; band 6 willing to speak at length but loses coherence at times through repetition, self-correction or hesitation, connectives not always appropriate; band 5 maintains flow but relies on repetition, self-correction and/or slow speech, overuses some connectives.
 - Lexical Resource: band 9 full flexibility and precision, idiomatic; band 7 flexible on various topics, some less common and idiomatic vocabulary, paraphrases well; band 6 wide enough to discuss topics at length, meaning clear despite inappropriacies; band 5 manages familiar topics, limited flexibility, attempts paraphrase with mixed success.
 - Grammatical Range & Accuracy: band 9 full range, consistently accurate; band 7 range of complex structures with some flexibility, frequent error-free sentences; band 6 mix of simple and complex structures, limited flexibility, errors rarely impede; band 5 basic forms reasonably accurate, limited complex structures with errors.
 - Pronunciation: band 9 full range of features, effortless to understand; band 7 shows most positive features of band 8 with some lapses; band 6 range of features with mixed control, generally understood though some words mispronounced; band 5 shows some features of band 6 with less control.`;
 
-const langNote = (lang: "vi" | "en") =>
+export const langNote = (lang: "vi" | "en") =>
   lang === "vi"
     ? "Write every comment, strength, improvement, title, detail, why and meaning in Vietnamese. Quotes, fixes, upgraded sentences and model answers stay in English."
     : "Write every comment in simple English.";

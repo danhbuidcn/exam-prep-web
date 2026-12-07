@@ -50,6 +50,7 @@ export * from "./ws/tools";
 export * from "./ws/short-writing-service";
 export * from "./ws/short-text";
 export * from "./ws/speaking-service";
+export * from "./ws/examiner";
 export * from "./ws/feedback-service";
 export { feedbackSamples } from "./ws/samples";
 export { clearPromptCache, flattenQuestions } from "./ws/prompts-repo";

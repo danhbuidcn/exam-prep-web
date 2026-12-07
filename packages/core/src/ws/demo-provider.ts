@@ -153,6 +153,17 @@ function gradeShortWriting(input: { numbered_sentences: string[]; word_count: nu
 }
 
 const S3: Record<string, (input: Record<string, unknown>) => unknown> = {
+  examiner_answer: (i) => {
+    const t = String(i.transcript ?? "");
+    const fixed = fixAll(t);
+    const word = t.split(/\s+/).find((w) => w.replace(/\W/g, "").length >= 8);
+    return {
+      bands: { fluency: 6, lexical: 6, grammar: fixed === t ? 6.5 : 5.5, pronunciation: 6 },
+      comment: fixed === t ? "Trả lời rõ ràng; thêm một ví dụ cụ thể để dài hơn." : "Chú ý chia động từ đúng thì.",
+      better_answer: fixed === t ? `${t} For example, I do this almost every week.` : fixed,
+      mispronounced: word ? [{ word: word.replace(/\W/g, ""), ipa: "/demo/", tip: "Nhấn âm tiết đầu." }] : [],
+    };
+  },
   vocab_lookup: () => ({ meaningVi: "(nghĩa thử)", pos: "noun", definitionEn: "a test meaning", example: "This is an example." }),
   grammar_check: () => ({ correct: false, noteVi: "Câu trả lời chưa khớp đáp án." }),
   vocab_sentence: (i) => ({ usesWord: String(i.sentence ?? "").toLowerCase().includes(String(i.word ?? "").toLowerCase()), grammarOk: true, noteVi: "Câu ổn." }),
