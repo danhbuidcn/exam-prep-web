@@ -83,7 +83,7 @@ try {
     ok((await page.locator(".road-un.lit").count()) === 1 && (await page.locator("[data-testid=day-1]").getAttribute("data-state")) === "current", "day 1 is the lit node");
     ok((await page.locator("[data-testid=day-2]").getAttribute("data-state")) === "locked", "day 2 is locked");
     ok((await page.locator("[data-testid=unit-banner]").innerText()).toLowerCase().includes("chặng 1"), "unit strip shows unit 1");
-    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Ngày 1 ·"), "right column shows the card of day 1");
+    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Bước 1 ·"), "right column shows the card of day 1");
     ok((await page.locator("[data-testid=map-today]").count()) === 1, "right column has the Today shortcut card");
     const go = await page.locator("[data-testid=map-today-go]").getAttribute("href");
     ok(/from=road&node=d1i1/.test(go ?? ""), `the shortcut starts the item with from=road&node (${go})`);
@@ -97,7 +97,7 @@ try {
   {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan/today", "day-today");
-    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Ngày 1 / 364"), "Hôm nay opens day 1 of 364");
+    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Bước 1 / 364"), "Hôm nay opens day 1 of 364");
     const count = await page.locator("[data-testid=day-item]").count();
     ok(count >= 1 && count <= 3, `day 1 lists ${count} items (1–3)`);
     ok((await page.locator("[data-testid=day-why]").innerText()).includes("Chưa có khảo sát"), "no survey → starts at day 1 with a survey link");
@@ -119,18 +119,18 @@ try {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan", "day-map");
     ok((await page.locator(".rtoday").innerText()).includes("Đạt hôm nay"), "required item done → goal met today");
-    ok((await page.locator("[data-testid=day-1]").getAttribute("data-state")) === "current" && (await page.locator("[data-testid=day-2]").getAttribute("data-state")) === "locked", "day 2 stays locked on the same date");
+    ok((await page.locator("[data-testid=day-2]").getAttribute("data-state")) === "current", "learn ahead: day 2 opens at once on the same date");
     await goto(page, "/ielts/plan/today", "day-today");
-    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Ngày 1 /"), "Today is still day 1 on the same date");
+    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Bước 2 /"), "learn ahead: Today moves to day 2 on the same date");
     await context.close();
     // Pretend the work was done yesterday: day 2 opens.
     await rest(`/rest/v1/road_item_progress?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ done_at: new Date(Date.now() - 36 * 3600e3).toISOString() }) });
     const next = await open("desktop", "light");
     await goto(next.page, "/ielts/plan", "day-map");
     ok((await next.page.locator("[data-testid=day-1]").getAttribute("data-state")) === "done" && (await next.page.locator("[data-testid=day-2]").getAttribute("data-state")) === "current", "a later date: day 1 done, day 2 lit");
-    ok((await next.page.locator("[data-testid=map-card]").innerText()).includes("Ngày 2 ·"), "the card follows the new current day");
+    ok((await next.page.locator("[data-testid=map-card]").innerText()).includes("Bước 2 ·"), "the card follows the new current day");
     await goto(next.page, "/ielts/plan/today", "day-today");
-    ok((await next.page.locator("[data-testid=day-eyebrow]").textContent()).includes("Ngày 2 /"), "Today opens day 2");
+    ok((await next.page.locator("[data-testid=day-eyebrow]").textContent()).includes("Bước 2 /"), "Today opens day 2");
     await next.context.close();
   }
 
@@ -142,7 +142,7 @@ try {
     await page.getByRole("button", { name: "Chặng sau" }).click();
     await page.waitForSelector("[data-testid=day-11]", { timeout: 30000 });
     ok((await page.locator(".road-un.st-locked").count()) >= 10, "unit 2 preview is all locked");
-    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Ngày 2 ·"), "the card still follows the current day");
+    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Bước 2 ·"), "the card still follows the current day");
     await page.locator("[data-testid=unit-banner]").click();
     ok((await page.locator(".upk-i").count()) === 36, "the picker lists 36 units");
     await page.locator('.upk-i[data-unit="1"]').click();
@@ -153,7 +153,7 @@ try {
     await interactive(phone.page, "[data-testid=day-1]");
     await phone.page.locator("[data-testid=day-1]").click();
     await phone.page.waitForSelector(".upop");
-    ok((await phone.page.locator(".upop").innerText()).includes("Ngày 1 ·"), "phone: a done node opens its card under the node");
+    ok((await phone.page.locator(".upop").innerText()).includes("Bước 1 ·"), "phone: a done node opens its card under the node");
     await phone.page.locator(".upop").getByRole("button", { name: "Đóng" }).click();
     ok((await phone.page.locator(".upop").count()) === 0, "phone: the card closes");
     await phone.context.close();
@@ -184,11 +184,11 @@ try {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan", "day-map");
     ok((await page.locator("[data-testid=unit-banner]").innerText()).toLowerCase().includes("chặng 21"), "survey band 5.5 opens unit 21");
-    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Ngày 202 ·"), "the card is day 202");
+    ok((await page.locator("[data-testid=map-card]").innerText()).includes("Bước 202 ·"), "the card is day 202");
     ok((await page.locator(".rband").innerText()).includes("5.5"), "the top bar shows the survey band");
     await goto(page, "/ielts/plan/today", "day-today");
-    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Ngày 202 /"), "Today starts at day 202");
-    ok((await page.locator("[data-testid=day-why]").innerText()).includes("ngày 202"), "one line says why");
+    ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Bước 202 /"), "Today starts at day 202");
+    ok((await page.locator("[data-testid=day-why]").innerText()).includes("bước 202"), "one line says why");
     await goto(page, "/ielts/plan/week", "day-road");
     ok((await page.locator("[data-testid=day-skipped]").innerText()).includes("1–201"), "the list notes the skipped days");
     await context.close();
