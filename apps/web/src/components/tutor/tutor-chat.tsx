@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Mic, RefreshCw, Square, Trash2, Volume2 } from "lucide-react";
+import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Maximize2, Mic, Minimize2, RefreshCw, Square, Trash2, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
@@ -17,6 +17,7 @@ const MAX_CHARS = 2000;
 /** 5 lines of 24px text + 2 × 11px padding + 2 × 1px border: the box grows to here, then scrolls. */
 const INPUT_MAX_HEIGHT = 144;
 const AUTO_READ_KEY = "s6.tutor.autoread";
+const WIDE_KEY = "s6.tutor.wide";
 
 export type TutorChatProps = {
   locale: Locale;
@@ -38,6 +39,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
   const input = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true);
   const [autoRead, setAutoRead] = useState(false);
+  const [wide, setWide] = useState(false);
   const draftBeforeMic = useRef("");
   const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US", (spoken) => setDraft(`${draftBeforeMic.current}${spoken}`.slice(0, MAX_CHARS)));
 
@@ -64,10 +66,19 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
   useEffect(() => {
     try {
       setAutoRead(localStorage.getItem(AUTO_READ_KEY) === "1");
+      setWide(localStorage.getItem(WIDE_KEY) === "1");
     } catch {
       // Storage blocked: the switch just starts off.
     }
   }, []);
+  const toggleWide = () => {
+    setWide(!wide);
+    try {
+      localStorage.setItem(WIDE_KEY, wide ? "0" : "1");
+    } catch {
+      // Not saved; it still works until the page closes.
+    }
+  };
   const toggleAutoRead = () => {
     const next = !autoRead;
     setAutoRead(next);
@@ -118,7 +129,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
   const emptyGoal = targetBand === null ? null : daysLeft === null ? tr("s6.tutor.emptyGoalNoDays", { band: targetBand }) : tr("s6.tutor.emptyGoal", { band: targetBand, days: daysLeft });
 
   return (
-    <section className="flex h-[calc(100dvh-15rem)] min-h-[26rem] flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]">
+    <section data-testid="tutor-chat" data-wide={wide} className={cn("mx-auto flex h-[calc(100dvh-15rem)] min-h-[26rem] w-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]", !wide && "max-w-[880px]")}>
       <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
         <div className="min-w-0 flex-1">
           <b className="block text-base">{tr("s6.tutor.title")}</b>
@@ -127,6 +138,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
             {goal}
           </small>
         </div>
+        <Button variant="ghost" size="icon" aria-label={tr(wide ? "s6.tutor.collapse" : "s6.tutor.expand")} aria-pressed={wide} onClick={toggleWide} className="max-lg:hidden">
+          {wide ? <Minimize2 /> : <Maximize2 />}
+        </Button>
         <Button
           variant="ghost"
           size="icon"
@@ -144,7 +158,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft 
 
       <div ref={scroller} onScroll={onScroll} role="log" aria-label={tr("s6.tutor.messages")} aria-live="polite" className="relative flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:p-5">
         {messages.length === 0 ? (
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-2.5 px-2 py-8 text-center">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-2.5 px-2 py-8 text-center">
             <span className="flex size-14 items-center justify-center rounded-full bg-primary/12 text-primary-text">
               <Bot className="size-7" aria-hidden />
             </span>

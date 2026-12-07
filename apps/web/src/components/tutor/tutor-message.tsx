@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, ChevronRight, ClipboardList, FileCheck, GraduationCap, Headphones, Languages, Library, Mic, Route, SpellCheck, Trash2, Volume2, Wrench, X } from "lucide-react";
 import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
 import { t, type Locale } from "@/lib/i18n";
+import { parseMarkdown, type Inline } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "./chat-store";
 
@@ -20,12 +21,34 @@ const ACTION_ICONS: Record<string, typeof Check> = {
   samples: Library,
 };
 
-/** `**bold**` is the only formatting the tutor uses. */
-function Rich({ text }: { text: string }) {
+function InlineText({ parts }: { parts: Inline[] }) {
   return (
     <>
-      {text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}
+      {parts.map((p, i) =>
+        p.kind === "bold" ? <strong key={i}>{p.text}</strong> : p.kind === "italic" ? <em key={i}>{p.text}</em> : p.kind === "code" ? <code key={i} className="rounded bg-muted px-1 py-0.5 text-[0.9em]">{p.text}</code> : p.text,
+      )}
     </>
+  );
+}
+
+/** Renders the Markdown subset of `lib/markdown.ts`: quotes, lists, headings, bold, italic, code. */
+function Rich({ text }: { text: string }) {
+  return (
+    <div className="space-y-2">
+      {parseMarkdown(text).map((b, i) =>
+        b.kind === "ul" ? (
+          <ul key={i} className="list-disc space-y-1 pl-5">{b.items.map((it, k) => <li key={k}><InlineText parts={it} /></li>)}</ul>
+        ) : b.kind === "ol" ? (
+          <ol key={i} className="list-decimal space-y-1 pl-5">{b.items.map((it, k) => <li key={k}><InlineText parts={it} /></li>)}</ol>
+        ) : b.kind === "quote" ? (
+          <blockquote key={i} className="whitespace-pre-line border-l-4 border-primary/40 pl-3 text-muted-foreground"><InlineText parts={b.inline} /></blockquote>
+        ) : b.kind === "heading" ? (
+          <p key={i} className="font-bold"><InlineText parts={b.inline} /></p>
+        ) : (
+          <p key={i} className="whitespace-pre-line"><InlineText parts={b.inline} /></p>
+        ),
+      )}
+    </div>
   );
 }
 
@@ -72,7 +95,7 @@ export function ModelBubble({
   const { text, actions, suggest } = parseTutorReply(message.text);
   return (
     <div className="max-w-[680px] space-y-2">
-      <div className="whitespace-pre-wrap break-words rounded-2xl rounded-bl-[4px] bg-secondary px-3.5 py-2.5 text-base leading-[26px] text-secondary-foreground">
+      <div className="break-words rounded-2xl rounded-bl-[4px] bg-secondary px-3.5 py-2.5 text-base leading-[26px] text-secondary-foreground">
         <Rich text={text} />
         {message.stopped && <em className="ml-1 text-sm not-italic text-muted-foreground">{t(locale, "s6.tutor.stopped")}</em>}
       </div>
@@ -104,7 +127,7 @@ export function ModelBubble({
                     </span>
                     <span className="min-w-0 flex-1">
                       <b className="block text-sm">{t(locale, `s6.tutor.act.${page}`)}</b>
-                      <small className="text-muted-foreground">{t(locale, "s6.tutor.actOpen")}</small>
+                      <small className="text-muted-foreground">{t(locale, `s6.tutor.actDesc.${page}`)}</small>
                     </span>
                     <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                   </Link>
