@@ -1,6 +1,6 @@
 # AI giám khảo Nói (Gemini free)
 
-Trạng thái: ⏳ trong hàng đợi
+Trạng thái: ✅ xong · đã deploy PROD
 
 ### Input
 - Đã có chấm Nói (`packages/core/src/ws/speaking-service.ts`) và Gemini key. Owner muốn AI chấm giao tiếp.
@@ -23,8 +23,8 @@ Trạng thái: ⏳ trong hàng đợi
   - [x] Phần lõi + API (Q38a, không giao diện): [examiner.ts](../packages/core/src/ws/examiner.ts), [examiner-routes.ts](../apps/api/src/examiner-routes.ts). Kết quả: xem `### Kết quả` của mục Q38a trong [queue](2026-11-29-queue.md).
   - [x] Giao diện phòng thi + màn kết quả gọi API trên (Q38).
 - [x] Gắn vào curriculum: mục speaking hằng ngày mở `/ielts/speaking/exam?mode=quick` ([hrefs.ts](../packages/core/src/road/hrefs.ts)); thẻ vào phòng thi ở danh sách Nói.
-- [ ] Ghi Kết quả.
+- [x] Ghi Kết quả.
 
 ### Kết quả
 
-- (chưa có)
+- Xong và đã deploy PROD 2026-12-08: xem `### Kết quả` của mục Q38 trong [queue](2026-11-29-queue.md).
