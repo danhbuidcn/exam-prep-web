@@ -41,18 +41,20 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
   ) : null;
 
   return (
-    <section className="flex flex-col gap-3 rounded-[var(--radius-hero)] bg-gradient-to-br from-primary/20 via-primary/10 to-card p-5 shadow-card sm:p-6" data-testid="today-block">
-      <div className="flex items-center gap-4">
-        <Ring value={finished ? 1 : percent} size={72} done={finished} label={finished ? "✓" : `${Math.round(percent * 100)}%`} labelClassName="text-sm" />
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-muted-foreground">{tr("grp.today")} · {fill(tr("grp.todayCount"), { n: count, total })}</p>
-          <h2 className="text-xl font-bold leading-7 [overflow-wrap:anywhere]">{title}</h2>
-          {sub && <p className="truncate text-muted-foreground">{sub}{list.next ? ` · ${fill(tr("grp.words"), { n: list.next.wordCount })}` : ""}</p>}
-        </div>
+    <section className="flex flex-col gap-2 rounded-[var(--radius-hero)] bg-gradient-to-br from-primary/20 via-primary/10 to-card p-5 shadow-card sm:p-6" data-testid="today-block">
+      <div className="flex items-center gap-1">
+        <p className="flex-1 text-xs font-medium text-muted-foreground">{tr("grp.today")} · {fill(tr("grp.todayCount"), { n: count, total })}</p>
         <button type="button" className={iconButton} aria-label={tr("vocab.settings")} onClick={() => setDialog("settings")}>
           <SlidersHorizontal className="size-[18px]" aria-hidden />
         </button>
         <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("grp.help")} onClick={() => setDialog("help")}>?</button>
+      </div>
+      <div className="flex items-center gap-4">
+        <Ring value={finished ? 1 : percent} size={72} done={finished} label={finished ? "✓" : `${Math.round(percent * 100)}%`} labelClassName="text-sm" />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-bold leading-7 [overflow-wrap:anywhere]">{title}</h2>
+          {sub && <p className="text-muted-foreground [overflow-wrap:anywhere]">{sub}{list.next ? ` · ${fill(tr("grp.words"), { n: list.next.wordCount })}` : ""}</p>}
+        </div>
       </div>
       {action}
       <SrsSettingsDialog open={dialog === "settings"} onOpenChange={(o) => setDialog(o ? "settings" : null)} locale={locale} />

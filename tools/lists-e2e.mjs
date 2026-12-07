@@ -115,7 +115,7 @@ async function open(device, theme) {
   const [width, height] = devices[device];
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: "reduce" });
   const page = await context.newPage();
-  page.on("pageerror", (e) => ok(false, `pageerror at ${page.url()}: ${e.message.slice(0, 80)}`));
+  page.on("pageerror", (e) => ok(false, `pageerror at ${page.url()}: ${e.message.slice(0, 1800)}`));
   page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) ok(false, `console.error: ${m.text()}`); });
   await page.goto(`${base}/login`);
   await page.fill("#email", email);
