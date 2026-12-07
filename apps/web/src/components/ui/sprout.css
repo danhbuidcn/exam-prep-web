@@ -1,0 +1,15 @@
+/* Celebration bits shared by result screens (Q39c). Only tokens; motion is off under prefers-reduced-motion. */
+.burst { position: absolute; left: 50%; top: 56px; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; width: 10px; height: 10px; border-radius: 3px; background: var(--primary); opacity: 0; }
+.burst i:nth-child(1) { --dx: -88px; --dy: -20px; }
+.burst i:nth-child(2) { background: var(--skill-w); --dx: -70px; --dy: -50px; animation-delay: 40ms; }
+.burst i:nth-child(3) { background: var(--skill-s); --dx: 70px; --dy: -60px; animation-delay: 80ms; }
+.burst i:nth-child(4) { background: var(--skill-l); --dx: -40px; --dy: -90px; animation-delay: 60ms; }
+.burst i:nth-child(5) { background: var(--skill-r); --dx: 48px; --dy: -86px; animation-delay: 100ms; }
+.burst i:nth-child(6) { --dx: 0px; --dy: -100px; animation-delay: 20ms; }
+@keyframes burst-fly { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(200deg); } }
+@keyframes sprout-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .burst i { animation: burst-fly 900ms var(--ease-pop) 1 both; }
+  .sprout-pop { animation: sprout-pop var(--dur-slow) var(--ease-pop) 1 both; }
+}

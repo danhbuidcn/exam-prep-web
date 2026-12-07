@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { clearSaved, useSavedScope, useSavedState } from "@/components/take/saved-state";
-import { Check, PartyPopper, TriangleAlert } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
+import { Burst, Sprout } from "@/components/ui/sprout";
 import type { Card } from "@exam-prep/core/src/study/grammar-cards";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -135,8 +136,9 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
       )}
 
       {finished && (
-        <section key="done" className={cn(cardBox, "items-center text-center")}>
-          <span className="inline-flex size-16 items-center justify-center rounded-full bg-primary/12 text-primary-text motion-safe:animate-in motion-safe:zoom-in-50"><PartyPopper className="size-8" aria-hidden /></span>
+        <section key="done" className={cn(cardBox, "relative items-center overflow-hidden rounded-[var(--radius-hero)] text-center")}>
+          <Burst />
+          <Sprout size={88} />
           <h2 className={heading}>{tr("doneTitle")}</h2>
           <p className={say}>{checks.length > 0 ? tr("doneScore", { x: right, n: checks.length }) : tr("doneNoScore")}</p>
         </section>

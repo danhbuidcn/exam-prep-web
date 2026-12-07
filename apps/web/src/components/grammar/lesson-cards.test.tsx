@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildGrammarCards } from "@exam-prep/core/src/study/grammar-cards";
 import { LessonCards } from "./lesson-cards";
+
+vi.mock("@/components/ui/sprout.css", () => ({}));
 
 const content = `## A. Thói quen
 Dùng hiện tại đơn cho việc lặp lại.

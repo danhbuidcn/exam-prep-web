@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, List, PartyPopper, Sparkles } from "lucide-react";
+import { ChevronLeft, List, Sparkles } from "lucide-react";
+import { Burst, Sprout } from "@/components/ui/sprout";
 import type { Lesson, LessonStep } from "@exam-prep/core/src/s6/lessons/types";
 import { flattenSteps, isExercise } from "@exam-prep/core/src/s6/lessons/catalog";
 import { isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
@@ -143,8 +144,9 @@ export function LessonScreen({ lesson, locale, nextCode, practiceHref }: { lesso
         <main className="min-w-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6">
           <div className="mx-auto max-w-2xl space-y-4">
             {!ready ? null : atSummary ? (
-              <section className="rounded-2xl border bg-card p-6 text-center">
-                <PartyPopper className="mx-auto size-10 text-primary-text" aria-hidden />
+              <section className="relative overflow-hidden rounded-[var(--radius-hero)] border bg-card p-6 text-center shadow-card">
+                <Burst />
+                <Sprout size={88} className="mx-auto" />
                 <h1 className="mt-2 text-xl font-semibold">{tr("summary.title")}</h1>
                 <p className="text-muted-foreground">{lesson.title}</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">

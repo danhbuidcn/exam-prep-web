@@ -5,6 +5,7 @@ import type { TestQuestion } from "@exam-prep/shared";
 import { RoadFinish } from "@/components/road/road-finish";
 import { roadNodeOf } from "@/components/road/road-node";
 import { Button } from "@/components/ui/button";
+import { Burst, Sprout } from "@/components/ui/sprout";
 import { getIeltsResult, getProfile } from "@/lib/api";
 import { clock, fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
@@ -39,6 +40,7 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
   const scoreOf = new Map(questions.map((q) => [q.id, q]));
   const xp = attempt.band_pending ? 0 : XP[skill][full ? "full" : "drill"];
   const band = attempt.band;
+  const good = (attempt.raw_score ?? 0) >= (attempt.max_score ?? 0) * 0.6;
   const hrefWith = (over: Partial<Search>) => {
     const next = new URLSearchParams({ attempt: attempt.id, ...(roadNode ? { from: "road", node: roadNode } : {}), ...(onlyWrong ? { filter: "wrong" } : {}), ...(partFilter ? { part: String(partFilter) } : {}) });
     for (const [k, v] of Object.entries(over)) {
@@ -54,7 +56,10 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
 
   return (
     <div className="space-y-8">
-      <section className="space-y-4 rounded-3xl border bg-card p-6 text-center">
+      <section className="relative flex flex-col items-center space-y-4 overflow-hidden rounded-[var(--radius-hero)] border bg-card p-6 text-center shadow-card">
+        {good && <Burst />}
+        <Sprout size={96} tone={good ? "ok" : "warn"} />
+        <h1 className="text-2xl font-bold">{tr(good ? "ieltsResultGreat" : "ieltsResultAlmost")}</h1>
         <p className="text-sm text-muted-foreground">{test.title}</p>
         {band !== null ? (
           <>
@@ -69,10 +74,12 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
         {band !== null && <p className="tabular-nums">{fill(tr("ieltsResultScore"), { a: attempt.raw_score ?? 0, b: attempt.max_score ?? 0 })}</p>}
         {attempt.band_pending && <p role="note" className="mx-auto max-w-md rounded-xl bg-warning/15 p-3 text-sm">{tr("ieltsBandPending")}</p>}
         {query.timeup && <p className="text-sm text-muted-foreground">{tr("ieltsTimeUp")}</p>}
-        <p className="text-sm text-muted-foreground">
-          {xp > 0 && <span className="mr-3 font-medium text-primary-text">{fill(tr("ieltsXp"), { n: xp })}</span>}
-          {attempt.elapsed_seconds ? clock(attempt.elapsed_seconds) : ""}
-        </p>
+        {(xp > 0 || attempt.elapsed_seconds) && (
+          <div className="flex justify-center gap-3">
+            {xp > 0 && <span className="rounded-2xl border bg-background px-5 py-2 text-lg font-bold tabular-nums text-primary-text">{fill(tr("ieltsXp"), { n: xp })}</span>}
+            {attempt.elapsed_seconds ? <span className="rounded-2xl border bg-background px-5 py-2 text-lg font-bold tabular-nums">{clock(attempt.elapsed_seconds)}</span> : null}
+          </div>
+        )}
         {parts.length > 1 && (
           <ul className="flex flex-wrap justify-center gap-2">
             {parts.map((p) => (
@@ -88,7 +95,7 @@ export default async function ResultPage({ params, searchParams }: { params: Pro
         ) : (
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <Button variant="outline" nativeButton={false} render={<Link href="/ielts/mock-tests" />}>{tr("ieltsBackToList")}</Button>
-            <Button nativeButton={false} render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
+            <Button size="lg" className="h-[52px] px-8" nativeButton={false} render={<Link href={`/ielts/${skill}/${id}`} />}>{tr("ieltsRetry")}</Button>
           </div>
         )}
       </section>
