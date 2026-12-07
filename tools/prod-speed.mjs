@@ -5,7 +5,7 @@
 // A throwaway learner is created on PROD with the service key (fetched at run time from the Supabase management API using
 // SUPABASE_ACCESS_TOKEN; never written to disk) and deleted at the end, even on failure.
 // Env: SUPABASE_ACCESS_TOKEN (export from apps/web/.env.local). Optional: PROD_URL, PROD_REF, PW_CORE.
-// Usage: node tools/prod-speed.mjs [--runs 3] [--lighthouse] [--json out.json] [--only today,vocab] [--fast] [--local]   (--fast = no network/CPU throttle, for a dry run)
+// Usage: node tools/prod-speed.mjs [--runs 3] [--lighthouse] [--json out.json] [--only today,vocab] [--fast] [--local] [--lh-dir dir]   (--fast = no network/CPU throttle, for a dry run)
 import { writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -157,6 +157,7 @@ try {
         const out = execFileSync("npx", ["--yes", "lighthouse@12.6.1", `${base}${path}`, "--only-categories=performance", "--output=json", "--quiet",
           "--chrome-flags=--headless=new --no-sandbox", `--extra-headers=${JSON.stringify({ Cookie: cookie })}`], { maxBuffer: 64 * 1024 * 1024, timeout: 180000, env: { ...process.env, CHROME_PATH: "/usr/bin/google-chrome" } });
         const j = JSON.parse(out.toString());
+        if (flag("--lh-dir")) writeFileSync(`${flag("--lh-dir")}/lh-${name}.json`, out);
         const a = j.audits;
         const row = { name, score: Math.round((j.categories.performance.score ?? 0) * 100), lcp: r0(a["largest-contentful-paint"].numericValue), tbt: r0(a["total-blocking-time"].numericValue), cls: Math.round(1000 * a["cumulative-layout-shift"].numericValue) / 1000, si: r0(a["speed-index"].numericValue), finalUrl: new URL(j.finalDisplayedUrl).pathname,
           // what to fix first: the LCP element and the scripts that cost the most main-thread time
