@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AlertTriangle, Check, Clock, Info, Sparkles, Volume2 } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/s6/lessons/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
 import { checkLessonAnswerAction } from "@/app/(app)/ielts/s6-lessons-actions";
+import { useCtrlReplay } from "@/components/take/audio";
 import { cn } from "@/lib/utils";
 import type { StepAnswer } from "./progress-store";
 
@@ -59,6 +60,13 @@ export function ExerciseBlock({
   const state = answer?.state ?? "none";
   const done = isStepDone(state);
   const locked = done || !active || ai === "wait";
+  // Ctrl replays the dictation sentence at the speed last used.
+  const lastRate = useRef(0.9);
+  const play = (rate: number) => {
+    lastRate.current = rate;
+    if (ex.kind === "dictation") setAudioError(!speak(ex.sentence, rate));
+  };
+  useCtrlReplay(() => play(lastRate.current), ex.kind === "dictation" && !locked);
   const tries = answer?.tries ?? 0;
   const shown = done ? String(answer?.value ?? "") : text;
 
@@ -118,11 +126,11 @@ export function ExerciseBlock({
 
       {ex.kind === "dictation" && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={locked} className={btnOutline} onClick={() => setAudioError(!speak(ex.sentence, 0.9))}>
+          <button type="button" disabled={locked} className={btnOutline} onClick={() => play(0.9)}>
             <Volume2 className="size-4" aria-hidden />
             {tr("ex.play")}
           </button>
-          <button type="button" disabled={locked} className={btnOutline} onClick={() => setAudioError(!speak(ex.sentence, 0.6))}>
+          <button type="button" disabled={locked} className={btnOutline} onClick={() => play(0.6)}>
             {tr("ex.playSlow")}
           </button>
           {audioError && <p className="w-full text-sm text-warning" role="alert">{tr("ex.noAudio")}</p>}

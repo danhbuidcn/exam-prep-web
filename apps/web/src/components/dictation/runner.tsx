@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Picker } from "@/components/ui/picker";
 import { ArrowLeft } from "lucide-react";
 import { QuestionStrip } from "@/components/take/question-strip";
-import { StepToast } from "@/components/take/step-toast";
+import { useAudioRate } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
@@ -50,13 +50,13 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   const [index, setIndex] = useState(Math.min(Math.max(0, attempt?.index ?? 0), total - 1));
   // Sentences finished in this visit keep their answers and result, so "Back" shows them again (read-only).
   const snapshots = useRef<Record<number, { values: string[]; graded: CheckResult | null; revealed: string | null }>>({});
-  const [justMoved, setJustMoved] = useState(false);
   const [values, setValues] = useState<string[]>([]);
   const [graded, setGraded] = useState<CheckResult | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [savedWrong, setSavedWrong] = useState(false);
   const [revealed, setRevealed] = useState<string | null>(null);
-  const [speed, setSpeed] = useState("1");
+  const [rate, setRate] = useAudioRate();
+  const speed = String(rate);
   const [settings, updateSettings] = usePlayerSettings();
   const [pending, run] = useTransition();
   const lastBox = useRef<number | null>(null);
@@ -71,7 +71,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     return map;
   }, [sentence]);
   const positions = useMemo(() => Array.from({ length: sentence.boxes }, (_, k) => k), [sentence.boxes]);
-  const player = useSentencePlayer(sentence.audioUrl, Number(speed), settings);
+  const player = useSentencePlayer(sentence.audioUrl, rate, settings);
   const filled = positions.filter((_, k) => values[k]?.trim()).length;
   const isLast = index >= total - 1;
 
@@ -160,7 +160,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     focusBox(Math.max(0, graded.marks.indexOf(false)));
   };
 
-  const go = (to: number, forward: boolean) => {
+  const go = (to: number) => {
     player.stop();
     snapshots.current[index] = { values, graded, revealed };
     const saved = snapshots.current[to];
@@ -169,18 +169,12 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     setGraded(saved?.graded ?? null);
     setRevealed(saved?.revealed ?? null);
     lastBox.current = null;
-    setJustMoved(forward);
     if (!saved) focusBox(0);
   };
   const canBack = index > 0 && !summary && (index - 1) in snapshots.current;
-  const back = () => canBack && go(index - 1, false);
+  const back = () => canBack && go(index - 1);
   const backRef = useRef(back);
   backRef.current = back;
-  useEffect(() => {
-    if (!justMoved) return;
-    const timer = setTimeout(() => setJustMoved(false), 5000);
-    return () => clearTimeout(timer);
-  }, [justMoved, index]);
 
   const next = () => {
     player.stop();
@@ -194,7 +188,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
       });
       return;
     }
-    go(index + 1, true);
+    go(index + 1);
   };
 
   // A new sentence plays by itself (the click on "Next" allows browser audio).
@@ -299,7 +293,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
             count={total}
             current={summary ? total - 1 : index}
             answered={(i) => summary !== null || i < index}
-            onSelect={(i) => go(i, i > index)}
+            onSelect={(i) => go(i)}
             canSelect={(i) => !summary && i in snapshots.current}
           />
         </>
@@ -395,7 +389,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
                 onReplay={(replay) => updateSettings({ replay })}
                 onGap={(gap) => updateSettings({ gap })}
               />
-              <Picker className="w-24" label={tr("dictation.speed")} value={speed} options={SPEEDS.map((v) => [v, `${v}×`])} onChange={setSpeed} />
+              <Picker className="w-24" label={tr("dictation.speed")} value={speed} options={SPEEDS.map((v) => [v, `${v}×`])} onChange={(v) => setRate(Number(v))} />
             </div>
           )}
 
@@ -467,7 +461,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
           <p className="hidden text-center text-xs text-muted-foreground md:block">{tr("dictation.keys")}</p>
         </section>
       </main>
-      {justMoved && <StepToast locale={locale} step={index + 1} onBack={back} />}
     </div>
   );
 }

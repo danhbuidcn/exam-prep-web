@@ -14,8 +14,10 @@ export const s3SharedMessages = {
     "topic.home": "Nhà cửa",
     "topic.society": "Xã hội",
     "step.back": "Quay lại",
-    "step.moved": "Đã sang bước {n}",
     "step.goTo": "Về bước {n}",
+    "audio.listen": "Nghe",
+    "audio.speed": "Tốc độ nói",
+    "audio.replayHint": "Ctrl: nghe lại",
   },
   en: {
     "topic.family": "Family",
@@ -31,8 +33,10 @@ export const s3SharedMessages = {
     "topic.home": "Home",
     "topic.society": "Society",
     "step.back": "Back",
-    "step.moved": "Moved to step {n}",
     "step.goTo": "Go to step {n}",
+    "audio.listen": "Listen",
+    "audio.speed": "Speaking speed",
+    "audio.replayHint": "Ctrl: listen again",
   },
 } as const;
 

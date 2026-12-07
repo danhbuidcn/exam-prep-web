@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Loader2, Play, X } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
-import { StepToast } from "@/components/take/step-toast";
+import { AudioBar } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { Button } from "@/components/ui/button";
@@ -154,7 +154,6 @@ export function GroupSession({ group, locale, roadNode }: { group: GroupDetail; 
           ))}
         </div>
       </main>
-      {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
     </div>
   );
 }
@@ -207,6 +206,7 @@ function PassageStep({ group, locale, onNext }: { group: GroupDetail; locale: Lo
   const [showVi, setShowVi] = useState(false);
   const word = group.words.find((w) => w.lemma === open);
   const plain = group.passage.map((s) => s.text).join("");
+  const playAll = useCallback((rate: number) => say(plain, "en-GB", rate), [plain]);
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
       <div>
@@ -225,10 +225,7 @@ function PassageStep({ group, locale, onNext }: { group: GroupDetail; locale: Lo
         )}
       </p>
       <div className="flex flex-wrap gap-2">
-        <Button variant="card" className="h-11 rounded-2xl" onClick={() => say(plain, "en-GB")}>
-          <Play className="size-3.5" aria-hidden />
-          {tr("grp.s.listenAll")}
-        </Button>
+        <AudioBar locale={locale} onPlay={playAll} label={tr("grp.s.listenAll")} className="w-full" />
         <Button variant="card" className="h-11 rounded-2xl" aria-pressed={showVi} onClick={() => setShowVi((v) => !v)}>
           {tr(showVi ? "grp.s.hideVi" : "grp.s.showVi")}
         </Button>
@@ -366,31 +363,32 @@ function MatchStep({ group, locale, onResult, onNext }: { group: GroupDetail; lo
   );
 }
 
+const LISTEN_TRIES = 2;
+
 function ListenStep({ group, locale, onResult, onNext }: { group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
   const x = group.exercises.listen!;
   const [typed, setTyped] = useState("");
+  const [tries, setTries] = useState(0);
   const [ok, setOk] = useState<boolean | null>(null);
+  const finish = (right: boolean, firstTry: boolean) => {
+    setOk(right);
+    onResult(right && firstTry);
+  };
+  // A wrong answer stays editable: the first miss gives a hint, the answer shows after the second.
   const check = () => {
     if (ok !== null || !typed.trim()) return;
-    const right = normalize(typed) === normalize(x.answer);
-    setOk(right);
-    onResult(right);
+    if (normalize(typed) === normalize(x.answer)) return finish(true, tries === 0);
+    if (tries + 1 >= LISTEN_TRIES) return finish(false, false);
+    setTries(tries + 1);
   };
-  const giveUp = () => {
-    setOk(false);
-    onResult(false);
-  };
+  const giveUp = () => finish(false, false);
+  const play = useCallback((rate: number) => say(x.say, "en-GB", rate), [x.say]);
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
       <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.listen")}</span>
       <p>{x.hintVi}</p>
-      <div>
-        <Button variant="card" className="h-12 rounded-2xl px-5" onClick={() => say(x.say, "en-GB")}>
-          <Play className="size-4" aria-hidden />
-          {tr("grp.s.listenPlay")}
-        </Button>
-      </div>
+      <AudioBar locale={locale} onPlay={play} />
       <input
         autoFocus
         value={typed}
@@ -402,13 +400,14 @@ function ListenStep({ group, locale, onResult, onNext }: { group: GroupDetail; l
         spellCheck={false}
         aria-label={tr("grp.s.typeHere")}
         placeholder={tr("grp.s.typeHere")}
-        className={cn("h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50", ok === true && "border-success", ok === false && "border-destructive")}
+        className={cn("h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50", ok === true && "border-success", (ok === false || (ok === null && tries > 0)) && "border-destructive")}
       />
+      {ok === null && tries > 0 && <p role="status" className="text-sm font-medium text-destructive">{fill(tr("grp.s.listenHint"), { first: x.answer.charAt(0), n: x.answer.length })}</p>}
       {ok !== null && <Feedback ok={ok} answer={x.answer} locale={locale} />}
       {ok === null ? (
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="ghost" className="h-11 rounded-2xl px-4" onClick={giveUp}>{tr("grp.s.skip")}</Button>
-          <Button className="h-11 rounded-2xl px-4 font-bold" disabled={!typed.trim()} onClick={check}>{tr("grp.s.check")}</Button>
+          <Button className="h-11 rounded-2xl px-4 font-bold" disabled={!typed.trim()} onClick={check}>{tr(tries > 0 ? "grp.s.retry" : "grp.s.check")}</Button>
         </div>
       ) : (
         <NextRow label={tr("grp.s.next")} onNext={onNext} />

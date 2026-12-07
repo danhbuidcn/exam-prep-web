@@ -8,7 +8,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";
-import { StepToast } from "@/components/take/step-toast";
 import { TakeHeader } from "@/components/take/take-header";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { ArrowLeft } from "lucide-react";
@@ -213,7 +212,6 @@ export function PracticeRunner({
             )}
           </div>
         </div>
-        {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
       </div>
     );
   }
@@ -314,7 +312,6 @@ export function PracticeRunner({
           )}
         </div>
       </div>
-      {nav.justMoved && <StepToast locale={locale} step={index + 1} onBack={nav.back} />}
     </div>
   );
 }

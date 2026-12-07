@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { stepNavReducer, type StepNavState } from "./use-step-nav";
 
-const start: StepNavState = { index: 0, max: 0, justMoved: false };
+const start: StepNavState = { index: 0, max: 0 };
 const run = (state: StepNavState, ...types: ("next" | "back")[]) => types.reduce((s, type) => stepNavReducer(5, s, { type }), state);
 
 describe("stepNavReducer", () => {
-  it("moves forward, raises max and flags the undo toast", () => {
-    expect(run(start, "next")).toEqual({ index: 1, max: 1, justMoved: true });
+  it("moves forward, raises max and ", () => {
+    expect(run(start, "next")).toEqual({ index: 1, max: 1 });
   });
   it("goes back without losing the furthest step, then forward again", () => {
     const s = run(start, "next", "next", "next", "back", "back");
-    expect(s).toEqual({ index: 1, max: 3, justMoved: false });
+    expect(s).toEqual({ index: 1, max: 3 });
     expect(run(s, "next").max).toBe(3);
   });
   it("does not go below 0 or past the last step", () => {

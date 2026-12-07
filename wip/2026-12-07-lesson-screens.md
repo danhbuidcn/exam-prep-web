@@ -21,7 +21,7 @@ Owner xem PROD 2026-12-07 (bài nhóm từ `/ielts/vocab/group/a2-family-wedding
 
 ### Plan
 - [x] Mockup + spec cho màn học chung (nối, nghe gõ, sai → thử lại, thanh audio có tốc độ) + ảnh. → [lesson-screens.md](../docs/specs/design/lesson-screens.md), mockup bước Nghe và gõ (tốc độ, Ctrl, Thử lại) + 14 ảnh.
-- [ ] Component audio chung (Ctrl, tốc độ) + nhập lại khi sai, dùng ở mọi bài gõ/nghe; test.
+- [x] Component audio chung (Ctrl, tốc độ) + nhập lại khi sai, dùng ở mọi bài gõ/nghe; test. → `components/take/audio.tsx` (`AudioBar`, `SpeedPicker`, `useAudioRate`, `useCtrlReplay`) + `audio.test.tsx`; dùng ở nhóm từ (Nghe và gõ, Nghe cả đoạn, mọi nút `say`), Chính tả, Phát âm, bài chat gia sư. Toast "Đã sang bước" đã xoá (`StepToast`, `justMoved`). Shadowing đã có tốc độ lưu sẵn (`shadowing:options`), phát theo vòng nên không thêm Ctrl.
 - [ ] Bố cục màn học (bỏ toast trùng, căn đều, bớt trống, bài nối thẳng hàng) + giữ trạng thái qua reload; e2e (reload ở bước 5).
 - [ ] Toàn bộ test + quét 4 cỡ × sáng/tối; ghi Kết quả; deploy PROD.
 

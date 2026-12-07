@@ -10,6 +10,7 @@ import type { PronCard, PronLearnerItem, PronResult, PronStepView } from "@exam-
 import { useRecorder } from "@/components/ws/use-recorder";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
+import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -21,25 +22,30 @@ import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Ch
 type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };
 type Phase = "cards" | "ex" | "result";
 
-/** One shared audio element: a new sound stops the one playing. */
+/** One shared audio element: a new sound stops the one playing. Default speed = the learner's saved speed; Ctrl replays the last sound. */
 function usePlayer() {
   const audio = useRef<HTMLAudioElement | null>(null);
+  const last = useRef<{ url: string; rate?: number } | null>(null);
   useEffect(() => () => audio.current?.pause(), []);
-  return useCallback((url: string | null, rate = 1) => {
+  const play = useCallback((url: string | null, rate?: number) => {
     if (!url) return;
+    last.current = { url, rate };
     const el = audio.current ?? new Audio();
     audio.current = el;
     el.pause();
     el.src = url;
-    el.playbackRate = rate;
+    el.playbackRate = rate ?? storedRate();
     void el.play().catch(() => undefined);
   }, []);
+  useCtrlReplay(() => last.current && play(last.current.url, last.current.rate));
+  return play;
 }
 
 export function PronLesson({ step, locale, roadNode }: { step: PronStepView; locale: Locale; roadNode: string | null }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const router = useRouter();
   const play = usePlayer();
+  const [audioRate, setAudioRate] = useAudioRate();
   const recorder = useRecorder();
   const hasCards = step.cards.length > 0;
   const [phase, setPhase] = useState<Phase>(hasCards ? "cards" : "ex");
@@ -168,13 +174,14 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
       title={title}
       titleClassName="truncate"
       below={
-        <div className="flex items-center gap-3 border-t px-3 py-2 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-3 py-2 sm:px-6">
           <span className="shrink-0 text-sm font-medium tabular-nums text-muted-foreground" data-testid="pn-progress">
             {label}
           </span>
-          <span className="h-2 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(bar * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+          <span className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(bar * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
             <i className="block h-full rounded-full bg-[var(--pron)] transition-[width]" style={{ width: `${bar * 100}%` }} />
           </span>
+          <SpeedPicker locale={locale} rate={audioRate} onChange={setAudioRate} />
         </div>
       }
     />

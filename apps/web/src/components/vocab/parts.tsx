@@ -6,19 +6,21 @@ import { Bookmark, Play } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { storedRate } from "@/components/take/audio";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { LibraryItem, WordKind } from "./types";
 
-/** Speaks a word with the browser voice (no audio files exist). */
-export function say(text: string, lang: "en-GB" | "en-US") {
+/** Speaks a word with the browser voice (no audio files exist), at the speed the learner picked unless `rate` is given. */
+export function say(text: string, lang: "en-GB" | "en-US", rate = storedRate()) {
   try {
     const synth = window.speechSynthesis;
     if (!synth) return;
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = lang;
+    utterance.rate = rate;
     const voice = synth.getVoices().find((v) => v.lang === lang);
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
