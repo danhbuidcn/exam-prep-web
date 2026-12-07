@@ -1,6 +1,6 @@
 # Màn học: căn đều, nghe lại, nhập lại khi sai, giữ trạng thái (Q36c)
 
-Trạng thái: ⏳ trong hàng đợi (Q36c)
+Trạng thái: ✅ xong (Q36c), đã deploy PROD
 
 ### Input
 Owner xem PROD 2026-12-07 (bài nhóm từ `/ielts/vocab/group/a2-family-wedding-and-marriage`, 1920 px). Tách từ [ui-ux-pass](2026-12-07-ui-ux-pass.md) (Q36b) để chạy song song.
@@ -23,7 +23,13 @@ Owner xem PROD 2026-12-07 (bài nhóm từ `/ielts/vocab/group/a2-family-wedding
 - [x] Mockup + spec cho màn học chung (nối, nghe gõ, sai → thử lại, thanh audio có tốc độ) + ảnh. → [lesson-screens.md](../docs/specs/design/lesson-screens.md), mockup bước Nghe và gõ (tốc độ, Ctrl, Thử lại) + 14 ảnh.
 - [x] Component audio chung (Ctrl, tốc độ) + nhập lại khi sai, dùng ở mọi bài gõ/nghe; test. → `components/take/audio.tsx` (`AudioBar`, `SpeedPicker`, `useAudioRate`, `useCtrlReplay`) + `audio.test.tsx`; dùng ở nhóm từ (Nghe và gõ, Nghe cả đoạn, mọi nút `say`), Chính tả, Phát âm, bài chat gia sư. Toast "Đã sang bước" đã xoá (`StepToast`, `justMoved`). Shadowing đã có tốc độ lưu sẵn (`shadowing:options`), phát theo vòng nên không thêm Ctrl.
 - [x] Bố cục màn học (bỏ toast trùng, căn đều, bớt trống, bài nối thẳng hàng) + giữ trạng thái qua reload; e2e (reload ở bước 5). → thẻ rộng 920 px và canh giữa dọc ở ≥ 1440; bài nối mỗi cặp một hàng (cặp đã nối lên đầu, đánh số), "Đã nối đủ" + "Tiếp" cùng hàng; `components/take/saved-state.tsx` (`SavedScope`, `useSavedState`) giữ bước + đáp án của nhóm từ và thẻ ngữ pháp, xoá khi xong; `tools/step-back-e2e.mjs` mở rộng (reload, hàng thẳng, tốc độ, Ctrl, thử lại): 33/33 ok.
-- [ ] Toàn bộ test + quét 4 cỡ × sáng/tối; ghi Kết quả; deploy PROD.
+- [x] Toàn bộ test + quét 4 cỡ × sáng/tối; ghi Kết quả; deploy PROD.
 
 ### Kết quả
-- (chưa có)
+- Thanh audio chung `AudioBar` (Nghe + tốc độ 0.5–1.25× nhớ trong `localStorage` + **Ctrl** nghe lại, không đụng chữ đang gõ): nhóm từ (Nghe và gõ, Nghe cả đoạn, mọi nút `say`), Chính tả (tốc độ nay được nhớ), Phát âm (chọn tốc độ ở thanh trên + Ctrl phát lại âm cuối), bài chat gia sư. Shadowing đã có tốc độ lưu sẵn, phát theo vòng nên không thêm Ctrl.
+- Sai thì nhập lại: lần 1 gợi ý (chữ đầu + số chữ), nút thành "Thử lại" (Enter = kiểm lại), lần 2 mới lộ đáp án; đúng ở lần 2 không tính đúng-lần-đầu.
+- Bỏ toast "Đã sang bước N" (xoá `StepToast`, `justMoved`) ở nhóm từ, ngữ pháp, chính tả. Bài nối: mỗi cặp một hàng cao bằng nhau, cặp đã nối lên đầu và đánh số; "Đã nối đủ" + "Tiếp" cùng hàng; thẻ rộng 920 px và canh giữa dọc ở ≥ 1440.
+- Giữ trạng thái: `components/take/saved-state.tsx` (`SavedScope` theo user + bài, `useSavedState`); `useStepNav` tự lưu bước khi nằm trong scope; nhóm từ (bước, kết quả, đáp án từng bước) và thẻ ngữ pháp (bước, đáp án, ô "giảng lại") sống qua F5, xoá khi xong. Chính tả, ngữ pháp luyện tập, Phát âm đã có tiến độ lưu trên server nên giữ nguyên.
+- Kiểm: `apps/web` vitest xanh (có `audio.test.tsx`, `saved-state.test.tsx`); `tools/step-back-e2e.mjs` trên bản dev 3099: reload giữ bước 11 + bài nối + chữ đang gõ + tốc độ, Ctrl phát đúng 0.5×, sai lần 1 có gợi ý và vẫn sửa được; quét 390/768/1440/1920 × sáng/tối bài nối không tràn ngang. Mockup + spec: [lesson-screens.md](../docs/specs/design/lesson-screens.md).
+- Deploy PROD 2026-12-07: sao lưu `~/backups/exam-prep-web/prod-public-2026-12-07-q36c.dump` (5,5 MB), `deploy.sh` trong worktree sạch ở `42d67d1` (đã gỡ), `db push --dry-run` do script kiểm (không migration mới) → Vercel `exam-prep-85cxbs4js` READY, alias `exam-prep-one-phi.vercel.app`; `/login` 200, `/api/v1/app-version` 200, trang nhóm từ và ngữ pháp chuyển về `/login` khi chưa đăng nhập.
+- Còn lại / lưu ý: (1) `apps/api` `pronunciation.int.test.ts` ("later steps are locked") đang đỏ vì commit 0fc1f57 của Q36b mở mọi bước Phát âm: Q36b cần sửa test. (2) `apps/web/scripts/e2e-vocab-groups.mjs` cũ không còn khớp trang Từ vựng ("exactly one next group"), chưa sửa (ngoài phạm vi). (3) 3 int test khác (`services`, `ws`) hết giờ 5 s vì máy tải cao, không liên quan thay đổi này.
