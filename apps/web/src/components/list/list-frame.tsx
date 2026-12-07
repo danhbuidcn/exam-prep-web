@@ -31,6 +31,9 @@ type Patch = { q?: string; filters?: Record<string, string>; page?: number; size
 
 const SIZE_KEY = "ep:list-size-multiplier";
 const DEBOUNCE_MS = 250;
+// Next 15 production sometimes never commits a client navigation whose streamed RSC response has many rows (the URL and the list stay as they were).
+// If the URL has not moved after this long, load the target page the plain way.
+const NAV_FALLBACK_MS = 2000;
 
 /** Edits the list state in the URL (keeps other keys such as `tab`); a change of search, filter or size goes back to page 1. */
 export function useListNav() {
@@ -38,6 +41,7 @@ export function useListNav() {
   const pathname = usePathname();
   const search = useSearchParams();
   const [pending, start] = useTransition();
+  const latest = useRef("");
   const go = useCallback(
     (patch: Patch) => {
       const next = new URLSearchParams(search.toString());
@@ -48,7 +52,13 @@ export function useListNav() {
       if (patch.page !== undefined) put("page", patch.page > 1 ? String(patch.page) : "");
       else if (patch.q !== undefined || patch.filters || patch.size !== undefined) next.delete("page");
       const qs = next.toString();
-      start(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+      const target = qs ? `${pathname}?${qs}` : pathname;
+      const from = window.location.pathname + window.location.search;
+      latest.current = target;
+      start(() => router.replace(target, { scroll: false }));
+      window.setTimeout(() => {
+        if (latest.current === target && window.location.pathname + window.location.search === from && from !== target) window.location.replace(target);
+      }, NAV_FALLBACK_MS);
     },
     [router, pathname, search],
   );

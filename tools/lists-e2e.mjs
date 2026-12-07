@@ -62,7 +62,9 @@ async function seedGrammarMistakes() {
 
 /** 25 submitted attempts on the reading tests: half whole-test, half part practice. */
 async function seedHistory() {
-  const tests = await (await rest("/rest/v1/tests?select=id,version&skill=eq.reading&limit=2")).json();
+  // One "Test 1" and one other test, so the search "Test 1" narrows the list whatever order the API returns tests in.
+  const pick = async (filter) => (await (await rest(`/rest/v1/tests?select=id,version&skill=eq.reading&limit=1&${filter}`)).json())[0];
+  const tests = [await pick("title=like.*Test%201"), await pick("title=not.like.*Test%201")];
   const rows = Array.from({ length: 25 }, (_, i) => ({
     user_id: userId, program: "ielts", test_ref: tests[i % tests.length].id, content_version: tests[i % tests.length].version, mode: "practice", skill: "reading", parts: i % 2 ? [1] : [], status: "submitted",
     submitted_at: new Date(Date.now() - i * 86_400_000).toISOString(), elapsed_seconds: 600 + i, raw_score: 20 + (i % 10), max_score: 40,
