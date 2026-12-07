@@ -22,13 +22,13 @@ describe.skipIf(!hasSupabase)("long-list endpoints", () => {
 
   it("tests: pages, searches, ignores unknown filters, rejects a bad skill", async () => {
     const first = await body("/ielts/test-list?skill=reading&module=academic&size=1");
-    expect(first).toMatchObject({ total: 2, page: 1, size: 1 });
+    expect(first).toMatchObject({ total: 10, page: 1, size: 1 });
     expect(first.items).toHaveLength(1);
     const second = await body("/ielts/test-list?skill=reading&module=academic&size=1&page=2");
     expect(second.items[0].id).not.toBe(first.items[0].id);
-    expect((await body("/ielts/test-list?skill=reading&module=academic&q=" + encodeURIComponent("Test 2"))).total).toBe(1);
-    expect((await body("/ielts/test-list?skill=reading&module=academic&series=nope")).total).toBe(2);
-    expect(first.facets.series.all).toBe(2);
+    expect((await body("/ielts/test-list?skill=reading&module=academic&q=" + encodeURIComponent("Test 2"))).total).toBe(2);
+    expect((await body("/ielts/test-list?skill=reading&module=academic&series=nope")).total).toBe(10);
+    expect(first.facets.series.all).toBe(10);
     expect((await get("/ielts/test-list?skill=writing")).status).toBe(400);
   });
 
