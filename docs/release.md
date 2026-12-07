@@ -4,6 +4,8 @@ Mỗi sprint kết thúc bằng 1 bản release: web mới trên mạng + file A
 
 ## Các bước
 
+- Nhiều worker cùng sửa thư mục chính: `deploy.sh` đóng gói cả thư mục đang làm, nên chỉ chạy nó trong worktree sạch ở commit đã push (`git worktree add --detach .worktrees/deploy-x <commit>` + chép `apps/web/.env.local`).
+
 1. Tăng số phiên bản: `version` (MAJOR.MINOR) và `versionCode` (+1 mỗi lần).
 2. Áp migration lên Supabase thật (nếu có): `npx supabase db push`.
    - Deploy web lẻ bằng `apps/web/scripts/deploy.sh` cũng phải làm bước này trước. Quên → web mới gọi bảng chưa có → mọi trang sau đăng nhập lỗi (sự cố 2026-11-10, [wip](../wip/2026-11-10-fix-prod-dashboard-error.md)).
