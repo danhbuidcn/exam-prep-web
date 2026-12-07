@@ -20,6 +20,8 @@ Trạng thái: ⏳ trong hàng đợi
 ### Plan
 - [ ] Mockup phòng thi Nói + màn kết quả + ảnh.
 - [ ] Code theo mockup (dùng provider Gemini sẵn có), test với provider giả + 1 lần thật.
+  - [x] Phần lõi + API (Q38a, không giao diện): [examiner.ts](../packages/core/src/ws/examiner.ts), [examiner-routes.ts](../apps/api/src/examiner-routes.ts). Kết quả: xem `### Kết quả` của mục Q38a trong [queue](2026-11-29-queue.md).
+  - [ ] Giao diện phòng thi + màn kết quả gọi API trên (Q38).
 - [ ] Gắn vào curriculum (mục speaking hằng ngày dùng chế độ luyện nhanh).
 - [ ] Ghi Kết quả.
 

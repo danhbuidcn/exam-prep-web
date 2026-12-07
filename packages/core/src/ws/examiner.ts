@@ -19,10 +19,10 @@ const TIMING: Record<1 | 2 | 3, { prepSeconds: number; speakSeconds: number }> =
   3: { prepSeconds: 0, speakSeconds: 60 },
 };
 
-export type ExamQuestion = FlatQuestion & { prepSeconds: number; speakSeconds: number };
-export type ExamPlan = { mode: ExamMode; testId: string; testName: string; questions: ExamQuestion[] };
+export type SpeakingExamQuestion = FlatQuestion & { prepSeconds: number; speakSeconds: number };
+export type ExamPlan = { mode: ExamMode; testId: string; testName: string; questions: SpeakingExamQuestion[] };
 
-const withTiming = (q: FlatQuestion, index: number): ExamQuestion => ({ ...q, index, ...TIMING[q.part] });
+const withTiming = (q: FlatQuestion, index: number): SpeakingExamQuestion => ({ ...q, index, ...TIMING[q.part] });
 
 /**
  * Full: every question of the test, Part 1 → 2 → 3 (~12 min).
@@ -35,7 +35,7 @@ export function planExam(test: SpeakingTest, mode: ExamMode): ExamPlan {
 }
 
 /** `testId` picks a test; otherwise one per calendar day (the same round all day, a new one tomorrow). */
-export async function startExam(input: { mode: ExamMode; testId?: string; day?: string }): Promise<ExamPlan> {
+export async function startSpeakingExam(input: { mode: ExamMode; testId?: string; day?: string }): Promise<ExamPlan> {
   const tests = await speakingTests();
   if (!tests.length) throw new Error("No speaking tests");
   const chosen = input.testId ? tests.find((t) => t.id === input.testId) : undefined;
