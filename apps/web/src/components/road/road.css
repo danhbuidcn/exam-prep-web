@@ -51,6 +51,8 @@
 .road .rms { order:9; flex-basis:100%; flex-direction:row; align-items:center; gap:10px; }
 .road .rms .rbar { flex:1; }
 .road .rband { margin-right:auto; }
+/* Q39b (rule 5): one row of controls on a phone: the top bar already has the streak and "Hôm nay", the tab bar has Today. */
+.road .rtop .stat.fl, .road .rtoday, .road .r7-tgo { display:none; }
 }
 /* ── Bố cục: cột đường giữa + cột phải (máy tính) ── */
 .road .rwrap { display:flex; gap:32px; padding:16px 16px 40px; }

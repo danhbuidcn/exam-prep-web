@@ -2,22 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { AudioLines, Award, BookOpen, Check, Flag, Headphones, Languages, Lock, Mic, PenLine, Repeat, SkipForward, SpellCheck, Star, Trophy, X, type LucideIcon } from "lucide-react";
+import { Award, Check, Flag, Lock, SkipForward, Star, Trophy, X, type LucideIcon } from "lucide-react";
 import type { MapDay, MapItem, MapUnit, RoadMapData } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { TIER_CLASS } from "./helpers";
-
-type Skill = "p" | "r" | "l" | "w" | "s" | "a" | "n";
-/** Item kind → skill colour (`k-*` in road.css) and icon. */
-const KIND: Record<string, [Skill, LucideIcon]> = {
-  pronunciation: ["n", AudioLines], grammar: ["p", SpellCheck], grammar_check: ["p", SpellCheck], vocab_new: ["p", Languages], vocab_review: ["p", Repeat],
-  reading: ["r", BookOpen], reading_graded: ["r", BookOpen], question_type_lesson: ["r", BookOpen], listening: ["l", Headphones], listening_graded: ["l", Headphones],
-  dictation: ["l", Headphones], shadowing: ["l", Headphones], speaking: ["s", Mic], speaking_p1: ["s", Mic], mistake_log: ["p", Repeat],
-  writing_task1: ["w", PenLine], writing_task2: ["w", PenLine], writing_sentence: ["w", PenLine], writing_paragraph: ["w", PenLine], writing_rewrite: ["w", PenLine],
-  weekly_check: ["a", Award], foundation_check: ["a", Flag], milestone_check: ["a", Trophy],
-};
+import { KIND, type Skill } from "./item-kind";
 
 /** Name of a unit's topic: the translated one when there is, else the Vietnamese name from the curriculum. */
 export function topicName(locale: Locale, unit: Pick<MapUnit, "topic" | "topicVi">): string {

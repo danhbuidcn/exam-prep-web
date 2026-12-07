@@ -24,13 +24,13 @@ export function TabBar({ program, locale, notifications = [] }: { program: Progr
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-4",
+              "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-px text-xs leading-4",
               active ? "font-semibold text-primary-text" : "text-muted-foreground",
             )}
           >
-            <span className="relative">
+            <span className={cn("relative flex h-[30px] w-14 items-center justify-center rounded-full transition-colors duration-[var(--dur-base)]", active && "bg-primary/20")}>
               <NavIcon name={item.icon} className="size-5" />
-              {item.key === "me" && <UnreadBadge n={unread} className="absolute -right-3 -top-2" />}
+              {item.key === "me" && <UnreadBadge n={unread} className="absolute right-1 top-0" />}
             </span>
             <span className="truncate">{t(locale, item.labelKey)}</span>
             <LinkPending className="right-3 top-2" />

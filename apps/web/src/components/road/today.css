@@ -1,0 +1,13 @@
+/* "Hôm nay" moments (Q39b, mockup #/redesign/today): a ticked item pops, finishing the day bursts confetti. Off with reduced motion. */
+@keyframes day-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes day-burst { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, -60px)) rotate(200deg); } }
+.day-pop { animation: day-pop var(--dur-slow) var(--ease-pop); }
+.day-burst { position: absolute; left: 3.75rem; top: 50%; width: 0; height: 0; pointer-events: none; }
+.day-burst i { position: absolute; width: 10px; height: 10px; border-radius: 3px; background: var(--primary); opacity: 0; animation: day-burst 900ms var(--ease-pop) 1 both; }
+.day-burst i:nth-child(1) { --dx: -88px; --dy: -20px; }
+.day-burst i:nth-child(2) { background: var(--skill-w); --dx: -70px; --dy: -50px; animation-delay: 40ms; }
+.day-burst i:nth-child(3) { background: var(--skill-s); --dx: 70px; --dy: -60px; animation-delay: 80ms; }
+.day-burst i:nth-child(4) { background: var(--skill-l); --dx: -40px; --dy: -90px; animation-delay: 60ms; }
+.day-burst i:nth-child(5) { background: var(--skill-r); --dx: 48px; --dy: -86px; animation-delay: 100ms; }
+.day-burst i:nth-child(6) { --dx: 0; --dy: -100px; animation-delay: 20ms; }
+@media (prefers-reduced-motion: reduce) { .day-pop, .day-burst i { animation: none; } .day-burst { display: none; } }
