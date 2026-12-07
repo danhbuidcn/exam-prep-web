@@ -5,7 +5,7 @@
 // A throwaway learner is created on PROD with the service key (fetched at run time from the Supabase management API using
 // SUPABASE_ACCESS_TOKEN; never written to disk) and deleted at the end, even on failure.
 // Env: SUPABASE_ACCESS_TOKEN (export from apps/web/.env.local). Optional: PROD_URL, PROD_REF, PW_CORE.
-// Usage: node tools/prod-speed.mjs [--runs 3] [--lighthouse] [--json out.json] [--only today,vocab] [--fast]   (--fast = no network/CPU throttle, for a dry run)
+// Usage: node tools/prod-speed.mjs [--runs 3] [--lighthouse] [--json out.json] [--only today,vocab] [--fast] [--local]   (--fast = no network/CPU throttle, for a dry run)
 import { writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -20,8 +20,9 @@ const ref = process.env.PROD_REF || "lhgpruivqpxfnmqixtoc";
 const runs = Number(flag("--runs", 3));
 const only = flag("--only")?.split(",");
 const throttle = !args.includes("--fast");
+const local = args.includes("--local"); // measure a local `next start` (PROD_URL=http://localhost:PORT) against local Supabase; no management token needed
 const token = process.env.SUPABASE_ACCESS_TOKEN;
-if (!token) { console.error("Set SUPABASE_ACCESS_TOKEN"); process.exit(2); }
+if (!local && !token) { console.error("Set SUPABASE_ACCESS_TOKEN (or use --local with NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY)"); process.exit(2); }
 
 // "Slow 4G" as Lighthouse mobile defines it (1.6 Mbps down, 750 kbps up, 150 ms RTT) + 4x slower CPU.
 const NETWORK = { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 };
@@ -33,10 +34,9 @@ const screens = [
 ].filter(([n]) => !only || only.includes(n));
 
 const mgmt = (p) => fetch(`https://api.supabase.com/v1/projects/${ref}${p}`, { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json());
-const keys = await mgmt("/api-keys?reveal=true");
-const service = keys.find((k) => k.name === "service_role")?.api_key;
+const service = local ? process.env.SUPABASE_SERVICE_ROLE_KEY : (await mgmt("/api-keys?reveal=true")).find((k) => k.name === "service_role")?.api_key;
 if (!service) { console.error("no service key"); process.exit(2); }
-const sb = `https://${ref}.supabase.co`;
+const sb = local ? process.env.NEXT_PUBLIC_SUPABASE_URL : `https://${ref}.supabase.co`;
 const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
 
 const email = `speed-${randomUUID()}@example.com`;

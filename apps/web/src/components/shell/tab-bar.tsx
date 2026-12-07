@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { NavLink } from "./nav-link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,13 @@ import { UnreadBadge, useNotificationRead } from "./notifications";
 export function TabBar({ program, locale, notifications = [] }: { program: Program; locale: Locale; notifications?: NotificationItem[] }) {
   const pathname = usePathname();
   const { unread } = useNotificationRead(notifications);
+  const router = useRouter();
+  // Fetch the other tabs once the page is idle, so a first tap on them opens from the client cache instead of waiting for the server.
+  useEffect(() => {
+    const warm = () => menuFor(program).forEach((item) => router.prefetch(item.href));
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 4000 }) : window.setTimeout(warm, 2000);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(idle) : window.clearTimeout(idle));
+  }, [program, router]);
   return (
     <nav aria-label={t(locale, "mainNav")} className="sticky bottom-0 z-30 flex h-16 shrink-0 border-t bg-card px-1 lg:hidden">
       {menuFor(program).map((item) => {

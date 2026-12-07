@@ -23,8 +23,8 @@ export type Suggestion = { id: string; title: string; body: string; action: { la
 
 /** F8 block 3: at most one suggestion; the first one not put off with "Later". */
 export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestion[]; locale: Locale }) {
-  // Rendered after mount: the snooze state lives in localStorage.
-  const [shown, setShown] = useState<Suggestion | null | undefined>(undefined);
+  // The server renders the first suggestion (so it paints with the page and nothing shifts); the snooze state lives in localStorage, so after mount a snoozed one is swapped out.
+  const [shown, setShown] = useState<Suggestion | null>(suggestions[0] ?? null);
   useEffect(() => setShown(suggestions.find((s) => !isSnoozed(s.id)) ?? null), [suggestions]);
   if (!shown) return null;
   const later = () => {
