@@ -105,6 +105,37 @@ try {
       ok((await page.locator("[data-testid='group-step-match'] li > button:not([disabled])").count()) === 0 && (await page.locator("[data-testid='group-step-match'] button.font-bold").isEnabled()), "[desktop] reload keeps the solved match");
       await page.keyboard.press("Alt+ArrowLeft");
       ok((await pos()) === stepNow - 1, "[desktop] Back works after a reload");
+      // listen step: speed + Ctrl replay (speech engine is stubbed so calls can be counted), wrong answer stays editable
+      await page.evaluate(() => {
+        window.__spoken = [];
+        window.speechSynthesis.speak = (u) => window.__spoken.push({ text: u.text, rate: u.rate });
+      });
+      await nextBtn().click();
+      for (let guard = 0; guard < 30 && (await page.locator("[data-testid='group-step-listen']").count()) === 0 && (await page.locator("[data-testid='group-step-write'], [data-testid='group-step-done']").count()) === 0; guard++) {
+        const option = page.locator("div[data-testid^='group-step-'] button.min-h-12").first();
+        if ((await option.count()) && (await option.isEnabled())) await option.click();
+        await nextBtn().click();
+      }
+      const listen = page.locator("[data-testid='group-step-listen']");
+      if ((await listen.count()) === 0) console.log("skip listen checks: this group has no listen exercise");
+      else {
+        await listen.getByRole("button", { name: "0.5×" }).click();
+        await listen.getByRole("button", { name: "Nghe", exact: true }).click();
+        const box = listen.getByRole("textbox");
+        await box.fill("zzzz");
+        await page.keyboard.press("Control");
+        const spoken = await page.evaluate(() => window.__spoken);
+        ok(spoken.length === 2 && spoken.every((u) => u.rate === 0.5), `[desktop] Listen + Ctrl replay both speak at 0.5× (${JSON.stringify(spoken.map((u) => u.rate))})`);
+        ok((await box.inputValue()) === "zzzz", "[desktop] Ctrl does not touch the typed text");
+        await box.press("Enter");
+        ok((await listen.getByText(/Gợi ý: bắt đầu bằng/).count()) === 1 && (await listen.getByText(/Đáp án:/).count()) === 0 && (await box.isEditable()), "[desktop] first wrong answer: hint, no answer yet, box still editable");
+        ok((await listen.getByRole("button", { name: "Thử lại" }).count()) === 1, "[desktop] the check button became Retry");
+        await page.reload();
+        for (let wait = 0; wait < 50 && (await page.locator("[data-testid='group-step-listen'] input").count() === 0 || (await page.locator("[data-testid='group-step-listen'] input").inputValue()) === ""); wait++) await page.waitForTimeout(100);
+        ok((await page.locator("[data-testid='group-step-listen']").getByRole("textbox").inputValue()) === "zzzz", "[desktop] reload keeps the typed text on the listen step");
+        ok((await page.locator("[data-testid='group-step-listen']").getByRole("button", { name: "0.5×" }).getAttribute("aria-pressed")) === "true", "[desktop] reload keeps the chosen speed");
+        if (shots) await page.screenshot({ path: path.join(outDir, "listen-1440.png") });
+      }
       if (shots) await page.screenshot({ path: path.join(outDir, "review-1440.png") });
     }
     if (name === "desktop") {

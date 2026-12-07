@@ -157,7 +157,7 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
         </button>
         <span className="text-sm tabular-nums text-muted-foreground">{index + 1}/{steps.length}</span>
       </TakeHeader>
-      <main className={cn("flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8 min-[1440px]:pt-14", !nav.ready && "invisible")}>
+      <main className={cn("flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8 min-[1440px]:items-center min-[1440px]:pt-8", !nav.ready && "invisible")}>
         <div className="w-full max-w-[720px] min-[1440px]:max-w-[920px]">
           {steps.slice(0, max + 1).map((s, i) => (
             <div key={s.id} hidden={i !== index} data-testid={i === index ? `group-step-${s.kind}` : undefined}>
