@@ -1,6 +1,17 @@
-// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state.", "day.upcoming" or "retry.".
+// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state.", "day.upcoming", "retry." or "iv." (irregular verbs).
 export const q39eMessages = {
   vi: {
+    "iv.sub": "{n} động từ hay gặp, học theo nhóm cách biến đổi · đã thuộc {k}",
+    "iv.mode": "Chế độ", "iv.table": "Bảng", "iv.quiz": "Luyện", "iv.filter": "Nhóm", "iv.all": "Tất cả",
+    "iv.short.AAA": "A-A-A", "iv.short.ABB": "A-B-B", "iv.short.ABC": "A-B-C", "iv.short.ABA": "A-B-A", "iv.short.AAB": "A-A-B",
+    "iv.pattern.AAA": "A-A-A · cut – cut – cut", "iv.pattern.ABB": "A-B-B · buy – bought – bought", "iv.pattern.ABC": "A-B-C · go – went – gone", "iv.pattern.ABA": "A-B-A · come – came – come", "iv.pattern.AAB": "A-A-B · beat – beat – beaten",
+    "iv.patternHint.AAA": "Ba dạng giống nhau.", "iv.patternHint.ABB": "V2 và V3 giống nhau.", "iv.patternHint.ABC": "Ba dạng khác nhau, cần thuộc riêng.", "iv.patternHint.ABA": "V3 giống V1.", "iv.patternHint.AAB": "V2 giống V1.",
+    "iv.meaning": "Nghĩa", "iv.listen": "Nghe", "iv.known": "Đã thuộc", "iv.search": "Tìm động từ hoặc nghĩa", "iv.empty": "Không có động từ nào khớp.",
+    "iv.quizCta": "Luyện {n} động từ", "iv.quizOf": "Câu {x}/{n}", "iv.v2": "V2 (quá khứ)", "iv.v3": "V3 (quá khứ phân từ)", "iv.check": "Kiểm tra", "iv.next": "Câu sau", "iv.toSummary": "Xem kết quả",
+    "iv.round": "Vòng này",
+    "iv.right": "Đúng", "iv.wrong": "Đáp án", "iv.quizDone": "Xong vòng luyện", "iv.score": "Đúng {x}/{n} ngay lần đầu", "iv.again": "Luyện vòng mới", "iv.backToTable": "Về bảng",
+    "nav.irregular-verbs": "Động từ bất quy tắc",
+    "practice.desc.irregular-verbs": "V1 – V2 – V3 theo nhóm, có luyện gõ",
     "retry.wrong": "Chưa đúng.",
     "retry.hint": "Làm lại một lần nữa, hoặc xem đáp án.",
     "retry.again": "Làm lại",
@@ -31,6 +42,17 @@ export const q39eMessages = {
     "state.retry": "Thử lại",
   },
   en: {
+    "iv.sub": "{n} common verbs, learned by how they change · {k} known",
+    "iv.mode": "Mode", "iv.table": "Table", "iv.quiz": "Practice", "iv.filter": "Pattern", "iv.all": "All",
+    "iv.short.AAA": "A-A-A", "iv.short.ABB": "A-B-B", "iv.short.ABC": "A-B-C", "iv.short.ABA": "A-B-A", "iv.short.AAB": "A-A-B",
+    "iv.pattern.AAA": "A-A-A · cut – cut – cut", "iv.pattern.ABB": "A-B-B · buy – bought – bought", "iv.pattern.ABC": "A-B-C · go – went – gone", "iv.pattern.ABA": "A-B-A · come – came – come", "iv.pattern.AAB": "A-A-B · beat – beat – beaten",
+    "iv.patternHint.AAA": "All three forms are the same.", "iv.patternHint.ABB": "V2 and V3 are the same.", "iv.patternHint.ABC": "Three different forms to learn.", "iv.patternHint.ABA": "V3 is the same as V1.", "iv.patternHint.AAB": "V2 is the same as V1.",
+    "iv.meaning": "Meaning", "iv.listen": "Listen", "iv.known": "Known", "iv.search": "Search a verb or meaning", "iv.empty": "No verb matches.",
+    "iv.quizCta": "Practise {n} verbs", "iv.quizOf": "Question {x}/{n}", "iv.v2": "V2 (past simple)", "iv.v3": "V3 (past participle)", "iv.check": "Check", "iv.next": "Next", "iv.toSummary": "See the result",
+    "iv.round": "This round",
+    "iv.right": "Right", "iv.wrong": "Answer", "iv.quizDone": "Round finished", "iv.score": "{x}/{n} right first time", "iv.again": "New round", "iv.backToTable": "Back to the table",
+    "nav.irregular-verbs": "Irregular verbs",
+    "practice.desc.irregular-verbs": "V1 – V2 – V3 by pattern, with typing practice",
     "retry.wrong": "Not right yet.",
     "retry.hint": "Try once more, or see the answer.",
     "retry.again": "Try again",

@@ -19,6 +19,7 @@ export const NAV_DEFS: Record<Program, NavDef[]> = {
     ["stats", "ChartColumn", "learn"],
     ["lessons", "GraduationCap", "learn"],
     ["grammar", "SpellCheck", "learn"],
+    ["irregular-verbs", "Shuffle", "learn"],
     ["vocab", "Languages", "learn"],
     ["dictation", "Headphones", "practice"],
     ["impromptu", "Zap", "practice"],

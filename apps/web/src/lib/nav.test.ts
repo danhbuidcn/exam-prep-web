@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { groupTabsFor, isMenuItemActive, isProgram, menuFor, navFor, practiceFor, toProgram } from "./nav";
 
 describe("navFor", () => {
-  it("ielts has 16 items starting with dashboard", () => {
+  it("ielts has 17 items starting with dashboard", () => {
     const items = navFor("ielts");
-    expect(items).toHaveLength(16);
+    expect(items).toHaveLength(17);
     expect(items[0].key).toBe("dashboard");
     expect(items.map((i) => i.key)).toContain("dictation");
+    expect(items.map((i) => i.key)).toContain("irregular-verbs");
   });
   it("toeic has 14 items", () => {
     expect(navFor("toeic")).toHaveLength(14);

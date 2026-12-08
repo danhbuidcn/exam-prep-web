@@ -19,6 +19,7 @@ import {
   Mic,
   PenLine,
   Route,
+  Shuffle,
   SpellCheck,
   Wrench,
   Zap,
@@ -27,6 +28,7 @@ import {
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
+  Shuffle,
   AudioLines,
   BookX,
   Bot,

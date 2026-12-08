@@ -1,0 +1,1053 @@
+{
+ "note": "Irregular verbs for the 'Động từ bất quy tắc' page. pattern: AAA cut-cut-cut, ABB buy-bought-bought, ABC go-went-gone, ABA come-came-come, AAB beat-beat-beaten. '/' separates accepted variants (UK/US).",
+ "verbs": [
+  {
+   "base": "cut",
+   "past": "cut",
+   "pp": "cut",
+   "vi": "cắt",
+   "pattern": "AAA",
+   "level": "A1"
+  },
+  {
+   "base": "put",
+   "past": "put",
+   "pp": "put",
+   "vi": "đặt, để",
+   "pattern": "AAA",
+   "level": "A1"
+  },
+  {
+   "base": "let",
+   "past": "let",
+   "pp": "let",
+   "vi": "để, cho phép",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "hit",
+   "past": "hit",
+   "pp": "hit",
+   "vi": "đánh, va vào",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "set",
+   "past": "set",
+   "pp": "set",
+   "vi": "đặt, thiết lập",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "cost",
+   "past": "cost",
+   "pp": "cost",
+   "vi": "có giá, tốn",
+   "pattern": "AAA",
+   "level": "A1"
+  },
+  {
+   "base": "hurt",
+   "past": "hurt",
+   "pp": "hurt",
+   "vi": "làm đau",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "shut",
+   "past": "shut",
+   "pp": "shut",
+   "vi": "đóng",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "quit",
+   "past": "quit",
+   "pp": "quit",
+   "vi": "bỏ, thôi",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "spread",
+   "past": "spread",
+   "pp": "spread",
+   "vi": "lan rộng, trải ra",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "bet",
+   "past": "bet",
+   "pp": "bet",
+   "vi": "cá cược",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "burst",
+   "past": "burst",
+   "pp": "burst",
+   "vi": "nổ tung, vỡ",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "cast",
+   "past": "cast",
+   "pp": "cast",
+   "vi": "ném; chọn diễn viên",
+   "pattern": "AAA",
+   "level": "B2"
+  },
+  {
+   "base": "split",
+   "past": "split",
+   "pp": "split",
+   "vi": "chia, tách",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "upset",
+   "past": "upset",
+   "pp": "upset",
+   "vi": "làm buồn, làm rối",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "broadcast",
+   "past": "broadcast",
+   "pp": "broadcast",
+   "vi": "phát sóng",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "forecast",
+   "past": "forecast",
+   "pp": "forecast",
+   "vi": "dự báo",
+   "pattern": "AAA",
+   "level": "B1"
+  },
+  {
+   "base": "read",
+   "past": "read",
+   "pp": "read",
+   "vi": "đọc (V2, V3 đọc là /red/)",
+   "pattern": "AAA",
+   "level": "A1"
+  },
+  {
+   "base": "fit",
+   "past": "fit/fitted",
+   "pp": "fit/fitted",
+   "vi": "vừa, hợp",
+   "pattern": "AAA",
+   "level": "A2"
+  },
+  {
+   "base": "have",
+   "past": "had",
+   "pp": "had",
+   "vi": "có",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "make",
+   "past": "made",
+   "pp": "made",
+   "vi": "làm, tạo ra",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "say",
+   "past": "said",
+   "pp": "said",
+   "vi": "nói",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "buy",
+   "past": "bought",
+   "pp": "bought",
+   "vi": "mua",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "bring",
+   "past": "brought",
+   "pp": "brought",
+   "vi": "mang đến",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "think",
+   "past": "thought",
+   "pp": "thought",
+   "vi": "nghĩ",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "teach",
+   "past": "taught",
+   "pp": "taught",
+   "vi": "dạy",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "catch",
+   "past": "caught",
+   "pp": "caught",
+   "vi": "bắt, bắt kịp",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "fight",
+   "past": "fought",
+   "pp": "fought",
+   "vi": "đánh nhau, chiến đấu",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "seek",
+   "past": "sought",
+   "pp": "sought",
+   "vi": "tìm kiếm",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "pay",
+   "past": "paid",
+   "pp": "paid",
+   "vi": "trả tiền",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "lay",
+   "past": "laid",
+   "pp": "laid",
+   "vi": "đặt nằm, đẻ (trứng)",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "sell",
+   "past": "sold",
+   "pp": "sold",
+   "vi": "bán",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "tell",
+   "past": "told",
+   "pp": "told",
+   "vi": "kể, bảo",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "find",
+   "past": "found",
+   "pp": "found",
+   "vi": "tìm thấy",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "hold",
+   "past": "held",
+   "pp": "held",
+   "vi": "cầm, tổ chức",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "stand",
+   "past": "stood",
+   "pp": "stood",
+   "vi": "đứng",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "understand",
+   "past": "understood",
+   "pp": "understood",
+   "vi": "hiểu",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "keep",
+   "past": "kept",
+   "pp": "kept",
+   "vi": "giữ",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "sleep",
+   "past": "slept",
+   "pp": "slept",
+   "vi": "ngủ",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "feel",
+   "past": "felt",
+   "pp": "felt",
+   "vi": "cảm thấy",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "leave",
+   "past": "left",
+   "pp": "left",
+   "vi": "rời đi, để lại",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "meet",
+   "past": "met",
+   "pp": "met",
+   "vi": "gặp",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "send",
+   "past": "sent",
+   "pp": "sent",
+   "vi": "gửi",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "spend",
+   "past": "spent",
+   "pp": "spent",
+   "vi": "tiêu, dành (thời gian)",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "lend",
+   "past": "lent",
+   "pp": "lent",
+   "vi": "cho mượn",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "build",
+   "past": "built",
+   "pp": "built",
+   "vi": "xây",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "lose",
+   "past": "lost",
+   "pp": "lost",
+   "vi": "mất, thua",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "mean",
+   "past": "meant",
+   "pp": "meant",
+   "vi": "có nghĩa là",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "hear",
+   "past": "heard",
+   "pp": "heard",
+   "vi": "nghe thấy",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "sit",
+   "past": "sat",
+   "pp": "sat",
+   "vi": "ngồi",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "win",
+   "past": "won",
+   "pp": "won",
+   "vi": "thắng",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "get",
+   "past": "got",
+   "pp": "got/gotten",
+   "vi": "nhận, trở nên",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "light",
+   "past": "lit/lighted",
+   "pp": "lit/lighted",
+   "vi": "thắp, đốt",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "lead",
+   "past": "led",
+   "pp": "led",
+   "vi": "dẫn dắt",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "feed",
+   "past": "fed",
+   "pp": "fed",
+   "vi": "cho ăn",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "shoot",
+   "past": "shot",
+   "pp": "shot",
+   "vi": "bắn, quay phim",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "dig",
+   "past": "dug",
+   "pp": "dug",
+   "vi": "đào",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "hang",
+   "past": "hung",
+   "pp": "hung",
+   "vi": "treo",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "stick",
+   "past": "stuck",
+   "pp": "stuck",
+   "vi": "dán, mắc kẹt",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "strike",
+   "past": "struck",
+   "pp": "struck",
+   "vi": "đánh, tấn công",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "swing",
+   "past": "swung",
+   "pp": "swung",
+   "vi": "đu, vung",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "spin",
+   "past": "spun",
+   "pp": "spun",
+   "vi": "quay tròn",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "sweep",
+   "past": "swept",
+   "pp": "swept",
+   "vi": "quét",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "deal",
+   "past": "dealt",
+   "pp": "dealt",
+   "vi": "giải quyết, xử lý",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "dream",
+   "past": "dreamt/dreamed",
+   "pp": "dreamt/dreamed",
+   "vi": "mơ",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "learn",
+   "past": "learnt/learned",
+   "pp": "learnt/learned",
+   "vi": "học",
+   "pattern": "ABB",
+   "level": "A1"
+  },
+  {
+   "base": "burn",
+   "past": "burnt/burned",
+   "pp": "burnt/burned",
+   "vi": "đốt cháy",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "smell",
+   "past": "smelt/smelled",
+   "pp": "smelt/smelled",
+   "vi": "ngửi, có mùi",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "spell",
+   "past": "spelt/spelled",
+   "pp": "spelt/spelled",
+   "vi": "đánh vần",
+   "pattern": "ABB",
+   "level": "A2"
+  },
+  {
+   "base": "bend",
+   "past": "bent",
+   "pp": "bent",
+   "vi": "uốn cong, cúi",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "bind",
+   "past": "bound",
+   "pp": "bound",
+   "vi": "buộc, ràng buộc",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "wind",
+   "past": "wound",
+   "pp": "wound",
+   "vi": "quấn, lên dây",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "slide",
+   "past": "slid",
+   "pp": "slid",
+   "vi": "trượt",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "flee",
+   "past": "fled",
+   "pp": "fled",
+   "vi": "chạy trốn",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "kneel",
+   "past": "knelt/kneeled",
+   "pp": "knelt/kneeled",
+   "vi": "quỳ",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "sting",
+   "past": "stung",
+   "pp": "stung",
+   "vi": "chích, đốt",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "weep",
+   "past": "wept",
+   "pp": "wept",
+   "vi": "khóc",
+   "pattern": "ABB",
+   "level": "B2"
+  },
+  {
+   "base": "spill",
+   "past": "spilt/spilled",
+   "pp": "spilt/spilled",
+   "vi": "làm đổ, tràn",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "shine",
+   "past": "shone",
+   "pp": "shone",
+   "vi": "chiếu sáng",
+   "pattern": "ABB",
+   "level": "B1"
+  },
+  {
+   "base": "be",
+   "past": "was/were",
+   "pp": "been",
+   "vi": "thì, là, ở",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "do",
+   "past": "did",
+   "pp": "done",
+   "vi": "làm",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "go",
+   "past": "went",
+   "pp": "gone",
+   "vi": "đi",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "see",
+   "past": "saw",
+   "pp": "seen",
+   "vi": "nhìn thấy",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "take",
+   "past": "took",
+   "pp": "taken",
+   "vi": "lấy, mang đi",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "give",
+   "past": "gave",
+   "pp": "given",
+   "vi": "cho, tặng",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "eat",
+   "past": "ate",
+   "pp": "eaten",
+   "vi": "ăn",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "write",
+   "past": "wrote",
+   "pp": "written",
+   "vi": "viết",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "drive",
+   "past": "drove",
+   "pp": "driven",
+   "vi": "lái xe",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "ride",
+   "past": "rode",
+   "pp": "ridden",
+   "vi": "cưỡi, đi (xe đạp)",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "rise",
+   "past": "rose",
+   "pp": "risen",
+   "vi": "tăng, mọc lên",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "speak",
+   "past": "spoke",
+   "pp": "spoken",
+   "vi": "nói",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "break",
+   "past": "broke",
+   "pp": "broken",
+   "vi": "làm vỡ",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "choose",
+   "past": "chose",
+   "pp": "chosen",
+   "vi": "chọn",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "steal",
+   "past": "stole",
+   "pp": "stolen",
+   "vi": "ăn trộm",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "freeze",
+   "past": "froze",
+   "pp": "frozen",
+   "vi": "đóng băng",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "wake",
+   "past": "woke",
+   "pp": "woken",
+   "vi": "thức dậy",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "forget",
+   "past": "forgot",
+   "pp": "forgotten",
+   "vi": "quên",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "begin",
+   "past": "began",
+   "pp": "begun",
+   "vi": "bắt đầu",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "drink",
+   "past": "drank",
+   "pp": "drunk",
+   "vi": "uống",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "sing",
+   "past": "sang",
+   "pp": "sung",
+   "vi": "hát",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "swim",
+   "past": "swam",
+   "pp": "swum",
+   "vi": "bơi",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "ring",
+   "past": "rang",
+   "pp": "rung",
+   "vi": "rung chuông, gọi điện",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "sink",
+   "past": "sank",
+   "pp": "sunk",
+   "vi": "chìm",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "shrink",
+   "past": "shrank",
+   "pp": "shrunk",
+   "vi": "co lại",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "know",
+   "past": "knew",
+   "pp": "known",
+   "vi": "biết",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "grow",
+   "past": "grew",
+   "pp": "grown",
+   "vi": "lớn lên, trồng",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "throw",
+   "past": "threw",
+   "pp": "thrown",
+   "vi": "ném",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "blow",
+   "past": "blew",
+   "pp": "blown",
+   "vi": "thổi",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "fly",
+   "past": "flew",
+   "pp": "flown",
+   "vi": "bay",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "draw",
+   "past": "drew",
+   "pp": "drawn",
+   "vi": "vẽ",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "show",
+   "past": "showed",
+   "pp": "shown/showed",
+   "vi": "cho xem, chỉ",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "wear",
+   "past": "wore",
+   "pp": "worn",
+   "vi": "mặc, đội",
+   "pattern": "ABC",
+   "level": "A1"
+  },
+  {
+   "base": "tear",
+   "past": "tore",
+   "pp": "torn",
+   "vi": "xé",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "swear",
+   "past": "swore",
+   "pp": "sworn",
+   "vi": "thề, chửi thề",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "hide",
+   "past": "hid",
+   "pp": "hidden",
+   "vi": "trốn, giấu",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "bite",
+   "past": "bit",
+   "pp": "bitten",
+   "vi": "cắn",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "fall",
+   "past": "fell",
+   "pp": "fallen",
+   "vi": "ngã, rơi",
+   "pattern": "ABC",
+   "level": "A2"
+  },
+  {
+   "base": "forgive",
+   "past": "forgave",
+   "pp": "forgiven",
+   "vi": "tha thứ",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "shake",
+   "past": "shook",
+   "pp": "shaken",
+   "vi": "lắc, rung",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "mistake",
+   "past": "mistook",
+   "pp": "mistaken",
+   "vi": "nhầm lẫn",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "lie",
+   "past": "lay",
+   "pp": "lain",
+   "vi": "nằm",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "withdraw",
+   "past": "withdrew",
+   "pp": "withdrawn",
+   "vi": "rút lui, rút (tiền)",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "undertake",
+   "past": "undertook",
+   "pp": "undertaken",
+   "vi": "đảm nhận",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "prove",
+   "past": "proved",
+   "pp": "proven/proved",
+   "vi": "chứng minh",
+   "pattern": "ABC",
+   "level": "B1"
+  },
+  {
+   "base": "bear",
+   "past": "bore",
+   "pp": "borne/born",
+   "vi": "chịu đựng; sinh ra",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "sew",
+   "past": "sewed",
+   "pp": "sewn/sewed",
+   "vi": "may, khâu",
+   "pattern": "ABC",
+   "level": "B2"
+  },
+  {
+   "base": "come",
+   "past": "came",
+   "pp": "come",
+   "vi": "đến",
+   "pattern": "ABA",
+   "level": "A1"
+  },
+  {
+   "base": "become",
+   "past": "became",
+   "pp": "become",
+   "vi": "trở thành",
+   "pattern": "ABA",
+   "level": "A2"
+  },
+  {
+   "base": "run",
+   "past": "ran",
+   "pp": "run",
+   "vi": "chạy",
+   "pattern": "ABA",
+   "level": "A1"
+  },
+  {
+   "base": "overcome",
+   "past": "overcame",
+   "pp": "overcome",
+   "vi": "vượt qua",
+   "pattern": "ABA",
+   "level": "B2"
+  },
+  {
+   "base": "beat",
+   "past": "beat",
+   "pp": "beaten",
+   "vi": "đánh bại",
+   "pattern": "AAB",
+   "level": "B1"
+  }
+ ]
+}

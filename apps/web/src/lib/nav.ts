@@ -63,7 +63,7 @@ export function isMenuItemActive(item: MenuItem, pathname: string): boolean {
 
 /** Pages that share one tab strip (e.g. Overview · Statistics). */
 const GROUP_TABS: Record<Program, string[][]> = {
-  ielts: [["dashboard", "stats"], ["grammar", "lessons"], ["dictation", "shadowing", "pronunciation"], ["feedback", "error-log"], ["samples", "tools"]],
+  ielts: [["dashboard", "stats"], ["grammar", "lessons", "irregular-verbs"], ["dictation", "shadowing", "pronunciation"], ["feedback", "error-log"], ["samples", "tools"]],
   toeic: [["dashboard", "progress"], ["plan", "courses"], ["mock-tests", "parts"], ["writing", "speaking"], ["dictation", "shadowing", "pronunciation"]],
 };
 

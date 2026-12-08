@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-08 | Động từ bất quy tắc: bảng + luyện | ✅ xong (chưa deploy) | [irregular-verbs](2026-12-08-irregular-verbs.md) |
 | 2026-12-08 | Làm sai thì làm lại rồi nộp lại (Ngữ pháp, nhóm từ, thẻ ngữ pháp) | ✅ xong (chưa deploy) | [retry-wrong](2026-12-08-retry-wrong.md) |
 | 2026-12-08 | Mockup ↔ web giống nhau (hành vi, màu, giao diện) + bớt trống màn học | 🔄 đang làm · màn học xong | [mockup-web-sync](2026-12-08-mockup-web-sync.md) |
 | 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | 🔄 đợt 0 xong, chờ owner duyệt nguyên tắc | [refactor-principles](2026-12-08-refactor-principles.md) |
