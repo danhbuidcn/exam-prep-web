@@ -1,5 +1,5 @@
 ## Handoff
-Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
+Chờ owner duyệt [architecture.md](../docs/architecture.md) rồi làm P0 → P6. Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
 
 # Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng)
 
@@ -20,16 +20,18 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 
 ### Plan
 - [x] Nghiên cứu nguồn: nguyên tắc, pattern, skill → [research](../docs/research/2026-12-08-design-principles-research.md)
-- [x] Đợt 0 — Nguyên tắc + máy kiểm 200 dòng (baseline chỉ được giảm) + nối vào `npm test`
-- [x] Đợt 1 — core (20 file): mỗi service tách thành `repo.ts` (truy vấn) + hàm thuần (logic) + file use-case nhỏ; `index.ts` re-export để nơi gọi không đổi. Thứ tự: study (group, vocab, grammar, srs, dictation) → plan → road → pronunciation → ws → attempts → s6
-- [ ] Đợt 2 — api: đổi tên route theo miền (`s3-routes` → `vocab-routes`, `grammar-routes`, `dictation-routes`...), gom helper vào `route-helpers.ts`, schema zod dùng chung chuyển sang `packages/shared`, tách `app.ts`
-- [ ] Đợt 3 — web component lớn (~35 file): tách `use-<việc>.ts` (trạng thái + API) + component con (Container/Presentational, Compound). Thứ tự theo độ dài: pronunciation/lesson, vocab/group-session, road-view, shadowing/player, vocab/review/session, road/day-map, dictation/runner, taker, stats/page...
-- [ ] Đợt 4 — i18n + nội dung tĩnh: gộp `i18n.ts`, `i18n-s3..s6`, `i18n-q39e` thành `lib/i18n/<miền>/*.ts` (≤ 200 dòng/file), xoá chữ trùng; `guide-content.ts` tách theo mục. Sau khi open-signup-google gộp
-- [ ] Đợt 4b — Bỏ hardcode: `lib/routes.ts` thay 236 chuỗi `"/ielts/..."`; 309 giá trị `[NNpx]` → thang Tailwind/token; 9 mã hex → biến theme; số ms/ngưỡng → hằng có tên
-- [ ] Đợt 5 — test + script e2e > 200 dòng: tách theo màn/kịch bản, helper Playwright dùng chung
-- [ ] Đợt 6 — rà tối ưu: N+1 trong core, `"use client"` thừa, code chết (import không ai dùng)
-- [ ] Đợt 7 — Bỏ tiếng Việt khỏi code (owner 2026-12-08 "dùng i18n không dùng tiếng việt"): 403 dòng ở 18 file (legal 91, bài học s6 ~150, bài mẫu ~96, demo-provider 45, messages 9...). Core trả key, web dịch bằng `t()`; nội dung dài vào file i18n theo miền
-- [ ] Mỗi đợt: `npm test` + type check + e2e liên quan xanh → `--write-baseline` → commit → review chéo
+- [x] Đợt 0 — Nguyên tắc + máy kiểm 200 dòng + nối vào `npm test`
+- [x] Đợt 1 (cách cũ, sẽ dời lại theo cấu trúc đích) — core: tách 17 file > 200 dòng, `db/check.ts`
+- [x] Đợt 2a — api: `request.ts`, `routes/` theo chức năng
+- [x] Owner 2026-12-08: cách tách còn máy móc; dựng lại toàn bộ theo chức năng, i18n vi/en tách file, đặt tên lại → [architecture.md](../docs/architecture.md)
+- [ ] P0 — Công cụ: codemod `ts-morph` dời file + sửa import; máy kiểm "không tiếng Việt ngoài i18n/vi", "không import vào trong chức năng khác"
+- [ ] P1 — i18n: `i18n/vi/<feature>.ts` + `i18n/en/<feature>.ts`, key có tiền tố chức năng (codemod đổi key ở mọi nơi gọi `t()`); chữ tiếng Việt trong core (bài học, bài mẫu, legal, demo) → i18n
+- [ ] P2 — core theo chức năng (`vocabulary/`, `study-plan/`, `writing/`...), file `.service/.repository/.rules/.types`
+- [ ] P3 — api: `routes/<feature>.routes.ts`, `http/`, `middleware/`
+- [ ] P4 — web: `features/<feature>/{components,hooks}`, `shared/{ui,layout,lib}`, `shared/routes.ts`
+- [ ] P5 — web: tách component lớn thành screen + hook + phần con; bỏ hardcode (đường dẫn, px, màu, ms)
+- [ ] P6 — đặt lại tên biến/hàm viết tắt; test + e2e > 200 dòng
+- [ ] Mỗi bước: tsc 3 gói + test xanh → baseline → commit nhỏ
 - [ ] Release theo `docs/release.md` (`scripts/release.sh`)
 
 ### Kết quả
