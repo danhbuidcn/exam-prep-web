@@ -5,7 +5,6 @@ import { DIAGNOSTIC_KEY, MILESTONE_UNITS, STEPS_PER_UNIT, UNITS, UNIT_TOPICS, gr
 import { resolveRoadTargets, withRoad } from "../hrefs";
 import { MILESTONE_WORDS, milestoneTarget } from "../milestone";
 import { roadProgress, streakOf, unitState, type RoadProgress, type SegmentState } from "../progress";
-import { check } from "../../db/check";
 import { learnedWords, loadRoad, milestoneHref, minutesOf, stepRef } from "./load";
 import { Loaded, RoadHeader, RoadItem, RoadStep, RoadUnit, RoadView } from "./types";
 

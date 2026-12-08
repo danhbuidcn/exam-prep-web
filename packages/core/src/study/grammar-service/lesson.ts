@@ -6,7 +6,7 @@ import type { UserContext } from "../../user-context";
 import { grammarCheck, grammarSentence } from "../ai-handlers";
 import { gradeGrammarAnswer } from "../answers";
 import { check } from "../../db/check";
-import { Catalog, ExerciseRow, Lesson, Topic, grammarCatalog, myProgress, orderedLessons, practiceOf } from "./catalog";
+import { Catalog, ExerciseRow, Lesson, grammarCatalog, myProgress, orderedLessons, practiceOf } from "./catalog";
 
 export async function grammarTopic(ctx: UserContext, slug: string) {
   const c = await grammarCatalog();

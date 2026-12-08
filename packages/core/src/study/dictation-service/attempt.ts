@@ -3,7 +3,7 @@ import { awardXpOnce } from "../../progress/service";
 import type { UserContext } from "../../user-context";
 import { dictationWords, dictationXp, gradeDictation } from "../answers";
 import { check } from "../../db/check";
-import { DICTATION_REVEAL_HINTS, DictationMode, Sentence, SentenceResult, attemptRow, boxPositions, firstSeenHere, hintsForXp, item } from "./repo";
+import { DICTATION_REVEAL_HINTS, DictationMode, SentenceResult, attemptRow, boxPositions, firstSeenHere, hintsForXp, item } from "./repo";
 
 export async function startDictation(ctx: UserContext, id: string, mode: DictationMode) {
   const it = await item(id);

@@ -2,7 +2,6 @@ import { NotFoundError } from "../../errors";
 import type { UserContext } from "../../user-context";
 import { audioBeforeAnswer, itemForLearner } from "../grade";
 import { composeReview, currentStep, nextStepOf, PRON_UNITS, reviewCardSteps, stepStates, unitStepCounts } from "../path";
-import { check } from "../../db/check";
 import { Content, MistakeRow, audioUrl, cardsOf, content, openMistakes, pathStep, progressRows, refOf } from "./content";
 import { CardRow, ItemRow, PronLearnerItem, PronPathUnit, PronPathView, PronStepView, Step } from "./types";
 

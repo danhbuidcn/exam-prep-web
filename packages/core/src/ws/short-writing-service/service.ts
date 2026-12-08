@@ -5,7 +5,7 @@ import type { UserContext } from "../../user-context";
 import { aiQuota, check, failReason, readJobs, requeueJob, userLang, waitingState, type GradeState } from "../jobs-state";
 import { SHORT_PROMPTS, canSubmitShort, shortModeOf, type ShortMode } from "../short-text";
 import { countWords, splitSentences } from "../text";
-import { GradeShortInput, SHORT_PROMPT_VERSION, ShortResult, finalizeShort, gradeShortWriting, shortResultSchema, text } from "./grading";
+import { GradeShortInput, SHORT_PROMPT_VERSION, ShortResult, finalizeShort, gradeShortWriting, shortResultSchema } from "./grading";
 
 export type Row = {
   id: string; mode: ShortMode; unit: number; variant: number; text: string; word_count: number; status: "draft" | "grading" | "graded" | "failed";

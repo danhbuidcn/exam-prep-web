@@ -1,6 +1,5 @@
 import { type PronAnswer, type PronItem, type PronItemType, type PronItemView } from "../grade";
 import { type PronStepKind, type PronStepState } from "../path";
-import { audioUrl } from "./content";
 
 export type CardRow = { heading: string; body?: string; split?: [string, string][]; examples: { word: string; ipa: string; note?: string; audio_path?: string | null }[] };
 export type UnitRow = { id: string; unit_no: number; name_vi: string; name_en: string };

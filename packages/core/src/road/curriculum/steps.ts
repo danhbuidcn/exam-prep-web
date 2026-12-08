@@ -1,6 +1,6 @@
 import type { SkillCode, Tier } from "../../plan/band";
 import type { PlanKind } from "../../plan/week-template";
-import { MAIN_QUESTION_TYPES, ROAD_ENABLED_KINDS, STEPS_PER_UNIT, questionTypeOfUnit, tierOfUnit } from "./units";
+import { ROAD_ENABLED_KINDS, STEPS_PER_UNIT, questionTypeOfUnit, tierOfUnit } from "./units";
 
 /** Template kind: a plan kind, `practice` (the main question type of a format unit), `short` (sentence → paragraph writing). */
 export type TemplateKind = PlanKind | "practice" | "short";

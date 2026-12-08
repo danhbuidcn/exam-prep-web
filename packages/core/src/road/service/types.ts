@@ -4,8 +4,6 @@ import type { PlanKind } from "../../plan/week-template";
 import { type StepType } from "../curriculum";
 import { type RetryFocus } from "../milestone";
 import { type RoadOptions, type StepState, type UnitState } from "../progress";
-import { check } from "../../db/check";
-import { header } from "./view";
 
 export type RoadItem = {
   id: string;
