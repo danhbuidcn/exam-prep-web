@@ -14,16 +14,9 @@ import {
   STATS_RANGES,
 } from "@exam-prep/core";
 import type { Env } from "./auth";
-import { ApiError } from "./errors";
+import { readJson } from "./request";
 import { mountRoad } from "./road-routes";
 
-async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 const answersSchema = z.record(z.string().max(100), z.object({ value: z.union([z.string().max(500), z.array(z.string().max(500)).max(10)]).optional() }));
 const testletSchema = z.object({ ref: z.string().max(200), answers: answersSchema });
@@ -33,11 +26,11 @@ const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export function mountS5(app: Hono<Env>) {
   // ---- F2: placement check (Reading + Listening) ----
   app.post("/ielts/diagnostic/next", async (c) => {
-    const input = z.object({ skill: z.enum(["reading", "listening"]), done: doneSchema }).parse(await body(c.req));
+    const input = z.object({ skill: z.enum(["reading", "listening"]), done: doneSchema }).parse(await readJson(c.req));
     return c.json(await nextTestlet(c.get("user"), input.skill, input.done));
   });
   app.post("/ielts/diagnostic/finish", async (c) => {
-    const input = z.object({ reading: doneSchema, listening: doneSchema }).parse(await body(c.req));
+    const input = z.object({ reading: doneSchema, listening: doneSchema }).parse(await readJson(c.req));
     return c.json(await finishPlacement(c.get("user"), input), 201);
   });
 

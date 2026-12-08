@@ -3,15 +3,8 @@ import { gradePastedWriting, sampleWritingFor, SAMPLE_PROMPT_MIN_CHARS } from "@
 import type { Hono } from "hono";
 import { z } from "zod";
 import type { Env } from "./auth";
-import { ApiError } from "./errors";
+import { readJson } from "./request";
 
-async function jsonBody(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 const gradeBody = z.object({ prompt: z.string().trim().max(2000).default(""), text: z.string().trim().max(20000) });
 const sampleBody = z.object({
@@ -22,6 +15,6 @@ const sampleBody = z.object({
 
 export function mountTools(app: Hono<Env>) {
   // 200 `{status: "done"|"too_short"|"unavailable"|"quota"|"timeout"|"failed", ...}`
-  app.post("/ielts/tools/grade-writing", async (c) => c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await jsonBody(c.req)))));
-  app.post("/ielts/tools/sample-writing", async (c) => c.json(await sampleWritingFor(c.get("user"), sampleBody.parse(await jsonBody(c.req)))));
+  app.post("/ielts/tools/grade-writing", async (c) => c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await readJson(c.req)))));
+  app.post("/ielts/tools/sample-writing", async (c) => c.json(await sampleWritingFor(c.get("user"), sampleBody.parse(await readJson(c.req)))));
 }

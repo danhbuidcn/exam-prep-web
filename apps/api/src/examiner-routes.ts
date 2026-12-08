@@ -3,15 +3,8 @@ import type { Hono } from "hono";
 import { z } from "zod";
 import { examSummaryInput, gradeExamAnswerNow, readProfile, startSpeakingExam, summarizeExam } from "@exam-prep/core";
 import type { Env } from "./auth";
-import { ApiError } from "./errors";
+import { readJson } from "./request";
 
-async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 const answerBody = z.object({
   part: z.coerce.number().int().min(1).max(3).transform((p) => p as 1 | 2 | 3),
@@ -35,13 +28,13 @@ export function mountExaminer(app: Hono<Env>) {
   });
 
   app.post("/ielts/speaking/exam/answer", async (c) => {
-    const input = answerBody.parse(await body(c.req));
+    const input = answerBody.parse(await readJson(c.req));
     const user = c.get("user");
     const profile = await readProfile(user);
     return c.json(await gradeExamAnswerNow(user.userId, { ...input, lang: profile.locale === "en" ? "en" : "vi" }));
   });
 
   app.post("/ielts/speaking/exam/finish", async (c) => {
-    return c.json(summarizeExam(examSummaryInput.parse((await body(c.req) as { answers?: unknown })?.answers)));
+    return c.json(summarizeExam(examSummaryInput.parse((await readJson(c.req) as { answers?: unknown })?.answers)));
   });
 }

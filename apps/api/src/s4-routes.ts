@@ -41,15 +41,9 @@ import {
   writingResult,
 } from "@exam-prep/core";
 import type { Env } from "./auth";
+import { readJson } from "./request";
 import { ApiError } from "./errors";
 
-async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 const uuid = z.string().uuid();
 const MAX_AUDIO = 20 * 1024 * 1024;
@@ -84,16 +78,16 @@ export function mountS4(app: Hono<Env>) {
     return c.json(await listWriting(c.get("user"), module, c.req.query()));
   });
   app.post("/ielts/writing/attempts", async (c) => {
-    const input = z.object({ testId: uuid, tasks: z.array(z.number().int().min(1).max(2)).min(1).max(2) }).parse(await body(c.req));
+    const input = z.object({ testId: uuid, tasks: z.array(z.number().int().min(1).max(2)).min(1).max(2) }).parse(await readJson(c.req));
     return c.json(await startWriting(c.get("user"), input), 201);
   });
   app.get("/ielts/writing/attempts/:id", async (c) => c.json(await writingForTaking(c.get("user"), uuid.parse(c.req.param("id")))));
   app.put("/ielts/writing/attempts/:id/draft", async (c) => {
-    const input = z.object({ task: z.number().int().min(1).max(2), text: z.string().max(20000), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await body(c.req));
+    const input = z.object({ task: z.number().int().min(1).max(2), text: z.string().max(20000), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await readJson(c.req));
     return c.json(await saveWritingDraft(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.post("/ielts/writing/attempts/:id/submit", async (c) => {
-    const input = z.object({ texts: z.record(z.string(), z.string().max(20000)), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await body(c.req));
+    const input = z.object({ texts: z.record(z.string(), z.string().max(20000)), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await readJson(c.req));
     return c.json(await submitWriting(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.delete("/ielts/writing/attempts/:id", async (c) => {
@@ -103,22 +97,22 @@ export function mountS4(app: Hono<Env>) {
   app.get("/ielts/writing/attempts/:id/result", async (c) => c.json(await writingResult(c.get("user"), uuid.parse(c.req.param("id")))));
   app.post("/ielts/writing/attempts/:id/refresh", async (c) => c.json(await refreshWriting(c.get("user"), uuid.parse(c.req.param("id")))));
   app.post("/ielts/writing/attempts/:id/regrade", async (c) => {
-    const { task } = z.object({ task: z.number().int().min(1).max(2) }).parse(await body(c.req));
+    const { task } = z.object({ task: z.number().int().min(1).max(2) }).parse(await readJson(c.req));
     return c.json(await regradeWriting(c.get("user"), uuid.parse(c.req.param("id")), task));
   });
 
   // ---- Short writing (F9): sentences / paragraph of the foundation tier ----
   app.post("/ielts/writing/short", async (c) => {
-    const input = z.object({ unit: z.number().int().min(3).max(12), fresh: z.boolean().optional() }).parse(await body(c.req));
+    const input = z.object({ unit: z.number().int().min(3).max(12), fresh: z.boolean().optional() }).parse(await readJson(c.req));
     return c.json(await openShortWriting(c.get("user"), input.unit, { fresh: input.fresh }));
   });
   app.get("/ielts/writing/short/:id", async (c) => c.json(await shortWritingResult(c.get("user"), uuid.parse(c.req.param("id")))));
   app.put("/ielts/writing/short/:id/draft", async (c) => {
-    const input = z.object({ text: z.string().max(5000) }).parse(await body(c.req));
+    const input = z.object({ text: z.string().max(5000) }).parse(await readJson(c.req));
     return c.json(await saveShortWritingDraft(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.post("/ielts/writing/short/:id/submit", async (c) => {
-    const input = z.object({ text: z.string().max(5000) }).parse(await body(c.req));
+    const input = z.object({ text: z.string().max(5000) }).parse(await readJson(c.req));
     return c.json(await submitShortWriting(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.post("/ielts/writing/short/:id/refresh", async (c) => c.json(await refreshShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
@@ -127,7 +121,7 @@ export function mountS4(app: Hono<Env>) {
   // ---- Speaking (F1, F4, F5) ----
   app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"), c.req.query())));
   app.post("/ielts/speaking/attempts", async (c) => {
-    const input = z.object({ testId: uuid, parts: z.array(z.number().int().min(1).max(3)).min(1).max(3) }).parse(await body(c.req));
+    const input = z.object({ testId: uuid, parts: z.array(z.number().int().min(1).max(3)).min(1).max(3) }).parse(await readJson(c.req));
     return c.json(await startSpeaking(c.get("user"), input), 201);
   });
   app.get("/ielts/speaking/attempts/:id", async (c) => c.json(await speakingForTaking(c.get("user"), uuid.parse(c.req.param("id")))));
@@ -139,7 +133,7 @@ export function mountS4(app: Hono<Env>) {
     return c.json(await saveAnswer(c.get("user"), uuid.parse(c.req.param("id")), { index, durationMs, silent, audio, mimeType }));
   });
   app.post("/ielts/speaking/attempts/:id/skip", async (c) => {
-    const { index } = z.object({ index: z.number().int().min(0).max(100) }).parse(await body(c.req));
+    const { index } = z.object({ index: z.number().int().min(0).max(100) }).parse(await readJson(c.req));
     return c.json(await skipAnswer(c.get("user"), uuid.parse(c.req.param("id")), index));
   });
   app.post("/ielts/speaking/attempts/:id/finish", async (c) => c.json(await finishSpeaking(c.get("user"), uuid.parse(c.req.param("id")))));
@@ -165,7 +159,7 @@ export function mountS4(app: Hono<Env>) {
     return c.json(await spinImpromptu(c.get("user"), { part, category }));
   });
   app.post("/ielts/impromptu/attempts", async (c) => {
-    const { promptId } = z.object({ promptId: uuid }).parse(await body(c.req));
+    const { promptId } = z.object({ promptId: uuid }).parse(await readJson(c.req));
     return c.json(await startImpromptu(c.get("user"), promptId), 201);
   });
   app.get("/ielts/impromptu/history", async (c) => c.json({ items: await impromptuHistory(c.get("user")) }));
@@ -177,7 +171,7 @@ export function mountS4(app: Hono<Env>) {
   app.get("/ielts/feedback/:id/cards", async (c) => c.json(await rewriteCards(c.get("user"), uuid.parse(c.req.param("id")))));
   app.post("/ielts/feedback/:id/cards/:key/check", async (c) => {
     const key = z.string().regex(/^[sv]\d{1,2}$/).parse(c.req.param("key"));
-    const input = z.object({ text: z.string().trim().min(1).max(600), mode: z.enum(["typed", "spoken"]).default("typed") }).parse(await body(c.req));
+    const input = z.object({ text: z.string().trim().min(1).max(600), mode: z.enum(["typed", "spoken"]).default("typed") }).parse(await readJson(c.req));
     const id = uuid.parse(c.req.param("id"));
     return c.json(key.startsWith("v") ? await checkVocabCard(c.get("user"), id, key, input.text) : await checkRewrite(c.get("user"), id, key, input));
   });

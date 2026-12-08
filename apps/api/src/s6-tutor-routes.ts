@@ -5,15 +5,9 @@ import { countCall, quotaStatus } from "@exam-prep/core/src/ai/budget";
 import { getProvider } from "@exam-prep/core/src/ai/provider";
 import { todayInTimezone } from "@exam-prep/shared";
 import type { Env } from "./auth";
+import { readJson } from "./request";
 import { ApiError } from "./errors";
 
-async function jsonBody(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 /**
  * POST /ielts/tutor/chat: streams the tutor's answer as plain text (the `<meta>` block is still in it;
@@ -22,7 +16,7 @@ async function jsonBody(req: { json(): Promise<unknown> }): Promise<unknown> {
  */
 export function mountTutor(app: Hono<Env>) {
   app.post("/ielts/tutor/chat", async (c) => {
-    const body = tutorRequestSchema.parse(await jsonBody(c.req));
+    const body = tutorRequestSchema.parse(await readJson(c.req));
     const messages = tutorHistory(body.messages);
     if (messages.length === 0) throw new ApiError("validation_error", "The last message must come from the learner");
 

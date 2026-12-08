@@ -11,6 +11,7 @@ import {
   startPronunciationAttempt,
 } from "@exam-prep/core";
 import type { Env } from "./auth";
+import { readJson } from "./request";
 import { ApiError } from "./errors";
 
 const MAX_AUDIO = 5 * 1024 * 1024;
@@ -25,13 +26,6 @@ const answer = z.union([
   z.object({ skip: z.literal(true) }),
 ]);
 
-async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 export function mountPronunciation(app: Hono<Env>) {
   app.get("/ielts/pronunciation", async (c) => c.json(await readPronunciationPath(c.get("user"))));
@@ -40,7 +34,7 @@ export function mountPronunciation(app: Hono<Env>) {
   app.post("/ielts/pronunciation/steps/:code/attempts", async (c) => c.json(await startPronunciationAttempt(c.get("user"), code.parse(c.req.param("code"))), 201));
 
   app.post("/ielts/pronunciation/attempts/:id/answer", async (c) => {
-    const input = z.object({ index, value: answer }).parse(await body(c.req));
+    const input = z.object({ index, value: answer }).parse(await readJson(c.req));
     return c.json(await answerPronunciationItem(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
 

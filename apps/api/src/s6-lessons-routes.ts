@@ -3,7 +3,7 @@ import type { Hono } from "hono";
 import { z } from "zod";
 import { aiAvailable, checkLessonAnswer, finishLesson } from "@exam-prep/core";
 import type { Env } from "./auth";
-import { ApiError } from "./errors";
+import { readJson } from "./request";
 
 const checkSchema = z.object({
   code: z.string().min(1).max(60),
@@ -14,13 +14,7 @@ const checkSchema = z.object({
 export function mountLessons(app: Hono<Env>) {
   // `open` exercise: one AI check. Answers `{ status: "done", result: { ok, feedback_vi, better } }` or `{ status: "unavailable" | "quota" | "timeout" | "failed" }`.
   app.post("/ielts/lessons/check", async (c) => {
-    let json: unknown;
-    try {
-      json = await c.req.json();
-    } catch {
-      throw new ApiError("validation_error", "Body must be JSON");
-    }
-    const input = checkSchema.parse(json);
+    const input = checkSchema.parse(await readJson(c.req));
     if (!aiAvailable()) return c.json({ status: "unavailable" });
     return c.json(await checkLessonAnswer(c.get("user"), input));
   });

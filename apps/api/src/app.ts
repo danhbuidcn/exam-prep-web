@@ -37,6 +37,7 @@ import {
 import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/shared";
 
 import { requireAuth, requireFreshAuth, type Env } from "./auth";
+import { readJson } from "./request";
 import { ApiError, onError } from "./errors";
 import { mountS3 } from "./s3-routes";
 import { mountS4 } from "./s4-routes";
@@ -45,13 +46,6 @@ import { mountS6 } from "./s6-routes";
 import { mountPronunciation } from "./pronunciation-routes";
 import { mountExaminer } from "./examiner-routes";
 
-async function jsonBody(req: { json(): Promise<unknown> }): Promise<ProfileUpdate> {
-  try {
-    return (await req.json()) as ProfileUpdate;
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 export const app = new Hono<Env>().basePath("/api/v1");
 
@@ -69,11 +63,11 @@ app.use("/ielts/*", requireAuth);
 
 app.get("/me", async (c) => c.json(await readProfile(c.get("user"))));
 
-app.patch("/me", async (c) => c.json(await updateProfile(c.get("user"), await jsonBody(c.req))));
+app.patch("/me", async (c) => c.json(await updateProfile(c.get("user"), (await readJson(c.req)) as ProfileUpdate)));
 
 // Saves the survey answers and marks the user as onboarded.
 app.post("/me/onboarding", async (c) => {
-  const answers = await jsonBody(c.req);
+  const answers = (await readJson(c.req)) as ProfileUpdate;
   return c.json(await updateProfile(c.get("user"), { ...answers, onboarded_at: new Date().toISOString() }));
 });
 
@@ -81,7 +75,7 @@ app.get("/me/consents", async (c) => c.json(await readConsents(c.get("user"))));
 
 // Adds a row: agreeing and withdrawing are both new rows. policy_version is optional (defaults to the current texts).
 app.post("/me/consents", async (c) => {
-  const body = (await jsonBody(c.req)) as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
+  const body = ((await readJson(c.req)) as ProfileUpdate) as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
   const { kind, granted, policy_version: version } = body;
   if (!CONSENT_KINDS.includes(kind as ConsentKind) || typeof granted !== "boolean") {
     throw new ApiError("validation_error", "kind must be terms or voice and granted a boolean");
@@ -128,13 +122,6 @@ const startSchema = z.object({
 });
 const progressSchema = z.object({ answers: answersSchema, elapsedSeconds: z.number().int().min(0) });
 
-async function body(req: { json(): Promise<unknown> }): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
-  }
-}
 
 // List of tests with the user's progress on each (open attempt, practised parts).
 app.get("/ielts/tests", async (c) => {
@@ -158,7 +145,7 @@ app.get("/ielts/history", async (c) => c.json(await historyPage(c.get("user"), c
 app.get("/ielts/facets", async (c) => c.json({ facets: await listTestFacets("ielts") }));
 
 app.post("/ielts/attempts", async (c) => {
-  const input = startSchema.parse(await body(c.req));
+  const input = startSchema.parse(await readJson(c.req));
   return c.json(await startAttempt(c.get("user"), input), 201);
 });
 
@@ -175,13 +162,13 @@ app.get("/ielts/attempts/:id/test", async (c) => {
 
 // Leaving the page: keep the answers, do not grade.
 app.put("/ielts/attempts/:id", async (c) => {
-  const { answers, elapsedSeconds } = progressSchema.parse(await body(c.req));
+  const { answers, elapsedSeconds } = progressSchema.parse(await readJson(c.req));
   await saveProgress(c.get("user"), c.req.param("id"), answers, elapsedSeconds);
   return c.body(null, 204);
 });
 
 app.post("/ielts/attempts/:id/submit", async (c) => {
-  const { answers, elapsedSeconds } = progressSchema.parse(await body(c.req));
+  const { answers, elapsedSeconds } = progressSchema.parse(await readJson(c.req));
   return c.json(await submitAttempt(c.get("user"), c.req.param("id"), answers, elapsedSeconds));
 });
 
@@ -199,7 +186,7 @@ app.get("/ielts/error-log", async (c) => c.json(await errorLogPage(c.get("user")
 app.put("/ielts/attempts/:id/reason", async (c) => {
   const { questionId, reason } = z
     .object({ questionId: z.string().min(1), reason: z.enum(["time_out", "unknown_word", "trap", "paraphrase"]).nullable() })
-    .parse(await body(c.req));
+    .parse(await readJson(c.req));
   await setReason(c.get("user"), c.req.param("id"), questionId, reason);
   return c.body(null, 204);
 });
@@ -214,7 +201,7 @@ app.get("/ielts/exam/series", async (c) => {
 });
 
 app.post("/ielts/exam", async (c) => {
-  const input = z.object({ series: z.string().min(1), module: moduleSchema }).parse(await body(c.req));
+  const input = z.object({ series: z.string().min(1), module: moduleSchema }).parse(await readJson(c.req));
   return c.json(await startExam(c.get("user"), input), 201);
 });
 
