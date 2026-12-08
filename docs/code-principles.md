@@ -1,0 +1,67 @@
+# Nguyên tắc thiết kế code
+
+Áp dụng cho `apps/web`, `apps/api`, `packages/core`, `packages/shared`. Code mới phải theo; code cũ sửa dần theo [kế hoạch refactor](../wip/2026-12-08-refactor-principles.md). Reviewer chặn PR vi phạm.
+
+## 1. Mỗi file một việc, tối đa 200 dòng
+
+- File code ≤ 200 dòng. Máy kiểm: `node tools/check-file-size.mjs` (chạy trong `npm test`).
+- File cũ đang vượt nằm ở [file-size-baseline.txt](../tools/file-size-baseline.txt): chỉ được ngắn lại, không được dài thêm. Tách xong thì chạy `--write-baseline` để siết.
+- Chỉ miễn file sinh tự động (`packages/shared/src/db-types.ts`).
+- Tách theo trách nhiệm, không cắt đôi máy móc: một component, một hook, một use-case, một nhóm route.
+
+## 2. Phân tầng một chiều (Layered architecture)
+
+```
+web (UI) → /api/v1 (Hono, mỏng) → core (logic) → db (Supabase)
+shared: kiểu, schema, hằng số dùng chung mọi tầng
+```
+
+- Web không gọi Supabase trực tiếp (quyết định 2026-11-05); chỉ gọi `/api/v1` qua `lib/api.ts`.
+- Route chỉ làm 3 việc: đọc + kiểm input (zod), gọi 1 hàm core, trả JSON. Không có logic nghiệp vụ trong route.
+- Kiểm dữ liệu ở biên (request, file nội dung, phản hồi AI); bên trong tin kiểu TypeScript, không kiểm lại.
+
+## 3. DRY — không lặp, nhưng theo luật ba lần
+
+- Cùng một đoạn xuất hiện lần thứ 3 → gom thành hàm/hook/component dùng chung. Hai lần thì chấp nhận.
+- Kiểu và schema zod khai báo một nơi (`packages/shared`), API và web cùng import.
+- Chữ hiển thị chỉ nằm trong i18n (quyết định 2026-11-04); không lặp chữ giữa các file i18n.
+- Không DRY những thứ chỉ giống bề ngoài nhưng đổi vì lý do khác nhau.
+
+## 4. KISS · YAGNI · xoá trước khi thêm
+
+- Giải pháp đơn giản nhất chạy được. Không thêm lớp, tham số, cấu hình "để sau dùng".
+- Hàm một nơi gọi và chỉ chuyền tiếp → gộp vào nơi gọi.
+- Code chết, cờ cũ, file không ai import → xoá trước khi refactor phần còn lại.
+
+## 5. Đặt tên theo nghiệp vụ, không theo sprint
+
+- `s3-routes.ts`, `i18n-s4/`, `i18n-q39e.ts` → `vocab-routes.ts`, `i18n/writing/`... Người đọc tìm theo chức năng, không nhớ sprint.
+- Tên đủ chữ, không viết tắt khó hiểu (quyết định 2026-11-05).
+
+## 6. Mẫu thiết kế dùng trong repo
+
+| Mẫu | Ở đâu | Quy tắc |
+| --- | --- | --- |
+| Repository | `core/<miền>/repo.ts` | Chỉ truy vấn DB, trả kiểu domain. Không logic. |
+| Service / Use-case | `core/<miền>/<việc>.ts` | Mỗi file một nhóm use-case nhỏ; logic thuần tách thành hàm thuần để test không cần DB. |
+| Strategy | AI (`ai/provider.ts`: gemini/fake), chấm điểm theo kỹ năng | Thêm loại mới = thêm 1 strategy, không thêm `if/switch`. |
+| Registry (bảng tra) | Dạng bài, kỹ năng, loại mục học | `Record<Kind, Handler>` thay chuỗi `switch`; TypeScript bắt thiếu loại. |
+| Adapter | Route Hono, `lib/api.ts` | Đổi dạng HTTP ↔ hàm core; không giữ trạng thái. |
+| Custom hook (Container/Presentational) | Component lớn của web | Trạng thái + gọi API vào `use-<việc>.ts`; component chỉ vẽ. |
+| Compound component | Màn học nhiều phần (lesson, session, runner) | Màn = khung + các phần con nhận props; không có component 500 dòng. |
+
+## 7. Kiểu chặt (Type safety)
+
+- Không `any`; dùng union có nhãn (`kind`) cho trạng thái nhiều nhánh, để trạng thái sai không viết được.
+- Kiểu suy ra từ nguồn gốc (`db-types.ts`, schema zod), không khai báo tay song song.
+
+## 8. Hiệu năng
+
+- Web: Server Component mặc định; `"use client"` chỉ ở lá cần tương tác. Mỗi trang trong `(app)` có `loading.tsx` (quyết định Q19).
+- Core: không truy vấn trong vòng lặp (N+1); gộp bằng `in (...)` hoặc join. Nội dung chỉ đọc đi qua cache.
+- Không thêm thư viện khi vài dòng code tự viết được.
+
+## 9. Test
+
+- Test hành vi người dùng thấy, không test chi tiết bên trong. Refactor không được phải sửa test (trừ đường import).
+- Mỗi lần tách file: `npm test` + type check xanh trước khi commit.

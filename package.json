@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
-    "test": "node tools/check-no-placeholders.mjs && npm test --workspaces --if-present",
+    "test": "node tools/check-no-placeholders.mjs && node tools/check-file-size.mjs && npm test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
