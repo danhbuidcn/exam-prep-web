@@ -9,6 +9,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { finishExamAction, startExamAction } from "./actions";
+import { TAKE_COLUMN } from "@/components/take/stage";
 
 type UnitInfo = { no: number; topic: string; lastDay: number; nextUnit: number | null; questions: number; minutes: number };
 type Stage = "intro" | "loading" | "question" | "grading" | "result";
@@ -227,7 +228,7 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
           <i className="block h-full rounded-full bg-primary" style={{ width: `${(index / total) * 100}%` }} />
         </div>
       </div>
-      <main className="mx-auto flex max-w-xl flex-col gap-3 p-4 sm:p-6">
+      <main className={cn(TAKE_COLUMN, "mx-auto flex flex-col gap-3 p-4 sm:p-6")}>
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t(locale, q.kind === "vocab" ? "exam.vocabTag" : "exam.grammarTag")}</p>
         <h2 className="text-xl font-semibold leading-7" data-testid="exam-prompt">
           {q.kind === "vocab" ? fill(t(locale, "exam.wordQ"), { w: q.prompt }) : q.prompt}

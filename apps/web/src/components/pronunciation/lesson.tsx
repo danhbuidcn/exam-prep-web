@@ -12,6 +12,7 @@ import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -405,7 +406,9 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   return (
     <div className="pn-lesson flex min-h-screen flex-col" data-testid="pron-lesson" data-phase={phase}>
       {header}
-      <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col gap-4 px-3 py-5 sm:px-6 md:py-8">{body}</main>
+      <main className={TAKE_STAGE}>
+        <div className={cn(TAKE_COLUMN, "flex flex-col gap-4")}>{body}</div>
+      </main>
       {foot && <div className="sticky bottom-0 z-10">{foot}</div>}
     </div>
   );

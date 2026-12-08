@@ -8,6 +8,7 @@ import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { AudioBar } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { clearSaved, lessonScope, SavedScope, useSavedScope, useSavedState } from "@/components/take/saved-state";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { Button } from "@/components/ui/button";
@@ -157,8 +158,8 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
         </button>
         <span className="text-sm tabular-nums text-muted-foreground">{index + 1}/{steps.length}</span>
       </TakeHeader>
-      <main className={cn("flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8 min-[1440px]:items-center min-[1440px]:pt-8", !nav.ready && "invisible")}>
-        <div className="w-full max-w-[720px] min-[1440px]:max-w-[920px]">
+      <main className={cn(TAKE_STAGE, !nav.ready && "invisible")}>
+        <div className={TAKE_COLUMN}>
           {steps.slice(0, max + 1).map((s, i) => (
             <div key={s.id} hidden={i !== index} data-testid={i === index ? `group-step-${s.kind}` : undefined}>
               {renderStep(s)}

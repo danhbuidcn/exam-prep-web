@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Chip, EmptyCard, ListenButtons } from "@/components/vocab/parts";
@@ -234,8 +235,8 @@ export function Session({
   const frame = (children: React.ReactNode) => (
     <div className="flex min-h-screen flex-col">
       {header}
-      <main className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-        <div className="w-full max-w-[680px]">{children}</div>
+      <main className={TAKE_STAGE}>
+        <div className={TAKE_COLUMN}>{children}</div>
       </main>
       <PickerDialog open={modeOpen} onOpenChange={setModeOpen} title={tr("vocab.set.mode")} closeLabel={tr("vocab.close")} options={modeOptions} value={mode} onChange={changeMode} />
     </div>

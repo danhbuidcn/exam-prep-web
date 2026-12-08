@@ -14,6 +14,7 @@ import { ArrowLeft } from "lucide-react";
 import { QuestionStrip } from "@/components/take/question-strip";
 import { useAudioRate } from "@/components/take/audio";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -317,8 +318,8 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     return (
       <div className="flex min-h-screen flex-col">
         {header}
-        <main className="mx-auto w-full max-w-[680px] px-3 py-6 sm:px-6 md:py-8">
-          <section className="space-y-5 rounded-3xl border bg-card p-4 text-center sm:p-6">
+        <main className={TAKE_STAGE}>
+          <section className={cn(TAKE_COLUMN, "h-fit space-y-5 rounded-3xl border bg-card p-4 text-center sm:p-6")}>
             <h1 className="text-xl font-bold sm:text-2xl">{fill(tr("dictation.summary"), { title })}</h1>
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {stats.map(([value, label]) => (
@@ -356,8 +357,8 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   return (
     <div className="flex min-h-screen flex-col">
       {header}
-      <main className="mx-auto w-full max-w-[680px] px-3 py-4 sm:px-6 md:py-8">
-        <section className="space-y-4 rounded-3xl border bg-card p-4 sm:p-6">
+      <main className={TAKE_STAGE}>
+        <section className={cn(TAKE_COLUMN, "h-fit space-y-4 rounded-3xl border bg-card p-4 sm:p-6")}>
           {player.error ? (
             <div role="alert" className="space-y-2 rounded-2xl border border-destructive/40 bg-destructive/8 p-4">
               <b className="block text-destructive">{tr("dictation.audioError")}</b>

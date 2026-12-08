@@ -8,6 +8,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { cn } from "@/lib/utils";
 import { btnOutline, btnPrimary, card, type CheckState } from "./shared";
 
@@ -123,8 +124,8 @@ export function CheckRunner({ locale, initial, clearRestart, roadNode = null }: 
         <span className="ml-auto text-sm tabular-nums text-muted-foreground">{Math.min(state.answered + 1, N)}/{N}</span>
       </TakeHeader>
 
-      <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-        <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-3.5 p-4 sm:p-6")}>
+      <div className={TAKE_STAGE}>
+        <div className={cn(card, TAKE_COLUMN, "flex h-fit flex-col gap-3.5 p-4 sm:p-6")}>
           {q ? (
             <>
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{locale === "vi" ? q.topicVi : q.topicEn}</span>

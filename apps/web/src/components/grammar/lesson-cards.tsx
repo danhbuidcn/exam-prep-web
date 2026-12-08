@@ -10,6 +10,7 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Inline } from "./lesson-markdown";
 import { btnGhost, btnPrimary, card, chip, chipTone } from "./shared";
+import { TAKE_COLUMN } from "@/components/take/stage";
 
 const cardBox = cn(card, "flex flex-col gap-3 p-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2");
 const heading = "text-xl font-semibold leading-snug [overflow-wrap:anywhere] sm:text-2xl";
@@ -37,7 +38,7 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
   const right = checks.filter(([c, i]) => c.kind === "check" && picked[i] === c.answer).length;
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className={cn(TAKE_COLUMN, "mx-auto flex flex-col gap-4")}>
       <div className="flex items-center gap-3">
         <span className="shrink-0 text-sm font-semibold tabular-nums">{finished ? tr("complete") : tr("progress", { n: at + 1, total })}</span>
         <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((100 * at) / total)} className="h-2 flex-1 overflow-hidden rounded-full bg-muted">

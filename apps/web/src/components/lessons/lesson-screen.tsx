@@ -16,6 +16,7 @@ import { ExerciseBlock } from "./exercise-block";
 import { Outline } from "./outline";
 import { emptyProgress, loadProgress, saveProgress, type LessonProgress, type StepAnswer } from "./progress-store";
 import { RichText } from "./rich-text";
+import { TAKE_COLUMN } from "@/components/take/stage";
 
 const chipBase = "min-h-11 rounded-full border px-4 text-sm font-medium hover:bg-muted";
 const chipPrimary = "min-h-11 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/85";
@@ -142,7 +143,7 @@ export function LessonScreen({ lesson, locale, nextCode, practiceHref }: { lesso
 
       <div className="flex min-h-0 flex-1">
         <main className="min-w-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6">
-          <div className="mx-auto max-w-2xl space-y-4">
+          <div className={cn(TAKE_COLUMN, "mx-auto space-y-4")}>
             {!ready ? null : atSummary ? (
               <section className="relative overflow-hidden rounded-[var(--radius-hero)] border bg-card p-6 text-center shadow-card">
                 <Burst />

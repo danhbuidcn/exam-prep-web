@@ -137,6 +137,7 @@
 
 /* Rule cards */
 .pn-card { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 340px; touch-action: pan-y; user-select: none; }
+@media (min-width: 768px) { .pn-card { min-height: 0; } }
 .pn-cn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--pron); }
 .pn-card h2 { font-size: 24px; line-height: 32px; font-weight: 700; }
 .pn-cp { font-size: 16px; line-height: 25px; }
@@ -155,6 +156,7 @@
 .pn-foot.ok { background: color-mix(in srgb, var(--success) 12%, var(--card)); border-top: 2px solid var(--success); }
 .pn-foot.bad { background: color-mix(in srgb, var(--destructive) 10%, var(--card)); border-top: 2px solid var(--destructive); }
 .pn-foot-in { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 1440px) { .pn-foot-in { max-width: 920px; } }
 .pn-foot-in > .pn-btn { width: 100%; }
 @media (min-width: 768px) {
   .pn-foot-in.row { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }

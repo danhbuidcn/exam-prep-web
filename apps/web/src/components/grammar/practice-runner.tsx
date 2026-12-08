@@ -9,6 +9,7 @@ import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";
 import { TakeHeader } from "@/components/take/take-header";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -168,8 +169,8 @@ export function PracticeRunner({
     return (
       <div className="flex min-h-screen flex-col">
         {header}
-        <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-          <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-4 p-5 sm:p-6")}>
+        <div className={TAKE_STAGE}>
+          <div className={cn(card, TAKE_COLUMN, "flex h-fit flex-col gap-4 p-5 sm:p-6")}>
             {N === 0 ? (
               <p className="text-muted-foreground">{tr("grammar.noQuestions")}</p>
             ) : (
@@ -221,8 +222,8 @@ export function PracticeRunner({
   return (
     <div className="flex min-h-screen flex-col">
       {header}
-      <div className="flex flex-1 justify-center px-3 pb-12 pt-4 sm:px-5 sm:pt-8">
-        <div className={cn(card, "flex h-fit w-full max-w-2xl flex-col gap-3.5 p-4 sm:p-6")}>
+      <div className={TAKE_STAGE}>
+        <div className={cn(card, TAKE_COLUMN, "flex h-fit flex-col gap-3.5 p-4 sm:p-6")}>
           <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr(`grammar.type.${e.type}`)}</span>
           <p className="break-words text-[17px] font-medium leading-[26px]">{e.prompt}</p>
 
