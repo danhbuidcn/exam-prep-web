@@ -20,8 +20,8 @@ Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố 
 
 ### Plan
 - [x] Màn học: bố cục chung (rộng 920 px, canh giữa dọc ≥ 1440) cho Phát âm, Chính tả, Ngữ pháp, Ôn từ, Bài học, Thi vượt → `components/take/stage.ts`, commit `f7f0d5dd`.
-- [ ] Bảng ghép cặp màn web ↔ trạng thái mockup hiện hành (route → hash), đánh dấu bản mockup cũ.
-- [ ] Công cụ `tools/mockup-vs-web.mjs`: chụp cặp cạnh nhau 1440 + 390 → `docs/reviews/2026-12-08-mockup-web/` + bảng lệch (bố cục · màu · chữ · hành vi), xếp 🔴/🟠/🟡.
+- [x] Ghép cặp: mockup dùng cùng đường dẫn với web (`#/ielts/...`), nên route web = hash mockup.
+- [~] Công cụ [mockup-vs-web.mjs](../tools/mockup-vs-web.mjs) + [bảng lệch](../docs/reviews/2026-12-08-mockup-web/index.md): 30 cặp 1440 đã chụp, 10 màn đã ghi lệch + luật chọn. CÒN: 20 màn chưa so + cỡ 390.
 - [ ] Sửa phần dùng chung trước: sidebar + chân sidebar, thanh trên, Gia sư AI (khung bên phải hay trang riêng), ô Luyện tập, thẻ/nút/khoảng cách.
 - [ ] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit.
 - [ ] Gom bản mockup cũ vào "Lưu trữ"; cập nhật `docs/specs/design/README.md`.
