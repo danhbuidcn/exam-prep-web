@@ -6,6 +6,7 @@ const auth = {
   signOut: vi.fn(),
   resetPasswordForEmail: vi.fn(),
   updateUser: vi.fn(),
+  signInWithOAuth: vi.fn(),
 };
 vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth }) }));
 vi.mock("next/navigation", () => ({
@@ -15,7 +16,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "localhost:3100" }) }));
 
-import { changePassword, requestPasswordReset, signIn, signOut, signUp } from "./actions";
+import { changePassword, requestPasswordReset, signIn, signInWithGoogle, signOut, signUp } from "./actions";
 
 const form = (o: Record<string, string>) => {
   const f = new FormData();
@@ -81,6 +82,28 @@ describe("signIn", () => {
     await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/\\evil.com" }))).rejects.toThrow(
       "REDIRECT:/",
     );
+  });
+});
+
+describe("signInWithGoogle", () => {
+  it("sends the browser to Google with a callback that keeps a safe next path", async () => {
+    auth.signInWithOAuth.mockResolvedValue({ data: { url: "https://accounts.google.com/x" }, error: null });
+    await expect(signInWithGoogle(form({ next: "/ielts/plan" }))).rejects.toThrow("REDIRECT:https://accounts.google.com/x");
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: "http://localhost:3100/auth/callback?next=%2Fielts%2Fplan" },
+    });
+  });
+
+  it("drops an off-site next path", async () => {
+    auth.signInWithOAuth.mockResolvedValue({ data: { url: "https://accounts.google.com/x" }, error: null });
+    await expect(signInWithGoogle(form({ next: "//evil.com" }))).rejects.toThrow("REDIRECT:");
+    expect(auth.signInWithOAuth.mock.calls[0][0].options.redirectTo).toBe("http://localhost:3100/auth/callback?next=%2F");
+  });
+
+  it("returns an error key when the provider is off", async () => {
+    auth.signInWithOAuth.mockResolvedValue({ data: { url: null }, error: { message: "provider is not enabled" } });
+    expect(await signInWithGoogle(form({}))).toEqual({ error: "errGoogleFailed" });
   });
 });
 

@@ -1,0 +1,26 @@
+# Mở đăng ký + hiện mật khẩu + đăng nhập Google
+
+### Input
+Owner 2026-12-08: "cho phép đăng kí tài khoản. cho phép xem mật khẩu đã nhập. cho đăng nhập bằng gg account. ngoài ra fix các lỗi giao diện."
+
+### Context
+- PROD Supabase đang `disable_signup = true` (quyết định 2026-11-04 "Tắt tự đăng ký"), `mailer_autoconfirm = false`, Google tắt.
+- Màn đăng ký web/mobile đã có sẵn; chỉ bị chặn ở Supabase.
+- Email miễn phí của Supabase gửi rất ít thư/giờ → bật tự xác nhận email để người mới vào ngay.
+- Google cần Client ID/Secret tạo trong Google Cloud của owner (Claude không tạo được).
+- Đăng ký Google không mang metadata đồng ý → trigger DB coi đăng nhập Google là đồng ý Điều khoản (có dòng chữ báo dưới nút).
+
+### Output
+Người lạ tự tạo tài khoản; ô mật khẩu có nút con mắt; nút "Tiếp tục với Google" tự hiện khi owner bật Google.
+
+### Plan
+- [x] Web: ô mật khẩu có nút con mắt (đăng nhập, đăng ký; đổi mật khẩu đã có ô "Hiện mật khẩu")
+- [x] Web: nút Google (`signInWithGoogle` + `/auth/callback`), tự hiện khi Supabase bật Google (`lib/auth/google-enabled.ts`); 16 test auth qua
+- [x] Migration `20261208100001_oauth_signup_consent.sql`: Google → ghi đồng ý Điều khoản + tên hiển thị từ Google; thử local OK
+- [ ] Mobile: ô mật khẩu hiện/ẩn + nút Google (expo-web-browser, scheme `examprep://`)
+- [ ] PROD: `disable_signup=false`, `mailer_autoconfirm=true`, thêm `examprep://**` vào redirect
+- [ ] Cập nhật docs/decisions.md
+- [ ] Test + deploy web + migration
+- [ ] Lỗi giao diện: chờ owner nói rõ màn/lỗi
+
+### Kết quả

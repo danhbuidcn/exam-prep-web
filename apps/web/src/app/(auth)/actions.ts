@@ -12,6 +12,12 @@ export type AuthResult = { error?: MessageKey; info?: MessageKey };
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
+async function origin(): Promise<string> {
+  const host = (await headers()).get("host");
+  const proto = host?.startsWith("localhost") || host?.startsWith("127.") ? "http" : "https";
+  return `${proto}://${host}`;
+}
+
 export async function signIn(form: FormData): Promise<AuthResult> {
   const { error } = await (await userDb()).auth.signInWithPassword({
     email: text(form, "email"),
@@ -38,11 +44,20 @@ export async function signUp(form: FormData): Promise<AuthResult> {
   redirect("/");
 }
 
+/** Sends the browser to Google; `/auth/callback` turns the returned code into a session. */
+export async function signInWithGoogle(form: FormData): Promise<AuthResult> {
+  const next = encodeURIComponent(safeNext(text(form, "next")));
+  const { data, error } = await (await userDb()).auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${await origin()}/auth/callback?next=${next}` },
+  });
+  if (error || !data.url) return { error: "errGoogleFailed" };
+  redirect(data.url);
+}
+
 export async function requestPasswordReset(form: FormData): Promise<AuthResult> {
-  const host = (await headers()).get("host");
-  const proto = host?.startsWith("localhost") || host?.startsWith("127.") ? "http" : "https";
   await (await userDb()).auth.resetPasswordForEmail(text(form, "email"), {
-    redirectTo: `${proto}://${host}/auth/callback?next=/account`,
+    redirectTo: `${await origin()}/auth/callback?next=/account`,
   });
   // Same answer whether or not the address exists.
   return { info: "infoResetSent" };
