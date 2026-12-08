@@ -2,23 +2,18 @@ import { TUTOR_ACTION_PAGES } from "./reply";
 
 export type TutorContext = {
   name: string | null;
-  /** Target overall band, e.g. 7. */
   targetBand: number | null;
-  /** YYYY-MM-DD. */
   examDate: string | null;
   locale: "vi" | "en";
-  /** YYYY-MM-DD, in the learner's day. */
   today: string;
 };
 
-/** Whole days from `today` to `examDate`; null when missing, invalid or already past. */
 export function tutorDaysUntil(examDate: string | null, today: string): number | null {
   if (!examDate) return null;
   const days = (Date.parse(`${examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000;
   return Number.isFinite(days) && days >= 0 ? Math.round(days) : null;
 }
 
-/** The server-built instructions for the tutor. Never stored, never sent by the client. */
 export function buildTutorSystem(ctx: TutorContext): string {
   const days = tutorDaysUntil(ctx.examDate, ctx.today);
   const profile = [

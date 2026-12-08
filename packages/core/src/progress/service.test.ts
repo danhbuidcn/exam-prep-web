@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { UserContext } from "../user-context";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
@@ -25,7 +24,6 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
     expect(res.total).toBe(10);
     expect(after.xp).toBe(10);
     expect(after.streak).toBe(1);
-    // One finished item meets today's goal even below the XP target.
     expect(after.goal).toMatchObject({ xpToday: 10, met: true });
   });
 
@@ -43,7 +41,6 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
     const { awardXp } = await import("./service");
     const day = (offset: number) =>
       new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(Date.now() - offset * 86_400_000));
-    // Streak of 2 that ended yesterday: today makes it 3 → streak_3.
     const seeded = await user.client.from("streaks").upsert({ user_id: user.id, current: 2, longest: 2, last_day: day(1) }, { onConflict: "user_id" });
     expect(seeded.error).toBeNull();
     const first = await awardXp(ctx, "listening_drill", "streak-a");
@@ -55,7 +52,6 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
     const { data: notes } = await user.client.from("notifications").select("body").eq("kind", "badge");
     expect(notes?.filter((n) => n.body === "3-day streak")).toHaveLength(1);
 
-    // A gap of 2+ days restarts the streak at 1 but keeps the longest.
     await user.client.from("streaks").upsert({ user_id: user.id, current: 3, longest: 3, last_day: day(3) }, { onConflict: "user_id" });
     await awardXp(ctx, "listening_drill", "streak-c");
     const { data: reset } = await user.client.from("streaks").select("current, longest").eq("user_id", user.id).single();

@@ -1,26 +1,20 @@
-// Q20b: the road as a map (F11) over the day curriculum: 36 units, one unit's days drawn at a time.
 import { ROAD_TOTAL_DAYS, curriculum, currentDay, dayItemKey, dayOf, paceOf, plainTitle, type CurriculumMilestone, type DayItemKind, type DayTier, type DoneOn, type RoadDayState } from "./days";
 import type { PaceStatus, RoadPace } from "./pace";
 import { EXAM_MINUTES, EXAM_QUESTIONS } from "./unit-exam";
 import { streakOf } from "./progress";
 
 export type MapItem = { key: string; kind: DayItemKind; title: string; minutes: number; required: boolean; done: boolean };
-/** `check` = last day of a unit (Kiểm tra chặng), `review` = day 9, `milestone` = a Kiểm tra mốc day; `normal` otherwise. */
 export type MapDayKind = "normal" | "review" | "check" | "milestone";
 export type MapDay = {
   day: number;
   state: RoadDayState;
   kind: MapDayKind;
-  /** Milestone number for `milestone` days. */
   milestone: number | null;
   title: string;
   goal: string;
   items: MapItem[];
-  /** Items done (items of skipped and mastered days count as done). */
   done: number;
-  /** Every day before the current one has its required items done; the current day never does. */
   reached: boolean;
-  /** The day's unit was passed with "Thi vượt chặng" (Q35). */
   mastered: boolean;
 };
 export type MapUnitState = "skipped" | "past" | "current" | "future";
@@ -31,11 +25,8 @@ export type RoadMapData = {
   startDay: number;
   finished: boolean;
   streak: number;
-  /** Pace, target of the day and standing against the plan (Q35). */
   pace: PaceStatus;
-  /** Size of "Thi vượt chặng". */
   exam: { questions: number; minutes: number };
-  /** Unit whose days are in `days`. */
   unit: number;
   currentUnit: number;
   units: MapUnit[];

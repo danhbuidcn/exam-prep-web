@@ -1,5 +1,3 @@
-// Q28: the learner's own audio for shadowing. The audio lives in a private bucket, the transcript is split
-// into sentences, and each sentence gets a time range (spread over the audio by word count).
 import { randomUUID } from "node:crypto";
 import { db } from "../../db/admin";
 import { ConflictError, NotFoundError } from "../../errors";
@@ -10,7 +8,6 @@ import { check } from "../../db/check";
 export const USER_AUDIO_BUCKET = "shadowing-user-audio";
 export const USER_AUDIO_MAX_SECONDS = 600;
 export const USER_AUDIO_MAX_BYTES = 15 * 1024 * 1024;
-/** Free tier: at most 5 own lessons per learner (about 75 MB). */
 export const USER_AUDIO_MAX_LESSONS = 5;
 export const USER_AUDIO_MAX_SENTENCES = 200;
 export const USER_AUDIO_TYPES: Record<string, string> = {
@@ -28,7 +25,6 @@ export type TimedSentence = { text: string; start: number; end: number };
 
 const wordCount = (text: string) => Math.max(1, text.split(/\s+/).filter(Boolean).length);
 
-/** One sentence per line, and a line is cut after . ? ! when more text follows. */
 export function splitTranscript(transcript: string): string[] {
   return transcript
     .split(/\n+/)
@@ -37,7 +33,6 @@ export function splitTranscript(transcript: string): string[] {
     .filter(Boolean);
 }
 
-/** Spreads `duration` seconds over the sentences by word count: the ranges touch and end exactly at `duration`. */
 export function timeSentences(sentences: string[], duration: number): TimedSentence[] {
   const total = sentences.reduce((sum, s) => sum + wordCount(s), 0);
   let used = 0;
@@ -58,10 +53,6 @@ async function ownCount(ctx: UserContext): Promise<number> {
   return res.count ?? 0;
 }
 
-/**
- * Step 1: the browser sends the file straight to Storage (a function body is capped near 4.5 MB on Vercel, a
- * 10 minute file is not). Returns where to put it; the limit of lessons is checked here and again in step 2.
- */
 export async function startUserAudioUpload(ctx: UserContext, mimeType: string): Promise<{ path: string; token: string }> {
   if (!USER_AUDIO_TYPES[mimeType]) throw new ConflictError("Audio type not allowed");
   if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new ConflictError(`At most ${USER_AUDIO_MAX_LESSONS} own lessons: delete one first`);
@@ -71,7 +62,6 @@ export async function startUserAudioUpload(ctx: UserContext, mimeType: string): 
   return { path, token: data.token };
 }
 
-/** Step 2: the file is in Storage; save the lesson (transcript split and timed). Any failure removes the file. */
 export async function addUserAudio(ctx: UserContext, input: { title: string; path: string; durationSeconds: number; transcript: string }): Promise<{ id: string }> {
   const [folder, name] = input.path.split("/");
   if (folder !== ctx.userId || !name || name.includes("..")) throw new NotFoundError("Audio file not found");
@@ -104,7 +94,6 @@ export async function deleteUserAudio(ctx: UserContext, lessonId: string): Promi
   await db().storage.from(USER_AUDIO_BUCKET).remove([row.audio_path]);
 }
 
-/** The learner's own lessons as player lessons: every sentence points into the one audio file (a time range, signed link for 2 hours). */
 export async function userLessons(ctx: UserContext): Promise<ShadowLessonDetail[]> {
   const rows = check(await ctx.db.from("shadowing_user_audio").select("id, title, audio_path, duration_seconds, sentences").eq("user_id", ctx.userId).order("created_at", { ascending: false })) as unknown as Row[];
   if (!rows.length) return [];

@@ -185,7 +185,6 @@ describe("generateWeek", () => {
       const tasks = generateWeek({ ...base, available: ALL, nearSkill: null });
       expect(kindsOf(tasks, "2026-11-09")).toEqual(["vocab_review", "vocab_new", "grammar", "speaking", "listening_graded", "writing_sentence", "pronunciation"]);
       expect(kindsOf(tasks, "2026-11-10")).toEqual(expect.arrayContaining(["reading_graded", "shadowing", "dictation"]));
-      // Sunday: the check, then focus-skill padding up to the minutes of the day.
       expect(kindsOf(tasks, "2026-11-15").slice(0, 2)).toEqual(["vocab_review", "foundation_check"]);
       const paragraph = generateWeek({ ...base, available: ALL, nearSkill: null, shortWriting: "writing_paragraph" });
       expect(kindsOf(paragraph, "2026-11-09")).toContain("writing_paragraph");

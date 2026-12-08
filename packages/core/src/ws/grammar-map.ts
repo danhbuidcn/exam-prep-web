@@ -1,4 +1,3 @@
-// Fixed table: mistake type from grading → S3 grammar topic (slug of /ielts/grammar/[topic]). No match → no chip.
 const MAP: [RegExp, string][] = [
   [/subject.?verb|agreement/i, "sva"],
   [/article/i, "articles"],

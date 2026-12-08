@@ -1,12 +1,10 @@
 import type { TestBody, TestSection } from "@exam-prep/shared";
 
-/** The text an evidence span points into: reading paragraphs or listening lines, joined by a blank line. */
 export function sectionText(section: TestSection): string {
   const parts = section.paragraphs?.map((p) => p.text) ?? section.transcript?.map((t) => t.text) ?? [];
   return parts.join("\n\n");
 }
 
-/** Checks a mock test before it is loaded into the Content project. Returns problems; empty = OK. */
 export function validateTestBody(body: TestBody, skill: "listening" | "reading"): string[] {
   const errors: string[] = [];
   const expectedSections = skill === "listening" ? 4 : 3;

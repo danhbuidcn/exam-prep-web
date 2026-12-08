@@ -13,19 +13,15 @@ export type RoadDoneResult = {
   stepDone: number;
   stepTotal: number;
   stepComplete: boolean;
-  /** The step this one opened (null when the step is not finished yet or it was the last). */
   opened: StepRef | null;
   unitComplete: boolean;
-  /** First finished item of today → "Đạt mục tiêu hôm nay". */
   firstToday: boolean;
   alreadyDone: boolean;
   streak: number;
   titleKind: PlanKind | "diagnostic";
 };
 
-/** Saves one finished item; shared by the take screens and the milestone check. The step must be open. */
 export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: string): Promise<RoadDoneResult> {
-  // The placement check can be reported again after it was done or skipped: it counts once.
   const options: RoadOptions = key === DIAGNOSTIC_KEY ? { ...loaded.options, showDiagnostic: true } : loaded.options;
   const found = findStep(roadProgress(options), key);
   if (!found) throw new NotFoundError("Item not found");
@@ -63,16 +59,13 @@ export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: stri
   };
 }
 
-/** Finishes one item (called by the result screen of a take screen opened with `?from=road&node=`). */
 export async function markRoadItemDone(ctx: UserContext, key: string): Promise<RoadDoneResult> {
   const loaded = await loadRoad(ctx);
   const found = findStep(roadProgress({ ...loaded.options, showDiagnostic: true }), key);
-  // Milestone checks are finished by grading the check (`runMilestoneCheck`), not by opening a screen.
   if (found?.step.step.items.some((i) => i.key === key && i.kind === "milestone_check")) throw new ConflictError("Milestone checks are finished by the check");
   return finishRoadItem(ctx, loaded, key);
 }
 
-/** "Bỏ qua kiểm tra đầu vào": the first step no longer waits for it. */
 export async function skipDiagnostic(ctx: UserContext): Promise<void> {
   check(
     await ctx.db

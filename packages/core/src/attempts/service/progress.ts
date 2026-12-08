@@ -9,7 +9,6 @@ export type TestProgress = {
   submittedCount: number;
 };
 
-/** For each test: the unfinished attempt (if any) and which parts the user already practised. */
 export async function readTestProgress({ db }: UserContext, testIds: string[]): Promise<Record<string, TestProgress>> {
   const out: Record<string, TestProgress> = Object.fromEntries(testIds.map((id) => [id, { openAttempt: null, practicedParts: [], submittedCount: 0 }]));
   if (!testIds.length) return out;
@@ -31,7 +30,6 @@ export async function readTestProgress({ db }: UserContext, testIds: string[]): 
 
 export type HistoryItem = Pick<AttemptRow, "id" | "test_ref" | "mode" | "skill" | "parts" | "submitted_at" | "elapsed_seconds" | "raw_score" | "max_score" | "band" | "band_is_floor" | "band_pending"> & { title: string | null };
 
-/** Submitted attempts, newest first, with the test title. */
 export async function readHistory({ db }: UserContext, limit = 100): Promise<HistoryItem[]> {
   const { data, error } = await db
     .from("attempts")

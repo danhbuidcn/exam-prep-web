@@ -1,4 +1,3 @@
-// F11: `resolveRoadTarget` — where "Bắt đầu" of each item goes (deep links to the take screens, F11 table "Link sâu").
 import { listDictation } from "../study/dictation-service";
 import { nextGrammarLesson, nextGrammarLessonIn } from "../study/grammar-service";
 import { listWriting } from "../ws/writing-service";
@@ -17,20 +16,16 @@ export type TargetRequest = {
   kind: PlanKind;
   skill: SkillCode | null;
   minutes: number;
-  /** Unit of the item (picks the grammar topic, the short writing prompt, the speaking parts). */
   unit: number;
-  /** Main question type of the unit (`MAIN_QUESTION_TYPES` slug): Reading / Listening pick a part that has it. */
   questionType: string | null;
 };
 
-/** Adds `from=road&node=<key>` so the take screen returns to the road and marks the item. */
 export function withRoad(href: string, key: string): string {
   return `${href}${href.includes("?") ? "&" : "?"}from=road&node=${key}`;
 }
 
 const plain = (href: string): RoadTarget => ({ href, title: null, questionType: null });
 
-/** Fallbacks when a screen has nothing to offer: never a dead button. */
 const FALLBACK: Partial<Record<PlanKind, string>> = {
   vocab_new: "/ielts/vocab",
   vocab_review: "/ielts/vocab",
@@ -54,10 +49,6 @@ async function safely<T>(run: () => Promise<T>): Promise<T | null> {
   }
 }
 
-/**
- * Targets for `items` (in road order). Reading / listening / weekly check pick a different test part each,
- * the same way the weekly plan does; grammar and dictation point at the next lesson not done yet.
- */
 export async function resolveRoadTargets(
   ctx: UserContext,
   items: TargetRequest[],
@@ -66,7 +57,6 @@ export async function resolveRoadTargets(
   const out = new Map<string, RoadTarget>();
   const wants = (...kinds: PlanKind[]) => items.some((i) => kinds.includes(i.kind));
 
-  // Foundation units practise their own grammar topic; the other tiers follow the learner's next lesson.
   const unitTopics = new Map<number, readonly string[]>();
   for (const item of items) {
     const grammar = item.kind === "grammar" ? grammarOfUnit(item.unit) : null;
@@ -83,7 +73,6 @@ export async function resolveRoadTargets(
   const lessonHref = (lesson: { topicSlug: string; lessonSlug: string } | null) => (lesson ? `/ielts/grammar/${lesson.topicSlug}/${lesson.lessonSlug}/practice` : null);
   const grammarHref = lessonHref(grammar);
   const grammarOfItem = new Map(unitGrammar.map(([unit, lesson]) => [unit, lessonHref(lesson)]));
-  // Writing / speaking: a test not done yet (a different one per item), else the first one.
   const usedTests = new Set<string>();
   const pickTest = <T extends { id: string; done: boolean }>(tests: T[] | undefined): T | null => {
     if (!tests?.length) return null;
@@ -107,7 +96,6 @@ export async function resolveRoadTargets(
         out.set(item.key, plain("/ielts/vocab/review?kind=new"));
         break;
       case "vocab_review":
-        // Nothing due → new words instead, so the button always leads somewhere.
         out.set(item.key, plain(due && due.due === 0 ? "/ielts/vocab/review?kind=new" : "/ielts/vocab/review?kind=review"));
         break;
       case "grammar":
@@ -120,7 +108,6 @@ export async function resolveRoadTargets(
         break;
       }
       case "speaking":
-        // Q38: the daily speaking item is the AI examiner's quick round (3 questions).
         out.set(item.key, plain("/ielts/speaking/exam?mode=quick"));
         break;
       case "writing_sentence":
@@ -138,7 +125,6 @@ export async function resolveRoadTargets(
       case "weekly_check": {
         const skill = item.kind === "listening" ? "listening" : "reading";
         const all = (pools[skill] ??= (await safely(() => readPartPool(skill, context.module))) ?? []);
-        // Format units practise their main question type: only parts that have it (none → any part).
         const main = item.questionType ? MAIN_QUESTION_TYPES.find((q) => q.slug === item.questionType && q.skill === skill) : undefined;
         const typed = main?.types.length ? all.filter((p) => main.types.some((type) => p.types[type])) : [];
         const pool = typed.length ? typed : all;

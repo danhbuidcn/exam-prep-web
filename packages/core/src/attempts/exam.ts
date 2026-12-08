@@ -4,7 +4,6 @@ import type { UserContext } from "../user-context";
 import { getAttempt, type AttemptRow } from "./service";
 import { cefrForBand, overallBand } from "../scoring";
 
-/** Exam mode (F6): one parent attempt holds the order of the skills; each skill is a child attempt. */
 export const EXAM_SECTIONS = ["listening", "reading"] as const;
 export type ExamSection = (typeof EXAM_SECTIONS)[number];
 const LIMIT_MINUTES: Record<ExamSection, number> = { listening: 32, reading: 60 };
@@ -24,7 +23,6 @@ async function latestTests(): Promise<TestRef[]> {
 
 export type ExamSeries = { series: string; takenCount: number; missing: ExamSection[] };
 
-/** Series that have at least one test, how many exams the user took, and which skill is missing for `module`. */
 export async function listExamSeries({ db }: UserContext, module: "academic" | "general"): Promise<ExamSeries[]> {
   const tests = await latestTests();
   const names = [...new Set(tests.map((t) => t.series).filter(Boolean))] as string[];
@@ -41,7 +39,6 @@ export async function listExamSeries({ db }: UserContext, module: "academic" | "
   });
 }
 
-/** Smallest test number the user has not taken in exam mode; once all are taken, start again from the first. */
 async function pickTest(ctx: UserContext, tests: TestRef[]): Promise<TestRef> {
   const { data, error } = await ctx.db.from("attempts").select("test_ref").eq("mode", "exam").eq("status", "submitted").in("test_ref", tests.map((t) => t.id));
   if (error) throw error;
@@ -72,7 +69,6 @@ export async function startExam(ctx: UserContext, input: { series: string; modul
 export type ExamState = {
   parent: AttemptRow & { sections: string[]; current_section: number | null };
   finished: boolean;
-  /** The skill being done (or about to start). */
   section: ExamSection;
   sectionNumber: number;
   sectionCount: number;
@@ -105,7 +101,6 @@ export async function getExam(ctx: UserContext, parentId: string): Promise<ExamS
   };
 }
 
-/** Starts the clock of the current skill (or returns the one already running). */
 export async function startExamSection(ctx: UserContext, parentId: string): Promise<AttemptRow> {
   const state = await getExam(ctx, parentId);
   if (state.finished) throw new ConflictError("Exam already finished");
@@ -134,7 +129,6 @@ export async function startExamSection(ctx: UserContext, parentId: string): Prom
   return data as unknown as AttemptRow;
 }
 
-/** Called after a child attempt is submitted: move to the next skill, or close the exam. */
 export async function advanceExam(ctx: UserContext, parentId: string): Promise<void> {
   const parent = (await getAttempt(ctx, parentId)) as ExamState["parent"];
   const next = (parent.current_section ?? 0) + 1;
@@ -149,7 +143,6 @@ export async function advanceExam(ctx: UserContext, parentId: string): Promise<v
 export type ExamResult = {
   title: string;
   sections: { skill: string; attemptId: string; testId: string; raw: number | null; max: number | null; band: number | null; isFloor: boolean }[];
-  /** Null until all four skills are done (Writing and Speaking come later). */
   overall: number | null;
   lowest: string | null;
   cefr: string | null;
@@ -173,7 +166,6 @@ export async function readExamResult(ctx: UserContext, parentId: string): Promis
   };
 }
 
-/** The unfinished exam of the user, if any (shown as "continue" on the exam screen). */
 export async function findOpenExam({ db }: UserContext): Promise<{ id: string; sectionNumber: number; sectionCount: number } | null> {
   const { data, error } = await db.from("attempts").select("id, sections, current_section").eq("mode", "exam").eq("status", "in_progress").is("parent_id", null).is("test_ref", null).maybeSingle();
   if (error) throw error;

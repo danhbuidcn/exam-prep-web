@@ -14,7 +14,6 @@ export interface SessionWord {
   exampleEn: string | null;
   meaningVi: string | null;
   variants: string[];
-  /** F9 words with an entry: context sentence is the example (shown in bold on Recognition cards), plus a peek after each answer. */
   hasEntry?: boolean;
   forms?: string[];
   collocations?: string[];
@@ -27,10 +26,8 @@ export interface SessionStep {
   exercise: Exercise | "intro";
   isNew: boolean;
   word: SessionWord;
-  /** Multiple choice: 4 options (meanings for recognition, words for production) and the right index. */
   choices?: string[];
   answer?: number;
-  /** Production choice: example sentence with the word blanked, when the example contains it. */
   cloze?: string | null;
 }
 

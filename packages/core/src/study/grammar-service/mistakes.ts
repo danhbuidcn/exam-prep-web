@@ -24,7 +24,6 @@ export async function grammarMistakes(ctx: UserContext) {
 
 export type GrammarMistake = Awaited<ReturnType<typeof grammarMistakes>>[number];
 
-/** L7: newest first, search over the question, topic and lesson names, filter by topic ("sets" = mixed review sets), "Xem thêm" by offset. */
 export const GRAMMAR_MISTAKE_LIST: ListSpec<GrammarMistake> = {
   mode: "more",
   size: 30,

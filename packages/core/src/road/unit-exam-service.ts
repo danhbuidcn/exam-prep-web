@@ -1,4 +1,3 @@
-// Q35: "Thi vượt chặng": a mixed quiz on the unit being learned; ≥ 80% counts the whole unit as done and opens the next one.
 import { contentDb } from "../content/client";
 import { ConflictError, NotFoundError } from "../errors";
 import { grammarCatalog } from "../study/grammar-service";
@@ -9,7 +8,6 @@ import { EXAM_MINUTES, EXAM_QUESTIONS, buildExam, gradeExam, seededRandom, type 
 import { check } from "../db/check";
 
 
-/** Group slugs (`group:<slug>`) and grammar refs (`grammar:<tier>/<topic>[#<lesson>]`) of the unit's days. */
 function refsOf(unit: number) {
   const { first_day, last_day } = curriculum.units[unit - 1];
   const groups = new Set<string>();
@@ -63,7 +61,6 @@ async function grammarPool(unit: number): Promise<GrammarEntry[]> {
 
 export type UnitExam = { id: string; unit: number; total: number; minutes: number; questions: ExamQuestion[] };
 
-/** Starts an exam on the unit of the current day (only that unit can be skipped) with fresh questions. */
 export async function startUnitExam(ctx: UserContext, unit: number): Promise<UnitExam> {
   const state = await loadDays(ctx);
   const current = currentDay(state.startDay, state.doneOn);
@@ -76,9 +73,8 @@ export async function startUnitExam(ctx: UserContext, unit: number): Promise<Uni
   return { id: row.id, unit, total: questions.length, minutes: EXAM_MINUTES, questions };
 }
 
-export type UnitExamResult = ExamGrade & { unit: number; /** First day to learn next; `ROAD_TOTAL_DAYS + 1` when the road is done. */ current: number };
+export type UnitExamResult = ExamGrade & { unit: number; current: number };
 
-/** Grades the picks once; a pass saves the unit as done (the next day opens at once). */
 export async function finishUnitExam(ctx: UserContext, id: string, picks: (number | null)[]): Promise<UnitExamResult> {
   const row = check<{ unit: number; questions: ExamQuestion[]; finished_at: string | null } | null>(
     (await ctx.db.from("road_unit_exams").select("unit, questions, finished_at").eq("id", id).maybeSingle()) as never,

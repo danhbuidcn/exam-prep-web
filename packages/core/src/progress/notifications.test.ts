@@ -38,7 +38,7 @@ describe("buildNotifications", () => {
       ...base,
       events: [
         { kind: "vocab_session", amount: 25, created_at: "2026-11-23T02:00:00Z" },
-        { kind: "grammar_correct", amount: 10, created_at: "2026-11-22T16:30:00Z" }, // 23:30 on the 22nd locally
+        { kind: "grammar_correct", amount: 10, created_at: "2026-11-22T16:30:00Z" },
         { kind: "reading_drill", amount: 15, created_at: "2026-11-19T03:00:00Z" },
       ],
       stored: [{ id: "n1", kind: "badge", title: "New badge", body: "3-day streak", link: null, read_at: null, created_at: "2026-11-23T03:00:00Z" }],

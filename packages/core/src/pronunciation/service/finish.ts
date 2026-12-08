@@ -9,7 +9,6 @@ import { AttemptRow, ItemRow, PronResult } from "./types";
 
 export const unitOfCode = (code: string) => Number(code.slice(1, code.indexOf("-")));
 
-/** Logs wrong first answers and marks right ones as fixed in the mistake log. */
 export async function updateMistakes(ctx: UserContext, c: Content, row: AttemptRow) {
   const now = new Date().toISOString();
   const wrong: ItemRow[] = [];
@@ -38,7 +37,6 @@ export async function updateMistakes(ctx: UserContext, c: Content, row: AttemptR
   );
 }
 
-/** Ends a run: percent of first answers right (items never answered are wrong), progress, mistake log. Calling it again returns the same result. */
 export async function finishPronunciationAttempt(ctx: UserContext, attemptId: string): Promise<PronResult> {
   const [row, c] = await Promise.all([attemptRow(ctx, attemptId), content()]);
   const step = c.byCode.get(row.step_code);

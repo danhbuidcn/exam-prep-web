@@ -25,7 +25,6 @@ export async function readProgress(ctx: UserContext): Promise<Map<string, Progre
   return new Map(rows.map((r) => [r.group_slug, r]));
 }
 
-/** The group the learner should do next: the first one in course order that is not finished. */
 export function nextGroupOf<T extends { slug: string }>(ordered: T[], done: Set<string>): T | null {
   return ordered.find((g) => !done.has(g.slug)) ?? null;
 }

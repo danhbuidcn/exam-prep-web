@@ -8,7 +8,6 @@ export type RoadWeek = {
   unit: number;
   topic: string;
   topicVi: string;
-  /** Days finished (or reached, for the current day) out of the days the learner does in this week. */
   done: number;
   total: number;
   current: boolean;
@@ -16,7 +15,6 @@ export type RoadWeek = {
 };
 export type RoadDays = { current: number; total: number; startDay: number; tier: DayTier | null; unit: number | null; weeks: RoadWeek[] };
 
-/** The 52 weeks with the state of each day; weeks wholly before the start day are left out (the screen says they were skipped). */
 export function roadDays(input: { startDay: number; doneOn: DoneOn }): RoadDays {
   const { startDay, doneOn } = input;
   const current = currentDay(startDay, doneOn);

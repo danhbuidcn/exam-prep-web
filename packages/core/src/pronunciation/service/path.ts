@@ -17,7 +17,6 @@ export async function readPronunciationPath(ctx: UserContext): Promise<PronPathV
   });
   const current = currentStep(c.steps, states);
   const stepsDone = steps.filter((s) => s.state === "done").length;
-  // Every loaded step passed: the learner waits at the first unit without content (8 = the whole path).
   const waitingUnit = units.find((u) => u.done < u.stepCount)?.no ?? PRON_UNITS;
   return {
     units,
@@ -35,7 +34,6 @@ export async function readPronunciationPath(ctx: UserContext): Promise<PronPathV
   };
 }
 
-/** The step "Phát âm: bước tiếp theo" of the road opens: the current step, or null when every loaded step is passed. */
 export async function nextPronunciationStep(ctx: UserContext): Promise<{ code: string | null }> {
   const [c, progress] = await Promise.all([content(), progressRows(ctx)]);
   return { code: currentStep(c.steps, stepStates(c.steps, progress))?.code ?? null };
@@ -48,7 +46,6 @@ export async function stepOrThrow(code: string): Promise<{ c: Content; step: Ste
   return { c, step };
 }
 
-/** The 2 rule cards a review step repeats: the first card of the learn steps of the unit before with the most open mistakes. */
 export function reviewCards(c: Content, step: Step, mistakes: MistakeRow[]): CardRow[] {
   const learn = c.steps.filter((s) => s.unitNo === step.unitNo - 1 && s.kind === "learn");
   const codes = reviewCardSteps(learn.map((s) => s.code), mistakes.map((m) => m.step_code));
@@ -70,7 +67,6 @@ export async function readPronunciationStep(ctx: UserContext, code: string): Pro
   };
 }
 
-/** Item refs of one run: the step's items, or for a review the mistakes of the unit before, topped up. */
 export async function runItems(ctx: UserContext, c: Content, step: Step): Promise<string[]> {
   const own = (c.itemsByStep.get(step.code) ?? []).map((i) => i.id);
   if (step.kind !== "review") return own;

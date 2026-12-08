@@ -1,4 +1,3 @@
-// F8: the greeting block of the dashboard and the "continue" card of an unfinished test.
 import { contentDb } from "../content/client";
 import { localDay } from "../progress/streak";
 import type { UserContext } from "../user-context";
@@ -10,13 +9,11 @@ export type DashboardHeader = {
   name: string | null;
   today: string;
   examDate: string | null;
-  /** Days left to the exam; null without an exam date or when it has passed. */
   daysToExam: number | null;
   predicted: number;
   target: number;
   estimated: boolean;
   tier: Tier;
-  /** The learner finished a placement check at least once. */
   hasPlacement: boolean;
 };
 
@@ -46,7 +43,6 @@ export async function readDashboardHeader(ctx: UserContext): Promise<DashboardHe
 
 export type ResumeCard = { attemptId: string; testId: string; skill: "reading" | "listening"; parts: number[]; title: string | null };
 
-/** Newest unfinished Reading / Listening practice (exam mode resumes from its own screen). */
 export async function readResume({ db }: UserContext): Promise<ResumeCard | null> {
   const { data, error } = await db
     .from("attempts")

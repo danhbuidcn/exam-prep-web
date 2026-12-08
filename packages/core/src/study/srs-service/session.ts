@@ -10,11 +10,6 @@ import { check } from "../../db/check";
 import { Exercise, directionsOf, exerciseFor, readSrsSettings } from "./settings";
 import { SessionStep, SessionWord, distractorPool, withChoices } from "./steps";
 
-/**
- * Builds the steps of a session.
- * kind "new": words without cards, saved first learned first (or the given ids) → intro + one step per direction.
- * kind "review": due cards, earliest first.
- */
 export async function startSession(ctx: UserContext, input: { kind: "new" | "review"; userWordIds?: string[] }) {
   const settings = await readSrsSettings(ctx);
   const mine = await resolveMyWords(ctx);
@@ -76,7 +71,6 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
   return { sessionId: randomUUID(), settings, steps: withOptions };
 }
 
-/** Stores one answer: creates the card on first answer, schedules it with FSRS, logs it. */
 export async function answerStep(
   ctx: UserContext,
   input: { userWordId: string; direction: SrsDirection; rating: SrsRating; exercise: Exercise; usedHint?: boolean; correct: boolean; sessionId?: string },
@@ -107,20 +101,17 @@ export async function answerStep(
   return { nextDays: daysUntil(next, now) };
 }
 
-/** +25 XP once per session when at least 1 answer was given. */
 export async function finishSession(ctx: UserContext, sessionId: string) {
   const answered = check<{ id: string }[]>(await ctx.db.from("review_logs").select("id").eq("session_id", sessionId).limit(1));
   if (!answered.length) return { xp: 0 };
   return (await awardXpOnce(ctx, "vocab_session", sessionId)) ? { xp: 25 } : { xp: 0 };
 }
 
-/** Count of items reviewed at least once (badges at 100 / 500 / 1000). */
 export async function reviewedItemCount(ctx: UserContext): Promise<number> {
   const rows = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").gt("reps", 0).order("id").range(a, b) as never);
   return new Set(rows.map((r) => r.user_word_id)).size;
 }
 
-/** "Đặt câu": AI checks the sentence → rating (all good → good, grammar error → hard, word not used → again). */
 export async function checkSentence(ctx: UserContext, word: string, sentence: string) {
   const res = await askNow(sentenceCheck, { word, sentence: sentence.trim().slice(0, 300) }, ctx.userId);
   if (res.status !== "done") return { status: res.status } as const;

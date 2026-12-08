@@ -7,7 +7,6 @@ import { audioUrl, content } from "./content";
 import { learnerItem, runItems, stepOrThrow } from "./path";
 import { AttemptRow, PronCheck, PronLearnerItem, PronSayCheck, StoredAnswer } from "./types";
 
-/** Starts a run of a step (an unfinished run of the same step is dropped). */
 export async function startPronunciationAttempt(ctx: UserContext, code: string): Promise<{ id: string; items: PronLearnerItem[] }> {
   const { c, step } = await stepOrThrow(code);
   const refs = await runItems(ctx, c, step);
@@ -35,7 +34,6 @@ export async function attemptItem(ctx: UserContext, attemptId: string, index: nu
   return { row, item };
 }
 
-/** Saves the first answer of an item; later answers (the "redo wrong items" round) are graded but not saved. */
 export async function saveFirst(ctx: UserContext, row: AttemptRow, index: number, answer: StoredAnswer): Promise<boolean> {
   if (row.finished_at || row.answers[String(index)]) return false;
   const answers = { ...row.answers, [String(index)]: answer };
@@ -43,7 +41,6 @@ export async function saveFirst(ctx: UserContext, row: AttemptRow, index: number
   return true;
 }
 
-/** Grades one answer. `{ skip: true }` (say items: "skip this one") counts as wrong. */
 export async function answerPronunciationItem(ctx: UserContext, attemptId: string, input: { index: number; value: PronAnswer }): Promise<PronCheck> {
   const { row, item } = await attemptItem(ctx, attemptId, input.index);
   const correct = gradeItem(item.body, input.value);
@@ -51,10 +48,6 @@ export async function answerPronunciationItem(ctx: UserContext, attemptId: strin
   return { correct, first, counted: true, item: item.body, audioUrl: audioUrl(item.audio_path) };
 }
 
-/**
- * Grades a recording of a `say` item with the speech-to-text server (whisper, as in S4). Without one, the
- * item does not count toward the percent (no penalty). SPEECH_FIXTURE=1 (e2e) hears the right word.
- */
 export async function sayPronunciationItem(
   ctx: UserContext,
   attemptId: string,

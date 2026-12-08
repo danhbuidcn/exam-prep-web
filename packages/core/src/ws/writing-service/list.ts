@@ -5,7 +5,6 @@ import { writingTests } from "../prompts-repo";
 
 export type WritingListItem = { name: string; topic: string | null; task1: { type: string }; task2: { type: string } };
 
-/** L13: by Task 1 type then test number, 12 per page; search the test name; filters topic and type (Task 1 or Task 2 type). */
 export const WRITING_LIST: ListSpec<WritingListItem> = {
   mode: "page",
   size: 12,
@@ -31,7 +30,6 @@ export async function listWriting(ctx: UserContext, module: "academic" | "genera
     done: done.has(t.id),
     openAttemptId: open.get(t.id) ?? null,
   }));
-  // "Mới": the two newest tests of the module that were never done.
   const shown = all.filter((t) => t.module === module);
   const fresh = new Set(shown.filter((t) => !t.done).slice(-2).map((t) => t.id));
   const cards = shown.map((t) => ({ ...t, isNew: fresh.has(t.id) }));

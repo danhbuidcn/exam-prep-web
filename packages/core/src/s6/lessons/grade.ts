@@ -1,9 +1,7 @@
-// Local grading for lesson exercises (F5). Pure functions, no I/O.
 import type { ChoiceExercise, DictationExercise, ShortExercise } from "./types";
 
 export const DICTATION_PASS_PCT = 90;
 
-/** Trim, lower case, drop punctuation, collapse spaces: "  Paraphrase!" → "paraphrase". */
 export function normalizeAnswer(text: string): string {
   return text
     .normalize("NFKC")
@@ -28,7 +26,6 @@ export function gradeShort(ex: Pick<ShortExercise, "accepted">, input: string): 
   return got !== "" && ex.accepted.some((a) => normalizeAnswer(a) === got);
 }
 
-/** Share of target words found in order (longest common subsequence), 0–100. */
 export function dictationScore(target: string, input: string): number {
   const a = words(target);
   const b = words(input);
@@ -52,12 +49,10 @@ export function gradeLessonDictation(ex: Pick<DictationExercise, "sentence">, in
 
 export type AttemptState = "none" | "ok" | "hint" | "reveal";
 
-/** Wrong once → hint, wrong twice → reveal (the step counts as done). `tries` = attempts before this one. */
 export function attemptResult(tries: number, correct: boolean): { state: Exclude<AttemptState, "none">; tries: number } {
   const next = tries + 1;
   if (correct) return { state: "ok", tries: next };
   return { state: next >= 2 ? "reveal" : "hint", tries: next };
 }
 
-/** A step is finished once answered right or after the answer was shown. */
 export const isStepDone = (state: AttemptState) => state === "ok" || state === "reveal";

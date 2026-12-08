@@ -23,8 +23,8 @@ describe("dailyGoalXp", () => {
 
 describe("xpOnDay", () => {
   const events = [
-    { amount: 10, created_at: "2026-11-22T16:30:00Z" }, // 23:30 on the 22nd in Ho Chi Minh City
-    { amount: 15, created_at: "2026-11-22T17:30:00Z" }, // 00:30 on the 23rd
+    { amount: 10, created_at: "2026-11-22T16:30:00Z" },
+    { amount: 15, created_at: "2026-11-22T17:30:00Z" },
     { amount: 25, created_at: "2026-11-23T10:00:00Z" },
   ];
 

@@ -17,7 +17,6 @@ export interface SaveWordInput {
   context?: string | null;
 }
 
-/** Shared by every screen that saves a word. Already saved → adds the context sentence only. Returns the user word id. */
 export async function saveWord(ctx: UserContext, input: SaveWordInput): Promise<string> {
   const text = input.text?.trim() || null;
   let existing: { id: string; contexts: string[]; custom_meaning_vi: string | null } | null = null;
@@ -61,7 +60,6 @@ export async function updateMeaning(ctx: UserContext, userWordId: string, meanin
   if (!res.length) throw new NotFoundError("Word not found");
 }
 
-/** Deletes the word and its 2 cards (cascade). */
 export async function deleteWord(ctx: UserContext, userWordId: string) {
   const res = check<{ id: string }[]>(await ctx.db.from("user_words").delete().eq("id", userWordId).select("id"));
   if (!res.length) throw new NotFoundError("Word not found");
@@ -83,7 +81,6 @@ export interface MyWord {
   createdAt: string;
 }
 
-/** Every saved item with its text and meaning resolved from Content. */
 export async function resolveMyWords(ctx: UserContext): Promise<MyWord[]> {
   const rows = await loadMyWords(ctx);
   const refs = (kind: WordKind) => rows.filter((r) => r.kind === kind && r.content_ref).map((r) => r.content_ref!);
@@ -128,7 +125,6 @@ export const MY_WORDS_LIST: ListSpec<MyWord> = {
   filters: { source: (w) => (w.source === "import" ? "manual" : w.source), kind: (w) => w.kind },
 };
 
-/** "Từ của tôi" (L4): newest first, search over the word and its meaning, filters source and kind, "Xem thêm" by offset. */
 export async function listMyWords(ctx: UserContext, raw: Record<string, string | undefined>) {
   const all = await resolveMyWords(ctx);
   const now = new Date().toISOString();

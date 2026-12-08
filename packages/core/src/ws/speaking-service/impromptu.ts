@@ -4,7 +4,6 @@ import { check } from "../jobs-state";
 import { promptCatalog } from "../prompts-repo";
 import { ATTEMPT_COLS, AttemptRow } from "./repo";
 
-/** Random Impromptu topic of a part (and category), not one of the last 5 used. */
 export async function spinImpromptu(ctx: UserContext, input: { part: number; category?: string | null }) {
   const { speaking } = await promptCatalog();
   const pool = speaking.filter((p) => p.impromptu && p.part === input.part && (!input.category || p.category === input.category));

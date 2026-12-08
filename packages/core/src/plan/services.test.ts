@@ -8,7 +8,6 @@ import { emptyActivity } from "./completion";
 
 describe("feasibilityOf (F1)", () => {
   it("labels by hours available / minimum hours needed", () => {
-    // 3.0 → 7.0 = 4 bands; at least 4 × HOURS_PER_BAND.min hours needed.
     const feasible = feasibilityOf(3, 7, 65, 120, 7);
     expect(feasible.hoursAvailable).toBe(Math.round((65 * 120 * 7) / 60));
     expect(feasible.label).toBe(feasible.hoursAvailable >= feasible.hoursNeeded.min ? "feasible" : feasible.hoursAvailable >= feasible.hoursNeeded.min / 2 ? "ambitious" : "very_ambitious");

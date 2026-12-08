@@ -42,10 +42,6 @@ export function feasibilityOf(overall: number, target: number, weeksLeft: number
   return { label: ratio >= 1 ? "feasible" : ratio >= 0.5 ? "ambitious" : "very_ambitious", hoursNeeded, hoursAvailable };
 }
 
-/**
- * "Update my plan": rebuilds the rest of this week from the newest bands. Done tasks stay;
- * a done task today removes one new task of the same kind so nothing is asked twice.
- */
 export async function regeneratePlan(ctx: UserContext): Promise<TodayPlan> {
   const learner = await loadLearner(ctx);
   const plan = await ensureWeek(ctx, learner);

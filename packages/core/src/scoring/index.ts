@@ -1,9 +1,6 @@
-// IELTS scoring (S2 F4). Pure functions shared by every sprint.
-
 export type Skill = "listening" | "reading";
 export type ReadingModule = "academic" | "general";
 
-/** Lowest raw score for each band, highest band first. Below the last row the score hits the floor. */
 type BandRow = readonly [minScore: number, band: number];
 
 const LISTENING: readonly BandRow[] = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]];
@@ -16,7 +13,6 @@ export function roundBand(x: number): number {
   return Math.floor(x * 2 + 0.5) / 2;
 }
 
-/** Band for a full 40-question test. `isFloor` = the score fell into the lowest row ("≤ band"). */
 export function bandForRawScore(skill: Skill, module: ReadingModule | null, raw: number): { band: number; isFloor: boolean } {
   if (!Number.isInteger(raw) || raw < 0 || raw > 40) throw new RangeError("Raw score must be a whole number from 0 to 40");
   if (skill === "reading" && !module) throw new Error("Reading needs a module (academic or general)");
@@ -29,7 +25,6 @@ export function bandForRawScore(skill: Skill, module: ReadingModule | null, raw:
 
 export type SkillBands = { listening?: number; reading?: number; writing?: number; speaking?: number };
 
-/** Rounded mean of the four skills; null until all four exist. */
 export function overallBand(bands: SkillBands): number | null {
   const { listening, reading, writing, speaking } = bands;
   if (listening === undefined || reading === undefined || writing === undefined || speaking === undefined) return null;
@@ -57,7 +52,6 @@ export function cefrForBand(band: number): Cefr {
 const BAND_WORDS = ["intermittent", "intermittent", "intermittent", "extremely_limited", "limited", "modest", "competent", "good", "very_good", "expert"] as const;
 export type BandWord = (typeof BAND_WORDS)[number];
 
-/** Key of the description for a band (rounded down). The UI turns the key into words. */
 export function describeBand(band: number): BandWord {
   return BAND_WORDS[Math.max(0, Math.min(9, Math.floor(band)))];
 }
@@ -66,13 +60,11 @@ const edges = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 const normalize = (s: string): string => s.toLowerCase().replace(edges, "").replace(/\s+/g, " ").trim();
 
 export type GradableQuestion = {
-  /** One list per point available; each list holds every accepted spelling or letter. */
   answers: string[][];
   wordLimit?: number;
   selectCount?: number;
 };
 
-/** Points earned (0, 1, or up to selectCount for choose-N). */
 export function gradeQuestion(q: GradableQuestion, given: string | string[] | undefined): number {
   if ((q.selectCount ?? 1) > 1) {
     const chosen = new Set((Array.isArray(given) ? given : []).map(normalize).filter(Boolean));

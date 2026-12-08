@@ -22,7 +22,6 @@ export type WritingTaskView = {
   feedback: { id: string; overall: number; result: Omit<WritingResult, "issues"> & { issues: IssueView[] } } | null;
 };
 
-/** Writes feedback for every finished job of the sitting (idempotent) and marks failed ones. */
 export async function materialize(ctx: UserContext, attemptId: string): Promise<void> {
   const { subs } = await readAttempt(ctx, attemptId);
   const waiting = subs.filter((s) => s.status === "grading" && s.ai_job_id);
@@ -87,12 +86,10 @@ export async function writingResult(ctx: UserContext, attemptId: string) {
   return {
     attempt: { id: attempt.id, testId: test.id, testName: test.name, scope: attempt.scope, status: attempt.status, submittedAt: attempt.submitted_at, module: attempt.module },
     tasks,
-    // Whole-test band only when the full test was taken and both tasks are graded.
     testBand: attempt.scope === "full" && t1 !== undefined && t2 !== undefined ? writingTestBand(t1, t2) : null,
   };
 }
 
-/** Called by the result page every 15 s while something is pending: runs due jobs, then stores results. */
 export async function refreshWriting(ctx: UserContext, attemptId: string) {
   const { subs } = await readAttempt(ctx, attemptId);
   if (subs.some((s) => s.status === "grading")) {
@@ -102,7 +99,6 @@ export async function refreshWriting(ctx: UserContext, attemptId: string) {
   return writingResult(ctx, attemptId);
 }
 
-/** "Chấm lại" after a failed job. */
 export async function regradeWriting(ctx: UserContext, attemptId: string, task: number) {
   const { subs } = await readAttempt(ctx, attemptId);
   const sub = subs.find((s) => s.task === task);
@@ -112,7 +108,6 @@ export async function regradeWriting(ctx: UserContext, attemptId: string, task: 
   return refreshWriting(ctx, attemptId);
 }
 
-/** Drops an unsubmitted sitting ("Thoát" without saving is not offered; used by tests and "Làm lại"). */
 export async function discardWriting(ctx: UserContext, attemptId: string) {
   const { attempt } = await readAttempt(ctx, attemptId);
   if (attempt.status !== "draft") throw new ConflictError("Already submitted");

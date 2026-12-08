@@ -1,5 +1,3 @@
-// Speech to text for Speaking answers. whisper.cpp server when WHISPER_URL answers; otherwise the answer
-// waits ("waiting_whisper"). SPEECH_FIXTURE=1 (e2e only) returns fixed transcripts instead.
 import { spreadWords, type TimedWord } from "./metrics";
 
 export type Transcript = { text: string; words: TimedWord[] };
@@ -9,7 +7,6 @@ export interface Transcriber {
   transcribe(audio: Uint8Array, opts: { mimeType: string; durationMs: number; part: number; index: number }): Promise<Transcript>;
 }
 
-/** Fixed answers by part, used by e2e runs where the browser's fake microphone only plays a tone. */
 export const FIXTURE_ANSWERS: Record<number, string[]> = {
   1: [
     "I am a student. Uh, I study business at a university in Hanoi. I like it because the teachers are very good and I can learn a lot of things.",
@@ -32,7 +29,6 @@ export const fixtureTranscriber: Transcriber = {
     const list = FIXTURE_ANSWERS[part] ?? FIXTURE_ANSWERS[1];
     const text = list[index % list.length];
     const words = spreadWords(text, Math.max(durationMs / 1000, text.split(/\s+/).length * 0.42));
-    // One clear pause in the middle, so the pause count is not always zero.
     const mid = Math.floor(words.length / 2);
     for (let i = mid; i < words.length; i++) {
       words[i] = { ...words[i], start: words[i].start + 0.8, end: words[i].end + 0.8 };
@@ -47,7 +43,6 @@ type WhisperJson = {
   transcription?: { text: string; offsets?: { from: number; to: number } }[];
 };
 
-/** whisper.cpp `server` (POST /inference, multipart). Word timings when the server returns them, otherwise spread evenly. */
 export function whisperTranscriber(url: string): Transcriber {
   return {
     name: "whisper",

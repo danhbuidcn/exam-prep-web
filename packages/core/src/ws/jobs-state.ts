@@ -1,4 +1,3 @@
-// What a grading page shows for a queued job, and shared bits of the S4 services.
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { quotaStatus } from "../ai/budget";
 import { aiAvailable } from "../ai/jobs";
@@ -21,10 +20,8 @@ export async function readJobs(ids: string[]): Promise<Map<string, JobInfo>> {
   return new Map(rows.map((r) => [r.id, r]));
 }
 
-/** "Hết lượt" when today's cap (app or user) is reached, "Chưa cấu hình AI" without a key, else still grading. */
 export async function waitingState(ctx: UserContext, job: JobInfo | undefined): Promise<GradeState> {
   if (!job) return "failed";
-  // A finished job without stored feedback (e.g. answered from the AI cache at submit) is stored by the next refresh.
   if (job.status === "done") return "grading";
   if (job.status === "failed") return "failed";
   if (!aiAvailable()) return "nokey";
@@ -32,7 +29,6 @@ export async function waitingState(ctx: UserContext, job: JobInfo | undefined): 
   return "grading";
 }
 
-/** Reasons shown after "Chấm lỗi:" (keys translated by the web app). */
 export function failReason(lastError: string | null): string {
   if (!lastError) return "unknown";
   if (lastError.startsWith("invalid_json")) return "invalid_json";
@@ -41,7 +37,6 @@ export function failReason(lastError: string | null): string {
   return "unknown";
 }
 
-/** Puts a failed job back in the queue ("Chấm lại"). */
 export async function requeueJob(jobId: string): Promise<void> {
   check(await db().from("ai_jobs").update({ status: "pending", attempts: 0, last_error: null, next_run_at: new Date().toISOString(), started_at: null }).eq("id", jobId));
 }
@@ -51,12 +46,10 @@ export async function userLang(ctx: UserContext): Promise<"vi" | "en"> {
   return row?.locale === "en" ? "en" : "vi";
 }
 
-/** F1 banner: can AI grade right now? */
 export async function aiQuota(ctx: UserContext): Promise<{ aiAvailable: boolean; quotaOk: boolean }> {
   return { aiAvailable: aiAvailable(), quotaOk: (await quotaStatus(today(), ctx.userId)) === "ok" };
 }
 
-/** +1 per mistake type in a newly graded piece (several of one type count once). Server only (RLS blocks learners). */
 export async function countMistakes(
   userId: string,
   skill: "writing" | "speaking",
@@ -77,7 +70,6 @@ export async function countMistakes(
   }
 }
 
-/** Inserts the feedback row once; false when another request already wrote it. */
 export async function insertFeedbackOnce(row: {
   user_id: string;
   skill: "writing" | "speaking";

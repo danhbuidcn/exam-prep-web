@@ -1,5 +1,3 @@
-// Checks the S3 content files in content/seed/ (grammar, dictation, collocations, phrasal verbs, ideas).
-// Run one area: npx vitest run src/content/seed-s3.test.ts -t grammar
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";

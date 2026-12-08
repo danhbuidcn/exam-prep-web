@@ -19,7 +19,6 @@ export type ErrorItem = {
   given: string;
   correct: string;
   reason: ErrorReason;
-  /** True when the reason was guessed by the rules; false once the learner changed it. */
   auto: boolean;
   explanation: string | null;
   evidence: string | null;
@@ -30,7 +29,6 @@ export type ErrorItem = {
 
 const given = (value: unknown) => (Array.isArray(value) ? value.join(", ") : typeof value === "string" ? value : "");
 
-/** Every wrong or blank question from the user's submitted attempts in the last `days` days, newest first. */
 export async function readErrorLog({ db }: UserContext, days = 30): Promise<ErrorItem[]> {
   const since = new Date(Date.now() - days * 86400000).toISOString();
   const { data, error } = await db
@@ -82,7 +80,6 @@ export async function readErrorLog({ db }: UserContext, days = 30): Promise<Erro
   return items;
 }
 
-/** The learner picks the reason herself ("Đổi"). `null` goes back to the rule-based guess. */
 export async function setReason(ctx: UserContext, attemptId: string, questionId: string, reason: ErrorReason | null): Promise<void> {
   const attempt = await getAttempt(ctx, attemptId);
   if (attempt.status !== "submitted" || !(questionId in attempt.answers) && reason === null) throw new NotFoundError("Attempt not found");
@@ -93,7 +90,6 @@ export async function setReason(ctx: UserContext, attemptId: string, questionId:
   if (error) throw error;
 }
 
-/** L16: newest first (the order `readErrorLog` returns), 10 per page; search the question, the answers and the test title; filters skill and reason. */
 export const ERROR_LIST: ListSpec<ErrorItem> = {
   mode: "page",
   size: 10,

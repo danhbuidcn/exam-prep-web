@@ -1,5 +1,3 @@
-// Deterministic AI for e2e runs and local work without a key (AI_PROVIDER=fake). Never used in production.
-// Results follow the real schemas and quote the learner's own words, so every screen can be exercised.
 import type { z } from "zod";
 import type { AiProvider } from "../ai/provider";
 

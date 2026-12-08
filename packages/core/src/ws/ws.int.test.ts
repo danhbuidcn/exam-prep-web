@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { hasContentDb } from "../content/client";
 import { admin, createTestUser, hasSupabase, type TestUser } from "../test/users";
@@ -36,7 +35,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
   beforeAll(async () => {
     process.env.AI_PROVIDER = "fake";
     setTranscriber(fixtureTranscriber);
-    // Cached answers from an older demo grader would hide changes (local DB only).
     await admin().from("ai_cache").delete().in("kind", ["grade_writing", "grade_speaking", "rewrite_check"]);
     [a, b] = await Promise.all([createTestUser(), createTestUser()]);
     ca = { db: a.client, userId: a.id } as UserContext;
@@ -72,7 +70,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     await expect(submitWriting(ca, attemptId, { texts: {}, elapsedSeconds: 1 })).rejects.toThrow();
     expect(await xpOf(a.id, "writing_submit")).toBe(20);
 
-    // A retake of the same test pays no XP a second time.
     const retake = await startWriting(ca, { testId: test.id, tasks: [1, 2] });
     expect(retake.attemptId).not.toBe(attemptId);
     expect((await submitWriting(ca, retake.attemptId, { texts: { 1: words(10), 2: words(10) }, elapsedSeconds: 10 })).xp).toBe(0);
@@ -90,7 +87,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     expect(t2.state).toBe("done");
     const fb = t2.feedback!;
     const b4 = fb.result.bands;
-    // The demo grader says overall 9; the server recomputes from the 4 criteria.
     expect(fb.overall).not.toBe(9);
     expect(fb.overall).toBe(Math.floor(((b4.task + b4.coherence + b4.lexical + b4.grammar) / 4) * 2 + 0.5) / 2);
     expect(fb.result.word_count).toBe(130);
@@ -100,23 +96,19 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
 
     const mistakes = await listWsMistakes(ca);
     const sva = mistakes.items.find((m) => m.type === "Subject–verb agreement")!;
-    // 3 subject–verb issues in one essay → +1.
     expect(sva.count).toBe(1);
     expect((await listWsMistakes(cb)).items).toHaveLength(0);
-    // Search, filter and paging come from the shared list; the summary counts stay overall.
     expect((await listWsMistakes(ca, { q: "zzzz" })).items).toHaveLength(0);
     expect((await listWsMistakes(ca, { q: "subject" })).items.map((m) => m.type)).toContain("Subject–verb agreement");
     expect((await listWsMistakes(ca, { q: "zzzz" })).types).toBe(mistakes.types);
     expect((await listWsMistakes(ca, { size: "2" })).items).toHaveLength(Math.min(2, mistakes.types));
     await expect(writingResult(cb, attemptId)).rejects.toThrow();
 
-    // Second graded essay with the same type → 2.
     const again = await startWriting(ca, { testId: test.id, tasks: [2] });
     await submitWriting(ca, again.attemptId, { texts: { 2: `${text} Extra.` }, elapsedSeconds: 900 });
     await refreshWriting(ca, again.attemptId);
     expect((await listWsMistakes(ca)).items.find((m) => m.type === "Subject–verb agreement")!.count).toBe(2);
 
-    // Rewrite card: fix all → +10 once; reveal on another card → no XP.
     const { cards, canCheck } = await rewriteCards(ca, fb.id);
     expect(canCheck).toBe(true);
     const sentence = cards.filter((c) => c.kind === "sentence");
@@ -168,7 +160,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     expect(files?.map((f) => f.name)).toEqual(["0.webm"]);
     expect(await xpOf(a.id, "speaking_submit")).toBe(20);
 
-    // A retake of the same test and parts pays no XP a second time.
     const retake = await startSpeaking(ca, { testId: test.id, parts: [1] });
     expect(retake.attemptId).not.toBe(attemptId);
     expect((await finishSpeaking(ca, retake.attemptId)).xp).toBe(0);
@@ -184,7 +175,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
       expect(saved.status).toBe("waiting_whisper");
       await finishSpeaking(ca, attemptId);
       expect((await refreshSpeaking(ca, attemptId)).state).toBe("waiting_whisper");
-      // Speech to text comes back → the waiting answer is transcribed and graded.
       setTranscriber(fixtureTranscriber);
       expect((await refreshSpeaking(ca, attemptId)).state).toBe("done");
 
@@ -209,7 +199,6 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
   it("a piece answered from the AI cache is still shown as grading until the next refresh stores its feedback", async () => {
     const test = (await listWriting(cb, "academic")).tests.find((t) => t.name === "Writing Test 1")!;
     const text = `${ESSAY} ${words(130 - ESSAY.split(/\s+/).length)}`;
-    // Same text as the earlier test → the grade is cached, so the job is already "done" when it is queued.
     const { attemptId } = await startWriting(cb, { testId: test.id, tasks: [2] });
     await submitWriting(cb, attemptId, { texts: { 2: text }, elapsedSeconds: 900 });
     const before = await writingResult(cb, attemptId);

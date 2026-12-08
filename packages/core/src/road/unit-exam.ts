@@ -1,9 +1,7 @@
-// Q35: "Thi vượt chặng". Pure part: builds the question set from pools and grades the picks. No database, no clock.
 import { shuffleOptions } from "../study/word-entry";
 
 export const EXAM_QUESTIONS = 20;
 export const EXAM_MINUTES = 10;
-/** Share of right answers that passes the unit. */
 export const EXAM_PASS_RATIO = 0.8;
 export const examPassScore = (total: number) => Math.ceil(total * EXAM_PASS_RATIO - 1e-9);
 const MAX_GRAMMAR = 8;
@@ -12,19 +10,15 @@ const OPTIONS = 4;
 export type ExamQuestion = {
   id: string;
   kind: "vocab" | "grammar";
-  /** Vocab: the English word (the screen words the question). Grammar: the exercise sentence. */
   prompt: string;
   options: string[];
-  /** Index of the right option. */
   answer: number;
-  /** Vietnamese note shown after answering (grammar only). */
   explanation: string | null;
 };
 
 export type VocabEntry = { id: string; lemma: string; meaning: string };
 export type GrammarEntry = { id: string; prompt: string; options: string[]; answer: number; explanation: string | null };
 
-/** Small seeded generator (mulberry32) so tests can fix the draw; the service seeds it from the clock. */
 export function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -45,10 +39,6 @@ function draw<T>(items: readonly T[], count: number, rand: () => number): T[] {
   return pool.slice(0, count);
 }
 
-/**
- * Up to 8 grammar questions, the rest word meanings (4 options: the meaning and 3 others from the same pool), shuffled.
- * Returns fewer than `EXAM_QUESTIONS` only when the pools are too small.
- */
 export function buildExam(vocab: readonly VocabEntry[], grammar: readonly GrammarEntry[], rand: () => number): ExamQuestion[] {
   const usable = vocab.filter((w) => w.meaning.trim() && w.lemma.trim());
   const meanings = [...new Set(usable.map((w) => w.meaning.trim()))];
@@ -67,7 +57,6 @@ export function buildExam(vocab: readonly VocabEntry[], grammar: readonly Gramma
 
 export type ExamGrade = { score: number; total: number; percent: number; passed: boolean; passScore: number; wrong: { vocab: number; grammar: number } };
 
-/** `picks[i]` = chosen option of question i (null or a bad index = no answer = wrong). */
 export function gradeExam(questions: readonly Pick<ExamQuestion, "kind" | "answer">[], picks: readonly (number | null)[]): ExamGrade {
   const wrong = { vocab: 0, grammar: 0 };
   let score = 0;

@@ -51,12 +51,10 @@ export async function listGroups(ctx: UserContext): Promise<GroupList> {
   };
 }
 
-// ---- Paged lists (L1 groups, L2 roots): search + filters + page, docs/specs/design/lists.md ----
 
 const CEFR_RANK: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
 const byLevel = (a: { cefr: string }, b: { cefr: string }) => (CEFR_RANK[a.cefr] ?? 9) - (CEFR_RANK[b.cefr] ?? 9);
 
-/** Groups of one page: by level then course order; search matches the titles and the words inside the group. */
 export async function listGroupPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<GroupCard>> {
   const { rows, groups } = await readCards(ctx);
   const wordIds = new Map(rows.map((g) => [g.slug, g.word_ids]));
@@ -95,14 +93,12 @@ export const ROOT_LIST: ListSpec<RootCard> = {
   values: { status: ["new", "doing", "done"] },
 };
 
-/** Roots that have at least one written group, by level then A–Z. */
 export async function listRootPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<RootCard>> {
   const { roots } = await readCards(ctx);
   const written = roots.filter((r) => r.groupsTotal > 0).sort((a, b) => byLevel(a, b) || a.form.localeCompare(b.form) || (a.slug < b.slug ? -1 : 1));
   return listOf(written, raw, ROOT_LIST);
 }
 
-/** Slug of the next group to learn (null when none is written or all are done). Used by the road link. */
 export async function nextGroupSlug(ctx: UserContext): Promise<string | null> {
   const [rows, progress] = await Promise.all([readGroupRows(), readProgress(ctx)]);
   return nextGroupOf(rows, new Set(progress.keys()))?.slug ?? null;

@@ -14,7 +14,6 @@ export type WeekCard = { week: number; startDay: string; milestone: number; targ
 export type PlanView = {
   today: TodayPlan;
   selectedDay: string;
-  /** Tasks of the selected day when it is not today. */
   dayItems: PlanItemView[];
   week: PlanDay[];
   weekIndex: number;
@@ -34,9 +33,7 @@ export type PlanView = {
   milestoneProgress: number;
   feasibility: Feasibility;
   weeks: WeekCard[];
-  /** Number of times the current milestone was extended (2+ → suggest more minutes / lower target / later exam). */
   extensions: number;
-  /** The route ends after the exam date. */
   pastExam: boolean;
 };
 

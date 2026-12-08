@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { contentDb, hasContentDb } from "../content/client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
@@ -98,7 +97,6 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     const id = withNumber?.id ?? list[0].id;
     const texts = (withNumber?.sentences as { text: string; vi: string }[]).map((s) => s.text);
     const lesson = await getDictation(ca, id, "full");
-    // C1: no sentence text or translation reaches the browser before a check.
     const sent = JSON.stringify(lesson.sentences);
     expect(sent).not.toMatch(/"(text|vi|words)"/);
     expect(lesson.sentences.every((s) => s.pieces.every((p) => p.shown === null))).toBe(true);
@@ -119,7 +117,6 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     await expect(checkDictationSentence(cb, attemptId, { index, answers })).rejects.toThrow();
     await expect(dictationHint(cb, attemptId, { index, box: 0 })).rejects.toThrow();
 
-    // "Show sentence" gives the text and makes that sentence worth 0 XP.
     const other = index === 0 ? 1 : 0;
     expect((await revealDictationSentence(ca, attemptId, other)).text).toBe(texts[other]);
     const revealed = await checkDictationSentence(ca, attemptId, { index: other, answers: dictationWords(texts[other]) });
@@ -127,7 +124,6 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     expect(revealed.xp).toBe(0);
     expect(revealed.firstScore?.hints).toBe(0);
 
-    // Peeking in one run, then redoing the lesson the same day pays nothing for the seen sentences.
     const { id: second } = await startDictation(ca, id, "full");
     expect((await checkDictationSentence(ca, second, { index, answers })).xp).toBe(0);
     const fresh = [...texts.keys()].find((n) => n !== index && n !== other)!;
@@ -140,7 +136,6 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     const { id: first } = await startDictation(cb, row.id, "full");
     await dictationHint(cb, first, { index: 0, box: 0 });
     await dictationHint(cb, first, { index: 0, box: 1 });
-    // Restarting deletes the unfinished run; its two hints must not disappear with it.
     const { id: second } = await startDictation(cb, row.id, "full");
     const res = await checkDictationSentence(cb, second, { index: 0, answers: words });
     expect(res.marks.every(Boolean)).toBe(true);

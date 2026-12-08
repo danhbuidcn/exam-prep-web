@@ -10,12 +10,10 @@ export type DayItemView = {
   minutes: number;
   required: boolean;
   done: boolean;
-  /** Where "Bắt đầu" goes; filled by the service. */
   href: string | null;
 };
 export type DayDot = "done" | "now" | "later" | "skipped";
 export type TodayPlan = {
-  /** `ROAD_TOTAL_DAYS + 1` when the road is finished (no items then). */
   day: number;
   total: number;
   finished: boolean;
@@ -25,18 +23,13 @@ export type TodayPlan = {
   goal: string | null;
   items: DayItemView[];
   minutes: number;
-  /** Index of the first item not done, -1 when all are. */
   next: number;
-  /** Steps finished today reach the pace minimum: "Đã đạt hôm nay". */
   reached: boolean;
-  /** Pace, target of the day and standing against the plan (Q35). */
   pace: PaceStatus;
   allDone: boolean;
-  /** `check` for check days, `review` for days made only of review. */
   tag: "check" | "review" | null;
   startDay: number;
   streak: number;
-  /** The 7 days of the week the current day sits in (day 1–7, 8–14, …). */
   week: { day: number; dot: DayDot }[];
 };
 
@@ -51,7 +44,6 @@ export function dotOf(day: number, current: number, startDay: number, reached: b
   return "later";
 }
 
-/** Local day each day of the road was finished on (the day its last item was done), for days whose required items are done. */
 export function finishedDays(doneOn: DoneOn, startDay: number): Map<number, string> {
   const out = new Map<number, string>();
   for (let day = Math.max(1, startDay); day <= ROAD_TOTAL_DAYS; day++) {
@@ -63,10 +55,8 @@ export function finishedDays(doneOn: DoneOn, startDay: number): Map<number, stri
   return out;
 }
 
-/** First local day with any finished work: study day 1. */
 export const firstWorkDay = (doneOn: DoneOn): string | null => [...doneOn.values()].sort()[0] ?? null;
 
-/** Pace, standing against the plan and the days that keep the streak (finished at least the pace minimum of steps), all from one pass over the progress. */
 export function paceOf(input: { pace: RoadPace; startDay: number; doneOn: DoneOn; today: string }) {
   const finished = finishedDays(input.doneOn, input.startDay);
   const first = firstWorkDay(input.doneOn);
@@ -101,7 +91,6 @@ export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: stri
   };
 }
 
-/** The one "today" the whole app shows (Today, Overview, top bar, notifications): the unfinished work of the current step. */
 export type TodayTasks = { step: number; done: number; total: number; left: number; minutesLeft: number; next: { title: string; href: string | null } | null };
 
 export function todayTasks(plan: Pick<TodayPlan, "day" | "items">): TodayTasks {

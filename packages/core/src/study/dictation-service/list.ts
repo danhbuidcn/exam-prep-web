@@ -28,16 +28,11 @@ export const DICTATION_LIST: ListSpec<Awaited<ReturnType<typeof listDictation>>[
   filters: { level: (it) => it.cefr, topic: (it) => it.topic },
 };
 
-/** Lessons of one page (L9): by level, then title. */
 export async function listDictationPage(ctx: UserContext, raw: Record<string, string | undefined>) {
   const rows = (await listDictation(ctx)).sort((a, b) => (a.cefr ?? "").localeCompare(b.cefr ?? "") || a.title.localeCompare(b.title, "en", { numeric: true }) || (a.id < b.id ? -1 : 1));
   return listOf(rows, raw, DICTATION_LIST);
 }
 
-/**
- * The lesson for one mode. Per sentence only the audio URL and the pieces to draw are sent: boxes carry
- * their length, never their word; texts and translations come with the check (C1).
- */
 export async function getDictation(ctx: UserContext, id: string, mode: DictationMode) {
   const it = await item(id);
   const open = check<AttemptRow[]>(

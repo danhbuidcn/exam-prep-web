@@ -4,7 +4,6 @@ import type { UserContext } from "../user-context";
 
 type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Update"];
 
-// The profile is stored in 4 tables; callers see one flat object.
 const SETTINGS = ["locale", "theme", "timezone", "reminder_time", "send_audio_to_ai"] as const;
 const IELTS = [
   "target_overall", "target_l", "target_r", "target_w", "target_s",
@@ -43,7 +42,6 @@ export async function updateProfile(ctx: UserContext, patch: ProfileUpdate): Pro
   const profile = pick(parsed, ["display_name", "program", "onboarded_at"] as const);
   const settings = pick(parsed, SETTINGS);
   const ielts = pick(parsed, IELTS);
-  // The survey (it also marks the user onboarded) picks the first unit of the road from the band the learner reports.
   if ("onboarded_at" in parsed && "current_band" in parsed) ielts.road_start_unit = startUnitFromSurvey(parsed.current_band as number | null);
   if ("ielts_module" in parsed) ielts.module = parsed.ielts_module;
   const toeic: Record<string, unknown> = {};

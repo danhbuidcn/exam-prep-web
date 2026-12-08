@@ -1,6 +1,3 @@
-// S4 AI jobs: grade_writing, grade_speaking (queued), rewrite_check (asked right away).
-// Schemas are lenient on input shape (the model drifts) and strict on what the screens need.
-// Bump PROMPT_VERSION when a prompt or schema changes: it is part of the cache key.
 import { z } from "zod";
 import { registerHandler, type JobHandler } from "../ai/jobs";
 
@@ -88,7 +85,6 @@ export const rewriteResultSchema = z.object({
 });
 export type RewriteResult = z.infer<typeof rewriteResultSchema>;
 
-// ---- Inputs ----
 
 export type GradeWritingInput = {
   promptVersion: number;
@@ -96,7 +92,6 @@ export type GradeWritingInput = {
   variant: "academic" | "general";
   type: string;
   prompt: string;
-  /** Chart or image described in words (the model never gets images). */
   visual: string | null;
   minWords: number;
   wordCount: number;
@@ -125,7 +120,6 @@ export type RewriteInput = {
   lang: "vi" | "en";
 };
 
-// Short summaries of the public IELTS band descriptors (own wording), used as the marking guide.
 const WRITING_GUIDE = `Marking guide (IELTS Writing band descriptors, summarised):
 - Task Achievement / Response: band 9 fully addresses every part with a fully developed position (Task 2) or a clear overview and well-selected key features (Task 1); band 7 covers all parts, clear position or overview, main ideas extended but may over-generalise; band 6 addresses all parts though some more fully than others, relevant position but conclusions may be unclear or repetitive; band 5 addresses the task only partly, ideas limited or not developed; band 4 responds minimally or tangentially. Under-length pieces lose marks here.
 - Coherence & Cohesion: band 9 cohesion attracts no attention, skilful paragraphing; band 7 logical progression, a clear central topic per paragraph, range of linkers with some over/under-use; band 6 coherent overall, linkers used but mechanical or faulty, paragraphing not always logical; band 5 some organisation but lacks progression, limited or overused linkers, paragraphing inadequate.
@@ -189,6 +183,5 @@ export const rewriteCheck: JobHandler<RewriteInput, RewriteResult> = {
   }),
 };
 
-// Queued kinds must be known to runPending (it fails jobs of unknown kinds).
 registerHandler(gradeWriting);
 registerHandler(gradeSpeaking);

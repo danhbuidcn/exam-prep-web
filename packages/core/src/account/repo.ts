@@ -6,7 +6,6 @@ import type { UserContext } from "../user-context";
 export type ConsentState = { granted: boolean; policy_version: string; created_at: string } | null;
 export type Consents = Record<ConsentKind, ConsentState>;
 
-/** Current state per kind = the newest row; null when the user never answered. */
 export async function readConsents({ db, userId }: UserContext): Promise<Consents> {
   const { data, error } = await db
     .from("consents")
@@ -22,7 +21,6 @@ export async function readConsents({ db, userId }: UserContext): Promise<Consent
   return out;
 }
 
-/** Adds a consent row (never edits old ones). A voice answer is mirrored to user_settings for fast reads. */
 export async function addConsent(
   { db, userId }: UserContext,
   kind: ConsentKind,
@@ -37,18 +35,15 @@ export async function addConsent(
   }
 }
 
-/** AI grading calls used today against the user's daily limit. */
 export async function readAiUsage({ userId }: UserContext): Promise<{ used: number; limit: number }> {
   return getStore().getUserQuota(userId, todayInTimezone());
 }
 
 const AUDIO_BUCKET = "speaking-audio";
 
-/** Removes the user's voice files, then the auth user; every user table cascades from it. */
 export async function deleteAccount({ userId }: UserContext): Promise<void> {
   const admin = adminDb();
   const bucket = admin.storage.from(AUDIO_BUCKET);
-  // Files live at <user_id>/<attempt_id>/<n>.webm. The bucket arrives in S4; a missing bucket means no files.
   const { data: attempts, error: listError } = await bucket.list(userId);
   if (!listError && attempts?.length) {
     const paths: string[] = [];

@@ -57,7 +57,7 @@ describe("localDay / dayNumber", () => {
     expect(localDay(new Date("2026-10-31T20:00:00Z"), VN)).toBe("2026-11-01");
   });
   it("counts days across a DST change as one apiece", () => {
-    const tz = "America/New_York"; // DST ends 2026-11-01
+    const tz = "America/New_York";
     const a = localDay(new Date("2026-10-31T12:00:00Z"), tz);
     const b = localDay(new Date("2026-11-01T12:00:00Z"), tz);
     expect(dayNumber(b) - dayNumber(a)).toBe(1);

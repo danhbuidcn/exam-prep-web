@@ -20,11 +20,8 @@ export type PlanProfile = {
   planStartDate: string | null;
   milestoneExt: number[];
   onboardedAt: string | null;
-  /** First unit of the learning road, set once the learner's level is known (F11). */
   roadStartUnit: number | null;
-  /** First day of the 0 → 7.0 road (Q11), set once the survey band is known. */
   roadStartDay: number | null;
-  /** Months the learner wants to finish the road in: 12, 9 or 6 (Q35). */
   roadPace: number;
 };
 
@@ -61,7 +58,6 @@ export const SKILL_CODE: Record<string, SkillCode> = { reading: "r", listening: 
 
 export type GradedPoint = { skill: SkillCode; band: number; at: string; attemptId: string; mode: string };
 
-/** Graded Reading / Listening bands (full tests and exam sections), newest first, placement checks excluded. */
 export async function readGradedBands({ db }: UserContext, since?: string): Promise<GradedPoint[]> {
   let query = db
     .from("attempts")
@@ -78,7 +74,6 @@ export async function readGradedBands({ db }: UserContext, since?: string): Prom
 
 export type PlacementResult = { reading: number | null; listening: number | null; overall: number | null; at: string };
 
-/** Newest placement-check band of each skill. */
 export async function readPlacement({ db }: UserContext): Promise<PlacementResult | null> {
   const list = rows(
     await db.from("attempts").select("skill, band, submitted_at").eq("mode", "diagnostic").eq("status", "submitted").order("submitted_at", { ascending: false }).limit(10),

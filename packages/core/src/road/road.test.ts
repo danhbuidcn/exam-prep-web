@@ -54,7 +54,6 @@ describe("curriculum", () => {
     for (const step of retryStepsOf(2, 3, { skills: ["w", "s"], words: true })) for (const item of step.items) keys.push(item.key);
     keys.push(milestoneItemKey(4));
     expect(new Set(keys).size).toBe(keys.length);
-    // Same pattern as the check on road_item_progress.item_key.
     for (const key of keys) expect(key).toMatch(/^(diag|u[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2}|m[1-4]c1|m[1-4]r[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2})$/);
   });
 
@@ -125,7 +124,6 @@ describe("tiered content (F11 Nội dung theo tầng)", () => {
     expect(items.map((i) => i.key)).toEqual(["u1s2i1", "u1s2i2", "u1s2i3", "u1s2i4"]);
     expect(items.map((i) => i.kind)).toEqual(["vocab_review", "vocab_new", "dictation", "grammar"]);
     expect(items.map((i) => i.planned)).toEqual(["vocab_review", "listening_graded", "dictation", "pronunciation"]);
-    // Once the screen is there the kind shows as planned, with the same key.
     const later = buildItems(1, 2, [["vocab_review", 10], ["listening_graded", 20]], [...ROAD_ENABLED_KINDS, "listening_graded"]);
     expect(later[1]).toMatchObject({ key: "u1s2i2", kind: "listening_graded", skill: "l" });
   });
@@ -220,7 +218,6 @@ describe("milestone check (F11 Kiểm tra mốc)", () => {
     const retry = progress.segments.find((s) => s.segment.key === "m1r1")!.steps.map((s) => s.step);
     expect(retry.map((s) => s.type)).toEqual([...Array(8).fill("learn"), "review", "check"]);
     expect(retry[9].items.map((i) => i.kind)).toEqual(["vocab_review", "milestone_check"]);
-    // Works on what was missing: new words in every learning step, Writing practice.
     for (const step of retry.slice(0, 8)) expect(step.items.map((i) => i.kind)).toContain("vocab_new");
     expect(retry.flatMap((s) => s.items.map((i) => i.kind))).toContain("writing_paragraph");
     for (const step of retry) for (const item of step.items) expect(ROAD_ENABLED_KINDS).toContain(item.kind);
@@ -246,9 +243,7 @@ describe("milestone check (F11 Kiểm tra mốc)", () => {
     expect(fail).toMatchObject({ target: 5, floor: 4.5, wordsNeeded: 2500, overallOk: true, lowSkills: ["w"], wordsMissing: 80, passed: false, focus: { skills: ["w"], words: true } });
     const pass = evaluateMilestone(1, 7, { overall: 5.5, bands: { ...bands, w: 4.5 }, words: 2560 });
     expect(pass).toMatchObject({ passed: true, focus: { skills: [], words: false } });
-    // Only the overall is short: the two weakest skills.
     expect(evaluateMilestone(1, 7, { overall: 4.5, bands: { r: 4.5, l: 5, w: 4.5, s: 4.5 }, words: 3000 }).focus.skills).toHaveLength(2);
-    // A personal target below the milestone band caps it.
     expect(evaluateMilestone(2, 5.5, { overall: 5.5, bands: { r: 5, l: 5, w: 5, s: 5 }, words: 4000 })).toMatchObject({ target: 5.5, passed: true });
   });
 });

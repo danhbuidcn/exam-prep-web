@@ -1,21 +1,15 @@
-// F11 Kiểm tra mốc: the trophy step, the 3 conditions, and the retry unit ("Chặng Ôn luyện") a failed check inserts.
-// Pure functions, no database.
 import { SKILL_CODES, type SkillCode } from "../plan/band";
 import { MILESTONE_BANDS, MILESTONE_UNITS, STEPS_PER_UNIT, buildItems, type ItemTemplate, type StepDef } from "./curriculum";
 
-/** Words learned (FSRS Review cards) needed at each milestone (F11 table; the middle ones interpolated). */
 export const MILESTONE_WORDS = [2500, 4000, 5000, 6000] as const;
-/** Minutes of the exam-mode test the check is graded on. */
 export const MILESTONE_MINUTES = 165;
 
 export const milestoneItemKey = (m: number) => `m${m}c1`;
 export const retrySegmentKey = (m: number, r: number) => `m${m}r${r}`;
 export const retryItemKey = (m: number, r: number, step: number, item: number) => `m${m}r${r}s${step}i${item}`;
 
-/** What a retry unit works on: the skills under the floor (or the weakest when only the overall is short), and words. */
 export type RetryFocus = { skills: SkillCode[]; words: boolean };
 
-/** The trophy: an 11th step after the last unit of milestone `m`, one item (the check). */
 export function milestoneStep(m: number): StepDef {
   const unit = MILESTONE_UNITS[m - 1];
   return {
@@ -30,7 +24,6 @@ export function milestoneStep(m: number): StepDef {
   };
 }
 
-/** Practice of a weak skill: foundation (milestone 1) stays below IELTS question types, later milestones practise them. */
 const SKILL_PRACTICE: Record<SkillCode, (m: number) => readonly ItemTemplate[]> = {
   l: (m) => (m === 1 ? [["listening_graded", 25], ["dictation", 15]] : [["listening", 30], ["dictation", 15]]),
   r: (m) => (m === 1 ? [["reading_graded", 30]] : [["reading", 30]]),
@@ -57,7 +50,6 @@ function retryTemplate(m: number, focus: RetryFocus, index: number): ItemTemplat
   return items;
 }
 
-/** Steps of retry unit `r` of milestone `m`: 8 practice steps, a review, and the check again in step 10. */
 export function retryStepsOf(m: number, r: number, focus: RetryFocus): StepDef[] {
   const unit = MILESTONE_UNITS[m - 1];
   return Array.from({ length: STEPS_PER_UNIT }, (_, i) => {
@@ -78,21 +70,17 @@ export function retryStepsOf(m: number, r: number, focus: RetryFocus): StepDef[]
 export type MilestoneValues = { overall: number; bands: Record<SkillCode, number>; words: number };
 export type MilestoneEvaluation = {
   target: number;
-  /** Lowest band each skill may have: target − 0.5. */
   floor: number;
   wordsNeeded: number;
   overallOk: boolean;
   lowSkills: SkillCode[];
   wordsMissing: number;
   passed: boolean;
-  /** What a retry unit works on when the check is not passed (empty when passed). */
   focus: RetryFocus;
 };
 
-/** Band a milestone asks for: its default band, never above the learner's own target. */
 export const milestoneTarget = (m: number, targetOverall: number) => Math.min(MILESTONE_BANDS[m - 1], targetOverall);
 
-/** The 3 conditions: overall ≥ target · each skill ≥ target − 0.5 · words learned ≥ the milestone's count. */
 export function evaluateMilestone(m: number, targetOverall: number, values: MilestoneValues): MilestoneEvaluation {
   const target = milestoneTarget(m, targetOverall);
   const floor = target - 0.5;
@@ -101,7 +89,6 @@ export function evaluateMilestone(m: number, targetOverall: number, values: Mile
   const lowSkills = SKILL_CODES.filter((s) => values.bands[s] < floor);
   const wordsMissing = Math.max(0, wordsNeeded - values.words);
   const passed = overallOk && !lowSkills.length && !wordsMissing;
-  // Only the overall is short: work on the two weakest skills.
   const weakest = [...SKILL_CODES].sort((a, b) => values.bands[a] - values.bands[b]).slice(0, 2);
   const skills = passed ? [] : lowSkills.length ? lowSkills : overallOk ? [] : weakest;
   return { target, floor, wordsNeeded, overallOk, lowSkills, wordsMissing, passed, focus: { skills, words: !passed && wordsMissing > 0 } };

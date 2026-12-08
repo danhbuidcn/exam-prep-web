@@ -5,7 +5,6 @@ import { check } from "../../db/check";
 import { resolveMyWords, saveWord, updateMeaning } from "./my-words";
 import { LibraryWord, WORD_COLUMNS, WordKind, WordRow, WordSource, toLibraryWord } from "./repo";
 
-/** Library rows whose lemma matches the text (case-insensitive). */
 export async function lookupLibrary(text: string): Promise<LibraryWord[]> {
   const q = text.trim().toLowerCase().replace(/[%,()*]/g, "");
   if (!q) return [];
@@ -21,7 +20,6 @@ export interface PreviewRow extends ParsedWord {
   libraryMeaningVi: string | null;
 }
 
-/** Splits a list into: in the library · not in the library · already saved (skipped). */
 export async function previewWords(ctx: UserContext, raw: string, format: "list" | "file"): Promise<PreviewRow[]> {
   const parsed = format === "file" ? parseWordFile(raw) : parseWordList(raw);
   const mine = await resolveMyWords(ctx);
@@ -49,7 +47,6 @@ export async function previewWords(ctx: UserContext, raw: string, format: "list"
     });
 }
 
-/** Saves the preview rows that are not saved yet. Returns how many were added. */
 export async function importWords(ctx: UserContext, raw: string, format: "list" | "file"): Promise<number> {
   const rows = (await previewWords(ctx, raw, format)).filter((r) => r.group !== "saved");
   const source: WordSource = format === "file" ? "import" : "manual";
@@ -58,7 +55,6 @@ export async function importWords(ctx: UserContext, raw: string, format: "list" 
       ? { user_id: ctx.userId, kind: "word", content_ref: r.contentRef, custom_text: null, custom_meaning_vi: r.meaning && r.meaning !== r.libraryMeaningVi ? r.meaning.trim() : null, source }
       : { user_id: ctx.userId, kind: "word", content_ref: null, custom_text: r.text.trim(), custom_meaning_vi: r.meaning?.trim() || null, source },
   );
-  // One insert per 200 rows. A parallel request may have saved some of them first → fall back to saving one by one.
   const { error } = await insertChunks(ctx, records);
   if (error) {
     for (const r of rows) {

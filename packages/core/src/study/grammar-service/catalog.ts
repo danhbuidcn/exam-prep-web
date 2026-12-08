@@ -34,7 +34,6 @@ export async function pageAll<T>(table: string, columns: string, order: string):
   }
 }
 
-/** Whole grammar catalogue (small: ~60 lessons, ~1,500 exercises), cached 10 minutes. */
 export async function grammarCatalog(): Promise<Catalog> {
   if (cache && Date.now() - cache.loadedAt < TTL) return cache;
   const [tiers, topics, lessons, exercises] = await Promise.all([
@@ -51,7 +50,6 @@ export function clearGrammarCache() {
   cache = null;
 }
 
-/** Lessons in study order: tier → topic → lesson. */
 export function orderedLessons(c: Catalog): Lesson[] {
   const tierOrder = new Map(c.tiers.map((t) => [t.id, t.sort_order]));
   const topicOf = new Map(c.topics.map((t) => [t.id, t]));
@@ -81,7 +79,6 @@ export async function latestCheck(ctx: UserContext, finishedOnly = false): Promi
   return check<CheckRow[]>(await q as never)[0] ?? null;
 }
 
-/** lessonId → correct in the latest finished gap check (missing = not checked). */
 export function checkResults(c: Catalog, row: CheckRow | null): Map<string, boolean> {
   const out = new Map<string, boolean>();
   if (!row) return out;

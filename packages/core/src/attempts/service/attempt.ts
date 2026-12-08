@@ -44,13 +44,11 @@ export type SubmitResult = {
   xp: number;
 };
 
-/** Full-test time limit in minutes: Listening 30 + 2 to check answers, Reading 60. */
 export const LIMIT_MINUTES: Record<Skill, number> = { listening: 32, reading: 60 };
 export const PEEK_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export const notFound = () => new NotFoundError("Attempt not found");
 
-/** Newest non-archived version of a test. */
 export async function latestVersion(testId: string): Promise<number> {
   const { data, error } = await contentDb()
     .from("tests")
@@ -65,7 +63,6 @@ export async function latestVersion(testId: string): Promise<number> {
   return data.version as number;
 }
 
-/** Starts an attempt, or returns the unfinished one for the same test and mode. */
 export async function startAttempt(
   { db, userId }: UserContext,
   input: { testId: string; mode: AttemptMode; parts?: number[]; feedback?: "instant" | "end" },
@@ -113,7 +110,6 @@ export async function getAttempt({ db }: UserContext, id: string): Promise<Attem
   return data as unknown as AttemptRow;
 }
 
-/** Saves answers when the learner leaves the page. Does nothing to a submitted attempt. */
 export async function saveProgress({ db }: UserContext, id: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<void> {
   const { data, error } = await db
     .from("attempts")
@@ -125,14 +121,12 @@ export async function saveProgress({ db }: UserContext, id: string, answers: Att
   if (!data?.length) throw notFound();
 }
 
-/** Deletes an unfinished attempt ("redo from scratch"). */
 export async function discardAttempt({ db }: UserContext, id: string): Promise<void> {
   const { data, error } = await db.from("attempts").delete().eq("id", id).eq("status", "in_progress").select("id");
   if (error) throw error;
   if (!data?.length) throw notFound();
 }
 
-/** Seen the answers of this test in the last 24 hours? Any other submitted attempt of it counts. */
 export async function hasSeenAnswers({ db }: UserContext, testId: string, exceptId: string): Promise<boolean> {
   const since = new Date(Date.now() - PEEK_WINDOW_MS).toISOString();
   const { count, error } = await db

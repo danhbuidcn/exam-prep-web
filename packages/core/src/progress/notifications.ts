@@ -1,5 +1,3 @@
-// F9: notifications. Today's reminders are built from live data each time (they change during the day);
-// finished work comes from `xp_events`; badges and other server notes are rows of `notifications`.
 import { readProfile } from "../profile/repo";
 import { readTodayTasks } from "../road/days-service";
 import type { UserContext } from "../user-context";
@@ -9,17 +7,12 @@ import { dayNumber, localDay } from "./streak";
 export type NotificationKind = "plan_left" | "srs_due" | "streak" | "done" | "badge" | "note";
 
 export type NotificationItem = {
-  /** Stable key: the row id for stored notes, `kind:day` for today's reminders. */
   key: string;
   kind: NotificationKind;
-  /** Values for the UI text (the server sends keys, not words). */
   params: Record<string, string | number>;
-  /** Local day it belongs to. */
   day: string;
-  /** 0 = today, 1 = yesterday, 2 = earlier. */
   group: 0 | 1 | 2;
   unread: boolean;
-  /** Read state is kept in the database; otherwise (today's reminders) on the device. */
   stored: boolean;
   href: string;
 };
@@ -29,7 +22,6 @@ export type NotificationsView = { today: string; items: NotificationItem[] };
 export type NotificationsInput = {
   today: string;
   timezone: string;
-  /** Unfinished items of the current road step (Today), or null when it cannot be read. */
   stepLeft: { count: number; minutes: number; step: number } | null;
   due: number;
   streak: number;
@@ -40,7 +32,6 @@ export type NotificationsInput = {
 
 const RECENT_DONE = 4;
 
-/** Where a finished XP event leads back to. */
 const DONE_HREF: Record<string, string> = {
   vocab_session: "/ielts/vocab",
   grammar_correct: "/ielts/grammar",
@@ -60,7 +51,6 @@ const groupOf = (today: string, day: string): 0 | 1 | 2 => {
   return gap <= 0 ? 0 : gap === 1 ? 1 : 2;
 };
 
-/** Pure: today's reminders first, then finished work and stored notes, newest first inside each day group. */
 export function buildNotifications(input: NotificationsInput): NotificationsView {
   const { today } = input;
   const reminders: NotificationItem[] = [];
@@ -92,7 +82,6 @@ async function countDue({ db }: UserContext): Promise<number> {
   return count ?? 0;
 }
 
-/** What is left of today's step (same source as the Today screen); a failed read only hides this reminder. */
 async function stepLeft(ctx: UserContext): Promise<NotificationsInput["stepLeft"]> {
   try {
     const tasks = await readTodayTasks(ctx);
@@ -127,7 +116,6 @@ export async function readNotifications(ctx: UserContext): Promise<Notifications
   });
 }
 
-/** "Mark all as read" for stored notes (today's reminders are marked on the device). */
 export async function markNotificationsRead({ db, userId }: UserContext): Promise<void> {
   const { error } = await db.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", userId).is("read_at", null);
   if (error) throw error;

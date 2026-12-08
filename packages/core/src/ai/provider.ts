@@ -18,14 +18,12 @@ export interface AiProvider {
     system: string;
     prompt: string;
     schema: z.ZodType<T>;
-    /** Job kind; real providers ignore it, the demo provider answers by it. */
     kind?: string;
   }): Promise<T>;
   chat(req: { system: string; messages: { role: "user" | "model"; text: string }[] }): AsyncIterable<string>;
 }
 
 export function getProvider(): AiProvider | null {
-  // Deterministic answers for e2e runs and local work. A production build also needs ALLOW_FAKE_AI=1 (e2e only).
   if (process.env.AI_PROVIDER === "fake" && (process.env.NODE_ENV !== "production" || process.env.ALLOW_FAKE_AI === "1")) return new DemoProvider();
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;

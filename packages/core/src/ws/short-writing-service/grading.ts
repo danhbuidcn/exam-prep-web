@@ -42,7 +42,6 @@ Judge grammar and word choice, whether the task is answered, and use of the targ
 };
 registerHandler(gradeShortWriting);
 
-/** Drops fixes whose wrong words are not in the sentence (the model drifts), and sentences with no text. */
 export function finalizeShort(result: ShortResult): ShortResult {
   return {
     ...result,

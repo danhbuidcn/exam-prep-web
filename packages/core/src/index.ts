@@ -56,7 +56,6 @@ export { feedbackSamples } from "./ws/samples";
 export { clearPromptCache, flattenQuestions } from "./ws/prompts-repo";
 export type { Chart, ChartSeries, FlatQuestion, Toolkit, WritingPrompt } from "./ws/prompts-repo";
 export type { SpeakingResult, WritingResult } from "./ws/ai-handlers";
-// ---- S5: placement check, plan, dashboard, stats ----
 export * from "./plan/band";
 export * from "./plan/adaptive";
 export { MASTERY_TYPES, PASSES_TO_MASTER, firstRoundBand, masteryOf as planMasteryOf } from "./plan/mastery";
@@ -71,7 +70,6 @@ export type { StatsRange, StatsView } from "./plan/stats-service";
 export { daysToExamOf, readDashboardHeader, readResume } from "./plan/dashboard-service";
 export type { DashboardHeader, ResumeCard } from "./plan/dashboard-service";
 export type { Milestone } from "./plan/milestones";
-// ---- F11: learning road ----
 export { readRoad, readRoadUnit, markRoadItemDone, skipDiagnostic, startUnitFor } from "./road/service";
 export { startUnitFromSurvey } from "./road/curriculum";
 export type { RoadDoneResult, RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit, RoadView, StepRef } from "./road/service";
@@ -93,12 +91,10 @@ export type { MilestoneCheckRecord, MilestoneView } from "./road/milestone-servi
 export { MILESTONE_WORDS as ROAD_MILESTONE_WORDS } from "./road/milestone";
 export type { RetryFocus } from "./road/milestone";
 export { UNITS as ROAD_UNITS, STEPS_PER_UNIT as ROAD_STEPS_PER_UNIT, MILESTONE_UNITS as ROAD_MILESTONE_UNITS, UNIT_TOPICS as ROAD_TOPICS, tierOfUnit as roadTierOfUnit } from "./road/curriculum";
-// ---- S6: Shadowing, Lessons, Tutor, Samples ----
 export * from "./s6/shadowing";
 export * from "./s6/lessons";
 export * from "./s6/tutor";
 export * from "./s6/samples";
-// ---- F8: pronunciation path ----
 export * from "./pronunciation/grade";
 export * from "./pronunciation/path";
 export * from "./pronunciation/sounds";

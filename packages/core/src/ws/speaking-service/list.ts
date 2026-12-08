@@ -5,7 +5,6 @@ import { speakingTests } from "../prompts-repo";
 
 export type SpeakingListItem = { name: string; part1: string[]; part2: string | null; part3: string | null };
 
-/** L14: by test number, 12 per page; search the test name and its topics; one topic filter over the P1, P2 and P3 topics (`p1_food`, `p2_event`, `p3_opinion`). */
 export const SPEAKING_LIST: ListSpec<SpeakingListItem> = {
   mode: "page",
   size: 12,

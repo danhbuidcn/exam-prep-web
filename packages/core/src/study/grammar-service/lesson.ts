@@ -32,7 +32,6 @@ export function findLesson(c: Catalog, topicSlug: string, lessonSlug: string): L
   return lesson;
 }
 
-/** Lesson text (both languages), progress, explanation language, and the next lesson in order. */
 export async function grammarLesson(ctx: UserContext, topicSlug: string, lessonSlug: string) {
   const c = await grammarCatalog();
   const lesson = findLesson(c, topicSlug, lessonSlug);
@@ -60,7 +59,6 @@ export async function setExplainLang(ctx: UserContext, lang: "vi" | "en") {
   check(await ctx.db.from("user_settings").update({ grammar_explain_lang: lang }).eq("user_id", ctx.userId));
 }
 
-/** Practice questions. Answers and explanations only for questions already answered (or `reveal` after finishing). */
 export async function grammarExercises(ctx: UserContext, lessonId: string) {
   const c = await grammarCatalog();
   const p = (await myProgress(ctx)).get(lessonId);
@@ -98,11 +96,6 @@ export async function grade(ctx: UserContext, e: ExerciseRow, answer: string, al
   return { verdict: "wrong" } as const;
 }
 
-/**
- * One practice answer (lesson, set, or "mistakes" mode).
- * Correct → +10 XP the first time this question is ever correct. Wrong → saved in mistakes.
- * `retry`: second try after a spelling slip; a slip again counts as wrong.
- */
 export async function answerGrammar(
   ctx: UserContext,
   input: { lessonId: string; exerciseId: string; answer: string; alreadyCorrect?: boolean; retry?: boolean; fromMistakes?: boolean },
@@ -150,7 +143,6 @@ export async function answerGrammar(
   return { verdict: g.verdict, ...base, xp };
 }
 
-/** "Làm lại": clears the answers of a lesson (XP already earned stays). */
 export async function resetGrammarLesson(ctx: UserContext, lessonId: string) {
   check(await ctx.db.from("grammar_progress").delete().eq("lesson_ref", lessonId));
 }

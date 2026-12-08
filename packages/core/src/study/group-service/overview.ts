@@ -8,7 +8,6 @@ import type { VocabOverview } from "./types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Counts for the "Ôn tập" tab and the right column of "Nhóm từ". `timezone` decides what "today" means. */
 export async function vocabOverview(ctx: UserContext, timezone: string, now = new Date()): Promise<VocabOverview> {
   const cards = await pageAll<{ user_word_id: string; direction: "recognition" | "production"; due: string; state: string; scheduled_days: number }>((a, b) =>
     ctx.db.from("srs_cards").select("user_word_id, direction, due, state, scheduled_days").order("id").range(a, b) as never,

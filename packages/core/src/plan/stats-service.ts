@@ -1,4 +1,3 @@
-// F10: progress over time. Placement checks are left out of every block. No AI.
 import { readHistory, type HistoryItem } from "../attempts/service";
 import { dailyGoalXp } from "../progress/daily-goal";
 import { localDay } from "../progress/streak";
@@ -20,7 +19,6 @@ export const HEATMAP_WEEKS = 12;
 
 export type VocabStats = {
   saved: number;
-  /** Share of reviews not rated "Again", in the range; null without reviews. */
   remembered: number | null;
   reviews: number;
   due: number;
@@ -31,10 +29,6 @@ export type VocabStats = {
 
 export type WsSummary = Record<"writing" | "speaking", { count: number; average: number | null }>;
 
-/**
- * Blocks read independently: one that fails to load is null and shows its own error (mockup "khối lỗi"),
- * the others still render.
- */
 export type StatsView = {
   range: StatsRange;
   today: string;
@@ -49,7 +43,6 @@ export type StatsView = {
   recent: { total: number; items: HistoryItem[] } | null;
 };
 
-/** Value of a block's read, or null when it failed (logged; the block shows an error). */
 async function orNull<T>(read: Promise<T>): Promise<T | null> {
   try {
     return await read;
@@ -59,7 +52,6 @@ async function orNull<T>(read: Promise<T>): Promise<T | null> {
   }
 }
 
-/** Graded Writing tasks and Speaking attempts in the range: count and average band. */
 export function wsSummaryOf(rows: { skill: string; overall: number | string | null }[]): WsSummary {
   const of = (skill: "writing" | "speaking") => {
     const bands = rows.filter((r) => r.skill === skill && r.overall != null).map((r) => Number(r.overall));
@@ -74,7 +66,6 @@ async function wsSummary({ db }: UserContext, since: string | null): Promise<WsS
   return wsSummaryOf(check(await query) as { skill: string; overall: number | null }[]);
 }
 
-/** XP per local day from the first bucket on. */
 async function xpByDay({ db }: UserContext, fromDay: string, timezone: string): Promise<Map<string, number>> {
   const since = new Date(Date.parse(`${fromDay}T00:00:00Z`) - 86_400_000).toISOString();
   const rows = check(await db.from("xp_events").select("amount, created_at").gte("created_at", since).limit(20000)) as { amount: number; created_at: string }[];
@@ -89,7 +80,6 @@ async function xpByDay({ db }: UserContext, fromDay: string, timezone: string): 
 export const activityCount = (a: DayActivity | undefined) =>
   a ? a.vocabSessions + a.newWords + a.grammar + a.grammarChecks + a.dictations + a.attempts.length + a.exams : 0;
 
-/** Heat level of a day: 0 · 1–2 · 3–5 · ≥ 6 activities. */
 export const heatLevel = (count: number) => (count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : 3);
 
 
@@ -134,7 +124,6 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
   const sinceDay = days == null ? null : addDays(today, -(days - 1));
   const since = sinceDay ? `${sinceDay}T00:00:00Z` : null;
   const heatStart = addDays(mondayOf(today), -(HEATMAP_WEEKS - 1) * 7);
-  // The heat map always shows 12 weeks, whatever the range; "All" counts active days of the last year.
   const rangeStart = sinceDay ?? addDays(today, -365);
   const activityFrom = rangeStart < heatStart ? rangeStart : heatStart;
 
@@ -172,7 +161,6 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
     ws,
     xp: xpDays ? xpSeries(range, today, dailyGoalXp(profile.minutesPerDay), xpDays) : null,
     vocab,
-    // No graded Writing / Speaking yet (S4): every type starts at 0/2.
     mastery: [
       masteryOf("wt2", bands.w.band, profile.targets.w, []),
       masteryOf(t1, bands.w.band, profile.targets.w, []),

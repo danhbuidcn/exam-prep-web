@@ -1,5 +1,3 @@
-// Splits a grammar lesson (the "## A. …" text) into small cards: 1 idea per card, a tap question after each idea, a 3-point recap.
-// Pure data, no UI words: the screen adds its own labels. The same lesson text feeds the full page and the cards.
 export type Card =
   | { kind: "intro"; title: string; goal: string; cards: number; minutes: number }
   | { kind: "teach"; title: string; say: string; example: string | null; head: string[]; rows: string[][] }
@@ -11,7 +9,6 @@ export type Card =
 
 export type CardLesson = { name: string; focus: string; content: string };
 
-/** Minutes a learner needs per card (reading + the tap). A lesson stays at or under 10. */
 const MINUTES: Record<Card["kind"], number> = { intro: 0, teach: 1.25, mistake: 0.75, check: 0.5, tip: 0.5, recap: 0.5, explain: 1 };
 export const MAX_LESSON_CARD_MINUTES = 10;
 export const cardMinutes = (cards: Card[]) => Math.ceil(cards.reduce((n, c) => n + MINUTES[c.kind], 0));
@@ -19,7 +16,6 @@ export const cardMinutes = (cards: Card[]) => Math.ceil(cards.reduce((n, c) => n
 const cells = (line: string) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 const strip = (s: string) => s.replace(/\*\*|`/g, "").trim();
-/** First sentence(s) up to ~160 characters, so a card reads in a few seconds. */
 const shorten = (s: string) => {
   const parts = s.split(/(?<=[.!?])\s+/);
   let out = parts[0];
@@ -27,7 +23,6 @@ const shorten = (s: string) => {
   return out;
 };
 
-/** The wrong/right pair of a section, first as written, then swapped so the right one is not always first. */
 function checkOf(wrong: string, right: string, why: string, index: number): Card {
   const rightFirst = index % 2 === 0;
   return { kind: "check", options: rightFirst ? [right, wrong] : [wrong, right], answer: rightFirst ? 0 : 1, why };

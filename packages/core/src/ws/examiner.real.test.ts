@@ -1,4 +1,3 @@
-// Opt-in check against the real Gemini API (costs one free call): REAL_AI=1 GEMINI_API_KEY=… GEMINI_MODEL_LIGHT=… npx vitest run examiner.real
 import { describe, expect, it } from "vitest";
 import { memoryStore, setStore } from "../ai/store";
 import { gradeExamAnswerNow } from "./examiner";

@@ -17,7 +17,6 @@ function mcqOf(raw: RawMcq | null | undefined, seed: number): Mcq | null {
 
 type RawContrast = { word?: string; label?: string; note_vi?: string; example_en?: string | null };
 
-/** Old groups have a list `[{ word, note_vi, example_en }]`, v2 groups `{ title_vi, rows }`. */
 export function normalizeContrast(raw: unknown): GroupContrast | null {
   if (!raw) return null;
   const rows: RawContrast[] = Array.isArray(raw) ? raw : ((raw as { rows?: RawContrast[] }).rows ?? []);
@@ -28,7 +27,6 @@ export function normalizeContrast(raw: unknown): GroupContrast | null {
   };
 }
 
-/** Everything the browser needs to run one group session. Exercises come with shuffled options. */
 export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDetail> {
   const row = check<Record<string, unknown> | null>(
     await contentDb().from("word_groups").select("*").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
@@ -62,7 +60,6 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
     write: ex?.write?.prompt_vi ? { promptVi: ex.write.prompt_vi } : null,
   };
 
-  // Match: word ↔ English definition (first sense), definitions in a fixed shuffled order.
   const defs = words.map((w) => firstSense(w.entry)?.definition_en ?? "");
   const order = shuffleOptions(defs.map((_, i) => String(i)), 0, seed + 9).options.map(Number);
   const match = { words: words.map((w) => w.lemma), definitions: order.map((i) => defs[i]), match: words.map((_, i) => order.indexOf(i)) };

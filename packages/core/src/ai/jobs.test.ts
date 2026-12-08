@@ -38,13 +38,13 @@ describe("runPending", () => {
     process.env.AI_DAILY_LIMIT = "1";
     const a = await enqueue("grade", { text: "a" }, "u1");
     const b = await enqueue("grade", { text: "b" }, "u1");
-    const now = new Date("2026-10-31T10:00:00Z"); // 17:00 VN
+    const now = new Date("2026-10-31T10:00:00Z");
     const r = await runPending({ provider: new FakeProvider({ band: 6 }), now });
     expect(r).toEqual({ ran: 1, skipped: "quota" });
     expect(store.jobs.get(a.jobId)?.status).toBe("done");
     const jb = store.jobs.get(b.jobId)!;
     expect(jb.status).toBe("pending");
-    expect(jb.next_run_at).toBe("2026-10-31T17:00:00.000Z"); // 00:00 Nov 1 VN
+    expect(jb.next_run_at).toBe("2026-10-31T17:00:00.000Z");
   });
 
   it("per-user limit defers only that user's extra job", async () => {

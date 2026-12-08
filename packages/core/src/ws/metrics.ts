@@ -1,5 +1,3 @@
-// Speech numbers measured on our side, never by AI: speed, pauses, fillers, linkers, confidence.
-
 export type TimedWord = { w: string; start: number; end: number; p?: number };
 
 export type SpeechMetrics = {
@@ -44,12 +42,10 @@ export function speechMetrics(words: TimedWord[]): SpeechMetrics {
   return { wordCount: real.length, wpm, pauses, fillers, linkers, confidence };
 }
 
-/** Speaking speed zone on the 60–200 bar. */
 export function speedZone(wpm: number): "slow" | "ideal" | "fast" {
   return wpm < 120 ? "slow" : wpm > 150 ? "fast" : "ideal";
 }
 
-/** Words with evenly spread timings, for a transcript that came without them. */
 export function spreadWords(text: string, durationSec: number, p = 0.9): TimedWord[] {
   const list = text.split(/\s+/).filter(Boolean);
   const step = list.length ? Math.max(durationSec, 0.1) / list.length : 0;

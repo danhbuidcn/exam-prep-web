@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { wsSummaryOf } from "./stats-service";
 import { xpSeries } from "./xp-buckets";
 
-// 2026-11-25 is a Wednesday.
 const today = "2026-11-25";
 const days = new Map([
   ["2026-11-23", 20],

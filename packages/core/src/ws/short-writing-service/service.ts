@@ -18,7 +18,6 @@ export type ShortWritingView = {
   mode: ShortMode;
   unit: number;
   variant: number;
-  /** Grammar of the unit (`road.grammar.<slug>`) and theme (`road.topic.<slug>`). */
   grammar: string;
   topic: string;
   text: string;
@@ -61,7 +60,6 @@ export async function view(ctx: UserContext, row: Row): Promise<ShortWritingView
   };
 }
 
-/** Opens the draft of a unit (resumes the open one, else a new one on the next prompt variant). `fresh`: always a new one. */
 export async function openShortWriting(ctx: UserContext, unit: number, opts: { fresh?: boolean } = {}): Promise<ShortWritingView> {
   if (!SHORT_PROMPTS[unit]) throw new NotFoundError("No short writing in this unit");
   const rows = check<Pick<Row, "id" | "status">[]>(
@@ -87,7 +85,6 @@ export async function saveShortWritingDraft(ctx: UserContext, id: string, input:
   return { savedAt };
 }
 
-/** Submit: one grade_short_writing job (one AI call). Saved even when today's AI quota is used up. */
 export async function submitShortWriting(ctx: UserContext, id: string, input: { text: string }): Promise<ShortWritingView> {
   const row = await readRow(ctx, id);
   if (row.status !== "draft") throw new ConflictError("Already submitted");
@@ -114,7 +111,6 @@ export async function submitShortWriting(ctx: UserContext, id: string, input: { 
   return refreshShortWriting(ctx, id);
 }
 
-/** Stores the result once the job is done (idempotent). */
 export async function materialize(ctx: UserContext, row: Row): Promise<void> {
   if (row.status !== "grading" || !row.ai_job_id) return;
   const job = (await readJobs([row.ai_job_id])).get(row.ai_job_id);
@@ -125,7 +121,6 @@ export async function materialize(ctx: UserContext, row: Row): Promise<void> {
       const result = finalizeShort(shortResultSchema.parse(job.result));
       patch = { status: "graded", score: result.score, result };
     } catch {
-      // Unusable result: shown as a failed grading with "Chấm lại".
     }
   }
   check(await ctx.db.from("short_writing_attempts").update(patch).eq("id", row.id).eq("status", "grading"));
@@ -135,7 +130,6 @@ export async function shortWritingResult(ctx: UserContext, id: string): Promise<
   return view(ctx, await readRow(ctx, id));
 }
 
-/** Called by the screen while grading: runs due jobs, then stores the result. */
 export async function refreshShortWriting(ctx: UserContext, id: string): Promise<ShortWritingView> {
   const row = await readRow(ctx, id);
   if (row.status === "grading") {
@@ -145,7 +139,6 @@ export async function refreshShortWriting(ctx: UserContext, id: string): Promise
   return shortWritingResult(ctx, id);
 }
 
-/** "Chấm lại" after a failed grading. */
 export async function regradeShortWriting(ctx: UserContext, id: string): Promise<ShortWritingView> {
   const row = await readRow(ctx, id);
   if (!row.ai_job_id || (row.status !== "failed" && row.status !== "grading")) throw new ConflictError("Nothing to regrade");

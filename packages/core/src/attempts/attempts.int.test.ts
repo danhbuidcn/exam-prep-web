@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers, TestBody } from "@exam-prep/shared";
 import { hasContentDb } from "../content/client";

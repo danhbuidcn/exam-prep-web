@@ -1,7 +1,6 @@
 import type { z } from "zod";
 import type { AiProvider } from "./provider";
 
-/** Test provider: returns a fixed value or calls a function (which may throw). */
 export class FakeProvider implements AiProvider {
   name = "fake";
   calls = 0;

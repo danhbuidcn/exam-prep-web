@@ -40,7 +40,6 @@ export async function speakingForTaking(ctx: UserContext, attemptId: string) {
   };
 }
 
-/** Speech to text + numbers for one stored answer. No transcriber → waiting_whisper (the answer stays saved). */
 export async function transcribeAnswer(row: { part: number; answer_index: number; duration_ms: number | null; audio_path: string | null }, audio?: Uint8Array, mimeType = "audio/webm") {
   const transcriber = getTranscriber();
   if (!transcriber) return { status: "waiting_whisper" as const };
@@ -60,10 +59,6 @@ export async function transcribeAnswer(row: { part: number; answer_index: number
   }
 }
 
-/**
- * One answer. `silent` (measured in the browser) → stored as silent, no speech to text.
- * Audio goes to the private bucket (server key, after the attempt is checked to be the user's).
- */
 export async function saveAnswer(
   ctx: UserContext,
   attemptId: string,
@@ -98,7 +93,6 @@ export async function skipAnswer(ctx: UserContext, attemptId: string, index: num
   return { index, status: "skipped" as const };
 }
 
-/** Grades the whole sitting once every answer is processed; answers still waiting for speech to text hold it back. */
 export async function enqueueIfReady(ctx: UserContext, attempt: AttemptRow, answers: AnswerRow[]): Promise<string | null> {
   if (attempt.ai_job_id) return attempt.ai_job_id;
   if (answers.some((a) => a.status === "waiting_whisper" || a.status === "recorded")) return null;
@@ -118,7 +112,6 @@ export async function enqueueIfReady(ctx: UserContext, attempt: AttemptRow, answ
   return jobId;
 }
 
-/** Speech to text only (F6 "Nói lại cả câu"): nothing is stored. */
 export async function transcribeOnce(audio: Uint8Array, mimeType: string, durationMs: number) {
   const transcriber = getTranscriber();
   if (!transcriber) return { status: "unavailable" as const };

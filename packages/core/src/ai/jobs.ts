@@ -36,12 +36,10 @@ export async function enqueue<I>(kind: string, input: I, userId: string): Promis
   return { jobId: job.id };
 }
 
-/** Local calendar day (YYYY-MM-DD) in the default timezone. */
 function localDay(now: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: DEFAULT_TIMEZONE }).format(now);
 }
 
-/** Next local midnight in the default timezone, as a UTC instant. */
 function nextLocalMidnight(now: Date): Date {
   const [y, m, d] = localDay(now).split("-").map(Number);
   const asUtc = Date.UTC(y, m - 1, d + 1);
@@ -73,7 +71,6 @@ export async function runPending(
     try {
       const quota = skipped ? "global" : await quotaStatus(day, job.user_id);
       if (quota !== "ok") {
-        // Only the app-wide cap stops the whole run; a user's own cap defers just their jobs.
         if (quota === "global") skipped = "quota";
         await store.updateJob(job.id, defer());
         continue;
@@ -100,7 +97,6 @@ export async function runPending(
           await fail(job, e instanceof AiError ? e.code : "network", now);
         }
       } catch {
-        // Store unavailable: the job stays 'running' and is reclaimed once its claim goes stale.
       }
     }
   }
@@ -124,10 +120,6 @@ async function fail(job: JobRow, error: string, now: Date): Promise<void> {
 
 export type AskResult<O> = { status: "done"; result: O } | { status: "unavailable" | "quota" | "timeout" | "failed" };
 
-/**
- * Calls AI right away for a learner waiting on screen (S3: grammar check, word lookup, sentence check).
- * Same cache, quota and usage counting as queued jobs. Gives up after `timeoutMs` (spec: 10 s).
- */
 export async function askNow<I, O>(
   handler: JobHandler<I, O>,
   input: I,
@@ -160,7 +152,6 @@ export async function askNow<I, O>(
   }
 }
 
-/** True when an AI key is configured (screens hide AI buttons otherwise). */
 export function aiAvailable(): boolean {
   return getProvider() !== null;
 }

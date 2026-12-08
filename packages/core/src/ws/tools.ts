@@ -1,5 +1,3 @@
-// S6 F6 tools (Writing Task 2): grade a pasted essay and write a sample answer, both asked right away.
-// Nothing is stored: same AI cache, daily quota and usage counting as `askNow`.
 import { z } from "zod";
 import { askNow, registerHandler, type AskResult, type JobHandler } from "../ai/jobs";
 import type { UserContext } from "../user-context";
@@ -10,9 +8,7 @@ import { countWords, splitSentences, WRITING_FLOOR } from "./text";
 
 export const SAMPLE_BANDS = [7, 8, 9] as const;
 export type SampleBand = (typeof SAMPLE_BANDS)[number];
-/** The prompt must say something; the AI is not asked to guess one. */
 export const SAMPLE_PROMPT_MIN_CHARS = 10;
-// Grading a full essay takes longer than the 10 s of short checks.
 const TOOL_TIMEOUT_MS = 90_000;
 
 const text = z.string().trim();
@@ -40,7 +36,6 @@ registerHandler(sampleWriting);
 export type GradePastedInput = { prompt: string; text: string };
 export type GradedPaste = Pick<WritingResult, "bands" | "criteria_comments" | "strengths" | "improvement" | "issues"> & { wordCount: number };
 
-/** Task 2 grading of an essay pasted in; the prompt is optional. Below the Task 2 floor nothing is asked. */
 export async function gradePastedWriting(ctx: UserContext, input: GradePastedInput): Promise<AskResult<GradedPaste> | { status: "too_short"; wordCount: number }> {
   const wordCount = countWords(input.text);
   if (wordCount < WRITING_FLOOR[2]) return { status: "too_short", wordCount };

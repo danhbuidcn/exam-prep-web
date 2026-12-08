@@ -1,5 +1,3 @@
-// F2: placement check for Reading + Listening. The browser keeps the answers; the server picks each
-// testlet and grades them, so the answer keys never leave the server.
 import type { AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { getTestById, listTests } from "../content/tests-repo";
 import { gradeAttempt } from "../scoring/grade-test";
@@ -12,13 +10,11 @@ export type PlacementSkill = "reading" | "listening";
 export type Testlet = { ref: string; skill: PlacementSkill; level: Level };
 export type DoneTestlet = { ref: string; answers: AttemptAnswers };
 
-/** Parts map to levels: Reading passage 1/2/3 = easy/medium/hard; Listening section 1 = easy, 2–3 = medium, 4 = hard. */
 export function levelOfPart(skill: PlacementSkill, partNumber: number): Level {
   if (skill === "reading") return partNumber <= 1 ? "easy" : partNumber === 2 ? "medium" : "hard";
   return partNumber <= 1 ? "easy" : partNumber >= 4 ? "hard" : "medium";
 }
 
-/** Reading testlet = one question group with its passage; Listening testlet = one section (the audio is per section). */
 export async function placementPool(skill: PlacementSkill, module: "academic" | "general"): Promise<Testlet[]> {
   const tests = await listTests({ program: "ielts", skill, ...(skill === "reading" ? { module } : {}) });
   const out: Testlet[] = [];
@@ -36,7 +32,6 @@ export async function placementPool(skill: PlacementSkill, module: "academic" | 
 
 const SECRET_FIELDS = ["answers", "explanation", "evidenceSpan", "paraphrasePairs", "keywords"] as const;
 
-/** The section of a testlet, limited to its question group(s). `reveal` keeps the answer keys (server only). */
 async function testletSection(ref: string, reveal: boolean): Promise<{ skill: PlacementSkill; section: TestSection }> {
   const [testId, version, part, groupId] = ref.split(":");
   const test = /^[0-9a-f-]{36}$/i.test(testId ?? "") && Number(version) > 0 ? await getTestById(testId, Number(version)) : null;
@@ -63,7 +58,6 @@ async function previousRefs({ db }: UserContext): Promise<Set<string>> {
     try {
       for (const t of (JSON.parse(row.notes ?? "{}").testlets ?? []) as { ref: string }[]) refs.add(t.ref);
     } catch {
-      // Old or hand-edited notes: ignore.
     }
   }
   return refs;
@@ -74,7 +68,6 @@ export type NextTestlet =
   | { status: "finished" }
   | { status: "empty" };
 
-/** The next testlet of `skill`: the level follows the shares correct so far; unused, not seen last time if possible. */
 export async function nextTestlet(ctx: UserContext, skill: PlacementSkill, done: DoneTestlet[]): Promise<NextTestlet> {
   if (done.length >= TESTLETS_PER_SKILL) return { status: "finished" };
   const profile = await readPlanProfile(ctx);
@@ -98,7 +91,6 @@ export async function nextTestlet(ctx: UserContext, skill: PlacementSkill, done:
 export type PlacementSkillResult = { band: number; testlets: { ref: string; level: Level; share: number; band: number }[] } | null;
 export type PlacementOutcome = { reading: PlacementSkillResult; listening: PlacementSkillResult; overall: number | null };
 
-/** Grades every testlet, saves one attempt per skill (`mode = 'diagnostic'`, no XP, not in the error log). */
 export async function finishPlacement(ctx: UserContext, input: Record<PlacementSkill, DoneTestlet[]>): Promise<PlacementOutcome> {
   const outcome: PlacementOutcome = { reading: null, listening: null, overall: null };
   const now = new Date().toISOString();

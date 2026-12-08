@@ -1,6 +1,3 @@
-// Splits a tutor answer from its trailing <meta>{"actions":[…],"suggest":["…","…"]}</meta> block.
-
-/** Page codes an action card may open. `mock-tests` may carry `?skill=<skill>`. */
 export const TUTOR_ACTION_PAGES = [
   "mock-tests",
   "grammar",
@@ -23,15 +20,11 @@ const OPEN = "<meta>";
 const CLOSE = "</meta>";
 
 export type TutorReply = {
-  /** The answer with the meta block removed. */
   text: string;
-  /** Allowed action codes only, at most 2. */
   actions: string[];
-  /** Follow-up questions, at most 2. */
   suggest: string[];
 };
 
-/** `page` or `page?skill=x`; anything else is refused. */
 export function isAllowedAction(code: unknown): code is string {
   if (typeof code !== "string") return false;
   const [page, query, ...rest] = code.split("?");
@@ -41,7 +34,6 @@ export function isAllowedAction(code: unknown): code is string {
   return page === "mock-tests" && skill !== undefined && MOCK_SKILLS.includes(skill);
 }
 
-/** Length of the longest suffix of `s` that is a proper prefix of `<meta>` (a tag still arriving while streaming). */
 function partialOpenLength(s: string): number {
   for (let n = Math.min(OPEN.length - 1, s.length); n > 0; n--) if (OPEN.startsWith(s.slice(-n))) return n;
   return 0;
@@ -66,10 +58,6 @@ function readMeta(json: string): Pick<TutorReply, "actions" | "suggest"> {
   }
 }
 
-/**
- * Works on a full answer and on a partial one while it streams: the meta block (or the start of it)
- * never shows in `text`. A broken or unfinished block is dropped and the answer still shows.
- */
 export function parseTutorReply(raw: string): TutorReply {
   const open = raw.indexOf(OPEN);
   if (open < 0) return { text: raw.slice(0, raw.length - partialOpenLength(raw)).trimEnd(), actions: [], suggest: [] };

@@ -50,13 +50,11 @@ export const PHRASAL_LIST: ListSpec<PhrasalItem> = {
 
 export const byText = <T,>(key: (item: T) => string) => (a: T, b: T) => key(a).localeCompare(key(b));
 
-/** Collocations of one page: by topic, then A–Z. */
 export async function listCollocationPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<CollocationItem>> {
   const rows = (await listCollocations(ctx)).sort((a, b) => a.topic.localeCompare(b.topic) || a.phrase.localeCompare(b.phrase) || (a.id < b.id ? -1 : 1));
   return listOf(rows, raw, COLLOCATION_LIST);
 }
 
-/** Phrasal verbs of one page: A–Z. */
 export async function listPhrasalPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<PhrasalItem>> {
   const rows = (await listPhrasalVerbs(ctx)).sort(byText((p) => p.phrase));
   return listOf(rows, raw, PHRASAL_LIST);

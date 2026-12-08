@@ -1,4 +1,3 @@
-// Writing Task 2 lessons. Teaching text is Vietnamese with English examples.
 import type { Lesson } from "./types";
 
 export const W2_LESSONS: Lesson[] = [

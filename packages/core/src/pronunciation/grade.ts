@@ -1,11 +1,6 @@
-// F8: grading of the 13 exercise types, on the server. The browser gets items without their answers
-// (`itemForLearner`), sends what the learner picked, and gets the full item back after the check.
-// Item format: docs/specs/architecture/content.md#lộ-trình-phát-âm-f8 (rules in content/scripts/pronunciation-format.mjs).
-
 export const PRON_ITEM_TYPES = ["count", "group", "silent", "hear-ipa", "ipa-word", "word-ipa", "pair", "sort", "context", "spell", "stress", "weak", "say"] as const;
 export type PronItemType = (typeof PRON_ITEM_TYPES)[number];
 
-/** One exercise item exactly as written in the unit file (answers included). */
 export type PronItem = {
   type: PronItemType;
   why: string;
@@ -15,7 +10,6 @@ export type PronItem = {
   ipa?: string;
   prompt?: string;
   reveal?: string;
-  /** Plain options, or [word, transcription] pairs for `pair`. */
   options?: (string | [string, string])[];
   answer?: string | number;
   typed?: boolean;
@@ -30,10 +24,8 @@ export type PronItem = {
   count?: boolean;
 };
 
-/** What the learner sends for one item. `say` items go through the recording endpoint (or `{ skip: true }`). */
 export type PronAnswer = string | number | number[] | string[] | { skip: true };
 
-/** An item as the learner sees it before answering: no answer, no transcription that gives it away. */
 export type PronItemView = {
   type: PronItemType;
   word?: string;
@@ -41,24 +33,19 @@ export type PronItemView = {
   prompt?: string;
   options?: (string | [string, string])[];
   typed?: boolean;
-  /** group: the sound whose letters the learner taps. */
   sound?: string;
   bins?: string[];
-  /** sort: the words to put into bins. */
   words?: string[];
   sentence?: [string, string, string];
   syllables?: string[];
   count?: boolean;
-  /** weak with count: the phrase as text. */
   say?: string;
 };
 
 const LISTEN_TYPES: PronItemType[] = ["hear-ipa", "pair", "context", "spell", "weak", "say"];
 
-/** True when the item's audio is part of the task (played before answering); otherwise it is only offered afterwards. */
 export const audioBeforeAnswer = (type: PronItemType) => LISTEN_TYPES.includes(type);
 
-/** The word without a "(noun)" style label: "record (danh từ)" → "record". */
 export const plainWord = (word: string) => word.replace(/\s*\(.*\)\s*$/, "");
 
 export function itemForLearner(item: PronItem): PronItemView {
@@ -93,7 +80,6 @@ export function itemForLearner(item: PronItem): PronItemView {
   }
 }
 
-/** Lower case, no punctuation except the apostrophe, single spaces: "Think." → "think", "They're" → "they're". */
 export function normalizeWords(text: string): string {
   return text
     .toLowerCase()
@@ -103,7 +89,6 @@ export function normalizeWords(text: string): string {
     .trim();
 }
 
-/** Letter positions (0-based) of part `target` in the word: through, parts th·r·ough, target 2 → [3, 4, 5, 6]. */
 export function groupLetters(item: PronItem): number[] {
   const out: number[] = [];
   let offset = 0;
@@ -116,7 +101,6 @@ export function groupLetters(item: PronItem): number[] {
 
 const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((v) => b.includes(v)) && new Set(a).size === a.length;
 
-/** True when `value` is the right answer. `say` items are graded from a transcript (`gradeSay`); a skip is always wrong. */
 export function gradeItem(item: PronItem, value: PronAnswer): boolean {
   if (typeof value === "object" && value !== null && !Array.isArray(value)) return false;
   switch (item.type) {
@@ -144,18 +128,15 @@ export function gradeItem(item: PronItem, value: PronAnswer): boolean {
   }
 }
 
-/** Words the recording may contain to pass: the word without its label, plus `accept` (homophones). */
 export function sayTargets(item: PronItem): string[] {
   return [plainWord(item.word ?? ""), ...(item.accept ?? [])].map(normalizeWords).filter(Boolean);
 }
 
-/** Whole-word check of a transcript like F3: passes when the target words appear in order ("Think." passes "think"). */
 export function gradeSay(item: PronItem, transcript: string): boolean {
   const heard = ` ${normalizeWords(transcript)} `;
   return sayTargets(item).some((target) => heard.includes(` ${target} `));
 }
 
-/** A right answer for an item, in the shape the learner sends. Used by tests and fixtures. */
 export function correctAnswer(item: PronItem): PronAnswer {
   switch (item.type) {
     case "group":
@@ -173,7 +154,6 @@ export function correctAnswer(item: PronItem): PronAnswer {
   }
 }
 
-/** A short label of the item for the mistake log and the result list: the word, the sentence or the transcription. */
 export function itemLabel(item: PronItem): string {
   if (item.word) return plainWord(item.word);
   if (item.type === "ipa-word") return String(item.answer);
@@ -184,7 +164,6 @@ export function itemLabel(item: PronItem): string {
   return item.ipa ?? item.type;
 }
 
-/** Percent of first answers right, over the counted items (a recording the server could not hear does not count). */
 export function scorePercent(correct: number, counted: number): number {
   return counted ? Math.round((100 * correct) / counted) : 100;
 }

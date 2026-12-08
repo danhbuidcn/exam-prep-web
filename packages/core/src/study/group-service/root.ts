@@ -31,7 +31,6 @@ export async function getRoot(ctx: UserContext, slug: string): Promise<RootDetai
   };
 }
 
-/** All written entries of a headword (one per part of speech) plus the group it belongs to. */
 export async function getWordPage(ctx: UserContext, lemma: string): Promise<WordPage> {
   const rows = check<WordRow[]>(
     await contentDb().from("words").select(ENTRY_COLUMNS).eq("lemma", lemma.toLowerCase()).is("archived_at", null).not("entry", "is", null).limit(6),

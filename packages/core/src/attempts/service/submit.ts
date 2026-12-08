@@ -45,7 +45,6 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
   let xp = 0;
   if (!pending) {
     const kind = `${skill}_${full ? "full" : "drill"}` as XpKind;
-    // A retake of the same test (or the same parts of it) pays nothing.
     if (await awardXpOnce(ctx, kind, testXpRef(attempt.test_ref!, full ? [] : attempt.parts))) xp = XP[kind];
   }
   return {
@@ -64,7 +63,6 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
 
 export const SECRET_FIELDS = ["answers", "explanation", "evidenceSpan", "paraphrasePairs", "keywords"] as const;
 
-/** The test as the browser gets it. Answers, explanations and evidence are removed unless `reveal` is true. */
 export async function testForTaking(testId: string, version: number, reveal: boolean): Promise<TestRow> {
   const test = await getTestById(testId, version);
   if (!test) throw new NotFoundError(`Content not found: tests ${testId}`);
@@ -83,7 +81,6 @@ export type ResultDetail = {
   parts: PartResult[];
 };
 
-/** Everything the result page needs: the attempt, the full test with answers, and the score of each question. */
 export async function readResult(ctx: UserContext, id: string): Promise<ResultDetail> {
   const attempt = await getAttempt(ctx, id);
   if (attempt.status !== "submitted") throw notFound();

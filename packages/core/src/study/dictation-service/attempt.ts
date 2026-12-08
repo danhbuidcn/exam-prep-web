@@ -14,10 +14,6 @@ export async function startDictation(ctx: UserContext, id: string, mode: Dictati
   return { id: row.id };
 }
 
-/**
- * Checks one sentence. Full mode compares every word; blanks mode only the blank words.
- * The first check sets the sentence's score and XP; re-checks only return the marks.
- */
 export async function checkDictationSentence(
   ctx: UserContext,
   attemptId: string,
@@ -34,7 +30,6 @@ export async function checkDictationSentence(
   const results = [...row.results];
   let xp = 0;
   if (!results[input.index]) {
-    // Hints are the server's count (hint / reveal calls), never the browser's.
     const hints = row.hints?.[input.index] ?? 0;
     const fresh = await firstSeenHere(ctx, row, input.index);
     xp = fresh ? dictationXp(correct, expected.length, await hintsForXp(ctx, row, input.index)) : 0;
@@ -53,7 +48,6 @@ export async function checkDictationSentence(
   return { marks, expected, correct, total: expected.length, xp, firstScore: results[input.index], done, accuracy, text: sentence.text, vi: sentence.vi };
 }
 
-/** Before a sentence is scored: counts one hint and returns the first letter of box `box`. */
 export async function dictationHint(ctx: UserContext, attemptId: string, input: { index: number; box: number }) {
   const row = await attemptRow(ctx, attemptId);
   const sentence = (await item(row.item_ref)).sentences[input.index];
@@ -64,7 +58,6 @@ export async function dictationHint(ctx: UserContext, attemptId: string, input: 
   return { letter: dictationWords(sentence.text)[position].charAt(0) };
 }
 
-/** "Show sentence" when the audio cannot play: returns the text; the sentence then scores no XP. */
 export async function revealDictationSentence(ctx: UserContext, attemptId: string, index: number) {
   const row = await attemptRow(ctx, attemptId);
   const sentence = (await item(row.item_ref)).sentences[index];
@@ -76,7 +69,6 @@ export async function revealDictationSentence(ctx: UserContext, attemptId: strin
   return { text: sentence.text };
 }
 
-/** Saves where the learner is when leaving. */
 export async function saveDictationPosition(ctx: UserContext, attemptId: string, index: number) {
   check(await ctx.db.from("dictation_attempts").update({ current_index: index }).eq("id", attemptId));
 }

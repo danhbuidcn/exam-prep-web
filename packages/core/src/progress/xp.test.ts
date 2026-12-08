@@ -31,7 +31,6 @@ describe("levelFromXp", () => {
     expect(levelFromXp(1551).level).toBe(15);
   });
   it("reports progress inside the level", () => {
-    // level 2 starts at 7 XP, level 3 at 28 XP
     expect(levelFromXp(10)).toEqual({ level: 2, current: 3, next: 21 });
   });
   it("caps at level 99", () => {

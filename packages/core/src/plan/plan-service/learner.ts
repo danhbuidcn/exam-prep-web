@@ -32,7 +32,6 @@ export type PlanItemView = {
   minutes: number;
   optional: boolean;
   done: boolean;
-  /** A required task of an earlier day this week, shown again today. */
   makeup: boolean;
   questionType: string | null;
   contentRef: string | null;
@@ -51,7 +50,6 @@ export type TodayPlan = {
   doneCount: number;
   totalCount: number;
   requiredMinutes: number;
-  /** Predicted band of each skill (the "≈Band" of a task card). */
   bands: Record<SkillCode, number>;
 };
 
@@ -79,7 +77,6 @@ export function routeOf(profile: PlanProfile, extensions = profile.milestoneExt)
   return milestonesFor({ targetOverall: profile.targetOverall, weeksToExam, extensions });
 }
 
-/** Focus skill: furthest from its target → fewer graded works → W, S, L, R. Near skill: closest to its target. */
 export function focusSkills(bands: PredictedBands, targets: Record<SkillCode, number>, graded: Record<SkillCode, number>, among: SkillCode[] = PRACTICE_SKILLS) {
   const tieOrder: SkillCode[] = ["w", "s", "l", "r"];
   const gap = (s: SkillCode) => targets[s] - bands[s].band;
@@ -93,7 +90,6 @@ export async function loadLearner(ctx: UserContext): Promise<Learner> {
   const profile = await readPlanProfile(ctx);
   const today = localDay(new Date(), profile.timezone);
   if (!profile.planStartDate) {
-    // Week 1 is the week the plan is first opened (right after the survey for new learners).
     profile.planStartDate = mondayOf(today);
     check(await ctx.db.from("ielts_profiles").update({ plan_start_date: profile.planStartDate }).eq("user_id", ctx.userId).select("user_id"));
   }

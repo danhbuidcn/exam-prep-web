@@ -15,7 +15,6 @@ export type JobRow = {
   started_at: string | null;
 };
 
-/** A 'running' job older than this is assumed orphaned (process died) and is reclaimed. */
 export const STALE_RUNNING_MS = 5 * 60_000;
 
 export type NewJob = Pick<JobRow, "user_id" | "kind" | "input" | "input_hash"> &
@@ -24,12 +23,10 @@ export type NewJob = Pick<JobRow, "user_id" | "kind" | "input" | "input_hash"> &
 export interface JobStore {
   insertJob(job: NewJob): Promise<JobRow>;
   updateJob(id: string, patch: Partial<Omit<JobRow, "id">>): Promise<void>;
-  /** Marks due pending jobs (and 'running' ones claimed over 5 minutes ago) as running and returns them. */
   claimPending(now: Date, max: number): Promise<JobRow[]>;
   getCache(hash: string): Promise<Json | null>;
   putCache(hash: string, kind: string, result: NonNullable<Json>): Promise<void>;
   getUsage(day: string): Promise<number>;
-  /** Jobs a user has finished on `day` (local day) and their daily AI limit. */
   getUserQuota(userId: string, day: string): Promise<{ used: number; limit: number }>;
   addUsage(day: string, model: string): Promise<void>;
 }
@@ -38,7 +35,6 @@ export type MemoryStore = JobStore & {
   jobs: Map<string, JobRow>;
   cache: Map<string, Json>;
   usage: Map<string, number>;
-  /** Per-user daily limits; users not listed get DEFAULT_USER_AI_LIMIT. */
   limits: Map<string, number>;
 };
 
@@ -102,7 +98,6 @@ export function memoryStore(): MemoryStore {
       usage.set(k, (usage.get(k) ?? 0) + 1);
     },
     async getUserQuota(userId) {
-      // The in-memory store only ever holds one day of jobs.
       const used = [...jobs.values()].filter((j) => j.user_id === userId && j.status === "done").length;
       return { used, limit: limits.get(userId) ?? DEFAULT_USER_AI_LIMIT };
     },
@@ -139,7 +134,6 @@ export const supabaseStore: JobStore = {
     if (error) throw error;
     const claimed: JobRow[] = [];
     for (const row of data) {
-      // Guarded update: only one runner wins each job (status and started_at must be unchanged).
       let guard = db().from("ai_jobs").update({ status: "running", started_at: iso }).eq("id", row.id).eq("status", row.status);
       guard = row.started_at === null ? guard.is("started_at", null) : guard.eq("started_at", row.started_at);
       const { data: won, error: e } = await guard.select("id");
@@ -163,7 +157,6 @@ export const supabaseStore: JobStore = {
     return data.reduce((a, r) => a + r.calls, 0);
   },
   async getUserQuota(userId, day) {
-    // Vietnam has no DST, so a fixed +07:00 offset bounds the local day.
     const start = new Date(`${day}T00:00:00+07:00`).toISOString();
     const [jobs, profile] = await Promise.all([
       db().from("ai_jobs").select("id", { count: "exact", head: true })

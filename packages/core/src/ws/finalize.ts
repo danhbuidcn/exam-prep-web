@@ -1,5 +1,3 @@
-// Server checks on a grading result before it is shown: own word count, own overall band, drop issues
-// whose quote is not in the learner's text, distribution that sums to 100.
 import type { SpeakingResult, WritingResult } from "./ai-handlers";
 import { cefrFromBand, criteriaBand, roundHalfBand } from "./text";
 
@@ -16,7 +14,6 @@ function normaliseDistribution(d: Partial<Record<string, number>>): Record<strin
   return Object.fromEntries(keys.map((k, i) => [k, scaled[i]]));
 }
 
-/** Exactly one priority item, first in the list. */
 function orderImprovement<T extends { priority: boolean }>(items: T[]): T[] {
   const first = Math.max(0, items.findIndex((x) => x.priority));
   return items.map((x, i) => ({ ...x, priority: i === first })).sort((a, b) => Number(b.priority) - Number(a.priority)).slice(0, 3);
@@ -70,7 +67,6 @@ export function finalizeSpeaking(
     .map((i, k) => ({ ...i, id: `s${k + 1}` }));
   return {
     ...raw,
-    // Audio is not sent to the model yet (S8 adds it), so pronunciation is always an estimate from the transcript.
     pronunciation_basis: "transcript",
     bands: { ...bands, overall },
     cefr: cefrFromBand(overall),
@@ -83,7 +79,6 @@ export function finalizeSpeaking(
   };
 }
 
-/** Mistake types of one graded piece, each once (2 issues of the same type in one piece count 1). */
 export function mistakeTypes<T extends { type: string; criterion: string; quote: string; fix: string }>(issues: T[]): T[] {
   const seen = new Map<string, T>();
   for (const i of issues) if (!seen.has(i.type)) seen.set(i.type, i);

@@ -1,5 +1,3 @@
-// F11 Kiểm tra mốc: `/ielts/plan/milestone/[m]` shows the 3 conditions, sends the learner to an exam-mode test,
-// grades the check once that test is done, and inserts a retry unit when it is not passed.
 import { ConflictError, NotFoundError } from "../errors";
 import type { SkillCode, Tier } from "../plan/band";
 import type { UserContext } from "../user-context";
@@ -9,7 +7,6 @@ import { roadProgress, type RoadProgress } from "./progress";
 import { CHECK_COLS, finishRoadItem, learnedWords, loadRoad, milestoneRecords, stepRef, type CheckRow, type Loaded, type RoadDoneResult, type StepRef } from "./service";
 import { check } from "../db/check";
 
-/** Where "Làm đề Chế độ thi" goes. */
 export const EXAM_HREF = "/ielts/exam";
 
 export type MilestoneCheckRecord = {
@@ -28,28 +25,16 @@ export type MilestoneCheckRecord = {
 
 export type MilestoneView = {
   m: number;
-  /** Last unit of the milestone; the next milestone starts at `unit + 1` (null after the last one). */
   unit: number;
   nextUnit: number | null;
-  /** The milestone a pass opens: its band, units and tier (null after the last one). */
   next: { m: number; band: number; firstUnit: number; lastUnit: number; tier: Tier } | null;
-  /**
-   * `locked`: the check is not open yet (units or the retry unit not finished) · `ready`: the trophy (or the check at the end of
-   * the retry unit) is the current step · `passed`.
-   */
   state: "locked" | "ready" | "passed";
-  /** Number of the next check (1 = the trophy, 2 = after the first retry unit …). */
   attempt: number;
-  /** An exam-mode test was finished since the check opened: the check can be graded. */
   examDone: boolean;
   examHref: string;
-  /** The conditions right now (shown before the check is graded). */
   live: MilestoneEvaluation & { overall: number; bands: Record<SkillCode, number>; words: number; estimated: boolean };
-  /** Latest graded check, null before the first one. */
   last: MilestoneCheckRecord | null;
-  /** Retry unit inserted by the latest failed check, still to finish. */
   retry: { r: number; focus: RetryFocus; stepsDone: number } | null;
-  /** The step holding the next check, and the key of its check item. */
   step: StepRef | null;
   checkKey: string | null;
 };
@@ -69,7 +54,6 @@ const recordOf = (row: CheckRow): MilestoneCheckRecord => ({
   at: row.created_at,
 });
 
-/** The step holding check `attempt` of milestone `m`: the trophy, or step 10 of retry unit `attempt − 1`. */
 function checkStep(progress: RoadProgress, m: number, attempt: number) {
   const segmentKey = attempt === 1 ? String(MILESTONE_UNITS[m - 1]) : retrySegmentKey(m, attempt - 1);
   const position = progress.segments.findIndex((s) => s.segment.key === segmentKey);
@@ -80,7 +64,6 @@ function checkStep(progress: RoadProgress, m: number, attempt: number) {
   return { position, index, segment, step, key: step.step.items.find((i) => i.kind === "milestone_check")!.key };
 }
 
-/** When the check step became current: the latest item of the step before it. */
 function openedAt(loaded: Loaded, progress: RoadProgress, found: NonNullable<ReturnType<typeof checkStep>>): string {
   const previous: StepDef | undefined =
     found.index > 0 ? found.segment.steps[found.index - 1].step : progress.segments[found.position - 1]?.steps.at(-1)?.step;
@@ -135,10 +118,6 @@ export async function readMilestone(ctx: UserContext, m: number): Promise<Milest
   return build(ctx, await loadRoad(ctx), milestoneNumber(m));
 }
 
-/**
- * Grades the check: needs the check step to be current and an exam-mode test finished since it opened. Saves the 3 conditions,
- * finishes the check item on the road (pass → the next unit opens; not passed → a retry unit is inserted after the milestone).
- */
 export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ view: MilestoneView; road: RoadDoneResult }> {
   const loaded = await loadRoad(ctx);
   const view = await build(ctx, loaded, milestoneNumber(m));
@@ -161,7 +140,6 @@ export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ 
     words_missing: live.wordsMissing,
   };
   const inserted = await ctx.db.from("road_milestone_checks").insert(row).select(CHECK_COLS).single();
-  // A second click while the first one was saving: the check is already graded.
   if (inserted.error && (inserted.error as { code?: string }).code === "23505") throw new ConflictError("This check is already graded");
   const checks = [...loaded.checks, check<CheckRow>(inserted as never)];
   const graded = { ...loaded, checks, options: { ...loaded.options, milestones: milestoneRecords(checks) } };

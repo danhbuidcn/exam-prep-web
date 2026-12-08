@@ -3,7 +3,6 @@ import type { UserContext } from "../../user-context";
 import { check } from "../../db/check";
 import { checkResults, grammarCatalog, latestCheck, myProgress, orderedLessons, practiceOf } from "./catalog";
 
-/** L8 topic list: by tier then course order (the order of the tiers and of the topics inside them). All topics in one page (the page groups them by tier). */
 export const GRAMMAR_TOPIC_LIST: ListSpec<{ name_en: string; name_vi: string; tier: string; skills: readonly string[] }> = {
   mode: "page",
   size: 100,
@@ -64,7 +63,6 @@ export async function grammarOverview(ctx: UserContext, raw: Record<string, stri
   };
 }
 
-/** The lesson the learning road (F11) sends to: gaps found by the gap check first, else the first open lesson in study order. */
 export async function nextGrammarLesson(ctx: UserContext): Promise<{ topicSlug: string; lessonSlug: string } | null> {
   const c = await grammarCatalog();
   const [progress, lastCheck] = await Promise.all([myProgress(ctx), latestCheck(ctx, true)]);
@@ -76,10 +74,6 @@ export async function nextGrammarLesson(ctx: UserContext): Promise<{ topicSlug: 
   return lesson && topic ? { topicSlug: topic.slug, lessonSlug: lesson.slug } : null;
 }
 
-/**
- * F11 foundation units: the first lesson not done of the first topic in `topicSlugs` that has lessons
- * (all done → its first lesson, to practise again). No such topic → null (the caller falls back).
- */
 export async function nextGrammarLessonIn(ctx: UserContext, topicSlugs: readonly string[]): Promise<{ topicSlug: string; lessonSlug: string } | null> {
   const c = await grammarCatalog();
   const lessons = orderedLessons(c);

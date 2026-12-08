@@ -14,12 +14,10 @@ export function checkQuestions(c: Catalog, tier: GrammarTier) {
   });
 }
 
-/** Tiers that have questions, from the start tier up. */
 export function tiersWithQuestions(c: Catalog) {
   return GRAMMAR_TIERS.filter((t) => checkQuestions(c, t).length > 0);
 }
 
-/** Open (unfinished) check, or a new one starting at the tier for the learner's band. */
 export async function startGrammarCheck(ctx: UserContext, opts: { restart?: boolean } = {}) {
   const c = await grammarCatalog();
   const open = await latestCheck(ctx);
@@ -55,7 +53,6 @@ export async function ownCheck(ctx: UserContext, id: string): Promise<CheckRow> 
   return row;
 }
 
-/** One answer; `choice` null = "Tôi không biết" (counts as a gap). Saved right away. Finishes when the tier fails. */
 export async function answerGrammarCheck(ctx: UserContext, id: string, exerciseRef: string, choice: number | null) {
   const c = await grammarCatalog();
   const row = await ownCheck(ctx, id);
@@ -71,7 +68,6 @@ export async function answerGrammarCheck(ctx: UserContext, id: string, exerciseR
   return checkState(c, { ...next, finished_at: finish ? new Date().toISOString() : null });
 }
 
-/** After a passed tier: go on to the next tier, or stop and see the map. */
 export async function continueGrammarCheck(ctx: UserContext, id: string, goOn: boolean) {
   const c = await grammarCatalog();
   const row = await ownCheck(ctx, id);
@@ -85,7 +81,6 @@ export async function continueGrammarCheck(ctx: UserContext, id: string, goOn: b
   return checkState(c, { ...row, finished_at: new Date().toISOString() });
 }
 
-/** The map: per topic, dots for each lesson (true / false / null = not checked), first gap. */
 export async function grammarCheckResult(ctx: UserContext, id: string) {
   const c = await grammarCatalog();
   const row = await ownCheck(ctx, id);

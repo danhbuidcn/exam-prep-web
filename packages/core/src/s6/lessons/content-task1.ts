@@ -1,4 +1,3 @@
-// Academic Task 1 and General Task 1 lessons.
 import type { Lesson } from "./types";
 
 export const TASK1_LESSONS: Lesson[] = [

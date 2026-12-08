@@ -12,7 +12,6 @@ import { getTranscriber } from "../speech";
 import { enqueueIfReady, transcribeAnswer } from "./answers";
 import { AUDIO_BUCKET, AnswerRow, AttemptRow, promptsOf, readAttempt } from "./repo";
 
-/** Last answer saved → submit: unanswered questions count as skipped, +20 XP once, grading queued. */
 export async function finishSpeaking(ctx: UserContext, attemptId: string) {
   const { attempt, answers } = await readAttempt(ctx, attemptId);
   if (attempt.status === "submitted") return { attemptId, xp: 0 };
@@ -25,7 +24,6 @@ export async function finishSpeaking(ctx: UserContext, attemptId: string) {
   check(await ctx.db.from("speaking_attempts").update({ status: "submitted", submitted_at: new Date().toISOString() }).eq("id", attemptId));
   const fresh = await readAttempt(ctx, attemptId);
   await enqueueIfReady(ctx, fresh.attempt, fresh.answers);
-  // Impromptu topics are one-offs (ref = attempt); a test retake with the same parts pays nothing.
   const ref = attempt.kind === "test" && attempt.test_ref ? testXpRef(attempt.test_ref, attempt.parts) : attemptId;
   const xp = (await awardXpOnce(ctx, "speaking_submit", ref)) ? 20 : 0;
   return { attemptId, xp };
@@ -72,7 +70,6 @@ export async function speakingResult(ctx: UserContext, attemptId: string) {
   };
 }
 
-/** Every 15 s while pending: retry speech to text for waiting answers, queue grading, run due jobs, store the result. */
 export async function refreshSpeaking(ctx: UserContext, attemptId: string) {
   let { attempt, answers } = await readAttempt(ctx, attemptId);
   if (attempt.status !== "submitted") return speakingResult(ctx, attemptId);
@@ -102,7 +99,6 @@ export async function regradeSpeaking(ctx: UserContext, attemptId: string) {
   return refreshSpeaking(ctx, attemptId);
 }
 
-/** Short-lived link to play one of the user's own answers. */
 export async function answerAudioUrl(ctx: UserContext, attemptId: string, index: number): Promise<string> {
   const row = check<{ audio_path: string | null } | null>(await ctx.db.from("speaking_submissions").select("audio_path").eq("attempt_id", attemptId).eq("answer_index", index).maybeSingle());
   if (!row?.audio_path) throw new NotFoundError("No audio");

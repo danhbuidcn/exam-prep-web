@@ -5,7 +5,6 @@ function dailyLimit(): number {
   return process.env.AI_DAILY_LIMIT && Number.isFinite(n) ? n : 80;
 }
 
-/** Which cap blocks the next call: the app-wide one, the user's own, or none. */
 export async function quotaStatus(day: string, userId: string): Promise<"ok" | "global" | "user"> {
   const store = getStore();
   if ((await store.getUsage(day)) >= dailyLimit()) return "global";

@@ -13,10 +13,6 @@ import type { GroupDoneInput, GroupSentenceResult } from "./types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/**
- * Finishing a group: its words go to "Từ của tôi" (source `group`) with 2 cards each (Recognition + Production, due tomorrow),
- * the result is saved, +25 XP once per group. Doing the group again updates the result and adds no cards or XP.
- */
 export async function completeGroup(ctx: UserContext, slug: string, input: GroupDoneInput) {
   const g = check<{ slug: string; title_en: string; word_ids: string[] } | null>(
     await contentDb().from("word_groups").select("slug, title_en, word_ids").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
@@ -35,7 +31,6 @@ export async function completeGroup(ctx: UserContext, slug: string, input: Group
   const cards = userWordIds.flatMap((userWordId) =>
     (["recognition", "production"] as const).map((direction) => ({ user_id: ctx.userId, user_word_id: userWordId, direction, ...newCardState(now), due: dueTomorrow })),
   );
-  // Existing cards keep their schedule: only missing (word, direction) pairs are created.
   check(await ctx.db.from("srs_cards").upsert(cards, { onConflict: "user_word_id,direction", ignoreDuplicates: true }));
 
   check(
@@ -56,7 +51,6 @@ export async function completeGroup(ctx: UserContext, slug: string, input: Group
   };
 }
 
-/** The sentence must use ≥ 2 words of the group; the AI then checks grammar and that the word is used right. */
 export async function checkGroupSentence(ctx: UserContext, slug: string, sentence: string): Promise<GroupSentenceResult> {
   const g = check<{ word_ids: string[] } | null>(await contentDb().from("word_groups").select("word_ids").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle());
   if (!g) throw new NotFoundError("Group not found");

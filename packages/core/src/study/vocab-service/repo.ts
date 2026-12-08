@@ -22,14 +22,11 @@ export interface LibraryWord {
   meaningVi: string | null;
   topic: string | null;
   variants: string[];
-  /** F9: the word has a dictionary-style entry (words.entry). Definition, meaning and example then come from it when the plain columns are empty. */
   hasEntry: boolean;
   collocations: string[];
-  /** Surface forms (pollute, pollutes, polluted…), only for words with an entry. */
   forms: string[];
 }
 
-/** The learner's state of one library item. */
 export interface MyState {
   userWordId: string | null;
   status: MasteryStatus;
@@ -55,7 +52,6 @@ export function toLibraryWord(r: WordRow): LibraryWord {
   };
 }
 
-/** Reads every row of a query in pages of 1000 (the API returns at most 1000 rows per request). */
 export async function pageAll<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
   const rows: T[] = [];
   for (let from = 0; ; from += 1000) {
@@ -65,7 +61,6 @@ export async function pageAll<T>(page: (from: number, to: number) => PromiseLike
   }
 }
 
-/** Content rows by id, in chunks (URL length). */
 export async function wordsByIds(ids: string[]): Promise<Map<string, LibraryWord>> {
   const out = new Map<string, LibraryWord>();
   for (let i = 0; i < ids.length; i += 150) {
@@ -98,7 +93,6 @@ export async function loadMyWords(ctx: UserContext): Promise<MyWordRow[]> {
   }
 }
 
-/** contentRef → the learner's state, for every saved library item. */
 export async function myStates(ctx: UserContext, refs?: string[]): Promise<Map<string, MyState>> {
   const out = new Map<string, MyState>();
   const rows = refs

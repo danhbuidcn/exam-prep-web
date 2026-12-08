@@ -1,4 +1,3 @@
-// Writing and Speaking prompts from the Content project. Small tables: loaded whole and cached 10 minutes.
 import { contentDb } from "../content/client";
 import { NotFoundError } from "../errors";
 
@@ -88,7 +87,6 @@ export type WritingTest = {
   task2: WritingPrompt;
 };
 
-/** Writing tests = the two prompts sharing a test_id. */
 export async function writingTests(): Promise<WritingTest[]> {
   const { writing } = await promptCatalog();
   const byTest = new Map<string, WritingPrompt[]>();
@@ -134,7 +132,6 @@ export async function speakingTest(id: string): Promise<SpeakingTest> {
 
 export type FlatQuestion = { index: number; part: 1 | 2 | 3; promptRef: string; text: string; topic: string | null; cue: { title: string; bullets: string[] } | null; intro: string | null };
 
-/** Questions of the chosen parts in speaking order; index = answer_index. */
 export function flattenQuestions(prompts: SpeakingPrompt[], parts: number[]): FlatQuestion[] {
   const out: FlatQuestion[] = [];
   for (const part of [1, 2, 3] as const) {
@@ -159,7 +156,6 @@ export function testPrompts(t: SpeakingTest): SpeakingPrompt[] {
   return [...t.part1, t.part2, t.part3];
 }
 
-/** Text the model gets for a Task 1 visual (it never sees images). */
 export function visualText(p: WritingPrompt): string | null {
   if (p.chart_text) return p.chart_text;
   if (!p.chart) return null;

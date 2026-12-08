@@ -18,7 +18,6 @@ export type FeedbackListItem = {
   status: "graded" | "grading" | "quota" | "waiting_whisper" | "failed" | "too_short" | "none";
 };
 
-/** L15: newest first, 10 per page; search the title; filter by skill. */
 export const FEEDBACK_LIST: ListSpec<FeedbackListItem> = {
   mode: "page",
   size: 10,
@@ -78,7 +77,6 @@ export async function listFeedback(ctx: UserContext, raw: Record<string, string 
   return listOf(items, raw, FEEDBACK_LIST);
 }
 
-/** L15: most repeated first, 10 per page; search the mistake type; filter by skill. */
 export const WS_MISTAKES_LIST: ListSpec<{ type: string; skill: "writing" | "speaking" }> = {
   mode: "page",
   size: 10,
@@ -86,7 +84,6 @@ export const WS_MISTAKES_LIST: ListSpec<{ type: string; skill: "writing" | "spea
   filters: { skill: (item) => item.skill },
 };
 
-/** Repeated mistakes, most frequent first. `types` and `fixes` cover all rows; `total` and `items` follow search, filter and page. */
 export async function listWsMistakes(ctx: UserContext, raw: Record<string, string | undefined> = {}) {
   const rows = check<{ id: string; skill: "writing" | "speaking"; criterion: string; type: string; count: number; last_seen_at: string; last_quote: string | null; last_fix: string | null }[]>(
     await ctx.db.from("writing_speaking_mistakes").select("id, skill, criterion, type, count, last_seen_at, last_quote, last_fix").order("count", { ascending: false }).order("last_seen_at", { ascending: false }),

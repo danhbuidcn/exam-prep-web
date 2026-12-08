@@ -1,5 +1,3 @@
-// @vitest-environment node
-// Needs local Supabase (personal + content) with the v2 migration and `node content/scripts/word-groups/seed.mjs` applied.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { contentDb, hasContentDb } from "../content/client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
@@ -68,7 +66,6 @@ describe.skipIf(!ready)("F9 word groups (local Supabase)", () => {
     const { data: cards } = await ca.db.from("srs_cards").select("direction, due");
     expect(cards).toHaveLength(detail.words.length * 2);
     expect(cards!.every((c) => new Date(c.due).getTime() > Date.now())).toBe(true);
-    // The other learner sees none of it.
     expect((await listGroups(cb)).doneCount).toBe(0);
     expect((await getGroup(cb, slug)).progress).toBeNull();
   });

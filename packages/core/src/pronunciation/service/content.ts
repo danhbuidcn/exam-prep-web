@@ -8,7 +8,6 @@ export type Content = { units: UnitRow[]; steps: Step[]; byCode: Map<string, Ste
 export let cache: { at: number; content: Content } | null = null;
 export const CACHE_MS = 5 * 60_000;
 
-/** Drops the cached content (tests, after a seed). */
 export function clearPronunciationCache() {
   cache = null;
 }
@@ -51,7 +50,6 @@ export function pathStep(s: Step, status: { state: PronStepState; best: number |
   const review = s.kind === "review";
   return {
     ...refOf(s), titleVi: s.title_vi, titleEn: s.title_en, minutes: s.minutes,
-    // A review reminds of 2 cards of the unit before; its items come from the mistake log (8 or more).
     cardCount: review ? 2 : s.cards.length, itemCount: review ? Math.max(8, s.item_count) : s.item_count, types: s.item_types,
     state: status?.state ?? "locked", best: status?.best ?? null, last: status?.last ?? null,
   };

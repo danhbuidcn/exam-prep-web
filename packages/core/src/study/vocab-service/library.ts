@@ -18,7 +18,6 @@ export function libraryQuery(filter: LibraryFilter, columns: string, head = fals
   if (filter.cefr?.length) query = query.in("cefr", filter.cefr);
   if (filter.topic?.length) query = query.in("topic", filter.topic);
   const q = filter.q?.trim().toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "");
-  // Substring of the word or of its Vietnamese meaning (docs/specs/design/lists.md); the exact variant still matches.
   if (q) query = query.or(`lemma.ilike.%${q}%,meaning_vi.ilike.%${q}%,variants.cs.{${q}}`);
   return query;
 }
@@ -35,17 +34,12 @@ export async function listLibrary(ctx: UserContext, filter: LibraryFilter) {
   };
 }
 
-/** Number of ready words per level (A1–C2 chips; 0 → "Sắp có"). */
 export async function libraryLevels(): Promise<Record<string, number>> {
   const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
   const counts = await Promise.all(levels.map((cefr) => libraryQuery({ cefr: [cefr] }, "id", true)));
   return Object.fromEntries(levels.map((l, i) => [l, counts[i].count ?? 0]));
 }
 
-/**
- * "Học 10" / "Ngẫu nhiên 10": saves 10 unsaved words of the filter and returns their user word ids
- * for a session of just these words.
- */
 export async function saveTen(ctx: UserContext, filter: LibraryFilter, random: boolean): Promise<string[]> {
   const rows = check<{ id: string }[]>(await libraryQuery(filter, "id").order("lemma").limit(2000) as never);
   const states = await myStates(ctx, rows.map((r) => r.id));
@@ -89,7 +83,6 @@ export async function deckWords(ctx: UserContext, deckId: string) {
   return links.map((l) => words.get(l.word_id)).filter(Boolean).map((w) => ({ ...w!, ...stateOf(states, w!.id) }));
 }
 
-/** "Học 10" on a deck: saves the first 10 unsaved words of the deck. */
 export async function saveDeckTen(ctx: UserContext, deckId: string): Promise<string[]> {
   const words = await deckWords(ctx, deckId);
   return Promise.all(words.filter((x) => !x.userWordId).slice(0, 10).map((w) => saveWord(ctx, { kind: "word", contentRef: w.id, source: "deck", sourceRef: deckId })));

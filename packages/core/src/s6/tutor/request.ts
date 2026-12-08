@@ -13,7 +13,6 @@ export const tutorRequestSchema = z.object({
   messages: z.array(tutorMessageSchema).min(1).max(200),
 });
 
-/** The last 20 messages, starting at a learner message (the provider needs `user` first) and ending at one. */
 export function tutorHistory(messages: TutorMessage[]): TutorMessage[] {
   const recent = messages.slice(-TUTOR_MAX_MESSAGES);
   const first = recent.findIndex((m) => m.role === "user");

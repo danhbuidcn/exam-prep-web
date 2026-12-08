@@ -1,13 +1,7 @@
-// F3 session queue, F3 multiple-choice distractors, F5 grammar gap check rules.
-
 export interface QueueItem {
   key: string;
 }
 
-/**
- * Session queue: a wrong item goes back to the end exactly once.
- * Returns the new queue after answering the head item.
- */
 export function advanceQueue<T extends QueueItem>(queue: T[], correct: boolean, requeued: Set<string>): T[] {
   const [head, ...rest] = queue;
   if (!head) return [];
@@ -28,7 +22,6 @@ export interface ChoiceWord {
   meaningVi: string | null;
 }
 
-/** 3 wrong options: same part of speech first, then nearest CEFR level, never the same meaning. */
 export function pickDistractors(target: ChoiceWord, pool: ChoiceWord[], count = 3, seed = 0): ChoiceWord[] {
   const level = (w: ChoiceWord) => CEFR.indexOf(w.cefr ?? "B1");
   const candidates = pool.filter(
@@ -45,17 +38,14 @@ export function pickDistractors(target: ChoiceWord, pool: ChoiceWord[], count = 
   return picked;
 }
 
-// ---- F5 grammar gap check ----
 
 export const GRAMMAR_TIERS = ["a1a2", "foundation", "developing", "advanced"] as const;
 export type GrammarTier = (typeof GRAMMAR_TIERS)[number];
 
-/** No band or band < 4.0 → start at A1–A2; otherwise Foundation. */
 export function startTier(band: number | null | undefined): GrammarTier {
   return band == null || band < 4 ? "a1a2" : "foundation";
 }
 
-/** The next tier opens only when at least 80% of this tier is correct. */
 export function passesTier(correct: number, total: number): boolean {
   return total > 0 && correct / total >= 0.8;
 }

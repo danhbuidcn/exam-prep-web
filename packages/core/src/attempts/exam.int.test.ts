@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers } from "@exam-prep/shared";
 import { hasContentDb } from "../content/client";
@@ -28,7 +27,6 @@ describe.skipIf(!hasSupabase || !hasContentDb)("exam mode", () => {
   }
 
   it("lists the series and flags a missing skill", async () => {
-    // Other tests add temporary rows to the Content project, so look only at our series.
     const list = (await listExamSeries(ctx(), "academic")).filter((s) => s.series === "Bộ mẫu A");
     expect(list).toEqual([{ series: "Bộ mẫu A", takenCount: 0, missing: [] }]);
   });
@@ -41,7 +39,6 @@ describe.skipIf(!hasSupabase || !hasContentDb)("exam mode", () => {
     expect(state).toMatchObject({ section: "listening", sectionNumber: 1, sectionCount: 2, finished: false });
     expect(state.openChild).toMatchObject({ mode: "exam", skill: "listening", parent_id: parent.id });
     const child1 = state.openChild!;
-    // Exam mode never sends answers to the browser.
     const hidden = await testForTaking(child1.test_ref!, child1.content_version!, false);
     expect((hidden.body.sections[0].groups[0].questions[0] as unknown as Record<string, unknown>).answers).toBeUndefined();
 

@@ -19,7 +19,6 @@ export type TestRow = TestSummary & { asset_paths: string[]; body: TestBody };
 
 const SUMMARY_COLUMNS = "id, version, program, skill, module, series, test_no, title, kind, topics, question_count";
 
-/** Latest, non-archived version of every matching test. The body is left out to keep the list small. */
 export async function listTests(filter: { program: string; skill?: string; module?: string }): Promise<TestSummary[]> {
   let query = contentDb().from("tests").select(SUMMARY_COLUMNS).eq("program", filter.program).is("archived_at", null);
   if (filter.skill) query = query.eq("skill", filter.skill);
@@ -29,7 +28,6 @@ export async function listTests(filter: { program: string; skill?: string; modul
   return data as unknown as TestSummary[];
 }
 
-// A test of a given id + version never changes (fixes are new versions), so it is safe to keep for good.
 const cache = new Map<string, TestRow>();
 
 export const clearTestCache = () => cache.clear();
@@ -52,7 +50,6 @@ export type TestFacet = {
   sections: { partNumber: number; topic: string | null; questions: number; types: Record<string, number> }[];
 };
 
-/** For each test, each part's topic and how many questions of each type it has (used by "by topic" / "by type"). */
 export async function listTestFacets(program: string): Promise<TestFacet[]> {
   const tests = await listTests({ program });
   const out: TestFacet[] = [];

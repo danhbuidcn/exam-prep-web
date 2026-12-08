@@ -11,10 +11,6 @@ import { AVAILABLE_KINDS, type PlanKind } from "../week-template";
 import { check } from "../../db/check";
 import { ITEM_COLUMNS, ItemRow, Learner, PLAN_COLUMNS, PlanRow, focusSkills, loadLearner, routeOf } from "./learner";
 
-/**
- * Milestones whose last week passed since the previous plan: passed when a mock exam that week reached
- * the band, otherwise +4 weeks (later milestones move too). Returns the extensions to keep.
- */
 export async function checkMilestones(ctx: UserContext, profile: PlanProfile, fromWeek: number, currentWeek: number): Promise<number[]> {
   const extensions = [...profile.milestoneExt];
   let index = 0;
@@ -64,7 +60,6 @@ export async function insertTasks(ctx: UserContext, planId: string, tasks: Gener
   );
 }
 
-/** The plan of the current week, created on first use. */
 export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<PlanRow> {
   const { profile, today } = learner;
   const weekStart = mondayOf(today);
@@ -90,18 +85,15 @@ export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<Pl
     .select(PLAN_COLUMNS)
     .single();
   if (inserted.error) {
-    // Another request created it first.
     if ((inserted.error as { code?: string }).code === "23505") {
       return check(await ctx.db.from("plans").select(PLAN_COLUMNS).eq("program", "ielts").eq("week_start", weekStart).single()) as PlanRow;
     }
     throw inserted.error;
   }
-  // A week first opened mid-week starts today: days before it were never planned, so nothing is "missed".
   await insertTasks(ctx, inserted.data.id, tasks.filter((t) => t.day >= today));
   return inserted.data as PlanRow;
 }
 
-/** Picks the test part of today's (and make-up) Reading / Listening tasks that have none yet. */
 export async function fillContent(ctx: UserContext, learner: Learner, items: ItemRow[]) {
   const open = items.filter((i) => i.status === "pending" && !i.content_ref && i.day <= learner.today && ["reading", "listening", "weekly_check"].includes(i.kind));
   if (!open.length) return;
@@ -131,7 +123,6 @@ export async function fillContent(ctx: UserContext, learner: Learner, items: Ite
   }
 }
 
-/** Marks tasks of this week done from what the learner did each day. */
 export async function markDone(ctx: UserContext, learner: Learner, weekStart: string, items: ItemRow[]) {
   const tz = learner.profile.timezone;
   const tasks: OpenTask[] = items
@@ -163,7 +154,6 @@ export async function readItems(ctx: UserContext, planId: string): Promise<ItemR
 
 export type PlanState = { learner: Learner; plan: PlanRow; items: ItemRow[]; route: Milestone[] };
 
-/** Opens the plan: creates the week if needed, picks today's tests, marks finished tasks. */
 export async function ensurePlan(ctx: UserContext): Promise<PlanState> {
   const learner = await loadLearner(ctx);
   const plan = await ensureWeek(ctx, learner);

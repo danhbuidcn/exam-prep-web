@@ -9,10 +9,8 @@ import { CheckRow, Loaded, StepRef } from "./types";
 
 export const CHECK_COLS = "milestone, attempt, passed, target, overall, bands, words, words_needed, low_skills, focus_skills, words_missing, created_at";
 
-/** The unit a learner starts at: the first one of the tier their predicted band puts them in. */
 export const startUnitFor = (overall: number): number => TIER_FIRST_UNIT[tierOf(overall)];
 
-/** Checks per milestone, oldest first → which retry units exist and whether the milestone is passed. */
 export function milestoneRecords(rows: CheckRow[]): MilestoneRecord[] {
   return [1, 2, 3, 4].map((m) => {
     const own = rows.filter((r) => r.milestone === m).sort((a, b) => a.attempt - b.attempt);
@@ -33,7 +31,6 @@ export async function loadRoad(ctx: UserContext): Promise<Loaded & { checks: Che
   const done = new Set(rows.map((r) => r.item_key));
   if (placement) done.add(DIAGNOSTIC_KEY);
 
-  // Decision: a placement check or graded work sets the start unit by the predicted band; without them the self-reported survey band decides.
   const tested = SKILL_CODES.some((skill) => bands[skill].source === "diagnostic" || bands[skill].source === "graded");
   const known = tested || profile.currentBand != null;
   let startUnit = profile.roadStartUnit;
@@ -61,10 +58,8 @@ export async function loadRoad(ctx: UserContext): Promise<Loaded & { checks: Che
 export const minutesOf = (step: StepDef) => step.items.reduce((sum, i) => sum + i.minutes, 0);
 export const stepRef = (step: StepDef): StepRef => ({ no: step.no, index: step.index, type: step.type, retryOf: step.retryOf, milestone: step.milestone });
 
-/** Words learned: words with an FSRS card in the Review state. */
 export async function learnedWords(ctx: UserContext): Promise<number> {
   return Number(check<number>(await ctx.db.rpc("learned_word_count")) ?? 0);
 }
 
-/** The milestone result page: where the trophy (and the check at the end of a retry unit) leads. */
 export const milestoneHref = (m: number) => `/ielts/plan/milestone/${m}`;

@@ -9,7 +9,6 @@ import { addDays } from "../dates";
 import type { PartCandidate, TypeStat } from "../pick-content";
 import { rows } from "./profile";
 
-/** Share correct and time of each question type in submitted Reading / Listening attempts since `since`. */
 export async function readTypeStats({ db }: UserContext, since: string | null): Promise<{ stats: TypeStat[]; lastDone: Map<string, string> }> {
   let query = db
     .from("attempts")
@@ -48,7 +47,6 @@ export async function readTypeStats({ db }: UserContext, since: string | null): 
   return { stats: [...stats.values()], lastDone };
 }
 
-/** Every part of every Reading (of the learner's module) or Listening test. */
 export async function readPartPool(skill: "reading" | "listening", module: "academic" | "general"): Promise<PartCandidate[]> {
   const tests = await listTests({ program: "ielts", skill, ...(skill === "reading" ? { module } : {}) });
   const out: PartCandidate[] = [];
@@ -64,9 +62,7 @@ export async function readPartPool(skill: "reading" | "listening", module: "acad
   return out;
 }
 
-/** What the learner did on each local day from `fromDay` to `toDay`. */
 export async function readActivity({ db }: UserContext, fromDay: string, toDay: string, timezone: string): Promise<Map<string, DayActivity>> {
-  // One day of margin on each side covers every time zone; rows are then bucketed by local day.
   const from = `${addDays(fromDay, -1)}T00:00:00Z`;
   const to = `${addDays(toDay, 2)}T00:00:00Z`;
   const [xp, words, cards, checks, attempts] = await Promise.all([
@@ -115,7 +111,6 @@ export async function readActivity({ db }: UserContext, fromDay: string, toDay: 
   return out;
 }
 
-/** Overall band of each finished exam (Listening + Reading) submitted in [from, to). */
 export async function readExamBands({ db }: UserContext, from: string, to: string): Promise<number[]> {
   const parents = rows(
     await db.from("attempts").select("id").eq("mode", "exam").is("parent_id", null).eq("status", "submitted").gte("submitted_at", from).lt("submitted_at", to),

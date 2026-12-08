@@ -1,4 +1,3 @@
-// F7: Writing / Speaking task types learnt one at a time, at the band just above the current one.
 import { roundHalf } from "./band";
 
 export type MasteryGroup = "wt2" | "wt1_academic" | "wt1_general" | "sp2";
@@ -17,19 +16,15 @@ export type GradedTask = { group: MasteryGroup; taskType: string; band: number; 
 export type MasteryState = {
   group: MasteryGroup;
   round: number;
-  /** Band the learner must reach in this round. */
   band: number;
-  /** Band before this round (round band − 0.5). */
   fromBand: number;
   types: { type: string; passes: number; status: "done" | "learning" | "locked" }[];
   current: string | null;
   reachedTarget: boolean;
 };
 
-/** Round-1 band = predicted band floored to 0.5, plus 0.5. */
 export const firstRoundBand = (predicted: number) => Math.floor(predicted * 2) / 2 + 0.5;
 
-/** Replays the graded tasks in order: 2 passes at the round band master a type; all mastered → next round +0.5. */
 export function masteryOf(group: MasteryGroup, predicted: number, target: number, graded: GradedTask[]): MasteryState {
   const types = MASTERY_TYPES[group];
   let round = 1;

@@ -8,7 +8,6 @@ import { PROMPT_VERSION, rewriteCheck } from "../ai-handlers";
 import { check, today, userLang } from "../jobs-state";
 import { FeedbackRow, RewriteCard, applyHistory, buildCards, cardHistory, isDone, readFeedback } from "./cards";
 
-/** Cards of one graded piece + up to 3 unfinished cards from earlier pieces of the same skill. */
 export async function rewriteCards(ctx: UserContext, feedbackId: string) {
   const fb = await readFeedback(ctx, feedbackId);
   const earlier = check<FeedbackRow[]>(
@@ -43,7 +42,6 @@ export type RewriteCheckResult =
   | { status: "done"; fixedCount: number; total: number; remaining: string[]; feedback: string; xp: number; upgraded: string; keepPhrases: { phrase: string; meaning_vi: string }[] }
   | { status: "quota" | "unavailable" | "failed" };
 
-/** "Kiểm tra câu của tôi": AI checks which issues are fixed. All fixed the first time (and answer not shown) → +10 typed / +20 spoken. */
 export async function checkRewrite(ctx: UserContext, feedbackId: string, key: string, input: { text: string; mode: "typed" | "spoken" }): Promise<RewriteCheckResult> {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "sentence") throw new NotFoundError("Card not found");
@@ -65,7 +63,6 @@ export async function checkRewrite(ctx: UserContext, feedbackId: string, key: st
   return { status: "done", fixedCount, total, remaining, feedback: ai.result.feedback, xp, upgraded: card.upgraded, keepPhrases: card.keepPhrases };
 }
 
-/** "Xem đáp án": no AI, no XP (and no XP for this card afterwards). */
 export async function revealRewrite(ctx: UserContext, feedbackId: string, key: string) {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "sentence") throw new NotFoundError("Card not found");
@@ -73,7 +70,6 @@ export async function revealRewrite(ctx: UserContext, feedbackId: string, key: s
   return { upgraded: card.upgraded, issues: card.issues, keepPhrases: card.keepPhrases };
 }
 
-/** Vocabulary card: "write 1 sentence using <phrase>" (same check as S3 "Đặt câu"). */
 export async function checkVocabCard(ctx: UserContext, feedbackId: string, key: string, sentence: string) {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "vocab") throw new NotFoundError("Card not found");

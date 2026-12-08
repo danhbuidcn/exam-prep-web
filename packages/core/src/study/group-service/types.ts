@@ -13,7 +13,6 @@ export interface GroupCard {
   rootSlug: string | null;
   rootPart: string | null;
   status: "done" | "next" | "todo";
-  /** Only for done groups: share of practice questions answered right on the first try (0–100). */
   accuracy: number | null;
 }
 
@@ -30,9 +29,7 @@ export interface RootCard {
 
 export interface GroupList {
   groups: GroupCard[];
-  /** Roots that have at least one written group. */
   roots: RootCard[];
-  /** Roots with no group written yet ("Sắp có"). */
   next: { slug: string; titleVi: string; titleEn: string; type: GroupType; cefr: string; wordCount: number } | null;
   doneCount: number;
   total: number;
@@ -83,7 +80,6 @@ export interface GroupDetail {
   hookVi: string | null;
   linkVi: string | null;
   minutes: number;
-  /** Shape depends on `type` (see word-groups-format.md); null for root groups. */
   diagram: unknown;
   passage: PassageSegment[];
   passageVi: string;
@@ -91,7 +87,6 @@ export interface GroupDetail {
   words: GroupWord[];
   root: { slug: string; form: string; alt: string; forms: string[]; meaningVi: string; part: string | null } | null;
   exercises: GroupExercises;
-  /** Match step: `words[i]` goes with `definitions[match[i]]`. */
   match: { words: string[]; definitions: string[]; match: number[] };
   progress: { done: boolean; firstTryCorrect: number; questions: number } | null;
   nextSlug: string | null;
@@ -141,7 +136,6 @@ export interface VocabOverview {
   due: number;
   recognition: number;
   production: number;
-  /** Cards due on each of the next 7 days (index 0 = today, including overdue cards). */
   upcoming: number[];
   mine: { total: number; mastered: number; learning: number; fresh: number };
   groups: { done: number; total: number };

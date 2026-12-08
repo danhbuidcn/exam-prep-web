@@ -1,5 +1,3 @@
-// F8 empty state: one sample Writing and one sample Speaking result (label "Mẫu", read-only).
-// Built from fixed texts with the demo grader, then checked like a real result.
 import { gradeSpeaking, gradeWriting, PROMPT_VERSION } from "./ai-handlers";
 import { DemoProvider } from "./demo-provider";
 import { finalizeSpeaking, finalizeWriting } from "./finalize";

@@ -1,14 +1,11 @@
-// F5: tasks mark themselves done from what the learner did that day (no tap on the card needed).
 import type { PlanKind } from "./week-template";
 
-/** What the learner did on one day. */
 export type DayActivity = {
   vocabSessions: number;
   newWords: number;
   grammar: number;
   grammarChecks: number;
   dictations: number;
-  /** Submitted reading / listening attempts (placement checks excluded). */
   attempts: { skill: "r" | "l"; testRef: string | null }[];
   exams: number;
 };
@@ -22,7 +19,6 @@ export type OpenTask = {
   skill: string | null;
   contentRef: string | null;
   optional: boolean;
-  /** Day whose activity marked the task done; null while pending. */
   doneDay: string | null;
 };
 
@@ -35,7 +31,6 @@ const COUNTERS: Partial<Record<PlanKind, keyof Omit<DayActivity, "attempts">>> =
   milestone_check: "exams",
 };
 
-/** Uses up one unit of activity for `task`; returns false when there is none left. */
 function consume(activity: DayActivity, task: OpenTask): boolean {
   if (task.kind === "reading" || task.kind === "listening" || task.kind === "weekly_check") {
     const skill = task.skill;
@@ -51,11 +46,6 @@ function consume(activity: DayActivity, task: OpenTask): boolean {
   return true;
 }
 
-/**
- * Pending tasks that are now done, with the day whose activity did it. Tasks already done first use up
- * the activity of their day. Then each day's activity covers that day's tasks (required before optional);
- * what is left of today's activity covers make-up tasks (required tasks of earlier days still pending).
- */
 export function completedTasks(tasks: OpenTask[], activityByDay: Map<string, DayActivity>, today: string): { id: string; day: string }[] {
   const activity = new Map([...activityByDay].map(([day, a]) => [day, { ...a, attempts: [...a.attempts] }]));
   for (const task of tasks) if (task.doneDay && activity.has(task.doneDay)) consume(activity.get(task.doneDay)!, task);

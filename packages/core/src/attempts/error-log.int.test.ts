@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { hasContentDb } from "../content/client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
@@ -16,7 +15,6 @@ describe.skipIf(!hasSupabase || !hasContentDb)("error log", () => {
     u = await createTestUser();
     const attempt = await startAttempt(ctx(), { testId: LISTENING_ID, mode: "drill", parts: [1] });
     attemptId = attempt.id;
-    // Q1 wrong, Q2 correct, the rest blank. The "unknown word" rule needs S3 data, so a wrong answer defaults to "trap".
     await submitAttempt(ctx(), attemptId, { "ielts-l-a1-q1": { value: "Hargrave" }, "ielts-l-a1-q2": { value: "Linden" } }, 60);
   });
   afterAll(async () => {

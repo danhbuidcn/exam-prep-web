@@ -22,15 +22,10 @@ async function getStreak({ db: client, userId }: UserContext) {
   return data ?? { current: 0, longest: 0, last_day: null };
 }
 
-/** Ref that makes a test pay XP once, whatever the attempt: the whole test, or one set of parts of it. */
 export function testXpRef(testRef: string, parts: readonly number[] = []): string {
   return parts.length ? `test:${testRef}#${[...parts].sort((a, b) => a - b).join("")}` : `test:${testRef}`;
 }
 
-/**
- * Like `awardXp`, but a repeated (kind, ref) pays nothing. Returns false when the event already existed.
- * The lookup covers every kind; the unique index (S3/S4 kinds) also stops two concurrent calls (23505).
- */
 export async function awardXpOnce(ctx: UserContext, kind: XpKind, ref: string, amount?: number): Promise<boolean> {
   const { data: paid, error } = await ctx.db
     .from("xp_events")
@@ -50,10 +45,6 @@ export async function awardXpOnce(ctx: UserContext, kind: XpKind, ref: string, a
   }
 }
 
-/**
- * One RPC (`award_xp`) writes the XP event and advances the streak in a single transaction and returns what
- * the badge check needs. Badges are written after it; if that fails, the next award re-checks and pays them.
- */
 export async function awardXp(
   ctx: UserContext,
   kind: XpKind,
@@ -72,7 +63,6 @@ export async function awardXp(
   const total = Number(result.total);
   const { level } = levelFromXp(total);
 
-  // Cards and target band have no data source yet (vocab and test-result tables come later).
   const newBadges = newlyEarned(
     { streak: result.streak, level, cards: 0, tests: result.full_tests, bandReached: false },
     result.owned_badges,
@@ -97,7 +87,6 @@ export async function awardXp(
   return { total, level, newBadges };
 }
 
-/** XP events of the last ~2 days: enough to cover "today" in any time zone. */
 async function recentXpEvents({ db: client }: UserContext): Promise<{ amount: number; created_at: string }[]> {
   const since = new Date(Date.now() - 50 * 3_600_000).toISOString();
   const { data, error } = await client.from("xp_events").select("amount, created_at").gte("created_at", since).limit(1000);
@@ -107,11 +96,9 @@ async function recentXpEvents({ db: client }: UserContext): Promise<{ amount: nu
 
 export type ProgressSummary = { xp: number; level: number; streak: number; goal: DailyGoal };
 
-/** Pass the profile (or the promise of it) when the caller already reads it: it is then read once, not twice. */
 export async function getProgressSummary(ctx: UserContext, known?: Profile | Promise<Profile>): Promise<ProgressSummary> {
   const [xp, streak, profile, events] = await Promise.all([totalXp(ctx), getStreak(ctx), known ?? readProfile(ctx), recentXpEvents(ctx)]);
   const today = localDay(new Date(), profile.timezone);
-  // A streak whose last day is older than yesterday has already lapsed.
   const alive = streak.last_day !== null && dayNumber(today) - dayNumber(streak.last_day) <= 1;
   const goal = dailyGoalOf({ xpToday: xpOnDay(events, today, profile.timezone), minutesPerDay: profile.minutes_per_day, streakLastDay: streak.last_day, today });
   return { xp, level: levelFromXp(xp).level, streak: alive ? streak.current : 0, goal };

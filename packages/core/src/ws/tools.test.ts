@@ -3,7 +3,6 @@ import { memoryStore, setStore } from "../ai/store";
 import type { UserContext } from "../user-context";
 import { gradePastedWriting, sampleWritingFor } from "./tools";
 
-// A user with no saved settings (language falls back to Vietnamese); the AI is the deterministic demo provider.
 const ctx = { userId: "u1", db: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) } } as unknown as UserContext;
 const essay = (n: number) => Array.from({ length: n }, (_, i) => `Remote work saves time number ${i}.`).join(" ");
 

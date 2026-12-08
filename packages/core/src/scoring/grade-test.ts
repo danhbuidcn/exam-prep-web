@@ -7,7 +7,6 @@ export type AttemptResult = { rawScore: number; maxScore: number; parts: PartRes
 
 const questionMax = (q: TestQuestion) => q.selectCount ?? 1;
 
-/** Grades the answers against the test. `parts` limits scoring to those part numbers (practice by part). */
 export function gradeAttempt(body: TestBody, answers: AttemptAnswers, parts?: number[]): AttemptResult {
   const questions: QuestionResult[] = [];
   const partResults: PartResult[] = [];
@@ -39,11 +38,6 @@ export function gradeAttempt(body: TestBody, answers: AttemptAnswers, parts?: nu
 
 const words = (text: string) => text.toLowerCase().match(/\p{L}{4,}/gu) ?? [];
 
-/**
- * Why a question was lost (F7). Rules in order, no AI:
- * blank → time_out; keyword not yet learned → unknown_word; a chosen option shares words with the
- * answer passage → trap; a paraphrase pair → paraphrase; otherwise trap.
- */
 export function guessReason(q: TestQuestion, given: AttemptAnswer | undefined, ctx: { unknownWords: Set<string> }): ErrorReason {
   if (given?.reason) return given.reason;
   const value = given?.value;

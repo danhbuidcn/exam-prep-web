@@ -1,4 +1,3 @@
-// F5 `open` exercise: one AI check per answer. Server-only (uses askNow).
 import { z } from "zod";
 import { askNow, type JobHandler } from "../../ai/jobs";
 import { NotFoundError } from "../../errors";
@@ -20,14 +19,12 @@ export const lessonCheck: JobHandler<{ task: string; answer: string }, LessonChe
   }),
 };
 
-/** Checks the learner's answer to an `open` exercise of a catalog lesson. */
 export async function checkLessonAnswer(ctx: UserContext, input: { code: string; exerciseId: string; answer: string }) {
   const step = lessonByCode(input.code) && flattenSteps(lessonByCode(input.code)!).find((f) => f.step.id === input.exerciseId)?.step;
   if (!step || step.kind !== "open") throw new NotFoundError("Exercise not found");
   return askNow(lessonCheck, { task: step.task, answer: input.answer.trim().slice(0, 600) }, ctx.userId);
 }
 
-/** First finish of a lesson pays XP once; later finishes pay nothing (`awardXpOnce` looks up (kind, ref) first). */
 export async function finishLesson(ctx: UserContext, code: string): Promise<{ xp: number }> {
   if (!lessonByCode(code)) throw new NotFoundError("Lesson not found");
   const paid = await awardXpOnce(ctx, "lesson_done", code);

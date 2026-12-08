@@ -28,7 +28,6 @@ export async function stepViews(ctx: UserContext, loaded: Loaded, segment: Segme
       const done = past || options.done.has(key);
       if (def.kind === "milestone_check") {
         const m = s.step.milestone ?? s.step.retryOf!;
-        // The check is taken once per trophy / retry unit; the result page stays open to read it again.
         return { id: key, kind: def.kind, skill: null, title: null, minutes: def.minutes, questionType: null, done, href: locked ? null : milestoneHref(m) };
       }
       const target = targets.get(key);
@@ -47,7 +46,6 @@ export async function stepViews(ctx: UserContext, loaded: Loaded, segment: Segme
   });
 }
 
-/** Steps finished in a road unit, out of its 10 (the trophy is not counted). */
 export const stepsDoneOf = (segment: SegmentState) => segment.steps.slice(0, STEPS_PER_UNIT).filter((s) => s.state === "done").length;
 
 export function header(loaded: Loaded, progress: RoadProgress, words: number): RoadHeader {
@@ -114,7 +112,6 @@ export async function readRoad(ctx: UserContext): Promise<RoadView> {
   };
 }
 
-/** Steps of any road unit (`13`, `m1r1`): past units are all done, future units all locked (preview, no links). */
 export async function readRoadUnit(ctx: UserContext, key: string): Promise<{ key: string; index: number; steps: RoadStep[] }> {
   const loaded = await loadRoad(ctx);
   const segment = roadProgress(loaded.options).segments.find((s) => s.segment.key === key);

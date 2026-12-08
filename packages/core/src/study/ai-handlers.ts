@@ -1,8 +1,6 @@
-// AI calls used by S3 screens. Each runs through askNow (cache, quota, 10 s limit).
 import { z } from "zod";
 import type { JobHandler } from "../ai/jobs";
 
-/** F2 "Tra bằng AI": meaning of a word that is not in the library. */
 export const vocabLookup: JobHandler<{ text: string }, { meaningVi: string; pos: string; definitionEn: string; example: string }> = {
   kind: "vocab_lookup",
   schema: z.object({ meaningVi: z.string(), pos: z.string(), definitionEn: z.string(), example: z.string() }),
@@ -14,7 +12,6 @@ export const vocabLookup: JobHandler<{ text: string }, { meaningVi: string; pos:
   }),
 };
 
-/** F4 step 4: a typed grammar answer that matched no listed answer. */
 export const grammarCheck: JobHandler<
   { prompt: string; answer: string; accepted: string[] },
   { correct: boolean; noteVi: string }
@@ -29,7 +26,6 @@ export const grammarCheck: JobHandler<
   }),
 };
 
-/** F3 "Đặt câu": the learner writes one sentence using a word. */
 export const sentenceCheck: JobHandler<
   { word: string; sentence: string },
   { usesWord: boolean; grammarOk: boolean; noteVi: string }
@@ -44,7 +40,6 @@ export const sentenceCheck: JobHandler<
   }),
 };
 
-/** F4 "Viết câu của bạn": free sentence on the lesson's point, no XP. */
 export const grammarSentence: JobHandler<
   { focus: string; sentence: string },
   { ok: boolean; issues: { quote: string; fix: string; whyVi: string }[] }

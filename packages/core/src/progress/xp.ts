@@ -36,12 +36,10 @@ export const XP: Record<XpKind, number> = {
 const MAX_LEVEL = 99;
 const XP_FACTOR = 7;
 
-/** Total XP needed to reach `level` (level 1 starts at 0). */
 function xpForLevel(level: number): number {
   return XP_FACTOR * (level - 1) ** 2;
 }
 
-/** `current` = XP earned inside this level, `next` = XP this level spans. */
 export function levelFromXp(total: number): { level: number; current: number; next: number } {
   const level = Math.min(MAX_LEVEL, Math.floor(Math.sqrt(Math.max(0, total) / XP_FACTOR)) + 1);
   const start = xpForLevel(level);

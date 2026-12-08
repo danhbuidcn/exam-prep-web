@@ -1,4 +1,3 @@
-// Q11: reads and saves the 0 -> 7.0 road by day (today's plan, the 52 weeks, finishing an item).
 import { ConflictError, NotFoundError } from "../errors";
 import { localDay } from "../progress/streak";
 import { readPlanProfile } from "../plan/data";
@@ -24,7 +23,6 @@ export async function loadDays(ctx: UserContext): Promise<DayState> {
     (await ctx.db.from("road_item_progress").select("item_key, done_at").eq("program", "ielts").like("item_key", "d%")) as never,
   ).filter((r) => parseDayItemKey(r.item_key));
   const doneOn = new Map(rows.map((r) => [r.item_key, localDay(new Date(r.done_at), profile.timezone)]));
-  // A milestone check day is done once that milestone's check was passed (the check is graded on the milestone page).
   const passed = check<{ milestone: number; created_at: string }[]>(
     (await ctx.db.from("road_milestone_checks").select("milestone, created_at").eq("program", "ielts").eq("passed", true)) as never,
   );
@@ -35,7 +33,6 @@ export async function loadDays(ctx: UserContext): Promise<DayState> {
       if (row) doneOn.set(dayItemKey(day.day, i), localDay(new Date(row.created_at), profile.timezone));
     });
   }
-  // A passed "Thi vượt chặng" counts every item of that unit as done on the day it was passed.
   const exams = check<{ unit: number; finished_at: string }[]>(
     (await ctx.db.from("road_unit_exams").select("unit, finished_at").eq("program", "ielts").eq("passed", true)) as never,
   );
@@ -50,7 +47,6 @@ export async function loadDays(ctx: UserContext): Promise<DayState> {
     }
   }
   let startDay = profile.roadStartDay;
-  // The survey band decides the first day once; it is kept so the road does not jump when the survey changes later.
   if (!startDay) {
     startDay = startDayForBand(profile.currentBand);
     if (profile.currentBand != null) check(await ctx.db.from("ielts_profiles").update({ road_start_day: startDay }).eq("user_id", ctx.userId).select("user_id"));
@@ -58,7 +54,6 @@ export async function loadDays(ctx: UserContext): Promise<DayState> {
   return { startDay, today: localDay(new Date(), profile.timezone), doneOn, pace: isRoadPace(profile.roadPace) ? profile.roadPace : DEFAULT_PACE, mastered, band: profile.currentBand, timezone: profile.timezone, module: profile.module, surveyed: profile.currentBand != null };
 }
 
-/** Where each kind of day item goes; reading, listening, writing, speaking, dictation and checks pick a test like the weekly plan does. */
 const PLAN_KIND: Partial<Record<string, PlanKind>> = {
   vocab_review: "vocab_review", reading: "reading", listening: "listening", speaking: "speaking", speaking_p1: "speaking", writing_task1: "writing_t1", writing_task2: "writing_t2",
   dictation: "dictation", weekly_check: "weekly_check", grammar_check: "grammar_check", writing_sentence: "writing_sentence", writing_paragraph: "writing_paragraph",
@@ -73,7 +68,6 @@ const FIXED: Partial<Record<string, string>> = {
   writing_rewrite: "/ielts/writing/short?mode=sentence",
 };
 
-/** Direct links from the item's `ref`; null → resolved by the weekly-plan targets. */
 export function directHref(kind: string, ref: string | string[]): string | null {
   const first = [ref].flat()[0] ?? "";
   if (kind === "pronunciation" && first.startsWith("pron:")) return `/ielts/pronunciation/step/${first.slice(5)}`;
@@ -122,16 +116,14 @@ export async function readRoadDays(ctx: UserContext): Promise<RoadDays> {
   return roadDays({ startDay: state.startDay, doneOn: state.doneOn });
 }
 
-/** Q20b: the road map; `unit` picks the unit whose days are drawn (default: the current one). */
 export async function readRoadMap(ctx: UserContext, unit: number | null): Promise<RoadMapData> {
   const state = await loadDays(ctx);
   return roadMap({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace, mastered: state.mastered, unit });
 }
 
-export type PaceChoice = { pace: RoadPace; /** Expected finish date `YYYY-MM-DD` if the learner picks this pace now. */ finishOn: string; /** Study hours a day once the pace is steady. */ hours: number; status: PaceStatus };
+export type PaceChoice = { pace: RoadPace; finishOn: string; hours: number; status: PaceStatus };
 export type PaceChoices = { current: RoadPace; choices: PaceChoice[] };
 
-/** Q35: the three paces side by side for the "Tốc độ học" screen. */
 export async function readPaceChoices(ctx: UserContext): Promise<PaceChoices> {
   const state = await loadDays(ctx);
   const minutesPerDay = curriculum.days.reduce((sum, d) => sum + d.items.reduce((m, i) => m + i.minutes, 0), 0) / curriculum.days.length;
@@ -144,9 +136,8 @@ export async function readPaceChoices(ctx: UserContext): Promise<PaceChoices> {
   };
 }
 
-export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number; /** The day finished with this item: its required items are all done and the next day is open. */ dayDone: boolean; current: number };
+export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number; dayDone: boolean; current: number };
 
-/** Saves one finished item of the current day (called by the result screen of a take screen opened with `?from=road&node=d{day}i{n}`). */
 export async function markDayItemDone(ctx: UserContext, key: string): Promise<DayDoneResult> {
   const parsed = parseDayItemKey(key);
   const spec = parsed && curriculum.days[parsed.day - 1];

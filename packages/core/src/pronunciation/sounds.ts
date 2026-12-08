@@ -1,16 +1,10 @@
-// The 44 sounds of British English (Cambridge, Oxford): 12 single vowels, 8 diphthongs, 24 consonants.
-// Static table for the "Bảng 44 âm" page (F3 moved under F8). Lesson numbers keep the old F3 order:
-// consonants 1–24, single vowels 25–36, diphthongs 37–44.
-
 export type SoundFamily = "vowel" | "diph" | "cons";
 export type Sound = {
   no: number;
   ipa: string;
   family: SoundFamily;
   example: string;
-  /** Common spellings with examples: "ee, ea, e, ie, ey (sea, me, piece, key)". */
   spellings: string;
-  /** American sound when it differs, e.g. "/ɑː/" for /ɒ/. */
   us?: string;
 };
 
@@ -39,5 +33,4 @@ const build = (rows: Row[], family: SoundFamily, start: number): Sound[] =>
 
 export const SOUNDS: Sound[] = [...build(CONSONANTS, "cons", 1), ...build(VOWELS, "vowel", 25), ...build(DIPHTHONGS, "diph", 37)];
 
-/** Display order of the families on the page. */
 export const SOUND_FAMILIES: SoundFamily[] = ["vowel", "diph", "cons"];

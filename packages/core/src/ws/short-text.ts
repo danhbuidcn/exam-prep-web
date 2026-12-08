@@ -1,9 +1,7 @@
-// S4 F9 short writing: prompts and submit rules. Pure (the web app imports it in the browser).
 import { countWords, splitSentences } from "./text";
 
 export type ShortMode = "sentence" | "paragraph";
 
-/** Foundation units with short writing: sentences in 3–7, a paragraph in 8–12. */
 export const SHORT_FIRST_UNIT = 3;
 export const SHORT_LAST_UNIT = 12;
 export const shortModeOf = (unit: number): ShortMode => (unit <= 7 ? "sentence" : "paragraph");
@@ -13,17 +11,12 @@ export const SENTENCE_MIN_WORDS = 5;
 export const PARAGRAPH_MIN_WORDS = 80;
 export const PARAGRAPH_MAX_WORDS = 120;
 
-/** Sentences of at least 5 words (shorter ones do not count toward the 3). */
 export const longSentences = (text: string): number => splitSentences(text).filter((s) => countWords(s) >= SENTENCE_MIN_WORDS).length;
 
 export function canSubmitShort(mode: ShortMode, text: string): boolean {
   return mode === "sentence" ? longSentences(text) >= SENTENCES_NEEDED : countWords(text) >= PARAGRAPH_MIN_WORDS;
 }
 
-/**
- * Prompt of each unit, 2 variants (the learner alternates between them). The web app shows `sw.prompt.u{unit}v{variant}`;
- * the English task below is what the AI grades against. `grammar` = the unit's grammar (`road.grammar.<slug>`).
- */
 export const SHORT_PROMPTS: Record<number, { grammar: string; grammarEn: string; tasks: readonly [string, string] }> = {
   3: {
     grammar: "word-classes",
@@ -77,7 +70,6 @@ export const SHORT_PROMPTS: Record<number, { grammar: string; grammarEn: string;
   },
 };
 
-/** A unit with short writing for `mode` (out-of-range units fall back to the first unit of the mode). */
 export function shortUnitFor(unit: number | null, mode: ShortMode): number {
   if (unit != null && unit >= SHORT_FIRST_UNIT && unit <= SHORT_LAST_UNIT && shortModeOf(unit) === mode) return unit;
   return mode === "sentence" ? SHORT_FIRST_UNIT : 8;

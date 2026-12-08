@@ -8,7 +8,6 @@ import { visualText, writingTest } from "../prompts-repo";
 import { countWords, splitSentences, WRITING_FLOOR } from "../text";
 import { promptOf, publicPrompt, readAttempt } from "./repo";
 
-/** Starts (or resumes the open draft of) a sitting. tasks [1,2] = whole test, counts toward band. */
 export async function startWriting(ctx: UserContext, input: { testId: string; tasks: number[] }): Promise<{ attemptId: string }> {
   const test = await writingTest(input.testId);
   const tasks = [...new Set(input.tasks)].filter((t) => t === 1 || t === 2).sort();
@@ -44,10 +43,6 @@ export async function saveWritingDraft(ctx: UserContext, attemptId: string, inpu
 
 export type WritingSubmitResult = { attemptId: string; xp: number; tasks: { task: number; status: "too_short" | "grading" | "draft"; wordCount: number }[] };
 
-/**
- * Submit: each task with at least the floor (75 / 125 words) gets one grade_writing job; shorter → too_short, no job.
- * An empty task of a whole test stays ungraded. +20 XP once per sitting.
- */
 export async function submitWriting(ctx: UserContext, attemptId: string, input: { texts: Record<string, string>; elapsedSeconds: number }): Promise<WritingSubmitResult> {
   const { attempt, subs } = await readAttempt(ctx, attemptId);
   if (attempt.status !== "draft") throw new ConflictError("Already submitted");

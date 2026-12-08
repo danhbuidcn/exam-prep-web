@@ -1,17 +1,12 @@
-// F4: predicted band of each skill, and the study tier it puts the learner in.
-
 export type SkillCode = "r" | "l" | "w" | "s";
 export const SKILL_CODES: SkillCode[] = ["r", "l", "w", "s"];
 export type Tier = "pre" | "foundation" | "format" | "precision";
-/** Where a band came from: 1 graded work, 2 placement check, 3 self-reported, 4 default 3.0. */
 export type BandSource = "graded" | "diagnostic" | "profile" | "default";
 
 export const DEFAULT_BAND = 3.0;
 
-/** Nearest 0.5. */
 export const roundHalf = (n: number) => Math.round(n * 2) / 2;
 
-/** IELTS overall rounding: .25 goes up to .5, .75 goes up to the next whole band. */
 export function roundOverall(n: number): number {
   const whole = Math.floor(n);
   const fraction = n - whole + 1e-9;
@@ -21,11 +16,8 @@ export function roundOverall(n: number): number {
 }
 
 export type BandInput = {
-  /** Graded bands of each skill, newest first, placement checks excluded. */
   graded: Record<SkillCode, number[]>;
-  /** Newest placement-check band of each skill, if any. */
   diagnostic: Partial<Record<SkillCode, number>>;
-  /** `ielts_profiles.current_band`. */
   profileBand: number | null;
 };
 
