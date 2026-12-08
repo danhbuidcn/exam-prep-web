@@ -171,3 +171,4 @@ a.r7-st { min-height:30px; }
 .r7-ki.k-l { background:color-mix(in srgb, var(--skill-l) 14%, transparent); color:var(--skill-l); }
 .r7-ki.k-w { background:color-mix(in srgb, var(--skill-w) 14%, transparent); color:var(--skill-w); }
 .r7-ki.k-a { background:color-mix(in srgb, var(--warning) 14%, transparent); color:var(--warning); }
+.rgoalc .r7-lk { display:block; font-size:14px; font-weight:600; text-decoration:underline; }

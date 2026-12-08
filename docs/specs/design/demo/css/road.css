@@ -605,3 +605,5 @@
 .rwsun > div { flex:1; min-width:0; } .rwsun b { display:block; } .rwsun small { color:var(--muted-fg); }
 .rwsun-p { margin:6px 0 0 18px; font-size:13px; display:grid; gap:2px; }
 .road-un.msn.lit .rn-ring { width:136px; height:136px; top:48px; }
+/* 2026-12-08 (same as web, Q36d): from 1024px the top bar keeps only the pace chip and "Hôm nay"; band, milestone, streak and today's goal live in the right column. */
+@container app (min-width:1024px) { .rtop .rband, .rtop .rms, .rtop .fl, .rtop .rtoday { display:none; } }

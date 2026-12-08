@@ -133,18 +133,15 @@
   function today(q, A) {
     var m = model(q), ic = A.ic, body;
     if (m.cur > CUR.days_total) {
-      body = '<section class="r7-hero r7-end"><span class="r7-ok">' + ic('trophy', 32) + '</span><h1>Bạn đã hoàn thành lộ trình 0 → 7.0</h1><p class="r7-sub">' + CUR.days_total + ' ngày · chuỗi ' + m.streak + ' ngày</p>' +
+      body = '<section class="r7-hero r7-end"><span class="r7-ok">' + ic('trophy', 32) + '</span><h1>Bạn đã hoàn thành lộ trình 0 → 7.0</h1><p class="r7-sub">' + CUR.days_total + ' bước · chuỗi ' + m.streak + ' ngày</p>' +
         '<a class="btn out wide" href="#/ielts/plan' + (q.sc ? '?sc=' + q.sc : '') + '">Xem lộ trình</a></section>';
       return '<div class="page r7">' + tabs('today', q, A) + body + '</div>';
     }
     var d = dayOf(m.cur), c = counts(m, m.cur), ps = paceStatus(m), minutes = d.items.reduce(function (s, i) { return s + i.minutes; }, 0);
     var next = -1; d.items.forEach(function (it, i) { if (next < 0 && !(m.isDone(m.cur, i))) next = i; });
     // 2026-12-08: same order as the web: hero (ring · step · title · items left · streak · Start) → items with a skill icon → pace card → goal → why.
-    var KIND = { pronunciation: ['n', 'Shadowing'], grammar: ['p', 'Ngữ pháp'], grammar_check: ['p', 'Ngữ pháp'], vocab_new: ['p', 'Từ vựng'], vocab_review: ['p', 'repeat'], reading: ['r', 'book'], reading_graded: ['r', 'book'], question_type_lesson: ['r', 'book'],
-      listening: ['l', 'headphones'], listening_graded: ['l', 'headphones'], dictation: ['l', 'headphones'], shadowing: ['l', 'headphones'], speaking: ['s', 'mic'], speaking_p1: ['s', 'mic'], mistake_log: ['p', 'repeat'],
-      writing_task1: ['w', 'pen'], writing_task2: ['w', 'pen'], writing_sentence: ['w', 'pen'], writing_paragraph: ['w', 'pen'], writing_rewrite: ['w', 'pen'], weekly_check: ['a', 'award'], foundation_check: ['a', 'flag'], milestone_check: ['a', 'trophy'] };
     var rows = d.items.map(function (it, i) {
-      var ok = m.isDone(m.cur, i), k = KIND[it.kind] || ['p', 'star'];
+      var ok = m.isDone(m.cur, i), k = KI[it.kind] || ['p', 'star'];
       return '<li class="r7-it' + (ok ? ' ok' : i === next ? ' next' : '') + '"><span class="r7-ki k-' + k[0] + '" aria-hidden="true">' + ic(k[1], 20) + '</span>' +
         '<span class="r7-nm">' + esc(it.title_vi) + '</span><span class="r7-min">' + it.minutes + ' phút</span><span class="r7-ck" aria-hidden="true">' + (ok ? ic('check', 16) : '') + '</span></li>';
     }).join('');
@@ -231,10 +228,12 @@
   var ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
   var TIERCLS = { pre: 'u-s', foundation: 'u-p', format: 'u-l', precision: 'u-r' };
   // Loại mục → màu (p chung · r đọc · l nghe · w viết · s nói · a kiểm tra · n phát âm) và icon
-  var KI = { pronunciation: ['n', 'Phát âm'], grammar: ['p', 'Ngữ pháp'], grammar_check: ['p', 'Ngữ pháp'], vocab_new: ['p', 'Từ vựng'], vocab_review: ['p', 'repeat'],
-    reading: ['r', 'bookopen'], reading_graded: ['r', 'bookopen'], listening: ['l', 'headphones'], listening_graded: ['l', 'headphones'], speaking: ['s', 'mic'], speaking_p1: ['s', 'mic'],
-    mistake_log: ['p', 'Nhật ký lỗi'], shadowing: ['l', 'Shadowing'], dictation: ['l', 'pen'], writing_task1: ['w', 'Viết'], writing_task2: ['w', 'Viết'], writing_sentence: ['w', 'Viết'],
-    writing_paragraph: ['w', 'Viết'], writing_rewrite: ['w', 'Viết'], weekly_check: ['a', 'flag'], foundation_check: ['a', 'flag'], milestone_check: ['a', 'trophy'], question_type_lesson: ['r', 'Bài học'] };
+  // Same icons as the web (apps/web/src/components/road/item-kind.ts)
+  var KI = { pronunciation: ['n', 'Shadowing'], grammar: ['p', 'Ngữ pháp'], grammar_check: ['p', 'Ngữ pháp'], vocab_new: ['p', 'Từ vựng'], vocab_review: ['p', 'repeat'],
+    reading: ['r', 'bookopen'], reading_graded: ['r', 'bookopen'], question_type_lesson: ['r', 'bookopen'], listening: ['l', 'headphones'], listening_graded: ['l', 'headphones'],
+    dictation: ['l', 'headphones'], shadowing: ['l', 'headphones'], speaking: ['s', 'mic'], speaking_p1: ['s', 'mic'], mistake_log: ['p', 'repeat'],
+    writing_task1: ['w', 'pen'], writing_task2: ['w', 'pen'], writing_sentence: ['w', 'pen'], writing_paragraph: ['w', 'pen'], writing_rewrite: ['w', 'pen'],
+    weekly_check: ['a', 'award'], foundation_check: ['a', 'flag'], milestone_check: ['a', 'trophy'] };
   var mu = { unit: null, sel: null, picker: false, hash: null, pk: null, toasted: null, locked: null };
   function unitOf(n) { return CUR.units[n - 1]; }
   function unitState(m, u) { var x = unitOf(u); return x.last_day < m.start ? 'skipped' : x.last_day < m.cur ? 'past' : x.first_day <= m.cur ? 'cur' : 'future'; }
@@ -274,7 +273,7 @@
     for (var i = 0; i < c.total; i++) segs += '<i class="' + (i < c.done ? 'on' : '') + '"></i>';
     var ms = dd.items.some(function (x) { return x.kind === 'milestone_check'; });
     var goal = '<div class="rgoal' + (c.all ? ' ok' : '') + '"><span class="rgoal-b" aria-hidden="true">' + segs + '</span><span class="rgoal-t">' +
-      (st === 'skipped' ? ic('skip', 16) + 'Đã bỏ qua theo khảo sát' : c.all ? ic('check', 16) + 'Đã xong ' + c.total + '/' + c.total + ' mục' : '<b>' + c.done + '/' + c.total + '</b> mục · ' + (c.req ? 'đã đạt hôm nay' : 'xong mục bắt buộc để mở ngày sau')) + '</span></div>';
+      (st === 'skipped' ? ic('skip', 16) + 'Đã bỏ qua theo khảo sát' : c.all ? ic('check', 16) + 'Đã xong ' + c.total + '/' + c.total + ' mục' : '<b>' + c.done + '/' + c.total + '</b> mục · ' + (c.req ? 'đã đạt hôm nay' : 'xong mục bắt buộc để mở bước sau')) + '</span></div>';
     var list = '<ul class="rwl rsh-l">' + dd.items.map(function (it, i) { return itemRow(m, d, i, A, i === nx); }).join('') + '</ul>';
     var back = panel && d !== m.cur && m.cur <= CUR.days_total ? '<button type="button" class="btn ghost sm" data-act="r7:cur">' + ic('chevl', 16) + 'Về Bước ' + m.cur + '</button>' : '';
     var tid = panel ? 'rsp-t' : 'rsh-t', hic = ms || dd.step >= 9 ? 'k-a' : 'uic ' + TIERCLS[dd.tier];
@@ -285,7 +284,7 @@
   }
   function bandHtml(m, A, u) {
     var ic = A.ic, x = unitOf(u), st = unitState(m, u), done = st === 'past' ? x.last_day - x.first_day + 1 : st === 'cur' ? Math.max(0, m.cur - x.first_day) : 0, tot = x.last_day - x.first_day + 1;
-    var mst = !!m.mastered[u], line = st === 'future' ? 'Chưa mở · ' + tot + ' ngày' : st === 'skipped' ? 'Bỏ qua theo khảo sát' : mst ? 'Đã thi vượt · ≥ 80%' : done + '/' + tot + ' ngày' + (st === 'past' ? ' · đã xong' : '');
+    var mst = !!m.mastered[u], line = st === 'future' ? 'Chưa mở · ' + tot + ' bước' : st === 'skipped' ? 'Bỏ qua theo khảo sát' : mst ? 'Đã thi vượt · ≥ 80%' : done + '/' + tot + ' bước' + (st === 'past' ? ' · đã xong' : '');
     return '<div class="ubw"><div class="ubn ' + TIERCLS[x.tier] + (st === 'future' ? ' fut' : '') + '">' +
       '<button type="button" class="ubn-a" data-act="r7:unitgo" data-u="' + (u - 1) + '" aria-label="Chặng trước"' + (u <= 1 ? ' disabled' : '') + '>' + ic('chevl', 20) + '</button>' +
       '<button type="button" class="ubn-m" data-act="r7:units" aria-expanded="' + mu.picker + '"><small>' + esc('Chặng ' + u + ' · ' + tierName(x.tier)) + '</small><b>' + esc(x.topic_vi) + '</b>' +
@@ -296,7 +295,7 @@
   function examEntry(m, A, u, st, mst) {
     var ic = A.ic;
     return ''
-      + (st === 'cur' && !mst ? '<div class="r7-exb"><button type="button" class="btn out sm" data-act="r7:exam" data-u="' + u + '">' + ic('flag', 16) + 'Thi vượt chặng</button><small>' + EXAM_N + ' câu · ' + EXAM_MIN + ' phút · đạt ≥ 80% là qua cả chặng</small></div>' : '') +
+      + (st === 'cur' && !mst ? '<div class="r7-exb"><button type="button" class="btn out sm" data-act="r7:exam" data-u="' + u + '">' + ic('flag', 16) + 'Thi vượt chặng</button><small>' + EXAM_N + ' câu · ' + EXAM_MIN + ' phút · đạt ≥ 80% là qua cả chặng</small></div>' : '')
       + (mst ? '<p class="r7-mst">' + ic('award', 16) + 'Đã thi vượt chặng này</p>' : '');
   }
   function picker(m, A, u) {
@@ -339,9 +338,9 @@
       '<section class="rcard rday r7-tc"><div class="rday-h"><span class="rday-f">' + ic('flame', 22) + '</span><div><b>' + m.streak + ' ngày liên tiếp</b>' +
         '<small class="' + (m.reached ? 'ok' : '') + '">' + (fin ? 'Đã hoàn thành lộ trình' : m.reached ? 'Hôm nay đã đạt' : 'Hôm nay: xong ' + ps.min + ' bước là đạt') + '</small></div></div><ol class="rday-w">' + dots + '</ol>' + go +
         '<a class="btn ghost wide" href="#/ielts/plan/today' + keep + '">Mở Hôm nay</a></section>' +
-      '<section class="rcard rgoalc"><div class="rgc-h"><div><small>Band khai khi khảo sát</small><b class="rbig">' + (m.band != null ? m.band.toFixed(1) : '—') + ' <span>→ 7.0</span></b></div><span class="rtro-s">' + ic('trophy', 20) + '</span></div>' +
+      '<section class="rcard rgoalc"><div class="rgc-h"><div><small>Band tự khai</small>' + (m.band != null ? '<b class="rbig">' + m.band.toFixed(1) + ' <span>→ 7.0</span></b>' : '<b class="rbig">Chưa có band</b><a class="r7-lk" href="#/ielts/diagnostic">làm khảo sát</a>') + '</div><span class="rtro-s">' + ic('trophy', 20) + '</span></div>' +
         '<div class="rgc-m"><div class="rgc-mt"><b>Mốc ' + ms.m + ' · Band ' + ms.band + '</b><span>Chặng ' + dayOf(d).unit + '/' + ms.unit + '</span></div>' +
-        '<span class="rbar"><i style="width:' + Math.max(pct, 3) + '%"></i></span><small>' + (fin ? 'Đã qua mọi mốc' : 'Kiểm tra mốc ở ngày ' + ms.day + ' · còn ' + Math.max(0, ms.day - m.cur) + ' ngày') + '</small></div></section></aside>';
+        '<span class="rbar"><i style="width:' + Math.max(pct, 3) + '%"></i></span><small>' + (fin ? 'Đã qua mọi mốc' : 'Kiểm tra mốc ở bước ' + ms.day + ' · còn ' + Math.max(0, ms.day - m.cur) + ' bước') + '</small></div></section></aside>';
   }
   function map(q, A) {
     var m = model(q), ic = A.ic;
