@@ -6,9 +6,9 @@ import vi from '@/locales/vi.json';
 import { moreGroups, navLabelKey, routeFor } from '@/features/shell/moreItems';
 
 describe('More dialog', () => {
-  it('lists every IELTS item (16) in 3 groups and every TOEIC item (14) in 2', () => {
+  it('lists every IELTS item (17) in 3 groups and every TOEIC item (14) in 2', () => {
     const count = (p: 'ielts' | 'toeic') => moreGroups(p).reduce((n, g) => n + g.keys.length, 0);
-    expect(count('ielts')).toBe(16);
+    expect(count('ielts')).toBe(17);
     expect(moreGroups('ielts')).toHaveLength(3);
     expect(count('toeic')).toBe(14);
     expect(moreGroups('toeic')).toHaveLength(2);
