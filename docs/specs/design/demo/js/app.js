@@ -110,8 +110,9 @@
     return content.replace(/^<div class="page/, '<div class="page gt').replace(/^(<div class="page[^>]*>)/, function (m) { return m + strip; });
   }
   function navHtml(active) {
+    // 2026-12-08: "Tôi" is not in the side menu; the account block in the sidebar footer leads there (phone tab bar keeps it).
     return D.NAV.map(function (g) {
-      return (g[0] ? '<p class="grp">' + t(g[0]) + '</p>' : '') + g[1].map(function (it) {
+      return (g[0] ? '<p class="grp">' + t(g[0]) + '</p>' : '') + g[1].filter(function (it) { return it[0] !== 'me'; }).map(function (it) {
         var on = onItem(it, active);
         return '<a href="#/ielts/' + it[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + ic(it[2] || it[1], 16) + '<span>' + t(it[1]) + '</span></a>';
       }).join('');
@@ -174,8 +175,15 @@
     var NI = notifInfo();
     // Q36b: the account block is one link to "Tôi" (which lists guide, notifications, account, settings, sign out). No popover menu.
     var onMe = active === 'me';
-    var sfoot = '<div class="sfoot"><div class="sstats">' + statsHtml() + '</div>' +
-      '<a class="acctbtn" href="#/ielts/me"' + (NI.unread && !onMe ? ' aria-label="' + t('Tôi') + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread && !onMe ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic('chev', 16) + '</a></div>';
+    var meItem = navItems().filter(function (i) { return i[0] === 'me'; })[0];
+    var inMe = !!meItem && onItem(meItem, active);
+    var ti = topInfo();
+    // Same as the web footer: streak + "Hôm nay x/y việc", progress to the target band, the AI tutor row (opens the side panel), the account block.
+    var sfoot = '<div class="sfoot"><div class="sstats"><span class="stat fl" title="' + t('Chuỗi ngày học') + '">' + ic('flame', 16) + streakNow() + '</span>' +
+      '<a class="tdchip' + (ti.done >= ti.total ? ' ok' : '') + '" href="#/ielts/plan/today">' + t('Hôm nay') + ' ' + ti.done + '/' + ti.total + ' ' + t('việc') + '</a></div>' +
+      '<small class="sband">' + t('Tới band') + ' ' + ti.target + ' · ' + ti.pct + '%</small>' +
+      '<button type="button" class="srow" data-act="s6:tt-open" data-v="free">' + ic('Gia sư AI', 16) + '<span>' + t('Gia sư AI') + '</span></button>' +
+      '<a class="acctbtn' + (inMe ? ' on' : '') + '"' + (inMe ? ' aria-current="page"' : '') + ' href="#/ielts/me"' + (NI.unread && !onMe ? ' aria-label="' + t('Tôi') + unreadLabel(NI.unread) + '"' : '') + '><span class="avatar sm" aria-hidden="true">' + initials(S.user.name) + (NI.unread && !onMe ? '<i class="adot" aria-hidden="true">' + (NI.unread > 9 ? '9+' : NI.unread) + '</i>' : '') + '</span><span class="wt"><b>' + esc(S.user.name) + '</b><small>' + esc(S.user.email) + '</small></span>' + ic('chev', 16) + '</a></div>';
     var side = '<aside class="side"><p class="logo">Exam Prep <span class="chip">IELTS</span></p><nav class="nav" aria-label="Menu">' + navHtml(active) + '</nav>' + sfoot + '</aside>';
     var sub = x.sub || active === 'settings' || active === 'account';
     var subhead = sub ? '<div class="subhead"><a class="ibtn" href="#/ielts/me" aria-label="' + t('Quay lại') + '">' + ic('chevl', 22) + '</a><b>' + t(x.title || navLabel(active)) + '</b></div>' : '';

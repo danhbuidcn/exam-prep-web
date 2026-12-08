@@ -618,8 +618,8 @@
     return '<aside class="s6-panel" role="dialog" aria-label="Gia sư AI">' + chatHead(true) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</aside>';
   }
   function tutorFab(r) {
-    var p = r.parts; if (p[0] !== 'ielts' || p[1] === 'tutor' || tt.panel) return '';
-    return '<button type="button" class="s6-fab" data-act="s6:tt-open" data-v="free" aria-label="Mở Gia sư AI">' + ic('Gia sư AI', 24) + '</button>';
+    // Q36b/2026-12-08: no floating button; the tutor opens from the "Gia sư AI" row in the sidebar footer (≥ 1024) or the top bar (< 1024).
+    return '';
   }
   function ttPush(m) { curMsgs().push(m); tt.scroll = true; }
   function ttReplyFor(text) { var t = plain(text); return t.match(/writing|viet|task|essay|coherence/) ? REPLY.write : t.match(/speak|noi|part|phat am/) ? REPLY.speak : t.match(/tu vung|vocab|word/) ? REPLY.vocab : t.match(/ke hoach|lap|plan|lich/) ? REPLY.plan : REPLY.other; }

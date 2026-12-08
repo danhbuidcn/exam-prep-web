@@ -86,6 +86,10 @@ body.shot.vp .frame { height:var(--h); overflow:hidden; }
 .who { display:flex; gap:10px; align-items:center; padding:6px 12px 10px; }
 .who .wt { min-width:0; } .who b { display:block; }
 .who small { display:block; color:var(--muted-fg); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sband { display:block; padding:0 12px 8px; font-size:12px; color:var(--muted-fg); }
+.sfoot .srow { display:flex; width:100%; align-items:center; gap:12px; min-height:36px; padding:6px 12px; border-radius:8px; font-size:14px; color:color-mix(in srgb, var(--foreground) 75%, transparent); text-align:left; }
+.sfoot .srow:hover { background:var(--muted); color:var(--foreground); }
+.sfoot .acctbtn.on { background:color-mix(in srgb, var(--primary) 10%, transparent); color:var(--primary-text); }
 .sfoot .acctbtn { display:flex; width:100%; align-items:center; gap:10px; min-height:36px; padding:6px 12px; border-radius:8px; text-align:left; }
 .acctbtn:hover { background:color-mix(in srgb,var(--foreground) 5%,transparent); }
 .acctbtn .wt b, .acctbtn .wt small { display:block; }
