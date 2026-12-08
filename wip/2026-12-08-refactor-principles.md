@@ -1,5 +1,5 @@
 ## Handoff
-Chờ owner duyệt [architecture.md](../docs/architecture.md) rồi làm P0 → P6. Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
+Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
 
 # Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng)
 
@@ -24,13 +24,15 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [x] Đợt 1 (cách cũ, sẽ dời lại theo cấu trúc đích) — core: tách 17 file > 200 dòng, `db/check.ts`
 - [x] Đợt 2a — api: `request.ts`, `routes/` theo chức năng
 - [x] Owner 2026-12-08: cách tách còn máy móc; dựng lại toàn bộ theo chức năng, i18n vi/en tách file, đặt tên lại → [architecture.md](../docs/architecture.md)
-- [ ] P0 — Công cụ: codemod `ts-morph` dời file + sửa import; máy kiểm "không tiếng Việt ngoài i18n/vi", "không import vào trong chức năng khác"
-- [ ] P1 — i18n: `i18n/vi/<feature>.ts` + `i18n/en/<feature>.ts`, key có tiền tố chức năng (codemod đổi key ở mọi nơi gọi `t()`); chữ tiếng Việt trong core (bài học, bài mẫu, legal, demo) → i18n
-- [ ] P2 — core theo chức năng (`vocabulary/`, `study-plan/`, `writing/`...), file `.service/.repository/.rules/.types`
-- [ ] P3 — api: `routes/<feature>.routes.ts`, `http/`, `middleware/`
-- [ ] P4 — web: `features/<feature>/{components,hooks}`, `shared/{ui,layout,lib}`, `shared/routes.ts`
-- [ ] P5 — web: tách component lớn thành screen + hook + phần con; bỏ hardcode (đường dẫn, px, màu, ms)
-- [ ] P6 — đặt lại tên biến/hàm viết tắt; test + e2e > 200 dòng
+- [x] Owner chốt FSD (web) + Clean Architecture (core/api), cài skill `feature-sliced-design` (9f058a65); viết lại [architecture.md](../docs/architecture.md)
+- [ ] P0 — Máy kiểm: Steiger, eslint-plugin-boundaries, `check-no-vietnamese`; chỉ áp vào thư mục mới, thư mục cũ trong danh sách chờ
+- [ ] P1 — web: route Next.js sang `apps/web/app/`, mỗi màn 1 slice `src/_pages/<khu-vực>/<màn>/`, page.tsx chỉ re-export
+- [ ] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
+- [ ] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider
+- [ ] P4 — core: `modules/<module>/{domain,application,infrastructure}` + `platform/`
+- [ ] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
+- [ ] P6 — i18n `shared/i18n/{vi,en}/<khu-vực>.ts`, key có tiền tố; bỏ tiếng Việt khỏi core
+- [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter
 - [ ] Mỗi bước: tsc 3 gói + test xanh → baseline → commit nhỏ
 - [ ] Release theo `docs/release.md` (`scripts/release.sh`)
 

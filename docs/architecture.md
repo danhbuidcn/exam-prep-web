@@ -1,99 +1,126 @@
-# Cấu trúc đích của codebase
+# Kiến trúc codebase
 
-Bản đích cho đợt dựng lại toàn bộ code ([wip](../wip/2026-12-08-refactor-principles.md)). Nguyên tắc chung: [code-principles.md](code-principles.md). Mọi file mới phải đúng cấu trúc này.
+Owner chốt 2026-12-08: **web theo Feature-Sliced Design v2.1**, **core + api theo Clean Architecture** chia module theo chức năng. Nguyên tắc chung: [code-principles.md](code-principles.md). Skill: `feature-sliced-design` ([playbook](../playbook/skills/index.md#feature-sliced-design)). Linter chặn vi phạm trong `npm test` (mục 5).
 
-## 1. Chia theo chức năng (feature), không theo sprint hay loại file
+## 1. Toàn cảnh
 
-Danh sách chức năng dùng chung cho cả 3 tầng (core, api, web):
+```
+apps/web      giao diện (FSD)            → gọi /api/v1
+apps/api      cổng HTTP (Hono, mỏng)     → gọi use-case của core
+packages/core logic (Clean Architecture) → Supabase, Gemini
+packages/shared kiểu + schema dùng chung 3 tầng (không logic)
+```
 
-| Chức năng | Gồm | Tên cũ bỏ đi |
-| --- | --- | --- |
-| `account` | hồ sơ, đồng ý, xoá tài khoản, thông báo | `me`, `profile` |
-| `mock-tests` | đề Nghe/Đọc, lượt làm, chế độ thi, sổ lỗi | `attempts`, `take`, S2 |
-| `vocabulary` | thư viện, từ của tôi, nhóm từ, gốc từ, ôn SRS | `vocab`, `study/*-service`, S3 |
-| `grammar` | bài, luyện, lỗi, kiểm tra lỗ hổng | S3 |
-| `dictation` | chép chính tả | S3 |
-| `writing` | Writing Task 1/2, viết ngắn | `ws`, S4 |
-| `speaking` | Speaking, Impromptu, giám khảo AI | `ws`, `examiner`, S4 |
-| `feedback` | nhận xét AI, thẻ viết lại | `ws/feedback-service` |
-| `study-plan` | lộ trình, hôm nay, tuần, mốc, thống kê | `plan`, `road`, S5 |
-| `pronunciation` | lộ trình phát âm | `pron`, F8 |
-| `shadowing` | shadowing | S6 |
-| `lessons` | bài kỹ năng | S6 |
-| `samples` | bài mẫu | S6 |
-| `tutor` | gia sư AI | S6 |
-| `ai` | gọi Gemini, hàng đợi, hạn mức (hạ tầng) | |
+## 2. apps/web — Feature-Sliced Design
 
-## 2. packages/core — logic
+Next.js giữ tên `app/` và `pages/`, nên theo hướng dẫn FSD chính thức: route Next.js đặt ở `apps/web/app/` (gốc, chỉ route), các tầng FSD ở `apps/web/src/` với tiền tố `_` cho 2 tầng trùng tên.
+
+```
+apps/web/
+  app/                              route Next.js: page.tsx chỉ re-export từ _pages
+    (app)/ielts/vocab/page.tsx      export { VocabularyHomePage as default } from "@/_pages/vocabulary-home"
+  src/
+    _app/                           provider, layout chung (sidebar, thanh trên), style toàn cục, middleware
+    _pages/                         mỗi màn 1 slice; gom nhóm theo khu vực (nhóm chỉ để dễ tìm, không có index)
+      vocabulary/
+        vocabulary-home/  word-group-session/  review-session/  root-detail/  word-detail/
+      grammar/  mock-tests/  writing/  speaking/  study-plan/  pronunciation/  ...
+    features/                       hành động người học dùng ở ≥ 2 màn: answer-question, record-answer, rate-card...
+    entities/                       đối tượng nghiệp vụ dùng ở ≥ 2 màn: word, word-group, test, attempt...
+    shared/
+      ui/        nút, hộp thoại, thẻ, danh sách có lọc (design system, không logic nghiệp vụ)
+      api/       api-client, kiểu DTO của /api/v1
+      config/    routes (đường dẫn trang), hằng giao diện
+      lib/       format, markdown, hàm tiện ích không nghiệp vụ
+      auth/      phiên đăng nhập
+      i18n/      index.ts (t, Locale) · vi/<khu-vực>.ts · en/<khu-vực>.ts
+```
+
+Bên trong mỗi slice chia **segment** theo mục đích:
+
+```
+_pages/vocabulary/review-session/
+  ui/review-session-page.tsx        màn (ghép các phần)
+  ui/review-card.tsx                phần con, chỉ vẽ
+  model/review-session.ts           hook + trạng thái + luật hiển thị của màn
+  api/fetch-review-session.ts       gọi /api/v1 của màn
+  index.ts                          chỉ export thứ bên ngoài cần
+```
+
+Luật FSD (Steiger kiểm):
+- Import chỉ đi xuống: `_app → _pages → features → entities → shared`. Cấm import ngang giữa 2 slice cùng tầng.
+- Bên ngoài chỉ import qua `index.ts` của slice. `shared` có index theo từng segment.
+- **Pages first**: code chỉ 1 màn dùng thì ở trong màn đó. Chỉ tách xuống `features`/`entities` khi ≥ 2 màn dùng, có lý do thay đổi riêng, trách nhiệm rõ.
+- `shared` không chứa luật nghiệp vụ. Không dùng tầng `widgets`.
+- Tên file theo nghiệp vụ (`review-card.tsx`, `fetch-review-session.ts`), cấm `types.ts`, `utils.ts`, `helpers.ts`, `components/`.
+
+i18n:
+- `shared/i18n/vi/<khu-vực>.ts` và `shared/i18n/en/<khu-vực>.ts` là 2 file riêng; bản en khai báo `satisfies Messages<typeof vi>` → thiếu key là lỗi biên dịch.
+- Key có tiền tố khu vực: `vocabulary.review.title`.
+- Không chữ tiếng Việt ngoài `shared/i18n/vi/` (máy kiểm).
+
+## 3. packages/core — Clean Architecture
 
 ```
 packages/core/src/
-  <feature>/
-    <feature>.types.ts         kiểu trả ra ngoài
-    <feature>.repository.ts    chỉ truy vấn DB
-    <feature>.rules.ts         logic thuần, không I/O (test không cần DB)
-    <use-case>.service.ts      mỗi nhóm use-case một file: word-group.service.ts, srs-review.service.ts
-    index.ts                   cửa công khai duy nhất của chức năng
-  infrastructure/              db client, check(), content client, ai provider
-  index.ts                     export * từ index của từng chức năng
+  modules/<module>/
+    domain/            kiểu nghiệp vụ, luật thuần, interface repository. Không import gì ngoài domain + @exam-prep/shared
+    application/       mỗi use-case 1 file, đặt tên động từ: complete-word-group.ts. Chỉ import domain
+    infrastructure/    repository Supabase, adapter Gemini: word-group-repository.ts. Import domain + platform
+    index.ts           ghép use-case với repository thật, cửa công khai duy nhất của module
+  platform/            hạ tầng dùng chung: supabase client, check(), content client, ai provider, lỗi, UserContext
+  index.ts             export * từ index của từng module
 ```
 
-- Chức năng chỉ import chức năng khác qua `index.ts` của nó.
-- Core không trả chữ hiển thị: trả key i18n hoặc mã (`status: "few"`), web dịch.
+Module: `account`, `mock-test`, `vocabulary`, `grammar`, `dictation`, `writing`, `speaking`, `feedback`, `study-plan`, `pronunciation`, `shadowing`, `lesson`, `sample`, `tutor`, `progress`.
 
-## 3. apps/api — HTTP mỏng
+Luật (eslint-plugin-boundaries kiểm):
+- `domain` không biết DB, HTTP, AI. `application` không import `infrastructure`; nhận repository qua tham số (kiểu là interface ở `domain`).
+- Module chỉ import module khác qua `index.ts` của nó.
+- Core không trả chữ hiển thị: trả mã/key, web dịch.
+
+## 4. apps/api — cổng HTTP
 
 ```
 apps/api/src/
-  app.ts                       ghép middleware + routes
-  http/errors.ts, http/request.ts
-  middleware/auth.ts
-  routes/<feature>.routes.ts   mỗi chức năng một file, ≤ 200 dòng
+  app.ts                         ghép middleware + routes
+  http/   errors.ts  request.ts
+  middleware/   auth.ts
+  routes/<module>.routes.ts      mỗi module core 1 file: đọc + kiểm input (zod) → gọi 1 use-case → trả JSON
 ```
 
-## 4. apps/web — giao diện
+## 5. Máy kiểm (trong `npm test`)
 
-```
-apps/web/src/
-  app/                         chỉ route Next.js: page.tsx mỏng (lấy dữ liệu + vẽ 1 screen)
-  features/<feature>/
-    components/                <feature>-<part>.tsx, mỗi file 1 component
-    hooks/                     use-<việc>.ts (trạng thái + gọi API)
-    <feature>.api.ts           gọi /api/v1 của chức năng
-    index.ts
-  shared/
-    ui/                        nút, hộp thoại, thẻ... (design system)
-    layout/                    khung trang, sidebar, thanh trên
-    lib/                       format, markdown, utils
-    api-client.ts              fetch dùng chung
-    routes.ts                  đường dẫn trang: routes.vocabulary.group(slug)
-  i18n/
-    index.ts                   t(), Locale, kiểu MessageKey
-    vi/<feature>.ts            chữ tiếng Việt của 1 chức năng
-    en/<feature>.ts            chữ tiếng Anh, kiểu bắt buộc đủ key như vi
-```
+| Kiểm | Công cụ |
+| --- | --- |
+| Tầng + public API của web | Steiger (`@feature-sliced/steiger-plugin`) |
+| Tầng Clean Architecture của core, ranh giới module | `eslint-plugin-boundaries` |
+| File ≤ 200 dòng (baseline chỉ giảm) | `tools/check-file-size.mjs` |
+| Không chữ tiếng Việt ngoài `shared/i18n/vi` | `tools/check-no-vietnamese.mjs` |
+| Không placeholder | `tools/check-no-placeholders.mjs` |
 
-- Mỗi màn: `<feature>-screen.tsx` (container: dùng hook) → các phần con (chỉ vẽ, nhận props) → `shared/ui`.
-- `vi/` và `en/` là 2 file riêng; `en/<feature>.ts` khai báo `satisfies Messages<typeof vi>` để thiếu key là lỗi biên dịch.
-- Key i18n có tiền tố chức năng: `vocabulary.group.title`, không dùng `ieltsHighlight`, `q39e`.
+Trong lúc chuyển: linter chỉ kiểm thư mục đã theo kiến trúc mới; thư mục cũ nằm trong danh sách chờ, chuyển xong thì gỡ khỏi danh sách.
 
-## 5. Đặt tên
+## 6. Đặt tên
 
 | Loại | Quy tắc | Ví dụ |
 | --- | --- | --- |
-| Thư mục, file | kebab-case tiếng Anh, theo chức năng + vai trò | `word-group.service.ts`, `review-session-screen.tsx` |
-| Hậu tố vai trò | `.service` `.repository` `.rules` `.types` `.schema` `.routes` `.api` `.test` | |
-| Component | PascalCase danh từ | `ReviewSessionScreen`, `GroupCard` |
-| Hook | `use` + động từ/danh từ | `useReviewSession` |
-| Hàm | động từ đầu | `readGroup`, `completeGroup`, `buildCards` |
-| Boolean | `is/has/can/should` | `isDone`, `hasAudio` |
+| Thư mục, file | kebab-case tiếng Anh, theo nghiệp vụ | `review-session-page.tsx`, `complete-word-group.ts` |
+| Component | PascalCase | `ReviewSessionPage` |
+| Hook | `use` + danh từ | `useReviewSession` |
+| Hàm | động từ đầu | `completeWordGroup` |
+| Boolean | `is/has/can/should` | `isDone` |
 | Hằng | UPPER_SNAKE | `DAILY_AI_LIMIT` |
-| Kiểu | PascalCase danh từ, không tiền tố `I`/`T` | `WordGroup` |
-| Cấm viết tắt | `ws`, `s3`–`s6`, `q39e`, `p3`, `pron`, `rd`, `ls`, `sp`, `tfng`, `cfg`, `res`, `e` (trừ `id`, `url`, `db`, `api`, `ai`, `srs`, `ipa`, `cefr`) | `speakingPart3Frames` thay `p3-frames` |
-| Không comment | tên tự giải thích | |
+| Viết tắt | cấm (`ws`, `s3`, `q39e`, `p3`, `pron`, `res`, `e`...); được giữ `id`, `url`, `db`, `api`, `ai`, `srs`, `ipa`, `cefr` | |
+| Comment | không viết | |
 
-## 6. Cách dời
+## 7. Thứ tự chuyển (theo hướng dẫn FSD "từ kiến trúc tự do")
 
-- Dời file bằng codemod `ts-morph` (`tools/codemods/`), tự sửa mọi import; không dời tay.
-- Mỗi chức năng một nhóm commit nhỏ; mỗi commit: type check 3 gói + test xanh.
-- Máy kiểm thêm (trong `npm test`): file ≤ 200 dòng, không chữ tiếng Việt ngoài `i18n/vi`, không import chéo vào bên trong chức năng khác.
+1. Máy kiểm trước (Steiger, boundaries, tiếng Việt), chỉ áp vào thư mục mới.
+2. Web: mỗi route thành 1 slice `_pages`, `app/*/page.tsx` chỉ re-export.
+3. Phần còn lại vào `shared` tạm, rồi trả code chỉ 1 màn dùng về màn đó.
+4. Chia segment `ui/model/api` trong từng slice; tách component lớn.
+5. Code ≥ 2 màn dùng thật → `features`/`entities`.
+6. Core: từng module sang `domain/application/infrastructure`; api: `routes/<module>.routes.ts`.
+7. i18n tách vi/en + bỏ tiếng Việt khỏi code.
+8. Gỡ danh sách chờ của linter; release.
