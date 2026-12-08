@@ -2,6 +2,12 @@
 
 Trạng thái: 🔄 đang làm (owner ok 2026-12-08)
 
+## Handoff (2026-12-08)
+- Đang ở: bước "Sửa từng nhóm màn". Owner: **chỉ sửa code web** (không sửa mockup nữa).
+- Xong (web): bố cục màn học chung; chip IELTS; Gia sư AI khung bên phải; Tôi có dòng band; Hôm nay rộng hết + "Sắp tới".
+- Tiếp theo (web): Ngữ pháp: nhóm cấp gấp/mở + thanh tiến độ trong thẻ (bảng lệch); Chế độ thi: thẻ "Tiếp tục bài đang làm dở"; rồi quét mọi màn `(app)` ở 1920 px tìm chỗ trống lớn (`node tools/mockup-vs-web.mjs <dir>`, SIZES=1920x1080).
+- File: [bảng lệch](../docs/reviews/2026-12-08-mockup-web/index.md), [tools/mockup-vs-web.mjs](../tools/mockup-vs-web.mjs). Dev server 3002 có lúc giữ code cũ → `docker restart exam-prep-web-web-1`.
+
 ### Input
 Owner 2026-12-08: "web và mock up khác nhau quá nhiều, về cả hành vi và màu, giao diện. phải fix cả mock up và giao diện cho giống nhau". Ảnh owner: mockup `#/redesign/practice` (sidebar còn "Tôi", ô Luyện tập 4 cột, Gia sư AI là khung bên phải) khác bản web.
 Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố cục, trống quá nhiều" (màn học Phát âm ở 1920 px).
