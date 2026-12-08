@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { bandBetween, DIFFICULTIES, EXAM_EXPERIENCES, EXAM_PURPOSES, reminderTime, type ProfileUpdate } from "./profile";
 
-/** Answers of the 10-step onboarding survey (step 9 only shows numbers, nothing to answer). */
 export function makeSurveySchema(today: string) {
   return z.object({
     display_name: z.string().trim().min(1, "errNameRequired").max(50, "errNameRequired"),
@@ -25,7 +24,6 @@ export type SurveyAnswers = z.infer<ReturnType<typeof makeSurveySchema>>;
 
 const clampBand = (n: number) => Math.min(9, Math.max(4, n));
 
-/** Listening and Reading aim 0.5 above the overall band, Writing and Speaking 0.5 below. */
 export function skillTargets(overall: number) {
   return {
     target_l: clampBand(overall + 0.5),
@@ -35,7 +33,6 @@ export function skillTargets(overall: number) {
   };
 }
 
-/** The body for `POST /me/onboarding`. */
 export function toOnboardingPayload(a: SurveyAnswers): ProfileUpdate {
   return { ...a, ...skillTargets(a.target_overall) } as ProfileUpdate;
 }

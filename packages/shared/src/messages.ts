@@ -1,4 +1,3 @@
-/** Validation error codes (the `message` of a zod issue) and their texts. Web and mobile show these under the field. */
 export const validationMessages = {
   vi: {
     errBandStep: "Band phải theo bước 0.5",

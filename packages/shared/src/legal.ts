@@ -1,7 +1,3 @@
-/**
- * Draft Terms of Use and Privacy Policy (Vietnamese). A lawyer must review them before launch.
- * A line starting with "• " is a bullet; the contact email is still a placeholder.
- */
 export type LegalKind = "terms" | "privacy";
 export type LegalDocument = { title: string; sections: { title: string; lines: string[] }[] };
 

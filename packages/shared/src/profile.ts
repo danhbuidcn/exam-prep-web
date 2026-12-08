@@ -5,7 +5,6 @@ import type { Database } from "./db-types";
 type Row<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Row"];
 type Without<T, K extends PropertyKey> = Omit<T, K | "user_id" | "created_at">;
 
-/** One flat object built from profiles, user_settings, ielts_profiles and toeic_profiles (see repo.ts). */
 export type Profile = Row<"profiles"> &
   Without<Row<"user_settings">, never> &
   Without<Row<"ielts_profiles">, "module"> & {
@@ -17,13 +16,11 @@ export type ProfileUpdate = Partial<Omit<Profile, "id" | "created_at" | "ai_dail
 
 export const bandStep = (n: number) => Number.isInteger(n * 2);
 
-/** A band in steps of 0.5 within [min, max]. */
 export const bandBetween = (min: number, max: number) =>
   z.number().min(min, "errBandRange").max(max, "errBandRange").refine(bandStep, "errBandStep");
 
 const band = bandBetween(4.0, 9.0);
 
-/** `HH:MM` (or `HH:MM:SS` as the database returns it) between 08:00 and 22:00. */
 export const reminderTime = z
   .string()
   .regex(/^\d{2}:\d{2}(:00)?$/, "errReminderRange")
@@ -77,7 +74,6 @@ export function makeProfileUpdateSchema(today: string) {
   });
 }
 
-/** Validates against "today" computed at parse time in DEFAULT_TIMEZONE. */
 export const profileUpdateSchema = {
   parse: (v: unknown): ProfileUpdate =>
     makeProfileUpdateSchema(todayInTimezone()).parse(v) as ProfileUpdate,
@@ -85,7 +81,6 @@ export const profileUpdateSchema = {
     makeProfileUpdateSchema(todayInTimezone()).safeParse(v),
 };
 
-/** `YYYY-MM-DD` plus a number of days. */
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

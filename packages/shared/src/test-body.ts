@@ -1,5 +1,3 @@
-// Shape of `tests.body` (Content project) and of `attempts.answers` (Personal project). See db-content.md.
-
 export type EvidenceSpan = { sectionIndex: number; start: number; end: number; text: string };
 export type ParaphrasePair = { question: string; passage: string };
 
@@ -8,7 +6,6 @@ export type TestQuestion = {
   number: number;
   prompt: string;
   choices?: { key: string; text: string }[];
-  /** Single question: accepted spellings. Choose-N: the N correct letters, one per point. */
   answers: string[];
   selectCount?: number;
   explanation?: string;
@@ -41,7 +38,6 @@ export type TestSection = {
 
 export type TestBody = { sections: TestSection[] };
 
-/** One saved answer. `value` is a string, or the chosen letters for choose-N. `reason` is set only when the learner changed it. */
 export type AttemptAnswer = { value?: string | string[]; flagged?: boolean; reason?: ErrorReason };
 
 export type AttemptAnswers = Record<string, AttemptAnswer>;

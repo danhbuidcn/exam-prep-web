@@ -2,11 +2,9 @@ import { reminderTime } from "./profile";
 import { studyPlan } from "./study-plan";
 import type { SurveyAnswers } from "./survey";
 
-/** What the wizard holds while the user answers; turned into SurveyAnswers at the end. */
 export type Draft = {
   display_name: string;
   purpose: SurveyAnswers["purpose"] | null;
-  /** "unsure" is stored as academic. */
   ielts_module: SurveyAnswers["ielts_module"] | "unsure" | null;
   exam_experience: SurveyAnswers["exam_experience"] | null;
   current_band: number | null;
@@ -15,7 +13,6 @@ export type Draft = {
   exam_date: string;
   no_exam_date: boolean;
   minutes_per_day: number;
-  /** Months to finish the road in (Q35). */
   road_pace: 12 | 9 | 6;
   reminder_time: string;
 };
@@ -39,7 +36,6 @@ export function initialDraft(displayName: string): Draft {
   };
 }
 
-/** True when "Continue" may be pressed on this step (1-based). */
 export function stepIsValid(step: number, d: Draft, today: string): boolean {
   switch (step) {
     case 1: return d.display_name.trim().length > 0;
@@ -53,7 +49,6 @@ export function stepIsValid(step: number, d: Draft, today: string): boolean {
   }
 }
 
-/** The answers sent to the server (the server checks them again). */
 export function toAnswers(d: Draft) {
   return {
     display_name: d.display_name.trim(),

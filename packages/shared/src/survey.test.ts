@@ -105,14 +105,12 @@ describe("studyPlan (survey step 9)", () => {
     expect(p.veryAmbitious).toBe(false);
   });
   it("enough hours → not ambitious", () => {
-    // 1 band = 150-250h; 52 weeks × 7h = 364h
     const p = studyPlan({ ...base, currentBand: 6, examDate: "2027-11-05" });
     expect(p.hoursNeeded).toEqual({ min: 150, max: 250 });
     expect(p.hoursAvailable).toBe(364);
     expect(p.veryAmbitious).toBe(false);
   });
   it("not enough hours → very ambitious", () => {
-    // 4 weeks × 7h = 28h < 150h
     const p = studyPlan({ ...base, currentBand: 6, examDate: "2026-12-04" });
     expect(p.hoursAvailable).toBe(28);
     expect(p.veryAmbitious).toBe(true);

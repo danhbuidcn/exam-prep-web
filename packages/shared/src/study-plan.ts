@@ -1,5 +1,4 @@
 export const HOURS_PER_BAND = { min: 150, max: 250 } as const;
-/** Used when the user does not know the current band. */
 export const ASSUMED_START_BAND = 3.0;
 
 export type StudyPlanInput = {
@@ -7,7 +6,6 @@ export type StudyPlanInput = {
   daysPerWeek: number;
   currentBand: number | null;
   targetBand: number;
-  /** `YYYY-MM-DD` or null when no exam is booked. */
   examDate: string | null;
   today: string;
 };
@@ -16,9 +14,7 @@ export type StudyPlan = {
   hoursPerWeek: number;
   bandsToGain: number;
   hoursNeeded: { min: number; max: number };
-  /** Hours until the exam date; null without a date. */
   hoursAvailable: number | null;
-  /** True when the hours until the exam are fewer than the minimum needed. */
   veryAmbitious: boolean;
 };
 
