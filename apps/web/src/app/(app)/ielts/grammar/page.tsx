@@ -16,7 +16,7 @@ export default async function GrammarPage({ searchParams }: { searchParams: Prom
         title={t(locale, "grammar.title")}
         action={<span className={cn(chip, chipTone.ok, "py-1 text-sm")}>{fill(t(locale, "grammar.doneOf"), { x: data.doneLessons, n: data.totalLessons })}</span>}
       />
-      <OverviewBody data={data} locale={locale} />
+      <OverviewBody data={data} locale={locale} searching={Boolean(query.q || query.skill)} />
     </div>
   );
 }

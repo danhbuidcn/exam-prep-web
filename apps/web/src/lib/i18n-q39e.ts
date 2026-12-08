@@ -1,6 +1,7 @@
 // Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state.", "day.upcoming", "retry." or "iv." (irregular verbs).
 export const q39eMessages = {
   vi: {
+    "grammar.tierSummary": "{t} chủ điểm · {x}/{n} bài",
     "iv.sub": "{n} động từ hay gặp, học theo nhóm cách biến đổi · đã thuộc {k}",
     "iv.mode": "Chế độ", "iv.table": "Bảng", "iv.quiz": "Luyện", "iv.filter": "Nhóm", "iv.all": "Tất cả",
     "iv.short.AAA": "A-A-A", "iv.short.ABB": "A-B-B", "iv.short.ABC": "A-B-C", "iv.short.ABA": "A-B-A", "iv.short.AAB": "A-A-B",
@@ -42,6 +43,7 @@ export const q39eMessages = {
     "state.retry": "Thử lại",
   },
   en: {
+    "grammar.tierSummary": "{t} topics · {x}/{n} lessons",
     "iv.sub": "{n} common verbs, learned by how they change · {k} known",
     "iv.mode": "Mode", "iv.table": "Table", "iv.quiz": "Practice", "iv.filter": "Pattern", "iv.all": "All",
     "iv.short.AAA": "A-A-A", "iv.short.ABB": "A-B-B", "iv.short.ABC": "A-B-C", "iv.short.ABA": "A-B-A", "iv.short.AAB": "A-A-B",

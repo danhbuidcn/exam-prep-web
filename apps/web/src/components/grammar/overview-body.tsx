@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Play, Target } from "lucide-react";
+import { ChevronDown, Play, Target } from "lucide-react";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListCard, ListGrid } from "@/components/list/list-card";
 import { frameStateOf } from "@/components/list/server";
@@ -12,7 +12,8 @@ export const GRAMMAR_PAGE_SIZE = 100;
 export const GRAMMAR_FILTERS = ["skill"];
 
 /** Grammar home below the title: the "Next" card, links, then the topic list (L8: search + skill filter; all topics at once, grouped by tier in course order) and the review sets. */
-export function OverviewBody({ data, locale }: { data: Overview; locale: Locale }) {
+/** `searching`: a search or filter is on, so every tier opens. */
+export function OverviewBody({ data, locale, searching = false }: { data: Overview; locale: Locale; searching?: boolean }) {
   const tr = (key: string) => t(locale, key);
   const name = (x: { name_en: string; name_vi: string }) => (locale === "vi" ? x.name_vi : x.name_en);
   const next = data.next;
@@ -20,6 +21,9 @@ export function OverviewBody({ data, locale }: { data: Overview; locale: Locale 
     { key: "skill", label: tr("list.f.skill"), options: (["w1", "w2", "speaking"] as const).map((s) => ({ value: s, label: tr(`grammar.skill.${s}`) })) },
   ];
   const groups = data.tiers.map((tier) => ({ tier, topics: data.list.items.filter((x) => x.tier === tier.code) })).filter((g) => g.topics.length > 0);
+  // Tiers fold like the mockup: the one being learned (the "Next" lesson's, else the first not finished) starts open.
+  const nextSlug = next.kind === "lesson" && "topicSlug" in next ? next.topicSlug : null;
+  const current = groups.find((g) => g.topics.some((x) => x.slug === nextSlug)) ?? groups.find((g) => g.topics.some((x) => x.done < x.lessons)) ?? groups[0];
 
   return (
     <>
@@ -63,30 +67,38 @@ export function OverviewBody({ data, locale }: { data: Overview; locale: Locale 
         defaultSize={GRAMMAR_PAGE_SIZE}
         paging={false}
       >
-        <div className="flex flex-col gap-6">
-          {groups.map(({ tier, topics }) => (
-            <section key={tier.id} aria-labelledby={`tier-${tier.code}`} className="flex flex-col gap-3" data-testid="grammar-tier">
-              <h2 id={`tier-${tier.code}`} className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">
-                {name(tier)}
-                {tier.band_label && <span className="text-sm font-normal text-muted-foreground">{tier.band_label}</span>}
-                <span className="text-sm font-normal text-muted-foreground">· {topics.length}</span>
-              </h2>
-              <ListGrid>
-                {topics.map((x) => (
-                  <ListCard
-                    key={x.id}
-                    title={x.name_en}
-                    sub={locale === "vi" ? x.name_vi : undefined}
-                    chip={x.mastered ? tr("grammar.mastered") : undefined}
-                    meta={[fill(tr("grammar.lessonsDone"), { x: x.done, n: x.lessons }), ...(x.band_chip ? [fill(tr("grammar.band"), { b: x.band_chip })] : [])]}
-                    href={`/ielts/grammar/${x.slug}`}
-                    action={tr("list.enter")}
-                    highlight={false}
-                  />
-                ))}
-              </ListGrid>
-            </section>
-          ))}
+        <div className="flex flex-col gap-3">
+          {groups.map(({ tier, topics }) => {
+            const done = topics.reduce((n, x) => n + x.done, 0);
+            const total = topics.reduce((n, x) => n + x.lessons, 0);
+            return (
+              <details key={tier.id} open={searching || tier.id === current?.tier.id} className="group/tier flex flex-col" data-testid="grammar-tier">
+                <summary className={cn(card, "flex min-h-14 cursor-pointer list-none items-center gap-x-2 px-4 py-3 group-open/tier:mb-3 group-open/tier:border-primary/40 group-open/tier:bg-primary/5 hover:border-primary/40 sm:px-5 [&::-webkit-details-marker]:hidden")}>
+                  <h2 id={`tier-${tier.code}`} className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 text-lg font-semibold">
+                    {name(tier)}
+                    {tier.band_label && <span className="text-sm font-normal text-muted-foreground">{tier.band_label}</span>}
+                  </h2>
+                  <span className="text-sm tabular-nums text-muted-foreground">{fill(tr("grammar.tierSummary"), { t: topics.length, x: done, n: total })}</span>
+                  <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open/tier:rotate-180" aria-hidden />
+                </summary>
+                <ListGrid>
+                  {topics.map((x) => (
+                    <ListCard
+                      key={x.id}
+                      title={x.name_en}
+                      sub={locale === "vi" ? x.name_vi : undefined}
+                      chip={x.mastered ? tr("grammar.mastered") : undefined}
+                      meta={[fill(tr("grammar.lessonsDone"), { x: x.done, n: x.lessons }), ...(x.band_chip ? [fill(tr("grammar.band"), { b: x.band_chip })] : [])]}
+                      href={`/ielts/grammar/${x.slug}`}
+                      action={tr("list.enter")}
+                      highlight={x.slug === nextSlug}
+                      progress={x.lessons ? x.done / x.lessons : 0}
+                    />
+                  ))}
+                </ListGrid>
+              </details>
+            );
+          })}
         </div>
       </ListFrame>
 

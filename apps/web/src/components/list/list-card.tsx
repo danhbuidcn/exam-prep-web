@@ -22,7 +22,7 @@ export function ListRows({ children }: { children: React.ReactNode }) {
 
 /** Card of the long-list mockup (`.ls-card`): kicker + optional chip, title, subtitle, meta line and an outline button. */
 export function ListCard({
-  kick, chip, chipTone = "success", title, sub, meta = [], href, action, highlight, disabled,
+  kick, chip, chipTone = "success", title, sub, meta = [], href, action, highlight, disabled, progress,
 }: {
   kick?: string;
   chip?: string;
@@ -35,16 +35,21 @@ export function ListCard({
   highlight?: boolean;
   /** Not openable (no link, no button, dimmed). */
   disabled?: boolean;
+  /** Share done, 0–1: a thin bar above the meta line. */
+  progress?: number;
 }) {
   const tones = { success: "bg-success/12 text-success", primary: "bg-primary/10 text-primary-text", muted: "bg-muted text-muted-foreground" };
   return (
     <article className={cn("relative flex min-w-0 flex-col gap-2 overflow-hidden rounded-[20px] border bg-card py-4 pl-5 pr-4 transition-[transform,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-pop)] before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:bg-primary/40 motion-reduce:transition-none", !disabled && "hover:-translate-y-0.5 hover:shadow-card", highlight && "border-primary ring-1 ring-primary/30 before:bg-primary", disabled && "opacity-55")} data-disabled={disabled || undefined} data-testid="list-card">
-      <div className="flex min-h-6 items-center justify-between gap-2">
-        <span className="text-xs font-semibold leading-4 text-muted-foreground">{kick}</span>
-        {chip && <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[chipTone])}>{chip}</span>}
-      </div>
+      {(kick || chip) && (
+        <div className="flex min-h-6 items-center justify-between gap-2">
+          <span className="text-xs font-semibold leading-4 text-muted-foreground">{kick}</span>
+          {chip && <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[chipTone])}>{chip}</span>}
+        </div>
+      )}
       <b className="text-base font-semibold leading-6 [overflow-wrap:anywhere]">{disabled ? title : <Link href={href} className="hover:underline">{title}</Link>}</b>
       {sub && <p className="text-sm leading-5 text-muted-foreground [overflow-wrap:anywhere]">{sub}</p>}
+      {progress !== undefined && <span className="mt-auto block h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden><i className="block h-full rounded-full bg-primary" style={{ width: `${Math.round(Math.max(0, Math.min(1, progress)) * 100)}%` }} /></span>}
       <div className="mt-auto flex items-center justify-between gap-2 pt-1">
         <span className="flex flex-wrap gap-x-2.5 gap-y-1 text-xs leading-4 text-muted-foreground">{meta.map((m, i) => <span key={i}>{m}</span>)}</span>
         {action && !disabled && <Link href={href} className={outlineButton}>{action}</Link>}
