@@ -89,7 +89,14 @@ apps/api/src/
   routes/<module>.routes.ts      mỗi module core 1 file: đọc + kiểm input (zod) → gọi 1 use-case → trả JSON
 ```
 
-## 5. Máy kiểm (trong `npm test`)
+## 5. Mã lỗi
+
+- Một bảng duy nhất: `packages/shared/src/errors/error-catalog.ts` (`mã → HTTP status + câu tiếng Anh cho log`).
+- Core và api chỉ ném `new AppError("<mã>", params?)`; không tạo lớp lỗi riêng, không viết câu lỗi tại chỗ.
+- `apps/api/src/errors.ts` trả `{ error: { code, message, params? } }` với status theo bảng; lỗi zod → `validation_error`.
+- Web nhận lại `AppError`, hiện chữ bằng `t("errors.<mã>")`.
+
+## 6. Máy kiểm (trong `npm test`)
 
 | Kiểm | Công cụ |
 | --- | --- |
@@ -100,7 +107,7 @@ apps/api/src/
 
 Trong lúc chuyển: linter chỉ kiểm thư mục đã theo kiến trúc mới; thư mục cũ nằm trong danh sách chờ, chuyển xong thì gỡ khỏi danh sách.
 
-## 6. Đặt tên
+## 7. Đặt tên
 
 | Loại | Quy tắc | Ví dụ |
 | --- | --- | --- |
@@ -113,7 +120,7 @@ Trong lúc chuyển: linter chỉ kiểm thư mục đã theo kiến trúc mới
 | Viết tắt | cấm (`ws`, `s3`, `q39e`, `p3`, `pron`, `res`, `e`...); được giữ `id`, `url`, `db`, `api`, `ai`, `srs`, `ipa`, `cefr` | |
 | Comment | không viết | |
 
-## 7. Thứ tự chuyển (theo hướng dẫn FSD "từ kiến trúc tự do")
+## 8. Thứ tự chuyển (theo hướng dẫn FSD "từ kiến trúc tự do")
 
 1. Máy kiểm trước (Steiger, boundaries, tiếng Việt), chỉ áp vào thư mục mới.
 2. Web: mỗi route thành 1 slice `_pages`, `app/*/page.tsx` chỉ re-export.

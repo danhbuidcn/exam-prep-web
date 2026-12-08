@@ -1,5 +1,5 @@
 ## Handoff
-Đang chạy `/loop`: mỗi vòng lấy bước `[ ]` đầu tiên chạy được, làm, test xanh, commit nhỏ, tick. Thứ tự: E1 → I1 → P4 (core từng module) → P5 → web (P1–P3, khi phiên web rảnh). Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
+Đang chạy `/loop`: mỗi vòng lấy bước `[ ]` đầu tiên chạy được, làm, test xanh, commit nhỏ, tick. Thứ tự: I1 → P4 (core từng module) → P5 → web (P1–P3, khi phiên web rảnh). Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
 
 # Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng)
 
@@ -28,7 +28,7 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [x] P0 — Máy kiểm trong `npm run check` (chạy trước `npm test`): Steiger (web), eslint-plugin-boundaries (core/api), `tools/code-checks.mjs` (≤ 200 dòng, không tiếng Việt, không comment; nợ cũ `tools/baselines/`). Đã thử: import ngang `_pages` và domain→infrastructure đều bị chặn
 - [x] P0b — Xoá comment toàn bộ code bằng `tools/strip-comments.mjs` (baseline comment = 0)
 - [x] P4a — core: hạ tầng chung vào `platform/` (database, ai, errors, user-context) bằng codemod `tools/codemods/move-files.mjs` (6d9882ec)
-- [ ] E1 — Mã lỗi quản lý tập trung (owner 2026-12-08): `packages/shared/src/errors/error-codes.ts` một bảng `mã → HTTP status + key i18n`; core ném `AppError(code)`; api ánh xạ theo bảng; web dịch `errors.<mã>`
+- [x] E1 — Mã lỗi quản lý tập trung (owner 2026-12-08): `packages/shared/src/errors/error-codes.ts` một bảng `mã → HTTP status + key i18n`; core ném `AppError(code)`; api ánh xạ theo bảng; web dịch `errors.<mã>` → xong: 83 mã ở `packages/shared/src/errors/error-catalog.ts`, 117 chỗ ném lỗi đổi sang `AppError`, `apps/web/src/lib/api.ts` ném lại `AppError` (ccbbf3fd, 114b4766, 05f0c145). Chữ dịch `errors.<mã>` làm cùng I1
 - [ ] I1 — i18n đổi tên có nghĩa (owner: `i18n-s6` → tên có nghĩa): `shared/i18n/vi/<khu-vực>.ts` + `shared/i18n/en/<khu-vực>.ts`, bỏ `i18n-s3..s6`, `i18n-q39e`
 - [ ] P1 — web: route Next.js sang `apps/web/app/`, mỗi màn 1 slice `src/_pages/<khu-vực>/<màn>/`, page.tsx chỉ re-export
 - [ ] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
