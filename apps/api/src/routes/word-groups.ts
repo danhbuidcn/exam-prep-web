@@ -6,7 +6,6 @@ import { readJson } from "../request";
 
 export function mountWordGroups(app: Hono<Env>) {
   app.get("/ielts/vocab/groups", async (c) => c.json(await listGroups(c.get("user"))));
-  // Paged lists (search `q`, filters, `page`/`size`): docs/specs/design/lists.md
   app.get("/ielts/vocab/group-list", async (c) => c.json(await listGroupPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/root-list", async (c) => c.json(await listRootPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/overview", async (c) => {

@@ -8,11 +8,6 @@ import { readJson } from "../request";
 import { ApiError } from "../errors";
 
 
-/**
- * POST /ielts/tutor/chat: streams the tutor's answer as plain text (the `<meta>` block is still in it;
- * the client splits it). Failures before the first word cost no AI call:
- * 503 `{error:"noai"}` (no key), 429 `{error:"quota", scope}` (daily cap), 502 `{error:"failed"}` (provider error).
- */
 export function mountTutor(app: Hono<Env>) {
   app.post("/ielts/tutor/chat", async (c) => {
     const body = tutorRequestSchema.parse(await readJson(c.req));
@@ -35,7 +30,6 @@ export function mountTutor(app: Hono<Env>) {
       today: day,
     });
 
-    // Read the first chunk before answering, so a provider error is a clean 502 and costs no call.
     const chunks = provider.chat({ system, messages })[Symbol.asyncIterator]();
     let first: IteratorResult<string>;
     try {

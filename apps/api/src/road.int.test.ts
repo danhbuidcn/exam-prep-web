@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users";
@@ -102,7 +101,6 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
 
   it("a known level picks the start unit of its tier once", async () => {
     await admin().from("ielts_profiles").update({ current_band: 5.5, road_start_unit: null }).eq("user_id", a.id);
-    // `a` already progressed in unit 1; a persisted start unit follows the band.
     const road = await json(await call("GET", "/ielts/road", tokenA));
     expect(road.current.index).toBe(21);
     const { data } = await admin().from("ielts_profiles").select("road_start_unit").eq("user_id", a.id).single();

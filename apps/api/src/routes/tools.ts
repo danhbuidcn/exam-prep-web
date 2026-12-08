@@ -13,7 +13,6 @@ const sampleBody = z.object({
 });
 
 export function mountTools(app: Hono<Env>) {
-  // 200 `{status: "done"|"too_short"|"unavailable"|"quota"|"timeout"|"failed", ...}`
   app.post("/ielts/tools/grade-writing", async (c) => c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await readJson(c.req)))));
   app.post("/ielts/tools/sample-writing", async (c) => c.json(await sampleWritingFor(c.get("user"), sampleBody.parse(await readJson(c.req)))));
 }

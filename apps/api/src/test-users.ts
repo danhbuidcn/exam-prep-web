@@ -13,12 +13,10 @@ export const admin = () => createClient<Database>(url, service, { auth: { persis
 export type TestUser = {
   id: string;
   email: string;
-  /** Signed in with the anon key, so RLS applies like in the app. */
   client: SupabaseClient<Database>;
   remove(): Promise<void>;
 };
 
-/** Creates a throwaway user (own profile via the signup trigger); `remove()` cascades all its rows. */
 export async function createTestUser(): Promise<TestUser> {
   const email = `test-${randomUUID()}@example.com`;
   const password = "test-password-123";

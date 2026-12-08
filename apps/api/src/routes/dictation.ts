@@ -14,7 +14,6 @@ export function mountDictation(app: Hono<Env>) {
     return c.json(await startDictation(c.get("user"), c.req.param("id"), mode), 201);
   });
   app.post("/ielts/dictation/attempts/:id/check", async (c) => {
-    // `hints` from older clients is accepted and ignored: the server counts hints itself (C1).
     const input = z.object({ index: z.number().int().min(0).max(50), answers: z.array(z.string().max(60)).max(60), hints: z.number().int().min(0).max(60).optional() }).parse(await readJson(c.req));
     return c.json(await checkDictationSentence(c.get("user"), c.req.param("id"), { index: input.index, answers: input.answers }));
   });

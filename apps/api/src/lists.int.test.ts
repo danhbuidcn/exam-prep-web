@@ -1,5 +1,3 @@
-// @vitest-environment node
-// Needs local Supabase with the seeded sample content. Contract: docs/specs/design/lists.md (q, filter keys, page/size or offset/limit, total, facets).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { createTestUser, hasSupabase, type TestUser } from "./test-users";

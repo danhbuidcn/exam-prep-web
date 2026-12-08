@@ -37,7 +37,6 @@ export function mountPronunciation(app: Hono<Env>) {
     return c.json(await answerPronunciationItem(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
 
-  // Multipart: audio (webm/ogg/mp4/wav, ≤ 5 MB) + index + durationMs.
   app.post("/ielts/pronunciation/attempts/:id/say", async (c) => {
     let form: Record<string, unknown>;
     try {

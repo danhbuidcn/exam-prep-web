@@ -12,13 +12,6 @@ const answerBody = z.object({
   durationMs: z.coerce.number().int().min(0).max(300_000).default(0),
 });
 
-/**
- * GET  /ielts/speaking/exam/start?mode=full|quick[&testId]: the questions in speaking order, with prep/speak seconds.
- * POST /ielts/speaking/exam/answer: grades one answer (one AI call). Always 200 `{status}`, where status is
- *   `done` (+ result) · `too_short` (speak again) · `noai` (no key) · `failed` (try again) · `quota` (+ scope: global|user|provider).
- *   The learner never sees these codes; the screen shows a friendly sentence for each.
- * POST /ielts/speaking/exam/finish: sums the graded answers into the final bands (no AI call).
- */
 export function mountExaminer(app: Hono<Env>) {
   app.get("/ielts/speaking/exam/start", async (c) => {
     const mode = z.enum(["full", "quick"]).default("full").parse(c.req.query("mode") ?? undefined);

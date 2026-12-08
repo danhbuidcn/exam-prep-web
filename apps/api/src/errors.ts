@@ -15,7 +15,6 @@ export class ApiError extends Error {
   }
 }
 
-/** Every failure leaves the API as `{ error: { code, message } }`. */
 export function onError(err: Error, c: Context) {
   if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, STATUS[err.code]);
   if (err instanceof NotFoundError) return c.json({ error: { code: "not_found", message: err.message } }, 404);

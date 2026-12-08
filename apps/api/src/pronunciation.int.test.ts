@@ -1,5 +1,3 @@
-// @vitest-environment node
-// Needs both local databases and the seeded pronunciation content (node content/scripts/seed-pronunciation.mjs).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -70,20 +68,17 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     const wrong = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: 0, value: "4" }));
     expect(wrong).toMatchObject({ correct: false, first: true });
     expect(wrong.item.why).toBeTruthy();
-    // The redo round grades but does not change the score.
     const redo = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: 0, value: correctAnswer(items[0]) }));
     expect(redo).toMatchObject({ correct: true, first: false });
     for (let i = 1; i < items.length; i++) {
       const res = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: i, value: correctAnswer(items[i]) }));
       expect(res.correct, `item ${i}`).toBe(true);
     }
-    // Another learner cannot touch this run.
     expect((await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenB, { index: 1, value: "3" })).status).toBe(404);
     const result = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA));
     expect(result).toMatchObject({ code: "s0-1", percent: 88, passed: true, correct: 7, counted: 8, opened: { code: "s0-2" }, unitDone: null });
     expect(result.wrong).toHaveLength(1);
     expect(result.wrong[0]).toMatchObject({ index: 0, label: "cat" });
-    // Finishing twice changes nothing.
     expect(await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA))).toMatchObject({ percent: 88, passed: true });
 
     const view = await json(await call("GET", "/ielts/pronunciation", tokenA));

@@ -23,7 +23,6 @@ const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 export function mountShadowing(app: Hono<Env>) {
   app.get("/ielts/shadowing", async (c) => c.json({ items: await listShadowing(c.get("user")) }));
   app.get("/ielts/shadowing/:id", async (c) => c.json(await getShadowing(c.get("user"), lessonId.parse(c.req.param("id")))));
-  // Q28: the learner's own audio, in two steps (the browser puts the file straight into Storage; see startUserAudioUpload).
   app.post("/ielts/shadowing/upload", async (c) => {
     const input = z.object({ mimeType: z.string().max(60), size: z.number().int().min(1).max(USER_AUDIO_MAX_BYTES, "Audio over 15 MB") }).parse(await readJson(c.req));
     if (!USER_AUDIO_TYPES[input.mimeType]) throw new ApiError("validation_error", "Audio must be mp3, m4a, wav, ogg or webm");
@@ -48,7 +47,6 @@ export function mountShadowing(app: Hono<Env>) {
     await deleteUserAudio(c.get("user"), id);
     return c.json({ ok: true });
   });
-  // `said` is what speech to text heard (POST /ielts/speaking/transcribe); the server scores it and pays XP.
   app.post("/ielts/shadowing/:id/score", async (c) => {
     const input = z.object({ index: z.number().int().min(0).max(500), said: z.string().max(2000) }).parse(await readJson(c.req));
     return c.json(await scoreShadowSentence(c.get("user"), lessonId.parse(c.req.param("id")), input.index, input.said));

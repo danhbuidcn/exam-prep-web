@@ -23,7 +23,6 @@ const doneSchema = z.array(testletSchema).max(3);
 const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export function mountPlan(app: Hono<Env>) {
-  // ---- F2: placement check (Reading + Listening) ----
   app.post("/ielts/diagnostic/next", async (c) => {
     const input = z.object({ skill: z.enum(["reading", "listening"]), done: doneSchema }).parse(await readJson(c.req));
     return c.json(await nextTestlet(c.get("user"), input.skill, input.done));
@@ -33,10 +32,8 @@ export function mountPlan(app: Hono<Env>) {
     return c.json(await finishPlacement(c.get("user"), input), 201);
   });
 
-  // ---- F4: predicted band ----
   app.get("/ielts/bands", async (c) => c.json(await readPredictedBands(c.get("user"))));
 
-  // ---- F5 + F6: plan ----
   app.get("/ielts/plan/today", async (c) => c.json(await readTodayPlan(c.get("user"))));
   app.get("/ielts/plan", async (c) => {
     const day = c.req.query("day");
@@ -44,14 +41,11 @@ export function mountPlan(app: Hono<Env>) {
   });
   app.post("/ielts/plan/regenerate", async (c) => c.json(await regeneratePlan(c.get("user"))));
 
-  // ---- F11: learning road ----
   mountRoad(app);
 
-  // ---- F8: dashboard ----
   app.get("/ielts/dashboard", async (c) => c.json(await readDashboardHeader(c.get("user"))));
   app.get("/ielts/resume", async (c) => c.json({ resume: await readResume(c.get("user")) }));
 
-  // ---- F10: statistics ----
   app.get("/ielts/stats", async (c) => {
     const range = z.enum(STATS_RANGES).catch("month").parse(c.req.query("range"));
     return c.json(await readStats(c.get("user"), range));

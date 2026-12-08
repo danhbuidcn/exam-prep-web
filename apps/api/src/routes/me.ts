@@ -10,7 +10,6 @@ export function mountMe(app: Hono<Env>) {
 
   app.patch("/me", async (c) => c.json(await updateProfile(c.get("user"), (await readJson(c.req)) as ProfileUpdate)));
 
-  // Saves the survey answers and marks the user as onboarded.
   app.post("/me/onboarding", async (c) => {
     const answers = (await readJson(c.req)) as ProfileUpdate;
     return c.json(await updateProfile(c.get("user"), { ...answers, onboarded_at: new Date().toISOString() }));
@@ -18,7 +17,6 @@ export function mountMe(app: Hono<Env>) {
 
   app.get("/me/consents", async (c) => c.json(await readConsents(c.get("user"))));
 
-  // Adds a row: agreeing and withdrawing are both new rows. policy_version is optional (defaults to the current texts).
   app.post("/me/consents", async (c) => {
     const body = ((await readJson(c.req)) as ProfileUpdate) as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
     const { kind, granted, policy_version: version } = body;
@@ -32,7 +30,6 @@ export function mountMe(app: Hono<Env>) {
 
   app.get("/me/ai-usage", async (c) => c.json(await readAiUsage(c.get("user"))));
 
-  // Permanent: removes the auth user and every row and voice file of the user.
   app.delete("/me", requireFreshAuth, async (c) => {
     await deleteAccount(c.get("user"));
     return c.body(null, 204);

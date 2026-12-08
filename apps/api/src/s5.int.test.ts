@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users";
@@ -42,13 +41,11 @@ describe.skipIf(!hasSupabase || !hasContent)("S5 endpoints", () => {
   it("today's plan is created once and always has tasks", async () => {
     const first = await json(await call("GET", "/ielts/plan/today", tokenA));
     expect(first.weekIndex).toBe(1);
-    // A week first opened mid-week has nothing to make up from the days before.
     expect(first.makeup).toEqual([]);
     const second = await json(await call("GET", "/ielts/plan/today", tokenA));
     expect(second.required.map((i: { id: string }) => i.id)).toEqual(first.required.map((i: { id: string }) => i.id));
     const { count } = await admin().from("plans").select("id", { count: "exact", head: true }).eq("user_id", a.id);
     expect(count).toBe(1);
-    // Rest days have no task; every other day has some.
     if (!first.rest) {
       expect(first.totalCount).toBeGreaterThan(0);
       expect(first.requiredMinutes).toBeGreaterThanOrEqual(96);
@@ -88,7 +85,6 @@ describe.skipIf(!hasSupabase || !hasContent)("S5 endpoints", () => {
     const res = await call("POST", "/ielts/diagnostic/finish", tokenA, { reading: [{ ref: next.ref, answers: {} }], listening: [] });
     expect(res.status).toBe(201);
     const outcome = await json(res);
-    // All wrong at medium: 4.0 + 0 = 4.0.
     expect(outcome.reading.band).toBe(4);
     expect(outcome.listening).toBeNull();
     const header = await json(await call("GET", "/ielts/dashboard", tokenA));

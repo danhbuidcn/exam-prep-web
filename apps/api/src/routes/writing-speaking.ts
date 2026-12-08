@@ -47,7 +47,6 @@ import { ApiError } from "../errors";
 const uuid = z.string().uuid();
 const MAX_AUDIO = 20 * 1024 * 1024;
 
-/** Reads a multipart answer: audio file (optional when silent) + numbers. */
 async function audioForm(req: { parseBody(): Promise<Record<string, unknown>> }) {
   let form: Record<string, unknown>;
   try {
@@ -71,7 +70,6 @@ async function audioForm(req: { parseBody(): Promise<Record<string, unknown>> })
 export function mountWritingSpeaking(app: Hono<Env>) {
   app.get("/ielts/ws/quota", async (c) => c.json(await aiQuota(c.get("user"))));
 
-  // ---- Writing (F1–F3) ----
   app.get("/ielts/writing/tests", async (c) => {
     const module = c.req.query("module") === "general" ? "general" : "academic";
     return c.json(await listWriting(c.get("user"), module, c.req.query()));
@@ -100,7 +98,6 @@ export function mountWritingSpeaking(app: Hono<Env>) {
     return c.json(await regradeWriting(c.get("user"), uuid.parse(c.req.param("id")), task));
   });
 
-  // ---- Short writing (F9): sentences / paragraph of the foundation tier ----
   app.post("/ielts/writing/short", async (c) => {
     const input = z.object({ unit: z.number().int().min(3).max(12), fresh: z.boolean().optional() }).parse(await readJson(c.req));
     return c.json(await openShortWriting(c.get("user"), input.unit, { fresh: input.fresh }));
@@ -117,7 +114,6 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   app.post("/ielts/writing/short/:id/refresh", async (c) => c.json(await refreshShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
   app.post("/ielts/writing/short/:id/regrade", async (c) => c.json(await regradeShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
 
-  // ---- Speaking (F1, F4, F5) ----
   app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"), c.req.query())));
   app.post("/ielts/speaking/attempts", async (c) => {
     const input = z.object({ testId: uuid, parts: z.array(z.number().int().min(1).max(3)).min(1).max(3) }).parse(await readJson(c.req));
@@ -143,7 +139,6 @@ export function mountWritingSpeaking(app: Hono<Env>) {
     const index = z.coerce.number().int().min(0).parse(c.req.param("index"));
     return c.json({ url: await answerAudioUrl(c.get("user"), uuid.parse(c.req.param("id")), index) });
   });
-  // F6 "Nói lại cả câu": speech to text only, nothing stored.
   app.post("/ielts/speaking/transcribe", async (c) => {
     const { audio, mimeType, durationMs } = await audioForm(c.req);
     if (!audio) throw new ApiError("validation_error", "audio is required");
@@ -151,7 +146,6 @@ export function mountWritingSpeaking(app: Hono<Env>) {
     return c.json(await transcribeOnce(audio, mimeType, durationMs));
   });
 
-  // ---- Impromptu (F7) ----
   app.get("/ielts/impromptu/spin", async (c) => {
     const part = z.coerce.number().int().min(1).max(3).parse(c.req.query("part") ?? "1");
     const category = c.req.query("category") || null;
@@ -163,7 +157,6 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   });
   app.get("/ielts/impromptu/history", async (c) => c.json({ items: await impromptuHistory(c.get("user")) }));
 
-  // ---- Feedback (F6, F8) ----
   app.get("/ielts/feedback", async (c) => c.json(await listFeedback(c.get("user"), c.req.query())));
   app.get("/ielts/feedback/samples", async (c) => c.json(await feedbackSamples()));
   app.get("/ielts/feedback/mistakes", async (c) => c.json(await listWsMistakes(c.get("user"), c.req.query())));

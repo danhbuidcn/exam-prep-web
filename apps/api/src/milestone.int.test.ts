@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users";
@@ -12,7 +11,6 @@ const call = (method: string, path: string, tok: string) => app.request(`/api/v1
 
 type Step = { no: number; type: string; state: string; items: { id: string; kind: string; done: boolean; href: string | null }[] };
 
-/** Finishes every open step of the current road unit through the API, up to (not including) a milestone check. */
 async function finishUnit(key: string) {
   for (let guard = 0; guard < 12; guard++) {
     const unit = await json(await call("GET", `/ielts/road/units/${key}`, tokenA));
@@ -31,12 +29,10 @@ async function finishExam() {
   if (error) throw error;
 }
 
-// Each test walks a whole unit through the API.
 describe.skipIf(!hasSupabase)("F11 milestone check", { timeout: 30_000 }, () => {
   beforeAll(async () => {
     a = await createTestUser();
     tokenA = await token(a);
-    // Start at unit 12 (foundation), placement skipped: one unit before the trophy of milestone 1.
     await admin().from("ielts_profiles").update({ road_start_unit: 12, target_overall: 7 }).eq("user_id", a.id);
     await call("POST", "/ielts/road/skip-diagnostic", tokenA);
   });
@@ -56,7 +52,6 @@ describe.skipIf(!hasSupabase)("F11 milestone check", { timeout: 30_000 }, () => 
     const trophy = (road.current.steps as Step[]).at(-1)!;
     expect(trophy).toMatchObject({ type: "milestone", milestone: 1, state: "current" });
     expect(trophy.items).toEqual([expect.objectContaining({ id: "m1c1", kind: "milestone_check", href: "/ielts/plan/milestone/1" })]);
-    // The check item is finished by the check, not by a take screen.
     expect((await call("POST", "/ielts/road/items/m1c1/done", tokenA)).status).toBe(409);
   });
 
@@ -98,7 +93,6 @@ describe.skipIf(!hasSupabase)("F11 milestone check", { timeout: 30_000 }, () => 
     expect(last.items.find((i) => i.kind === "milestone_check")).toMatchObject({ id: "m1r1s10i2", href: "/ielts/plan/milestone/1" });
 
     const ready = await json(await call("GET", "/ielts/road/milestones/1", tokenA));
-    // The exam taken before the retry unit does not count again.
     expect(ready).toMatchObject({ state: "ready", attempt: 2, examDone: false, checkKey: "m1r1s10i2" });
     await finishExam();
 
@@ -111,7 +105,6 @@ describe.skipIf(!hasSupabase)("F11 milestone check", { timeout: 30_000 }, () => 
 
   it("passing the 3 conditions opens unit 13 and the next milestone", async () => {
     await finishUnit("m1r2");
-    // Meet the 3 conditions: a band of 6 and 2,500 learned words (FSRS Review cards).
     await admin().from("ielts_profiles").update({ current_band: 6 }).eq("user_id", a.id);
     const words = await admin()
       .from("user_words")

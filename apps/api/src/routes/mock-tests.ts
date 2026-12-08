@@ -22,7 +22,6 @@ const startSchema = z.object({
 const progressSchema = z.object({ answers: answersSchema, elapsedSeconds: z.number().int().min(0) });
 
 export function mountMockTests(app: Hono<Env>) {
-  // List of tests with the user's progress on each (open attempt, practised parts).
   app.get("/ielts/tests", async (c) => {
     const skill = c.req.query("skill");
     const module = c.req.query("module");
@@ -32,7 +31,6 @@ export function mountMockTests(app: Hono<Env>) {
     return c.json({ tests: tests.map((t) => ({ ...t, progress: progress[t.id] })) });
   });
 
-  // Paged list of tests (search, series, page) and of the learner's history: docs/specs/design/lists.md
   app.get("/ielts/test-list", async (c) => {
     const skill = c.req.query("skill");
     if (skill && skill !== "listening" && skill !== "reading") throw new ApiError("validation_error", "skill must be listening or reading");
@@ -40,7 +38,6 @@ export function mountMockTests(app: Hono<Env>) {
   });
   app.get("/ielts/history", async (c) => c.json(await historyPage(c.get("user"), c.req.query())));
 
-  // Parts of every test with their topic and question types, for the "by topic" and "by type" views.
   app.get("/ielts/facets", async (c) => c.json({ facets: await listTestFacets("ielts") }));
 
   app.post("/ielts/attempts", async (c) => {
@@ -52,14 +49,12 @@ export function mountMockTests(app: Hono<Env>) {
 
   app.get("/ielts/attempts/:id", async (c) => c.json(await getAttempt(c.get("user"), c.req.param("id"))));
 
-  // The test to take. Answers are sent only when the learner chose instant feedback (never in exam mode).
   app.get("/ielts/attempts/:id/test", async (c) => {
     const attempt = await getAttempt(c.get("user"), c.req.param("id"));
     const reveal = attempt.feedback_mode === "instant" && attempt.mode !== "exam";
     return c.json(await testForTaking(attempt.test_ref!, attempt.content_version!, reveal));
   });
 
-  // Leaving the page: keep the answers, do not grade.
   app.put("/ielts/attempts/:id", async (c) => {
     const { answers, elapsedSeconds } = progressSchema.parse(await readJson(c.req));
     await saveProgress(c.get("user"), c.req.param("id"), answers, elapsedSeconds);
@@ -78,10 +73,8 @@ export function mountMockTests(app: Hono<Env>) {
 
   app.get("/ielts/attempts/:id/result", async (c) => c.json(await readResult(c.get("user"), c.req.param("id"))));
 
-  // Wrong and blank questions of the last 30 days, with the guessed reason.
   app.get("/ielts/error-log", async (c) => c.json(await errorLogPage(c.get("user"), c.req.query())));
 
-  // The learner changes the reason of one question; `reason: null` goes back to the guess.
   app.put("/ielts/attempts/:id/reason", async (c) => {
     const { questionId, reason } = z
       .object({ questionId: z.string().min(1), reason: z.enum(["time_out", "unknown_word", "trap", "paraphrase"]).nullable() })

@@ -11,12 +11,10 @@ const checkSchema = z.object({
 });
 
 export function mountLessons(app: Hono<Env>) {
-  // `open` exercise: one AI check. Answers `{ status: "done", result: { ok, feedback_vi, better } }` or `{ status: "unavailable" | "quota" | "timeout" | "failed" }`.
   app.post("/ielts/lessons/check", async (c) => {
     const input = checkSchema.parse(await readJson(c.req));
     if (!aiAvailable()) return c.json({ status: "unavailable" });
     return c.json(await checkLessonAnswer(c.get("user"), input));
   });
-  // First finish of a lesson: +30 XP once.
   app.post("/ielts/lessons/:code/done", async (c) => c.json(await finishLesson(c.get("user"), c.req.param("code"))));
 }

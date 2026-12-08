@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { admin, createTestUser, hasSupabase, type TestUser } from "./test-users";
@@ -20,7 +19,6 @@ const call = (method: string, path: string, tok: string, body?: unknown) =>
 const BYTES = new Uint8Array(2048).fill(7);
 const TRANSCRIPT = "Hello there. This is my own audio.\nSecond line here!";
 
-/** The whole flow the browser does: upload url, put the file in Storage, save the lesson. */
 async function addLesson(user: TestUser, tok: string, title = "My talk") {
   const start = await json(await call("POST", "/ielts/shadowing/upload", tok, { mimeType: "audio/mpeg", size: BYTES.length }));
   const put = await user.client.storage.from("shadowing-user-audio").uploadToSignedUrl(start.path, start.token, BYTES, { contentType: "audio/mpeg" });

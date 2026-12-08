@@ -7,7 +7,6 @@ import { ApiError } from "./errors";
 
 export type Env = { Variables: { user: UserContext } };
 
-/** A Supabase client that acts as the token's user (RLS applies). */
 export function userClient(token: string): SupabaseClient<Database> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -24,10 +23,6 @@ function bearerToken(header: string | undefined): string {
   return token;
 }
 
-/**
- * Reads `Authorization: Bearer <token>`, verifies the JWT locally with getClaims() (no round trip to
- * Supabase Auth; the signing keys are cached), sets `user` on the context.
- */
 export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
   const token = bearerToken(c.req.header("Authorization"));
   const db = userClient(token);
@@ -38,7 +33,6 @@ export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
   await next();
 };
 
-/** For sensitive actions (delete account): also asks Supabase Auth, so a revoked session or deleted user is refused. */
 export const requireFreshAuth: MiddlewareHandler<Env> = async (c, next) => {
   const token = bearerToken(c.req.header("Authorization"));
   const { data, error } = await c.get("user").db.auth.getUser(token);

@@ -1,5 +1,3 @@
-// @vitest-environment node
-// Needs local Supabase with the F9 migrations and the seeded pilot groups (node content/scripts/word-groups/seed.mjs).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "./app";
 import { createTestUser, hasSupabase, type TestUser } from "./test-users";
@@ -75,7 +73,7 @@ describe.skipIf(!hasSupabase)("L1/L2 paged group and root lists", () => {
     const roots = await get("/ielts/vocab/group-list?type=root&size=100");
     expect(roots.items.every((g: { type: string }) => g.type === "root")).toBe(true);
     const search = await get("/ielts/vocab/group-list?q=" + encodeURIComponent("suspend"));
-    expect(search.total).toBeGreaterThan(0); // found through the word inside the group
+    expect(search.total).toBeGreaterThan(0);
     expect((await get("/ielts/vocab/group-list?q=zzzzqqqq")).total).toBe(0);
     expect((await get("/ielts/vocab/group-list?type=bogus")).total).toBe(first_total(await get("/ielts/vocab/group-list")));
   });
