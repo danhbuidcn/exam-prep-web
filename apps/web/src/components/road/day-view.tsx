@@ -6,6 +6,7 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { DaySide } from "./day-side";
+import { DayUpcoming } from "./day-upcoming";
 import { ICON_CELL, KIND } from "./item-kind";
 import "./today.css";
 import { PaceCard } from "./pace-card";
@@ -84,7 +85,7 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
     <div className="flex flex-col gap-4" data-testid="day-today">
       <DayTabs active="today" locale={locale} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
-      <div className="flex min-w-0 max-w-[880px] flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
       <section className={cn(HERO, "grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-4")} data-testid="day-hero">
         <Ring value={items.length ? doneCount / items.length : 0} size={72} label={`${items.length ? Math.round((doneCount / items.length) * 100) : 0}%`} labelClassName="text-sm" />
         <header className="flex min-w-0 flex-col items-start gap-1">
@@ -130,11 +131,10 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
       <PaceCard pace={plan.pace} day={plan.day} last={plan.total} locale={locale} />
       {plan.goal && <p className="max-w-[760px] text-[15px] leading-6">{plan.goal}</p>}
       <Why plan={plan} locale={locale} />
+      <DayUpcoming steps={plan.upcoming} locale={locale} />
       {plan.reached && (
         <div className="flex items-center gap-3" data-testid="day-reached">
-          <span className="flex size-11 flex-none items-center justify-center rounded-full bg-success/14 text-success">
-            <Check className="size-6" aria-hidden />
-          </span>
+          <span className="flex size-11 flex-none items-center justify-center rounded-full bg-success/14 text-success"><Check className="size-6" aria-hidden /></span>
           <div className="flex flex-col">
             <b>{t(locale, "day.reached")}</b>
             <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground">

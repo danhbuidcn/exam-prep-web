@@ -27,7 +27,7 @@ const map = (over: Partial<RoadMapData> = {}): RoadMapData => ({
   days: Array.from({ length: 10 }, (_, i) => dayOf(31 + i)), ...over,
 });
 const today = (over: Partial<TodayView> = {}): TodayView => ({
-  day: 37, total: 364, finished: false, tier: "pre", unit: 4, title: "Bài 37", goal: "x", minutes: 30, next: 1, reached: true, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" }, startDay: 1, streak: 6, surveyed: true, band: 5.5,
+  day: 37, total: 364, finished: false, tier: "pre", unit: 4, title: "Bài 37", goal: "x", minutes: 30, next: 1, reached: true, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" }, startDay: 1, streak: 6, surveyed: true, band: 5.5, upcoming: [],
   items: [1, 2, 3].map((i) => ({ key: `d37i${i}`, kind: "grammar" as const, ref: "x", title: `Mục ${i} của ngày 37`, minutes: 10, required: i === 1, done: i === 1, href: `/ielts/grammar?from=road&node=d37i${i}` })),
   week: [36, 37, 38, 39, 40, 41, 42].map((d) => ({ day: d, dot: d < 37 ? ("done" as const) : d === 37 ? ("now" as const) : ("later" as const) })), ...over,
 });

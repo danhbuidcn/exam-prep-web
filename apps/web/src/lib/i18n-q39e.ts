@@ -1,6 +1,9 @@
-// Q39e texts: practice groups, shared empty/error states. Keys start with "practice.group." or "state.".
+// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state." or "day.upcoming".
 export const q39eMessages = {
   vi: {
+    "day.upcoming": "Sắp tới",
+    "day.upcomingStep": "Bước {n} · {m} phút",
+    "day.upcomingLocked": "Mở khi xong bước trước",
     "practice.group.l": "Nghe",
     "practice.group.s": "Nói",
     "practice.group.w": "Đọc · Viết",
@@ -23,6 +26,9 @@ export const q39eMessages = {
     "state.retry": "Thử lại",
   },
   en: {
+    "day.upcoming": "Coming up",
+    "day.upcomingStep": "Step {n} · {m} min",
+    "day.upcomingLocked": "Opens after the step before",
     "practice.group.l": "Listening",
     "practice.group.s": "Speaking",
     "practice.group.w": "Reading · Writing",

@@ -43,7 +43,6 @@ export function LessonScreen({ lesson, locale, nextCode, practiceHref }: { lesso
   const steps = flattenSteps(lesson);
   const n = steps.length;
   const exercises = steps.filter((s) => isExercise(s.step));
-
   const [p, setP] = useState<LessonProgress>(emptyProgress);
   const [ready, setReady] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);

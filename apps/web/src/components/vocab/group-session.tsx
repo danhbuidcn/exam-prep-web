@@ -43,7 +43,6 @@ export function buildSteps(group: Pick<GroupDetail, "words" | "contrast" | "exer
 }
 
 const normalize = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
-
 /** One word-group lesson. Place and answers are kept in this browser across a reload until the lesson is finished. */
 export function GroupSession({ group, locale, roadNode, userId }: { group: GroupDetail; locale: Locale; roadNode: string | null; userId: string }) {
   return (

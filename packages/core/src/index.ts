@@ -86,6 +86,7 @@ export type { MapDay, MapDayKind, MapItem, MapUnit, MapUnitState, RoadMapData } 
 export type { DayDoneResult, PaceChoice, PaceChoices, TodayView } from "./road/days-service";
 export { ROAD_TOTAL_DAYS, ROAD_TIER_RANGES, startDayForBand, isDayItemKey, todayTasks } from "./road/days";
 export type { TodayTasks } from "./road/days";
+export type { UpcomingStep } from "./road/upcoming";
 export type { DayDot, DayItemView, RoadDays, RoadDayState, RoadWeek, TodayPlan as RoadTodayPlan } from "./road/days";
 export { readMilestone, runMilestoneCheck } from "./road/milestone-service";
 export type { MilestoneCheckRecord, MilestoneView } from "./road/milestone-service";

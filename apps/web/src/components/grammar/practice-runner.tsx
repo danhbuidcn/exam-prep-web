@@ -19,7 +19,6 @@ import { KbdHint } from "@/components/ui/kbd-hint";
 export type PracticeItem = { lessonId: string; exercise: Exercise };
 type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
 type Feedback = { kind: "typo" } | { kind: "final"; result: AnswerResult };
-
 const LETTERS = "ABCD";
 
 /**

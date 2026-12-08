@@ -13,7 +13,7 @@ const item = (n: number, over: Partial<TodayView["items"][number]> = {}) => ({
 });
 const plan = (over: Partial<TodayView> = {}): TodayView => ({
   day: 37, total: 364, finished: false, tier: "foundation", unit: 4, title: "Ngữ pháp", goal: "x", items: [item(1), item(2), item(3)], minutes: 30, next: 0, reached: false, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" },
-  startDay: 1, streak: 3, week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })), surveyed: true, band: null, ...over,
+  startDay: 1, streak: 3, week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })), surveyed: true, band: null, upcoming: [{ day: 38, title: "Bước sau", minutes: 30, kinds: ["reading"] }], ...over,
 });
 
 describe("TodayScreen", () => {
@@ -25,6 +25,15 @@ describe("TodayScreen", () => {
     expect(go.textContent).toBe("Bắt đầu");
     expect(go.getAttribute("href")).toContain("node=d37i1");
     expect(screen.queryByTestId("day-reached")).toBeNull();
+  });
+
+  it("shows the next steps as locked, and nothing when there are none", () => {
+    const { unmount } = render(<TodayScreen plan={plan()} locale="vi" />);
+    expect(screen.getByTestId("day-upcoming").textContent).toContain("Bước 38 · 30 phút");
+    expect(screen.getByTestId("day-upcoming").textContent).toContain("Bước sau");
+    unmount();
+    render(<TodayScreen plan={plan({ upcoming: [] })} locale="vi" />);
+    expect(screen.queryByTestId("day-upcoming")).toBeNull();
   });
 
   it("says continue once an item is done, and goal met with a button to the next step when today's target is reached", () => {

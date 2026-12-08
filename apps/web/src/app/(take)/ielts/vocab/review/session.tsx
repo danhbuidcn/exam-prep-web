@@ -39,7 +39,6 @@ function normalize(text: string) {
   return text.toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
 }
 const typedOk = (given: string, word: string, variants: string[]) => [word, ...variants].some((w) => normalize(w) === normalize(given));
-
 const RATINGS: Rating[] = ["again", "hard", "good", "easy"];
 const isTyping = (el: EventTarget | null) => el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
 

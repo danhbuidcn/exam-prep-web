@@ -18,12 +18,14 @@ Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố 
 
 - Gia sư AI: khung bên phải như mockup (owner 2026-12-08); nội dung trang co lại, không bị che.
 
+- Owner 2026-12-08 (giữa chừng): **"chỉ cần sửa code web"** → từ đây không sửa mockup nữa; chỉ sửa web cho đúng bố cục/màu/hành vi, bớt trống.
+
 ### Plan
 - [x] Màn học: bố cục chung (rộng 920 px, canh giữa dọc ≥ 1440) cho Phát âm, Chính tả, Ngữ pháp, Ôn từ, Bài học, Thi vượt → `components/take/stage.ts`, commit `f7f0d5dd`.
 - [x] Ghép cặp: mockup dùng cùng đường dẫn với web (`#/ielts/...`), nên route web = hash mockup.
 - [~] Công cụ [mockup-vs-web.mjs](../tools/mockup-vs-web.mjs) + [bảng lệch](../docs/reviews/2026-12-08-mockup-web/index.md): 30 cặp 1440 đã chụp, 10 màn đã ghi lệch + luật chọn. CÒN: 20 màn chưa so + cỡ 390.
 - [~] Sửa phần dùng chung trước. Đã: mockup bỏ "Tôi" ở menu bên + chân thanh bên như web + bỏ nút nổi; web thêm chip IELTS; Gia sư AI = khung bên phải 420 px ở cả hai, nội dung co lại (web `tutor-panel.tsx`, nút ở chân thanh bên, nhớ mở/đóng). ✅ S5 độ rộng (Luyện tập, Tôi).
-- [ ] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit. Đã: Luyện tập, Tôi, Hôm nay, Lộ trình.
+- [ ] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit. Đã: Luyện tập, Tôi, Hôm nay, Lộ trình. Hôm nay (web): cột chính rộng hết (bỏ 880 px) + khối "Sắp tới" 3 bước kế (`core/road/upcoming.ts`, `day-upcoming.tsx`) theo góp ý owner "vẫn trống".
 - [ ] Gom bản mockup cũ vào "Lưu trữ"; cập nhật `docs/specs/design/README.md`.
 - [ ] Toàn bộ test + quét 390/768/1440/1920 × sáng/tối; release theo `docs/release.md`.
 

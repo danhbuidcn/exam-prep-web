@@ -17,7 +17,6 @@ type Stage = "intro" | "loading" | "question" | "grading" | "result";
 const btn = "inline-flex h-14 w-full items-center justify-center gap-2 rounded-full text-base font-semibold disabled:opacity-50";
 const btnPri = cn(btn, "bg-primary text-primary-foreground hover:bg-primary/85");
 const btnOut = cn(btn, "border bg-card hover:bg-muted");
-
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 /** "Thi vượt chặng": intro → questions with instant feedback → result. The server grades the picks once. */

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, ExternalLink, Maximize2, Mic, Minimize2, RefreshCw, Square, Trash2, Volume2, X } from "lucide-react";
+import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Maximize2, Mic, Minimize2, RefreshCw, Square, Trash2, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
@@ -28,13 +27,17 @@ export type TutorChatProps = {
   name: string | null;
   targetBand: string | null;
   daysLeft: number | null;
-  /** "panel": the side panel beside every page (no width toggle; links to the full page and closes). Default "page". */
-  variant?: "page" | "panel";
-  onClose?: () => void;
+  /** Given: the side-panel look (full height, these buttons instead of the width toggle). */
+  panelActions?: React.ReactNode;
 };
 
-export function TutorChat({ locale, program, userId, name, targetBand, daysLeft, variant = "page", onClose }: TutorChatProps) {
-  const panel = variant === "panel";
+/** Remembers an on/off switch; if storage is blocked it still works until the page closes. */
+function saveFlag(key: string, on: boolean) {
+  try { localStorage.setItem(key, on ? "1" : "0"); } catch { /* not saved */ }
+}
+
+export function TutorChat({ locale, program, userId, name, targetBand, daysLeft, panelActions }: TutorChatProps) {
+  const panel = panelActions != null;
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const chat = useTutorChat(`s6.tutor.v1.${userId}`);
   const [draft, setDraft] = useState("");
@@ -76,22 +79,11 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
       // Storage blocked: the switch just starts off.
     }
   }, []);
-  const toggleWide = () => {
-    setWide(!wide);
-    try {
-      localStorage.setItem(WIDE_KEY, wide ? "0" : "1");
-    } catch {
-      // Not saved; it still works until the page closes.
-    }
-  };
+  const toggleWide = () => { setWide(!wide); saveFlag(WIDE_KEY, !wide); };
   const toggleAutoRead = () => {
     const next = !autoRead;
     setAutoRead(next);
-    try {
-      localStorage.setItem(AUTO_READ_KEY, next ? "1" : "0");
-    } catch {
-      // Not saved; it still works until the page closes.
-    }
+    saveFlag(AUTO_READ_KEY, next);
     if (!next) window.speechSynthesis?.cancel();
   };
   // Read a finished answer aloud (not one that was stopped or came from storage).
@@ -134,7 +126,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   const emptyGoal = targetBand === null ? null : daysLeft === null ? tr("s6.tutor.emptyGoalNoDays", { band: targetBand }) : tr("s6.tutor.emptyGoal", { band: targetBand, days: daysLeft });
 
   return (
-    <section data-testid="tutor-chat" data-wide={wide} data-variant={variant} className={cn("flex w-full flex-col overflow-hidden bg-card", panel ? "h-full" : cn("mx-auto h-[calc(100dvh-15rem)] min-h-[26rem] rounded-xl ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]", !wide && "max-w-[880px]"))}>
+    <section data-testid="tutor-chat" data-wide={wide} data-variant={panel ? "panel" : "page"} className={cn("flex w-full flex-col overflow-hidden bg-card", panel ? "h-full" : cn("mx-auto h-[calc(100dvh-15rem)] min-h-[26rem] rounded-xl ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]", !wide && "max-w-[880px]"))}>
       <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
         <div className="min-w-0 flex-1">
           <b className="block text-base">{tr("s6.tutor.title")}</b>
@@ -161,16 +153,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
         <Button variant="ghost" size="icon" aria-label={tr("s6.tutor.clear")} disabled={messages.length === 0} onClick={() => setConfirmClear(true)} className="max-md:size-11">
           <Trash2 />
         </Button>
-        {panel && (
-          <>
-            <Button variant="ghost" size="icon" nativeButton={false} render={<Link href={`/${program}/tutor`} onClick={onClose} />} aria-label={tr("s6.tutor.openPage")}>
-              <ExternalLink />
-            </Button>
-            <Button variant="ghost" size="icon" aria-label={tr("s6.tutor.closePanel")} onClick={onClose}>
-              <X />
-            </Button>
-          </>
-        )}
+        {panelActions}
       </header>
 
       <div ref={scroller} onScroll={onScroll} role="log" aria-label={tr("s6.tutor.messages")} aria-live="polite" className="relative flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:p-5">

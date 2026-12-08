@@ -9,6 +9,7 @@ import { roadMap, type RoadMapData } from "./day-map";
 import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, todayTasks, type DoneOn, type RoadDays, type TodayPlan, type TodayTasks } from "./days";
 import { DEFAULT_PACE, ROAD_PACES, isRoadPace, paceRate, type PaceStatus, type RoadPace } from "./pace";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./hrefs";
+import { upcomingAfter, type UpcomingStep } from "./upcoming";
 
 function check<T>(result: { data: T | null; error: unknown }): T {
   if (result.error) throw result.error;
@@ -106,12 +107,12 @@ async function withHrefs(ctx: UserContext, plan: TodayPlan, state: DayState): Pr
   };
 }
 
-export type TodayView = TodayPlan & { surveyed: boolean; band: number | null };
+export type TodayView = TodayPlan & { surveyed: boolean; band: number | null; upcoming: UpcomingStep[] };
 
 export async function readRoadToday(ctx: UserContext): Promise<TodayView> {
   const state = await loadDays(ctx);
   const plan = todayPlan({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace });
-  return { ...(await withHrefs(ctx, plan, state)), surveyed: state.surveyed, band: state.band };
+  return { ...(await withHrefs(ctx, plan, state)), surveyed: state.surveyed, band: state.band, upcoming: plan.finished ? [] : upcomingAfter(plan.day) };
 }
 
 export const readTodayTasks = async (ctx: UserContext): Promise<TodayTasks> => todayTasks(await readRoadToday(ctx));

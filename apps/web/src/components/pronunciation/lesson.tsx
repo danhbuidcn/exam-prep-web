@@ -22,7 +22,6 @@ import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Ch
 
 type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };
 type Phase = "cards" | "ex" | "result";
-
 /** One shared audio element: a new sound stops the one playing. Default speed = the learner's saved speed; Ctrl replays the last sound. */
 function usePlayer() {
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -406,9 +405,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   return (
     <div className="pn-lesson flex min-h-screen flex-col" data-testid="pron-lesson" data-phase={phase}>
       {header}
-      <main className={TAKE_STAGE}>
-        <div className={cn(TAKE_COLUMN, "flex flex-col gap-4")}>{body}</div>
-      </main>
+      <main className={TAKE_STAGE}><div className={cn(TAKE_COLUMN, "flex flex-col gap-4")}>{body}</div></main>
       {foot && <div className="sticky bottom-0 z-10">{foot}</div>}
     </div>
   );

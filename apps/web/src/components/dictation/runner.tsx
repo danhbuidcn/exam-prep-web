@@ -36,7 +36,6 @@ export type DictationLesson = {
 };
 type CheckResult = { marks: boolean[]; expected: string[]; correct: number; total: number; firstScore: { xp: number } | null; text: string; vi: string };
 type Summary = { accuracy: number | null; hints: number; xp: number; wrongWords: string[] };
-
 const SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5"];
 const REPLAYS: ReplaySetting[] = ["0", "1", "2", "3", "inf"];
 const GAPS: GapSetting[] = ["0.5", "1", "2", "3"];
