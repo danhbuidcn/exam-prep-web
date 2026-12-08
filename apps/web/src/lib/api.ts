@@ -2,10 +2,17 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
-import type { AttemptAnswers, ConsentKind, Profile, ProfileUpdate } from "@exam-prep/shared";
+import { AppError, isErrorCode, type AttemptAnswers, type ConsentKind, type Profile, type ProfileUpdate } from "@exam-prep/shared";
 import type { ListResult } from "@exam-prep/shared";
 import type { NotificationsView, ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
+
+async function throwApiFailure(response: Response, method: string, path: string): Promise<never> {
+  const body = (await response.json().catch(() => null)) as { error?: { code?: string; params?: Record<string, string | number> } } | null;
+  const code = body?.error?.code;
+  if (code && isErrorCode(code)) throw new AppError(code, body?.error?.params ?? {});
+  throw new Error(`API ${method} ${path} failed: ${response.status}`);
+}
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   const { data } = await (await userDb()).auth.getSession();
@@ -17,7 +24,7 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
     body: body ? JSON.stringify(body) : undefined,
   });
   if (res.status === 401) redirect("/login");
-  if (!res.ok) throw new Error(`API ${method} ${path} failed: ${res.status}`);
+  if (!res.ok) await throwApiFailure(res, method, path);
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
@@ -27,7 +34,7 @@ export async function callApiForm<T>(path: string, form: FormData): Promise<T> {
   if (!token) redirect("/login");
   const res = await app.request(`/api/v1${path}`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
   if (res.status === 401) redirect("/login");
-  if (!res.ok) throw new Error(`API POST ${path} failed: ${res.status}`);
+  if (!res.ok) await throwApiFailure(res, "POST", path);
   return (await res.json()) as T;
 }
 
