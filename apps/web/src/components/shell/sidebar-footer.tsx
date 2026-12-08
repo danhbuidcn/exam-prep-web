@@ -8,6 +8,7 @@ import type { NotificationItem } from "@exam-prep/core";
 import { signOut } from "@/app/(auth)/actions";
 import { clearContentCache } from "@/lib/content-cache";
 import { fill } from "@/lib/format";
+import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
@@ -93,7 +94,7 @@ export function SidebarFooter({
   name: string | null;
   email: string;
   locale: Locale;
-  program: string;
+  program: Program;
   notifications?: NotificationItem[];
 }) {
   const { unread } = useNotificationRead(notifications);
@@ -102,6 +103,8 @@ export function SidebarFooter({
   const tutorHref = `/${program}/tutor`;
   const onMe = pathname === meHref;
   const onTutor = pathname === tutorHref || pathname.startsWith(`${tutorHref}/`);
+  const meItem = menuFor(program).find((item) => item.key === "me");
+  const inMe = !onTutor && !!meItem && isMenuItemActive(meItem, pathname);
   return (
     <div className="mt-auto flex flex-col gap-1 border-t px-3 pb-4 pt-3">
       <div className="px-3 pb-2">
@@ -121,7 +124,11 @@ export function SidebarFooter({
       <Link
         href={meHref}
         aria-label={unread && !onMe ? `${t(locale, "menu.me")}, ${fill(t(locale, "notif.unread"), { n: unread })}` : t(locale, "menu.me")}
-        className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-muted"
+        aria-current={inMe ? "page" : undefined}
+        className={cn(
+          "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left",
+          inMe ? "bg-primary/10 text-primary-text" : "hover:bg-muted",
+        )}
       >
         <UserIdentity name={name} email={email} unread={onMe ? 0 : unread} />
         <ChevronRight className="size-4 text-muted-foreground" aria-hidden />

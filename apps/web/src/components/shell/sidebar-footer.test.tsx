@@ -36,6 +36,19 @@ describe("SidebarFooter", () => {
   });
 });
 
+describe("SidebarFooter active state", () => {
+  it("marks the account block on Me pages, not on the AI tutor or elsewhere", () => {
+    for (const [p, active] of [["/ielts/me", true], ["/settings", true], ["/ielts/tutor", false], ["/ielts/practice", false]] as const) {
+      path = p;
+      const { unmount } = renderFooter();
+      const me = screen.getByRole("link", { name: "Tôi" });
+      if (active) expect(me).toHaveAttribute("aria-current", "page");
+      else expect(me).not.toHaveAttribute("aria-current");
+      unmount();
+    }
+  });
+});
+
 describe("AccountMenuLinks", () => {
   it("lists guide, notifications with the count, account, settings", () => {
     path = "/ielts/me";
