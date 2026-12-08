@@ -5,6 +5,7 @@ import { db } from "../../db/admin";
 import { ConflictError, NotFoundError } from "../../errors";
 import type { UserContext } from "../../user-context";
 import type { ShadowLessonDetail } from "./service";
+import { check } from "../../db/check";
 
 export const USER_AUDIO_BUCKET = "shadowing-user-audio";
 export const USER_AUDIO_MAX_SECONDS = 600;
@@ -50,10 +51,6 @@ export function timeSentences(sentences: string[], duration: number): TimedSente
 
 type Row = { id: string; title: string; audio_path: string; duration_seconds: number; sentences: TimedSentence[] };
 
-const check = <T>(res: { data: T | null; error: { message: string } | null }): T => {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-};
 
 async function ownCount(ctx: UserContext): Promise<number> {
   const res = await ctx.db.from("shadowing_user_audio").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId);

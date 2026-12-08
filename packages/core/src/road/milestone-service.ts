@@ -7,6 +7,7 @@ import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "./curriculum";
 import { evaluateMilestone, milestoneTarget, retrySegmentKey, type MilestoneEvaluation, type RetryFocus } from "./milestone";
 import { roadProgress, type RoadProgress } from "./progress";
 import { CHECK_COLS, finishRoadItem, learnedWords, loadRoad, milestoneRecords, stepRef, type CheckRow, type Loaded, type RoadDoneResult, type StepRef } from "./service";
+import { check } from "../db/check";
 
 /** Where "Làm đề Chế độ thi" goes. */
 export const EXAM_HREF = "/ielts/exam";
@@ -53,10 +54,6 @@ export type MilestoneView = {
   checkKey: string | null;
 };
 
-function check<T>(result: { data: T | null; error: unknown }): T {
-  if (result.error) throw result.error;
-  return result.data as T;
-}
 
 const recordOf = (row: CheckRow): MilestoneCheckRecord => ({
   attempt: row.attempt,

@@ -7,6 +7,7 @@ import { NotFoundError } from "../errors";
 import { awardXpOnce } from "../progress/service";
 import type { UserContext } from "../user-context";
 import { dictationPieces, dictationWords, dictationXp, gradeDictation } from "./answers";
+import { check } from "../db/check";
 
 export type DictationMode = "full" | "blanks";
 
@@ -15,10 +16,6 @@ type Item = { id: string; version: number; title: string; title_vi: string | nul
 type SentenceResult = { answers: string[]; marks: boolean[]; correct: number; total: number; hints: number; xp: number };
 type AttemptRow = { id: string; item_ref: string; mode: DictationMode; current_index: number; results: (SentenceResult | null)[]; hints: (number | null)[]; accuracy: number | null; finished_at: string | null; created_at: string };
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 const ITEM_COLUMNS = "id, version, title, title_vi, cefr, topic, audio_url, sentences, sort_order";
 

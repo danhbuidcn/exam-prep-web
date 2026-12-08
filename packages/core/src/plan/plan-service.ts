@@ -10,6 +10,7 @@ import { examSundays, generateWeek, restDays, type GeneratedTask } from "./gener
 import { defaultSlotOf, EXTENSION_WEEKS, milestoneOfWeek, milestonesFor, totalWeeks, type Milestone } from "./milestones";
 import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "./pick-content";
 import { AVAILABLE_KINDS, PRACTICE_SKILLS, type PlanKind } from "./week-template";
+import { check } from "../db/check";
 
 type PlanRow = { id: string; week_index: number; week_start: string; tier: string; milestone: number | null; focus_skill: string | null; is_extension: boolean };
 type ItemRow = {
@@ -62,10 +63,6 @@ export type TodayPlan = {
 const ITEM_COLUMNS = "id, day, kind, skill, question_type, content_ref, content_parts, content_title, minutes, optional, position, status, done_at";
 const PLAN_COLUMNS = "id, week_index, week_start, tier, milestone, focus_skill, is_extension";
 
-function check<T>(result: { data: T | null; error: unknown }): T {
-  if (result.error) throw result.error;
-  return result.data as T;
-}
 
 const toView = (row: ItemRow, makeup = false): PlanItemView => ({
   id: row.id,

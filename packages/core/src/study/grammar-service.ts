@@ -8,11 +8,8 @@ import type { UserContext } from "../user-context";
 import { grammarCheck, grammarSentence } from "./ai-handlers";
 import { gradeGrammarAnswer } from "./answers";
 import { GRAMMAR_TIERS, nextTier, passesTier, startTier, type GrammarTier } from "./session";
+import { check } from "../db/check";
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 type Tier = { id: string; code: GrammarTier; name_en: string; name_vi: string; band_label: string | null; sort_order: number };
 type Topic = { id: string; tier_id: string; slug: string; name_en: string; name_vi: string; band_chip: string | null; skills: string[]; sort_order: number };

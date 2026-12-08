@@ -24,6 +24,7 @@ import {
 import { resolveRoadTargets, withRoad } from "./hrefs";
 import { MILESTONE_WORDS, milestoneTarget, type RetryFocus } from "./milestone";
 import { findStep, roadProgress, streakOf, unitState, type MilestoneRecord, type RoadOptions, type RoadProgress, type SegmentState, type StepState, type UnitState } from "./progress";
+import { check } from "../db/check";
 
 export type RoadItem = {
   id: string;
@@ -127,10 +128,6 @@ export type CheckRow = {
 };
 export const CHECK_COLS = "milestone, attempt, passed, target, overall, bands, words, words_needed, low_skills, focus_skills, words_missing, created_at";
 
-function check<T>(result: { data: T | null; error: unknown }): T {
-  if (result.error) throw result.error;
-  return result.data as T;
-}
 
 /** The unit a learner starts at: the first one of the tier their predicted band puts them in. */
 export const startUnitFor = (overall: number): number => TIER_FIRST_UNIT[tierOf(overall)];

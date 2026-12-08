@@ -8,6 +8,7 @@ import { sentenceCheck } from "./ai-handlers";
 import { pickDistractors, type ChoiceWord } from "./session";
 import { daysUntil, masteryOf, newCardState, ratingNumber, reviewCard, type SrsCardState, type SrsDirection, type SrsRating } from "./srs";
 import { pageAll, resolveMyWords, toLibraryWord, wordsByIds, type LibraryWord } from "./vocab-service";
+import { check } from "../db/check";
 
 export type VocabMode = "recognition" | "production" | "mixed";
 export type Exercise = "flip" | "choice" | "typing" | "sentence";
@@ -19,10 +20,6 @@ export interface SrsSettings {
   exercises: Exercise[];
 }
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 export async function readSrsSettings(ctx: UserContext): Promise<SrsSettings> {
   const row = check<{ vocab_mode: VocabMode; vocab_batch: number; vocab_exercises: Exercise[] }>(

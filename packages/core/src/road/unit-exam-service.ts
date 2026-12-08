@@ -6,11 +6,8 @@ import type { UserContext } from "../user-context";
 import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "./days";
 import { loadDays } from "./days-service";
 import { EXAM_MINUTES, EXAM_QUESTIONS, buildExam, gradeExam, seededRandom, type ExamGrade, type ExamQuestion, type GrammarEntry, type VocabEntry } from "./unit-exam";
+import { check } from "../db/check";
 
-function check<T>(result: { data: T | null; error: unknown }): T {
-  if (result.error) throw result.error;
-  return result.data as T;
-}
 
 /** Group slugs (`group:<slug>`) and grammar refs (`grammar:<tier>/<topic>[#<lesson>]`) of the unit's days. */
 function refsOf(unit: number) {

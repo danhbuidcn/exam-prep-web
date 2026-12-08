@@ -32,6 +32,7 @@ import {
   type PronStepKind,
   type PronStepState,
 } from "./path";
+import { check } from "../db/check";
 
 type CardRow = { heading: string; body?: string; split?: [string, string][]; examples: { word: string; ipa: string; note?: string; audio_path?: string | null }[] };
 type UnitRow = { id: string; unit_no: number; name_vi: string; name_en: string };
@@ -68,10 +69,6 @@ export type PronResult = PronStepRef & {
   wrong: PronWrongItem[]; opened: PronStepRef | null; next: PronStepRef | null; unitDone: { unitNo: number; average: number; steps: number } | null; hasCards: boolean;
 };
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 // ---- Content, cached ----
 

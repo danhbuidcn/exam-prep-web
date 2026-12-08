@@ -11,6 +11,7 @@ import { addDays, mondayOf } from "./dates";
 import { masteryOf, type MasteryState } from "./mastery";
 import type { TypeStat } from "./pick-content";
 import { xpBucketBounds, xpSeries, type XpSeries } from "./xp-buckets";
+import { check } from "../db/check";
 
 export const STATS_RANGES = ["week", "month", "3m", "6m", "all"] as const;
 export type StatsRange = (typeof STATS_RANGES)[number];
@@ -91,10 +92,6 @@ export const activityCount = (a: DayActivity | undefined) =>
 /** Heat level of a day: 0 · 1–2 · 3–5 · ≥ 6 activities. */
 export const heatLevel = (count: number) => (count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : 3);
 
-function check<T>(result: { data: T | null; error: unknown; count?: number | null }): T {
-  if (result.error) throw result.error;
-  return result.data as T;
-}
 
 async function vocabStats({ db }: UserContext, since: string | null): Promise<VocabStats> {
   const nowIso = new Date().toISOString();

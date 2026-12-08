@@ -11,6 +11,7 @@ import type { UserContext } from "../../user-context";
 import { speakingTests, type SpeakingTest } from "../../ws/prompts-repo";
 import { SHADOW_XP_MIN, scoreShadow, type ShadowScore } from "./score";
 import { userLessons } from "./user-audio";
+import { check } from "../../db/check";
 
 /** `user` lessons are the learner's own audio (Q28); the library shows them in their own tab. */
 export type ShadowKind = "news" | "conversation" | "story" | "lesson" | "pronunciation" | "speaking_mock" | "user";
@@ -33,10 +34,6 @@ export type ShadowLessonDetail = ShadowLesson & { lines: ShadowSentence[] };
 
 type DictationItem = { id: string; title: string; title_vi: string | null; cefr: string | null; topic: string | null; sentences: { text: string; vi: string; audio_path?: string | null }[]; sort_order: number };
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 /** About 2.5 words a second plus a short pause, until the player knows the real audio length. */
 const sentenceSeconds = (text: string) => Math.max(2, Math.round((dictationWords(text).length / 2.5 + 0.8) * 10) / 10);

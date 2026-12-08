@@ -4,13 +4,13 @@ import { quotaStatus } from "../ai/budget";
 import { aiAvailable } from "../ai/jobs";
 import { db } from "../db/admin";
 import type { UserContext } from "../user-context";
+import { check as checkResult } from "../db/check";
 
 export type GradeState = "grading" | "quota" | "nokey" | "failed" | "done";
 export type JobInfo = { id: string; status: "pending" | "running" | "done" | "failed"; result: unknown; last_error: string | null; next_run_at: string };
 
-export function check<T>(res: { data: unknown; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
+export function check<T>(res: { data: unknown; error: unknown }): T {
+  return checkResult<T>(res as { data: T | null; error: unknown });
 }
 
 export const today = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: DEFAULT_TIMEZONE }).format(now);

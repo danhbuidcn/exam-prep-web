@@ -14,13 +14,10 @@ import {
   findForm, firstSense, hashOf, parsePassage, shuffleOptions, wordForms,
   type EntryPart, type GroupType, type PassageSegment, type WordEntry,
 } from "./word-entry";
+import { check } from "../db/check";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 // ---- Shapes ----
 

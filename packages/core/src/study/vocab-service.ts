@@ -6,6 +6,7 @@ import type { UserContext } from "../user-context";
 import { masteryOf, type MasteryStatus } from "./srs";
 import { contextSentence, firstSense, wordForms, type WordEntry } from "./word-entry";
 import { parseWordFile, parseWordList, type ParsedWord } from "./word-list";
+import { check } from "../db/check";
 
 export type WordKind = "word" | "collocation" | "phrasal";
 export type WordSource =
@@ -58,10 +59,6 @@ export function toLibraryWord(r: WordRow): LibraryWord {
   };
 }
 
-function check<T>(res: { data: T | null; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
-  return res.data as T;
-}
 
 /** Reads every row of a query in pages of 1000 (the API returns at most 1000 rows per request). */
 export async function pageAll<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
