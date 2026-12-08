@@ -1,5 +1,12 @@
 # Mở đăng ký + hiện mật khẩu + đăng nhập Google
 
+## Handoff
+- Web + migration đã commit `899798a9` (chưa deploy).
+- Mobile tạm dừng theo owner ("chưa cần làm mobile"): code đã viết nằm trong `git stash` "mobile: show-password + Google sign-in (paused, owner 2026-12-08)".
+- Bước kế: owner duyệt quyền → PATCH auth PROD (`disable_signup=false`, `mailer_autoconfirm=true`) → `npx supabase db push` → deploy web trong worktree sạch (docs/release.md).
+- Google: chờ owner tạo OAuth Client trong Google Cloud, rồi bật provider Google ở Supabase (nút tự hiện).
+- Ý mới của owner (việc sau): mobile thiết kế lại icon, font giống web responsive.
+
 ### Input
 Owner 2026-12-08: "cho phép đăng kí tài khoản. cho phép xem mật khẩu đã nhập. cho đăng nhập bằng gg account. ngoài ra fix các lỗi giao diện."
 
@@ -17,7 +24,7 @@ Người lạ tự tạo tài khoản; ô mật khẩu có nút con mắt; nút 
 - [x] Web: ô mật khẩu có nút con mắt (đăng nhập, đăng ký; đổi mật khẩu đã có ô "Hiện mật khẩu")
 - [x] Web: nút Google (`signInWithGoogle` + `/auth/callback`), tự hiện khi Supabase bật Google (`lib/auth/google-enabled.ts`); 16 test auth qua
 - [x] Migration `20261208100001_oauth_signup_consent.sql`: Google → ghi đồng ý Điều khoản + tên hiển thị từ Google; thử local OK
-- [ ] Mobile: ô mật khẩu hiện/ẩn + nút Google (expo-web-browser, scheme `examprep://`)
+- [-] Mobile: tạm dừng theo owner; code trong `git stash`
 - [ ] PROD: `disable_signup=false`, `mailer_autoconfirm=true`, thêm `examprep://**` vào redirect
 - [ ] Cập nhật docs/decisions.md
 - [ ] Test + deploy web + migration
