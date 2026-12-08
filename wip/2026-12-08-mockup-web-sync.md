@@ -1,6 +1,6 @@
 # Mockup ↔ web giống nhau (hành vi, màu, giao diện)
 
-Trạng thái: 📝 chờ owner duyệt plan
+Trạng thái: 🔄 đang làm (owner ok 2026-12-08)
 
 ### Input
 Owner 2026-12-08: "web và mock up khác nhau quá nhiều, về cả hành vi và màu, giao diện. phải fix cả mock up và giao diện cho giống nhau". Ảnh owner: mockup `#/redesign/practice` (sidebar còn "Tôi", ô Luyện tập 4 cột, Gia sư AI là khung bên phải) khác bản web.
@@ -14,7 +14,9 @@ Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố 
 ### Context
 - Màu gốc (biến CSS) mockup `demo/css/base.css` và web `apps/web/src/app/globals.css` **đã trùng nhau** (đo 2026-12-08). Lệch nằm ở từng màn/thành phần.
 - Mockup: 19 nhóm, 533 trạng thái (`js/screens/*.js`). Công cụ có sẵn: `tools/mockup-shots.mjs`, `tools/ui-ux-pass.mjs`.
-- Bên nào đúng khi lệch (đề xuất, chờ owner): (1) quyết định mới nhất của owner thắng (vd. "Tôi" chỉ ở chân sidebar, 2026-12-08); (2) **hành vi** theo web (đã chạy thật, có test); (3) **giao diện/màu/bố cục** theo mockup, trừ chỗ mockup để trống nhiều hoặc trái (1). Mỗi lần chọn ghi 1 dòng lý do trong bảng lệch.
+- Bên nào đúng khi lệch (owner ok 2026-12-08): (1) quyết định mới nhất của owner thắng (vd. "Tôi" chỉ ở chân sidebar, 2026-12-08); (2) **hành vi** theo web (đã chạy thật, có test); (3) **giao diện/màu/bố cục** theo mockup, trừ chỗ mockup để trống nhiều hoặc trái (1). Mỗi lần chọn ghi 1 dòng lý do trong bảng lệch.
+
+- Gia sư AI: khung bên phải như mockup (owner 2026-12-08); nội dung trang co lại, không bị che.
 
 ### Plan
 - [x] Màn học: bố cục chung (rộng 920 px, canh giữa dọc ≥ 1440) cho Phát âm, Chính tả, Ngữ pháp, Ôn từ, Bài học, Thi vượt → `components/take/stage.ts`, commit `f7f0d5dd`.

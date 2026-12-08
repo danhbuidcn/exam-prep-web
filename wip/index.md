@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-08 | Mockup ↔ web giống nhau (hành vi, màu, giao diện) + bớt trống màn học | 📝 chờ duyệt plan · màn học xong | [mockup-web-sync](2026-12-08-mockup-web-sync.md) |
+| 2026-12-08 | Mockup ↔ web giống nhau (hành vi, màu, giao diện) + bớt trống màn học | 🔄 đang làm · màn học xong | [mockup-web-sync](2026-12-08-mockup-web-sync.md) |
 | 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | 🔄 đợt 0 xong, chờ owner duyệt nguyên tắc | [refactor-principles](2026-12-08-refactor-principles.md) |
 | 2026-12-08 | Mở đăng ký + hiện mật khẩu + đăng nhập Google | 🔄 đang làm | [open-signup-google](2026-12-08-open-signup-google.md) |
 | 2026-12-07 | Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e) | ⏳ trong hàng đợi | [roots-tutor](2026-12-07-roots-tutor.md) |
