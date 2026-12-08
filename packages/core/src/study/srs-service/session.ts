@@ -1,120 +1,14 @@
-// S3 F3: study / review session. The browser runs the queue; the server builds it and stores each answer.
 import { randomUUID } from "node:crypto";
-import { aiAvailable, askNow } from "../ai/jobs";
-import { contentDb } from "../content/client";
-import { awardXpOnce } from "../progress/service";
-import type { UserContext } from "../user-context";
-import { sentenceCheck } from "./ai-handlers";
-import { pickDistractors, type ChoiceWord } from "./session";
-import { daysUntil, masteryOf, newCardState, ratingNumber, reviewCard, type SrsCardState, type SrsDirection, type SrsRating } from "./srs";
-import { pageAll, resolveMyWords, toLibraryWord, wordsByIds, type LibraryWord } from "./vocab-service";
-import { check } from "../db/check";
-
-export type VocabMode = "recognition" | "production" | "mixed";
-export type Exercise = "flip" | "choice" | "typing" | "sentence";
-export const EXERCISES: Exercise[] = ["flip", "choice", "typing", "sentence"];
-
-export interface SrsSettings {
-  mode: VocabMode;
-  batch: number;
-  exercises: Exercise[];
-}
-
-
-export async function readSrsSettings(ctx: UserContext): Promise<SrsSettings> {
-  const row = check<{ vocab_mode: VocabMode; vocab_batch: number; vocab_exercises: Exercise[] }>(
-    await ctx.db.from("user_settings").select("vocab_mode, vocab_batch, vocab_exercises").eq("user_id", ctx.userId).single(),
-  );
-  return { mode: row.vocab_mode, batch: row.vocab_batch, exercises: row.vocab_exercises.filter((e) => EXERCISES.includes(e)) };
-}
-
-export async function updateSrsSettings(ctx: UserContext, s: SrsSettings): Promise<SrsSettings> {
-  check(
-    await ctx.db
-      .from("user_settings")
-      .update({ vocab_mode: s.mode, vocab_batch: s.batch, vocab_exercises: s.exercises })
-      .eq("user_id", ctx.userId),
-  );
-  return s;
-}
-
-/** Exercise for one card direction. Recognition never uses typing or sentence. */
-export function exerciseFor(direction: SrsDirection, enabled: Exercise[], opts: { random?: boolean; canSentence?: boolean } = {}): Exercise | null {
-  const allowed = (direction === "recognition" ? ["choice", "flip"] : ["typing", "choice", "flip", ...(opts.canSentence ? ["sentence"] : [])]) as Exercise[];
-  const usable = allowed.filter((e) => enabled.includes(e));
-  if (!usable.length) return null;
-  return opts.random ? usable[Math.floor(Math.random() * usable.length)] : usable[0];
-}
-
-const directionsOf = (mode: VocabMode): SrsDirection[] => (mode === "mixed" ? ["recognition", "production"] : [mode]);
-
-export interface SessionWord {
-  text: string;
-  pos: string | null;
-  cefr: string | null;
-  ipaUs: string | null;
-  definitionEn: string | null;
-  exampleEn: string | null;
-  meaningVi: string | null;
-  variants: string[];
-  /** F9 words with an entry: context sentence is the example (shown in bold on Recognition cards), plus a peek after each answer. */
-  hasEntry?: boolean;
-  forms?: string[];
-  collocations?: string[];
-}
-
-export interface SessionStep {
-  key: string;
-  userWordId: string;
-  direction: SrsDirection | null;
-  exercise: Exercise | "intro";
-  isNew: boolean;
-  word: SessionWord;
-  /** Multiple choice: 4 options (meanings for recognition, words for production) and the right index. */
-  choices?: string[];
-  answer?: number;
-  /** Production choice: example sentence with the word blanked, when the example contains it. */
-  cloze?: string | null;
-}
-
-export function cloze(example: string | null, word: string, variants: string[]): string | null {
-  if (!example) return null;
-  for (const form of [word, ...variants].sort((a, b) => b.length - a.length)) {
-    const re = new RegExp(`\\b${form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    if (re.test(example)) return example.replace(re, "_____");
-  }
-  return null;
-}
-
-async function distractorPool(words: LibraryWord[]): Promise<ChoiceWord[]> {
-  const pos = [...new Set(words.map((w) => w.pos).filter(Boolean))];
-  const rows = check<Parameters<typeof toLibraryWord>[0][]>(
-    await contentDb()
-      .from("words")
-      .select("id, lemma, pos, cefr, ipa_us, definition_en, example_en, meaning_vi, topic, variants")
-      .is("archived_at", null)
-      .not("meaning_vi", "is", null)
-      .in("pos", pos.length ? pos : ["noun"])
-      .order("ngsl_rank", { ascending: true, nullsFirst: false })
-      .limit(600) as never,
-  );
-  return rows.map(toLibraryWord).map((w) => ({ id: w.id, lemma: w.lemma, pos: w.pos, cefr: w.cefr, meaningVi: w.meaningVi }));
-}
-
-function withChoices(step: SessionStep, target: ChoiceWord, pool: ChoiceWord[], seed: number): SessionStep {
-  if (step.exercise !== "choice") return step;
-  const wrong = pickDistractors(target, pool, 3, seed);
-  const options = [target, ...wrong];
-  const answer = seed % options.length;
-  [options[0], options[answer]] = [options[answer], options[0]];
-  const recognition = step.direction === "recognition";
-  return {
-    ...step,
-    choices: options.map((o) => (recognition ? o.meaningVi ?? "" : o.lemma)),
-    answer,
-    cloze: recognition ? null : cloze(step.word.exampleEn, step.word.text, [...step.word.variants, ...(step.word.forms ?? [])]),
-  };
-}
+import { aiAvailable, askNow } from "../../ai/jobs";
+import { awardXpOnce } from "../../progress/service";
+import type { UserContext } from "../../user-context";
+import { sentenceCheck } from "../ai-handlers";
+import { type ChoiceWord } from "../session";
+import { daysUntil, newCardState, ratingNumber, reviewCard, type SrsCardState, type SrsDirection, type SrsRating } from "../srs";
+import { pageAll, resolveMyWords, wordsByIds } from "../vocab-service";
+import { check } from "../../db/check";
+import { Exercise, directionsOf, exerciseFor, readSrsSettings } from "./settings";
+import { SessionStep, SessionWord, distractorPool, withChoices } from "./steps";
 
 /**
  * Builds the steps of a session.
@@ -234,5 +128,3 @@ export async function checkSentence(ctx: UserContext, word: string, sentence: st
   const rating: SrsRating = !usesWord ? "again" : grammarOk ? "good" : "hard";
   return { status: "done" as const, rating, noteVi };
 }
-
-export { masteryOf };
