@@ -48,7 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar status={status} program={program} locale={locale} />
-        <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24">
+        <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24 lg:pb-8">
           <SubHead program={program} locale={locale} />
           <GroupTabs program={program} locale={locale} />
           {children}

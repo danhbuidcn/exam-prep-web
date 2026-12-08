@@ -97,7 +97,7 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
   const max = Math.max(1, ...overview.upcoming);
   const card = "flex flex-col gap-2 rounded-[20px] border bg-card px-4 py-3.5";
   return (
-    <aside className="hidden flex-col gap-3 xl:flex" aria-label={tr("grp.tab.groups")} data-testid="groups-rail">
+    <aside className="hidden flex-col gap-3 xl:sticky xl:top-8 xl:flex xl:self-start" aria-label={tr("grp.tab.groups")} data-testid="groups-rail">
       <section className={card}>
         <h3 className="text-sm font-bold">{tr("grp.rail.schedule")}</h3>
         <ul className="flex items-end gap-1.5" aria-hidden>
