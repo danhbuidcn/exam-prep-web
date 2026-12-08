@@ -10,14 +10,16 @@ import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";
 import { TakeHeader } from "@/components/take/take-header";
 import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
+import { RetryBox, sameAnswer, useRetry } from "@/components/take/retry";
 import { useStepNav } from "@/components/take/use-step-nav";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { answerText, btnOutline, btnPrimary, card, type AnswerResult, type Exercise, type Lang } from "./shared";
 import { KbdHint } from "@/components/ui/kbd-hint";
+import { PracticeReview } from "./practice-review";
 
 export type PracticeItem = { lessonId: string; exercise: Exercise };
-type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
+export type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
 type Feedback = { kind: "typo" } | { kind: "final"; result: AnswerResult };
 const LETTERS = "ABCD";
 
@@ -66,7 +68,9 @@ export function PracticeRunner({
   const e = item?.exercise;
   const done = e ? results[e.id] : undefined;
   const final = Boolean(done);
-  const shownValue = done ? (done.answer === "__ok__" ? "" : done.answer) : value;
+  const retry = useRetry(index);
+  const locked = final && retry.state !== "again";
+  const shownValue = done && locked ? (done.answer === "__ok__" ? "" : done.answer) : value;
 
   const submit = useCallback(
     async (alreadyCorrect = false) => {
@@ -89,6 +93,7 @@ export function PracticeRunner({
           inputRef.current?.focus();
         } else {
           setFeedback({ kind: "final", result });
+          retry.first(result.verdict === "correct");
           setResults((r) => ({
             ...r,
             [e.id]: { ok: result.verdict === "correct", answer: alreadyCorrect ? "__ok__" : answer, answers: result.answers, alreadyCorrect: result.alreadyCorrect, explanationVi: result.explanationVi, explanationEn: result.explanationEn },
@@ -100,9 +105,16 @@ export function PracticeRunner({
         setBusy(false);
       }
     },
-    [item, e, busy, final, value, feedback, mode],
+    [item, e, busy, final, value, feedback, mode, retry],
   );
 
+  // The retry is checked here against the answers the first check returned (the score keeps the first answer).
+  const checkAgain = useCallback((alreadyCorrect = false) => {
+    const r = feedback?.kind === "final" ? feedback.result : null;
+    if (!e || !r || (!alreadyCorrect && !value.trim())) return;
+    retry.second(alreadyCorrect ? r.alreadyCorrect : e.type === "recognition" ? value === r.answers[0] : sameAnswer(value, r.answers));
+  }, [e, feedback, value, retry]);
+  const tryAgain = () => { retry.again(); setValue(""); setTimeout(() => inputRef.current?.focus()); };
   const { next } = nav;
   // A new step starts clean: typed text, typo hint and error belong to the question you just left.
   useEffect(() => {
@@ -122,10 +134,11 @@ export function PracticeRunner({
       if (ev.key === "Enter") {
         ev.preventDefault();
         if (!final) void submit();
-        else if (index === nav.max) next();
+        else if (retry.state === "again") checkAgain();
+        else if (retry.state !== "wrong" && index === nav.max) next();
         return;
       }
-      if (e.type === "recognition" && !final && target?.tagName !== "INPUT") {
+      if (e.type === "recognition" && !locked && target?.tagName !== "INPUT") {
         const k = ev.key.toUpperCase();
         const i = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : "1234".indexOf(ev.key);
         if (i >= 0 && i < (e.options?.length ?? 0)) setValue(LETTERS[i]);
@@ -133,7 +146,7 @@ export function PracticeRunner({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [e, final, index, nav.max, next, submit]);
+  }, [e, final, locked, index, nav.max, next, submit, retry.state, checkAgain]);
 
   const explanation = (x: { explanationVi: string | null; explanationEn: string | null }) =>
     explainLang === "en" ? x.explanationEn ?? x.explanationVi : x.explanationVi ?? x.explanationEn;
@@ -190,26 +203,7 @@ export function PracticeRunner({
               )}
             </div>
             {roadNode && mode === "lesson" && N > 0 && <RoadFinish node={roadNode} locale={locale} title={title} className="border-t pt-4" />}
-            {review && N > 0 && (
-              <ul className="divide-y border-t">
-                {items.map(({ exercise: x }) => {
-                  const d = results[x.id];
-                  const ok = Boolean(d?.ok);
-                  const answers = d ?? { answers: x.answers ?? [], alreadyCorrect: Boolean(x.alreadyCorrect), explanationVi: x.explanationVi ?? null, explanationEn: x.explanationEn ?? null };
-                  return (
-                    <li key={x.id} className="flex gap-3 py-3">
-                      <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", ok ? "bg-success/15 text-success" : "bg-destructive/12 text-destructive")}>{ok ? "✓" : "✕"}</span>
-                      <div className="flex min-w-0 flex-col gap-0.5 break-words">
-                        <span>{x.prompt}</span>
-                        {d && !ok && d.answer && <s className="text-sm text-destructive">{answerText(x, d.answer, tr("grammar.alreadyCorrect"))}</s>}
-                        {(answers.answers.length > 0 || answers.alreadyCorrect) && <span className="text-sm text-muted-foreground">{tr("grammar.answerIs")} <b className="text-success">{rightText(x, answers)}</b></span>}
-                        {!ok && explanation(answers) && <span className="text-sm text-muted-foreground">{explanation(answers)}</span>}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            {review && N > 0 && <PracticeReview items={items} results={results} tr={tr} explanation={explanation} rightText={rightText} />}
           </div>
         </div>
       </div>
@@ -217,7 +211,7 @@ export function PracticeRunner({
   }
 
   const result: AnswerResult | null = feedback?.kind === "final" ? feedback.result : done ? { verdict: done.ok ? "correct" : "wrong", answers: done.answers, alreadyCorrect: done.alreadyCorrect, explanationVi: done.explanationVi, explanationEn: done.explanationEn, xp: 0 } : null;
-  const ok = result?.verdict === "correct";
+  const ok = result?.verdict === "correct" || retry.state === "late";
   return (
     <div className="flex min-h-screen flex-col">
       {header}
@@ -238,12 +232,12 @@ export function PracticeRunner({
                     type="button"
                     role="radio"
                     aria-checked={chosen}
-                    disabled={final || busy}
+                    disabled={locked || busy}
                     onClick={() => setValue(L)}
                     className={cn(
                       "flex min-h-12 items-center gap-3 rounded-2xl border border-input bg-card px-3.5 py-2 text-left disabled:cursor-default",
-                      !final && "hover:bg-muted",
-                      final ? (right ? "border-success bg-success/12" : chosen ? "border-destructive bg-destructive/10" : "") : chosen && "border-primary bg-primary/10",
+                      !locked && "hover:bg-muted",
+                      locked ? (right && retry.open ? "border-success bg-success/12" : chosen ? "border-destructive bg-destructive/10" : "") : chosen && "border-primary bg-primary/10",
                     )}
                   >
                     <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted font-sans text-xs font-semibold">{L}</kbd>
@@ -258,7 +252,7 @@ export function PracticeRunner({
                 ref={inputRef}
                 value={shownValue}
                 onChange={(ev) => setValue(ev.target.value)}
-                disabled={final || busy}
+                disabled={locked || busy}
                 maxLength={400}
                 autoComplete="off"
                 autoCapitalize="off"
@@ -267,11 +261,11 @@ export function PracticeRunner({
                 aria-label={tr("grammar.answer")}
                 className={cn(
                   "h-12 w-full min-w-0 shrink-0 rounded-2xl border sm:w-auto sm:flex-1 border-input bg-background px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-100",
-                  final && (ok ? "border-success" : "border-destructive"),
+                  locked && (ok ? "border-success" : "border-destructive"),
                 )}
               />
-              {e.type === "correct" && !final && (
-                <button type="button" disabled={busy} onClick={() => void submit(true)} className={btnOutline}>{tr("grammar.alreadyCorrect")}</button>
+              {e.type === "correct" && !locked && (
+                <button type="button" disabled={busy} onClick={() => (final ? checkAgain(true) : void submit(true))} className={btnOutline}>{tr("grammar.alreadyCorrect")}</button>
               )}
             </div>
           )}
@@ -284,11 +278,14 @@ export function PracticeRunner({
           )}
           {error && <p role="alert" className="text-sm text-destructive">{tr("grammar.error")}</p>}
 
-          {result ? (
+          {result && retry.state === "wrong" ? (
+            <RetryBox locale={locale} onAgain={tryAgain} onShow={retry.show} />
+          ) : result && retry.open ? (
             <div role="status" className={cn("flex flex-col gap-1.5 rounded-2xl border px-4 py-3", ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6")}>
               <p>
                 <b className={ok ? "text-success" : "text-destructive"}>{tr(ok ? "grammar.correct" : "grammar.wrong")}</b>
-                {ok && result.xp > 0 && <b className="ml-2 text-primary-text">{fill(tr("grammar.xp"), { n: result.xp })}</b>}
+                {ok && result.xp > 0 && retry.state !== "late" && <b className="ml-2 text-primary-text">{fill(tr("grammar.xp"), { n: result.xp })}</b>}
+                {retry.state === "late" && <span className="ml-2 text-sm text-muted-foreground">{tr("retry.late")}</span>}
               </p>
               {!ok && (
                 <p className="break-words">
@@ -305,7 +302,7 @@ export function PracticeRunner({
             </div>
           ) : (
             <div className="flex justify-end max-sm:[&>*]:flex-1">
-              <button type="button" disabled={busy || !value.trim()} onClick={() => void submit()} className={btnPrimary}>
+              <button type="button" disabled={busy || !value.trim()} onClick={() => (final ? checkAgain() : void submit())} className={btnPrimary}>
                 {tr("grammar.check")}<KbdHint keys="Enter" />
               </button>
             </div>

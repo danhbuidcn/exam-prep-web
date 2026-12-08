@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Loader2, Play, X } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
@@ -20,6 +20,7 @@ import { EntryCard } from "./entry-card";
 import { GroupDiagram, groupMeta } from "./group-diagram";
 import type { GroupDetail, GroupDone, GroupSentenceResult } from "./group-types";
 import { Chip, say } from "./parts";
+import { Feedback, McqStep, NextRow } from "./mcq-step";
 
 type StepKind = "hook" | "passage" | "card" | "contrast" | "match" | "fill" | "coll" | "form" | "listen" | "recall" | "write" | "done";
 type Step = { id: string; kind: StepKind; i?: number };
@@ -170,14 +171,6 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
   );
 }
 
-function NextRow({ label, onNext, disabled }: { label: string; onNext: () => void; disabled?: boolean }) {
-  return (
-    <div className="flex justify-end">
-      <Button size="form" className="rounded-2xl font-bold" disabled={disabled} onClick={onNext} autoFocus>{label}</Button>
-    </div>
-  );
-}
-
 function HookStep({ group, locale, onNext }: { group: GroupDetail; locale: Locale; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
   return (
@@ -252,55 +245,6 @@ function PassageStep({ group, locale, onNext }: { group: GroupDetail; locale: Lo
           </div>
         )}
       </EditDialog>
-    </section>
-  );
-}
-
-function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: string; answer?: string; locale: Locale }) {
-  return (
-    <div role="status" className={cn("flex flex-col gap-1 rounded-2xl border px-4 py-3", ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6")}>
-      <b className={cn("flex items-center gap-1.5", ok ? "text-success" : "text-destructive")}>
-        {ok ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
-        {t(locale, ok ? "grp.s.correct" : "grp.s.wrong")}
-      </b>
-      {!ok && answer && <p className="text-sm">{fill(t(locale, "grp.s.answerIs"), { a: answer })}</p>}
-      {why && <p className="text-sm">{why}</p>}
-    </div>
-  );
-}
-
-function McqStep({ id, title, mcq, locale, onResult, onNext }: { id: string; title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
-  const [picked, setPicked] = useSavedState<number | null>(`pick:${id}`, null, (saved): saved is number => Number.isInteger(saved));
-  const answered = picked !== null;
-  const pick = (i: number) => {
-    if (answered) return;
-    setPicked(i);
-    onResult(i === mcq.answer);
-  };
-  return (
-    <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</span>
-      <p className="text-[19px] font-semibold leading-7">{mcq.q}</p>
-      <div className="flex flex-col gap-2">
-        {mcq.options.map((o, i) => (
-          <button
-            key={o}
-            type="button"
-            disabled={answered}
-            onClick={() => pick(i)}
-            className={cn(
-              "flex min-h-12 items-center gap-3 rounded-2xl border border-input bg-card px-3.5 py-2 text-left hover:bg-muted disabled:cursor-default disabled:hover:bg-card",
-              answered && i === mcq.answer && "border-success bg-success/12 disabled:hover:bg-success/12",
-              answered && i === picked && i !== mcq.answer && "border-destructive bg-destructive/10 disabled:hover:bg-destructive/10",
-            )}
-          >
-            <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-semibold">{i + 1}</kbd>
-            <span className="min-w-0 break-words">{o}</span>
-          </button>
-        ))}
-      </div>
-      {answered && <Feedback ok={picked === mcq.answer} why={mcq.whyVi} answer={mcq.options[mcq.answer]} locale={locale} />}
-      <NextRow label={t(locale, "grp.s.next")} onNext={onNext} disabled={!answered} />
     </section>
   );
 }

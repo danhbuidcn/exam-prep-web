@@ -1,6 +1,11 @@
-// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state." or "day.upcoming".
+// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state.", "day.upcoming" or "retry.".
 export const q39eMessages = {
   vi: {
+    "retry.wrong": "Chưa đúng.",
+    "retry.hint": "Làm lại một lần nữa, hoặc xem đáp án.",
+    "retry.again": "Làm lại",
+    "retry.show": "Xem đáp án",
+    "retry.late": "Đúng ở lần làm lại (điểm tính lần đầu).",
     "day.upcoming": "Sắp tới",
     "day.upcomingStep": "Bước {n} · {m} phút",
     "day.upcomingLocked": "Mở khi xong bước trước",
@@ -26,6 +31,11 @@ export const q39eMessages = {
     "state.retry": "Thử lại",
   },
   en: {
+    "retry.wrong": "Not right yet.",
+    "retry.hint": "Try once more, or see the answer.",
+    "retry.again": "Try again",
+    "retry.show": "See the answer",
+    "retry.late": "Right on the retry (the score keeps your first answer).",
     "day.upcoming": "Coming up",
     "day.upcomingStep": "Step {n} · {m} min",
     "day.upcomingLocked": "Opens after the step before",
