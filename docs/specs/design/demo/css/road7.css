@@ -149,3 +149,25 @@ a.r7-st { min-height:30px; }
 .r7-xres.fail .r7-xbar i { background:var(--warning); }
 .r7-xbar em { position:absolute; top:-4px; width:2px; height:20px; background:var(--foreground); }
 .r7-xres .btn { width:100%; }
+
+/* 2026-12-08: Today like the web — hero card with ring and the Start button on top, items with a skill icon cell and the check circle at the end */
+.r7-hero2 { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; padding:20px; border-radius:var(--radius-hero, 28px); border:1px solid color-mix(in srgb, var(--primary) 30%, transparent); background:linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, var(--card)), var(--card) 70%); box-shadow:0 4px 12px rgba(47,45,51,.06); }
+@container app (min-width:768px) { .r7-hero2 { padding:24px; } }
+.r7-hero2 .r7-head h1 { font-size:22px; line-height:30px; font-weight:700; }
+.r7-hero2 .r7-go { grid-column:1 / -1; height:52px; }
+.r7-ring { position:relative; width:72px; height:72px; display:inline-flex; align-items:center; justify-content:center; }
+.r7-ring svg { position:absolute; inset:0; transform:rotate(-90deg); }
+.r7-ring circle { fill:none; stroke-width:6; } .r7-ring .b { stroke:var(--muted); } .r7-ring .f { stroke:var(--primary); stroke-linecap:round; }
+.r7-ring b { font-size:14px; font-weight:700; }
+.r7-fl { display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 12px; border-radius:999px; background:color-mix(in srgb, var(--warning) 18%, transparent); color:var(--warning); font-weight:700; }
+.r7-today .r7-it { min-height:68px; gap:14px; padding:12px 16px; }
+.r7-today .r7-it .r7-nm { flex:1; font-weight:600; }
+.r7-today .r7-it .r7-ck { width:28px; height:28px; border-radius:50%; border:2px solid var(--input); }
+.r7-today .r7-it.ok .r7-ck { background:var(--primary); border-color:var(--primary); }
+.r7-ki { flex:none; width:44px; height:44px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; }
+.r7-ki.k-p { background:color-mix(in srgb, var(--primary-text) 14%, transparent); color:var(--primary-text); }
+.r7-ki.k-n, .r7-ki.k-s { background:color-mix(in srgb, var(--skill-s) 14%, transparent); color:var(--skill-s); }
+.r7-ki.k-r { background:color-mix(in srgb, var(--skill-r) 14%, transparent); color:var(--skill-r); }
+.r7-ki.k-l { background:color-mix(in srgb, var(--skill-l) 14%, transparent); color:var(--skill-l); }
+.r7-ki.k-w { background:color-mix(in srgb, var(--skill-w) 14%, transparent); color:var(--skill-w); }
+.r7-ki.k-a { background:color-mix(in srgb, var(--warning) 14%, transparent); color:var(--warning); }

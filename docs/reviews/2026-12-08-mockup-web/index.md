@@ -20,7 +20,7 @@ Nhận xét chung: **màu gốc hai bên trùng nhau**; mockup tụt hậu so v�
 
 | Màn | Lệch chính | Chọn | Việc |
 |---|---|---|---|
-| Hôm nay `/ielts/plan/today` | web: thẻ chính có nút Bắt đầu ở đầu, mục tiêu ngày ở dưới; mockup: mục tiêu ở đầu, nút Bắt đầu cuối trang | web | sửa mockup |
+| Hôm nay `/ielts/plan/today` | web: thẻ chính có nút Bắt đầu ở đầu, mục tiêu ngày ở dưới; mockup: mục tiêu ở đầu, nút Bắt đầu cuối trang | web | ✅ mockup đã sửa (thẻ chính + vòng %, icon kỹ năng, "bước" thay "ngày") |
 | Lộ trình `/ielts/plan` | mockup có thanh trên (band → 7.0 · Mốc 1 · Chặng 1/14 · chuỗi · Hôm nay); web chỉ có chip tiến độ + nút Hôm nay; web có hàng "Thi vượt chặng"; chữ "ngày" ↔ "bước" | trộn | web thêm thanh tiến độ Mốc/Chặng như mockup; mockup thêm "Thi vượt chặng", đổi "ngày" → "bước" (Q35) |
 | Luyện tập `/ielts/practice` | mockup: 9 ô 4 cột trong cột hẹp; web: 3 nhóm (Nghe·Nói / Đọc·Viết / Thi và rà lỗi) có mô tả, thêm Nói ngay, Công cụ, Bài học | web | ✅ mockup đã sửa (3 nhóm, mô tả, Nói ngay/Công cụ/Bài học) |
 | Tôi `/ielts/me` | thứ tự mục khác; web có Đăng xuất, chấm thông báo; mockup có dòng "Chưa có band · làm khảo sát" | web + giữ dòng band của mockup | ✅ mockup: thứ tự, Đăng xuất, chấm thông báo, hàng 52 px; web: dòng band |
@@ -30,6 +30,8 @@ Nhận xét chung: **màu gốc hai bên trùng nhau**; mockup tụt hậu so v�
 | Chính tả `/ielts/dictation` | web có tab Chính tả/Shadowing/Phát âm, ô tìm, chọn Chép câu/Điền từ trên thẻ, phân trang | web | sửa mockup |
 | Chế độ thi `/ielts/exam` | mockup: thẻ "Tiếp tục bài thi đang làm dở", chọn bộ đề rồi 1 nút; web: mỗi bộ 1 thẻ có nút | web (+ thẻ "Tiếp tục" của mockup khi có bài dở) | sửa mockup; web kiểm có thẻ Tiếp tục chưa |
 | Gia sư AI `/ielts/tutor` | trang riêng ↔ khung bên phải | mockup | xem S4 |
+
+Còn lệch nhỏ chung: dải tab nhóm (mockup ô vuông · web viên thuốc trắng).
 
 Chưa so (làm ở bước sau): Tuần, Tốc độ, Thống kê, Thông báo, Tìm lỗ hổng, Lỗi sai, Phát âm, Bản đồ âm, Shadowing, Bài học, Bài mẫu, Đề thi thử, Nhật ký lỗi, Công cụ, Viết, Nhận xét, Tài khoản, Cài đặt, Hướng dẫn, Nói ngay; cỡ 390 px.
 
