@@ -1,0 +1,147 @@
+import type { AttemptAnswers } from "@exam-prep/shared";
+import { getTestById } from "../../content/tests-repo";
+import { contentDb } from "../../content/client";
+import { ensureContentExists } from "../../content/ensure-exists";
+import { type BandWord, type Cefr, type Skill } from "../../scoring";
+import { type PartResult } from "../../scoring/grade-test";
+import { NotFoundError } from "../../errors";
+import type { UserContext } from "../../user-context";
+
+export type AttemptMode = "practice" | "drill" | "exam";
+
+export type AttemptRow = {
+  id: string;
+  test_ref: string | null;
+  content_version: number | null;
+  mode: string;
+  skill: string | null;
+  parts: number[];
+  feedback_mode: string | null;
+  status: string;
+  answers: AttemptAnswers;
+  started_at: string;
+  deadline_at: string | null;
+  submitted_at: string | null;
+  elapsed_seconds: number | null;
+  raw_score: number | null;
+  max_score: number | null;
+  band: number | null;
+  band_is_floor: boolean;
+  band_pending: boolean;
+  parent_id: string | null;
+};
+
+export type SubmitResult = {
+  attemptId: string;
+  rawScore: number;
+  maxScore: number;
+  parts: PartResult[];
+  band: number | null;
+  bandIsFloor: boolean;
+  bandPending: boolean;
+  cefr: Cefr | null;
+  description: BandWord | null;
+  xp: number;
+};
+
+/** Full-test time limit in minutes: Listening 30 + 2 to check answers, Reading 60. */
+export const LIMIT_MINUTES: Record<Skill, number> = { listening: 32, reading: 60 };
+export const PEEK_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+export const notFound = () => new NotFoundError("Attempt not found");
+
+/** Newest non-archived version of a test. */
+export async function latestVersion(testId: string): Promise<number> {
+  const { data, error } = await contentDb()
+    .from("tests")
+    .select("version")
+    .eq("id", testId)
+    .is("archived_at", null)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) throw new NotFoundError(`Content not found: tests ${testId}`);
+  return data.version as number;
+}
+
+/** Starts an attempt, or returns the unfinished one for the same test and mode. */
+export async function startAttempt(
+  { db, userId }: UserContext,
+  input: { testId: string; mode: AttemptMode; parts?: number[]; feedback?: "instant" | "end" },
+): Promise<AttemptRow> {
+  await ensureContentExists("tests", input.testId);
+  const open = await db
+    .from("attempts")
+    .select("*")
+    .eq("test_ref", input.testId)
+    .eq("mode", input.mode)
+    .eq("status", "in_progress")
+    .maybeSingle();
+  if (open.error) throw open.error;
+  if (open.data) return open.data as unknown as AttemptRow;
+
+  const version = await latestVersion(input.testId);
+  const test = (await getTestById(input.testId, version))!;
+  const parts = input.mode === "drill" ? (input.parts ?? []) : [];
+  const now = new Date();
+  const deadline = parts.length === 0 ? new Date(now.getTime() + LIMIT_MINUTES[test.skill as Skill] * 60000).toISOString() : null;
+  const { data, error } = await db
+    .from("attempts")
+    .insert({
+      user_id: userId,
+      program: test.program,
+      test_ref: input.testId,
+      content_version: version,
+      mode: input.mode,
+      skill: test.skill,
+      parts,
+      feedback_mode: input.feedback ?? null,
+      started_at: now.toISOString(),
+      deadline_at: deadline,
+    })
+    .select("*")
+    .single();
+  if (error) throw error;
+  return data as unknown as AttemptRow;
+}
+
+export async function getAttempt({ db }: UserContext, id: string): Promise<AttemptRow> {
+  const { data, error } = await db.from("attempts").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  if (!data) throw notFound();
+  return data as unknown as AttemptRow;
+}
+
+/** Saves answers when the learner leaves the page. Does nothing to a submitted attempt. */
+export async function saveProgress({ db }: UserContext, id: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<void> {
+  const { data, error } = await db
+    .from("attempts")
+    .update({ answers: answers as never, elapsed_seconds: elapsedSeconds })
+    .eq("id", id)
+    .eq("status", "in_progress")
+    .select("id");
+  if (error) throw error;
+  if (!data?.length) throw notFound();
+}
+
+/** Deletes an unfinished attempt ("redo from scratch"). */
+export async function discardAttempt({ db }: UserContext, id: string): Promise<void> {
+  const { data, error } = await db.from("attempts").delete().eq("id", id).eq("status", "in_progress").select("id");
+  if (error) throw error;
+  if (!data?.length) throw notFound();
+}
+
+/** Seen the answers of this test in the last 24 hours? Any other submitted attempt of it counts. */
+export async function hasSeenAnswers({ db }: UserContext, testId: string, exceptId: string): Promise<boolean> {
+  const since = new Date(Date.now() - PEEK_WINDOW_MS).toISOString();
+  const { count, error } = await db
+    .from("attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("test_ref", testId)
+    .eq("status", "submitted")
+    .gte("submitted_at", since)
+    .neq("id", exceptId);
+  if (error) throw error;
+  return (count ?? 0) > 0;
+}
