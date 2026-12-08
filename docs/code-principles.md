@@ -39,7 +39,7 @@ shared: kiểu, schema, hằng số dùng chung mọi tầng
 - Đường dẫn trang: một bảng `lib/routes.ts` (vd. `routes.ielts.vocab()`), không viết `"/ielts/vocab"` trong component (hiện 236 chỗ).
 - Số đo giao diện: dùng thang Tailwind hoặc token trong theme; không `[18px]`, `[22px]` (hiện 309 chỗ). Màu: biến CSS của theme, không mã hex trong `.tsx`.
 - Thời gian, giới hạn, ngưỡng (ms, số câu, % qua chặng): hằng có tên ở `packages/shared` hoặc đầu file, không số trần.
-- Chữ hiển thị: i18n. Cấu hình: biến môi trường đọc một nơi. Đường API: chỉ trong `lib/api.ts`.
+- Chữ hiển thị: i18n, kể cả nội dung bài học, bài mẫu, văn bản pháp lý; không có chữ tiếng Việt trong code (owner 2026-12-08). Core trả key, web dịch. Cấu hình: biến môi trường đọc một nơi. Đường API: chỉ trong `lib/api.ts`.
 
 ## 4c. Chia component
 
