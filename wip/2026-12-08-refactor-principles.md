@@ -1,3 +1,6 @@
+## Handoff
+Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
+
 # Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng)
 
 ### Input
@@ -18,7 +21,7 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 ### Plan
 - [x] Nghiên cứu nguồn: nguyên tắc, pattern, skill → [research](../docs/research/2026-12-08-design-principles-research.md)
 - [x] Đợt 0 — Nguyên tắc + máy kiểm 200 dòng (baseline chỉ được giảm) + nối vào `npm test`
-- [ ] Đợt 1 — core (20 file): mỗi service tách thành `repo.ts` (truy vấn) + hàm thuần (logic) + file use-case nhỏ; `index.ts` re-export để nơi gọi không đổi. Thứ tự: study (group, vocab, grammar, srs, dictation) → plan → road → pronunciation → ws → attempts → s6
+- [ ] Đợt 1 (đang làm: xong `check`, group) — core (20 file): mỗi service tách thành `repo.ts` (truy vấn) + hàm thuần (logic) + file use-case nhỏ; `index.ts` re-export để nơi gọi không đổi. Thứ tự: study (group, vocab, grammar, srs, dictation) → plan → road → pronunciation → ws → attempts → s6
 - [ ] Đợt 2 — api: đổi tên route theo miền (`s3-routes` → `vocab-routes`, `grammar-routes`, `dictation-routes`...), gom helper vào `route-helpers.ts`, schema zod dùng chung chuyển sang `packages/shared`, tách `app.ts`
 - [ ] Đợt 3 — web component lớn (~35 file): tách `use-<việc>.ts` (trạng thái + API) + component con (Container/Presentational, Compound). Thứ tự theo độ dài: pronunciation/lesson, vocab/group-session, road-view, shadowing/player, vocab/review/session, road/day-map, dictation/runner, taker, stats/page...
 - [ ] Đợt 4 — i18n + nội dung tĩnh: gộp `i18n.ts`, `i18n-s3..s6`, `i18n-q39e` thành `lib/i18n/<miền>/*.ts` (≤ 200 dòng/file), xoá chữ trùng; `guide-content.ts` tách theo mục. Sau khi open-signup-google gộp
@@ -29,5 +32,6 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [ ] Release theo `docs/release.md` (`scripts/release.sh`)
 
 ### Kết quả
+- Đợt 1: `db/check.ts` thay 14 bản `check` (cbc41831); `group-service` 555 → 8 file ≤ 150 dòng. Test core xanh (lỗi `ws.int` chỉ do hết lượt AI/ngày ở DB local; `AI_DAILY_LIMIT=100000` → qua).
 - Nghiên cứu: Fowler, ESLint, Hono, Vercel + skill cộng đồng; đề xuất cài thêm skill Vercel `react-best-practices`.
 - Đợt 0: `node tools/check-file-size.mjs` → ok (76 file cũ trong baseline); thử file mới 201 dòng → exit 1.

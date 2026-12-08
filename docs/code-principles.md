@@ -51,6 +51,8 @@ shared: kiểu, schema, hằng số dùng chung mọi tầng
 
 ## 5. Đặt tên theo nghiệp vụ, không theo sprint
 
+- Không viết comment trong code (owner 2026-12-08): tên hàm, biến, file phải tự nói ý nghĩa.
+
 - `s3-routes.ts`, `i18n-s4/`, `i18n-q39e.ts` → `vocab-routes.ts`, `i18n/writing/`... Người đọc tìm theo chức năng, không nhớ sprint.
 - Tên đủ chữ, không viết tắt khó hiểu (quyết định 2026-11-05).
 
