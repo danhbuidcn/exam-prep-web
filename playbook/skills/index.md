@@ -1,6 +1,6 @@
 # Skill Index
 
-Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kích hoạt** (symlink trong `.claude/skills/`, có trong git → máy nào clone về cũng có): `ui-ux-pro-max`. Superpowers cài dạng plugin.
+Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kích hoạt** (symlink trong `.claude/skills/`, có trong git → máy nào clone về cũng có): `ui-ux-pro-max`, `feature-sliced-design`. Superpowers cài dạng plugin.
 
 ## Chọn nhanh
 
@@ -10,6 +10,7 @@ Skill AI gom từ GitHub, đã lọc chỉ giữ phần cần dùng. **Đã kíc
 | --- | --- |
 | Planning | [brainstorming, writing-plans](#superpowers) |
 | Design UI | [ui-ux-pro-max](#ui-ux-pro-max) |
+| Kiến trúc web | [feature-sliced-design](#feature-sliced-design) |
 | Code | [executing-plans, subagent-driven-development, dispatching-parallel-agents, using-git-worktrees, test-driven-development](#superpowers) |
 | Review | [requesting-code-review, receiving-code-review, finishing-a-development-branch](#superpowers) |
 | Test / Debug | [systematic-debugging, verification-before-completion](#superpowers) |
@@ -47,6 +48,13 @@ ln -s ../../playbook/skills/ui-ux-pro-max .claude/skills/ui-ux-pro-max
   ```
 - **Yêu cầu:** Python 3, không cần cài thư viện.
 - **Lưu ý:** SKILL.md ghi đường dẫn theo dạng plugin (`${CLAUDE_PLUGIN_ROOT}/.claude/skills/...`). Khi chạy dạng skill project, dùng đường dẫn thật ở trên.
+
+### feature-sliced-design
+
+- **Nguồn:** [feature-sliced/skills](https://github.com/feature-sliced/skills) (skill chính thức FSD v2.1), bỏ thư mục `evals`.
+- **Công dụng:** Quy tắc đặt code web theo tầng `_app → _pages → features → entities → shared`, public API `index.ts`, xử lý import chéo, ghép với Next.js App Router.
+- **Dùng khi:** Tạo file/thư mục mới ở `apps/web`, dời code, review cấu trúc. Kiến trúc của repo: [docs/architecture.md](../../docs/architecture.md).
+- **Kiểm tự động:** linter Steiger (`npx steiger src` trong `apps/web`).
 
 ### superpowers
 

@@ -8,6 +8,7 @@
 # Thêm skill: thêm 1 dòng, chạy ./sync.sh <repo>. Sau đó cập nhật index.md.
 
 nextlevelbuilder/ui-ux-pro-max-skill | .claude/skills/ui-ux-pro-max                | skills/ui-ux-pro-max                                  |
+feature-sliced/skills                | feature-sliced-design                       | skills/feature-sliced-design                          | exclude=evals
 
 
 
