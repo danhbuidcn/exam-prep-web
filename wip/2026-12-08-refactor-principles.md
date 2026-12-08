@@ -25,7 +25,8 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [x] Đợt 2a — api: `request.ts`, `routes/` theo chức năng
 - [x] Owner 2026-12-08: cách tách còn máy móc; dựng lại toàn bộ theo chức năng, i18n vi/en tách file, đặt tên lại → [architecture.md](../docs/architecture.md)
 - [x] Owner chốt FSD (web) + Clean Architecture (core/api), cài skill `feature-sliced-design` (9f058a65); viết lại [architecture.md](../docs/architecture.md)
-- [ ] P0 — Máy kiểm: Steiger, eslint-plugin-boundaries, `check-no-vietnamese`; chỉ áp vào thư mục mới, thư mục cũ trong danh sách chờ
+- [x] P0 — Máy kiểm trong `npm run check` (chạy trước `npm test`): Steiger (web), eslint-plugin-boundaries (core/api), `tools/code-checks.mjs` (≤ 200 dòng, không tiếng Việt, không comment; nợ cũ `tools/baselines/`). Đã thử: import ngang `_pages` và domain→infrastructure đều bị chặn
+- [ ] P0b — Xoá comment toàn bộ code bằng `tools/strip-comments.mjs` (owner: không cần comment code)
 - [ ] P1 — web: route Next.js sang `apps/web/app/`, mỗi màn 1 slice `src/_pages/<khu-vực>/<màn>/`, page.tsx chỉ re-export
 - [ ] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
 - [ ] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider

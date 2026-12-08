@@ -2,10 +2,10 @@
 896	apps/web/src/lib/i18n.ts
 871	apps/web/src/lib/i18n-s4/index.ts
 567	apps/web/src/components/pronunciation/lesson.tsx
-551	apps/web/src/components/vocab/group-session.tsx
 542	apps/web/src/components/road/road-view.tsx
 531	apps/web/src/components/shadowing/player.tsx
 512	apps/web/src/app/(take)/ielts/vocab/review/session.tsx
+495	apps/web/src/components/vocab/group-session.tsx
 474	apps/web/src/components/road/day-map.tsx
 466	apps/web/src/components/dictation/runner.tsx
 433	apps/web/src/lib/i18n-s3/vocab.ts
@@ -20,11 +20,10 @@
 353	apps/web/src/components/ws/short-writing-screen.tsx
 332	apps/web/src/components/list/list-frame.tsx
 327	apps/web/src/components/ws/exam-room.tsx
-317	apps/web/src/components/grammar/practice-runner.tsx
+314	apps/web/src/components/grammar/practice-runner.tsx
 306	apps/web/src/components/vocab/add-words-dialog.tsx
 305	apps/web/src/lib/i18n-s3/groups.ts
 301	apps/web/src/components/tutor/tutor-chat.tsx
-294	apps/api/src/s3-routes.ts
 285	apps/web/src/lib/i18n-s3/grammar.ts
 284	apps/web/src/components/ws/writing-screen.tsx
 279	packages/core/src/plan/plan-logic.test.ts
@@ -38,7 +37,6 @@
 249	apps/web/src/app/(app)/settings/settings-form.tsx
 245	apps/web/src/components/vocab/my-words.tsx
 243	apps/web/src/components/lessons/exercise-block.tsx
-243	apps/api/src/app.ts
 237	apps/web/src/app/(app)/settings/settings-list.tsx
 237	apps/web/src/components/shadowing/library.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs

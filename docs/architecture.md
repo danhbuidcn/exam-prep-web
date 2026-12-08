@@ -93,10 +93,9 @@ apps/api/src/
 
 | Kiểm | Công cụ |
 | --- | --- |
-| Tầng + public API của web | Steiger (`@feature-sliced/steiger-plugin`) |
-| Tầng Clean Architecture của core, ranh giới module | `eslint-plugin-boundaries` |
-| File ≤ 200 dòng (baseline chỉ giảm) | `tools/check-file-size.mjs` |
-| Không chữ tiếng Việt ngoài `shared/i18n/vi` | `tools/check-no-vietnamese.mjs` |
+| Tầng + public API của web | Steiger (`apps/web/steiger.config.mjs`, `npm run lint:architecture -w apps/web`) |
+| Tầng Clean Architecture của core, ranh giới module | `eslint-plugin-boundaries` (`eslint.config.mjs` ở gốc) |
+| File ≤ 200 dòng · không chữ tiếng Việt ngoài `shared/i18n/vi` · không comment (nợ cũ ở `tools/baselines/`, chỉ giảm) | `tools/code-checks.mjs` |
 | Không placeholder | `tools/check-no-placeholders.mjs` |
 
 Trong lúc chuyển: linter chỉ kiểm thư mục đã theo kiến trúc mới; thư mục cũ nằm trong danh sách chờ, chuyển xong thì gỡ khỏi danh sách.

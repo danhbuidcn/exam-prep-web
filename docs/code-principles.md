@@ -4,8 +4,8 @@
 
 ## 1. Mỗi file một việc, tối đa 200 dòng
 
-- File code ≤ 200 dòng. Máy kiểm: `node tools/check-file-size.mjs` (chạy trong `npm test`).
-- File cũ đang vượt nằm ở [file-size-baseline.txt](../tools/file-size-baseline.txt): chỉ được ngắn lại, không được dài thêm. Tách xong thì chạy `--write-baseline` để siết.
+- File code ≤ 200 dòng. Máy kiểm: `node tools/code-checks.mjs` (chạy trong `npm test`, cùng kiểm chữ tiếng Việt và comment).
+- Nợ cũ nằm ở [tools/baselines/](../tools/baselines/): chỉ được giảm. Sửa xong chạy `node tools/code-checks.mjs --write-baseline` để siết.
 - Chỉ miễn file sinh tự động (`packages/shared/src/db-types.ts`).
 - Tách theo trách nhiệm, không cắt đôi máy móc: một component, một hook, một use-case, một nhóm route.
 
