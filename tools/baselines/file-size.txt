@@ -26,10 +26,10 @@
 301	apps/web/src/components/tutor/tutor-chat.tsx
 285	apps/web/src/lib/i18n-s3/grammar.ts
 284	apps/web/src/components/ws/writing-screen.tsx
-279	packages/core/src/plan/plan-logic.test.ts
-279	packages/core/src/road/road.test.ts
+278	packages/core/src/plan/plan-logic.test.ts
 277	apps/web/scripts/e2e-s2.mjs
 275	apps/web/src/app/(take)/ielts/plan/exam/exam-runner.tsx
+274	packages/core/src/road/road.test.ts
 271	apps/web/scripts/e2e-s4.mjs
 267	apps/web/src/components/ui/dropdown-menu.tsx
 260	apps/web/src/components/road/milestone-screen.tsx
@@ -48,10 +48,10 @@
 227	apps/web/src/app/(app)/ielts/mock-tests/page.tsx
 226	apps/web/src/lib/i18n-s6/shadowing.ts
 222	apps/web/src/components/lessons/lesson-screen.tsx
-220	packages/core/src/ws/ws.int.test.ts
 218	apps/web/src/components/road/road-parts.tsx
-218	packages/shared/src/legal.ts
 215	apps/web/src/components/ui/date-picker.tsx
+214	packages/shared/src/legal.ts
 212	apps/web/src/lib/guide-more.ts
+209	packages/core/src/ws/ws.int.test.ts
 207	apps/web/src/components/ws/list-tabs.tsx
 202	apps/web/src/components/road/day-view.tsx
