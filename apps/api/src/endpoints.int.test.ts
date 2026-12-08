@@ -47,7 +47,7 @@ describe.skipIf(!hasSupabase)("endpoints", () => {
   it("bad token → 401", async () => {
     const res = await call("GET", "/me", "not-a-token");
     expect(res.status).toBe(401);
-    expect((await json(res)).error.code).toBe("unauthorized");
+    expect((await json(res)).error.code).toBe("invalid_token");
   });
 
   it("GET /me returns own profile", async () => {

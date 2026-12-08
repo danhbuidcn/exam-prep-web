@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { randomUUID } from "node:crypto";
 import { contentDb } from "../../platform/database/content-client";
-import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { XP } from "../../progress/xp";
 import { dictationWords } from "../../study/answers";
@@ -93,14 +93,14 @@ export async function listShadowing(ctx: UserContext): Promise<ShadowLesson[]> {
 
 async function lessonById(ctx: UserContext, id: string): Promise<ShadowLessonDetail> {
   const found = (await allLessons(ctx)).find((l) => l.id === id);
-  if (!found) throw new NotFoundError("Shadowing lesson not found");
+  if (!found) throw new AppError("shadowing_lesson_not_found");
   return found;
 }
 
 export async function getShadowing(ctx: UserContext, id: string): Promise<ShadowLessonDetail & { prev: string | null; next: string | null }> {
   const all = await allLessons(ctx);
   const at = all.findIndex((l) => l.id === id);
-  if (at < 0) throw new NotFoundError("Shadowing lesson not found");
+  if (at < 0) throw new AppError("shadowing_lesson_not_found");
   const lesson = all[at];
   if (id.startsWith("dc-")) {
     const seenOn = new Date().toISOString().slice(0, 10);
@@ -116,7 +116,7 @@ export async function getShadowing(ctx: UserContext, id: string): Promise<Shadow
 export async function scoreShadowSentence(ctx: UserContext, id: string, index: number, said: string): Promise<ShadowScore & { xp: number }> {
   const lesson = await lessonById(ctx, id);
   const line = lesson.lines[index];
-  if (!line) throw new NotFoundError("Sentence not found");
+  if (!line) throw new AppError("sentence_not_found");
   const score = scoreShadow(line.text, said);
   let xp = 0;
   if (score.pct >= SHADOW_XP_MIN) {

@@ -1,9 +1,9 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { addConsent, deleteAccount, getProgressSummary, markNotificationsRead, readNotifications, readAiUsage, readConsents, readProfile, runPending, updateProfile } from "@exam-prep/core";
 import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/shared";
 import { requireFreshAuth, type Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 export function mountMe(app: Hono<Env>) {
   app.get("/me", async (c) => c.json(await readProfile(c.get("user"))));
@@ -21,9 +21,9 @@ export function mountMe(app: Hono<Env>) {
     const body = ((await readJson(c.req)) as ProfileUpdate) as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
     const { kind, granted, policy_version: version } = body;
     if (!CONSENT_KINDS.includes(kind as ConsentKind) || typeof granted !== "boolean") {
-      throw new ApiError("validation_error", "kind must be terms or voice and granted a boolean");
+      throw new AppError("invalid_consent");
     }
-    if (version !== undefined && typeof version !== "string") throw new ApiError("validation_error", "policy_version must be a string");
+    if (version !== undefined && typeof version !== "string") throw new AppError("invalid_policy_version");
     await addConsent(c.get("user"), kind as ConsentKind, granted, version);
     return c.json(await readConsents(c.get("user")), 201);
   });

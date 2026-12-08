@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { listOf, type ListSpec } from "@exam-prep/shared";
 import { contentDb } from "../../platform/database/content-client";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { masteryOf, type MasteryStatus } from "../srs";
 import { check } from "../../platform/database/check-result";
@@ -57,12 +57,12 @@ export async function saveWord(ctx: UserContext, input: SaveWordInput): Promise<
 
 export async function updateMeaning(ctx: UserContext, userWordId: string, meaning: string | null) {
   const res = check<{ id: string }[]>(await ctx.db.from("user_words").update({ custom_meaning_vi: meaning?.trim() || null }).eq("id", userWordId).select("id"));
-  if (!res.length) throw new NotFoundError("Word not found");
+  if (!res.length) throw new AppError("word_not_found");
 }
 
 export async function deleteWord(ctx: UserContext, userWordId: string) {
   const res = check<{ id: string }[]>(await ctx.db.from("user_words").delete().eq("id", userWordId).select("id"));
-  if (!res.length) throw new NotFoundError("Word not found");
+  if (!res.length) throw new AppError("word_not_found");
 }
 
 export interface MyWord {

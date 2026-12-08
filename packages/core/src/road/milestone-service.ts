@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from "../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { SkillCode, Tier } from "../plan/band";
 import type { UserContext } from "../platform/user-context";
 import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "./curriculum";
@@ -110,7 +110,7 @@ async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, 
 }
 
 function milestoneNumber(m: number): number {
-  if (!Number.isInteger(m) || m < 1 || m > MILESTONE_UNITS.length) throw new NotFoundError("Milestone not found");
+  if (!Number.isInteger(m) || m < 1 || m > MILESTONE_UNITS.length) throw new AppError("milestone_not_found");
   return m;
 }
 
@@ -121,8 +121,8 @@ export async function readMilestone(ctx: UserContext, m: number): Promise<Milest
 export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ view: MilestoneView; road: RoadDoneResult }> {
   const loaded = await loadRoad(ctx);
   const view = await build(ctx, loaded, milestoneNumber(m));
-  if (view.state !== "ready") throw new ConflictError("This milestone check is not open");
-  if (!view.examDone) throw new ConflictError("Finish an exam-mode test first");
+  if (view.state !== "ready") throw new AppError("milestone_check_not_open");
+  if (!view.examDone) throw new AppError("exam_mode_test_required");
   const { live } = view;
   const row = {
     user_id: ctx.userId,
@@ -140,7 +140,7 @@ export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ 
     words_missing: live.wordsMissing,
   };
   const inserted = await ctx.db.from("road_milestone_checks").insert(row).select(CHECK_COLS).single();
-  if (inserted.error && (inserted.error as { code?: string }).code === "23505") throw new ConflictError("This check is already graded");
+  if (inserted.error && (inserted.error as { code?: string }).code === "23505") throw new AppError("check_already_graded");
   const checks = [...loaded.checks, check<CheckRow>(inserted as never)];
   const graded = { ...loaded, checks, options: { ...loaded.options, milestones: milestoneRecords(checks) } };
   const road = await finishRoadItem(ctx, graded, view.checkKey!);

@@ -1,9 +1,9 @@
+import { AppError } from "@exam-prep/shared";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@exam-prep/shared";
 import type { UserContext } from "@exam-prep/core";
 import type { MiddlewareHandler } from "hono";
 
-import { ApiError } from "./errors";
 
 export type Env = { Variables: { user: UserContext } };
 
@@ -19,7 +19,7 @@ export function userClient(token: string): SupabaseClient<Database> {
 
 function bearerToken(header: string | undefined): string {
   const token = /^Bearer (.+)$/.exec(header ?? "")?.[1];
-  if (!token) throw new ApiError("unauthorized", "Missing bearer token");
+  if (!token) throw new AppError("missing_bearer_token");
   return token;
 }
 
@@ -28,7 +28,7 @@ export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
   const db = userClient(token);
   const { data, error } = await db.auth.getClaims(token);
   const userId = data?.claims.sub;
-  if (error || !userId) throw new ApiError("unauthorized", "Invalid or expired token");
+  if (error || !userId) throw new AppError("invalid_token");
   c.set("user", { db, userId });
   await next();
 };
@@ -36,6 +36,6 @@ export const requireAuth: MiddlewareHandler<Env> = async (c, next) => {
 export const requireFreshAuth: MiddlewareHandler<Env> = async (c, next) => {
   const token = bearerToken(c.req.header("Authorization"));
   const { data, error } = await c.get("user").db.auth.getUser(token);
-  if (error || data.user?.id !== c.get("user").userId) throw new ApiError("unauthorized", "Invalid or expired token");
+  if (error || data.user?.id !== c.get("user").userId) throw new AppError("invalid_token");
   await next();
 };

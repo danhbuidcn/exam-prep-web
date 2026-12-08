@@ -1,3 +1,4 @@
+import { AppError } from "@exam-prep/shared";
 import type { AttemptAnswers, TestQuestion } from "@exam-prep/shared";
 import { getTestById, type TestRow } from "../../content/tests-repo";
 import { awardXpOnce, testXpRef } from "../../progress/service";
@@ -5,13 +6,12 @@ import { XP, type XpKind } from "../../progress/xp";
 import { bandForRawScore, cefrForBand, describeBand, type ReadingModule, type Skill } from "../../scoring";
 import { gradeAttempt, type PartResult, type QuestionResult } from "../../scoring/grade-test";
 import { advanceExam } from "../exam";
-import { ConflictError, NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { AttemptRow, SubmitResult, getAttempt, hasSeenAnswers, notFound } from "./attempt";
 
 export async function submitAttempt(ctx: UserContext, id: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<SubmitResult> {
   const attempt = await getAttempt(ctx, id);
-  if (attempt.status !== "in_progress") throw new ConflictError("Attempt already submitted");
+  if (attempt.status !== "in_progress") throw new AppError("attempt_already_submitted");
   const test = (await getTestById(attempt.test_ref!, attempt.content_version!)) as TestRow;
   const body = test.body;
   const skill = test.skill as Skill;
@@ -38,7 +38,7 @@ export async function submitAttempt(ctx: UserContext, id: string, answers: Attem
     .eq("status", "in_progress")
     .select("id");
   if (error) throw error;
-  if (!updated?.length) throw new ConflictError("Attempt already submitted");
+  if (!updated?.length) throw new AppError("attempt_already_submitted");
 
   if (attempt.parent_id) await advanceExam(ctx, attempt.parent_id);
 
@@ -65,7 +65,7 @@ export const SECRET_FIELDS = ["answers", "explanation", "evidenceSpan", "paraphr
 
 export async function testForTaking(testId: string, version: number, reveal: boolean): Promise<TestRow> {
   const test = await getTestById(testId, version);
-  if (!test) throw new NotFoundError(`Content not found: tests ${testId}`);
+  if (!test) throw new AppError("content_not_found", { table: "tests", id: testId });
   if (reveal) return test;
   const body = structuredClone(test.body);
   for (const s of body.sections)

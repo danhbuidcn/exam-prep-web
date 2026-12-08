@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { check } from "../jobs-state";
 import { type WritingPrompt, type WritingTest } from "../prompts-repo";
@@ -21,7 +21,7 @@ export function promptOf(test: WritingTest, task: number): WritingPrompt {
 
 export async function readAttempt(ctx: UserContext, id: string): Promise<{ attempt: AttemptRow; subs: SubmissionRow[] }> {
   const attempt = check<AttemptRow | null>(await ctx.db.from("writing_attempts").select(ATTEMPT_COLS).eq("id", id).maybeSingle());
-  if (!attempt) throw new NotFoundError("Writing attempt not found");
+  if (!attempt) throw new AppError("writing_attempt_not_found");
   const subs = check<SubmissionRow[]>(await ctx.db.from("writing_submissions").select(SUB_COLS).eq("attempt_id", id).order("task"));
   return { attempt, subs };
 }

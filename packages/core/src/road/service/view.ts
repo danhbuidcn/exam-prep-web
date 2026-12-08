@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import { addDays, weekdayOf } from "../../plan/dates";
 import type { UserContext } from "../../platform/user-context";
 import { DIAGNOSTIC_KEY, MILESTONE_UNITS, STEPS_PER_UNIT, UNITS, UNIT_TOPICS, grammarOfUnit, milestoneOfUnit, questionTypeOfUnit, tierOfUnit } from "../curriculum";
@@ -115,6 +115,6 @@ export async function readRoad(ctx: UserContext): Promise<RoadView> {
 export async function readRoadUnit(ctx: UserContext, key: string): Promise<{ key: string; index: number; steps: RoadStep[] }> {
   const loaded = await loadRoad(ctx);
   const segment = roadProgress(loaded.options).segments.find((s) => s.segment.key === key);
-  if (!segment) throw new NotFoundError("Unit not found");
+  if (!segment) throw new AppError("unit_not_found");
   return { key, index: segment.segment.unit, steps: await stepViews(ctx, loaded, segment) };
 }

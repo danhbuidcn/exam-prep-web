@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { enqueue } from "../../platform/ai/ai-jobs";
 import { db } from "../../platform/database/supabase-admin";
-import { ConflictError, NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { gradeSpeaking, PROMPT_VERSION, type GradeSpeakingInput } from "../ai-handlers";
 import { check, userLang } from "../jobs-state";
@@ -13,7 +13,7 @@ import { AUDIO_BUCKET, AnswerRow, AnswerStatus, AttemptRow, MAX_AUDIO_BYTES, pro
 export async function startSpeaking(ctx: UserContext, input: { testId: string; parts: number[] }): Promise<{ attemptId: string }> {
   const test = await speakingTest(input.testId);
   const parts = [...new Set(input.parts)].filter((p) => p >= 1 && p <= 3).sort();
-  if (!parts.length) throw new ConflictError("Pick at least one part");
+  if (!parts.length) throw new AppError("pick_at_least_one_part");
   const open = check<{ id: string; parts: number[] }[]>(
     await ctx.db.from("speaking_attempts").select("id, parts").eq("kind", "test").eq("test_ref", test.id).eq("status", "recording").order("created_at", { ascending: false }).limit(1),
   )[0];
@@ -65,10 +65,10 @@ export async function saveAnswer(
   input: { index: number; durationMs: number; silent: boolean; audio: Uint8Array | null; mimeType: string },
 ) {
   const { attempt } = await readAttempt(ctx, attemptId);
-  if (attempt.status !== "recording") throw new ConflictError("Attempt already finished");
+  if (attempt.status !== "recording") throw new AppError("attempt_already_finished");
   const q = flattenQuestions(await promptsOf(attempt), attempt.parts).find((x) => x.index === input.index);
-  if (!q) throw new NotFoundError("Question not found");
-  if (input.audio && input.audio.byteLength > MAX_AUDIO_BYTES) throw new ConflictError("Audio too large");
+  if (!q) throw new AppError("question_not_found");
+  if (input.audio && input.audio.byteLength > MAX_AUDIO_BYTES) throw new AppError("audio_too_large");
   let audioPath: string | null = null;
   if (input.audio && input.audio.byteLength && !input.silent) {
     audioPath = `${ctx.userId}/${attemptId}/${input.index}.webm`;
@@ -86,9 +86,9 @@ export async function saveAnswer(
 
 export async function skipAnswer(ctx: UserContext, attemptId: string, index: number) {
   const { attempt } = await readAttempt(ctx, attemptId);
-  if (attempt.status !== "recording") throw new ConflictError("Attempt already finished");
+  if (attempt.status !== "recording") throw new AppError("attempt_already_finished");
   const q = flattenQuestions(await promptsOf(attempt), attempt.parts).find((x) => x.index === index);
-  if (!q) throw new NotFoundError("Question not found");
+  if (!q) throw new AppError("question_not_found");
   check(await ctx.db.from("speaking_submissions").upsert({ user_id: ctx.userId, attempt_id: attemptId, prompt_ref: q.promptRef, part: q.part, answer_index: index, question: q.text, status: "skipped" } as never, { onConflict: "attempt_id,answer_index" }));
   return { index, status: "skipped" as const };
 }

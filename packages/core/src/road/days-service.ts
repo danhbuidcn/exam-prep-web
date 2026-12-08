@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from "../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import { localDay } from "../progress/streak";
 import { readPlanProfile } from "../plan/data";
 import type { PlanKind } from "../plan/week-template";
@@ -141,12 +141,12 @@ export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; re
 export async function markDayItemDone(ctx: UserContext, key: string): Promise<DayDoneResult> {
   const parsed = parseDayItemKey(key);
   const spec = parsed && curriculum.days[parsed.day - 1];
-  if (!parsed || !spec || !spec.items[parsed.index]) throw new NotFoundError("Item not found");
+  if (!parsed || !spec || !spec.items[parsed.index]) throw new AppError("item_not_found");
   const state = await loadDays(ctx);
   const current = currentDay(state.startDay, state.doneOn);
-  if (parsed.day > current || parsed.day < state.startDay) throw new ConflictError("This day is not open");
+  if (parsed.day > current || parsed.day < state.startDay) throw new AppError("day_not_open");
   const item = spec.items[parsed.index];
-  if (item.kind === "milestone_check") throw new ConflictError("Milestone checks are finished by the check");
+  if (item.kind === "milestone_check") throw new AppError("milestone_finished_by_check");
   const alreadyDone = state.doneOn.has(key);
   const firstToday = !alreadyDone && ![...state.doneOn.values()].includes(state.today);
   if (!alreadyDone) {

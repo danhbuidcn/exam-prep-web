@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { z } from "zod";
 import { askNow, type JobHandler } from "../../platform/ai/ai-jobs";
-import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { XP } from "../../progress/xp";
 import type { UserContext } from "../../platform/user-context";
@@ -21,12 +21,12 @@ export const lessonCheck: JobHandler<{ task: string; answer: string }, LessonChe
 
 export async function checkLessonAnswer(ctx: UserContext, input: { code: string; exerciseId: string; answer: string }) {
   const step = lessonByCode(input.code) && flattenSteps(lessonByCode(input.code)!).find((f) => f.step.id === input.exerciseId)?.step;
-  if (!step || step.kind !== "open") throw new NotFoundError("Exercise not found");
+  if (!step || step.kind !== "open") throw new AppError("exercise_not_found");
   return askNow(lessonCheck, { task: step.task, answer: input.answer.trim().slice(0, 600) }, ctx.userId);
 }
 
 export async function finishLesson(ctx: UserContext, code: string): Promise<{ xp: number }> {
-  if (!lessonByCode(code)) throw new NotFoundError("Lesson not found");
+  if (!lessonByCode(code)) throw new AppError("lesson_not_found");
   const paid = await awardXpOnce(ctx, "lesson_done", code);
   return { xp: paid ? XP.lesson_done : 0 };
 }

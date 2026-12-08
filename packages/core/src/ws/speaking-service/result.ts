@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { runPending } from "../../platform/ai/ai-jobs";
 import { db } from "../../platform/database/supabase-admin";
-import { ConflictError, NotFoundError } from "../../platform/errors";
 import { awardXpOnce, testXpRef } from "../../progress/service";
 import type { UserContext } from "../../platform/user-context";
 import { gradeSpeaking, type SpeakingResult } from "../ai-handlers";
@@ -94,14 +94,14 @@ export async function refreshSpeaking(ctx: UserContext, attemptId: string) {
 
 export async function regradeSpeaking(ctx: UserContext, attemptId: string) {
   const { attempt } = await readAttempt(ctx, attemptId);
-  if (!attempt.ai_job_id) throw new ConflictError("Nothing to regrade");
+  if (!attempt.ai_job_id) throw new AppError("nothing_to_regrade");
   await requeueJob(attempt.ai_job_id);
   return refreshSpeaking(ctx, attemptId);
 }
 
 export async function answerAudioUrl(ctx: UserContext, attemptId: string, index: number): Promise<string> {
   const row = check<{ audio_path: string | null } | null>(await ctx.db.from("speaking_submissions").select("audio_path").eq("attempt_id", attemptId).eq("answer_index", index).maybeSingle());
-  if (!row?.audio_path) throw new NotFoundError("No audio");
+  if (!row?.audio_path) throw new AppError("audio_missing");
   const { data, error } = await db().storage.from(AUDIO_BUCKET).createSignedUrl(row.audio_path, 600);
   if (error || !data) throw new Error(error?.message ?? "sign failed");
   return data.signedUrl;

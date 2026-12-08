@@ -1,7 +1,7 @@
+import { AppError } from "@exam-prep/shared";
 import type { AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { getTestById, listTests } from "../content/tests-repo";
 import { gradeAttempt } from "../scoring/grade-test";
-import { NotFoundError } from "../platform/errors";
 import type { UserContext } from "../platform/user-context";
 import { levelsFor, nearestLevel, placementOverall, skillBand, testletBand, TESTLETS_PER_SKILL, type Level } from "./adaptive";
 import { readPlanProfile } from "./data";
@@ -36,9 +36,9 @@ async function testletSection(ref: string, reveal: boolean): Promise<{ skill: Pl
   const [testId, version, part, groupId] = ref.split(":");
   const test = /^[0-9a-f-]{36}$/i.test(testId ?? "") && Number(version) > 0 ? await getTestById(testId, Number(version)) : null;
   const section = test?.body.sections.find((s) => s.partNumber === Number(part));
-  if (!test || !section) throw new NotFoundError(`Unknown testlet ${ref}`);
+  if (!test || !section) throw new AppError("unknown_testlet", { ref });
   const groups = groupId ? section.groups.filter((g) => g.id === groupId) : section.groups;
-  if (!groups.length) throw new NotFoundError(`Unknown testlet ${ref}`);
+  if (!groups.length) throw new AppError("unknown_testlet", { ref });
   const copy: TestSection = structuredClone({ ...section, groups });
   if (!reveal) for (const g of copy.groups) for (const q of g.questions) for (const f of SECRET_FIELDS) delete (q as Partial<TestQuestion>)[f];
   return { skill: test.skill as PlacementSkill, section: copy };
@@ -98,7 +98,7 @@ export async function finishPlacement(ctx: UserContext, input: Record<PlacementS
     const done = (input[skill] ?? []).slice(0, TESTLETS_PER_SKILL);
     if (!done.length) continue;
     const graded = await Promise.all(done.map((d) => gradeTestlet(d.ref, d.answers)));
-    if (graded.some((g) => g.skill !== skill)) throw new NotFoundError(`Testlet is not ${skill}`);
+    if (graded.some((g) => g.skill !== skill)) throw new AppError("testlet_wrong_skill", { skill });
     const levels = levelsFor(graded.map((g) => g.share));
     const testlets = done.map((d, i) => ({ ref: d.ref, level: levels[i], share: graded[i].share, band: testletBand(levels[i], graded[i].share) }));
     const band = skillBand(testlets.map((t) => t.band))!;

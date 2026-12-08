@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../../platform/database/content-client";
 import { check } from "../../platform/database/check-result";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { masteryOf } from "../srs";
 import { firstSense } from "../word-entry";
@@ -11,7 +11,7 @@ export async function getRoot(ctx: UserContext, slug: string): Promise<RootDetai
   const r = check<{ slug: string; form: string; alt: string; forms: string[]; meaning_vi: string; cefr: string; origin_note_vi: string; word_ids: string[]; affixes: { text: string; gloss_vi: string }[] } | null>(
     await contentDb().from("word_roots").select("slug, form, alt, forms, meaning_vi, cefr, origin_note_vi, word_ids, affixes").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
   );
-  if (!r) throw new NotFoundError("Root not found");
+  if (!r) throw new AppError("root_not_found");
   const words = new Map<string, WordRow>();
   for (let i = 0; i < r.word_ids.length; i += 100) {
     for (const w of check<WordRow[]>(await contentDb().from("words").select(ENTRY_COLUMNS).in("id", r.word_ids.slice(i, i + 100)).is("archived_at", null))) words.set(w.id, w);
@@ -35,7 +35,7 @@ export async function getWordPage(ctx: UserContext, lemma: string): Promise<Word
   const rows = check<WordRow[]>(
     await contentDb().from("words").select(ENTRY_COLUMNS).eq("lemma", lemma.toLowerCase()).is("archived_at", null).not("entry", "is", null).limit(6),
   );
-  if (!rows.length) throw new NotFoundError("Word not found");
+  if (!rows.length) throw new AppError("word_not_found");
   const ids = rows.map((r) => r.id);
   const mine = check<{ id: string; content_ref: string; srs_cards: { state: string; scheduled_days: number; due: string }[] }[]>(
     await ctx.db.from("user_words").select("id, content_ref, srs_cards(state, scheduled_days, due)").eq("kind", "word").in("content_ref", ids) as never,

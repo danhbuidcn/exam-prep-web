@@ -1,4 +1,4 @@
-import { NotFoundError } from "../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../platform/database/content-client";
 
 const TABLES = ["tests"] as const;
@@ -9,5 +9,5 @@ export async function ensureContentExists(table: ContentTable, id: string, versi
   if (version !== undefined) query = query.eq("version", version);
   const { count, error } = await query;
   if (error) throw error;
-  if (!count) throw new NotFoundError(`Content not found: ${table} ${id}`);
+  if (!count) throw new AppError("content_not_found", { table, id });
 }

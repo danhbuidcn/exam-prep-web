@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../../platform/database/content-client";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { check } from "../../platform/database/check-result";
 import { saveWord } from "./my-words";
@@ -77,7 +77,7 @@ export async function deckWords(ctx: UserContext, deckId: string) {
   const links = check<{ word_id: string; sort_order: number }[]>(
     await contentDb().from("deck_words").select("word_id, sort_order").eq("deck_id", deckId).order("sort_order"),
   );
-  if (!links.length) throw new NotFoundError("Deck not found");
+  if (!links.length) throw new AppError("deck_not_found");
   const words = await wordsByIds(links.map((l) => l.word_id));
   const states = await myStates(ctx, links.map((l) => l.word_id));
   return links.map((l) => words.get(l.word_id)).filter(Boolean).map((w) => ({ ...w!, ...stateOf(states, w!.id) }));

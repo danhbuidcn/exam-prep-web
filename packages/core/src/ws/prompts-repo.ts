@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../platform/database/content-client";
-import { NotFoundError } from "../platform/errors";
 
 export type ChartSeries = { name: string; values: number[]; chart?: "line" | "bar" | "pie" };
 export type Chart = {
@@ -103,7 +103,7 @@ export async function writingTests(): Promise<WritingTest[]> {
 
 export async function writingTest(id: string): Promise<WritingTest> {
   const test = (await writingTests()).find((t) => t.id === id);
-  if (!test) throw new NotFoundError("Writing test not found");
+  if (!test) throw new AppError("writing_test_not_found");
   return test;
 }
 
@@ -126,7 +126,7 @@ export async function speakingTests(): Promise<SpeakingTest[]> {
 
 export async function speakingTest(id: string): Promise<SpeakingTest> {
   const test = (await speakingTests()).find((t) => t.id === id);
-  if (!test) throw new NotFoundError("Speaking test not found");
+  if (!test) throw new AppError("speaking_test_not_found");
   return test;
 }
 

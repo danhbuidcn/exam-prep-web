@@ -1,29 +1,18 @@
 import type { Context } from "hono";
-import { ConflictError, ImportTooLargeError, NotFoundError } from "@exam-prep/core";
+import type { ContentfulStatusCode } from "hono/utils/http-status";
+import { AppError, ERROR_CATALOG, type ErrorCode, type ErrorParams } from "@exam-prep/shared";
 import { ZodError } from "zod";
 
-export type ErrorCode = "unauthorized" | "validation_error" | "not_found" | "conflict" | "internal";
+const errorBody = (code: ErrorCode, message: string, params: ErrorParams = {}) => ({ error: { code, message, ...(Object.keys(params).length ? { params } : {}) } });
 
-const STATUS = { unauthorized: 401, validation_error: 400, not_found: 404, conflict: 409, internal: 500 } as const;
-
-export class ApiError extends Error {
-  constructor(
-    readonly code: ErrorCode,
-    message: string,
-  ) {
-    super(message);
+export function onError(error: Error, context: Context) {
+  if (error instanceof AppError) return context.json(errorBody(error.code, error.message, error.params), error.status as ContentfulStatusCode);
+  if (error instanceof ZodError) {
+    const message = error.issues.map((issue) => issue.message).join("; ");
+    return context.json(errorBody("validation_error", message), 400);
   }
+  console.error(error);
+  return context.json(errorBody("internal", ERROR_CATALOG.internal.message), 500);
 }
 
-export function onError(err: Error, c: Context) {
-  if (err instanceof ApiError) return c.json({ error: { code: err.code, message: err.message } }, STATUS[err.code]);
-  if (err instanceof NotFoundError) return c.json({ error: { code: "not_found", message: err.message } }, 404);
-  if (err instanceof ConflictError) return c.json({ error: { code: "conflict", message: err.message } }, 409);
-  if (err instanceof ImportTooLargeError) return c.json({ error: { code: "validation_error", message: err.message } }, 400);
-  if (err instanceof ZodError) {
-    const message = err.issues.map((i) => i.message).join("; ");
-    return c.json({ error: { code: "validation_error", message } }, 400);
-  }
-  console.error(err);
-  return c.json({ error: { code: "internal", message: "Internal error" } }, 500);
-}
+export const notFoundResponse = (context: Context) => context.json(errorBody("not_found", ERROR_CATALOG.not_found.message), 404);

@@ -1,9 +1,9 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import { discardAttempt, getAttempt, listTestFacets, listTests, errorLogPage, readHistory, readResult, readTestProgress, saveProgress, setReason, startAttempt, submitAttempt, testForTaking, historyPage, testListPage } from "@exam-prep/core";
 import { type Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 const answersSchema = z.record(
   z.string(),
@@ -25,7 +25,7 @@ export function mountMockTests(app: Hono<Env>) {
   app.get("/ielts/tests", async (c) => {
     const skill = c.req.query("skill");
     const module = c.req.query("module");
-    if (skill && skill !== "listening" && skill !== "reading") throw new ApiError("validation_error", "skill must be listening or reading");
+    if (skill && skill !== "listening" && skill !== "reading") throw new AppError("invalid_test_skill");
     const tests = await listTests({ program: "ielts", skill, module });
     const progress = await readTestProgress(c.get("user"), tests.map((t) => t.id));
     return c.json({ tests: tests.map((t) => ({ ...t, progress: progress[t.id] })) });
@@ -33,7 +33,7 @@ export function mountMockTests(app: Hono<Env>) {
 
   app.get("/ielts/test-list", async (c) => {
     const skill = c.req.query("skill");
-    if (skill && skill !== "listening" && skill !== "reading") throw new ApiError("validation_error", "skill must be listening or reading");
+    if (skill && skill !== "listening" && skill !== "reading") throw new AppError("invalid_test_skill");
     return c.json(await testListPage(c.get("user"), c.req.query()));
   });
   app.get("/ielts/history", async (c) => c.json(await historyPage(c.get("user"), c.req.query())));

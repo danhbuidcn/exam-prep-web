@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { enqueue } from "../../platform/ai/ai-jobs";
-import { ConflictError } from "../../platform/errors";
 import { awardXpOnce, testXpRef } from "../../progress/service";
 import type { UserContext } from "../../platform/user-context";
 import { gradeWriting, PROMPT_VERSION, type GradeWritingInput } from "../ai-handlers";
@@ -11,7 +11,7 @@ import { promptOf, publicPrompt, readAttempt } from "./repo";
 export async function startWriting(ctx: UserContext, input: { testId: string; tasks: number[] }): Promise<{ attemptId: string }> {
   const test = await writingTest(input.testId);
   const tasks = [...new Set(input.tasks)].filter((t) => t === 1 || t === 2).sort();
-  if (!tasks.length) throw new ConflictError("Pick at least one task");
+  if (!tasks.length) throw new AppError("pick_at_least_one_task");
   const open = check<{ id: string; tasks: number[] }[]>(
     await ctx.db.from("writing_attempts").select("id, tasks").eq("test_ref", test.id).eq("status", "draft").order("created_at", { ascending: false }).limit(1),
   )[0];
@@ -34,7 +34,7 @@ export async function writingForTaking(ctx: UserContext, attemptId: string) {
 
 export async function saveWritingDraft(ctx: UserContext, attemptId: string, input: { task: number; text: string; elapsedSeconds: number }) {
   const { attempt } = await readAttempt(ctx, attemptId);
-  if (attempt.status !== "draft") throw new ConflictError("Already submitted");
+  if (attempt.status !== "draft") throw new AppError("already_submitted");
   const savedAt = new Date().toISOString();
   check(await ctx.db.from("writing_submissions").update({ text: input.text, word_count: countWords(input.text), saved_at: savedAt }).eq("attempt_id", attemptId).eq("task", input.task));
   check(await ctx.db.from("writing_attempts").update({ time_spent_seconds: input.elapsedSeconds }).eq("id", attemptId));
@@ -45,7 +45,7 @@ export type WritingSubmitResult = { attemptId: string; xp: number; tasks: { task
 
 export async function submitWriting(ctx: UserContext, attemptId: string, input: { texts: Record<string, string>; elapsedSeconds: number }): Promise<WritingSubmitResult> {
   const { attempt, subs } = await readAttempt(ctx, attemptId);
-  if (attempt.status !== "draft") throw new ConflictError("Already submitted");
+  if (attempt.status !== "draft") throw new AppError("already_submitted");
   const test = await writingTest(attempt.test_ref);
   const lang = await userLang(ctx);
   const now = new Date().toISOString();

@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../../platform/database/content-client";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { dictationWords } from "../answers";
 import { check } from "../../platform/database/check-result";
@@ -19,7 +19,7 @@ export async function items(): Promise<Item[]> {
 
 export async function item(id: string): Promise<Item> {
   const rows = check<Item[]>(await contentDb().from("dictation_items").select(ITEM_COLUMNS).eq("id", id).is("archived_at", null).order("version", { ascending: false }).limit(1));
-  if (!rows[0]) throw new NotFoundError("Dictation not found");
+  if (!rows[0]) throw new AppError("dictation_not_found");
   return rows[0];
 }
 
@@ -39,7 +39,7 @@ export function boxPositions(sentence: Sentence, mode: DictationMode): number[] 
 
 export async function attemptRow(ctx: UserContext, attemptId: string): Promise<AttemptRow> {
   const row = check<AttemptRow | null>(await ctx.db.from("dictation_attempts").select(ATTEMPT_COLUMNS).eq("id", attemptId).maybeSingle() as never);
-  if (!row) throw new NotFoundError("Attempt not found");
+  if (!row) throw new AppError("attempt_not_found");
   return row;
 }
 

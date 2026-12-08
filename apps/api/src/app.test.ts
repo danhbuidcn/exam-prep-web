@@ -21,7 +21,7 @@ describe("auth and errors (no database)", () => {
   ])("%s %s without token → 401", async (method, path) => {
     const res = await app.request(path, { method });
     expect(res.status).toBe(401);
-    expect(await res.json()).toEqual({ error: { code: "unauthorized", message: "Missing bearer token" } });
+    expect(await res.json()).toEqual({ error: { code: "missing_bearer_token", message: "Missing bearer token" } });
   });
 
   it("unknown path → standard 404", async () => {

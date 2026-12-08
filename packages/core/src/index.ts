@@ -22,7 +22,6 @@ export type { AttemptMode, AttemptRow, ResultDetail, SubmitResult } from "./atte
 export { readHistory, readTestProgress } from "./attempts/service";
 export { historyPage, testListPage } from "./attempts/lists";
 export type { HistoryItem, TestProgress } from "./attempts/service";
-export { ConflictError, NotFoundError } from "./platform/errors";
 export { errorLogPage, readErrorLog, setReason } from "./attempts/error-log";
 export type { ErrorItem } from "./attempts/error-log";
 export { advanceExam, findOpenExam, getExam, listExamSeries, readExamResult, startExam, startExamSection, EXAM_SECTIONS } from "./attempts/exam";

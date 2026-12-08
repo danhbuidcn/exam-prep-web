@@ -1,10 +1,10 @@
-import { ApiError } from "./errors";
+import { AppError } from "@exam-prep/shared";
 
 export async function readJson(req: { json(): Promise<unknown> }): Promise<unknown> {
   try {
     return await req.json();
   } catch {
-    throw new ApiError("validation_error", "Body must be JSON");
+    throw new AppError("body_not_json");
   }
 }
 

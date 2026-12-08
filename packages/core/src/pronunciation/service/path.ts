@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { audioBeforeAnswer, itemForLearner } from "../grade";
 import { composeReview, currentStep, nextStepOf, PRON_UNITS, reviewCardSteps, stepStates, unitStepCounts } from "../path";
@@ -42,7 +42,7 @@ export async function nextPronunciationStep(ctx: UserContext): Promise<{ code: s
 export async function stepOrThrow(code: string): Promise<{ c: Content; step: Step }> {
   const c = await content();
   const step = c.byCode.get(code);
-  if (!step) throw new NotFoundError("Pronunciation step not found");
+  if (!step) throw new AppError("pronunciation_step_not_found");
   return { c, step };
 }
 

@@ -1,10 +1,10 @@
+import { AppError } from "@exam-prep/shared";
 import type { AttemptAnswers } from "@exam-prep/shared";
 import { getTestById } from "../../content/tests-repo";
 import { contentDb } from "../../platform/database/content-client";
 import { ensureContentExists } from "../../content/ensure-exists";
 import { type BandWord, type Cefr, type Skill } from "../../scoring";
 import { type PartResult } from "../../scoring/grade-test";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 
 export type AttemptMode = "practice" | "drill" | "exam";
@@ -47,7 +47,7 @@ export type SubmitResult = {
 export const LIMIT_MINUTES: Record<Skill, number> = { listening: 32, reading: 60 };
 export const PEEK_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-export const notFound = () => new NotFoundError("Attempt not found");
+export const notFound = () => new AppError("attempt_not_found");
 
 export async function latestVersion(testId: string): Promise<number> {
   const { data, error } = await contentDb()
@@ -59,7 +59,7 @@ export async function latestVersion(testId: string): Promise<number> {
     .limit(1)
     .maybeSingle();
   if (error) throw error;
-  if (!data) throw new NotFoundError(`Content not found: tests ${testId}`);
+  if (!data) throw new AppError("content_not_found", { table: "tests", id: testId });
   return data.version as number;
 }
 

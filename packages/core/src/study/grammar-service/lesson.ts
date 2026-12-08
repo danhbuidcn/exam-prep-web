@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { aiAvailable, askNow } from "../../platform/ai/ai-jobs";
 import { contentDb } from "../../platform/database/content-client";
-import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import type { UserContext } from "../../platform/user-context";
 import { grammarCheck, grammarSentence } from "../ai-handlers";
@@ -11,7 +11,7 @@ import { Catalog, ExerciseRow, Lesson, grammarCatalog, myProgress, orderedLesson
 export async function grammarTopic(ctx: UserContext, slug: string) {
   const c = await grammarCatalog();
   const topic = c.topics.find((t) => t.slug === slug);
-  if (!topic) throw new NotFoundError("Topic not found");
+  if (!topic) throw new AppError("topic_not_found");
   const tier = c.tiers.find((t) => t.id === topic.tier_id)!;
   const progress = await myProgress(ctx);
   const lessons = c.lessons.filter((l) => l.topic_id === topic.id).sort((a, b) => a.sort_order - b.sort_order).map((l) => {
@@ -28,7 +28,7 @@ export function findLesson(c: Catalog, topicSlug: string, lessonSlug: string): L
   }
   const topic = c.topics.find((t) => t.slug === topicSlug);
   const lesson = topic && c.lessons.find((l) => l.topic_id === topic.id && l.slug === lessonSlug);
-  if (!lesson) throw new NotFoundError("Lesson not found");
+  if (!lesson) throw new AppError("lesson_not_found");
   return lesson;
 }
 
@@ -102,7 +102,7 @@ export async function answerGrammar(
 ): Promise<GrammarAnswerResult> {
   const c = await grammarCatalog();
   const e = c.exercises.find((x) => x.id === input.exerciseId && x.lesson_id === input.lessonId && !x.use_in_check);
-  if (!e) throw new NotFoundError("Exercise not found");
+  if (!e) throw new AppError("exercise_not_found");
   const shown = input.alreadyCorrect ? "__ok__" : input.answer;
   const g = await grade(ctx, e, input.answer, Boolean(input.alreadyCorrect), Boolean(input.retry));
   const base = { answers: e.answers, alreadyCorrect: e.already_correct, explanationVi: e.explanation_vi, explanationEn: e.explanation_en, aiNoteVi: "aiNoteVi" in g ? g.aiNoteVi : undefined };
@@ -150,6 +150,6 @@ export async function resetGrammarLesson(ctx: UserContext, lessonId: string) {
 export async function checkGrammarSentence(ctx: UserContext, lessonId: string, sentence: string) {
   const c = await grammarCatalog();
   const lesson = c.lessons.find((l) => l.id === lessonId);
-  if (!lesson) throw new NotFoundError("Lesson not found");
+  if (!lesson) throw new AppError("lesson_not_found");
   return askNow(grammarSentence, { focus: `${lesson.name_en}: ${lesson.focus ?? ""}`, sentence: sentence.trim().slice(0, 400) }, ctx.userId);
 }

@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { runPending } from "../../platform/ai/ai-jobs";
-import { ConflictError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { gradeWriting, type WritingResult } from "../ai-handlers";
 import { finalizeWriting, mistakeTypes } from "../finalize";
@@ -102,7 +102,7 @@ export async function refreshWriting(ctx: UserContext, attemptId: string) {
 export async function regradeWriting(ctx: UserContext, attemptId: string, task: number) {
   const { subs } = await readAttempt(ctx, attemptId);
   const sub = subs.find((s) => s.task === task);
-  if (!sub?.ai_job_id || (sub.status !== "failed" && sub.status !== "grading")) throw new ConflictError("Nothing to regrade");
+  if (!sub?.ai_job_id || (sub.status !== "failed" && sub.status !== "grading")) throw new AppError("nothing_to_regrade");
   await requeueJob(sub.ai_job_id);
   check(await ctx.db.from("writing_submissions").update({ status: "grading" }).eq("id", sub.id));
   return refreshWriting(ctx, attemptId);
@@ -110,6 +110,6 @@ export async function regradeWriting(ctx: UserContext, attemptId: string, task: 
 
 export async function discardWriting(ctx: UserContext, attemptId: string) {
   const { attempt } = await readAttempt(ctx, attemptId);
-  if (attempt.status !== "draft") throw new ConflictError("Already submitted");
+  if (attempt.status !== "draft") throw new AppError("already_submitted");
   check(await ctx.db.from("writing_attempts").delete().eq("id", attemptId));
 }

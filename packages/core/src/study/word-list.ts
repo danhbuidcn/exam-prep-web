@@ -1,11 +1,7 @@
+import { AppError } from "@exam-prep/shared";
 export const MAX_IMPORT_ROWS = 500;
 export const MAX_IMPORT_BYTES = 1024 * 1024;
 
-export class ImportTooLargeError extends Error {
-  constructor() {
-    super("vocab.import.tooMany");
-  }
-}
 
 export interface ParsedWord {
   text: string;
@@ -36,9 +32,9 @@ function splitRow(line: string, sep: string): string[] {
 }
 
 export function parseWordFile(content: string): ParsedWord[] {
-  if (new TextEncoder().encode(content).length > MAX_IMPORT_BYTES) throw new ImportTooLargeError();
+  if (new TextEncoder().encode(content).length > MAX_IMPORT_BYTES) throw new AppError("import_too_large");
   const lines = content.replace(/^﻿/, "").split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#"));
-  if (lines.length > MAX_IMPORT_ROWS) throw new ImportTooLargeError();
+  if (lines.length > MAX_IMPORT_ROWS) throw new AppError("import_too_large");
   const sep = lines.length ? guessSeparator(lines[0]) : null;
   return lines
     .map((line) => {
@@ -51,7 +47,7 @@ export function parseWordFile(content: string): ParsedWord[] {
 
 export function parseWordList(content: string): ParsedWord[] {
   const lines = content.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-  if (lines.length > MAX_IMPORT_ROWS) throw new ImportTooLargeError();
+  if (lines.length > MAX_IMPORT_ROWS) throw new AppError("import_too_large");
   return lines.map((line) => {
     const match = line.match(/^(.+?)\s+[-–]\s+(.+)$/);
     return match ? { text: stripHtml(match[1]), meaning: stripHtml(match[2]) } : { text: stripHtml(line), meaning: null };

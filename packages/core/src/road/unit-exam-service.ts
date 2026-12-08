@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../platform/database/content-client";
-import { ConflictError, NotFoundError } from "../platform/errors";
 import { grammarCatalog } from "../study/grammar-service";
 import type { UserContext } from "../platform/user-context";
 import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "./days";
@@ -64,9 +64,9 @@ export type UnitExam = { id: string; unit: number; total: number; minutes: numbe
 export async function startUnitExam(ctx: UserContext, unit: number): Promise<UnitExam> {
   const state = await loadDays(ctx);
   const current = currentDay(state.startDay, state.doneOn);
-  if (current > ROAD_TOTAL_DAYS || dayOf(current)!.unit !== unit) throw new ConflictError("Only the unit you are learning can be skipped");
+  if (current > ROAD_TOTAL_DAYS || dayOf(current)!.unit !== unit) throw new AppError("skip_only_current_unit");
   const questions = buildExam(await vocabPool(unit), await grammarPool(unit), seededRandom(Date.now() ^ Math.floor(Math.random() * 2 ** 31)));
-  if (questions.length < Math.min(15, EXAM_QUESTIONS)) throw new ConflictError("Not enough questions for this unit");
+  if (questions.length < Math.min(15, EXAM_QUESTIONS)) throw new AppError("not_enough_unit_questions");
   const row = check<{ id: string }>(
     (await ctx.db.from("road_unit_exams").insert({ user_id: ctx.userId, program: "ielts", unit, questions: questions as never, total: questions.length }).select("id").single()) as never,
   );
@@ -79,13 +79,13 @@ export async function finishUnitExam(ctx: UserContext, id: string, picks: (numbe
   const row = check<{ unit: number; questions: ExamQuestion[]; finished_at: string | null } | null>(
     (await ctx.db.from("road_unit_exams").select("unit, questions, finished_at").eq("id", id).maybeSingle()) as never,
   );
-  if (!row) throw new NotFoundError("Exam not found");
-  if (row.finished_at) throw new ConflictError("This exam is already graded");
+  if (!row) throw new AppError("exam_not_found");
+  if (row.finished_at) throw new AppError("exam_already_graded");
   const grade = gradeExam(row.questions, picks);
   const saved = check<{ id: string }[]>(
     (await ctx.db.from("road_unit_exams").update({ score: grade.score, passed: grade.passed, finished_at: new Date().toISOString() }).eq("id", id).is("finished_at", null).select("id")) as never,
   );
-  if (!saved.length) throw new ConflictError("This exam is already graded");
+  if (!saved.length) throw new AppError("exam_already_graded");
   const state = await loadDays(ctx);
   return { ...grade, unit: row.unit, current: currentDay(state.startDay, state.doneOn) };
 }

@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import { getTranscriber } from "../../ws/speech";
 import type { UserContext } from "../../platform/user-context";
 import { gradeItem, gradeSay, plainWord, type PronAnswer } from "../grade";
@@ -10,7 +10,7 @@ import { AttemptRow, PronCheck, PronLearnerItem, PronSayCheck, StoredAnswer } fr
 export async function startPronunciationAttempt(ctx: UserContext, code: string): Promise<{ id: string; items: PronLearnerItem[] }> {
   const { c, step } = await stepOrThrow(code);
   const refs = await runItems(ctx, c, step);
-  if (!refs.length) throw new NotFoundError("This step has no items yet");
+  if (!refs.length) throw new AppError("step_has_no_items");
   check(await ctx.db.from("pronunciation_attempts").delete().eq("user_id", ctx.userId).eq("step_code", code).is("finished_at", null));
   const row = check<{ id: string }>(
     await ctx.db.from("pronunciation_attempts").insert({ user_id: ctx.userId, step_ref: step.id, step_code: code, content_version: step.version, item_refs: refs }).select("id").single(),
@@ -22,7 +22,7 @@ export async function attemptRow(ctx: UserContext, id: string): Promise<AttemptR
   const row = check<AttemptRow | null>(
     await ctx.db.from("pronunciation_attempts").select("id, step_ref, step_code, item_refs, answers, percent, passed, finished_at").eq("id", id).maybeSingle(),
   );
-  if (!row) throw new NotFoundError("Attempt not found");
+  if (!row) throw new AppError("attempt_not_found");
   return row;
 }
 
@@ -30,7 +30,7 @@ export async function attemptItem(ctx: UserContext, attemptId: string, index: nu
   const [row, c] = await Promise.all([attemptRow(ctx, attemptId), content()]);
   const ref = row.item_refs[index];
   const item = ref ? c.items.get(ref) : undefined;
-  if (!item) throw new NotFoundError("Item not found");
+  if (!item) throw new AppError("item_not_found");
   return { row, item };
 }
 
@@ -54,7 +54,7 @@ export async function sayPronunciationItem(
   input: { index: number; audio: Uint8Array; mimeType: string; durationMs: number },
 ): Promise<PronSayCheck> {
   const { row, item } = await attemptItem(ctx, attemptId, input.index);
-  if (item.type !== "say") throw new ConflictError("Not a speaking item");
+  if (item.type !== "say") throw new AppError("not_speaking_item");
   const transcriber = getTranscriber();
   let heard: string | null = null;
   let score: number | null = null;

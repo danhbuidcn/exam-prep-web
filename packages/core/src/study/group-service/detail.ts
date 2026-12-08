@@ -1,7 +1,7 @@
+import { AppError } from "@exam-prep/shared";
 import { aiAvailable } from "../../platform/ai/ai-jobs";
 import { contentDb } from "../../platform/database/content-client";
 import { check } from "../../platform/database/check-result";
-import { NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import { firstSense, hashOf, parsePassage, shuffleOptions, type GroupType } from "../word-entry";
 import { entriesByIds, nextGroupOf, readGroupRows, readProgress, type GroupRow, type ProgressRow } from "./repo";
@@ -31,7 +31,7 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
   const row = check<Record<string, unknown> | null>(
     await contentDb().from("word_groups").select("*").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
   );
-  if (!row) throw new NotFoundError("Group not found");
+  if (!row) throw new AppError("group_not_found");
   const g = row as unknown as GroupRow & {
     hook_vi: string | null; link_vi: string | null; diagram: unknown; passage_en: string; passage_vi: string; contrast: unknown;
     exercises: Record<string, RawMcq & { say?: string; hint_vi?: string; answer?: string | number; prompt_vi?: string }> | null;
@@ -39,7 +39,7 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
   const type: GroupType = g.type ?? "topic";
   const byId = await entriesByIds(g.word_ids);
   const words = g.word_ids.map((id) => byId.get(id)).filter((w): w is GroupWord => Boolean(w));
-  if (!words.length) throw new NotFoundError("Group has no written entries");
+  if (!words.length) throw new AppError("group_has_no_entries");
 
   let root: GroupDetail["root"] = null;
   if (g.root_slug) {

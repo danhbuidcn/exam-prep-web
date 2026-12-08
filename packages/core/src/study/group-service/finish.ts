@@ -1,7 +1,7 @@
+import { AppError } from "@exam-prep/shared";
 import { askNow } from "../../platform/ai/ai-jobs";
 import { contentDb } from "../../platform/database/content-client";
 import { check } from "../../platform/database/check-result";
-import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import type { UserContext } from "../../platform/user-context";
 import { sentenceCheck } from "../ai-handlers";
@@ -17,7 +17,7 @@ export async function completeGroup(ctx: UserContext, slug: string, input: Group
   const g = check<{ slug: string; title_en: string; word_ids: string[] } | null>(
     await contentDb().from("word_groups").select("slug, title_en, word_ids").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
   );
-  if (!g) throw new NotFoundError("Group not found");
+  if (!g) throw new AppError("group_not_found");
   const questions = Math.max(0, Math.round(input.questions));
   const firstTryCorrect = Math.min(questions, Math.max(0, Math.round(input.firstTryCorrect)));
 
@@ -53,7 +53,7 @@ export async function completeGroup(ctx: UserContext, slug: string, input: Group
 
 export async function checkGroupSentence(ctx: UserContext, slug: string, sentence: string): Promise<GroupSentenceResult> {
   const g = check<{ word_ids: string[] } | null>(await contentDb().from("word_groups").select("word_ids").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle());
-  if (!g) throw new NotFoundError("Group not found");
+  if (!g) throw new AppError("group_not_found");
   const byId = await entriesByIds(g.word_ids);
   const text = sentence.trim().slice(0, 300);
   const used = [...byId.values()].filter((w) => findForm(text, w.forms)).map((w) => w.lemma);

@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { quotaStatus } from "../../platform/ai/ai-budget";
 import { aiAvailable, askNow } from "../../platform/ai/ai-jobs";
-import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { sentenceCheck } from "../../study/ai-handlers";
 import type { UserContext } from "../../platform/user-context";
@@ -30,11 +30,11 @@ export async function findCard(ctx: UserContext, feedbackId: string, key: string
   const fb = await readFeedback(ctx, feedbackId);
   if (key.startsWith("v")) {
     const r = (fb.result.rephrase ?? [])[Number(key.slice(1))];
-    if (!r) throw new NotFoundError("Card not found");
+    if (!r) throw new AppError("card_not_found");
     return { fb, card: { kind: "vocab" as const, phrase: r.phrase, alternatives: r.alternatives } };
   }
   const card = buildCards(fb, false).find((c) => c.key === key);
-  if (!card || card.kind !== "sentence") throw new NotFoundError("Card not found");
+  if (!card || card.kind !== "sentence") throw new AppError("card_not_found");
   return { fb, card };
 }
 
@@ -44,7 +44,7 @@ export type RewriteCheckResult =
 
 export async function checkRewrite(ctx: UserContext, feedbackId: string, key: string, input: { text: string; mode: "typed" | "spoken" }): Promise<RewriteCheckResult> {
   const { card } = await findCard(ctx, feedbackId, key);
-  if (card.kind !== "sentence") throw new NotFoundError("Card not found");
+  if (card.kind !== "sentence") throw new AppError("card_not_found");
   const ai = await askNow(rewriteCheck, { promptVersion: PROMPT_VERSION, original: card.original, issues: card.issues.map(({ id, quote, fix, why }) => ({ id, quote, fix, why })), rewrite: input.text.trim().slice(0, 600), lang: await userLang(ctx) }, ctx.userId);
   if (ai.status === "timeout") return { status: "failed" };
   if (ai.status !== "done") return { status: ai.status };
@@ -65,14 +65,14 @@ export async function checkRewrite(ctx: UserContext, feedbackId: string, key: st
 
 export async function revealRewrite(ctx: UserContext, feedbackId: string, key: string) {
   const { card } = await findCard(ctx, feedbackId, key);
-  if (card.kind !== "sentence") throw new NotFoundError("Card not found");
+  if (card.kind !== "sentence") throw new AppError("card_not_found");
   check(await ctx.db.from("rewrite_attempts").insert({ user_id: ctx.userId, feedback_id: feedbackId, card_key: key, input_mode: "typed", revealed: true, total: card.issues.length }));
   return { upgraded: card.upgraded, issues: card.issues, keepPhrases: card.keepPhrases };
 }
 
 export async function checkVocabCard(ctx: UserContext, feedbackId: string, key: string, sentence: string) {
   const { card } = await findCard(ctx, feedbackId, key);
-  if (card.kind !== "vocab") throw new NotFoundError("Card not found");
+  if (card.kind !== "vocab") throw new AppError("card_not_found");
   const ai = await askNow(sentenceCheck, { word: card.alternatives[0] ?? card.phrase, sentence: sentence.trim().slice(0, 300) }, ctx.userId);
   if (ai.status !== "done") return { status: ai.status === "timeout" ? ("failed" as const) : ai.status };
   return { status: "done" as const, ...ai.result };

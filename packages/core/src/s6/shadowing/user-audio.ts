@@ -1,6 +1,6 @@
+import { AppError } from "@exam-prep/shared";
 import { randomUUID } from "node:crypto";
 import { db } from "../../platform/database/supabase-admin";
-import { ConflictError, NotFoundError } from "../../platform/errors";
 import type { UserContext } from "../../platform/user-context";
 import type { ShadowLessonDetail } from "./service";
 import { check } from "../../platform/database/check-result";
@@ -54,8 +54,8 @@ async function ownCount(ctx: UserContext): Promise<number> {
 }
 
 export async function startUserAudioUpload(ctx: UserContext, mimeType: string): Promise<{ path: string; token: string }> {
-  if (!USER_AUDIO_TYPES[mimeType]) throw new ConflictError("Audio type not allowed");
-  if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new ConflictError(`At most ${USER_AUDIO_MAX_LESSONS} own lessons: delete one first`);
+  if (!USER_AUDIO_TYPES[mimeType]) throw new AppError("audio_type_not_allowed");
+  if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new AppError("own_lessons_limit", { max: USER_AUDIO_MAX_LESSONS });
   const path = `${ctx.userId}/${randomUUID()}.${USER_AUDIO_TYPES[mimeType]}`;
   const { data, error } = await db().storage.from(USER_AUDIO_BUCKET).createSignedUploadUrl(path);
   if (error) throw new Error(`upload url: ${error.message}`);
@@ -64,15 +64,15 @@ export async function startUserAudioUpload(ctx: UserContext, mimeType: string): 
 
 export async function addUserAudio(ctx: UserContext, input: { title: string; path: string; durationSeconds: number; transcript: string }): Promise<{ id: string }> {
   const [folder, name] = input.path.split("/");
-  if (folder !== ctx.userId || !name || name.includes("..")) throw new NotFoundError("Audio file not found");
+  if (folder !== ctx.userId || !name || name.includes("..")) throw new AppError("audio_file_not_found");
   const remove = () => db().storage.from(USER_AUDIO_BUCKET).remove([input.path]);
   try {
     const sentences = splitTranscript(input.transcript);
-    if (!sentences.length) throw new ConflictError("Transcript is empty");
-    if (sentences.length > USER_AUDIO_MAX_SENTENCES) throw new ConflictError(`At most ${USER_AUDIO_MAX_SENTENCES} sentences`);
+    if (!sentences.length) throw new AppError("transcript_empty");
+    if (sentences.length > USER_AUDIO_MAX_SENTENCES) throw new AppError("too_many_sentences", { max: USER_AUDIO_MAX_SENTENCES });
     const stored = await db().storage.from(USER_AUDIO_BUCKET).list(ctx.userId, { search: name });
-    if (!stored.data?.some((o) => o.name === name)) throw new NotFoundError("Audio file not found");
-    if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new ConflictError(`At most ${USER_AUDIO_MAX_LESSONS} own lessons: delete one first`);
+    if (!stored.data?.some((o) => o.name === name)) throw new AppError("audio_file_not_found");
+    if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new AppError("own_lessons_limit", { max: USER_AUDIO_MAX_LESSONS });
     const id = name.replace(/\.[^.]+$/, "");
     const duration = Math.round(input.durationSeconds);
     const res = await ctx.db.from("shadowing_user_audio").insert({ id, user_id: ctx.userId, title: input.title, audio_path: input.path, duration_seconds: duration, sentences: timeSentences(sentences, duration) });
@@ -88,7 +88,7 @@ export async function deleteUserAudio(ctx: UserContext, lessonId: string): Promi
   const found = await ctx.db.from("shadowing_user_audio").select("id, audio_path").eq("id", lessonId.slice(3)).eq("user_id", ctx.userId).maybeSingle();
   if (found.error) throw new Error(found.error.message);
   const row = found.data;
-  if (!row) throw new NotFoundError("Shadowing lesson not found");
+  if (!row) throw new AppError("shadowing_lesson_not_found");
   const removed = await ctx.db.from("shadowing_user_audio").delete().eq("id", row.id);
   if (removed.error) throw new Error(removed.error.message);
   await db().storage.from(USER_AUDIO_BUCKET).remove([row.audio_path]);

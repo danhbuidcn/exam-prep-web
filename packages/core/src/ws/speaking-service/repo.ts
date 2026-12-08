@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { check } from "../jobs-state";
 import { type SpeechMetrics, type TimedWord } from "../metrics";
@@ -22,7 +22,7 @@ export const ANSWER_COLS = "id, part, answer_index, question, audio_path, durati
 
 export async function readAttempt(ctx: UserContext, id: string): Promise<{ attempt: AttemptRow; answers: AnswerRow[] }> {
   const attempt = check<AttemptRow | null>(await ctx.db.from("speaking_attempts").select(ATTEMPT_COLS).eq("id", id).maybeSingle());
-  if (!attempt) throw new NotFoundError("Speaking attempt not found");
+  if (!attempt) throw new AppError("speaking_attempt_not_found");
   const answers = check<AnswerRow[]>(await ctx.db.from("speaking_submissions").select(ANSWER_COLS).eq("attempt_id", id).order("answer_index"));
   return { attempt, answers };
 }
@@ -31,6 +31,6 @@ export async function promptsOf(attempt: AttemptRow): Promise<SpeakingPrompt[]> 
   if (attempt.kind === "test") return testPrompts(await speakingTest(attempt.test_ref!));
   const { speaking } = await promptCatalog();
   const p = speaking.find((x) => x.id === attempt.prompt_ref);
-  if (!p) throw new NotFoundError("Prompt not found");
+  if (!p) throw new AppError("prompt_not_found");
   return [p];
 }

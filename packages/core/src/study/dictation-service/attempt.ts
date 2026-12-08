@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import { awardXpOnce } from "../../progress/service";
 import type { UserContext } from "../../platform/user-context";
 import { dictationWords, dictationXp, gradeDictation } from "../answers";
@@ -22,7 +22,7 @@ export async function checkDictationSentence(
   const row = await attemptRow(ctx, attemptId);
   const it = await item(row.item_ref);
   const sentence = it.sentences[input.index];
-  if (!sentence) throw new NotFoundError("Sentence not found");
+  if (!sentence) throw new AppError("sentence_not_found");
   const words = dictationWords(sentence.text);
   const expected = boxPositions(sentence, row.mode).map((i) => words[i]);
   const marks = gradeDictation(input.answers, expected, sentence.variants ?? {});
@@ -52,7 +52,7 @@ export async function dictationHint(ctx: UserContext, attemptId: string, input: 
   const row = await attemptRow(ctx, attemptId);
   const sentence = (await item(row.item_ref)).sentences[input.index];
   const position = sentence ? boxPositions(sentence, row.mode)[input.box] : undefined;
-  if (!sentence || position === undefined) throw new NotFoundError("Sentence not found");
+  if (!sentence || position === undefined) throw new AppError("sentence_not_found");
   const scored = Boolean(row.results[input.index]);
   if (!scored) check(await ctx.db.rpc("dictation_add_hint", { p_attempt: attemptId, p_index: input.index, p_amount: 1 }));
   return { letter: dictationWords(sentence.text)[position].charAt(0) };
@@ -61,7 +61,7 @@ export async function dictationHint(ctx: UserContext, attemptId: string, input: 
 export async function revealDictationSentence(ctx: UserContext, attemptId: string, index: number) {
   const row = await attemptRow(ctx, attemptId);
   const sentence = (await item(row.item_ref)).sentences[index];
-  if (!sentence) throw new NotFoundError("Sentence not found");
+  if (!sentence) throw new AppError("sentence_not_found");
   if (!row.results[index] && (row.hints?.[index] ?? 0) < DICTATION_REVEAL_HINTS) {
     check(await ctx.db.rpc("dictation_add_hint", { p_attempt: attemptId, p_index: index, p_amount: DICTATION_REVEAL_HINTS }));
     await firstSeenHere(ctx, row, index);

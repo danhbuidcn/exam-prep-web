@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ImportTooLargeError, parseWordFile, parseWordList } from "./word-list";
+import { parseWordFile, parseWordList } from "./word-list";
 
 describe("parseWordFile", () => {
   it("reads an Anki export (tab, # comments, HTML)", () => {
@@ -21,7 +21,7 @@ describe("parseWordFile", () => {
   it("500 rows pass, 501 rows fail", () => {
     const rows = (n: number) => Array.from({ length: n }, (_, i) => `w${i}\tm${i}`).join("\n");
     expect(parseWordFile(rows(500))).toHaveLength(500);
-    expect(() => parseWordFile(rows(501))).toThrow(ImportTooLargeError);
+    expect(() => parseWordFile(rows(501))).toThrow(expect.objectContaining({ code: "import_too_large" }));
   });
 });
 

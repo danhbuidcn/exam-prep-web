@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { itemLabel, PASS_PERCENT, scorePercent } from "../grade";
 import { nextStepOf } from "../path";
@@ -40,7 +40,7 @@ export async function updateMistakes(ctx: UserContext, c: Content, row: AttemptR
 export async function finishPronunciationAttempt(ctx: UserContext, attemptId: string): Promise<PronResult> {
   const [row, c] = await Promise.all([attemptRow(ctx, attemptId), content()]);
   const step = c.byCode.get(row.step_code);
-  if (!step) throw new NotFoundError("Pronunciation step not found");
+  if (!step) throw new AppError("pronunciation_step_not_found");
   const graded = row.item_refs.map((ref, i) => ({ ref, i, answer: row.answers[String(i)] }));
   const counted = graded.filter((g) => !g.answer || g.answer.counted);
   const correct = counted.filter((g) => g.answer?.correct).length;

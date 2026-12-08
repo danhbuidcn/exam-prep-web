@@ -1,3 +1,4 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -41,7 +42,6 @@ import {
 } from "@exam-prep/core";
 import type { Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 
 const uuid = z.string().uuid();
@@ -52,14 +52,14 @@ async function audioForm(req: { parseBody(): Promise<Record<string, unknown>> })
   try {
     form = await req.parseBody();
   } catch {
-    throw new ApiError("validation_error", "Body must be multipart form data");
+    throw new AppError("body_not_multipart");
   }
   const file = form.audio;
   let audio: Uint8Array | null = null;
   let mimeType = "audio/webm";
   if (file && typeof file === "object" && "arrayBuffer" in file) {
     const blob = file as Blob;
-    if (blob.size > MAX_AUDIO) throw new ApiError("validation_error", "Audio over 20 MB");
+    if (blob.size > MAX_AUDIO) throw new AppError("speaking_audio_too_large");
     audio = new Uint8Array(await blob.arrayBuffer());
     mimeType = (blob.type || mimeType).split(";")[0];
   }
@@ -124,7 +124,7 @@ export function mountWritingSpeaking(app: Hono<Env>) {
     const { form, audio, mimeType, durationMs } = await audioForm(c.req);
     const index = z.coerce.number().int().min(0).max(100).parse(form.index);
     const silent = form.silent === "true" || form.silent === "1";
-    if (!silent && !audio) throw new ApiError("validation_error", "audio is required");
+    if (!silent && !audio) throw new AppError("audio_required");
     return c.json(await saveAnswer(c.get("user"), uuid.parse(c.req.param("id")), { index, durationMs, silent, audio, mimeType }));
   });
   app.post("/ielts/speaking/attempts/:id/skip", async (c) => {
@@ -141,8 +141,8 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   });
   app.post("/ielts/speaking/transcribe", async (c) => {
     const { audio, mimeType, durationMs } = await audioForm(c.req);
-    if (!audio) throw new ApiError("validation_error", "audio is required");
-    if (durationMs > 125_000) throw new ApiError("validation_error", "At most 2 minutes");
+    if (!audio) throw new AppError("audio_required");
+    if (durationMs > 125_000) throw new AppError("audio_too_long");
     return c.json(await transcribeOnce(audio, mimeType, durationMs));
   });
 

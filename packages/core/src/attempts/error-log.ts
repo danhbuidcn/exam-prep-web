@@ -1,7 +1,7 @@
+import { AppError } from "@exam-prep/shared";
 import { listOf, type ListSpec } from "@exam-prep/shared";
 import type { AttemptAnswers, ErrorReason } from "@exam-prep/shared";
 import { getTestById } from "../content/tests-repo";
-import { NotFoundError } from "../platform/errors";
 import { gradeQuestion } from "../scoring";
 import { guessReason } from "../scoring/grade-test";
 import type { UserContext } from "../platform/user-context";
@@ -82,7 +82,7 @@ export async function readErrorLog({ db }: UserContext, days = 30): Promise<Erro
 
 export async function setReason(ctx: UserContext, attemptId: string, questionId: string, reason: ErrorReason | null): Promise<void> {
   const attempt = await getAttempt(ctx, attemptId);
-  if (attempt.status !== "submitted" || !(questionId in attempt.answers) && reason === null) throw new NotFoundError("Attempt not found");
+  if (attempt.status !== "submitted" || !(questionId in attempt.answers) && reason === null) throw new AppError("attempt_not_found");
   const answers = { ...attempt.answers, [questionId]: { ...attempt.answers[questionId] } };
   if (reason) answers[questionId].reason = reason;
   else delete answers[questionId].reason;

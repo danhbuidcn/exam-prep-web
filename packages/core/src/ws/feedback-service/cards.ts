@@ -1,4 +1,4 @@
-import { NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { type SpeakingResult, type WritingResult } from "../ai-handlers";
 import { check } from "../jobs-state";
@@ -59,6 +59,6 @@ export const isDone = (c: RewriteCard) => c.kind === "sentence" && c.last !== nu
 
 export async function readFeedback(ctx: UserContext, id: string): Promise<FeedbackRow> {
   const fb = check<FeedbackRow | null>(await ctx.db.from("feedback").select("id, skill, created_at, result").eq("id", id).maybeSingle());
-  if (!fb) throw new NotFoundError("Feedback not found");
+  if (!fb) throw new AppError("feedback_not_found");
   return fb;
 }

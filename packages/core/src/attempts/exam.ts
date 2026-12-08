@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../platform/database/content-client";
-import { ConflictError, NotFoundError } from "../platform/errors";
 import type { UserContext } from "../platform/user-context";
 import { getAttempt, type AttemptRow } from "./service";
 import { cefrForBand, overallBand } from "../scoring";
@@ -49,7 +49,7 @@ async function pickTest(ctx: UserContext, tests: TestRef[]): Promise<TestRef> {
 export async function startExam(ctx: UserContext, input: { series: string; module: "academic" | "general" }): Promise<AttemptRow> {
   const tests = (await latestTests()).filter((t) => t.series === input.series);
   for (const section of EXAM_SECTIONS) {
-    if (!tests.some((t) => t.skill === section && (section === "listening" || t.module === input.module))) throw new ConflictError(`Missing ${section} test`);
+    if (!tests.some((t) => t.skill === section && (section === "listening" || t.module === input.module))) throw new AppError("exam_section_test_missing", { section });
   }
   const open = await ctx.db.from("attempts").select("*").eq("mode", "exam").eq("status", "in_progress").is("parent_id", null).is("test_ref", null).maybeSingle();
   if (open.error) throw open.error;
@@ -78,7 +78,7 @@ export type ExamState = {
 
 export async function getExam(ctx: UserContext, parentId: string): Promise<ExamState> {
   const parent = (await getAttempt(ctx, parentId)) as ExamState["parent"];
-  if (parent.mode !== "exam" || parent.parent_id !== null || parent.test_ref !== null) throw new NotFoundError("Attempt not found");
+  if (parent.mode !== "exam" || parent.parent_id !== null || parent.test_ref !== null) throw new AppError("attempt_not_found");
   const { data, error } = await ctx.db.from("attempts").select("*").eq("parent_id", parentId).order("started_at");
   if (error) throw error;
   const children = (data ?? []) as unknown as AttemptRow[];
@@ -103,11 +103,11 @@ export async function getExam(ctx: UserContext, parentId: string): Promise<ExamS
 
 export async function startExamSection(ctx: UserContext, parentId: string): Promise<AttemptRow> {
   const state = await getExam(ctx, parentId);
-  if (state.finished) throw new ConflictError("Exam already finished");
+  if (state.finished) throw new AppError("exam_already_finished");
   if (state.openChild) return state.openChild;
   const meta = JSON.parse((state.parent as unknown as { notes: string }).notes) as { series: string; module: "academic" | "general" };
   const tests = (await latestTests()).filter((t) => t.series === meta.series && t.skill === state.section && (state.section === "listening" || t.module === meta.module));
-  if (!tests.length) throw new ConflictError(`Missing ${state.section} test`);
+  if (!tests.length) throw new AppError("exam_section_test_missing", { section: state.section });
   const test = await pickTest(ctx, tests);
   const now = new Date();
   const { data, error } = await ctx.db

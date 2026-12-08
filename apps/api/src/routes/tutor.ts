@@ -1,3 +1,4 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { buildTutorSystem, readProfile, tutorHistory, tutorRequestSchema } from "@exam-prep/core";
 import { countCall, quotaStatus } from "@exam-prep/core/src/platform/ai/ai-budget";
@@ -5,14 +6,13 @@ import { getProvider } from "@exam-prep/core/src/platform/ai/ai-provider";
 import { todayInTimezone } from "@exam-prep/shared";
 import type { Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 
 export function mountTutor(app: Hono<Env>) {
   app.post("/ielts/tutor/chat", async (c) => {
     const body = tutorRequestSchema.parse(await readJson(c.req));
     const messages = tutorHistory(body.messages);
-    if (messages.length === 0) throw new ApiError("validation_error", "The last message must come from the learner");
+    if (messages.length === 0) throw new AppError("last_message_not_learner");
 
     const provider = getProvider();
     if (!provider) return c.json({ error: "noai" }, 503);

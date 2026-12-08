@@ -1,5 +1,5 @@
+import { AppError } from "@exam-prep/shared";
 import { enqueue, runPending } from "../../platform/ai/ai-jobs";
-import { ConflictError, NotFoundError } from "../../platform/errors";
 import { UNIT_TOPICS } from "../../road/curriculum";
 import type { UserContext } from "../../platform/user-context";
 import { aiQuota, check, failReason, readJobs, requeueJob, userLang, waitingState, type GradeState } from "../jobs-state";
@@ -32,7 +32,7 @@ export type ShortWritingView = {
 
 export async function readRow(ctx: UserContext, id: string): Promise<Row> {
   const row = check<Row | null>(await ctx.db.from("short_writing_attempts").select(COLS).eq("id", id).maybeSingle());
-  if (!row) throw new NotFoundError("Short writing not found");
+  if (!row) throw new AppError("short_writing_not_found");
   return row;
 }
 
@@ -61,7 +61,7 @@ export async function view(ctx: UserContext, row: Row): Promise<ShortWritingView
 }
 
 export async function openShortWriting(ctx: UserContext, unit: number, opts: { fresh?: boolean } = {}): Promise<ShortWritingView> {
-  if (!SHORT_PROMPTS[unit]) throw new NotFoundError("No short writing in this unit");
+  if (!SHORT_PROMPTS[unit]) throw new AppError("no_short_writing_in_unit");
   const rows = check<Pick<Row, "id" | "status">[]>(
     await ctx.db.from("short_writing_attempts").select("id, status").eq("unit", unit).order("created_at", { ascending: false }),
   );
@@ -78,7 +78,7 @@ export async function openShortWriting(ctx: UserContext, unit: number, opts: { f
 
 export async function saveShortWritingDraft(ctx: UserContext, id: string, input: { text: string }): Promise<{ savedAt: string }> {
   const row = await readRow(ctx, id);
-  if (row.status !== "draft") throw new ConflictError("Already submitted");
+  if (row.status !== "draft") throw new AppError("already_submitted");
   const savedAt = new Date().toISOString();
   const value = input.text.slice(0, 5000);
   check(await ctx.db.from("short_writing_attempts").update({ text: value, word_count: countWords(value), saved_at: savedAt }).eq("id", id));
@@ -87,9 +87,9 @@ export async function saveShortWritingDraft(ctx: UserContext, id: string, input:
 
 export async function submitShortWriting(ctx: UserContext, id: string, input: { text: string }): Promise<ShortWritingView> {
   const row = await readRow(ctx, id);
-  if (row.status !== "draft") throw new ConflictError("Already submitted");
+  if (row.status !== "draft") throw new AppError("already_submitted");
   const value = input.text.slice(0, 5000);
-  if (!canSubmitShort(row.mode, value)) throw new ConflictError("Too short to submit");
+  if (!canSubmitShort(row.mode, value)) throw new AppError("text_too_short");
   const prompt = SHORT_PROMPTS[row.unit];
   const job: GradeShortInput = {
     promptVersion: SHORT_PROMPT_VERSION,
@@ -141,7 +141,7 @@ export async function refreshShortWriting(ctx: UserContext, id: string): Promise
 
 export async function regradeShortWriting(ctx: UserContext, id: string): Promise<ShortWritingView> {
   const row = await readRow(ctx, id);
-  if (!row.ai_job_id || (row.status !== "failed" && row.status !== "grading")) throw new ConflictError("Nothing to regrade");
+  if (!row.ai_job_id || (row.status !== "failed" && row.status !== "grading")) throw new AppError("nothing_to_regrade");
   await requeueJob(row.ai_job_id);
   check(await ctx.db.from("short_writing_attempts").update({ status: "grading" }).eq("id", id));
   return refreshShortWriting(ctx, id);

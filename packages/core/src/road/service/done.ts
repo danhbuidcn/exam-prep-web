@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { PlanKind } from "../../plan/week-template";
 import type { UserContext } from "../../platform/user-context";
 import { DIAGNOSTIC_KEY, STEPS_PER_UNIT } from "../curriculum";
@@ -24,9 +24,9 @@ export type RoadDoneResult = {
 export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: string): Promise<RoadDoneResult> {
   const options: RoadOptions = key === DIAGNOSTIC_KEY ? { ...loaded.options, showDiagnostic: true } : loaded.options;
   const found = findStep(roadProgress(options), key);
-  if (!found) throw new NotFoundError("Item not found");
+  if (!found) throw new AppError("item_not_found");
   const before = found.step;
-  if (before.state === "locked") throw new ConflictError("This step is locked");
+  if (before.state === "locked") throw new AppError("step_locked");
   const kind: PlanKind | "diagnostic" = before.step.items.find((i) => i.key === key)?.kind ?? "diagnostic";
 
   const alreadyDone = found.segment.segment.unit < options.startUnit || options.done.has(key);
@@ -62,7 +62,7 @@ export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: stri
 export async function markRoadItemDone(ctx: UserContext, key: string): Promise<RoadDoneResult> {
   const loaded = await loadRoad(ctx);
   const found = findStep(roadProgress({ ...loaded.options, showDiagnostic: true }), key);
-  if (found?.step.step.items.some((i) => i.key === key && i.kind === "milestone_check")) throw new ConflictError("Milestone checks are finished by the check");
+  if (found?.step.step.items.some((i) => i.key === key && i.kind === "milestone_check")) throw new AppError("milestone_finished_by_check");
   return finishRoadItem(ctx, loaded, key);
 }
 

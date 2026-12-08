@@ -1,3 +1,4 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -15,7 +16,6 @@ import {
 } from "@exam-prep/core";
 import type { Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 
@@ -25,7 +25,7 @@ export function mountShadowing(app: Hono<Env>) {
   app.get("/ielts/shadowing/:id", async (c) => c.json(await getShadowing(c.get("user"), lessonId.parse(c.req.param("id")))));
   app.post("/ielts/shadowing/upload", async (c) => {
     const input = z.object({ mimeType: z.string().max(60), size: z.number().int().min(1).max(USER_AUDIO_MAX_BYTES, "Audio over 15 MB") }).parse(await readJson(c.req));
-    if (!USER_AUDIO_TYPES[input.mimeType]) throw new ApiError("validation_error", "Audio must be mp3, m4a, wav, ogg or webm");
+    if (!USER_AUDIO_TYPES[input.mimeType]) throw new AppError("audio_format_not_supported");
     return c.json(await startUserAudioUpload(c.get("user"), input.mimeType), 201);
   });
   app.post("/ielts/shadowing", async (c) => {
@@ -38,12 +38,12 @@ export function mountShadowing(app: Hono<Env>) {
       })
       .parse(await readJson(c.req));
     const count = splitTranscript(input.transcript).length;
-    if (!count || count > USER_AUDIO_MAX_SENTENCES) throw new ApiError("validation_error", `Transcript needs 1 to ${USER_AUDIO_MAX_SENTENCES} sentences`);
+    if (!count || count > USER_AUDIO_MAX_SENTENCES) throw new AppError("transcript_sentence_count", { max: USER_AUDIO_MAX_SENTENCES });
     return c.json(await addUserAudio(c.get("user"), input), 201);
   });
   app.delete("/ielts/shadowing/:id", async (c) => {
     const id = lessonId.parse(c.req.param("id"));
-    if (!id.startsWith("us-")) throw new ApiError("validation_error", "Only your own lessons can be deleted");
+    if (!id.startsWith("us-")) throw new AppError("delete_only_own_lessons");
     await deleteUserAudio(c.get("user"), id);
     return c.json({ ok: true });
   });

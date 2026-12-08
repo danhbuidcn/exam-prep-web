@@ -1,3 +1,4 @@
+import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -11,7 +12,6 @@ import {
 } from "@exam-prep/core";
 import type { Env } from "../auth";
 import { readJson } from "../request";
-import { ApiError } from "../errors";
 
 const MAX_AUDIO = 5 * 1024 * 1024;
 const code = z.string().regex(/^s[0-7]-([1-9]|10)$/, "Step code is s<unit>-<step>");
@@ -42,12 +42,12 @@ export function mountPronunciation(app: Hono<Env>) {
     try {
       form = await c.req.parseBody();
     } catch {
-      throw new ApiError("validation_error", "Body must be multipart form data");
+      throw new AppError("body_not_multipart");
     }
     const file = form.audio;
-    if (!file || typeof file !== "object" || !("arrayBuffer" in file)) throw new ApiError("validation_error", "audio is required");
+    if (!file || typeof file !== "object" || !("arrayBuffer" in file)) throw new AppError("audio_required");
     const blob = file as Blob;
-    if (blob.size > MAX_AUDIO) throw new ApiError("validation_error", "Audio over 5 MB");
+    if (blob.size > MAX_AUDIO) throw new AppError("pronunciation_audio_too_large");
     const input = {
       index: index.parse(Number(form.index)),
       audio: new Uint8Array(await blob.arrayBuffer()),

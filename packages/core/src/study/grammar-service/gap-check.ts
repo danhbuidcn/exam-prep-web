@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from "../../platform/errors";
+import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../platform/user-context";
 import { GRAMMAR_TIERS, nextTier, passesTier, startTier, type GrammarTier } from "../session";
 import { check } from "../../platform/database/check-result";
@@ -49,16 +49,16 @@ export function checkState(c: Catalog, row: CheckRow) {
 
 export async function ownCheck(ctx: UserContext, id: string): Promise<CheckRow> {
   const row = check<CheckRow | null>(await ctx.db.from("grammar_checks").select("id, start_tier, reached_tier, answers, finished_at, created_at").eq("id", id).maybeSingle() as never);
-  if (!row) throw new NotFoundError("Check not found");
+  if (!row) throw new AppError("check_not_found");
   return row;
 }
 
 export async function answerGrammarCheck(ctx: UserContext, id: string, exerciseRef: string, choice: number | null) {
   const c = await grammarCatalog();
   const row = await ownCheck(ctx, id);
-  if (row.finished_at) throw new ConflictError("Check already finished");
+  if (row.finished_at) throw new AppError("check_already_finished");
   const e = c.exercises.find((x) => x.id === exerciseRef && x.use_in_check);
-  if (!e) throw new NotFoundError("Question not found");
+  if (!e) throw new AppError("question_not_found");
   const correct = choice !== null && "ABCD"[choice] === e.answers[0];
   const answers = [...row.answers.filter((a) => a.exerciseRef !== exerciseRef), { exerciseRef, choice, correct }];
   const next = { ...row, answers };
