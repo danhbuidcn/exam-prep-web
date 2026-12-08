@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Bell, ChevronRight, CircleHelp, LogOut, Settings, Sparkles, User } from "lucide-react";
+import { Bell, Bot, ChevronRight, CircleHelp, LogOut, Settings, User } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
 import { signOut } from "@/app/(auth)/actions";
 import { clearContentCache } from "@/lib/content-cache";
@@ -118,11 +118,11 @@ export function SidebarFooter({
       {/* On the tutor page the row is the current page; elsewhere it opens/closes the side panel. */}
       {onTutor ? (
         <Link href={tutorHref} aria-current="page" className={cn(tutorRow, tutorOn)}>
-          <Sparkles className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+          <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
         </Link>
       ) : (
         <button type="button" aria-pressed={panel.open} onClick={() => panel.setOpen(!panel.open)} className={cn(tutorRow, panel.open ? tutorOn : tutorOff)}>
-          <Sparkles className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+          <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
         </button>
       )}
       {/* The whole account block is one link to "Me" (which lists notifications, account, settings, guide, sign out). */}

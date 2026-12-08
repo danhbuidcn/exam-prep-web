@@ -2,9 +2,11 @@
    `#/ielts/practice` (Luyện tập), `#/ielts/me` (Tôi). Các trang cũ (Tổng quan, Từ vựng…) vẫn mở được, nằm dưới 2 hub này. */
 (function () {
   'use strict';
+  // Same as the web (2026-12-08): three panels, one row per page with a short description; the panel title takes the skill colour.
   var PRACTICE = [
-    ['Từ vựng', 'vocab', 'Từ vựng'], ['Ngữ pháp', 'grammar', 'Ngữ pháp'], ['Chính tả', 'dictation', 'Chính tả'], ['Shadowing', 'shadowing', 'Shadowing'],
-    ['Phát âm', 'pronunciation', 'Phát âm'], ['Đề thi thử', 'mock-tests', 'Đề thi thử'], ['Nhận xét', 'feedback', 'Nhận xét'], ['Nhật ký lỗi', 'error-log', 'Nhật ký lỗi'], ['Bài mẫu', 'samples', 'Bài mẫu']
+    ['Nghe · Nói', 'l', [['Chính tả', 'dictation', 'Chính tả', 'Nghe rồi gõ lại từng câu'], ['Nói ngay', 'impromptu', 'Impromptu', 'Nói ngay một chủ đề, AI chấm'], ['Shadowing', 'shadowing', 'Shadowing', 'Nghe và nói đuổi theo người bản xứ'], ['Phát âm', 'pronunciation', 'Phát âm', '44 âm, trọng âm, âm trong câu']]],
+    ['Đọc · Viết', 'w', [['Nhận xét', 'feedback', 'Nhận xét', 'AI nhận xét bài viết và bài nói'], ['Ngữ pháp', 'grammar', 'Ngữ pháp', 'Ngữ pháp theo thứ tự, có bài tập'], ['Từ vựng', 'vocab', 'Từ vựng', 'Nhóm từ, gốc từ, ôn lặp lại'], ['Công cụ', 'tools', 'Công cụ', 'Tính band, công cụ viết có AI'], ['Bài mẫu', 'samples', 'Bài mẫu', 'Bài mẫu band cao để học theo']]],
+    ['Thi và rà lỗi', 'r', [['Đề thi thử', 'mock-tests', 'Đề thi thử', 'Đề đủ 4 kỹ năng, tính band'], ['Nhật ký lỗi', 'error-log', 'Nhật ký lỗi', 'Câu đã sai, làm lại cho nhớ'], ['Bài học', 'lessons', 'Bài học', 'Gia sư AI dạy từng phần qua trò chuyện']]]
   ];
   function survey() { try { return JSON.parse(localStorage.getItem('ep-demo:s1-account:survey')) || null; } catch (e) { return null; } }
   function bandLine() {
@@ -12,15 +14,20 @@
     return n >= 0 ? 'Band ' + n.toFixed(1) + ' (tự khai) → 7.0' : null;
   }
   function practice(A) {
-    var cards = PRACTICE.map(function (it) {
-      return '<a class="card stx-tile" href="#/ielts/' + it[1] + '"><span class="stx-ic" aria-hidden="true">' + A.ic(it[2], 22) + '</span><b>' + it[0] + '</b></a>';
+    var panels = PRACTICE.map(function (g) {
+      return '<section class="card stx-panel sk-' + g[1] + '"><h2>' + g[0] + '</h2><ul>' + g[2].map(function (it) {
+        return '<li><a class="stx-prow" href="#/ielts/' + it[1] + '"><span class="stx-ic" aria-hidden="true">' + A.ic(it[2], 22) + '</span><span class="stx-pt"><b>' + it[0] + '</b><small>' + it[3] + '</small></span>' + A.ic('chev', 16) + '</a></li>';
+      }).join('') + '</ul></section>';
     }).join('');
-    return '<div class="page stx"><h1>Luyện tập</h1><div class="stx-grid">' + cards + '</div></div>';
+    return '<div class="page stx stx-wide"><h1>Luyện tập</h1><div class="stx-panels">' + panels + '</div></div>';
   }
   function me(A) {
     var u = A.S.user, bl = bandLine();
-    var rows = [['Tổng quan', 'dashboard', 'Tổng quan'], ['Thống kê', 'stats', 'Thống kê'], ['Thông báo', 'dashboard/notifications', 'bell'], ['Tài khoản', 'account', 'user'], ['Cài đặt', 'settings', 'gear'], ['Hướng dẫn sử dụng', 'guide', 'info']]
-      .map(function (r) { return '<li><a class="stx-row" href="#/' + (r[1] === 'account' || r[1] === 'settings' || r[1] === 'guide' ? '' : 'ielts/') + r[1] + '">' + A.ic(r[2], 20) + '<span>' + r[0] + '</span>' + A.ic('chev', 16) + '</a></li>'; }).join('');
+    // Same rows and order as the web: overview, stats, guide, notifications (unread count), account, settings, sign out.
+    var unread = 1;
+    var rows = [['Tổng quan', 'ielts/dashboard', 'Tổng quan'], ['Thống kê', 'ielts/stats', 'Thống kê'], ['Hướng dẫn sử dụng', 'guide', 'info'], ['Thông báo', 'ielts/dashboard/notifications', 'bell', unread], ['Tài khoản', 'account', 'user'], ['Cài đặt', 'settings', 'gear']]
+      .map(function (r) { return '<li><a class="stx-row" href="#/' + r[1] + '">' + A.ic(r[2], 20) + '<span>' + r[0] + '</span>' + (r[3] ? '<i class="nbadge" aria-label="' + r[3] + ' chưa đọc">' + r[3] + '</i>' : '') + A.ic('chev', 16) + '</a></li>'; }).join('') +
+      '<li><button type="button" class="stx-row dng" data-act="app:logout">' + A.ic('logout', 20) + '<span>Đăng xuất</span></button></li>';
     return '<div class="page stx"><h1>Tôi</h1><section class="card stx-who"><span class="avatar" aria-hidden="true">' + A.esc(u.name.charAt(0)) + '</span><span><b>' + A.esc(u.name) + '</b><small>' + A.esc(u.email) + '</small></span></section>' +
       '<p class="stx-band">' + (bl ? A.esc(bl) : 'Chưa có band · <a class="lnk" href="#/ielts/diagnostic">làm khảo sát</a>') + '</p><ul class="card stx-list">' + rows + '</ul></div>';
   }

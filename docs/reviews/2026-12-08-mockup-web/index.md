@@ -14,7 +14,7 @@ Nhận xét chung: **màu gốc hai bên trùng nhau**; mockup tụt hậu so v�
 | S2 | Chip "IELTS" cạnh logo | có | không | mockup | cho biết đang học chương trình nào · ✅ web đã thêm |
 | S3 | Chân thanh bên | chuỗi · XP · Cấp | chuỗi · "Hôm nay x/y việc" · "Tới band" · dòng Gia sư AI | web | cùng nguồn với Hôm nay; Gia sư AI có lối vào cố định · ✅ mockup đã sửa |
 | S4 | Gia sư AI | nút nổi góc phải + khung bên phải | trang riêng `/ielts/tutor` | mockup (khung bên phải) | owner 2026-12-08; mở từ dòng "Gia sư AI" ở chân thanh bên thay nút nổi (Q36b bỏ nút nổi); nội dung co lại, không bị che · ✅ cả hai (web: `components/tutor/tutor-panel.tsx`) |
-| S5 | Độ rộng trang (Luyện tập, Tôi, Gia sư) | cột hẹp 880 px giữa màn | rộng hết vùng nội dung | web | owner: "trống quá nhiều" |
+| S5 | Độ rộng trang (Luyện tập, Tôi, Gia sư) | cột hẹp 880 px giữa màn | rộng hết vùng nội dung | web | owner: "trống quá nhiều" · ✅ Luyện tập rộng hết; Tôi canh trái 880 px như web |
 
 ## Từng màn (1440 px)
 
@@ -22,8 +22,8 @@ Nhận xét chung: **màu gốc hai bên trùng nhau**; mockup tụt hậu so v�
 |---|---|---|---|
 | Hôm nay `/ielts/plan/today` | web: thẻ chính có nút Bắt đầu ở đầu, mục tiêu ngày ở dưới; mockup: mục tiêu ở đầu, nút Bắt đầu cuối trang | web | sửa mockup |
 | Lộ trình `/ielts/plan` | mockup có thanh trên (band → 7.0 · Mốc 1 · Chặng 1/14 · chuỗi · Hôm nay); web chỉ có chip tiến độ + nút Hôm nay; web có hàng "Thi vượt chặng"; chữ "ngày" ↔ "bước" | trộn | web thêm thanh tiến độ Mốc/Chặng như mockup; mockup thêm "Thi vượt chặng", đổi "ngày" → "bước" (Q35) |
-| Luyện tập `/ielts/practice` | mockup: 9 ô 4 cột trong cột hẹp; web: 3 nhóm (Nghe·Nói / Đọc·Viết / Thi và rà lỗi) có mô tả, thêm Nói ngay, Công cụ, Bài học | web | sửa mockup |
-| Tôi `/ielts/me` | thứ tự mục khác; web có Đăng xuất, chấm thông báo; mockup có dòng "Chưa có band · làm khảo sát" | web + giữ dòng band của mockup | sửa mockup (thứ tự, Đăng xuất); web thêm dòng band |
+| Luyện tập `/ielts/practice` | mockup: 9 ô 4 cột trong cột hẹp; web: 3 nhóm (Nghe·Nói / Đọc·Viết / Thi và rà lỗi) có mô tả, thêm Nói ngay, Công cụ, Bài học | web | ✅ mockup đã sửa (3 nhóm, mô tả, Nói ngay/Công cụ/Bài học) |
+| Tôi `/ielts/me` | thứ tự mục khác; web có Đăng xuất, chấm thông báo; mockup có dòng "Chưa có band · làm khảo sát" | web + giữ dòng band của mockup | ✅ mockup: thứ tự, Đăng xuất, chấm thông báo, hàng 52 px; web: dòng band |
 | Tổng quan `/ielts/dashboard` | mockup: Kế hoạch hôm nay dài + Tìm band khởi đầu; web: thẻ bước gọn + "Xây nền tảng trước đã" | web | sửa mockup |
 | Từ vựng `/ielts/vocab` | khác cả bố cục: web có thẻ "Học nhóm mới", tab Nhóm từ/Gốc từ/…, ô tìm + Lọc, phân trang; mockup có Hôm nay 2 việc + chip lọc cấp/loại | web | sửa mockup |
 | Ngữ pháp `/ielts/grammar` | web có tab "Ngữ pháp · Bài học", ô tìm, thẻ có nút "Vào học"; mockup có nhóm cấp gấp/mở được + thanh tiến độ trong thẻ | trộn | web: nhóm cấp gấp/mở + thanh tiến độ như mockup; mockup: tab nhóm, ô tìm, nút Vào học |
