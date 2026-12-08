@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { UnreadBadge, useNotificationRead } from "./notifications";
 import { ShellStatusRow, type ShellStatus } from "./shell-status";
+import { useTutorPanel } from "@/components/tutor/tutor-panel";
 
 /** One row of "Me": 52px tall, 20px icon, chevron at the end (mockup `rd-rows`). */
 export const ME_ROW = "flex min-h-13 items-center gap-3.5 rounded-[14px] px-3.5 text-base";
@@ -105,21 +106,25 @@ export function SidebarFooter({
   const onTutor = pathname === tutorHref || pathname.startsWith(`${tutorHref}/`);
   const meItem = menuFor(program).find((item) => item.key === "me");
   const inMe = !onTutor && !!meItem && isMenuItemActive(meItem, pathname);
+  const panel = useTutorPanel();
+  const tutorRow = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm";
+  const tutorOn = "bg-primary/10 font-medium text-primary-text";
+  const tutorOff = "text-foreground/75 hover:bg-muted hover:text-foreground";
   return (
     <div className="mt-auto flex flex-col gap-1 border-t px-3 pb-4 pt-3">
       <div className="px-3 pb-2">
         <ShellStatusRow status={status} locale={locale} stacked />
       </div>
-      <Link
-        href={tutorHref}
-        aria-current={onTutor ? "page" : undefined}
-        className={cn(
-          "flex items-center gap-3 rounded-lg px-3 py-2 text-sm",
-          onTutor ? "bg-primary/10 font-medium text-primary-text" : "text-foreground/75 hover:bg-muted hover:text-foreground",
-        )}
-      >
-        <Sparkles className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
-      </Link>
+      {/* On the tutor page the row is the current page; elsewhere it opens/closes the side panel. */}
+      {onTutor ? (
+        <Link href={tutorHref} aria-current="page" className={cn(tutorRow, tutorOn)}>
+          <Sparkles className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+        </Link>
+      ) : (
+        <button type="button" aria-pressed={panel.open} onClick={() => panel.setOpen(!panel.open)} className={cn(tutorRow, panel.open ? tutorOn : tutorOff)}>
+          <Sparkles className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+        </button>
+      )}
       {/* The whole account block is one link to "Me" (which lists notifications, account, settings, guide, sign out). */}
       <Link
         href={meHref}

@@ -13,6 +13,9 @@ import { SubHead } from "@/components/shell/sub-head";
 import { GroupTabs } from "@/components/shell/group-tabs";
 import { TopBar } from "@/components/shell/top-bar";
 import { shellStatus } from "@/components/shell/shell-status";
+import { TutorPanel, TutorPanelProvider } from "@/components/tutor/tutor-panel";
+import { tutorDaysUntil } from "@exam-prep/core/src/s6/tutor/prompt";
+import { todayInTimezone } from "@exam-prep/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -33,9 +36,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           __html: `try{localStorage.setItem("theme",${JSON.stringify(theme)});var d=${JSON.stringify(theme)}==="dark"||(${JSON.stringify(theme)}==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`,
         }}
       />
+    <TutorPanelProvider>
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
-        <p className="px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">Exam Prep</p>
+        <p className="flex items-center gap-2 px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">
+          Exam Prep <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold uppercase">{program}</span>
+        </p>
         <Sidebar program={program} locale={locale} className="flex-1" />
         <SidebarFooter
           status={status}
@@ -55,7 +61,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </main>
         <TabBar program={program} locale={locale} notifications={notifications} />
       </div>
+      <TutorPanel
+        locale={locale}
+        program={program}
+        userId={user.id}
+        name={profile.display_name}
+        targetBand={profile.target_overall === null ? null : Number(profile.target_overall).toFixed(1)}
+        daysLeft={tutorDaysUntil(profile.exam_date, todayInTimezone(profile.timezone))}
+      />
     </div>
+    </TutorPanelProvider>
     </>
   );
 }

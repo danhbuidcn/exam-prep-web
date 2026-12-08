@@ -20,7 +20,7 @@ describe("SidebarFooter", () => {
     path = "/ielts/dashboard";
     renderFooter();
     expect(screen.getByRole("link", { name: "Tôi" }).getAttribute("href")).toBe("/ielts/me");
-    expect(screen.getByRole("link", { name: /Gia sư AI/ }).getAttribute("href")).toBe("/ielts/tutor");
+    expect(screen.getByRole("button", { name: /Gia sư AI/ })).toHaveAttribute("aria-pressed", "false");
     expect(screen.queryByRole("menu")).toBeNull();
   });
 
@@ -46,6 +46,22 @@ describe("SidebarFooter active state", () => {
       else expect(me).not.toHaveAttribute("aria-current");
       unmount();
     }
+  });
+});
+
+describe("SidebarFooter tutor row", () => {
+  it("toggles the side panel off the tutor page, and is the current page on it", async () => {
+    const { TutorPanelProvider, useTutorPanel } = await import("@/components/tutor/tutor-panel");
+    const Probe = () => <i data-testid="open">{String(useTutorPanel().open)}</i>;
+    path = "/ielts/practice";
+    const { unmount } = render(<TutorPanelProvider><SidebarFooter status={status} name="An" email="an@example.com" locale="vi" program="ielts" /><Probe /></TutorPanelProvider>);
+    fireEvent.click(screen.getByRole("button", { name: /Gia sư AI/ }));
+    expect(screen.getByTestId("open").textContent).toBe("true");
+    expect(screen.getByRole("button", { name: /Gia sư AI/ })).toHaveAttribute("aria-pressed", "true");
+    unmount();
+    path = "/ielts/tutor";
+    renderFooter();
+    expect(screen.getByRole("link", { name: /Gia sư AI/ })).toHaveAttribute("aria-current", "page");
   });
 });
 

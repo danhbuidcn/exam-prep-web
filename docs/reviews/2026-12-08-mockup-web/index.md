@@ -10,10 +10,10 @@ Nhận xét chung: **màu gốc hai bên trùng nhau**; mockup tụt hậu so v�
 
 | # | Chỗ lệch | Mockup | Web | Chọn | Lý do |
 |---|---|---|---|---|---|
-| S1 | Mục "Tôi" trong menu bên (máy tính) | có | không | web | owner 2026-12-08 |
-| S2 | Chip "IELTS" cạnh logo | có | không | mockup | cho biết đang học chương trình nào |
-| S3 | Chân thanh bên | chuỗi · XP · Cấp | chuỗi · "Hôm nay x/y việc" · "Tới band" · dòng Gia sư AI | web | cùng nguồn với Hôm nay; Gia sư AI có lối vào cố định |
-| S4 | Gia sư AI | nút nổi góc phải + khung bên phải | trang riêng `/ielts/tutor` | mockup (khung bên phải) | owner 2026-12-08; mở từ dòng "Gia sư AI" ở chân thanh bên thay nút nổi (Q36b bỏ nút nổi); nội dung co lại, không bị che |
+| S1 | Mục "Tôi" trong menu bên (máy tính) | có | không | web | owner 2026-12-08 · ✅ mockup đã sửa |
+| S2 | Chip "IELTS" cạnh logo | có | không | mockup | cho biết đang học chương trình nào · ✅ web đã thêm |
+| S3 | Chân thanh bên | chuỗi · XP · Cấp | chuỗi · "Hôm nay x/y việc" · "Tới band" · dòng Gia sư AI | web | cùng nguồn với Hôm nay; Gia sư AI có lối vào cố định · ✅ mockup đã sửa |
+| S4 | Gia sư AI | nút nổi góc phải + khung bên phải | trang riêng `/ielts/tutor` | mockup (khung bên phải) | owner 2026-12-08; mở từ dòng "Gia sư AI" ở chân thanh bên thay nút nổi (Q36b bỏ nút nổi); nội dung co lại, không bị che · ✅ cả hai (web: `components/tutor/tutor-panel.tsx`) |
 | S5 | Độ rộng trang (Luyện tập, Tôi, Gia sư) | cột hẹp 880 px giữa màn | rộng hết vùng nội dung | web | owner: "trống quá nhiều" |
 
 ## Từng màn (1440 px)
