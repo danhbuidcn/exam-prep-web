@@ -18,10 +18,8 @@ const MAX_BYTES = 1024 * 1024;
 
 const input = "h-12 w-full min-w-0 rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
 
-/** Rows that count toward the 500 limit: not empty, not a "#" comment. */
 const countRows = (raw: string) => raw.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#")).length;
 
-/** F2 "+ Thêm từ": one word (library lookup / own meaning / AI), a pasted list, or a .txt/.csv file. */
 export function AddWordsDialog({
   open,
   onOpenChange,
@@ -38,14 +36,12 @@ export function AddWordsDialog({
   const tr = (key: string) => t(locale, key);
   const [mode, setMode] = useState<Mode>("one");
   const [pending, setPending] = useState(false);
-  // One word
   const [word, setWord] = useState("");
   const [context, setContext] = useState("");
   const [found, setFound] = useState<{ word: LibraryWord; collocations: Collocation[] } | null>(null);
   const [missing, setMissing] = useState(false);
   const [meaning, setMeaning] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
-  // List / file
   const [list, setList] = useState("");
   const [fileRaw, setFileRaw] = useState<{ name: string; raw: string } | null>(null);
   const [preview, setPreview] = useState<PreviewRow[] | null>(null);

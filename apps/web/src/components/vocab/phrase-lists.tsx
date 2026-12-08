@@ -1,4 +1,3 @@
-// Tabs "Collocations" and "Phrasal verbs": long-list standard (docs/specs/design/lists.md, L5 and L6), 10 rows per page.
 import type { ListResult } from "@exam-prep/shared";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListRow, ListRows, ListTag } from "@/components/list/list-card";

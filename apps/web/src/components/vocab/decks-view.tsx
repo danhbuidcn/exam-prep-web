@@ -14,16 +14,13 @@ import type { Deck } from "./types";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
-/** Deck name: level · topic (+ part number when a topic has more than 50 words). */
 function deckName(deck: Deck, locale: Locale) {
   const part = deck.title.match(/\((\d+)\)$/)?.[1];
   return `${deck.cefr} · ${t(locale, `topic.${deck.topic}`)}${part ? ` (${part})` : ""}`;
 }
 
-/** Saves the first 10 unsaved words of a deck, then opens a session of just those. */
 function useDeckStudy(locale: Locale) {
   const router = useRouter();
-  // `fetching` covers the request; `opened` + `navigating` keep the button busy until the review page has opened (router.push alone returns at once).
   const [fetching, setFetching] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
   const [navigating, startNavigation] = useTransition();
@@ -93,7 +90,6 @@ export function DecksView({ decks, locale }: { decks: Deck[]; locale: Locale }) 
   );
 }
 
-/** Head of one deck's word list: back link, name, "Học 10". */
 export function DeckHeader({ deck, locale }: { deck: Deck; locale: Locale }) {
   const { start, pending } = useDeckStudy(locale);
   return (

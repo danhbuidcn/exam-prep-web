@@ -18,7 +18,7 @@ const MINUTES = { listening: 32, reading: 60 } as const;
 
 type Skill = keyof typeof PARTS;
 
-export function TestCard({ test, locale, bare }: { test: TestSummary & { progress: TestProgress }; locale: Locale; /** Inside the "in progress" box: show Resume / Start over buttons. In the grid the whole card is the link. */ bare?: boolean }) {
+export function TestCard({ test, locale, bare }: { test: TestSummary & { progress: TestProgress }; locale: Locale; bare?: boolean }) {
   const tr = (key: string) => t(locale, key);
   const skill = test.skill as Skill;
   const open = test.progress.openAttempt;

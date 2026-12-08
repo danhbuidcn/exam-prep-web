@@ -21,13 +21,11 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [user, profile, progress, notes, today] = await Promise.all([requireUser(), getProfile(), getProgressSummary(), settle(getNotifications()), settle(callApi<TodayView>("GET", "/ielts/road/today"))]);
-  // A failed notifications read only hides the badge; the app shell still renders.
   const notifications = notes?.items ?? [];
   if (!profile.onboarded_at) redirect("/onboarding");
   const program = toProgram(profile.program);
   const theme = (["light", "dark"] as string[]).includes(profile.theme) ? (profile.theme as "light" | "dark") : "system";
   const locale = toLocale(profile.locale);
-  // One source for every "today" number: the current step of the road (the Today screen shows the same items).
   const status = shellStatus(progress.streak, today);
   return (
     <>

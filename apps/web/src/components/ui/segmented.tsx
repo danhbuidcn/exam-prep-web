@@ -2,10 +2,6 @@ import { cn } from "@/lib/utils";
 
 const item = "inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-3 font-medium transition-colors max-md:min-h-11 disabled:opacity-50";
 
-/**
- * Pill group (mockup `.seg`). With `value` it is a radio group; without `value` each pill is a plain action button
- * (e.g. "Pause 1 / 7 / 30 days").
- */
 export function Segmented<T extends string>({
   value,
   options,
@@ -19,7 +15,6 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void;
   label: string;
   disabled?: boolean;
-  /** Stretch to the row width; pills share it equally and may wrap their text. */
   full?: boolean;
 }) {
   const radio = value !== undefined;

@@ -29,7 +29,6 @@ function Block({ icon: Icon, title, children, className, testId }: { icon: Lucid
 
 const Empty = ({ locale, text = "stats.empty" }: { locale: Locale; text?: string }) => <p className="text-sm text-muted-foreground">{t(locale, text)}</p>;
 
-/** One block failed to load: its own error with a retry; the other blocks still show (mockup "khối lỗi"). */
 const Failed = ({ s, locale }: { s: StatsView; locale: Locale }) => (
   <div className="flex flex-wrap items-center justify-between gap-3" role="alert">
     <span className="text-sm text-muted-foreground">{t(locale, "plan.loadFailed")}</span>
@@ -100,7 +99,6 @@ function BandBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   );
 }
 
-/** One line per skill, one point per graded test; dashed line = target. */
 function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
   const points = s.bandHistory;
   const wide = "md:col-span-2 xl:col-span-3";
@@ -187,7 +185,6 @@ function xpLabel(s: StatsView, i: number, locale: Locale): string {
   return last ? t(locale, "stats.now") : `${from.slice(5, 7)}/${from.slice(2, 4)}`;
 }
 
-/** XP per day / week / 30 days with the goal as a dashed line; future buckets are grey, only the last bar shows its number. */
 function XpBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const series = s.xp;
   const title = t(locale, `stats.xpPer.${series?.unit ?? (s.range === "week" ? "day" : s.range === "month" || s.range === "3m" ? "week" : "month")}`);

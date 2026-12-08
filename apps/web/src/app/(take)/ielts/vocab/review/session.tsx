@@ -23,7 +23,6 @@ import { KbdHint } from "@/components/ui/kbd-hint";
 type Rating = "again" | "hard" | "good" | "easy";
 type Feedback = { ok: boolean; hint?: boolean; nextDays?: number; msg?: string; later?: boolean; comesBack?: boolean };
 
-/** Same rule as packages/core/src/study/session.ts advanceQueue: a wrong item goes back to the end exactly once. */
 function advanceQueue<T extends { key: string }>(queue: T[], correct: boolean, requeued: Set<string>): T[] {
   const [head, ...rest] = queue;
   if (!head) return [];
@@ -34,7 +33,6 @@ function advanceQueue<T extends { key: string }>(queue: T[], correct: boolean, r
   return rest;
 }
 
-/** Same as core checkTypedWord: case-insensitive, curly quotes, spaces and trailing punctuation ignored; variants count. */
 function normalize(text: string) {
   return text.toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
 }
@@ -49,7 +47,6 @@ export function Session({
 }: {
   session: { sessionId: string; settings: SrsSettings; steps: SessionStep[] };
   locale: Locale;
-  /** Opened from the learning road: the result saves the item and leads back to the road. */
   roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
@@ -59,8 +56,7 @@ export function Session({
   const [done, setDone] = useState(0);
   const [mode, setMode] = useState(session.settings.mode);
   const [modeOpen, setModeOpen] = useState(false);
-  const pool = useRef<SessionStep[]>([]); // cards hidden by the current mode; they come back if the mode widens
-  // Per-question state
+  const pool = useRef<SessionStep[]>([]);
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [hint, setHint] = useState(0);
@@ -68,7 +64,6 @@ export function Session({
   const [sentence, setSentence] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [pending, setPending] = useState(false);
-  // Results
   const firstTry = useRef(new Map<string, boolean>());
   const [answered, setAnswered] = useState(0);
   const [xp, setXp] = useState<number | null>(null);
@@ -83,7 +78,6 @@ export function Session({
     if (feedback) nextRef.current?.focus({ preventScroll: true });
   }, [feedback]);
 
-  // Done → +25 XP once (server checks ≥ 1 answer and no double award).
   useEffect(() => {
     if (!finished) return;
     s3Action<{ xp: number }>("POST", `/ielts/vocab/sessions/${sessionId}/finish`, undefined, "/ielts/vocab")
@@ -157,19 +151,17 @@ export function Session({
     try {
       res = await s3Action("POST", "/ielts/vocab/sentence", { word: step.word.text, sentence: sentence.trim().slice(0, 300) });
     } catch {
-      // treated as "check later"
     }
     setPending(false);
     if (res.status === "done" && res.rating) return answer(res.rating, { correct: res.rating !== "again", msg: res.noteVi });
     setFeedback({ ok: true, later: true });
   };
 
-  // Keyboard: Enter = next / flip, 1–4 = choice or rating.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!step || modeOpen || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Enter" && (feedback || step.exercise === "intro") && !(isTyping(e.target) && !feedback)) {
-        if (e.target instanceof HTMLButtonElement) return; // the focused button handles Enter itself
+        if (e.target instanceof HTMLButtonElement) return;
         e.preventDefault();
         next();
         return;
@@ -190,7 +182,6 @@ export function Session({
     return () => window.removeEventListener("keydown", onKey);
   }, [step, feedback, flipped, pending, modeOpen, next, pick, answer]);
 
-  // Mode change mid-session: the card on screen stays, later cards follow the new mode. Saved right away.
   const changeMode = (m: string) => {
     const nextMode = m as SrsSettings["mode"];
     if (nextMode === mode) return;

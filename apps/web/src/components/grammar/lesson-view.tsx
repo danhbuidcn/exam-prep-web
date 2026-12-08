@@ -11,7 +11,6 @@ import { LessonCards } from "./lesson-cards";
 import { MdBlocks, parseLesson } from "./lesson-markdown";
 import { BackLink, PageHead, card, type Lang, type Lesson } from "./shared";
 
-/** Lesson page body: title + VI | EN switch (saved per learner), focus, sections A/B/C…, high-band examples. */
 export function LessonView({ lesson, locale, back, userId, children }: { lesson: Lesson; locale: Locale; back: { href: string; label: string }; userId: string; children: React.ReactNode }) {
   const tr = (key: string) => t(locale, key);
   const [lang, setLang] = useState<Lang>(lesson.explainLang === "en" ? "en" : "vi");

@@ -14,7 +14,6 @@ const ROUND = 10;
 const box = "h-12 w-full rounded-2xl border border-input bg-background px-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
 const shown = (form: string) => form.replace(/\//g, " / ");
 
-/** One practice round: V1 and the meaning are shown, the learner types V2 and V3. A wrong first answer gets one retry; the score keeps the first answer. */
 export function VerbQuiz({ pool, locale, onKnown, onDone }: { pool: IrregularVerb[]; locale: Locale; onKnown: (base: string) => void; onDone: () => void }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const [seed, setSeed] = useState(0);
@@ -104,7 +103,6 @@ export function VerbQuiz({ pool, locale, onKnown, onDone }: { pool: IrregularVer
         ) : null}
       </div>
     </section>
-    {/* The round at a glance: answered verbs with their forms and first-try mark, the rest still hidden. */}
     <aside className="flex flex-col gap-1 rounded-[20px] border bg-card p-3" aria-label={tr("iv.round")}>
       <h2 className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("iv.round")}</h2>
       <ol className="flex flex-col">

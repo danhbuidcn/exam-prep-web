@@ -4,7 +4,6 @@ import { getLocale } from "@/components/grammar/server";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi } from "@/lib/api";
 
-/** Gap check run: resumes the open check, or starts one (`?restart=1` closes the open one first). */
 export default async function GrammarCheckRunPage({ searchParams }: { searchParams: Promise<{ restart?: string; from?: string; node?: string }> }) {
   const query = await searchParams;
   const { restart } = query;

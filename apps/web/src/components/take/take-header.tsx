@@ -5,10 +5,6 @@ import { cn } from "@/lib/utils";
 
 type Exit = { label: string; href?: string; onClick?: () => void };
 
-/**
- * The shared top bar of every take screen: one row `[‹ exit] [title] … [children]`, plus an optional second
- * row (`below`, e.g. a QuestionStrip). Screens put their own controls (timer, mode picker, submit) in `children`.
- */
 export function TakeHeader({
   exit,
   title,
@@ -21,14 +17,11 @@ export function TakeHeader({
 }: {
   exit: Exit;
   title?: React.ReactNode;
-  /** Replaces the default visibility (`hidden sm:block`) of the title, e.g. when the row is crowded. */
   titleClassName?: string;
   children?: React.ReactNode;
   below?: React.ReactNode;
-  /** `exam` = dark exam band used while a timed mock exam runs. */
   tone?: "default" | "exam";
   alert?: React.ReactNode;
-  /** Replaces the default `bg-card` background (outside exam tone). */
   surfaceClassName?: string;
 }) {
   const exam = tone === "exam";

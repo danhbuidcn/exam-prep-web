@@ -1,7 +1,6 @@
 import type { Option } from "@/components/ui/picker";
 import { PROGRAMS, type Program } from "@/lib/nav";
 
-/** Choices shared by the desktop cards and the phone list of Settings. `tr` translates a message key. */
 type Tr = (key: string) => string;
 
 export const BAND_OPTIONS: Option[] = Array.from({ length: 11 }, (_, i) => (4 + i * 0.5).toFixed(1)).map((b) => [b, b]);

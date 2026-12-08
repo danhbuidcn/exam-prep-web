@@ -6,7 +6,6 @@ import type { RootDetail } from "./group-types";
 import { ColoredWord, type Part } from "./mark";
 import { Chip } from "./parts";
 
-/** F9 root overview: the root large in the middle, colour key, the table of words that share it, the study groups, prefixes and suffixes. */
 export function RootOverview({ root, locale }: { root: RootDetail; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   return (

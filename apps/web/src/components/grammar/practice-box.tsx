@@ -9,7 +9,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { btnGhost, btnOutline, btnPrimary, card } from "./shared";
 
-/** "Luyện bài này · N câu": Bắt đầu / Tiếp tục · Câu n/N / Xem lại đáp án + Làm lại. */
 export function PracticeBox({
   locale, lessonId, base, questions, at, done, correct, counts,
 }: {
@@ -19,7 +18,6 @@ export function PracticeBox({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const practice = `${base}/practice`;
-  // "Làm lại" goes there after a server call: warm it up so the click does not wait for the page too.
   useEffect(() => router.prefetch(practice), [router, practice]);
 
   const reset = async () => {

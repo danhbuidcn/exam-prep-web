@@ -40,7 +40,6 @@ function Empty({ locale, href }: { locale: Locale; href: string }) {
   );
 }
 
-/** F1 Writing tab of Mock tests: module switch, quota banner, by topic / by type, scope box. */
 export async function WritingTab({ locale, module, query, href }: { locale: Locale; module: "academic" | "general"; query: Q; href: (over: Q) => string }) {
   const tr = (key: string) => t(locale, key);
   const list = await callApi<WritingList>("GET", listApiPath("/ielts/writing/tests", query, ["topic", "type"], { module }));
@@ -132,7 +131,6 @@ export async function WritingTab({ locale, module, query, href }: { locale: Loca
   );
 }
 
-/** F1 Speaking tab: test cards, Part 1 topics, Part 2 cue card types, Part 3 question types with frames. */
 export async function SpeakingTab({ locale, query, href }: { locale: Locale; query: Q; href: (over: Q) => string }) {
   const tr = (key: string) => t(locale, key);
   const list = await callApi<SpeakingList>("GET", listApiPath("/ielts/speaking/tests", query, ["topic"]));

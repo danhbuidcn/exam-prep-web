@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 
-/** Tutor text: `**bold**` and blank-line paragraphs; no HTML is ever injected. */
 export function RichText({ text }: { text: string }) {
   return (
     <>

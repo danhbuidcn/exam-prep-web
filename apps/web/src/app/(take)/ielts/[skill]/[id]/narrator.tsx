@@ -6,13 +6,8 @@ import type { TestSection } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
 import { t, type Locale } from "@/lib/i18n";
 
-/**
- * Sample tests have no audio files yet, so the browser reads the transcript aloud:
- * one voice per speaker. Stops when the part changes or the page closes.
- */
 export function Narrator({ section, locale, once = false }: { section: TestSection; locale: Locale; once?: boolean }) {
   const [playing, setPlaying] = useState(false);
-  // Exam mode: each part plays once, with no pause and no replay.
   const [played, setPlayed] = useState<number[]>([]);
   const done = once && played.includes(section.partNumber);
   const lines = section.transcript ?? [];

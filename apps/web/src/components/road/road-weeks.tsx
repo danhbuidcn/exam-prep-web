@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 type Labels = { weekRow: string; weekUnit: string; dayRow: string; here: string; locked: string; tiers: Record<string, string> };
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));
 
-/** The weeks of the road as an accordion: the current week starts open. The texts come in as props (server-translated). */
 export function RoadWeeks({ weeks, openWeek, labels, vi }: { weeks: RoadWeek[]; openWeek: number; labels: Labels; vi: boolean }) {
   const [open, setOpen] = useState<Set<number>>(new Set([openWeek]));
   const toggle = (week: number) => setOpen((prev) => (prev.has(week) ? new Set([...prev].filter((w) => w !== week)) : new Set(prev).add(week)));

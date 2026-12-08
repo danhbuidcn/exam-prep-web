@@ -9,10 +9,6 @@ import { SOUNDS_HREF, stepFull, unitName } from "./helpers";
 
 const stepHref = (code: string) => `/ielts/pronunciation/step/${code}`;
 
-/**
- * Extra pronunciation practice (Q35b): the 8 units as a list, not a map of its own. The road map already carries the pronunciation
- * steps; the unit being learned is open, the others are one line. Every step is open to practise; the road still counts progress by the 80% pass.
- */
 export function PronPathList({ view, locale }: { view: PronPathView; locale: Locale }) {
   const { header } = view;
   const current = view.steps.find((step) => step.code === view.current) ?? null;

@@ -9,7 +9,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { markDayDoneAction } from "./actions";
 import { ROAD_DAY_JUST_KEY, ROAD_HREF, type DayJust } from "./road-node";
 
-/** Result of a take screen opened from "Hôm nay" (`?from=road&node=d{day}i{n}`): saves the item and leads back. */
 export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
   const [state, setState] = useState<"saving" | "done" | "failed">("saving");
   const [result, setResult] = useState<DayDoneResult | null>(null);
@@ -25,7 +24,6 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
         const note: DayJust = { day: res.result.day, key: res.result.key, allDone: res.result.dayDone };
         sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify(note));
       } catch {
-        /* the map just shows no toast */
       }
     });
   };
@@ -34,7 +32,6 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
     if (started.current) return;
     started.current = true;
     save();
-    // Saves once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

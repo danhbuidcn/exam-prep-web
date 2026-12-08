@@ -1,4 +1,3 @@
-// Frequently asked questions of the user guide, grouped. Answers match the released product; keep vi and en in the same order.
 import type { GuideLocale } from "./guide-content";
 
 export type FaqItem = { q: string; a: string };

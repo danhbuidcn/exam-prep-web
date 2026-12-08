@@ -15,7 +15,6 @@ const words = (s: string) => (s.match(/\S+/g) ?? []).filter((w) => /[\p{L}\p{N}]
 const CRITERIA = ["task", "coherence", "lexical", "grammar"] as const;
 const ANALYSIS = ["structure", "vocab", "grammar", "cohesion"] as const;
 
-/** One message for every way a tool answer can fail (nothing was charged). */
 function problem(tr: (k: string) => string, status: string, wordCount?: number): string {
   if (status === "too_short") return fill(tr("s6.tools.tooShort"), { n: wordCount ?? 0, min: MIN_WORDS });
   if (status === "quota") return tr("s6.tools.quota");

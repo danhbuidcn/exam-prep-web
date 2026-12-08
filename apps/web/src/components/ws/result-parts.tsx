@@ -22,7 +22,6 @@ export function BackLink({ locale }: { locale: Locale }) {
   );
 }
 
-/** Every 15 s while grading: asks the API to run due jobs and store results, then re-renders the page. */
 export function Poller({ path, active }: { path: string; active: boolean }) {
   const router = useRouter();
   const busy = useRef(false);
@@ -35,7 +34,6 @@ export function Poller({ path, active }: { path: string; active: boolean }) {
         await s4Action("POST", path);
         router.refresh();
       } catch {
-        /* next tick retries */
       } finally {
         busy.current = false;
       }

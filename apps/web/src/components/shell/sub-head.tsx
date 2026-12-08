@@ -6,7 +6,6 @@ import { ChevronLeft } from "lucide-react";
 import { t, type Locale } from "@/lib/i18n";
 import type { Program } from "@/lib/nav";
 
-/** Below 1024px there is no sidebar: sub pages (Settings, Account, Notifications, AI tutor) get a back row (to "Me") with the page name. */
 export function SubHead({ program, locale }: { program: Program; locale: Locale }) {
   const pathname = usePathname();
   const key = pathname.startsWith("/settings")

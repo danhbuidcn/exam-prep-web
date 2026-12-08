@@ -6,7 +6,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { ICON_CELL, KIND } from "./item-kind";
 
-/** "Sắp tới" on Today: the next steps of the road, so the learner sees what follows the current step. */
 export function DayUpcoming({ steps, locale }: { steps: UpcomingStep[]; locale: Locale }) {
   if (!steps.length) return null;
   return (

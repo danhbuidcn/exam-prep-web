@@ -16,10 +16,8 @@ import { UnreadBadge, useNotificationRead } from "./notifications";
 import { ShellStatusRow, type ShellStatus } from "./shell-status";
 import { useTutorPanel } from "@/components/tutor/tutor-panel";
 
-/** One row of "Me": 52px tall, 20px icon, chevron at the end (mockup `rd-rows`). */
 export const ME_ROW = "flex min-h-13 items-center gap-3.5 rounded-[14px] px-3.5 text-base";
 
-/** The account rows of "Me": guide, notifications (with the unread count), account, settings, sign out. */
 export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: number }) {
   const pathname = usePathname();
   const [leaving, setLeaving] = useState(false);
@@ -115,7 +113,6 @@ export function SidebarFooter({
       <div className="px-3 pb-2">
         <ShellStatusRow status={status} locale={locale} stacked />
       </div>
-      {/* On the tutor page the row is the current page; elsewhere it opens/closes the side panel. */}
       {onTutor ? (
         <Link href={tutorHref} aria-current="page" className={cn(tutorRow, tutorOn)}>
           <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
@@ -125,7 +122,6 @@ export function SidebarFooter({
           <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
         </button>
       )}
-      {/* The whole account block is one link to "Me" (which lists notifications, account, settings, guide, sign out). */}
       <Link
         href={meHref}
         aria-label={unread && !onMe ? `${t(locale, "menu.me")}, ${fill(t(locale, "notif.unread"), { n: unread })}` : t(locale, "menu.me")}

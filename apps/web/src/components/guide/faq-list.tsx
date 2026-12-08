@@ -2,7 +2,6 @@ import { ChevronDownIcon } from "lucide-react";
 import type { FaqItem } from "@/lib/guide-faq";
 import { Highlight } from "./parts";
 
-/** Folding list of questions (native details/summary: no script, works with the keyboard). */
 export function FaqItems({ items, query = "", open = false }: { items: FaqItem[]; query?: string; open?: boolean }) {
   return (
     <div className="flex flex-col gap-2">

@@ -1,4 +1,3 @@
-// F9 word groups: every visible text of the group list, group session, root overview and entry screens. Keys start with "grp.".
 export const groupMessages = {
   vi: {
     "grp.tab.groups": "Nhóm từ",
@@ -58,7 +57,6 @@ export const groupMessages = {
     "grp.help": "Nhóm từ là gì?",
     "grp.help1": "Mỗi nhóm có 6–8 từ cùng một logic (gốc từ, chủ đề, họ từ, collocation, đồng nghĩa). Bạn đọc một đoạn văn, xem từng mục từ có giải thích vì sao ra nghĩa, rồi luyện.",
     "grp.help2": "Xong nhóm, các từ vào Từ của tôi và được ôn lại bằng câu ngữ cảnh theo lịch giãn cách.",
-    // session
     "grp.s.exit": "Từ vựng",
     "grp.s.next": "Tiếp",
     "grp.s.check": "Kiểm tra",
@@ -111,13 +109,11 @@ export const groupMessages = {
     "grp.s.open": "Mở mục từ",
     "grp.s.close": "Đóng",
     "grp.s.again": "Học lại nhóm này",
-    // diagram
     "grp.d.root": "Gốc",
     "grp.d.base": "Từ gốc",
     "grp.d.scale": "Từ nhẹ đến mạnh",
     "grp.d.legendRoot": "Gốc",
     "grp.d.legendAffix": "Tiền tố, hậu tố",
-    // entry card
     "grp.e.core": "★ Cốt lõi",
     "grp.e.recognize": "Nhận ra khi đọc",
     "grp.e.build": "Cấu tạo và vì sao ra nghĩa này",
@@ -140,7 +136,6 @@ export const groupMessages = {
     "grp.e.saved": "Đã lưu",
     "grp.e.seeFull": "Xem mục từ đầy đủ",
     "grp.e.noEntry": "Từ này chưa có mục từ đầy đủ.",
-    // root overview
     "grp.r.title": "Gốc {form}",
     "grp.r.legend": "Chú giải màu",
     "grp.r.table": "{n} từ cùng gốc",

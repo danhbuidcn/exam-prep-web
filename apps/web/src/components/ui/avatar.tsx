@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Round initial of the user's name (or email). Sidebar uses 36px; Account on phones uses `lg` (72px). */
 export function Avatar({ name, email, size = "md" }: { name: string | null; email: string; size?: "md" | "lg" }) {
   return (
     <span

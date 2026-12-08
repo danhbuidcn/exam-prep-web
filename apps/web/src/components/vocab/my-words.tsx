@@ -22,7 +22,6 @@ import type { MyWord, MyWordsList, MyWordsPage, WordGroup, WordKind } from "./ty
 const SOURCES = ["library", "deck", "group", "reading", "listening", "writing", "speaking", "dictation", "manual"] as const;
 const KINDS: WordKind[] = ["word", "collocation", "phrasal"];
 
-/** Splits a translated text around `{w}` and shows the word in bold. */
 export function withBold(text: string, word: string) {
   const [before, after = ""] = text.split("{w}");
   return (
@@ -45,7 +44,6 @@ function nextText(w: MyWord, locale: Locale) {
 
 const matchesSource = (source: string | undefined, s: string) => !source || s === source || (source === "manual" && s === "import");
 
-/** F2 "Từ của tôi" (L4): long-list standard (search, source + kind filters, "Xem thêm 30"), edit meaning, delete, add words. */
 export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWordsList; aiAvailable: boolean; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -163,7 +161,7 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
     { key: "kind", label: tr("list.f.kind"), options: KINDS.map((v) => ({ value: v, label: tr(`vocab.kind.${v}`) })) },
   ];
   const words = more.items;
-  const dateOf = (iso: string) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", timeZone: DEFAULT_TIMEZONE }); // fixed zone: server and browser must print the same text
+  const dateOf = (iso: string) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", timeZone: DEFAULT_TIMEZONE });
 
   return (
     <div className="flex flex-col gap-4">

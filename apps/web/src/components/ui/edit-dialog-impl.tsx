@@ -2,11 +2,6 @@
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 
-/**
- * Centre dialog with a 3-part header: close/cancel left, title centre, optional "Done" right (mockup `.bsheet`).
- * Phone settings edit one value in it; desktop width is 480px.
- * Loaded on first open by EditDialog (edit-dialog.tsx), so base-ui's dialog stays out of the page's first JS.
- */
 export type EditDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;

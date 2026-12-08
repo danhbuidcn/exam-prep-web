@@ -1,4 +1,3 @@
-// AI speaking examiner room (Q38). Keys start with "s4.exam.".
 export const examMessages = {
   vi: {
     "s4.exam.title": "Phòng thi Nói với AI",

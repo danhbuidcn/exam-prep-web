@@ -890,7 +890,6 @@ const dict = {
 export type MessageKey = keyof (typeof dict)["vi"];
 export const isMessageKey = (v: string): v is MessageKey => v in dict.vi;
 
-/** Translate a key; unknown strings (e.g. raw validation text) are returned as-is. */
 export function t(locale: Locale, key: MessageKey | string): string {
   return isMessageKey(key) ? dict[locale][key] : key;
 }

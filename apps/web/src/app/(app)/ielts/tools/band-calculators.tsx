@@ -7,7 +7,6 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** A band the learner typed: 1.0–9.0 in steps of 0.5, or null. */
 function parseBand(text: string): number | null {
   const n = Number(text.replace(",", "."));
   return text.trim() !== "" && n >= 1 && n <= 9 && Number.isInteger(n * 2) ? n : null;

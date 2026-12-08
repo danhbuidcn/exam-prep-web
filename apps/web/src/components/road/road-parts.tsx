@@ -50,12 +50,10 @@ const TONE: Record<string, string> = {
   milestone_check: "k-a",
 };
 
-/** Tone of an item: skill colour (Reading, Listening, Writing, Speaking, pronunciation), `k-a` for checks, else primary. */
 export function itemTone(item: Pick<RoadItem, "kind">): string {
   return TONE[item.kind] ?? "k-p";
 }
 
-/** Segmented ring around the current step: one segment per item, filled = done. */
 export function Ring({ total, done }: { total: number; done: number }) {
   if (!total) return null;
   const circumference = 2 * Math.PI * 46;
@@ -94,7 +92,6 @@ export function ItemRow({ item, suggested, locale }: { item: RoadItem; suggested
   );
 }
 
-/** Content of a step: header, progress, today's goal, items. Shared by the popover (< 1024) and the right column (≥ 1024). */
 export function StepBody({
   step,
   next,
@@ -131,7 +128,6 @@ export function StepBody({
   const suggestedId = isCurrent ? step.items.find((i) => !i.done)?.id : undefined;
   const id = panel ? "rsp-t" : "rsh-t";
   const hasDiagnostic = step.items.some((i) => i.kind === "diagnostic" && !i.done);
-  // The trophy and the check at the end of a retry unit list the 3 conditions of their milestone.
   const checkOf = step.milestone ?? (step.type === "check" ? step.retryOf : null);
   const ms = checkOf ? milestones[checkOf - 1] : null;
   const caption = step.milestone

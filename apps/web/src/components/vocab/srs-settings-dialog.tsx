@@ -13,7 +13,6 @@ type Exercise = SrsSettings["exercises"][number];
 const EXERCISES: Exercise[] = ["flip", "choice", "typing", "sentence"];
 const RECOGNITION_ONLY: Exercise[] = ["flip", "choice"];
 
-/** F3 settings (⚙): mode, items per session, exercises. Each change is saved right away. */
 export function SrsSettingsDialog({ open, onOpenChange, locale }: { open: boolean; onOpenChange: (open: boolean) => void; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [settings, setSettings] = useState<SrsSettingsWithAi | null>(null);

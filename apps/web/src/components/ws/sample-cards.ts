@@ -6,7 +6,6 @@ type Result = {
   rephrase?: { phrase: string; count: number; alternatives: string[] }[];
 };
 
-/** Read-only rewrite cards for the F8 samples (same grouping as the server's rewriteCards). */
 export function sampleCards(skill: "writing" | "speaking", r: Result): CardsView {
   const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ");
   const cards: CardsView["cards"] = [];

@@ -37,7 +37,6 @@ function Axes({ max, W, L, R, y }: { max: number; W: number; L: number; R: numbe
   );
 }
 
-/** Task 1 visual drawn from `writing_prompts.chart` (line, bar, pie, table, mixed bar + line). */
 export function ChartView({ chart }: { chart: Chart }) {
   const c = chart;
   if (c.type === "table") {

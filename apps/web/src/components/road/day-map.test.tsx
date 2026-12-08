@@ -59,7 +59,6 @@ describe("DayMap", () => {
     expect(document.querySelector(".rms-t")!.textContent).toBe("Mốc 1 · Chặng 4/14");
     expect(screen.getByTestId("map-streak").textContent).toBe("6");
     expect(screen.getByTestId("map-today-link").getAttribute("href")).toBe("/ielts/plan/today");
-    // The right column shows the card of the current day and starts the same item the Today screen would.
     expect(screen.getByTestId("map-card").textContent).toContain("Bước 37 · Bài 37");
     expect(screen.getByTestId("map-today-go").getAttribute("href")).toContain("node=d37i2");
     expect(screen.getByTestId("map-today-go").textContent).toBe("Làm tiếp");
@@ -99,7 +98,6 @@ describe("DayMap", () => {
     expect(actions.loadRoadMapUnitAction).toHaveBeenCalledWith(3);
     expect(screen.getByTestId("unit-banner").textContent).toContain("Chặng 3");
     expect(screen.getByTestId("unit-banner").textContent).toContain("đã xong");
-    // The right column still follows the current day while another unit is shown.
     expect(screen.getByTestId("map-card").textContent).toContain("Bước 37");
     fireEvent.click(screen.getByRole("button", { name: "Chặng sau" }));
     expect(actions.loadRoadMapUnitAction).toHaveBeenCalledTimes(1);

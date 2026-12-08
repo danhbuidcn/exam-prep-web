@@ -16,7 +16,6 @@ const cardBox = cn(card, "flex flex-col gap-3 p-5 motion-safe:animate-in motion-
 const heading = "text-xl font-semibold leading-snug [overflow-wrap:anywhere] sm:text-2xl";
 const say = "text-[17px] leading-relaxed";
 
-/** Lesson as small cards: one idea each, a tap question after it, 3-point recap, "explain it back", done. */
 export function LessonCards({ cards, locale, children }: { cards: Card[]; locale: Locale; children?: React.ReactNode }) {
   const tr = (key: string, vars?: Record<string, string | number>) => {
     const text = t(locale, `grammar.cards.${key}`);
@@ -28,7 +27,6 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
   const [picked, setPicked] = useSavedState<Record<number, number>>("picked", {}, (saved): saved is Record<number, number> => typeof saved === "object" && saved !== null && !Array.isArray(saved));
   const [said, setSaid] = useSavedState("said", "", (saved): saved is string => typeof saved === "string");
   const finished = at >= total;
-  // A finished lesson starts over next time.
   useEffect(() => {
     if (finished) clearSaved(scope);
   }, [finished, scope]);

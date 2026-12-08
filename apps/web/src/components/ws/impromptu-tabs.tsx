@@ -2,7 +2,6 @@ import Link from "next/link";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** F7 Impromptu: "Practise | History" tabs under the top bar (mockup s4-write-speak 56). */
 export function ImpromptuTabs({ active, locale }: { active: "practice" | "history"; locale: Locale }) {
   const tabs = [
     ["practice", "/ielts/impromptu", t(locale, "s6.imp.practice")],

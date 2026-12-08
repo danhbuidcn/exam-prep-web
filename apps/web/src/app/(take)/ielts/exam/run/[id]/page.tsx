@@ -21,7 +21,6 @@ export default async function ExamRunPage({ params }: { params: Promise<{ id: st
     return <CachedTaker key={state.openChild.id} attempt={state.openChild} locale={locale} exam={{ parentId: id, number: state.sectionNumber, count: state.sectionCount }} />;
   }
 
-  // Between parts: the clock of the next part only starts when the learner says so.
   const previous = state.children.filter((c) => c.status === "submitted").at(-1)?.skill ?? "listening";
   const next = state.section;
   return (

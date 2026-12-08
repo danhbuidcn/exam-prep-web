@@ -53,7 +53,6 @@ function Why({ plan, locale }: { plan: TodayView; locale: Locale }) {
 const HERO = "relative overflow-hidden rounded-[var(--radius-hero)] border border-primary/30 bg-gradient-to-br from-primary/20 to-card to-70% p-5 shadow-[var(--elev-card)] md:p-6";
 const DOT: Record<string, string> = { done: "bg-success border-success", now: "border-[3px] border-primary bg-card", later: "bg-muted border-input", skipped: "bg-muted border-input opacity-40" };
 
-/** "Hôm nay" (Q11): the day's items, one big button for the next one, the 7 days of the week. */
 export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale }) {
   if (plan.finished) {
     return (
@@ -159,7 +158,6 @@ export function TodayScreen({ plan, locale }: { plan: TodayView; locale: Locale 
   );
 }
 
-/** "Dạng danh sách" (Q11, Q20b): 52 weeks by tier; a week opens its days; later days are locked. */
 export function RoadScreen({ road, locale }: { road: RoadDays; locale: Locale }) {
   const finished = road.current > road.total;
   const summary = finished ? t(locale, "day.roadDone") : fill(t(locale, "day.roadSummary"), { n: road.current, total: road.total, u: road.unit ?? 1, tier: t(locale, `tier.${road.tier}`) });

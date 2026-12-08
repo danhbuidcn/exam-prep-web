@@ -8,7 +8,6 @@ import { toLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-/** F11 Kiểm tra mốc: the 3 conditions, "Làm đề Chế độ thi", grading, and the result (pass → next milestone, miss → retry unit). */
 export default async function MilestonePage({ params }: { params: Promise<{ m: string }> }) {
   const { m } = await params;
   if (!/^[1-4]$/.test(m)) notFound();

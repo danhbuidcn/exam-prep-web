@@ -53,7 +53,6 @@ export function ExamRoom({ plan, locale, exitHref, roadNode = null }: { plan: Ex
       u.rate = 0.95;
       window.speechSynthesis?.speak(u);
     } catch {
-      /* the question is written on the screen anyway */
     }
   }, []);
   useEffect(() => {
@@ -90,7 +89,6 @@ export function ExamRoom({ plan, locale, exitHref, roadNode = null }: { plan: Ex
     [i, qs, finish],
   );
 
-  /** Speech to text once per recording, then one grading call. Every outcome has its own friendly screen. */
   const grade = useCallback(async () => {
     const a = attempt.current;
     if (!a) return;

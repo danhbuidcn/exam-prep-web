@@ -2,17 +2,12 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Top bar of the S4 take screens (Writing, Speaking, Impromptu): `[‹ exit] [title] … [children]` + optional second row.
- * Same look as the S2/S3 take header; kept separate so S4 does not depend on its in-flight changes.
- */
 export function WsHeader({
   exit,
   title,
   children,
   below,
 }: {
-  /** `wide`: the label shows on phones too (the road's "‹ Lộ trình", F11). */
   exit: { label: string; href?: string; onClick?: () => void; wide?: boolean };
   title: string;
   children?: React.ReactNode;
@@ -42,7 +37,6 @@ export function WsHeader({
   );
 }
 
-/** Small pill tabs used inside the header (Task 1 · Task 2, Part 1 · 2 · 3). */
 export function HeaderTabs({ items, label }: { items: { key: string; label: React.ReactNode; active: boolean; disabled?: boolean; onClick?: () => void }[]; label: string }) {
   return (
     <div role="tablist" aria-label={label} className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">

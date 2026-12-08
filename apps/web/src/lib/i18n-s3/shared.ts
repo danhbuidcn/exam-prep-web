@@ -1,4 +1,3 @@
-// Texts shared by S3 screens: the 12 topics and CEFR level labels.
 export const s3SharedMessages = {
   vi: {
     "topic.family": "Gia đình",

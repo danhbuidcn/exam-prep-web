@@ -19,21 +19,21 @@ describe("LessonCards", () => {
     const next = () => screen.getByRole("button", { name: /^(Bắt đầu|Tiếp|Hoàn thành)$/ });
     expect(screen.getByText(`Thẻ 1/${cards.length}`)).toBeTruthy();
     expect(screen.queryByText("Luyện bài này")).toBeNull();
-    fireEvent.click(next()); // teach
+    fireEvent.click(next());
     expect(screen.getByText("Dùng hiện tại đơn cho việc lặp lại.")).toBeTruthy();
-    fireEvent.click(next()); // mistake
+    fireEvent.click(next());
     expect(screen.getByText("Đừng nhầm")).toBeTruthy();
-    fireEvent.click(next()); // check
+    fireEvent.click(next());
     expect((next() as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /I go always\./ }));
     expect(screen.getByRole("status").textContent).toMatch(/Chưa đúng\.|Đúng rồi!/);
     expect(screen.getByRole("status").textContent).toContain("Trạng từ đứng trước động từ thường.");
     expect((next() as HTMLButtonElement).disabled).toBe(false);
-    fireEvent.click(next()); // recap
+    fireEvent.click(next());
     expect(screen.getByText("Nhớ 3 ý")).toBeTruthy();
-    fireEvent.click(next()); // explain
+    fireEvent.click(next());
     expect(screen.getByLabelText(/bài này dạy điều gì/)).toBeTruthy();
-    fireEvent.click(next()); // finish
+    fireEvent.click(next());
     expect(screen.getByText("Xong bài rồi!")).toBeTruthy();
     expect(screen.getByText("Luyện bài này")).toBeTruthy();
   });

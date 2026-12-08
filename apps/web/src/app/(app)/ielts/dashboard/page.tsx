@@ -29,7 +29,6 @@ function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
   if (!header.hasPlacement) {
     out.push({ id: "placement", title: t(locale, "dash.tipPlacementTitle"), body: t(locale, "dash.tipPlacementBody"), action: { label: t(locale, "diag.start"), href: "/ielts/diagnostic" } });
   }
-  // "Complete all 4 skills" (S4) and "Turn on reminders" (F9) come with their screens.
   return out;
 }
 

@@ -7,10 +7,6 @@ import { Input } from "@/components/ui/input";
 import { t, type Locale } from "@/lib/i18n";
 import { changePassword } from "../../(auth)/actions";
 
-/**
- * New password + repeat + "Show password". Desktop shows its own "Save password" button;
- * on phones the dialog's "Done" submits the form by `id` (`hideSubmit`).
- */
 export function PasswordForm({ locale, id, hideSubmit, onSaved }: { locale: Locale; id?: string; hideSubmit?: boolean; onSaved?: () => void }) {
   const [error, setError] = useState<string>();
   const [show, setShow] = useState(false);

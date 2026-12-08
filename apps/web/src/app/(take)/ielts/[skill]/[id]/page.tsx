@@ -19,8 +19,6 @@ export default async function TakeTestPage({
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const parts = (query.parts ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 4);
 
-  // Starting is the same call as resuming: the API returns the unfinished attempt if there is one.
-  // The test body is not fetched here: the browser keeps it (see CachedTaker), so only the attempt is on the critical path.
   const [attempt, profile] = await Promise.all([
     startIeltsAttempt({
       testId: id,

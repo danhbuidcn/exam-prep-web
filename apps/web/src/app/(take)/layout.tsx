@@ -3,7 +3,6 @@ import { getProfile } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
-/** Full-screen layout for taking a test: no menu, no distractions. */
 export default async function TakeLayout({ children }: { children: React.ReactNode }) {
   await requireUser();
   const { theme } = await getProfile();

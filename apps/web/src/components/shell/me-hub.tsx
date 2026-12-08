@@ -9,8 +9,6 @@ import { cn } from "@/lib/utils";
 import { useNotificationRead } from "./notifications";
 import { AccountMenuLinks, ME_ROW, UserIdentity } from "./sidebar-footer";
 
-/** "Tôi" (Q35b, Q39e look): one narrow left-aligned column: who I am, then one list of rows (overview, statistics, notifications, account, settings, guide, sign out). */
-/** `band`: self-reported band from the survey; null shows "No band yet · take the survey" (as in the mockup). */
 export function MeHub({ name, email, locale, notifications, band = null }: { name: string | null; email: string; locale: Locale; notifications: NotificationItem[]; band?: number | null }) {
   const { unread } = useNotificationRead(notifications);
   const row = cn(ME_ROW, "text-foreground hover:bg-muted");

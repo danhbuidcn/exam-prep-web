@@ -8,7 +8,6 @@ import { regeneratePlanAction } from "@/app/(app)/ielts/plan/actions";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** "Update my plan" (F6): rebuild the rest of this week now, without waiting for Monday. */
 export function UpdatePlanButton({ locale, redirectTo, className }: { locale: Locale; redirectTo?: string; className?: string }) {
   const [pending, start] = useTransition();
   const router = useRouter();

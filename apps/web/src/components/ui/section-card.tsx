@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Card with an icon chip and a title (mockup `.card` + `.chead`). Used by Settings, Account and other form pages. */
 export function SectionCard({ icon: Icon, title, children, className }: { icon: LucideIcon; title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]", className)}>
@@ -16,7 +15,6 @@ export function SectionCard({ icon: Icon, title, children, className }: { icon: 
   );
 }
 
-/** One line in a SectionCard: label (+ hint) left, control right; `block` puts the control under the label (mockup `.row`). */
 export function SettingRow({
   label,
   hint,
@@ -46,7 +44,6 @@ export function SettingRow({
   );
 }
 
-/** Page title as in the mockup; on screens below 1024px the sub-head shows the name, so the h1 stays for screen readers only. */
 export function PageTitle({ children }: { children: React.ReactNode }) {
   return <h1 className="text-2xl font-semibold max-lg:sr-only">{children}</h1>;
 }

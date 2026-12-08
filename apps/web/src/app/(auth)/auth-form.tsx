@@ -26,7 +26,6 @@ export function AuthForm({
   withPassword?: boolean;
   withConsents?: boolean;
   next?: string;
-  /** Show "Continue with Google" (the Supabase project has the provider on). */
   google?: boolean;
   links: { href: string; label: MessageKey }[];
   locale?: Locale;

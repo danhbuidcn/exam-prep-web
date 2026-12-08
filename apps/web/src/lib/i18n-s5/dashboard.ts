@@ -1,4 +1,3 @@
-// Texts of today's goal ring, notifications (F9) and the statistics blocks added with code-sync-dashboard.
 export const dashboardMessages = {
   vi: {
     "goal.label": "Mục tiêu hôm nay: {x}/{y} XP",

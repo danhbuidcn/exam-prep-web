@@ -7,7 +7,6 @@ import { guideSections } from "@/lib/guide-content";
 import { t, type Locale } from "@/lib/i18n";
 import { GUIDE_ICONS } from "./parts";
 
-/** Contents of the guide: fixed on the left from lg, a folding list on top below that. */
 export function GuideNav({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const entries = [

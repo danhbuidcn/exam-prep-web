@@ -8,7 +8,6 @@ import { Session } from "./session";
 
 type Search = { kind?: string; ids?: string; from?: string; node?: string };
 
-/** F3 study / review session: the server builds the steps once, the browser runs the queue. */
 export default async function VocabReviewPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;
   const locale = toLocale((await getProfile()).locale);
@@ -17,7 +16,6 @@ export default async function VocabReviewPage({ searchParams }: { searchParams: 
   const roadNode = roadNodeOf(query);
   let nextGroup: string | null = null;
   try {
-    // F9: "learn new" = the next word group (saved words picked by ids still use the old session).
     if (kind === "new" && !ids.length) nextGroup = (await callApi<{ slug: string | null }>("GET", "/ielts/vocab/next-group")).slug;
   } catch (error) {
     unstable_rethrow(error);

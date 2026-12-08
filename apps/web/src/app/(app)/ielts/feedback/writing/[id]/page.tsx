@@ -30,7 +30,6 @@ function Essay({ text, locale }: { text: string; locale: Locale }) {
   );
 }
 
-/** F3: Writing result of one sitting (`?task=` picks the task of a whole test; `?tab=` opens a criterion). */
 export default async function WritingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ task?: string; tab?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;

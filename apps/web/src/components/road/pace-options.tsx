@@ -5,12 +5,11 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { dmy } from "./pace-card";
 
-export type PaceOption = { pace: 12 | 9 | 6; /** Shown under the name: study hours and expected finish. */ detail?: { hours: number; finishOn: string } };
+export type PaceOption = { pace: 12 | 9 | 6; detail?: { hours: number; finishOn: string } };
 
-/** The three paces as radio cards: used by the "Tốc độ học" screen and the onboarding survey. */
-export function PaceOptions({ options, value, onChange, locale }: { options: PaceOption[]; value: number; onChange: (pace: 12 | 9 | 6) => void; locale: Locale }) {
+export function PaceOptions({ options, value, onChange, locale, className }: { options: PaceOption[]; value: number; onChange: (pace: 12 | 9 | 6) => void; locale: Locale; className?: string }) {
   return (
-    <div role="radiogroup" aria-label={t(locale, "pace.label")} className="flex flex-col gap-2.5" data-testid="pace-options">
+    <div role="radiogroup" aria-label={t(locale, "pace.label")} className={cn("flex flex-col gap-2.5", className)} data-testid="pace-options">
       {options.map(({ pace, detail }) => {
         const on = value === pace;
         return (

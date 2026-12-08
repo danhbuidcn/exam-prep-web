@@ -7,7 +7,6 @@ import { EditDialog } from "./edit-dialog";
 
 export type Option = [value: string, label: string];
 
-/** Options with a ✓ on the chosen one (mockup `.plist` + `.po`). Arrow keys move, Escape calls `onEscape`. */
 export function OptionList({
   id,
   options,
@@ -66,7 +65,6 @@ export function OptionList({
   );
 }
 
-/** Drop-down select drawn by us (mockup `.pick` + `.plist.drop`), so it looks the same in every browser and theme. */
 export function Picker({
   value,
   options,
@@ -155,7 +153,6 @@ export function Picker({
   );
 }
 
-/** Same options in a centre dialog (phone settings). Picking closes the dialog. */
 export function PickerDialog({
   open,
   onOpenChange,

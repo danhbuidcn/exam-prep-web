@@ -5,7 +5,6 @@ import { useState } from "react";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Part 3 question types: pick one → its suggested answer frame + a link to practise it. */
 export function P3Frames({ items, locale }: { items: { key: string; href: string | null }[]; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [sel, setSel] = useState<string | null>(null);

@@ -3,7 +3,6 @@
 import { useCallback, useEffect } from "react";
 import { useSavedState } from "./saved-state";
 
-/** Where the learner is in a multi-step flow. `max` = furthest step reached; steps up to it stay reviewable. */
 export type StepNavState = { index: number; max: number };
 type Action = { type: "next" | "back" } | { type: "goTo"; index: number };
 
@@ -20,10 +19,6 @@ export function stepNavReducer(total: number, state: StepNavState, action: Actio
   }
 }
 
-/**
- * Shared history for step-by-step flows: forward, back (button, Alt+←), jump to a reached step.
- * Inside a `SavedScope` the place is kept across a reload; `ready` turns true once it is restored.
- */
 export function useStepNav(total: number, initial = 0) {
   const [state, setState, ready] = useSavedState<StepNavState>("nav", { index: initial, max: initial }, (saved): saved is StepNavState => {
     const s = saved as Partial<StepNavState> | undefined;

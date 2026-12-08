@@ -3,7 +3,6 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import type { OverviewWithAi } from "./group-types";
 
-/** Tab "Ôn tập": how many words are due (Recognition · Production), the 7-day schedule and the review button. */
 export function ReviewTab({ overview, locale }: { overview: OverviewWithAi; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const max = Math.max(1, ...overview.upcoming);

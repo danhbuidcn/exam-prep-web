@@ -12,7 +12,6 @@ import type { Today } from "./types";
 
 const iconButton = "flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground max-md:size-11";
 
-/** "Hôm nay" strip: one main button (review due cards, or learn new words when nothing is due), ⚙ and (?). */
 export function TodayStrip({ today, locale }: { today: Today; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [dialog, setDialog] = useState<"settings" | "help" | null>(null);

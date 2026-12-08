@@ -6,7 +6,6 @@ import { toLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-/** "Hôm nay" (Q11, shortcut of the road map since Q20b): today's items and one button for the next one. */
 export default async function TodayPage() {
   const [profile, plan] = await Promise.all([getProfile(), settle(callApi<TodayView>("GET", "/ielts/road/today"))]);
   const locale = toLocale(profile.locale);

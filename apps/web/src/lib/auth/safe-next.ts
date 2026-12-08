@@ -1,4 +1,3 @@
-/** Only same-site paths: blocks open redirects like `//evil.com` or `/\evil.com` (browsers read `\` as `/`). */
 export function safeNext(next: string | null | undefined): string {
   if (!next) return "/";
   let decoded: string;

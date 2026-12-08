@@ -16,7 +16,6 @@ import { PaceChip } from "./pace-card";
 import { Ring } from "./road-parts";
 import { revealOnOpen } from "./helpers";
 
-/** Left offset (px) of each node, repeating: the path winds around the middle. */
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
 
 const subscribeWide = (cb: () => void) => {
@@ -24,7 +23,6 @@ const subscribeWide = (cb: () => void) => {
   query.addEventListener("change", cb);
   return () => query.removeEventListener("change", cb);
 };
-/** True from 1024px: the day card lives in the right column instead of under the node. */
 const useWide = () => useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
 
 function readJustOnce(): DayJust | null {
@@ -38,7 +36,6 @@ function readJustOnce(): DayJust | null {
   }
 }
 
-/** "Lộ trình" (Q20b, F11): the road as a map of 3D buttons, one per day, one unit at a time; "Hôm nay" is a shortcut beside it. */
 export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayView; locale: Locale }) {
   const wide = useWide();
   const [unitNo, setUnitNo] = useState(map.unit);
@@ -53,7 +50,6 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
   const sideRef = useRef<HTMLElement>(null);
   const scrolled = useRef(false);
 
-  // A new server snapshot (after finishing an item) replaces what was cached for the current unit; other units are fetched again when opened.
   useEffect(() => {
     setCache({ [map.unit]: map.days });
   }, [map]);
@@ -63,7 +59,6 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     if (top) rootRef.current?.style.setProperty("--rtop-h", `${top.offsetHeight}px`);
   });
 
-  // Right column: sticky under the top bar; when taller than the window its bottom sticks instead, so it scrolls with the page (no inner scrollbar).
   useEffect(() => {
     const side = sideRef.current;
     const root = rootRef.current;
@@ -86,7 +81,6 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
   const unit = map.units[unitNo - 1];
   const curDay = cache[map.currentUnit]?.find((d) => d.day === map.current) ?? null;
 
-  // Open on the current day.
   useEffect(() => {
     if (scrolled.current) return;
     const target = rootRef.current?.querySelector<HTMLElement>(".road-un.lit");
@@ -123,7 +117,6 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     return () => document.removeEventListener("keydown", onKey);
   }, [selected, wide]);
 
-  // Back from a take screen: a toast says what happened, the node of that day pops.
   useEffect(() => {
     const info = readJustOnce();
     if (!info) return;
@@ -133,7 +126,6 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     if (info.allDone) toast(fill(t(locale, "map.toastDay"), { d: info.day }), { description: fill(t(locale, "map.toastDayBody"), { n: map.current }) });
     else if (day && item) toast(fill(t(locale, "map.toastItem"), { item: item.title }), { description: fill(t(locale, "map.toastItemBody"), { d: info.day, x: day.done, y: day.items.length }) });
     setTimeout(() => setJust(null), 2600);
-    // Runs once per visit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

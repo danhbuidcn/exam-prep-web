@@ -11,7 +11,6 @@ import { DeleteAccount } from "./delete-account";
 import { PasswordForm } from "./password-form";
 import { PasswordRow } from "./password-row";
 
-/** Account: cards from 768px up, grouped list with dialogs on phones (mockup `accountPage`). */
 export default async function AccountPage() {
   const [user, profile] = await Promise.all([requireUser(), getProfile()]);
   const locale = toLocale(profile.locale);
@@ -24,7 +23,7 @@ export default async function AccountPage() {
     </Button>
   );
   return (
-    <div className="flex max-w-[880px] flex-col gap-4 md:gap-5">
+    <div className="flex max-w-[880px] flex-col gap-4 md:gap-5 xl:max-w-[1280px]">
       <PageTitle>{tr("account")}</PageTitle>
 
       <div className="flex flex-col gap-2 md:hidden">
@@ -49,7 +48,7 @@ export default async function AccountPage() {
         </ListGroup>
       </div>
 
-      <div className="flex flex-col gap-5 max-md:hidden">
+      <div className="flex flex-col gap-5 max-md:hidden xl:grid xl:grid-cols-2 xl:items-start">
         <SectionCard icon={LockIcon} title={tr("emailAndPassword")}>
           <SettingRow label={tr("email")}>
             <span className="tabular-nums">{email}</span>

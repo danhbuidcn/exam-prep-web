@@ -4,7 +4,6 @@ import { explainLangOf, getLocale } from "@/components/grammar/server";
 import { callApi } from "@/lib/api";
 import { t } from "@/lib/i18n";
 
-/** "Luyện các câu này": every open mistake, answers sent with fromMistakes. */
 export default async function GrammarMistakesPracticePage() {
   const [locale, { items }] = await Promise.all([getLocale(), callApi<{ items: Mistake[] }>("GET", "/ielts/grammar/mistakes")]);
   return (

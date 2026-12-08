@@ -26,7 +26,7 @@ export function PaceForm({ choices, locale, from }: { choices: PaceChoices; loca
       } else toast.error(t(locale, "pace.saveError"));
     });
   return (
-    <div className="flex max-w-[880px] flex-col gap-4" data-testid="pace-page">
+    <div className="flex max-w-[880px] flex-col gap-4 xl:max-w-[1200px]" data-testid="pace-page">
       <Link href={back.href} className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-semibold text-primary">
         <ChevronLeft className="size-4" aria-hidden />
         {back.label}
@@ -35,9 +35,9 @@ export function PaceForm({ choices, locale, from }: { choices: PaceChoices; loca
         <h1 className="text-2xl font-semibold">{t(locale, "pace.title")}</h1>
         <p className="text-sm text-muted-foreground">{t(locale, "pace.sub")}</p>
       </header>
-      <PaceOptions locale={locale} value={pace} onChange={setPace} options={choices.choices.map((c) => ({ pace: c.pace, detail: { hours: c.hours, finishOn: c.finishOn } }))} />
+      <PaceOptions className="xl:grid xl:grid-cols-3" locale={locale} value={pace} onChange={setPace} options={choices.choices.map((c) => ({ pace: c.pace, detail: { hours: c.hours, finishOn: c.finishOn } }))} />
       <p className="text-sm text-muted-foreground">{t(locale, "pace.rule")}</p>
-      <button type="button" onClick={save} disabled={pending} className={cn(btnPrimary, "h-14 w-full text-base")} data-testid="pace-save">
+      <button type="button" onClick={save} disabled={pending} className={cn(btnPrimary, "h-14 w-full text-base xl:ml-auto xl:w-80")} data-testid="pace-save">
         {fill(t(locale, "pace.save"), { n: pace })}
       </button>
     </div>

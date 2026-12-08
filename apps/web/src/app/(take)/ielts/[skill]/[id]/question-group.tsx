@@ -12,7 +12,6 @@ type Props = {
   answers: Record<string, AttemptAnswer>;
   onAnswer: (questionId: string, value: string | string[]) => void;
   onFlag: (questionId: string) => void;
-  /** Question ids already checked (only when the learner chose "check as I go"). */
   checked: Set<string>;
   onCheck: (questionId: string) => void;
 };

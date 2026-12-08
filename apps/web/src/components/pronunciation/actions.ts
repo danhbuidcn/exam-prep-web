@@ -19,25 +19,21 @@ async function attempt<T>(run: () => Promise<T>): Promise<Outcome<T>> {
   }
 }
 
-/** Starts a run of a step: the items without their answers. */
 export async function startPronAction(code: string): Promise<Outcome<{ id: string; items: PronLearnerItem[] }>> {
   if (!STEP.test(code)) return { ok: false };
   return attempt(() => callApi("POST", `/ielts/pronunciation/steps/${code}/attempts`));
 }
 
-/** Grades one answer on the server. */
 export async function answerPronAction(id: string, index: number, value: PronAnswer): Promise<Outcome<PronCheck>> {
   if (!UUID.test(id)) return { ok: false };
   return attempt(() => callApi("POST", `/ielts/pronunciation/attempts/${id}/answer`, { index, value }));
 }
 
-/** Grades a recording (form: audio, index, durationMs). */
 export async function sayPronAction(id: string, form: FormData): Promise<Outcome<PronSayCheck>> {
   if (!UUID.test(id)) return { ok: false };
   return attempt(() => callApiForm(`/ielts/pronunciation/attempts/${id}/say`, form));
 }
 
-/** Ends a run: percent, progress, mistake log. */
 export async function finishPronAction(id: string): Promise<Outcome<PronResult>> {
   if (!UUID.test(id)) return { ok: false };
   const out = await attempt(() => callApi<PronResult>("POST", `/ielts/pronunciation/attempts/${id}/finish`));

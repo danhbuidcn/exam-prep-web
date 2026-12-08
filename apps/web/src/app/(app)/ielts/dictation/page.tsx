@@ -9,7 +9,6 @@ import { frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/co
 
 const PAGE_SIZE = 12;
 
-/** F7 list (L9): search, level + topic filters, 12 lessons per page (docs/specs/design/lists.md). */
 export default async function DictationListPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
   const [result, profile] = await Promise.all([

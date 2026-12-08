@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-/** Three panels side by side; `tone` picks the skill colour. Pages not listed go to Reading · Writing. */
 const GROUPS = [
   { key: "ls", tone: "l" },
   { key: "w", tone: "w" },
@@ -20,7 +19,6 @@ const GROUP_OF: Record<string, (typeof GROUPS)[number]["key"]> = {
   "mock-tests": "r", "error-log": "r", lessons: "r",
 };
 
-/** "Luyện tập": extra practice outside today's step. One panel per skill group, one row per page with a short description. */
 export default async function PracticePage() {
   const locale = toLocale((await getProfile()).locale);
   const items = practiceFor("ielts");

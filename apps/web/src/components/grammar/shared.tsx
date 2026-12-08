@@ -3,7 +3,6 @@ import { ChevronLeft } from "lucide-react";
 import type { grammarCheckResult, grammarLesson, grammarMistakes, grammarOverview, grammarTopic, publicExercise, startGrammarCheck, GrammarAnswerResult } from "@exam-prep/core";
 import { cn } from "@/lib/utils";
 
-// API shapes (type-only imports from core: no drift between API and UI).
 export type Overview = Awaited<ReturnType<typeof grammarOverview>>;
 export type OverviewTier = Overview["tiers"][number];
 export type TopicPage = Awaited<ReturnType<typeof grammarTopic>>;
@@ -18,11 +17,9 @@ export type Lang = "vi" | "en";
 
 export const EXERCISE_TYPES: ExerciseType[] = ["recognition", "fill", "correct", "transform"];
 
-/** Link path of a lesson (mixed sets use topic "sets" and the set id). */
 export const lessonHref = (topicSlug: string | null, lessonSlug: string, kind: string, lessonId: string) =>
   kind === "set" || !topicSlug ? `/ielts/grammar/sets/${lessonId}` : `/ielts/grammar/${topicSlug}/${lessonSlug}`;
 
-/** "B. works" for A–D, "Câu đã đúng" for the already-correct marker, else the text. */
 export function answerText(exercise: Pick<Exercise, "type" | "options">, value: string, alreadyCorrectLabel: string): string {
   if (value === "__ok__") return alreadyCorrectLabel;
   if (exercise.type === "recognition" && exercise.options) {

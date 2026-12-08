@@ -26,7 +26,6 @@ export const btnPrimary = cn(btn, "bg-primary text-primary-foreground hover:bg-p
 export const btnOutline = cn(btn, "border bg-card hover:bg-muted");
 export const chip = "inline-flex w-fit items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium";
 
-/** Text and soft background of each skill (design-system skill tokens). */
 export const SKILL_TONE: Record<SkillCode, { text: string; bg: string; dot: string }> = {
   r: { text: "text-skill-r", bg: "bg-skill-r/15", dot: "bg-skill-r" },
   l: { text: "text-skill-l", bg: "bg-skill-l/15", dot: "bg-skill-l" },
@@ -62,13 +61,11 @@ const KIND_ICON: Record<PlanKind, LucideIcon> = {
 
 export const kindIcon = (kind: PlanKind) => KIND_ICON[kind] ?? BookOpen;
 
-/** Name of a task: the picked test when there is one, else the kind. */
 export function taskTitle(locale: Locale, item: Pick<PlanItemView, "kind" | "skill" | "contentTitle">): string {
   const kind = fill(t(locale, `kind.${item.kind}`), { skill: item.skill ? t(locale, `skill.${item.skill}`) : "" });
   return item.contentTitle ? `${kind} · ${item.contentTitle}` : kind;
 }
 
-/** Where "Start" goes for a task. */
 export function taskHref(item: Pick<PlanItemView, "kind" | "skill" | "contentRef" | "contentParts">): string {
   switch (item.kind) {
     case "vocab_review":
@@ -99,10 +96,8 @@ export function taskHref(item: Pick<PlanItemView, "kind" | "skill" | "contentRef
   }
 }
 
-/** Band with one decimal (5 → "5.0"). */
 export const band = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(1));
 
-/** Progress ring (design system: SVG 48–96, stroke 6, value in the middle). */
 export function Ring({ value, size = 56, label, done, labelClassName }: { value: number; size?: number; label: string; done?: boolean; labelClassName?: string }) {
   const r = (size - 6) / 2;
   const c = 2 * Math.PI * r;
@@ -128,7 +123,6 @@ export function Ring({ value, size = 56, label, done, labelClassName }: { value:
   );
 }
 
-/** Shown in place of a block whose data failed to load; the other blocks still render. */
 export function BlockError({ locale, href }: { locale: Locale; href: string }) {
   return (
     <div className={cn(card, "flex flex-wrap items-center justify-between gap-3 p-4")} role="alert">
@@ -140,7 +134,6 @@ export function BlockError({ locale, href }: { locale: Locale; href: string }) {
   );
 }
 
-/** Bar towards a target (0–100). */
 export function Bar({ value, className }: { value: number; className?: string }) {
   return (
     <span className="block h-1.5 w-full overflow-hidden rounded-full bg-muted">
@@ -149,12 +142,10 @@ export function Bar({ value, className }: { value: number; className?: string })
   );
 }
 
-/** Settled value, or null when the call failed (the block then shows BlockError). */
 export async function settle<T>(promise: Promise<T>): Promise<T | null> {
   try {
     return await promise;
   } catch (e) {
-    // Redirects (expired session) must still propagate.
     unstable_rethrow(e);
     console.error(e);
     return null;

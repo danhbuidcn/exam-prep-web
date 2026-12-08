@@ -7,19 +7,16 @@ import type { EditDialogProps } from "./edit-dialog-impl";
 
 const Impl = dynamic(() => import("./edit-dialog-impl").then((m) => m.EditDialogImpl), { ssr: false });
 
-/** Centre dialog (see edit-dialog-impl.tsx). Its code loads the first time `open` is true; later it stays mounted so it can animate out. */
 export function EditDialog(props: EditDialogProps) {
   const [used, setUsed] = useState(props.open);
   if (props.open && !used) setUsed(true);
   return used ? <Impl {...props} /> : null;
 }
 
-/** Button row at the bottom of a dialog (mockup `.s2dact`): right-aligned, wraps on narrow screens. */
 export function DialogActions({ children }: { children: React.ReactNode }) {
   return <div className="mt-4 flex flex-wrap justify-end gap-2">{children}</div>;
 }
 
-/** Yes/no question: message + "keep" button + confirm button (`danger` = red outline, else primary). */
 export function ConfirmDialog({
   open,
   onOpenChange,
@@ -37,7 +34,6 @@ export function ConfirmDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  /** Bold first line of the message (optional). */
   heading?: string;
   body?: React.ReactNode;
   closeLabel: string;

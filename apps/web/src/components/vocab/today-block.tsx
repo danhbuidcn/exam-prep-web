@@ -14,10 +14,6 @@ import { SrsSettingsDialog } from "./srs-settings-dialog";
 const iconButton = "flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground max-md:size-11";
 const mainButton = "inline-flex h-[52px] w-full items-center justify-center rounded-2xl bg-primary px-6 text-base font-bold text-primary-foreground shadow-card transition-[transform,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-pop)] hover:-translate-y-px hover:bg-primary/90 hover:shadow-lift active:translate-y-px motion-reduce:transition-none";
 
-/**
- * "Hôm nay" block: review the due words (only when some are due or it was done today), then learn the next group.
- * Only the current task has the main button. "Nothing due" is not a task, so it is not listed or counted.
- */
 export function TodayBlock({ list, overview, locale }: { list: GroupList; overview: VocabOverview; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [dialog, setDialog] = useState<"settings" | "help" | null>(null);

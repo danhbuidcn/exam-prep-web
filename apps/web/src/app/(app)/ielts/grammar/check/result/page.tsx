@@ -15,7 +15,6 @@ export default async function GrammarCheckResultPage({ searchParams }: { searchP
   const query = await searchParams;
   const { id } = query;
   const roadNode = roadNodeOf(query);
-  // Opened without a finished check (old link, typed URL): start one instead of a 404.
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) redirect("/ielts/grammar/check");
   const [locale, r] = await Promise.all([getLocale(), getOr404<CheckResult>(`/ielts/grammar/check/${id}`)]);
   const tr = (key: string) => t(locale, key);

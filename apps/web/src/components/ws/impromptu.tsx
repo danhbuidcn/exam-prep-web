@@ -27,7 +27,6 @@ const CATS: Record<number, string[]> = {
   3: ["random", "daily_life", "people", "travel_places", "work_money", "tech_media", "study"],
 };
 
-/** Impromptu settings live on this device only (not in the database). */
 export function useImpSettings(): [ImpSettings, (patch: Partial<ImpSettings>) => void] {
   const [s, setS] = useState<ImpSettings>(DEFAULTS);
   useEffect(() => {
@@ -35,7 +34,6 @@ export function useImpSettings(): [ImpSettings, (patch: Partial<ImpSettings>) =>
       const raw = localStorage.getItem(KEY);
       if (raw) setS({ ...DEFAULTS, ...JSON.parse(raw) });
     } catch {
-      /* defaults */
     }
   }, []);
   const update = (patch: Partial<ImpSettings>) =>
@@ -44,7 +42,6 @@ export function useImpSettings(): [ImpSettings, (patch: Partial<ImpSettings>) =>
       try {
         localStorage.setItem(KEY, JSON.stringify(next));
       } catch {
-        /* still applies for this visit */
       }
       return next;
     });
@@ -91,11 +88,9 @@ function beep() {
     osc.start();
     osc.stop(ctx.currentTime + 0.25);
   } catch {
-    /* no sound */
   }
 }
 
-/** F7 ready screen: pick part + category, spin ~1 s, then start or spin again. */
 export function ImpromptuHome({ locale, openSettings, recent = [] }: { locale: Locale; openSettings?: boolean; recent?: ImpromptuHistory }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -216,7 +211,6 @@ export function ImpromptuHome({ locale, openSettings, recent = [] }: { locale: L
   );
 }
 
-/** F7 run: the Speaking recorder with the Impromptu hints panel and device settings. */
 export function ImpromptuRun({ data, locale }: { data: SpeakingTaking; locale: Locale }) {
   const [settings, update] = useImpSettings();
   return (

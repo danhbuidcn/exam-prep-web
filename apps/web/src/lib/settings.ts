@@ -1,6 +1,5 @@
 import { makeProfileUpdateSchema, validationMessages, type Profile, type ProfileUpdate, type ValidationCode } from "@exam-prep/shared";
 
-/** The fields of the Settings form, as the strings the inputs hold. */
 export type SettingsDraft = {
   target_overall: string;
   target_l: string;
@@ -53,7 +52,6 @@ export function toPatch(d: SettingsDraft): ProfileUpdate {
     exam_date: orNull(d.exam_date),
     toeic_target: num(d.toeic_target),
     toeic_exam_date: orNull(d.toeic_exam_date),
-    // An empty box becomes NaN here and fails the range rule.
     minutes_per_day: d.minutes_per_day.trim() === "" ? NaN : Number(d.minutes_per_day),
     days_per_week: d.days_per_week.trim() === "" ? NaN : Number(d.days_per_week),
     timezone: d.timezone,
@@ -70,7 +68,6 @@ const FALLBACK: Partial<Record<SettingsField, ValidationCode>> = {
   toeic_exam_date: "errExamDatePast",
 };
 
-/** Same rules on the client (to show errors under the boxes) and on the server (before saving). */
 export function validateSettings(d: SettingsDraft, today: string): SettingsErrors {
   const res = makeProfileUpdateSchema(today).safeParse(toPatch(d));
   const errors: SettingsErrors = {};

@@ -13,7 +13,6 @@ import { VerbTable } from "./verb-table";
 
 type Filter = "all" | VerbPattern;
 
-/** "Động từ bất quy tắc": the table by pattern (search, listen, ✓ known) and a typing practice on the verbs shown. */
 export function VerbsPage({ locale, userId }: { locale: Locale; userId: string }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const [mode, setMode] = useState<"table" | "quiz">("table");

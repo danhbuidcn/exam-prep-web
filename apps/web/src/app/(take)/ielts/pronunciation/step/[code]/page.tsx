@@ -8,10 +8,6 @@ import { toLocale } from "@/lib/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 
-/**
- * F8 lesson: rule cards → exercises → result. `next` = the learner's current step (the road's "Phát âm: bước tiếp theo"
- * item links here with `?from=road&node=…`). A locked step leads back to the path.
- */
 export default async function PronStepPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<{ from?: string; node?: string }> }) {
   const [{ code }, query] = await Promise.all([params, searchParams]);
   const roadNode = roadNodeOf(query);

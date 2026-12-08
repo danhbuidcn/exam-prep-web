@@ -8,10 +8,6 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/**
- * F1 scope box: whole test (counts toward band) or single tasks / parts (practice).
- * Closing goes back to the list (drops `pick` from the URL).
- */
 export function ScopeDialog({
   kind,
   testId,

@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-/** F2 intro: what the placement check is, then start it (the run screen is full screen). */
 export default async function PlacementIntroPage() {
   const locale = toLocale((await getProfile()).locale);
   return (

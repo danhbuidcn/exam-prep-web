@@ -23,10 +23,6 @@ export type Done = { ok: boolean; answer: string; answers: string[]; alreadyCorr
 type Feedback = { kind: "typo" } | { kind: "final"; result: AnswerResult };
 const LETTERS = "ABCD";
 
-/**
- * Practice screen (F4) and "mistakes" mode (F6): one question at a time, Kiểm tra (Enter),
- * typo → one retry, result panel, then a summary x/N with the answer review.
- */
 export function PracticeRunner({
   locale, explainLang, mode, title, exitHref, items, prior, nextHref, roadNode = null,
 }: {
@@ -36,10 +32,8 @@ export function PracticeRunner({
   title: string;
   exitHref: string;
   items: PracticeItem[];
-  /** Answers saved earlier (lesson mode): exercise id → "+answer" / "-answer". */
   prior: Record<string, string>;
   nextHref: string | null;
-  /** Opened from the learning road (`?from=road&node=…`): the summary saves the item and leads back to the road. */
   roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
@@ -54,7 +48,6 @@ export function PracticeRunner({
     return out;
   });
   const firstOpen = items.findIndex(({ exercise }) => !(exercise.id in prior));
-  // Steps 0..N-1 are the questions, step N is the summary; every answered question can be viewed again (read-only).
   const nav = useStepNav(N + 1, firstOpen < 0 ? N : firstOpen);
   const { index } = nav;
   const [value, setValue] = useState("");
@@ -108,7 +101,6 @@ export function PracticeRunner({
     [item, e, busy, final, value, feedback, mode, retry],
   );
 
-  // The retry is checked here against the answers the first check returned (the score keeps the first answer).
   const checkAgain = useCallback((alreadyCorrect = false) => {
     const r = feedback?.kind === "final" ? feedback.result : null;
     if (!e || !r || (!alreadyCorrect && !value.trim())) return;
@@ -116,7 +108,6 @@ export function PracticeRunner({
   }, [e, feedback, value, retry]);
   const tryAgain = () => { retry.again(); setValue(""); setTimeout(() => inputRef.current?.focus()); };
   const { next } = nav;
-  // A new step starts clean: typed text, typo hint and error belong to the question you just left.
   useEffect(() => {
     setFeedback(null);
     setValue("");

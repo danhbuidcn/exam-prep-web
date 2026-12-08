@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 
 const outlineButton = "inline-flex h-9 shrink-0 items-center justify-center rounded-xl border bg-card px-3 text-sm font-medium hover:bg-muted max-md:h-11";
 
-/** Grid of list cards: 1 column on phones, as many 260px columns as fit from 768 up (`dense`: 200px, 2 columns on phones). */
 export function ListGrid({ children, dense, className }: { children: React.ReactNode; dense?: boolean; className?: string }) {
   return (
     <div
@@ -15,12 +14,10 @@ export function ListGrid({ children, dense, className }: { children: React.React
   );
 }
 
-/** Rows of a list (one per line). */
 export function ListRows({ children }: { children: React.ReactNode }) {
   return <ul className="flex flex-col gap-2" data-testid="list-rows">{children}</ul>;
 }
 
-/** Card of the long-list mockup (`.ls-card`): kicker + optional chip, title, subtitle, meta line and an outline button. */
 export function ListCard({
   kick, chip, chipTone = "success", title, sub, meta = [], href, action, highlight, disabled, progress,
 }: {
@@ -33,9 +30,7 @@ export function ListCard({
   href: string;
   action?: string;
   highlight?: boolean;
-  /** Not openable (no link, no button, dimmed). */
   disabled?: boolean;
-  /** Share done, 0–1: a thin bar above the meta line. */
   progress?: number;
 }) {
   const tones = { success: "bg-success/12 text-success", primary: "bg-primary/10 text-primary-text", muted: "bg-muted text-muted-foreground" };
@@ -67,12 +62,10 @@ const tagTones = {
 
 export type ListTagTone = keyof typeof tagTones;
 
-/** Small pill at the right of a row (level, topic, status). */
 export function ListTag({ children, tone = "muted" }: { children: React.ReactNode; tone?: ListTagTone }) {
   return <span className={cn("inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium", tagTones[tone])}>{children}</span>;
 }
 
-/** Row of the long-list mockup (`.ls-row`): title + subtitle on the left, tags and an optional control on the right. */
 export function ListRow({ title, sub, href, tags, right }: { title: React.ReactNode; sub?: React.ReactNode; href?: string; tags?: React.ReactNode; right?: React.ReactNode }) {
   return (
     <li className="flex min-w-0 items-center justify-between gap-3 rounded-[20px] border bg-card px-4 py-3 max-md:flex-col max-md:items-start max-md:gap-2" data-testid="list-row">

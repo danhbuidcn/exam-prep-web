@@ -1,8 +1,6 @@
 import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 
-// Small renderer for lesson text (no dependency): "## " sections, "### " sub-headings, tables, "- " lists,
-// one paragraph per line, inline **bold**, *italic*, `code`. "✗ … → ✓ …" lines get red/green parts.
 
 type Block =
   | { kind: "h3"; text: string }
@@ -58,7 +56,6 @@ export function parseLesson(md: string): MdSection[] {
   return sections.filter((s) => s.title || s.blocks.length);
 }
 
-/** Inline **bold**, *italic*, `code`. */
 export function Inline({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g).filter(Boolean);
   return (
@@ -73,7 +70,6 @@ export function Inline({ text }: { text: string }) {
   );
 }
 
-/** "✗ wrong → ✓ right" with colours; other text through Inline. */
 function Line({ text }: { text: string }) {
   const m = /^(.*?)✗\s*(.*?)\s*→\s*✓\s*(.*)$/.exec(text);
   if (!m) return <Inline text={text} />;

@@ -37,7 +37,6 @@ export function IssueRow({ issue, n, locale, showGrammar, extra }: { issue: { qu
   );
 }
 
-/** Marks every issue quote of a sentence with a numbered highlight. */
 export function marked(sentence: string, issues: { quote: string }[], numberOf: (i: { quote: string }) => number) {
   const parts: React.ReactNode[] = [];
   let rest = sentence;
@@ -64,7 +63,6 @@ export function marked(sentence: string, issues: { quote: string }[], numberOf: 
   return parts;
 }
 
-/** F3 "Phản hồi chi tiết": criterion tabs, 5 views of the text on the left, criterion feedback and mistakes on the right. */
 export function WritingDetail({ task, locale, initialTab }: { task: Task; locale: Locale; initialTab?: string }) {
   const tr = (key: string) => t(locale, key);
   const r = task.feedback!.result;

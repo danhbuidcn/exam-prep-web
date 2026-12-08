@@ -1,4 +1,3 @@
-// Texts of the learning road (F11). Merged into `planMessages`.
 export const roadMessages = {
   vi: {
     "road.title": "Lộ trình",
@@ -196,7 +195,6 @@ export const roadMessages = {
     "road.topic.innovation": "Đổi mới",
     "road.topic.mixed-review": "Tổng ôn",
 
-    // Kiểm tra mốc + Chặng Ôn luyện
     "road.stepMilestone": "Kiểm tra mốc {m}",
     "road.stepRetry": "Ôn luyện · Bước {n}",
     "road.stepRecheck": "Kiểm tra lại mốc {m}",
@@ -227,7 +225,6 @@ export const roadMessages = {
     "road.msFailCard": "Đã chèn Chặng Ôn luyện",
     "road.msFailBody": "10 bước dồn vào {list} · bước cuối kiểm tra lại Mốc {m}",
 
-    // Trang Kiểm tra mốc /ielts/plan/milestone/[m]
     "ms.titlePass": "Đạt Mốc {m}",
     "ms.titleFail": "Chưa đạt Mốc {m}",
     "ms.titleCheck": "Kiểm tra mốc {m}",

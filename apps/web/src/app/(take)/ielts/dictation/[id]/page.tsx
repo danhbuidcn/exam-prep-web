@@ -4,7 +4,6 @@ import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { DictationRunner, type DictationLesson } from "@/components/dictation/runner";
 
-/** F7 full-screen lesson. `?mode=full|blanks`. Resumes the open run of that mode; a new run starts on the first check. */
 export default async function DictationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ mode?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;

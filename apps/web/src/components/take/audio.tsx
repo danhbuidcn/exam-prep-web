@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 export const AUDIO_RATES = [0.5, 0.75, 1, 1.25];
 const RATE_KEY = "audio:rate";
 
-/** The speaking speed the learner picked last (browser only); 1 when nothing is stored. */
 export function storedRate(): number {
   try {
     const rate = Number(localStorage.getItem(RATE_KEY));
@@ -19,7 +18,6 @@ export function storedRate(): number {
   }
 }
 
-/** Speaking speed shared by every listening exercise: remembered across steps, lessons and visits. */
 export function useAudioRate() {
   const [rate, setRate] = useState(1);
   useEffect(() => setRate(storedRate()), []);
@@ -32,7 +30,6 @@ export function useAudioRate() {
   return [rate, update] as const;
 }
 
-/** Calls `replay` when Ctrl is pressed and released alone (any other key in between cancels it). Typing is not touched. */
 export function useCtrlReplay(replay: () => void, enabled = true) {
   const replayRef = useRef(replay);
   replayRef.current = replay;
@@ -61,7 +58,6 @@ export function useCtrlReplay(replay: () => void, enabled = true) {
   }, [enabled]);
 }
 
-/** Speaking speed buttons (0.5× … 1.25×). */
 export function SpeedPicker({ locale, rate, onChange }: { locale: Locale; rate: number; onChange: (rate: number) => void }) {
   return (
     <div role="group" aria-label={t(locale, "audio.speed")} className="flex gap-1">
@@ -80,12 +76,10 @@ export function SpeedPicker({ locale, rate, onChange }: { locale: Locale; rate: 
   );
 }
 
-/** One "Listen" row for exercises that play a sound: Listen button, speed, Ctrl hint. `onPlay` gets the chosen speed. */
 export function AudioBar({ locale, onPlay, label, className }: { locale: Locale; onPlay: (rate: number) => void; label?: string; className?: string }) {
   const [rate, setRate] = useAudioRate();
   const root = useRef<HTMLDivElement>(null);
   const play = useCallback(() => onPlay(rate), [onPlay, rate]);
-  // Steps that were already visited stay mounted but hidden: only the visible bar answers Ctrl.
   useCtrlReplay(() => {
     if (!root.current?.closest("[hidden]")) play();
   });

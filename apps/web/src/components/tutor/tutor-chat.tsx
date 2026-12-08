@@ -14,7 +14,6 @@ import { useTutorChat } from "./use-tutor-chat";
 
 const SUGGESTIONS = ["s6.tutor.sug1", "s6.tutor.sug2", "s6.tutor.sug3", "s6.tutor.sug4", "s6.tutor.sug5"];
 const MAX_CHARS = 2000;
-/** 5 lines of 24px text + 2 × 11px padding + 2 × 1px border: the box grows to here, then scrolls. */
 const INPUT_MAX_HEIGHT = 144;
 const AUTO_READ_KEY = "s6.tutor.autoread";
 const WIDE_KEY = "s6.tutor.wide";
@@ -22,18 +21,15 @@ const WIDE_KEY = "s6.tutor.wide";
 export type TutorChatProps = {
   locale: Locale;
   program: "ielts" | "toeic";
-  /** Keeps one learner's conversation apart from another's on the same device. */
   userId: string;
   name: string | null;
   targetBand: string | null;
   daysLeft: number | null;
-  /** Given: the side-panel look (full height, these buttons instead of the width toggle). */
   panelActions?: React.ReactNode;
 };
 
-/** Remembers an on/off switch; if storage is blocked it still works until the page closes. */
 function saveFlag(key: string, on: boolean) {
-  try { localStorage.setItem(key, on ? "1" : "0"); } catch { /* not saved */ }
+  try { localStorage.setItem(key, on ? "1" : "0"); } catch { }
 }
 
 export function TutorChat({ locale, program, userId, name, targetBand, daysLeft, panelActions }: TutorChatProps) {
@@ -55,18 +51,16 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   const lastMessage = messages[messages.length - 1];
   const waiting = busy && lastMessage?.role === "model" && lastMessage.text === "";
 
-  // Follow the newest text unless the learner scrolled up to read.
   useEffect(() => {
     const el = scroller.current;
     if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
-  // One line to start with; grows with the text to INPUT_MAX_HEIGHT and shows a scrollbar only past that.
   useEffect(() => {
     const el = input.current;
     if (!el) return;
     el.style.height = "auto";
-    const wanted = el.scrollHeight + (el.offsetHeight - el.clientHeight); // scrollHeight leaves out the border
+    const wanted = el.scrollHeight + (el.offsetHeight - el.clientHeight);
     el.style.height = `${Math.min(wanted, INPUT_MAX_HEIGHT)}px`;
     el.style.overflowY = wanted > INPUT_MAX_HEIGHT ? "auto" : "hidden";
   }, [draft]);
@@ -76,7 +70,6 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
       setAutoRead(localStorage.getItem(AUTO_READ_KEY) === "1");
       setWide(localStorage.getItem(WIDE_KEY) === "1");
     } catch {
-      // Storage blocked: the switch just starts off.
     }
   }, []);
   const toggleWide = () => { setWide(!wide); saveFlag(WIDE_KEY, !wide); };
@@ -86,7 +79,6 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
     saveFlag(AUTO_READ_KEY, next);
     if (!next) window.speechSynthesis?.cancel();
   };
-  // Read a finished answer aloud (not one that was stopped or came from storage).
   const wasBusy = useRef(false);
   useEffect(() => {
     if (wasBusy.current && !busy && autoRead && lastMessage?.role === "model" && !lastMessage.stopped && lastMessage.text) {

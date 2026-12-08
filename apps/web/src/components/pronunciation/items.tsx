@@ -7,14 +7,11 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** What the learner has picked so far for one item. */
 export type Draft = { sel: string | number | null; multi: number[]; place: (string | null)[]; pick: number | null; typed: string };
 export const blankDraft = (item: PronLearnerItem): Draft => ({ sel: null, multi: [], place: (item.words ?? []).map(() => null), pick: null, typed: "" });
 
-/** The server's answer to a check: the full item (answers included) and how it went. */
 export type Checked = {
   correct: boolean;
-  /** False when the recording could not be scored (no speech-to-text server): no feedback, no penalty. */
   counted: boolean;
   item: PronItem;
   audioUrl: string | null;
@@ -31,7 +28,6 @@ export function isReady(item: PronLearnerItem, draft: Draft): boolean {
   return draft.sel != null;
 }
 
-/** The draft in the shape the API grades. */
 export function answerOf(item: PronLearnerItem, draft: Draft): PronAnswer {
   if (item.type === "group") return draft.multi;
   if (item.type === "sort") return draft.place.map((p) => p ?? "");
@@ -41,7 +37,6 @@ export function answerOf(item: PronLearnerItem, draft: Draft): PronAnswer {
 
 const slash = (ipa: string) => (ipa.startsWith("/") ? ipa : `/${ipa}/`);
 
-/** The right answer as one line ("3 âm /θruː/", "o·u·g·h = /uː/"). `draft` narrows a sort item to the words placed wrong. */
 export function answerText(locale: Locale, item: PronItem, draft?: Draft): string {
   switch (item.type) {
     case "count":
@@ -101,7 +96,6 @@ type StageProps = {
   onPickFirst: () => void;
 };
 
-/** The task area of one item: word, letters, sentence, options, bins. The recording controls of `say` live in the lesson. */
 export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSubmit, onPickFirst }: StageProps) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const full = checked?.item ?? null;
@@ -375,7 +369,6 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
   }
 }
 
-/** Instruction above the task. */
 export function promptOf(locale: Locale, item: PronLearnerItem): string {
   switch (item.type) {
     case "group":

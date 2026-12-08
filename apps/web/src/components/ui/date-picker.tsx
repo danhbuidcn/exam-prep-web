@@ -6,15 +6,10 @@ import { cn } from "@/lib/utils";
 import { t, type Locale } from "@/lib/i18n";
 
 const isoOf = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
-/** yyyy-mm-dd → dd/mm/yyyy. */
 export const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
 type View = { y: number; m: number; mode: "days" | "months" };
 
-/**
- * Date box + calendar drawn by us (mockup `.datebtn` + `.calpop`). Value is always yyyy-mm-dd or "". Days before `min` are disabled.
- * `full`: box takes the full width and the calendar opens in the page flow (inside a dialog).
- */
 export function DatePicker({
   value,
   onChange,

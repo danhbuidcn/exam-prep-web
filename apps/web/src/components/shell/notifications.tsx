@@ -9,7 +9,6 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Today's reminders are marked read on this device (mockup F9); stored notes also on the server. */
 const STORE = "notif-read";
 const EVENT = "notif-read";
 const KEEP = 200;
@@ -23,7 +22,6 @@ function readStore(): string[] {
   }
 }
 
-/** Unread state of a list, shared by every place that shows it (avatar badge, popover, page). */
 export function useNotificationRead(items: NotificationItem[]) {
   const [read, setRead] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
@@ -43,7 +41,6 @@ export function useNotificationRead(items: NotificationItem[]) {
     try {
       localStorage.setItem(STORE, JSON.stringify([...new Set([...readStore(), ...fresh])].slice(-KEEP)));
     } catch {
-      // Private mode: the badge comes back on reload, nothing else breaks.
     }
     window.dispatchEvent(new Event(EVENT));
     if (items.some((i) => i.stored && i.unread)) void markNotificationsReadAction();
@@ -82,7 +79,6 @@ function whenText(locale: Locale, item: NotificationItem): string {
   return `${d}/${m}/${y}`;
 }
 
-/** Red count on the avatar / menu item; nothing when all is read. */
 export function UnreadBadge({ n, className }: { n: number; className?: string }) {
   if (!n) return null;
   return (

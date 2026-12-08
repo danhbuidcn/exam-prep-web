@@ -13,7 +13,6 @@ import { GUIDE_ICONS, Highlight } from "./parts";
 
 const QUICK_START: GuideSectionId[] = ["start", "today", "road", "vocab", "skills"];
 
-/** Guide home: big search box, quick start, topic cards and popular questions. Search runs here in the browser over every article and question. */
 export function GuideHome({ locale }: { locale: Locale }) {
   const [query, setQuery] = useState("");
   const sections = guideSections(locale);
@@ -93,7 +92,6 @@ export function GuideHome({ locale }: { locale: Locale }) {
           <section aria-labelledby="guide-topics" className="flex flex-col gap-3">
             <h2 id="guide-topics" className="text-lg font-semibold">{t(locale, "guideTopics")}</h2>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {/* Quick-start sections are already listed above; repeating them made the page look duplicated. */}
               {sections.filter((section) => !QUICK_START.includes(section.id)).map((section) => {
                 const Icon = GUIDE_ICONS[section.id];
                 return (

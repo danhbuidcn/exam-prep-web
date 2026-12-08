@@ -26,7 +26,6 @@ const fmtDate = (iso: string, locale: Locale) => new Date(iso).toLocaleDateStrin
 const FEEDBACK_PAGE = 10;
 const WS_MISTAKES_PAGE = 10;
 
-/** F8 list (L15): newest first, search the title, filter Writing / Speaking, 10 per page; samples when nothing is graded yet. */
 export async function FeedbackListView({ locale, query }: { locale: Locale; query: SearchParams }) {
   const tr = (key: string) => t(locale, key);
   const data = await callApi<FeedbackList>("GET", listApiPath("/ielts/feedback", query, ["skill"]));
@@ -87,7 +86,6 @@ export async function FeedbackListView({ locale, query }: { locale: Locale; quer
   );
 }
 
-/** Error log tab "Viết & Nói": repeated mistake types, most frequent first (L15: search the type, filter Writing / Speaking, 10 per page). */
 export async function WsMistakesView({ locale, query }: { locale: Locale; query: SearchParams }) {
   const tr = (key: string) => t(locale, key);
   const data = await callApi<WsMistakes>("GET", listApiPath("/ielts/feedback/mistakes", query, ["skill"]));

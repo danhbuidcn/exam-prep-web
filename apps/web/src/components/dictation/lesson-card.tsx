@@ -9,7 +9,6 @@ import { t, type Locale } from "@/lib/i18n";
 
 export type DictationMode = "full" | "blanks";
 
-/** One row of GET /ielts/dictation. */
 export type DictationListItem = {
   id: string;
   title: string;
@@ -26,7 +25,6 @@ export const lessonTitle = (it: { title: string; titleVi: string | null }, local
 
 const duration = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-/** Lesson card: name, level, size, progress, last score, mode choice and Start / Continue. */
 export function LessonCard({ item, locale }: { item: DictationListItem; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [mode, setMode] = useState<DictationMode>(item.open?.mode ?? "full");

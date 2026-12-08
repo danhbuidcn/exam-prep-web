@@ -1,12 +1,10 @@
 "use client";
 
-// "Thêm" kind of the long-list standard: the server renders the first batch from the URL; "Xem thêm N" fetches the next batch by offset.
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 
-/** Items shown so far. Server data that arrives (new search or filter) starts again from its first batch. */
 export function useLoadMore<T>(initial: readonly T[], fetchMore: (offset: number) => Promise<T[]>) {
   const [items, setItems] = useState<T[]>([...initial]);
   const [pending, setPending] = useState(false);

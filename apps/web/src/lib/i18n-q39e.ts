@@ -1,4 +1,3 @@
-// Q39e texts: practice groups, shared empty/error states, "Sắp tới" on Today. Keys start with "practice.", "state.", "day.upcoming", "retry." or "iv." (irregular verbs).
 export const q39eMessages = {
   vi: {
     "grammar.tierSummary": "{t} chủ điểm · {x}/{n} bài",

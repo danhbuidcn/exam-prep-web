@@ -33,7 +33,6 @@ function writeLocal(attemptId: string, task: number, text: string) {
   try {
     localStorage.setItem(localKey(attemptId, task), JSON.stringify({ text, at: Date.now() }));
   } catch {
-    /* storage full or blocked: the server copy still saves */
   }
 }
 const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIMEZONE });
@@ -63,7 +62,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
   textsRef.current = texts;
   const submittedRef = useRef(false);
 
-  // A newer copy on this device (saved while offline) wins over the server copy.
   useEffect(() => {
     const restored: Record<number, string> = {};
     for (const x of data.tasks) {
@@ -86,7 +84,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
       for (const k of tasks) {
         const sent = textsRef.current[k] ?? "";
         const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, { task: k, text: sent, elapsedSeconds: elapsedRef.current });
-        // Typing during the request keeps the task dirty, so the next save still sends it.
         if ((textsRef.current[k] ?? "") === sent) dirty.current.delete(k);
         at = res.savedAt;
       }
@@ -96,7 +93,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
     }
   }, [attemptId]);
 
-  // Retry while offline.
   useEffect(() => {
     if (save.state !== "offline") return;
     const id = setInterval(() => void flush(), 10_000);
@@ -116,7 +112,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
         try {
           localStorage.removeItem(localKey(attemptId, x.task));
         } catch {
-          /* ignore */
         }
       }
       if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
@@ -129,7 +124,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, data.tasks, router, roadNode]);
 
-  // Clock: whole test → submits itself at 0; practice → keeps counting below zero.
   useEffect(() => {
     const id = setInterval(() => setElapsed((e) => e + 1), 1000);
     return () => clearInterval(id);
@@ -173,7 +167,6 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
   const low = remaining <= 300;
   const over = remaining < 0;
 
-  // Drag to resize the two columns (desktop).
   const dragging = useRef(false);
   useEffect(() => {
     const move = (e: PointerEvent) => {

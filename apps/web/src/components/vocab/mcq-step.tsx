@@ -29,7 +29,6 @@ export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: strin
   );
 }
 
-/** A choice question: a wrong first pick gets one retry before the answer shows; the result (`onResult`) keeps the first pick. Kept across reloads. */
 export function McqStep({ id, title, mcq, locale, onResult, onNext }: { id: string; title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
   const [picked, setPicked] = useSavedState<number | null>(`pick:${id}`, null, (saved): saved is number => Number.isInteger(saved));
   const [second, setSecond] = useSavedState<number | null>(`pick2:${id}`, null, (saved): saved is number => Number.isInteger(saved));

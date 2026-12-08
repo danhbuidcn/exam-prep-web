@@ -5,7 +5,6 @@ import { TutorChat } from "@/components/tutor/tutor-chat";
 import { t, toLocale } from "@/lib/i18n";
 import { todayInTimezone } from "@exam-prep/shared";
 
-/** F4 tutor page. The TOEIC route re-exports it; the tutor teaches IELTS either way (scope of this sprint). */
 export default async function TutorPage() {
   const [user, profile] = await Promise.all([requireUser(), getProfile()]);
   const locale = toLocale(profile.locale);

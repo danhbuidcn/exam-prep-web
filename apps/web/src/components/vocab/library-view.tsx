@@ -17,12 +17,10 @@ import { WordCard } from "./parts";
 import { libraryQuery, type LibraryFilter } from "./query";
 import type { LibraryItem } from "./types";
 
-// The dropdown (base-ui menu, ~30 KB gzip) loads at the first tap on "⋯" and opens as soon as it is there.
 const LibraryMenu = dynamic(() => import("./library-menu").then((m) => m.LibraryMenu), { ssr: false });
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const PAGE = 30;
 
-/** F1 library (L3): long-list standard (search, level + topic filters, "Xem thêm 30"), "⋯" menu (Học 10 · Ngẫu nhiên 10). */
 export function LibraryView({
   locale,
   filter,

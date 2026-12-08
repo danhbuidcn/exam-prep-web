@@ -11,7 +11,6 @@ export const dynamic = "force-dynamic";
 
 const SHOWN_WEEKS = 8;
 
-/** Journey curve from "Now" to the target with one dot per milestone (a journey, not a prediction). */
 function JourneyCurve({ view, locale }: { view: PlanView; locale: Locale }) {
   const W = 320;
   const H = 120;
@@ -66,7 +65,6 @@ export default async function PlanReadyPage() {
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {road
             ? road.weeks.slice(0, SHOWN_WEEKS).map((w) => (
-                // What each week of the road actually teaches: its unit and first lesson.
                 <li key={w.week} className="rounded-2xl border p-3 text-xs">
                   <p className="text-sm font-semibold">{fill(t(locale, "plan.weekCard"), { n: w.week })}</p>
                   <p className="text-muted-foreground">{fill(t(locale, "road.unitRow"), { n: w.unit, topic: locale === "vi" ? w.topicVi : w.topic })}</p>
@@ -89,7 +87,6 @@ export default async function PlanReadyPage() {
         </ol>
         {daily.length > 0 && <p className="text-sm text-muted-foreground">{fill(t(locale, "ready.daily"), { list: daily.join(" · ") })}</p>}
       </section>
-      {/* Phone: the main action full width on top, "Skip" under it; wider screens: one row, right-aligned. */}
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Link href="/ielts/plan" className={cn(btnOutline, "justify-center")}>
           {t(locale, "ready.skip")}

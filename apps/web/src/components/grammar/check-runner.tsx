@@ -14,7 +14,6 @@ import { btnOutline, btnPrimary, card, type CheckState } from "./shared";
 
 const LETTERS = "ABCD";
 
-/** Gap check (F5): tier strip, one A–D question per lesson, "Tôi không biết", tier done → continue or stop. No right/wrong shown. */
 export function CheckRunner({ locale, initial, clearRestart, roadNode = null }: { locale: Locale; initial: CheckState; clearRestart: boolean; roadNode?: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -24,10 +23,8 @@ export function CheckRunner({ locale, initial, clearRestart, roadNode = null }: 
   const [error, setError] = useState(false);
   const resultHref = withRoadNode(`/ielts/grammar/check/result?id=${state.id}`, roadNode);
 
-  // The result page opens after the last answer: have it ready.
   useEffect(() => router.prefetch(resultHref), [router, resultHref]);
 
-  // Reloading must not restart again.
   useEffect(() => {
     if (clearRestart) router.replace(withRoadNode("/ielts/grammar/check/run", roadNode));
   }, [clearRestart, roadNode, router]);

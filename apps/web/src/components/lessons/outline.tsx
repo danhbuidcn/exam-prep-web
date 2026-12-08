@@ -2,7 +2,6 @@ import { Check, Lock } from "lucide-react";
 import type { Lesson } from "@exam-prep/core/src/s6/lessons/types";
 import { cn } from "@/lib/utils";
 
-/** "Dàn bài": goals and the parts with done / current / locked marks. `part` = current section index (or sections.length when finished). */
 export function Outline({ lesson, part, tr }: { lesson: Lesson; part: number; tr: (key: string) => string }) {
   return (
     <div className="space-y-5 p-4">

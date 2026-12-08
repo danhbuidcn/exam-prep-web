@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ChevronRightIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Phone settings group: small caps label + rounded card of rows (mockup `.glabel` + `.lcard`). */
 export function ListGroup({ label, children, className }: { label?: string; children: React.ReactNode; className?: string }) {
   return (
     <div className="flex flex-col gap-2">
@@ -12,10 +11,6 @@ export function ListGroup({ label, children, className }: { label?: string; chil
   );
 }
 
-/**
- * One phone settings row (mockup `.lrow`): icon chip, label (+ hint), value on the right and a chevron.
- * Renders a button with `onClick`, a link with `href`, else a plain row. `right` replaces value + chevron.
- */
 export function ListRow({
   icon: Icon,
   label,

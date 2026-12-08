@@ -17,7 +17,6 @@ import type { RoadMilestoneJust } from "./road-view";
 const SKILLS: SkillCode[] = ["l", "r", "w", "s"];
 const SETTINGS_HREF = "/settings";
 
-/** What the 3 condition rows show: the graded check, or the values right now before grading. */
 type Shown = { overall: number; target: number; bands: Record<SkillCode, number>; words: number; wordsNeeded: number; lowSkills: SkillCode[]; wordsMissing: number };
 
 export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale: Locale }) {
@@ -27,7 +26,6 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
   const [failed, setFailed] = useState(false);
   const number = (n: number) => n.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB");
 
-  // Graded and not open again: show the stored result. Ready (or never graded): the conditions now.
   const graded = view.last && view.state !== "ready" ? view.last : null;
   const shown: Shown = graded ?? { ...view.live, wordsMissing: view.live.wordsMissing };
   const floor = shown.target - 0.5;
@@ -51,7 +49,6 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
       try {
         sessionStorage.setItem(ROAD_MILESTONE_KEY, JSON.stringify(note));
       } catch {
-        // No storage: the road just shows no card.
       }
       router.refresh();
     });

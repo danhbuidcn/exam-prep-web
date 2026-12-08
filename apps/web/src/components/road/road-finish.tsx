@@ -15,10 +15,6 @@ import type { RoadJust } from "./road-view";
 
 
 
-/**
- * Shown on the result of a take screen opened from the road (`?from=road&node=…`): saves the item as done,
- * says where the learner stands ("Bước N · x/y mục", step done, goal of the day) and leads back to the road.
- */
 export function RoadFinish(props: { node: string; locale: Locale; title: string; className?: string }) {
   return isDayNode(props.node) ? <DayFinish node={props.node} locale={props.locale} /> : <UnitFinish {...props} />;
 }
@@ -47,7 +43,6 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
       try {
         sessionStorage.setItem(ROAD_JUST_KEY, JSON.stringify(info));
       } catch {
-        // No storage: the road just shows no toast.
       }
     });
   };
@@ -56,7 +51,6 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
     if (started.current) return;
     started.current = true;
     save();
-    // Saves once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

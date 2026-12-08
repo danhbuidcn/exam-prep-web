@@ -24,12 +24,10 @@ import { ReplayPicker } from "./replay-picker";
 import { usePlayerSettings, useSentencePlayer, type GapSetting, type ReplaySetting } from "./use-sentence-player";
 import { KbdHint } from "@/components/ui/kbd-hint";
 
-/** GET /ielts/dictation/:id (shape of core `getDictation`). */
 export type DictationLesson = {
   id: string;
   title: string;
   titleVi: string | null;
-  /** C1: no text before a check; `shown` is null for the words the learner types (boxes). */
   sentences: { audioUrl: string | null; boxes: number; pieces: { lead: string; trail: string; word: number; length: number; shown: string | null }[] }[];
   attempt: { id: string; index: number; results: unknown[] } | null;
   nextId: string | null;
@@ -45,10 +43,8 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   const router = useRouter();
   const title = lessonTitle(lesson, locale);
   const total = lesson.sentences.length;
-  // No run yet → it is created on the first check, so page re-renders never start or drop a run.
   const attemptId = useRef<string | null>(attempt?.id ?? null);
   const [index, setIndex] = useState(Math.min(Math.max(0, attempt?.index ?? 0), total - 1));
-  // Sentences finished in this visit keep their answers and result, so "Back" shows them again (read-only).
   const snapshots = useRef<Record<number, { values: string[]; graded: CheckResult | null; revealed: string | null }>>({});
   const [values, setValues] = useState<string[]>([]);
   const [graded, setGraded] = useState<CheckResult | null>(null);
@@ -64,7 +60,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const sentence = lesson.sentences[index];
-  // Box k = the k-th hidden word, in reading order (same order as the server's `expected`).
   const boxOf = useMemo(() => {
     const map = new Map<number, number>();
     for (const piece of sentence.pieces) if (piece.word >= 0 && piece.shown === null) map.set(piece.word, map.size);
@@ -89,7 +84,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     return attemptId.current;
   };
 
-  // Leaving the tab keeps the place (the server also moves it forward on every check).
   useEffect(() => {
     if (summary) return;
     const onHide = () => {
@@ -99,7 +93,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     return () => document.removeEventListener("visibilitychange", onHide);
   }, [savePosition, summary]);
 
-  // Alt+K = play/stop; Ctrl pressed and released alone = replay; Enter outside a box or button = check.
   const checkRef = useRef<() => void>(() => undefined);
   useEffect(() => {
     if (summary) return;
@@ -191,7 +184,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     go(index + 1);
   };
 
-  // A new sentence plays by itself (the click on "Next" allows browser audio).
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
@@ -202,7 +194,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
-  // The server gives the letter and counts the hint (each one takes 15% of the sentence's XP).
   const hint = () => {
     if (graded || pending) return;
     let k = lastBox.current;
@@ -224,7 +215,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     });
   };
 
-  // Audio cannot play: the server sends the text and that sentence scores no XP.
   const reveal = () => {
     if (revealed !== null) return setRevealed(null);
     run(async () => {
@@ -237,7 +227,6 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     });
   };
 
-  // The new run starts on the first check.
   const redo = () => {
     attemptId.current = null;
     setSummary(null);

@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils";
 
 type Permission = "default" | "denied" | "granted" | "unsupported";
 
-/** Browser notification permission; null until mounted (no `Notification` on the server). */
 function usePermission(): [Permission | null, (p: Permission) => void] {
   const [perm, setPerm] = useState<Permission | null>(null);
   useEffect(() => setPerm(typeof Notification === "undefined" ? "unsupported" : Notification.permission), []);
@@ -78,7 +77,6 @@ const PAGE = 20;
 export function NotificationsScreen({ items, locale }: { items: NotificationItem[] | null; locale: Locale }) {
   const list = useMemo(() => items ?? [], [items]);
   const { isUnread, unread, markAll } = useNotificationRead(list);
-  // L18: search over the shown text, "unread only" filter, 20 at a time. State in the URL; read state is on the device, so it is filtered here.
   const params = useSearchParams();
   const q = (params.get("q") ?? "").slice(0, 60);
   const onlyUnread = params.get("unread") === "1";

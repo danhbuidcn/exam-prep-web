@@ -4,7 +4,6 @@ import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-/** "⋯" menu of the library toolbar: study 10 words, or 10 random ones. Mounted by the first tap, so it starts open. */
 export function LibraryMenu({ label, learn10, random10, disabled, onStudy }: { label: string; learn10: string; random10: string; disabled: boolean; onStudy: (random: boolean) => void }) {
   return (
     <DropdownMenu defaultOpen>

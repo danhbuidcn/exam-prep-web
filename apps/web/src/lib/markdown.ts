@@ -1,5 +1,3 @@
-// Small Markdown subset for tutor answers: paragraphs, "> quotes", "-"/"*" and "1." lists, "#" headings; inline **bold**, *italic*, `code`.
-
 export type Inline = { kind: "text" | "bold" | "italic" | "code"; text: string };
 export type Block =
   | { kind: "p"; inline: Inline[] }

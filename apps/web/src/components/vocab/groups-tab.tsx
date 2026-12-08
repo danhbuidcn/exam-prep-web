@@ -1,4 +1,3 @@
-// Tab "Nhóm từ": the long-list standard (docs/specs/design/lists.md, L1 groups and L2 roots): search, filters, 12 cards per page.
 import Link from "next/link";
 import type { ListResult } from "@exam-prep/shared";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
@@ -68,7 +67,6 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
 export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const { result } = view;
-  // Roots have their own tab, so the type filter of the groups list has no "root" choice and no number for it.
   const { type: typeCounts, ...otherFacets } = result.facets;
   const facets = view.mode === "groups" ? { ...otherFacets, type: Object.fromEntries(Object.entries(typeCounts ?? {}).filter(([key]) => key !== "root")) } : otherFacets;
   return (
@@ -91,7 +89,6 @@ export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }
   );
 }
 
-/** Right column (≥ 1280px): review schedule, progress, my words. */
 export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const max = Math.max(1, ...overview.upcoming);

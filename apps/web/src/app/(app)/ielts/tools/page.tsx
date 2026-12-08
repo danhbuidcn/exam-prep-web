@@ -19,7 +19,6 @@ const SPEAKING: Tool[] = [
   { href: "/ielts/samples?skill=s", icon: Volume2, title: "s6.tools.sSamples", body: "s6.tools.sSamplesBody", tag: "sample" },
 ];
 
-/** F6 hub: band calculators, then Writing and Speaking tools (grading runs through the S4 flows). */
 export default async function ToolsPage() {
   const locale = toLocale((await getProfile()).locale);
   const tr = (key: string) => t(locale, key);

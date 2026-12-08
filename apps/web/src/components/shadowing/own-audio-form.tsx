@@ -15,7 +15,6 @@ const MAX_SECONDS = 600;
 const TYPES = ["audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/wav", "audio/x-wav", "audio/webm", "audio/ogg"];
 const BUCKET = "shadowing-user-audio";
 
-/** Length of an audio file in seconds, read by the browser. */
 function audioSeconds(file: File): Promise<number> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -30,7 +29,6 @@ function audioSeconds(file: File): Promise<number> {
   });
 }
 
-/** Q28: add your own audio. The file goes straight to Storage (too big for a server action), then the lesson is saved with its transcript. */
 export function OwnAudioForm({ locale }: { locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -112,7 +110,6 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
   );
 }
 
-/** Two taps to delete: the first asks, the second deletes. */
 export function DeleteOwnButton({ id, name, locale }: { id: string; name: string; locale: Locale }) {
   const router = useRouter();
   const [sure, setSure] = useState(false);

@@ -8,13 +8,12 @@ import { t, type Locale } from "@/lib/i18n";
 const key = (slug: string) => `guide-helpful:${slug}`;
 const noop = () => () => {};
 
-/** "Was this page helpful?": the answer stays on this device only (local storage), nothing is sent. */
 export function Helpful({ slug, locale }: { slug: string; locale: Locale }) {
   const saved = useSyncExternalStore(noop, () => localStorage.getItem(key(slug)), () => "");
   const [vote, setVote] = useState<string | null>(null);
   const answer = vote ?? saved;
   const choose = (value: "yes" | "no") => {
-    try { localStorage.setItem(key(slug), value); } catch { /* private mode: the thanks still shows */ }
+    try { localStorage.setItem(key(slug), value); } catch { }
     setVote(value);
   };
   return (

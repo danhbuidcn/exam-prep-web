@@ -6,7 +6,6 @@ import { PaceForm } from "./pace-form";
 
 export const dynamic = "force-dynamic";
 
-/** "Tốc độ học" (Q35): finish the road in 12, 9 or 6 months; it only sets the daily target. */
 export default async function PacePage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   const { from } = await searchParams;
   const [profile, choices] = await Promise.all([getProfile(), settle(callApi<PaceChoices>("GET", "/ielts/road/pace"))]);

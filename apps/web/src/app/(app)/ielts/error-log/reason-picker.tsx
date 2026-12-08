@@ -6,7 +6,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { setReasonAction } from "../actions";
 
-/** "Change" opens a row of reason chips under the reason, inside the card (mockup `.s2chg`). */
 export function ReasonPicker({ attemptId, questionId, current, auto, locale }: { attemptId: string; questionId: string; current: ErrorReason; auto: boolean; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [open, setOpen] = useState(false);

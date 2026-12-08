@@ -6,7 +6,6 @@ import { toLocale } from "@/lib/i18n";
 
 type Lesson = ShadowLessonDetail & { prev: string | null; next: string | null };
 
-/** F2: full-screen shadowing player. `?kind=&level=` keep the library filters for the way back. */
 export default async function ShadowingPlayerPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ kind?: string; level?: string }> }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   if (!/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/.test(id)) notFound();

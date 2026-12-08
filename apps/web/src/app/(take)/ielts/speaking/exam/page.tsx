@@ -4,7 +4,6 @@ import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { ROAD_HREF, roadNodeOf } from "@/components/road/road-node";
 
-/** `/ielts/speaking/exam?mode=quick|full[&testId]`: the AI examiner room (Q38). The quick round is what the daily road item opens. */
 export default async function SpeakingExamPage({ searchParams }: { searchParams: Promise<{ mode?: string; testId?: string; from?: string; node?: string }> }) {
   const query = await searchParams;
   const mode = query.mode === "full" ? "full" : "quick";

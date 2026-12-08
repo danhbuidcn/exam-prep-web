@@ -1,4 +1,3 @@
-// Long lists (search + filters + paging): every visible text of the shared list kit. Keys start with "list.". Spec: docs/specs/design/lists.md.
 export const listMessages = {
   vi: {
     "list.search": "Tìm",

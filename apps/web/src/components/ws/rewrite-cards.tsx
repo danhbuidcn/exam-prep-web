@@ -204,7 +204,6 @@ function VocabCardView({ c, canCheck, readOnly, locale }: { c: VocabCard; canChe
   );
 }
 
-/** F6: one card per sentence with mistakes (3 shown, "Hiện hết"), plus vocabulary cards. */
 export function RewriteCards({ data, locale, readOnly = false }: { data: CardsView; locale: Locale; readOnly?: boolean }) {
   const tr = (key: string) => t(locale, key);
   const [all, setAll] = useState(false);

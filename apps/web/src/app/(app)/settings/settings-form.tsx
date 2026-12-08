@@ -28,7 +28,6 @@ import {
 type Theme = "system" | "light" | "dark";
 const inputClass = "h-12 rounded-lg bg-card px-3 dark:bg-card";
 
-/** Settings page: cards with one Save button from 768px up, a list that saves each field at once on phones. */
 export function SettingsForm({
   profile,
   usage,
@@ -52,7 +51,6 @@ export function SettingsForm({
   const err = (f: SettingsField) => (errors[f] ? validationMessages[locale][errors[f]!] : undefined);
   const set = (patch: Partial<SettingsDraft>) => setDraft((d) => ({ ...d, ...patch }));
 
-  // ── Actions shared by both layouts ──
   const save = () => {
     const found = validateSettings(draft, today);
     setErrors(found);
@@ -67,7 +65,6 @@ export function SettingsForm({
       }
     });
   };
-  /** Phone: save one field now. Returns the error message to show in the dialog, or null. */
   const saveField = async (patch: Partial<SettingsDraft>): Promise<string | null> => {
     const next = { ...saved, ...patch };
     const found = validateSettings(next, today);
@@ -105,7 +102,6 @@ export function SettingsForm({
       router.push(`/${p}/dashboard`);
     });
 
-  // ── Desktop / tablet controls ──
   const text = (f: SettingsField, label: string, extra: React.ComponentProps<typeof Input>) => (
     <Input
       value={draft[f]}

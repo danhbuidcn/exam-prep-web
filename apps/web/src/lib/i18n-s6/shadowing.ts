@@ -1,4 +1,3 @@
-// S6 texts: shadowing (F1 library, F2 player). Keys start with "s6.sh.".
 export const shadowingMessages = {
   vi: {
     "s6.sh.title": "Shadowing",
@@ -54,7 +53,6 @@ export const shadowingMessages = {
     "s6.sh.emptyFilter": "Chưa có bài khớp bộ lọc",
     "s6.sh.clearFilter": "Bỏ lọc",
     "s6.sh.seeAllLessons": "Xem tất cả bài",
-    // Player
     "s6.sh.library": "Thư viện",
     "s6.sh.options": "Tuỳ chọn",
     "s6.sh.optionsSummary": "Tuỳ chọn: tốc độ {speed}, lặp ×{rep}",

@@ -9,7 +9,6 @@ import { getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t, toLocale } from "@/lib/i18n";
 
-/** L20: 44 sounds fit in one page (≤ 48), so only search (IPA, example word, spellings) and the family filter; no page bar. */
 const SOUND_LIST: ListSpec<Sound> = {
   mode: "page",
   size: 48,
@@ -18,10 +17,6 @@ const SOUND_LIST: ListSpec<Sound> = {
   values: { family: SOUND_FAMILIES },
 };
 
-/**
- * F3 "Bảng 44 âm", now the reference page of the pronunciation path: 12 vowels · 8 diphthongs · 24 consonants with
- * common spellings. `?family=vowel|diph|cons` picks one group, `?q=` searches. Practising one sound (F3 practice) comes later.
- */
 export default async function SoundsPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const [profile, query] = await Promise.all([getProfile(), searchParams]);
   const locale = toLocale(profile.locale);

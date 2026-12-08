@@ -5,7 +5,6 @@ import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
 
-/** F4: `/ielts/speaking/[testId]?parts=1,2,3`. Opening resumes the open sitting with the same parts. */
 export default async function SpeakingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ parts?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;

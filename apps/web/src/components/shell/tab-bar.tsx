@@ -11,12 +11,10 @@ import { LinkPending } from "./link-pending";
 import type { NotificationItem } from "@exam-prep/core";
 import { UnreadBadge, useNotificationRead } from "./notifications";
 
-/** Bottom tab bar below 1024px: the 4 tabs of the menu. The notification count sits on "Me", where notifications live. */
 export function TabBar({ program, locale, notifications = [] }: { program: Program; locale: Locale; notifications?: NotificationItem[] }) {
   const pathname = usePathname();
   const { unread } = useNotificationRead(notifications);
   const router = useRouter();
-  // Fetch the other tabs once the page is idle, so a first tap on them opens from the client cache instead of waiting for the server.
   useEffect(() => {
     const warm = () => menuFor(program).forEach((item) => router.prefetch(item.href));
     const idle = window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 4000 }) : window.setTimeout(warm, 2000);

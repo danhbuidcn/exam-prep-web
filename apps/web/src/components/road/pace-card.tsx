@@ -6,14 +6,12 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** Writes `YYYY-MM-DD` as `dd/mm/yyyy`. */
 export const dmy = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
 
 export function paceLabel(pace: PaceStatus, locale: Locale): string {
   return pace.kind === "on" ? t(locale, "pace.on") : fill(t(locale, pace.kind === "ahead" ? "pace.ahead" : "pace.behind"), { n: Math.abs(pace.days) });
 }
 
-/** "Đúng tiến độ" / "Đi trước N ngày" / "Chậm N ngày": a chip that links to the pace screen. */
 export function PaceChip({ pace, locale, className }: { pace: PaceStatus; locale: Locale; className?: string }) {
   const Icon = pace.kind === "ahead" ? TrendingUp : pace.kind === "behind" ? Clock : Check;
   return (
@@ -31,7 +29,6 @@ export function PaceChip({ pace, locale, className }: { pace: PaceStatus; locale
   );
 }
 
-/** "Hôm nay" card: today's target by pace, the minimum, standing against the plan, expected finish. */
 export function PaceCard({ pace, day, last, locale }: { pace: PaceStatus; day: number; last: number; locale: Locale }) {
   const to = Math.min(day + pace.target - 1, last);
   const goal = to > day ? fill(t(locale, "pace.goalMany"), { a: day, b: to, n: to - day + 1 }) : fill(t(locale, "pace.goalOne"), { a: day });

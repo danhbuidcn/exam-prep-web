@@ -5,7 +5,6 @@ import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@/lib/i18n";
 import { roadNodeOf, withRoadNode } from "@/components/road/road-node";
 
-/** F2: `/ielts/writing/[testId]` = whole test, `?task=1|2` = one task. Opening resumes the open draft. */
 export default async function WritingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ task?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;

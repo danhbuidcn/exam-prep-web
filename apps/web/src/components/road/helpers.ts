@@ -4,7 +4,6 @@ import { t, type Locale } from "@/lib/i18n";
 
 export type TierCode = "pre" | "foundation" | "format" | "precision";
 
-/** Colour class of a tier (`.u-*` in road.css): pre-IELTS blue, foundation green, format purple, precision deep purple. */
 export const TIER_CLASS: Record<TierCode, string> = { pre: "u-s", foundation: "u-p", format: "u-l", precision: "u-r" };
 
 export function stepName(locale: Locale, step: StepRef): string {
@@ -14,18 +13,15 @@ export function stepName(locale: Locale, step: StepRef): string {
   return step.retryOf ? fill(t(locale, "road.stepRetry"), { n: step.index }) : fill(t(locale, "road.stepName"), { n: step.no });
 }
 
-/** "từ đã thuộc, Viết": what a retry unit works on. */
 export function focusList(locale: Locale, focus: RetryFocus): string {
   return [...focus.skills.map((s) => t(locale, `skill.${s}`)), ...(focus.words ? [t(locale, "road.missing.words")] : [])].join(", ");
 }
 
-/** "Đọc · Passage 1" style title: the kind, then the picked content when there is one. */
 export function itemTitle(locale: Locale, item: Pick<RoadItem, "kind" | "title">): string {
   const kind = t(locale, `road.kind.${item.kind}`);
   return item.title ? `${kind} · ${item.title}` : kind;
 }
 
-/** Name of a question type: the main types of the format units have a text, other test types read as words. */
 export function questionTypeName(locale: Locale, type: string): string {
   const key = `road.qtype.${type}`;
   const text = t(locale, key);
@@ -42,7 +38,6 @@ export function itemDetail(locale: Locale, item: Pick<RoadItem, "kind" | "minute
   return parts.join(" · ");
 }
 
-/** Focus of a unit (unit list, step caption): grammar (foundation), main question type (format). */
 export function unitFocus(locale: Locale, unit: Pick<RoadUnit, "tier" | "grammar" | "questionType" | "retry">): string {
   if (unit.retry) return fill(t(locale, "road.retryFocus"), { m: unit.retry.m });
   if (unit.questionType) return fill(t(locale, `road.qtypeSkill.${unit.questionType.skill}`), { t: questionTypeName(locale, unit.questionType.slug) });
@@ -52,14 +47,9 @@ export function unitFocus(locale: Locale, unit: Pick<RoadUnit, "tier" | "grammar
 
 export const tierName = (locale: Locale, tier: TierCode) => t(locale, `road.tierName.${tier}`);
 
-/**
- * On opening a map, bring the current node into view only when it is below the fold: scrolling a node
- * that is already visible pushes the page header (pace chip, "Today", unit banner) under the sticky bars.
- */
 export function revealOnOpen(target: HTMLElement) {
   const rect = target.getBoundingClientRect();
-  const bottomBars = 96; // tab bar + FAB margin on phones; harmless on desktop
-  // Visible means below the sticky unit banner too, not just inside the window.
+  const bottomBars = 96;
   const covered = document.querySelector(".road .ubw")?.getBoundingClientRect().bottom ?? 0;
   if (rect.top >= Math.max(0, covered) && rect.bottom <= window.innerHeight - bottomBars) return;
   window.scrollTo({ top: window.scrollY + rect.top - window.innerHeight * 0.36 });

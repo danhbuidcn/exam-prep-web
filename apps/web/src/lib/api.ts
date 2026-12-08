@@ -7,10 +7,6 @@ import type { ListResult } from "@exam-prep/shared";
 import type { NotificationsView, ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
-/**
- * Calls our own /api/v1 in-process (same Hono app the mobile client reaches over HTTP),
- * sending the session's access token as a Bearer token.
- */
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   const { data } = await (await userDb()).auth.getSession();
   const token = data.session?.access_token;
@@ -25,7 +21,6 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-/** Multipart call (S4 audio uploads). */
 export async function callApiForm<T>(path: string, form: FormData): Promise<T> {
   const { data } = await (await userDb()).auth.getSession();
   const token = data.session?.access_token;
@@ -36,10 +31,8 @@ export async function callApiForm<T>(path: string, form: FormData): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** Raw call for S3 pages and the shared S3 server action (typed by the caller). */
 export const callApi = <T>(method: string, path: string, body?: unknown) => call<T>(method, path, body);
 
-/** Cached per request: the layout and the page share one call. */
 export const getProfile = cache(() => call<Profile>("GET", "/me"));
 
 export const updateProfile = (patch: ProfileUpdate) => call<Profile>("PATCH", "/me", patch);
@@ -62,7 +55,6 @@ export const saveOnboarding = (answers: unknown) => call<Profile>("POST", "/me/o
 
 export const deleteAccount = () => call<void>("DELETE", "/me");
 
-// ---- IELTS mock tests (S2) ----
 
 export type TestWithProgress = TestSummary & { progress: TestProgress };
 
@@ -97,7 +89,6 @@ export const getIeltsErrorLog = (path = "/ielts/error-log") => call<{ items: Err
 export const setIeltsReason = (attemptId: string, questionId: string, reason: string | null) =>
   call<void>("PUT", `/ielts/attempts/${attemptId}/reason`, { questionId, reason });
 
-// ---- Exam mode ----
 
 export const getExamSeries = (module: string) => call<{ series: ExamSeries[] }>("GET", `/ielts/exam/series?module=${module}`);
 export const getOpenExam = () => call<{ open: { id: string; sectionNumber: number; sectionCount: number } | null }>("GET", "/ielts/exam/open");

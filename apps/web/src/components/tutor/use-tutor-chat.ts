@@ -5,7 +5,6 @@ import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
 import { loadChat, newId, saveChat, type ChatMessage } from "./chat-store";
 import { streamTutorAnswer, TutorStreamError } from "./stream-chat";
 
-/** What the server gets: plain answers (no meta block), no empty or stopped-before-the-first-word messages. */
 function toWire(messages: ChatMessage[]) {
   return messages
     .map((m) => ({ role: m.role, text: m.role === "model" ? parseTutorReply(m.text).text : m.text }))
@@ -40,7 +39,6 @@ export function useTutorChat(storageKey: string) {
 
   useEffect(() => () => abort.current?.abort(), []);
 
-  /** Asks for an answer to `history` (which ends with the learner message `userId`). */
   const ask = useCallback(
     async (history: ChatMessage[], userId: string) => {
       const answer: ChatMessage = { id: newId(), role: "model", text: "" };
@@ -85,7 +83,6 @@ export function useTutorChat(storageKey: string) {
     [ask],
   );
 
-  /** Send the failed learner message again (it is the last one). */
   const resend = useCallback(() => {
     const last = ref.current[ref.current.length - 1];
     if (!last || last.role !== "user" || abort.current) return;

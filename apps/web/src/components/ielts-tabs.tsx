@@ -11,7 +11,6 @@ const TABS: { key: IeltsTab; href: string; label: string }[] = [
   { key: "history", href: "/ielts/mock-tests?tab=history", label: "ieltsTabHistory" },
 ];
 
-/** "View by" switch of the mock-test hub: all tests · by topic · by question type · history. */
 export function ViewTabs({ active, locale }: { active: IeltsTab; locale: Locale }) {
   return (
     <nav className="flex max-w-full items-center gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1" aria-label={t(locale, "ieltsViewBy")}>

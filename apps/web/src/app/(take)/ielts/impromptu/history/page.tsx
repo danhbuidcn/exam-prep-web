@@ -8,7 +8,6 @@ import { t, toLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
-/** F7 history: date, part, topic, band or status. */
 export default async function ImpromptuHistoryPage() {
   const [profile, { items }] = await Promise.all([getProfile(), callApi<{ items: ImpromptuHistory }>("GET", "/ielts/impromptu/history")]);
   const locale = toLocale(profile.locale);

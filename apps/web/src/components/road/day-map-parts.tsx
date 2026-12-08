@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 import { TIER_CLASS } from "./helpers";
 import { KIND, type Skill } from "./item-kind";
 
-/** Name of a unit's topic: the translated one when there is, else the Vietnamese name from the curriculum. */
 export function topicName(locale: Locale, unit: Pick<MapUnit, "topic" | "topicVi">): string {
   const key = `road.topic.${unit.topic}`;
   const text = t(locale, key);
@@ -51,7 +50,6 @@ function ItemRow({ item, state, href, suggested, locale }: { item: MapItem; stat
   );
 }
 
-/** Content of a day card: shared by the popover under the node (< 1024) and the right column (≥ 1024). */
 export function DayCard({ map, day, unit, hrefs, panel, onClose, onBack, locale }: { map: RoadMapData; day: MapDay; unit: MapUnit; hrefs: Record<string, string>; panel: boolean; onClose?: () => void; onBack?: () => void; locale: Locale }) {
   const all = day.done === day.items.length;
   const next = day.state === "current" ? day.items.findIndex((i) => !i.done) : -1;
@@ -115,7 +113,6 @@ export function DayCard({ map, day, unit, hrefs, panel, onClose, onBack, locale 
   );
 }
 
-/** The 36 units grouped by milestone; the open one is scrolled into view. */
 export function UnitPicker({ map, unit, onPick, locale }: { map: RoadMapData; unit: number; onPick: (unit: number) => void; locale: Locale }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

@@ -61,7 +61,6 @@ function PlayButton({ attemptId, index, locale }: { attemptId: string; index: nu
   );
 }
 
-/** F5 "Phản hồi chi tiết": Part tabs → criterion tabs; left = answers (3 views), right = criterion details. */
 export function SpeakingDetail({ data, locale, initialTab, clean }: { data: SpeakingResultView; locale: Locale; initialTab?: string; clean?: boolean }) {
   const tr = (key: string) => t(locale, key);
   const r = data.feedback!.result as Result;

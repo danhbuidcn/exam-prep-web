@@ -31,7 +31,6 @@ function InlineText({ parts }: { parts: Inline[] }) {
   );
 }
 
-/** Renders the Markdown subset of `lib/markdown.ts`: quotes, lists, headings, bold, italic, code. */
 function Rich({ text }: { text: string }) {
   return (
     <div className="space-y-2">
@@ -54,7 +53,6 @@ function Rich({ text }: { text: string }) {
 
 const iconBtn = "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:size-11";
 
-/** Reads `text` aloud with the browser voice; a device without a speech engine stays silent. */
 export function speakText(text: string, locale: Locale) {
   try {
     window.speechSynthesis.cancel();
@@ -62,7 +60,6 @@ export function speakText(text: string, locale: Locale) {
     u.lang = locale === "vi" ? "vi-VN" : "en-US";
     window.speechSynthesis.speak(u);
   } catch {
-    // No speech engine: nothing to do.
   }
 }
 
@@ -86,7 +83,6 @@ export function ModelBubble({
   message: ChatMessage;
   program: string;
   locale: Locale;
-  /** The newest answer shows the follow-up chips. */
   last: boolean;
   onPick: (text: string) => void;
   onRate: (v: "up" | "down") => void;

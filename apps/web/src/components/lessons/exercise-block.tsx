@@ -37,7 +37,6 @@ function Note({ tone, icon: Icon, children, role }: { tone: "ok" | "warn" | "inf
   );
 }
 
-/** One exercise inside the chat. Grading is local except `open`, which asks the AI tutor once. */
 export function ExerciseBlock({
   code,
   ex,
@@ -60,7 +59,6 @@ export function ExerciseBlock({
   const state = answer?.state ?? "none";
   const done = isStepDone(state);
   const locked = done || !active || ai === "wait";
-  // Ctrl replays the dictation sentence at the speed last used.
   const lastRate = useRef(0.9);
   const play = (rate: number) => {
     lastRate.current = rate;

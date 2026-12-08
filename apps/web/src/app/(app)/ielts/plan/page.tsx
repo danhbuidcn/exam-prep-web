@@ -6,7 +6,6 @@ import { toLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-/** "Lộ trình" (Q20b, F11): the road as a map of buttons, one per day of the 0 → 7.0 curriculum; open the app, press the lit button. */
 export default async function RoadMapPage() {
   const [profile, map, today] = await Promise.all([
     getProfile(),

@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const LATER_DAYS = 7;
 const keyOf = (id: string) => `suggestion-later:${id}`;
 
-/** True while "Later" was pressed less than 7 days ago (kept in the browser only). */
 export function isSnoozed(id: string, now = Date.now()): boolean {
   try {
     const at = Number(localStorage.getItem(keyOf(id)) ?? 0);
@@ -21,9 +20,7 @@ export function isSnoozed(id: string, now = Date.now()): boolean {
 
 export type Suggestion = { id: string; title: string; body: string; action: { label: string; href: string }; links?: { label: string; href: string }[] };
 
-/** F8 block 3: at most one suggestion; the first one not put off with "Later". */
 export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestion[]; locale: Locale }) {
-  // The server renders the first suggestion (so it paints with the page and nothing shifts); the snooze state lives in localStorage, so after mount a snoozed one is swapped out.
   const [shown, setShown] = useState<Suggestion | null>(suggestions[0] ?? null);
   useEffect(() => setShown(suggestions.find((s) => !isSnoozed(s.id)) ?? null), [suggestions]);
   if (!shown) return null;
@@ -31,7 +28,6 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
     try {
       localStorage.setItem(keyOf(shown.id), String(Date.now()));
     } catch {
-      // Private mode: hide for this visit only.
     }
     setShown(suggestions.find((s) => s.id !== shown.id && !isSnoozed(s.id)) ?? null);
   };

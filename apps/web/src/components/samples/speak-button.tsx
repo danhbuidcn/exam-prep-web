@@ -2,7 +2,6 @@
 
 import { Volume2 } from "lucide-react";
 
-/** Reads English text aloud with the browser's speech engine. */
 export function SpeakButton({ text, label }: { text: string; label: string }) {
   const speak = () => {
     try {
@@ -11,7 +10,6 @@ export function SpeakButton({ text, label }: { text: string; label: string }) {
       u.lang = "en-GB";
       window.speechSynthesis.speak(u);
     } catch {
-      // No speech engine: nothing to do.
     }
   };
   return (

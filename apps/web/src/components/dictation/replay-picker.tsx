@@ -21,7 +21,6 @@ type Props = {
   className?: string;
 };
 
-/** "🔁 Không ▾": shows the auto-replay choice; opens a list (drop-down, or a centre dialog on phones) with "pause between plays" under it. */
 export function ReplayPicker({ replay, gap, replayOptions, gapOptions, label, gapLabel, closeLabel, onReplay, onGap, className }: Props) {
   const [open, setOpen] = useState<"drop" | "dialog" | null>(null);
   const wrap = useRef<HTMLSpanElement>(null);

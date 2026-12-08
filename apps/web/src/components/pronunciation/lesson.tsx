@@ -22,7 +22,6 @@ import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Ch
 
 type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };
 type Phase = "cards" | "ex" | "result";
-/** One shared audio element: a new sound stops the one playing. Default speed = the learner's saved speed; Ctrl replays the last sound. */
 function usePlayer() {
   const audio = useRef<HTMLAudioElement | null>(null);
   const last = useRef<{ url: string; rate?: number } | null>(null);
@@ -75,7 +74,6 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     setPhase("ex");
   }, [step.code]);
 
-  // A unit check has no rule cards: the run starts at once.
   const started = useRef(false);
   useEffect(() => {
     if (hasCards || started.current) return;
@@ -88,7 +86,6 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   const redo = run ? run.pos >= run.items.length : false;
   const lastInQueue = run ? run.pos + 1 >= run.queue.length : false;
 
-  /** Records the outcome of the item on screen; a wrong first answer comes back once at the end. */
   const settle = (outcome: Checked) => {
     setChecked(outcome);
     if (!run || redo || !outcome.counted) return;
@@ -153,7 +150,6 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     window.scrollTo({ top: 0 });
   };
 
-  // Progress row under the header.
   let label: string;
   let bar: number;
   if (phase === "cards") {

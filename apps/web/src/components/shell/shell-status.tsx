@@ -6,17 +6,14 @@ import { fill } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-/** What the top bar and the sidebar say about the learner: streak, today's tasks, progress to the target band. */
 export type ShellStatus = { streak: number; tasks: Pick<TodayTasks, "done" | "total">; roadShare: number; target: string };
 
-/** Pure: the road's progress is the share of steps passed; `today` is null when the road cannot be read. */
 export function shellStatus(streak: number, today: { day: number; total: number; finished: boolean; items: { done: boolean }[] } | null, target = "7.0"): ShellStatus {
   if (!today) return { streak, tasks: { done: 0, total: 0 }, roadShare: 0, target };
   const done = today.items.filter((item) => item.done).length;
   return { streak, tasks: { done, total: today.items.length }, roadShare: today.finished ? 1 : (today.day - 1) / today.total, target };
 }
 
-/** Streak 🔥 · progress bar to the target band (labelled) · "Today x/y tasks" chip that opens Today. */
 export function ShellStatusRow({ status, locale, className, stacked }: { status: ShellStatus; locale: Locale; className?: string; stacked?: boolean }) {
   const { tasks } = status;
   const pct = Math.round(status.roadShare * 100);

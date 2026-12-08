@@ -5,9 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type MicState = "checking" | "prompt" | "granted" | "denied" | "unsupported";
 export type Recording = { blob: Blob; durationMs: number; silent: boolean; mimeType: string };
 
-/** RMS level (0–1) under which the input counts as silence. */
 const SILENCE_LEVEL = 0.02;
-/** Stop by itself after this long of silence once the learner has spoken. */
 const SILENCE_STOP_MS = 5000;
 
 function pickMime(): string {
@@ -15,10 +13,6 @@ function pickMime(): string {
   return options.find((m) => typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(m)) ?? "";
 }
 
-/**
- * Microphone + MediaRecorder with a live level for the wave bars.
- * Silence is checked here (peak level under the threshold) so silent answers never reach speech to text.
- */
 export function useRecorder() {
   const [mic, setMic] = useState<MicState>("checking");
   const [recording, setRecording] = useState(false);
@@ -73,7 +67,6 @@ export function useRecorder() {
     if (r && r.recorder.state !== "inactive") r.recorder.stop();
   }, []);
 
-  /** Starts recording; resolves when it stops (button, max time, or 5 s of silence after speaking). */
   const start = useCallback(
     async (maxSeconds: number): Promise<Recording | null> => {
       const s = await ensureStream();
@@ -150,7 +143,6 @@ export function useRecorder() {
   return { mic, ensureStream, start, stop, recording, seconds, level };
 }
 
-/** Wave bars driven by the input level. */
 export function levelBars(level: number, count = 24): number[] {
   return Array.from({ length: count }, (_, i) => Math.max(0.12, Math.min(1, level * (0.6 + 0.4 * Math.sin(i * 1.7 + level * 10)))));
 }

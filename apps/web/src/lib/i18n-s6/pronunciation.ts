@@ -1,4 +1,3 @@
-// Texts of the pronunciation path (F8) and the 44-sound chart (F3). Merged into the main dictionary.
 export const pronunciationMessages = {
   vi: {
     "pron.title": "Lộ trình phát âm",

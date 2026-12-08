@@ -36,10 +36,6 @@ const EDIT_TITLE: Record<Edit, string> = {
   skills: "bandSkills",
 };
 
-/**
- * Settings on phones (mockup `settingsList`): grouped rows; each row opens a dialog and saves at once.
- * `saveField` returns an error message, or null when saved.
- */
 export function SettingsList({
   locale,
   program,

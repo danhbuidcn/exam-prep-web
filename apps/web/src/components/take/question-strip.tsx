@@ -2,10 +2,6 @@ import { Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Second row of a take screen: `Câu x/N  ‹ 1 2 … N ›`. The current item is highlighted and answered items carry a
- * tick. Pass `onSelect` to let the learner jump back; without it the row is a read-only progress view.
- */
 export function QuestionStrip({
   label,
   count,
@@ -15,14 +11,11 @@ export function QuestionStrip({
   canSelect,
   className,
 }: {
-  /** Already-translated `Câu x/N` text. */
   label: string;
   count: number;
-  /** 0-based index of the current item. */
   current: number;
   answered?: (index: number) => boolean;
   onSelect?: (index: number) => void;
-  /** Limits which items can be jumped to (default: every item when `onSelect` is set). */
   canSelect?: (index: number) => boolean;
   className?: string;
 }) {

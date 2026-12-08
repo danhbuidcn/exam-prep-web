@@ -12,7 +12,6 @@ type Diagram = Buckets | Family | Verbs | Scale;
 
 const chip = "rounded-full border bg-card px-3 py-1 text-sm font-medium";
 
-/** The picture of a group at the start of a session. Each group type draws a different shape (F9). */
 export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const d = group.diagram as Diagram | null;
@@ -104,7 +103,6 @@ export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Lo
     );
   }
 
-  // Old groups without a diagram: the words as chips.
   return (
     <p className="flex flex-wrap justify-center gap-1.5 rounded-2xl bg-secondary px-4 py-5" data-testid="diagram-plain">
       {group.words.map((w) => <span key={w.id} className={chip}>{w.lemma}</span>)}

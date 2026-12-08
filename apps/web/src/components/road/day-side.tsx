@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 const DOT: Record<string, string> = { done: "bg-success border-success", now: "border-[3px] border-primary bg-card", later: "bg-muted border-input", skipped: "bg-muted border-input opacity-40" };
 const heading = "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
-/** "Hôm nay" right column from 1024px: streak, this week, progress through the four tiers. Below 1024px the page keeps one column. */
 export function DaySide({ plan, locale }: { plan: RoadTodayPlan; locale: Locale }) {
   return (
     <aside aria-label={t(locale, "day.sideLabel")} data-testid="day-side" className="hidden lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-4">

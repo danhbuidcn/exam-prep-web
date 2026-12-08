@@ -2,10 +2,6 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-/**
- * Keeps the place and answers of a multi-step lesson across a reload or a closed tab (this browser only).
- * One localStorage entry per learner + lesson: `{ [field]: value }`. Cleared when the lesson is finished.
- */
 const ScopeContext = createContext<string | null>(null);
 
 export function SavedScope({ scope, children }: { scope: string; children: React.ReactNode }) {
@@ -34,10 +30,6 @@ export function useSavedScope() {
   return useContext(ScopeContext);
 }
 
-/**
- * `useState` that survives a reload when the lesson is inside a `SavedScope`. The first render uses `initial` (so the server
- * and the browser agree); the saved value is applied right after. `accept` drops a saved value that no longer fits the lesson.
- */
 export function useSavedState<T>(field: string, initial: T, accept: (saved: unknown) => saved is T = (saved): saved is T => saved !== undefined) {
   const scope = useContext(ScopeContext);
   const [value, setValue] = useState<T>(initial);

@@ -124,7 +124,6 @@ async function Tests({ locale, skill, module, query, href }: { locale: Locale; s
 
 type Target = { skill: string; testId: string; part: number };
 
-/** First part that matches and was not practised yet; otherwise the first match. */
 function pickPart(facets: TestFacet[], practiced: Map<string, number[]>, skill: string, match: (s: TestFacet["sections"][number]) => boolean, module: string): Target | null {
   const found: Target[] = [];
   for (const f of facets) {

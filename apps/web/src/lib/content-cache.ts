@@ -1,9 +1,3 @@
-/**
- * Browser copy of content that never changes for a given id + version (test bodies, exercise lists).
- * Keys are `cc:<kind>:<id>:<version>`; each entry remembers when it was written so the oldest goes first
- * when there are too many entries or the ~5 MB localStorage quota is hit. Every call is safe to make when
- * storage is missing or broken: it then reads nothing and writes nothing. Never put answers or user data here.
- */
 const PREFIX = "cc:";
 export const MAX_ENTRIES = 20;
 
@@ -53,7 +47,6 @@ export function writeCache(kind: string, id: string, version: string | number, v
     s.removeItem(key);
     const old = entries(s);
     for (const e of old.slice(0, Math.max(0, old.length - MAX_ENTRIES + 1))) s.removeItem(e.key);
-    // Quota full: drop the oldest entry and try again until it fits or nothing is left to drop.
     for (;;) {
       try {
         s.setItem(key, raw);
@@ -65,11 +58,9 @@ export function writeCache(kind: string, id: string, version: string | number, v
       }
     }
   } catch {
-    // The value alone does not fit, or storage is blocked: skip caching.
   }
 }
 
-/** Sign-out / account change: forget every cached item. */
 export function clearContentCache(): void {
   const s = store();
   if (!s) return;

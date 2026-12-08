@@ -11,7 +11,6 @@ import { btnPrimary, card } from "./shared";
 type Issue = { quote: string; fix: string; whyVi: string };
 type Result = { status: "done"; result: { ok: boolean; issues: Issue[] } } | { status: "unavailable" | "quota" | "timeout" | "failed" };
 
-/** "Viết câu của bạn": AI lists mistakes in the learner's sentence (no XP). Hidden when AI is not set up. */
 export function SentenceBox({ locale, lessonId, name }: { locale: Locale; lessonId: string; name: string }) {
   const tr = (key: string) => t(locale, key);
   const [text, setText] = useState("");

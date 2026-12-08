@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
 
-/** F7 list (L17): Writing | Speaking switch, search, type (or part) filter, 12 per page (docs/specs/design/lists.md). */
 export default async function SamplesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
   const locale = toLocale((await getProfile()).locale);

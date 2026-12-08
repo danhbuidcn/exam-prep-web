@@ -20,7 +20,6 @@ export function Sidebar({
   className?: string;
 }) {
   const pathname = usePathname();
-  // "Me" lives in the sidebar footer (the account block); the phone tab bar still lists it.
   const items = menuFor(program).filter((item) => item.key !== "me");
   return (
     <nav aria-label={t(locale, "mainNav")} className={cn("flex flex-col gap-0.5 p-3", className)}>

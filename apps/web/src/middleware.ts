@@ -19,14 +19,11 @@ export async function middleware(request: NextRequest) {
       },
     },
   );
-  // getClaims() refreshes an expired session and verifies the JWT locally (no Auth round trip).
   const { data: claimsData } = await supabase.auth.getClaims();
   const data = { user: claimsData?.claims?.sub ? claimsData.claims : null };
   const { pathname } = request.nextUrl;
   const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
-  // The job runner checks x-cron-token itself; every other /api/* route needs a session.
-  // /api/v1 checks its own bearer token (mobile has no cookie session).
   const isApiV1 = pathname.startsWith("/api/v1/");
   const isCronCall = pathname === "/api/ai/run" && request.headers.has("x-cron-token");
 
@@ -47,6 +44,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Only static assets skip the session check; /api/* is authenticated by default.
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

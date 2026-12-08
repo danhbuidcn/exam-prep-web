@@ -1,4 +1,3 @@
-// Guide sections added in v2 (grammar, dictation, shadowing, tools, error log, tutor, progress). Same shape as the sections in guide-content.ts.
 import type { GuideSection } from "./guide-content";
 
 export const moreVi: GuideSection[] = [

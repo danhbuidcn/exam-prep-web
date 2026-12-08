@@ -9,7 +9,6 @@ export type PlayerSettings = { replay: ReplaySetting; gap: GapSetting };
 const STORAGE_KEY = "dictation:settings";
 const DEFAULT_SETTINGS: PlayerSettings = { replay: "0", gap: "0.5" };
 
-/** Auto-replay settings live in the browser only (spec F7 ⚙). */
 export function usePlayerSettings() {
   const [settings, setSettings] = useState<PlayerSettings>(DEFAULT_SETTINGS);
   useEffect(() => {
@@ -28,10 +27,6 @@ export function usePlayerSettings() {
   return [settings, update] as const;
 }
 
-/**
- * Plays one sentence's audio file from the server (C1: the browser never needs the text).
- * After it ends it plays again per the auto-replay settings. `error` = no file, or it failed to load/play.
- */
 export function useSentencePlayer(audioUrl: string | null, rate: number, settings: PlayerSettings) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
@@ -85,19 +80,16 @@ export function useSentencePlayer(audioUrl: string | null, rate: number, setting
     try {
       await el.play();
     } catch (e) {
-      // A newer play/stop interrupted it (AbortError), or the browser wants a click first (NotAllowedError): not broken.
       if (token.current !== run) return;
       if (e instanceof DOMException && (e.name === "AbortError" || e.name === "NotAllowedError")) setPlaying(false);
       else fail();
     }
   }, [audioUrl, rate, settings.gap, settings.replay, stop]);
 
-  // The speed picker applies to the sound already playing.
   useEffect(() => {
     if (audio.current) audio.current.playbackRate = rate;
   }, [rate]);
 
-  /** Typing cancels the remaining auto replays; the current play finishes. */
   const cancelReplays = useCallback(() => {
     left.current = 0;
     if (timer.current) {
@@ -107,7 +99,6 @@ export function useSentencePlayer(audioUrl: string | null, rate: number, setting
     }
   }, []);
 
-  // New sentence or leaving the page: silence.
   useEffect(() => stop, [audioUrl, stop]);
 
   return { playing, error, play, stop, cancelReplays };

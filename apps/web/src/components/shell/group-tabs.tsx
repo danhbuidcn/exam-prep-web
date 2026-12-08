@@ -7,7 +7,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LinkPending } from "./link-pending";
 
-/** Tab strip at the top of a menu item that gathers several pages (e.g. Overview · Statistics). */
 export function GroupTabs({ program, locale }: { program: Program; locale: Locale }) {
   const pathname = usePathname();
   const group = groupTabsFor(program, pathname);

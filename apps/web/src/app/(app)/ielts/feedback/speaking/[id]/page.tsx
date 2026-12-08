@@ -39,7 +39,6 @@ function Answers({ data, locale }: { data: SpeakingResultView; locale: Locale })
   );
 }
 
-/** F5: Speaking result of one sitting (`?tab=fluency|pron|grammar`). */
 export default async function SpeakingResultPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; clean?: string; from?: string; node?: string }> }) {
   const { id } = await params;
   const query = await searchParams;

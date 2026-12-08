@@ -4,7 +4,6 @@ import type { Done } from "./practice-runner";
 
 type Answers = { answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
 
-/** Summary review of a grammar practice: each question with the learner's first answer, the right answer and the explanation. */
 export function PracticeReview({ items, results, tr, explanation, rightText }: {
   items: { exercise: Exercise }[];
   results: Record<string, Done>;

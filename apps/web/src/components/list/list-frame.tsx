@@ -1,8 +1,5 @@
 "use client";
 
-// Shared frame of every long list (docs/specs/design/lists.md): search box, filters, result line with chips,
-// the list itself (dimmed while the next page loads) and the page bar. The state lives in the URL; the page is
-// rendered on the server from the same parameters, so this component only edits the URL.
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
@@ -14,9 +11,7 @@ import { cn } from "@/lib/utils";
 export interface ListFilterDef {
   key: string;
   label: string;
-  /** Choices without "all" (added in front). */
   options: { value: string; label: string }[];
-  /** A filter that picks which list is shown (e.g. word type "root" → the roots list): no chip, and "Xoá bộ lọc" leaves it alone. */
   sticky?: boolean;
 }
 
@@ -31,11 +26,8 @@ type Patch = { q?: string; filters?: Record<string, string>; page?: number; size
 
 const SIZE_KEY = "ep:list-size-multiplier";
 const DEBOUNCE_MS = 250;
-// Next 15 production sometimes never commits a client navigation whose streamed RSC response has many rows (the URL and the list stay as they were).
-// If the URL has not moved after this long, load the target page the plain way.
 const NAV_FALLBACK_MS = 2000;
 
-/** Edits the list state in the URL (keeps other keys such as `tab`); a change of search, filter or size goes back to page 1. */
 export function useListNav() {
   const router = useRouter();
   const pathname = usePathname();
@@ -68,7 +60,6 @@ export function useListNav() {
 function SearchBox({ value, placeholder, locale, onChange }: { value: string; placeholder: string; locale: Locale; onChange: (q: string) => void }) {
   const [text, setText] = useState(value);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // The URL changed from outside (chip removed, "clear filters"): follow it.
   useEffect(() => setText(value), [value]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const push = (next: string) => {
@@ -118,7 +109,6 @@ function FilterControl({
   const countOf = (v: string) => counts?.[v];
   const dead = (v: string) => counts !== undefined && countOf(v) === 0 && v !== value;
   const text = (o: { value: string; label: string }) => (countOf(o.value) !== undefined ? `${o.label} · ${countOf(o.value)!.toLocaleString(locale)}` : o.label);
-  // ≤ 5 values and ≤ 30 characters of labels: pills on 768+; everything else (and every filter on phones): native select.
   const pills = options.length <= 5 && options.reduce((n, o) => n + o.label.length, 0) <= 30;
   return (
     <div className="flex min-w-0 flex-none flex-col gap-1" role="group" aria-label={def.label} data-testid={`filter-${def.key}`}>
@@ -159,7 +149,6 @@ function FilterControl({
 function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total: number; page: number; size: number; defaultSize: number; locale: Locale; onGo: (patch: Patch) => void; onSize: (patch: Patch) => void }) {
   const pages = pageCount(total, size);
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(locale, key), vars);
-  // The chosen page size is kept per device and applied to every paged list.
   useEffect(() => {
     try {
       const stored = Number(localStorage.getItem(SIZE_KEY));
@@ -167,9 +156,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
       const hasSize = new URLSearchParams(window.location.search).has("size");
       if (!hasSize && wanted !== defaultSize && wanted !== size) onSize({ size: wanted });
     } catch {
-      // storage blocked: default size
     }
-    // run once per list
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (pages <= 1 && size === defaultSize) return null;
@@ -210,7 +197,7 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
         value={size}
         onChange={(e) => {
           const next = Number(e.target.value);
-          try { localStorage.setItem(SIZE_KEY, String(next / defaultSize)); } catch { /* storage blocked */ }
+          try { localStorage.setItem(SIZE_KEY, String(next / defaultSize)); } catch { }
           onSize({ size: next === defaultSize ? 0 : next });
         }}
         className="ml-auto h-9 max-w-[140px] flex-1 rounded-[10px] border border-input bg-card px-2 text-sm max-md:hidden"
@@ -221,10 +208,6 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
   );
 }
 
-/**
- * Toolbar + result line + list + footer. `children` is the list (a server-rendered grid, or a client list for the "Thêm" kind).
- * `footer` replaces the page bar (the "Xem thêm" button of the "Thêm" kind); `paging: false` hides the bar.
- */
 export function ListFrame({
   locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra, onFilterChange, onClear, collapseFilters,
 }: {
@@ -238,15 +221,11 @@ export function ListFrame({
   paging?: boolean;
   searchable?: boolean;
   footer?: React.ReactNode;
-  /** Shown instead of the list when there are no results (default: "no results for …" + clear button; the toolbar stays). */
   empty?: React.ReactNode;
   children: React.ReactNode;
   toolbarExtra?: React.ReactNode;
-  /** Called after the user picks a filter value (e.g. to remember it on this device). */
   onFilterChange?: (key: string, value: string) => void;
-  /** Called when the user clears the search and filters. */
   onClear?: () => void;
-  /** One row on top (rule 5 of the new look): the filters hide behind a "Lọc" button, open while one is chosen. */
   collapseFilters?: boolean;
 }) {
   const { go, pending } = useListNav();
@@ -319,7 +298,6 @@ export function ListFrame({
   );
 }
 
-/** Empty result of a search or filter: message plus "Xoá bộ lọc". */
 function NoMatch({ q, locale, onClear }: { q: string; locale: Locale; onClear: () => void }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-[20px] border bg-card px-6 py-10 text-center" data-testid="list-nomatch">

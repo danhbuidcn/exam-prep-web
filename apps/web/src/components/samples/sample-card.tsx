@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 const TYPE_KEY = { t2: "s6.samples.typeT2", a1: "s6.samples.typeA1", g1: "s6.samples.typeG1" } as const;
 
-/** Label of a sample's type: "Task 2" … or "Part 1" …. */
 export const sampleTypeLabel = (s: Sample, locale: Locale) =>
   s.kind === "writing" ? t(locale, TYPE_KEY[s.type]) : fill(t(locale, "s6.samples.part"), { n: s.part });
 

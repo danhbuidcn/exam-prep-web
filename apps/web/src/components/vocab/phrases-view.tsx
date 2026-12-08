@@ -12,7 +12,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { Chip } from "./parts";
 import type { Idea, MyIdea } from "./types";
 
-// ---- Ideas ----
 
 const textarea = "min-h-28 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
 

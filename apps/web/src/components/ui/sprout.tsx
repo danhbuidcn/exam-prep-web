@@ -1,7 +1,6 @@
 import "@/components/ui/sprout.css";
 import { cn } from "@/lib/utils";
 
-/** Seedling picture for finished/empty screens (mockup "Mint Play"). `warn` = amber, for "almost there". Decorative. */
 export function Sprout({ size = 96, tone = "ok", className }: { size?: number; tone?: "ok" | "warn"; className?: string }) {
   const tint = tone === "warn" ? "var(--warning)" : "var(--primary)";
   return (
@@ -14,7 +13,6 @@ export function Sprout({ size = 96, tone = "ok", className }: { size?: number; t
   );
 }
 
-/** Six confetti squares that fly out once (900 ms). Put inside a `relative` parent. */
 export function Burst() {
   return (
     <div className="burst" aria-hidden="true">

@@ -1,4 +1,3 @@
-/** Placeholder shaped like a test screen: shown by the route's loading state and while the test body is read from the browser copy. */
 export function TakeSkeleton() {
   return (
     <div className="flex min-h-screen flex-col" aria-busy="true">

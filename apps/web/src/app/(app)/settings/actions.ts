@@ -7,7 +7,6 @@ import { toPatch, validateSettings, type SettingsDraft, type SettingsErrors } fr
 
 export type SaveResult = { errors?: SettingsErrors; failed?: boolean };
 
-/** Checks the form again on the server, then saves it in one call. */
 export async function saveSettings(draft: SettingsDraft): Promise<SaveResult> {
   const errors = validateSettings(draft, todayInTimezone());
   if (Object.keys(errors).length) return { errors };
@@ -20,7 +19,6 @@ export async function saveSettings(draft: SettingsDraft): Promise<SaveResult> {
   return {};
 }
 
-/** Switch on = agree to send voice to AI; off = withdraw. Both add a row to consents. */
 export async function setVoiceConsent(granted: boolean): Promise<void> {
   await addConsent("voice", granted);
 }

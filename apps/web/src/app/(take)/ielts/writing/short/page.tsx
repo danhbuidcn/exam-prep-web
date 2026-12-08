@@ -8,7 +8,6 @@ import { toLocale } from "@/lib/i18n";
 
 type Query = { mode?: string; unit?: string; id?: string; from?: string; node?: string };
 
-/** F9: `/ielts/writing/short?mode=sentence|paragraph&unit=N` opens (or resumes) the draft; `&id=` shows a submitted one. */
 export default async function ShortWritingPage({ searchParams }: { searchParams: Promise<Query> }) {
   const query = await searchParams;
   const mode = query.mode === "paragraph" ? "paragraph" : "sentence";

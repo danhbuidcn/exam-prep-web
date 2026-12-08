@@ -1,7 +1,5 @@
-// S4 texts: Writing, Speaking, AI feedback, rewrite cards, Impromptu, Feedback list.
 import { examMessages } from "./exam";
 const vi = {
-  // Shared
   "s4.writing": "Writing",
   "s4.speaking": "Speaking",
   "s4.write": "Viết",
@@ -32,7 +30,6 @@ const vi = {
   "s4.saveFailed": "Chưa lưu được, thử lại",
   "s4.xpGained": "+{n} XP",
 
-  // F1 Writing list
   "s4.wTestMeta": "2 task · 60 phút",
   "s4.type.line": "Biểu đồ đường",
   "s4.type.bar": "Biểu đồ cột",
@@ -80,7 +77,6 @@ const vi = {
   "s4.practicePart": "Luyện 1 phần",
   "s4.continue": "Tiếp tục",
 
-  // F1 Speaking list
   "s4.sTestMeta": "3 part · khoảng 14 phút",
   "s4.p1Topics": "Part 1 · 11 chủ đề",
   "s4.p2Cards": "Part 2 · 5 loại cue card",
@@ -133,7 +129,6 @@ const vi = {
   "s4.practiceParts": "Luyện {n} part",
   "s4.resumeCount": "Tiếp tục · {n} câu đã ghi",
 
-  // F2 Writing screen
   "s4.submit": "Nộp bài",
   "s4.minLine": "Tối thiểu {n} từ · {m} phút",
   "s4.wordsOf": "{n} / {m} từ",
@@ -162,7 +157,6 @@ const vi = {
   "s4.promptLabel": "Đề bài",
   "s4.essayLabel": "Bài viết Task {n}",
 
-  // F3 / F5 results
   "s4.wResultTitle": "Kết quả Viết",
   "s4.sResultTitle": "Kết quả Nói",
   "s4.feedbackBack": "Nhận xét",
@@ -270,7 +264,6 @@ const vi = {
   "s4.grammarClean": "Không có lỗi Grammar nào — làm tốt lắm.",
   "s4.recordAgain": "Ghi lại",
 
-  // F6 rewrite
   "s4.rewriteTitle": "Nâng cấp cách diễn đạt",
   "s4.rewriteHint": "Tự sửa từng câu có lỗi. AI kiểm tra bạn đã sửa đúng chưa. Sửa đúng hết lần đầu: +10 XP (gõ) / +20 XP (nói).",
   "s4.youWrote": "Bạn đã viết",
@@ -304,7 +297,6 @@ const vi = {
   "s4.sentenceOk": "Câu ổn!",
   "s4.noSpeech": "Chưa nhận được giọng — gõ câu vào ô.",
 
-  // F4 Speaking screen
   "s4.finish": "Hoàn thành",
   "s4.examiner": "Giám khảo",
   "s4.youShouldSay": "You should say:",
@@ -343,7 +335,6 @@ const vi = {
   "s4.noMic": "Trình duyệt này không ghi âm được. Dùng Chrome bản mới.",
   "s4.finishing": "Đang nộp bài…",
 
-  // F7 Impromptu
   "s4.impTitle": "Nói ngay",
   "s4.impDesc": "Nói ngay, không chuẩn bị: quay một chủ đề và trả lời luôn.",
   "s4.history": "Lịch sử",
@@ -377,7 +368,6 @@ const vi = {
   "s4.unfinished": "Chưa xong",
   "s4.view": "Xem",
 
-  // F8 list + error log
   "s4.fbTitle": "Nhận xét",
   "s4.fbAll": "Tất cả",
   "s4.fbEmptyHint": "Chưa có bài nào được chấm. Xem 2 bài mẫu dưới đây.",
@@ -401,7 +391,6 @@ const vi = {
   "s4.lastSeen": "gần nhất {d}",
   "s4.practiceNow": "Luyện ngay",
 
-  // F9 Short writing (Viết câu / Viết đoạn)
   "sw.title.sentence": "Viết câu",
   "sw.title.paragraph": "Viết đoạn",
   "sw.cap": "Chặng {unit} · Nền tảng · Ngữ pháp: {grammar}",
@@ -801,7 +790,6 @@ const en: Record<keyof typeof vi, string> = {
   "s4.lastSeen": "last {d}",
   "s4.practiceNow": "Practise now",
 
-  // F9 Short writing
   "sw.title.sentence": "Sentence writing",
   "sw.title.paragraph": "Paragraph writing",
   "sw.cap": "Unit {unit} · Foundation · Grammar: {grammar}",

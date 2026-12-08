@@ -9,7 +9,6 @@ const through: PronItem = { type: "group", word: "through", parts: [["th", "/θ/
 const sortS: PronItem = { type: "sort", prompt: "-s", bins: ["s", "z", "ɪz"], words: [["cats", "s"], ["dogs", "z"], ["buses", "ɪz"]], why: "by the last sound" };
 const learner = (item: PronItem): PronLearnerItem => ({ ...itemForLearner(item), index: 0, audioUrl: null });
 
-/** The stage with its own draft, like the lesson holds it. */
 function Harness({ item, checked, onDraft }: { item: PronLearnerItem; checked: Checked | null; onDraft: (d: Draft) => void }) {
   const [draft, setDraft] = useState(blankDraft(item));
   return (

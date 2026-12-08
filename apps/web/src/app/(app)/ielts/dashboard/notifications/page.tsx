@@ -5,7 +5,6 @@ import { NotificationsScreen } from "./notifications-screen";
 
 export const dynamic = "force-dynamic";
 
-/** F9: every notification, grouped by day, with the browser-reminder switch. */
 export default async function NotificationsPage() {
   const [profile, view] = await Promise.all([getProfile(), settle(getNotifications())]);
   return <NotificationsScreen items={view?.items ?? null} locale={toLocale(profile.locale)} />;

@@ -17,7 +17,6 @@ export type LessonCardData = {
   minutes: number;
   tab: string;
   parts: number;
-  /** Index in the flat step list where each section starts. */
   sectionStarts: number[];
 };
 
@@ -35,7 +34,6 @@ const PRACTICE: Record<string, { skill: string; href: string }> = {
   listening: { skill: "listening", href: "/ielts/mock-tests?skill=listening" },
 };
 
-/** F5 list: tabs or criterion filter, "continue" card and lesson cards. Progress comes from this device. */
 export function LessonsList({ lessons, allLessons, tab, criterion, locale }: { lessons: LessonCardData[]; allLessons: LessonCardData[]; tab: string; criterion: string | null; locale: Locale }) {
   const tr = (k: string, vars?: Record<string, string | number>) => {
     const text = t(locale, `s6.lessons.${k}`);
@@ -154,7 +152,6 @@ export function LessonsList({ lessons, allLessons, tab, criterion, locale }: { l
   );
 }
 
-/** Part (1-based) the saved position falls in. */
 function partNumber(p: LessonProgress | null, l: LessonCardData): number {
   if (!p || p.pos <= 0) return 1;
   const starts = l.sectionStarts;

@@ -1,7 +1,3 @@
-/**
- * True when the Supabase project has the Google provider switched on, so the button
- * appears as soon as the owner enables it, without a redeploy. Cached for 5 minutes.
- */
 export async function googleEnabled(): Promise<boolean> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

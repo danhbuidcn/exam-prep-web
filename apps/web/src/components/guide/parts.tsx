@@ -14,7 +14,6 @@ export const GUIDE_ICONS: Record<GuideSectionId, LucideIcon> = {
   tutor: BotIcon, progress: ChartColumnIcon, account: UserIcon, tips: SparklesIcon,
 };
 
-/** Text with the words matching `query` marked (accents ignored). */
 export function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
@@ -42,7 +41,6 @@ export function Callout({ kind, label, children }: { kind: keyof typeof CALLOUT_
   );
 }
 
-/** Screenshot of an article: light and dark versions, only the one for the current theme is shown and loaded. */
 export function GuideImage({ id, locale }: { id: GuideSectionId; locale: GuideLocale }) {
   const image = GUIDE_IMAGES[id];
   if (!image) return null;
@@ -58,7 +56,6 @@ export function GuideImage({ id, locale }: { id: GuideSectionId; locale: GuideLo
   );
 }
 
-/** Which headings an article has: they feed "On this page". */
 export function articleHeadings(section: GuideSection, locale: GuideLocale): { id: string; label: string }[] {
   return [
     { id: "steps", label: t(locale, "guideSteps") },

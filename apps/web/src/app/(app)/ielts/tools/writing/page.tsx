@@ -4,7 +4,6 @@ import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@/lib/i18n";
 import { WritingTools } from "./writing-tools";
 
-/** F6: grade a pasted Writing Task 2 essay, or write a sample answer for a prompt. */
 export default async function WritingToolsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const locale = toLocale((await getProfile()).locale);
   const tab = (await searchParams).tab === "sample" ? "sample" : "grade";

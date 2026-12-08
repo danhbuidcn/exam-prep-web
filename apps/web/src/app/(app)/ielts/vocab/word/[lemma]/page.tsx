@@ -6,7 +6,6 @@ import { SaveButton } from "@/components/vocab/parts";
 import { fill } from "@/lib/format";
 import { t } from "@/lib/i18n";
 
-/** F9 full dictionary entry of a word (one card per part of speech) and the group it belongs to. */
 export default async function WordEntryPage({ params }: { params: Promise<{ lemma: string }> }) {
   const { lemma } = await params;
   const [locale, page] = await Promise.all([getLocale(), getOr404<WordPage>(`/ielts/vocab/entries/${lemma}`)]);

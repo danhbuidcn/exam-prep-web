@@ -1,4 +1,3 @@
-// S6 texts: tools hub (F6). Keys start with "s6.tools.".
 export const toolsMessages = {
   vi: {
     "s6.tools.writing": "Công cụ Viết",

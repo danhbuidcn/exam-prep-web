@@ -49,7 +49,6 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
     [],
   );
 
-  /** Loads the next testlet of `skill`, moving to the next skill (or the result) when its pool ran out. */
   const load = useCallback(
     (skill: Skill | null, all: Done) =>
       start(async () => {
@@ -83,7 +82,6 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
     if (!testlet) return;
     if (answeredCount(answers) === 0) return setHint(true);
     const skill = testlet.skill;
-    // After a failed load the old testlet stays on screen; pressing Next again must not grade it twice.
     const already = done[skill].some((item) => item.ref === testlet.ref);
     const all = already ? done : { ...done, [skill]: [...done[skill], { ref: testlet.ref, answers }] };
     setDone(all);

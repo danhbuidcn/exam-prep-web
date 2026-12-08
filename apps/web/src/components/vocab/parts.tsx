@@ -12,7 +12,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { LibraryItem, WordKind } from "./types";
 
-/** Speaks a word with the browser voice (no audio files exist), at the speed the learner picked unless `rate` is given. */
 export function say(text: string, lang: "en-GB" | "en-US", rate = storedRate()) {
   try {
     const synth = window.speechSynthesis;
@@ -25,7 +24,6 @@ export function say(text: string, lang: "en-GB" | "en-US", rate = storedRate()) 
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
   } catch {
-    // speech not supported: nothing to do
   }
 }
 
@@ -48,7 +46,6 @@ export function ListenButtons({ text, locale }: { text: string; locale: Locale }
   );
 }
 
-/** Small pill (CEFR level, status). */
 export function Chip({ children, tone = "primary", className }: { children: React.ReactNode; tone?: "primary" | "success" | "warning" | "muted"; className?: string }) {
   const tones = {
     primary: "bg-primary/10 text-primary-text",
@@ -59,7 +56,6 @@ export function Chip({ children, tone = "primary", className }: { children: Reac
   return <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[tone], className)}>{children}</span>;
 }
 
-/** Row of filter chips (mockup `.fchip`). Scrolls inside the row on phones. */
 export function FilterChips<T extends string>({
   label,
   value,
@@ -93,7 +89,6 @@ export function FilterChips<T extends string>({
   );
 }
 
-/** Pill switch whose items are links (tabs that change the URL). */
 export function LinkSwitch({ label, items }: { label: string; items: { href: string; label: React.ReactNode; active: boolean }[] }) {
   return (
     <nav aria-label={label} className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1 sm:w-fit">
@@ -114,7 +109,6 @@ export function LinkSwitch({ label, items }: { label: string; items: { href: str
   );
 }
 
-/** "Xem thêm N" button at the end of a long list. */
 export function ShowMore({ left, onClick, pending, locale }: { left: number; onClick: () => void; pending?: boolean; locale: Locale }) {
   if (left <= 0) return null;
   return (
@@ -135,7 +129,6 @@ export function EmptyCard({ text, children }: { text: string; children?: React.R
   );
 }
 
-/** Known · learning share of a list (green · amber). */
 export function ProgressBar3({ known, learning, total }: { known: number; learning: number; total: number }) {
   const pct = (n: number) => `${total ? Math.round((n / total) * 100) : 0}%`;
   return (
@@ -146,7 +139,6 @@ export function ProgressBar3({ known, learning, total }: { known: number; learni
   );
 }
 
-/** Bookmark button: saves a library item to "Từ của tôi" or removes it. */
 export function SaveButton({
   kind,
   contentRef,
@@ -200,7 +192,6 @@ export function SaveButton({
   );
 }
 
-/** Word card of the library and deck lists. */
 export function WordCard({ word, locale, source }: { word: LibraryItem; locale: Locale; source?: "library" | "deck" }) {
   return (
     <article className="flex min-w-0 flex-col gap-1.5 rounded-[20px] border bg-card px-4 py-3.5" data-testid="word-card">
@@ -222,7 +213,6 @@ export function WordCard({ word, locale, source }: { word: LibraryItem; locale: 
   );
 }
 
-/** "Lỗi tải" box with a retry link (reloads the current URL). */
 export function LoadError({ locale, href }: { locale: Locale; href: string }) {
   return (
     <EmptyCard text={t(locale, "vocab.loadError")}>

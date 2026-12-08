@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** The part of the browser speech-to-text API this hook uses (it is not in the TypeScript DOM types). */
 type Recognition = {
   lang: string;
   interimResults: boolean;
@@ -21,7 +20,6 @@ function recognitionConstructor(): RecognitionConstructor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/** Speech to text for the chat box: `onText` gets everything said since the mic was turned on. */
 export function useDictation(lang: string, onText: (spoken: string) => void) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);

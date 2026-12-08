@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const card = "rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]";
 const forms = (v: IrregularVerb) => [v.base, v.past, v.pp].map((f) => f.replace(/\//g, " / "));
 
-/** The verbs of each pattern in one card: V1 · V2 · V3 · meaning, a listen button and ✓ for the ones already known. */
 export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, IrregularVerb[]][]; known: Set<string>; locale: Locale }) {
   return (
     <div className="flex flex-col gap-5">

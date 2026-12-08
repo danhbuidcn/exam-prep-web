@@ -1,6 +1,5 @@
 import { roadMessages } from "./road";
 
-// Texts of the S5 screens: placement check, plan ready, dashboard, study plan, statistics.
 export const planMessages = {
   vi: {
     ...roadMessages.vi,

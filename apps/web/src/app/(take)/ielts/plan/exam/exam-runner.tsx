@@ -19,9 +19,7 @@ const btnPri = cn(btn, "bg-primary text-primary-foreground hover:bg-primary/85")
 const btnOut = cn(btn, "border bg-card hover:bg-muted");
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-/** "Thi vượt chặng": intro → questions with instant feedback → result. The server grades the picks once. */
 export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { locale: Locale; allowed: boolean; unit: UnitInfo | null }) {
-  // A pass refreshes the road pages, so the server says "this unit is done" while the result is on screen: keep what was true at the start.
   const [{ allowed, unit }] = useState(() => ({ allowed: allowedNow, unit: unitNow }));
   const [stage, setStage] = useState<Stage>("intro");
   const [exam, setExam] = useState<UnitExam | null>(null);
@@ -66,7 +64,6 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
         try {
           sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify({ day: unit.lastDay, key: `d${unit.lastDay}i1`, allDone: true }));
         } catch {
-          /* the map just shows no toast */
         }
       }
       setStage("result");
@@ -74,7 +71,6 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
     [exam, locale, unit],
   );
 
-  // The clock runs while questions are on screen; at zero the unanswered ones count as wrong.
   useEffect(() => {
     if (stage !== "question") return;
     const timer = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);

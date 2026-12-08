@@ -113,7 +113,6 @@ describe("RoadMap", () => {
     fireEvent.click(screen.getByTestId("step-2"));
     const pop = document.querySelector(".upop")!;
     expect(pop.querySelectorAll("[data-testid=road-item]")).toHaveLength(3);
-    // The first open item is the suggestion, with a deep link that carries the road parameters.
     const suggested = pop.querySelector(".rwi.lit a")!;
     expect(suggested.getAttribute("href")).toBe("/ielts/vocab/review?kind=new&from=road&node=u1s2i2");
     expect(pop.querySelector(".rwi.ok a")?.textContent).toBe("Làm lại");

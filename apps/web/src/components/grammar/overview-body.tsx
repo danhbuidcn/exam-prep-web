@@ -11,8 +11,6 @@ import { card, chip, chipTone, type Overview } from "./shared";
 export const GRAMMAR_PAGE_SIZE = 100;
 export const GRAMMAR_FILTERS = ["skill"];
 
-/** Grammar home below the title: the "Next" card, links, then the topic list (L8: search + skill filter; all topics at once, grouped by tier in course order) and the review sets. */
-/** `searching`: a search or filter is on, so every tier opens. */
 export function OverviewBody({ data, locale, searching = false }: { data: Overview; locale: Locale; searching?: boolean }) {
   const tr = (key: string) => t(locale, key);
   const name = (x: { name_en: string; name_vi: string }) => (locale === "vi" ? x.name_vi : x.name_en);
@@ -21,7 +19,6 @@ export function OverviewBody({ data, locale, searching = false }: { data: Overvi
     { key: "skill", label: tr("list.f.skill"), options: (["w1", "w2", "speaking"] as const).map((s) => ({ value: s, label: tr(`grammar.skill.${s}`) })) },
   ];
   const groups = data.tiers.map((tier) => ({ tier, topics: data.list.items.filter((x) => x.tier === tier.code) })).filter((g) => g.topics.length > 0);
-  // Tiers fold like the mockup: the one being learned (the "Next" lesson's, else the first not finished) starts open.
   const nextSlug = next.kind === "lesson" && "topicSlug" in next ? next.topicSlug : null;
   const current = groups.find((g) => g.topics.some((x) => x.slug === nextSlug)) ?? groups.find((g) => g.topics.some((x) => x.done < x.lessons)) ?? groups[0];
 

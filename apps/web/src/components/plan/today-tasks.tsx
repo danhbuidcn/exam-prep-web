@@ -6,7 +6,6 @@ import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { btnPrimary, card } from "./shared";
 
-/** Overview's "Today": the same step and items as the Today screen (≤ 3), one big button to carry on. */
 export function TodayTasksCard({ plan, locale, resume }: { plan: TodayView; locale: Locale; resume?: ResumeCard | null }) {
   const tasks = todayTasks(plan);
   const started = tasks.done > 0;

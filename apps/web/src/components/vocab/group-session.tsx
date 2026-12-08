@@ -26,7 +26,6 @@ type StepKind = "hook" | "passage" | "card" | "contrast" | "match" | "fill" | "c
 type Step = { id: string; kind: StepKind; i?: number };
 const PRACTICE: StepKind[] = ["match", "fill", "coll", "form", "listen", "recall"];
 
-/** Steps of one group session, in the order of the F9 spec; steps without data (no contrast, no exercise) are left out. */
 export function buildSteps(group: Pick<GroupDetail, "words" | "contrast" | "exercises">): Step[] {
   const x = group.exercises;
   const steps: Step[] = [{ id: "hook", kind: "hook" }, { id: "passage", kind: "passage" }];
@@ -44,7 +43,6 @@ export function buildSteps(group: Pick<GroupDetail, "words" | "contrast" | "exer
 }
 
 const normalize = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
-/** One word-group lesson. Place and answers are kept in this browser across a reload until the lesson is finished. */
 export function GroupSession({ group, locale, roadNode, userId }: { group: GroupDetail; locale: Locale; roadNode: string | null; userId: string }) {
   return (
     <SavedScope scope={lessonScope(userId, "group", group.slug)}>
@@ -68,8 +66,6 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
   const next = nav.next;
   const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grp.s.exit"), href: "/ielts/vocab" };
 
-  // Every reached step stays mounted (hidden when not current): its answer and result are kept, an answered step shows
-  // read-only, and nothing is graded or saved twice when the learner goes back and forward again.
   const renderStep = (step: Step): React.ReactNode => {
     let body: React.ReactNode = null;
     switch (step.kind) {
@@ -249,7 +245,6 @@ function PassageStep({ group, locale, onNext }: { group: GroupDetail; locale: Lo
   );
 }
 
-/** Pairs: the matched ones move to the top, each pair on one numbered row; the rest wait below in their order. Every row is as tall as its taller cell. */
 function MatchStep({ id, group, locale, onResult, onNext }: { id: string; group: GroupDetail; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
   const tr = (key: string) => t(locale, key);
   const { words, definitions, match } = group.match;
@@ -333,7 +328,6 @@ function ListenStep({ id, group, locale, onResult, onNext }: { id: string; group
     setOk(right);
     onResult(right && firstTry);
   };
-  // A wrong answer stays editable: the first miss gives a hint, the answer shows after the second.
   const check = () => {
     if (ok !== null || !typed.trim()) return;
     if (normalize(typed) === normalize(x.answer)) return finish(true, tries === 0);

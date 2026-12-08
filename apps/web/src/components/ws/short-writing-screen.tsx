@@ -22,7 +22,6 @@ const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2
 const WRITING_HREF = "/ielts/mock-tests?skill=writing";
 const POLL_MS = 3000;
 
-/** F9: `/ielts/writing/short` — write 3 sentences or one paragraph, then AI comments on each sentence. */
 export function ShortWritingScreen({ initial, locale, roadNode }: { initial: ShortWritingView; locale: Locale; roadNode: string | null }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -59,14 +58,11 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
     return () => clearInterval(id);
   }, [save.state, flush]);
 
-  // Put the attempt id in the URL once it is submitted. Done in an effect, after the road saves its progress (a child effect runs
-  // first): a navigation started before that holds the saving server action back.
   useEffect(() => {
     if (data.state === "draft" || new URLSearchParams(window.location.search).get("id") === data.id) return;
     router.replace(`/ielts/writing/short?mode=${data.mode}&unit=${data.unit}&id=${data.id}${roadNode ? `&from=road&node=${roadNode}` : ""}`, { scroll: false });
   }, [data.state, data.id, data.mode, data.unit, roadNode, router]);
 
-  // While AI grades, ask again every few seconds.
   useEffect(() => {
     if (data.state !== "grading") return;
     const id = setInterval(() => {
@@ -199,7 +195,6 @@ function Editor({ data, text, onChange, onBlur, save, locale, grammar }: { data:
     mode === "sentence"
       ? sentences < SENTENCES_NEEDED ? fill(tr("sw.needSentences"), { n: SENTENCES_NEEDED - sentences }) : ""
       : words < PARAGRAPH_MIN_WORDS ? fill(tr("sw.needWords"), { n: PARAGRAPH_MIN_WORDS - words }) : words > PARAGRAPH_MAX_WORDS ? tr("sw.tooLong") : "";
-  // Countable requirements tick as the learner types; the others are checked by AI.
   const reqs: { label: string; ok: boolean | null }[] =
     mode === "sentence"
       ? [{ label: tr("sw.req.sentences"), ok: sentences >= SENTENCES_NEEDED }, { label: fill(tr("sw.req.grammar"), { grammar }), ok: null }]
@@ -251,7 +246,6 @@ function Editor({ data, text, onChange, onBlur, save, locale, grammar }: { data:
   );
 }
 
-/** The sentence with each wrong part struck through (red) and its fix right after (green). */
 function Marked({ text, fixes }: { text: string; fixes: ShortResult["sentences"][number]["fixes"] }) {
   const parts: React.ReactNode[] = [];
   let rest = text;

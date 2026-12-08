@@ -16,10 +16,8 @@ import { ROAD_JUST_KEY, ROAD_MILESTONE_KEY } from "./road-node";
 import { Ring, StepBody } from "./road-parts";
 
 export type RoadJust = { step: StepRef; stepComplete: boolean; opened: StepRef | null; firstToday: boolean; streak: number; stepDone: number; stepTotal: number; itemTitle: string };
-/** Left by the milestone page after a graded check: the card above the unit banner. */
 export type RoadMilestoneJust = { m: number; passed: boolean; focus: RetryFocus; nextUnit: number | null };
 
-/** Left offset (px) of each step button, repeating: the path winds around the middle. */
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
 
 const subscribeWide = (cb: () => void) => {
@@ -27,7 +25,6 @@ const subscribeWide = (cb: () => void) => {
   query.addEventListener("change", cb);
   return () => query.removeEventListener("change", cb);
 };
-/** True from 1024px: the step details live in the right column instead of under the button. */
 function useWide() {
   return useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
 }
@@ -58,7 +55,6 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const scrolled = useRef(false);
 
-  // A new server snapshot (after finishing an item or skipping the check) replaces what was cached for the current unit.
   useEffect(() => {
     setCache((old) => ({ ...old, [road.current.key]: road.current.steps }));
   }, [road]);
@@ -79,7 +75,6 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     if (top) rootRef.current?.style.setProperty("--rtop-h", `${top.offsetHeight}px`);
   });
 
-  // Back from a take screen: a toast says what happened, the button of the finished step pops.
   useEffect(() => {
     const graded = readOnce<RoadMilestoneJust>(ROAD_MILESTONE_KEY);
     if (graded) {
@@ -100,13 +95,10 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     } else {
       toast(fill(t(locale, "road.toastItem"), { item: info.itemTitle }), { description: fill(t(locale, "road.toastItemBody"), { step: name, x: info.stepDone, y: info.stepTotal }) });
     }
-    // Not cleared on unmount: React StrictMode runs this effect twice in development, and the stored note is read only once.
     setTimeout(() => setJust(null), 2600);
-    // Runs once per visit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Open on the current step.
   useEffect(() => {
     if (scrolled.current) return;
     const target = rootRef.current?.querySelector<HTMLElement>(".road-un.lit") ?? rootRef.current?.querySelector<HTMLElement>(".road-un.just");
@@ -115,7 +107,6 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     revealOnOpen(target);
   }, [steps]);
 
-  /** Shows the road unit at `next` (a position in `road.units`: retry units sit between the numbered ones). */
   const goUnit = useCallback(
     (next: number) => {
       const key = road.units[Math.max(0, Math.min(road.units.length - 1, next))].key;
@@ -174,7 +165,6 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     setSelected(step.no);
   };
 
-  // Map layout: y of each button, plus the popover under the selected one (< 1024).
   const selNo = selected ?? (wide ? (unit === currentUnit ? (current?.no ?? null) : null) : null);
   const selStep = selNo != null ? (steps?.find((s) => s.no === selNo && s.state !== "locked") ?? null) : null;
   const nodes: React.ReactNode[] = [];
@@ -331,7 +321,6 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
                 <ChevronLeft className="size-5" aria-hidden />
               </button>
               <button type="button" className="ubn-m" onClick={() => setPicker((p) => !p)} aria-expanded={picker} data-testid="unit-banner">
-                {/* Format units name their main question type on top and the tier at the bottom (F11). */}
                 <small>{retry ? fill(t(locale, "road.retryTag"), { m: retry.m }) : fill(t(locale, "road.unitTag"), { n: unit, tier: unitInfo.questionType ? unitFocus(locale, unitInfo) : tierName(locale, tier) })}</small>
                 <b>{retry ? t(locale, "road.retryTitle") : t(locale, `road.topic.${topic}`)}</b>
                 <span>
@@ -532,7 +521,6 @@ function UnitPicker({ road, unitKey, locale, onPick }: { road: RoadView; unitKey
   );
 }
 
-/** "Chặng 13 · Nhà ở", or "Chặng Ôn luyện · Mốc 1". */
 function unitRowName(locale: Locale, unit: RoadView["units"][number]): string {
   return unit.retry ? fill(t(locale, "road.retryTag"), { m: unit.retry.m }) : fill(t(locale, "road.unitRow"), { n: unit.index, topic: t(locale, `road.topic.${unit.topic}`) });
 }

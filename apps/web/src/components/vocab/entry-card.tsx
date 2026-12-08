@@ -43,11 +43,6 @@ function Listen({ word, locale }: { word: GroupWord; locale: Locale }) {
   );
 }
 
-/**
- * The dictionary-style card of one word (F9): title with parts colours, how it is built and why it means this,
- * meanings with examples, quick idea and scene, family, collocations, differences, mistakes, IELTS tip, takeaway.
- * `compact` = the short version used in dialogs: meaning, one example, collocations.
- */
 export function EntryCard({ word, locale, compact = false, className }: { word: GroupWord; locale: Locale; compact?: boolean; className?: string }) {
   const tr = (key: string) => t(locale, key);
   const e = word.entry;

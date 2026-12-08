@@ -13,7 +13,6 @@ import { answerText, btnOutline, btnPrimary, card, lessonHref, type Lang, type M
 
 const PAGE = 30;
 
-/** API answer of GET /ielts/grammar/mistake-list. */
 export type MistakePage = ListResult<Mistake> & {
   totalAll: number;
   lessonCounts: Record<string, number>;
@@ -21,7 +20,6 @@ export type MistakePage = ListResult<Mistake> & {
   explainLang: Lang;
 };
 
-/** F6 list (L7): "N câu vẫn còn sai" + practise all, search, topic filter, groups topic › lesson, 30 cards then "Xem thêm 30". */
 export function MistakeList({ page, locale }: { page: MistakePage; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const search = useSearchParams();

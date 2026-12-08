@@ -33,7 +33,6 @@ export function SpeakingScreen({
   locale: Locale;
   exitHref: string;
   impromptu?: ImpromptuOptions;
-  /** Opened from the road (`?from=road&node=`): exit says "‹ Lộ trình", the result marks the item. */
   roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
@@ -57,7 +56,6 @@ export function SpeakingScreen({
   const { mic, ensureStream, start, stop, recording, seconds, level } = useRecorder();
   const finished = useRef(false);
 
-  // Examiner voice: the browser's speech (no audio files yet). Failure → read the question below.
   const speak = useCallback((text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return setTtsError(true);
     try {
@@ -78,7 +76,6 @@ export function SpeakingScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, mic]);
 
-  // Part 2 preparation countdown: at 0 nothing starts by itself.
   useEffect(() => {
     if (phase !== "prep") return;
     const id = setInterval(() => setPrepLeft((s) => (s > 0 ? s - 1 : 0)), 1000);

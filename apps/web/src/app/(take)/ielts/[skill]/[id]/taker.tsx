@@ -48,7 +48,6 @@ export function Taker({ attempt, test, locale, exam, roadNode = null }: { attemp
   const mounted = useRef(Date.now());
   const submitted = useRef(false);
 
-  // The browser copy is the working copy: a reload keeps every answer. The server copy is written on leave / part change / submit.
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null") as AttemptAnswers | null;
@@ -56,12 +55,10 @@ export function Taker({ attempt, test, locale, exam, roadNode = null }: { attemp
     } catch {}
     setRestored(true);
   }, [storageKey, attempt.answers]);
-  // Write only after the saved copy was read, or the first empty render wipes it (React Strict Mode runs effects twice).
   useEffect(() => {
     if (!restored) return;
     try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {}
   }, [answers, storageKey, restored]);
-  // Highlights and notes live only in the browser, per attempt.
   useEffect(() => {
     try {
       setHighlights(JSON.parse(localStorage.getItem(`hl:${attempt.id}`) ?? "{}"));
@@ -74,7 +71,6 @@ export function Taker({ attempt, test, locale, exam, roadNode = null }: { attemp
       localStorage.setItem(`notes:${attempt.id}`, notes);
     } catch {}
   }, [highlights, notes, attempt.id]);
-  // The three places this screen leaves to: load them while the learner works so Submit / Exit do not wait for the next page.
   useEffect(() => {
     router.prefetch(exam ? `/ielts/exam/run/${exam.parentId}` : `/ielts/${skill}/${test.id}/result?attempt=${attempt.id}`);
     router.prefetch(exam ? "/ielts/exam" : "/ielts/mock-tests");

@@ -1,5 +1,3 @@
-// Content of the user guide (/guide). Matches the released product; mockup: docs/specs/design/screens/user-guide.md.
-// Articles live here (vi, en) and in guide-more.ts; questions in guide-faq.ts.
 import { faqGroups } from "./guide-faq";
 import { moreEn, moreVi } from "./guide-more";
 
@@ -9,21 +7,17 @@ export type GuideSectionId =
   | "mock" | "tools" | "errorlog" | "tutor" | "progress" | "account" | "tips";
 export type GuideSection = {
   id: GuideSectionId; title: string; lead: string; steps: string[]; tip: string;
-  /** Extra callouts shown after the tip. */
   note?: string; important?: string; links: GuideLink[];
 };
 export type GuideLocale = "vi" | "en";
 
-/** Date of the last edit of the guide, shown as "last updated". */
 export const GUIDE_UPDATED = "2026-12-03";
 
-/** Reading order of the articles (also the order of Previous / Next and the contents list). */
 const ORDER: GuideSectionId[] = [
   "start", "today", "road", "vocab", "grammar", "dictation", "pron", "skills", "shadowing",
   "mock", "tools", "errorlog", "tutor", "progress", "account", "tips",
 ];
 
-/** Articles that have a screenshot: `public/guide/<id>-light.webp` + `-dark.webp`, made by tools/guide-shots.mjs. */
 export const GUIDE_IMAGES: Partial<Record<GuideSectionId, { alt: Record<GuideLocale, string> }>> = {
   today: { alt: { vi: "Màn Hôm nay: các mục học trong ngày", en: "The Today screen with the tasks of the day" } },
   road: { alt: { vi: "Đường học chia thành các chặng và bước", en: "The study road split into stages and steps" } },
@@ -383,7 +377,6 @@ export function guideSections(locale: GuideLocale): GuideSection[] {
   return ORDER.map((id) => all.find((section) => section.id === id)!);
 }
 
-/** Lowercase, strip accents so "mat khau" finds "mật khẩu". */
 export function foldText(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 }
@@ -397,7 +390,6 @@ export function sectionMatches(section: GuideSection, query: string): boolean {
   return !needle || foldText(sectionText(section)).includes(needle);
 }
 
-/** Articles and questions that contain `query` (accents ignored). */
 export function searchGuide(locale: GuideLocale, query: string) {
   const needle = foldText(query.trim());
   const sections = guideSections(locale).filter((section) => sectionMatches(section, query));
@@ -405,7 +397,6 @@ export function searchGuide(locale: GuideLocale, query: string) {
   return { sections, questions };
 }
 
-/** Splits `text` into pieces, marking the ones that match `query` (accents ignored, same length as the original text). */
 export function highlightParts(text: string, query: string): { text: string; match: boolean }[] {
   const needle = foldText(query.trim());
   if (!needle) return [{ text, match: false }];

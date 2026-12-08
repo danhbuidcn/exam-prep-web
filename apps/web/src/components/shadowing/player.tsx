@@ -34,7 +34,6 @@ const WAITS: Wait[] = ["off", "hand", "3", "5", "10", "15"];
 
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z'-]/g, "").replace(/^'+|'+$/g, "");
 
-/** F2: listen to one sentence at a time, repeat it, record and see each word marked right / wrong / missing. */
 export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; locale: Locale; backHref: string }) {
   const tr = (key: string) => t(locale, key);
   const lines = lesson.lines;
@@ -84,7 +83,6 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
     lineRefs.current[at]?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [at]);
 
-  /** Plays sentence `i` once; resolves false when it could not play or was stopped. */
   const playOnce = useCallback(
     (i: number, token: number): Promise<boolean> =>
       new Promise((resolve) => {
@@ -94,7 +92,6 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
         if (line.audioUrl) {
           if (!audio.current) audio.current = new Audio();
           const el = audio.current;
-          // Own audio: every sentence is a time range inside one file, so keep the file loaded and seek.
           const clip = line.start !== undefined && line.end !== undefined ? { start: line.start, end: line.end } : null;
           if (loadedUrl.current !== line.audioUrl) {
             el.src = line.audioUrl;
@@ -135,7 +132,6 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
     [lines],
   );
 
-  /** Plays from sentence `i`: repeat count, then the pause setting decides whether to move on. */
   const playFrom = useCallback(
     async (i: number) => {
       halt();
@@ -463,7 +459,6 @@ function OptionRow({ label, values, value, onChange }: { label: string; values: 
   );
 }
 
-/** Tap a word → library entry (IPA, part of speech, Vietnamese meaning) and "Save word" into My words. */
 function WordDialog({ word, onClose, lesson, sentence, locale }: { word: string | null; onClose: () => void; lesson: Lesson; sentence: string; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   const [entry, setEntry] = useState<LibraryWord | null | undefined>(undefined);

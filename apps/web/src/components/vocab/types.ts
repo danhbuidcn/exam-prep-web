@@ -1,4 +1,3 @@
-// Response shapes of /api/v1/ielts/vocab/* used by the vocab screens (see apps/api/src/s3-routes.ts).
 import type { LibraryWord, MasteryStatus, MyWord, PreviewRow, SessionStep, SrsSettings, WordKind, WordSource } from "@exam-prep/core";
 
 export type { LibraryWord, MasteryStatus, MyWord, PreviewRow, SessionStep, SrsSettings, WordKind, WordSource };
