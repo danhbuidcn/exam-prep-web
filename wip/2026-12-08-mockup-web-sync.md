@@ -1,0 +1,29 @@
+# Mockup ↔ web giống nhau (hành vi, màu, giao diện)
+
+Trạng thái: 📝 chờ owner duyệt plan
+
+### Input
+Owner 2026-12-08: "web và mock up khác nhau quá nhiều, về cả hành vi và màu, giao diện. phải fix cả mock up và giao diện cho giống nhau". Ảnh owner: mockup `#/redesign/practice` (sidebar còn "Tôi", ô Luyện tập 4 cột, Gia sư AI là khung bên phải) khác bản web.
+Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố cục, trống quá nhiều" (màn học Phát âm ở 1920 px).
+
+### Output
+- Mỗi màn web có đúng 1 màn mockup tương ứng, và hai bên giống nhau về bố cục, màu, chữ, hành vi (bấm gì → đi đâu, trạng thái rỗng/lỗi/tải).
+- Mockup chỉ còn **1 bản hiện hành** cho mỗi màn. Bản cũ (redesign/road/road7 chồng lên nhau) gom vào mục "Lưu trữ" hoặc xoá, để không ai so nhầm.
+- Có công cụ chụp **mockup ↔ web cạnh nhau** (1440 + 390) chạy lại được, ra bảng lệch theo màn.
+
+### Context
+- Màu gốc (biến CSS) mockup `demo/css/base.css` và web `apps/web/src/app/globals.css` **đã trùng nhau** (đo 2026-12-08). Lệch nằm ở từng màn/thành phần.
+- Mockup: 19 nhóm, 533 trạng thái (`js/screens/*.js`). Công cụ có sẵn: `tools/mockup-shots.mjs`, `tools/ui-ux-pass.mjs`.
+- Bên nào đúng khi lệch (đề xuất, chờ owner): (1) quyết định mới nhất của owner thắng (vd. "Tôi" chỉ ở chân sidebar, 2026-12-08); (2) **hành vi** theo web (đã chạy thật, có test); (3) **giao diện/màu/bố cục** theo mockup, trừ chỗ mockup để trống nhiều hoặc trái (1). Mỗi lần chọn ghi 1 dòng lý do trong bảng lệch.
+
+### Plan
+- [x] Màn học: bố cục chung (rộng 920 px, canh giữa dọc ≥ 1440) cho Phát âm, Chính tả, Ngữ pháp, Ôn từ, Bài học, Thi vượt → `components/take/stage.ts`, commit `f7f0d5dd`.
+- [ ] Bảng ghép cặp màn web ↔ trạng thái mockup hiện hành (route → hash), đánh dấu bản mockup cũ.
+- [ ] Công cụ `tools/mockup-vs-web.mjs`: chụp cặp cạnh nhau 1440 + 390 → `docs/reviews/2026-12-08-mockup-web/` + bảng lệch (bố cục · màu · chữ · hành vi), xếp 🔴/🟠/🟡.
+- [ ] Sửa phần dùng chung trước: sidebar + chân sidebar, thanh trên, Gia sư AI (khung bên phải hay trang riêng), ô Luyện tập, thẻ/nút/khoảng cách.
+- [ ] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit.
+- [ ] Gom bản mockup cũ vào "Lưu trữ"; cập nhật `docs/specs/design/README.md`.
+- [ ] Toàn bộ test + quét 390/768/1440/1920 × sáng/tối; release theo `docs/release.md`.
+
+### Kết quả
+- (đang làm)
