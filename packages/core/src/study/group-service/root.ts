@@ -1,7 +1,7 @@
-import { contentDb } from "../../content/client";
-import { check } from "../../db/check";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import { check } from "../../platform/database/check-result";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { masteryOf } from "../srs";
 import { firstSense } from "../word-entry";
 import { ENTRY_COLUMNS, nextGroupOf, readGroupRows, readProgress, toGroupWord, type WordRow } from "./repo";

@@ -1,5 +1,5 @@
-import { NotFoundError } from "../errors";
-import { contentDb } from "./client";
+import { NotFoundError } from "../platform/errors";
+import { contentDb } from "../platform/database/content-client";
 
 const TABLES = ["tests"] as const;
 export type ContentTable = (typeof TABLES)[number];

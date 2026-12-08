@@ -1,11 +1,11 @@
 import type { AttemptAnswers } from "@exam-prep/shared";
 import { getTestById } from "../../content/tests-repo";
-import { contentDb } from "../../content/client";
+import { contentDb } from "../../platform/database/content-client";
 import { ensureContentExists } from "../../content/ensure-exists";
 import { type BandWord, type Cefr, type Skill } from "../../scoring";
 import { type PartResult } from "../../scoring/grade-test";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 
 export type AttemptMode = "practice" | "drill" | "exam";
 

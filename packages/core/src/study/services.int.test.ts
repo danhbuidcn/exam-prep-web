@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { contentDb, hasContentDb } from "../content/client";
+import { contentDb, hasContentDb } from "../platform/database/content-client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { answerGrammar, grammarCatalog, grammarExercises, grammarMistakes, grammarOverview, answerGrammarCheck, startGrammarCheck } from "./grammar-service";
 import { dictationWords } from "./answers";
 import { checkDictationSentence, dictationHint, getDictation, listDictation, revealDictationSentence, startDictation } from "./dictation-service";

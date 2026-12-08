@@ -1,7 +1,7 @@
 import { POLICY_VERSION, todayInTimezone, CONSENT_KINDS, type ConsentKind } from "@exam-prep/shared";
-import { getStore } from "../ai/store";
-import { db as adminDb } from "../db/admin";
-import type { UserContext } from "../user-context";
+import { getStore } from "../platform/ai/ai-job-store";
+import { db as adminDb } from "../platform/database/supabase-admin";
+import type { UserContext } from "../platform/user-context";
 
 export type ConsentState = { granted: boolean; policy_version: string; created_at: string } | null;
 export type Consents = Record<ConsentKind, ConsentState>;

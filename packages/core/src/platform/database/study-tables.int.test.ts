@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { adminContentDb, contentDb, hasContentDb } from "../content/client";
-import { createTestUser, hasSupabase, type TestUser } from "../test/users";
+import { adminContentDb, contentDb, hasContentDb } from "./content-client";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
 
 describe.skipIf(!hasSupabase)("S3 personal tables and row-level security", () => {
   let a: TestUser;

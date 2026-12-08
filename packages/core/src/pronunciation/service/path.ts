@@ -1,5 +1,5 @@
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { audioBeforeAnswer, itemForLearner } from "../grade";
 import { composeReview, currentStep, nextStepOf, PRON_UNITS, reviewCardSteps, stepStates, unitStepCounts } from "../path";
 import { Content, MistakeRow, audioUrl, cardsOf, content, openMistakes, pathStep, progressRows, refOf } from "./content";

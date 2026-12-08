@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { aiAvailable, askNow } from "../../ai/jobs";
+import { aiAvailable, askNow } from "../../platform/ai/ai-jobs";
 import { awardXpOnce } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { sentenceCheck } from "../ai-handlers";
 import { type ChoiceWord } from "../session";
 import { daysUntil, newCardState, ratingNumber, reviewCard, type SrsCardState, type SrsDirection, type SrsRating } from "../srs";
 import { pageAll, resolveMyWords, wordsByIds } from "../vocab-service";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { Exercise, directionsOf, exerciseFor, readSrsSettings } from "./settings";
 import { SessionStep, SessionWord, distractorPool, withChoices } from "./steps";
 

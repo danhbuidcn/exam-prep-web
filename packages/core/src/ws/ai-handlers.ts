@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { registerHandler, type JobHandler } from "../ai/jobs";
+import { registerHandler, type JobHandler } from "../platform/ai/ai-jobs";
 
 export const PROMPT_VERSION = 1;
 

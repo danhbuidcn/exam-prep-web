@@ -1,9 +1,9 @@
-import { quotaStatus } from "../../ai/budget";
-import { aiAvailable, askNow } from "../../ai/jobs";
-import { NotFoundError } from "../../errors";
+import { quotaStatus } from "../../platform/ai/ai-budget";
+import { aiAvailable, askNow } from "../../platform/ai/ai-jobs";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { sentenceCheck } from "../../study/ai-handlers";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { PROMPT_VERSION, rewriteCheck } from "../ai-handlers";
 import { check, today, userLang } from "../jobs-state";
 import { FeedbackRow, RewriteCard, applyHistory, buildCards, cardHistory, isDone, readFeedback } from "./cards";

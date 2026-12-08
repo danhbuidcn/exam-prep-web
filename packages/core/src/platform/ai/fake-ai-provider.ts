@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { AiProvider } from "./provider";
+import type { AiProvider } from "./ai-provider";
 
 export class FakeProvider implements AiProvider {
   name = "fake";

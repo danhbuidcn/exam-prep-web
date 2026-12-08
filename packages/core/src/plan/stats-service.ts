@@ -2,7 +2,7 @@ import { readHistory, type HistoryItem } from "../attempts/service";
 import { dailyGoalXp } from "../progress/daily-goal";
 import { localDay } from "../progress/streak";
 import { wordsByIds } from "../study/vocab-service";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "./band";
 import type { DayActivity } from "./completion";
 import { readActivity, readBandInput, readGradedBands, readPlanProfile, readTypeStats, type GradedPoint } from "./data";
@@ -10,7 +10,7 @@ import { addDays, mondayOf } from "./dates";
 import { masteryOf, type MasteryState } from "./mastery";
 import type { TypeStat } from "./pick-content";
 import { xpBucketBounds, xpSeries, type XpSeries } from "./xp-buckets";
-import { check } from "../db/check";
+import { check } from "../platform/database/check-result";
 
 export const STATS_RANGES = ["week", "month", "3m", "6m", "all"] as const;
 export type StatsRange = (typeof STATS_RANGES)[number];

@@ -1,8 +1,8 @@
 import { listOf, parseListParams, runList, type ListResult, type ListSpec } from "@exam-prep/shared";
-import { aiAvailable } from "../../ai/jobs";
-import { contentDb } from "../../content/client";
-import { check } from "../../db/check";
-import type { UserContext } from "../../user-context";
+import { aiAvailable } from "../../platform/ai/ai-jobs";
+import { contentDb } from "../../platform/database/content-client";
+import { check } from "../../platform/database/check-result";
+import type { UserContext } from "../../platform/user-context";
 import { vocabToday } from "../vocab-service";
 import { accuracyOf, nextGroupOf, readGroupRows, readProgress, type GroupRow } from "./repo";
 import type { GroupCard, GroupList, RootCard } from "./types";

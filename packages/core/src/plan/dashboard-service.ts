@@ -1,6 +1,6 @@
-import { contentDb } from "../content/client";
+import { contentDb } from "../platform/database/content-client";
 import { localDay } from "../progress/streak";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { predictBands, tierOf, type Tier } from "./band";
 import { readBandInput, readPlacement, readPlanProfile } from "./data";
 import { daysBetween } from "./dates";

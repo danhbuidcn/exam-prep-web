@@ -1,8 +1,8 @@
-import { NotFoundError } from "../../errors";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { dictationWords, dictationXp, gradeDictation } from "../answers";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { DICTATION_REVEAL_HINTS, DictationMode, SentenceResult, attemptRow, boxPositions, firstSeenHere, hintsForXp, item } from "./repo";
 
 export async function startDictation(ctx: UserContext, id: string, mode: DictationMode) {

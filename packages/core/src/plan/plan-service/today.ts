@@ -1,8 +1,8 @@
 import { HOURS_PER_BAND } from "@exam-prep/shared";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../band";
 import { readBandInput, readPlanProfile } from "../data";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { TodayPlan, loadLearner, routeOf, toView } from "./learner";
 import { PlanState, ensurePlan, ensureWeek, insertTasks, readItems, weekTasks } from "./week";
 

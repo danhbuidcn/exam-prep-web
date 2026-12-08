@@ -1,5 +1,5 @@
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { type SpeakingResult, type WritingResult } from "../ai-handlers";
 import { check } from "../jobs-state";
 

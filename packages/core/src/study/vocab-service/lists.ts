@@ -1,7 +1,7 @@
 import { listOf, type ListResult, type ListSpec } from "@exam-prep/shared";
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
-import { check } from "../../db/check";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
+import { check } from "../../platform/database/check-result";
 import { myStates, stateOf } from "./repo";
 
 export async function listCollocations(ctx: UserContext) {

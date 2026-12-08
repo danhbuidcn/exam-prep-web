@@ -1,5 +1,5 @@
-import { contentDb } from "../content/client";
-import { NotFoundError } from "../errors";
+import { contentDb } from "../platform/database/content-client";
+import { NotFoundError } from "../platform/errors";
 
 export type ChartSeries = { name: string; values: number[]; chart?: "line" | "bar" | "pie" };
 export type Chart = {

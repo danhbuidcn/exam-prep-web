@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 
 import { readProfile, updateProfile } from "./repo";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 
 let ctx: UserContext;
 

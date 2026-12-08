@@ -1,5 +1,5 @@
 import type { TestBody } from "@exam-prep/shared";
-import { contentDb } from "./client";
+import { contentDb } from "../platform/database/content-client";
 
 export type TestSummary = {
   id: string;

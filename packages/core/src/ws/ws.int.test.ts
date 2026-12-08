@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hasContentDb } from "../content/client";
+import { hasContentDb } from "../platform/database/content-client";
 import { admin, createTestUser, hasSupabase, type TestUser } from "../test/users";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { checkRewrite, listFeedback, listWsMistakes, revealRewrite, rewriteCards } from "./feedback-service";
 import { fixtureTranscriber, setTranscriber } from "./speech";
 import { finishSpeaking, listSpeaking, refreshSpeaking, saveAnswer, skipAnswer, speakingForTaking, speakingResult, spinImpromptu, startImpromptu, startSpeaking } from "./speaking-service";

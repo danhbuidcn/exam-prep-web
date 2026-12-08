@@ -1,6 +1,6 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import type { UserContext } from "../../user-context";
-import { check } from "../../db/check";
+import type { UserContext } from "../../platform/user-context";
+import { check } from "../../platform/database/check-result";
 import { checkResults, grammarCatalog, latestCheck, myProgress, orderedLessons, practiceOf } from "./catalog";
 
 export const GRAMMAR_TOPIC_LIST: ListSpec<{ name_en: string; name_vi: string; tier: string; skills: readonly string[] }> = {

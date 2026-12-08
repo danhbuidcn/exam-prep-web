@@ -1,7 +1,7 @@
-import { enqueue } from "../../ai/jobs";
-import { db } from "../../db/admin";
-import { ConflictError, NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { enqueue } from "../../platform/ai/ai-jobs";
+import { db } from "../../platform/database/supabase-admin";
+import { ConflictError, NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { gradeSpeaking, PROMPT_VERSION, type GradeSpeakingInput } from "../ai-handlers";
 import { check, userLang } from "../jobs-state";
 import { speechMetrics } from "../metrics";

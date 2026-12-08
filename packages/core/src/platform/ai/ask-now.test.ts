@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { askNow, type JobHandler } from "./jobs";
-import { FakeProvider } from "./fake";
-import { memoryStore, setStore } from "./store";
-import type { AiProvider } from "./provider";
+import { askNow, type JobHandler } from "./ai-jobs";
+import { FakeProvider } from "./fake-ai-provider";
+import { memoryStore, setStore } from "./ai-job-store";
+import type { AiProvider } from "./ai-provider";
 
 const handler: JobHandler<{ text: string }, { ok: boolean }> = {
   kind: "test_check",

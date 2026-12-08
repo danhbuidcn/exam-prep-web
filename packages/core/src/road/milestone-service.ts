@@ -1,11 +1,11 @@
-import { ConflictError, NotFoundError } from "../errors";
+import { ConflictError, NotFoundError } from "../platform/errors";
 import type { SkillCode, Tier } from "../plan/band";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "./curriculum";
 import { evaluateMilestone, milestoneTarget, retrySegmentKey, type MilestoneEvaluation, type RetryFocus } from "./milestone";
 import { roadProgress, type RoadProgress } from "./progress";
 import { CHECK_COLS, finishRoadItem, learnedWords, loadRoad, milestoneRecords, stepRef, type CheckRow, type Loaded, type RoadDoneResult, type StepRef } from "./service";
-import { check } from "../db/check";
+import { check } from "../platform/database/check-result";
 
 export const EXAM_HREF = "/ielts/exam";
 

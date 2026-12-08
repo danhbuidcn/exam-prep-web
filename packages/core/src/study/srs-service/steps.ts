@@ -1,8 +1,8 @@
-import { contentDb } from "../../content/client";
+import { contentDb } from "../../platform/database/content-client";
 import { pickDistractors, type ChoiceWord } from "../session";
 import { type SrsDirection } from "../srs";
 import { toLibraryWord, type LibraryWord } from "../vocab-service";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { Exercise } from "./settings";
 
 export interface SessionWord {

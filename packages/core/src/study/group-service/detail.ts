@@ -1,8 +1,8 @@
-import { aiAvailable } from "../../ai/jobs";
-import { contentDb } from "../../content/client";
-import { check } from "../../db/check";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { aiAvailable } from "../../platform/ai/ai-jobs";
+import { contentDb } from "../../platform/database/content-client";
+import { check } from "../../platform/database/check-result";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { firstSense, hashOf, parsePassage, shuffleOptions, type GroupType } from "../word-entry";
 import { entriesByIds, nextGroupOf, readGroupRows, readProgress, type GroupRow, type ProgressRow } from "./repo";
 import type { GroupContrast, GroupDetail, GroupExercises, GroupWord, Mcq } from "./types";

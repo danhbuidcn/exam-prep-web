@@ -1,6 +1,6 @@
-import { runPending } from "../../ai/jobs";
-import { ConflictError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { runPending } from "../../platform/ai/ai-jobs";
+import { ConflictError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { gradeWriting, type WritingResult } from "../ai-handlers";
 import { finalizeWriting, mistakeTypes } from "../finalize";
 import { grammarTopicFor } from "../grammar-map";

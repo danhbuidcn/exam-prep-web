@@ -1,6 +1,6 @@
 import { profileUpdateSchema, type Database, type Profile, type ProfileUpdate } from "@exam-prep/shared";
 import { startUnitFromSurvey } from "../road/curriculum";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 
 type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tables"][T]["Update"];
 

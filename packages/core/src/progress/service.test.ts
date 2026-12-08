@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 
 let ctx: UserContext;

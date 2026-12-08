@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { askNow, registerHandler, type AskResult, type JobHandler } from "../ai/jobs";
-import type { UserContext } from "../user-context";
+import { askNow, registerHandler, type AskResult, type JobHandler } from "../platform/ai/ai-jobs";
+import type { UserContext } from "../platform/user-context";
 import { gradeWriting, PROMPT_VERSION, type WritingResult } from "./ai-handlers";
 import { finalizeWriting } from "./finalize";
 import { userLang } from "./jobs-state";

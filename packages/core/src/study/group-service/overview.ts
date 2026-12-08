@@ -1,6 +1,6 @@
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { dayNumber, localDay } from "../../progress/streak";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { masteryOf } from "../srs";
 import { pageAll } from "../vocab-service";
 import { readGroupRows } from "./repo";

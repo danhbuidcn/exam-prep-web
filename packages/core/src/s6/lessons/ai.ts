@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { askNow, type JobHandler } from "../../ai/jobs";
-import { NotFoundError } from "../../errors";
+import { askNow, type JobHandler } from "../../platform/ai/ai-jobs";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { XP } from "../../progress/xp";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { flattenSteps, lessonByCode } from "./catalog";
 
 export type LessonCheckResult = { ok: boolean; feedback_vi: string; better: string };

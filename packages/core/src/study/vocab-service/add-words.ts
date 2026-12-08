@@ -1,7 +1,7 @@
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
 import { parseWordFile, parseWordList, type ParsedWord } from "../word-list";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { resolveMyWords, saveWord, updateMeaning } from "./my-words";
 import { LibraryWord, WORD_COLUMNS, WordKind, WordRow, WordSource, toLibraryWord } from "./repo";
 

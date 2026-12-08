@@ -1,6 +1,6 @@
 import type { Profile } from "@exam-prep/shared";
 import { readProfile } from "../profile/repo";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { BADGES, newlyEarned } from "./badges";
 import { dailyGoalOf, xpOnDay, type DailyGoal } from "./daily-goal";
 import { dayNumber, localDay } from "./streak";

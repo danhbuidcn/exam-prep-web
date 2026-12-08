@@ -1,5 +1,5 @@
 import { localDay } from "../../progress/streak";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { tierOf, type SkillCode, type Tier } from "../band";
 import { completedTasks, type OpenTask } from "../completion";
 import { readActivity, readExamBands, readPartPool, readTypeStats, type PlanProfile } from "../data";
@@ -8,7 +8,7 @@ import { examSundays, generateWeek, type GeneratedTask } from "../generate-week"
 import { defaultSlotOf, EXTENSION_WEEKS, milestoneOfWeek, type Milestone } from "../milestones";
 import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../pick-content";
 import { AVAILABLE_KINDS, type PlanKind } from "../week-template";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { ITEM_COLUMNS, ItemRow, Learner, PLAN_COLUMNS, PlanRow, focusSkills, loadLearner, routeOf } from "./learner";
 
 export async function checkMilestones(ctx: UserContext, profile: PlanProfile, fromWeek: number, currentWeek: number): Promise<number[]> {

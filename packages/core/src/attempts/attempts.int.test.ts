@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers, TestBody } from "@exam-prep/shared";
-import { hasContentDb } from "../content/client";
+import { hasContentDb } from "../platform/database/content-client";
 import { getTestById } from "../content/tests-repo";
 import { testXpRef } from "../progress/service";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";

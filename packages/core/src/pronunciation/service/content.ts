@@ -1,7 +1,7 @@
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
 import { pathOrder, type PronProgressRow, type PronStepState } from "../path";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { CardRow, ItemRow, PronCard, PronPathStep, PronStepRef, Step, StepRow, UnitRow } from "./types";
 
 export type Content = { units: UnitRow[]; steps: Step[]; byCode: Map<string, Step>; items: Map<string, ItemRow>; itemsByStep: Map<string, ItemRow[]> };

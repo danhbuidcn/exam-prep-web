@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { enqueue, registerHandler, runPending } from "./jobs";
-import { memoryStore, setStore, type MemoryStore } from "./store";
-import { FakeProvider } from "./fake";
-import { AiError } from "./provider";
+import { enqueue, registerHandler, runPending } from "./ai-jobs";
+import { memoryStore, setStore, type MemoryStore } from "./ai-job-store";
+import { FakeProvider } from "./fake-ai-provider";
+import { AiError } from "./ai-provider";
 
 const schema = z.object({ band: z.number() });
 let store: MemoryStore;

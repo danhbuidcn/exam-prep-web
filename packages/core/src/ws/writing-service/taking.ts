@@ -1,7 +1,7 @@
-import { enqueue } from "../../ai/jobs";
-import { ConflictError } from "../../errors";
+import { enqueue } from "../../platform/ai/ai-jobs";
+import { ConflictError } from "../../platform/errors";
 import { awardXpOnce, testXpRef } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { gradeWriting, PROMPT_VERSION, type GradeWritingInput } from "../ai-handlers";
 import { check, userLang } from "../jobs-state";
 import { visualText, writingTest } from "../prompts-repo";

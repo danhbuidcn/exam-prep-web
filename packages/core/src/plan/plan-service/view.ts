@@ -1,9 +1,9 @@
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { tierOf, type SkillCode, type Tier } from "../band";
 import { addDays, daysBetween, weekDays, weekdayOf } from "../dates";
 import { restDays } from "../generate-week";
 import { EXTENSION_WEEKS, milestoneOfWeek, totalWeeks, type Milestone } from "../milestones";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { PlanItemView, TodayPlan, toView } from "./learner";
 import { Feasibility, feasibilityOf, todayOf } from "./today";
 import { ensurePlan, isExtensionWeek } from "./week";

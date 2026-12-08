@@ -1,8 +1,8 @@
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
 import { masteryOf, type MasteryStatus } from "../srs";
 import { contextSentence, firstSense, wordForms, type WordEntry } from "../word-entry";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type WordKind = "word" | "collocation" | "phrasal";
 export type WordSource =

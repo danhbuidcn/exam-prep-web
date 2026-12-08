@@ -1,7 +1,7 @@
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
 import { type GrammarTier } from "../session";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type Tier = { id: string; code: GrammarTier; name_en: string; name_vi: string; band_label: string | null; sort_order: number };
 export type Topic = { id: string; tier_id: string; slug: string; name_en: string; name_vi: string; band_chip: string | null; skills: string[]; sort_order: number };

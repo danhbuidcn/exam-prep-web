@@ -1,8 +1,8 @@
-import { contentDb } from "../../content/client";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { dictationWords } from "../answers";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type DictationMode = "full" | "blanks";
 

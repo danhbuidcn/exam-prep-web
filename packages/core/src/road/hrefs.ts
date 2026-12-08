@@ -6,7 +6,7 @@ import { readPartPool, readTypeStats } from "../plan/data";
 import { addDays } from "../plan/dates";
 import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../plan/pick-content";
 import type { PlanKind } from "../plan/week-template";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import type { SkillCode } from "../plan/band";
 import { MAIN_QUESTION_TYPES, grammarOfUnit } from "./curriculum";
 

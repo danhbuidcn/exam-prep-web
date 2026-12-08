@@ -1,11 +1,11 @@
-import { aiAvailable, askNow } from "../../ai/jobs";
-import { contentDb } from "../../content/client";
-import { NotFoundError } from "../../errors";
+import { aiAvailable, askNow } from "../../platform/ai/ai-jobs";
+import { contentDb } from "../../platform/database/content-client";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { grammarCheck, grammarSentence } from "../ai-handlers";
 import { gradeGrammarAnswer } from "../answers";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { Catalog, ExerciseRow, Lesson, grammarCatalog, myProgress, orderedLessons, practiceOf } from "./catalog";
 
 export async function grammarTopic(ctx: UserContext, slug: string) {

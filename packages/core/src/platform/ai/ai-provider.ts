@@ -1,6 +1,6 @@
 import type { z } from "zod";
-import { DemoProvider } from "../ws/demo-provider";
-import { GeminiProvider } from "./gemini";
+import { DemoProvider } from "../../ws/demo-provider";
+import { GeminiProvider } from "./gemini-ai-provider";
 
 export type AiErrorCode = "invalid_json" | "quota" | "network" | "config";
 

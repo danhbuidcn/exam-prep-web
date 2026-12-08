@@ -1,8 +1,8 @@
-import { ConflictError, NotFoundError } from "../../errors";
+import { ConflictError, NotFoundError } from "../../platform/errors";
 import { getTranscriber } from "../../ws/speech";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { gradeItem, gradeSay, plainWord, type PronAnswer } from "../grade";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { audioUrl, content } from "./content";
 import { learnerItem, runItems, stepOrThrow } from "./path";
 import { AttemptRow, PronCheck, PronLearnerItem, PronSayCheck, StoredAnswer } from "./types";

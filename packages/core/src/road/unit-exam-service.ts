@@ -1,11 +1,11 @@
-import { contentDb } from "../content/client";
-import { ConflictError, NotFoundError } from "../errors";
+import { contentDb } from "../platform/database/content-client";
+import { ConflictError, NotFoundError } from "../platform/errors";
 import { grammarCatalog } from "../study/grammar-service";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "./days";
 import { loadDays } from "./days-service";
 import { EXAM_MINUTES, EXAM_QUESTIONS, buildExam, gradeExam, seededRandom, type ExamGrade, type ExamQuestion, type GrammarEntry, type VocabEntry } from "./unit-exam";
-import { check } from "../db/check";
+import { check } from "../platform/database/check-result";
 
 
 function refsOf(unit: number) {

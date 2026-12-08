@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { contentDb } from "../../content/client";
-import { NotFoundError } from "../../errors";
+import { contentDb } from "../../platform/database/content-client";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
 import { XP } from "../../progress/xp";
 import { dictationWords } from "../../study/answers";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { speakingTests, type SpeakingTest } from "../../ws/prompts-repo";
 import { SHADOW_XP_MIN, scoreShadow, type ShadowScore } from "./score";
 import { userLessons } from "./user-audio";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type ShadowKind = "news" | "conversation" | "story" | "lesson" | "pronunciation" | "speaking_mock" | "user";
 export const SHADOW_KINDS: ShadowKind[] = ["news", "conversation", "story", "lesson", "pronunciation", "speaking_mock"];

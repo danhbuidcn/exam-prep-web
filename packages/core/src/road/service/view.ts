@@ -1,6 +1,6 @@
-import { NotFoundError } from "../../errors";
+import { NotFoundError } from "../../platform/errors";
 import { addDays, weekdayOf } from "../../plan/dates";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { DIAGNOSTIC_KEY, MILESTONE_UNITS, STEPS_PER_UNIT, UNITS, UNIT_TOPICS, grammarOfUnit, milestoneOfUnit, questionTypeOfUnit, tierOfUnit } from "../curriculum";
 import { resolveRoadTargets, withRoad } from "../hrefs";
 import { MILESTONE_WORDS, milestoneTarget } from "../milestone";

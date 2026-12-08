@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { memoryStore, setStore } from "../ai/store";
-import type { UserContext } from "../user-context";
+import { memoryStore, setStore } from "../platform/ai/ai-job-store";
+import type { UserContext } from "../platform/user-context";
 import { gradePastedWriting, sampleWritingFor } from "./tools";
 
 const ctx = { userId: "u1", db: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) } } as unknown as UserContext;

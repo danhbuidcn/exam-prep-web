@@ -1,10 +1,10 @@
 import { localDay } from "../../progress/streak";
 import { SKILL_CODES, predictBands, tierOf } from "../../plan/band";
 import { readBandInput, readPlacement, readPlanProfile } from "../../plan/data";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { DIAGNOSTIC_KEY, TIER_FIRST_UNIT, startUnitFromSurvey, type StepDef } from "../curriculum";
 import { type MilestoneRecord } from "../progress";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { CheckRow, Loaded, StepRef } from "./types";
 
 export const CHECK_COLS = "milestone, attempt, passed, target, overall, bands, words, words_needed, low_skills, focus_skills, words_missing, created_at";

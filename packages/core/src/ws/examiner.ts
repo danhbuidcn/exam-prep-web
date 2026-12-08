@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { askNow, registerHandler, type JobHandler } from "../ai/jobs";
-import { quotaStatus } from "../ai/budget";
+import { askNow, registerHandler, type JobHandler } from "../platform/ai/ai-jobs";
+import { quotaStatus } from "../platform/ai/ai-budget";
 import { SPEAKING_GUIDE, langNote } from "./ai-handlers";
 import { flattenQuestions, speakingTests, type FlatQuestion, type SpeakingTest } from "./prompts-repo";
 import { today } from "./jobs-state";

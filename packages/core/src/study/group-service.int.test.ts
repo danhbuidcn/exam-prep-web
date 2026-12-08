@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { contentDb, hasContentDb } from "../content/client";
+import { contentDb, hasContentDb } from "../platform/database/content-client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { checkGroupSentence, completeGroup, getGroup, getRoot, getWordPage, listGroups, nextGroupSlug, vocabOverview } from "./group-service";
 import { startSession } from "./srs-service";
 import { listMyWords } from "./vocab-service";

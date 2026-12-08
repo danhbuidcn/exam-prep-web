@@ -1,5 +1,5 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { aiQuota, check } from "../jobs-state";
 import { writingTests } from "../prompts-repo";
 

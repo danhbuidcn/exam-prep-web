@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTestUser, hasSupabase, type TestUser } from "../test/users";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
 
 describe.skipIf(!hasSupabase)("foundation schema", () => {
   let user: TestUser;

@@ -1,9 +1,9 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import { contentDb } from "../../content/client";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { masteryOf, type MasteryStatus } from "../srs";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { PAGE_SIZE, WordKind, WordSource, loadMyWords, wordsByIds } from "./repo";
 
 export interface SaveWordInput {

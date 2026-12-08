@@ -1,7 +1,7 @@
-import { enqueue, runPending } from "../../ai/jobs";
-import { ConflictError, NotFoundError } from "../../errors";
+import { enqueue, runPending } from "../../platform/ai/ai-jobs";
+import { ConflictError, NotFoundError } from "../../platform/errors";
 import { UNIT_TOPICS } from "../../road/curriculum";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { aiQuota, check, failReason, readJobs, requeueJob, userLang, waitingState, type GradeState } from "../jobs-state";
 import { SHORT_PROMPTS, canSubmitShort, shortModeOf, type ShortMode } from "../short-text";
 import { countWords, splitSentences } from "../text";

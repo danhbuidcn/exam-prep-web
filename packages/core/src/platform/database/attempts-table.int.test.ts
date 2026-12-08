@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTestUser, hasSupabase, type TestUser } from "../test/users";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
 
 describe.skipIf(!hasSupabase)("attempts table and row-level security", () => {
   let a: TestUser;
@@ -54,7 +54,7 @@ describe.skipIf(!hasSupabase)("attempts table and row-level security", () => {
     const c = await createTestUser();
     await c.client.from("attempts").insert({ ...base, user_id: c.id, test_ref: randomUUID() });
     await c.remove();
-    const { admin } = await import("../test/users");
+    const { admin } = await import("../../test/users");
     expect((await admin().from("attempts").select("id").eq("user_id", c.id)).data).toEqual([]);
   });
 });

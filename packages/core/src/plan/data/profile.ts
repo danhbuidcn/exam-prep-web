@@ -1,4 +1,4 @@
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { roundOverall, type BandInput, type SkillCode } from "../band";
 
 export type Rows<T> = { data: T[] | null; error: unknown };

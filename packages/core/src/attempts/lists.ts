@@ -1,6 +1,6 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
 import { listTests } from "../content/tests-repo";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { readHistory, readTestProgress, type HistoryItem, type TestProgress } from "./service";
 
 type TestItem = Awaited<ReturnType<typeof listTests>>[number] & { progress: TestProgress };

@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
-import { adminContentDb, contentDb, hasContentDb } from "./client";
+import { adminContentDb, contentDb, hasContentDb } from "../platform/database/content-client";
 import { ensureContentExists } from "./ensure-exists";
 import { clearTestCache, getTestById, listTests } from "./tests-repo";
 

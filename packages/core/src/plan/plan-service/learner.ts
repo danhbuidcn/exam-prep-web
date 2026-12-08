@@ -1,11 +1,11 @@
 import { localDay } from "../../progress/streak";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { predictBands, type PredictedBands, type SkillCode } from "../band";
 import { readBandInput, readPlanProfile, type PlanProfile } from "../data";
 import { mondayOf, weekIndexOf } from "../dates";
 import { milestonesFor, type Milestone } from "../milestones";
 import { PRACTICE_SKILLS, type PlanKind } from "../week-template";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type PlanRow = { id: string; week_index: number; week_start: string; tier: string; milestone: number | null; focus_skill: string | null; is_extension: boolean };
 export type ItemRow = {

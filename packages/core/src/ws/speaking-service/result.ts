@@ -1,8 +1,8 @@
-import { runPending } from "../../ai/jobs";
-import { db } from "../../db/admin";
-import { ConflictError, NotFoundError } from "../../errors";
+import { runPending } from "../../platform/ai/ai-jobs";
+import { db } from "../../platform/database/supabase-admin";
+import { ConflictError, NotFoundError } from "../../platform/errors";
 import { awardXpOnce, testXpRef } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { gradeSpeaking, type SpeakingResult } from "../ai-handlers";
 import { finalizeSpeaking, mistakeTypes } from "../finalize";
 import { grammarTopicFor } from "../grammar-map";

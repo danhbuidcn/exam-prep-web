@@ -1,8 +1,8 @@
-import { ConflictError, NotFoundError } from "../errors";
+import { ConflictError, NotFoundError } from "../platform/errors";
 import { localDay } from "../progress/streak";
 import { readPlanProfile } from "../plan/data";
 import type { PlanKind } from "../plan/week-template";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { MAIN_QUESTION_TYPES } from "./curriculum";
 import { roadMap, type RoadMapData } from "./day-map";
 import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, todayTasks, type DoneOn, type RoadDays, type TodayPlan, type TodayTasks } from "./days";

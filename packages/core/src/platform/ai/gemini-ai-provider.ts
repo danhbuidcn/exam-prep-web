@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import type { z } from "zod";
-import { AiError, type AiProvider } from "./provider";
+import { AiError, type AiProvider } from "./ai-provider";
 
 function modelName(model: "grade" | "light"): string {
   const name = model === "grade" ? process.env.GEMINI_MODEL_GRADE : process.env.GEMINI_MODEL_LIGHT;

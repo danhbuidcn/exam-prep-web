@@ -1,6 +1,6 @@
 import { readProfile } from "../profile/repo";
 import { readTodayTasks } from "../road/days-service";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { getProgressSummary } from "./service";
 import { dayNumber, localDay } from "./streak";
 

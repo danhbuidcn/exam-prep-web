@@ -1,6 +1,6 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import type { UserContext } from "../../user-context";
-import { check } from "../../db/check";
+import type { UserContext } from "../../platform/user-context";
+import { check } from "../../platform/database/check-result";
 import { grammarCatalog } from "./catalog";
 import { publicExercise } from "./lesson";
 

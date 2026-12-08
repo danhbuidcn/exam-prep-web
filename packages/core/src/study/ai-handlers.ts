@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { JobHandler } from "../ai/jobs";
+import type { JobHandler } from "../platform/ai/ai-jobs";
 
 export const vocabLookup: JobHandler<{ text: string }, { meaningVi: string; pos: string; definitionEn: string; example: string }> = {
   kind: "vocab_lookup",

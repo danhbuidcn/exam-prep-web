@@ -1,6 +1,6 @@
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { type SrsDirection } from "../srs";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export type VocabMode = "recognition" | "production" | "mixed";
 export type Exercise = "flip" | "choice" | "typing" | "sentence";

@@ -1,9 +1,9 @@
-import { askNow } from "../../ai/jobs";
-import { contentDb } from "../../content/client";
-import { check } from "../../db/check";
-import { NotFoundError } from "../../errors";
+import { askNow } from "../../platform/ai/ai-jobs";
+import { contentDb } from "../../platform/database/content-client";
+import { check } from "../../platform/database/check-result";
+import { NotFoundError } from "../../platform/errors";
 import { awardXpOnce } from "../../progress/service";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { sentenceCheck } from "../ai-handlers";
 import { newCardState } from "../srs";
 import { saveWord } from "../vocab-service";

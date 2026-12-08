@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hasContentDb } from "../content/client";
+import { hasContentDb } from "../platform/database/content-client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import { readErrorLog, setReason } from "./error-log";
 import { startAttempt, submitAttempt } from "./service";

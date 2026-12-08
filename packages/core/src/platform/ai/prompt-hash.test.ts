@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inputHash } from "./hash";
+import { inputHash } from "./prompt-hash";
 
 describe("inputHash", () => {
   it("ignores object key order", () => {

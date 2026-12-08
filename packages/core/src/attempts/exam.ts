@@ -1,6 +1,6 @@
-import { contentDb } from "../content/client";
-import { ConflictError, NotFoundError } from "../errors";
-import type { UserContext } from "../user-context";
+import { contentDb } from "../platform/database/content-client";
+import { ConflictError, NotFoundError } from "../platform/errors";
+import type { UserContext } from "../platform/user-context";
 import { getAttempt, type AttemptRow } from "./service";
 import { cefrForBand, overallBand } from "../scoring";
 

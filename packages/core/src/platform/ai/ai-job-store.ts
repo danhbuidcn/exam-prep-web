@@ -1,4 +1,4 @@
-import { db } from "../db/admin";
+import { db } from "../database/supabase-admin";
 import type { Json } from "@exam-prep/shared";
 
 export type JobRow = {

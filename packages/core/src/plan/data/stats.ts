@@ -2,7 +2,7 @@ import type { AttemptAnswers } from "@exam-prep/shared";
 import { getTestById, listTests } from "../../content/tests-repo";
 import { localDay } from "../../progress/streak";
 import { gradeAttempt } from "../../scoring/grade-test";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { roundOverall } from "../band";
 import { emptyActivity, type DayActivity } from "../completion";
 import { addDays } from "../dates";

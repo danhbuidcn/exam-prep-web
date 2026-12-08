@@ -1,7 +1,7 @@
 import type { Hono } from "hono";
 import { buildTutorSystem, readProfile, tutorHistory, tutorRequestSchema } from "@exam-prep/core";
-import { countCall, quotaStatus } from "@exam-prep/core/src/ai/budget";
-import { getProvider } from "@exam-prep/core/src/ai/provider";
+import { countCall, quotaStatus } from "@exam-prep/core/src/platform/ai/ai-budget";
+import { getProvider } from "@exam-prep/core/src/platform/ai/ai-provider";
 import { todayInTimezone } from "@exam-prep/shared";
 import type { Env } from "../auth";
 import { readJson } from "../request";

@@ -1,8 +1,8 @@
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { itemLabel, PASS_PERCENT, scorePercent } from "../grade";
 import { nextStepOf } from "../path";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { attemptRow } from "./attempt";
 import { Content, audioUrl, content, progressRows, refOf } from "./content";
 import { AttemptRow, ItemRow, PronResult } from "./types";

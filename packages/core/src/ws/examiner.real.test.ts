@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { memoryStore, setStore } from "../ai/store";
+import { memoryStore, setStore } from "../platform/ai/ai-job-store";
 import { gradeExamAnswerNow } from "./examiner";
 
 describe.skipIf(process.env.REAL_AI !== "1")("examiner with real Gemini", () => {

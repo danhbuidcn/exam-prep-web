@@ -1,7 +1,7 @@
-import { contentDb } from "../../content/client";
-import { NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
-import { check } from "../../db/check";
+import { contentDb } from "../../platform/database/content-client";
+import { NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
+import { check } from "../../platform/database/check-result";
 import { saveWord } from "./my-words";
 import { PAGE_SIZE, WORD_COLUMNS, WordRow, myStates, stateOf, toLibraryWord, wordsByIds } from "./repo";
 

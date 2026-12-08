@@ -1,9 +1,9 @@
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
-import { quotaStatus } from "../ai/budget";
-import { aiAvailable } from "../ai/jobs";
-import { db } from "../db/admin";
-import type { UserContext } from "../user-context";
-import { check as checkResult } from "../db/check";
+import { quotaStatus } from "../platform/ai/ai-budget";
+import { aiAvailable } from "../platform/ai/ai-jobs";
+import { db } from "../platform/database/supabase-admin";
+import type { UserContext } from "../platform/user-context";
+import { check as checkResult } from "../platform/database/check-result";
 
 export type GradeState = "grading" | "quota" | "nokey" | "failed" | "done";
 export type JobInfo = { id: string; status: "pending" | "running" | "done" | "failed"; result: unknown; last_error: string | null; next_run_at: string };

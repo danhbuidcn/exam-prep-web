@@ -5,8 +5,8 @@ import { XP, type XpKind } from "../../progress/xp";
 import { bandForRawScore, cefrForBand, describeBand, type ReadingModule, type Skill } from "../../scoring";
 import { gradeAttempt, type PartResult, type QuestionResult } from "../../scoring/grade-test";
 import { advanceExam } from "../exam";
-import { ConflictError, NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { ConflictError, NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { AttemptRow, SubmitResult, getAttempt, hasSeenAnswers, notFound } from "./attempt";
 
 export async function submitAttempt(ctx: UserContext, id: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<SubmitResult> {

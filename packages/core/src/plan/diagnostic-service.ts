@@ -1,8 +1,8 @@
 import type { AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
 import { getTestById, listTests } from "../content/tests-repo";
 import { gradeAttempt } from "../scoring/grade-test";
-import { NotFoundError } from "../errors";
-import type { UserContext } from "../user-context";
+import { NotFoundError } from "../platform/errors";
+import type { UserContext } from "../platform/user-context";
 import { levelsFor, nearestLevel, placementOverall, skillBand, testletBand, TESTLETS_PER_SKILL, type Level } from "./adaptive";
 import { readPlanProfile } from "./data";
 

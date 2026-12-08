@@ -1,7 +1,7 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { dictationPieces } from "../answers";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { ATTEMPT_COLUMNS, AttemptRow, DictationMode, audioUrl, boxPositions, item, items, seconds } from "./repo";
 
 export async function listDictation(ctx: UserContext) {

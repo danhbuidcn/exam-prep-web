@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { registerHandler, type JobHandler } from "../../ai/jobs";
+import { registerHandler, type JobHandler } from "../../platform/ai/ai-jobs";
 import { type ShortMode } from "../short-text";
 
 export const SHORT_PROMPT_VERSION = 1;

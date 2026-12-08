@@ -1,10 +1,10 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
 import type { AttemptAnswers, ErrorReason } from "@exam-prep/shared";
 import { getTestById } from "../content/tests-repo";
-import { NotFoundError } from "../errors";
+import { NotFoundError } from "../platform/errors";
 import { gradeQuestion } from "../scoring";
 import { guessReason } from "../scoring/grade-test";
-import type { UserContext } from "../user-context";
+import type { UserContext } from "../platform/user-context";
 import { getAttempt } from "./service";
 
 export type ErrorItem = {

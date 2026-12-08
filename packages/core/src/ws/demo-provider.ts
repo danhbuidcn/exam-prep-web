@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { AiProvider } from "../ai/provider";
+import type { AiProvider } from "../platform/ai/ai-provider";
 
 type Rule = { re: RegExp; fix: (m: string) => string; type: string; criterion: string; why: string };
 

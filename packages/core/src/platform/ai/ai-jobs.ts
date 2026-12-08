@@ -1,10 +1,10 @@
 import type { z } from "zod";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import type { Json } from "@exam-prep/shared";
-import { countCall, quotaStatus } from "./budget";
-import { inputHash } from "./hash";
-import { AiError, getProvider, type AiProvider } from "./provider";
-import { getStore, type JobRow } from "./store";
+import { countCall, quotaStatus } from "./ai-budget";
+import { inputHash } from "./prompt-hash";
+import { AiError, getProvider, type AiProvider } from "./ai-provider";
+import { getStore, type JobRow } from "./ai-job-store";
 
 export type JobHandler<I, O> = {
   kind: string;

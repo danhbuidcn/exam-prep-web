@@ -1,6 +1,6 @@
 import type { AttemptAnswers } from "@exam-prep/shared";
-import { contentDb } from "../../content/client";
-import type { UserContext } from "../../user-context";
+import { contentDb } from "../../platform/database/content-client";
+import type { UserContext } from "../../platform/user-context";
 import { AttemptRow } from "./attempt";
 
 export type TestProgress = {

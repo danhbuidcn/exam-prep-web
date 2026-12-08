@@ -1,7 +1,7 @@
-import { ConflictError, NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { ConflictError, NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import { GRAMMAR_TIERS, nextTier, passesTier, startTier, type GrammarTier } from "../session";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { Catalog, CheckRow, checkResults, grammarCatalog, latestCheck, orderedLessons } from "./catalog";
 
 export function checkQuestions(c: Catalog, tier: GrammarTier) {

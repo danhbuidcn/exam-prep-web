@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { db } from "../../db/admin";
-import { ConflictError, NotFoundError } from "../../errors";
-import type { UserContext } from "../../user-context";
+import { db } from "../../platform/database/supabase-admin";
+import { ConflictError, NotFoundError } from "../../platform/errors";
+import type { UserContext } from "../../platform/user-context";
 import type { ShadowLessonDetail } from "./service";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 
 export const USER_AUDIO_BUCKET = "shadowing-user-audio";
 export const USER_AUDIO_MAX_SECONDS = 600;

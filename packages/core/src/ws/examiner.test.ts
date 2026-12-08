@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { FakeProvider } from "../ai/fake";
-import { askNow } from "../ai/jobs";
-import { memoryStore, setStore } from "../ai/store";
+import { FakeProvider } from "../platform/ai/fake-ai-provider";
+import { askNow } from "../platform/ai/ai-jobs";
+import { memoryStore, setStore } from "../platform/ai/ai-job-store";
 import { DemoProvider } from "./demo-provider";
 import { examAnswerSchema, gradeExamAnswer, gradeExamAnswerNow, planExam, summarizeExam } from "./examiner";
 import type { SpeakingPrompt, SpeakingTest } from "./prompts-repo";

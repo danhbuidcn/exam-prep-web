@@ -1,4 +1,4 @@
-import { getStore } from "./store";
+import { getStore } from "./ai-job-store";
 
 function dailyLimit(): number {
   const n = Number(process.env.AI_DAILY_LIMIT);

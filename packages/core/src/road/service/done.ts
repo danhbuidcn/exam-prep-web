@@ -1,9 +1,9 @@
-import { ConflictError, NotFoundError } from "../../errors";
+import { ConflictError, NotFoundError } from "../../platform/errors";
 import type { PlanKind } from "../../plan/week-template";
-import type { UserContext } from "../../user-context";
+import type { UserContext } from "../../platform/user-context";
 import { DIAGNOSTIC_KEY, STEPS_PER_UNIT } from "../curriculum";
 import { findStep, roadProgress, streakOf, type RoadOptions } from "../progress";
-import { check } from "../../db/check";
+import { check } from "../../platform/database/check-result";
 import { loadRoad, stepRef } from "./load";
 import { Loaded, StepRef } from "./types";
 
