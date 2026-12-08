@@ -1,4 +1,3 @@
-// F8: pronunciation path. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -10,9 +9,9 @@ import {
   sayPronunciationItem,
   startPronunciationAttempt,
 } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { readJson } from "./request";
-import { ApiError } from "./errors";
+import type { Env } from "../auth";
+import { readJson } from "../request";
+import { ApiError } from "../errors";
 
 const MAX_AUDIO = 5 * 1024 * 1024;
 const code = z.string().regex(/^s[0-7]-([1-9]|10)$/, "Step code is s<unit>-<step>");

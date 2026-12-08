@@ -1,4 +1,3 @@
-// S5 routes: placement check, study plan, dashboard, statistics. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -13,9 +12,9 @@ import {
   regeneratePlan,
   STATS_RANGES,
 } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { readJson } from "./request";
-import { mountRoad } from "./road-routes";
+import type { Env } from "../auth";
+import { readJson } from "../request";
+import { mountRoad } from "./road";
 
 
 const answersSchema = z.record(z.string().max(100), z.object({ value: z.union([z.string().max(500), z.array(z.string().max(500)).max(10)]).optional() }));
@@ -23,7 +22,7 @@ const testletSchema = z.object({ ref: z.string().max(200), answers: answersSchem
 const doneSchema = z.array(testletSchema).max(3);
 const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-export function mountS5(app: Hono<Env>) {
+export function mountPlan(app: Hono<Env>) {
   // ---- F2: placement check (Reading + Listening) ----
   app.post("/ielts/diagnostic/next", async (c) => {
     const input = z.object({ skill: z.enum(["reading", "listening"]), done: doneSchema }).parse(await readJson(c.req));

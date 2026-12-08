@@ -1,4 +1,3 @@
-// S6 shadowing routes (F1 library, F2 player). Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -14,9 +13,9 @@ import {
   splitTranscript,
   startUserAudioUpload,
 } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { readJson } from "./request";
-import { ApiError } from "./errors";
+import type { Env } from "../auth";
+import { readJson } from "../request";
+import { ApiError } from "../errors";
 
 const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 

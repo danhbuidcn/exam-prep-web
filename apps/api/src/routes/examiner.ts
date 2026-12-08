@@ -1,9 +1,8 @@
-// AI speaking examiner routes. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { z } from "zod";
 import { examSummaryInput, gradeExamAnswerNow, readProfile, startSpeakingExam, summarizeExam } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { readJson } from "./request";
+import type { Env } from "../auth";
+import { readJson } from "../request";
 
 
 const answerBody = z.object({

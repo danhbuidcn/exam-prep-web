@@ -1,8 +1,7 @@
-// F11: the learning road and its milestone checks. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { finishUnitExam, isDayItemKey, markDayItemDone, markRoadItemDone, readPaceChoices, readRoadDays, readRoadMap, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic, startUnitExam } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { ApiError } from "./errors";
+import type { Env } from "../auth";
+import { ApiError } from "../errors";
 
 /** `13` (one of the 46 units) or `m1r2` (retry unit 2 of milestone 1). */
 const UNIT_KEY = /^(\d{1,2}|m[1-4]r\d{1,2})$/;

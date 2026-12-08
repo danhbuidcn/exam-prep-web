@@ -1,4 +1,3 @@
-// S4 routes: Writing, Speaking, Impromptu, feedback, rewrite cards. Mounted under /api/v1 (auth via /ielts/*).
 import type { Hono } from "hono";
 import { z } from "zod";
 import {
@@ -40,9 +39,9 @@ import {
   writingForTaking,
   writingResult,
 } from "@exam-prep/core";
-import type { Env } from "./auth";
-import { readJson } from "./request";
-import { ApiError } from "./errors";
+import type { Env } from "../auth";
+import { readJson } from "../request";
+import { ApiError } from "../errors";
 
 
 const uuid = z.string().uuid();
@@ -69,7 +68,7 @@ async function audioForm(req: { parseBody(): Promise<Record<string, unknown>> })
   return { form, audio, mimeType, durationMs };
 }
 
-export function mountS4(app: Hono<Env>) {
+export function mountWritingSpeaking(app: Hono<Env>) {
   app.get("/ielts/ws/quota", async (c) => c.json(await aiQuota(c.get("user"))));
 
   // ---- Writing (F1–F3) ----
