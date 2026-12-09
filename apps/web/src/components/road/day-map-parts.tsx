@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { Award, Check, Flag, Lock, SkipForward, Star, Trophy, X, type LucideIcon } from "lucide-react";
 import type { MapDay, MapItem, MapUnit, RoadMapData } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { TIER_CLASS } from "./helpers";
 import { KIND, type Skill } from "./item-kind";

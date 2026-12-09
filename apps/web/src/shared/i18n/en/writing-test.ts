@@ -1,0 +1,31 @@
+import type { Messages } from "../messages";
+import type { writingTestVi } from "../vi/writing-test";
+
+export const writingTestEn = {
+  "s4.resumeCount": "Continue · {n} answers recorded",
+  "s4.submit": "Submit",
+  "s4.minLine": "At least {n} words · {m} min",
+  "s4.wordsOf": "{n} / {m} words",
+  "s4.underMin": "Under the minimum length loses marks",
+  "s4.tooShort": "Too short to grade (needs at least {n} words)",
+  "s4.savedAt": "Saved {t}",
+  "s4.saving": "Saving…",
+  "s4.offline": "Not saved — retrying · kept on this device",
+  "s4.timeOver": "Time is up — you can keep writing. The clock counts below zero.",
+  "s4.timeLeft": "Time left",
+  "s4.placeholder": "Start writing…",
+  "s4.tip1": "Plan 3' · write 15' · check 2'",
+  "s4.tip2": "Plan 5' · write 30' · check 5'",
+  "s4.writeAtLeast": "Write at least {n} words.",
+  "s4.emptyTask": "Task {n} is empty — submit anyway?",
+  "s4.backToWriting": "Back to writing",
+  "s4.submitAnyway": "Submit anyway",
+  "s4.exitTitle": "Leave",
+  "s4.exitBody": "Save draft and leave?",
+  "s4.exitHint": "Next time your text and remaining time come back.",
+  "s4.stay": "Stay",
+  "s4.saveExit": "Save and leave",
+  "s4.submitFailed": "Could not submit — your text is kept on this device. Try again.",
+  "s4.timesUp": "Time is up — submitting",
+  "s4.resizePanes": "Drag to resize",
+} satisfies Messages<typeof writingTestVi>;

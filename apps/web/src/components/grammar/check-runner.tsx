@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { TakeHeader } from "@/components/take/take-header";
 import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";

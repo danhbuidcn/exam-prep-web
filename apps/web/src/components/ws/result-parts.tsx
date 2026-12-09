@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { s4Action } from "@/app/(app)/ielts/s4-actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { card, chip, primaryBtn } from "./ws-header";
 

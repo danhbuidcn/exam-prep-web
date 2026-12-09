@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Flame, Loader2 } from "lucide-react";
 import type { DayDoneResult } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { markDayDoneAction } from "./actions";
 import { ROAD_DAY_JUST_KEY, ROAD_HREF, type DayJust } from "./road-node";
 

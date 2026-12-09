@@ -2,7 +2,7 @@ import { LESSONS, flattenSteps, lessonsForCriterion, lessonsForTab } from "@exam
 import { LESSON_TABS, type Lesson, type LessonCriterion, type LessonTab } from "@exam-prep/core/src/s6/lessons/types";
 import { LessonsList, type LessonCardData } from "@/components/lessons/list-view";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 
 const CRITERIA: readonly LessonCriterion[] = ["task", "coherence", "lexical", "grammar", "fluency", "pronunciation", "reading", "listening"];
 

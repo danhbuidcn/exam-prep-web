@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { NavLink } from "./nav-link";
 import { usePathname, useRouter } from "next/navigation";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./nav-icon";
 import { LinkPending } from "./link-pending";

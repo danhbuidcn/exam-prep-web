@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { PageTitle } from "@/components/ui/section-card";
 import { guideSections, searchGuide, type GuideSectionId } from "@/lib/guide-content";
 import { faqGroups } from "@/lib/guide-faq";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { FaqItems } from "./faq-list";
 import { GUIDE_ICONS, Highlight } from "./parts";
 

@@ -10,7 +10,7 @@ import { isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { finishLessonAction } from "@/app/(app)/ielts/s6-lessons-actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { ExerciseBlock } from "./exercise-block";
 import { Outline } from "./outline";

@@ -3,7 +3,7 @@ import { Flame } from "lucide-react";
 import type { TodayTasks } from "@exam-prep/core";
 import { Bar } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export type ShellStatus = { streak: number; tasks: Pick<TodayTasks, "done" | "total">; roadShare: number; target: string };

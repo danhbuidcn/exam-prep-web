@@ -1,6 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 import { callApi, getProfile } from "@/lib/api";
-import { t, toLocale, type Locale } from "@/lib/i18n";
+import { t, toLocale, type Locale } from "@/shared/i18n";
 import { DeckHeader, DecksView } from "@/components/vocab/decks-view";
 import type { ListResult } from "@exam-prep/shared";
 import { listApiPath } from "@/components/list/server";

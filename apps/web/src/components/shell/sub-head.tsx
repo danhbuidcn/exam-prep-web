@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import type { Program } from "@/lib/nav";
 
 export function SubHead({ program, locale }: { program: Program; locale: Locale }) {

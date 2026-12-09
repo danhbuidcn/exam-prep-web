@@ -5,7 +5,7 @@ import { RETRY_STATES, RetryBox, type RetryState } from "@/components/take/retry
 import { useSavedState } from "@/components/take/saved-state";
 import { Button } from "@/components/ui/button";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export function NextRow({ label, onNext, disabled }: { label: string; onNext: () => void; disabled?: boolean }) {

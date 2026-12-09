@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { WritingScreen } from "@/components/ws/writing-screen";
 import type { WritingTaking } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { roadNodeOf, withRoadNode } from "@/components/road/road-node";
 
 export default async function WritingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ task?: string; from?: string; node?: string }> }) {

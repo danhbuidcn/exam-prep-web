@@ -4,7 +4,7 @@ import { BackLink, PageHead, btnOutline, card } from "@/components/grammar/share
 import { getLocale } from "@/components/grammar/server";
 import { listApiPath, type SearchParams } from "@/components/list/server";
 import { callApi } from "@/lib/api";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export default async function GrammarMistakesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {

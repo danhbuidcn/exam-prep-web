@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import type { RoadMapData } from "@exam-prep/core";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { ExamRunner } from "./exam-runner";
 
 export const dynamic = "force-dynamic";

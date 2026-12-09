@@ -1,5 +1,5 @@
 import { NAV_DEFS, PROGRAMS, isProgram, toProgram, type NavGroup, type Program } from "@exam-prep/shared";
-import type { MessageKey } from "@/lib/i18n";
+import type { MessageKey } from "@/shared/i18n";
 
 export { PROGRAMS, isProgram, toProgram };
 export type { Program };

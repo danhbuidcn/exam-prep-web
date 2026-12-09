@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { WritingTools } from "./writing-tools";
 
 export default async function WritingToolsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {

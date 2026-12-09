@@ -1,0 +1,15 @@
+export const dashboardVi = {
+  "dash.hello": "Chào {name}",
+  "dash.helloAnon": "Chào bạn",
+  "dash.daysToExam": "còn {n} ngày đến kỳ thi",
+  "dash.streak": "Chuỗi ngày",
+  "dash.streakDays": "{n} ngày",
+  "dash.band": "Band dự đoán → mục tiêu",
+  "dash.seeStats": "Xem thống kê",
+  "dash.later": "Để sau",
+  "dash.tipPlacementTitle": "Tìm band khởi đầu",
+  "dash.tipPlacementBody": "Khoảng 10 phút Đọc + Nghe, câu hỏi tự đổi độ khó. Lộ trình cập nhật ngay.",
+  "dash.tipFoundationTitle": "Xây nền tảng trước đã",
+  "dash.tipFoundationBody": "Ngữ pháp cơ bản → Từ vựng → Chính tả. Khi sẵn sàng, thử một phần của đề.",
+  "dash.tipFoundationTry": "Thử một phần của đề",
+};

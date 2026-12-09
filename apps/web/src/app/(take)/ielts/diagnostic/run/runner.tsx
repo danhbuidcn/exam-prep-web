@@ -9,7 +9,7 @@ import type { DoneTestlet, NextTestlet, PlacementOutcome } from "@exam-prep/core
 import { TakeHeader } from "@/components/take/take-header";
 import { regeneratePlanAction } from "@/app/(app)/ielts/plan/actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { Narrator } from "../../[skill]/[id]/narrator";
 import { QuestionGroup } from "../../[skill]/[id]/question-group";

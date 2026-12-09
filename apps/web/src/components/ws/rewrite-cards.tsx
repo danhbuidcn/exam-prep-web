@@ -5,7 +5,7 @@ import { Check, Mic, Square, X } from "lucide-react";
 import { toast } from "sonner";
 import { s4Action, s4Upload } from "@/app/(app)/ielts/s4-actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { SaveChip } from "./result-parts";
 import type { CardsView, RewriteCardView } from "./types";

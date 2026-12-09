@@ -4,7 +4,7 @@ import { SentenceBox } from "@/components/grammar/sentence-box";
 import { EXERCISE_TYPES, type Exercise, type Lesson } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { requireUser } from "@/lib/db/session";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 
 export default async function GrammarLessonPage({ params }: { params: Promise<{ topic: string; lesson: string }> }) {
   const { topic, lesson: slug } = await params;

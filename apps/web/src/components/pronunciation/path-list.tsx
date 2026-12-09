@@ -3,7 +3,7 @@ import { Check, ChevronDown, List, Play } from "lucide-react";
 import type { PronPathView } from "@exam-prep/core";
 import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { SOUNDS_HREF, stepFull, unitName } from "./helpers";
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CircleHelpIcon, HouseIcon } from "lucide-react";
 import { guideSections } from "@/lib/guide-content";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { GUIDE_ICONS } from "./parts";
 
 export function GuideNav({ locale }: { locale: Locale }) {

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { safeNext } from "@/lib/auth/safe-next";
 import { userDb } from "@/lib/db/session";
 import { POLICY_VERSION } from "@exam-prep/shared";
-import type { MessageKey } from "@/lib/i18n";
+import type { MessageKey } from "@/shared/i18n";
 
 export type AuthResult = { error?: MessageKey; info?: MessageKey };
 

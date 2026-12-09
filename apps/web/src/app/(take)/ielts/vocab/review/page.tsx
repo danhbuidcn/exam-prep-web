@@ -1,7 +1,7 @@
 import { redirect, unstable_rethrow } from "next/navigation";
 import { roadNodeOf, withRoadNode } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { LoadError } from "@/components/vocab/parts";
 import type { SessionStep, SrsSettings } from "@/components/vocab/types";
 import { Session } from "./session";

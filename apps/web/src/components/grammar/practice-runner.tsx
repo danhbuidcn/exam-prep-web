@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { QuestionStrip } from "@/components/take/question-strip";

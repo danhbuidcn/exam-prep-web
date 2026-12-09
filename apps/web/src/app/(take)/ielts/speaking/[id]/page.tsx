@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { SpeakingScreen } from "@/components/ws/speaking-screen";
 import type { SpeakingTaking } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
 
 export default async function SpeakingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ parts?: string; from?: string; node?: string }> }) {

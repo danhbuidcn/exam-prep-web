@@ -16,7 +16,7 @@ import { withBold } from "@/components/vocab/my-words";
 import { Picker, PickerDialog } from "@/components/ui/picker";
 import type { SessionStep, SrsSettings } from "@/components/vocab/types";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { KbdHint } from "@/components/ui/kbd-hint";
 

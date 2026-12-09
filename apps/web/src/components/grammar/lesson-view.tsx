@@ -5,7 +5,7 @@ import { buildGrammarCards } from "@exam-prep/core/src/study/grammar-cards";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { SavedScope, lessonScope } from "@/components/take/saved-state";
 import { Segmented } from "@/components/ui/segmented";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { LessonCards } from "./lesson-cards";
 import { MdBlocks, parseLesson } from "./lesson-markdown";

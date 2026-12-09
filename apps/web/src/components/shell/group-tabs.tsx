@@ -3,7 +3,7 @@
 import { NavLink } from "./nav-link";
 import { usePathname } from "next/navigation";
 import { groupTabsFor, type Program } from "@/lib/nav";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { LinkPending } from "./link-pending";
 

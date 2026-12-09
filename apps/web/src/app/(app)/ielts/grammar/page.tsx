@@ -4,7 +4,7 @@ import { PageHead, chip, chipTone, type Overview } from "@/components/grammar/sh
 import { getLocale } from "@/components/grammar/server";
 import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export default async function GrammarPage({ searchParams }: { searchParams: Promise<SearchParams> }) {

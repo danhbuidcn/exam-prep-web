@@ -1,6 +1,6 @@
 import { settle } from "@/components/plan/shared";
 import { getNotifications, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { NotificationsScreen } from "./notifications-screen";
 
 export const dynamic = "force-dynamic";

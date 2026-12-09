@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Circle, PlayCircle } from "lucide-react";
 import { todayTasks, type ResumeCard, type TodayView } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { btnPrimary, card } from "./shared";
 

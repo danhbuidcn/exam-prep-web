@@ -6,7 +6,7 @@ import { Award, Check, ChevronLeft, Clock, Loader2, Play, Repeat, X } from "luci
 import type { ExamQuestion, UnitExam, UnitExamResult } from "@exam-prep/core";
 import { ROAD_DAY_JUST_KEY } from "@/components/road/road-node";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { finishExamAction, startExamAction } from "./actions";
 import { TAKE_COLUMN } from "@/components/take/stage";

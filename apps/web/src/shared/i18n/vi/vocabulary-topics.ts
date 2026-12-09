@@ -1,0 +1,15 @@
+export const vocabularyTopicsVi = {
+  "topic.family": "Gia đình",
+  "topic.education": "Giáo dục",
+  "topic.work": "Công việc",
+  "topic.health": "Sức khoẻ",
+  "topic.environment": "Môi trường",
+  "topic.technology": "Công nghệ",
+  "topic.travel": "Du lịch",
+  "topic.food": "Thực phẩm",
+  "topic.shopping": "Mua sắm",
+  "topic.sports": "Thể thao",
+  "topic.home": "Nhà cửa",
+  "topic.society": "Xã hội",
+  "topic.general": "Chung",
+};

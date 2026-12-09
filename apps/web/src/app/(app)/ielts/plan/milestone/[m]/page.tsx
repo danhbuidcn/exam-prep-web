@@ -4,7 +4,7 @@ import type { MilestoneView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
 import { MilestoneScreen } from "@/components/road/milestone-screen";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 export const dynamic = "force-dynamic";
 

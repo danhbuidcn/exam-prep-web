@@ -4,7 +4,7 @@ import { Volume2 } from "lucide-react";
 import type { PronAnswer, PronItem, PronLearnerItem } from "@exam-prep/core";
 import { groupLetters, plainWord } from "@exam-prep/core/src/pronunciation/grade";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export type Draft = { sel: string | number | null; multi: number[]; place: (string | null)[]; pick: number | null; typed: string };

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { todayInTimezone } from "@exam-prep/shared";
 import { getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { Wizard } from "./wizard";
 
 export const dynamic = "force-dynamic";

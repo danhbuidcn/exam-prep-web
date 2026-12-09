@@ -2,7 +2,7 @@ import { getProfile } from "@/lib/api";
 import { requireUser } from "@/lib/db/session";
 import { tutorDaysUntil } from "@exam-prep/core/src/s6/tutor/prompt";
 import { TutorChat } from "@/components/tutor/tutor-chat";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { todayInTimezone } from "@exam-prep/shared";
 
 export default async function TutorPage() {

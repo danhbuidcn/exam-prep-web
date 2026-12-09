@@ -7,7 +7,7 @@ import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid, ListRow, ListRows, ListTag } from "@/components/list/list-card";
 import { frameStateOf, listApiPath } from "@/components/list/server";
 import { clock, fill } from "@/lib/format";
-import { t, toLocale, type Locale } from "@/lib/i18n";
+import { t, toLocale, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { SpeakingTab, WritingTab } from "@/components/ws/list-tabs";
 import { TestCard } from "./test-card";

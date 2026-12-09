@@ -1,5 +1,5 @@
 import { getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { GuideHome } from "@/components/guide/home";
 
 export default async function GuidePage() {

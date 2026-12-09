@@ -10,7 +10,7 @@ import { RoadFinish } from "@/components/road/road-finish";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale, type Locale } from "@/lib/i18n";
+import { t, toLocale, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 const CRITS = ["fluency", "lexical", "grammar", "pronunciation"] as const;

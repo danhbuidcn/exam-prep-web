@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import type { Phrase } from "@exam-prep/core/src/s6/samples/types";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { Button } from "@/components/ui/button";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 
 export function PhraseList({ phrases, locale, source, sampleTitle }: { phrases: Phrase[]; locale: Locale; source: "writing" | "speaking"; sampleTitle: string }) {
   const [open, setOpen] = useState<Set<number>>(new Set());

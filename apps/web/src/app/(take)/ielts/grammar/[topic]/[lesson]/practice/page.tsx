@@ -4,7 +4,7 @@ import { getLocale, getOr404 } from "@/components/grammar/server";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 
 export default async function GrammarPracticePage({ params, searchParams }: { params: Promise<{ topic: string; lesson: string }>; searchParams: Promise<{ mistakes?: string; from?: string; node?: string }> }) {
   const [{ topic, lesson: slug }, query] = await Promise.all([params, searchParams]);

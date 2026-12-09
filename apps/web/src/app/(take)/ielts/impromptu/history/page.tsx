@@ -4,7 +4,7 @@ import type { ImpromptuHistory } from "@/components/ws/types";
 import { band } from "@/components/ws/result-parts";
 import { WsHeader, card, chip, primaryBtn } from "@/components/ws/ws-header";
 import { callApi, getProfile } from "@/lib/api";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 

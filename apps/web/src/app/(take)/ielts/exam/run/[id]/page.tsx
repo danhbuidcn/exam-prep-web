@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getExamState, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { CachedTaker } from "../../../[skill]/[id]/cached-taker";
 import { startSectionAction } from "./actions";
 

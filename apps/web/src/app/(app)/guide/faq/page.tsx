@@ -1,6 +1,6 @@
 import { getProfile } from "@/lib/api";
 import { faqGroups } from "@/lib/guide-faq";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { PageTitle } from "@/components/ui/section-card";
 import { FaqItems } from "@/components/guide/faq-list";
 

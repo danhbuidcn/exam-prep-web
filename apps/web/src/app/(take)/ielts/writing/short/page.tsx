@@ -4,7 +4,7 @@ import { shortUnitFor } from "@exam-prep/core/src/ws/short-text";
 import { ShortWritingScreen } from "@/components/ws/short-writing-screen";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 type Query = { mode?: string; unit?: string; id?: string; from?: string; node?: string };
 

@@ -7,7 +7,7 @@ import { RetryBox, useRetry } from "@/components/take/retry";
 import { Button } from "@/components/ui/button";
 import { say } from "@/components/vocab/parts";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 const ROUND = 10;

@@ -1,5 +1,5 @@
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import type { GroupDetail } from "./group-types";
 import { ColoredWord, type Part } from "./mark";

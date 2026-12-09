@@ -16,7 +16,7 @@ import { PageTitle, SectionCard, SettingRow } from "@/components/ui/section-card
 import { applyTheme } from "@/components/shell/theme-toggle";
 import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/shell/actions";
 import { cn } from "@/lib/utils";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { isProgram, type Program } from "@/lib/nav";
 import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "@/lib/settings";
 import { saveSettings, setVoiceConsent } from "./actions";

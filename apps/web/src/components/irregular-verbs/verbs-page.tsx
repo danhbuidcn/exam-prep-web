@@ -6,7 +6,7 @@ import { IRREGULAR_VERBS, VERB_PATTERNS, type VerbPattern } from "@exam-prep/cor
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { useKnownVerbs } from "./known";
 import { VerbQuiz } from "./verb-quiz";
 import { VerbTable } from "./verb-table";

@@ -3,7 +3,7 @@ import { Check, Clock, Target, TrendingUp } from "lucide-react";
 import type { PaceStatus } from "@exam-prep/core";
 import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export const dmy = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;

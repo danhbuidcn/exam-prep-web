@@ -1,6 +1,6 @@
 import { getProfile } from "@/lib/api";
 import { requireUser } from "@/lib/db/session";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { VerbsPage } from "@/components/irregular-verbs/verbs-page";
 
 export const dynamic = "force-dynamic";

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Sidebar } from "./sidebar";
 import { menuFor } from "@/lib/nav";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/ielts/grammar", useRouter: () => ({ prefetch: () => {} }) }));
 

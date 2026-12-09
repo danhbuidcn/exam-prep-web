@@ -2,7 +2,7 @@ import type { TodayView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
 import { TodayScreen } from "@/components/road/day-view";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 export const dynamic = "force-dynamic";
 

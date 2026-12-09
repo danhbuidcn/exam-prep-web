@@ -10,7 +10,7 @@ import { TakeHeader } from "@/components/take/take-header";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { saveAttemptAction, submitAttemptAction } from "./actions";
 import { Narrator } from "./narrator";

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { DictationRunner, type DictationLesson } from "@/components/dictation/runner";
 
 export default async function DictationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ mode?: string; from?: string; node?: string }> }) {

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 
 export function useLoadMore<T>(initial: readonly T[], fetchMore: (offset: number) => Promise<T[]>) {
   const [items, setItems] = useState<T[]>([...initial]);

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, RotateCcw, Target } from "lucide-react";
 import { toast } from "sonner";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { clearProgress, loadProgress, statusOf, type LessonProgress } from "./progress-store";
 

@@ -12,7 +12,7 @@ import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
 import { s3Action } from "@/app/(app)/ielts/s3-actions";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { AddWordsDialog } from "./add-words-dialog";
 import { Chip, EmptyCard } from "./parts";

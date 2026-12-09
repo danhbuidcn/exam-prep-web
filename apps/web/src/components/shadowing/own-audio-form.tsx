@@ -8,7 +8,7 @@ import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const MAX_SECONDS = 600;

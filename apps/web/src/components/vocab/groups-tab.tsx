@@ -3,9 +3,9 @@ import type { ListResult } from "@exam-prep/shared";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListCard, ListGrid } from "@/components/list/list-card";
 import { frameStateOf, levelOptions } from "@/components/list/server";
-import { TOPICS } from "@/lib/i18n-s3/shared";
+import { TOPICS } from "@/shared/config";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "./group-types";
 import { Chip } from "./parts";
 

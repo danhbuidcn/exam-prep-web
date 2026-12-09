@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { getProfile } from "@/lib/api";
 import { GUIDE_UPDATED, guideSections } from "@/lib/guide-content";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { PageTitle } from "@/components/ui/section-card";
 import { Helpful } from "@/components/guide/helpful";
 import { ArticleBody, articleHeadings } from "@/components/guide/parts";

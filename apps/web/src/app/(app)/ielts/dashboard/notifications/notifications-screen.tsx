@@ -12,7 +12,7 @@ import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
 import { NotificationRow, notificationText, useNotificationRead } from "@/components/shell/notifications";
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 type Permission = "default" | "denied" | "granted" | "unsupported";

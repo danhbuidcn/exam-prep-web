@@ -7,7 +7,7 @@ import { frameStateOf, type SearchParams } from "@/components/list/server";
 import { PRON_HREF } from "@/components/pronunciation/helpers";
 import { getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 
 const SOUND_LIST: ListSpec<Sound> = {
   mode: "page",

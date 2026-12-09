@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { ImpromptuRun } from "@/components/ws/impromptu";
 import type { SpeakingTaking } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 export default async function ImpromptuRunPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

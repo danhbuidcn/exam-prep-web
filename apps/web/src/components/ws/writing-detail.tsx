@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { BookOpen } from "lucide-react";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { band, Distribution, SaveChip } from "./result-parts";
 import type { WritingResultView } from "./types";

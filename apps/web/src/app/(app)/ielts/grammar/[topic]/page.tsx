@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BackLink, PageHead, card, chip, chipTone, type TopicPage } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { fill } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export default async function GrammarTopicPage({ params }: { params: Promise<{ topic: string }> }) {

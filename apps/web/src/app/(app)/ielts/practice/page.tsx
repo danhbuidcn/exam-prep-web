@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { NavIcon } from "@/components/shell/nav-icon";
 import { SKILL_TONE, card } from "@/components/plan/shared";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { practiceFor } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 

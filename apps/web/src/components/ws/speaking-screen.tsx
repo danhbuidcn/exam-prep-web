@@ -9,7 +9,7 @@ import { s4Action, s4Upload } from "@/app/(app)/ielts/s4-actions";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import type { SpeakingTaking } from "./types";
 import { levelBars, useRecorder, type Recording } from "./use-recorder";

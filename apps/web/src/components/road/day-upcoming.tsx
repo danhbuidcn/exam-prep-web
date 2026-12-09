@@ -2,7 +2,7 @@ import { Lock, Star } from "lucide-react";
 import type { UpcomingStep } from "@exam-prep/core";
 import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { ICON_CELL, KIND } from "./item-kind";
 

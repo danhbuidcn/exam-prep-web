@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Check, ChevronRight, ClipboardList, FileCheck, GraduationCap, Headphones, Languages, Library, Mic, Route, SpellCheck, Trash2, Volume2, Wrench, X } from "lucide-react";
 import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { parseMarkdown, type Inline } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
 import type { ChatMessage } from "./chat-store";

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { ERROR_REASONS, type ErrorReason } from "@exam-prep/shared";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { setReasonAction } from "../actions";
 

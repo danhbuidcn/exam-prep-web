@@ -4,7 +4,7 @@ import { getIeltsErrorLog, getProfile } from "@/lib/api";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { frameStateOf, listApiPath } from "@/components/list/server";
 import { fill } from "@/lib/format";
-import { t, toLocale } from "@/lib/i18n";
+import { t, toLocale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { WsMistakesView } from "@/components/ws/feedback-views";
 import { ReasonPicker } from "./reason-picker";

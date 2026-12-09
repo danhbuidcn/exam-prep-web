@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { card, chip, outlineBtn, primaryBtn, WsHeader } from "./ws-header";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";

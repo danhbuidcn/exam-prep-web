@@ -1,7 +1,7 @@
 import { ImpromptuHome } from "@/components/ws/impromptu";
 import type { ImpromptuHistory } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 export default async function ImpromptuPage({ searchParams }: { searchParams: Promise<{ set?: string }> }) {
   const { set } = await searchParams;

@@ -2,9 +2,9 @@ import type { ListResult } from "@exam-prep/shared";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
 import { frameStateOf, levelOptions } from "@/components/list/server";
-import { TOPICS } from "@/lib/i18n-s3/shared";
+import { TOPICS } from "@/shared/config";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { SaveButton } from "./parts";
 import type { Collocation, PhrasalVerb } from "./types";
 

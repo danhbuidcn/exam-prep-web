@@ -3,7 +3,7 @@ import type { TodayView } from "@exam-prep/core";
 import { settle } from "@/components/plan/shared";
 import { MeHub } from "@/components/shell/me-hub";
 import { requireUser } from "@/lib/db/session";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 
 export const dynamic = "force-dynamic";
 

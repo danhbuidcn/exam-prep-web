@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChartColumn, ChevronRight, LayoutDashboard } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { card } from "@/components/plan/shared";
 import { cn } from "@/lib/utils";
 import { useNotificationRead } from "./notifications";

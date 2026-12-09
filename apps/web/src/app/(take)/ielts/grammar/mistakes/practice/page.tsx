@@ -2,7 +2,7 @@ import { PracticeRunner } from "@/components/grammar/practice-runner";
 import type { Mistake } from "@/components/grammar/shared";
 import { explainLangOf, getLocale } from "@/components/grammar/server";
 import { callApi } from "@/lib/api";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 
 export default async function GrammarMistakesPracticePage() {
   const [locale, { items }] = await Promise.all([getLocale(), callApi<{ items: Mistake[] }>("GET", "/ielts/grammar/mistakes")]);

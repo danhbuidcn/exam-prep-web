@@ -4,7 +4,7 @@ import { EntryCard } from "@/components/vocab/entry-card";
 import type { WordPage } from "@/components/vocab/group-types";
 import { SaveButton } from "@/components/vocab/parts";
 import { fill } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 
 export default async function WordEntryPage({ params }: { params: Promise<{ lemma: string }> }) {
   const { lemma } = await params;

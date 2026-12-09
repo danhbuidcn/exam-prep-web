@@ -4,7 +4,7 @@ import { getProfile } from "@/lib/api";
 import { callApi, getNotifications, getProgressSummary } from "@/lib/api";
 import type { TodayView } from "@exam-prep/core";
 import { settle } from "@/components/plan/shared";
-import { toLocale } from "@/lib/i18n";
+import { toLocale } from "@/shared/i18n";
 import { toProgram } from "@/lib/nav";
 import { Sidebar } from "@/components/shell/sidebar";
 import { SidebarFooter } from "@/components/shell/sidebar-footer";

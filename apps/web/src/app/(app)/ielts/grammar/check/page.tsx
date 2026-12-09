@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BackLink, PageHead, btnPrimary, card } from "@/components/grammar/shared";
 import { getLocale } from "@/components/grammar/server";
-import { t } from "@/lib/i18n";
+import { t } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export default async function GrammarCheckIntroPage() {

@@ -1,7 +1,7 @@
 import type { ListResult } from "@exam-prep/shared";
 import { callApi, getProfile } from "@/lib/api";
-import { t, toLocale } from "@/lib/i18n";
-import { TOPICS } from "@/lib/i18n-s3/shared";
+import { t, toLocale } from "@/shared/i18n";
+import { TOPICS } from "@/shared/config";
 import { LessonCard, type DictationListItem } from "@/components/dictation/lesson-card";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid } from "@/components/list/list-card";

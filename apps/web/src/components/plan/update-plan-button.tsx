@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { regeneratePlanAction } from "@/app/(app)/ielts/plan/actions";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 export function UpdatePlanButton({ locale, redirectTo, className }: { locale: Locale; redirectTo?: string; className?: string }) {

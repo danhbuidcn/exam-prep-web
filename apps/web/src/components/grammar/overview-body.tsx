@@ -4,7 +4,7 @@ import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListCard, ListGrid } from "@/components/list/list-card";
 import { frameStateOf } from "@/components/list/server";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { card, chip, chipTone, type Overview } from "./shared";
 
