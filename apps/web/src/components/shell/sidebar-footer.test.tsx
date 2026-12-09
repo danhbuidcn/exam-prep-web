@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 let path = "/ielts/dashboard";
 vi.mock("next/navigation", () => ({ usePathname: () => path }));
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
-vi.mock("@/app/(auth)/actions", () => ({ signOut: vi.fn() }));
+vi.mock("@/features/auth", () => ({ signOut: vi.fn() }));
 
 import { readCache, writeCache } from "@/lib/content-cache";
 import { fireEvent } from "@testing-library/react";

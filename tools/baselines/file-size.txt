@@ -5,7 +5,7 @@
 489	apps/web/src/components/vocab/group-session.tsx
 466	apps/web/src/components/road/day-map.tsx
 455	apps/web/src/components/dictation/runner.tsx
-413	apps/web/src/lib/guide-content.ts
+413	apps/web/src/_pages/guide/model/guide-articles.ts
 409	apps/web/src/app/(take)/ielts/[skill]/[id]/taker.tsx
 400	apps/web/app/(app)/ielts/stats/page.tsx
 388	apps/web/src/components/pronunciation/items.tsx
@@ -26,13 +26,13 @@
 267	apps/web/src/components/ui/dropdown-menu.tsx
 257	apps/web/src/components/road/milestone-screen.tsx
 257	apps/web/src/components/ws/result-parts.tsx
-245	apps/web/src/app/(app)/settings/settings-form.tsx
+245	apps/web/src/_pages/settings/ui/settings-form.tsx
 243	apps/web/src/components/vocab/my-words.tsx
 241	apps/web/src/components/lessons/exercise-block.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/components/shadowing/library.tsx
-233	apps/web/src/app/(app)/settings/settings-list.tsx
-231	apps/web/src/app/onboarding/wizard.tsx
+233	apps/web/src/_pages/settings/ui/settings-list.tsx
+231	apps/web/src/_pages/onboarding/ui/onboarding-wizard.tsx
 227	apps/web/src/components/ws/rewrite-cards.tsx
 226	apps/web/src/app/(take)/ielts/diagnostic/run/runner.tsx
 226	apps/web/app/(app)/ielts/mock-tests/page.tsx
@@ -41,7 +41,7 @@
 222	apps/web/src/components/lessons/lesson-screen.tsx
 214	apps/web/src/components/road/road-parts.tsx
 214	packages/shared/src/legal.ts
-211	apps/web/src/lib/guide-more.ts
+211	apps/web/src/_pages/guide/model/guide-more-articles.ts
 210	apps/web/src/components/ui/date-picker.tsx
 209	packages/core/src/ws/ws.int.test.ts
 205	apps/web/src/components/ws/list-tabs.tsx

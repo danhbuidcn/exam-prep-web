@@ -11,8 +11,8 @@ import { regeneratePlanAction } from "@/app/(app)/ielts/plan/actions";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { Narrator } from "../../[skill]/[id]/narrator";
-import { QuestionGroup } from "../../[skill]/[id]/question-group";
+import { Narrator } from "@/app/(take)/ielts/[skill]/[id]/narrator";
+import { QuestionGroup } from "@/app/(take)/ielts/[skill]/[id]/question-group";
 import { finishPlacementAction, nextTestletAction } from "./actions";
 import { answeredCount, skillAfter, type Skill } from "./flow";
 

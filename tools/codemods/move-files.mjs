@@ -15,6 +15,7 @@ const MOCK_CALLS = new Set(["vi.mock", "vi.doMock", "vi.importActual", "vi.unmoc
 const stripExtension = (path) => path.replace(/\.(tsx?|mjs|js)$/, "").replace(/\/index$/, "");
 
 const project = new Project({ tsConfigFilePath: resolve(REPO_ROOT, tsconfig) });
+for (const generated of project.getSourceFiles().filter((file) => file.getFilePath().includes("/.next/"))) project.removeSourceFile(generated);
 for (const config of (process.env.EXTRA_TSCONFIGS ?? "").split(",").filter(Boolean)) {
   project.addSourceFilesFromTsConfig(resolve(REPO_ROOT, config));
 }

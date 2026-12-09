@@ -1,7 +1,3 @@
-import { LegalPage } from "@/components/legal-page";
-
 export const metadata = { title: "Điều khoản sử dụng" };
 
-export default function TermsPage() {
-  return <LegalPage kind="terms" />;
-}
+export { TermsPage as default } from "@/_pages/legal";

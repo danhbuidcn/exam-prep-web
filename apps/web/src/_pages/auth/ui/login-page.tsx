@@ -1,0 +1,20 @@
+import { googleEnabled } from "@/lib/auth/google-enabled";
+import { AuthForm } from "./auth-form";
+import { signIn } from "@/features/auth";
+
+export async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const { next } = await searchParams;
+  return (
+    <AuthForm
+      title="signIn"
+      submit="signIn"
+      action={signIn}
+      next={next}
+      google={await googleEnabled()}
+      links={[
+        { href: "/signup", label: "signUpTitle" },
+        { href: "/forgot", label: "forgotLink" },
+      ]}
+    />
+  );
+}

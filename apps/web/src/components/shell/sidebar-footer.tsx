@@ -5,7 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, Bot, ChevronRight, CircleHelp, LogOut, Settings, User } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
-import { signOut } from "@/app/(auth)/actions";
+import { signOut } from "@/features/auth";
 import { clearContentCache } from "@/lib/content-cache";
 import { fill } from "@/lib/format";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";

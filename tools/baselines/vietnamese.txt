@@ -1,12 +1,12 @@
 100	apps/web/scripts/e2e-s3.mjs
 91	packages/shared/src/legal.ts
-86	apps/web/src/lib/guide-content.ts
-63	apps/web/src/lib/guide-more.ts
+86	apps/web/src/_pages/guide/model/guide-articles.ts
+63	apps/web/src/_pages/guide/model/guide-more-articles.ts
 60	apps/web/scripts/e2e-s2.mjs
 53	packages/core/src/s6/samples/data/speaking.ts
 47	packages/core/src/s6/lessons/content-writing-task2.ts
 45	packages/core/src/ws/demo-provider.ts
-44	apps/web/src/lib/guide-faq.ts
+44	apps/web/src/_pages/guide/model/guide-faq.ts
 43	packages/core/src/s6/samples/data/writing.ts
 42	packages/core/src/s6/lessons/content-task1.ts
 37	apps/web/scripts/e2e-vocab-groups.mjs
@@ -24,7 +24,7 @@
 7	apps/web/scripts/shots-dashboard.mjs
 6	apps/web/scripts/e2e-grammar-topics.mjs
 3	apps/web/scripts/perf-buttons.mjs
-2	apps/web/src/components/legal-page.tsx
+2	apps/web/src/_pages/legal/ui/legal-page.tsx
 2	apps/web/app/(app)/ielts/mock-tests/page.tsx
 2	packages/core/src/study/grammar-cards.ts
 1	apps/web/src/components/shadowing/shared.ts

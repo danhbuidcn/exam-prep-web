@@ -46,7 +46,8 @@ try {
   await page.fill('input[type="password"]', "test-password-123");
   await page.click('button[type="submit"]');
   await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 60000 });
-  for (const route of routes) {
+  const linked = new Map();
+  const visit = async (route) => {
     pageErrors.length = 0;
     const response = await page.goto(base + route, { timeout: 120000 }).catch((gotoError) => ({ status: () => gotoError.message }));
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
@@ -55,7 +56,16 @@ try {
     const ok = status === 200 && !hasErrorBoundary && pageErrors.length === 0;
     if (!ok) failures.push(route);
     console.log(`${ok ? "ok  " : "FAIL"} ${status} ${route}${pageErrors.length ? ` · ${pageErrors[0]}` : ""}${hasErrorBoundary ? " · error boundary" : ""}`);
-  }
+    for (const href of await page.$$eval("a[href^='/']", (links) => links.map((link) => link.getAttribute("href")))) {
+      const path = href.split(/[?#]/)[0];
+      const parent = path.split("/").slice(0, -1).join("/");
+      if (!routes.includes(path) && !linked.has(parent) && path.split("/").length > 2) linked.set(parent, path);
+    }
+  };
+  for (const route of routes) await visit(route);
+  const dynamicRoutes = filter ? [] : [...linked.values()];
+  for (const route of dynamicRoutes) await visit(route);
+  routes.push(...dynamicRoutes);
 } finally {
   await browser.close();
   await admin.auth.admin.deleteUser(created.user.id);
