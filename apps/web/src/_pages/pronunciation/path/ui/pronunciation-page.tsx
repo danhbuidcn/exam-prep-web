@@ -1,6 +1,6 @@
 import type { PronPathView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
-import { PronPathList } from "@/components/pronunciation/path-list";
+import { PronPathList } from "./path-list";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 

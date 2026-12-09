@@ -1,6 +1,6 @@
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import type { RootDetail } from "@/components/vocab/group-types";
-import { RootOverview } from "@/components/vocab/root-overview";
+import { RootOverview } from "./root-overview";
 
 export async function WordRootPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

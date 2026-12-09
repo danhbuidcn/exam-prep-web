@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { ImpromptuRun } from "@/components/ws/impromptu";
+import { ImpromptuRun } from "./impromptu";
 import type { SpeakingTaking } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";

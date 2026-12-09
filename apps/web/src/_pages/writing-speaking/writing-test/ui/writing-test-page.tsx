@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { WritingScreen } from "@/components/ws/writing-screen";
+import { WritingScreen } from "./writing-screen";
 import type { WritingTaking } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";

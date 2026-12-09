@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink, BandCard, Criteria, Poller, StateCard, StrongFocus, TipBox, Towards, band } from "@/components/ws/result-parts";
-import { RewriteCards } from "@/components/ws/rewrite-cards";
-import { sampleCards } from "@/components/ws/sample-cards";
+import { RewriteCards } from "./rewrite-cards";
+import { sampleCards } from "../model/sample-cards";
 import type { CardsView, WritingResultView } from "@/components/ws/types";
-import { WritingDetail } from "@/components/ws/writing-detail";
+import { WritingDetail } from "./writing-detail";
 import { card, chip, outlineBtn } from "@/components/ws/ws-header";
 import { RoadFinish } from "@/components/road/road-finish";
 import { roadNodeOf } from "@/components/road/road-node";

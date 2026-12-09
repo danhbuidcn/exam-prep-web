@@ -1,6 +1,6 @@
 import { LESSONS, flattenSteps, lessonsForCriterion, lessonsForTab } from "@exam-prep/core/src/s6/lessons/catalog";
 import { LESSON_TABS, type Lesson, type LessonCriterion, type LessonTab } from "@exam-prep/core/src/s6/lessons/types";
-import { LessonsList, type LessonCardData } from "@/components/lessons/list-view";
+import { LessonsList, type LessonCardData } from "./lessons-list";
 import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@exam-prep/i18n";
 

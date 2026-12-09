@@ -1,7 +1,7 @@
 import { callApi, getNotifications, getProfile } from "@/lib/api";
 import type { TodayView } from "@exam-prep/core";
 import { settle } from "@/components/plan/shared";
-import { MeHub } from "@/components/shell/me-hub";
+import { MeHub } from "./me-hub";
 import { requireUser } from "@/lib/db/session";
 import { toLocale } from "@exam-prep/i18n";
 

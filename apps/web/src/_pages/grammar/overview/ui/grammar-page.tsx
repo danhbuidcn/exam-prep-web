@@ -1,4 +1,4 @@
-import { GRAMMAR_FILTERS, OverviewBody } from "@/components/grammar/overview-body";
+import { GRAMMAR_FILTERS, OverviewBody } from "./overview-body";
 import { listApiPath, type SearchParams } from "@/components/list/server";
 import { PageHead, chip, chipTone, type Overview } from "@/components/grammar/shared";
 import { getLocale } from "@/components/grammar/server";

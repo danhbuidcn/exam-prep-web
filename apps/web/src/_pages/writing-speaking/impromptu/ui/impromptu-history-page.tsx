@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ImpromptuTabs } from "@/components/ws/impromptu-tabs";
+import { ImpromptuTabs } from "./impromptu-tabs";
 import type { ImpromptuHistory } from "@/components/ws/types";
 import { band } from "@/components/ws/result-parts";
 import { WsHeader, card, chip, primaryBtn } from "@/components/ws/ws-header";

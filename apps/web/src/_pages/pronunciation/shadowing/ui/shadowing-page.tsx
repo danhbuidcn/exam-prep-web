@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { ShadowLesson } from "@exam-prep/core";
-import { ShadowingLibrary } from "@/components/shadowing/library";
+import { ShadowingLibrary } from "./shadowing-library";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 

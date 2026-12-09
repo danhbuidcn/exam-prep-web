@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { ShadowLessonDetail } from "@exam-prep/core";
-import { ShadowingPlayer } from "@/components/shadowing/player";
+import { ShadowingPlayer } from "./shadowing-player";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 

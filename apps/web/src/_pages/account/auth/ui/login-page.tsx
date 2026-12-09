@@ -1,4 +1,4 @@
-import { googleEnabled } from "@/lib/auth/google-enabled";
+import { googleEnabled } from "../api/google-enabled";
 import { AuthForm } from "./auth-form";
 import { signIn } from "@/features/auth";
 

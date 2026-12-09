@@ -1,4 +1,4 @@
-import { GroupSession } from "@/components/vocab/group-session";
+import { GroupSession } from "./group-session";
 import type { GroupDetail } from "@/components/vocab/group-types";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { roadNodeOf } from "@/components/road/road-node";

@@ -1,6 +1,6 @@
-import { LessonView } from "@/components/grammar/lesson-view";
-import { PracticeBox } from "@/components/grammar/practice-box";
-import { SentenceBox } from "@/components/grammar/sentence-box";
+import { LessonView } from "./lesson-view";
+import { PracticeBox } from "./practice-box";
+import { SentenceBox } from "./sentence-box";
 import { EXERCISE_TYPES, type Exercise, type Lesson } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { requireUser } from "@/lib/db/session";

@@ -1,4 +1,4 @@
-import { ImpromptuHome } from "@/components/ws/impromptu";
+import { ImpromptuHome } from "./impromptu";
 import type { ImpromptuHistory } from "@/components/ws/types";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MistakeList, type MistakePage } from "@/components/grammar/mistake-list";
+import { MistakeList, type MistakePage } from "./mistake-list";
 import { BackLink, PageHead, btnOutline, card } from "@/components/grammar/shared";
 import { getLocale } from "@/components/grammar/server";
 import { listApiPath, type SearchParams } from "@/components/list/server";

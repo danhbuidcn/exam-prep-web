@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { HistoryItem, TestFacet, TestProgress, TestSummary } from "@exam-prep/core";
 import type { ListResult } from "@exam-prep/shared";
-import { ViewTabs, type IeltsTab } from "@/components/ielts-tabs";
+import { ViewTabs, type IeltsTab } from "./ielts-tabs";
 import { callApi, getIeltsFacets, getIeltsTests, getProfile } from "@/lib/api";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid, ListRow, ListRows, ListTag } from "@/components/list/list-card";
@@ -9,7 +9,7 @@ import { frameStateOf, listApiPath } from "@/components/list/server";
 import { clock, fill } from "@/lib/format";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
-import { SpeakingTab, WritingTab } from "@/components/ws/list-tabs";
+import { SpeakingTab, WritingTab } from "./list-tabs";
 import { TestCard } from "./test-card";
 
 type Search = {

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { roadNodeOf } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
-import { DictationRunner, type DictationLesson } from "@/components/dictation/runner";
+import { DictationRunner, type DictationLesson } from "./dictation-runner";
 
 export async function DictationLessonPage({
   params,

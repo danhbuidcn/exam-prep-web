@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mic, PenLine } from "lucide-react";
 import { countSamples, samplePage } from "@exam-prep/core/src/s6/samples";
-import { SampleCard } from "@/components/samples/sample-card";
+import { SampleCard } from "./sample-card";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid } from "@/components/list/list-card";
 import { frameStateOf, type SearchParams } from "@/components/list/server";

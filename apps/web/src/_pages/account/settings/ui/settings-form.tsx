@@ -14,7 +14,7 @@ import { Picker } from "@/components/ui/picker";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Segmented } from "@/components/ui/segmented";
 import { PageTitle, SectionCard, SettingRow } from "@/components/ui/section-card";
-import { applyTheme } from "@/components/shell/theme-toggle";
+import { applyTheme } from "./theme-toggle";
 import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/shell/actions";
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@exam-prep/i18n";

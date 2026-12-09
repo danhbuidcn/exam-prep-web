@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import type { PronStepView } from "@exam-prep/core";
 import { PRON_HREF } from "@/components/pronunciation/helpers";
-import { PronLesson } from "@/components/pronunciation/lesson";
+import { PronLesson } from "./pronunciation-lesson";
 import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
 import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";

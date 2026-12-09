@@ -1,4 +1,4 @@
-import { CheckRunner } from "@/components/grammar/check-runner";
+import { CheckRunner } from "./check-runner";
 import type { CheckState } from "@/components/grammar/shared";
 import { getLocale } from "@/components/grammar/server";
 import { roadNodeOf } from "@/components/road/road-node";

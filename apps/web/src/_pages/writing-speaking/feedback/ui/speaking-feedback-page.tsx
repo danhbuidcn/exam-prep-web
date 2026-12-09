@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink, BandCard, Criteria, Poller, StateCard, StrongFocus, TipBox, Towards } from "@/components/ws/result-parts";
-import { RewriteCards } from "@/components/ws/rewrite-cards";
-import { sampleCards } from "@/components/ws/sample-cards";
-import { SpeakingDetail } from "@/components/ws/speaking-detail";
+import { RewriteCards } from "./rewrite-cards";
+import { sampleCards } from "../model/sample-cards";
+import { SpeakingDetail } from "./speaking-detail";
 import type { CardsView, SpeakingResultView } from "@/components/ws/types";
 import { card, chip, outlineBtn } from "@/components/ws/ws-header";
 import { RoadFinish } from "@/components/road/road-finish";
