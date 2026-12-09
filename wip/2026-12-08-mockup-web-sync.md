@@ -1,10 +1,6 @@
 # Mockup ↔ web giống nhau (hành vi, màu, giao diện)
 
-Trạng thái: 🔄 đang làm (owner ok 2026-12-08)
-
-## Handoff (2026-12-08, 22:30)
-- Web xong hết các bước sửa. Còn: dựng APK v0.4.0 (build 4) → tag + GitHub Release → `app_config` (xem bước cuối).
-- Web PROD đã deploy từ worktree `.worktrees/deploy-v040` ở commit `6117a105`; migration `20261208100001_oauth_signup_consent.sql` đã lên PROD (sao lưu trước: `~/backups/exam-prep-web/prod-public-2026-12-08-v040.dump`).
+Trạng thái: ✅ xong · release v0.4.0 (2026-12-09)
 
 ### Input
 Owner 2026-12-08: "web và mock up khác nhau quá nhiều, về cả hành vi và màu, giao diện. phải fix cả mock up và giao diện cho giống nhau". Ảnh owner: mockup `#/redesign/practice` (sidebar còn "Tôi", ô Luyện tập 4 cột, Gia sư AI là khung bên phải) khác bản web.
@@ -31,7 +27,7 @@ Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố 
 - [~] Sửa phần dùng chung trước. Đã: mockup bỏ "Tôi" ở menu bên + chân thanh bên như web + bỏ nút nổi; web thêm chip IELTS; Gia sư AI = khung bên phải 420 px ở cả hai, nội dung co lại (web `tutor-panel.tsx`, nút ở chân thanh bên, nhớ mở/đóng). ✅ S5 độ rộng (Luyện tập, Tôi).
 - [x] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit. Đã: Luyện tập, Tôi, Hôm nay, Lộ trình. Hôm nay (web): cột chính rộng hết (bỏ 880 px) + khối "Sắp tới" 3 bước kế (`core/road/upcoming.ts`, `day-upcoming.tsx`) theo góp ý owner "vẫn trống". Thêm: Ngữ pháp nhóm cấp gấp/mở + thanh tiến độ; Chế độ thi đã có thẻ làm dở; quét 1920: Tốc độ học 3 cột, Tài khoản 2 cột (Tuần, Tôi giữ 1 cột: danh sách dài / owner duyệt).
 - [-] Gom bản mockup cũ vào "Lưu trữ": bỏ, owner "chỉ sửa code web".
-- [ ] Toàn bộ test + quét 1920; release v0.4.0 theo `docs/release.md`. → test xanh (ws.int đỏ do hết 80 lượt AI/ngày ở DB local, chạy lại với `AI_DAILY_LIMIT=100000` xanh); sửa nhãn mobile cho mục mới (339c8e02); migration + web PROD xong (`/login` 200); APK đang dựng.
+- [x] Toàn bộ test + quét 1920; release v0.4.0 theo `docs/release.md`. → test xanh (ws.int đỏ do hết 80 lượt AI/ngày ở DB local, chạy lại với `AI_DAILY_LIMIT=100000` xanh); sửa nhãn mobile cho mục mới (339c8e02); migration + web PROD xong (`/login` 200); APK build 4 xong (2026-12-09), tag `v0.4.0` ở `6117a105`, GitHub Release kèm APK, `app_config` PROD = 0.4.0 / min 4 (`/api/v1/app-version` trả đúng, link APK 200).
 
 ### Kết quả
-- (đang làm)
+- Web PROD + migration OAuth + APK v0.4.0: https://github.com/danhbuidcn/exam-prep-web/releases/tag/v0.4.0
