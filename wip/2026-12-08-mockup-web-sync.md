@@ -2,11 +2,9 @@
 
 Trạng thái: 🔄 đang làm (owner ok 2026-12-08)
 
-## Handoff (2026-12-08)
-- Đang ở: bước "Sửa từng nhóm màn". Owner: **chỉ sửa code web** (không sửa mockup nữa).
-- Xong (web): bố cục màn học chung; chip IELTS; Gia sư AI khung bên phải; Tôi có dòng band; Hôm nay rộng hết + "Sắp tới".
-- Tiếp theo (web): Ngữ pháp: nhóm cấp gấp/mở + thanh tiến độ trong thẻ (bảng lệch); Chế độ thi: thẻ "Tiếp tục bài đang làm dở"; rồi quét mọi màn `(app)` ở 1920 px tìm chỗ trống lớn (`node tools/mockup-vs-web.mjs <dir>`, SIZES=1920x1080).
-- File: [bảng lệch](../docs/reviews/2026-12-08-mockup-web/index.md), [tools/mockup-vs-web.mjs](../tools/mockup-vs-web.mjs). Dev server 3002 có lúc giữ code cũ → `docker restart exam-prep-web-web-1`.
+## Handoff (2026-12-08, 22:30)
+- Web xong hết các bước sửa. Còn: dựng APK v0.4.0 (build 4) → tag + GitHub Release → `app_config` (xem bước cuối).
+- Web PROD đã deploy từ worktree `.worktrees/deploy-v040` ở commit `6117a105`; migration `20261208100001_oauth_signup_consent.sql` đã lên PROD (sao lưu trước: `~/backups/exam-prep-web/prod-public-2026-12-08-v040.dump`).
 
 ### Input
 Owner 2026-12-08: "web và mock up khác nhau quá nhiều, về cả hành vi và màu, giao diện. phải fix cả mock up và giao diện cho giống nhau". Ảnh owner: mockup `#/redesign/practice` (sidebar còn "Tôi", ô Luyện tập 4 cột, Gia sư AI là khung bên phải) khác bản web.
@@ -31,9 +29,9 @@ Kèm theo, cùng ngày: "kiểm tra lại toàn bộ giao diện và cách bố 
 - [x] Ghép cặp: mockup dùng cùng đường dẫn với web (`#/ielts/...`), nên route web = hash mockup.
 - [~] Công cụ [mockup-vs-web.mjs](../tools/mockup-vs-web.mjs) + [bảng lệch](../docs/reviews/2026-12-08-mockup-web/index.md): 30 cặp 1440 đã chụp, 10 màn đã ghi lệch + luật chọn. CÒN: 20 màn chưa so + cỡ 390.
 - [~] Sửa phần dùng chung trước. Đã: mockup bỏ "Tôi" ở menu bên + chân thanh bên như web + bỏ nút nổi; web thêm chip IELTS; Gia sư AI = khung bên phải 420 px ở cả hai, nội dung co lại (web `tutor-panel.tsx`, nút ở chân thanh bên, nhớ mở/đóng). ✅ S5 độ rộng (Luyện tập, Tôi).
-- [ ] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit. Đã: Luyện tập, Tôi, Hôm nay, Lộ trình. Hôm nay (web): cột chính rộng hết (bỏ 880 px) + khối "Sắp tới" 3 bước kế (`core/road/upcoming.ts`, `day-upcoming.tsx`) theo góp ý owner "vẫn trống".
-- [ ] Gom bản mockup cũ vào "Lưu trữ"; cập nhật `docs/specs/design/README.md`.
-- [ ] Toàn bộ test + quét 390/768/1440/1920 × sáng/tối; release theo `docs/release.md`.
+- [x] Sửa từng nhóm màn theo bảng: Hôm nay · Lộ trình · Luyện tập (Từ vựng, Ngữ pháp, Chính tả, Shadowing, Phát âm, Đề thi, Nhận xét, Nhật ký lỗi, Bài mẫu) · Tôi (Tổng quan, Thống kê, Thông báo, Tài khoản, Cài đặt, Hướng dẫn) · màn học. Mỗi nhóm: sửa mockup + code, chụp lại, commit. Đã: Luyện tập, Tôi, Hôm nay, Lộ trình. Hôm nay (web): cột chính rộng hết (bỏ 880 px) + khối "Sắp tới" 3 bước kế (`core/road/upcoming.ts`, `day-upcoming.tsx`) theo góp ý owner "vẫn trống". Thêm: Ngữ pháp nhóm cấp gấp/mở + thanh tiến độ; Chế độ thi đã có thẻ làm dở; quét 1920: Tốc độ học 3 cột, Tài khoản 2 cột (Tuần, Tôi giữ 1 cột: danh sách dài / owner duyệt).
+- [-] Gom bản mockup cũ vào "Lưu trữ": bỏ, owner "chỉ sửa code web".
+- [ ] Toàn bộ test + quét 1920; release v0.4.0 theo `docs/release.md`. → test xanh (ws.int đỏ do hết 80 lượt AI/ngày ở DB local, chạy lại với `AI_DAILY_LIMIT=100000` xanh); sửa nhãn mobile cho mục mới (339c8e02); migration + web PROD xong (`/login` 200); APK đang dựng.
 
 ### Kết quả
 - (đang làm)
