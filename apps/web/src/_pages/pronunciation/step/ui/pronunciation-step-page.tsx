@@ -3,7 +3,7 @@ import type { PronStepView } from "@exam-prep/core";
 import { PRON_HREF } from "@/components/pronunciation/helpers";
 import { PronLesson } from "./pronunciation-lesson";
 import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, failureStatus, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
@@ -24,7 +24,7 @@ export async function PronunciationStepPage({
   if (!STEP.test(code)) notFound();
   const [step, profile] = await Promise.all([
     callApi<PronStepView>("GET", `/ielts/pronunciation/steps/${code}`).catch((e: unknown) => {
-      if (e instanceof Error && / 404$/.test(e.message)) return null;
+      if (failureStatus(e) === 404) return null;
       throw e;
     }),
     getProfile(),

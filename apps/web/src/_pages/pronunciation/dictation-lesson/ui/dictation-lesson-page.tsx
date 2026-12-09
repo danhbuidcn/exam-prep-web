@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { roadNodeOf } from "@/components/road/road-node";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, failureStatus, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 import { DictationRunner, type DictationLesson } from "./dictation-runner";
 
@@ -17,7 +17,7 @@ export async function DictationLessonPage({
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const [lesson, profile] = await Promise.all([
     callApi<DictationLesson>("GET", `/ielts/dictation/${id}?mode=${mode}`).catch((e: unknown) => {
-      if (e instanceof Error && / 404$/.test(e.message)) return null;
+      if (failureStatus(e) === 404) return null;
       throw e;
     }),
     getProfile(),

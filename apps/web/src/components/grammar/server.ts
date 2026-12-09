@@ -1,15 +1,16 @@
 import "server-only";
 import { notFound } from "next/navigation";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, failureStatus, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 import type { Lang, Lesson, Mistake } from "./shared";
 
 export async function getOr404<T>(path: string): Promise<T> {
   try {
     return await callApi<T>("GET", path);
-  } catch (e) {
-    if (e instanceof Error && / failed: (404|400)$/.test(e.message)) notFound();
-    throw e;
+  } catch (error) {
+    const status = failureStatus(error);
+    if (status === 404 || status === 400) notFound();
+    throw error;
   }
 }
 
