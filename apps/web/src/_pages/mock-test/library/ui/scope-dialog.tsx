@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { DialogActions, EditDialog } from "@/components/ui/edit-dialog";
-import { fill } from "@/lib/format";
+import { Button } from "@/shared/ui";
+import { DialogActions, EditDialog } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export function ScopeDialog({
   kind,

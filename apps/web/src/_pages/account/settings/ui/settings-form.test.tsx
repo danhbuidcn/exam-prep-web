@@ -7,11 +7,11 @@ vi.mock("../api/settings-actions", () => ({
   saveSettings: (...a: unknown[]) => saveSettings(...a),
   setVoiceConsent: vi.fn(),
 }));
-vi.mock("@/components/shell/actions", () => ({ setThemeAction: vi.fn(), setLocaleAction: vi.fn(), setProgramAction: vi.fn() }));
+vi.mock("../api/preference-actions", () => ({ setThemeAction: vi.fn(), setLocaleAction: vi.fn(), setProgramAction: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
-import { setProgramAction } from "@/components/shell/actions";
+import { setProgramAction } from "../api/preference-actions";
 import { SettingsForm } from "./settings-form";
 
 const profile = {

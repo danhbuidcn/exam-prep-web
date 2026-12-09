@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Lightbulb, X } from "lucide-react";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const LATER_DAYS = 7;
 const keyOf = (id: string) => `suggestion-later:${id}`;

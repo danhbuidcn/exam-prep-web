@@ -2,7 +2,7 @@
 
 import { unstable_rethrow } from "next/navigation";
 import type { GradedPaste, SampleResult } from "@exam-prep/core";
-import { callApi } from "@/lib/api";
+import { callApi } from "@/shared/server";
 
 export type ToolStatus = "unavailable" | "quota" | "timeout" | "failed";
 export type GradeOutcome = { status: "done"; result: GradedPaste } | { status: "too_short"; wordCount: number } | { status: ToolStatus };

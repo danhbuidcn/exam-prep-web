@@ -1,11 +1,11 @@
 import { GRAMMAR_FILTERS, OverviewBody } from "./overview-body";
-import { listApiPath, type SearchParams } from "@/components/list/server";
-import { PageHead, chip, chipTone, type Overview } from "@/components/grammar/shared";
-import { getLocale } from "@/components/grammar/server";
-import { callApi } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { listApiPath, type SearchParams } from "@/shared/lib";
+import { PageHead, chip, chipTone, type Overview } from "@/features/grammar";
+import { getLocale } from "@/shared/server";
+import { callApi } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function GrammarPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;

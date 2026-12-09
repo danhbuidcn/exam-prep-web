@@ -1,5 +1,5 @@
-import { getProfile } from "@/lib/api";
-import { requireUser } from "@/lib/db/session";
+import { getProfile } from "@/shared/server";
+import { requireUser } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { VerbsPage } from "./irregular-verbs-screen";
 

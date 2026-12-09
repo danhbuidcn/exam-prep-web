@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { s3Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
-import { TakeHeader } from "@/components/take/take-header";
-import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
-import { cn } from "@/lib/utils";
-import { btnOutline, btnPrimary, card, type CheckState } from "@/components/grammar/shared";
+import { ROAD_HREF, withRoadNode } from "@/entities/learning-road";
+import { TakeHeader } from "@/shared/ui";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
+import { cn } from "@/shared/lib";
+import { btnOutline, btnPrimary, card, type CheckState } from "@/features/grammar";
 
 const LETTERS = "ABCD";
 

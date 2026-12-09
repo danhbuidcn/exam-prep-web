@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { getProfile, startIeltsAttempt } from "@/lib/api";
+import { getProfile, startIeltsAttempt } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
-import { roadNodeOf } from "@/components/road/road-node";
+import { roadNodeOf } from "@/entities/learning-road";
 import { CachedTaker } from "@/features/test-taker";
 
 type Search = { parts?: string; feedback?: string; from?: string; node?: string };

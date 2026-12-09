@@ -26,7 +26,7 @@
 3	apps/web/scripts/perf-buttons.mjs
 2	apps/web/src/_pages/account/legal/ui/legal-page.tsx
 2	packages/core/src/study/grammar-cards.ts
-1	apps/web/src/components/shadowing/shared.ts
+1	apps/web/src/features/shadowing/model/shadowing-shared.ts
 1	apps/web/app/privacy/page.tsx
 1	apps/web/app/terms/page.tsx
 1	apps/web/scripts/e2e-open-practice.mjs

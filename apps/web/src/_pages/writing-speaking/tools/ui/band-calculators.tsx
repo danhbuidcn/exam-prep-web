@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { bandForRawScore, roundBand, speakingBand, writingBand } from "@exam-prep/core/src/scoring";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 function parseBand(text: string): number | null {
   const n = Number(text.replace(",", "."));

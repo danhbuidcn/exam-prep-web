@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { LinkPending } from "@/components/shell/link-pending";
+import { LinkPending } from "@/shared/ui";
 import { useState, useTransition } from "react";
 import { Check, Headphones, BookOpen } from "lucide-react";
 import type { TestProgress, TestSummary } from "@exam-prep/core";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
-import { Segmented } from "@/components/ui/segmented";
-import { fill } from "@/lib/format";
+import { Button } from "@/shared/ui";
+import { ConfirmDialog, DialogActions, EditDialog } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { discardAttemptAction } from "@/shared/api";
 
 const PARTS = { listening: 4, reading: 3 } as const;

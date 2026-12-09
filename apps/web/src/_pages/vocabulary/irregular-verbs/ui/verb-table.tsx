@@ -2,9 +2,9 @@
 
 import { Check, Volume2 } from "lucide-react";
 import type { IrregularVerb, VerbPattern } from "@exam-prep/core/src/study/irregular-verbs";
-import { say } from "@/components/vocab/parts";
+import { say } from "@/features/vocabulary";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const card = "rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]";
 const forms = (v: IrregularVerb) => [v.base, v.past, v.pp].map((f) => f.replace(/\//g, " / "));

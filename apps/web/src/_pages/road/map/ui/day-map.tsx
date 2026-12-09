@@ -1,6 +1,6 @@
 "use client";
 
-import "@/components/road/road.css";
+import "@/entities/learning-road/ui/road.css";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { toast } from "sonner";
@@ -24,15 +24,15 @@ import {
   Trophy,
 } from "lucide-react";
 import type { MapDay, RoadMapData, TodayView } from "@exam-prep/core";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { loadRoadMapUnitAction } from "@/components/road/actions";
+import { cn } from "@/shared/lib";
+import { loadRoadMapUnitAction } from "@/entities/learning-road";
 import { DayCard, tierClass, tierLabel, topicName, UnitPicker } from "./day-map-parts";
-import { ROAD_DAY_JUST_KEY, type DayJust } from "@/components/road/road-node";
-import { PaceChip } from "@/components/road/pace-card";
-import { Ring } from "@/components/road/road-parts";
-import { revealOnOpen } from "@/components/road/helpers";
+import { ROAD_DAY_JUST_KEY, type DayJust } from "@/entities/learning-road";
+import { PaceChip } from "@/features/study-pace";
+import { Ring } from "@/entities/learning-road";
+import { revealOnOpen } from "@/entities/learning-road";
 
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
 

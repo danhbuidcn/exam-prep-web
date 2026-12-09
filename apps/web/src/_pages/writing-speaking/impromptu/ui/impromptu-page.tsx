@@ -1,6 +1,6 @@
 import { ImpromptuHome } from "./impromptu";
-import type { ImpromptuHistory } from "@/components/ws/types";
-import { callApi, getProfile } from "@/lib/api";
+import type { ImpromptuHistory } from "@/features/writing-speaking";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function ImpromptuPage({ searchParams }: { searchParams: Promise<{ set?: string }> }) {

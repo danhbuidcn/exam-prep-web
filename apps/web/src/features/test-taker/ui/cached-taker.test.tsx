@@ -6,7 +6,7 @@ const getAttemptTestAction = vi.fn();
 vi.mock("../api/test-taker-actions", () => ({ getAttemptTestAction: (...a: unknown[]) => getAttemptTestAction(...a) }));
 vi.mock("./taker", () => ({ Taker: ({ test }: { test: TestRow }) => <p>taker:{test.title}</p> }));
 
-import { readCache, writeCache } from "@/lib/content-cache";
+import { readCache, writeCache } from "@/shared/lib";
 import { CachedTaker } from "./cached-taker";
 
 const attempt = (over: Partial<AttemptRow> = {}) =>

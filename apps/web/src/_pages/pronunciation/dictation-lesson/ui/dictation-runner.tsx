@@ -1,28 +1,28 @@
 "use client";
 
-import { RoadFinish } from "@/components/road/road-finish";
-import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
+import { RoadFinish } from "@/entities/learning-road";
+import { ROAD_HREF, withRoadNode } from "@/entities/learning-road";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { s3Action } from "@/shared/api";
-import { Button } from "@/components/ui/button";
-import { Picker } from "@/components/ui/picker";
+import { Button } from "@/shared/ui";
+import { Picker } from "@/shared/ui";
 import { ArrowLeft } from "lucide-react";
-import { QuestionStrip } from "@/components/take/question-strip";
-import { useAudioRate } from "@/components/take/audio";
-import { TakeHeader } from "@/components/take/take-header";
-import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
-import { Segmented } from "@/components/ui/segmented";
-import { fill } from "@/lib/format";
+import { QuestionStrip } from "@/shared/ui";
+import { useAudioRate } from "@/shared/ui";
+import { TakeHeader } from "@/shared/ui";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { lessonTitle, type DictationMode } from "@/components/dictation/lesson-card";
+import { cn } from "@/shared/lib";
+import { lessonTitle, type DictationMode } from "@/features/dictation";
 import { ReplayPicker } from "./replay-picker";
 import { usePlayerSettings, useSentencePlayer, type GapSetting, type ReplaySetting } from "../model/use-sentence-player";
-import { KbdHint } from "@/components/ui/kbd-hint";
+import { KbdHint } from "@/shared/ui";
 
 export type DictationLesson = {
   id: string;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check, ChevronDown, ChevronUp, Lock, Play } from "lucide-react";
 import type { RoadWeek } from "@exam-prep/core";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 type Labels = { weekRow: string; weekUnit: string; dayRow: string; here: string; locked: string; tiers: Record<string, string> };
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));

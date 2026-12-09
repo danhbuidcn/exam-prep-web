@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getExamResult, getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { getExamResult, getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function ExamReviewPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

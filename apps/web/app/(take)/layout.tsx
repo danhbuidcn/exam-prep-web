@@ -1,5 +1,5 @@
-import { requireUser } from "@/lib/db/session";
-import { getProfile } from "@/lib/api";
+import { requireUser } from "@/shared/server";
+import { getProfile } from "@/shared/server";
 
 export const dynamic = "force-dynamic";
 

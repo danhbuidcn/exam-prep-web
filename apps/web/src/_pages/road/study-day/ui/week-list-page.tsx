@@ -1,7 +1,7 @@
 import type { RoadDays } from "@exam-prep/core";
-import { BlockError, settle } from "@/components/plan/shared";
+import { BlockError, settle } from "@/entities/study-plan";
 import { RoadScreen } from "./day-view";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function WeekListPage() {

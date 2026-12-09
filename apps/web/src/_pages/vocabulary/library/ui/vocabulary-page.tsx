@@ -1,20 +1,20 @@
 import { unstable_rethrow } from "next/navigation";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
 import { DeckHeader, DecksView } from "./decks-view";
 import type { ListResult } from "@exam-prep/shared";
-import { listApiPath } from "@/components/list/server";
-import { type GroupCard, type GroupList, type OverviewWithAi, type RootCard } from "@/components/vocab/group-types";
+import { listApiPath } from "@/shared/lib";
+import { type GroupCard, type GroupList, type OverviewWithAi, type RootCard } from "@/features/vocabulary";
 import { GroupsRail, GroupsTab, type GroupsView } from "./groups-tab";
 import { LibraryView } from "./library-view";
-import { MyWordsView } from "@/components/vocab/my-words";
-import { LinkSwitch, LoadError, WordCard } from "@/components/vocab/parts";
+import { MyWordsView } from "@/features/vocabulary";
+import { LinkSwitch, LoadError, WordCard } from "@/features/vocabulary";
 import { IdeasView } from "./phrases-view";
 import { COLLOC_FILTERS, CollocList, PHRASAL_FILTERS, PhrasalList } from "./phrase-lists";
-import { libraryQuery, MY_WORDS_FILTERS, type LibraryFilter } from "@/components/vocab/query";
+import { libraryQuery, MY_WORDS_FILTERS, type LibraryFilter } from "@/features/vocabulary";
 import { ReviewTab } from "./review-tab";
 import { TodayBlock } from "./today-block";
-import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/components/vocab/types";
+import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/features/vocabulary";
 
 type Search = {
   tab?: string;

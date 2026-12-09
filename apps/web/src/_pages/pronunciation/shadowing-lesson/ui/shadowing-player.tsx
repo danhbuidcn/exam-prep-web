@@ -23,16 +23,16 @@ import { autoStopSeconds, shadowLabel, type ShadowScore } from "@exam-prep/core/
 import { s3Action } from "@/shared/api";
 import { s4Upload } from "@/shared/api";
 import { scoreShadowAction } from "@/shared/api";
-import { TakeHeader } from "@/components/take/take-header";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Segmented } from "@/components/ui/segmented";
-import { Switch } from "@/components/ui/switch";
-import { useRecorder } from "@/components/ws/use-recorder";
-import { fill } from "@/lib/format";
+import { TakeHeader } from "@/shared/ui";
+import { Button } from "@/shared/ui";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
+import { Switch } from "@/shared/ui";
+import { useRecorder } from "@/shared/lib";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { mmss, useLocalState } from "@/components/shadowing/shared";
+import { cn } from "@/shared/lib";
+import { mmss, useLocalState } from "@/features/shadowing";
 
 type Lesson = ShadowLessonDetail & { prev: string | null; next: string | null };
 type Wait = "off" | "hand" | "3" | "5" | "10" | "15";

@@ -3,12 +3,12 @@
 import { useMemo, useRef, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
 import { matchesForm, quizRound, type IrregularVerb } from "@exam-prep/core/src/study/irregular-verbs";
-import { RetryBox, useRetry } from "@/components/take/retry";
-import { Button } from "@/components/ui/button";
-import { say } from "@/components/vocab/parts";
-import { fill } from "@/lib/format";
+import { RetryBox, useRetry } from "@/shared/ui";
+import { Button } from "@/shared/ui";
+import { say } from "@/features/vocabulary";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const ROUND = 10;
 const box =

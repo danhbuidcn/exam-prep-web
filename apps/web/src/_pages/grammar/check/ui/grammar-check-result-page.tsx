@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { RoadFinish } from "@/components/road/road-finish";
-import { roadNodeOf } from "@/components/road/road-node";
-import { BackLink, PageHead, btnOutline, btnPrimary, card, type CheckResult } from "@/components/grammar/shared";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { fill } from "@/lib/format";
+import { RoadFinish } from "@/entities/learning-road";
+import { roadNodeOf } from "@/entities/learning-road";
+import { BackLink, PageHead, btnOutline, btnPrimary, card, type CheckResult } from "@/features/grammar";
+import { getLocale, getOr404 } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const dotClass = (d: boolean | null) => (d === true ? "bg-success" : d === false ? "bg-warning" : "bg-muted-foreground/30");
 

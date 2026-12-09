@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BackLink, PageHead, card, chip, chipTone, type TopicPage } from "@/components/grammar/shared";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { fill } from "@/lib/format";
+import { BackLink, PageHead, card, chip, chipTone, type TopicPage } from "@/features/grammar";
+import { getLocale, getOr404 } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function GrammarTopicPage({ params }: { params: Promise<{ topic: string }> }) {
   const { topic: slug } = await params;

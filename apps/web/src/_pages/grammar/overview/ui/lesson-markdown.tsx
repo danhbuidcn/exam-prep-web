@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 type Block =
   | { kind: "h3"; text: string }

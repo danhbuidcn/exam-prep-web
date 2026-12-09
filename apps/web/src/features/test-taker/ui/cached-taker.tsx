@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
-import { TakeSkeleton } from "@/components/take/take-skeleton";
-import { readCache, writeCache } from "@/lib/content-cache";
+import { TakeSkeleton } from "@/shared/ui";
+import { readCache, writeCache } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { getAttemptTestAction } from "../api/test-taker-actions";
 import { Taker, type ExamInfo } from "./taker";

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Award, Check, ChevronLeft, Clock, Loader2, Play, Repeat, X } from "lucide-react";
 import type { ExamQuestion, UnitExam, UnitExamResult } from "@exam-prep/core";
-import { ROAD_DAY_JUST_KEY } from "@/components/road/road-node";
-import { fill } from "@/lib/format";
+import { ROAD_DAY_JUST_KEY } from "@/entities/learning-road";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { finishExamAction, startExamAction } from "../api/stage-exam-actions";
-import { TAKE_COLUMN } from "@/components/take/stage";
+import { TAKE_COLUMN } from "@/shared/ui";
 
 type UnitInfo = { no: number; topic: string; lastDay: number; nextUnit: number | null; questions: number; minutes: number };
 type Stage = "intro" | "loading" | "question" | "grading" | "result";

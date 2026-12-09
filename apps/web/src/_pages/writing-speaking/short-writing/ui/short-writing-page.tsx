@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import type { ShortWritingView } from "@exam-prep/core";
 import { shortUnitFor } from "@exam-prep/core/src/ws/short-text";
 import { ShortWritingScreen } from "./short-writing-screen";
-import { roadNodeOf } from "@/components/road/road-node";
-import { callApi, getProfile } from "@/lib/api";
+import { roadNodeOf } from "@/entities/learning-road";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 type Query = { mode?: string; unit?: string; id?: string; from?: string; node?: string };

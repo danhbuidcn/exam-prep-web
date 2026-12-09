@@ -2,9 +2,9 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { setThemeAction } from "@/components/shell/actions";
+import { setThemeAction } from "../api/preference-actions";
 
 type Theme = "system" | "light" | "dark";
 

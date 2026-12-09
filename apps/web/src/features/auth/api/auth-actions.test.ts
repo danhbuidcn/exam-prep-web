@@ -8,7 +8,7 @@ const auth = {
   updateUser: vi.fn(),
   signInWithOAuth: vi.fn(),
 };
-vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth }) }));
+vi.mock("@/shared/server", async (importOriginal) => ({ ...(await importOriginal<object>()), ...{ userDb: async () => ({ auth }) } }));
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => {
     throw new Error(`REDIRECT:${to}`);

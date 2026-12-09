@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PlanView, RoadDays } from "@exam-prep/core";
-import { band, BlockError, btnOutline, btnPrimary, card, chip, settle } from "@/components/plan/shared";
-import { callApi, getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { band, BlockError, btnOutline, btnPrimary, card, chip, settle } from "@/entities/study-plan";
+import { callApi, getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 const SHOWN_WEEKS = 8;
 
 function JourneyCurve({ view, locale }: { view: PlanView; locale: Locale }) {

@@ -6,11 +6,11 @@ import { useState, useTransition } from "react";
 import { ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
 import type { PaceChoices } from "@exam-prep/core";
-import { PaceOptions } from "@/components/road/pace-options";
-import { btnPrimary } from "@/components/plan/shared";
-import { fill } from "@/lib/format";
+import { PaceOptions } from "@/features/study-pace";
+import { btnPrimary } from "@/entities/study-plan";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { savePaceAction } from "../api/pace-actions";
 
 export function PaceForm({ choices, locale, from }: { choices: PaceChoices; locale: Locale; from: "account" | "road" }) {

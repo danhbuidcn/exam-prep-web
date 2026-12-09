@@ -1,8 +1,8 @@
 import { GroupSession } from "./group-session";
-import type { GroupDetail } from "@/components/vocab/group-types";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { roadNodeOf } from "@/components/road/road-node";
-import { requireUser } from "@/lib/db/session";
+import type { GroupDetail } from "@/features/vocabulary";
+import { getLocale, getOr404 } from "@/shared/server";
+import { roadNodeOf } from "@/entities/learning-road";
+import { requireUser } from "@/shared/server";
 
 export async function WordGroupSessionPage({
   params,

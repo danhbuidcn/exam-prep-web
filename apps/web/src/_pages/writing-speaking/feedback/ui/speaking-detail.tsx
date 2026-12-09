@@ -4,13 +4,13 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { toast } from "sonner";
 import { s4Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { band, Distribution, SaveChip } from "@/components/ws/result-parts";
-import type { SpeakingResultView } from "@/components/ws/types";
+import { cn } from "@/shared/lib";
+import { band, Distribution, SaveChip } from "@/features/writing-speaking";
+import type { SpeakingResultView } from "@/features/writing-speaking";
 import { IssueRow, marked, segCls, tabCls } from "./writing-detail";
-import { card, chip } from "@/components/ws/ws-header";
+import { card, chip } from "@/features/writing-speaking";
 
 type Answer = SpeakingResultView["answers"][number];
 type Result = NonNullable<SpeakingResultView["feedback"]>["result"];

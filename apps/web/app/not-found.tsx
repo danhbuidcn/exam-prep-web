@@ -1,4 +1,4 @@
-import { NotFoundView } from "@/components/shell/not-found-view";
+import { NotFoundView } from "@/shared/ui";
 
 export default function RootNotFound() {
   return <NotFoundView locale="vi" href="/ielts/plan" />;

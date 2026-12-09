@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, List, Sparkles } from "lucide-react";
-import { Burst, Sprout } from "@/components/ui/sprout";
+import { Burst, Sprout } from "@/shared/ui";
 import type { Lesson, LessonStep } from "@exam-prep/core/src/s6/lessons/types";
 import { flattenSteps, isExercise } from "@exam-prep/core/src/s6/lessons/catalog";
 import { isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/shared/ui";
 import { finishLessonAction } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { ExerciseBlock } from "./exercise-block";
 import { Outline } from "./outline";
-import { emptyProgress, loadProgress, saveProgress, type LessonProgress, type StepAnswer } from "@/components/lessons/progress-store";
+import { emptyProgress, loadProgress, saveProgress, type LessonProgress, type StepAnswer } from "@/features/lesson-progress";
 import { RichText } from "./rich-text";
-import { TAKE_COLUMN } from "@/components/take/stage";
+import { TAKE_COLUMN } from "@/shared/ui";
 
 const chipBase = "min-h-11 rounded-full border px-4 text-sm font-medium hover:bg-muted";
 const chipPrimary = "min-h-11 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/85";

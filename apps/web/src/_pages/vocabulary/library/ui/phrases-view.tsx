@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { DialogActions, EditDialog } from "@/components/ui/edit-dialog";
-import { Segmented } from "@/components/ui/segmented";
+import { Button } from "@/shared/ui";
+import { DialogActions, EditDialog } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
 import { s3Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { Chip } from "@/components/vocab/parts";
-import type { Idea, MyIdea } from "@/components/vocab/types";
+import { Chip } from "@/features/vocabulary";
+import type { Idea, MyIdea } from "@/features/vocabulary";
 
 const textarea =
   "min-h-28 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";

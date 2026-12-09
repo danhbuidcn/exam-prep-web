@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import { updateProfile } from "@/lib/api";
+import { updateProfile } from "@/shared/server";
 
 export async function savePaceAction(pace: number): Promise<boolean> {
   if (pace !== 12 && pace !== 9 && pace !== 6) return false;

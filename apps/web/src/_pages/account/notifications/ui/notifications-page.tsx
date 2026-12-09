@@ -1,5 +1,5 @@
-import { settle } from "@/components/plan/shared";
-import { getNotifications, getProfile } from "@/lib/api";
+import { settle } from "@/entities/study-plan";
+import { getNotifications, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { NotificationsScreen } from "./notifications-screen";
 

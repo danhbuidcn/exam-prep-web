@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { s3Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { btnPrimary, card } from "@/components/grammar/shared";
+import { cn } from "@/shared/lib";
+import { btnPrimary, card } from "@/features/grammar";
 
 type Issue = { quote: string; fix: string; whyVi: string };
 type Result = { status: "done"; result: { ok: boolean; issues: Issue[] } } | { status: "unavailable" | "quota" | "timeout" | "failed" };

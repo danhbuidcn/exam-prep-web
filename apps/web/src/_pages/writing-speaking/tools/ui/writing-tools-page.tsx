@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
 import { WritingTools } from "./writing-tools";
 

@@ -1,4 +1,4 @@
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { GuideHome } from "./guide-home";
 

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import type { PronAnswer, PronCheck, PronLearnerItem, PronResult, PronSayCheck } from "@exam-prep/core";
-import { callApi, callApiForm } from "@/lib/api";
+import { callApi, callApiForm } from "@/shared/server";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 const UUID = /^[0-9a-f-]{36}$/i;

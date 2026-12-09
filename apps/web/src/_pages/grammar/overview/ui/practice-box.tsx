@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { s3Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { btnGhost, btnOutline, btnPrimary, card } from "@/components/grammar/shared";
+import { cn } from "@/shared/lib";
+import { btnGhost, btnOutline, btnPrimary, card } from "@/features/grammar";
 
 export function PracticeBox({
   locale,

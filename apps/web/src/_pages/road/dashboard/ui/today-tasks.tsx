@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Check, Circle, PlayCircle } from "lucide-react";
 import { todayTasks, type ResumeCard, type TodayView } from "@exam-prep/core";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { btnPrimary, card } from "@/components/plan/shared";
+import { cn } from "@/shared/lib";
+import { btnPrimary, card } from "@/entities/study-plan";
 
 export function TodayTasksCard({ plan, locale, resume }: { plan: TodayView; locale: Locale; resume?: ResumeCard | null }) {
   const tasks = todayTasks(plan);

@@ -1,9 +1,9 @@
 import { redirect, unstable_rethrow } from "next/navigation";
-import { roadNodeOf, withRoadNode } from "@/components/road/road-node";
-import { callApi, getProfile } from "@/lib/api";
+import { roadNodeOf, withRoadNode } from "@/entities/learning-road";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
-import { LoadError } from "@/components/vocab/parts";
-import type { SessionStep, SrsSettings } from "@/components/vocab/types";
+import { LoadError } from "@/features/vocabulary";
+import type { SessionStep, SrsSettings } from "@/features/vocabulary";
 import { Session } from "./review-session";
 
 type Search = { kind?: string; ids?: string; from?: string; node?: string };

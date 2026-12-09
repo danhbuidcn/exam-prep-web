@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { lessonByCode, nextLesson } from "@exam-prep/core/src/s6/lessons/catalog";
 import { LessonScreen } from "./lesson-screen";
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 const PRACTICE = {

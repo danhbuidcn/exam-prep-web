@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import { WritingScreen } from "./writing-screen";
-import type { WritingTaking } from "@/components/ws/types";
-import { callApi, getProfile } from "@/lib/api";
+import type { WritingTaking } from "@/features/writing-speaking";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
-import { roadNodeOf, withRoadNode } from "@/components/road/road-node";
+import { roadNodeOf, withRoadNode } from "@/entities/learning-road";
 
 export async function WritingTestPage({
   params,

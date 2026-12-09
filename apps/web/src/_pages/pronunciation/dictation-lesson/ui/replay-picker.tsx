@@ -2,10 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDownIcon, Repeat } from "lucide-react";
-import { EditDialog } from "@/components/ui/edit-dialog";
-import { OptionList, type Option } from "@/components/ui/picker";
-import { Segmented } from "@/components/ui/segmented";
-import { cn } from "@/lib/utils";
+import { EditDialog } from "@/shared/ui";
+import { OptionList, type Option } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
+import { cn } from "@/shared/lib";
 import type { GapSetting, ReplaySetting } from "../model/use-sentence-player";
 
 type Props = {

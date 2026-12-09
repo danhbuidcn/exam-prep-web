@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronRightIcon, SearchIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { PageTitle } from "@/components/ui/section-card";
+import { Input } from "@/shared/ui";
+import { PageTitle } from "@/shared/ui";
 import { guideSections, searchGuide, type GuideSectionId } from "../model/guide-articles";
 import { faqGroups } from "../model/guide-faq";
 import { t, type Locale } from "@exam-prep/i18n";

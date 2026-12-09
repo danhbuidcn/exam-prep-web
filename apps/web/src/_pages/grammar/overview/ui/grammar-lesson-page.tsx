@@ -1,9 +1,9 @@
 import { LessonView } from "./lesson-view";
 import { PracticeBox } from "./practice-box";
 import { SentenceBox } from "./sentence-box";
-import { EXERCISE_TYPES, type Exercise, type Lesson } from "@/components/grammar/shared";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { requireUser } from "@/lib/db/session";
+import { EXERCISE_TYPES, type Exercise, type Lesson } from "@/features/grammar";
+import { getLocale, getOr404 } from "@/shared/server";
+import { requireUser } from "@/shared/server";
 import { t } from "@exam-prep/i18n";
 
 export async function GrammarLessonPage({ params }: { params: Promise<{ topic: string; lesson: string }> }) {

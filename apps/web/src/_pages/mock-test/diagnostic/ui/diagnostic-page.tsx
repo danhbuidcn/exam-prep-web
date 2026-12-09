@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Gauge } from "lucide-react";
-import { btnOutline, btnPrimary, card } from "@/components/plan/shared";
-import { getProfile } from "@/lib/api";
+import { btnOutline, btnPrimary, card } from "@/entities/study-plan";
+import { getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function DiagnosticPage() {
   const locale = toLocale((await getProfile()).locale);

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { todayInTimezone } from "@exam-prep/shared";
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { Wizard } from "./onboarding-wizard";
 

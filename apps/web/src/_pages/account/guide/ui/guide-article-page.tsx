@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { GUIDE_UPDATED, guideSections } from "../model/guide-articles";
 import { t, toLocale } from "@exam-prep/i18n";
-import { PageTitle } from "@/components/ui/section-card";
+import { PageTitle } from "@/shared/ui";
 import { Helpful } from "./helpful-vote";
 import { ArticleBody, articleHeadings } from "./guide-parts";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 
 export async function GuideArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const [{ slug }, profile] = await Promise.all([params, getProfile()]);

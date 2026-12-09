@@ -1,7 +1,7 @@
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { faqGroups } from "../model/guide-faq";
 import { t, toLocale } from "@exam-prep/i18n";
-import { PageTitle } from "@/components/ui/section-card";
+import { PageTitle } from "@/shared/ui";
 import { FaqItems } from "./faq-list";
 
 export async function GuideFaqPage() {

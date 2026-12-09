@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export function ImpromptuTabs({ active, locale }: { active: "practice" | "history"; locale: Locale }) {
   const tabs = [

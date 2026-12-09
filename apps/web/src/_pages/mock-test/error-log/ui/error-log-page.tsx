@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ERROR_REASONS, type ErrorReason } from "@exam-prep/shared";
-import { getIeltsErrorLog, getProfile } from "@/lib/api";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { frameStateOf, listApiPath } from "@/components/list/server";
-import { fill } from "@/lib/format";
+import { getIeltsErrorLog, getProfile } from "@/shared/server";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { frameStateOf, listApiPath } from "@/shared/lib";
+import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { WsMistakesView } from "@/components/ws/feedback-views";
+import { cn } from "@/shared/lib";
+import { WsMistakesView } from "./writing-speaking-mistakes";
 import { ReasonPicker } from "./reason-picker";
 
 type Search = { tab?: string; skill?: string; reason?: string; page?: string; q?: string; size?: string };

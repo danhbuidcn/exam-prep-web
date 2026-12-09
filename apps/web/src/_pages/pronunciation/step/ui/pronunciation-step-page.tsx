@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import type { PronStepView } from "@exam-prep/core";
-import { PRON_HREF } from "@/components/pronunciation/helpers";
+import { PRON_HREF } from "@/features/pronunciation";
 import { PronLesson } from "./pronunciation-lesson";
-import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
-import { callApi, failureStatus, getProfile } from "@/lib/api";
+import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/entities/learning-road";
+import { callApi, failureStatus, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;

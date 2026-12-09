@@ -14,14 +14,14 @@ import {
   SparklesIcon,
   TargetIcon,
 } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import { DatePicker, dmy } from "@/components/ui/date-picker";
-import { EditDialog } from "@/components/ui/edit-dialog";
-import { ListGroup, ListRow } from "@/components/ui/list-group";
-import { PickerDialog, type Option } from "@/components/ui/picker";
+import { Input } from "@/shared/ui";
+import { Switch } from "@/shared/ui";
+import { DatePicker, dmy } from "@/shared/ui";
+import { EditDialog } from "@/shared/ui";
+import { ListGroup, GroupListRow } from "@/shared/ui";
+import { PickerDialog, type Option } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
-import { isProgram, type Program } from "@/lib/nav";
+import { isProgram, type Program } from "@/shared/config";
 import type { SettingsDraft, SettingsField } from "../model/settings-validation";
 import {
   BAND_OPTIONS,
@@ -114,7 +114,7 @@ export function SettingsList({
     locale: { title: tr("language"), options: localeOptions(tr), value: locale, onChange: (v) => changeLocale(v as Locale) },
   };
   const pickRow = (k: Pick, icon: typeof TargetIcon, label: string, shown?: string) => (
-    <ListRow
+    <GroupListRow
       icon={icon}
       label={label}
       value={shown ?? labelOf(picks[k].options, picks[k].value)}
@@ -132,7 +132,7 @@ export function SettingsList({
     setEditing(k);
   };
   const editRow = (k: Edit, icon: typeof TargetIcon, label: string, shown: string) => (
-    <ListRow icon={icon} label={label} value={shown} ariaHaspopup="dialog" onClick={() => openEdit(k)} />
+    <GroupListRow icon={icon} label={label} value={shown} ariaHaspopup="dialog" onClick={() => openEdit(k)} />
   );
   const done = async () => {
     if (!editing) return;
@@ -246,7 +246,7 @@ export function SettingsList({
       <ListGroup label={tr("settingsStudy")}>
         {editRow("minutes_per_day", ClockIcon, tr("minutesPerDay"), tr("minutesValue").replace("{n}", saved.minutes_per_day))}
         {editRow("days_per_week", CalendarIcon, tr("daysPerWeek"), tr("daysValue").replace("{n}", saved.days_per_week))}
-        <ListRow icon={TargetIcon} label={tr("pace.row")} hint={tr("pace.rowHint")} href="/ielts/plan/pace?from=account" />
+        <GroupListRow icon={TargetIcon} label={tr("pace.row")} hint={tr("pace.rowHint")} href="/ielts/plan/pace?from=account" />
         {pickRow("timezone", GlobeIcon, tr("timezone"))}
         {editRow("reminder_time", BellIcon, tr("reminderTime"), saved.reminder_time || tr("notSet"))}
       </ListGroup>
@@ -255,7 +255,7 @@ export function SettingsList({
         {pickRow("locale", GlobeIcon, tr("language"))}
       </ListGroup>
       <ListGroup label={tr("settingsAi")}>
-        <ListRow
+        <GroupListRow
           icon={SparklesIcon}
           label={tr("aiUsageToday")}
           right={
@@ -264,7 +264,7 @@ export function SettingsList({
             </b>
           }
         />
-        <ListRow
+        <GroupListRow
           icon={MicIcon}
           label={tr("voiceSwitch")}
           hint={tr("voiceSwitchHint")}
@@ -272,7 +272,7 @@ export function SettingsList({
         />
       </ListGroup>
       <ListGroup label={tr("settingsRetake")}>
-        <ListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/diagnostic`} />
+        <GroupListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/diagnostic`} />
       </ListGroup>
 
       {picking && (

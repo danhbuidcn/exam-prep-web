@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Mic, PenLine } from "lucide-react";
 import { countSamples, samplePage } from "@exam-prep/core/src/s6/samples";
 import { SampleCard } from "./sample-card";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListGrid } from "@/components/list/list-card";
-import { frameStateOf, type SearchParams } from "@/components/list/server";
-import { getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListGrid } from "@/shared/ui";
+import { frameStateOf, type SearchParams } from "@/shared/lib";
+import { getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const PAGE_SIZE = 12;
 

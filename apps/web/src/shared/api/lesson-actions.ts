@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { callApi } from "@/lib/api";
+import { callApi } from "@/shared/server";
 
 export type LessonCheckReply =
   | { status: "done"; result: { ok: boolean; feedback_vi: string; better: string } }

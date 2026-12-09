@@ -1,9 +1,9 @@
-import "@/components/road/road.css";
+import "@/entities/learning-road/ui/road.css";
 import { notFound } from "next/navigation";
 import type { MilestoneView } from "@exam-prep/core";
-import { BlockError, settle } from "@/components/plan/shared";
+import { BlockError, settle } from "@/entities/study-plan";
 import { MilestoneScreen } from "./milestone-screen";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function MilestonePage({ params }: { params: Promise<{ m: string }> }) {

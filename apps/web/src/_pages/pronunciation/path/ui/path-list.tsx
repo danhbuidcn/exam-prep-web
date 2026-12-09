@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Check, ChevronDown, List, Play } from "lucide-react";
 import type { PronPathView } from "@exam-prep/core";
-import { card } from "@/components/plan/shared";
-import { fill } from "@/lib/format";
+import { card } from "@/entities/study-plan";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { SOUNDS_HREF, stepFull, unitName } from "@/components/pronunciation/helpers";
+import { cn } from "@/shared/lib";
+import { SOUNDS_HREF, stepFull, unitName } from "@/features/pronunciation";
 
 const stepHref = (code: string) => `/ielts/pronunciation/step/${code}`;
 

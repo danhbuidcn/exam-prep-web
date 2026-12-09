@@ -1,8 +1,8 @@
 import { CheckRunner } from "./check-runner";
-import type { CheckState } from "@/components/grammar/shared";
-import { getLocale } from "@/components/grammar/server";
-import { roadNodeOf } from "@/components/road/road-node";
-import { callApi } from "@/lib/api";
+import type { CheckState } from "@/features/grammar";
+import { getLocale } from "@/shared/server";
+import { roadNodeOf } from "@/entities/learning-road";
+import { callApi } from "@/shared/server";
 
 export async function GrammarCheckRunPage({ searchParams }: { searchParams: Promise<{ restart?: string; from?: string; node?: string }> }) {
   const query = await searchParams;

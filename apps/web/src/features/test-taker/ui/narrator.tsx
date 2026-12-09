@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { TestSection } from "@exam-prep/shared";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 
 export function Narrator({ section, locale, once = false }: { section: TestSection; locale: Locale; once?: boolean }) {

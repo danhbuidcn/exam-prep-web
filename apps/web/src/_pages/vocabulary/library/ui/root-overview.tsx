@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import type { RootDetail } from "@/components/vocab/group-types";
-import { ColoredWord, type Part } from "@/components/vocab/mark";
-import { Chip } from "@/components/vocab/parts";
+import { cn } from "@/shared/lib";
+import type { RootDetail } from "@/features/vocabulary";
+import { ColoredWord, type Part } from "@/features/vocabulary";
+import { Chip } from "@/features/vocabulary";
 
 export function RootOverview({ root, locale }: { root: RootDetail; locale: Locale }) {
   const tr = (key: string) => t(locale, key);

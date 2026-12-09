@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import { buildGrammarCards } from "@exam-prep/core/src/study/grammar-cards";
 import { s3Action } from "@/shared/api";
-import { SavedScope, lessonScope } from "@/components/take/saved-state";
-import { Segmented } from "@/components/ui/segmented";
+import { SavedScope, lessonScope } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { LessonCards } from "./lesson-cards";
 import { MdBlocks, parseLesson } from "./lesson-markdown";
-import { BackLink, PageHead, card, type Lang, type Lesson } from "@/components/grammar/shared";
+import { BackLink, PageHead, card, type Lang, type Lesson } from "@/features/grammar";
 
 export function LessonView({
   lesson,

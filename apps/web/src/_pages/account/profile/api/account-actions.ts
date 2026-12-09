@@ -1,8 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { deleteAccount } from "@/lib/api";
-import { userDb } from "@/lib/db/session";
+import { deleteAccount } from "@/shared/server";
+import { userDb } from "@/shared/server";
 
 export type DeleteResult = { failed: true };
 

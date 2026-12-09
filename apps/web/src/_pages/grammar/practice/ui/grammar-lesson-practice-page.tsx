@@ -1,9 +1,9 @@
-import { PracticeRunner } from "@/components/grammar/practice-runner";
-import { lessonHref, type Exercise, type Lesson, type Mistake } from "@/components/grammar/shared";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { roadNodeOf } from "@/components/road/road-node";
-import { callApi } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { PracticeRunner } from "@/features/grammar";
+import { lessonHref, type Exercise, type Lesson, type Mistake } from "@/features/grammar";
+import { getLocale, getOr404 } from "@/shared/server";
+import { roadNodeOf } from "@/entities/learning-road";
+import { callApi } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
 
 export async function GrammarLessonPracticePage({

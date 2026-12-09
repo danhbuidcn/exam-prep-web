@@ -4,10 +4,11 @@ import Link from "next/link";
 import { ChartColumn, ChevronRight, LayoutDashboard } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
 import { t, type Locale } from "@exam-prep/i18n";
-import { card } from "@/components/plan/shared";
-import { cn } from "@/lib/utils";
-import { useNotificationRead } from "@/components/shell/notifications";
-import { AccountMenuLinks, ME_ROW, UserIdentity } from "@/components/shell/sidebar-footer";
+import { card } from "@/entities/study-plan";
+import { cn } from "@/shared/lib";
+import { useNotificationRead } from "@/features/notifications";
+import { AccountMenuLinks, ME_ROW, UserIdentity } from "@/features/account-menu";
+import { signOut } from "@/features/auth";
 
 export function MeHub({
   name,
@@ -55,7 +56,7 @@ export function MeHub({
           <span className="flex-1">{t(locale, "nav.stats")}</span>
           <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
         </Link>
-        <AccountMenuLinks locale={locale} unread={unread} />
+        <AccountMenuLinks locale={locale} unread={unread} onSignOut={signOut} />
       </nav>
     </div>
   );

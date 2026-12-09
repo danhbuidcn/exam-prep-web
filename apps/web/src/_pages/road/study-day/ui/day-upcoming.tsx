@@ -1,10 +1,10 @@
 import { Lock, Star } from "lucide-react";
 import type { UpcomingStep } from "@exam-prep/core";
-import { card } from "@/components/plan/shared";
-import { fill } from "@/lib/format";
+import { card } from "@/entities/study-plan";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { ICON_CELL, KIND } from "@/components/road/item-kind";
+import { cn } from "@/shared/lib";
+import { ICON_CELL, KIND } from "@/entities/learning-road";
 
 export function DayUpcoming({ steps, locale }: { steps: UpcomingStep[]; locale: Locale }) {
   if (!steps.length) return null;

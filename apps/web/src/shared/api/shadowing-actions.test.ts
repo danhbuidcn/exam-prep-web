@@ -2,7 +2,7 @@ import { AppError } from "@exam-prep/shared";
 import { describe, expect, it, vi } from "vitest";
 
 let apiFailure: unknown;
-vi.mock("@/lib/api", async (importOriginal) => ({
+vi.mock("@/shared/server", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   callApi: async () => {
     throw apiFailure;

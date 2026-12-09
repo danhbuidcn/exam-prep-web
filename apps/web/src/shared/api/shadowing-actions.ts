@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { callApi, failureStatus } from "@/lib/api";
+import { callApi, failureStatus } from "@/shared/server";
 
 export async function scoreShadowAction<T = unknown>(id: string, index: number, said: string): Promise<T> {
   if (!/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/.test(id)) throw new Error("Bad lesson id");

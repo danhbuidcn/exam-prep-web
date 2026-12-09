@@ -3,9 +3,9 @@
 import { Volume2 } from "lucide-react";
 import type { PronAnswer, PronItem, PronLearnerItem } from "@exam-prep/core";
 import { groupLetters, plainWord } from "@exam-prep/core/src/pronunciation/grade";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export type Draft = { sel: string | number | null; multi: number[]; place: (string | null)[]; pick: number | null; typed: string };
 export const blankDraft = (item: PronLearnerItem): Draft => ({

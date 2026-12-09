@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { clearSaved, useSavedScope, useSavedState } from "@/components/take/saved-state";
+import { clearSaved, useSavedScope, useSavedState } from "@/shared/ui";
 import { Check, TriangleAlert } from "lucide-react";
-import { Burst, Sprout } from "@/components/ui/sprout";
+import { Burst, Sprout } from "@/shared/ui";
 import type { Card } from "@exam-prep/core/src/study/grammar-cards";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { Inline } from "./lesson-markdown";
-import { btnGhost, btnPrimary, card, chip, chipTone } from "@/components/grammar/shared";
-import { TAKE_COLUMN } from "@/components/take/stage";
+import { btnGhost, btnPrimary, card, chip, chipTone } from "@/features/grammar";
+import { TAKE_COLUMN } from "@/shared/ui";
 
 const cardBox = cn(card, "flex flex-col gap-3 p-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2");
 const heading = "text-xl font-semibold leading-snug [overflow-wrap:anywhere] sm:text-2xl";

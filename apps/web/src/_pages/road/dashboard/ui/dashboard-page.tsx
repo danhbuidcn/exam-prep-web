@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Flame, Target } from "lucide-react";
 import type { DashboardHeader, ResumeCard, TodayView } from "@exam-prep/core";
-import { BlockError, band, card, settle } from "@/components/plan/shared";
+import { BlockError, band, card, settle } from "@/entities/study-plan";
 import { SuggestionCard, type Suggestion } from "./suggestion-card";
 import { TodayTasksCard } from "./today-tasks";
-import { callApi, getProfile, getProgressSummary } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { callApi, getProfile, getProgressSummary } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
   const out: Suggestion[] = [];

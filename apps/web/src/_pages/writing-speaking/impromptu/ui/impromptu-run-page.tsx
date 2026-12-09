@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { ImpromptuRun } from "./impromptu";
-import type { SpeakingTaking } from "@/components/ws/types";
-import { callApi, getProfile } from "@/lib/api";
+import type { SpeakingTaking } from "@/features/writing-speaking";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function ImpromptuRunPage({ params }: { params: Promise<{ id: string }> }) {

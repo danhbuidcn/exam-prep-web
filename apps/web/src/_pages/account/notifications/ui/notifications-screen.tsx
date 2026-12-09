@@ -6,14 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Bell, Settings } from "lucide-react";
 import type { NotificationItem } from "@exam-prep/core";
 import { foldText } from "@exam-prep/shared";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { LoadMoreFooter } from "@/components/list/load-more";
-import { btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
-import { NotificationRow, notificationText, useNotificationRead } from "@/components/shell/notifications";
-import { Dialog, DialogContent, DialogFooter, DialogTitle } from "@/components/ui/dialog";
-import { fill } from "@/lib/format";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { LoadMoreFooter } from "@/shared/ui";
+import { btnOutline, btnPrimary, card, chip } from "@/entities/study-plan";
+import { NotificationRow, notificationText, useNotificationRead } from "@/features/notifications";
+import { Dialog, DialogContent, DialogFooter, DialogTitle } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 type Permission = "default" | "denied" | "granted" | "unsupported";
 

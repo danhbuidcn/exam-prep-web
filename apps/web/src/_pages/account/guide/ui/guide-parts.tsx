@@ -21,7 +21,7 @@ import {
   WrenchIcon,
   type LucideIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { GUIDE_IMAGES, highlightParts, type GuideSection, type GuideSectionId, type GuideLocale } from "../model/guide-articles";
 import { t } from "@exam-prep/i18n";
 

@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackLink, BandCard, Criteria, Poller, StateCard, StrongFocus, TipBox, Towards } from "@/components/ws/result-parts";
+import { BackLink, BandCard, Criteria, Poller, StateCard, StrongFocus, TipBox, Towards } from "@/features/writing-speaking";
 import { RewriteCards } from "./rewrite-cards";
 import { sampleCards } from "../model/sample-cards";
 import { SpeakingDetail } from "./speaking-detail";
-import type { CardsView, SpeakingResultView } from "@/components/ws/types";
-import { card, chip, outlineBtn } from "@/components/ws/ws-header";
-import { RoadFinish } from "@/components/road/road-finish";
-import { roadNodeOf } from "@/components/road/road-node";
-import { callApi, getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import type { CardsView, SpeakingResultView } from "@/features/writing-speaking";
+import { card, chip, outlineBtn } from "@/features/writing-speaking";
+import { RoadFinish } from "@/entities/learning-road";
+import { roadNodeOf } from "@/entities/learning-road";
+import { callApi, getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const CRITS = ["fluency", "lexical", "grammar", "pronunciation"] as const;
 const SUBS: Record<string, string[]> = {

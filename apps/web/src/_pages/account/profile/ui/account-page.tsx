@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { BookOpenIcon, ChevronRightIcon, LockIcon, MailIcon } from "lucide-react";
-import { requireUser } from "@/lib/db/session";
-import { getProfile } from "@/lib/api";
+import { requireUser } from "@/shared/server";
+import { getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
-import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { ListGroup, ListRow } from "@/components/ui/list-group";
-import { PageTitle, SectionCard, SettingRow } from "@/components/ui/section-card";
+import { Avatar } from "@/shared/ui";
+import { Button } from "@/shared/ui";
+import { ListGroup, GroupListRow } from "@/shared/ui";
+import { PageTitle, SectionCard, SettingRow } from "@/shared/ui";
 import { DeleteAccount } from "./delete-account";
 import { PasswordForm } from "./password-form";
 import { PasswordRow } from "./password-row";
@@ -35,12 +35,12 @@ export async function AccountPage() {
           <small className="text-muted-foreground">{email}</small>
         </div>
         <ListGroup label={tr("signIn")}>
-          <ListRow icon={MailIcon} label={tr("email")} value={email} />
+          <GroupListRow icon={MailIcon} label={tr("email")} value={email} />
           <PasswordRow locale={locale} />
         </ListGroup>
         <ListGroup label={tr("yourRights")}>
-          <ListRow icon={BookOpenIcon} label={tr("termsLink")} href="/terms" />
-          <ListRow icon={LockIcon} label={tr("privacyLink")} href="/privacy" />
+          <GroupListRow icon={BookOpenIcon} label={tr("termsLink")} href="/terms" />
+          <GroupListRow icon={LockIcon} label={tr("privacyLink")} href="/privacy" />
         </ListGroup>
         <ListGroup className="mt-2 px-4">
           <div className="flex items-center justify-between gap-3 py-3">

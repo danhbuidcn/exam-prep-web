@@ -3,10 +3,10 @@
 import { ClipboardList } from "lucide-react";
 import { useTransition } from "react";
 import type { ExamSeries } from "@exam-prep/core";
-import { Button } from "@/components/ui/button";
-import { fill } from "@/lib/format";
+import { Button } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { startExamAction } from "@/shared/api";
 
 export function ExamSelect({ series, module, locale }: { series: ExamSeries[]; module: "academic" | "general"; locale: Locale }) {

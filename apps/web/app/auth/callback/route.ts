@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { safeNext } from "@/lib/auth/safe-next";
-import { userDb } from "@/lib/db/session";
+import { safeNext } from "@/shared/lib";
+import { userDb } from "@/shared/server";
 
 export const dynamic = "force-dynamic";
 

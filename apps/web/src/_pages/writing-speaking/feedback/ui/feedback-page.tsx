@@ -1,6 +1,6 @@
-import { FeedbackListView } from "@/components/ws/feedback-views";
-import type { SearchParams } from "@/components/list/server";
-import { getProfile } from "@/lib/api";
+import { FeedbackListView } from "./feedback-list";
+import type { SearchParams } from "@/shared/lib";
+import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function FeedbackPage({ searchParams }: { searchParams: Promise<SearchParams> }) {

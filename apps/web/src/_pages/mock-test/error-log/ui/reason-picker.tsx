@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { ERROR_REASONS, type ErrorReason } from "@exam-prep/shared";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { setReasonAction } from "@/shared/api";
 
 export function ReasonPicker({

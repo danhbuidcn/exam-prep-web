@@ -5,7 +5,7 @@ import { Bookmark } from "lucide-react";
 import { toast } from "sonner";
 import type { Phrase } from "@exam-prep/core/src/s6/samples/types";
 import { s3Action } from "@/shared/api";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 
 export function PhraseList({

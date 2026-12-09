@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import { callApi } from "@/lib/api";
+import { callApi } from "@/shared/server";
 
 export async function markNotificationsReadAction(): Promise<boolean> {
   try {

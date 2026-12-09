@@ -1,5 +1,5 @@
-import type { Option } from "@/components/ui/picker";
-import { PROGRAMS, type Program } from "@/lib/nav";
+import type { Option } from "@/shared/ui";
+import { PROGRAMS, type Program } from "@/shared/config";
 
 type Tr = (key: string) => string;
 

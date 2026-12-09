@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { makeSurveySchema, todayInTimezone, toOnboardingPayload } from "@exam-prep/shared";
 import { type ValidationCode } from "@exam-prep/i18n";
-import { saveOnboarding } from "@/lib/api";
+import { saveOnboarding } from "@/shared/server";
 
 export type OnboardingResult = { code?: ValidationCode; failed?: boolean };
 

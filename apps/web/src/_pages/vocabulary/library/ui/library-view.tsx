@@ -5,19 +5,19 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { s3Action } from "@/shared/api";
 import { TOPICS } from "@/shared/config";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListGrid } from "@/components/list/list-card";
-import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
-import { WordCard } from "@/components/vocab/parts";
-import { libraryQuery, type LibraryFilter } from "@/components/vocab/query";
-import type { LibraryItem } from "@/components/vocab/types";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListGrid } from "@/shared/ui";
+import { LoadMoreFooter, useLoadMore } from "@/shared/ui";
+import { WordCard } from "@/features/vocabulary";
+import { libraryQuery, type LibraryFilter } from "@/features/vocabulary";
+import type { LibraryItem } from "@/features/vocabulary";
 
-const LibraryMenu = dynamic(() => import("../../../../components/vocab/library-menu").then((m) => m.LibraryMenu), { ssr: false });
+const LibraryMenu = dynamic(() => import("./library-menu").then((m) => m.LibraryMenu), { ssr: false });
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const PAGE = 30;
 

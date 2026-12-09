@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { listOf, type ListSpec } from "@exam-prep/shared";
 import { SOUND_FAMILIES, SOUNDS, type Sound } from "@exam-prep/core/src/pronunciation/sounds";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { frameStateOf, type SearchParams } from "@/components/list/server";
-import { PRON_HREF } from "@/components/pronunciation/helpers";
-import { getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { frameStateOf, type SearchParams } from "@/shared/lib";
+import { PRON_HREF } from "@/features/pronunciation";
+import { getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
 
 const SOUND_LIST: ListSpec<Sound> = {

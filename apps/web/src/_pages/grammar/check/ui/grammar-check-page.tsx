@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { BackLink, PageHead, btnPrimary, card } from "@/components/grammar/shared";
-import { getLocale } from "@/components/grammar/server";
+import { BackLink, PageHead, btnPrimary, card } from "@/features/grammar";
+import { getLocale } from "@/shared/server";
 import { t } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function GrammarCheckPage() {
   const locale = await getLocale();

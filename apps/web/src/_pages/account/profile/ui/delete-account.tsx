@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/edit-dialog";
-import { clearContentCache } from "@/lib/content-cache";
+import { Button } from "@/shared/ui";
+import { ConfirmDialog } from "@/shared/ui";
+import { clearContentCache } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { deleteAccountAction } from "../api/account-actions";
 

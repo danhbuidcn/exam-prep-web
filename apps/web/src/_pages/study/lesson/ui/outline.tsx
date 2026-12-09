@@ -1,6 +1,6 @@
 import { Check, Lock } from "lucide-react";
 import type { Lesson } from "@exam-prep/core/src/s6/lessons/types";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export function Outline({ lesson, part, tr }: { lesson: Lesson; part: number; tr: (key: string) => string }) {
   return (

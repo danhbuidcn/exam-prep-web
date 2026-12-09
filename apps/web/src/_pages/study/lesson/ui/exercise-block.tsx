@@ -5,9 +5,9 @@ import { AlertTriangle, Check, Clock, Info, Sparkles, Volume2 } from "lucide-rea
 import type { LessonExercise } from "@exam-prep/core/src/s6/lessons/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
 import { checkLessonAnswerAction } from "@/shared/api";
-import { useCtrlReplay } from "@/components/take/audio";
-import { cn } from "@/lib/utils";
-import type { StepAnswer } from "@/components/lessons/progress-store";
+import { useCtrlReplay } from "@/shared/ui";
+import { cn } from "@/shared/lib";
+import type { StepAnswer } from "@/features/lesson-progress";
 
 type AiStatus = "idle" | "wait" | "unavailable" | "quota" | "failed";
 type Tr = (key: string, vars?: Record<string, string | number>) => string;

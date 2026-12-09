@@ -1,7 +1,7 @@
-import { getProfile } from "@/lib/api";
-import { requireUser } from "@/lib/db/session";
+import { getProfile } from "@/shared/server";
+import { requireUser } from "@/shared/server";
 import { tutorDaysUntil } from "@exam-prep/core/src/s6/tutor/prompt";
-import { TutorChat } from "@/components/tutor/tutor-chat";
+import { TutorChat } from "@/features/tutor";
 import { t, toLocale } from "@exam-prep/i18n";
 import { todayInTimezone } from "@exam-prep/shared";
 

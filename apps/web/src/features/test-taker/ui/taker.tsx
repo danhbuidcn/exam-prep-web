@@ -1,17 +1,17 @@
 "use client";
 
-import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
+import { ROAD_HREF, withRoadNode } from "@/entities/learning-road";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Clock, Flag, Highlighter, NotebookPen } from "lucide-react";
 import type { AttemptRow, TestRow } from "@exam-prep/core";
 import type { AttemptAnswer, AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
-import { TakeHeader } from "@/components/take/take-header";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
-import { clock, fill } from "@/lib/format";
+import { TakeHeader } from "@/shared/ui";
+import { Button } from "@/shared/ui";
+import { ConfirmDialog, DialogActions, EditDialog } from "@/shared/ui";
+import { clock, fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { saveAttemptAction, submitAttemptAction } from "../api/test-taker-actions";
 import { Narrator } from "./narrator";
 import { QuestionGroup } from "./question-group";

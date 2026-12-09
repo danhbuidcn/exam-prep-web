@@ -1,12 +1,12 @@
 import type { ListResult } from "@exam-prep/shared";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
-import { frameStateOf, levelOptions } from "@/components/list/server";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListRow, ListRows, ListTag } from "@/shared/ui";
+import { frameStateOf, levelOptions } from "@/shared/lib";
 import { TOPICS } from "@/shared/config";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { SaveButton } from "@/components/vocab/parts";
-import type { Collocation, PhrasalVerb } from "@/components/vocab/types";
+import { SaveButton } from "@/features/vocabulary";
+import type { Collocation, PhrasalVerb } from "@/features/vocabulary";
 
 export const PHRASE_PAGE_SIZE = 10;
 export const COLLOC_FILTERS = ["topic", "cefr"];

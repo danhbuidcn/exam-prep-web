@@ -1,13 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MapDay, MapUnit, RoadMapData, TodayView } from "@exam-prep/core";
-import { ROAD_DAY_JUST_KEY } from "@/components/road/road-node";
+import { ROAD_DAY_JUST_KEY } from "@/entities/learning-road";
 
 const toastMock = vi.hoisted(() => Object.assign(vi.fn(), { error: vi.fn() }));
 vi.mock("sonner", () => ({ toast: toastMock }));
 const actions = vi.hoisted(() => ({ loadRoadMapUnitAction: vi.fn() }));
-vi.mock("@/components/road/actions", () => actions);
-vi.mock("@/components/road/road.css", () => ({}));
+vi.mock("@/entities/learning-road", async (importOriginal) => ({ ...(await importOriginal<object>()), ...actions }));
+vi.mock("@/entities/learning-road/ui/road.css", () => ({}));
 
 import { DayMap } from "./day-map";
 

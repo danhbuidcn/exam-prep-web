@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { roadNodeOf } from "@/components/road/road-node";
-import { callApi, failureStatus, getProfile } from "@/lib/api";
+import { roadNodeOf } from "@/entities/learning-road";
+import { callApi, failureStatus, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { DictationRunner, type DictationLesson } from "./dictation-runner";
 

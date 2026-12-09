@@ -1,12 +1,12 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { RETRY_STATES, RetryBox, type RetryState } from "@/components/take/retry";
-import { useSavedState } from "@/components/take/saved-state";
-import { Button } from "@/components/ui/button";
-import { fill } from "@/lib/format";
+import { RETRY_STATES, RetryBox, type RetryState } from "@/shared/ui";
+import { useSavedState } from "@/shared/ui";
+import { Button } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export function NextRow({ label, onNext, disabled }: { label: string; onNext: () => void; disabled?: boolean }) {
   return (

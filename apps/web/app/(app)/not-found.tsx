@@ -1,5 +1,5 @@
-import { NotFoundView } from "@/components/shell/not-found-view";
-import { getProfile } from "@/lib/api";
+import { NotFoundView } from "@/shared/ui";
+import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export default async function AppNotFound() {

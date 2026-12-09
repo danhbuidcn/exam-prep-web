@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BookOpen } from "lucide-react";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { band, Distribution, SaveChip } from "@/components/ws/result-parts";
-import type { WritingResultView } from "@/components/ws/types";
-import { card } from "@/components/ws/ws-header";
+import { cn } from "@/shared/lib";
+import { band, Distribution, SaveChip } from "@/features/writing-speaking";
+import type { WritingResultView } from "@/features/writing-speaking";
+import { card } from "@/features/writing-speaking";
 
 type Task = WritingResultView["tasks"][number];
 const CRITS = ["task", "coherence", "lexical", "grammar"] as const;

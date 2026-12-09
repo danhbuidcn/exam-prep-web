@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { callApi, callApiForm } from "@/lib/api";
+import { callApi, callApiForm } from "@/shared/server";
 
 const ALLOWED = /^\/ielts\/(writing|speaking|impromptu|feedback|ws)(\/|\?|$)/;
 const safe = (path: string) => ALLOWED.test(path) && !/\.\.|\/\/|\\|%2e|%2f|%5c|#/i.test(path);

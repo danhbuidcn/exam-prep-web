@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { discardIeltsAttempt, setIeltsReason, startExamApi } from "@/lib/api";
+import { discardIeltsAttempt, setIeltsReason, startExamApi } from "@/shared/server";
 
 export async function discardAttemptAction(attemptId: string): Promise<void> {
   await discardIeltsAttempt(attemptId);

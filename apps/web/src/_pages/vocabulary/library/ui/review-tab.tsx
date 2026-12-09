@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import type { OverviewWithAi } from "@/components/vocab/group-types";
+import type { OverviewWithAi } from "@/features/vocabulary";
 
 export function ReviewTab({ overview, locale }: { overview: OverviewWithAi; locale: Locale }) {
   const tr = (key: string) => t(locale, key);

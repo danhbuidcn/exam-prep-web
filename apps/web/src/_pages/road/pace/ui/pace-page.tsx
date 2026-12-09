@@ -1,6 +1,6 @@
 import type { PaceChoices } from "@exam-prep/core";
-import { BlockError, settle } from "@/components/plan/shared";
-import { callApi, getProfile } from "@/lib/api";
+import { BlockError, settle } from "@/entities/study-plan";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 import { PaceForm } from "./pace-form";
 

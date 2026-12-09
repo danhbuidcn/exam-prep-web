@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ChevronDown, Play, Target } from "lucide-react";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListCard, ListGrid } from "@/components/list/list-card";
-import { frameStateOf } from "@/components/list/server";
-import { fill } from "@/lib/format";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListCard, ListGrid } from "@/shared/ui";
+import { frameStateOf } from "@/shared/lib";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { card, chip, chipTone, type Overview } from "@/components/grammar/shared";
+import { cn } from "@/shared/lib";
+import { card, chip, chipTone, type Overview } from "@/features/grammar";
 
 export const GRAMMAR_PAGE_SIZE = 100;
 export const GRAMMAR_FILTERS = ["skill"];

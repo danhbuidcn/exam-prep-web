@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Flame, Play, Star, Trophy } from "lucide-react";
 import type { RoadDays, TodayView } from "@exam-prep/core";
-import { Ring, btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
-import { fill } from "@/lib/format";
+import { Ring, btnOutline, btnPrimary, card, chip } from "@/entities/study-plan";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { DaySide } from "./day-side";
 import { DayUpcoming } from "./day-upcoming";
-import { ICON_CELL, KIND } from "@/components/road/item-kind";
+import { ICON_CELL, KIND } from "@/entities/learning-road";
 import "./today.css";
-import { PaceCard } from "@/components/road/pace-card";
+import { PaceCard } from "@/features/study-pace";
 import { RoadWeeks } from "./road-weeks";
 
 export function DayTabs({ active, locale }: { active: "today" | "road"; locale: Locale }) {

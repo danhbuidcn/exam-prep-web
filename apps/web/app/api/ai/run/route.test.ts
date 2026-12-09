@@ -4,7 +4,7 @@ vi.mock("server-only", () => ({}));
 const runPending = vi.fn();
 vi.mock("@exam-prep/core", () => ({ runPending: (o: unknown) => runPending(o) }));
 const getUser = vi.fn();
-vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth: { getUser } }) }));
+vi.mock("@/shared/server", () => ({ userDb: async () => ({ auth: { getUser } }) }));
 
 import { GET } from "./route";
 

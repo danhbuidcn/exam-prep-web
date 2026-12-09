@@ -14,13 +14,13 @@ import {
   longSentences,
 } from "@exam-prep/core/src/ws/short-text";
 import { s4Action } from "@/shared/api";
-import { Button } from "@/components/ui/button";
-import { RoadFinish } from "@/components/road/road-finish";
-import { ROAD_HREF } from "@/components/road/road-node";
-import { fill } from "@/lib/format";
+import { Button } from "@/shared/ui";
+import { RoadFinish } from "@/entities/learning-road";
+import { ROAD_HREF } from "@/entities/learning-road";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { card, chip, outlineBtn, primaryBtn, WsHeader } from "@/components/ws/ws-header";
+import { cn } from "@/shared/lib";
+import { card, chip, outlineBtn, primaryBtn, WsHeader } from "@/features/writing-speaking";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 type Save = { state: "idle" | "saving" | "saved" | "offline"; at?: string };

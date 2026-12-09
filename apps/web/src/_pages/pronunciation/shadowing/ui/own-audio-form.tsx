@@ -5,9 +5,9 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
 import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@/shared/api";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { fill } from "@/lib/format";
+import { Button } from "@/shared/ui";
+import { Input } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 
 const MAX_BYTES = 15 * 1024 * 1024;

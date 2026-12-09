@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
-import { SpeakingScreen } from "@/components/ws/speaking-screen";
-import type { SpeakingTaking } from "@/components/ws/types";
-import { callApi, getProfile } from "@/lib/api";
+import { SpeakingScreen } from "@/features/writing-speaking";
+import type { SpeakingTaking } from "@/features/writing-speaking";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
-import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/components/road/road-node";
+import { ROAD_HREF, roadNodeOf, withRoadNode } from "@/entities/learning-road";
 
 export async function SpeakingTestPage({
   params,

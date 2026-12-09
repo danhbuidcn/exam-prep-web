@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/shared/ui";
 import { t } from "@exam-prep/i18n";
 
 const beVietnam = Be_Vietnam_Pro({

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { MistakeList, type MistakePage } from "./mistake-list";
-import { BackLink, PageHead, btnOutline, card } from "@/components/grammar/shared";
-import { getLocale } from "@/components/grammar/server";
-import { listApiPath, type SearchParams } from "@/components/list/server";
-import { callApi } from "@/lib/api";
+import { BackLink, PageHead, btnOutline, card } from "@/features/grammar";
+import { getLocale } from "@/shared/server";
+import { listApiPath, type SearchParams } from "@/shared/lib";
+import { callApi } from "@/shared/server";
 import { t } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 export async function GrammarMistakesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;

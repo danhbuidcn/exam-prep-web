@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cefrForBand, describeBand } from "@exam-prep/core/src/scoring";
 import type { TestQuestion } from "@exam-prep/shared";
-import { RoadFinish } from "@/components/road/road-finish";
-import { roadNodeOf } from "@/components/road/road-node";
-import { Button } from "@/components/ui/button";
-import { Burst, Sprout } from "@/components/ui/sprout";
-import { getIeltsResult, getProfile } from "@/lib/api";
-import { clock, fill } from "@/lib/format";
+import { RoadFinish } from "@/entities/learning-road";
+import { roadNodeOf } from "@/entities/learning-road";
+import { Button } from "@/shared/ui";
+import { Burst, Sprout } from "@/shared/ui";
+import { getIeltsResult, getProfile } from "@/shared/server";
+import { clock, fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 type Search = { attempt?: string; filter?: string; part?: string; timeup?: string; from?: string; node?: string };
 

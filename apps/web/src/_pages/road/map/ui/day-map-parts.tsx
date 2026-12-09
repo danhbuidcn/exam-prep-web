@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Award, Check, Flag, Lock, SkipForward, Star, Trophy, X, type LucideIcon } from "lucide-react";
 import type { MapDay, MapItem, MapUnit, RoadMapData } from "@exam-prep/core";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { TIER_CLASS } from "@/components/road/helpers";
-import { KIND, type Skill } from "@/components/road/item-kind";
+import { cn } from "@/shared/lib";
+import { TIER_CLASS } from "@/entities/learning-road";
+import { KIND, type Skill } from "@/entities/learning-road";
 
 export function topicName(locale: Locale, unit: Pick<MapUnit, "topic" | "topicVi">): string {
   const key = `road.topic.${unit.topic}`;

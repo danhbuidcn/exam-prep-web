@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BookOpen, RotateCcw, Target } from "lucide-react";
 import { toast } from "sonner";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { clearProgress, loadProgress, statusOf, type LessonProgress } from "@/components/lessons/progress-store";
+import { cn } from "@/shared/lib";
+import { clearProgress, loadProgress, statusOf, type LessonProgress } from "@/features/lesson-progress";
 
 export type LessonCardData = {
   code: string;

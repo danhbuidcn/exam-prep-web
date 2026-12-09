@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { NavIcon } from "@/components/shell/nav-icon";
-import { SKILL_TONE, card } from "@/components/plan/shared";
-import { getProfile } from "@/lib/api";
+import { NavIcon } from "@/shared/ui";
+import { SKILL_TONE, card } from "@/entities/study-plan";
+import { getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
-import { practiceFor } from "@/lib/nav";
-import { cn } from "@/lib/utils";
+import { practiceFor } from "@/shared/config";
+import { cn } from "@/shared/lib";
 const GROUPS = [
   { key: "ls", tone: "l" },
   { key: "w", tone: "w" },

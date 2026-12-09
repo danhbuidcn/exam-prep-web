@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import type { AttemptAnswers } from "@exam-prep/shared";
 import type { TestRow } from "@exam-prep/core";
-import { getIeltsAttemptTest, saveIeltsAttempt, submitIeltsAttempt } from "@/lib/api";
+import { getIeltsAttemptTest, saveIeltsAttempt, submitIeltsAttempt } from "@/shared/server";
 
 export async function saveAttemptAction(attemptId: string, answers: AttemptAnswers, elapsedSeconds: number): Promise<boolean> {
   try {

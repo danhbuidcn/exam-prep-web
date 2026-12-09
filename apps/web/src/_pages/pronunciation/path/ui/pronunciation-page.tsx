@@ -1,7 +1,7 @@
 import type { PronPathView } from "@exam-prep/core";
-import { BlockError, settle } from "@/components/plan/shared";
+import { BlockError, settle } from "@/entities/study-plan";
 import { PronPathList } from "./path-list";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function PronunciationPage() {

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { todayInTimezone } from "@exam-prep/shared";
-import { addConsent, updateProfile } from "@/lib/api";
+import { addConsent, updateProfile } from "@/shared/server";
 import { toPatch, validateSettings, type SettingsDraft, type SettingsErrors } from "../model/settings-validation";
 
 export type SaveResult = { errors?: SettingsErrors; failed?: boolean };

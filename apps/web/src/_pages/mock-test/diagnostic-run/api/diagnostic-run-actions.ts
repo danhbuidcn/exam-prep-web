@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import type { DoneTestlet, NextTestlet, PlacementOutcome, PlacementSkill } from "@exam-prep/core";
-import { callApi } from "@/lib/api";
+import { callApi } from "@/shared/server";
 
 export async function nextTestletAction(skill: PlacementSkill, done: DoneTestlet[]): Promise<NextTestlet | null> {
   try {

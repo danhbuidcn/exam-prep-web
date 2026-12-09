@@ -1,9 +1,9 @@
 import { Check, Flame } from "lucide-react";
 import { ROAD_TIER_RANGES, type RoadTodayPlan } from "@exam-prep/core";
-import { card } from "@/components/plan/shared";
-import { fill } from "@/lib/format";
+import { card } from "@/entities/study-plan";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const DOT: Record<string, string> = {
   done: "bg-success border-success",

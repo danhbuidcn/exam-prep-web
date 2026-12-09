@@ -1,6 +1,6 @@
-import { getAiUsage, getProfile } from "@/lib/api";
+import { getAiUsage, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
-import { toProgram } from "@/lib/nav";
+import { toProgram } from "@/shared/config";
 import { SettingsForm } from "./settings-form";
 
 export async function SettingsPage() {

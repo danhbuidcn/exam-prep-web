@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { ListResult } from "@exam-prep/shared";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListCard, ListGrid } from "@/components/list/list-card";
-import { frameStateOf, levelOptions } from "@/components/list/server";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListCard, ListGrid } from "@/shared/ui";
+import { frameStateOf, levelOptions } from "@/shared/lib";
 import { TOPICS } from "@/shared/config";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "@/components/vocab/group-types";
-import { Chip } from "@/components/vocab/parts";
+import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "@/features/vocabulary";
+import { Chip } from "@/features/vocabulary";
 
 export const GROUPS_PAGE_SIZE = 12;
 

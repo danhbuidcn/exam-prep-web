@@ -1,8 +1,8 @@
-import { callApi, getNotifications, getProfile } from "@/lib/api";
+import { callApi, getNotifications, getProfile } from "@/shared/server";
 import type { TodayView } from "@exam-prep/core";
-import { settle } from "@/components/plan/shared";
+import { settle } from "@/entities/study-plan";
 import { MeHub } from "./me-hub";
-import { requireUser } from "@/lib/db/session";
+import { requireUser } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function MePage() {

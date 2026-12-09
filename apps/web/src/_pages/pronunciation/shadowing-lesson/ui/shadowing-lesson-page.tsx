@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { ShadowLessonDetail } from "@exam-prep/core";
 import { ShadowingPlayer } from "./shadowing-player";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 type Lesson = ShadowLessonDetail & { prev: string | null; next: string | null };

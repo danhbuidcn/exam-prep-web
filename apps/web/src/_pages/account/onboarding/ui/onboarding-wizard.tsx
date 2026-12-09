@@ -1,14 +1,14 @@
 "use client";
 
-import { PaceOptions } from "@/components/road/pace-options";
+import { PaceOptions } from "@/features/study-pace";
 import { useState, useTransition } from "react";
 import { initialDraft, planFor, STEP_COUNT, stepIsValid, toAnswers, type Draft } from "@exam-prep/shared";
 import { validationMessages } from "@exam-prep/i18n";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { DatePicker } from "@/components/ui/date-picker";
-import { cn } from "@/lib/utils";
+import { Button } from "@/shared/ui";
+import { Input } from "@/shared/ui";
+import { Label } from "@/shared/ui";
+import { DatePicker } from "@/shared/ui";
+import { cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { submitOnboarding } from "../api/onboarding-actions";
 

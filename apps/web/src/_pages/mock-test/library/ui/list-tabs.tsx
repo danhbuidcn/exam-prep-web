@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { AlertTriangle, BookOpen, Mic, NotebookPen, Shuffle } from "lucide-react";
-import { callApi } from "@/lib/api";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListGrid } from "@/components/list/list-card";
-import { frameStateOf, listApiPath } from "@/components/list/server";
-import { fill } from "@/lib/format";
+import { callApi } from "@/shared/server";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListGrid } from "@/shared/ui";
+import { frameStateOf, listApiPath } from "@/shared/lib";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { P3Frames } from "./part3-frames";
 import { ScopeDialog } from "./scope-dialog";
-import type { SpeakingList, WritingList } from "@/components/ws/types";
-import { card, chip, outlineBtn, primaryBtn } from "@/components/ws/ws-header";
+import type { SpeakingList, WritingList } from "@/features/writing-speaking";
+import { card, chip, outlineBtn, primaryBtn } from "@/features/writing-speaking";
 
 type Q = Record<string, string | undefined>;
 const T1_TYPES = ["line", "bar", "pie", "table", "map", "process", "mixed"];

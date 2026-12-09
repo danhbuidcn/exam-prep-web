@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { getExamSeries, getOpenExam, getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { getExamSeries, getOpenExam, getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale } from "@exam-prep/i18n";
 import { ExamSelect } from "./exam-select";
 

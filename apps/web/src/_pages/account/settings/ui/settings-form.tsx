@@ -7,18 +7,18 @@ import { toast } from "sonner";
 import { BellIcon, ChevronRightIcon, PaletteIcon, RotateCcwIcon, SparklesIcon, TargetIcon } from "lucide-react";
 import { todayInTimezone, type Profile } from "@exam-prep/shared";
 import { validationMessages } from "@exam-prep/i18n";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import { Picker } from "@/components/ui/picker";
-import { DatePicker } from "@/components/ui/date-picker";
-import { Segmented } from "@/components/ui/segmented";
-import { PageTitle, SectionCard, SettingRow } from "@/components/ui/section-card";
+import { Button } from "@/shared/ui";
+import { Input } from "@/shared/ui";
+import { Switch } from "@/shared/ui";
+import { Picker } from "@/shared/ui";
+import { DatePicker } from "@/shared/ui";
+import { Segmented } from "@/shared/ui";
+import { PageTitle, SectionCard, SettingRow } from "@/shared/ui";
 import { applyTheme } from "./theme-toggle";
-import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/shell/actions";
-import { cn } from "@/lib/utils";
+import { setLocaleAction, setProgramAction, setThemeAction } from "../api/preference-actions";
+import { cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { isProgram, type Program } from "@/lib/nav";
+import { isProgram, type Program } from "@/shared/config";
 import {
   draftFromProfile,
   validateSettings,

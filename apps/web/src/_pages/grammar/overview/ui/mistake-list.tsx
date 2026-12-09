@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ListResult } from "@exam-prep/shared";
 import { s3Action } from "@/shared/api";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
-import { fill } from "@/lib/format";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { LoadMoreFooter, useLoadMore } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import { answerText, btnOutline, btnPrimary, card, lessonHref, type Lang, type Mistake } from "@/components/grammar/shared";
+import { cn } from "@/shared/lib";
+import { answerText, btnOutline, btnPrimary, card, lessonHref, type Lang, type Mistake } from "@/features/grammar";
 
 const PAGE = 30;
 

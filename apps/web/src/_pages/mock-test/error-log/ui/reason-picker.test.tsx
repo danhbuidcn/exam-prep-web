@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ERROR_REASONS } from "@exam-prep/shared";
 
 const setReasonAction = vi.fn();
-vi.mock("@/shared/api", () => ({ setReasonAction: (...a: unknown[]) => setReasonAction(...a) }));
+vi.mock("@/shared/api", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  ...{ setReasonAction: (...a: unknown[]) => setReasonAction(...a) },
+}));
 
 import { ReasonPicker } from "./reason-picker";
 

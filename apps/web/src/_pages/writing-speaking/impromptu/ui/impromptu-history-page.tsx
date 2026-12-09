@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ImpromptuTabs } from "./impromptu-tabs";
-import type { ImpromptuHistory } from "@/components/ws/types";
-import { band } from "@/components/ws/result-parts";
-import { WsHeader, card, chip, primaryBtn } from "@/components/ws/ws-header";
-import { callApi, getProfile } from "@/lib/api";
+import type { ImpromptuHistory } from "@/features/writing-speaking";
+import { band } from "@/features/writing-speaking";
+import { WsHeader, card, chip, primaryBtn } from "@/features/writing-speaking";
+import { callApi, getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 
 export async function ImpromptuHistoryPage() {

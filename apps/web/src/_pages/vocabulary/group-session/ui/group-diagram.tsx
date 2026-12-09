@@ -1,8 +1,8 @@
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import type { GroupDetail } from "@/components/vocab/group-types";
-import { ColoredWord, type Part } from "@/components/vocab/mark";
+import { cn } from "@/shared/lib";
+import type { GroupDetail } from "@/features/vocabulary";
+import { ColoredWord, type Part } from "@/features/vocabulary";
 
 type Buckets = { kind: "buckets"; buckets: { label_vi: string; words: string[] }[] };
 type Family = { kind: "family"; base: string; forms: { suffix: string; word: string; pos: string; gloss_vi: string }[] };

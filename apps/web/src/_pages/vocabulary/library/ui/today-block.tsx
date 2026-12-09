@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import { Ring } from "@/components/plan/shared";
-import { EditDialog } from "@/components/ui/edit-dialog";
-import { fill } from "@/lib/format";
+import { Ring } from "@/entities/study-plan";
+import { EditDialog } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
-import type { GroupList, VocabOverview } from "@/components/vocab/group-types";
-import { SrsSettingsDialog } from "@/components/vocab/srs-settings-dialog";
+import { cn } from "@/shared/lib";
+import type { GroupList, VocabOverview } from "@/features/vocabulary";
+import { SrsSettingsDialog } from "@/features/vocabulary";
 
 const iconButton =
   "flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground max-md:size-11";

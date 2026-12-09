@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { ShadowLesson } from "@exam-prep/core";
 import { ShadowingLibrary } from "./shadowing-library";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
 export async function ShadowingPage() {

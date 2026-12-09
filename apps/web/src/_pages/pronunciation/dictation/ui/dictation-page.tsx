@@ -1,11 +1,11 @@
 import type { ListResult } from "@exam-prep/shared";
-import { callApi, getProfile } from "@/lib/api";
+import { callApi, getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
 import { TOPICS } from "@/shared/config";
-import { LessonCard, type DictationListItem } from "@/components/dictation/lesson-card";
-import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
-import { ListGrid } from "@/components/list/list-card";
-import { frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/components/list/server";
+import { LessonCard, type DictationListItem } from "@/features/dictation";
+import { ListFrame, type ListFilterDef } from "@/shared/ui";
+import { ListGrid } from "@/shared/ui";
+import { frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/shared/lib";
 
 const PAGE_SIZE = 12;
 

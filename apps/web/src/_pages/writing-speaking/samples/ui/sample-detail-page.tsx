@@ -6,11 +6,11 @@ import { FaqList } from "./sample-faq-list";
 import { PhraseList } from "./phrase-list";
 import { SampleCard, SampleTags } from "./sample-card";
 import { SpeakButton } from "./speak-button";
-import { ChartView } from "@/components/ws/chart";
-import { getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { ChartView } from "@/features/writing-speaking";
+import { getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 
 const card = "rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-5";
 const btnClass = "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors max-md:min-h-11";

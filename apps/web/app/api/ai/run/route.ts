@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { runPending } from "@exam-prep/core";
-import { userDb } from "@/lib/db/session";
+import { userDb } from "@/shared/server";
 
 export const dynamic = "force-dynamic";
 

@@ -11,7 +11,10 @@ vi.mock("next/navigation", () => ({
 }));
 
 const markRead = vi.fn();
-vi.mock("@/shared/api", () => ({ markNotificationsReadAction: () => markRead() }));
+vi.mock("@/shared/api", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  ...{ markNotificationsReadAction: () => markRead() },
+}));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>

@@ -22,7 +22,7 @@ function resolveTarget(specifier, fromFile) {
 function sliceRoot(path) {
   const inSrc = relative(SRC, path).split(sep);
   if (inSrc[0] === "..") return null;
-  if (inSrc[0] === "shared" && inSrc.length > 2) return resolve(SRC, "shared", inSrc[1]);
+  if ((inSrc[0] === "shared" || inSrc[0] === "_app") && inSrc.length > 2) return resolve(SRC, inSrc[0], inSrc[1]);
   if (!SLICED_LAYERS.includes(inSrc[0])) return null;
   for (let depth = inSrc.length - 1; depth >= 2; depth--) {
     const candidate = resolve(SRC, ...inSrc.slice(0, depth));
@@ -34,6 +34,7 @@ function sliceRoot(path) {
 const stripIndex = (path) => path.replace(/\.(tsx?)$/, "").replace(/\/index$/, "");
 
 function rewrite(specifier, fromFile) {
+  if (/\.(css|svg|png|json)$/.test(specifier)) return null;
   const target = resolveTarget(specifier, fromFile);
   if (!target) return null;
   const targetSlice = sliceRoot(target);
@@ -58,7 +59,7 @@ for (const file of project.getSourceFiles()) {
   }
   for (const call of file.getDescendantsOfKind(SyntaxKind.CallExpression)) {
     const [argument] = call.getArguments();
-    if (MOCK_CALLS.has(call.getExpression().getText()) && argument && Node.isStringLiteral(argument)) literals.push(argument);
+    if ((MOCK_CALLS.has(call.getExpression().getText()) || call.getExpression().getKind() === SyntaxKind.ImportKeyword) && argument && Node.isStringLiteral(argument)) literals.push(argument);
   }
   for (const literal of literals) {
     const next = rewrite(literal.getLiteralValue(), filePath);

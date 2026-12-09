@@ -2,8 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { safeNext } from "@/lib/auth/safe-next";
-import { userDb } from "@/lib/db/session";
+import { safeNext } from "@/shared/lib";
+import { userDb } from "@/shared/server";
 import { POLICY_VERSION } from "@exam-prep/shared";
 import type { MessageKey } from "@exam-prep/i18n";
 

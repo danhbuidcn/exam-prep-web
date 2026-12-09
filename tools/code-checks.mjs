@@ -49,11 +49,23 @@ const RULES = {
   },
   "missing-assets": {
     describe: "relative imports of css or other assets that point at no file",
+    noBaseline: true,
     measure: (text, file) =>
       [...text.matchAll(/(?:import|vi\.mock\()\s*["']((?:\.{1,2}|@)\/[^"']+\.(?:css|svg|png|json))["']/g)].filter(
         ([, specifier]) =>
           !existsSync(specifier.startsWith("@/") ? join(ROOT, "apps/web/src", specifier.slice(2)) : join(ROOT, dirname(file), specifier)),
       ).length,
+  },
+  "server-code-in-shared-layers": {
+    describe: "files below pages that import @/shared/server without being a \"use server\" action file",
+    noBaseline: true,
+    measure: (text, file) =>
+      /^apps\/web\/src\/(features|entities|_app|shared\/(ui|lib|config))\//.test(file) &&
+      !isTestFile(file) &&
+      /from ["']@\/shared\/server["']/.test(text) &&
+      !/^["']use server["']/.test(text.trimStart())
+        ? 1
+        : 0,
   },
   comments: {
     describe: "code comments (names must explain the code)",
@@ -91,6 +103,7 @@ const results = measureAll();
 if (process.argv.includes("--write-baseline")) {
   mkdirSync(BASELINE_FOLDER, { recursive: true });
   for (const [rule, counts] of Object.entries(results)) {
+    if (RULES[rule].noBaseline) counts.clear();
     const sorted = [...counts].sort((a, b) => b[1] - a[1]);
     writeFileSync(baselinePath(rule), sorted.map(([file, count]) => `${count}\t${file}`).join("\n") + (sorted.length ? "\n" : ""));
     console.log(`${rule}: ${sorted.length} files in baseline`);

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getLocale, getOr404 } from "@/components/grammar/server";
-import { EntryCard } from "@/components/vocab/entry-card";
-import type { WordPage } from "@/components/vocab/group-types";
-import { SaveButton } from "@/components/vocab/parts";
-import { fill } from "@/lib/format";
+import { getLocale, getOr404 } from "@/shared/server";
+import { EntryCard } from "@/features/vocabulary";
+import type { WordPage } from "@/features/vocabulary";
+import { SaveButton } from "@/features/vocabulary";
+import { fill } from "@/shared/lib";
 import { t } from "@exam-prep/i18n";
 
 export async function WordEntryPage({ params }: { params: Promise<{ lemma: string }> }) {

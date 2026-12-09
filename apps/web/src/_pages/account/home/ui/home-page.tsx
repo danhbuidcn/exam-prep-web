@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getProfile } from "@/lib/api";
-import { toProgram } from "@/lib/nav";
+import { getProfile } from "@/shared/server";
+import { toProgram } from "@/shared/config";
 
 export async function HomePage() {
   const { program, onboarded_at } = await getProfile();

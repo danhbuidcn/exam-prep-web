@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { s3Action } from "@/shared/api";
-import { fill } from "@/lib/format";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { Chip, FilterChips, ProgressBar3 } from "@/components/vocab/parts";
-import type { Deck } from "@/components/vocab/types";
+import { Chip, FilterChips, ProgressBar3 } from "@/features/vocabulary";
+import type { Deck } from "@/features/vocabulary";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 

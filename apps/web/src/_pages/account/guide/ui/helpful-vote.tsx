@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 
 const key = (slug: string) => `guide-helpful:${slug}`;

@@ -1,4 +1,4 @@
-import type { CardsView } from "@/components/ws/types";
+import type { CardsView } from "@/features/writing-speaking";
 
 type Result = {
   issues: { id: string; quote: string; fix: string; why: string; type: string; criterion: string }[];

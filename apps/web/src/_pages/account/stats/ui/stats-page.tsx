@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Activity, BarChart3, BookA, Check, Clock, LineChart, ListChecks, PenLine, Trophy, type LucideIcon } from "lucide-react";
 import { heatLevel, STATS_RANGES, type SkillCode, type StatsRange, type StatsView } from "@exam-prep/core";
-import { band, Bar, BlockError, card, chip, SKILL_TONE, settle } from "@/components/plan/shared";
-import { callApi, getProfile } from "@/lib/api";
-import { fill } from "@/lib/format";
+import { band, Bar, BlockError, card, chip, SKILL_TONE, settle } from "@/entities/study-plan";
+import { callApi, getProfile } from "@/shared/server";
+import { fill } from "@/shared/lib";
 import { t, toLocale, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 const SKILLS: SkillCode[] = ["r", "l", "w", "s"];
 const HEAT = ["bg-muted", "bg-primary/30", "bg-primary/60", "bg-primary"];
 const pct = (share: number | null) => (share == null ? "—" : `${Math.round(share * 100)}%`);

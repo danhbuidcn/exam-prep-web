@@ -23,17 +23,17 @@ import {
   X,
 } from "lucide-react";
 import type { PronCard, PronLearnerItem, PronResult, PronStepView } from "@exam-prep/core";
-import { useRecorder } from "@/components/ws/use-recorder";
-import { RoadFinish } from "@/components/road/road-finish";
-import { ROAD_HREF } from "@/components/road/road-node";
-import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/components/take/audio";
-import { TakeHeader } from "@/components/take/take-header";
-import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
-import { fill } from "@/lib/format";
+import { useRecorder } from "@/shared/lib";
+import { RoadFinish } from "@/entities/learning-road";
+import { ROAD_HREF } from "@/entities/learning-road";
+import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/shared/ui";
+import { TakeHeader } from "@/shared/ui";
+import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
+import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { answerPronAction, finishPronAction, sayPronAction, startPronAction } from "../api/pronunciation-step-actions";
-import { nextName, PRON_HREF, stepFull, stepName } from "@/components/pronunciation/helpers";
+import { nextName, PRON_HREF, stepFull, stepName } from "@/features/pronunciation";
 import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Checked, type Draft } from "./pronunciation-items";
 
 type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { BookOpen, ChevronRight, ClipboardPaste, Mic, PenLine, Sparkles, Volume2, Zap, type LucideIcon } from "lucide-react";
-import { getProfile } from "@/lib/api";
+import { getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib";
 import { BandCalculators } from "./band-calculators";
 
 type Tool = { href: string; icon: LucideIcon; title: string; body: string; tag: "grade" | "sample" | null };

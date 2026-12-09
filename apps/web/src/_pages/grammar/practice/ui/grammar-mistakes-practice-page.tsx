@@ -1,7 +1,8 @@
-import { PracticeRunner } from "@/components/grammar/practice-runner";
-import type { Mistake } from "@/components/grammar/shared";
-import { explainLangOf, getLocale } from "@/components/grammar/server";
-import { callApi } from "@/lib/api";
+import { PracticeRunner } from "@/features/grammar";
+import type { Mistake } from "@/features/grammar";
+import { getLocale } from "@/shared/server";
+import { explainLangOf } from "../api/explain-language";
+import { callApi } from "@/shared/server";
 import { t } from "@exam-prep/i18n";
 
 export async function GrammarMistakesPracticePage() {

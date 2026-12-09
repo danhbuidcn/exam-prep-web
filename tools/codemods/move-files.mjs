@@ -60,7 +60,7 @@ for (const file of project.getSourceFiles()) {
     }
   }
   for (const call of file.getDescendantsOfKind(SyntaxKind.CallExpression)) {
-    if (!MOCK_CALLS.has(call.getExpression().getText())) continue;
+    if (!(MOCK_CALLS.has(call.getExpression().getText()) || call.getExpression().getKind() === SyntaxKind.ImportKeyword)) continue;
     const [argument] = call.getArguments();
     if (!argument || !Node.isStringLiteral(argument)) continue;
     const next = rewriteSpecifier(argument.getLiteralValue(), filePath);
@@ -72,7 +72,7 @@ const mockFixes = [];
 for (const file of project.getSourceFiles()) {
   const filePath = file.getFilePath();
   for (const call of file.getDescendantsOfKind(SyntaxKind.CallExpression)) {
-    if (!MOCK_CALLS.has(call.getExpression().getText())) continue;
+    if (!(MOCK_CALLS.has(call.getExpression().getText()) || call.getExpression().getKind() === SyntaxKind.ImportKeyword)) continue;
     const [argument] = call.getArguments();
     if (!argument || !Node.isStringLiteral(argument) || !argument.getLiteralValue().startsWith(".")) continue;
     mockFixes.push({ file, argument, target: resolveSpecifier(argument.getLiteralValue(), filePath) });
