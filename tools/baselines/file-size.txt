@@ -3,7 +3,7 @@
 526	apps/web/src/components/shadowing/player.tsx
 503	apps/web/src/app/(take)/ielts/vocab/review/session.tsx
 489	apps/web/src/components/vocab/group-session.tsx
-466	apps/web/src/components/road/day-map.tsx
+466	apps/web/src/_pages/road-map/ui/day-map.tsx
 455	apps/web/src/components/dictation/runner.tsx
 413	apps/web/src/_pages/guide/model/guide-articles.ts
 409	apps/web/src/app/(take)/ielts/[skill]/[id]/taker.tsx
@@ -21,10 +21,10 @@
 277	apps/web/src/components/ws/writing-screen.tsx
 277	apps/web/scripts/e2e-s2.mjs
 274	packages/core/src/road/road.test.ts
-271	apps/web/src/app/(take)/ielts/plan/exam/exam-runner.tsx
+271	apps/web/src/_pages/stage-exam/ui/stage-exam-runner.tsx
 271	apps/web/scripts/e2e-s4.mjs
 267	apps/web/src/components/ui/dropdown-menu.tsx
-257	apps/web/src/components/road/milestone-screen.tsx
+257	apps/web/src/_pages/milestone/ui/milestone-screen.tsx
 257	apps/web/src/components/ws/result-parts.tsx
 245	apps/web/src/_pages/settings/ui/settings-form.tsx
 243	apps/web/src/components/vocab/my-words.tsx

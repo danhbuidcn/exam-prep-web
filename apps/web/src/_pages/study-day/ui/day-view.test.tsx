@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { RoadDays, TodayView } from "@exam-prep/core";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
-vi.mock("./actions", () => ({ markDayDoneAction: vi.fn() }));
+vi.mock("@/components/road/actions", () => ({ markDayDoneAction: vi.fn() }));
 vi.mock("./today.css", () => ({}));
 
 import { RoadScreen, TodayScreen } from "./day-view";

@@ -7,9 +7,9 @@ import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { DaySide } from "./day-side";
 import { DayUpcoming } from "./day-upcoming";
-import { ICON_CELL, KIND } from "./item-kind";
+import { ICON_CELL, KIND } from "@/components/road/item-kind";
 import "./today.css";
-import { PaceCard } from "./pace-card";
+import { PaceCard } from "@/components/road/pace-card";
 import { RoadWeeks } from "./road-weeks";
 
 export function DayTabs({ active, locale }: { active: "today" | "road"; locale: Locale }) {

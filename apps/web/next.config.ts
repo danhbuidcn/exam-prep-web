@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   // S4 Speaking answers are uploaded through a server action (2 min of opus ≈ 0.5 MB; Vercel caps bodies at 4.5 MB).
   // Pages already fetched (visited, or prefetched on hover by NavLink) open from the client cache for 30 s.
   // Every write that changes what a page shows must clear it: a server action calls revalidatePath, or the client calls router.refresh.
+  async redirects() {
+    return [
+      { source: "/ielts/plan/road", destination: "/ielts/plan/week", permanent: false },
+      { source: "/ielts/plan/map", destination: "/ielts/plan", permanent: false },
+    ];
+  },
   experimental: { serverActions: { bodySizeLimit: "4mb" }, staleTimes: { dynamic: 30, static: 30 } },
 };
 

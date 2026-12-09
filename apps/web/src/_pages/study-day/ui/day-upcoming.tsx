@@ -4,7 +4,7 @@ import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { ICON_CELL, KIND } from "./item-kind";
+import { ICON_CELL, KIND } from "@/components/road/item-kind";
 
 export function DayUpcoming({ steps, locale }: { steps: UpcomingStep[]; locale: Locale }) {
   if (!steps.length) return null;

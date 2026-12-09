@@ -7,8 +7,8 @@ import type { MapDay, MapItem, MapUnit, RoadMapData } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { TIER_CLASS } from "./helpers";
-import { KIND, type Skill } from "./item-kind";
+import { TIER_CLASS } from "@/components/road/helpers";
+import { KIND, type Skill } from "@/components/road/item-kind";
 
 export function topicName(locale: Locale, unit: Pick<MapUnit, "topic" | "topicVi">): string {
   const key = `road.topic.${unit.topic}`;

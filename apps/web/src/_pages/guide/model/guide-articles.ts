@@ -84,7 +84,7 @@ const vi: GuideSection[] = [
     "links": [
       {
         "label": "Mở Đường học",
-        "href": "/ielts/plan/map"
+        "href": "/ielts/plan"
       }
     ]
   },
@@ -254,7 +254,7 @@ const en: GuideSection[] = [
     "links": [
       {
         "label": "Open the road",
-        "href": "/ielts/plan/map"
+        "href": "/ielts/plan"
       }
     ]
   },

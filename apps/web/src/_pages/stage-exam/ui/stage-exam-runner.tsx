@@ -8,7 +8,7 @@ import { ROAD_DAY_JUST_KEY } from "@/components/road/road-node";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { finishExamAction, startExamAction } from "./actions";
+import { finishExamAction, startExamAction } from "../api/stage-exam-actions";
 import { TAKE_COLUMN } from "@/components/take/stage";
 
 type UnitInfo = { no: number; topic: string; lastDay: number; nextUnit: number | null; questions: number; minutes: number };

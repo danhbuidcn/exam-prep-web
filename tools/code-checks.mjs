@@ -47,6 +47,13 @@ const RULES = {
         ? 0
         : text.split("\n").filter((line) => VIETNAMESE_LETTER.test(line)).length,
   },
+  "missing-assets": {
+    describe: "relative imports of css or other assets that point at no file",
+    measure: (text, file) =>
+      [...text.matchAll(/(?:import|vi\.mock\()\s*["'](\.{1,2}\/[^"']+\.(?:css|svg|png|json))["']/g)].filter(
+        ([, specifier]) => !existsSync(join(ROOT, dirname(file), specifier)),
+      ).length,
+  },
   comments: {
     describe: "code comments (names must explain the code)",
     measure: (text, file) => (/\.(tsx?)$/.test(file) ? findCommentRanges(text, file).length : 0),

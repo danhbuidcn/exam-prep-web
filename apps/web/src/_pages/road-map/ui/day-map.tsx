@@ -1,6 +1,6 @@
 "use client";
 
-import "./road.css";
+import "@/components/road/road.css";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { toast } from "sonner";
@@ -9,12 +9,12 @@ import type { MapDay, RoadMapData, TodayView } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { loadRoadMapUnitAction } from "./actions";
+import { loadRoadMapUnitAction } from "@/components/road/actions";
 import { DayCard, tierClass, tierLabel, topicName, UnitPicker } from "./day-map-parts";
-import { ROAD_DAY_JUST_KEY, type DayJust } from "./road-node";
-import { PaceChip } from "./pace-card";
-import { Ring } from "./road-parts";
-import { revealOnOpen } from "./helpers";
+import { ROAD_DAY_JUST_KEY, type DayJust } from "@/components/road/road-node";
+import { PaceChip } from "@/components/road/pace-card";
+import { Ring } from "@/components/road/road-parts";
+import { revealOnOpen } from "@/components/road/helpers";
 
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
 

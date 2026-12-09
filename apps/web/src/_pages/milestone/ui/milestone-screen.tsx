@@ -9,10 +9,10 @@ import type { MilestoneView, SkillCode } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { runMilestoneCheckAction } from "./actions";
-import { focusList, tierName, type TierCode } from "./helpers";
-import { ROAD_HREF, ROAD_MILESTONE_KEY } from "./road-node";
-import type { RoadMilestoneJust } from "./road-view";
+import { runMilestoneCheckAction } from "@/components/road/actions";
+import { focusList, tierName, type TierCode } from "@/components/road/helpers";
+import { ROAD_HREF, ROAD_MILESTONE_KEY } from "@/components/road/road-node";
+import type { RoadMilestoneJust } from "@/components/road/road-view";
 
 const SKILLS: SkillCode[] = ["l", "r", "w", "s"];
 const SETTINGS_HREF = "/settings";

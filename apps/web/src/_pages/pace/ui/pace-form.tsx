@@ -11,7 +11,7 @@ import { btnPrimary } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
-import { savePaceAction } from "./actions";
+import { savePaceAction } from "../api/pace-actions";
 
 export function PaceForm({ choices, locale, from }: { choices: PaceChoices; locale: Locale; from: "account" | "road" }) {
   const router = useRouter();
