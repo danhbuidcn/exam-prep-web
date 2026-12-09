@@ -419,7 +419,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           </DialogHeader>
           <OptionRow label={tr("s6.sh.speed")} values={SPEEDS.map((v) => [String(v), `${v}×`])} value={String(opts.speed)} onChange={(v) => setOptions({ ...opts, speed: Number(v) })} />
           <OptionRow label={tr("s6.sh.repeat")} values={REPEATS.map((v) => [String(v), `×${v}`])} value={String(opts.rep)} onChange={(v) => setOptions({ ...opts, rep: Number(v) })} />
-          <OptionRow label={tr("s6.sh.wait")} values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`s6.sh.wait.${v}`) : `${v}s`])} value={opts.wait} onChange={(v) => setOptions({ ...opts, wait: v as Wait })} />
+          <OptionRow label={tr("s6.sh.wait.label")} values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`s6.sh.wait.${v}`) : `${v}s`])} value={opts.wait} onChange={(v) => setOptions({ ...opts, wait: v as Wait })} />
           <p className="text-xs text-muted-foreground">{tr("s6.sh.optsLocal")}</p>
         </DialogContent>
       </Dialog>

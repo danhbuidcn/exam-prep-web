@@ -178,7 +178,7 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
               <button type="button" role="switch" aria-checked={short} onClick={() => go({ short: short ? null : "1" })} className={chipCls(short)}>
                 {tr("s6.sh.short")}
               </button>
-              <Segmented label={tr("s6.sh.sort")} value={sort} options={[["new", tr("s6.sh.sort.new")], ["short", tr("s6.sh.sort.short")], ["level", tr("s6.sh.sort.level")]]} onChange={(v) => go({ sort: v === "new" ? null : v })} />
+              <Segmented label={tr("s6.sh.sort.label")} value={sort} options={[["new", tr("s6.sh.sort.new")], ["short", tr("s6.sh.sort.short")], ["level", tr("s6.sh.sort.level")]]} onChange={(v) => go({ sort: v === "new" ? null : v })} />
               {tab === "speaking_mock" && (
                 <Segmented label={tr("s6.sh.part")} value={part} options={[["all", tr("s6.sh.allParts")], ["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} onChange={(v) => go({ part: v === "all" ? null : v })} />
               )}

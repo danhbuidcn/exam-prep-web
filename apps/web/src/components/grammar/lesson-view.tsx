@@ -34,7 +34,7 @@ export function LessonView({ lesson, locale, back, userId, children }: { lesson:
         action={hasText ? (
           <div className="flex flex-wrap items-center gap-2">
             <Segmented<"cards" | "full"> value={view} onChange={setView} label={tr("grammar.cards.view")} options={[["cards", tr("grammar.cards.viewCards")], ["full", tr("grammar.cards.viewFull")]]} />
-            <Segmented<Lang> value={lang} onChange={change} label={tr("grammar.lang")} options={[["vi", tr("grammar.lang.vi")], ["en", tr("grammar.lang.en")]]} />
+            <Segmented<Lang> value={lang} onChange={change} label={tr("grammar.lang.label")} options={[["vi", tr("grammar.lang.vi")], ["en", tr("grammar.lang.en")]]} />
           </div>
         ) : undefined}
       />

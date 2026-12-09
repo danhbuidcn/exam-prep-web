@@ -54,7 +54,7 @@ Luật FSD (Steiger kiểm):
 - Tên file theo nghiệp vụ (`review-card.tsx`, `fetch-review-session.ts`), cấm `types.ts`, `utils.ts`, `helpers.ts`, `components/`.
 
 i18n:
-- Package riêng `packages/i18n` (`@exam-prep/i18n`, web và mobile cùng dùng): `src/vi/<khu-vực>.ts` và `src/en/<khu-vực>.ts`, mỗi file ≤ 200 dòng; `src/index.ts` có `t`, `Locale`, `MessageKey`, `validationMessages`; bản en khai báo `satisfies Messages<typeof vi>` → thiếu key là lỗi biên dịch.
+- Package riêng `packages/i18n` (`@exam-prep/i18n`, web và mobile cùng dùng): `src/vi/<khu-vực>.ts` và `src/en/<khu-vực>.ts`, mỗi file ≤ 200 dòng; mỗi file là cây lồng nhau (`nav: { dashboard: "…" } }`), `src/index.ts` gộp sâu các file và cho `t(locale, "nav.dashboard")`, `Locale`, `MessageKey` (đường dẫn sinh từ cây), `validationMessages`; bản en khai báo `satisfies Messages<typeof vi>` → thiếu key là lỗi biên dịch.
 - Key có tiền tố khu vực: `vocabulary.review.title`.
 - Không chữ tiếng Việt ngoài `packages/i18n/src/vi/` (máy kiểm).
 
