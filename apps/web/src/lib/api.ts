@@ -7,11 +7,24 @@ import type { ListResult } from "@exam-prep/shared";
 import type { NotificationsView, ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
+export class ApiFailure extends Error {
+  constructor(
+    readonly status: number,
+    method: string,
+    path: string,
+  ) {
+    super(`API ${method} ${path} failed: ${status}`);
+  }
+}
+
+export const failureStatus = (error: unknown) =>
+  error instanceof AppError || error instanceof ApiFailure ? error.status : undefined;
+
 async function throwApiFailure(response: Response, method: string, path: string): Promise<never> {
   const body = (await response.json().catch(() => null)) as { error?: { code?: string; params?: Record<string, string | number> } } | null;
   const code = body?.error?.code;
   if (code && isErrorCode(code)) throw new AppError(code, body?.error?.params ?? {});
-  throw new Error(`API ${method} ${path} failed: ${response.status}`);
+  throw new ApiFailure(response.status, method, path);
 }
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {

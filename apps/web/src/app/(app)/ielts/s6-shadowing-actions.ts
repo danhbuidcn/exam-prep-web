@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { callApi } from "@/lib/api";
+import { callApi, failureStatus } from "@/lib/api";
 
 export async function scoreShadowAction<T = unknown>(id: string, index: number, said: string): Promise<T> {
   if (!/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/.test(id)) throw new Error("Bad lesson id");
@@ -13,9 +13,9 @@ export type OwnAudioResult<T = object> = ({ ok: true } & T) | { ok: false; reaso
 async function ownCall<T>(method: "POST" | "DELETE", path: string, body?: unknown): Promise<OwnAudioResult<T>> {
   try {
     return { ok: true, ...(await callApi<T>(method, path, body)) };
-  } catch (e) {
-    const status = /failed: (\d+)/.exec(e instanceof Error ? e.message : "")?.[1];
-    return { ok: false, reason: status === "409" ? "limit" : status === "400" ? "invalid" : "error" };
+  } catch (error) {
+    const status = failureStatus(error);
+    return { ok: false, reason: status === 409 ? "limit" : status === 400 ? "invalid" : "error" };
   }
 }
 
