@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Shuffle, SlidersHorizontal, Zap } from "lucide-react";
 import { ImpromptuTabs } from "./impromptu-tabs";
 import { toast } from "sonner";
-import { s4Action } from "@/app/(app)/ielts/s4-actions";
+import { s4Action } from "@/shared/api";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";

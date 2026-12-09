@@ -1,1 +1,1 @@
-export { SignupPage as default } from "@/_pages/auth";
+export { SignupPage as default } from "@/_pages/account/auth";

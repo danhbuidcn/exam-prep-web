@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Clock } from "lucide-react";
 import { toast } from "sonner";
 import { countWords } from "@exam-prep/core/src/ws/text";
-import { s4Action } from "@/app/(app)/ielts/s4-actions";
+import { s4Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";

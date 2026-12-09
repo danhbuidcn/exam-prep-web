@@ -1,1 +1,1 @@
-export { LegacyGuideRedirectPage as default } from "@/_pages/guide";
+export { LegacyGuideRedirectPage as default } from "@/_pages/account/guide";

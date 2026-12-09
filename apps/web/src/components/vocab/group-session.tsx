@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";
 import { AudioBar } from "@/components/take/audio";

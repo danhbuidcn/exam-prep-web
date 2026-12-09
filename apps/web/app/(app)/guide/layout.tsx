@@ -1,6 +1,6 @@
 import { getProfile } from "@/lib/api";
 import { toLocale } from "@/shared/i18n";
-import { GuideNav } from "@/_pages/guide";
+import { GuideNav } from "@/_pages/account/guide";
 
 export default async function GuideLayout({ children }: { children: React.ReactNode }) {
   const locale = toLocale((await getProfile()).locale);

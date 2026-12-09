@@ -9,7 +9,7 @@ import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-d
 import { ListFrame, useListNav, type ListFilterDef } from "@/components/list/list-frame";
 import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
 import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";

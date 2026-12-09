@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";

@@ -50,8 +50,9 @@ const RULES = {
   "missing-assets": {
     describe: "relative imports of css or other assets that point at no file",
     measure: (text, file) =>
-      [...text.matchAll(/(?:import|vi\.mock\()\s*["'](\.{1,2}\/[^"']+\.(?:css|svg|png|json))["']/g)].filter(
-        ([, specifier]) => !existsSync(join(ROOT, dirname(file), specifier)),
+      [...text.matchAll(/(?:import|vi\.mock\()\s*["']((?:\.{1,2}|@)\/[^"']+\.(?:css|svg|png|json))["']/g)].filter(
+        ([, specifier]) =>
+          !existsSync(specifier.startsWith("@/") ? join(ROOT, "apps/web/src", specifier.slice(2)) : join(ROOT, dirname(file), specifier)),
       ).length,
   },
   comments: {

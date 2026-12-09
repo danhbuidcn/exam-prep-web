@@ -1,1 +1,1 @@
-export { GuideHomePage as default } from "@/_pages/guide";
+export { GuideHomePage as default } from "@/_pages/account/guide";

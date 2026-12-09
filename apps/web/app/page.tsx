@@ -1,3 +1,3 @@
 export const dynamic = "force-dynamic";
 
-export { HomePage as default } from "@/_pages/home";
+export { HomePage as default } from "@/_pages/account/home";

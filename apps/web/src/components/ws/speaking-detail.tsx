@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
 import { toast } from "sonner";
-import { s4Action } from "@/app/(app)/ielts/s4-actions";
+import { s4Action } from "@/shared/api";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";

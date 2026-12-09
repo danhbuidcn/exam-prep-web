@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { buildGrammarCards } from "@exam-prep/core/src/study/grammar-cards";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { SavedScope, lessonScope } from "@/components/take/saved-state";
 import { Segmented } from "@/components/ui/segmented";
 import { t, type Locale } from "@/shared/i18n";

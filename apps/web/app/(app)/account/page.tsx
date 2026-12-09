@@ -1,1 +1,1 @@
-export { AccountPage as default } from "@/_pages/account";
+export { AccountPage as default } from "@/_pages/account/profile";

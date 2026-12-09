@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const s3Action = vi.fn();
-vi.mock("@/app/(app)/ielts/s3-actions", () => ({ s3Action: (...a: unknown[]) => s3Action(...a) }));
+vi.mock("@/shared/api", () => ({ s3Action: (...a: unknown[]) => s3Action(...a) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }), usePathname: () => "/ielts/grammar/x", useSearchParams: () => new URLSearchParams() }));
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Award, Bell, CalendarDays, Flame, Languages, Trophy, type LucideIcon } from "lucide-react";
 import type { NotificationItem, NotificationKind } from "@exam-prep/core";
-import { markNotificationsReadAction } from "@/app/(app)/notification-actions";
+import { markNotificationsReadAction } from "@/shared/api";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";

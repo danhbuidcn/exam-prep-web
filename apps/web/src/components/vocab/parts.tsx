@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Bookmark, Play } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { storedRate } from "@/components/take/audio";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";

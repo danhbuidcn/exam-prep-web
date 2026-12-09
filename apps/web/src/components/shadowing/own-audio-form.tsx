@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
-import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@/app/(app)/ielts/s6-shadowing-actions";
+import { deleteOwnAudioAction, saveOwnAudioAction, startOwnAudioAction } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fill } from "@/lib/format";

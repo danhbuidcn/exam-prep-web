@@ -8,7 +8,7 @@ import type { Lesson, LessonStep } from "@exam-prep/core/src/s6/lessons/types";
 import { flattenSteps, isExercise } from "@exam-prep/core/src/s6/lessons/catalog";
 import { isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { finishLessonAction } from "@/app/(app)/ielts/s6-lessons-actions";
+import { finishLessonAction } from "@/shared/api";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";

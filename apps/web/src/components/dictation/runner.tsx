@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { useRouter } from "next/navigation";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { Picker } from "@/components/ui/picker";
 import { ArrowLeft } from "lucide-react";

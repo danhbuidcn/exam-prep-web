@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ListResult } from "@exam-prep/shared";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
 import { fill } from "@/lib/format";

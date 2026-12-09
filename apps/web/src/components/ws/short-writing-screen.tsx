@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import type { ShortResult, ShortWritingView } from "@exam-prep/core";
 import { countWords } from "@exam-prep/core/src/ws/text";
 import { PARAGRAPH_MAX_WORDS, PARAGRAPH_MIN_WORDS, SENTENCES_NEEDED, canSubmitShort, longSentences } from "@exam-prep/core/src/ws/short-text";
-import { s4Action } from "@/app/(app)/ielts/s4-actions";
+import { s4Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ROAD_HREF } from "@/components/road/road-node";

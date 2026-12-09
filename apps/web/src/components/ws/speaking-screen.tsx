@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, History, Lightbulb, Mic, Play, Square, User } from "lucide-react";
 import { toast } from "sonner";
-import { s4Action, s4Upload } from "@/app/(app)/ielts/s4-actions";
+import { s4Action, s4Upload } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";

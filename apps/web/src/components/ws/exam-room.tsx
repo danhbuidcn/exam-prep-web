@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Clock, Info, Loader2, Mic, Play, Square, User } from "lucide-react";
 import type { ExamPlan } from "@exam-prep/core";
-import { s4Action, s4Upload } from "@/app/(app)/ielts/s4-actions";
+import { s4Action, s4Upload } from "@/shared/api";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";

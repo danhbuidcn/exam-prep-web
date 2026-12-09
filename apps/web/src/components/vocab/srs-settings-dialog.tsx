@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { Segmented } from "@/components/ui/segmented";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { t, type Locale } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import type { SrsSettings, SrsSettingsWithAi } from "./types";

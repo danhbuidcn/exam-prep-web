@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { AlertTriangle, Check, Clock, Info, Sparkles, Volume2 } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/s6/lessons/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/s6/lessons/grade";
-import { checkLessonAnswerAction } from "@/app/(app)/ielts/s6-lessons-actions";
+import { checkLessonAnswerAction } from "@/shared/api";
 import { useCtrlReplay } from "@/components/take/audio";
 import { cn } from "@/lib/utils";
 import type { StepAnswer } from "./progress-store";

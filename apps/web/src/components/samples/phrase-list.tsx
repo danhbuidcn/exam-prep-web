@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import { toast } from "sonner";
 import type { Phrase } from "@exam-prep/core/src/s6/samples/types";
-import { s3Action } from "@/app/(app)/ielts/s3-actions";
+import { s3Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { t, type Locale } from "@/shared/i18n";
 
