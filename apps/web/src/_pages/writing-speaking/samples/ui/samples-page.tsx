@@ -7,7 +7,7 @@ import { ListGrid } from "@/components/list/list-card";
 import { frameStateOf, type SearchParams } from "@/components/list/server";
 import { getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;

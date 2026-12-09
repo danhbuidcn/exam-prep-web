@@ -5,7 +5,7 @@ import { ListCard, ListGrid } from "@/components/list/list-card";
 import { frameStateOf, levelOptions } from "@/components/list/server";
 import { TOPICS } from "@/shared/config";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { GROUP_TYPES, type GroupCard, type OverviewWithAi, type RootCard } from "./group-types";
 import { Chip } from "./parts";
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 
 export type DictationMode = "full" | "blanks";
 

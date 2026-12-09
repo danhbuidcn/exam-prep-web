@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
-import { todayInTimezone, validationMessages, type Profile } from '@exam-prep/shared';
+import { todayInTimezone, type Profile } from '@exam-prep/shared';
+import { validationMessages } from '@exam-prep/i18n';
 
 import { useProfile } from '@/features/auth/useGate';
 import { Button, ErrorText, Field } from '@/features/auth/ui';

@@ -1,5 +1,5 @@
 import { getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { GuideNav } from "@/_pages/account/guide";
 
 export default async function GuideLayout({ children }: { children: React.ReactNode }) {

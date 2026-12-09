@@ -10,7 +10,7 @@ import { s4Action } from "@/shared/api";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { SpeakingScreen } from "./speaking-screen";
 import type { ImpromptuHistory, SpeakingTaking, SpinResult } from "./types";

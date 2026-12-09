@@ -1,7 +1,7 @@
 import type { ExamPlan } from "@exam-prep/core";
 import { ExamRoom } from "@/components/ws/exam-room";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { ROAD_HREF, roadNodeOf } from "@/components/road/road-node";
 
 export async function SpeakingExamPage({ searchParams }: { searchParams: Promise<{ mode?: string; testId?: string; from?: string; node?: string }> }) {

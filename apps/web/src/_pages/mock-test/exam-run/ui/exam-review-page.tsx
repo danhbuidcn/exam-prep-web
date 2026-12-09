@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExamResult, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export async function ExamReviewPage({ params }: { params: Promise<{ id: string }> }) {

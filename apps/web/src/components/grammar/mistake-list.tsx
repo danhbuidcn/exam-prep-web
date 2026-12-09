@@ -7,7 +7,7 @@ import { s3Action } from "@/shared/api";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { answerText, btnOutline, btnPrimary, card, lessonHref, type Lang, type Mistake } from "./shared";
 

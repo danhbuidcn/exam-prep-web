@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight, Gauge } from "lucide-react";
 import { btnOutline, btnPrimary, card } from "@/components/plan/shared";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export async function DiagnosticPage() {

@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Award, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flag, Flame, List, Lock, Minus, Play, Repeat, SkipForward, Star, Target, Trophy } from "lucide-react";
 import type { MapDay, RoadMapData, TodayView } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { loadRoadMapUnitAction } from "@/components/road/actions";
 import { DayCard, tierClass, tierLabel, topicName, UnitPicker } from "./day-map-parts";

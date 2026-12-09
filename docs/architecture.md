@@ -33,7 +33,6 @@ apps/web/
       config/    routes (đường dẫn trang), hằng giao diện
       lib/       format, markdown, hàm tiện ích không nghiệp vụ
       auth/      phiên đăng nhập
-      i18n/      index.ts (t, Locale) · vi/<khu-vực>.ts · en/<khu-vực>.ts
 ```
 
 Bên trong mỗi slice chia **segment** theo mục đích:
@@ -55,9 +54,9 @@ Luật FSD (Steiger kiểm):
 - Tên file theo nghiệp vụ (`review-card.tsx`, `fetch-review-session.ts`), cấm `types.ts`, `utils.ts`, `helpers.ts`, `components/`.
 
 i18n:
-- `shared/i18n/vi/<khu-vực>.ts` và `shared/i18n/en/<khu-vực>.ts` là 2 file riêng; bản en khai báo `satisfies Messages<typeof vi>` → thiếu key là lỗi biên dịch.
+- Package riêng `packages/i18n` (`@exam-prep/i18n`, web và mobile cùng dùng): `src/vi/<khu-vực>.ts` và `src/en/<khu-vực>.ts`, mỗi file ≤ 200 dòng; `src/index.ts` có `t`, `Locale`, `MessageKey`, `validationMessages`; bản en khai báo `satisfies Messages<typeof vi>` → thiếu key là lỗi biên dịch.
 - Key có tiền tố khu vực: `vocabulary.review.title`.
-- Không chữ tiếng Việt ngoài `shared/i18n/vi/` (máy kiểm).
+- Không chữ tiếng Việt ngoài `packages/i18n/src/vi/` (máy kiểm).
 
 ## 3. packages/core — Clean Architecture
 
@@ -102,7 +101,7 @@ apps/api/src/
 | --- | --- |
 | Tầng + public API của web | Steiger (`apps/web/steiger.config.mjs`, `npm run lint:architecture -w apps/web`) |
 | Tầng Clean Architecture của core, ranh giới module | `eslint-plugin-boundaries` (`eslint.config.mjs` ở gốc) |
-| File ≤ 200 dòng · không chữ tiếng Việt ngoài `shared/i18n/vi` · không comment (nợ cũ ở `tools/baselines/`, chỉ giảm) | `tools/code-checks.mjs` |
+| File ≤ 200 dòng · không chữ tiếng Việt ngoài `packages/i18n/src/vi` · không comment (nợ cũ ở `tools/baselines/`, chỉ giảm) | `tools/code-checks.mjs` |
 | Không placeholder | `tools/check-no-placeholders.mjs` |
 
 Trong lúc chuyển: linter chỉ kiểm thư mục đã theo kiến trúc mới; thư mục cũ nằm trong danh sách chờ, chuyển xong thì gỡ khỏi danh sách.

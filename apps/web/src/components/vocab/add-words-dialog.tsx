@@ -8,7 +8,7 @@ import { DialogActions, EditDialog } from "@/components/ui/edit-dialog";
 import { Segmented } from "@/components/ui/segmented";
 import { s3Action } from "@/shared/api";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { Chip } from "./parts";
 import type { Collocation, LibraryWord, PreviewRow } from "./types";
 

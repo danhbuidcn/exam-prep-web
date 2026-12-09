@@ -1,3 +1,4 @@
+import { validationEn } from "./validation";
 import { authEn } from "./auth";
 import { commonEn } from "./common";
 import { dashboardEn } from "./dashboard";
@@ -43,6 +44,7 @@ import { writingTaskTypesEn } from "./writing-task-types";
 import { writingTestEn } from "./writing-test";
 
 export const en = {
+  ...validationEn,
   ...authEn,
   ...commonEn,
   ...dashboardEn,

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GUIDE_IMAGES, highlightParts, type GuideSection, type GuideSectionId, type GuideLocale } from "../model/guide-articles";
-import { t } from "@/shared/i18n";
+import { t } from "@exam-prep/i18n";
 
 export const GUIDE_ICONS: Record<GuideSectionId, LucideIcon> = {
   start: TargetIcon, today: HouseIcon, road: MapIcon, vocab: BookmarkIcon, grammar: SpellCheckIcon, dictation: HeadphonesIcon,

@@ -3,10 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  initialDraft, planFor, STEP_COUNT, stepIsValid, todayInTimezone, validationMessages,
-  type Draft,
-} from '@exam-prep/shared';
+import { initialDraft, planFor, STEP_COUNT, stepIsValid, todayInTimezone, type Draft } from '@exam-prep/shared';
+import { validationMessages } from '@exam-prep/i18n';
 
 import type { Me } from '@/features/auth/useGate';
 import { Button, Check, ErrorText, Field } from '@/features/auth/ui';

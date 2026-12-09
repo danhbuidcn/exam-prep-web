@@ -14,6 +14,7 @@
     "@base-ui/react": "^1.9.0",
     "@exam-prep/api": "*",
     "@exam-prep/core": "*",
+    "@exam-prep/i18n": "*",
     "@exam-prep/shared": "*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",

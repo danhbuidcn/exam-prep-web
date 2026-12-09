@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { TestSection } from "@exam-prep/shared";
 import { Button } from "@/components/ui/button";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 
 export function Narrator({ section, locale, once = false }: { section: TestSection; locale: Locale; once?: boolean }) {
   const [playing, setPlaying] = useState(false);

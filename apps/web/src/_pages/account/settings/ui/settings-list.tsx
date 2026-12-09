@@ -10,7 +10,7 @@ import { DatePicker, dmy } from "@/components/ui/date-picker";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { ListGroup, ListRow } from "@/components/ui/list-group";
 import { PickerDialog, type Option } from "@/components/ui/picker";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { isProgram, type Program } from "@/lib/nav";
 import type { SettingsDraft, SettingsField } from "../model/settings-validation";
 import {

@@ -6,7 +6,7 @@ import { SuggestionCard, type Suggestion } from "@/components/plan/suggestion-ca
 import { TodayTasksCard } from "@/components/plan/today-tasks";
 import { callApi, getProfile, getProgressSummary } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale, type Locale } from "@/shared/i18n";
+import { t, toLocale, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {

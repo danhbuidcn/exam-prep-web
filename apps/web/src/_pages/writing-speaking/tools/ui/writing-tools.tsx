@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import type { GradedPaste, SampleResult } from "@exam-prep/core";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { gradePastedAction, sampleAction, type GradeOutcome, type SampleOutcome } from "../api/writing-tools-actions";
 

@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Maximize2, Mic, Min
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { ModelBubble, Chip, UserBubble, speakText } from "./tutor-message";
 import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";

@@ -1,6 +1,6 @@
 import type { PronPathUnit, PronStepRef } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 
 export const PRON_HREF = "/ielts/pronunciation";
 export const SOUNDS_HREF = "/ielts/pronunciation/sounds";

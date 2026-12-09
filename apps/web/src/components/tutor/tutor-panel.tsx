@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { t } from "@/shared/i18n";
+import { t } from "@exam-prep/i18n";
 import { TutorChat, type TutorChatProps } from "./tutor-chat";
 
 const OPEN_KEY = "s6.tutor.panel";

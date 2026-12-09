@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export type IeltsTab = "tests" | "topic" | "type" | "history";

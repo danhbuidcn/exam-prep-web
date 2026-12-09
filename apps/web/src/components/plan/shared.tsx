@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { PlanItemView, PlanKind, SkillCode } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export const card = "rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]";

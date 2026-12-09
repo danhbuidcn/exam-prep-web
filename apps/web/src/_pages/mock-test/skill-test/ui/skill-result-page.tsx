@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Burst, Sprout } from "@/components/ui/sprout";
 import { getIeltsResult, getProfile } from "@/lib/api";
 import { clock, fill } from "@/lib/format";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 type Search = { attempt?: string; filter?: string; part?: string; timeup?: string; from?: string; node?: string };

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LockIcon } from "lucide-react";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { ListRow } from "@/components/ui/list-group";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { PasswordForm } from "./password-form";
 
 export function PasswordRow({ locale }: { locale: Locale }) {

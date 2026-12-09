@@ -3,7 +3,7 @@
 import { NavLink } from "./nav-link";
 import { usePathname } from "next/navigation";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { LinkPending } from "./link-pending";
 import { NavIcon } from "./nav-icon";

@@ -3,7 +3,7 @@
 import { Check, Flag, X } from "lucide-react";
 import type { AttemptAnswer, TestGroup, TestQuestion } from "@exam-prep/shared";
 import { gradeQuestion } from "@exam-prep/core/src/scoring";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = {

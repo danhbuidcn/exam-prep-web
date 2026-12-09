@@ -5,7 +5,7 @@ import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid } from "@/components/list/list-card";
 import { frameStateOf, listApiPath } from "@/components/list/server";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { P3Frames } from "./p3-frames";
 import { ScopeDialog } from "./scope-dialog";

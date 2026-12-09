@@ -6,7 +6,7 @@ import { SlidersHorizontal } from "lucide-react";
 import { Ring } from "@/components/plan/shared";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import type { GroupList, VocabOverview } from "./group-types";
 import { SrsSettingsDialog } from "./srs-settings-dialog";

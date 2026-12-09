@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flame, List, Lock, Minus, Repeat, Star, Target, Trophy, X } from "lucide-react";
 import type { RetryFocus, RoadStep, RoadView, StepRef } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { loadRoadUnitAction, skipDiagnosticAction } from "./actions";
 import { focusList, revealOnOpen, stepName, TIER_CLASS, tierName, unitFocus, type TierCode } from "./helpers";

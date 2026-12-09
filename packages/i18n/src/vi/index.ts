@@ -1,3 +1,4 @@
+import { validationVi } from "./validation";
 import { authVi } from "./auth";
 import { commonVi } from "./common";
 import { dashboardVi } from "./dashboard";
@@ -43,6 +44,7 @@ import { writingTaskTypesVi } from "./writing-task-types";
 import { writingTestVi } from "./writing-test";
 
 export const vi = {
+  ...validationVi,
   ...authVi,
   ...commonVi,
   ...dashboardVi,

@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { BellIcon, ChevronRightIcon, PaletteIcon, RotateCcwIcon, SparklesIcon, TargetIcon } from "lucide-react";
-import { validationMessages, todayInTimezone, type Profile } from "@exam-prep/shared";
+import { todayInTimezone, type Profile } from "@exam-prep/shared";
+import { validationMessages } from "@exam-prep/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -16,7 +17,7 @@ import { PageTitle, SectionCard, SettingRow } from "@/components/ui/section-card
 import { applyTheme } from "@/components/shell/theme-toggle";
 import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/shell/actions";
 import { cn } from "@/lib/utils";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { isProgram, type Program } from "@/lib/nav";
 import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "../model/settings-validation";
 import { saveSettings, setVoiceConsent } from "../api/settings-actions";

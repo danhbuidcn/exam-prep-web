@@ -4,7 +4,7 @@ import { ListRow, ListRows, ListTag } from "@/components/list/list-card";
 import { frameStateOf, levelOptions } from "@/components/list/server";
 import { TOPICS } from "@/shared/config";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { SaveButton } from "./parts";
 import type { Collocation, PhrasalVerb } from "./types";
 

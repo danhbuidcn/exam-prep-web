@@ -1,4 +1,5 @@
-import { makeSurveySchema, toAnswers, toOnboardingPayload, type Draft, type ValidationCode } from '@exam-prep/shared';
+import { makeSurveySchema, toAnswers, toOnboardingPayload, type Draft } from '@exam-prep/shared';
+import { type ValidationCode } from '@exam-prep/i18n';
 
 export type SubmitResult = { ok: true } | { ok: false; code?: ValidationCode };
 type Post = (path: string, body: unknown) => Promise<unknown>;

@@ -11,7 +11,7 @@ import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { LoadMoreFooter } from "@/components/list/load-more";
 import { Segmented } from "@/components/ui/segmented";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { OwnAudioForm, DeleteOwnButton } from "./own-audio-form";
 import { CEFR_LEVELS, mmss, plain, useLocalState } from "./shared";

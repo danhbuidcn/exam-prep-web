@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { StateCard, stateBtn } from "@/components/ui/state-card";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 
 export function NotFoundView({ locale, href }: { locale: Locale; href: string }) {
   return (

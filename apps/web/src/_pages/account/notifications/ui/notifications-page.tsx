@@ -1,6 +1,6 @@
 import { settle } from "@/components/plan/shared";
 import { getNotifications, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { NotificationsScreen } from "./notifications-screen";
 
 export async function NotificationsPage() {

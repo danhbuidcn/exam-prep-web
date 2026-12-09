@@ -6,7 +6,7 @@ import { Check, TriangleAlert } from "lucide-react";
 import { Burst, Sprout } from "@/components/ui/sprout";
 import type { Card } from "@exam-prep/core/src/study/grammar-cards";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { Inline } from "./lesson-markdown";
 import { btnGhost, btnPrimary, card, chip, chipTone } from "./shared";

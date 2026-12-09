@@ -2,7 +2,7 @@ import type { RoadMapData, TodayView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
 import { DayMap } from "./day-map";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 
 export async function RoadMapPage() {
   const [profile, map, today] = await Promise.all([

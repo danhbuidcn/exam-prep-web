@@ -4,7 +4,7 @@ import { heatLevel, STATS_RANGES, type SkillCode, type StatsRange, type StatsVie
 import { band, Bar, BlockError, card, chip, SKILL_TONE, settle } from "@/components/plan/shared";
 import { callApi, getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale, type Locale } from "@/shared/i18n";
+import { t, toLocale, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 const SKILLS: SkillCode[] = ["r", "l", "w", "s"];
 const HEAT = ["bg-muted", "bg-primary/30", "bg-primary/60", "bg-primary"];

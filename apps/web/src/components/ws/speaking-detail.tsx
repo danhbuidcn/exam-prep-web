@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 import { toast } from "sonner";
 import { s4Action } from "@/shared/api";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { band, Distribution, SaveChip } from "./result-parts";
 import type { SpeakingResultView } from "./types";

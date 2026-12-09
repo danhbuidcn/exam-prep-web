@@ -1,4 +1,5 @@
-import { makeProfileUpdateSchema, validationMessages, type ProfileUpdate, type ValidationCode } from '@exam-prep/shared';
+import { makeProfileUpdateSchema, type ProfileUpdate } from '@exam-prep/shared';
+import { validationMessages, type ValidationCode } from '@exam-prep/i18n';
 
 export type SettingsField = keyof ProfileUpdate;
 

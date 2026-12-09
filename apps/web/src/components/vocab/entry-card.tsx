@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import type { GroupWord } from "./group-types";
 import { ColoredWord, KeywordText, partsSpell } from "./mark";

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BookOpen, ChevronRight, ClipboardPaste, Mic, PenLine, Sparkles, Volume2, Zap, type LucideIcon } from "lucide-react";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { BandCalculators } from "./band-calculators";
 

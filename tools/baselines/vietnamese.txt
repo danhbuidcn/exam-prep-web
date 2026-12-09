@@ -20,7 +20,6 @@
 19	packages/core/src/s6/lessons/content-speaking-part2.ts
 18	apps/web/scripts/e2e-structure.mjs
 11	apps/web/scripts/e2e-roots-tutor.mjs
-9	packages/shared/src/messages.ts
 7	apps/web/scripts/shots-dashboard.mjs
 6	apps/web/scripts/e2e-grammar-topics.mjs
 3	apps/web/scripts/perf-buttons.mjs
@@ -28,10 +27,10 @@
 2	apps/web/src/_pages/mock-test/library/ui/mock-tests-page.tsx
 2	packages/core/src/study/grammar-cards.ts
 1	apps/web/src/components/shadowing/shared.ts
-1	apps/web/src/shared/i18n/en/grammar.ts
-1	apps/web/src/shared/i18n/en/settings.ts
 1	apps/web/app/privacy/page.tsx
 1	apps/web/app/terms/page.tsx
 1	apps/web/scripts/e2e-open-practice.mjs
 1	packages/core/src/s6/samples/search.ts
 1	packages/shared/src/list.ts
+1	packages/i18n/src/en/grammar.ts
+1	packages/i18n/src/en/settings.ts

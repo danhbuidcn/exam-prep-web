@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { makeSurveySchema, todayInTimezone, toOnboardingPayload, type ValidationCode } from "@exam-prep/shared";
+import { makeSurveySchema, todayInTimezone, toOnboardingPayload } from "@exam-prep/shared";
+import { type ValidationCode } from "@exam-prep/i18n";
 import { saveOnboarding } from "@/lib/api";
 
 export type OnboardingResult = { code?: ValidationCode; failed?: boolean };

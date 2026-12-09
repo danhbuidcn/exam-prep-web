@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import type { RootDetail } from "./group-types";
 import { ColoredWord, type Part } from "./mark";

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProfile, startIeltsAttempt } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { roadNodeOf } from "@/components/road/road-node";
 import { CachedTaker } from "@/features/test-taker";
 

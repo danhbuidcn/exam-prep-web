@@ -4,7 +4,7 @@ import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { frameStateOf, listApiPath, type SearchParams } from "@/components/list/server";
 import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { band } from "./result-parts";
 import type { FeedbackList, WsMistakes } from "./types";

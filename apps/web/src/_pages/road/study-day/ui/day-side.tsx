@@ -2,7 +2,7 @@ import { Check, Flame } from "lucide-react";
 import { ROAD_TIER_RANGES, type RoadTodayPlan } from "@exam-prep/core";
 import { card } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const DOT: Record<string, string> = { done: "bg-success border-success", now: "border-[3px] border-primary bg-card", later: "bg-muted border-input", skipped: "bg-muted border-input opacity-40" };

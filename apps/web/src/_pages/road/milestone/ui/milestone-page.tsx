@@ -4,7 +4,7 @@ import type { MilestoneView } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
 import { MilestoneScreen } from "./milestone-screen";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 
 export async function MilestonePage({ params }: { params: Promise<{ m: string }> }) {
   const { m } = await params;

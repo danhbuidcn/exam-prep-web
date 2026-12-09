@@ -1,7 +1,7 @@
 "use client";
 
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { dmy } from "./pace-card";
 

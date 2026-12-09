@@ -14,7 +14,7 @@ import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/componen
 import { TakeHeader } from "@/components/take/take-header";
 import { TAKE_COLUMN, TAKE_STAGE } from "@/components/take/stage";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { answerPronAction, finishPronAction, sayPronAction, startPronAction } from "./actions";
 import { nextName, PRON_HREF, stepFull, stepName } from "./helpers";

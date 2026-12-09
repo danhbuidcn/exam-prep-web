@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Award, Flame, Loader2, Trophy } from "lucide-react";
 import type { RoadDoneResult } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { markRoadDoneAction } from "./actions";
 import { stepName } from "./helpers";

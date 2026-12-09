@@ -9,7 +9,7 @@ import { signOut } from "@/features/auth";
 import { clearContentCache } from "@/lib/content-cache";
 import { fill } from "@/lib/format";
 import { isMenuItemActive, menuFor, type Program } from "@/lib/nav";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { UnreadBadge, useNotificationRead } from "./notifications";

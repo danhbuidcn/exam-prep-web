@@ -9,7 +9,7 @@ import type { PaceChoices } from "@exam-prep/core";
 import { PaceOptions } from "@/components/road/pace-options";
 import { btnPrimary } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { savePaceAction } from "../api/pace-actions";
 

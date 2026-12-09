@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { lessonByCode, nextLesson } from "@exam-prep/core/src/s6/lessons/catalog";
 import { LessonScreen } from "@/components/lessons/lesson-screen";
 import { getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 
 const PRACTICE = { w2: "/ielts/mock-tests?skill=writing", a1: "/ielts/mock-tests?skill=writing", g1: "/ielts/mock-tests?skill=writing", speaking: "/ielts/mock-tests?skill=speaking", reading: "/ielts/mock-tests", listening: "/ielts/mock-tests?skill=listening" } as const;
 

@@ -9,7 +9,7 @@ import { s4Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { clock, fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { ROAD_HREF, withRoadNode } from "@/components/road/road-node";
 import { ChartView } from "./chart";

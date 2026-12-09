@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Sample } from "@exam-prep/core/src/s6/samples/types";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const TYPE_KEY = { t2: "s6.samples.typeT2", a1: "s6.samples.typeA1", g1: "s6.samples.typeG1" } as const;

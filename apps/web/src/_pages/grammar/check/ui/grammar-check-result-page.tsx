@@ -6,7 +6,7 @@ import { roadNodeOf } from "@/components/road/road-node";
 import { BackLink, PageHead, btnOutline, btnPrimary, card, type CheckResult } from "@/components/grammar/shared";
 import { getLocale, getOr404 } from "@/components/grammar/server";
 import { fill } from "@/lib/format";
-import { t } from "@/shared/i18n";
+import { t } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const dotClass = (d: boolean | null) => (d === true ? "bg-success" : d === false ? "bg-warning" : "bg-muted-foreground/30");

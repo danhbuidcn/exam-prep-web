@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { s3Action } from "@/shared/api";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { Chip, FilterChips, ProgressBar3 } from "./parts";
 import type { Deck } from "./types";
 

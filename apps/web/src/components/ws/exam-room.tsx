@@ -8,7 +8,7 @@ import { s4Action, s4Upload } from "@/shared/api";
 import { RoadFinish } from "@/components/road/road-finish";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { levelBars, useRecorder, type Recording } from "./use-recorder";
 import { WsHeader, card, outlineBtn, primaryBtn } from "./ws-header";

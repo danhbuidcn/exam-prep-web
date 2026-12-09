@@ -26,13 +26,13 @@
 267	apps/web/src/components/ui/dropdown-menu.tsx
 257	apps/web/src/_pages/road/milestone/ui/milestone-screen.tsx
 257	apps/web/src/components/ws/result-parts.tsx
-245	apps/web/src/_pages/account/settings/ui/settings-form.tsx
+246	apps/web/src/_pages/account/settings/ui/settings-form.tsx
 243	apps/web/src/components/vocab/my-words.tsx
 241	apps/web/src/components/lessons/exercise-block.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/components/shadowing/library.tsx
 233	apps/web/src/_pages/account/settings/ui/settings-list.tsx
-231	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
+232	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
 227	apps/web/src/components/ws/rewrite-cards.tsx
 226	apps/web/src/_pages/mock-test/diagnostic-run/ui/diagnostic-runner.tsx
 226	apps/web/src/_pages/mock-test/library/ui/mock-tests-page.tsx

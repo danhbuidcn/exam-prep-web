@@ -14,7 +14,7 @@ import { useStepNav } from "@/components/take/use-step-nav";
 import { Button } from "@/components/ui/button";
 import { EditDialog } from "@/components/ui/edit-dialog";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { EntryCard } from "./entry-card";
 import { GroupDiagram, groupMeta } from "./group-diagram";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AudioLines, Award, BookOpen, Check, Flag, Flame, Headphones, Languages, Layers, Mic, PenLine, Repeat, Search, SpellCheck, Star, Target, Trophy, X, type LucideIcon } from "lucide-react";
 import type { RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { itemDetail, itemTitle, stepName, TIER_CLASS, tierName, type TierCode } from "./helpers";
 

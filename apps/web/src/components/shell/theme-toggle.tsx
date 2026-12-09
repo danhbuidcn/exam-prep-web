@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { setThemeAction } from "./actions";
 
 type Theme = "system" | "light" | "dark";

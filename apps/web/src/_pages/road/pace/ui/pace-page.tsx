@@ -1,7 +1,7 @@
 import type { PaceChoices } from "@exam-prep/core";
 import { BlockError, settle } from "@/components/plan/shared";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { PaceForm } from "./pace-form";
 
 export async function PacePage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {

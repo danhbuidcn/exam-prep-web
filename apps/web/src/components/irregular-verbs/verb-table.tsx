@@ -3,7 +3,7 @@
 import { Check, Volume2 } from "lucide-react";
 import type { IrregularVerb, VerbPattern } from "@exam-prep/core/src/study/irregular-verbs";
 import { say } from "@/components/vocab/parts";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const card = "rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]";

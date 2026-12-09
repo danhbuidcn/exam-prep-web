@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpenIcon, ChevronRightIcon, LockIcon, MailIcon } from "lucide-react";
 import { requireUser } from "@/lib/db/session";
 import { getProfile } from "@/lib/api";
-import { t, toLocale } from "@/shared/i18n";
+import { t, toLocale } from "@exam-prep/i18n";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ListGroup, ListRow } from "@/components/ui/list-group";

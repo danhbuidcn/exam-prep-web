@@ -6,7 +6,7 @@ import { Eye, EyeOff, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { t, type Locale, type MessageKey } from "@/shared/i18n";
+import { t, type Locale, type MessageKey } from "@exam-prep/i18n";
 import { signInWithGoogle, type AuthResult } from "@/features/auth";
 
 export function AuthForm({

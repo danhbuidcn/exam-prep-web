@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/edit-dialog";
 import { clearContentCache } from "@/lib/content-cache";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { deleteAccountAction } from "../api/account-actions";
 
 export function DeleteAccount({ locale }: { locale: Locale }) {

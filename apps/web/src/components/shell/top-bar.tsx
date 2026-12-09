@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { ShellStatusRow, type ShellStatus } from "./shell-status";
 
 export function TopBar({ status, program, locale }: { status: ShellStatus; program: string; locale: Locale }) {

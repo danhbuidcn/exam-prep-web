@@ -5,13 +5,13 @@ import { fileURLToPath } from "node:url";
 import { findCommentRanges } from "./lib/comments.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE_ROOTS = ["apps/web/src", "apps/web/app", "apps/web/scripts", "apps/api/src", "packages/core/src", "packages/shared/src"];
+const SOURCE_ROOTS = ["apps/web/src", "apps/web/app", "apps/web/scripts", "apps/api/src", "packages/core/src", "packages/shared/src", "packages/i18n/src"];
 const SKIPPED_FOLDERS = new Set(["node_modules", ".next", "dist"]);
 const GENERATED_FILES = new Set(["packages/shared/src/db-types.ts"]);
 const BASELINE_FOLDER = join(ROOT, "tools/baselines");
 const MAX_LINES = 200;
 const VIETNAMESE_LETTER = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹĂÂĐÊÔƠƯ]/;
-const VIETNAMESE_ALLOWED = ["apps/web/src/shared/i18n/vi/"];
+const VIETNAMESE_ALLOWED = ["packages/i18n/src/vi/"];
 
 const isTestFile = (file) => /\.(test|spec)\.[tj]sx?$/.test(file);
 
@@ -41,7 +41,7 @@ const RULES = {
     },
   },
   vietnamese: {
-    describe: "lines with Vietnamese text outside shared/i18n/vi",
+    describe: "lines with Vietnamese text outside packages/i18n/src/vi",
     measure: (text, file) =>
       VIETNAMESE_ALLOWED.some((prefix) => file.startsWith(prefix)) || isTestFile(file)
         ? 0

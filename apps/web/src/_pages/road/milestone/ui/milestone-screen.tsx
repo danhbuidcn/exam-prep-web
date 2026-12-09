@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Lock, Repeat, Star, Target, Trophy, X } from "lucide-react";
 import type { MilestoneView, SkillCode } from "@exam-prep/core";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { runMilestoneCheckAction } from "@/components/road/actions";
 import { focusList, tierName, type TierCode } from "@/components/road/helpers";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export function P3Frames({ items, locale }: { items: { key: string; href: string | null }[]; locale: Locale }) {

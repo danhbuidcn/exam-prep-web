@@ -6,7 +6,7 @@ import { Award, Bell, CalendarDays, Flame, Languages, Trophy, type LucideIcon } 
 import type { NotificationItem, NotificationKind } from "@exam-prep/core";
 import { markNotificationsReadAction } from "@/shared/api";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const STORE = "notif-read";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import type { OverviewWithAi } from "./group-types";
 
 export function ReviewTab({ overview, locale }: { overview: OverviewWithAi; locale: Locale }) {

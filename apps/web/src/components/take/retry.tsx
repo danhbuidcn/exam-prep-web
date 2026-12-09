@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Eye, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 
 export type RetryState = "none" | "wrong" | "again" | "late" | "shown";
 export const RETRY_STATES: RetryState[] = ["none", "wrong", "again", "late", "shown"];

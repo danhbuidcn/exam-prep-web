@@ -1,7 +1,7 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { callApi, getProfile } from "@/lib/api";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import type { Lang, Lesson, Mistake } from "./shared";
 
 export async function getOr404<T>(path: string): Promise<T> {

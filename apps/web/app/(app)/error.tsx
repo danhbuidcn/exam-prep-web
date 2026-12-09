@@ -1,7 +1,7 @@
 "use client";
 
 import { StateCard, stateBtn } from "@/components/ui/state-card";
-import { t } from "@/shared/i18n";
+import { t } from "@exam-prep/i18n";
 
 export default function AppError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (

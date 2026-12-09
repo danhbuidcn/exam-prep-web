@@ -3,7 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Flame, Play, Star, Trophy } from "luc
 import type { RoadDays, TodayView } from "@exam-prep/core";
 import { Ring, btnOutline, btnPrimary, card, chip } from "@/components/plan/shared";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { DaySide } from "./day-side";
 import { DayUpcoming } from "./day-upcoming";

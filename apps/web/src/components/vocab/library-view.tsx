@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { s3Action } from "@/shared/api";
 import { TOPICS } from "@/shared/config";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { ListFrame, type ListFilterDef } from "@/components/list/list-frame";
 import { ListGrid } from "@/components/list/list-card";
 import { LoadMoreFooter, useLoadMore } from "@/components/list/load-more";

@@ -9,7 +9,7 @@ import { SpeakButton } from "@/components/samples/speak-button";
 import { ChartView } from "@/components/ws/chart";
 import { getProfile } from "@/lib/api";
 import { fill } from "@/lib/format";
-import { t, toLocale, type Locale } from "@/shared/i18n";
+import { t, toLocale, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 const card = "rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-5";

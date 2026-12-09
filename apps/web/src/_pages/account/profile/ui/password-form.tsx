@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { changePassword } from "@/features/auth";
 
 export function PasswordForm({ locale, id, hideSubmit, onSaved }: { locale: Locale; id?: string; hideSubmit?: boolean; onSaved?: () => void }) {

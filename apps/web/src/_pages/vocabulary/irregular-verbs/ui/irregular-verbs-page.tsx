@@ -1,6 +1,6 @@
 import { getProfile } from "@/lib/api";
 import { requireUser } from "@/lib/db/session";
-import { toLocale } from "@/shared/i18n";
+import { toLocale } from "@exam-prep/i18n";
 import { VerbsPage } from "@/components/irregular-verbs/verbs-page";
 
 export async function IrregularVerbsPage() {

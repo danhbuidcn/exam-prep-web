@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { s3Action } from "@/shared/api";
 import { storedRate } from "@/components/take/audio";
 import { fill } from "@/lib/format";
-import { t, type Locale } from "@/shared/i18n";
+import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import type { LibraryItem, WordKind } from "./types";
 
