@@ -7,7 +7,7 @@
 455	apps/web/src/components/dictation/runner.tsx
 413	apps/web/src/lib/guide-content.ts
 409	apps/web/src/app/(take)/ielts/[skill]/[id]/taker.tsx
-400	apps/web/src/app/(app)/ielts/stats/page.tsx
+400	apps/web/app/(app)/ielts/stats/page.tsx
 388	apps/web/src/components/pronunciation/items.tsx
 378	apps/web/src/components/ws/speaking-screen.tsx
 363	apps/web/scripts/e2e-s3.mjs
@@ -34,8 +34,8 @@
 233	apps/web/src/app/(app)/settings/settings-list.tsx
 231	apps/web/src/app/onboarding/wizard.tsx
 227	apps/web/src/components/ws/rewrite-cards.tsx
-226	apps/web/src/app/(app)/ielts/mock-tests/page.tsx
 226	apps/web/src/app/(take)/ielts/diagnostic/run/runner.tsx
+226	apps/web/app/(app)/ielts/mock-tests/page.tsx
 224	apps/web/src/components/vocab/parts.tsx
 224	apps/web/src/components/ws/impromptu.tsx
 222	apps/web/src/components/lessons/lesson-screen.tsx

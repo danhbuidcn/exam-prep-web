@@ -10,7 +10,7 @@ if (!tsconfig || !planFile) {
 }
 
 const REPO_ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../..");
-const PACKAGE_ROOTS = { "@exam-prep/core": "packages/core", "@exam-prep/shared": "packages/shared" };
+const PACKAGE_ROOTS = { "@exam-prep/core": "packages/core", "@exam-prep/shared": "packages/shared", "@": "apps/web/src" };
 const MOCK_CALLS = new Set(["vi.mock", "vi.doMock", "vi.importActual", "vi.unmock"]);
 const stripExtension = (path) => path.replace(/\.(tsx?|mjs|js)$/, "").replace(/\/index$/, "");
 

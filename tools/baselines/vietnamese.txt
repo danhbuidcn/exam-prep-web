@@ -24,14 +24,14 @@
 7	apps/web/scripts/shots-dashboard.mjs
 6	apps/web/scripts/e2e-grammar-topics.mjs
 3	apps/web/scripts/perf-buttons.mjs
-2	apps/web/src/app/(app)/ielts/mock-tests/page.tsx
 2	apps/web/src/components/legal-page.tsx
+2	apps/web/app/(app)/ielts/mock-tests/page.tsx
 2	packages/core/src/study/grammar-cards.ts
-1	apps/web/src/app/privacy/page.tsx
-1	apps/web/src/app/terms/page.tsx
 1	apps/web/src/components/shadowing/shared.ts
 1	apps/web/src/shared/i18n/en/grammar.ts
 1	apps/web/src/shared/i18n/en/settings.ts
+1	apps/web/app/privacy/page.tsx
+1	apps/web/app/terms/page.tsx
 1	apps/web/scripts/e2e-open-practice.mjs
 1	packages/core/src/s6/samples/search.ts
 1	packages/shared/src/list.ts
