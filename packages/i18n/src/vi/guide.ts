@@ -29,5 +29,5 @@ export const guideVi = {
   guideInArticles: "Trong các bài",
   guideInFaq: "Trong câu hỏi hay gặp",
   guideNotFound: "Không tìm thấy kết quả",
-  guideNotFoundHint: "Thử từ khác ngắn hơn, ví dụ \"từ vựng\" hay \"mật khẩu\".",
+  guideNotFoundHint: 'Thử từ khác ngắn hơn, ví dụ "từ vựng" hay "mật khẩu".',
 };

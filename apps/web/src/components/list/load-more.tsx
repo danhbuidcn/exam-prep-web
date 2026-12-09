@@ -29,13 +29,29 @@ export function useLoadMore<T>(initial: readonly T[], fetchMore: (offset: number
 }
 
 export function LoadMoreFooter({
-  shown, total, batch, pending, failed, onMore, locale,
-}: { shown: number; total: number; batch: number; pending: boolean; failed: boolean; onMore: () => void; locale: Locale }) {
+  shown,
+  total,
+  batch,
+  pending,
+  failed,
+  onMore,
+  locale,
+}: {
+  shown: number;
+  total: number;
+  batch: number;
+  pending: boolean;
+  failed: boolean;
+  onMore: () => void;
+  locale: Locale;
+}) {
   if (total <= batch) return null;
   const left = total - shown;
   return (
     <div className="flex flex-col items-center gap-2" data-testid="list-more">
-      <span className="text-sm text-muted-foreground">{fill(t(locale, "list.shown"), { a: shown.toLocaleString(locale), b: total.toLocaleString(locale) })}</span>
+      <span className="text-sm text-muted-foreground">
+        {fill(t(locale, "list.shown"), { a: shown.toLocaleString(locale), b: total.toLocaleString(locale) })}
+      </span>
       {left > 0 && (
         <button
           type="button"
@@ -47,7 +63,11 @@ export function LoadMoreFooter({
           {failed ? t(locale, "list.retry") : fill(t(locale, "list.more"), { n: Math.min(batch, left) })}
         </button>
       )}
-      {failed && <span role="alert" className="text-sm text-destructive">{t(locale, "list.moreError")}</span>}
+      {failed && (
+        <span role="alert" className="text-sm text-destructive">
+          {t(locale, "list.moreError")}
+        </span>
+      )}
     </div>
   );
 }

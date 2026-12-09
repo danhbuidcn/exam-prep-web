@@ -30,19 +30,27 @@ export async function grammarOverview(ctx: UserContext, raw: Record<string, stri
   const currentTierId = nextTopic?.tier_id ?? c.tiers.find((t) => t.code === "a1a2")?.id;
 
   const tiers = c.tiers.map((tier) => {
-    const topics = c.topics.filter((t) => t.tier_id === tier.id).map((topic) => {
-      const own = lessons.filter((l) => l.topic_id === topic.id);
-      return {
-        ...topic,
-        lessons: own.length,
-        done: own.filter((l) => done(l.id)).length,
-        mastered: own.length > 0 && own.every((l) => checked.get(l.id) === true),
-      };
-    });
-    const sets = c.lessons.filter((l) => l.kind === "set" && l.tier_id === tier.id).map((s) => ({
-      id: s.id, slug: s.slug, name_en: s.name_en, name_vi: s.name_vi, questions: practiceOf(c, s.id).length,
-      done: done(s.id),
-    }));
+    const topics = c.topics
+      .filter((t) => t.tier_id === tier.id)
+      .map((topic) => {
+        const own = lessons.filter((l) => l.topic_id === topic.id);
+        return {
+          ...topic,
+          lessons: own.length,
+          done: own.filter((l) => done(l.id)).length,
+          mastered: own.length > 0 && own.every((l) => checked.get(l.id) === true),
+        };
+      });
+    const sets = c.lessons
+      .filter((l) => l.kind === "set" && l.tier_id === tier.id)
+      .map((s) => ({
+        id: s.id,
+        slug: s.slug,
+        name_en: s.name_en,
+        name_vi: s.name_vi,
+        questions: practiceOf(c, s.id).length,
+        done: done(s.id),
+      }));
     return { ...tier, topics, sets, current: tier.id === currentTierId };
   });
   const list = listOf(
@@ -56,9 +64,20 @@ export async function grammarOverview(ctx: UserContext, raw: Record<string, stri
     totalLessons: lessons.length,
     doneLessons: lessons.filter((l) => done(l.id)).length,
     mistakes: mistakes.length,
-    next: nextLesson && nextTopic
-      ? { kind: "lesson" as const, topicSlug: nextTopic.slug, topicEn: nextTopic.name_en, topicVi: nextTopic.name_vi, lessonSlug: nextLesson.slug, lessonEn: nextLesson.name_en, lessonVi: nextLesson.name_vi, at: progress.get(nextLesson.id)?.current_index ?? 0, questions: practiceOf(c, nextLesson.id).length }
-      : next,
+    next:
+      nextLesson && nextTopic
+        ? {
+            kind: "lesson" as const,
+            topicSlug: nextTopic.slug,
+            topicEn: nextTopic.name_en,
+            topicVi: nextTopic.name_vi,
+            lessonSlug: nextLesson.slug,
+            lessonEn: nextLesson.name_en,
+            lessonVi: nextLesson.name_vi,
+            at: progress.get(nextLesson.id)?.current_index ?? 0,
+            questions: practiceOf(c, nextLesson.id).length,
+          }
+        : next,
     tiers,
   };
 }
@@ -74,7 +93,10 @@ export async function nextGrammarLesson(ctx: UserContext): Promise<{ topicSlug: 
   return lesson && topic ? { topicSlug: topic.slug, lessonSlug: lesson.slug } : null;
 }
 
-export async function nextGrammarLessonIn(ctx: UserContext, topicSlugs: readonly string[]): Promise<{ topicSlug: string; lessonSlug: string } | null> {
+export async function nextGrammarLessonIn(
+  ctx: UserContext,
+  topicSlugs: readonly string[],
+): Promise<{ topicSlug: string; lessonSlug: string } | null> {
   const c = await grammarCatalog();
   const lessons = orderedLessons(c);
   const progress = await myProgress(ctx);

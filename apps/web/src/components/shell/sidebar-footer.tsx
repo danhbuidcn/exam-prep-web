@@ -26,10 +26,7 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
       href={href}
       aria-label={ariaLabel}
       aria-current={pathname.startsWith(href) ? "page" : undefined}
-      className={cn(
-        ME_ROW,
-        pathname.startsWith(href) ? "bg-primary/10 font-medium text-primary-text" : "text-foreground hover:bg-muted",
-      )}
+      className={cn(ME_ROW, pathname.startsWith(href) ? "bg-primary/10 font-medium text-primary-text" : "text-foreground hover:bg-muted")}
     >
       {inner ?? (
         <>
@@ -57,7 +54,11 @@ export function AccountMenuLinks({ locale, unread }: { locale: Locale; unread: n
         type="button"
         disabled={leaving}
         aria-busy={leaving}
-        onClick={() => { setLeaving(true); clearContentCache(); void signOut(); }}
+        onClick={() => {
+          setLeaving(true);
+          clearContentCache();
+          void signOut();
+        }}
         className={cn(ME_ROW, "w-full text-left font-semibold text-destructive disabled:opacity-60")}
       >
         <LogOut className={cn("size-5", leaving && "animate-pulse")} aria-hidden /> {t(locale, "signOut")}
@@ -118,7 +119,12 @@ export function SidebarFooter({
           <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
         </Link>
       ) : (
-        <button type="button" aria-pressed={panel.open} onClick={() => panel.setOpen(!panel.open)} className={cn(tutorRow, panel.open ? tutorOn : tutorOff)}>
+        <button
+          type="button"
+          aria-pressed={panel.open}
+          onClick={() => panel.setOpen(!panel.open)}
+          className={cn(tutorRow, panel.open ? tutorOn : tutorOff)}
+        >
           <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
         </button>
       )}

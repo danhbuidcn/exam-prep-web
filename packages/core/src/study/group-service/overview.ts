@@ -9,9 +9,13 @@ import type { VocabOverview } from "./types";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export async function vocabOverview(ctx: UserContext, timezone: string, now = new Date()): Promise<VocabOverview> {
-  const cards = await pageAll<{ user_word_id: string; direction: "recognition" | "production"; due: string; state: string; scheduled_days: number }>((a, b) =>
-    ctx.db.from("srs_cards").select("user_word_id, direction, due, state, scheduled_days").order("id").range(a, b) as never,
-  );
+  const cards = await pageAll<{
+    user_word_id: string;
+    direction: "recognition" | "production";
+    due: string;
+    state: string;
+    scheduled_days: number;
+  }>((a, b) => ctx.db.from("srs_cards").select("user_word_id, direction, due, state, scheduled_days").order("id").range(a, b) as never);
   const dayOf = (iso: string) => localDay(new Date(iso), timezone);
   const today = localDay(now, timezone);
   const dayIndex = (iso: string) => Math.max(0, Math.round(dayNumber(dayOf(iso)) - dayNumber(today)));
@@ -24,11 +28,17 @@ export async function vocabOverview(ctx: UserContext, timezone: string, now = ne
   const byWord = new Map<string, typeof cards>();
   for (const c of cards) byWord.set(c.user_word_id, [...(byWord.get(c.user_word_id) ?? []), c]);
   const total = check<{ id: string }[]>(await ctx.db.from("user_words").select("id").limit(5000)).length;
-  const status = [...byWord.values()].map((cs) => masteryOf(cs.map((c) => ({ state: c.state, scheduled_days: c.scheduled_days, due: c.due }))));
+  const status = [...byWord.values()].map((cs) =>
+    masteryOf(cs.map((c) => ({ state: c.state, scheduled_days: c.scheduled_days, due: c.due }))),
+  );
   const [rows, progress, logs] = await Promise.all([
     readGroupRows(),
     ctx.db.from("user_group_progress").select("group_slug, completed_at").eq("program", "ielts").limit(1000),
-    ctx.db.from("review_logs").select("reviewed_at").gte("reviewed_at", new Date(now.getTime() - 2 * DAY_MS).toISOString()).limit(1000),
+    ctx.db
+      .from("review_logs")
+      .select("reviewed_at")
+      .gte("reviewed_at", new Date(now.getTime() - 2 * DAY_MS).toISOString())
+      .limit(1000),
   ]);
   const progressRows = check<{ group_slug: string; completed_at: string }[]>(progress);
   return {

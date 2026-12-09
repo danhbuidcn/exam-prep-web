@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import type { ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AppHeader } from '@/features/shell/AppHeader';
+import { AppHeader } from "@/features/shell/AppHeader";
 
 export function AppScreen({ title, back, children }: { title: string; back?: boolean; children: ReactNode }) {
   return (
-    <SafeAreaView style={s.screen} edges={['top']}>
+    <SafeAreaView style={s.screen} edges={["top"]}>
       <AppHeader title={title} back={back} />
       <View style={s.body}>{children}</View>
     </SafeAreaView>
@@ -14,6 +14,6 @@ export function AppScreen({ title, back, children }: { title: string; back?: boo
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#f8fafc' },
+  screen: { flex: 1, backgroundColor: "#f8fafc" },
   body: { flex: 1 },
 });

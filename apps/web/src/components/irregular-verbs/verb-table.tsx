@@ -19,11 +19,23 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
             <span className="text-sm text-muted-foreground">{t(locale, `iv.patternHint.${pattern}`)}</span>
             <span className="ml-auto text-xs tabular-nums text-muted-foreground">{verbs.length}</span>
           </header>
-          <div role="table" aria-label={t(locale, `iv.pattern.${pattern}`)} className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] text-sm md:grid-cols-[repeat(3,minmax(0,1fr))_auto_minmax(0,1.6fr)]">
+          <div
+            role="table"
+            aria-label={t(locale, `iv.pattern.${pattern}`)}
+            className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] text-sm md:grid-cols-[repeat(3,minmax(0,1fr))_auto_minmax(0,1.6fr)]"
+          >
             <div role="row" className="contents text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {["V1", "V2", "V3"].map((h) => <span key={h} role="columnheader" className="px-3 py-1.5">{h}</span>)}
-              <span role="columnheader" className="w-11"><span className="sr-only">{t(locale, "iv.listen")}</span></span>
-              <span role="columnheader" className="hidden px-3 py-1.5 md:block">{t(locale, "iv.meaning")}</span>
+              {["V1", "V2", "V3"].map((h) => (
+                <span key={h} role="columnheader" className="px-3 py-1.5">
+                  {h}
+                </span>
+              ))}
+              <span role="columnheader" className="w-11">
+                <span className="sr-only">{t(locale, "iv.listen")}</span>
+              </span>
+              <span role="columnheader" className="hidden px-3 py-1.5 md:block">
+                {t(locale, "iv.meaning")}
+              </span>
             </div>
             {verbs.map((v) => {
               const [a, b, c] = forms(v);
@@ -33,14 +45,25 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
                     {known.has(v.base) && <Check className="size-4 shrink-0 text-success" aria-label={t(locale, "iv.known")} />}
                     {a}
                   </span>
-                  <span role="cell" className="border-t px-3 pt-2.5 md:py-2.5">{b}</span>
-                  <span role="cell" className="border-t px-3 pt-2.5 md:py-2.5">{c}</span>
+                  <span role="cell" className="border-t px-3 pt-2.5 md:py-2.5">
+                    {b}
+                  </span>
+                  <span role="cell" className="border-t px-3 pt-2.5 md:py-2.5">
+                    {c}
+                  </span>
                   <span role="cell" className="flex items-center border-t pt-1 md:py-1">
-                    <button type="button" onClick={() => say(`${a}, ${b}, ${c}`, "en-GB")} aria-label={`${t(locale, "iv.listen")} ${v.base}`} className="flex size-9 items-center justify-center rounded-full text-primary-text hover:bg-muted">
+                    <button
+                      type="button"
+                      onClick={() => say(`${a}, ${b}, ${c}`, "en-GB")}
+                      aria-label={`${t(locale, "iv.listen")} ${v.base}`}
+                      className="flex size-9 items-center justify-center rounded-full text-primary-text hover:bg-muted"
+                    >
                       <Volume2 className="size-4" aria-hidden />
                     </button>
                   </span>
-                  <span role="cell" className="col-span-4 px-3 pb-2.5 text-muted-foreground md:col-span-1 md:border-t md:py-2.5">{v.vi}</span>
+                  <span role="cell" className="col-span-4 px-3 pb-2.5 text-muted-foreground md:col-span-1 md:border-t md:py-2.5">
+                    {v.vi}
+                  </span>
                 </div>
               );
             })}

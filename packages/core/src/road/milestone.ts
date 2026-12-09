@@ -17,7 +17,16 @@ export function milestoneStep(m: number): StepDef {
     index: STEPS_PER_UNIT + 1,
     no: 1000 + m,
     type: "milestone",
-    items: [{ key: milestoneItemKey(m), kind: "milestone_check", planned: "milestone_check", skill: null, minutes: MILESTONE_MINUTES, questionType: null }],
+    items: [
+      {
+        key: milestoneItemKey(m),
+        kind: "milestone_check",
+        planned: "milestone_check",
+        skill: null,
+        minutes: MILESTONE_MINUTES,
+        questionType: null,
+      },
+    ],
     segment: String(unit),
     retryOf: null,
     milestone: m,
@@ -25,9 +34,24 @@ export function milestoneStep(m: number): StepDef {
 }
 
 const SKILL_PRACTICE: Record<SkillCode, (m: number) => readonly ItemTemplate[]> = {
-  l: (m) => (m === 1 ? [["listening_graded", 25], ["dictation", 15]] : [["listening", 30], ["dictation", 15]]),
+  l: (m) =>
+    m === 1
+      ? [
+          ["listening_graded", 25],
+          ["dictation", 15],
+        ]
+      : [
+          ["listening", 30],
+          ["dictation", 15],
+        ],
   r: (m) => (m === 1 ? [["reading_graded", 30]] : [["reading", 30]]),
-  w: (m) => (m === 1 ? [["writing_paragraph", 25]] : [["writing_t2", 40], ["writing_t1", 30]]),
+  w: (m) =>
+    m === 1
+      ? [["writing_paragraph", 25]]
+      : [
+          ["writing_t2", 40],
+          ["writing_t1", 30],
+        ],
   s: () => [["speaking", 20]],
 };
 
@@ -39,7 +63,11 @@ function practice(m: number, focus: RetryFocus, turn: number): ItemTemplate | nu
 }
 
 function retryTemplate(m: number, focus: RetryFocus, index: number): ItemTemplate[] {
-  if (index === STEPS_PER_UNIT) return [["vocab_review", 15], ["milestone_check", MILESTONE_MINUTES]];
+  if (index === STEPS_PER_UNIT)
+    return [
+      ["vocab_review", 15],
+      ["milestone_check", MILESTONE_MINUTES],
+    ];
   const skill = practice(m, focus, index - 1);
   if (index === STEPS_PER_UNIT - 1) return [["vocab_review", 15], ["grammar_check", 20], skill ?? ["vocab_new", 10]];
   const items: ItemTemplate[] = [["vocab_review", 10]];

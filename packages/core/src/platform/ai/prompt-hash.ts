@@ -13,5 +13,9 @@ function stable(value: unknown): unknown {
 }
 
 export function inputHash(kind: string, input: unknown): string {
-  return createHash("sha256").update(kind).update("\0").update(JSON.stringify(stable(input))).digest("hex");
+  return createHash("sha256")
+    .update(kind)
+    .update("\0")
+    .update(JSON.stringify(stable(input)))
+    .digest("hex");
 }

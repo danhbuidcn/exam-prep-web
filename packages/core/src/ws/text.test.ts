@@ -53,7 +53,9 @@ describe("speechMetrics", () => {
     expect(speechMetrics(words).pauses).toBe(1);
   });
   it("counts fillers and linkers, averages confidence", () => {
-    const words = "uh I like it because it is quiet however um it is far".split(" ").map((w, i) => ({ w, start: i * 0.4, end: i * 0.4 + 0.3, p: i % 2 ? 0.8 : 0.6 }));
+    const words = "uh I like it because it is quiet however um it is far"
+      .split(" ")
+      .map((w, i) => ({ w, start: i * 0.4, end: i * 0.4 + 0.3, p: i % 2 ? 0.8 : 0.6 }));
     const m = speechMetrics(words);
     expect(m.fillers).toEqual({ uh: 1, um: 1 });
     expect(m.linkers).toMatchObject({ because: 1, however: 1 });

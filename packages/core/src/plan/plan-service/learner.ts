@@ -7,7 +7,15 @@ import { milestonesFor, type Milestone } from "../milestones";
 import { PRACTICE_SKILLS, type PlanKind } from "../week-template";
 import { check } from "../../platform/database/check-result";
 
-export type PlanRow = { id: string; week_index: number; week_start: string; tier: string; milestone: number | null; focus_skill: string | null; is_extension: boolean };
+export type PlanRow = {
+  id: string;
+  week_index: number;
+  week_start: string;
+  tier: string;
+  milestone: number | null;
+  focus_skill: string | null;
+  is_extension: boolean;
+};
 export type ItemRow = {
   id: string;
   day: string;
@@ -53,7 +61,8 @@ export type TodayPlan = {
   bands: Record<SkillCode, number>;
 };
 
-export const ITEM_COLUMNS = "id, day, kind, skill, question_type, content_ref, content_parts, content_title, minutes, optional, position, status, done_at";
+export const ITEM_COLUMNS =
+  "id, day, kind, skill, question_type, content_ref, content_parts, content_title, minutes, optional, position, status, done_at";
 export const PLAN_COLUMNS = "id, week_index, week_start, tier, milestone, focus_skill, is_extension";
 
 export const toView = (row: ItemRow, makeup = false): PlanItemView => ({
@@ -77,7 +86,12 @@ export function routeOf(profile: PlanProfile, extensions = profile.milestoneExt)
   return milestonesFor({ targetOverall: profile.targetOverall, weeksToExam, extensions });
 }
 
-export function focusSkills(bands: PredictedBands, targets: Record<SkillCode, number>, graded: Record<SkillCode, number>, among: SkillCode[] = PRACTICE_SKILLS) {
+export function focusSkills(
+  bands: PredictedBands,
+  targets: Record<SkillCode, number>,
+  graded: Record<SkillCode, number>,
+  among: SkillCode[] = PRACTICE_SKILLS,
+) {
   const tieOrder: SkillCode[] = ["w", "s", "l", "r"];
   const gap = (s: SkillCode) => targets[s] - bands[s].band;
   const sorted = [...among].sort((a, b) => gap(b) - gap(a) || graded[a] - graded[b] || tieOrder.indexOf(a) - tieOrder.indexOf(b));
@@ -91,7 +105,9 @@ export async function loadLearner(ctx: UserContext): Promise<Learner> {
   const today = localDay(new Date(), profile.timezone);
   if (!profile.planStartDate) {
     profile.planStartDate = mondayOf(today);
-    check(await ctx.db.from("ielts_profiles").update({ plan_start_date: profile.planStartDate }).eq("user_id", ctx.userId).select("user_id"));
+    check(
+      await ctx.db.from("ielts_profiles").update({ plan_start_date: profile.planStartDate }).eq("user_id", ctx.userId).select("user_id"),
+    );
   }
   const { input, gradedCount } = await readBandInput(ctx, profile);
   return { profile, today, bands: predictBands(input), graded: gradedCount };

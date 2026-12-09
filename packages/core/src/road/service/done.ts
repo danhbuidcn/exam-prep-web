@@ -34,7 +34,10 @@ export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: stri
     check(
       await ctx.db
         .from("road_item_progress")
-        .upsert({ user_id: ctx.userId, program: "ielts", item_key: key, kind }, { onConflict: "user_id,program,item_key", ignoreDuplicates: true })
+        .upsert(
+          { user_id: ctx.userId, program: "ielts", item_key: key, kind },
+          { onConflict: "user_id,program,item_key", ignoreDuplicates: true },
+        )
         .select("id"),
     );
   }
@@ -70,7 +73,10 @@ export async function skipDiagnostic(ctx: UserContext): Promise<void> {
   check(
     await ctx.db
       .from("road_item_progress")
-      .upsert({ user_id: ctx.userId, program: "ielts", item_key: DIAGNOSTIC_KEY, kind: "diagnostic" }, { onConflict: "user_id,program,item_key", ignoreDuplicates: true })
+      .upsert(
+        { user_id: ctx.userId, program: "ielts", item_key: DIAGNOSTIC_KEY, kind: "diagnostic" },
+        { onConflict: "user_id,program,item_key", ignoreDuplicates: true },
+      )
       .select("id"),
   );
 }

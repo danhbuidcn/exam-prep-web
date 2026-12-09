@@ -6,9 +6,19 @@ type Upd<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tab
 
 const SETTINGS = ["locale", "theme", "timezone", "reminder_time", "send_audio_to_ai"] as const;
 const IELTS = [
-  "target_overall", "target_l", "target_r", "target_w", "target_s",
-  "current_band", "exam_date", "minutes_per_day", "days_per_week",
-  "purpose", "exam_experience", "difficulties", "road_pace",
+  "target_overall",
+  "target_l",
+  "target_r",
+  "target_w",
+  "target_s",
+  "current_band",
+  "exam_date",
+  "minutes_per_day",
+  "days_per_week",
+  "purpose",
+  "exam_experience",
+  "difficulties",
+  "road_pace",
 ] as const;
 
 function pick<K extends string>(patch: Record<string, unknown>, keys: readonly K[]) {
@@ -42,17 +52,34 @@ export async function updateProfile(ctx: UserContext, patch: ProfileUpdate): Pro
   const profile = pick(parsed, ["display_name", "program", "onboarded_at"] as const);
   const settings = pick(parsed, SETTINGS);
   const ielts = pick(parsed, IELTS);
-  if ("onboarded_at" in parsed && "current_band" in parsed) ielts.road_start_unit = startUnitFromSurvey(parsed.current_band as number | null);
+  if ("onboarded_at" in parsed && "current_band" in parsed)
+    ielts.road_start_unit = startUnitFromSurvey(parsed.current_band as number | null);
   if ("ielts_module" in parsed) ielts.module = parsed.ielts_module;
   const toeic: Record<string, unknown> = {};
   if ("toeic_target" in parsed) toeic.target_score = parsed.toeic_target;
   if ("toeic_exam_date" in parsed) toeic.exam_date = parsed.toeic_exam_date;
 
   const writes = [
-    Object.keys(profile).length && db.from("profiles").update(profile as Upd<"profiles">).eq("user_id", id),
-    Object.keys(settings).length && db.from("user_settings").update(settings as Upd<"user_settings">).eq("user_id", id),
-    Object.keys(ielts).length && db.from("ielts_profiles").update(ielts as Upd<"ielts_profiles">).eq("user_id", id),
-    Object.keys(toeic).length && db.from("toeic_profiles").update(toeic as Upd<"toeic_profiles">).eq("user_id", id),
+    Object.keys(profile).length &&
+      db
+        .from("profiles")
+        .update(profile as Upd<"profiles">)
+        .eq("user_id", id),
+    Object.keys(settings).length &&
+      db
+        .from("user_settings")
+        .update(settings as Upd<"user_settings">)
+        .eq("user_id", id),
+    Object.keys(ielts).length &&
+      db
+        .from("ielts_profiles")
+        .update(ielts as Upd<"ielts_profiles">)
+        .eq("user_id", id),
+    Object.keys(toeic).length &&
+      db
+        .from("toeic_profiles")
+        .update(toeic as Upd<"toeic_profiles">)
+        .eq("user_id", id),
   ].filter(Boolean);
   for (const r of await Promise.all(writes)) if (r && r.error) throw r.error;
 

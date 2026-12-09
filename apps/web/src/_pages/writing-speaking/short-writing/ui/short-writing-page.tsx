@@ -14,7 +14,9 @@ export async function ShortWritingPage({ searchParams }: { searchParams: Promise
   const unit = shortUnitFor(Number(query.unit) || null, mode);
   if (query.id && !/^[0-9a-f-]{36}$/i.test(query.id)) notFound();
   const [data, profile] = await Promise.all([
-    query.id ? callApi<ShortWritingView>("GET", `/ielts/writing/short/${query.id}`) : callApi<ShortWritingView>("POST", "/ielts/writing/short", { unit }),
+    query.id
+      ? callApi<ShortWritingView>("GET", `/ielts/writing/short/${query.id}`)
+      : callApi<ShortWritingView>("POST", "/ielts/writing/short", { unit }),
     getProfile(),
   ]);
   return <ShortWritingScreen key={data.id} initial={data} locale={toLocale(profile.locale)} roadNode={roadNodeOf(query)} />;

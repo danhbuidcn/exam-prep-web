@@ -123,7 +123,15 @@ export interface RootDetail {
   originNoteVi: string;
   affixes: { text: string; gloss_vi: string }[];
   words: RootWord[];
-  groups: { slug: string; titleVi: string; titleEn: string; part: string | null; wordCount: number; done: boolean; status: GroupCard["status"] }[];
+  groups: {
+    slug: string;
+    titleVi: string;
+    titleEn: string;
+    part: string | null;
+    wordCount: number;
+    done: boolean;
+    status: GroupCard["status"];
+  }[];
 }
 
 export interface WordPage {

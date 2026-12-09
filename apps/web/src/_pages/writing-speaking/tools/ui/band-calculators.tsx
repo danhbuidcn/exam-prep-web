@@ -14,9 +14,20 @@ function parseBand(text: string): number | null {
 const parseRaw = (text: string) => (/^\d{1,2}$/.test(text.trim()) && Number(text) <= 40 ? Number(text) : null);
 const fmt = (n: number) => n.toFixed(1);
 
-const field = "h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
+const field =
+  "h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
 
-function Card({ title, onReset, resetLabel, children }: { title: string; onReset: () => void; resetLabel: string; children: React.ReactNode }) {
+function Card({
+  title,
+  onReset,
+  resetLabel,
+  children,
+}: {
+  title: string;
+  onReset: () => void;
+  resetLabel: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="space-y-4 rounded-3xl border bg-card p-5">
       <div className="flex items-center justify-between">
@@ -31,7 +42,17 @@ function Card({ title, onReset, resetLabel, children }: { title: string; onReset
   );
 }
 
-function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder: string }) {
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+}) {
   return (
     <label className="block space-y-1 text-sm font-medium">
       {label}
@@ -41,7 +62,9 @@ function Field({ label, value, onChange, placeholder }: { label: string; value: 
 }
 
 const Result = ({ children, error }: { children: React.ReactNode; error?: boolean }) => (
-  <p aria-live="polite" className={cn("rounded-2xl bg-muted px-4 py-3 text-base", error ? "text-destructive" : "font-medium")}>{children}</p>
+  <p aria-live="polite" className={cn("rounded-2xl bg-muted px-4 py-3 text-base", error ? "text-destructive" : "font-medium")}>
+    {children}
+  </p>
 );
 
 export function BandCalculators({ locale }: { locale: Locale }) {
@@ -75,7 +98,9 @@ export function BandCalculators({ locale }: { locale: Locale }) {
           ))}
         </div>
         <Result>
-          {totalDone.length === 4 ? fill(tr("bandMean"), { mean: Number(mean.toFixed(3)).toString(), band: fmt(roundBand(mean)) }) : missing(totalDone.length, 4)}
+          {totalDone.length === 4
+            ? fill(tr("bandMean"), { mean: Number(mean.toFixed(3)).toString(), band: fmt(roundBand(mean)) })
+            : missing(totalDone.length, 4)}
         </Result>
       </Card>
 
@@ -85,18 +110,42 @@ export function BandCalculators({ locale }: { locale: Locale }) {
           <Result error>{tr("bandRawError")}</Result>
         ) : (
           <Result>
-            {lRaw === null ? missing(0, 1) : fill(tr("bandScoreOf"), { raw: lRaw, band: (() => { const b = bandForRawScore("listening", null, lRaw); return b.isFloor ? `≤ ${fmt(b.band)}` : fmt(b.band); })() })}
+            {lRaw === null
+              ? missing(0, 1)
+              : fill(tr("bandScoreOf"), {
+                  raw: lRaw,
+                  band: (() => {
+                    const b = bandForRawScore("listening", null, lRaw);
+                    return b.isFloor ? `≤ ${fmt(b.band)}` : fmt(b.band);
+                  })(),
+                })}
           </Result>
         )}
       </Card>
 
-      <Card title={tr("ieltsReading")} resetLabel={reset} onReset={() => { setReadingRaw(""); setModule("academic"); }}>
+      <Card
+        title={tr("ieltsReading")}
+        resetLabel={reset}
+        onReset={() => {
+          setReadingRaw("");
+          setModule("academic");
+        }}
+      >
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1 text-sm font-medium">
             {tr("bandType")}
             <div className="flex gap-1 rounded-2xl bg-muted p-1" role="group">
               {(["academic", "general"] as const).map((m) => (
-                <button key={m} type="button" aria-pressed={module === m} onClick={() => setModule(m)} className={cn("h-10 flex-1 rounded-xl px-2 text-sm", module === m ? "bg-card font-semibold text-primary-text shadow-sm" : "text-muted-foreground")}>
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={module === m}
+                  onClick={() => setModule(m)}
+                  className={cn(
+                    "h-10 flex-1 rounded-xl px-2 text-sm",
+                    module === m ? "bg-card font-semibold text-primary-text shadow-sm" : "text-muted-foreground",
+                  )}
+                >
                   {tr(m === "academic" ? "ieltsAcademic" : "ieltsGeneral")}
                 </button>
               ))}
@@ -111,7 +160,10 @@ export function BandCalculators({ locale }: { locale: Locale }) {
             {rRaw === null
               ? missing(0, 1)
               : (() => {
-                  const show = (m: "academic" | "general") => { const b = bandForRawScore("reading", m, rRaw); return b.isFloor ? `≤ ${fmt(b.band)}` : fmt(b.band); };
+                  const show = (m: "academic" | "general") => {
+                    const b = bandForRawScore("reading", m, rRaw);
+                    return b.isFloor ? `≤ ${fmt(b.band)}` : fmt(b.band);
+                  };
                   return `${rRaw}/40 → ${module === "academic" ? `Academic ${show("academic")}` : `General ${show("general")}`}`;
                 })()}
           </Result>
@@ -121,11 +173,19 @@ export function BandCalculators({ locale }: { locale: Locale }) {
       <Card title={tr("ieltsWriting")} resetLabel={reset} onReset={() => setWriting(["", ""])}>
         <div className="grid grid-cols-2 gap-3">
           {[1, 2].map((n, i) => (
-            <Field key={n} label={fill(tr("bandTask"), { n })} value={writing[i]} placeholder={range} onChange={set(writing, setWriting, i)} />
+            <Field
+              key={n}
+              label={fill(tr("bandTask"), { n })}
+              value={writing[i]}
+              placeholder={range}
+              onChange={set(writing, setWriting, i)}
+            />
           ))}
         </div>
         <Result>
-          {writingDone.every((x) => x !== null) ? `Band ${fmt(writingBand(writingDone[0]!, writingDone[1]!))}` : missing(writingDone.filter((x) => x !== null).length, 2)}
+          {writingDone.every((x) => x !== null)
+            ? `Band ${fmt(writingBand(writingDone[0]!, writingDone[1]!))}`
+            : missing(writingDone.filter((x) => x !== null).length, 2)}
         </Result>
       </Card>
 
@@ -136,7 +196,9 @@ export function BandCalculators({ locale }: { locale: Locale }) {
           ))}
         </div>
         <Result>
-          {speakingDone.every((x) => x !== null) ? `Band ${fmt(speakingBand(speakingDone as number[]))}` : missing(speakingDone.filter((x) => x !== null).length, 4)}
+          {speakingDone.every((x) => x !== null)
+            ? `Band ${fmt(speakingBand(speakingDone as number[]))}`
+            : missing(speakingDone.filter((x) => x !== null).length, 4)}
         </Result>
       </Card>
     </div>

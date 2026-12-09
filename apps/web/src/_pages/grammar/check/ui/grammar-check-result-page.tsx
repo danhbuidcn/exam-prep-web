@@ -40,7 +40,14 @@ export async function GrammarCheckResultPage({ searchParams }: { searchParams: P
           <RoadFinish node={roadNode} locale={locale} title={tr("road.kind.grammar_check")} />
         </section>
       )}
-      <PageHead title={tr("grammar.map")} action={<Link href="/ielts/grammar/check/run?restart=1" className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>{tr("grammar.redo")}</Link>} />
+      <PageHead
+        title={tr("grammar.map")}
+        action={
+          <Link href="/ielts/grammar/check/run?restart=1" className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>
+            {tr("grammar.redo")}
+          </Link>
+        }
+      />
       <BackLink href="/ielts/grammar" label={tr("grammar.title")} />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {tiles.map(([k, v]) => (
@@ -55,14 +62,21 @@ export async function GrammarCheckResultPage({ searchParams }: { searchParams: P
         <section className={cn(card, "flex flex-wrap items-center justify-between gap-3 border-primary p-4 sm:px-5")}>
           <div className="flex min-w-0 flex-col">
             <b>{tr("grammar.startHere")}</b>
-            <span className="text-sm text-muted-foreground">{r.start.topicEn} · {fill(tr("grammar.lessonN"), { n: r.start.lessonSlug })} · {locale === "vi" ? r.start.lessonVi : r.start.lessonEn}</span>
+            <span className="text-sm text-muted-foreground">
+              {r.start.topicEn} · {fill(tr("grammar.lessonN"), { n: r.start.lessonSlug })} ·{" "}
+              {locale === "vi" ? r.start.lessonVi : r.start.lessonEn}
+            </span>
           </div>
-          <Link href={`/ielts/grammar/${r.start.topicSlug}/${r.start.lessonSlug}`} className={cn(btnPrimary, "max-sm:w-full")}>{tr("grammar.studyThis")}</Link>
+          <Link href={`/ielts/grammar/${r.start.topicSlug}/${r.start.lessonSlug}`} className={cn(btnPrimary, "max-sm:w-full")}>
+            {tr("grammar.studyThis")}
+          </Link>
         </section>
       ) : (
         <section className={cn(card, "flex flex-wrap items-center justify-between gap-3 border-primary p-4 sm:px-5")}>
           <b>{tr("grammar.noGaps")}</b>
-          <Link href="/ielts/grammar" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">{tr("grammar.tryMixed")}</Link>
+          <Link href="/ielts/grammar" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
+            {tr("grammar.tryMixed")}
+          </Link>
         </section>
       )}
 
@@ -75,9 +89,17 @@ export async function GrammarCheckResultPage({ searchParams }: { searchParams: P
           <ul className="divide-y">
             {r.topics.map((x) => (
               <li key={x.slug} className="flex items-center justify-between gap-3 py-2.5">
-                <Link href={`/ielts/grammar/${x.slug}`} className="min-w-0 hover:underline">{x.name_en}</Link>
+                <Link href={`/ielts/grammar/${x.slug}`} className="min-w-0 hover:underline">
+                  {x.name_en}
+                </Link>
                 <span className="flex shrink-0 gap-1.5">
-                  {x.dots.map((d, i) => <i key={i} title={tr(`grammar.dot.${d === true ? "ok" : d === false ? "bad" : "na"}`)} className={cn("inline-block size-3 rounded-full", dotClass(d))} />)}
+                  {x.dots.map((d, i) => (
+                    <i
+                      key={i}
+                      title={tr(`grammar.dot.${d === true ? "ok" : d === false ? "bad" : "na"}`)}
+                      className={cn("inline-block size-3 rounded-full", dotClass(d))}
+                    />
+                  ))}
                 </span>
               </li>
             ))}
@@ -94,11 +116,26 @@ export async function GrammarCheckResultPage({ searchParams }: { searchParams: P
           <ul className="divide-y border-t px-4 sm:px-5">
             {r.answers.map((a, i) => (
               <li key={i} className="flex gap-3 py-3">
-                <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", a.correct ? "bg-success/15 text-success" : "bg-destructive/12 text-destructive")}>{a.correct ? "✓" : "✕"}</span>
+                <span
+                  className={cn(
+                    "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
+                    a.correct ? "bg-success/15 text-success" : "bg-destructive/12 text-destructive",
+                  )}
+                >
+                  {a.correct ? "✓" : "✕"}
+                </span>
                 <div className="flex min-w-0 flex-col gap-0.5 break-words">
                   <span>{a.prompt}</span>
-                  {!a.correct && <s className="text-sm text-destructive">{a.choice === null ? tr("grammar.dontKnow") : `${"ABCD"[a.choice]}. ${a.options[a.choice] ?? ""}`}</s>}
-                  {a.answer >= 0 && <span className="text-sm text-muted-foreground">{fill(tr("grammar.answerLine"), { a: `${"ABCD"[a.answer]}. ${a.options[a.answer] ?? ""}` })}</span>}
+                  {!a.correct && (
+                    <s className="text-sm text-destructive">
+                      {a.choice === null ? tr("grammar.dontKnow") : `${"ABCD"[a.choice]}. ${a.options[a.choice] ?? ""}`}
+                    </s>
+                  )}
+                  {a.answer >= 0 && (
+                    <span className="text-sm text-muted-foreground">
+                      {fill(tr("grammar.answerLine"), { a: `${"ABCD"[a.answer]}. ${a.options[a.answer] ?? ""}` })}
+                    </span>
+                  )}
                 </div>
               </li>
             ))}

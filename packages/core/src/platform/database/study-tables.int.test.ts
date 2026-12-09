@@ -66,7 +66,12 @@ describe.skipIf(!hasSupabase)("S3 personal tables and row-level security", () =>
 
   it("new settings columns have the spec defaults", async () => {
     const res = await a.client.from("user_settings").select("vocab_mode, vocab_batch, vocab_exercises, grammar_explain_lang").single();
-    expect(res.data).toEqual({ vocab_mode: "mixed", vocab_batch: 40, vocab_exercises: ["flip", "choice", "typing"], grammar_explain_lang: "vi" });
+    expect(res.data).toEqual({
+      vocab_mode: "mixed",
+      vocab_batch: 40,
+      vocab_exercises: ["flip", "choice", "typing"],
+      grammar_explain_lang: "vi",
+    });
   });
 });
 
@@ -80,7 +85,13 @@ describe.skipIf(!hasContentDb)("S3 content tables", () => {
     const row = { id, lemma: `rls-test-${id}`, pos: "noun", cefr: "A1", is_ready: true };
     expect((await adminContentDb().from("words").insert(row)).error).toBeNull();
     expect((await contentDb().from("words").select("id").eq("id", id)).data).toHaveLength(1);
-    expect((await contentDb().from("words").insert({ ...row, id: randomUUID(), lemma: "x" })).error).not.toBeNull();
+    expect(
+      (
+        await contentDb()
+          .from("words")
+          .insert({ ...row, id: randomUUID(), lemma: "x" })
+      ).error,
+    ).not.toBeNull();
     await contentDb().from("words").update({ meaning_vi: "hacked" }).eq("id", id);
     const after = await adminContentDb().from("words").select("meaning_vi").eq("id", id).single();
     expect(after.data?.meaning_vi).toBeNull();

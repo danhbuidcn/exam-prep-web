@@ -5,7 +5,21 @@ import type { PlanKind } from "../plan/week-template";
 import type { UserContext } from "../platform/user-context";
 import { MAIN_QUESTION_TYPES } from "./curriculum";
 import { roadMap, type RoadMapData } from "./day-map";
-import { curriculum, currentDay, dayItemKey, paceOf, parseDayItemKey, roadDays, startDayForBand, todayPlan, todayTasks, type DoneOn, type RoadDays, type TodayPlan, type TodayTasks } from "./days";
+import {
+  curriculum,
+  currentDay,
+  dayItemKey,
+  paceOf,
+  parseDayItemKey,
+  roadDays,
+  startDayForBand,
+  todayPlan,
+  todayTasks,
+  type DoneOn,
+  type RoadDays,
+  type TodayPlan,
+  type TodayTasks,
+} from "./days";
 import { DEFAULT_PACE, ROAD_PACES, isRoadPace, paceRate, type PaceStatus, type RoadPace } from "./pace";
 import { resolveRoadTargets, withRoad, type TargetRequest } from "./hrefs";
 import { upcomingAfter, type UpcomingStep } from "./upcoming";
@@ -15,7 +29,17 @@ function check<T>(result: { data: T | null; error: unknown }): T {
   return result.data as T;
 }
 
-export type DayState = { startDay: number; today: string; doneOn: DoneOn; pace: RoadPace; mastered: Set<number>; band: number | null; timezone: string; module: "academic" | "general"; surveyed: boolean };
+export type DayState = {
+  startDay: number;
+  today: string;
+  doneOn: DoneOn;
+  pace: RoadPace;
+  mastered: Set<number>;
+  band: number | null;
+  timezone: string;
+  module: "academic" | "general";
+  surveyed: boolean;
+};
 
 export async function loadDays(ctx: UserContext): Promise<DayState> {
   const profile = await readPlanProfile(ctx);
@@ -49,14 +73,35 @@ export async function loadDays(ctx: UserContext): Promise<DayState> {
   let startDay = profile.roadStartDay;
   if (!startDay) {
     startDay = startDayForBand(profile.currentBand);
-    if (profile.currentBand != null) check(await ctx.db.from("ielts_profiles").update({ road_start_day: startDay }).eq("user_id", ctx.userId).select("user_id"));
+    if (profile.currentBand != null)
+      check(await ctx.db.from("ielts_profiles").update({ road_start_day: startDay }).eq("user_id", ctx.userId).select("user_id"));
   }
-  return { startDay, today: localDay(new Date(), profile.timezone), doneOn, pace: isRoadPace(profile.roadPace) ? profile.roadPace : DEFAULT_PACE, mastered, band: profile.currentBand, timezone: profile.timezone, module: profile.module, surveyed: profile.currentBand != null };
+  return {
+    startDay,
+    today: localDay(new Date(), profile.timezone),
+    doneOn,
+    pace: isRoadPace(profile.roadPace) ? profile.roadPace : DEFAULT_PACE,
+    mastered,
+    band: profile.currentBand,
+    timezone: profile.timezone,
+    module: profile.module,
+    surveyed: profile.currentBand != null,
+  };
 }
 
 const PLAN_KIND: Partial<Record<string, PlanKind>> = {
-  vocab_review: "vocab_review", reading: "reading", listening: "listening", speaking: "speaking", speaking_p1: "speaking", writing_task1: "writing_t1", writing_task2: "writing_t2",
-  dictation: "dictation", weekly_check: "weekly_check", grammar_check: "grammar_check", writing_sentence: "writing_sentence", writing_paragraph: "writing_paragraph",
+  vocab_review: "vocab_review",
+  reading: "reading",
+  listening: "listening",
+  speaking: "speaking",
+  speaking_p1: "speaking",
+  writing_task1: "writing_t1",
+  writing_task2: "writing_t2",
+  dictation: "dictation",
+  weekly_check: "weekly_check",
+  grammar_check: "grammar_check",
+  writing_sentence: "writing_sentence",
+  writing_paragraph: "writing_paragraph",
 };
 const FIXED: Partial<Record<string, string>> = {
   mistake_log: "/ielts/error-log",
@@ -88,10 +133,19 @@ async function withHrefs(ctx: UserContext, plan: TodayPlan, state: DayState): Pr
     const kind = PLAN_KIND[item.kind];
     if (!kind || directHref(item.kind, item.ref)) continue;
     const slug = typeof item.ref === "string" && item.ref.startsWith("qtype:") ? item.ref.slice(6) : null;
-    requests.push({ key: item.key, kind, skill: null, minutes: item.minutes, unit: plan.unit ?? 1, questionType: slug && MAIN_QUESTION_TYPES.some((q) => q.slug === slug) ? slug : null });
+    requests.push({
+      key: item.key,
+      kind,
+      skill: null,
+      minutes: item.minutes,
+      unit: plan.unit ?? 1,
+      questionType: slug && MAIN_QUESTION_TYPES.some((q) => q.slug === slug) ? slug : null,
+    });
   }
   const bands = { r: state.band ?? 5, l: state.band ?? 5, w: state.band ?? 5, s: state.band ?? 5 };
-  const targets = requests.length ? await resolveRoadTargets(ctx, requests, { today: state.today, module: state.module, bands }) : new Map();
+  const targets = requests.length
+    ? await resolveRoadTargets(ctx, requests, { today: state.today, module: state.module, bands })
+    : new Map();
   return {
     ...plan,
     items: plan.items.map((item) => {
@@ -106,7 +160,12 @@ export type TodayView = TodayPlan & { surveyed: boolean; band: number | null; up
 export async function readRoadToday(ctx: UserContext): Promise<TodayView> {
   const state = await loadDays(ctx);
   const plan = todayPlan({ startDay: state.startDay, doneOn: state.doneOn, today: state.today, pace: state.pace });
-  return { ...(await withHrefs(ctx, plan, state)), surveyed: state.surveyed, band: state.band, upcoming: plan.finished ? [] : upcomingAfter(plan.day) };
+  return {
+    ...(await withHrefs(ctx, plan, state)),
+    surveyed: state.surveyed,
+    band: state.band,
+    upcoming: plan.finished ? [] : upcomingAfter(plan.day),
+  };
 }
 
 export const readTodayTasks = async (ctx: UserContext): Promise<TodayTasks> => todayTasks(await readRoadToday(ctx));
@@ -136,7 +195,17 @@ export async function readPaceChoices(ctx: UserContext): Promise<PaceChoices> {
   };
 }
 
-export type DayDoneResult = { key: string; day: number; alreadyDone: boolean; reached: boolean; allDone: boolean; firstToday: boolean; streak: number; dayDone: boolean; current: number };
+export type DayDoneResult = {
+  key: string;
+  day: number;
+  alreadyDone: boolean;
+  reached: boolean;
+  allDone: boolean;
+  firstToday: boolean;
+  streak: number;
+  dayDone: boolean;
+  current: number;
+};
 
 export async function markDayItemDone(ctx: UserContext, key: string): Promise<DayDoneResult> {
   const parsed = parseDayItemKey(key);
@@ -153,11 +222,24 @@ export async function markDayItemDone(ctx: UserContext, key: string): Promise<Da
     check(
       await ctx.db
         .from("road_item_progress")
-        .upsert({ user_id: ctx.userId, program: "ielts", item_key: key, kind: item.kind }, { onConflict: "user_id,program,item_key", ignoreDuplicates: true })
+        .upsert(
+          { user_id: ctx.userId, program: "ielts", item_key: key, kind: item.kind },
+          { onConflict: "user_id,program,item_key", ignoreDuplicates: true },
+        )
         .select("id"),
     );
   }
   const doneOn = new Map(state.doneOn).set(key, state.doneOn.get(key) ?? state.today);
   const after = todayPlan({ startDay: state.startDay, doneOn, today: state.today, pace: state.pace });
-  return { key, day: parsed.day, alreadyDone, reached: after.reached, allDone: spec.items.every((_, i) => doneOn.has(dayItemKey(parsed.day, i))), firstToday, streak: after.streak, dayDone: after.day > current, current: after.day };
+  return {
+    key,
+    day: parsed.day,
+    alreadyDone,
+    reached: after.reached,
+    allDone: spec.items.every((_, i) => doneOn.has(dayItemKey(parsed.day, i))),
+    firstToday,
+    streak: after.streak,
+    dayDone: after.day > current,
+    current: after.day,
+  };
 }

@@ -26,7 +26,9 @@ export function OptionList({
 }) {
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = list.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]') ?? list.current?.querySelector<HTMLButtonElement>('[role="option"]');
+    const el =
+      list.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]') ??
+      list.current?.querySelector<HTMLButtonElement>('[role="option"]');
     el?.focus();
   }, []);
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -129,7 +131,10 @@ export function Picker({
         )}
       >
         <span className="truncate">{current ? current[1] : value || "—"}</span>
-        <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180" aria-hidden />
+        <ChevronDownIcon
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180"
+          aria-hidden
+        />
       </button>
       {open && (
         <OptionList

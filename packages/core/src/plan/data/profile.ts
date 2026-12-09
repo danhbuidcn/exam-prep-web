@@ -69,14 +69,26 @@ export async function readGradedBands({ db }: UserContext, since?: string): Prom
     .order("submitted_at", { ascending: false })
     .limit(500);
   if (since) query = query.gte("submitted_at", since);
-  return rows(await query).map((r) => ({ skill: SKILL_CODE[r.skill!], band: Number(r.band), at: r.submitted_at!, attemptId: r.id, mode: r.mode }));
+  return rows(await query).map((r) => ({
+    skill: SKILL_CODE[r.skill!],
+    band: Number(r.band),
+    at: r.submitted_at!,
+    attemptId: r.id,
+    mode: r.mode,
+  }));
 }
 
 export type PlacementResult = { reading: number | null; listening: number | null; overall: number | null; at: string };
 
 export async function readPlacement({ db }: UserContext): Promise<PlacementResult | null> {
   const list = rows(
-    await db.from("attempts").select("skill, band, submitted_at").eq("mode", "diagnostic").eq("status", "submitted").order("submitted_at", { ascending: false }).limit(10),
+    await db
+      .from("attempts")
+      .select("skill, band, submitted_at")
+      .eq("mode", "diagnostic")
+      .eq("status", "submitted")
+      .order("submitted_at", { ascending: false })
+      .limit(10),
   );
   if (!list.length) return null;
   const latest = (skill: string) => list.find((r) => r.skill === skill && r.band != null);
@@ -87,14 +99,20 @@ export async function readPlacement({ db }: UserContext): Promise<PlacementResul
   return { reading: r, listening: l, overall: r == null ? l : l == null ? r : roundOverall((r + l) / 2), at: list[0].submitted_at! };
 }
 
-export async function readBandInput(ctx: UserContext, profile: PlanProfile): Promise<{ input: BandInput; gradedCount: Record<SkillCode, number> }> {
+export async function readBandInput(
+  ctx: UserContext,
+  profile: PlanProfile,
+): Promise<{ input: BandInput; gradedCount: Record<SkillCode, number> }> {
   const [graded, placement] = await Promise.all([readGradedBands(ctx), readPlacement(ctx)]);
   const bySkill: Record<SkillCode, number[]> = { r: [], l: [], w: [], s: [] };
   for (const point of graded) bySkill[point.skill].push(point.band);
   return {
     input: {
       graded: bySkill,
-      diagnostic: { ...(placement?.reading != null ? { r: placement.reading } : {}), ...(placement?.listening != null ? { l: placement.listening } : {}) },
+      diagnostic: {
+        ...(placement?.reading != null ? { r: placement.reading } : {}),
+        ...(placement?.listening != null ? { l: placement.listening } : {}),
+      },
       profileBand: profile.currentBand,
     },
     gradedCount: { r: bySkill.r.length, l: bySkill.l.length, w: 0, s: 0 },

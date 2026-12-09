@@ -18,7 +18,19 @@ export function topicName(locale: Locale, unit: Pick<MapUnit, "topic" | "topicVi
 export const tierLabel = (locale: Locale, tier: string) => t(locale, `tier.${tier}`);
 export const tierClass = (tier: string) => TIER_CLASS[tier as keyof typeof TIER_CLASS];
 
-function ItemRow({ item, state, href, suggested, locale }: { item: MapItem; state: MapDay["state"]; href: string | null; suggested: boolean; locale: Locale }) {
+function ItemRow({
+  item,
+  state,
+  href,
+  suggested,
+  locale,
+}: {
+  item: MapItem;
+  state: MapDay["state"];
+  href: string | null;
+  suggested: boolean;
+  locale: Locale;
+}) {
   const [skill, Icon] = KIND[item.kind] ?? (["p", Star] as [Skill, LucideIcon]);
   const done = item.done;
   return (
@@ -50,7 +62,25 @@ function ItemRow({ item, state, href, suggested, locale }: { item: MapItem; stat
   );
 }
 
-export function DayCard({ map, day, unit, hrefs, panel, onClose, onBack, locale }: { map: RoadMapData; day: MapDay; unit: MapUnit; hrefs: Record<string, string>; panel: boolean; onClose?: () => void; onBack?: () => void; locale: Locale }) {
+export function DayCard({
+  map,
+  day,
+  unit,
+  hrefs,
+  panel,
+  onClose,
+  onBack,
+  locale,
+}: {
+  map: RoadMapData;
+  day: MapDay;
+  unit: MapUnit;
+  hrefs: Record<string, string>;
+  panel: boolean;
+  onClose?: () => void;
+  onBack?: () => void;
+  locale: Locale;
+}) {
   const all = day.done === day.items.length;
   const next = day.state === "current" ? day.items.findIndex((i) => !i.done) : -1;
   const TitleIcon = day.state === "done" || all ? Check : day.kind === "milestone" ? Trophy : day.kind === "check" ? Flag : Star;
@@ -62,7 +92,9 @@ export function DayCard({ map, day, unit, hrefs, panel, onClose, onBack, locale 
           <TitleIcon className="size-6" aria-hidden />
         </span>
         <div className="rsh-tt">
-          <small>{fill(t(locale, "map.cardCaption"), { u: unit.unit, tier: tierLabel(locale, unit.tier), topic: topicName(locale, unit) })}</small>
+          <small>
+            {fill(t(locale, "map.cardCaption"), { u: unit.unit, tier: tierLabel(locale, unit.tier), topic: topicName(locale, unit) })}
+          </small>
           <h2 id={panel ? "rsp-t" : "rsh-t"}>{fill(t(locale, "map.cardTitle"), { n: day.day, title: day.title })}</h2>
         </div>
         {!panel && onClose && (
@@ -113,7 +145,17 @@ export function DayCard({ map, day, unit, hrefs, panel, onClose, onBack, locale 
   );
 }
 
-export function UnitPicker({ map, unit, onPick, locale }: { map: RoadMapData; unit: number; onPick: (unit: number) => void; locale: Locale }) {
+export function UnitPicker({
+  map,
+  unit,
+  onPick,
+  locale,
+}: {
+  map: RoadMapData;
+  unit: number;
+  onPick: (unit: number) => void;
+  locale: Locale;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = ref.current;
@@ -136,9 +178,24 @@ export function UnitPicker({ map, unit, onPick, locale }: { map: RoadMapData; un
                   .filter((u) => u.unit >= from && u.unit <= ms.unit)
                   .map((u) => (
                     <li key={u.unit}>
-                      <button type="button" className={cn("upk-i", `st-${u.state === "skipped" ? "past" : u.state}`, u.unit === unit && "on")} onClick={() => onPick(u.unit)} data-unit={u.unit}>
+                      <button
+                        type="button"
+                        className={cn("upk-i", `st-${u.state === "skipped" ? "past" : u.state}`, u.unit === unit && "on")}
+                        onClick={() => onPick(u.unit)}
+                        data-unit={u.unit}
+                      >
                         <span className={cn("upk-d", tierClass(u.tier), u.mastered && "mst")}>
-                          {u.mastered ? <Award className="size-3.5" aria-hidden /> : u.state === "past" ? <Check className="size-3.5" aria-hidden /> : u.state === "skipped" ? <SkipForward className="size-3.5" aria-hidden /> : u.state === "current" ? <Star className="size-3.5" aria-hidden /> : <Lock className="size-3.5" aria-hidden />}
+                          {u.mastered ? (
+                            <Award className="size-3.5" aria-hidden />
+                          ) : u.state === "past" ? (
+                            <Check className="size-3.5" aria-hidden />
+                          ) : u.state === "skipped" ? (
+                            <SkipForward className="size-3.5" aria-hidden />
+                          ) : u.state === "current" ? (
+                            <Star className="size-3.5" aria-hidden />
+                          ) : (
+                            <Lock className="size-3.5" aria-hidden />
+                          )}
                         </span>
                         <span className="upk-t">
                           <b>{fill(t(locale, "map.unitRow"), { n: u.unit, topic: topicName(locale, u) })}</b>

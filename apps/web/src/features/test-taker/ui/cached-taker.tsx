@@ -8,7 +8,19 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { getAttemptTestAction } from "../api/test-taker-actions";
 import { Taker, type ExamInfo } from "./taker";
 
-export function CachedTaker({ attempt, locale, exam, skill, roadNode }: { attempt: AttemptRow; locale: Locale; exam?: ExamInfo; skill?: string; roadNode?: string | null }) {
+export function CachedTaker({
+  attempt,
+  locale,
+  exam,
+  skill,
+  roadNode,
+}: {
+  attempt: AttemptRow;
+  locale: Locale;
+  exam?: ExamInfo;
+  skill?: string;
+  roadNode?: string | null;
+}) {
   const reveal = attempt.feedback_mode === "instant" && attempt.mode !== "exam";
   const [test, setTest] = useState<TestRow | null>(null);
   const [failed, setFailed] = useState(false);

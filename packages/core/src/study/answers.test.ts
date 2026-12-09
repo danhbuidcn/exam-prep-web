@@ -41,7 +41,7 @@ describe("dictation", () => {
   });
 
   it("pieces hide the box words and keep punctuation, aligned with dictationWords", () => {
-    const text = '"Well — it\'s 10 o\'clock," she said.';
+    const text = "\"Well — it's 10 o'clock,\" she said.";
     const words = dictationWords(text);
     const pieces = dictationPieces(text, (i) => i !== 0);
     expect(pieces.filter((p) => p.word >= 0).map((p) => p.word)).toEqual(words.map((_, i) => i));

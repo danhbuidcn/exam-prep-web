@@ -7,7 +7,11 @@ let tokenA: string;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (res: Response) => (await res.json()) as any;
 const call = (method: string, path: string, body?: unknown) =>
-  app.request(`/api/v1${path}`, { method, headers: { Authorization: `Bearer ${tokenA}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  app.request(`/api/v1${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${tokenA}`, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
 
 describe.skipIf(!hasSupabase)("F9 word group endpoints", () => {
   beforeAll(async () => {
@@ -35,7 +39,9 @@ describe.skipIf(!hasSupabase)("F9 word group endpoints", () => {
   });
 
   it("validates input and answers 404 for unknown things", async () => {
-    expect((await call("POST", "/ielts/vocab/groups/b2-general-root-pend-hang/complete", { firstTryCorrect: -1, questions: 5 })).status).toBe(400);
+    expect(
+      (await call("POST", "/ielts/vocab/groups/b2-general-root-pend-hang/complete", { firstTryCorrect: -1, questions: 5 })).status,
+    ).toBe(400);
     expect((await call("GET", "/ielts/vocab/groups/nope")).status).toBe(404);
     expect((await call("GET", "/ielts/vocab/roots/nope")).status).toBe(404);
     expect((await call("GET", "/ielts/vocab/entries/zzzznotaword")).status).toBe(404);
@@ -49,7 +55,8 @@ describe.skipIf(!hasSupabase)("F9 word group endpoints", () => {
 describe.skipIf(!hasSupabase)("L1/L2 paged group and root lists", () => {
   let user: TestUser;
   let token: string;
-  const get = async (path: string) => (await (await app.request(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } })).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  const get = async (path: string) =>
+    (await (await app.request(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } })).json()) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
   beforeAll(async () => {
     user = await createTestUser();
     token = (await user.client.auth.getSession()).data.session!.access_token;

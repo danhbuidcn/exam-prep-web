@@ -16,11 +16,16 @@ export function DayUpcoming({ steps, locale }: { steps: UpcomingStep[]; locale: 
           const [skill, Icon] = KIND[step.kinds[0] ?? ""] ?? (["p", Star] as const);
           return (
             <li key={step.day} className={cn(card, "flex items-center gap-3 px-4 py-3")}>
-              <span aria-hidden className={cn("flex size-10 flex-none items-center justify-center rounded-[12px] opacity-70", ICON_CELL[skill])}>
+              <span
+                aria-hidden
+                className={cn("flex size-10 flex-none items-center justify-center rounded-[12px] opacity-70", ICON_CELL[skill])}
+              >
                 <Icon className="size-[18px]" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <small className="text-xs text-muted-foreground">{fill(t(locale, "day.upcomingStep"), { n: step.day, m: step.minutes })}</small>
+                <small className="text-xs text-muted-foreground">
+                  {fill(t(locale, "day.upcomingStep"), { n: step.day, m: step.minutes })}
+                </small>
                 <b className="truncate text-sm font-semibold">{step.title}</b>
               </span>
               <Lock className="size-4 flex-none text-muted-foreground" aria-label={t(locale, "day.upcomingLocked")} />

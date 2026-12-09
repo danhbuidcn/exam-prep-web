@@ -19,7 +19,15 @@ import { CEFR_LEVELS, mmss, plain, useLocalState } from "./shared";
 const KINDS: ShadowKind[] = ["news", "conversation", "story", "lesson", "pronunciation", "speaking_mock"];
 type Tab = "all" | ShadowKind | "saved";
 const TABS: Tab[] = ["all", ...KINDS, "saved", "user"];
-const ICON: Record<ShadowKind, LucideIcon> = { news: Globe, conversation: Headphones, story: BookOpen, lesson: PenLine, pronunciation: Volume2, speaking_mock: Mic, user: Download };
+const ICON: Record<ShadowKind, LucideIcon> = {
+  news: Globe,
+  conversation: Headphones,
+  story: BookOpen,
+  lesson: PenLine,
+  pronunciation: Volume2,
+  speaking_mock: Mic,
+  user: Download,
+};
 const TINT: Record<ShadowKind, string> = {
   news: "var(--skill-l)",
   conversation: "var(--skill-s)",
@@ -31,7 +39,10 @@ const TINT: Record<ShadowKind, string> = {
 };
 
 const chipCls = (on: boolean) =>
-  cn("inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-medium max-md:min-h-11", on ? "border-primary bg-primary/10 text-primary-text" : "bg-card hover:border-primary/60");
+  cn(
+    "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-medium max-md:min-h-11",
+    on ? "border-primary bg-primary/10 text-primary-text" : "bg-card hover:border-primary/60",
+  );
 
 const PAGE = 24;
 
@@ -107,7 +118,17 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
     const qs = next.toString();
     return qs ? `?${qs}` : "";
   };
-  const card = (x: ShadowLesson) => <LessonCard key={x.id} item={x} locale={locale} own={x.kind === "user"} saved={saved.includes(x.id)} onSave={() => toggleSave(x)} href={`/ielts/shadowing/${x.id}${playerQuery()}`} />;
+  const card = (x: ShadowLesson) => (
+    <LessonCard
+      key={x.id}
+      item={x}
+      locale={locale}
+      own={x.kind === "user"}
+      saved={saved.includes(x.id)}
+      onSave={() => toggleSave(x)}
+      href={`/ielts/shadowing/${x.id}${playerQuery()}`}
+    />
+  );
 
   const carousels = tab === "all" && !q && list.length > 0;
   let body: React.ReactNode;
@@ -119,22 +140,43 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
         <section key={k} className="space-y-3">
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold">{tr(`s6.sh.kind.${k}`)}</h2>
-            <Link href={tabHref(k)} className="text-sm font-medium text-primary-text hover:underline">{tr("s6.sh.seeAll")}</Link>
+            <Link href={tabHref(k)} className="text-sm font-medium text-primary-text hover:underline">
+              {tr("s6.sh.seeAll")}
+            </Link>
           </div>
           <div className="-mx-1 flex snap-x gap-3 overflow-x-auto scroll-fade-x px-1 pb-2">
-            {rows.slice(0, 10).map((x) => <div key={x.id} className="w-[220px] shrink-0 snap-start">{card(x)}</div>)}
+            {rows.slice(0, 10).map((x) => (
+              <div key={x.id} className="w-[220px] shrink-0 snap-start">
+                {card(x)}
+              </div>
+            ))}
           </div>
         </section>
       );
     });
   } else {
-    body = <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="list-grid">{list.slice(0, shown).map(card)}</div>;
+    body = (
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="list-grid">
+        {list.slice(0, shown).map(card)}
+      </div>
+    );
   }
 
   const empty =
-    tab === "saved" ? <Empty icon={Bookmark} title={tr("s6.sh.emptySavedTitle")} desc={tr("s6.sh.emptySaved")} action={<Button variant="outline" nativeButton={false} render={<Link href="/ielts/shadowing" />}>{tr("s6.sh.seeAllLessons")}</Button>} />
-    : tab === "user" ? <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} action={<OwnAudioForm locale={locale} />} />
-    : undefined;
+    tab === "saved" ? (
+      <Empty
+        icon={Bookmark}
+        title={tr("s6.sh.emptySavedTitle")}
+        desc={tr("s6.sh.emptySaved")}
+        action={
+          <Button variant="outline" nativeButton={false} render={<Link href="/ielts/shadowing" />}>
+            {tr("s6.sh.seeAllLessons")}
+          </Button>
+        }
+      />
+    ) : tab === "user" ? (
+      <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} action={<OwnAudioForm locale={locale} />} />
+    ) : undefined;
 
   const filters: ListFilterDef[] = [
     { key: "level", label: tr("list.f.level"), options: CEFR_LEVELS.map((l) => ({ value: l, label: l })) },
@@ -156,7 +198,19 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
         onFilterChange={(key, value) => key === "level" && setSavedLevel(value)}
         onClear={() => setSavedLevel("all")}
         paging={false}
-        footer={carousels ? undefined : <LoadMoreFooter shown={Math.min(shown, list.length)} total={list.length} batch={PAGE} pending={false} failed={false} onMore={() => setShown(shown + PAGE)} locale={locale} />}
+        footer={
+          carousels ? undefined : (
+            <LoadMoreFooter
+              shown={Math.min(shown, list.length)}
+              total={list.length}
+              batch={PAGE}
+              pending={false}
+              failed={false}
+              onMore={() => setShown(shown + PAGE)}
+              locale={locale}
+            />
+          )
+        }
       >
         <div className="space-y-4">
           <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto scroll-fade-x px-1">
@@ -166,7 +220,12 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
                   key={k}
                   href={tabHref(k)}
                   aria-current={tab === k ? "page" : undefined}
-                  className={cn("inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium max-md:min-h-11", tab === k ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground")}
+                  className={cn(
+                    "inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium max-md:min-h-11",
+                    tab === k
+                      ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {tr(`s6.sh.kind.${k}`)} <small className="text-xs text-muted-foreground tabular-nums">{counts[k] ?? 0}</small>
                 </Link>
@@ -175,12 +234,37 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
           </nav>
           {tab !== "all" && tab !== "user" && (
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" role="switch" aria-checked={short} onClick={() => go({ short: short ? null : "1" })} className={chipCls(short)}>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={short}
+                onClick={() => go({ short: short ? null : "1" })}
+                className={chipCls(short)}
+              >
                 {tr("s6.sh.short")}
               </button>
-              <Segmented label={tr("s6.sh.sort.label")} value={sort} options={[["new", tr("s6.sh.sort.new")], ["short", tr("s6.sh.sort.short")], ["level", tr("s6.sh.sort.level")]]} onChange={(v) => go({ sort: v === "new" ? null : v })} />
+              <Segmented
+                label={tr("s6.sh.sort.label")}
+                value={sort}
+                options={[
+                  ["new", tr("s6.sh.sort.new")],
+                  ["short", tr("s6.sh.sort.short")],
+                  ["level", tr("s6.sh.sort.level")],
+                ]}
+                onChange={(v) => go({ sort: v === "new" ? null : v })}
+              />
               {tab === "speaking_mock" && (
-                <Segmented label={tr("s6.sh.part")} value={part} options={[["all", tr("s6.sh.allParts")], ["1", "Part 1"], ["2", "Part 2"], ["3", "Part 3"]]} onChange={(v) => go({ part: v === "all" ? null : v })} />
+                <Segmented
+                  label={tr("s6.sh.part")}
+                  value={part}
+                  options={[
+                    ["all", tr("s6.sh.allParts")],
+                    ["1", "Part 1"],
+                    ["2", "Part 2"],
+                    ["3", "Part 3"],
+                  ]}
+                  onChange={(v) => go({ part: v === "all" ? null : v })}
+                />
               )}
             </div>
           )}
@@ -192,20 +276,45 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   );
 }
 
-function LessonCard({ item, locale, own, saved, onSave, href }: { item: ShadowLesson; locale: Locale; own: boolean; saved: boolean; onSave: () => void; href: string }) {
+function LessonCard({
+  item,
+  locale,
+  own,
+  saved,
+  onSave,
+  href,
+}: {
+  item: ShadowLesson;
+  locale: Locale;
+  own: boolean;
+  saved: boolean;
+  onSave: () => void;
+  href: string;
+}) {
   const tr = (key: string) => t(locale, key);
   const Icon = ICON[item.kind];
   return (
     <article className="relative overflow-hidden rounded-2xl border bg-card" style={{ ["--k" as string]: TINT[item.kind] }}>
       <Link href={href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="relative flex h-24 items-center justify-center text-[var(--k)]" style={{ background: "color-mix(in srgb, var(--k) 14%, var(--card))" }}>
+        <span
+          className="relative flex h-24 items-center justify-center text-[var(--k)]"
+          style={{ background: "color-mix(in srgb, var(--k) 14%, var(--card))" }}
+        >
           <Icon className="size-8" aria-hidden />
-          {item.cefr && <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-2 py-0.5 text-xs font-semibold text-foreground">{item.cefr}</span>}
-          <span className="absolute bottom-2 right-2.5 rounded-md bg-foreground/80 px-1.5 text-xs font-semibold tabular-nums text-background">{mmss(item.seconds)}</span>
+          {item.cefr && (
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-2 py-0.5 text-xs font-semibold text-foreground">
+              {item.cefr}
+            </span>
+          )}
+          <span className="absolute bottom-2 right-2.5 rounded-md bg-foreground/80 px-1.5 text-xs font-semibold tabular-nums text-background">
+            {mmss(item.seconds)}
+          </span>
         </span>
         <span className="flex min-h-[84px] flex-col gap-1 p-3.5">
           <b className="line-clamp-2 text-[15px] leading-snug">{item.title}</b>
-          <small className="mt-auto truncate text-xs text-muted-foreground">{[fill(tr("s6.sh.sentences"), { n: item.sentences }), item.category].filter(Boolean).join(" · ")}</small>
+          <small className="mt-auto truncate text-xs text-muted-foreground">
+            {[fill(tr("s6.sh.sentences"), { n: item.sentences }), item.category].filter(Boolean).join(" · ")}
+          </small>
         </span>
       </Link>
       <button

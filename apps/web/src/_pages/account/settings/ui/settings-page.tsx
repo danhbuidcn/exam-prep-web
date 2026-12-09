@@ -5,12 +5,5 @@ import { SettingsForm } from "./settings-form";
 
 export async function SettingsPage() {
   const [profile, usage] = await Promise.all([getProfile(), getAiUsage()]);
-  return (
-    <SettingsForm
-      profile={profile}
-      usage={usage}
-      locale={toLocale(profile.locale)}
-      program={toProgram(profile.program)}
-    />
-  );
+  return <SettingsForm profile={profile} usage={usage} locale={toLocale(profile.locale)} program={toProgram(profile.program)} />;
 }

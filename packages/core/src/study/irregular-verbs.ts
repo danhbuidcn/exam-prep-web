@@ -6,7 +6,11 @@ export type IrregularVerb = { base: string; past: string; pp: string; vi: string
 export const VERB_PATTERNS: VerbPattern[] = ["AAA", "ABB", "ABC", "ABA", "AAB"];
 export const IRREGULAR_VERBS = data.verbs as IrregularVerb[];
 
-export const variants = (form: string) => form.split("/").map((v) => v.trim()).filter(Boolean);
+export const variants = (form: string) =>
+  form
+    .split("/")
+    .map((v) => v.trim())
+    .filter(Boolean);
 
 const clean = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 

@@ -1,18 +1,18 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
 
-import en from '@/locales/en.json';
-import vi from '@/locales/vi.json';
+import en from "@/locales/en.json";
+import vi from "@/locales/vi.json";
 
 export const LANGUAGES = [
-  { code: 'vi', label: 'Tiếng Việt' },
-  { code: 'en', label: 'English' },
+  { code: "vi", label: "Tiếng Việt" },
+  { code: "en", label: "English" },
 ] as const;
-export type Language = (typeof LANGUAGES)[number]['code'];
-export const DEFAULT_LANGUAGE: Language = 'vi';
+export type Language = (typeof LANGUAGES)[number]["code"];
+export const DEFAULT_LANGUAGE: Language = "vi";
 
-const STORAGE_KEY = 'examprep.language';
+const STORAGE_KEY = "examprep.language";
 
 export const isLanguage = (value: unknown): value is Language => LANGUAGES.some((l) => l.code === value);
 

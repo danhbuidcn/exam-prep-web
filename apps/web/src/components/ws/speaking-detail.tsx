@@ -24,14 +24,30 @@ function SpeedBar({ wpm, locale }: { wpm: number; locale: Locale }) {
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium">{tr("s4.speed")}: {fill(tr("s4.wpm"), { n: wpm })}</span>
-        <span className={cn(chip, zone === "ideal" ? "border-success/40 text-success" : "border-warning/40 text-warning")}>{tr(`s4.zone.${zone}`)}</span>
+        <span className="font-medium">
+          {tr("s4.speed")}: {fill(tr("s4.wpm"), { n: wpm })}
+        </span>
+        <span className={cn(chip, zone === "ideal" ? "border-success/40 text-success" : "border-warning/40 text-warning")}>
+          {tr(`s4.zone.${zone}`)}
+        </span>
       </div>
       <div className="relative h-2.5 rounded-full bg-muted">
-        <span className="absolute inset-y-0 rounded-full bg-success/30" style={{ left: `${pct(120)}%`, width: `${pct(150) - pct(120)}%` }} />
-        <span className="absolute -top-1 size-4.5 -translate-x-1/2 rounded-full border-2 border-card bg-primary" style={{ left: `${pct(wpm)}%` }} aria-hidden />
+        <span
+          className="absolute inset-y-0 rounded-full bg-success/30"
+          style={{ left: `${pct(120)}%`, width: `${pct(150) - pct(120)}%` }}
+        />
+        <span
+          className="absolute -top-1 size-4.5 -translate-x-1/2 rounded-full border-2 border-card bg-primary"
+          style={{ left: `${pct(wpm)}%` }}
+          aria-hidden
+        />
       </div>
-      <div className="flex justify-between text-[11px] text-muted-foreground"><span>60</span><span>120</span><span>150</span><span>200</span></div>
+      <div className="flex justify-between text-[11px] text-muted-foreground">
+        <span>60</span>
+        <span>120</span>
+        <span>150</span>
+        <span>200</span>
+      </div>
     </div>
   );
 }
@@ -61,13 +77,25 @@ function PlayButton({ attemptId, index, locale }: { attemptId: string; index: nu
   );
 }
 
-export function SpeakingDetail({ data, locale, initialTab, clean }: { data: SpeakingResultView; locale: Locale; initialTab?: string; clean?: boolean }) {
+export function SpeakingDetail({
+  data,
+  locale,
+  initialTab,
+  clean,
+}: {
+  data: SpeakingResultView;
+  locale: Locale;
+  initialTab?: string;
+  clean?: boolean;
+}) {
   const tr = (key: string) => t(locale, key);
   const r = data.feedback!.result as Result;
   const parts = [...new Set(data.answers.map((a) => a.part))];
   const [part, setPart] = useState(parts[0]);
   const tabFromUrl = initialTab === "pron" ? "pronunciation" : initialTab;
-  const [tab, setTab] = useState<(typeof TABS)[number]>((TABS as readonly string[]).includes(tabFromUrl ?? "") ? (tabFromUrl as (typeof TABS)[number]) : "fluency");
+  const [tab, setTab] = useState<(typeof TABS)[number]>(
+    (TABS as readonly string[]).includes(tabFromUrl ?? "") ? (tabFromUrl as (typeof TABS)[number]) : "fluency",
+  );
   const [mode, setMode] = useState<(typeof MODES)[number]>("orig");
   const [gtab, setGtab] = useState<"err" | "fixed">("err");
   const answers = data.answers.filter((a) => a.part === part);
@@ -92,25 +120,49 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
       <h2 className="font-semibold">{tr("s4.detail")}</h2>
       {parts.length > 1 && (
         <div role="tablist" className="flex gap-1 border-b pb-2">
-          {parts.map((p) => <button key={p} type="button" role="tab" aria-selected={p === part} onClick={() => setPart(p)} className={tabCls(p === part)}>{fill(tr("s4.partN"), { n: p })}</button>)}
+          {parts.map((p) => (
+            <button key={p} type="button" role="tab" aria-selected={p === part} onClick={() => setPart(p)} className={tabCls(p === part)}>
+              {fill(tr("s4.partN"), { n: p })}
+            </button>
+          ))}
         </div>
       )}
       <div role="tablist" className="flex flex-wrap gap-1">
-        {TABS.map((c) => <button key={c} type="button" role="tab" aria-selected={tab === c} onClick={() => setTab(c)} className={tabCls(tab === c)}>{tr(`s4.short.${c === "lexical" ? "vocabulary" : c}`)}</button>)}
+        {TABS.map((c) => (
+          <button key={c} type="button" role="tab" aria-selected={tab === c} onClick={() => setTab(c)} className={tabCls(tab === c)}>
+            {tr(`s4.short.${c === "lexical" ? "vocabulary" : c}`)}
+          </button>
+        ))}
       </div>
       <div className="grid gap-5 lg:grid-cols-[3fr_2fr]">
         <div className="min-w-0 space-y-3">
           <div role="radiogroup" className="flex max-w-full gap-0.5 overflow-x-auto scroll-fade-x rounded-lg bg-muted p-[3px]">
-            {MODES.map((m) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={segCls(mode === m)}>{tr(`s4.mode.${m}`)}</button>)}
+            {MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="radio"
+                aria-checked={mode === m}
+                onClick={() => setMode(m)}
+                className={segCls(mode === m)}
+              >
+                {tr(`s4.mode.${m}`)}
+              </button>
+            ))}
           </div>
           <ol className="space-y-3">
             {answers.map((a) => {
               const better = r.better_answers.find((b) => b.answer_index === a.index)?.text;
               const lowConf = graded(a) && a.metrics?.confidence !== null && (a.metrics?.confidence ?? 1) < 0.6;
               return (
-                <li key={a.index} className={cn("rounded-xl border p-3", lowConf && tab === "pronunciation" && "border-warning/50 bg-warning/8")}>
+                <li
+                  key={a.index}
+                  className={cn("rounded-xl border p-3", lowConf && tab === "pronunciation" && "border-warning/50 bg-warning/8")}
+                >
                   <div className="flex items-start gap-2">
-                    {a.hasAudio && data.attempt.id !== "sample" && <PlayButton attemptId={data.attempt.id} index={a.index} locale={locale} />}
+                    {a.hasAudio && data.attempt.id !== "sample" && (
+                      <PlayButton attemptId={data.attempt.id} index={a.index} locale={locale} />
+                    )}
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-muted-foreground">{fill(tr("s4.answerN"), { n: a.index + 1 })}</p>
                       <p className="font-medium">{a.question}</p>
@@ -119,7 +171,13 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
                   </div>
                   {graded(a) ? (
                     <p className="mt-2 text-[15px] leading-7">
-                      {mode === "better" ? <span className="text-success">{better ?? a.transcript}</span> : mode === "mark" ? marked(a.transcript ?? "", issuesOf(a), numberOf) : a.transcript}
+                      {mode === "better" ? (
+                        <span className="text-success">{better ?? a.transcript}</span>
+                      ) : mode === "mark" ? (
+                        marked(a.transcript ?? "", issuesOf(a), numberOf)
+                      ) : (
+                        a.transcript
+                      )}
                     </p>
                   ) : (
                     <p className="mt-2 text-sm text-muted-foreground">{tr(`s4.status.${a.status}`)}</p>
@@ -140,9 +198,19 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
               <SpeedBar wpm={avgWpm} locale={locale} />
               <div>
                 <p className="text-sm font-semibold">{tr("s4.linkers")}</p>
-                <div className="mt-1 flex flex-wrap gap-1.5">{Object.entries(linkers).sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k} className="rounded-full bg-muted px-2.5 py-1 text-xs">{k} × {v}</span>)}</div>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {Object.entries(linkers)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([k, v]) => (
+                      <span key={k} className="rounded-full bg-muted px-2.5 py-1 text-xs">
+                        {k} × {v}
+                      </span>
+                    ))}
+                </div>
               </div>
-              <p className="text-sm"><b>{tr("s4.hesitations")}:</b> {fill(tr("s4.pausesN"), { n: pauses })} · {fill(tr("s4.fillersN"), { n: fillers })}</p>
+              <p className="text-sm">
+                <b>{tr("s4.hesitations")}:</b> {fill(tr("s4.pausesN"), { n: pauses })} · {fill(tr("s4.fillersN"), { n: fillers })}
+              </p>
             </div>
           )}
           {tab === "lexical" && (
@@ -151,14 +219,29 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
               {r.rephrase.map((p) => (
                 <div key={p.phrase} className="text-sm">
                   <b>{p.phrase}</b> × {p.count}
-                  <div className="mt-1 flex flex-wrap gap-1.5">{p.alternatives.map((alt) => <SaveChip key={alt} text={alt} sourceTitle="speaking" locale={locale} />)}</div>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {p.alternatives.map((alt) => (
+                      <SaveChip key={alt} text={alt} sourceTitle="speaking" locale={locale} />
+                    ))}
+                  </div>
                 </div>
               ))}
             </>
           )}
           {tab === "grammar" && (
             <div role="tablist" className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
-              {(["err", "fixed"] as const).map((g) => <button key={g} type="button" role="tab" aria-selected={gtab === g} onClick={() => setGtab(g)} className={segCls(gtab === g)}>{tr(`s4.gTab.${g}`)}</button>)}
+              {(["err", "fixed"] as const).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  role="tab"
+                  aria-selected={gtab === g}
+                  onClick={() => setGtab(g)}
+                  className={segCls(gtab === g)}
+                >
+                  {tr(`s4.gTab.${g}`)}
+                </button>
+              ))}
             </div>
           )}
           <div>
@@ -171,9 +254,18 @@ export function SpeakingDetail({ data, locale, initialTab, clean }: { data: Spea
                   <div className="divide-y">
                     {shownIssues.map((i, k) =>
                       tab === "grammar" && gtab === "fixed" ? (
-                        <p key={i.id} className="py-2 text-sm text-success">{i.fix}</p>
+                        <p key={i.id} className="py-2 text-sm text-success">
+                          {i.fix}
+                        </p>
                       ) : (
-                        <IssueRow key={i.id} issue={i} n={k + 1} locale={locale} showGrammar={tab === "grammar"} extra={i.ipa ? <p className="font-mono text-xs">{i.ipa}</p> : null} />
+                        <IssueRow
+                          key={i.id}
+                          issue={i}
+                          n={k + 1}
+                          locale={locale}
+                          showGrammar={tab === "grammar"}
+                          extra={i.ipa ? <p className="font-mono text-xs">{i.ipa}</p> : null}
+                        />
                       ),
                     )}
                   </div>

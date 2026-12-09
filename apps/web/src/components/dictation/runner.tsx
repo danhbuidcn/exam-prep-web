@@ -28,17 +28,41 @@ export type DictationLesson = {
   id: string;
   title: string;
   titleVi: string | null;
-  sentences: { audioUrl: string | null; boxes: number; pieces: { lead: string; trail: string; word: number; length: number; shown: string | null }[] }[];
+  sentences: {
+    audioUrl: string | null;
+    boxes: number;
+    pieces: { lead: string; trail: string; word: number; length: number; shown: string | null }[];
+  }[];
   attempt: { id: string; index: number; results: unknown[] } | null;
   nextId: string | null;
 };
-type CheckResult = { marks: boolean[]; expected: string[]; correct: number; total: number; firstScore: { xp: number } | null; text: string; vi: string };
+type CheckResult = {
+  marks: boolean[];
+  expected: string[];
+  correct: number;
+  total: number;
+  firstScore: { xp: number } | null;
+  text: string;
+  vi: string;
+};
 type Summary = { accuracy: number | null; hints: number; xp: number; wrongWords: string[] };
 const SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5"];
 const REPLAYS: ReplaySetting[] = ["0", "1", "2", "3", "inf"];
 const GAPS: GapSetting[] = ["0.5", "1", "2", "3"];
 
-export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null }: { lesson: DictationLesson; attempt: { id: string; index: number } | null; mode: DictationMode; locale: Locale; roadNode?: string | null }) {
+export function DictationRunner({
+  lesson,
+  attempt,
+  mode,
+  locale,
+  roadNode = null,
+}: {
+  lesson: DictationLesson;
+  attempt: { id: string; index: number } | null;
+  mode: DictationMode;
+  locale: Locale;
+  roadNode?: string | null;
+}) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const title = lessonTitle(lesson, locale);
@@ -70,11 +94,12 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
   const filled = positions.filter((_, k) => values[k]?.trim()).length;
   const isLast = index >= total - 1;
 
-  const focusBox = (k: number) => setTimeout(() => {
-    const el = boxRefs.current[k];
-    el?.focus();
-    el?.setSelectionRange(el.value.length, el.value.length);
-  }, 30);
+  const focusBox = (k: number) =>
+    setTimeout(() => {
+      const el = boxRefs.current[k];
+      el?.focus();
+      el?.setSelectionRange(el.value.length, el.value.length);
+    }, 30);
 
   const savePosition = useCallback(async () => {
     if (attemptId.current) await s3Action("PUT", `/ielts/dictation/attempts/${attemptId.current}`, { index }).catch(() => undefined);
@@ -108,7 +133,8 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
         e.preventDefault();
         backRef.current();
       }
-      if (e.key === "Enter" && !(e.target instanceof Element && e.target.closest("input, textarea, button, a, [role=dialog]"))) checkRef.current();
+      if (e.key === "Enter" && !(e.target instanceof Element && e.target.closest("input, textarea, button, a, [role=dialog]")))
+        checkRef.current();
     };
     const up = (e: KeyboardEvent) => {
       if (e.key === "Control" && ctrlAlone) void player.play();
@@ -125,17 +151,21 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     };
   }, [player, summary]);
 
-  const leave = (href: string) => run(async () => {
-    player.stop();
-    if (!summary) await savePosition();
-    router.push(href);
-  });
+  const leave = (href: string) =>
+    run(async () => {
+      player.stop();
+      if (!summary) await savePosition();
+      router.push(href);
+    });
 
   const check = () => {
     if (graded || pending) return;
     run(async () => {
       try {
-        const res = await s3Action<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, { index, answers: positions.map((_, k) => values[k]?.trim() ?? "") });
+        const res = await s3Action<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, {
+          index,
+          answers: positions.map((_, k) => values[k]?.trim() ?? ""),
+        });
         setGraded(res);
         setTimeout(() => nextRef.current?.focus(), 30);
       } catch {
@@ -148,7 +178,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
 
   const fix = () => {
     if (!graded) return;
-    setValues((cur) => positions.map((_, k) => (graded.marks[k] ? cur[k] ?? "" : "")));
+    setValues((cur) => positions.map((_, k) => (graded.marks[k] ? (cur[k] ?? "") : "")));
     setGraded(null);
     focusBox(Math.max(0, graded.marks.indexOf(false)));
   };
@@ -164,7 +194,7 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     lastBox.current = null;
     if (!saved) focusBox(0);
   };
-  const canBack = index > 0 && !summary && (index - 1) in snapshots.current;
+  const canBack = index > 0 && !summary && index - 1 in snapshots.current;
   const back = () => canBack && go(index - 1);
   const backRef = useRef(back);
   backRef.current = back;
@@ -202,7 +232,10 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     const box = k;
     run(async () => {
       try {
-        const { letter } = await s3Action<{ letter: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/hint`, { index, box });
+        const { letter } = await s3Action<{ letter: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/hint`, {
+          index,
+          box,
+        });
         setValues((cur) => {
           const copy = [...cur];
           copy[box] = letter;
@@ -240,16 +273,19 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
     focusBox(0);
   };
 
-  const saveWrong = () => run(async () => {
-    if (!summary) return;
-    const results = await Promise.allSettled(
-      summary.wrongWords.map((text) => s3Action("POST", "/ielts/vocab/words", { kind: "word", text, source: "dictation", sourceTitle: title })),
-    );
-    if (results.some((r) => r.status === "fulfilled")) {
-      setSavedWrong(true);
-      toast.success(tr("dictation.savedWrong"));
-    } else toast.error(tr("dictation.failed"));
-  });
+  const saveWrong = () =>
+    run(async () => {
+      if (!summary) return;
+      const results = await Promise.allSettled(
+        summary.wrongWords.map((text) =>
+          s3Action("POST", "/ielts/vocab/words", { kind: "word", text, source: "dictation", sourceTitle: title }),
+        ),
+      );
+      if (results.some((r) => r.status === "fulfilled")) {
+        setSavedWrong(true);
+        toast.success(tr("dictation.savedWrong"));
+      } else toast.error(tr("dictation.failed"));
+    });
 
   const onBoxKey = (k: number) => (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === " ") {
@@ -266,13 +302,20 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
       full
       label={tr("dictation.mode")}
       value={mode}
-      options={[["full", tr("dictation.modeFull")], ["blanks", tr("dictation.modeBlanks")]]}
+      options={[
+        ["full", tr("dictation.modeFull")],
+        ["blanks", tr("dictation.modeBlanks")],
+      ]}
       onChange={(m) => m !== mode && leave(withRoadNode(`/ielts/dictation/${lesson.id}?mode=${m}`, roadNode))}
     />
   );
   const header = (
     <TakeHeader
-      exit={roadNode ? { label: tr("road.exit"), onClick: () => leave(ROAD_HREF) } : { label: tr("dictation.back"), onClick: () => leave("/ielts/dictation") }}
+      exit={
+        roadNode
+          ? { label: tr("road.exit"), onClick: () => leave(ROAD_HREF) }
+          : { label: tr("dictation.back"), onClick: () => leave("/ielts/dictation") }
+      }
       title={title}
       below={
         <>
@@ -289,7 +332,14 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
       }
     >
       <span className="flex-1" />
-      <button type="button" onClick={back} disabled={!canBack} aria-label={tr("step.back")} title="Alt+←" className="flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent">
+      <button
+        type="button"
+        onClick={back}
+        disabled={!canBack}
+        aria-label={tr("step.back")}
+        title="Alt+←"
+        className="flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent"
+      >
         <ArrowLeft className="size-4" aria-hidden />
         <span className="hidden sm:inline">{tr("step.back")}</span>
       </button>
@@ -329,9 +379,18 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
               <p>{tr("dictation.noWrong")}</p>
             )}
             <div className="flex flex-wrap justify-center gap-2">
-              <Button variant="card" size="form" disabled={pending} onClick={redo}>{tr("dictation.redo")}</Button>
+              <Button variant="card" size="form" disabled={pending} onClick={redo}>
+                {tr("dictation.redo")}
+              </Button>
               {lesson.nextId && !roadNode && (
-                <Button size="form" className="font-bold" nativeButton={false} render={<Link href={`/ielts/dictation/${lesson.nextId}?mode=${mode}`} />}>{tr("dictation.nextLesson")}</Button>
+                <Button
+                  size="form"
+                  className="font-bold"
+                  nativeButton={false}
+                  render={<Link href={`/ielts/dictation/${lesson.nextId}?mode=${mode}`} />}
+                >
+                  {tr("dictation.nextLesson")}
+                </Button>
               )}
             </div>
             {roadNode && <RoadFinish node={roadNode} locale={locale} title={title} className="border-t pt-4" />}
@@ -351,14 +410,22 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
             <div role="alert" className="space-y-2 rounded-2xl border border-destructive/40 bg-destructive/8 p-4">
               <b className="block text-destructive">{tr("dictation.audioError")}</b>
               <div className="flex flex-wrap justify-end gap-2">
-                <Button variant="card" className="h-11" onClick={() => void player.play()}>{tr("dictation.retry")}</Button>
-                <Button variant="ghost" className="h-11 text-destructive" disabled={pending} onClick={reveal}>{tr(revealed !== null ? "dictation.hideSentence" : "dictation.showSentence")}</Button>
+                <Button variant="card" className="h-11" onClick={() => void player.play()}>
+                  {tr("dictation.retry")}
+                </Button>
+                <Button variant="ghost" className="h-11 text-destructive" disabled={pending} onClick={reveal}>
+                  {tr(revealed !== null ? "dictation.hideSentence" : "dictation.showSentence")}
+                </Button>
               </div>
               {revealed !== null && <p lang="en">{revealed}</p>}
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted p-3">
-              <Button className="h-12 gap-2 px-5 text-base font-bold" onClick={() => (player.playing ? player.stop() : void player.play())} aria-label={tr(player.playing ? "dictation.pause" : "dictation.play")}>
+              <Button
+                className="h-12 gap-2 px-5 text-base font-bold"
+                onClick={() => (player.playing ? player.stop() : void player.play())}
+                aria-label={tr(player.playing ? "dictation.pause" : "dictation.play")}
+              >
                 {player.playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
                 {tr(player.playing ? "dictation.pause" : "dictation.play")}
               </Button>
@@ -370,7 +437,14 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
                 className="ml-auto w-36"
                 replay={settings.replay}
                 gap={settings.gap}
-                replayOptions={REPLAYS.map((v) => [v, v === "0" ? tr("dictation.replayOff") : v === "inf" ? tr("dictation.replayLoop") : fill(tr("dictation.replayTimes"), { n: v })])}
+                replayOptions={REPLAYS.map((v) => [
+                  v,
+                  v === "0"
+                    ? tr("dictation.replayOff")
+                    : v === "inf"
+                      ? tr("dictation.replayLoop")
+                      : fill(tr("dictation.replayTimes"), { n: v }),
+                ])}
                 gapOptions={GAPS.map((v) => [v, fill(tr("dictation.gapSeconds"), { n: v })])}
                 label={tr("dictation.autoReplay")}
                 gapLabel={tr("dictation.gap")}
@@ -378,20 +452,35 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
                 onReplay={(replay) => updateSettings({ replay })}
                 onGap={(gap) => updateSettings({ gap })}
               />
-              <Picker className="w-24" label={tr("dictation.speed")} value={speed} options={SPEEDS.map((v) => [v, `${v}×`])} onChange={(v) => setRate(Number(v))} />
+              <Picker
+                className="w-24"
+                label={tr("dictation.speed")}
+                value={speed}
+                options={SPEEDS.map((v) => [v, `${v}×`])}
+                onChange={(v) => setRate(Number(v))}
+              />
             </div>
           )}
 
           <div lang="en" className="flex flex-wrap items-start gap-x-2 gap-y-3 text-lg leading-10">
             {sentence.pieces.map((piece, i) => {
               const k = boxOf.get(piece.word) ?? -1;
-              if (k < 0) return <span key={i}>{piece.lead}{piece.shown ?? ""}{piece.trail}</span>;
+              if (k < 0)
+                return (
+                  <span key={i}>
+                    {piece.lead}
+                    {piece.shown ?? ""}
+                    {piece.trail}
+                  </span>
+                );
               const mark = graded ? graded.marks[k] : null;
               return (
                 <span key={i} className="inline-grid grid-cols-[auto_auto_auto] items-start">
                   <span>{piece.lead}</span>
                   <input
-                    ref={(el) => { boxRefs.current[k] = el; }}
+                    ref={(el) => {
+                      boxRefs.current[k] = el;
+                    }}
                     value={values[k] ?? ""}
                     readOnly={!!graded}
                     onChange={(e) => {
@@ -419,31 +508,53 @@ export function DictationRunner({ lesson, attempt, mode, locale, roadNode = null
                     )}
                   />
                   <span>{piece.trail}</span>
-                  {mark === false && <small className="col-start-2 text-center text-xs font-semibold leading-4 text-success">{graded!.expected[k]}</small>}
+                  {mark === false && (
+                    <small className="col-start-2 text-center text-xs font-semibold leading-4 text-success">{graded!.expected[k]}</small>
+                  )}
                 </span>
               );
             })}
           </div>
 
           {graded ? (
-            <div className={cn("space-y-2 rounded-2xl border p-4", allOk ? "border-success/40 bg-success/10" : "border-destructive/40 bg-destructive/8")}>
-              <b lang="en" className={cn("block", allOk ? "text-success" : "text-destructive")}>{graded.text}</b>
+            <div
+              className={cn(
+                "space-y-2 rounded-2xl border p-4",
+                allOk ? "border-success/40 bg-success/10" : "border-destructive/40 bg-destructive/8",
+              )}
+            >
+              <b lang="en" className={cn("block", allOk ? "text-success" : "text-destructive")}>
+                {graded.text}
+              </b>
               <p>{graded.vi}</p>
               <p className="text-sm text-muted-foreground">
                 {fill(tr("dictation.score"), { x: graded.correct, y: graded.total, xp: graded.firstScore?.xp ?? 0 })}
                 {!allOk && ` · ${tr("dictation.fixNote")}`}
               </p>
               <div className="flex flex-wrap justify-end gap-2">
-                {!allOk && <Button variant="card" size="form" onClick={fix}>{tr("dictation.fix")}</Button>}
-                <Button ref={nextRef} size="form" className="font-bold" disabled={pending} onClick={next}>{tr(isLast ? "dictation.toSummary" : "dictation.next")}</Button>
+                {!allOk && (
+                  <Button variant="card" size="form" onClick={fix}>
+                    {tr("dictation.fix")}
+                  </Button>
+                )}
+                <Button ref={nextRef} size="form" className="font-bold" disabled={pending} onClick={next}>
+                  {tr(isLast ? "dictation.toSummary" : "dictation.next")}
+                </Button>
               </div>
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm text-muted-foreground" aria-live="polite">{fill(tr("dictation.filled"), { x: filled, y: positions.length })}</span>
+              <span className="text-sm text-muted-foreground" aria-live="polite">
+                {fill(tr("dictation.filled"), { x: filled, y: positions.length })}
+              </span>
               <span className="flex gap-2">
-                <Button variant="ghost" className="h-11 px-4 font-semibold" onClick={hint} onPointerDown={(e) => e.preventDefault()}>{tr("dictation.hint")}</Button>
-                <Button size="form" className="font-bold" disabled={pending} onClick={check}>{tr("dictation.check")}<KbdHint keys="Enter" /></Button>
+                <Button variant="ghost" className="h-11 px-4 font-semibold" onClick={hint} onPointerDown={(e) => e.preventDefault()}>
+                  {tr("dictation.hint")}
+                </Button>
+                <Button size="form" className="font-bold" disabled={pending} onClick={check}>
+                  {tr("dictation.check")}
+                  <KbdHint keys="Enter" />
+                </Button>
               </span>
             </div>
           )}

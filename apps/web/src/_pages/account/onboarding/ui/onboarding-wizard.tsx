@@ -37,7 +37,10 @@ function Option({ on, onClick, label, hint, multi }: { on: boolean; onClick: () 
       role={multi ? "checkbox" : "radio"}
       aria-checked={on}
       onClick={onClick}
-      className={cn("rounded-xl border p-4 text-left transition-colors hover:bg-muted", on && "border-primary bg-primary/10 ring-1 ring-primary")}
+      className={cn(
+        "rounded-xl border p-4 text-left transition-colors hover:bg-muted",
+        on && "border-primary bg-primary/10 ring-1 ring-primary",
+      )}
     >
       <span className="block font-medium">{label}</span>
       {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
@@ -45,7 +48,17 @@ function Option({ on, onClick, label, hint, multi }: { on: boolean; onClick: () 
   );
 }
 
-export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Locale; initialName: string; daysPerWeek: number; today: string }) {
+export function Wizard({
+  locale,
+  initialName,
+  daysPerWeek,
+  today,
+}: {
+  locale: Locale;
+  initialName: string;
+  daysPerWeek: number;
+  today: string;
+}) {
   const [step, setStep] = useState(1);
   const [d, setD] = useState<Draft>(() => initialDraft(initialName));
   const [error, setError] = useState<string | null>(null);
@@ -71,14 +84,23 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     body = (
       <div className="space-y-1.5">
         <Label htmlFor="display_name">{tr("obName")}</Label>
-        <Input id="display_name" value={d.display_name} maxLength={50} autoComplete="given-name" className="h-10" onChange={(e) => set({ display_name: e.target.value })} />
+        <Input
+          id="display_name"
+          value={d.display_name}
+          maxLength={50}
+          autoComplete="given-name"
+          className="h-10"
+          onChange={(e) => set({ display_name: e.target.value })}
+        />
       </div>
     );
   } else if (step === 2) {
     title = tr("obQ2");
     body = (
       <div className={grid} role="radiogroup">
-        {PURPOSES.map((p) => <Option key={p} on={d.purpose === p} label={tr(`purpose.${p}`)} onClick={() => set({ purpose: p })} />)}
+        {PURPOSES.map((p) => (
+          <Option key={p} on={d.purpose === p} label={tr(`purpose.${p}`)} onClick={() => set({ purpose: p })} />
+        ))}
       </div>
     );
   } else if (step === 3) {
@@ -87,7 +109,12 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
       <div className="grid gap-3" role="radiogroup">
         <Option on={d.ielts_module === "academic"} label={tr("moduleAcademic")} onClick={() => set({ ielts_module: "academic" })} />
         <Option on={d.ielts_module === "general"} label={tr("moduleGeneral")} onClick={() => set({ ielts_module: "general" })} />
-        <Option on={d.ielts_module === "unsure"} label={tr("moduleUnsure")} hint={tr("moduleUnsureHint")} onClick={() => set({ ielts_module: "unsure" })} />
+        <Option
+          on={d.ielts_module === "unsure"}
+          label={tr("moduleUnsure")}
+          hint={tr("moduleUnsureHint")}
+          onClick={() => set({ ielts_module: "unsure" })}
+        />
       </div>
     );
   } else if (step === 4) {
@@ -95,7 +122,9 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     body = (
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-3" role="radiogroup">
-          {EXPERIENCES.map((x) => <Option key={x} on={d.exam_experience === x} label={tr(`exp.${x}`)} onClick={() => set({ exam_experience: x })} />)}
+          {EXPERIENCES.map((x) => (
+            <Option key={x} on={d.exam_experience === x} label={tr(`exp.${x}`)} onClick={() => set({ exam_experience: x })} />
+          ))}
         </div>
         {d.exam_experience && d.exam_experience !== "first" && (
           <div className="space-y-1.5">
@@ -107,7 +136,11 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
               onChange={(e) => set({ current_band: e.target.value === "" ? null : Number(e.target.value) })}
             >
               <option value="">{tr("obBandUnknown")}</option>
-              {BAND_CHOICES.map((b) => <option key={b} value={b}>{b.toFixed(1)}</option>)}
+              {BAND_CHOICES.map((b) => (
+                <option key={b} value={b}>
+                  {b.toFixed(1)}
+                </option>
+              ))}
             </select>
           </div>
         )}
@@ -118,7 +151,9 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     body = (
       <div className="space-y-5">
         <div className="grid grid-cols-4 gap-3" role="radiogroup">
-          {TARGET_BANDS.map((b) => <Option key={b} on={d.target_overall === b} label={b.toFixed(1)} onClick={() => set({ target_overall: b })} />)}
+          {TARGET_BANDS.map((b) => (
+            <Option key={b} on={d.target_overall === b} label={b.toFixed(1)} onClick={() => set({ target_overall: b })} />
+          ))}
         </div>
         <div>
           <p className="mb-2 text-sm font-medium">{tr("obSkillTargets")}</p>
@@ -140,7 +175,9 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
       set({ difficulties: d.difficulties.includes(x) ? d.difficulties.filter((y) => y !== x) : [...d.difficulties, x] });
     body = (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {DIFFICULTIES.map((x) => <Option key={x} multi on={d.difficulties.includes(x)} label={tr(`diff.${x}`)} onClick={() => toggle(x)} />)}
+        {DIFFICULTIES.map((x) => (
+          <Option key={x} multi on={d.difficulties.includes(x)} label={tr(`diff.${x}`)} onClick={() => toggle(x)} />
+        ))}
       </div>
     );
   } else if (step === 7) {
@@ -151,11 +188,30 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
       <div className="space-y-4">
         <div className="space-y-1.5">
           <p className="font-medium">{tr("obExamDate")}</p>
-          <DatePicker full value={d.exam_date} min={today} today={today} label={tr("obExamDate")} locale={locale} invalid={past} disabled={d.no_exam_date} onChange={(v) => set({ exam_date: v })} />
-          {past && <p role="alert" className="text-sm text-destructive">{validationMessages[locale].errExamDatePast}</p>}
+          <DatePicker
+            full
+            value={d.exam_date}
+            min={today}
+            today={today}
+            label={tr("obExamDate")}
+            locale={locale}
+            invalid={past}
+            disabled={d.no_exam_date}
+            onChange={(v) => set({ exam_date: v })}
+          />
+          {past && (
+            <p role="alert" className="text-sm text-destructive">
+              {validationMessages[locale].errExamDatePast}
+            </p>
+          )}
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="size-4 accent-primary" checked={d.no_exam_date} onChange={(e) => set({ no_exam_date: e.target.checked })} />
+          <input
+            type="checkbox"
+            className="size-4 accent-primary"
+            checked={d.no_exam_date}
+            onChange={(e) => set({ no_exam_date: e.target.checked })}
+          />
           {tr("obNoExamDate")}
         </label>
         {weeks !== null && <p className="rounded-lg bg-primary/10 p-3 text-sm">{fill(tr("obWeeksLeft"), { n: weeks })}</p>}
@@ -167,13 +223,23 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
       <div className="space-y-6">
         <div className={grid} role="radiogroup">
           {MINUTES.map((m) => (
-            <Option key={m} on={d.minutes_per_day === m} label={fill(tr(m === 120 ? "obMinutesMore" : "obMinutes"), { n: m })} onClick={() => set({ minutes_per_day: m })} />
+            <Option
+              key={m}
+              on={d.minutes_per_day === m}
+              label={fill(tr(m === 120 ? "obMinutesMore" : "obMinutes"), { n: m })}
+              onClick={() => set({ minutes_per_day: m })}
+            />
           ))}
         </div>
         <div className="space-y-2">
           <p className="font-medium">{tr("pace.surveyTitle")}</p>
           <p className="text-sm text-muted-foreground">{tr("pace.surveySub")}</p>
-          <PaceOptions locale={locale} value={d.road_pace} onChange={(road_pace) => set({ road_pace })} options={ROAD_PACES.map((pace) => ({ pace }))} />
+          <PaceOptions
+            locale={locale}
+            value={d.road_pace}
+            onChange={(road_pace) => set({ road_pace })}
+            options={ROAD_PACES.map((pace) => ({ pace }))}
+          />
         </div>
       </div>
     );
@@ -185,10 +251,17 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
         <p className="text-3xl font-semibold">{fill(tr("obHoursPerWeek"), { n: plan.hoursPerWeek })}</p>
         {plan.veryAmbitious ? (
           <p role="status" className="rounded-lg bg-amber-500/15 p-3 text-sm">
-            {fill(tr("obAmbitious"), { gain: plan.bandsToGain, min: plan.hoursNeeded.min, max: plan.hoursNeeded.max, have: plan.hoursAvailable ?? 0 })}
+            {fill(tr("obAmbitious"), {
+              gain: plan.bandsToGain,
+              min: plan.hoursNeeded.min,
+              max: plan.hoursNeeded.max,
+              have: plan.hoursAvailable ?? 0,
+            })}
           </p>
         ) : (
-          <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm">{tr("obEnough")}</p>
+          <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm">
+            {tr("obEnough")}
+          </p>
         )}
       </div>
     );
@@ -198,8 +271,20 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     body = (
       <div className="space-y-1.5">
         <Label htmlFor="reminder_time">{tr("obReminder")}</Label>
-        <Input id="reminder_time" inputMode="numeric" maxLength={5} value={d.reminder_time} aria-invalid={bad} className="h-10" onChange={(e) => set({ reminder_time: e.target.value })} />
-        {!valid && d.reminder_time.length >= 4 && <p role="alert" className="text-sm text-destructive">{validationMessages[locale].errReminderRange}</p>}
+        <Input
+          id="reminder_time"
+          inputMode="numeric"
+          maxLength={5}
+          value={d.reminder_time}
+          aria-invalid={bad}
+          className="h-10"
+          onChange={(e) => set({ reminder_time: e.target.value })}
+        />
+        {!valid && d.reminder_time.length >= 4 && (
+          <p role="alert" className="text-sm text-destructive">
+            {validationMessages[locale].errReminderRange}
+          </p>
+        )}
       </div>
     );
   }
@@ -208,8 +293,16 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
     <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 p-4 sm:p-8">
       <header className="space-y-2">
         <p className="text-lg font-semibold text-primary-text">Exam Prep</p>
-        <small className="text-muted-foreground">{tr("obStep")} {step}/{STEP_COUNT}</small>
-        <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={STEP_COUNT}>
+        <small className="text-muted-foreground">
+          {tr("obStep")} {step}/{STEP_COUNT}
+        </small>
+        <div
+          className="h-2 overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-valuenow={step}
+          aria-valuemin={1}
+          aria-valuemax={STEP_COUNT}
+        >
           <div className="h-full bg-primary transition-all" style={{ width: `${(step / STEP_COUNT) * 100}%` }} />
         </div>
       </header>
@@ -218,13 +311,35 @@ export function Wizard({ locale, initialName, daysPerWeek, today }: { locale: Lo
         {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
         {body}
       </section>
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <nav className="flex items-center justify-between">
-        {step > 1 ? <Button type="button" variant="outline" className="h-10" onClick={() => setStep(step - 1)}>{tr("obBack")}</Button> : <span />}
-        {step < STEP_COUNT ? (
-          <Button type="button" className="h-10" disabled={!valid} onClick={() => { setError(null); setStep(step + 1); }}>{tr("obNext")}</Button>
+        {step > 1 ? (
+          <Button type="button" variant="outline" className="h-10" onClick={() => setStep(step - 1)}>
+            {tr("obBack")}
+          </Button>
         ) : (
-          <Button type="button" className="h-10" disabled={!valid || pending} onClick={finish}>{tr("obFinish")}</Button>
+          <span />
+        )}
+        {step < STEP_COUNT ? (
+          <Button
+            type="button"
+            className="h-10"
+            disabled={!valid}
+            onClick={() => {
+              setError(null);
+              setStep(step + 1);
+            }}
+          >
+            {tr("obNext")}
+          </Button>
+        ) : (
+          <Button type="button" className="h-10" disabled={!valid || pending} onClick={finish}>
+            {tr("obFinish")}
+          </Button>
         )}
       </nav>
     </main>

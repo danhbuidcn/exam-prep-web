@@ -15,8 +15,18 @@ const TIMEZONES = ["Asia/Ho_Chi_Minh", "Asia/Tokyo", "Asia/Singapore", "Europe/L
 export const bandValue = (v: string) => (v === "" ? "" : Number(v).toFixed(1));
 export const timezoneOptions = (tr: Tr, current: string): Option[] =>
   (TIMEZONES.includes(current) ? TIMEZONES : [current, ...TIMEZONES]).map((z) => [z, tr(`tz.${z}`)]);
-export const moduleOptions = (tr: Tr): [("academic" | "general"), string][] => [["academic", tr("moduleAcademic")], ["general", tr("moduleGeneral")]];
+export const moduleOptions = (tr: Tr): ["academic" | "general", string][] => [
+  ["academic", tr("moduleAcademic")],
+  ["general", tr("moduleGeneral")],
+];
 export const programOptions: [Program, string][] = PROGRAMS.map((p) => [p, p.toUpperCase()]);
-export const themeOptions = (tr: Tr): [("system" | "light" | "dark"), string][] => [["system", tr("themeSystemShort")], ["light", tr("themeLight")], ["dark", tr("themeDark")]];
-export const localeOptions = (tr: Tr): [("vi" | "en"), string][] => [["vi", tr("langVi")], ["en", tr("langEn")]];
+export const themeOptions = (tr: Tr): ["system" | "light" | "dark", string][] => [
+  ["system", tr("themeSystemShort")],
+  ["light", tr("themeLight")],
+  ["dark", tr("themeDark")],
+];
+export const localeOptions = (tr: Tr): ["vi" | "en", string][] => [
+  ["vi", tr("langVi")],
+  ["en", tr("langEn")],
+];
 export const labelOf = (options: Option[], value: string) => options.find(([v]) => v === value)?.[1] ?? value;

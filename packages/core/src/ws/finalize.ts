@@ -15,11 +15,20 @@ function normaliseDistribution(d: Partial<Record<string, number>>): Record<strin
 }
 
 function orderImprovement<T extends { priority: boolean }>(items: T[]): T[] {
-  const first = Math.max(0, items.findIndex((x) => x.priority));
-  return items.map((x, i) => ({ ...x, priority: i === first })).sort((a, b) => Number(b.priority) - Number(a.priority)).slice(0, 3);
+  const first = Math.max(
+    0,
+    items.findIndex((x) => x.priority),
+  );
+  return items
+    .map((x, i) => ({ ...x, priority: i === first }))
+    .sort((a, b) => Number(b.priority) - Number(a.priority))
+    .slice(0, 3);
 }
 
-export function finalizeWriting(raw: WritingResult, input: { text: string; sentences: string[]; wordCount: number }): WritingResult & { bands: WritingResult["bands"] & { overall: number } } {
+export function finalizeWriting(
+  raw: WritingResult,
+  input: { text: string; sentences: string[]; wordCount: number },
+): WritingResult & { bands: WritingResult["bands"] & { overall: number } } {
   const bands = {
     task: roundHalfBand(raw.bands.task),
     coherence: roundHalfBand(raw.bands.coherence),
@@ -31,10 +40,20 @@ export function finalizeWriting(raw: WritingResult, input: { text: string; sente
     .filter((i) => contains(input.text, i.quote))
     .map((i, k) => {
       const at = input.sentences.findIndex((s) => contains(s, i.quote));
-      return { ...i, id: `i${k + 1}`, sentence_index: contains(input.sentences[i.sentence_index] ?? "", i.quote) ? i.sentence_index : Math.max(0, at) };
+      return {
+        ...i,
+        id: `i${k + 1}`,
+        sentence_index: contains(input.sentences[i.sentence_index] ?? "", i.quote) ? i.sentence_index : Math.max(0, at),
+      };
     });
   const upgrades = raw.sentence_upgrades
-    .map((u) => ({ ...u, original: input.sentences[u.sentence_index] && contains(input.sentences[u.sentence_index], u.original.slice(0, 20)) ? input.sentences[u.sentence_index] : u.original }))
+    .map((u) => ({
+      ...u,
+      original:
+        input.sentences[u.sentence_index] && contains(input.sentences[u.sentence_index], u.original.slice(0, 20))
+          ? input.sentences[u.sentence_index]
+          : u.original,
+    }))
     .filter((u) => contains(input.text, u.original));
   return {
     ...raw,
@@ -62,7 +81,9 @@ export function finalizeSpeaking(
   const byIndex = new Map(answers.map((a) => [a.index, a.transcript]));
   const inAnswer = (index: number, quote: string) => contains(byIndex.get(index) ?? "", quote);
   const issues = raw.issues
-    .map((i) => (inAnswer(i.answer_index, i.quote) ? i : { ...i, answer_index: answers.find((a) => contains(a.transcript, i.quote))?.index ?? -1 }))
+    .map((i) =>
+      inAnswer(i.answer_index, i.quote) ? i : { ...i, answer_index: answers.find((a) => contains(a.transcript, i.quote))?.index ?? -1 },
+    )
     .filter((i) => i.answer_index >= 0)
     .map((i, k) => ({ ...i, id: `s${k + 1}` }));
   return {

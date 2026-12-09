@@ -4,8 +4,27 @@ import { admin, createTestUser, hasSupabase, type TestUser } from "../test/users
 import type { UserContext } from "../platform/user-context";
 import { checkRewrite, listFeedback, listWsMistakes, revealRewrite, rewriteCards } from "./feedback-service";
 import { fixtureTranscriber, setTranscriber } from "./speech";
-import { finishSpeaking, listSpeaking, refreshSpeaking, saveAnswer, skipAnswer, speakingForTaking, speakingResult, spinImpromptu, startImpromptu, startSpeaking } from "./speaking-service";
-import { listWriting, refreshWriting, saveWritingDraft, startWriting, submitWriting, writingForTaking, writingResult } from "./writing-service";
+import {
+  finishSpeaking,
+  listSpeaking,
+  refreshSpeaking,
+  saveAnswer,
+  skipAnswer,
+  speakingForTaking,
+  speakingResult,
+  spinImpromptu,
+  startImpromptu,
+  startSpeaking,
+} from "./speaking-service";
+import {
+  listWriting,
+  refreshWriting,
+  saveWritingDraft,
+  startWriting,
+  submitWriting,
+  writingForTaking,
+  writingResult,
+} from "./writing-service";
 
 const ready = hasSupabase && hasContentDb;
 
@@ -62,7 +81,10 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     await expect(writingForTaking(cb, attemptId)).rejects.toThrow();
 
     const res = await submitWriting(ca, attemptId, { texts: { 1: words(80), 2: words(124) }, elapsedSeconds: 100 });
-    expect(res.tasks).toEqual([{ task: 1, status: "grading", wordCount: 80 }, { task: 2, status: "too_short", wordCount: 124 }]);
+    expect(res.tasks).toEqual([
+      { task: 1, status: "grading", wordCount: 80 },
+      { task: 2, status: "too_short", wordCount: 124 },
+    ]);
     expect(res.xp).toBe(20);
     const { data: subs } = await admin().from("writing_submissions").select("task, ai_job_id").eq("attempt_id", attemptId).order("task");
     expect(subs![0].ai_job_id).not.toBeNull();
@@ -143,9 +165,13 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     const first = await saveAnswer(ca, attemptId, { index: 0, durationMs: 12000, silent: false, audio, mimeType: "audio/webm" });
     expect(first.status).toBe("transcribed");
     expect(first.metrics!.wpm).toBeGreaterThan(0);
-    expect((await saveAnswer(ca, attemptId, { index: 1, durationMs: 3000, silent: true, audio: null, mimeType: "audio/webm" })).status).toBe("silent");
+    expect(
+      (await saveAnswer(ca, attemptId, { index: 1, durationMs: 3000, silent: true, audio: null, mimeType: "audio/webm" })).status,
+    ).toBe("silent");
     await skipAnswer(ca, attemptId, 2);
-    await expect(saveAnswer(cb, attemptId, { index: 3, durationMs: 1000, silent: true, audio: null, mimeType: "audio/webm" })).rejects.toThrow();
+    await expect(
+      saveAnswer(cb, attemptId, { index: 3, durationMs: 1000, silent: true, audio: null, mimeType: "audio/webm" }),
+    ).rejects.toThrow();
 
     const done = await finishSpeaking(ca, attemptId);
     expect(done.xp).toBe(20);
@@ -171,7 +197,13 @@ describe.skipIf(!ready)("S4 services (local Supabase)", () => {
     try {
       const test = (await listSpeaking(ca)).tests[1];
       const { attemptId } = await startSpeaking(ca, { testId: test.id, parts: [2] });
-      const saved = await saveAnswer(ca, attemptId, { index: 0, durationMs: 40000, silent: false, audio: new Uint8Array([1, 2, 3]), mimeType: "audio/webm" });
+      const saved = await saveAnswer(ca, attemptId, {
+        index: 0,
+        durationMs: 40000,
+        silent: false,
+        audio: new Uint8Array([1, 2, 3]),
+        mimeType: "audio/webm",
+      });
       expect(saved.status).toBe("waiting_whisper");
       await finishSpeaking(ca, attemptId);
       expect((await refreshSpeaking(ca, attemptId)).state).toBe("waiting_whisper");

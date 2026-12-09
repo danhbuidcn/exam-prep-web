@@ -12,8 +12,10 @@ import type { StepAnswer } from "./progress-store";
 type AiStatus = "idle" | "wait" | "unavailable" | "quota" | "failed";
 type Tr = (key: string, vars?: Record<string, string | number>) => string;
 
-const btnPrimary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
-const btnOutline = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold hover:bg-muted disabled:opacity-50";
+const btnPrimary =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
+const btnOutline =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold hover:bg-muted disabled:opacity-50";
 const input = "min-h-11 w-full min-w-0 rounded-xl border bg-background px-3 py-2 text-base disabled:opacity-70";
 
 function speak(text: string, rate: number): boolean {
@@ -27,8 +29,23 @@ function speak(text: string, rate: number): boolean {
   return true;
 }
 
-function Note({ tone, icon: Icon, children, role }: { tone: "ok" | "warn" | "info" | "err"; icon: typeof Check; children: React.ReactNode; role?: string }) {
-  const toneClass = { ok: "bg-success/12 text-success", warn: "bg-warning/12 text-warning", info: "bg-primary/10 text-foreground", err: "bg-destructive/10 text-destructive" }[tone];
+function Note({
+  tone,
+  icon: Icon,
+  children,
+  role,
+}: {
+  tone: "ok" | "warn" | "info" | "err";
+  icon: typeof Check;
+  children: React.ReactNode;
+  role?: string;
+}) {
+  const toneClass = {
+    ok: "bg-success/12 text-success",
+    warn: "bg-warning/12 text-warning",
+    info: "bg-primary/10 text-foreground",
+    err: "bg-destructive/10 text-destructive",
+  }[tone];
   return (
     <div role={role} className={cn("flex flex-wrap items-start gap-2 rounded-xl px-3 py-2 text-sm", toneClass)}>
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -105,7 +122,13 @@ export function ExerciseBlock({
           {ex.options.map((opt, k) => {
             const picked = answer?.value === k && state !== "none";
             const correct = k === ex.answer;
-            const tone = picked ? (gradeChoice(ex, k) ? "border-success bg-success/12" : "border-destructive bg-destructive/10") : state === "reveal" && correct ? "border-success bg-success/12" : "bg-card hover:bg-muted";
+            const tone = picked
+              ? gradeChoice(ex, k)
+                ? "border-success bg-success/12"
+                : "border-destructive bg-destructive/10"
+              : state === "reveal" && correct
+                ? "border-success bg-success/12"
+                : "bg-card hover:bg-muted";
             return (
               <button
                 key={k}
@@ -131,7 +154,11 @@ export function ExerciseBlock({
           <button type="button" disabled={locked} className={btnOutline} onClick={() => play(0.6)}>
             {tr("ex.playSlow")}
           </button>
-          {audioError && <p className="w-full text-sm text-warning" role="alert">{tr("ex.noAudio")}</p>}
+          {audioError && (
+            <p className="w-full text-sm text-warning" role="alert">
+              {tr("ex.noAudio")}
+            </p>
+          )}
         </div>
       )}
 
@@ -186,11 +213,17 @@ export function ExerciseBlock({
         </div>
       )}
 
-      {empty && <p className="text-sm text-warning" role="alert">{tr("ex.empty")}</p>}
+      {empty && (
+        <p className="text-sm text-warning" role="alert">
+          {tr("ex.empty")}
+        </p>
+      )}
 
       {state === "ok" && ex.kind !== "open" && (
         <Note tone="ok" icon={Check}>
-          <p>{tries === 1 ? tr("ex.correct") : tr("ex.correctLate")} {ex.why}</p>
+          <p>
+            {tries === 1 ? tr("ex.correct") : tr("ex.correctLate")} {ex.why}
+          </p>
         </Note>
       )}
       {state === "hint" && ex.kind !== "open" && (
@@ -210,7 +243,9 @@ export function ExerciseBlock({
             <p>{answer.feedback.feedback_vi}</p>
           </Note>
           <Note tone="info" icon={Sparkles}>
-            <p><b>{tr("ex.better")}</b> {answer.feedback.better}</p>
+            <p>
+              <b>{tr("ex.better")}</b> {answer.feedback.better}
+            </p>
           </Note>
         </>
       )}
@@ -227,13 +262,17 @@ export function ExerciseBlock({
       {(ai === "unavailable" || ai === "quota") && (
         <Note tone="warn" icon={Clock} role="alert">
           <p>{tr(ai === "quota" ? "ex.quota" : "ex.unavailable")}</p>
-          <button type="button" className={btnOutline} onClick={skip}>{tr("ex.skip")}</button>
+          <button type="button" className={btnOutline} onClick={skip}>
+            {tr("ex.skip")}
+          </button>
         </Note>
       )}
       {ai === "failed" && (
         <Note tone="err" icon={AlertTriangle} role="alert">
           <p>{tr("ex.failed")}</p>
-          <button type="button" className={btnOutline} onClick={submitOpen}>{tr("ex.retry")}</button>
+          <button type="button" className={btnOutline} onClick={submitOpen}>
+            {tr("ex.retry")}
+          </button>
         </Note>
       )}
     </div>

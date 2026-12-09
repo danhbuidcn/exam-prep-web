@@ -67,7 +67,12 @@ describe.skipIf(!hasSupabase || !hasContent)("ielts endpoints", () => {
 
   it("another user gets 404 on someone else's attempt; bad bodies get 400", async () => {
     const mine = await json(await call("POST", "/ielts/attempts", tokenA, { testId: LISTENING_ID, mode: "drill", parts: [1] }));
-    for (const [method, path] of [["GET", ""], ["GET", "/test"], ["GET", "/result"], ["DELETE", ""]] as const) {
+    for (const [method, path] of [
+      ["GET", ""],
+      ["GET", "/test"],
+      ["GET", "/result"],
+      ["DELETE", ""],
+    ] as const) {
       expect((await call(method, `/ielts/attempts/${mine.id}${path}`, tokenB)).status).toBe(404);
     }
     expect((await call("POST", "/ielts/attempts", tokenA, { testId: "nope", mode: "practice" })).status).toBe(400);
@@ -78,7 +83,10 @@ describe.skipIf(!hasSupabase || !hasContent)("ielts endpoints", () => {
 
   it("error log lists wrong answers; the reason can be changed over the API", async () => {
     const start = await json(await call("POST", "/ielts/attempts", tokenB, { testId: LISTENING_ID, mode: "drill", parts: [1] }));
-    await call("POST", `/ielts/attempts/${start.id}/submit`, tokenB, { answers: { "ielts-l-a1-q1": { value: "wrong" } }, elapsedSeconds: 5 });
+    await call("POST", `/ielts/attempts/${start.id}/submit`, tokenB, {
+      answers: { "ielts-l-a1-q1": { value: "wrong" } },
+      elapsedSeconds: 5,
+    });
     const log = await json(await call("GET", "/ielts/error-log", tokenB));
     expect(log.items).toHaveLength(10);
     expect(log.items.find((i: { number: number }) => i.number === 1)).toMatchObject({ reason: "trap", auto: true });
@@ -87,7 +95,9 @@ describe.skipIf(!hasSupabase || !hasContent)("ielts endpoints", () => {
     const again = await json(await call("GET", "/ielts/error-log", tokenB));
     expect(again.items.find((i: { number: number }) => i.number === 1)).toMatchObject({ reason: "paraphrase", auto: false });
     expect((await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenB, { questionId: "x", reason: "nope" })).status).toBe(400);
-    expect((await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenA, { questionId: "ielts-l-a1-q1", reason: "trap" })).status).toBe(404);
+    expect((await call("PUT", `/ielts/attempts/${start.id}/reason`, tokenA, { questionId: "ielts-l-a1-q1", reason: "trap" })).status).toBe(
+      404,
+    );
   });
 
   it("exam mode over the API: start, section, submit, advance, result", async () => {

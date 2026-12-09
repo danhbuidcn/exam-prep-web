@@ -51,7 +51,8 @@ export const onboardingEn = {
   obQ9: "Your weekly pace",
   obHoursPerWeek: "{n} hours of study per week",
   obEnough: "That is enough time if you follow the plan.",
-  obAmbitious: "Very ambitious. Gaining {gain} bands usually takes about {min}–{max} hours. You will have about {have} hours until the exam.",
+  obAmbitious:
+    "Very ambitious. Gaining {gain} bands usually takes about {min}–{max} hours. You will have about {have} hours until the exam.",
   obQ10: "When should we remind you to study?",
   obReminder: "Reminder time",
   obSaveFailed: "Could not save. Try again.",

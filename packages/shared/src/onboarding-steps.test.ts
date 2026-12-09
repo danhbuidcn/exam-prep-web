@@ -38,7 +38,14 @@ describe("toAnswers", () => {
 
 describe("planFor", () => {
   it("warns when the hours until the exam fall short", () => {
-    const d = { ...initialDraft("Lan"), exam_experience: "mock" as const, current_band: 5.5, target_overall: 7.5, exam_date: "2026-12-06", minutes_per_day: 60 };
+    const d = {
+      ...initialDraft("Lan"),
+      exam_experience: "mock" as const,
+      current_band: 5.5,
+      target_overall: 7.5,
+      exam_date: "2026-12-06",
+      minutes_per_day: 60,
+    };
     expect(planFor(d, 6, today).veryAmbitious).toBe(true);
   });
 

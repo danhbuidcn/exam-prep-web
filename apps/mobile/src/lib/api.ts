@@ -1,6 +1,6 @@
-import { config } from '@/lib/config';
-import { createApiClient } from '@/lib/apiClient';
-import { supabase } from '@/lib/supabase';
+import { config } from "@/lib/config";
+import { createApiClient } from "@/lib/apiClient";
+import { supabase } from "@/lib/supabase";
 
 let unauthorizedHandler: (() => void) | undefined;
 /** The auth provider registers what to do on a 401 (sign out). */

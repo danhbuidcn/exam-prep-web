@@ -13,28 +13,118 @@ import { DayMap } from "./day-map";
 
 const topics = ["family", "daily-life", "education"];
 const unitOf = (n: number, over: Partial<MapUnit> = {}): MapUnit => ({
-  unit: n, tier: n <= 4 ? "pre" : "foundation", topic: topics[n % 3], topicVi: `Chủ đề ${n}`, focusVi: "Phát âm, ngữ pháp", firstDay: (n - 1) * 10 + 1, lastDay: n * 10, state: n < 4 ? "past" : n === 4 ? "current" : "future", mastered: false, done: n < 4 ? 10 : n === 4 ? 6 : 0, total: 10, ...over,
+  unit: n,
+  tier: n <= 4 ? "pre" : "foundation",
+  topic: topics[n % 3],
+  topicVi: `Chủ đề ${n}`,
+  focusVi: "Phát âm, ngữ pháp",
+  firstDay: (n - 1) * 10 + 1,
+  lastDay: n * 10,
+  state: n < 4 ? "past" : n === 4 ? "current" : "future",
+  mastered: false,
+  done: n < 4 ? 10 : n === 4 ? 6 : 0,
+  total: 10,
+  ...over,
 });
 const dayOf = (day: number, over: Partial<MapDay> = {}): MapDay => ({
-  day, state: day < 37 ? "done" : day === 37 ? "current" : "locked", kind: day % 10 === 0 ? "check" : day % 10 === 9 ? "review" : "normal", milestone: null, title: `Bài ${day}`, goal: "Mục tiêu của ngày",
-  items: [1, 2, 3].map((i) => ({ key: `d${day}i${i}`, kind: "grammar" as const, title: `Mục ${i} của ngày ${day}`, minutes: 10, required: i === 1, done: day < 37 || (day === 37 && i === 1) })),
-  done: day < 37 ? 3 : day === 37 ? 1 : 0, reached: day < 37, mastered: false, ...over,
+  day,
+  state: day < 37 ? "done" : day === 37 ? "current" : "locked",
+  kind: day % 10 === 0 ? "check" : day % 10 === 9 ? "review" : "normal",
+  milestone: null,
+  title: `Bài ${day}`,
+  goal: "Mục tiêu của ngày",
+  items: [1, 2, 3].map((i) => ({
+    key: `d${day}i${i}`,
+    kind: "grammar" as const,
+    title: `Mục ${i} của ngày ${day}`,
+    minutes: 10,
+    required: i === 1,
+    done: day < 37 || (day === 37 && i === 1),
+  })),
+  done: day < 37 ? 3 : day === 37 ? 1 : 0,
+  reached: day < 37,
+  mastered: false,
+  ...over,
 });
 const map = (over: Partial<RoadMapData> = {}): RoadMapData => ({
-  current: 37, total: 364, startDay: 1, finished: false, streak: 6, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" }, exam: { questions: 20, minutes: 10 }, unit: 4, currentUnit: 4,
+  current: 37,
+  total: 364,
+  startDay: 1,
+  finished: false,
+  streak: 6,
+  pace: {
+    pace: 12,
+    studyDay: 37,
+    kind: "on" as const,
+    days: 0,
+    minimum: 1,
+    target: 1,
+    doneToday: 0,
+    reached: false,
+    finishOn: "2027-11-26",
+  },
+  exam: { questions: 20, minutes: 10 },
+  unit: 4,
+  currentUnit: 4,
   units: Array.from({ length: 36 }, (_, i) => unitOf(i + 1)),
   milestones: [14, 26, 31, 36].map((unit, i) => ({ m: i + 1, band: [5, 6, 6.5, 7][i], unit, day: [141, 262, 313, 364][i] })),
-  days: Array.from({ length: 10 }, (_, i) => dayOf(31 + i)), ...over,
+  days: Array.from({ length: 10 }, (_, i) => dayOf(31 + i)),
+  ...over,
 });
 const today = (over: Partial<TodayView> = {}): TodayView => ({
-  day: 37, total: 364, finished: false, tier: "pre", unit: 4, title: "Bài 37", goal: "x", minutes: 30, next: 1, reached: true, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" }, startDay: 1, streak: 6, surveyed: true, band: 5.5, upcoming: [],
-  items: [1, 2, 3].map((i) => ({ key: `d37i${i}`, kind: "grammar" as const, ref: "x", title: `Mục ${i} của ngày 37`, minutes: 10, required: i === 1, done: i === 1, href: `/ielts/grammar?from=road&node=d37i${i}` })),
-  week: [36, 37, 38, 39, 40, 41, 42].map((d) => ({ day: d, dot: d < 37 ? ("done" as const) : d === 37 ? ("now" as const) : ("later" as const) })), ...over,
+  day: 37,
+  total: 364,
+  finished: false,
+  tier: "pre",
+  unit: 4,
+  title: "Bài 37",
+  goal: "x",
+  minutes: 30,
+  next: 1,
+  reached: true,
+  allDone: false,
+  tag: null,
+  pace: {
+    pace: 12,
+    studyDay: 37,
+    kind: "on" as const,
+    days: 0,
+    minimum: 1,
+    target: 1,
+    doneToday: 0,
+    reached: false,
+    finishOn: "2027-11-26",
+  },
+  startDay: 1,
+  streak: 6,
+  surveyed: true,
+  band: 5.5,
+  upcoming: [],
+  items: [1, 2, 3].map((i) => ({
+    key: `d37i${i}`,
+    kind: "grammar" as const,
+    ref: "x",
+    title: `Mục ${i} của ngày 37`,
+    minutes: 10,
+    required: i === 1,
+    done: i === 1,
+    href: `/ielts/grammar?from=road&node=d37i${i}`,
+  })),
+  week: [36, 37, 38, 39, 40, 41, 42].map((d) => ({
+    day: d,
+    dot: d < 37 ? ("done" as const) : d === 37 ? ("now" as const) : ("later" as const),
+  })),
+  ...over,
 });
 
 beforeEach(() => {
   vi.clearAllMocks();
-  window.matchMedia = ((query: string) => ({ matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+  window.matchMedia = ((query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  })) as unknown as typeof window.matchMedia;
   window.scrollTo = vi.fn();
   sessionStorage.clear();
 });
@@ -127,8 +217,43 @@ describe("DayMap", () => {
     const { unmount } = render(<DayMap map={skipped} today={today()} locale="vi" />);
     expect(screen.getByTestId("day-21").className).toContain("skip");
     unmount();
-    const ms = map({ current: 141, unit: 14, currentUnit: 14, days: [dayOf(141, { state: "current", kind: "milestone", milestone: 1, items: [{ key: "d141i1", kind: "milestone_check", title: "Kiểm tra mốc 1", minutes: 60, required: true, done: false }], done: 0, reached: false })] });
-    render(<DayMap map={ms} today={today({ day: 141, next: 0, items: [{ key: "d141i1", kind: "milestone_check", ref: "milestone:1", title: "Kiểm tra mốc 1", minutes: 60, required: true, done: false, href: "/ielts/plan/milestone/1?from=road&node=d141i1" }] })} locale="vi" />);
+    const ms = map({
+      current: 141,
+      unit: 14,
+      currentUnit: 14,
+      days: [
+        dayOf(141, {
+          state: "current",
+          kind: "milestone",
+          milestone: 1,
+          items: [{ key: "d141i1", kind: "milestone_check", title: "Kiểm tra mốc 1", minutes: 60, required: true, done: false }],
+          done: 0,
+          reached: false,
+        }),
+      ],
+    });
+    render(
+      <DayMap
+        map={ms}
+        today={today({
+          day: 141,
+          next: 0,
+          items: [
+            {
+              key: "d141i1",
+              kind: "milestone_check",
+              ref: "milestone:1",
+              title: "Kiểm tra mốc 1",
+              minutes: 60,
+              required: true,
+              done: false,
+              href: "/ielts/plan/milestone/1?from=road&node=d141i1",
+            },
+          ],
+        })}
+        locale="vi"
+      />,
+    );
     expect(screen.getByText("Kiểm tra mốc 1", { selector: ".road-un-cap" })).toBeTruthy();
     expect(document.querySelector(".msdiv")!.textContent).toContain("Mốc 1 · Band 5.0");
     expect(document.querySelector(".rtoday")!.textContent).toContain("xong 1 bước là đạt");

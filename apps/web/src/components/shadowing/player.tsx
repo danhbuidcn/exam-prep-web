@@ -3,7 +3,21 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AlertTriangle, Award, Bookmark, Check, ChevronLeft, ChevronRight, Mic, Pause, Play, Repeat, RotateCcw, SlidersHorizontal, Volume2 } from "lucide-react";
+import {
+  AlertTriangle,
+  Award,
+  Bookmark,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Mic,
+  Pause,
+  Play,
+  Repeat,
+  RotateCcw,
+  SlidersHorizontal,
+  Volume2,
+} from "lucide-react";
 import type { ShadowLessonDetail } from "@exam-prep/core";
 import { autoStopSeconds, shadowLabel, type ShadowScore } from "@exam-prep/core/src/s6/shadowing/score";
 import { s3Action } from "@/shared/api";
@@ -32,7 +46,11 @@ const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
 const REPEATS = [1, 2, 3, 5, 10];
 const WAITS: Wait[] = ["off", "hand", "3", "5", "10", "15"];
 
-const bare = (w: string) => w.toLowerCase().replace(/[^a-z'-]/g, "").replace(/^'+|'+$/g, "");
+const bare = (w: string) =>
+  w
+    .toLowerCase()
+    .replace(/[^a-z'-]/g, "")
+    .replace(/^'+|'+$/g, "");
 
 export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; locale: Locale; backHref: string }) {
   const tr = (key: string) => t(locale, key);
@@ -114,7 +132,9 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           };
           el.onended = () => resolve(run.current === token);
           el.onerror = () => resolve(false);
-          el.play().then(() => (tick.current = requestAnimationFrame(follow))).catch(() => resolve(false));
+          el.play()
+            .then(() => (tick.current = requestAnimationFrame(follow)))
+            .catch(() => resolve(false));
           return;
         }
         if (typeof window === "undefined" || !window.speechSynthesis) return resolve(false);
@@ -242,13 +262,25 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
             <span className="text-xs font-semibold tabular-nums text-muted-foreground">
               {mmss((lesson.seconds * done) / 100)} / {mmss(lesson.seconds)}
             </span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={100} aria-label={fill(tr("s6.sh.sentenceOf"), { n: at + 1, total })}>
+            <div
+              className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
+              role="progressbar"
+              aria-valuenow={done}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={fill(tr("s6.sh.sentenceOf"), { n: at + 1, total })}
+            >
               <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${done}%` }} />
             </div>
           </div>
         }
       >
-        <button type="button" onClick={() => setOptsOpen(true)} aria-label={tr("s6.sh.options")} className="ml-auto flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted">
+        <button
+          type="button"
+          onClick={() => setOptsOpen(true)}
+          aria-label={tr("s6.sh.options")}
+          className="ml-auto flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted"
+        >
           <SlidersHorizontal className="size-5" aria-hidden />
         </button>
       </TakeHeader>
@@ -274,7 +306,11 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           <div role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
             <span className="flex-1">{tr(`s6.sh.${note}`)}</span>
-            {note === "noSpeech" && <Button variant="outline" size="sm" onClick={record}>{tr("s6.sh.retry")}</Button>}
+            {note === "noSpeech" && (
+              <Button variant="outline" size="sm" onClick={record}>
+                {tr("s6.sh.retry")}
+              </Button>
+            )}
           </div>
         )}
         {showTr && !hasTranslation && <p className="mb-3 text-sm text-muted-foreground">{tr("s6.sh.noTranslation")}</p>}
@@ -298,48 +334,75 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
                     void playFrom(i);
                   }
                 }}
-                className={cn("flex cursor-pointer gap-3 rounded-2xl border-2 p-3 transition-colors", current ? "border-primary/70 bg-card" : "border-transparent hover:bg-muted/60", result && !current && "opacity-80")}
+                className={cn(
+                  "flex cursor-pointer gap-3 rounded-2xl border-2 p-3 transition-colors",
+                  current ? "border-primary/70 bg-card" : "border-transparent hover:bg-muted/60",
+                  result && !current && "opacity-80",
+                )}
               >
-                <span className={cn("w-5 shrink-0 pt-1 text-right text-sm tabular-nums text-muted-foreground", current && "text-primary-text")}>
+                <span
+                  className={cn("w-5 shrink-0 pt-1 text-right text-sm tabular-nums text-muted-foreground", current && "text-primary-text")}
+                >
                   {current ? <Volume2 className="ml-auto size-4" aria-hidden /> : i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className={cn("leading-relaxed", current ? "text-xl font-semibold" : "text-[17px]")}>
-                    {line.text.split(/\s+/).filter(Boolean).map((w, k) => {
-                      const mark = marks?.[k]?.mark;
-                      return (
-                        <span key={k}>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              if (!current) return;
-                              e.stopPropagation();
-                              if (bare(w)) setLookup(bare(w));
-                            }}
-                            className={cn(
-                              "rounded px-0.5",
-                              current && word === k && "bg-hl-yellow text-foreground",
-                              mark === "ok" && "bg-success/15 text-success",
-                              mark === "bad" && "bg-destructive/15 text-destructive",
-                              mark === "miss" && "text-muted-foreground line-through",
-                            )}
-                          >
-                            {w}
-                          </button>{" "}
-                        </span>
-                      );
-                    })}
+                    {line.text
+                      .split(/\s+/)
+                      .filter(Boolean)
+                      .map((w, k) => {
+                        const mark = marks?.[k]?.mark;
+                        return (
+                          <span key={k}>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                if (!current) return;
+                                e.stopPropagation();
+                                if (bare(w)) setLookup(bare(w));
+                              }}
+                              className={cn(
+                                "rounded px-0.5",
+                                current && word === k && "bg-hl-yellow text-foreground",
+                                mark === "ok" && "bg-success/15 text-success",
+                                mark === "bad" && "bg-destructive/15 text-destructive",
+                                mark === "miss" && "text-muted-foreground line-through",
+                              )}
+                            >
+                              {w}
+                            </button>{" "}
+                          </span>
+                        );
+                      })}
                   </p>
                   {showTr && line.vi && <p className="mt-1 text-sm text-muted-foreground">{line.vi}</p>}
                   {current && result && label && !recorder.recording && (
                     <div className="mt-2 space-y-1.5 border-t pt-2">
                       <div className="flex flex-wrap items-center gap-3 text-xs">
-                        <span className={cn("rounded-full px-2.5 py-1 text-sm font-semibold", label === "good" ? "bg-success/15 text-success" : label === "fair" ? "bg-warning/15 text-warning" : "bg-destructive/15 text-destructive")}>
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-1 text-sm font-semibold",
+                            label === "good"
+                              ? "bg-success/15 text-success"
+                              : label === "fair"
+                                ? "bg-warning/15 text-warning"
+                                : "bg-destructive/15 text-destructive",
+                          )}
+                        >
                           {tr(`s6.sh.${label}`)} · {result.pct}%
                         </span>
-                        <span className="inline-flex items-center gap-1"><i className="size-2.5 rounded-sm bg-success" />{tr("s6.sh.legendOk")}</span>
-                        <span className="inline-flex items-center gap-1"><i className="size-2.5 rounded-sm bg-destructive" />{tr("s6.sh.legendBad")}</span>
-                        <span className="inline-flex items-center gap-1"><i className="size-2.5 rounded-sm bg-muted-foreground" />{tr("s6.sh.legendMiss")}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <i className="size-2.5 rounded-sm bg-success" />
+                          {tr("s6.sh.legendOk")}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <i className="size-2.5 rounded-sm bg-destructive" />
+                          {tr("s6.sh.legendBad")}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <i className="size-2.5 rounded-sm bg-muted-foreground" />
+                          {tr("s6.sh.legendMiss")}
+                        </span>
                       </div>
                       <p className="text-sm">
                         {tr("s6.sh.youSaid")} <b>{result.said}</b>
@@ -369,7 +432,9 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
               <ChevronLeft className="size-4" aria-hidden />
               {tr("s6.sh.prevLesson")}
             </Button>
-          ) : <span />}
+          ) : (
+            <span />
+          )}
           {lesson.next && (
             <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/shadowing/${lesson.next}`} />}>
               {tr("s6.sh.nextLesson")}
@@ -381,17 +446,38 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-2">
-          <Segmented label={tr("s6.sh.mode")} value={mode} options={[["rec", tr("s6.sh.modeRec")], ["listen", tr("s6.sh.modeListen")]]} onChange={setMode2} />
+          <Segmented
+            label={tr("s6.sh.mode")}
+            value={mode}
+            options={[
+              ["rec", tr("s6.sh.modeRec")],
+              ["listen", tr("s6.sh.modeListen")],
+            ]}
+            onChange={setMode2}
+          />
           <div className="flex items-center gap-3 sm:gap-5">
-            <IconButton label={tr("s6.sh.replay")} onClick={() => { setMode("listen"); void playFrom(at); }}><Repeat className="size-5" aria-hidden /></IconButton>
-            <IconButton label={tr("s6.sh.prev")} onClick={() => go(at - 1)} disabled={at === 0}><ChevronLeft className="size-5" aria-hidden /></IconButton>
+            <IconButton
+              label={tr("s6.sh.replay")}
+              onClick={() => {
+                setMode("listen");
+                void playFrom(at);
+              }}
+            >
+              <Repeat className="size-5" aria-hidden />
+            </IconButton>
+            <IconButton label={tr("s6.sh.prev")} onClick={() => go(at - 1)} disabled={at === 0}>
+              <ChevronLeft className="size-5" aria-hidden />
+            </IconButton>
             {mode === "rec" ? (
               <button
                 type="button"
                 onClick={record}
                 disabled={scoring}
                 aria-label={tr(recorder.recording ? "s6.sh.stopRec" : "s6.sh.record")}
-                className={cn("flex size-16 items-center justify-center rounded-full border-2 border-destructive text-destructive transition-colors disabled:opacity-60", recorder.recording && "bg-destructive text-white")}
+                className={cn(
+                  "flex size-16 items-center justify-center rounded-full border-2 border-destructive text-destructive transition-colors disabled:opacity-60",
+                  recorder.recording && "bg-destructive text-white",
+                )}
               >
                 {recorder.recording ? <span className="size-5 rounded-sm bg-white" /> : <Mic className="size-7" aria-hidden />}
               </button>
@@ -405,10 +491,14 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
                 {playing ? <Pause className="size-7" aria-hidden /> : <Play className="size-7 translate-x-0.5" aria-hidden />}
               </button>
             )}
-            <IconButton label={tr("s6.sh.next")} onClick={() => go(at + 1)} disabled={at >= total - 1}><ChevronRight className="size-5" aria-hidden /></IconButton>
+            <IconButton label={tr("s6.sh.next")} onClick={() => go(at + 1)} disabled={at >= total - 1}>
+              <ChevronRight className="size-5" aria-hidden />
+            </IconButton>
             <span className="size-11" aria-hidden />
           </div>
-          <p className="text-xs text-muted-foreground" aria-live="polite">{hint}</p>
+          <p className="text-xs text-muted-foreground" aria-live="polite">
+            {hint}
+          </p>
         </div>
       </div>
 
@@ -417,9 +507,24 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           <DialogHeader>
             <DialogTitle>{tr("s6.sh.options")}</DialogTitle>
           </DialogHeader>
-          <OptionRow label={tr("s6.sh.speed")} values={SPEEDS.map((v) => [String(v), `${v}×`])} value={String(opts.speed)} onChange={(v) => setOptions({ ...opts, speed: Number(v) })} />
-          <OptionRow label={tr("s6.sh.repeat")} values={REPEATS.map((v) => [String(v), `×${v}`])} value={String(opts.rep)} onChange={(v) => setOptions({ ...opts, rep: Number(v) })} />
-          <OptionRow label={tr("s6.sh.wait.label")} values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`s6.sh.wait.${v}`) : `${v}s`])} value={opts.wait} onChange={(v) => setOptions({ ...opts, wait: v as Wait })} />
+          <OptionRow
+            label={tr("s6.sh.speed")}
+            values={SPEEDS.map((v) => [String(v), `${v}×`])}
+            value={String(opts.speed)}
+            onChange={(v) => setOptions({ ...opts, speed: Number(v) })}
+          />
+          <OptionRow
+            label={tr("s6.sh.repeat")}
+            values={REPEATS.map((v) => [String(v), `×${v}`])}
+            value={String(opts.rep)}
+            onChange={(v) => setOptions({ ...opts, rep: Number(v) })}
+          />
+          <OptionRow
+            label={tr("s6.sh.wait.label")}
+            values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`s6.sh.wait.${v}`) : `${v}s`])}
+            value={opts.wait}
+            onChange={(v) => setOptions({ ...opts, wait: v as Wait })}
+          />
           <p className="text-xs text-muted-foreground">{tr("s6.sh.optsLocal")}</p>
         </DialogContent>
       </Dialog>
@@ -429,15 +534,41 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
   );
 }
 
-function IconButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+function IconButton({
+  label,
+  onClick,
+  disabled,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={label} className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:opacity-40">
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted disabled:opacity-40"
+    >
       {children}
     </button>
   );
 }
 
-function OptionRow({ label, values, value, onChange }: { label: string; values: [string, string][]; value: string; onChange: (v: string) => void }) {
+function OptionRow({
+  label,
+  values,
+  value,
+  onChange,
+}: {
+  label: string;
+  values: [string, string][];
+  value: string;
+  onChange: (v: string) => void;
+}) {
   return (
     <div className="space-y-1.5">
       <p className="text-sm font-medium">{label}</p>
@@ -449,7 +580,10 @@ function OptionRow({ label, values, value, onChange }: { label: string; values: 
             role="radio"
             aria-checked={value === v}
             onClick={() => onChange(v)}
-            className={cn("inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm font-medium max-md:min-h-11", value === v ? "border-primary bg-primary/10 text-primary-text" : "bg-card hover:border-primary/60")}
+            className={cn(
+              "inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm font-medium max-md:min-h-11",
+              value === v ? "border-primary bg-primary/10 text-primary-text" : "bg-card hover:border-primary/60",
+            )}
           >
             {text}
           </button>
@@ -459,7 +593,19 @@ function OptionRow({ label, values, value, onChange }: { label: string; values: 
   );
 }
 
-function WordDialog({ word, onClose, lesson, sentence, locale }: { word: string | null; onClose: () => void; lesson: Lesson; sentence: string; locale: Locale }) {
+function WordDialog({
+  word,
+  onClose,
+  lesson,
+  sentence,
+  locale,
+}: {
+  word: string | null;
+  onClose: () => void;
+  lesson: Lesson;
+  sentence: string;
+  locale: Locale;
+}) {
   const tr = (key: string) => t(locale, key);
   const [entry, setEntry] = useState<LibraryWord | null | undefined>(undefined);
   const [saved, setSaved] = useState(false);
@@ -486,7 +632,14 @@ function WordDialog({ word, onClose, lesson, sentence, locale }: { word: string 
   const save = async () => {
     if (!entry) return;
     try {
-      await s3Action("POST", "/ielts/vocab/words", { kind: "word", contentRef: entry.id, source: "shadowing", sourceRef: lesson.id, sourceTitle: lesson.title, context: sentence });
+      await s3Action("POST", "/ielts/vocab/words", {
+        kind: "word",
+        contentRef: entry.id,
+        source: "shadowing",
+        sourceRef: lesson.id,
+        sourceTitle: lesson.title,
+        context: sentence,
+      });
       setSaved(true);
       toast.success(tr("s6.sh.wordSaved"));
     } catch {
@@ -502,7 +655,12 @@ function WordDialog({ word, onClose, lesson, sentence, locale }: { word: string 
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <b className="text-2xl">{entry?.lemma ?? word}</b>
-            <button type="button" onClick={say} aria-label={fill(tr("s6.sh.hearWord"), { w: entry?.lemma ?? word ?? "" })} className="flex size-11 items-center justify-center rounded-full hover:bg-muted">
+            <button
+              type="button"
+              onClick={say}
+              aria-label={fill(tr("s6.sh.hearWord"), { w: entry?.lemma ?? word ?? "" })}
+              className="flex size-11 items-center justify-center rounded-full hover:bg-muted"
+            >
               <Volume2 className="size-5" aria-hidden />
             </button>
           </div>
@@ -510,7 +668,9 @@ function WordDialog({ word, onClose, lesson, sentence, locale }: { word: string 
           {entry === null && <p className="text-sm text-muted-foreground">{tr("s6.sh.lookupNone")}</p>}
           {entry && (
             <>
-              <p className="text-sm text-muted-foreground">{[entry.ipaUs && `/${entry.ipaUs.replace(/^\/|\/$/g, "")}/`, entry.pos].filter(Boolean).join(" · ")}</p>
+              <p className="text-sm text-muted-foreground">
+                {[entry.ipaUs && `/${entry.ipaUs.replace(/^\/|\/$/g, "")}/`, entry.pos].filter(Boolean).join(" · ")}
+              </p>
               {entry.meaningVi && <p className="text-lg font-medium">{entry.meaningVi}</p>}
               {entry.exampleEn && <p className="text-sm text-muted-foreground">{entry.exampleEn}</p>}
               <Button className="w-full" variant={saved ? "outline" : "default"} onClick={save} disabled={saved}>

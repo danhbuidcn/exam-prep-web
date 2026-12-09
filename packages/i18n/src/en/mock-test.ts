@@ -50,7 +50,7 @@ export const mockTestEn = {
   examPlayed: "Played",
   ieltsQuestionRange: "Q {from}–{to}",
   ieltsTabTests: "Mock tests",
-  mockExamHint: "Practise single tests below. \"Exam mode\": Listening + Reading back to back, timed like the real test.",
+  mockExamHint: 'Practise single tests below. "Exam mode": Listening + Reading back to back, timed like the real test.',
   ieltsTabAll: "All",
   ieltsViewBy: "View by",
   ieltsSwitchTo: "Switch to {name}",

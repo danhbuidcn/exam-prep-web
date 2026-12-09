@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from "expo-secure-store";
 
 /** Supabase session storage on the device keystore (not plain AsyncStorage). */
 export const secureStorage = {

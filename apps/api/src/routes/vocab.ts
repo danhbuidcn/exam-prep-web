@@ -1,19 +1,75 @@
 import type { Hono } from "hono";
 import { z } from "zod";
-import { aiAvailable, answerStep, askNow, checkSentence, deckWords, deleteIdea, deleteWord, finishSession, importWords, libraryLevels, listCollocationPage, listCollocations, listDecks, listIdeas, listLibrary, listMyWords, listPhrasalPage, listPhrasalVerbs, lookupLibrary, previewWords, readSrsSettings, saveDeckTen, saveIdea, saveTen, saveWord, startSession, updateMeaning, updateSrsSettings, vocabLookup, vocabToday } from "@exam-prep/core";
+import {
+  aiAvailable,
+  answerStep,
+  askNow,
+  checkSentence,
+  deckWords,
+  deleteIdea,
+  deleteWord,
+  finishSession,
+  importWords,
+  libraryLevels,
+  listCollocationPage,
+  listCollocations,
+  listDecks,
+  listIdeas,
+  listLibrary,
+  listMyWords,
+  listPhrasalPage,
+  listPhrasalVerbs,
+  lookupLibrary,
+  previewWords,
+  readSrsSettings,
+  saveDeckTen,
+  saveIdea,
+  saveTen,
+  saveWord,
+  startSession,
+  updateMeaning,
+  updateSrsSettings,
+  vocabLookup,
+  vocabToday,
+} from "@exam-prep/core";
 import type { Env } from "../auth";
 import { csvList, offsetOf, readJson } from "../request";
 
 const kindSchema = z.enum(["word", "collocation", "phrasal"]);
-const sourceSchema = z.enum(["library", "deck", "group", "reading", "listening", "writing", "speaking", "shadowing", "dictation", "manual", "import", "feedback", "misses"]);
-const filterSchema = z.object({ q: z.string().max(60).optional(), cefr: z.array(z.string()).optional(), topic: z.array(z.string()).optional() });
+const sourceSchema = z.enum([
+  "library",
+  "deck",
+  "group",
+  "reading",
+  "listening",
+  "writing",
+  "speaking",
+  "shadowing",
+  "dictation",
+  "manual",
+  "import",
+  "feedback",
+  "misses",
+]);
+const filterSchema = z.object({
+  q: z.string().max(60).optional(),
+  cefr: z.array(z.string()).optional(),
+  topic: z.array(z.string()).optional(),
+});
 const importSchema = z.object({ raw: z.string().max(1_100_000), format: z.enum(["list", "file"]) });
 
 export function mountVocab(app: Hono<Env>) {
   app.get("/ielts/vocab/today", async (c) => c.json({ ...(await vocabToday(c.get("user"))), aiAvailable: aiAvailable() }));
   app.get("/ielts/vocab/levels", async (c) => c.json({ levels: await libraryLevels() }));
   app.get("/ielts/vocab/library", async (c) =>
-    c.json(await listLibrary(c.get("user"), { q: c.req.query("q"), cefr: csvList(c.req.query("cefr")), topic: csvList(c.req.query("topic")), offset: offsetOf(c.req.query("offset")) })),
+    c.json(
+      await listLibrary(c.get("user"), {
+        q: c.req.query("q"),
+        cefr: csvList(c.req.query("cefr")),
+        topic: csvList(c.req.query("topic")),
+        offset: offsetOf(c.req.query("offset")),
+      }),
+    ),
   );
   app.post("/ielts/vocab/library/study-ten", async (c) => {
     const input = filterSchema.extend({ random: z.boolean().optional() }).parse(await readJson(c.req));
@@ -28,7 +84,13 @@ export function mountVocab(app: Hono<Env>) {
   app.get("/ielts/vocab/phrasal-list", async (c) => c.json(await listPhrasalPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/ideas", async (c) => c.json(await listIdeas(c.get("user"))));
   app.post("/ielts/vocab/ideas", async (c) => {
-    const input = z.object({ text: z.string().trim().min(1).max(600), topic: z.string().nullable().optional(), ideaRef: z.string().uuid().nullable().optional() }).parse(await readJson(c.req));
+    const input = z
+      .object({
+        text: z.string().trim().min(1).max(600),
+        topic: z.string().nullable().optional(),
+        ideaRef: z.string().uuid().nullable().optional(),
+      })
+      .parse(await readJson(c.req));
     return c.json({ id: await saveIdea(c.get("user"), input) }, 201);
   });
   app.delete("/ielts/vocab/ideas/:id", async (c) => {
@@ -62,7 +124,9 @@ export function mountVocab(app: Hono<Env>) {
     await deleteWord(c.get("user"), c.req.param("id"));
     return c.body(null, 204);
   });
-  app.get("/ielts/vocab/lookup", async (c) => c.json({ library: await lookupLibrary(c.req.query("text") ?? ""), aiAvailable: aiAvailable() }));
+  app.get("/ielts/vocab/lookup", async (c) =>
+    c.json({ library: await lookupLibrary(c.req.query("text") ?? ""), aiAvailable: aiAvailable() }),
+  );
   app.post("/ielts/vocab/lookup-ai", async (c) => {
     const { text } = z.object({ text: z.string().trim().min(1).max(60) }).parse(await readJson(c.req));
     return c.json(await askNow(vocabLookup, { text }, c.get("user").userId));
@@ -82,9 +146,13 @@ export function mountVocab(app: Hono<Env>) {
     exercises: z.array(z.enum(["flip", "choice", "typing", "sentence"])).min(1),
   });
   app.get("/ielts/vocab/settings", async (c) => c.json({ ...(await readSrsSettings(c.get("user"))), aiAvailable: aiAvailable() }));
-  app.put("/ielts/vocab/settings", async (c) => c.json(await updateSrsSettings(c.get("user"), settingsSchema.parse(await readJson(c.req)))));
+  app.put("/ielts/vocab/settings", async (c) =>
+    c.json(await updateSrsSettings(c.get("user"), settingsSchema.parse(await readJson(c.req)))),
+  );
   app.post("/ielts/vocab/sessions", async (c) => {
-    const input = z.object({ kind: z.enum(["new", "review"]), userWordIds: z.array(z.string().uuid()).max(50).optional() }).parse(await readJson(c.req));
+    const input = z
+      .object({ kind: z.enum(["new", "review"]), userWordIds: z.array(z.string().uuid()).max(50).optional() })
+      .parse(await readJson(c.req));
     return c.json(await startSession(c.get("user"), input), 201);
   });
   app.post("/ielts/vocab/answers", async (c) => {
@@ -103,7 +171,9 @@ export function mountVocab(app: Hono<Env>) {
   });
   app.post("/ielts/vocab/sessions/:id/finish", async (c) => c.json(await finishSession(c.get("user"), c.req.param("id"))));
   app.post("/ielts/vocab/sentence", async (c) => {
-    const { word, sentence } = z.object({ word: z.string().min(1).max(60), sentence: z.string().trim().min(1).max(300) }).parse(await readJson(c.req));
+    const { word, sentence } = z
+      .object({ word: z.string().min(1).max(60), sentence: z.string().trim().min(1).max(300) })
+      .parse(await readJson(c.req));
     return c.json(await checkSentence(c.get("user"), word, sentence));
   });
 }

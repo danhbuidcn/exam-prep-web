@@ -17,8 +17,7 @@ export async function userDb(): Promise<SupabaseClient<Database>> {
       setAll(list) {
         try {
           for (const { name, value, options } of list) store.set(name, value, options);
-        } catch {
-        }
+        } catch {}
       },
     },
   });

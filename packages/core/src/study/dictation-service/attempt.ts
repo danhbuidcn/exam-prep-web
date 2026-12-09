@@ -9,16 +9,16 @@ export async function startDictation(ctx: UserContext, id: string, mode: Dictati
   const it = await item(id);
   check(await ctx.db.from("dictation_attempts").delete().eq("item_ref", id).eq("mode", mode).is("finished_at", null));
   const row = check<{ id: string }>(
-    await ctx.db.from("dictation_attempts").insert({ user_id: ctx.userId, item_ref: id, content_version: it.version, mode, results: [] }).select("id").single(),
+    await ctx.db
+      .from("dictation_attempts")
+      .insert({ user_id: ctx.userId, item_ref: id, content_version: it.version, mode, results: [] })
+      .select("id")
+      .single(),
   );
   return { id: row.id };
 }
 
-export async function checkDictationSentence(
-  ctx: UserContext,
-  attemptId: string,
-  input: { index: number; answers: string[] },
-) {
+export async function checkDictationSentence(ctx: UserContext, attemptId: string, input: { index: number; answers: string[] }) {
   const row = await attemptRow(ctx, attemptId);
   const it = await item(row.item_ref);
   const sentence = it.sentences[input.index];
@@ -38,14 +38,37 @@ export async function checkDictationSentence(
   }
   const done = it.sentences.every((_, i) => results[i]);
   const scored = results.filter(Boolean) as SentenceResult[];
-  const accuracy = done ? Math.round((1000 * scored.reduce((s, r) => s + r.correct, 0)) / Math.max(1, scored.reduce((s, r) => s + r.total, 0))) / 10 : null;
+  const accuracy = done
+    ? Math.round(
+        (1000 * scored.reduce((s, r) => s + r.correct, 0)) /
+          Math.max(
+            1,
+            scored.reduce((s, r) => s + r.total, 0),
+          ),
+      ) / 10
+    : null;
   check(
     await ctx.db
       .from("dictation_attempts")
-      .update({ results, current_index: Math.max(row.current_index, input.index + 1), ...(done ? { accuracy, finished_at: new Date().toISOString() } : {}) })
+      .update({
+        results,
+        current_index: Math.max(row.current_index, input.index + 1),
+        ...(done ? { accuracy, finished_at: new Date().toISOString() } : {}),
+      })
       .eq("id", attemptId),
   );
-  return { marks, expected, correct, total: expected.length, xp, firstScore: results[input.index], done, accuracy, text: sentence.text, vi: sentence.vi };
+  return {
+    marks,
+    expected,
+    correct,
+    total: expected.length,
+    xp,
+    firstScore: results[input.index],
+    done,
+    accuracy,
+    text: sentence.text,
+    vi: sentence.vi,
+  };
 }
 
 export async function dictationHint(ctx: UserContext, attemptId: string, input: { index: number; box: number }) {

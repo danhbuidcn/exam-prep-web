@@ -87,7 +87,10 @@ export function useTutorChat(storageKey: string) {
     const last = ref.current[ref.current.length - 1];
     if (!last || last.role !== "user" || abort.current) return;
     setNoai(false);
-    void ask(ref.current.map((m) => (m.id === last.id ? { ...m, failed: undefined } : m)), last.id);
+    void ask(
+      ref.current.map((m) => (m.id === last.id ? { ...m, failed: undefined } : m)),
+      last.id,
+    );
   }, [ask]);
 
   const stop = useCallback(() => abort.current?.abort(), []);

@@ -13,7 +13,14 @@ export async function readPronunciationPath(ctx: UserContext): Promise<PronPathV
   const units: PronPathUnit[] = Array.from({ length: PRON_UNITS }, (_, no) => {
     const row = c.units.find((u) => u.unit_no === no);
     const mine = steps.filter((s) => s.unitNo === no);
-    return { no, nameVi: row?.name_vi ?? null, nameEn: row?.name_en ?? null, available: mine.length > 0, stepCount: counts[no], done: mine.filter((s) => s.state === "done").length };
+    return {
+      no,
+      nameVi: row?.name_vi ?? null,
+      nameEn: row?.name_en ?? null,
+      available: mine.length > 0,
+      stepCount: counts[no],
+      done: mine.filter((s) => s.state === "done").length,
+    };
   });
   const current = currentStep(c.steps, states);
   const stepsDone = steps.filter((s) => s.state === "done").length;
@@ -48,13 +55,19 @@ export async function stepOrThrow(code: string): Promise<{ c: Content; step: Ste
 
 export function reviewCards(c: Content, step: Step, mistakes: MistakeRow[]): CardRow[] {
   const learn = c.steps.filter((s) => s.unitNo === step.unitNo - 1 && s.kind === "learn");
-  const codes = reviewCardSteps(learn.map((s) => s.code), mistakes.map((m) => m.step_code));
+  const codes = reviewCardSteps(
+    learn.map((s) => s.code),
+    mistakes.map((m) => m.step_code),
+  );
   return codes.map((code) => c.byCode.get(code)?.cards[0]).filter((card): card is CardRow => Boolean(card));
 }
 
 export async function readPronunciationStep(ctx: UserContext, code: string): Promise<PronStepView> {
   const { c, step } = await stepOrThrow(code);
-  const [progress, mistakes] = await Promise.all([progressRows(ctx), step.kind === "review" ? openMistakes(ctx, step.unitNo - 1) : Promise.resolve([])]);
+  const [progress, mistakes] = await Promise.all([
+    progressRows(ctx),
+    step.kind === "review" ? openMistakes(ctx, step.unitNo - 1) : Promise.resolve([]),
+  ]);
   const states = stepStates(c.steps, progress);
   const unit = c.units.find((u) => u.unit_no === step.unitNo);
   const next = nextStepOf(c.steps, code);

@@ -6,7 +6,10 @@ import { resolveMyWords, saveWord, updateMeaning } from "./my-words";
 import { LibraryWord, WORD_COLUMNS, WordKind, WordRow, WordSource, toLibraryWord } from "./repo";
 
 export async function lookupLibrary(text: string): Promise<LibraryWord[]> {
-  const q = text.trim().toLowerCase().replace(/[%,()*]/g, "");
+  const q = text
+    .trim()
+    .toLowerCase()
+    .replace(/[%,()*]/g, "");
   if (!q) return [];
   const rows = check<WordRow[]>(
     await contentDb().from("words").select(WORD_COLUMNS).is("archived_at", null).or(`lemma.ilike.${q},variants.cs.{${q}}`).limit(5),
@@ -28,7 +31,9 @@ export async function previewWords(ctx: UserContext, raw: string, format: "list"
   const lib = new Map<string, WordRow>();
   for (let i = 0; i < lemmas.length; i += 100) {
     const chunk = lemmas.slice(i, i + 100);
-    const rows = check<WordRow[]>(await contentDb().from("words").select(WORD_COLUMNS).is("archived_at", null).eq("is_ready", true).in("lemma", chunk));
+    const rows = check<WordRow[]>(
+      await contentDb().from("words").select(WORD_COLUMNS).is("archived_at", null).eq("is_ready", true).in("lemma", chunk),
+    );
     for (const r of rows) if (!lib.has(r.lemma.toLowerCase())) lib.set(r.lemma.toLowerCase(), r);
   }
   const seen = new Set<string>();
@@ -52,8 +57,22 @@ export async function importWords(ctx: UserContext, raw: string, format: "list" 
   const source: WordSource = format === "file" ? "import" : "manual";
   const records: NewWord[] = rows.map((r) =>
     r.contentRef
-      ? { user_id: ctx.userId, kind: "word", content_ref: r.contentRef, custom_text: null, custom_meaning_vi: r.meaning && r.meaning !== r.libraryMeaningVi ? r.meaning.trim() : null, source }
-      : { user_id: ctx.userId, kind: "word", content_ref: null, custom_text: r.text.trim(), custom_meaning_vi: r.meaning?.trim() || null, source },
+      ? {
+          user_id: ctx.userId,
+          kind: "word",
+          content_ref: r.contentRef,
+          custom_text: null,
+          custom_meaning_vi: r.meaning && r.meaning !== r.libraryMeaningVi ? r.meaning.trim() : null,
+          source,
+        }
+      : {
+          user_id: ctx.userId,
+          kind: "word",
+          content_ref: null,
+          custom_text: r.text.trim(),
+          custom_meaning_vi: r.meaning?.trim() || null,
+          source,
+        },
   );
   const { error } = await insertChunks(ctx, records);
   if (error) {
@@ -69,7 +88,14 @@ export async function importWords(ctx: UserContext, raw: string, format: "list" 
   return rows.length;
 }
 
-export type NewWord = { user_id: string; kind: WordKind; content_ref: string | null; custom_text: string | null; custom_meaning_vi: string | null; source: WordSource };
+export type NewWord = {
+  user_id: string;
+  kind: WordKind;
+  content_ref: string | null;
+  custom_text: string | null;
+  custom_meaning_vi: string | null;
+  source: WordSource;
+};
 
 export async function insertChunks(ctx: UserContext, records: NewWord[]): Promise<{ error: { message: string } | null }> {
   for (let i = 0; i < records.length; i += 200) {

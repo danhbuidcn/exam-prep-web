@@ -130,7 +130,15 @@ export async function speakingTest(id: string): Promise<SpeakingTest> {
   return test;
 }
 
-export type FlatQuestion = { index: number; part: 1 | 2 | 3; promptRef: string; text: string; topic: string | null; cue: { title: string; bullets: string[] } | null; intro: string | null };
+export type FlatQuestion = {
+  index: number;
+  part: 1 | 2 | 3;
+  promptRef: string;
+  text: string;
+  topic: string | null;
+  cue: { title: string; bullets: string[] } | null;
+  intro: string | null;
+};
 
 export function flattenQuestions(prompts: SpeakingPrompt[], parts: number[]): FlatQuestion[] {
   const out: FlatQuestion[] = [];
@@ -139,12 +147,28 @@ export function flattenQuestions(prompts: SpeakingPrompt[], parts: number[]): Fl
     let first = true;
     for (const p of prompts.filter((x) => x.part === part)) {
       if (part === 2 && p.cue_card) {
-        out.push({ index: out.length, part, promptRef: p.id, text: p.cue_card.title, topic: p.topic, cue: p.cue_card, intro: first ? p.examiner_intro : null });
+        out.push({
+          index: out.length,
+          part,
+          promptRef: p.id,
+          text: p.cue_card.title,
+          topic: p.topic,
+          cue: p.cue_card,
+          intro: first ? p.examiner_intro : null,
+        });
         first = false;
         continue;
       }
       for (const q of p.questions) {
-        out.push({ index: out.length, part, promptRef: p.id, text: q.text, topic: p.topic, cue: null, intro: first ? p.examiner_intro : null });
+        out.push({
+          index: out.length,
+          part,
+          promptRef: p.id,
+          text: q.text,
+          topic: p.topic,
+          cue: null,
+          intro: first ? p.examiner_intro : null,
+        });
         first = false;
       }
     }

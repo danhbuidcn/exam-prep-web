@@ -22,7 +22,10 @@ describe.skipIf(!hasSupabase || !hasContent)("S5 endpoints", () => {
   beforeAll(async () => {
     [a, b] = await Promise.all([createTestUser(), createTestUser()]);
     [tokenA, tokenB] = await Promise.all([token(a), token(b)]);
-    await admin().from("ielts_profiles").update({ minutes_per_day: 120, days_per_week: 6, target_overall: 7, current_band: null }).eq("user_id", a.id);
+    await admin()
+      .from("ielts_profiles")
+      .update({ minutes_per_day: 120, days_per_week: 6, target_overall: 7, current_band: null })
+      .eq("user_id", a.id);
   });
   afterAll(async () => {
     await Promise.all([a?.remove(), b?.remove()]);

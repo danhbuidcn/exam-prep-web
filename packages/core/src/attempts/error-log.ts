@@ -51,10 +51,18 @@ export async function readErrorLog({ db }: UserContext, days = 30): Promise<Erro
         for (const q of group.questions) {
           const selectCount = q.selectCount ?? 1;
           const value = answers[q.id]?.value;
-          const points = gradeQuestion({ answers: selectCount > 1 ? q.answers.map((a) => [a]) : [q.answers], wordLimit: group.wordLimit, selectCount }, value);
+          const points = gradeQuestion(
+            { answers: selectCount > 1 ? q.answers.map((a) => [a]) : [q.answers], wordLimit: group.wordLimit, selectCount },
+            value,
+          );
           if (points >= selectCount) continue;
           const choiceText = (key: string) => q.choices?.find((c) => c.key === key)?.text;
-          const show = (v: unknown) => given(v).split(", ").filter(Boolean).map((k) => (choiceText(k) ? `${k}. ${choiceText(k)}` : k)).join(", ");
+          const show = (v: unknown) =>
+            given(v)
+              .split(", ")
+              .filter(Boolean)
+              .map((k) => (choiceText(k) ? `${k}. ${choiceText(k)}` : k))
+              .join(", ");
           items.push({
             attemptId: row.id,
             testId: row.test_ref,
@@ -82,11 +90,14 @@ export async function readErrorLog({ db }: UserContext, days = 30): Promise<Erro
 
 export async function setReason(ctx: UserContext, attemptId: string, questionId: string, reason: ErrorReason | null): Promise<void> {
   const attempt = await getAttempt(ctx, attemptId);
-  if (attempt.status !== "submitted" || !(questionId in attempt.answers) && reason === null) throw new AppError("attempt_not_found");
+  if (attempt.status !== "submitted" || (!(questionId in attempt.answers) && reason === null)) throw new AppError("attempt_not_found");
   const answers = { ...attempt.answers, [questionId]: { ...attempt.answers[questionId] } };
   if (reason) answers[questionId].reason = reason;
   else delete answers[questionId].reason;
-  const { error } = await ctx.db.from("attempts").update({ answers: answers as never }).eq("id", attemptId);
+  const { error } = await ctx.db
+    .from("attempts")
+    .update({ answers: answers as never })
+    .eq("id", attemptId);
   if (error) throw error;
 }
 

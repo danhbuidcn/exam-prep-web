@@ -1,4 +1,18 @@
-export const PRON_ITEM_TYPES = ["count", "group", "silent", "hear-ipa", "ipa-word", "word-ipa", "pair", "sort", "context", "spell", "stress", "weak", "say"] as const;
+export const PRON_ITEM_TYPES = [
+  "count",
+  "group",
+  "silent",
+  "hear-ipa",
+  "ipa-word",
+  "word-ipa",
+  "pair",
+  "sort",
+  "context",
+  "spell",
+  "stress",
+  "weak",
+  "say",
+] as const;
 export type PronItemType = (typeof PRON_ITEM_TYPES)[number];
 
 export type PronItem = {
@@ -74,7 +88,9 @@ export function itemForLearner(item: PronItem): PronItemView {
     case "stress":
       return { ...base, word: item.word, syllables: item.syllables };
     case "weak":
-      return item.count ? { ...base, count: true, say: item.say, options: item.options } : { ...base, sentence: item.sentence, options: item.options };
+      return item.count
+        ? { ...base, count: true, say: item.say, options: item.options }
+        : { ...base, sentence: item.sentence, options: item.options };
     case "say":
       return { ...base, word: item.word, ipa: item.ipa };
   }

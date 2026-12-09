@@ -32,7 +32,11 @@ export async function readTodayPlan(ctx: UserContext): Promise<TodayPlan> {
   return todayOf(await ensurePlan(ctx));
 }
 
-export type Feasibility = { label: "feasible" | "ambitious" | "very_ambitious"; hoursNeeded: { min: number; max: number }; hoursAvailable: number };
+export type Feasibility = {
+  label: "feasible" | "ambitious" | "very_ambitious";
+  hoursNeeded: { min: number; max: number };
+  hoursAvailable: number;
+};
 
 export function feasibilityOf(overall: number, target: number, weeksLeft: number, minutesPerDay: number, daysPerWeek: number): Feasibility {
   const gain = Math.max(0, target - overall);
@@ -67,7 +71,9 @@ export async function regeneratePlan(ctx: UserContext): Promise<TodayPlan> {
   return readTodayPlan(ctx);
 }
 
-export async function readPredictedBands(ctx: UserContext): Promise<PredictedBands & { targets: Record<SkillCode, number>; target: number; tier: Tier }> {
+export async function readPredictedBands(
+  ctx: UserContext,
+): Promise<PredictedBands & { targets: Record<SkillCode, number>; target: number; tier: Tier }> {
   const profile = await readPlanProfile(ctx);
   const { input } = await readBandInput(ctx, profile);
   const bands = predictBands(input);

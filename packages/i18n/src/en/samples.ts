@@ -16,7 +16,7 @@ export const samplesEn = {
       band9: "Band 9",
       searchPlaceholder: "Search by title or keyword…",
       searchLabel: "Search samples",
-      noMatch: "No sample matches \"{q}\"",
+      noMatch: 'No sample matches "{q}"',
       clearSearch: "Clear search",
       read: "Read →",
       gradeMine: "Get your essay graded",

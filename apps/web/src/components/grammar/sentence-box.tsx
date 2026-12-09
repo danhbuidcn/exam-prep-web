@@ -51,7 +51,13 @@ export function SentenceBox({ locale, lessonId, name }: { locale: Locale; lesson
         </button>
       </div>
       {result && (
-        <div role="status" className={cn("space-y-1.5 rounded-2xl border px-4 py-3", result.status === "done" && result.result.ok ? "border-success/40 bg-success/8" : "border-warning/40 bg-warning/8")}>
+        <div
+          role="status"
+          className={cn(
+            "space-y-1.5 rounded-2xl border px-4 py-3",
+            result.status === "done" && result.result.ok ? "border-success/40 bg-success/8" : "border-warning/40 bg-warning/8",
+          )}
+        >
           {result.status === "done" ? (
             result.result.ok || !result.result.issues.length ? (
               <b className="text-success">{tr("grammar.mineOk")}</b>

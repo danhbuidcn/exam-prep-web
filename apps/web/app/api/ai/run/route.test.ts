@@ -8,8 +8,7 @@ vi.mock("@/lib/db/session", () => ({ userDb: async () => ({ auth: { getUser } })
 
 import { GET } from "./route";
 
-const req = (token?: string) =>
-  new Request("http://x/api/ai/run", { headers: token ? { "x-cron-token": token } : {} });
+const req = (token?: string) => new Request("http://x/api/ai/run", { headers: token ? { "x-cron-token": token } : {} });
 
 beforeEach(() => {
   vi.resetAllMocks();

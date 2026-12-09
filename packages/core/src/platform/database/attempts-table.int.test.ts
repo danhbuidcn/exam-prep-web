@@ -18,7 +18,11 @@ describe.skipIf(!hasSupabase)("attempts table and row-level security", () => {
 
   it("a user saves and reads own attempt (answers as jsonb)", async () => {
     const answers = { q1: { value: "B", flagged: true } };
-    const ins = await a.client.from("attempts").insert({ ...base, user_id: a.id, answers }).select().single();
+    const ins = await a.client
+      .from("attempts")
+      .insert({ ...base, user_id: a.id, answers })
+      .select()
+      .single();
     expect(ins.error).toBeNull();
     expect(ins.data?.status).toBe("in_progress");
     expect(ins.data?.answers).toEqual(answers);

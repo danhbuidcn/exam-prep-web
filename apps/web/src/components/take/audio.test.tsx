@@ -30,7 +30,11 @@ describe("AudioBar", () => {
 
   it("stays silent while its step is hidden", () => {
     const onPlay = vi.fn();
-    render(<div hidden><AudioBar locale="vi" onPlay={onPlay} /></div>);
+    render(
+      <div hidden>
+        <AudioBar locale="vi" onPlay={onPlay} />
+      </div>,
+    );
     ctrlTap();
     expect(onPlay).not.toHaveBeenCalled();
   });

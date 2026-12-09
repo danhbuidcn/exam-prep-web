@@ -1,7 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ArrowDown, Bot, ChevronRight, Clock, Maximize2, Mic, Minimize2, RefreshCw, Square, Trash2, Volume2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowDown,
+  Bot,
+  ChevronRight,
+  Clock,
+  Maximize2,
+  Mic,
+  Minimize2,
+  RefreshCw,
+  Square,
+  Trash2,
+  Volume2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { fill } from "@/lib/format";
@@ -29,7 +42,9 @@ export type TutorChatProps = {
 };
 
 function saveFlag(key: string, on: boolean) {
-  try { localStorage.setItem(key, on ? "1" : "0"); } catch { }
+  try {
+    localStorage.setItem(key, on ? "1" : "0");
+  } catch {}
 }
 
 export function TutorChat({ locale, program, userId, name, targetBand, daysLeft, panelActions }: TutorChatProps) {
@@ -45,7 +60,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   const [autoRead, setAutoRead] = useState(false);
   const [wide, setWide] = useState(false);
   const draftBeforeMic = useRef("");
-  const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US", (spoken) => setDraft(`${draftBeforeMic.current}${spoken}`.slice(0, MAX_CHARS)));
+  const dictation = useDictation(locale === "vi" ? "vi-VN" : "en-US", (spoken) =>
+    setDraft(`${draftBeforeMic.current}${spoken}`.slice(0, MAX_CHARS)),
+  );
 
   const { messages, busy, noai } = chat;
   const lastMessage = messages[messages.length - 1];
@@ -69,10 +86,12 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
     try {
       setAutoRead(localStorage.getItem(AUTO_READ_KEY) === "1");
       setWide(localStorage.getItem(WIDE_KEY) === "1");
-    } catch {
-    }
+    } catch {}
   }, []);
-  const toggleWide = () => { setWide(!wide); saveFlag(WIDE_KEY, !wide); };
+  const toggleWide = () => {
+    setWide(!wide);
+    saveFlag(WIDE_KEY, !wide);
+  };
   const toggleAutoRead = () => {
     const next = !autoRead;
     setAutoRead(next);
@@ -115,10 +134,28 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   };
 
   const goal = targetBand === null ? tr("s6.tutor.goalNone") : tr("s6.tutor.goal", { band: targetBand });
-  const emptyGoal = targetBand === null ? null : daysLeft === null ? tr("s6.tutor.emptyGoalNoDays", { band: targetBand }) : tr("s6.tutor.emptyGoal", { band: targetBand, days: daysLeft });
+  const emptyGoal =
+    targetBand === null
+      ? null
+      : daysLeft === null
+        ? tr("s6.tutor.emptyGoalNoDays", { band: targetBand })
+        : tr("s6.tutor.emptyGoal", { band: targetBand, days: daysLeft });
 
   return (
-    <section data-testid="tutor-chat" data-wide={wide} data-variant={panel ? "panel" : "page"} className={cn("flex w-full flex-col overflow-hidden bg-card", panel ? "h-full" : cn("mx-auto h-[calc(100dvh-15rem)] min-h-[26rem] rounded-xl ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]", !wide && "max-w-[880px]"))}>
+    <section
+      data-testid="tutor-chat"
+      data-wide={wide}
+      data-variant={panel ? "panel" : "page"}
+      className={cn(
+        "flex w-full flex-col overflow-hidden bg-card",
+        panel
+          ? "h-full"
+          : cn(
+              "mx-auto h-[calc(100dvh-15rem)] min-h-[26rem] rounded-xl ring-1 ring-foreground/10 lg:h-[calc(100dvh-11rem)]",
+              !wide && "max-w-[880px]",
+            ),
+      )}
+    >
       <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
         <div className="min-w-0 flex-1">
           <b className="block text-base">{tr("s6.tutor.title")}</b>
@@ -128,7 +165,14 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
           </small>
         </div>
         {!panel && (
-          <Button variant="ghost" size="icon" aria-label={tr(wide ? "s6.tutor.collapse" : "s6.tutor.expand")} aria-pressed={wide} onClick={toggleWide} className="max-lg:hidden">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={tr(wide ? "s6.tutor.collapse" : "s6.tutor.expand")}
+            aria-pressed={wide}
+            onClick={toggleWide}
+            className="max-lg:hidden"
+          >
             {wide ? <Minimize2 /> : <Maximize2 />}
           </Button>
         )}
@@ -142,13 +186,27 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
         >
           <Volume2 />
         </Button>
-        <Button variant="ghost" size="icon" aria-label={tr("s6.tutor.clear")} disabled={messages.length === 0} onClick={() => setConfirmClear(true)} className="max-md:size-11">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={tr("s6.tutor.clear")}
+          disabled={messages.length === 0}
+          onClick={() => setConfirmClear(true)}
+          className="max-md:size-11"
+        >
           <Trash2 />
         </Button>
         {panelActions}
       </header>
 
-      <div ref={scroller} onScroll={onScroll} role="log" aria-label={tr("s6.tutor.messages")} aria-live="polite" className="relative flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:p-5">
+      <div
+        ref={scroller}
+        onScroll={onScroll}
+        role="log"
+        aria-label={tr("s6.tutor.messages")}
+        aria-live="polite"
+        className="relative flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:p-5"
+      >
         {messages.length === 0 ? (
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-2.5 px-2 py-8 text-center">
             <span className="flex size-14 items-center justify-center rounded-full bg-primary/12 text-primary-text">
@@ -158,7 +216,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
             {emptyGoal && <p className="text-sm text-muted-foreground">{emptyGoal}</p>}
             <div className="flex flex-wrap justify-center gap-2 pt-1">
               {SUGGESTIONS.map((k) => (
-                <Chip key={k} onClick={() => fillDraft(tr(k))}>{tr(k)}</Chip>
+                <Chip key={k} onClick={() => fillDraft(tr(k))}>
+                  {tr(k)}
+                </Chip>
               ))}
             </div>
           </div>
@@ -193,7 +253,11 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
 
       <div className="relative border-t px-3 pb-3 pt-2.5 sm:px-4">
         {up && (
-          <button type="button" onClick={toLatest} className="absolute -top-11 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm">
+          <button
+            type="button"
+            onClick={toLatest}
+            className="absolute -top-11 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm"
+          >
             <ArrowDown className="size-3.5" aria-hidden />
             {tr("s6.tutor.latest")}
           </button>
@@ -241,7 +305,13 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
                   <Square className="size-4 fill-current" aria-hidden />
                 </button>
               ) : (
-                <button type="button" onClick={submit} disabled={!draft.trim()} aria-label={tr("s6.tutor.send")} className={cn(sendClass, "disabled:opacity-50")}>
+                <button
+                  type="button"
+                  onClick={submit}
+                  disabled={!draft.trim()}
+                  aria-label={tr("s6.tutor.send")}
+                  className={cn(sendClass, "disabled:opacity-50")}
+                >
                   <ChevronRight className="size-5" aria-hidden />
                 </button>
               )}
@@ -258,7 +328,9 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
             <DialogDescription>{tr("s6.tutor.clearBody")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmClear(false)}>{tr("s6.tutor.clearKeep")}</Button>
+            <Button variant="outline" onClick={() => setConfirmClear(false)}>
+              {tr("s6.tutor.clearKeep")}
+            </Button>
             <Button
               variant="destructive"
               onClick={() => {
@@ -275,13 +347,20 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
   );
 }
 
-const sendClass = "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80";
+const sendClass =
+  "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/80";
 
 function FailRow({ kind, locale, onRetry }: { kind: "quota" | "error"; locale: Locale; onRetry: () => void }) {
   const quota = kind === "quota";
   const Icon = quota ? Clock : AlertTriangle;
   return (
-    <div role="alert" className={cn("flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2.5 text-sm", quota ? "bg-muted" : "border-destructive/30 bg-destructive/5")}>
+    <div
+      role="alert"
+      className={cn(
+        "flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2.5 text-sm",
+        quota ? "bg-muted" : "border-destructive/30 bg-destructive/5",
+      )}
+    >
       <Icon className="size-4 shrink-0" aria-hidden />
       <span className="min-w-0 flex-1">{t(locale, quota ? "s6.tutor.quota" : "s6.tutor.error")}</span>
       <Button variant="outline" size="sm" onClick={onRetry} className="max-md:h-11">

@@ -4,7 +4,6 @@ import { z } from "zod";
 import type { Env } from "../auth";
 import { readJson } from "../request";
 
-
 const gradeBody = z.object({ prompt: z.string().trim().max(2000).default(""), text: z.string().trim().max(20000) });
 const sampleBody = z.object({
   prompt: z.string().trim().min(SAMPLE_PROMPT_MIN_CHARS).max(2000),
@@ -13,6 +12,10 @@ const sampleBody = z.object({
 });
 
 export function mountTools(app: Hono<Env>) {
-  app.post("/ielts/tools/grade-writing", async (c) => c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await readJson(c.req)))));
-  app.post("/ielts/tools/sample-writing", async (c) => c.json(await sampleWritingFor(c.get("user"), sampleBody.parse(await readJson(c.req)))));
+  app.post("/ielts/tools/grade-writing", async (c) =>
+    c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await readJson(c.req)))),
+  );
+  app.post("/ielts/tools/sample-writing", async (c) =>
+    c.json(await sampleWritingFor(c.get("user"), sampleBody.parse(await readJson(c.req)))),
+  );
 }

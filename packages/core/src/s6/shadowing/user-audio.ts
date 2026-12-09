@@ -46,7 +46,6 @@ export function timeSentences(sentences: string[], duration: number): TimedSente
 
 type Row = { id: string; title: string; audio_path: string; duration_seconds: number; sentences: TimedSentence[] };
 
-
 async function ownCount(ctx: UserContext): Promise<number> {
   const res = await ctx.db.from("shadowing_user_audio").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId);
   if (res.error) throw new Error(res.error.message);
@@ -62,7 +61,10 @@ export async function startUserAudioUpload(ctx: UserContext, mimeType: string): 
   return { path, token: data.token };
 }
 
-export async function addUserAudio(ctx: UserContext, input: { title: string; path: string; durationSeconds: number; transcript: string }): Promise<{ id: string }> {
+export async function addUserAudio(
+  ctx: UserContext,
+  input: { title: string; path: string; durationSeconds: number; transcript: string },
+): Promise<{ id: string }> {
   const [folder, name] = input.path.split("/");
   if (folder !== ctx.userId || !name || name.includes("..")) throw new AppError("audio_file_not_found");
   const remove = () => db().storage.from(USER_AUDIO_BUCKET).remove([input.path]);
@@ -75,7 +77,14 @@ export async function addUserAudio(ctx: UserContext, input: { title: string; pat
     if ((await ownCount(ctx)) >= USER_AUDIO_MAX_LESSONS) throw new AppError("own_lessons_limit", { max: USER_AUDIO_MAX_LESSONS });
     const id = name.replace(/\.[^.]+$/, "");
     const duration = Math.round(input.durationSeconds);
-    const res = await ctx.db.from("shadowing_user_audio").insert({ id, user_id: ctx.userId, title: input.title, audio_path: input.path, duration_seconds: duration, sentences: timeSentences(sentences, duration) });
+    const res = await ctx.db.from("shadowing_user_audio").insert({
+      id,
+      user_id: ctx.userId,
+      title: input.title,
+      audio_path: input.path,
+      duration_seconds: duration,
+      sentences: timeSentences(sentences, duration),
+    });
     if (res.error) throw new Error(res.error.message);
     return { id: `us-${id}` };
   } catch (e) {
@@ -85,7 +94,12 @@ export async function addUserAudio(ctx: UserContext, input: { title: string; pat
 }
 
 export async function deleteUserAudio(ctx: UserContext, lessonId: string): Promise<void> {
-  const found = await ctx.db.from("shadowing_user_audio").select("id, audio_path").eq("id", lessonId.slice(3)).eq("user_id", ctx.userId).maybeSingle();
+  const found = await ctx.db
+    .from("shadowing_user_audio")
+    .select("id, audio_path")
+    .eq("id", lessonId.slice(3))
+    .eq("user_id", ctx.userId)
+    .maybeSingle();
   if (found.error) throw new Error(found.error.message);
   const row = found.data;
   if (!row) throw new AppError("shadowing_lesson_not_found");
@@ -95,9 +109,22 @@ export async function deleteUserAudio(ctx: UserContext, lessonId: string): Promi
 }
 
 export async function userLessons(ctx: UserContext): Promise<ShadowLessonDetail[]> {
-  const rows = check(await ctx.db.from("shadowing_user_audio").select("id, title, audio_path, duration_seconds, sentences").eq("user_id", ctx.userId).order("created_at", { ascending: false })) as unknown as Row[];
+  const rows = check(
+    await ctx.db
+      .from("shadowing_user_audio")
+      .select("id, title, audio_path, duration_seconds, sentences")
+      .eq("user_id", ctx.userId)
+      .order("created_at", { ascending: false }),
+  ) as unknown as Row[];
   if (!rows.length) return [];
-  const signed = check(await db().storage.from(USER_AUDIO_BUCKET).createSignedUrls(rows.map((r) => r.audio_path), 7200));
+  const signed = check(
+    await db()
+      .storage.from(USER_AUDIO_BUCKET)
+      .createSignedUrls(
+        rows.map((r) => r.audio_path),
+        7200,
+      ),
+  );
   return rows.map((r, i) => ({
     id: `us-${r.id}`,
     kind: "user",
@@ -107,6 +134,13 @@ export async function userLessons(ctx: UserContext): Promise<ShadowLessonDetail[
     seconds: r.duration_seconds,
     sentences: r.sentences.length,
     part: null,
-    lines: r.sentences.map((s) => ({ text: s.text, vi: null, audioUrl: signed[i]?.signedUrl ?? null, seconds: Math.max(0.5, s.end - s.start), start: s.start, end: s.end })),
+    lines: r.sentences.map((s) => ({
+      text: s.text,
+      vi: null,
+      audioUrl: signed[i]?.signedUrl ?? null,
+      seconds: Math.max(0.5, s.end - s.start),
+      start: s.start,
+      end: s.end,
+    })),
   }));
 }

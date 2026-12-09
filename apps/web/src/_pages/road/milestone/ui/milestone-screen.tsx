@@ -17,7 +17,15 @@ import type { RoadMilestoneJust } from "@/components/road/road-view";
 const SKILLS: SkillCode[] = ["l", "r", "w", "s"];
 const SETTINGS_HREF = "/settings";
 
-type Shown = { overall: number; target: number; bands: Record<SkillCode, number>; words: number; wordsNeeded: number; lowSkills: SkillCode[]; wordsMissing: number };
+type Shown = {
+  overall: number;
+  target: number;
+  bands: Record<SkillCode, number>;
+  words: number;
+  wordsNeeded: number;
+  lowSkills: SkillCode[];
+  wordsMissing: number;
+};
 
 export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
@@ -48,13 +56,16 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
       const note: RoadMilestoneJust = { m: view.m, passed: last.passed, focus: last.focus, nextUnit: view.nextUnit };
       try {
         sessionStorage.setItem(ROAD_MILESTONE_KEY, JSON.stringify(note));
-      } catch {
-      }
+      } catch {}
       router.refresh();
     });
   };
 
-  const title = graded ? fill(tr(pass ? "ms.titlePass" : "ms.titleFail"), { m: view.m }) : view.state === "passed" ? fill(tr("ms.titlePass"), { m: view.m }) : fill(tr("ms.titleCheck"), { m: view.m });
+  const title = graded
+    ? fill(tr(pass ? "ms.titlePass" : "ms.titleFail"), { m: view.m })
+    : view.state === "passed"
+      ? fill(tr("ms.titlePass"), { m: view.m })
+      : fill(tr("ms.titleCheck"), { m: view.m });
   const attempt = graded ? graded.attempt : view.attempt;
 
   return (
@@ -65,7 +76,10 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
           {tr("road.exit")}
         </Link>
 
-        <section className={cn("rcard tr-hero", graded || view.state === "passed" ? (pass ? "ok" : "miss") : "wait")} data-testid="milestone-hero">
+        <section
+          className={cn("rcard tr-hero", graded || view.state === "passed" ? (pass ? "ok" : "miss") : "wait")}
+          data-testid="milestone-hero"
+        >
           <span className="tr-hic">{pass ? <Trophy className="size-10" aria-hidden /> : <Target className="size-10" aria-hidden />}</span>
           <h1>{title}</h1>
           <p className="rmut">
@@ -86,11 +100,23 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
               <span className={cn("chip", met === 3 ? "ok" : "warn")}>{fill(tr("ms.condsMet"), { n: met })}</span>
             </div>
             <ol className="tr-cl" data-testid="milestone-conditions">
-              <Condition ok={overallOk} title={fill(tr("road.msCond.overall"), { b: shown.target.toFixed(1) })} you={fill(tr("ms.you"), { v: shown.overall.toFixed(1) })} locale={locale} />
+              <Condition
+                ok={overallOk}
+                title={fill(tr("road.msCond.overall"), { b: shown.target.toFixed(1) })}
+                you={fill(tr("ms.you"), { v: shown.overall.toFixed(1) })}
+                locale={locale}
+              />
               <Condition
                 ok={skillsOk}
                 title={fill(tr("road.msCond.skills"), { b: floor.toFixed(1) })}
-                you={skillsOk ? tr("ms.allSkills") : fill(tr("ms.lowSkills"), { list: shown.lowSkills.map((s) => `${tr(`skill.${s}`)} ${shown.bands[s].toFixed(1)}`).join(", "), b: floor.toFixed(1) })}
+                you={
+                  skillsOk
+                    ? tr("ms.allSkills")
+                    : fill(tr("ms.lowSkills"), {
+                        list: shown.lowSkills.map((s) => `${tr(`skill.${s}`)} ${shown.bands[s].toFixed(1)}`).join(", "),
+                        b: floor.toFixed(1),
+                      })
+                }
                 locale={locale}
               >
                 <ul className="tr-sk">
@@ -105,7 +131,10 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
               <Condition
                 ok={wordsOk}
                 title={fill(tr("ms.condWords"), { n: number(shown.wordsNeeded) })}
-                you={fill(tr("ms.wordsYou"), { x: number(shown.words), n: number(shown.wordsNeeded) }) + (wordsOk ? "" : fill(tr("ms.wordsShort"), { n: number(shown.wordsMissing) }))}
+                you={
+                  fill(tr("ms.wordsYou"), { x: number(shown.words), n: number(shown.wordsNeeded) }) +
+                  (wordsOk ? "" : fill(tr("ms.wordsShort"), { n: number(shown.wordsMissing) }))
+                }
                 locale={locale}
               >
                 <span className={cn("rbar tr-wb", !wordsOk && "low")}>
@@ -121,7 +150,9 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
             {view.state === "ready" && (
               <section className="rcard tr-next" data-testid="milestone-action">
                 <div className="rch">
-                  <span className="rsh-ic k-a">{view.examDone ? <Check className="size-[22px]" aria-hidden /> : <Clock className="size-[22px]" aria-hidden />}</span>
+                  <span className="rsh-ic k-a">
+                    {view.examDone ? <Check className="size-[22px]" aria-hidden /> : <Clock className="size-[22px]" aria-hidden />}
+                  </span>
                   <h2>{tr(view.examDone ? "ms.gradeTitle" : "ms.examTitle")}</h2>
                 </div>
                 <p className="rmut">{tr(view.examDone ? "ms.gradeBody" : "ms.examBody")}</p>
@@ -166,7 +197,13 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
                         <h2>{fill(tr("ms.nextTitle"), { m: view.next.m, b: view.next.band.toFixed(1) })}</h2>
                       </div>
                     </div>
-                    <p className="rmut">{fill(tr("ms.nextLine"), { a: view.next.firstUnit, b: view.next.lastUnit, tier: tierName(locale, view.next.tier as TierCode) })}</p>
+                    <p className="rmut">
+                      {fill(tr("ms.nextLine"), {
+                        a: view.next.firstUnit,
+                        b: view.next.lastUnit,
+                        tier: tierName(locale, view.next.tier as TierCode),
+                      })}
+                    </p>
                     <div className="tr-btns">
                       <Link href={ROAD_HREF} className="btn pri">
                         {fill(tr("ms.goUnit"), { n: view.next.firstUnit })}
@@ -219,11 +256,15 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
                   </div>
                   <p>{tr("ms.retryLead")}</p>
                   <ul className="tr-ul">
-                    {graded.focus.skills.length > 0 && <li>{fill(tr("ms.focusSkills"), { list: focusList(locale, { skills: graded.focus.skills, words: false }) })}</li>}
+                    {graded.focus.skills.length > 0 && (
+                      <li>{fill(tr("ms.focusSkills"), { list: focusList(locale, { skills: graded.focus.skills, words: false }) })}</li>
+                    )}
                     {graded.focus.words && <li>{fill(tr("ms.focusWords"), { n: number(graded.wordsMissing) })}</li>}
                     <li>{fill(tr("ms.focusCheck"), { m: view.m })}</li>
                   </ul>
-                  {view.retry && view.retry.stepsDone > 0 && <p className="tr-note">{fill(tr("ms.lockedRetry"), { x: view.retry.stepsDone })}</p>}
+                  {view.retry && view.retry.stepsDone > 0 && (
+                    <p className="tr-note">{fill(tr("ms.lockedRetry"), { x: view.retry.stepsDone })}</p>
+                  )}
                   <div className="tr-btns">
                     <Link href={ROAD_HREF} className="btn pri">
                       {tr(view.retry && view.retry.stepsDone > 0 ? "ms.continueRetry" : "ms.startRetry")}
@@ -240,7 +281,19 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
   );
 }
 
-function Condition({ ok, title, you, locale, children }: { ok: boolean; title: string; you: string; locale: Locale; children?: React.ReactNode }) {
+function Condition({
+  ok,
+  title,
+  you,
+  locale,
+  children,
+}: {
+  ok: boolean;
+  title: string;
+  you: string;
+  locale: Locale;
+  children?: React.ReactNode;
+}) {
   return (
     <li className={cn("tr-c", ok ? "ok" : "no")}>
       <span className="tr-ci" aria-hidden>

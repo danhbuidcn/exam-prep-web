@@ -10,7 +10,8 @@ import { gradePastedAction, sampleAction, type GradeOutcome, type SampleOutcome 
 
 const MIN_WORDS = 125;
 const MIN_PROMPT = 10;
-const box = "w-full rounded-2xl border border-input bg-card px-4 py-3 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
+const box =
+  "w-full rounded-2xl border border-input bg-card px-4 py-3 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
 const words = (s: string) => (s.match(/\S+/g) ?? []).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const CRITERIA = ["task", "coherence", "lexical", "grammar"] as const;
 const ANALYSIS = ["structure", "vocab", "grammar", "cohesion"] as const;
@@ -31,7 +32,9 @@ function Grade({ tr, outcome }: { tr: (k: string) => string; outcome: GradedPast
       <ul className="grid gap-3 sm:grid-cols-2">
         {CRITERIA.map((key) => (
           <li key={key} className="rounded-2xl bg-muted/50 p-3 text-sm">
-            <b>{tr(`s6.tools.c.${key}`)} · {outcome.bands[key].toFixed(1)}</b>
+            <b>
+              {tr(`s6.tools.c.${key}`)} · {outcome.bands[key].toFixed(1)}
+            </b>
             <p className="mt-1 text-muted-foreground">{outcome.criteria_comments[key]}</p>
           </li>
         ))}
@@ -116,28 +119,56 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
         value={tab}
         label={tr("toolsTitle")}
         onChange={setTab}
-        options={[["grade", tr("s6.tools.tabGrade")], ["sample", tr("s6.tools.tabSample")]]}
+        options={[
+          ["grade", tr("s6.tools.tabGrade")],
+          ["sample", tr("s6.tools.tabSample")],
+        ]}
       />
       <label className="block space-y-1 text-sm font-medium">
         {tab === "grade" ? tr("s6.tools.promptOptional") : tr("s6.tools.prompt")}
-        <textarea className={`${box} min-h-24 field-sizing-content`} rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={tr("s6.tools.promptPlaceholder")} />
+        <textarea
+          className={`${box} min-h-24 field-sizing-content`}
+          rows={3}
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+          placeholder={tr("s6.tools.promptPlaceholder")}
+        />
       </label>
 
       {tab === "grade" ? (
         <>
           <label className="block space-y-1 text-sm font-medium">
             {tr("s6.tools.essay")}
-            <textarea className={`${box} min-h-60 field-sizing-content`} rows={10} value={essay} onChange={(e) => setEssay(e.target.value)} placeholder={tr("s6.tools.essayPlaceholder")} />
+            <textarea
+              className={`${box} min-h-60 field-sizing-content`}
+              rows={10}
+              value={essay}
+              onChange={(e) => setEssay(e.target.value)}
+              placeholder={tr("s6.tools.essayPlaceholder")}
+            />
           </label>
           <div className="flex items-center justify-between gap-3">
             <span className={cn("text-sm", count < MIN_WORDS ? "text-warning" : "text-muted-foreground")}>
               {count < MIN_WORDS ? fill(tr("s6.tools.tooShortLive"), { n: count, min: MIN_WORDS }) : `${count} ${tr("s6.tools.words")}`}
             </span>
-            <button type="button" onClick={grade} disabled={!canGrade} className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50">
+            <button
+              type="button"
+              onClick={grade}
+              disabled={!canGrade}
+              className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50"
+            >
               {pending ? tr("s6.tools.grading") : tr("s6.tools.gradeBtn")}
             </button>
           </div>
-          {graded && !pending && (graded.status === "done" ? <Grade tr={tr} outcome={graded.result} /> : <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">{problem(tr, graded.status, "wordCount" in graded ? graded.wordCount : undefined)}</p>)}
+          {graded &&
+            !pending &&
+            (graded.status === "done" ? (
+              <Grade tr={tr} outcome={graded.result} />
+            ) : (
+              <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">
+                {problem(tr, graded.status, "wordCount" in graded ? graded.wordCount : undefined)}
+              </p>
+            ))}
         </>
       ) : (
         <>
@@ -148,16 +179,38 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
           <div className="space-y-1 text-sm font-medium">
             {tr("s6.tools.band")}
             <div>
-              <Segmented value={String(band) as "7" | "8" | "9"} label={tr("s6.tools.band")} onChange={(v) => setBand(Number(v) as 7 | 8 | 9)} options={[["9", "9.0"], ["8", "8.0"], ["7", "7.0"]]} />
+              <Segmented
+                value={String(band) as "7" | "8" | "9"}
+                label={tr("s6.tools.band")}
+                onChange={(v) => setBand(Number(v) as 7 | 8 | 9)}
+                options={[
+                  ["9", "9.0"],
+                  ["8", "8.0"],
+                  ["7", "7.0"],
+                ]}
+              />
             </div>
             <p className="font-normal text-muted-foreground">{tr("s6.tools.bandHint")}</p>
           </div>
           <div className="flex justify-end">
-            <button type="button" onClick={write} disabled={!canSample} className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50">
+            <button
+              type="button"
+              onClick={write}
+              disabled={!canSample}
+              className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50"
+            >
               {pending ? tr("s6.tools.writing2") : tr("s6.tools.sampleBtn")}
             </button>
           </div>
-          {sample && !pending && (sample.outcome.status === "done" ? <Sample tr={tr} band={sample.band} sample={sample.outcome.result} /> : <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">{problem(tr, sample.outcome.status)}</p>)}
+          {sample &&
+            !pending &&
+            (sample.outcome.status === "done" ? (
+              <Sample tr={tr} band={sample.band} sample={sample.outcome.result} />
+            ) : (
+              <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">
+                {problem(tr, sample.outcome.status)}
+              </p>
+            ))}
         </>
       )}
     </div>

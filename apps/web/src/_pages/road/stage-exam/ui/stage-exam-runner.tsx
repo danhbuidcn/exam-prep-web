@@ -63,8 +63,7 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
       if (res.result.passed && unit) {
         try {
           sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify({ day: unit.lastDay, key: `d${unit.lastDay}i1`, allDone: true }));
-        } catch {
-        }
+        } catch {}
       }
       setStage("result");
     },
@@ -88,7 +87,11 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
       </Link>
       <span className="min-w-0 flex-1 truncate text-center text-sm font-semibold">{title}</span>
       {timer != null ? (
-        <span className="inline-flex items-center gap-1 text-sm font-semibold tabular-nums" aria-label={t(locale, "exam.timeLeft")} data-testid="exam-timer">
+        <span
+          className="inline-flex items-center gap-1 text-sm font-semibold tabular-nums"
+          aria-label={t(locale, "exam.timeLeft")}
+          data-testid="exam-timer"
+        >
           <Clock className="size-4" aria-hidden />
           {clock(timer)}
         </span>
@@ -127,7 +130,9 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
         {top(t(locale, "exam.introTitle"))}
         <main className="mx-auto flex max-w-xl flex-col gap-4 p-4 sm:p-6">
           <header className="flex flex-col gap-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">{fill(t(locale, "exam.unitLine"), { u: unit.no }) + " · " + unit.topic}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              {fill(t(locale, "exam.unitLine"), { u: unit.no }) + " · " + unit.topic}
+            </p>
             <h1 className="text-2xl font-semibold">{t(locale, "exam.introTitle")}</h1>
             <p className="text-sm text-muted-foreground">{t(locale, "exam.introSub")}</p>
           </header>
@@ -145,7 +150,11 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
             </p>
           )}
           <button type="button" onClick={start} disabled={stage === "loading"} className={btnPri} data-testid="exam-start">
-            {stage === "loading" ? <Loader2 className="size-[18px] animate-spin" aria-hidden /> : <Play className="size-[18px]" aria-hidden />}
+            {stage === "loading" ? (
+              <Loader2 className="size-[18px] animate-spin" aria-hidden />
+            ) : (
+              <Play className="size-[18px]" aria-hidden />
+            )}
             {t(locale, "exam.start")}
           </button>
           <Link href={back} className={btnOut}>
@@ -163,14 +172,24 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
       <div className="min-h-dvh bg-background" data-testid="exam-result" data-passed={passed}>
         {top(t(locale, "exam.title").split(" · ")[0])}
         <main className="mx-auto flex max-w-xl flex-col items-center gap-3 p-6 text-center">
-          <span className={cn("flex size-20 items-center justify-center rounded-full", passed ? "bg-exam/16" : "bg-warning/14 text-warning")}>
+          <span
+            className={cn("flex size-20 items-center justify-center rounded-full", passed ? "bg-exam/16" : "bg-warning/14 text-warning")}
+          >
             {passed ? <Award className="size-10" aria-hidden /> : <Repeat className="size-10" aria-hidden />}
           </span>
           <h1 className="text-2xl font-semibold">{fill(t(locale, passed ? "exam.pass.title" : "exam.fail.title"), { u: unit.no })}</h1>
           <p className="text-xl">
-            <b className="text-3xl tabular-nums">{fill(t(locale, "exam.score"), { s: result.score, n: result.total, p: result.percent })}</b>
+            <b className="text-3xl tabular-nums">
+              {fill(t(locale, "exam.score"), { s: result.score, n: result.total, p: result.percent })}
+            </b>
           </p>
-          <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={result.percent} className="relative h-3 w-full max-w-sm rounded-full bg-muted">
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={result.percent}
+            className="relative h-3 w-full max-w-sm rounded-full bg-muted"
+          >
             <i className={cn("block h-full rounded-full", passed ? "bg-success" : "bg-warning")} style={{ width: `${result.percent}%` }} />
             <em className="absolute -top-1 h-5 w-0.5 bg-foreground" style={{ left: "80%" }} aria-hidden />
           </div>
@@ -178,7 +197,8 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
           {passed ? (
             <>
               <p className="text-sm text-muted-foreground">
-                {fill(t(locale, "exam.pass.body"), { u: unit.no })} {result.current <= 364 && fill(t(locale, "exam.pass.opened"), { d: result.current })}
+                {fill(t(locale, "exam.pass.body"), { u: unit.no })}{" "}
+                {result.current <= 364 && fill(t(locale, "exam.pass.opened"), { d: result.current })}
               </p>
               <Link href={nextHref} className={btnPri} data-testid="exam-map">
                 {t(locale, "exam.toMap")}
@@ -186,7 +206,9 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
             </>
           ) : (
             <>
-              <p className="text-sm text-muted-foreground">{fill(t(locale, "exam.fail.weak"), { g: result.wrong.grammar, v: result.wrong.vocab })}</p>
+              <p className="text-sm text-muted-foreground">
+                {fill(t(locale, "exam.fail.weak"), { g: result.wrong.grammar, v: result.wrong.vocab })}
+              </p>
               <p className="text-sm text-muted-foreground">{t(locale, "exam.fail.body")}</p>
               <button type="button" onClick={start} className={btnPri} data-testid="exam-retry">
                 {t(locale, "exam.retry")}
@@ -219,12 +241,20 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
       {top(title, left)}
       <div className="flex items-center gap-3 border-b bg-card px-4 py-2 text-sm font-semibold">
         <span data-testid="exam-count">{fill(t(locale, "exam.q"), { i: index + 1, n: total })}</span>
-        <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+        <div
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={index}
+          className="h-2 flex-1 overflow-hidden rounded-full bg-muted"
+        >
           <i className="block h-full rounded-full bg-primary" style={{ width: `${(index / total) * 100}%` }} />
         </div>
       </div>
       <main className={cn(TAKE_COLUMN, "mx-auto flex flex-col gap-3 p-4 sm:p-6")}>
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t(locale, q.kind === "vocab" ? "exam.vocabTag" : "exam.grammarTag")}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          {t(locale, q.kind === "vocab" ? "exam.vocabTag" : "exam.grammarTag")}
+        </p>
         <h2 className="text-xl font-semibold leading-7" data-testid="exam-prompt">
           {q.kind === "vocab" ? fill(t(locale, "exam.wordQ"), { w: q.prompt }) : q.prompt}
         </h2>
@@ -240,9 +270,17 @@ export function ExamRunner({ locale, allowed: allowedNow, unit: unitNow }: { loc
                 onClick={() => pick(k)}
                 data-testid="exam-option"
                 data-right={right || undefined}
-                className={cn("flex min-h-14 items-center gap-3 rounded-2xl border-2 bg-card px-4 py-2 text-left", !answered && "hover:border-primary", right && "border-success bg-success/10", wrong && "border-warning bg-warning/10", !right && !wrong && "border-border")}
+                className={cn(
+                  "flex min-h-14 items-center gap-3 rounded-2xl border-2 bg-card px-4 py-2 text-left",
+                  !answered && "hover:border-primary",
+                  right && "border-success bg-success/10",
+                  wrong && "border-warning bg-warning/10",
+                  !right && !wrong && "border-border",
+                )}
               >
-                <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-muted text-[13px] font-semibold">{String.fromCharCode(65 + k)}</span>
+                <span className="flex size-7 flex-none items-center justify-center rounded-lg bg-muted text-[13px] font-semibold">
+                  {String.fromCharCode(65 + k)}
+                </span>
                 <span className="min-w-0 flex-1">{option}</span>
                 {right && <Check className="size-[18px] text-success" aria-hidden />}
                 {wrong && <X className="size-[18px] text-warning" aria-hidden />}

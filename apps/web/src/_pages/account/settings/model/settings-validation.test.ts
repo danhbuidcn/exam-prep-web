@@ -4,9 +4,19 @@ import { draftFromProfile, validateSettings } from "./settings-validation";
 
 const today = "2026-11-06";
 const profile = {
-  target_overall: 7, target_l: 7.5, target_r: 7.5, target_w: 6.5, target_s: 6.5, ielts_module: "academic",
-  exam_date: null, toeic_target: 800, toeic_exam_date: null, minutes_per_day: 90, days_per_week: 6,
-  timezone: "Asia/Ho_Chi_Minh", reminder_time: "20:00:00",
+  target_overall: 7,
+  target_l: 7.5,
+  target_r: 7.5,
+  target_w: 6.5,
+  target_s: 6.5,
+  ielts_module: "academic",
+  exam_date: null,
+  toeic_target: 800,
+  toeic_exam_date: null,
+  minutes_per_day: 90,
+  days_per_week: 6,
+  timezone: "Asia/Ho_Chi_Minh",
+  reminder_time: "20:00:00",
 } as unknown as Profile;
 const draft = draftFromProfile(profile);
 
@@ -18,7 +28,15 @@ describe("validateSettings", () => {
 
   it("flags each bad field with its own code", () => {
     const errors = validateSettings(
-      { ...draft, minutes_per_day: "10", days_per_week: "2", toeic_target: "5", reminder_time: "07:00", exam_date: "2026-11-05", toeic_exam_date: "2026-01-01" },
+      {
+        ...draft,
+        minutes_per_day: "10",
+        days_per_week: "2",
+        toeic_target: "5",
+        reminder_time: "07:00",
+        exam_date: "2026-11-05",
+        toeic_exam_date: "2026-01-01",
+      },
       today,
     );
     expect(errors).toEqual({

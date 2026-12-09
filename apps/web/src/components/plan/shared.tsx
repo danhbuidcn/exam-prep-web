@@ -98,7 +98,19 @@ export function taskHref(item: Pick<PlanItemView, "kind" | "skill" | "contentRef
 
 export const band = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(1));
 
-export function Ring({ value, size = 56, label, done, labelClassName }: { value: number; size?: number; label: string; done?: boolean; labelClassName?: string }) {
+export function Ring({
+  value,
+  size = 56,
+  label,
+  done,
+  labelClassName,
+}: {
+  value: number;
+  size?: number;
+  label: string;
+  done?: boolean;
+  labelClassName?: string;
+}) {
   const r = (size - 6) / 2;
   const c = 2 * Math.PI * r;
   const share = Math.max(0, Math.min(1, value));

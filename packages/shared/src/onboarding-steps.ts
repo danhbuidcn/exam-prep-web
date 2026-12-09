@@ -38,14 +38,22 @@ export function initialDraft(displayName: string): Draft {
 
 export function stepIsValid(step: number, d: Draft, today: string): boolean {
   switch (step) {
-    case 1: return d.display_name.trim().length > 0;
-    case 2: return d.purpose !== null;
-    case 3: return d.ielts_module !== null;
-    case 4: return d.exam_experience !== null;
-    case 6: return d.difficulties.length > 0;
-    case 7: return d.no_exam_date || (d.exam_date !== "" && d.exam_date >= today);
-    case 10: return reminderTime.safeParse(d.reminder_time).success;
-    default: return true;
+    case 1:
+      return d.display_name.trim().length > 0;
+    case 2:
+      return d.purpose !== null;
+    case 3:
+      return d.ielts_module !== null;
+    case 4:
+      return d.exam_experience !== null;
+    case 6:
+      return d.difficulties.length > 0;
+    case 7:
+      return d.no_exam_date || (d.exam_date !== "" && d.exam_date >= today);
+    case 10:
+      return reminderTime.safeParse(d.reminder_time).success;
+    default:
+      return true;
   }
 }
 

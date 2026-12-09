@@ -5,7 +5,23 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Award, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Mic, PenLine, Repeat, RotateCcw, SkipForward, Target, Trophy, Volume2, X } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Mic,
+  PenLine,
+  Repeat,
+  RotateCcw,
+  SkipForward,
+  Target,
+  Trophy,
+  Volume2,
+  X,
+} from "lucide-react";
 import type { PronCard, PronLearnerItem, PronResult, PronStepView } from "@exam-prep/core";
 import { useRecorder } from "@/components/ws/use-recorder";
 import { RoadFinish } from "@/components/road/road-finish";
@@ -174,7 +190,14 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
           <span className="shrink-0 text-sm font-medium tabular-nums text-muted-foreground" data-testid="pn-progress">
             {label}
           </span>
-          <span className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={Math.round(bar * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+          <span
+            className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-valuenow={Math.round(bar * 100)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={label}
+          >
             <i className="block h-full rounded-full bg-[var(--pron)] transition-[width]" style={{ width: `${bar * 100}%` }} />
           </span>
           <SpeedPicker locale={locale} rate={audioRate} onChange={setAudioRate} />
@@ -223,12 +246,27 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
                 <i key={i} className={cn(i === card && "on")} />
               ))}
             </span>
-            <button type="button" className="pn-ibtn" onClick={() => (lastCard ? toExercises() : goCard(1))} aria-label={tr("pron.cardNext")}>
+            <button
+              type="button"
+              className="pn-ibtn"
+              onClick={() => (lastCard ? toExercises() : goCard(1))}
+              aria-label={tr("pron.cardNext")}
+            >
               <ChevronRight className="size-5" aria-hidden />
             </button>
           </div>
-          <button type="button" className="pn-btn pri" onClick={() => (lastCard ? toExercises() : goCard(1))} disabled={busy === "start"} data-testid="pn-card-next">
-            {busy === "start" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : lastCard && <PenLine className="size-4" aria-hidden />}
+          <button
+            type="button"
+            className="pn-btn pri"
+            onClick={() => (lastCard ? toExercises() : goCard(1))}
+            disabled={busy === "start"}
+            data-testid="pn-card-next"
+          >
+            {busy === "start" ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+            ) : (
+              lastCard && <PenLine className="size-4" aria-hidden />
+            )}
             {tr(lastCard ? "pron.toExercises" : "pron.next")}
           </button>
         </div>
@@ -278,9 +316,17 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
                   aria-label={tr(recorder.recording ? "pron.recStop" : "pron.rec")}
                   data-testid="pn-mic"
                 >
-                  {busy === "say" ? <Loader2 className="size-7 animate-spin" aria-hidden /> : recorder.recording ? <span className="pn-stop" /> : <Mic className="size-[30px]" aria-hidden />}
+                  {busy === "say" ? (
+                    <Loader2 className="size-7 animate-spin" aria-hidden />
+                  ) : recorder.recording ? (
+                    <span className="pn-stop" />
+                  ) : (
+                    <Mic className="size-[30px]" aria-hidden />
+                  )}
                 </button>
-                <span className="pn-hintline">{tr(busy === "say" ? "pron.grading" : recorder.recording ? "pron.recOn" : "pron.recHint")}</span>
+                <span className="pn-hintline">
+                  {tr(busy === "say" ? "pron.grading" : recorder.recording ? "pron.recOn" : "pron.recHint")}
+                </span>
               </div>
             )}
           </div>
@@ -299,7 +345,13 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
             <div className="pn-foot">
               <div className="pn-foot-in row">
                 <span className="pn-fh">{tr("pron.cantSpeak")}</span>
-                <button type="button" className="pn-btn ghost" onClick={() => void skip()} disabled={busy != null || recorder.recording} data-testid="pn-skip">
+                <button
+                  type="button"
+                  className="pn-btn ghost"
+                  onClick={() => void skip()}
+                  disabled={busy != null || recorder.recording}
+                  data-testid="pn-skip"
+                >
                   {tr("pron.skip")}
                 </button>
               </div>
@@ -308,7 +360,13 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
             <div className="pn-foot">
               <div className="pn-foot-in row">
                 <span className="pn-fh" />
-                <button type="button" className="pn-btn pri" onClick={() => void check()} disabled={!ready || busy != null} data-testid="pn-check">
+                <button
+                  type="button"
+                  className="pn-btn pri"
+                  onClick={() => void check()}
+                  disabled={!ready || busy != null}
+                  data-testid="pn-check"
+                >
                   {busy === "check" && <Loader2 className="size-4 animate-spin" aria-hidden />}
                   {tr("pron.check")}
                 </button>
@@ -359,7 +417,15 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
           <div className={cn("pn-foot", checked.correct ? "ok" : "bad")} data-testid="pn-feedback" data-correct={checked.correct}>
             <div className="pn-foot-in row">
               <div className="pn-fb" role="status">
-                <span className="pn-fi">{checked.skipped ? <SkipForward className="size-[22px]" aria-hidden /> : checked.correct ? <Check className="size-[22px]" aria-hidden /> : <X className="size-[22px]" aria-hidden />}</span>
+                <span className="pn-fi">
+                  {checked.skipped ? (
+                    <SkipForward className="size-[22px]" aria-hidden />
+                  ) : checked.correct ? (
+                    <Check className="size-[22px]" aria-hidden />
+                  ) : (
+                    <X className="size-[22px]" aria-hidden />
+                  )}
+                </span>
                 <div>
                   <b>{heading}</b>
                   {line && <p className="pn-ans">{line}</p>}
@@ -401,13 +467,25 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   return (
     <div className="pn-lesson flex min-h-screen flex-col" data-testid="pron-lesson" data-phase={phase}>
       {header}
-      <main className={TAKE_STAGE}><div className={cn(TAKE_COLUMN, "flex flex-col gap-4")}>{body}</div></main>
+      <main className={TAKE_STAGE}>
+        <div className={cn(TAKE_COLUMN, "flex flex-col gap-4")}>{body}</div>
+      </main>
       {foot && <div className="sticky bottom-0 z-10">{foot}</div>}
     </div>
   );
 }
 
-function RuleCard({ card, label, locale, onPlay }: { card: PronCard; label: string; locale: Locale; onPlay: (url: string | null) => void }) {
+function RuleCard({
+  card,
+  label,
+  locale,
+  onPlay,
+}: {
+  card: PronCard;
+  label: string;
+  locale: Locale;
+  onPlay: (url: string | null) => void;
+}) {
   return (
     <>
       <small className="pn-cn">
@@ -430,7 +508,12 @@ function RuleCard({ card, label, locale, onPlay }: { card: PronCard; label: stri
         {card.examples.map((ex) => (
           <li key={`${ex.word}${ex.ipa}`}>
             {ex.audioUrl ? (
-              <button type="button" className="pn-ibtn pn-pb" onClick={() => onPlay(ex.audioUrl)} aria-label={fill(t(locale, "pron.listen"), { w: ex.word })}>
+              <button
+                type="button"
+                className="pn-ibtn pn-pb"
+                onClick={() => onPlay(ex.audioUrl)}
+                aria-label={fill(t(locale, "pron.listen"), { w: ex.word })}
+              >
                 <Volume2 className="size-5" aria-hidden />
               </button>
             ) : (
@@ -454,7 +537,18 @@ function Ring({ percent }: { percent: number }) {
   return (
     <svg width="96" height="96" viewBox="0 0 96 96" className="pn-ring" role="img" aria-label={`${percent}%`}>
       <circle cx="48" cy="48" r={r} fill="none" strokeWidth="8" className="pn-ring-bg" />
-      <circle cx="48" cy="48" r={r} fill="none" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} transform="rotate(-90 48 48)" className="pn-ring-fg" />
+      <circle
+        cx="48"
+        cy="48"
+        r={r}
+        fill="none"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={c * (1 - percent / 100)}
+        transform="rotate(-90 48 48)"
+        className="pn-ring-fg"
+      />
       <text x="48" y="54" textAnchor="middle" className="pn-ring-t">
         {percent}%
       </text>
@@ -463,10 +557,27 @@ function Ring({ percent }: { percent: number }) {
 }
 
 function ResultView({
-  result, step, locale, roadNode, title, onPlay, busy, onAgain, onCards, onContinue,
+  result,
+  step,
+  locale,
+  roadNode,
+  title,
+  onPlay,
+  busy,
+  onAgain,
+  onCards,
+  onContinue,
 }: {
-  result: PronResult; step: PronStepView; locale: Locale; roadNode: string | null; title: string; onPlay: (url: string | null) => void;
-  busy: boolean; onAgain: () => void; onCards: () => void; onContinue: () => void;
+  result: PronResult;
+  step: PronStepView;
+  locale: Locale;
+  roadNode: string | null;
+  title: string;
+  onPlay: (url: string | null) => void;
+  busy: boolean;
+  onAgain: () => void;
+  onCards: () => void;
+  onContinue: () => void;
 }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const name = stepName(locale, result);
@@ -511,7 +622,12 @@ function ResultView({
             {result.wrong.map((w) => (
               <li key={w.index} className="pn-wr">
                 {w.audioUrl ? (
-                  <button type="button" className="pn-ibtn pn-pb" onClick={() => onPlay(w.audioUrl)} aria-label={tr("pron.listenAgain", { w: w.label })}>
+                  <button
+                    type="button"
+                    className="pn-ibtn pn-pb"
+                    onClick={() => onPlay(w.audioUrl)}
+                    aria-label={tr("pron.listenAgain", { w: w.label })}
+                  >
                     <Volume2 className="size-5" aria-hidden />
                   </button>
                 ) : (

@@ -12,7 +12,10 @@ export async function VocabReviewPage({ searchParams }: { searchParams: Promise<
   const query = await searchParams;
   const locale = toLocale((await getProfile()).locale);
   const kind = query.kind === "new" ? "new" : "review";
-  const ids = (query.ids ?? "").split(",").filter((id) => /^[0-9a-f-]{36}$/i.test(id)).slice(0, 50);
+  const ids = (query.ids ?? "")
+    .split(",")
+    .filter((id) => /^[0-9a-f-]{36}$/i.test(id))
+    .slice(0, 50);
   const roadNode = roadNodeOf(query);
   let nextGroup: string | null = null;
   try {
@@ -31,7 +34,10 @@ export async function VocabReviewPage({ searchParams }: { searchParams: Promise<
     unstable_rethrow(error);
     return (
       <div className="mx-auto max-w-2xl p-4 pt-16">
-        <LoadError locale={locale} href={withRoadNode(`/ielts/vocab/review?kind=${kind}${ids.length ? `&ids=${ids.join(",")}` : ""}`, roadNode)} />
+        <LoadError
+          locale={locale}
+          href={withRoadNode(`/ielts/vocab/review?kind=${kind}${ids.length ? `&ids=${ids.join(",")}` : ""}`, roadNode)}
+        />
       </div>
     );
   }

@@ -19,12 +19,13 @@ import { readJson } from "../request";
 
 const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 
-
 export function mountShadowing(app: Hono<Env>) {
   app.get("/ielts/shadowing", async (c) => c.json({ items: await listShadowing(c.get("user")) }));
   app.get("/ielts/shadowing/:id", async (c) => c.json(await getShadowing(c.get("user"), lessonId.parse(c.req.param("id")))));
   app.post("/ielts/shadowing/upload", async (c) => {
-    const input = z.object({ mimeType: z.string().max(60), size: z.number().int().min(1).max(USER_AUDIO_MAX_BYTES, "Audio over 15 MB") }).parse(await readJson(c.req));
+    const input = z
+      .object({ mimeType: z.string().max(60), size: z.number().int().min(1).max(USER_AUDIO_MAX_BYTES, "Audio over 15 MB") })
+      .parse(await readJson(c.req));
     if (!USER_AUDIO_TYPES[input.mimeType]) throw new AppError("audio_format_not_supported");
     return c.json(await startUserAudioUpload(c.get("user"), input.mimeType), 201);
   });

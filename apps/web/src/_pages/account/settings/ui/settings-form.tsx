@@ -19,11 +19,24 @@ import { setLocaleAction, setProgramAction, setThemeAction } from "@/components/
 import { cn } from "@/lib/utils";
 import { t, type Locale } from "@exam-prep/i18n";
 import { isProgram, type Program } from "@/lib/nav";
-import { draftFromProfile, validateSettings, type SettingsDraft, type SettingsErrors, type SettingsField } from "../model/settings-validation";
+import {
+  draftFromProfile,
+  validateSettings,
+  type SettingsDraft,
+  type SettingsErrors,
+  type SettingsField,
+} from "../model/settings-validation";
 import { saveSettings, setVoiceConsent } from "../api/settings-actions";
 import { SettingsList } from "./settings-list";
 import {
-  BAND_OPTIONS, SKILLS, bandValue, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
+  BAND_OPTIONS,
+  SKILLS,
+  bandValue,
+  localeOptions,
+  moduleOptions,
+  programOptions,
+  themeOptions,
+  timezoneOptions,
 } from "../model/settings-options";
 
 type Theme = "system" | "light" | "dark";
@@ -114,10 +127,25 @@ export function SettingsForm({
     />
   );
   const bandPicker = (f: SettingsField, label: string, className: string, align?: "left" | "right") => (
-    <Picker label={label} className={className} align={align} value={bandValue(draft[f])} options={BAND_OPTIONS} onChange={(v) => set({ [f]: v } as Partial<SettingsDraft>)} />
+    <Picker
+      label={label}
+      className={className}
+      align={align}
+      value={bandValue(draft[f])}
+      options={BAND_OPTIONS}
+      onChange={(v) => set({ [f]: v } as Partial<SettingsDraft>)}
+    />
   );
   const date = (f: SettingsField, label: string) => (
-    <DatePicker value={draft[f]} min={today} today={today} label={label} locale={locale} invalid={!!errors[f]} onChange={(v) => set({ [f]: v } as Partial<SettingsDraft>)} />
+    <DatePicker
+      value={draft[f]}
+      min={today}
+      today={today}
+      label={label}
+      locale={locale}
+      invalid={!!errors[f]}
+      onChange={(v) => set({ [f]: v } as Partial<SettingsDraft>)}
+    />
   );
 
   const ielts = (
@@ -134,9 +162,16 @@ export function SettingsForm({
         </div>
       </SettingRow>
       <SettingRow label={tr("ieltsModule")}>
-        <Segmented label={tr("ieltsModule")} value={draft.ielts_module} options={moduleOptions(tr)} onChange={(v) => set({ ielts_module: v })} />
+        <Segmented
+          label={tr("ieltsModule")}
+          value={draft.ielts_module}
+          options={moduleOptions(tr)}
+          onChange={(v) => set({ ielts_module: v })}
+        />
       </SettingRow>
-      <SettingRow label={tr("ieltsExamDate")} error={err("exam_date")}>{date("exam_date", tr("ieltsExamDate"))}</SettingRow>
+      <SettingRow label={tr("ieltsExamDate")} error={err("exam_date")}>
+        {date("exam_date", tr("ieltsExamDate"))}
+      </SettingRow>
     </SectionCard>
   );
   const toeic = (
@@ -144,7 +179,9 @@ export function SettingsForm({
       <SettingRow label={tr("toeicTarget")} error={err("toeic_target")}>
         {text("toeic_target", tr("toeicTarget"), { type: "number", min: 10, max: 990, step: 5, inputMode: "numeric" })}
       </SettingRow>
-      <SettingRow label={tr("toeicExamDate")} error={err("toeic_exam_date")}>{date("toeic_exam_date", tr("toeicExamDate"))}</SettingRow>
+      <SettingRow label={tr("toeicExamDate")} error={err("toeic_exam_date")}>
+        {date("toeic_exam_date", tr("toeicExamDate"))}
+      </SettingRow>
     </SectionCard>
   );
 
@@ -188,15 +225,32 @@ export function SettingsForm({
             {text("days_per_week", tr("daysPerWeek"), { type: "number", min: 3, max: 7, step: 1, inputMode: "numeric" })}
           </SettingRow>
           <SettingRow label={tr("pace.row")}>
-            <Link href="/ielts/plan/pace?from=account" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary" data-testid="settings-pace">
+            <Link
+              href="/ielts/plan/pace?from=account"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-primary"
+              data-testid="settings-pace"
+            >
               {tr("pace.rowHint")}
             </Link>
           </SettingRow>
           <SettingRow label={tr("timezone")}>
-            <Picker label={tr("timezone")} className="w-[200px]" value={draft.timezone} options={timezoneOptions(tr, draft.timezone)} onChange={(v) => set({ timezone: v })} />
+            <Picker
+              label={tr("timezone")}
+              className="w-[200px]"
+              value={draft.timezone}
+              options={timezoneOptions(tr, draft.timezone)}
+              onChange={(v) => set({ timezone: v })}
+            />
           </SettingRow>
           <SettingRow label={tr("reminderTime")} error={err("reminder_time")}>
-            {text("reminder_time", tr("reminderTime"), { type: "text", inputMode: "numeric", maxLength: 5, placeholder: "HH:MM", autoComplete: "off", className: "w-[136px]" })}
+            {text("reminder_time", tr("reminderTime"), {
+              type: "text",
+              inputMode: "numeric",
+              maxLength: 5,
+              placeholder: "HH:MM",
+              autoComplete: "off",
+              className: "w-[136px]",
+            })}
           </SettingRow>
         </SectionCard>
 
@@ -212,9 +266,20 @@ export function SettingsForm({
         <SectionCard icon={SparklesIcon} title={tr("settingsAi")}>
           <SettingRow label={tr("aiUsageToday")}>
             <div className="flex flex-col items-end gap-1.5">
-              <b className="text-right tabular-nums">{usage.used} / {usage.limit}</b>
-              <div className="h-1.5 w-[200px] overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={usage.used} aria-valuemin={0} aria-valuemax={usage.limit}>
-                <div className="h-full rounded-full bg-primary" style={{ width: `${usage.limit ? Math.min(100, (usage.used / usage.limit) * 100) : 0}%` }} />
+              <b className="text-right tabular-nums">
+                {usage.used} / {usage.limit}
+              </b>
+              <div
+                className="h-1.5 w-[200px] overflow-hidden rounded-full bg-muted"
+                role="progressbar"
+                aria-valuenow={usage.used}
+                aria-valuemin={0}
+                aria-valuemax={usage.limit}
+              >
+                <div
+                  className="h-full rounded-full bg-primary"
+                  style={{ width: `${usage.limit ? Math.min(100, (usage.used / usage.limit) * 100) : 0}%` }}
+                />
               </div>
             </div>
           </SettingRow>
@@ -234,11 +299,15 @@ export function SettingsForm({
 
         <div className="flex items-center justify-end gap-4">
           {Object.keys(errors).length > 0 ? (
-            <p role="alert" className="text-destructive">{tr("fixErrors")}</p>
+            <p role="alert" className="text-destructive">
+              {tr("fixErrors")}
+            </p>
           ) : JSON.stringify(draft) !== JSON.stringify(saved) ? (
             <p className="text-muted-foreground">{tr("unsavedChanges")}</p>
           ) : null}
-          <Button type="button" size="form" className="font-bold" disabled={pending} onClick={save}>{tr("save")}</Button>
+          <Button type="button" size="form" className="font-bold" disabled={pending} onClick={save}>
+            {tr("save")}
+          </Button>
         </div>
       </div>
     </div>

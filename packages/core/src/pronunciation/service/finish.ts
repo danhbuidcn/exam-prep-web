@@ -20,17 +20,38 @@ export async function updateMistakes(ctx: UserContext, c: Content, row: AttemptR
     if (answer?.correct) right.push(ref);
     else wrong.push(item);
   });
-  if (right.length) check(await ctx.db.from("pronunciation_mistakes").update({ fixed_at: now }).eq("user_id", ctx.userId).in("item_ref", right).is("fixed_at", null));
+  if (right.length)
+    check(
+      await ctx.db
+        .from("pronunciation_mistakes")
+        .update({ fixed_at: now })
+        .eq("user_id", ctx.userId)
+        .in("item_ref", right)
+        .is("fixed_at", null),
+    );
   if (!wrong.length) return;
   const old = check<{ item_ref: string; wrong_count: number }[]>(
-    await ctx.db.from("pronunciation_mistakes").select("item_ref, wrong_count").eq("user_id", ctx.userId).in("item_ref", wrong.map((w) => w.id)),
+    await ctx.db
+      .from("pronunciation_mistakes")
+      .select("item_ref, wrong_count")
+      .eq("user_id", ctx.userId)
+      .in(
+        "item_ref",
+        wrong.map((w) => w.id),
+      ),
   );
   const counts = new Map(old.map((o) => [o.item_ref, o.wrong_count]));
   check(
     await ctx.db.from("pronunciation_mistakes").upsert(
       wrong.map((w) => ({
-        user_id: ctx.userId, item_ref: w.id, step_code: w.step_code, unit_no: unitOfCode(w.step_code), label: itemLabel(w.body),
-        wrong_count: (counts.get(w.id) ?? 0) + 1, last_wrong_at: now, fixed_at: null,
+        user_id: ctx.userId,
+        item_ref: w.id,
+        step_code: w.step_code,
+        unit_no: unitOfCode(w.step_code),
+        label: itemLabel(w.body),
+        wrong_count: (counts.get(w.id) ?? 0) + 1,
+        last_wrong_at: now,
+        fixed_at: null,
       })),
       { onConflict: "user_id,item_ref" },
     ),
@@ -53,13 +74,24 @@ export async function finishPronunciationAttempt(ctx: UserContext, attemptId: st
     const now = new Date().toISOString();
     check(await ctx.db.from("pronunciation_attempts").update({ percent, passed, finished_at: now }).eq("id", row.id));
     const old = check<{ best_percent: number; tries: number; passed_at: string | null } | null>(
-      await ctx.db.from("pronunciation_progress").select("best_percent, tries, passed_at").eq("user_id", ctx.userId).eq("step_code", step.code).maybeSingle(),
+      await ctx.db
+        .from("pronunciation_progress")
+        .select("best_percent, tries, passed_at")
+        .eq("user_id", ctx.userId)
+        .eq("step_code", step.code)
+        .maybeSingle(),
     );
     check(
       await ctx.db.from("pronunciation_progress").upsert(
         {
-          user_id: ctx.userId, step_ref: step.id, step_code: step.code, best_percent: Math.max(old?.best_percent ?? 0, percent), last_percent: percent,
-          tries: (old?.tries ?? 0) + 1, passed_at: old?.passed_at ?? (passed ? now : null), updated_at: now,
+          user_id: ctx.userId,
+          step_ref: step.id,
+          step_code: step.code,
+          best_percent: Math.max(old?.best_percent ?? 0, percent),
+          last_percent: percent,
+          tries: (old?.tries ?? 0) + 1,
+          passed_at: old?.passed_at ?? (passed ? now : null),
+          updated_at: now,
         },
         { onConflict: "user_id,step_code" },
       ),
@@ -91,7 +123,11 @@ export async function finishPronunciationAttempt(ctx: UserContext, attemptId: st
     next: next ? refOf(next) : null,
     unitDone:
       passed && step.kind === "check" && unitPassed
-        ? { unitNo: step.unitNo, steps: unitSteps.length, average: Math.round(unitSteps.reduce((a, s) => a + (best.get(s.code)?.best_percent ?? 0), 0) / unitSteps.length) }
+        ? {
+            unitNo: step.unitNo,
+            steps: unitSteps.length,
+            average: Math.round(unitSteps.reduce((a, s) => a + (best.get(s.code)?.best_percent ?? 0), 0) / unitSteps.length),
+          }
         : null,
     hasCards: step.kind === "learn" || step.kind === "review",
   };

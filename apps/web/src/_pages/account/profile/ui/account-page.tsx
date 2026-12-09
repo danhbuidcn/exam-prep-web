@@ -28,7 +28,9 @@ export async function AccountPage() {
 
       <div className="flex flex-col gap-2 md:hidden">
         <div className="flex flex-col items-center gap-0.5 pb-3 pt-2">
-          <span className="mb-2"><Avatar name={profile.display_name} email={email} size="lg" /></span>
+          <span className="mb-2">
+            <Avatar name={profile.display_name} email={email} size="lg" />
+          </span>
           {profile.display_name && <b>{profile.display_name}</b>}
           <small className="text-muted-foreground">{email}</small>
         </div>
@@ -54,13 +56,17 @@ export async function AccountPage() {
             <span className="tabular-nums">{email}</span>
           </SettingRow>
           <SettingRow label={tr("changePassword")} hint={tr("passwordHint")} block>
-            <div className="max-w-md"><PasswordForm locale={locale} id="password-form" /></div>
+            <div className="max-w-md">
+              <PasswordForm locale={locale} id="password-form" />
+            </div>
           </SettingRow>
         </SectionCard>
         <SectionCard icon={LockIcon} title={tr("yourRights")}>
           <SettingRow label={tr("termsLink")}>{view("/terms")}</SettingRow>
           <SettingRow label={tr("privacyLink")}>{view("/privacy")}</SettingRow>
-          <SettingRow label={tr("deleteAccount")}><DeleteAccount locale={locale} /></SettingRow>
+          <SettingRow label={tr("deleteAccount")}>
+            <DeleteAccount locale={locale} />
+          </SettingRow>
         </SectionCard>
       </div>
     </div>

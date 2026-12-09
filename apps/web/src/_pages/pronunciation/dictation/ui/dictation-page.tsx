@@ -28,9 +28,19 @@ export async function DictationPage({ searchParams }: { searchParams: Promise<Se
       {result.total === 0 && !result.q && !Object.keys(result.filters).length ? (
         <p className="rounded-2xl border bg-card p-6 text-center text-muted-foreground">{tr("dictation.empty")}</p>
       ) : (
-        <ListFrame locale={locale} placeholder={tr("list.search.dictation")} filters={filters} facets={result.facets} state={frameStateOf(result, PAGE_SIZE)} total={result.total} defaultSize={PAGE_SIZE}>
+        <ListFrame
+          locale={locale}
+          placeholder={tr("list.search.dictation")}
+          filters={filters}
+          facets={result.facets}
+          state={frameStateOf(result, PAGE_SIZE)}
+          total={result.total}
+          defaultSize={PAGE_SIZE}
+        >
           <ListGrid>
-            {result.items.map((it) => <LessonCard key={it.id} item={it} locale={locale} />)}
+            {result.items.map((it) => (
+              <LessonCard key={it.id} item={it} locale={locale} />
+            ))}
           </ListGrid>
         </ListFrame>
       )}

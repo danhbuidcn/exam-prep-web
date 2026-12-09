@@ -4,7 +4,25 @@ import "@/components/road/road.css";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { toast } from "sonner";
-import { Award, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flag, Flame, List, Lock, Minus, Play, Repeat, SkipForward, Star, Target, Trophy } from "lucide-react";
+import {
+  Award,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Flag,
+  Flame,
+  List,
+  Lock,
+  Minus,
+  Play,
+  Repeat,
+  SkipForward,
+  Star,
+  Target,
+  Trophy,
+} from "lucide-react";
 import type { MapDay, RoadMapData, TodayView } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -23,7 +41,12 @@ const subscribeWide = (cb: () => void) => {
   query.addEventListener("change", cb);
   return () => query.removeEventListener("change", cb);
 };
-const useWide = () => useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
+const useWide = () =>
+  useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => false,
+  );
 
 function readJustOnce(): DayJust | null {
   try {
@@ -123,8 +146,12 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     setJust(info);
     const day = cache[map.currentUnit]?.find((d) => d.day === info.day);
     const item = day?.items.find((i) => i.key === info.key);
-    if (info.allDone) toast(fill(t(locale, "map.toastDay"), { d: info.day }), { description: fill(t(locale, "map.toastDayBody"), { n: map.current }) });
-    else if (day && item) toast(fill(t(locale, "map.toastItem"), { item: item.title }), { description: fill(t(locale, "map.toastItemBody"), { d: info.day, x: day.done, y: day.items.length }) });
+    if (info.allDone)
+      toast(fill(t(locale, "map.toastDay"), { d: info.day }), { description: fill(t(locale, "map.toastDayBody"), { n: map.current }) });
+    else if (day && item)
+      toast(fill(t(locale, "map.toastItem"), { item: item.title }), {
+        description: fill(t(locale, "map.toastItemBody"), { d: info.day, x: day.done, y: day.items.length }),
+      });
     setTimeout(() => setJust(null), 2600);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -138,7 +165,9 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     if (day.state === "locked") {
       setShaken(day.day);
       setTimeout(() => setShaken(null), 450);
-      toast(fill(t(locale, "map.lockedToast"), { n: map.current }), { description: curDay ? fill(t(locale, "map.lockedLeft"), { n: left }) : undefined });
+      toast(fill(t(locale, "map.lockedToast"), { n: map.current }), {
+        description: curDay ? fill(t(locale, "map.lockedLeft"), { n: left }) : undefined,
+      });
       return;
     }
     setSelected(day.day);
@@ -157,7 +186,16 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     const review = day.kind === "review";
     const x = ms ? 0 : ZIG[i % ZIG.length];
     const vis = lit ? "lit" : day.state === "skipped" ? "done" : day.state;
-    const Icon = ms || last ? Trophy : review ? Repeat : day.state === "done" || day.state === "skipped" ? Check : day.state === "locked" ? Lock : Star;
+    const Icon =
+      ms || last
+        ? Trophy
+        : review
+          ? Repeat
+          : day.state === "done" || day.state === "skipped"
+            ? Check
+            : day.state === "locked"
+              ? Lock
+              : Star;
     const mo = ms ? map.milestones[(day.milestone ?? 1) - 1] : null;
     if (mo) {
       nodes.push(
@@ -171,7 +209,10 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
       y += 46;
     }
     if (lit) y += 76;
-    const state = t(locale, day.state === "skipped" ? "map.aria.skipped" : day.state === "done" ? "map.aria.done" : lit ? "map.aria.current" : "map.aria.locked");
+    const state = t(
+      locale,
+      day.state === "skipped" ? "map.aria.skipped" : day.state === "done" ? "map.aria.done" : lit ? "map.aria.current" : "map.aria.locked",
+    );
     const isJust = just?.day === day.day;
     nodes.push(
       <button
@@ -180,9 +221,27 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
         data-day={day.day}
         data-testid={`day-${day.day}`}
         data-state={day.state}
-        className={cn("road-un", `st-${vis}`, lit && "lit", last && "trophy", ms && "msn", review && "review", selDay?.day === day.day && "sel", day.state === "skipped" && "skip", day.state === "done" && day.mastered && "mst", isJust && "just", isJust && just?.allDone && "arrive", shaken === day.day && "shake")}
+        className={cn(
+          "road-un",
+          `st-${vis}`,
+          lit && "lit",
+          last && "trophy",
+          ms && "msn",
+          review && "review",
+          selDay?.day === day.day && "sel",
+          day.state === "skipped" && "skip",
+          day.state === "done" && day.mastered && "mst",
+          isJust && "just",
+          isJust && just?.allDone && "arrive",
+          shaken === day.day && "shake",
+        )}
         style={{ top: y, left: `calc(50% + ${x}px)` }}
-        aria-label={fill(t(locale, "map.aria.node"), { n: day.day, title: day.title, total: day.items.length, state: fill(state, { x: day.done, y: day.items.length }) })}
+        aria-label={fill(t(locale, "map.aria.node"), {
+          n: day.day,
+          title: day.title,
+          total: day.items.length,
+          state: fill(state, { x: day.done, y: day.items.length }),
+        })}
         aria-pressed={day.state === "locked" ? undefined : selDay?.day === day.day}
         onClick={() => onNode(day)}
       >
@@ -204,7 +263,14 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
     if (!wide && selDay?.day === day.day) {
       popY = y + (ms ? 150 : lit ? 112 : 96);
       pop = (
-        <div className="upop" style={{ top: popY }} role="dialog" aria-labelledby="rsh-t" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
+        <div
+          className="upop"
+          style={{ top: popY }}
+          role="dialog"
+          aria-labelledby="rsh-t"
+          tabIndex={-1}
+          ref={(el) => el?.focus({ preventScroll: true })}
+        >
           <span className="upop-ar" style={{ left: `calc(50% + ${x}px)` }} />
           <DayCard
             map={map}
@@ -270,7 +336,14 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
           </span>
           <span className="rms">
             <span className="rms-t">{fill(t(locale, "map.milestoneLine"), { m: curMs.m, u: map.currentUnit, n: curMs.unit })}</span>
-            <span className="rbar" role="progressbar" aria-valuenow={msPct} aria-valuemin={0} aria-valuemax={100} aria-label={fill(t(locale, "map.milestoneBar"), { m: curMs.m })}>
+            <span
+              className="rbar"
+              role="progressbar"
+              aria-valuenow={msPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={fill(t(locale, "map.milestoneBar"), { m: curMs.m })}
+            >
               <i style={{ width: `${Math.max(msPct, 3)}%` }} />
             </span>
           </span>
@@ -300,7 +373,13 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
         <div className="rcol">
           <div className="ubw">
             <div className={cn("ubn", tierClass(unit.tier), unit.state === "future" && "fut")}>
-              <button type="button" className="ubn-a" onClick={() => goUnit(unitNo - 1)} aria-label={t(locale, "map.unitPrev")} disabled={unitNo <= 1}>
+              <button
+                type="button"
+                className="ubn-a"
+                onClick={() => goUnit(unitNo - 1)}
+                aria-label={t(locale, "map.unitPrev")}
+                disabled={unitNo <= 1}
+              >
                 <ChevronLeft className="size-5" aria-hidden />
               </button>
               <button type="button" className="ubn-m" onClick={() => setPicker((p) => !p)} aria-expanded={picker} data-testid="unit-banner">
@@ -311,7 +390,13 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
                   {picker ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
                 </span>
               </button>
-              <button type="button" className="ubn-a" onClick={() => goUnit(unitNo + 1)} aria-label={t(locale, "map.unitNext")} disabled={unitNo >= map.units.length}>
+              <button
+                type="button"
+                className="ubn-a"
+                onClick={() => goUnit(unitNo + 1)}
+                aria-label={t(locale, "map.unitNext")}
+                disabled={unitNo >= map.units.length}
+              >
                 <ChevronRight className="size-5" aria-hidden />
               </button>
             </div>
@@ -334,7 +419,11 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
           )}
 
           {days ? (
-            <div className={cn("umap", tierClass(unit.tier), pop ? "has-pop" : "")} style={{ height: Math.max(y + 10, popY + (pop ? 460 : 0)) }} data-testid="road-map">
+            <div
+              className={cn("umap", tierClass(unit.tier), pop ? "has-pop" : "")}
+              style={{ height: Math.max(y + 10, popY + (pop ? 460 : 0)) }}
+              data-testid="road-map"
+            >
               {nodes}
               {pop && (
                 <>
@@ -394,7 +483,13 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
               </span>
               <div>
                 <b>{fill(t(locale, "map.streakDays"), { n: map.streak })}</b>
-                <small className={met ? "ok" : ""}>{map.finished ? t(locale, "map.roadFinished") : met ? t(locale, "map.todayReached") : fill(t(locale, "map.todayGoal"), { n: map.pace.minimum })}</small>
+                <small className={met ? "ok" : ""}>
+                  {map.finished
+                    ? t(locale, "map.roadFinished")
+                    : met
+                      ? t(locale, "map.todayReached")
+                      : fill(t(locale, "map.todayGoal"), { n: map.pace.minimum })}
+                </small>
               </div>
             </div>
             <ol className="rday-w">
@@ -403,7 +498,17 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
                 const now = d.dot === "now";
                 return (
                   <li key={d.day} className={cn(on && "on", now && "now")}>
-                    <span>{on ? <Flame className="size-3.5" aria-hidden /> : now ? <Target className="size-3.5" aria-hidden /> : d.dot === "skipped" ? <SkipForward className="size-3.5" aria-hidden /> : <Minus className="size-3.5" aria-hidden />}</span>
+                    <span>
+                      {on ? (
+                        <Flame className="size-3.5" aria-hidden />
+                      ) : now ? (
+                        <Target className="size-3.5" aria-hidden />
+                      ) : d.dot === "skipped" ? (
+                        <SkipForward className="size-3.5" aria-hidden />
+                      ) : (
+                        <Minus className="size-3.5" aria-hidden />
+                      )}
+                    </span>
                     <small>{d.day}</small>
                   </li>
                 );
@@ -456,7 +561,11 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
               <span className="rbar">
                 <i style={{ width: `${Math.max(msPct, 3)}%` }} />
               </span>
-              <small>{map.finished ? t(locale, "map.msAll") : fill(t(locale, "map.msAfter"), { d: curMs.day, n: Math.max(0, curMs.day - map.current) })}</small>
+              <small>
+                {map.finished
+                  ? t(locale, "map.msAll")
+                  : fill(t(locale, "map.msAfter"), { d: curMs.day, n: Math.max(0, curMs.day - map.current) })}
+              </small>
             </div>
           </section>
         </aside>

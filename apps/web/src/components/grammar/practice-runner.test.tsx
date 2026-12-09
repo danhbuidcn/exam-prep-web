@@ -3,18 +3,49 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const s3Action = vi.fn();
 vi.mock("@/shared/api", () => ({ s3Action: (...a: unknown[]) => s3Action(...a) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }), usePathname: () => "/ielts/grammar/x", useSearchParams: () => new URLSearchParams() }));
-vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => "/ielts/grammar/x",
+  useSearchParams: () => new URLSearchParams(),
+}));
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
 
 import { PracticeRunner } from "./practice-runner";
 
 const exercise = { id: "e1", type: "fill" as const, prompt: "She ___ to school.", options: null };
-const wrong = { verdict: "wrong", answers: ["goes"], alreadyCorrect: false, explanationVi: "Ngôi thứ ba số ít thêm -es.", explanationEn: null, xp: 0 };
+const wrong = {
+  verdict: "wrong",
+  answers: ["goes"],
+  alreadyCorrect: false,
+  explanationVi: "Ngôi thứ ba số ít thêm -es.",
+  explanationEn: null,
+  xp: 0,
+};
 const run = () =>
-  render(<PracticeRunner locale="vi" explainLang="vi" mode="lesson" title="Present Simple" exitHref="/ielts/grammar" items={[{ lessonId: "l1", exercise }]} prior={{}} nextHref={null} />);
+  render(
+    <PracticeRunner
+      locale="vi"
+      explainLang="vi"
+      mode="lesson"
+      title="Present Simple"
+      exitHref="/ielts/grammar"
+      items={[{ lessonId: "l1", exercise }]}
+      prior={{}}
+      nextHref={null}
+    />,
+  );
 
 describe("PracticeRunner retry", () => {
-  beforeEach(() => { s3Action.mockReset(); s3Action.mockResolvedValue(wrong); });
+  beforeEach(() => {
+    s3Action.mockReset();
+    s3Action.mockResolvedValue(wrong);
+  });
 
   it("hides the answer after a wrong first try, and a right retry says so without asking the server again", async () => {
     run();

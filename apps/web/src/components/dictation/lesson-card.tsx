@@ -21,7 +21,8 @@ export type DictationListItem = {
   lastAccuracy: number | null;
 };
 
-export const lessonTitle = (it: { title: string; titleVi: string | null }, locale: Locale) => (locale === "vi" && it.titleVi ? it.titleVi : it.title);
+export const lessonTitle = (it: { title: string; titleVi: string | null }, locale: Locale) =>
+  locale === "vi" && it.titleVi ? it.titleVi : it.title;
 
 const duration = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -36,10 +37,14 @@ export function LessonCard({ item, locale }: { item: DictationListItem; locale: 
     <article className="flex min-w-0 flex-col gap-2 rounded-2xl border bg-card p-4">
       <div className="flex items-center gap-2">
         <h2 className="min-w-0 truncate font-semibold">{title}</h2>
-        {item.cefr && <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-text">{item.cefr}</span>}
+        {item.cefr && (
+          <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-text">{item.cefr}</span>
+        )}
       </div>
       <p className="text-sm text-muted-foreground">
-        {[fill(tr("dictation.sentences"), { n: item.sentences }), duration(item.seconds), item.topic ? tr(`topic.${item.topic}`) : null].filter(Boolean).join(" · ")}
+        {[fill(tr("dictation.sentences"), { n: item.sentences }), duration(item.seconds), item.topic ? tr(`topic.${item.topic}`) : null]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
       <div className="h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
         <div className="h-full rounded-full bg-primary" style={{ width: `${Math.round((100 * done) / Math.max(1, item.sentences))}%` }} />
@@ -52,7 +57,10 @@ export function LessonCard({ item, locale }: { item: DictationListItem; locale: 
         <Segmented
           label={tr("dictation.mode")}
           value={mode}
-          options={[["full", tr("dictation.modeFull")], ["blanks", tr("dictation.modeBlanks")]]}
+          options={[
+            ["full", tr("dictation.modeFull")],
+            ["blanks", tr("dictation.modeBlanks")],
+          ]}
           onChange={setMode}
         />
         <Button

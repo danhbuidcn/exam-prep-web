@@ -31,8 +31,15 @@ export async function listWriting(ctx: UserContext, module: "academic" | "genera
     openAttemptId: open.get(t.id) ?? null,
   }));
   const shown = all.filter((t) => t.module === module);
-  const fresh = new Set(shown.filter((t) => !t.done).slice(-2).map((t) => t.id));
+  const fresh = new Set(
+    shown
+      .filter((t) => !t.done)
+      .slice(-2)
+      .map((t) => t.id),
+  );
   const cards = shown.map((t) => ({ ...t, isNew: fresh.has(t.id) }));
-  const ordered = [...cards].sort((a, b) => a.task1.type.localeCompare(b.task1.type) || a.name.localeCompare(b.name, "en", { numeric: true }) || (a.id < b.id ? -1 : 1));
+  const ordered = [...cards].sort(
+    (a, b) => a.task1.type.localeCompare(b.task1.type) || a.name.localeCompare(b.name, "en", { numeric: true }) || (a.id < b.id ? -1 : 1),
+  );
   return { tests: cards, list: listOf(ordered, raw, WRITING_LIST), ...(await aiQuota(ctx)) };
 }

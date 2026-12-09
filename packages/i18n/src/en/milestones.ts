@@ -23,7 +23,8 @@ export const milestonesEn = {
     wordsNote: "Learned words = cards in the Review state (remembered over several reviews).",
     estimated: "Bands are still estimates: do more Listening, Reading, Writing and Speaking for a sharper check.",
     examTitle: "Take an exam-mode test",
-    examBody: "Timed Listening + Reading. Writing and Speaking come from your latest graded work. Come back here afterwards to grade the milestone.",
+    examBody:
+      "Timed Listening + Reading. Writing and Speaking come from your latest graded work. Come back here afterwards to grade the milestone.",
     examBtn: "Take an exam-mode test",
     gradeTitle: "Exam-mode test done",
     gradeBody: "Grade the 3 conditions with your latest bands.",

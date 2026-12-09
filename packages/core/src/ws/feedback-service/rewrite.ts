@@ -11,7 +11,13 @@ import { FeedbackRow, RewriteCard, applyHistory, buildCards, cardHistory, isDone
 export async function rewriteCards(ctx: UserContext, feedbackId: string) {
   const fb = await readFeedback(ctx, feedbackId);
   const earlier = check<FeedbackRow[]>(
-    await ctx.db.from("feedback").select("id, skill, created_at, result").eq("skill", fb.skill).lt("created_at", fb.created_at).order("created_at", { ascending: false }).limit(5),
+    await ctx.db
+      .from("feedback")
+      .select("id, skill, created_at, result")
+      .eq("skill", fb.skill)
+      .lt("created_at", fb.created_at)
+      .order("created_at", { ascending: false })
+      .limit(5),
   );
   const own = buildCards(fb, false);
   const olds = earlier.flatMap((e) => buildCards(e, true));
@@ -21,7 +27,15 @@ export async function rewriteCards(ctx: UserContext, feedbackId: string) {
   const most = Math.max(0, ...own.map((c) => (c.kind === "sentence" ? c.issues.length : 0)));
   const startCard = own.find((c) => c.kind === "sentence" && c.issues.length === most && !isDone(c));
   if (startCard && startCard.kind === "sentence") startCard.start = true;
-  const vocab: RewriteCard[] = (fb.result.rephrase ?? []).slice(0, 2).map((r, i) => ({ kind: "vocab", key: `v${i}`, feedbackId: fb.id, old: false, phrase: r.phrase, count: r.count, alternatives: r.alternatives }));
+  const vocab: RewriteCard[] = (fb.result.rephrase ?? []).slice(0, 2).map((r, i) => ({
+    kind: "vocab",
+    key: `v${i}`,
+    feedbackId: fb.id,
+    old: false,
+    phrase: r.phrase,
+    count: r.count,
+    alternatives: r.alternatives,
+  }));
   const canCheck = aiAvailable() && (await quotaStatus(today(), ctx.userId)) === "ok";
   return { skill: fb.skill, cards: [...own, ...carried, ...vocab], canCheck, aiAvailable: aiAvailable() };
 }
@@ -39,13 +53,37 @@ export async function findCard(ctx: UserContext, feedbackId: string, key: string
 }
 
 export type RewriteCheckResult =
-  | { status: "done"; fixedCount: number; total: number; remaining: string[]; feedback: string; xp: number; upgraded: string; keepPhrases: { phrase: string; meaning_vi: string }[] }
+  | {
+      status: "done";
+      fixedCount: number;
+      total: number;
+      remaining: string[];
+      feedback: string;
+      xp: number;
+      upgraded: string;
+      keepPhrases: { phrase: string; meaning_vi: string }[];
+    }
   | { status: "quota" | "unavailable" | "failed" };
 
-export async function checkRewrite(ctx: UserContext, feedbackId: string, key: string, input: { text: string; mode: "typed" | "spoken" }): Promise<RewriteCheckResult> {
+export async function checkRewrite(
+  ctx: UserContext,
+  feedbackId: string,
+  key: string,
+  input: { text: string; mode: "typed" | "spoken" },
+): Promise<RewriteCheckResult> {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "sentence") throw new AppError("card_not_found");
-  const ai = await askNow(rewriteCheck, { promptVersion: PROMPT_VERSION, original: card.original, issues: card.issues.map(({ id, quote, fix, why }) => ({ id, quote, fix, why })), rewrite: input.text.trim().slice(0, 600), lang: await userLang(ctx) }, ctx.userId);
+  const ai = await askNow(
+    rewriteCheck,
+    {
+      promptVersion: PROMPT_VERSION,
+      original: card.original,
+      issues: card.issues.map(({ id, quote, fix, why }) => ({ id, quote, fix, why })),
+      rewrite: input.text.trim().slice(0, 600),
+      lang: await userLang(ctx),
+    },
+    ctx.userId,
+  );
   if (ai.status === "timeout") return { status: "failed" };
   if (ai.status !== "done") return { status: ai.status };
   const ids = new Set(card.issues.map((i) => i.id));
@@ -59,21 +97,54 @@ export async function checkRewrite(ctx: UserContext, feedbackId: string, key: st
     const kind = input.mode === "spoken" ? "rewrite_spoken" : "rewrite_fixed";
     if (await awardXpOnce(ctx, kind, `${feedbackId}:${key}`)) xp = input.mode === "spoken" ? 20 : 10;
   }
-  check(await ctx.db.from("rewrite_attempts").insert({ user_id: ctx.userId, feedback_id: feedbackId, card_key: key, input_mode: input.mode, text: input.text.slice(0, 2000), fixed_count: fixedCount, total, xp_awarded: xp > 0 }));
-  return { status: "done", fixedCount, total, remaining, feedback: ai.result.feedback, xp, upgraded: card.upgraded, keepPhrases: card.keepPhrases };
+  check(
+    await ctx.db.from("rewrite_attempts").insert({
+      user_id: ctx.userId,
+      feedback_id: feedbackId,
+      card_key: key,
+      input_mode: input.mode,
+      text: input.text.slice(0, 2000),
+      fixed_count: fixedCount,
+      total,
+      xp_awarded: xp > 0,
+    }),
+  );
+  return {
+    status: "done",
+    fixedCount,
+    total,
+    remaining,
+    feedback: ai.result.feedback,
+    xp,
+    upgraded: card.upgraded,
+    keepPhrases: card.keepPhrases,
+  };
 }
 
 export async function revealRewrite(ctx: UserContext, feedbackId: string, key: string) {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "sentence") throw new AppError("card_not_found");
-  check(await ctx.db.from("rewrite_attempts").insert({ user_id: ctx.userId, feedback_id: feedbackId, card_key: key, input_mode: "typed", revealed: true, total: card.issues.length }));
+  check(
+    await ctx.db.from("rewrite_attempts").insert({
+      user_id: ctx.userId,
+      feedback_id: feedbackId,
+      card_key: key,
+      input_mode: "typed",
+      revealed: true,
+      total: card.issues.length,
+    }),
+  );
   return { upgraded: card.upgraded, issues: card.issues, keepPhrases: card.keepPhrases };
 }
 
 export async function checkVocabCard(ctx: UserContext, feedbackId: string, key: string, sentence: string) {
   const { card } = await findCard(ctx, feedbackId, key);
   if (card.kind !== "vocab") throw new AppError("card_not_found");
-  const ai = await askNow(sentenceCheck, { word: card.alternatives[0] ?? card.phrase, sentence: sentence.trim().slice(0, 300) }, ctx.userId);
+  const ai = await askNow(
+    sentenceCheck,
+    { word: card.alternatives[0] ?? card.phrase, sentence: sentence.trim().slice(0, 300) },
+    ctx.userId,
+  );
   if (ai.status !== "done") return { status: ai.status === "timeout" ? ("failed" as const) : ai.status };
   return { status: "done" as const, ...ai.result };
 }

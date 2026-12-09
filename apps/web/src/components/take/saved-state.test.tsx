@@ -12,19 +12,35 @@ describe("useSavedState", () => {
   beforeEach(() => localStorage.clear());
 
   it("brings the value back after the page is opened again", () => {
-    const first = render(<SavedScope scope="lesson-progress:u:t:a"><Counter /></SavedScope>);
+    const first = render(
+      <SavedScope scope="lesson-progress:u:t:a">
+        <Counter />
+      </SavedScope>,
+    );
     fireEvent.click(screen.getByRole("button"));
     fireEvent.click(screen.getByRole("button"));
     first.unmount();
-    render(<SavedScope scope="lesson-progress:u:t:a"><Counter /></SavedScope>);
+    render(
+      <SavedScope scope="lesson-progress:u:t:a">
+        <Counter />
+      </SavedScope>,
+    );
     expect(screen.getByRole("button").textContent).toBe("n=2");
   });
 
   it("keeps lessons apart and forgets a cleared lesson", () => {
-    const first = render(<SavedScope scope="lesson-progress:u:t:a"><Counter /></SavedScope>);
+    const first = render(
+      <SavedScope scope="lesson-progress:u:t:a">
+        <Counter />
+      </SavedScope>,
+    );
     fireEvent.click(screen.getByRole("button"));
     first.unmount();
-    render(<SavedScope scope="lesson-progress:u:t:b"><Counter /></SavedScope>);
+    render(
+      <SavedScope scope="lesson-progress:u:t:b">
+        <Counter />
+      </SavedScope>,
+    );
     expect(screen.getByRole("button").textContent).toBe("n=0");
     clearSaved("lesson-progress:u:t:a");
     expect(localStorage.getItem("lesson-progress:u:t:a")).toBeNull();
@@ -32,7 +48,11 @@ describe("useSavedState", () => {
 
   it("ignores a saved value of the wrong shape", () => {
     localStorage.setItem("lesson-progress:u:t:a", JSON.stringify({ n: "oops" }));
-    render(<SavedScope scope="lesson-progress:u:t:a"><Counter /></SavedScope>);
+    render(
+      <SavedScope scope="lesson-progress:u:t:a">
+        <Counter />
+      </SavedScope>,
+    );
     expect(screen.getByRole("button").textContent).toBe("n=0");
   });
 

@@ -7,7 +7,11 @@ export function TopBar({ status, program, locale }: { status: ShellStatus; progr
   return (
     <div className="sticky top-0 z-20 flex items-center gap-2 border-b bg-card px-4 py-2 lg:hidden" data-testid="top-bar">
       <ShellStatusRow status={status} locale={locale} className="min-w-0 flex-1" />
-      <Link href={`/${program}/tutor`} aria-label={t(locale, "s6.tutor.fab")} className="flex size-10 shrink-0 items-center justify-center rounded-full text-primary-text hover:bg-muted">
+      <Link
+        href={`/${program}/tutor`}
+        aria-label={t(locale, "s6.tutor.fab")}
+        className="flex size-10 shrink-0 items-center justify-center rounded-full text-primary-text hover:bg-muted"
+      >
         <Sparkles className="size-5" aria-hidden />
       </Link>
     </div>

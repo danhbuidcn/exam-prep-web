@@ -13,8 +13,6 @@ import { DayFinish } from "./day-finish";
 import { ROAD_HREF, ROAD_JUST_KEY, isDayNode } from "./road-node";
 import type { RoadJust } from "./road-view";
 
-
-
 export function RoadFinish(props: { node: string; locale: Locale; title: string; className?: string }) {
   return isDayNode(props.node) ? <DayFinish node={props.node} locale={props.locale} /> : <UnitFinish {...props} />;
 }
@@ -42,8 +40,7 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
       };
       try {
         sessionStorage.setItem(ROAD_JUST_KEY, JSON.stringify(info));
-      } catch {
-      }
+      } catch {}
     });
   };
 
@@ -60,13 +57,24 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
     if (result.stepComplete) {
       lines.push({
         icon: <Trophy className="size-4" aria-hidden />,
-        text: result.opened ? fill(t(locale, "road.finish.stepDoneOpen"), { step, next: stepName(locale, result.opened) }) : fill(t(locale, "road.finish.stepDone"), { step }),
+        text: result.opened
+          ? fill(t(locale, "road.finish.stepDoneOpen"), { step, next: stepName(locale, result.opened) })
+          : fill(t(locale, "road.finish.stepDone"), { step }),
         tone: "bg-amber-500/18 text-warning",
       });
     } else {
-      lines.push({ icon: <Award className="size-4" aria-hidden />, text: fill(t(locale, "road.finish.stepProgress"), { step, x: result.stepDone, y: result.stepTotal }), tone: "bg-muted" });
+      lines.push({
+        icon: <Award className="size-4" aria-hidden />,
+        text: fill(t(locale, "road.finish.stepProgress"), { step, x: result.stepDone, y: result.stepTotal }),
+        tone: "bg-muted",
+      });
     }
-    if (result.firstToday) lines.push({ icon: <Flame className="size-4 text-amber-500" aria-hidden />, text: fill(t(locale, "road.finish.goal"), { n: result.streak }), tone: "bg-success/12 text-success" });
+    if (result.firstToday)
+      lines.push({
+        icon: <Flame className="size-4 text-amber-500" aria-hidden />,
+        text: fill(t(locale, "road.finish.goal"), { n: result.streak }),
+        tone: "bg-success/12 text-success",
+      });
   }
 
   return (
@@ -78,7 +86,11 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
         </p>
       )}
       {state === "failed" && (
-        <button type="button" onClick={save} className="min-h-11 rounded-full border px-4 text-sm font-medium text-destructive hover:bg-muted">
+        <button
+          type="button"
+          onClick={save}
+          className="min-h-11 rounded-full border px-4 text-sm font-medium text-destructive hover:bg-muted"
+        >
           {t(locale, "road.finish.failed")}
         </button>
       )}
@@ -88,7 +100,11 @@ function UnitFinish({ node, locale, title, className }: { node: string; locale: 
           {line.text}
         </p>
       ))}
-      <Link href={ROAD_HREF} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85" data-testid="road-back">
+      <Link
+        href={ROAD_HREF}
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85"
+        data-testid="road-back"
+      >
         {t(locale, "road.finish.back")}
       </Link>
     </div>

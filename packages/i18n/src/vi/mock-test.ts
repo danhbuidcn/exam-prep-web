@@ -47,7 +47,7 @@ export const mockTestVi = {
   examPlayed: "Đã phát",
   ieltsQuestionRange: "Câu {from}–{to}",
   ieltsTabTests: "Đề thi thử",
-  mockExamHint: "Luyện từng đề lẻ ở dưới. \"Chế độ thi\": Nghe + Đọc liền một mạch, tính giờ như thi thật.",
+  mockExamHint: 'Luyện từng đề lẻ ở dưới. "Chế độ thi": Nghe + Đọc liền một mạch, tính giờ như thi thật.',
   ieltsTabAll: "Tất cả",
   ieltsViewBy: "Xem theo",
   ieltsSwitchTo: "Đổi sang {name}",

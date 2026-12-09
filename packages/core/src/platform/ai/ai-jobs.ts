@@ -46,7 +46,12 @@ function nextLocalMidnight(now: Date): Date {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: DEFAULT_TIMEZONE,
     hourCycle: "h23",
-    year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
   }).formatToParts(now);
   const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));
   const offset = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(now.getTime() / 1000) * 1000;
@@ -96,8 +101,7 @@ export async function runPending(
         } else {
           await fail(job, e instanceof AiError ? e.code : "network", now);
         }
-      } catch {
-      }
+      } catch {}
     }
   }
   return { ran, skipped };

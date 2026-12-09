@@ -127,8 +127,8 @@ export const W2_LESSONS: Lesson[] = [
             id: "s1",
             prompt: 'Gõ một liên từ chỉ bổ sung ý (một từ, bắt đầu bằng "m"): "Exercise improves health. ___, it reduces stress."',
             accepted: ["moreover"],
-            hint: 'Từ này gồm 8 chữ cái: m-o-r-e-o-v-e-r.',
-            why: 'Đáp án: Moreover (hoặc In addition, Furthermore khi không giới hạn chữ cái).',
+            hint: "Từ này gồm 8 chữ cái: m-o-r-e-o-v-e-r.",
+            why: "Đáp án: Moreover (hoặc In addition, Furthermore khi không giới hạn chữ cái).",
           },
         ],
       },
@@ -139,7 +139,7 @@ export const W2_LESSONS: Lesson[] = [
           {
             kind: "teach",
             id: "t2",
-            text: "Mỗi đoạn thân bài theo khung: **câu chủ đề → giải thích → ví dụ → câu chốt**.\n\nMẹo kiểm tra: gạch dưới câu đầu của mỗi đoạn. Nối lại, chúng có thành một dàn ý không? Nếu không, đoạn đó đang chứa nhiều ý.\n\nVí dụ câu chủ đề tốt: \"One major benefit of remote work is the time employees save on commuting.\"",
+            text: 'Mỗi đoạn thân bài theo khung: **câu chủ đề → giải thích → ví dụ → câu chốt**.\n\nMẹo kiểm tra: gạch dưới câu đầu của mỗi đoạn. Nối lại, chúng có thành một dàn ý không? Nếu không, đoạn đó đang chứa nhiều ý.\n\nVí dụ câu chủ đề tốt: "One major benefit of remote work is the time employees save on commuting."',
           },
           {
             kind: "choice",
@@ -165,7 +165,7 @@ export const W2_LESSONS: Lesson[] = [
           {
             kind: "open",
             id: "o1",
-            prompt: 'Viết 2 câu nối với nhau bằng một liên từ tương phản (However hoặc In contrast) về chủ đề: online learning.',
+            prompt: "Viết 2 câu nối với nhau bằng một liên từ tương phản (However hoặc In contrast) về chủ đề: online learning.",
             task: 'The learner writes two connected English sentences about online learning, joined by a contrast linker such as "However" or "In contrast". Check that the linker matches a real contrast between the two ideas, is punctuated correctly, and that the two sentences are on one clear topic.',
             hint: 'Ví dụ khung: "Online learning is flexible. However, …"',
           },

@@ -61,7 +61,9 @@ describe("runPending", () => {
 
   it("defers on provider quota error", async () => {
     const { jobId } = await enqueue("grade", { text: "a" }, "u1");
-    const p = new FakeProvider(() => { throw new AiError("quota"); });
+    const p = new FakeProvider(() => {
+      throw new AiError("quota");
+    });
     const r = await runPending({ provider: p, now: new Date("2026-10-31T10:00:00Z") });
     expect(r.skipped).toBe("quota");
     const j = store.jobs.get(jobId)!;
@@ -82,7 +84,9 @@ describe("runPending", () => {
   it("invalid json retries after 1 minute", async () => {
     const { jobId } = await enqueue("grade", { text: "a" }, "u1");
     const now = new Date("2026-10-31T10:00:00Z");
-    const p = new FakeProvider(() => { throw new AiError("invalid_json"); });
+    const p = new FakeProvider(() => {
+      throw new AiError("invalid_json");
+    });
     await runPending({ provider: p, now });
     const j = store.jobs.get(jobId)!;
     expect(j).toMatchObject({ status: "pending", attempts: 1, last_error: "invalid_json" });
@@ -91,7 +95,9 @@ describe("runPending", () => {
 
   it("fails after 5 attempts", async () => {
     const { jobId } = await enqueue("grade", { text: "a" }, "u1");
-    const p = new FakeProvider(() => { throw new AiError("invalid_json"); });
+    const p = new FakeProvider(() => {
+      throw new AiError("invalid_json");
+    });
     let now = new Date("2026-10-31T10:00:00Z");
     for (let i = 0; i < 5; i++) {
       await runPending({ provider: p, now });
@@ -104,7 +110,9 @@ describe("runPending", () => {
     registerHandler<{ text: string }, { band: number }>({
       kind: "bad",
       schema,
-      build: () => { throw new Error("boom"); },
+      build: () => {
+        throw new Error("boom");
+      },
     });
     const bad = await enqueue("bad", { text: "a" }, "u1");
     const ok = await enqueue("grade", { text: "b" }, "u1");
@@ -121,7 +129,9 @@ describe("runPending", () => {
     const { jobId } = await enqueue("grade", { text: "a" }, "u1");
     const now = new Date("2026-10-31T10:00:00Z");
     const orig = store.putCache;
-    store.putCache = async () => { throw new Error("db down"); };
+    store.putCache = async () => {
+      throw new Error("db down");
+    };
     await runPending({ provider: new FakeProvider({ band: 6 }), now });
     store.putCache = orig;
     expect(store.jobs.get(jobId)).toMatchObject({ status: "pending", attempts: 1 });
@@ -129,7 +139,9 @@ describe("runPending", () => {
 
   it("config error fails the job without retry", async () => {
     const { jobId } = await enqueue("grade", { text: "a" }, "u1");
-    const p = new FakeProvider(() => { throw new AiError("config", "Missing GEMINI_MODEL_GRADE"); });
+    const p = new FakeProvider(() => {
+      throw new AiError("config", "Missing GEMINI_MODEL_GRADE");
+    });
     await runPending({ provider: p });
     expect(store.jobs.get(jobId)).toMatchObject({ status: "failed", last_error: "Missing GEMINI_MODEL_GRADE" });
   });

@@ -24,7 +24,8 @@ export async function placementPool(skill: PlacementSkill, module: "academic" | 
     for (const section of test.body.sections) {
       const level = levelOfPart(skill, section.partNumber);
       if (skill === "listening") out.push({ ref: `${test.id}:${test.version}:${section.partNumber}`, skill, level });
-      else for (const group of section.groups) out.push({ ref: `${test.id}:${test.version}:${section.partNumber}:${group.id}`, skill, level });
+      else
+        for (const group of section.groups) out.push({ ref: `${test.id}:${test.version}:${section.partNumber}:${group.id}`, skill, level });
     }
   }
   return out;
@@ -40,7 +41,8 @@ async function testletSection(ref: string, reveal: boolean): Promise<{ skill: Pl
   const groups = groupId ? section.groups.filter((g) => g.id === groupId) : section.groups;
   if (!groups.length) throw new AppError("unknown_testlet", { ref });
   const copy: TestSection = structuredClone({ ...section, groups });
-  if (!reveal) for (const g of copy.groups) for (const q of g.questions) for (const f of SECRET_FIELDS) delete (q as Partial<TestQuestion>)[f];
+  if (!reveal)
+    for (const g of copy.groups) for (const q of g.questions) for (const f of SECRET_FIELDS) delete (q as Partial<TestQuestion>)[f];
   return { skill: test.skill as PlacementSkill, section: copy };
 }
 
@@ -51,14 +53,18 @@ async function gradeTestlet(ref: string, answers: AttemptAnswers) {
 }
 
 async function previousRefs({ db }: UserContext): Promise<Set<string>> {
-  const { data, error } = await db.from("attempts").select("notes").eq("mode", "diagnostic").order("started_at", { ascending: false }).limit(4);
+  const { data, error } = await db
+    .from("attempts")
+    .select("notes")
+    .eq("mode", "diagnostic")
+    .order("started_at", { ascending: false })
+    .limit(4);
   if (error) throw error;
   const refs = new Set<string>();
   for (const row of data ?? []) {
     try {
       for (const t of (JSON.parse(row.notes ?? "{}").testlets ?? []) as { ref: string }[]) refs.add(t.ref);
-    } catch {
-    }
+    } catch {}
   }
   return refs;
 }
@@ -100,7 +106,12 @@ export async function finishPlacement(ctx: UserContext, input: Record<PlacementS
     const graded = await Promise.all(done.map((d) => gradeTestlet(d.ref, d.answers)));
     if (graded.some((g) => g.skill !== skill)) throw new AppError("testlet_wrong_skill", { skill });
     const levels = levelsFor(graded.map((g) => g.share));
-    const testlets = done.map((d, i) => ({ ref: d.ref, level: levels[i], share: graded[i].share, band: testletBand(levels[i], graded[i].share) }));
+    const testlets = done.map((d, i) => ({
+      ref: d.ref,
+      level: levels[i],
+      share: graded[i].share,
+      band: testletBand(levels[i], graded[i].share),
+    }));
     const band = skillBand(testlets.map((t) => t.band))!;
     const answers = Object.assign({}, ...done.map((d) => d.answers ?? {})) as AttemptAnswers;
     const { error } = await ctx.db.from("attempts").insert({

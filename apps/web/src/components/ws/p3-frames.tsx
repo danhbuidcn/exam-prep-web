@@ -19,7 +19,10 @@ export function P3Frames({ items, locale }: { items: { key: string; href: string
             type="button"
             aria-pressed={sel === x.key}
             onClick={() => setSel(x.key)}
-            className={cn("inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm", sel === x.key ? "border-primary bg-primary/10 font-medium text-primary-text" : "bg-card hover:bg-muted")}
+            className={cn(
+              "inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm",
+              sel === x.key ? "border-primary bg-primary/10 font-medium text-primary-text" : "bg-card hover:bg-muted",
+            )}
           >
             {tr(`s4.cat.${x.key}`)}
           </button>
@@ -28,7 +31,11 @@ export function P3Frames({ items, locale }: { items: { key: string; href: string
       {picked ? (
         <p className="rounded-xl bg-primary/10 px-3 py-2 text-sm">
           <b>{tr(`s4.cat.${picked.key}`)}:</b> <span className="italic">{tr(`s4.frame.${picked.key}`)}</span>{" "}
-          {picked.href && <Link href={picked.href} scroll={false} className="font-medium text-primary-text underline-offset-2 hover:underline">{tr("s4.p3Practice")}</Link>}
+          {picked.href && (
+            <Link href={picked.href} scroll={false} className="font-medium text-primary-text underline-offset-2 hover:underline">
+              {tr("s4.p3Practice")}
+            </Link>
+          )}
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">{tr("s4.p3Pick")}</p>

@@ -14,10 +14,17 @@ export interface LibraryFilter {
 }
 
 export function libraryQuery(filter: LibraryFilter, columns: string, head = false) {
-  let query = contentDb().from("words").select(columns, head ? { count: "exact", head: true } : { count: "exact" }).is("archived_at", null).eq("is_ready", true);
+  let query = contentDb()
+    .from("words")
+    .select(columns, head ? { count: "exact", head: true } : { count: "exact" })
+    .is("archived_at", null)
+    .eq("is_ready", true);
   if (filter.cefr?.length) query = query.in("cefr", filter.cefr);
   if (filter.topic?.length) query = query.in("topic", filter.topic);
-  const q = filter.q?.trim().toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "");
+  const q = filter.q
+    ?.trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} '-]/gu, "");
   if (q) query = query.or(`lemma.ilike.%${q}%,meaning_vi.ilike.%${q}%,variants.cs.{${q}}`);
   return query;
 }
@@ -25,9 +32,15 @@ export function libraryQuery(filter: LibraryFilter, columns: string, head = fals
 export async function listLibrary(ctx: UserContext, filter: LibraryFilter) {
   const offset = filter.offset ?? 0;
   const limit = Math.min(filter.limit ?? PAGE_SIZE, 100);
-  const res = await libraryQuery(filter, WORD_COLUMNS).order("lemma").order("pos").range(offset, offset + limit - 1);
+  const res = await libraryQuery(filter, WORD_COLUMNS)
+    .order("lemma")
+    .order("pos")
+    .range(offset, offset + limit - 1);
   const rows = check<WordRow[]>(res as never);
-  const states = await myStates(ctx, rows.map((r) => r.id));
+  const states = await myStates(
+    ctx,
+    rows.map((r) => r.id),
+  );
   return {
     total: res.count ?? rows.length,
     words: rows.map((r) => ({ ...toLibraryWord(r), ...stateOf(states, r.id) })),
@@ -41,21 +54,40 @@ export async function libraryLevels(): Promise<Record<string, number>> {
 }
 
 export async function saveTen(ctx: UserContext, filter: LibraryFilter, random: boolean): Promise<string[]> {
-  const rows = check<{ id: string }[]>(await libraryQuery(filter, "id").order("lemma").limit(2000) as never);
-  const states = await myStates(ctx, rows.map((r) => r.id));
+  const rows = check<{ id: string }[]>((await libraryQuery(filter, "id").order("lemma").limit(2000)) as never);
+  const states = await myStates(
+    ctx,
+    rows.map((r) => r.id),
+  );
   let pool = rows.map((r) => r.id).filter((id) => !states.get(id));
-  if (random) pool = pool.map((id) => ({ id, k: Math.random() })).sort((a, b) => a.k - b.k).map((x) => x.id);
+  if (random)
+    pool = pool
+      .map((id) => ({ id, k: Math.random() }))
+      .sort((a, b) => a.k - b.k)
+      .map((x) => x.id);
   return Promise.all(pool.slice(0, 10).map((id) => saveWord(ctx, { kind: "word", contentRef: id, source: "library" })));
 }
 
 export async function listDecks(ctx: UserContext, cefr?: string) {
-  let q = contentDb().from("decks").select("id, slug, title, cefr, topic, sort_order").eq("program", "ielts").is("archived_at", null).order("sort_order");
+  let q = contentDb()
+    .from("decks")
+    .select("id, slug, title, cefr, topic, sort_order")
+    .eq("program", "ielts")
+    .is("archived_at", null)
+    .order("sort_order");
   if (cefr) q = q.eq("cefr", cefr);
   const decks = check<{ id: string; slug: string; title: string; cefr: string; topic: string }[]>(await q);
   const links: { deck_id: string; word_id: string }[] = [];
   for (let from = 0; ; from += 1000) {
     const page = check<{ deck_id: string; word_id: string }[]>(
-      await contentDb().from("deck_words").select("deck_id, word_id").in("deck_id", decks.map((d) => d.id)).range(from, from + 999),
+      await contentDb()
+        .from("deck_words")
+        .select("deck_id, word_id")
+        .in(
+          "deck_id",
+          decks.map((d) => d.id),
+        )
+        .range(from, from + 999),
     );
     links.push(...page);
     if (page.length < 1000) break;
@@ -79,11 +111,22 @@ export async function deckWords(ctx: UserContext, deckId: string) {
   );
   if (!links.length) throw new AppError("deck_not_found");
   const words = await wordsByIds(links.map((l) => l.word_id));
-  const states = await myStates(ctx, links.map((l) => l.word_id));
-  return links.map((l) => words.get(l.word_id)).filter(Boolean).map((w) => ({ ...w!, ...stateOf(states, w!.id) }));
+  const states = await myStates(
+    ctx,
+    links.map((l) => l.word_id),
+  );
+  return links
+    .map((l) => words.get(l.word_id))
+    .filter(Boolean)
+    .map((w) => ({ ...w!, ...stateOf(states, w!.id) }));
 }
 
 export async function saveDeckTen(ctx: UserContext, deckId: string): Promise<string[]> {
   const words = await deckWords(ctx, deckId);
-  return Promise.all(words.filter((x) => !x.userWordId).slice(0, 10).map((w) => saveWord(ctx, { kind: "word", contentRef: w.id, source: "deck", sourceRef: deckId })));
+  return Promise.all(
+    words
+      .filter((x) => !x.userWordId)
+      .slice(0, 10)
+      .map((w) => saveWord(ctx, { kind: "word", contentRef: w.id, source: "deck", sourceRef: deckId })),
+  );
 }

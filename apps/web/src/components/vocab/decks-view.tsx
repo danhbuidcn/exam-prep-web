@@ -56,12 +56,22 @@ export function DecksView({ decks, locale }: { decks: Deck[]; locale: Locale }) 
       {suggestion && (
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border bg-primary/8 px-4 py-3 sm:px-5">
           <span className="text-sm">{fill(tr("vocab.deckSuggest"), { name: deckName(suggestion, locale) })}</span>
-          <Button size="form" className="h-10 rounded-2xl font-bold max-md:h-11" disabled={pending === suggestion.id} onClick={() => start(suggestion.id)}>
+          <Button
+            size="form"
+            className="h-10 rounded-2xl font-bold max-md:h-11"
+            disabled={pending === suggestion.id}
+            onClick={() => start(suggestion.id)}
+          >
             {tr("vocab.study10")}
           </Button>
         </section>
       )}
-      <FilterChips label={tr("vocab.levelLabel")} value={level} onChange={setLevel} options={[{ value: "", label: tr("vocab.allLevels") }, ...levels.map((l) => ({ value: l, label: l }))]} />
+      <FilterChips
+        label={tr("vocab.levelLabel")}
+        value={level}
+        onChange={setLevel}
+        options={[{ value: "", label: tr("vocab.allLevels") }, ...levels.map((l) => ({ value: l, label: l }))]}
+      />
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {shown.map((d) => {
           const finished = d.total > 0 && d.mastered === d.total;
@@ -73,12 +83,21 @@ export function DecksView({ decks, locale }: { decks: Deck[]; locale: Locale }) 
               </div>
               <span className="text-xs text-muted-foreground">{fill(tr("vocab.wordsN"), { n: d.total })}</span>
               <ProgressBar3 known={d.mastered} learning={d.learning} total={d.total} />
-              <span className="text-xs text-muted-foreground">{fill(tr("vocab.progress"), { m: d.mastered, l: d.learning, f: d.fresh })}</span>
+              <span className="text-xs text-muted-foreground">
+                {fill(tr("vocab.progress"), { m: d.mastered, l: d.learning, f: d.fresh })}
+              </span>
               <div className="mt-1 flex flex-wrap justify-end gap-2">
-                <Link href={`/ielts/vocab?tab=decks&deck=${d.id}`} className="inline-flex h-9 items-center rounded-xl border border-input bg-card px-3 text-sm font-medium hover:bg-muted max-md:h-11">
+                <Link
+                  href={`/ielts/vocab?tab=decks&deck=${d.id}`}
+                  className="inline-flex h-9 items-center rounded-xl border border-input bg-card px-3 text-sm font-medium hover:bg-muted max-md:h-11"
+                >
                   {tr("vocab.viewWords")}
                 </Link>
-                <Button className="h-9 rounded-xl px-3 font-bold max-md:h-11" disabled={d.fresh === 0 || pending === d.id} onClick={() => start(d.id)}>
+                <Button
+                  className="h-9 rounded-xl px-3 font-bold max-md:h-11"
+                  disabled={d.fresh === 0 || pending === d.id}
+                  onClick={() => start(d.id)}
+                >
                   {tr("vocab.study10")}
                 </Button>
               </div>
@@ -102,7 +121,11 @@ export function DeckHeader({ deck, locale }: { deck: Deck; locale: Locale }) {
         <h2 className="text-lg font-semibold">
           {deckName(deck, locale)} · {fill(t(locale, "vocab.wordsN"), { n: deck.total })}
         </h2>
-        <Button className="h-10 rounded-2xl px-4 font-bold max-md:h-11" disabled={deck.fresh === 0 || pending === deck.id} onClick={() => start(deck.id)}>
+        <Button
+          className="h-10 rounded-2xl px-4 font-bold max-md:h-11"
+          disabled={deck.fresh === 0 || pending === deck.id}
+          onClick={() => start(deck.id)}
+        >
           {t(locale, "vocab.study10")}
         </Button>
       </div>

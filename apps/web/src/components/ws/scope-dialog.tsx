@@ -33,15 +33,24 @@ export function ScopeDialog({
   const full = sel.length === all.length;
   const opts =
     kind === "writing"
-      ? [[1, "Task 1", tr("s4.task1Sub")], [2, "Task 2", tr("s4.task2Sub")]]
-      : [[1, "Part 1", tr("s4.part1Sub")], [2, "Part 2", tr("s4.part2Sub")], [3, "Part 3", tr("s4.part3Sub")]];
+      ? [
+          [1, "Task 1", tr("s4.task1Sub")],
+          [2, "Task 2", tr("s4.task2Sub")],
+        ]
+      : [
+          [1, "Part 1", tr("s4.part1Sub")],
+          [2, "Part 2", tr("s4.part2Sub")],
+          [3, "Part 3", tr("s4.part3Sub")],
+        ];
   const info = !sel.length
     ? { text: tr(kind === "writing" ? "s4.scopeNone" : "s4.sScopeNone"), tone: "bad" }
     : full
       ? { text: tr(kind === "writing" ? "s4.scopeFull" : "s4.sScopeFull"), tone: "ok" }
       : { text: tr(kind === "writing" ? "s4.scopePart" : "s4.sScopePart"), tone: "" };
   const href = (parts: number[]) =>
-    kind === "writing" ? `/ielts/writing/${testId}${parts.length === 2 ? "" : `?task=${parts[0]}`}` : `/ielts/speaking/${testId}?parts=${parts.join(",")}`;
+    kind === "writing"
+      ? `/ielts/writing/${testId}${parts.length === 2 ? "" : `?task=${parts[0]}`}`
+      : `/ielts/speaking/${testId}?parts=${parts.join(",")}`;
   const go = (parts: number[]) => {
     setGoing(true);
     router.push(href(parts));
@@ -53,7 +62,10 @@ export function ScopeDialog({
       <p className="text-sm text-muted-foreground">{subtitle}</p>
       <div className="mt-3 space-y-2">
         {opts.map(([n, label, sub]) => (
-          <label key={n as number} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 hover:bg-muted/60">
+          <label
+            key={n as number}
+            className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 hover:bg-muted/60"
+          >
             <input
               type="checkbox"
               className="size-5 accent-[var(--primary)]"
@@ -70,13 +82,19 @@ export function ScopeDialog({
       <p
         className={cn(
           "mt-3 rounded-xl px-3 py-2 text-sm",
-          info.tone === "ok" ? "bg-primary/10 text-primary-text" : info.tone === "bad" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground",
+          info.tone === "ok"
+            ? "bg-primary/10 text-primary-text"
+            : info.tone === "bad"
+              ? "bg-destructive/10 text-destructive"
+              : "bg-muted text-muted-foreground",
         )}
       >
         {info.text}
       </p>
       <DialogActions>
-        <Button type="button" variant="card" size="form" onClick={() => router.replace(closeHref, { scroll: false })}>{tr("s4.cancel")}</Button>
+        <Button type="button" variant="card" size="form" onClick={() => router.replace(closeHref, { scroll: false })}>
+          {tr("s4.cancel")}
+        </Button>
         {resume && resume.answered > 0 && (
           <Button type="button" variant="card" size="form" disabled={going} onClick={() => go(resume.parts)}>
             {tr("s4.continue")}

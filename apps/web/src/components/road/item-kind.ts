@@ -1,12 +1,43 @@
-import { AudioLines, Award, BookOpen, Flag, Headphones, Languages, Mic, PenLine, Repeat, SpellCheck, Trophy, type LucideIcon } from "lucide-react";
+import {
+  AudioLines,
+  Award,
+  BookOpen,
+  Flag,
+  Headphones,
+  Languages,
+  Mic,
+  PenLine,
+  Repeat,
+  SpellCheck,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 
 export type Skill = "p" | "r" | "l" | "w" | "s" | "a" | "n";
 export const KIND: Record<string, [Skill, LucideIcon]> = {
-  pronunciation: ["n", AudioLines], grammar: ["p", SpellCheck], grammar_check: ["p", SpellCheck], vocab_new: ["p", Languages], vocab_review: ["p", Repeat],
-  reading: ["r", BookOpen], reading_graded: ["r", BookOpen], question_type_lesson: ["r", BookOpen], listening: ["l", Headphones], listening_graded: ["l", Headphones],
-  dictation: ["l", Headphones], shadowing: ["l", Headphones], speaking: ["s", Mic], speaking_p1: ["s", Mic], mistake_log: ["p", Repeat],
-  writing_task1: ["w", PenLine], writing_task2: ["w", PenLine], writing_sentence: ["w", PenLine], writing_paragraph: ["w", PenLine], writing_rewrite: ["w", PenLine],
-  weekly_check: ["a", Award], foundation_check: ["a", Flag], milestone_check: ["a", Trophy],
+  pronunciation: ["n", AudioLines],
+  grammar: ["p", SpellCheck],
+  grammar_check: ["p", SpellCheck],
+  vocab_new: ["p", Languages],
+  vocab_review: ["p", Repeat],
+  reading: ["r", BookOpen],
+  reading_graded: ["r", BookOpen],
+  question_type_lesson: ["r", BookOpen],
+  listening: ["l", Headphones],
+  listening_graded: ["l", Headphones],
+  dictation: ["l", Headphones],
+  shadowing: ["l", Headphones],
+  speaking: ["s", Mic],
+  speaking_p1: ["s", Mic],
+  mistake_log: ["p", Repeat],
+  writing_task1: ["w", PenLine],
+  writing_task2: ["w", PenLine],
+  writing_sentence: ["w", PenLine],
+  writing_paragraph: ["w", PenLine],
+  writing_rewrite: ["w", PenLine],
+  weekly_check: ["a", Award],
+  foundation_check: ["a", Flag],
+  milestone_check: ["a", Trophy],
 };
 
 export const ICON_CELL: Record<Skill, string> = {

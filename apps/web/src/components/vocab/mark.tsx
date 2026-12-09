@@ -26,7 +26,10 @@ export type Part = { text: string; kind: "root" | "affix"; gloss_vi: string };
 
 export function partsSpell(lemma: string, parts: Part[] | undefined): parts is Part[] {
   if (!parts?.length) return false;
-  const joined = parts.map((p) => p.text).join("").toLowerCase();
+  const joined = parts
+    .map((p) => p.text)
+    .join("")
+    .toLowerCase();
   const word = lemma.toLowerCase();
   return joined === word || `${joined}e` === word;
 }
@@ -40,7 +43,10 @@ export function ColoredWord({ lemma, parts, className }: { lemma: string; parts?
           {p.text}
         </span>
       ))}
-      {parts.map((p) => p.text).join("").toLowerCase() !== lemma.toLowerCase() && <span>{lemma.slice(-1)}</span>}
+      {parts
+        .map((p) => p.text)
+        .join("")
+        .toLowerCase() !== lemma.toLowerCase() && <span>{lemma.slice(-1)}</span>}
     </span>
   );
 }

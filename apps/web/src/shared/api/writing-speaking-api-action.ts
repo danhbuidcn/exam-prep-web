@@ -6,7 +6,12 @@ import { callApi, callApiForm } from "@/lib/api";
 const ALLOWED = /^\/ielts\/(writing|speaking|impromptu|feedback|ws)(\/|\?|$)/;
 const safe = (path: string) => ALLOWED.test(path) && !/\.\.|\/\/|\\|%2e|%2f|%5c|#/i.test(path);
 
-export async function s4Action<T = unknown>(method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: unknown, revalidate?: string): Promise<T> {
+export async function s4Action<T = unknown>(
+  method: "GET" | "POST" | "PUT" | "DELETE",
+  path: string,
+  body?: unknown,
+  revalidate?: string,
+): Promise<T> {
   if (!safe(path)) throw new Error("Path not allowed");
   const result = await callApi<T>(method, path, body);
   if (revalidate) revalidatePath(revalidate);

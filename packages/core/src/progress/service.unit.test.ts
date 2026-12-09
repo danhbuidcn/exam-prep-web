@@ -14,9 +14,7 @@ const ctx = {
   db: {
     rpc,
     from: (table: string) =>
-      table === "xp_events"
-        ? { select: () => ({ gte: () => ({ limit: events }) }) }
-        : { select: () => ({ eq: () => ({ maybeSingle }) }) },
+      table === "xp_events" ? { select: () => ({ gte: () => ({ limit: events }) }) } : { select: () => ({ eq: () => ({ maybeSingle }) }) },
   },
 } as never;
 
@@ -65,7 +63,10 @@ describe("awardXpOnce", () => {
   const paidCtx = (paid: { id: string }[]) => {
     const award = vi.fn().mockResolvedValue({ data: { total: 10, streak: 1, owned_badges: [], full_tests: 0 }, error: null });
     const filters: [string, unknown][] = [];
-    const query = { eq: (column: string, value: unknown) => (filters.push([column, value]), query), limit: async () => ({ data: paid, error: null }) };
+    const query = {
+      eq: (column: string, value: unknown) => (filters.push([column, value]), query),
+      limit: async () => ({ data: paid, error: null }),
+    };
     const db = { rpc: award, from: () => ({ select: () => query, upsert: vi.fn(), insert: vi.fn() }) };
     return { ctx: { userId: "user-1", db } as never, award, filters };
   };
@@ -74,7 +75,11 @@ describe("awardXpOnce", () => {
     const { ctx, award, filters } = paidCtx([{ id: "event-1" }]);
     expect(await awardXpOnce(ctx, "listening_full", testXpRef("test-1"))).toBe(false);
     expect(award).not.toHaveBeenCalled();
-    expect(filters).toEqual([["user_id", "user-1"], ["kind", "listening_full"], ["ref", "test:test-1"]]);
+    expect(filters).toEqual([
+      ["user_id", "user-1"],
+      ["kind", "listening_full"],
+      ["ref", "test:test-1"],
+    ]);
   });
 
   it("pays a first event", async () => {

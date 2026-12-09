@@ -1,8 +1,8 @@
-import type { Session } from '@supabase/supabase-js';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Session } from "@supabase/supabase-js";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { setUnauthorizedHandler } from '@/lib/api';
-import { supabase } from '@/lib/supabase';
+import { setUnauthorizedHandler } from "@/lib/api";
+import { supabase } from "@/lib/supabase";
 
 type AuthState = { session: Session | null; loading: boolean; signOut: () => Promise<void> };
 

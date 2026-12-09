@@ -17,7 +17,10 @@ export function PaceForm({ choices, locale, from }: { choices: PaceChoices; loca
   const router = useRouter();
   const [pace, setPace] = useState<number>(choices.current);
   const [pending, start] = useTransition();
-  const back = from === "account" ? { href: "/settings", label: t(locale, "pace.back") } : { href: "/ielts/plan/today", label: t(locale, "day.tabToday") };
+  const back =
+    from === "account"
+      ? { href: "/settings", label: t(locale, "pace.back") }
+      : { href: "/ielts/plan/today", label: t(locale, "day.tabToday") };
   const save = () =>
     start(async () => {
       if (await savePaceAction(pace)) {
@@ -35,9 +38,21 @@ export function PaceForm({ choices, locale, from }: { choices: PaceChoices; loca
         <h1 className="text-2xl font-semibold">{t(locale, "pace.title")}</h1>
         <p className="text-sm text-muted-foreground">{t(locale, "pace.sub")}</p>
       </header>
-      <PaceOptions className="xl:grid xl:grid-cols-3" locale={locale} value={pace} onChange={setPace} options={choices.choices.map((c) => ({ pace: c.pace, detail: { hours: c.hours, finishOn: c.finishOn } }))} />
+      <PaceOptions
+        className="xl:grid xl:grid-cols-3"
+        locale={locale}
+        value={pace}
+        onChange={setPace}
+        options={choices.choices.map((c) => ({ pace: c.pace, detail: { hours: c.hours, finishOn: c.finishOn } }))}
+      />
       <p className="text-sm text-muted-foreground">{t(locale, "pace.rule")}</p>
-      <button type="button" onClick={save} disabled={pending} className={cn(btnPrimary, "h-14 w-full text-base xl:ml-auto xl:w-80")} data-testid="pace-save">
+      <button
+        type="button"
+        onClick={save}
+        disabled={pending}
+        className={cn(btnPrimary, "h-14 w-full text-base xl:ml-auto xl:w-80")}
+        data-testid="pace-save"
+      >
         {fill(t(locale, "pace.save"), { n: pace })}
       </button>
     </div>

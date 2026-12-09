@@ -7,7 +7,8 @@ let tokenA: string;
 const token = async (u: TestUser) => (await u.client.auth.getSession()).data.session!.access_token;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (res: Response) => (await res.json()) as any;
-const call = (method: string, path: string, tok: string) => app.request(`/api/v1${path}`, { method, headers: { Authorization: `Bearer ${tok}` } });
+const call = (method: string, path: string, tok: string) =>
+  app.request(`/api/v1${path}`, { method, headers: { Authorization: `Bearer ${tok}` } });
 
 type Step = { no: number; type: string; state: string; items: { id: string; kind: string; done: boolean; href: string | null }[] };
 
@@ -25,7 +26,13 @@ async function finishUnit(key: string) {
 async function finishExam() {
   const { error } = await admin()
     .from("attempts")
-    .insert({ user_id: a.id, program: "ielts", mode: "exam", status: "submitted", submitted_at: new Date(Date.now() + 1000).toISOString() });
+    .insert({
+      user_id: a.id,
+      program: "ielts",
+      mode: "exam",
+      status: "submitted",
+      submitted_at: new Date(Date.now() + 1000).toISOString(),
+    });
   if (error) throw error;
 }
 
@@ -111,7 +118,9 @@ describe.skipIf(!hasSupabase)("F11 milestone check", { timeout: 30_000 }, () => 
       .insert(Array.from({ length: 2500 }, (_, i) => ({ user_id: a.id, custom_text: `milestone-word-${i}`, source: "manual" })))
       .select("id");
     if (words.error) throw words.error;
-    const cards = await admin().from("srs_cards").insert(words.data.map((w) => ({ user_id: a.id, user_word_id: w.id, direction: "recognition", state: "review" })));
+    const cards = await admin()
+      .from("srs_cards")
+      .insert(words.data.map((w) => ({ user_id: a.id, user_word_id: w.id, direction: "recognition", state: "review" })));
     if (cards.error) throw cards.error;
     expect((await json(await call("GET", "/ielts/road/milestones/1", tokenA))).live.words).toBe(2500);
     await finishExam();

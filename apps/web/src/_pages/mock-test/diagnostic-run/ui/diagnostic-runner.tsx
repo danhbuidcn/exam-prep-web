@@ -19,8 +19,10 @@ import { answeredCount, skillAfter, type Skill } from "../model/diagnostic-flow"
 type Testlet = Extract<NextTestlet, { status: "testlet" }>;
 type Done = Record<Skill, DoneTestlet[]>;
 
-const btnPrimary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
-const btnOutline = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold hover:bg-muted disabled:opacity-50";
+const btnPrimary =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
+const btnOutline =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border bg-card px-6 text-sm font-semibold hover:bg-muted disabled:opacity-50";
 const NO_CHECKED = new Set<string>();
 const SKILL_CODE = { reading: "r", listening: "l" } as const;
 
@@ -124,7 +126,9 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
         <div className="rounded-2xl border bg-card p-4" data-testid={`result-${skill}`}>
           <p className="text-sm text-muted-foreground">{tr(`skill.${SKILL_CODE[skill]}`)}</p>
           <p className="text-2xl font-semibold">{result ? result.band.toFixed(1) : tr("diag.noBand")}</p>
-          {!result && skipped.includes(skill) && <p className="text-xs text-muted-foreground">{fill(tr("diag.skipped"), { skill: tr(`skill.${SKILL_CODE[skill]}`) })}</p>}
+          {!result && skipped.includes(skill) && (
+            <p className="text-xs text-muted-foreground">{fill(tr("diag.skipped"), { skill: tr(`skill.${SKILL_CODE[skill]}`) })}</p>
+          )}
         </div>
       );
     };
@@ -181,7 +185,10 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
           </p>
         )}
         {testlet && (
-          <div className={cn("grid gap-6", testlet.section.paragraphs?.length && "lg:grid-cols-2", pending && "opacity-60")} data-testid="testlet">
+          <div
+            className={cn("grid gap-6", testlet.section.paragraphs?.length && "lg:grid-cols-2", pending && "opacity-60")}
+            data-testid="testlet"
+          >
             <div className="space-y-4">
               {testlet.skill === "listening" ? (
                 <div className="space-y-3 rounded-2xl border bg-card p-4">
@@ -202,7 +209,16 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
             </div>
             <div className="space-y-6">
               {testlet.section.groups.map((group) => (
-                <QuestionGroup key={group.id} group={group} locale={locale} answers={answers} onAnswer={setAnswer} onFlag={toggleFlag} checked={NO_CHECKED} onCheck={() => {}} />
+                <QuestionGroup
+                  key={group.id}
+                  group={group}
+                  locale={locale}
+                  answers={answers}
+                  onAnswer={setAnswer}
+                  onFlag={toggleFlag}
+                  checked={NO_CHECKED}
+                  onCheck={() => {}}
+                />
               ))}
               {hint && (
                 <p role="alert" className="text-sm text-destructive">
@@ -219,7 +235,11 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
-        {!testlet && <Link href="/ielts/dashboard" className="sr-only">{tr("diag.exit")}</Link>}
+        {!testlet && (
+          <Link href="/ielts/dashboard" className="sr-only">
+            {tr("diag.exit")}
+          </Link>
+        )}
       </main>
     </div>
   );

@@ -10,9 +10,23 @@ import { cn } from "@/lib/utils";
 import { btnGhost, btnOutline, btnPrimary, card } from "./shared";
 
 export function PracticeBox({
-  locale, lessonId, base, questions, at, done, correct, counts,
+  locale,
+  lessonId,
+  base,
+  questions,
+  at,
+  done,
+  correct,
+  counts,
 }: {
-  locale: Locale; lessonId: string; base: string; questions: number; at: number; done: boolean; correct: number; counts: string;
+  locale: Locale;
+  lessonId: string;
+  base: string;
+  questions: number;
+  at: number;
+  done: boolean;
+  correct: number;
+  counts: string;
 }) {
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
@@ -40,16 +54,26 @@ export function PracticeBox({
       <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
         {done ? (
           <>
-            <Link href={practice} className={btnPrimary}>{tr("grammar.review")}</Link>
-            <button type="button" disabled={busy} onClick={reset} className={btnOutline}>{tr("grammar.redo")}</button>
+            <Link href={practice} className={btnPrimary}>
+              {tr("grammar.review")}
+            </Link>
+            <button type="button" disabled={busy} onClick={reset} className={btnOutline}>
+              {tr("grammar.redo")}
+            </button>
           </>
         ) : at > 0 ? (
           <>
-            <Link href={practice} className={btnPrimary}>{fill(tr("grammar.continueAt"), { n: Math.min(at + 1, questions), total: questions })}</Link>
-            <button type="button" disabled={busy} onClick={reset} className={btnGhost}>{tr("grammar.restart")}</button>
+            <Link href={practice} className={btnPrimary}>
+              {fill(tr("grammar.continueAt"), { n: Math.min(at + 1, questions), total: questions })}
+            </Link>
+            <button type="button" disabled={busy} onClick={reset} className={btnGhost}>
+              {tr("grammar.restart")}
+            </button>
           </>
         ) : (
-          <Link href={practice} className={btnPrimary}>{tr("grammar.start")}</Link>
+          <Link href={practice} className={btnPrimary}>
+            {tr("grammar.start")}
+          </Link>
         )}
       </div>
     </section>

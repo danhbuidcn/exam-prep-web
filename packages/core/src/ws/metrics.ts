@@ -12,8 +12,28 @@ export type SpeechMetrics = {
 export const PAUSE_SECONDS = 0.6;
 const FILLERS = ["uh", "um", "er", "ah", "erm", "uhm"];
 const LINKERS = [
-  "however", "because", "although", "though", "so", "but", "and", "also", "moreover", "furthermore", "therefore",
-  "for example", "for instance", "on the other hand", "in addition", "as a result", "while", "whereas", "actually", "firstly", "secondly", "finally",
+  "however",
+  "because",
+  "although",
+  "though",
+  "so",
+  "but",
+  "and",
+  "also",
+  "moreover",
+  "furthermore",
+  "therefore",
+  "for example",
+  "for instance",
+  "on the other hand",
+  "in addition",
+  "as a result",
+  "while",
+  "whereas",
+  "actually",
+  "firstly",
+  "secondly",
+  "finally",
 ];
 
 const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");

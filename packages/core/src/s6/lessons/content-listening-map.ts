@@ -38,7 +38,7 @@ export const LISTENING_MAP: Lesson = {
           prompt: 'Điền từ: "The gift shop is ___ the bank and the post office." (ở giữa hai nơi)',
           accepted: ["between"],
           hint: "Bắt đầu bằng chữ b.",
-          why: 'Đáp án: between (ở giữa hai địa điểm).',
+          why: "Đáp án: between (ở giữa hai địa điểm).",
         },
       ],
     },
@@ -49,7 +49,7 @@ export const LISTENING_MAP: Lesson = {
         {
           kind: "teach",
           id: "t2",
-          text: "Khi nghe:\n\n**1.** Đặt ngón tay (hoặc bút) ở điểm xuất phát.\n**2.** Mỗi khi nghe động từ chuyển động (turn, go past), di chuyển theo.\n**3.** Đáp án thường là một địa điểm trên bản đồ có nhãn chữ cái; chờ người nói chốt vị trí rồi mới chọn.\n\nCẩn thận với bẫy tự sửa: \"…on the left, sorry, on the right.\"",
+          text: 'Khi nghe:\n\n**1.** Đặt ngón tay (hoặc bút) ở điểm xuất phát.\n**2.** Mỗi khi nghe động từ chuyển động (turn, go past), di chuyển theo.\n**3.** Đáp án thường là một địa điểm trên bản đồ có nhãn chữ cái; chờ người nói chốt vị trí rồi mới chọn.\n\nCẩn thận với bẫy tự sửa: "…on the left, sorry, on the right."',
         },
         {
           kind: "dictation",

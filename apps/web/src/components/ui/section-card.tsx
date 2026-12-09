@@ -1,7 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function SectionCard({ icon: Icon, title, children, className }: { icon: LucideIcon; title: string; children: React.ReactNode; className?: string }) {
+export function SectionCard({
+  icon: Icon,
+  title,
+  children,
+  className,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <section className={cn("rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.06)]", className)}>
       <div className="flex items-start gap-3 px-4 pb-3 pt-4 md:px-6 md:pb-4 md:pt-5">
@@ -34,10 +44,16 @@ export function SettingRow({
         <span className="block font-medium">{label}</span>
         {hint && <span className="mt-0.5 block text-xs text-muted-foreground">{hint}</span>}
       </div>
-      {block ? children : (
+      {block ? (
+        children
+      ) : (
         <div className="flex max-w-full flex-none flex-col items-end gap-1.5">
           {children}
-          {error && <span role="alert" className="text-xs text-destructive">{error}</span>}
+          {error && (
+            <span role="alert" className="text-xs text-destructive">
+              {error}
+            </span>
+          )}
         </div>
       )}
     </div>

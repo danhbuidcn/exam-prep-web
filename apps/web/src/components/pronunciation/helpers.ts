@@ -24,4 +24,3 @@ export function nextName(locale: Locale, from: Pick<PronStepRef, "unitNo">, next
   if (!next) return t(locale, "pron.pathEnd");
   return next.unitNo !== from.unitNo ? fill(t(locale, "pron.unitN"), { n: next.unitNo }) : stepName(locale, next);
 }
-

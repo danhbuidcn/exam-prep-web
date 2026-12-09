@@ -99,13 +99,20 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
   const head = (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-lg font-semibold">{fill(tr("vocab.mine.title"), { n: data.total })}</h2>
-      <Button className="h-10 rounded-2xl px-4 font-bold max-md:h-11" onClick={() => setAdding(true)}>{tr("vocab.mine.add")}</Button>
+      <Button className="h-10 rounded-2xl px-4 font-bold max-md:h-11" onClick={() => setAdding(true)}>
+        {tr("vocab.mine.add")}
+      </Button>
     </div>
   );
   const dialogs = (
     <>
       <AddWordsDialog open={adding} onOpenChange={setAdding} locale={locale} aiAvailable={aiAvailable} onAdded={reload} />
-      <EditDialog open={editing !== null} onOpenChange={(o) => !o && setEditing(null)} title={tr("vocab.editTitle")} closeLabel={tr("vocab.close")}>
+      <EditDialog
+        open={editing !== null}
+        onOpenChange={(o) => !o && setEditing(null)}
+        title={tr("vocab.editTitle")}
+        closeLabel={tr("vocab.close")}
+      >
         {editing && (
           <div className="flex flex-col gap-3">
             <b className="text-2xl">{editing.word.text}</b>
@@ -123,8 +130,12 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
               autoFocus
             />
             <DialogActions>
-              <Button variant="card" size="form" onClick={() => setEditing(null)}>{tr("vocab.cancel")}</Button>
-              <Button size="form" className="font-bold" onClick={saveMeaning}>{tr("vocab.saveBtn")}</Button>
+              <Button variant="card" size="form" onClick={() => setEditing(null)}>
+                {tr("vocab.cancel")}
+              </Button>
+              <Button size="form" className="font-bold" onClick={saveMeaning}>
+                {tr("vocab.saveBtn")}
+              </Button>
             </DialogActions>
           </div>
         )}
@@ -149,7 +160,12 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
       <div className="flex flex-col gap-4">
         {head}
         <EmptyCard text={tr("vocab.mine.empty")}>
-          <Link href="/ielts/vocab" className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{tr("vocab.mine.openLibrary")}</Link>
+          <Link
+            href="/ielts/vocab"
+            className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground"
+          >
+            {tr("vocab.mine.openLibrary")}
+          </Link>
         </EmptyCard>
         {dialogs}
       </div>
@@ -161,7 +177,8 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
     { key: "kind", label: tr("list.f.kind"), options: KINDS.map((v) => ({ value: v, label: tr(`vocab.kind.${v}`) })) },
   ];
   const words = more.items;
-  const dateOf = (iso: string) => new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", timeZone: DEFAULT_TIMEZONE });
+  const dateOf = (iso: string) =>
+    new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { day: "2-digit", month: "2-digit", timeZone: DEFAULT_TIMEZONE });
 
   return (
     <div className="flex flex-col gap-4">
@@ -171,16 +188,28 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
           {groups.map((g) => {
             const on = Boolean(source) && g.source === source;
             return (
-              <article key={`${g.source}|${g.sourceRef ?? ""}`} className={cn("flex min-w-0 flex-col gap-1 rounded-[20px] border bg-card px-4 py-3.5", on && "border-primary")}>
+              <article
+                key={`${g.source}|${g.sourceRef ?? ""}`}
+                className={cn("flex min-w-0 flex-col gap-1 rounded-[20px] border bg-card px-4 py-3.5", on && "border-primary")}
+              >
                 <b className="truncate text-base">{groupTitle(g)}</b>
                 <span className="text-xs text-muted-foreground">{fill(tr("vocab.group.saved"), { n: g.total })}</span>
-                <span className="text-xs text-muted-foreground">{fill(tr("vocab.group.counts"), { d: g.due, f: g.fresh, t: g.total })}</span>
+                <span className="text-xs text-muted-foreground">
+                  {fill(tr("vocab.group.counts"), { d: g.due, f: g.fresh, t: g.total })}
+                </span>
                 <div className="mt-1 flex flex-wrap items-center justify-end gap-2">
-                  <Button variant="card" className="h-9 rounded-xl px-3 max-md:h-11" onClick={() => go({ filters: { source: on ? "all" : g.source === "import" ? "manual" : g.source } })}>
+                  <Button
+                    variant="card"
+                    className="h-9 rounded-xl px-3 max-md:h-11"
+                    onClick={() => go({ filters: { source: on ? "all" : g.source === "import" ? "manual" : g.source } })}
+                  >
                     {tr(on ? "vocab.group.unfilter" : "vocab.viewWords")}
                   </Button>
                   {g.fresh > 0 ? (
-                    <Link href="/ielts/vocab/review?kind=new" className="inline-flex h-9 items-center rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground max-md:h-11">
+                    <Link
+                      href="/ielts/vocab/review?kind=new"
+                      className="inline-flex h-9 items-center rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground max-md:h-11"
+                    >
                       {fill(tr("vocab.group.learn"), { n: g.fresh })}
                     </Link>
                   ) : (
@@ -201,7 +230,17 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
         state={{ q: data.q, filters: data.filters, page: 1, size: MY_WORDS_PAGE }}
         total={data.filteredTotal}
         defaultSize={MY_WORDS_PAGE}
-        footer={<LoadMoreFooter shown={words.length} total={data.filteredTotal} batch={MY_WORDS_PAGE} pending={more.pending} failed={more.failed} onMore={more.more} locale={locale} />}
+        footer={
+          <LoadMoreFooter
+            shown={words.length}
+            total={data.filteredTotal}
+            batch={MY_WORDS_PAGE}
+            pending={more.pending}
+            failed={more.failed}
+            onMore={more.more}
+            locale={locale}
+          />
+        }
       >
         <ListRows>
           {words.map((w) => {
@@ -212,7 +251,13 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
                 title={w.text}
                 sub={
                   <>
-                    {!meaning ? <Chip tone="warning" className="mr-1">{tr("vocab.missing")}</Chip> : meaning}
+                    {!meaning ? (
+                      <Chip tone="warning" className="mr-1">
+                        {tr("vocab.missing")}
+                      </Chip>
+                    ) : (
+                      meaning
+                    )}
                     <span className="block text-xs">{nextText({ ...w, meaningVi: meaning, missingMeaning: !meaning }, locale)}</span>
                   </>
                 }
@@ -224,10 +269,18 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
                 }
                 right={
                   <>
-                    <Button variant="ghost" className="h-9 rounded-xl px-3 max-md:h-11" onClick={() => setEditing({ word: w, value: !meaning ? "" : meaning })}>
+                    <Button
+                      variant="ghost"
+                      className="h-9 rounded-xl px-3 max-md:h-11"
+                      onClick={() => setEditing({ word: w, value: !meaning ? "" : meaning })}
+                    >
                       {tr("vocab.edit")}
                     </Button>
-                    <Button variant="ghost" className="h-9 rounded-xl px-3 text-destructive hover:text-destructive max-md:h-11" onClick={() => setDeleting(w)}>
+                    <Button
+                      variant="ghost"
+                      className="h-9 rounded-xl px-3 text-destructive hover:text-destructive max-md:h-11"
+                      onClick={() => setDeleting(w)}
+                    >
                       {tr("vocab.delete")}
                     </Button>
                   </>

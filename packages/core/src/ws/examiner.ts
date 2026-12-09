@@ -36,14 +36,16 @@ export async function startSpeakingExam(input: { mode: ExamMode; testId?: string
   return planExam(chosen ?? tests[((dayNumber % tests.length) + tests.length) % tests.length], input.mode);
 }
 
-
 const band = z.coerce.number().min(0).max(9);
 const text = z.string().trim();
 export const examAnswerSchema = z.object({
   bands: z.object({ fluency: band, lexical: band, grammar: band, pronunciation: band }),
   comment: text.min(1),
   better_answer: text.min(1),
-  mispronounced: z.array(z.object({ word: text, ipa: text.optional().catch(undefined), tip: text.catch("") })).max(6).catch([]),
+  mispronounced: z
+    .array(z.object({ word: text, ipa: text.optional().catch(undefined), tip: text.catch("") }))
+    .max(6)
+    .catch([]),
 });
 export type ExamAnswerResult = z.infer<typeof examAnswerSchema> & { overall: number };
 
@@ -59,7 +61,12 @@ ${SPEAKING_GUIDE}
 Pronunciation can only be estimated from the transcript: be careful and mention that in its tip when unsure.
 Return only JSON: {"bands": {"fluency", "lexical", "grammar", "pronunciation"}, "comment": ONE short sentence, the most useful thing to fix, "better_answer": the learner's own answer said better (about band +1, same ideas, same length, spoken style), "mispronounced": up to 5 words from the transcript Vietnamese learners often say wrongly [{"word": exact word from the transcript, "ipa": "/…/", "tip": a few words}] (empty when none)}.
 ${langNote(input.lang)}`,
-    prompt: JSON.stringify({ part: input.part, question: input.question, transcript: input.transcript, words_per_minute: wordsPerMinute(input.transcript, input.durationMs) }),
+    prompt: JSON.stringify({
+      part: input.part,
+      question: input.question,
+      transcript: input.transcript,
+      words_per_minute: wordsPerMinute(input.transcript, input.durationMs),
+    }),
   }),
 };
 registerHandler(gradeExamAnswer);
@@ -77,7 +84,8 @@ export type ExamAnswerOutcome =
 export async function gradeExamAnswerNow(userId: string, input: ExamAnswerInput): Promise<ExamAnswerOutcome> {
   if (countWords(input.transcript) < SPEAKING_MIN_WORDS) return { status: "too_short" };
   const res = await askNow(gradeExamAnswer, input, userId, { timeoutMs: 30_000 });
-  if (res.status === "done") return { status: "done", result: { ...res.result, overall: criteriaBand(EXAM_CRITERIA.map((c) => res.result.bands[c])) } };
+  if (res.status === "done")
+    return { status: "done", result: { ...res.result, overall: criteriaBand(EXAM_CRITERIA.map((c) => res.result.bands[c])) } };
   if (res.status === "unavailable") return { status: "noai" };
   if (res.status === "quota") {
     const scope = await quotaStatus(today(), userId);
@@ -86,8 +94,10 @@ export async function gradeExamAnswerNow(userId: string, input: ExamAnswerInput)
   return { status: "failed" };
 }
 
-
-export const examSummaryInput = z.array(z.object({ part: z.coerce.number().int().min(1).max(3), question: text, result: examAnswerSchema })).min(1).max(30);
+export const examSummaryInput = z
+  .array(z.object({ part: z.coerce.number().int().min(1).max(3), question: text, result: examAnswerSchema }))
+  .min(1)
+  .max(30);
 
 export function summarizeExam(answers: z.infer<typeof examSummaryInput>) {
   const mean = (c: Criterion) => answers.reduce((s, a) => s + a.result.bands[c], 0) / answers.length;
@@ -101,7 +111,13 @@ export function summarizeExam(answers: z.infer<typeof examSummaryInput>) {
     bands,
     overall,
     focus: { criterion: focus, comment: weakestAnswer.result.comment },
-    answers: answers.map((a) => ({ part: a.part, question: a.question, overall: criteriaBand(EXAM_CRITERIA.map((c) => a.result.bands[c])), comment: a.result.comment, betterAnswer: a.result.better_answer })),
+    answers: answers.map((a) => ({
+      part: a.part,
+      question: a.question,
+      overall: criteriaBand(EXAM_CRITERIA.map((c) => a.result.bands[c])),
+      comment: a.result.comment,
+      betterAnswer: a.result.better_answer,
+    })),
     mispronounced: [...words.values()],
   };
 }

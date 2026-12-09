@@ -101,7 +101,10 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
   const writing = sample.kind === "writing";
   const others = (writing ? listSamples("writing") : listSamples("speaking")).filter((s) => s.slug !== sample.slug).slice(0, 6);
   const cta = writing ? (
-    <Link href="/ielts/mock-tests?skill=writing" className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}>
+    <Link
+      href="/ielts/mock-tests?skill=writing"
+      className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}
+    >
       <PenLine className="size-4" aria-hidden />
       {tr("s6.samples.gradeMine")}
     </Link>
@@ -111,7 +114,10 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
         <Headphones className="size-4" aria-hidden />
         {tr("s6.samples.shadow")}
       </Link>
-      <Link href="/ielts/mock-tests?skill=speaking" className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}>
+      <Link
+        href="/ielts/mock-tests?skill=speaking"
+        className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}
+      >
         <Mic className="size-4" aria-hidden />
         {tr("s6.samples.practiceSpeaking")}
       </Link>
@@ -120,7 +126,10 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <Link href={`/ielts/samples?skill=${writing ? "w" : "s"}`} className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-primary-text max-md:min-h-11">
+      <Link
+        href={`/ielts/samples?skill=${writing ? "w" : "s"}`}
+        className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-primary-text max-md:min-h-11"
+      >
         <ChevronLeft className="size-4" aria-hidden />
         {tr("s6.samples.back")}
       </Link>

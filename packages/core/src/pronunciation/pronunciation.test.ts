@@ -1,8 +1,27 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { correctAnswer, gradeItem, gradeSay, groupLetters, itemForLearner, itemLabel, normalizeWords, scorePercent, type PronItem } from "./grade";
-import { composeReview, currentStep, nextStepOf, PRON_PLANNED_STEPS, reviewCardSteps, stepStates, unitStepCounts, type PronStepInfo } from "./path";
+import {
+  correctAnswer,
+  gradeItem,
+  gradeSay,
+  groupLetters,
+  itemForLearner,
+  itemLabel,
+  normalizeWords,
+  scorePercent,
+  type PronItem,
+} from "./grade";
+import {
+  composeReview,
+  currentStep,
+  nextStepOf,
+  PRON_PLANNED_STEPS,
+  reviewCardSteps,
+  stepStates,
+  unitStepCounts,
+  type PronStepInfo,
+} from "./path";
 import { SOUNDS } from "./sounds";
 
 const unitsDir = path.resolve(__dirname, "../../../../content/pronunciation/units");
@@ -14,7 +33,8 @@ const allItems = units.flatMap((u) => u.steps.flatMap((s) => s.items ?? []));
 describe("F8 grading", () => {
   it("every item of the unit files grades its own answer right", () => {
     expect(allItems.length).toBeGreaterThan(50);
-    for (const item of allItems.filter((i) => i.type !== "say")) expect(gradeItem(item, correctAnswer(item)), JSON.stringify(item)).toBe(true);
+    for (const item of allItems.filter((i) => i.type !== "say"))
+      expect(gradeItem(item, correctAnswer(item)), JSON.stringify(item)).toBe(true);
   });
 
   it("a wrong option is wrong", () => {
@@ -25,7 +45,17 @@ describe("F8 grading", () => {
   });
 
   it("group needs exactly the letters of the sound", () => {
-    const item: PronItem = { type: "group", word: "through", parts: [["th", "/θ/"], ["r", "/r/"], ["ough", "/uː/"]], target: 2, why: "." };
+    const item: PronItem = {
+      type: "group",
+      word: "through",
+      parts: [
+        ["th", "/θ/"],
+        ["r", "/r/"],
+        ["ough", "/uː/"],
+      ],
+      target: 2,
+      why: ".",
+    };
     expect(groupLetters(item)).toEqual([3, 4, 5, 6]);
     expect(gradeItem(item, [6, 5, 4, 3])).toBe(true);
     expect(gradeItem(item, [3, 4])).toBe(false);
@@ -43,7 +73,17 @@ describe("F8 grading", () => {
   });
 
   it("sort needs every word in its bin", () => {
-    const item: PronItem = { type: "sort", prompt: ".", bins: ["s", "z", "ɪz"], words: [["cats", "s"], ["dogs", "z"], ["buses", "ɪz"]], why: "." };
+    const item: PronItem = {
+      type: "sort",
+      prompt: ".",
+      bins: ["s", "z", "ɪz"],
+      words: [
+        ["cats", "s"],
+        ["dogs", "z"],
+        ["buses", "ɪz"],
+      ],
+      why: ".",
+    };
     expect(gradeItem(item, ["s", "z", "ɪz"])).toBe(true);
     expect(gradeItem(item, ["z", "z", "ɪz"])).toBe(false);
     expect(gradeItem(item, ["s", "z"])).toBe(false);
@@ -73,17 +113,41 @@ describe("F8 grading", () => {
   it("the learner's copy has no answer", () => {
     for (const item of allItems) {
       const view = itemForLearner(item) as Record<string, unknown>;
-      for (const key of ["answer", "why", "silent", "target", "parts", "reveal", "accept", "say_ipa"]) expect(view[key], `${item.type}.${key}`).toBeUndefined();
+      for (const key of ["answer", "why", "silent", "target", "parts", "reveal", "accept", "say_ipa"])
+        expect(view[key], `${item.type}.${key}`).toBeUndefined();
       if (item.type === "count" || item.type === "silent" || item.type === "stress") expect(view.ipa).toBeUndefined();
     }
-    const group = itemForLearner({ type: "group", word: "ship", parts: [["sh", "/ʃ/"], ["i", "/ɪ/"], ["p", "/p/"]], target: 0, why: "." });
+    const group = itemForLearner({
+      type: "group",
+      word: "ship",
+      parts: [
+        ["sh", "/ʃ/"],
+        ["i", "/ɪ/"],
+        ["p", "/p/"],
+      ],
+      target: 0,
+      why: ".",
+    });
     expect(group).toEqual({ type: "group", word: "ship", sound: "/ʃ/" });
   });
 
   it("labels and percent", () => {
-    expect(itemLabel({ type: "hear-ipa", say: "city", reveal: "city /ˈsɪti/", prompt: ".", options: ["/k/", "/s/"], answer: "/s/", why: "." })).toBe("city");
-    expect(itemLabel({ type: "stress", word: "record (động từ)", syllables: ["re", "cord"], answer: 1, ipa: "/rɪˈkɔːd/", why: "." })).toBe("record");
-    expect(itemLabel({ type: "spell", say: ".", sentence: ["Put it over ", "___", "."], options: ["there", "their"], answer: "there", why: "." })).toBe("Put it over there.");
+    expect(
+      itemLabel({ type: "hear-ipa", say: "city", reveal: "city /ˈsɪti/", prompt: ".", options: ["/k/", "/s/"], answer: "/s/", why: "." }),
+    ).toBe("city");
+    expect(itemLabel({ type: "stress", word: "record (động từ)", syllables: ["re", "cord"], answer: 1, ipa: "/rɪˈkɔːd/", why: "." })).toBe(
+      "record",
+    );
+    expect(
+      itemLabel({
+        type: "spell",
+        say: ".",
+        sentence: ["Put it over ", "___", "."],
+        options: ["there", "their"],
+        answer: "there",
+        why: ".",
+      }),
+    ).toBe("Put it over there.");
     expect(scorePercent(7, 8)).toBe(88);
     expect(scorePercent(6, 8)).toBe(75);
     expect(scorePercent(0, 0)).toBe(100);
@@ -97,7 +161,12 @@ describe("F8 path", () => {
     { code: "s1-1", unitNo: 1, stepNo: 1, kind: "review" },
     { code: "s1-2", unitNo: 1, stepNo: 2, kind: "learn" },
   ];
-  const row = (code: string, pct: number, passed: boolean) => ({ step_code: code, best_percent: pct, last_percent: pct, passed_at: passed ? "2026-11-20T00:00:00Z" : null });
+  const row = (code: string, pct: number, passed: boolean) => ({
+    step_code: code,
+    best_percent: pct,
+    last_percent: pct,
+    passed_at: passed ? "2026-11-20T00:00:00Z" : null,
+  });
 
   it("a new learner is on the first step, the rest locked", () => {
     const states = stepStates(steps, []);
@@ -113,7 +182,15 @@ describe("F8 path", () => {
     expect(currentStep(steps, later)?.code).toBe("s1-1");
     expect(nextStepOf(steps, "s0-2")?.code).toBe("s1-1");
     expect(nextStepOf(steps, "s1-2")).toBeNull();
-    expect(currentStep(steps, stepStates(steps, steps.map((s) => row(s.code, 100, true))))).toBeNull();
+    expect(
+      currentStep(
+        steps,
+        stepStates(
+          steps,
+          steps.map((s) => row(s.code, 100, true)),
+        ),
+      ),
+    ).toBeNull();
   });
 
   it("units without content use the planned step count", () => {
@@ -124,7 +201,13 @@ describe("F8 path", () => {
   it("review takes mistakes first, then tops up to 8 from the unit check", () => {
     const check = Array.from({ length: 10 }, (_, i) => `c${i}`);
     expect(composeReview(["m1", "m2"], [], check)).toEqual(["m1", "m2", "c0", "c1", "c2", "c3", "c4", "c5"]);
-    expect(composeReview(Array.from({ length: 12 }, (_, i) => `m${i}`), [], check)).toHaveLength(10);
+    expect(
+      composeReview(
+        Array.from({ length: 12 }, (_, i) => `m${i}`),
+        [],
+        check,
+      ),
+    ).toHaveLength(10);
     expect(composeReview(["c1"], ["o1"], check)).toEqual(["c1", "o1", "c0", "c2", "c3", "c4", "c5", "c6"]);
     expect(composeReview([], [], [])).toEqual([]);
   });

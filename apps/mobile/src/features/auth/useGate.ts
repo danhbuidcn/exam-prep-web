@@ -1,17 +1,17 @@
-import { useQuery } from '@tanstack/react-query';
-import type { Profile } from '@exam-prep/shared';
+import { useQuery } from "@tanstack/react-query";
+import type { Profile } from "@exam-prep/shared";
 
-import { useAuth } from '@/features/auth/AuthProvider';
-import { gateFor, type Gate } from '@/features/auth/gate';
-import { api } from '@/lib/api';
+import { useAuth } from "@/features/auth/AuthProvider";
+import { gateFor, type Gate } from "@/features/auth/gate";
+import { api } from "@/lib/api";
 
 export type Me = Profile;
 
 export function useProfile() {
   const { session } = useAuth();
   return useQuery({
-    queryKey: ['me', session?.user.id],
-    queryFn: () => api.get<Me>('/me'),
+    queryKey: ["me", session?.user.id],
+    queryFn: () => api.get<Me>("/me"),
     enabled: !!session,
   });
 }

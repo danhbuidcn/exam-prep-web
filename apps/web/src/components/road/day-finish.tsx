@@ -23,8 +23,7 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
       try {
         const note: DayJust = { day: res.result.day, key: res.result.key, allDone: res.result.dayDone };
         sessionStorage.setItem(ROAD_DAY_JUST_KEY, JSON.stringify(note));
-      } catch {
-      }
+      } catch {}
     });
   };
 
@@ -35,7 +34,9 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const line = result ? fill(t(locale, result.dayDone ? "day.finish.all" : result.reached ? "day.finish.reached" : "day.finish.saved"), { n: result.streak }) : null;
+  const line = result
+    ? fill(t(locale, result.dayDone ? "day.finish.all" : result.reached ? "day.finish.reached" : "day.finish.saved"), { n: result.streak })
+    : null;
   return (
     <div className="flex flex-col items-center gap-3 text-center" data-testid="road-finish" aria-live="polite">
       {state === "saving" && (
@@ -45,7 +46,11 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
         </p>
       )}
       {state === "failed" && (
-        <button type="button" onClick={save} className="min-h-11 rounded-full border px-4 text-sm font-medium text-destructive hover:bg-muted">
+        <button
+          type="button"
+          onClick={save}
+          className="min-h-11 rounded-full border px-4 text-sm font-medium text-destructive hover:bg-muted"
+        >
           {t(locale, "road.finish.failed")}
         </button>
       )}
@@ -55,7 +60,11 @@ export function DayFinish({ node, locale }: { node: string; locale: Locale }) {
           {line}
         </p>
       )}
-      <Link href={ROAD_HREF} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85" data-testid="road-back">
+      <Link
+        href={ROAD_HREF}
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85"
+        data-testid="road-back"
+      >
         {t(locale, "day.finish.back")}
       </Link>
     </div>

@@ -80,4 +80,3 @@ export function validateSettings(d: SettingsDraft, today: string): SettingsError
   }
   return errors;
 }
-

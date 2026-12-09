@@ -9,7 +9,19 @@ import { cn } from "@/lib/utils";
 import { useNotificationRead } from "./notifications";
 import { AccountMenuLinks, ME_ROW, UserIdentity } from "./sidebar-footer";
 
-export function MeHub({ name, email, locale, notifications, band = null }: { name: string | null; email: string; locale: Locale; notifications: NotificationItem[]; band?: number | null }) {
+export function MeHub({
+  name,
+  email,
+  locale,
+  notifications,
+  band = null,
+}: {
+  name: string | null;
+  email: string;
+  locale: Locale;
+  notifications: NotificationItem[];
+  band?: number | null;
+}) {
   const { unread } = useNotificationRead(notifications);
   const row = cn(ME_ROW, "text-foreground hover:bg-muted");
   return (

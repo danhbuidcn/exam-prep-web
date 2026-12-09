@@ -10,7 +10,9 @@ export type TestProgress = {
 };
 
 export async function readTestProgress({ db }: UserContext, testIds: string[]): Promise<Record<string, TestProgress>> {
-  const out: Record<string, TestProgress> = Object.fromEntries(testIds.map((id) => [id, { openAttempt: null, practicedParts: [], submittedCount: 0 }]));
+  const out: Record<string, TestProgress> = Object.fromEntries(
+    testIds.map((id) => [id, { openAttempt: null, practicedParts: [], submittedCount: 0 }]),
+  );
   if (!testIds.length) return out;
   const { data, error } = await db.from("attempts").select("id, test_ref, mode, status, parts, answers").in("test_ref", testIds);
   if (error) throw error;
@@ -18,7 +20,9 @@ export async function readTestProgress({ db }: UserContext, testIds: string[]): 
     const entry = out[row.test_ref!];
     if (!entry) continue;
     if (row.status === "in_progress") {
-      const answered = Object.values((row.answers ?? {}) as AttemptAnswers).filter((a) => (Array.isArray(a.value) ? a.value.length : (a.value ?? "").trim())).length;
+      const answered = Object.values((row.answers ?? {}) as AttemptAnswers).filter((a) =>
+        Array.isArray(a.value) ? a.value.length : (a.value ?? "").trim(),
+      ).length;
       entry.openAttempt = { id: row.id, mode: row.mode, answered, parts: row.parts };
     } else {
       entry.submittedCount += 1;
@@ -28,7 +32,21 @@ export async function readTestProgress({ db }: UserContext, testIds: string[]): 
   return out;
 }
 
-export type HistoryItem = Pick<AttemptRow, "id" | "test_ref" | "mode" | "skill" | "parts" | "submitted_at" | "elapsed_seconds" | "raw_score" | "max_score" | "band" | "band_is_floor" | "band_pending"> & { title: string | null };
+export type HistoryItem = Pick<
+  AttemptRow,
+  | "id"
+  | "test_ref"
+  | "mode"
+  | "skill"
+  | "parts"
+  | "submitted_at"
+  | "elapsed_seconds"
+  | "raw_score"
+  | "max_score"
+  | "band"
+  | "band_is_floor"
+  | "band_pending"
+> & { title: string | null };
 
 export async function readHistory({ db }: UserContext, limit = 100): Promise<HistoryItem[]> {
   const { data, error } = await db

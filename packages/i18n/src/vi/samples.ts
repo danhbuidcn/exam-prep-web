@@ -13,7 +13,7 @@ export const samplesVi = {
       band9: "Band 9",
       searchPlaceholder: "Tìm theo tiêu đề hoặc từ khoá…",
       searchLabel: "Tìm bài mẫu",
-      noMatch: "Không có bài mẫu khớp \"{q}\"",
+      noMatch: 'Không có bài mẫu khớp "{q}"',
       clearSearch: "Xoá tìm kiếm",
       read: "Đọc bài →",
       gradeMine: "Chấm bài của bạn",

@@ -41,7 +41,9 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
     const { awardXp } = await import("./service");
     const day = (offset: number) =>
       new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(Date.now() - offset * 86_400_000));
-    const seeded = await user.client.from("streaks").upsert({ user_id: user.id, current: 2, longest: 2, last_day: day(1) }, { onConflict: "user_id" });
+    const seeded = await user.client
+      .from("streaks")
+      .upsert({ user_id: user.id, current: 2, longest: 2, last_day: day(1) }, { onConflict: "user_id" });
     expect(seeded.error).toBeNull();
     const first = await awardXp(ctx, "listening_drill", "streak-a");
     expect(first.newBadges).toContain("streak_3");

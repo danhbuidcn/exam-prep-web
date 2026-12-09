@@ -30,7 +30,12 @@ export async function checkMilestones(ctx: UserContext, profile: PlanProfile, fr
   return extensions;
 }
 
-export function weekTasks(learner: Learner, weekStart: string, route: Milestone[], isExtension: boolean): { tier: Tier; focus: SkillCode; tasks: GeneratedTask[] } {
+export function weekTasks(
+  learner: Learner,
+  weekStart: string,
+  route: Milestone[],
+  isExtension: boolean,
+): { tier: Tier; focus: SkillCode; tasks: GeneratedTask[] } {
   const { profile, bands, graded } = learner;
   const tier = tierOf(bands.overall);
   const { focus, near } = focusSkills(bands, profile.targets, graded);
@@ -42,20 +47,36 @@ export function weekTasks(learner: Learner, weekStart: string, route: Milestone[
     focusSkill: focus,
     nearSkill: near,
     isExtension,
-    examDays: examSundays(profile.planStartDate!, route.map((m) => m.endWeek), profile.examDate),
+    examDays: examSundays(
+      profile.planStartDate!,
+      route.map((m) => m.endWeek),
+      profile.examDate,
+    ),
     available: AVAILABLE_KINDS,
   });
   return { tier, focus, tasks };
 }
 
-export const isExtensionWeek = (milestone: Milestone, week: number) => milestone.extendedBy > 0 && week > milestone.endWeek - milestone.extendedBy;
+export const isExtensionWeek = (milestone: Milestone, week: number) =>
+  milestone.extendedBy > 0 && week > milestone.endWeek - milestone.extendedBy;
 
 export async function insertTasks(ctx: UserContext, planId: string, tasks: GeneratedTask[]) {
   if (!tasks.length) return;
   check(
     await ctx.db
       .from("plan_items")
-      .insert(tasks.map((t) => ({ user_id: ctx.userId, plan_id: planId, day: t.day, kind: t.kind, skill: t.skill, minutes: t.minutes, optional: t.optional, position: t.position })))
+      .insert(
+        tasks.map((t) => ({
+          user_id: ctx.userId,
+          plan_id: planId,
+          day: t.day,
+          kind: t.kind,
+          skill: t.skill,
+          minutes: t.minutes,
+          optional: t.optional,
+          position: t.position,
+        })),
+      )
       .select("id"),
   );
 }
@@ -63,11 +84,15 @@ export async function insertTasks(ctx: UserContext, planId: string, tasks: Gener
 export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<PlanRow> {
   const { profile, today } = learner;
   const weekStart = mondayOf(today);
-  const existing = check(await ctx.db.from("plans").select(PLAN_COLUMNS).eq("program", "ielts").eq("week_start", weekStart).maybeSingle()) as PlanRow | null;
+  const existing = check(
+    await ctx.db.from("plans").select(PLAN_COLUMNS).eq("program", "ielts").eq("week_start", weekStart).maybeSingle(),
+  ) as PlanRow | null;
   if (existing) return existing;
 
   const weekIndex = weekIndexOf(profile.planStartDate!, today);
-  const previous = check(await ctx.db.from("plans").select("week_index").eq("program", "ielts").order("week_start", { ascending: false }).limit(1)) as { week_index: number }[];
+  const previous = check(
+    await ctx.db.from("plans").select("week_index").eq("program", "ielts").order("week_start", { ascending: false }).limit(1),
+  ) as { week_index: number }[];
   if (previous.length) {
     const extensions = await checkMilestones(ctx, profile, previous[0].week_index, weekIndex);
     if (extensions.some((n, i) => n !== profile.milestoneExt[i])) {
@@ -81,7 +106,16 @@ export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<Pl
   const { tier, focus, tasks } = weekTasks(learner, weekStart, route, isExtension);
   const inserted = await ctx.db
     .from("plans")
-    .insert({ user_id: ctx.userId, program: "ielts", week_index: weekIndex, week_start: weekStart, tier, milestone: milestone.index, focus_skill: focus, is_extension: isExtension })
+    .insert({
+      user_id: ctx.userId,
+      program: "ielts",
+      week_index: weekIndex,
+      week_start: weekStart,
+      tier,
+      milestone: milestone.index,
+      focus_skill: focus,
+      is_extension: isExtension,
+    })
     .select(PLAN_COLUMNS)
     .single();
   if (inserted.error) {
@@ -90,12 +124,18 @@ export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<Pl
     }
     throw inserted.error;
   }
-  await insertTasks(ctx, inserted.data.id, tasks.filter((t) => t.day >= today));
+  await insertTasks(
+    ctx,
+    inserted.data.id,
+    tasks.filter((t) => t.day >= today),
+  );
   return inserted.data as PlanRow;
 }
 
 export async function fillContent(ctx: UserContext, learner: Learner, items: ItemRow[]) {
-  const open = items.filter((i) => i.status === "pending" && !i.content_ref && i.day <= learner.today && ["reading", "listening", "weekly_check"].includes(i.kind));
+  const open = items.filter(
+    (i) => i.status === "pending" && !i.content_ref && i.day <= learner.today && ["reading", "listening", "weekly_check"].includes(i.kind),
+  );
   if (!open.length) return;
   const { stats, lastDone } = await readTypeStats(ctx, `${addDays(learner.today, -RECENT_DAYS)}T00:00:00Z`);
   const pools: Partial<Record<"reading" | "listening", PartCandidate[]>> = {};
@@ -104,20 +144,37 @@ export async function fillContent(ctx: UserContext, learner: Learner, items: Ite
     const skill = item.skill === "r" ? "reading" : "listening";
     pools[skill] ??= await readPartPool(skill, learner.profile.module);
     const pool = pools[skill]!;
-    const weakType = weakestType(stats.filter((s) => s.skill === skill), [...new Set(pool.flatMap((p) => Object.keys(p.types)))]);
-    const options = { lastDone, today: learner.today, weakType, preferred: preferredPart(skill, learner.bands[item.skill as SkillCode].band), exclude };
+    const weakType = weakestType(
+      stats.filter((s) => s.skill === skill),
+      [...new Set(pool.flatMap((p) => Object.keys(p.types)))],
+    );
+    const options = {
+      lastDone,
+      today: learner.today,
+      weakType,
+      preferred: preferredPart(skill, learner.bands[item.skill as SkillCode].band),
+      exclude,
+    };
     const first = pickPart(pool, options);
     if (!first) continue;
     exclude.add(`${first.testId}:${first.partNumber}`);
     const parts = [first.partNumber];
     if (item.minutes >= 40) {
-      const next = pool.find((p) => p.testId === first.testId && p.partNumber === first.partNumber + 1 && !exclude.has(`${p.testId}:${p.partNumber}`));
+      const next = pool.find(
+        (p) => p.testId === first.testId && p.partNumber === first.partNumber + 1 && !exclude.has(`${p.testId}:${p.partNumber}`),
+      );
       if (next) {
         parts.push(next.partNumber);
         exclude.add(`${next.testId}:${next.partNumber}`);
       }
     }
-    const patch = { content_type: "test", content_ref: first.testId, content_parts: parts, content_title: first.title, question_type: weakType && first.types[weakType] ? weakType : null };
+    const patch = {
+      content_type: "test",
+      content_ref: first.testId,
+      content_parts: parts,
+      content_title: first.title,
+      question_type: weakType && first.types[weakType] ? weakType : null,
+    };
     check(await ctx.db.from("plan_items").update(patch).eq("id", item.id).select("id"));
     Object.assign(item, patch);
   }

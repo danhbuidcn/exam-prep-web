@@ -4,7 +4,23 @@ import { redirect } from "next/navigation";
 import { app } from "@exam-prep/api";
 import { AppError, isErrorCode, type AttemptAnswers, type ConsentKind, type Profile, type ProfileUpdate } from "@exam-prep/shared";
 import type { ListResult } from "@exam-prep/shared";
-import type { NotificationsView, ProgressSummary, TestFacet, AttemptMode, AttemptRow, ErrorItem, ExamResult, ExamSeries, ExamState, HistoryItem, ResultDetail, SubmitResult, TestProgress, TestRow, TestSummary } from "@exam-prep/core";
+import type {
+  NotificationsView,
+  ProgressSummary,
+  TestFacet,
+  AttemptMode,
+  AttemptRow,
+  ErrorItem,
+  ExamResult,
+  ExamSeries,
+  ExamState,
+  HistoryItem,
+  ResultDetail,
+  SubmitResult,
+  TestProgress,
+  TestRow,
+  TestSummary,
+} from "@exam-prep/core";
 import { userDb } from "@/lib/db/session";
 
 export class ApiFailure extends Error {
@@ -17,8 +33,7 @@ export class ApiFailure extends Error {
   }
 }
 
-export const failureStatus = (error: unknown) =>
-  error instanceof AppError || error instanceof ApiFailure ? error.status : undefined;
+export const failureStatus = (error: unknown) => (error instanceof AppError || error instanceof ApiFailure ? error.status : undefined);
 
 async function throwApiFailure(response: Response, method: string, path: string): Promise<never> {
   const body = (await response.json().catch(() => null)) as { error?: { code?: string; params?: Record<string, string | number> } } | null;
@@ -66,15 +81,13 @@ export type Consents = Record<ConsentKind, ConsentState>;
 
 export const getConsents = () => call<Consents>("GET", "/me/consents");
 
-export const addConsent = (kind: ConsentKind, granted: boolean) =>
-  call<Consents>("POST", "/me/consents", { kind, granted });
+export const addConsent = (kind: ConsentKind, granted: boolean) => call<Consents>("POST", "/me/consents", { kind, granted });
 
 export const getAiUsage = () => call<{ used: number; limit: number }>("GET", "/me/ai-usage");
 
 export const saveOnboarding = (answers: unknown) => call<Profile>("POST", "/me/onboarding", answers);
 
 export const deleteAccount = () => call<void>("DELETE", "/me");
-
 
 export type TestWithProgress = TestSummary & { progress: TestProgress };
 
@@ -109,9 +122,9 @@ export const getIeltsErrorLog = (path = "/ielts/error-log") => call<{ items: Err
 export const setIeltsReason = (attemptId: string, questionId: string, reason: string | null) =>
   call<void>("PUT", `/ielts/attempts/${attemptId}/reason`, { questionId, reason });
 
-
 export const getExamSeries = (module: string) => call<{ series: ExamSeries[] }>("GET", `/ielts/exam/series?module=${module}`);
-export const getOpenExam = () => call<{ open: { id: string; sectionNumber: number; sectionCount: number } | null }>("GET", "/ielts/exam/open");
+export const getOpenExam = () =>
+  call<{ open: { id: string; sectionNumber: number; sectionCount: number } | null }>("GET", "/ielts/exam/open");
 export const startExamApi = (series: string, module: string) => call<AttemptRow>("POST", "/ielts/exam", { series, module });
 export const getExamState = (id: string) => call<ExamState>("GET", `/ielts/exam/${id}`);
 export const startExamSectionApi = (id: string) => call<AttemptRow>("POST", `/ielts/exam/${id}/section`);

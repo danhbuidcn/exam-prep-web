@@ -24,13 +24,24 @@ export function useRetry(key: unknown) {
   );
 }
 
-const norm = (s: string) => s.normalize("NFC").toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"]+/g, " ").replace(/\s+/g, " ").trim();
+const norm = (s: string) =>
+  s
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.,!?;:"]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 export const sameAnswer = (given: string, answers: string[]) => answers.some((a) => norm(a) === norm(given));
 
 export function RetryBox({ locale, onAgain, onShow }: { locale: Locale; onAgain: () => void; onShow: () => void }) {
   return (
-    <div role="status" data-testid="retry-box" className="flex flex-col gap-2 rounded-2xl border border-destructive/40 bg-destructive/6 px-4 py-3">
+    <div
+      role="status"
+      data-testid="retry-box"
+      className="flex flex-col gap-2 rounded-2xl border border-destructive/40 bg-destructive/6 px-4 py-3"
+    >
       <p>
         <b className="text-destructive">{t(locale, "retry.wrong")}</b> {t(locale, "retry.hint")}
       </p>

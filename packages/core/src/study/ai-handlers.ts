@@ -12,10 +12,7 @@ export const vocabLookup: JobHandler<{ text: string }, { meaningVi: string; pos:
   }),
 };
 
-export const grammarCheck: JobHandler<
-  { prompt: string; answer: string; accepted: string[] },
-  { correct: boolean; noteVi: string }
-> = {
+export const grammarCheck: JobHandler<{ prompt: string; answer: string; accepted: string[] }, { correct: boolean; noteVi: string }> = {
   kind: "grammar_check",
   schema: z.object({ correct: z.boolean(), noteVi: z.string() }),
   build: ({ prompt, answer, accepted }) => ({
@@ -26,10 +23,7 @@ export const grammarCheck: JobHandler<
   }),
 };
 
-export const sentenceCheck: JobHandler<
-  { word: string; sentence: string },
-  { usesWord: boolean; grammarOk: boolean; noteVi: string }
-> = {
+export const sentenceCheck: JobHandler<{ word: string; sentence: string }, { usesWord: boolean; grammarOk: boolean; noteVi: string }> = {
   kind: "vocab_sentence",
   schema: z.object({ usesWord: z.boolean(), grammarOk: z.boolean(), noteVi: z.string() }),
   build: ({ word, sentence }) => ({

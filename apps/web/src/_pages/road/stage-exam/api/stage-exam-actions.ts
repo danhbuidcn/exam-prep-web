@@ -15,7 +15,10 @@ export async function startExamAction(unit: number): Promise<{ ok: true; exam: U
   }
 }
 
-export async function finishExamAction(id: string, picks: (number | null)[]): Promise<{ ok: true; result: UnitExamResult } | { ok: false }> {
+export async function finishExamAction(
+  id: string,
+  picks: (number | null)[],
+): Promise<{ ok: true; result: UnitExamResult } | { ok: false }> {
   try {
     const result = await callApi<UnitExamResult>("POST", `/ielts/road/exam/${id}/finish`, { picks });
     revalidatePath("/ielts/plan");

@@ -27,8 +27,10 @@ export const sentenceWritingEn = {
       u10v1: "Write a paragraph (80–120 words) about how rubbish is collected and recycled in your city, using the passive.",
       u11v0: "Write a paragraph (80–120 words) about what would happen if your city built more sports centres, using conditionals.",
       u11v1: "Write a paragraph (80–120 words) about a sport you want to try and what you will do if you have time, using conditionals.",
-      u12v0: "Write a paragraph (80–120 words) about your favourite food and why you like it, using complex sentences (because, although, when, what I like is…).",
-      u12v1: "Write a paragraph (80–120 words) about whether fast food is good or bad for young people, using complex sentences (although, while, I believe that…).",
+      u12v0:
+        "Write a paragraph (80–120 words) about your favourite food and why you like it, using complex sentences (because, although, when, what I like is…).",
+      u12v1:
+        "Write a paragraph (80–120 words) about whether fast food is good or bad for young people, using complex sentences (although, while, I believe that…).",
     },
     req: {
       sentences: "3 sentences, each at least 5 words",

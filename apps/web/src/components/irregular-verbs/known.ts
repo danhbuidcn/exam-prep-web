@@ -8,14 +8,15 @@ export function useKnownVerbs(userId: string) {
   useEffect(() => {
     try {
       setKnown(new Set(JSON.parse(localStorage.getItem(key) ?? "[]") as string[]));
-    } catch {
-    }
+    } catch {}
   }, [key]);
   const add = useCallback(
     (base: string) =>
       setKnown((cur) => {
         const next = new Set(cur).add(base);
-        try { localStorage.setItem(key, JSON.stringify([...next])); } catch { }
+        try {
+          localStorage.setItem(key, JSON.stringify([...next]));
+        } catch {}
         return next;
       }),
     [key],

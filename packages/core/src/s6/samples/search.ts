@@ -40,4 +40,5 @@ export const SAMPLE_LIST: ListSpec<Sample> = {
   filters: { type: (s) => (s.kind === "writing" ? s.type : null), part: (s) => (s.kind === "speaking" ? String(s.part) : null) },
 };
 
-export const samplePage = (kind: "writing" | "speaking", raw: Record<string, string | undefined>) => listOf(listSamples(kind as "writing"), raw, SAMPLE_LIST);
+export const samplePage = (kind: "writing" | "speaking", raw: Record<string, string | undefined>) =>
+  listOf(listSamples(kind as "writing"), raw, SAMPLE_LIST);

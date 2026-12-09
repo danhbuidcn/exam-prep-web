@@ -16,15 +16,13 @@ export function TutorPanelProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     try {
       setOpenState(localStorage.getItem(OPEN_KEY) === "1");
-    } catch {
-    }
+    } catch {}
   }, []);
   const setOpen = (next: boolean) => {
     setOpenState(next);
     try {
       localStorage.setItem(OPEN_KEY, next ? "1" : "0");
-    } catch {
-    }
+    } catch {}
   };
   return <PanelContext.Provider value={{ open, setOpen }}>{children}</PanelContext.Provider>;
 }
@@ -36,12 +34,22 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
   const pathname = usePathname();
   if (!open || pathname === `/${props.program}/tutor`) return null;
   return (
-    <aside aria-label={t(props.locale, "s6.tutor.title")} data-testid="tutor-panel" className="sticky top-0 hidden h-screen w-[420px] shrink-0 border-l bg-card lg:flex">
+    <aside
+      aria-label={t(props.locale, "s6.tutor.title")}
+      data-testid="tutor-panel"
+      className="sticky top-0 hidden h-screen w-[420px] shrink-0 border-l bg-card lg:flex"
+    >
       <TutorChat
         {...props}
         panelActions={
           <>
-            <Button variant="ghost" size="icon" nativeButton={false} render={<Link href={`/${props.program}/tutor`} onClick={() => setOpen(false)} />} aria-label={t(props.locale, "s6.tutor.openPage")}>
+            <Button
+              variant="ghost"
+              size="icon"
+              nativeButton={false}
+              render={<Link href={`/${props.program}/tutor`} onClick={() => setOpen(false)} />}
+              aria-label={t(props.locale, "s6.tutor.openPage")}
+            >
               <ExternalLink />
             </Button>
             <Button variant="ghost" size="icon" aria-label={t(props.locale, "s6.tutor.closePanel")} onClick={() => setOpen(false)}>

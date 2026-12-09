@@ -14,7 +14,12 @@ export function ReviewTab({ overview, locale }: { overview: OverviewWithAi; loca
           <>
             <p className="text-muted-foreground">{fill(tr("grp.review.split"), { r: overview.recognition, p: overview.production })}</p>
             <div>
-              <Link href="/ielts/vocab/review?kind=review" className="inline-flex h-12 items-center rounded-2xl bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85">{tr("grp.startReview")}</Link>
+              <Link
+                href="/ielts/vocab/review?kind=review"
+                className="inline-flex h-12 items-center rounded-2xl bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/85"
+              >
+                {tr("grp.startReview")}
+              </Link>
             </div>
           </>
         ) : (

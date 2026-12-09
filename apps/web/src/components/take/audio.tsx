@@ -67,7 +67,10 @@ export function SpeedPicker({ locale, rate, onChange }: { locale: Locale; rate: 
           type="button"
           aria-pressed={value === rate}
           onClick={() => onChange(value)}
-          className={cn("min-h-11 min-w-11 rounded-xl border px-2.5 text-sm font-semibold tabular-nums hover:bg-muted", value === rate ? "border-primary bg-primary/10" : "bg-card")}
+          className={cn(
+            "min-h-11 min-w-11 rounded-xl border px-2.5 text-sm font-semibold tabular-nums hover:bg-muted",
+            value === rate ? "border-primary bg-primary/10" : "bg-card",
+          )}
         >
           {value}×
         </button>
@@ -76,7 +79,17 @@ export function SpeedPicker({ locale, rate, onChange }: { locale: Locale; rate: 
   );
 }
 
-export function AudioBar({ locale, onPlay, label, className }: { locale: Locale; onPlay: (rate: number) => void; label?: string; className?: string }) {
+export function AudioBar({
+  locale,
+  onPlay,
+  label,
+  className,
+}: {
+  locale: Locale;
+  onPlay: (rate: number) => void;
+  label?: string;
+  className?: string;
+}) {
   const [rate, setRate] = useAudioRate();
   const root = useRef<HTMLDivElement>(null);
   const play = useCallback(() => onPlay(rate), [onPlay, rate]);

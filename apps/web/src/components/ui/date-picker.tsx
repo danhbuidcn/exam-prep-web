@@ -56,9 +56,18 @@ export function DatePicker({
       if (!v) return v;
       let m = v.m + delta;
       let y = v.y;
-      while (m < 0) { m += 12; y--; }
-      while (m > 11) { m -= 12; y++; }
-      if (isoOf(y, m + 1, 0) < min) { y = +min.slice(0, 4); m = +min.slice(5, 7) - 1; }
+      while (m < 0) {
+        m += 12;
+        y--;
+      }
+      while (m > 11) {
+        m -= 12;
+        y++;
+      }
+      if (isoOf(y, m + 1, 0) < min) {
+        y = +min.slice(0, 4);
+        m = +min.slice(5, 7) - 1;
+      }
       return { y, m, mode: mode ?? v.mode };
     });
   const pick = (v: string) => {
@@ -126,9 +135,13 @@ export function DatePicker({
     body = (
       <>
         <div className="grid grid-cols-7" aria-hidden="true">
-          {tr("calWeekdays").split(",").map((d) => (
-            <span key={d} className="pb-1.5 pt-1 text-center text-xs font-semibold text-muted-foreground">{d}</span>
-          ))}
+          {tr("calWeekdays")
+            .split(",")
+            .map((d) => (
+              <span key={d} className="pb-1.5 pt-1 text-center text-xs font-semibold text-muted-foreground">
+                {d}
+              </span>
+            ))}
         </div>
         <div className="grid grid-cols-7 justify-items-center gap-0.5">
           {Array.from({ length: 42 }, (_, i) => {
@@ -194,14 +207,25 @@ export function DatePicker({
           }}
           className={cn(
             "z-30 rounded-[14px] border p-3 font-normal",
-            full ? "mt-2 w-full bg-secondary" : "absolute right-0 top-[calc(100%+8px)] w-[296px] bg-card shadow-[0_12px_32px_rgba(47,45,51,.18)] max-md:left-0 max-md:right-auto",
+            full
+              ? "mt-2 w-full bg-secondary"
+              : "absolute right-0 top-[calc(100%+8px)] w-[296px] bg-card shadow-[0_12px_32px_rgba(47,45,51,.18)] max-md:left-0 max-md:right-auto",
           )}
         >
           <div className="mb-2 flex items-center justify-between gap-1">{head}</div>
           {body}
           <div className="mt-2 flex justify-between border-t pt-2">
-            <button type="button" onClick={() => pick(today)} className="min-h-9 rounded-lg px-2 text-muted-foreground hover:bg-muted">{tr("calToday")}</button>
-            <button type="button" disabled={!value} onClick={() => pick("")} className="min-h-9 rounded-lg px-2 text-muted-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent">{tr("calClear")}</button>
+            <button type="button" onClick={() => pick(today)} className="min-h-9 rounded-lg px-2 text-muted-foreground hover:bg-muted">
+              {tr("calToday")}
+            </button>
+            <button
+              type="button"
+              disabled={!value}
+              onClick={() => pick("")}
+              className="min-h-9 rounded-lg px-2 text-muted-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              {tr("calClear")}
+            </button>
           </div>
         </div>
       )}

@@ -70,7 +70,8 @@ export async function resolveRoadTargets(
     Promise.all([...unitTopics].map(async ([unit, topics]) => [unit, await safely(() => nextGrammarLessonIn(ctx, topics))] as const)),
   ]);
 
-  const lessonHref = (lesson: { topicSlug: string; lessonSlug: string } | null) => (lesson ? `/ielts/grammar/${lesson.topicSlug}/${lesson.lessonSlug}/practice` : null);
+  const lessonHref = (lesson: { topicSlug: string; lessonSlug: string } | null) =>
+    lesson ? `/ielts/grammar/${lesson.topicSlug}/${lesson.lessonSlug}/practice` : null;
   const grammarHref = lessonHref(grammar);
   const grammarOfItem = new Map(unitGrammar.map(([unit, lesson]) => [unit, lessonHref(lesson)]));
   const usedTests = new Set<string>();
@@ -80,12 +81,17 @@ export async function resolveRoadTargets(
     usedTests.add(test.id);
     return test;
   };
-  const dictation = dictations ? (dictations.find((d) => d.open) ?? dictations.find((d) => d.lastAccuracy == null) ?? dictations[0] ?? null) : null;
+  const dictation = dictations
+    ? (dictations.find((d) => d.open) ?? dictations.find((d) => d.lastAccuracy == null) ?? dictations[0] ?? null)
+    : null;
 
   const pools: Partial<Record<"reading" | "listening", PartCandidate[]>> = {};
   const exclude = new Set<string>();
   const stats = wants("reading", "listening", "weekly_check")
-    ? ((await safely(() => readTypeStats(ctx, `${addDays(context.today, -RECENT_DAYS)}T00:00:00Z`))) ?? { stats: [], lastDone: new Map<string, string>() })
+    ? ((await safely(() => readTypeStats(ctx, `${addDays(context.today, -RECENT_DAYS)}T00:00:00Z`))) ?? {
+        stats: [],
+        lastDone: new Map<string, string>(),
+      })
     : { stats: [], lastDone: new Map<string, string>() };
 
   for (const item of items) {
@@ -104,7 +110,12 @@ export async function resolveRoadTargets(
       case "writing_t1":
       case "writing_t2": {
         const test = pickTest(writing?.tests);
-        out.set(item.key, test ? { href: `/ielts/writing/${test.id}?task=${item.kind === "writing_t1" ? 1 : 2}`, title: test.name, questionType: null } : plain(fallback));
+        out.set(
+          item.key,
+          test
+            ? { href: `/ielts/writing/${test.id}?task=${item.kind === "writing_t1" ? 1 : 2}`, title: test.name, questionType: null }
+            : plain(fallback),
+        );
         break;
       }
       case "speaking":
@@ -112,13 +123,20 @@ export async function resolveRoadTargets(
         break;
       case "writing_sentence":
       case "writing_paragraph":
-        out.set(item.key, plain(`/ielts/writing/short?mode=${item.kind === "writing_sentence" ? "sentence" : "paragraph"}&unit=${item.unit}`));
+        out.set(
+          item.key,
+          plain(`/ielts/writing/short?mode=${item.kind === "writing_sentence" ? "sentence" : "paragraph"}&unit=${item.unit}`),
+        );
         break;
       case "grammar_check":
         out.set(item.key, plain("/ielts/grammar/check/run"));
         break;
       case "dictation":
-        out.set(item.key, { href: dictation ? `/ielts/dictation/${dictation.id}` : fallback, title: dictation?.title ?? null, questionType: null });
+        out.set(item.key, {
+          href: dictation ? `/ielts/dictation/${dictation.id}` : fallback,
+          title: dictation?.title ?? null,
+          questionType: null,
+        });
         break;
       case "reading":
       case "listening":
@@ -129,9 +147,20 @@ export async function resolveRoadTargets(
         const typed = main?.types.length ? all.filter((p) => main.types.some((type) => p.types[type])) : [];
         const pool = typed.length ? typed : all;
         const mainType = typed.length ? (main!.types.find((type) => typed.some((p) => p.types[type])) ?? null) : null;
-        const weak = mainType ?? weakestType(stats.stats.filter((s) => s.skill === skill), [...new Set(pool.flatMap((p) => Object.keys(p.types)))]);
+        const weak =
+          mainType ??
+          weakestType(
+            stats.stats.filter((s) => s.skill === skill),
+            [...new Set(pool.flatMap((p) => Object.keys(p.types)))],
+          );
         const band = context.bands[skill === "listening" ? "l" : "r"];
-        const first = pickPart(pool, { lastDone: stats.lastDone, today: context.today, weakType: weak, preferred: preferredPart(skill, band), exclude });
+        const first = pickPart(pool, {
+          lastDone: stats.lastDone,
+          today: context.today,
+          weakType: weak,
+          preferred: preferredPart(skill, band),
+          exclude,
+        });
         if (!first) {
           out.set(item.key, plain(fallback));
           break;
@@ -139,13 +168,19 @@ export async function resolveRoadTargets(
         exclude.add(`${first.testId}:${first.partNumber}`);
         const parts = [first.partNumber];
         if (item.minutes >= 40) {
-          const next = pool.find((p) => p.testId === first.testId && p.partNumber === first.partNumber + 1 && !exclude.has(`${p.testId}:${p.partNumber}`));
+          const next = pool.find(
+            (p) => p.testId === first.testId && p.partNumber === first.partNumber + 1 && !exclude.has(`${p.testId}:${p.partNumber}`),
+          );
           if (next) {
             parts.push(next.partNumber);
             exclude.add(`${next.testId}:${next.partNumber}`);
           }
         }
-        out.set(item.key, { href: `/ielts/${skill}/${first.testId}?parts=${parts.join(",")}`, title: first.title, questionType: main ? main.slug : weak && first.types[weak] ? weak : null });
+        out.set(item.key, {
+          href: `/ielts/${skill}/${first.testId}?parts=${parts.join(",")}`,
+          title: first.title,
+          questionType: main ? main.slug : weak && first.types[weak] ? weak : null,
+        });
         break;
       }
       default:

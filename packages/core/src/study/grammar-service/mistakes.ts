@@ -7,18 +7,32 @@ import { publicExercise } from "./lesson";
 export async function grammarMistakes(ctx: UserContext) {
   const c = await grammarCatalog();
   const rows = check<{ exercise_ref: string; lesson_ref: string; user_answer: string; wrong_count: number; created_at: string }[]>(
-    await ctx.db.from("grammar_mistakes").select("exercise_ref, lesson_ref, user_answer, wrong_count, created_at").is("resolved_at", null).order("created_at", { ascending: false }),
+    await ctx.db
+      .from("grammar_mistakes")
+      .select("exercise_ref, lesson_ref, user_answer, wrong_count, created_at")
+      .is("resolved_at", null)
+      .order("created_at", { ascending: false }),
   );
   return rows.flatMap((r) => {
     const e = c.exercises.find((x) => x.id === r.exercise_ref);
     const lesson = c.lessons.find((l) => l.id === r.lesson_ref);
     if (!e || !lesson) return [];
     const topic = c.topics.find((t) => t.id === lesson.topic_id);
-    return [{
-      exercise: publicExercise(e, true), lessonId: lesson.id, lessonSlug: lesson.slug, lessonEn: lesson.name_en, lessonVi: lesson.name_vi, lessonKind: lesson.kind,
-      topicSlug: topic?.slug ?? null, topicEn: topic?.name_en ?? null, topicVi: topic?.name_vi ?? null,
-      userAnswer: r.user_answer, wrongCount: r.wrong_count,
-    }];
+    return [
+      {
+        exercise: publicExercise(e, true),
+        lessonId: lesson.id,
+        lessonSlug: lesson.slug,
+        lessonEn: lesson.name_en,
+        lessonVi: lesson.name_vi,
+        lessonKind: lesson.kind,
+        topicSlug: topic?.slug ?? null,
+        topicEn: topic?.name_en ?? null,
+        topicVi: topic?.name_vi ?? null,
+        userAnswer: r.user_answer,
+        wrongCount: r.wrong_count,
+      },
+    ];
   });
 }
 

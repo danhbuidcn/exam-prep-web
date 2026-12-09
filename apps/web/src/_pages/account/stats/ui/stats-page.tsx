@@ -10,7 +10,19 @@ const SKILLS: SkillCode[] = ["r", "l", "w", "s"];
 const HEAT = ["bg-muted", "bg-primary/30", "bg-primary/60", "bg-primary"];
 const pct = (share: number | null) => (share == null ? "—" : `${Math.round(share * 100)}%`);
 
-function Block({ icon: Icon, title, children, className, testId }: { icon: LucideIcon; title: string; children: React.ReactNode; className?: string; testId?: string }) {
+function Block({
+  icon: Icon,
+  title,
+  children,
+  className,
+  testId,
+}: {
+  icon: LucideIcon;
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+  testId?: string;
+}) {
   return (
     <section className={cn(card, "min-w-0 space-y-3 p-4 md:p-5", className)} data-testid={testId}>
       <h2 className="flex items-center gap-2 font-semibold">
@@ -24,12 +36,17 @@ function Block({ icon: Icon, title, children, className, testId }: { icon: Lucid
   );
 }
 
-const Empty = ({ locale, text = "stats.empty" }: { locale: Locale; text?: string }) => <p className="text-sm text-muted-foreground">{t(locale, text)}</p>;
+const Empty = ({ locale, text = "stats.empty" }: { locale: Locale; text?: string }) => (
+  <p className="text-sm text-muted-foreground">{t(locale, text)}</p>
+);
 
 const Failed = ({ s, locale }: { s: StatsView; locale: Locale }) => (
   <div className="flex flex-wrap items-center justify-between gap-3" role="alert">
     <span className="text-sm text-muted-foreground">{t(locale, "plan.loadFailed")}</span>
-    <Link href={`/ielts/stats?range=${s.range}`} className="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold hover:bg-muted">
+    <Link
+      href={`/ielts/stats?range=${s.range}`}
+      className="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold hover:bg-muted"
+    >
       {t(locale, "plan.retry")}
     </Link>
   </div>
@@ -43,7 +60,10 @@ function ActivityBlock({ s, locale }: { s: StatsView; locale: Locale }) {
       <ol className="flex gap-2">
         {s.activity.thisWeek.map((d, i) => (
           <li key={d.day} className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
-            <span className={cn("size-3 rounded-full", d.count > 0 ? "bg-primary" : "bg-muted", d.day === s.today && "ring-2 ring-primary/40")} aria-hidden />
+            <span
+              className={cn("size-3 rounded-full", d.count > 0 ? "bg-primary" : "bg-muted", d.day === s.today && "ring-2 ring-primary/40")}
+              aria-hidden
+            />
             {t(locale, `weekdayMini.${i}`)}
           </li>
         ))}
@@ -54,7 +74,11 @@ function ActivityBlock({ s, locale }: { s: StatsView; locale: Locale }) {
           {weeks.map((week) => (
             <div key={week[0].day} className="grid flex-1 grid-rows-7 gap-[3px]">
               {week.map((d) => (
-                <span key={d.day} title={`${d.day}: ${d.count}`} className={cn("aspect-square w-full max-w-4 rounded-[3px]", HEAT[heatLevel(d.count)])} />
+                <span
+                  key={d.day}
+                  title={`${d.day}: ${d.count}`}
+                  className={cn("aspect-square w-full max-w-4 rounded-[3px]", HEAT[heatLevel(d.count)])}
+                />
               ))}
             </div>
           ))}
@@ -76,11 +100,11 @@ function BandBlock({ s, locale }: { s: StatsView; locale: Locale }) {
     <Block icon={Trophy} title={t(locale, s.bands.estimated ? "stats.selfBand" : "stats.currentBand")} testId="stats-band">
       <p className="flex items-baseline gap-2">
         <span className="text-3xl font-semibold">{band(s.bands.overall)}</span>
-        <span className="text-sm text-muted-foreground">
-          → {band(s.bands.target)}
-        </span>
+        <span className="text-sm text-muted-foreground">→ {band(s.bands.target)}</span>
       </p>
-      <p className="text-sm font-medium">{gap > 0 ? fill(t(locale, "stats.toTarget"), { n: gap.toFixed(1) }) : t(locale, "stats.targetReached")}</p>
+      <p className="text-sm font-medium">
+        {gap > 0 ? fill(t(locale, "stats.toTarget"), { n: gap.toFixed(1) }) : t(locale, "stats.targetReached")}
+      </p>
       <ul className="space-y-2">
         {SKILLS.map((k) => (
           <li key={k} className="grid grid-cols-[4.5rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-sm">
@@ -99,15 +123,27 @@ function BandBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
   const points = s.bandHistory;
   const wide = "md:col-span-2 xl:col-span-3";
-  if (!points) return <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart"><Failed s={s} locale={locale} /></Block>;
-  if (!points.length) return <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart"><Empty locale={locale} text="stats.bandChartEmpty" /></Block>;
+  if (!points)
+    return (
+      <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart">
+        <Failed s={s} locale={locale} />
+      </Block>
+    );
+  if (!points.length)
+    return (
+      <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart">
+        <Empty locale={locale} text="stats.bandChartEmpty" />
+      </Block>
+    );
   const W = 320;
   const H = 140;
   const min = 0;
   const max = 9;
   const y = (b: number) => H - 10 - ((b - min) / (max - min)) * (H - 20);
   const x = (i: number) => (points.length === 1 ? W / 2 : 10 + (i / (points.length - 1)) * (W - 20));
-  const series = SKILLS.map((k) => ({ k, pts: points.map((p, i) => ({ p, i })).filter(({ p }) => p.skill === k) })).filter((sr) => sr.pts.length);
+  const series = SKILLS.map((k) => ({ k, pts: points.map((p, i) => ({ p, i })).filter(({ p }) => p.skill === k) })).filter(
+    (sr) => sr.pts.length,
+  );
   return (
     <Block icon={LineChart} title={t(locale, "stats.bandOverTime")} className={wide} testId="stats-band-chart">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t(locale, "stats.bandOverTime")}>
@@ -119,7 +155,15 @@ function BandChart({ s, locale }: { s: StatsView; locale: Locale }) {
             </text>
           </g>
         ))}
-        <line x1={0} x2={W} y1={y(s.bands.target)} y2={y(s.bands.target)} className="stroke-primary" strokeWidth={1.5} strokeDasharray="4 3" />
+        <line
+          x1={0}
+          x2={W}
+          y1={y(s.bands.target)}
+          y2={y(s.bands.target)}
+          className="stroke-primary"
+          strokeWidth={1.5}
+          strokeDasharray="4 3"
+        />
         {series.map(({ k, pts }) => (
           <g key={k} className={SKILL_TONE[k].text}>
             <polyline points={pts.map(({ p, i }) => `${x(i)},${y(p.band)}`).join(" ")} fill="none" stroke="currentColor" strokeWidth={2} />
@@ -157,11 +201,16 @@ function TypesBlock({ s, locale }: { s: StatsView; locale: Locale }) {
             <li key={`${type.skill}:${type.type}`} className={cn("space-y-1 text-sm", type.questions < 5 && "opacity-50")}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <span className="font-medium">
-                  <span className={SKILL_TONE[type.skill === "listening" ? "l" : "r"].text}>{t(locale, `skill.${type.skill === "listening" ? "l" : "r"}`)}</span> · {type.type.replaceAll("_", " ")}
+                  <span className={SKILL_TONE[type.skill === "listening" ? "l" : "r"].text}>
+                    {t(locale, `skill.${type.skill === "listening" ? "l" : "r"}`)}
+                  </span>{" "}
+                  · {type.type.replaceAll("_", " ")}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {type.questions < 5 && `${t(locale, "stats.fewData")} · `}
-                  {fill(t(locale, "stats.typeQuestions"), { n: type.questions })} · {fill(t(locale, "stats.typeSeconds"), { n: type.secondsPerQuestion })} · <b className="text-foreground">{pct(type.share)}</b>
+                  {fill(t(locale, "stats.typeQuestions"), { n: type.questions })} ·{" "}
+                  {fill(t(locale, "stats.typeSeconds"), { n: type.secondsPerQuestion })} ·{" "}
+                  <b className="text-foreground">{pct(type.share)}</b>
                 </span>
               </div>
               <Bar value={type.share * 100} />
@@ -178,34 +227,60 @@ function xpLabel(s: StatsView, i: number, locale: Locale): string {
   const last = i === series.buckets.length - 1;
   const { from } = series.buckets[i];
   if (series.unit === "day") return t(locale, `weekdayMini.${i}`);
-  if (series.unit === "week") return last ? t(locale, "stats.thisWeek") : series.buckets.length > 5 && i % 4 !== 0 ? "" : `${from.slice(8, 10)}/${from.slice(5, 7)}`;
+  if (series.unit === "week")
+    return last ? t(locale, "stats.thisWeek") : series.buckets.length > 5 && i % 4 !== 0 ? "" : `${from.slice(8, 10)}/${from.slice(5, 7)}`;
   return last ? t(locale, "stats.now") : `${from.slice(5, 7)}/${from.slice(2, 4)}`;
 }
 
 function XpBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const series = s.xp;
-  const title = t(locale, `stats.xpPer.${series?.unit ?? (s.range === "week" ? "day" : s.range === "month" || s.range === "3m" ? "week" : "month")}`);
-  if (!series) return <Block icon={Clock} title={title} testId="stats-xp"><Failed s={s} locale={locale} /></Block>;
+  const title = t(
+    locale,
+    `stats.xpPer.${series?.unit ?? (s.range === "week" ? "day" : s.range === "month" || s.range === "3m" ? "week" : "month")}`,
+  );
+  if (!series)
+    return (
+      <Block icon={Clock} title={title} testId="stats-xp">
+        <Failed s={s} locale={locale} />
+      </Block>
+    );
   const values = series.buckets.map((b) => b.xp);
-  if (values.every((v) => !v)) return <Block icon={Clock} title={title} testId="stats-xp"><Empty locale={locale} /></Block>;
+  if (values.every((v) => !v))
+    return (
+      <Block icon={Clock} title={title} testId="stats-xp">
+        <Empty locale={locale} />
+      </Block>
+    );
   const top = Math.max(series.goal, ...values.map((v) => v ?? 0)) * 1.15;
   const lastFilled = values.reduce<number>((at, v, i) => (v != null ? i : at), -1);
   return (
     <Block icon={Clock} title={title} testId="stats-xp">
       <div className="relative mt-5 flex h-28 items-end gap-1.5">
-        <span className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-warning" style={{ bottom: `${(series.goal / top) * 100}%` }} aria-hidden>
-          <small className="absolute bottom-0.5 right-0 text-xs font-medium text-warning">{fill(t(locale, "stats.xpGoal"), { n: series.goal })}</small>
+        <span
+          className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-warning"
+          style={{ bottom: `${(series.goal / top) * 100}%` }}
+          aria-hidden
+        >
+          <small className="absolute bottom-0.5 right-0 text-xs font-medium text-warning">
+            {fill(t(locale, "stats.xpGoal"), { n: series.goal })}
+          </small>
         </span>
         {series.buckets.map((b, i) => {
           const height = b.xp == null ? 3 : Math.max(2, (b.xp / top) * 100);
           return (
             <div key={b.from} className="relative flex h-full min-w-0 flex-1 items-end" title={`${b.from}: ${b.xp ?? 0} XP`}>
               {i === lastFilled && b.xp ? (
-                <span className="absolute inset-x-0 text-center text-[11px] font-semibold tabular-nums" style={{ bottom: `calc(${height}% + 2px)` }}>
+                <span
+                  className="absolute inset-x-0 text-center text-[11px] font-semibold tabular-nums"
+                  style={{ bottom: `calc(${height}% + 2px)` }}
+                >
                   {b.xp} XP
                 </span>
               ) : null}
-              <span className={cn("block w-full rounded-t-md", b.xp == null ? "bg-muted" : "bg-primary")} style={{ height: `${height}%` }} />
+              <span
+                className={cn("block w-full rounded-t-md", b.xp == null ? "bg-muted" : "bg-primary")}
+                style={{ height: `${height}%` }}
+              />
             </div>
           );
         })}
@@ -234,7 +309,8 @@ function WsBlock({ s, locale }: { s: StatsView; locale: Locale }) {
           {(["writing", "speaking"] as const).map((k) => (
             <div key={k} className="rounded-2xl bg-muted p-3">
               <p className="text-xs text-muted-foreground">
-                <b className={SKILL_TONE[k === "writing" ? "w" : "s"].text}>{t(locale, `skill.${k === "writing" ? "w" : "s"}`)}</b> · {fill(t(locale, "stats.wsCount"), { n: ws[k].count })}
+                <b className={SKILL_TONE[k === "writing" ? "w" : "s"].text}>{t(locale, `skill.${k === "writing" ? "w" : "s"}`)}</b> ·{" "}
+                {fill(t(locale, "stats.wsCount"), { n: ws[k].count })}
               </p>
               <p className="text-sm">
                 {t(locale, "stats.wsAverage")}: <b className="text-lg">{band(ws[k].average)}</b>
@@ -249,7 +325,12 @@ function WsBlock({ s, locale }: { s: StatsView; locale: Locale }) {
 
 function VocabBlock({ s, locale }: { s: StatsView; locale: Locale }) {
   const v = s.vocab;
-  if (!v) return <Block icon={BookA} title={t(locale, "stats.vocab")} testId="stats-vocab"><Failed s={s} locale={locale} /></Block>;
+  if (!v)
+    return (
+      <Block icon={BookA} title={t(locale, "stats.vocab")} testId="stats-vocab">
+        <Failed s={s} locale={locale} />
+      </Block>
+    );
   const tile = (label: string, value: React.ReactNode) => (
     <div className="rounded-2xl bg-muted p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -298,7 +379,9 @@ function MasteryBlock({ s, locale }: { s: StatsView; locale: Locale }) {
             <p className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
               <span className="font-medium">{t(locale, `mastery.${m.group}`)}</span>
               <span className="text-xs text-muted-foreground">
-                {m.reachedTarget ? t(locale, "stats.masteryReached") : fill(t(locale, "stats.masteryRound"), { n: m.round, a: band(m.fromBand), b: band(m.band) })}
+                {m.reachedTarget
+                  ? t(locale, "stats.masteryReached")
+                  : fill(t(locale, "stats.masteryRound"), { n: m.round, a: band(m.fromBand), b: band(m.band) })}
               </span>
             </p>
             <p className="flex flex-wrap gap-1.5">
@@ -339,7 +422,14 @@ function RecentBlock({ s, locale }: { s: StatsView; locale: Locale }) {
           <ul className="divide-y">
             {s.recent.items.map((h) => (
               <li key={h.id}>
-                <Link href={h.skill === "reading" || h.skill === "listening" ? `/ielts/${h.skill}/${h.test_ref}/result?attempt=${h.id}` : `/ielts/exam/run/${h.id}/review`} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm hover:text-primary-text">
+                <Link
+                  href={
+                    h.skill === "reading" || h.skill === "listening"
+                      ? `/ielts/${h.skill}/${h.test_ref}/result?attempt=${h.id}`
+                      : `/ielts/exam/run/${h.id}/review`
+                  }
+                  className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm hover:text-primary-text"
+                >
                   <span className="min-w-0 truncate">{h.title ?? h.skill}</span>
                   <span className="shrink-0 tabular-nums text-muted-foreground">
                     {h.submitted_at?.slice(0, 10)} · <b className="text-foreground">{band(h.band == null ? null : Number(h.band))}</b>
@@ -348,7 +438,10 @@ function RecentBlock({ s, locale }: { s: StatsView; locale: Locale }) {
               </li>
             ))}
           </ul>
-          <Link href="/ielts/mock-tests?tab=history" className="inline-flex min-h-11 items-center text-sm font-medium text-primary-text hover:underline">
+          <Link
+            href="/ielts/mock-tests?tab=history"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-primary-text hover:underline"
+          >
             {t(locale, "stats.seeAll")}
           </Link>
         </>
@@ -371,7 +464,10 @@ export async function StatsPage({ searchParams }: { searchParams: Promise<{ rang
             key={r}
             href={`/ielts/stats?range=${r}`}
             aria-current={r === range ? "page" : undefined}
-            className={cn("inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-medium", r === range ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground")}
+            className={cn(
+              "inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-medium",
+              r === range ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
+            )}
           >
             {t(locale, `stats.range.${r}`)}
           </Link>

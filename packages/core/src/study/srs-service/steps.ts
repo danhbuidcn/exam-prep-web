@@ -43,14 +43,14 @@ export function cloze(example: string | null, word: string, variants: string[]):
 export async function distractorPool(words: LibraryWord[]): Promise<ChoiceWord[]> {
   const pos = [...new Set(words.map((w) => w.pos).filter(Boolean))];
   const rows = check<Parameters<typeof toLibraryWord>[0][]>(
-    await contentDb()
+    (await contentDb()
       .from("words")
       .select("id, lemma, pos, cefr, ipa_us, definition_en, example_en, meaning_vi, topic, variants")
       .is("archived_at", null)
       .not("meaning_vi", "is", null)
       .in("pos", pos.length ? pos : ["noun"])
       .order("ngsl_rank", { ascending: true, nullsFirst: false })
-      .limit(600) as never,
+      .limit(600)) as never,
   );
   return rows.map(toLibraryWord).map((w) => ({ id: w.id, lemma: w.lemma, pos: w.pos, cefr: w.cefr, meaningVi: w.meaningVi }));
 }
@@ -64,7 +64,7 @@ export function withChoices(step: SessionStep, target: ChoiceWord, pool: ChoiceW
   const recognition = step.direction === "recognition";
   return {
     ...step,
-    choices: options.map((o) => (recognition ? o.meaningVi ?? "" : o.lemma)),
+    choices: options.map((o) => (recognition ? (o.meaningVi ?? "") : o.lemma)),
     answer,
     cloze: recognition ? null : cloze(step.word.exampleEn, step.word.text, [...step.word.variants, ...(step.word.forms ?? [])]),
   };

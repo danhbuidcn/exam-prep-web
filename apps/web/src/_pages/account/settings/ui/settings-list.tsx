@@ -2,7 +2,17 @@
 
 import { useState } from "react";
 import {
-  BellIcon, BookOpenIcon, CalendarIcon, ClockIcon, GlobeIcon, LayersIcon, MicIcon, PaletteIcon, RotateCcwIcon, SparklesIcon, TargetIcon,
+  BellIcon,
+  BookOpenIcon,
+  CalendarIcon,
+  ClockIcon,
+  GlobeIcon,
+  LayersIcon,
+  MicIcon,
+  PaletteIcon,
+  RotateCcwIcon,
+  SparklesIcon,
+  TargetIcon,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -14,7 +24,15 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { isProgram, type Program } from "@/lib/nav";
 import type { SettingsDraft, SettingsField } from "../model/settings-validation";
 import {
-  BAND_OPTIONS, SKILLS, bandValue, labelOf, localeOptions, moduleOptions, programOptions, themeOptions, timezoneOptions,
+  BAND_OPTIONS,
+  SKILLS,
+  bandValue,
+  labelOf,
+  localeOptions,
+  moduleOptions,
+  programOptions,
+  themeOptions,
+  timezoneOptions,
 } from "../model/settings-options";
 
 type Theme = "system" | "light" | "dark";
@@ -73,15 +91,36 @@ export function SettingsList({
   const [error, setError] = useState<string | null>(null);
 
   const picks: Record<Pick, { title: string; options: Option[]; value: string; onChange: (v: string) => void }> = {
-    target_overall: { title: tr("bandOverall"), options: BAND_OPTIONS, value: bandValue(saved.target_overall), onChange: (v) => void saveField({ target_overall: v }) },
-    ielts_module: { title: tr("ieltsModule"), options: moduleOptions(tr), value: saved.ielts_module, onChange: (v) => void saveField({ ielts_module: v as SettingsDraft["ielts_module"] }) },
-    timezone: { title: tr("timezone"), options: timezoneOptions(tr, saved.timezone), value: saved.timezone, onChange: (v) => void saveField({ timezone: v }) },
+    target_overall: {
+      title: tr("bandOverall"),
+      options: BAND_OPTIONS,
+      value: bandValue(saved.target_overall),
+      onChange: (v) => void saveField({ target_overall: v }),
+    },
+    ielts_module: {
+      title: tr("ieltsModule"),
+      options: moduleOptions(tr),
+      value: saved.ielts_module,
+      onChange: (v) => void saveField({ ielts_module: v as SettingsDraft["ielts_module"] }),
+    },
+    timezone: {
+      title: tr("timezone"),
+      options: timezoneOptions(tr, saved.timezone),
+      value: saved.timezone,
+      onChange: (v) => void saveField({ timezone: v }),
+    },
     program: { title: tr("program"), options: programOptions, value: program, onChange: (v) => changeProgram(v as Program) },
     theme: { title: tr("colorMode"), options: themeOptions(tr), value: theme, onChange: (v) => changeTheme(v as Theme) },
     locale: { title: tr("language"), options: localeOptions(tr), value: locale, onChange: (v) => changeLocale(v as Locale) },
   };
   const pickRow = (k: Pick, icon: typeof TargetIcon, label: string, shown?: string) => (
-    <ListRow icon={icon} label={label} value={shown ?? labelOf(picks[k].options, picks[k].value)} ariaHaspopup="listbox" onClick={() => setPicking(k)} />
+    <ListRow
+      icon={icon}
+      label={label}
+      value={shown ?? labelOf(picks[k].options, picks[k].value)}
+      ariaHaspopup="listbox"
+      onClick={() => setPicking(k)}
+    />
   );
 
   const openEdit = (k: Edit) => {
@@ -112,7 +151,12 @@ export function SettingsList({
         {SKILLS.map(([f, key]) => {
           const step = (d: number) => setSkills((s) => ({ ...s, [f]: Math.min(9, Math.max(4, s[f] + d)) }));
           const stepButton = (d: number, sign: string, aria: string) => (
-            <button type="button" onClick={() => step(d)} aria-label={tr(aria).replace("{name}", tr(key))} className="inline-flex size-11 items-center justify-center rounded-lg border border-input bg-card text-lg">
+            <button
+              type="button"
+              onClick={() => step(d)}
+              aria-label={tr(aria).replace("{name}", tr(key))}
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-input bg-card text-lg"
+            >
               {sign}
             </button>
           );
@@ -134,10 +178,25 @@ export function SettingsList({
       <div className="mt-1 font-medium">
         {tr(EDIT_TITLE[editing])}
         <div className="mt-1.5">
-          <DatePicker full value={value} min={today} today={today} label={tr(EDIT_TITLE[editing])} locale={locale} invalid={!!error} onChange={setValue} />
+          <DatePicker
+            full
+            value={value}
+            min={today}
+            today={today}
+            label={tr(EDIT_TITLE[editing])}
+            locale={locale}
+            invalid={!!error}
+            onChange={setValue}
+          />
         </div>
         {value && (
-          <button type="button" onClick={() => setValue("")} className="mt-3 h-12 w-full rounded-lg font-medium text-destructive hover:bg-muted">{tr("clearExamDate")}</button>
+          <button
+            type="button"
+            onClick={() => setValue("")}
+            className="mt-3 h-12 w-full rounded-lg font-medium text-destructive hover:bg-muted"
+          >
+            {tr("clearExamDate")}
+          </button>
         )}
       </div>
     );
@@ -163,7 +222,12 @@ export function SettingsList({
   const ielts = (
     <ListGroup key="ielts" label={tr("settingsIelts")}>
       {pickRow("target_overall", TargetIcon, tr("bandOverall"))}
-      {editRow("skills", LayersIcon, tr("bandSkills"), SKILLS.some(([f]) => saved[f]) ? SKILLS.map(([f]) => bandValue(saved[f]) || "—").join(" · ") : tr("notSet"))}
+      {editRow(
+        "skills",
+        LayersIcon,
+        tr("bandSkills"),
+        SKILLS.some(([f]) => saved[f]) ? SKILLS.map(([f]) => bandValue(saved[f]) || "—").join(" · ") : tr("notSet"),
+      )}
       {pickRow("ielts_module", BookOpenIcon, tr("ieltsModule"))}
       {editRow("exam_date", CalendarIcon, tr("ieltsExamDate"), date(saved.exam_date))}
     </ListGroup>
@@ -191,7 +255,15 @@ export function SettingsList({
         {pickRow("locale", GlobeIcon, tr("language"))}
       </ListGroup>
       <ListGroup label={tr("settingsAi")}>
-        <ListRow icon={SparklesIcon} label={tr("aiUsageToday")} right={<b className="text-sm tabular-nums text-muted-foreground">{usage.used} / {usage.limit}</b>} />
+        <ListRow
+          icon={SparklesIcon}
+          label={tr("aiUsageToday")}
+          right={
+            <b className="text-sm tabular-nums text-muted-foreground">
+              {usage.used} / {usage.limit}
+            </b>
+          }
+        />
         <ListRow
           icon={MicIcon}
           label={tr("voiceSwitch")}
@@ -225,7 +297,11 @@ export function SettingsList({
           onDone={done}
         >
           {body}
-          {error && <p role="alert" className="mt-1.5 text-xs text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-1.5 text-xs text-destructive">
+              {error}
+            </p>
+          )}
         </EditDialog>
       )}
     </div>

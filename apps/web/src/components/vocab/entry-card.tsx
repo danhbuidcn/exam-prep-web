@@ -43,7 +43,17 @@ function Listen({ word, locale }: { word: GroupWord; locale: Locale }) {
   );
 }
 
-export function EntryCard({ word, locale, compact = false, className }: { word: GroupWord; locale: Locale; compact?: boolean; className?: string }) {
+export function EntryCard({
+  word,
+  locale,
+  compact = false,
+  className,
+}: {
+  word: GroupWord;
+  locale: Locale;
+  compact?: boolean;
+  className?: string;
+}) {
   const tr = (key: string) => t(locale, key);
   const e = word.entry;
   const parts = partsSpell(word.lemma, e.parts) ? e.parts : undefined;
@@ -66,7 +76,11 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
       {e.senses.length > 1 && !compact && <span className={label}>{fill(tr("grp.e.sense"), { n: i + 1 })}</span>}
       <p className="text-[17px] font-semibold leading-6 text-primary-text">{s.meaning_vi}</p>
       <p>{s.definition_en}</p>
-      {s.pattern && <p className="text-sm text-muted-foreground"><code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">{s.pattern}</code></p>}
+      {s.pattern && (
+        <p className="text-sm text-muted-foreground">
+          <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">{s.pattern}</code>
+        </p>
+      )}
       {s.register && <p className="text-xs text-muted-foreground">{fill(tr("grp.e.register"), { r: s.register })}</p>}
       <ul className="flex flex-col gap-1.5">
         {s.examples.slice(0, compact ? 1 : 2).map((x, k) => (
@@ -87,7 +101,9 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         {!!e.collocations?.length && (
           <p className="flex flex-wrap gap-1.5 text-sm">
             {e.collocations.slice(0, 4).map((c) => (
-              <span key={c} className="rounded-full bg-muted px-2.5 py-0.5">{c}</span>
+              <span key={c} className="rounded-full bg-muted px-2.5 py-0.5">
+                {c}
+              </span>
             ))}
           </p>
         )}
@@ -103,7 +119,13 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         <Section title={tr("grp.e.build")}>
           <div className="flex flex-wrap items-stretch gap-1.5">
             {parts.map((p, i) => (
-              <span key={i} className={cn("flex flex-col rounded-xl border px-2.5 py-1.5", p.kind === "root" ? "border-warning/50 bg-warning/10" : "border-skill-l/40 bg-skill-l/8")}>
+              <span
+                key={i}
+                className={cn(
+                  "flex flex-col rounded-xl border px-2.5 py-1.5",
+                  p.kind === "root" ? "border-warning/50 bg-warning/10" : "border-skill-l/40 bg-skill-l/8",
+                )}
+              >
                 <b className={p.kind === "root" ? "text-warning" : "text-skill-l"}>{p.text}</b>
                 <span className="text-xs text-muted-foreground">{p.gloss_vi}</span>
               </span>
@@ -119,10 +141,14 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
       {(e.idea_vi || e.scene_vi) && (
         <div className="grid gap-2 sm:grid-cols-2">
           {e.idea_vi && (
-            <Section title={tr("grp.e.idea")} className="rounded-xl bg-secondary px-3 py-2.5"><p>{e.idea_vi}</p></Section>
+            <Section title={tr("grp.e.idea")} className="rounded-xl bg-secondary px-3 py-2.5">
+              <p>{e.idea_vi}</p>
+            </Section>
           )}
           {e.scene_vi && (
-            <Section title={tr("grp.e.scene")} className="rounded-xl bg-secondary px-3 py-2.5"><p>{e.scene_vi}</p></Section>
+            <Section title={tr("grp.e.scene")} className="rounded-xl bg-secondary px-3 py-2.5">
+              <p>{e.scene_vi}</p>
+            </Section>
           )}
         </div>
       )}
@@ -131,7 +157,11 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         <Section title={tr("grp.e.family")}>
           <p className="flex flex-wrap gap-1.5">
             {e.family.map((f) => (
-              <Link key={`${f.word}:${f.pos}`} href={`/ielts/vocab/word/${encodeURIComponent(f.word)}`} className="rounded-full border px-2.5 py-0.5 text-sm hover:bg-muted">
+              <Link
+                key={`${f.word}:${f.pos}`}
+                href={`/ielts/vocab/word/${encodeURIComponent(f.word)}`}
+                className="rounded-full border px-2.5 py-0.5 text-sm hover:bg-muted"
+              >
                 {f.word} <span className="text-xs text-muted-foreground">{f.pos}</span>
               </Link>
             ))}
@@ -143,7 +173,9 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         <Section title={tr("grp.e.colloc")}>
           <p className="flex flex-wrap gap-1.5">
             {e.collocations.map((c) => (
-              <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 text-sm">{c}</span>
+              <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 text-sm">
+                {c}
+              </span>
             ))}
           </p>
         </Section>
@@ -153,13 +185,17 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         <Section title={tr("grp.e.synonyms")}>
           <ul className="flex flex-col gap-1 text-sm">
             {e.synonyms.map((s) => (
-              <li key={s.word}><b>{s.word}</b> — {s.note_vi}</li>
+              <li key={s.word}>
+                <b>{s.word}</b> — {s.note_vi}
+              </li>
             ))}
           </ul>
         </Section>
       )}
       {!!e.antonyms?.length && (
-        <Section title={tr("grp.e.antonyms")}><p className="text-sm">{e.antonyms.join(" · ")}</p></Section>
+        <Section title={tr("grp.e.antonyms")}>
+          <p className="text-sm">{e.antonyms.join(" · ")}</p>
+        </Section>
       )}
 
       {!!e.mistakes_vi?.length && (
@@ -167,8 +203,18 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
           <ul className="flex flex-col gap-2">
             {e.mistakes_vi.map((m, i) => (
               <li key={i} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2 text-sm">
-                <span><span aria-hidden className="text-destructive">✗ </span><s className="text-destructive">{m.wrong}</s></span>
-                <span><span aria-hidden className="text-success">✓ </span><b className="text-success">{m.right}</b></span>
+                <span>
+                  <span aria-hidden className="text-destructive">
+                    ✗{" "}
+                  </span>
+                  <s className="text-destructive">{m.wrong}</s>
+                </span>
+                <span>
+                  <span aria-hidden className="text-success">
+                    ✓{" "}
+                  </span>
+                  <b className="text-success">{m.right}</b>
+                </span>
                 <span className="text-muted-foreground">{m.note_vi}</span>
               </li>
             ))}
@@ -176,7 +222,11 @@ export function EntryCard({ word, locale, compact = false, className }: { word: 
         </Section>
       )}
 
-      {e.ielts_tip && <Section title={tr("grp.e.tip")}><p>{e.ielts_tip}</p></Section>}
+      {e.ielts_tip && (
+        <Section title={tr("grp.e.tip")}>
+          <p>{e.ielts_tip}</p>
+        </Section>
+      )}
 
       {e.take_vi && (
         <div className="rounded-xl bg-hl-yellow/60 px-3.5 py-2.5 text-foreground">

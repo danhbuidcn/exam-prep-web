@@ -6,15 +6,36 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 import { setReasonAction } from "@/shared/api";
 
-export function ReasonPicker({ attemptId, questionId, current, auto, locale }: { attemptId: string; questionId: string; current: ErrorReason; auto: boolean; locale: Locale }) {
+export function ReasonPicker({
+  attemptId,
+  questionId,
+  current,
+  auto,
+  locale,
+}: {
+  attemptId: string;
+  questionId: string;
+  current: ErrorReason;
+  auto: boolean;
+  locale: Locale;
+}) {
   const tr = (key: string) => t(locale, key);
   const [open, setOpen] = useState(false);
   const [pending, run] = useTransition();
-  const choose = (reason: ErrorReason | null) => run(async () => { await setReasonAction(attemptId, questionId, reason); setOpen(false); });
+  const choose = (reason: ErrorReason | null) =>
+    run(async () => {
+      await setReasonAction(attemptId, questionId, reason);
+      setOpen(false);
+    });
   const chip = "h-9 rounded-full border px-3 text-[13px] disabled:opacity-50";
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="min-h-11 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="min-h-11 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted"
+      >
         {tr("errChange")}
       </button>
       {open && (
@@ -36,7 +57,12 @@ export function ReasonPicker({ attemptId, questionId, current, auto, locale }: {
             );
           })}
           {!auto && (
-            <button type="button" disabled={pending} onClick={() => choose(null)} className={cn(chip, "border-transparent text-muted-foreground hover:bg-muted")}>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => choose(null)}
+              className={cn(chip, "border-transparent text-muted-foreground hover:bg-muted")}
+            >
               {tr("errReset")}
             </button>
           )}

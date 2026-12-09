@@ -39,7 +39,13 @@ export const fixtureTranscriber: Transcriber = {
 
 type WhisperJson = {
   text?: string;
-  segments?: { text?: string; start?: number; end?: number; words?: { word: string; start: number; end: number; probability?: number }[]; tokens?: unknown }[];
+  segments?: {
+    text?: string;
+    start?: number;
+    end?: number;
+    words?: { word: string; start: number; end: number; probability?: number }[];
+    tokens?: unknown;
+  }[];
   transcription?: { text: string; offsets?: { from: number; to: number } }[];
 };
 
@@ -59,7 +65,14 @@ export function whisperTranscriber(url: string): Transcriber {
       for (const seg of json.segments ?? []) {
         for (const w of seg.words ?? []) if (w.word.trim()) words.push({ w: w.word.trim(), start: w.start, end: w.end, p: w.probability });
       }
-      const text = (json.text ?? json.segments?.map((s) => s.text ?? "").join(" ") ?? json.transcription?.map((s) => s.text).join(" ") ?? "").replace(/\s+/g, " ").trim();
+      const text = (
+        json.text ??
+        json.segments?.map((s) => s.text ?? "").join(" ") ??
+        json.transcription?.map((s) => s.text).join(" ") ??
+        ""
+      )
+        .replace(/\s+/g, " ")
+        .trim();
       return { text, words: words.length ? words : spreadWords(text, durationMs / 1000) };
     },
   };

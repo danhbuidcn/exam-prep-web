@@ -4,15 +4,7 @@ import { hasContentDb } from "../platform/database/content-client";
 import { getTestById } from "../content/tests-repo";
 import { testXpRef } from "../progress/service";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
-import {
-  discardAttempt,
-  getAttempt,
-  readResult,
-  saveProgress,
-  startAttempt,
-  submitAttempt,
-  testForTaking,
-} from "./service";
+import { discardAttempt, getAttempt, readResult, saveProgress, startAttempt, submitAttempt, testForTaking } from "./service";
 
 const LISTENING_ID = "6b7731ae-691d-496a-b20d-31f171a6727a";
 const READING_GENERAL_ID = "d6f9cb5a-b0be-465d-a3fd-2ce9c9bc61cb";
@@ -152,7 +144,11 @@ describe.skipIf(!hasSupabase || !hasContentDb)("test progress and history", () =
       const progress = (await readTestProgress(c, [LISTENING_ID, READING_GENERAL_ID]))[LISTENING_ID];
       expect(progress.openAttempt).toMatchObject({ id: open.id, answered: 1 });
       expect(progress.practicedParts).toEqual([2]);
-      expect((await readTestProgress(c, [READING_GENERAL_ID]))[READING_GENERAL_ID]).toEqual({ openAttempt: null, practicedParts: [], submittedCount: 0 });
+      expect((await readTestProgress(c, [READING_GENERAL_ID]))[READING_GENERAL_ID]).toEqual({
+        openAttempt: null,
+        practicedParts: [],
+        submittedCount: 0,
+      });
       const history = await readHistory(c);
       expect(history).toHaveLength(1);
       expect(history[0]).toMatchObject({ title: "Listening mẫu A · Test 1", raw_score: 10, max_score: 10, band: null });

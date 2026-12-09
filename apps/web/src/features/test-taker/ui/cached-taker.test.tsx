@@ -9,7 +9,8 @@ vi.mock("./taker", () => ({ Taker: ({ test }: { test: TestRow }) => <p>taker:{te
 import { readCache, writeCache } from "@/lib/content-cache";
 import { CachedTaker } from "./cached-taker";
 
-const attempt = (over: Partial<AttemptRow> = {}) => ({ id: "a1", test_ref: "t1", content_version: 2, mode: "practice", feedback_mode: "end", ...over }) as AttemptRow;
+const attempt = (over: Partial<AttemptRow> = {}) =>
+  ({ id: "a1", test_ref: "t1", content_version: 2, mode: "practice", feedback_mode: "end", ...over }) as AttemptRow;
 const test = (title: string) => ({ title, skill: "reading" }) as TestRow;
 
 beforeEach(() => {

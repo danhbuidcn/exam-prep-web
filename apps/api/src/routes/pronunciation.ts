@@ -25,12 +25,15 @@ const answer = z.union([
   z.object({ skip: z.literal(true) }),
 ]);
 
-
 export function mountPronunciation(app: Hono<Env>) {
   app.get("/ielts/pronunciation", async (c) => c.json(await readPronunciationPath(c.get("user"))));
   app.get("/ielts/pronunciation/next", async (c) => c.json(await nextPronunciationStep(c.get("user"))));
-  app.get("/ielts/pronunciation/steps/:code", async (c) => c.json(await readPronunciationStep(c.get("user"), code.parse(c.req.param("code")))));
-  app.post("/ielts/pronunciation/steps/:code/attempts", async (c) => c.json(await startPronunciationAttempt(c.get("user"), code.parse(c.req.param("code"))), 201));
+  app.get("/ielts/pronunciation/steps/:code", async (c) =>
+    c.json(await readPronunciationStep(c.get("user"), code.parse(c.req.param("code")))),
+  );
+  app.post("/ielts/pronunciation/steps/:code/attempts", async (c) =>
+    c.json(await startPronunciationAttempt(c.get("user"), code.parse(c.req.param("code"))), 201),
+  );
 
   app.post("/ielts/pronunciation/attempts/:id/answer", async (c) => {
     const input = z.object({ index, value: answer }).parse(await readJson(c.req));
@@ -57,5 +60,7 @@ export function mountPronunciation(app: Hono<Env>) {
     return c.json(await sayPronunciationItem(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
 
-  app.post("/ielts/pronunciation/attempts/:id/finish", async (c) => c.json(await finishPronunciationAttempt(c.get("user"), uuid.parse(c.req.param("id")))));
+  app.post("/ielts/pronunciation/attempts/:id/finish", async (c) =>
+    c.json(await finishPronunciationAttempt(c.get("user"), uuid.parse(c.req.param("id")))),
+  );
 }

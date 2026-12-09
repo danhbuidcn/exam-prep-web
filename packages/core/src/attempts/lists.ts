@@ -15,10 +15,14 @@ export const TEST_LIST: ListSpec<TestItem> = {
 export async function testListPage(ctx: UserContext, raw: Record<string, string | undefined>) {
   const skill = raw.skill === "listening" || raw.skill === "reading" ? raw.skill : undefined;
   const tests = await listTests({ program: "ielts", skill, module: skill === "reading" ? raw.module : undefined });
-  const progress = await readTestProgress(ctx, tests.map((test) => test.id));
+  const progress = await readTestProgress(
+    ctx,
+    tests.map((test) => test.id),
+  );
   const all: TestItem[] = tests.map((test) => ({ ...test, progress: progress[test.id] }));
   const resumable = all.filter((test) => test.progress.openAttempt);
-  const random = all.find((test) => test.progress.submittedCount === 0 && !test.progress.openAttempt) ?? all.find((test) => !test.progress.openAttempt);
+  const random =
+    all.find((test) => test.progress.submittedCount === 0 && !test.progress.openAttempt) ?? all.find((test) => !test.progress.openAttempt);
   return {
     ...listOf(all, raw, TEST_LIST),
     resumable,
@@ -27,7 +31,8 @@ export async function testListPage(ctx: UserContext, raw: Record<string, string 
   };
 }
 
-export const attemptKind = (item: Pick<HistoryItem, "mode" | "parts">) => (item.mode === "exam" ? "exam" : item.parts.length ? "practice" : "full");
+export const attemptKind = (item: Pick<HistoryItem, "mode" | "parts">) =>
+  item.mode === "exam" ? "exam" : item.parts.length ? "practice" : "full";
 
 export const HISTORY_LIST: ListSpec<HistoryItem> = {
   mode: "page",

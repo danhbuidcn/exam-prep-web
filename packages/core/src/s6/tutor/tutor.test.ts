@@ -8,7 +8,9 @@ describe("parseTutorReply", () => {
   });
 
   it("keeps only allowed action codes, at most 2, without duplicates", () => {
-    const r = parseTutorReply('x<meta>{"actions":["evil","lessons","lessons","grammar","vocab","mock-tests?skill=cooking","plan?x=1"],"suggest":[]}</meta>');
+    const r = parseTutorReply(
+      'x<meta>{"actions":["evil","lessons","lessons","grammar","vocab","mock-tests?skill=cooking","plan?x=1"],"suggest":[]}</meta>',
+    );
     expect(r.actions).toEqual(["lessons", "grammar"]);
   });
 
@@ -31,10 +33,15 @@ describe("parseTutorReply", () => {
 });
 
 describe("isAllowedAction", () => {
-  it.each([["samples", true], ["mock-tests?skill=writing", true], ["mock-tests", true], ["grammar?skill=writing", false], ["../x", false], ["", false], [5, false]])(
-    "%s -> %s",
-    (code, ok) => expect(isAllowedAction(code)).toBe(ok),
-  );
+  it.each([
+    ["samples", true],
+    ["mock-tests?skill=writing", true],
+    ["mock-tests", true],
+    ["grammar?skill=writing", false],
+    ["../x", false],
+    ["", false],
+    [5, false],
+  ])("%s -> %s", (code, ok) => expect(isAllowedAction(code)).toBe(ok));
 });
 
 describe("request", () => {
@@ -54,7 +61,12 @@ describe("request", () => {
   });
 
   it("returns nothing when the last message is not the learner's", () => {
-    expect(tutorHistory([{ role: "user", text: "a" }, { role: "model", text: "b" }])).toEqual([]);
+    expect(
+      tutorHistory([
+        { role: "user", text: "a" },
+        { role: "model", text: "b" },
+      ]),
+    ).toEqual([]);
   });
 });
 

@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import { TopBar } from "./top-bar";
 import { shellStatus } from "./shell-status";
 
-const today = (done: number, total = 3, day = 13) => ({ day, total: 364, finished: false, items: Array.from({ length: total }, (_, i) => ({ done: i < done })) });
+const today = (done: number, total = 3, day = 13) => ({
+  day,
+  total: 364,
+  finished: false,
+  items: Array.from({ length: total }, (_, i) => ({ done: i < done })),
+});
 const bar = (status: ReturnType<typeof shellStatus>) => render(<TopBar status={status} program="ielts" locale="vi" />);
 
 describe("TopBar", () => {

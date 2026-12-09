@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 export const dmy = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
 
 export function paceLabel(pace: PaceStatus, locale: Locale): string {
-  return pace.kind === "on" ? t(locale, "pace.on") : fill(t(locale, pace.kind === "ahead" ? "pace.ahead" : "pace.behind"), { n: Math.abs(pace.days) });
+  return pace.kind === "on"
+    ? t(locale, "pace.on")
+    : fill(t(locale, pace.kind === "ahead" ? "pace.ahead" : "pace.behind"), { n: Math.abs(pace.days) });
 }
 
 export function PaceChip({ pace, locale, className }: { pace: PaceStatus; locale: Locale; className?: string }) {
@@ -20,8 +22,15 @@ export function PaceChip({ pace, locale, className }: { pace: PaceStatus; locale
       title={fill(t(locale, "pace.chipTitle"), { d: dmy(pace.finishOn), n: pace.pace })}
       data-testid="pace-chip"
       data-kind={pace.kind}
-      className={cn("inline-flex h-[30px] items-center gap-1 whitespace-nowrap rounded-full border px-3 text-[13px] font-semibold",
-        pace.kind === "ahead" ? "border-primary/45 bg-primary/8 text-primary" : pace.kind === "behind" ? "border-warning/45 bg-warning/8 text-warning" : "border-success/40 bg-card text-success", className)}
+      className={cn(
+        "inline-flex h-[30px] items-center gap-1 whitespace-nowrap rounded-full border px-3 text-[13px] font-semibold",
+        pace.kind === "ahead"
+          ? "border-primary/45 bg-primary/8 text-primary"
+          : pace.kind === "behind"
+            ? "border-warning/45 bg-warning/8 text-warning"
+            : "border-success/40 bg-card text-success",
+        className,
+      )}
     >
       <Icon className="size-3.5" aria-hidden />
       {paceLabel(pace, locale)}
@@ -31,7 +40,8 @@ export function PaceChip({ pace, locale, className }: { pace: PaceStatus; locale
 
 export function PaceCard({ pace, day, last, locale }: { pace: PaceStatus; day: number; last: number; locale: Locale }) {
   const to = Math.min(day + pace.target - 1, last);
-  const goal = to > day ? fill(t(locale, "pace.goalMany"), { a: day, b: to, n: to - day + 1 }) : fill(t(locale, "pace.goalOne"), { a: day });
+  const goal =
+    to > day ? fill(t(locale, "pace.goalMany"), { a: day, b: to, n: to - day + 1 }) : fill(t(locale, "pace.goalOne"), { a: day });
   const left = Math.max(0, pace.minimum - pace.doneToday);
   const sub = pace.reached
     ? fill(t(locale, "pace.met"), { n: pace.minimum })

@@ -20,7 +20,9 @@ export function usePlayerSettings() {
   const update = useCallback((patch: Partial<PlayerSettings>) => {
     setSettings((cur) => {
       const next = { ...cur, ...patch };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
       return next;
     });
   }, []);
@@ -66,11 +68,14 @@ export function useSentencePlayer(audioUrl: string | null, rate: number, setting
       if (token.current !== run) return;
       if (left.current > 0) {
         left.current -= 1;
-        timer.current = setTimeout(() => {
-          if (token.current !== run) return;
-          el.currentTime = 0;
-          el.play().catch(fail);
-        }, Number(settings.gap) * 1000);
+        timer.current = setTimeout(
+          () => {
+            if (token.current !== run) return;
+            el.currentTime = 0;
+            el.play().catch(fail);
+          },
+          Number(settings.gap) * 1000,
+        );
       } else setPlaying(false);
     };
     el.onerror = fail;

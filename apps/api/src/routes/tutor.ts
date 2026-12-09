@@ -7,7 +7,6 @@ import { todayInTimezone } from "@exam-prep/shared";
 import type { Env } from "../auth";
 import { readJson } from "../request";
 
-
 export function mountTutor(app: Hono<Env>) {
   app.post("/ielts/tutor/chat", async (c) => {
     const body = tutorRequestSchema.parse(await readJson(c.req));

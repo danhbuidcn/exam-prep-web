@@ -34,7 +34,12 @@ function advanceQueue<T extends { key: string }>(queue: T[], correct: boolean, r
 }
 
 function normalize(text: string) {
-  return text.toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, " ").trim().replace(/[\s.!?,;:]+$/, "");
+  return text
+    .toLowerCase()
+    .replace(/[‘’ʼ`]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[\s.!?,;:]+$/, "");
 }
 const typedOk = (given: string, word: string, variants: string[]) => [word, ...variants].some((w) => normalize(w) === normalize(given));
 const RATINGS: Rating[] = ["again", "hard", "good", "easy"];
@@ -108,7 +113,13 @@ export function Session({
       } finally {
         setPending(false);
       }
-      setFeedback({ ok: opts.correct, hint: opts.correct && opts.usedHint, nextDays, msg: opts.msg, comesBack: !opts.correct && !requeued.current.has(step.key) });
+      setFeedback({
+        ok: opts.correct,
+        hint: opts.correct && opts.usedHint,
+        nextDays,
+        msg: opts.msg,
+        comesBack: !opts.correct && !requeued.current.has(step.key),
+      });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [step, sessionId],
@@ -150,8 +161,7 @@ export function Session({
     let res: { status: string; rating?: Rating; noteVi?: string } = { status: "error" };
     try {
       res = await s3Action("POST", "/ielts/vocab/sentence", { word: step.word.text, sentence: sentence.trim().slice(0, 300) });
-    } catch {
-    }
+    } catch {}
     setPending(false);
     if (res.status === "done" && res.rating) return answer(res.rating, { correct: res.rating !== "again", msg: res.noteVi });
     setFeedback({ ok: true, later: true });
@@ -193,27 +203,45 @@ export function Session({
     setQueue(queue.length ? [queue[0], ...keep] : keep);
     setMode(nextMode);
     const exercises = session.settings.exercises.filter((e) => nextMode !== "recognition" || e === "flip" || e === "choice");
-    s3Action("PUT", "/ielts/vocab/settings", { mode: nextMode, batch: session.settings.batch, exercises: exercises.length ? exercises : ["flip", "choice"] }, "/ielts/vocab").catch(() => toast.error(tr("vocab.failed")));
+    s3Action(
+      "PUT",
+      "/ielts/vocab/settings",
+      { mode: nextMode, batch: session.settings.batch, exercises: exercises.length ? exercises : ["flip", "choice"] },
+      "/ielts/vocab",
+    ).catch(() => toast.error(tr("vocab.failed")));
   };
   const modeOptions: [string, string][] = (["recognition", "production", "mixed"] as const).map((m) => [m, tr(`vocab.mode.${m}`)]);
 
   const header = (
     <TakeHeader
-      exit={{ label: roadNode ? tr("road.exit") : tr("vocab.s.exit"), href: roadNode ? ROAD_HREF : "/ielts/vocab", onClick: () => answered > 0 && !finished && toast(tr("vocab.s.savedProgress")) }}
+      exit={{
+        label: roadNode ? tr("road.exit") : tr("vocab.s.exit"),
+        href: roadNode ? ROAD_HREF : "/ielts/vocab",
+        onClick: () => answered > 0 && !finished && toast(tr("vocab.s.savedProgress")),
+      }}
       below={
-        <div
-          className="h-1 bg-muted"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={Math.min(done, total)}
-        >
-          <div className="h-full bg-primary transition-[width] duration-300" style={{ width: total ? `${Math.min(100, (done / total) * 100)}%` : "0%" }} />
+        <div className="h-1 bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(done, total)}>
+          <div
+            className="h-full bg-primary transition-[width] duration-300"
+            style={{ width: total ? `${Math.min(100, (done / total) * 100)}%` : "0%" }}
+          />
         </div>
       }
     >
-      <Picker className="hidden w-40 sm:inline-flex" align="left" label={tr("vocab.set.mode")} value={mode} options={modeOptions} onChange={changeMode} />
-      <button type="button" onClick={() => setModeOpen(true)} aria-label={tr("vocab.set.mode")} className="flex h-11 items-center gap-1 rounded-xl border bg-card px-3 text-sm font-semibold sm:hidden">
+      <Picker
+        className="hidden w-40 sm:inline-flex"
+        align="left"
+        label={tr("vocab.set.mode")}
+        value={mode}
+        options={modeOptions}
+        onChange={changeMode}
+      />
+      <button
+        type="button"
+        onClick={() => setModeOpen(true)}
+        aria-label={tr("vocab.set.mode")}
+        className="flex h-11 items-center gap-1 rounded-xl border bg-card px-3 text-sm font-semibold sm:hidden"
+      >
         {tr(`vocab.mode.${mode}`)}
         <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
       </button>
@@ -228,14 +256,27 @@ export function Session({
       <main className={TAKE_STAGE}>
         <div className={TAKE_COLUMN}>{children}</div>
       </main>
-      <PickerDialog open={modeOpen} onOpenChange={setModeOpen} title={tr("vocab.set.mode")} closeLabel={tr("vocab.close")} options={modeOptions} value={mode} onChange={changeMode} />
+      <PickerDialog
+        open={modeOpen}
+        onOpenChange={setModeOpen}
+        title={tr("vocab.set.mode")}
+        closeLabel={tr("vocab.close")}
+        options={modeOptions}
+        value={mode}
+        onChange={changeMode}
+      />
     </div>
   );
 
   if (!steps.length) {
     return frame(
       <EmptyCard text={tr("vocab.s.empty")}>
-        <Link href={roadNode ? ROAD_HREF : "/ielts/vocab"} className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{roadNode ? tr("road.exit") : tr("vocab.s.home")}</Link>
+        <Link
+          href={roadNode ? ROAD_HREF : "/ielts/vocab"}
+          className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground"
+        >
+          {roadNode ? tr("road.exit") : tr("vocab.s.home")}
+        </Link>
       </EmptyCard>,
     );
   }
@@ -245,7 +286,11 @@ export function Session({
     const reviewed = new Set(steps.filter((s) => !s.isNew).map((s) => s.userWordId)).size;
     const tries = [...firstTry.current.values()];
     const accuracy = tries.length ? Math.round((tries.filter(Boolean).length / tries.length) * 100) : 0;
-    const stats: [string | number, string][] = [[learned, "vocab.s.statNew"], [reviewed, "vocab.s.statReviewed"], [`${accuracy}%`, "vocab.s.statAccuracy"]];
+    const stats: [string | number, string][] = [
+      [learned, "vocab.s.statNew"],
+      [reviewed, "vocab.s.statReviewed"],
+      [`${accuracy}%`, "vocab.s.statAccuracy"],
+    ];
     return frame(
       <section className="flex flex-col gap-4 rounded-[20px] border bg-card px-4 py-7 text-center sm:px-6">
         <h2 className="text-[22px] font-bold">{tr("vocab.s.done")}</h2>
@@ -263,8 +308,19 @@ export function Session({
           <RoadFinish node={roadNode} locale={locale} title={tr("vocab.title")} className="border-t pt-4" />
         ) : (
           <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/ielts/vocab" className="inline-flex h-12 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted">{tr("vocab.s.home")}</Link>
-            <Link href="/ielts/vocab/review?kind=review" prefetch={false} className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground">{tr("vocab.s.redo")}</Link>
+            <Link
+              href="/ielts/vocab"
+              className="inline-flex h-12 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted"
+            >
+              {tr("vocab.s.home")}
+            </Link>
+            <Link
+              href="/ielts/vocab/review?kind=review"
+              prefetch={false}
+              className="inline-flex h-12 items-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground"
+            >
+              {tr("vocab.s.redo")}
+            </Link>
           </div>
         )}
       </section>,
@@ -273,9 +329,12 @@ export function Session({
 
   const w = step.word;
   const meta = [w.pos, w.ipaUs ? `/${w.ipaUs.replace(/^\/|\/$/g, "")}/` : null].filter(Boolean).join(" · ");
-  const label = step.exercise === "intro"
-    ? tr("vocab.ex.intro")
-    : [tr(`vocab.ex.${step.exercise}`), tr(`vocab.mode.${step.direction}`), retry ? tr("vocab.s.retry") : null].filter(Boolean).join(" · ");
+  const label =
+    step.exercise === "intro"
+      ? tr("vocab.ex.intro")
+      : [tr(`vocab.ex.${step.exercise}`), tr(`vocab.mode.${step.direction}`), retry ? tr("vocab.s.retry") : null]
+          .filter(Boolean)
+          .join(" · ");
   const big = "text-[26px] font-bold leading-[34px] break-words";
   const btn = "h-11 rounded-2xl px-4";
 
@@ -293,7 +352,10 @@ export function Session({
         {w.definitionEn && <p>{w.definitionEn}</p>}
         {w.exampleEn && <p className="italic text-muted-foreground">{w.exampleEn}</p>}
         <div className="flex justify-end">
-          <Button ref={nextRef} autoFocus size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}<KbdHint keys="Enter" /></Button>
+          <Button ref={nextRef} autoFocus size="form" className="rounded-2xl font-bold" onClick={next}>
+            {tr("vocab.s.next")}
+            <KbdHint keys="Enter" />
+          </Button>
         </div>
       </>
     );
@@ -314,7 +376,9 @@ export function Session({
         )}
         {!flipped ? (
           <div className="flex justify-end">
-            <Button size="form" className="rounded-2xl font-bold" onClick={() => setFlipped(true)}>{tr("vocab.s.flip")}</Button>
+            <Button size="form" className="rounded-2xl font-bold" onClick={() => setFlipped(true)}>
+              {tr("vocab.s.flip")}
+            </Button>
           </div>
         ) : (
           <>
@@ -336,7 +400,13 @@ export function Session({
             {!feedback && (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {RATINGS.map((r, i) => (
-                  <Button key={r} variant="card" disabled={pending} className={cn("h-auto min-h-14 flex-col gap-0 rounded-2xl py-2", r === "again" && "text-destructive")} onClick={() => answer(r, { correct: r !== "again" })}>
+                  <Button
+                    key={r}
+                    variant="card"
+                    disabled={pending}
+                    className={cn("h-auto min-h-14 flex-col gap-0 rounded-2xl py-2", r === "again" && "text-destructive")}
+                    onClick={() => answer(r, { correct: r !== "again" })}
+                  >
                     <b>{tr(`vocab.rate.${r}`)}</b>
                     <small className="text-xs text-muted-foreground">{i + 1}</small>
                   </Button>
@@ -353,7 +423,9 @@ export function Session({
       <>
         {recognition && w.hasEntry && w.exampleEn ? (
           <>
-            <p className="text-[19px] leading-8" data-testid="context-sentence"><KeywordText text={w.exampleEn} forms={[w.text, ...w.variants, ...(w.forms ?? [])]} /></p>
+            <p className="text-[19px] leading-8" data-testid="context-sentence">
+              <KeywordText text={w.exampleEn} forms={[w.text, ...w.variants, ...(w.forms ?? [])]} />
+            </p>
             <p className="text-sm text-muted-foreground">{fill(tr("vocab.s.pickMeaningOf"), { w: w.text })}</p>
           </>
         ) : recognition ? (
@@ -427,9 +499,20 @@ export function Session({
         />
         {!feedback && (
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="ghost" className={btn} disabled={hint >= w.text.length} onClick={() => setHint((h) => Math.min(w.text.length, h + 2))}>{tr("vocab.s.hint")}</Button>
-            <Button variant="ghost" className={btn} disabled={pending} onClick={() => answer("again", { correct: false })}>{tr("vocab.s.dunno")}</Button>
-            <Button className={cn(btn, "font-bold")} disabled={pending || !typed.trim()} onClick={checkTyping}>{tr("vocab.s.check")}</Button>
+            <Button
+              variant="ghost"
+              className={btn}
+              disabled={hint >= w.text.length}
+              onClick={() => setHint((h) => Math.min(w.text.length, h + 2))}
+            >
+              {tr("vocab.s.hint")}
+            </Button>
+            <Button variant="ghost" className={btn} disabled={pending} onClick={() => answer("again", { correct: false })}>
+              {tr("vocab.s.dunno")}
+            </Button>
+            <Button className={cn(btn, "font-bold")} disabled={pending || !typed.trim()} onClick={checkTyping}>
+              {tr("vocab.s.check")}
+            </Button>
           </div>
         )}
       </>
@@ -450,7 +533,9 @@ export function Session({
         />
         {!feedback && (
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="ghost" className={btn} disabled={pending} onClick={() => answer("again", { correct: false })}>{tr("vocab.s.skip")}</Button>
+            <Button variant="ghost" className={btn} disabled={pending} onClick={() => answer("again", { correct: false })}>
+              {tr("vocab.s.skip")}
+            </Button>
             <Button className={cn(btn, "font-bold")} disabled={pending} onClick={checkSentence}>
               <Sparkles className="size-3.5" aria-hidden />
               {tr("vocab.s.grade")}
@@ -470,11 +555,23 @@ export function Session({
           role="status"
           className={cn(
             "flex flex-col gap-1.5 rounded-2xl border px-4 py-3.5",
-            feedback.later ? "border-amber-500/50 bg-amber-500/10" : feedback.ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6",
+            feedback.later
+              ? "border-amber-500/50 bg-amber-500/10"
+              : feedback.ok
+                ? "border-success/40 bg-success/8"
+                : "border-destructive/40 bg-destructive/6",
           )}
         >
           <b className={feedback.later ? "text-warning" : feedback.ok ? "text-success" : "text-destructive"}>
-            {tr(feedback.later ? "vocab.s.gradeLater" : feedback.ok ? (feedback.hint ? "vocab.s.correctHint" : "vocab.s.correct") : "vocab.s.wrong")}
+            {tr(
+              feedback.later
+                ? "vocab.s.gradeLater"
+                : feedback.ok
+                  ? feedback.hint
+                    ? "vocab.s.correctHint"
+                    : "vocab.s.correct"
+                  : "vocab.s.wrong",
+            )}
           </b>
           {feedback.msg && <p className="text-sm">{feedback.msg}</p>}
           {!feedback.ok && (
@@ -494,7 +591,10 @@ export function Session({
             </p>
           )}
           <div className="flex justify-end">
-            <Button ref={nextRef} size="form" className="rounded-2xl font-bold" onClick={next}>{tr("vocab.s.next")}<KbdHint keys="Enter" /></Button>
+            <Button ref={nextRef} size="form" className="rounded-2xl font-bold" onClick={next}>
+              {tr("vocab.s.next")}
+              <KbdHint keys="Enter" />
+            </Button>
           </div>
         </div>
       )}

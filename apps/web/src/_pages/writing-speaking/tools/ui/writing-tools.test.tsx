@@ -25,7 +25,10 @@ describe("WritingTools", () => {
       result: {
         bands: { task: 6, coherence: 6.5, lexical: 6, grammar: 6, overall: 6.5 },
         criteria_comments: { task: "a", coherence: "b", lexical: "c", grammar: "d" },
-        strengths: ["x"], improvement: [{ title: "Linking", detail: "use more linkers", priority: true }], issues: [], wordCount: 130,
+        strengths: ["x"],
+        improvement: [{ title: "Linking", detail: "use more linkers", priority: true }],
+        issues: [],
+        wordCount: 130,
       },
     });
     render(<WritingTools locale="en" initialTab="grade" />);
@@ -45,7 +48,14 @@ describe("WritingTools", () => {
   });
 
   it("sample needs a prompt of 10 characters, then shows the essay and word count", async () => {
-    actions.sampleAction.mockResolvedValue({ status: "done", result: { text: "Sample essay text", wordCount: 3, analysis: { structure: [{ quote: "Sample", note: "Clear opening" }], vocab: [], grammar: [], cohesion: [] } } });
+    actions.sampleAction.mockResolvedValue({
+      status: "done",
+      result: {
+        text: "Sample essay text",
+        wordCount: 3,
+        analysis: { structure: [{ quote: "Sample", note: "Clear opening" }], vocab: [], grammar: [], cohesion: [] },
+      },
+    });
     render(<WritingTools locale="en" initialTab="sample" />);
     const write = screen.getByRole("button", { name: "Write a sample" }) as HTMLButtonElement;
     expect(write.disabled).toBe(true);

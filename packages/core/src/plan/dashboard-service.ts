@@ -57,5 +57,11 @@ export async function readResume({ db }: UserContext): Promise<ResumeCard | null
   const row = data?.[0];
   if (!row) return null;
   const { data: test } = await contentDb().from("tests").select("title").eq("id", row.test_ref!).maybeSingle();
-  return { attemptId: row.id, testId: row.test_ref!, skill: row.skill as ResumeCard["skill"], parts: row.parts ?? [], title: (test?.title as string | undefined) ?? null };
+  return {
+    attemptId: row.id,
+    testId: row.test_ref!,
+    skill: row.skill as ResumeCard["skill"],
+    parts: row.parts ?? [],
+    title: (test?.title as string | undefined) ?? null,
+  };
 }

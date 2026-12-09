@@ -4,9 +4,13 @@ import { examSummaryInput, gradeExamAnswerNow, readProfile, startSpeakingExam, s
 import type { Env } from "../auth";
 import { readJson } from "../request";
 
-
 const answerBody = z.object({
-  part: z.coerce.number().int().min(1).max(3).transform((p) => p as 1 | 2 | 3),
+  part: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(3)
+    .transform((p) => p as 1 | 2 | 3),
   question: z.string().trim().min(1).max(500),
   transcript: z.string().trim().max(5000),
   durationMs: z.coerce.number().int().min(0).max(300_000).default(0),
@@ -14,7 +18,10 @@ const answerBody = z.object({
 
 export function mountExaminer(app: Hono<Env>) {
   app.get("/ielts/speaking/exam/start", async (c) => {
-    const mode = z.enum(["full", "quick"]).default("full").parse(c.req.query("mode") ?? undefined);
+    const mode = z
+      .enum(["full", "quick"])
+      .default("full")
+      .parse(c.req.query("mode") ?? undefined);
     const testId = c.req.query("testId") || undefined;
     return c.json(await startSpeakingExam({ mode, testId }));
   });
@@ -27,6 +34,6 @@ export function mountExaminer(app: Hono<Env>) {
   });
 
   app.post("/ielts/speaking/exam/finish", async (c) => {
-    return c.json(summarizeExam(examSummaryInput.parse((await readJson(c.req) as { answers?: unknown })?.answers)));
+    return c.json(summarizeExam(examSummaryInput.parse(((await readJson(c.req)) as { answers?: unknown })?.answers)));
   });
 }

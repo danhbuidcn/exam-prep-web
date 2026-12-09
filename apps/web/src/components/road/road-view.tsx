@@ -5,7 +5,22 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flame, List, Lock, Minus, Repeat, Star, Target, Trophy, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Flame,
+  List,
+  Lock,
+  Minus,
+  Repeat,
+  Star,
+  Target,
+  Trophy,
+  X,
+} from "lucide-react";
 import type { RetryFocus, RoadStep, RoadView, StepRef } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -15,7 +30,16 @@ import { focusList, revealOnOpen, stepName, TIER_CLASS, tierName, unitFocus, typ
 import { ROAD_JUST_KEY, ROAD_MILESTONE_KEY } from "./road-node";
 import { Ring, StepBody } from "./road-parts";
 
-export type RoadJust = { step: StepRef; stepComplete: boolean; opened: StepRef | null; firstToday: boolean; streak: number; stepDone: number; stepTotal: number; itemTitle: string };
+export type RoadJust = {
+  step: StepRef;
+  stepComplete: boolean;
+  opened: StepRef | null;
+  firstToday: boolean;
+  streak: number;
+  stepDone: number;
+  stepTotal: number;
+  itemTitle: string;
+};
 export type RoadMilestoneJust = { m: number; passed: boolean; focus: RetryFocus; nextUnit: number | null };
 
 const ZIG = [0, 44, 72, 44, 0, -44, -72, -44];
@@ -26,7 +50,11 @@ const subscribeWide = (cb: () => void) => {
   return () => query.removeEventListener("change", cb);
 };
 function useWide() {
-  return useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 1024px)").matches, () => false);
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => false,
+  );
 }
 
 function readOnce<T>(key: string): T | null {
@@ -60,7 +88,10 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
   }, [road]);
 
   const { header } = road;
-  const position = Math.max(0, road.units.findIndex((u) => u.key === unitKey));
+  const position = Math.max(
+    0,
+    road.units.findIndex((u) => u.key === unitKey),
+  );
   const unitInfo = road.units[position];
   const unit = unitInfo.index;
   const steps = cache[unitInfo.key] ?? null;
@@ -80,20 +111,30 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     if (graded) {
       setMilestoneJust(graded);
       const band = road.milestones[graded.m - 1]?.band.toFixed(1) ?? "";
-      if (graded.passed) toast(fill(t(locale, "road.msPassCard"), { m: graded.m, b: band }), { description: milestonePassBody(locale, graded) });
-      else toast(t(locale, "road.msFailCard"), { description: fill(t(locale, "road.msFailBody"), { list: focusList(locale, graded.focus), m: graded.m }) });
+      if (graded.passed)
+        toast(fill(t(locale, "road.msPassCard"), { m: graded.m, b: band }), { description: milestonePassBody(locale, graded) });
+      else
+        toast(t(locale, "road.msFailCard"), {
+          description: fill(t(locale, "road.msFailBody"), { list: focusList(locale, graded.focus), m: graded.m }),
+        });
     }
     const info = readOnce<RoadJust>(ROAD_JUST_KEY);
     if (!info) return;
     setJust(info);
     const name = stepName(locale, info.step);
     if (info.stepComplete) {
-      const opened = info.opened ? fill(t(locale, "road.toastOpened"), { step: stepName(locale, info.opened) }) : t(locale, "road.toastUnitDone");
+      const opened = info.opened
+        ? fill(t(locale, "road.toastOpened"), { step: stepName(locale, info.opened) })
+        : t(locale, "road.toastUnitDone");
       toast(fill(t(locale, "road.toastStepDone"), { step: name }), { description: opened });
     } else if (info.firstToday) {
-      toast(t(locale, "road.toastGoal"), { description: fill(t(locale, "road.toastGoalBody"), { n: info.streak, k: info.stepTotal - info.stepDone, step: name }) });
+      toast(t(locale, "road.toastGoal"), {
+        description: fill(t(locale, "road.toastGoalBody"), { n: info.streak, k: info.stepTotal - info.stepDone, step: name }),
+      });
     } else {
-      toast(fill(t(locale, "road.toastItem"), { item: info.itemTitle }), { description: fill(t(locale, "road.toastItemBody"), { step: name, x: info.stepDone, y: info.stepTotal }) });
+      toast(fill(t(locale, "road.toastItem"), { item: info.itemTitle }), {
+        description: fill(t(locale, "road.toastItemBody"), { step: name, x: info.stepDone, y: info.stepTotal }),
+      });
     }
     setTimeout(() => setJust(null), 2600);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -101,7 +142,8 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
 
   useEffect(() => {
     if (scrolled.current) return;
-    const target = rootRef.current?.querySelector<HTMLElement>(".road-un.lit") ?? rootRef.current?.querySelector<HTMLElement>(".road-un.just");
+    const target =
+      rootRef.current?.querySelector<HTMLElement>(".road-un.lit") ?? rootRef.current?.querySelector<HTMLElement>(".road-un.just");
     if (!target) return;
     scrolled.current = true;
     revealOnOpen(target);
@@ -159,7 +201,9 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
       setShaken(step.no);
       setTimeout(() => setShaken(null), 450);
       const waiting = current ?? step;
-      toast(fill(t(locale, "road.lockedToast"), { step: stepName(locale, waiting) }), { description: current ? fill(t(locale, "road.lockedLeft"), { n: current.total - current.done }) : undefined });
+      toast(fill(t(locale, "road.lockedToast"), { step: stepName(locale, waiting) }), {
+        description: current ? fill(t(locale, "road.lockedLeft"), { n: current.total - current.done }) : undefined,
+      });
       return;
     }
     setSelected(step.no);
@@ -178,7 +222,17 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     const last = step.type === "check";
     const review = step.type === "review";
     const vis = step.state === "current" ? "lit" : step.state;
-    const Icon = step.redo ? Repeat : trophy || last ? Trophy : review ? Repeat : step.state === "done" ? Check : step.state === "locked" ? Lock : Star;
+    const Icon = step.redo
+      ? Repeat
+      : trophy || last
+        ? Trophy
+        : review
+          ? Repeat
+          : step.state === "done"
+            ? Check
+            : step.state === "locked"
+              ? Lock
+              : Star;
     const isJust = just?.step.no === step.no;
     const arrive = just?.stepComplete && just.opened?.no === step.no;
     if (trophy) {
@@ -194,7 +248,11 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
       y += 46;
     }
     const stateText =
-      step.state === "done" ? t(locale, "road.aria.done") : step.state === "current" ? fill(t(locale, "road.aria.current"), { x: step.done, y: step.total }) : t(locale, "road.aria.locked");
+      step.state === "done"
+        ? t(locale, "road.aria.done")
+        : step.state === "current"
+          ? fill(t(locale, "road.aria.current"), { x: step.done, y: step.total })
+          : t(locale, "road.aria.locked");
     if (lit) y += 76;
     nodes.push(
       <button
@@ -203,9 +261,25 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
         data-step={step.no}
         data-testid={`step-${step.no}`}
         data-state={step.state}
-        className={cn("road-un", `st-${vis}`, lit && "lit", last && "trophy", trophy && "msn", step.redo && "retry", review && "review", selNo === step.no && "sel", isJust && "just", arrive && "arrive", shaken === step.no && "shake")}
+        className={cn(
+          "road-un",
+          `st-${vis}`,
+          lit && "lit",
+          last && "trophy",
+          trophy && "msn",
+          step.redo && "retry",
+          review && "review",
+          selNo === step.no && "sel",
+          isJust && "just",
+          arrive && "arrive",
+          shaken === step.no && "shake",
+        )}
         style={{ top: y, left: `calc(50% + ${x}px)` }}
-        aria-label={fill(t(locale, "road.aria.step"), { name: stepName(locale, step), n: step.total, state: step.redo ? t(locale, "road.redoCap") : stateText })}
+        aria-label={fill(t(locale, "road.aria.step"), {
+          name: stepName(locale, step),
+          n: step.total,
+          state: step.redo ? t(locale, "road.redoCap") : stateText,
+        })}
         aria-pressed={step.state === "locked" ? undefined : selNo === step.no}
         onClick={() => onStep(step)}
       >
@@ -227,7 +301,14 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
     if (!wide && selStep?.no === step.no) {
       popY = y + (trophy ? 150 : lit ? 112 : 96);
       popNode = (
-        <div className="upop" style={{ top: popY }} role="dialog" aria-labelledby="rsh-t" tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })}>
+        <div
+          className="upop"
+          style={{ top: popY }}
+          role="dialog"
+          aria-labelledby="rsh-t"
+          tabIndex={-1}
+          ref={(el) => el?.focus({ preventScroll: true })}
+        >
           <span className="upop-ar" style={{ left: `calc(50% + ${x}px)` }} />
           <StepBody
             step={step}
@@ -279,8 +360,19 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
             {header.target.toFixed(1)}
           </span>
           <span className="rms">
-            <span className="rms-t">{header.retrying ? fill(t(locale, "road.milestoneRetrying"), { m }) : fill(t(locale, "road.milestoneLine"), { m, u: currentUnit, n: msUnit })}</span>
-            <span className="rbar" role="progressbar" aria-valuenow={msPct} aria-valuemin={0} aria-valuemax={100} aria-label={fill(t(locale, "road.milestoneBar"), { m })}>
+            <span className="rms-t">
+              {header.retrying
+                ? fill(t(locale, "road.milestoneRetrying"), { m })
+                : fill(t(locale, "road.milestoneLine"), { m, u: currentUnit, n: msUnit })}
+            </span>
+            <span
+              className="rbar"
+              role="progressbar"
+              aria-valuenow={msPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={fill(t(locale, "road.milestoneBar"), { m })}
+            >
               <i style={{ width: `${Math.max(msPct, 3)}%` }} />
             </span>
           </span>
@@ -305,10 +397,20 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
         <div className="rcol">
           {milestoneJust && (
             <section className={cn("rmsb", milestoneJust.passed ? "ok" : "rev")} role="status" data-testid="milestone-card">
-              <span className="rmsb-ic">{milestoneJust.passed ? <Trophy className="size-6" aria-hidden /> : <Repeat className="size-6" aria-hidden />}</span>
+              <span className="rmsb-ic">
+                {milestoneJust.passed ? <Trophy className="size-6" aria-hidden /> : <Repeat className="size-6" aria-hidden />}
+              </span>
               <div className="rmsb-t">
-                <b>{milestoneJust.passed ? fill(t(locale, "road.msPassCard"), { m: milestoneJust.m, b: road.milestones[milestoneJust.m - 1].band.toFixed(1) }) : t(locale, "road.msFailCard")}</b>
-                <small>{milestoneJust.passed ? milestonePassBody(locale, milestoneJust) : fill(t(locale, "road.msFailBody"), { list: focusList(locale, milestoneJust.focus), m: milestoneJust.m })}</small>
+                <b>
+                  {milestoneJust.passed
+                    ? fill(t(locale, "road.msPassCard"), { m: milestoneJust.m, b: road.milestones[milestoneJust.m - 1].band.toFixed(1) })
+                    : t(locale, "road.msFailCard")}
+                </b>
+                <small>
+                  {milestoneJust.passed
+                    ? milestonePassBody(locale, milestoneJust)
+                    : fill(t(locale, "road.msFailBody"), { list: focusList(locale, milestoneJust.focus), m: milestoneJust.m })}
+                </small>
               </div>
               <button type="button" className="ibtn" onClick={() => setMilestoneJust(null)} aria-label={t(locale, "road.close")}>
                 <X className="size-[18px]" aria-hidden />
@@ -317,11 +419,24 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
           )}
           <div className="ubw">
             <div className={cn("ubn", tierCls, unitState === "future" && "fut")}>
-              <button type="button" className="ubn-a" onClick={() => goUnit(position - 1)} aria-label={t(locale, "road.unitPrev")} disabled={position <= 0}>
+              <button
+                type="button"
+                className="ubn-a"
+                onClick={() => goUnit(position - 1)}
+                aria-label={t(locale, "road.unitPrev")}
+                disabled={position <= 0}
+              >
                 <ChevronLeft className="size-5" aria-hidden />
               </button>
               <button type="button" className="ubn-m" onClick={() => setPicker((p) => !p)} aria-expanded={picker} data-testid="unit-banner">
-                <small>{retry ? fill(t(locale, "road.retryTag"), { m: retry.m }) : fill(t(locale, "road.unitTag"), { n: unit, tier: unitInfo.questionType ? unitFocus(locale, unitInfo) : tierName(locale, tier) })}</small>
+                <small>
+                  {retry
+                    ? fill(t(locale, "road.retryTag"), { m: retry.m })
+                    : fill(t(locale, "road.unitTag"), {
+                        n: unit,
+                        tier: unitInfo.questionType ? unitFocus(locale, unitInfo) : tierName(locale, tier),
+                      })}
+                </small>
                 <b>{retry ? t(locale, "road.retryTitle") : t(locale, `road.topic.${topic}`)}</b>
                 <span>
                   {retry && `${fill(t(locale, "road.retryMissing"), { list: focusList(locale, retry.focus) })} · `}
@@ -332,7 +447,13 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
                   {picker ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
                 </span>
               </button>
-              <button type="button" className="ubn-a" onClick={() => goUnit(position + 1)} aria-label={t(locale, "road.unitNext")} disabled={position >= road.units.length - 1}>
+              <button
+                type="button"
+                className="ubn-a"
+                onClick={() => goUnit(position + 1)}
+                aria-label={t(locale, "road.unitNext")}
+                disabled={position >= road.units.length - 1}
+              >
                 <ChevronRight className="size-5" aria-hidden />
               </button>
             </div>
@@ -340,7 +461,11 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
           </div>
 
           {steps ? (
-            <div className={cn("umap", tierCls, popNode ? "has-pop" : "")} style={{ height: Math.max(y + 10, popY + (popNode ? 460 : 0)) }} data-testid="road-map">
+            <div
+              className={cn("umap", tierCls, popNode ? "has-pop" : "")}
+              style={{ height: Math.max(y + 10, popY + (popNode ? 460 : 0)) }}
+              data-testid="road-map"
+            >
               {nodes}
               {popNode && (
                 <>
@@ -419,7 +544,9 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
               </span>
               <div>
                 <b>{fill(t(locale, "road.streakDays"), { n: header.streak })}</b>
-                <small className={met ? "ok" : ""}>{met ? fill(t(locale, "road.todayMetItems"), { n: header.todayDone }) : t(locale, "road.todayAny")}</small>
+                <small className={met ? "ok" : ""}>
+                  {met ? fill(t(locale, "road.todayMetItems"), { n: header.todayDone }) : t(locale, "road.todayAny")}
+                </small>
               </div>
             </div>
             <ol className="rday-w">
@@ -427,7 +554,15 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
                 const now = i === 6;
                 return (
                   <li key={i} className={cn(on && "on", now && "now")}>
-                    <span>{on ? <Flame className="size-3.5" aria-hidden /> : now ? <Target className="size-3.5" aria-hidden /> : <Minus className="size-3.5" aria-hidden />}</span>
+                    <span>
+                      {on ? (
+                        <Flame className="size-3.5" aria-hidden />
+                      ) : now ? (
+                        <Target className="size-3.5" aria-hidden />
+                      ) : (
+                        <Minus className="size-3.5" aria-hidden />
+                      )}
+                    </span>
                     <small>{now ? t(locale, "road.todayShort") : t(locale, `weekday.${(header.weekday + i + 1) % 7}`)}</small>
                   </li>
                 );
@@ -475,7 +610,17 @@ export function RoadMap({ road, locale }: { road: RoadView; locale: Locale }) {
   );
 }
 
-function UnitPicker({ road, unitKey, locale, onPick }: { road: RoadView; unitKey: string; locale: Locale; onPick: (position: number) => void }) {
+function UnitPicker({
+  road,
+  unitKey,
+  locale,
+  onPick,
+}: {
+  road: RoadView;
+  unitKey: string;
+  locale: Locale;
+  onPick: (position: number) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = ref.current;
@@ -497,9 +642,20 @@ function UnitPicker({ road, unitKey, locale, onPick }: { road: RoadView; unitKey
                 </li>
                 {rows.map(({ u, position }) => (
                   <li key={u.key}>
-                    <button type="button" className={cn("upk-i", `st-${u.state}`, u.retry && "rev", u.key === unitKey && "on")} onClick={() => onPick(position)} data-unit={u.key}>
+                    <button
+                      type="button"
+                      className={cn("upk-i", `st-${u.state}`, u.retry && "rev", u.key === unitKey && "on")}
+                      onClick={() => onPick(position)}
+                      data-unit={u.key}
+                    >
                       <span className={cn("upk-d", u.retry ? "u-v" : TIER_CLASS[u.tier as TierCode])}>
-                        {u.state === "past" ? <Check className="size-3.5" aria-hidden /> : u.state === "current" ? <Star className="size-3.5" aria-hidden /> : <Lock className="size-3.5" aria-hidden />}
+                        {u.state === "past" ? (
+                          <Check className="size-3.5" aria-hidden />
+                        ) : u.state === "current" ? (
+                          <Star className="size-3.5" aria-hidden />
+                        ) : (
+                          <Lock className="size-3.5" aria-hidden />
+                        )}
                       </span>
                       <span className="upk-t">
                         <b>{unitRowName(locale, u)}</b>
@@ -522,7 +678,9 @@ function UnitPicker({ road, unitKey, locale, onPick }: { road: RoadView; unitKey
 }
 
 function unitRowName(locale: Locale, unit: RoadView["units"][number]): string {
-  return unit.retry ? fill(t(locale, "road.retryTag"), { m: unit.retry.m }) : fill(t(locale, "road.unitRow"), { n: unit.index, topic: t(locale, `road.topic.${unit.topic}`) });
+  return unit.retry
+    ? fill(t(locale, "road.retryTag"), { m: unit.retry.m })
+    : fill(t(locale, "road.unitRow"), { n: unit.index, topic: t(locale, `road.topic.${unit.topic}`) });
 }
 
 function milestonePassBody(locale: Locale, graded: RoadMilestoneJust): string {

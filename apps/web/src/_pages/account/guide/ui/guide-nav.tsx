@@ -32,10 +32,16 @@ export function GuideNav({ locale }: { locale: Locale }) {
   );
   return (
     <>
-      <nav aria-label={t(locale, "guideToc")} className="sticky top-20 hidden max-h-[calc(100vh-6rem)] self-start overflow-y-auto lg:block">{list}</nav>
+      <nav aria-label={t(locale, "guideToc")} className="sticky top-20 hidden max-h-[calc(100vh-6rem)] self-start overflow-y-auto lg:block">
+        {list}
+      </nav>
       <details key={pathname} className="rounded-2xl border bg-card lg:hidden">
-        <summary className="cursor-pointer list-none px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">{t(locale, "guideToc")}</summary>
-        <nav aria-label={t(locale, "guideToc")} className="border-t p-2">{list}</nav>
+        <summary className="cursor-pointer list-none px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+          {t(locale, "guideToc")}
+        </summary>
+        <nav aria-label={t(locale, "guideToc")} className="border-t p-2">
+          {list}
+        </nav>
       </details>
     </>
   );

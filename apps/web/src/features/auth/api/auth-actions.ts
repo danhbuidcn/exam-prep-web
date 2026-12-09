@@ -18,7 +18,9 @@ async function origin(): Promise<string> {
 }
 
 export async function signIn(form: FormData): Promise<AuthResult> {
-  const { error } = await (await userDb()).auth.signInWithPassword({
+  const { error } = await (
+    await userDb()
+  ).auth.signInWithPassword({
     email: text(form, "email"),
     password: String(form.get("password") ?? ""),
   });
@@ -31,7 +33,9 @@ export async function signUp(form: FormData): Promise<AuthResult> {
   if (password.length < 8) return { error: "errPasswordShort" };
   if (form.get("terms") !== "on") return { error: "errTermsRequired" };
   const voice = form.get("voice") === "on";
-  const { data, error } = await (await userDb()).auth.signUp({
+  const { data, error } = await (
+    await userDb()
+  ).auth.signUp({
     email: text(form, "email"),
     password,
     options: { data: { consent_terms: true, consent_voice: voice, policy_version: POLICY_VERSION } },
@@ -43,7 +47,9 @@ export async function signUp(form: FormData): Promise<AuthResult> {
 
 export async function signInWithGoogle(form: FormData): Promise<AuthResult> {
   const next = encodeURIComponent(safeNext(text(form, "next")));
-  const { data, error } = await (await userDb()).auth.signInWithOAuth({
+  const { data, error } = await (
+    await userDb()
+  ).auth.signInWithOAuth({
     provider: "google",
     options: { redirectTo: `${await origin()}/auth/callback?next=${next}` },
   });
@@ -52,7 +58,9 @@ export async function signInWithGoogle(form: FormData): Promise<AuthResult> {
 }
 
 export async function requestPasswordReset(form: FormData): Promise<AuthResult> {
-  await (await userDb()).auth.resetPasswordForEmail(text(form, "email"), {
+  await (
+    await userDb()
+  ).auth.resetPasswordForEmail(text(form, "email"), {
     redirectTo: `${await origin()}/auth/callback?next=/account`,
   });
   return { info: "infoResetSent" };

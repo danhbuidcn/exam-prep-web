@@ -6,7 +6,13 @@ import type { UserContext } from "../platform/user-context";
 import { check as checkResult } from "../platform/database/check-result";
 
 export type GradeState = "grading" | "quota" | "nokey" | "failed" | "done";
-export type JobInfo = { id: string; status: "pending" | "running" | "done" | "failed"; result: unknown; last_error: string | null; next_run_at: string };
+export type JobInfo = {
+  id: string;
+  status: "pending" | "running" | "done" | "failed";
+  result: unknown;
+  last_error: string | null;
+  next_run_at: string;
+};
 
 export function check<T>(res: { data: unknown; error: unknown }): T {
   return checkResult<T>(res as { data: T | null; error: unknown });
@@ -38,7 +44,12 @@ export function failReason(lastError: string | null): string {
 }
 
 export async function requeueJob(jobId: string): Promise<void> {
-  check(await db().from("ai_jobs").update({ status: "pending", attempts: 0, last_error: null, next_run_at: new Date().toISOString(), started_at: null }).eq("id", jobId));
+  check(
+    await db()
+      .from("ai_jobs")
+      .update({ status: "pending", attempts: 0, last_error: null, next_run_at: new Date().toISOString(), started_at: null })
+      .eq("id", jobId),
+  );
 }
 
 export async function userLang(ctx: UserContext): Promise<"vi" | "en"> {
@@ -58,15 +69,34 @@ export async function countMistakes(
 ): Promise<void> {
   if (!types.length) return;
   const existing = check<{ id: string; type: string; count: number }[]>(
-    await db().from("writing_speaking_mistakes").select("id, type, count").eq("user_id", userId).eq("skill", skill).in("type", types.map((t) => t.type)),
+    await db()
+      .from("writing_speaking_mistakes")
+      .select("id, type, count")
+      .eq("user_id", userId)
+      .eq("skill", skill)
+      .in(
+        "type",
+        types.map((t) => t.type),
+      ),
   );
   const byType = new Map(existing.map((r) => [r.type, r]));
   const now = new Date().toISOString();
   for (const t of types) {
     const row = byType.get(t.type);
     const patch = { last_seen_at: now, last_quote: t.quote, last_fix: t.fix, feedback_id: feedbackId, criterion: t.criterion };
-    if (row) check(await db().from("writing_speaking_mistakes").update({ ...patch, count: row.count + 1 }).eq("id", row.id));
-    else check(await db().from("writing_speaking_mistakes").insert({ ...patch, user_id: userId, skill, type: t.type, count: 1 }));
+    if (row)
+      check(
+        await db()
+          .from("writing_speaking_mistakes")
+          .update({ ...patch, count: row.count + 1 })
+          .eq("id", row.id),
+      );
+    else
+      check(
+        await db()
+          .from("writing_speaking_mistakes")
+          .insert({ ...patch, user_id: userId, skill, type: t.type, count: 1 }),
+      );
   }
 }
 
@@ -81,7 +111,11 @@ export async function insertFeedbackOnce(row: {
   result: unknown;
   lang: string;
 }): Promise<string | null> {
-  const { data, error } = await db().from("feedback").insert(row as never).select("id").single();
+  const { data, error } = await db()
+    .from("feedback")
+    .insert(row as never)
+    .select("id")
+    .single();
   if (error) {
     if ((error as { code?: string }).code === "23505") return null;
     throw new Error(error.message);

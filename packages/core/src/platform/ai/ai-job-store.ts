@@ -17,8 +17,7 @@ export type JobRow = {
 
 export const STALE_RUNNING_MS = 5 * 60_000;
 
-export type NewJob = Pick<JobRow, "user_id" | "kind" | "input" | "input_hash"> &
-  Partial<Pick<JobRow, "status" | "result">>;
+export type NewJob = Pick<JobRow, "user_id" | "kind" | "input" | "input_hash"> & Partial<Pick<JobRow, "status" | "result">>;
 
 export interface JobStore {
   insertJob(job: NewJob): Promise<JobRow>;
@@ -159,8 +158,12 @@ export const supabaseStore: JobStore = {
   async getUserQuota(userId, day) {
     const start = new Date(`${day}T00:00:00+07:00`).toISOString();
     const [jobs, profile] = await Promise.all([
-      db().from("ai_jobs").select("id", { count: "exact", head: true })
-        .eq("user_id", userId).eq("status", "done").gte("finished_at", start),
+      db()
+        .from("ai_jobs")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .eq("status", "done")
+        .gte("finished_at", start),
       db().from("profiles").select("ai_daily_limit").eq("user_id", userId).maybeSingle(),
     ]);
     if (jobs.error) throw jobs.error;

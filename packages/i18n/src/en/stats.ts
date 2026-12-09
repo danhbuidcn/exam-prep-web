@@ -37,7 +37,8 @@ export const statsEn = {
     production: "Production",
     cards: "{n} cards",
     mastery: "Mastery",
-    masteryLead: "One task type at a time, at the band just above yours. 2 graded works at that band = mastered; all types mastered → up 0.5 band, until the target.",
+    masteryLead:
+      "One task type at a time, at the band just above yours. 2 graded works at that band = mastered; all types mastered → up 0.5 band, until the target.",
     masteryRound: "Round {n} · Band {a} → {b}",
     masteryReached: "Target reached",
     masteryNote: "Speaking Parts 1 & 3 come with every task, no ladder.",

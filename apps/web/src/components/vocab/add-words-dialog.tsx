@@ -16,7 +16,8 @@ type Mode = "one" | "list" | "file";
 const MAX_ROWS = 500;
 const MAX_BYTES = 1024 * 1024;
 
-const input = "h-12 w-full min-w-0 rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
+const input =
+  "h-12 w-full min-w-0 rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
 
 const countRows = (raw: string) => raw.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#")).length;
 
@@ -101,7 +102,9 @@ export function AddWordsDialog({
 
   const askAi = () =>
     run(async () => {
-      const res = await s3Action<{ status: string; result?: { meaningVi: string } }>("POST", "/ielts/vocab/lookup-ai", { text: word.trim() });
+      const res = await s3Action<{ status: string; result?: { meaningVi: string } }>("POST", "/ielts/vocab/lookup-ai", {
+        text: word.trim(),
+      });
       if (res.status === "done" && res.result?.meaningVi) {
         setMeaning(res.result.meaningVi);
         toast(tr("vocab.add.aiDone"));
@@ -112,7 +115,12 @@ export function AddWordsDialog({
     run(async () => {
       const text = word.trim();
       if (found) {
-        await s3Action("POST", "/ielts/vocab/words", { kind: "word", contentRef: found.word.id, source: "manual", context: context.trim() || null });
+        await s3Action("POST", "/ielts/vocab/words", {
+          kind: "word",
+          contentRef: found.word.id,
+          source: "manual",
+          context: context.trim() || null,
+        });
         for (const id of picked) await s3Action("POST", "/ielts/vocab/words", { kind: "collocation", contentRef: id, source: "manual" });
         toast.success(tr("vocab.saved"));
       } else {
@@ -129,7 +137,7 @@ export function AddWordsDialog({
       close();
     });
 
-  const raw = mode === "file" ? fileRaw?.raw ?? "" : list;
+  const raw = mode === "file" ? (fileRaw?.raw ?? "") : list;
   const format = mode === "file" ? "file" : "list";
 
   const check = () => {
@@ -166,32 +174,57 @@ export function AddWordsDialog({
       close();
     });
 
-  const previewBox = preview && (() => {
-    const group = (g: PreviewRow["group"]) => preview.filter((r) => r.group === g).map((r) => r.text);
-    const toSave = preview.filter((r) => r.group !== "saved").length;
-    return (
-      <>
-        <div className="mt-3 flex flex-col gap-2 rounded-2xl border p-3">
-          {([["library", "vocab.add.pvLibrary"], ["custom", "vocab.add.pvCustom"], ["saved", "vocab.add.pvSaved"]] as const).map(([g, key]) => {
-            const words = group(g);
-            return (
-              <div key={g}>
-                <b className="text-sm">{fill(tr(key), { n: words.length })}</b>
-                {words.length > 0 && <p className="break-words text-xs text-muted-foreground">{words.join(", ")}</p>}
-              </div>
-            );
-          })}
-        </div>
-        <DialogActions>
-          <Button size="form" className="font-bold" disabled={pending || toSave === 0} onClick={saveList}>{fill(tr("vocab.add.saveN"), { n: toSave })}</Button>
-        </DialogActions>
-      </>
-    );
-  })();
+  const previewBox =
+    preview &&
+    (() => {
+      const group = (g: PreviewRow["group"]) => preview.filter((r) => r.group === g).map((r) => r.text);
+      const toSave = preview.filter((r) => r.group !== "saved").length;
+      return (
+        <>
+          <div className="mt-3 flex flex-col gap-2 rounded-2xl border p-3">
+            {(
+              [
+                ["library", "vocab.add.pvLibrary"],
+                ["custom", "vocab.add.pvCustom"],
+                ["saved", "vocab.add.pvSaved"],
+              ] as const
+            ).map(([g, key]) => {
+              const words = group(g);
+              return (
+                <div key={g}>
+                  <b className="text-sm">{fill(tr(key), { n: words.length })}</b>
+                  {words.length > 0 && <p className="break-words text-xs text-muted-foreground">{words.join(", ")}</p>}
+                </div>
+              );
+            })}
+          </div>
+          <DialogActions>
+            <Button size="form" className="font-bold" disabled={pending || toSave === 0} onClick={saveList}>
+              {fill(tr("vocab.add.saveN"), { n: toSave })}
+            </Button>
+          </DialogActions>
+        </>
+      );
+    })();
 
   return (
-    <EditDialog open={open} onOpenChange={(o) => (o ? onOpenChange(true) : close())} title={tr("vocab.add.title")} closeLabel={tr("vocab.close")}>
-      <Segmented full label={tr("vocab.add.how")} value={mode} onChange={switchMode} options={[["one", tr("vocab.add.one")], ["list", tr("vocab.add.list")], ["file", tr("vocab.add.file")]]} />
+    <EditDialog
+      open={open}
+      onOpenChange={(o) => (o ? onOpenChange(true) : close())}
+      title={tr("vocab.add.title")}
+      closeLabel={tr("vocab.close")}
+    >
+      <Segmented
+        full
+        label={tr("vocab.add.how")}
+        value={mode}
+        onChange={switchMode}
+        options={[
+          ["one", tr("vocab.add.one")],
+          ["list", tr("vocab.add.list")],
+          ["file", tr("vocab.add.file")],
+        ]}
+      />
       <div className="mt-3 flex flex-col gap-3">
         {mode === "one" && (
           <>
@@ -200,16 +233,28 @@ export function AddWordsDialog({
                 className={input}
                 value={word}
                 maxLength={100}
-                onChange={(e) => { setWord(e.target.value); setFound(null); setMissing(false); }}
+                onChange={(e) => {
+                  setWord(e.target.value);
+                  setFound(null);
+                  setMissing(false);
+                }}
                 onKeyDown={(e) => e.key === "Enter" && lookup()}
                 placeholder={tr("vocab.add.word")}
                 aria-label={tr("vocab.add.word")}
               />
-              <Button size="form" className="font-bold" disabled={pending} onClick={lookup}>{tr("vocab.add.lookup")}</Button>
+              <Button size="form" className="font-bold" disabled={pending} onClick={lookup}>
+                {tr("vocab.add.lookup")}
+              </Button>
             </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-sm font-medium">{tr("vocab.add.where")}</span>
-              <input className={input} value={context} maxLength={500} onChange={(e) => setContext(e.target.value)} aria-label={tr("vocab.add.where")} />
+              <input
+                className={input}
+                value={context}
+                maxLength={500}
+                onChange={(e) => setContext(e.target.value)}
+                aria-label={tr("vocab.add.where")}
+              />
             </label>
             <p className="text-xs text-muted-foreground">{tr("vocab.add.tip")}</p>
             {found && (
@@ -238,7 +283,9 @@ export function AddWordsDialog({
                   )}
                 </div>
                 <DialogActions>
-                  <Button size="form" className="font-bold" disabled={pending} onClick={saveOne}>{tr("vocab.add.save")}</Button>
+                  <Button size="form" className="font-bold" disabled={pending} onClick={saveOne}>
+                    {tr("vocab.add.save")}
+                  </Button>
                 </DialogActions>
               </>
             )}
@@ -246,7 +293,14 @@ export function AddWordsDialog({
               <>
                 <div className="flex flex-col gap-2 rounded-2xl border p-3">
                   <p className="text-sm">{tr("vocab.add.notFound")}</p>
-                  <input className={input} value={meaning} maxLength={200} onChange={(e) => setMeaning(e.target.value)} placeholder={tr("vocab.meaningVi")} aria-label={tr("vocab.meaningVi")} />
+                  <input
+                    className={input}
+                    value={meaning}
+                    maxLength={200}
+                    onChange={(e) => setMeaning(e.target.value)}
+                    placeholder={tr("vocab.meaningVi")}
+                    aria-label={tr("vocab.meaningVi")}
+                  />
                   {aiAvailable ? (
                     <Button variant="card" className="h-10 self-start rounded-xl px-3 max-md:h-11" disabled={pending} onClick={askAi}>
                       <Sparkles className="size-3.5" aria-hidden />
@@ -258,7 +312,9 @@ export function AddWordsDialog({
                   <p className="text-xs text-muted-foreground">{tr("vocab.add.emptyHint")}</p>
                 </div>
                 <DialogActions>
-                  <Button size="form" className="font-bold" disabled={pending} onClick={saveOne}>{tr("vocab.add.save")}</Button>
+                  <Button size="form" className="font-bold" disabled={pending} onClick={saveOne}>
+                    {tr("vocab.add.save")}
+                  </Button>
                 </DialogActions>
               </>
             )}
@@ -270,14 +326,23 @@ export function AddWordsDialog({
             <textarea
               className="min-h-36 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
               value={list}
-              onChange={(e) => { setList(e.target.value); setPreview(null); }}
+              onChange={(e) => {
+                setList(e.target.value);
+                setPreview(null);
+              }}
               placeholder={tr("vocab.add.listPlaceholder")}
               aria-label={tr("vocab.add.listLabel")}
             />
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
             {!preview && (
               <DialogActions>
-                <Button size="form" className="font-bold" disabled={pending || !list.trim()} onClick={check}>{tr("vocab.add.check")}</Button>
+                <Button size="form" className="font-bold" disabled={pending || !list.trim()} onClick={check}>
+                  {tr("vocab.add.check")}
+                </Button>
               </DialogActions>
             )}
             {previewBox}
@@ -290,9 +355,18 @@ export function AddWordsDialog({
             <label className="inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-medium hover:bg-muted focus-within:ring-3 focus-within:ring-ring/50">
               <FileText className="size-4" aria-hidden />
               {fileRaw?.name ?? tr("vocab.add.choose")}
-              <input type="file" accept=".txt,.csv,text/plain,text/csv" className="sr-only" onChange={(e) => pickFile(e.target.files?.[0])} />
+              <input
+                type="file"
+                accept=".txt,.csv,text/plain,text/csv"
+                className="sr-only"
+                onChange={(e) => pickFile(e.target.files?.[0])}
+              />
             </label>
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
             {previewBox}
           </>
         )}

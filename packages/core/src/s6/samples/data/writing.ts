@@ -17,22 +17,22 @@ export const remoteWork: WritingSample = {
   analysis: [
     {
       criterion: "task",
-      vi: "Nêu rõ quan điểm ngay ở mở bài (\"largely agree\") và giữ nguyên đến kết bài. Mỗi đoạn thân bài chỉ có một ý chính, có giải thích và ví dụ cụ thể. Đoạn 4 thừa nhận mặt hạn chế rồi trả lời luôn, nên quan điểm vẫn nhất quán.",
+      vi: 'Nêu rõ quan điểm ngay ở mở bài ("largely agree") và giữ nguyên đến kết bài. Mỗi đoạn thân bài chỉ có một ý chính, có giải thích và ví dụ cụ thể. Đoạn 4 thừa nhận mặt hạn chế rồi trả lời luôn, nên quan điểm vẫn nhất quán.',
       quote: "I largely agree that it benefits both workers and their employers, although the arrangement is not without drawbacks.",
     },
     {
       criterion: "coherence",
-      vi: "Câu đầu mỗi đoạn là câu chủ đề, đọc riêng các câu này đã ra dàn ý. Từ nối chọn theo quan hệ ý (This, in turn · Moreover · Nevertheless · Yet), không dùng \"Firstly, Secondly\" máy móc.",
+      vi: 'Câu đầu mỗi đoạn là câu chủ đề, đọc riêng các câu này đã ra dàn ý. Từ nối chọn theo quan hệ ý (This, in turn · Moreover · Nevertheless · Yet), không dùng "Firstly, Secondly" máy móc.',
       quote: "Employers benefit in less visible but equally important ways.",
     },
     {
       criterion: "lexical",
-      vi: "Dùng cụm kết hợp tự nhiên của người bản xứ (talent pool, burnout, stretch further) và ít lặp từ: cùng một ý \"lợi ích\" được diễn đạt bằng gain, benefit, advantage.",
+      vi: 'Dùng cụm kết hợp tự nhiên của người bản xứ (talent pool, burnout, stretch further) và ít lặp từ: cùng một ý "lợi ích" được diễn đạt bằng gain, benefit, advantage.',
       quote: "their salaries stretch considerably further",
     },
     {
       criterion: "grammar",
-      vi: "Trộn nhiều cấu trúc phức mà vẫn đúng: cụm giới từ mở đầu câu, mệnh đề quan hệ, \"rather than\" + V-ing, \"provided that\". Câu dài xen câu ngắn nên dễ đọc.",
+      vi: 'Trộn nhiều cấu trúc phức mà vẫn đúng: cụm giới từ mở đầu câu, mệnh đề quan hệ, "rather than" + V-ing, "provided that". Câu dài xen câu ngắn nên dễ đọc.',
       quote: "Without the need to house every worker in one building, companies can cut spending on office space",
     },
   ],
@@ -45,8 +45,14 @@ export const remoteWork: WritingSample = {
     { en: "provided that", vi: "với điều kiện là", example: "It works well, provided that staff stay in touch." },
   ],
   faq: [
-    { q: "Có nên học thuộc bài mẫu không?", a: "Không. Hãy học cách tổ chức ý và cách dùng từ, rồi viết bằng ý của riêng bạn. Giám khảo nhận ra bài học thuộc và có thể trừ điểm." },
-    { q: "Bài mẫu này có đạt đúng band 9 không?", a: "Đây là bài viết để học, không phải điểm chính xác. Giám khảo thật còn xét ý tưởng và độ phù hợp với đề." },
+    {
+      q: "Có nên học thuộc bài mẫu không?",
+      a: "Không. Hãy học cách tổ chức ý và cách dùng từ, rồi viết bằng ý của riêng bạn. Giám khảo nhận ra bài học thuộc và có thể trừ điểm.",
+    },
+    {
+      q: "Bài mẫu này có đạt đúng band 9 không?",
+      a: "Đây là bài viết để học, không phải điểm chính xác. Giám khảo thật còn xét ý tưởng và độ phù hợp với đề.",
+    },
     { q: "Task 2 cần viết bao nhiêu từ?", a: "Tối thiểu 250 từ. Bài mẫu dài khoảng 270 từ: đủ để triển khai ý mà không bị lan man." },
     { q: "Nên đọc bài mẫu lúc nào?", a: "Sau khi tự viết và nhận chấm, để so sánh cách bạn triển khai ý với bài mẫu." },
   ],
@@ -91,7 +97,7 @@ export const exerciseByAge: WritingSample = {
     },
     {
       criterion: "lexical",
-      vi: "Động từ chỉ xu hướng đa dạng (rise, grow, climb, narrow) và dùng \"percentage points\" đúng chỗ để phân biệt với phần trăm. Có diễn đạt \"sharpest relative growth\" để so sánh mức tăng tương đối.",
+      vi: 'Động từ chỉ xu hướng đa dạng (rise, grow, climb, narrow) và dùng "percentage points" đúng chỗ để phân biệt với phần trăm. Có diễn đạt "sharpest relative growth" để so sánh mức tăng tương đối.',
       quote: "the youngest group had risen by 14 percentage points to 52%",
     },
     {
@@ -110,8 +116,14 @@ export const exerciseByAge: WritingSample = {
   ],
   faq: [
     { q: "Task 1 cần viết bao nhiêu từ?", a: "Tối thiểu 150 từ. Bài mẫu khoảng 190 từ vì có nhiều nhóm số liệu cần so sánh." },
-    { q: "Đoạn tổng quan (overview) quan trọng thế nào?", a: "Rất quan trọng: thiếu overview thì điểm Task Achievement bị giới hạn. Overview nêu xu hướng chung và điểm nổi bật, không có số liệu chi tiết." },
-    { q: "Có cần nêu mọi con số không?", a: "Không. Chọn số liệu tiêu biểu (cao nhất, thấp nhất, thay đổi lớn) và gom nhóm các số liệu giống nhau." },
+    {
+      q: "Đoạn tổng quan (overview) quan trọng thế nào?",
+      a: "Rất quan trọng: thiếu overview thì điểm Task Achievement bị giới hạn. Overview nêu xu hướng chung và điểm nổi bật, không có số liệu chi tiết.",
+    },
+    {
+      q: "Có cần nêu mọi con số không?",
+      a: "Không. Chọn số liệu tiêu biểu (cao nhất, thấp nhất, thay đổi lớn) và gom nhóm các số liệu giống nhau.",
+    },
   ],
 };
 
@@ -126,7 +138,7 @@ export const lateOrderLetter: WritingSample = {
   paragraphs: [
     "Dear Sir or Madam,",
     "I am writing to complain about the late delivery of a laptop that I ordered from your website on 3 March (order number 48215).",
-    "The website promised delivery by 10 March, and I paid an extra fee for express shipping. In fact, the laptop only arrived on 24 March, two weeks after the promised date. I contacted your customer service team twice, but on both occasions I was told that the parcel was \"on its way\", without any explanation for the delay.",
+    'The website promised delivery by 10 March, and I paid an extra fee for express shipping. In fact, the laptop only arrived on 24 March, two weeks after the promised date. I contacted your customer service team twice, but on both occasions I was told that the parcel was "on its way", without any explanation for the delay.',
     "This has caused me considerable inconvenience. I bought the laptop for a university project that was due on 12 March, so I had to borrow a friend's computer and work late into the night to meet the deadline. I was also unable to attend a study group because I did not have a device of my own.",
     "I would therefore be grateful if you could refund the express shipping fee of £15 and explain why the order was delayed. In addition, I would appreciate a small discount on my next purchase as a gesture of goodwill. I look forward to hearing from you within seven days.",
     "Yours faithfully,",
@@ -145,7 +157,7 @@ export const lateOrderLetter: WritingSample = {
     },
     {
       criterion: "lexical",
-      vi: "Từ vựng trang trọng, không dùng dạng viết tắt: considerable inconvenience, on both occasions, as a gesture of goodwill. Không lặp từ \"late\" hay \"problem\".",
+      vi: 'Từ vựng trang trọng, không dùng dạng viết tắt: considerable inconvenience, on both occasions, as a gesture of goodwill. Không lặp từ "late" hay "problem".',
       quote: "This has caused me considerable inconvenience.",
     },
     {
@@ -155,17 +167,38 @@ export const lateOrderLetter: WritingSample = {
     },
   ],
   phrases: [
-    { en: "I am writing to complain about", vi: "tôi viết thư này để phàn nàn về", example: "I am writing to complain about the quality of my meal." },
-    { en: "I would be grateful if you could", vi: "tôi sẽ rất biết ơn nếu ông/bà có thể", example: "I would be grateful if you could reply soon." },
+    {
+      en: "I am writing to complain about",
+      vi: "tôi viết thư này để phàn nàn về",
+      example: "I am writing to complain about the quality of my meal.",
+    },
+    {
+      en: "I would be grateful if you could",
+      vi: "tôi sẽ rất biết ơn nếu ông/bà có thể",
+      example: "I would be grateful if you could reply soon.",
+    },
     { en: "considerable inconvenience", vi: "sự bất tiện đáng kể", example: "The delay caused considerable inconvenience." },
     { en: "on both occasions", vi: "cả hai lần", example: "On both occasions I received no explanation." },
     { en: "as a gesture of goodwill", vi: "như một cử chỉ thiện chí", example: "Please offer a discount as a gesture of goodwill." },
-    { en: "I look forward to hearing from you", vi: "tôi mong sớm nhận được hồi âm", example: "I look forward to hearing from you within a week." },
+    {
+      en: "I look forward to hearing from you",
+      vi: "tôi mong sớm nhận được hồi âm",
+      example: "I look forward to hearing from you within a week.",
+    },
   ],
   faq: [
-    { q: "Khi nào kết thư bằng \"Yours faithfully\"?", a: "Khi mở thư bằng \"Dear Sir or Madam\" (không biết tên người nhận). Nếu biết tên (Dear Mr Brown) thì kết bằng \"Yours sincerely\"." },
-    { q: "Bài viết thư General cần giọng văn thế nào?", a: "Đề nêu người nhận là ai thì chọn giọng tương ứng: trang trọng với công ty hay cơ quan, thân mật với bạn bè. Không trộn hai giọng." },
-    { q: "Có cần bám sát đúng 3 ý trong đề không?", a: "Có. Mỗi ý nên có ít nhất 2 câu cụ thể. Bỏ sót một ý sẽ bị trừ điểm Task Achievement." },
+    {
+      q: 'Khi nào kết thư bằng "Yours faithfully"?',
+      a: 'Khi mở thư bằng "Dear Sir or Madam" (không biết tên người nhận). Nếu biết tên (Dear Mr Brown) thì kết bằng "Yours sincerely".',
+    },
+    {
+      q: "Bài viết thư General cần giọng văn thế nào?",
+      a: "Đề nêu người nhận là ai thì chọn giọng tương ứng: trang trọng với công ty hay cơ quan, thân mật với bạn bè. Không trộn hai giọng.",
+    },
+    {
+      q: "Có cần bám sát đúng 3 ý trong đề không?",
+      a: "Có. Mỗi ý nên có ít nhất 2 câu cụ thể. Bỏ sót một ý sẽ bị trừ điểm Task Achievement.",
+    },
   ],
 };
 

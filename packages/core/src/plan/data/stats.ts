@@ -9,7 +9,10 @@ import { addDays } from "../dates";
 import type { PartCandidate, TypeStat } from "../pick-content";
 import { rows } from "./profile";
 
-export async function readTypeStats({ db }: UserContext, since: string | null): Promise<{ stats: TypeStat[]; lastDone: Map<string, string> }> {
+export async function readTypeStats(
+  { db }: UserContext,
+  since: string | null,
+): Promise<{ stats: TypeStat[]; lastDone: Map<string, string> }> {
   let query = db
     .from("attempts")
     .select("test_ref, content_version, skill, parts, answers, elapsed_seconds, submitted_at")
@@ -25,7 +28,8 @@ export async function readTypeStats({ db }: UserContext, since: string | null): 
     const test = await getTestById(attempt.test_ref!, attempt.content_version!);
     if (!test) continue;
     const typeOf = new Map<string, string>();
-    for (const section of test.body.sections) for (const group of section.groups) for (const q of group.questions) typeOf.set(q.id, group.type);
+    for (const section of test.body.sections)
+      for (const group of section.groups) for (const q of group.questions) typeOf.set(q.id, group.type);
     const graded = gradeAttempt(test.body, (attempt.answers ?? {}) as AttemptAnswers, attempt.parts);
     const perQuestion = graded.questions.length ? (attempt.elapsed_seconds ?? 0) / graded.questions.length : 0;
     for (const q of graded.questions) {
@@ -55,22 +59,38 @@ export async function readPartPool(skill: "reading" | "listening", module: "acad
     if (!test) continue;
     for (const section of test.body.sections) {
       const types: Record<string, number> = {};
-      for (const group of section.groups) for (const q of group.questions) types[group.type] = (types[group.type] ?? 0) + (q.selectCount ?? 1);
+      for (const group of section.groups)
+        for (const q of group.questions) types[group.type] = (types[group.type] ?? 0) + (q.selectCount ?? 1);
       out.push({ testId: test.id, title: test.title, partNumber: section.partNumber, types });
     }
   }
   return out;
 }
 
-export async function readActivity({ db }: UserContext, fromDay: string, toDay: string, timezone: string): Promise<Map<string, DayActivity>> {
+export async function readActivity(
+  { db }: UserContext,
+  fromDay: string,
+  toDay: string,
+  timezone: string,
+): Promise<Map<string, DayActivity>> {
   const from = `${addDays(fromDay, -1)}T00:00:00Z`;
   const to = `${addDays(toDay, 2)}T00:00:00Z`;
   const [xp, words, cards, checks, attempts] = await Promise.all([
-    db.from("xp_events").select("kind, ref, created_at").gte("created_at", from).lt("created_at", to).in("kind", ["vocab_session", "grammar_correct", "dictation_sentence"]),
+    db
+      .from("xp_events")
+      .select("kind, ref, created_at")
+      .gte("created_at", from)
+      .lt("created_at", to)
+      .in("kind", ["vocab_session", "grammar_correct", "dictation_sentence"]),
     db.from("user_words").select("created_at").gte("created_at", from).lt("created_at", to),
     db.from("srs_cards").select("created_at").gte("created_at", from).lt("created_at", to),
     db.from("grammar_checks").select("finished_at").gte("finished_at", from).lt("finished_at", to),
-    db.from("attempts").select("id, skill, test_ref, mode, parent_id, submitted_at").eq("status", "submitted").gte("submitted_at", from).lt("submitted_at", to),
+    db
+      .from("attempts")
+      .select("id, skill, test_ref, mode, parent_id, submitted_at")
+      .eq("status", "submitted")
+      .gte("submitted_at", from)
+      .lt("submitted_at", to),
   ]);
   const out = new Map<string, DayActivity>();
   const at = (timestamp: string) => {
@@ -106,17 +126,34 @@ export async function readActivity({ db }: UserContext, fromDay: string, toDay: 
     const activity = at(a.submitted_at!);
     if (!activity || a.mode === "diagnostic") continue;
     if (a.mode === "exam" && !a.parent_id) activity.exams += 1;
-    else if (a.skill === "reading" || a.skill === "listening") activity.attempts.push({ skill: a.skill === "reading" ? "r" : "l", testRef: a.test_ref });
+    else if (a.skill === "reading" || a.skill === "listening")
+      activity.attempts.push({ skill: a.skill === "reading" ? "r" : "l", testRef: a.test_ref });
   }
   return out;
 }
 
 export async function readExamBands({ db }: UserContext, from: string, to: string): Promise<number[]> {
   const parents = rows(
-    await db.from("attempts").select("id").eq("mode", "exam").is("parent_id", null).eq("status", "submitted").gte("submitted_at", from).lt("submitted_at", to),
+    await db
+      .from("attempts")
+      .select("id")
+      .eq("mode", "exam")
+      .is("parent_id", null)
+      .eq("status", "submitted")
+      .gte("submitted_at", from)
+      .lt("submitted_at", to),
   );
   if (!parents.length) return [];
-  const children = rows(await db.from("attempts").select("parent_id, band").in("parent_id", parents.map((p) => p.id)).not("band", "is", null));
+  const children = rows(
+    await db
+      .from("attempts")
+      .select("parent_id, band")
+      .in(
+        "parent_id",
+        parents.map((p) => p.id),
+      )
+      .not("band", "is", null),
+  );
   return parents
     .map((p) => children.filter((c) => c.parent_id === p.id).map((c) => Number(c.band)))
     .filter((bands) => bands.length)

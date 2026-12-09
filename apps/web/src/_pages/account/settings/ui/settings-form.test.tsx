@@ -15,9 +15,21 @@ import { setProgramAction } from "@/components/shell/actions";
 import { SettingsForm } from "./settings-form";
 
 const profile = {
-  target_overall: 7, target_l: 7.5, target_r: 7.5, target_w: 6.5, target_s: 6.5, ielts_module: "academic",
-  exam_date: null, toeic_target: 800, toeic_exam_date: null, minutes_per_day: 90, days_per_week: 6,
-  timezone: "Asia/Ho_Chi_Minh", reminder_time: "20:00:00", send_audio_to_ai: false, theme: "system",
+  target_overall: 7,
+  target_l: 7.5,
+  target_r: 7.5,
+  target_w: 6.5,
+  target_s: 6.5,
+  ielts_module: "academic",
+  exam_date: null,
+  toeic_target: 800,
+  toeic_exam_date: null,
+  minutes_per_day: 90,
+  days_per_week: 6,
+  timezone: "Asia/Ho_Chi_Minh",
+  reminder_time: "20:00:00",
+  send_audio_to_ai: false,
+  theme: "system",
 } as unknown as Profile;
 
 const renderForm = () => render(<SettingsForm profile={profile} usage={{ used: 1, limit: 20 }} locale="vi" program="ielts" />);
@@ -48,10 +60,16 @@ describe("SettingsForm", () => {
     fireEvent.click(screen.getByRole("option", { name: "(GMT+9) Tokyo" }));
     fireEvent.click(screen.getByRole("button", { name: "Ngày thi IELTS" }));
     fireEvent.click(screen.getByRole("button", { name: "Tháng sau" }));
-    const day = screen.getAllByRole("button").find((b) => /^15\/\d\d\/\d{4}$/.test(b.getAttribute("aria-label") ?? "") && !b.hasAttribute("disabled"))!;
+    const day = screen
+      .getAllByRole("button")
+      .find((b) => /^15\/\d\d\/\d{4}$/.test(b.getAttribute("aria-label") ?? "") && !b.hasAttribute("disabled"))!;
     fireEvent.click(day);
     fireEvent.click(screen.getByRole("button", { name: "Lưu" }));
-    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ timezone: "Asia/Tokyo", exam_date: expect.stringMatching(/-15$/) })));
+    await waitFor(() =>
+      expect(saveSettings).toHaveBeenCalledWith(
+        expect.objectContaining({ timezone: "Asia/Tokyo", exam_date: expect.stringMatching(/-15$/) }),
+      ),
+    );
   });
 
   it("sends the retake button to the placement test", () => {
@@ -75,7 +93,9 @@ describe("SettingsForm", () => {
     const box = await screen.findByLabelText("Phút mỗi ngày", { selector: "[role=dialog] input" });
     fireEvent.change(box, { target: { value: "45" } });
     fireEvent.click(screen.getByRole("button", { name: "Xong" }));
-    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ minutes_per_day: "45", timezone: "Asia/Ho_Chi_Minh" })));
+    await waitFor(() =>
+      expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ minutes_per_day: "45", timezone: "Asia/Ho_Chi_Minh" })),
+    );
   });
 
   it("phone list: a wrong value stays in the dialog with the error and is not saved", async () => {

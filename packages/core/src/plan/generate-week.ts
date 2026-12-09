@@ -118,7 +118,11 @@ export function generateWeek(input: WeekInput): GeneratedTask[] {
     return { daily: swap(day.daily), column: swap(day.column) };
   });
   const focusPractice = practiceKind(input.tier, input.focusSkill, shortWriting);
-  const padKind = input.available.includes(focusPractice) ? focusPractice : graded ? (FALLBACK_KINDS.find((k) => input.available.includes(k)) ?? focusPractice) : PRACTICE_KIND[input.focusSkill];
+  const padKind = input.available.includes(focusPractice)
+    ? focusPractice
+    : graded
+      ? (FALLBACK_KINDS.find((k) => input.available.includes(k)) ?? focusPractice)
+      : PRACTICE_KIND[input.focusSkill];
   const pad: Draft = { kind: padKind, skill: SKILL_OF_KIND[padKind] ?? null, minutes: PAD_MINUTES };
 
   if (input.nearSkill && input.nearSkill !== input.focusSkill) {
@@ -138,7 +142,11 @@ export function generateWeek(input: WeekInput): GeneratedTask[] {
     const draft = drafts[weekday];
     if (!draft) return [];
     const column = weekday === 6 ? expandChecks(draft.column, input.examDays.includes(day)) : draft.column;
-    const tasks = substitute([...draft.daily, ...column], input.available, input.available.includes(focusPractice) || !graded ? focusPractice : padKind);
+    const tasks = substitute(
+      [...draft.daily, ...column],
+      input.available,
+      input.available.includes(focusPractice) || !graded ? focusPractice : padKind,
+    );
     return fitBudget(tasks, input.minutesPerDay, pad).map((task, position) => ({ ...task, day, position }));
   });
 }

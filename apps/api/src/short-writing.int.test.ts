@@ -16,7 +16,8 @@ const call = (method: string, path: string, tok: string, body?: unknown) =>
     body: body ? JSON.stringify(body) : undefined,
   });
 
-const SENTENCES = "Last weekend I go to the beach with my family. We swam in the warm sea and ate fresh seafood. In the evening we watched a long film at home.";
+const SENTENCES =
+  "Last weekend I go to the beach with my family. We swam in the warm sea and ate fresh seafood. In the evening we watched a long film at home.";
 
 describe.skipIf(!hasSupabase)("F9 short writing endpoints", () => {
   const before = process.env.AI_PROVIDER;
@@ -34,7 +35,15 @@ describe.skipIf(!hasSupabase)("F9 short writing endpoints", () => {
     const res = await call("POST", "/ielts/writing/short", tokenA, { unit: 4 });
     expect(res.status).toBe(200);
     const draft = await json(res);
-    expect(draft).toMatchObject({ mode: "sentence", unit: 4, variant: 0, grammar: "simple-tenses", topic: "health", state: "draft", text: "" });
+    expect(draft).toMatchObject({
+      mode: "sentence",
+      unit: 4,
+      variant: 0,
+      grammar: "simple-tenses",
+      topic: "health",
+      state: "draft",
+      text: "",
+    });
     const again = await json(await call("POST", "/ielts/writing/short", tokenA, { unit: 4 }));
     expect(again.id).toBe(draft.id);
     expect((await call("GET", `/ielts/writing/short/${draft.id}`, tokenB)).status).toBe(404);
@@ -49,7 +58,8 @@ describe.skipIf(!hasSupabase)("F9 short writing endpoints", () => {
     expect((await call("POST", `/ielts/writing/short/${draft.id}/submit`, tokenA, { text: "I went home. It was fun." })).status).toBe(409);
 
     let view = await json(await call("POST", `/ielts/writing/short/${draft.id}/submit`, tokenA, { text: SENTENCES }));
-    for (let i = 0; i < 5 && view.state === "grading"; i++) view = await json(await call("POST", `/ielts/writing/short/${draft.id}/refresh`, tokenA));
+    for (let i = 0; i < 5 && view.state === "grading"; i++)
+      view = await json(await call("POST", `/ielts/writing/short/${draft.id}/refresh`, tokenA));
     expect(view.state).toBe("done");
     expect(view.result.sentences).toHaveLength(3);
     expect(view.result.score).toBeGreaterThanOrEqual(0);

@@ -21,9 +21,14 @@ const TRANSCRIPT = "Hello there. This is my own audio.\nSecond line here!";
 
 async function addLesson(user: TestUser, tok: string, title = "My talk") {
   const start = await json(await call("POST", "/ielts/shadowing/upload", tok, { mimeType: "audio/mpeg", size: BYTES.length }));
-  const put = await user.client.storage.from("shadowing-user-audio").uploadToSignedUrl(start.path, start.token, BYTES, { contentType: "audio/mpeg" });
+  const put = await user.client.storage
+    .from("shadowing-user-audio")
+    .uploadToSignedUrl(start.path, start.token, BYTES, { contentType: "audio/mpeg" });
   expect(put.error).toBeNull();
-  return { start, res: await call("POST", "/ielts/shadowing", tok, { title, transcript: TRANSCRIPT, durationSeconds: 30, path: start.path }) };
+  return {
+    start,
+    res: await call("POST", "/ielts/shadowing", tok, { title, transcript: TRANSCRIPT, durationSeconds: 30, path: start.path }),
+  };
 }
 
 describe.skipIf(!hasSupabase)("Q28 shadowing: own audio", () => {
@@ -32,7 +37,9 @@ describe.skipIf(!hasSupabase)("Q28 shadowing: own audio", () => {
     [tokenA, tokenB] = await Promise.all([token(a), token(b)]);
   });
   afterAll(async () => {
-    await admin().storage.from("shadowing-user-audio").remove((await admin().storage.from("shadowing-user-audio").list(a?.id)).data?.map((o) => `${a.id}/${o.name}`) ?? []);
+    await admin()
+      .storage.from("shadowing-user-audio")
+      .remove((await admin().storage.from("shadowing-user-audio").list(a?.id)).data?.map((o) => `${a.id}/${o.name}`) ?? []);
     await Promise.all([a?.remove(), b?.remove()]);
   });
 
@@ -67,14 +74,24 @@ describe.skipIf(!hasSupabase)("Q28 shadowing: own audio", () => {
     expect((await call("POST", "/ielts/shadowing/upload", tokenA, { mimeType: "audio/mpeg", size: 16 * 1024 * 1024 })).status).toBe(400);
     const start = await json(await call("POST", "/ielts/shadowing/upload", tokenA, { mimeType: "audio/mpeg", size: 100 }));
     await a.client.storage.from("shadowing-user-audio").uploadToSignedUrl(start.path, start.token, BYTES, { contentType: "audio/mpeg" });
-    expect((await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: "Hi.", durationSeconds: 601, path: start.path })).status).toBe(400);
-    expect((await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: " . ", durationSeconds: 60, path: start.path })).status).toBe(201);
+    expect(
+      (await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: "Hi.", durationSeconds: 601, path: start.path })).status,
+    ).toBe(400);
+    expect(
+      (await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: " . ", durationSeconds: 60, path: start.path })).status,
+    ).toBe(201);
   });
 
   it("does not save a file that was never uploaded or belongs to someone else", async () => {
     const start = await json(await call("POST", "/ielts/shadowing/upload", tokenA, { mimeType: "audio/mpeg", size: 100 }));
-    expect((await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: "Hi there.", durationSeconds: 60, path: start.path })).status).toBe(404);
-    expect((await call("POST", "/ielts/shadowing", tokenB, { title: "x", transcript: "Hi there.", durationSeconds: 60, path: start.path })).status).toBe(404);
+    expect(
+      (await call("POST", "/ielts/shadowing", tokenA, { title: "x", transcript: "Hi there.", durationSeconds: 60, path: start.path }))
+        .status,
+    ).toBe(404);
+    expect(
+      (await call("POST", "/ielts/shadowing", tokenB, { title: "x", transcript: "Hi there.", durationSeconds: 60, path: start.path }))
+        .status,
+    ).toBe(404);
   });
 
   it("allows at most 5 own lessons", async () => {

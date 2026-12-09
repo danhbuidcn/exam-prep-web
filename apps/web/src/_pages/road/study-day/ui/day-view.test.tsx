@@ -9,11 +9,48 @@ vi.mock("./today.css", () => ({}));
 import { RoadScreen, TodayScreen } from "./day-view";
 
 const item = (n: number, over: Partial<TodayView["items"][number]> = {}) => ({
-  key: `d37i${n}`, kind: "grammar" as const, ref: "grammar:a1a2/to-be#1", title: `Mục ${n}`, minutes: 10, required: n === 1, done: false, href: `/ielts/grammar?from=road&node=d37i${n}`, ...over,
+  key: `d37i${n}`,
+  kind: "grammar" as const,
+  ref: "grammar:a1a2/to-be#1",
+  title: `Mục ${n}`,
+  minutes: 10,
+  required: n === 1,
+  done: false,
+  href: `/ielts/grammar?from=road&node=d37i${n}`,
+  ...over,
 });
 const plan = (over: Partial<TodayView> = {}): TodayView => ({
-  day: 37, total: 364, finished: false, tier: "foundation", unit: 4, title: "Ngữ pháp", goal: "x", items: [item(1), item(2), item(3)], minutes: 30, next: 0, reached: false, allDone: false, tag: null, pace: { pace: 12, studyDay: 37, kind: "on" as const, days: 0, minimum: 1, target: 1, doneToday: 0, reached: false, finishOn: "2027-11-26" },
-  startDay: 1, streak: 3, week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })), surveyed: true, band: null, upcoming: [{ day: 38, title: "Bước sau", minutes: 30, kinds: ["reading"] }], ...over,
+  day: 37,
+  total: 364,
+  finished: false,
+  tier: "foundation",
+  unit: 4,
+  title: "Ngữ pháp",
+  goal: "x",
+  items: [item(1), item(2), item(3)],
+  minutes: 30,
+  next: 0,
+  reached: false,
+  allDone: false,
+  tag: null,
+  pace: {
+    pace: 12,
+    studyDay: 37,
+    kind: "on" as const,
+    days: 0,
+    minimum: 1,
+    target: 1,
+    doneToday: 0,
+    reached: false,
+    finishOn: "2027-11-26",
+  },
+  startDay: 1,
+  streak: 3,
+  week: [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: 36 + d, dot: d === 2 ? ("now" as const) : ("later" as const) })),
+  surveyed: true,
+  band: null,
+  upcoming: [{ day: 38, title: "Bước sau", minutes: 30, kinds: ["reading"] }],
+  ...over,
 });
 
 describe("TodayScreen", () => {
@@ -39,13 +76,28 @@ describe("TodayScreen", () => {
   it("says continue once an item is done, and goal met with a button to the next step when today's target is reached", () => {
     const { rerender } = render(<TodayScreen plan={plan({ items: [item(1, { done: true }), item(2), item(3)], next: 1 })} locale="vi" />);
     expect(screen.getByTestId("day-go").textContent).toBe("Làm tiếp");
-    rerender(<TodayScreen plan={plan({ items: [item(1), item(2), item(3)], next: 0, reached: true, pace: { ...plan().pace, reached: true, doneToday: 1 } })} locale="vi" />);
+    rerender(
+      <TodayScreen
+        plan={plan({ items: [item(1), item(2), item(3)], next: 0, reached: true, pace: { ...plan().pace, reached: true, doneToday: 1 } })}
+        locale="vi"
+      />,
+    );
     expect(screen.getByTestId("day-reached").textContent).toContain("Đã đạt hôm nay");
     expect(screen.getByTestId("day-go").textContent).toBe("Học tiếp Bước 37");
   });
 
   it("shows today's goal by pace, the standing against the plan and the expected finish", () => {
-    const six = { pace: 6 as const, studyDay: 40, kind: "ahead" as const, days: 3, minimum: 2, target: 2, doneToday: 1, reached: false, finishOn: "2027-04-30" };
+    const six = {
+      pace: 6 as const,
+      studyDay: 40,
+      kind: "ahead" as const,
+      days: 3,
+      minimum: 2,
+      target: 2,
+      doneToday: 1,
+      reached: false,
+      finishOn: "2027-04-30",
+    };
     const { rerender } = render(<TodayScreen plan={plan({ pace: six })} locale="vi" />);
     expect(screen.getByTestId("pace-goal").textContent).toBe("Hôm nay: Bước 37 → 38 (2 bước)");
     expect(screen.getByTestId("pace-card").textContent).toContain("Tối thiểu 2 bước để giữ chuỗi · còn 1");
@@ -86,7 +138,10 @@ describe("TodayScreen", () => {
   it("has the Hôm nay / Lộ trình tabs: Today is a shortcut, the road is the map", () => {
     render(<TodayScreen plan={plan()} locale="vi" />);
     const tabs = within(screen.getByTestId("day-tabs")).getAllByRole("tab");
-    expect(tabs.map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("aria-selected")])).toEqual([["Hôm nay", "/ielts/plan/today", "true"], ["Lộ trình", "/ielts/plan", "false"]]);
+    expect(tabs.map((a) => [a.textContent, a.getAttribute("href"), a.getAttribute("aria-selected")])).toEqual([
+      ["Hôm nay", "/ielts/plan/today", "true"],
+      ["Lộ trình", "/ielts/plan", "false"],
+    ]);
   });
 
   it("shows the day goal and asks for one required item while the streak is not kept", () => {
@@ -103,7 +158,14 @@ describe("TodayScreen", () => {
 
 describe("RoadScreen", () => {
   const week = (n: number, current: boolean) => ({
-    week: n, tier: "pre" as const, unit: 1, topic: "family", topicVi: "Gia đình", done: 0, total: 2, current,
+    week: n,
+    tier: "pre" as const,
+    unit: 1,
+    topic: "family",
+    topicVi: "Gia đình",
+    done: 0,
+    total: 2,
+    current,
     days: [
       { day: n * 2 - 1, title: "Phát âm", state: current ? ("current" as const) : ("locked" as const) },
       { day: n * 2, title: "Ngữ pháp", state: "locked" as const },

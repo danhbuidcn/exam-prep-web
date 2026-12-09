@@ -95,7 +95,10 @@ describe("milestones", () => {
 
   it("merges milestones above a lower target", () => {
     const list = milestonesFor({ targetOverall: 5.5, weeksToExam: null, extensions: [0, 0, 0, 0] });
-    expect(list.map((m) => [m.target, m.startWeek, m.endWeek])).toEqual([[5, 1, 17], [5.5, 18, 65]]);
+    expect(list.map((m) => [m.target, m.startWeek, m.endWeek])).toEqual([
+      [5, 1, 17],
+      [5.5, 18, 65],
+    ]);
   });
 
   it("puts mock exams on milestone Sundays and the 2 Sundays before the exam", () => {
@@ -160,13 +163,26 @@ describe("generateWeek", () => {
   it("splits the Sunday check into reading and listening, or a full exam on milestone Sundays", () => {
     const format = { ...base, tier: "format" as const };
     const sunday = generateWeek(format).filter((t) => t.day === "2026-11-15");
-    expect(sunday.filter((t) => t.kind === "weekly_check").map((t) => [t.skill, t.minutes])).toEqual([["r", 25], ["l", 45]]);
+    expect(sunday.filter((t) => t.kind === "weekly_check").map((t) => [t.skill, t.minutes])).toEqual([
+      ["r", 25],
+      ["l", 45],
+    ]);
     const exam = generateWeek({ ...format, examDays: ["2026-11-15"] }).filter((t) => t.day === "2026-11-15");
     expect(exam.some((t) => t.kind === "milestone_check" && !t.optional)).toBe(true);
   });
 
   describe("pre-IELTS and foundation weeks (F6 2026-11-20)", () => {
-    const ALL = [...AVAILABLE_KINDS, "listening_graded", "reading_graded", "writing_sentence", "writing_paragraph", "speaking", "pronunciation", "shadowing", "foundation_check"] as WeekInput["available"];
+    const ALL = [
+      ...AVAILABLE_KINDS,
+      "listening_graded",
+      "reading_graded",
+      "writing_sentence",
+      "writing_paragraph",
+      "speaking",
+      "pronunciation",
+      "shadowing",
+      "foundation_check",
+    ] as WeekInput["available"];
     const IELTS = ["reading", "listening", "writing_t1", "writing_t2", "weekly_check"];
     const kindsOf = (tasks: ReturnType<typeof generateWeek>, day: string) => tasks.filter((t) => t.day === day).map((t) => t.kind);
 
@@ -183,7 +199,15 @@ describe("generateWeek", () => {
 
     it("foundation Monday follows the new table: graded listening, short writing, pronunciation", () => {
       const tasks = generateWeek({ ...base, available: ALL, nearSkill: null });
-      expect(kindsOf(tasks, "2026-11-09")).toEqual(["vocab_review", "vocab_new", "grammar", "speaking", "listening_graded", "writing_sentence", "pronunciation"]);
+      expect(kindsOf(tasks, "2026-11-09")).toEqual([
+        "vocab_review",
+        "vocab_new",
+        "grammar",
+        "speaking",
+        "listening_graded",
+        "writing_sentence",
+        "pronunciation",
+      ]);
       expect(kindsOf(tasks, "2026-11-10")).toEqual(expect.arrayContaining(["reading_graded", "shadowing", "dictation"]));
       expect(kindsOf(tasks, "2026-11-15").slice(0, 2)).toEqual(["vocab_review", "foundation_check"]);
       const paragraph = generateWeek({ ...base, available: ALL, nearSkill: null, shortWriting: "writing_paragraph" });
@@ -251,14 +275,25 @@ describe("pick content", () => {
     const lastDone = new Map([["a:2", "2026-11-01"]]);
     const options = { lastDone, today: "2026-11-11", weakType: "tfng", preferred: [1], exclude: new Set<string>() };
     expect(pickPart(parts, options)?.testId).toBe("b");
-    const allRecent = new Map([["a:1", "2026-11-05"], ["a:2", "2026-11-01"], ["b:1", "2026-11-03"]]);
+    const allRecent = new Map([
+      ["a:1", "2026-11-05"],
+      ["a:2", "2026-11-01"],
+      ["b:1", "2026-11-03"],
+    ]);
     expect(pickPart(parts, { ...options, lastDone: allRecent })).toMatchObject({ testId: "a", partNumber: 2 });
   });
 });
 
 describe("completion", () => {
   const task = (id: string, day: string, kind: OpenTask["kind"], extra: Partial<OpenTask> = {}): OpenTask => ({
-    id, day, kind, skill: null, contentRef: null, optional: false, doneDay: null, ...extra,
+    id,
+    day,
+    kind,
+    skill: null,
+    contentRef: null,
+    optional: false,
+    doneDay: null,
+    ...extra,
   });
 
   it("marks today's task done from today's activity", () => {

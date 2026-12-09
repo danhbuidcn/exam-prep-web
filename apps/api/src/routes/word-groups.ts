@@ -1,6 +1,19 @@
 import type { Hono } from "hono";
 import { z } from "zod";
-import { aiAvailable, checkGroupSentence, completeGroup, getGroup, getRoot, getWordPage, listGroupPage, listGroups, listRootPage, nextGroupSlug, readProfile, vocabOverview } from "@exam-prep/core";
+import {
+  aiAvailable,
+  checkGroupSentence,
+  completeGroup,
+  getGroup,
+  getRoot,
+  getWordPage,
+  listGroupPage,
+  listGroups,
+  listRootPage,
+  nextGroupSlug,
+  readProfile,
+  vocabOverview,
+} from "@exam-prep/core";
 import type { Env } from "../auth";
 import { readJson } from "../request";
 
@@ -16,7 +29,9 @@ export function mountWordGroups(app: Hono<Env>) {
   app.get("/ielts/vocab/next-group", async (c) => c.json({ slug: await nextGroupSlug(c.get("user")) }));
   app.get("/ielts/vocab/groups/:slug", async (c) => c.json(await getGroup(c.get("user"), c.req.param("slug"))));
   app.post("/ielts/vocab/groups/:slug/complete", async (c) => {
-    const input = z.object({ firstTryCorrect: z.number().int().min(0).max(100), questions: z.number().int().min(0).max(100) }).parse(await readJson(c.req));
+    const input = z
+      .object({ firstTryCorrect: z.number().int().min(0).max(100), questions: z.number().int().min(0).max(100) })
+      .parse(await readJson(c.req));
     return c.json(await completeGroup(c.get("user"), c.req.param("slug"), input), 201);
   });
   app.post("/ielts/vocab/groups/:slug/sentence", async (c) => {

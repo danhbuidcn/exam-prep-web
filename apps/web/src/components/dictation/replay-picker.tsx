@@ -50,7 +50,11 @@ export function ReplayPicker({ replay, gap, replayOptions, gapOptions, label, ga
   );
 
   return (
-    <span ref={wrap} className={cn("relative inline-flex", className)} onKeyDown={(e) => e.key === "Tab" && open === "drop" && setOpen(null)}>
+    <span
+      ref={wrap}
+      className={cn("relative inline-flex", className)}
+      onKeyDown={(e) => e.key === "Tab" && open === "drop" && setOpen(null)}
+    >
       <button
         ref={button}
         type="button"
@@ -63,11 +67,21 @@ export function ReplayPicker({ replay, gap, replayOptions, gapOptions, label, ga
       >
         <Repeat className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <span className="truncate">{current}</span>
-        <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180" aria-hidden />
+        <ChevronDownIcon
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-aria-expanded:rotate-180"
+          aria-hidden
+        />
       </button>
       {open === "drop" && (
         <div className="absolute right-0 top-[calc(100%+8px)] z-30 w-max min-w-full max-w-[340px] space-y-2 rounded-2xl border bg-card p-1.5 shadow-[0_16px_40px_rgba(47,45,51,.16),0_2px_6px_rgba(47,45,51,.06)]">
-          <OptionList id={listId} label={label} options={options} value={replay} onEscape={close} onPick={(v) => onReplay(v as ReplaySetting)} />
+          <OptionList
+            id={listId}
+            label={label}
+            options={options}
+            value={replay}
+            onEscape={close}
+            onPick={(v) => onReplay(v as ReplaySetting)}
+          />
           <div className="border-t px-2 pb-2 pt-3">{gapRow}</div>
         </div>
       )}

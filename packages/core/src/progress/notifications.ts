@@ -56,19 +56,40 @@ export function buildNotifications(input: NotificationsInput): NotificationsView
   const reminders: NotificationItem[] = [];
   const remind = (kind: NotificationKind, params: NotificationItem["params"], href: string, unread = true) =>
     reminders.push({ key: `${kind}:${today}`, kind, params, day: today, group: 0, unread, stored: false, href });
-  if (input.stepLeft && input.stepLeft.count > 0) remind("plan_left", { n: input.stepLeft.count, m: input.stepLeft.minutes, step: input.stepLeft.step }, "/ielts/plan");
+  if (input.stepLeft && input.stepLeft.count > 0)
+    remind("plan_left", { n: input.stepLeft.count, m: input.stepLeft.minutes, step: input.stepLeft.step }, "/ielts/plan");
   if (input.due > 0) remind("srs_due", { n: input.due }, "/ielts/vocab/review");
   if (input.streak >= 2) remind("streak", { n: input.streak, met: input.metToday ? 1 : 0 }, "/ielts/plan", !input.metToday);
 
   const dated: (NotificationItem & { at: string })[] = [
     ...input.events.slice(0, RECENT_DONE).map((e, i) => {
       const day = localDay(new Date(e.created_at), input.timezone);
-      return { key: `done:${e.created_at}:${i}`, kind: "done" as const, params: { kind: e.kind, xp: e.amount }, day, group: groupOf(today, day), unread: false, stored: false, href: DONE_HREF[e.kind] ?? "/ielts/stats", at: e.created_at };
+      return {
+        key: `done:${e.created_at}:${i}`,
+        kind: "done" as const,
+        params: { kind: e.kind, xp: e.amount },
+        day,
+        group: groupOf(today, day),
+        unread: false,
+        stored: false,
+        href: DONE_HREF[e.kind] ?? "/ielts/stats",
+        at: e.created_at,
+      };
     }),
     ...input.stored.map((r) => {
       const day = localDay(new Date(r.created_at), input.timezone);
       const kind: NotificationKind = r.kind === "badge" ? "badge" : "note";
-      return { key: r.id, kind, params: { title: r.title, body: r.body }, day, group: groupOf(today, day), unread: r.read_at == null, stored: true, href: r.link ?? "/ielts/stats", at: r.created_at };
+      return {
+        key: r.id,
+        kind,
+        params: { title: r.title, body: r.body },
+        day,
+        group: groupOf(today, day),
+        unread: r.read_at == null,
+        stored: true,
+        href: r.link ?? "/ielts/stats",
+        at: r.created_at,
+      };
     }),
   ].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
 
@@ -99,8 +120,17 @@ export async function readNotifications(ctx: UserContext): Promise<Notifications
     getProgressSummary(ctx, profile),
     countDue(ctx),
     stepLeft(ctx),
-    ctx.db.from("xp_events").select("kind, amount, created_at").gte("created_at", since).order("created_at", { ascending: false }).limit(RECENT_DONE),
-    ctx.db.from("notifications").select("id, kind, title, body, link, read_at, created_at").order("created_at", { ascending: false }).limit(30),
+    ctx.db
+      .from("xp_events")
+      .select("kind, amount, created_at")
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .limit(RECENT_DONE),
+    ctx.db
+      .from("notifications")
+      .select("id, kind, title, body, link, read_at, created_at")
+      .order("created_at", { ascending: false })
+      .limit(30),
   ]);
   if (events.error) throw events.error;
   if (stored.error) throw stored.error;

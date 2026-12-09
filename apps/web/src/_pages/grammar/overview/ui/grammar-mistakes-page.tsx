@@ -9,7 +9,10 @@ import { cn } from "@/lib/utils";
 
 export async function GrammarMistakesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
-  const [locale, page] = await Promise.all([getLocale(), callApi<MistakePage>("GET", listApiPath("/ielts/grammar/mistake-list", query, ["topic"]))]);
+  const [locale, page] = await Promise.all([
+    getLocale(),
+    callApi<MistakePage>("GET", listApiPath("/ielts/grammar/mistake-list", query, ["topic"])),
+  ]);
   const tr = (key: string) => t(locale, key);
   return (
     <div className="space-y-3">
@@ -18,7 +21,9 @@ export async function GrammarMistakesPage({ searchParams }: { searchParams: Prom
       {page.totalAll === 0 ? (
         <div className={cn(card, "flex flex-col items-center gap-3 p-8 text-center")}>
           <p className="text-muted-foreground">{tr("grammar.noMistakes")}</p>
-          <Link href="/ielts/grammar" className={btnOutline}>{tr("grammar.backToGrammar")}</Link>
+          <Link href="/ielts/grammar" className={btnOutline}>
+            {tr("grammar.backToGrammar")}
+          </Link>
         </div>
       ) : (
         <MistakeList page={page} locale={locale} />

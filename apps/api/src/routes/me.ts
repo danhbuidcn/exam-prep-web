@@ -1,6 +1,17 @@
 import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
-import { addConsent, deleteAccount, getProgressSummary, markNotificationsRead, readNotifications, readAiUsage, readConsents, readProfile, runPending, updateProfile } from "@exam-prep/core";
+import {
+  addConsent,
+  deleteAccount,
+  getProgressSummary,
+  markNotificationsRead,
+  readNotifications,
+  readAiUsage,
+  readConsents,
+  readProfile,
+  runPending,
+  updateProfile,
+} from "@exam-prep/core";
 import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/shared";
 import { requireFreshAuth, type Env } from "../auth";
 import { readJson } from "../request";
@@ -18,7 +29,7 @@ export function mountMe(app: Hono<Env>) {
   app.get("/me/consents", async (c) => c.json(await readConsents(c.get("user"))));
 
   app.post("/me/consents", async (c) => {
-    const body = ((await readJson(c.req)) as ProfileUpdate) as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
+    const body = (await readJson(c.req)) as ProfileUpdate as unknown as { kind?: unknown; granted?: unknown; policy_version?: unknown };
     const { kind, granted, policy_version: version } = body;
     if (!CONSENT_KINDS.includes(kind as ConsentKind) || typeof granted !== "boolean") {
       throw new AppError("invalid_consent");

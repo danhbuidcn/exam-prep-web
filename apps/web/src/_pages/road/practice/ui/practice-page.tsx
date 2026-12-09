@@ -12,8 +12,13 @@ const GROUPS = [
   { key: "r", tone: "r" },
 ] as const;
 const GROUP_OF: Record<string, (typeof GROUPS)[number]["key"]> = {
-  dictation: "ls", shadowing: "ls", pronunciation: "ls", impromptu: "ls",
-  "mock-tests": "r", "error-log": "r", lessons: "r",
+  dictation: "ls",
+  shadowing: "ls",
+  pronunciation: "ls",
+  impromptu: "ls",
+  "mock-tests": "r",
+  "error-log": "r",
+  lessons: "r",
 };
 
 export async function PracticePage() {
@@ -46,7 +51,10 @@ export async function PracticePage() {
                         <b className="text-sm font-semibold">{t(locale, item.labelKey)}</b>
                         <span className="line-clamp-2 text-xs text-muted-foreground">{t(locale, `practice.desc.${item.key}`)}</span>
                       </span>
-                      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+                      <ChevronRight
+                        className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
                     </Link>
                   </li>
                 ))}

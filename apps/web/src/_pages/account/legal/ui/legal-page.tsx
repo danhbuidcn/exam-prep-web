@@ -12,19 +12,29 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
       </header>
       {doc.sections.map((s, i) => (
         <section key={s.title} className="space-y-2">
-          <h2 className="text-lg font-semibold">{i + 1}. {s.title}</h2>
+          <h2 className="text-lg font-semibold">
+            {i + 1}. {s.title}
+          </h2>
           {s.lines.map((line) =>
             line.startsWith("• ") ? (
-              <p key={line} className="pl-4 text-muted-foreground">{line}</p>
+              <p key={line} className="pl-4 text-muted-foreground">
+                {line}
+              </p>
             ) : (
-              <p key={line} className="text-muted-foreground">{line}</p>
+              <p key={line} className="text-muted-foreground">
+                {line}
+              </p>
             ),
           )}
         </section>
       ))}
       <nav className="flex gap-4 border-t pt-4 text-sm">
-        <Link href={`/${other}`} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">{LEGAL[other].title}</Link>
-        <Link href="/" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">Quay lại</Link>
+        <Link href={`/${other}`} className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
+          {LEGAL[other].title}
+        </Link>
+        <Link href="/" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
+          Quay lại
+        </Link>
       </nav>
     </main>
   );

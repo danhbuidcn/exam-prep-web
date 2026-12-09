@@ -16,9 +16,14 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
     <div className="mx-auto flex max-w-3xl flex-col gap-4" data-testid="pron-list">
       <header className="flex flex-col items-start gap-2">
         <h1 className="text-2xl font-semibold">{t(locale, "pron.listTitle")}</h1>
-        <p className="text-sm text-muted-foreground">{fill(t(locale, "pron.progress"), { u: header.unitsDone, s: header.stepsDone, t: header.stepsTotal })}</p>
+        <p className="text-sm text-muted-foreground">
+          {fill(t(locale, "pron.progress"), { u: header.unitsDone, s: header.stepsDone, t: header.stepsTotal })}
+        </p>
         {current && (
-          <Link href={stepHref(current.code)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85">
+          <Link
+            href={stepHref(current.code)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85"
+          >
             <Play className="size-4" aria-hidden />
             {t(locale, "pron.doNext")}
           </Link>
@@ -28,7 +33,12 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
         {view.units.map((unit) => {
           const steps = view.steps.filter((step) => step.unitNo === unit.no);
           return (
-            <details key={unit.no} className={cn(card, "group overflow-hidden")} open={current?.unitNo === unit.no || undefined} data-testid="pron-unit">
+            <details
+              key={unit.no}
+              className={cn(card, "group overflow-hidden")}
+              open={current?.unitNo === unit.no || undefined}
+              data-testid="pron-unit"
+            >
               <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-2">
                 <span className="flex min-w-0 flex-1 flex-col">
                   <small className="text-xs text-muted-foreground">{fill(t(locale, "pron.unitN"), { n: unit.no })}</small>
@@ -41,7 +51,10 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
                 {steps.map((step) => {
                   const inner = (
                     <>
-                      <span aria-hidden className={cn("flex w-5 shrink-0 justify-center", step.state === "done" ? "text-success" : "text-muted-foreground")}>
+                      <span
+                        aria-hidden
+                        className={cn("flex w-5 shrink-0 justify-center", step.state === "done" ? "text-success" : "text-muted-foreground")}
+                      >
                         {step.state === "done" ? <Check className="size-4" /> : <Play className="size-3.5" />}
                       </span>
                       <span className="min-w-0 flex-1 break-words">{stepFull(locale, step)}</span>

@@ -24,9 +24,7 @@ export interface ChoiceWord {
 
 export function pickDistractors(target: ChoiceWord, pool: ChoiceWord[], count = 3, seed = 0): ChoiceWord[] {
   const level = (w: ChoiceWord) => CEFR.indexOf(w.cefr ?? "B1");
-  const candidates = pool.filter(
-    (w) => w.id !== target.id && w.lemma !== target.lemma && w.meaningVi && w.meaningVi !== target.meaningVi,
-  );
+  const candidates = pool.filter((w) => w.id !== target.id && w.lemma !== target.lemma && w.meaningVi && w.meaningVi !== target.meaningVi);
   const score = (w: ChoiceWord, i: number) =>
     (w.pos === target.pos ? 0 : 10) + Math.abs(level(w) - level(target)) + ((i * 7 + seed) % 13) / 100;
   const ranked = candidates.map((w, i) => ({ w, s: score(w, i) })).sort((a, b) => a.s - b.s);
@@ -37,7 +35,6 @@ export function pickDistractors(target: ChoiceWord, pool: ChoiceWord[], count = 
   }
   return picked;
 }
-
 
 export const GRAMMAR_TIERS = ["a1a2", "foundation", "developing", "advanced"] as const;
 export type GrammarTier = (typeof GRAMMAR_TIERS)[number];

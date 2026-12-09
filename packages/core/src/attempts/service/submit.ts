@@ -69,8 +69,7 @@ export async function testForTaking(testId: string, version: number, reveal: boo
   if (reveal) return test;
   const body = structuredClone(test.body);
   for (const s of body.sections)
-    for (const g of s.groups)
-      for (const q of g.questions) for (const f of SECRET_FIELDS) delete (q as Partial<TestQuestion>)[f];
+    for (const g of s.groups) for (const q of g.questions) for (const f of SECRET_FIELDS) delete (q as Partial<TestQuestion>)[f];
   return { ...test, body };
 }
 

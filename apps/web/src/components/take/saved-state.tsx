@@ -30,7 +30,11 @@ export function useSavedScope() {
   return useContext(ScopeContext);
 }
 
-export function useSavedState<T>(field: string, initial: T, accept: (saved: unknown) => saved is T = (saved): saved is T => saved !== undefined) {
+export function useSavedState<T>(
+  field: string,
+  initial: T,
+  accept: (saved: unknown) => saved is T = (saved): saved is T => saved !== undefined,
+) {
   const scope = useContext(ScopeContext);
   const [value, setValue] = useState<T>(initial);
   const [ready, setReady] = useState(!scope);

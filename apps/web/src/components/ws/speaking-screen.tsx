@@ -161,10 +161,15 @@ export function SpeakingScreen({
   if (mic === "prompt" || mic === "denied" || mic === "unsupported") {
     return (
       <div className="min-h-screen">
-        <WsHeader exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), href: exitHref, wide: Boolean(roadNode) }} title={impromptu ? tr("s4.impTitle") : tr("s4.speak")} />
+        <WsHeader
+          exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), href: exitHref, wide: Boolean(roadNode) }}
+          title={impromptu ? tr("s4.impTitle") : tr("s4.speak")}
+        />
         <div className="mx-auto mt-10 max-w-md px-4">
           <div className="flex flex-col items-center gap-3 rounded-3xl border bg-card p-6 text-center">
-            <span className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary-text"><Mic className="size-8" aria-hidden /></span>
+            <span className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary-text">
+              <Mic className="size-8" aria-hidden />
+            </span>
             {mic === "unsupported" ? (
               <p>{tr("s4.noMic")}</p>
             ) : mic === "denied" ? (
@@ -176,13 +181,17 @@ export function SpeakingScreen({
                   <li>{tr("s4.micStep2")}</li>
                   <li>{tr("s4.micStep3")}</li>
                 </ol>
-                <button type="button" className={primaryBtn} onClick={() => void ensureStream()}>{tr("s4.retry")}</button>
+                <button type="button" className={primaryBtn} onClick={() => void ensureStream()}>
+                  {tr("s4.retry")}
+                </button>
               </>
             ) : (
               <>
                 <h1 className="text-xl font-semibold">{tr("s4.micAskTitle")}</h1>
                 <p className="text-sm text-muted-foreground">{tr("s4.micAskBody")}</p>
-                <button type="button" className={primaryBtn} onClick={() => void ensureStream()}>{tr("s4.micAllow")}</button>
+                <button type="button" className={primaryBtn} onClick={() => void ensureStream()}>
+                  {tr("s4.micAllow")}
+                </button>
               </>
             )}
           </div>
@@ -201,7 +210,18 @@ export function SpeakingScreen({
             <span className="text-sm font-medium tabular-nums">{fill(tr("s4.qOf"), { a: pos, b: inPart.length })}</span>
             <span className="flex gap-1">
               {inPart.map((x, k) => (
-                <span key={x.index} aria-current={x === q ? "step" : undefined} className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", x === q ? "bg-primary text-primary-foreground" : done.has(x.index) ? "bg-primary/15 text-primary-text" : "bg-muted text-muted-foreground")}>
+                <span
+                  key={x.index}
+                  aria-current={x === q ? "step" : undefined}
+                  className={cn(
+                    "grid size-7 place-items-center rounded-full text-xs font-medium",
+                    x === q
+                      ? "bg-primary text-primary-foreground"
+                      : done.has(x.index)
+                        ? "bg-primary/15 text-primary-text"
+                        : "bg-muted text-muted-foreground",
+                  )}
+                >
                   {k + 1}
                 </span>
               ))}
@@ -212,15 +232,36 @@ export function SpeakingScreen({
     >
       {impromptu ? (
         <>
-          <Link href="/ielts/impromptu/history" className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-muted"><History className="size-4" aria-hidden /><span className="hidden sm:inline">{tr("s4.history")}</span></Link>
+          <Link
+            href="/ielts/impromptu/history"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-muted"
+          >
+            <History className="size-4" aria-hidden />
+            <span className="hidden sm:inline">{tr("s4.history")}</span>
+          </Link>
           {impromptu.settingsSlot}
         </>
       ) : (
         <>
           <span className="hidden sm:block">
-            <HeaderTabs label="Part" items={[1, 2, 3].map((p) => ({ key: String(p), active: p === q.part, disabled: !parts.includes(p), label: <>Part {p}{parts.includes(p) && partDone(p) && <Check className="size-3.5" aria-hidden />}</> }))} />
+            <HeaderTabs
+              label="Part"
+              items={[1, 2, 3].map((p) => ({
+                key: String(p),
+                active: p === q.part,
+                disabled: !parts.includes(p),
+                label: (
+                  <>
+                    Part {p}
+                    {parts.includes(p) && partDone(p) && <Check className="size-3.5" aria-hidden />}
+                  </>
+                ),
+              }))}
+            />
           </span>
-          <Button size="form" className="h-11 rounded-full px-4 font-bold" disabled={finishing || recording} onClick={() => void finish()}>{tr("s4.finish")}</Button>
+          <Button size="form" className="h-11 rounded-full px-4 font-bold" disabled={finishing || recording} onClick={() => void finish()}>
+            {tr("s4.finish")}
+          </Button>
         </>
       )}
     </WsHeader>
@@ -236,20 +277,35 @@ export function SpeakingScreen({
         <section aria-label={tr("s4.examiner")} className="space-y-4">
           {!impromptu && q.intro && (
             <div className="flex items-start gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted"><User className="size-4" aria-hidden /></span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted">
+                <User className="size-4" aria-hidden />
+              </span>
               <div>
                 <p className="text-xs text-muted-foreground">{tr("s4.examiner")}</p>
                 <p className="text-[15px]">{q.intro}</p>
               </div>
             </div>
           )}
-          {impromptu && <span className="inline-flex rounded-full border px-3 py-1 text-xs font-medium">Part {q.part}{data.category ? ` · ${tr(`s4.cat.${data.category}`)}` : ""}</span>}
-          {ttsError && !impromptu && <p role="alert" className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">{tr("s4.ttsErr")}</p>}
+          {impromptu && (
+            <span className="inline-flex rounded-full border px-3 py-1 text-xs font-medium">
+              Part {q.part}
+              {data.category ? ` · ${tr(`s4.cat.${data.category}`)}` : ""}
+            </span>
+          )}
+          {ttsError && !impromptu && (
+            <p role="alert" className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">
+              {tr("s4.ttsErr")}
+            </p>
+          )}
           {q.cue ? (
             <div className="rounded-2xl border bg-card p-4 sm:p-5">
               <p className="text-lg font-semibold">{q.cue.title}</p>
               <p className="mt-2 text-sm text-muted-foreground">{tr("s4.youShouldSay")}</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5">{q.cue.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                {q.cue.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
             </div>
           ) : (
             <>
@@ -259,13 +315,20 @@ export function SpeakingScreen({
           )}
           {!impromptu && (
             <button type="button" className={outlineBtn} onClick={() => speak(q.cue ? q.cue.title : q.text)}>
-              <Play className="size-4" aria-hidden />{tr("s4.listen")}
+              <Play className="size-4" aria-hidden />
+              {tr("s4.listen")}
             </button>
           )}
           {impromptu && toolkit && (
             <div className="space-y-3">
-              <button type="button" aria-expanded={hints} onClick={() => setHints((h) => !h)} className={cn(outlineBtn, hints && "border-primary text-primary-text")}>
-                <Lightbulb className="size-4" aria-hidden />{tr("s4.hint")}
+              <button
+                type="button"
+                aria-expanded={hints}
+                onClick={() => setHints((h) => !h)}
+                className={cn(outlineBtn, hints && "border-primary text-primary-text")}
+              >
+                <Lightbulb className="size-4" aria-hidden />
+                {tr("s4.hint")}
               </button>
               {hints && (
                 <div className="space-y-3 rounded-2xl border bg-card p-4">
@@ -274,7 +337,13 @@ export function SpeakingScreen({
                   {!!toolkit.phrases?.length && (
                     <div>
                       <p className="text-xs font-medium text-muted-foreground">{tr("s4.phrases")}</p>
-                      <div className="mt-1 flex flex-wrap gap-1.5">{toolkit.phrases.map((p) => <span key={p} className="rounded-full bg-muted px-2.5 py-1 text-xs">{p}</span>)}</div>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {toolkit.phrases.map((p) => (
+                          <span key={p} className="rounded-full bg-muted px-2.5 py-1 text-xs">
+                            {p}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
                   {!!toolkit.try_phrases?.length && (
@@ -282,21 +351,44 @@ export function SpeakingScreen({
                       <p className="text-xs font-medium text-muted-foreground">{tr("s4.tryUse")}</p>
                       <div className="mt-1 flex flex-wrap gap-1.5">
                         {toolkit.try_phrases.slice(0, 3).map((p) => (
-                          <button key={p} type="button" onClick={() => setNotes((n) => `${n}${n && !n.endsWith(" ") ? " " : ""}${p} `)} className="rounded-full border border-primary/40 px-2.5 py-1 text-xs text-primary-text hover:bg-primary/10">+ {p}</button>
+                          <button
+                            key={p}
+                            type="button"
+                            onClick={() => setNotes((n) => `${n}${n && !n.endsWith(" ") ? " " : ""}${p} `)}
+                            className="rounded-full border border-primary/40 px-2.5 py-1 text-xs text-primary-text hover:bg-primary/10"
+                          >
+                            + {p}
+                          </button>
                         ))}
                       </div>
                     </div>
                   )}
                   <label className="block text-xs font-medium text-muted-foreground">
                     {tr("s4.notes")}
-                    <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={tr("s4.notesPh")} rows={3} className="mt-1 w-full rounded-xl border bg-background p-2 text-sm text-foreground" />
+                    <textarea
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder={tr("s4.notesPh")}
+                      rows={3}
+                      className="mt-1 w-full rounded-xl border bg-background p-2 text-sm text-foreground"
+                    />
                   </label>
                   {q.part === 1 && !!toolkit.openers?.length && (
                     <div>
-                      <button type="button" className="text-sm font-medium text-primary-text underline-offset-2 hover:underline" onClick={() => setOpener((o) => !o)}>{tr("s4.opener")}</button>
+                      <button
+                        type="button"
+                        className="text-sm font-medium text-primary-text underline-offset-2 hover:underline"
+                        onClick={() => setOpener((o) => !o)}
+                      >
+                        {tr("s4.opener")}
+                      </button>
                       {opener && (
                         <div className="mt-2 space-y-1 rounded-xl bg-muted p-3 text-sm">
-                          {toolkit.openers.map((o) => <p key={o} className="italic">“{o}”</p>)}
+                          {toolkit.openers.map((o) => (
+                            <p key={o} className="italic">
+                              “{o}”
+                            </p>
+                          ))}
                           <p className="text-xs text-muted-foreground">{tr("s4.openerNote")}</p>
                         </div>
                       )}
@@ -311,52 +403,103 @@ export function SpeakingScreen({
         <section aria-label="Recorder" className="flex flex-col items-center gap-4 rounded-3xl border bg-card p-5 sm:p-8">
           <div className="flex w-full items-center justify-between text-sm">
             <span className="text-muted-foreground">Part {q.part}</span>
-            <span className={cn("inline-flex items-center gap-1.5 font-semibold tabular-nums", phase === "rec" && "text-destructive")} role="timer">
-              {phase === "prep" ? fill(tr("s4.prepare"), { t: mmss(prepLeft) }) : phase === "done" && last ? fill(tr("s4.recorded"), { t: mmss(Math.round(last.durationMs / 1000)) }) : <>{phase === "rec" && <Mic className="size-4" aria-hidden />}{mmss(seconds)} / {mmss(MAX[q.part])}</>}
+            <span
+              className={cn("inline-flex items-center gap-1.5 font-semibold tabular-nums", phase === "rec" && "text-destructive")}
+              role="timer"
+            >
+              {phase === "prep" ? (
+                fill(tr("s4.prepare"), { t: mmss(prepLeft) })
+              ) : phase === "done" && last ? (
+                fill(tr("s4.recorded"), { t: mmss(Math.round(last.durationMs / 1000)) })
+              ) : (
+                <>
+                  {phase === "rec" && <Mic className="size-4" aria-hidden />}
+                  {mmss(seconds)} / {mmss(MAX[q.part])}
+                </>
+              )}
             </span>
           </div>
           <div className="flex h-16 w-full items-center justify-center gap-1" aria-hidden>
             {levelBars(recording ? level : 0).map((h, i) => (
-              <i key={i} className={cn("w-1.5 rounded-full transition-[height] duration-100", recording ? "bg-primary" : "bg-muted")} style={{ height: `${Math.round(h * 64)}px` }} />
+              <i
+                key={i}
+                className={cn("w-1.5 rounded-full transition-[height] duration-100", recording ? "bg-primary" : "bg-muted")}
+                style={{ height: `${Math.round(h * 64)}px` }}
+              />
             ))}
           </div>
           {phase === "rec" ? (
-            <button type="button" onClick={stop} className={cn(primaryBtn, "h-14 min-w-44 bg-destructive text-white hover:bg-destructive/85")}>
-              <Square className="size-4 fill-current" aria-hidden />{tr("s4.stop")}
+            <button
+              type="button"
+              onClick={stop}
+              className={cn(primaryBtn, "h-14 min-w-44 bg-destructive text-white hover:bg-destructive/85")}
+            >
+              <Square className="size-4 fill-current" aria-hidden />
+              {tr("s4.stop")}
             </button>
           ) : phase === "done" ? (
             <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" className={outlineBtn} onClick={() => void record()}>{tr("s4.recordAgain")}</button>
-              <button type="button" className={primaryBtn} onClick={() => last && void upload(last)}>{qs.every((x) => x === q || done.has(x.index)) ? tr("s4.submit") : tr("s4.nextPart")}</button>
+              <button type="button" className={outlineBtn} onClick={() => void record()}>
+                {tr("s4.recordAgain")}
+              </button>
+              <button type="button" className={primaryBtn} onClick={() => last && void upload(last)}>
+                {qs.every((x) => x === q || done.has(x.index)) ? tr("s4.submit") : tr("s4.nextPart")}
+              </button>
             </div>
           ) : phase === "uploading" ? (
-            <p className="text-sm text-muted-foreground" role="status">{finishing ? tr("s4.finishing") : tr("s4.uploading")}</p>
+            <p className="text-sm text-muted-foreground" role="status">
+              {finishing ? tr("s4.finishing") : tr("s4.uploading")}
+            </p>
           ) : phase === "uploadErr" ? (
             <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
               {tr("s4.uploadErr")}
-              <button type="button" className={outlineBtn} onClick={() => last && void upload(last)}>{tr("s4.retryUpload")}</button>
+              <button type="button" className={outlineBtn} onClick={() => last && void upload(last)}>
+                {tr("s4.retryUpload")}
+              </button>
             </div>
           ) : (
             <>
               <button type="button" onClick={() => void record()} disabled={finishing} className={cn(primaryBtn, "h-14 min-w-44")}>
-                <Mic className="size-5" aria-hidden />{q.part === 2 ? tr("s4.startSpeaking") : tr("s4.startRecord")}
+                <Mic className="size-5" aria-hidden />
+                {q.part === 2 ? tr("s4.startSpeaking") : tr("s4.startRecord")}
               </button>
-              <p className="max-w-sm text-center text-xs text-muted-foreground">{phase === "prep" ? tr("s4.prepHint") : fill(tr("s4.recordHint"), { n: MAX[q.part] })}</p>
+              <p className="max-w-sm text-center text-xs text-muted-foreground">
+                {phase === "prep" ? tr("s4.prepHint") : fill(tr("s4.recordHint"), { n: MAX[q.part] })}
+              </p>
             </>
           )}
           <p className="w-full rounded-xl bg-muted px-3 py-2 text-center text-sm text-muted-foreground">{hintLine}</p>
           {(phase === "ready" || phase === "prep") && (
-            <button type="button" className="text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={() => void skip()}>{tr("s4.skipQ")}</button>
+            <button type="button" className="text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={() => void skip()}>
+              {tr("s4.skipQ")}
+            </button>
           )}
         </section>
       </div>
 
-      <EditDialog open={phase === "silent"} onOpenChange={(o) => !o && setPhase("ready")} title={tr("s4.silentTitle")} closeLabel={tr("s4.close")}>
+      <EditDialog
+        open={phase === "silent"}
+        onOpenChange={(o) => !o && setPhase("ready")}
+        title={tr("s4.silentTitle")}
+        closeLabel={tr("s4.close")}
+      >
         <p className="font-semibold">{tr("s4.silentBody")}</p>
         <p className="mt-1 text-sm text-muted-foreground">{tr("s4.silentHint")}</p>
         <DialogActions>
-          <Button type="button" variant="card" size="form" onClick={() => { setPhase("ready"); void skip(); }}>{tr("s4.skipQ")}</Button>
-          <Button type="button" size="form" className="font-bold" onClick={() => void record()}>{tr("s4.recordAgain")}</Button>
+          <Button
+            type="button"
+            variant="card"
+            size="form"
+            onClick={() => {
+              setPhase("ready");
+              void skip();
+            }}
+          >
+            {tr("s4.skipQ")}
+          </Button>
+          <Button type="button" size="form" className="font-bold" onClick={() => void record()}>
+            {tr("s4.recordAgain")}
+          </Button>
         </DialogActions>
       </EditDialog>
       <ConfirmDialog

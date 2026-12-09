@@ -49,7 +49,8 @@ export function useListNav() {
       latest.current = target;
       start(() => router.replace(target, { scroll: false }));
       window.setTimeout(() => {
-        if (latest.current === target && window.location.pathname + window.location.search === from && from !== target) window.location.replace(target);
+        if (latest.current === target && window.location.pathname + window.location.search === from && from !== target)
+          window.location.replace(target);
       }, NAV_FALLBACK_MS);
     },
     [router, pathname, search],
@@ -57,11 +58,26 @@ export function useListNav() {
   return { go, pending, search };
 }
 
-function SearchBox({ value, placeholder, locale, onChange }: { value: string; placeholder: string; locale: Locale; onChange: (q: string) => void }) {
+function SearchBox({
+  value,
+  placeholder,
+  locale,
+  onChange,
+}: {
+  value: string;
+  placeholder: string;
+  locale: Locale;
+  onChange: (q: string) => void;
+}) {
   const [text, setText] = useState(value);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => setText(value), [value]);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
   const push = (next: string) => {
     if (timer.current) clearTimeout(timer.current);
     if (next.trim() !== value) onChange(next);
@@ -83,14 +99,19 @@ function SearchBox({ value, placeholder, locale, onChange }: { value: string; pl
           const next = e.target.value;
           timer.current = setTimeout(() => push(next), DEBOUNCE_MS);
         }}
-        onKeyDown={(e) => { if (e.key === "Enter") push(text); }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") push(text);
+        }}
         className="h-12 w-full rounded-xl border border-input bg-card pl-10 pr-11 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-11 md:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button
           type="button"
           aria-label={t(locale, "list.clearSearch")}
-          onClick={() => { setText(""); push(""); }}
+          onClick={() => {
+            setText("");
+            push("");
+          }}
           className="absolute right-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted max-md:size-11"
         >
           <X className="size-4" aria-hidden />
@@ -100,15 +121,27 @@ function SearchBox({ value, placeholder, locale, onChange }: { value: string; pl
   );
 }
 
-const selectClass = "h-11 max-w-[220px] min-w-0 rounded-[10px] border border-input bg-card pl-2.5 pr-7 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-9 md:text-sm";
+const selectClass =
+  "h-11 max-w-[220px] min-w-0 rounded-[10px] border border-input bg-card pl-2.5 pr-7 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-9 md:text-sm";
 
 function FilterControl({
-  def, value, counts, locale, onPick,
-}: { def: ListFilterDef; value: string; counts?: Record<string, number>; locale: Locale; onPick: (v: string) => void }) {
+  def,
+  value,
+  counts,
+  locale,
+  onPick,
+}: {
+  def: ListFilterDef;
+  value: string;
+  counts?: Record<string, number>;
+  locale: Locale;
+  onPick: (v: string) => void;
+}) {
   const options = [{ value: "all", label: t(locale, "list.all") }, ...def.options];
   const countOf = (v: string) => counts?.[v];
   const dead = (v: string) => counts !== undefined && countOf(v) === 0 && v !== value;
-  const text = (o: { value: string; label: string }) => (countOf(o.value) !== undefined ? `${o.label} · ${countOf(o.value)!.toLocaleString(locale)}` : o.label);
+  const text = (o: { value: string; label: string }) =>
+    countOf(o.value) !== undefined ? `${o.label} · ${countOf(o.value)!.toLocaleString(locale)}` : o.label;
   const pills = options.length <= 5 && options.reduce((n, o) => n + o.label.length, 0) <= 30;
   return (
     <div className="flex min-w-0 flex-none flex-col gap-1" role="group" aria-label={def.label} data-testid={`filter-${def.key}`}>
@@ -124,7 +157,9 @@ function FilterControl({
               onClick={() => onPick(o.value)}
               className={cn(
                 "inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors disabled:opacity-40",
-                o.value === value ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground",
+                o.value === value
+                  ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {text(o)}
@@ -139,14 +174,32 @@ function FilterControl({
         className={cn(selectClass, pills && "md:hidden")}
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value} disabled={dead(o.value)}>{text(o)}</option>
+          <option key={o.value} value={o.value} disabled={dead(o.value)}>
+            {text(o)}
+          </option>
         ))}
       </select>
     </div>
   );
 }
 
-function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total: number; page: number; size: number; defaultSize: number; locale: Locale; onGo: (patch: Patch) => void; onSize: (patch: Patch) => void }) {
+function Pager({
+  total,
+  page,
+  size,
+  defaultSize,
+  locale,
+  onGo,
+  onSize,
+}: {
+  total: number;
+  page: number;
+  size: number;
+  defaultSize: number;
+  locale: Locale;
+  onGo: (patch: Patch) => void;
+  onSize: (patch: Patch) => void;
+}) {
   const pages = pageCount(total, size);
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(locale, key), vars);
   useEffect(() => {
@@ -155,25 +208,38 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
       const wanted = defaultSize * (SIZE_MULTIPLIERS.includes(stored as 1 | 2 | 4) ? stored : 1);
       const hasSize = new URLSearchParams(window.location.search).has("size");
       if (!hasSize && wanted !== defaultSize && wanted !== size) onSize({ size: wanted });
-    } catch {
-    }
+    } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   if (pages <= 1 && size === defaultSize) return null;
   const cur = Math.min(page, pages);
   const nav = "grid size-9 place-items-center rounded-lg border text-sm disabled:opacity-40 max-md:size-11";
   return (
-    <nav aria-label={tr("list.pagination")} className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t bg-background/95 py-2.5 shadow-[0_-8px_16px_-12px_rgba(0,0,0,.25)] backdrop-blur max-md:justify-center" data-testid="list-pager">
+    <nav
+      aria-label={tr("list.pagination")}
+      className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t bg-background/95 py-2.5 shadow-[0_-8px_16px_-12px_rgba(0,0,0,.25)] backdrop-blur max-md:justify-center"
+      data-testid="list-pager"
+    >
       <span className="flex-1 text-sm text-muted-foreground max-md:hidden">{tr("list.items", { n: total.toLocaleString(locale) })}</span>
       <span className="flex items-center gap-1">
-        <button type="button" className={cn(nav, "bg-card hover:bg-muted")} disabled={cur <= 1} aria-label={tr("list.prev")} onClick={() => onGo({ page: cur - 1 })}>
+        <button
+          type="button"
+          className={cn(nav, "bg-card hover:bg-muted")}
+          disabled={cur <= 1}
+          aria-label={tr("list.prev")}
+          onClick={() => onGo({ page: cur - 1 })}
+        >
           <ChevronLeft className="size-4" aria-hidden />
         </button>
-        <span className="md:hidden px-3 text-sm tabular-nums" data-testid="page-compact">{tr("list.pageOf", { page: cur, pages })}</span>
+        <span className="md:hidden px-3 text-sm tabular-nums" data-testid="page-compact">
+          {tr("list.pageOf", { page: cur, pages })}
+        </span>
         <span className="flex items-center gap-1 max-md:hidden">
           {pageNumbers(cur, pages).map((n, i) =>
             n === "…" ? (
-              <span key={`gap${i}`} aria-hidden className="px-1 text-muted-foreground">…</span>
+              <span key={`gap${i}`} aria-hidden className="px-1 text-muted-foreground">
+                …
+              </span>
             ) : (
               <button
                 key={n}
@@ -181,14 +247,24 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
                 aria-label={tr("list.page", { n })}
                 aria-current={n === cur ? "page" : undefined}
                 onClick={() => onGo({ page: n })}
-                className={cn(nav, "min-w-9 px-2 tabular-nums", n === cur ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}
+                className={cn(
+                  nav,
+                  "min-w-9 px-2 tabular-nums",
+                  n === cur ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+                )}
               >
                 {n}
               </button>
             ),
           )}
         </span>
-        <button type="button" className={cn(nav, "bg-card hover:bg-muted")} disabled={cur >= pages} aria-label={tr("list.next")} onClick={() => onGo({ page: cur + 1 })}>
+        <button
+          type="button"
+          className={cn(nav, "bg-card hover:bg-muted")}
+          disabled={cur >= pages}
+          aria-label={tr("list.next")}
+          onClick={() => onGo({ page: cur + 1 })}
+        >
           <ChevronRight className="size-4" aria-hidden />
         </button>
       </span>
@@ -197,19 +273,40 @@ function Pager({ total, page, size, defaultSize, locale, onGo, onSize }: { total
         value={size}
         onChange={(e) => {
           const next = Number(e.target.value);
-          try { localStorage.setItem(SIZE_KEY, String(next / defaultSize)); } catch { }
+          try {
+            localStorage.setItem(SIZE_KEY, String(next / defaultSize));
+          } catch {}
           onSize({ size: next === defaultSize ? 0 : next });
         }}
         className="ml-auto h-9 max-w-[140px] flex-1 rounded-[10px] border border-input bg-card px-2 text-sm max-md:hidden"
       >
-        {SIZE_MULTIPLIERS.map((m) => <option key={m} value={defaultSize * m}>{tr("list.perPage", { n: defaultSize * m })}</option>)}
+        {SIZE_MULTIPLIERS.map((m) => (
+          <option key={m} value={defaultSize * m}>
+            {tr("list.perPage", { n: defaultSize * m })}
+          </option>
+        ))}
       </select>
     </nav>
   );
 }
 
 export function ListFrame({
-  locale, placeholder, filters = [], facets = {}, state, total, defaultSize, paging = true, searchable = true, footer, empty, children, toolbarExtra, onFilterChange, onClear, collapseFilters,
+  locale,
+  placeholder,
+  filters = [],
+  facets = {},
+  state,
+  total,
+  defaultSize,
+  paging = true,
+  searchable = true,
+  footer,
+  empty,
+  children,
+  toolbarExtra,
+  onFilterChange,
+  onClear,
+  collapseFilters,
 }: {
   locale: Locale;
   placeholder: string;
@@ -255,13 +352,29 @@ export function ListFrame({
             className="inline-flex h-12 items-center gap-2 rounded-xl border bg-card px-4 text-sm font-medium hover:bg-muted md:h-11"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
-            {tr("list.filter")}{chosen.length > 0 && ` · ${chosen.length}`}
+            {tr("list.filter")}
+            {chosen.length > 0 && ` · ${chosen.length}`}
           </button>
         )}
         {filters.length > 0 && (!collapseFilters || filtersOpen || chosen.length > 0) && (
-          <div className={cn("-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto scroll-fade-x px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0", collapseFilters && "basis-full")}>
+          <div
+            className={cn(
+              "-mx-4 flex w-[calc(100%+2rem)] gap-3 overflow-x-auto scroll-fade-x px-4 pb-1 md:mx-0 md:w-auto md:flex-wrap md:items-end md:gap-x-4 md:gap-y-3 md:overflow-visible md:px-0 md:pb-0",
+              collapseFilters && "basis-full",
+            )}
+          >
             {filters.map((f) => (
-              <FilterControl key={f.key} def={f} value={state.filters[f.key] ?? "all"} counts={facets[f.key]} locale={locale} onPick={(v) => { onFilterChange?.(f.key, v); go({ filters: { [f.key]: v } }); }} />
+              <FilterControl
+                key={f.key}
+                def={f}
+                value={state.filters[f.key] ?? "all"}
+                counts={facets[f.key]}
+                locale={locale}
+                onPick={(v) => {
+                  onFilterChange?.(f.key, v);
+                  go({ filters: { [f.key]: v } });
+                }}
+              />
             ))}
           </div>
         )}
@@ -269,14 +382,27 @@ export function ListFrame({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span aria-live="polite" data-testid="list-count">{tr("list.results", { n: total.toLocaleString(locale) })}</span>
+        <span aria-live="polite" data-testid="list-count">
+          {tr("list.results", { n: total.toLocaleString(locale) })}
+        </span>
         {chosen.map((f) => {
           const value = state.filters[f.key];
           const label = f.options.find((o) => o.value === value)?.label ?? value;
           return (
-            <span key={f.key} className="inline-flex h-7 items-center gap-1 rounded-full bg-primary/10 pl-3 pr-1 text-xs font-medium text-primary-text">
+            <span
+              key={f.key}
+              className="inline-flex h-7 items-center gap-1 rounded-full bg-primary/10 pl-3 pr-1 text-xs font-medium text-primary-text"
+            >
               {f.label}: {label}
-              <button type="button" aria-label={tr("list.removeFilter", { name: f.label })} onClick={() => { onFilterChange?.(f.key, "all"); go({ filters: { [f.key]: "all" } }); }} className="grid size-5 place-items-center rounded-full hover:bg-primary/15">
+              <button
+                type="button"
+                aria-label={tr("list.removeFilter", { name: f.label })}
+                onClick={() => {
+                  onFilterChange?.(f.key, "all");
+                  go({ filters: { [f.key]: "all" } });
+                }}
+                className="grid size-5 place-items-center rounded-full hover:bg-primary/15"
+              >
                 <X className="size-3" aria-hidden />
               </button>
             </span>
@@ -293,7 +419,10 @@ export function ListFrame({
         {total === 0 ? (empty ?? <NoMatch q={state.q} locale={locale} onClear={clearAll} />) : children}
       </div>
 
-      {footer ?? (paging && total > 0 && <Pager total={total} page={state.page} size={state.size} defaultSize={defaultSize} locale={locale} onGo={toTop} onSize={go} />)}
+      {footer ??
+        (paging && total > 0 && (
+          <Pager total={total} page={state.page} size={state.size} defaultSize={defaultSize} locale={locale} onGo={toTop} onSize={go} />
+        ))}
     </div>
   );
 }
@@ -302,7 +431,11 @@ function NoMatch({ q, locale, onClear }: { q: string; locale: Locale; onClear: (
   return (
     <div className="flex flex-col items-center gap-3 rounded-[20px] border bg-card px-6 py-10 text-center" data-testid="list-nomatch">
       <p className="text-muted-foreground">{q ? fill(t(locale, "list.noMatch"), { q }) : t(locale, "list.noMatchFilter")}</p>
-      <button type="button" onClick={onClear} className="inline-flex h-11 items-center rounded-xl border bg-card px-4 text-sm font-medium hover:bg-muted">
+      <button
+        type="button"
+        onClick={onClear}
+        className="inline-flex h-11 items-center rounded-xl border bg-card px-4 text-sm font-medium hover:bg-muted"
+      >
         {t(locale, "list.clear")}
       </button>
     </div>

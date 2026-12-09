@@ -14,10 +14,24 @@ export async function grammarTopic(ctx: UserContext, slug: string) {
   if (!topic) throw new AppError("topic_not_found");
   const tier = c.tiers.find((t) => t.id === topic.tier_id)!;
   const progress = await myProgress(ctx);
-  const lessons = c.lessons.filter((l) => l.topic_id === topic.id).sort((a, b) => a.sort_order - b.sort_order).map((l) => {
-    const p = progress.get(l.id);
-    return { id: l.id, slug: l.slug, name_en: l.name_en, name_vi: l.name_vi, focus: l.focus, status: l.status, questions: practiceOf(c, l.id).length, at: p?.current_index ?? 0, done: Boolean(p?.completed_at), correct: p?.correct_count ?? 0 };
-  });
+  const lessons = c.lessons
+    .filter((l) => l.topic_id === topic.id)
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((l) => {
+      const p = progress.get(l.id);
+      return {
+        id: l.id,
+        slug: l.slug,
+        name_en: l.name_en,
+        name_vi: l.name_vi,
+        focus: l.focus,
+        status: l.status,
+        questions: practiceOf(c, l.id).length,
+        at: p?.current_index ?? 0,
+        done: Boolean(p?.completed_at),
+        correct: p?.correct_count ?? 0,
+      };
+    });
   return { topic, tier: { code: tier.code, name_en: tier.name_en, name_vi: tier.name_vi, band_label: tier.band_label }, lessons };
 }
 
@@ -36,9 +50,16 @@ export async function grammarLesson(ctx: UserContext, topicSlug: string, lessonS
   const c = await grammarCatalog();
   const lesson = findLesson(c, topicSlug, lessonSlug);
   const text = check<{ content_vi: string | null; content_en: string | null; high_band_examples: string[] }>(
-    await contentDb().from("grammar_lessons").select("content_vi, content_en, high_band_examples").eq("id", lesson.id).eq("version", lesson.version).single(),
+    await contentDb()
+      .from("grammar_lessons")
+      .select("content_vi, content_en, high_band_examples")
+      .eq("id", lesson.id)
+      .eq("version", lesson.version)
+      .single(),
   );
-  const lang = check<{ grammar_explain_lang: "vi" | "en" }>(await ctx.db.from("user_settings").select("grammar_explain_lang").eq("user_id", ctx.userId).single());
+  const lang = check<{ grammar_explain_lang: "vi" | "en" }>(
+    await ctx.db.from("user_settings").select("grammar_explain_lang").eq("user_id", ctx.userId).single(),
+  );
   const p = (await myProgress(ctx)).get(lesson.id);
   const ordered = orderedLessons(c);
   const i = ordered.findIndex((l) => l.id === lesson.id);
@@ -46,9 +67,16 @@ export async function grammarLesson(ctx: UserContext, topicSlug: string, lessonS
   const nextTopic = next && c.topics.find((t) => t.id === next.topic_id);
   const topic = c.topics.find((t) => t.id === lesson.topic_id);
   return {
-    id: lesson.id, kind: lesson.kind, slug: lesson.slug, name_en: lesson.name_en, name_vi: lesson.name_vi, focus: lesson.focus,
+    id: lesson.id,
+    kind: lesson.kind,
+    slug: lesson.slug,
+    name_en: lesson.name_en,
+    name_vi: lesson.name_vi,
+    focus: lesson.focus,
     topic: topic ? { slug: topic.slug, name_en: topic.name_en, name_vi: topic.name_vi } : null,
-    ...text, explainLang: lang.grammar_explain_lang, aiAvailable: aiAvailable(),
+    ...text,
+    explainLang: lang.grammar_explain_lang,
+    aiAvailable: aiAvailable(),
     questions: practiceOf(c, lesson.id).length,
     progress: { at: p?.current_index ?? 0, done: Boolean(p?.completed_at), correct: p?.correct_count ?? 0, answers: p?.answers ?? {} },
     next: next && nextTopic ? { topicSlug: nextTopic.slug, lessonSlug: next.slug, name_en: next.name_en, name_vi: next.name_vi } : null,
@@ -68,8 +96,13 @@ export async function grammarExercises(ctx: UserContext, lessonId: string) {
 
 export function publicExercise(e: ExerciseRow, reveal: boolean) {
   return {
-    id: e.id, type: e.type, prompt: e.prompt, options: e.options,
-    ...(reveal ? { answers: e.answers, alreadyCorrect: e.already_correct, explanationVi: e.explanation_vi, explanationEn: e.explanation_en } : {}),
+    id: e.id,
+    type: e.type,
+    prompt: e.prompt,
+    options: e.options,
+    ...(reveal
+      ? { answers: e.answers, alreadyCorrect: e.already_correct, explanationVi: e.explanation_vi, explanationEn: e.explanation_en }
+      : {}),
   };
 }
 
@@ -105,17 +138,37 @@ export async function answerGrammar(
   if (!e) throw new AppError("exercise_not_found");
   const shown = input.alreadyCorrect ? "__ok__" : input.answer;
   const g = await grade(ctx, e, input.answer, Boolean(input.alreadyCorrect), Boolean(input.retry));
-  const base = { answers: e.answers, alreadyCorrect: e.already_correct, explanationVi: e.explanation_vi, explanationEn: e.explanation_en, aiNoteVi: "aiNoteVi" in g ? g.aiNoteVi : undefined };
+  const base = {
+    answers: e.answers,
+    alreadyCorrect: e.already_correct,
+    explanationVi: e.explanation_vi,
+    explanationEn: e.explanation_en,
+    aiNoteVi: "aiNoteVi" in g ? g.aiNoteVi : undefined,
+  };
   if (g.verdict === "typo") return { verdict: "typo", answers: [], alreadyCorrect: false, explanationVi: null, explanationEn: null, xp: 0 };
 
   let xp = 0;
   if (g.verdict === "correct") {
     if (await awardXpOnce(ctx, "grammar_correct", e.id)) xp = 10;
-    if (input.fromMistakes) check(await ctx.db.from("grammar_mistakes").update({ resolved_at: new Date().toISOString() }).eq("exercise_ref", e.id));
+    if (input.fromMistakes)
+      check(await ctx.db.from("grammar_mistakes").update({ resolved_at: new Date().toISOString() }).eq("exercise_ref", e.id));
   } else {
-    const old = check<{ id: string; wrong_count: number } | null>(await ctx.db.from("grammar_mistakes").select("id, wrong_count").eq("exercise_ref", e.id).maybeSingle());
-    if (old) check(await ctx.db.from("grammar_mistakes").update({ user_answer: shown, wrong_count: old.wrong_count + 1, resolved_at: null }).eq("id", old.id));
-    else check(await ctx.db.from("grammar_mistakes").insert({ user_id: ctx.userId, exercise_ref: e.id, lesson_ref: e.lesson_id, user_answer: shown }));
+    const old = check<{ id: string; wrong_count: number } | null>(
+      await ctx.db.from("grammar_mistakes").select("id, wrong_count").eq("exercise_ref", e.id).maybeSingle(),
+    );
+    if (old)
+      check(
+        await ctx.db
+          .from("grammar_mistakes")
+          .update({ user_answer: shown, wrong_count: old.wrong_count + 1, resolved_at: null })
+          .eq("id", old.id),
+      );
+    else
+      check(
+        await ctx.db
+          .from("grammar_mistakes")
+          .insert({ user_id: ctx.userId, exercise_ref: e.id, lesson_ref: e.lesson_id, user_answer: shown }),
+      );
   }
 
   if (!input.fromMistakes) {
@@ -132,8 +185,13 @@ export async function answerGrammar(
       check(
         await ctx.db.from("grammar_progress").upsert(
           {
-            user_id: ctx.userId, lesson_ref: e.lesson_id, content_version: version, answers, correct_count: correctCount,
-            current_index: Math.min(index, list.length), completed_at: complete ? (p?.completed_at ?? new Date().toISOString()) : null,
+            user_id: ctx.userId,
+            lesson_ref: e.lesson_id,
+            content_version: version,
+            answers,
+            correct_count: correctCount,
+            current_index: Math.min(index, list.length),
+            completed_at: complete ? (p?.completed_at ?? new Date().toISOString()) : null,
           },
           { onConflict: "user_id,lesson_ref" },
         ),
@@ -151,5 +209,9 @@ export async function checkGrammarSentence(ctx: UserContext, lessonId: string, s
   const c = await grammarCatalog();
   const lesson = c.lessons.find((l) => l.id === lessonId);
   if (!lesson) throw new AppError("lesson_not_found");
-  return askNow(grammarSentence, { focus: `${lesson.name_en}: ${lesson.focus ?? ""}`, sentence: sentence.trim().slice(0, 400) }, ctx.userId);
+  return askNow(
+    grammarSentence,
+    { focus: `${lesson.name_en}: ${lesson.focus ?? ""}`, sentence: sentence.trim().slice(0, 400) },
+    ctx.userId,
+  );
 }

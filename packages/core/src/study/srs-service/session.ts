@@ -19,8 +19,14 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
     if (!w || w.missingMeaning) return null;
     const lib = w.kind === "word" && w.contentRef ? library.get(w.contentRef) : undefined;
     return {
-      text: w.text, pos: lib?.pos ?? null, cefr: lib?.cefr ?? null, ipaUs: lib?.ipaUs ?? null, definitionEn: lib?.definitionEn ?? null,
-      exampleEn: lib?.exampleEn ?? null, meaningVi: w.meaningVi, variants: lib?.variants ?? [],
+      text: w.text,
+      pos: lib?.pos ?? null,
+      cefr: lib?.cefr ?? null,
+      ipaUs: lib?.ipaUs ?? null,
+      definitionEn: lib?.definitionEn ?? null,
+      exampleEn: lib?.exampleEn ?? null,
+      meaningVi: w.meaningVi,
+      variants: lib?.variants ?? [],
       ...(lib?.hasEntry ? { hasEntry: true, forms: lib.forms, collocations: lib.collocations.slice(0, 3) } : {}),
     };
   };
@@ -29,7 +35,9 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
   const canSentence = settings.exercises.includes("sentence") && aiAvailable();
 
   if (input.kind === "new") {
-    const cards = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").order("id").range(a, b) as never);
+    const cards = await pageAll<{ user_word_id: string }>(
+      (a, b) => ctx.db.from("srs_cards").select("user_word_id").order("id").range(a, b) as never,
+    );
     const withCards = new Set(cards.map((c) => c.user_word_id));
     const ids = input.userWordIds?.length ? input.userWordIds : mine.filter((w) => !withCards.has(w.id)).map((w) => w.id);
     for (const id of ids) {
@@ -45,8 +53,9 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
     }
   } else {
     const nowIso = new Date().toISOString();
-    const due = await pageAll<{ user_word_id: string; direction: SrsDirection; due: string }>((a, b) =>
-      ctx.db.from("srs_cards").select("user_word_id, direction, due").lte("due", nowIso).order("due").order("id").range(a, b) as never,
+    const due = await pageAll<{ user_word_id: string; direction: SrsDirection; due: string }>(
+      (a, b) =>
+        ctx.db.from("srs_cards").select("user_word_id, direction, due").lte("due", nowIso).order("due").order("id").range(a, b) as never,
     );
     const directions = directionsOf(settings.mode);
     for (const card of due) {
@@ -56,7 +65,15 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
       if (!word) continue;
       const mastered = mine.find((m) => m.id === card.user_word_id)?.status === "mastered";
       const exercise = exerciseFor(card.direction, settings.exercises, { random: true, canSentence: canSentence && mastered });
-      if (exercise) steps.push({ key: `${card.user_word_id}:${card.direction}`, userWordId: card.user_word_id, direction: card.direction, exercise, isNew: false, word });
+      if (exercise)
+        steps.push({
+          key: `${card.user_word_id}:${card.direction}`,
+          userWordId: card.user_word_id,
+          direction: card.direction,
+          exercise,
+          isNew: false,
+          word,
+        });
     }
   }
 
@@ -65,7 +82,13 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
   const withOptions = steps.map((s, i) => {
     const w = mine.find((m) => m.id === s.userWordId)!;
     const lib = w.contentRef ? library.get(w.contentRef) : undefined;
-    const target: ChoiceWord = { id: lib?.id ?? w.id, lemma: s.word.text, pos: s.word.pos ?? "noun", cefr: s.word.cefr, meaningVi: s.word.meaningVi };
+    const target: ChoiceWord = {
+      id: lib?.id ?? w.id,
+      lemma: s.word.text,
+      pos: s.word.pos ?? "noun",
+      cefr: s.word.cefr,
+      meaningVi: s.word.meaningVi,
+    };
     return withChoices(s, target, pool, i * 31 + s.word.text.length);
   });
   return { sessionId: randomUUID(), settings, steps: withOptions };
@@ -73,29 +96,52 @@ export async function startSession(ctx: UserContext, input: { kind: "new" | "rev
 
 export async function answerStep(
   ctx: UserContext,
-  input: { userWordId: string; direction: SrsDirection; rating: SrsRating; exercise: Exercise; usedHint?: boolean; correct: boolean; sessionId?: string },
+  input: {
+    userWordId: string;
+    direction: SrsDirection;
+    rating: SrsRating;
+    exercise: Exercise;
+    usedHint?: boolean;
+    correct: boolean;
+    sessionId?: string;
+  },
 ): Promise<{ nextDays: number }> {
   const now = new Date();
   const existing = check<({ id: string } & SrsCardState) | null>(
-    await ctx.db
+    (await ctx.db
       .from("srs_cards")
       .select("id, state, due, stability, difficulty, elapsed_days, scheduled_days, reps, lapses, last_review")
       .eq("user_word_id", input.userWordId)
       .eq("direction", input.direction)
-      .maybeSingle() as never,
+      .maybeSingle()) as never,
   );
   const next = reviewCard(existing ?? newCardState(now), input.rating, now, Boolean(input.usedHint));
   const saved = check<{ id: string }>(
     await ctx.db
       .from("srs_cards")
-      .upsert({ ...(existing ? { id: existing.id } : {}), user_id: ctx.userId, user_word_id: input.userWordId, direction: input.direction, ...next }, { onConflict: "user_word_id,direction" })
+      .upsert(
+        {
+          ...(existing ? { id: existing.id } : {}),
+          user_id: ctx.userId,
+          user_word_id: input.userWordId,
+          direction: input.direction,
+          ...next,
+        },
+        { onConflict: "user_word_id,direction" },
+      )
       .select("id")
       .single(),
   );
   check(
     await ctx.db.from("review_logs").insert({
-      user_id: ctx.userId, card_id: saved.id, rating: ratingNumber[input.rating], exercise: input.exercise,
-      used_hint: Boolean(input.usedHint), correct: input.correct, reviewed_at: now.toISOString(), session_id: input.sessionId ?? null,
+      user_id: ctx.userId,
+      card_id: saved.id,
+      rating: ratingNumber[input.rating],
+      exercise: input.exercise,
+      used_hint: Boolean(input.usedHint),
+      correct: input.correct,
+      reviewed_at: now.toISOString(),
+      session_id: input.sessionId ?? null,
     }),
   );
   return { nextDays: daysUntil(next, now) };
@@ -108,7 +154,9 @@ export async function finishSession(ctx: UserContext, sessionId: string) {
 }
 
 export async function reviewedItemCount(ctx: UserContext): Promise<number> {
-  const rows = await pageAll<{ user_word_id: string }>((a, b) => ctx.db.from("srs_cards").select("user_word_id").gt("reps", 0).order("id").range(a, b) as never);
+  const rows = await pageAll<{ user_word_id: string }>(
+    (a, b) => ctx.db.from("srs_cards").select("user_word_id").gt("reps", 0).order("id").range(a, b) as never,
+  );
   return new Set(rows.map((r) => r.user_word_id)).size;
 }
 

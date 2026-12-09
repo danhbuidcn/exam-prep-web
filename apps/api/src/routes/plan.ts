@@ -16,8 +16,10 @@ import type { Env } from "../auth";
 import { readJson } from "../request";
 import { mountRoad } from "./road";
 
-
-const answersSchema = z.record(z.string().max(100), z.object({ value: z.union([z.string().max(500), z.array(z.string().max(500)).max(10)]).optional() }));
+const answersSchema = z.record(
+  z.string().max(100),
+  z.object({ value: z.union([z.string().max(500), z.array(z.string().max(500)).max(10)]).optional() }),
+);
 const testletSchema = z.object({ ref: z.string().max(200), answers: answersSchema });
 const doneSchema = z.array(testletSchema).max(3);
 const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);

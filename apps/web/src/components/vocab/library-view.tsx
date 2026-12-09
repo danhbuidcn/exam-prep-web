@@ -35,7 +35,10 @@ export function LibraryView({
   const tr = (key: string) => t(locale, key);
   const router = useRouter();
   const [armed, setArmed] = useState(false);
-  const more = useLoadMore(initial.words, async (offset) => (await s3Action<{ total: number; words: LibraryItem[] }>("GET", libraryQuery(filter, offset))).words);
+  const more = useLoadMore(
+    initial.words,
+    async (offset) => (await s3Action<{ total: number; words: LibraryItem[] }>("GET", libraryQuery(filter, offset))).words,
+  );
 
   const studyTen = async (random: boolean) => {
     try {
@@ -58,7 +61,13 @@ export function LibraryView({
     { key: "topic", label: tr("list.f.topic"), options: TOPICS.map((v) => ({ value: v, label: tr(`topic.${v}`) })) },
   ];
   const menu = armed ? (
-    <LibraryMenu label={tr("vocab.more")} learn10={tr("vocab.learn10")} random10={tr("vocab.random10")} disabled={!initial.total} onStudy={studyTen} />
+    <LibraryMenu
+      label={tr("vocab.more")}
+      learn10={tr("vocab.learn10")}
+      random10={tr("vocab.random10")}
+      disabled={!initial.total}
+      onStudy={studyTen}
+    />
   ) : (
     <Button variant="card" className="size-11 rounded-2xl" aria-label={tr("vocab.more")} onClick={() => setArmed(true)}>
       <MoreHorizontal className="size-[18px]" aria-hidden />
@@ -71,14 +80,31 @@ export function LibraryView({
       placeholder={tr("list.search.library")}
       filters={filters}
       facets={{ cefr: { ...levels, all: Object.values(levels).reduce((n, v) => n + v, 0) } }}
-      state={{ q: filter.q, filters: { ...(filter.cefr && { cefr: filter.cefr }), ...(filter.topic && { topic: filter.topic }) }, page: 1, size: PAGE }}
+      state={{
+        q: filter.q,
+        filters: { ...(filter.cefr && { cefr: filter.cefr }), ...(filter.topic && { topic: filter.topic }) },
+        page: 1,
+        size: PAGE,
+      }}
       total={initial.total}
       defaultSize={PAGE}
       toolbarExtra={menu}
-      footer={<LoadMoreFooter shown={more.items.length} total={initial.total} batch={PAGE} pending={more.pending} failed={more.failed} onMore={more.more} locale={locale} />}
+      footer={
+        <LoadMoreFooter
+          shown={more.items.length}
+          total={initial.total}
+          batch={PAGE}
+          pending={more.pending}
+          failed={more.failed}
+          onMore={more.more}
+          locale={locale}
+        />
+      }
     >
       <ListGrid dense>
-        {more.items.map((w) => <WordCard key={w.id} word={w} locale={locale} />)}
+        {more.items.map((w) => (
+          <WordCard key={w.id} word={w} locale={locale} />
+        ))}
       </ListGrid>
     </ListFrame>
   );

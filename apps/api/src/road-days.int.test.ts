@@ -33,7 +33,8 @@ describe.skipIf(!hasSupabase)("Q11 road by day endpoints", () => {
   it("finishing the required items opens the next day at once (learn ahead) and reaches today's target", async () => {
     const today = await json(await call("GET", "/ielts/road/today"));
     let last;
-    for (const item of today.items.filter((i: { required: boolean }) => i.required)) last = await json(await call("POST", `/ielts/road/items/${item.key}/done`));
+    for (const item of today.items.filter((i: { required: boolean }) => i.required))
+      last = await json(await call("POST", `/ielts/road/items/${item.key}/done`));
     expect(last).toMatchObject({ day: 1, reached: true, firstToday: true, streak: 1, dayDone: true, current: 2 });
     const again = await json(await call("GET", "/ielts/road/today"));
     expect(again).toMatchObject({ day: 2, reached: true, streak: 1 });
@@ -77,14 +78,35 @@ describe.skipIf(!hasSupabase)("Q11 road by day endpoints", () => {
     expect(before.choices.map((c: { pace: number }) => c.pace)).toEqual([12, 9, 6]);
     const dates = before.choices.map((c: { finishOn: string }) => c.finishOn);
     expect(dates[0] > dates[1] && dates[1] > dates[2]).toBe(true);
-    expect((await app.request("/api/v1/me", { method: "PATCH", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ road_pace: 7 }) })).status).toBe(400);
-    expect((await app.request("/api/v1/me", { method: "PATCH", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ road_pace: 6 }) })).status).toBe(200);
+    expect(
+      (
+        await app.request("/api/v1/me", {
+          method: "PATCH",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ road_pace: 7 }),
+        })
+      ).status,
+    ).toBe(400);
+    expect(
+      (
+        await app.request("/api/v1/me", {
+          method: "PATCH",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ road_pace: 6 }),
+        })
+      ).status,
+    ).toBe(200);
     expect((await json(await call("GET", "/ielts/road/pace"))).current).toBe(6);
     expect((await json(await call("GET", "/ielts/road/today"))).pace.pace).toBe(6);
   });
 
   describe("Thi vượt chặng", () => {
-    const post = (path: string, body: unknown) => app.request(`/api/v1${path}`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const post = (path: string, body: unknown) =>
+      app.request(`/api/v1${path}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
 
     it("only the unit being learned can be skipped", async () => {
       expect((await post("/ielts/road/exam", { unit: 5 })).status).toBe(409);
@@ -110,7 +132,9 @@ describe.skipIf(!hasSupabase)("Q11 road by day endpoints", () => {
       expect(map).toMatchObject({ current: 11, unit: 2, currentUnit: 2 });
       expect(map.units[0]).toMatchObject({ mastered: true, state: "past" });
       const unit1 = await json(await call("GET", "/ielts/road/map?unit=1"));
-      expect(unit1.days.every((d: { mastered: boolean; done: number; items: unknown[] }) => d.mastered && d.done === d.items.length)).toBe(true);
+      expect(unit1.days.every((d: { mastered: boolean; done: number; items: unknown[] }) => d.mastered && d.done === d.items.length)).toBe(
+        true,
+      );
       expect((await json(await call("GET", "/ielts/road/today"))).day).toBe(11);
     });
   });

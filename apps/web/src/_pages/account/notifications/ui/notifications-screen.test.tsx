@@ -12,7 +12,13 @@ vi.mock("next/navigation", () => ({
 
 const markRead = vi.fn();
 vi.mock("@/shared/api", () => ({ markNotificationsReadAction: () => markRead() }));
-vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
 
 import { NotificationsScreen } from "./notifications-screen";
 
@@ -31,7 +37,15 @@ const note = (over: Partial<NotificationItem>): NotificationItem => ({
 const items: NotificationItem[] = [
   note({ key: "plan_left:2026-11-23", kind: "plan_left", params: { n: 5, m: 65, step: 1 } }),
   note({ key: "streak:2026-11-23", kind: "streak", params: { n: 6, met: 0 } }),
-  note({ key: "done:a", kind: "done", params: { kind: "vocab_session", xp: 25 }, group: 1, day: "2026-11-22", unread: false, href: "/ielts/vocab" }),
+  note({
+    key: "done:a",
+    kind: "done",
+    params: { kind: "vocab_session", xp: 25 },
+    group: 1,
+    day: "2026-11-22",
+    unread: false,
+    href: "/ielts/vocab",
+  }),
   note({ key: "n1", kind: "badge", params: { title: "New badge", body: "3-day streak" }, group: 2, day: "2026-11-19", stored: true }),
 ];
 
@@ -97,7 +111,9 @@ describe("NotificationsScreen", () => {
   });
 
   it("shows 20 at a time and adds the rest with 'Xem thêm'", () => {
-    const many = Array.from({ length: 27 }, (_, i) => note({ key: `n${i}`, kind: "note", params: { title: `Note ${i}`, body: "x" }, stored: true, unread: false, group: 2 }));
+    const many = Array.from({ length: 27 }, (_, i) =>
+      note({ key: `n${i}`, kind: "note", params: { title: `Note ${i}`, body: "x" }, stored: true, unread: false, group: 2 }),
+    );
     render(<NotificationsScreen items={many} locale="vi" />);
     expect(screen.getAllByRole("listitem").length).toBe(20);
     expect(screen.getByTestId("list-count").textContent).toBe("27 kết quả");
@@ -107,7 +123,10 @@ describe("NotificationsScreen", () => {
 
   it("searches the shown text without accents and keeps only matches", () => {
     search = "q=huy hieu";
-    const list = [note({ key: "n1", kind: "badge", params: { title: "Huy hiệu mới", body: "3 ngày liên tiếp" }, stored: true }), note({ key: "n2", kind: "note", params: { title: "Khác", body: "không liên quan" }, stored: true })];
+    const list = [
+      note({ key: "n1", kind: "badge", params: { title: "Huy hiệu mới", body: "3 ngày liên tiếp" }, stored: true }),
+      note({ key: "n2", kind: "note", params: { title: "Khác", body: "không liên quan" }, stored: true }),
+    ];
     render(<NotificationsScreen items={list} locale="vi" />);
     expect(screen.getByTestId("list-count").textContent).toBe("1 kết quả");
   });

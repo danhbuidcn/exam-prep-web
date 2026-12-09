@@ -2,7 +2,6 @@ import { AppError } from "@exam-prep/shared";
 export const MAX_IMPORT_ROWS = 500;
 export const MAX_IMPORT_BYTES = 1024 * 1024;
 
-
 export interface ParsedWord {
   text: string;
   meaning: string | null;
@@ -13,8 +12,18 @@ function guessSeparator(line: string): string | null {
   return null;
 }
 
-const stripHtml = (s: string) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
-const unquote = (s: string) => s.trim().replace(/^"([\s\S]*)"$/, "$1").replace(/""/g, '"').trim();
+const stripHtml = (s: string) =>
+  s
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const unquote = (s: string) =>
+  s
+    .trim()
+    .replace(/^"([\s\S]*)"$/, "$1")
+    .replace(/""/g, '"')
+    .trim();
 
 function splitRow(line: string, sep: string): string[] {
   const cells: string[] = [];
@@ -33,7 +42,10 @@ function splitRow(line: string, sep: string): string[] {
 
 export function parseWordFile(content: string): ParsedWord[] {
   if (new TextEncoder().encode(content).length > MAX_IMPORT_BYTES) throw new AppError("import_too_large");
-  const lines = content.replace(/^﻿/, "").split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith("#"));
+  const lines = content
+    .replace(/^﻿/, "")
+    .split(/\r?\n/)
+    .filter((l) => l.trim() && !l.trim().startsWith("#"));
   if (lines.length > MAX_IMPORT_ROWS) throw new AppError("import_too_large");
   const sep = lines.length ? guessSeparator(lines[0]) : null;
   return lines
@@ -46,7 +58,10 @@ export function parseWordFile(content: string): ParsedWord[] {
 }
 
 export function parseWordList(content: string): ParsedWord[] {
-  const lines = content.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  const lines = content
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
   if (lines.length > MAX_IMPORT_ROWS) throw new AppError("import_too_large");
   return lines.map((line) => {
     const match = line.match(/^(.+?)\s+[-–]\s+(.+)$/);

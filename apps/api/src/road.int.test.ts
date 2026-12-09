@@ -11,7 +11,8 @@ let tokenC: string;
 const token = async (u: TestUser) => (await u.client.auth.getSession()).data.session!.access_token;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (res: Response) => (await res.json()) as any;
-const call = (method: string, path: string, tok: string) => app.request(`/api/v1${path}`, { method, headers: { Authorization: `Bearer ${tok}` } });
+const call = (method: string, path: string, tok: string) =>
+  app.request(`/api/v1${path}`, { method, headers: { Authorization: `Bearer ${tok}` } });
 
 describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
   beforeAll(async () => {
@@ -55,7 +56,15 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
     expect(keys.length).toBeGreaterThanOrEqual(2);
 
     const first = await json(await call("POST", `/ielts/road/items/${keys[0]}/done`, tokenA));
-    expect(first).toMatchObject({ step: { no: 1, type: "learn" }, stepDone: 1, stepComplete: false, opened: null, firstToday: true, alreadyDone: false, streak: 1 });
+    expect(first).toMatchObject({
+      step: { no: 1, type: "learn" },
+      stepDone: 1,
+      stepComplete: false,
+      opened: null,
+      firstToday: true,
+      alreadyDone: false,
+      streak: 1,
+    });
     const again = await json(await call("POST", `/ielts/road/items/${keys[0]}/done`, tokenA));
     expect(again).toMatchObject({ alreadyDone: true, firstToday: false, stepDone: 1 });
 
@@ -92,7 +101,11 @@ describe.skipIf(!hasSupabase)("F11 road endpoints", () => {
     const past = await json(await call("GET", "/ielts/road/units/2", tokenB));
     expect(past.steps.every((s: { state: string }) => s.state === "done")).toBe(true);
     const future = await json(await call("GET", "/ielts/road/units/8", tokenB));
-    expect(future.steps.every((s: { state: string; items: { href: string | null }[] }) => s.state === "locked" && s.items.every((i) => i.href === null))).toBe(true);
+    expect(
+      future.steps.every(
+        (s: { state: string; items: { href: string | null }[] }) => s.state === "locked" && s.items.every((i) => i.href === null),
+      ),
+    ).toBe(true);
     expect((await call("GET", "/ielts/road/units/47", tokenB)).status).toBe(404);
     expect((await call("GET", "/ielts/road/units/x", tokenB)).status).toBe(400);
     const road = await json(await call("GET", "/ielts/road", tokenB));

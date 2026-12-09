@@ -29,7 +29,9 @@ function Axes({ max, W, L, R, y }: { max: number; W: number; L: number; R: numbe
         return (
           <g key={k}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="stroke-border" strokeWidth={1} />
-            <text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">{Math.round(v)}</text>
+            <text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[11px]">
+              {Math.round(v)}
+            </text>
           </g>
         );
       })}
@@ -47,14 +49,23 @@ export function ChartView({ chart }: { chart: Chart }) {
           <thead>
             <tr className="border-b text-left">
               <th className="py-1.5 pr-3 font-medium" />
-              {c.series.map((s) => <th key={s.name} className="py-1.5 pr-3 text-right font-medium">{s.name}</th>)}
+              {c.series.map((s) => (
+                <th key={s.name} className="py-1.5 pr-3 text-right font-medium">
+                  {s.name}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {c.categories.map((cat, i) => (
               <tr key={cat} className="border-b last:border-0">
                 <td className="py-1.5 pr-3">{cat}</td>
-                {c.series.map((s) => <td key={s.name} className="py-1.5 pr-3 text-right tabular-nums">{s.values[i]}{c.unit}</td>)}
+                {c.series.map((s) => (
+                  <td key={s.name} className="py-1.5 pr-3 text-right tabular-nums">
+                    {s.values[i]}
+                    {c.unit}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -82,8 +93,23 @@ export function ChartView({ chart }: { chart: Chart }) {
                     const mid = (a0 + a1) / 2;
                     return (
                       <g key={i}>
-                        <path d={`M100 100 L${p(a0)} A90 90 0 ${large} 1 ${p(a1)} Z`} fill={COLORS[i % COLORS.length]} stroke="var(--card)" strokeWidth={2} />
-                        {v / total > 0.06 && <text x={100 + 58 * Math.cos(mid)} y={104 + 58 * Math.sin(mid)} textAnchor="middle" className="fill-white text-[12px] font-semibold">{v}{c.unit}</text>}
+                        <path
+                          d={`M100 100 L${p(a0)} A90 90 0 ${large} 1 ${p(a1)} Z`}
+                          fill={COLORS[i % COLORS.length]}
+                          stroke="var(--card)"
+                          strokeWidth={2}
+                        />
+                        {v / total > 0.06 && (
+                          <text
+                            x={100 + 58 * Math.cos(mid)}
+                            y={104 + 58 * Math.sin(mid)}
+                            textAnchor="middle"
+                            className="fill-white text-[12px] font-semibold"
+                          >
+                            {v}
+                            {c.unit}
+                          </text>
+                        )}
                       </g>
                     );
                   })}
@@ -98,8 +124,14 @@ export function ChartView({ chart }: { chart: Chart }) {
     );
   }
 
-  const W = 460, H = 250, L = 40, R = 16, T = 14, B = 34;
-  const pw = W - L - R, ph = H - T - B;
+  const W = 460,
+    H = 250,
+    L = 40,
+    R = 16,
+    T = 14,
+    B = 34;
+  const pw = W - L - R,
+    ph = H - T - B;
   const n = c.categories.length;
   const barSeries = c.series.filter((s) => (c.type === "bar" ? true : s.chart === "bar"));
   const lineSeries = c.series.filter((s) => (c.type === "line" ? true : c.type === "mixed" && s.chart !== "bar"));
@@ -114,12 +146,22 @@ export function ChartView({ chart }: { chart: Chart }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={c.title}>
         <Axes max={max} W={W} L={L} R={R} y={y} />
         {c.categories.map((cat, i) => (
-          <text key={cat} x={xCenter(i)} y={H - B + 18} textAnchor="middle" className="fill-muted-foreground text-[11px]">{cat}</text>
+          <text key={cat} x={xCenter(i)} y={H - B + 18} textAnchor="middle" className="fill-muted-foreground text-[11px]">
+            {cat}
+          </text>
         ))}
         {barSeries.map((s, si) => {
           const color = COLORS[c.series.indexOf(s) % COLORS.length];
           return s.values.map((v, i) => (
-            <rect key={`${si}-${i}`} x={xCenter(i) - (bw * barSeries.length) / 2 + si * bw} y={y(v)} width={bw - 2} height={T + ph - y(v)} rx={2} fill={color} />
+            <rect
+              key={`${si}-${i}`}
+              x={xCenter(i) - (bw * barSeries.length) / 2 + si * bw}
+              y={y(v)}
+              width={bw - 2}
+              height={T + ph - y(v)}
+              rx={2}
+              fill={color}
+            />
           ));
         })}
         {lineSeries.map((s) => {
@@ -127,7 +169,9 @@ export function ChartView({ chart }: { chart: Chart }) {
           return (
             <g key={s.name}>
               <polyline points={s.values.map((v, i) => `${xCenter(i)},${y(v)}`).join(" ")} fill="none" stroke={color} strokeWidth={2.5} />
-              {s.values.map((v, i) => <circle key={i} cx={xCenter(i)} cy={y(v)} r={3.5} fill={color} />)}
+              {s.values.map((v, i) => (
+                <circle key={i} cx={xCenter(i)} cy={y(v)} r={3.5} fill={color} />
+              ))}
             </g>
           );
         })}

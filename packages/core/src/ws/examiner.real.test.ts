@@ -7,8 +7,12 @@ describe.skipIf(process.env.REAL_AI !== "1")("examiner with real Gemini", () => 
     setStore(memoryStore());
     delete process.env.AI_PROVIDER;
     const out = await gradeExamAnswerNow("real-user", {
-      part: 1, question: "Do you work or are you a student?", durationMs: 14_000, lang: "vi",
-      transcript: "I am a student. I study business at a university in Hanoi. I like it because the teachers is very good and I can learn a lot of things.",
+      part: 1,
+      question: "Do you work or are you a student?",
+      durationMs: 14_000,
+      lang: "vi",
+      transcript:
+        "I am a student. I study business at a university in Hanoi. I like it because the teachers is very good and I can learn a lot of things.",
     });
     console.log(JSON.stringify(out, null, 1));
     expect(out.status).toBe("done");

@@ -51,7 +51,9 @@ export function QuestionStrip({
                   {done && !isCurrent ? <Check className="absolute -right-1 -top-1 size-3 rounded-full bg-card" aria-hidden /> : null}
                 </button>
               ) : (
-                <span aria-current={isCurrent ? "step" : undefined} className={cls}>{i + 1}</span>
+                <span aria-current={isCurrent ? "step" : undefined} className={cls}>
+                  {i + 1}
+                </span>
               )}
             </li>
           );

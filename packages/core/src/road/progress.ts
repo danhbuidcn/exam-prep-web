@@ -48,7 +48,9 @@ export function roadSegments(options: RoadOptions): Segment[] {
 
 function keysOf(step: StepDef, options: RoadOptions): string[] {
   const keys = step.items.map((i) => i.key);
-  return options.showDiagnostic && step.retryOf == null && step.unit === options.startUnit && step.index === 1 ? [DIAGNOSTIC_KEY, ...keys] : keys;
+  return options.showDiagnostic && step.retryOf == null && step.unit === options.startUnit && step.index === 1
+    ? [DIAGNOSTIC_KEY, ...keys]
+    : keys;
 }
 
 export function roadProgress(options: RoadOptions): RoadProgress {

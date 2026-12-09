@@ -1,8 +1,30 @@
 import type {
-  GroupCard, GroupDetail, GroupList, GroupSentenceResult, GroupType, GroupWord, RootCard, RootDetail, VocabOverview, WordEntry, WordPage,
+  GroupCard,
+  GroupDetail,
+  GroupList,
+  GroupSentenceResult,
+  GroupType,
+  GroupWord,
+  RootCard,
+  RootDetail,
+  VocabOverview,
+  WordEntry,
+  WordPage,
 } from "@exam-prep/core";
 
-export type { GroupCard, GroupDetail, GroupList, GroupSentenceResult, GroupType, GroupWord, RootCard, RootDetail, VocabOverview, WordEntry, WordPage };
+export type {
+  GroupCard,
+  GroupDetail,
+  GroupList,
+  GroupSentenceResult,
+  GroupType,
+  GroupWord,
+  RootCard,
+  RootDetail,
+  VocabOverview,
+  WordEntry,
+  WordPage,
+};
 
 export type GroupDone = { xp: number; words: number; newWords: number; cards: number; nextSlug: string | null };
 export type OverviewWithAi = VocabOverview & { aiAvailable: boolean };

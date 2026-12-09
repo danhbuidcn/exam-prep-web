@@ -43,7 +43,6 @@ import {
 import type { Env } from "../auth";
 import { readJson } from "../request";
 
-
 const uuid = z.string().uuid();
 const MAX_AUDIO = 20 * 1024 * 1024;
 
@@ -80,11 +79,15 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   });
   app.get("/ielts/writing/attempts/:id", async (c) => c.json(await writingForTaking(c.get("user"), uuid.parse(c.req.param("id")))));
   app.put("/ielts/writing/attempts/:id/draft", async (c) => {
-    const input = z.object({ task: z.number().int().min(1).max(2), text: z.string().max(20000), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await readJson(c.req));
+    const input = z
+      .object({ task: z.number().int().min(1).max(2), text: z.string().max(20000), elapsedSeconds: z.number().int().min(0).max(86400) })
+      .parse(await readJson(c.req));
     return c.json(await saveWritingDraft(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.post("/ielts/writing/attempts/:id/submit", async (c) => {
-    const input = z.object({ texts: z.record(z.string(), z.string().max(20000)), elapsedSeconds: z.number().int().min(0).max(86400) }).parse(await readJson(c.req));
+    const input = z
+      .object({ texts: z.record(z.string(), z.string().max(20000)), elapsedSeconds: z.number().int().min(0).max(86400) })
+      .parse(await readJson(c.req));
     return c.json(await submitWriting(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
   app.delete("/ielts/writing/attempts/:id", async (c) => {
@@ -111,8 +114,12 @@ export function mountWritingSpeaking(app: Hono<Env>) {
     const input = z.object({ text: z.string().max(5000) }).parse(await readJson(c.req));
     return c.json(await submitShortWriting(c.get("user"), uuid.parse(c.req.param("id")), input));
   });
-  app.post("/ielts/writing/short/:id/refresh", async (c) => c.json(await refreshShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
-  app.post("/ielts/writing/short/:id/regrade", async (c) => c.json(await regradeShortWriting(c.get("user"), uuid.parse(c.req.param("id")))));
+  app.post("/ielts/writing/short/:id/refresh", async (c) =>
+    c.json(await refreshShortWriting(c.get("user"), uuid.parse(c.req.param("id")))),
+  );
+  app.post("/ielts/writing/short/:id/regrade", async (c) =>
+    c.json(await regradeShortWriting(c.get("user"), uuid.parse(c.req.param("id")))),
+  );
 
   app.get("/ielts/speaking/tests", async (c) => c.json(await listSpeaking(c.get("user"), c.req.query())));
   app.post("/ielts/speaking/attempts", async (c) => {
@@ -133,8 +140,12 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   });
   app.post("/ielts/speaking/attempts/:id/finish", async (c) => c.json(await finishSpeaking(c.get("user"), uuid.parse(c.req.param("id")))));
   app.get("/ielts/speaking/attempts/:id/result", async (c) => c.json(await speakingResult(c.get("user"), uuid.parse(c.req.param("id")))));
-  app.post("/ielts/speaking/attempts/:id/refresh", async (c) => c.json(await refreshSpeaking(c.get("user"), uuid.parse(c.req.param("id")))));
-  app.post("/ielts/speaking/attempts/:id/regrade", async (c) => c.json(await regradeSpeaking(c.get("user"), uuid.parse(c.req.param("id")))));
+  app.post("/ielts/speaking/attempts/:id/refresh", async (c) =>
+    c.json(await refreshSpeaking(c.get("user"), uuid.parse(c.req.param("id")))),
+  );
+  app.post("/ielts/speaking/attempts/:id/regrade", async (c) =>
+    c.json(await regradeSpeaking(c.get("user"), uuid.parse(c.req.param("id")))),
+  );
   app.get("/ielts/speaking/attempts/:id/audio/:index", async (c) => {
     const index = z.coerce.number().int().min(0).parse(c.req.param("index"));
     return c.json({ url: await answerAudioUrl(c.get("user"), uuid.parse(c.req.param("id")), index) });
@@ -147,7 +158,12 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   });
 
   app.get("/ielts/impromptu/spin", async (c) => {
-    const part = z.coerce.number().int().min(1).max(3).parse(c.req.query("part") ?? "1");
+    const part = z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(3)
+      .parse(c.req.query("part") ?? "1");
     const category = c.req.query("category") || null;
     return c.json(await spinImpromptu(c.get("user"), { part, category }));
   });
@@ -162,13 +178,23 @@ export function mountWritingSpeaking(app: Hono<Env>) {
   app.get("/ielts/feedback/mistakes", async (c) => c.json(await listWsMistakes(c.get("user"), c.req.query())));
   app.get("/ielts/feedback/:id/cards", async (c) => c.json(await rewriteCards(c.get("user"), uuid.parse(c.req.param("id")))));
   app.post("/ielts/feedback/:id/cards/:key/check", async (c) => {
-    const key = z.string().regex(/^[sv]\d{1,2}$/).parse(c.req.param("key"));
-    const input = z.object({ text: z.string().trim().min(1).max(600), mode: z.enum(["typed", "spoken"]).default("typed") }).parse(await readJson(c.req));
+    const key = z
+      .string()
+      .regex(/^[sv]\d{1,2}$/)
+      .parse(c.req.param("key"));
+    const input = z
+      .object({ text: z.string().trim().min(1).max(600), mode: z.enum(["typed", "spoken"]).default("typed") })
+      .parse(await readJson(c.req));
     const id = uuid.parse(c.req.param("id"));
-    return c.json(key.startsWith("v") ? await checkVocabCard(c.get("user"), id, key, input.text) : await checkRewrite(c.get("user"), id, key, input));
+    return c.json(
+      key.startsWith("v") ? await checkVocabCard(c.get("user"), id, key, input.text) : await checkRewrite(c.get("user"), id, key, input),
+    );
   });
   app.post("/ielts/feedback/:id/cards/:key/reveal", async (c) => {
-    const key = z.string().regex(/^s\d{1,2}$/).parse(c.req.param("key"));
+    const key = z
+      .string()
+      .regex(/^s\d{1,2}$/)
+      .parse(c.req.param("key"));
     return c.json(await revealRewrite(c.get("user"), uuid.parse(c.req.param("id")), key));
   });
 }

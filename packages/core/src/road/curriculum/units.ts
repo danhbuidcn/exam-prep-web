@@ -23,11 +23,52 @@ export function tierOfUnit(unit: number): Tier {
 }
 
 export const UNIT_TOPICS = [
-  "family", "daily-life", "education", "health", "work", "environment", "travel", "technology", "media", "city", "sports", "food",
-  "housing", "shopping", "transport", "weather", "culture", "festivals", "hobbies", "arts", "history", "science", "space", "energy",
-  "agriculture", "business", "money", "advertising", "government", "crime", "society", "globalisation", "language", "psychology",
-  "medicine", "architecture", "population", "water", "wildlife", "climate", "future-transport", "ethics", "museums", "careers",
-  "innovation", "mixed-review",
+  "family",
+  "daily-life",
+  "education",
+  "health",
+  "work",
+  "environment",
+  "travel",
+  "technology",
+  "media",
+  "city",
+  "sports",
+  "food",
+  "housing",
+  "shopping",
+  "transport",
+  "weather",
+  "culture",
+  "festivals",
+  "hobbies",
+  "arts",
+  "history",
+  "science",
+  "space",
+  "energy",
+  "agriculture",
+  "business",
+  "money",
+  "advertising",
+  "government",
+  "crime",
+  "society",
+  "globalisation",
+  "language",
+  "psychology",
+  "medicine",
+  "architecture",
+  "population",
+  "water",
+  "wildlife",
+  "climate",
+  "future-transport",
+  "ethics",
+  "museums",
+  "careers",
+  "innovation",
+  "mixed-review",
 ] as const;
 
 export function milestoneOfUnit(unit: number): number {
@@ -48,7 +89,8 @@ export const FOUNDATION_GRAMMAR: readonly { slug: string; topics: readonly strin
   { slug: "complex", topics: ["complex", "verb-forms", "sentence-types"] },
 ];
 
-export const grammarOfUnit = (unit: number) => (tierOfUnit(unit) === "foundation" ? FOUNDATION_GRAMMAR[unit - TIER_FIRST_UNIT.foundation] : null);
+export const grammarOfUnit = (unit: number) =>
+  tierOfUnit(unit) === "foundation" ? FOUNDATION_GRAMMAR[unit - TIER_FIRST_UNIT.foundation] : null;
 
 export type MainQuestionType = { skill: "reading" | "listening"; slug: string; types: readonly string[] };
 export const MAIN_QUESTION_TYPES: readonly MainQuestionType[] = [
@@ -70,11 +112,31 @@ export const MAIN_QUESTION_TYPES: readonly MainQuestionType[] = [
   { skill: "reading", slug: "mixed", types: [] },
 ];
 
-export const questionTypeOfUnit = (unit: number) => (tierOfUnit(unit) === "format" ? MAIN_QUESTION_TYPES[unit - TIER_FIRST_UNIT.format] : null);
+export const questionTypeOfUnit = (unit: number) =>
+  tierOfUnit(unit) === "format" ? MAIN_QUESTION_TYPES[unit - TIER_FIRST_UNIT.format] : null;
 
 export const ROAD_ENABLED_KINDS: PlanKind[] = [
-  "vocab_review", "vocab_new", "collocation", "grammar", "grammar_check", "reading", "listening", "dictation", "weekly_check",
-  "writing_t1", "writing_t2", "speaking", "writing_sentence", "writing_paragraph", "milestone_check",
+  "vocab_review",
+  "vocab_new",
+  "collocation",
+  "grammar",
+  "grammar_check",
+  "reading",
+  "listening",
+  "dictation",
+  "weekly_check",
+  "writing_t1",
+  "writing_t2",
+  "speaking",
+  "writing_sentence",
+  "writing_paragraph",
+  "milestone_check",
 ];
 
-export const PENDING_SCREEN_KINDS: PlanKind[] = ["pronunciation", "listening_graded", "reading_graded", "foundation_check", "question_type_lesson"];
+export const PENDING_SCREEN_KINDS: PlanKind[] = [
+  "pronunciation",
+  "listening_graded",
+  "reading_graded",
+  "foundation_check",
+  "question_type_lesson",
+];

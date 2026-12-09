@@ -31,7 +31,8 @@ describe("useRetry", () => {
 
 describe("RetryBox", () => {
   it("offers try again and see the answer", () => {
-    const again = vi.fn(), show = vi.fn();
+    const again = vi.fn(),
+      show = vi.fn();
     render(<RetryBox locale="vi" onAgain={again} onShow={show} />);
     fireEvent.click(screen.getByRole("button", { name: /Làm lại/ }));
     fireEvent.click(screen.getByRole("button", { name: /Xem đáp án/ }));

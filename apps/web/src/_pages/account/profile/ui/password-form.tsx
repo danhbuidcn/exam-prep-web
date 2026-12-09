@@ -7,7 +7,17 @@ import { Input } from "@/components/ui/input";
 import { t, type Locale } from "@exam-prep/i18n";
 import { changePassword } from "@/features/auth";
 
-export function PasswordForm({ locale, id, hideSubmit, onSaved }: { locale: Locale; id?: string; hideSubmit?: boolean; onSaved?: () => void }) {
+export function PasswordForm({
+  locale,
+  id,
+  hideSubmit,
+  onSaved,
+}: {
+  locale: Locale;
+  id?: string;
+  hideSubmit?: boolean;
+  onSaved?: () => void;
+}) {
   const [error, setError] = useState<string>();
   const [show, setShow] = useState(false);
   const [pending, start] = useTransition();
@@ -46,14 +56,20 @@ export function PasswordForm({ locale, id, hideSubmit, onSaved }: { locale: Loca
     >
       {field("password", tr("newPassword"))}
       {field("confirm", tr("confirmPassword"))}
-      {error && <p role="alert" className="mt-1.5 text-xs text-destructive">{tr(error)}</p>}
+      {error && (
+        <p role="alert" className="mt-1.5 text-xs text-destructive">
+          {tr(error)}
+        </p>
+      )}
       <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2.5">
         <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="size-[18px] accent-primary" />
         {tr("showPassword")}
       </label>
       {!hideSubmit && (
         <div className="mt-2 flex justify-end">
-          <Button type="submit" size="form" className="font-bold" disabled={pending}>{tr("savePassword")}</Button>
+          <Button type="submit" size="form" className="font-bold" disabled={pending}>
+            {tr("savePassword")}
+          </Button>
         </div>
       )}
     </form>

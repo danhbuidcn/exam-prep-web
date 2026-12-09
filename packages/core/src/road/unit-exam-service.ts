@@ -4,9 +4,18 @@ import { grammarCatalog } from "../study/grammar-service";
 import type { UserContext } from "../platform/user-context";
 import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "./days";
 import { loadDays } from "./days-service";
-import { EXAM_MINUTES, EXAM_QUESTIONS, buildExam, gradeExam, seededRandom, type ExamGrade, type ExamQuestion, type GrammarEntry, type VocabEntry } from "./unit-exam";
+import {
+  EXAM_MINUTES,
+  EXAM_QUESTIONS,
+  buildExam,
+  gradeExam,
+  seededRandom,
+  type ExamGrade,
+  type ExamQuestion,
+  type GrammarEntry,
+  type VocabEntry,
+} from "./unit-exam";
 import { check } from "../platform/database/check-result";
-
 
 function refsOf(unit: number) {
   const { first_day, last_day } = curriculum.units[unit - 1];
@@ -29,12 +38,18 @@ function refsOf(unit: number) {
 async function vocabPool(unit: number): Promise<VocabEntry[]> {
   const slugs = refsOf(unit).groups;
   if (!slugs.length) return [];
-  const groups = check<{ word_ids: string[] }[]>((await contentDb().from("word_groups").select("word_ids").eq("program", "ielts").is("archived_at", null).in("slug", slugs)) as never);
+  const groups = check<{ word_ids: string[] }[]>(
+    (await contentDb().from("word_groups").select("word_ids").eq("program", "ielts").is("archived_at", null).in("slug", slugs)) as never,
+  );
   const ids = [...new Set(groups.flatMap((g) => g.word_ids))];
   const out: VocabEntry[] = [];
   for (let i = 0; i < ids.length; i += 100) {
     const rows = check<{ id: string; lemma: string; meaning_vi: string | null }[]>(
-      (await contentDb().from("words").select("id, lemma, meaning_vi").in("id", ids.slice(i, i + 100)).is("archived_at", null)) as never,
+      (await contentDb()
+        .from("words")
+        .select("id, lemma, meaning_vi")
+        .in("id", ids.slice(i, i + 100))
+        .is("archived_at", null)) as never,
     );
     for (const r of rows) if (r.meaning_vi) out.push({ id: r.id, lemma: r.lemma, meaning: r.meaning_vi });
   }
@@ -65,10 +80,18 @@ export async function startUnitExam(ctx: UserContext, unit: number): Promise<Uni
   const state = await loadDays(ctx);
   const current = currentDay(state.startDay, state.doneOn);
   if (current > ROAD_TOTAL_DAYS || dayOf(current)!.unit !== unit) throw new AppError("skip_only_current_unit");
-  const questions = buildExam(await vocabPool(unit), await grammarPool(unit), seededRandom(Date.now() ^ Math.floor(Math.random() * 2 ** 31)));
+  const questions = buildExam(
+    await vocabPool(unit),
+    await grammarPool(unit),
+    seededRandom(Date.now() ^ Math.floor(Math.random() * 2 ** 31)),
+  );
   if (questions.length < Math.min(15, EXAM_QUESTIONS)) throw new AppError("not_enough_unit_questions");
   const row = check<{ id: string }>(
-    (await ctx.db.from("road_unit_exams").insert({ user_id: ctx.userId, program: "ielts", unit, questions: questions as never, total: questions.length }).select("id").single()) as never,
+    (await ctx.db
+      .from("road_unit_exams")
+      .insert({ user_id: ctx.userId, program: "ielts", unit, questions: questions as never, total: questions.length })
+      .select("id")
+      .single()) as never,
   );
   return { id: row.id, unit, total: questions.length, minutes: EXAM_MINUTES, questions };
 }
@@ -83,7 +106,12 @@ export async function finishUnitExam(ctx: UserContext, id: string, picks: (numbe
   if (row.finished_at) throw new AppError("exam_already_graded");
   const grade = gradeExam(row.questions, picks);
   const saved = check<{ id: string }[]>(
-    (await ctx.db.from("road_unit_exams").update({ score: grade.score, passed: grade.passed, finished_at: new Date().toISOString() }).eq("id", id).is("finished_at", null).select("id")) as never,
+    (await ctx.db
+      .from("road_unit_exams")
+      .update({ score: grade.score, passed: grade.passed, finished_at: new Date().toISOString() })
+      .eq("id", id)
+      .is("finished_at", null)
+      .select("id")) as never,
   );
   if (!saved.length) throw new AppError("exam_already_graded");
   const state = await loadDays(ctx);

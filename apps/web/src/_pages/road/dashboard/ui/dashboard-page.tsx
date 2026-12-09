@@ -25,17 +25,39 @@ function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
     });
   }
   if (!header.hasPlacement) {
-    out.push({ id: "placement", title: t(locale, "dash.tipPlacementTitle"), body: t(locale, "dash.tipPlacementBody"), action: { label: t(locale, "diag.start"), href: "/ielts/diagnostic" } });
+    out.push({
+      id: "placement",
+      title: t(locale, "dash.tipPlacementTitle"),
+      body: t(locale, "dash.tipPlacementBody"),
+      action: { label: t(locale, "diag.start"), href: "/ielts/diagnostic" },
+    });
   }
   return out;
 }
 
-function Greeting({ header, streak, metToday, locale }: { header: DashboardHeader; streak: number | null; metToday: boolean; locale: Locale }) {
-  const date = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${header.today}T00:00:00Z`));
+function Greeting({
+  header,
+  streak,
+  metToday,
+  locale,
+}: {
+  header: DashboardHeader;
+  streak: number | null;
+  metToday: boolean;
+  locale: Locale;
+}) {
+  const date = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${header.today}T00:00:00Z`));
   return (
     <section className={cn(card, "space-y-4 p-4 md:p-6")} data-testid="greeting">
       <div>
-        <h1 className="text-2xl font-semibold">{header.name ? fill(t(locale, "dash.hello"), { name: header.name }) : t(locale, "dash.helloAnon")}</h1>
+        <h1 className="text-2xl font-semibold">
+          {header.name ? fill(t(locale, "dash.hello"), { name: header.name }) : t(locale, "dash.helloAnon")}
+        </h1>
         <p className="text-sm text-muted-foreground">
           {date}
           {header.daysToExam != null && ` · ${fill(t(locale, "dash.daysToExam"), { n: header.daysToExam })}`}
@@ -76,7 +98,11 @@ export async function DashboardPage() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-6">
       <div className="lg:col-start-2 lg:row-start-1">
-        {header ? <Greeting header={header} streak={progress?.streak ?? null} metToday={progress?.goal.met ?? false} locale={locale} /> : <BlockError locale={locale} href="/ielts/dashboard" />}
+        {header ? (
+          <Greeting header={header} streak={progress?.streak ?? null} metToday={progress?.goal.met ?? false} locale={locale} />
+        ) : (
+          <BlockError locale={locale} href="/ielts/dashboard" />
+        )}
       </div>
       <div className="lg:col-start-1 lg:row-span-3 lg:row-start-1">
         {plan ? (
@@ -90,7 +116,13 @@ export async function DashboardPage() {
           <SuggestionCard suggestions={suggestionsFor(header, locale)} locale={locale} />
         </div>
       )}
-      <Link href="/ielts/stats" className={cn(card, "flex min-h-11 items-center justify-between p-4 text-sm font-semibold text-primary-text hover:bg-muted lg:col-start-2 lg:row-start-3")}>
+      <Link
+        href="/ielts/stats"
+        className={cn(
+          card,
+          "flex min-h-11 items-center justify-between p-4 text-sm font-semibold text-primary-text hover:bg-muted lg:col-start-2 lg:row-start-3",
+        )}
+      >
         {t(locale, "dash.seeStats")}
         <ArrowRight className="size-4" aria-hidden />
       </Link>

@@ -26,8 +26,15 @@ export type ShadowLesson = {
 export type ShadowSentence = { text: string; vi: string | null; audioUrl: string | null; seconds: number; start?: number; end?: number };
 export type ShadowLessonDetail = ShadowLesson & { lines: ShadowSentence[] };
 
-type DictationItem = { id: string; title: string; title_vi: string | null; cefr: string | null; topic: string | null; sentences: { text: string; vi: string; audio_path?: string | null }[]; sort_order: number };
-
+type DictationItem = {
+  id: string;
+  title: string;
+  title_vi: string | null;
+  cefr: string | null;
+  topic: string | null;
+  sentences: { text: string; vi: string; audio_path?: string | null }[];
+  sort_order: number;
+};
 
 const sentenceSeconds = (text: string) => Math.max(2, Math.round((dictationWords(text).length / 2.5 + 0.8) * 10) / 10);
 
@@ -35,12 +42,22 @@ const audioUrl = (path: string | null | undefined) => (path ? contentDb().storag
 
 async function dictationItems(): Promise<DictationItem[]> {
   return check<DictationItem[]>(
-    await contentDb().from("dictation_items").select("id, title, title_vi, cefr, topic, sentences, sort_order").eq("program", "ielts").is("archived_at", null).order("sort_order"),
+    await contentDb()
+      .from("dictation_items")
+      .select("id, title, title_vi, cefr, topic, sentences, sort_order")
+      .eq("program", "ielts")
+      .is("archived_at", null)
+      .order("sort_order"),
   );
 }
 
 function fromDictation(it: DictationItem): ShadowLessonDetail {
-  const lines = it.sentences.map((s) => ({ text: s.text, vi: s.vi || null, audioUrl: audioUrl(s.audio_path), seconds: sentenceSeconds(s.text) }));
+  const lines = it.sentences.map((s) => ({
+    text: s.text,
+    vi: s.vi || null,
+    audioUrl: audioUrl(s.audio_path),
+    seconds: sentenceSeconds(s.text),
+  }));
   return {
     id: `dc-${it.id}`,
     kind: "story",
@@ -59,7 +76,12 @@ const PART_CEFR = { 1: "B1", 2: "B2", 3: "C1" } as const;
 function fromSpeaking(t: SpeakingTest): ShadowLessonDetail[] {
   const parts: [1 | 2 | 3, string[]][] = [
     [1, t.part1.flatMap((p) => p.questions.map((q) => q.text))],
-    [2, t.part2.cue_card ? [t.part2.cue_card.title, ...t.part2.cue_card.bullets.map((b) => `You should say ${b}.`)] : t.part2.questions.map((q) => q.text)],
+    [
+      2,
+      t.part2.cue_card
+        ? [t.part2.cue_card.title, ...t.part2.cue_card.bullets.map((b) => `You should say ${b}.`)]
+        : t.part2.questions.map((q) => q.text),
+    ],
     [3, t.part3.questions.map((q) => q.text)],
   ];
   return parts
@@ -97,7 +119,10 @@ async function lessonById(ctx: UserContext, id: string): Promise<ShadowLessonDet
   return found;
 }
 
-export async function getShadowing(ctx: UserContext, id: string): Promise<ShadowLessonDetail & { prev: string | null; next: string | null }> {
+export async function getShadowing(
+  ctx: UserContext,
+  id: string,
+): Promise<ShadowLessonDetail & { prev: string | null; next: string | null }> {
   const all = await allLessons(ctx);
   const at = all.findIndex((l) => l.id === id);
   if (at < 0) throw new AppError("shadowing_lesson_not_found");
@@ -105,15 +130,28 @@ export async function getShadowing(ctx: UserContext, id: string): Promise<Shadow
   if (id.startsWith("dc-")) {
     const seenOn = new Date().toISOString().slice(0, 10);
     const marker = randomUUID();
-    const rows = lesson.lines.map((_, i) => ({ user_id: ctx.userId, item_ref: id.slice(3), sentence_index: i, seen_on: seenOn, attempt_id: marker }));
-    check(await ctx.db.from("dictation_seen").upsert(rows, { onConflict: "user_id,item_ref,sentence_index,seen_on", ignoreDuplicates: true }));
+    const rows = lesson.lines.map((_, i) => ({
+      user_id: ctx.userId,
+      item_ref: id.slice(3),
+      sentence_index: i,
+      seen_on: seenOn,
+      attempt_id: marker,
+    }));
+    check(
+      await ctx.db.from("dictation_seen").upsert(rows, { onConflict: "user_id,item_ref,sentence_index,seen_on", ignoreDuplicates: true }),
+    );
   }
   const sameKind = all.filter((l) => l.kind === lesson.kind);
   const k = sameKind.indexOf(lesson);
   return { ...lesson, prev: sameKind[k - 1]?.id ?? null, next: sameKind[k + 1]?.id ?? null };
 }
 
-export async function scoreShadowSentence(ctx: UserContext, id: string, index: number, said: string): Promise<ShadowScore & { xp: number }> {
+export async function scoreShadowSentence(
+  ctx: UserContext,
+  id: string,
+  index: number,
+  said: string,
+): Promise<ShadowScore & { xp: number }> {
   const lesson = await lessonById(ctx, id);
   const line = lesson.lines[index];
   if (!line) throw new AppError("sentence_not_found");

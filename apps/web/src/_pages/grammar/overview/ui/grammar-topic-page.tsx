@@ -20,14 +20,20 @@ export async function GrammarTopicPage({ params }: { params: Promise<{ topic: st
       </p>
       <section className={cn(card, "divide-y overflow-hidden")}>
         {data.lessons.map((l, i) => {
-          const state = l.done
-            ? <span className={cn(chip, chipTone.ok)}>{fill(tr("grammar.state.done"), { x: l.correct, n: l.questions })}</span>
-            : l.at > 0
-              ? <span className={cn(chip, chipTone.warn)}>{fill(tr("grammar.state.doing"), { n: Math.min(l.at + 1, l.questions), total: l.questions })}</span>
-              : <span className={cn(chip, chipTone.new)}>{tr("grammar.state.new")}</span>;
+          const state = l.done ? (
+            <span className={cn(chip, chipTone.ok)}>{fill(tr("grammar.state.done"), { x: l.correct, n: l.questions })}</span>
+          ) : l.at > 0 ? (
+            <span className={cn(chip, chipTone.warn)}>
+              {fill(tr("grammar.state.doing"), { n: Math.min(l.at + 1, l.questions), total: l.questions })}
+            </span>
+          ) : (
+            <span className={cn(chip, chipTone.new)}>{tr("grammar.state.new")}</span>
+          );
           const inner = (
             <>
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[13px] font-semibold">{i + 1}</span>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-[13px] font-semibold">
+                {i + 1}
+              </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <b>{l.name_en}</b>
                 {locale === "vi" && <span className="text-sm text-muted-foreground">{l.name_vi}</span>}
@@ -36,7 +42,11 @@ export async function GrammarTopicPage({ params }: { params: Promise<{ topic: st
             </>
           );
           const row = "flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5";
-          return <Link key={l.id} href={`/ielts/grammar/${data.topic.slug}/${l.slug}`} className={cn(row, "hover:bg-muted/60")}>{inner}</Link>;
+          return (
+            <Link key={l.id} href={`/ielts/grammar/${data.topic.slug}/${l.slug}`} className={cn(row, "hover:bg-muted/60")}>
+              {inner}
+            </Link>
+          );
         })}
       </section>
     </div>

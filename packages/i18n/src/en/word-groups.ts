@@ -72,7 +72,8 @@ export const wordGroupsEn = {
       ideas: "Ideas",
     },
     help: "What are word groups?",
-    help1: "Each group has 6–8 words that share one logic (root, topic, word family, collocation, synonyms). You read a passage, see each entry with the reason for its meaning, then practise.",
+    help1:
+      "Each group has 6–8 words that share one logic (root, topic, word family, collocation, synonyms). You read a passage, see each entry with the reason for its meaning, then practise.",
     help2: "When you finish a group its words go to My words and come back in review as sentences, on a spaced schedule.",
     s: {
       exit: "Vocabulary",
@@ -99,7 +100,7 @@ export const wordGroupsEn = {
       listen: "Listen and type",
       recall: "Back to the opening question",
       write: "Use the words",
-      listenHint: "Not quite. Hint: starts with \"{first}\", {n} letters. Listen again and fix it.",
+      listenHint: 'Not quite. Hint: starts with "{first}", {n} letters. Listen again and fix it.',
       typeHere: "Type the word you hear",
       correct: "Correct",
       wrong: "Not quite",

@@ -16,7 +16,20 @@ import { ReviewTab } from "@/components/vocab/review-tab";
 import { TodayBlock } from "@/components/vocab/today-block";
 import type { Collocation, Deck, Idea, LibraryItem, MyIdea, MyWordsList, PhrasalVerb } from "@/components/vocab/types";
 
-type Search = { tab?: string; q?: string; cefr?: string; topic?: string; deck?: string; type?: string; status?: string; page?: string; size?: string; use?: string; source?: string; kind?: string };
+type Search = {
+  tab?: string;
+  q?: string;
+  cefr?: string;
+  topic?: string;
+  deck?: string;
+  type?: string;
+  status?: string;
+  page?: string;
+  size?: string;
+  use?: string;
+  source?: string;
+  kind?: string;
+};
 type Tab = "groups" | "roots" | "review" | "mine" | "lib" | "decks" | "colloc" | "phrasal" | "ideas";
 
 const TABS: Tab[] = ["groups", "roots", "review", "mine", "lib", "decks", "colloc", "phrasal", "ideas"];
@@ -47,7 +60,10 @@ export async function VocabularyPage({ searchParams }: { searchParams: Promise<S
       const [list, overview, result] = await Promise.all([
         callApi<GroupList>("GET", "/ielts/vocab/groups"),
         callApi<OverviewWithAi>("GET", "/ielts/vocab/overview"),
-        callApi<ListResult<GroupCard | RootCard>>("GET", listApiPath(roots ? "/ielts/vocab/root-list" : "/ielts/vocab/group-list", query, roots ? ["cefr", "status"] : GROUP_FILTERS)),
+        callApi<ListResult<GroupCard | RootCard>>(
+          "GET",
+          listApiPath(roots ? "/ielts/vocab/root-list" : "/ielts/vocab/group-list", query, roots ? ["cefr", "status"] : GROUP_FILTERS),
+        ),
       ]);
       const view: GroupsView = roots
         ? { mode: "roots", result: result as ListResult<RootCard> }
@@ -88,9 +104,15 @@ function Tabs({ top, tab, locale }: { top: (typeof TOP)[number]; tab: Tab; local
   const tr = (key: string) => t(locale, key);
   return (
     <>
-      <LinkSwitch label={tr("vocab.title")} items={TOP.map((g) => ({ href: tabHref(g.tabs[0]), label: tr(`grp.tab.${g.key}`), active: g === top }))} />
+      <LinkSwitch
+        label={tr("vocab.title")}
+        items={TOP.map((g) => ({ href: tabHref(g.tabs[0]), label: tr(`grp.tab.${g.key}`), active: g === top }))}
+      />
       {top.tabs.length > 1 && (
-        <LinkSwitch label={tr("grp.tab.lib")} items={top.tabs.map((x) => ({ href: tabHref(x), label: tr(`grp.libSub.${x}`), active: x === tab }))} />
+        <LinkSwitch
+          label={tr("grp.tab.lib")}
+          items={top.tabs.map((x) => ({ href: tabHref(x), label: tr(`grp.libSub.${x}`), active: x === tab }))}
+        />
       )}
     </>
   );
@@ -111,7 +133,11 @@ async function tabBody(tab: Tab, query: Search, locale: Locale): Promise<React.R
         return (
           <div className="flex flex-col gap-4">
             <DeckHeader deck={deck} locale={locale} />
-            <div className={grid}>{words.map((w) => <WordCard key={w.id} word={w} locale={locale} source="deck" />)}</div>
+            <div className={grid}>
+              {words.map((w) => (
+                <WordCard key={w.id} word={w} locale={locale} source="deck" />
+              ))}
+            </div>
           </div>
         );
       }
@@ -130,7 +156,10 @@ async function tabBody(tab: Tab, query: Search, locale: Locale): Promise<React.R
       return <IdeasView ideas={ideas} mine={mine} locale={locale} />;
     }
     case "mine": {
-      const [page, settings] = await Promise.all([callApi<MyWordsList>("GET", listApiPath("/ielts/vocab/words", query, MY_WORDS_FILTERS)), callApi<{ aiAvailable: boolean }>("GET", "/ielts/vocab/today")]);
+      const [page, settings] = await Promise.all([
+        callApi<MyWordsList>("GET", listApiPath("/ielts/vocab/words", query, MY_WORDS_FILTERS)),
+        callApi<{ aiAvailable: boolean }>("GET", "/ielts/vocab/today"),
+      ]);
       return <MyWordsView initial={page} aiAvailable={settings.aiAvailable} locale={locale} />;
     }
     default: {

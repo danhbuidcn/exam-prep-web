@@ -51,13 +51,28 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
       if (!durationSeconds) return setError(tr("s6.sh.own.errMeta"));
       if (durationSeconds > MAX_SECONDS) return setError(tr("s6.sh.own.errLong"));
       const start = await startOwnAudioAction(file.type, file.size);
-      if (!start.ok) return setError(tr(start.reason === "limit" ? "s6.sh.own.errLimit" : start.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric"));
+      if (!start.ok)
+        return setError(
+          tr(
+            start.reason === "limit" ? "s6.sh.own.errLimit" : start.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric",
+          ),
+        );
       const { createBrowserClient } = await import("@supabase/ssr");
       const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
       const up = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, file, { contentType: file.type });
       if (up.error) return setError(tr("s6.sh.own.errGeneric"));
-      const saved = await saveOwnAudioAction({ title: title.trim() || file.name.replace(/\.[^.]+$/, ""), transcript, durationSeconds, path: start.path });
-      if (!saved.ok) return setError(tr(saved.reason === "limit" ? "s6.sh.own.errLimit" : saved.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric"));
+      const saved = await saveOwnAudioAction({
+        title: title.trim() || file.name.replace(/\.[^.]+$/, ""),
+        transcript,
+        durationSeconds,
+        path: start.path,
+      });
+      if (!saved.ok)
+        return setError(
+          tr(
+            saved.reason === "limit" ? "s6.sh.own.errLimit" : saved.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric",
+          ),
+        );
       toast(tr("s6.sh.own.done"));
       setOpen(false);
       setFile(null);
@@ -83,7 +98,14 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
     <form onSubmit={submit} className="w-full space-y-3 rounded-2xl border bg-card p-4 text-left" data-testid="own-form">
       <label className={field}>
         {tr("s6.sh.own.file")}
-        <Input type="file" accept="audio/*" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="own-file" className="h-auto py-1.5" />
+        <Input
+          type="file"
+          accept="audio/*"
+          required
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          data-testid="own-file"
+          className="h-auto py-1.5"
+        />
       </label>
       <label className={field}>
         {tr("s6.sh.own.title")}
@@ -101,10 +123,18 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
           className="w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
         />
       </label>
-      {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm font-medium text-destructive">
+          {error}
+        </p>
+      )}
       <div className="flex gap-2">
-        <Button type="submit" disabled={busy || !file}>{busy ? tr("s6.sh.own.uploading") : tr("s6.sh.own.submit")}</Button>
-        <Button type="button" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>✕</Button>
+        <Button type="submit" disabled={busy || !file}>
+          {busy ? tr("s6.sh.own.uploading") : tr("s6.sh.own.submit")}
+        </Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>
+          ✕
+        </Button>
       </div>
     </form>
   );

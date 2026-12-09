@@ -113,7 +113,15 @@ export function runList<T>(items: readonly T[], params: ListParams, spec: ListSp
   }
   const pages = Math.max(1, Math.ceil(total / params.size));
   const page = Math.min(params.page, pages);
-  return { items: hits.slice((page - 1) * params.size, page * params.size), total, q: params.q, filters: chosen, page, size: params.size, facets };
+  return {
+    items: hits.slice((page - 1) * params.size, page * params.size),
+    total,
+    q: params.q,
+    filters: chosen,
+    page,
+    size: params.size,
+    facets,
+  };
 }
 
 export function listOf<T>(items: readonly T[], raw: Raw, spec: ListSpec<T>): ListResult<T> {
@@ -135,7 +143,10 @@ export function pageNumbers(current: number, pages: number): (number | "…")[] 
 
 export const pageCount = (total: number, size: number) => Math.max(1, Math.ceil(total / size));
 
-export function listQueryString(state: { q?: string; filters?: Record<string, string>; page?: number; size?: number }, defaults: { size: number }): string {
+export function listQueryString(
+  state: { q?: string; filters?: Record<string, string>; page?: number; size?: number },
+  defaults: { size: number },
+): string {
   const params = new URLSearchParams();
   if (state.q) params.set("q", state.q.slice(0, MAX_QUERY));
   for (const [key, value] of Object.entries(state.filters ?? {})) if (value && value !== "all") params.set(key, value);

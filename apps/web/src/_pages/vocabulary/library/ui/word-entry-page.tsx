@@ -12,7 +12,12 @@ export async function WordEntryPage({ params }: { params: Promise<{ lemma: strin
   const tr = (key: string) => t(locale, key);
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/ielts/vocab?tab=lib" className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary-text hover:underline">‹ {tr("vocab.tab.library")}</Link>
+      <Link
+        href="/ielts/vocab?tab=lib"
+        className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary-text hover:underline"
+      >
+        ‹ {tr("vocab.tab.library")}
+      </Link>
       {page.entries.map((entry) => (
         <section key={entry.id} className="flex flex-col gap-3 rounded-[20px] border bg-card p-4 sm:p-6">
           <div className="flex items-start gap-2">
@@ -24,7 +29,12 @@ export async function WordEntryPage({ params }: { params: Promise<{ lemma: strin
       {page.group && (
         <p className="flex flex-wrap items-center gap-3 rounded-2xl bg-secondary px-4 py-3">
           <span>{fill(tr("grp.e.belongs"), { title: locale === "vi" ? page.group.titleVi : page.group.titleEn })}</span>
-          <Link href={`/ielts/vocab/group/${page.group.slug}`} className="inline-flex h-10 items-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/85">{tr("grp.e.learnGroup")}</Link>
+          <Link
+            href={`/ielts/vocab/group/${page.group.slug}`}
+            className="inline-flex h-10 items-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/85"
+          >
+            {tr("grp.e.learnGroup")}
+          </Link>
         </p>
       )}
     </div>

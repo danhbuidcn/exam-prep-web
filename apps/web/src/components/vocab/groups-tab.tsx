@@ -11,16 +11,21 @@ import { Chip } from "./parts";
 
 export const GROUPS_PAGE_SIZE = 12;
 
-export type GroupsView =
-  | { mode: "groups"; result: ListResult<GroupCard> }
-  | { mode: "roots"; result: ListResult<RootCard> };
+export type GroupsView = { mode: "groups"; result: ListResult<GroupCard> } | { mode: "roots"; result: ListResult<RootCard> };
 
 function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {
   const tr = (key: string) => t(locale, key);
-  const type: ListFilterDef = { key: "type", label: tr("list.f.type"), options: GROUP_TYPES.filter((v) => v !== "root").map((v) => ({ value: v, label: tr(`grp.type.${v}`) })) };
+  const type: ListFilterDef = {
+    key: "type",
+    label: tr("list.f.type"),
+    options: GROUP_TYPES.filter((v) => v !== "root").map((v) => ({ value: v, label: tr(`grp.type.${v}`) })),
+  };
   const cefr: ListFilterDef = { key: "cefr", label: tr("list.f.cefr"), options: levelOptions(["A1", "A2", "B1", "B2", "C1"]) };
   if (view.mode === "roots") {
-    return [cefr, { key: "status", label: tr("list.f.status"), options: ["new", "doing", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) }];
+    return [
+      cefr,
+      { key: "status", label: tr("list.f.status"), options: ["new", "doing", "done"].map((v) => ({ value: v, label: tr(`list.s.${v}`) })) },
+    ];
   }
   return [
     type,
@@ -39,7 +44,10 @@ function RootItem({ root, locale }: { root: RootCard; locale: Locale }) {
       chipTone="success"
       title={root.alt ? `${root.form} / ${root.alt}` : root.form}
       sub={root.meaningVi}
-      meta={[fill(tr("grp.words"), { n: root.wordCount }), fill(tr("grp.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal })]}
+      meta={[
+        fill(tr("grp.words"), { n: root.wordCount }),
+        fill(tr("grp.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal }),
+      ]}
       href={`/ielts/vocab/root/${root.slug}`}
       action={tr("grp.root.view")}
     />
@@ -57,7 +65,12 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
       highlight={group.status === "next"}
       title={locale === "vi" ? group.titleVi : group.titleEn}
       sub={locale === "vi" ? group.titleEn : group.titleVi}
-      meta={[...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []), fill(tr("grp.words"), { n: group.wordCount }), ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []), ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : [])]}
+      meta={[
+        ...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []),
+        fill(tr("grp.words"), { n: group.wordCount }),
+        ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []),
+        ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : []),
+      ]}
       href={`/ielts/vocab/group/${group.slug}`}
       action={done ? tr("list.relearn") : tr("list.learn")}
     />
@@ -68,7 +81,10 @@ export function GroupsTab({ view, locale }: { view: GroupsView; locale: Locale }
   const tr = (key: string) => t(locale, key);
   const { result } = view;
   const { type: typeCounts, ...otherFacets } = result.facets;
-  const facets = view.mode === "groups" ? { ...otherFacets, type: Object.fromEntries(Object.entries(typeCounts ?? {}).filter(([key]) => key !== "root")) } : otherFacets;
+  const facets =
+    view.mode === "groups"
+      ? { ...otherFacets, type: Object.fromEntries(Object.entries(typeCounts ?? {}).filter(([key]) => key !== "root")) }
+      : otherFacets;
   return (
     <ListFrame
       locale={locale}
@@ -94,7 +110,11 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
   const max = Math.max(1, ...overview.upcoming);
   const card = "flex flex-col gap-2 rounded-[20px] border bg-card px-4 py-3.5";
   return (
-    <aside className="hidden flex-col gap-3 xl:sticky xl:top-8 xl:flex xl:self-start" aria-label={tr("grp.tab.groups")} data-testid="groups-rail">
+    <aside
+      className="hidden flex-col gap-3 xl:sticky xl:top-8 xl:flex xl:self-start"
+      aria-label={tr("grp.tab.groups")}
+      data-testid="groups-rail"
+    >
       <section className={card}>
         <h3 className="text-sm font-bold">{tr("grp.rail.schedule")}</h3>
         <ul className="flex items-end gap-1.5" aria-hidden>
@@ -111,20 +131,30 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
         <h3 className="text-sm font-bold">{tr("grp.rail.progress")}</h3>
         <p className="text-sm">{fill(tr("grp.rail.groupsDone"), { done: overview.groups.done, total: overview.groups.total })}</p>
         <span className="flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-          <i className="block h-full bg-success" style={{ width: `${overview.groups.total ? Math.round((overview.groups.done / overview.groups.total) * 100) : 0}%` }} />
+          <i
+            className="block h-full bg-success"
+            style={{ width: `${overview.groups.total ? Math.round((overview.groups.done / overview.groups.total) * 100) : 0}%` }}
+          />
         </span>
       </section>
       <section className={card}>
         <h3 className="text-sm font-bold">{tr("grp.rail.mine")}</h3>
         <p className="text-sm">{fill(tr("grp.rail.mineTotal"), { n: overview.mine.total })}</p>
         <p className="flex flex-wrap gap-1.5 text-xs">
-          <Chip tone="success">{tr("grp.rail.mastered")} {overview.mine.mastered}</Chip>
-          <Chip tone="warning">{tr("grp.rail.learning")} {overview.mine.learning}</Chip>
-          <Chip tone="muted">{tr("grp.rail.fresh")} {overview.mine.fresh}</Chip>
+          <Chip tone="success">
+            {tr("grp.rail.mastered")} {overview.mine.mastered}
+          </Chip>
+          <Chip tone="warning">
+            {tr("grp.rail.learning")} {overview.mine.learning}
+          </Chip>
+          <Chip tone="muted">
+            {tr("grp.rail.fresh")} {overview.mine.fresh}
+          </Chip>
         </p>
-        <Link href="/ielts/vocab?tab=mine" className="text-sm font-medium text-primary-text hover:underline">{tr("grp.rail.openMine")}</Link>
+        <Link href="/ielts/vocab?tab=mine" className="text-sm font-medium text-primary-text hover:underline">
+          {tr("grp.rail.openMine")}
+        </Link>
       </section>
     </aside>
   );
 }
-

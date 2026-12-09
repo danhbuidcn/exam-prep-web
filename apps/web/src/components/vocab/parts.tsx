@@ -23,8 +23,7 @@ export function say(text: string, lang: "en-GB" | "en-US", rate = storedRate()) 
     const voice = synth.getVoices().find((v) => v.lang === lang);
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
-  } catch {
-  }
+  } catch {}
 }
 
 export function ListenButtons({ text, locale }: { text: string; locale: Locale }) {
@@ -46,14 +45,26 @@ export function ListenButtons({ text, locale }: { text: string; locale: Locale }
   );
 }
 
-export function Chip({ children, tone = "primary", className }: { children: React.ReactNode; tone?: "primary" | "success" | "warning" | "muted"; className?: string }) {
+export function Chip({
+  children,
+  tone = "primary",
+  className,
+}: {
+  children: React.ReactNode;
+  tone?: "primary" | "success" | "warning" | "muted";
+  className?: string;
+}) {
   const tones = {
     primary: "bg-primary/10 text-primary-text",
     success: "bg-success/12 text-success",
     warning: "bg-warning/15 text-warning",
     muted: "bg-muted text-muted-foreground",
   };
-  return <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[tone], className)}>{children}</span>;
+  return (
+    <span className={cn("inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium", tones[tone], className)}>
+      {children}
+    </span>
+  );
 }
 
 export function FilterChips<T extends string>({
@@ -68,7 +79,11 @@ export function FilterChips<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto scroll-fade-x px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+    <div
+      role="group"
+      aria-label={label}
+      className="-mx-4 flex gap-2 overflow-x-auto scroll-fade-x px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+    >
       {options.map((o) => (
         <button
           key={o.value}
@@ -216,7 +231,10 @@ export function WordCard({ word, locale, source }: { word: LibraryItem; locale: 
 export function LoadError({ locale, href }: { locale: Locale; href: string }) {
   return (
     <EmptyCard text={t(locale, "vocab.loadError")}>
-      <a href={href} className="inline-flex h-11 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted">
+      <a
+        href={href}
+        className="inline-flex h-11 items-center rounded-2xl border border-input bg-card px-5 text-sm font-medium hover:bg-muted"
+      >
         {t(locale, "vocab.retry")}
       </a>
     </EmptyCard>

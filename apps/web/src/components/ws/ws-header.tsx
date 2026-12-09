@@ -24,9 +24,13 @@ export function WsHeader({
     <header className="sticky top-0 z-20 border-b bg-card">
       <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
         {exit.href ? (
-          <Link href={exit.href} onClick={exit.onClick} aria-label={exit.label} className={cls}>{inner}</Link>
+          <Link href={exit.href} onClick={exit.onClick} aria-label={exit.label} className={cls}>
+            {inner}
+          </Link>
         ) : (
-          <button type="button" onClick={exit.onClick} aria-label={exit.label} className={cls}>{inner}</button>
+          <button type="button" onClick={exit.onClick} aria-label={exit.label} className={cls}>
+            {inner}
+          </button>
         )}
         <p className="hidden min-w-0 truncate text-sm font-semibold sm:block">{title}</p>
         <span className="flex-1" />
@@ -37,7 +41,13 @@ export function WsHeader({
   );
 }
 
-export function HeaderTabs({ items, label }: { items: { key: string; label: React.ReactNode; active: boolean; disabled?: boolean; onClick?: () => void }[]; label: string }) {
+export function HeaderTabs({
+  items,
+  label,
+}: {
+  items: { key: string; label: React.ReactNode; active: boolean; disabled?: boolean; onClick?: () => void }[];
+  label: string;
+}) {
   return (
     <div role="tablist" aria-label={label} className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
       {items.map((x) => (
@@ -64,6 +74,7 @@ export function HeaderTabs({ items, label }: { items: { key: string; label: Reac
 
 export const chip = "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium";
 export const card = "rounded-2xl border bg-card p-4 sm:p-5";
-export const pillBtn = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50";
+export const pillBtn =
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50";
 export const primaryBtn = cn(pillBtn, "bg-primary text-primary-foreground hover:bg-primary/85");
 export const outlineBtn = cn(pillBtn, "border bg-card font-medium hover:bg-muted");

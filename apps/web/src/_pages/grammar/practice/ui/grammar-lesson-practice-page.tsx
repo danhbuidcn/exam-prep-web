@@ -6,10 +6,19 @@ import { callApi } from "@/lib/api";
 import { fill } from "@/lib/format";
 import { t } from "@exam-prep/i18n";
 
-export async function GrammarLessonPracticePage({ params, searchParams }: { params: Promise<{ topic: string; lesson: string }>; searchParams: Promise<{ mistakes?: string; from?: string; node?: string }> }) {
+export async function GrammarLessonPracticePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ topic: string; lesson: string }>;
+  searchParams: Promise<{ mistakes?: string; from?: string; node?: string }>;
+}) {
   const [{ topic, lesson: slug }, query] = await Promise.all([params, searchParams]);
   const base = `/ielts/grammar/${encodeURIComponent(topic)}/${encodeURIComponent(slug)}`;
-  const [locale, lesson] = await Promise.all([getLocale(), getOr404<Lesson>(`/ielts/grammar/lessons/${encodeURIComponent(topic)}/${encodeURIComponent(slug)}`)]);
+  const [locale, lesson] = await Promise.all([
+    getLocale(),
+    getOr404<Lesson>(`/ielts/grammar/lessons/${encodeURIComponent(topic)}/${encodeURIComponent(slug)}`),
+  ]);
   const roadNode = roadNodeOf(query);
   const title = lesson.topic ? `${lesson.topic.name_en} · ${fill(t(locale, "grammar.lessonN"), { n: lesson.slug })}` : lesson.name_en;
   const explainLang = lesson.explainLang === "en" ? "en" : "vi";

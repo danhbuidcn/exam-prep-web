@@ -10,9 +10,17 @@ describe("parseMarkdown", () => {
     const blocks = parseMarkdown("Use **since** now:\n\n- one\n- two\n\n1. a\n2. b");
     expect(blocks.map((b) => b.kind)).toEqual(["p", "ul", "ol"]);
     expect(blocks[1]).toMatchObject({ items: [[{ text: "one" }], [{ text: "two" }]] });
-    expect(blocks[0]).toMatchObject({ inline: [{ kind: "text", text: "Use " }, { kind: "bold", text: "since" }, { kind: "text", text: " now:" }] });
+    expect(blocks[0]).toMatchObject({
+      inline: [
+        { kind: "text", text: "Use " },
+        { kind: "bold", text: "since" },
+        { kind: "text", text: " now:" },
+      ],
+    });
   });
   it("leaves a lone asterisk and snake_case alone", () => {
-    expect(parseMarkdown("2 * 3 and snake_case_name")).toEqual([{ kind: "p", inline: [{ kind: "text", text: "2 * 3 and snake_case_name" }] }]);
+    expect(parseMarkdown("2 * 3 and snake_case_name")).toEqual([
+      { kind: "p", inline: [{ kind: "text", text: "2 * 3 and snake_case_name" }] },
+    ]);
   });
 });

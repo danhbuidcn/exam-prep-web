@@ -1,15 +1,64 @@
 import curriculumJson from "../../../../../content/road/curriculum.json";
 
 export type DayItemKind =
-  | "pronunciation" | "grammar" | "vocab_new" | "vocab_review" | "reading" | "listening" | "speaking" | "speaking_p1" | "mistake_log"
-  | "shadowing" | "writing_task1" | "writing_task2" | "dictation" | "weekly_check" | "grammar_check" | "foundation_check"
-  | "listening_graded" | "reading_graded" | "question_type_lesson" | "writing_sentence" | "writing_paragraph" | "writing_rewrite" | "milestone_check";
+  | "pronunciation"
+  | "grammar"
+  | "vocab_new"
+  | "vocab_review"
+  | "reading"
+  | "listening"
+  | "speaking"
+  | "speaking_p1"
+  | "mistake_log"
+  | "shadowing"
+  | "writing_task1"
+  | "writing_task2"
+  | "dictation"
+  | "weekly_check"
+  | "grammar_check"
+  | "foundation_check"
+  | "listening_graded"
+  | "reading_graded"
+  | "question_type_lesson"
+  | "writing_sentence"
+  | "writing_paragraph"
+  | "writing_rewrite"
+  | "milestone_check";
 export type DayTier = "pre" | "foundation" | "format" | "precision";
-export type CurriculumItem = { kind: DayItemKind; ref: string | string[]; minutes: number; required: boolean; title_vi: string; review?: string[] };
-export type CurriculumDay = { day: number; tier: DayTier; unit: number; step: number; title_vi: string; goal_vi: string; items: CurriculumItem[] };
-export type CurriculumUnit = { unit: number; tier: DayTier; topic: string; topic_vi: string; focus_vi: string; first_day: number; last_day: number };
+export type CurriculumItem = {
+  kind: DayItemKind;
+  ref: string | string[];
+  minutes: number;
+  required: boolean;
+  title_vi: string;
+  review?: string[];
+};
+export type CurriculumDay = {
+  day: number;
+  tier: DayTier;
+  unit: number;
+  step: number;
+  title_vi: string;
+  goal_vi: string;
+  items: CurriculumItem[];
+};
+export type CurriculumUnit = {
+  unit: number;
+  tier: DayTier;
+  topic: string;
+  topic_vi: string;
+  focus_vi: string;
+  first_day: number;
+  last_day: number;
+};
 export type CurriculumMilestone = { m: number; band: number; unit: number; day: number };
-export type Curriculum = { days_total: number; tiers: { code: DayTier; name_vi: string }[]; milestones: CurriculumMilestone[]; units: CurriculumUnit[]; days: CurriculumDay[] };
+export type Curriculum = {
+  days_total: number;
+  tiers: { code: DayTier; name_vi: string }[];
+  milestones: CurriculumMilestone[];
+  units: CurriculumUnit[];
+  days: CurriculumDay[];
+};
 
 export const curriculum = curriculumJson as unknown as Curriculum;
 export const ROAD_TOTAL_DAYS = curriculum.days_total;

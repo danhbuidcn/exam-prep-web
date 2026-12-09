@@ -10,7 +10,15 @@ export type DayActivity = {
   exams: number;
 };
 
-export const emptyActivity = (): DayActivity => ({ vocabSessions: 0, newWords: 0, grammar: 0, grammarChecks: 0, dictations: 0, attempts: [], exams: 0 });
+export const emptyActivity = (): DayActivity => ({
+  vocabSessions: 0,
+  newWords: 0,
+  grammar: 0,
+  grammarChecks: 0,
+  dictations: 0,
+  attempts: [],
+  exams: 0,
+});
 
 export type OpenTask = {
   id: string;

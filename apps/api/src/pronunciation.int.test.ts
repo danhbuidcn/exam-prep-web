@@ -5,7 +5,9 @@ import { clearPronunciationCache, correctAnswer, hasContentDb, type PronItem } f
 import { app } from "./app";
 import { createTestUser, hasSupabase, type TestUser } from "./test-users";
 
-const unit0 = JSON.parse(readFileSync(path.resolve(__dirname, "../../../content/pronunciation/units/unit-0.json"), "utf8")) as { steps: { items: PronItem[] }[] };
+const unit0 = JSON.parse(readFileSync(path.resolve(__dirname, "../../../content/pronunciation/units/unit-0.json"), "utf8")) as {
+  steps: { items: PronItem[] }[];
+};
 let a: TestUser;
 let b: TestUser;
 let tokenA: string;
@@ -68,18 +70,33 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     const wrong = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: 0, value: "4" }));
     expect(wrong).toMatchObject({ correct: false, first: true });
     expect(wrong.item.why).toBeTruthy();
-    const redo = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: 0, value: correctAnswer(items[0]) }));
+    const redo = await json(
+      await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: 0, value: correctAnswer(items[0]) }),
+    );
     expect(redo).toMatchObject({ correct: true, first: false });
     for (let i = 1; i < items.length; i++) {
-      const res = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: i, value: correctAnswer(items[i]) }));
+      const res = await json(
+        await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenA, { index: i, value: correctAnswer(items[i]) }),
+      );
       expect(res.correct, `item ${i}`).toBe(true);
     }
     expect((await call("POST", `/ielts/pronunciation/attempts/${run.id}/answer`, tokenB, { index: 1, value: "3" })).status).toBe(404);
     const result = await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA));
-    expect(result).toMatchObject({ code: "s0-1", percent: 88, passed: true, correct: 7, counted: 8, opened: { code: "s0-2" }, unitDone: null });
+    expect(result).toMatchObject({
+      code: "s0-1",
+      percent: 88,
+      passed: true,
+      correct: 7,
+      counted: 8,
+      opened: { code: "s0-2" },
+      unitDone: null,
+    });
     expect(result.wrong).toHaveLength(1);
     expect(result.wrong[0]).toMatchObject({ index: 0, label: "cat" });
-    expect(await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA))).toMatchObject({ percent: 88, passed: true });
+    expect(await json(await call("POST", `/ielts/pronunciation/attempts/${run.id}/finish`, tokenA))).toMatchObject({
+      percent: 88,
+      passed: true,
+    });
 
     const view = await json(await call("GET", "/ielts/pronunciation", tokenA));
     expect(view.current).toBe("s0-2");
@@ -99,8 +116,12 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
 
     const again = await json(await call("POST", "/ielts/pronunciation/steps/s0-1/attempts", tokenA));
     const items = unit0.steps[0].items;
-    for (let i = 0; i < items.length; i++) await call("POST", `/ielts/pronunciation/attempts/${again.id}/answer`, tokenA, { index: i, value: correctAnswer(items[i]) });
-    expect(await json(await call("POST", `/ielts/pronunciation/attempts/${again.id}/finish`, tokenA))).toMatchObject({ percent: 100, opened: null });
+    for (let i = 0; i < items.length; i++)
+      await call("POST", `/ielts/pronunciation/attempts/${again.id}/answer`, tokenA, { index: i, value: correctAnswer(items[i]) });
+    expect(await json(await call("POST", `/ielts/pronunciation/attempts/${again.id}/finish`, tokenA))).toMatchObject({
+      percent: 100,
+      opened: null,
+    });
     const after = await json(await call("GET", "/ielts/pronunciation", tokenA));
     expect(after.steps[0]).toMatchObject({ best: 100, last: 100 });
     expect(after.mistakes.labels).not.toContain("cat");
@@ -111,7 +132,11 @@ describe.skipIf(!hasSupabase || !hasContentDb)("F8 pronunciation endpoints", () 
     const form = new FormData();
     form.append("audio", new Blob([new Uint8Array(10)], { type: "audio/webm" }), "a.webm");
     form.append("index", "0");
-    const res = await app.request(`/api/v1/ielts/pronunciation/attempts/${run.id}/say`, { method: "POST", headers: { Authorization: `Bearer ${tokenB}` }, body: form });
+    const res = await app.request(`/api/v1/ielts/pronunciation/attempts/${run.id}/say`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${tokenB}` },
+      body: form,
+    });
     expect(res.status).toBe(409);
   });
 });

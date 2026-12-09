@@ -10,7 +10,8 @@ export const vocabularyEn = {
     learnNew: "Learn new ({n})",
     help: "What is review?",
     help1: "Each word has 2 cards: Recognition (see the word → recall the meaning) and Production (see the meaning → write the word).",
-    help2: "Remember well → the next review comes later. Forget → review again soon. A word reviewed steadily and scheduled 21 days or more ahead is Known.",
+    help2:
+      "Remember well → the next review comes later. Forget → review again soon. A word reviewed steadily and scheduled 21 days or more ahead is Known.",
     help3: "Learn new: saved words not studied yet. Start review: cards due today.",
     tab: {
       library: "Library",
@@ -101,7 +102,7 @@ export const vocabularyEn = {
       retry: "retry",
       next: "Next",
       flip: "Flip",
-      pickMeaningOf: "Pick the meaning of \"{w}\" in the sentence",
+      pickMeaningOf: 'Pick the meaning of "{w}" in the sentence',
       pickMeaning: "Pick the right meaning",
       pickBlank: "Pick the word for the blank",
       pickWord: "Pick the word for this meaning",

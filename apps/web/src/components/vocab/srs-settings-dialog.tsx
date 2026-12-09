@@ -13,7 +13,15 @@ type Exercise = SrsSettings["exercises"][number];
 const EXERCISES: Exercise[] = ["flip", "choice", "typing", "sentence"];
 const RECOGNITION_ONLY: Exercise[] = ["flip", "choice"];
 
-export function SrsSettingsDialog({ open, onOpenChange, locale }: { open: boolean; onOpenChange: (open: boolean) => void; locale: Locale }) {
+export function SrsSettingsDialog({
+  open,
+  onOpenChange,
+  locale,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  locale: Locale;
+}) {
   const tr = (key: string) => t(locale, key);
   const [settings, setSettings] = useState<SrsSettingsWithAi | null>(null);
   const [error, setError] = useState(false);
@@ -63,13 +71,19 @@ export function SrsSettingsDialog({ open, onOpenChange, locale }: { open: boolea
             full
             label={tr("vocab.set.batch")}
             value={String(settings.batch)}
-            options={[["20", "20"], ["40", "40"], ["50", "50"], ["0", tr("vocab.set.all")]]}
+            options={[
+              ["20", "20"],
+              ["40", "40"],
+              ["50", "50"],
+              ["0", tr("vocab.set.all")],
+            ]}
             onChange={(v) => update({ ...settings, batch: Number(v) })}
           />
           <p className="text-sm font-medium">{tr("vocab.set.exercises")}</p>
           <div className="flex flex-col">
             {EXERCISES.map((ex) => {
-              const disabled = (settings.mode === "recognition" && !RECOGNITION_ONLY.includes(ex)) || (ex === "sentence" && !settings.aiAvailable);
+              const disabled =
+                (settings.mode === "recognition" && !RECOGNITION_ONLY.includes(ex)) || (ex === "sentence" && !settings.aiAvailable);
               const on = settings.exercises.includes(ex) && !disabled;
               return (
                 <label key={ex} className={cn("flex min-h-11 items-center gap-3 text-sm", disabled && "opacity-50")}>
@@ -78,7 +92,12 @@ export function SrsSettingsDialog({ open, onOpenChange, locale }: { open: boolea
                     className="size-4 accent-primary"
                     checked={on}
                     disabled={disabled}
-                    onChange={(e) => update({ ...settings, exercises: e.target.checked ? [...settings.exercises, ex] : settings.exercises.filter((x) => x !== ex) })}
+                    onChange={(e) =>
+                      update({
+                        ...settings,
+                        exercises: e.target.checked ? [...settings.exercises, ex] : settings.exercises.filter((x) => x !== ex),
+                      })
+                    }
                   />
                   {tr(`vocab.ex.${ex}`)}
                   {ex === "sentence" && ` ${tr("vocab.set.ai")}`}
@@ -86,7 +105,11 @@ export function SrsSettingsDialog({ open, onOpenChange, locale }: { open: boolea
               );
             })}
           </div>
-          {error && <p role="alert" className="text-sm text-destructive">{tr("vocab.set.needOne")}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {tr("vocab.set.needOne")}
+            </p>
+          )}
           <p className="text-xs text-muted-foreground">{tr("vocab.set.note")}</p>
         </div>
       )}

@@ -5,7 +5,13 @@ export { readProfile, updateProfile } from "./profile/repo";
 export { awardXp, getProgressSummary, type ProgressSummary } from "./progress/service";
 export { dailyGoalXp, goalShare, type DailyGoal } from "./progress/daily-goal";
 export { levelFromXp } from "./progress/xp";
-export { markNotificationsRead, readNotifications, type NotificationItem, type NotificationKind, type NotificationsView } from "./progress/notifications";
+export {
+  markNotificationsRead,
+  readNotifications,
+  type NotificationItem,
+  type NotificationKind,
+  type NotificationsView,
+} from "./progress/notifications";
 export type { UserContext } from "./platform/user-context";
 export { addConsent, deleteAccount, readAiUsage, readConsents } from "./account/repo";
 export type { ConsentState, Consents } from "./account/repo";
@@ -24,7 +30,16 @@ export { historyPage, testListPage } from "./attempts/lists";
 export type { HistoryItem, TestProgress } from "./attempts/service";
 export { errorLogPage, readErrorLog, setReason } from "./attempts/error-log";
 export type { ErrorItem } from "./attempts/error-log";
-export { advanceExam, findOpenExam, getExam, listExamSeries, readExamResult, startExam, startExamSection, EXAM_SECTIONS } from "./attempts/exam";
+export {
+  advanceExam,
+  findOpenExam,
+  getExam,
+  listExamSeries,
+  readExamResult,
+  startExam,
+  startExamSection,
+  EXAM_SECTIONS,
+} from "./attempts/exam";
 export type { ExamResult, ExamSeries, ExamState } from "./attempts/exam";
 export * from "./study/srs";
 export * from "./study/answers";
@@ -89,7 +104,13 @@ export { readMilestone, runMilestoneCheck } from "./road/milestone-service";
 export type { MilestoneCheckRecord, MilestoneView } from "./road/milestone-service";
 export { MILESTONE_WORDS as ROAD_MILESTONE_WORDS } from "./road/milestone";
 export type { RetryFocus } from "./road/milestone";
-export { UNITS as ROAD_UNITS, STEPS_PER_UNIT as ROAD_STEPS_PER_UNIT, MILESTONE_UNITS as ROAD_MILESTONE_UNITS, UNIT_TOPICS as ROAD_TOPICS, tierOfUnit as roadTierOfUnit } from "./road/curriculum";
+export {
+  UNITS as ROAD_UNITS,
+  STEPS_PER_UNIT as ROAD_STEPS_PER_UNIT,
+  MILESTONE_UNITS as ROAD_MILESTONE_UNITS,
+  UNIT_TOPICS as ROAD_TOPICS,
+  tierOfUnit as roadTierOfUnit,
+} from "./road/curriculum";
 export * from "./s6/shadowing";
 export * from "./s6/lessons";
 export * from "./s6/tutor";

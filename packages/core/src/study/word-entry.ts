@@ -36,15 +36,40 @@ export interface WordEntry {
 }
 
 const VOWEL = /[aeiou]/;
-const isCvc = (w: string) => w.length >= 3 && !VOWEL.test(w.at(-1)!) && !"wxy".includes(w.at(-1)!) && VOWEL.test(w.at(-2)!) && !VOWEL.test(w.at(-3)!);
+const isCvc = (w: string) =>
+  w.length >= 3 && !VOWEL.test(w.at(-1)!) && !"wxy".includes(w.at(-1)!) && VOWEL.test(w.at(-2)!) && !VOWEL.test(w.at(-3)!);
 const plural = (w: string) =>
-  /(s|x|z|ch|sh|o)$/.test(w) ? [`${w}es`, `${w}s`] : /[^aeiou]y$/.test(w) ? [`${w.slice(0, -1)}ies`] : /(f|fe)$/.test(w) ? [`${w}s`, w.replace(/fe?$/, "ves")] : [`${w}s`];
+  /(s|x|z|ch|sh|o)$/.test(w)
+    ? [`${w}es`, `${w}s`]
+    : /[^aeiou]y$/.test(w)
+      ? [`${w.slice(0, -1)}ies`]
+      : /(f|fe)$/.test(w)
+        ? [`${w}s`, w.replace(/fe?$/, "ves")]
+        : [`${w}s`];
 const past = (w: string) =>
-  w.endsWith("e") ? [`${w}d`] : /[^aeiou]y$/.test(w) ? [`${w.slice(0, -1)}ied`] : isCvc(w) || w.endsWith("l") ? [`${w}ed`, `${w}${w.at(-1)}ed`] : [`${w}ed`];
+  w.endsWith("e")
+    ? [`${w}d`]
+    : /[^aeiou]y$/.test(w)
+      ? [`${w.slice(0, -1)}ied`]
+      : isCvc(w) || w.endsWith("l")
+        ? [`${w}ed`, `${w}${w.at(-1)}ed`]
+        : [`${w}ed`];
 const ing = (w: string) =>
-  w.endsWith("ie") ? [`${w.slice(0, -2)}ying`] : /[^eoy]e$/.test(w) ? [`${w.slice(0, -1)}ing`] : isCvc(w) || w.endsWith("l") ? [`${w}ing`, `${w}${w.at(-1)}ing`] : [`${w}ing`];
+  w.endsWith("ie")
+    ? [`${w.slice(0, -2)}ying`]
+    : /[^eoy]e$/.test(w)
+      ? [`${w.slice(0, -1)}ing`]
+      : isCvc(w) || w.endsWith("l")
+        ? [`${w}ing`, `${w}${w.at(-1)}ing`]
+        : [`${w}ing`];
 const compare = (w: string) =>
-  w.endsWith("e") ? [`${w}r`, `${w}st`] : /[^aeiou]y$/.test(w) ? [`${w.slice(0, -1)}ier`, `${w.slice(0, -1)}iest`] : isCvc(w) ? [`${w}er`, `${w}est`, `${w}${w.at(-1)}er`, `${w}${w.at(-1)}est`] : [`${w}er`, `${w}est`];
+  w.endsWith("e")
+    ? [`${w}r`, `${w}st`]
+    : /[^aeiou]y$/.test(w)
+      ? [`${w.slice(0, -1)}ier`, `${w.slice(0, -1)}iest`]
+      : isCvc(w)
+        ? [`${w}er`, `${w}est`, `${w}${w.at(-1)}er`, `${w}${w.at(-1)}est`]
+        : [`${w}er`, `${w}est`];
 const VERB_POS = new Set(["verb", "be-verb", "do-verb", "have-verb", "modal auxiliary"]);
 
 export function wordForms(lemma: string, pos: string, extra: string[] = []): string[] {
@@ -86,7 +111,7 @@ export function parsePassage(text: string): PassageSegment[] {
 }
 
 export function seeded(seed: number): () => number {
-  let s = (seed >>> 0) || 1;
+  let s = seed >>> 0 || 1;
   return () => {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;

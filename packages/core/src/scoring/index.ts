@@ -3,9 +3,47 @@ export type ReadingModule = "academic" | "general";
 
 type BandRow = readonly [minScore: number, band: number];
 
-const LISTENING: readonly BandRow[] = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]];
-const READING_ACADEMIC: readonly BandRow[] = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5]];
-const READING_GENERAL: readonly BandRow[] = [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5]];
+const LISTENING: readonly BandRow[] = [
+  [39, 9],
+  [37, 8.5],
+  [35, 8],
+  [32, 7.5],
+  [30, 7],
+  [26, 6.5],
+  [23, 6],
+  [18, 5.5],
+  [16, 5],
+  [13, 4.5],
+  [10, 4],
+];
+const READING_ACADEMIC: readonly BandRow[] = [
+  [39, 9],
+  [37, 8.5],
+  [35, 8],
+  [33, 7.5],
+  [30, 7],
+  [27, 6.5],
+  [23, 6],
+  [19, 5.5],
+  [15, 5],
+  [13, 4.5],
+  [10, 4],
+  [8, 3.5],
+];
+const READING_GENERAL: readonly BandRow[] = [
+  [40, 9],
+  [39, 8.5],
+  [37, 8],
+  [36, 7.5],
+  [34, 7],
+  [32, 6.5],
+  [30, 6],
+  [27, 5.5],
+  [23, 5],
+  [19, 4.5],
+  [15, 4],
+  [12, 3.5],
+];
 
 const FLOOR = { listening: 3.5, "reading-academic": 3, "reading-general": 3 } as const;
 
@@ -49,7 +87,18 @@ export function cefrForBand(band: number): Cefr {
   return "A1";
 }
 
-const BAND_WORDS = ["intermittent", "intermittent", "intermittent", "extremely_limited", "limited", "modest", "competent", "good", "very_good", "expert"] as const;
+const BAND_WORDS = [
+  "intermittent",
+  "intermittent",
+  "intermittent",
+  "extremely_limited",
+  "limited",
+  "modest",
+  "competent",
+  "good",
+  "very_good",
+  "expert",
+] as const;
 export type BandWord = (typeof BAND_WORDS)[number];
 
 export function describeBand(band: number): BandWord {

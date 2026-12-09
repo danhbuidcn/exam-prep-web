@@ -57,8 +57,7 @@ export function writeCache(kind: string, id: string, version: string | number, v
         s.removeItem(oldest.key);
       }
     }
-  } catch {
-  }
+  } catch {}
 }
 
 export function clearContentCache(): void {

@@ -55,7 +55,9 @@ export function composeReview(mistakeRefs: string[], ownRefs: string[], checkRef
 export function reviewCardSteps(learnCodes: string[], mistakeStepCodes: string[], count = 2): string[] {
   const tally = new Map<string, number>();
   for (const code of mistakeStepCodes) if (learnCodes.includes(code)) tally.set(code, (tally.get(code) ?? 0) + 1);
-  const ranked = [...tally.entries()].sort((a, b) => b[1] - a[1] || learnCodes.indexOf(a[0]) - learnCodes.indexOf(b[0])).map(([code]) => code);
+  const ranked = [...tally.entries()]
+    .sort((a, b) => b[1] - a[1] || learnCodes.indexOf(a[0]) - learnCodes.indexOf(b[0]))
+    .map(([code]) => code);
   for (const code of learnCodes) if (!ranked.includes(code)) ranked.push(code);
   return ranked.slice(0, count);
 }

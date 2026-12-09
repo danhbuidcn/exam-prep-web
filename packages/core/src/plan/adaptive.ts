@@ -36,5 +36,7 @@ export function placementOverall(reading: number | null, listening: number | nul
 export function nearestLevel(wanted: Level, available: Level[]): Level | null {
   if (!available.length) return null;
   const index = LEVELS.indexOf(wanted);
-  return [...available].sort((a, b) => Math.abs(LEVELS.indexOf(a) - index) - Math.abs(LEVELS.indexOf(b) - index) || LEVELS.indexOf(a) - LEVELS.indexOf(b))[0];
+  return [...available].sort(
+    (a, b) => Math.abs(LEVELS.indexOf(a) - index) - Math.abs(LEVELS.indexOf(b) - index) || LEVELS.indexOf(a) - LEVELS.indexOf(b),
+  )[0];
 }

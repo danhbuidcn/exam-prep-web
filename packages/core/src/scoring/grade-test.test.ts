@@ -28,7 +28,18 @@ const body: TestBody = {
           type: "multiple_choice",
           instructions: "Choose TWO",
           questions: [
-            { id: "q3", number: 3, prompt: "Which two?", choices: [{ key: "A", text: "a" }, { key: "B", text: "b" }, { key: "C", text: "c" }], answers: ["A", "C"], selectCount: 2 },
+            {
+              id: "q3",
+              number: 3,
+              prompt: "Which two?",
+              choices: [
+                { key: "A", text: "a" },
+                { key: "B", text: "b" },
+                { key: "C", text: "c" },
+              ],
+              answers: ["A", "C"],
+              selectCount: 2,
+            },
           ],
         },
       ],
@@ -39,7 +50,14 @@ const body: TestBody = {
       questionFrom: 5,
       questionTo: 5,
       groups: [
-        { id: "g3", sortOrder: 1, type: "short_answer", instructions: "", wordLimit: 2, questions: [{ id: "q5", number: 5, prompt: "?", answers: ["tea"] }] },
+        {
+          id: "g3",
+          sortOrder: 1,
+          type: "short_answer",
+          instructions: "",
+          wordLimit: 2,
+          questions: [{ id: "q5", number: 5, prompt: "?", answers: ["tea"] }],
+        },
       ],
     },
   ],
@@ -50,7 +68,10 @@ describe("gradeAttempt", () => {
     const r = gradeAttempt(body, { q1: { value: "9" }, q2: { value: "park" }, q3: { value: ["C", "A"] }, q5: { value: "" } });
     expect(r.rawScore).toBe(1 + 0 + 2 + 0);
     expect(r.maxScore).toBe(1 + 1 + 2 + 1);
-    expect(r.parts.map((p) => [p.partNumber, p.score, p.max])).toEqual([[1, 3, 4], [2, 0, 1]]);
+    expect(r.parts.map((p) => [p.partNumber, p.score, p.max])).toEqual([
+      [1, 3, 4],
+      [2, 0, 1],
+    ]);
     expect(r.questions.find((q) => q.id === "q2")).toMatchObject({ points: 0, max: 1 });
   });
 
@@ -73,7 +94,9 @@ describe("guessReason", () => {
     expect(guessReason(q({ keywords: ["opens"] }), { value: "x" }, { unknownWords: unknown })).toBe("unknown_word");
   });
   it("a paraphrase pair → paraphrase", () => {
-    expect(guessReason(q({ paraphrasePairs: [{ question: "big", passage: "large" }] }), { value: "x" }, { unknownWords: unknown })).toBe("paraphrase");
+    expect(guessReason(q({ paraphrasePairs: [{ question: "big", passage: "large" }] }), { value: "x" }, { unknownWords: unknown })).toBe(
+      "paraphrase",
+    );
   });
   it("otherwise → trap", () => {
     expect(guessReason(q({}), { value: "x" }, { unknownWords: unknown })).toBe("trap");

@@ -98,7 +98,7 @@ export const vocabularyVi = {
       retry: "làm lại",
       next: "Tiếp",
       flip: "Lật",
-      pickMeaningOf: "Chọn nghĩa của \"{w}\" trong câu",
+      pickMeaningOf: 'Chọn nghĩa của "{w}" trong câu',
       pickMeaning: "Chọn nghĩa đúng",
       pickBlank: "Chọn từ hợp chỗ trống",
       pickWord: "Thấy nghĩa, chọn từ",

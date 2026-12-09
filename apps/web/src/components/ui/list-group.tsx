@@ -6,7 +6,14 @@ export function ListGroup({ label, children, className }: { label?: string; chil
   return (
     <div className="flex flex-col gap-2">
       {label && <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-[.06em] text-muted-foreground">{label}</p>}
-      <div className={cn("overflow-hidden rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.04)] [&>*:first-child]:border-t-0", className)}>{children}</div>
+      <div
+        className={cn(
+          "overflow-hidden rounded-[20px] border bg-card shadow-[0_4px_12px_rgba(47,45,51,.04)] [&>*:first-child]:border-t-0",
+          className,
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -48,8 +55,21 @@ export function ListRow({
       )}
     </>
   );
-  const cls = cn("flex min-h-14 w-full items-center gap-3 border-t px-3 py-2 text-left", action && "hover:bg-foreground/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary");
-  if (href) return <Link href={href} className={cls}>{inner}</Link>;
-  if (onClick) return <button type="button" onClick={onClick} aria-haspopup={ariaHaspopup} className={cls}>{inner}</button>;
+  const cls = cn(
+    "flex min-h-14 w-full items-center gap-3 border-t px-3 py-2 text-left",
+    action && "hover:bg-foreground/[.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
+  );
+  if (href)
+    return (
+      <Link href={href} className={cls}>
+        {inner}
+      </Link>
+    );
+  if (onClick)
+    return (
+      <button type="button" onClick={onClick} aria-haspopup={ariaHaspopup} className={cls}>
+        {inner}
+      </button>
+    );
   return <div className={cls}>{inner}</div>;
 }

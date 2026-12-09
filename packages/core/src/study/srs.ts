@@ -16,11 +16,18 @@ export interface SrsCardState {
 }
 
 const DAY = 24 * 60 * 60 * 1000;
-const scheduler = fsrs(generatorParameters({ request_retention: 0.9, maximum_interval: 365, enable_short_term: false, enable_fuzz: false }));
+const scheduler = fsrs(
+  generatorParameters({ request_retention: 0.9, maximum_interval: 365, enable_short_term: false, enable_fuzz: false }),
+);
 
 const ratingOf: Record<SrsRating, Grade> = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy };
 export const ratingNumber: Record<SrsRating, number> = { again: 1, hard: 2, good: 3, easy: 4 };
-const stateName: Record<State, string> = { [State.New]: "new", [State.Learning]: "learning", [State.Review]: "review", [State.Relearning]: "relearning" };
+const stateName: Record<State, string> = {
+  [State.New]: "new",
+  [State.Learning]: "learning",
+  [State.Review]: "review",
+  [State.Relearning]: "relearning",
+};
 const stateOf: Record<string, State> = { new: State.New, learning: State.Learning, review: State.Review, relearning: State.Relearning };
 
 export function newCardState(now = new Date()): SrsCardState {

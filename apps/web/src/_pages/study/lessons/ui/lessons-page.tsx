@@ -4,7 +4,16 @@ import { LessonsList, type LessonCardData } from "@/components/lessons/list-view
 import { getProfile } from "@/lib/api";
 import { t, toLocale } from "@exam-prep/i18n";
 
-const CRITERIA: readonly LessonCriterion[] = ["task", "coherence", "lexical", "grammar", "fluency", "pronunciation", "reading", "listening"];
+const CRITERIA: readonly LessonCriterion[] = [
+  "task",
+  "coherence",
+  "lexical",
+  "grammar",
+  "fluency",
+  "pronunciation",
+  "reading",
+  "listening",
+];
 
 function card(l: Lesson): LessonCardData {
   const flat = flattenSteps(l);

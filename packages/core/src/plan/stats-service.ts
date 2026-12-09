@@ -68,7 +68,10 @@ async function wsSummary({ db }: UserContext, since: string | null): Promise<WsS
 
 async function xpByDay({ db }: UserContext, fromDay: string, timezone: string): Promise<Map<string, number>> {
   const since = new Date(Date.parse(`${fromDay}T00:00:00Z`) - 86_400_000).toISOString();
-  const rows = check(await db.from("xp_events").select("amount, created_at").gte("created_at", since).limit(20000)) as { amount: number; created_at: string }[];
+  const rows = check(await db.from("xp_events").select("amount, created_at").gte("created_at", since).limit(20000)) as {
+    amount: number;
+    created_at: string;
+  }[];
   const out = new Map<string, number>();
   for (const r of rows) {
     const day = localDay(new Date(r.created_at), timezone);
@@ -81,7 +84,6 @@ export const activityCount = (a: DayActivity | undefined) =>
   a ? a.vocabSessions + a.newWords + a.grammar + a.grammarChecks + a.dictations + a.attempts.length + a.exams : 0;
 
 export const heatLevel = (count: number) => (count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : 3);
-
 
 async function vocabStats({ db }: UserContext, since: string | null): Promise<VocabStats> {
   const nowIso = new Date().toISOString();
@@ -150,13 +152,20 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
     activity: {
       daysStudied: studied,
       thisWeek: Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => ({ day, count: countOf(day) })),
-      heatmap: Array.from({ length: HEATMAP_WEEKS * 7 }, (_, i) => addDays(heatStart, i)).map((day) => ({ day, count: day > today ? 0 : countOf(day) })),
+      heatmap: Array.from({ length: HEATMAP_WEEKS * 7 }, (_, i) => addDays(heatStart, i)).map((day) => ({
+        day,
+        count: day > today ? 0 : countOf(day),
+      })),
     },
     bands: { ...bands, targets: profile.targets, target: profile.targetOverall, tier: tierOf(bands.overall) },
     bandHistory: history ? [...history].reverse() : null,
     types:
       typeData?.stats
-        .map((s) => ({ ...s, share: s.questions ? s.correct / s.questions : 0, secondsPerQuestion: s.questions ? Math.round(s.seconds / s.questions) : 0 }))
+        .map((s) => ({
+          ...s,
+          share: s.questions ? s.correct / s.questions : 0,
+          secondsPerQuestion: s.questions ? Math.round(s.seconds / s.questions) : 0,
+        }))
         .sort((a, b) => a.share - b.share) ?? null,
     ws,
     xp: xpDays ? xpSeries(range, today, dailyGoalXp(profile.minutesPerDay), xpDays) : null,

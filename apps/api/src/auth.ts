@@ -4,7 +4,6 @@ import type { Database } from "@exam-prep/shared";
 import type { UserContext } from "@exam-prep/core";
 import type { MiddlewareHandler } from "hono";
 
-
 export type Env = { Variables: { user: UserContext } };
 
 export function userClient(token: string): SupabaseClient<Database> {

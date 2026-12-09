@@ -4,7 +4,18 @@ import type { UserContext } from "../platform/user-context";
 import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "./curriculum";
 import { evaluateMilestone, milestoneTarget, retrySegmentKey, type MilestoneEvaluation, type RetryFocus } from "./milestone";
 import { roadProgress, type RoadProgress } from "./progress";
-import { CHECK_COLS, finishRoadItem, learnedWords, loadRoad, milestoneRecords, stepRef, type CheckRow, type Loaded, type RoadDoneResult, type StepRef } from "./service";
+import {
+  CHECK_COLS,
+  finishRoadItem,
+  learnedWords,
+  loadRoad,
+  milestoneRecords,
+  stepRef,
+  type CheckRow,
+  type Loaded,
+  type RoadDoneResult,
+  type StepRef,
+} from "./service";
 import { check } from "../platform/database/check-result";
 
 export const EXAM_HREF = "/ielts/exam";
@@ -39,7 +50,6 @@ export type MilestoneView = {
   checkKey: string | null;
 };
 
-
 const recordOf = (row: CheckRow): MilestoneCheckRecord => ({
   attempt: row.attempt,
   passed: row.passed,
@@ -73,7 +83,14 @@ function openedAt(loaded: Loaded, progress: RoadProgress, found: NonNullable<Ret
 
 async function examSince({ db }: UserContext, since: string): Promise<boolean> {
   const rows = check<{ id: string }[]>(
-    await db.from("attempts").select("id").eq("mode", "exam").eq("status", "submitted").is("parent_id", null).gte("submitted_at", since).limit(1),
+    await db
+      .from("attempts")
+      .select("id")
+      .eq("mode", "exam")
+      .eq("status", "submitted")
+      .is("parent_id", null)
+      .gte("submitted_at", since)
+      .limit(1),
   );
   return rows.length > 0;
 }
@@ -88,13 +105,27 @@ async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, 
   const found = passed ? null : checkStep(progress, m, attempt);
   const ready = found?.step.state === "current";
   const words = await learnedWords(ctx);
-  const values = { overall: loaded.bands.overall, bands: { r: loaded.bands.r.band, l: loaded.bands.l.band, w: loaded.bands.w.band, s: loaded.bands.s.band }, words };
-  const retrySegment = !passed && attempt > 1 ? progress.segments.find((s) => s.segment.retry?.m === m && s.segment.retry.r === attempt - 1) : undefined;
+  const values = {
+    overall: loaded.bands.overall,
+    bands: { r: loaded.bands.r.band, l: loaded.bands.l.band, w: loaded.bands.w.band, s: loaded.bands.s.band },
+    words,
+  };
+  const retrySegment =
+    !passed && attempt > 1 ? progress.segments.find((s) => s.segment.retry?.m === m && s.segment.retry.r === attempt - 1) : undefined;
   return {
     m,
     unit,
     nextUnit: unit < UNITS ? unit + 1 : null,
-    next: m < MILESTONE_UNITS.length ? { m: m + 1, band: milestoneTarget(m + 1, loaded.profile.targetOverall), firstUnit: unit + 1, lastUnit: MILESTONE_UNITS[m], tier: tierOfUnit(unit + 1) } : null,
+    next:
+      m < MILESTONE_UNITS.length
+        ? {
+            m: m + 1,
+            band: milestoneTarget(m + 1, loaded.profile.targetOverall),
+            firstUnit: unit + 1,
+            lastUnit: MILESTONE_UNITS[m],
+            tier: tierOfUnit(unit + 1),
+          }
+        : null,
     state: passed ? "passed" : ready ? "ready" : "locked",
     attempt,
     examDone: ready && found ? await examSince(ctx, openedAt(loaded, progress, found)) : false,
@@ -102,7 +133,11 @@ async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, 
     live: { ...evaluateMilestone(m, loaded.profile.targetOverall, values), ...values, estimated: loaded.bands.estimated },
     last: last ? recordOf(last) : null,
     retry: retrySegment?.segment.retry
-      ? { r: retrySegment.segment.retry.r, focus: retrySegment.segment.retry.focus, stepsDone: retrySegment.steps.slice(0, 10).filter((s) => s.state === "done").length }
+      ? {
+          r: retrySegment.segment.retry.r,
+          focus: retrySegment.segment.retry.focus,
+          stepsDone: retrySegment.steps.slice(0, 10).filter((s) => s.state === "done").length,
+        }
       : null,
     step: found ? stepRef(found.step.step) : null,
     checkKey: found?.key ?? null,

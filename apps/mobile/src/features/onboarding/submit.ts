@@ -1,5 +1,5 @@
-import { makeSurveySchema, toAnswers, toOnboardingPayload, type Draft } from '@exam-prep/shared';
-import { type ValidationCode } from '@exam-prep/i18n';
+import { makeSurveySchema, toAnswers, toOnboardingPayload, type Draft } from "@exam-prep/shared";
+import { type ValidationCode } from "@exam-prep/i18n";
 
 export type SubmitResult = { ok: true } | { ok: false; code?: ValidationCode };
 type Post = (path: string, body: unknown) => Promise<unknown>;
@@ -9,7 +9,7 @@ export async function submitSurvey(post: Post, draft: Draft, today: string): Pro
   const parsed = makeSurveySchema(today).safeParse(toAnswers(draft));
   if (!parsed.success) return { ok: false, code: parsed.error.issues[0]?.message as ValidationCode };
   try {
-    await post('/me/onboarding', toOnboardingPayload(parsed.data));
+    await post("/me/onboarding", toOnboardingPayload(parsed.data));
   } catch {
     return { ok: false };
   }

@@ -1,6 +1,21 @@
 import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
-import { finishUnitExam, isDayItemKey, markDayItemDone, markRoadItemDone, readPaceChoices, readRoadDays, readRoadMap, readRoadToday, readMilestone, readRoad, readRoadUnit, runMilestoneCheck, skipDiagnostic, startUnitExam } from "@exam-prep/core";
+import {
+  finishUnitExam,
+  isDayItemKey,
+  markDayItemDone,
+  markRoadItemDone,
+  readPaceChoices,
+  readRoadDays,
+  readRoadMap,
+  readRoadToday,
+  readMilestone,
+  readRoad,
+  readRoadUnit,
+  runMilestoneCheck,
+  skipDiagnostic,
+  startUnitExam,
+} from "@exam-prep/core";
 import type { Env } from "../auth";
 
 const UNIT_KEY = /^(\d{1,2}|m[1-4]r\d{1,2})$/;
@@ -29,7 +44,8 @@ export function mountRoad(app: Hono<Env>) {
   });
   app.post("/ielts/road/exam/:id/finish", async (c) => {
     const { picks } = (await c.req.json().catch(() => ({}))) as { picks?: unknown };
-    if (!Array.isArray(picks) || picks.length > 40 || picks.some((p) => p !== null && !Number.isInteger(p))) throw new AppError("invalid_picks");
+    if (!Array.isArray(picks) || picks.length > 40 || picks.some((p) => p !== null && !Number.isInteger(p)))
+      throw new AppError("invalid_picks");
     return c.json(await finishUnitExam(c.get("user"), c.req.param("id"), picks as (number | null)[]));
   });
 

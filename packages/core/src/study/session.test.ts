@@ -17,8 +17,14 @@ describe("pickDistractors", () => {
   const w = (id: string, pos: string, cefr: string, meaningVi: string): ChoiceWord => ({ id, lemma: id, pos, cefr, meaningVi });
   it("prefers same part of speech and near level, skips same meaning", () => {
     const target = w("benefit", "noun", "B1", "lợi ích");
-    const pool = [w("run", "verb", "B1", "chạy"), w("gain", "noun", "B1", "lợi ích"), w("climate", "noun", "A2", "khí hậu"),
-      w("device", "noun", "B1", "thiết bị"), w("career", "noun", "A2", "sự nghiệp"), w("cat", "noun", "A1", "con mèo")];
+    const pool = [
+      w("run", "verb", "B1", "chạy"),
+      w("gain", "noun", "B1", "lợi ích"),
+      w("climate", "noun", "A2", "khí hậu"),
+      w("device", "noun", "B1", "thiết bị"),
+      w("career", "noun", "A2", "sự nghiệp"),
+      w("cat", "noun", "A1", "con mèo"),
+    ];
     const picked = pickDistractors(target, pool).map((p) => p.id);
     expect(picked).toHaveLength(3);
     expect(picked).not.toContain("gain");

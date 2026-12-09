@@ -60,7 +60,10 @@ export const firstWorkDay = (doneOn: DoneOn): string | null => [...doneOn.values
 export function paceOf(input: { pace: RoadPace; startDay: number; doneOn: DoneOn; today: string }) {
   const finished = finishedDays(input.doneOn, input.startDay);
   const first = firstWorkDay(input.doneOn);
-  return { status: paceStatus({ pace: input.pace, startDay: input.startDay, finished, first, today: input.today }), streakDays: qualifyingDays(input.pace, finished, first) };
+  return {
+    status: paceStatus({ pace: input.pace, startDay: input.startDay, finished, first, today: input.today }),
+    streakDays: qualifyingDays(input.pace, finished, first),
+  };
 }
 
 export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: string; pace: RoadPace }): TodayPlan {
@@ -74,24 +77,66 @@ export function todayPlan(input: { startDay: number; doneOn: DoneOn; today: stri
   const week = Array.from({ length: 7 }, (_, i) => base + i)
     .filter((d) => d <= ROAD_TOTAL_DAYS)
     .map((d) => ({ day: d, dot: dotOf(d, day, startDay, reached) }));
-  if (!spec) return { day, total: ROAD_TOTAL_DAYS, finished: true, tier: null, unit: null, title: null, goal: null, items: [], minutes: 0, next: -1, reached: true, allDone: true, tag: null, startDay, streak, week, pace };
+  if (!spec)
+    return {
+      day,
+      total: ROAD_TOTAL_DAYS,
+      finished: true,
+      tier: null,
+      unit: null,
+      title: null,
+      goal: null,
+      items: [],
+      minutes: 0,
+      next: -1,
+      reached: true,
+      allDone: true,
+      tag: null,
+      startDay,
+      streak,
+      week,
+      pace,
+    };
   const items: DayItemView[] = spec.items.map((item, i) => ({
-    key: dayItemKey(day, i), kind: item.kind, ref: item.ref, title: item.title_vi, minutes: item.minutes, required: item.required, done: doneOn.has(dayItemKey(day, i)), href: null,
+    key: dayItemKey(day, i),
+    kind: item.kind,
+    ref: item.ref,
+    title: item.title_vi,
+    minutes: item.minutes,
+    required: item.required,
+    done: doneOn.has(dayItemKey(day, i)),
+    href: null,
   }));
   const kinds = spec.items.map((i) => i.kind);
   return {
-    day, total: ROAD_TOTAL_DAYS, finished: false, tier: spec.tier, unit: spec.unit, title: plainTitle(spec.title_vi), goal: spec.goal_vi, items,
+    day,
+    total: ROAD_TOTAL_DAYS,
+    finished: false,
+    tier: spec.tier,
+    unit: spec.unit,
+    title: plainTitle(spec.title_vi),
+    goal: spec.goal_vi,
+    items,
     minutes: items.reduce((sum, i) => sum + i.minutes, 0),
     next: items.findIndex((i) => !i.done),
     reached,
     allDone: items.every((i) => i.done),
     pace,
     tag: kinds.some((k) => CHECKS.has(k)) ? "check" : kinds.every((k) => REVIEWS.has(k)) ? "review" : null,
-    startDay, streak, week,
+    startDay,
+    streak,
+    week,
   };
 }
 
-export type TodayTasks = { step: number; done: number; total: number; left: number; minutesLeft: number; next: { title: string; href: string | null } | null };
+export type TodayTasks = {
+  step: number;
+  done: number;
+  total: number;
+  left: number;
+  minutesLeft: number;
+  next: { title: string; href: string | null } | null;
+};
 
 export function todayTasks(plan: Pick<TodayPlan, "day" | "items">): TodayTasks {
   const left = plan.items.filter((item) => !item.done);

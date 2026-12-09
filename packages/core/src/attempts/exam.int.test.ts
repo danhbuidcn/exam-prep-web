@@ -20,9 +20,11 @@ describe.skipIf(!hasSupabase || !hasContentDb)("exam mode", () => {
     const body = (await getTestById(testId, version))!.body;
     const out: AttemptAnswers = {};
     let n = 0;
-    for (const s of body.sections) for (const g of s.groups) for (const q of g.questions) {
-      out[q.id] = n++ < wrong ? { value: "zzz" } : { value: (q.selectCount ?? 1) > 1 ? q.answers : q.answers[0] };
-    }
+    for (const s of body.sections)
+      for (const g of s.groups)
+        for (const q of g.questions) {
+          out[q.id] = n++ < wrong ? { value: "zzz" } : { value: (q.selectCount ?? 1) > 1 ? q.answers : q.answers[0] };
+        }
     return out;
   }
 
@@ -54,7 +56,10 @@ describe.skipIf(!hasSupabase || !hasContentDb)("exam mode", () => {
     const result = await readExamResult(ctx(), parent.id);
     expect(result.finished).toBe(true);
     expect(result.overall).toBeNull();
-    expect(result.sections.map((s) => [s.skill, s.band])).toEqual([["listening", 9], ["reading", 7]]);
+    expect(result.sections.map((s) => [s.skill, s.band])).toEqual([
+      ["listening", 9],
+      ["reading", 7],
+    ]);
     expect(result.lowest).toBe("reading");
   });
 

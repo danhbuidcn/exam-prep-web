@@ -42,7 +42,17 @@ describe("reviewCard (FSRS)", () => {
 describe("masteryOf", () => {
   it("new / learning / mastered", () => {
     expect(masteryOf([])).toBe("new");
-    expect(masteryOf([{ state: "review", scheduled_days: 30 }, { state: "learning", scheduled_days: 1 }])).toBe("learning");
-    expect(masteryOf([{ state: "review", scheduled_days: 21 }, { state: "review", scheduled_days: 40 }])).toBe("mastered");
+    expect(
+      masteryOf([
+        { state: "review", scheduled_days: 30 },
+        { state: "learning", scheduled_days: 1 },
+      ]),
+    ).toBe("learning");
+    expect(
+      masteryOf([
+        { state: "review", scheduled_days: 21 },
+        { state: "review", scheduled_days: 40 },
+      ]),
+    ).toBe("mastered");
   });
 });

@@ -11,14 +11,22 @@ import { cn } from "@/lib/utils";
 export function NextRow({ label, onNext, disabled }: { label: string; onNext: () => void; disabled?: boolean }) {
   return (
     <div className="flex justify-end">
-      <Button size="form" className="rounded-2xl font-bold" disabled={disabled} onClick={onNext} autoFocus>{label}</Button>
+      <Button size="form" className="rounded-2xl font-bold" disabled={disabled} onClick={onNext} autoFocus>
+        {label}
+      </Button>
     </div>
   );
 }
 
 export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: string; answer?: string; locale: Locale }) {
   return (
-    <div role="status" className={cn("flex flex-col gap-1 rounded-2xl border px-4 py-3", ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6")}>
+    <div
+      role="status"
+      className={cn(
+        "flex flex-col gap-1 rounded-2xl border px-4 py-3",
+        ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6",
+      )}
+    >
       <b className={cn("flex items-center gap-1.5", ok ? "text-success" : "text-destructive")}>
         {ok ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
         {t(locale, ok ? "grp.s.correct" : "grp.s.wrong")}
@@ -29,10 +37,28 @@ export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: strin
   );
 }
 
-export function McqStep({ id, title, mcq, locale, onResult, onNext }: { id: string; title: string; mcq: { q: string; options: string[]; answer: number; whyVi: string }; locale: Locale; onResult: (ok: boolean) => void; onNext: () => void }) {
+export function McqStep({
+  id,
+  title,
+  mcq,
+  locale,
+  onResult,
+  onNext,
+}: {
+  id: string;
+  title: string;
+  mcq: { q: string; options: string[]; answer: number; whyVi: string };
+  locale: Locale;
+  onResult: (ok: boolean) => void;
+  onNext: () => void;
+}) {
   const [picked, setPicked] = useSavedState<number | null>(`pick:${id}`, null, (saved): saved is number => Number.isInteger(saved));
   const [second, setSecond] = useSavedState<number | null>(`pick2:${id}`, null, (saved): saved is number => Number.isInteger(saved));
-  const [rs, setRs] = useSavedState<RetryState>(`retry:${id}`, "none", (saved): saved is RetryState => typeof saved === "string" && RETRY_STATES.includes(saved as RetryState));
+  const [rs, setRs] = useSavedState<RetryState>(
+    `retry:${id}`,
+    "none",
+    (saved): saved is RetryState => typeof saved === "string" && RETRY_STATES.includes(saved as RetryState),
+  );
   const open = picked !== null && (rs === "none" || rs === "late" || rs === "shown");
   const locked = picked !== null && rs !== "again";
   const pick = (i: number) => {

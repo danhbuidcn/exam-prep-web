@@ -13,10 +13,24 @@ export function xpBucketBounds(range: Range, today: string): { unit: XpUnit; day
   }
   if (range === "month" || range === "3m") {
     const weeks = range === "month" ? 5 : 13;
-    return { unit: "week", days: 7, bounds: Array.from({ length: weeks }, (_, i) => { const from = addDays(monday, -7 * (weeks - 1 - i)); return { from, to: addDays(from, 6) }; }) };
+    return {
+      unit: "week",
+      days: 7,
+      bounds: Array.from({ length: weeks }, (_, i) => {
+        const from = addDays(monday, -7 * (weeks - 1 - i));
+        return { from, to: addDays(from, 6) };
+      }),
+    };
   }
   const months = range === "6m" ? 6 : 10;
-  return { unit: "month", days: 30, bounds: Array.from({ length: months }, (_, i) => { const back = months - 1 - i; return { from: addDays(today, -30 * back - 29), to: addDays(today, -30 * back) }; }) };
+  return {
+    unit: "month",
+    days: 30,
+    bounds: Array.from({ length: months }, (_, i) => {
+      const back = months - 1 - i;
+      return { from: addDays(today, -30 * back - 29), to: addDays(today, -30 * back) };
+    }),
+  };
 }
 
 export function xpSeries(range: Range, today: string, dailyGoal: number, xpByDay: ReadonlyMap<string, number>): XpSeries {

@@ -24,12 +24,7 @@ export class GeminiProvider implements AiProvider {
     this.ai = new GoogleGenAI({ apiKey });
   }
 
-  async generateJson<T>(req: {
-    model: "grade" | "light";
-    system: string;
-    prompt: string;
-    schema: z.ZodType<T>;
-  }): Promise<T> {
+  async generateJson<T>(req: { model: "grade" | "light"; system: string; prompt: string; schema: z.ZodType<T> }): Promise<T> {
     const model = modelName(req.model);
     let text: string | undefined;
     try {

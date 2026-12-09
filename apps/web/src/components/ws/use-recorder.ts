@@ -19,7 +19,16 @@ export function useRecorder() {
   const [seconds, setSeconds] = useState(0);
   const [level, setLevel] = useState(0);
   const stream = useRef<MediaStream | null>(null);
-  const rec = useRef<{ recorder: MediaRecorder; chunks: Blob[]; started: number; peak: number; spokeAt: number | null; quietSince: number | null; resolve: (r: Recording) => void; max: number } | null>(null);
+  const rec = useRef<{
+    recorder: MediaRecorder;
+    chunks: Blob[];
+    started: number;
+    peak: number;
+    spokeAt: number | null;
+    quietSince: number | null;
+    resolve: (r: Recording) => void;
+    max: number;
+  } | null>(null);
   const raf = useRef<number | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   const audioCtx = useRef<AudioContext | null>(null);
@@ -94,7 +103,12 @@ export function useRecorder() {
           setRecording(false);
           setLevel(0);
           rec.current = null;
-          resolve({ blob: new Blob(chunks, { type: recorder.mimeType || mimeType || "audio/webm" }), durationMs, silent: r.peak < SILENCE_LEVEL, mimeType: (recorder.mimeType || mimeType || "audio/webm").split(";")[0] });
+          resolve({
+            blob: new Blob(chunks, { type: recorder.mimeType || mimeType || "audio/webm" }),
+            durationMs,
+            silent: r.peak < SILENCE_LEVEL,
+            mimeType: (recorder.mimeType || mimeType || "audio/webm").split(";")[0],
+          });
         };
         const measure = () => {
           const r = rec.current;

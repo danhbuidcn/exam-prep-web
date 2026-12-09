@@ -14,7 +14,11 @@ export async function GrammarPage({ searchParams }: { searchParams: Promise<Sear
     <div className="space-y-4">
       <PageHead
         title={t(locale, "grammar.title")}
-        action={<span className={cn(chip, chipTone.ok, "py-1 text-sm")}>{fill(t(locale, "grammar.doneOf"), { x: data.doneLessons, n: data.totalLessons })}</span>}
+        action={
+          <span className={cn(chip, chipTone.ok, "py-1 text-sm")}>
+            {fill(t(locale, "grammar.doneOf"), { x: data.doneLessons, n: data.totalLessons })}
+          </span>
+        }
       />
       <OverviewBody data={data} locale={locale} searching={Boolean(query.q || query.skill)} />
     </div>

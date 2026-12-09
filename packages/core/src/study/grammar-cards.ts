@@ -13,7 +13,13 @@ const MINUTES: Record<Card["kind"], number> = { intro: 0, teach: 1.25, mistake: 
 export const MAX_LESSON_CARD_MINUTES = 10;
 export const cardMinutes = (cards: Card[]) => Math.ceil(cards.reduce((n, c) => n + MINUTES[c.kind], 0));
 
-const cells = (line: string) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+const cells = (line: string) =>
+  line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
 const isDivider = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 const strip = (s: string) => s.replace(/\*\*|`/g, "").trim();
 const shorten = (s: string) => {
@@ -54,13 +60,26 @@ export function buildGrammarCards(lesson: CardLesson): Card[] {
         continue;
       }
       const pair = /^\*\*(?:Không nói|Don't say):\*\*\s*✗\s*(.+?)\s*→\s*✓\s*(.+)$/.exec(line);
-      if (pair) { wrong = strip(pair[1]); right = strip(pair[2].split(/\s+\/\s+✗/)[0]); continue; }
+      if (pair) {
+        wrong = strip(pair[1]);
+        right = strip(pair[2].split(/\s+\/\s+✗/)[0]);
+        continue;
+      }
       const reason = /^\*\*(?:Vì sao|Why):\*\*\s*(.+)$/.exec(line);
-      if (reason) { why = strip(reason[1]); continue; }
+      if (reason) {
+        why = strip(reason[1]);
+        continue;
+      }
       const bandTip = /^\*\*(?:Mẹo lấy band|Band tip):\*\*\s*(.+)$/.exec(line);
-      if (bandTip) { tip = strip(bandTip[1]); continue; }
+      if (bandTip) {
+        tip = strip(bandTip[1]);
+        continue;
+      }
       const sample = /^[^:*]+:\s*\*([^*].*)\*$/.exec(line);
-      if (sample) { example = strip(sample[1]); continue; }
+      if (sample) {
+        example = strip(sample[1]);
+        continue;
+      }
       lead.push(line);
     }
     const [head = [], ...rows] = table;

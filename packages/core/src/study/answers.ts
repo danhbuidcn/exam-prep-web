@@ -65,9 +65,28 @@ export function checkTypedWord(given: string, word: string, variants: string[] =
   return [word, ...variants].some((w) => normalizeText(w) === answer);
 }
 
-
-const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-  "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const SMALL = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+];
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
 function numberWord(n: number): string | null {
@@ -78,13 +97,20 @@ function numberWord(n: number): string | null {
 }
 
 export function dictationToken(word: string): string {
-  const t = word.toLowerCase().replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N}'-]/gu, "").replace(/^'+|'+$/g, "");
+  const t = word
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[^\p{L}\p{N}'-]/gu, "")
+    .replace(/^'+|'+$/g, "");
   if (/^\d+$/.test(t)) return numberWord(Number(t)) ?? t;
   return t.replace(/\s+/g, "-");
 }
 
 export function dictationWords(sentence: string): string[] {
-  return sentence.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "")).filter(Boolean);
+  return sentence
+    .split(/\s+/)
+    .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, ""))
+    .filter(Boolean);
 }
 
 export type DictationPiece = {
@@ -97,13 +123,22 @@ export type DictationPiece = {
 
 export function dictationPieces(sentence: string, hidden: (word: number) => boolean): DictationPiece[] {
   let word = 0;
-  return sentence.split(/\s+/).filter(Boolean).map((token) => {
-    const bare = token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "");
-    if (!bare) return { lead: token, trail: "", word: -1, length: 0, shown: null };
-    const start = token.indexOf(bare);
-    const index = word++;
-    return { lead: token.slice(0, start), trail: token.slice(start + bare.length), word: index, length: bare.length, shown: hidden(index) ? null : bare };
-  });
+  return sentence
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => {
+      const bare = token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}']+$/gu, "");
+      if (!bare) return { lead: token, trail: "", word: -1, length: 0, shown: null };
+      const start = token.indexOf(bare);
+      const index = word++;
+      return {
+        lead: token.slice(0, start),
+        trail: token.slice(start + bare.length),
+        word: index,
+        length: bare.length,
+        shown: hidden(index) ? null : bare,
+      };
+    });
 }
 
 export function gradeDictation(given: string[], expected: string[], variants: Record<string, string[]> = {}): boolean[] {

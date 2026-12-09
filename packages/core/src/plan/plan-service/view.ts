@@ -9,7 +9,16 @@ import { Feasibility, feasibilityOf, todayOf } from "./today";
 import { ensurePlan, isExtensionWeek } from "./week";
 
 export type PlanDay = { day: string; rest: boolean; skills: SkillCode[]; doneCount: number; totalCount: number; isToday: boolean };
-export type WeekCard = { week: number; startDay: string; milestone: number; target: number; tier: Tier; focusSkill: SkillCode | null; isCurrent: boolean; isExtension: boolean };
+export type WeekCard = {
+  week: number;
+  startDay: string;
+  milestone: number;
+  target: number;
+  tier: Tier;
+  focusSkill: SkillCode | null;
+  isCurrent: boolean;
+  isExtension: boolean;
+};
 
 export type PlanView = {
   today: TodayPlan;
@@ -55,7 +64,11 @@ export async function readPlanView(ctx: UserContext, selected?: string): Promise
       isToday: day === today,
     };
   });
-  const dated = (m: Milestone) => ({ ...m, startDay: addDays(profile.planStartDate!, (m.startWeek - 1) * 7), endDay: addDays(profile.planStartDate!, (m.endWeek - 1) * 7 + 6) });
+  const dated = (m: Milestone) => ({
+    ...m,
+    startDay: addDays(profile.planStartDate!, (m.startWeek - 1) * 7),
+    endDay: addDays(profile.planStartDate!, (m.endWeek - 1) * 7 + 6),
+  });
   const weekIndex = plan.week_index;
   const total = totalWeeks(route);
   const milestone = dated(milestoneOfWeek(route, weekIndex));

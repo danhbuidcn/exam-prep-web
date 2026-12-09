@@ -7,7 +7,10 @@ export async function ImpromptuPage({ searchParams }: { searchParams: Promise<{ 
   const { set } = await searchParams;
   const [profile, recent] = await Promise.all([
     getProfile(),
-    callApi<{ items: ImpromptuHistory }>("GET", "/ielts/impromptu/history").then((r) => r.items.slice(0, 5), () => [] as ImpromptuHistory),
+    callApi<{ items: ImpromptuHistory }>("GET", "/ielts/impromptu/history").then(
+      (r) => r.items.slice(0, 5),
+      () => [] as ImpromptuHistory,
+    ),
   ]);
   return <ImpromptuHome locale={toLocale(profile.locale)} openSettings={set === "1"} recent={recent} />;
 }

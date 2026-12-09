@@ -50,12 +50,7 @@ export function makeProfileUpdateSchema(today: string) {
       .refine((d) => d >= today, "errExamDatePast")
       .nullable()
       .optional(),
-    minutes_per_day: z
-      .number()
-      .int()
-      .min(15, "errMinutesRange")
-      .max(240, "errMinutesRange")
-      .optional(),
+    minutes_per_day: z.number().int().min(15, "errMinutesRange").max(240, "errMinutesRange").optional(),
     days_per_week: z.number().int().min(3, "errDaysRange").max(7, "errDaysRange").optional(),
     road_pace: z.union([z.literal(12), z.literal(9), z.literal(6)]).optional(),
     timezone: z.string().optional(),
@@ -75,10 +70,8 @@ export function makeProfileUpdateSchema(today: string) {
 }
 
 export const profileUpdateSchema = {
-  parse: (v: unknown): ProfileUpdate =>
-    makeProfileUpdateSchema(todayInTimezone()).parse(v) as ProfileUpdate,
-  safeParse: (v: unknown) =>
-    makeProfileUpdateSchema(todayInTimezone()).safeParse(v),
+  parse: (v: unknown): ProfileUpdate => makeProfileUpdateSchema(todayInTimezone()).parse(v) as ProfileUpdate,
+  safeParse: (v: unknown) => makeProfileUpdateSchema(todayInTimezone()).safeParse(v),
 };
 
 export function addDays(date: string, days: number): string {

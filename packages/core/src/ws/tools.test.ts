@@ -3,7 +3,10 @@ import { memoryStore, setStore } from "../platform/ai/ai-job-store";
 import type { UserContext } from "../platform/user-context";
 import { gradePastedWriting, sampleWritingFor } from "./tools";
 
-const ctx = { userId: "u1", db: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) } } as unknown as UserContext;
+const ctx = {
+  userId: "u1",
+  db: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) },
+} as unknown as UserContext;
 const essay = (n: number) => Array.from({ length: n }, (_, i) => `Remote work saves time number ${i}.`).join(" ");
 
 beforeEach(() => {

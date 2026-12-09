@@ -9,7 +9,8 @@ export type ChatMessage = {
 
 const MAX_SAVED = 100;
 
-export const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
+export const newId = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
 
 function isMessage(v: unknown): v is ChatMessage {
   if (typeof v !== "object" || v === null) return false;
@@ -32,6 +33,5 @@ export function saveChat(key: string, messages: ChatMessage[]): void {
   try {
     if (messages.length === 0) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(messages.slice(-MAX_SAVED)));
-  } catch {
-  }
+  } catch {}
 }

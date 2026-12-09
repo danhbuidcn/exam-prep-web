@@ -8,7 +8,15 @@ export const EXAM_SECTIONS = ["listening", "reading"] as const;
 export type ExamSection = (typeof EXAM_SECTIONS)[number];
 const LIMIT_MINUTES: Record<ExamSection, number> = { listening: 32, reading: 60 };
 
-type TestRef = { id: string; version: number; skill: string; module: string | null; series: string | null; test_no: number | null; title: string };
+type TestRef = {
+  id: string;
+  version: number;
+  skill: string;
+  module: string | null;
+  series: string | null;
+  test_no: number | null;
+  title: string;
+};
 
 async function latestTests(): Promise<TestRef[]> {
   const { data, error } = await contentDb()
@@ -26,7 +34,12 @@ export type ExamSeries = { series: string; takenCount: number; missing: ExamSect
 export async function listExamSeries({ db }: UserContext, module: "academic" | "general"): Promise<ExamSeries[]> {
   const tests = await latestTests();
   const names = [...new Set(tests.map((t) => t.series).filter(Boolean))] as string[];
-  const { data: taken, error } = await db.from("attempts").select("test_ref").eq("mode", "exam").eq("status", "submitted").eq("skill", "listening");
+  const { data: taken, error } = await db
+    .from("attempts")
+    .select("test_ref")
+    .eq("mode", "exam")
+    .eq("status", "submitted")
+    .eq("skill", "listening");
   if (error) throw error;
   return names.map((series) => {
     const own = tests.filter((t) => t.series === series);
@@ -40,7 +53,15 @@ export async function listExamSeries({ db }: UserContext, module: "academic" | "
 }
 
 async function pickTest(ctx: UserContext, tests: TestRef[]): Promise<TestRef> {
-  const { data, error } = await ctx.db.from("attempts").select("test_ref").eq("mode", "exam").eq("status", "submitted").in("test_ref", tests.map((t) => t.id));
+  const { data, error } = await ctx.db
+    .from("attempts")
+    .select("test_ref")
+    .eq("mode", "exam")
+    .eq("status", "submitted")
+    .in(
+      "test_ref",
+      tests.map((t) => t.id),
+    );
   if (error) throw error;
   const done = new Set((data ?? []).map((r) => r.test_ref));
   return tests.find((t) => !done.has(t.id)) ?? tests[0];
@@ -49,15 +70,30 @@ async function pickTest(ctx: UserContext, tests: TestRef[]): Promise<TestRef> {
 export async function startExam(ctx: UserContext, input: { series: string; module: "academic" | "general" }): Promise<AttemptRow> {
   const tests = (await latestTests()).filter((t) => t.series === input.series);
   for (const section of EXAM_SECTIONS) {
-    if (!tests.some((t) => t.skill === section && (section === "listening" || t.module === input.module))) throw new AppError("exam_section_test_missing", { section });
+    if (!tests.some((t) => t.skill === section && (section === "listening" || t.module === input.module)))
+      throw new AppError("exam_section_test_missing", { section });
   }
-  const open = await ctx.db.from("attempts").select("*").eq("mode", "exam").eq("status", "in_progress").is("parent_id", null).is("test_ref", null).maybeSingle();
+  const open = await ctx.db
+    .from("attempts")
+    .select("*")
+    .eq("mode", "exam")
+    .eq("status", "in_progress")
+    .is("parent_id", null)
+    .is("test_ref", null)
+    .maybeSingle();
   if (open.error) throw open.error;
   if (open.data) return open.data as unknown as AttemptRow;
 
   const { data, error } = await ctx.db
     .from("attempts")
-    .insert({ user_id: ctx.userId, program: "ielts", mode: "exam", sections: [...EXAM_SECTIONS], current_section: 0, notes: JSON.stringify({ series: input.series, module: input.module }) })
+    .insert({
+      user_id: ctx.userId,
+      program: "ielts",
+      mode: "exam",
+      sections: [...EXAM_SECTIONS],
+      current_section: 0,
+      notes: JSON.stringify({ series: input.series, module: input.module }),
+    })
     .select("*")
     .single();
   if (error) throw error;
@@ -106,7 +142,9 @@ export async function startExamSection(ctx: UserContext, parentId: string): Prom
   if (state.finished) throw new AppError("exam_already_finished");
   if (state.openChild) return state.openChild;
   const meta = JSON.parse((state.parent as unknown as { notes: string }).notes) as { series: string; module: "academic" | "general" };
-  const tests = (await latestTests()).filter((t) => t.series === meta.series && t.skill === state.section && (state.section === "listening" || t.module === meta.module));
+  const tests = (await latestTests()).filter(
+    (t) => t.series === meta.series && t.skill === state.section && (state.section === "listening" || t.module === meta.module),
+  );
   if (!tests.length) throw new AppError("exam_section_test_missing", { section: state.section });
   const test = await pickTest(ctx, tests);
   const now = new Date();
@@ -135,14 +173,26 @@ export async function advanceExam(ctx: UserContext, parentId: string): Promise<v
   const last = next >= parent.sections.length;
   const { error } = await ctx.db
     .from("attempts")
-    .update(last ? { status: "submitted", submitted_at: new Date().toISOString(), current_section: parent.sections.length - 1 } : { current_section: next })
+    .update(
+      last
+        ? { status: "submitted", submitted_at: new Date().toISOString(), current_section: parent.sections.length - 1 }
+        : { current_section: next },
+    )
     .eq("id", parentId);
   if (error) throw error;
 }
 
 export type ExamResult = {
   title: string;
-  sections: { skill: string; attemptId: string; testId: string; raw: number | null; max: number | null; band: number | null; isFloor: boolean }[];
+  sections: {
+    skill: string;
+    attemptId: string;
+    testId: string;
+    raw: number | null;
+    max: number | null;
+    band: number | null;
+    isFloor: boolean;
+  }[];
   overall: number | null;
   lowest: string | null;
   cefr: string | null;
@@ -152,7 +202,15 @@ export type ExamResult = {
 export async function readExamResult(ctx: UserContext, parentId: string): Promise<ExamResult> {
   const state = await getExam(ctx, parentId);
   const done = state.children.filter((c) => c.status === "submitted");
-  const sections = done.map((c) => ({ skill: c.skill ?? "", attemptId: c.id, testId: c.test_ref ?? "", raw: c.raw_score, max: c.max_score, band: c.band, isFloor: c.band_is_floor }));
+  const sections = done.map((c) => ({
+    skill: c.skill ?? "",
+    attemptId: c.id,
+    testId: c.test_ref ?? "",
+    raw: c.raw_score,
+    max: c.max_score,
+    band: c.band,
+    isFloor: c.band_is_floor,
+  }));
   const bands = Object.fromEntries(sections.filter((s) => s.band !== null).map((s) => [s.skill, s.band as number]));
   const overall = overallBand(bands);
   const ranked = sections.filter((s) => s.band !== null).sort((a, b) => (a.band as number) - (b.band as number));
@@ -167,7 +225,14 @@ export async function readExamResult(ctx: UserContext, parentId: string): Promis
 }
 
 export async function findOpenExam({ db }: UserContext): Promise<{ id: string; sectionNumber: number; sectionCount: number } | null> {
-  const { data, error } = await db.from("attempts").select("id, sections, current_section").eq("mode", "exam").eq("status", "in_progress").is("parent_id", null).is("test_ref", null).maybeSingle();
+  const { data, error } = await db
+    .from("attempts")
+    .select("id, sections, current_section")
+    .eq("mode", "exam")
+    .eq("status", "in_progress")
+    .is("parent_id", null)
+    .is("test_ref", null)
+    .maybeSingle();
   if (error) throw error;
   return data ? { id: data.id, sectionNumber: (data.current_section ?? 0) + 1, sectionCount: data.sections.length } : null;
 }

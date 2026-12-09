@@ -7,7 +7,11 @@ let token: string;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const json = async (res: Response) => (await res.json()) as any;
 const post = (path: string, body: unknown) =>
-  app.request(`/api/v1${path}`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify(body) });
+  app.request(`/api/v1${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
 const essay = Array.from({ length: 30 }, (_, i) => `Remote work saves time number ${i}.`).join(" ");
 
 describe.skipIf(!hasSupabase)("Q27 Writing tools endpoints", () => {

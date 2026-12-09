@@ -13,11 +13,7 @@ async function totalXp({ db: client, userId }: UserContext): Promise<number> {
 }
 
 async function getStreak({ db: client, userId }: UserContext) {
-  const { data, error } = await client
-    .from("streaks")
-    .select("current, longest, last_day")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const { data, error } = await client.from("streaks").select("current, longest, last_day").eq("user_id", userId).maybeSingle();
   if (error) throw error;
   return data ?? { current: 0, longest: 0, last_day: null };
 }
@@ -69,9 +65,10 @@ export async function awardXp(
   );
 
   if (newBadges.length > 0) {
-    const { error: badgeError } = await client
-      .from("badges")
-      .upsert(newBadges.map((code) => ({ user_id: userId, code })), { onConflict: "user_id,code", ignoreDuplicates: true });
+    const { error: badgeError } = await client.from("badges").upsert(
+      newBadges.map((code) => ({ user_id: userId, code })),
+      { onConflict: "user_id,code", ignoreDuplicates: true },
+    );
     if (badgeError) throw badgeError;
     const { error: notifyError } = await client.from("notifications").insert(
       newBadges.map((code) => ({
@@ -100,6 +97,11 @@ export async function getProgressSummary(ctx: UserContext, known?: Profile | Pro
   const [xp, streak, profile, events] = await Promise.all([totalXp(ctx), getStreak(ctx), known ?? readProfile(ctx), recentXpEvents(ctx)]);
   const today = localDay(new Date(), profile.timezone);
   const alive = streak.last_day !== null && dayNumber(today) - dayNumber(streak.last_day) <= 1;
-  const goal = dailyGoalOf({ xpToday: xpOnDay(events, today, profile.timezone), minutesPerDay: profile.minutes_per_day, streakLastDay: streak.last_day, today });
+  const goal = dailyGoalOf({
+    xpToday: xpOnDay(events, today, profile.timezone),
+    minutesPerDay: profile.minutes_per_day,
+    streakLastDay: streak.last_day,
+    today,
+  });
   return { xp, level: levelFromXp(xp).level, streak: alive ? streak.current : 0, goal };
 }

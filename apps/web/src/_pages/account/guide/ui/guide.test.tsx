@@ -10,7 +10,8 @@ import { ArticleBody } from "./guide-parts";
 
 describe("guide content", () => {
   it("has the same articles, links and questions in vi and en", () => {
-    const vi = guideSections("vi"), en = guideSections("en");
+    const vi = guideSections("vi"),
+      en = guideSections("en");
     expect(vi).toHaveLength(16);
     expect(vi.map((s) => s.id)).toEqual(en.map((s) => s.id));
     expect(vi.map((s) => s.links.map((l) => l.href))).toEqual(en.map((s) => s.links.map((l) => l.href)));
@@ -30,7 +31,9 @@ describe("guide content", () => {
   });
   it("marks the matching words with accents ignored", () => {
     expect(highlightParts("Quên mật khẩu rồi", "mat khau")).toEqual([
-      { text: "Quên ", match: false }, { text: "mật khẩu", match: true }, { text: " rồi", match: false },
+      { text: "Quên ", match: false },
+      { text: "mật khẩu", match: true },
+      { text: " rồi", match: false },
     ]);
     expect(highlightParts("abc", "")).toEqual([{ text: "abc", match: false }]);
   });

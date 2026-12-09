@@ -8,13 +8,29 @@ export const AUDIO_BUCKET = "speaking-audio";
 export const MAX_AUDIO_BYTES = 20 * 1024 * 1024;
 
 export type AttemptRow = {
-  id: string; kind: "test" | "impromptu"; test_ref: string | null; prompt_ref: string | null; topic: string | null; parts: number[];
-  status: "recording" | "submitted" | "abandoned"; submitted_at: string | null; ai_job_id: string | null; created_at: string;
+  id: string;
+  kind: "test" | "impromptu";
+  test_ref: string | null;
+  prompt_ref: string | null;
+  topic: string | null;
+  parts: number[];
+  status: "recording" | "submitted" | "abandoned";
+  submitted_at: string | null;
+  ai_job_id: string | null;
+  created_at: string;
 };
 export type AnswerStatus = "recorded" | "silent" | "waiting_whisper" | "too_short" | "transcribed" | "skipped";
 export type AnswerRow = {
-  id: string; part: number; answer_index: number; question: string | null; audio_path: string | null; duration_ms: number | null;
-  status: AnswerStatus; transcript: string | null; words: TimedWord[] | null; metrics: SpeechMetrics | null;
+  id: string;
+  part: number;
+  answer_index: number;
+  question: string | null;
+  audio_path: string | null;
+  duration_ms: number | null;
+  status: AnswerStatus;
+  transcript: string | null;
+  words: TimedWord[] | null;
+  metrics: SpeechMetrics | null;
 };
 
 export const ATTEMPT_COLS = "id, kind, test_ref, prompt_ref, topic, parts, status, submitted_at, ai_job_id, created_at";
@@ -23,7 +39,9 @@ export const ANSWER_COLS = "id, part, answer_index, question, audio_path, durati
 export async function readAttempt(ctx: UserContext, id: string): Promise<{ attempt: AttemptRow; answers: AnswerRow[] }> {
   const attempt = check<AttemptRow | null>(await ctx.db.from("speaking_attempts").select(ATTEMPT_COLS).eq("id", id).maybeSingle());
   if (!attempt) throw new AppError("speaking_attempt_not_found");
-  const answers = check<AnswerRow[]>(await ctx.db.from("speaking_submissions").select(ANSWER_COLS).eq("attempt_id", id).order("answer_index"));
+  const answers = check<AnswerRow[]>(
+    await ctx.db.from("speaking_submissions").select(ANSWER_COLS).eq("attempt_id", id).order("answer_index"),
+  );
   return { attempt, answers };
 }
 

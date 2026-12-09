@@ -6,7 +6,10 @@ import {
   ROAD_ENABLED_KINDS,
   buildItems,
   grammarOfUnit,
-  questionTypeOfUnit, STEPS_PER_UNIT, UNITS, UNIT_TOPICS,
+  questionTypeOfUnit,
+  STEPS_PER_UNIT,
+  UNITS,
+  UNIT_TOPICS,
   milestoneOfUnit,
   stepOf,
   startUnitFromSurvey,
@@ -25,7 +28,16 @@ describe("curriculum", () => {
   });
 
   it("maps units to tiers and milestones", () => {
-    expect([1, 2, 3, 12, 13, 28, 29, 46].map(tierOfUnit)).toEqual(["pre", "pre", "foundation", "foundation", "format", "format", "precision", "precision"]);
+    expect([1, 2, 3, 12, 13, 28, 29, 46].map(tierOfUnit)).toEqual([
+      "pre",
+      "pre",
+      "foundation",
+      "foundation",
+      "format",
+      "format",
+      "precision",
+      "precision",
+    ]);
     expect([1, 12, 13, 28, 29, 37, 38, 46].map(milestoneOfUnit)).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
     expect(MILESTONE_UNITS).toEqual([12, 28, 37, 46]);
   });
@@ -54,11 +66,15 @@ describe("curriculum", () => {
     for (const step of retryStepsOf(2, 3, { skills: ["w", "s"], words: true })) for (const item of step.items) keys.push(item.key);
     keys.push(milestoneItemKey(4));
     expect(new Set(keys).size).toBe(keys.length);
-    for (const key of keys) expect(key).toMatch(/^(diag|u[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2}|m[1-4]c1|m[1-4]r[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2})$/);
+    for (const key of keys)
+      expect(key).toMatch(/^(diag|u[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2}|m[1-4]c1|m[1-4]r[0-9]{1,2}s[0-9]{1,2}i[0-9]{1,2})$/);
   });
 
   it("higher tiers practise more Reading and Listening", () => {
-    const count = (unit: number) => stepsOf(unit).flatMap((s) => s.items).filter((i) => i.kind === "reading" || i.kind === "listening").length;
+    const count = (unit: number) =>
+      stepsOf(unit)
+        .flatMap((s) => s.items)
+        .filter((i) => i.kind === "reading" || i.kind === "listening").length;
     expect(count(1)).toBe(0);
     expect(count(20)).toBeGreaterThan(count(5));
   });
@@ -76,7 +92,10 @@ describe("tiered content (F11 Nội dung theo tầng)", () => {
   });
 
   it("pre-IELTS has pronunciation in every learning step, foundation in every second one", () => {
-    const pron = (unit: number) => stepsOf(unit).slice(0, 8).map((s) => s.items.some((i) => i.planned === "pronunciation"));
+    const pron = (unit: number) =>
+      stepsOf(unit)
+        .slice(0, 8)
+        .map((s) => s.items.some((i) => i.planned === "pronunciation"));
     expect(pron(1)).toEqual(Array(8).fill(true));
     expect(pron(5)).toEqual([true, false, true, false, true, false, true, false]);
     expect(pron(13).some(Boolean)).toBe(false);
@@ -106,7 +125,10 @@ describe("tiered content (F11 Nội dung theo tầng)", () => {
     expect(questionTypeOfUnit(29)).toBeNull();
     for (let unit = 13; unit <= 28; unit++) {
       const main = questionTypeOfUnit(unit)!;
-      const practice = stepsOf(unit).slice(0, 9).flatMap((s) => s.items).filter((i) => i.kind === "reading" || i.kind === "listening");
+      const practice = stepsOf(unit)
+        .slice(0, 9)
+        .flatMap((s) => s.items)
+        .filter((i) => i.kind === "reading" || i.kind === "listening");
       expect(practice.length).toBeGreaterThanOrEqual(8);
       for (const item of practice) expect(item).toMatchObject({ kind: main.skill, questionType: main.slug });
       expect(stepOf(unit, 1).items.map((i) => i.planned)).toContain("question_type_lesson");
@@ -120,17 +142,31 @@ describe("tiered content (F11 Nội dung theo tầng)", () => {
 
   it("a kind with no screen keeps its place and takes a kind not in the step yet", () => {
     for (const kind of PENDING_SCREEN_KINDS) expect(ROAD_ENABLED_KINDS).not.toContain(kind);
-    const items = buildItems(1, 2, [["vocab_review", 10], ["listening_graded", 20], ["dictation", 15], ["pronunciation", 15]]);
+    const items = buildItems(1, 2, [
+      ["vocab_review", 10],
+      ["listening_graded", 20],
+      ["dictation", 15],
+      ["pronunciation", 15],
+    ]);
     expect(items.map((i) => i.key)).toEqual(["u1s2i1", "u1s2i2", "u1s2i3", "u1s2i4"]);
     expect(items.map((i) => i.kind)).toEqual(["vocab_review", "vocab_new", "dictation", "grammar"]);
     expect(items.map((i) => i.planned)).toEqual(["vocab_review", "listening_graded", "dictation", "pronunciation"]);
-    const later = buildItems(1, 2, [["vocab_review", 10], ["listening_graded", 20]], [...ROAD_ENABLED_KINDS, "listening_graded"]);
+    const later = buildItems(
+      1,
+      2,
+      [
+        ["vocab_review", 10],
+        ["listening_graded", 20],
+      ],
+      [...ROAD_ENABLED_KINDS, "listening_graded"],
+    );
     expect(later[1]).toMatchObject({ key: "u1s2i2", kind: "listening_graded", skill: "l" });
   });
 });
 
 describe("road progress", () => {
-  const keysOf = (unit: number, upTo: number) => Array.from({ length: upTo }, (_, i) => stepOf(unit, i + 1).items.map((item) => item.key)).flat();
+  const keysOf = (unit: number, upTo: number) =>
+    Array.from({ length: upTo }, (_, i) => stepOf(unit, i + 1).items.map((item) => item.key)).flat();
   const doneKeys = (unit: number, upTo: number) => new Set(keysOf(unit, upTo));
   const unitsDone = (from: number, to: number) => {
     const keys = new Set<string>();
@@ -152,7 +188,11 @@ describe("road progress", () => {
     expect(states(partial, "1")[0]).toMatchObject({ state: "current", doneCount: step1.items.length - 1, total: step1.items.length });
     const full = { ...partial, done: doneKeys(1, 1) };
     expect(roadProgress(full).current?.step.no).toBe(2);
-    expect(states(full, "1").map((s) => s.state).slice(0, 3)).toEqual(["done", "current", "locked"]);
+    expect(
+      states(full, "1")
+        .map((s) => s.state)
+        .slice(0, 3),
+    ).toEqual(["done", "current", "locked"]);
   });
 
   it("items done out of order in a later step do not open it", () => {
@@ -226,7 +266,12 @@ describe("milestone check (F11 Kiểm tra mốc)", () => {
   it("passing after a retry unit opens the next milestone's first unit", () => {
     const done = unitsDone(3, 12).add("m1c1");
     for (const step of retryStepsOf(1, 1, { skills: ["w"], words: false })) for (const item of step.items) done.add(item.key);
-    const progress = roadProgress({ startUnit: 3, done, showDiagnostic: false, milestones: [{ m: 1, passed: true, failures: [{ skills: ["w"], words: false }] }] });
+    const progress = roadProgress({
+      startUnit: 3,
+      done,
+      showDiagnostic: false,
+      milestones: [{ m: 1, passed: true, failures: [{ skills: ["w"], words: false }] }],
+    });
     expect(progress.current?.step.no).toBe(121);
     expect(findStep(progress, "m1c1")?.step.redo).toBe(false);
   });
@@ -240,11 +285,23 @@ describe("milestone check (F11 Kiểm tra mốc)", () => {
   it("evaluates the 3 conditions and what a retry unit works on", () => {
     const bands = { r: 5.5, l: 6, w: 4, s: 5 };
     const fail = evaluateMilestone(1, 7, { overall: 5, bands, words: 2420 });
-    expect(fail).toMatchObject({ target: 5, floor: 4.5, wordsNeeded: 2500, overallOk: true, lowSkills: ["w"], wordsMissing: 80, passed: false, focus: { skills: ["w"], words: true } });
+    expect(fail).toMatchObject({
+      target: 5,
+      floor: 4.5,
+      wordsNeeded: 2500,
+      overallOk: true,
+      lowSkills: ["w"],
+      wordsMissing: 80,
+      passed: false,
+      focus: { skills: ["w"], words: true },
+    });
     const pass = evaluateMilestone(1, 7, { overall: 5.5, bands: { ...bands, w: 4.5 }, words: 2560 });
     expect(pass).toMatchObject({ passed: true, focus: { skills: [], words: false } });
     expect(evaluateMilestone(1, 7, { overall: 4.5, bands: { r: 4.5, l: 5, w: 4.5, s: 4.5 }, words: 3000 }).focus.skills).toHaveLength(2);
-    expect(evaluateMilestone(2, 5.5, { overall: 5.5, bands: { r: 5, l: 5, w: 5, s: 5 }, words: 4000 })).toMatchObject({ target: 5.5, passed: true });
+    expect(evaluateMilestone(2, 5.5, { overall: 5.5, bands: { r: 5, l: 5, w: 5, s: 5 }, words: 4000 })).toMatchObject({
+      target: 5.5,
+      passed: true,
+    });
   });
 });
 
@@ -267,7 +324,17 @@ describe("day streak", () => {
 
 describe("startUnitFromSurvey (self-reported band → first unit)", () => {
   it.each([
-    [null, 1], [3.5, 1], [3.99, 1], [4, 3], [4.25, 3], [4.5, 7], [5, 13], [5.5, 21], [6, 29], [6.5, 38], [9, 38],
+    [null, 1],
+    [3.5, 1],
+    [3.99, 1],
+    [4, 3],
+    [4.25, 3],
+    [4.5, 7],
+    [5, 13],
+    [5.5, 21],
+    [6, 29],
+    [6.5, 38],
+    [9, 38],
   ])("band %s → unit %s", (band, unit) => {
     expect(startUnitFromSurvey(band)).toBe(unit);
   });

@@ -43,8 +43,22 @@ export function menuFor(program: Program): MenuItem[] {
   return [
     { key: "today", labelKey: "menu.today", href: `${base}/plan/today`, icon: "CalendarCheck", within: [`${base}/plan/today`], except: [] },
     { key: "plan", labelKey: "nav.plan", href: `${base}/plan`, icon: "Route", within: [`${base}/plan`], except: [`${base}/plan/today`] },
-    { key: "practice", labelKey: "menu.practice", href: `${base}/practice`, icon: "Dumbbell", within: [`${base}/practice`, ...practice, `${base}/exam`, `${base}/listening`, `${base}/reading`], except: [] },
-    { key: "me", labelKey: "menu.me", href: `${base}/me`, icon: "CircleUser", within: [`${base}/me`, `${base}/dashboard`, `${base}/stats`, `${base}/progress`, `${base}/tutor`, "/account", "/settings", "/guide"], except: [] },
+    {
+      key: "practice",
+      labelKey: "menu.practice",
+      href: `${base}/practice`,
+      icon: "Dumbbell",
+      within: [`${base}/practice`, ...practice, `${base}/exam`, `${base}/listening`, `${base}/reading`],
+      except: [],
+    },
+    {
+      key: "me",
+      labelKey: "menu.me",
+      href: `${base}/me`,
+      icon: "CircleUser",
+      within: [`${base}/me`, `${base}/dashboard`, `${base}/stats`, `${base}/progress`, `${base}/tutor`, "/account", "/settings", "/guide"],
+      except: [],
+    },
   ];
 }
 
@@ -55,11 +69,25 @@ export function isMenuItemActive(item: MenuItem, pathname: string): boolean {
 }
 
 const GROUP_TABS: Record<Program, string[][]> = {
-  ielts: [["dashboard", "stats"], ["grammar", "lessons", "irregular-verbs"], ["dictation", "shadowing", "pronunciation"], ["feedback", "error-log"], ["samples", "tools"]],
-  toeic: [["dashboard", "progress"], ["plan", "courses"], ["mock-tests", "parts"], ["writing", "speaking"], ["dictation", "shadowing", "pronunciation"]],
+  ielts: [
+    ["dashboard", "stats"],
+    ["grammar", "lessons", "irregular-verbs"],
+    ["dictation", "shadowing", "pronunciation"],
+    ["feedback", "error-log"],
+    ["samples", "tools"],
+  ],
+  toeic: [
+    ["dashboard", "progress"],
+    ["plan", "courses"],
+    ["mock-tests", "parts"],
+    ["writing", "speaking"],
+    ["dictation", "shadowing", "pronunciation"],
+  ],
 };
 
 export function groupTabsFor(program: Program, pathname: string): { tabs: MenuTab[]; active: string } | null {
   const keys = GROUP_TABS[program].find((group) => group.some((k) => pathname === `/${program}/${k}`));
-  return keys ? { tabs: keys.map((k) => ({ key: k, labelKey: `nav.${k}` as MessageKey, href: `/${program}/${k}` })), active: pathname } : null;
+  return keys
+    ? { tabs: keys.map((k) => ({ key: k, labelKey: `nav.${k}` as MessageKey, href: `/${program}/${k}` })), active: pathname }
+    : null;
 }

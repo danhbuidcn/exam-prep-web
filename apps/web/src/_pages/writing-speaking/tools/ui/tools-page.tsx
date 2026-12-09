@@ -27,7 +27,11 @@ export async function ToolsPage() {
       <h2 className="text-lg font-semibold">{tr(title)}</h2>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {tools.map((tool) => (
-          <Link key={tool.title} href={tool.href} className="flex min-h-20 items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/60">
+          <Link
+            key={tool.title}
+            href={tool.href}
+            className="flex min-h-20 items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/60"
+          >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-text">
               <tool.icon className="size-5" aria-hidden />
             </span>
@@ -36,7 +40,14 @@ export async function ToolsPage() {
               <small className="block text-sm text-muted-foreground">{tr(tool.body)}</small>
             </span>
             {tool.tag ? (
-              <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold", tool.tag === "grade" ? "bg-warning/15 text-warning" : "bg-skill-r/10 text-skill-r")}>{tr(`s6.tools.${tool.tag}`)}</span>
+              <span
+                className={cn(
+                  "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                  tool.tag === "grade" ? "bg-warning/15 text-warning" : "bg-skill-r/10 text-skill-r",
+                )}
+              >
+                {tr(`s6.tools.${tool.tag}`)}
+              </span>
             ) : (
               <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             )}

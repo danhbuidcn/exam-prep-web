@@ -10,7 +10,13 @@ describe("feasibilityOf (F1)", () => {
   it("labels by hours available / minimum hours needed", () => {
     const feasible = feasibilityOf(3, 7, 65, 120, 7);
     expect(feasible.hoursAvailable).toBe(Math.round((65 * 120 * 7) / 60));
-    expect(feasible.label).toBe(feasible.hoursAvailable >= feasible.hoursNeeded.min ? "feasible" : feasible.hoursAvailable >= feasible.hoursNeeded.min / 2 ? "ambitious" : "very_ambitious");
+    expect(feasible.label).toBe(
+      feasible.hoursAvailable >= feasible.hoursNeeded.min
+        ? "feasible"
+        : feasible.hoursAvailable >= feasible.hoursNeeded.min / 2
+          ? "ambitious"
+          : "very_ambitious",
+    );
     expect(feasibilityOf(3, 7, 4, 15, 3).label).toBe("very_ambitious");
   });
   it("is feasible when the target is already reached", () => {
@@ -45,7 +51,16 @@ describe("heat map (F10)", () => {
     expect([0, 1, 2, 3, 5, 6, 20].map(heatLevel)).toEqual([0, 1, 1, 2, 2, 3, 3]);
   });
   it("counts every kind of activity", () => {
-    const a = { ...emptyActivity(), vocabSessions: 1, newWords: 1, grammar: 1, grammarChecks: 1, dictations: 2, exams: 1, attempts: [{ skill: "r" as const, testRef: null }] };
+    const a = {
+      ...emptyActivity(),
+      vocabSessions: 1,
+      newWords: 1,
+      grammar: 1,
+      grammarChecks: 1,
+      dictations: 2,
+      exams: 1,
+      attempts: [{ skill: "r" as const, testRef: null }],
+    };
     expect(activityCount(a)).toBe(8);
     expect(activityCount(undefined)).toBe(0);
   });

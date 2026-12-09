@@ -69,7 +69,8 @@ export const wordGroupsVi = {
       ideas: "Ý tưởng",
     },
     help: "Nhóm từ là gì?",
-    help1: "Mỗi nhóm có 6–8 từ cùng một logic (gốc từ, chủ đề, họ từ, collocation, đồng nghĩa). Bạn đọc một đoạn văn, xem từng mục từ có giải thích vì sao ra nghĩa, rồi luyện.",
+    help1:
+      "Mỗi nhóm có 6–8 từ cùng một logic (gốc từ, chủ đề, họ từ, collocation, đồng nghĩa). Bạn đọc một đoạn văn, xem từng mục từ có giải thích vì sao ra nghĩa, rồi luyện.",
     help2: "Xong nhóm, các từ vào Từ của tôi và được ôn lại bằng câu ngữ cảnh theo lịch giãn cách.",
     s: {
       exit: "Từ vựng",
@@ -96,7 +97,7 @@ export const wordGroupsVi = {
       listen: "Nghe và gõ lại",
       recall: "Quay lại câu hỏi đầu",
       write: "Dùng từ",
-      listenHint: "Chưa đúng. Gợi ý: bắt đầu bằng \"{first}\", {n} chữ cái. Nghe lại và sửa.",
+      listenHint: 'Chưa đúng. Gợi ý: bắt đầu bằng "{first}", {n} chữ cái. Nghe lại và sửa.',
       typeHere: "Gõ từ bạn nghe được",
       correct: "Đúng rồi",
       wrong: "Chưa đúng",

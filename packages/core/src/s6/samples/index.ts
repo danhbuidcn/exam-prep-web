@@ -1,2 +1,11 @@
 export * from "./types";
-export { ALL_SAMPLES, countSamples, countWords as sampleCountWords, fold as sampleFold, getSample, listSamples, samplePage, sampleWordCount } from "./search";
+export {
+  ALL_SAMPLES,
+  countSamples,
+  countWords as sampleCountWords,
+  fold as sampleFold,
+  getSample,
+  listSamples,
+  samplePage,
+  sampleWordCount,
+} from "./search";

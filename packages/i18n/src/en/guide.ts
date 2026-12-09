@@ -32,5 +32,5 @@ export const guideEn = {
   guideInArticles: "In the guide",
   guideInFaq: "In the FAQ",
   guideNotFound: "No results found",
-  guideNotFoundHint: "Try a shorter word, for example \"vocabulary\" or \"password\".",
+  guideNotFoundHint: 'Try a shorter word, for example "vocabulary" or "password".',
 } satisfies Messages<typeof guideVi>;

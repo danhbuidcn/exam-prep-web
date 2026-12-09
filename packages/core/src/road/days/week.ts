@@ -27,12 +27,26 @@ export function roadDays(input: { startDay: number; doneOn: DoneOn }): RoadDays 
     const days = [];
     for (let day = Math.max(first, startDay); day <= last; day++) {
       const s = dayOf(day)!;
-      days.push({ day, title: plainTitle(s.title_vi), state: (day < current ? "done" : day === current ? "current" : "locked") as RoadDayState });
+      days.push({
+        day,
+        title: plainTitle(s.title_vi),
+        state: (day < current ? "done" : day === current ? "current" : "locked") as RoadDayState,
+      });
     }
     const head = dayOf(days[0].day)!;
     const unit = curriculum.units[head.unit - 1];
     const done = days.filter((d) => d.state === "done" || (d.state === "current" && requiredDone(dayOf(d.day)!, doneOn))).length;
-    weeks.push({ week, tier: head.tier, unit: head.unit, topic: unit.topic, topicVi: unit.topic_vi, done, total: days.length, current: current >= first && current <= last, days });
+    weeks.push({
+      week,
+      tier: head.tier,
+      unit: head.unit,
+      topic: unit.topic,
+      topicVi: unit.topic_vi,
+      done,
+      total: days.length,
+      current: current >= first && current <= last,
+      days,
+    });
   }
   return { current, total: ROAD_TOTAL_DAYS, startDay, tier: spec?.tier ?? null, unit: spec?.unit ?? null, weeks };
 }

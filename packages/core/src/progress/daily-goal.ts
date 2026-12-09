@@ -18,7 +18,12 @@ export function xpOnDay(events: { amount: number; created_at: string }[], today:
   return events.reduce((sum, e) => sum + (localDay(new Date(e.created_at), timezone) === today ? e.amount : 0), 0);
 }
 
-export function dailyGoalOf(input: { xpToday: number; minutesPerDay: number | null | undefined; streakLastDay: string | null; today: string }): DailyGoal {
+export function dailyGoalOf(input: {
+  xpToday: number;
+  minutesPerDay: number | null | undefined;
+  streakLastDay: string | null;
+  today: string;
+}): DailyGoal {
   return {
     xpToday: input.xpToday,
     goalXp: dailyGoalXp(input.minutesPerDay),

@@ -8,7 +8,17 @@ import { s3Action } from "@/shared/api";
 import { Button } from "@/components/ui/button";
 import { t, type Locale } from "@exam-prep/i18n";
 
-export function PhraseList({ phrases, locale, source, sampleTitle }: { phrases: Phrase[]; locale: Locale; source: "writing" | "speaking"; sampleTitle: string }) {
+export function PhraseList({
+  phrases,
+  locale,
+  source,
+  sampleTitle,
+}: {
+  phrases: Phrase[];
+  locale: Locale;
+  source: "writing" | "speaking";
+  sampleTitle: string;
+}) {
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [saving, setSaving] = useState<number | null>(null);
   const toggle = (i: number) =>
@@ -21,7 +31,14 @@ export function PhraseList({ phrases, locale, source, sampleTitle }: { phrases: 
     const p = phrases[i];
     setSaving(i);
     try {
-      await s3Action("POST", "/ielts/vocab/words", { kind: "collocation", text: p.en, meaning: p.vi, source, sourceTitle: sampleTitle, context: p.example });
+      await s3Action("POST", "/ielts/vocab/words", {
+        kind: "collocation",
+        text: p.en,
+        meaning: p.vi,
+        source,
+        sourceTitle: sampleTitle,
+        context: p.example,
+      });
       toast(t(locale, "s6.samples.saved"), { description: p.en });
     } catch {
       toast.error(t(locale, "s6.samples.saveFailed"));

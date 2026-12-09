@@ -8,8 +8,18 @@ import { countWords, splitSentences } from "../text";
 import { GradeShortInput, SHORT_PROMPT_VERSION, ShortResult, finalizeShort, gradeShortWriting, shortResultSchema } from "./grading";
 
 export type Row = {
-  id: string; mode: ShortMode; unit: number; variant: number; text: string; word_count: number; status: "draft" | "grading" | "graded" | "failed";
-  saved_at: string | null; submitted_at: string | null; ai_job_id: string | null; score: number | null; result: ShortResult | null;
+  id: string;
+  mode: ShortMode;
+  unit: number;
+  variant: number;
+  text: string;
+  word_count: number;
+  status: "draft" | "grading" | "graded" | "failed";
+  saved_at: string | null;
+  submitted_at: string | null;
+  ai_job_id: string | null;
+  score: number | null;
+  result: ShortResult | null;
 };
 export const COLS = "id, mode, unit, variant, text, word_count, status, saved_at, submitted_at, ai_job_id, score, result";
 
@@ -39,10 +49,7 @@ export async function readRow(ctx: UserContext, id: string): Promise<Row> {
 export async function view(ctx: UserContext, row: Row): Promise<ShortWritingView> {
   const job = row.ai_job_id ? (await readJobs([row.ai_job_id])).get(row.ai_job_id) : undefined;
   const state: ShortWritingView["state"] =
-    row.status === "draft" ? "draft"
-    : row.status === "graded" ? "done"
-    : row.status === "failed" ? "failed"
-    : await waitingState(ctx, job);
+    row.status === "draft" ? "draft" : row.status === "graded" ? "done" : row.status === "failed" ? "failed" : await waitingState(ctx, job);
   return {
     id: row.id,
     mode: row.mode,
@@ -71,7 +78,11 @@ export async function openShortWriting(ctx: UserContext, unit: number, opts: { f
   const submitted = rows.filter((r) => r.status !== "draft").length;
   const variant = submitted % SHORT_PROMPTS[unit].tasks.length;
   const row = check<Row>(
-    await ctx.db.from("short_writing_attempts").insert({ user_id: ctx.userId, unit, mode: shortModeOf(unit), variant }).select(COLS).single(),
+    await ctx.db
+      .from("short_writing_attempts")
+      .insert({ user_id: ctx.userId, unit, mode: shortModeOf(unit), variant })
+      .select(COLS)
+      .single(),
   );
   return view(ctx, row);
 }
@@ -81,7 +92,12 @@ export async function saveShortWritingDraft(ctx: UserContext, id: string, input:
   if (row.status !== "draft") throw new AppError("already_submitted");
   const savedAt = new Date().toISOString();
   const value = input.text.slice(0, 5000);
-  check(await ctx.db.from("short_writing_attempts").update({ text: value, word_count: countWords(value), saved_at: savedAt }).eq("id", id));
+  check(
+    await ctx.db
+      .from("short_writing_attempts")
+      .update({ text: value, word_count: countWords(value), saved_at: savedAt })
+      .eq("id", id),
+  );
   return { savedAt };
 }
 
@@ -120,8 +136,7 @@ export async function materialize(ctx: UserContext, row: Row): Promise<void> {
     try {
       const result = finalizeShort(shortResultSchema.parse(job.result));
       patch = { status: "graded", score: result.score, result };
-    } catch {
-    }
+    } catch {}
   }
   check(await ctx.db.from("short_writing_attempts").update(patch).eq("id", row.id).eq("status", "grading"));
 }

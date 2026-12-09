@@ -16,7 +16,9 @@ export async function getOr404<T>(path: string): Promise<T> {
 export const getLocale = async () => toLocale((await getProfile()).locale);
 
 export const lessonApiPath = (m: Pick<Mistake, "topicSlug" | "lessonSlug" | "lessonKind" | "lessonId">) =>
-  m.lessonKind === "set" || !m.topicSlug ? `/ielts/grammar/lessons/sets/${m.lessonId}` : `/ielts/grammar/lessons/${m.topicSlug}/${m.lessonSlug}`;
+  m.lessonKind === "set" || !m.topicSlug
+    ? `/ielts/grammar/lessons/sets/${m.lessonId}`
+    : `/ielts/grammar/lessons/${m.topicSlug}/${m.lessonSlug}`;
 
 export async function explainLangOf(mistakes: Mistake[], fallback: Lang): Promise<Lang> {
   if (!mistakes.length) return fallback;

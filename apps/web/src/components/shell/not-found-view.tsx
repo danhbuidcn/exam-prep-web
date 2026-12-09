@@ -9,7 +9,11 @@ export function NotFoundView({ locale, href }: { locale: Locale; href: string })
         tone="warn"
         title={t(locale, "notFoundTitle")}
         body={t(locale, "notFoundBody")}
-        action={<Link href={href} className={stateBtn.primary}>{t(locale, "notFoundHome")}</Link>}
+        action={
+          <Link href={href} className={stateBtn.primary}>
+            {t(locale, "notFoundHome")}
+          </Link>
+        }
       />
     </div>
   );

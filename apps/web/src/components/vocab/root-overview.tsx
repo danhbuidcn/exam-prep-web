@@ -10,7 +10,9 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
   const tr = (key: string) => t(locale, key);
   return (
     <div className="flex flex-col gap-5">
-      <Link href="/ielts/vocab" className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary-text hover:underline">‹ {tr("grp.r.back")}</Link>
+      <Link href="/ielts/vocab" className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary-text hover:underline">
+        ‹ {tr("grp.r.back")}
+      </Link>
 
       <section className="flex flex-col items-center gap-2 rounded-[20px] border bg-card px-4 py-8 text-center" data-testid="root-hero">
         <p className="text-5xl font-bold text-warning">
@@ -20,10 +22,16 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
         <p className="text-lg font-medium">{root.meaningVi}</p>
         <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>{tr("grp.r.legend")}:</span>
-          <span><b className="text-warning">■</b> {tr("grp.d.legendRoot")}</span>
-          <span><b className="text-skill-l">■</b> {tr("grp.d.legendAffix")}</span>
+          <span>
+            <b className="text-warning">■</b> {tr("grp.d.legendRoot")}
+          </span>
+          <span>
+            <b className="text-skill-l">■</b> {tr("grp.d.legendAffix")}
+          </span>
         </p>
-        {root.forms.length > 1 && <p className="text-xs text-muted-foreground">{fill(tr("grp.r.changes"), { forms: root.forms.join(" · ") })}</p>}
+        {root.forms.length > 1 && (
+          <p className="text-xs text-muted-foreground">{fill(tr("grp.r.changes"), { forms: root.forms.join(" · ") })}</p>
+        )}
       </section>
 
       <section className="flex flex-col gap-3">
@@ -32,7 +40,10 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
           {root.words.map((w) => (
             <li key={w.id} className="min-w-0">
               {w.hasEntry ? (
-                <Link href={`/ielts/vocab/word/${encodeURIComponent(w.lemma)}`} className="flex min-h-12 items-center gap-3 rounded-2xl border bg-card px-3.5 py-2 hover:bg-muted">
+                <Link
+                  href={`/ielts/vocab/word/${encodeURIComponent(w.lemma)}`}
+                  className="flex min-h-12 items-center gap-3 rounded-2xl border bg-card px-3.5 py-2 hover:bg-muted"
+                >
                   <ColoredWord lemma={w.lemma} parts={w.parts as Part[]} className="text-[17px]" />
                   <span className="text-xs text-muted-foreground">{w.pos}</span>
                   <span className="ml-auto min-w-0 text-right text-sm text-muted-foreground">{w.meaningVi}</span>
@@ -57,14 +68,20 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
               <li key={g.slug}>
                 <Link
                   href={`/ielts/vocab/group/${g.slug}`}
-                  className={cn("flex min-h-14 flex-col gap-0.5 rounded-2xl border bg-card px-4 py-3 hover:bg-muted", g.status === "next" && "border-primary")}
+                  className={cn(
+                    "flex min-h-14 flex-col gap-0.5 rounded-2xl border bg-card px-4 py-3 hover:bg-muted",
+                    g.status === "next" && "border-primary",
+                  )}
                 >
                   <span className="flex items-center gap-2">
                     <b>{locale === "vi" ? g.titleVi : g.titleEn}</b>
                     {g.done && <Chip tone="success">{tr("grp.done")}</Chip>}
                     {g.status === "next" && <Chip>{tr("grp.next")}</Chip>}
                   </span>
-                  <span className="text-xs text-muted-foreground">{fill(tr("grp.words"), { n: g.wordCount })}{g.part ? ` · ${g.part}` : ""}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {fill(tr("grp.words"), { n: g.wordCount })}
+                    {g.part ? ` · ${g.part}` : ""}
+                  </span>
                 </Link>
               </li>
             ))}

@@ -59,7 +59,9 @@ describe.skipIf(!hasSupabase)("long-list endpoints", () => {
     expect(colloc.items).toHaveLength(5);
     expect(colloc.total).toBeGreaterThan(5);
     const topic = colloc.items[0].topic;
-    expect((await body(`/ielts/vocab/collocation-list?topic=${topic}`)).items.every((x: { topic: string }) => x.topic === topic)).toBe(true);
+    expect((await body(`/ielts/vocab/collocation-list?topic=${topic}`)).items.every((x: { topic: string }) => x.topic === topic)).toBe(
+      true,
+    );
     const phrasal = await body("/ielts/vocab/phrasal-list?type=separable&size=3");
     expect(phrasal.items.every((x: { type: string }) => x.type === "separable")).toBe(true);
   });

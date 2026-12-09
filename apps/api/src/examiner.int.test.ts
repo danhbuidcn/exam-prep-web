@@ -44,12 +44,18 @@ describe.skipIf(!hasSupabase)("AI speaking examiner endpoints", () => {
   });
 
   it("grades an answer, asks to speak again when it is too short, then sums the round", async () => {
-    const ok = await json(await call("POST", "/ielts/speaking/exam/answer", { part: 1, question: "Do you work?", transcript: SPOKEN, durationMs: 9000 }));
+    const ok = await json(
+      await call("POST", "/ielts/speaking/exam/answer", { part: 1, question: "Do you work?", transcript: SPOKEN, durationMs: 9000 }),
+    );
     expect(ok.status).toBe("done");
     expect(ok.result.overall).toBeGreaterThan(0);
     expect(ok.result.comment).toBeTruthy();
-    expect(await json(await call("POST", "/ielts/speaking/exam/answer", { part: 1, question: "Do you work?", transcript: "yes" }))).toEqual({ status: "too_short" });
-    const done = await json(await call("POST", "/ielts/speaking/exam/finish", { answers: [{ part: 1, question: "Do you work?", result: ok.result }] }));
+    expect(await json(await call("POST", "/ielts/speaking/exam/answer", { part: 1, question: "Do you work?", transcript: "yes" }))).toEqual(
+      { status: "too_short" },
+    );
+    const done = await json(
+      await call("POST", "/ielts/speaking/exam/finish", { answers: [{ part: 1, question: "Do you work?", result: ok.result }] }),
+    );
     expect(done.overall).toBe(ok.result.overall);
     expect(done.answers).toHaveLength(1);
     expect((await call("POST", "/ielts/speaking/exam/finish", { answers: [] })).status).toBe(400);
@@ -57,7 +63,11 @@ describe.skipIf(!hasSupabase)("AI speaking examiner endpoints", () => {
 
   it("a used-up daily limit is a plain quota answer, not an error", async () => {
     process.env.AI_DAILY_LIMIT = "0";
-    const res = await call("POST", "/ielts/speaking/exam/answer", { part: 3, question: "Why do people travel?", transcript: `${SPOKEN} Also travel is good.` });
+    const res = await call("POST", "/ielts/speaking/exam/answer", {
+      part: 3,
+      question: "Why do people travel?",
+      transcript: `${SPOKEN} Also travel is good.`,
+    });
     expect(res.status).toBe(200);
     expect(await json(res)).toEqual({ status: "quota", scope: "global" });
   });

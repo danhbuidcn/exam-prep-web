@@ -7,12 +7,23 @@ import { examAnswerSchema, gradeExamAnswer, gradeExamAnswerNow, planExam, summar
 import type { SpeakingPrompt, SpeakingTest } from "./prompts-repo";
 
 const prompt = (part: 1 | 2 | 3, id: string, qs: string[], cue = false): SpeakingPrompt => ({
-  id, version: 1, test_id: "t1", test_name: "Test 1", part, topic: id, category: null, examiner_intro: part === 1 ? "Let's talk about you." : null,
-  questions: qs.map((text) => ({ text })), cue_card: cue ? { title: "Describe a trip", bullets: ["where", "when"] } : null,
-  impromptu: false, toolkit: null, sort_order: 0,
+  id,
+  version: 1,
+  test_id: "t1",
+  test_name: "Test 1",
+  part,
+  topic: id,
+  category: null,
+  examiner_intro: part === 1 ? "Let's talk about you." : null,
+  questions: qs.map((text) => ({ text })),
+  cue_card: cue ? { title: "Describe a trip", bullets: ["where", "when"] } : null,
+  impromptu: false,
+  toolkit: null,
+  sort_order: 0,
 });
 const test: SpeakingTest = {
-  id: "t1", name: "Test 1",
+  id: "t1",
+  name: "Test 1",
   part1: [prompt(1, "work", ["Do you work?", "Why?", "Do you like it?"]), prompt(1, "home", ["Where do you live?"])],
   part2: prompt(2, "trip", [], true),
   part3: prompt(3, "travel", ["Why do people travel?", "Is tourism good?"]),
@@ -27,13 +38,28 @@ describe("planExam", () => {
   });
   it("quick round is 3 questions: 2 of Part 1, 1 of Part 3", () => {
     const plan = planExam(test, "quick");
-    expect(plan.questions.map((q) => [q.part, q.text])).toEqual([[1, "Do you work?"], [1, "Why?"], [3, "Why do people travel?"]]);
+    expect(plan.questions.map((q) => [q.part, q.text])).toEqual([
+      [1, "Do you work?"],
+      [1, "Why?"],
+      [3, "Why do people travel?"],
+    ]);
     expect(plan.questions.map((q) => q.index)).toEqual([0, 1, 2]);
   });
 });
 
-const good = { bands: { fluency: 6, lexical: 6.5, grammar: 5.5, pronunciation: 6 }, comment: "Add an example.", better_answer: "Better.", mispronounced: [{ word: "university", ipa: "/x/", tip: "stress" }] };
-const input = { part: 1 as const, question: "Do you work?", transcript: "I work in a small company and I like my job a lot.", durationMs: 9000, lang: "vi" as const };
+const good = {
+  bands: { fluency: 6, lexical: 6.5, grammar: 5.5, pronunciation: 6 },
+  comment: "Add an example.",
+  better_answer: "Better.",
+  mispronounced: [{ word: "university", ipa: "/x/", tip: "stress" }],
+};
+const input = {
+  part: 1 as const,
+  question: "Do you work?",
+  transcript: "I work in a small company and I like my job a lot.",
+  durationMs: 9000,
+  lang: "vi" as const,
+};
 
 describe("gradeExamAnswerNow", () => {
   beforeEach(() => {
@@ -67,8 +93,19 @@ describe("gradeExamAnswerNow", () => {
 
 describe("summarizeExam", () => {
   it("averages each criterion, picks the weakest as focus, lists words once", () => {
-    const weak = { ...good, bands: { fluency: 5, lexical: 5, grammar: 4.5, pronunciation: 5 }, comment: "Fix tenses.", mispronounced: [{ word: "University", tip: "" }, { word: "comfortable", tip: "" }] };
-    const s = summarizeExam([{ part: 1, question: "a", result: good }, { part: 3, question: "b", result: weak }]);
+    const weak = {
+      ...good,
+      bands: { fluency: 5, lexical: 5, grammar: 4.5, pronunciation: 5 },
+      comment: "Fix tenses.",
+      mispronounced: [
+        { word: "University", tip: "" },
+        { word: "comfortable", tip: "" },
+      ],
+    };
+    const s = summarizeExam([
+      { part: 1, question: "a", result: good },
+      { part: 3, question: "b", result: weak },
+    ]);
     expect(s.bands).toEqual({ fluency: 5.5, lexical: 6, grammar: 5, pronunciation: 5.5 });
     expect(s.overall).toBe(5.5);
     expect(s.focus).toEqual({ criterion: "grammar", comment: "Fix tenses." });

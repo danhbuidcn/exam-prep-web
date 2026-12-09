@@ -9,7 +9,9 @@ export function TakeSkeleton() {
       <div className="grid animate-pulse gap-8 px-3 pt-6 sm:px-6 lg:grid-cols-2">
         <div className="h-64 rounded-2xl border bg-card" />
         <div className="space-y-4">
-          {[0, 1, 2].map((i) => <div key={i} className="h-28 rounded-2xl border bg-card" />)}
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-28 rounded-2xl border bg-card" />
+          ))}
         </div>
       </div>
     </div>

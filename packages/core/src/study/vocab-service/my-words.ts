@@ -21,9 +21,24 @@ export async function saveWord(ctx: UserContext, input: SaveWordInput): Promise<
   const text = input.text?.trim() || null;
   let existing: { id: string; contexts: string[]; custom_meaning_vi: string | null } | null = null;
   if (input.contentRef) {
-    existing = check(await ctx.db.from("user_words").select("id, contexts, custom_meaning_vi").eq("kind", input.kind).eq("content_ref", input.contentRef).maybeSingle());
+    existing = check(
+      await ctx.db
+        .from("user_words")
+        .select("id, contexts, custom_meaning_vi")
+        .eq("kind", input.kind)
+        .eq("content_ref", input.contentRef)
+        .maybeSingle(),
+    );
   } else if (text) {
-    existing = check(await ctx.db.from("user_words").select("id, contexts, custom_meaning_vi").eq("kind", input.kind).is("content_ref", null).ilike("custom_text", text.replace(/[%_]/g, "\\$&")).maybeSingle());
+    existing = check(
+      await ctx.db
+        .from("user_words")
+        .select("id, contexts, custom_meaning_vi")
+        .eq("kind", input.kind)
+        .is("content_ref", null)
+        .ilike("custom_text", text.replace(/[%_]/g, "\\$&"))
+        .maybeSingle(),
+    );
   } else {
     throw new Error("saveWord needs contentRef or text");
   }
@@ -56,7 +71,13 @@ export async function saveWord(ctx: UserContext, input: SaveWordInput): Promise<
 }
 
 export async function updateMeaning(ctx: UserContext, userWordId: string, meaning: string | null) {
-  const res = check<{ id: string }[]>(await ctx.db.from("user_words").update({ custom_meaning_vi: meaning?.trim() || null }).eq("id", userWordId).select("id"));
+  const res = check<{ id: string }[]>(
+    await ctx.db
+      .from("user_words")
+      .update({ custom_meaning_vi: meaning?.trim() || null })
+      .eq("id", userWordId)
+      .select("id"),
+  );
   if (!res.length) throw new AppError("word_not_found");
 }
 
@@ -88,10 +109,15 @@ export async function resolveMyWords(ctx: UserContext): Promise<MyWord[]> {
   const colloc = new Map<string, { phrase: string; meaning_vi: string | null }>();
   const phrasal = new Map<string, { phrase: string; meaning_vi: string | null }>();
   if (refs("collocation").length) {
-    for (const r of check<{ id: string; phrase: string; meaning_vi: string | null }[]>(await contentDb().from("collocations").select("id, phrase, meaning_vi").in("id", refs("collocation")))) colloc.set(r.id, r);
+    for (const r of check<{ id: string; phrase: string; meaning_vi: string | null }[]>(
+      await contentDb().from("collocations").select("id, phrase, meaning_vi").in("id", refs("collocation")),
+    ))
+      colloc.set(r.id, r);
   }
   if (refs("phrasal").length) {
-    for (const r of check<{ id: string; phrase: string; senses: { meaning_vi: string }[] }[]>(await contentDb().from("phrasal_verbs").select("id, phrase, senses").in("id", refs("phrasal")))) {
+    for (const r of check<{ id: string; phrase: string; senses: { meaning_vi: string }[] }[]>(
+      await contentDb().from("phrasal_verbs").select("id, phrase, senses").in("id", refs("phrasal")),
+    )) {
       phrasal.set(r.id, { phrase: r.phrase, meaning_vi: r.senses?.[0]?.meaning_vi ?? null });
     }
   }
@@ -99,7 +125,8 @@ export async function resolveMyWords(ctx: UserContext): Promise<MyWord[]> {
     let text = r.custom_text ?? "";
     let libraryMeaning: string | null = null;
     if (r.content_ref) {
-      const lib = r.kind === "word" ? words.get(r.content_ref) : r.kind === "collocation" ? colloc.get(r.content_ref) : phrasal.get(r.content_ref);
+      const lib =
+        r.kind === "word" ? words.get(r.content_ref) : r.kind === "collocation" ? colloc.get(r.content_ref) : phrasal.get(r.content_ref);
       if (lib && "lemma" in lib) {
         text = lib.lemma;
         libraryMeaning = lib.meaningVi ?? lib.definitionEn;
@@ -111,9 +138,19 @@ export async function resolveMyWords(ctx: UserContext): Promise<MyWord[]> {
     const meaning = r.custom_meaning_vi ?? libraryMeaning;
     const dues = r.srs_cards.map((c) => c.due).sort();
     return {
-      id: r.id, kind: r.kind, contentRef: r.content_ref, text, meaningVi: meaning, libraryMeaningVi: libraryMeaning,
-      missingMeaning: !meaning, source: r.source, sourceRef: r.source_ref, sourceTitle: r.source_title,
-      nextDue: dues[0] ?? null, status: masteryOf(r.srs_cards), createdAt: r.created_at,
+      id: r.id,
+      kind: r.kind,
+      contentRef: r.content_ref,
+      text,
+      meaningVi: meaning,
+      libraryMeaningVi: libraryMeaning,
+      missingMeaning: !meaning,
+      source: r.source,
+      sourceRef: r.source_ref,
+      sourceTitle: r.source_title,
+      nextDue: dues[0] ?? null,
+      status: masteryOf(r.srs_cards),
+      createdAt: r.created_at,
     };
   });
 }
@@ -128,7 +165,10 @@ export const MY_WORDS_LIST: ListSpec<MyWord> = {
 export async function listMyWords(ctx: UserContext, raw: Record<string, string | undefined>) {
   const all = await resolveMyWords(ctx);
   const now = new Date().toISOString();
-  const groupsMap = new Map<string, { source: WordSource; sourceTitle: string | null; sourceRef: string | null; total: number; due: number; fresh: number }>();
+  const groupsMap = new Map<
+    string,
+    { source: WordSource; sourceTitle: string | null; sourceRef: string | null; total: number; due: number; fresh: number }
+  >();
   for (const w of all) {
     const key = `${w.source}|${w.sourceRef ?? ""}`;
     const g = groupsMap.get(key) ?? { source: w.source, sourceTitle: w.sourceTitle, sourceRef: w.sourceRef, total: 0, due: 0, fresh: 0 };
@@ -138,5 +178,14 @@ export async function listMyWords(ctx: UserContext, raw: Record<string, string |
     groupsMap.set(key, g);
   }
   const page = listOf([...all].reverse(), raw, MY_WORDS_LIST);
-  return { total: all.length, filteredTotal: page.total, groups: [...groupsMap.values()], words: page.items, q: page.q, filters: page.filters, facets: page.facets, offset: page.offset ?? 0 };
+  return {
+    total: all.length,
+    filteredTotal: page.total,
+    groups: [...groupsMap.values()],
+    words: page.items,
+    q: page.q,
+    filters: page.filters,
+    facets: page.facets,
+    offset: page.offset ?? 0,
+  };
 }

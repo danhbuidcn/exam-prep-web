@@ -4,12 +4,26 @@ import { check } from "../jobs-state";
 import { type WritingPrompt, type WritingTest } from "../prompts-repo";
 
 export type AttemptRow = {
-  id: string; test_ref: string; module: string; scope: "full" | "task"; tasks: number[]; status: "draft" | "submitted";
-  time_spent_seconds: number | null; submitted_at: string | null; created_at: string;
+  id: string;
+  test_ref: string;
+  module: string;
+  scope: "full" | "task";
+  tasks: number[];
+  status: "draft" | "submitted";
+  time_spent_seconds: number | null;
+  submitted_at: string | null;
+  created_at: string;
 };
 export type SubmissionRow = {
-  id: string; attempt_id: string; prompt_ref: string; task: 1 | 2; text: string; word_count: number;
-  status: "draft" | "submitted" | "too_short" | "grading" | "graded" | "failed"; saved_at: string | null; ai_job_id: string | null;
+  id: string;
+  attempt_id: string;
+  prompt_ref: string;
+  task: 1 | 2;
+  text: string;
+  word_count: number;
+  status: "draft" | "submitted" | "too_short" | "grading" | "graded" | "failed";
+  saved_at: string | null;
+  ai_job_id: string | null;
 };
 
 export const ATTEMPT_COLS = "id, test_ref, module, scope, tasks, status, time_spent_seconds, submitted_at, created_at";
@@ -28,7 +42,17 @@ export async function readAttempt(ctx: UserContext, id: string): Promise<{ attem
 
 export function publicPrompt(p: WritingPrompt) {
   return {
-    id: p.id, task: p.task, variant: p.variant, type: p.type, tone: p.letter_tone, topic: p.topic, text: p.prompt_text,
-    chart: p.chart, imagePath: p.image_path, imageAlt: p.image_alt, minWords: p.min_words, minutes: p.minutes,
+    id: p.id,
+    task: p.task,
+    variant: p.variant,
+    type: p.type,
+    tone: p.letter_tone,
+    topic: p.topic,
+    text: p.prompt_text,
+    chart: p.chart,
+    imagePath: p.image_path,
+    imageAlt: p.image_alt,
+    minWords: p.min_words,
+    minutes: p.minutes,
   };
 }

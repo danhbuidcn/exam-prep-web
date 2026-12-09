@@ -5,7 +5,9 @@ import { finalizeShort } from "./short-writing-service";
 describe("F9 short writing rules", () => {
   it("counts only sentences of at least 5 words", () => {
     expect(longSentences("I went home. We cooked a big dinner together. It was fun.")).toBe(1);
-    expect(canSubmitShort("sentence", "I visited my grandparents last week. We cooked a big dinner together. Then we watched a film at home.")).toBe(true);
+    expect(
+      canSubmitShort("sentence", "I visited my grandparents last week. We cooked a big dinner together. Then we watched a film at home."),
+    ).toBe(true);
     expect(canSubmitShort("sentence", "I visited my grandparents last week. We cooked a big dinner together.")).toBe(false);
   });
 
@@ -29,7 +31,15 @@ describe("F9 short writing rules", () => {
       score: 7.3,
       summary: "ok",
       sentences: [
-        { text: "I go to school yesterday.", fixes: [{ from: "go", to: "went" }, { from: "goes", to: "went" }], better: "", why: "" },
+        {
+          text: "I go to school yesterday.",
+          fixes: [
+            { from: "go", to: "went" },
+            { from: "goes", to: "went" },
+          ],
+          better: "",
+          why: "",
+        },
         { text: "", fixes: [], better: null, why: "" },
       ],
     });

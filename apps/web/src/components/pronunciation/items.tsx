@@ -8,7 +8,13 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/lib/utils";
 
 export type Draft = { sel: string | number | null; multi: number[]; place: (string | null)[]; pick: number | null; typed: string };
-export const blankDraft = (item: PronLearnerItem): Draft => ({ sel: null, multi: [], place: (item.words ?? []).map(() => null), pick: null, typed: "" });
+export const blankDraft = (item: PronLearnerItem): Draft => ({
+  sel: null,
+  multi: [],
+  place: (item.words ?? []).map(() => null),
+  pick: null,
+  typed: "",
+});
 
 export type Checked = {
   correct: boolean;
@@ -69,15 +75,37 @@ export function answerText(locale: Locale, item: PronItem, draft?: Draft): strin
   }
 }
 
-export function PlayButton({ url, label, big, locale, onPlay }: { url: string | null; label: string; big?: boolean; locale: Locale; onPlay: (url: string | null, rate?: number) => void }) {
+export function PlayButton({
+  url,
+  label,
+  big,
+  locale,
+  onPlay,
+}: {
+  url: string | null;
+  label: string;
+  big?: boolean;
+  locale: Locale;
+  onPlay: (url: string | null, rate?: number) => void;
+}) {
   if (!url) return null;
   return (
     <span className="pn-plays">
-      <button type="button" className={cn("pn-play", !big && "sm")} onClick={() => onPlay(url)} aria-label={fill(t(locale, "pron.listen"), { w: label })}>
+      <button
+        type="button"
+        className={cn("pn-play", !big && "sm")}
+        onClick={() => onPlay(url)}
+        aria-label={fill(t(locale, "pron.listen"), { w: label })}
+      >
         <Volume2 className={big ? "size-8" : "size-[22px]"} aria-hidden />
       </button>
       {big && (
-        <button type="button" className="pn-slow" onClick={() => onPlay(url, 0.75)} aria-label={fill(t(locale, "pron.listenSlow"), { w: label })}>
+        <button
+          type="button"
+          className="pn-slow"
+          onClick={() => onPlay(url, 0.75)}
+          aria-label={fill(t(locale, "pron.listenSlow"), { w: label })}
+        >
           0.75×
         </button>
       )}
@@ -106,7 +134,14 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
     const on = draft.sel === value;
     const tone = full ? (value === full.answer ? "ok" : on ? "bad" : "dim") : null;
     return (
-      <button key={value} type="button" className={cn("pn-o", tone)} aria-pressed={on} disabled={done} onClick={() => onDraft({ ...draft, sel: value })}>
+      <button
+        key={value}
+        type="button"
+        className={cn("pn-o", tone)}
+        aria-pressed={on}
+        disabled={done}
+        onClick={() => onDraft({ ...draft, sel: value })}
+      >
         <b>{value}</b>
         {sub && <small>{sub}</small>}
       </button>
@@ -159,7 +194,11 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
                   aria-pressed={on}
                   disabled={done}
                   onClick={() =>
-                    onDraft(item.type === "group" ? { ...draft, multi: on ? draft.multi.filter((v) => v !== i) : [...draft.multi, i] } : { ...draft, sel: i })
+                    onDraft(
+                      item.type === "group"
+                        ? { ...draft, multi: on ? draft.multi.filter((v) => v !== i) : [...draft.multi, i] }
+                        : { ...draft, sel: i },
+                    )
                   }
                 >
                   {ch}
@@ -253,7 +292,13 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
     case "weak":
       return (
         <>
-          <PlayButton url={audio} label={tr(item.count ? "pron.listenPhrase" : "pron.listenSentence")} big locale={locale} onPlay={onPlay} />
+          <PlayButton
+            url={audio}
+            label={tr(item.count ? "pron.listenPhrase" : "pron.listenSentence")}
+            big
+            locale={locale}
+            onPlay={onPlay}
+          />
           {item.count ? <p className="pn-sent">{item.say}</p> : sentence(true)}
           {options()}
         </>
@@ -274,7 +319,13 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
                       ·
                     </span>
                   )}
-                  <button type="button" className={cn("pn-l pn-syl", tone)} aria-pressed={on} disabled={done} onClick={() => onDraft({ ...draft, sel: i })}>
+                  <button
+                    type="button"
+                    className={cn("pn-l pn-syl", tone)}
+                    aria-pressed={on}
+                    disabled={done}
+                    onClick={() => onDraft({ ...draft, sel: i })}
+                  >
                     {full && i === full.answer ? syllable.toUpperCase() : syllable}
                   </button>
                 </span>
@@ -292,7 +343,13 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
       const binOf = new Map((full?.words ?? []).map(([, b], i) => [i, b] as const));
       const bank = words.map((word, i) =>
         draft.place[i] == null ? (
-          <button key={i} type="button" className="pn-chip" aria-pressed={draft.pick === i} onClick={() => onDraft({ ...draft, pick: draft.pick === i ? null : i })}>
+          <button
+            key={i}
+            type="button"
+            className="pn-chip"
+            aria-pressed={draft.pick === i}
+            onClick={() => onDraft({ ...draft, pick: draft.pick === i ? null : i })}
+          >
             {word}
           </button>
         ) : null,

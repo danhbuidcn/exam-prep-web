@@ -37,23 +37,38 @@ function JourneyCurve({ view, locale }: { view: PlanView; locale: Locale }) {
 }
 
 export async function PlanReadyPage() {
-  const [profile, view, road] = await Promise.all([getProfile(), settle(callApi<PlanView>("GET", "/ielts/plan")), settle(callApi<RoadDays>("GET", "/ielts/road/days"))]);
+  const [profile, view, road] = await Promise.all([
+    getProfile(),
+    settle(callApi<PlanView>("GET", "/ielts/plan")),
+    settle(callApi<RoadDays>("GET", "/ielts/road/days")),
+  ]);
   const locale = toLocale(profile.locale);
   if (!view) return <BlockError locale={locale} href="/ielts/onboarding/ready" />;
-  const daily = [...new Set(view.today.required.concat(view.today.optional).map((i) => i.kind))].slice(0, 4).map((k) => fill(t(locale, `kind.${k}`), { skill: "" }).replace(/ · $/, ""));
+  const daily = [...new Set(view.today.required.concat(view.today.optional).map((i) => i.kind))]
+    .slice(0, 4)
+    .map((k) => fill(t(locale, `kind.${k}`), { skill: "" }).replace(/ · $/, ""));
   return (
     <div className="mx-auto max-w-3xl space-y-4" data-testid="plan-ready">
       <h1 className="text-2xl font-semibold">
-        {view.name ? fill(t(locale, "ready.title"), { b: band(view.target), name: view.name }) : fill(t(locale, "ready.titleAnon"), { b: band(view.target) })}
+        {view.name
+          ? fill(t(locale, "ready.title"), { b: band(view.target), name: view.name })
+          : fill(t(locale, "ready.titleAnon"), { b: band(view.target) })}
       </h1>
       <section className={cn(card, "space-y-3 p-4 md:p-6")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{t(locale, "ready.journey")}</h2>
-          <span className={cn(chip, view.feasibility.label === "feasible" ? "bg-success/12 text-success" : "bg-warning/12 text-warning")}>{t(locale, `feas.${view.feasibility.label}`)}</span>
+          <span className={cn(chip, view.feasibility.label === "feasible" ? "bg-success/12 text-success" : "bg-warning/12 text-warning")}>
+            {t(locale, `feas.${view.feasibility.label}`)}
+          </span>
         </div>
         <JourneyCurve view={view} locale={locale} />
         <p className="text-sm">
-          {fill(t(locale, "plan.feasHours"), { a: view.feasibility.hoursNeeded.min, b: view.feasibility.hoursNeeded.max, c: view.feasibility.hoursAvailable, m: view.minutesPerDay })}
+          {fill(t(locale, "plan.feasHours"), {
+            a: view.feasibility.hoursNeeded.min,
+            b: view.feasibility.hoursNeeded.max,
+            c: view.feasibility.hoursAvailable,
+            m: view.minutesPerDay,
+          })}
         </p>
         <p className="text-xs text-muted-foreground">{t(locale, "ready.note")}</p>
       </section>
@@ -64,7 +79,9 @@ export async function PlanReadyPage() {
             ? road.weeks.slice(0, SHOWN_WEEKS).map((w) => (
                 <li key={w.week} className="rounded-2xl border p-3 text-xs">
                   <p className="text-sm font-semibold">{fill(t(locale, "plan.weekCard"), { n: w.week })}</p>
-                  <p className="text-muted-foreground">{fill(t(locale, "road.unitRow"), { n: w.unit, topic: locale === "vi" ? w.topicVi : w.topic })}</p>
+                  <p className="text-muted-foreground">
+                    {fill(t(locale, "road.unitRow"), { n: w.unit, topic: locale === "vi" ? w.topicVi : w.topic })}
+                  </p>
                   {w.days[0] && <p className="mt-1 line-clamp-2 text-primary-text">{w.days[0].title}</p>}
                 </li>
               ))
@@ -76,7 +93,10 @@ export async function PlanReadyPage() {
               ))}
           {(road?.weeks.length ?? view.weeks.length) > SHOWN_WEEKS && (
             <li>
-              <Link href="/ielts/plan/week" className="flex h-full min-h-16 items-center justify-center rounded-2xl border border-dashed p-3 text-sm font-medium text-primary-text hover:bg-muted">
+              <Link
+                href="/ielts/plan/week"
+                className="flex h-full min-h-16 items-center justify-center rounded-2xl border border-dashed p-3 text-sm font-medium text-primary-text hover:bg-muted"
+              >
                 {fill(t(locale, "ready.more"), { n: (road?.weeks.length ?? view.weeks.length) - SHOWN_WEEKS })}
               </Link>
             </li>

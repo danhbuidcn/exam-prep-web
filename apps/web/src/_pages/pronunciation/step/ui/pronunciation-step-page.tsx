@@ -8,7 +8,13 @@ import { toLocale } from "@exam-prep/i18n";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 
-export async function PronunciationStepPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<{ from?: string; node?: string }> }) {
+export async function PronunciationStepPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ code: string }>;
+  searchParams: Promise<{ from?: string; node?: string }>;
+}) {
   const [{ code }, query] = await Promise.all([params, searchParams]);
   const roadNode = roadNodeOf(query);
   if (code === "next") {

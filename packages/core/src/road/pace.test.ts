@@ -37,6 +37,11 @@ describe("pace status", () => {
     expect(s).toMatchObject({ studyDay: 6, kind: "behind", days: -3, reached: false, minimum: 1 });
   });
   it("has nothing to compare before the first finished step", () => {
-    expect(paceStatus({ pace: 6, startDay: 1, finished: new Map(), first: null, today: "2026-12-03" })).toMatchObject({ studyDay: 0, kind: "on", reached: false, finishOn: "2027-05-31" });
+    expect(paceStatus({ pace: 6, startDay: 1, finished: new Map(), first: null, today: "2026-12-03" })).toMatchObject({
+      studyDay: 0,
+      kind: "on",
+      reached: false,
+      finishOn: "2027-05-31",
+    });
   });
 });

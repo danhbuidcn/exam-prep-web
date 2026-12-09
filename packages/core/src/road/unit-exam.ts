@@ -47,15 +47,41 @@ export function buildExam(vocab: readonly VocabEntry[], grammar: readonly Gramma
   const questions: ExamQuestion[] = [];
   for (const w of wordPick) {
     const right = w.meaning.trim();
-    const others = draw(meanings.filter((m) => m !== right), OPTIONS - 1, rand);
+    const others = draw(
+      meanings.filter((m) => m !== right),
+      OPTIONS - 1,
+      rand,
+    );
     const shuffled = shuffleOptions([right, ...others], 0, Math.floor(rand() * 2 ** 31));
-    questions.push({ id: `v:${w.id}`, kind: "vocab", prompt: w.lemma, options: shuffled.options, answer: shuffled.answer, explanation: null });
+    questions.push({
+      id: `v:${w.id}`,
+      kind: "vocab",
+      prompt: w.lemma,
+      options: shuffled.options,
+      answer: shuffled.answer,
+      explanation: null,
+    });
   }
-  for (const g of grammarPick) questions.push({ id: `g:${g.id}`, kind: "grammar", prompt: g.prompt, options: g.options, answer: g.answer, explanation: g.explanation });
+  for (const g of grammarPick)
+    questions.push({
+      id: `g:${g.id}`,
+      kind: "grammar",
+      prompt: g.prompt,
+      options: g.options,
+      answer: g.answer,
+      explanation: g.explanation,
+    });
   return draw(questions, questions.length, rand);
 }
 
-export type ExamGrade = { score: number; total: number; percent: number; passed: boolean; passScore: number; wrong: { vocab: number; grammar: number } };
+export type ExamGrade = {
+  score: number;
+  total: number;
+  percent: number;
+  passed: boolean;
+  passScore: number;
+  wrong: { vocab: number; grammar: number };
+};
 
 export function gradeExam(questions: readonly Pick<ExamQuestion, "kind" | "answer">[], picks: readonly (number | null)[]): ExamGrade {
   const wrong = { vocab: 0, grammar: 0 };
@@ -66,5 +92,12 @@ export function gradeExam(questions: readonly Pick<ExamQuestion, "kind" | "answe
   });
   const total = questions.length;
   const passScore = examPassScore(total);
-  return { score, total, percent: total ? Math.round((score / total) * 100) : 0, passed: total > 0 && score >= passScore, passScore, wrong };
+  return {
+    score,
+    total,
+    percent: total ? Math.round((score / total) * 100) : 0,
+    passed: total > 0 && score >= passScore,
+    passScore,
+    wrong,
+  };
 }

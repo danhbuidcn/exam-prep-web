@@ -10,7 +10,9 @@ export function checkQuestions(c: Catalog, tier: GrammarTier) {
   return lessons.flatMap((l) => {
     const q = c.exercises.find((e) => e.lesson_id === l.id && e.use_in_check);
     const topic = c.topics.find((t) => t.id === l.topic_id)!;
-    return q ? [{ id: q.id, prompt: q.prompt, options: q.options ?? [], lessonId: l.id, topicEn: topic.name_en, topicVi: topic.name_vi }] : [];
+    return q
+      ? [{ id: q.id, prompt: q.prompt, options: q.options ?? [], lessonId: l.id, topicEn: topic.name_en, topicVi: topic.name_vi }]
+      : [];
   });
 }
 
@@ -22,11 +24,18 @@ export async function startGrammarCheck(ctx: UserContext, opts: { restart?: bool
   const c = await grammarCatalog();
   const open = await latestCheck(ctx);
   if (open && !open.finished_at && !opts.restart) return checkState(c, open);
-  if (open && !open.finished_at) check(await ctx.db.from("grammar_checks").update({ finished_at: new Date().toISOString() }).eq("id", open.id));
-  const profile = check<{ current_band: number | null } | null>(await ctx.db.from("ielts_profiles").select("current_band").eq("user_id", ctx.userId).maybeSingle());
+  if (open && !open.finished_at)
+    check(await ctx.db.from("grammar_checks").update({ finished_at: new Date().toISOString() }).eq("id", open.id));
+  const profile = check<{ current_band: number | null } | null>(
+    await ctx.db.from("ielts_profiles").select("current_band").eq("user_id", ctx.userId).maybeSingle(),
+  );
   const tier = startTier(profile?.current_band ?? null);
   const row = check<CheckRow>(
-    await ctx.db.from("grammar_checks").insert({ user_id: ctx.userId, start_tier: tier, reached_tier: tier, answers: [] }).select("id, start_tier, reached_tier, answers, finished_at, created_at").single() as never,
+    (await ctx.db
+      .from("grammar_checks")
+      .insert({ user_id: ctx.userId, start_tier: tier, reached_tier: tier, answers: [] })
+      .select("id, start_tier, reached_tier, answers, finished_at, created_at")
+      .single()) as never,
   );
   return checkState(c, row);
 }
@@ -41,14 +50,26 @@ export function checkState(c: Catalog, row: CheckRow) {
   const following = nextTier(tier);
   const canContinue = tierDone && passesTier(correct, questions.length) && following !== null && checkQuestions(c, following).length > 0;
   return {
-    id: row.id, tier, tiers: tiersWithQuestions(c), finished: Boolean(row.finished_at),
+    id: row.id,
+    tier,
+    tiers: tiersWithQuestions(c),
+    finished: Boolean(row.finished_at),
     questions: questions.map(({ lessonId: _l, ...q }) => q),
-    answered: tierAnswers.length, correct, tierDone, canContinue,
+    answered: tierAnswers.length,
+    correct,
+    tierDone,
+    canContinue,
   };
 }
 
 export async function ownCheck(ctx: UserContext, id: string): Promise<CheckRow> {
-  const row = check<CheckRow | null>(await ctx.db.from("grammar_checks").select("id, start_tier, reached_tier, answers, finished_at, created_at").eq("id", id).maybeSingle() as never);
+  const row = check<CheckRow | null>(
+    (await ctx.db
+      .from("grammar_checks")
+      .select("id, start_tier, reached_tier, answers, finished_at, created_at")
+      .eq("id", id)
+      .maybeSingle()) as never,
+  );
   if (!row) throw new AppError("check_not_found");
   return row;
 }
@@ -64,7 +85,12 @@ export async function answerGrammarCheck(ctx: UserContext, id: string, exerciseR
   const next = { ...row, answers };
   const state = checkState(c, next);
   const finish = state.tierDone && !state.canContinue;
-  check(await ctx.db.from("grammar_checks").update({ answers, ...(finish ? { finished_at: new Date().toISOString() } : {}) }).eq("id", id));
+  check(
+    await ctx.db
+      .from("grammar_checks")
+      .update({ answers, ...(finish ? { finished_at: new Date().toISOString() } : {}) })
+      .eq("id", id),
+  );
   return checkState(c, { ...next, finished_at: finish ? new Date().toISOString() : null });
 }
 
@@ -77,7 +103,12 @@ export async function continueGrammarCheck(ctx: UserContext, id: string, goOn: b
     check(await ctx.db.from("grammar_checks").update({ reached_tier: tier }).eq("id", id));
     return checkState(c, { ...row, reached_tier: tier });
   }
-  check(await ctx.db.from("grammar_checks").update({ finished_at: row.finished_at ?? new Date().toISOString() }).eq("id", id));
+  check(
+    await ctx.db
+      .from("grammar_checks")
+      .update({ finished_at: row.finished_at ?? new Date().toISOString() })
+      .eq("id", id),
+  );
   return checkState(c, { ...row, finished_at: new Date().toISOString() });
 }
 
@@ -87,21 +118,46 @@ export async function grammarCheckResult(ctx: UserContext, id: string) {
   const results = checkResults(c, row);
   const lessons = orderedLessons(c);
   const topics = c.topics
-    .map((t) => ({ slug: t.slug, name_en: t.name_en, name_vi: t.name_vi, tierId: t.tier_id, dots: lessons.filter((l) => l.topic_id === t.id).map((l) => results.get(l.id) ?? null) }))
+    .map((t) => ({
+      slug: t.slug,
+      name_en: t.name_en,
+      name_vi: t.name_vi,
+      tierId: t.tier_id,
+      dots: lessons.filter((l) => l.topic_id === t.id).map((l) => results.get(l.id) ?? null),
+    }))
     .filter((t) => t.dots.some((d) => d !== null));
   const firstGap = lessons.find((l) => results.get(l.id) === false);
   const gapTopic = firstGap && c.topics.find((t) => t.id === firstGap.topic_id)!;
   const lessonOf = new Map(c.exercises.filter((e) => e.use_in_check).map((e) => [e.id, e]));
   return {
-    id: row.id, startTier: row.start_tier, reachedTier: row.reached_tier,
-    correct: row.answers.filter((a) => a.correct).length, total: row.answers.length,
+    id: row.id,
+    startTier: row.start_tier,
+    reachedTier: row.reached_tier,
+    correct: row.answers.filter((a) => a.correct).length,
+    total: row.answers.length,
     toFix: [...results.values()].filter((v) => !v).length,
     mastered: topics.filter((t) => t.dots.length > 0 && t.dots.every((d) => d === true)).length,
-    start: firstGap && gapTopic ? { topicSlug: gapTopic.slug, topicEn: gapTopic.name_en, topicVi: gapTopic.name_vi, lessonSlug: firstGap.slug, lessonEn: firstGap.name_en, lessonVi: firstGap.name_vi } : null,
+    start:
+      firstGap && gapTopic
+        ? {
+            topicSlug: gapTopic.slug,
+            topicEn: gapTopic.name_en,
+            topicVi: gapTopic.name_vi,
+            lessonSlug: firstGap.slug,
+            lessonEn: firstGap.name_en,
+            lessonVi: firstGap.name_vi,
+          }
+        : null,
     topics: topics.map(({ tierId: _t, ...t }) => t),
     answers: row.answers.map((a) => {
       const e = lessonOf.get(a.exerciseRef);
-      return { prompt: e?.prompt ?? "", options: e?.options ?? [], choice: a.choice, answer: e ? "ABCD".indexOf(e.answers[0]) : -1, correct: a.correct };
+      return {
+        prompt: e?.prompt ?? "",
+        options: e?.options ?? [],
+        choice: a.choice,
+        answer: e ? "ABCD".indexOf(e.answers[0]) : -1,
+        correct: a.correct,
+      };
     }),
   };
 }

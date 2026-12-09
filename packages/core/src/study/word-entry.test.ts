@@ -47,7 +47,20 @@ describe("shuffleOptions", () => {
 });
 
 describe("contextSentence", () => {
-  const entry = { senses: [{ definition_en: "x", meaning_vi: "y", pattern: null, register: null, examples: [{ en: "No match here.", vi: "" }, { en: "Smoke polluted the sky.", vi: "Khói" }] }] } satisfies WordEntry;
+  const entry = {
+    senses: [
+      {
+        definition_en: "x",
+        meaning_vi: "y",
+        pattern: null,
+        register: null,
+        examples: [
+          { en: "No match here.", vi: "" },
+          { en: "Smoke polluted the sky.", vi: "Khói" },
+        ],
+      },
+    ],
+  } satisfies WordEntry;
   it("picks an example that contains the word", () => {
     expect(contextSentence(entry, wordForms("pollute", "verb"))?.en).toBe("Smoke polluted the sky.");
     expect(contextSentence(entry, ["zzz"])).toBeNull();

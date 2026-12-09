@@ -2,9 +2,24 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { contentDb, hasContentDb } from "../platform/database/content-client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import type { UserContext } from "../platform/user-context";
-import { answerGrammar, grammarCatalog, grammarExercises, grammarMistakes, grammarOverview, answerGrammarCheck, startGrammarCheck } from "./grammar-service";
+import {
+  answerGrammar,
+  grammarCatalog,
+  grammarExercises,
+  grammarMistakes,
+  grammarOverview,
+  answerGrammarCheck,
+  startGrammarCheck,
+} from "./grammar-service";
 import { dictationWords } from "./answers";
-import { checkDictationSentence, dictationHint, getDictation, listDictation, revealDictationSentence, startDictation } from "./dictation-service";
+import {
+  checkDictationSentence,
+  dictationHint,
+  getDictation,
+  listDictation,
+  revealDictationSentence,
+  startDictation,
+} from "./dictation-service";
 import { answerStep, finishSession, startSession, updateSrsSettings } from "./srs-service";
 import { deleteWord, importWords, listLibrary, listMyWords, previewWords, saveWord } from "./vocab-service";
 
@@ -43,7 +58,14 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     const steps = session.steps.filter((s) => s.userWordId === intro.userWordId && s.direction);
     expect(steps.map((s) => s.exercise)).toEqual(["choice", "typing"]);
     expect(steps[0].choices).toHaveLength(4);
-    const r = await answerStep(ca, { userWordId: intro.userWordId, direction: "recognition", rating: "good", exercise: "choice", correct: true, sessionId: session.sessionId });
+    const r = await answerStep(ca, {
+      userWordId: intro.userWordId,
+      direction: "recognition",
+      rating: "good",
+      exercise: "choice",
+      correct: true,
+      sessionId: session.sessionId,
+    });
     expect(r.nextDays).toBeGreaterThanOrEqual(1);
     expect((await finishSession(ca, session.sessionId)).xp).toBe(25);
     expect((await finishSession(ca, session.sessionId)).xp).toBe(0);
@@ -73,7 +95,9 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     expect((await answerGrammar(ca, { lessonId: lesson.id, exerciseId: second.id, answer: wrongLetter })).verdict).toBe("wrong");
     expect((await grammarMistakes(ca)).map((m) => m.exercise.id)).toContain(second.id);
     expect(await grammarMistakes(cb)).toEqual([]);
-    expect((await answerGrammar(ca, { lessonId: lesson.id, exerciseId: second.id, answer: second.answers[0], fromMistakes: true })).verdict).toBe("correct");
+    expect(
+      (await answerGrammar(ca, { lessonId: lesson.id, exerciseId: second.id, answer: second.answers[0], fromMistakes: true })).verdict,
+    ).toBe("correct");
     expect((await grammarMistakes(ca)).map((m) => m.exercise.id)).not.toContain(second.id);
     expect((await grammarOverview(ca)).next).toEqual({ kind: "check" });
   });
@@ -104,7 +128,10 @@ describe.skipIf(!ready)("S3 services (local Supabase)", () => {
     expect(lesson.sentences.every((s) => !texts.some((t) => s.audioUrl!.includes(t.split(" ")[1])))).toBe(true);
 
     const { id: attemptId } = await startDictation(ca, id, "full");
-    const index = Math.max(0, texts.findIndex((t) => dictationWords(t).includes("10")));
+    const index = Math.max(
+      0,
+      texts.findIndex((t) => dictationWords(t).includes("10")),
+    );
     const words = dictationWords(texts[index]);
     expect(lesson.sentences[index].boxes).toBe(words.length);
     expect((await dictationHint(ca, attemptId, { index, box: 1 })).letter).toBe(words[1].charAt(0));

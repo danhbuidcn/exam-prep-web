@@ -56,7 +56,11 @@ describe("buildGrammarCards", () => {
 
   it("recaps with at most 3 points", () => {
     const recap = cards.find((c) => c.kind === "recap");
-    expect(recap && recap.kind === "recap" && recap.points).toEqual(["Trạng từ đứng trước động từ thường.", "Sự thật dùng hiện tại đơn.", "Câu nhận định chung dùng hiện tại đơn."]);
+    expect(recap && recap.kind === "recap" && recap.points).toEqual([
+      "Trạng từ đứng trước động từ thường.",
+      "Sự thật dùng hiện tại đơn.",
+      "Câu nhận định chung dùng hiện tại đơn.",
+    ]);
   });
 });
 
@@ -68,12 +72,18 @@ describe("every grammar lesson as cards (content check)", () => {
       const problems: string[] = [];
       for (const l of lessons) {
         const at = `${l.file}#${l.slug}`;
-        const cards = buildGrammarCards({ name: lang === "vi" ? l.name_vi : l.name_en, focus: l.focus, content: lang === "vi" ? l.content_vi : l.content_en });
+        const cards = buildGrammarCards({
+          name: lang === "vi" ? l.name_vi : l.name_en,
+          focus: l.focus,
+          content: lang === "vi" ? l.content_vi : l.content_en,
+        });
         if (cards.length < 7) problems.push(`${at}: only ${cards.length} cards`);
         if (cardMinutes(cards) > MAX_LESSON_CARD_MINUTES) problems.push(`${at}: ${cardMinutes(cards)} minutes`);
         for (const c of cards) {
-          if (c.kind === "teach" && (!c.say || !(c.example || c.rows.length))) problems.push(`${at}: teach card "${c.title}" has no explanation or example`);
-          if (c.kind === "mistake" && (!c.why || c.wrong === c.right)) problems.push(`${at}: mistake card "${c.title}" is empty or the same`);
+          if (c.kind === "teach" && (!c.say || !(c.example || c.rows.length)))
+            problems.push(`${at}: teach card "${c.title}" has no explanation or example`);
+          if (c.kind === "mistake" && (!c.why || c.wrong === c.right))
+            problems.push(`${at}: mistake card "${c.title}" is empty or the same`);
           if (c.kind === "check" && (new Set(c.options).size !== 2 || !c.why)) problems.push(`${at}: check card is not a real question`);
           if (c.kind === "recap" && c.points.length < 2) problems.push(`${at}: recap has ${c.points.length} points`);
         }

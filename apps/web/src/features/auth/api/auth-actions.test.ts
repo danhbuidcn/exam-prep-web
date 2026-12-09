@@ -76,12 +76,8 @@ describe("signIn", () => {
     await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/ielts/dashboard" }))).rejects.toThrow(
       "REDIRECT:/ielts/dashboard",
     );
-    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "//evil.com" }))).rejects.toThrow(
-      "REDIRECT:/",
-    );
-    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/\\evil.com" }))).rejects.toThrow(
-      "REDIRECT:/",
-    );
+    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "//evil.com" }))).rejects.toThrow("REDIRECT:/");
+    await expect(signIn(form({ email: "a@b.co", password: "longenough", next: "/\\evil.com" }))).rejects.toThrow("REDIRECT:/");
   });
 });
 

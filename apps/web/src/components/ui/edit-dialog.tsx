@@ -48,10 +48,23 @@ export function ConfirmDialog({
     <EditDialog open={open} onOpenChange={onOpenChange} title={title} closeLabel={closeLabel}>
       {heading && <p className="font-semibold">{heading}</p>}
       {body && <div className="mt-1 text-muted-foreground">{body}</div>}
-      {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <DialogActions>
-        <Button type="button" variant="card" size="form" disabled={pending} onClick={() => onOpenChange(false)}>{cancelLabel}</Button>
-        <Button type="button" variant={danger ? "dangerOutline" : "default"} size="form" className={danger ? undefined : "font-bold"} disabled={pending} onClick={onConfirm}>
+        <Button type="button" variant="card" size="form" disabled={pending} onClick={() => onOpenChange(false)}>
+          {cancelLabel}
+        </Button>
+        <Button
+          type="button"
+          variant={danger ? "dangerOutline" : "default"}
+          size="form"
+          className={danger ? undefined : "font-bold"}
+          disabled={pending}
+          onClick={onConfirm}
+        >
           {confirmLabel}
         </Button>
       </DialogActions>

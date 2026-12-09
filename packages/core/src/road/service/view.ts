@@ -1,7 +1,17 @@
 import { AppError } from "@exam-prep/shared";
 import { addDays, weekdayOf } from "../../plan/dates";
 import type { UserContext } from "../../platform/user-context";
-import { DIAGNOSTIC_KEY, MILESTONE_UNITS, STEPS_PER_UNIT, UNITS, UNIT_TOPICS, grammarOfUnit, milestoneOfUnit, questionTypeOfUnit, tierOfUnit } from "../curriculum";
+import {
+  DIAGNOSTIC_KEY,
+  MILESTONE_UNITS,
+  STEPS_PER_UNIT,
+  UNITS,
+  UNIT_TOPICS,
+  grammarOfUnit,
+  milestoneOfUnit,
+  questionTypeOfUnit,
+  tierOfUnit,
+} from "../curriculum";
 import { resolveRoadTargets, withRoad } from "../hrefs";
 import { MILESTONE_WORDS, milestoneTarget } from "../milestone";
 import { roadProgress, streakOf, unitState, type RoadProgress, type SegmentState } from "../progress";
@@ -12,23 +22,47 @@ export async function stepViews(ctx: UserContext, loaded: Loaded, segment: Segme
   const { options, bands, today, profile } = loaded;
   const open = segment.steps.filter((s) => s.state !== "locked");
   const requests = open.flatMap((s) =>
-    s.step.items.filter((i) => i.kind !== "milestone_check").map((i) => ({ key: i.key, kind: i.kind, skill: i.skill, minutes: i.minutes, unit: s.step.unit, questionType: i.questionType })),
+    s.step.items
+      .filter((i) => i.kind !== "milestone_check")
+      .map((i) => ({ key: i.key, kind: i.kind, skill: i.skill, minutes: i.minutes, unit: s.step.unit, questionType: i.questionType })),
   );
   const targets = requests.length
-    ? await resolveRoadTargets(ctx, requests, { today, module: profile.module, bands: { r: bands.r.band, l: bands.l.band, w: bands.w.band, s: bands.s.band } })
+    ? await resolveRoadTargets(ctx, requests, {
+        today,
+        module: profile.module,
+        bands: { r: bands.r.band, l: bands.l.band, w: bands.w.band, s: bands.s.band },
+      })
     : new Map();
   const past = segment.segment.unit < options.startUnit;
   return segment.steps.map((s) => {
     const locked = s.state === "locked";
     const items: RoadItem[] = s.keys.map((key) => {
       if (key === DIAGNOSTIC_KEY) {
-        return { id: key, kind: "diagnostic", skill: null, title: null, minutes: 10, questionType: null, done: options.done.has(key), href: locked ? null : withRoad("/ielts/diagnostic", key) };
+        return {
+          id: key,
+          kind: "diagnostic",
+          skill: null,
+          title: null,
+          minutes: 10,
+          questionType: null,
+          done: options.done.has(key),
+          href: locked ? null : withRoad("/ielts/diagnostic", key),
+        };
       }
       const def = s.step.items.find((i) => i.key === key)!;
       const done = past || options.done.has(key);
       if (def.kind === "milestone_check") {
         const m = s.step.milestone ?? s.step.retryOf!;
-        return { id: key, kind: def.kind, skill: null, title: null, minutes: def.minutes, questionType: null, done, href: locked ? null : milestoneHref(m) };
+        return {
+          id: key,
+          kind: def.kind,
+          skill: null,
+          title: null,
+          minutes: def.minutes,
+          questionType: null,
+          done,
+          href: locked ? null : milestoneHref(m),
+        };
       }
       const target = targets.get(key);
       return {
@@ -42,7 +76,15 @@ export async function stepViews(ctx: UserContext, loaded: Loaded, segment: Segme
         href: locked || !target ? null : withRoad(target.href, key),
       };
     });
-    return { ...stepRef(s.step), state: s.state, redo: s.redo, done: s.doneCount, total: s.total, minutes: minutesOf(s.step) + (s.keys.includes(DIAGNOSTIC_KEY) ? 10 : 0), items };
+    return {
+      ...stepRef(s.step),
+      state: s.state,
+      redo: s.redo,
+      done: s.doneCount,
+      total: s.total,
+      minutes: minutesOf(s.step) + (s.keys.includes(DIAGNOSTIC_KEY) ? 10 : 0),
+      items,
+    };
   });
 }
 

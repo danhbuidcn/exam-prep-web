@@ -12,7 +12,10 @@ export const SAMPLE_PROMPT_MIN_CHARS = 10;
 const TOOL_TIMEOUT_MS = 90_000;
 
 const text = z.string().trim();
-const notes = z.array(z.object({ quote: text, note: text })).max(5).catch([]);
+const notes = z
+  .array(z.object({ quote: text, note: text }))
+  .max(5)
+  .catch([]);
 export const sampleResultSchema = z.object({
   text: text.min(1),
   analysis: z.object({ structure: notes, vocab: notes, grammar: notes, cohesion: notes }),
@@ -34,9 +37,14 @@ Return only JSON: {"text": the whole essay (paragraphs separated by a blank line
 registerHandler(sampleWriting);
 
 export type GradePastedInput = { prompt: string; text: string };
-export type GradedPaste = Pick<WritingResult, "bands" | "criteria_comments" | "strengths" | "improvement" | "issues"> & { wordCount: number };
+export type GradedPaste = Pick<WritingResult, "bands" | "criteria_comments" | "strengths" | "improvement" | "issues"> & {
+  wordCount: number;
+};
 
-export async function gradePastedWriting(ctx: UserContext, input: GradePastedInput): Promise<AskResult<GradedPaste> | { status: "too_short"; wordCount: number }> {
+export async function gradePastedWriting(
+  ctx: UserContext,
+  input: GradePastedInput,
+): Promise<AskResult<GradedPaste> | { status: "too_short"; wordCount: number }> {
   const wordCount = countWords(input.text);
   if (wordCount < WRITING_FLOOR[2]) return { status: "too_short", wordCount };
   const sentences = splitSentences(input.text);
@@ -44,18 +52,44 @@ export async function gradePastedWriting(ctx: UserContext, input: GradePastedInp
   const asked = await askNow(
     gradeWriting,
     {
-      promptVersion: PROMPT_VERSION, task: 2, variant: "academic", type: "Essay", prompt: prompt || "(no question given: judge the task from the essay itself)",
-      visual: null, minWords: 250, wordCount, sentences, lang: await userLang(ctx),
+      promptVersion: PROMPT_VERSION,
+      task: 2,
+      variant: "academic",
+      type: "Essay",
+      prompt: prompt || "(no question given: judge the task from the essay itself)",
+      visual: null,
+      minWords: 250,
+      wordCount,
+      sentences,
+      lang: await userLang(ctx),
     },
     ctx.userId,
     { timeoutMs: TOOL_TIMEOUT_MS },
   );
   if (asked.status !== "done") return asked;
   const r = finalizeWriting(asked.result, { text: input.text, sentences, wordCount });
-  return { status: "done", result: { bands: r.bands, criteria_comments: r.criteria_comments, strengths: r.strengths, improvement: r.improvement, issues: r.issues, wordCount } };
+  return {
+    status: "done",
+    result: {
+      bands: r.bands,
+      criteria_comments: r.criteria_comments,
+      strengths: r.strengths,
+      improvement: r.improvement,
+      issues: r.issues,
+      wordCount,
+    },
+  };
 }
 
-export async function sampleWritingFor(ctx: UserContext, input: { prompt: string; band: SampleBand; idea: string }): Promise<AskResult<SampleResult>> {
-  const asked = await askNow(sampleWriting, { promptVersion: 1, prompt: input.prompt.trim(), band: input.band, idea: input.idea.trim(), lang: await userLang(ctx) }, ctx.userId, { timeoutMs: TOOL_TIMEOUT_MS });
+export async function sampleWritingFor(
+  ctx: UserContext,
+  input: { prompt: string; band: SampleBand; idea: string },
+): Promise<AskResult<SampleResult>> {
+  const asked = await askNow(
+    sampleWriting,
+    { promptVersion: 1, prompt: input.prompt.trim(), band: input.band, idea: input.idea.trim(), lang: await userLang(ctx) },
+    ctx.userId,
+    { timeoutMs: TOOL_TIMEOUT_MS },
+  );
   return asked.status === "done" ? { status: "done", result: { ...asked.result, wordCount: countWords(asked.result.text) } } : asked;
 }

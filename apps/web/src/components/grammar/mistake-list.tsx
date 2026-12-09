@@ -45,7 +45,9 @@ export function MistakeList({ page, locale }: { page: MistakePage; locale: Local
     <>
       <section className={cn(card, "flex flex-wrap items-center justify-between gap-3 border-primary/30 bg-primary/8 p-4 sm:px-5")}>
         <b>{fill(tr("grammar.stillWrong"), { n: page.totalAll })}</b>
-        <Link href="/ielts/grammar/mistakes/practice" className={cn(btnPrimary, "max-sm:w-full")}>{fill(tr("grammar.practiceAll"), { n: page.totalAll })}</Link>
+        <Link href="/ielts/grammar/mistakes/practice" className={cn(btnPrimary, "max-sm:w-full")}>
+          {fill(tr("grammar.practiceAll"), { n: page.totalAll })}
+        </Link>
       </section>
       <ListFrame
         locale={locale}
@@ -55,24 +57,38 @@ export function MistakeList({ page, locale }: { page: MistakePage; locale: Local
         state={{ q: page.q, filters: page.filters, page: 1, size: PAGE }}
         total={page.total}
         defaultSize={PAGE}
-        footer={<LoadMoreFooter shown={items.length} total={page.total} batch={PAGE} pending={more.pending} failed={more.failed} onMore={more.more} locale={locale} />}
+        footer={
+          <LoadMoreFooter
+            shown={items.length}
+            total={page.total}
+            batch={PAGE}
+            pending={more.pending}
+            failed={more.failed}
+            onMore={more.more}
+            locale={locale}
+          />
+        }
       >
         {groups.map(({ lessonId, first, list }) => {
-          const head = first.lessonKind === "set"
-            ? `${tr("grammar.sets")} › ${first.lessonEn}`
-            : `${first.topicEn ?? ""} › ${fill(tr("grammar.lessonN"), { n: first.lessonSlug })} · ${locale === "vi" ? first.lessonVi : first.lessonEn}`;
+          const head =
+            first.lessonKind === "set"
+              ? `${tr("grammar.sets")} › ${first.lessonEn}`
+              : `${first.topicEn ?? ""} › ${fill(tr("grammar.lessonN"), { n: first.lessonSlug })} · ${locale === "vi" ? first.lessonVi : first.lessonEn}`;
           return (
             <section key={lessonId} className="space-y-3 pt-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="min-w-0 font-semibold">{head}</h2>
-                <Link href={`${lessonHref(first.topicSlug, first.lessonSlug, first.lessonKind, lessonId)}/practice?mistakes=1`} className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}>
+                <Link
+                  href={`${lessonHref(first.topicSlug, first.lessonSlug, first.lessonKind, lessonId)}/practice?mistakes=1`}
+                  className={cn(btnOutline, "min-h-11 px-4 sm:min-h-10")}
+                >
                   {fill(tr("grammar.practiceSome"), { n: page.lessonCounts[lessonId] ?? list.length })}
                 </Link>
               </div>
               {list.map((m) => {
                 const e = m.exercise;
                 const right = e.alreadyCorrect ? ok : answerText(e, e.answers?.[0] ?? "", ok);
-                const why = explainLang === "en" ? e.explanationEn ?? e.explanationVi : e.explanationVi ?? e.explanationEn;
+                const why = explainLang === "en" ? (e.explanationEn ?? e.explanationVi) : (e.explanationVi ?? e.explanationEn);
                 return (
                   <article key={e.id} className={cn(card, "flex flex-col gap-1.5 p-4")}>
                     <span className="text-sm text-muted-foreground">

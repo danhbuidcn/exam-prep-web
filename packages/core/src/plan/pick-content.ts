@@ -5,7 +5,8 @@ export const RECENT_DAYS = 30;
 
 export function weakestType(stats: TypeStat[], candidateTypes: string[]): string | null {
   const enough = stats.filter((s) => s.questions >= MIN_TYPE_QUESTIONS);
-  if (enough.length) return [...enough].sort((a, b) => a.correct / a.questions - b.correct / b.questions || b.questions - a.questions)[0].type;
+  if (enough.length)
+    return [...enough].sort((a, b) => a.correct / a.questions - b.correct / b.questions || b.questions - a.questions)[0].type;
   const withErrors = stats.filter((s) => s.questions > s.correct);
   if (withErrors.length) return [...withErrors].sort((a, b) => b.questions - b.correct - (a.questions - a.correct))[0].type;
   const seen = new Set(stats.map((s) => s.type));

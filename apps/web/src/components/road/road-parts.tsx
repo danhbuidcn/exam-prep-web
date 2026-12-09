@@ -1,7 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { AudioLines, Award, BookOpen, Check, Flag, Flame, Headphones, Languages, Layers, Mic, PenLine, Repeat, Search, SpellCheck, Star, Target, Trophy, X, type LucideIcon } from "lucide-react";
+import {
+  AudioLines,
+  Award,
+  BookOpen,
+  Check,
+  Flag,
+  Flame,
+  Headphones,
+  Languages,
+  Layers,
+  Mic,
+  PenLine,
+  Repeat,
+  Search,
+  SpellCheck,
+  Star,
+  Target,
+  Trophy,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import type { RoadHeader, RoadItem, RoadMilestone, RoadStep, RoadUnit } from "@exam-prep/core";
 import { fill } from "@/lib/format";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -60,7 +80,8 @@ export function Ring({ total, done }: { total: number; done: number }) {
   const gap = total > 1 ? 7 : 0;
   const segment = circumference / total;
   const on: string[] = [];
-  for (let i = 0; i < done; i++) on.push((segment - gap).toFixed(2), i < done - 1 ? String(gap) : (circumference - done * segment + gap).toFixed(2));
+  for (let i = 0; i < done; i++)
+    on.push((segment - gap).toFixed(2), i < done - 1 ? String(gap) : (circumference - done * segment + gap).toFixed(2));
   return (
     <svg className="rn-ring" viewBox="0 0 100 100" aria-hidden>
       <circle className="rr-b" cx="50" cy="50" r="46" strokeDasharray={`${(segment - gap).toFixed(2)} ${gap}`} />
@@ -134,13 +155,24 @@ export function StepBody({
     ? fill(t(locale, "road.msCaption"), { m: step.milestone, b: ms!.band.toFixed(1), u: unit.index })
     : unit.retry
       ? fill(t(locale, "road.retryTag"), { m: unit.retry.m })
-      : fill(t(locale, step.type === "learn" ? "road.stepCaption" : "road.stepCaptionNo"), { u: unit.index, tier: tierName(locale, tier), topic: t(locale, `road.topic.${topic}`), n: step.no });
+      : fill(t(locale, step.type === "learn" ? "road.stepCaption" : "road.stepCaptionNo"), {
+          u: unit.index,
+          tier: tierName(locale, tier),
+          topic: t(locale, `road.topic.${topic}`),
+          n: step.no,
+        });
   const opens = ms ? (ms.m < milestones.length ? fill(t(locale, "road.msOpenNext"), { m: ms.m + 1 }) : t(locale, "road.msOpenEnd")) : null;
   return (
     <>
       <div className="rsh-h">
         <span className={cn("rsh-ic", step.type !== "learn" ? "k-a" : cn("uic", unit.retry ? "u-v" : TIER_CLASS[tier]))}>
-          {full ? <Check className="size-6" aria-hidden /> : step.type === "check" || step.type === "milestone" ? <Trophy className="size-6" aria-hidden /> : <Star className="size-6" aria-hidden />}
+          {full ? (
+            <Check className="size-6" aria-hidden />
+          ) : step.type === "check" || step.type === "milestone" ? (
+            <Trophy className="size-6" aria-hidden />
+          ) : (
+            <Star className="size-6" aria-hidden />
+          )}
         </span>
         <div className="rsh-tt">
           <small>{caption}</small>
@@ -166,7 +198,12 @@ export function StepBody({
             </>
           ) : (
             <>
-              <b>{step.done}/{step.total}</b> {opens ? `${t(locale, "road.itemsShort")} · ${opens}` : fill(t(locale, "road.itemsToOpen"), { next: next ? stepName(locale, next) : t(locale, "road.nextUnit") })}
+              <b>
+                {step.done}/{step.total}
+              </b>{" "}
+              {opens
+                ? `${t(locale, "road.itemsShort")} · ${opens}`
+                : fill(t(locale, "road.itemsToOpen"), { next: next ? stepName(locale, next) : t(locale, "road.nextUnit") })}
             </>
           )}
         </span>
@@ -189,7 +226,10 @@ export function StepBody({
           </li>
           <li>
             <Languages className="size-3.5" aria-hidden />
-            {fill(t(locale, "road.msCond.words"), { n: ms.words.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB"), x: header.words.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB") })}
+            {fill(t(locale, "road.msCond.words"), {
+              n: ms.words.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB"),
+              x: header.words.toLocaleString(locale === "vi" ? "vi-VN" : "en-GB"),
+            })}
           </li>
         </ul>
       )}
@@ -211,4 +251,3 @@ export function StepBody({
     </>
   );
 }
-

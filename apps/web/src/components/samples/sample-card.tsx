@@ -14,7 +14,14 @@ export function SampleTags({ sample, locale }: { sample: Sample; locale: Locale 
   const chip = "rounded-full px-2.5 py-0.5 text-xs font-medium";
   return (
     <span className="flex flex-wrap gap-2">
-      <span className={cn(chip, writing ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-sky-500/15 text-sky-800 dark:text-sky-300")}>{sampleTypeLabel(sample, locale)}</span>
+      <span
+        className={cn(
+          chip,
+          writing ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-sky-500/15 text-sky-800 dark:text-sky-300",
+        )}
+      >
+        {sampleTypeLabel(sample, locale)}
+      </span>
       <span className={cn(chip, "bg-primary/15 text-primary-text")}>{t(locale, "s6.samples.band9")}</span>
     </span>
   );
@@ -22,7 +29,10 @@ export function SampleTags({ sample, locale }: { sample: Sample; locale: Locale 
 
 export function SampleCard({ sample, locale }: { sample: Sample; locale: Locale }) {
   return (
-    <Link href={`/ielts/samples/${sample.slug}`} className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors hover:bg-muted">
+    <Link
+      href={`/ielts/samples/${sample.slug}`}
+      className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors hover:bg-muted"
+    >
       <SampleTags sample={sample} locale={locale} />
       <b className="text-base leading-snug">{sample.title}</b>
       <span className="text-sm text-muted-foreground">{sample.keywords.join(", ")}</span>

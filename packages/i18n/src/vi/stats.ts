@@ -34,7 +34,8 @@ export const statsVi = {
     production: "Vận dụng",
     cards: "{n} thẻ",
     mastery: "Thành thạo theo dạng đề",
-    masteryLead: "Mỗi lần một dạng đề, ở band ngay trên mức hiện tại. 2 bài chấm đạt band đó = thành thạo; mọi dạng thành thạo → lên 0.5 band, tới khi chạm mục tiêu.",
+    masteryLead:
+      "Mỗi lần một dạng đề, ở band ngay trên mức hiện tại. 2 bài chấm đạt band đó = thành thạo; mọi dạng thành thạo → lên 0.5 band, tới khi chạm mục tiêu.",
     masteryRound: "Vòng {n} · Band {a} → {b}",
     masteryReached: "Đã đạt mục tiêu",
     masteryNote: "Nói Part 1 & 3 đi kèm mỗi bài, không có bậc thang.",

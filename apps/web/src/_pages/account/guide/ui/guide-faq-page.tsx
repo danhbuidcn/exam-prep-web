@@ -11,7 +11,9 @@ export async function GuideFaqPage() {
       <PageTitle>{t(locale, "guideFaqTitle")}</PageTitle>
       {faqGroups(locale).map((group) => (
         <section key={group.id} aria-labelledby={`faq-${group.id}`} className="flex flex-col gap-3">
-          <h2 id={`faq-${group.id}`} className="text-lg font-semibold">{group.title}</h2>
+          <h2 id={`faq-${group.id}`} className="text-lg font-semibold">
+            {group.title}
+          </h2>
           <FaqItems items={group.items} />
         </section>
       ))}

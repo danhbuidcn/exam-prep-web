@@ -4,7 +4,13 @@ import { callApi, getProfile } from "@/lib/api";
 import { toLocale } from "@exam-prep/i18n";
 import { DictationRunner, type DictationLesson } from "@/components/dictation/runner";
 
-export async function DictationLessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ mode?: string; from?: string; node?: string }> }) {
+export async function DictationLessonPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ mode?: string; from?: string; node?: string }>;
+}) {
   const { id } = await params;
   const query = await searchParams;
   const mode = query.mode === "blanks" ? "blanks" : "full";
@@ -17,5 +23,14 @@ export async function DictationLessonPage({ params, searchParams }: { params: Pr
     getProfile(),
   ]);
   if (!lesson) notFound();
-  return <DictationRunner key={`${id}:${mode}`} lesson={lesson} attempt={lesson.attempt} mode={mode} locale={toLocale(profile.locale)} roadNode={roadNodeOf(query)} />;
+  return (
+    <DictationRunner
+      key={`${id}:${mode}`}
+      lesson={lesson}
+      attempt={lesson.attempt}
+      mode={mode}
+      locale={toLocale(profile.locale)}
+      roadNode={roadNodeOf(query)}
+    />
+  );
 }

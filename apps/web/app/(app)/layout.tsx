@@ -20,7 +20,13 @@ import { todayInTimezone } from "@exam-prep/shared";
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const [user, profile, progress, notes, today] = await Promise.all([requireUser(), getProfile(), getProgressSummary(), settle(getNotifications()), settle(callApi<TodayView>("GET", "/ielts/road/today"))]);
+  const [user, profile, progress, notes, today] = await Promise.all([
+    requireUser(),
+    getProfile(),
+    getProgressSummary(),
+    settle(getNotifications()),
+    settle(callApi<TodayView>("GET", "/ielts/road/today")),
+  ]);
   const notifications = notes?.items ?? [];
   if (!profile.onboarded_at) redirect("/onboarding");
   const program = toProgram(profile.program);
@@ -34,41 +40,41 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           __html: `try{localStorage.setItem("theme",${JSON.stringify(theme)});var d=${JSON.stringify(theme)}==="dark"||(${JSON.stringify(theme)}==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`,
         }}
       />
-    <TutorPanelProvider>
-    <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
-        <p className="flex items-center gap-2 px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">
-          Exam Prep <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold uppercase">{program}</span>
-        </p>
-        <Sidebar program={program} locale={locale} className="flex-1" />
-        <SidebarFooter
-          status={status}
-          name={profile.display_name}
-          email={user.email}
-          locale={locale}
-          program={program}
-          notifications={notifications}
-        />
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar status={status} program={program} locale={locale} />
-        <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24 lg:pb-8">
-          <SubHead program={program} locale={locale} />
-          <GroupTabs program={program} locale={locale} />
-          {children}
-        </main>
-        <TabBar program={program} locale={locale} notifications={notifications} />
-      </div>
-      <TutorPanel
-        locale={locale}
-        program={program}
-        userId={user.id}
-        name={profile.display_name}
-        targetBand={profile.target_overall === null ? null : Number(profile.target_overall).toFixed(1)}
-        daysLeft={tutorDaysUntil(profile.exam_date, todayInTimezone(profile.timezone))}
-      />
-    </div>
-    </TutorPanelProvider>
+      <TutorPanelProvider>
+        <div className="flex min-h-screen">
+          <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
+            <p className="flex items-center gap-2 px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">
+              Exam Prep <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold uppercase">{program}</span>
+            </p>
+            <Sidebar program={program} locale={locale} className="flex-1" />
+            <SidebarFooter
+              status={status}
+              name={profile.display_name}
+              email={user.email}
+              locale={locale}
+              program={program}
+              notifications={notifications}
+            />
+          </aside>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <TopBar status={status} program={program} locale={locale} />
+            <main className="w-full flex-1 p-4 pb-24 sm:p-8 sm:pb-24 lg:pb-8">
+              <SubHead program={program} locale={locale} />
+              <GroupTabs program={program} locale={locale} />
+              {children}
+            </main>
+            <TabBar program={program} locale={locale} notifications={notifications} />
+          </div>
+          <TutorPanel
+            locale={locale}
+            program={program}
+            userId={user.id}
+            name={profile.display_name}
+            targetBand={profile.target_overall === null ? null : Number(profile.target_overall).toFixed(1)}
+            daysLeft={tutorDaysUntil(profile.exam_date, todayInTimezone(profile.timezone))}
+          />
+        </div>
+      </TutorPanelProvider>
     </>
   );
 }

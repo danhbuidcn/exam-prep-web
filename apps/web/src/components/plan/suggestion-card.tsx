@@ -18,7 +18,13 @@ export function isSnoozed(id: string, now = Date.now()): boolean {
   }
 }
 
-export type Suggestion = { id: string; title: string; body: string; action: { label: string; href: string }; links?: { label: string; href: string }[] };
+export type Suggestion = {
+  id: string;
+  title: string;
+  body: string;
+  action: { label: string; href: string };
+  links?: { label: string; href: string }[];
+};
 
 export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestion[]; locale: Locale }) {
   const [shown, setShown] = useState<Suggestion | null>(suggestions[0] ?? null);
@@ -27,8 +33,7 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
   const later = () => {
     try {
       localStorage.setItem(keyOf(shown.id), String(Date.now()));
-    } catch {
-    }
+    } catch {}
     setShown(suggestions.find((s) => s.id !== shown.id && !isSnoozed(s.id)) ?? null);
   };
   return (
@@ -41,7 +46,12 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
           <h2 className="font-semibold">{shown.title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{shown.body}</p>
         </div>
-        <button type="button" onClick={later} aria-label={t(locale, "dash.later")} className="-m-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
+        <button
+          type="button"
+          onClick={later}
+          aria-label={t(locale, "dash.later")}
+          className="-m-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+        >
           <X className="size-4" aria-hidden />
         </button>
       </div>
@@ -57,10 +67,19 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
         </ul>
       )}
       <div className="flex flex-wrap gap-2">
-        <Link href={shown.action.href} className={cn("inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85")}>
+        <Link
+          href={shown.action.href}
+          className={cn(
+            "inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85",
+          )}
+        >
           {shown.action.label}
         </Link>
-        <button type="button" onClick={later} className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-muted">
+        <button
+          type="button"
+          onClick={later}
+          className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-muted"
+        >
           {t(locale, "dash.later")}
         </button>
       </div>

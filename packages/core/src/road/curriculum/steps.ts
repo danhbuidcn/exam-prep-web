@@ -6,46 +6,171 @@ export type TemplateKind = PlanKind | "practice" | "short";
 export type ItemTemplate = readonly [kind: TemplateKind, minutes: number];
 
 export const PRE: ItemTemplate[][] = [
-  [["vocab_review", 10], ["vocab_new", 10], ["grammar", 20], ["pronunciation", 15]],
-  [["vocab_review", 10], ["listening_graded", 20], ["dictation", 15], ["pronunciation", 15]],
-  [["vocab_new", 10], ["reading_graded", 25], ["grammar", 20], ["pronunciation", 15]],
+  [
+    ["vocab_review", 10],
+    ["vocab_new", 10],
+    ["grammar", 20],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_review", 10],
+    ["listening_graded", 20],
+    ["dictation", 15],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_new", 10],
+    ["reading_graded", 25],
+    ["grammar", 20],
+    ["pronunciation", 15],
+  ],
 ];
 export const FOUNDATION: ItemTemplate[][] = [
-  [["vocab_review", 10], ["vocab_new", 10], ["grammar", 20], ["pronunciation", 15]],
-  [["vocab_review", 10], ["listening_graded", 25], ["short", 25]],
-  [["vocab_new", 10], ["reading_graded", 30], ["dictation", 15], ["pronunciation", 15]],
-  [["vocab_review", 10], ["grammar", 20], ["listening_graded", 25], ["short", 25]],
-  [["vocab_new", 10], ["grammar", 20], ["dictation", 15], ["pronunciation", 15]],
-  [["vocab_review", 10], ["reading_graded", 30], ["short", 25]],
-  [["vocab_new", 10], ["grammar", 20], ["listening_graded", 25], ["pronunciation", 15]],
-  [["vocab_review", 10], ["reading_graded", 30], ["dictation", 15], ["short", 25]],
+  [
+    ["vocab_review", 10],
+    ["vocab_new", 10],
+    ["grammar", 20],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_review", 10],
+    ["listening_graded", 25],
+    ["short", 25],
+  ],
+  [
+    ["vocab_new", 10],
+    ["reading_graded", 30],
+    ["dictation", 15],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_review", 10],
+    ["grammar", 20],
+    ["listening_graded", 25],
+    ["short", 25],
+  ],
+  [
+    ["vocab_new", 10],
+    ["grammar", 20],
+    ["dictation", 15],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_review", 10],
+    ["reading_graded", 30],
+    ["short", 25],
+  ],
+  [
+    ["vocab_new", 10],
+    ["grammar", 20],
+    ["listening_graded", 25],
+    ["pronunciation", 15],
+  ],
+  [
+    ["vocab_review", 10],
+    ["reading_graded", 30],
+    ["dictation", 15],
+    ["short", 25],
+  ],
 ];
 export const FORMAT: ItemTemplate[][] = [
-  [["vocab_review", 15], ["question_type_lesson", 20], ["collocation", 10]],
-  [["vocab_review", 15], ["practice", 30], ["grammar", 20]],
-  [["collocation", 10], ["practice", 30], ["writing_t1", 30]],
-  [["vocab_review", 15], ["practice", 30], ["writing_t2", 40]],
-  [["collocation", 10], ["practice", 30], ["grammar", 20]],
-  [["vocab_review", 15], ["practice", 30], ["writing_t1", 30]],
-  [["collocation", 10], ["practice", 30], ["writing_t2", 40]],
-  [["vocab_review", 15], ["practice", 30], ["writing_t2", 40]],
+  [
+    ["vocab_review", 15],
+    ["question_type_lesson", 20],
+    ["collocation", 10],
+  ],
+  [
+    ["vocab_review", 15],
+    ["practice", 30],
+    ["grammar", 20],
+  ],
+  [
+    ["collocation", 10],
+    ["practice", 30],
+    ["writing_t1", 30],
+  ],
+  [
+    ["vocab_review", 15],
+    ["practice", 30],
+    ["writing_t2", 40],
+  ],
+  [
+    ["collocation", 10],
+    ["practice", 30],
+    ["grammar", 20],
+  ],
+  [
+    ["vocab_review", 15],
+    ["practice", 30],
+    ["writing_t1", 30],
+  ],
+  [
+    ["collocation", 10],
+    ["practice", 30],
+    ["writing_t2", 40],
+  ],
+  [
+    ["vocab_review", 15],
+    ["practice", 30],
+    ["writing_t2", 40],
+  ],
 ];
 export const PRECISION: ItemTemplate[][] = [
-  [["vocab_review", 10], ["reading", 40], ["writing_t2", 40]],
-  [["vocab_review", 10], ["listening", 30], ["speaking", 20]],
-  [["collocation", 10], ["writing_t1", 30], ["speaking", 20]],
+  [
+    ["vocab_review", 10],
+    ["reading", 40],
+    ["writing_t2", 40],
+  ],
+  [
+    ["vocab_review", 10],
+    ["listening", 30],
+    ["speaking", 20],
+  ],
+  [
+    ["collocation", 10],
+    ["writing_t1", 30],
+    ["speaking", 20],
+  ],
 ];
 export const REVIEW_STEP: Record<Tier, ItemTemplate[]> = {
-  pre: [["vocab_review", 15], ["grammar_check", 20], ["dictation", 15]],
-  foundation: [["vocab_review", 15], ["grammar_check", 20], ["dictation", 15]],
-  format: [["vocab_review", 15], ["practice", 20], ["grammar_check", 20]],
-  precision: [["vocab_review", 15], ["grammar_check", 20], ["dictation", 15]],
+  pre: [
+    ["vocab_review", 15],
+    ["grammar_check", 20],
+    ["dictation", 15],
+  ],
+  foundation: [
+    ["vocab_review", 15],
+    ["grammar_check", 20],
+    ["dictation", 15],
+  ],
+  format: [
+    ["vocab_review", 15],
+    ["practice", 20],
+    ["grammar_check", 20],
+  ],
+  precision: [
+    ["vocab_review", 15],
+    ["grammar_check", 20],
+    ["dictation", 15],
+  ],
 };
 export const CHECK_STEP: Record<Tier, ItemTemplate[]> = {
-  pre: [["vocab_review", 15], ["foundation_check", 45]],
-  foundation: [["vocab_review", 15], ["foundation_check", 45]],
-  format: [["vocab_review", 15], ["weekly_check", 60]],
-  precision: [["vocab_review", 15], ["weekly_check", 60]],
+  pre: [
+    ["vocab_review", 15],
+    ["foundation_check", 45],
+  ],
+  foundation: [
+    ["vocab_review", 15],
+    ["foundation_check", 45],
+  ],
+  format: [
+    ["vocab_review", 15],
+    ["weekly_check", 60],
+  ],
+  precision: [
+    ["vocab_review", 15],
+    ["weekly_check", 60],
+  ],
 };
 
 export function learnTemplate(tier: Tier, index: number): ItemTemplate[] {
@@ -130,7 +255,14 @@ export function buildItems(
   return templates.map(([, minutes], i) => {
     const kind = kinds[i];
     const typed = main && (kind === "reading" || kind === "listening") && kind === main.skill;
-    return { key: keyOf(i + 1), kind, planned: planned[i], skill: SKILL_OF_ROAD_KIND[kind] ?? null, minutes, questionType: typed ? main.slug : null };
+    return {
+      key: keyOf(i + 1),
+      kind,
+      planned: planned[i],
+      skill: SKILL_OF_ROAD_KIND[kind] ?? null,
+      minutes,
+      questionType: typed ? main.slug : null,
+    };
   });
 }
 
@@ -138,7 +270,16 @@ export function stepOf(unit: number, index: number): StepDef {
   const type: StepType = index === STEPS_PER_UNIT ? "check" : index === STEPS_PER_UNIT - 1 ? "review" : "learn";
   const tier = tierOfUnit(unit);
   const templates = type === "check" ? CHECK_STEP[tier] : type === "review" ? REVIEW_STEP[tier] : learnTemplate(tier, index);
-  return { unit, index, no: stepNo(unit, index), type, items: buildItems(unit, index, templates), segment: String(unit), retryOf: null, milestone: null };
+  return {
+    unit,
+    index,
+    no: stepNo(unit, index),
+    type,
+    items: buildItems(unit, index, templates),
+    segment: String(unit),
+    retryOf: null,
+    milestone: null,
+  };
 }
 
 export const unitCache = new Map<number, readonly StepDef[]>();

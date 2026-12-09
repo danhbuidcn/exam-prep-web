@@ -15,7 +15,11 @@ const cards = buildGrammarCards({ name: "Habits", focus: "Nói thói quen.", con
 
 describe("LessonCards", () => {
   it("walks intro → teach → mistake → tap question → recap → explain → done, locking Next until the tap", () => {
-    render(<LessonCards cards={cards} locale="vi"><p>Luyện bài này</p></LessonCards>);
+    render(
+      <LessonCards cards={cards} locale="vi">
+        <p>Luyện bài này</p>
+      </LessonCards>,
+    );
     const next = () => screen.getByRole("button", { name: /^(Bắt đầu|Tiếp|Hoàn thành)$/ });
     expect(screen.getByText(`Thẻ 1/${cards.length}`)).toBeTruthy();
     expect(screen.queryByText("Luyện bài này")).toBeNull();

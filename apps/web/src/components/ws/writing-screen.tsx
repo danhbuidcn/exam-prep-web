@@ -32,8 +32,7 @@ function readLocal(attemptId: string, task: number): { text: string; at: number 
 function writeLocal(attemptId: string, task: number, text: string) {
   try {
     localStorage.setItem(localKey(attemptId, task), JSON.stringify({ text, at: Date.now() }));
-  } catch {
-  }
+  } catch {}
 }
 const hm = (iso: string) => new Date(iso).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIMEZONE });
 
@@ -47,7 +46,11 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
   const [texts, setTexts] = useState<Record<number, string>>(() => Object.fromEntries(data.tasks.map((x) => [x.task, x.text])));
   const [elapsed, setElapsed] = useState(data.attempt.elapsedSeconds);
   const [save, setSave] = useState<Save>(() => {
-    const at = data.tasks.map((x) => x.savedAt).filter(Boolean).sort().pop();
+    const at = data.tasks
+      .map((x) => x.savedAt)
+      .filter(Boolean)
+      .sort()
+      .pop();
     return at ? { state: "saved", at: at as string } : { state: "idle" };
   });
   const [dialog, setDialog] = useState<null | "empty" | "exit">(null);
@@ -83,7 +86,11 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
       let at = "";
       for (const k of tasks) {
         const sent = textsRef.current[k] ?? "";
-        const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, { task: k, text: sent, elapsedSeconds: elapsedRef.current });
+        const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, {
+          task: k,
+          text: sent,
+          elapsedSeconds: elapsedRef.current,
+        });
         if ((textsRef.current[k] ?? "") === sent) dirty.current.delete(k);
         at = res.savedAt;
       }
@@ -111,8 +118,7 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
       for (const x of data.tasks) {
         try {
           localStorage.removeItem(localKey(attemptId, x.task));
-        } catch {
-        }
+        } catch {}
       }
       if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
       router.push(withRoadNode(`/ielts/feedback/writing/${attemptId}`, roadNode));
@@ -184,26 +190,51 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
 
   return (
     <div className="flex min-h-screen flex-col lg:h-screen">
-      <WsHeader exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), onClick: () => setDialog("exit"), wide: Boolean(roadNode) }} title={tr("s4.write")}>
+      <WsHeader
+        exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), onClick: () => setDialog("exit"), wide: Boolean(roadNode) }}
+        title={tr("s4.write")}
+      >
         {whole && (
           <HeaderTabs
             label="Task"
-            items={data.tasks.map((x) => ({ key: String(x.task), label: `Task ${x.task}`, active: x.task === task, onClick: () => setTask(x.task) }))}
+            items={data.tasks.map((x) => ({
+              key: String(x.task),
+              label: `Task ${x.task}`,
+              active: x.task === task,
+              onClick: () => setTask(x.task),
+            }))}
           />
         )}
-        <span role="timer" aria-label={tr("s4.timeLeft")} className={cn("inline-flex items-center gap-1.5 text-base font-semibold tabular-nums sm:text-lg", (low || over) && "text-warning")}>
+        <span
+          role="timer"
+          aria-label={tr("s4.timeLeft")}
+          className={cn(
+            "inline-flex items-center gap-1.5 text-base font-semibold tabular-nums sm:text-lg",
+            (low || over) && "text-warning",
+          )}
+        >
           <Clock className="size-4" aria-hidden />
           {over ? `−${clock(-remaining)}` : clock(remaining)}
         </span>
-        <Button size="form" className="h-11 rounded-full px-4 font-bold sm:px-5" disabled={submitting} onClick={submit}>{tr("s4.submit")}</Button>
+        <Button size="form" className="h-11 rounded-full px-4 font-bold sm:px-5" disabled={submitting} onClick={submit}>
+          {tr("s4.submit")}
+        </Button>
       </WsHeader>
 
       <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
-        <section aria-label={tr("s4.promptLabel")} className="overflow-y-auto border-b p-4 sm:p-6 lg:border-b-0" style={{ flexBasis: `${split}%` }}>
+        <section
+          aria-label={tr("s4.promptLabel")}
+          className="overflow-y-auto border-b p-4 sm:p-6 lg:border-b-0"
+          style={{ flexBasis: `${split}%` }}
+        >
           <h2 className="text-lg font-bold">Writing Task {task}</h2>
           <p className="mt-1 text-sm font-medium text-muted-foreground">{fill(tr("s4.minLine"), { n: p.minWords, m: p.minutes })}</p>
           <div className="mt-4 space-y-3 text-[15px] leading-relaxed">
-            {p.text.split("\n\n").map((para, i) => <p key={i} className="whitespace-pre-line">{para}</p>)}
+            {p.text.split("\n\n").map((para, i) => (
+              <p key={i} className="whitespace-pre-line">
+                {para}
+              </p>
+            ))}
           </div>
           {p.chart && <ChartView chart={p.chart} />}
           {p.imagePath && (
@@ -231,13 +262,27 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
             spellCheck={false}
             className="min-h-[50vh] flex-1 resize-none rounded-2xl border bg-card p-4 text-[15px] leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/40 lg:min-h-0"
           />
-          {over && !whole && <p role="status" className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">{tr("s4.timeOver")}</p>}
-          {shortAlert === task && <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{fill(tr("s4.tooShort"), { n: FLOOR[task] })}</p>}
+          {over && !whole && (
+            <p role="status" className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">
+              {tr("s4.timeOver")}
+            </p>
+          )}
+          {shortAlert === task && (
+            <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {fill(tr("s4.tooShort"), { n: FLOOR[task] })}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span className="font-semibold tabular-nums">{fill(tr("s4.wordsOf"), { n, m: p.minWords })}</span>
             {n < p.minWords && <span className="text-warning">{tr("s4.underMin")}</span>}
             <span aria-live="polite" className={cn("text-muted-foreground", save.state === "offline" && "text-destructive")}>
-              {save.state === "offline" ? tr("s4.offline") : save.state === "saving" ? tr("s4.saving") : save.at ? fill(tr("s4.savedAt"), { t: hm(save.at) }) : ""}
+              {save.state === "offline"
+                ? tr("s4.offline")
+                : save.state === "saving"
+                  ? tr("s4.saving")
+                  : save.at
+                    ? fill(tr("s4.savedAt"), { t: hm(save.at) })
+                    : ""}
             </span>
           </div>
         </section>

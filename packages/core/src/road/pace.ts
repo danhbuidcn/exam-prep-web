@@ -57,7 +57,13 @@ export function qualifyingDays(pace: RoadPace, finished: ReadonlyMap<number, str
   return out;
 }
 
-export function paceStatus(input: { pace: RoadPace; startDay: number; finished: ReadonlyMap<number, string>; first: string | null; today: string }): PaceStatus {
+export function paceStatus(input: {
+  pace: RoadPace;
+  startDay: number;
+  finished: ReadonlyMap<number, string>;
+  first: string | null;
+  today: string;
+}): PaceStatus {
   const { pace, startDay, finished, first, today } = input;
   const studyDay = first ? dayNumber(today) - dayNumber(first) + 1 : 0;
   const doneToday = [...finished.values()].filter((d) => d === today).length;
@@ -71,5 +77,15 @@ export function paceStatus(input: { pace: RoadPace; startDay: number; finished: 
   while (end < 1000 && paceCumulative(pace, end) < need) end++;
   const days = studyDay ? equal - (studyDay - (reached ? 0 : 1)) : 0;
   const finishOn = addDays(today, Math.max(0, end - equal - (reached ? 0 : 1)));
-  return { pace, studyDay, kind: days > 0 ? "ahead" : days < 0 ? "behind" : "on", days, minimum, target: paceTarget(pace, Math.max(1, studyDay)), doneToday, reached, finishOn };
+  return {
+    pace,
+    studyDay,
+    kind: days > 0 ? "ahead" : days < 0 ? "behind" : "on",
+    days,
+    minimum,
+    target: paceTarget(pace, Math.max(1, studyDay)),
+    doneToday,
+    reached,
+    finishOn,
+  };
 }

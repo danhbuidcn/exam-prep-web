@@ -14,7 +14,17 @@ export function DeleteAccount({ locale }: { locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   return (
     <>
-      <Button type="button" variant="dangerOutline" size="form" onClick={() => { setFailed(false); setOpen(true); }}>{tr("deleteAccount")}</Button>
+      <Button
+        type="button"
+        variant="dangerOutline"
+        size="form"
+        onClick={() => {
+          setFailed(false);
+          setOpen(true);
+        }}
+      >
+        {tr("deleteAccount")}
+      </Button>
       <ConfirmDialog
         open={open}
         onOpenChange={setOpen}
@@ -27,7 +37,13 @@ export function DeleteAccount({ locale }: { locale: Locale }) {
         danger
         pending={pending}
         error={failed ? tr("deleteFailed") : undefined}
-        onConfirm={() => start(async () => { clearContentCache(); const res = await deleteAccountAction(); if (res?.failed) setFailed(true); })}
+        onConfirm={() =>
+          start(async () => {
+            clearContentCache();
+            const res = await deleteAccountAction();
+            if (res?.failed) setFailed(true);
+          })
+        }
       />
     </>
   );

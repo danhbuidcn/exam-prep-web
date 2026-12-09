@@ -17,7 +17,10 @@ export async function SkillTestPage({
   const query = await searchParams;
   if (skill !== "listening" && skill !== "reading") notFound();
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const parts = (query.parts ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 4);
+  const parts = (query.parts ?? "")
+    .split(",")
+    .map(Number)
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 4);
 
   const [attempt, profile] = await Promise.all([
     startIeltsAttempt({

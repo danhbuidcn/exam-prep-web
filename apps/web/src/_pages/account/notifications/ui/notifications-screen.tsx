@@ -29,13 +29,22 @@ function PermissionCard({ locale }: { locale: Locale }) {
   const [enabled, setEnabled] = useState(false);
   if (perm === "denied") {
     return (
-      <p className="flex items-start gap-2 rounded-2xl border border-warning/40 bg-warning/10 p-3 text-sm" role="status" data-testid="perm-blocked">
+      <p
+        className="flex items-start gap-2 rounded-2xl border border-warning/40 bg-warning/10 p-3 text-sm"
+        role="status"
+        data-testid="perm-blocked"
+      >
         <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
         {t(locale, "notif.permBlocked")}
       </p>
     );
   }
-  if (perm !== "default") return enabled ? <p className="text-sm font-medium text-success" role="status">{t(locale, "notif.enabled")}</p> : null;
+  if (perm !== "default")
+    return enabled ? (
+      <p className="text-sm font-medium text-success" role="status">
+        {t(locale, "notif.enabled")}
+      </p>
+    ) : null;
   const allow = async () => {
     const result = await Notification.requestPermission();
     setAsking(false);
@@ -87,13 +96,18 @@ export function NotificationsScreen({ items, locale }: { items: NotificationItem
   }, [list, q, onlyUnread, isUnread, locale]);
   useEffect(() => setShown(PAGE), [q, onlyUnread]);
   const visible = matches.slice(0, shown);
-  const filters: ListFilterDef[] = [{ key: "unread", label: t(locale, "list.f.unread"), options: [{ value: "1", label: t(locale, "list.unreadOnly") }] }];
+  const filters: ListFilterDef[] = [
+    { key: "unread", label: t(locale, "list.f.unread"), options: [{ value: "1", label: t(locale, "list.unreadOnly") }] },
+  ];
   return (
     <div className="mx-auto w-full max-w-[816px] space-y-4">
       <div className="flex items-center justify-between gap-3">
         <h1 className="hidden text-2xl font-semibold lg:block">{t(locale, "notif.title")}</h1>
         {items && (
-          <span className={cn(chip, unread ? "bg-primary/10 text-primary-text" : "bg-muted text-muted-foreground")} data-testid="unread-chip">
+          <span
+            className={cn(chip, unread ? "bg-primary/10 text-primary-text" : "bg-muted text-muted-foreground")}
+            data-testid="unread-chip"
+          >
             {unread ? fill(t(locale, "notif.unread"), { n: unread }) : t(locale, "notif.allRead")}
           </span>
         )}
@@ -132,7 +146,17 @@ export function NotificationsScreen({ items, locale }: { items: NotificationItem
           total={matches.length}
           defaultSize={PAGE}
           paging={false}
-          footer={<LoadMoreFooter shown={visible.length} total={matches.length} batch={PAGE} pending={false} failed={false} onMore={() => setShown(shown + PAGE)} locale={locale} />}
+          footer={
+            <LoadMoreFooter
+              shown={visible.length}
+              total={matches.length}
+              batch={PAGE}
+              pending={false}
+              failed={false}
+              onMore={() => setShown(shown + PAGE)}
+              locale={locale}
+            />
+          }
         >
           {([0, 1, 2] as const).map((group) => {
             const rows = visible.filter((i) => i.group === group);

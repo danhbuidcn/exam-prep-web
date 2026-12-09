@@ -15,22 +15,39 @@ export async function startSpeaking(ctx: UserContext, input: { testId: string; p
   const parts = [...new Set(input.parts)].filter((p) => p >= 1 && p <= 3).sort();
   if (!parts.length) throw new AppError("pick_at_least_one_part");
   const open = check<{ id: string; parts: number[] }[]>(
-    await ctx.db.from("speaking_attempts").select("id, parts").eq("kind", "test").eq("test_ref", test.id).eq("status", "recording").order("created_at", { ascending: false }).limit(1),
+    await ctx.db
+      .from("speaking_attempts")
+      .select("id, parts")
+      .eq("kind", "test")
+      .eq("test_ref", test.id)
+      .eq("status", "recording")
+      .order("created_at", { ascending: false })
+      .limit(1),
   )[0];
   if (open && open.parts.join() === parts.join()) return { attemptId: open.id };
-  const row = check<{ id: string }>(await ctx.db.from("speaking_attempts").insert({ user_id: ctx.userId, kind: "test", test_ref: test.id, parts }).select("id").single());
+  const row = check<{ id: string }>(
+    await ctx.db.from("speaking_attempts").insert({ user_id: ctx.userId, kind: "test", test_ref: test.id, parts }).select("id").single(),
+  );
   return { attemptId: row.id };
 }
 
 export function publicAnswer(a: AnswerRow) {
-  return { index: a.answer_index, part: a.part, status: a.status, durationMs: a.duration_ms, transcript: a.transcript, metrics: a.metrics, hasAudio: Boolean(a.audio_path) };
+  return {
+    index: a.answer_index,
+    part: a.part,
+    status: a.status,
+    durationMs: a.duration_ms,
+    transcript: a.transcript,
+    metrics: a.metrics,
+    hasAudio: Boolean(a.audio_path),
+  };
 }
 
 export async function speakingForTaking(ctx: UserContext, attemptId: string) {
   const { attempt, answers } = await readAttempt(ctx, attemptId);
   const prompts = await promptsOf(attempt);
   const questions = flattenQuestions(prompts, attempt.parts);
-  const name = attempt.kind === "test" ? (await speakingTest(attempt.test_ref!)).name : attempt.topic ?? "Impromptu";
+  const name = attempt.kind === "test" ? (await speakingTest(attempt.test_ref!)).name : (attempt.topic ?? "Impromptu");
   return {
     attempt: { id: attempt.id, kind: attempt.kind, testId: attempt.test_ref, name, parts: attempt.parts, status: attempt.status },
     questions,
@@ -40,7 +57,11 @@ export async function speakingForTaking(ctx: UserContext, attemptId: string) {
   };
 }
 
-export async function transcribeAnswer(row: { part: number; answer_index: number; duration_ms: number | null; audio_path: string | null }, audio?: Uint8Array, mimeType = "audio/webm") {
+export async function transcribeAnswer(
+  row: { part: number; answer_index: number; duration_ms: number | null; audio_path: string | null },
+  audio?: Uint8Array,
+  mimeType = "audio/webm",
+) {
   const transcriber = getTranscriber();
   if (!transcriber) return { status: "waiting_whisper" as const };
   let bytes = audio;
@@ -50,7 +71,12 @@ export async function transcribeAnswer(row: { part: number; answer_index: number
     bytes = new Uint8Array(await data.arrayBuffer());
   }
   try {
-    const { text, words } = await transcriber.transcribe(bytes ?? new Uint8Array(), { mimeType, durationMs: row.duration_ms ?? 0, part: row.part, index: row.answer_index });
+    const { text, words } = await transcriber.transcribe(bytes ?? new Uint8Array(), {
+      mimeType,
+      durationMs: row.duration_ms ?? 0,
+      part: row.part,
+      index: row.answer_index,
+    });
     const metrics = speechMetrics(words);
     const status: AnswerStatus = countWords(text) < SPEAKING_MIN_WORDS ? "too_short" : "transcribed";
     return { status, transcript: text, words, metrics };
@@ -72,13 +98,28 @@ export async function saveAnswer(
   let audioPath: string | null = null;
   if (input.audio && input.audio.byteLength && !input.silent) {
     audioPath = `${ctx.userId}/${attemptId}/${input.index}.webm`;
-    const { error } = await db().storage.from(AUDIO_BUCKET).upload(audioPath, input.audio, { contentType: input.mimeType || "audio/webm", upsert: true });
+    const { error } = await db()
+      .storage.from(AUDIO_BUCKET)
+      .upload(audioPath, input.audio, { contentType: input.mimeType || "audio/webm", upsert: true });
     if (error) throw new Error(`upload: ${error.message}`);
   }
-  const base = { user_id: ctx.userId, attempt_id: attemptId, prompt_ref: q.promptRef, part: q.part, answer_index: q.index, question: q.text, audio_path: audioPath, duration_ms: input.durationMs };
+  const base = {
+    user_id: ctx.userId,
+    attempt_id: attemptId,
+    prompt_ref: q.promptRef,
+    part: q.part,
+    answer_index: q.index,
+    question: q.text,
+    audio_path: audioPath,
+    duration_ms: input.durationMs,
+  };
   const processed = input.silent
     ? { status: "silent" as const }
-    : await transcribeAnswer({ part: q.part, answer_index: q.index, duration_ms: input.durationMs, audio_path: audioPath }, input.audio ?? undefined, input.mimeType);
+    : await transcribeAnswer(
+        { part: q.part, answer_index: q.index, duration_ms: input.durationMs, audio_path: audioPath },
+        input.audio ?? undefined,
+        input.mimeType,
+      );
   const row = { ...base, transcript: null, words: null, metrics: null, ...processed };
   check(await ctx.db.from("speaking_submissions").upsert(row as never, { onConflict: "attempt_id,answer_index" }));
   return { index: q.index, status: row.status, transcript: row.transcript, metrics: row.metrics };
@@ -89,7 +130,20 @@ export async function skipAnswer(ctx: UserContext, attemptId: string, index: num
   if (attempt.status !== "recording") throw new AppError("attempt_already_finished");
   const q = flattenQuestions(await promptsOf(attempt), attempt.parts).find((x) => x.index === index);
   if (!q) throw new AppError("question_not_found");
-  check(await ctx.db.from("speaking_submissions").upsert({ user_id: ctx.userId, attempt_id: attemptId, prompt_ref: q.promptRef, part: q.part, answer_index: index, question: q.text, status: "skipped" } as never, { onConflict: "attempt_id,answer_index" }));
+  check(
+    await ctx.db.from("speaking_submissions").upsert(
+      {
+        user_id: ctx.userId,
+        attempt_id: attemptId,
+        prompt_ref: q.promptRef,
+        part: q.part,
+        answer_index: index,
+        question: q.text,
+        status: "skipped",
+      } as never,
+      { onConflict: "attempt_id,answer_index" },
+    ),
+  );
   return { index, status: "skipped" as const };
 }
 
@@ -102,8 +156,16 @@ export async function enqueueIfReady(ctx: UserContext, attempt: AttemptRow, answ
     promptVersion: PROMPT_VERSION,
     parts: attempt.parts,
     answers: graded.map((a) => ({
-      index: a.answer_index, part: a.part, question: a.question ?? "", transcript: a.transcript ?? "",
-      metrics: { wpm: a.metrics?.wpm ?? 0, pauses: a.metrics?.pauses ?? 0, fillers: Object.values(a.metrics?.fillers ?? {}).reduce((x, y) => x + y, 0), confidence: a.metrics?.confidence ?? null },
+      index: a.answer_index,
+      part: a.part,
+      question: a.question ?? "",
+      transcript: a.transcript ?? "",
+      metrics: {
+        wpm: a.metrics?.wpm ?? 0,
+        pauses: a.metrics?.pauses ?? 0,
+        fillers: Object.values(a.metrics?.fillers ?? {}).reduce((x, y) => x + y, 0),
+        confidence: a.metrics?.confidence ?? null,
+      },
     })),
     lang: await userLang(ctx),
   };

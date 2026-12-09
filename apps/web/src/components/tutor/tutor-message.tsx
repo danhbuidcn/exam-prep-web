@@ -1,7 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronRight, ClipboardList, FileCheck, GraduationCap, Headphones, Languages, Library, Mic, Route, SpellCheck, Trash2, Volume2, Wrench, X } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  ClipboardList,
+  FileCheck,
+  GraduationCap,
+  Headphones,
+  Languages,
+  Library,
+  Mic,
+  Route,
+  SpellCheck,
+  Trash2,
+  Volume2,
+  Wrench,
+  X,
+} from "lucide-react";
 import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
 import { t, type Locale } from "@exam-prep/i18n";
 import { parseMarkdown, type Inline } from "@/lib/markdown";
@@ -25,7 +41,17 @@ function InlineText({ parts }: { parts: Inline[] }) {
   return (
     <>
       {parts.map((p, i) =>
-        p.kind === "bold" ? <strong key={i}>{p.text}</strong> : p.kind === "italic" ? <em key={i}>{p.text}</em> : p.kind === "code" ? <code key={i} className="rounded bg-muted px-1 py-0.5 text-[0.9em]">{p.text}</code> : p.text,
+        p.kind === "bold" ? (
+          <strong key={i}>{p.text}</strong>
+        ) : p.kind === "italic" ? (
+          <em key={i}>{p.text}</em>
+        ) : p.kind === "code" ? (
+          <code key={i} className="rounded bg-muted px-1 py-0.5 text-[0.9em]">
+            {p.text}
+          </code>
+        ) : (
+          p.text
+        ),
       )}
     </>
   );
@@ -36,22 +62,41 @@ function Rich({ text }: { text: string }) {
     <div className="space-y-2">
       {parseMarkdown(text).map((b, i) =>
         b.kind === "ul" ? (
-          <ul key={i} className="list-disc space-y-1 pl-5">{b.items.map((it, k) => <li key={k}><InlineText parts={it} /></li>)}</ul>
+          <ul key={i} className="list-disc space-y-1 pl-5">
+            {b.items.map((it, k) => (
+              <li key={k}>
+                <InlineText parts={it} />
+              </li>
+            ))}
+          </ul>
         ) : b.kind === "ol" ? (
-          <ol key={i} className="list-decimal space-y-1 pl-5">{b.items.map((it, k) => <li key={k}><InlineText parts={it} /></li>)}</ol>
+          <ol key={i} className="list-decimal space-y-1 pl-5">
+            {b.items.map((it, k) => (
+              <li key={k}>
+                <InlineText parts={it} />
+              </li>
+            ))}
+          </ol>
         ) : b.kind === "quote" ? (
-          <blockquote key={i} className="whitespace-pre-line border-l-4 border-primary/40 pl-3 text-muted-foreground"><InlineText parts={b.inline} /></blockquote>
+          <blockquote key={i} className="whitespace-pre-line border-l-4 border-primary/40 pl-3 text-muted-foreground">
+            <InlineText parts={b.inline} />
+          </blockquote>
         ) : b.kind === "heading" ? (
-          <p key={i} className="font-bold"><InlineText parts={b.inline} /></p>
+          <p key={i} className="font-bold">
+            <InlineText parts={b.inline} />
+          </p>
         ) : (
-          <p key={i} className="whitespace-pre-line"><InlineText parts={b.inline} /></p>
+          <p key={i} className="whitespace-pre-line">
+            <InlineText parts={b.inline} />
+          </p>
         ),
       )}
     </div>
   );
 }
 
-const iconBtn = "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:size-11";
+const iconBtn =
+  "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:size-11";
 
 export function speakText(text: string, locale: Locale) {
   try {
@@ -59,14 +104,15 @@ export function speakText(text: string, locale: Locale) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = locale === "vi" ? "vi-VN" : "en-US";
     window.speechSynthesis.speak(u);
-  } catch {
-  }
+  } catch {}
 }
 
 export function UserBubble({ message }: { message: ChatMessage }) {
   return (
     <div className="flex justify-end">
-      <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-[4px] bg-primary/15 px-3.5 py-2.5 text-base leading-relaxed sm:max-w-[620px]">{message.text}</div>
+      <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-[4px] bg-primary/15 px-3.5 py-2.5 text-base leading-relaxed sm:max-w-[620px]">
+        {message.text}
+      </div>
     </div>
   );
 }
@@ -98,10 +144,22 @@ export function ModelBubble({
       {!message.stopped && (
         <>
           <div className="flex items-center gap-0.5">
-            <button type="button" className={cn(iconBtn, message.feedback === "up" && "text-primary-text")} aria-pressed={message.feedback === "up"} aria-label={t(locale, "s6.tutor.helpful")} onClick={() => onRate("up")}>
+            <button
+              type="button"
+              className={cn(iconBtn, message.feedback === "up" && "text-primary-text")}
+              aria-pressed={message.feedback === "up"}
+              aria-label={t(locale, "s6.tutor.helpful")}
+              onClick={() => onRate("up")}
+            >
               <Check className="size-4" />
             </button>
-            <button type="button" className={cn(iconBtn, message.feedback === "down" && "text-destructive")} aria-pressed={message.feedback === "down"} aria-label={t(locale, "s6.tutor.notHelpful")} onClick={() => onRate("down")}>
+            <button
+              type="button"
+              className={cn(iconBtn, message.feedback === "down" && "text-destructive")}
+              aria-pressed={message.feedback === "down"}
+              aria-label={t(locale, "s6.tutor.notHelpful")}
+              onClick={() => onRate("down")}
+            >
               <X className="size-4" />
             </button>
             <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.readAloud")} onClick={() => speakText(text, locale)}>
@@ -117,7 +175,11 @@ export function ModelBubble({
                 const page = code.split("?")[0];
                 const Icon = ACTION_ICONS[page] ?? ChevronRight;
                 return (
-                  <Link key={code} href={`/${program}/${code}`} className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:bg-muted">
+                  <Link
+                    key={code}
+                    href={`/${program}/${code}`}
+                    className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:bg-muted"
+                  >
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary-text">
                       <Icon className="size-[18px]" aria-hidden />
                     </span>
@@ -136,7 +198,9 @@ export function ModelBubble({
               <small className="text-muted-foreground">{t(locale, "s6.tutor.next")}</small>
               <div className="flex flex-wrap gap-2">
                 {suggest.map((s) => (
-                  <Chip key={s} onClick={() => onPick(s)}>{s}</Chip>
+                  <Chip key={s} onClick={() => onPick(s)}>
+                    {s}
+                  </Chip>
                 ))}
               </div>
             </div>
@@ -149,7 +213,11 @@ export function ModelBubble({
 
 export function Chip({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="min-h-9 rounded-full border bg-card px-3.5 py-1.5 text-left text-sm transition-colors hover:bg-muted max-md:min-h-11">
+    <button
+      type="button"
+      onClick={onClick}
+      className="min-h-9 rounded-full border bg-card px-3.5 py-1.5 text-left text-sm transition-colors hover:bg-muted max-md:min-h-11"
+    >
       {children}
     </button>
   );

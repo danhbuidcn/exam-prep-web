@@ -29,8 +29,14 @@ export async function updateSrsSettings(ctx: UserContext, s: SrsSettings): Promi
   return s;
 }
 
-export function exerciseFor(direction: SrsDirection, enabled: Exercise[], opts: { random?: boolean; canSentence?: boolean } = {}): Exercise | null {
-  const allowed = (direction === "recognition" ? ["choice", "flip"] : ["typing", "choice", "flip", ...(opts.canSentence ? ["sentence"] : [])]) as Exercise[];
+export function exerciseFor(
+  direction: SrsDirection,
+  enabled: Exercise[],
+  opts: { random?: boolean; canSentence?: boolean } = {},
+): Exercise | null {
+  const allowed = (
+    direction === "recognition" ? ["choice", "flip"] : ["typing", "choice", "flip", ...(opts.canSentence ? ["sentence"] : [])]
+  ) as Exercise[];
   const usable = allowed.filter((e) => enabled.includes(e));
   if (!usable.length) return null;
   return opts.random ? usable[Math.floor(Math.random() * usable.length)] : usable[0];

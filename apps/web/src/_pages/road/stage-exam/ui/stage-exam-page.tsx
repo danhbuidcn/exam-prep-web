@@ -16,7 +16,18 @@ export async function StageExamPage({ searchParams }: { searchParams: Promise<{ 
     <ExamRunner
       locale={toLocale(profile.locale)}
       allowed={allowed}
-      unit={allowed ? { no: picked.unit, topic: toLocale(profile.locale) === "vi" ? picked.topicVi : picked.topic, lastDay: picked.lastDay, nextUnit: map.units[picked.unit]?.unit ?? null, questions: map.exam.questions, minutes: map.exam.minutes } : null}
+      unit={
+        allowed
+          ? {
+              no: picked.unit,
+              topic: toLocale(profile.locale) === "vi" ? picked.topicVi : picked.topic,
+              lastDay: picked.lastDay,
+              nextUnit: map.units[picked.unit]?.unit ?? null,
+              questions: map.exam.questions,
+              minutes: map.exam.minutes,
+            }
+          : null
+      }
     />
   );
 }

@@ -3,7 +3,13 @@ import { describe, expect, it, vi } from "vitest";
 
 let path = "/ielts/dashboard";
 vi.mock("next/navigation", () => ({ usePathname: () => path }));
-vi.mock("next/link", () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
 vi.mock("@/features/auth", () => ({ signOut: vi.fn() }));
 
 import { readCache, writeCache } from "@/lib/content-cache";
@@ -11,7 +17,16 @@ import { fireEvent } from "@testing-library/react";
 import { AccountMenuLinks, SidebarFooter } from "./sidebar-footer";
 
 const status = { streak: 1, tasks: { done: 0, total: 3 }, roadShare: 0, target: "7.0" };
-const unreadNote = { key: "srs_due:2026-11-23", kind: "srs_due" as const, params: { n: 4 }, day: "2026-11-23", group: 0 as const, unread: true, stored: false, href: "/ielts/vocab/review" };
+const unreadNote = {
+  key: "srs_due:2026-11-23",
+  kind: "srs_due" as const,
+  params: { n: 4 },
+  day: "2026-11-23",
+  group: 0 as const,
+  unread: true,
+  stored: false,
+  href: "/ielts/vocab/review",
+};
 const renderFooter = (notifications: (typeof unreadNote)[] = []) =>
   render(<SidebarFooter status={status} name="An" email="an@example.com" locale="vi" program="ielts" notifications={notifications} />);
 
@@ -38,7 +53,12 @@ describe("SidebarFooter", () => {
 
 describe("SidebarFooter active state", () => {
   it("marks the account block on Me pages, not on the AI tutor or elsewhere", () => {
-    for (const [p, active] of [["/ielts/me", true], ["/settings", true], ["/ielts/tutor", false], ["/ielts/practice", false]] as const) {
+    for (const [p, active] of [
+      ["/ielts/me", true],
+      ["/settings", true],
+      ["/ielts/tutor", false],
+      ["/ielts/practice", false],
+    ] as const) {
       path = p;
       const { unmount } = renderFooter();
       const me = screen.getByRole("link", { name: "Tôi" });
@@ -54,7 +74,12 @@ describe("SidebarFooter tutor row", () => {
     const { TutorPanelProvider, useTutorPanel } = await import("@/components/tutor/tutor-panel");
     const Probe = () => <i data-testid="open">{String(useTutorPanel().open)}</i>;
     path = "/ielts/practice";
-    const { unmount } = render(<TutorPanelProvider><SidebarFooter status={status} name="An" email="an@example.com" locale="vi" program="ielts" /><Probe /></TutorPanelProvider>);
+    const { unmount } = render(
+      <TutorPanelProvider>
+        <SidebarFooter status={status} name="An" email="an@example.com" locale="vi" program="ielts" />
+        <Probe />
+      </TutorPanelProvider>,
+    );
     fireEvent.click(screen.getByRole("button", { name: /Gia sư AI/ }));
     expect(screen.getByTestId("open").textContent).toBe("true");
     expect(screen.getByRole("button", { name: /Gia sư AI/ })).toHaveAttribute("aria-pressed", "true");

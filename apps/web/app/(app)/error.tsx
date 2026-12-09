@@ -10,7 +10,11 @@ export default function AppError({ reset }: { error: Error & { digest?: string }
         tone="warn"
         title={t("vi", "state.errorTitle")}
         body={t("vi", "state.errorBody")}
-        action={<button type="button" onClick={reset} className={stateBtn.outline}>{t("vi", "state.retry")}</button>}
+        action={
+          <button type="button" onClick={reset} className={stateBtn.outline}>
+            {t("vi", "state.retry")}
+          </button>
+        }
       />
     </div>
   );

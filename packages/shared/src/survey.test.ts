@@ -52,7 +52,8 @@ describe("survey (F7)", () => {
     expect(firstError({ minutes_per_day: 15 })).toBeNull();
   });
   it.each(["07:59", "22:01", "8:00", "abc", "", "20:0"])("rejects reminder %s", (t) =>
-    expect(firstError({ reminder_time: t })).toBe("errReminderRange"));
+    expect(firstError({ reminder_time: t })).toBe("errReminderRange"),
+  );
   it.each(["08:00", "22:00", "20:30"])("accepts reminder %s", (t) => expect(firstError({ reminder_time: t })).toBeNull());
 });
 

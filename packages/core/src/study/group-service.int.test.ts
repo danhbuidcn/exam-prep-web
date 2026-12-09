@@ -2,7 +2,16 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { contentDb, hasContentDb } from "../platform/database/content-client";
 import { createTestUser, hasSupabase, type TestUser } from "../test/users";
 import type { UserContext } from "../platform/user-context";
-import { checkGroupSentence, completeGroup, getGroup, getRoot, getWordPage, listGroups, nextGroupSlug, vocabOverview } from "./group-service";
+import {
+  checkGroupSentence,
+  completeGroup,
+  getGroup,
+  getRoot,
+  getWordPage,
+  listGroups,
+  nextGroupSlug,
+  vocabOverview,
+} from "./group-service";
 import { startSession } from "./srs-service";
 import { listMyWords } from "./vocab-service";
 
@@ -73,7 +82,10 @@ describe.skipIf(!ready)("F9 word groups (local Supabase)", () => {
   it("review sessions use the entry example as context for group words", async () => {
     const { data: cards } = await ca.db.from("srs_cards").select("id").limit(1);
     expect(cards).toHaveLength(1);
-    await ca.db.from("srs_cards").update({ due: new Date(Date.now() - 1000).toISOString() }).eq("user_id", ca.userId);
+    await ca.db
+      .from("srs_cards")
+      .update({ due: new Date(Date.now() - 1000).toISOString() })
+      .eq("user_id", ca.userId);
     const session = await startSession(ca, { kind: "review" });
     const withEntry = session.steps.filter((s) => s.word.hasEntry);
     expect(withEntry.length).toBeGreaterThan(0);

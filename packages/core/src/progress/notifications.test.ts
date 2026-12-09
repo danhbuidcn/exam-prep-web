@@ -41,7 +41,17 @@ describe("buildNotifications", () => {
         { kind: "grammar_correct", amount: 10, created_at: "2026-11-22T16:30:00Z" },
         { kind: "reading_drill", amount: 15, created_at: "2026-11-19T03:00:00Z" },
       ],
-      stored: [{ id: "n1", kind: "badge", title: "New badge", body: "3-day streak", link: null, read_at: null, created_at: "2026-11-23T03:00:00Z" }],
+      stored: [
+        {
+          id: "n1",
+          kind: "badge",
+          title: "New badge",
+          body: "3-day streak",
+          link: null,
+          read_at: null,
+          created_at: "2026-11-23T03:00:00Z",
+        },
+      ],
     });
     expect(items.map((i) => [i.kind, i.group, i.unread])).toEqual([
       ["badge", 0, true],
@@ -56,7 +66,17 @@ describe("buildNotifications", () => {
   it("a stored note already read stays read", () => {
     const { items } = buildNotifications({
       ...base,
-      stored: [{ id: "n2", kind: "badge", title: "t", body: "b", link: "/ielts/stats", read_at: "2026-11-23T05:00:00Z", created_at: "2026-11-21T03:00:00Z" }],
+      stored: [
+        {
+          id: "n2",
+          kind: "badge",
+          title: "t",
+          body: "b",
+          link: "/ielts/stats",
+          read_at: "2026-11-23T05:00:00Z",
+          created_at: "2026-11-21T03:00:00Z",
+        },
+      ],
     });
     expect(items[0]).toMatchObject({ unread: false, group: 2, href: "/ielts/stats" });
   });
