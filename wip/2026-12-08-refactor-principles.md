@@ -1,4 +1,5 @@
 ## Handoff
+- 2026-12-09 (khuya): P1–P3 xong + deploy PROD (381ff7df). `src/` chỉ còn `_app`, `_pages`, `features`, `entities`, `shared`; `components/`, `lib/` đã xoá. Máy kiểm mới: `missing-assets`, `server-code-in-shared-layers` (không cho baseline). Next `optimizePackageImports` tự lấy mọi slice (đo: trung vị JS tải lần đầu 200 kB, không có thì 321 kB). Lỗi E1 đã sửa: 404 ở Ngữ pháp/Từ vựng/Chính tả/Phát âm (c7fdd537). Tiếp: P4 core, P5 api, P6 nội dung tiếng Việt → `packages/i18n/src/vi`, P7 tách 73 file > 200 dòng + đổi tên viết tắt (`s3Action`, `s4Action`…).
 - 2026-12-09 (tối): P1 xong, i18n thành package riêng. Tiếp: P2 (tách component > 200 dòng, trả `components/`, `lib/` về slice). Dev Docker có `node_modules` riêng: thêm package → `docker exec exam-prep-web-web-1 sh -c "cd /app && npm install"`.
 - 2026-12-09: đang P1b. Mỗi khu vực: `importers.mjs` xem ai dùng file → TSV dời file (`move-files.mjs`) + TSV page (`page-to-slice.mjs`) → `normalize-imports.mjs` → tsc, steiger, vitest, `--write-baseline` (tổng không đổi), `route-smoke.mjs` → commit. Lỗi tìm thấy: link Cài đặt → `/ielts/placement` 404 (đã sửa b41872a3).
 Đang chạy `/loop`: mỗi vòng lấy bước `[ ]` đầu tiên chạy được, làm, test xanh, commit nhỏ, tick. Thứ tự: (I1 xong) → P4 (core từng module) → P5 → web (P1–P3, khi phiên web rảnh). Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
@@ -38,14 +39,14 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
   - [x] P1c — `src/app` không còn; steiger sạch với `_pages` (8 nhóm khu vực, 49 màn) → 21b4a235. Action dùng chung tạm ở `shared/api`, bộ làm bài ở `features/test-taker`; `components/` + `lib/` cũ còn nguyên cho P2
 - [x] L1 — owner 2026-12-09 "kiểm tra lint format code": Prettier (printWidth 140) cho mọi mã nguồn + typescript-eslint cho core/shared/i18n/api + ESLint web `--max-warnings=0`, tất cả trong `npm run check` (e4e28d2b, format 493fd98c, `.git-blame-ignore-revs`). Format làm 26 file mới vượt 200 dòng (baseline 47 → 73), sẽ giảm ở P2
 - [x] I2 — owner 2026-12-09 "format i18n kiểu nav: { … }": mỗi file là cây lồng nhau, `t(locale, "nav.dashboard")` giữ nguyên, `MessageKey` sinh từ cây; 6 khoá vừa là chữ vừa là nhóm đổi thành `.label` (6f3f469a)
-- [ ] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
-- [ ] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider
+- [x] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
+- [x] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider
 - [ ] P4 — core: `modules/<module>/{domain,application,infrastructure}` + `platform/`
 - [ ] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
 - [ ] P6 — ✅ owner 2026-12-09 "tách i18n ra một folder, module riêng": package `packages/i18n` (`@exam-prep/i18n`) với `src/vi/`, `src/en/` (db063013). Còn: key có tiền tố; chuyển chữ Việt còn trong core/shared/guide (37 file trong baseline `vietnamese`) vào `vi/`
 - [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter
 - [ ] Mỗi bước: tsc 3 gói + test xanh → baseline → commit nhỏ
-- [ ] Deploy web PROD (owner 2026-12-09: chưa làm APK)
+- [x] Deploy web PROD (owner 2026-12-09: chưa làm APK) → 2026-12-09 commit 381ff7df, Vercel READY, `/login` 200
 
 ### Kết quả
 - Đợt 1 xong: 17 file core > 200 dòng → 0 (trừ 3 file test, để đợt 5). Mỗi file 1 commit (cbc41831 → 5753c403). tsc core/api/web sạch, 523 test core pass.
