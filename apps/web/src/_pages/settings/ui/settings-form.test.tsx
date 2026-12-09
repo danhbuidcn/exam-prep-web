@@ -54,6 +54,13 @@ describe("SettingsForm", () => {
     await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ timezone: "Asia/Tokyo", exam_date: expect.stringMatching(/-15$/) })));
   });
 
+  it("sends the retake button to the placement test", () => {
+    const { container } = renderForm();
+    const hrefs = [...container.querySelectorAll("a")].map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("/ielts/diagnostic");
+    expect(hrefs.filter((href) => href?.includes("placement"))).toEqual([]);
+  });
+
   it("does not offer TOEIC while only IELTS is built", () => {
     renderForm();
     expect(screen.queryByRole("radio", { name: "TOEIC" })).toBeNull();

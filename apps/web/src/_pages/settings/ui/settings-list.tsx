@@ -200,7 +200,7 @@ export function SettingsList({
         />
       </ListGroup>
       <ListGroup label={tr("settingsRetake")}>
-        <ListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/placement`} />
+        <ListRow icon={RotateCcwIcon} label={tr("retakeTest")} href={`/${program}/diagnostic`} />
       </ListGroup>
 
       {picking && (
