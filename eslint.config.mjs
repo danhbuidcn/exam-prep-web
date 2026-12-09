@@ -4,6 +4,12 @@ import tseslint from "typescript-eslint";
 const CORE = "packages/core/src";
 
 export default [
+  ...tseslint.config({
+    files: ["packages/{core,shared,i18n}/src/**/*.ts", "apps/api/src/**/*.ts"],
+    extends: [tseslint.configs.recommended],
+    linterOptions: { reportUnusedDisableDirectives: "error" },
+    rules: { "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }] },
+  }),
   {
     files: [`${CORE}/**/*.ts`, "apps/api/src/**/*.ts"],
     ignores: ["**/*.test.ts"],

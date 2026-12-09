@@ -1,0 +1,15 @@
+node_modules
+.next
+.open-next
+dist
+build
+coverage
+packages/shared/src/db-types.ts
+apps/mobile/android
+apps/mobile/ios
+content
+docs
+supabase
+*.md
+*.json
+*.css

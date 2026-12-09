@@ -4,7 +4,6 @@ import { createTestUser, hasSupabase, type TestUser } from "./test-users";
 
 let user: TestUser;
 let token: string;
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const get = async (path: string) => app.request(`/api/v1${path}`, { headers: { Authorization: `Bearer ${token}` } });
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const body = async (path: string) => (await (await get(path)).json()) as any;

@@ -1,8 +1,7 @@
 import { AppError } from "@exam-prep/shared";
 import { contentDb } from "../platform/database/content-client";
 
-const TABLES = ["tests"] as const;
-export type ContentTable = (typeof TABLES)[number];
+export type ContentTable = "tests";
 
 export async function ensureContentExists(table: ContentTable, id: string, version?: number): Promise<void> {
   let query = contentDb().from(table).select("id", { head: true, count: "exact" }).eq("id", id);
