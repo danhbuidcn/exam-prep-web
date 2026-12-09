@@ -32,6 +32,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-12-09 · Trọng tâm bây giờ: refactor code web + tối ưu giao diện. Chưa dựng APK/GitHub Release/`app_config`; cuối mỗi việc chỉ deploy web (và migration nếu có). Thay bước APK của `docs/release.md` cho tới khi owner bật lại.
 - 2026-12-08 · Gia sư AI dạng khung bên phải như mockup (mở từ bất kỳ màn nào, có nút phóng to / đóng); nội dung trang co lại nhường chỗ, không bị che.
 - 2026-12-08 · Mockup và web phải giống nhau (bố cục, màu, hành vi). Khi lệch: quyết định mới nhất của owner thắng → hành vi theo web (đã chạy thật, có test) → màu/bố cục theo mockup, trừ chỗ mockup để trống nhiều. Mỗi màn web có đúng 1 màn mockup hiện hành; bản cũ vào "Lưu trữ". Plan [mockup-web-sync](../wip/2026-12-08-mockup-web-sync.md).
 - 2026-12-08 · "Tôi" không nằm trong menu thanh bên (web); khối tài khoản ở chân thanh bên là lối vào. Điện thoại vẫn có tab "Tôi".

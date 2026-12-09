@@ -1,5 +1,5 @@
 ## Handoff
-Đang chạy `/loop`: mỗi vòng lấy bước `[ ]` đầu tiên chạy được, làm, test xanh, commit nhỏ, tick. Thứ tự: I1 → P4 (core từng module) → P5 → web (P1–P3, khi phiên web rảnh). Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
+Đang chạy `/loop`: mỗi vòng lấy bước `[ ]` đầu tiên chạy được, làm, test xanh, commit nhỏ, tick. Thứ tự: (I1 xong) → P4 (core từng module) → P5 → web (P1–P3, khi phiên web rảnh). Đã chốt FSD + Clean Architecture; làm P0 → P7 theo [architecture.md](../docs/architecture.md). Đang ở đợt 1 (core), làm trực tiếp trên `main`, mỗi file tách = 1 commit, không comment code. Cách tách: thư mục cùng tên file cũ (`study/group-service/`) để đường import không đổi. Script cắt theo dòng: tự viết lại theo mẫu commit group-service. Bỏ qua `road/days*.ts`, `core/index.ts` khi phiên khác còn sửa dở.
 
 # Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng)
 
@@ -29,7 +29,7 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [x] P0b — Xoá comment toàn bộ code bằng `tools/strip-comments.mjs` (baseline comment = 0)
 - [x] P4a — core: hạ tầng chung vào `platform/` (database, ai, errors, user-context) bằng codemod `tools/codemods/move-files.mjs` (6d9882ec)
 - [x] E1 — Mã lỗi quản lý tập trung (owner 2026-12-08): `packages/shared/src/errors/error-codes.ts` một bảng `mã → HTTP status + key i18n`; core ném `AppError(code)`; api ánh xạ theo bảng; web dịch `errors.<mã>` → xong: 83 mã ở `packages/shared/src/errors/error-catalog.ts`, 117 chỗ ném lỗi đổi sang `AppError`, `apps/web/src/lib/api.ts` ném lại `AppError` (ccbbf3fd, 114b4766, 05f0c145). Chữ dịch `errors.<mã>` làm cùng I1
-- [ ] I1 — i18n đổi tên có nghĩa (owner: `i18n-s6` → tên có nghĩa): `shared/i18n/vi/<khu-vực>.ts` + `shared/i18n/en/<khu-vực>.ts`, bỏ `i18n-s3..s6`, `i18n-q39e`
+- [x] I1 — i18n đổi tên có nghĩa (owner: `i18n-s6` → tên có nghĩa): `shared/i18n/vi/<khu-vực>.ts` + `shared/i18n/en/<khu-vực>.ts`, bỏ `i18n-s3..s6`, `i18n-q39e` → xong (544540f7): 43 file mỗi thứ tiếng trong `apps/web/src/shared/i18n/{vi,en}/` (lớn nhất 186 dòng), bản en `satisfies Messages<typeof …Vi>`; 2892 khoá vi/en so khớp 100% với bản cũ; `TOPICS` → `shared/config`. Dịch 10 dạng đề Viết bản en còn chữ Việt. `errors.<mã>`: chưa màn nào hiện chữ lỗi từ API → để khi có màn cần. Sửa lỗi do E1 (8c89b05e): Shadowing "đủ giới hạn/không hợp lệ" đọc `status` của lỗi, có test
 - [ ] P1 — web: route Next.js sang `apps/web/app/`, mỗi màn 1 slice `src/_pages/<khu-vực>/<màn>/`, page.tsx chỉ re-export
 - [ ] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
 - [ ] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider
@@ -38,7 +38,7 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [ ] P6 — i18n `shared/i18n/{vi,en}/<khu-vực>.ts`, key có tiền tố; bỏ tiếng Việt khỏi core
 - [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter
 - [ ] Mỗi bước: tsc 3 gói + test xanh → baseline → commit nhỏ
-- [ ] Release theo `docs/release.md` (`scripts/release.sh`)
+- [ ] Deploy web PROD (owner 2026-12-09: chưa làm APK)
 
 ### Kết quả
 - Đợt 1 xong: 17 file core > 200 dòng → 0 (trừ 3 file test, để đợt 5). Mỗi file 1 commit (cbc41831 → 5753c403). tsc core/api/web sạch, 523 test core pass.
