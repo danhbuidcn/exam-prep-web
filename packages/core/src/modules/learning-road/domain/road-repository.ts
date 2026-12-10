@@ -28,6 +28,7 @@ export type RoadRepository = {
   passedMilestones(): Promise<{ milestone: number; created_at: string }[]>;
   addCheck(userId: string, check: NewCheck): Promise<CheckRow>;
   passedUnitExams(): Promise<{ unit: number; finished_at: string }[]>;
+  passedPronSteps(): Promise<{ step_code: string; passed_at: string }[]>;
   saveStartUnit(userId: string, unit: number): Promise<void>;
   saveStartDay(userId: string, day: number): Promise<void>;
   learnedWords(): Promise<number>;

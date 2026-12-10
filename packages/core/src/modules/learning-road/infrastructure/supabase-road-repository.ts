@@ -52,6 +52,11 @@ export const supabaseRoadRepository = (client: DbClient): RoadRepository => ({
       (await client.from("road_unit_exams").select("unit, finished_at").eq("program", PROGRAM).eq("passed", true)) as never,
     );
   },
+  async passedPronSteps() {
+    return check<{ step_code: string; passed_at: string }[]>(
+      (await client.from("pronunciation_progress").select("step_code, passed_at").not("passed_at", "is", null)) as never,
+    );
+  },
   async saveStartUnit(userId, unit) {
     check(await client.from("ielts_profiles").update({ road_start_unit: unit }).eq("user_id", userId).select("user_id"));
   },

@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-10 | Lộ trình: bài Phát âm đã đạt thì bước tự tích xong | ✅ xong | [road-pron-done](2026-12-10-road-pron-done.md) |
 | 2026-12-10 | Phát âm: bỏ 0.75×, Enter, tải trước, nộp chạy nền | ✅ xong (chưa deploy) | [pron-smooth](2026-12-10-pron-smooth.md) |
 | 2026-12-08 | Động từ bất quy tắc: bảng + luyện | ✅ xong (chưa deploy) | [irregular-verbs](2026-12-08-irregular-verbs.md) |
 | 2026-12-08 | Làm sai thì làm lại rồi nộp lại (Ngữ pháp, nhóm từ, thẻ ngữ pháp) | ✅ xong (chưa deploy) | [retry-wrong](2026-12-08-retry-wrong.md) |

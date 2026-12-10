@@ -14,7 +14,7 @@ const profile = {
   module: "academic",
 } as unknown as PlanProfile;
 
-function memoryPorts() {
+function memoryPorts(pron: { step_code: string; passed_at: string }[] = []) {
   const done: DoneRow[] = [];
   const exams = new Map<string, UnitExamRow & { score?: number }>();
   const startDays: number[] = [];
@@ -23,6 +23,7 @@ function memoryPorts() {
     markDone: async (_: string, key: string) => void done.push({ item_key: key, done_at: "2026-12-10T03:00:00Z" }),
     passedMilestones: async () => [],
     passedUnitExams: async () => [],
+    passedPronSteps: async () => pron,
     saveStartDay: async (_: string, day: number) => void startDays.push(day),
     findUnitExam: async (id: string) => exams.get(id) ?? null,
     gradeUnitExam: async (id: string, grade: { score: number }, at: string) => {
@@ -50,6 +51,14 @@ function memoryPorts() {
 }
 
 describe("learning road", () => {
+  it("counts a pronunciation step passed outside the road as that day's item", async () => {
+    const { ports, done } = memoryPorts([{ step_code: "s0-1", passed_at: "2026-12-09T03:00:00Z" }]);
+    const today = await readRoadToday(ports);
+    expect(today.day).toBe(2);
+    expect((await markDayItemDone(ports, dayItemKey(1, 0))).alreadyDone).toBe(true);
+    expect(done).toHaveLength(0);
+  });
+
   it("marks an open day item once and refuses a day that is not open yet", async () => {
     const { ports, done } = memoryPorts();
     const first = await markDayItemDone(ports, dayItemKey(1, 0));

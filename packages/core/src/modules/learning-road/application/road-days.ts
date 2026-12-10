@@ -39,12 +39,16 @@ export async function loadDays(ports: RoadPorts): Promise<DayState> {
   const profile = await ports.sources.planProfile();
   const rows = (await ports.road.doneDayItems()).filter((r) => parseDayItemKey(r.item_key));
   const doneOn = new Map(rows.map((r) => [r.item_key, localDay(new Date(r.done_at), profile.timezone)]));
-  const passed = await ports.road.passedMilestones();
+  const [passed, pron] = await Promise.all([ports.road.passedMilestones(), ports.road.passedPronSteps()]);
+  const pronPassedAt = new Map(pron.map((p) => [`pron:${p.step_code}`, p.passed_at]));
   for (const day of curriculum.days) {
     day.items.forEach((item, i) => {
+      const key = dayItemKey(day.day, i);
       const m = item.kind === "milestone_check" ? Number(String(item.ref).split(":")[1]) : 0;
       const row = passed.find((p) => p.milestone === m);
-      if (row) doneOn.set(dayItemKey(day.day, i), localDay(new Date(row.created_at), profile.timezone));
+      if (row) doneOn.set(key, localDay(new Date(row.created_at), profile.timezone));
+      const pronAt = item.kind === "pronunciation" ? pronPassedAt.get(String(item.ref)) : undefined;
+      if (pronAt && !doneOn.has(key)) doneOn.set(key, localDay(new Date(pronAt), profile.timezone));
     });
   }
   const exams = await ports.road.passedUnitExams();
