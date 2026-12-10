@@ -4,7 +4,7 @@ import { askNow } from "../../platform/ai/ai-jobs";
 import { memoryStore, setStore } from "../../platform/ai/ai-job-store";
 import { DemoProvider } from "../../platform/ai/demo-ai-provider";
 import { examAnswerSchema, gradeExamAnswer, gradeExamAnswerNow, planExam, summarizeExam } from "./examiner";
-import type { SpeakingPrompt, SpeakingTest } from "./prompts-repo";
+import type { SpeakingPrompt, SpeakingTest } from "./domain/prompts";
 
 const prompt = (part: 1 | 2 | 3, id: string, qs: string[], cue = false): SpeakingPrompt => ({
   id,

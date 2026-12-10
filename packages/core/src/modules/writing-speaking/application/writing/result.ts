@@ -1,23 +1,13 @@
 import { AppError } from "@exam-prep/shared";
-import { runPending } from "../../../platform/ai/ai-jobs";
-import type { UserContext } from "../../../platform/user-context";
-import { gradeWriting, type WritingResult } from "../infrastructure/ai-handlers";
-import { finalizeWriting, mistakeTypes } from "../domain/finalize";
-import { grammarTopicFor } from "../domain/grammar-map";
-import {
-  check,
-  countMistakes,
-  failReason,
-  insertFeedbackOnce,
-  readJobs,
-  requeueJob,
-  userLang,
-  waitingState,
-  type GradeState,
-} from "../jobs-state";
-import { writingTest } from "../prompts-repo";
-import { countWords, splitSentences, writingTestBand } from "../domain/text";
-import { promptOf, publicPrompt, readAttempt } from "./repo";
+import { WRITING_JOB, writingResultSchema, type WritingResult } from "../../domain/feedback-schema";
+import { finalizeWriting, mistakeTypes } from "../../domain/finalize";
+import { grammarTopicFor } from "../../domain/grammar-map";
+import { failReason, type GradeState } from "../../domain/grading-jobs";
+import { countWords, splitSentences, writingTestBand } from "../../domain/text";
+import { promptOf, publicPrompt } from "../../domain/writing-attempt";
+import { waitingState } from "../grading";
+import { writingTest } from "../prompts";
+import { readAttempt, type WritingPorts } from "./writing-ports";
 
 export type IssueView = WritingResult["issues"][number] & { grammarTopic: string | null };
 export type WritingTaskView = {
@@ -32,59 +22,51 @@ export type WritingTaskView = {
   feedback: { id: string; overall: number; result: Omit<WritingResult, "issues"> & { issues: IssueView[] } } | null;
 };
 
-export async function materialize(ctx: UserContext, attemptId: string): Promise<void> {
-  const { subs } = await readAttempt(ctx, attemptId);
+export async function materialize(ports: WritingPorts, attemptId: string): Promise<void> {
+  const { subs } = await readAttempt(ports, attemptId);
   const waiting = subs.filter((s) => s.status === "grading" && s.ai_job_id);
   if (!waiting.length) return;
-  const jobs = await readJobs(waiting.map((s) => s.ai_job_id!));
-  const lang = await userLang(ctx);
+  const jobs = await ports.jobs.read(waiting.map((s) => s.ai_job_id!));
+  const lang = await ports.jobs.lang(ports.userId);
   for (const sub of waiting) {
     const job = jobs.get(sub.ai_job_id!);
     if (!job) continue;
     if (job.status === "failed") {
-      check(await ctx.db.from("writing_submissions").update({ status: "failed" }).eq("id", sub.id));
+      await ports.writing.updateSubmission(sub.id, { status: "failed" });
       continue;
     }
     if (job.status !== "done") continue;
     let result;
     try {
-      result = finalizeWriting(gradeWriting.schema.parse(job.result), {
+      result = finalizeWriting(writingResultSchema.parse(job.result), {
         text: sub.text,
         sentences: splitSentences(sub.text),
         wordCount: countWords(sub.text),
       });
     } catch {
-      check(await ctx.db.from("writing_submissions").update({ status: "failed" }).eq("id", sub.id));
+      await ports.writing.updateSubmission(sub.id, { status: "failed" });
       continue;
     }
-    const feedbackId = await insertFeedbackOnce({
-      user_id: ctx.userId,
+    const feedbackId = await ports.feedback.insertOnce({
+      user_id: ports.userId,
       skill: "writing",
-      kind: "grade_writing",
+      kind: WRITING_JOB,
       writing_submission_id: sub.id,
       ai_job_id: job.id,
       overall: result.bands.overall,
       result,
       lang,
     });
-    if (feedbackId) await countMistakes(ctx.userId, "writing", feedbackId, mistakeTypes(result.issues));
-    check(await ctx.db.from("writing_submissions").update({ status: "graded" }).eq("id", sub.id));
+    if (feedbackId) await ports.feedback.countMistakes(ports.userId, "writing", feedbackId, mistakeTypes(result.issues));
+    await ports.writing.updateSubmission(sub.id, { status: "graded" });
   }
 }
 
-export async function writingResult(ctx: UserContext, attemptId: string) {
-  const { attempt, subs } = await readAttempt(ctx, attemptId);
-  const test = await writingTest(attempt.test_ref);
-  const jobs = await readJobs(subs.map((s) => s.ai_job_id).filter((x): x is string => Boolean(x)));
-  const feedback = check<{ id: string; writing_submission_id: string; overall: number; result: WritingResult }[]>(
-    await ctx.db
-      .from("feedback")
-      .select("id, writing_submission_id, overall, result")
-      .in(
-        "writing_submission_id",
-        subs.map((s) => s.id),
-      ),
-  );
+export async function writingResult(ports: WritingPorts, attemptId: string) {
+  const { attempt, subs } = await readAttempt(ports, attemptId);
+  const test = await writingTest(ports.prompts, attempt.test_ref);
+  const jobs = await ports.jobs.read(subs.map((s) => s.ai_job_id).filter((x): x is string => Boolean(x)));
+  const feedback = await ports.writing.feedbackOf(subs.map((s) => s.id));
   const fbBySub = new Map(feedback.map((f) => [f.writing_submission_id, f]));
   const tasks: WritingTaskView[] = [];
   for (const s of subs) {
@@ -98,7 +80,7 @@ export async function writingResult(ctx: UserContext, attemptId: string) {
           ? "empty"
           : s.status === "failed"
             ? "failed"
-            : await waitingState(ctx, job);
+            : await waitingState(ports.jobs, ports.userId, job);
     tasks.push({
       task: s.task,
       submissionId: s.id,
@@ -134,26 +116,26 @@ export async function writingResult(ctx: UserContext, attemptId: string) {
   };
 }
 
-export async function refreshWriting(ctx: UserContext, attemptId: string) {
-  const { subs } = await readAttempt(ctx, attemptId);
+export async function refreshWriting(ports: WritingPorts, attemptId: string) {
+  const { subs } = await readAttempt(ports, attemptId);
   if (subs.some((s) => s.status === "grading")) {
-    await runPending({ max: 3 });
-    await materialize(ctx, attemptId);
+    await ports.jobs.runPending(3);
+    await materialize(ports, attemptId);
   }
-  return writingResult(ctx, attemptId);
+  return writingResult(ports, attemptId);
 }
 
-export async function regradeWriting(ctx: UserContext, attemptId: string, task: number) {
-  const { subs } = await readAttempt(ctx, attemptId);
+export async function regradeWriting(ports: WritingPorts, attemptId: string, task: number) {
+  const { subs } = await readAttempt(ports, attemptId);
   const sub = subs.find((s) => s.task === task);
   if (!sub?.ai_job_id || (sub.status !== "failed" && sub.status !== "grading")) throw new AppError("nothing_to_regrade");
-  await requeueJob(sub.ai_job_id);
-  check(await ctx.db.from("writing_submissions").update({ status: "grading" }).eq("id", sub.id));
-  return refreshWriting(ctx, attemptId);
+  await ports.jobs.requeue(sub.ai_job_id);
+  await ports.writing.updateSubmission(sub.id, { status: "grading" });
+  return refreshWriting(ports, attemptId);
 }
 
-export async function discardWriting(ctx: UserContext, attemptId: string) {
-  const { attempt } = await readAttempt(ctx, attemptId);
+export async function discardWriting(ports: WritingPorts, attemptId: string) {
+  const { attempt } = await readAttempt(ports, attemptId);
   if (attempt.status !== "draft") throw new AppError("already_submitted");
-  check(await ctx.db.from("writing_attempts").delete().eq("id", attemptId));
+  await ports.writing.removeAttempt(attemptId);
 }

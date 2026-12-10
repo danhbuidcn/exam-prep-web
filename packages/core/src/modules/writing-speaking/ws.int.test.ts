@@ -16,15 +16,7 @@ import {
   startImpromptu,
   startSpeaking,
 } from "./speaking-service/index";
-import {
-  listWriting,
-  refreshWriting,
-  saveWritingDraft,
-  startWriting,
-  submitWriting,
-  writingForTaking,
-  writingResult,
-} from "./writing-service/index";
+import { listWriting, refreshWriting, saveWritingDraft, startWriting, submitWriting, writingForTaking, writingResult } from "./index";
 
 const ready = hasSupabase && hasContentDb;
 

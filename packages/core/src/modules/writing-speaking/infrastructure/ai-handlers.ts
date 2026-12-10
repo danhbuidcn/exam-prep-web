@@ -1,5 +1,8 @@
 import { registerHandler, type JobHandler } from "../../../platform/ai/ai-jobs";
 import {
+  REWRITE_JOB,
+  SPEAKING_JOB,
+  WRITING_JOB,
   rewriteResultSchema,
   speakingResultSchema,
   writingResultSchema,
@@ -39,7 +42,7 @@ export const langNote = (lang: "vi" | "en") =>
     : "Write every comment in simple English.";
 
 export const gradeWriting: JobHandler<GradeWritingInput, WritingResult> = {
-  kind: "grade_writing",
+  kind: WRITING_JOB,
   schema: writingResultSchema,
   build: (input) => ({
     model: "grade",
@@ -61,7 +64,7 @@ Every quote must appear word for word in the learner's text. ${langNote(input.la
 };
 
 export const gradeSpeaking: JobHandler<GradeSpeakingInput, SpeakingResult> = {
-  kind: "grade_speaking",
+  kind: SPEAKING_JOB,
   schema: speakingResultSchema,
   build: (input) => ({
     model: "grade",
@@ -75,7 +78,7 @@ Every quote must appear word for word in the transcript of its answer. ${langNot
 };
 
 export const rewriteCheck: JobHandler<RewriteInput, RewriteResult> = {
-  kind: "rewrite_check",
+  kind: REWRITE_JOB,
   schema: rewriteResultSchema,
   build: (input) => ({
     model: "light",

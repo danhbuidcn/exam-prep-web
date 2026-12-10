@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 export const PROMPT_VERSION = 1;
+export const WRITING_JOB = "grade_writing";
+export const SPEAKING_JOB = "grade_speaking";
+export const REWRITE_JOB = "rewrite_check";
 
 const band = z.coerce.number().min(0).max(9);
 const score = z.coerce.number().min(0).max(9);
