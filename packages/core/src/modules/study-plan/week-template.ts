@@ -1,29 +1,6 @@
-import type { SkillCode, Tier } from "./band";
+import type { PlanKind, SkillCode, Tier } from "../study";
 
-export type PlanKind =
-  | "vocab_review"
-  | "vocab_new"
-  | "grammar"
-  | "grammar_check"
-  | "error_log"
-  | "reading"
-  | "listening"
-  | "writing_t1"
-  | "writing_t2"
-  | "speaking"
-  | "shadowing"
-  | "pronunciation"
-  | "dictation"
-  | "rewrite"
-  | "collocation"
-  | "weekly_check"
-  | "milestone_check"
-  | "writing_sentence"
-  | "writing_paragraph"
-  | "listening_graded"
-  | "reading_graded"
-  | "foundation_check"
-  | "question_type_lesson";
+export type { PlanKind } from "../study";
 
 export type TemplateTask = readonly [kind: PlanKind, minutes: number];
 

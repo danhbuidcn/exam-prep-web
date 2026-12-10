@@ -1,6 +1,6 @@
-export type SkillCode = "r" | "l" | "w" | "s";
-export const SKILL_CODES: SkillCode[] = ["r", "l", "w", "s"];
-export type Tier = "pre" | "foundation" | "format" | "precision";
+import { SKILL_CODES, type SkillCode, type Tier } from "../study";
+
+export { SKILL_CODES, type SkillCode, type Tier } from "../study";
 export type BandSource = "graded" | "diagnostic" | "profile" | "default";
 
 export const DEFAULT_BAND = 3.0;

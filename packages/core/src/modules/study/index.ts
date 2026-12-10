@@ -33,3 +33,6 @@ export {
   type SrsDirection,
   type SrsRating,
 } from "./domain/srs";
+export { dayNumber, localDay } from "./domain/calendar";
+export { SKILL_CODES, type PlanKind, type SkillCode, type Tier } from "./domain/learner";
+export { seeded, shuffleOptions } from "./domain/random";
