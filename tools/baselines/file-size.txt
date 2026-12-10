@@ -8,7 +8,6 @@
 271	apps/web/scripts/e2e-s4.mjs
 236	apps/web/scripts/e2e-vocab-groups.mjs
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
-226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
