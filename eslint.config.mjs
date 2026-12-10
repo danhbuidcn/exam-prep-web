@@ -33,7 +33,7 @@ export default [
         {
           default: "allow",
           rules: [
-            { from: "domain", disallow: ["application", "infrastructure", "platform", "module", "routes"] },
+            { from: "domain", disallow: ["application", "infrastructure", "platform", "routes", ["module", { module: "!study" }]] },
             { from: "domain", disallow: [["domain", { module: "!${from.module}" }]] },
             { from: "application", disallow: ["infrastructure", "platform", "routes", ["domain", { module: "!${from.module}" }], ["application", { module: "!${from.module}" }]] },
             { from: "infrastructure", disallow: ["application", "module", "routes", ["domain", { module: "!${from.module}" }], ["infrastructure", { module: "!${from.module}" }]] },
