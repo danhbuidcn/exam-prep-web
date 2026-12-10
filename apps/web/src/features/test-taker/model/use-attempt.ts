@@ -83,6 +83,7 @@ export function useAttempt({
             ? `/ielts/exam/run/${exam.parentId}`
             : withRoadNode(`/ielts/${skill}/${test.id}/result?attempt=${attempt.id}${auto ? "&timeup=1" : ""}`, roadNode),
         );
+        router.refresh();
       }),
     [answers, attempt.id, elapsed, exam, roadNode, router, skill, storageKey, test.id],
   );
