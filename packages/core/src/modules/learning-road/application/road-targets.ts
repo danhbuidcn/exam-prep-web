@@ -1,14 +1,10 @@
-import { listDictation } from "../dictation";
-import { nextGrammarLesson, nextGrammarLessonIn } from "../grammar";
-import { listWriting } from "../writing-speaking";
-import { vocabToday } from "../vocabulary";
-import { readPartPool, readTypeStats } from "../study-plan";
-import { addDays } from "../study-plan";
-import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../study-plan";
-import type { PlanKind } from "../study-plan";
-import type { UserContext } from "../../platform/user-context";
-import type { SkillCode } from "../study-plan";
-import { MAIN_QUESTION_TYPES, grammarOfUnit } from "./curriculum/index";
+import { readPartPool } from "../../study-plan";
+import { addDays } from "../../study-plan";
+import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../../study-plan";
+import type { PlanKind } from "../../study-plan";
+import type { RoadPorts } from "./road-ports";
+import type { SkillCode } from "../../study-plan";
+import { MAIN_QUESTION_TYPES, grammarOfUnit } from "../domain/curriculum/index";
 
 export type RoadTarget = { href: string; title: string | null; questionType: string | null };
 export type TargetRequest = {
@@ -50,7 +46,7 @@ async function safely<T>(run: () => Promise<T>): Promise<T | null> {
 }
 
 export async function resolveRoadTargets(
-  ctx: UserContext,
+  ports: RoadPorts,
   items: TargetRequest[],
   context: { today: string; module: "academic" | "general"; bands: Record<SkillCode, number> },
 ): Promise<Map<string, RoadTarget>> {
@@ -63,11 +59,13 @@ export async function resolveRoadTargets(
     if (grammar) unitTopics.set(item.unit, grammar.topics);
   }
   const [due, grammar, dictations, writing, unitGrammar] = await Promise.all([
-    wants("vocab_review") ? safely(() => vocabToday(ctx)) : null,
-    wants("grammar") ? safely(() => nextGrammarLesson(ctx)) : null,
-    wants("dictation") ? safely(() => listDictation(ctx)) : null,
-    wants("writing_t1", "writing_t2") ? safely(() => listWriting(ctx, context.module)) : null,
-    Promise.all([...unitTopics].map(async ([unit, topics]) => [unit, await safely(() => nextGrammarLessonIn(ctx, topics))] as const)),
+    wants("vocab_review") ? safely(() => ports.sources.vocabToday()) : null,
+    wants("grammar") ? safely(() => ports.sources.nextGrammarLesson()) : null,
+    wants("dictation") ? safely(() => ports.sources.listDictation()) : null,
+    wants("writing_t1", "writing_t2") ? safely(() => ports.sources.listWriting(context.module)) : null,
+    Promise.all(
+      [...unitTopics].map(async ([unit, topics]) => [unit, await safely(() => ports.sources.nextGrammarLessonIn(topics))] as const),
+    ),
   ]);
 
   const lessonHref = (lesson: { topicSlug: string; lessonSlug: string } | null) =>
@@ -88,7 +86,7 @@ export async function resolveRoadTargets(
   const pools: Partial<Record<"reading" | "listening", PartCandidate[]>> = {};
   const exclude = new Set<string>();
   const stats = wants("reading", "listening", "weekly_check")
-    ? ((await safely(() => readTypeStats(ctx, `${addDays(context.today, -RECENT_DAYS)}T00:00:00Z`))) ?? {
+    ? ((await safely(() => ports.sources.typeStats(`${addDays(context.today, -RECENT_DAYS)}T00:00:00Z`))) ?? {
         stats: [],
         lastDone: new Map<string, string>(),
       })

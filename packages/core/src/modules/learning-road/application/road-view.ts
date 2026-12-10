@@ -1,6 +1,6 @@
 import { AppError } from "@exam-prep/shared";
 import { addDays, weekdayOf } from "../../study-plan";
-import type { UserContext } from "../../../platform/user-context";
+import type { RoadPorts } from "./road-ports";
 import {
   DIAGNOSTIC_KEY,
   MILESTONE_UNITS,
@@ -11,14 +11,14 @@ import {
   milestoneOfUnit,
   questionTypeOfUnit,
   tierOfUnit,
-} from "../curriculum/index";
-import { resolveRoadTargets, withRoad } from "../hrefs";
-import { MILESTONE_WORDS, milestoneTarget } from "../milestone";
-import { roadProgress, streakOf, unitState, type RoadProgress, type SegmentState } from "../progress";
-import { learnedWords, loadRoad, milestoneHref, minutesOf, stepRef } from "./load";
-import { Loaded, RoadHeader, RoadItem, RoadStep, RoadUnit, RoadView } from "./types";
+} from "../domain/curriculum/index";
+import { resolveRoadTargets, withRoad } from "./road-targets";
+import { MILESTONE_WORDS, milestoneTarget } from "../domain/milestone";
+import { roadProgress, streakOf, unitState, type RoadProgress, type SegmentState } from "../domain/progress";
+import { loadRoad, milestoneHref, minutesOf, stepRef } from "./load-road";
+import { Loaded, RoadHeader, RoadItem, RoadStep, RoadUnit, RoadView } from "./road-types";
 
-export async function stepViews(ctx: UserContext, loaded: Loaded, segment: SegmentState): Promise<RoadStep[]> {
+export async function stepViews(ports: RoadPorts, loaded: Loaded, segment: SegmentState): Promise<RoadStep[]> {
   const { options, bands, today, profile } = loaded;
   const open = segment.steps.filter((s) => s.state !== "locked");
   const requests = open.flatMap((s) =>
@@ -27,7 +27,7 @@ export async function stepViews(ctx: UserContext, loaded: Loaded, segment: Segme
       .map((i) => ({ key: i.key, kind: i.kind, skill: i.skill, minutes: i.minutes, unit: s.step.unit, questionType: i.questionType })),
   );
   const targets = requests.length
-    ? await resolveRoadTargets(ctx, requests, {
+    ? await resolveRoadTargets(ports, requests, {
         today,
         module: profile.module,
         bands: { r: bands.r.band, l: bands.l.band, w: bands.w.band, s: bands.s.band },
@@ -117,11 +117,11 @@ export function header(loaded: Loaded, progress: RoadProgress, words: number): R
   };
 }
 
-export async function readRoad(ctx: UserContext): Promise<RoadView> {
-  const loaded = await loadRoad(ctx);
+export async function readRoad(ports: RoadPorts): Promise<RoadView> {
+  const loaded = await loadRoad(ports);
   const progress = roadProgress(loaded.options);
   const current = progress.segments[progress.currentSegment];
-  const words = await learnedWords(ctx);
+  const words = await ports.road.learnedWords();
   const units: RoadUnit[] = progress.segments.map((s, position) => {
     const index = s.segment.unit;
     const main = s.segment.retry ? null : questionTypeOfUnit(index);
@@ -141,7 +141,7 @@ export async function readRoad(ctx: UserContext): Promise<RoadView> {
   return {
     header: header(loaded, progress, words),
     units,
-    current: { key: current.segment.key, index: current.segment.unit, steps: await stepViews(ctx, loaded, current) },
+    current: { key: current.segment.key, index: current.segment.unit, steps: await stepViews(ports, loaded, current) },
     milestones: MILESTONE_UNITS.map((unit, i) => ({
       m: i + 1,
       band: milestoneTarget(i + 1, loaded.profile.targetOverall),
@@ -154,9 +154,9 @@ export async function readRoad(ctx: UserContext): Promise<RoadView> {
   };
 }
 
-export async function readRoadUnit(ctx: UserContext, key: string): Promise<{ key: string; index: number; steps: RoadStep[] }> {
-  const loaded = await loadRoad(ctx);
+export async function readRoadUnit(ports: RoadPorts, key: string): Promise<{ key: string; index: number; steps: RoadStep[] }> {
+  const loaded = await loadRoad(ports);
   const segment = roadProgress(loaded.options).segments.find((s) => s.segment.key === key);
   if (!segment) throw new AppError("unit_not_found");
-  return { key, index: segment.segment.unit, steps: await stepViews(ctx, loaded, segment) };
+  return { key, index: segment.segment.unit, steps: await stepViews(ports, loaded, segment) };
 }

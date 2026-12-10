@@ -1,5 +1,5 @@
-import type { SkillCode, Tier } from "../../study-plan";
-import type { PlanKind } from "../../study-plan";
+import type { SkillCode, Tier } from "../../../study";
+import type { PlanKind } from "../../../study";
 import { ROAD_ENABLED_KINDS, STEPS_PER_UNIT, questionTypeOfUnit, tierOfUnit } from "./units";
 
 export type TemplateKind = PlanKind | "practice" | "short";

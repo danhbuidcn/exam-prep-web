@@ -1,9 +1,8 @@
 import { AppError } from "@exam-prep/shared";
-import { contentDb } from "../../platform/database/content-client";
-import { grammarCatalog } from "../grammar";
-import type { UserContext } from "../../platform/user-context";
-import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "./days/index";
-import { loadDays } from "./days-service";
+import { grammarCatalog } from "../../grammar";
+import type { RoadPorts } from "./road-ports";
+import { curriculum, currentDay, dayOf, ROAD_TOTAL_DAYS } from "../domain/days/index";
+import { loadDays } from "./road-days";
 import {
   EXAM_MINUTES,
   EXAM_QUESTIONS,
@@ -14,8 +13,7 @@ import {
   type ExamQuestion,
   type GrammarEntry,
   type VocabEntry,
-} from "./unit-exam";
-import { check } from "../../platform/database/check-result";
+} from "../domain/unit-exam";
 
 function refsOf(unit: number) {
   const { first_day, last_day } = curriculum.units[unit - 1];
@@ -35,25 +33,12 @@ function refsOf(unit: number) {
   return { groups: [...groups], grammar };
 }
 
-async function vocabPool(unit: number): Promise<VocabEntry[]> {
+async function vocabPool(ports: RoadPorts, unit: number): Promise<VocabEntry[]> {
   const slugs = refsOf(unit).groups;
   if (!slugs.length) return [];
-  const groups = check<{ word_ids: string[] }[]>(
-    (await contentDb().from("word_groups").select("word_ids").eq("program", "ielts").is("archived_at", null).in("slug", slugs)) as never,
-  );
-  const ids = [...new Set(groups.flatMap((g) => g.word_ids))];
-  const out: VocabEntry[] = [];
-  for (let i = 0; i < ids.length; i += 100) {
-    const rows = check<{ id: string; lemma: string; meaning_vi: string | null }[]>(
-      (await contentDb()
-        .from("words")
-        .select("id, lemma, meaning_vi")
-        .in("id", ids.slice(i, i + 100))
-        .is("archived_at", null)) as never,
-    );
-    for (const r of rows) if (r.meaning_vi) out.push({ id: r.id, lemma: r.lemma, meaning: r.meaning_vi });
-  }
-  return out;
+  const ids = [...new Set(await ports.words.groupWordIds(slugs))];
+  const rows = await ports.words.words(ids);
+  return rows.flatMap((row) => (row.meaning_vi ? [{ id: row.id, lemma: row.lemma, meaning: row.meaning_vi }] : []));
 }
 
 async function grammarPool(unit: number): Promise<GrammarEntry[]> {
@@ -76,44 +61,29 @@ async function grammarPool(unit: number): Promise<GrammarEntry[]> {
 
 export type UnitExam = { id: string; unit: number; total: number; minutes: number; questions: ExamQuestion[] };
 
-export async function startUnitExam(ctx: UserContext, unit: number): Promise<UnitExam> {
-  const state = await loadDays(ctx);
+export async function startUnitExam(ports: RoadPorts, unit: number): Promise<UnitExam> {
+  const state = await loadDays(ports);
   const current = currentDay(state.startDay, state.doneOn);
   if (current > ROAD_TOTAL_DAYS || dayOf(current)!.unit !== unit) throw new AppError("skip_only_current_unit");
   const questions = buildExam(
-    await vocabPool(unit),
+    await vocabPool(ports, unit),
     await grammarPool(unit),
-    seededRandom(Date.now() ^ Math.floor(Math.random() * 2 ** 31)),
+    seededRandom(ports.now().getTime() ^ Math.floor(Math.random() * 2 ** 31)),
   );
   if (questions.length < Math.min(15, EXAM_QUESTIONS)) throw new AppError("not_enough_unit_questions");
-  const row = check<{ id: string }>(
-    (await ctx.db
-      .from("road_unit_exams")
-      .insert({ user_id: ctx.userId, program: "ielts", unit, questions: questions as never, total: questions.length })
-      .select("id")
-      .single()) as never,
-  );
+  const row = await ports.road.createUnitExam(ports.userId, unit, questions);
   return { id: row.id, unit, total: questions.length, minutes: EXAM_MINUTES, questions };
 }
 
 export type UnitExamResult = ExamGrade & { unit: number; current: number };
 
-export async function finishUnitExam(ctx: UserContext, id: string, picks: (number | null)[]): Promise<UnitExamResult> {
-  const row = check<{ unit: number; questions: ExamQuestion[]; finished_at: string | null } | null>(
-    (await ctx.db.from("road_unit_exams").select("unit, questions, finished_at").eq("id", id).maybeSingle()) as never,
-  );
+export async function finishUnitExam(ports: RoadPorts, id: string, picks: (number | null)[]): Promise<UnitExamResult> {
+  const row = await ports.road.findUnitExam(id);
   if (!row) throw new AppError("exam_not_found");
   if (row.finished_at) throw new AppError("exam_already_graded");
   const grade = gradeExam(row.questions, picks);
-  const saved = check<{ id: string }[]>(
-    (await ctx.db
-      .from("road_unit_exams")
-      .update({ score: grade.score, passed: grade.passed, finished_at: new Date().toISOString() })
-      .eq("id", id)
-      .is("finished_at", null)
-      .select("id")) as never,
-  );
-  if (!saved.length) throw new AppError("exam_already_graded");
-  const state = await loadDays(ctx);
+  const saved = await ports.road.gradeUnitExam(id, { score: grade.score, passed: grade.passed }, ports.now().toISOString());
+  if (!saved) throw new AppError("exam_already_graded");
+  const state = await loadDays(ports);
   return { ...grade, unit: row.unit, current: currentDay(state.startDay, state.doneOn) };
 }

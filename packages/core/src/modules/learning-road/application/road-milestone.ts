@@ -1,22 +1,13 @@
 import { AppError } from "@exam-prep/shared";
-import type { SkillCode, Tier } from "../study-plan";
-import type { UserContext } from "../../platform/user-context";
-import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "./curriculum/index";
-import { evaluateMilestone, milestoneTarget, retrySegmentKey, type MilestoneEvaluation, type RetryFocus } from "./milestone";
-import { roadProgress, type RoadProgress } from "./progress";
-import {
-  CHECK_COLS,
-  finishRoadItem,
-  learnedWords,
-  loadRoad,
-  milestoneRecords,
-  stepRef,
-  type CheckRow,
-  type Loaded,
-  type RoadDoneResult,
-  type StepRef,
-} from "./service/index";
-import { check } from "../../platform/database/check-result";
+import type { SkillCode, Tier } from "../../study";
+import type { RoadPorts } from "./road-ports";
+import { MILESTONE_UNITS, UNITS, tierOfUnit, type StepDef } from "../domain/curriculum/index";
+import { evaluateMilestone, milestoneTarget, retrySegmentKey, type MilestoneEvaluation, type RetryFocus } from "../domain/milestone";
+import { roadProgress, type RoadProgress } from "../domain/progress";
+import type { CheckRow } from "../domain/road-repository";
+import { finishRoadItem, type RoadDoneResult } from "./finish-road-item";
+import { loadRoad, milestoneRecords, stepRef } from "./load-road";
+import type { Loaded, StepRef } from "./road-types";
 
 export const EXAM_HREF = "/ielts/exam";
 
@@ -81,21 +72,7 @@ function openedAt(loaded: Loaded, progress: RoadProgress, found: NonNullable<Ret
   return times.sort().at(-1) ?? new Date(0).toISOString();
 }
 
-async function examSince({ db }: UserContext, since: string): Promise<boolean> {
-  const rows = check<{ id: string }[]>(
-    await db
-      .from("attempts")
-      .select("id")
-      .eq("mode", "exam")
-      .eq("status", "submitted")
-      .is("parent_id", null)
-      .gte("submitted_at", since)
-      .limit(1),
-  );
-  return rows.length > 0;
-}
-
-async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, m: number): Promise<MilestoneView> {
+async function build(ports: RoadPorts, loaded: Loaded & { checks: CheckRow[] }, m: number): Promise<MilestoneView> {
   const progress = roadProgress(loaded.options);
   const unit = MILESTONE_UNITS[m - 1];
   const own = loaded.checks.filter((c) => c.milestone === m).sort((a, b) => a.attempt - b.attempt);
@@ -104,7 +81,7 @@ async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, 
   const attempt = own.length + 1;
   const found = passed ? null : checkStep(progress, m, attempt);
   const ready = found?.step.state === "current";
-  const words = await learnedWords(ctx);
+  const words = await ports.road.learnedWords();
   const values = {
     overall: loaded.bands.overall,
     bands: { r: loaded.bands.r.band, l: loaded.bands.l.band, w: loaded.bands.w.band, s: loaded.bands.s.band },
@@ -128,7 +105,7 @@ async function build(ctx: UserContext, loaded: Loaded & { checks: CheckRow[] }, 
         : null,
     state: passed ? "passed" : ready ? "ready" : "locked",
     attempt,
-    examDone: ready && found ? await examSince(ctx, openedAt(loaded, progress, found)) : false,
+    examDone: ready && found ? await ports.road.examSubmittedSince(openedAt(loaded, progress, found)) : false,
     examHref: EXAM_HREF,
     live: { ...evaluateMilestone(m, loaded.profile.targetOverall, values), ...values, estimated: loaded.bands.estimated },
     last: last ? recordOf(last) : null,
@@ -149,19 +126,17 @@ function milestoneNumber(m: number): number {
   return m;
 }
 
-export async function readMilestone(ctx: UserContext, m: number): Promise<MilestoneView> {
-  return build(ctx, await loadRoad(ctx), milestoneNumber(m));
+export async function readMilestone(ports: RoadPorts, m: number): Promise<MilestoneView> {
+  return build(ports, await loadRoad(ports), milestoneNumber(m));
 }
 
-export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ view: MilestoneView; road: RoadDoneResult }> {
-  const loaded = await loadRoad(ctx);
-  const view = await build(ctx, loaded, milestoneNumber(m));
+export async function runMilestoneCheck(ports: RoadPorts, m: number): Promise<{ view: MilestoneView; road: RoadDoneResult }> {
+  const loaded = await loadRoad(ports);
+  const view = await build(ports, loaded, milestoneNumber(m));
   if (view.state !== "ready") throw new AppError("milestone_check_not_open");
   if (!view.examDone) throw new AppError("exam_mode_test_required");
   const { live } = view;
-  const row = {
-    user_id: ctx.userId,
-    program: "ielts",
+  const added = await ports.road.addCheck(ports.userId, {
     milestone: m,
     attempt: view.attempt,
     passed: live.passed,
@@ -173,11 +148,9 @@ export async function runMilestoneCheck(ctx: UserContext, m: number): Promise<{ 
     low_skills: live.lowSkills,
     focus_skills: live.focus.skills,
     words_missing: live.wordsMissing,
-  };
-  const inserted = await ctx.db.from("road_milestone_checks").insert(row).select(CHECK_COLS).single();
-  if (inserted.error && (inserted.error as { code?: string }).code === "23505") throw new AppError("check_already_graded");
-  const checks = [...loaded.checks, check<CheckRow>(inserted as never)];
+  });
+  const checks = [...loaded.checks, added];
   const graded = { ...loaded, checks, options: { ...loaded.options, milestones: milestoneRecords(checks) } };
-  const road = await finishRoadItem(ctx, graded, view.checkKey!);
-  return { view: await build(ctx, await loadRoad(ctx), m), road };
+  const road = await finishRoadItem(ports, graded, view.checkKey!);
+  return { view: await build(ports, await loadRoad(ports), m), road };
 }

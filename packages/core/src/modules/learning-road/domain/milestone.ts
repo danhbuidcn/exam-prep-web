@@ -1,4 +1,4 @@
-import { SKILL_CODES, type SkillCode } from "../study-plan";
+import { SKILL_CODES, type SkillCode } from "../../study";
 import { MILESTONE_BANDS, MILESTONE_UNITS, STEPS_PER_UNIT, buildItems, type ItemTemplate, type StepDef } from "./curriculum/index";
 
 export const MILESTONE_WORDS = [2500, 4000, 5000, 6000] as const;

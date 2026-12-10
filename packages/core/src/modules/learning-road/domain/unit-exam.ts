@@ -1,4 +1,4 @@
-import { shuffleOptions } from "../vocabulary";
+import { shuffleOptions } from "../../study";
 
 export const EXAM_QUESTIONS = 20;
 export const EXAM_MINUTES = 10;

@@ -1,4 +1,4 @@
-import { dayNumber } from "../progress";
+import { dayNumber } from "../../study";
 import { DIAGNOSTIC_KEY, MILESTONE_UNITS, UNITS, stepsOf, type StepDef } from "./curriculum/index";
 import { milestoneStep, retrySegmentKey, retryStepsOf, type RetryFocus } from "./milestone";
 

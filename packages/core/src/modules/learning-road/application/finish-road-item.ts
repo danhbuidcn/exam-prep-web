@@ -1,11 +1,10 @@
 import { AppError } from "@exam-prep/shared";
 import type { PlanKind } from "../../study-plan";
-import type { UserContext } from "../../../platform/user-context";
-import { DIAGNOSTIC_KEY, STEPS_PER_UNIT } from "../curriculum/index";
-import { findStep, roadProgress, streakOf, type RoadOptions } from "../progress";
-import { check } from "../../../platform/database/check-result";
-import { loadRoad, stepRef } from "./load";
-import { Loaded, StepRef } from "./types";
+import type { RoadPorts } from "./road-ports";
+import { DIAGNOSTIC_KEY, STEPS_PER_UNIT } from "../domain/curriculum/index";
+import { findStep, roadProgress, streakOf, type RoadOptions } from "../domain/progress";
+import { loadRoad, stepRef } from "./load-road";
+import { Loaded, StepRef } from "./road-types";
 
 export type RoadDoneResult = {
   key: string;
@@ -21,7 +20,7 @@ export type RoadDoneResult = {
   titleKind: PlanKind | "diagnostic";
 };
 
-export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: string): Promise<RoadDoneResult> {
+export async function finishRoadItem(ports: RoadPorts, loaded: Loaded, key: string): Promise<RoadDoneResult> {
   const options: RoadOptions = key === DIAGNOSTIC_KEY ? { ...loaded.options, showDiagnostic: true } : loaded.options;
   const found = findStep(roadProgress(options), key);
   if (!found) throw new AppError("item_not_found");
@@ -31,15 +30,7 @@ export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: stri
 
   const alreadyDone = found.segment.segment.unit < options.startUnit || options.done.has(key);
   if (!alreadyDone) {
-    check(
-      await ctx.db
-        .from("road_item_progress")
-        .upsert(
-          { user_id: ctx.userId, program: "ielts", item_key: key, kind },
-          { onConflict: "user_id,program,item_key", ignoreDuplicates: true },
-        )
-        .select("id"),
-    );
+    await ports.road.markDone(ports.userId, key, kind);
   }
   const after = roadProgress({ ...options, done: new Set(options.done).add(key) });
   const step = findStep(after, key)!.step;
@@ -62,21 +53,13 @@ export async function finishRoadItem(ctx: UserContext, loaded: Loaded, key: stri
   };
 }
 
-export async function markRoadItemDone(ctx: UserContext, key: string): Promise<RoadDoneResult> {
-  const loaded = await loadRoad(ctx);
+export async function markRoadItemDone(ports: RoadPorts, key: string): Promise<RoadDoneResult> {
+  const loaded = await loadRoad(ports);
   const found = findStep(roadProgress({ ...loaded.options, showDiagnostic: true }), key);
   if (found?.step.step.items.some((i) => i.key === key && i.kind === "milestone_check")) throw new AppError("milestone_finished_by_check");
-  return finishRoadItem(ctx, loaded, key);
+  return finishRoadItem(ports, loaded, key);
 }
 
-export async function skipDiagnostic(ctx: UserContext): Promise<void> {
-  check(
-    await ctx.db
-      .from("road_item_progress")
-      .upsert(
-        { user_id: ctx.userId, program: "ielts", item_key: DIAGNOSTIC_KEY, kind: "diagnostic" },
-        { onConflict: "user_id,program,item_key", ignoreDuplicates: true },
-      )
-      .select("id"),
-  );
+export async function skipDiagnostic(ports: RoadPorts): Promise<void> {
+  await ports.road.markDone(ports.userId, DIAGNOSTIC_KEY, "diagnostic");
 }

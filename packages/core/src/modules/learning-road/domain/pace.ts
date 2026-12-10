@@ -1,5 +1,5 @@
-import curriculumJson from "../../../../../content/road/curriculum.json";
-import { dayNumber } from "../progress";
+import curriculumJson from "../../../../../../content/road/curriculum.json";
+import { dayNumber } from "../../study";
 
 const ROAD_TOTAL_DAYS: number = curriculumJson.days_total;
 

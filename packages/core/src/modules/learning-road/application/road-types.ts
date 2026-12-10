@@ -1,9 +1,9 @@
 import { type PredictedBands, type SkillCode, type Tier } from "../../study-plan";
 import { type PlanProfile } from "../../study-plan";
 import type { PlanKind } from "../../study-plan";
-import { type StepType } from "../curriculum/index";
-import { type RetryFocus } from "../milestone";
-import { type RoadOptions, type StepState, type UnitState } from "../progress";
+import { type StepType } from "../domain/curriculum/index";
+import { type RetryFocus } from "../domain/milestone";
+import { type RoadOptions, type StepState, type UnitState } from "../domain/progress";
 
 export type RoadItem = {
   id: string;
@@ -72,19 +72,4 @@ export type Loaded = {
   doneDays: Set<string>;
   todayDone: number;
   placement: boolean;
-};
-
-export type CheckRow = {
-  milestone: number;
-  attempt: number;
-  passed: boolean;
-  target: number;
-  overall: number;
-  bands: Record<SkillCode, number>;
-  words: number;
-  words_needed: number;
-  low_skills: SkillCode[];
-  focus_skills: SkillCode[];
-  words_missing: number;
-  created_at: string;
 };

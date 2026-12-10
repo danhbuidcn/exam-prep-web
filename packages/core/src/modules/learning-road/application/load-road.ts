@@ -1,14 +1,10 @@
-import { localDay } from "../../progress";
-import { SKILL_CODES, predictBands, tierOf } from "../../study-plan";
-import { readBandInput, readPlacement, readPlanProfile } from "../../study-plan";
-import type { UserContext } from "../../../platform/user-context";
-import { DIAGNOSTIC_KEY, TIER_FIRST_UNIT, startUnitFromSurvey, type StepDef } from "../curriculum/index";
-import { type MilestoneRecord } from "../progress";
-import { check } from "../../../platform/database/check-result";
-import { CheckRow, Loaded, StepRef } from "./types";
-
-export const CHECK_COLS =
-  "milestone, attempt, passed, target, overall, bands, words, words_needed, low_skills, focus_skills, words_missing, created_at";
+import { SKILL_CODES, localDay } from "../../study";
+import { predictBands, tierOf } from "../../study-plan";
+import { DIAGNOSTIC_KEY, TIER_FIRST_UNIT, startUnitFromSurvey, type StepDef } from "../domain/curriculum/index";
+import { type MilestoneRecord } from "../domain/progress";
+import type { CheckRow } from "../domain/road-repository";
+import type { RoadPorts } from "./road-ports";
+import type { Loaded, StepRef } from "./road-types";
 
 export const startUnitFor = (overall: number): number => TIER_FIRST_UNIT[tierOf(overall)];
 
@@ -23,22 +19,14 @@ export function milestoneRecords(rows: CheckRow[]): MilestoneRecord[] {
   });
 }
 
-export async function loadRoad(ctx: UserContext): Promise<Loaded & { checks: CheckRow[] }> {
-  const profile = await readPlanProfile(ctx);
-  const today = localDay(new Date(), profile.timezone);
+export async function loadRoad(ports: RoadPorts): Promise<Loaded & { checks: CheckRow[] }> {
+  const profile = await ports.sources.planProfile();
+  const today = localDay(ports.now(), profile.timezone);
   const [{ input }, placement, rows, checks] = await Promise.all([
-    readBandInput(ctx, profile),
-    readPlacement(ctx),
-    ctx.db
-      .from("road_item_progress")
-      .select("item_key, done_at")
-      .eq("program", "ielts")
-      .then((r) => check<{ item_key: string; done_at: string }[]>(r as never)),
-    ctx.db
-      .from("road_milestone_checks")
-      .select(CHECK_COLS)
-      .eq("program", "ielts")
-      .then((r) => check<CheckRow[]>(r as never)),
+    ports.sources.bandInput(profile),
+    ports.sources.placement(),
+    ports.road.doneItems(),
+    ports.road.checks(),
   ]);
   const bands = predictBands(input);
   const done = new Set(rows.map((r) => r.item_key));
@@ -49,8 +37,7 @@ export async function loadRoad(ctx: UserContext): Promise<Loaded & { checks: Che
   let startUnit = profile.roadStartUnit;
   if (!startUnit) {
     startUnit = tested ? startUnitFor(bands.overall) : startUnitFromSurvey(profile.currentBand);
-    if (known)
-      check(await ctx.db.from("ielts_profiles").update({ road_start_unit: startUnit }).eq("user_id", ctx.userId).select("user_id"));
+    if (known) await ports.road.saveStartUnit(ports.userId, startUnit);
   }
 
   const items = rows.filter((r) => r.item_key !== DIAGNOSTIC_KEY);
@@ -77,9 +64,5 @@ export const stepRef = (step: StepDef): StepRef => ({
   retryOf: step.retryOf,
   milestone: step.milestone,
 });
-
-export async function learnedWords(ctx: UserContext): Promise<number> {
-  return Number(check<number>(await ctx.db.rpc("learned_word_count")) ?? 0);
-}
 
 export const milestoneHref = (m: number) => `/ielts/plan/milestone/${m}`;

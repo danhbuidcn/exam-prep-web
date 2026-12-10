@@ -1,4 +1,4 @@
-import curriculumJson from "../../../../../../content/road/curriculum.json";
+import curriculumJson from "../../../../../../../content/road/curriculum.json";
 
 export type DayItemKind =
   | "pronunciation"

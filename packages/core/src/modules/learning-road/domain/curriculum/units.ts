@@ -1,5 +1,5 @@
-import type { Tier } from "../../study-plan";
-import type { PlanKind } from "../../study-plan";
+import type { Tier } from "../../../study";
+import type { PlanKind } from "../../../study";
 
 export const UNITS = 46;
 export const STEPS_PER_UNIT = 10;
