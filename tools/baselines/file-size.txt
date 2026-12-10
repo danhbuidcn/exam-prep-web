@@ -4,7 +4,6 @@
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 363	apps/web/scripts/e2e-s3.mjs
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
-305	apps/web/scripts/e2e-s2.mjs
 271	apps/web/scripts/e2e-s4.mjs
 236	apps/web/scripts/e2e-vocab-groups.mjs
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
