@@ -90,3 +90,8 @@ export async function noSideScroll(page, url) {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   ok(!wide, `no sideways scroll on ${url}`);
 }
+
+export async function noOverflowHere(page, label) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(overflow <= 0, `${label}: horizontal overflow ${overflow}px`);
+}
