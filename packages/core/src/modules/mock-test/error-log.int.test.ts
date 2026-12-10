@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hasContentDb } from "../../../platform/database/content-client";
-import { createTestUser, hasSupabase, type TestUser } from "../../../test/users";
-import { readErrorLog, setReason } from "./error-log";
-import { startAttempt, submitAttempt } from "./service/index";
+import { hasContentDb } from "../../platform/database/content-client";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
+import { readErrorLog, setReason } from "./index";
+import { startAttempt, submitAttempt } from "./index";
 
 const LISTENING_ID = "6b7731ae-691d-496a-b20d-31f171a6727a";
 

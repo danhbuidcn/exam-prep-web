@@ -19,7 +19,17 @@ function reading(): TestBody {
     questionFrom: from,
     questionTo: to,
     paragraphs: [{ label: "A", text: "Dogs bark." }],
-    groups: [{ id: `g${partNumber}`, sortOrder: 1, type: "short_answer", instructions: "x", questions: Array.from({ length: to - from + 1 }, (_, i) => q(from + i, { id: `r${from + i}`, evidenceSpan: { sectionIndex: partNumber - 1, start: 0, end: 4, text: "Dogs" } })) }],
+    groups: [
+      {
+        id: `g${partNumber}`,
+        sortOrder: 1,
+        type: "short_answer",
+        instructions: "x",
+        questions: Array.from({ length: to - from + 1 }, (_, i) =>
+          q(from + i, { id: `r${from + i}`, evidenceSpan: { sectionIndex: partNumber - 1, start: 0, end: 4, text: "Dogs" } }),
+        ),
+      },
+    ],
   });
   return { sections: [sec(1, 1, 13), sec(2, 14, 26), sec(3, 27, 40)] };
 }
@@ -29,8 +39,32 @@ describe("validateTestBody", () => {
     expect(validateTestBody(reading(), "reading")).toEqual([]);
   });
   it("sectionText joins paragraphs (reading) or transcript lines (listening)", () => {
-    expect(sectionText({ partNumber: 1, title: "", questionFrom: 1, questionTo: 1, groups: [], paragraphs: [{ label: "A", text: "one" }, { label: "B", text: "two" }] })).toBe("one\n\ntwo");
-    expect(sectionText({ partNumber: 1, title: "", questionFrom: 1, questionTo: 1, groups: [], transcript: [{ speaker: "A", text: "hi" }, { speaker: "B", text: "yo" }] })).toBe("hi\n\nyo");
+    expect(
+      sectionText({
+        partNumber: 1,
+        title: "",
+        questionFrom: 1,
+        questionTo: 1,
+        groups: [],
+        paragraphs: [
+          { label: "A", text: "one" },
+          { label: "B", text: "two" },
+        ],
+      }),
+    ).toBe("one\n\ntwo");
+    expect(
+      sectionText({
+        partNumber: 1,
+        title: "",
+        questionFrom: 1,
+        questionTo: 1,
+        groups: [],
+        transcript: [
+          { speaker: "A", text: "hi" },
+          { speaker: "B", text: "yo" },
+        ],
+      }),
+    ).toBe("hi\n\nyo");
   });
   it("reports a wrong section count", () => {
     const b = reading();

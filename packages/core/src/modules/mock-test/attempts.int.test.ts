@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers, TestBody } from "@exam-prep/shared";
-import { hasContentDb } from "../../../platform/database/content-client";
-import { getTestById } from "../content/tests-repo";
-import { testXpRef } from "../../progress";
-import { createTestUser, hasSupabase, type TestUser } from "../../../test/users";
-import { discardAttempt, getAttempt, readResult, saveProgress, startAttempt, submitAttempt, testForTaking } from "./service/index";
+import { hasContentDb } from "../../platform/database/content-client";
+import { getTestById } from "./index";
+import { testXpRef } from "../progress";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
+import { discardAttempt, getAttempt, readResult, saveProgress, startAttempt, submitAttempt, testForTaking } from "./index";
 
 const LISTENING_ID = "6b7731ae-691d-496a-b20d-31f171a6727a";
 const READING_GENERAL_ID = "d6f9cb5a-b0be-465d-a3fd-2ce9c9bc61cb";
@@ -132,7 +132,7 @@ describe.skipIf(!hasSupabase || !hasContentDb)("attempts service", () => {
 
 describe.skipIf(!hasSupabase || !hasContentDb)("test progress and history", () => {
   it("shows the open attempt, practised parts and a history entry with the title", async () => {
-    const { readHistory, readTestProgress } = await import("./service");
+    const { readHistory, readTestProgress } = await import("./index");
     const u = await createTestUser();
     const c = { db: u.client, userId: u.id };
     try {

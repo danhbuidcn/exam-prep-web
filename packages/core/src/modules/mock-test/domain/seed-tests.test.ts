@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { TestBody } from "@exam-prep/shared";
-import { gradeAttempt } from "../scoring/grade-test";
+import { gradeAttempt } from "./scoring/grade-test";
 import { validateTestBody } from "./validate-test";
 
 const dir = path.resolve(__dirname, "../../../../../../content/seed/ielts-tests");
@@ -26,7 +26,8 @@ describe("sample IELTS tests in content/seed", () => {
 
   it.each(seeds)("%s: the listed answers score full marks", (_file, seed) => {
     const answers: Record<string, { value: string | string[] }> = {};
-    for (const s of seed.body.sections) for (const g of s.groups) for (const q of g.questions) answers[q.id] = { value: (q.selectCount ?? 1) > 1 ? q.answers : q.answers[0] };
+    for (const s of seed.body.sections)
+      for (const g of s.groups) for (const q of g.questions) answers[q.id] = { value: (q.selectCount ?? 1) > 1 ? q.answers : q.answers[0] };
     expect(gradeAttempt(seed.body, answers).rawScore).toBe(40);
   });
 

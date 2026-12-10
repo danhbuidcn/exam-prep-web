@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cefrForBand, describeBand } from "@exam-prep/core/src/modules/mock-test/scoring";
+import { cefrForBand, describeBand } from "@exam-prep/core/src/modules/mock-test/domain/scoring/bands";
 import type { TestQuestion } from "@exam-prep/shared";
 import { RoadFinish } from "@/entities/learning-road";
 import { roadNodeOf } from "@/entities/learning-road";

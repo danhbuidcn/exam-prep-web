@@ -52,7 +52,6 @@
 240	apps/web/src/features/test-taker/ui/question-group.tsx
 240	packages/core/src/modules/writing-speaking/ai-handlers.ts
 239	apps/web/src/features/vocabulary/ui/entry-card.tsx
-238	packages/core/src/modules/mock-test/attempts/exam.ts
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
 232	packages/core/src/modules/sample/domain/data/speaking.ts
@@ -67,6 +66,7 @@
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
 211	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
+211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
 210	packages/shared/src/legal.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
 205	packages/core/src/modules/sample/domain/data/writing.ts

@@ -1,5 +1,5 @@
 import type { AttemptAnswer, AttemptAnswers, ErrorReason, TestBody, TestQuestion } from "@exam-prep/shared";
-import { gradeQuestion } from "./index";
+import { gradeQuestion } from "./bands";
 
 export type QuestionResult = { id: string; number: number; partNumber: number; points: number; max: number };
 export type PartResult = { partNumber: number; score: number; max: number };

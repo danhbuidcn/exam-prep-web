@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandForRawScore, cefrForBand, describeBand, gradeQuestion, overallBand, roundBand, speakingBand, writingBand } from "./index";
+import { bandForRawScore, cefrForBand, describeBand, gradeQuestion, overallBand, roundBand, speakingBand, writingBand } from "./bands";
 
 describe("roundBand", () => {
   it("rounds half-up to the nearest 0.5", () => {

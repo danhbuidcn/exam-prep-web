@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AttemptAnswers } from "@exam-prep/shared";
-import { hasContentDb } from "../../../platform/database/content-client";
-import { getTestById } from "../content/tests-repo";
-import { createTestUser, hasSupabase, type TestUser } from "../../../test/users";
-import { getExam, listExamSeries, readExamResult, startExam, startExamSection } from "./exam";
-import { submitAttempt, testForTaking } from "./service/index";
+import { hasContentDb } from "../../platform/database/content-client";
+import { getTestById } from "./index";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
+import { getExam, listExamSeries, readExamResult, startExam, startExamSection } from "./index";
+import { submitAttempt, testForTaking } from "./index";
 
 describe.skipIf(!hasSupabase || !hasContentDb)("exam mode", () => {
   let u: TestUser;

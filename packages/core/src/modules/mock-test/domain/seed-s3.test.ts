@@ -6,7 +6,20 @@ import { dictationWords, gradeGrammarAnswer } from "../../study";
 
 const seed = path.resolve(__dirname, "../../../../../../content/seed");
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
-const TOPICS = ["family", "education", "work", "health", "environment", "technology", "travel", "food", "shopping", "sports", "home", "society"];
+const TOPICS = [
+  "family",
+  "education",
+  "work",
+  "health",
+  "environment",
+  "technology",
+  "travel",
+  "food",
+  "shopping",
+  "sports",
+  "home",
+  "society",
+];
 
 interface Exercise {
   type: "recognition" | "fill" | "correct" | "transform";
@@ -70,12 +83,15 @@ describe("grammar content", () => {
     file.lessons.forEach((l, li) => {
       const where = `lesson ${li + 1}`;
       expect(l.slug, where).toBe(String(li + 1));
-      for (const k of ["name_en", "name_vi", "focus", "content_vi", "content_en"] as const) if (!l[k]?.trim()) problems.push(`${where}: missing ${k}`);
+      for (const k of ["name_en", "name_vi", "focus", "content_vi", "content_en"] as const)
+        if (!l[k]?.trim()) problems.push(`${where}: missing ${k}`);
       if (l.high_band_examples?.length !== 4) problems.push(`${where}: needs 4 high_band_examples`);
-      if (l.exercises.map((e) => e.type).join() !== expected.join()) problems.push(`${where}: exercise types/order must be ${JSON.stringify(order)}`);
+      if (l.exercises.map((e) => e.type).join() !== expected.join())
+        problems.push(`${where}: exercise types/order must be ${JSON.stringify(order)}`);
       l.exercises.forEach((e, ei) => exerciseProblems(e).forEach((p) => problems.push(`${where} ex ${ei + 1}: ${p}`)));
       const c = l.check;
-      if (!c || c.options?.length !== 4 || !(c.answer >= 0 && c.answer <= 3) || !c.prompt) problems.push(`${where}: check question needs prompt, 4 options, answer 0–3`);
+      if (!c || c.options?.length !== 4 || !(c.answer >= 0 && c.answer <= 3) || !c.prompt)
+        problems.push(`${where}: check question needs prompt, 4 options, answer 0–3`);
       const prompts = l.exercises.map((e) => e.prompt);
       if (new Set(prompts).size !== prompts.length) problems.push(`${where}: duplicate prompts`);
     });
@@ -103,7 +119,8 @@ describe("dictation content", () => {
       if (words.length < 4) problems.push(`sentence ${i + 1}: too short`);
       if (!s.vi?.trim()) problems.push(`sentence ${i + 1}: missing vi`);
       if (!Array.isArray(s.blanks) || s.blanks.length < 2 || s.blanks.length > 5) problems.push(`sentence ${i + 1}: 2–5 blanks`);
-      if (s.blanks?.some((b) => !Number.isInteger(b) || b < 0 || b >= words.length)) problems.push(`sentence ${i + 1}: blank index out of range`);
+      if (s.blanks?.some((b) => !Number.isInteger(b) || b < 0 || b >= words.length))
+        problems.push(`sentence ${i + 1}: blank index out of range`);
     });
     expect(problems).toEqual([]);
   });
@@ -132,19 +149,33 @@ describe("vocab extras content", () => {
 
   it("collocations: 12 topics × 20", () => {
     const rows = read(file("collocations.json")) as { topic: string; phrase: string; meaning_vi: string; example: string; cefr: string }[];
-    for (const t of TOPICS) expect(rows.filter((r) => r.topic === t), t).toHaveLength(20);
+    for (const t of TOPICS)
+      expect(
+        rows.filter((r) => r.topic === t),
+        t,
+      ).toHaveLength(20);
     expect(rows.every((r) => r.phrase && r.meaning_vi && r.example && ["A1", "A2", "B1", "B2"].includes(r.cefr))).toBe(true);
     expect(new Set(rows.map((r) => r.phrase)).size).toBe(rows.length);
   });
 
   it("phrasal verbs: 8 particles × 10", () => {
     const rows = read(file("phrasal-verbs.json")) as {
-      phrase: string; verb: string; particle: string; type: string; register: string; formal_alt: string | null;
-      senses: { definition_en: string; meaning_vi: string; example: string }[]; freq_rank: number;
+      phrase: string;
+      verb: string;
+      particle: string;
+      type: string;
+      register: string;
+      formal_alt: string | null;
+      senses: { definition_en: string; meaning_vi: string; example: string }[];
+      freq_rank: number;
     }[];
     const particles = new Set(rows.map((r) => r.particle));
     expect(particles.size).toBe(8);
-    for (const p of particles) expect(rows.filter((r) => r.particle === p), p).toHaveLength(10);
+    for (const p of particles)
+      expect(
+        rows.filter((r) => r.particle === p),
+        p,
+      ).toHaveLength(10);
     for (const r of rows) {
       expect(r.phrase, r.phrase).toBe(`${r.verb} ${r.particle}`);
       expect(["separable", "inseparable", "intransitive"]).toContain(r.type);
@@ -156,7 +187,16 @@ describe("vocab extras content", () => {
   });
 
   it("ideas: 2 topics × 8, both sides", () => {
-    const rows = read(file("ideas.json")) as { topic: string; side: string; claim: string; reason: string; example: string; explanation_vi: string; band: number; use_for: string[] }[];
+    const rows = read(file("ideas.json")) as {
+      topic: string;
+      side: string;
+      claim: string;
+      reason: string;
+      example: string;
+      explanation_vi: string;
+      band: number;
+      use_for: string[];
+    }[];
     const topics = new Set(rows.map((r) => r.topic));
     expect(topics.size).toBe(2);
     for (const t of topics) {

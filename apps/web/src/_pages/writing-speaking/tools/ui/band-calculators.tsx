@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { bandForRawScore, roundBand, speakingBand, writingBand } from "@exam-prep/core/src/modules/mock-test/scoring";
+import { bandForRawScore, roundBand, speakingBand, writingBand } from "@exam-prep/core/src/modules/mock-test/domain/scoring/bands";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
