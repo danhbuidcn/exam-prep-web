@@ -48,7 +48,7 @@ function memoryPorts() {
     findOpen: async () => null,
     listNewestFirst: async () => [...attempts].reverse(),
     saveProgress: async (id, progress) =>
-      Object.assign(
+      void Object.assign(
         attempts.find((attempt) => attempt.id === id)!,
         progress,
       ),

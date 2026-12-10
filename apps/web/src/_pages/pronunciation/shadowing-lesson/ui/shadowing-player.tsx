@@ -19,7 +19,7 @@ import {
   Volume2,
 } from "lucide-react";
 import type { ShadowLessonDetail } from "@exam-prep/core";
-import { autoStopSeconds, shadowLabel, type ShadowScore } from "@exam-prep/core/src/modules/shadowing/score";
+import { autoStopSeconds, shadowLabel, type ShadowScore } from "@exam-prep/core/src/modules/shadowing/domain/score";
 import { s3Action } from "@/shared/api";
 import { s4Upload } from "@/shared/api";
 import { scoreShadowAction } from "@/shared/api";

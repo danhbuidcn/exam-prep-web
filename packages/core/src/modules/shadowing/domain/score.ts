@@ -1,4 +1,4 @@
-import { dictationToken } from "../study";
+import { dictationToken } from "../../study";
 
 export type ShadowMark = "ok" | "bad" | "miss";
 export type ShadowWord = { text: string; mark: ShadowMark | null };
