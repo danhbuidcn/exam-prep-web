@@ -6,7 +6,6 @@ export * from "./survey";
 export * from "./study-plan";
 export * from "./onboarding-steps";
 export * from "./nav";
-export * from "./legal";
 export * from "./test-body";
 export * from "./list";
 export * from "./errors";

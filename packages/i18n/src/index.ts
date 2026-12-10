@@ -24,3 +24,5 @@ export type ValidationCode = keyof typeof validationVi;
 export type { Messages };
 export { guideContent } from "./guide-content";
 export type * from "./guide-types";
+export { LEGAL_UPDATED, legalContent } from "./legal-content";
+export type * from "./legal-types";

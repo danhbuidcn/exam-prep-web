@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text } from "react-native";
-import { LEGAL, LEGAL_UPDATED, type LegalKind } from "@exam-prep/shared";
+import { LEGAL_UPDATED, legalContent, type LegalKind } from "@exam-prep/i18n";
 
 import { AppScreen } from "@/features/shell/AppScreen";
 
@@ -9,7 +9,7 @@ import { AppScreen } from "@/features/shell/AppScreen";
 export default function Legal() {
   const { t } = useTranslation();
   const { kind } = useLocalSearchParams<{ kind: string }>();
-  const doc = LEGAL[kind === "privacy" ? "privacy" : ("terms" satisfies LegalKind)];
+  const doc = legalContent("vi")[kind === "privacy" ? "privacy" : ("terms" satisfies LegalKind)];
   return (
     <AppScreen title={doc.title} back>
       <ScrollView contentContainerStyle={s.content}>

@@ -1,4 +1,3 @@
-91	packages/shared/src/legal.ts
 61	packages/core/src/modules/sample/domain/data/speaking.ts
 50	packages/core/src/modules/sample/domain/data/writing.ts
 48	packages/core/src/platform/ai/demo-ai-provider.ts

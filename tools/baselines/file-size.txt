@@ -63,6 +63,5 @@
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
 211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
-210	packages/shared/src/legal.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
 205	packages/core/src/modules/sample/domain/data/writing.ts
