@@ -45,16 +45,6 @@ export { ColoredWord, KeywordText, partsSpell, splitAtForm, type Part } from "./
 export { MyWordsView } from "./ui/my-words";
 export { withBold } from "./ui/with-bold";
 export { SrsSettingsDialog } from "./ui/srs-settings-dialog";
-export {
-  Chip,
-  EmptyCard,
-  FilterChips,
-  LinkSwitch,
-  ListenButtons,
-  LoadError,
-  ProgressBar3,
-  SaveButton,
-  ShowMore,
-  WordCard,
-  say,
-} from "./ui/vocab-parts";
+export { Chip, EmptyCard, FilterChips, LinkSwitch, ListenButtons, LoadError, ProgressBar3, ShowMore } from "./ui/vocab-parts";
+export { SaveButton, WordCard } from "./ui/word-card";
+export { say } from "./model/say-word";
