@@ -24,7 +24,7 @@ import {
 } from "./path";
 import { SOUNDS } from "./sounds";
 
-const unitsDir = path.resolve(__dirname, "../../../../../content/pronunciation/units");
+const unitsDir = path.resolve(__dirname, "../../../../../../content/pronunciation/units");
 const units = readdirSync(unitsDir)
   .filter((f) => /^unit-\d\.json$/.test(f))
   .map((f) => JSON.parse(readFileSync(path.join(unitsDir, f), "utf8")) as { unit: number; steps: { no: number; items: PronItem[] }[] });

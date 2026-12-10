@@ -57,7 +57,7 @@
 234	apps/web/src/shared/ui/date-picker.tsx
 232	packages/core/src/modules/sample/domain/data/speaking.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
-230	packages/core/src/modules/pronunciation/pronunciation.test.ts
+230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
 224	apps/web/src/features/tutor/ui/tutor-message.tsx
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
@@ -66,7 +66,6 @@
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-217	packages/core/src/modules/grammar/grammar-service/lesson.ts
 211	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
 210	packages/shared/src/legal.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx

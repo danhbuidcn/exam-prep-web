@@ -1,5 +1,5 @@
-import { type PronAnswer, type PronItem, type PronItemType, type PronItemView } from "../grade";
-import { type PronStepKind, type PronStepState } from "../path";
+import { type PronAnswer, type PronItem, type PronItemType, type PronItemView } from "./grade";
+import { type PronStepKind, type PronStepState } from "./path";
 
 export type CardRow = {
   heading: string;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import { SOUND_FAMILIES, SOUNDS, type Sound } from "@exam-prep/core/src/modules/pronunciation/sounds";
+import { SOUND_FAMILIES, SOUNDS, type Sound } from "@exam-prep/core/src/modules/pronunciation/domain/sounds";
 import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { frameStateOf, type SearchParams } from "@/shared/lib";
 import { PRON_HREF } from "@/features/pronunciation";

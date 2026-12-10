@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import type { PronItem, PronLearnerItem } from "@exam-prep/core";
-import { gradeItem, itemForLearner } from "@exam-prep/core/src/modules/pronunciation/grade";
+import { gradeItem, itemForLearner } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
 import { answerOf, answerText, blankDraft, isReady, ItemStage, type Checked, type Draft } from "./pronunciation-items";
 
 const through: PronItem = {
