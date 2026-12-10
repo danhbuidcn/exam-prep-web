@@ -26,4 +26,4 @@ tar --exclude=.git --exclude=node_modules --exclude=.next --exclude='.env.local'
   --exclude=./apps/mobile/android --exclude=./apps/mobile/dist --exclude=./apps/mobile/.env \
   -cf - . | tar -xf - -C "$SRC"
 cd "$SRC"
-npx -y vercel@latest deploy --prod --yes --token "$TOKEN"
+npx -y vercel@latest deploy --prod --yes --token "$TOKEN" "$@"
