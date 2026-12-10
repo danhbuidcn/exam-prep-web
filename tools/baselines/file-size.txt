@@ -32,5 +32,4 @@
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-216	apps/web/src/features/tutor/ui/tutor-message.tsx
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
