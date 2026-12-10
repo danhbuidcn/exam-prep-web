@@ -33,7 +33,7 @@ function WhyBand9({ analysis, locale }: { analysis: Analysis[]; locale: Locale }
         {analysis.map((a) => (
           <div key={a.criterion} className={card}>
             <b className="text-sm text-primary-text">{t(locale, `s6.samples.crit.${a.criterion}`)}</b>
-            <p className="mt-1.5 text-sm leading-relaxed">{a.vi}</p>
+            <p className="mt-1.5 text-sm leading-relaxed">{a.note}</p>
             <blockquote className="mt-2 border-l-2 border-primary/50 pl-3 text-sm italic text-muted-foreground">{a.quote}</blockquote>
           </div>
         ))}
@@ -96,10 +96,12 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const locale = toLocale((await getProfile()).locale);
   const tr = (key: string) => t(locale, key);
-  const sample = getSample(slug);
+  const sample = getSample(slug, locale);
   if (!sample) notFound();
   const writing = sample.kind === "writing";
-  const others = (writing ? listSamples("writing") : listSamples("speaking")).filter((s) => s.slug !== sample.slug).slice(0, 6);
+  const others = (writing ? listSamples("writing", { locale }) : listSamples("speaking", { locale }))
+    .filter((s) => s.slug !== sample.slug)
+    .slice(0, 6);
   const cta = writing ? (
     <Link
       href="/ielts/mock-tests?skill=writing"

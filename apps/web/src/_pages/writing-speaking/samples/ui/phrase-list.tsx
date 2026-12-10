@@ -34,7 +34,7 @@ export function PhraseList({
       await s3Action("POST", "/ielts/vocab/words", {
         kind: "collocation",
         text: p.en,
-        meaning: p.vi,
+        meaning: p.meaning,
         source,
         sourceTitle: sampleTitle,
         context: p.example,
@@ -62,7 +62,7 @@ export function PhraseList({
           </div>
           {open.has(i) && (
             <p className="mt-2 text-sm text-muted-foreground">
-              {p.vi}
+              {p.meaning}
               <br />
               <em>{p.example}</em>
             </p>

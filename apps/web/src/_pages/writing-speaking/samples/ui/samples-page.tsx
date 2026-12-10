@@ -20,6 +20,7 @@ export async function SamplesPage({ searchParams }: { searchParams: Promise<Sear
   const result = samplePage(
     speaking ? "speaking" : "writing",
     Object.fromEntries(Object.entries(query).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])),
+    locale,
   );
   const filters: ListFilterDef[] = speaking
     ? [

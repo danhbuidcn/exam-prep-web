@@ -50,7 +50,6 @@
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
 233	packages/core/src/modules/writing-speaking/ws.int.test.ts
-232	packages/core/src/modules/sample/domain/data/speaking.ts
 231	packages/core/src/modules/study-plan/infrastructure/supabase-plan-store.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
@@ -62,6 +61,7 @@
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
+218	packages/core/src/modules/sample/domain/data/speaking.ts
 211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
-205	packages/core/src/modules/sample/domain/data/writing.ts
+201	packages/core/src/modules/sample/domain/data/writing.ts

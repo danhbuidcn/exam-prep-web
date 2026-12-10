@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ALL_SAMPLES, countSamples, countWords, fold, getSample, listSamples, sampleWordCount } from "./search";
+import { samplesIn, countSamples, countWords, fold, getSample, listSamples, sampleWordCount } from "./search";
 
 describe("sample content", () => {
   it("has unique slugs and 6 phrases, 4 criteria and a FAQ on each sample", () => {
-    expect(new Set(ALL_SAMPLES.map((s) => s.slug)).size).toBe(ALL_SAMPLES.length);
-    for (const s of ALL_SAMPLES) {
+    expect(new Set(samplesIn().map((s) => s.slug)).size).toBe(samplesIn().length);
+    for (const s of samplesIn()) {
       expect(s.phrases).toHaveLength(6);
       expect(s.analysis).toHaveLength(4);
       expect(new Set(s.analysis.map((a) => a.criterion)).size).toBe(4);
@@ -13,7 +13,7 @@ describe("sample content", () => {
   });
 
   it("each analysis quote appears in the sample text", () => {
-    for (const s of ALL_SAMPLES) {
+    for (const s of samplesIn()) {
       const text = s.kind === "writing" ? s.paragraphs.join(" ") : s.items.map((i) => i.answer).join(" ");
       for (const a of s.analysis) expect(text, `${s.slug}: ${a.quote}`).toContain(a.quote);
     }
@@ -39,7 +39,7 @@ describe("sample content", () => {
 
 describe("search", () => {
   it("counts per skill", () => {
-    expect(countSamples("writing") + countSamples("speaking")).toBe(ALL_SAMPLES.length);
+    expect(countSamples("writing") + countSamples("speaking")).toBe(samplesIn().length);
   });
   it("matches title and keywords, ignoring accents and case", () => {
     expect(listSamples("writing", { q: "REMOTE" })).toHaveLength(1);
