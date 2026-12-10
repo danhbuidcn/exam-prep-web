@@ -1,5 +1,5 @@
 ## Handoff
-- 2026-12-10 (chiều): P4b xong 11/16 module theo mẫu `domain/` · `application/` (nhận `ports`) · `infrastructure/` · `index.ts` nối `portsOf(ctx)`; test hành vi dùng repository trong bộ nhớ. Kernel `study` nhận thêm SkillCode/Tier/PlanKind/dayNumber/shuffleOptions (domain chỉ được import `study`). Module gọi hàm module khác qua `sources` đã bind ctx (mẫu `learning-road/application/road-ports.ts`). Deploy PROD 960029df. Tiếp: study-plan, vocabulary, writing-speaking (còn sample, tutor đã thuần). Test AI local báo `quota` (hết hạn mức AI chung trong ngày của DB local), không phải lỗi code.
+- 2026-12-10 (tối): P4b xong 13/16 module (thêm study-plan 2426889b). Mẫu: `domain/` thuần + port · `application/` nhận `ports` (gọi module khác qua index hoặc qua `sources` đã bind ctx) · `infrastructure/` Supabase · `index.ts` nối `portsOf(ctx)`, giữ chữ ký `(ctx, …)`. Còn: vocabulary (≈57 chỗ gọi DB trong vocab-service, group-service, srs-service), writing-speaking (≈3k dòng). Làm từng service con, mỗi phần 1 commit. Test AI local báo `quota` (hết hạn mức AI chung trong ngày của DB local), không phải lỗi code.
 - 2026-12-09 (khuya): P1–P3 xong + deploy PROD (381ff7df). `src/` chỉ còn `_app`, `_pages`, `features`, `entities`, `shared`; `components/`, `lib/` đã xoá. Máy kiểm mới: `missing-assets`, `server-code-in-shared-layers` (không cho baseline). Next `optimizePackageImports` tự lấy mọi slice (đo: trung vị JS tải lần đầu 200 kB, không có thì 321 kB). Lỗi E1 đã sửa: 404 ở Ngữ pháp/Từ vựng/Chính tả/Phát âm (c7fdd537). Tiếp: P4 core, P5 api, P6 nội dung tiếng Việt → `packages/i18n/src/vi`, P7 tách 73 file > 200 dòng + đổi tên viết tắt (`s3Action`, `s4Action`…).
 - 2026-12-09 (tối): P1 xong, i18n thành package riêng. Tiếp: P2 (tách component > 200 dòng, trả `components/`, `lib/` về slice). Dev Docker có `node_modules` riêng: thêm package → `docker exec exam-prep-web-web-1 sh -c "cd /app && npm install"`.
 - 2026-12-09: đang P1b. Mỗi khu vực: `importers.mjs` xem ai dùng file → TSV dời file (`move-files.mjs`) + TSV page (`page-to-slice.mjs`) → `normalize-imports.mjs` → tsc, steiger, vitest, `--write-baseline` (tổng không đổi), `route-smoke.mjs` → commit. Lỗi tìm thấy: link Cài đặt → `/ielts/placement` 404 (đã sửa b41872a3).
@@ -47,7 +47,8 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
   - [ ] P4b — trong từng module tách `domain` / `application` / `infrastructure`, application nhận repository qua tham số
     - [x] account, app-config (393b5efd, 75e454b8) · dictation (0f1c4234) · shadowing (29af3e3d) · progress (abffeb68) · grammar (46d92546) — deploy PROD READY
     - [x] pronunciation (e912dc71) · lesson (fc5e55b4) · mock-test (4aa73ce7) · kernel study (e7bd1ff4) · learning-road (960029df) — deploy PROD READY
-    - [ ] study-plan · vocabulary · writing-speaking
+    - [x] study-plan (2426889b)
+    - [ ] vocabulary · writing-speaking
 - [ ] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
 - [ ] P6 — ✅ owner 2026-12-09 "tách i18n ra một folder, module riêng": package `packages/i18n` (`@exam-prep/i18n`) với `src/vi/`, `src/en/` (db063013). Còn: key có tiền tố; chuyển chữ Việt còn trong core/shared/guide (37 file trong baseline `vietnamese`) vào `vi/`
 - [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter
