@@ -7,7 +7,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import { FilterControl, SearchBox } from "./list-controls";
 import { Pager } from "./list-pager";
-import { ListFilterDef, ListFrameState, Patch, useListNav } from "./use-list-nav";
+import { useListNav, type ListFilterDef, type ListFrameState, type Patch } from "./use-list-nav";
 
 export function ListFrame({
   locale,
