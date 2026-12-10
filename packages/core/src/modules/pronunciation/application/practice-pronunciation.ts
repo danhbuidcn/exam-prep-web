@@ -1,7 +1,7 @@
 import { AppError } from "@exam-prep/shared";
 import { gradeItem, gradeSay, type PronAnswer } from "../domain/grade";
 import { itemsForRun } from "../domain/pronunciation-content";
-import type { AttemptRow, PronCheck, PronLearnerItem, PronSayCheck, StoredAnswer } from "../domain/pronunciation-types";
+import type { AttemptRow, PronCheck, PronKey, PronLearnerItem, PronSayCheck, StoredAnswer } from "../domain/pronunciation-types";
 import { stepOrThrow, type PronunciationPorts } from "./pronunciation-ports";
 import { learnerItem } from "./read-pronunciation-path";
 
@@ -14,14 +14,19 @@ export async function attemptOrThrow(ports: PronunciationPorts, id: string): Pro
 export async function startPronunciationAttempt(
   ports: PronunciationPorts,
   code: string,
-): Promise<{ id: string; items: PronLearnerItem[] }> {
+): Promise<{ id: string; items: PronLearnerItem[]; keys: PronKey[] }> {
   const { content, step } = await stepOrThrow(ports, code);
   const mistakes = step.kind === "review" ? await ports.mistakes.open(ports.userId, step.unitNo - 1) : [];
   const refs = itemsForRun(content, step, mistakes);
   if (!refs.length) throw new AppError("step_has_no_items");
   await ports.attempts.deleteOpen(ports.userId, code);
   const { id } = await ports.attempts.create(ports.userId, step, refs);
-  return { id, items: refs.map((ref, index) => learnerItem(ports, content.items.get(ref)!, index)) };
+  const rows = refs.map((ref) => content.items.get(ref)!);
+  return {
+    id,
+    items: rows.map((row, index) => learnerItem(ports, row, index)),
+    keys: rows.map((row) => ({ item: row.body, audioUrl: ports.content.audioUrl(row.audio_path) })),
+  };
 }
 
 async function attemptItem(ports: PronunciationPorts, attemptId: string, index: number) {

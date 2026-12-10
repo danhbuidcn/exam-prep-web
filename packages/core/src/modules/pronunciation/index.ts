@@ -51,6 +51,7 @@ export {
 export type {
   PronCard,
   PronCheck,
+  PronKey,
   PronLearnerItem,
   PronPathStep,
   PronPathUnit,

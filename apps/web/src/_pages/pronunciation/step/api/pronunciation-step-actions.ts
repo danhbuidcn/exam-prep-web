@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import type { PronAnswer, PronCheck, PronLearnerItem, PronResult, PronSayCheck } from "@exam-prep/core";
+import type { PronAnswer, PronCheck, PronKey, PronLearnerItem, PronResult, PronSayCheck } from "@exam-prep/core";
 import { callApi, callApiForm } from "@/shared/server";
 
 const STEP = /^s[0-7]-([1-9]|10)$/;
 const UUID = /^[0-9a-f-]{36}$/i;
 
-type Outcome<T> = { ok: true; value: T } | { ok: false };
+export type Outcome<T> = { ok: true; value: T } | { ok: false };
 
 async function attempt<T>(run: () => Promise<T>): Promise<Outcome<T>> {
   try {
@@ -19,7 +19,7 @@ async function attempt<T>(run: () => Promise<T>): Promise<Outcome<T>> {
   }
 }
 
-export async function startPronAction(code: string): Promise<Outcome<{ id: string; items: PronLearnerItem[] }>> {
+export async function startPronAction(code: string): Promise<Outcome<{ id: string; items: PronLearnerItem[]; keys: PronKey[] }>> {
   if (!STEP.test(code)) return { ok: false };
   return attempt(() => callApi("POST", `/ielts/pronunciation/steps/${code}/attempts`));
 }

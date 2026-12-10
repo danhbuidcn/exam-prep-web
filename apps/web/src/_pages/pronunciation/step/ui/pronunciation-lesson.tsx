@@ -22,39 +22,24 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import type { PronCard, PronLearnerItem, PronResult, PronStepView } from "@exam-prep/core";
+import type { PronAnswer, PronCard, PronKey, PronLearnerItem, PronResult, PronStepView } from "@exam-prep/core";
+import { gradeItem } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
 import { RoadFinish, ROAD_HREF } from "@/entities/learning-road";
-import { SpeedPicker, storedRate, TAKE_COLUMN, TAKE_STAGE, TakeHeader, useAudioRate, useCtrlReplay, useEnterKey } from "@/shared/ui";
+import { SpeedPicker, TAKE_COLUMN, TAKE_STAGE, TakeHeader, useAudioRate, useEnterKey } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn, fill, useRecorder } from "@/shared/lib";
-import { answerPronAction, finishPronAction, sayPronAction, startPronAction } from "../api/pronunciation-step-actions";
+import { finishPronAction, sayPronAction, startPronAction } from "../api/pronunciation-step-actions";
 import { nextName, PRON_HREF, stepFull, stepName } from "@/features/pronunciation";
+import { preloadAudio, useAnswerQueue, usePlayer } from "./pron-run";
 import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Checked, type Draft } from "./pronunciation-items";
 
-type Run = { id: string; items: PronLearnerItem[]; queue: number[]; pos: number; first: Record<number, boolean> };
+type Run = { id: string; items: PronLearnerItem[]; keys: PronKey[]; queue: number[]; pos: number; first: Record<number, boolean> };
 type Phase = "cards" | "ex" | "result";
-function usePlayer() {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const last = useRef<{ url: string; rate?: number } | null>(null);
-  useEffect(() => () => audio.current?.pause(), []);
-  const play = useCallback((url: string | null, rate?: number) => {
-    if (!url) return;
-    last.current = { url, rate };
-    const el = audio.current ?? new Audio();
-    audio.current = el;
-    el.pause();
-    el.src = url;
-    el.playbackRate = rate ?? storedRate();
-    void el.play().catch(() => undefined);
-  }, []);
-  useCtrlReplay(() => last.current && play(last.current.url, last.current.rate));
-  return play;
-}
-
 export function PronLesson({ step, locale, roadNode }: { step: PronStepView; locale: Locale; roadNode: string | null }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const router = useRouter();
   const play = usePlayer();
+  const answers = useAnswerQueue();
   const [audioRate, setAudioRate] = useAudioRate();
   const recorder = useRecorder();
   const hasCards = step.cards.length > 0;
@@ -71,14 +56,17 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   const title = tr("pron.lessonTitle", { u: step.unitNo, step: stepFull(locale, step) });
   const exitHref = roadNode ? ROAD_HREF : PRON_HREF;
 
+  const prefetched = useRef<ReturnType<typeof startPronAction> | null>(null);
   const start = useCallback(async () => {
     setBusy("start");
     setFailed(null);
-    const out = await startPronAction(step.code);
+    const out = await (prefetched.current ?? startPronAction(step.code));
+    prefetched.current = null;
     setBusy(null);
     if (!out.ok) return setFailed("start");
-    const { id, items } = out.value;
-    setRun({ id, items, queue: items.map((_, i) => i), pos: 0, first: {} });
+    const { id, items, keys } = out.value;
+    preloadAudio([...items.map((i) => i.audioUrl), ...keys.map((k) => k.audioUrl)]);
+    setRun({ id, items, keys, queue: items.map((_, i) => i), pos: 0, first: {} });
     setDraft(blankDraft(items[0]));
     setChecked(null);
     setResult(null);
@@ -87,10 +75,12 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
 
   const started = useRef(false);
   useEffect(() => {
-    if (hasCards || started.current) return;
+    if (started.current) return;
     started.current = true;
-    void start();
-  }, [hasCards, start]);
+    if (!hasCards) return void start();
+    preloadAudio(step.cards.flatMap((c) => c.examples.map((ex) => ex.audioUrl)));
+    prefetched.current = startPronAction(step.code);
+  }, [hasCards, start, step]);
 
   const index = run ? run.queue[run.pos] : -1;
   const item = run ? run.items[index] : null;
@@ -103,23 +93,14 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     setRun({ ...run, first: { ...run.first, [index]: outcome.correct }, queue: outcome.correct ? run.queue : [...run.queue, index] });
   };
 
-  const check = async () => {
-    if (!run || !item || !draft || !isReady(item, draft) || busy) return;
-    setBusy("check");
-    const out = await answerPronAction(run.id, index, answerOf(item, draft));
-    setBusy(null);
-    if (!out.ok) return toast.error(tr("pron.error"));
-    settle({ correct: out.value.correct, counted: true, item: out.value.item, audioUrl: out.value.audioUrl });
-  };
-
-  const skip = async () => {
+  const answer = (value: PronAnswer, skipped?: boolean) => {
     if (!run || !item || busy) return;
-    setBusy("check");
-    const out = await answerPronAction(run.id, index, { skip: true });
-    setBusy(null);
-    if (!out.ok) return toast.error(tr("pron.error"));
-    settle({ correct: false, counted: true, skipped: true, item: out.value.item, audioUrl: out.value.audioUrl });
+    const key = run.keys[index];
+    settle({ correct: !skipped && gradeItem(key.item, value), counted: true, skipped, item: key.item, audioUrl: key.audioUrl });
+    answers.send(run.id, index, value);
   };
+  const check = () => item && draft && isReady(item, draft) && answer(answerOf(item, draft));
+  const skip = () => answer({ skip: true }, true);
 
   const record = async () => {
     if (!run || !item || busy) return;
@@ -143,6 +124,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     if (!run) return;
     setBusy("finish");
     setFailed(null);
+    await answers.settled();
     const out = await finishPronAction(run.id);
     setBusy(null);
     if (!out.ok) return setFailed("finish");
@@ -164,7 +146,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
   useEnterKey(() => {
     if (phase !== "ex" || !item || !draft || busy) return;
     if (checked) next();
-    else if (item.type !== "say" && isReady(item, draft)) void check();
+    else if (item.type !== "say" && isReady(item, draft)) check();
   });
 
   let label: string;
@@ -303,7 +285,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
               locale={locale}
               onDraft={setDraft}
               onPlay={play}
-              onSubmit={() => void check()}
+              onSubmit={() => check()}
               onPickFirst={() => toast(tr("pron.pickFirst"), { description: tr("pron.pickFirstBody") })}
             />
             {item.type === "say" && !checked && (
@@ -348,7 +330,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
                 <button
                   type="button"
                   className="pn-btn ghost"
-                  onClick={() => void skip()}
+                  onClick={() => skip()}
                   disabled={busy != null || recorder.recording}
                   data-testid="pn-skip"
                 >
@@ -363,7 +345,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
                 <button
                   type="button"
                   className="pn-btn pri"
-                  onClick={() => void check()}
+                  onClick={() => check()}
                   disabled={!isReady(item, draft) || busy != null}
                   data-testid="pn-check"
                 >

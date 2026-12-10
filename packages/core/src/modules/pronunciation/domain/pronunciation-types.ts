@@ -79,6 +79,7 @@ export type PronPathView = {
 };
 export type PronStepView = PronPathStep & { unitNameVi: string; unitNameEn: string; cards: PronCard[]; next: PronStepRef | null };
 export type PronLearnerItem = PronItemView & { index: number; audioUrl: string | null };
+export type PronKey = { item: PronItem; audioUrl: string | null };
 export type PronCheck = { correct: boolean; first: boolean; counted: boolean; item: PronItem; audioUrl: string | null };
 export type PronSayCheck = PronCheck & { available: boolean; heard: string | null; score: number | null };
 export type PronWrongItem = { index: number; item: PronItem; label: string; audioUrl: string | null };

@@ -98,6 +98,7 @@ describe("pronunciation flow", () => {
     const { ports } = memoryPorts("my knee hurts");
     const started = await startPronunciationAttempt(ports, "u0-1");
     expect(started.items).toHaveLength(2);
+    expect(started.keys.map((key) => key.item.type)).toEqual(started.items.map((item) => item.type));
     expect((await answerPronunciationItem(ports, started.id, { index: 0, value: 0 })).first).toBe(true);
     expect((await answerPronunciationItem(ports, started.id, { index: 0, value: 2 })).first).toBe(false);
     const said = await sayPronunciationItem(ports, started.id, {
