@@ -8,5 +8,3 @@
 271	apps/web/scripts/e2e-s4.mjs
 236	apps/web/scripts/e2e-vocab-groups.mjs
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
-218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
