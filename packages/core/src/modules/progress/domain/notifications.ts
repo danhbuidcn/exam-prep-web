@@ -1,7 +1,3 @@
-import { readProfile } from "../account";
-import { readTodayTasks } from "../learning-road";
-import type { UserContext } from "../../platform/user-context";
-import { getProgressSummary } from "./service";
 import { dayNumber, localDay } from "./streak";
 
 export type NotificationKind = "plan_left" | "srs_due" | "streak" | "done" | "badge" | "note";
@@ -19,18 +15,30 @@ export type NotificationItem = {
 
 export type NotificationsView = { today: string; items: NotificationItem[] };
 
+export type XpEvent = { kind: string; amount: number; created_at: string };
+export type StoredNotification = {
+  id: string;
+  kind: string;
+  title: string;
+  body: string;
+  link: string | null;
+  read_at: string | null;
+  created_at: string;
+};
+export type StepLeft = { count: number; minutes: number; step: number };
+
 export type NotificationsInput = {
   today: string;
   timezone: string;
-  stepLeft: { count: number; minutes: number; step: number } | null;
+  stepLeft: StepLeft | null;
   due: number;
   streak: number;
   metToday: boolean;
-  events: { kind: string; amount: number; created_at: string }[];
-  stored: { id: string; kind: string; title: string; body: string; link: string | null; read_at: string | null; created_at: string }[];
+  events: XpEvent[];
+  stored: StoredNotification[];
 };
 
-const RECENT_DONE = 4;
+export const RECENT_DONE = 4;
 
 const DONE_HREF: Record<string, string> = {
   vocab_session: "/ielts/vocab",
@@ -95,58 +103,4 @@ export function buildNotifications(input: NotificationsInput): NotificationsView
 
   const items = [...reminders, ...dated.map(({ at: _at, ...item }) => item)].sort((a, b) => a.group - b.group);
   return { today, items };
-}
-
-async function countDue({ db }: UserContext): Promise<number> {
-  const { count, error } = await db.from("srs_cards").select("id", { count: "exact", head: true }).lte("due", new Date().toISOString());
-  if (error) throw error;
-  return count ?? 0;
-}
-
-async function stepLeft(ctx: UserContext): Promise<NotificationsInput["stepLeft"]> {
-  try {
-    const tasks = await readTodayTasks(ctx);
-    return { count: tasks.left, minutes: tasks.minutesLeft, step: tasks.step };
-  } catch {
-    return null;
-  }
-}
-
-export async function readNotifications(ctx: UserContext): Promise<NotificationsView> {
-  const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
-  const profile = readProfile(ctx);
-  const [{ timezone }, progress, due, left, events, stored] = await Promise.all([
-    profile,
-    getProgressSummary(ctx, profile),
-    countDue(ctx),
-    stepLeft(ctx),
-    ctx.db
-      .from("xp_events")
-      .select("kind, amount, created_at")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(RECENT_DONE),
-    ctx.db
-      .from("notifications")
-      .select("id, kind, title, body, link, read_at, created_at")
-      .order("created_at", { ascending: false })
-      .limit(30),
-  ]);
-  if (events.error) throw events.error;
-  if (stored.error) throw stored.error;
-  return buildNotifications({
-    today: localDay(new Date(), timezone),
-    timezone,
-    stepLeft: left,
-    due,
-    streak: progress.streak,
-    metToday: progress.goal.met,
-    events: events.data ?? [],
-    stored: stored.data ?? [],
-  });
-}
-
-export async function markNotificationsRead({ db, userId }: UserContext): Promise<void> {
-  const { error } = await db.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", userId).is("read_at", null);
-  if (error) throw error;
 }

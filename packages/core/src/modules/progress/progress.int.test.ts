@@ -16,7 +16,7 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
   });
 
   it("awards XP and reports a summary", async () => {
-    const { awardXp, getProgressSummary } = await import("./service");
+    const { awardXp, getProgressSummary } = await import("./index");
     const before = await getProgressSummary(ctx);
     expect(before).toEqual({ xp: 0, level: 1, streak: 0, goal: { xpToday: 0, goalXp: expect.any(Number), met: false } });
     const res = await awardXp(ctx, "listening_drill", "test");
@@ -28,7 +28,7 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
   });
 
   it("awardXpOnce pays an event once and leaves the streak and total alone on a repeat", async () => {
-    const { awardXpOnce, getProgressSummary } = await import("./service");
+    const { awardXpOnce, getProgressSummary } = await import("./index");
     const before = await getProgressSummary(ctx);
     expect(await awardXpOnce(ctx, "vocab_session", "session-1")).toBe(true);
     expect(await awardXpOnce(ctx, "vocab_session", "session-1")).toBe(false);
@@ -38,7 +38,7 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
   });
 
   it("continues a streak from yesterday, resets after a gap, and awards streak and level badges once", async () => {
-    const { awardXp } = await import("./service");
+    const { awardXp } = await import("./index");
     const day = (offset: number) =>
       new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(Date.now() - offset * 86_400_000));
     const seeded = await user.client
@@ -61,7 +61,7 @@ describe.skipIf(!hasSupabase)("progress service (integration)", () => {
   });
 
   it("counts full tests for the first_test badge", async () => {
-    const { awardXp } = await import("./service");
+    const { awardXp } = await import("./index");
     const res = await awardXp(ctx, "reading_full", "full-1");
     expect(res.newBadges).toContain("first_test");
   });

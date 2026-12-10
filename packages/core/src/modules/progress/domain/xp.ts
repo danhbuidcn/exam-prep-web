@@ -45,3 +45,13 @@ export function levelFromXp(total: number): { level: number; current: number; ne
   const start = xpForLevel(level);
   return { level, current: total - start, next: xpForLevel(level + 1) - start };
 }
+
+export function testXpRef(testRef: string, parts: readonly number[] = []): string {
+  return parts.length ? `test:${testRef}#${[...parts].sort((a, b) => a - b).join("")}` : `test:${testRef}`;
+}
+
+export class XpAlreadyAwarded extends Error {
+  constructor() {
+    super("xp_already_awarded");
+  }
+}
