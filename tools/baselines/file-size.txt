@@ -27,7 +27,6 @@
 322	apps/web/src/_pages/writing-speaking/writing-test/ui/writing-screen.tsx
 315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
 313	packages/core/src/modules/study-plan/domain/plan-logic.test.ts
-313	packages/core/src/platform/ai/demo-ai-provider.ts
 310	apps/web/src/_pages/road/milestone/ui/milestone-screen.tsx
 309	apps/web/src/_pages/account/settings/ui/settings-list.tsx
 309	apps/web/src/_pages/road/stage-exam/ui/stage-exam-runner.tsx

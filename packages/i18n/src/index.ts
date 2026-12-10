@@ -30,3 +30,5 @@ export { lessonContent } from "./lesson-content";
 export type * from "./lesson-types";
 export { sampleNotes } from "./sample-notes";
 export type * from "./sample-notes-types";
+export { demoAiText } from "./demo-ai";
+export type * from "./demo-ai-types";

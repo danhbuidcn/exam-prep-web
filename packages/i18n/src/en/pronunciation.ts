@@ -89,7 +89,6 @@ export const pronunciationEn = {
     toExercises: "Start exercises",
     swipe: "Swipe to change card",
     listen: "Listen to {w}",
-    listenSlow: "Listen slowly to {w}",
     listenWord: "the word",
     listenSentence: "the sentence",
     listenPhrase: "the phrase",

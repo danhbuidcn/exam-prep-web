@@ -86,7 +86,6 @@ export const pronunciationVi = {
     toExercises: "Làm bài tập",
     swipe: "Vuốt ngang để đổi thẻ",
     listen: "Nghe {w}",
-    listenSlow: "Nghe chậm {w}",
     listenWord: "từ",
     listenSentence: "câu",
     listenPhrase: "cụm từ",
