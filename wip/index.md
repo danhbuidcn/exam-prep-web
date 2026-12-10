@@ -7,7 +7,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-08 | Động từ bất quy tắc: bảng + luyện | ✅ xong (chưa deploy) | [irregular-verbs](2026-12-08-irregular-verbs.md) |
 | 2026-12-08 | Làm sai thì làm lại rồi nộp lại (Ngữ pháp, nhóm từ, thẻ ngữ pháp) | ✅ xong (chưa deploy) | [retry-wrong](2026-12-08-retry-wrong.md) |
 | 2026-12-08 | Mockup ↔ web giống nhau (hành vi, màu, giao diện) + bớt trống màn học | ✅ xong · release v0.4.0 | [mockup-web-sync](2026-12-08-mockup-web-sync.md) |
-| 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | 🔄 đợt 0 xong, chờ owner duyệt nguyên tắc | [refactor-principles](2026-12-08-refactor-principles.md) |
+| 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | 🔄 P1–P4 xong (deploy edd1fdc7), tiếp P5 api | [refactor-principles](2026-12-08-refactor-principles.md) |
 | 2026-12-08 | Mở đăng ký + hiện mật khẩu + đăng nhập Google | 🔄 đang làm | [open-signup-google](2026-12-08-open-signup-google.md) |
 | 2026-12-07 | Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e) | ⏳ trong hàng đợi | [roots-tutor](2026-12-07-roots-tutor.md) |
 | 2026-12-07 | Lộ trình: bỏ cuộn lồng cột phải, banner không che nút (Q36d) | ⏳ trong hàng đợi | [road-side-scroll](2026-12-07-road-side-scroll.md) |
