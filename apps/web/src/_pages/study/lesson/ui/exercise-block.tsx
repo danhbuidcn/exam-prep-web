@@ -1,21 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertTriangle, Check, Clock, Info, Sparkles, Volume2 } from "lucide-react";
+import { Sparkles, Volume2 } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/domain/types";
 import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/modules/lesson/domain/grade";
 import { checkLessonAnswerAction } from "@/shared/api";
 import { useCtrlReplay } from "@/shared/ui";
 import { cn } from "@/shared/lib";
 import type { StepAnswer } from "@/features/lesson-progress";
-
-type AiStatus = "idle" | "wait" | "unavailable" | "quota" | "failed";
-type Tr = (key: string, vars?: Record<string, string | number>) => string;
+import { ExerciseNotes, btnOutline, type AiStatus, type Tr } from "./exercise-notes";
 
 const btnPrimary =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50";
-const btnOutline =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold hover:bg-muted disabled:opacity-50";
 const input = "min-h-11 w-full min-w-0 rounded-xl border bg-background px-3 py-2 text-base disabled:opacity-70";
 
 function speak(text: string, rate: number): boolean {
@@ -27,31 +23,6 @@ function speak(text: string, rate: number): boolean {
   u.rate = rate;
   synth.speak(u);
   return true;
-}
-
-function Note({
-  tone,
-  icon: Icon,
-  children,
-  role,
-}: {
-  tone: "ok" | "warn" | "info" | "err";
-  icon: typeof Check;
-  children: React.ReactNode;
-  role?: string;
-}) {
-  const toneClass = {
-    ok: "bg-success/12 text-success",
-    warn: "bg-warning/12 text-warning",
-    info: "bg-primary/10 text-foreground",
-    err: "bg-destructive/10 text-destructive",
-  }[tone];
-  return (
-    <div role={role} className={cn("flex flex-wrap items-start gap-2 rounded-xl px-3 py-2 text-sm", toneClass)}>
-      <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
-      <div className="min-w-0 flex-1 space-y-1 break-words">{children}</div>
-    </div>
-  );
 }
 
 export function ExerciseBlock({
@@ -213,68 +184,7 @@ export function ExerciseBlock({
         </div>
       )}
 
-      {empty && (
-        <p className="text-sm text-warning" role="alert">
-          {tr("ex.empty")}
-        </p>
-      )}
-
-      {state === "ok" && ex.kind !== "open" && (
-        <Note tone="ok" icon={Check}>
-          <p>
-            {tries === 1 ? tr("ex.correct") : tr("ex.correctLate")} {ex.why}
-          </p>
-        </Note>
-      )}
-      {state === "hint" && ex.kind !== "open" && (
-        <Note tone="warn" icon={AlertTriangle} role="status">
-          <p>{tr("ex.hint", { hint: ex.hint })}</p>
-        </Note>
-      )}
-      {state === "reveal" && ex.kind !== "open" && (
-        <Note tone="info" icon={Info}>
-          <p>{tr("ex.reveal", { why: ex.why })}</p>
-        </Note>
-      )}
-      {ex.kind === "open" && answer?.feedback && (
-        <>
-          <Note tone={answer.feedback.ok ? "ok" : "warn"} icon={answer.feedback.ok ? Check : AlertTriangle}>
-            <p className="font-medium">{tr(answer.feedback.ok ? "ex.okLabel" : "ex.noLabel")}</p>
-            <p>{answer.feedback.feedback_vi}</p>
-          </Note>
-          <Note tone="info" icon={Sparkles}>
-            <p>
-              <b>{tr("ex.better")}</b> {answer.feedback.better}
-            </p>
-          </Note>
-        </>
-      )}
-      {ex.kind === "open" && state === "reveal" && !answer?.feedback && (
-        <Note tone="info" icon={Info}>
-          <p>{ex.hint}</p>
-        </Note>
-      )}
-      {ai === "wait" && (
-        <Note tone="info" icon={Sparkles} role="status">
-          <p>{tr("ex.waiting")}</p>
-        </Note>
-      )}
-      {(ai === "unavailable" || ai === "quota") && (
-        <Note tone="warn" icon={Clock} role="alert">
-          <p>{tr(ai === "quota" ? "ex.quota" : "ex.unavailable")}</p>
-          <button type="button" className={btnOutline} onClick={skip}>
-            {tr("ex.skip")}
-          </button>
-        </Note>
-      )}
-      {ai === "failed" && (
-        <Note tone="err" icon={AlertTriangle} role="alert">
-          <p>{tr("ex.failed")}</p>
-          <button type="button" className={btnOutline} onClick={submitOpen}>
-            {tr("ex.retry")}
-          </button>
-        </Note>
-      )}
+      <ExerciseNotes ex={ex} answer={answer} state={state} tries={tries} ai={ai} empty={empty} tr={tr} onSkip={skip} onRetry={submitOpen} />
     </div>
   );
 }

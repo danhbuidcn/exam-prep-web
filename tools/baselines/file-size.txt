@@ -5,8 +5,6 @@
 363	apps/web/scripts/e2e-s3.mjs
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
 305	apps/web/scripts/e2e-s2.mjs
-289	apps/web/src/_pages/study/lesson/ui/lesson-screen.tsx
-280	apps/web/src/_pages/study/lesson/ui/exercise-block.tsx
 271	apps/web/scripts/e2e-s4.mjs
 266	apps/web/src/_pages/road/study-day/ui/day-view.tsx
 247	apps/web/src/shared/ui/dropdown-menu.tsx

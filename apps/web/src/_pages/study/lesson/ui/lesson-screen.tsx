@@ -1,25 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, List, Sparkles } from "lucide-react";
-import { Burst, Sprout } from "@/shared/ui";
+import { useCallback, useState } from "react";
+import { Sparkles } from "lucide-react";
 import type { Lesson, LessonStep } from "@exam-prep/core/src/modules/lesson/domain/types";
 import { flattenSteps, isExercise } from "@exam-prep/core/src/modules/lesson/domain/catalog";
-import { isStepDone } from "@exam-prep/core/src/modules/lesson/domain/grade";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/shared/ui";
-import { finishLessonAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import { ExerciseBlock } from "./exercise-block";
 import { Outline } from "./outline";
-import { emptyProgress, loadProgress, saveProgress, type LessonProgress, type StepAnswer } from "@/features/lesson-progress";
 import { RichText } from "./rich-text";
+import { LessonSummary, chipBase, chipPrimary } from "./lesson-summary";
+import { useLessonRun } from "../model/use-lesson-run";
+import { LessonHeader } from "./lesson-header";
 import { TAKE_COLUMN } from "@/shared/ui";
-
-const chipBase = "min-h-11 rounded-full border px-4 text-sm font-medium hover:bg-muted";
-const chipPrimary = "min-h-11 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/85";
 
 function Bubble({ children }: { children: React.ReactNode }) {
   return (
@@ -55,49 +50,8 @@ export function LessonScreen({
   const steps = flattenSteps(lesson);
   const n = steps.length;
   const exercises = steps.filter((s) => isExercise(s.step));
-  const [p, setP] = useState<LessonProgress>(emptyProgress);
-  const [ready, setReady] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
-  const [finishError, setFinishError] = useState(false);
   const [outlineOpen, setOutlineOpen] = useState(false);
-  const finishing = useRef(false);
-  const bottom = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setP(loadProgress(lesson.code) ?? emptyProgress());
-    setReady(true);
-  }, [lesson.code]);
-
-  useEffect(() => {
-    if (ready && !saveProgress(lesson.code, p)) setSaveFailed(true);
-  }, [ready, p, lesson.code]);
-
-  const atSummary = p.pos > n;
-  useEffect(() => {
-    if (!ready || !atSummary || p.done || finishing.current) return;
-    finishing.current = true;
-    finishLessonAction(lesson.code)
-      .then(({ xp }) => {
-        setFinishError(false);
-        setP((cur) => ({ ...cur, done: true, xp }));
-      })
-      .catch(() => setFinishError(true))
-      .finally(() => {
-        finishing.current = false;
-      });
-  }, [ready, atSummary, p.done, lesson.code]);
-
-  useEffect(() => {
-    if (ready) bottom.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }, [ready, p.pos, p.answers, p.extra]);
-
-  const cur = p.pos >= 1 && p.pos <= n ? steps[p.pos - 1] : null;
-  const part = atSummary ? lesson.sections.length : cur ? cur.section : 0;
-  const curDone = cur ? (cur.step.kind === "teach" ? true : isStepDone(p.answers[cur.index]?.state ?? "none")) : false;
-
-  const advance = () => setP((c) => ({ ...c, pos: c.pos + 1 }));
-  const resolve = (index: number, a: StepAnswer) => setP((c) => ({ ...c, answers: { ...c.answers, [index]: a } }));
-  const more = () => cur && setP((c) => ({ ...c, extra: { ...c.extra, [cur.index]: (c.extra[cur.index] ?? 0) + 1 } }));
+  const { p, ready, saveFailed, finishError, bottom, atSummary, cur, part, curDone, advance, resolve, more } = useLessonRun(lesson);
 
   const firstTry = exercises.filter((e) => p.answers[e.index]?.state === "ok" && p.answers[e.index]?.tries === 1).length;
   const partLabel = atSummary
@@ -148,76 +102,23 @@ export function LessonScreen({
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="shrink-0 border-b bg-card">
-        <div className="flex h-14 items-center gap-2 px-3 sm:gap-4 sm:px-6">
-          <Link
-            href="/ielts/lessons"
-            aria-label={tr("back")}
-            className="flex h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-medium hover:bg-muted"
-          >
-            <ChevronLeft className="size-5" aria-hidden />
-            <span className="hidden sm:inline">{tr("back")}</span>
-          </Link>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-muted-foreground">{tr("tutor")}</p>
-            <p className="truncate text-sm font-semibold">{lesson.title}</p>
-          </div>
-          <span className="max-w-[40%] shrink-0 truncate rounded-full bg-muted px-3 py-1 text-xs font-medium">{partLabel}</span>
-          <button
-            type="button"
-            onClick={() => setOutlineOpen(true)}
-            aria-label={tr("outline.open")}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted lg:hidden"
-          >
-            <List className="size-5" aria-hidden />
-          </button>
-        </div>
-        <div className="h-1 bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${atSummary ? 100 : pct}%` }} />
-        </div>
-      </header>
+      <LessonHeader title={lesson.title} partLabel={partLabel} pct={atSummary ? 100 : pct} onOutline={() => setOutlineOpen(true)} tr={tr} />
 
       <div className="flex min-h-0 flex-1">
         <main className="min-w-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6">
           <div className={cn(TAKE_COLUMN, "mx-auto space-y-4")}>
             {!ready ? null : atSummary ? (
-              <section className="relative overflow-hidden rounded-[var(--radius-hero)] border bg-card p-6 text-center shadow-card">
-                <Burst />
-                <Sprout size={88} className="mx-auto" />
-                <h1 className="mt-2 text-xl font-semibold">{tr("summary.title")}</h1>
-                <p className="text-muted-foreground">{lesson.title}</p>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-muted p-3">
-                    <b className="text-lg">
-                      {firstTry} / {exercises.length}
-                    </b>
-                    <p className="text-xs text-muted-foreground">{tr("summary.first")}</p>
-                  </div>
-                  <div className="rounded-xl bg-muted p-3">
-                    <b className="text-lg">{(p.xp ?? 0) > 0 ? tr("summary.xp", { n: p.xp ?? 0 }) : p.done ? "0 XP" : "…"}</b>
-                    <p className="text-xs text-muted-foreground">{(p.xp ?? 0) > 0 ? tr("summary.xpFirst") : tr("summary.xpKept")}</p>
-                  </div>
-                </div>
-                {finishError && (
-                  <p className="mt-3 text-sm text-warning" role="alert">
-                    {tr("doneError")}
-                  </p>
-                )}
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {nextCode ? (
-                    <Link href={`/ielts/lessons/${nextCode}`} className={cn(chipPrimary, "inline-flex items-center")}>
-                      {tr("summary.next")}
-                    </Link>
-                  ) : (
-                    <Link href="/ielts/lessons" className={cn(chipPrimary, "inline-flex items-center")}>
-                      {tr("summary.back")}
-                    </Link>
-                  )}
-                  <Link href={practiceHref} className={cn(chipBase, "inline-flex items-center bg-card")}>
-                    {tr("summary.practice")}
-                  </Link>
-                </div>
-              </section>
+              <LessonSummary
+                lesson={lesson}
+                firstTry={firstTry}
+                total={exercises.length}
+                xp={p.xp ?? 0}
+                done={Boolean(p.done)}
+                finishError={finishError}
+                nextCode={nextCode}
+                practiceHref={practiceHref}
+                tr={tr}
+              />
             ) : (
               <>
                 <section className="rounded-2xl border bg-card p-4">
