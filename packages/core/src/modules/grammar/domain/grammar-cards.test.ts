@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGrammarCards, cardMinutes, MAX_LESSON_CARD_MINUTES, type Card } from "./grammar-cards";
 
-const root = path.resolve(__dirname, "../../../../../content/seed/grammar");
+const root = path.resolve(__dirname, "../../../../../../content/seed/grammar");
 type Row = { slug: string; name_vi: string; name_en: string; focus: string; content_vi: string; content_en: string };
 const lessons = readdirSync(root, { withFileTypes: true })
   .filter((d) => d.isDirectory())

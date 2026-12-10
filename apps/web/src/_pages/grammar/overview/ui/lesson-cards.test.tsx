@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { buildGrammarCards } from "@exam-prep/core/src/modules/grammar/grammar-cards";
+import { buildGrammarCards } from "@exam-prep/core/src/modules/grammar/domain/grammar-cards";
 import { LessonCards } from "./lesson-cards";
 
 vi.mock("@/shared/ui/sprout.css", () => ({}));

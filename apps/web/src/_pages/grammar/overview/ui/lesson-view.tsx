@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { buildGrammarCards } from "@exam-prep/core/src/modules/grammar/grammar-cards";
+import { buildGrammarCards } from "@exam-prep/core/src/modules/grammar/domain/grammar-cards";
 import { s3Action } from "@/shared/api";
 import { SavedScope, lessonScope } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
