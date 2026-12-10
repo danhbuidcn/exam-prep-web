@@ -1,27 +1,16 @@
 import { AppError } from "@exam-prep/shared";
-import { quotaStatus } from "../../../platform/ai/ai-budget";
-import { aiAvailable, askNow } from "../../../platform/ai/ai-jobs";
-import { awardXpOnce } from "../../progress";
-import { sentenceCheck } from "../../vocabulary";
-import type { UserContext } from "../../../platform/user-context";
-import { PROMPT_VERSION, rewriteCheck } from "../infrastructure/ai-handlers";
-import { check, today, userLang } from "../jobs-state";
-import { FeedbackRow, RewriteCard, applyHistory, buildCards, cardHistory, isDone, readFeedback } from "./cards";
+import { PROMPT_VERSION } from "../../domain/feedback-schema";
+import { applyHistory, buildCards, isDone, type RewriteCard } from "../../domain/rewrite-cards";
+import { aiReady, readFeedback, type FeedbackPorts } from "./feedback-ports";
 
-export async function rewriteCards(ctx: UserContext, feedbackId: string) {
-  const fb = await readFeedback(ctx, feedbackId);
-  const earlier = check<FeedbackRow[]>(
-    await ctx.db
-      .from("feedback")
-      .select("id, skill, created_at, result")
-      .eq("skill", fb.skill)
-      .lt("created_at", fb.created_at)
-      .order("created_at", { ascending: false })
-      .limit(5),
-  );
+const EARLIER_FEEDBACK = 5;
+
+export async function rewriteCards(ports: FeedbackPorts, feedbackId: string) {
+  const fb = await readFeedback(ports, feedbackId);
+  const earlier = await ports.feedbacks.earlier(fb.skill, fb.created_at, EARLIER_FEEDBACK);
   const own = buildCards(fb, false);
   const olds = earlier.flatMap((e) => buildCards(e, true));
-  const history = await cardHistory(ctx, [fb.id, ...earlier.map((e) => e.id)]);
+  const history = await ports.feedbacks.rewriteHistory([fb.id, ...earlier.map((e) => e.id)]);
   applyHistory([...own, ...olds], history, new Map());
   const carried = olds.filter((c) => !isDone(c)).slice(0, 3);
   const most = Math.max(0, ...own.map((c) => (c.kind === "sentence" ? c.issues.length : 0)));
@@ -36,12 +25,11 @@ export async function rewriteCards(ctx: UserContext, feedbackId: string) {
     count: r.count,
     alternatives: r.alternatives,
   }));
-  const canCheck = aiAvailable() && (await quotaStatus(today(), ctx.userId)) === "ok";
-  return { skill: fb.skill, cards: [...own, ...carried, ...vocab], canCheck, aiAvailable: aiAvailable() };
+  return { skill: fb.skill, cards: [...own, ...carried, ...vocab], canCheck: await aiReady(ports), aiAvailable: ports.jobs.aiAvailable() };
 }
 
-export async function findCard(ctx: UserContext, feedbackId: string, key: string) {
-  const fb = await readFeedback(ctx, feedbackId);
+export async function findCard(ports: FeedbackPorts, feedbackId: string, key: string) {
+  const fb = await readFeedback(ports, feedbackId);
   if (key.startsWith("v")) {
     const r = (fb.result.rephrase ?? [])[Number(key.slice(1))];
     if (!r) throw new AppError("card_not_found");
@@ -66,23 +54,22 @@ export type RewriteCheckResult =
   | { status: "quota" | "unavailable" | "failed" };
 
 export async function checkRewrite(
-  ctx: UserContext,
+  ports: FeedbackPorts,
   feedbackId: string,
   key: string,
   input: { text: string; mode: "typed" | "spoken" },
 ): Promise<RewriteCheckResult> {
-  const { card } = await findCard(ctx, feedbackId, key);
+  const { card } = await findCard(ports, feedbackId, key);
   if (card.kind !== "sentence") throw new AppError("card_not_found");
-  const ai = await askNow(
-    rewriteCheck,
+  const ai = await ports.ai.checkRewrite(
     {
       promptVersion: PROMPT_VERSION,
       original: card.original,
       issues: card.issues.map(({ id, quote, fix, why }) => ({ id, quote, fix, why })),
       rewrite: input.text.trim().slice(0, 600),
-      lang: await userLang(ctx),
+      lang: await ports.jobs.lang(ports.userId),
     },
-    ctx.userId,
+    ports.userId,
   );
   if (ai.status === "timeout") return { status: "failed" };
   if (ai.status !== "done") return { status: ai.status };
@@ -90,25 +77,22 @@ export async function checkRewrite(
   const remaining = ai.result.remaining_issues.filter((id) => ids.has(id));
   const fixedCount = card.issues.length - remaining.length;
   const total = card.issues.length;
-  const history = (await cardHistory(ctx, [feedbackId])).filter((h) => h.card_key === key);
+  const history = (await ports.feedbacks.rewriteHistory([feedbackId])).filter((h) => h.card_key === key);
   let xp = 0;
   const allFixed = fixedCount === total;
   if (allFixed && !history.some((h) => h.revealed || h.xp_awarded)) {
     const kind = input.mode === "spoken" ? "rewrite_spoken" : "rewrite_fixed";
-    if (await awardXpOnce(ctx, kind, `${feedbackId}:${key}`)) xp = input.mode === "spoken" ? 20 : 10;
+    if (await ports.xp.awardOnce(kind, `${feedbackId}:${key}`)) xp = input.mode === "spoken" ? 20 : 10;
   }
-  check(
-    await ctx.db.from("rewrite_attempts").insert({
-      user_id: ctx.userId,
-      feedback_id: feedbackId,
-      card_key: key,
-      input_mode: input.mode,
-      text: input.text.slice(0, 2000),
-      fixed_count: fixedCount,
-      total,
-      xp_awarded: xp > 0,
-    }),
-  );
+  await ports.feedbacks.addRewriteAttempt(ports.userId, {
+    feedback_id: feedbackId,
+    card_key: key,
+    input_mode: input.mode,
+    text: input.text.slice(0, 2000),
+    fixed_count: fixedCount,
+    total,
+    xp_awarded: xp > 0,
+  });
   return {
     status: "done",
     fixedCount,
@@ -121,29 +105,25 @@ export async function checkRewrite(
   };
 }
 
-export async function revealRewrite(ctx: UserContext, feedbackId: string, key: string) {
-  const { card } = await findCard(ctx, feedbackId, key);
+export async function revealRewrite(ports: FeedbackPorts, feedbackId: string, key: string) {
+  const { card } = await findCard(ports, feedbackId, key);
   if (card.kind !== "sentence") throw new AppError("card_not_found");
-  check(
-    await ctx.db.from("rewrite_attempts").insert({
-      user_id: ctx.userId,
-      feedback_id: feedbackId,
-      card_key: key,
-      input_mode: "typed",
-      revealed: true,
-      total: card.issues.length,
-    }),
-  );
+  await ports.feedbacks.addRewriteAttempt(ports.userId, {
+    feedback_id: feedbackId,
+    card_key: key,
+    input_mode: "typed",
+    revealed: true,
+    total: card.issues.length,
+  });
   return { upgraded: card.upgraded, issues: card.issues, keepPhrases: card.keepPhrases };
 }
 
-export async function checkVocabCard(ctx: UserContext, feedbackId: string, key: string, sentence: string) {
-  const { card } = await findCard(ctx, feedbackId, key);
+export async function checkVocabCard(ports: FeedbackPorts, feedbackId: string, key: string, sentence: string) {
+  const { card } = await findCard(ports, feedbackId, key);
   if (card.kind !== "vocab") throw new AppError("card_not_found");
-  const ai = await askNow(
-    sentenceCheck,
+  const ai = await ports.ai.checkSentence(
     { word: card.alternatives[0] ?? card.phrase, sentence: sentence.trim().slice(0, 300) },
-    ctx.userId,
+    ports.userId,
   );
   if (ai.status !== "done") return { status: ai.status === "timeout" ? ("failed" as const) : ai.status };
   return { status: "done" as const, ...ai.result };

@@ -1,7 +1,4 @@
-import { AppError } from "@exam-prep/shared";
-import type { UserContext } from "../../../platform/user-context";
-import { type SpeakingResult, type WritingResult } from "../infrastructure/ai-handlers";
-import { check } from "../jobs-state";
+import type { SpeakingResult, WritingResult } from "./feedback-schema";
 
 export type AnyResult = WritingResult | SpeakingResult;
 export type FeedbackRow = { id: string; skill: "writing" | "speaking"; created_at: string; result: AnyResult };
@@ -53,7 +50,7 @@ export function buildCards(fb: FeedbackRow, old: boolean): RewriteCard[] {
   return cards;
 }
 
-export type AttemptRow = {
+export type RewriteAttemptRow = {
   feedback_id: string;
   card_key: string;
   input_mode: "typed" | "spoken";
@@ -65,20 +62,9 @@ export type AttemptRow = {
   text: string | null;
 };
 
-export async function cardHistory(ctx: UserContext, feedbackIds: string[]): Promise<AttemptRow[]> {
-  if (!feedbackIds.length) return [];
-  return check<AttemptRow[]>(
-    await ctx.db
-      .from("rewrite_attempts")
-      .select("feedback_id, card_key, input_mode, fixed_count, total, revealed, xp_awarded, created_at, text")
-      .in("feedback_id", feedbackIds)
-      .order("created_at"),
-  );
-}
-
 export function applyHistory(
   cards: RewriteCard[],
-  history: AttemptRow[],
+  history: RewriteAttemptRow[],
   remaining: Map<string, { remaining: string[]; feedback: string }>,
 ) {
   for (const c of cards) {
@@ -100,9 +86,3 @@ export function applyHistory(
 }
 
 export const isDone = (c: RewriteCard) => c.kind === "sentence" && c.last !== null && c.last.fixedCount >= c.last.total;
-
-export async function readFeedback(ctx: UserContext, id: string): Promise<FeedbackRow> {
-  const fb = check<FeedbackRow | null>(await ctx.db.from("feedback").select("id, skill, created_at, result").eq("id", id).maybeSingle());
-  if (!fb) throw new AppError("feedback_not_found");
-  return fb;
-}

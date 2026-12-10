@@ -1,4 +1,5 @@
 import "./infrastructure/ai-short-writing";
+export * from "./composition/feedback";
 export * from "./composition/short-writing";
 export * from "./composition/speaking";
 export * from "./composition/writing";
@@ -20,20 +21,9 @@ export {
   type ExamPlan,
   type SpeakingExamQuestion,
 } from "./examiner";
-export {
-  FEEDBACK_LIST,
-  WS_MISTAKES_LIST,
-  checkRewrite,
-  checkVocabCard,
-  listFeedback,
-  listWsMistakes,
-  revealRewrite,
-  rewriteCards,
-  type CardIssue,
-  type FeedbackListItem,
-  type RewriteCard,
-  type RewriteCheckResult,
-} from "./feedback-service";
+export { FEEDBACK_LIST, WS_MISTAKES_LIST, type FeedbackListItem } from "./application/feedback/list";
+export type { RewriteCheckResult } from "./application/feedback/rewrite";
+export type { CardIssue, RewriteCard } from "./domain/rewrite-cards";
 export { grammarTopicFor } from "./domain/grammar-map";
 export { aiQuota, type GradeState } from "./jobs-state";
 export { PAUSE_SECONDS, speechMetrics, speedZone, spreadWords, type SpeechMetrics, type TimedWord } from "./domain/metrics";

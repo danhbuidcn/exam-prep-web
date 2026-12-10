@@ -1,11 +1,10 @@
 import { listOf, type ListSpec } from "@exam-prep/shared";
-import { quotaStatus } from "../../../platform/ai/ai-budget";
-import { aiAvailable } from "../../../platform/ai/ai-jobs";
-import type { UserContext } from "../../../platform/user-context";
-import { grammarTopicFor } from "../domain/grammar-map";
-import { check, readJobs, today } from "../jobs-state";
-import { speakingTests, writingTests } from "../prompts-repo";
-import { writingTestBand } from "../domain/text";
+import { grammarTopicFor } from "../../domain/grammar-map";
+import { writingTestBand } from "../../domain/text";
+import { speakingTests, writingTests } from "../prompts";
+import { aiReady, type FeedbackPorts } from "./feedback-ports";
+
+const HISTORY_LIMIT = 1000;
 
 export type FeedbackListItem = {
   skill: "writing" | "speaking";
@@ -25,31 +24,16 @@ export const FEEDBACK_LIST: ListSpec<FeedbackListItem> = {
   filters: { skill: (item) => item.skill },
 };
 
-export async function listFeedback(ctx: UserContext, raw: Record<string, string | undefined> = {}) {
-  const take = 1000;
-  const quotaBlocked = !aiAvailable() || (await quotaStatus(today(), ctx.userId)) !== "ok";
+export async function listFeedback(ports: FeedbackPorts, raw: Record<string, string | undefined> = {}) {
+  const quotaBlocked = !(await aiReady(ports));
   const items: FeedbackListItem[] = [];
 
   {
-    const tests = new Map((await writingTests()).map((t) => [t.id, t.name]));
-    const rows = check<
-      {
-        id: string;
-        test_ref: string;
-        scope: "full" | "task";
-        tasks: number[];
-        submitted_at: string;
-        writing_submissions: { id: string; task: number; status: string; ai_job_id: string | null; feedback: { overall: number }[] }[];
-      }[]
-    >(
-      (await ctx.db
-        .from("writing_attempts")
-        .select("id, test_ref, scope, tasks, submitted_at, writing_submissions(id, task, status, ai_job_id, feedback(overall))")
-        .eq("status", "submitted")
-        .order("submitted_at", { ascending: false })
-        .limit(take)) as never,
+    const tests = new Map((await writingTests(ports.prompts)).map((t) => [t.id, t.name]));
+    const rows = await ports.feedbacks.writingHistory(HISTORY_LIMIT);
+    const jobs = await ports.jobs.read(
+      rows.flatMap((r) => r.writing_submissions.map((s) => s.ai_job_id).filter((x): x is string => Boolean(x))),
     );
-    const jobs = await readJobs(rows.flatMap((r) => r.writing_submissions.map((s) => s.ai_job_id).filter((x): x is string => Boolean(x))));
     for (const r of rows) {
       const subs = r.writing_submissions;
       const bands = new Map(subs.filter((s) => s.feedback?.[0]).map((s) => [s.task, Number(s.feedback[0].overall)]));
@@ -87,28 +71,9 @@ export async function listFeedback(ctx: UserContext, raw: Record<string, string 
   }
 
   {
-    const rows = check<
-      {
-        id: string;
-        kind: string;
-        topic: string | null;
-        parts: number[];
-        submitted_at: string;
-        ai_job_id: string | null;
-        test_ref: string | null;
-        feedback: { overall: number }[];
-        speaking_submissions: { status: string }[];
-      }[]
-    >(
-      (await ctx.db
-        .from("speaking_attempts")
-        .select("id, kind, topic, parts, submitted_at, ai_job_id, test_ref, feedback(overall), speaking_submissions(status)")
-        .eq("status", "submitted")
-        .order("submitted_at", { ascending: false })
-        .limit(take)) as never,
-    );
-    const jobs = await readJobs(rows.map((r) => r.ai_job_id).filter((x): x is string => Boolean(x)));
-    const names = new Map((await speakingTests()).map((t) => [t.id, t.name]));
+    const rows = await ports.feedbacks.speakingHistory(HISTORY_LIMIT);
+    const jobs = await ports.jobs.read(rows.map((r) => r.ai_job_id).filter((x): x is string => Boolean(x)));
+    const names = new Map((await speakingTests(ports.prompts)).map((t) => [t.id, t.name]));
     for (const r of rows) {
       const band = r.feedback?.[0] ? Number(r.feedback[0].overall) : null;
       const answers = r.speaking_submissions.map((s) => s.status);
@@ -148,25 +113,8 @@ export const WS_MISTAKES_LIST: ListSpec<{ type: string; skill: "writing" | "spea
   filters: { skill: (item) => item.skill },
 };
 
-export async function listWsMistakes(ctx: UserContext, raw: Record<string, string | undefined> = {}) {
-  const rows = check<
-    {
-      id: string;
-      skill: "writing" | "speaking";
-      criterion: string;
-      type: string;
-      count: number;
-      last_seen_at: string;
-      last_quote: string | null;
-      last_fix: string | null;
-    }[]
-  >(
-    await ctx.db
-      .from("writing_speaking_mistakes")
-      .select("id, skill, criterion, type, count, last_seen_at, last_quote, last_fix")
-      .order("count", { ascending: false })
-      .order("last_seen_at", { ascending: false }),
-  );
+export async function listWsMistakes(ports: FeedbackPorts, raw: Record<string, string | undefined> = {}) {
+  const rows = await ports.feedbacks.mistakes();
   const list = listOf(
     rows.map((r) => ({ ...r, grammarTopic: grammarTopicFor(r.type) })),
     raw,

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { hasContentDb } from "../../platform/database/content-client";
 import { admin, createTestUser, hasSupabase, type TestUser } from "../../test/users";
 import type { UserContext } from "../../platform/user-context";
-import { checkRewrite, listFeedback, listWsMistakes, revealRewrite, rewriteCards } from "./feedback-service/index";
+import { checkRewrite, listFeedback, listWsMistakes, revealRewrite, rewriteCards } from "./index";
 import { fixtureTranscriber, setTranscriber } from "./speech";
 import {
   finishSpeaking,
