@@ -23,6 +23,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import { parseMarkdown, type Inline } from "@/shared/lib";
 import { cn } from "@/shared/lib";
 import type { ChatMessage } from "../model/chat-store";
+import { speakText } from "../model/speak-text";
 
 const ACTION_ICONS: Record<string, typeof Check> = {
   "mock-tests": FileCheck,
@@ -97,15 +98,6 @@ function Rich({ text }: { text: string }) {
 
 const iconBtn =
   "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground max-md:size-11";
-
-export function speakText(text: string, locale: Locale) {
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = locale === "vi" ? "vi-VN" : "en-US";
-    window.speechSynthesis.speak(u);
-  } catch {}
-}
 
 export function UserBubble({ message }: { message: ChatMessage }) {
   return (

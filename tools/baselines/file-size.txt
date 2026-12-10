@@ -2,7 +2,6 @@
 661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
-372	apps/web/src/features/tutor/ui/tutor-chat.tsx
 363	apps/web/scripts/e2e-s3.mjs
 347	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
@@ -29,9 +28,9 @@
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
-224	apps/web/src/features/tutor/ui/tutor-message.tsx
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
+216	apps/web/src/features/tutor/ui/tutor-message.tsx
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
