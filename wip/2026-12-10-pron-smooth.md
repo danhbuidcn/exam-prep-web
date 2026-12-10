@@ -8,7 +8,8 @@ Owner (ảnh Chặng 0 · Bước 1): bỏ nút 0.75× cạnh loa; cho dùng ph�
 - [x] Core: start trả thêm `keys` (đáp án + audio sau khi trả lời) cho từng câu → `PronKey`, test core 18/18
 - [x] Web: chấm ngay trên máy bằng `gradeItem`, gửi đáp án lên server chạy nền; Xem kết quả chờ các lượt gửi xong → [pron-run.ts](../apps/web/src/_pages/pronunciation/step/ui/pron-run.ts)
 - [x] Web: tạo lượt làm bài ngay khi mở thẻ lý thuyết; tải trước toàn bộ audio
-- [ ] Test core + web, check, commit, deploy web
+- [x] Test core + web, check, commit, push 3ca5c0cc
+- [ ] Deploy web (bị chặn quyền, chờ owner)
 
 ### Kết quả
 - Sửa lỗi do commit 52f32ccc cắt cụt dòng cuối `pron.css` → b4e36334.
