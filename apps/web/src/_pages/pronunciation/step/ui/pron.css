@@ -202,4 +202,4 @@
 .pn-rb { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 @media (max-width: 767px) { .pn-rb { flex-direction: column; } .pn-rb .pn-btn { width: 100%; } }
 
-@media (prefers-reduced-motion: reduce) { .pn-play, 
+@media (prefers-reduced-motion: reduce) { .pn-play, .pn-mic.on, .road .pn-sdone.pop, .pn-dots i { animation: none !important; transition: none !important; } }
