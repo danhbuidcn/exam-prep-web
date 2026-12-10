@@ -12,9 +12,8 @@ import {
   regeneratePlan,
   STATS_RANGES,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
-import { mountRoad } from "./road";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const answersSchema = z.record(
   z.string().max(100),
@@ -24,7 +23,7 @@ const testletSchema = z.object({ ref: z.string().max(200), answers: answersSchem
 const doneSchema = z.array(testletSchema).max(3);
 const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-export function mountPlan(app: Hono<Env>) {
+export function mountStudyPlan(app: Hono<Env>) {
   app.post("/ielts/diagnostic/next", async (c) => {
     const input = z.object({ skill: z.enum(["reading", "listening"]), done: doneSchema }).parse(await readJson(c.req));
     return c.json(await nextTestlet(c.get("user"), input.skill, input.done));
@@ -42,8 +41,6 @@ export function mountPlan(app: Hono<Env>) {
     return c.json(await readPlanView(c.get("user"), day && daySchema.safeParse(day).success ? day : undefined));
   });
   app.post("/ielts/plan/regenerate", async (c) => c.json(await regeneratePlan(c.get("user"))));
-
-  mountRoad(app);
 
   app.get("/ielts/dashboard", async (c) => c.json(await readDashboardHeader(c.get("user"))));
   app.get("/ielts/resume", async (c) => c.json({ resume: await readResume(c.get("user")) }));

@@ -14,8 +14,8 @@ import {
   splitTranscript,
   startUserAudioUpload,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 

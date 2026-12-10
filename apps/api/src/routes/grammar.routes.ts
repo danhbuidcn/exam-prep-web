@@ -16,8 +16,8 @@ import {
   setExplainLang,
   startGrammarCheck,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 export function mountGrammar(app: Hono<Env>) {
   app.get("/ielts/grammar", async (c) => c.json(await grammarOverview(c.get("user"), c.req.query())));

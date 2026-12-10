@@ -4,8 +4,8 @@ import { buildTutorSystem, readProfile, tutorHistory, tutorRequestSchema } from 
 import { countCall, quotaStatus } from "@exam-prep/core/src/platform/ai/ai-budget";
 import { getProvider } from "@exam-prep/core/src/platform/ai/ai-provider";
 import { todayInTimezone } from "@exam-prep/shared";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 export function mountTutor(app: Hono<Env>) {
   app.post("/ielts/tutor/chat", async (c) => {

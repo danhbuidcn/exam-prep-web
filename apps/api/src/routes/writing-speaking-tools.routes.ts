@@ -1,8 +1,8 @@
 import { gradePastedWriting, sampleWritingFor, SAMPLE_PROMPT_MIN_CHARS } from "@exam-prep/core";
 import type { Hono } from "hono";
 import { z } from "zod";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const gradeBody = z.object({ prompt: z.string().trim().max(2000).default(""), text: z.string().trim().max(20000) });
 const sampleBody = z.object({
@@ -11,7 +11,7 @@ const sampleBody = z.object({
   idea: z.string().trim().max(1000).default(""),
 });
 
-export function mountTools(app: Hono<Env>) {
+export function mountWritingTools(app: Hono<Env>) {
   app.post("/ielts/tools/grade-writing", async (c) =>
     c.json(await gradePastedWriting(c.get("user"), gradeBody.parse(await readJson(c.req)))),
   );

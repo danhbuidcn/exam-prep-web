@@ -92,7 +92,7 @@ apps/api/src/
 
 - Một bảng duy nhất: `packages/shared/src/errors/error-catalog.ts` (`mã → HTTP status + câu tiếng Anh cho log`).
 - Core và api chỉ ném `new AppError("<mã>", params?)`; không tạo lớp lỗi riêng, không viết câu lỗi tại chỗ.
-- `apps/api/src/errors.ts` trả `{ error: { code, message, params? } }` với status theo bảng; lỗi zod → `validation_error`.
+- `apps/api/src/http/errors.ts` trả `{ error: { code, message, params? } }` với status theo bảng; lỗi zod → `validation_error`.
 - Web nhận lại `AppError`, hiện chữ bằng `t("errors.<mã>")`.
 
 ## 6. Máy kiểm (trong `npm test`)

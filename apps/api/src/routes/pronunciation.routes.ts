@@ -10,8 +10,8 @@ import {
   sayPronunciationItem,
   startPronunciationAttempt,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const MAX_AUDIO = 5 * 1024 * 1024;
 const code = z.string().regex(/^s[0-7]-([1-9]|10)$/, "Step code is s<unit>-<step>");

@@ -11,8 +11,8 @@ import {
   saveDictationPosition,
   startDictation,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 export function mountDictation(app: Hono<Env>) {
   const modeSchema = z.enum(["full", "blanks"]);

@@ -40,8 +40,8 @@ import {
   writingForTaking,
   writingResult,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const uuid = z.string().uuid();
 const MAX_AUDIO = 20 * 1024 * 1024;

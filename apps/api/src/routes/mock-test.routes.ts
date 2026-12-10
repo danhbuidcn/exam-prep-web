@@ -18,8 +18,8 @@ import {
   historyPage,
   testListPage,
 } from "@exam-prep/core";
-import { type Env } from "../auth";
-import { readJson } from "../request";
+import { type Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
 const answersSchema = z.record(
   z.string(),
@@ -37,7 +37,7 @@ const startSchema = z.object({
 });
 const progressSchema = z.object({ answers: answersSchema, elapsedSeconds: z.number().int().min(0) });
 
-export function mountMockTests(app: Hono<Env>) {
+export function mountMockTest(app: Hono<Env>) {
   app.get("/ielts/tests", async (c) => {
     const skill = c.req.query("skill");
     const module = c.req.query("module");

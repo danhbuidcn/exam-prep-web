@@ -16,7 +16,7 @@ import {
   skipDiagnostic,
   startUnitExam,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
+import type { Env } from "../middleware/auth";
 
 const UNIT_KEY = /^(\d{1,2}|m[1-4]r\d{1,2})$/;
 
@@ -26,7 +26,7 @@ function milestoneOf(value: string): number {
   return m;
 }
 
-export function mountRoad(app: Hono<Env>) {
+export function mountLearningRoad(app: Hono<Env>) {
   app.get("/ielts/road/today", async (c) => c.json(await readRoadToday(c.get("user"))));
   app.get("/ielts/road/pace", async (c) => c.json(await readPaceChoices(c.get("user"))));
   app.get("/ielts/road/days", async (c) => c.json(await readRoadDays(c.get("user"))));

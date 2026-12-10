@@ -1,23 +1,24 @@
 import { Hono } from "hono";
 import { readAppVersion } from "@exam-prep/core";
-import { requireAuth, type Env } from "./auth";
-import { notFoundResponse, onError } from "./errors";
-import { mountDictation } from "./routes/dictation";
-import { mountExam } from "./routes/exam";
-import { mountExaminer } from "./routes/examiner";
-import { mountGrammar } from "./routes/grammar";
-import { mountLessons } from "./routes/lessons";
-import { mountMe } from "./routes/me";
-import { mountMockTests } from "./routes/mock-tests";
-import { mountPlan } from "./routes/plan";
-import { mountPronunciation } from "./routes/pronunciation";
-import { mountSamples } from "./routes/samples";
-import { mountShadowing } from "./routes/shadowing";
-import { mountTools } from "./routes/tools";
-import { mountTutor } from "./routes/tutor";
-import { mountVocab } from "./routes/vocab";
-import { mountWordGroups } from "./routes/word-groups";
-import { mountWritingSpeaking } from "./routes/writing-speaking";
+import { requireAuth, type Env } from "./middleware/auth";
+import { notFoundResponse, onError } from "./http/errors";
+import { mountDictation } from "./routes/dictation.routes";
+import { mountMockTestExam } from "./routes/mock-test-exam.routes";
+import { mountSpeakingExaminer } from "./routes/writing-speaking-examiner.routes";
+import { mountGrammar } from "./routes/grammar.routes";
+import { mountLearningRoad } from "./routes/learning-road.routes";
+import { mountLesson } from "./routes/lesson.routes";
+import { mountAccount } from "./routes/account.routes";
+import { mountMockTest } from "./routes/mock-test.routes";
+import { mountStudyPlan } from "./routes/study-plan.routes";
+import { mountPronunciation } from "./routes/pronunciation.routes";
+import { mountSample } from "./routes/sample.routes";
+import { mountShadowing } from "./routes/shadowing.routes";
+import { mountWritingTools } from "./routes/writing-speaking-tools.routes";
+import { mountTutor } from "./routes/tutor.routes";
+import { mountVocabulary } from "./routes/vocabulary.routes";
+import { mountVocabularyGroups } from "./routes/vocabulary-groups.routes";
+import { mountWritingSpeaking } from "./routes/writing-speaking.routes";
 
 export const app = new Hono<Env>().basePath("/api/v1");
 
@@ -32,21 +33,22 @@ app.use("/ai/*", requireAuth);
 app.use("/ielts/*", requireAuth);
 
 const mounts = [
-  mountMe,
-  mountMockTests,
-  mountExam,
-  mountVocab,
-  mountWordGroups,
+  mountAccount,
+  mountMockTest,
+  mountMockTestExam,
+  mountVocabulary,
+  mountVocabularyGroups,
   mountGrammar,
   mountDictation,
   mountWritingSpeaking,
-  mountPlan,
+  mountStudyPlan,
+  mountLearningRoad,
   mountShadowing,
-  mountLessons,
+  mountLesson,
   mountTutor,
-  mountTools,
-  mountSamples,
+  mountWritingTools,
+  mountSample,
   mountPronunciation,
-  mountExaminer,
+  mountSpeakingExaminer,
 ];
 for (const mount of mounts) mount(app);

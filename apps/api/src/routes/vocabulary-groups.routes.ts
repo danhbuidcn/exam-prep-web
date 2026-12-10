@@ -14,10 +14,10 @@ import {
   readProfile,
   vocabOverview,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
-export function mountWordGroups(app: Hono<Env>) {
+export function mountVocabularyGroups(app: Hono<Env>) {
   app.get("/ielts/vocab/groups", async (c) => c.json(await listGroups(c.get("user"))));
   app.get("/ielts/vocab/group-list", async (c) => c.json(await listGroupPage(c.get("user"), c.req.query())));
   app.get("/ielts/vocab/root-list", async (c) => c.json(await listRootPage(c.get("user"), c.req.query())));

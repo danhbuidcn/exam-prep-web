@@ -13,10 +13,10 @@ import {
   updateProfile,
 } from "@exam-prep/core";
 import { CONSENT_KINDS, type ConsentKind, type ProfileUpdate } from "@exam-prep/shared";
-import { requireFreshAuth, type Env } from "../auth";
-import { readJson } from "../request";
+import { requireFreshAuth, type Env } from "../middleware/auth";
+import { readJson } from "../http/request";
 
-export function mountMe(app: Hono<Env>) {
+export function mountAccount(app: Hono<Env>) {
   app.get("/me", async (c) => c.json(await readProfile(c.get("user"))));
 
   app.patch("/me", async (c) => c.json(await updateProfile(c.get("user"), (await readJson(c.req)) as ProfileUpdate)));

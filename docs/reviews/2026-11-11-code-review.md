@@ -13,7 +13,7 @@ Không có.
    Sửa: thêm `export const PUT = handle(app); export const DELETE = handle(app);` + 1 test gọi qua HTTP.
 
 2. **Mỗi lần gọi API tốn 1 lượt hỏi Supabase Auth qua mạng.**
-   [auth.ts](../../apps/api/src/auth.ts) `requireAuth` gọi `auth.getUser(token)`. 1 trang gọi 3–4 API → 3–4 lượt Auth nối tiếp (trên PROD: Vercel sin1 → Supabase). Middleware đã dùng `getClaims()` (kiểm JWT tại chỗ).
+   [auth.ts](../../apps/api/src/middleware/auth.ts) `requireAuth` gọi `auth.getUser(token)`. 1 trang gọi 3–4 API → 3–4 lượt Auth nối tiếp (trên PROD: Vercel sin1 → Supabase). Middleware đã dùng `getClaims()` (kiểm JWT tại chỗ).
    Sửa: dùng `getClaims(token)` trong `requireAuth`; chỉ gọi `getUser` ở thao tác nhạy cảm (xoá tài khoản).
 
 3. **Cộng XP = ~7 lượt gọi DB nối tiếp, không nằm trong 1 giao dịch.**

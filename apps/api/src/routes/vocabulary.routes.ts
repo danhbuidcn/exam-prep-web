@@ -32,8 +32,8 @@ import {
   vocabLookup,
   vocabToday,
 } from "@exam-prep/core";
-import type { Env } from "../auth";
-import { csvList, offsetOf, readJson } from "../request";
+import type { Env } from "../middleware/auth";
+import { csvList, offsetOf, readJson } from "../http/request";
 
 const kindSchema = z.enum(["word", "collocation", "phrasal"]);
 const sourceSchema = z.enum([
@@ -58,7 +58,7 @@ const filterSchema = z.object({
 });
 const importSchema = z.object({ raw: z.string().max(1_100_000), format: z.enum(["list", "file"]) });
 
-export function mountVocab(app: Hono<Env>) {
+export function mountVocabulary(app: Hono<Env>) {
   app.get("/ielts/vocab/today", async (c) => c.json({ ...(await vocabToday(c.get("user"))), aiAvailable: aiAvailable() }));
   app.get("/ielts/vocab/levels", async (c) => c.json({ levels: await libraryLevels() }));
   app.get("/ielts/vocab/library", async (c) =>
