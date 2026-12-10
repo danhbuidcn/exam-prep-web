@@ -15,8 +15,10 @@ const PRACTICE = {
 
 export async function LessonPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const lesson = lessonByCode(code);
-  if (!lesson) notFound();
   const locale = toLocale((await getProfile()).locale);
-  return <LessonScreen lesson={lesson} locale={locale} nextCode={nextLesson(code)?.code ?? null} practiceHref={PRACTICE[lesson.tab]} />;
+  const lesson = lessonByCode(code, locale);
+  if (!lesson) notFound();
+  return (
+    <LessonScreen lesson={lesson} locale={locale} nextCode={nextLesson(code, locale)?.code ?? null} practiceHref={PRACTICE[lesson.tab]} />
+  );
 }

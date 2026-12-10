@@ -1,15 +1,14 @@
-import { TASK1_LESSONS } from "./content/task1";
-import { SKILL_LESSONS } from "./content/skills";
-import { W2_LESSONS } from "./content/writing-task2";
+import { lessonContent, type Locale } from "@exam-prep/i18n";
 import type { LessonExercise, FlatStep, Lesson, LessonCriterion, LessonTab } from "./types";
 
-export const LESSONS: readonly Lesson[] = [...W2_LESSONS, ...TASK1_LESSONS, ...SKILL_LESSONS];
+export const lessonsIn = (locale: Locale = "vi"): readonly Lesson[] => lessonContent(locale);
 
-export const lessonByCode = (code: string): Lesson | undefined => LESSONS.find((l) => l.code === code);
+export const lessonByCode = (code: string, locale: Locale = "vi"): Lesson | undefined => lessonsIn(locale).find((l) => l.code === code);
 
-export const lessonsForTab = (tab: LessonTab): Lesson[] => LESSONS.filter((l) => l.tab === tab);
+export const lessonsForTab = (tab: LessonTab, locale: Locale = "vi"): Lesson[] => lessonsIn(locale).filter((l) => l.tab === tab);
 
-export const lessonsForCriterion = (criterion: LessonCriterion): Lesson[] => LESSONS.filter((l) => l.criteria.includes(criterion));
+export const lessonsForCriterion = (criterion: LessonCriterion, locale: Locale = "vi"): Lesson[] =>
+  lessonsIn(locale).filter((l) => l.criteria.includes(criterion));
 
 export function flattenSteps(lesson: Lesson): FlatStep[] {
   const out: FlatStep[] = [];
@@ -21,9 +20,9 @@ export const isExercise = (step: FlatStep["step"]): step is LessonExercise => st
 
 export const exerciseCount = (lesson: Lesson): number => flattenSteps(lesson).filter((f) => isExercise(f.step)).length;
 
-export function nextLesson(code: string): Lesson | undefined {
-  const cur = lessonByCode(code);
+export function nextLesson(code: string, locale: Locale = "vi"): Lesson | undefined {
+  const cur = lessonByCode(code, locale);
   if (!cur) return undefined;
-  const same = lessonsForTab(cur.tab);
+  const same = lessonsForTab(cur.tab, locale);
   return same[same.indexOf(cur) + 1];
 }

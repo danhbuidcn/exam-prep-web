@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LESSON_TABS } from "./types";
-import { LESSONS, exerciseCount, flattenSteps, lessonByCode, lessonsForCriterion, lessonsForTab, nextLesson } from "./catalog";
+import { lessonsIn, exerciseCount, flattenSteps, lessonByCode, lessonsForCriterion, lessonsForTab, nextLesson } from "./catalog";
 import { gradeChoice, gradeLessonDictation, gradeShort } from "./grade";
 
 describe("lesson catalog", () => {
@@ -9,14 +9,14 @@ describe("lesson catalog", () => {
     expect(lessonsForTab("w2").length).toBeGreaterThanOrEqual(2);
   });
   it("has unique lesson codes and step ids", () => {
-    expect(new Set(LESSONS.map((l) => l.code)).size).toBe(LESSONS.length);
-    for (const l of LESSONS) {
+    expect(new Set(lessonsIn().map((l) => l.code)).size).toBe(lessonsIn().length);
+    for (const l of lessonsIn()) {
       const ids = flattenSteps(l).map((f) => f.step.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
   it("gives each lesson 2-3 sections that each end up with an exercise", () => {
-    for (const l of LESSONS) {
+    for (const l of lessonsIn()) {
       expect(l.sections.length).toBeGreaterThanOrEqual(2);
       expect(l.sections.length).toBeLessThanOrEqual(3);
       expect(l.goals.length).toBeGreaterThan(0);
@@ -25,7 +25,7 @@ describe("lesson catalog", () => {
     }
   });
   it("has self-consistent exercises (the answers we show pass our own grading)", () => {
-    for (const l of LESSONS) {
+    for (const l of lessonsIn()) {
       for (const { step } of flattenSteps(l)) {
         if (step.kind === "choice") {
           expect(step.answer).toBeLessThan(step.options.length);

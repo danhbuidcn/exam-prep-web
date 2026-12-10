@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { finishLesson, openAnswerRequest } from "./application/practice-lesson";
-import { LESSONS, flattenSteps } from "./domain/catalog";
+import { lessonsIn, flattenSteps } from "./domain/catalog";
 
-const lesson = LESSONS.find((candidate) => flattenSteps(candidate).some((flat) => flat.step.kind === "open"))!;
+const lesson = lessonsIn().find((candidate) => flattenSteps(candidate).some((flat) => flat.step.kind === "open"))!;
 const open = flattenSteps(lesson).find((flat) => flat.step.kind === "open")!.step;
 
 describe("lesson practice", () => {

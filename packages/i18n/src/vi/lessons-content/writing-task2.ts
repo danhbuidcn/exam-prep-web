@@ -1,6 +1,6 @@
-import type { Lesson } from "../types";
+import type { Lesson } from "../../lesson-types";
 
-export const W2_LESSONS: Lesson[] = [
+export const writingTask2LessonsVi: Lesson[] = [
   {
     code: "w2-intro",
     tab: "w2",

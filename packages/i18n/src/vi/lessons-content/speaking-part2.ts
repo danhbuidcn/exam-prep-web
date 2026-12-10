@@ -1,6 +1,6 @@
-import type { Lesson } from "../types";
+import type { Lesson } from "../../lesson-types";
 
-export const SPEAKING_PART2: Lesson = {
+export const speakingPart2LessonVi: Lesson = {
   code: "sp-p2",
   tab: "speaking",
   title: "Part 2: khung nói 1–2 phút",

@@ -1,11 +1,6 @@
 61	packages/core/src/modules/sample/domain/data/speaking.ts
 50	packages/core/src/modules/sample/domain/data/writing.ts
 48	packages/core/src/platform/ai/demo-ai-provider.ts
-47	packages/core/src/modules/lesson/domain/content/writing-task2.ts
-42	packages/core/src/modules/lesson/domain/content/task1.ts
-22	packages/core/src/modules/lesson/domain/content/reading-tfng.ts
-21	packages/core/src/modules/lesson/domain/content/listening-map.ts
-19	packages/core/src/modules/lesson/domain/content/speaking-part2.ts
 2	packages/core/src/modules/grammar/domain/grammar-cards.ts
 1	apps/web/src/_pages/account/guide/model/guide-articles.ts
 1	apps/web/src/features/shadowing/model/shadowing-shared.ts

@@ -1,6 +1,6 @@
-import type { Lesson } from "../types";
+import type { Lesson } from "../../lesson-types";
 
-export const LISTENING_MAP: Lesson = {
+export const listeningMapLessonVi: Lesson = {
   code: "ls-map",
   tab: "listening",
   title: "Dạng bản đồ trong Listening",

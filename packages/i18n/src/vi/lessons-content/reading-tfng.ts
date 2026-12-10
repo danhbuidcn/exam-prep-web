@@ -1,6 +1,6 @@
-import type { Lesson } from "../types";
+import type { Lesson } from "../../lesson-types";
 
-export const READING_TFNG: Lesson = {
+export const readingTfngLessonVi: Lesson = {
   code: "rd-tfng",
   tab: "reading",
   title: "True / False / Not Given",

@@ -26,3 +26,5 @@ export { guideContent } from "./guide-content";
 export type * from "./guide-types";
 export { LEGAL_UPDATED, legalContent } from "./legal-content";
 export type * from "./legal-types";
+export { lessonContent } from "./lesson-content";
+export type * from "./lesson-types";

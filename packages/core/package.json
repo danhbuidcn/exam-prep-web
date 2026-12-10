@@ -9,6 +9,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@exam-prep/i18n": "*",
     "@exam-prep/shared": "*",
     "@google/genai": "^2.32.0",
     "@supabase/supabase-js": "^2.118.0",
