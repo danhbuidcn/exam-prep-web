@@ -1,81 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Play } from "lucide-react";
-import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import { band, Distribution, SaveChip } from "@/features/writing-speaking";
 import type { SpeakingResultView } from "@/features/writing-speaking";
-import { IssueRow, marked, segCls, tabCls } from "./writing-detail";
-import { card, chip } from "@/features/writing-speaking";
+import { IssueRow, segCls, tabCls } from "./detail-parts";
+import { card } from "@/features/writing-speaking";
+import { SpeedBar } from "./speaking-audio";
+import { SpeakingAnswers, graded, type Answer, type Result } from "./speaking-answers";
 
-type Answer = SpeakingResultView["answers"][number];
-type Result = NonNullable<SpeakingResultView["feedback"]>["result"];
 const TABS = ["fluency", "lexical", "pronunciation", "grammar"] as const;
+
 const MODES = ["orig", "mark", "better"] as const;
-
-function SpeedBar({ wpm, locale }: { wpm: number; locale: Locale }) {
-  const tr = (key: string) => t(locale, key);
-  const pct = (v: number) => ((Math.min(200, Math.max(60, v)) - 60) / 140) * 100;
-  const zone = wpm < 120 ? "slow" : wpm > 150 ? "fast" : "ideal";
-  return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-medium">
-          {tr("s4.speed")}: {fill(tr("s4.wpm"), { n: wpm })}
-        </span>
-        <span className={cn(chip, zone === "ideal" ? "border-success/40 text-success" : "border-warning/40 text-warning")}>
-          {tr(`s4.zone.${zone}`)}
-        </span>
-      </div>
-      <div className="relative h-2.5 rounded-full bg-muted">
-        <span
-          className="absolute inset-y-0 rounded-full bg-success/30"
-          style={{ left: `${pct(120)}%`, width: `${pct(150) - pct(120)}%` }}
-        />
-        <span
-          className="absolute -top-1 size-4.5 -translate-x-1/2 rounded-full border-2 border-card bg-primary"
-          style={{ left: `${pct(wpm)}%` }}
-          aria-hidden
-        />
-      </div>
-      <div className="flex justify-between text-[11px] text-muted-foreground">
-        <span>60</span>
-        <span>120</span>
-        <span>150</span>
-        <span>200</span>
-      </div>
-    </div>
-  );
-}
-
-function PlayButton({ attemptId, index, locale }: { attemptId: string; index: number; locale: Locale }) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <button
-      type="button"
-      aria-label={t(locale, "s4.listen")}
-      disabled={busy}
-      className="grid size-8 shrink-0 place-items-center rounded-full border hover:bg-muted"
-      onClick={async () => {
-        setBusy(true);
-        try {
-          const { url } = await s4Action<{ url: string }>("GET", `/ielts/speaking/attempts/${attemptId}/audio/${index}`);
-          await new Audio(url).play();
-        } catch {
-          toast.error(t(locale, "s4.checkFailed"));
-        } finally {
-          setBusy(false);
-        }
-      }}
-    >
-      <Play className="size-3.5" aria-hidden />
-    </button>
-  );
-}
 
 export function SpeakingDetail({
   data,
@@ -99,7 +37,6 @@ export function SpeakingDetail({
   const [mode, setMode] = useState<(typeof MODES)[number]>("orig");
   const [gtab, setGtab] = useState<"err" | "fixed">("err");
   const answers = data.answers.filter((a) => a.part === part);
-  const graded = (a: Answer) => a.status === "transcribed";
   const issuesOf = (a: Answer) => r.issues.filter((i) => i.answer_index === a.index && i.criterion === tab);
   const partIssues = answers.flatMap(issuesOf);
   const shownIssues = tab === "grammar" && clean ? [] : partIssues;
@@ -150,43 +87,16 @@ export function SpeakingDetail({
               </button>
             ))}
           </div>
-          <ol className="space-y-3">
-            {answers.map((a) => {
-              const better = r.better_answers.find((b) => b.answer_index === a.index)?.text;
-              const lowConf = graded(a) && a.metrics?.confidence !== null && (a.metrics?.confidence ?? 1) < 0.6;
-              return (
-                <li
-                  key={a.index}
-                  className={cn("rounded-xl border p-3", lowConf && tab === "pronunciation" && "border-warning/50 bg-warning/8")}
-                >
-                  <div className="flex items-start gap-2">
-                    {a.hasAudio && data.attempt.id !== "sample" && (
-                      <PlayButton attemptId={data.attempt.id} index={a.index} locale={locale} />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-muted-foreground">{fill(tr("s4.answerN"), { n: a.index + 1 })}</p>
-                      <p className="font-medium">{a.question}</p>
-                    </div>
-                    {!graded(a) && <span className={cn(chip, "shrink-0 bg-muted text-muted-foreground")}>{tr("s4.notGraded")}</span>}
-                  </div>
-                  {graded(a) ? (
-                    <p className="mt-2 text-[15px] leading-7">
-                      {mode === "better" ? (
-                        <span className="text-success">{better ?? a.transcript}</span>
-                      ) : mode === "mark" ? (
-                        marked(a.transcript ?? "", issuesOf(a), numberOf)
-                      ) : (
-                        a.transcript
-                      )}
-                    </p>
-                  ) : (
-                    <p className="mt-2 text-sm text-muted-foreground">{tr(`s4.status.${a.status}`)}</p>
-                  )}
-                  {lowConf && tab === "pronunciation" && <p className="mt-1 text-xs text-warning">{tr("s4.lowConfidence")}</p>}
-                </li>
-              );
-            })}
-          </ol>
+          <SpeakingAnswers
+            answers={answers}
+            result={r}
+            tab={tab}
+            mode={mode}
+            attemptId={data.attempt.id}
+            issuesOf={issuesOf}
+            numberOf={numberOf}
+            locale={locale}
+          />
         </div>
         <div className="min-w-0 space-y-4 lg:border-l lg:pl-5">
           <div className="flex gap-3">

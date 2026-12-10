@@ -4,7 +4,6 @@
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 363	apps/web/scripts/e2e-s3.mjs
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
-340	apps/web/src/_pages/writing-speaking/feedback/ui/rewrite-cards.tsx
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
 322	apps/web/src/_pages/writing-speaking/writing-test/ui/writing-screen.tsx
 315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
@@ -14,7 +13,6 @@
 305	apps/web/scripts/e2e-s2.mjs
 296	apps/web/src/features/vocabulary/ui/my-words.tsx
 289	apps/web/src/_pages/study/lesson/ui/lesson-screen.tsx
-282	apps/web/src/_pages/writing-speaking/feedback/ui/speaking-detail.tsx
 280	apps/web/src/_pages/study/lesson/ui/exercise-block.tsx
 271	apps/web/scripts/e2e-s4.mjs
 266	apps/web/src/_pages/road/study-day/ui/day-view.tsx
@@ -28,7 +26,6 @@
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
-220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
