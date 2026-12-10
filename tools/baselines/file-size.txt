@@ -13,7 +13,6 @@
 370	apps/web/src/_pages/mock-test/library/ui/list-tabs.tsx
 363	apps/web/scripts/e2e-s3.mjs
 347	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
-344	apps/web/src/features/writing-speaking/ui/result-parts.tsx
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
 340	apps/web/src/_pages/writing-speaking/feedback/ui/rewrite-cards.tsx
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
