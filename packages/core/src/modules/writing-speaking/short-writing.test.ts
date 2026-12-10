@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canSubmitShort, longSentences, shortModeOf, shortUnitFor, SHORT_PROMPTS } from "./domain/short-text";
-import { finalizeShort } from "./short-writing-service/index";
+import { finalizeShort } from "./domain/short-result";
 
 describe("F9 short writing rules", () => {
   it("counts only sentences of at least 5 words", () => {
