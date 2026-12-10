@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
+import { parseTutorReply } from "@exam-prep/core/src/modules/tutor/reply";
 import { loadChat, newId, saveChat, type ChatMessage } from "./chat-store";
 import { streamTutorAnswer, TutorStreamError } from "../api/stream-chat";
 

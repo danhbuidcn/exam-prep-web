@@ -42,6 +42,8 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
 - [x] P2 — web: `components/`, `lib/` → `shared/` tạm, rồi trả code 1 màn dùng về màn; segment `ui/model/api`; tách component lớn
 - [x] P3 — web: code ≥ 2 màn dùng → `features/`, `entities/`; `_app/` cho layout + provider
 - [ ] P4 — core: `modules/<module>/{domain,application,infrastructure}` + `platform/`
+  - [x] P4a — 211 file vào 16 module `packages/core/src/modules/<module>/`, mỗi module 1 `index.ts`, 184 import giữa module đi qua index; `DemoProvider` → `platform/ai` (lint ranh giới bắt được); `masteryOf` của kế hoạch → `planMasteryOf`. Test core 527, api 97, web 197; smoke 66/66
+  - [ ] P4b — trong từng module tách `domain` / `application` / `infrastructure`, application nhận repository qua tham số
 - [ ] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
 - [ ] P6 — ✅ owner 2026-12-09 "tách i18n ra một folder, module riêng": package `packages/i18n` (`@exam-prep/i18n`) với `src/vi/`, `src/en/` (db063013). Còn: key có tiền tố; chuyển chữ Việt còn trong core/shared/guide (37 file trong baseline `vietnamese`) vào `vi/`
 - [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter

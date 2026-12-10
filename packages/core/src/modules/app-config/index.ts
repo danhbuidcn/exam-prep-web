@@ -1,0 +1,1 @@
+export { readAppVersion } from "./repo";

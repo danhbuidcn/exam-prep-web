@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { IRREGULAR_VERBS, VERB_PATTERNS, type VerbPattern } from "@exam-prep/core/src/study/irregular-verbs";
+import { IRREGULAR_VERBS, VERB_PATTERNS, type VerbPattern } from "@exam-prep/core/src/modules/vocabulary/irregular-verbs";
 import { Button } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
 import { fill } from "@/shared/lib";

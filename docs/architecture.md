@@ -71,7 +71,7 @@ packages/core/src/
   index.ts             export * từ index của từng module
 ```
 
-Module: `account`, `mock-test`, `vocabulary`, `grammar`, `dictation`, `writing`, `speaking`, `feedback`, `study-plan`, `pronunciation`, `shadowing`, `lesson`, `sample`, `tutor`, `progress`.
+Module (2026-12-10): `account`, `app-config`, `mock-test`, `study` (chấm đáp án, SRS, hàng đợi ôn dùng chung), `vocabulary`, `grammar`, `dictation`, `writing-speaking` (Viết, Nói, Nhận xét dùng chung giám khảo AI nên gộp 1 module), `study-plan`, `learning-road`, `pronunciation`, `shadowing`, `lesson`, `sample`, `tutor`, `progress`. `index.ts` của module chỉ export thứ bên ngoài dùng (sinh bằng `tools/codemods/core-module-api.mjs`).
 
 Luật (eslint-plugin-boundaries kiểm):
 - `domain` không biết DB, HTTP, AI. `application` không import `infrastructure`; nhận repository qua tham số (kiểu là interface ở `domain`).

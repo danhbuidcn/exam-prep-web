@@ -2,7 +2,7 @@
 
 import { Volume2 } from "lucide-react";
 import type { PronAnswer, PronItem, PronLearnerItem } from "@exam-prep/core";
-import { groupLetters, plainWord } from "@exam-prep/core/src/pronunciation/grade";
+import { groupLetters, plainWord } from "@exam-prep/core/src/modules/pronunciation/grade";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";

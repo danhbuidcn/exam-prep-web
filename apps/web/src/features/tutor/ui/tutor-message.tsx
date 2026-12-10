@@ -18,7 +18,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { parseTutorReply } from "@exam-prep/core/src/s6/tutor/reply";
+import { parseTutorReply } from "@exam-prep/core/src/modules/tutor/reply";
 import { t, type Locale } from "@exam-prep/i18n";
 import { parseMarkdown, type Inline } from "@/shared/lib";
 import { cn } from "@/shared/lib";

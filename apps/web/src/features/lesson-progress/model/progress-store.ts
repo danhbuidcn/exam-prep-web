@@ -1,4 +1,4 @@
-import type { AttemptState } from "@exam-prep/core/src/s6/lessons/grade";
+import type { AttemptState } from "@exam-prep/core/src/modules/lesson/grade";
 
 export type StepAnswer = {
   state: Exclude<AttemptState, "none">;

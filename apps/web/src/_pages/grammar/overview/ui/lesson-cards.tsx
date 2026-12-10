@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { clearSaved, useSavedScope, useSavedState } from "@/shared/ui";
 import { Check, TriangleAlert } from "lucide-react";
 import { Burst, Sprout } from "@/shared/ui";
-import type { Card } from "@exam-prep/core/src/study/grammar-cards";
+import type { Card } from "@exam-prep/core/src/modules/grammar/grammar-cards";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";

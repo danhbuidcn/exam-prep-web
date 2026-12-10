@@ -1,0 +1,32 @@
+import { AppError } from "@exam-prep/shared";
+import { z } from "zod";
+import { askNow, type JobHandler } from "../../platform/ai/ai-jobs";
+import { awardXpOnce } from "../progress";
+import { XP } from "../progress";
+import type { UserContext } from "../../platform/user-context";
+import { flattenSteps, lessonByCode } from "./catalog";
+
+export type LessonCheckResult = { ok: boolean; feedback_vi: string; better: string };
+
+export const lessonCheck: JobHandler<{ task: string; answer: string }, LessonCheckResult> = {
+  kind: "lesson_check",
+  schema: z.object({ ok: z.boolean(), feedback_vi: z.string(), better: z.string() }),
+  build: ({ task, answer }) => ({
+    model: "light",
+    system:
+      'You are a kind IELTS tutor for Vietnamese learners. Judge one short written answer against the task. Return JSON {"ok": true when the answer does what the task asks and has no serious mistake, "feedback_vi": 1-3 short sentences in Vietnamese saying what is good and what to fix, "better": one improved English version of the learner\'s answer}. Ignore small style choices.',
+    prompt: JSON.stringify({ task, learnerAnswer: answer }),
+  }),
+};
+
+export async function checkLessonAnswer(ctx: UserContext, input: { code: string; exerciseId: string; answer: string }) {
+  const step = lessonByCode(input.code) && flattenSteps(lessonByCode(input.code)!).find((f) => f.step.id === input.exerciseId)?.step;
+  if (!step || step.kind !== "open") throw new AppError("exercise_not_found");
+  return askNow(lessonCheck, { task: step.task, answer: input.answer.trim().slice(0, 600) }, ctx.userId);
+}
+
+export async function finishLesson(ctx: UserContext, code: string): Promise<{ xp: number }> {
+  if (!lessonByCode(code)) throw new AppError("lesson_not_found");
+  const paid = await awardXpOnce(ctx, "lesson_done", code);
+  return { xp: paid ? XP.lesson_done : 0 };
+}

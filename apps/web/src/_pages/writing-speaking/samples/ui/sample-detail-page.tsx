@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Headphones, Mic, PenLine } from "lucide-react";
-import { getSample, listSamples, sampleWordCount, type Analysis, type Sample } from "@exam-prep/core/src/s6/samples";
+import { getSample, listSamples, sampleWordCount, type Analysis, type Sample } from "@exam-prep/core/src/modules/sample";
 import { FaqList } from "./sample-faq-list";
 import { PhraseList } from "./phrase-list";
 import { SampleCard, SampleTags } from "./sample-card";

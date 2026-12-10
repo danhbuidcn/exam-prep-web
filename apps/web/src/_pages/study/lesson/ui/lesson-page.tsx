@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { lessonByCode, nextLesson } from "@exam-prep/core/src/s6/lessons/catalog";
+import { lessonByCode, nextLesson } from "@exam-prep/core/src/modules/lesson/catalog";
 import { LessonScreen } from "./lesson-screen";
 import { getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";

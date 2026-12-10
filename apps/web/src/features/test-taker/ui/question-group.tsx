@@ -2,7 +2,7 @@
 
 import { Check, Flag, X } from "lucide-react";
 import type { AttemptAnswer, TestGroup, TestQuestion } from "@exam-prep/shared";
-import { gradeQuestion } from "@exam-prep/core/src/scoring";
+import { gradeQuestion } from "@exam-prep/core/src/modules/mock-test/scoring";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 

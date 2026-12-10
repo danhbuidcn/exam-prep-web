@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { Faq } from "@exam-prep/core/src/s6/samples/types";
+import type { Faq } from "@exam-prep/core/src/modules/sample/types";
 
 export function FaqList({ faq }: { faq: Faq[] }) {
   const [open, setOpen] = useState<number | null>(null);

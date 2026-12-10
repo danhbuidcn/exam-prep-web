@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { IrregularVerb } from "@exam-prep/core/src/study/irregular-verbs";
+import type { IrregularVerb } from "@exam-prep/core/src/modules/vocabulary/irregular-verbs";
 import { VerbQuiz } from "./verb-quiz";
 
 const go: IrregularVerb = { base: "go", past: "went", pp: "gone", vi: "đi", pattern: "ABC", level: "A1" };
