@@ -1,10 +1,9 @@
 import { HOURS_PER_BAND } from "@exam-prep/shared";
-import type { UserContext } from "../../../platform/user-context";
-import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../band";
-import { readBandInput, readPlanProfile } from "../data/index";
-import { check } from "../../../platform/database/check-result";
-import { TodayPlan, loadLearner, routeOf, toView } from "./learner";
-import { PlanState, ensurePlan, ensureWeek, insertTasks, readItems, weekTasks } from "./week";
+import type { PlanPorts } from "./plan-ports";
+import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../domain/band";
+import { readBandInput, readPlanProfile } from "./learner-data";
+import { TodayPlan, loadLearner, routeOf, toView } from "./plan-learner";
+import { PlanState, ensurePlan, ensureWeek, insertTasks, readItems, weekTasks } from "./plan-week";
 
 export function todayOf(state: PlanState): TodayPlan {
   const { learner, plan, items } = state;
@@ -28,8 +27,8 @@ export function todayOf(state: PlanState): TodayPlan {
   };
 }
 
-export async function readTodayPlan(ctx: UserContext): Promise<TodayPlan> {
-  return todayOf(await ensurePlan(ctx));
+export async function readTodayPlan(ports: PlanPorts): Promise<TodayPlan> {
+  return todayOf(await ensurePlan(ports));
 }
 
 export type Feasibility = {
@@ -46,12 +45,12 @@ export function feasibilityOf(overall: number, target: number, weeksLeft: number
   return { label: ratio >= 1 ? "feasible" : ratio >= 0.5 ? "ambitious" : "very_ambitious", hoursNeeded, hoursAvailable };
 }
 
-export async function regeneratePlan(ctx: UserContext): Promise<TodayPlan> {
-  const learner = await loadLearner(ctx);
-  const plan = await ensureWeek(ctx, learner);
+export async function regeneratePlan(ports: PlanPorts): Promise<TodayPlan> {
+  const learner = await loadLearner(ports);
+  const plan = await ensureWeek(ports, learner);
   const { today } = learner;
-  check(await ctx.db.from("plan_items").delete().eq("plan_id", plan.id).eq("status", "pending").gte("day", today).select("id"));
-  const kept = await readItems(ctx, plan.id);
+  await ports.store.dropPendingFrom(plan.id, today);
+  const kept = await readItems(ports, plan.id);
   const route = routeOf(learner.profile);
   const { tier, focus, tasks } = weekTasks(learner, plan.week_start, route, plan.is_extension);
   const doneToday = kept.filter((i) => i.day === today).map((i) => i.kind);
@@ -66,16 +65,16 @@ export async function regeneratePlan(ctx: UserContext): Promise<TodayPlan> {
     }
     return true;
   });
-  check(await ctx.db.from("plans").update({ tier, focus_skill: focus }).eq("id", plan.id).select("id"));
-  await insertTasks(ctx, plan.id, fresh);
-  return readTodayPlan(ctx);
+  await ports.store.updatePlan(plan.id, { tier, focus_skill: focus });
+  await insertTasks(ports, plan.id, fresh);
+  return readTodayPlan(ports);
 }
 
 export async function readPredictedBands(
-  ctx: UserContext,
+  ports: PlanPorts,
 ): Promise<PredictedBands & { targets: Record<SkillCode, number>; target: number; tier: Tier }> {
-  const profile = await readPlanProfile(ctx);
-  const { input } = await readBandInput(ctx, profile);
+  const profile = await readPlanProfile(ports);
+  const { input } = await readBandInput(ports, profile);
   const bands = predictBands(input);
   return { ...bands, targets: profile.targets, target: profile.targetOverall, tier: tierOf(bands.overall) };
 }

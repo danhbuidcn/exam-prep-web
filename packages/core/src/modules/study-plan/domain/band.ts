@@ -1,6 +1,6 @@
-import { SKILL_CODES, type SkillCode, type Tier } from "../study";
+import { SKILL_CODES, type SkillCode, type Tier } from "../../study";
 
-export { SKILL_CODES, type SkillCode, type Tier } from "../study";
+export { SKILL_CODES, type SkillCode, type Tier } from "../../study";
 export type BandSource = "graded" | "diagnostic" | "profile" | "default";
 
 export const DEFAULT_BAND = 3.0;

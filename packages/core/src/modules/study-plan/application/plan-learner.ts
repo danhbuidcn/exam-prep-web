@@ -1,36 +1,13 @@
-import { localDay } from "../../progress";
-import type { UserContext } from "../../../platform/user-context";
-import { predictBands, type PredictedBands, type SkillCode } from "../band";
-import { readBandInput, readPlanProfile, type PlanProfile } from "../data/index";
-import { mondayOf, weekIndexOf } from "../dates";
-import { milestonesFor, type Milestone } from "../milestones";
-import { PRACTICE_SKILLS, type PlanKind } from "../week-template";
-import { check } from "../../../platform/database/check-result";
+import { localDay } from "../../study";
+import type { ItemRow } from "../domain/plan-repository";
+import type { PlanPorts } from "./plan-ports";
 
-export type PlanRow = {
-  id: string;
-  week_index: number;
-  week_start: string;
-  tier: string;
-  milestone: number | null;
-  focus_skill: string | null;
-  is_extension: boolean;
-};
-export type ItemRow = {
-  id: string;
-  day: string;
-  kind: string;
-  skill: string | null;
-  question_type: string | null;
-  content_ref: string | null;
-  content_parts: number[];
-  content_title: string | null;
-  minutes: number;
-  optional: boolean;
-  position: number;
-  status: string;
-  done_at: string | null;
-};
+export type { ItemRow, PlanRow } from "../domain/plan-repository";
+import { predictBands, type PredictedBands, type SkillCode } from "../domain/band";
+import { readBandInput, readPlanProfile, type PlanProfile } from "./learner-data";
+import { mondayOf, weekIndexOf } from "../domain/dates";
+import { milestonesFor, type Milestone } from "../domain/milestones";
+import { PRACTICE_SKILLS, type PlanKind } from "../domain/week-template";
 
 export type PlanItemView = {
   id: string;
@@ -60,10 +37,6 @@ export type TodayPlan = {
   requiredMinutes: number;
   bands: Record<SkillCode, number>;
 };
-
-export const ITEM_COLUMNS =
-  "id, day, kind, skill, question_type, content_ref, content_parts, content_title, minutes, optional, position, status, done_at";
-export const PLAN_COLUMNS = "id, week_index, week_start, tier, milestone, focus_skill, is_extension";
 
 export const toView = (row: ItemRow, makeup = false): PlanItemView => ({
   id: row.id,
@@ -100,15 +73,13 @@ export function focusSkills(
 
 export type Learner = { profile: PlanProfile; today: string; bands: PredictedBands; graded: Record<SkillCode, number> };
 
-export async function loadLearner(ctx: UserContext): Promise<Learner> {
-  const profile = await readPlanProfile(ctx);
+export async function loadLearner(ports: PlanPorts): Promise<Learner> {
+  const profile = await readPlanProfile(ports);
   const today = localDay(new Date(), profile.timezone);
   if (!profile.planStartDate) {
     profile.planStartDate = mondayOf(today);
-    check(
-      await ctx.db.from("ielts_profiles").update({ plan_start_date: profile.planStartDate }).eq("user_id", ctx.userId).select("user_id"),
-    );
+    await ports.store.saveProfile(ports.userId, { plan_start_date: profile.planStartDate });
   }
-  const { input, gradedCount } = await readBandInput(ctx, profile);
+  const { input, gradedCount } = await readBandInput(ports, profile);
   return { profile, today, bands: predictBands(input), graded: gradedCount };
 }

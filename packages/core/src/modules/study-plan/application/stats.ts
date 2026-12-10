@@ -1,16 +1,15 @@
-import { readHistory, type HistoryItem } from "../mock-test";
-import { dailyGoalXp } from "../progress";
-import { localDay } from "../progress";
-import { wordsByIds } from "../vocabulary";
-import type { UserContext } from "../../platform/user-context";
-import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "./band";
-import type { DayActivity } from "./completion";
-import { readActivity, readBandInput, readGradedBands, readPlanProfile, readTypeStats, type GradedPoint } from "./data/index";
-import { addDays, mondayOf } from "./dates";
-import { planMasteryOf, type MasteryState } from "./mastery";
-import type { TypeStat } from "./pick-content";
-import { xpBucketBounds, xpSeries, type XpSeries } from "./xp-buckets";
-import { check } from "../../platform/database/check-result";
+import type { HistoryItem } from "../../mock-test";
+import { dailyGoalXp } from "../../progress";
+import { localDay } from "../../study";
+import { wordsByIds } from "../../vocabulary";
+import type { PlanPorts } from "./plan-ports";
+import { predictBands, tierOf, type PredictedBands, type SkillCode, type Tier } from "../domain/band";
+import type { DayActivity } from "../domain/completion";
+import { readActivity, readBandInput, readGradedBands, readPlanProfile, readTypeStats, type GradedPoint } from "./learner-data";
+import { addDays, mondayOf } from "../domain/dates";
+import { planMasteryOf, type MasteryState } from "../domain/mastery";
+import type { TypeStat } from "../domain/pick-content";
+import { xpBucketBounds, xpSeries, type XpSeries } from "../domain/xp-buckets";
 
 export const STATS_RANGES = ["week", "month", "3m", "6m", "all"] as const;
 export type StatsRange = (typeof STATS_RANGES)[number];
@@ -60,18 +59,13 @@ export function wsSummaryOf(rows: { skill: string; overall: number | string | nu
   return { writing: of("writing"), speaking: of("speaking") };
 }
 
-async function wsSummary({ db }: UserContext, since: string | null): Promise<WsSummary> {
-  let query = db.from("feedback").select("skill, overall").not("overall", "is", null).limit(2000);
-  if (since) query = query.gte("created_at", since);
-  return wsSummaryOf(check(await query) as { skill: string; overall: number | null }[]);
+async function wsSummary(ports: PlanPorts, since: string | null): Promise<WsSummary> {
+  return wsSummaryOf(await ports.store.feedbackOveralls(since));
 }
 
-async function xpByDay({ db }: UserContext, fromDay: string, timezone: string): Promise<Map<string, number>> {
+async function xpByDay(ports: PlanPorts, fromDay: string, timezone: string): Promise<Map<string, number>> {
   const since = new Date(Date.parse(`${fromDay}T00:00:00Z`) - 86_400_000).toISOString();
-  const rows = check(await db.from("xp_events").select("amount, created_at").gte("created_at", since).limit(20000)) as {
-    amount: number;
-    created_at: string;
-  }[];
+  const rows = await ports.store.xpEventsSince(since);
   const out = new Map<string, number>();
   for (const r of rows) {
     const day = localDay(new Date(r.created_at), timezone);
@@ -85,18 +79,9 @@ export const activityCount = (a: DayActivity | undefined) =>
 
 export const heatLevel = (count: number) => (count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : 3);
 
-async function vocabStats({ db }: UserContext, since: string | null): Promise<VocabStats> {
+async function vocabStats(ports: PlanPorts, since: string | null): Promise<VocabStats> {
   const nowIso = new Date().toISOString();
-  let logsQuery = db.from("review_logs").select("card_id, rating").limit(10000);
-  if (since) logsQuery = logsQuery.gte("reviewed_at", since);
-  const [words, cards, logs] = await Promise.all([
-    db.from("user_words").select("kind, content_ref, source").limit(10000),
-    db.from("srs_cards").select("id, direction, due").limit(20000),
-    logsQuery,
-  ]);
-  const wordRows = check(words) as { kind: string; content_ref: string | null; source: string }[];
-  const cardRows = check(cards) as { id: string; direction: string; due: string }[];
-  const logRows = check(logs) as { card_id: string; rating: number }[];
+  const { words: wordRows, cards: cardRows, logs: logRows } = await ports.store.vocabRows(since);
   const direction = new Map(cardRows.map((c) => [c.id, c.direction]));
   const share = (list: { rating: number }[]) => (list.length ? list.filter((l) => l.rating > 1).length / list.length : null);
   const sources: Record<string, number> = {};
@@ -119,8 +104,8 @@ async function vocabStats({ db }: UserContext, since: string | null): Promise<Vo
   };
 }
 
-export async function readStats(ctx: UserContext, range: StatsRange): Promise<StatsView> {
-  const profile = await readPlanProfile(ctx);
+export async function readStats(ports: PlanPorts, range: StatsRange): Promise<StatsView> {
+  const profile = await readPlanProfile(ports);
   const today = localDay(new Date(), profile.timezone);
   const days = RANGE_DAYS[range];
   const sinceDay = days == null ? null : addDays(today, -(days - 1));
@@ -131,14 +116,14 @@ export async function readStats(ctx: UserContext, range: StatsRange): Promise<St
 
   const xpFrom = xpBucketBounds(range, today).bounds[0].from;
   const [bandData, history, typeData, activity, xpDays, ws, vocab, recentItems] = await Promise.all([
-    readBandInput(ctx, profile),
-    orNull(readGradedBands(ctx, since ?? undefined)),
-    orNull(readTypeStats(ctx, since)),
-    readActivity(ctx, activityFrom, today, profile.timezone),
-    orNull(xpByDay(ctx, xpFrom, profile.timezone)),
-    orNull(wsSummary(ctx, since)),
-    orNull(vocabStats(ctx, since)),
-    orNull(readHistory(ctx, 100)),
+    readBandInput(ports, profile),
+    orNull(readGradedBands(ports, since ?? undefined)),
+    orNull(readTypeStats(ports, since)),
+    readActivity(ports, activityFrom, today, profile.timezone),
+    orNull(xpByDay(ports, xpFrom, profile.timezone)),
+    orNull(wsSummary(ports, since)),
+    orNull(vocabStats(ports, since)),
+    orNull(ports.recentTests(100)),
   ]);
   const bands = predictBands(bandData.input);
   const recent = recentItems?.filter((h) => h.mode !== "diagnostic") ?? null;

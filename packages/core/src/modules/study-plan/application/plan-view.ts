@@ -1,12 +1,11 @@
-import type { UserContext } from "../../../platform/user-context";
-import { tierOf, type SkillCode, type Tier } from "../band";
-import { addDays, daysBetween, weekDays, weekdayOf } from "../dates";
-import { restDays } from "../generate-week";
-import { EXTENSION_WEEKS, milestoneOfWeek, totalWeeks, type Milestone } from "../milestones";
-import { check } from "../../../platform/database/check-result";
-import { PlanItemView, TodayPlan, toView } from "./learner";
-import { Feasibility, feasibilityOf, todayOf } from "./today";
-import { ensurePlan, isExtensionWeek } from "./week";
+import type { PlanPorts } from "./plan-ports";
+import { tierOf, type SkillCode, type Tier } from "../domain/band";
+import { addDays, daysBetween, weekDays, weekdayOf } from "../domain/dates";
+import { restDays } from "../domain/generate-week";
+import { EXTENSION_WEEKS, milestoneOfWeek, totalWeeks, type Milestone } from "../domain/milestones";
+import { PlanItemView, TodayPlan, toView } from "./plan-learner";
+import { Feasibility, feasibilityOf, todayOf } from "./plan-today";
+import { ensurePlan, isExtensionWeek } from "./plan-week";
 
 export type PlanDay = { day: string; rest: boolean; skills: SkillCode[]; doneCount: number; totalCount: number; isToday: boolean };
 export type WeekCard = {
@@ -46,8 +45,8 @@ export type PlanView = {
   pastExam: boolean;
 };
 
-export async function readPlanView(ctx: UserContext, selected?: string): Promise<PlanView> {
-  const state = await ensurePlan(ctx);
+export async function readPlanView(ports: PlanPorts, selected?: string): Promise<PlanView> {
+  const state = await ensurePlan(ports);
   const { learner, plan, items, route } = state;
   const { profile, today, bands } = learner;
   const days = weekDays(plan.week_start);
@@ -75,12 +74,7 @@ export async function readPlanView(ctx: UserContext, selected?: string): Promise
   const span = milestone.endWeek - milestone.startWeek + 1;
   const weeksLeft = Math.max(0, total - weekIndex + 1);
   const tier = tierOf(bands.overall);
-  const pastPlans = check(await ctx.db.from("plans").select("week_index, tier, focus_skill, is_extension").eq("program", "ielts")) as {
-    week_index: number;
-    tier: string;
-    focus_skill: string | null;
-    is_extension: boolean;
-  }[];
+  const pastPlans = await ports.store.pastPlans();
   const weeks: WeekCard[] = Array.from({ length: total }, (_, i) => {
     const number = i + 1;
     const m = milestoneOfWeek(route, number);

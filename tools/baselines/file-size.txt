@@ -28,7 +28,7 @@
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
 322	apps/web/src/_pages/writing-speaking/writing-test/ui/writing-screen.tsx
 315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
-313	packages/core/src/modules/study-plan/plan-logic.test.ts
+313	packages/core/src/modules/study-plan/domain/plan-logic.test.ts
 313	packages/core/src/platform/ai/demo-ai-provider.ts
 310	apps/web/src/_pages/road/milestone/ui/milestone-screen.tsx
 309	apps/web/src/_pages/account/settings/ui/settings-list.tsx
@@ -54,6 +54,7 @@
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
 232	packages/core/src/modules/sample/domain/data/speaking.ts
+231	packages/core/src/modules/study-plan/infrastructure/supabase-plan-store.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
@@ -61,7 +62,6 @@
 224	packages/core/src/modules/learning-road/application/road-days.ts
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
 222	apps/web/src/_pages/road/map/ui/day-map-parts.tsx
-221	packages/core/src/modules/study-plan/plan-service/week.ts
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx

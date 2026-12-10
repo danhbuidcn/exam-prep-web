@@ -1,30 +1,16 @@
 import type { AttemptAnswers } from "@exam-prep/shared";
-import { getTestById, listTests } from "../../mock-test";
-import { localDay } from "../../progress";
-import { gradeAttempt } from "../../mock-test";
-import type { UserContext } from "../../../platform/user-context";
-import { roundOverall } from "../band";
-import { emptyActivity, type DayActivity } from "../completion";
-import { addDays } from "../dates";
-import type { PartCandidate, TypeStat } from "../pick-content";
-import { rows } from "./profile";
+import { getTestById, gradeAttempt, listTests } from "../../mock-test";
+import { localDay } from "../../study";
+import { roundOverall } from "../domain/band";
+import { emptyActivity, type DayActivity } from "../domain/completion";
+import { addDays } from "../domain/dates";
+import type { PartCandidate, TypeStat } from "../domain/pick-content";
+import type { PlanPorts } from "./plan-ports";
 
-export async function readTypeStats(
-  { db }: UserContext,
-  since: string | null,
-): Promise<{ stats: TypeStat[]; lastDone: Map<string, string> }> {
-  let query = db
-    .from("attempts")
-    .select("test_ref, content_version, skill, parts, answers, elapsed_seconds, submitted_at")
-    .eq("status", "submitted")
-    .neq("mode", "diagnostic")
-    .not("test_ref", "is", null)
-    .order("submitted_at", { ascending: false })
-    .limit(300);
-  if (since) query = query.gte("submitted_at", since);
+export async function readTypeStats(ports: PlanPorts, since: string | null): Promise<{ stats: TypeStat[]; lastDone: Map<string, string> }> {
   const stats = new Map<string, TypeStat>();
   const lastDone = new Map<string, string>();
-  for (const attempt of rows(await query)) {
+  for (const attempt of await ports.store.typeStatAttempts(since)) {
     const test = await getTestById(attempt.test_ref!, attempt.content_version!);
     if (!test) continue;
     const typeOf = new Map<string, string>();
@@ -67,31 +53,10 @@ export async function readPartPool(skill: "reading" | "listening", module: "acad
   return out;
 }
 
-export async function readActivity(
-  { db }: UserContext,
-  fromDay: string,
-  toDay: string,
-  timezone: string,
-): Promise<Map<string, DayActivity>> {
+export async function readActivity(ports: PlanPorts, fromDay: string, toDay: string, timezone: string): Promise<Map<string, DayActivity>> {
   const from = `${addDays(fromDay, -1)}T00:00:00Z`;
   const to = `${addDays(toDay, 2)}T00:00:00Z`;
-  const [xp, words, cards, checks, attempts] = await Promise.all([
-    db
-      .from("xp_events")
-      .select("kind, ref, created_at")
-      .gte("created_at", from)
-      .lt("created_at", to)
-      .in("kind", ["vocab_session", "grammar_correct", "dictation_sentence"]),
-    db.from("user_words").select("created_at").gte("created_at", from).lt("created_at", to),
-    db.from("srs_cards").select("created_at").gte("created_at", from).lt("created_at", to),
-    db.from("grammar_checks").select("finished_at").gte("finished_at", from).lt("finished_at", to),
-    db
-      .from("attempts")
-      .select("id, skill, test_ref, mode, parent_id, submitted_at")
-      .eq("status", "submitted")
-      .gte("submitted_at", from)
-      .lt("submitted_at", to),
-  ]);
+  const { xp, words, cards, checks, attempts } = await ports.store.activityRows(from, to);
   const out = new Map<string, DayActivity>();
   const at = (timestamp: string) => {
     const day = localDay(new Date(timestamp), timezone);
@@ -101,7 +66,7 @@ export async function readActivity(
   };
   const grammarDays = new Set<string>();
   const dictations = new Set<string>();
-  for (const e of rows(xp)) {
+  for (const e of xp) {
     const activity = at(e.created_at);
     if (!activity) continue;
     if (e.kind === "vocab_session") activity.vocabSessions += 1;
@@ -116,13 +81,13 @@ export async function readActivity(
   }
   for (const day of grammarDays) out.get(day)!.grammar = 1;
   const newWordDays = new Set<string>();
-  for (const w of [...rows(words), ...rows(cards)]) if (at(w.created_at)) newWordDays.add(localDay(new Date(w.created_at), timezone));
+  for (const w of [...words, ...cards]) if (at(w.created_at)) newWordDays.add(localDay(new Date(w.created_at), timezone));
   for (const day of newWordDays) out.get(day)!.newWords = 1;
-  for (const c of rows(checks)) {
+  for (const c of checks) {
     const activity = c.finished_at ? at(c.finished_at) : null;
     if (activity) activity.grammarChecks += 1;
   }
-  for (const a of rows(attempts)) {
+  for (const a of attempts) {
     const activity = at(a.submitted_at!);
     if (!activity || a.mode === "diagnostic") continue;
     if (a.mode === "exam" && !a.parent_id) activity.exams += 1;
@@ -132,30 +97,8 @@ export async function readActivity(
   return out;
 }
 
-export async function readExamBands({ db }: UserContext, from: string, to: string): Promise<number[]> {
-  const parents = rows(
-    await db
-      .from("attempts")
-      .select("id")
-      .eq("mode", "exam")
-      .is("parent_id", null)
-      .eq("status", "submitted")
-      .gte("submitted_at", from)
-      .lt("submitted_at", to),
-  );
-  if (!parents.length) return [];
-  const children = rows(
-    await db
-      .from("attempts")
-      .select("parent_id, band")
-      .in(
-        "parent_id",
-        parents.map((p) => p.id),
-      )
-      .not("band", "is", null),
-  );
-  return parents
-    .map((p) => children.filter((c) => c.parent_id === p.id).map((c) => Number(c.band)))
+export async function readExamBands(ports: PlanPorts, from: string, to: string): Promise<number[]> {
+  return (await ports.store.examBands(from, to))
     .filter((bands) => bands.length)
     .map((bands) => roundOverall(bands.reduce((a, b) => a + b, 0) / bands.length));
 }

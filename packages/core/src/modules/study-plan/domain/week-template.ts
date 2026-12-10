@@ -1,6 +1,6 @@
-import type { PlanKind, SkillCode, Tier } from "../study";
+import type { PlanKind, SkillCode, Tier } from "../../study";
 
-export type { PlanKind } from "../study";
+export type { PlanKind } from "../../study";
 
 export type TemplateTask = readonly [kind: PlanKind, minutes: number];
 

@@ -1,10 +1,10 @@
 import { AppError } from "@exam-prep/shared";
 import type { AttemptAnswers, TestQuestion, TestSection } from "@exam-prep/shared";
-import { getTestById, listTests } from "../mock-test";
-import { gradeAttempt } from "../mock-test";
-import type { UserContext } from "../../platform/user-context";
-import { levelsFor, nearestLevel, placementOverall, skillBand, testletBand, TESTLETS_PER_SKILL, type Level } from "./adaptive";
-import { readPlanProfile } from "./data/index";
+import { getTestById, listTests } from "../../mock-test";
+import { gradeAttempt } from "../../mock-test";
+import type { PlanPorts } from "./plan-ports";
+import { levelsFor, nearestLevel, placementOverall, skillBand, testletBand, TESTLETS_PER_SKILL, type Level } from "../domain/adaptive";
+import { readPlanProfile } from "./learner-data";
 
 export type PlacementSkill = "reading" | "listening";
 export type Testlet = { ref: string; skill: PlacementSkill; level: Level };
@@ -52,18 +52,11 @@ async function gradeTestlet(ref: string, answers: AttemptAnswers) {
   return { skill, raw: graded.rawScore, max: graded.maxScore, share: graded.maxScore ? graded.rawScore / graded.maxScore : 0 };
 }
 
-async function previousRefs({ db }: UserContext): Promise<Set<string>> {
-  const { data, error } = await db
-    .from("attempts")
-    .select("notes")
-    .eq("mode", "diagnostic")
-    .order("started_at", { ascending: false })
-    .limit(4);
-  if (error) throw error;
+async function previousRefs(ports: PlanPorts): Promise<Set<string>> {
   const refs = new Set<string>();
-  for (const row of data ?? []) {
+  for (const notes of await ports.store.recentDiagnosticNotes()) {
     try {
-      for (const t of (JSON.parse(row.notes ?? "{}").testlets ?? []) as { ref: string }[]) refs.add(t.ref);
+      for (const t of (JSON.parse(notes ?? "{}").testlets ?? []) as { ref: string }[]) refs.add(t.ref);
     } catch {}
   }
   return refs;
@@ -74,9 +67,9 @@ export type NextTestlet =
   | { status: "finished" }
   | { status: "empty" };
 
-export async function nextTestlet(ctx: UserContext, skill: PlacementSkill, done: DoneTestlet[]): Promise<NextTestlet> {
+export async function nextTestlet(ports: PlanPorts, skill: PlacementSkill, done: DoneTestlet[]): Promise<NextTestlet> {
   if (done.length >= TESTLETS_PER_SKILL) return { status: "finished" };
-  const profile = await readPlanProfile(ctx);
+  const profile = await readPlanProfile(ports);
   const pool = await placementPool(skill, profile.module);
   if (!pool.length) return { status: "empty" };
   const shares = await Promise.all(done.map((d) => gradeTestlet(d.ref, d.answers).then((g) => g.share)));
@@ -85,7 +78,7 @@ export async function nextTestlet(ctx: UserContext, skill: PlacementSkill, done:
   const unused = pool.filter((t) => !used.has(t.ref));
   if (!unused.length) return { status: "finished" };
   const level = nearestLevel(wanted, [...new Set(unused.map((t) => t.level))])!;
-  const seen = await previousRefs(ctx);
+  const seen = await previousRefs(ports);
   const sameLevel = unused.filter((t) => t.level === level);
   const fresh = sameLevel.filter((t) => !seen.has(t.ref));
   const choices = fresh.length ? fresh : sameLevel;
@@ -97,7 +90,7 @@ export async function nextTestlet(ctx: UserContext, skill: PlacementSkill, done:
 export type PlacementSkillResult = { band: number; testlets: { ref: string; level: Level; share: number; band: number }[] } | null;
 export type PlacementOutcome = { reading: PlacementSkillResult; listening: PlacementSkillResult; overall: number | null };
 
-export async function finishPlacement(ctx: UserContext, input: Record<PlacementSkill, DoneTestlet[]>): Promise<PlacementOutcome> {
+export async function finishPlacement(ports: PlanPorts, input: Record<PlacementSkill, DoneTestlet[]>): Promise<PlacementOutcome> {
   const outcome: PlacementOutcome = { reading: null, listening: null, overall: null };
   const now = new Date().toISOString();
   for (const skill of ["reading", "listening"] as const) {
@@ -114,21 +107,15 @@ export async function finishPlacement(ctx: UserContext, input: Record<PlacementS
     }));
     const band = skillBand(testlets.map((t) => t.band))!;
     const answers = Object.assign({}, ...done.map((d) => d.answers ?? {})) as AttemptAnswers;
-    const { error } = await ctx.db.from("attempts").insert({
-      user_id: ctx.userId,
-      program: "ielts",
-      mode: "diagnostic",
+    await ports.store.addDiagnostic(ports.userId, {
       skill,
-      status: "submitted",
-      answers: answers as never,
-      started_at: now,
-      submitted_at: now,
+      answers,
+      at: now,
       raw_score: graded.reduce((sum, g) => sum + g.raw, 0),
       max_score: graded.reduce((sum, g) => sum + g.max, 0),
       band,
       notes: JSON.stringify({ testlets }),
     });
-    if (error) throw error;
     outcome[skill] = { band, testlets };
   }
   outcome.overall = placementOverall(outcome.reading?.band ?? null, outcome.listening?.band ?? null);

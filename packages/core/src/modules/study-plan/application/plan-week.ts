@@ -1,17 +1,16 @@
-import { localDay } from "../../progress";
-import type { UserContext } from "../../../platform/user-context";
-import { tierOf, type SkillCode, type Tier } from "../band";
-import { completedTasks, type OpenTask } from "../completion";
-import { readActivity, readExamBands, readPartPool, readTypeStats, type PlanProfile } from "../data/index";
-import { addDays, mondayOf, weekIndexOf } from "../dates";
-import { examSundays, generateWeek, type GeneratedTask } from "../generate-week";
-import { defaultSlotOf, EXTENSION_WEEKS, milestoneOfWeek, type Milestone } from "../milestones";
-import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../pick-content";
-import { AVAILABLE_KINDS, type PlanKind } from "../week-template";
-import { check } from "../../../platform/database/check-result";
-import { ITEM_COLUMNS, ItemRow, Learner, PLAN_COLUMNS, PlanRow, focusSkills, loadLearner, routeOf } from "./learner";
+import { localDay } from "../../study";
+import type { PlanPorts } from "./plan-ports";
+import { tierOf, type SkillCode, type Tier } from "../domain/band";
+import { completedTasks, type OpenTask } from "../domain/completion";
+import { readActivity, readExamBands, readPartPool, readTypeStats, type PlanProfile } from "./learner-data";
+import { addDays, mondayOf, weekIndexOf } from "../domain/dates";
+import { examSundays, generateWeek, type GeneratedTask } from "../domain/generate-week";
+import { defaultSlotOf, EXTENSION_WEEKS, milestoneOfWeek, type Milestone } from "../domain/milestones";
+import { pickPart, preferredPart, RECENT_DAYS, weakestType, type PartCandidate } from "../domain/pick-content";
+import { AVAILABLE_KINDS, type PlanKind } from "../domain/week-template";
+import { ItemRow, Learner, PlanRow, focusSkills, loadLearner, routeOf } from "./plan-learner";
 
-export async function checkMilestones(ctx: UserContext, profile: PlanProfile, fromWeek: number, currentWeek: number): Promise<number[]> {
+export async function checkMilestones(ports: PlanPorts, profile: PlanProfile, fromWeek: number, currentWeek: number): Promise<number[]> {
   const extensions = [...profile.milestoneExt];
   let index = 0;
   for (let guard = 0; guard < 12; guard++) {
@@ -19,7 +18,7 @@ export async function checkMilestones(ctx: UserContext, profile: PlanProfile, fr
     const due = route.slice(index).find((m) => m.endWeek >= fromWeek && m.endWeek < currentWeek);
     if (!due) break;
     const monday = addDays(profile.planStartDate!, (due.endWeek - 1) * 7);
-    const bands = await readExamBands(ctx, `${monday}T00:00:00Z`, `${addDays(monday, 7)}T00:00:00Z`);
+    const bands = await readExamBands(ports, `${monday}T00:00:00Z`, `${addDays(monday, 7)}T00:00:00Z`);
     if (bands.some((band) => band >= due.target)) {
       index = due.index;
       continue;
@@ -60,43 +59,20 @@ export function weekTasks(
 export const isExtensionWeek = (milestone: Milestone, week: number) =>
   milestone.extendedBy > 0 && week > milestone.endWeek - milestone.extendedBy;
 
-export async function insertTasks(ctx: UserContext, planId: string, tasks: GeneratedTask[]) {
-  if (!tasks.length) return;
-  check(
-    await ctx.db
-      .from("plan_items")
-      .insert(
-        tasks.map((t) => ({
-          user_id: ctx.userId,
-          plan_id: planId,
-          day: t.day,
-          kind: t.kind,
-          skill: t.skill,
-          minutes: t.minutes,
-          optional: t.optional,
-          position: t.position,
-        })),
-      )
-      .select("id"),
-  );
-}
+export const insertTasks = (ports: PlanPorts, planId: string, tasks: GeneratedTask[]) => ports.store.addItems(ports.userId, planId, tasks);
 
-export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<PlanRow> {
+export async function ensureWeek(ports: PlanPorts, learner: Learner): Promise<PlanRow> {
   const { profile, today } = learner;
   const weekStart = mondayOf(today);
-  const existing = check(
-    await ctx.db.from("plans").select(PLAN_COLUMNS).eq("program", "ielts").eq("week_start", weekStart).maybeSingle(),
-  ) as PlanRow | null;
+  const existing = await ports.store.planOfWeek(weekStart);
   if (existing) return existing;
 
   const weekIndex = weekIndexOf(profile.planStartDate!, today);
-  const previous = check(
-    await ctx.db.from("plans").select("week_index").eq("program", "ielts").order("week_start", { ascending: false }).limit(1),
-  ) as { week_index: number }[];
-  if (previous.length) {
-    const extensions = await checkMilestones(ctx, profile, previous[0].week_index, weekIndex);
+  const previous = await ports.store.lastWeekIndex();
+  if (previous !== null) {
+    const extensions = await checkMilestones(ports, profile, previous, weekIndex);
     if (extensions.some((n, i) => n !== profile.milestoneExt[i])) {
-      check(await ctx.db.from("ielts_profiles").update({ milestone_ext: extensions }).eq("user_id", ctx.userId).select("user_id"));
+      await ports.store.saveProfile(ports.userId, { milestone_ext: extensions });
       profile.milestoneExt = extensions;
     }
   }
@@ -104,40 +80,29 @@ export async function ensureWeek(ctx: UserContext, learner: Learner): Promise<Pl
   const milestone = milestoneOfWeek(route, weekIndex);
   const isExtension = isExtensionWeek(milestone, weekIndex);
   const { tier, focus, tasks } = weekTasks(learner, weekStart, route, isExtension);
-  const inserted = await ctx.db
-    .from("plans")
-    .insert({
-      user_id: ctx.userId,
-      program: "ielts",
-      week_index: weekIndex,
-      week_start: weekStart,
-      tier,
-      milestone: milestone.index,
-      focus_skill: focus,
-      is_extension: isExtension,
-    })
-    .select(PLAN_COLUMNS)
-    .single();
-  if (inserted.error) {
-    if ((inserted.error as { code?: string }).code === "23505") {
-      return check(await ctx.db.from("plans").select(PLAN_COLUMNS).eq("program", "ielts").eq("week_start", weekStart).single()) as PlanRow;
-    }
-    throw inserted.error;
-  }
+  const inserted = await ports.store.createPlan(ports.userId, {
+    week_index: weekIndex,
+    week_start: weekStart,
+    tier,
+    milestone: milestone.index,
+    focus_skill: focus,
+    is_extension: isExtension,
+  });
+  if (inserted === "exists") return (await ports.store.planOfWeek(weekStart))!;
   await insertTasks(
-    ctx,
-    inserted.data.id,
+    ports,
+    inserted.id,
     tasks.filter((t) => t.day >= today),
   );
-  return inserted.data as PlanRow;
+  return inserted;
 }
 
-export async function fillContent(ctx: UserContext, learner: Learner, items: ItemRow[]) {
+export async function fillContent(ports: PlanPorts, learner: Learner, items: ItemRow[]) {
   const open = items.filter(
     (i) => i.status === "pending" && !i.content_ref && i.day <= learner.today && ["reading", "listening", "weekly_check"].includes(i.kind),
   );
   if (!open.length) return;
-  const { stats, lastDone } = await readTypeStats(ctx, `${addDays(learner.today, -RECENT_DAYS)}T00:00:00Z`);
+  const { stats, lastDone } = await readTypeStats(ports, `${addDays(learner.today, -RECENT_DAYS)}T00:00:00Z`);
   const pools: Partial<Record<"reading" | "listening", PartCandidate[]>> = {};
   const exclude = new Set<string>();
   for (const item of open) {
@@ -175,12 +140,12 @@ export async function fillContent(ctx: UserContext, learner: Learner, items: Ite
       content_title: first.title,
       question_type: weakType && first.types[weakType] ? weakType : null,
     };
-    check(await ctx.db.from("plan_items").update(patch).eq("id", item.id).select("id"));
+    await ports.store.setItemContent(item.id, patch);
     Object.assign(item, patch);
   }
 }
 
-export async function markDone(ctx: UserContext, learner: Learner, weekStart: string, items: ItemRow[]) {
+export async function markDone(ports: PlanPorts, learner: Learner, weekStart: string, items: ItemRow[]) {
   const tz = learner.profile.timezone;
   const tasks: OpenTask[] = items
     .filter((i) => i.day <= learner.today && i.status !== "skipped")
@@ -194,28 +159,28 @@ export async function markDone(ctx: UserContext, learner: Learner, weekStart: st
       doneDay: i.status === "done" && i.done_at ? localDay(new Date(i.done_at), tz) : null,
     }));
   if (!tasks.some((t) => !t.doneDay)) return;
-  const activity = await readActivity(ctx, weekStart, learner.today, tz);
+  const activity = await readActivity(ports, weekStart, learner.today, tz);
   const done = completedTasks(tasks, activity, learner.today);
   for (const { id, day } of done) {
     const doneAt = day === learner.today ? new Date().toISOString() : `${day}T12:00:00Z`;
-    check(await ctx.db.from("plan_items").update({ status: "done", done_at: doneAt }).eq("id", id).eq("status", "pending").select("id"));
+    await ports.store.markItemDone(id, doneAt);
     const row = items.find((i) => i.id === id)!;
     row.status = "done";
     row.done_at = doneAt;
   }
 }
 
-export async function readItems(ctx: UserContext, planId: string): Promise<ItemRow[]> {
-  return check(await ctx.db.from("plan_items").select(ITEM_COLUMNS).eq("plan_id", planId).order("day").order("position")) as ItemRow[];
+export async function readItems(ports: PlanPorts, planId: string): Promise<ItemRow[]> {
+  return ports.store.items(planId);
 }
 
 export type PlanState = { learner: Learner; plan: PlanRow; items: ItemRow[]; route: Milestone[] };
 
-export async function ensurePlan(ctx: UserContext): Promise<PlanState> {
-  const learner = await loadLearner(ctx);
-  const plan = await ensureWeek(ctx, learner);
-  const items = await readItems(ctx, plan.id);
-  await fillContent(ctx, learner, items);
-  await markDone(ctx, learner, plan.week_start, items);
+export async function ensurePlan(ports: PlanPorts): Promise<PlanState> {
+  const learner = await loadLearner(ports);
+  const plan = await ensureWeek(ports, learner);
+  const items = await readItems(ports, plan.id);
+  await fillContent(ports, learner, items);
+  await markDone(ports, learner, plan.week_start, items);
   return { learner, plan, items, route: routeOf(learner.profile) };
 }

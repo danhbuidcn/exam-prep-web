@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { predictBands } from "./band";
-import { daysToExamOf } from "./dashboard-service";
-import { levelOfPart } from "./diagnostic-service";
-import { feasibilityOf, focusSkills } from "./plan-service/index";
-import { activityCount, heatLevel } from "./stats-service";
-import { emptyActivity } from "./completion";
+import { predictBands } from "./domain/band";
+import { daysToExamOf } from "./application/dashboard";
+import { levelOfPart } from "./application/diagnostic";
+import { focusSkills } from "./application/plan-learner";
+import { feasibilityOf } from "./application/plan-today";
+import { activityCount, heatLevel } from "./application/stats";
+import { emptyActivity } from "./domain/completion";
 
 describe("feasibilityOf (F1)", () => {
   it("labels by hours available / minimum hours needed", () => {

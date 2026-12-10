@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { wsSummaryOf } from "./stats-service";
-import { xpSeries } from "./xp-buckets";
+import { wsSummaryOf } from "./application/stats";
+import { xpSeries } from "./domain/xp-buckets";
 
 const today = "2026-11-25";
 const days = new Map([
