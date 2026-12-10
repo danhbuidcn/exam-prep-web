@@ -21,17 +21,14 @@
 347	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
 344	apps/web/src/features/writing-speaking/ui/result-parts.tsx
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
-341	packages/core/src/modules/learning-road/domain/road.test.ts
 340	apps/web/src/_pages/writing-speaking/feedback/ui/rewrite-cards.tsx
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
 322	apps/web/src/_pages/writing-speaking/writing-test/ui/writing-screen.tsx
 315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
-313	packages/core/src/modules/study-plan/domain/plan-logic.test.ts
 310	apps/web/src/_pages/road/milestone/ui/milestone-screen.tsx
 309	apps/web/src/_pages/account/settings/ui/settings-list.tsx
 309	apps/web/src/_pages/road/stage-exam/ui/stage-exam-runner.tsx
 296	apps/web/src/features/vocabulary/ui/my-words.tsx
-290	packages/core/src/modules/learning-road/domain/curriculum/steps.ts
 289	apps/web/src/_pages/study/lesson/ui/lesson-screen.tsx
 287	apps/web/src/_pages/road/map/ui/day-map.test.tsx
 282	apps/web/src/_pages/writing-speaking/feedback/ui/speaking-detail.tsx
@@ -48,7 +45,6 @@
 239	apps/web/src/features/vocabulary/ui/entry-card.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
-233	packages/core/src/modules/writing-speaking/ws.int.test.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
@@ -58,5 +54,4 @@
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx

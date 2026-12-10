@@ -17,4 +17,5 @@ export {
 } from "./units";
 export type { MainQuestionType } from "./units";
 export { DIAGNOSTIC_KEY, SKILL_OF_ROAD_KIND, buildItems, itemKey, shortWritingKind, stepNo, stepOf, stepsOf } from "./steps";
-export type { ItemDef, ItemTemplate, StepDef, StepType, TemplateKind } from "./steps";
+export type { ItemDef, StepDef, StepType } from "./steps";
+export type { ItemTemplate, TemplateKind } from "./templates";
