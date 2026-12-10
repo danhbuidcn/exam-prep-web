@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
-import type { DayDoneResult, MapDay, MilestoneView, RoadDoneResult, RoadMapData, RoadStep } from "@exam-prep/core";
+import type { DayDoneResult, MapDay, MilestoneView, RoadDoneResult, RoadMapData } from "@exam-prep/core";
 import { callApi } from "@/shared/server";
 import { isDayNode, isRoadNode } from "../model/road-node";
 
@@ -15,27 +15,6 @@ export async function markRoadDoneAction(node: string): Promise<{ ok: true; resu
   } catch (e) {
     unstable_rethrow(e);
     return { ok: false };
-  }
-}
-
-export async function loadRoadUnitAction(key: string): Promise<RoadStep[] | null> {
-  if (!/^(\d{1,2}|m[1-4]r\d{1,2})$/.test(key)) return null;
-  try {
-    return (await callApi<{ key: string; steps: RoadStep[] }>("GET", `/ielts/road/units/${key}`)).steps;
-  } catch (e) {
-    unstable_rethrow(e);
-    return null;
-  }
-}
-
-export async function skipDiagnosticAction(): Promise<boolean> {
-  try {
-    await callApi("POST", "/ielts/road/skip-diagnostic");
-    revalidatePath("/ielts/plan");
-    return true;
-  } catch (e) {
-    unstable_rethrow(e);
-    return false;
   }
 }
 

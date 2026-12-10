@@ -1,4 +1,4 @@
-import type { RetryFocus, RoadItem, RoadUnit, StepRef } from "@exam-prep/core";
+import type { RetryFocus, RoadItem, StepRef } from "@exam-prep/core";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 
@@ -46,14 +46,6 @@ export function itemDetail(locale: Locale, item: Pick<RoadItem, "kind" | "minute
       ),
     );
   return parts.join(" · ");
-}
-
-export function unitFocus(locale: Locale, unit: Pick<RoadUnit, "tier" | "grammar" | "questionType" | "retry">): string {
-  if (unit.retry) return fill(t(locale, "road.retryFocus"), { m: unit.retry.m });
-  if (unit.questionType)
-    return fill(t(locale, `road.qtypeSkill.${unit.questionType.skill}`), { t: questionTypeName(locale, unit.questionType.slug) });
-  if (unit.grammar) return fill(t(locale, "road.focus.foundation"), { g: t(locale, `road.grammar.${unit.grammar}`).toLowerCase() });
-  return t(locale, `road.focus.${unit.tier === "format" ? "precision" : unit.tier}`);
 }
 
 export const tierName = (locale: Locale, tier: TierCode) => t(locale, `road.tierName.${tier}`);

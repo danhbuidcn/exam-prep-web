@@ -11,7 +11,7 @@ import { markRoadDoneAction } from "../api/road-actions";
 import { stepName } from "../model/road-helpers";
 import { DayFinish } from "./day-finish";
 import { ROAD_HREF, ROAD_JUST_KEY, isDayNode } from "../model/road-node";
-import type { RoadJust } from "./road-view";
+import type { RoadJust } from "../model/road-just";
 
 export function RoadFinish(props: { node: string; locale: Locale; title: string; className?: string }) {
   return isDayNode(props.node) ? <DayFinish node={props.node} locale={props.locale} /> : <UnitFinish {...props} />;

@@ -1,11 +1,4 @@
-export {
-  loadRoadMapUnitAction,
-  loadRoadUnitAction,
-  markDayDoneAction,
-  markRoadDoneAction,
-  runMilestoneCheckAction,
-  skipDiagnosticAction,
-} from "./api/road-actions";
+export { loadRoadMapUnitAction, markDayDoneAction, markRoadDoneAction, runMilestoneCheckAction } from "./api/road-actions";
 export { ICON_CELL, KIND, type Skill } from "./model/item-kind";
 export {
   TIER_CLASS,
@@ -16,7 +9,6 @@ export {
   revealOnOpen,
   stepName,
   tierName,
-  unitFocus,
   type TierCode,
 } from "./model/road-helpers";
 export {
@@ -32,5 +24,5 @@ export {
 } from "./model/road-node";
 export { DayFinish } from "./ui/day-finish";
 export { RoadFinish } from "./ui/road-finish";
-export { ItemRow, Ring, StepBody, itemTone } from "./ui/road-parts";
-export { RoadMap, type RoadJust, type RoadMilestoneJust } from "./ui/road-view";
+export { ItemRow, Ring, itemTone } from "./ui/road-parts";
+export type { RoadJust, RoadMilestoneJust } from "./model/road-just";
