@@ -1,7 +1,7 @@
 688	apps/web/src/entities/learning-road/ui/road-view.tsx
 686	apps/web/src/_pages/pronunciation/shadowing-lesson/ui/shadowing-player.tsx
 685	apps/web/src/_pages/vocabulary/group-session/ui/group-session.tsx
-679	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
+661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
 603	apps/web/src/_pages/vocabulary/review/ui/review-session.tsx
 578	apps/web/src/features/test-taker/ui/taker.tsx
 575	apps/web/src/_pages/road/map/ui/day-map.tsx
@@ -10,8 +10,8 @@
 505	apps/web/src/_pages/writing-speaking/speaking-exam/ui/exam-room.tsx
 493	apps/web/src/_pages/account/stats/ui/stats-page.tsx
 473	apps/web/src/_pages/writing-speaking/short-writing/ui/short-writing-screen.tsx
-445	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 443	apps/web/src/shared/ui/list-frame.tsx
+435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 416	apps/web/src/features/grammar/ui/practice-runner.tsx
 391	apps/web/src/_pages/mock-test/library/ui/mock-tests-page.tsx
 376	apps/web/src/features/vocabulary/ui/add-words-dialog.tsx
@@ -52,15 +52,13 @@
 231	packages/core/src/modules/study-plan/infrastructure/supabase-plan-store.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
+228	packages/core/src/modules/learning-road/application/road-days.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
 224	apps/web/src/features/tutor/ui/tutor-message.tsx
-224	packages/core/src/modules/learning-road/application/road-days.ts
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx
 222	apps/web/src/_pages/road/map/ui/day-map-parts.tsx
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-218	packages/core/src/modules/sample/domain/data/speaking.ts
 211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
-201	packages/core/src/modules/sample/domain/data/writing.ts
