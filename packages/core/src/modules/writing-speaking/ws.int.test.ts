@@ -15,7 +15,7 @@ import {
   spinImpromptu,
   startImpromptu,
   startSpeaking,
-} from "./speaking-service/index";
+} from "./index";
 import { listWriting, refreshWriting, saveWritingDraft, startWriting, submitWriting, writingForTaking, writingResult } from "./index";
 
 const ready = hasSupabase && hasContentDb;

@@ -1,11 +1,7 @@
 import { spreadWords, type TimedWord } from "./domain/metrics";
+import type { Transcriber } from "./domain/transcriber";
 
-export type Transcript = { text: string; words: TimedWord[] };
-
-export interface Transcriber {
-  name: string;
-  transcribe(audio: Uint8Array, opts: { mimeType: string; durationMs: number; part: number; index: number }): Promise<Transcript>;
-}
+export type { Transcriber, Transcript } from "./domain/transcriber";
 
 export const FIXTURE_ANSWERS: Record<number, string[]> = {
   1: [
