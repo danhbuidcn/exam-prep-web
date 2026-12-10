@@ -7,7 +7,12 @@ import { chromium } from "playwright-core";
 import { createClient } from "@supabase/supabase-js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const env = Object.fromEntries(readFileSync(path.join(here, "../.env.local"), "utf8").split("\n").filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]));
+const env = Object.fromEntries(
+  readFileSync(path.join(here, "../.env.local"), "utf8")
+    .split("\n")
+    .filter((l) => /^[A-Z_]+=/.test(l))
+    .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
+);
 const base = process.env.BASE_URL ?? "http://localhost:3099";
 const shotsDir = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
 if (shotsDir) mkdirSync(shotsDir, { recursive: true });
@@ -22,7 +27,14 @@ const waitCount = async (locator, n) => {
   return false;
 };
 const partButton = (page, label) => page.getByRole("button", { name: new RegExp(`^${label}( Câu|$)`) });
-const visible = (locator) => locator.first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+const visible = (locator) =>
+  locator
+    .first()
+    .waitFor({ timeout: 8000 })
+    .then(
+      () => true,
+      () => false,
+    );
 let checks = 0;
 const ok = (cond, message) => {
   checks += 1;
@@ -42,7 +54,9 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const shot = async (name) => shotsDir && (await page.screenshot({ path: path.join(shotsDir, `${name}${process.env.VW ? `-${process.env.VW}` : ""}.png`), fullPage: true }));
+  const shot = async (name) =>
+    shotsDir &&
+    (await page.screenshot({ path: path.join(shotsDir, `${name}${process.env.VW ? `-${process.env.VW}` : ""}.png`), fullPage: true }));
 
   // Login
   await page.goto(`${base}/login`);
@@ -66,37 +80,37 @@ try {
   await page.getByRole("button", { name: "Reading General mẫu A · Test 3" }).click();
   ok(await visible(page.getByText("Cả đề")), "scope dialog shows the full test option");
   await shot("scope-dialog");
-  await page.getByRole("link", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.waitForURL(/\/ielts\/reading\/[0-9a-f-]{36}$/);
   await partButton(page, "Passage 1").waitFor();
 
   // Highlight, notes, see-all (the tools are hidden on phones: the header has no room)
   if (Number(process.env.VW ?? 1280) >= 768) {
-  if (Number(process.env.VW ?? 1280) < 1024) await page.getByRole("tab", { name: "Bài đọc" }).click();
-  await page.getByRole("button", { name: "Tô sáng" }).click();
-  await page.evaluate(() => {
-    const el = document.querySelector("[data-hl]");
-    const range = document.createRange();
-    range.setStart(el.firstChild, 0);
-    range.setEnd(el.firstChild, 7);
-    const selection = getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    el.closest("article").dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
-  });
-  ok(await waitCount(page.locator("article mark"), 1), "selecting text highlights it");
-  await page.locator("article mark").click();
-  ok(await waitCount(page.locator("article mark"), 0), "clicking a highlight removes it");
-  await page.getByRole("button", { name: "Ghi chú" }).click();
-  await page.getByRole("dialog").getByRole("textbox").fill("my note");
-  await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).first().click();
-  await page.getByRole("button", { name: "Ghi chú" }).click();
-  ok((await page.getByRole("dialog").getByRole("textbox").inputValue()) === "my note", "notes are kept");
-  await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).first().click();
-  await page.getByRole("button", { name: "Xem tất cả" }).click();
-  ok(await visible(page.getByRole("dialog").getByText("Passage 2 · Câu 15–27")), "see-all lists every part");
-  await page.keyboard.press("Escape");
-  if (Number(process.env.VW ?? 1280) < 1024) await page.getByRole("tab", { name: "Câu hỏi" }).click();
+    if (Number(process.env.VW ?? 1280) < 1024) await page.getByRole("tab", { name: "Bài đọc" }).click();
+    await page.getByRole("button", { name: "Tô sáng" }).click();
+    await page.evaluate(() => {
+      const el = document.querySelector("[data-hl]");
+      const range = document.createRange();
+      range.setStart(el.firstChild, 0);
+      range.setEnd(el.firstChild, 7);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      el.closest("article").dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    });
+    ok(await waitCount(page.locator("article mark"), 1), "selecting text highlights it");
+    await page.locator("article mark").click();
+    ok(await waitCount(page.locator("article mark"), 0), "clicking a highlight removes it");
+    await page.getByRole("button", { name: "Ghi chú" }).click();
+    await page.getByRole("dialog").getByRole("textbox").fill("my note");
+    await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).first().click();
+    await page.getByRole("button", { name: "Ghi chú" }).click();
+    ok((await page.getByRole("dialog").getByRole("textbox").inputValue()) === "my note", "notes are kept");
+    await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).first().click();
+    await page.getByRole("button", { name: "Xem tất cả" }).click();
+    ok(await visible(page.getByRole("dialog").getByText("Passage 2 · Câu 15–27")), "see-all lists every part");
+    await page.keyboard.press("Escape");
+    if (Number(process.env.VW ?? 1280) < 1024) await page.getByRole("tab", { name: "Câu hỏi" }).click();
   }
 
   // Answer every question from the seed file
@@ -109,7 +123,10 @@ try {
           const keys = q.choices.map((c) => c.key);
           for (const answer of q.answers) await box.locator('[role="radio"],[role="checkbox"]').nth(keys.indexOf(answer)).click();
         } else if (group.options) {
-          await box.locator('[role="radio"]').nth(group.options.findIndex((o) => o.key === q.answers[0])).click();
+          await box
+            .locator('[role="radio"]')
+            .nth(group.options.findIndex((o) => o.key === q.answers[0]))
+            .click();
         } else {
           await box.locator('input[type="text"]').fill(q.answers[0]);
         }
@@ -154,7 +171,7 @@ try {
   // A second full attempt within 24h → no band
   await page.goto(`${base}/ielts/mock-tests?skill=reading&module=general`);
   await page.getByRole("button", { name: "Reading General mẫu A · Test 3" }).click();
-  await page.getByRole("link", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.waitForURL(/\/ielts\/reading\/[0-9a-f-]{36}$/);
   await page.getByRole("button", { name: "Nộp bài" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Vẫn nộp" }).click();
@@ -167,7 +184,7 @@ try {
   await page.getByRole("button", { name: "Listening mẫu A · Test 1" }).click();
   await page.getByRole("button", { name: "Part 1" }).click();
   await page.getByRole("radio", { name: "Kiểm tra khi làm" }).click();
-  await page.getByRole("link", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.waitForURL(/parts=1/);
   await page.locator("#q-1").locator('input[type="text"]').fill("Hargreaves");
   await page.locator("#q-1").getByRole("button", { name: "Kiểm tra" }).click();
@@ -183,7 +200,6 @@ try {
   ok(await visible(page.getByRole("link", { name: "Tiếp tục" })), "resume link after leaving");
   await shot("list-with-resume");
 
-
   // Hub parity: five tabs, random card, series chip, writing/speaking disabled
   await page.goto(`${base}/ielts/mock-tests`);
   for (const name of ["Đề thi thử", "Chế độ thi", "Theo chủ đề", "Theo dạng đề", "Lịch sử"]) {
@@ -198,7 +214,11 @@ try {
   ok(await visible(page.getByText("Luyện theo chủ đề")), "topic title");
   ok(await visible(page.getByText("Sức khoẻ")), "topic card");
   await shot("topic");
-  await page.locator("div", { hasText: /^Sức khoẻ/ }).getByRole("link", { name: "Đọc" }).first().click();
+  await page
+    .locator("div", { hasText: /^Sức khoẻ/ })
+    .getByRole("link", { name: "Đọc" })
+    .first()
+    .click();
   await page.waitForURL(/parts=\d&feedback=end/);
   ok(await visible(page.getByRole("button", { name: /^Passage \d( Câu|$)/ })), "topic link opens one passage");
   await page.getByRole("button", { name: "Danh sách" }).click();
@@ -261,7 +281,15 @@ try {
   await shot("exam-review");
 
   // No sideways scrolling on the S2 screens
-  for (const url of ["/ielts/mock-tests", "/ielts/mock-tests?tab=topic", "/ielts/mock-tests?tab=type", "/ielts/mock-tests?tab=history", "/ielts/exam", "/ielts/error-log", "/ielts/tools"]) {
+  for (const url of [
+    "/ielts/mock-tests",
+    "/ielts/mock-tests?tab=topic",
+    "/ielts/mock-tests?tab=type",
+    "/ielts/mock-tests?tab=history",
+    "/ielts/exam",
+    "/ielts/error-log",
+    "/ielts/tools",
+  ]) {
     await page.goto(`${base}${url}`);
     await page.waitForLoadState("networkidle");
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
