@@ -1,21 +1,13 @@
-import { check } from "../../../platform/database/check-result";
-import { dayNumber, localDay } from "../../progress";
-import type { UserContext } from "../../../platform/user-context";
-import { masteryOf } from "../../study";
-import { pageAll } from "../vocab-service/index";
-import { readGroupRows } from "./repo";
-import type { VocabOverview } from "./types";
+import { dayNumber, localDay } from "../../../study";
+import type { VocabularyPorts } from "../vocabulary-ports";
+import { masteryOf } from "../../../study";
+import { readGroupRows } from "./group-data";
+import type { VocabOverview } from "../../domain/group-types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export async function vocabOverview(ctx: UserContext, timezone: string, now = new Date()): Promise<VocabOverview> {
-  const cards = await pageAll<{
-    user_word_id: string;
-    direction: "recognition" | "production";
-    due: string;
-    state: string;
-    scheduled_days: number;
-  }>((a, b) => ctx.db.from("srs_cards").select("user_word_id, direction, due, state, scheduled_days").order("id").range(a, b) as never);
+export async function vocabOverview(ports: VocabularyPorts, timezone: string, now = ports.now()): Promise<VocabOverview> {
+  const cards = await ports.srs.cards();
   const dayOf = (iso: string) => localDay(new Date(iso), timezone);
   const today = localDay(now, timezone);
   const dayIndex = (iso: string) => Math.max(0, Math.round(dayNumber(dayOf(iso)) - dayNumber(today)));
@@ -27,20 +19,16 @@ export async function vocabOverview(ctx: UserContext, timezone: string, now = ne
   }
   const byWord = new Map<string, typeof cards>();
   for (const c of cards) byWord.set(c.user_word_id, [...(byWord.get(c.user_word_id) ?? []), c]);
-  const total = check<{ id: string }[]>(await ctx.db.from("user_words").select("id").limit(5000)).length;
+  const total = await ports.words.count();
   const status = [...byWord.values()].map((cs) =>
     masteryOf(cs.map((c) => ({ state: c.state, scheduled_days: c.scheduled_days, due: c.due }))),
   );
   const [rows, progress, logs] = await Promise.all([
-    readGroupRows(),
-    ctx.db.from("user_group_progress").select("group_slug, completed_at").eq("program", "ielts").limit(1000),
-    ctx.db
-      .from("review_logs")
-      .select("reviewed_at")
-      .gte("reviewed_at", new Date(now.getTime() - 2 * DAY_MS).toISOString())
-      .limit(1000),
+    readGroupRows(ports),
+    ports.groups.completions(),
+    ports.srs.reviewsSince(new Date(now.getTime() - 2 * DAY_MS).toISOString()),
   ]);
-  const progressRows = check<{ group_slug: string; completed_at: string }[]>(progress);
+  const progressRows = progress;
   return {
     due: new Set(dueNow.map((c) => c.user_word_id)).size,
     recognition: dueNow.filter((c) => c.direction === "recognition").length,
@@ -54,7 +42,7 @@ export async function vocabOverview(ctx: UserContext, timezone: string, now = ne
     },
     groups: { done: progressRows.filter((p) => rows.some((g) => g.slug === p.group_slug)).length, total: rows.length },
     todayDone: {
-      review: check<{ reviewed_at: string }[]>(logs).some((l) => dayOf(l.reviewed_at) === today),
+      review: logs.some((reviewedAt) => dayOf(reviewedAt) === today),
       group: progressRows.some((p) => dayOf(p.completed_at) === today),
     },
   };

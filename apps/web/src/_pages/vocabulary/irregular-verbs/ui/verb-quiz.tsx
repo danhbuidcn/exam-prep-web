@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Check, Volume2, X } from "lucide-react";
-import { matchesForm, quizRound, type IrregularVerb } from "@exam-prep/core/src/modules/vocabulary/irregular-verbs";
+import { matchesForm, quizRound, type IrregularVerb } from "@exam-prep/core/src/modules/vocabulary/domain/irregular-verbs";
 import { RetryBox, useRetry } from "@/shared/ui";
 import { Button } from "@/shared/ui";
 import { say } from "@/features/vocabulary";

@@ -1,9 +1,29 @@
-import { contentDb } from "../../../platform/database/content-client";
-import { pickDistractors, type ChoiceWord } from "../../study";
-import { type SrsDirection } from "../../study";
-import { toLibraryWord, type LibraryWord } from "../vocab-service/index";
-import { check } from "../../../platform/database/check-result";
-import { Exercise } from "./settings";
+import { pickDistractors, type ChoiceWord, type SrsDirection } from "../../study";
+
+export type VocabMode = "recognition" | "production" | "mixed";
+export type Exercise = "flip" | "choice" | "typing" | "sentence";
+export const EXERCISES: Exercise[] = ["flip", "choice", "typing", "sentence"];
+
+export interface SrsSettings {
+  mode: VocabMode;
+  batch: number;
+  exercises: Exercise[];
+}
+
+export function exerciseFor(
+  direction: SrsDirection,
+  enabled: Exercise[],
+  opts: { random?: boolean; canSentence?: boolean } = {},
+): Exercise | null {
+  const allowed = (
+    direction === "recognition" ? ["choice", "flip"] : ["typing", "choice", "flip", ...(opts.canSentence ? ["sentence"] : [])]
+  ) as Exercise[];
+  const usable = allowed.filter((e) => enabled.includes(e));
+  if (!usable.length) return null;
+  return opts.random ? usable[Math.floor(Math.random() * usable.length)] : usable[0];
+}
+
+export const directionsOf = (mode: VocabMode): SrsDirection[] => (mode === "mixed" ? ["recognition", "production"] : [mode]);
 
 export interface SessionWord {
   text: string;
@@ -38,21 +58,6 @@ export function cloze(example: string | null, word: string, variants: string[]):
     if (re.test(example)) return example.replace(re, "_____");
   }
   return null;
-}
-
-export async function distractorPool(words: LibraryWord[]): Promise<ChoiceWord[]> {
-  const pos = [...new Set(words.map((w) => w.pos).filter(Boolean))];
-  const rows = check<Parameters<typeof toLibraryWord>[0][]>(
-    (await contentDb()
-      .from("words")
-      .select("id, lemma, pos, cefr, ipa_us, definition_en, example_en, meaning_vi, topic, variants")
-      .is("archived_at", null)
-      .not("meaning_vi", "is", null)
-      .in("pos", pos.length ? pos : ["noun"])
-      .order("ngsl_rank", { ascending: true, nullsFirst: false })
-      .limit(600)) as never,
-  );
-  return rows.map(toLibraryWord).map((w) => ({ id: w.id, lemma: w.lemma, pos: w.pos, cefr: w.cefr, meaningVi: w.meaningVi }));
 }
 
 export function withChoices(step: SessionStep, target: ChoiceWord, pool: ChoiceWord[], seed: number): SessionStep {

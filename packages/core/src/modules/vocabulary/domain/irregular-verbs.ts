@@ -1,4 +1,4 @@
-import data from "../../../../../content/grammar/irregular-verbs.json";
+import data from "../../../../../../content/grammar/irregular-verbs.json";
 
 export type VerbPattern = "AAA" | "ABB" | "ABC" | "ABA" | "AAB";
 export type IrregularVerb = { base: string; past: string; pp: string; vi: string; pattern: VerbPattern; level: "A1" | "A2" | "B1" | "B2" };

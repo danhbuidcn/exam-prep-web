@@ -1,11 +1,9 @@
 import { listOf, parseListParams, runList, type ListResult, type ListSpec } from "@exam-prep/shared";
-import { aiAvailable } from "../../../platform/ai/ai-jobs";
-import { contentDb } from "../../../platform/database/content-client";
-import { check } from "../../../platform/database/check-result";
-import type { UserContext } from "../../../platform/user-context";
-import { vocabToday } from "../vocab-service/index";
-import { accuracyOf, nextGroupOf, readGroupRows, readProgress, type GroupRow } from "./repo";
-import type { GroupCard, GroupList, RootCard } from "./types";
+import type { VocabularyPorts } from "../vocabulary-ports";
+import { vocabToday } from "../vocab/my-words";
+import { accuracyOf, nextGroupOf, type GroupRow } from "../../domain/group-rows";
+import { readGroupRows, readProgress } from "./group-data";
+import type { GroupCard, GroupList, RootCard } from "../../domain/group-types";
 
 interface Cards {
   rows: GroupRow[];
@@ -15,8 +13,8 @@ interface Cards {
   today: { due: number; fresh: number };
 }
 
-async function readCards(ctx: UserContext): Promise<Cards> {
-  const [rows, progress, today] = await Promise.all([readGroupRows(), readProgress(ctx), vocabToday(ctx)]);
+async function readCards(ports: VocabularyPorts): Promise<Cards> {
+  const [rows, progress, today] = await Promise.all([readGroupRows(ports), readProgress(ports), vocabToday(ports)]);
   const done = new Set(progress.keys());
   const next = nextGroupOf(rows, done);
   const groups: GroupCard[] = rows.map((g) => ({
@@ -33,15 +31,7 @@ async function readCards(ctx: UserContext): Promise<Cards> {
     status: done.has(g.slug) ? "done" : g.slug === next?.slug ? "next" : "todo",
     accuracy: accuracyOf(progress.get(g.slug)),
   }));
-  const rootRows = check<{ slug: string; form: string; alt: string; meaning_vi: string; cefr: string; word_ids: string[] }[]>(
-    await contentDb()
-      .from("word_roots")
-      .select("slug, form, alt, meaning_vi, cefr, word_ids")
-      .eq("program", "ielts")
-      .is("archived_at", null)
-      .order("sort_order")
-      .limit(1000),
-  );
+  const rootRows = await ports.library.roots();
   const roots: RootCard[] = rootRows.map((r) => {
     const own = rows.filter((g) => g.root_slug === r.slug);
     return {
@@ -58,8 +48,8 @@ async function readCards(ctx: UserContext): Promise<Cards> {
   return { rows, groups, roots, next, today };
 }
 
-export async function listGroups(ctx: UserContext): Promise<GroupList> {
-  const { groups, roots: cards, next, today } = await readCards(ctx);
+export async function listGroups(ports: VocabularyPorts): Promise<GroupList> {
+  const { groups, roots: cards, next, today } = await readCards(ports);
   return {
     groups,
     roots: cards.filter((r) => r.groupsTotal > 0),
@@ -77,24 +67,21 @@ export async function listGroups(ctx: UserContext): Promise<GroupList> {
     total: groups.length,
     due: today.due,
     fresh: today.fresh,
-    aiAvailable: aiAvailable(),
+    aiAvailable: ports.ai.available(),
   };
 }
 
 const CEFR_RANK: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
 const byLevel = (a: { cefr: string }, b: { cefr: string }) => (CEFR_RANK[a.cefr] ?? 9) - (CEFR_RANK[b.cefr] ?? 9);
 
-export async function listGroupPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<GroupCard>> {
-  const { rows, groups } = await readCards(ctx);
+export async function listGroupPage(ports: VocabularyPorts, raw: Record<string, string | undefined>): Promise<ListResult<GroupCard>> {
+  const { rows, groups } = await readCards(ports);
   const wordIds = new Map(rows.map((g) => [g.slug, g.word_ids]));
   const params = parseListParams(raw, GROUP_LIST);
   let hit = new Set<string>();
   if (params.q) {
     const q = params.q.toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "");
-    const found = q
-      ? check<{ id: string }[]>(await contentDb().from("words").select("id").is("archived_at", null).ilike("lemma", `%${q}%`).limit(2000))
-      : [];
-    hit = new Set(found.map((w) => w.id));
+    hit = new Set(q ? await ports.library.idsMatching(q) : []);
   }
   const spec: ListSpec<GroupCard> = { ...GROUP_LIST, extra: (g) => (wordIds.get(g.slug) ?? []).some((id) => hit.has(id)) };
   return runList([...groups].sort(byLevel), params, spec);
@@ -124,15 +111,15 @@ export const ROOT_LIST: ListSpec<RootCard> = {
   values: { status: ["new", "doing", "done"] },
 };
 
-export async function listRootPage(ctx: UserContext, raw: Record<string, string | undefined>): Promise<ListResult<RootCard>> {
-  const { roots } = await readCards(ctx);
+export async function listRootPage(ports: VocabularyPorts, raw: Record<string, string | undefined>): Promise<ListResult<RootCard>> {
+  const { roots } = await readCards(ports);
   const written = roots
     .filter((r) => r.groupsTotal > 0)
     .sort((a, b) => byLevel(a, b) || a.form.localeCompare(b.form) || (a.slug < b.slug ? -1 : 1));
   return listOf(written, raw, ROOT_LIST);
 }
 
-export async function nextGroupSlug(ctx: UserContext): Promise<string | null> {
-  const [rows, progress] = await Promise.all([readGroupRows(), readProgress(ctx)]);
+export async function nextGroupSlug(ports: VocabularyPorts): Promise<string | null> {
+  const [rows, progress] = await Promise.all([readGroupRows(ports), readProgress(ports)]);
   return nextGroupOf(rows, new Set(progress.keys()))?.slug ?? null;
 }

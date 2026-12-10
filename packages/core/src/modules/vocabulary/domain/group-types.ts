@@ -1,4 +1,4 @@
-import type { EntryPart, GroupType, PassageSegment, WordEntry } from "../word-entry";
+import type { EntryPart, GroupType, PassageSegment, WordEntry } from "./word-entry";
 import type { MasteryStatus } from "../../study";
 
 export interface GroupCard {

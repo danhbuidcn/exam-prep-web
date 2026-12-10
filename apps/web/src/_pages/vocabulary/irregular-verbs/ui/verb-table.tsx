@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Volume2 } from "lucide-react";
-import type { IrregularVerb, VerbPattern } from "@exam-prep/core/src/modules/vocabulary/irregular-verbs";
+import type { IrregularVerb, VerbPattern } from "@exam-prep/core/src/modules/vocabulary/domain/irregular-verbs";
 import { say } from "@/features/vocabulary";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";

@@ -1,11 +1,9 @@
 import { AppError } from "@exam-prep/shared";
-import { aiAvailable } from "../../../platform/ai/ai-jobs";
-import { contentDb } from "../../../platform/database/content-client";
-import { check } from "../../../platform/database/check-result";
-import type { UserContext } from "../../../platform/user-context";
-import { firstSense, hashOf, parsePassage, shuffleOptions, type GroupType } from "../word-entry";
-import { entriesByIds, nextGroupOf, readGroupRows, readProgress, type GroupRow, type ProgressRow } from "./repo";
-import type { GroupContrast, GroupDetail, GroupExercises, GroupWord, Mcq } from "./types";
+import type { VocabularyPorts } from "../vocabulary-ports";
+import { firstSense, hashOf, parsePassage, shuffleOptions, type GroupType } from "../../domain/word-entry";
+import { nextGroupOf, type GroupRow } from "../../domain/group-rows";
+import { entriesByIds, readGroupRows, readProgress } from "./group-data";
+import type { GroupContrast, GroupDetail, GroupExercises, GroupWord, Mcq } from "../../domain/group-types";
 
 type RawMcq = { q?: string; options?: string[]; answer?: number; why_vi?: string; kind_vi?: string };
 
@@ -27,10 +25,8 @@ export function normalizeContrast(raw: unknown): GroupContrast | null {
   };
 }
 
-export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDetail> {
-  const row = check<Record<string, unknown> | null>(
-    await contentDb().from("word_groups").select("*").eq("program", "ielts").eq("slug", slug).is("archived_at", null).maybeSingle(),
-  );
+export async function getGroup(ports: VocabularyPorts, slug: string): Promise<GroupDetail> {
+  const row = await ports.library.group(slug);
   if (!row) throw new AppError("group_not_found");
   const g = row as unknown as GroupRow & {
     hook_vi: string | null;
@@ -42,20 +38,13 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
     exercises: Record<string, RawMcq & { say?: string; hint_vi?: string; answer?: string | number; prompt_vi?: string }> | null;
   };
   const type: GroupType = g.type ?? "topic";
-  const byId = await entriesByIds(g.word_ids);
+  const byId = await entriesByIds(ports, g.word_ids);
   const words = g.word_ids.map((id) => byId.get(id)).filter((w): w is GroupWord => Boolean(w));
   if (!words.length) throw new AppError("group_has_no_entries");
 
   let root: GroupDetail["root"] = null;
   if (g.root_slug) {
-    const r = check<{ slug: string; form: string; alt: string; forms: string[]; meaning_vi: string } | null>(
-      await contentDb()
-        .from("word_roots")
-        .select("slug, form, alt, forms, meaning_vi")
-        .eq("program", "ielts")
-        .eq("slug", g.root_slug)
-        .maybeSingle(),
-    );
+    const r = await ports.library.root(g.root_slug);
     if (r) root = { slug: r.slug, form: r.form, alt: r.alt, forms: r.forms, meaningVi: r.meaning_vi, part: g.root_part };
   }
 
@@ -86,16 +75,9 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
   ).options.map(Number);
   const match = { words: words.map((w) => w.lemma), definitions: order.map((i) => defs[i]), match: words.map((_, i) => order.indexOf(i)) };
 
-  const progressRow = check<ProgressRow | null>(
-    await ctx.db
-      .from("user_group_progress")
-      .select("group_slug, first_try_correct, questions, words")
-      .eq("program", "ielts")
-      .eq("group_slug", slug)
-      .maybeSingle(),
-  );
-  const all = await readGroupRows();
-  const done = new Set((await readProgress(ctx)).keys());
+  const progressRow = await ports.groups.progressOf(slug);
+  const all = await readGroupRows(ports);
+  const done = new Set((await readProgress(ports)).keys());
   done.add(slug);
 
   return {
@@ -118,6 +100,6 @@ export async function getGroup(ctx: UserContext, slug: string): Promise<GroupDet
     match,
     progress: progressRow ? { done: true, firstTryCorrect: progressRow.first_try_correct, questions: progressRow.questions } : null,
     nextSlug: nextGroupOf(all, done)?.slug ?? null,
-    aiAvailable: aiAvailable(),
+    aiAvailable: ports.ai.available(),
   };
 }

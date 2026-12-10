@@ -1,4 +1,4 @@
-export { seeded, shuffleOptions } from "../study";
+export { seeded, shuffleOptions } from "../../study";
 export type GroupType = "root" | "topic" | "family" | "collocation" | "synonym";
 export const GROUP_TYPES: GroupType[] = ["root", "topic", "family", "collocation", "synonym"];
 

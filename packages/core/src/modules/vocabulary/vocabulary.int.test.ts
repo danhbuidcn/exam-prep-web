@@ -11,9 +11,9 @@ import {
   listGroups,
   nextGroupSlug,
   vocabOverview,
-} from "./group-service/index";
-import { startSession } from "./srs-service/index";
-import { listMyWords } from "./vocab-service/index";
+  listMyWords,
+  startSession,
+} from "./index";
 
 const ready = hasSupabase && hasContentDb;
 const NEW = { firstTryCorrect: 5, questions: 6 };
