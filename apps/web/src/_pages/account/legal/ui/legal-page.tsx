@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { t } from "@exam-prep/i18n";
 import { LEGAL, LEGAL_UPDATED, type LegalKind } from "@exam-prep/shared";
+import { fill } from "@/shared/lib";
 
 export function LegalPage({ kind }: { kind: LegalKind }) {
   const doc = LEGAL[kind];
@@ -8,7 +10,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
     <main className="mx-auto max-w-3xl space-y-6 p-6 sm:p-10">
       <header className="space-y-1">
         <h1 className="text-3xl font-semibold">{doc.title}</h1>
-        <p className="text-sm text-muted-foreground">Cập nhật: {LEGAL_UPDATED}</p>
+        <p className="text-sm text-muted-foreground">{fill(t("vi", "legalUpdated"), { date: LEGAL_UPDATED })}</p>
       </header>
       {doc.sections.map((s, i) => (
         <section key={s.title} className="space-y-2">
@@ -33,7 +35,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
           {LEGAL[other].title}
         </Link>
         <Link href="/" className="inline-flex min-h-11 items-center font-medium text-primary-text hover:underline">
-          Quay lại
+          {t("vi", "back")}
         </Link>
       </nav>
     </main>

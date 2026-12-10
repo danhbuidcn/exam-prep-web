@@ -29,21 +29,21 @@ type Search = {
 };
 type TestItem = TestSummary & { progress: TestProgress };
 
-const TOPICS = [
-  "Xã hội & Văn hoá",
-  "Kinh doanh & Công việc",
-  "Giáo dục",
-  "Nghệ thuật",
-  "Khoa học & Công nghệ",
-  "Môi trường",
-  "Sức khoẻ",
-  "Lịch sử",
-  "Du lịch & Giao thông",
-  "Động vật & Thiên nhiên",
-  "Thành phố & Kiến trúc",
-  "Tâm lý & Hành vi",
-  "Đời sống hằng ngày",
-];
+const TOPIC_KEYS = [
+  "society",
+  "business",
+  "education",
+  "arts",
+  "science",
+  "environment",
+  "health",
+  "history",
+  "travel",
+  "nature",
+  "cities",
+  "psychology",
+  "dailyLife",
+] as const;
 const TYPE_LABEL: Record<string, string> = {
   note_completion: "Note/Form completion",
   sentence_completion: "Sentence completion",
@@ -255,16 +255,17 @@ async function Browse({ by, locale, readingModule }: { by: "topic" | "type"; loc
     );
 
   if (by === "topic") {
+    const topics = TOPIC_KEYS.map((key) => ({ value: t("vi", `ieltsTopicNames.${key}`), label: tr(`ieltsTopicNames.${key}`) }));
     const count = (skill: string, topic: string) =>
       facets.filter((f) => f.skill === skill).reduce((n, f) => n + f.sections.filter((s) => s.topic === topic).length, 0);
     return (
       <>
         <p className="text-muted-foreground">{tr("ieltsTopicHint")}</p>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {TOPICS.map((topic) => (
+          {topics.map(({ value: topic, label }) => (
             <div key={topic} className="flex items-center justify-between gap-3 rounded-2xl border bg-card p-4">
               <div className="min-w-0">
-                <p className="font-semibold">{topic}</p>
+                <p className="font-semibold">{label}</p>
                 <p className="text-sm text-muted-foreground">
                   {fill(tr("ieltsTopicCounts"), { l: count("listening", topic), r: count("reading", topic) })}
                 </p>

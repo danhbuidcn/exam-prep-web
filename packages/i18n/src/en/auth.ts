@@ -29,6 +29,7 @@ export const authEn = {
   consentTermsBefore: "I agree to the ",
   consentAnd: " and ",
   termsLink: "Terms of Use",
+  legalUpdated: "Updated: {date}",
   privacyLink: "Privacy Policy",
   consentVoice: "Allow sending my voice to Google AI to grade pronunciation (optional, can be turned off in Settings → AI)",
   infoConfirmEmail: "Check your email to confirm the account.",

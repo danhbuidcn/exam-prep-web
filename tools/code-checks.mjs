@@ -5,7 +5,15 @@ import { fileURLToPath } from "node:url";
 import { findCommentRanges } from "./lib/comments.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE_ROOTS = ["apps/web/src", "apps/web/app", "apps/web/scripts", "apps/api/src", "packages/core/src", "packages/shared/src", "packages/i18n/src"];
+const SOURCE_ROOTS = [
+  "apps/web/src",
+  "apps/web/app",
+  "apps/web/scripts",
+  "apps/api/src",
+  "packages/core/src",
+  "packages/shared/src",
+  "packages/i18n/src",
+];
 const SKIPPED_FOLDERS = new Set(["node_modules", ".next", "dist"]);
 const GENERATED_FILES = new Set(["packages/shared/src/db-types.ts"]);
 const BASELINE_FOLDER = join(ROOT, "tools/baselines");
@@ -13,7 +21,7 @@ const MAX_LINES = 200;
 const VIETNAMESE_LETTER = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹĂÂĐÊÔƠƯ]/;
 const VIETNAMESE_ALLOWED = ["packages/i18n/src/vi/"];
 
-const isTestFile = (file) => /\.(test|spec)\.[tj]sx?$/.test(file);
+const isTestFile = (file) => /\.(test|spec)\.[tj]sx?$/.test(file) || /^apps\/web\/scripts\/(e2e|shots|perf)-[^/]+\.mjs$/.test(file);
 
 function listSourceFiles() {
   const files = [];
@@ -57,7 +65,7 @@ const RULES = {
       ).length,
   },
   "server-code-in-shared-layers": {
-    describe: "files below pages that import @/shared/server without being a \"use server\" action file",
+    describe: 'files below pages that import @/shared/server without being a "use server" action file',
     noBaseline: true,
     measure: (text, file) =>
       /^apps\/web\/src\/(features|entities|_app|shared\/(ui|lib|config))\//.test(file) &&

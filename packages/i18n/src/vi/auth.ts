@@ -26,6 +26,7 @@ export const authVi = {
   consentTermsBefore: "Tôi đồng ý với ",
   consentAnd: " và ",
   termsLink: "Điều khoản sử dụng",
+  legalUpdated: "Cập nhật: {date}",
   privacyLink: "Chính sách bảo mật",
   consentVoice: "Cho phép gửi giọng nói của tôi tới Google AI để chấm phát âm (không bắt buộc, tắt được ở Cài đặt → AI)",
   infoConfirmEmail: "Kiểm tra email để xác nhận tài khoản.",
