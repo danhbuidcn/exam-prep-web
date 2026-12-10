@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { askNow, registerHandler, type AskResult, type JobHandler } from "../../platform/ai/ai-jobs";
 import type { UserContext } from "../../platform/user-context";
-import { gradeWriting, PROMPT_VERSION, type WritingResult } from "./ai-handlers";
-import { finalizeWriting } from "./finalize";
+import { gradeWriting, PROMPT_VERSION, type WritingResult } from "./infrastructure/ai-handlers";
+import { finalizeWriting } from "./domain/finalize";
 import { userLang } from "./jobs-state";
-import { countWords, splitSentences, WRITING_FLOOR } from "./text";
+import { countWords, splitSentences, WRITING_FLOOR } from "./domain/text";
 
 export const SAMPLE_BANDS = [7, 8, 9] as const;
 export type SampleBand = (typeof SAMPLE_BANDS)[number];

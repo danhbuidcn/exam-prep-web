@@ -2,10 +2,10 @@ import { listOf, type ListSpec } from "@exam-prep/shared";
 import { quotaStatus } from "../../../platform/ai/ai-budget";
 import { aiAvailable } from "../../../platform/ai/ai-jobs";
 import type { UserContext } from "../../../platform/user-context";
-import { grammarTopicFor } from "../grammar-map";
+import { grammarTopicFor } from "../domain/grammar-map";
 import { check, readJobs, today } from "../jobs-state";
 import { speakingTests, writingTests } from "../prompts-repo";
-import { writingTestBand } from "../text";
+import { writingTestBand } from "../domain/text";
 
 export type FeedbackListItem = {
   skill: "writing" | "speaking";

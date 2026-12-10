@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { ShortWritingView } from "@exam-prep/core";
-import { shortUnitFor } from "@exam-prep/core/src/modules/writing-speaking/short-text";
+import { shortUnitFor } from "@exam-prep/core/src/modules/writing-speaking/domain/short-text";
 import { ShortWritingScreen } from "./short-writing-screen";
 import { roadNodeOf } from "@/entities/learning-road";
 import { callApi, getProfile } from "@/shared/server";

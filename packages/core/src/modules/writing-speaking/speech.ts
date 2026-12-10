@@ -1,4 +1,4 @@
-import { spreadWords, type TimedWord } from "./metrics";
+import { spreadWords, type TimedWord } from "./domain/metrics";
 
 export type Transcript = { text: string; words: TimedWord[] };
 

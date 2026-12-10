@@ -2,10 +2,10 @@ import { AppError } from "@exam-prep/shared";
 import { enqueue } from "../../../platform/ai/ai-jobs";
 import { awardXpOnce, testXpRef } from "../../progress";
 import type { UserContext } from "../../../platform/user-context";
-import { gradeWriting, PROMPT_VERSION, type GradeWritingInput } from "../ai-handlers";
+import { gradeWriting, PROMPT_VERSION, type GradeWritingInput } from "../infrastructure/ai-handlers";
 import { check, userLang } from "../jobs-state";
 import { visualText, writingTest } from "../prompts-repo";
-import { countWords, splitSentences, WRITING_FLOOR } from "../text";
+import { countWords, splitSentences, WRITING_FLOOR } from "../domain/text";
 import { promptOf, publicPrompt, readAttempt } from "./repo";
 
 export async function startWriting(ctx: UserContext, input: { testId: string; tasks: number[] }): Promise<{ attemptId: string }> {

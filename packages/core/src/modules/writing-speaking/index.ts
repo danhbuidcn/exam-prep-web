@@ -1,4 +1,4 @@
-export { type SpeakingResult, type WritingResult } from "./ai-handlers";
+export { type SpeakingResult, type WritingResult } from "./infrastructure/ai-handlers";
 export {
   EXAM_CRITERIA,
   examAnswerSchema,
@@ -30,9 +30,9 @@ export {
   type RewriteCard,
   type RewriteCheckResult,
 } from "./feedback-service";
-export { grammarTopicFor } from "./grammar-map";
+export { grammarTopicFor } from "./domain/grammar-map";
 export { aiQuota, type GradeState } from "./jobs-state";
-export { PAUSE_SECONDS, speechMetrics, speedZone, spreadWords, type SpeechMetrics, type TimedWord } from "./metrics";
+export { PAUSE_SECONDS, speechMetrics, speedZone, spreadWords, type SpeechMetrics, type TimedWord } from "./domain/metrics";
 export {
   clearPromptCache,
   flattenQuestions,
@@ -56,7 +56,7 @@ export {
   shortModeOf,
   shortUnitFor,
   type ShortMode,
-} from "./short-text";
+} from "./domain/short-text";
 export {
   SHORT_PROMPT_VERSION,
   STRUCTURE_PARTS,
@@ -105,7 +105,7 @@ export {
   roundHalfBand,
   splitSentences,
   writingTestBand,
-} from "./text";
+} from "./domain/text";
 export {
   SAMPLE_BANDS,
   SAMPLE_PROMPT_MIN_CHARS,

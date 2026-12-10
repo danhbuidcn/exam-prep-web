@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Clock } from "lucide-react";
 import { toast } from "sonner";
-import { countWords } from "@exam-prep/core/src/modules/writing-speaking/text";
+import { countWords } from "@exam-prep/core/src/modules/writing-speaking/domain/text";
 import { s4Action } from "@/shared/api";
 import { Button } from "@/shared/ui";
 import { ConfirmDialog } from "@/shared/ui";

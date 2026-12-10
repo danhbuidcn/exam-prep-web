@@ -1,4 +1,4 @@
-import type { SpeakingResult, WritingResult } from "./ai-handlers";
+import type { SpeakingResult, WritingResult } from "./feedback-schema";
 import { cefrFromBand, criteriaBand, roundHalfBand } from "./text";
 
 const norm = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();

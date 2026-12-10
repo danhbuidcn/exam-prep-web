@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import { Check, Clock, Info, Loader2, Minus, RotateCcw, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import type { ShortResult, ShortWritingView } from "@exam-prep/core";
-import { countWords } from "@exam-prep/core/src/modules/writing-speaking/text";
+import { countWords } from "@exam-prep/core/src/modules/writing-speaking/domain/text";
 import {
   PARAGRAPH_MAX_WORDS,
   PARAGRAPH_MIN_WORDS,
   SENTENCES_NEEDED,
   canSubmitShort,
   longSentences,
-} from "@exam-prep/core/src/modules/writing-speaking/short-text";
+} from "@exam-prep/core/src/modules/writing-speaking/domain/short-text";
 import { s4Action } from "@/shared/api";
 import { Button } from "@/shared/ui";
 import { RoadFinish } from "@/entities/learning-road";

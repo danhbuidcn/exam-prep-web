@@ -49,7 +49,6 @@
 242	apps/web/src/features/vocabulary/ui/vocab-parts.tsx
 241	packages/core/src/modules/writing-speaking/ws.int.test.ts
 240	apps/web/src/features/test-taker/ui/question-group.tsx
-240	packages/core/src/modules/writing-speaking/ai-handlers.ts
 239	apps/web/src/features/vocabulary/ui/entry-card.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx

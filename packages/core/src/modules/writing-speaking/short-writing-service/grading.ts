@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { registerHandler, type JobHandler } from "../../../platform/ai/ai-jobs";
-import { type ShortMode } from "../short-text";
+import { type ShortMode } from "../domain/short-text";
 
 export const SHORT_PROMPT_VERSION = 1;
 export const STRUCTURE_PARTS = ["topic", "support", "conclusion", "grammar"] as const;

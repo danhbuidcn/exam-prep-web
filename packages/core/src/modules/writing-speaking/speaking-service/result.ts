@@ -3,9 +3,9 @@ import { runPending } from "../../../platform/ai/ai-jobs";
 import { db } from "../../../platform/database/supabase-admin";
 import { awardXpOnce, testXpRef } from "../../progress";
 import type { UserContext } from "../../../platform/user-context";
-import { gradeSpeaking, type SpeakingResult } from "../ai-handlers";
-import { finalizeSpeaking, mistakeTypes } from "../finalize";
-import { grammarTopicFor } from "../grammar-map";
+import { gradeSpeaking, type SpeakingResult } from "../infrastructure/ai-handlers";
+import { finalizeSpeaking, mistakeTypes } from "../domain/finalize";
+import { grammarTopicFor } from "../domain/grammar-map";
 import {
   check,
   countMistakes,

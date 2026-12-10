@@ -3,8 +3,8 @@ import { enqueue, runPending } from "../../../platform/ai/ai-jobs";
 import { UNIT_TOPICS } from "../../learning-road";
 import type { UserContext } from "../../../platform/user-context";
 import { aiQuota, check, failReason, readJobs, requeueJob, userLang, waitingState, type GradeState } from "../jobs-state";
-import { SHORT_PROMPTS, canSubmitShort, shortModeOf, type ShortMode } from "../short-text";
-import { countWords, splitSentences } from "../text";
+import { SHORT_PROMPTS, canSubmitShort, shortModeOf, type ShortMode } from "../domain/short-text";
+import { countWords, splitSentences } from "../domain/text";
 import { GradeShortInput, SHORT_PROMPT_VERSION, ShortResult, finalizeShort, gradeShortWriting, shortResultSchema } from "./grading";
 
 export type Row = {

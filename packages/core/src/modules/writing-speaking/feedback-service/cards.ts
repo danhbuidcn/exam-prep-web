@@ -1,6 +1,6 @@
 import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../../platform/user-context";
-import { type SpeakingResult, type WritingResult } from "../ai-handlers";
+import { type SpeakingResult, type WritingResult } from "../infrastructure/ai-handlers";
 import { check } from "../jobs-state";
 
 export type AnyResult = WritingResult | SpeakingResult;

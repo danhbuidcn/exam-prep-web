@@ -1,9 +1,9 @@
 import { AppError } from "@exam-prep/shared";
 import { runPending } from "../../../platform/ai/ai-jobs";
 import type { UserContext } from "../../../platform/user-context";
-import { gradeWriting, type WritingResult } from "../ai-handlers";
-import { finalizeWriting, mistakeTypes } from "../finalize";
-import { grammarTopicFor } from "../grammar-map";
+import { gradeWriting, type WritingResult } from "../infrastructure/ai-handlers";
+import { finalizeWriting, mistakeTypes } from "../domain/finalize";
+import { grammarTopicFor } from "../domain/grammar-map";
 import {
   check,
   countMistakes,
@@ -16,7 +16,7 @@ import {
   type GradeState,
 } from "../jobs-state";
 import { writingTest } from "../prompts-repo";
-import { countWords, splitSentences, writingTestBand } from "../text";
+import { countWords, splitSentences, writingTestBand } from "../domain/text";
 import { promptOf, publicPrompt, readAttempt } from "./repo";
 
 export type IssueView = WritingResult["issues"][number] & { grammarTopic: string | null };

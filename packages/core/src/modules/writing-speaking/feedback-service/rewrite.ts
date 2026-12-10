@@ -4,7 +4,7 @@ import { aiAvailable, askNow } from "../../../platform/ai/ai-jobs";
 import { awardXpOnce } from "../../progress";
 import { sentenceCheck } from "../../vocabulary";
 import type { UserContext } from "../../../platform/user-context";
-import { PROMPT_VERSION, rewriteCheck } from "../ai-handlers";
+import { PROMPT_VERSION, rewriteCheck } from "../infrastructure/ai-handlers";
 import { check, today, userLang } from "../jobs-state";
 import { FeedbackRow, RewriteCard, applyHistory, buildCards, cardHistory, isDone, readFeedback } from "./cards";
 

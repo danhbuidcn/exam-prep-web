@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canSubmitShort, longSentences, shortModeOf, shortUnitFor, SHORT_PROMPTS } from "./short-text";
+import { canSubmitShort, longSentences, shortModeOf, shortUnitFor, SHORT_PROMPTS } from "./domain/short-text";
 import { finalizeShort } from "./short-writing-service/index";
 
 describe("F9 short writing rules", () => {

@@ -2,12 +2,12 @@ import { AppError } from "@exam-prep/shared";
 import { enqueue } from "../../../platform/ai/ai-jobs";
 import { db } from "../../../platform/database/supabase-admin";
 import type { UserContext } from "../../../platform/user-context";
-import { gradeSpeaking, PROMPT_VERSION, type GradeSpeakingInput } from "../ai-handlers";
+import { gradeSpeaking, PROMPT_VERSION, type GradeSpeakingInput } from "../infrastructure/ai-handlers";
 import { check, userLang } from "../jobs-state";
-import { speechMetrics } from "../metrics";
+import { speechMetrics } from "../domain/metrics";
 import { flattenQuestions, speakingTest } from "../prompts-repo";
 import { getTranscriber } from "../speech";
-import { countWords, SPEAKING_MIN_WORDS } from "../text";
+import { countWords, SPEAKING_MIN_WORDS } from "../domain/text";
 import { AUDIO_BUCKET, AnswerRow, AnswerStatus, AttemptRow, MAX_AUDIO_BYTES, promptsOf, readAttempt } from "./repo";
 
 export async function startSpeaking(ctx: UserContext, input: { testId: string; parts: number[] }): Promise<{ attemptId: string }> {

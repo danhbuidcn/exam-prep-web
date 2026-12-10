@@ -1,7 +1,7 @@
 import { AppError } from "@exam-prep/shared";
 import type { UserContext } from "../../../platform/user-context";
 import { check } from "../jobs-state";
-import { type SpeechMetrics, type TimedWord } from "../metrics";
+import { type SpeechMetrics, type TimedWord } from "../domain/metrics";
 import { promptCatalog, speakingTest, testPrompts, type SpeakingPrompt } from "../prompts-repo";
 
 export const AUDIO_BUCKET = "speaking-audio";

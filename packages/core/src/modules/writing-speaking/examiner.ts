@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { askNow, registerHandler, type JobHandler } from "../../platform/ai/ai-jobs";
 import { quotaStatus } from "../../platform/ai/ai-budget";
-import { SPEAKING_GUIDE, langNote } from "./ai-handlers";
+import { SPEAKING_GUIDE, langNote } from "./infrastructure/ai-handlers";
 import { flattenQuestions, speakingTests, type FlatQuestion, type SpeakingTest } from "./prompts-repo";
 import { today } from "./jobs-state";
-import { countWords, criteriaBand, SPEAKING_MIN_WORDS } from "./text";
+import { countWords, criteriaBand, SPEAKING_MIN_WORDS } from "./domain/text";
 
 export type ExamMode = "full" | "quick";
 export const EXAM_CRITERIA = ["fluency", "lexical", "grammar", "pronunciation"] as const;
