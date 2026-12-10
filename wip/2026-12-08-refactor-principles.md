@@ -1,4 +1,5 @@
 ## Handoff
+- 2026-12-10 (đêm, sau): P5 xong, deploy PROD (56a0f7db, READY; `/api/v1/health` 200). api: `routes/<module>.routes.ts` (module có > 1 file: `mock-test-exam`, `vocabulary-groups`, `writing-speaking-examiner`, `writing-speaking-tools`), `http/errors.ts` + `http/request.ts`, `middleware/auth.ts`; tên hàm mount theo module. Tiếp: P6 nội dung tiếng Việt → `packages/i18n` có bản en.
 - 2026-12-10 (đêm): P4b xong 16/16 module, deploy PROD (edd1fdc7, READY). writing-speaking chia W1–W6: `domain/` (prompts, writing/speaking attempt, rewrite-cards, examiner, writing-tools) · `application/{writing,speaking,feedback}` nhận ports · `infrastructure/` Supabase + AI handler + speech · `composition/` nối `portsOf(ctx)` (vì index > 200 dòng; adapter cần gọi module khác như vocabulary `sentenceCheck` cũng nằm ở đây). Test AI local: chạy với `AI_DAILY_LIMIT=100000` thì xanh hết (core 555, api 97). Tiếp: P5 api.
 - 2026-12-10 (khuya): P4b xong 15/16 module (thêm vocabulary 8ceba50a). Mẫu: `domain/` thuần + port · `application/` nhận `ports` (gọi module khác qua index hoặc `sources` đã bind ctx) · `infrastructure/` Supabase · `index.ts` nối `portsOf(ctx)`, giữ chữ ký `(ctx, …)`. Còn: writing-speaking (≈61 chỗ gọi DB trong 16 file). Test AI local báo `quota` (hết hạn mức AI chung trong ngày của DB local), không phải lỗi code.
 - 2026-12-09 (khuya): P1–P3 xong + deploy PROD (381ff7df). `src/` chỉ còn `_app`, `_pages`, `features`, `entities`, `shared`; `components/`, `lib/` đã xoá. Máy kiểm mới: `missing-assets`, `server-code-in-shared-layers` (không cho baseline). Next `optimizePackageImports` tự lấy mọi slice (đo: trung vị JS tải lần đầu 200 kB, không có thì 321 kB). Lỗi E1 đã sửa: 404 ở Ngữ pháp/Từ vựng/Chính tả/Phát âm (c7fdd537). Tiếp: P4 core, P5 api, P6 nội dung tiếng Việt → `packages/i18n/src/vi`, P7 tách 73 file > 200 dòng + đổi tên viết tắt (`s3Action`, `s4Action`…).
@@ -51,7 +52,7 @@ Owner 2026-12-08: "review toàn bộ source code. trước tiên, đưa ra các 
     - [x] study-plan (2426889b)
     - [x] vocabulary (8ceba50a)
     - [ ] writing-speaking
-- [ ] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
+- [x] P5 — api: `routes/<module>.routes.ts`, `http/`, `middleware/`
 - [ ] P6 — ✅ owner 2026-12-09 "tách i18n ra một folder, module riêng": package `packages/i18n` (`@exam-prep/i18n`) với `src/vi/`, `src/en/` (db063013). Còn: key có tiền tố; chuyển chữ Việt còn trong core/shared/guide (37 file trong baseline `vietnamese`) vào `vi/`
 - [ ] P7 — đổi tên biến viết tắt, bỏ hardcode, test > 200 dòng; gỡ danh sách chờ linter
 - [ ] Mỗi bước: tsc 3 gói + test xanh → baseline → commit nhỏ
