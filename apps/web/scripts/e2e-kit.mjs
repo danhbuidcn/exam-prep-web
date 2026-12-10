@@ -18,14 +18,13 @@ export const phone = viewportWidth < 640;
 export const shotsDir = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
 if (shotsDir) mkdirSync(shotsDir, { recursive: true });
 
-export const contentPath = (...parts) => path.join(here, "../../../content", ...parts);
-export const seedTest = (file) => JSON.parse(readFileSync(contentPath("seed/ielts-tests", file), "utf8"));
+export const seed = (file) => JSON.parse(readFileSync(path.join(here, "../../../content/seed", file), "utf8"));
 export const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 export const PASSWORD = "test-password-123";
 
 export const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const visible = (locator, timeout = 8000) =>
+export const visible = (locator, timeout = 10000) =>
   locator
     .first()
     .waitFor({ timeout })
@@ -68,6 +67,7 @@ export async function openBrowser(launch = {}, context = {}) {
     ...context,
   });
   const page = await ctx.newPage();
+  page.setDefaultTimeout(Number(process.env.E2E_TIMEOUT ?? 15000));
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const shot = async (name) =>

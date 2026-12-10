@@ -2,7 +2,6 @@
 661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
-363	apps/web/scripts/e2e-s3.mjs
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
 271	apps/web/scripts/e2e-s4.mjs
 236	apps/web/scripts/e2e-vocab-groups.mjs

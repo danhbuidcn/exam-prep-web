@@ -1,4 +1,4 @@
-import { base, checkCount, createLearner, login, ok, openBrowser, seedTest, viewportWidth, visible, waitCount } from "./e2e-kit.mjs";
+import { base, checkCount, createLearner, login, ok, openBrowser, seed, viewportWidth, visible, waitCount } from "./e2e-kit.mjs";
 
 const partButton = (page, label) => page.getByRole("button", { name: new RegExp(`^${label}( Câu|$)`) });
 
@@ -51,7 +51,7 @@ try {
     if (viewportWidth < 1024) await page.getByRole("tab", { name: "Câu hỏi" }).click();
   }
 
-  const general = seedTest("reading-3.json");
+  const general = seed("ielts-tests/reading-3.json");
   const fillPart = async (section) => {
     for (const group of section.body ? [] : section.groups) {
       for (const q of group.questions) {
@@ -128,7 +128,10 @@ try {
   await page.getByRole("button", { name: "Thoát và lưu" }).click();
   await page.waitForURL(/mock-tests/);
   await page.goto(`${base}/ielts/mock-tests?skill=listening`);
-  ok(await visible(page.getByRole("link", { name: "Listening mẫu A · Test 1" }).filter({ hasText: "Đang làm" })), "resume link after leaving");
+  ok(
+    await visible(page.getByRole("link", { name: "Listening mẫu A · Test 1" }).filter({ hasText: "Đang làm" })),
+    "resume link after leaving",
+  );
   await shot("list-with-resume");
   ok(errors.length === 0, `no page errors (${errors.join("; ")})`);
   console.log(`mock test e2e ALL OK ${checkCount()}`);
