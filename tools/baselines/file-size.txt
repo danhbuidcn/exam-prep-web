@@ -1,7 +1,6 @@
 686	apps/web/src/_pages/pronunciation/shadowing-lesson/ui/shadowing-player.tsx
 661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
-473	apps/web/src/_pages/writing-speaking/short-writing/ui/short-writing-screen.tsx
 443	apps/web/src/shared/ui/list-frame.tsx
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 416	apps/web/src/features/grammar/ui/practice-runner.tsx
