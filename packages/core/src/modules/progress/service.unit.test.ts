@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const rpc = vi.fn();
 const maybeSingle = vi.fn();
 const events = vi.fn();
-vi.mock("../account/profile/repo", () => ({
+vi.mock("../account", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
   readProfile: async () => ({ timezone: "Asia/Ho_Chi_Minh", minutes_per_day: 60 }),
 }));
 

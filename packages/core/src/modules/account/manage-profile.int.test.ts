@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ZodError } from "zod";
-import { createTestUser, hasSupabase, type TestUser } from "../../../test/users";
+import { createTestUser, hasSupabase, type TestUser } from "../../test/users";
 
-import { readProfile, updateProfile } from "./repo";
-import type { UserContext } from "../../../platform/user-context";
+import { readProfile, updateProfile } from ".";
+import type { UserContext } from "../../platform/user-context";
 
 let ctx: UserContext;
 
