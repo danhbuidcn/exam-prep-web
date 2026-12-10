@@ -3,7 +3,6 @@
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 363	apps/web/scripts/e2e-s3.mjs
-347	apps/web/src/_pages/account/onboarding/ui/onboarding-wizard.tsx
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
 340	apps/web/src/_pages/writing-speaking/feedback/ui/rewrite-cards.tsx
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
