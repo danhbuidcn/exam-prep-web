@@ -4,9 +4,7 @@
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 363	apps/web/scripts/e2e-s3.mjs
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
-315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
 310	apps/web/src/_pages/road/milestone/ui/milestone-screen.tsx
-309	apps/web/src/_pages/account/settings/ui/settings-list.tsx
 309	apps/web/src/_pages/road/stage-exam/ui/stage-exam-runner.tsx
 305	apps/web/scripts/e2e-s2.mjs
 296	apps/web/src/features/vocabulary/ui/my-words.tsx
