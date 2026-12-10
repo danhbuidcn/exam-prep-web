@@ -10,7 +10,7 @@ import { supabaseAudioStorage } from "../infrastructure/supabase-audio-storage";
 import { supabaseFeedbackLedger, supabaseGradingJobs } from "../infrastructure/supabase-grading-jobs";
 import { supabasePromptCatalog } from "../infrastructure/supabase-prompt-catalog";
 import { supabaseSpeaking } from "../infrastructure/supabase-speaking";
-import { getTranscriber } from "../speech";
+import { getTranscriber } from "../infrastructure/speech";
 
 const speakingPortsOf = (ctx: UserContext): SpeakingPorts => ({
   speaking: supabaseSpeaking(ctx.db),

@@ -3,7 +3,7 @@ import { hasContentDb } from "../../platform/database/content-client";
 import { admin, createTestUser, hasSupabase, type TestUser } from "../../test/users";
 import type { UserContext } from "../../platform/user-context";
 import { checkRewrite, listFeedback, listWsMistakes, revealRewrite, rewriteCards } from "./index";
-import { fixtureTranscriber, setTranscriber } from "./speech";
+import { fixtureTranscriber, setTranscriber } from "./infrastructure/speech";
 import {
   finishSpeaking,
   listSpeaking,

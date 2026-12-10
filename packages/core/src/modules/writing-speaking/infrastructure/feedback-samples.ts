@@ -1,10 +1,10 @@
-import { gradeSpeaking, gradeWriting, PROMPT_VERSION } from "./infrastructure/ai-handlers";
-import { DemoProvider } from "../../platform/ai/demo-ai-provider";
-import { finalizeSpeaking, finalizeWriting } from "./domain/finalize";
-import { grammarTopicFor } from "./domain/grammar-map";
-import { speechMetrics } from "./domain/metrics";
+import { gradeSpeaking, gradeWriting, PROMPT_VERSION } from "./ai-handlers";
+import { DemoProvider } from "../../../platform/ai/demo-ai-provider";
+import { finalizeSpeaking, finalizeWriting } from "../domain/finalize";
+import { grammarTopicFor } from "../domain/grammar-map";
+import { speechMetrics } from "../domain/metrics";
 import { FIXTURE_ANSWERS, fixtureTranscriber } from "./speech";
-import { countWords, splitSentences } from "./domain/text";
+import { countWords, splitSentences } from "../domain/text";
 
 const SAMPLE_PROMPT =
   "Some people think that university education should be free for all students. Others think that students should pay for it. To what extent do you agree or disagree?";

@@ -1,7 +1,7 @@
-import { spreadWords, type TimedWord } from "./domain/metrics";
-import type { Transcriber } from "./domain/transcriber";
+import { spreadWords, type TimedWord } from "../domain/metrics";
+import type { Transcriber } from "../domain/transcriber";
 
-export type { Transcriber, Transcript } from "./domain/transcriber";
+export type { Transcriber, Transcript } from "../domain/transcriber";
 
 export const FIXTURE_ANSWERS: Record<number, string[]> = {
   1: [

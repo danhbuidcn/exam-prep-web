@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { memoryStore, setStore } from "../../platform/ai/ai-job-store";
 import type { UserContext } from "../../platform/user-context";
-import { gradePastedWriting, sampleWritingFor } from "./tools";
+import { gradePastedWriting, sampleWritingFor } from "./index";
 
 const ctx = {
   userId: "u1",

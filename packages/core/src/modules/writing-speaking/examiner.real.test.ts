@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { memoryStore, setStore } from "../../platform/ai/ai-job-store";
-import { gradeExamAnswerNow } from "./examiner";
+import { gradeExamAnswerNow } from "./index";
 
 describe.skipIf(process.env.REAL_AI !== "1")("examiner with real Gemini", () => {
   it("grades one answer in the schema", async () => {

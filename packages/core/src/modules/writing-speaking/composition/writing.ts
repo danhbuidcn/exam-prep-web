@@ -1,5 +1,6 @@
 import type { UserContext } from "../../../platform/user-context";
 import { awardXpOnce } from "../../progress";
+import { aiQuota as quotaOf } from "../application/grading";
 import * as writingList from "../application/writing/list";
 import * as writingResults from "../application/writing/result";
 import * as writingTaking from "../application/writing/taking";
@@ -32,3 +33,5 @@ export const refreshWriting = (ctx: UserContext, attemptId: string) => writingRe
 export const regradeWriting = (ctx: UserContext, attemptId: string, task: number) =>
   writingResults.regradeWriting(writingPortsOf(ctx), attemptId, task);
 export const discardWriting = (ctx: UserContext, attemptId: string) => writingResults.discardWriting(writingPortsOf(ctx), attemptId);
+
+export const aiQuota = (ctx: UserContext) => quotaOf(supabaseGradingJobs(ctx.db), ctx.userId);
