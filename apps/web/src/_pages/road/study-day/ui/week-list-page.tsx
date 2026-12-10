@@ -1,6 +1,6 @@
 import type { RoadDays } from "@exam-prep/core";
 import { BlockError, settle } from "@/entities/study-plan";
-import { RoadScreen } from "./day-view";
+import { RoadScreen } from "./road-screen";
 import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 

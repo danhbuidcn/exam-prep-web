@@ -6,7 +6,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: 
 vi.mock("@/entities/learning-road", async (importOriginal) => ({ ...(await importOriginal<object>()), ...{ markDayDoneAction: vi.fn() } }));
 vi.mock("./today.css", () => ({}));
 
-import { RoadScreen, TodayScreen } from "./day-view";
+import { TodayScreen } from "./day-view";
+import { RoadScreen } from "./road-screen";
 
 const item = (n: number, over: Partial<TodayView["items"][number]> = {}) => ({
   key: `d37i${n}`,
