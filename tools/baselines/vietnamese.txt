@@ -1,7 +1,4 @@
 91	packages/shared/src/legal.ts
-86	apps/web/src/_pages/account/guide/model/guide-articles.ts
-70	apps/web/src/_pages/account/guide/model/guide-faq.ts
-63	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
 61	packages/core/src/modules/sample/domain/data/speaking.ts
 50	packages/core/src/modules/sample/domain/data/writing.ts
 48	packages/core/src/platform/ai/demo-ai-provider.ts
@@ -11,8 +8,10 @@
 21	packages/core/src/modules/lesson/domain/content/listening-map.ts
 19	packages/core/src/modules/lesson/domain/content/speaking-part2.ts
 2	packages/core/src/modules/grammar/domain/grammar-cards.ts
+1	apps/web/src/_pages/account/guide/model/guide-articles.ts
 1	apps/web/src/features/shadowing/model/shadowing-shared.ts
 1	packages/core/src/modules/sample/domain/search.ts
 1	packages/shared/src/list.ts
 1	packages/i18n/src/en/grammar.ts
+1	packages/i18n/src/en/guide-content/faq.ts
 1	packages/i18n/src/en/settings.ts

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { GUIDE_IMAGES, guideSections, highlightParts, searchGuide } from "../model/guide-articles";
+import { ILLUSTRATED_SECTIONS, guideSections, highlightParts, searchGuide } from "../model/guide-articles";
 import { faqGroups } from "../model/guide-faq";
 import { GuideHome } from "./guide-home";
 import { Helpful } from "./helpful-vote";
@@ -39,7 +39,7 @@ describe("guide content", () => {
   });
   it("ships both screenshots (light and dark, 150 KB at most) of every illustrated article", () => {
     const dir = path.join(__dirname, "../../../../../public/guide");
-    for (const id of Object.keys(GUIDE_IMAGES)) {
+    for (const id of ILLUSTRATED_SECTIONS) {
       for (const theme of ["light", "dark"]) {
         const file = path.join(dir, `${id}-${theme}.webp`);
         expect(existsSync(file), file).toBe(true);

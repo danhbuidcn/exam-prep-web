@@ -22,3 +22,5 @@ export function t(locale: Locale, key: MessageKey | string): string {
 export const validationMessages = { vi: validationVi, en: validationEn };
 export type ValidationCode = keyof typeof validationVi;
 export type { Messages };
+export { guideContent } from "./guide-content";
+export type * from "./guide-types";

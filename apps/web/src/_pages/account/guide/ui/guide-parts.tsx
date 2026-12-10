@@ -22,7 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/shared/ui";
-import { GUIDE_IMAGES, highlightParts, type GuideSection, type GuideSectionId, type GuideLocale } from "../model/guide-articles";
+import { guideImageAlt, highlightParts, type GuideSection, type GuideSectionId, type GuideLocale } from "../model/guide-articles";
 import { t } from "@exam-prep/i18n";
 
 export const GUIDE_ICONS: Record<GuideSectionId, LucideIcon> = {
@@ -80,9 +80,8 @@ export function Callout({ kind, label, children }: { kind: keyof typeof CALLOUT_
 }
 
 export function GuideImage({ id, locale }: { id: GuideSectionId; locale: GuideLocale }) {
-  const image = GUIDE_IMAGES[id];
-  if (!image) return null;
-  const alt = image.alt[locale];
+  const alt = guideImageAlt(id, locale);
+  if (!alt) return null;
   return (
     <figure className="overflow-hidden rounded-2xl border bg-card">
       {/* eslint-disable-next-line @next/next/no-img-element */}

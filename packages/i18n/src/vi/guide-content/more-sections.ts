@@ -1,6 +1,6 @@
-import type { GuideSection } from "./guide-articles";
+import type { GuideSection } from "../../guide-types";
 
-export const moreVi: GuideSection[] = [
+export const guideMoreSectionsVi: GuideSection[] = [
   {
     id: "grammar",
     title: "Ngữ pháp",
@@ -101,111 +101,6 @@ export const moreVi: GuideSection[] = [
     links: [
       { label: "Mở Thống kê", href: "/ielts/stats" },
       { label: "Mở Thông báo", href: "/ielts/dashboard/notifications" },
-    ],
-  },
-];
-
-export const moreEn: GuideSection[] = [
-  {
-    id: "grammar",
-    title: "Grammar",
-    lead: "Grammar is grouped by topic. Each topic has a short lesson and exercises.",
-    steps: [
-      "Open a topic, read the short lesson, then do the exercises right below it.",
-      "At the top of the page you see how many lessons you have finished.",
-      "The grammar check shows which topics are weak so you can start with them.",
-      "Questions you got wrong are collected in the mistakes list for later review.",
-    ],
-    tip: "Mistakes are fine. Read the explanation carefully and try again; you will remember it longer.",
-    links: [{ label: "Open Grammar", href: "/ielts/grammar" }],
-  },
-  {
-    id: "dictation",
-    title: "Dictation",
-    lead: "You listen to a passage and type exactly what you hear.",
-    steps: [
-      "Pick a passage by level and topic.",
-      "Press play and type each sentence. You can listen again as often as you like.",
-      "After you submit, the app marks wrong or missing words so you can listen again at that spot.",
-      "Dictation trains your ear and your spelling together, which fits the IELTS Listening test.",
-    ],
-    tip: "Listen at most 3 times per sentence before you check. Too many replays will not improve your ear.",
-    note: "If you leave halfway, you continue from the sentence where you stopped.",
-    links: [{ label: "Open Dictation", href: "/ielts/dictation" }],
-  },
-  {
-    id: "shadowing",
-    title: "Shadowing: listen, then speak along",
-    lead: "Shadowing means you hear a sentence and speak it right after, copying the voice and rhythm.",
-    steps: [
-      "Choose a text in the library and listen to it once.",
-      "Replay it sentence by sentence and speak along, matching the rhythm and intonation.",
-      "You can also add your own audio: choose an mp3, m4a, wav, ogg or webm file and paste its transcript.",
-      "Your own audio is private to you and you can delete it at any time.",
-    ],
-    tip: "At first it is fine to speak slower than the reader. Rhythm and stress matter most.",
-    important: "Your audio file can be at most 15 MB and 10 minutes long.",
-    links: [{ label: "Open Shadowing", href: "/ielts/shadowing" }],
-  },
-  {
-    id: "tools",
-    title: "Tools and Samples",
-    lead: "Tools help you grade Writing and Speaking and work out a band.",
-    steps: [
-      "Tools is in the Library group of the menu, next to the Samples tab. The band calculator is at the top of the page: enter your correct answers (0 to 40) for Listening and Reading, or a band for each skill, and the app works out your band.",
-      "Writing: do a Task 1 or Task 2 test for the AI to grade, or paste your own Task 2 so the AI grades it on 4 criteria. You can also enter a question and a target band for the AI to write a sample.",
-      "Speaking: record Part 1, 2 or 3 for the AI to grade, or spin a random question (Impromptu) and answer right away.",
-      "Samples: read sample writing and speaking answers by task type, with a voice reading for Speaking.",
-      "Each grading counts toward your daily AI turns.",
-    ],
-    tip: "After reading a sample, rewrite it in your own words instead of copying.",
-    links: [
-      { label: "Open Tools", href: "/ielts/tools" },
-      { label: "Open Samples", href: "/ielts/samples" },
-    ],
-  },
-  {
-    id: "errorlog",
-    title: "Error log",
-    lead: "Every mistake you make is collected in one place so you can review it on purpose.",
-    steps: [
-      "Open Feedback & errors in the menu, then choose Error log.",
-      "Wrong answers tab: Reading and Listening questions you got wrong, filtered by skill or error type.",
-      "Paraphrase map tab: different ways to say the same idea, which often appear in tests.",
-      "Writing & Speaking tab: mistakes the AI pointed out in your writing and speaking.",
-      "Each time, read the reason for the mistake before you look at the correct answer.",
-    ],
-    tip: "Spend 15 minutes a week rereading the Error log. A mistake that repeats is the one to practise most.",
-    links: [{ label: "Open Error log", href: "/ielts/error-log" }],
-  },
-  {
-    id: "tutor",
-    title: "AI Tutor",
-    lead: "The AI Tutor is a friend you can ask whenever you are stuck.",
-    steps: [
-      "Press the tutor button in the corner of the screen, or open AI Tutor in the menu.",
-      "The tutor knows your target band, so its answers stay close to what you are studying.",
-      'You can turn on "Read answers aloud" to hear the tutor speak.',
-      "Press clear to start over. The messages are only removed from your device.",
-    ],
-    tip: 'A specific question gets a better answer, for example "Why does this sentence use the present perfect?".',
-    important: "The tutor is an AI and can be wrong. For anything important, check it against the lessons in the app.",
-    links: [{ label: "Open AI Tutor", href: "/ielts/tutor" }],
-  },
-  {
-    id: "progress",
-    title: "Statistics, XP, streak and Notifications",
-    lead: "These numbers help you see that you are improving.",
-    steps: [
-      "XP is the experience you earn when you finish a task. Enough XP raises your level.",
-      "Your streak is the number of days in a row you studied.",
-      "Statistics shows the days you studied and a colour grid: darker days are days you studied more.",
-      "Notifications are in the user menu at the bottom of the sidebar. A red number means unread items.",
-    ],
-    tip: "Set a reminder time in Settings so you do not forget to keep your streak.",
-    links: [
-      { label: "Open Statistics", href: "/ielts/stats" },
-      { label: "Open Notifications", href: "/ielts/dashboard/notifications" },
     ],
   },
 ];

@@ -10,7 +10,6 @@
 505	apps/web/src/_pages/writing-speaking/speaking-exam/ui/exam-room.tsx
 493	apps/web/src/_pages/account/stats/ui/stats-page.tsx
 473	apps/web/src/_pages/writing-speaking/short-writing/ui/short-writing-screen.tsx
-453	apps/web/src/_pages/account/guide/model/guide-articles.ts
 445	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
 443	apps/web/src/shared/ui/list-frame.tsx
 416	apps/web/src/features/grammar/ui/practice-runner.tsx
@@ -24,7 +23,6 @@
 343	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
 341	packages/core/src/modules/learning-road/domain/road.test.ts
 340	apps/web/src/_pages/writing-speaking/feedback/ui/rewrite-cards.tsx
-334	apps/web/src/_pages/account/guide/model/guide-faq.ts
 326	apps/web/src/_pages/writing-speaking/impromptu/ui/impromptu.tsx
 322	apps/web/src/_pages/writing-speaking/writing-test/ui/writing-screen.tsx
 315	apps/web/src/_pages/account/settings/ui/settings-form.tsx
@@ -64,7 +62,6 @@
 220	apps/web/src/_pages/writing-speaking/feedback/ui/writing-detail.tsx
 219	apps/web/src/_pages/grammar/check/ui/check-runner.tsx
 218	apps/web/src/_pages/writing-speaking/tools/ui/writing-tools.tsx
-211	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
 211	packages/core/src/modules/mock-test/domain/seed-s3.test.ts
 210	packages/shared/src/legal.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
