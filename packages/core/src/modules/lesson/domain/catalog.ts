@@ -1,6 +1,6 @@
-import { TASK1_LESSONS } from "./content-task1";
-import { SKILL_LESSONS } from "./content-skills";
-import { W2_LESSONS } from "./content-writing-task2";
+import { TASK1_LESSONS } from "./content/task1";
+import { SKILL_LESSONS } from "./content/skills";
+import { W2_LESSONS } from "./content/writing-task2";
 import type { LessonExercise, FlatStep, Lesson, LessonCriterion, LessonTab } from "./types";
 
 export const LESSONS: readonly Lesson[] = [...W2_LESSONS, ...TASK1_LESSONS, ...SKILL_LESSONS];

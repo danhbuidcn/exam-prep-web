@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { AlertTriangle, Check, Clock, Info, Sparkles, Volume2 } from "lucide-react";
-import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/types";
-import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/modules/lesson/grade";
+import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/domain/types";
+import { attemptResult, gradeChoice, gradeLessonDictation, gradeShort, isStepDone } from "@exam-prep/core/src/modules/lesson/domain/grade";
 import { checkLessonAnswerAction } from "@/shared/api";
 import { useCtrlReplay } from "@/shared/ui";
 import { cn } from "@/shared/lib";

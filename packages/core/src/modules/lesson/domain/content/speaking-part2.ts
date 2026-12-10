@@ -1,4 +1,4 @@
-import type { Lesson } from "./types";
+import type { Lesson } from "../types";
 
 export const SPEAKING_PART2: Lesson = {
   code: "sp-p2",

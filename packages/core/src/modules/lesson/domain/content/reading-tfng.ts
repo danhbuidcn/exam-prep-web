@@ -1,4 +1,4 @@
-import type { Lesson } from "./types";
+import type { Lesson } from "../types";
 
 export const READING_TFNG: Lesson = {
   code: "rd-tfng",
