@@ -1,109 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Shuffle, SlidersHorizontal, Zap } from "lucide-react";
+import { Shuffle, Zap } from "lucide-react";
 import { ImpromptuTabs } from "./impromptu-tabs";
+import { RecentImpromptu } from "./recent-impromptu";
 import { toast } from "sonner";
 import { s4Action } from "@/shared/api";
-import { EditDialog } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
-import { Switch } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
-import { SpeakingScreen } from "@/features/writing-speaking";
-import type { ImpromptuHistory, SpeakingTaking, SpinResult } from "@/features/writing-speaking";
-import { band } from "@/features/writing-speaking";
+import type { ImpromptuHistory, SpinResult } from "@/features/writing-speaking";
 import { WsHeader, outlineBtn, primaryBtn } from "@/features/writing-speaking";
-import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
+import { SettingsButton, useImpSettings } from "./impromptu-settings";
 
-export type ImpSettings = { sound: boolean; prep: "0" | "30" | "60"; vi: boolean; hints: boolean };
-const KEY = "ws-impromptu-settings";
-const DEFAULTS: ImpSettings = { sound: true, prep: "60", vi: true, hints: false };
 const CATS: Record<number, string[]> = {
   1: ["random", "daily_life", "people", "travel_places", "work_money", "tech_media", "study"],
   2: ["random", "person", "place", "object", "event", "activity"],
   3: ["random", "daily_life", "people", "travel_places", "work_money", "tech_media", "study"],
 };
-
-export function useImpSettings(): [ImpSettings, (patch: Partial<ImpSettings>) => void] {
-  const [s, setS] = useState<ImpSettings>(DEFAULTS);
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setS({ ...DEFAULTS, ...JSON.parse(raw) });
-    } catch {}
-  }, []);
-  const update = (patch: Partial<ImpSettings>) =>
-    setS((cur) => {
-      const next = { ...cur, ...patch };
-      try {
-        localStorage.setItem(KEY, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  return [s, update];
-}
-
-export function SettingsButton({
-  settings,
-  update,
-  locale,
-  initialOpen = false,
-}: {
-  settings: ImpSettings;
-  update: (p: Partial<ImpSettings>) => void;
-  locale: Locale;
-  initialOpen?: boolean;
-}) {
-  const tr = (key: string) => t(locale, key);
-  const [open, setOpen] = useState(initialOpen);
-  const row = (label: string, control: React.ReactNode) => (
-    <div className="flex min-h-12 items-center justify-between gap-3 border-b py-2 last:border-0">
-      <span className="text-sm">{label}</span>
-      {control}
-    </div>
-  );
-  return (
-    <>
-      <button
-        type="button"
-        aria-label={tr("s4.settings")}
-        onClick={() => setOpen(true)}
-        className="grid size-11 place-items-center rounded-full hover:bg-muted"
-      >
-        <SlidersHorizontal className="size-5" aria-hidden />
-      </button>
-      <EditDialog open={open} onOpenChange={setOpen} title={tr("s4.settings")} closeLabel={tr("s4.close")}>
-        {row(
-          tr("s4.setSound"),
-          <Switch checked={settings.sound} onCheckedChange={(v) => update({ sound: v })} aria-label={tr("s4.setSound")} />,
-        )}
-        <div className="space-y-2 border-b py-3">
-          <span className="text-sm">{tr("s4.setPrep")}</span>
-          <Segmented
-            label={tr("s4.setPrep")}
-            value={settings.prep}
-            full
-            onChange={(v) => update({ prep: v })}
-            options={[
-              ["0", tr("s4.prepOff")],
-              ["30", tr("s4.prep30")],
-              ["60", tr("s4.prep60")],
-            ]}
-          />
-        </div>
-        {row(tr("s4.setVi"), <Switch checked={settings.vi} onCheckedChange={(v) => update({ vi: v })} aria-label={tr("s4.setVi")} />)}
-        {row(
-          tr("s4.setHints"),
-          <Switch checked={settings.hints} onCheckedChange={(v) => update({ hints: v })} aria-label={tr("s4.setHints")} />,
-        )}
-        <p className="pt-2 text-xs text-muted-foreground">{tr("s4.setLocal")}</p>
-      </EditDialog>
-    </>
-  );
-}
 
 function beep() {
   try {
@@ -264,63 +179,8 @@ export function ImpromptuHome({
             )}
           </section>
         </div>
-        <aside aria-label={tr("s4.recent")} className="min-w-0 space-y-2 lg:sticky lg:top-20">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">{tr("s4.recent")}</h2>
-            <Link
-              href="/ielts/impromptu/history"
-              className="inline-flex min-h-9 items-center text-sm font-medium text-primary-text hover:underline"
-            >
-              {tr("s4.history")}
-            </Link>
-          </div>
-          {recent.length === 0 ? (
-            <p className="rounded-2xl border bg-card p-4 text-sm text-muted-foreground">{tr("s4.histEmpty")}</p>
-          ) : (
-            <ul className="space-y-2">
-              {recent.map((x) => (
-                <li key={x.id}>
-                  <Link
-                    href={x.status === "recording" ? `/ielts/impromptu/run/${x.id}` : `/ielts/feedback/speaking/${x.id}`}
-                    className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 hover:border-primary/50"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <b className="block truncate text-sm">{x.topic}</b>
-                      <span className="text-xs text-muted-foreground">
-                        {new Date(x.createdAt).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { timeZone: DEFAULT_TIMEZONE })} ·
-                        Part {x.part}
-                      </span>
-                    </span>
-                    {x.band !== null ? (
-                      <b className="text-sm tabular-nums">{band(x.band)}</b>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">
-                        {x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
+        <RecentImpromptu recent={recent} locale={locale} />
       </div>
     </div>
-  );
-}
-
-export function ImpromptuRun({ data, locale }: { data: SpeakingTaking; locale: Locale }) {
-  const [settings, update] = useImpSettings();
-  return (
-    <SpeakingScreen
-      data={data}
-      locale={locale}
-      exitHref="/ielts/impromptu"
-      impromptu={{
-        prepSeconds: Number(settings.prep),
-        showHints: settings.hints,
-        settingsSlot: <SettingsButton settings={settings} update={update} locale={locale} />,
-      }}
-    />
   );
 }
