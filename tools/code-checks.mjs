@@ -21,7 +21,7 @@ const MAX_LINES = 200;
 const VIETNAMESE_LETTER = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹĂÂĐÊÔƠƯ]/;
 const VIETNAMESE_ALLOWED = ["packages/i18n/src/vi/"];
 
-const isTestFile = (file) => /\.(test|spec)\.[tj]sx?$/.test(file) || /^apps\/web\/scripts\/(e2e|shots|perf)-[^/]+\.mjs$/.test(file);
+const isTestFile = (file) => /\.(test|spec|fixtures)\.[tj]sx?$/.test(file) || /^apps\/web\/scripts\/(e2e|shots|perf)-[^/]+\.mjs$/.test(file);
 
 function listSourceFiles() {
   const files = [];
