@@ -2,7 +2,6 @@
 661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
 435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
-416	apps/web/src/features/grammar/ui/practice-runner.tsx
 391	apps/web/src/_pages/mock-test/library/ui/mock-tests-page.tsx
 376	apps/web/src/features/vocabulary/ui/add-words-dialog.tsx
 372	apps/web/src/features/tutor/ui/tutor-chat.tsx

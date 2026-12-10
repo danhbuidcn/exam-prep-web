@@ -1,6 +1,6 @@
 import { cn } from "@/shared/lib";
 import { answerText, type Exercise } from "./grammar-shared";
-import type { Done } from "./practice-runner";
+import type { Done } from "../model/use-practice-run";
 
 type Answers = { answers: string[]; alreadyCorrect: boolean; explanationVi: string | null; explanationEn: string | null };
 
