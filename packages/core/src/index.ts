@@ -52,7 +52,7 @@ export { aiQuota } from "./modules/writing-speaking";
 export type { GradeState } from "./modules/writing-speaking";
 export { feedbackSamples } from "./modules/writing-speaking";
 export { clearPromptCache, flattenQuestions } from "./modules/writing-speaking";
-export type { Chart, ChartSeries, FlatQuestion, Toolkit, WritingPrompt } from "./modules/writing-speaking";
+export type { FlatQuestion, Toolkit, WritingPrompt } from "./modules/writing-speaking";
 export type { SpeakingResult, WritingResult } from "./modules/writing-speaking";
 export * from "./modules/study-plan";
 export { MASTERY_TYPES, PASSES_TO_MASTER, firstRoundBand, planMasteryOf } from "./modules/study-plan";

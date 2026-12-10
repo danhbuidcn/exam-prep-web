@@ -14,7 +14,7 @@ import { GroupTabs } from "@/_app/shell";
 import { TopBar } from "@/_app/shell";
 import { shellStatus } from "@/_app/shell";
 import { TutorPanel, TutorPanelProvider } from "@/features/tutor";
-import { tutorDaysUntil } from "@exam-prep/core/src/modules/tutor/prompt";
+import { tutorDaysUntil } from "@exam-prep/core/src/modules/tutor/domain/prompt";
 import { todayInTimezone } from "@exam-prep/shared";
 
 export const dynamic = "force-dynamic";

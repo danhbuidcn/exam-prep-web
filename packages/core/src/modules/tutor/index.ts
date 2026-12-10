@@ -1,3 +1,3 @@
-export * from "./reply";
-export * from "./request";
-export * from "./prompt";
+export * from "./domain/reply";
+export * from "./domain/request";
+export * from "./domain/prompt";

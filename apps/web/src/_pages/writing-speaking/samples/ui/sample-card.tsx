@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Sample } from "@exam-prep/core/src/modules/sample/types";
+import type { Sample } from "@exam-prep/core/src/modules/sample/domain/types";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";

@@ -1,4 +1,4 @@
-import type { Chart } from "@exam-prep/core";
+import type { Chart } from "@exam-prep/shared";
 
 const COLORS = ["#0369A1", "#BE123C", "#B45309", "#15803D", "#7C3AED"];
 

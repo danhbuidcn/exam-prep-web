@@ -37,8 +37,6 @@ export {
   clearPromptCache,
   flattenQuestions,
   speakingTests,
-  type Chart,
-  type ChartSeries,
   type FlatQuestion,
   type SpeakingTest,
   type Toolkit,

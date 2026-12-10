@@ -21,7 +21,7 @@ import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import { ModelBubble, Chip, UserBubble, speakText } from "./tutor-message";
-import { parseTutorReply } from "@exam-prep/core/src/modules/tutor/reply";
+import { parseTutorReply } from "@exam-prep/core/src/modules/tutor/domain/reply";
 import { useDictation } from "../model/use-dictation";
 import { useTutorChat } from "../model/use-tutor-chat";
 

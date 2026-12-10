@@ -11,7 +11,7 @@ import {
   answerGrammarCheck,
   startGrammarCheck,
 } from "../grammar";
-import { dictationWords } from "./answers";
+import { dictationWords } from "./domain/answers";
 import { checkDictationSentence, dictationHint, getDictation, listDictation, revealDictationSentence, startDictation } from "../dictation";
 import { answerStep, finishSession, startSession, updateSrsSettings } from "../vocabulary";
 import { deleteWord, importWords, listLibrary, listMyWords, previewWords, saveWord } from "../vocabulary";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTutorSystem, tutorDaysUntil, isAllowedAction, parseTutorReply, tutorHistory, tutorRequestSchema } from "./index";
+import { buildTutorSystem, tutorDaysUntil, isAllowedAction, parseTutorReply, tutorHistory, tutorRequestSchema } from "../index";
 
 describe("parseTutorReply", () => {
   it("splits the answer from the meta block", () => {

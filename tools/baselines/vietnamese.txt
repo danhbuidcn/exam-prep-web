@@ -3,9 +3,9 @@
 86	apps/web/src/_pages/account/guide/model/guide-articles.ts
 70	apps/web/src/_pages/account/guide/model/guide-faq.ts
 63	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
-61	packages/core/src/modules/sample/data/speaking.ts
+61	packages/core/src/modules/sample/domain/data/speaking.ts
 60	apps/web/scripts/e2e-s2.mjs
-50	packages/core/src/modules/sample/data/writing.ts
+50	packages/core/src/modules/sample/domain/data/writing.ts
 48	packages/core/src/platform/ai/demo-ai-provider.ts
 47	packages/core/src/modules/lesson/content-writing-task2.ts
 42	packages/core/src/modules/lesson/content-task1.ts
@@ -30,7 +30,7 @@
 1	apps/web/app/privacy/page.tsx
 1	apps/web/app/terms/page.tsx
 1	apps/web/scripts/e2e-open-practice.mjs
-1	packages/core/src/modules/sample/search.ts
+1	packages/core/src/modules/sample/domain/search.ts
 1	packages/shared/src/list.ts
 1	packages/i18n/src/en/grammar.ts
 1	packages/i18n/src/en/settings.ts

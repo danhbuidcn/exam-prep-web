@@ -1,4 +1,4 @@
-import type { Chart } from "../writing-speaking";
+import type { Chart } from "@exam-prep/shared";
 
 export type WritingType = "t2" | "a1" | "g1";
 export type SpeakingPart = 1 | 2 | 3;

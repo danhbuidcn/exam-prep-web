@@ -1,6 +1,6 @@
 import { getProfile } from "@/shared/server";
 import { requireUser } from "@/shared/server";
-import { tutorDaysUntil } from "@exam-prep/core/src/modules/tutor/prompt";
+import { tutorDaysUntil } from "@exam-prep/core/src/modules/tutor/domain/prompt";
 import { TutorChat } from "@/features/tutor";
 import { t, toLocale } from "@exam-prep/i18n";
 import { todayInTimezone } from "@exam-prep/shared";

@@ -10,7 +10,7 @@ export {
   normalizeText,
   type DictationPiece,
   type GrammarVerdict,
-} from "./answers";
+} from "./domain/answers";
 export {
   GRAMMAR_TIERS,
   advanceQueue,
@@ -21,7 +21,7 @@ export {
   type ChoiceWord,
   type GrammarTier,
   type QueueItem,
-} from "./session";
+} from "./domain/session";
 export {
   daysUntil,
   masteryOf,
@@ -32,4 +32,4 @@ export {
   type SrsCardState,
   type SrsDirection,
   type SrsRating,
-} from "./srs";
+} from "./domain/srs";

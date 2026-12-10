@@ -1,4 +1,4 @@
-export * from "./types";
+export * from "./domain/types";
 export {
   ALL_SAMPLES,
   countSamples,
@@ -8,4 +8,4 @@ export {
   listSamples,
   samplePage,
   sampleWordCount,
-} from "./search";
+} from "./domain/search";

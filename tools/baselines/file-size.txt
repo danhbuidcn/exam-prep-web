@@ -55,7 +55,7 @@
 238	packages/core/src/modules/mock-test/attempts/exam.ts
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
-232	packages/core/src/modules/sample/data/speaking.ts
+232	packages/core/src/modules/sample/domain/data/speaking.ts
 230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
@@ -70,4 +70,4 @@
 211	apps/web/src/_pages/account/guide/model/guide-more-articles.ts
 210	packages/shared/src/legal.ts
 206	apps/web/src/_pages/writing-speaking/tools/ui/band-calculators.tsx
-205	packages/core/src/modules/sample/data/writing.ts
+205	packages/core/src/modules/sample/domain/data/writing.ts
