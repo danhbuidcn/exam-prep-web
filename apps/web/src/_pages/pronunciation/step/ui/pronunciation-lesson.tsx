@@ -23,15 +23,10 @@ import {
   X,
 } from "lucide-react";
 import type { PronCard, PronLearnerItem, PronResult, PronStepView } from "@exam-prep/core";
-import { useRecorder } from "@/shared/lib";
-import { RoadFinish } from "@/entities/learning-road";
-import { ROAD_HREF } from "@/entities/learning-road";
-import { SpeedPicker, storedRate, useAudioRate, useCtrlReplay } from "@/shared/ui";
-import { TakeHeader } from "@/shared/ui";
-import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
-import { fill } from "@/shared/lib";
+import { RoadFinish, ROAD_HREF } from "@/entities/learning-road";
+import { SpeedPicker, storedRate, TAKE_COLUMN, TAKE_STAGE, TakeHeader, useAudioRate, useCtrlReplay, useEnterKey } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
+import { cn, fill, useRecorder } from "@/shared/lib";
 import { answerPronAction, finishPronAction, sayPronAction, startPronAction } from "../api/pronunciation-step-actions";
 import { nextName, PRON_HREF, stepFull, stepName } from "@/features/pronunciation";
 import { answerOf, answerText, blankDraft, isReady, ItemStage, promptOf, type Checked, type Draft } from "./pronunciation-items";
@@ -166,6 +161,12 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     window.scrollTo({ top: 0 });
   };
 
+  useEnterKey(() => {
+    if (phase !== "ex" || !item || !draft || busy) return;
+    if (checked) next();
+    else if (item.type !== "say" && isReady(item, draft)) void check();
+  });
+
   let label: string;
   let bar: number;
   if (phase === "cards") {
@@ -282,7 +283,6 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
         <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" aria-hidden />
       );
     } else {
-      const ready = isReady(item, draft);
       body = (
         <section className="pn-panel pn-q" data-testid="pn-item" data-type={item.type}>
           <div className="pn-qh">
@@ -364,7 +364,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
                   type="button"
                   className="pn-btn pri"
                   onClick={() => void check()}
-                  disabled={!ready || busy != null}
+                  disabled={!isReady(item, draft) || busy != null}
                   data-testid="pn-check"
                 >
                   {busy === "check" && <Loader2 className="size-4 animate-spin" aria-hidden />}

@@ -99,16 +99,6 @@ export function PlayButton({
       >
         <Volume2 className={big ? "size-8" : "size-[22px]"} aria-hidden />
       </button>
-      {big && (
-        <button
-          type="button"
-          className="pn-slow"
-          onClick={() => onPlay(url, 0.75)}
-          aria-label={fill(t(locale, "pron.listenSlow"), { w: label })}
-        >
-          0.75×
-        </button>
-      )}
     </span>
   );
 }
