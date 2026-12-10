@@ -1,8 +1,5 @@
-688	apps/web/src/entities/learning-road/ui/road-view.tsx
 686	apps/web/src/_pages/pronunciation/shadowing-lesson/ui/shadowing-player.tsx
-685	apps/web/src/_pages/vocabulary/group-session/ui/group-session.tsx
 661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
-603	apps/web/src/_pages/vocabulary/review/ui/review-session.tsx
 578	apps/web/src/features/test-taker/ui/taker.tsx
 575	apps/web/src/_pages/road/map/ui/day-map.tsx
 566	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
@@ -34,10 +31,8 @@
 282	apps/web/src/_pages/writing-speaking/feedback/ui/speaking-detail.tsx
 280	apps/web/src/_pages/study/lesson/ui/exercise-block.tsx
 277	apps/web/scripts/e2e-s2.mjs
-276	apps/web/src/entities/learning-road/ui/road.test.tsx
 271	apps/web/scripts/e2e-s4.mjs
 266	apps/web/src/_pages/road/study-day/ui/day-view.tsx
-253	apps/web/src/entities/learning-road/ui/road-parts.tsx
 247	apps/web/src/shared/ui/dropdown-menu.tsx
 246	apps/web/src/_pages/mock-test/diagnostic-run/ui/diagnostic-runner.tsx
 242	apps/web/src/features/vocabulary/ui/vocab-parts.tsx
