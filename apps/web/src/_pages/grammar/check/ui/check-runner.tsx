@@ -1,18 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { s3Action } from "@/shared/api";
-import { fill } from "@/shared/lib";
+import { fill, cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { ROAD_HREF, withRoadNode } from "@/entities/learning-road";
-import { TakeHeader } from "@/shared/ui";
-import { TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
-import { cn } from "@/shared/lib";
+import { ROAD_HREF } from "@/entities/learning-road";
+import { TakeHeader, TAKE_COLUMN, TAKE_STAGE } from "@/shared/ui";
 import { btnOutline, btnPrimary, card, type CheckState } from "@/features/grammar";
-
-const LETTERS = "ABCD";
+import { LETTERS, useCheckRun } from "../model/use-check-run";
+import { CheckTiers } from "./check-tiers";
 
 export function CheckRunner({
   locale,
@@ -26,70 +21,11 @@ export function CheckRunner({
   roadNode?: string | null;
 }) {
   const tr = (key: string) => t(locale, key);
-  const router = useRouter();
-  const [state, setState] = useState(initial);
-  const [choice, setChoice] = useState<number | null | undefined>(undefined);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
-  const resultHref = withRoadNode(`/ielts/grammar/check/result?id=${state.id}`, roadNode);
-
-  useEffect(() => router.prefetch(resultHref), [router, resultHref]);
-
-  useEffect(() => {
-    if (clearRestart) router.replace(withRoadNode("/ielts/grammar/check/run", roadNode));
-  }, [clearRestart, roadNode, router]);
-
-  const N = state.questions.length;
-  const q = state.tierDone ? null : state.questions[state.answered];
-  const tierIndex = state.tiers.indexOf(state.tier);
-  const nextTier = state.tiers[tierIndex + 1];
-
-  const answer = useCallback(async () => {
-    if (!q || choice === undefined || busy) return;
-    setBusy(true);
-    setError(false);
-    try {
-      setState(await s3Action<CheckState>("POST", `/ielts/grammar/check/${state.id}/answers`, { exerciseRef: q.id, choice }));
-      setChoice(undefined);
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
-  }, [q, choice, busy, state.id]);
-
-  const decide = async (goOn: boolean) => {
-    setBusy(true);
-    setError(false);
-    try {
-      const next = await s3Action<CheckState>("POST", `/ielts/grammar/check/${state.id}/continue`, { goOn });
-      if (goOn && !next.finished) {
-        setState(next);
-        setBusy(false);
-      } else router.push(resultHref);
-    } catch {
-      setError(true);
-      setBusy(false);
-    }
-  };
-
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      const target = ev.target as HTMLElement | null;
-      if (!q || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      if (ev.key === "Enter") {
-        if (target?.tagName === "A" || (target?.tagName === "BUTTON" && target.getAttribute("role") !== "radio")) return;
-        ev.preventDefault();
-        void answer();
-        return;
-      }
-      const k = ev.key.toUpperCase();
-      const i = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : "1234".indexOf(ev.key);
-      if (i >= 0 && i < q.options.length) setChoice(i);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [q, answer]);
+  const { state, choice, setChoice, busy, error, resultHref, N, q, tierIndex, nextTier, answer, decide } = useCheckRun({
+    initial,
+    clearRestart,
+    roadNode,
+  });
 
   const option = (i: number | null, label: React.ReactNode, key: string) => (
     <button
@@ -114,28 +50,7 @@ export function CheckRunner({
       <TakeHeader
         exit={roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grammar.exit"), href: "/ielts/grammar/check" }}
         title={tr("grammar.findGaps")}
-        below={
-          <div className="flex gap-1 border-t overflow-x-auto scroll-fade-x px-3 py-2 sm:px-6" aria-label={tr("grammar.tiers")}>
-            {state.tiers.map((code, i) => (
-              <span
-                key={code}
-                aria-current={i === tierIndex ? "step" : undefined}
-                className={cn(
-                  "min-w-[76px] flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-center text-xs font-semibold",
-                  i === tierIndex
-                    ? "bg-primary text-primary-foreground"
-                    : i < tierIndex
-                      ? "bg-success/15 text-success"
-                      : i === tierIndex + 1
-                        ? "bg-primary/15 text-primary-text"
-                        : "bg-muted text-muted-foreground",
-                )}
-              >
-                {tr(`grammar.tier.${code}`)}
-              </span>
-            ))}
-          </div>
-        }
+        below={<CheckTiers tiers={state.tiers} tierIndex={tierIndex} label={tr("grammar.tiers")} tr={tr} />}
       >
         <span className="ml-auto text-sm tabular-nums text-muted-foreground">
           {Math.min(state.answered + 1, N)}/{N}
