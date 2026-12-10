@@ -42,7 +42,8 @@ export {
 export { AddWordsDialog } from "./ui/add-words-dialog";
 export { EntryCard } from "./ui/entry-card";
 export { ColoredWord, KeywordText, partsSpell, splitAtForm, type Part } from "./ui/mark";
-export { MyWordsView, withBold } from "./ui/my-words";
+export { MyWordsView } from "./ui/my-words";
+export { withBold } from "./ui/with-bold";
 export { SrsSettingsDialog } from "./ui/srs-settings-dialog";
 export {
   Chip,

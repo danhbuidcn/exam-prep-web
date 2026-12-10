@@ -1,11 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/shared/ui";
-import { ConfirmDialog, DialogActions, EditDialog } from "@/shared/ui";
 import { ListFrame, useListNav, type ListFilterDef } from "@/shared/ui";
 import { LoadMoreFooter, useLoadMore } from "@/shared/ui";
 import { ListRow, ListRows, ListTag } from "@/shared/ui";
@@ -14,46 +11,22 @@ import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
-import { AddWordsDialog } from "./add-words-dialog";
+import { nextText, matchesSource } from "../model/my-words-helpers";
+import { MyWordsDialogs } from "./my-words-dialogs";
+import { useWordActions } from "../model/use-word-actions";
 import { Chip, EmptyCard } from "./vocab-parts";
 import { MY_WORDS_PAGE } from "../model/vocab-query";
-import type { MyWord, MyWordsList, MyWordsPage, WordGroup, WordKind } from "../model/vocab-types";
+import type { MyWordsList, MyWordsPage, WordGroup, WordKind } from "../model/vocab-types";
 
 const SOURCES = ["library", "deck", "group", "reading", "listening", "writing", "speaking", "dictation", "manual"] as const;
 const KINDS: WordKind[] = ["word", "collocation", "phrasal"];
 
-export function withBold(text: string, word: string) {
-  const [before, after = ""] = text.split("{w}");
-  return (
-    <>
-      {before}
-      <b className="text-foreground">{word}</b>
-      {after}
-    </>
-  );
-}
-
-const DAY = 86_400_000;
-
-function nextText(w: MyWord, locale: Locale) {
-  if (w.missingMeaning) return t(locale, "vocab.next.cannot");
-  if (!w.nextDue) return t(locale, "vocab.next.new");
-  const days = Math.round((new Date(w.nextDue).getTime() - Date.now()) / DAY);
-  return days <= 0 ? t(locale, "vocab.next.today") : fill(t(locale, "vocab.next.days"), { n: days });
-}
-
-const matchesSource = (source: string | undefined, s: string) => !source || s === source || (source === "manual" && s === "import");
-
 export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWordsList; aiAvailable: boolean; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
-  const router = useRouter();
   const search = useSearchParams();
   const { go } = useListNav();
-  const [pending, setPending] = useState(false);
-  const [adding, setAdding] = useState(false);
-  const [editing, setEditing] = useState<{ word: MyWord; value: string } | null>(null);
-  const [deleting, setDeleting] = useState<MyWord | null>(null);
-  const [edited, setEdited] = useState<Record<string, string | null>>({});
+  const actions = useWordActions(locale);
+  const { edited, setEditing, setDeleting, setAdding } = actions;
   const source = initial.filters.source;
   const data = initial;
 
@@ -63,36 +36,6 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
     params.delete("page");
     return (await s3Action<MyWordsPage>("GET", `/ielts/vocab/words?${params}`)).words;
   });
-  const reload = () => router.refresh();
-
-  const saveMeaning = async () => {
-    if (!editing) return;
-    const value = editing.value.trim();
-    try {
-      await s3Action("PATCH", `/ielts/vocab/words/${editing.word.id}`, { meaning: value || null }, "/ielts/vocab");
-      setEdited((cur) => ({ ...cur, [editing.word.id]: value || editing.word.libraryMeaningVi }));
-      setEditing(null);
-      toast.success(tr("vocab.meaningSaved"));
-    } catch {
-      toast.error(tr("vocab.failed"));
-    }
-  };
-
-  const confirmDelete = async () => {
-    if (!deleting) return;
-    setPending(true);
-    try {
-      await s3Action("DELETE", `/ielts/vocab/words/${deleting.id}`, undefined, "/ielts/vocab");
-      toast(fill(tr("vocab.deleted"), { w: deleting.text }));
-      setDeleting(null);
-      reload();
-    } catch {
-      toast.error(tr("vocab.failed"));
-    } finally {
-      setPending(false);
-    }
-  };
-
   const groupTitle = (g: WordGroup) => g.sourceTitle ?? tr(`vocab.src.${g.source}`);
   const groups = data.groups.filter((g) => matchesSource(source, g.source));
 
@@ -104,56 +47,7 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
       </Button>
     </div>
   );
-  const dialogs = (
-    <>
-      <AddWordsDialog open={adding} onOpenChange={setAdding} locale={locale} aiAvailable={aiAvailable} onAdded={reload} />
-      <EditDialog
-        open={editing !== null}
-        onOpenChange={(o) => !o && setEditing(null)}
-        title={tr("vocab.editTitle")}
-        closeLabel={tr("vocab.close")}
-      >
-        {editing && (
-          <div className="flex flex-col gap-3">
-            <b className="text-2xl">{editing.word.text}</b>
-            {editing.word.contentRef && editing.word.libraryMeaningVi && (
-              <p className="text-xs text-muted-foreground">{fill(tr("vocab.libMeaning"), { m: editing.word.libraryMeaningVi })}</p>
-            )}
-            <input
-              className="h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-              value={editing.value}
-              maxLength={200}
-              onChange={(e) => setEditing({ ...editing, value: e.target.value })}
-              onKeyDown={(e) => e.key === "Enter" && saveMeaning()}
-              placeholder={tr("vocab.meaningVi")}
-              aria-label={tr("vocab.meaningVi")}
-              autoFocus
-            />
-            <DialogActions>
-              <Button variant="card" size="form" onClick={() => setEditing(null)}>
-                {tr("vocab.cancel")}
-              </Button>
-              <Button size="form" className="font-bold" onClick={saveMeaning}>
-                {tr("vocab.saveBtn")}
-              </Button>
-            </DialogActions>
-          </div>
-        )}
-      </EditDialog>
-      <ConfirmDialog
-        open={deleting !== null}
-        onOpenChange={(o) => !o && setDeleting(null)}
-        title={tr("vocab.deleteTitle")}
-        body={deleting ? withBold(tr("vocab.deleteBody"), deleting.text) : null}
-        closeLabel={tr("vocab.close")}
-        cancelLabel={tr("vocab.cancel")}
-        confirmLabel={tr("vocab.delete")}
-        danger
-        pending={pending}
-        onConfirm={confirmDelete}
-      />
-    </>
-  );
+  const dialogs = <MyWordsDialogs locale={locale} aiAvailable={aiAvailable} actions={actions} />;
 
   if (data.total === 0) {
     return (
