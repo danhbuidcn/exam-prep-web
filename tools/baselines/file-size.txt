@@ -9,7 +9,6 @@
 247	apps/web/src/shared/ui/dropdown-menu.tsx
 236	apps/web/scripts/e2e-vocab-groups.mjs
 234	apps/web/src/shared/ui/date-picker.tsx
-230	apps/web/src/_pages/grammar/overview/ui/lesson-cards.tsx
 230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
 226	apps/web/src/_pages/mock-test/skill-test/ui/skill-result-page.tsx
 222	apps/web/src/_pages/mock-test/error-log/ui/error-log-page.tsx

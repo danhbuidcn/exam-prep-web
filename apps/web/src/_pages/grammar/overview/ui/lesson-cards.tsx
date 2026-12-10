@@ -1,20 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { clearSaved, useSavedScope, useSavedState } from "@/shared/ui";
-import { Check, TriangleAlert } from "lucide-react";
-import { Burst, Sprout } from "@/shared/ui";
+import { clearSaved, useSavedScope, useSavedState, Burst, Sprout, TAKE_COLUMN } from "@/shared/ui";
 import type { Card } from "@exam-prep/core/src/modules/grammar/domain/grammar-cards";
-import { fill } from "@/shared/lib";
+import { fill, cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
-import { Inline } from "./lesson-markdown";
-import { btnGhost, btnPrimary, card, chip, chipTone } from "@/features/grammar";
-import { TAKE_COLUMN } from "@/shared/ui";
-
-const cardBox = cn(card, "flex flex-col gap-3 p-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2");
-const heading = "text-xl font-semibold leading-snug [overflow-wrap:anywhere] sm:text-2xl";
-const say = "text-[17px] leading-relaxed";
+import { btnGhost, btnPrimary, chip, chipTone } from "@/features/grammar";
+import { CheckCard, MistakeCard, TeachCard, cardBox, heading, say } from "./lesson-card-views";
 
 export function LessonCards({ cards, locale, children }: { cards: Card[]; locale: Locale; children?: React.ReactNode }) {
   const tr = (key: string, vars?: Record<string, string | number>) => {
@@ -71,102 +63,10 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
         </section>
       )}
 
-      {current?.kind === "teach" && (
-        <section key={at} className={cardBox}>
-          <h2 className={heading}>{current.title}</h2>
-          {current.say && (
-            <p className={say}>
-              <Inline text={current.say} />
-            </p>
-          )}
-          {current.example && <p className="rounded-xl bg-muted px-4 py-3 text-[17px] font-medium italic">{current.example}</p>}
-          {current.rows.length > 0 && (
-            <ul className="flex flex-col gap-2">
-              {current.rows.map((row, i) => (
-                <li key={i} className="flex flex-col gap-0.5 rounded-xl bg-muted px-4 py-2.5">
-                  <b className="font-semibold [overflow-wrap:anywhere]">
-                    <Inline text={row[row.length - 1]} />
-                  </b>
-                  <span className="text-sm text-muted-foreground">
-                    {row
-                      .slice(0, -1)
-                      .map((cell) => cell.replace(/\*\*/g, ""))
-                      .join(" · ")}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-
-      {current?.kind === "mistake" && (
-        <section key={at} className={cardBox}>
-          <span className={cn(chip, chipTone.warn)}>
-            <TriangleAlert className="size-3.5" aria-hidden />
-            {tr("dontMix")}
-          </span>
-          <h2 className={heading}>{current.title}</h2>
-          <p className={cn(say, "rounded-xl bg-destructive/10 px-4 py-2.5 [overflow-wrap:anywhere]")}>
-            <span aria-hidden>✗ </span>
-            <s>{current.wrong}</s>
-          </p>
-          <p className={cn(say, "rounded-xl bg-success/12 px-4 py-2.5 font-medium [overflow-wrap:anywhere]")}>
-            <span aria-hidden>✓ </span>
-            {current.right}
-          </p>
-          {current.why && <p className={say}>{current.why}</p>}
-        </section>
-      )}
-
+      {current?.kind === "teach" && <TeachCard key={at} current={current} />}
+      {current?.kind === "mistake" && <MistakeCard key={at} current={current} tr={tr} />}
       {current?.kind === "check" && (
-        <section key={at} className={cardBox}>
-          <span className={cn(chip, chipTone.new)}>{tr("pick")}</span>
-          <h2 className={heading}>{tr("pickRight")}</h2>
-          <div className="flex flex-col gap-2">
-            {current.options.map((option, i) => {
-              const chosen = picked[at];
-              const state =
-                chosen === undefined
-                  ? ""
-                  : i === current.answer
-                    ? "border-success bg-success/12"
-                    : i === chosen
-                      ? "border-destructive bg-destructive/10"
-                      : "";
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  disabled={chosen !== undefined}
-                  onClick={() => setPicked((p) => ({ ...p, [at]: i }))}
-                  className={cn(
-                    "flex min-h-[52px] items-center gap-3 rounded-2xl border bg-card px-4 py-2 text-left text-[17px] enabled:hover:bg-muted",
-                    state,
-                  )}
-                >
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
-                    {"AB"[i]}
-                  </span>
-                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{option}</span>
-                  {chosen !== undefined && i === current.answer && <Check className="size-5 shrink-0 text-success" aria-hidden />}
-                </button>
-              );
-            })}
-          </div>
-          <div role="status" aria-live="polite">
-            {picked[at] !== undefined && (
-              <p
-                className={cn(
-                  "rounded-xl px-4 py-3 text-[15px] leading-relaxed motion-safe:animate-in motion-safe:fade-in",
-                  picked[at] === current.answer ? "bg-success/12" : "bg-destructive/10",
-                )}
-              >
-                <b>{picked[at] === current.answer ? tr("right") : tr("wrong")}</b> {current.why}
-              </p>
-            )}
-          </div>
-        </section>
+        <CheckCard key={at} current={current} chosen={picked[at]} onPick={(i) => setPicked((p) => ({ ...p, [at]: i }))} tr={tr} />
       )}
 
       {current?.kind === "tip" && (
