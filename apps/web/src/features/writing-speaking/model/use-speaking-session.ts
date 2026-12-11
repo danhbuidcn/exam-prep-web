@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { withRoadNode } from "@/entities/learning-road";
-import { s4Action, s4Upload } from "@/shared/api";
+import { writingSpeakingApiAction, writingSpeakingUpload } from "@/shared/api";
 import { fill, useRecorder, type Recording } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { SpeakingTaking } from "./writing-speaking-types";
@@ -78,7 +78,7 @@ export function useSpeakingSession({
     finished.current = true;
     setFinishing(true);
     try {
-      const res = await s4Action<{ xp: number }>("POST", `/ielts/speaking/attempts/${attemptId}/finish`);
+      const res = await writingSpeakingApiAction<{ xp: number }>("POST", `/ielts/speaking/attempts/${attemptId}/finish`);
       if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
       router.push(withRoadNode(`/ielts/feedback/speaking/${attemptId}`, roadNode));
     } catch {
@@ -112,7 +112,7 @@ export function useSpeakingSession({
       form.append("silent", r.silent ? "true" : "false");
       if (!r.silent) form.append("audio", new File([r.blob], `${q.index}.webm`, { type: r.mimeType }));
       try {
-        await s4Upload(`/ielts/speaking/attempts/${attemptId}/answers`, form);
+        await writingSpeakingUpload(`/ielts/speaking/attempts/${attemptId}/answers`, form);
         markDone(q.index);
       } catch {
         setPhase("uploadErr");
@@ -134,7 +134,7 @@ export function useSpeakingSession({
 
   const skip = async () => {
     try {
-      await s4Action("POST", `/ielts/speaking/attempts/${attemptId}/skip`, { index: q.index });
+      await writingSpeakingApiAction("POST", `/ielts/speaking/attempts/${attemptId}/skip`, { index: q.index });
     } catch {
       return toast.error(tr("s4.submitFailed"));
     }

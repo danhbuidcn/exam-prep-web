@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill, cn } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { LibraryItem, WordKind } from "../model/vocab-types";
@@ -31,11 +31,11 @@ export function SaveButton({
     setPending(true);
     try {
       if (savedId) {
-        await s3Action("DELETE", `/ielts/vocab/words/${savedId}`);
+        await learningApiAction("DELETE", `/ielts/vocab/words/${savedId}`);
         setSavedId(null);
         toast(tr("vocab.unsaved"));
       } else {
-        const { id } = await s3Action<{ id: string }>("POST", "/ielts/vocab/words", { kind, contentRef, source });
+        const { id } = await learningApiAction<{ id: string }>("POST", "/ielts/vocab/words", { kind, contentRef, source });
         setSavedId(id);
         toast.success(tr("vocab.saved"));
       }

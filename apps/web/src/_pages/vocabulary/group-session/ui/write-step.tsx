@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { useSavedState } from "@/shared/ui";
 import { Button } from "@/shared/ui";
 import { fill } from "@/shared/lib";
@@ -20,7 +20,7 @@ export function WriteStep({ id, group, locale, onNext }: { id: string; group: Gr
     setPending(true);
     try {
       setResult(
-        await s3Action<GroupSentenceResult>("POST", `/ielts/vocab/groups/${group.slug}/sentence`, {
+        await learningApiAction<GroupSentenceResult>("POST", `/ielts/vocab/groups/${group.slug}/sentence`, {
           sentence: sentence.trim().slice(0, 300),
         }),
       );

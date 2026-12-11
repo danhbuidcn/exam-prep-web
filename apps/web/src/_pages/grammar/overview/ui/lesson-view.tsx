@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { buildGrammarCards } from "@exam-prep/core/src/modules/grammar/domain/grammar-cards";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { SavedScope, lessonScope } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -38,7 +38,7 @@ export function LessonView({
 
   const change = (v: Lang) => {
     setLang(v);
-    void s3Action("PUT", "/ielts/grammar/lang", { lang: v }).catch(() => undefined);
+    void learningApiAction("PUT", "/ielts/grammar/lang", { lang: v }).catch(() => undefined);
   };
 
   return (

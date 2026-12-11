@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ExamPlan } from "@exam-prep/core";
-import { s4Action, s4Upload } from "@/shared/api";
+import { writingSpeakingApiAction, writingSpeakingUpload } from "@/shared/api";
 import { useRecorder, type Recording } from "@/shared/lib";
 import type { ExamPhase, GradedAnswer, Outcome, Summary } from "./exam-types";
 
@@ -44,7 +44,7 @@ export function useExamRoom(plan: ExamPlan, exitHref: string) {
   const finish = useCallback(async () => {
     if (!graded.length) return router.push(exitHref);
     try {
-      setSummary(await s4Action<Summary>("POST", "/ielts/speaking/exam/finish", { answers: graded }));
+      setSummary(await writingSpeakingApiAction<Summary>("POST", "/ielts/speaking/exam/finish", { answers: graded }));
     } catch {
       setLoadFail(true);
     }
@@ -67,11 +67,11 @@ export function useExamRoom(plan: ExamPlan, exitHref: string) {
         const form = new FormData();
         form.append("durationMs", String(a.rec.durationMs));
         form.append("audio", new File([a.rec.blob], "answer.webm", { type: a.rec.mimeType }));
-        const stt = await s4Upload<{ status: string; text?: string }>("/ielts/speaking/transcribe", form);
+        const stt = await writingSpeakingUpload<{ status: string; text?: string }>("/ielts/speaking/transcribe", form);
         if (stt.status !== "done") return setPhase("failed");
         a.transcript = stt.text ?? "";
       }
-      const out = await s4Action<Outcome>("POST", "/ielts/speaking/exam/answer", {
+      const out = await writingSpeakingApiAction<Outcome>("POST", "/ielts/speaking/exam/answer", {
         part: q.part,
         question: q.text,
         transcript: a.transcript,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { RoadFinish } from "@/entities/learning-road";
 import { clearSaved, useSavedScope } from "@/shared/ui";
 import { Button } from "@/shared/ui";
@@ -33,7 +33,7 @@ export function DoneStep({
 
   const save = useCallback(() => {
     setState("saving");
-    s3Action<GroupDone>("POST", `/ielts/vocab/groups/${group.slug}/complete`, { firstTryCorrect, questions }, "/ielts/vocab")
+    learningApiAction<GroupDone>("POST", `/ielts/vocab/groups/${group.slug}/complete`, { firstTryCorrect, questions }, "/ielts/vocab")
       .then((r) => {
         setDone(r);
         setState("done");

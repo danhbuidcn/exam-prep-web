@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -80,7 +80,7 @@ export function SaveChip({ text, sourceTitle, locale }: { text: string; sourceTi
       onClick={() =>
         start(async () => {
           try {
-            await s3Action("POST", "/ielts/vocab/words", {
+            await learningApiAction("POST", "/ielts/vocab/words", {
               kind: text.includes(" ") ? "collocation" : "word",
               text,
               source: "feedback",

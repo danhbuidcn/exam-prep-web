@@ -20,8 +20,8 @@ import {
 } from "lucide-react";
 import type { ShadowLessonDetail } from "@exam-prep/core";
 import { autoStopSeconds, shadowLabel, type ShadowScore } from "@exam-prep/core/src/modules/shadowing/domain/score";
-import { s3Action } from "@/shared/api";
-import { s4Upload } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
+import { writingSpeakingUpload } from "@/shared/api";
 import { scoreShadowAction } from "@/shared/api";
 import { TakeHeader } from "@/shared/ui";
 import { Button } from "@/shared/ui";
@@ -212,7 +212,10 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
       const form = new FormData();
       form.set("audio", take.blob, "shadow.webm");
       form.set("durationMs", String(Math.round(take.durationMs)));
-      const heard = await s4Upload<{ status: "done"; text: string } | { status: "unavailable" }>("/ielts/speaking/transcribe", form);
+      const heard = await writingSpeakingUpload<{ status: "done"; text: string } | { status: "unavailable" }>(
+        "/ielts/speaking/transcribe",
+        form,
+      );
       if (heard.status !== "done") return setNote("noSpeech");
       if (!heard.text.trim()) return setNote("silent");
       const result = await scoreShadowAction<Result>(lesson.id, at, heard.text);
@@ -614,7 +617,7 @@ function WordDialog({
     let live = true;
     setEntry(undefined);
     setSaved(false);
-    s3Action<{ library: LibraryWord[] }>("GET", `/ielts/vocab/lookup?text=${encodeURIComponent(word)}`)
+    learningApiAction<{ library: LibraryWord[] }>("GET", `/ielts/vocab/lookup?text=${encodeURIComponent(word)}`)
       .then((r) => live && setEntry(r.library[0] ?? null))
       .catch(() => live && setEntry(null));
     return () => {
@@ -632,7 +635,7 @@ function WordDialog({
   const save = async () => {
     if (!entry) return;
     try {
-      await s3Action("POST", "/ielts/vocab/words", {
+      await learningApiAction("POST", "/ielts/vocab/words", {
         kind: "word",
         contentRef: entry.id,
         source: "shadowing",

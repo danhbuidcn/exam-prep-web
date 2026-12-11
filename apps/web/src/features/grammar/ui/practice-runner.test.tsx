@@ -1,10 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const s3Action = vi.fn();
+const learningApiAction = vi.fn();
 vi.mock("@/shared/api", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  ...{ s3Action: (...a: unknown[]) => s3Action(...a) },
+  ...{ learningApiAction: (...a: unknown[]) => learningApiAction(...a) },
 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
@@ -46,8 +46,8 @@ const run = () =>
 
 describe("PracticeRunner retry", () => {
   beforeEach(() => {
-    s3Action.mockReset();
-    s3Action.mockResolvedValue(wrong);
+    learningApiAction.mockReset();
+    learningApiAction.mockResolvedValue(wrong);
   });
 
   it("hides the answer after a wrong first try, and a right retry says so without asking the server again", async () => {
@@ -61,7 +61,7 @@ describe("PracticeRunner retry", () => {
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Goes" } });
     fireEvent.click(screen.getByRole("button", { name: /Kiểm tra/ }));
     await waitFor(() => expect(screen.getByText(/Đúng ở lần làm lại/)).toBeTruthy());
-    expect(s3Action).toHaveBeenCalledOnce();
+    expect(learningApiAction).toHaveBeenCalledOnce();
   });
 
   it("shows the answer after a second wrong try, or right away with See the answer", async () => {

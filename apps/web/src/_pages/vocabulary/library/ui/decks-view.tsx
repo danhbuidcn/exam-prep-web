@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 import { ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/shared/ui";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { Chip, FilterChips, ProgressBar3 } from "@/features/vocabulary";
@@ -27,7 +27,7 @@ function useDeckStudy(locale: Locale) {
   const start = async (deckId: string) => {
     setFetching(deckId);
     try {
-      const { userWordIds } = await s3Action<{ userWordIds: string[] }>("POST", `/ielts/vocab/decks/${deckId}/study-ten`);
+      const { userWordIds } = await learningApiAction<{ userWordIds: string[] }>("POST", `/ielts/vocab/decks/${deckId}/study-ten`);
       if (!userWordIds.length) {
         toast(t(locale, "vocab.noneLeft"));
         return;

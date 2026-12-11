@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { MyWord } from "./vocab-types";
@@ -22,7 +22,7 @@ export function useWordActions(locale: Locale) {
     if (!editing) return;
     const value = editing.value.trim();
     try {
-      await s3Action("PATCH", `/ielts/vocab/words/${editing.word.id}`, { meaning: value || null }, "/ielts/vocab");
+      await learningApiAction("PATCH", `/ielts/vocab/words/${editing.word.id}`, { meaning: value || null }, "/ielts/vocab");
       setEdited((cur) => ({ ...cur, [editing.word.id]: value || editing.word.libraryMeaningVi }));
       setEditing(null);
       toast.success(tr("vocab.meaningSaved"));
@@ -35,7 +35,7 @@ export function useWordActions(locale: Locale) {
     if (!deleting) return;
     setPending(true);
     try {
-      await s3Action("DELETE", `/ielts/vocab/words/${deleting.id}`, undefined, "/ielts/vocab");
+      await learningApiAction("DELETE", `/ielts/vocab/words/${deleting.id}`, undefined, "/ielts/vocab");
       toast(fill(tr("vocab.deleted"), { w: deleting.text }));
       setDeleting(null);
       reload();

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import type { SessionStep, SrsSettings } from "@/features/vocabulary";
 import { t, type Locale } from "@exam-prep/i18n";
 import { advanceQueue, typedOk, type Rating, type ReviewFeedback } from "./review-queue";
@@ -42,7 +42,7 @@ export function useReviewSession(session: ReviewSessionData, locale: Locale) {
 
   useEffect(() => {
     if (!finished) return;
-    s3Action<{ xp: number }>("POST", `/ielts/vocab/sessions/${sessionId}/finish`, undefined, "/ielts/vocab")
+    learningApiAction<{ xp: number }>("POST", `/ielts/vocab/sessions/${sessionId}/finish`, undefined, "/ielts/vocab")
       .then((r) => setXp(r.xp))
       .catch(() => setXp(0));
   }, [finished, sessionId]);
@@ -55,7 +55,7 @@ export function useReviewSession(session: ReviewSessionData, locale: Locale) {
       setPending(true);
       let nextDays: number | undefined;
       try {
-        const res = await s3Action<{ nextDays: number }>("POST", "/ielts/vocab/answers", {
+        const res = await learningApiAction<{ nextDays: number }>("POST", "/ielts/vocab/answers", {
           userWordId: step.userWordId,
           direction: step.direction,
           rating,
@@ -117,7 +117,7 @@ export function useReviewSession(session: ReviewSessionData, locale: Locale) {
     setPending(true);
     let res: { status: string; rating?: Rating; noteVi?: string } = { status: "error" };
     try {
-      res = await s3Action("POST", "/ielts/vocab/sentence", { word: step.word.text, sentence: sentence.trim().slice(0, 300) });
+      res = await learningApiAction("POST", "/ielts/vocab/sentence", { word: step.word.text, sentence: sentence.trim().slice(0, 300) });
     } catch {}
     setPending(false);
     if (res.status === "done" && res.rating) return answer(res.rating, { correct: res.rating !== "again", msg: res.noteVi });
@@ -137,7 +137,7 @@ export function useReviewSession(session: ReviewSessionData, locale: Locale) {
     setQueue(queue.length ? [queue[0], ...keep] : keep);
     setMode(nextMode);
     const exercises = session.settings.exercises.filter((e) => nextMode !== "recognition" || e === "flip" || e === "choice");
-    s3Action(
+    learningApiAction(
       "PUT",
       "/ielts/vocab/settings",
       { mode: nextMode, batch: session.settings.batch, exercises: exercises.length ? exercises : ["flip", "choice"] },

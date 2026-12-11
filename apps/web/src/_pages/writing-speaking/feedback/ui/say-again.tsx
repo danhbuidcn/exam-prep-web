@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Mic, Square } from "lucide-react";
 import { toast } from "sonner";
-import { s4Upload } from "@/shared/api";
+import { writingSpeakingUpload } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -23,7 +23,7 @@ export function SayAgain({ onText, locale }: { onText: (text: string) => void; l
       const form = new FormData();
       form.append("audio", new File([r.blob], "say.webm", { type: r.mimeType }));
       form.append("durationMs", String(Math.min(45_000, r.durationMs)));
-      const res = await s4Upload<{ status: string; text?: string }>("/ielts/speaking/transcribe", form);
+      const res = await writingSpeakingUpload<{ status: string; text?: string }>("/ielts/speaking/transcribe", form);
       if (res.status === "done" && res.text) onText(res.text);
       else toast.error(tr("s4.noSpeech"));
     } catch {

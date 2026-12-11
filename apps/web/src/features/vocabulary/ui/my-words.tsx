@@ -6,7 +6,7 @@ import { Button } from "@/shared/ui";
 import { ListFrame, useListNav, type ListFilterDef } from "@/shared/ui";
 import { LoadMoreFooter, useLoadMore } from "@/shared/ui";
 import { ListRow, ListRows, ListTag } from "@/shared/ui";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -34,7 +34,7 @@ export function MyWordsView({ initial, aiAvailable, locale }: { initial: MyWords
     const params = new URLSearchParams(search.toString());
     params.set("offset", String(offset));
     params.delete("page");
-    return (await s3Action<MyWordsPage>("GET", `/ielts/vocab/words?${params}`)).words;
+    return (await learningApiAction<MyWordsPage>("GET", `/ielts/vocab/words?${params}`)).words;
   });
   const groupTitle = (g: WordGroup) => g.sourceTitle ?? tr(`vocab.src.${g.source}`);
   const groups = data.groups.filter((g) => matchesSource(source, g.source));

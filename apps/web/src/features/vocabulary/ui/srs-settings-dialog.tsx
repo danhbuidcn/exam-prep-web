@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { EditDialog } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import type { SrsSettings, SrsSettingsWithAi } from "../model/vocab-types";
@@ -29,7 +29,7 @@ export function SrsSettingsDialog({
   useEffect(() => {
     if (!open) return;
     let alive = true;
-    s3Action<SrsSettingsWithAi>("GET", "/ielts/vocab/settings")
+    learningApiAction<SrsSettingsWithAi>("GET", "/ielts/vocab/settings")
       .then((s) => alive && (setSettings(s), setError(false)))
       .catch(() => alive && toast.error(tr("vocab.failed")));
     return () => {
@@ -48,7 +48,7 @@ export function SrsSettingsDialog({
     }
     setError(false);
     try {
-      await s3Action("PUT", "/ielts/vocab/settings", { mode: next.mode, batch: next.batch, exercises }, "/ielts/vocab");
+      await learningApiAction("PUT", "/ielts/vocab/settings", { mode: next.mode, batch: next.batch, exercises }, "/ielts/vocab");
     } catch {
       toast.error(tr("vocab.failed"));
     }

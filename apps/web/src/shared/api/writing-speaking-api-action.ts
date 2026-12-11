@@ -6,7 +6,7 @@ import { callApi, callApiForm } from "@/shared/server";
 const ALLOWED = /^\/ielts\/(writing|speaking|impromptu|feedback|ws)(\/|\?|$)/;
 const safe = (path: string) => ALLOWED.test(path) && !/\.\.|\/\/|\\|%2e|%2f|%5c|#/i.test(path);
 
-export async function s4Action<T = unknown>(
+export async function writingSpeakingApiAction<T = unknown>(
   method: "GET" | "POST" | "PUT" | "DELETE",
   path: string,
   body?: unknown,
@@ -18,7 +18,7 @@ export async function s4Action<T = unknown>(
   return result;
 }
 
-export async function s4Upload<T = unknown>(path: string, form: FormData): Promise<T> {
+export async function writingSpeakingUpload<T = unknown>(path: string, form: FormData): Promise<T> {
   if (!safe(path) || !/^\/ielts\/speaking\/(attempts\/[0-9a-f-]{36}\/answers|transcribe)$/.test(path)) throw new Error("Path not allowed");
   return callApiForm<T>(path, form);
 }

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { useRouter } from "next/navigation";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { Button } from "@/shared/ui";
 import { Picker } from "@/shared/ui";
 import { ArrowLeft } from "lucide-react";
@@ -102,10 +102,11 @@ export function DictationRunner({
     }, 30);
 
   const savePosition = useCallback(async () => {
-    if (attemptId.current) await s3Action("PUT", `/ielts/dictation/attempts/${attemptId.current}`, { index }).catch(() => undefined);
+    if (attemptId.current)
+      await learningApiAction("PUT", `/ielts/dictation/attempts/${attemptId.current}`, { index }).catch(() => undefined);
   }, [index]);
   const ensureAttempt = async () => {
-    attemptId.current ??= (await s3Action<{ id: string }>("POST", `/ielts/dictation/${lesson.id}/attempts`, { mode })).id;
+    attemptId.current ??= (await learningApiAction<{ id: string }>("POST", `/ielts/dictation/${lesson.id}/attempts`, { mode })).id;
     return attemptId.current;
   };
 
@@ -162,7 +163,7 @@ export function DictationRunner({
     if (graded || pending) return;
     run(async () => {
       try {
-        const res = await s3Action<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, {
+        const res = await learningApiAction<CheckResult>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/check`, {
           index,
           answers: positions.map((_, k) => values[k]?.trim() ?? ""),
         });
@@ -204,7 +205,7 @@ export function DictationRunner({
     if (isLast) {
       run(async () => {
         try {
-          setSummary(await s3Action<Summary>("GET", `/ielts/dictation/attempts/${attemptId.current}/summary`));
+          setSummary(await learningApiAction<Summary>("GET", `/ielts/dictation/attempts/${attemptId.current}/summary`));
         } catch {
           toast.error(tr("dictation.failed"));
         }
@@ -232,7 +233,7 @@ export function DictationRunner({
     const box = k;
     run(async () => {
       try {
-        const { letter } = await s3Action<{ letter: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/hint`, {
+        const { letter } = await learningApiAction<{ letter: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/hint`, {
           index,
           box,
         });
@@ -252,7 +253,9 @@ export function DictationRunner({
     if (revealed !== null) return setRevealed(null);
     run(async () => {
       try {
-        const { text } = await s3Action<{ text: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/reveal`, { index });
+        const { text } = await learningApiAction<{ text: string }>("POST", `/ielts/dictation/attempts/${await ensureAttempt()}/reveal`, {
+          index,
+        });
         setRevealed(text);
       } catch {
         toast.error(tr("dictation.failed"));
@@ -278,7 +281,7 @@ export function DictationRunner({
       if (!summary) return;
       const results = await Promise.allSettled(
         summary.wrongWords.map((text) =>
-          s3Action("POST", "/ielts/vocab/words", { kind: "word", text, source: "dictation", sourceTitle: title }),
+          learningApiAction("POST", "/ielts/vocab/words", { kind: "word", text, source: "dictation", sourceTitle: title }),
         ),
       );
       if (results.some((r) => r.status === "fulfilled")) {

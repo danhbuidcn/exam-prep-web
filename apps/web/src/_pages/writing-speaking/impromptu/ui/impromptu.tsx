@@ -6,7 +6,7 @@ import { Shuffle, Zap } from "lucide-react";
 import { ImpromptuTabs } from "./impromptu-tabs";
 import { RecentImpromptu } from "./recent-impromptu";
 import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { Segmented } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -59,7 +59,7 @@ export function ImpromptuHome({
     if (settings.sound) beep();
     try {
       const [res] = await Promise.all([
-        s4Action<SpinResult>("GET", `/ielts/impromptu/spin?part=${part}${cat !== "random" ? `&category=${cat}` : ""}`),
+        writingSpeakingApiAction<SpinResult>("GET", `/ielts/impromptu/spin?part=${part}${cat !== "random" ? `&category=${cat}` : ""}`),
         new Promise((r) => setTimeout(r, 900)),
       ]);
       setTopic(res);
@@ -73,7 +73,9 @@ export function ImpromptuHome({
     if (!topic) return;
     setStarting(true);
     try {
-      const { attemptId } = await s4Action<{ attemptId: string }>("POST", "/ielts/impromptu/attempts", { promptId: topic.id });
+      const { attemptId } = await writingSpeakingApiAction<{ attemptId: string }>("POST", "/ielts/impromptu/attempts", {
+        promptId: topic.id,
+      });
       router.push(`/ielts/impromptu/run/${attemptId}`);
     } catch {
       setStarting(false);

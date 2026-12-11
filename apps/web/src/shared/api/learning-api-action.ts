@@ -5,7 +5,7 @@ import { callApi } from "@/shared/server";
 
 const ALLOWED = /^\/ielts\/(vocab|grammar|dictation)(\/|\?|$)/;
 
-export async function s3Action<T = unknown>(
+export async function learningApiAction<T = unknown>(
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body?: unknown,

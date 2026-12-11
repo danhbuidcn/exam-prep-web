@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { Collocation, LibraryWord, PreviewRow } from "./vocab-types";
@@ -73,11 +73,14 @@ export function useAddWords({
     const text = word.trim();
     if (!text) return toast(tr("vocab.add.enterWord"));
     void run(async () => {
-      const { library } = await s3Action<{ library: LibraryWord[] }>("GET", `/ielts/vocab/lookup?text=${encodeURIComponent(text)}`);
+      const { library } = await learningApiAction<{ library: LibraryWord[] }>(
+        "GET",
+        `/ielts/vocab/lookup?text=${encodeURIComponent(text)}`,
+      );
       setPicked([]);
       if (library[0]) {
         const lemma = library[0].lemma.toLowerCase();
-        const { items } = await s3Action<{ items: Collocation[] }>("GET", "/ielts/vocab/collocations");
+        const { items } = await learningApiAction<{ items: Collocation[] }>("GET", "/ielts/vocab/collocations");
         const re = new RegExp(`\\b${lemma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
         setFound({ word: library[0], collocations: items.filter((c) => re.test(c.phrase)).slice(0, 4) });
         setMissing(false);
@@ -90,7 +93,7 @@ export function useAddWords({
 
   const askAi = () =>
     run(async () => {
-      const res = await s3Action<{ status: string; result?: { meaningVi: string } }>("POST", "/ielts/vocab/lookup-ai", {
+      const res = await learningApiAction<{ status: string; result?: { meaningVi: string } }>("POST", "/ielts/vocab/lookup-ai", {
         text: word.trim(),
       });
       if (res.status === "done" && res.result?.meaningVi) {
@@ -103,16 +106,17 @@ export function useAddWords({
     run(async () => {
       const text = word.trim();
       if (found) {
-        await s3Action("POST", "/ielts/vocab/words", {
+        await learningApiAction("POST", "/ielts/vocab/words", {
           kind: "word",
           contentRef: found.word.id,
           source: "manual",
           context: context.trim() || null,
         });
-        for (const id of picked) await s3Action("POST", "/ielts/vocab/words", { kind: "collocation", contentRef: id, source: "manual" });
+        for (const id of picked)
+          await learningApiAction("POST", "/ielts/vocab/words", { kind: "collocation", contentRef: id, source: "manual" });
         toast.success(tr("vocab.saved"));
       } else {
-        await s3Action("POST", "/ielts/vocab/words", {
+        await learningApiAction("POST", "/ielts/vocab/words", {
           kind: /\s/.test(text) ? "collocation" : "word",
           text,
           meaning: meaning.trim() || null,
@@ -132,7 +136,7 @@ export function useAddWords({
     if (countRows(raw) > MAX_ROWS) return setError(tr("vocab.add.tooMany"));
     setError("");
     void run(async () => {
-      const { rows } = await s3Action<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", { raw, format });
+      const { rows } = await learningApiAction<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", { raw, format });
       setPreview(rows);
     });
   };
@@ -149,14 +153,17 @@ export function useAddWords({
     }
     setFileRaw({ name: file.name, raw: text });
     void run(async () => {
-      const { rows } = await s3Action<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", { raw: text, format: "file" });
+      const { rows } = await learningApiAction<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", {
+        raw: text,
+        format: "file",
+      });
       setPreview(rows);
     });
   };
 
   const saveList = () =>
     run(async () => {
-      const { added } = await s3Action<{ added: number }>("POST", "/ielts/vocab/import", { raw, format });
+      const { added } = await learningApiAction<{ added: number }>("POST", "/ielts/vocab/import", { raw, format });
       toast.success(fill(tr("vocab.add.savedN"), { n: added }));
       onAdded();
       close();

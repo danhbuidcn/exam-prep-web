@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -49,7 +49,7 @@ export function SentenceCardView({
   const check = () =>
     start(async () => {
       try {
-        const res = await s4Action<CheckResult>("POST", `${base}/check`, { text, mode });
+        const res = await writingSpeakingApiAction<CheckResult>("POST", `${base}/check`, { text, mode });
         if (res.status === "done") {
           setResult(res);
           if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
@@ -61,7 +61,7 @@ export function SentenceCardView({
   const reveal = () =>
     start(async () => {
       try {
-        await s4Action("POST", `${base}/reveal`);
+        await writingSpeakingApiAction("POST", `${base}/reveal`);
         setRevealed(true);
       } catch {
         toast.error(tr("s4.checkFailed"));

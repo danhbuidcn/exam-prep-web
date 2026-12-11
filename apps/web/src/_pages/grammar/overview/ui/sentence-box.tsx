@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -23,7 +23,7 @@ export function SentenceBox({ locale, lessonId, name }: { locale: Locale; lesson
     if (!text.trim() || busy) return;
     setBusy(true);
     try {
-      setResult(await s3Action<Result>("POST", "/ielts/grammar/sentence", { lessonId, sentence: text.trim().slice(0, 400) }));
+      setResult(await learningApiAction<Result>("POST", "/ielts/grammar/sentence", { lessonId, sentence: text.trim().slice(0, 400) }));
     } catch {
       setResult({ status: "failed" });
     } finally {

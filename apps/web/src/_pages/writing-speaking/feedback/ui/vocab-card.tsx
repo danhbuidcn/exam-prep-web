@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -21,7 +21,7 @@ export function VocabCardView({ c, canCheck, readOnly, locale }: { c: VocabCard;
   const check = () =>
     start(async () => {
       try {
-        const res = await s4Action<{ status: string; usesWord?: boolean; grammarOk?: boolean; noteVi?: string }>(
+        const res = await writingSpeakingApiAction<{ status: string; usesWord?: boolean; grammarOk?: boolean; noteVi?: string }>(
           "POST",
           `/ielts/feedback/${c.feedbackId}/cards/${c.key}/check`,
           { text, mode: "typed" },

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import { toast } from "sonner";
 import type { Phrase } from "@exam-prep/core/src/modules/sample/domain/types";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { Button } from "@/shared/ui";
 import { t, type Locale } from "@exam-prep/i18n";
 
@@ -31,7 +31,7 @@ export function PhraseList({
     const p = phrases[i];
     setSaving(i);
     try {
-      await s3Action("POST", "/ielts/vocab/words", {
+      await learningApiAction("POST", "/ielts/vocab/words", {
         kind: "collocation",
         text: p.en,
         meaning: p.meaning,

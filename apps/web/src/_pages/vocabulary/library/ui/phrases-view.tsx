@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/shared/ui";
 import { DialogActions, EditDialog } from "@/shared/ui";
 import { Segmented } from "@/shared/ui";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { Chip } from "@/features/vocabulary";
@@ -34,7 +34,7 @@ export function IdeasView({ ideas, mine: initialMine, locale }: { ideas: Idea[];
     setPending(true);
     try {
       const body = { text: text.trim().slice(0, 600), topic: idea?.topic ?? null, ideaRef: idea?.id ?? null };
-      const { id } = await s3Action<{ id: string }>("POST", "/ielts/vocab/ideas", body);
+      const { id } = await learningApiAction<{ id: string }>("POST", "/ielts/vocab/ideas", body);
       setMine((cur) => [{ id, idea_ref: body.ideaRef, topic: body.topic, text: body.text, created_at: new Date().toISOString() }, ...cur]);
       toast.success(tr("vocab.idea.saved"));
       return true;
@@ -48,7 +48,7 @@ export function IdeasView({ ideas, mine: initialMine, locale }: { ideas: Idea[];
 
   const remove = async (id: string) => {
     try {
-      await s3Action("DELETE", `/ielts/vocab/ideas/${id}`);
+      await learningApiAction("DELETE", `/ielts/vocab/ideas/${id}`);
       setMine((cur) => cur.filter((x) => x.id !== id));
       toast(tr("vocab.idea.deleted"));
     } catch {

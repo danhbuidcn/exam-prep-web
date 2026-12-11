@@ -1,6 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { withRoadNode } from "@/entities/learning-road";
 import type { CheckState } from "@/features/grammar";
 
@@ -32,7 +32,7 @@ export function useCheckRun({ initial, clearRestart, roadNode }: Args) {
     setBusy(true);
     setError(false);
     try {
-      setState(await s3Action<CheckState>("POST", `/ielts/grammar/check/${state.id}/answers`, { exerciseRef: q.id, choice }));
+      setState(await learningApiAction<CheckState>("POST", `/ielts/grammar/check/${state.id}/answers`, { exerciseRef: q.id, choice }));
       setChoice(undefined);
     } catch {
       setError(true);
@@ -45,7 +45,7 @@ export function useCheckRun({ initial, clearRestart, roadNode }: Args) {
     setBusy(true);
     setError(false);
     try {
-      const next = await s3Action<CheckState>("POST", `/ielts/grammar/check/${state.id}/continue`, { goOn });
+      const next = await learningApiAction<CheckState>("POST", `/ielts/grammar/check/${state.id}/continue`, { goOn });
       if (goOn && !next.finished) {
         setState(next);
         setBusy(false);

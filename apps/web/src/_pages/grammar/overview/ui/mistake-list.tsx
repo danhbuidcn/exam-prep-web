@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ListResult } from "@exam-prep/shared";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { LoadMoreFooter, useLoadMore } from "@/shared/ui";
 import { fill } from "@/shared/lib";
@@ -26,7 +26,7 @@ export function MistakeList({ page, locale }: { page: MistakePage; locale: Local
   const more = useLoadMore(page.items, async (offset) => {
     const params = new URLSearchParams(search.toString());
     params.set("offset", String(offset));
-    return (await s3Action<MistakePage>("GET", `/ielts/grammar/mistake-list?${params}`)).items;
+    return (await learningApiAction<MistakePage>("GET", `/ielts/grammar/mistake-list?${params}`)).items;
   });
   const items = more.items;
   const groups: { lessonId: string; first: Mistake; list: Mistake[] }[] = [];

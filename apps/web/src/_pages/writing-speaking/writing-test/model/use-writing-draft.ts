@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { countWords } from "@exam-prep/core/src/modules/writing-speaking/domain/text";
 import { withRoadNode } from "@/entities/learning-road";
 import type { WritingTaking } from "@/features/writing-speaking";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 
@@ -77,7 +77,7 @@ export function useWritingDraft(data: WritingTaking, locale: Locale, roadNode: s
       let at = "";
       for (const k of tasks) {
         const sent = textsRef.current[k] ?? "";
-        const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, {
+        const res = await writingSpeakingApiAction<{ savedAt: string }>("PUT", `/ielts/writing/attempts/${attemptId}/draft`, {
           task: k,
           text: sent,
           elapsedSeconds: elapsedRef.current,
@@ -102,7 +102,7 @@ export function useWritingDraft(data: WritingTaking, locale: Locale, roadNode: s
     submittedRef.current = true;
     setSubmitting(true);
     try {
-      const res = await s4Action<{ xp: number }>("POST", `/ielts/writing/attempts/${attemptId}/submit`, {
+      const res = await writingSpeakingApiAction<{ xp: number }>("POST", `/ielts/writing/attempts/${attemptId}/submit`, {
         texts: Object.fromEntries(Object.entries(textsRef.current).map(([k, v]) => [k, v])),
         elapsedSeconds: elapsedRef.current,
       });

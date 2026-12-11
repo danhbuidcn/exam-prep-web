@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -37,7 +37,7 @@ export function PracticeBox({
   const reset = async () => {
     setBusy(true);
     try {
-      await s3Action("DELETE", `/ielts/grammar/progress/${lessonId}`);
+      await learningApiAction("DELETE", `/ielts/grammar/progress/${lessonId}`);
       router.push(practice);
     } catch {
       setBusy(false);

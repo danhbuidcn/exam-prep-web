@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import type { ShortWritingView } from "@exam-prep/core";
 import { ROAD_HREF } from "@/entities/learning-road";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { t, type Locale } from "@exam-prep/i18n";
 import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import { canSubmitShort } from "@exam-prep/core/src/modules/writing-speaking/domain/short-text";
@@ -37,7 +37,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
     const sent = textRef.current;
     setSave((s) => ({ ...s, state: "saving" }));
     try {
-      const res = await s4Action<{ savedAt: string }>("PUT", `/ielts/writing/short/${data.id}/draft`, { text: sent });
+      const res = await writingSpeakingApiAction<{ savedAt: string }>("PUT", `/ielts/writing/short/${data.id}/draft`, { text: sent });
       if (textRef.current === sent) dirty.current = false;
       setSave({ state: "saved", at: res.savedAt });
     } catch {
@@ -62,7 +62,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
   useEffect(() => {
     if (data.state !== "grading") return;
     const id = setInterval(() => {
-      s4Action<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/refresh`)
+      writingSpeakingApiAction<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/refresh`)
         .then(setData)
         .catch(() => undefined);
     }, POLL_MS);
@@ -81,7 +81,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
     setBusy(true);
     if (timer.current) clearTimeout(timer.current);
     try {
-      const next = await s4Action<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/submit`, { text });
+      const next = await writingSpeakingApiAction<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/submit`, { text });
       dirty.current = false;
       setData(next);
       window.scrollTo({ top: 0 });
@@ -95,7 +95,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
   const redo = async () => {
     setBusy(true);
     try {
-      const next = await s4Action<ShortWritingView>("POST", "/ielts/writing/short", { unit: data.unit, fresh: true });
+      const next = await writingSpeakingApiAction<ShortWritingView>("POST", "/ielts/writing/short", { unit: data.unit, fresh: true });
       setData(next);
       setText("");
       setSave({ state: "idle" });
@@ -112,7 +112,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
   const regrade = async () => {
     setBusy(true);
     try {
-      setData(await s4Action<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/regrade`));
+      setData(await writingSpeakingApiAction<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/regrade`));
     } catch {
       toast.error(tr("s4.saveFailed"));
     } finally {

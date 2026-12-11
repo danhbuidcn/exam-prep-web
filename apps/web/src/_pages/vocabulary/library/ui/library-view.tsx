@@ -6,7 +6,7 @@ import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/shared/ui";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { TOPICS } from "@/shared/config";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
@@ -37,12 +37,12 @@ export function LibraryView({
   const [armed, setArmed] = useState(false);
   const more = useLoadMore(
     initial.words,
-    async (offset) => (await s3Action<{ total: number; words: LibraryItem[] }>("GET", libraryQuery(filter, offset))).words,
+    async (offset) => (await learningApiAction<{ total: number; words: LibraryItem[] }>("GET", libraryQuery(filter, offset))).words,
   );
 
   const studyTen = async (random: boolean) => {
     try {
-      const { userWordIds } = await s3Action<{ userWordIds: string[] }>("POST", "/ielts/vocab/library/study-ten", {
+      const { userWordIds } = await learningApiAction<{ userWordIds: string[] }>("POST", "/ielts/vocab/library/study-ten", {
         q: filter.q || undefined,
         cefr: filter.cefr ? [filter.cefr] : undefined,
         topic: filter.topic ? [filter.topic] : undefined,

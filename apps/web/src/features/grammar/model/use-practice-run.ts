@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { s3Action } from "@/shared/api";
+import { learningApiAction } from "@/shared/api";
 import { sameAnswer, useRetry, useStepNav } from "@/shared/ui";
 import type { AnswerResult } from "../ui/grammar-shared";
 import { LETTERS, type Done, type PracticeFeedback, type PracticeItem } from "./practice-types";
@@ -60,7 +60,7 @@ export function usePracticeRun({
       setBusy(true);
       setError(false);
       try {
-        const result = await s3Action<AnswerResult>("POST", "/ielts/grammar/answers", {
+        const result = await learningApiAction<AnswerResult>("POST", "/ielts/grammar/answers", {
           lessonId: item.lessonId,
           exerciseId: e.id,
           answer,

@@ -5,7 +5,7 @@ import { useEffect, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ChevronLeft, Clock, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -31,7 +31,7 @@ export function Poller({ path, active }: { path: string; active: boolean }) {
       if (busy.current) return;
       busy.current = true;
       try {
-        await s4Action("POST", path);
+        await writingSpeakingApiAction("POST", path);
         router.refresh();
       } catch {
       } finally {
@@ -112,7 +112,7 @@ export function StateCard({
           onClick={() =>
             start(async () => {
               try {
-                await s4Action("POST", regrade.path, regrade.body);
+                await writingSpeakingApiAction("POST", regrade.path, regrade.body);
                 toast.success(tr("s4.regradeSent"));
                 router.refresh();
               } catch {

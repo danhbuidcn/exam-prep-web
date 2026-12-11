@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
 import { toast } from "sonner";
-import { s4Action } from "@/shared/api";
+import { writingSpeakingApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
@@ -55,7 +55,7 @@ export function PlayButton({ attemptId, index, locale }: { attemptId: string; in
       onClick={async () => {
         setBusy(true);
         try {
-          const { url } = await s4Action<{ url: string }>("GET", `/ielts/speaking/attempts/${attemptId}/audio/${index}`);
+          const { url } = await writingSpeakingApiAction<{ url: string }>("GET", `/ielts/speaking/attempts/${attemptId}/audio/${index}`);
           await new Audio(url).play();
         } catch {
           toast.error(t(locale, "s4.checkFailed"));
