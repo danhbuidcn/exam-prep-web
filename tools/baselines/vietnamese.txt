@@ -1,7 +1,4 @@
 2	packages/core/src/modules/grammar/domain/grammar-cards.ts
-1	apps/web/src/_pages/account/guide/model/guide-articles.ts
-1	apps/web/src/features/shadowing/model/shadowing-shared.ts
-1	packages/core/src/modules/sample/domain/search.ts
 1	packages/shared/src/list.ts
 1	packages/i18n/src/en/grammar.ts
 1	packages/i18n/src/en/guide-content/faq.ts

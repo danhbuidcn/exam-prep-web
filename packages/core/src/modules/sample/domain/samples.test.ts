@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { samplesIn, countSamples, countWords, fold, getSample, listSamples, sampleWordCount } from "./search";
+import { samplesIn, countSamples, countWords, getSample, listSamples, sampleWordCount } from "./search";
+import { foldText } from "@exam-prep/shared";
 
 describe("sample content", () => {
   it("has unique slugs and 6 phrases, 4 criteria and a FAQ on each sample", () => {
@@ -53,6 +54,6 @@ describe("search", () => {
   it("finds by slug and folds đ", () => {
     expect(getSample("part-2-describe-a-book")?.kind).toBe("speaking");
     expect(getSample("nope")).toBeUndefined();
-    expect(fold("Đề")).toBe("de");
+    expect(foldText("Đề")).toBe("de");
   });
 });

@@ -14,7 +14,8 @@ import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { cn } from "@/shared/lib";
 import { OwnAudioForm, DeleteOwnButton } from "./own-audio-form";
-import { CEFR_LEVELS, mmss, plain, useLocalState } from "@/features/shadowing";
+import { foldText } from "@exam-prep/shared";
+import { CEFR_LEVELS, mmss, useLocalState } from "@/features/shadowing";
 
 const KINDS: ShadowKind[] = ["news", "conversation", "story", "lesson", "pronunciation", "speaking_mock"];
 type Tab = "all" | ShadowKind | "saved";
@@ -87,14 +88,14 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
   }, [items, saved]);
 
   const list = useMemo(() => {
-    const key = plain(q);
+    const key = foldText(q);
     const out = items.filter((x) => {
       if (tab === "saved" ? !saved.includes(x.id) : tab !== "all" && x.kind !== tab) return false;
       if (level !== "all" && x.cefr !== level) return false;
       if (topic !== "all" && x.category !== topic) return false;
       if (short && x.seconds > 300) return false;
       if (part !== "all" && String(x.part) !== part) return false;
-      if (key && !plain(`${x.title} ${x.category}`).includes(key)) return false;
+      if (key && !foldText(`${x.title} ${x.category}`).includes(key)) return false;
       return true;
     });
     if (sort === "short") out.sort((a, b) => a.seconds - b.seconds);

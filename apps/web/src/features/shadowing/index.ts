@@ -1,1 +1,1 @@
-export { CEFR_LEVELS, mmss, plain, useLocalState } from "./model/shadowing-shared";
+export { CEFR_LEVELS, mmss, useLocalState } from "./model/shadowing-shared";

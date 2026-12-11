@@ -1,4 +1,5 @@
 import { guideContent, type GuideSection, type GuideSectionId } from "@exam-prep/i18n";
+import { foldText } from "@exam-prep/shared";
 import { faqGroups } from "./guide-faq";
 
 export type { GuideLink, GuideSection, GuideSectionId } from "@exam-prep/i18n";
@@ -35,14 +36,6 @@ export const ILLUSTRATED_SECTIONS = Object.keys(guideContent("vi").imageAlts) as
 export function guideSections(locale: GuideLocale): GuideSection[] {
   const all = guideContent(locale).sections;
   return ORDER.map((id) => all.find((section) => section.id === id)!);
-}
-
-export function foldText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/gi, "d")
-    .toLowerCase();
 }
 
 function sectionText(section: GuideSection): string {

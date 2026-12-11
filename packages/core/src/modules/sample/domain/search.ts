@@ -1,5 +1,5 @@
 import { sampleNotes, type Locale, type SampleNotes } from "@exam-prep/i18n";
-import { listOf, type ListSpec } from "@exam-prep/shared";
+import { foldText, listOf, type ListSpec } from "@exam-prep/shared";
 import { SPEAKING_SAMPLES } from "./data/speaking";
 import { WRITING_SAMPLES } from "./data/writing";
 import type { Sample, SpeakingPart, SpeakingSample, SpeakingSampleBase, WritingSample, WritingSampleBase, WritingType } from "./types";
@@ -36,21 +36,17 @@ export function countWords(text: string): number {
 
 export const sampleWordCount = (s: WritingSample): number => countWords(s.paragraphs.join(" "));
 
-export function fold(text: string): string {
-  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
-}
-
 export type SampleFilter = { type?: WritingType; part?: SpeakingPart; q?: string; locale?: Locale };
 
 export function listSamples(kind: "writing", filter?: SampleFilter): WritingSample[];
 export function listSamples(kind: "speaking", filter?: SampleFilter): SpeakingSample[];
 export function listSamples(kind: "writing" | "speaking", { type, part, q, locale }: SampleFilter = {}): Sample[] {
-  const key = fold(q?.trim() ?? "");
+  const key = foldText(q?.trim() ?? "");
   return samplesIn(locale).filter((s) => {
     if (s.kind !== kind) return false;
     if (type && s.kind === "writing" && s.type !== type) return false;
     if (part && s.kind === "speaking" && s.part !== part) return false;
-    return key === "" || fold(`${s.title} ${s.keywords.join(" ")}`).includes(key);
+    return key === "" || foldText(`${s.title} ${s.keywords.join(" ")}`).includes(key);
   });
 }
 
