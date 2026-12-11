@@ -3,46 +3,15 @@
 // a search narrows the list and writes `?q=`, a filter narrows it and writes its key, "Xoá bộ lọc" restores it, no horizontal overflow.
 // Screenshots (390 / 1440 × light / dark) go to --out. Needs NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY.
 // Usage: node tools/lists-e2e.mjs [--base http://localhost:3002] [--out docs/reviews/2026-11-29-lists] [--only groups,roots] [--no-shots]
-import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
-import { randomUUID } from "node:crypto";
+import { flag, startRun } from "./browser-e2e-kit.mjs";
 
-const require = createRequire(import.meta.url);
-const pw = (() => {
-  for (const id of [process.env.PW_CORE, "playwright-core"].filter(Boolean)) {
-    try { return require(id); } catch { /* try next */ }
-  }
-  console.error("playwright-core not found: run npm install, or set PW_CORE=/path/to/node_modules/playwright-core");
-  process.exit(2);
-})();
-
-const args = process.argv.slice(2);
-const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
-const base = flag("--base", "http://localhost:3002");
-const outDir = flag("--out", "docs/reviews/2026-11-29-lists");
+const run = startRun({ name: "lists-e2e", out: "docs/reviews/2026-11-29-lists" });
+const { ok, rest, base, overflow, shots, outDir } = run;
 const only = flag("--only")?.split(",");
-const shots = !args.includes("--no-shots");
-const { NEXT_PUBLIC_SUPABASE_URL: sb, NEXT_PUBLIC_SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service } = process.env;
-if (!sb || !anon || !service) {
-  console.error("Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY");
-  process.exit(2);
-}
-if (shots) mkdirSync(outDir, { recursive: true });
+await run.createUser("Lan");
+const userId = run.userId;
 
-let failures = 0;
-const ok = (cond, message) => {
-  if (!cond) failures++;
-  console.log(`${cond ? "ok  " : "FAIL"} ${message}`);
-};
-const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
-
-const email = `lists-e2e-${randomUUID()}@example.com`;
-const password = "lists-e2e-password-1";
-const created = await (await rest("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true }) })).json();
-const userId = created.id;
-if (!userId) { console.error("could not create user", created); process.exit(2); }
-await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Lan" }) });
 
 /** 45 open grammar mistakes spread over many lessons, so the list has several topics and needs "Xem thêm". Sets the search word and topic filter of its entry. */
 async function seedGrammarMistakes() {
@@ -62,7 +31,6 @@ async function seedGrammarMistakes() {
 
 /** 25 submitted attempts on the reading tests: half whole-test, half part practice. */
 async function seedHistory() {
-  // One "Test 1" and one other test, so the search "Test 1" narrows the list whatever order the API returns tests in.
   const pick = async (filter) => (await (await rest(`/rest/v1/tests?select=id,version&skill=eq.reading&limit=1&${filter}`)).json())[0];
   const tests = [await pick("title=like.*Test%201"), await pick("title=not.like.*Test%201")];
   const rows = Array.from({ length: 25 }, (_, i) => ({
@@ -97,7 +65,7 @@ const LISTS = [
 
 const seeded = new Set();
 for (const cfg of LISTS.filter((l) => l.seed && (!only || only.includes(l.id)))) {
-  if (seeded.has(cfg.seed)) continue; // two lists can share one seed (history + error log)
+  if (seeded.has(cfg.seed)) continue;
   seeded.add(cfg.seed);
   await cfg.seed();
 }
@@ -108,26 +76,17 @@ const SMOKE = [
   { id: "notifications", path: "/ielts/dashboard/notifications", selector: "[data-testid=notif-empty], [data-testid=list-frame]" },
 ];
 
-const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
-const devices = { mobile: [390, 844], desktop: [1440, 900] };
-
-async function open(device, theme) {
-  const [width, height] = devices[device];
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: "reduce" });
-  const page = await context.newPage();
-  page.on("pageerror", (e) => ok(false, `pageerror at ${page.url()}: ${e.message.slice(0, 1800)}`));
-  page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) ok(false, `console.error: ${m.text()}`); });
-  await page.goto(`${base}/login`);
-  await page.fill("#email", email);
-  await page.fill("#password", password);
-  await page.click("button[type=submit]");
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 60000 });
-  return { context, page };
-}
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-const hydrated = (page) => page.waitForFunction(() => [...document.querySelectorAll("input,select")].every((el) => Object.keys(el).some((k) => k.startsWith("__reactFiber"))), null, { timeout: 60000 });
+await run.launch();
+const hydrated = (page) => run.hydrated(page, "input,select", 60000);
 const countOf = async (page, sel) => page.locator(sel).count();
 const totalOf = async (page) => Number(((await page.locator("[data-testid=list-count]").first().innerText()).match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, ""));
+const waitTotal = (page, total, same) =>
+  page.waitForFunction(
+    ([t, eq]) => (Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) === t) === eq,
+    [total, same],
+    { timeout: 30000 },
+  );
+
 
 async function checkList(page, cfg, device, theme) {
   const tag = `${cfg.id}/${device}-${theme}`;
@@ -147,7 +106,6 @@ async function checkList(page, cfg, device, theme) {
   }
   if (theme !== "light" || device !== "desktop") return;
 
-  // paging
   if (cfg.paged === "page" && total > cfg.max) {
     ok((await countOf(page, "[data-testid=list-pager]")) === 1, `${tag}: pager present for ${total} items`);
     const firstBefore = await page.locator(cfg.item).first().innerText();
@@ -170,19 +128,18 @@ async function checkList(page, cfg, device, theme) {
     ok((await countOf(page, cfg.item)) > before, `${tag}: "Xem thêm" adds items`);
   }
 
-  // search
   const box = page.locator("[data-testid=list-search]");
   await box.fill(cfg.search);
   await page.waitForURL(/[?&]q=/, { timeout: 30000 });
-  await page.waitForFunction((t) => Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) !== t, total, { timeout: 30000 });
+  await waitTotal(page, total, false);
   const hits = await totalOf(page);
   ok(hits >= 1 && hits < total, `${tag}: search "${cfg.search}" narrows ${total} → ${hits}`);
   ok(await page.locator("[data-testid=list-count]").first().isVisible(), `${tag}: result line visible`);
   await page.getByRole("button", { name: "Xoá bộ lọc" }).click();
-  await page.waitForFunction((t) => Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) === t, total, { timeout: 30000 });
+  await waitTotal(page, total, true);
   ok(!page.url().includes("q="), `${tag}: "Xoá bộ lọc" clears the search`);
 
-  // nothing found
+  await page.waitForTimeout(500);
   await box.fill("zzzzqqqq");
   await page.waitForSelector("[data-testid=list-nomatch]", { timeout: 30000 });
   ok(true, `${tag}: no-match message`);
@@ -191,27 +148,26 @@ async function checkList(page, cfg, device, theme) {
   await page.waitForFunction(() => !location.search.includes("q="), null, { timeout: 30000 });
   await page.waitForSelector(cfg.item, { timeout: 30000 });
 
-  // filter
   if (cfg.filter) {
     const [key, value] = cfg.filter;
-    const toggle = page.locator("[data-testid=filters-toggle]"); // lists with collapsed filters (groups)
+    const toggle = page.locator("[data-testid=filters-toggle]");
     if ((await toggle.count()) && !(await page.locator(`[data-testid=filter-${key}]`).count())) await toggle.click();
     const select = page.locator(`[data-testid=filter-${key}] select`);
     if (await select.isVisible()) await select.selectOption(value);
-    else await page.locator(`[data-testid=filter-${key}] button`, { hasText: value }).first().click(); // ≤ 5 short values are pills on 768+
+    else await page.locator(`[data-testid=filter-${key}] button`, { hasText: value }).first().click();
     await page.waitForURL(new RegExp(`${key}=`), { timeout: 30000 });
-    await page.waitForFunction((t) => Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) !== t, total, { timeout: 30000 });
+    await waitTotal(page, total, false);
     const narrowed = await totalOf(page);
     ok(narrowed >= 1 && narrowed < total, `${tag}: filter ${key}=${value} narrows ${total} → ${narrowed}`);
     await page.getByRole("button", { name: "Xoá bộ lọc" }).click();
-    await page.waitForFunction((t) => Number(((document.querySelector("[data-testid=list-count]")?.textContent ?? "").match(/[\d.,]+/) ?? ["0"])[0].replace(/[.,]/g, "")) === t, total, { timeout: 30000 });
+    await waitTotal(page, total, true);
     ok(!page.url().includes(`${key}=`), `${tag}: "Xoá bộ lọc" clears the filter`);
   }
 }
 
-try {
+async function walk() {
   for (const [device, theme] of [["desktop", "light"], ["desktop", "dark"], ["mobile", "light"], ["mobile", "dark"]]) {
-    const { context, page } = await open(device, theme); globalThis.__lastPage = page;
+    const { context, page } = await run.open(device, theme, { timeout: 60000 });
     for (const cfg of LISTS.filter((l) => !only || only.includes(l.id))) await checkList(page, cfg, device, theme);
     for (const cfg of SMOKE.filter((l) => !only || only.includes(l.id))) {
       await page.goto(`${base}${cfg.path}`);
@@ -220,13 +176,6 @@ try {
     }
     await context.close();
   }
-} catch (error) {
-  failures++;
-  console.log(`FAIL unexpected: ${String(error?.stack ?? error).slice(0, 600)}`);
-  console.log(`  at url: ${globalThis.__lastPage?.url?.()}`);
-} finally {
-  await browser.close();
-  await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
 }
-console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
-process.exit(failures ? 1 : 0);
+
+await walk().then(() => run.finish(), run.finish);
