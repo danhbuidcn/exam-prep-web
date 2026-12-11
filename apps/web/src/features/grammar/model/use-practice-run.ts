@@ -109,11 +109,13 @@ export function usePracticeRun({
     setTimeout(() => inputRef.current?.focus());
   };
   const { next } = nav;
-  useEffect(() => {
+  const [shownIndex, setShownIndex] = useState(index);
+  if (shownIndex !== index) {
+    setShownIndex(index);
     setFeedback(null);
     setValue("");
     setError(false);
-  }, [index]);
+  }
 
   useEffect(() => {
     if (e && e.type !== "recognition") inputRef.current?.focus();
