@@ -6,6 +6,7 @@ import { learningApiAction } from "@/shared/api";
 import { fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import type { Collocation, LibraryWord, PreviewRow } from "./vocab-types";
+import { findLibraryWord, previewImport } from "./add-words-api";
 
 export type AddMode = "one" | "list" | "file";
 const MAX_ROWS = 500;
@@ -73,21 +74,10 @@ export function useAddWords({
     const text = word.trim();
     if (!text) return toast(tr("vocab.add.enterWord"));
     void run(async () => {
-      const { library } = await learningApiAction<{ library: LibraryWord[] }>(
-        "GET",
-        `/ielts/vocab/lookup?text=${encodeURIComponent(text)}`,
-      );
       setPicked([]);
-      if (library[0]) {
-        const lemma = library[0].lemma.toLowerCase();
-        const { items } = await learningApiAction<{ items: Collocation[] }>("GET", "/ielts/vocab/collocations");
-        const re = new RegExp(`\\b${lemma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-        setFound({ word: library[0], collocations: items.filter((c) => re.test(c.phrase)).slice(0, 4) });
-        setMissing(false);
-      } else {
-        setFound(null);
-        setMissing(true);
-      }
+      const hit = await findLibraryWord(text);
+      setFound(hit);
+      setMissing(!hit);
     });
   };
 
@@ -136,8 +126,7 @@ export function useAddWords({
     if (countRows(raw) > MAX_ROWS) return setError(tr("vocab.add.tooMany"));
     setError("");
     void run(async () => {
-      const { rows } = await learningApiAction<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", { raw, format });
-      setPreview(rows);
+      setPreview(await previewImport(raw, format));
     });
   };
 
@@ -153,11 +142,7 @@ export function useAddWords({
     }
     setFileRaw({ name: file.name, raw: text });
     void run(async () => {
-      const { rows } = await learningApiAction<{ rows: PreviewRow[] }>("POST", "/ielts/vocab/import/preview", {
-        raw: text,
-        format: "file",
-      });
-      setPreview(rows);
+      setPreview(await previewImport(text, "file"));
     });
   };
 
