@@ -1,4 +1,3 @@
-13	apps/web/scripts/.pron-probe.mjs
 2	packages/core/src/modules/grammar/domain/grammar-cards.ts
 1	packages/shared/src/list.ts
 1	packages/i18n/src/en/grammar.ts

@@ -1,7 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { PronItem } from "./grade";
 import {
   composeReview,
   currentStep,
@@ -13,11 +10,6 @@ import {
   type PronStepInfo,
 } from "./path";
 import { SOUNDS } from "./sounds";
-
-const unitsDir = path.resolve(__dirname, "../../../../../../content/pronunciation/units");
-const units = readdirSync(unitsDir)
-  .filter((f) => /^unit-\d\.json$/.test(f))
-  .map((f) => JSON.parse(readFileSync(path.join(unitsDir, f), "utf8")) as { unit: number; steps: { no: number; items: PronItem[] }[] });
 
 describe("F8 path", () => {
   const steps: PronStepInfo[] = [
