@@ -3,79 +3,22 @@
 // → list view + old addresses redirect → survey band 5.5 starts the road at day 202. Screenshots at 390 / 768 / 1440 × light / dark.
 // Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY (export from apps/web/.env.local). Exit code 1 on any failed check, horizontal overflow or console error.
 // Usage: node tools/road7-e2e.mjs [--base http://localhost:3002] [--out docs/reviews/2026-11-29-road-map] [--no-shots]
-import { mkdirSync } from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import { randomUUID } from "node:crypto";
+import { DEVICES, THEMES, startRun } from "./browser-e2e-kit.mjs";
 
-const require = createRequire(import.meta.url);
-const pw = (() => {
-  for (const id of [process.env.PW_CORE, "playwright-core"].filter(Boolean)) {
-    try { return require(id); } catch { /* try next */ }
-  }
-  console.error("playwright-core not found: run npm install, or set PW_CORE=/path/to/node_modules/playwright-core");
-  process.exit(2);
-})();
-
-const args = process.argv.slice(2);
-const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
-const base = flag("--base", "http://localhost:3002");
-const outDir = flag("--out", "docs/reviews/2026-11-29-road-map");
-const shots = !args.includes("--no-shots");
-const { NEXT_PUBLIC_SUPABASE_URL: sb, NEXT_PUBLIC_SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: service } = process.env;
-if (!sb || !anon || !service) {
-  console.error("Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY");
-  process.exit(2);
-}
-if (shots) mkdirSync(outDir, { recursive: true });
-
-let failures = 0;
-const ok = (cond, message) => {
-  if (!cond) failures++;
-  console.log(`${cond ? "ok  " : "FAIL"} ${message}`);
-};
-const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
-
-const email = `road7-e2e-${randomUUID()}@example.com`;
-const password = "road7-e2e-password-1";
-const created = await (await rest("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true }) })).json();
-const userId = created.id;
-if (!userId) { console.error("could not create user", created); process.exit(2); }
-await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Road Tester" }) });
-const session = await (await fetch(`${sb}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: anon, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) })).json();
-const api = (method, p) => fetch(`${base}/api/v1${p}`, { method, headers: { Authorization: `Bearer ${session.access_token}` } }).then((r) => r.json());
-
-const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
-const devices = { mobile: [390, 844], tablet: [768, 1024], desktop: [1440, 900] };
-
-async function open(device, theme) {
-  const [width, height] = devices[device];
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: "reduce" });
-  const page = await context.newPage();
-  page.on("pageerror", (e) => ok(false, `pageerror: ${e.message}`));
-  page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource/.test(m.text())) ok(false, `console.error: ${m.text()}`); });
-  await page.goto(`${base}/login`);
-  await page.fill("#email", email);
-  await page.fill("#password", password);
-  await page.click("button[type=submit]");
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 30000 });
-  return { context, page };
-}
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-const hydrated = (page) => page.waitForFunction(() => [...document.querySelectorAll("input,textarea")].every((el) => Object.keys(el).some((k) => k.startsWith("__reactFiber"))), null, { timeout: 30000 });
-const interactive = (page, selector) => page.waitForFunction((sel) => { const el = document.querySelector(sel); return !!el && Object.keys(el).some((k) => k.startsWith("__reactProps")); }, selector, { timeout: 30000 });
-const shot = async (page, name) => {
-  if (!shots) return;
-  await hydrated(page);
-  await page.screenshot({ path: path.join(outDir, `${name}.png`) });
-};
+const run = startRun({ name: "road7-e2e", out: "docs/reviews/2026-11-29-road-map" });
+const { ok, rest, api, base, overflow, shot } = run;
+const open = (device, theme) => run.open(device, theme);
+const interactive = (page, selector) =>
+  page.waitForFunction((sel) => Object.keys(document.querySelector(sel) ?? {}).some((k) => k.startsWith("__reactProps")), selector, { timeout: 30000 });
 const goto = async (page, p, testid) => {
   await page.goto(`${base}${p}`);
   await page.waitForSelector(`[data-testid=${testid}]`, { timeout: 60000 });
 };
 
-try {
-  // ---- 1. The map is the Roadmap screen: day 1 lit, its card, the Today shortcut ----
+await run.createUser("Road Tester");
+await run.launch();
+
+async function walk() {
   {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan", "day-map");
@@ -93,7 +36,6 @@ try {
     await context.close();
   }
 
-  // ---- 2. Hôm nay (shortcut): same next item as the map ----
   {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan/today", "day-today");
@@ -112,7 +54,6 @@ try {
     await context.close();
   }
 
-  // ---- 3. Required item done → goal met; the next day waits for a later date ----
   {
     const today = await api("GET", "/ielts/road/today");
     for (const item of today.items.filter((i) => i.required)) await api("POST", `/ielts/road/items/${item.key}/done`);
@@ -123,8 +64,7 @@ try {
     await goto(page, "/ielts/plan/today", "day-today");
     ok((await page.locator("[data-testid=day-eyebrow]").textContent()).includes("Bước 2 /"), "learn ahead: Today moves to day 2 on the same date");
     await context.close();
-    // Pretend the work was done yesterday: day 2 opens.
-    await rest(`/rest/v1/road_item_progress?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ done_at: new Date(Date.now() - 36 * 3600e3).toISOString() }) });
+    await rest(`/rest/v1/road_item_progress?user_id=eq.${run.userId}`, { method: "PATCH", body: JSON.stringify({ done_at: new Date(Date.now() - 36 * 3600e3).toISOString() }) });
     const next = await open("desktop", "light");
     await goto(next.page, "/ielts/plan", "day-map");
     ok((await next.page.locator("[data-testid=day-1]").getAttribute("data-state")) === "done" && (await next.page.locator("[data-testid=day-2]").getAttribute("data-state")) === "current", "a later date: day 1 done, day 2 lit");
@@ -134,7 +74,6 @@ try {
     await next.context.close();
   }
 
-  // ---- 4. Unit navigation, locked node, popover on a phone ----
   {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan", "day-map");
@@ -159,7 +98,6 @@ try {
     await phone.context.close();
   }
 
-  // ---- 5. List view, old addresses ----
   {
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan/week", "day-road");
@@ -178,9 +116,8 @@ try {
     await context.close();
   }
 
-  // ---- 6. Survey band 5.5 → road starts at day 202 (unit 21) ----
   {
-    await rest(`/rest/v1/ielts_profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ current_band: 5.5, road_start_day: null }) });
+    await run.patchProfile("ielts_profiles", { current_band: 5.5, road_start_day: null });
     const { context, page } = await open("desktop", "light");
     await goto(page, "/ielts/plan", "day-map");
     ok((await page.locator("[data-testid=unit-banner]").innerText()).toLowerCase().includes("chặng 21"), "survey band 5.5 opens unit 21");
@@ -194,9 +131,8 @@ try {
     await context.close();
   }
 
-  // ---- 7. Screenshots + overflow: 3 sizes x light/dark ----
-  for (const device of Object.keys(devices)) {
-    for (const theme of ["light", "dark"]) {
+  for (const device of Object.keys(DEVICES)) {
+    for (const theme of THEMES) {
       const { context, page } = await open(device, theme);
       for (const [name, p, id] of [["map", "/ielts/plan", "day-map"], ["today", "/ielts/plan/today", "day-today"], ["list", "/ielts/plan/week", "day-road"]]) {
         await goto(page, p, id);
@@ -206,12 +142,6 @@ try {
       await context.close();
     }
   }
-} catch (e) {
-  failures++;
-  console.error("FAIL e2e crashed:", e);
-} finally {
-  await browser.close();
-  await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
 }
-console.log(failures ? `${failures} check(s) failed` : "all checks passed");
-process.exit(failures ? 1 : 0);
+
+await walk().then(() => run.finish(), run.finish);
