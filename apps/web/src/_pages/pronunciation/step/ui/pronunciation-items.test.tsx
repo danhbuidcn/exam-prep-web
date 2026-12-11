@@ -3,7 +3,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import type { PronItem, PronLearnerItem } from "@exam-prep/core";
 import { gradeItem, itemForLearner } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
-import { answerOf, answerText, blankDraft, isReady, ItemStage, type Checked, type Draft } from "./pronunciation-items";
+import { answerOf, answerText, blankDraft, isReady, type Checked, type Draft } from "../model/item-draft";
+import { ItemStage } from "./pronunciation-items";
 
 const through: PronItem = {
   type: "group",

@@ -1,107 +1,14 @@
 "use client";
 
 import { Volume2 } from "lucide-react";
-import type { PronAnswer, PronItem, PronLearnerItem } from "@exam-prep/core";
-import { groupLetters, plainWord } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
-import { fill } from "@/shared/lib";
+import type { PronLearnerItem } from "@exam-prep/core";
+import { plainWord } from "@exam-prep/core/src/modules/pronunciation/domain/grade";
+import { cn, fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
-
-export type Draft = { sel: string | number | null; multi: number[]; place: (string | null)[]; pick: number | null; typed: string };
-export const blankDraft = (item: PronLearnerItem): Draft => ({
-  sel: null,
-  multi: [],
-  place: (item.words ?? []).map(() => null),
-  pick: null,
-  typed: "",
-});
-
-export type Checked = {
-  correct: boolean;
-  counted: boolean;
-  item: PronItem;
-  audioUrl: string | null;
-  skipped?: boolean;
-  heard?: string | null;
-  score?: number | null;
-};
-
-export function isReady(item: PronLearnerItem, draft: Draft): boolean {
-  if (item.type === "group") return draft.multi.length > 0;
-  if (item.type === "sort") return draft.place.every((p) => p != null);
-  if (item.type === "say") return false;
-  if (item.typed) return draft.typed.trim().length > 0;
-  return draft.sel != null;
-}
-
-export function answerOf(item: PronLearnerItem, draft: Draft): PronAnswer {
-  if (item.type === "group") return draft.multi;
-  if (item.type === "sort") return draft.place.map((p) => p ?? "");
-  if (item.typed) return draft.typed.trim();
-  return draft.sel as string | number;
-}
-
-const slash = (ipa: string) => (ipa.startsWith("/") ? ipa : `/${ipa}/`);
-
-export function answerText(locale: Locale, item: PronItem, draft?: Draft): string {
-  switch (item.type) {
-    case "count":
-      return fill(t(locale, "pron.ansCount"), { n: String(item.answer), ipa: item.ipa ?? "" });
-    case "group": {
-      const part = item.parts?.[item.target ?? 0];
-      return part ? `${part[0].split("").join("·")} = ${part[1]}` : "";
-    }
-    case "silent":
-      return fill(t(locale, "pron.ansSilent"), { l: (item.silent ?? []).map((i) => item.word?.[i] ?? "").join(", "), ipa: item.ipa ?? "" });
-    case "sort":
-      return (item.words ?? [])
-        .filter(([, bin], i) => !draft || draft.place[i] !== bin)
-        .map(([word, bin]) => `${word} → ${slash(bin)}`)
-        .join(" · ");
-    case "stress":
-      return `${(item.syllables ?? []).map((s, i) => (i === item.answer ? s.toUpperCase() : s)).join("·")} ${item.ipa ?? ""}`;
-    case "pair": {
-      const option = (item.options ?? []).find((o) => Array.isArray(o) && o[0] === item.answer) as [string, string] | undefined;
-      return option ? `${option[0]} ${option[1]}` : String(item.answer);
-    }
-    case "context":
-      return `${item.sentence?.[1] ?? ""} ${item.answer}`;
-    case "ipa-word":
-      return item.typed ? String(item.answer) : `${item.answer} ${item.ipa ?? ""}`;
-    case "say":
-      return `${plainWord(item.word ?? "")} ${item.ipa ?? ""}`;
-    default:
-      return String(item.answer ?? "");
-  }
-}
-
-export function PlayButton({
-  url,
-  label,
-  big,
-  locale,
-  onPlay,
-}: {
-  url: string | null;
-  label: string;
-  big?: boolean;
-  locale: Locale;
-  onPlay: (url: string | null, rate?: number) => void;
-}) {
-  if (!url) return null;
-  return (
-    <span className="pn-plays">
-      <button
-        type="button"
-        className={cn("pn-play", !big && "sm")}
-        onClick={() => onPlay(url)}
-        aria-label={fill(t(locale, "pron.listen"), { w: label })}
-      >
-        <Volume2 className={big ? "size-8" : "size-[22px]"} aria-hidden />
-      </button>
-    </span>
-  );
-}
+import type { Checked, Draft } from "../model/item-draft";
+import { PlayButton } from "./play-button";
+import { LetterStage, SyllableStage } from "./letter-stages";
+import { SortStage } from "./sort-stage";
 
 type StageProps = {
   item: PronLearnerItem;
@@ -167,49 +74,8 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
         </>
       );
     case "group":
-    case "silent": {
-      const letters = (item.word ?? "").split("");
-      const right = full ? (item.type === "group" ? groupLetters(full) : (full.silent ?? [])) : [];
-      return (
-        <>
-          <div className="pn-tiles" role="group" aria-label={tr("pron.lettersOf", { w: item.word ?? "" })}>
-            {letters.map((ch, i) => {
-              const on = item.type === "group" ? draft.multi.includes(i) : draft.sel === i;
-              const tone = full ? (right.includes(i) ? (item.type === "silent" ? "ok mute" : "ok") : on ? "bad" : "dim") : null;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  className={cn("pn-l", tone)}
-                  aria-pressed={on}
-                  disabled={done}
-                  onClick={() =>
-                    onDraft(
-                      item.type === "group"
-                        ? { ...draft, multi: on ? draft.multi.filter((v) => v !== i) : [...draft.multi, i] }
-                        : { ...draft, sel: i },
-                    )
-                  }
-                >
-                  {ch}
-                </button>
-              );
-            })}
-          </div>
-          {full && item.type === "group" && (
-            <div className="pn-split">
-              {(full.parts ?? []).map(([letters_, sound], i) => (
-                <span key={i} className={cn("pn-sp", i === full.target && "on")}>
-                  <b>{letters_}</b>
-                  <small>{sound}</small>
-                </span>
-              ))}
-            </div>
-          )}
-          {full && item.type === "silent" && <span className="pn-ipa">{full.ipa}</span>}
-        </>
-      );
-    }
+    case "silent":
+      return <LetterStage item={item} draft={draft} checked={checked} locale={locale} onDraft={onDraft} />;
     case "hear-ipa":
       return (
         <>
@@ -293,113 +159,10 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
           {options()}
         </>
       );
-    case "stress": {
-      const syllables = item.syllables ?? [];
-      return (
-        <>
-          <b className="pn-hint">{item.word}</b>
-          <div className="pn-tiles syl" role="group" aria-label={tr("pron.syllables")}>
-            {syllables.map((syllable, i) => {
-              const on = draft.sel === i;
-              const tone = full ? (i === full.answer ? "ok" : on ? "bad" : "dim") : null;
-              return (
-                <span key={i} className="contents">
-                  {i > 0 && (
-                    <span className="pn-dot" aria-hidden>
-                      ·
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    className={cn("pn-l pn-syl", tone)}
-                    aria-pressed={on}
-                    disabled={done}
-                    onClick={() => onDraft({ ...draft, sel: i })}
-                  >
-                    {full && i === full.answer ? syllable.toUpperCase() : syllable}
-                  </button>
-                </span>
-              );
-            })}
-          </div>
-          {full && <span className="pn-ipa">{full.ipa}</span>}
-          {full && <PlayButton url={checked?.audioUrl ?? null} label={plainWord(item.word ?? "")} locale={locale} onPlay={onPlay} />}
-        </>
-      );
-    }
-    case "sort": {
-      const words = item.words ?? [];
-      const bins = item.bins ?? [];
-      const binOf = new Map((full?.words ?? []).map(([, b], i) => [i, b] as const));
-      const bank = words.map((word, i) =>
-        draft.place[i] == null ? (
-          <button
-            key={i}
-            type="button"
-            className="pn-chip"
-            aria-pressed={draft.pick === i}
-            onClick={() => onDraft({ ...draft, pick: draft.pick === i ? null : i })}
-          >
-            {word}
-          </button>
-        ) : null,
-      );
-      const put = (bin: string) => {
-        if (done) return;
-        if (draft.pick == null) return onPickFirst();
-        const place = [...draft.place];
-        place[draft.pick] = bin;
-        onDraft({ ...draft, place, pick: null });
-      };
-      return (
-        <>
-          <div className="pn-bank" aria-label={tr("pron.bank")}>
-            {bank.some(Boolean) ? bank : !done && <span className="pn-hintline">{tr("pron.bankEmpty")}</span>}
-          </div>
-          <div className="pn-bins">
-            {bins.map((bin) => (
-              <div
-                key={bin}
-                className={cn("pn-bin", draft.pick != null && !done && "can")}
-                role="button"
-                tabIndex={0}
-                aria-label={tr("pron.bin", { b: slash(bin) })}
-                onClick={() => put(bin)}
-                onKeyDown={(e) => {
-                  if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-                    e.preventDefault();
-                    put(bin);
-                  }
-                }}
-              >
-                <span className="pn-bin-h">{slash(bin)}</span>
-                {words.map((word, i) => {
-                  if (draft.place[i] !== bin) return null;
-                  const right = binOf.get(i);
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      className={cn("pn-chip in", full && (right === bin ? "ok" : "bad"))}
-                      disabled={done}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        const place = [...draft.place];
-                        place[i] = null;
-                        onDraft({ ...draft, place });
-                      }}
-                    >
-                      {word}
-                      {full && right !== bin && right && <small>→ {slash(right)}</small>}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </>
-      );
-    }
+    case "stress":
+      return <SyllableStage item={item} draft={draft} checked={checked} locale={locale} onDraft={onDraft} onPlay={onPlay} />;
+    case "sort":
+      return <SortStage item={item} draft={draft} checked={checked} locale={locale} onDraft={onDraft} onPickFirst={onPickFirst} />;
     case "say":
       return (
         <>
@@ -413,23 +176,5 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
           )}
         </>
       );
-  }
-}
-
-export function promptOf(locale: Locale, item: PronLearnerItem): string {
-  switch (item.type) {
-    case "group":
-      return fill(t(locale, "pron.prompt.group"), { s: item.sound ?? "" });
-    case "hear-ipa":
-    case "sort":
-      return item.prompt ?? "";
-    case "ipa-word":
-      return t(locale, item.typed ? "pron.prompt.ipaWordTyped" : "pron.prompt.ipaWord");
-    case "word-ipa":
-      return t(locale, "pron.prompt.wordIpa");
-    case "weak":
-      return t(locale, item.count ? "pron.prompt.weakCount" : "pron.prompt.weak");
-    default:
-      return t(locale, `pron.prompt.${item.type}`);
   }
 }
