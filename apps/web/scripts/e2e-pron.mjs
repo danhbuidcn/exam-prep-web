@@ -69,23 +69,13 @@ try {
   await page.click('button[type="submit"]');
   await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 30000 });
 
-  // ── Path: new learner on unit 0 · step 1 ───────────────────────────────────
+  // ── Path list: new learner on unit 0 · step 1 ──────────────────────────────
   await page.goto(`${base}/ielts/pronunciation`);
-  ok(await visible(page.getByTestId("pron-path")), "path page");
-  ok((await page.getByTestId("pn-pos").innerText()).replace(/\s+/g, " ").includes("Chặng 0 · Bước 1/7"), "top bar: unit 0 · step 1/7");
-  ok((await page.getByTestId("pn-step-s0-1").getAttribute("data-state")) === "current", "step 1 is current");
-  ok((await page.getByTestId("pn-step-s0-2").getAttribute("data-state")) === "locked", "step 2 is locked");
-  await noSideScroll("path");
+  ok(await visible(page.getByTestId("pron-list")), "path list page");
+  ok(await visible(page.getByText("0/8 chặng · 0/60 bước")), "nothing done yet");
+  await noSideScroll("path list");
   await shot("01-path-new");
-  await page.getByTestId("pn-step-s0-2").click();
-  ok(await visible(page.getByText("Đạt Bước 1 để mở")), "locked step toast");
-
-  await page.getByTestId("pn-step-s0-1").click();
-  const start = page.getByTestId("pn-start").locator("visible=true");
-  ok(await visible(start), "step details with Start");
-  ok(await visible(page.getByText("Đạt từ 80% để mở Bước 2").locator("visible=true")), "pass rule in the details");
-  await shot("02-path-step");
-  await start.first().click();
+  await page.getByRole("link", { name: "Làm bước tiếp" }).click();
 
   // ── Lesson: rule cards ──────────────────────────────────────────────────────
   await page.waitForURL(/\/ielts\/pronunciation\/step\/s0-1/);
@@ -151,23 +141,10 @@ try {
   await shot("08-result-pass");
   await page.getByTestId("pn-continue").click();
 
-  // ── Back on the path: toast, step 2 current, mistake log ────────────────────
+  // ── Back on the path list: step 1 counted ──────────────────────────────────
   await page.waitForURL((u) => u.pathname === "/ielts/pronunciation");
-  ok(await visible(page.getByText("Xong Bước 1")), "done toast");
-  ok((await page.getByTestId("pn-step-s0-1").getAttribute("data-state")) === "done", "step 1 done");
-  ok((await page.getByTestId("pn-step-s0-2").getAttribute("data-state")) === "current", "step 2 current");
-  if (width >= 1024) ok(await visible(page.getByTestId("pn-mistakes").getByText("1 từ · ôn ở bước Ôn tập đầu chặng sau")), "mistake log card");
-  await page.waitForTimeout(2000); // the opened step's "arrive" animation starts after 1.1 s
+  ok(await visible(page.getByText("0/8 chặng · 1/60 bước")), "step 1 counted on the path list");
   await shot("09-path-after");
-
-  // ── Unit picker and a unit without content ──────────────────────────────────
-  await page.getByTestId("pn-unit-banner").click();
-  ok(await visible(page.getByText("Chặng 7 · Âm trong câu")), "unit list");
-  await shot("10-units");
-  await page.locator('[data-unit="2"]').click();
-  ok(await visible(page.getByTestId("pn-unit-banner").getByText("Cặp âm dễ nhầm")), "unit 2 shown");
-  await page.getByTestId("pn-step-s2-1").click();
-  ok(await visible(page.getByText(/Chặng này đang được soạn|Đạt Bước 2 để mở/)), "locked unit toast");
 
   // ── Road link: next step, keeps the road parameters ─────────────────────────
   await page.goto(`${base}/ielts/pronunciation/step/next?from=road&node=u1s1i1`);
@@ -180,8 +157,7 @@ try {
   ok(await visible(page.getByText("ee, ea, e, ie, ey (sea, me, piece, key)")), "spelling column");
   await noSideScroll("sounds");
   await shot("11-sounds");
-  await page.getByRole("link", { name: /Nguyên âm đôi/ }).click();
-  await page.waitForURL(/family=diph/);
+  await page.goto(`${base}/ielts/pronunciation/sounds?family=diph`);
   ok((await page.locator("tr[data-sound]").count()) === 8, "8 diphthongs");
 
   ok(errors.length === 0, `no page errors: ${errors.join(" | ")}`);
