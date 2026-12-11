@@ -35,7 +35,7 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
         return;
       }
       const last = res.view.last!;
-      const note: RoadMilestoneJust = { m: view.m, passed: last.passed, focus: last.focus, nextUnit: view.nextUnit };
+      const note: RoadMilestoneJust = { m: view.m, passed: last.passed, band: last.target, focus: last.focus, nextUnit: view.nextUnit };
       try {
         sessionStorage.setItem(ROAD_MILESTONE_KEY, JSON.stringify(note));
       } catch {}

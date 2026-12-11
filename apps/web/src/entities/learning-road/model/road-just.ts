@@ -10,4 +10,4 @@ export type RoadJust = {
   stepTotal: number;
   itemTitle: string;
 };
-export type RoadMilestoneJust = { m: number; passed: boolean; focus: RetryFocus; nextUnit: number | null };
+export type RoadMilestoneJust = { m: number; passed: boolean; band: number; focus: RetryFocus; nextUnit: number | null };

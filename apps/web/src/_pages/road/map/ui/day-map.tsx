@@ -11,6 +11,7 @@ import { cn, fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
 import { milestoneProgress } from "../model/milestone-progress";
 import { useDayJust } from "../model/use-day-just";
+import { useRoadJust } from "../model/use-road-just";
 import { useSidePlacement } from "../model/use-side-placement";
 import { useWide } from "../model/use-wide";
 import { DayCard, tierClass, topicName } from "./day-map-parts";
@@ -32,6 +33,7 @@ export function DayMap({ map, today, locale }: { map: RoadMapData; today: TodayV
   const sideRef = useSidePlacement(rootRef, topRef);
   const scrolled = useRef(false);
   const just = useDayJust(map, cache[map.currentUnit], locale);
+  useRoadJust(locale);
 
   useEffect(() => {
     setCache({ [map.unit]: map.days });

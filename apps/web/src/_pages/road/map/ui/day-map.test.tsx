@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ROAD_DAY_JUST_KEY } from "@/entities/learning-road";
+import { ROAD_DAY_JUST_KEY, ROAD_JUST_KEY, ROAD_MILESTONE_KEY } from "@/entities/learning-road";
 import { DayMap } from "./day-map";
 import { dayOf, map, today } from "./day-map.fixtures";
 
@@ -107,6 +107,33 @@ describe("DayMap", () => {
     expect(toastMock).toHaveBeenCalledWith("Xong: Mục 1 của ngày 37", { description: "Bước 37 · 1/3 mục" });
     expect(screen.getByTestId("day-37").className).toContain("just");
     expect(sessionStorage.getItem(ROAD_DAY_JUST_KEY)).toBeNull();
+  });
+
+  it("shows once the step finished on a result screen and the milestone just graded", async () => {
+    const step = { no: 3, index: 3, type: "learn", retryOf: null, milestone: null };
+    sessionStorage.setItem(
+      ROAD_JUST_KEY,
+      JSON.stringify({
+        step,
+        stepComplete: true,
+        opened: { ...step, no: 4, index: 4 },
+        firstToday: false,
+        streak: 1,
+        stepDone: 4,
+        stepTotal: 4,
+        itemTitle: "x",
+      }),
+    );
+    sessionStorage.setItem(
+      ROAD_MILESTONE_KEY,
+      JSON.stringify({ m: 1, passed: true, band: 5, focus: { skills: [], words: false }, nextUnit: 13 }),
+    );
+    render(<DayMap map={map()} today={today()} locale="vi" />);
+    await act(async () => {});
+    expect(toastMock).toHaveBeenCalledWith("Đạt Mốc 1 · Band 5.0", { description: "Đã mở Mốc 2 · Chặng 13" });
+    expect(toastMock).toHaveBeenCalledWith("Xong Bước 3", { description: "Đã mở Bước 4" });
+    expect(sessionStorage.getItem(ROAD_JUST_KEY)).toBeNull();
+    expect(sessionStorage.getItem(ROAD_MILESTONE_KEY)).toBeNull();
   });
 
   it("marks skipped days, an unfinished road and the lit node of a milestone day", () => {
