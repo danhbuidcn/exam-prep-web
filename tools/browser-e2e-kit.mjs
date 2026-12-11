@@ -54,7 +54,9 @@ export function startRun({ name, out, base = "http://localhost:3002" }) {
     run.token = session.access_token;
   };
   run.api = (method, p, body) =>
-    fetch(`${run.base}/api/v1${p}`, { method, headers: { Authorization: `Bearer ${run.token}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json());
+    fetch(`${run.base}/api/v1${p}`, { method, headers: { Authorization: `Bearer ${run.token}`, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+      .then((r) => r.text())
+      .then((text) => (text ? JSON.parse(text) : null));
 
   run.launch = async () => {
     run.browser = await pw.chromium.launch({ channel: "chrome", headless: true });
