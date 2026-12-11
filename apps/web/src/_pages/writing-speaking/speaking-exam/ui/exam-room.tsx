@@ -32,7 +32,7 @@ export function ExamRoom({
 
   const header = (
     <WsHeader
-      exit={{ label: tr("s4.list"), onClick: () => (summary || !graded.length ? router.push(exitHref) : setLeave(true)) }}
+      exit={{ label: tr(roadNode ? "road.exit" : "s4.list"), onClick: () => (summary || !graded.length ? router.push(exitHref) : setLeave(true)) }}
       title={tr("s4.exam.title")}
     >
       <span className="text-sm text-muted-foreground">{plan.mode === "quick" ? tr("s4.exam.quick") : tr("s4.exam.full")}</span>
