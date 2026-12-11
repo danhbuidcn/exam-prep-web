@@ -37,6 +37,8 @@ async function walk() {
     await shot(page, "road-18-result-back-desktop-light");
     await page.click("[data-testid=road-back]");
     await page.waitForURL(/\/ielts\/plan$/);
+    await page.waitForSelector("[data-sonner-toast]", { timeout: 30000 });
+    ok(/Xong Bước 1/.test(await page.locator("[data-sonner-toast]").first().innerText()), "back on the road: a toast says step 1 is done");
     const after = await api("GET", "/ielts/road");
     ok(after.current.steps[1]?.state === "current" && after.current.steps[0].state === "done", "back on the road: step 1 done, step 2 current");
     ok(after.header.streak === 1, `streak is 1 (${after.header.streak})`);

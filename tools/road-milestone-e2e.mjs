@@ -50,6 +50,10 @@ async function walk() {
       await page.waitForSelector(`[data-testid=${expect}]`, { timeout: 30000 });
       ok(true, `graded: ${expect}`);
       await shot(page, `${name}-desktop-light`);
+      await page.goto(`${base}/ielts/plan`);
+      await page.waitForSelector("[data-sonner-toast]", { timeout: 30000 });
+      const toastText = await page.locator("[data-sonner-toast]").first().innerText();
+      ok(expect === "milestone-next" ? /Đạt Mốc 1/.test(toastText) : /Chặng Ôn luyện/.test(toastText), `back on the road: the milestone toast shows (${toastText.replace(/\n/g, " | ")})`);
       await context.close();
     };
     await grade("ms-04-chua-dat", "milestone-retry");
