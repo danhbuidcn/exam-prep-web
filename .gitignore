@@ -34,3 +34,4 @@ apps/web/.wrangler/
 .superpowers/workers/
 .superpowers/sdd/
 .superpowers/*.lock
+client_secret_*.json
