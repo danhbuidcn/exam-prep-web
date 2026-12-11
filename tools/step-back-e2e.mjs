@@ -3,51 +3,18 @@
 // going forward again keeps the position; an answered step shows read-only after back/forward; the header never overflows at 390px.
 // Needs: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. Exit code 1 on any failed check.
 // Usage: node tools/step-back-e2e.mjs [--base http://localhost:3002] [--out docs/reviews/2026-11-29-step-back] [--no-shots]
-import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
-import { randomUUID } from "node:crypto";
+import { startRun } from "./browser-e2e-kit.mjs";
 
-const require = createRequire(import.meta.url);
-const pw = (() => {
-  for (const id of [process.env.PW_CORE, "playwright-core"].filter(Boolean)) {
-    try { return require(id); } catch { /* try next */ }
-  }
-  console.error("playwright-core not found: run npm install, or set PW_CORE=/path/to/node_modules/playwright-core");
-  process.exit(2);
-})();
+const run = startRun({ name: "step-back-e2e", out: "docs/reviews/2026-11-29-step-back" });
+const { ok, base, shots, outDir } = run;
 
-const args = process.argv.slice(2);
-const flag = (k, d = null) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
-const base = flag("--base", "http://localhost:3002");
-const outDir = flag("--out", "docs/reviews/2026-11-29-step-back");
-const shots = !args.includes("--no-shots");
-const { NEXT_PUBLIC_SUPABASE_URL: sb, SUPABASE_SERVICE_ROLE_KEY: service } = process.env;
-if (!sb || !service) { console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"); process.exit(2); }
-if (shots) mkdirSync(outDir, { recursive: true });
+await run.createUser("Lan");
+await run.launch();
 
-let failures = 0;
-const ok = (cond, message) => { if (!cond) failures++; console.log(`${cond ? "ok  " : "FAIL"} ${message}`); };
-const rest = (p, init = {}) => fetch(`${sb}${p}`, { ...init, headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json", ...(init.headers ?? {}) } });
-
-const email = `step-back-e2e-${randomUUID()}@example.com`;
-const password = "step-back-e2e-password-1";
-const created = await (await rest("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true }) })).json();
-const userId = created.id;
-if (!userId) { console.error("could not create user", created); process.exit(2); }
-await rest(`/rest/v1/profiles?user_id=eq.${userId}`, { method: "PATCH", body: JSON.stringify({ onboarded_at: new Date().toISOString(), display_name: "Lan" }) });
-
-const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
-try {
-  for (const [name, [width, height]] of Object.entries({ mobile: [390, 844], desktop: [1440, 900] })) {
-    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
-    const page = await context.newPage();
-    page.on("pageerror", (e) => !/^Switched to client rendering/.test(e.message) /* turbopack dev noise on /ielts/plan after login */ && ok(false, `[${name}] pageerror: ${e.message.slice(0, 400)}`));
-    await page.goto(`${base}/login`);
-    await page.fill("#email", email);
-    await page.fill("#password", password);
-    await page.click("button[type=submit]");
-    await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 30000 });
+async function walk() {
+  for (const name of ["mobile", "desktop"]) {
+    const { context, page } = await run.open(name, "light", { ignoreErrors: /^Switched to client rendering/, watchConsole: false });
 
     await page.goto(`${base}/ielts/vocab?tab=groups`);
     const href = await page.locator("a[href^='/ielts/vocab/group/']").first().getAttribute("href", { timeout: 60000 });
@@ -74,11 +41,9 @@ try {
     ok(overflow <= 0, `[${name}] no horizontal overflow (${overflow})`);
 
     if (name === "desktop") {
-      // walk to the match step, solve it, go back and forward: it stays solved
       for (let guard = 0; guard < 30 && (await page.locator("[data-testid='group-step-match']").count()) === 0; guard++) await nextBtn().click();
       const match = page.locator("[data-testid='group-step-match']");
       ok((await match.count()) === 1, "[desktop] reached the match step");
-      // each row = word + meaning; a matched pair moves to the top, so always take the first open word
       const openWords = match.locator("li > button:first-child:not([disabled])");
       const openDefs = match.locator("li > button:last-child:not([disabled])");
       for (let guard = 0; guard < 40 && (await openWords.count()) > 0; guard++) {
@@ -96,16 +61,14 @@ try {
       ok((await pos()) === before + 1, "[desktop] forward again reaches the match step");
       const allDisabled = (await page.locator("[data-testid='group-step-match'] li > button:not([disabled])").count()) === 0;
       ok(allDisabled, "[desktop] the solved match step still shows its answers (read-only)");
-      // reload: same step, answers still there, Back still works
       const stepNow = await pos();
       await page.reload();
       await counter.waitFor({ timeout: 60000 });
-      for (let wait = 0; wait < 50 && (await pos()) !== stepNow; wait++) await page.waitForTimeout(100); // the saved place is applied right after load
+      for (let wait = 0; wait < 50 && (await pos()) !== stepNow; wait++) await page.waitForTimeout(100);
       ok((await pos()) === stepNow, `[desktop] reload keeps step ${stepNow}`);
       ok((await page.locator("[data-testid='group-step-match'] li > button:not([disabled])").count()) === 0 && (await page.locator("[data-testid='group-step-match'] button.font-bold").isEnabled()), "[desktop] reload keeps the solved match");
       await page.keyboard.press("Alt+ArrowLeft");
       ok((await pos()) === stepNow - 1, "[desktop] Back works after a reload");
-      // listen step: speed + Ctrl replay (speech engine is stubbed so calls can be counted), wrong answer stays editable
       await page.evaluate(() => {
         window.__spoken = [];
         window.speechSynthesis.speak = (u) => window.__spoken.push({ text: u.text, rate: u.rate });
@@ -114,6 +77,8 @@ try {
       for (let guard = 0; guard < 30 && (await page.locator("[data-testid='group-step-listen']").count()) === 0 && (await page.locator("[data-testid='group-step-write'], [data-testid='group-step-done']").count()) === 0; guard++) {
         const option = page.locator("div[data-testid^='group-step-'] button.min-h-12").first();
         if ((await option.count()) && (await option.isEnabled())) await option.click();
+        const showAnswer = page.locator("div[data-testid^='group-step-']:not([hidden])").getByRole("button", { name: "Xem đáp án" });
+        if (await showAnswer.count()) await showAnswer.click();
         await nextBtn().click();
       }
       const listen = page.locator("[data-testid='group-step-listen']");
@@ -139,7 +104,6 @@ try {
       if (shots) await page.screenshot({ path: path.join(outDir, "review-1440.png") });
     }
     if (name === "desktop") {
-      // grammar practice: answer 2 questions, go back, the first one shows its answer read-only and Enter does not skip ahead
       await page.goto(`${base}/ielts/grammar`);
       await page.waitForSelector("a[href^='/ielts/grammar/']", { timeout: 60000 });
       let lesson = null;
@@ -161,6 +125,8 @@ try {
         if (await radio.count()) await radio.click(); else await page.getByLabel("Đáp án").fill("zzz");
         await page.keyboard.press("Enter");
         await page.getByRole("status").filter({ hasText: /Chính xác|Chưa đúng|Đúng|Sai/ }).first().waitFor({ timeout: 15000 });
+        const showAnswer = page.getByRole("button", { name: "Xem đáp án" });
+        if (await showAnswer.count()) await showAnswer.click();
       };
       const first = await q();
       await answer();
@@ -179,7 +145,6 @@ try {
       if (shots) await page.screenshot({ path: path.join(outDir, "grammar-1440.png") });
     }
     if (name === "desktop") {
-      // dictation: grade sentence 1, move on, go back: the typed word and the result are still there, read-only
       await page.goto(`${base}/ielts/dictation`);
       await page.waitForSelector("a[href^='/ielts/dictation/']", { timeout: 60000 });
       const lessonHref = await page.locator("a[href^='/ielts/dictation/']").first().getAttribute("href");
@@ -199,9 +164,6 @@ try {
     }
     await context.close();
   }
-} finally {
-  await browser.close();
-  await rest(`/auth/v1/admin/users/${userId}`, { method: "DELETE" });
 }
-console.log(failures ? `${failures} FAILED` : "all ok");
-process.exit(failures ? 1 : 0);
+
+await walk().then(() => run.finish(), run.finish);
