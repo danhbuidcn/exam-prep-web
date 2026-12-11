@@ -61,36 +61,36 @@ export function ExerciseNotes({
     <>
       {empty && (
         <p className="text-sm text-warning" role="alert">
-          {tr("ex.empty")}
+          {tr("s6.lessons.ex.empty")}
         </p>
       )}
 
       {state === "ok" && ex.kind !== "open" && (
         <Note tone="ok" icon={Check}>
           <p>
-            {tries === 1 ? tr("ex.correct") : tr("ex.correctLate")} {ex.why}
+            {tries === 1 ? tr("s6.lessons.ex.correct") : tr("s6.lessons.ex.correctLate")} {ex.why}
           </p>
         </Note>
       )}
       {state === "hint" && ex.kind !== "open" && (
         <Note tone="warn" icon={AlertTriangle} role="status">
-          <p>{tr("ex.hint", { hint: ex.hint })}</p>
+          <p>{tr("s6.lessons.ex.hint", { hint: ex.hint })}</p>
         </Note>
       )}
       {state === "reveal" && ex.kind !== "open" && (
         <Note tone="info" icon={Info}>
-          <p>{tr("ex.reveal", { why: ex.why })}</p>
+          <p>{tr("s6.lessons.ex.reveal", { why: ex.why })}</p>
         </Note>
       )}
       {ex.kind === "open" && answer?.feedback && (
         <>
           <Note tone={answer.feedback.ok ? "ok" : "warn"} icon={answer.feedback.ok ? Check : AlertTriangle}>
-            <p className="font-medium">{tr(answer.feedback.ok ? "ex.okLabel" : "ex.noLabel")}</p>
+            <p className="font-medium">{tr(answer.feedback.ok ? "s6.lessons.ex.okLabel" : "s6.lessons.ex.noLabel")}</p>
             <p>{answer.feedback.feedback_vi}</p>
           </Note>
           <Note tone="info" icon={Sparkles}>
             <p>
-              <b>{tr("ex.better")}</b> {answer.feedback.better}
+              <b>{tr("s6.lessons.ex.better")}</b> {answer.feedback.better}
             </p>
           </Note>
         </>
@@ -102,22 +102,22 @@ export function ExerciseNotes({
       )}
       {ai === "wait" && (
         <Note tone="info" icon={Sparkles} role="status">
-          <p>{tr("ex.waiting")}</p>
+          <p>{tr("s6.lessons.ex.waiting")}</p>
         </Note>
       )}
       {(ai === "unavailable" || ai === "quota") && (
         <Note tone="warn" icon={Clock} role="alert">
-          <p>{tr(ai === "quota" ? "ex.quota" : "ex.unavailable")}</p>
+          <p>{tr(ai === "quota" ? "s6.lessons.ex.quota" : "s6.lessons.ex.unavailable")}</p>
           <button type="button" className={btnOutline} onClick={onSkip}>
-            {tr("ex.skip")}
+            {tr("s6.lessons.ex.skip")}
           </button>
         </Note>
       )}
       {ai === "failed" && (
         <Note tone="err" icon={AlertTriangle} role="alert">
-          <p>{tr("ex.failed")}</p>
+          <p>{tr("s6.lessons.ex.failed")}</p>
           <button type="button" className={btnOutline} onClick={onRetry}>
-            {tr("ex.retry")}
+            {tr("s6.lessons.ex.retry")}
           </button>
         </Note>
       )}

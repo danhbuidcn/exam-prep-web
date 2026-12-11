@@ -49,7 +49,7 @@ export function MistakeCard({ current, tr }: { current: Of<"mistake">; tr: Tr })
     <section className={cardBox}>
       <span className={cn(chip, chipTone.warn)}>
         <TriangleAlert className="size-3.5" aria-hidden />
-        {tr("dontMix")}
+        {tr("grammar.cards.dontMix")}
       </span>
       <h2 className={heading}>{current.title}</h2>
       <p className={cn(say, "rounded-xl bg-destructive/10 px-4 py-2.5 [overflow-wrap:anywhere]")}>
@@ -70,8 +70,8 @@ type CheckProps = { current: Of<"check">; chosen: number | undefined; onPick: (i
 export function CheckCard({ current, chosen, onPick, tr }: CheckProps) {
   return (
     <section className={cardBox}>
-      <span className={cn(chip, chipTone.new)}>{tr("pick")}</span>
-      <h2 className={heading}>{tr("pickRight")}</h2>
+      <span className={cn(chip, chipTone.new)}>{tr("grammar.cards.pick")}</span>
+      <h2 className={heading}>{tr("grammar.cards.pickRight")}</h2>
       <div className="flex flex-col gap-2">
         {current.options.map((option, i) => {
           const state =
@@ -110,7 +110,7 @@ export function CheckCard({ current, chosen, onPick, tr }: CheckProps) {
               chosen === current.answer ? "bg-success/12" : "bg-destructive/10",
             )}
           >
-            <b>{chosen === current.answer ? tr("right") : tr("wrong")}</b> {current.why}
+            <b>{chosen === current.answer ? tr("grammar.cards.right") : tr("grammar.cards.wrong")}</b> {current.why}
           </p>
         )}
       </div>

@@ -42,7 +42,7 @@ export function LessonScreen({
 }) {
   const tr = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
-      const text = t(locale, `s6.lessons.${key}`);
+      const text = t(locale, key);
       return vars ? fill(text, vars) : text;
     },
     [locale],
@@ -55,10 +55,10 @@ export function LessonScreen({
 
   const firstTry = exercises.filter((e) => p.answers[e.index]?.state === "ok" && p.answers[e.index]?.tries === 1).length;
   const partLabel = atSummary
-    ? tr("part.done")
+    ? tr("s6.lessons.part.done")
     : p.pos === 0
-      ? tr("part.intro")
-      : tr("part", { n: part + 1, name: lesson.sections[part].title });
+      ? tr("s6.lessons.part.intro")
+      : tr("s6.lessons.part", { n: part + 1, name: lesson.sections[part].title });
   const pct = Math.round((Math.min(p.pos, n) / n) * 100);
   const outline = <Outline lesson={lesson} part={part} tr={tr} />;
 
@@ -69,7 +69,7 @@ export function LessonScreen({
         {steps[index].section !== steps[index - 1]?.section && (
           <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
-            <span>{tr("part", { n: steps[index].section + 1, name: lesson.sections[steps[index].section].title })}</span>
+            <span>{tr("s6.lessons.part", { n: steps[index].section + 1, name: lesson.sections[steps[index].section].title })}</span>
             <span className="h-px flex-1 bg-border" />
           </div>
         )}
@@ -97,7 +97,7 @@ export function LessonScreen({
   };
 
   const nextStep = cur ? steps[cur.index + 1] : undefined;
-  const nextLabel = !nextStep ? tr("chip.summary") : nextStep.section !== cur?.section ? tr("chip.nextPart") : tr("chip.next");
+  const nextLabel = !nextStep ? tr("s6.lessons.chip.summary") : nextStep.section !== cur?.section ? tr("s6.lessons.chip.nextPart") : tr("s6.lessons.chip.next");
   const moreLeft = cur?.step.kind === "teach" && (cur.step.more?.length ?? 0) > (p.extra[cur.index] ?? 0);
 
   return (
@@ -122,20 +122,20 @@ export function LessonScreen({
             ) : (
               <>
                 <section className="rounded-2xl border bg-card p-4">
-                  <b>{tr("intro.title")}</b>
+                  <b>{tr("s6.lessons.intro.title")}</b>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                     {lesson.goals.map((g) => (
                       <li key={g}>{g}</li>
                     ))}
                   </ul>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    {tr("intro.meta", { min: lesson.minutes, parts: lesson.sections.length })}
+                    {tr("s6.lessons.intro.meta", { min: lesson.minutes, parts: lesson.sections.length })}
                   </p>
                 </section>
                 {p.pos === 0 && (
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={chipPrimary} onClick={advance}>
-                      {tr("intro.start")}
+                      {tr("s6.lessons.intro.start")}
                     </button>
                   </div>
                 )}
@@ -145,16 +145,16 @@ export function LessonScreen({
                     {cur.step.kind === "teach" ? (
                       <>
                         <button type="button" className={chipPrimary} onClick={advance}>
-                          {tr("chip.ready")}
+                          {tr("s6.lessons.chip.ready")}
                         </button>
                         {moreLeft && (
                           <button type="button" className={chipBase} onClick={more}>
-                            {tr("chip.explain")}
+                            {tr("s6.lessons.chip.explain")}
                           </button>
                         )}
                         {moreLeft && (
                           <button type="button" className={chipBase} onClick={more}>
-                            {tr("chip.example")}
+                            {tr("s6.lessons.chip.example")}
                           </button>
                         )}
                       </>
@@ -167,12 +167,12 @@ export function LessonScreen({
                 )}
               </>
             )}
-            {saveFailed && <p className="text-xs text-muted-foreground">{tr("saveError")}</p>}
+            {saveFailed && <p className="text-xs text-muted-foreground">{tr("s6.lessons.saveError")}</p>}
             <div ref={bottom} />
           </div>
         </main>
-        <aside aria-label={tr("outline.title")} className="hidden w-80 shrink-0 overflow-y-auto border-l bg-card lg:block">
-          <h2 className="px-4 pt-4 font-semibold">{tr("outline.title")}</h2>
+        <aside aria-label={tr("s6.lessons.outline.title")} className="hidden w-80 shrink-0 overflow-y-auto border-l bg-card lg:block">
+          <h2 className="px-4 pt-4 font-semibold">{tr("s6.lessons.outline.title")}</h2>
           {outline}
         </aside>
       </div>
@@ -180,7 +180,7 @@ export function LessonScreen({
       <Sheet open={outlineOpen} onOpenChange={setOutlineOpen}>
         <SheetContent side="right" className="w-4/5 max-w-sm">
           <SheetHeader>
-            <SheetTitle>{tr("outline.title")}</SheetTitle>
+            <SheetTitle>{tr("s6.lessons.outline.title")}</SheetTitle>
           </SheetHeader>
           <div className="overflow-y-auto">{outline}</div>
         </SheetContent>

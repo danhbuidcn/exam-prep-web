@@ -50,7 +50,7 @@ export function LessonsList({
   locale: Locale;
 }) {
   const tr = (k: string, vars?: Record<string, string | number>) => {
-    const text = t(locale, `s6.lessons.${k}`);
+    const text = t(locale, k);
     return vars ? fill(text, vars) : text;
   };
   const [progress, setProgress] = useState<Record<string, LessonProgress | null>>({});
@@ -68,11 +68,11 @@ export function LessonsList({
   const redo = (code: string) => {
     clearProgress(code);
     setProgress((cur) => ({ ...cur, [code]: null }));
-    toast(tr("redo.toast"));
+    toast(tr("s6.lessons.redo.toast"));
   };
 
   const practice = PRACTICE[tab] ?? PRACTICE.w2;
-  const crit = criterion ? tr(`criterion.${criterion}`) : null;
+  const crit = criterion ? tr(`s6.lessons.criterion.${criterion}`) : null;
 
   return (
     <div className="space-y-4">
@@ -82,18 +82,18 @@ export function LessonsList({
             <BookOpen className="size-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
-            <small className="text-muted-foreground">{tr("continue.title")}</small>
+            <small className="text-muted-foreground">{tr("s6.lessons.continue.title")}</small>
             <p className="truncate font-semibold">{doing.title}</p>
-            <p className="text-sm text-muted-foreground">{tr("continue.part", { n: partOf(doing), total: doing.parts })}</p>
+            <p className="text-sm text-muted-foreground">{tr("s6.lessons.continue.part", { n: partOf(doing), total: doing.parts })}</p>
           </div>
           <Link href={`/ielts/lessons/${doing.code}`} className={btnPrimary}>
-            {tr("action.resume")}
+            {tr("s6.lessons.action.resume")}
           </Link>
         </section>
       )}
 
       {!criterion && (
-        <nav className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1" aria-label={tr("tabs.label")}>
+        <nav className="flex max-w-full gap-1 overflow-x-auto scroll-fade-x rounded-full bg-muted p-1" aria-label={tr("s6.lessons.tabs.label")}>
           {TABS.map((k) => (
             <Link
               key={k}
@@ -104,7 +104,7 @@ export function LessonsList({
                 k === tab ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {tr(`tab.${k}`)}
+              {tr(`s6.lessons.tab.${k}`)}
             </Link>
           ))}
         </nav>
@@ -113,9 +113,9 @@ export function LessonsList({
       {crit && (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-primary/30 bg-primary/8 p-3 text-sm">
           <Target className="size-4 shrink-0 text-primary-text" aria-hidden />
-          <span className="min-w-0 flex-1">{tr("criterion.banner", { name: crit })}</span>
+          <span className="min-w-0 flex-1">{tr("s6.lessons.criterion.banner", { name: crit })}</span>
           <Link href="/ielts/lessons" className={btnOutline}>
-            {tr("criterion.clear")}
+            {tr("s6.lessons.criterion.clear")}
           </Link>
         </div>
       )}
@@ -123,10 +123,10 @@ export function LessonsList({
       {lessons.length === 0 ? (
         <div className="rounded-2xl border bg-card p-8 text-center">
           <BookOpen className="mx-auto size-8 text-muted-foreground" aria-hidden />
-          <h2 className="mt-3 font-semibold">{tr("empty.title")}</h2>
-          <p className="text-sm text-muted-foreground">{tr("empty.desc")}</p>
+          <h2 className="mt-3 font-semibold">{tr("s6.lessons.empty.title")}</h2>
+          <p className="text-sm text-muted-foreground">{tr("s6.lessons.empty.desc")}</p>
           <Link href="/ielts/lessons" className={cn(btnOutline, "mt-4")}>
-            {tr("empty.other")}
+            {tr("s6.lessons.empty.other")}
           </Link>
         </div>
       ) : (
@@ -139,29 +139,29 @@ export function LessonsList({
                 <article key={l.code} className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <h2 className="min-w-0 flex-1 font-semibold">{l.title}</h2>
-                    {st === "done" && <span className={cn(chip, "bg-success/12 text-success")}>{tr("status.done")}</span>}
+                    {st === "done" && <span className={cn(chip, "bg-success/12 text-success")}>{tr("s6.lessons.status.done")}</span>}
                     {st === "doing" && (
-                      <span className={cn(chip, "bg-warning/12 text-warning")}>{tr("status.doing", { n: partOf(l), total: l.parts })}</span>
+                      <span className={cn(chip, "bg-warning/12 text-warning")}>{tr("s6.lessons.status.doing", { n: partOf(l), total: l.parts })}</span>
                     )}
-                    {st === "new" && <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr("status.new")}</span>}
+                    {st === "new" && <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr("s6.lessons.status.new")}</span>}
                   </div>
                   <p className="text-sm text-muted-foreground">{l.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     <span className={cn(chip, l.level === "foundation" ? "bg-primary/12 text-primary-text" : "bg-warning/12 text-warning")}>
-                      {tr(`level.${l.level}`)}
+                      {tr(`s6.lessons.level.${l.level}`)}
                     </span>
-                    <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr(`tab.${l.tab}`)}</span>
-                    <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr("minutes", { n: l.minutes })}</span>
+                    <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr(`s6.lessons.tab.${l.tab}`)}</span>
+                    <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr("s6.lessons.minutes", { n: l.minutes })}</span>
                   </div>
                   <div className="mt-auto">
                     {st === "done" ? (
                       <button type="button" onClick={() => redo(l.code)} className={btnOutline}>
                         <RotateCcw className="size-4" aria-hidden />
-                        {tr("action.redo")}
+                        {tr("s6.lessons.action.redo")}
                       </button>
                     ) : (
                       <Link href={`/ielts/lessons/${l.code}`} className={btnPrimary}>
-                        {tr(st === "doing" ? "action.resume" : "action.start")}
+                        {tr(st === "doing" ? "s6.lessons.action.resume" : "s6.lessons.action.start")}
                       </Link>
                     )}
                   </div>
@@ -171,9 +171,9 @@ export function LessonsList({
           </div>
           {!criterion && (
             <p className="text-sm text-muted-foreground">
-              {tr("after.lead")}{" "}
+              {tr("s6.lessons.after.lead")}{" "}
               <Link href={practice.href} className="font-medium text-primary-text hover:underline">
-                {tr("after.link", { skill: tr(`skill.${practice.skill}`) })}
+                {tr("s6.lessons.after.link", { skill: tr(`s6.lessons.skill.${practice.skill}`) })}
               </Link>
             </p>
           )}
