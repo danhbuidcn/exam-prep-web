@@ -1,7 +1,0 @@
-689	apps/web/src/_pages/pronunciation/shadowing-lesson/ui/shadowing-player.tsx
-661	apps/web/src/_pages/pronunciation/step/ui/pronunciation-lesson.tsx
-569	apps/web/src/_pages/pronunciation/dictation-lesson/ui/dictation-runner.tsx
-435	apps/web/src/_pages/pronunciation/step/ui/pronunciation-items.tsx
-344	apps/web/src/_pages/pronunciation/shadowing/ui/shadowing-library.tsx
-230	packages/core/src/modules/pronunciation/domain/pronunciation.test.ts
-204	apps/web/src/features/vocabulary/model/use-add-words.ts
