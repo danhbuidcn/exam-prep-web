@@ -4,6 +4,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Vai trò và cách làm
 
+- 2026-12-11 · Mở đăng ký PROD (thay quyết định 2026-11-04 "Tắt tự đăng ký"): Supabase `disable_signup=false`, `mailer_autoconfirm=true` (email free gửi rất ít thư/giờ nên người mới vào ngay, không cần xác nhận). Đăng nhập Google: nút tự hiện khi bật provider Google ở Supabase, cần owner tạo OAuth Client trong Google Cloud.
 - 2026-12-03 · Học vượt: xong bước là mở bước sau ngay (bỏ luật 1 ngày thật = 1 ngày học); chọn tốc độ 12/9/6 tháng; thi vượt chặng ≥ 80%. Bài chia thẻ nhỏ, Nghe và Nói mỗi kỹ năng ≥ 25% giờ, thêm đề, AI giám khảo Nói (Gemini free). Mục tiêu UI và tốc độ ≥ 8/10; owner chỉ quan tâm cái người học thấy. Sprint [Q35–Q41](../wip/2026-12-03-sprint-learn-ahead.md).
 - 2026-11-23 · Lộ trình đi từ begin tới 7.0, phát triển toàn diện 4 kỹ năng; "chữ ↔ âm" của từng từ (theo giảng viên) là mạch học bắt buộc ngay từ Tiền IELTS. Làm xong tất cả rồi release PROD, owner đã cho toàn quyền.
 - 2026-11-15 · Worker exam-prep phải hiện trên panel AI_coordinator (localhost:4401): `tools/claude-worker.sh ... <wip-file>` (tham số thứ 7) tự gọi `register-external` lúc bắt đầu và `--end` lúc xong.

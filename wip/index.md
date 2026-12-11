@@ -6,11 +6,11 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | --- | --- | --- | --- |
 | 2026-12-10 | Lộ trình: bài Phát âm đã đạt thì bước tự tích xong | ✅ xong | [road-pron-done](2026-12-10-road-pron-done.md) |
 | 2026-12-10 | Phát âm: bỏ 0.75×, Enter, tải trước, nộp chạy nền | ✅ xong · đã deploy PROD | [pron-smooth](2026-12-10-pron-smooth.md) |
-| 2026-12-08 | Động từ bất quy tắc: bảng + luyện | ✅ xong (chưa deploy) | [irregular-verbs](2026-12-08-irregular-verbs.md) |
-| 2026-12-08 | Làm sai thì làm lại rồi nộp lại (Ngữ pháp, nhóm từ, thẻ ngữ pháp) | ✅ xong (chưa deploy) | [retry-wrong](2026-12-08-retry-wrong.md) |
+| 2026-12-08 | Động từ bất quy tắc: bảng + luyện | ✅ xong · đã deploy PROD | [irregular-verbs](2026-12-08-irregular-verbs.md) |
+| 2026-12-08 | Làm sai thì làm lại rồi nộp lại (Ngữ pháp, nhóm từ, thẻ ngữ pháp) | ✅ xong · đã deploy PROD | [retry-wrong](2026-12-08-retry-wrong.md) |
 | 2026-12-08 | Mockup ↔ web giống nhau (hành vi, màu, giao diện) + bớt trống màn học | ✅ xong · release v0.4.0 | [mockup-web-sync](2026-12-08-mockup-web-sync.md) |
-| 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | 🔄 P1–P6 xong (deploy e6c9f0cc), đang P7 | [refactor-principles](2026-12-08-refactor-principles.md) |
-| 2026-12-08 | Mở đăng ký + hiện mật khẩu + đăng nhập Google | 🔄 đang làm | [open-signup-google](2026-12-08-open-signup-google.md) |
+| 2026-12-08 | Nguyên tắc thiết kế + refactor toàn bộ code (file ≤ 200 dòng) | ✅ xong · deploy PROD 63ff7f2d | [refactor-principles](2026-12-08-refactor-principles.md) |
+| 2026-12-08 | Mở đăng ký + hiện mật khẩu + đăng nhập Google | 🔄 đăng ký đã mở PROD · chờ owner tạo OAuth Google | [open-signup-google](2026-12-08-open-signup-google.md) |
 | 2026-12-07 | Từ vựng: Gốc từ thấy ngay + Gia sư AI giống mockup (Q36e) | ⏳ trong hàng đợi | [roots-tutor](2026-12-07-roots-tutor.md) |
 | 2026-12-07 | Lộ trình: bỏ cuộn lồng cột phải, banner không che nút (Q36d) | ⏳ trong hàng đợi | [road-side-scroll](2026-12-07-road-side-scroll.md) |
 | 2026-12-07 | Màn học: căn đều, Ctrl nghe lại + tốc độ, nhập lại khi sai, giữ trạng thái (Q36c) | ⏳ trong hàng đợi | [lesson-screens](2026-12-07-lesson-screens.md) |

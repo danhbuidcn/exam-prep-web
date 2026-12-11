@@ -1,7 +1,7 @@
 # Mở đăng ký + hiện mật khẩu + đăng nhập Google
 
 ## Handoff
-- Web + migration đã commit `899798a9` (chưa deploy).
+- 2026-12-11: web (63ff7f2d) + migration đã lên PROD; PROD đã mở đăng ký + tự xác nhận email; thử đăng ký thật trên PROD có phiên đăng nhập ngay (đã xoá user tạm). Còn: owner tạo OAuth Client Google; mobile tạm dừng.
 - Mobile tạm dừng theo owner ("chưa cần làm mobile"): code đã viết nằm trong `git stash` "mobile: show-password + Google sign-in (paused, owner 2026-12-08)".
 - Bước kế: owner duyệt quyền → PATCH auth PROD (`disable_signup=false`, `mailer_autoconfirm=true`) → `npx supabase db push` → deploy web trong worktree sạch (docs/release.md).
 - Google: chờ owner tạo OAuth Client trong Google Cloud, rồi bật provider Google ở Supabase (nút tự hiện).
@@ -25,9 +25,10 @@ Người lạ tự tạo tài khoản; ô mật khẩu có nút con mắt; nút 
 - [x] Web: nút Google (`signInWithGoogle` + `/auth/callback`), tự hiện khi Supabase bật Google (`lib/auth/google-enabled.ts`); 16 test auth qua
 - [x] Migration `20261208100001_oauth_signup_consent.sql`: Google → ghi đồng ý Điều khoản + tên hiển thị từ Google; thử local OK
 - [-] Mobile: tạm dừng theo owner; code trong `git stash`
-- [ ] PROD: `disable_signup=false`, `mailer_autoconfirm=true`, thêm `examprep://**` vào redirect
-- [ ] Cập nhật docs/decisions.md
-- [ ] Test + deploy web + migration
+- [x] PROD: `disable_signup=false`, `mailer_autoconfirm=true` → API trả đúng; thử đăng ký PROD có phiên ngay. Bỏ `examprep://**` vì mobile tạm dừng
+- [x] Cập nhật docs/decisions.md (dòng 2026-12-11)
+- [x] Test + deploy web + migration: verify xanh (web 192, core 557, api 97), deploy PROD READY, `/signup` 200, migration `oauth_signup_consent` đã có trên PROD (deploy.sh kiểm)
 - [ ] Lỗi giao diện: chờ owner nói rõ màn/lỗi
+- [ ] Google: owner tạo OAuth Client (Client ID/Secret) → bật provider Google ở Supabase PROD
 
 ### Kết quả
