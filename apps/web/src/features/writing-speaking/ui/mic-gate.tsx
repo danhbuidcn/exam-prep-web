@@ -27,26 +27,26 @@ export function MicGate({
             <Mic className="size-8" aria-hidden />
           </span>
           {mic === "unsupported" ? (
-            <p>{tr("s4.noMic")}</p>
+            <p>{tr("writingSpeaking.noMic")}</p>
           ) : mic === "denied" ? (
             <>
-              <h1 className="text-xl font-semibold">{tr("s4.micDeniedTitle")}</h1>
-              <p className="text-sm text-muted-foreground">{tr("s4.micDeniedBody")}</p>
+              <h1 className="text-xl font-semibold">{tr("writingSpeaking.micDeniedTitle")}</h1>
+              <p className="text-sm text-muted-foreground">{tr("writingSpeaking.micDeniedBody")}</p>
               <ol className="list-decimal space-y-1 pl-5 text-left text-sm">
-                <li>{tr("s4.micStep1")}</li>
-                <li>{tr("s4.micStep2")}</li>
-                <li>{tr("s4.micStep3")}</li>
+                <li>{tr("writingSpeaking.micStep1")}</li>
+                <li>{tr("writingSpeaking.micStep2")}</li>
+                <li>{tr("writingSpeaking.micStep3")}</li>
               </ol>
               <button type="button" className={primaryBtn} onClick={onAsk}>
-                {tr("s4.retry")}
+                {tr("writingSpeaking.retry")}
               </button>
             </>
           ) : (
             <>
-              <h1 className="text-xl font-semibold">{tr("s4.micAskTitle")}</h1>
-              <p className="text-sm text-muted-foreground">{tr("s4.micAskBody")}</p>
+              <h1 className="text-xl font-semibold">{tr("writingSpeaking.micAskTitle")}</h1>
+              <p className="text-sm text-muted-foreground">{tr("writingSpeaking.micAskBody")}</p>
               <button type="button" className={primaryBtn} onClick={onAsk}>
-                {tr("s4.micAllow")}
+                {tr("writingSpeaking.micAllow")}
               </button>
             </>
           )}

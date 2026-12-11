@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { writingSpeakingListVi } from "../vi/writing-speaking-list";
 
 export const writingSpeakingListEn = {
-  s4: {
+  writingSpeaking: {
     writing: "Writing",
     speaking: "Speaking",
     write: "Writing",

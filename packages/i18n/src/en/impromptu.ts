@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { impromptuVi } from "../vi/impromptu";
 
 export const impromptuEn = {
-  s4: {
+  writingSpeaking: {
     impTitle: "Nói ngay",
     impDesc: "Impromptu — speak right away, no preparation. Spin a topic and answer.",
     history: "History",

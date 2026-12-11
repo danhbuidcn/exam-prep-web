@@ -17,7 +17,7 @@ export function QuotaBanner({ list, locale }: { list: { aiAvailable: boolean; qu
   return (
     <div role="status" className="flex items-start gap-2 rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
-      <span>{t(locale, list.aiAvailable ? "s4.quotaOut" : "s4.noKey")}</span>
+      <span>{t(locale, list.aiAvailable ? "writingSpeaking.quotaOut" : "writingSpeaking.noKey")}</span>
     </div>
   );
 }
@@ -26,9 +26,9 @@ export function Empty({ locale, href }: { locale: Locale; href: string }) {
   return (
     <div className={cn(card, "flex flex-col items-center gap-3 py-10 text-center")}>
       <BookOpen className="size-8 text-muted-foreground" aria-hidden />
-      <p>{t(locale, "s4.empty")}</p>
+      <p>{t(locale, "writingSpeaking.empty")}</p>
       <Link href={href} className={outlineBtn}>
-        {t(locale, "s4.clearFilter")}
+        {t(locale, "writingSpeaking.clearFilter")}
       </Link>
     </div>
   );

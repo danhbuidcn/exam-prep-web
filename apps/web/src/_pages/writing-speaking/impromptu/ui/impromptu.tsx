@@ -64,7 +64,7 @@ export function ImpromptuHome({
       ]);
       setTopic(res);
     } catch {
-      toast.error(tr("s4.empty"));
+      toast.error(tr("writingSpeaking.empty"));
     } finally {
       setSpinning(false);
     }
@@ -79,7 +79,7 @@ export function ImpromptuHome({
       router.push(`/ielts/impromptu/run/${attemptId}`);
     } catch {
       setStarting(false);
-      toast.error(tr("s4.submitFailed"));
+      toast.error(tr("writingSpeaking.submitFailed"));
     }
   };
 
@@ -87,7 +87,7 @@ export function ImpromptuHome({
     <div className="min-h-screen">
       <WsHeader
         exit={{
-          label: tr("s4.list"),
+          label: tr("writingSpeaking.list"),
           onClick: () => {
             if (topic && exits === 0) {
               setTopic(null);
@@ -95,14 +95,14 @@ export function ImpromptuHome({
             } else router.push("/ielts/dashboard");
           },
         }}
-        title={tr("s4.impTitle")}
+        title={tr("writingSpeaking.impTitle")}
       >
         <SettingsButton settings={settings} update={update} locale={locale} initialOpen={openSettings} />
       </WsHeader>
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <div className="min-w-0 space-y-5">
           <ImpromptuTabs active="practice" locale={locale} />
-          <p className="text-sm text-muted-foreground">{tr("s4.impDesc")}</p>
+          <p className="text-sm text-muted-foreground">{tr("writingSpeaking.impDesc")}</p>
           <Segmented
             label="Part"
             value={part}
@@ -118,7 +118,7 @@ export function ImpromptuHome({
               ["3", "Part 3"],
             ]}
           />
-          <div role="group" aria-label={tr("s4.category")} className="flex flex-wrap gap-2">
+          <div role="group" aria-label={tr("writingSpeaking.category")} className="flex flex-wrap gap-2">
             {CATS[Number(part)].map((c) => (
               <button
                 key={c}
@@ -133,7 +133,7 @@ export function ImpromptuHome({
                   cat === c ? "border-primary bg-primary/10 font-medium text-primary-text" : "bg-card hover:bg-muted",
                 )}
               >
-                {c === "random" ? tr("s4.catRandom") : tr(`s4.cat.${c}`)}
+                {c === "random" ? tr("writingSpeaking.catRandom") : tr(`writingSpeaking.cat.${c}`)}
               </button>
             ))}
           </div>
@@ -142,14 +142,14 @@ export function ImpromptuHome({
               <>
                 <Shuffle className="size-10 animate-spin text-primary-text [animation-duration:900ms]" aria-hidden />
                 <p className="text-muted-foreground" role="status">
-                  {tr("s4.spinning")}
+                  {tr("writingSpeaking.spinning")}
                 </p>
               </>
             ) : topic ? (
               <>
                 <span className="inline-flex rounded-full border px-3 py-1 text-xs font-medium">
                   Part {topic.part}
-                  {topic.category ? ` · ${tr(`s4.cat.${topic.category}`)}` : ""}
+                  {topic.category ? ` · ${tr(`writingSpeaking.cat.${topic.category}`)}` : ""}
                 </span>
                 <p className="text-2xl font-semibold">{topic.title}</p>
                 {topic.cue && (
@@ -162,20 +162,20 @@ export function ImpromptuHome({
                 <div className="flex flex-wrap justify-center gap-2">
                   <button type="button" className={primaryBtn} disabled={starting} onClick={() => void begin()}>
                     <Zap className="size-4" aria-hidden />
-                    {tr("s4.start")}
+                    {tr("writingSpeaking.start")}
                   </button>
                   <button type="button" className={outlineBtn} onClick={() => void spin()}>
-                    {tr("s4.spinAgain")}
+                    {tr("writingSpeaking.spinAgain")}
                   </button>
                 </div>
               </>
             ) : (
               <>
                 <Zap className="size-10 text-primary-text" aria-hidden />
-                <p className="text-muted-foreground">{tr("s4.pressSpin")}</p>
+                <p className="text-muted-foreground">{tr("writingSpeaking.pressSpin")}</p>
                 <button type="button" className={cn(primaryBtn, "h-14 min-w-40 text-base")} onClick={() => void spin()}>
                   <Shuffle className="size-5" aria-hidden />
-                  {tr("s4.spin")}
+                  {tr("writingSpeaking.spin")}
                 </button>
               </>
             )}

@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { irregularVerbsVi } from "../vi/irregular-verbs";
 
 export const irregularVerbsEn = {
-  iv: {
+  irregularVerbs: {
     sub: "{n} common verbs, learned by how they change · {k} known",
     mode: "Mode",
     table: "Table",

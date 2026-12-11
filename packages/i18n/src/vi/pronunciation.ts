@@ -1,5 +1,5 @@
 export const pronunciationVi = {
-  pron: {
+  pronunciation: {
     title: "Lộ trình phát âm",
     listTitle: "Phát âm",
     doNext: "Làm bước tiếp",

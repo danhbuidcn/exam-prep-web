@@ -6,18 +6,18 @@ import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 export function RecentImpromptu({ recent, locale }: { recent: ImpromptuHistory; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   return (
-    <aside aria-label={tr("s4.recent")} className="min-w-0 space-y-2 lg:sticky lg:top-20">
+    <aside aria-label={tr("writingSpeaking.recent")} className="min-w-0 space-y-2 lg:sticky lg:top-20">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">{tr("s4.recent")}</h2>
+        <h2 className="text-sm font-semibold">{tr("writingSpeaking.recent")}</h2>
         <Link
           href="/ielts/impromptu/history"
           className="inline-flex min-h-9 items-center text-sm font-medium text-primary-text hover:underline"
         >
-          {tr("s4.history")}
+          {tr("writingSpeaking.history")}
         </Link>
       </div>
       {recent.length === 0 ? (
-        <p className="rounded-2xl border bg-card p-4 text-sm text-muted-foreground">{tr("s4.histEmpty")}</p>
+        <p className="rounded-2xl border bg-card p-4 text-sm text-muted-foreground">{tr("writingSpeaking.histEmpty")}</p>
       ) : (
         <ul className="space-y-2">
           {recent.map((x) => (
@@ -37,7 +37,7 @@ export function RecentImpromptu({ recent, locale }: { recent: ImpromptuHistory; 
                   <b className="text-sm tabular-nums">{band(x.band)}</b>
                 ) : (
                   <span className="text-xs text-muted-foreground">
-                    {x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}
+                    {x.status === "recording" ? tr("writingSpeaking.unfinished") : tr("writingSpeaking.st.grading")}
                   </span>
                 )}
               </Link>

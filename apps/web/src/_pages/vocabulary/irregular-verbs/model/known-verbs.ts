@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 export function useKnownVerbs(userId: string) {
-  const key = `iv.known.${userId}`;
+  const key = `irregularVerbs.known.${userId}`;
   const [known, setKnown] = useState<Set<string>>(new Set());
   useEffect(() => {
     try {

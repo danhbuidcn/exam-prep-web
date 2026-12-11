@@ -27,7 +27,7 @@ export function LetterStage({
   const right = full ? (item.type === "group" ? groupLetters(full) : (full.silent ?? [])) : [];
   return (
     <>
-      <div className="pn-tiles" role="group" aria-label={tr("pron.lettersOf", { w: item.word ?? "" })}>
+      <div className="pn-tiles" role="group" aria-label={tr("pronunciation.lettersOf", { w: item.word ?? "" })}>
         {letters.map((ch, i) => {
           const on = item.type === "group" ? draft.multi.includes(i) : draft.sel === i;
           const tone = full ? (right.includes(i) ? (item.type === "silent" ? "ok mute" : "ok") : on ? "bad" : "dim") : null;
@@ -88,7 +88,7 @@ export function SyllableStage({
   return (
     <>
       <b className="pn-hint">{item.word}</b>
-      <div className="pn-tiles syl" role="group" aria-label={tr("pron.syllables")}>
+      <div className="pn-tiles syl" role="group" aria-label={tr("pronunciation.syllables")}>
         {syllables.map((syllable, i) => {
           const on = draft.sel === i;
           const tone = full ? (i === full.answer ? "ok" : on ? "bad" : "dim") : null;

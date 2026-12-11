@@ -54,8 +54,8 @@ export function MatchStep({
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold">{tr("grp.s.match")}</h2>
-        <p className="text-sm text-muted-foreground">{tr("grp.s.matchHint")}</p>
+        <h2 className="text-xl font-bold">{tr("wordGroups.s.match")}</h2>
+        <p className="text-sm text-muted-foreground">{tr("wordGroups.s.matchHint")}</p>
       </div>
       <ul className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:grid-cols-[minmax(0,180px)_1fr] sm:gap-3">
         {leftRows.map((word, row) => {
@@ -107,10 +107,10 @@ export function MatchStep({
       </ul>
       <div className="flex min-h-11 items-center justify-between gap-3">
         <p role="status" className={cn("text-sm font-medium", complete ? "text-success" : "text-destructive")}>
-          {complete ? tr("grp.s.matchDone") : wrong !== null ? tr("grp.s.matchWrong") : ""}
+          {complete ? tr("wordGroups.s.matchDone") : wrong !== null ? tr("wordGroups.s.matchWrong") : ""}
         </p>
         <Button size="form" className="rounded-2xl font-bold" disabled={!complete} onClick={onNext} autoFocus>
-          {tr("grp.s.next")}
+          {tr("wordGroups.s.next")}
         </Button>
       </div>
     </section>

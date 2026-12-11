@@ -34,14 +34,14 @@ export function MilestoneConditions({ shown, estimated, locale }: { shown: Shown
   return (
     <section className="rcard" aria-labelledby="ms-conds">
       <div className="rch sp">
-        <h2 id="ms-conds">{tr("ms.conds")}</h2>
-        <span className={cn("chip", met === 3 ? "ok" : "warn")}>{fill(tr("ms.condsMet"), { n: met })}</span>
+        <h2 id="ms-conds">{tr("milestone.conds")}</h2>
+        <span className={cn("chip", met === 3 ? "ok" : "warn")}>{fill(tr("milestone.condsMet"), { n: met })}</span>
       </div>
       <ol className="tr-cl" data-testid="milestone-conditions">
         <Condition
           ok={overallOk}
           title={fill(tr("road.msCond.overall"), { b: shown.target.toFixed(1) })}
-          you={fill(tr("ms.you"), { v: shown.overall.toFixed(1) })}
+          you={fill(tr("milestone.you"), { v: shown.overall.toFixed(1) })}
           locale={locale}
         />
         <Condition
@@ -49,8 +49,8 @@ export function MilestoneConditions({ shown, estimated, locale }: { shown: Shown
           title={fill(tr("road.msCond.skills"), { b: floor.toFixed(1) })}
           you={
             skillsOk
-              ? tr("ms.allSkills")
-              : fill(tr("ms.lowSkills"), {
+              ? tr("milestone.allSkills")
+              : fill(tr("milestone.lowSkills"), {
                   list: shown.lowSkills.map((s) => `${tr(`skill.${s}`)} ${shown.bands[s].toFixed(1)}`).join(", "),
                   b: floor.toFixed(1),
                 })
@@ -68,20 +68,20 @@ export function MilestoneConditions({ shown, estimated, locale }: { shown: Shown
         </Condition>
         <Condition
           ok={wordsOk}
-          title={fill(tr("ms.condWords"), { n: number(shown.wordsNeeded) })}
+          title={fill(tr("milestone.condWords"), { n: number(shown.wordsNeeded) })}
           you={
-            fill(tr("ms.wordsYou"), { x: number(shown.words), n: number(shown.wordsNeeded) }) +
-            (wordsOk ? "" : fill(tr("ms.wordsShort"), { n: number(shown.wordsMissing) }))
+            fill(tr("milestone.wordsYou"), { x: number(shown.words), n: number(shown.wordsNeeded) }) +
+            (wordsOk ? "" : fill(tr("milestone.wordsShort"), { n: number(shown.wordsMissing) }))
           }
           locale={locale}
         >
           <span className={cn("rbar tr-wb", !wordsOk && "low")}>
             <i style={{ width: `${Math.max(3, Math.min(100, Math.round((shown.words / shown.wordsNeeded) * 100)))}%` }} />
           </span>
-          <small className="tr-note">{tr("ms.wordsNote")}</small>
+          <small className="tr-note">{tr("milestone.wordsNote")}</small>
         </Condition>
       </ol>
-      {estimated && <p className="tr-note">{tr("ms.estimated")}</p>}
+      {estimated && <p className="tr-note">{tr("milestone.estimated")}</p>}
     </section>
   );
 }
@@ -109,7 +109,7 @@ function Condition({
         <small>{you}</small>
         {children}
       </div>
-      <span className={cn("chip", ok ? "ok" : "warn")}>{t(locale, ok ? "ms.ok" : "ms.miss")}</span>
+      <span className={cn("chip", ok ? "ok" : "warn")}>{t(locale, ok ? "milestone.ok" : "milestone.miss")}</span>
     </li>
   );
 }

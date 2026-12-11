@@ -4,11 +4,9 @@ import { useState, useTransition } from "react";
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { writingSpeakingApiAction } from "@/shared/api";
-import { fill } from "@/shared/lib";
+import { cn, fill } from "@/shared/lib";
 import { t, type Locale } from "@exam-prep/i18n";
-import { cn } from "@/shared/lib";
-import { SaveChip } from "@/features/writing-speaking";
-import { chip, primaryBtn } from "@/features/writing-speaking";
+import { SaveChip, chip, primaryBtn } from "@/features/writing-speaking";
 import { CheckResult, SentenceCard } from "./rewrite-card-types";
 import { SayAgain } from "./say-again";
 
@@ -52,10 +50,10 @@ export function SentenceCardView({
         const res = await writingSpeakingApiAction<CheckResult>("POST", `${base}/check`, { text, mode });
         if (res.status === "done") {
           setResult(res);
-          if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
-        } else toast.error(tr(res.status === "quota" ? "s4.quotaLocked" : "s4.checkFailed"));
+          if (res.xp) toast.success(fill(tr("writingSpeaking.xpGained"), { n: res.xp }));
+        } else toast.error(tr(res.status === "quota" ? "writingSpeaking.quotaLocked" : "writingSpeaking.checkFailed"));
       } catch {
-        toast.error(tr("s4.checkFailed"));
+        toast.error(tr("writingSpeaking.checkFailed"));
       }
     });
   const reveal = () =>
@@ -64,7 +62,7 @@ export function SentenceCardView({
         await writingSpeakingApiAction("POST", `${base}/reveal`);
         setRevealed(true);
       } catch {
-        toast.error(tr("s4.checkFailed"));
+        toast.error(tr("writingSpeaking.checkFailed"));
       }
     });
 
@@ -73,19 +71,19 @@ export function SentenceCardView({
     <article className="space-y-3 rounded-2xl border p-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className={cn(chip, "border-primary/30 text-primary-text")}>
-          {tr(`s4.short.${c.criterion === "lexical" ? "vocabulary" : c.criterion}`)}
+          {tr(`writingSpeaking.short.${c.criterion === "lexical" ? "vocabulary" : c.criterion}`)}
         </span>
-        <b>{tr(skill === "writing" ? "s4.youWrote" : "s4.youSaid")}</b>
-        {c.start && <span className={cn(chip, "border-success/40 bg-success/10 text-success")}>{tr("s4.startHere")}</span>}
-        {c.old && <span className={cn(chip, "text-muted-foreground")}>{tr("s4.oldCard")}</span>}
+        <b>{tr(skill === "writing" ? "writingSpeaking.youWrote" : "writingSpeaking.youSaid")}</b>
+        {c.start && <span className={cn(chip, "border-success/40 bg-success/10 text-success")}>{tr("writingSpeaking.startHere")}</span>}
+        {c.old && <span className={cn(chip, "text-muted-foreground")}>{tr("writingSpeaking.oldCard")}</span>}
       </div>
       <p className="rounded-xl bg-destructive/8 px-3 py-2 text-sm">{c.original}</p>
-      <p className="text-xs text-muted-foreground">{fill(tr("s4.issuesInSentence"), { n: c.issues.length })}</p>
+      <p className="text-xs text-muted-foreground">{fill(tr("writingSpeaking.issuesInSentence"), { n: c.issues.length })}</p>
       {!readOnly && (
         <>
           <textarea
             value={text}
-            aria-label={tr("s4.rewriteLabel")}
+            aria-label={tr("writingSpeaking.rewriteLabel")}
             onChange={(e) => {
               setText(e.target.value);
               setMode("typed");
@@ -101,7 +99,7 @@ export function SentenceCardView({
           />
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className={primaryBtn} disabled={!canCheck || pending || !text.trim()} onClick={check}>
-              {canCheck ? tr("s4.checkMine") : tr("s4.quotaLocked")}
+              {canCheck ? tr("writingSpeaking.checkMine") : tr("writingSpeaking.quotaLocked")}
               {canCheck && <kbd className="hidden rounded bg-white/20 px-1.5 text-[11px] font-medium sm:inline">Ctrl+Enter</kbd>}
             </button>
             {skill === "speaking" && (
@@ -115,7 +113,7 @@ export function SentenceCardView({
             )}
             {!revealed && (
               <button type="button" className="h-11 px-3 text-sm font-medium hover:underline" disabled={pending} onClick={reveal}>
-                {tr("s4.showAnswer")}
+                {tr("writingSpeaking.showAnswer")}
               </button>
             )}
           </div>
@@ -124,7 +122,7 @@ export function SentenceCardView({
       {result && (
         <div className="space-y-2 rounded-xl bg-muted p-3 text-sm" role="status">
           <div className="flex flex-wrap items-center gap-2">
-            <b>{fill(tr("s4.fixedXY"), { a: result.fixedCount, b: result.total })}</b>
+            <b>{fill(tr("writingSpeaking.fixedXY"), { a: result.fixedCount, b: result.total })}</b>
             <span
               className={cn(
                 chip,
@@ -135,7 +133,13 @@ export function SentenceCardView({
                     : "border-destructive/40 text-destructive",
               )}
             >
-              {tr(status === "all" ? "s4.fixedAll" : status === "part" ? "s4.fixedPart" : "s4.fixedNone")}
+              {tr(
+                status === "all"
+                  ? "writingSpeaking.fixedAll"
+                  : status === "part"
+                    ? "writingSpeaking.fixedPart"
+                    : "writingSpeaking.fixedNone",
+              )}
             </span>
           </div>
           {result.feedback && <p>{result.feedback}</p>}
@@ -150,11 +154,11 @@ export function SentenceCardView({
               );
             })}
           </ul>
-          <p className="text-xs font-semibold text-muted-foreground">{tr("s4.upgradedSample")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{tr("writingSpeaking.upgradedSample")}</p>
           <p className="text-success">{result.upgraded}</p>
           {result.keepPhrases.length > 0 && (
             <>
-              <p className="text-xs font-semibold text-muted-foreground">{tr("s4.keepPhrases")}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{tr("writingSpeaking.keepPhrases")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {result.keepPhrases.map((k) => (
                   <SaveChip key={k.phrase} text={k.phrase} sourceTitle="feedback" locale={locale} />
@@ -171,7 +175,7 @@ export function SentenceCardView({
                 setText(c.original);
               }}
             >
-              {tr("s4.tryAgain")}
+              {tr("writingSpeaking.tryAgain")}
             </button>
           )}
         </div>
@@ -187,7 +191,7 @@ export function SentenceCardView({
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted-foreground">{tr("s4.answerNoXp")}</p>
+          <p className="text-xs text-muted-foreground">{tr("writingSpeaking.answerNoXp")}</p>
         </div>
       )}
     </article>

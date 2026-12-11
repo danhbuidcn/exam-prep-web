@@ -25,11 +25,11 @@ export function ExercisePanel({
   return (
     <section className="pn-panel pn-q" data-testid="pn-item" data-type={item.type}>
       <div className="pn-qh">
-        <span className="pn-chip-t">{tr(`pron.type.${item.type}`)}</span>
+        <span className="pn-chip-t">{tr(`pronunciation.type.${item.type}`)}</span>
         {redo && (
           <span className="pn-chip-t warn">
             <Repeat className="size-3" aria-hidden />
-            {tr("pron.redoChip")}
+            {tr("pronunciation.redoChip")}
           </span>
         )}
       </div>
@@ -43,7 +43,7 @@ export function ExercisePanel({
           onDraft={setDraft}
           onPlay={play}
           onSubmit={() => check()}
-          onPickFirst={() => toast(tr("pron.pickFirst"), { description: tr("pron.pickFirstBody") })}
+          onPickFirst={() => toast(tr("pronunciation.pickFirst"), { description: tr("pronunciation.pickFirstBody") })}
         />
         {item.type === "say" && !checked && (
           <div className="pn-micw">
@@ -52,7 +52,7 @@ export function ExercisePanel({
               className={cn("pn-mic", recorder.recording && "on")}
               onClick={() => void record()}
               disabled={busy === "say"}
-              aria-label={tr(recorder.recording ? "pron.recStop" : "pron.rec")}
+              aria-label={tr(recorder.recording ? "pronunciation.recStop" : "pronunciation.rec")}
               data-testid="pn-mic"
             >
               {busy === "say" ? (
@@ -63,7 +63,9 @@ export function ExercisePanel({
                 <Mic className="size-[30px]" aria-hidden />
               )}
             </button>
-            <span className="pn-hintline">{tr(busy === "say" ? "pron.grading" : recorder.recording ? "pron.recOn" : "pron.recHint")}</span>
+            <span className="pn-hintline">
+              {tr(busy === "say" ? "pronunciation.grading" : recorder.recording ? "pronunciation.recOn" : "pronunciation.recHint")}
+            </span>
           </div>
         )}
       </div>

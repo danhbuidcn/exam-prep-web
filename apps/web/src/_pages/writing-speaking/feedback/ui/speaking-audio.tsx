@@ -17,10 +17,10 @@ export function SpeedBar({ wpm, locale }: { wpm: number; locale: Locale }) {
     <div className="space-y-1">
       <div className="flex items-center justify-between text-xs">
         <span className="font-medium">
-          {tr("s4.speed")}: {fill(tr("s4.wpm"), { n: wpm })}
+          {tr("writingSpeaking.speed")}: {fill(tr("writingSpeaking.wpm"), { n: wpm })}
         </span>
         <span className={cn(chip, zone === "ideal" ? "border-success/40 text-success" : "border-warning/40 text-warning")}>
-          {tr(`s4.zone.${zone}`)}
+          {tr(`writingSpeaking.zone.${zone}`)}
         </span>
       </div>
       <div className="relative h-2.5 rounded-full bg-muted">
@@ -49,7 +49,7 @@ export function PlayButton({ attemptId, index, locale }: { attemptId: string; in
   return (
     <button
       type="button"
-      aria-label={t(locale, "s4.listen")}
+      aria-label={t(locale, "writingSpeaking.listen")}
       disabled={busy}
       className="grid size-8 shrink-0 place-items-center rounded-full border hover:bg-muted"
       onClick={async () => {
@@ -58,7 +58,7 @@ export function PlayButton({ attemptId, index, locale }: { attemptId: string; in
           const { url } = await writingSpeakingApiAction<{ url: string }>("GET", `/ielts/speaking/attempts/${attemptId}/audio/${index}`);
           await new Audio(url).play();
         } catch {
-          toast.error(t(locale, "s4.checkFailed"));
+          toast.error(t(locale, "writingSpeaking.checkFailed"));
         } finally {
           setBusy(false);
         }

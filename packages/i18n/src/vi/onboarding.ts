@@ -19,7 +19,7 @@ export const onboardingVi = {
   moduleUnsure: "Chưa chắc",
   moduleUnsureHint: "Mình sẽ dùng Academic",
   obQ4: "Bạn đã thi IELTS chưa?",
-  exp: {
+  experience: {
     first: "Lần đầu",
     mock: "Đã thi thử",
     real: "Đã thi thật",

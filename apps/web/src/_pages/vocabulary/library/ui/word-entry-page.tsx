@@ -28,12 +28,12 @@ export async function WordEntryPage({ params }: { params: Promise<{ lemma: strin
       ))}
       {page.group && (
         <p className="flex flex-wrap items-center gap-3 rounded-2xl bg-secondary px-4 py-3">
-          <span>{fill(tr("grp.e.belongs"), { title: locale === "vi" ? page.group.titleVi : page.group.titleEn })}</span>
+          <span>{fill(tr("wordGroups.e.belongs"), { title: locale === "vi" ? page.group.titleVi : page.group.titleEn })}</span>
           <Link
             href={`/ielts/vocab/group/${page.group.slug}`}
             className="inline-flex h-10 items-center rounded-2xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/85"
           >
-            {tr("grp.e.learnGroup")}
+            {tr("wordGroups.e.learnGroup")}
           </Link>
         </p>
       )}

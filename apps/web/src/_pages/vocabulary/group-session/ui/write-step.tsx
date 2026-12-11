@@ -33,7 +33,7 @@ export function WriteStep({ id, group, locale, onNext }: { id: string; group: Gr
   const good = result?.status === "done" && result.grammarOk;
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.write")}</span>
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.s.write")}</span>
       <p className="text-[19px] font-semibold leading-7">{group.exercises.write?.promptVi}</p>
       <p className="flex flex-wrap gap-1.5">
         {group.words.map((w) => (
@@ -50,12 +50,12 @@ export function WriteStep({ id, group, locale, onNext }: { id: string; group: Gr
           setSentence(e.target.value);
           setResult(null);
         }}
-        aria-label={tr("grp.s.writeBox")}
+        aria-label={tr("wordGroups.s.writeBox")}
         className="min-h-28 w-full field-sizing-content rounded-2xl border border-input bg-card p-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
       />
       {result?.status === "few" && (
         <p role="status" className="text-sm text-destructive">
-          {fill(tr("grp.s.writeFew"), { n: result.used.length })}
+          {fill(tr("wordGroups.s.writeFew"), { n: result.used.length })}
         </p>
       )}
       {result?.status === "done" && (
@@ -66,27 +66,28 @@ export function WriteStep({ id, group, locale, onNext }: { id: string; group: Gr
             good ? "border-success/40 bg-success/8" : "border-amber-500/50 bg-amber-500/10",
           )}
         >
-          <b>{tr(good ? "grp.s.writeOk" : "grp.s.writeFix")}</b> · {fill(tr("grp.s.writeUsed"), { words: result.used.join(", ") })}
+          <b>{tr(good ? "wordGroups.s.writeOk" : "wordGroups.s.writeFix")}</b> ·{" "}
+          {fill(tr("wordGroups.s.writeUsed"), { words: result.used.join(", ") })}
           {result.noteVi && <p className="mt-1">{result.noteVi}</p>}
         </div>
       )}
       {result && ["unavailable", "quota", "timeout", "error"].includes(result.status) && (
         <p role="status" className="text-sm text-muted-foreground">
-          {tr("grp.s.writeNoAi")}
+          {tr("wordGroups.s.writeNoAi")}
         </p>
       )}
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="ghost" className="h-11 rounded-2xl px-4" onClick={onNext}>
-          {tr("grp.s.skip")}
+          {tr("wordGroups.s.skip")}
         </Button>
         {result?.status === "done" ? (
           <Button className="h-11 rounded-2xl px-4 font-bold" onClick={onNext}>
-            {tr("grp.s.next")}
+            {tr("wordGroups.s.next")}
           </Button>
         ) : (
           <Button className="h-11 rounded-2xl px-4 font-bold" disabled={pending || !sentence.trim()} onClick={check}>
             {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-            {tr(pending ? "grp.s.checking" : "grp.s.check")}
+            {tr(pending ? "wordGroups.s.checking" : "wordGroups.s.check")}
           </Button>
         )}
       </div>

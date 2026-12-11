@@ -55,37 +55,40 @@ export function SettingsButton({
     <>
       <button
         type="button"
-        aria-label={tr("s4.settings")}
+        aria-label={tr("writingSpeaking.settings")}
         onClick={() => setOpen(true)}
         className="grid size-11 place-items-center rounded-full hover:bg-muted"
       >
         <SlidersHorizontal className="size-5" aria-hidden />
       </button>
-      <EditDialog open={open} onOpenChange={setOpen} title={tr("s4.settings")} closeLabel={tr("s4.close")}>
+      <EditDialog open={open} onOpenChange={setOpen} title={tr("writingSpeaking.settings")} closeLabel={tr("writingSpeaking.close")}>
         {row(
-          tr("s4.setSound"),
-          <Switch checked={settings.sound} onCheckedChange={(v) => update({ sound: v })} aria-label={tr("s4.setSound")} />,
+          tr("writingSpeaking.setSound"),
+          <Switch checked={settings.sound} onCheckedChange={(v) => update({ sound: v })} aria-label={tr("writingSpeaking.setSound")} />,
         )}
         <div className="space-y-2 border-b py-3">
-          <span className="text-sm">{tr("s4.setPrep")}</span>
+          <span className="text-sm">{tr("writingSpeaking.setPrep")}</span>
           <Segmented
-            label={tr("s4.setPrep")}
+            label={tr("writingSpeaking.setPrep")}
             value={settings.prep}
             full
             onChange={(v) => update({ prep: v })}
             options={[
-              ["0", tr("s4.prepOff")],
-              ["30", tr("s4.prep30")],
-              ["60", tr("s4.prep60")],
+              ["0", tr("writingSpeaking.prepOff")],
+              ["30", tr("writingSpeaking.prep30")],
+              ["60", tr("writingSpeaking.prep60")],
             ]}
           />
         </div>
-        {row(tr("s4.setVi"), <Switch checked={settings.vi} onCheckedChange={(v) => update({ vi: v })} aria-label={tr("s4.setVi")} />)}
         {row(
-          tr("s4.setHints"),
-          <Switch checked={settings.hints} onCheckedChange={(v) => update({ hints: v })} aria-label={tr("s4.setHints")} />,
+          tr("writingSpeaking.setVi"),
+          <Switch checked={settings.vi} onCheckedChange={(v) => update({ vi: v })} aria-label={tr("writingSpeaking.setVi")} />,
         )}
-        <p className="pt-2 text-xs text-muted-foreground">{tr("s4.setLocal")}</p>
+        {row(
+          tr("writingSpeaking.setHints"),
+          <Switch checked={settings.hints} onCheckedChange={(v) => update({ hints: v })} aria-label={tr("writingSpeaking.setHints")} />,
+        )}
+        <p className="pt-2 text-xs text-muted-foreground">{tr("writingSpeaking.setLocal")}</p>
       </EditDialog>
     </>
   );

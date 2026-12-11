@@ -40,7 +40,7 @@ export function useShadowRecording(lesson: Lesson, playback: ReturnType<typeof u
       if (!heard.text.trim()) return setNote("silent");
       const result = await scoreShadowAction<Result>(lesson.id, at, heard.text);
       setResults((r) => ({ ...r, [at]: result }));
-      if (result.xp) toast.success(fill(tr("s6.sh.xp"), { n: result.xp }));
+      if (result.xp) toast.success(fill(tr("shadowing.xp"), { n: result.xp }));
     } catch {
       setNote("noSpeech");
     } finally {

@@ -111,12 +111,12 @@ export function useWritingDraft(data: WritingTaking, locale: Locale, roadNode: s
           localStorage.removeItem(localKey(attemptId, x.task));
         } catch {}
       }
-      if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
+      if (res.xp) toast.success(fill(tr("writingSpeaking.xpGained"), { n: res.xp }));
       router.push(withRoadNode(`/ielts/feedback/writing/${attemptId}`, roadNode));
     } catch {
       submittedRef.current = false;
       setSubmitting(false);
-      toast.error(tr("s4.submitFailed"));
+      toast.error(tr("writingSpeaking.submitFailed"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, data.tasks, router, roadNode]);
@@ -128,7 +128,7 @@ export function useWritingDraft(data: WritingTaking, locale: Locale, roadNode: s
   const remaining = totalSeconds - elapsed;
   useEffect(() => {
     if (whole && remaining <= 0 && !submittedRef.current) {
-      toast(tr("s4.timesUp"));
+      toast(tr("writingSpeaking.timesUp"));
       void doSubmit();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

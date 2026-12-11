@@ -14,15 +14,15 @@ export async function ImpromptuHistoryPage() {
   const tr = (key: string) => t(locale, key);
   return (
     <div className="min-h-screen">
-      <WsHeader exit={{ label: tr("s4.impTitle"), href: "/ielts/impromptu" }} title={tr("s4.history")} />
+      <WsHeader exit={{ label: tr("writingSpeaking.impTitle"), href: "/ielts/impromptu" }} title={tr("writingSpeaking.history")} />
       <div className="mx-auto max-w-2xl space-y-3 px-4 py-6">
         <ImpromptuTabs active="history" locale={locale} />
-        <h1 className="sr-only">{tr("s4.history")}</h1>
+        <h1 className="sr-only">{tr("writingSpeaking.history")}</h1>
         {items.length === 0 ? (
           <div className={cn(card, "flex flex-col items-center gap-3 py-10 text-center")}>
-            <p className="text-muted-foreground">{tr("s4.histEmpty")}</p>
+            <p className="text-muted-foreground">{tr("writingSpeaking.histEmpty")}</p>
             <Link href="/ielts/impromptu" className={primaryBtn}>
-              {tr("s4.spin")}
+              {tr("writingSpeaking.spin")}
             </Link>
           </div>
         ) : (
@@ -42,11 +42,11 @@ export async function ImpromptuHistoryPage() {
                   </span>
                   {x.band !== null ? (
                     <b className="tabular-nums">
-                      {tr("s4.band")} {band(x.band)}
+                      {tr("writingSpeaking.band")} {band(x.band)}
                     </b>
                   ) : (
                     <span className={cn(chip, "text-muted-foreground")}>
-                      {x.status === "recording" ? tr("s4.unfinished") : tr("s4.st.grading")}
+                      {x.status === "recording" ? tr("writingSpeaking.unfinished") : tr("writingSpeaking.st.grading")}
                     </span>
                   )}
                 </Link>

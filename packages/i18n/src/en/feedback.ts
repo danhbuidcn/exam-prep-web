@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { feedbackVi } from "../vi/feedback";
 
 export const feedbackEn = {
-  s4: {
+  writingSpeaking: {
     fbTitle: "Feedback",
     fbAll: "All",
     fbEmptyHint: "Nothing graded yet. Here are 2 samples.",

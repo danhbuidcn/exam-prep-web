@@ -14,9 +14,9 @@ function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
   if (header.tier === "pre") {
     out.push({
       id: "foundation",
-      title: t(locale, "dash.tipFoundationTitle"),
-      body: t(locale, "dash.tipFoundationBody"),
-      action: { label: t(locale, "dash.tipFoundationTry"), href: "/ielts/mock-tests?tab=topic" },
+      title: t(locale, "dashboard.tipFoundationTitle"),
+      body: t(locale, "dashboard.tipFoundationBody"),
+      action: { label: t(locale, "dashboard.tipFoundationTry"), href: "/ielts/mock-tests?tab=topic" },
       links: [
         { label: t(locale, "kind.grammar"), href: "/ielts/grammar" },
         { label: t(locale, "kind.vocab_new"), href: "/ielts/vocab" },
@@ -27,9 +27,9 @@ function suggestionsFor(header: DashboardHeader, locale: Locale): Suggestion[] {
   if (!header.hasPlacement) {
     out.push({
       id: "placement",
-      title: t(locale, "dash.tipPlacementTitle"),
-      body: t(locale, "dash.tipPlacementBody"),
-      action: { label: t(locale, "diag.start"), href: "/ielts/diagnostic" },
+      title: t(locale, "dashboard.tipPlacementTitle"),
+      body: t(locale, "dashboard.tipPlacementBody"),
+      action: { label: t(locale, "diagnostic.start"), href: "/ielts/diagnostic" },
     });
   }
   return out;
@@ -56,25 +56,25 @@ function Greeting({
     <section className={cn(card, "space-y-4 p-4 md:p-6")} data-testid="greeting">
       <div>
         <h1 className="text-2xl font-semibold">
-          {header.name ? fill(t(locale, "dash.hello"), { name: header.name }) : t(locale, "dash.helloAnon")}
+          {header.name ? fill(t(locale, "dashboard.hello"), { name: header.name }) : t(locale, "dashboard.helloAnon")}
         </h1>
         <p className="text-sm text-muted-foreground">
           {date}
-          {header.daysToExam != null && ` · ${fill(t(locale, "dash.daysToExam"), { n: header.daysToExam })}`}
+          {header.daysToExam != null && ` · ${fill(t(locale, "dashboard.daysToExam"), { n: header.daysToExam })}`}
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-muted p-3">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Flame className="size-4 text-warning" aria-hidden />
-            {t(locale, metToday ? "goal.metToday" : "dash.streak")}
+            {t(locale, metToday ? "goal.metToday" : "dashboard.streak")}
           </p>
-          <p className="mt-1 text-lg font-semibold">{streak == null ? "—" : fill(t(locale, "dash.streakDays"), { n: streak })}</p>
+          <p className="mt-1 text-lg font-semibold">{streak == null ? "—" : fill(t(locale, "dashboard.streakDays"), { n: streak })}</p>
         </div>
         <div className="rounded-2xl bg-muted p-3">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Target className="size-4 text-primary-text" aria-hidden />
-            {t(locale, "dash.band")}
+            {t(locale, "dashboard.band")}
           </p>
           <p className="mt-1 text-lg font-semibold" data-testid="band-pair">
             {band(header.predicted)} → {band(header.target)}
@@ -123,7 +123,7 @@ export async function DashboardPage() {
           "flex min-h-11 items-center justify-between p-4 text-sm font-semibold text-primary-text hover:bg-muted lg:col-start-2 lg:row-start-3",
         )}
       >
-        {t(locale, "dash.seeStats")}
+        {t(locale, "dashboard.seeStats")}
         <ArrowRight className="size-4" aria-hidden />
       </Link>
     </div>

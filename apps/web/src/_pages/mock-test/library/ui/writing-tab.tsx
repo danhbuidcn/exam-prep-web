@@ -32,13 +32,13 @@ export async function WritingTab({
   const byType = query.by === "type";
   const topics = [...new Set(list.tests.map((x) => x.topic).filter(Boolean))] as string[];
   const filters: ListFilterDef[] = [
-    { key: "topic", label: tr("list.f.topic"), options: topics.map((x) => ({ value: x, label: tr(`s4.wtopic.${x}`) })) },
+    { key: "topic", label: tr("list.f.topic"), options: topics.map((x) => ({ value: x, label: tr(`writingSpeaking.wtopic.${x}`) })) },
     {
       key: "type",
       label: tr("list.f.type"),
       options: [...T1_TYPES, ...(module === "general" ? ["letter"] : []), ...T2_TYPES].map((x) => ({
         value: x,
-        label: tr(`s4.type.${x}`),
+        label: tr(`writingSpeaking.type.${x}`),
       })),
     },
   ];
@@ -46,23 +46,27 @@ export async function WritingTab({
   const picked = query.pick ? list.tests.find((x) => x.id === query.pick) : undefined;
   const other = module === "academic" ? "general" : "academic";
   const typeName = (x: WritingList["tests"][number]) =>
-    `${tr(`s4.type.${x.task1.type}`)}${x.task1.tone ? ` (${tr(`s4.tone.${x.task1.tone}`)})` : ""} · ${tr(`s4.type.${x.task2.type}`)}`;
+    `${tr(`writingSpeaking.type.${x.task1.type}`)}${x.task1.tone ? ` (${tr(`writingSpeaking.tone.${x.task1.tone}`)})` : ""} · ${tr(`writingSpeaking.type.${x.task2.type}`)}`;
 
   return (
     <>
       <p className="text-sm text-muted-foreground">
-        <span className="font-medium text-foreground">{tr(module === "academic" ? "s4.academic" : "s4.general")}</span>
+        <span className="font-medium text-foreground">
+          {tr(module === "academic" ? "writingSpeaking.academic" : "writingSpeaking.general")}
+        </span>
         {" · "}
         <Link
           href={href({ module: other, topic: undefined, pick: undefined })}
           className="text-primary-text underline-offset-2 hover:underline"
         >
-          {fill(tr("s4.switchTo"), { name: tr(other === "academic" ? "s4.academic" : "s4.general") })}
+          {fill(tr("writingSpeaking.switchTo"), {
+            name: tr(other === "academic" ? "writingSpeaking.academic" : "writingSpeaking.general"),
+          })}
         </Link>
       </p>
       <QuotaBanner list={list} locale={locale} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="radiogroup" aria-label={tr("s4.byType")} className="inline-flex gap-0.5 rounded-full bg-muted p-1">
+        <div role="radiogroup" aria-label={tr("writingSpeaking.byType")} className="inline-flex gap-0.5 rounded-full bg-muted p-1">
           <Link
             role="radio"
             aria-checked={!byType}
@@ -72,7 +76,7 @@ export async function WritingTab({
               !byType ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground",
             )}
           >
-            {tr("s4.byTopic")}
+            {tr("writingSpeaking.byTopic")}
           </Link>
           <Link
             role="radio"
@@ -83,13 +87,13 @@ export async function WritingTab({
               byType ? "bg-card text-primary-text shadow-sm" : "text-muted-foreground",
             )}
           >
-            {tr("s4.byType")}
+            {tr("writingSpeaking.byType")}
           </Link>
         </div>
         {random && (
           <Link href={href({ pick: random.id })} scroll={false} className={outlineBtn}>
             <Shuffle className="size-4" aria-hidden />
-            {tr("s4.random")}
+            {tr("writingSpeaking.random")}
           </Link>
         )}
       </div>
@@ -111,13 +115,13 @@ export async function WritingTab({
                   return (
                     <li key={type} className="flex items-center justify-between gap-3 py-3">
                       <div className="min-w-0">
-                        <p className="font-semibold">{tr(`s4.type.${type}`)}</p>
+                        <p className="font-semibold">{tr(`writingSpeaking.type.${type}`)}</p>
                         <p className="text-sm text-muted-foreground">
-                          {tr(`s4.typeDesc.${type}`)} · {fill(tr("s4.typeDone"), { a: done, b: tests.length })}
+                          {tr(`writingSpeaking.typeDesc.${type}`)} · {fill(tr("writingSpeaking.typeDone"), { a: done, b: tests.length })}
                         </p>
                       </div>
                       <Link href={href({ pick: next.id })} scroll={false} className={cn(outlineBtn, "h-10 shrink-0 px-4")}>
-                        {tr("s4.practiceNew")}
+                        {tr("writingSpeaking.practiceNew")}
                       </Link>
                     </li>
                   );
@@ -153,12 +157,14 @@ export async function WritingTab({
                     </span>
                     <span className="min-w-0 space-y-0.5">
                       <b className="block">{x.name}</b>
-                      <span className="block text-sm text-muted-foreground">{tr("s4.wTestMeta")}</span>
+                      <span className="block text-sm text-muted-foreground">{tr("writingSpeaking.wTestMeta")}</span>
                       <span className="block text-sm text-muted-foreground">{typeName(x)}</span>
                       <span className="flex flex-wrap gap-1.5 pt-1">
-                        {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("s4.new")}</span>}
-                        {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("s4.done")}</span>}
-                        {x.openAttemptId && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.continue")}</span>}
+                        {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("writingSpeaking.new")}</span>}
+                        {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("writingSpeaking.done")}</span>}
+                        {x.openAttemptId && (
+                          <span className={cn(chip, "border-warning/40 text-warning")}>{tr("writingSpeaking.continue")}</span>
+                        )}
                       </span>
                     </span>
                   </Link>
@@ -173,7 +179,7 @@ export async function WritingTab({
           kind="writing"
           testId={picked.id}
           title={picked.name}
-          subtitle={`${tr(picked.module === "academic" ? "s4.academic" : "s4.general")} · ${typeName(picked)}`}
+          subtitle={`${tr(picked.module === "academic" ? "writingSpeaking.academic" : "writingSpeaking.general")} · ${typeName(picked)}`}
           closeHref={href({ pick: undefined })}
           locale={locale}
         />

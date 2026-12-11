@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { writingSpeakingResultVi } from "../vi/writing-speaking-result";
 
 export const writingSpeakingResultEn = {
-  s4: {
+  writingSpeaking: {
     promptLabel: "Question",
     essayLabel: "Task {n} answer",
     wResultTitle: "Writing result",

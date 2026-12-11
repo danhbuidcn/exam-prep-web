@@ -1,5 +1,5 @@
 export const feedbackVi = {
-  s4: {
+  writingSpeaking: {
     fbTitle: "Nhận xét",
     fbAll: "Tất cả",
     fbEmptyHint: "Chưa có bài nào được chấm. Xem 2 bài mẫu dưới đây.",

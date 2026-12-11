@@ -31,7 +31,7 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
       const res = await runMilestoneCheckAction(view.m);
       if (!res.ok) {
         setFailed(true);
-        toast.error(tr("ms.gradeFailed"));
+        toast.error(tr("milestone.gradeFailed"));
         return;
       }
       const last = res.view.last!;
@@ -44,10 +44,10 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
   };
 
   const title = graded
-    ? fill(tr(pass ? "ms.titlePass" : "ms.titleFail"), { m: view.m })
+    ? fill(tr(pass ? "milestone.titlePass" : "milestone.titleFail"), { m: view.m })
     : view.state === "passed"
-      ? fill(tr("ms.titlePass"), { m: view.m })
-      : fill(tr("ms.titleCheck"), { m: view.m });
+      ? fill(tr("milestone.titlePass"), { m: view.m })
+      : fill(tr("milestone.titleCheck"), { m: view.m });
   const attempt = graded ? graded.attempt : view.attempt;
 
   return (
@@ -65,13 +65,13 @@ export function MilestoneScreen({ view, locale }: { view: MilestoneView; locale:
           <span className="tr-hic">{pass ? <Trophy className="size-10" aria-hidden /> : <Target className="size-10" aria-hidden />}</span>
           <h1>{title}</h1>
           <p className="rmut">
-            {tr("ms.sub")}
-            {attempt > 1 && ` · ${fill(tr("ms.subAttempt"), { n: attempt })}`}
+            {tr("milestone.sub")}
+            {attempt > 1 && ` · ${fill(tr("milestone.subAttempt"), { n: attempt })}`}
           </p>
           <div className="tr-band">
-            <span>{tr("ms.band")}</span>
+            <span>{tr("milestone.band")}</span>
             <b>{shown.overall.toFixed(1)}</b>
-            <small>{fill(tr("ms.target"), { b: shown.target.toFixed(1) })}</small>
+            <small>{fill(tr("milestone.target"), { b: shown.target.toFixed(1) })}</small>
           </div>
         </section>
 

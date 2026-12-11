@@ -49,7 +49,7 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
         <button
           type="button"
           onClick={later}
-          aria-label={t(locale, "dash.later")}
+          aria-label={t(locale, "dashboard.later")}
           className="-m-2 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
         >
           <X className="size-4" aria-hidden />
@@ -80,7 +80,7 @@ export function SuggestionCard({ suggestions, locale }: { suggestions: Suggestio
           onClick={later}
           className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-muted"
         >
-          {t(locale, "dash.later")}
+          {t(locale, "dashboard.later")}
         </button>
       </div>
     </section>

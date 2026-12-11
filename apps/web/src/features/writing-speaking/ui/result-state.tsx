@@ -17,7 +17,7 @@ export function BackLink({ locale }: { locale: Locale }) {
   return (
     <Link href="/ielts/feedback" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
       <ChevronLeft className="size-4" aria-hidden />
-      {t(locale, "s4.feedbackBack")}
+      {t(locale, "writingSpeaking.feedbackBack")}
     </Link>
   );
 }
@@ -63,29 +63,29 @@ export function StateCard({
   const [pending, start] = useTransition();
   const title =
     state === "grading"
-      ? tr("s4.grading")
+      ? tr("writingSpeaking.grading")
       : state === "quota"
-        ? tr("s4.quotaTitle")
+        ? tr("writingSpeaking.quotaTitle")
         : state === "nokey"
-          ? tr("s4.noKeyTitle")
+          ? tr("writingSpeaking.noKeyTitle")
           : state === "failed"
-            ? fill(tr("s4.failedTitle"), { reason: tr(`s4.reason.${reason ?? "unknown"}`) })
+            ? fill(tr("writingSpeaking.failedTitle"), { reason: tr(`writingSpeaking.reason.${reason ?? "unknown"}`) })
             : state === "waiting_whisper"
-              ? tr("s4.waitWhisperTitle")
+              ? tr("writingSpeaking.waitWhisperTitle")
               : state === "none"
-                ? tr("s4.noneTitle")
-                : tr("s4.shortTitle");
+                ? tr("writingSpeaking.noneTitle")
+                : tr("writingSpeaking.shortTitle");
   const hint =
     state === "grading"
-      ? tr("s4.gradingHint")
+      ? tr("writingSpeaking.gradingHint")
       : state === "quota"
-        ? tr("s4.quotaHint")
+        ? tr("writingSpeaking.quotaHint")
         : state === "nokey"
-          ? tr("s4.noKeyHint")
+          ? tr("writingSpeaking.noKeyHint")
           : state === "waiting_whisper"
-            ? tr("s4.waitWhisperHint")
+            ? tr("writingSpeaking.waitWhisperHint")
             : state === "none"
-              ? tr("s4.noneHint")
+              ? tr("writingSpeaking.noneHint")
               : null;
   const Icon = state === "grading" ? Clock : AlertTriangle;
   return (
@@ -102,7 +102,7 @@ export function StateCard({
       />
       <h2 className="text-lg font-semibold">{title}</h2>
       {hint && <p className="max-w-lg text-sm text-muted-foreground">{hint}</p>}
-      {state === "waiting_whisper" && <code className="rounded-lg bg-muted px-3 py-1.5 text-xs">{tr("s4.whisperCmd")}</code>}
+      {state === "waiting_whisper" && <code className="rounded-lg bg-muted px-3 py-1.5 text-xs">{tr("writingSpeaking.whisperCmd")}</code>}
       {extra}
       {state === "failed" && regrade && (
         <button
@@ -113,16 +113,16 @@ export function StateCard({
             start(async () => {
               try {
                 await writingSpeakingApiAction("POST", regrade.path, regrade.body);
-                toast.success(tr("s4.regradeSent"));
+                toast.success(tr("writingSpeaking.regradeSent"));
                 router.refresh();
               } catch {
-                toast.error(tr("s4.checkFailed"));
+                toast.error(tr("writingSpeaking.checkFailed"));
               }
             })
           }
         >
           <RotateCcw className="size-4" aria-hidden />
-          {tr("s4.regrade")}
+          {tr("writingSpeaking.regrade")}
         </button>
       )}
     </section>

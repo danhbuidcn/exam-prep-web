@@ -57,7 +57,7 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
           <li key={o.idea}>
             <b>{o.idea}</b>
             <br />
-            <span className="text-muted-foreground">{tr("s4.upgradedLabel")}</span> {o.upgraded}
+            <span className="text-muted-foreground">{tr("writingSpeaking.upgradedLabel")}</span> {o.upgraded}
           </li>
         ))}
       </ol>
@@ -66,17 +66,17 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
     left = (
       <div className="flex flex-col items-center gap-2 py-8 text-muted-foreground">
         <BookOpen className="size-7" aria-hidden />
-        <p>{tr("s4.noModel")}</p>
+        <p>{tr("writingSpeaking.noModel")}</p>
       </div>
     );
 
   return (
     <section className={cn(card, "space-y-4")}>
-      <h2 className="font-semibold">{tr("s4.detail")}</h2>
+      <h2 className="font-semibold">{tr("writingSpeaking.detail")}</h2>
       <div role="tablist" className="flex flex-wrap gap-1">
         {CRITS.map((c) => (
           <button key={c} type="button" role="tab" aria-selected={crit === c} onClick={() => setCrit(c)} className={tabCls(crit === c)}>
-            {tr(`s4.short.${c === "lexical" ? "vocabulary" : c}`)}
+            {tr(`writingSpeaking.short.${c === "lexical" ? "vocabulary" : c}`)}
           </button>
         ))}
       </div>
@@ -92,7 +92,7 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
                 onClick={() => setMode(m)}
                 className={segCls(mode === m)}
               >
-                {tr(`s4.mode.${m}`)}
+                {tr(`writingSpeaking.mode.${m}`)}
               </button>
             ))}
           </div>
@@ -108,7 +108,7 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
               <Distribution dist={r.vocab_distribution as Record<string, number>} locale={locale} />
               {r.rephrase.length > 0 && (
                 <div>
-                  <h3 className="mb-2 text-sm font-semibold">{tr("s4.repeated")}</h3>
+                  <h3 className="mb-2 text-sm font-semibold">{tr("writingSpeaking.repeated")}</h3>
                   <div className="space-y-2">
                     {r.rephrase.map((p) => (
                       <div key={p.phrase} className="text-sm">
@@ -126,7 +126,7 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
             </>
           )}
           <div>
-            <h3 className="text-sm font-semibold">{fill(tr("s4.issuesN"), { n: issues.length })}</h3>
+            <h3 className="text-sm font-semibold">{fill(tr("writingSpeaking.issuesN"), { n: issues.length })}</h3>
             {issues.length ? (
               <div className="divide-y">
                 {issues.map((i, k) => (
@@ -134,7 +134,7 @@ export function WritingDetail({ task, locale, initialTab }: { task: Task; locale
                 ))}
               </div>
             ) : (
-              <p className="py-2 text-sm text-muted-foreground">{tr("s4.noIssues")}</p>
+              <p className="py-2 text-sm text-muted-foreground">{tr("writingSpeaking.noIssues")}</p>
             )}
           </div>
         </div>

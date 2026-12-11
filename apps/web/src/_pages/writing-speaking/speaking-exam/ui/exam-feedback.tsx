@@ -25,7 +25,7 @@ export function ExamFeedback({ last, nextLabel, onNext, locale }: { last: Graded
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {CRITERIA.map((c) => (
           <span key={c} className="flex min-w-0 flex-col gap-1 rounded-xl bg-muted p-2">
-            <small className="text-xs text-muted-foreground">{tr(`s4.exam.crit.${c}`)}</small>
+            <small className="text-xs text-muted-foreground">{tr(`writingSpeaking.exam.crit.${c}`)}</small>
             <b className="text-lg text-primary-text">{band(last.bands[c])}</b>
           </span>
         ))}
@@ -35,12 +35,12 @@ export function ExamFeedback({ last, nextLabel, onNext, locale }: { last: Graded
         <span>{last.comment}</span>
       </p>
       <div className="rounded-xl bg-primary/10 p-3">
-        <small className="text-xs text-muted-foreground">{tr("s4.exam.say")}</small>
+        <small className="text-xs text-muted-foreground">{tr("writingSpeaking.exam.say")}</small>
         <p className="mt-1 text-sm">“{last.better_answer}”</p>
       </div>
       {!!last.mispronounced.length && (
         <p className="flex flex-wrap items-center gap-1.5 text-sm">
-          <small className="text-xs text-muted-foreground">{tr("s4.exam.pron")}</small>
+          <small className="text-xs text-muted-foreground">{tr("writingSpeaking.exam.pron")}</small>
           {last.mispronounced.map((m) => (
             <span key={m.word} title={m.tip} className="rounded-full bg-muted px-2.5 py-1 text-xs">
               {m.word}

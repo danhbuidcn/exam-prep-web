@@ -38,8 +38,8 @@ export async function LessonsPage({ searchParams }: { searchParams: Promise<{ ta
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-2xl font-semibold">{t(locale, "s6.lessons.title")}</h1>
-        <p className="text-muted-foreground">{t(locale, "s6.lessons.sub")}</p>
+        <h1 className="text-2xl font-semibold">{t(locale, "lessons.title")}</h1>
+        <p className="text-muted-foreground">{t(locale, "lessons.sub")}</p>
       </header>
       <LessonsList lessons={shown.map(card)} allLessons={lessonsIn(locale).map(card)} tab={tab} criterion={criterion} locale={locale} />
     </div>

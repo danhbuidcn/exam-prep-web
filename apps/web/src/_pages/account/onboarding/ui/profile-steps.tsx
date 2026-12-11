@@ -62,7 +62,7 @@ export function ExperienceStep({ d, set, tr }: StepProps) {
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-3" role="radiogroup">
         {EXPERIENCES.map((x) => (
-          <Option key={x} on={d.exam_experience === x} label={tr(`exp.${x}`)} onClick={() => set({ exam_experience: x })} />
+          <Option key={x} on={d.exam_experience === x} label={tr(`experience.${x}`)} onClick={() => set({ exam_experience: x })} />
         ))}
       </div>
       {d.exam_experience && d.exam_experience !== "first" && (

@@ -37,11 +37,11 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
       key: "topic",
       label: tr("list.f.topic"),
       options: [
-        ...P1.map((c) => ({ value: `p1_${c}`, label: `P1 · ${tr(`s4.cat.${c}`)}` })),
-        ...P2.map((c) => ({ value: `p2_${c}`, label: `P2 · ${tr(`s4.cat.${c}`)}` })),
+        ...P1.map((c) => ({ value: `p1_${c}`, label: `P1 · ${tr(`writingSpeaking.cat.${c}`)}` })),
+        ...P2.map((c) => ({ value: `p2_${c}`, label: `P2 · ${tr(`writingSpeaking.cat.${c}`)}` })),
         ...["opinion", "cause", "effect", "pros_cons", "compare", "change", "predict", "solution"].map((c) => ({
           value: `p3_${c}`,
-          label: `P3 · ${tr(`s4.cat.${c}`)}`,
+          label: `P3 · ${tr(`writingSpeaking.cat.${c}`)}`,
         })),
       ],
     },
@@ -51,35 +51,35 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
   const first = (pred: (x: SpeakingList["tests"][number]) => boolean) =>
     (list.tests.find((x) => pred(x) && !x.done) ?? list.tests.find(pred))?.id;
   const meta = (x: SpeakingList["tests"][number]) =>
-    `P1 ${x.part1.map((c) => tr(`s4.cat.${c}`)).join(", ")} · P2 ${tr(`s4.cat.${x.part2}`)} · P3 ${tr(`s4.cat.${x.part3}`)}`;
+    `P1 ${x.part1.map((c) => tr(`writingSpeaking.cat.${c}`)).join(", ")} · P2 ${tr(`writingSpeaking.cat.${x.part2}`)} · P3 ${tr(`writingSpeaking.cat.${x.part3}`)}`;
   const chipLink = (cat: string, id: string | undefined) =>
     id ? (
       <Link key={cat} href={href({ pick: id })} scroll={false} className={fchip(false)}>
-        {tr(`s4.cat.${cat}`)}
+        {tr(`writingSpeaking.cat.${cat}`)}
       </Link>
     ) : (
       <span key={cat} className={cn(fchip(false), "opacity-45")} aria-disabled>
-        {tr(`s4.cat.${cat}`)}
+        {tr(`writingSpeaking.cat.${cat}`)}
       </span>
     );
 
   return (
     <>
       <QuotaBanner list={list} locale={locale} />
-      <section aria-label={tr("s4.exam.enter")} className={cn(card, "flex flex-wrap items-center gap-3")}>
+      <section aria-label={tr("writingSpeaking.exam.enter")} className={cn(card, "flex flex-wrap items-center gap-3")}>
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-text">
           <Mic className="size-5" aria-hidden />
         </span>
         <span className="min-w-0 flex-1 basis-56">
-          <b className="block">{tr("s4.exam.enter")}</b>
-          <span className="block text-sm text-muted-foreground">{tr("s4.exam.enterHint")}</span>
+          <b className="block">{tr("writingSpeaking.exam.enter")}</b>
+          <span className="block text-sm text-muted-foreground">{tr("writingSpeaking.exam.enterHint")}</span>
         </span>
         <span className="flex flex-wrap gap-2">
           <Link href="/ielts/speaking/exam?mode=quick" className={primaryBtn}>
-            {tr("s4.exam.enterQuick")}
+            {tr("writingSpeaking.exam.enterQuick")}
           </Link>
           <Link href="/ielts/speaking/exam?mode=full" className={outlineBtn}>
-            {tr("s4.exam.enterFull")}
+            {tr("writingSpeaking.exam.enterFull")}
           </Link>
         </span>
       </section>
@@ -87,7 +87,7 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
         {random && (
           <Link href={href({ pick: random.id })} scroll={false} className={outlineBtn}>
             <Shuffle className="size-4" aria-hidden />
-            {tr("s4.random")}
+            {tr("writingSpeaking.random")}
           </Link>
         )}
       </div>
@@ -113,13 +113,15 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
               </span>
               <span className="min-w-0 space-y-0.5">
                 <b className="block">{x.name}</b>
-                <span className="block text-sm text-muted-foreground">{tr("s4.sTestMeta")}</span>
+                <span className="block text-sm text-muted-foreground">{tr("writingSpeaking.sTestMeta")}</span>
                 <span className="block text-sm text-muted-foreground">{meta(x)}</span>
                 <span className="flex flex-wrap gap-1.5 pt-1">
-                  {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("s4.new")}</span>}
-                  {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("s4.done")}</span>}
+                  {x.isNew && <span className={cn(chip, "border-primary/40 text-primary-text")}>{tr("writingSpeaking.new")}</span>}
+                  {x.done && <span className={cn(chip, "border-success/40 text-success")}>{tr("writingSpeaking.done")}</span>}
                   {x.open && x.open.answered > 0 && (
-                    <span className={cn(chip, "border-warning/40 text-warning")}>{fill(tr("s4.resumeCount"), { n: x.open.answered })}</span>
+                    <span className={cn(chip, "border-warning/40 text-warning")}>
+                      {fill(tr("writingSpeaking.resumeCount"), { n: x.open.answered })}
+                    </span>
                   )}
                 </span>
               </span>
@@ -128,7 +130,7 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
         </ListGrid>
       </ListFrame>
       <section className={cn(card, "space-y-3")}>
-        <h2 className="text-lg font-semibold">{tr("s4.p1Topics")}</h2>
+        <h2 className="text-lg font-semibold">{tr("writingSpeaking.p1Topics")}</h2>
         <div className="flex flex-wrap gap-2">
           {P1.map((c) =>
             chipLink(
@@ -139,7 +141,7 @@ export async function SpeakingTab({ locale, query, href }: { locale: Locale; que
         </div>
       </section>
       <section className={cn(card, "space-y-3")}>
-        <h2 className="text-lg font-semibold">{tr("s4.p2Cards")}</h2>
+        <h2 className="text-lg font-semibold">{tr("writingSpeaking.p2Cards")}</h2>
         <div className="flex flex-wrap gap-2">
           {P2.map((c) =>
             chipLink(

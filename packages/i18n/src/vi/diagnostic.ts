@@ -1,5 +1,5 @@
 export const diagnosticVi = {
-  diag: {
+  diagnostic: {
     title: "Tìm band khởi đầu",
     lead: "Khoảng 10 phút · tự đổi độ khó · cập nhật lộ trình ngay",
     steps: "3 phần Đọc → 3 phần Nghe. Không tính giờ, không hiện đúng/sai.",

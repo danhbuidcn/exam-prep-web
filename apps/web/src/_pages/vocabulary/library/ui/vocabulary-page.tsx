@@ -106,12 +106,12 @@ function Tabs({ top, tab, locale }: { top: (typeof TOP)[number]; tab: Tab; local
     <>
       <LinkSwitch
         label={tr("vocab.title")}
-        items={TOP.map((g) => ({ href: tabHref(g.tabs[0]), label: tr(`grp.tab.${g.key}`), active: g === top }))}
+        items={TOP.map((g) => ({ href: tabHref(g.tabs[0]), label: tr(`wordGroups.tab.${g.key}`), active: g === top }))}
       />
       {top.tabs.length > 1 && (
         <LinkSwitch
-          label={tr("grp.tab.lib")}
-          items={top.tabs.map((x) => ({ href: tabHref(x), label: tr(`grp.libSub.${x}`), active: x === tab }))}
+          label={tr("wordGroups.tab.lib")}
+          items={top.tabs.map((x) => ({ href: tabHref(x), label: tr(`wordGroups.libSub.${x}`), active: x === tab }))}
         />
       )}
     </>

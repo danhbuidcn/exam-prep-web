@@ -37,9 +37,9 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
       return (
         <section key={k} className="space-y-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">{tr(`s6.sh.kind.${k}`)}</h2>
+            <h2 className="text-lg font-semibold">{tr(`shadowing.kind.${k}`)}</h2>
             <Link href={tabHref(k)} className="text-sm font-medium text-primary-text hover:underline">
-              {tr("s6.sh.seeAll")}
+              {tr("shadowing.seeAll")}
             </Link>
           </div>
           <div className="-mx-1 flex snap-x gap-3 overflow-x-auto scroll-fade-x px-1 pb-2">
@@ -64,16 +64,21 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
     tab === "saved" ? (
       <Empty
         icon={Bookmark}
-        title={tr("s6.sh.emptySavedTitle")}
-        desc={tr("s6.sh.emptySaved")}
+        title={tr("shadowing.emptySavedTitle")}
+        desc={tr("shadowing.emptySaved")}
         action={
           <Button variant="outline" nativeButton={false} render={<Link href="/ielts/shadowing" />}>
-            {tr("s6.sh.seeAllLessons")}
+            {tr("shadowing.seeAllLessons")}
           </Button>
         }
       />
     ) : tab === "user" ? (
-      <Empty icon={Download} title={tr("s6.sh.emptyUserTitle")} desc={tr("s6.sh.emptyUser")} action={<OwnAudioForm locale={locale} />} />
+      <Empty
+        icon={Download}
+        title={tr("shadowing.emptyUserTitle")}
+        desc={tr("shadowing.emptyUser")}
+        action={<OwnAudioForm locale={locale} />}
+      />
     ) : undefined;
 
   const filters: ListFilterDef[] = [
@@ -83,11 +88,11 @@ export function ShadowingLibrary({ items, locale }: { items: ShadowLesson[]; loc
 
   return (
     <div className="space-y-4">
-      <h1 className="sr-only">{tr("s6.sh.title")}</h1>
-      <p className="text-muted-foreground">{tr("s6.sh.lead")}</p>
+      <h1 className="sr-only">{tr("shadowing.title")}</h1>
+      <p className="text-muted-foreground">{tr("shadowing.lead")}</p>
       <ListFrame
         locale={locale}
-        placeholder={tr("s6.sh.search")}
+        placeholder={tr("shadowing.search")}
         filters={filters}
         state={{ q, filters: { ...(level !== "all" && { level }), ...(topic !== "all" && { topic }) }, page: 1, size: PAGE }}
         total={list.length}

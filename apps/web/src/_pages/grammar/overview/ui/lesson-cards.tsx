@@ -110,7 +110,9 @@ export function LessonCards({ cards, locale, children }: { cards: Card[]; locale
           <Burst />
           <Sprout size={88} />
           <h2 className={heading}>{tr("grammar.cards.doneTitle")}</h2>
-          <p className={say}>{checks.length > 0 ? tr("grammar.cards.doneScore", { x: right, n: checks.length }) : tr("grammar.cards.doneNoScore")}</p>
+          <p className={say}>
+            {checks.length > 0 ? tr("grammar.cards.doneScore", { x: right, n: checks.length }) : tr("grammar.cards.doneNoScore")}
+          </p>
         </section>
       )}
 

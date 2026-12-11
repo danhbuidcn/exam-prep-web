@@ -16,7 +16,7 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
   const last = graded[graded.length - 1]?.result;
   const again = (
     <button type="button" className={primaryBtn} onClick={() => void record()}>
-      {tr("s4.exam.again")}
+      {tr("writingSpeaking.exam.again")}
     </button>
   );
   if (phase === "rec")
@@ -27,7 +27,7 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
         className={cn(primaryBtn, "h-14 min-w-44 bg-destructive text-white hover:bg-destructive/85")}
       >
         <Square className="size-4 fill-current" aria-hidden />
-        {tr("s4.exam.stopSend")}
+        {tr("writingSpeaking.exam.stopSend")}
       </button>
     );
   if (phase === "ready" || phase === "prep")
@@ -35,10 +35,10 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
       <>
         <button type="button" onClick={() => void record()} className={cn(primaryBtn, "h-14 min-w-44")}>
           <Mic className="size-5" aria-hidden />
-          {tr(q.part === 2 ? "s4.exam.startP2" : "s4.exam.start")}
+          {tr(q.part === 2 ? "writingSpeaking.exam.startP2" : "writingSpeaking.exam.start")}
         </button>
         <p className="max-w-sm text-center text-xs text-muted-foreground">
-          {phase === "prep" ? tr("s4.exam.prepHint") : fill(tr("s4.exam.recHint"), { n: q.speakSeconds })}
+          {phase === "prep" ? tr("writingSpeaking.exam.prepHint") : fill(tr("writingSpeaking.exam.recHint"), { n: q.speakSeconds })}
         </p>
       </>
     );
@@ -46,18 +46,25 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
     return (
       <div role="status" className="flex flex-col items-center gap-2 py-4 text-center">
         <Loader2 className="size-7 animate-spin text-primary-text" aria-hidden />
-        <b>{tr("s4.exam.grading")}</b>
-        <p className="text-sm text-muted-foreground">{tr("s4.exam.gradingHint")}</p>
+        <b>{tr("writingSpeaking.exam.grading")}</b>
+        <p className="text-sm text-muted-foreground">{tr("writingSpeaking.exam.gradingHint")}</p>
       </div>
     );
   if (phase === "fb" && last)
-    return <ExamFeedback last={last} nextLabel={tr(isLast ? "s4.exam.seeResult" : "s4.exam.next")} onNext={goNext} locale={locale} />;
+    return (
+      <ExamFeedback
+        last={last}
+        nextLabel={tr(isLast ? "writingSpeaking.exam.seeResult" : "writingSpeaking.exam.next")}
+        onNext={goNext}
+        locale={locale}
+      />
+    );
   if (phase === "silent" || phase === "short")
     return (
       <ExamNotice
         icon={<Mic className="size-6" aria-hidden />}
-        title={tr(`s4.exam.${phase}Title`)}
-        body={tr(`s4.exam.${phase}Body`)}
+        title={tr(`writingSpeaking.exam.${phase}Title`)}
+        body={tr(`writingSpeaking.exam.${phase}Body`)}
         action={again}
       />
     );
@@ -65,11 +72,11 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
     return (
       <ExamNotice
         icon={<AlertCircle className="size-6" aria-hidden />}
-        title={tr("s4.exam.failedTitle")}
-        body={tr("s4.exam.failedBody")}
+        title={tr("writingSpeaking.exam.failedTitle")}
+        body={tr("writingSpeaking.exam.failedBody")}
         action={
           <button type="button" className={primaryBtn} onClick={() => void grade()}>
-            {tr("s4.exam.retry")}
+            {tr("writingSpeaking.exam.retry")}
           </button>
         }
       />
@@ -77,17 +84,17 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
   return (
     <ExamNotice
       icon={phase === "quota" ? <Clock className="size-6" aria-hidden /> : <AlertCircle className="size-6" aria-hidden />}
-      title={tr(`s4.exam.${phase}Title`)}
-      body={tr(`s4.exam.${phase}Body`)}
+      title={tr(`writingSpeaking.exam.${phase}Title`)}
+      body={tr(`writingSpeaking.exam.${phase}Body`)}
       action={
         <div className="flex flex-wrap justify-center gap-2">
           {graded.length > 0 && (
             <button type="button" className={outlineBtn} onClick={() => void finish()}>
-              {tr("s4.exam.seeResult")}
+              {tr("writingSpeaking.exam.seeResult")}
             </button>
           )}
           <button type="button" className={primaryBtn} onClick={() => router.push(exitHref)}>
-            {tr("s4.exam.toList")}
+            {tr("writingSpeaking.exam.toList")}
           </button>
         </div>
       }
@@ -111,7 +118,7 @@ export function ExamRecorder({ room, exitHref, locale }: { room: ExamRoomState; 
           className={cn("inline-flex items-center gap-1.5 font-semibold tabular-nums", phase === "rec" && "text-destructive")}
         >
           {phase === "prep" ? (
-            fill(tr("s4.exam.prep"), { t: mmss(prepLeft) })
+            fill(tr("writingSpeaking.exam.prep"), { t: mmss(prepLeft) })
           ) : phase === "rec" ? (
             <>
               <Mic className="size-4" aria-hidden />
@@ -134,7 +141,7 @@ export function ExamRecorder({ room, exitHref, locale }: { room: ExamRoomState; 
       <RecorderBody room={room} exitHref={exitHref} locale={locale} />
       {(phase === "short" || phase === "silent") && (
         <button type="button" className="text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={goNext}>
-          {tr("s4.exam.skipQ")}
+          {tr("writingSpeaking.exam.skipQ")}
         </button>
       )}
     </section>

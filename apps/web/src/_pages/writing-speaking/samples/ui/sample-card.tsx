@@ -7,7 +7,7 @@ import { cn } from "@/shared/lib";
 const TYPE_KEY = { t2: "s6.samples.typeT2", a1: "s6.samples.typeA1", g1: "s6.samples.typeG1" } as const;
 
 export const sampleTypeLabel = (s: Sample, locale: Locale) =>
-  s.kind === "writing" ? t(locale, TYPE_KEY[s.type]) : fill(t(locale, "s6.samples.part"), { n: s.part });
+  s.kind === "writing" ? t(locale, TYPE_KEY[s.type]) : fill(t(locale, "samples.part"), { n: s.part });
 
 export function SampleTags({ sample, locale }: { sample: Sample; locale: Locale }) {
   const writing = sample.kind === "writing";
@@ -22,7 +22,7 @@ export function SampleTags({ sample, locale }: { sample: Sample; locale: Locale 
       >
         {sampleTypeLabel(sample, locale)}
       </span>
-      <span className={cn(chip, "bg-primary/15 text-primary-text")}>{t(locale, "s6.samples.band9")}</span>
+      <span className={cn(chip, "bg-primary/15 text-primary-text")}>{t(locale, "samples.band9")}</span>
     </span>
   );
 }
@@ -36,7 +36,7 @@ export function SampleCard({ sample, locale }: { sample: Sample; locale: Locale 
       <SampleTags sample={sample} locale={locale} />
       <b className="text-base leading-snug">{sample.title}</b>
       <span className="text-sm text-muted-foreground">{sample.keywords.join(", ")}</span>
-      <span className="mt-auto pt-1 text-sm font-medium text-primary-text">{t(locale, "s6.samples.read")}</span>
+      <span className="mt-auto pt-1 text-sm font-medium text-primary-text">{t(locale, "samples.read")}</span>
     </Link>
   );
 }

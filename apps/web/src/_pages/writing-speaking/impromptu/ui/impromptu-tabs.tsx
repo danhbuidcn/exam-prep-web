@@ -4,11 +4,11 @@ import { cn } from "@/shared/lib";
 
 export function ImpromptuTabs({ active, locale }: { active: "practice" | "history"; locale: Locale }) {
   const tabs = [
-    ["practice", "/ielts/impromptu", t(locale, "s6.imp.practice")],
-    ["history", "/ielts/impromptu/history", t(locale, "s4.history")],
+    ["practice", "/ielts/impromptu", t(locale, "impromptu.practice")],
+    ["history", "/ielts/impromptu/history", t(locale, "writingSpeaking.history")],
   ] as const;
   return (
-    <nav aria-label={t(locale, "s4.impTitle")} className="flex gap-0.5 rounded-lg bg-muted p-[3px]">
+    <nav aria-label={t(locale, "writingSpeaking.impTitle")} className="flex gap-0.5 rounded-lg bg-muted p-[3px]">
       {tabs.map(([key, href, label]) => (
         <Link
           key={key}

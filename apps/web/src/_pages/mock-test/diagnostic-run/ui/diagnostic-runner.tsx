@@ -18,10 +18,10 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
     usePlacementRun();
 
   const header = (
-    <TakeHeader exit={{ label: tr("diag.exit"), href: "/ielts/plan" }} title={tr("diag.title")}>
+    <TakeHeader exit={{ label: tr("diagnostic.exit"), href: "/ielts/plan" }} title={tr("diagnostic.title")}>
       {testlet && !outcome && (
         <span className="text-sm font-semibold" data-testid="testlet-label">
-          {fill(tr("diag.testlet"), { skill: tr(`skill.${SKILL_CODE[testlet.skill]}`), n: testlet.index })}
+          {fill(tr("diagnostic.testlet"), { skill: tr(`skill.${SKILL_CODE[testlet.skill]}`), n: testlet.index })}
         </span>
       )}
     </TakeHeader>
@@ -45,10 +45,10 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
     <div className="flex min-h-screen flex-col">
       {header}
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 p-4 sm:p-6">
-        <p className="text-sm font-medium text-primary-text">{tr("diag.finding")}</p>
+        <p className="text-sm font-medium text-primary-text">{tr("diagnostic.finding")}</p>
         {failed && (
           <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-warning/15 p-4 text-sm">
-            {tr("diag.failed")}
+            {tr("diagnostic.failed")}
             <button type="button" className={btnOutline} onClick={failed} disabled={pending}>
               {tr("plan.retry")}
             </button>
@@ -57,7 +57,7 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
         {!testlet && !failed && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" aria-hidden />
-            {tr("diag.loading")}
+            {tr("diagnostic.loading")}
           </p>
         )}
         {testlet && (
@@ -98,13 +98,13 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
               ))}
               {hint && (
                 <p role="alert" className="text-sm text-destructive">
-                  {tr("diag.answerOne")}
+                  {tr("diagnostic.answerOne")}
                 </p>
               )}
               <div className="flex justify-end">
                 <button type="button" className={btnPrimary} onClick={submitTestlet} disabled={pending} data-testid="testlet-next">
                   {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-                  {tr("diag.next")}
+                  {tr("diagnostic.next")}
                   <ArrowRight className="size-4" aria-hidden />
                 </button>
               </div>
@@ -113,7 +113,7 @@ export function PlacementRunner({ locale }: { locale: Locale }) {
         )}
         {!testlet && (
           <Link href="/ielts/dashboard" className="sr-only">
-            {tr("diag.exit")}
+            {tr("diagnostic.exit")}
           </Link>
         )}
       </main>

@@ -26,37 +26,38 @@ export function VocabCardView({ c, canCheck, readOnly, locale }: { c: VocabCard;
           `/ielts/feedback/${c.feedbackId}/cards/${c.key}/check`,
           { text, mode: "typed" },
         );
-        if (res.status === "done") setNote({ ok: Boolean(res.usesWord && res.grammarOk), text: res.noteVi || tr("s4.sentenceOk") });
-        else toast.error(tr(res.status === "quota" ? "s4.quotaLocked" : "s4.checkFailed"));
+        if (res.status === "done")
+          setNote({ ok: Boolean(res.usesWord && res.grammarOk), text: res.noteVi || tr("writingSpeaking.sentenceOk") });
+        else toast.error(tr(res.status === "quota" ? "writingSpeaking.quotaLocked" : "writingSpeaking.checkFailed"));
       } catch {
-        toast.error(tr("s4.checkFailed"));
+        toast.error(tr("writingSpeaking.checkFailed"));
       }
     });
   return (
     <article className="space-y-3 rounded-2xl border p-4 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={cn(chip, "border-primary/30 text-primary-text")}>{tr("s4.vocabCard")}</span>
-        <b>{fill(tr("s4.weakPhrase"), { p: c.phrase, n: c.count })}</b>
+        <span className={cn(chip, "border-primary/30 text-primary-text")}>{tr("writingSpeaking.vocabCard")}</span>
+        <b>{fill(tr("writingSpeaking.weakPhrase"), { p: c.phrase, n: c.count })}</b>
       </div>
       <p className="flex flex-wrap items-center gap-2">
-        {tr("s4.upgradeTo")} <b>{target}</b> <SaveChip text={target} sourceTitle="feedback" locale={locale} />
+        {tr("writingSpeaking.upgradeTo")} <b>{target}</b> <SaveChip text={target} sourceTitle="feedback" locale={locale} />
       </p>
       {!readOnly && (
         <>
-          <p>{fill(tr("s4.makeItYours"), { p: target })}</p>
+          <p>{fill(tr("writingSpeaking.makeItYours"), { p: target })}</p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={2}
-            aria-label={fill(tr("s4.makeItYours"), { p: target })}
+            aria-label={fill(tr("writingSpeaking.makeItYours"), { p: target })}
             className="w-full rounded-xl border bg-background p-3"
           />
           <div className="flex flex-wrap gap-2">
             <button type="button" className={primaryBtn} disabled={!canCheck || pending || !text.trim()} onClick={check}>
-              {canCheck ? tr("s4.check") : tr("s4.quotaLocked")}
+              {canCheck ? tr("writingSpeaking.check") : tr("writingSpeaking.quotaLocked")}
             </button>
             <button type="button" className="h-11 px-3 font-medium hover:underline" onClick={() => setHidden(true)}>
-              {tr("s4.skip")}
+              {tr("writingSpeaking.skip")}
             </button>
           </div>
           {note && (

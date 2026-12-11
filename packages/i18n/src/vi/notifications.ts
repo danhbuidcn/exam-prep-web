@@ -5,7 +5,7 @@ export const notificationsVi = {
     metStreak: "Hôm nay đã đạt · {n} ngày liên tiếp",
     metToday: "Hôm nay đã đạt",
   },
-  notif: {
+  notifications: {
     title: "Thông báo",
     unread: "{n} chưa đọc",
     allRead: "Đã đọc hết",

@@ -15,13 +15,13 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
       {groups.map(([pattern, verbs]) => (
         <section key={pattern} className={cn(card, "flex flex-col p-2 sm:p-3")} data-testid={`iv-group-${pattern}`}>
           <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-3 pb-2 pt-2">
-            <h2 className="text-base font-bold">{t(locale, `iv.pattern.${pattern}`)}</h2>
-            <span className="text-sm text-muted-foreground">{t(locale, `iv.patternHint.${pattern}`)}</span>
+            <h2 className="text-base font-bold">{t(locale, `irregularVerbs.pattern.${pattern}`)}</h2>
+            <span className="text-sm text-muted-foreground">{t(locale, `irregularVerbs.patternHint.${pattern}`)}</span>
             <span className="ml-auto text-xs tabular-nums text-muted-foreground">{verbs.length}</span>
           </header>
           <div
             role="table"
-            aria-label={t(locale, `iv.pattern.${pattern}`)}
+            aria-label={t(locale, `irregularVerbs.pattern.${pattern}`)}
             className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] text-sm md:grid-cols-[repeat(3,minmax(0,1fr))_auto_minmax(0,1.6fr)]"
           >
             <div role="row" className="contents text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -31,10 +31,10 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
                 </span>
               ))}
               <span role="columnheader" className="w-11">
-                <span className="sr-only">{t(locale, "iv.listen")}</span>
+                <span className="sr-only">{t(locale, "irregularVerbs.listen")}</span>
               </span>
               <span role="columnheader" className="hidden px-3 py-1.5 md:block">
-                {t(locale, "iv.meaning")}
+                {t(locale, "irregularVerbs.meaning")}
               </span>
             </div>
             {verbs.map((v) => {
@@ -42,7 +42,7 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
               return (
                 <div key={v.base} role="row" className="contents" data-testid="iv-row">
                   <span role="cell" className="flex items-center gap-1.5 border-t px-3 pt-2.5 font-semibold md:py-2.5">
-                    {known.has(v.base) && <Check className="size-4 shrink-0 text-success" aria-label={t(locale, "iv.known")} />}
+                    {known.has(v.base) && <Check className="size-4 shrink-0 text-success" aria-label={t(locale, "irregularVerbs.known")} />}
                     {a}
                   </span>
                   <span role="cell" className="border-t px-3 pt-2.5 md:py-2.5">
@@ -55,7 +55,7 @@ export function VerbTable({ groups, known, locale }: { groups: [VerbPattern, Irr
                     <button
                       type="button"
                       onClick={() => say(`${a}, ${b}, ${c}`, "en-GB")}
-                      aria-label={`${t(locale, "iv.listen")} ${v.base}`}
+                      aria-label={`${t(locale, "irregularVerbs.listen")} ${v.base}`}
                       className="flex size-9 items-center justify-center rounded-full text-primary-text hover:bg-muted"
                     >
                       <Volume2 className="size-4" aria-hidden />

@@ -33,17 +33,17 @@ export function PlayerControls({
     <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-2">
         <Segmented
-          label={tr("s6.sh.mode")}
+          label={tr("shadowing.mode")}
           value={mode}
           options={[
-            ["rec", tr("s6.sh.modeRec")],
-            ["listen", tr("s6.sh.modeListen")],
+            ["rec", tr("shadowing.modeRec")],
+            ["listen", tr("shadowing.modeListen")],
           ]}
           onChange={switchMode}
         />
         <div className="flex items-center gap-3 sm:gap-5">
           <IconButton
-            label={tr("s6.sh.replay")}
+            label={tr("shadowing.replay")}
             onClick={() => {
               setMode("listen");
               void playFrom(at);
@@ -51,7 +51,7 @@ export function PlayerControls({
           >
             <Repeat className="size-5" aria-hidden />
           </IconButton>
-          <IconButton label={tr("s6.sh.prev")} onClick={() => go(at - 1)} disabled={at === 0}>
+          <IconButton label={tr("shadowing.prev")} onClick={() => go(at - 1)} disabled={at === 0}>
             <ChevronLeft className="size-5" aria-hidden />
           </IconButton>
           {mode === "rec" ? (
@@ -59,7 +59,7 @@ export function PlayerControls({
               type="button"
               onClick={record}
               disabled={scoring}
-              aria-label={tr(recorder.recording ? "s6.sh.stopRec" : "s6.sh.record")}
+              aria-label={tr(recorder.recording ? "shadowing.stopRec" : "shadowing.record")}
               className={cn(
                 "flex size-16 items-center justify-center rounded-full border-2 border-destructive text-destructive transition-colors disabled:opacity-60",
                 recorder.recording && "bg-destructive text-white",
@@ -71,13 +71,13 @@ export function PlayerControls({
             <button
               type="button"
               onClick={() => (playing ? halt() : playFrom(at))}
-              aria-label={tr(playing ? "s6.sh.pause" : "s6.sh.play")}
+              aria-label={tr(playing ? "shadowing.pause" : "shadowing.play")}
               className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground"
             >
               {playing ? <Pause className="size-7" aria-hidden /> : <Play className="size-7 translate-x-0.5" aria-hidden />}
             </button>
           )}
-          <IconButton label={tr("s6.sh.next")} onClick={() => go(at + 1)} disabled={at >= total - 1}>
+          <IconButton label={tr("shadowing.next")} onClick={() => go(at + 1)} disabled={at >= total - 1}>
             <ChevronRight className="size-5" aria-hidden />
           </IconButton>
           <span className="size-11" aria-hidden />

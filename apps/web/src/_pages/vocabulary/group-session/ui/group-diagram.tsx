@@ -33,10 +33,10 @@ export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Lo
         </ul>
         <p className="flex gap-3 text-xs text-muted-foreground">
           <span>
-            <b className="text-warning">■</b> {tr("grp.d.legendRoot")}
+            <b className="text-warning">■</b> {tr("wordGroups.d.legendRoot")}
           </span>
           <span>
-            <b className="text-skill-l">■</b> {tr("grp.d.legendAffix")}
+            <b className="text-skill-l">■</b> {tr("wordGroups.d.legendAffix")}
           </span>
         </p>
       </div>
@@ -68,7 +68,7 @@ export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Lo
   if (d?.kind === "family") {
     return (
       <div className="flex flex-col items-center gap-3 rounded-2xl bg-secondary px-4 py-5" data-testid="diagram-family">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.d.base")}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.d.base")}</span>
         <b className="rounded-full bg-primary px-4 py-1.5 text-lg text-primary-foreground">{d.base}</b>
         <ul className="grid w-full gap-2 sm:grid-cols-2">
           {d.forms.map((f) => (
@@ -113,7 +113,7 @@ export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Lo
     const items = [...d.items].sort((a, b) => a.level - b.level);
     return (
       <div className="flex flex-col gap-2 rounded-2xl bg-secondary px-4 py-4" data-testid="diagram-synonym">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.d.scale")}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.d.scale")}</span>
         <ol className="flex flex-col gap-1.5">
           {items.map((it) => (
             <li key={it.word} className="flex items-center gap-3">
@@ -139,4 +139,4 @@ export function GroupDiagram({ group, locale }: { group: GroupDetail; locale: Lo
   );
 }
 
-export const groupMeta = (locale: Locale, words: number, minutes: number) => fill(t(locale, "grp.s.meta"), { n: words, m: minutes });
+export const groupMeta = (locale: Locale, words: number, minutes: number) => fill(t(locale, "wordGroups.s.meta"), { n: words, m: minutes });

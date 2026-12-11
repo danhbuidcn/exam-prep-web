@@ -30,7 +30,7 @@ export function PronLesson({ step, locale, roadNode }: { step: PronStepView; loc
     if (!run || !item || !draft) {
       body = failed ? (
         <button type="button" className="pn-btn out mx-auto" onClick={() => void start()}>
-          {tr("pron.sendFailed")}
+          {tr("pronunciation.sendFailed")}
         </button>
       ) : (
         <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" aria-hidden />

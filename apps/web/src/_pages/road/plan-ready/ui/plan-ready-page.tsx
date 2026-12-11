@@ -58,7 +58,7 @@ export async function PlanReadyPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{t(locale, "ready.journey")}</h2>
           <span className={cn(chip, view.feasibility.label === "feasible" ? "bg-success/12 text-success" : "bg-warning/12 text-warning")}>
-            {t(locale, `feas.${view.feasibility.label}`)}
+            {t(locale, `feasibility.${view.feasibility.label}`)}
           </span>
         </div>
         <JourneyCurve view={view} locale={locale} />

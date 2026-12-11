@@ -34,19 +34,19 @@ export function ScopeDialog({
   const opts =
     kind === "writing"
       ? [
-          [1, "Task 1", tr("s4.task1Sub")],
-          [2, "Task 2", tr("s4.task2Sub")],
+          [1, "Task 1", tr("writingSpeaking.task1Sub")],
+          [2, "Task 2", tr("writingSpeaking.task2Sub")],
         ]
       : [
-          [1, "Part 1", tr("s4.part1Sub")],
-          [2, "Part 2", tr("s4.part2Sub")],
-          [3, "Part 3", tr("s4.part3Sub")],
+          [1, "Part 1", tr("writingSpeaking.part1Sub")],
+          [2, "Part 2", tr("writingSpeaking.part2Sub")],
+          [3, "Part 3", tr("writingSpeaking.part3Sub")],
         ];
   const info = !sel.length
-    ? { text: tr(kind === "writing" ? "s4.scopeNone" : "s4.sScopeNone"), tone: "bad" }
+    ? { text: tr(kind === "writing" ? "writingSpeaking.scopeNone" : "writingSpeaking.sScopeNone"), tone: "bad" }
     : full
-      ? { text: tr(kind === "writing" ? "s4.scopeFull" : "s4.sScopeFull"), tone: "ok" }
-      : { text: tr(kind === "writing" ? "s4.scopePart" : "s4.sScopePart"), tone: "" };
+      ? { text: tr(kind === "writing" ? "writingSpeaking.scopeFull" : "writingSpeaking.sScopeFull"), tone: "ok" }
+      : { text: tr(kind === "writing" ? "writingSpeaking.scopePart" : "writingSpeaking.sScopePart"), tone: "" };
   const href = (parts: number[]) =>
     kind === "writing"
       ? `/ielts/writing/${testId}${parts.length === 2 ? "" : `?task=${parts[0]}`}`
@@ -55,10 +55,19 @@ export function ScopeDialog({
     setGoing(true);
     router.push(href(parts));
   };
-  const startLabel = full ? tr("s4.start") : kind === "writing" ? tr("s4.practicePart") : fill(tr("s4.practiceParts"), { n: sel.length });
+  const startLabel = full
+    ? tr("writingSpeaking.start")
+    : kind === "writing"
+      ? tr("writingSpeaking.practicePart")
+      : fill(tr("writingSpeaking.practiceParts"), { n: sel.length });
 
   return (
-    <EditDialog open onOpenChange={(o) => !o && router.replace(closeHref, { scroll: false })} title={title} closeLabel={tr("s4.close")}>
+    <EditDialog
+      open
+      onOpenChange={(o) => !o && router.replace(closeHref, { scroll: false })}
+      title={title}
+      closeLabel={tr("writingSpeaking.close")}
+    >
       <p className="text-sm text-muted-foreground">{subtitle}</p>
       <div className="mt-3 space-y-2">
         {opts.map(([n, label, sub]) => (
@@ -93,11 +102,11 @@ export function ScopeDialog({
       </p>
       <DialogActions>
         <Button type="button" variant="card" size="form" onClick={() => router.replace(closeHref, { scroll: false })}>
-          {tr("s4.cancel")}
+          {tr("writingSpeaking.cancel")}
         </Button>
         {resume && resume.answered > 0 && (
           <Button type="button" variant="card" size="form" disabled={going} onClick={() => go(resume.parts)}>
-            {tr("s4.continue")}
+            {tr("writingSpeaking.continue")}
           </Button>
         )}
         <Button type="button" size="form" className="font-bold" disabled={!sel.length || going} onClick={() => go(sel)}>

@@ -32,7 +32,7 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
   const [failed, setFailed] = useState<"start" | "finish" | null>(null);
   const [result, setResult] = useState<PronResult | null>(null);
 
-  const title = tr("pron.lessonTitle", { u: step.unitNo, step: stepFull(locale, step) });
+  const title = tr("pronunciation.lessonTitle", { u: step.unitNo, step: stepFull(locale, step) });
   const exitHref = roadNode ? ROAD_HREF : PRON_HREF;
 
   const prefetched = useRef<ReturnType<typeof startPronAction> | null>(null);
@@ -85,8 +85,8 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
     if (!run || !item || busy) return;
     if (recorder.recording) return recorder.stop();
     const recording = await recorder.start(10);
-    if (!recording) return toast.error(tr("pron.micDenied"), { description: tr("pron.micDeniedBody") });
-    if (recording.silent) return toast(tr("pron.silent"), { description: tr("pron.silentBody") });
+    if (!recording) return toast.error(tr("pronunciation.micDenied"), { description: tr("pronunciation.micDeniedBody") });
+    if (recording.silent) return toast(tr("pronunciation.silent"), { description: tr("pronunciation.silentBody") });
     const form = new FormData();
     form.set("audio", new File([recording.blob], "say", { type: recording.mimeType }));
     form.set("index", String(index));
@@ -94,7 +94,7 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
     setBusy("say");
     const out = await sayPronAction(run.id, form);
     setBusy(null);
-    if (!out.ok) return toast.error(tr("pron.error"));
+    if (!out.ok) return toast.error(tr("pronunciation.error"));
     const v = out.value;
     settle({ correct: v.correct, counted: v.available, item: v.item, audioUrl: v.audioUrl, heard: v.heard, score: v.score });
   };
@@ -131,14 +131,16 @@ export function usePronLesson(step: PronStepView, locale: Locale, roadNode: stri
   let label: string;
   let bar: number;
   if (phase === "cards") {
-    label = tr("pron.cardBar", { x: card + 1, y: step.cards.length });
+    label = tr("pronunciation.cardBar", { x: card + 1, y: step.cards.length });
     bar = 0;
   } else if (phase === "ex" && run) {
     const n = run.items.length;
-    label = redo ? tr("pron.redoOf", { x: run.pos - n + 1, y: run.queue.length - n }) : tr("pron.qOf", { x: run.pos + 1, y: n });
+    label = redo
+      ? tr("pronunciation.redoOf", { x: run.pos - n + 1, y: run.queue.length - n })
+      : tr("pronunciation.qOf", { x: run.pos + 1, y: n });
     bar = (Math.min(run.pos, n) + (checked && !redo ? 1 : 0)) / n;
   } else {
-    label = tr(phase === "result" ? "pron.result" : "pron.qOf", { x: 0, y: 0 });
+    label = tr(phase === "result" ? "pronunciation.result" : "pronunciation.qOf", { x: 0, y: 0 });
     bar = phase === "result" ? 1 : 0;
   }
 

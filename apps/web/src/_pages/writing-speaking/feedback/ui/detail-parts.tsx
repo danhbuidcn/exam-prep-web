@@ -47,7 +47,7 @@ export function IssueRow({
             href={`/ielts/grammar/${issue.grammarTopic}`}
             className="inline-flex rounded-full border border-success/40 px-2.5 py-0.5 text-xs text-success hover:bg-success/10"
           >
-            {fill(t(locale, "s4.grammarLesson"), { name: issue.type })}
+            {fill(t(locale, "writingSpeaking.grammarLesson"), { name: issue.type })}
           </Link>
         )}
       </div>

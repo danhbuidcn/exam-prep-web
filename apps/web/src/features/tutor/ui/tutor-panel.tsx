@@ -35,7 +35,7 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
   if (!open || pathname === `/${props.program}/tutor`) return null;
   return (
     <aside
-      aria-label={t(props.locale, "s6.tutor.title")}
+      aria-label={t(props.locale, "tutor.title")}
       data-testid="tutor-panel"
       className="sticky top-0 hidden h-screen w-[420px] shrink-0 border-l bg-card lg:flex"
     >
@@ -48,11 +48,11 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
               size="icon"
               nativeButton={false}
               render={<Link href={`/${props.program}/tutor`} onClick={() => setOpen(false)} />}
-              aria-label={t(props.locale, "s6.tutor.openPage")}
+              aria-label={t(props.locale, "tutor.openPage")}
             >
               <ExternalLink />
             </Button>
-            <Button variant="ghost" size="icon" aria-label={t(props.locale, "s6.tutor.closePanel")} onClick={() => setOpen(false)}>
+            <Button variant="ghost" size="icon" aria-label={t(props.locale, "tutor.closePanel")} onClick={() => setOpen(false)}>
               <X />
             </Button>
           </>

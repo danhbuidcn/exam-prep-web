@@ -17,14 +17,14 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
   const tr = (key: string) => t(locale, key);
   const { data, text, save, busy, flush, onChange, submit, redo, regrade, exit } = useShortWriting(initial, locale, roadNode);
   const mode = data.mode;
-  const title = tr(`sw.title.${mode}`);
+  const title = tr(`shortWriting.title.${mode}`);
   const grammar = tr(`road.grammar.${data.grammar}`);
   const editing = data.state === "draft";
 
   return (
     <div className="flex min-h-screen flex-col">
       <WsHeader
-        exit={{ label: roadNode ? tr("road.exit") : tr("s4.write"), onClick: () => void exit(), wide: Boolean(roadNode) }}
+        exit={{ label: roadNode ? tr("road.exit") : tr("writingSpeaking.write"), onClick: () => void exit(), wide: Boolean(roadNode) }}
         title={title}
       >
         {editing && (
@@ -35,7 +35,7 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
             onClick={() => void submit()}
             data-testid="sw-submit"
           >
-            {tr("s4.submit")}
+            {tr("writingSpeaking.submit")}
           </Button>
         )}
       </WsHeader>
@@ -56,34 +56,34 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
               )}
               <h1 className="text-lg font-bold">
                 {data.state === "grading"
-                  ? tr("sw.grading")
+                  ? tr("shortWriting.grading")
                   : data.state === "failed"
-                    ? fill(tr("s4.failedTitle"), { reason: tr(`s4.reason.${data.failReason ?? "unknown"}`) })
+                    ? fill(tr("writingSpeaking.failedTitle"), { reason: tr(`writingSpeaking.reason.${data.failReason ?? "unknown"}`) })
                     : data.state === "nokey"
-                      ? tr("s4.noKeyTitle")
-                      : tr("sw.quotaTitle")}
+                      ? tr("writingSpeaking.noKeyTitle")
+                      : tr("shortWriting.quotaTitle")}
               </h1>
               <p className="text-sm text-muted-foreground">
                 {data.state === "grading"
-                  ? tr("sw.gradingHint")
+                  ? tr("shortWriting.gradingHint")
                   : data.state === "nokey"
-                    ? tr("sw.noKeyBody")
+                    ? tr("shortWriting.noKeyBody")
                     : data.state === "quota"
-                      ? tr("sw.quotaBody")
+                      ? tr("shortWriting.quotaBody")
                       : ""}
               </p>
               {data.state === "grading" && <Loader2 className="mt-2 size-5 animate-spin text-muted-foreground" aria-hidden />}
               {data.state === "failed" && (
                 <button type="button" className={outlineBtn} disabled={busy} onClick={() => void regrade()}>
                   <RotateCcw className="size-4" aria-hidden />
-                  {tr("s4.regrade")}
+                  {tr("writingSpeaking.regrade")}
                 </button>
               )}
             </section>
           )}
           {data.state !== "done" && (
             <section className={card}>
-              <h2 className="font-bold">{tr("s4.yourEssay")}</h2>
+              <h2 className="font-bold">{tr("writingSpeaking.yourEssay")}</h2>
               <p className="mt-2 whitespace-pre-line text-[15px] leading-relaxed">{data.text}</p>
             </section>
           )}
@@ -92,13 +92,13 @@ export function ShortWritingScreen({ initial, locale, roadNode }: { initial: Sho
             <div className="flex flex-wrap justify-center gap-2">
               {!roadNode && (
                 <a href={WRITING_HREF} className={primaryBtn}>
-                  {tr("sw.backWriting")}
+                  {tr("shortWriting.backWriting")}
                 </a>
               )}
               {data.state !== "grading" && (
                 <button type="button" className={outlineBtn} disabled={busy} onClick={() => void redo()} data-testid="sw-redo">
                   <RotateCcw className="size-4" aria-hidden />
-                  {tr("sw.redo")}
+                  {tr("shortWriting.redo")}
                 </button>
               )}
             </div>

@@ -1,5 +1,5 @@
 export const writingSpeakingListVi = {
-  s4: {
+  writingSpeaking: {
     writing: "Writing",
     speaking: "Speaking",
     write: "Viết",

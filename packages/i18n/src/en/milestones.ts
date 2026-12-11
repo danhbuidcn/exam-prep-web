@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { milestonesVi } from "../vi/milestones";
 
 export const milestonesEn = {
-  ms: {
+  milestone: {
     titlePass: "Milestone {m} passed",
     titleFail: "Milestone {m} not passed yet",
     titleCheck: "Milestone {m} check",
@@ -52,7 +52,7 @@ export const milestonesEn = {
     sugTarget: "Lower the target",
     sugDate: "Move the exam date",
   },
-  feas: {
+  feasibility: {
     feasible: "Feasible",
     ambitious: "Ambitious",
     very_ambitious: "Very ambitious",

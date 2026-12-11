@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { speakingTestVi } from "../vi/speaking-test";
 
 export const speakingTestEn = {
-  s4: {
+  writingSpeaking: {
     examiner: "Examiner",
     youShouldSay: "You should say:",
     qOf: "Question {a}/{b}",

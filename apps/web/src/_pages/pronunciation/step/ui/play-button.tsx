@@ -24,7 +24,7 @@ export function PlayButton({
         type="button"
         className={cn("pn-play", !big && "sm")}
         onClick={() => onPlay(url)}
-        aria-label={fill(t(locale, "pron.listen"), { w: label })}
+        aria-label={fill(t(locale, "pronunciation.listen"), { w: label })}
       >
         <Volume2 className={big ? "size-8" : "size-[22px]"} aria-hidden />
       </button>

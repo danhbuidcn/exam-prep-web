@@ -24,7 +24,7 @@ const SUBS: Record<string, string[]> = {
 function Essay({ text, locale }: { text: string; locale: Locale }) {
   return (
     <section className={card}>
-      <h2 className="mb-2 font-semibold">{t(locale, "s4.yourEssay")}</h2>
+      <h2 className="mb-2 font-semibold">{t(locale, "writingSpeaking.yourEssay")}</h2>
       <p className="whitespace-pre-line text-[15px] leading-7">{text}</p>
     </section>
   );
@@ -63,8 +63,8 @@ export async function WritingFeedbackPage({
     <div className="mx-auto max-w-5xl space-y-4">
       {!sample && <Poller path={`/ielts/writing/attempts/${id}/refresh`} active={pending} />}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{tr("s4.wResultTitle")}</h1>
-        {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>}
+        <h1 className="text-2xl font-semibold">{tr("writingSpeaking.wResultTitle")}</h1>
+        {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("writingSpeaking.sample")}</span>}
       </div>
       <BackLink locale={locale} />
       {roadNode && <RoadFinish node={roadNode} locale={locale} title={tr(`road.kind.writing_t${picked.task}`)} className={card} />}
@@ -73,7 +73,7 @@ export async function WritingFeedbackPage({
         <section className={cn(card, "flex flex-wrap items-center gap-4")}>
           <div className="rounded-2xl bg-primary/10 px-5 py-3 text-primary-text">
             <small className="text-xs font-semibold tracking-wide uppercase">
-              {tr("s4.wholeTest")} · {tr("s4.band")}
+              {tr("writingSpeaking.wholeTest")} · {tr("writingSpeaking.band")}
             </small>
             <b className="block text-4xl font-bold tabular-nums">{data.testBand !== null ? band(data.testBand) : "–"}</b>
           </div>
@@ -92,7 +92,7 @@ export async function WritingFeedbackPage({
                 Task {x.task} <b className="tabular-nums">{x.feedback ? band(x.feedback.overall) : "–"}</b>
               </Link>
             ))}
-            <span className="text-xs text-muted-foreground">{tr("s4.wholeFormula")}</span>
+            <span className="text-xs text-muted-foreground">{tr("writingSpeaking.wholeFormula")}</span>
           </div>
         </section>
       )}
@@ -100,15 +100,15 @@ export async function WritingFeedbackPage({
       {picked.state === "done" && fb ? (
         <>
           <BandCard
-            label={fill(tr("s4.taskN"), { n: picked.task })}
+            label={fill(tr("writingSpeaking.taskN"), { n: picked.task })}
             value={fb.overall}
             locale={locale}
             chips={[
               `CEFR ${fb.result.cefr}`,
-              fill(tr("s4.words"), { n: fb.result.word_count }),
-              whole ? tr("s4.scopeFullChip") : fill(tr("s4.scopeTaskChip"), { n: picked.task }),
+              fill(tr("writingSpeaking.words"), { n: fb.result.word_count }),
+              whole ? tr("writingSpeaking.scopeFullChip") : fill(tr("writingSpeaking.scopeTaskChip"), { n: picked.task }),
             ]}
-            cells={CRITS.map((c) => [tr(`s4.short.${c}`), fb.result.bands[c]] as [string, number])}
+            cells={CRITS.map((c) => [tr(`writingSpeaking.short.${c}`), fb.result.bands[c]] as [string, number])}
           />
           <StrongFocus strengths={fb.result.strengths} focus={fb.result.focus_next} locale={locale} />
           <Criteria
@@ -129,7 +129,7 @@ export async function WritingFeedbackPage({
           />
           <WritingDetail key={picked.task} task={picked} locale={locale} initialTab={query.tab} />
           {cards && <RewriteCards data={cards} locale={locale} readOnly={sample} />}
-          {weakest && <TipBox weakest={tr(`s4.crit.${weakest}`)} locale={locale} />}
+          {weakest && <TipBox weakest={tr(`writingSpeaking.crit.${weakest}`)} locale={locale} />}
         </>
       ) : picked.state === "too_short" ? (
         <StateCard
@@ -138,17 +138,17 @@ export async function WritingFeedbackPage({
           extra={
             <>
               <p className="text-sm text-muted-foreground">
-                {fill(tr("s4.shortHint"), { task: picked.task, floor: picked.task === 1 ? 75 : 125, n: picked.wordCount })}
+                {fill(tr("writingSpeaking.shortHint"), { task: picked.task, floor: picked.task === 1 ? 75 : 125, n: picked.wordCount })}
               </p>
               <Link href={`/ielts/writing/${data.attempt.testId}?task=${picked.task}`} className={outlineBtn}>
-                {tr("s4.redo")}
+                {tr("writingSpeaking.redo")}
               </Link>
             </>
           }
         />
       ) : picked.state === "empty" ? (
         <section className={cn(card, "text-center text-sm text-muted-foreground")}>
-          {fill(tr("s4.emptyTaskResult"), { n: picked.task })}
+          {fill(tr("writingSpeaking.emptyTaskResult"), { n: picked.task })}
         </section>
       ) : (
         <>

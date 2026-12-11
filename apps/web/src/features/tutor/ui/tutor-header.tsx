@@ -31,7 +31,7 @@ export function TutorHeader({
   return (
     <header className="flex items-center gap-2 border-b py-2.5 pl-4 pr-3 sm:pl-5">
       <div className="min-w-0 flex-1">
-        <b className="block text-base">{tr("s6.tutor.title")}</b>
+        <b className="block text-base">{tr("tutor.title")}</b>
         <small className="flex items-center gap-1.5 text-muted-foreground">
           <i className="inline-block size-2 rounded-full bg-primary" aria-hidden />
           {goal}
@@ -41,7 +41,7 @@ export function TutorHeader({
         <Button
           variant="ghost"
           size="icon"
-          aria-label={tr(wide ? "s6.tutor.collapse" : "s6.tutor.expand")}
+          aria-label={tr(wide ? "tutor.collapse" : "tutor.expand")}
           aria-pressed={wide}
           onClick={toggleWide}
           className="max-lg:hidden"
@@ -52,21 +52,14 @@ export function TutorHeader({
       <Button
         variant="ghost"
         size="icon"
-        aria-label={tr("s6.tutor.autoRead")}
+        aria-label={tr("tutor.autoRead")}
         aria-pressed={autoRead}
         onClick={toggleAutoRead}
         className={cn("max-md:size-11", autoRead && "bg-primary/12 text-primary-text")}
       >
         <Volume2 />
       </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={tr("s6.tutor.clear")}
-        disabled={!canClear}
-        onClick={onClear}
-        className="max-md:size-11"
-      >
+      <Button variant="ghost" size="icon" aria-label={tr("tutor.clear")} disabled={!canClear} onClick={onClear} className="max-md:size-11">
         <Trash2 />
       </Button>
       {panelActions}

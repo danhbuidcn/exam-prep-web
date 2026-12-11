@@ -9,7 +9,7 @@ export function TopBar({ status, program, locale }: { status: ShellStatus; progr
       <ShellStatusRow status={status} locale={locale} className="min-w-0 flex-1" />
       <Link
         href={`/${program}/tutor`}
-        aria-label={t(locale, "s6.tutor.fab")}
+        aria-label={t(locale, "tutor.fab")}
         className="flex size-10 shrink-0 items-center justify-center rounded-full text-primary-text hover:bg-muted"
       >
         <Sparkles className="size-5" aria-hidden />

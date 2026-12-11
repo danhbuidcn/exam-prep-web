@@ -6,7 +6,7 @@ export function Outline({ lesson, part, tr }: { lesson: Lesson; part: number; tr
   return (
     <div className="space-y-5 p-4">
       <div>
-        <small className="text-muted-foreground">{tr("s6.lessons.outline.goals")}</small>
+        <small className="text-muted-foreground">{tr("lessons.outline.goals")}</small>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
           {lesson.goals.map((g) => (
             <li key={g}>{g}</li>
@@ -14,7 +14,7 @@ export function Outline({ lesson, part, tr }: { lesson: Lesson; part: number; tr
         </ul>
       </div>
       <div>
-        <small className="text-muted-foreground">{tr("s6.lessons.outline.parts")}</small>
+        <small className="text-muted-foreground">{tr("lessons.outline.parts")}</small>
         <ol className="mt-1 space-y-1">
           {lesson.sections.map((s, i) => {
             const st = i < part ? "done" : i === part ? "cur" : "todo";

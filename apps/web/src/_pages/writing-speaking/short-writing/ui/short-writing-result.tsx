@@ -52,28 +52,28 @@ export function Result({
       <section className={cn(card, "flex items-start gap-4 md:items-center")}>
         <div
           className="flex size-[68px] shrink-0 items-center justify-center gap-px rounded-full border-4 border-primary md:size-[84px]"
-          aria-label={fill(tr("sw.scoreLabel"), { n: result.score })}
+          aria-label={fill(tr("shortWriting.scoreLabel"), { n: result.score })}
         >
           <b className="text-2xl tabular-nums md:text-[30px]">{result.score}</b>
           <small className="mt-2 text-xs text-muted-foreground">/10</small>
         </div>
         <div className="min-w-0">
-          <h1 className="text-lg font-bold">{fill(tr("sw.done"), { title })}</h1>
+          <h1 className="text-lg font-bold">{fill(tr("shortWriting.done"), { title })}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{result.summary}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <span className={cn(chip, "border-success/40 text-success")}>
               {mode === "sentence"
-                ? fill(tr("sw.chip.sentences"), { n: result.sentences.length })
-                : fill(tr("sw.chip.words"), { n: wordCount })}
+                ? fill(tr("shortWriting.chip.sentences"), { n: result.sentences.length })
+                : fill(tr("shortWriting.chip.words"), { n: wordCount })}
             </span>
             <span className={cn(chip, errors ? "border-warning/40 text-warning" : "border-success/40 text-success")}>
-              {errors ? fill(tr("sw.chip.errors"), { n: errors }) : tr("sw.chip.noErrors")}
+              {errors ? fill(tr("shortWriting.chip.errors"), { n: errors }) : tr("shortWriting.chip.noErrors")}
             </span>
             {structure.length > 0 && (
               <span
                 className={cn(chip, okParts === structure.length ? "border-success/40 text-success" : "border-warning/40 text-warning")}
               >
-                {fill(tr("sw.chip.structure"), { x: okParts })}
+                {fill(tr("shortWriting.chip.structure"), { x: okParts })}
               </span>
             )}
           </div>
@@ -81,7 +81,7 @@ export function Result({
       </section>
       {structure.length > 0 && (
         <section className={card}>
-          <h2 className="font-bold">{tr("sw.structure")}</h2>
+          <h2 className="font-bold">{tr("shortWriting.structure")}</h2>
           <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
             {structure.map((p) => (
               <li
@@ -92,7 +92,7 @@ export function Result({
                 )}
               >
                 {p.ok ? <Check className="size-4 text-success" aria-hidden /> : <X className="size-4 text-warning" aria-hidden />}
-                <b className="font-semibold">{tr(`sw.part.${p.part}`)}</b>
+                <b className="font-semibold">{tr(`shortWriting.part.${p.part}`)}</b>
                 {p.note && <small className="col-start-2 text-xs text-muted-foreground">{p.note}</small>}
               </li>
             ))}
@@ -101,8 +101,8 @@ export function Result({
       )}
       <section className={card}>
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-bold">{tr("sw.perSentence")}</h2>
-          {toFix > 0 && <span className={cn(chip, "text-muted-foreground")}>{fill(tr("sw.toFix"), { n: toFix })}</span>}
+          <h2 className="font-bold">{tr("shortWriting.perSentence")}</h2>
+          {toFix > 0 && <span className={cn(chip, "text-muted-foreground")}>{fill(tr("shortWriting.toFix"), { n: toFix })}</span>}
         </div>
         <ol className="mt-3 flex flex-col" data-testid="sw-sentences">
           {result.sentences.map((s, i) => {
@@ -114,7 +114,7 @@ export function Result({
                     "flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold",
                     fix ? "bg-warning/20 text-warning" : "bg-success/20 text-success",
                   )}
-                  aria-label={fill(tr(fix ? "sw.sentenceFix" : "sw.sentenceOk"), { n: i + 1 })}
+                  aria-label={fill(tr(fix ? "shortWriting.sentenceFix" : "shortWriting.sentenceOk"), { n: i + 1 })}
                 >
                   {fix ? i + 1 : <Check className="size-3.5" aria-hidden />}
                 </span>
@@ -126,7 +126,9 @@ export function Result({
                     <p className="flex items-start gap-2 rounded-xl bg-primary/10 px-3 py-2.5 text-sm">
                       <Sparkles className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden />
                       <span>
-                        <small className="block text-[11px] font-bold tracking-wider text-primary-text uppercase">{tr("sw.better")}</small>
+                        <small className="block text-[11px] font-bold tracking-wider text-primary-text uppercase">
+                          {tr("shortWriting.better")}
+                        </small>
                         {s.better}
                       </span>
                     </p>

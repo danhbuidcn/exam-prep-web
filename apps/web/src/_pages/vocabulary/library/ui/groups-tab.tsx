@@ -18,7 +18,7 @@ function groupFilters(view: GroupsView, locale: Locale): ListFilterDef[] {
   const type: ListFilterDef = {
     key: "type",
     label: tr("list.f.type"),
-    options: GROUP_TYPES.filter((v) => v !== "root").map((v) => ({ value: v, label: tr(`grp.type.${v}`) })),
+    options: GROUP_TYPES.filter((v) => v !== "root").map((v) => ({ value: v, label: tr(`wordGroups.type.${v}`) })),
   };
   const cefr: ListFilterDef = { key: "cefr", label: tr("list.f.cefr"), options: levelOptions(["A1", "A2", "B1", "B2", "C1"]) };
   if (view.mode === "roots") {
@@ -39,17 +39,17 @@ function RootItem({ root, locale }: { root: RootCard; locale: Locale }) {
   const tr = (key: string) => t(locale, key);
   return (
     <ListCard
-      kick={tr("grp.type.root")}
+      kick={tr("wordGroups.type.root")}
       chip={root.cefr}
       chipTone="success"
       title={root.alt ? `${root.form} / ${root.alt}` : root.form}
       sub={root.meaningVi}
       meta={[
-        fill(tr("grp.words"), { n: root.wordCount }),
-        fill(tr("grp.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal }),
+        fill(tr("wordGroups.words"), { n: root.wordCount }),
+        fill(tr("wordGroups.root.cardGroups"), { done: root.groupsDone, total: root.groupsTotal }),
       ]}
       href={`/ielts/vocab/root/${root.slug}`}
-      action={tr("grp.root.view")}
+      action={tr("wordGroups.root.view")}
     />
   );
 }
@@ -59,17 +59,17 @@ function GroupItem({ group, locale }: { group: GroupCard; locale: Locale }) {
   const done = group.status === "done";
   return (
     <ListCard
-      kick={group.type === "topic" ? group.cefr : `${group.cefr} · ${tr(`grp.type.${group.type}`)}`}
-      chip={done ? tr("grp.done") : group.status === "next" ? tr("grp.next") : undefined}
+      kick={group.type === "topic" ? group.cefr : `${group.cefr} · ${tr(`wordGroups.type.${group.type}`)}`}
+      chip={done ? tr("wordGroups.done") : group.status === "next" ? tr("wordGroups.next") : undefined}
       chipTone={done ? "success" : "primary"}
       highlight={group.status === "next"}
       title={locale === "vi" ? group.titleVi : group.titleEn}
       sub={locale === "vi" ? group.titleEn : group.titleVi}
       meta={[
-        ...(group.rootSlug ? [fill(tr("grp.ofRoot"), { root: group.rootSlug })] : []),
-        fill(tr("grp.words"), { n: group.wordCount }),
-        ...(group.minutes ? [fill(tr("grp.minutes"), { n: group.minutes })] : []),
-        ...(group.accuracy !== null ? [fill(tr("grp.accuracy"), { n: group.accuracy })] : []),
+        ...(group.rootSlug ? [fill(tr("wordGroups.ofRoot"), { root: group.rootSlug })] : []),
+        fill(tr("wordGroups.words"), { n: group.wordCount }),
+        ...(group.minutes ? [fill(tr("wordGroups.minutes"), { n: group.minutes })] : []),
+        ...(group.accuracy !== null ? [fill(tr("wordGroups.accuracy"), { n: group.accuracy })] : []),
       ]}
       href={`/ielts/vocab/group/${group.slug}`}
       action={done ? tr("list.relearn") : tr("list.learn")}
@@ -112,11 +112,11 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
   return (
     <aside
       className="hidden flex-col gap-3 xl:sticky xl:top-8 xl:flex xl:self-start"
-      aria-label={tr("grp.tab.groups")}
+      aria-label={tr("wordGroups.tab.groups")}
       data-testid="groups-rail"
     >
       <section className={card}>
-        <h3 className="text-sm font-bold">{tr("grp.rail.schedule")}</h3>
+        <h3 className="text-sm font-bold">{tr("wordGroups.rail.schedule")}</h3>
         <ul className="flex items-end gap-1.5" aria-hidden>
           {overview.upcoming.map((n, i) => (
             <li key={i} className="flex flex-1 flex-col items-center gap-1">
@@ -128,8 +128,8 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
         </ul>
       </section>
       <section className={card}>
-        <h3 className="text-sm font-bold">{tr("grp.rail.progress")}</h3>
-        <p className="text-sm">{fill(tr("grp.rail.groupsDone"), { done: overview.groups.done, total: overview.groups.total })}</p>
+        <h3 className="text-sm font-bold">{tr("wordGroups.rail.progress")}</h3>
+        <p className="text-sm">{fill(tr("wordGroups.rail.groupsDone"), { done: overview.groups.done, total: overview.groups.total })}</p>
         <span className="flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
           <i
             className="block h-full bg-success"
@@ -138,21 +138,21 @@ export function GroupsRail({ overview, locale }: { overview: OverviewWithAi; loc
         </span>
       </section>
       <section className={card}>
-        <h3 className="text-sm font-bold">{tr("grp.rail.mine")}</h3>
-        <p className="text-sm">{fill(tr("grp.rail.mineTotal"), { n: overview.mine.total })}</p>
+        <h3 className="text-sm font-bold">{tr("wordGroups.rail.mine")}</h3>
+        <p className="text-sm">{fill(tr("wordGroups.rail.mineTotal"), { n: overview.mine.total })}</p>
         <p className="flex flex-wrap gap-1.5 text-xs">
           <Chip tone="success">
-            {tr("grp.rail.mastered")} {overview.mine.mastered}
+            {tr("wordGroups.rail.mastered")} {overview.mine.mastered}
           </Chip>
           <Chip tone="warning">
-            {tr("grp.rail.learning")} {overview.mine.learning}
+            {tr("wordGroups.rail.learning")} {overview.mine.learning}
           </Chip>
           <Chip tone="muted">
-            {tr("grp.rail.fresh")} {overview.mine.fresh}
+            {tr("wordGroups.rail.fresh")} {overview.mine.fresh}
           </Chip>
         </p>
         <Link href="/ielts/vocab?tab=mine" className="text-sm font-medium text-primary-text hover:underline">
-          {tr("grp.rail.openMine")}
+          {tr("wordGroups.rail.openMine")}
         </Link>
       </section>
     </aside>

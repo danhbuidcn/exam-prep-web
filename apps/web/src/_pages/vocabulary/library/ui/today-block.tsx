@@ -31,20 +31,20 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
   const next = list.next ? (locale === "vi" ? list.next.titleVi : list.next.titleEn) : null;
   const percent = overview.groups.total ? overview.groups.done / overview.groups.total : 0;
   const title = reviewCurrent
-    ? fill(tr("grp.todayReview"), { n: overview.due })
+    ? fill(tr("wordGroups.todayReview"), { n: overview.due })
     : groupCurrent
-      ? tr("grp.todayLearn")
+      ? tr("wordGroups.todayLearn")
       : overview.todayDone.group
-        ? tr("grp.todayAllDone")
-        : tr("grp.todayLearnNone");
+        ? tr("wordGroups.todayAllDone")
+        : tr("wordGroups.todayLearnNone");
   const sub = reviewCurrent ? null : groupCurrent ? next : null;
   const action = reviewCurrent ? (
     <Link href="/ielts/vocab/review?kind=review" className={mainButton}>
-      {tr("grp.startReview")}
+      {tr("wordGroups.startReview")}
     </Link>
   ) : groupCurrent && list.next ? (
     <Link href={`/ielts/vocab/group/${list.next.slug}`} className={mainButton}>
-      {tr("grp.startGroup")}
+      {tr("wordGroups.startGroup")}
     </Link>
   ) : null;
 
@@ -55,12 +55,12 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
     >
       <div className="flex items-center gap-1">
         <p className="flex-1 text-xs font-medium text-muted-foreground">
-          {tr("grp.today")} · {fill(tr("grp.todayCount"), { n: count, total })}
+          {tr("wordGroups.today")} · {fill(tr("wordGroups.todayCount"), { n: count, total })}
         </p>
         <button type="button" className={iconButton} aria-label={tr("vocab.settings")} onClick={() => setDialog("settings")}>
           <SlidersHorizontal className="size-[18px]" aria-hidden />
         </button>
-        <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("grp.help")} onClick={() => setDialog("help")}>
+        <button type="button" className={cn(iconButton, "font-bold")} aria-label={tr("wordGroups.help")} onClick={() => setDialog("help")}>
           ?
         </button>
       </div>
@@ -77,7 +77,7 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
           {sub && (
             <p className="text-muted-foreground [overflow-wrap:anywhere]">
               {sub}
-              {list.next ? ` · ${fill(tr("grp.words"), { n: list.next.wordCount })}` : ""}
+              {list.next ? ` · ${fill(tr("wordGroups.words"), { n: list.next.wordCount })}` : ""}
             </p>
           )}
         </div>
@@ -87,12 +87,12 @@ export function TodayBlock({ list, overview, locale }: { list: GroupList; overvi
       <EditDialog
         open={dialog === "help"}
         onOpenChange={(o) => setDialog(o ? "help" : null)}
-        title={tr("grp.help")}
+        title={tr("wordGroups.help")}
         closeLabel={tr("vocab.close")}
       >
         <div className="flex flex-col gap-3 text-sm">
-          <p>{tr("grp.help1")}</p>
-          <p>{tr("grp.help2")}</p>
+          <p>{tr("wordGroups.help1")}</p>
+          <p>{tr("wordGroups.help2")}</p>
           <p>{tr("vocab.help1")}</p>
         </div>
       </EditDialog>

@@ -51,8 +51,8 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
   return (
     <div className="flex min-h-screen flex-col lg:h-screen">
       <WsHeader
-        exit={{ label: roadNode ? tr("road.exit") : tr("s4.list"), onClick: () => setDialog("exit"), wide: Boolean(roadNode) }}
-        title={tr("s4.write")}
+        exit={{ label: roadNode ? tr("road.exit") : tr("writingSpeaking.list"), onClick: () => setDialog("exit"), wide: Boolean(roadNode) }}
+        title={tr("writingSpeaking.write")}
       >
         {whole && (
           <HeaderTabs
@@ -67,7 +67,7 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
         )}
         <span
           role="timer"
-          aria-label={tr("s4.timeLeft")}
+          aria-label={tr("writingSpeaking.timeLeft")}
           className={cn(
             "inline-flex items-center gap-1.5 text-base font-semibold tabular-nums sm:text-lg",
             (low || over) && "text-warning",
@@ -77,18 +77,20 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
           {over ? `−${clock(-remaining)}` : clock(remaining)}
         </span>
         <Button size="form" className="h-11 rounded-full px-4 font-bold sm:px-5" disabled={submitting} onClick={submit}>
-          {tr("s4.submit")}
+          {tr("writingSpeaking.submit")}
         </Button>
       </WsHeader>
 
       <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
         <section
-          aria-label={tr("s4.promptLabel")}
+          aria-label={tr("writingSpeaking.promptLabel")}
           className="overflow-y-auto border-b p-4 sm:p-6 lg:border-b-0"
           style={{ flexBasis: `${split}%` }}
         >
           <h2 className="text-lg font-bold">Writing Task {task}</h2>
-          <p className="mt-1 text-sm font-medium text-muted-foreground">{fill(tr("s4.minLine"), { n: p.minWords, m: p.minutes })}</p>
+          <p className="mt-1 text-sm font-medium text-muted-foreground">
+            {fill(tr("writingSpeaking.minLine"), { n: p.minWords, m: p.minutes })}
+          </p>
           <div className="mt-4 space-y-3 text-[15px] leading-relaxed">
             {p.text.split("\n\n").map((para, i) => (
               <p key={i} className="whitespace-pre-line">
@@ -101,47 +103,49 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.imagePath} alt={p.imageAlt ?? ""} className="my-4 w-full rounded-2xl border bg-white" />
           )}
-          <p className="mt-3 text-sm text-muted-foreground">{fill(tr("s4.writeAtLeast"), { n: p.minWords })}</p>
-          <p className="mt-4 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground">{tr(task === 1 ? "s4.tip1" : "s4.tip2")}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{fill(tr("writingSpeaking.writeAtLeast"), { n: p.minWords })}</p>
+          <p className="mt-4 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground">
+            {tr(task === 1 ? "writingSpeaking.tip1" : "writingSpeaking.tip2")}
+          </p>
         </section>
         <div
           role="separator"
           aria-orientation="vertical"
-          aria-label={tr("s4.resizePanes")}
+          aria-label={tr("writingSpeaking.resizePanes")}
           onPointerDown={() => (dragging.current = true)}
           className="hidden w-1.5 shrink-0 cursor-col-resize bg-border/60 transition-colors hover:bg-primary/40 lg:block"
         />
-        <section aria-label={fill(tr("s4.essayLabel"), { n: task })} className="flex flex-1 flex-col gap-2 p-4 sm:p-6">
+        <section aria-label={fill(tr("writingSpeaking.essayLabel"), { n: task })} className="flex flex-1 flex-col gap-2 p-4 sm:p-6">
           <textarea
             key={task}
             value={text}
             onChange={(e) => onChange(e.target.value)}
             onBlur={() => void flush()}
-            placeholder={tr("s4.placeholder")}
-            aria-label={fill(tr("s4.essayLabel"), { n: task })}
+            placeholder={tr("writingSpeaking.placeholder")}
+            aria-label={fill(tr("writingSpeaking.essayLabel"), { n: task })}
             spellCheck={false}
             className="min-h-[50vh] flex-1 resize-none rounded-2xl border bg-card p-4 text-[15px] leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/40 lg:min-h-0"
           />
           {over && !whole && (
             <p role="status" className="rounded-xl bg-warning/10 px-3 py-2 text-sm text-warning">
-              {tr("s4.timeOver")}
+              {tr("writingSpeaking.timeOver")}
             </p>
           )}
           {shortAlert === task && (
             <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {fill(tr("s4.tooShort"), { n: FLOOR[task] })}
+              {fill(tr("writingSpeaking.tooShort"), { n: FLOOR[task] })}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <span className="font-semibold tabular-nums">{fill(tr("s4.wordsOf"), { n, m: p.minWords })}</span>
-            {n < p.minWords && <span className="text-warning">{tr("s4.underMin")}</span>}
+            <span className="font-semibold tabular-nums">{fill(tr("writingSpeaking.wordsOf"), { n, m: p.minWords })}</span>
+            {n < p.minWords && <span className="text-warning">{tr("writingSpeaking.underMin")}</span>}
             <span aria-live="polite" className={cn("text-muted-foreground", save.state === "offline" && "text-destructive")}>
               {save.state === "offline"
-                ? tr("s4.offline")
+                ? tr("writingSpeaking.offline")
                 : save.state === "saving"
-                  ? tr("s4.saving")
+                  ? tr("writingSpeaking.saving")
                   : save.at
-                    ? fill(tr("s4.savedAt"), { t: hm(save.at) })
+                    ? fill(tr("writingSpeaking.savedAt"), { t: hm(save.at) })
                     : ""}
             </span>
           </div>
@@ -151,11 +155,11 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
       <ConfirmDialog
         open={dialog === "empty"}
         onOpenChange={(o) => !o && setDialog(null)}
-        title={tr("s4.submit")}
-        heading={fill(tr("s4.emptyTask"), { n: emptyTask })}
-        closeLabel={tr("s4.close")}
-        cancelLabel={tr("s4.backToWriting")}
-        confirmLabel={tr("s4.submitAnyway")}
+        title={tr("writingSpeaking.submit")}
+        heading={fill(tr("writingSpeaking.emptyTask"), { n: emptyTask })}
+        closeLabel={tr("writingSpeaking.close")}
+        cancelLabel={tr("writingSpeaking.backToWriting")}
+        confirmLabel={tr("writingSpeaking.submitAnyway")}
         pending={submitting}
         onConfirm={() => {
           setDialog(null);
@@ -165,12 +169,12 @@ export function WritingScreen({ data, locale, roadNode = null }: { data: Writing
       <ConfirmDialog
         open={dialog === "exit"}
         onOpenChange={(o) => !o && setDialog(null)}
-        title={tr("s4.exitTitle")}
-        heading={tr("s4.exitBody")}
-        body={tr("s4.exitHint")}
-        closeLabel={tr("s4.close")}
-        cancelLabel={tr("s4.stay")}
-        confirmLabel={tr("s4.saveExit")}
+        title={tr("writingSpeaking.exitTitle")}
+        heading={tr("writingSpeaking.exitBody")}
+        body={tr("writingSpeaking.exitHint")}
+        closeLabel={tr("writingSpeaking.close")}
+        cancelLabel={tr("writingSpeaking.stay")}
+        confirmLabel={tr("writingSpeaking.saveExit")}
         onConfirm={async () => {
           await saveAll();
           router.push(roadNode ? ROAD_HREF : "/ielts/mock-tests?skill=writing");

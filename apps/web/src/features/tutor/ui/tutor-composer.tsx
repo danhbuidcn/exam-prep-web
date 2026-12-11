@@ -56,14 +56,14 @@ export function TutorComposer({
           className="absolute -top-11 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-sm"
         >
           <ArrowDown className="size-3.5" aria-hidden />
-          {tr("s6.tutor.latest")}
+          {tr("tutor.latest")}
         </button>
       )}
       {noai ? (
         <div role="alert" className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            <b>{tr("s6.tutor.noaiTitle")}</b> {tr("s6.tutor.noaiBody")}
+            <b>{tr("tutor.noaiTitle")}</b> {tr("tutor.noaiBody")}
           </span>
         </div>
       ) : (
@@ -74,8 +74,8 @@ export function TutorComposer({
               value={draft}
               rows={1}
               maxLength={MAX_CHARS}
-              placeholder={tr("s6.tutor.placeholder")}
-              aria-label={tr("s6.tutor.inputLabel")}
+              placeholder={tr("tutor.placeholder")}
+              aria-label={tr("tutor.inputLabel")}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -89,7 +89,7 @@ export function TutorComposer({
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={tr(dictation.listening ? "s6.tutor.micStop" : "s6.tutor.mic")}
+                aria-label={tr(dictation.listening ? "tutor.micStop" : "tutor.mic")}
                 aria-pressed={dictation.listening}
                 onClick={toggleMic}
                 className={cn("size-11", dictation.listening && "bg-destructive/10 text-destructive")}
@@ -98,7 +98,7 @@ export function TutorComposer({
               </Button>
             )}
             {busy ? (
-              <button type="button" onClick={onStop} aria-label={tr("s6.tutor.stop")} className={sendClass}>
+              <button type="button" onClick={onStop} aria-label={tr("tutor.stop")} className={sendClass}>
                 <Square className="size-4 fill-current" aria-hidden />
               </button>
             ) : (
@@ -106,14 +106,14 @@ export function TutorComposer({
                 type="button"
                 onClick={submit}
                 disabled={!draft.trim()}
-                aria-label={tr("s6.tutor.send")}
+                aria-label={tr("tutor.send")}
                 className={cn(sendClass, "disabled:opacity-50")}
               >
                 <ChevronRight className="size-5" aria-hidden />
               </button>
             )}
           </div>
-          <small className="mt-1.5 block text-center text-xs text-muted-foreground">{tr("s6.tutor.aiNote")}</small>
+          <small className="mt-1.5 block text-center text-xs text-muted-foreground">{tr("tutor.aiNote")}</small>
         </>
       )}
     </div>

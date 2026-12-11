@@ -103,23 +103,23 @@ export function ShadowLines({
                             : "bg-destructive/15 text-destructive",
                       )}
                     >
-                      {tr(`s6.sh.${label}`)} · {result.pct}%
+                      {tr(`shadowing.${label}`)} · {result.pct}%
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <i className="size-2.5 rounded-sm bg-success" />
-                      {tr("s6.sh.legendOk")}
+                      {tr("shadowing.legendOk")}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <i className="size-2.5 rounded-sm bg-destructive" />
-                      {tr("s6.sh.legendBad")}
+                      {tr("shadowing.legendBad")}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <i className="size-2.5 rounded-sm bg-muted-foreground" />
-                      {tr("s6.sh.legendMiss")}
+                      {tr("shadowing.legendMiss")}
                     </span>
                   </div>
                   <p className="text-sm">
-                    {tr("s6.sh.youSaid")} <b>{result.said}</b>
+                    {tr("shadowing.youSaid")} <b>{result.said}</b>
                   </p>
                 </div>
               )}

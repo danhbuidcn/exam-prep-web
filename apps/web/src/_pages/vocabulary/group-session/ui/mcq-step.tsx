@@ -29,9 +29,9 @@ export function Feedback({ ok, why, answer, locale }: { ok: boolean; why?: strin
     >
       <b className={cn("flex items-center gap-1.5", ok ? "text-success" : "text-destructive")}>
         {ok ? <Check className="size-4" aria-hidden /> : <X className="size-4" aria-hidden />}
-        {t(locale, ok ? "grp.s.correct" : "grp.s.wrong")}
+        {t(locale, ok ? "wordGroups.s.correct" : "wordGroups.s.wrong")}
       </b>
-      {!ok && answer && <p className="text-sm">{fill(t(locale, "grp.s.answerIs"), { a: answer })}</p>}
+      {!ok && answer && <p className="text-sm">{fill(t(locale, "wordGroups.s.answerIs"), { a: answer })}</p>}
       {why && <p className="text-sm">{why}</p>}
     </div>
   );
@@ -97,7 +97,7 @@ export function McqStep({
       {rs === "wrong" && <RetryBox locale={locale} onAgain={() => setRs("again")} onShow={() => setRs("shown")} />}
       {open && <Feedback ok={picked === mcq.answer || rs === "late"} why={mcq.whyVi} answer={mcq.options[mcq.answer]} locale={locale} />}
       {rs === "late" && <p className="text-sm text-muted-foreground">{t(locale, "retry.late")}</p>}
-      <NextRow label={t(locale, "grp.s.next")} onNext={onNext} disabled={!open} />
+      <NextRow label={t(locale, "wordGroups.s.next")} onNext={onNext} disabled={!open} />
     </section>
   );
 }

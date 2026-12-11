@@ -56,7 +56,7 @@ export function EntryCard({
         <ColoredWord lemma={word.lemma} parts={parts} className="text-[28px] font-bold leading-9 break-words" />
         <span className="text-sm text-muted-foreground">{word.pos}</span>
         {word.cefr && <Chip>{word.cefr}</Chip>}
-        <Chip tone={e.core === false ? "muted" : "warning"}>{tr(e.core === false ? "grp.e.recognize" : "grp.e.core")}</Chip>
+        <Chip tone={e.core === false ? "muted" : "warning"}>{tr(e.core === false ? "wordGroups.e.recognize" : "wordGroups.e.core")}</Chip>
       </div>
       <Listen word={word} locale={locale} />
     </header>
@@ -64,7 +64,7 @@ export function EntryCard({
 
   const meanings = senses.map((s, i) => (
     <div key={i} className="flex flex-col gap-1.5">
-      {e.senses.length > 1 && !compact && <span className={label}>{fill(tr("grp.e.sense"), { n: i + 1 })}</span>}
+      {e.senses.length > 1 && !compact && <span className={label}>{fill(tr("wordGroups.e.sense"), { n: i + 1 })}</span>}
       <p className="text-[17px] font-semibold leading-6 text-primary-text">{s.meaning_vi}</p>
       <p>{s.definition_en}</p>
       {s.pattern && (
@@ -72,7 +72,7 @@ export function EntryCard({
           <code className="rounded bg-muted px-1.5 py-0.5 text-[13px]">{s.pattern}</code>
         </p>
       )}
-      {s.register && <p className="text-xs text-muted-foreground">{fill(tr("grp.e.register"), { r: s.register })}</p>}
+      {s.register && <p className="text-xs text-muted-foreground">{fill(tr("wordGroups.e.register"), { r: s.register })}</p>}
       <ul className="flex flex-col gap-1.5">
         {s.examples.slice(0, compact ? 1 : 2).map((x, k) => (
           <li key={k} className="rounded-xl border-l-4 border-success bg-success/6 px-3 py-2">
@@ -107,7 +107,7 @@ export function EntryCard({
       {header}
 
       {parts && e.why_vi && (
-        <Section title={tr("grp.e.build")}>
+        <Section title={tr("wordGroups.e.build")}>
           <div className="flex flex-wrap items-stretch gap-1.5">
             {parts.map((p, i) => (
               <span
@@ -123,7 +123,7 @@ export function EntryCard({
             ))}
           </div>
           <p>{e.why_vi}</p>
-          {e.memo_vi && <p className="rounded-xl bg-muted px-3 py-2 text-sm">{fill(tr("grp.e.memo"), { text: e.memo_vi })}</p>}
+          {e.memo_vi && <p className="rounded-xl bg-muted px-3 py-2 text-sm">{fill(tr("wordGroups.e.memo"), { text: e.memo_vi })}</p>}
         </Section>
       )}
 
@@ -132,12 +132,12 @@ export function EntryCard({
       {(e.idea_vi || e.scene_vi) && (
         <div className="grid gap-2 sm:grid-cols-2">
           {e.idea_vi && (
-            <Section title={tr("grp.e.idea")} className="rounded-xl bg-secondary px-3 py-2.5">
+            <Section title={tr("wordGroups.e.idea")} className="rounded-xl bg-secondary px-3 py-2.5">
               <p>{e.idea_vi}</p>
             </Section>
           )}
           {e.scene_vi && (
-            <Section title={tr("grp.e.scene")} className="rounded-xl bg-secondary px-3 py-2.5">
+            <Section title={tr("wordGroups.e.scene")} className="rounded-xl bg-secondary px-3 py-2.5">
               <p>{e.scene_vi}</p>
             </Section>
           )}
@@ -147,14 +147,14 @@ export function EntryCard({
       <EntryRelated entry={e} tr={tr} />
 
       {e.ielts_tip && (
-        <Section title={tr("grp.e.tip")}>
+        <Section title={tr("wordGroups.e.tip")}>
           <p>{e.ielts_tip}</p>
         </Section>
       )}
 
       {e.take_vi && (
         <div className="rounded-xl bg-hl-yellow/60 px-3.5 py-2.5 text-foreground">
-          <span className={cn(label, "text-foreground/70")}>{tr("grp.e.take")}</span>
+          <span className={cn(label, "text-foreground/70")}>{tr("wordGroups.e.take")}</span>
           <p className="font-medium">{e.take_vi}</p>
         </div>
       )}

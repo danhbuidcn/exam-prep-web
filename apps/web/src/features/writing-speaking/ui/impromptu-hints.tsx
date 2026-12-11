@@ -9,7 +9,7 @@ import { outlineBtn } from "./writing-speaking-header";
 
 type Toolkit = NonNullable<SpeakingTaking["toolkit"]>;
 
-const FRAME_KEY: Record<number, string> = { 1: "s4.frameARE", 2: "s4.framePPF", 3: "s4.framePEEL" };
+const FRAME_KEY: Record<number, string> = { 1: "writingSpeaking.frameARE", 2: "writingSpeaking.framePPF", 3: "writingSpeaking.framePEEL" };
 
 function PhraseRow({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -46,14 +46,14 @@ export function ImpromptuHints({
         className={cn(outlineBtn, open && "border-primary text-primary-text")}
       >
         <Lightbulb className="size-4" aria-hidden />
-        {tr("s4.hint")}
+        {tr("writingSpeaking.hint")}
       </button>
       {open && (
         <div className="space-y-3 rounded-2xl border bg-card p-4">
           <p className="text-sm text-muted-foreground">{hintLine}</p>
           <p className="text-sm font-medium">{tr(FRAME_KEY[part] ?? FRAME_KEY[3])}</p>
           {!!toolkit.phrases?.length && (
-            <PhraseRow title={tr("s4.phrases")}>
+            <PhraseRow title={tr("writingSpeaking.phrases")}>
               {toolkit.phrases.map((p) => (
                 <span key={p} className="rounded-full bg-muted px-2.5 py-1 text-xs">
                   {p}
@@ -62,7 +62,7 @@ export function ImpromptuHints({
             </PhraseRow>
           )}
           {!!toolkit.try_phrases?.length && (
-            <PhraseRow title={tr("s4.tryUse")}>
+            <PhraseRow title={tr("writingSpeaking.tryUse")}>
               {toolkit.try_phrases.slice(0, 3).map((p) => (
                 <button
                   key={p}
@@ -76,11 +76,11 @@ export function ImpromptuHints({
             </PhraseRow>
           )}
           <label className="block text-xs font-medium text-muted-foreground">
-            {tr("s4.notes")}
+            {tr("writingSpeaking.notes")}
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder={tr("s4.notesPh")}
+              placeholder={tr("writingSpeaking.notesPh")}
               rows={3}
               className="mt-1 w-full rounded-xl border bg-background p-2 text-sm text-foreground"
             />
@@ -92,7 +92,7 @@ export function ImpromptuHints({
                 className="text-sm font-medium text-primary-text underline-offset-2 hover:underline"
                 onClick={() => setOpener((o) => !o)}
               >
-                {tr("s4.opener")}
+                {tr("writingSpeaking.opener")}
               </button>
               {opener && (
                 <div className="mt-2 space-y-1 rounded-xl bg-muted p-3 text-sm">
@@ -101,7 +101,7 @@ export function ImpromptuHints({
                       “{o}”
                     </p>
                   ))}
-                  <p className="text-xs text-muted-foreground">{tr("s4.openerNote")}</p>
+                  <p className="text-xs text-muted-foreground">{tr("writingSpeaking.openerNote")}</p>
                 </div>
               )}
             </div>

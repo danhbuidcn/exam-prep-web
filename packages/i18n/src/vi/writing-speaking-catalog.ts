@@ -1,5 +1,5 @@
 export const writingSpeakingCatalogVi = {
-  s4: {
+  writingSpeaking: {
     type: {
       line: "Biểu đồ đường",
       bar: "Biểu đồ cột",

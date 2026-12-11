@@ -11,7 +11,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
   return (
     <div className="flex flex-col gap-5">
       <Link href="/ielts/vocab" className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-primary-text hover:underline">
-        ‹ {tr("grp.r.back")}
+        ‹ {tr("wordGroups.r.back")}
       </Link>
 
       <section className="flex flex-col items-center gap-2 rounded-[20px] border bg-card px-4 py-8 text-center" data-testid="root-hero">
@@ -21,21 +21,21 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
         </p>
         <p className="text-lg font-medium">{root.meaningVi}</p>
         <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span>{tr("grp.r.legend")}:</span>
+          <span>{tr("wordGroups.r.legend")}:</span>
           <span>
-            <b className="text-warning">■</b> {tr("grp.d.legendRoot")}
+            <b className="text-warning">■</b> {tr("wordGroups.d.legendRoot")}
           </span>
           <span>
-            <b className="text-skill-l">■</b> {tr("grp.d.legendAffix")}
+            <b className="text-skill-l">■</b> {tr("wordGroups.d.legendAffix")}
           </span>
         </p>
         {root.forms.length > 1 && (
-          <p className="text-xs text-muted-foreground">{fill(tr("grp.r.changes"), { forms: root.forms.join(" · ") })}</p>
+          <p className="text-xs text-muted-foreground">{fill(tr("wordGroups.r.changes"), { forms: root.forms.join(" · ") })}</p>
         )}
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold">{fill(tr("grp.r.table"), { n: root.words.length })}</h2>
+        <h2 className="text-lg font-bold">{fill(tr("wordGroups.r.table"), { n: root.words.length })}</h2>
         <ul className="grid gap-2 sm:grid-cols-2" data-testid="root-table">
           {root.words.map((w) => (
             <li key={w.id} className="min-w-0">
@@ -52,7 +52,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
                 <div className="flex min-h-12 items-center gap-3 rounded-2xl border border-dashed px-3.5 py-2 text-muted-foreground">
                   <span className="text-[17px]">{w.lemma}</span>
                   <span className="text-xs">{w.pos}</span>
-                  <span className="ml-auto text-xs">{tr("grp.r.noEntry")}</span>
+                  <span className="ml-auto text-xs">{tr("wordGroups.r.noEntry")}</span>
                 </div>
               )}
             </li>
@@ -62,7 +62,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
 
       {!!root.groups.length && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-bold">{tr("grp.r.groups")}</h2>
+          <h2 className="text-lg font-bold">{tr("wordGroups.r.groups")}</h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {root.groups.map((g) => (
               <li key={g.slug}>
@@ -75,11 +75,11 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
                 >
                   <span className="flex items-center gap-2">
                     <b>{locale === "vi" ? g.titleVi : g.titleEn}</b>
-                    {g.done && <Chip tone="success">{tr("grp.done")}</Chip>}
-                    {g.status === "next" && <Chip>{tr("grp.next")}</Chip>}
+                    {g.done && <Chip tone="success">{tr("wordGroups.done")}</Chip>}
+                    {g.status === "next" && <Chip>{tr("wordGroups.next")}</Chip>}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {fill(tr("grp.words"), { n: g.wordCount })}
+                    {fill(tr("wordGroups.words"), { n: g.wordCount })}
                     {g.part ? ` · ${g.part}` : ""}
                   </span>
                 </Link>
@@ -91,7 +91,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
 
       {!!root.affixes.length && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-bold">{tr("grp.r.affixes")}</h2>
+          <h2 className="text-lg font-bold">{tr("wordGroups.r.affixes")}</h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {root.affixes.map((a) => (
               <li key={a.text} className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2 text-sm">
@@ -104,7 +104,7 @@ export function RootOverview({ root, locale }: { root: RootDetail; locale: Local
       )}
 
       <section className="flex flex-col gap-1 rounded-2xl bg-secondary px-4 py-3 text-sm">
-        <b>{tr("grp.r.origin")}</b>
+        <b>{tr("wordGroups.r.origin")}</b>
         <p>{root.originNoteVi}</p>
       </section>
     </div>

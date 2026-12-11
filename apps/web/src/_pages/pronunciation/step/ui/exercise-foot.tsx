@@ -20,18 +20,18 @@ export function ExerciseFoot({
 }) {
   const tr = (key: string, vars?: Record<string, string | number>) => (vars ? fill(t(locale, key), vars) : t(locale, key));
   const { lastInQueue, next, busy, failed, checked, skip, recorder, check } = lesson;
-  const goLabel = tr(lastInQueue ? "pron.seeResult" : "pron.continue");
+  const goLabel = tr(lastInQueue ? "pronunciation.seeResult" : "pronunciation.continue");
   const goButton = (
     <button type="button" className="pn-btn pri" onClick={next} disabled={busy === "finish"} data-testid="pn-next" autoFocus>
       {busy === "finish" && <Loader2 className="size-4 animate-spin" aria-hidden />}
-      {failed === "finish" ? tr("pron.sendFailed") : goLabel}
+      {failed === "finish" ? tr("pronunciation.sendFailed") : goLabel}
     </button>
   );
   if (!checked) {
     return item.type === "say" ? (
       <div className="pn-foot">
         <div className="pn-foot-in row">
-          <span className="pn-fh">{tr("pron.cantSpeak")}</span>
+          <span className="pn-fh">{tr("pronunciation.cantSpeak")}</span>
           <button
             type="button"
             className="pn-btn ghost"
@@ -39,7 +39,7 @@ export function ExerciseFoot({
             disabled={busy != null || recorder.recording}
             data-testid="pn-skip"
           >
-            {tr("pron.skip")}
+            {tr("pronunciation.skip")}
           </button>
         </div>
       </div>
@@ -55,7 +55,7 @@ export function ExerciseFoot({
             data-testid="pn-check"
           >
             {busy === "check" && <Loader2 className="size-4 animate-spin" aria-hidden />}
-            {tr("pron.check")}
+            {tr("pronunciation.check")}
           </button>
         </div>
       </div>
@@ -69,8 +69,8 @@ export function ExerciseFoot({
               <Mic className="size-[22px]" aria-hidden />
             </span>
             <div>
-              <b>{tr("pron.noGrader")}</b>
-              <p className="pn-ans">{tr("pron.noGraderBody")}</p>
+              <b>{tr("pronunciation.noGrader")}</b>
+              <p className="pn-ans">{tr("pronunciation.noGraderBody")}</p>
             </div>
           </div>
           {goButton}
@@ -81,25 +81,25 @@ export function ExerciseFoot({
     const full = checked.item;
     const isSay = item.type === "say";
     const heading = checked.skipped
-      ? tr("pron.skipped")
+      ? tr("pronunciation.skipped")
       : checked.correct
         ? isSay
           ? checked.score != null
-            ? tr("pron.sayPass", { n: checked.score })
-            : tr("pron.sayPassPlain")
-          : tr("pron.right")
+            ? tr("pronunciation.sayPass", { n: checked.score })
+            : tr("pronunciation.sayPassPlain")
+          : tr("pronunciation.right")
         : isSay
-          ? tr("pron.sayFail")
-          : tr("pron.wrong");
+          ? tr("pronunciation.sayFail")
+          : tr("pronunciation.wrong");
     const line = checked.skipped
-      ? tr("pron.skippedBody")
+      ? tr("pronunciation.skippedBody")
       : isSay
         ? checked.heard != null
-          ? tr("pron.heard", { w: checked.heard })
+          ? tr("pronunciation.heard", { w: checked.heard })
           : null
         : checked.correct
           ? null
-          : tr("pron.answer", { a: answerText(locale, full, draft) });
+          : tr("pronunciation.answer", { a: answerText(locale, full, draft) });
     return (
       <div className={cn("pn-foot", checked.correct ? "ok" : "bad")} data-testid="pn-feedback" data-correct={checked.correct}>
         <div className="pn-foot-in row">
@@ -118,7 +118,7 @@ export function ExerciseFoot({
               {line && <p className="pn-ans">{line}</p>}
               {!checked.skipped && (
                 <p className="pn-why">
-                  <b>{tr("pron.why")}</b> {full.why}
+                  <b>{tr("pronunciation.why")}</b> {full.why}
                 </p>
               )}
             </div>

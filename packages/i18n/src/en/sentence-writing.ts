@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { sentenceWritingVi } from "../vi/sentence-writing";
 
 export const sentenceWritingEn = {
-  sw: {
+  shortWriting: {
     title: {
       sentence: "Sentence writing",
       paragraph: "Paragraph writing",

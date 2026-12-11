@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { writingTestVi } from "../vi/writing-test";
 
 export const writingTestEn = {
-  s4: {
+  writingSpeaking: {
     resumeCount: "Continue · {n} answers recorded",
     submit: "Submit",
     minLine: "At least {n} words · {m} min",

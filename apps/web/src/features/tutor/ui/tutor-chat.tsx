@@ -73,13 +73,13 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
     setDraft("");
   };
 
-  const goal = targetBand === null ? tr("s6.tutor.goalNone") : tr("s6.tutor.goal", { band: targetBand });
+  const goal = targetBand === null ? tr("tutor.goalNone") : tr("tutor.goal", { band: targetBand });
   const emptyGoal =
     targetBand === null
       ? null
       : daysLeft === null
-        ? tr("s6.tutor.emptyGoalNoDays", { band: targetBand })
-        : tr("s6.tutor.emptyGoal", { band: targetBand, days: daysLeft });
+        ? tr("tutor.emptyGoalNoDays", { band: targetBand })
+        : tr("tutor.emptyGoal", { band: targetBand, days: daysLeft });
 
   return (
     <section
@@ -141,12 +141,12 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
       <Dialog open={confirmClear} onOpenChange={setConfirmClear}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{tr("s6.tutor.clearTitle")}</DialogTitle>
-            <DialogDescription>{tr("s6.tutor.clearBody")}</DialogDescription>
+            <DialogTitle>{tr("tutor.clearTitle")}</DialogTitle>
+            <DialogDescription>{tr("tutor.clearBody")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmClear(false)}>
-              {tr("s6.tutor.clearKeep")}
+              {tr("tutor.clearKeep")}
             </Button>
             <Button
               variant="destructive"
@@ -155,7 +155,7 @@ export function TutorChat({ locale, program, userId, name, targetBand, daysLeft,
                 setConfirmClear(false);
               }}
             >
-              {tr("s6.tutor.clear")}
+              {tr("tutor.clear")}
             </Button>
           </DialogFooter>
         </DialogContent>

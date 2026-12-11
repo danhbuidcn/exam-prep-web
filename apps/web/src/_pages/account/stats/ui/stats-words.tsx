@@ -80,7 +80,7 @@ export function MasteryBlock({ s, locale }: { s: StatsView; locale: Locale }) {
                   )}
                 >
                   {type.status === "done" && <Check className="size-3" aria-hidden />}
-                  {t(locale, `mt.${type.type}`)}
+                  {t(locale, `writingTaskType.${type.type}`)}
                   {type.status === "learning" && ` ${type.passes}/2`}
                 </span>
               ))}

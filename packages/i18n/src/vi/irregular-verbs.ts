@@ -1,5 +1,5 @@
 export const irregularVerbsVi = {
-  iv: {
+  irregularVerbs: {
     sub: "{n} động từ hay gặp, học theo nhóm cách biến đổi · đã thuộc {k}",
     mode: "Chế độ",
     table: "Bảng",

@@ -48,8 +48,8 @@ export function SortStage({
   };
   return (
     <>
-      <div className="pn-bank" aria-label={tr("pron.bank")}>
-        {bank.some(Boolean) ? bank : !done && <span className="pn-hintline">{tr("pron.bankEmpty")}</span>}
+      <div className="pn-bank" aria-label={tr("pronunciation.bank")}>
+        {bank.some(Boolean) ? bank : !done && <span className="pn-hintline">{tr("pronunciation.bankEmpty")}</span>}
       </div>
       <div className="pn-bins">
         {bins.map((bin) => (
@@ -58,7 +58,7 @@ export function SortStage({
             className={cn("pn-bin", draft.pick != null && !done && "can")}
             role="button"
             tabIndex={0}
-            aria-label={tr("pron.bin", { b: slash(bin) })}
+            aria-label={tr("pronunciation.bin", { b: slash(bin) })}
             onClick={() => put(bin)}
             onKeyDown={(e) => {
               if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {

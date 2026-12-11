@@ -46,7 +46,7 @@ export function SidebarFooter({
       </div>
       {onTutor ? (
         <Link href={tutorHref} aria-current="page" className={cn(tutorRow, tutorOn)}>
-          <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+          <Bot className="size-4" aria-hidden /> {t(locale, "tutor.title")}
         </Link>
       ) : (
         <button
@@ -55,12 +55,14 @@ export function SidebarFooter({
           onClick={() => panel.setOpen(!panel.open)}
           className={cn(tutorRow, panel.open ? tutorOn : tutorOff)}
         >
-          <Bot className="size-4" aria-hidden /> {t(locale, "s6.tutor.title")}
+          <Bot className="size-4" aria-hidden /> {t(locale, "tutor.title")}
         </button>
       )}
       <Link
         href={meHref}
-        aria-label={unread && !onMe ? `${t(locale, "menu.me")}, ${fill(t(locale, "notif.unread"), { n: unread })}` : t(locale, "menu.me")}
+        aria-label={
+          unread && !onMe ? `${t(locale, "menu.me")}, ${fill(t(locale, "notifications.unread"), { n: unread })}` : t(locale, "menu.me")
+        }
         aria-current={inMe ? "page" : undefined}
         className={cn(
           "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left",

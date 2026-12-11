@@ -79,12 +79,12 @@ export function useSpeakingSession({
     setFinishing(true);
     try {
       const res = await writingSpeakingApiAction<{ xp: number }>("POST", `/ielts/speaking/attempts/${attemptId}/finish`);
-      if (res.xp) toast.success(fill(tr("s4.xpGained"), { n: res.xp }));
+      if (res.xp) toast.success(fill(tr("writingSpeaking.xpGained"), { n: res.xp }));
       router.push(withRoadNode(`/ielts/feedback/speaking/${attemptId}`, roadNode));
     } catch {
       finished.current = false;
       setFinishing(false);
-      toast.error(tr("s4.submitFailed"));
+      toast.error(tr("writingSpeaking.submitFailed"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, router, roadNode]);
@@ -136,7 +136,7 @@ export function useSpeakingSession({
     try {
       await writingSpeakingApiAction("POST", `/ielts/speaking/attempts/${attemptId}/skip`, { index: q.index });
     } catch {
-      return toast.error(tr("s4.submitFailed"));
+      return toast.error(tr("writingSpeaking.submitFailed"));
     }
     markDone(q.index);
   };

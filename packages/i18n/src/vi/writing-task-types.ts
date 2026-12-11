@@ -1,5 +1,5 @@
 export const writingTaskTypesVi = {
-  mt: {
+  writingTaskType: {
     opinion: "Nêu ý kiến",
     discussion: "Thảo luận 2 ý",
     two_part: "Câu hỏi 2 phần",

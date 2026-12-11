@@ -120,14 +120,14 @@ export function ExerciseBlock({
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={locked} className={btnOutline} onClick={() => play(0.9)}>
             <Volume2 className="size-4" aria-hidden />
-            {tr("s6.lessons.ex.play")}
+            {tr("lessons.ex.play")}
           </button>
           <button type="button" disabled={locked} className={btnOutline} onClick={() => play(0.6)}>
-            {tr("s6.lessons.ex.playSlow")}
+            {tr("lessons.ex.playSlow")}
           </button>
           {audioError && (
             <p className="w-full text-sm text-warning" role="alert">
-              {tr("s6.lessons.ex.noAudio")}
+              {tr("lessons.ex.noAudio")}
             </p>
           )}
         </div>
@@ -141,8 +141,8 @@ export function ExerciseBlock({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            aria-label={tr("s6.lessons.ex.answerLabel")}
-            placeholder={tr(ex.kind === "short" ? "s6.lessons.ex.typeShort" : "s6.lessons.ex.typeDictation")}
+            aria-label={tr("lessons.ex.answerLabel")}
+            placeholder={tr(ex.kind === "short" ? "lessons.ex.typeShort" : "lessons.ex.typeDictation")}
             value={shown}
             disabled={locked}
             onChange={(e) => {
@@ -155,7 +155,7 @@ export function ExerciseBlock({
           />
           {!locked && (
             <button type="button" className={btnPrimary} onClick={submitText}>
-              {tr("s6.lessons.ex.check")}
+              {tr("lessons.ex.check")}
             </button>
           )}
         </div>
@@ -166,8 +166,8 @@ export function ExerciseBlock({
           <textarea
             className={cn(input, "resize-y")}
             rows={3}
-            aria-label={tr("s6.lessons.ex.answerLabel")}
-            placeholder={tr("s6.lessons.ex.typeOpen")}
+            aria-label={tr("lessons.ex.answerLabel")}
+            placeholder={tr("lessons.ex.typeOpen")}
             value={done ? String(answer?.value ?? "") : text}
             disabled={locked}
             onChange={(e) => {
@@ -178,7 +178,7 @@ export function ExerciseBlock({
           {!locked && (
             <button type="button" className={btnPrimary} onClick={submitOpen}>
               <Sparkles className="size-4" aria-hidden />
-              {tr("s6.lessons.ex.send")}
+              {tr("lessons.ex.send")}
             </button>
           )}
         </div>

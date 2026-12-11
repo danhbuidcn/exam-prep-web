@@ -1,5 +1,5 @@
 export const sentenceWritingVi = {
-  sw: {
+  shortWriting: {
     title: {
       sentence: "Viết câu",
       paragraph: "Viết đoạn",

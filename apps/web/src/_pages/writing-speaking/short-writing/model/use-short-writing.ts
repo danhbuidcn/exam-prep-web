@@ -86,7 +86,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
       setData(next);
       window.scrollTo({ top: 0 });
     } catch {
-      toast.error(tr("s4.submitFailed"));
+      toast.error(tr("writingSpeaking.submitFailed"));
     } finally {
       setBusy(false);
     }
@@ -103,7 +103,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
         scroll: false,
       });
     } catch {
-      toast.error(tr("s4.saveFailed"));
+      toast.error(tr("writingSpeaking.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -114,7 +114,7 @@ export function useShortWriting(initial: ShortWritingView, locale: Locale, roadN
     try {
       setData(await writingSpeakingApiAction<ShortWritingView>("POST", `/ielts/writing/short/${data.id}/regrade`));
     } catch {
-      toast.error(tr("s4.saveFailed"));
+      toast.error(tr("writingSpeaking.saveFailed"));
     } finally {
       setBusy(false);
     }

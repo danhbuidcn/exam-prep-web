@@ -39,25 +39,28 @@ export function VerbsPage({ locale, userId }: { locale: Locale; userId: string }
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">{tr("nav.irregular-verbs")}</h1>
-          <p className="text-sm text-muted-foreground">{tr("iv.sub", { n: IRREGULAR_VERBS.length, k: known.size })}</p>
+          <p className="text-sm text-muted-foreground">{tr("irregularVerbs.sub", { n: IRREGULAR_VERBS.length, k: known.size })}</p>
         </div>
         <Segmented
-          label={tr("iv.mode")}
+          label={tr("irregularVerbs.mode")}
           value={mode}
           onChange={setMode}
           options={[
-            ["table", tr("iv.table")],
-            ["quiz", tr("iv.quiz")],
+            ["table", tr("irregularVerbs.table")],
+            ["quiz", tr("irregularVerbs.quiz")],
           ]}
         />
       </header>
       <div className="flex flex-wrap items-center gap-3">
         <div className="max-w-full overflow-x-auto scroll-fade-x">
           <Segmented
-            label={tr("iv.filter")}
+            label={tr("irregularVerbs.filter")}
             value={filter}
             onChange={setFilter}
-            options={[["all", tr("iv.all")], ...VERB_PATTERNS.map((p) => [p, tr(`iv.short.${p}`)] as [Filter, string])]}
+            options={[
+              ["all", tr("irregularVerbs.all")],
+              ...VERB_PATTERNS.map((p) => [p, tr(`irregularVerbs.short.${p}`)] as [Filter, string]),
+            ]}
           />
         </div>
         {mode === "table" && (
@@ -66,8 +69,8 @@ export function VerbsPage({ locale, userId }: { locale: Locale; userId: string }
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder={tr("iv.search")}
-              aria-label={tr("iv.search")}
+              placeholder={tr("irregularVerbs.search")}
+              aria-label={tr("irregularVerbs.search")}
               className="h-11 w-full rounded-full border border-input bg-card pl-10 pr-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             />
           </label>
@@ -82,12 +85,12 @@ export function VerbsPage({ locale, userId }: { locale: Locale; userId: string }
           <VerbTable groups={groups} known={known} locale={locale} />
           <div className="flex justify-center">
             <Button className="h-11 rounded-2xl px-6 font-bold" onClick={() => setMode("quiz")}>
-              {tr("iv.quizCta", { n: Math.min(10, pool.length) })}
+              {tr("irregularVerbs.quizCta", { n: Math.min(10, pool.length) })}
             </Button>
           </div>
         </>
       ) : (
-        <p className="rounded-[20px] border bg-card p-6 text-center text-muted-foreground">{tr("iv.empty")}</p>
+        <p className="rounded-[20px] border bg-card p-6 text-center text-muted-foreground">{tr("irregularVerbs.empty")}</p>
       )}
     </div>
   );

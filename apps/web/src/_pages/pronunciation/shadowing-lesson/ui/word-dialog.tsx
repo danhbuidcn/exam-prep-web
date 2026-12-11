@@ -57,16 +57,16 @@ export function WordDialog({
         context: sentence,
       });
       setSaved(true);
-      toast.success(tr("s6.sh.wordSaved"));
+      toast.success(tr("shadowing.wordSaved"));
     } catch {
-      toast.error(tr("s6.sh.saveFailed"));
+      toast.error(tr("shadowing.saveFailed"));
     }
   };
   return (
     <Dialog open={word !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{tr("s6.sh.lookup")}</DialogTitle>
+          <DialogTitle>{tr("shadowing.lookup")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
@@ -74,14 +74,14 @@ export function WordDialog({
             <button
               type="button"
               onClick={say}
-              aria-label={fill(tr("s6.sh.hearWord"), { w: entry?.lemma ?? word ?? "" })}
+              aria-label={fill(tr("shadowing.hearWord"), { w: entry?.lemma ?? word ?? "" })}
               className="flex size-11 items-center justify-center rounded-full hover:bg-muted"
             >
               <Volume2 className="size-5" aria-hidden />
             </button>
           </div>
-          {entry === undefined && <p className="text-sm text-muted-foreground">{tr("s6.sh.lookupLoading")}</p>}
-          {entry === null && <p className="text-sm text-muted-foreground">{tr("s6.sh.lookupNone")}</p>}
+          {entry === undefined && <p className="text-sm text-muted-foreground">{tr("shadowing.lookupLoading")}</p>}
+          {entry === null && <p className="text-sm text-muted-foreground">{tr("shadowing.lookupNone")}</p>}
           {entry && (
             <>
               <p className="text-sm text-muted-foreground">
@@ -91,7 +91,7 @@ export function WordDialog({
               {entry.exampleEn && <p className="text-sm text-muted-foreground">{entry.exampleEn}</p>}
               <Button className="w-full" variant={saved ? "outline" : "default"} onClick={save} disabled={saved}>
                 {saved ? <Check className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
-                {tr(saved ? "s6.sh.wordSaved" : "s6.sh.saveWord")}
+                {tr(saved ? "shadowing.wordSaved" : "shadowing.saveWord")}
               </Button>
             </>
           )}

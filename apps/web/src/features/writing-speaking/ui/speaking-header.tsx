@@ -12,7 +12,7 @@ import { HeaderTabs, WsHeader } from "./writing-speaking-header";
 function QuestionDots({ session, locale }: { session: SpeakingSession; locale: Locale }) {
   const { qs, q, done } = session;
   const inPart = qs.filter((x) => x.part === q.part);
-  const label = t(locale, "s4.qOf");
+  const label = t(locale, "writingSpeaking.qOf");
   return (
     <nav aria-label={label} className="flex items-center gap-3 border-t px-3 py-2 sm:px-6">
       <span className="text-sm font-medium tabular-nums">{fill(label, { a: inPart.indexOf(q) + 1, b: inPart.length })}</span>
@@ -75,7 +75,7 @@ export function SpeakingHeader({
             className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium hover:bg-muted"
           >
             <History className="size-4" aria-hidden />
-            <span className="hidden sm:inline">{tr("s4.history")}</span>
+            <span className="hidden sm:inline">{tr("writingSpeaking.history")}</span>
           </Link>
           {settingsSlot}
         </>
@@ -103,7 +103,7 @@ export function SpeakingHeader({
             disabled={finishing || recorder.recording}
             onClick={() => void finish()}
           >
-            {tr("s4.finish")}
+            {tr("writingSpeaking.finish")}
           </Button>
         </>
       )}

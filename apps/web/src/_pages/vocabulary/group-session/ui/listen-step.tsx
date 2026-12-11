@@ -46,7 +46,7 @@ export function ListenStep({
   const play = useCallback((rate: number) => say(x.say, "en-GB", rate), [x.say]);
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.listen")}</span>
+      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.s.listen")}</span>
       <p>{x.hintVi}</p>
       <AudioBar locale={locale} onPlay={play} />
       <input
@@ -58,8 +58,8 @@ export function ListenStep({
         autoComplete="off"
         autoCapitalize="off"
         spellCheck={false}
-        aria-label={tr("grp.s.typeHere")}
-        placeholder={tr("grp.s.typeHere")}
+        aria-label={tr("wordGroups.s.typeHere")}
+        placeholder={tr("wordGroups.s.typeHere")}
         className={cn(
           "h-12 w-full rounded-2xl border border-input bg-card px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
           ok === true && "border-success",
@@ -68,21 +68,21 @@ export function ListenStep({
       />
       {ok === null && tries > 0 && (
         <p role="status" className="text-sm font-medium text-destructive">
-          {fill(tr("grp.s.listenHint"), { first: x.answer.charAt(0), n: x.answer.length })}
+          {fill(tr("wordGroups.s.listenHint"), { first: x.answer.charAt(0), n: x.answer.length })}
         </p>
       )}
       {ok !== null && <Feedback ok={ok} answer={x.answer} locale={locale} />}
       {ok === null ? (
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="ghost" className="h-11 rounded-2xl px-4" onClick={giveUp}>
-            {tr("grp.s.skip")}
+            {tr("wordGroups.s.skip")}
           </Button>
           <Button className="h-11 rounded-2xl px-4 font-bold" disabled={!typed.trim()} onClick={check}>
-            {tr(tries > 0 ? "grp.s.retry" : "grp.s.check")}
+            {tr(tries > 0 ? "wordGroups.s.retry" : "wordGroups.s.check")}
           </Button>
         </div>
       ) : (
-        <NextRow label={tr("grp.s.next")} onNext={onNext} />
+        <NextRow label={tr("wordGroups.s.next")} onNext={onNext} />
       )}
     </section>
   );

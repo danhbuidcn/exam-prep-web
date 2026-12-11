@@ -10,7 +10,7 @@ export function PronHeader({ lesson, roadNode, locale }: { lesson: PronLessonRun
   const { exitHref, title, label, bar, audioRate, setAudioRate } = lesson;
   return (
     <TakeHeader
-      exit={{ label: roadNode ? tr("road.exit") : tr("pron.exit"), href: exitHref }}
+      exit={{ label: roadNode ? tr("road.exit") : tr("pronunciation.exit"), href: exitHref }}
       title={title}
       titleClassName="truncate"
       below={

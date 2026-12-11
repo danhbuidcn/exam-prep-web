@@ -38,34 +38,34 @@ export function Editor({
   const need =
     mode === "sentence"
       ? sentences < SENTENCES_NEEDED
-        ? fill(tr("sw.needSentences"), { n: SENTENCES_NEEDED - sentences })
+        ? fill(tr("shortWriting.needSentences"), { n: SENTENCES_NEEDED - sentences })
         : ""
       : words < PARAGRAPH_MIN_WORDS
-        ? fill(tr("sw.needWords"), { n: PARAGRAPH_MIN_WORDS - words })
+        ? fill(tr("shortWriting.needWords"), { n: PARAGRAPH_MIN_WORDS - words })
         : words > PARAGRAPH_MAX_WORDS
-          ? tr("sw.tooLong")
+          ? tr("shortWriting.tooLong")
           : "";
   const reqs: { label: string; ok: boolean | null }[] =
     mode === "sentence"
       ? [
-          { label: tr("sw.req.sentences"), ok: sentences >= SENTENCES_NEEDED },
-          { label: fill(tr("sw.req.grammar"), { grammar }), ok: null },
+          { label: tr("shortWriting.req.sentences"), ok: sentences >= SENTENCES_NEEDED },
+          { label: fill(tr("shortWriting.req.grammar"), { grammar }), ok: null },
         ]
       : [
-          { label: tr("sw.req.words"), ok: words >= PARAGRAPH_MIN_WORDS && words <= PARAGRAPH_MAX_WORDS },
-          { label: tr("sw.req.topic"), ok: null },
-          { label: tr("sw.req.support"), ok: null },
-          { label: tr("sw.req.conclusion"), ok: null },
-          { label: fill(tr("sw.req.grammar"), { grammar }), ok: null },
+          { label: tr("shortWriting.req.words"), ok: words >= PARAGRAPH_MIN_WORDS && words <= PARAGRAPH_MAX_WORDS },
+          { label: tr("shortWriting.req.topic"), ok: null },
+          { label: tr("shortWriting.req.support"), ok: null },
+          { label: tr("shortWriting.req.conclusion"), ok: null },
+          { label: fill(tr("shortWriting.req.grammar"), { grammar }), ok: null },
         ];
   return (
     <div className="flex flex-1 flex-col md:flex-row">
-      <section aria-label={tr("s4.promptLabel")} className="border-b p-4 sm:p-6 md:w-[42%] md:border-b-0 md:border-r">
+      <section aria-label={tr("writingSpeaking.promptLabel")} className="border-b p-4 sm:p-6 md:w-[42%] md:border-b-0 md:border-r">
         <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          {fill(tr("sw.cap"), { unit: data.unit, grammar })}
+          {fill(tr("shortWriting.cap"), { unit: data.unit, grammar })}
         </p>
         <h1 className="mt-2 text-lg font-bold leading-snug" data-testid="sw-prompt">
-          {tr(`sw.prompt.u${data.unit}v${data.variant}`)}
+          {tr(`shortWriting.prompt.u${data.unit}v${data.variant}`)}
         </h1>
         <ul className="mt-4 space-y-2">
           {reqs.map((r) => (
@@ -78,19 +78,19 @@ export function Editor({
                 <Minus className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
               )}
               <span className="flex-1">{r.label}</span>
-              {r.ok === null && <small className="shrink-0 text-xs text-muted-foreground">{tr("sw.aiChecks")}</small>}
+              {r.ok === null && <small className="shrink-0 text-xs text-muted-foreground">{tr("shortWriting.aiChecks")}</small>}
             </li>
           ))}
         </ul>
-        <p className="mt-4 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground">{tr(`sw.hint.${mode}`)}</p>
+        <p className="mt-4 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground">{tr(`shortWriting.hint.${mode}`)}</p>
       </section>
-      <section aria-label={tr(`sw.title.${mode}`)} className="flex flex-1 flex-col gap-2 p-4 sm:p-6">
+      <section aria-label={tr(`shortWriting.title.${mode}`)} className="flex flex-1 flex-col gap-2 p-4 sm:p-6">
         <textarea
           value={text}
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
-          placeholder={tr(`sw.placeholder.${mode}`)}
-          aria-label={tr(`sw.title.${mode}`)}
+          placeholder={tr(`shortWriting.placeholder.${mode}`)}
+          aria-label={tr(`shortWriting.title.${mode}`)}
           spellCheck={false}
           data-testid="sw-text"
           className={cn(
@@ -101,18 +101,18 @@ export function Editor({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <span className="font-semibold tabular-nums" data-testid="sw-count">
             {mode === "sentence"
-              ? fill(tr("sw.count.sentence"), { w: words, n: Math.min(sentences, 9) })
-              : fill(tr("sw.count.paragraph"), { w: words })}
+              ? fill(tr("shortWriting.count.sentence"), { w: words, n: Math.min(sentences, 9) })
+              : fill(tr("shortWriting.count.paragraph"), { w: words })}
           </span>
           {need && <span className="text-warning">{need}</span>}
           <span aria-live="polite" className={cn("ml-auto text-muted-foreground", save.state === "offline" && "text-destructive")}>
             {save.state === "offline"
-              ? tr("s4.offline")
+              ? tr("writingSpeaking.offline")
               : save.state === "saving"
-                ? tr("s4.saving")
+                ? tr("writingSpeaking.saving")
                 : save.at
-                  ? fill(tr("s4.savedAt"), { t: hm(save.at) })
-                  : tr("sw.autosave")}
+                  ? fill(tr("writingSpeaking.savedAt"), { t: hm(save.at) })
+                  : tr("shortWriting.autosave")}
           </span>
         </div>
       </section>

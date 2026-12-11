@@ -1,5 +1,5 @@
 export const impromptuVi = {
-  s4: {
+  writingSpeaking: {
     impTitle: "Nói ngay",
     impDesc: "Nói ngay, không chuẩn bị: quay một chủ đề và trả lời luôn.",
     history: "Lịch sử",

@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { diagnosticVi } from "../vi/diagnostic";
 
 export const diagnosticEn = {
-  diag: {
+  diagnostic: {
     title: "Find your starting band",
     lead: "About 10 minutes · adapts to you · updates your plan right away",
     steps: "3 Reading parts → 3 Listening parts. No timer, no right/wrong shown.",

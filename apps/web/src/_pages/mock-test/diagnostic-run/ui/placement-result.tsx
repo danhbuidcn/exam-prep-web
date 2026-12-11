@@ -24,9 +24,9 @@ export function PlacementResult({ locale, header, outcome, skipped, pending, res
     return (
       <div className="rounded-2xl border bg-card p-4" data-testid={`result-${skill}`}>
         <p className="text-sm text-muted-foreground">{tr(`skill.${SKILL_CODE[skill]}`)}</p>
-        <p className="text-2xl font-semibold">{result ? result.band.toFixed(1) : tr("diag.noBand")}</p>
+        <p className="text-2xl font-semibold">{result ? result.band.toFixed(1) : tr("diagnostic.noBand")}</p>
         {!result && skipped.includes(skill) && (
-          <p className="text-xs text-muted-foreground">{fill(tr("diag.skipped"), { skill: tr(`skill.${SKILL_CODE[skill]}`) })}</p>
+          <p className="text-xs text-muted-foreground">{fill(tr("diagnostic.skipped"), { skill: tr(`skill.${SKILL_CODE[skill]}`) })}</p>
         )}
       </div>
     );
@@ -35,27 +35,27 @@ export function PlacementResult({ locale, header, outcome, skipped, pending, res
     <div className="flex min-h-screen flex-col">
       {header}
       <main className="mx-auto w-full max-w-xl space-y-4 p-4 sm:p-8" data-testid="placement-result">
-        <h1 className="text-2xl font-semibold">{tr("diag.resultTitle")}</h1>
+        <h1 className="text-2xl font-semibold">{tr("diagnostic.resultTitle")}</h1>
         <div className="rounded-[20px] bg-primary/10 p-5 text-center">
-          <p className="text-sm text-muted-foreground">{tr("diag.estimate")}</p>
-          <p className="text-5xl font-bold">{outcome.overall == null ? tr("diag.noBand") : outcome.overall.toFixed(1)}</p>
+          <p className="text-sm text-muted-foreground">{tr("diagnostic.estimate")}</p>
+          <p className="text-5xl font-bold">{outcome.overall == null ? tr("diagnostic.noBand") : outcome.overall.toFixed(1)}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {card("reading")}
           {card("listening")}
         </div>
-        <p className="text-sm text-muted-foreground">{tr("diag.resultNote")}</p>
+        <p className="text-sm text-muted-foreground">{tr("diagnostic.resultNote")}</p>
         <div className="rounded-2xl border border-dashed p-4">
-          <p className="font-medium">{tr("diag.fourSkills")}</p>
-          <p className="text-sm text-muted-foreground">{tr("diag.fourSkillsBody")}</p>
+          <p className="font-medium">{tr("diagnostic.fourSkills")}</p>
+          <p className="text-sm text-muted-foreground">{tr("diagnostic.fourSkillsBody")}</p>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <button type="button" className={btnOutline} onClick={restart} disabled={pending}>
-            {tr("diag.retake")}
+            {tr("diagnostic.retake")}
           </button>
           <button type="button" className={btnPrimary} onClick={updatePlan} disabled={pending}>
             {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-            {tr("diag.update")}
+            {tr("diagnostic.update")}
             <ArrowRight className="size-4" aria-hidden />
           </button>
         </div>

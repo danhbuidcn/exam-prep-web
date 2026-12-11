@@ -16,7 +16,7 @@ export function KindControls({ filters, locale }: { filters: ReturnType<typeof u
   const { tab, counts, tabHref, short, sort, part, go } = filters;
   return (
     <>
-      <nav aria-label={tr("s6.sh.kinds")} className="-mx-1 overflow-x-auto scroll-fade-x px-1">
+      <nav aria-label={tr("shadowing.kinds")} className="-mx-1 overflow-x-auto scroll-fade-x px-1">
         <div className="inline-flex gap-0.5 rounded-lg bg-muted p-[3px]">
           {TABS.filter((k) => k === "all" || k === "saved" || k === "user" || k === tab || (counts[k] ?? 0) > 0).map((k) => (
             <Link
@@ -28,7 +28,7 @@ export function KindControls({ filters, locale }: { filters: ReturnType<typeof u
                 tab === k ? "bg-card text-primary-text shadow-[0_1px_2px_rgba(0,0,0,.08)]" : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {tr(`s6.sh.kind.${k}`)} <small className="text-xs text-muted-foreground tabular-nums">{counts[k] ?? 0}</small>
+              {tr(`shadowing.kind.${k}`)} <small className="text-xs text-muted-foreground tabular-nums">{counts[k] ?? 0}</small>
             </Link>
           ))}
         </div>
@@ -42,24 +42,24 @@ export function KindControls({ filters, locale }: { filters: ReturnType<typeof u
             onClick={() => go({ short: short ? null : "1" })}
             className={chipCls(short)}
           >
-            {tr("s6.sh.short")}
+            {tr("shadowing.short")}
           </button>
           <Segmented
-            label={tr("s6.sh.sort.label")}
+            label={tr("shadowing.sort.label")}
             value={sort}
             options={[
-              ["new", tr("s6.sh.sort.new")],
-              ["short", tr("s6.sh.sort.short")],
-              ["level", tr("s6.sh.sort.level")],
+              ["new", tr("shadowing.sort.new")],
+              ["short", tr("shadowing.sort.short")],
+              ["level", tr("shadowing.sort.level")],
             ]}
             onChange={(v) => go({ sort: v === "new" ? null : v })}
           />
           {tab === "speaking_mock" && (
             <Segmented
-              label={tr("s6.sh.part")}
+              label={tr("shadowing.part")}
               value={part}
               options={[
-                ["all", tr("s6.sh.allParts")],
+                ["all", tr("shadowing.allParts")],
                 ["1", "Part 1"],
                 ["2", "Part 2"],
                 ["3", "Part 3"],

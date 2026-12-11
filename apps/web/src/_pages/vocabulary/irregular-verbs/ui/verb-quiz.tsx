@@ -41,11 +41,11 @@ export function VerbQuiz({
     const right = firstOk.filter(Boolean).length;
     return (
       <section className="flex flex-col items-center gap-4 rounded-[20px] border bg-card p-6 text-center" data-testid="iv-summary">
-        <h2 className="text-lg font-semibold">{tr("iv.quizDone")}</h2>
-        <p className="text-[28px] font-bold">{tr("iv.score", { x: right, n: round.length })}</p>
+        <h2 className="text-lg font-semibold">{tr("irregularVerbs.quizDone")}</h2>
+        <p className="text-[28px] font-bold">{tr("irregularVerbs.score", { x: right, n: round.length })}</p>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="outline" className="h-11 rounded-2xl px-5" onClick={onDone}>
-            {tr("iv.backToTable")}
+            {tr("irregularVerbs.backToTable")}
           </Button>
           <Button
             className="h-11 rounded-2xl px-5 font-bold"
@@ -57,7 +57,7 @@ export function VerbQuiz({
               setPp("");
             }}
           >
-            {tr("iv.again")}
+            {tr("irregularVerbs.again")}
           </Button>
         </div>
       </section>
@@ -99,7 +99,7 @@ export function VerbQuiz({
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
       <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6" onKeyDown={onKey} data-testid="iv-quiz">
         <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
-          <span>{tr("iv.quizOf", { x: at + 1, n: round.length })}</span>
+          <span>{tr("irregularVerbs.quizOf", { x: at + 1, n: round.length })}</span>
           <span className="h-2 w-40 overflow-hidden rounded-full bg-muted" aria-hidden>
             <i className="block h-full rounded-full bg-primary" style={{ width: `${(at / round.length) * 100}%` }} />
           </span>
@@ -109,7 +109,7 @@ export function VerbQuiz({
           <button
             type="button"
             onClick={() => say(v.base, "en-GB")}
-            aria-label={`${tr("iv.listen")} ${v.base}`}
+            aria-label={`${tr("irregularVerbs.listen")} ${v.base}`}
             className="flex size-10 items-center justify-center rounded-full text-primary-text hover:bg-muted"
           >
             <Volume2 className="size-5" aria-hidden />
@@ -118,7 +118,7 @@ export function VerbQuiz({
         <p className="-mt-2 text-muted-foreground">{v.vi}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
-            {tr("iv.v2")}
+            {tr("irregularVerbs.v2")}
             <input
               ref={pastRef}
               autoFocus
@@ -132,7 +132,7 @@ export function VerbQuiz({
             />
           </label>
           <label className="flex flex-col gap-1.5 text-sm font-medium">
-            {tr("iv.v3")}
+            {tr("irregularVerbs.v3")}
             <input
               value={pp}
               onChange={(e) => setPp(e.target.value)}
@@ -153,7 +153,7 @@ export function VerbQuiz({
               ok ? "border-success/40 bg-success/8" : "border-destructive/40 bg-destructive/6",
             )}
           >
-            <b className={ok ? "text-success" : "text-destructive"}>{tr(ok ? "iv.right" : "iv.wrong")}</b>
+            <b className={ok ? "text-success" : "text-destructive"}>{tr(ok ? "irregularVerbs.right" : "irregularVerbs.wrong")}</b>
             <p>
               {v.base} – {shown(v.past)} – {shown(v.pp)}
             </p>
@@ -163,17 +163,17 @@ export function VerbQuiz({
         <div className="flex justify-end">
           {editing ? (
             <Button className="h-11 rounded-2xl px-6 font-bold" disabled={!past.trim() || !pp.trim()} onClick={check}>
-              {tr("iv.check")}
+              {tr("irregularVerbs.check")}
             </Button>
           ) : retry.open ? (
             <Button className="h-11 rounded-2xl px-6 font-bold" autoFocus onClick={next}>
-              {tr(at + 1 >= round.length ? "iv.toSummary" : "iv.next")}
+              {tr(at + 1 >= round.length ? "irregularVerbs.toSummary" : "irregularVerbs.next")}
             </Button>
           ) : null}
         </div>
       </section>
-      <aside className="flex flex-col gap-1 rounded-[20px] border bg-card p-3" aria-label={tr("iv.round")}>
-        <h2 className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("iv.round")}</h2>
+      <aside className="flex flex-col gap-1 rounded-[20px] border bg-card p-3" aria-label={tr("irregularVerbs.round")}>
+        <h2 className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("irregularVerbs.round")}</h2>
         <ol className="flex flex-col">
           {round.map((r, i) => (
             <li
@@ -184,8 +184,8 @@ export function VerbQuiz({
               <span className="min-w-0 flex-1 truncate">
                 {i < at || (i === at && answered && retry.open) ? `${r.base} – ${shown(r.past)} – ${shown(r.pp)}` : r.base}
               </span>
-              {firstOk[i] === true && <Check className="size-4 text-success" aria-label={tr("iv.right")} />}
-              {firstOk[i] === false && <X className="size-4 text-destructive" aria-label={tr("iv.wrong")} />}
+              {firstOk[i] === true && <Check className="size-4 text-success" aria-label={tr("irregularVerbs.right")} />}
+              {firstOk[i] === false && <X className="size-4 text-destructive" aria-label={tr("irregularVerbs.wrong")} />}
             </li>
           ))}
         </ol>

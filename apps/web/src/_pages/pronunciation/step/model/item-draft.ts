@@ -42,13 +42,16 @@ export const slash = (ipa: string) => (ipa.startsWith("/") ? ipa : `/${ipa}/`);
 export function answerText(locale: Locale, item: PronItem, draft?: Draft): string {
   switch (item.type) {
     case "count":
-      return fill(t(locale, "pron.ansCount"), { n: String(item.answer), ipa: item.ipa ?? "" });
+      return fill(t(locale, "pronunciation.ansCount"), { n: String(item.answer), ipa: item.ipa ?? "" });
     case "group": {
       const part = item.parts?.[item.target ?? 0];
       return part ? `${part[0].split("").join("·")} = ${part[1]}` : "";
     }
     case "silent":
-      return fill(t(locale, "pron.ansSilent"), { l: (item.silent ?? []).map((i) => item.word?.[i] ?? "").join(", "), ipa: item.ipa ?? "" });
+      return fill(t(locale, "pronunciation.ansSilent"), {
+        l: (item.silent ?? []).map((i) => item.word?.[i] ?? "").join(", "),
+        ipa: item.ipa ?? "",
+      });
     case "sort":
       return (item.words ?? [])
         .filter(([, bin], i) => !draft || draft.place[i] !== bin)
@@ -74,17 +77,17 @@ export function answerText(locale: Locale, item: PronItem, draft?: Draft): strin
 export function promptOf(locale: Locale, item: PronLearnerItem): string {
   switch (item.type) {
     case "group":
-      return fill(t(locale, "pron.prompt.group"), { s: item.sound ?? "" });
+      return fill(t(locale, "pronunciation.prompt.group"), { s: item.sound ?? "" });
     case "hear-ipa":
     case "sort":
       return item.prompt ?? "";
     case "ipa-word":
-      return t(locale, item.typed ? "pron.prompt.ipaWordTyped" : "pron.prompt.ipaWord");
+      return t(locale, item.typed ? "pronunciation.prompt.ipaWordTyped" : "pronunciation.prompt.ipaWord");
     case "word-ipa":
-      return t(locale, "pron.prompt.wordIpa");
+      return t(locale, "pronunciation.prompt.wordIpa");
     case "weak":
-      return t(locale, item.count ? "pron.prompt.weakCount" : "pron.prompt.weak");
+      return t(locale, item.count ? "pronunciation.prompt.weakCount" : "pronunciation.prompt.weak");
     default:
-      return t(locale, `pron.prompt.${item.type}`);
+      return t(locale, `pronunciation.prompt.${item.type}`);
   }
 }

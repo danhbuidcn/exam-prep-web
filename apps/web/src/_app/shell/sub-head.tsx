@@ -15,9 +15,9 @@ export function SubHead({ program, locale }: { program: Program; locale: Locale 
       : pathname.startsWith("/guide")
         ? "userGuide"
         : pathname.startsWith(`/${program}/dashboard/notifications`)
-          ? "notif.title"
+          ? "notifications.title"
           : pathname.startsWith(`/${program}/tutor`)
-            ? "s6.tutor.title"
+            ? "tutor.title"
             : null;
   if (!key) return null;
   return (

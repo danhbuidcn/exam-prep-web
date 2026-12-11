@@ -14,10 +14,10 @@ const box =
 const words = (s: string) => (s.match(/\S+/g) ?? []).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 function problem(tr: (k: string) => string, status: string, wordCount?: number): string {
-  if (status === "too_short") return fill(tr("s6.tools.tooShort"), { n: wordCount ?? 0, min: MIN_WORDS });
-  if (status === "quota") return tr("s6.tools.quota");
-  if (status === "unavailable") return tr("s6.tools.noAi");
-  return tr("s6.tools.failed");
+  if (status === "too_short") return fill(tr("tools.tooShort"), { n: wordCount ?? 0, min: MIN_WORDS });
+  if (status === "quota") return tr("tools.quota");
+  if (status === "unavailable") return tr("tools.noAi");
+  return tr("tools.failed");
 }
 export function WritingTools({ locale, initialTab }: { locale: Locale; initialTab: "grade" | "sample" }) {
   const tr = (key: string) => t(locale, key);
@@ -44,36 +44,36 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
         label={tr("toolsTitle")}
         onChange={setTab}
         options={[
-          ["grade", tr("s6.tools.tabGrade")],
-          ["sample", tr("s6.tools.tabSample")],
+          ["grade", tr("tools.tabGrade")],
+          ["sample", tr("tools.tabSample")],
         ]}
       />
       <label className="block space-y-1 text-sm font-medium">
-        {tab === "grade" ? tr("s6.tools.promptOptional") : tr("s6.tools.prompt")}
+        {tab === "grade" ? tr("tools.promptOptional") : tr("tools.prompt")}
         <textarea
           className={`${box} min-h-24 field-sizing-content`}
           rows={3}
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder={tr("s6.tools.promptPlaceholder")}
+          placeholder={tr("tools.promptPlaceholder")}
         />
       </label>
 
       {tab === "grade" ? (
         <>
           <label className="block space-y-1 text-sm font-medium">
-            {tr("s6.tools.essay")}
+            {tr("tools.essay")}
             <textarea
               className={`${box} min-h-60 field-sizing-content`}
               rows={10}
               value={essay}
               onChange={(e) => setEssay(e.target.value)}
-              placeholder={tr("s6.tools.essayPlaceholder")}
+              placeholder={tr("tools.essayPlaceholder")}
             />
           </label>
           <div className="flex items-center justify-between gap-3">
             <span className={cn("text-sm", count < MIN_WORDS ? "text-warning" : "text-muted-foreground")}>
-              {count < MIN_WORDS ? fill(tr("s6.tools.tooShortLive"), { n: count, min: MIN_WORDS }) : `${count} ${tr("s6.tools.words")}`}
+              {count < MIN_WORDS ? fill(tr("tools.tooShortLive"), { n: count, min: MIN_WORDS }) : `${count} ${tr("tools.words")}`}
             </span>
             <button
               type="button"
@@ -81,7 +81,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
               disabled={!canGrade}
               className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50"
             >
-              {pending ? tr("s6.tools.grading") : tr("s6.tools.gradeBtn")}
+              {pending ? tr("tools.grading") : tr("tools.gradeBtn")}
             </button>
           </div>
           {graded &&
@@ -97,15 +97,15 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
       ) : (
         <>
           <label className="block space-y-1 text-sm font-medium">
-            {tr("s6.tools.idea")}
+            {tr("tools.idea")}
             <textarea className={`${box} min-h-16 field-sizing-content`} rows={2} value={idea} onChange={(e) => setIdea(e.target.value)} />
           </label>
           <div className="space-y-1 text-sm font-medium">
-            {tr("s6.tools.band")}
+            {tr("tools.band")}
             <div>
               <Segmented
                 value={String(band) as "7" | "8" | "9"}
-                label={tr("s6.tools.band")}
+                label={tr("tools.band")}
                 onChange={(v) => setBand(Number(v) as 7 | 8 | 9)}
                 options={[
                   ["9", "9.0"],
@@ -114,7 +114,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
                 ]}
               />
             </div>
-            <p className="font-normal text-muted-foreground">{tr("s6.tools.bandHint")}</p>
+            <p className="font-normal text-muted-foreground">{tr("tools.bandHint")}</p>
           </div>
           <div className="flex justify-end">
             <button
@@ -123,7 +123,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
               disabled={!canSample}
               className="min-h-11 rounded-full bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50"
             >
-              {pending ? tr("s6.tools.writing2") : tr("s6.tools.sampleBtn")}
+              {pending ? tr("tools.writing2") : tr("tools.sampleBtn")}
             </button>
           </div>
           {sample &&

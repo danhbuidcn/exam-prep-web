@@ -28,10 +28,10 @@ export function AccountMenuLinks({ locale, unread, onSignOut }: { locale: Locale
       )}
     </Link>
   );
-  const notifLabel = unread ? `${t(locale, "notif.title")}, ${fill(t(locale, "notif.unread"), { n: unread })}` : undefined;
+  const notifLabel = unread ? `${t(locale, "notifications.title")}, ${fill(t(locale, "notifications.unread"), { n: unread })}` : undefined;
   const notifInner = (
     <>
-      <Bell className="size-5" aria-hidden /> <span className="flex-1">{t(locale, "notif.title")}</span>
+      <Bell className="size-5" aria-hidden /> <span className="flex-1">{t(locale, "notifications.title")}</span>
       <UnreadBadge n={unread} />
       <ChevronRight className="size-[18px] text-muted-foreground" aria-hidden />
     </>
@@ -39,7 +39,7 @@ export function AccountMenuLinks({ locale, unread, onSignOut }: { locale: Locale
   return (
     <>
       {item("/guide", t(locale, "userGuide"), CircleHelp)}
-      {item("/ielts/dashboard/notifications", t(locale, "notif.title"), Bell, notifInner, notifLabel)}
+      {item("/ielts/dashboard/notifications", t(locale, "notifications.title"), Bell, notifInner, notifLabel)}
       {item("/account", t(locale, "account"), User)}
       {item("/settings", t(locale, "settings"), Settings)}
       <button

@@ -26,7 +26,7 @@ export function BandCard({
     <section className={cn(card, "flex flex-col gap-4 sm:flex-row sm:items-stretch")}>
       <div className="flex shrink-0 flex-col justify-center rounded-2xl bg-primary/10 px-5 py-3 text-primary-text sm:min-w-36">
         <small className="text-xs font-semibold tracking-wide uppercase">
-          {label} · {t(locale, "s4.band")}
+          {label} · {t(locale, "writingSpeaking.band")}
         </small>
         <b className="text-4xl font-bold tabular-nums">{band(value)}</b>
       </div>
@@ -65,7 +65,7 @@ export function StrongFocus({
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <section className={card}>
-        <h2 className="mb-2 font-semibold">{tr("s4.strongest")}</h2>
+        <h2 className="mb-2 font-semibold">{tr("writingSpeaking.strongest")}</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {strengths.map((s) => (
             <li key={s}>{s}</li>
@@ -73,9 +73,9 @@ export function StrongFocus({
         </ul>
       </section>
       <section className={card}>
-        <h2 className="mb-2 font-semibold">{tr("s4.focusNext")}</h2>
+        <h2 className="mb-2 font-semibold">{tr("writingSpeaking.focusNext")}</h2>
         <p className="text-sm">
-          <b>{tr(`s4.crit.${focus.criterion}`)}.</b> {focus.comment}
+          <b>{tr(`writingSpeaking.crit.${focus.criterion}`)}.</b> {focus.comment}
         </p>
       </section>
     </div>
@@ -93,7 +93,7 @@ export function Criteria({
   const [open, setOpen] = useState<Record<string, boolean>>({ [items[0]?.key ?? ""]: true });
   return (
     <section className={card}>
-      <h2 className="mb-1 font-semibold">{tr("s4.criteria4")}</h2>
+      <h2 className="mb-1 font-semibold">{tr("writingSpeaking.criteria4")}</h2>
       <div className="divide-y">
         {items.map((c) => (
           <div key={c.key} className="py-1">
@@ -103,7 +103,7 @@ export function Criteria({
               onClick={() => setOpen((o) => ({ ...o, [c.key]: !o[c.key] }))}
               className="flex min-h-11 w-full items-center gap-3 text-left text-sm"
             >
-              <span className="flex-1 font-medium">{tr(`s4.crit.${c.key}`)}</span>
+              <span className="flex-1 font-medium">{tr(`writingSpeaking.crit.${c.key}`)}</span>
               <b className="tabular-nums">{band(c.band)}</b>
               <ChevronDown className={cn("size-4 transition-transform", open[c.key] && "rotate-180")} aria-hidden />
             </button>
@@ -114,13 +114,13 @@ export function Criteria({
                   <ul className="flex flex-wrap gap-2">
                     {c.subs.map(([name, v]) => (
                       <li key={name} className="flex min-w-36 items-center justify-between gap-3 rounded-lg bg-muted px-3 py-1.5 text-xs">
-                        <span>{tr(`s4.sub.${name}`)}</span>
+                        <span>{tr(`writingSpeaking.sub.${name}`)}</span>
                         <b className="tabular-nums">{v}</b>
                       </li>
                     ))}
                   </ul>
                 )}
-                <p className="text-xs text-muted-foreground">{tr("s4.subNote")}</p>
+                <p className="text-xs text-muted-foreground">{tr("writingSpeaking.subNote")}</p>
               </div>
             )}
           </div>

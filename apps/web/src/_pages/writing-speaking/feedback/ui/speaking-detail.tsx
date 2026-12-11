@@ -54,12 +54,12 @@ export function SpeakingDetail({
 
   return (
     <section className={cn(card, "space-y-4")}>
-      <h2 className="font-semibold">{tr("s4.detail")}</h2>
+      <h2 className="font-semibold">{tr("writingSpeaking.detail")}</h2>
       {parts.length > 1 && (
         <div role="tablist" className="flex gap-1 border-b pb-2">
           {parts.map((p) => (
             <button key={p} type="button" role="tab" aria-selected={p === part} onClick={() => setPart(p)} className={tabCls(p === part)}>
-              {fill(tr("s4.partN"), { n: p })}
+              {fill(tr("writingSpeaking.partN"), { n: p })}
             </button>
           ))}
         </div>
@@ -67,7 +67,7 @@ export function SpeakingDetail({
       <div role="tablist" className="flex flex-wrap gap-1">
         {TABS.map((c) => (
           <button key={c} type="button" role="tab" aria-selected={tab === c} onClick={() => setTab(c)} className={tabCls(tab === c)}>
-            {tr(`s4.short.${c === "lexical" ? "vocabulary" : c}`)}
+            {tr(`writingSpeaking.short.${c === "lexical" ? "vocabulary" : c}`)}
           </button>
         ))}
       </div>
@@ -83,7 +83,7 @@ export function SpeakingDetail({
                 onClick={() => setMode(m)}
                 className={segCls(mode === m)}
               >
-                {tr(`s4.mode.${m}`)}
+                {tr(`writingSpeaking.mode.${m}`)}
               </button>
             ))}
           </div>
@@ -107,7 +107,7 @@ export function SpeakingDetail({
             <div className="space-y-3">
               <SpeedBar wpm={avgWpm} locale={locale} />
               <div>
-                <p className="text-sm font-semibold">{tr("s4.linkers")}</p>
+                <p className="text-sm font-semibold">{tr("writingSpeaking.linkers")}</p>
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {Object.entries(linkers)
                     .sort((a, b) => b[1] - a[1])
@@ -119,7 +119,8 @@ export function SpeakingDetail({
                 </div>
               </div>
               <p className="text-sm">
-                <b>{tr("s4.hesitations")}:</b> {fill(tr("s4.pausesN"), { n: pauses })} · {fill(tr("s4.fillersN"), { n: fillers })}
+                <b>{tr("writingSpeaking.hesitations")}:</b> {fill(tr("writingSpeaking.pausesN"), { n: pauses })} ·{" "}
+                {fill(tr("writingSpeaking.fillersN"), { n: fillers })}
               </p>
             </div>
           )}
@@ -149,17 +150,17 @@ export function SpeakingDetail({
                   onClick={() => setGtab(g)}
                   className={segCls(gtab === g)}
                 >
-                  {tr(`s4.gTab.${g}`)}
+                  {tr(`writingSpeaking.gTab.${g}`)}
                 </button>
               ))}
             </div>
           )}
           <div>
             {tab === "grammar" && !shownIssues.length ? (
-              <p className="rounded-xl bg-success/10 px-3 py-2 text-sm text-success">{tr("s4.grammarClean")}</p>
+              <p className="rounded-xl bg-success/10 px-3 py-2 text-sm text-success">{tr("writingSpeaking.grammarClean")}</p>
             ) : (
               <>
-                <h3 className="text-sm font-semibold">{fill(tr("s4.issuesN"), { n: shownIssues.length })}</h3>
+                <h3 className="text-sm font-semibold">{fill(tr("writingSpeaking.issuesN"), { n: shownIssues.length })}</h3>
                 {shownIssues.length ? (
                   <div className="divide-y">
                     {shownIssues.map((i, k) =>
@@ -180,7 +181,7 @@ export function SpeakingDetail({
                     )}
                   </div>
                 ) : (
-                  <p className="py-2 text-sm text-muted-foreground">{tr("s4.noIssues")}</p>
+                  <p className="py-2 text-sm text-muted-foreground">{tr("writingSpeaking.noIssues")}</p>
                 )}
               </>
             )}

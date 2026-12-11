@@ -1,5 +1,5 @@
 export const writingTestVi = {
-  s4: {
+  writingSpeaking: {
     resumeCount: "Tiếp tục · {n} câu đã ghi",
     submit: "Nộp bài",
     minLine: "Tối thiểu {n} từ · {m} phút",

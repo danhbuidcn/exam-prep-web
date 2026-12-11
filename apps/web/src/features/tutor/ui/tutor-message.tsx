@@ -73,7 +73,7 @@ export function ModelBubble({
     <div className="max-w-[680px] space-y-2">
       <div className="break-words rounded-2xl rounded-bl-[4px] bg-secondary px-3.5 py-2.5 text-base leading-[26px] text-secondary-foreground">
         <Rich text={text} />
-        {message.stopped && <em className="ml-1 text-sm not-italic text-muted-foreground">{t(locale, "s6.tutor.stopped")}</em>}
+        {message.stopped && <em className="ml-1 text-sm not-italic text-muted-foreground">{t(locale, "tutor.stopped")}</em>}
       </div>
       {!message.stopped && (
         <>
@@ -82,7 +82,7 @@ export function ModelBubble({
               type="button"
               className={cn(iconBtn, message.feedback === "up" && "text-primary-text")}
               aria-pressed={message.feedback === "up"}
-              aria-label={t(locale, "s6.tutor.helpful")}
+              aria-label={t(locale, "tutor.helpful")}
               onClick={() => onRate("up")}
             >
               <Check className="size-4" />
@@ -91,15 +91,15 @@ export function ModelBubble({
               type="button"
               className={cn(iconBtn, message.feedback === "down" && "text-destructive")}
               aria-pressed={message.feedback === "down"}
-              aria-label={t(locale, "s6.tutor.notHelpful")}
+              aria-label={t(locale, "tutor.notHelpful")}
               onClick={() => onRate("down")}
             >
               <X className="size-4" />
             </button>
-            <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.readAloud")} onClick={() => speakText(text, locale)}>
+            <button type="button" className={iconBtn} aria-label={t(locale, "tutor.readAloud")} onClick={() => speakText(text, locale)}>
               <Volume2 className="size-4" />
             </button>
-            <button type="button" className={iconBtn} aria-label={t(locale, "s6.tutor.deleteMsg")} onClick={onDelete}>
+            <button type="button" className={iconBtn} aria-label={t(locale, "tutor.deleteMsg")} onClick={onDelete}>
               <Trash2 className="size-4" />
             </button>
           </div>
@@ -118,8 +118,8 @@ export function ModelBubble({
                       <Icon className="size-[18px]" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <b className="block text-sm">{t(locale, `s6.tutor.act.${page}`)}</b>
-                      <small className="text-muted-foreground">{t(locale, `s6.tutor.actDesc.${page}`)}</small>
+                      <b className="block text-sm">{t(locale, `tutor.act.${page}`)}</b>
+                      <small className="text-muted-foreground">{t(locale, `tutor.actDesc.${page}`)}</small>
                     </span>
                     <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                   </Link>
@@ -129,7 +129,7 @@ export function ModelBubble({
           )}
           {last && suggest.length > 0 && (
             <div className="space-y-1.5">
-              <small className="text-muted-foreground">{t(locale, "s6.tutor.next")}</small>
+              <small className="text-muted-foreground">{t(locale, "tutor.next")}</small>
               <div className="flex flex-wrap gap-2">
                 {suggest.map((s) => (
                   <Chip key={s} onClick={() => onPick(s)}>

@@ -1,5 +1,5 @@
 export const milestonesVi = {
-  ms: {
+  milestone: {
     titlePass: "Đạt Mốc {m}",
     titleFail: "Chưa đạt Mốc {m}",
     titleCheck: "Kiểm tra mốc {m}",
@@ -48,7 +48,7 @@ export const milestonesVi = {
     sugTarget: "Hạ mục tiêu",
     sugDate: "Dời ngày thi",
   },
-  feas: {
+  feasibility: {
     feasible: "Khả thi",
     ambitious: "Tham vọng",
     very_ambitious: "Rất tham vọng",

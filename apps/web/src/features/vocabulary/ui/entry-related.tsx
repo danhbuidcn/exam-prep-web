@@ -17,7 +17,7 @@ export function EntryRelated({ entry: e, tr }: { entry: GroupWord["entry"]; tr: 
   return (
     <>
       {!!e.family?.length && (
-        <Section title={tr("grp.e.family")}>
+        <Section title={tr("wordGroups.e.family")}>
           <p className="flex flex-wrap gap-1.5">
             {e.family.map((f) => (
               <Link
@@ -33,7 +33,7 @@ export function EntryRelated({ entry: e, tr }: { entry: GroupWord["entry"]; tr: 
       )}
 
       {!!e.collocations?.length && (
-        <Section title={tr("grp.e.colloc")}>
+        <Section title={tr("wordGroups.e.colloc")}>
           <p className="flex flex-wrap gap-1.5">
             {e.collocations.map((c) => (
               <span key={c} className="rounded-full bg-muted px-2.5 py-0.5 text-sm">
@@ -45,7 +45,7 @@ export function EntryRelated({ entry: e, tr }: { entry: GroupWord["entry"]; tr: 
       )}
 
       {!!e.synonyms?.length && (
-        <Section title={tr("grp.e.synonyms")}>
+        <Section title={tr("wordGroups.e.synonyms")}>
           <ul className="flex flex-col gap-1 text-sm">
             {e.synonyms.map((s) => (
               <li key={s.word}>
@@ -56,13 +56,13 @@ export function EntryRelated({ entry: e, tr }: { entry: GroupWord["entry"]; tr: 
         </Section>
       )}
       {!!e.antonyms?.length && (
-        <Section title={tr("grp.e.antonyms")}>
+        <Section title={tr("wordGroups.e.antonyms")}>
           <p className="text-sm">{e.antonyms.join(" · ")}</p>
         </Section>
       )}
 
       {!!e.mistakes_vi?.length && (
-        <Section title={tr("grp.e.mistakes")}>
+        <Section title={tr("wordGroups.e.mistakes")}>
           <ul className="flex flex-col gap-2">
             {e.mistakes_vi.map((m, i) => (
               <li key={i} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2 text-sm">

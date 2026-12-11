@@ -79,7 +79,7 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
     case "hear-ipa":
       return (
         <>
-          <PlayButton url={audio} label={tr("pron.listenWord")} big locale={locale} onPlay={onPlay} />
+          <PlayButton url={audio} label={tr("pronunciation.listenWord")} big locale={locale} onPlay={onPlay} />
           {full?.reveal && <span className="pn-reveal">{full.reveal}</span>}
           {options(true)}
         </>
@@ -91,14 +91,14 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
           {full && <PlayButton url={checked?.audioUrl ?? null} label={String(full.answer)} locale={locale} onPlay={onPlay} />}
           {item.typed ? (
             <label className="pn-typ">
-              <span className="sr-only">{tr("pron.typedLabel", { ipa: item.ipa ?? "" })}</span>
+              <span className="sr-only">{tr("pronunciation.typedLabel", { ipa: item.ipa ?? "" })}</span>
               <input
                 className={cn("pn-inp", checked && (checked.correct ? "ok" : "bad"))}
                 type="text"
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                placeholder={tr("pron.typeHere")}
+                placeholder={tr("pronunciation.typeHere")}
                 value={draft.typed}
                 disabled={done}
                 autoFocus
@@ -125,7 +125,7 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
     case "pair":
       return (
         <>
-          <PlayButton url={audio} label={tr("pron.listenWord")} big locale={locale} onPlay={onPlay} />
+          <PlayButton url={audio} label={tr("pronunciation.listenWord")} big locale={locale} onPlay={onPlay} />
           {options()}
         </>
       );
@@ -133,14 +133,14 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
       return (
         <>
           {sentence(false)}
-          <PlayButton url={audio} label={tr("pron.listenSentence")} locale={locale} onPlay={onPlay} />
+          <PlayButton url={audio} label={tr("pronunciation.listenSentence")} locale={locale} onPlay={onPlay} />
           {options(true)}
         </>
       );
     case "spell":
       return (
         <>
-          <PlayButton url={audio} label={tr("pron.listenSentence")} big locale={locale} onPlay={onPlay} />
+          <PlayButton url={audio} label={tr("pronunciation.listenSentence")} big locale={locale} onPlay={onPlay} />
           {sentence(true)}
           {options()}
         </>
@@ -150,7 +150,7 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
         <>
           <PlayButton
             url={audio}
-            label={tr(item.count ? "pron.listenPhrase" : "pron.listenSentence")}
+            label={tr(item.count ? "pronunciation.listenPhrase" : "pronunciation.listenSentence")}
             big
             locale={locale}
             onPlay={onPlay}
@@ -171,7 +171,7 @@ export function ItemStage({ item, draft, checked, locale, onDraft, onPlay, onSub
           {audio && (
             <button type="button" className="pn-btn out sm" onClick={() => onPlay(audio)}>
               <Volume2 className="size-4" aria-hidden />
-              {tr("pron.sample")}
+              {tr("pronunciation.sample")}
             </button>
           )}
         </>

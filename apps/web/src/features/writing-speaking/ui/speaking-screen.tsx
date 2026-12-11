@@ -13,7 +13,7 @@ import { SpeakingRecorder } from "./speaking-recorder";
 
 export type ImpromptuOptions = { prepSeconds: number; showHints: boolean; settingsSlot?: React.ReactNode };
 
-const HINT_KEY: Record<number, string> = { 1: "s4.hint1", 2: "s4.hint2", 3: "s4.hint3" };
+const HINT_KEY: Record<number, string> = { 1: "writingSpeaking.hint1", 2: "writingSpeaking.hint2", 3: "writingSpeaking.hint3" };
 
 export function SpeakingScreen({
   data,
@@ -39,8 +39,8 @@ export function SpeakingScreen({
   });
   const [leaving, setLeaving] = useState(false);
   const { q, phase, setPhase, recorder, record, skip } = session;
-  const title = impromptu ? tr("s4.impTitle") : tr("s4.speak");
-  const exitLabel = roadNode ? tr("road.exit") : tr("s4.list");
+  const title = impromptu ? tr("writingSpeaking.impTitle") : tr("writingSpeaking.speak");
+  const exitLabel = roadNode ? tr("road.exit") : tr("writingSpeaking.list");
 
   if (recorder.mic === "prompt" || recorder.mic === "denied" || recorder.mic === "unsupported") {
     return (
@@ -84,11 +84,11 @@ export function SpeakingScreen({
       <EditDialog
         open={phase === "silent"}
         onOpenChange={(o) => !o && setPhase("ready")}
-        title={tr("s4.silentTitle")}
-        closeLabel={tr("s4.close")}
+        title={tr("writingSpeaking.silentTitle")}
+        closeLabel={tr("writingSpeaking.close")}
       >
-        <p className="font-semibold">{tr("s4.silentBody")}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{tr("s4.silentHint")}</p>
+        <p className="font-semibold">{tr("writingSpeaking.silentBody")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{tr("writingSpeaking.silentHint")}</p>
         <DialogActions>
           <Button
             type="button"
@@ -99,21 +99,21 @@ export function SpeakingScreen({
               void skip();
             }}
           >
-            {tr("s4.skipQ")}
+            {tr("writingSpeaking.skipQ")}
           </Button>
           <Button type="button" size="form" className="font-bold" onClick={() => void record()}>
-            {tr("s4.recordAgain")}
+            {tr("writingSpeaking.recordAgain")}
           </Button>
         </DialogActions>
       </EditDialog>
       <ConfirmDialog
         open={leaving}
         onOpenChange={(o) => !o && setLeaving(false)}
-        title={tr("s4.leaveTitle")}
-        heading={tr("s4.leaveBody")}
-        closeLabel={tr("s4.close")}
-        cancelLabel={tr("s4.stay")}
-        confirmLabel={tr("s4.leave")}
+        title={tr("writingSpeaking.leaveTitle")}
+        heading={tr("writingSpeaking.leaveBody")}
+        closeLabel={tr("writingSpeaking.close")}
+        cancelLabel={tr("writingSpeaking.stay")}
+        confirmLabel={tr("writingSpeaking.leave")}
         onConfirm={() => {
           recorder.stop();
           window.speechSynthesis?.cancel();

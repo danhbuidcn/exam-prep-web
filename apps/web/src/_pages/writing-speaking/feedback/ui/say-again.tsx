@@ -17,7 +17,7 @@ export function SayAgain({ onText, locale }: { onText: (text: string) => void; l
   const go = async () => {
     if (recording) return stop();
     const r = await start(45);
-    if (!r || r.silent) return toast.error(tr("s4.noSpeech"));
+    if (!r || r.silent) return toast.error(tr("writingSpeaking.noSpeech"));
     setBusy(true);
     try {
       const form = new FormData();
@@ -25,9 +25,9 @@ export function SayAgain({ onText, locale }: { onText: (text: string) => void; l
       form.append("durationMs", String(Math.min(45_000, r.durationMs)));
       const res = await writingSpeakingUpload<{ status: string; text?: string }>("/ielts/speaking/transcribe", form);
       if (res.status === "done" && res.text) onText(res.text);
-      else toast.error(tr("s4.noSpeech"));
+      else toast.error(tr("writingSpeaking.noSpeech"));
     } catch {
-      toast.error(tr("s4.noSpeech"));
+      toast.error(tr("writingSpeaking.noSpeech"));
     } finally {
       setBusy(false);
     }
@@ -40,7 +40,7 @@ export function SayAgain({ onText, locale }: { onText: (text: string) => void; l
       onClick={() => void go()}
     >
       {recording ? <Square className="size-4 fill-current" aria-hidden /> : <Mic className="size-4" aria-hidden />}
-      {recording ? fill(tr("s4.sayStop"), { t: `0:${String(seconds).padStart(2, "0")}` }) : tr("s4.sayAgain")}
+      {recording ? fill(tr("writingSpeaking.sayStop"), { t: `0:${String(seconds).padStart(2, "0")}` }) : tr("writingSpeaking.sayAgain")}
     </button>
   );
 }

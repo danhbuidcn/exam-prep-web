@@ -75,7 +75,7 @@ export function useShadowingFilters(items: ShadowLesson[], locale: Locale) {
   const toggleSave = (x: ShadowLesson) => {
     const on = saved.includes(x.id);
     setSaved(on ? saved.filter((id) => id !== x.id) : [...saved, x.id]);
-    toast(tr(on ? "s6.sh.unsaved" : "s6.sh.saved"));
+    toast(tr(on ? "shadowing.unsaved" : "shadowing.saved"));
   };
 
   const playerQuery = () => {

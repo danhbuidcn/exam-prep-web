@@ -29,12 +29,14 @@ function Answers({ data, locale }: { data: SpeakingResultView; locale: Locale })
         <div key={a.index} className="flex flex-wrap items-start justify-between gap-2 border-b py-2 last:border-0">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">
-              {fill(tr("s4.partN"), { n: a.part })} · {fill(tr("s4.answerN"), { n: a.index + 1 })}
+              {fill(tr("writingSpeaking.partN"), { n: a.part })} · {fill(tr("writingSpeaking.answerN"), { n: a.index + 1 })}
             </p>
             <p className="font-medium">{a.question}</p>
             {a.transcript && <p className="text-sm text-muted-foreground">{a.transcript}</p>}
           </div>
-          {a.status !== "transcribed" && <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr(`s4.status.${a.status}`)}</span>}
+          {a.status !== "transcribed" && (
+            <span className={cn(chip, "bg-muted text-muted-foreground")}>{tr(`writingSpeaking.status.${a.status}`)}</span>
+          )}
         </div>
       ))}
     </section>
@@ -76,8 +78,8 @@ export async function SpeakingFeedbackPage({
     <div className="mx-auto max-w-5xl space-y-4">
       {!sample && <Poller path={`/ielts/speaking/attempts/${id}/refresh`} active={pending} />}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{tr("s4.sResultTitle")}</h1>
-        {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>}
+        <h1 className="text-2xl font-semibold">{tr("writingSpeaking.sResultTitle")}</h1>
+        {sample && <span className={cn(chip, "border-warning/40 text-warning")}>{tr("writingSpeaking.sample")}</span>}
       </div>
       <BackLink locale={locale} />
       {roadNode && <RoadFinish node={roadNode} locale={locale} title={tr("road.kind.speaking")} className={card} />}
@@ -88,17 +90,17 @@ export async function SpeakingFeedbackPage({
               data.attempt.kind === "impromptu"
                 ? "Impromptu"
                 : data.attempt.parts.length === 3
-                  ? tr("s4.wholeTest")
+                  ? tr("writingSpeaking.wholeTest")
                   : data.attempt.parts.map((p) => `Part ${p}`).join(" · ")
             }
             value={fb.overall}
             locale={locale}
             chips={[
               `CEFR ${fb.result.cefr}`,
-              fill(tr("s4.partsGraded"), { a: gradedParts, b: data.attempt.parts.length }),
-              ...(fb.result.pronunciation_basis === "transcript" ? [tr("s4.estimated")] : []),
+              fill(tr("writingSpeaking.partsGraded"), { a: gradedParts, b: data.attempt.parts.length }),
+              ...(fb.result.pronunciation_basis === "transcript" ? [tr("writingSpeaking.estimated")] : []),
             ]}
-            cells={CRITS.map((c) => [tr(`s4.short.${c}`), fb.result.bands[c]] as [string, number])}
+            cells={CRITS.map((c) => [tr(`writingSpeaking.short.${c}`), fb.result.bands[c]] as [string, number])}
           />
           <StrongFocus strengths={fb.result.strengths} focus={fb.result.focus_next} locale={locale} />
           <Criteria
@@ -120,11 +122,11 @@ export async function SpeakingFeedbackPage({
           <SpeakingDetail data={data} locale={locale} initialTab={query.tab} clean={query.clean === "1"} />
           {redoP2 && (
             <Link href={`/ielts/speaking/${data.attempt.testId}?parts=2`} className={outlineBtn}>
-              {tr("s4.recordAgain")} · Part 2
+              {tr("writingSpeaking.recordAgain")} · Part 2
             </Link>
           )}
           {cards && <RewriteCards data={cards} locale={locale} readOnly={sample} />}
-          {weakest && <TipBox weakest={tr(`s4.crit.${weakest}`)} locale={locale} />}
+          {weakest && <TipBox weakest={tr(`writingSpeaking.crit.${weakest}`)} locale={locale} />}
         </>
       ) : (
         <>

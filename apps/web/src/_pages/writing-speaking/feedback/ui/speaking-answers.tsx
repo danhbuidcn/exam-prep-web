@@ -41,10 +41,10 @@ export function SpeakingAnswers({
             <div className="flex items-start gap-2">
               {a.hasAudio && attemptId !== "sample" && <PlayButton attemptId={attemptId} index={a.index} locale={locale} />}
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-muted-foreground">{fill(tr("s4.answerN"), { n: a.index + 1 })}</p>
+                <p className="text-xs text-muted-foreground">{fill(tr("writingSpeaking.answerN"), { n: a.index + 1 })}</p>
                 <p className="font-medium">{a.question}</p>
               </div>
-              {!graded(a) && <span className={cn(chip, "shrink-0 bg-muted text-muted-foreground")}>{tr("s4.notGraded")}</span>}
+              {!graded(a) && <span className={cn(chip, "shrink-0 bg-muted text-muted-foreground")}>{tr("writingSpeaking.notGraded")}</span>}
             </div>
             {graded(a) ? (
               <p className="mt-2 text-[15px] leading-7">
@@ -57,9 +57,9 @@ export function SpeakingAnswers({
                 )}
               </p>
             ) : (
-              <p className="mt-2 text-sm text-muted-foreground">{tr(`s4.status.${a.status}`)}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{tr(`writingSpeaking.status.${a.status}`)}</p>
             )}
-            {lowConf && tab === "pronunciation" && <p className="mt-1 text-xs text-warning">{tr("s4.lowConfidence")}</p>}
+            {lowConf && tab === "pronunciation" && <p className="mt-1 text-xs text-warning">{tr("writingSpeaking.lowConfidence")}</p>}
           </li>
         );
       })}

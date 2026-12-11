@@ -52,7 +52,7 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
 
   const record = useCallback((id: string, correct: boolean) => setResults((r) => (id in r ? r : { ...r, [id]: correct })), [setResults]);
   const next = nav.next;
-  const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("grp.s.exit"), href: "/ielts/vocab" };
+  const exit = roadNode ? { label: tr("road.exit"), href: ROAD_HREF } : { label: tr("wordGroups.s.exit"), href: "/ielts/vocab" };
 
   const renderStep = (step: Step): React.ReactNode => {
     let body: React.ReactNode = null;
@@ -67,17 +67,17 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
         body = (
           <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {fill(tr("grp.s.wordN"), { i: step.i! + 1, n: group.words.length })}
+              {fill(tr("wordGroups.s.wordN"), { i: step.i! + 1, n: group.words.length })}
             </span>
             <EntryCard word={group.words[step.i!]} locale={locale} />
-            <NextRow label={tr("grp.s.next")} onNext={next} />
+            <NextRow label={tr("wordGroups.s.next")} onNext={next} />
           </section>
         );
         break;
       case "contrast":
         body = (
           <section className="flex flex-col gap-3 rounded-[20px] border bg-card p-4 sm:p-6">
-            <h2 className="text-xl font-bold">{group.contrast?.titleVi ?? tr("grp.s.contrast")}</h2>
+            <h2 className="text-xl font-bold">{group.contrast?.titleVi ?? tr("wordGroups.s.contrast")}</h2>
             <ul className="flex flex-col gap-2">
               {group.contrast?.rows.map((r) => (
                 <li key={r.label} className="flex flex-col gap-0.5 rounded-xl border px-3 py-2.5">
@@ -87,7 +87,7 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
                 </li>
               ))}
             </ul>
-            <NextRow label={tr("grp.s.next")} onNext={next} />
+            <NextRow label={tr("wordGroups.s.next")} onNext={next} />
           </section>
         );
         break;
@@ -99,7 +99,8 @@ function GroupLesson({ group, locale, roadNode }: { group: GroupDetail; locale: 
       case "form":
       case "recall": {
         const mcq = group.exercises[step.kind]!;
-        const title = step.kind === "form" ? (mcq as { kindVi?: string }).kindVi || tr("grp.s.form") : tr(`grp.s.${step.kind}`);
+        const title =
+          step.kind === "form" ? (mcq as { kindVi?: string }).kindVi || tr("wordGroups.s.form") : tr(`wordGroups.s.${step.kind}`);
         body = (
           <McqStep
             key={step.id}

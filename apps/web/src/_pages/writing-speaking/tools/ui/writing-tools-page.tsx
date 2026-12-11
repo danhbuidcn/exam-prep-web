@@ -13,7 +13,7 @@ export async function WritingToolsPage({ searchParams }: { searchParams: Promise
         <ChevronLeft className="size-4" aria-hidden />
         {t(locale, "toolsTitle")}
       </Link>
-      <h1 className="text-2xl font-bold">{t(locale, "s6.tools.wPaste")}</h1>
+      <h1 className="text-2xl font-bold">{t(locale, "tools.wPaste")}</h1>
       <WritingTools locale={locale} initialTab={tab} />
     </div>
   );

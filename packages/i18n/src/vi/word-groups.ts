@@ -1,5 +1,5 @@
 export const wordGroupsVi = {
-  grp: {
+  wordGroups: {
     tab: {
       groups: "Nhóm từ",
       roots: "Gốc từ",

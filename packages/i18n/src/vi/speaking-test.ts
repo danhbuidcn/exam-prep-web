@@ -1,5 +1,5 @@
 export const speakingTestVi = {
-  s4: {
+  writingSpeaking: {
     examiner: "Giám khảo",
     youShouldSay: "You should say:",
     qOf: "Câu {a}/{b}",

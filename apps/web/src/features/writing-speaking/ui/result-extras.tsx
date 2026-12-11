@@ -22,12 +22,14 @@ export function Towards({
   const tr = (key: string) => t(locale, key);
   return (
     <section className={card}>
-      <h2 className="mb-2 font-semibold">{fill(tr("s4.towards"), { b: band(Math.min(9, overall + 0.5)) })}</h2>
+      <h2 className="mb-2 font-semibold">{fill(tr("writingSpeaking.towards"), { b: band(Math.min(9, overall + 0.5)) })}</h2>
       <ol className="list-decimal space-y-2 pl-5 text-sm">
         {items.map((i) => (
           <li key={i.title}>
             <b>{i.title}</b>
-            {i.priority && <span className={cn(chip, "ml-2 border-warning/40 bg-warning/10 text-warning")}>{tr("s4.priority")}</span>}
+            {i.priority && (
+              <span className={cn(chip, "ml-2 border-warning/40 bg-warning/10 text-warning")}>{tr("writingSpeaking.priority")}</span>
+            )}
             <div className="text-muted-foreground">{i.detail}</div>
           </li>
         ))}
@@ -41,10 +43,10 @@ export function TipBox({ weakest, locale }: { weakest: string; locale: Locale })
   return (
     <section className={cn(card, "flex flex-wrap items-center justify-between gap-3")}>
       <p className="text-sm">
-        {tr("s4.tipWeakest")} <b>{weakest}</b>
+        {tr("writingSpeaking.tipWeakest")} <b>{weakest}</b>
       </p>
       <Link href="/ielts/plan" className={primaryBtn}>
-        {tr("s4.toPlan")}
+        {tr("writingSpeaking.toPlan")}
       </Link>
     </section>
   );
@@ -55,7 +57,7 @@ export function Distribution({ dist, locale }: { dist: Record<string, number>; l
   if (!Object.keys(dist).length) return null;
   return (
     <div>
-      <h3 className="mb-2 text-sm font-semibold">{t(locale, "s4.distribution")}</h3>
+      <h3 className="mb-2 text-sm font-semibold">{t(locale, "writingSpeaking.distribution")}</h3>
       <div className="flex h-28 items-end gap-2">
         {keys.map((k) => (
           <div key={k} className="flex flex-1 flex-col items-center gap-1 text-xs">
@@ -87,9 +89,9 @@ export function SaveChip({ text, sourceTitle, locale }: { text: string; sourceTi
               sourceTitle,
             });
             setSaved(true);
-            toast.success(tr("s4.saveWord"), { description: text });
+            toast.success(tr("writingSpeaking.saveWord"), { description: text });
           } catch {
-            toast.error(tr("s4.saveFailed"));
+            toast.error(tr("writingSpeaking.saveFailed"));
           }
         })
       }

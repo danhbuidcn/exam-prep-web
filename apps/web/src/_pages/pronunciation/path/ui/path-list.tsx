@@ -15,9 +15,9 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4" data-testid="pron-list">
       <header className="flex flex-col items-start gap-2">
-        <h1 className="text-2xl font-semibold">{t(locale, "pron.listTitle")}</h1>
+        <h1 className="text-2xl font-semibold">{t(locale, "pronunciation.listTitle")}</h1>
         <p className="text-sm text-muted-foreground">
-          {fill(t(locale, "pron.progress"), { u: header.unitsDone, s: header.stepsDone, t: header.stepsTotal })}
+          {fill(t(locale, "pronunciation.progress"), { u: header.unitsDone, s: header.stepsDone, t: header.stepsTotal })}
         </p>
         {current && (
           <Link
@@ -25,7 +25,7 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/85"
           >
             <Play className="size-4" aria-hidden />
-            {t(locale, "pron.doNext")}
+            {t(locale, "pronunciation.doNext")}
           </Link>
         )}
       </header>
@@ -41,7 +41,7 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
             >
               <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-2">
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <small className="text-xs text-muted-foreground">{fill(t(locale, "pron.unitN"), { n: unit.no })}</small>
+                  <small className="text-xs text-muted-foreground">{fill(t(locale, "pronunciation.unitN"), { n: unit.no })}</small>
                   <b className="truncate">{unitName(locale, unit)}</b>
                 </span>
                 <span className="text-[13px] tabular-nums text-muted-foreground">{`${unit.done}/${unit.stepCount}`}</span>
@@ -77,7 +77,7 @@ export function PronPathList({ view, locale }: { view: PronPathView; locale: Loc
       </div>
       <Link href={SOUNDS_HREF} className={cn(card, "flex min-h-14 items-center gap-3 px-4 py-2 font-semibold hover:bg-muted")}>
         <List className="size-5 text-primary-text" aria-hidden />
-        {t(locale, "pron.chart")}
+        {t(locale, "pronunciation.chart")}
       </Link>
     </div>
   );

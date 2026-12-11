@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { wordGroupsVi } from "../vi/word-groups";
 
 export const wordGroupsEn = {
-  grp: {
+  wordGroups: {
     tab: {
       groups: "Word groups",
       roots: "Roots",

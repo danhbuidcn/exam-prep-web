@@ -50,30 +50,30 @@ export function DoneStep({
 
   const accuracy = questions ? Math.round((firstTryCorrect / questions) * 100) : 100;
   const stats: [string | number, string][] = [
-    [done?.newWords ?? group.words.length, "grp.s.statNew"],
-    [`${accuracy}%`, "grp.s.statAccuracy"],
-    [done?.cards ?? group.words.length * 2, "grp.s.statCards"],
+    [done?.newWords ?? group.words.length, "wordGroups.s.statNew"],
+    [`${accuracy}%`, "wordGroups.s.statAccuracy"],
+    [done?.cards ?? group.words.length * 2, "wordGroups.s.statCards"],
   ];
   const buttonBase = "inline-flex h-12 items-center rounded-2xl px-5 text-sm font-medium";
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card px-4 py-7 text-center sm:px-6">
-      <h2 className="text-[22px] font-bold">{tr("grp.s.doneTitle")}</h2>
+      <h2 className="text-[22px] font-bold">{tr("wordGroups.s.doneTitle")}</h2>
       <p className="text-muted-foreground">{locale === "vi" ? group.titleVi : group.titleEn}</p>
       {state === "saving" && (
         <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="size-4 animate-spin" aria-hidden />
-          {tr("grp.s.saving")}
+          {tr("wordGroups.s.saving")}
         </p>
       )}
       {state === "failed" && (
         <div className="flex flex-col items-center gap-2">
-          <p className="text-sm text-destructive">{tr("grp.s.saveFailed")}</p>
+          <p className="text-sm text-destructive">{tr("wordGroups.s.saveFailed")}</p>
           <Button variant="card" className="h-11 rounded-2xl px-5" onClick={save}>
-            {tr("grp.s.retry")}
+            {tr("wordGroups.s.retry")}
           </Button>
         </div>
       )}
-      {done && done.xp > 0 && <p className="text-[22px] font-bold text-primary-text">{fill(tr("grp.s.xp"), { n: done.xp })}</p>}
+      {done && done.xp > 0 && <p className="text-[22px] font-bold text-primary-text">{fill(tr("wordGroups.s.xp"), { n: done.xp })}</p>}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {stats.map(([value, key]) => (
           <div key={key} className="flex flex-col items-center rounded-xl bg-secondary p-3">
@@ -100,17 +100,17 @@ export function DoneStep({
       {state === "done" && !roadNode && (
         <div className="flex flex-wrap justify-center gap-2">
           <Link href="/ielts/vocab" className={cn(buttonBase, "border border-input bg-card hover:bg-muted")}>
-            {tr("grp.s.toVocab")}
+            {tr("wordGroups.s.toVocab")}
           </Link>
           {done?.nextSlug ? (
             <Link
               href={`/ielts/vocab/group/${done.nextSlug}`}
               className={cn(buttonBase, "bg-primary font-bold text-primary-foreground hover:bg-primary/85")}
             >
-              {tr("grp.s.nextGroup")}
+              {tr("wordGroups.s.nextGroup")}
             </Link>
           ) : (
-            <span className="self-center text-sm text-muted-foreground">{tr("grp.s.noNext")}</span>
+            <span className="self-center text-sm text-muted-foreground">{tr("wordGroups.s.noNext")}</span>
           )}
         </div>
       )}

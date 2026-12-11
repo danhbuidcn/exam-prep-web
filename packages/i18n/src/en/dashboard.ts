@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { dashboardVi } from "../vi/dashboard";
 
 export const dashboardEn = {
-  dash: {
+  dashboard: {
     hello: "Hi {name}",
     helloAnon: "Hi there",
     daysToExam: "{n} days to your exam",

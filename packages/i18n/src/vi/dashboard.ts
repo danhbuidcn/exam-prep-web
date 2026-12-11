@@ -1,5 +1,5 @@
 export const dashboardVi = {
-  dash: {
+  dashboard: {
     hello: "Chào {name}",
     helloAnon: "Chào bạn",
     daysToExam: "còn {n} ngày đến kỳ thi",

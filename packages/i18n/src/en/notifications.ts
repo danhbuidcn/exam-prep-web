@@ -8,7 +8,7 @@ export const notificationsEn = {
     metStreak: "Today's goal met · {n}-day streak",
     metToday: "Today's goal met",
   },
-  notif: {
+  notifications: {
     title: "Notifications",
     unread: "{n} unread",
     allRead: "All read",

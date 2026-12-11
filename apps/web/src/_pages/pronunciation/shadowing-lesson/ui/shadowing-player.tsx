@@ -39,26 +39,26 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
   const done = Math.round(((at + (ended ? 1 : 0)) / Math.max(1, total)) * 100);
   const autoStop = autoStopSeconds((durations.current[at] ?? lines[at]?.seconds ?? 3) / Math.min(1, opts.speed));
   const hint = recorder.recording
-    ? fill(tr("s6.sh.hintRecording"), { n: autoStop })
+    ? fill(tr("shadowing.hintRecording"), { n: autoStop })
     : scoring
-      ? tr("s6.sh.scoring")
+      ? tr("shadowing.scoring")
       : mode === "rec"
-        ? tr("s6.sh.hintRec")
+        ? tr("shadowing.hintRec")
         : playing
-          ? tr("s6.sh.hintPlaying")
+          ? tr("shadowing.hintPlaying")
           : waitNote === "hand"
-            ? tr("s6.sh.hintWaitHand")
+            ? tr("shadowing.hintWaitHand")
             : typeof waitNote === "number"
-              ? fill(tr("s6.sh.hintWaitSec"), { n: waitNote })
-              : tr("s6.sh.hintPlay");
+              ? fill(tr("shadowing.hintWaitSec"), { n: waitNote })
+              : tr("shadowing.hintPlay");
   const hasTranslation = lines.some((l) => l.vi);
 
-  if (!total) return <p className="p-8 text-center text-muted-foreground">{tr("s6.sh.notFound")}</p>;
+  if (!total) return <p className="p-8 text-center text-muted-foreground">{tr("shadowing.notFound")}</p>;
 
   return (
     <div className="flex min-h-screen flex-col">
       <TakeHeader
-        exit={{ label: tr("s6.sh.library"), href: backHref }}
+        exit={{ label: tr("shadowing.library"), href: backHref }}
         title={lesson.title}
         titleClassName="min-w-0 flex-1 truncate"
         below={
@@ -72,7 +72,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
               aria-valuenow={done}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label={fill(tr("s6.sh.sentenceOf"), { n: at + 1, total })}
+              aria-label={fill(tr("shadowing.sentenceOf"), { n: at + 1, total })}
             >
               <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${done}%` }} />
             </div>
@@ -82,7 +82,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
         <button
           type="button"
           onClick={() => setOptsOpen(true)}
-          aria-label={tr("s6.sh.options")}
+          aria-label={tr("shadowing.options")}
           className="ml-auto flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted"
         >
           <SlidersHorizontal className="size-5" aria-hidden />
@@ -91,33 +91,33 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-48 pt-4 sm:px-6">
         <div className="mb-3 flex flex-wrap items-center gap-3">
-          <b className="tabular-nums">{fill(tr("s6.sh.sentenceOf"), { n: at + 1, total })}</b>
+          <b className="tabular-nums">{fill(tr("shadowing.sentenceOf"), { n: at + 1, total })}</b>
           <button
             type="button"
             onClick={() => setOptsOpen(true)}
-            aria-label={fill(tr("s6.sh.optionsSummary"), { speed, rep: opts.rep })}
+            aria-label={fill(tr("shadowing.optionsSummary"), { speed, rep: opts.rep })}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium max-md:min-h-11"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
             {speed} · ×{opts.rep}
           </button>
           <label className="ml-auto inline-flex items-center gap-2 text-sm font-medium">
-            {tr("s6.sh.translation")}
-            <Switch checked={showTr} onCheckedChange={setShowTr} disabled={!hasTranslation} aria-label={tr("s6.sh.translation")} />
+            {tr("shadowing.translation")}
+            <Switch checked={showTr} onCheckedChange={setShowTr} disabled={!hasTranslation} aria-label={tr("shadowing.translation")} />
           </label>
         </div>
         {note && (
           <div role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
-            <span className="flex-1">{tr(`s6.sh.${note}`)}</span>
+            <span className="flex-1">{tr(`shadowing.${note}`)}</span>
             {note === "noSpeech" && (
               <Button variant="outline" size="sm" onClick={record}>
-                {tr("s6.sh.retry")}
+                {tr("shadowing.retry")}
               </Button>
             )}
           </div>
         )}
-        {showTr && !hasTranslation && <p className="mb-3 text-sm text-muted-foreground">{tr("s6.sh.noTranslation")}</p>}
+        {showTr && !hasTranslation && <p className="mb-3 text-sm text-muted-foreground">{tr("shadowing.noTranslation")}</p>}
 
         <ShadowLines
           lines={lines}
@@ -133,11 +133,11 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
         {ended && (
           <div className="mt-4 flex flex-col items-center gap-2 rounded-3xl border bg-card p-6 text-center">
             <Award className="size-8 text-primary-text" aria-hidden />
-            <h2 className="text-lg font-semibold">{tr("s6.sh.endTitle")}</h2>
-            <p className="text-sm text-muted-foreground">{fill(tr("s6.sh.endBody"), { n: total })}</p>
+            <h2 className="text-lg font-semibold">{tr("shadowing.endTitle")}</h2>
+            <p className="text-sm text-muted-foreground">{fill(tr("shadowing.endBody"), { n: total })}</p>
             <Button onClick={() => playFrom(0)}>
               <RotateCcw className="size-4" aria-hidden />
-              {tr("s6.sh.again")}
+              {tr("shadowing.again")}
             </Button>
           </div>
         )}
@@ -145,14 +145,14 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           {lesson.prev ? (
             <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/shadowing/${lesson.prev}`} />}>
               <ChevronLeft className="size-4" aria-hidden />
-              {tr("s6.sh.prevLesson")}
+              {tr("shadowing.prevLesson")}
             </Button>
           ) : (
             <span />
           )}
           {lesson.next && (
             <Button variant="outline" nativeButton={false} render={<Link href={`/ielts/shadowing/${lesson.next}`} />}>
-              {tr("s6.sh.nextLesson")}
+              {tr("shadowing.nextLesson")}
               <ChevronRight className="size-4" aria-hidden />
             </Button>
           )}

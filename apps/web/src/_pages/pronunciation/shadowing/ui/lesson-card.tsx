@@ -62,7 +62,7 @@ export function LessonCard({
         <span className="flex min-h-[84px] flex-col gap-1 p-3.5">
           <b className="line-clamp-2 text-[15px] leading-snug">{item.title}</b>
           <small className="mt-auto truncate text-xs text-muted-foreground">
-            {[fill(tr("s6.sh.sentences"), { n: item.sentences }), item.category].filter(Boolean).join(" · ")}
+            {[fill(tr("shadowing.sentences"), { n: item.sentences }), item.category].filter(Boolean).join(" · ")}
           </small>
         </span>
       </Link>
@@ -70,7 +70,7 @@ export function LessonCard({
         type="button"
         onClick={onSave}
         aria-pressed={saved}
-        aria-label={fill(tr(saved ? "s6.sh.unsave" : "s6.sh.save"), { name: item.title })}
+        aria-label={fill(tr(saved ? "shadowing.unsave" : "shadowing.save"), { name: item.title })}
         className="absolute right-2 top-2 flex size-11 items-center justify-center rounded-full bg-card/95 text-muted-foreground shadow-sm hover:text-primary-text"
       >
         <Bookmark className={cn("size-[18px]", saved && "fill-current text-primary-text")} aria-hidden />

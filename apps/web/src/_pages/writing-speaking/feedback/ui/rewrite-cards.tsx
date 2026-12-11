@@ -20,8 +20,8 @@ export function RewriteCards({ data, locale, readOnly = false }: { data: CardsVi
   return (
     <section className={cn(card, "space-y-3")}>
       <div>
-        <h2 className="font-semibold">{tr("s4.rewriteTitle")}</h2>
-        <p className="text-xs text-muted-foreground">{tr("s4.rewriteHint")}</p>
+        <h2 className="font-semibold">{tr("writingSpeaking.rewriteTitle")}</h2>
+        <p className="text-xs text-muted-foreground">{tr("writingSpeaking.rewriteHint")}</p>
       </div>
       {shown.map((c) => (
         <SentenceCardView
@@ -35,7 +35,7 @@ export function RewriteCards({ data, locale, readOnly = false }: { data: CardsVi
       ))}
       {!all && sentences.length > 3 && (
         <button type="button" className="h-11 w-full rounded-xl border text-sm font-medium hover:bg-muted" onClick={() => setAll(true)}>
-          {fill(tr("s4.showAll"), { n: sentences.length })}
+          {fill(tr("writingSpeaking.showAll"), { n: sentences.length })}
         </button>
       )}
       {vocab.map((c) => (

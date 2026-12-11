@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { writingTaskTypesVi } from "../vi/writing-task-types";
 
 export const writingTaskTypesEn = {
-  mt: {
+  writingTaskType: {
     opinion: "Opinion",
     discussion: "Discussion",
     two_part: "Two-part question",

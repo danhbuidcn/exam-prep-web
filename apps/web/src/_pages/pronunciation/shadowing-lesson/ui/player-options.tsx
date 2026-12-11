@@ -23,27 +23,27 @@ export function PlayerOptions({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{tr("s6.sh.options")}</DialogTitle>
+          <DialogTitle>{tr("shadowing.options")}</DialogTitle>
         </DialogHeader>
         <OptionRow
-          label={tr("s6.sh.speed")}
+          label={tr("shadowing.speed")}
           values={SPEEDS.map((v) => [String(v), `${v}×`])}
           value={String(opts.speed)}
           onChange={(v) => setOptions({ ...opts, speed: Number(v) })}
         />
         <OptionRow
-          label={tr("s6.sh.repeat")}
+          label={tr("shadowing.repeat")}
           values={REPEATS.map((v) => [String(v), `×${v}`])}
           value={String(opts.rep)}
           onChange={(v) => setOptions({ ...opts, rep: Number(v) })}
         />
         <OptionRow
-          label={tr("s6.sh.wait.label")}
-          values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`s6.sh.wait.${v}`) : `${v}s`])}
+          label={tr("shadowing.wait.label")}
+          values={WAITS.map((v) => [v, v === "off" || v === "hand" ? tr(`shadowing.wait.${v}`) : `${v}s`])}
           value={opts.wait}
           onChange={(v) => setOptions({ ...opts, wait: v as Wait })}
         />
-        <p className="text-xs text-muted-foreground">{tr("s6.sh.optsLocal")}</p>
+        <p className="text-xs text-muted-foreground">{tr("shadowing.optsLocal")}</p>
       </DialogContent>
     </Dialog>
   );

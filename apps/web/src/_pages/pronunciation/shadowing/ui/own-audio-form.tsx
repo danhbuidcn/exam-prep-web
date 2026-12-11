@@ -43,24 +43,28 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
     e.preventDefault();
     if (!file || busy) return;
     setError(null);
-    if (!TYPES.includes(file.type)) return setError(tr("s6.sh.own.errType"));
-    if (file.size > MAX_BYTES) return setError(tr("s6.sh.own.errSize"));
+    if (!TYPES.includes(file.type)) return setError(tr("shadowing.own.errType"));
+    if (file.size > MAX_BYTES) return setError(tr("shadowing.own.errSize"));
     setBusy(true);
     try {
       const durationSeconds = await audioSeconds(file).catch(() => 0);
-      if (!durationSeconds) return setError(tr("s6.sh.own.errMeta"));
-      if (durationSeconds > MAX_SECONDS) return setError(tr("s6.sh.own.errLong"));
+      if (!durationSeconds) return setError(tr("shadowing.own.errMeta"));
+      if (durationSeconds > MAX_SECONDS) return setError(tr("shadowing.own.errLong"));
       const start = await startOwnAudioAction(file.type, file.size);
       if (!start.ok)
         return setError(
           tr(
-            start.reason === "limit" ? "s6.sh.own.errLimit" : start.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric",
+            start.reason === "limit"
+              ? "shadowing.own.errLimit"
+              : start.reason === "invalid"
+                ? "shadowing.own.errInvalid"
+                : "shadowing.own.errGeneric",
           ),
         );
       const { createBrowserClient } = await import("@supabase/ssr");
       const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
       const up = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, file, { contentType: file.type });
-      if (up.error) return setError(tr("s6.sh.own.errGeneric"));
+      if (up.error) return setError(tr("shadowing.own.errGeneric"));
       const saved = await saveOwnAudioAction({
         title: title.trim() || file.name.replace(/\.[^.]+$/, ""),
         transcript,
@@ -70,17 +74,21 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
       if (!saved.ok)
         return setError(
           tr(
-            saved.reason === "limit" ? "s6.sh.own.errLimit" : saved.reason === "invalid" ? "s6.sh.own.errInvalid" : "s6.sh.own.errGeneric",
+            saved.reason === "limit"
+              ? "shadowing.own.errLimit"
+              : saved.reason === "invalid"
+                ? "shadowing.own.errInvalid"
+                : "shadowing.own.errGeneric",
           ),
         );
-      toast(tr("s6.sh.own.done"));
+      toast(tr("shadowing.own.done"));
       setOpen(false);
       setFile(null);
       setTitle("");
       setTranscript("");
       router.refresh();
     } catch {
-      setError(tr("s6.sh.own.errGeneric"));
+      setError(tr("shadowing.own.errGeneric"));
     } finally {
       setBusy(false);
     }
@@ -89,7 +97,7 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
   if (!open) {
     return (
       <Button type="button" variant="outline" onClick={() => setOpen(true)} data-testid="own-add">
-        <Plus className="size-4" aria-hidden /> {tr("s6.sh.own.add")}
+        <Plus className="size-4" aria-hidden /> {tr("shadowing.own.add")}
       </Button>
     );
   }
@@ -97,7 +105,7 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
   return (
     <form onSubmit={submit} className="w-full space-y-3 rounded-2xl border bg-card p-4 text-left" data-testid="own-form">
       <label className={field}>
-        {tr("s6.sh.own.file")}
+        {tr("shadowing.own.file")}
         <Input
           type="file"
           accept="audio/*"
@@ -108,11 +116,11 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
         />
       </label>
       <label className={field}>
-        {tr("s6.sh.own.title")}
+        {tr("shadowing.own.title")}
         <Input value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} data-testid="own-title" />
       </label>
       <label className={field}>
-        {tr("s6.sh.own.transcript")}
+        {tr("shadowing.own.transcript")}
         <textarea
           required
           rows={6}
@@ -130,7 +138,7 @@ export function OwnAudioForm({ locale }: { locale: Locale }) {
       )}
       <div className="flex gap-2">
         <Button type="submit" disabled={busy || !file}>
-          {busy ? tr("s6.sh.own.uploading") : tr("s6.sh.own.submit")}
+          {busy ? tr("shadowing.own.uploading") : tr("shadowing.own.submit")}
         </Button>
         <Button type="button" variant="ghost" disabled={busy} onClick={() => setOpen(false)}>
           ✕
@@ -155,15 +163,15 @@ export function DeleteOwnButton({ id, name, locale }: { id: string; name: string
         setBusy(false);
         setSure(false);
         if (result.ok) {
-          toast(t(locale, "s6.sh.own.deleted"));
+          toast(t(locale, "shadowing.own.deleted"));
           router.refresh();
-        } else toast(t(locale, "s6.sh.own.errGeneric"));
+        } else toast(t(locale, "shadowing.own.errGeneric"));
       }}
       onBlur={() => setSure(false)}
-      aria-label={fill(t(locale, "s6.sh.own.delete"), { name })}
+      aria-label={fill(t(locale, "shadowing.own.delete"), { name })}
       className="absolute bottom-2 right-2 rounded-md bg-card/95 px-2 text-xs font-semibold text-destructive hover:underline max-md:min-h-11"
     >
-      {t(locale, sure ? "s6.sh.own.sure" : "s6.sh.own.deleteShort")}
+      {t(locale, sure ? "shadowing.own.sure" : "shadowing.own.deleteShort")}
     </button>
   );
 }

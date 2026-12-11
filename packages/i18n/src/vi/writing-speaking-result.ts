@@ -1,5 +1,5 @@
 export const writingSpeakingResultVi = {
-  s4: {
+  writingSpeaking: {
     promptLabel: "Đề bài",
     essayLabel: "Bài viết Task {n}",
     wResultTitle: "Kết quả Viết",

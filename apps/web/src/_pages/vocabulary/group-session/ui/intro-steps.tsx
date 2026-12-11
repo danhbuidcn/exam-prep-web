@@ -18,9 +18,9 @@ export function HookStep({ group, locale, onNext }: { group: GroupDetail; locale
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
       <p className="flex flex-wrap items-center gap-2">
-        <Chip>{tr(`grp.type.${group.type}`)}</Chip>
-        <Chip tone="muted">{fill(tr("grp.level"), { cefr: group.cefr })}</Chip>
-        <Chip tone="muted">{fill(tr("grp.words"), { n: group.words.length })}</Chip>
+        <Chip>{tr(`wordGroups.type.${group.type}`)}</Chip>
+        <Chip tone="muted">{fill(tr("wordGroups.level"), { cefr: group.cefr })}</Chip>
+        <Chip tone="muted">{fill(tr("wordGroups.words"), { n: group.words.length })}</Chip>
       </p>
       <div>
         <h1 className="text-2xl font-bold">{group.titleVi}</h1>
@@ -28,20 +28,20 @@ export function HookStep({ group, locale, onNext }: { group: GroupDetail; locale
       </div>
       {group.hookVi && (
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.hookLabel")}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.s.hookLabel")}</span>
           <p className="text-[19px] font-semibold leading-7">{group.hookVi}</p>
         </div>
       )}
       <GroupDiagram group={group} locale={locale} />
       {group.linkVi && (
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("grp.s.linkLabel")}</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tr("wordGroups.s.linkLabel")}</span>
           <p>{group.linkVi}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-sm text-muted-foreground">{groupMeta(locale, group.words.length, group.minutes)}</span>
-        <NextRow label={tr("grp.s.start")} onNext={onNext} />
+        <NextRow label={tr("wordGroups.s.start")} onNext={onNext} />
       </div>
     </section>
   );
@@ -57,8 +57,8 @@ export function PassageStep({ group, locale, onNext }: { group: GroupDetail; loc
   return (
     <section className="flex flex-col gap-4 rounded-[20px] border bg-card p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold">{tr("grp.s.passage")}</h2>
-        <p className="text-sm text-muted-foreground">{tr("grp.s.passageHint")}</p>
+        <h2 className="text-xl font-bold">{tr("wordGroups.s.passage")}</h2>
+        <p className="text-sm text-muted-foreground">{tr("wordGroups.s.passageHint")}</p>
       </div>
       <p className="text-[17px] leading-8" data-testid="passage-text">
         {group.passage.map((seg, i) =>
@@ -77,14 +77,19 @@ export function PassageStep({ group, locale, onNext }: { group: GroupDetail; loc
         )}
       </p>
       <div className="flex flex-wrap gap-2">
-        <AudioBar locale={locale} onPlay={playAll} label={tr("grp.s.listenAll")} className="w-full" />
+        <AudioBar locale={locale} onPlay={playAll} label={tr("wordGroups.s.listenAll")} className="w-full" />
         <Button variant="card" className="h-11 rounded-2xl" aria-pressed={showVi} onClick={() => setShowVi((v) => !v)}>
-          {tr(showVi ? "grp.s.hideVi" : "grp.s.showVi")}
+          {tr(showVi ? "wordGroups.s.hideVi" : "wordGroups.s.showVi")}
         </Button>
       </div>
       {showVi && <p className="rounded-xl bg-secondary px-3 py-2.5 text-muted-foreground">{group.passageVi}</p>}
-      <NextRow label={tr("grp.s.next")} onNext={onNext} />
-      <EditDialog open={Boolean(word)} onOpenChange={(o) => !o && setOpen(null)} title={word?.lemma ?? ""} closeLabel={tr("grp.s.close")}>
+      <NextRow label={tr("wordGroups.s.next")} onNext={onNext} />
+      <EditDialog
+        open={Boolean(word)}
+        onOpenChange={(o) => !o && setOpen(null)}
+        title={word?.lemma ?? ""}
+        closeLabel={tr("wordGroups.s.close")}
+      >
         {word && (
           <div className="flex flex-col gap-3">
             <EntryCard word={word} locale={locale} compact />
@@ -93,7 +98,7 @@ export function PassageStep({ group, locale, onNext }: { group: GroupDetail; loc
               target="_blank"
               className="text-sm font-medium text-primary-text underline"
             >
-              {tr("grp.s.open")}
+              {tr("wordGroups.s.open")}
             </Link>
           </div>
         )}

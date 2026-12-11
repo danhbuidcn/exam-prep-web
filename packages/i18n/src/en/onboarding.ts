@@ -22,7 +22,7 @@ export const onboardingEn = {
   moduleUnsure: "Not sure",
   moduleUnsureHint: "We will use Academic",
   obQ4: "Have you taken IELTS before?",
-  exp: {
+  experience: {
     first: "First time",
     mock: "Took a mock test",
     real: "Took the real test",

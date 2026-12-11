@@ -60,20 +60,20 @@ export function notificationText(locale: Locale, item: NotificationItem): string
   const p = item.params;
   switch (item.kind) {
     case "streak":
-      return fill(t(locale, p.met ? "notif.streak" : "notif.streakKeep"), p);
+      return fill(t(locale, p.met ? "notifications.streak" : "notifications.streakKeep"), p);
     case "done":
-      return fill(t(locale, "notif.done"), { kind: t(locale, `notif.kind.${p.kind}`), xp: p.xp });
+      return fill(t(locale, "notifications.done"), { kind: t(locale, `notifications.kind.${p.kind}`), xp: p.xp });
     case "badge":
-      return fill(t(locale, "notif.badge"), { name: p.body });
+      return fill(t(locale, "notifications.badge"), { name: p.body });
     case "note":
       return String(p.title);
     default:
-      return fill(t(locale, `notif.${item.kind}`), p);
+      return fill(t(locale, `notifications.${item.kind}`), p);
   }
 }
 
 function whenText(locale: Locale, item: NotificationItem): string {
-  if (item.group < 2) return t(locale, `notif.when.${item.group}`);
+  if (item.group < 2) return t(locale, `notifications.when.${item.group}`);
   const [y, m, d] = item.day.split("-");
   return `${d}/${m}/${y}`;
 }
@@ -105,7 +105,7 @@ export function NotificationRow({
           <b className="text-sm font-semibold">{notificationText(locale, item)}</b>
           <small className="text-xs text-muted-foreground">{whenText(locale, item)}</small>
         </span>
-        {unread && <i className="size-2 shrink-0 rounded-full bg-primary" role="img" aria-label={t(locale, "notif.unreadDot")} />}
+        {unread && <i className="size-2 shrink-0 rounded-full bg-primary" role="img" aria-label={t(locale, "notifications.unreadDot")} />}
       </Link>
     </li>
   );

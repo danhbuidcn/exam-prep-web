@@ -10,8 +10,8 @@ export const mmss = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(
 
 function RecorderTimer({ session, locale }: { session: SpeakingSession; locale: Locale }) {
   const { phase, prepLeft, last, q, recorder } = session;
-  if (phase === "prep") return <>{fill(t(locale, "s4.prepare"), { t: mmss(prepLeft) })}</>;
-  if (phase === "done" && last) return <>{fill(t(locale, "s4.recorded"), { t: mmss(Math.round(last.durationMs / 1000)) })}</>;
+  if (phase === "prep") return <>{fill(t(locale, "writingSpeaking.prepare"), { t: mmss(prepLeft) })}</>;
+  if (phase === "done" && last) return <>{fill(t(locale, "writingSpeaking.recorded"), { t: mmss(Math.round(last.durationMs / 1000)) })}</>;
   return (
     <>
       {phase === "rec" && <Mic className="size-4" aria-hidden />}
@@ -31,32 +31,32 @@ function RecorderActions({ session, locale }: { session: SpeakingSession; locale
         className={cn(primaryBtn, "h-14 min-w-44 bg-destructive text-white hover:bg-destructive/85")}
       >
         <Square className="size-4 fill-current" aria-hidden />
-        {tr("s4.stop")}
+        {tr("writingSpeaking.stop")}
       </button>
     );
   if (phase === "done")
     return (
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" className={outlineBtn} onClick={() => void record()}>
-          {tr("s4.recordAgain")}
+          {tr("writingSpeaking.recordAgain")}
         </button>
         <button type="button" className={primaryBtn} onClick={() => last && void upload(last)}>
-          {isLast ? tr("s4.submit") : tr("s4.nextPart")}
+          {isLast ? tr("writingSpeaking.submit") : tr("writingSpeaking.nextPart")}
         </button>
       </div>
     );
   if (phase === "uploading")
     return (
       <p className="text-sm text-muted-foreground" role="status">
-        {finishing ? tr("s4.finishing") : tr("s4.uploading")}
+        {finishing ? tr("writingSpeaking.finishing") : tr("writingSpeaking.uploading")}
       </p>
     );
   if (phase === "uploadErr")
     return (
       <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
-        {tr("s4.uploadErr")}
+        {tr("writingSpeaking.uploadErr")}
         <button type="button" className={outlineBtn} onClick={() => last && void upload(last)}>
-          {tr("s4.retryUpload")}
+          {tr("writingSpeaking.retryUpload")}
         </button>
       </div>
     );
@@ -64,10 +64,10 @@ function RecorderActions({ session, locale }: { session: SpeakingSession; locale
     <>
       <button type="button" onClick={() => void record()} disabled={finishing} className={cn(primaryBtn, "h-14 min-w-44")}>
         <Mic className="size-5" aria-hidden />
-        {q.part === 2 ? tr("s4.startSpeaking") : tr("s4.startRecord")}
+        {q.part === 2 ? tr("writingSpeaking.startSpeaking") : tr("writingSpeaking.startRecord")}
       </button>
       <p className="max-w-sm text-center text-xs text-muted-foreground">
-        {phase === "prep" ? tr("s4.prepHint") : fill(tr("s4.recordHint"), { n: MAX_SECONDS[q.part] })}
+        {phase === "prep" ? tr("writingSpeaking.prepHint") : fill(tr("writingSpeaking.recordHint"), { n: MAX_SECONDS[q.part] })}
       </p>
     </>
   );
@@ -99,7 +99,7 @@ export function SpeakingRecorder({ session, hintLine, locale }: { session: Speak
       <p className="w-full rounded-xl bg-muted px-3 py-2 text-center text-sm text-muted-foreground">{hintLine}</p>
       {(phase === "ready" || phase === "prep") && (
         <button type="button" className="text-sm text-muted-foreground underline-offset-2 hover:underline" onClick={() => void skip()}>
-          {t(locale, "s4.skipQ")}
+          {t(locale, "writingSpeaking.skipQ")}
         </button>
       )}
     </section>

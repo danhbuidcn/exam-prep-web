@@ -28,11 +28,11 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
 function WhyBand9({ analysis, locale }: { analysis: Analysis[]; locale: Locale }) {
   return (
     <div className="space-y-3">
-      <h2 className="text-lg font-semibold">{t(locale, "s6.samples.why")}</h2>
+      <h2 className="text-lg font-semibold">{t(locale, "samples.why")}</h2>
       <div className="grid gap-3 md:grid-cols-2">
         {analysis.map((a) => (
           <div key={a.criterion} className={card}>
-            <b className="text-sm text-primary-text">{t(locale, `s6.samples.crit.${a.criterion}`)}</b>
+            <b className="text-sm text-primary-text">{t(locale, `samples.crit.${a.criterion}`)}</b>
             <p className="mt-1.5 text-sm leading-relaxed">{a.note}</p>
             <blockquote className="mt-2 border-l-2 border-primary/50 pl-3 text-sm italic text-muted-foreground">{a.quote}</blockquote>
           </div>
@@ -47,7 +47,7 @@ function Body({ sample, locale }: { sample: Sample; locale: Locale }) {
   if (sample.kind === "writing") {
     return (
       <>
-        <Section title={tr("s6.samples.prompt")}>
+        <Section title={tr("samples.prompt")}>
           <p className="leading-relaxed">{sample.prompt}</p>
           {sample.chart && (
             <div className="mt-4">
@@ -55,7 +55,7 @@ function Body({ sample, locale }: { sample: Sample; locale: Locale }) {
             </div>
           )}
         </Section>
-        <Section title={tr("s6.samples.sample")} hint={tr("s6.samples.words", { n: sampleWordCount(sample) })}>
+        <Section title={tr("samples.sample")} hint={tr("samples.words", { n: sampleWordCount(sample) })}>
           <div className="space-y-3 leading-relaxed">
             {sample.paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
@@ -67,16 +67,16 @@ function Body({ sample, locale }: { sample: Sample; locale: Locale }) {
   }
   return (
     <div className="space-y-3">
-      <h2 className="text-lg font-semibold">{tr("s6.samples.qa")}</h2>
+      <h2 className="text-lg font-semibold">{tr("samples.qa")}</h2>
       {sample.items.map((item) => (
         <div key={item.question} className={card}>
           <div className="flex items-start gap-2">
             <p className="flex-1 font-medium">{item.question}</p>
-            <SpeakButton text={item.answer} label={tr("s6.samples.listen")} />
+            <SpeakButton text={item.answer} label={tr("samples.listen")} />
           </div>
           {item.cue && (
             <div className="mt-2 text-sm text-muted-foreground">
-              {tr("s6.samples.cue")}
+              {tr("samples.cue")}
               <ul className="list-disc pl-5">
                 {item.cue.map((c) => (
                   <li key={c}>{c}</li>
@@ -108,20 +108,20 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
       className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}
     >
       <PenLine className="size-4" aria-hidden />
-      {tr("s6.samples.gradeMine")}
+      {tr("samples.gradeMine")}
     </Link>
   ) : (
     <>
       <Link href={`/ielts/shadowing?kind=speaking_mock&part=${sample.part}`} className={cn(btnClass, "bg-card hover:bg-muted")}>
         <Headphones className="size-4" aria-hidden />
-        {tr("s6.samples.shadow")}
+        {tr("samples.shadow")}
       </Link>
       <Link
         href="/ielts/mock-tests?skill=speaking"
         className={cn(btnClass, "border-transparent bg-primary text-primary-foreground hover:bg-primary/80")}
       >
         <Mic className="size-4" aria-hidden />
-        {tr("s6.samples.practiceSpeaking")}
+        {tr("samples.practiceSpeaking")}
       </Link>
     </>
   );
@@ -133,22 +133,22 @@ export async function SampleDetailPage({ params }: { params: Promise<{ slug: str
         className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-primary-text max-md:min-h-11"
       >
         <ChevronLeft className="size-4" aria-hidden />
-        {tr("s6.samples.back")}
+        {tr("samples.back")}
       </Link>
       <SampleTags sample={sample} locale={locale} />
       <h1 className="break-words text-2xl font-semibold">{sample.title}</h1>
       {!writing && <div className="flex flex-wrap gap-2">{cta}</div>}
       <Body sample={sample} locale={locale} />
       <WhyBand9 analysis={sample.analysis} locale={locale} />
-      <Section title={tr("s6.samples.phrases")}>
+      <Section title={tr("samples.phrases")}>
         <PhraseList phrases={sample.phrases} locale={locale} source={sample.kind} sampleTitle={sample.title} />
       </Section>
-      <Section title={tr("s6.samples.faq")}>
+      <Section title={tr("samples.faq")}>
         <FaqList faq={sample.faq} />
       </Section>
       {writing && <div className="flex flex-wrap gap-2">{cta}</div>}
       {others.length > 0 && (
-        <Section title={tr("s6.samples.others")}>
+        <Section title={tr("samples.others")}>
           <div className="grid gap-3 sm:grid-cols-2">
             {others.map((s) => (
               <SampleCard key={s.slug} sample={s} locale={locale} />

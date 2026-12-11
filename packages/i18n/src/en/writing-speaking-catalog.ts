@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { writingSpeakingCatalogVi } from "../vi/writing-speaking-catalog";
 
 export const writingSpeakingCatalogEn = {
-  s4: {
+  writingSpeaking: {
     type: {
       line: "Line graph",
       bar: "Bar chart",

@@ -37,18 +37,18 @@ export async function FeedbackListView({ locale, query }: { locale: Locale; quer
       key: "skill",
       label: tr("list.f.skill"),
       options: [
-        { value: "writing", label: tr("s4.write") },
-        { value: "speaking", label: tr("s4.speak") },
+        { value: "writing", label: tr("writingSpeaking.write") },
+        { value: "speaking", label: tr("writingSpeaking.speak") },
       ],
     },
   ];
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">{tr("s4.fbTitle")}</h1>
+      <h1 className="text-2xl font-semibold">{tr("writingSpeaking.fbTitle")}</h1>
       {empty ? (
         <>
-          <p className="text-muted-foreground">{tr("s4.fbEmptyHint")}</p>
+          <p className="text-muted-foreground">{tr("writingSpeaking.fbEmptyHint")}</p>
           <div className="grid gap-3 md:grid-cols-2">
             {(["writing", "speaking"] as const).map((s) => (
               <Link key={s} href={`/ielts/feedback/${s}/sample`} className={cn(card, "flex items-center gap-3 hover:border-primary/50")}>
@@ -57,14 +57,16 @@ export async function FeedbackListView({ locale, query }: { locale: Locale; quer
                 </span>
                 <span className="min-w-0 flex-1">
                   <b className="block">{s === "writing" ? "Writing Task 2" : "Speaking · Part 1–3"}</b>
-                  <span className="text-sm text-muted-foreground">{tr(s === "writing" ? "s4.write" : "s4.speak")}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {tr(s === "writing" ? "writingSpeaking.write" : "writingSpeaking.speak")}
+                  </span>
                 </span>
-                <span className={cn(chip, "border-warning/40 text-warning")}>{tr("s4.sample")}</span>
+                <span className={cn(chip, "border-warning/40 text-warning")}>{tr("writingSpeaking.sample")}</span>
               </Link>
             ))}
           </div>
           <Link href="/ielts/mock-tests?skill=writing" className={primaryBtn}>
-            {tr("s4.doATest")}
+            {tr("writingSpeaking.doATest")}
           </Link>
         </>
       ) : (
@@ -81,12 +83,12 @@ export async function FeedbackListView({ locale, query }: { locale: Locale; quer
             {data.items.map((x) => {
               const scope =
                 x.scope === "full"
-                  ? tr("s4.scope.full")
+                  ? tr("writingSpeaking.scope.full")
                   : x.scope === "impromptu"
-                    ? tr("s4.scope.impromptu")
+                    ? tr("writingSpeaking.scope.impromptu")
                     : x.scope === "task"
-                      ? fill(tr("s4.scope.task"), { n: x.tasks.join(", ") })
-                      : fill(tr("s4.scope.parts"), { n: x.tasks.join(", ") });
+                      ? fill(tr("writingSpeaking.scope.task"), { n: x.tasks.join(", ") })
+                      : fill(tr("writingSpeaking.scope.parts"), { n: x.tasks.join(", ") });
               return (
                 <li key={`${x.skill}-${x.id}`} data-testid="list-row">
                   <Link
@@ -99,15 +101,16 @@ export async function FeedbackListView({ locale, query }: { locale: Locale; quer
                     <span className="min-w-0 flex-1">
                       <b className="block truncate">{x.title}</b>
                       <span className="text-sm text-muted-foreground">
-                        {tr(x.skill === "writing" ? "s4.write" : "s4.speak")} · {scope} · {fmtDate(x.createdAt, locale)}
+                        {tr(x.skill === "writing" ? "writingSpeaking.write" : "writingSpeaking.speak")} · {scope} ·{" "}
+                        {fmtDate(x.createdAt, locale)}
                       </span>
                     </span>
                     {x.band !== null && x.status === "graded" ? (
                       <b className="text-xl tabular-nums">
-                        {tr("s4.band")} {band(x.band)}
+                        {tr("writingSpeaking.band")} {band(x.band)}
                       </b>
                     ) : (
-                      <span className={cn(chip, STATUS_TONE[x.status])}>{tr(`s4.st.${x.status}`)}</span>
+                      <span className={cn(chip, STATUS_TONE[x.status])}>{tr(`writingSpeaking.st.${x.status}`)}</span>
                     )}
                   </Link>
                 </li>

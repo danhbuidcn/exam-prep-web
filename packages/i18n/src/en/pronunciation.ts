@@ -2,7 +2,7 @@ import type { Messages } from "../messages";
 import type { pronunciationVi } from "../vi/pronunciation";
 
 export const pronunciationEn = {
-  pron: {
+  pronunciation: {
     title: "Pronunciation path",
     listTitle: "Pronunciation",
     doNext: "Do the next step",
