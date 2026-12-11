@@ -11,7 +11,7 @@ export function DayUpcoming({ steps, locale }: { steps: UpcomingStep[]; locale: 
   return (
     <section className="flex flex-col gap-2.5" data-testid="day-upcoming">
       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t(locale, "day.upcoming")}</h2>
-      <ul className="grid gap-2.5 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
         {steps.map((step) => {
           const [skill, Icon] = KIND[step.kinds[0] ?? ""] ?? (["p", Star] as const);
           return (
