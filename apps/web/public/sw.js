@@ -1,4 +1,4 @@
-const CACHE = "exam-prep-v1";
+const CACHE = "exam-prep-v2";
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const STAMP = "x-cached-at";
 const SKIP = [/^\/api\/auth/, /^\/auth\//, /^\/login/, /^\/signup/, /^\/forgot/, /^\/api\/ai\//, /^\/api\/v1\/app-version/];
@@ -13,7 +13,15 @@ const stamped = (response) => {
   return new Response(response.clone().body, { status: response.status, statusText: response.statusText, headers });
 };
 const fresh = (response) => Date.now() - Number(response.headers.get(STAMP) || 0) < MAX_AGE_MS;
-const cacheable = (response) => response.status === 200 && !response.redirected && response.type === "basic";
+const cacheable = (response) => response.status === 200 && response.type === "basic";
+
+async function store(cache, key, response) {
+  if (!response.redirected) return cache.put(key, stamped(response));
+  const target = new URL(response.url);
+  if (target.origin !== self.location.origin) return;
+  await cache.put(new Request(target.href), stamped(response));
+  await cache.put(key, stamped(Response.redirect(target.href, 302)));
+}
 
 async function staticFirst(request) {
   const cache = await caches.open(CACHE);
@@ -30,7 +38,7 @@ async function staleWhileRevalidate(event) {
   const key = keyOf(request);
   const hit = await cache.match(key);
   const refresh = fetch(request).then(async (response) => {
-    if (cacheable(response)) await cache.put(key, stamped(response));
+    if (cacheable(response)) await store(cache, key, response);
     return response;
   });
   if (hit && fresh(hit)) {
