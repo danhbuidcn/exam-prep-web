@@ -12,6 +12,7 @@ import { TabBar } from "@/_app/shell";
 import { SubHead } from "@/_app/shell";
 import { GroupTabs } from "@/_app/shell";
 import { TopBar } from "@/_app/shell";
+import { SidebarHideButton, SidebarShowButton, SIDEBAR_STORAGE_SCRIPT } from "@/_app/shell";
 import { shellStatus } from "@/_app/shell";
 import { TutorPanel, TutorPanelProvider } from "@/features/tutor";
 import { tutorDaysUntil } from "@exam-prep/core/src/modules/tutor/domain/prompt";
@@ -40,12 +41,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           __html: `try{localStorage.setItem("theme",${JSON.stringify(theme)});var d=${JSON.stringify(theme)}==="dark"||(${JSON.stringify(theme)}==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`,
         }}
       />
+      <script dangerouslySetInnerHTML={{ __html: SIDEBAR_STORAGE_SCRIPT }} />
       <TutorPanelProvider>
+        <SidebarShowButton locale={locale} />
         <div className="flex min-h-screen">
-          <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
-            <p className="flex items-center gap-2 px-6 pt-5 text-lg font-semibold tracking-tight text-primary-text">
-              Exam Prep <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold uppercase">{program}</span>
-            </p>
+          <aside className="app-sidebar sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r bg-sidebar lg:flex">
+            <div className="flex items-center gap-2 px-6 pt-5 pr-3">
+              <p className="flex min-w-0 flex-1 items-center gap-2 text-lg font-semibold tracking-tight text-primary-text">
+                Exam Prep <span className="rounded-full bg-primary/12 px-2 py-0.5 text-xs font-semibold uppercase">{program}</span>
+              </p>
+              <SidebarHideButton locale={locale} />
+            </div>
             <Sidebar program={program} locale={locale} className="flex-1" />
             <SidebarFooter
               status={status}

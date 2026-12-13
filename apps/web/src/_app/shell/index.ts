@@ -6,3 +6,4 @@ export { Sidebar } from "./sidebar";
 export { SubHead } from "./sub-head";
 export { TabBar } from "./tab-bar";
 export { TopBar } from "./top-bar";
+export { SidebarHideButton, SidebarShowButton, SIDEBAR_STORAGE_SCRIPT } from "./sidebar-toggle";

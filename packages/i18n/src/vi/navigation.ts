@@ -30,6 +30,8 @@ export const navigationVi = {
     me: "Tôi",
   },
   mainNav: "Điều hướng chính",
+  hideSidebar: "Ẩn thanh điều hướng",
+  showSidebar: "Hiện thanh điều hướng",
   notFoundTitle: "Không tìm thấy trang này",
   notFoundBody: "Liên kết có thể đã cũ hoặc gõ sai. Quay về Lộ trình để học tiếp.",
   notFoundHome: "Về Lộ trình",

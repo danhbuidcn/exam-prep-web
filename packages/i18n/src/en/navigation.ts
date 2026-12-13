@@ -33,6 +33,8 @@ export const navigationEn = {
     me: "Me",
   },
   mainNav: "Main navigation",
+  hideSidebar: "Hide navigation",
+  showSidebar: "Show navigation",
   notFoundTitle: "Page not found",
   notFoundBody: "The link may be old or mistyped. Go back to your roadmap to keep learning.",
   notFoundHome: "Back to roadmap",

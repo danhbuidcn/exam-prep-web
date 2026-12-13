@@ -210,3 +210,17 @@
     animation-timeline: scroll(self inline);
   }
 }
+
+.sidebar-show-button {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-sidebar="hidden"] .app-sidebar {
+    display: none;
+  }
+
+  html[data-sidebar="hidden"] .sidebar-show-button {
+    display: flex;
+  }
+}
