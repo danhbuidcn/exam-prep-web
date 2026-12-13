@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
   // Measurement builds (tools/prod-speed.mjs, bundle checks) set NEXT_DIST_DIR so they do not overwrite a running dev server's .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   transpilePackages: ["@exam-prep/shared", "@exam-prep/i18n", "@exam-prep/core", "@exam-prep/api"],
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache" },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/ielts/plan/road", destination: "/ielts/plan/week", permanent: false },

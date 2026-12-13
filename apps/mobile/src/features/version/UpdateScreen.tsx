@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Linking, Text } from "react-native";
 
-import { Button, Screen } from "@/features/auth/ui";
+import { Button, Screen } from "@/features/shell/ui";
 
 /** Blocks the app until the user installs a newer build. */
 export function UpdateScreen({ updateUrl }: { updateUrl: string | null }) {

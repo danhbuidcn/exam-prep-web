@@ -33,6 +33,7 @@ Mỗi dòng: ngày · quyết định. Mới nhất ở trên. Claude ở máy k
 
 ## Sản phẩm
 
+- 2026-12-13 · Owner bật lại app: app Android là vỏ WebView (`apps/mobile`, `react-native-webview`) mở thẳng web PROD nên đủ chức năng như web; giao diện responsive mobile/tablet dùng chính giao diện web (xoay ngang được). Cache dữ liệu 1 ngày bằng service worker `apps/web/public/sw.js` (trang, RSC, `/api/v1` kiểu stale-while-revalidate hạn 24 giờ; ảnh, font, `_next/static` cache-first; mọi thao tác ghi xoá cache) cộng cache HTTP của WebView. Màn native cũ (đăng nhập, onboarding, cài đặt, tab) đã xoá; giữ màn chặn "Cần cập nhật". Đăng nhập Google trong WebView dùng user-agent Chrome, chưa thử trên máy thật.
 - 2026-12-09 · Trọng tâm bây giờ: refactor code web + tối ưu giao diện. Chưa dựng APK/GitHub Release/`app_config`; cuối mỗi việc chỉ deploy web (và migration nếu có). Thay bước APK của `docs/release.md` cho tới khi owner bật lại.
 - 2026-12-08 · Gia sư AI dạng khung bên phải như mockup (mở từ bất kỳ màn nào, có nút phóng to / đóng); nội dung trang co lại nhường chỗ, không bị che.
 - 2026-12-08 · Mockup và web phải giống nhau (bố cục, màu, hành vi). Khi lệch: quyết định mới nhất của owner thắng → hành vi theo web (đã chạy thật, có test) → màu/bố cục theo mockup, trừ chỗ mockup để trống nhiều. Mỗi màn web có đúng 1 màn mockup hiện hành; bản cũ vào "Lưu trữ". Plan [mockup-web-sync](../wip/2026-12-08-mockup-web-sync.md).

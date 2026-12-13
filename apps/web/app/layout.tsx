@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/shared/ui";
+import { RegisterServiceWorker, Toaster } from "@/shared/ui";
 import { t } from "@exam-prep/i18n";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: t("vi", "appTagline"),
 };
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0F766E" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,6 +33,7 @@ export default function RootLayout({
       <body className="antialiased">
         {children}
         <Toaster position="top-center" />
+        <RegisterServiceWorker />
       </body>
     </html>
   );

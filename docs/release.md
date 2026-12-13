@@ -44,3 +44,8 @@ Biến môi trường cho bước ghi `app_config`: `PROD_SUPABASE_URL`, `PROD_S
 - Build: `apps/web/scripts/deploy-cloudflare.sh --dry-run` (OpenNext, ~2 phút, in kích thước gzip). Deploy preview: bỏ `--dry-run` (chưa chạy lần nào).
 - Kết quả đo 2026-11-28: Worker 16,3 MB, **gzip 3137 KiB, vượt giới hạn gói free 3072 KiB (3 MiB) khoảng 65 KiB**. Gói free còn giới hạn 10 ms CPU mỗi request, SSR Next + Supabase nhiều khả năng vượt. Gói trả phí ($5/tháng, giới hạn 10 MiB) là việc owner quyết, Claude không mua.
 - Env cần: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (lúc build), `SUPABASE_SERVICE_ROLE_KEY`, khoá Gemini, `CRON_TOKEN` (`wrangler secret put`).
+
+## App = WebView (từ 2026-12-13)
+
+- `apps/mobile` chỉ còn vỏ WebView mở `EXPO_PUBLIC_API_URL`; `.env` chỉ cần biến này. Sửa web là app có ngay, không cần build APK mới (chỉ build khi đổi vỏ).
+- Cache 1 ngày nằm ở web (`apps/web/public/sw.js`, đổi `CACHE` khi đổi cách cache). Sau deploy web, app lấy `sw.js` mới ở lần mở kế tiếp.
