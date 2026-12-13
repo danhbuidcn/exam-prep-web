@@ -15,7 +15,7 @@ CODE="${2:?versionCode, integer}"
 grep -q "version: '${VERSION}'" app.config.ts && grep -q "versionCode: ${CODE}," app.config.ts \
   || { echo "app.config.ts must say version '${VERSION}' and versionCode ${CODE}. Edit, commit, run again." >&2; exit 1; }
 
-export JAVA_HOME="${JAVA_HOME:-$HOME/development/jdk-17}"
+export JAVA_HOME="${JAVA_HOME:-$HOME/.local/opt/jdk-21.0.11+10}"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$JAVA_HOME/bin:$PATH"
 command -v java >/dev/null || { echo "JDK 17 not found: set JAVA_HOME" >&2; exit 1; }
