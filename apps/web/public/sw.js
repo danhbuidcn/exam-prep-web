@@ -1,4 +1,4 @@
-const CACHE = "exam-prep-v2";
+const CACHE = "exam-prep-v3";
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const STAMP = "x-cached-at";
 const SKIP = [/^\/api\/auth/, /^\/auth\//, /^\/login/, /^\/signup/, /^\/forgot/, /^\/api\/ai\//, /^\/api\/v1\/app-version/];
@@ -18,10 +18,17 @@ const cacheable = (response) => response.status === 200 && response.type === "ba
 async function store(cache, key, response) {
   if (!response.redirected) return cache.put(key, stamped(response));
   const target = new URL(response.url);
-  if (target.origin !== self.location.origin) return;
+  if (target.origin !== self.location.origin || SKIP.some((pattern) => pattern.test(target.pathname))) return cache.delete(key);
   await cache.put(new Request(target.href), stamped(response));
   await cache.put(key, stamped(Response.redirect(target.href, 302)));
 }
+
+const fetchFollowing = (request) =>
+  request.mode === "navigate"
+    ? fetch(request.url, { credentials: "same-origin", redirect: "follow", headers: { Accept: request.headers.get("Accept") || "text/html" } })
+    : fetch(request);
+
+const asNavigationResult = (response) => (response.redirected ? Response.redirect(response.url, 302) : response);
 
 async function staticFirst(request) {
   const cache = await caches.open(CACHE);
@@ -37,9 +44,9 @@ async function staleWhileRevalidate(event) {
   const cache = await caches.open(CACHE);
   const key = keyOf(request);
   const hit = await cache.match(key);
-  const refresh = fetch(request).then(async (response) => {
-    if (cacheable(response)) await store(cache, key, response);
-    return response;
+  const refresh = fetchFollowing(request).then(async (response) => {
+    if (cacheable(response)) await store(cache, key, response.clone());
+    return asNavigationResult(response);
   });
   if (hit && fresh(hit)) {
     event.waitUntil(refresh.catch(() => undefined));
