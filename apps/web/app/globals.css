@@ -223,4 +223,8 @@
   html[data-sidebar="hidden"] .sidebar-show-button {
     display: flex;
   }
+
+  html[data-sidebar="hidden"] main {
+    padding-left: 4rem;
+  }
 }
