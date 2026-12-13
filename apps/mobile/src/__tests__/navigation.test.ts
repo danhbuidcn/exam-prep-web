@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import { staysInApp } from "@/features/web/navigation";
+import { MAX_LOAD_RETRIES, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
 
 const app = "https://exam-prep-one-phi.vercel.app";
 
@@ -18,5 +18,13 @@ describe("staysInApp", () => {
   });
   it("allows about and blob pages", () => {
     expect(staysInApp("about:blank", app)).toBe(true);
+  });
+});
+
+describe("shouldRetryLoad", () => {
+  it("retries a failed first load a few times, then gives up", () => {
+    expect(shouldRetryLoad(0)).toBe(true);
+    expect(shouldRetryLoad(MAX_LOAD_RETRIES - 1)).toBe(true);
+    expect(shouldRetryLoad(MAX_LOAD_RETRIES)).toBe(false);
   });
 });

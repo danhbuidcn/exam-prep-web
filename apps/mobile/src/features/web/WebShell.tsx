@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
 import { Button, Screen } from "@/features/shell/ui";
-import { CHROME_USER_AGENT, staysInApp } from "@/features/web/navigation";
+import { CHROME_USER_AGENT, LOAD_RETRY_DELAY_MS, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
 import { config } from "@/lib/config";
 
 export function WebShell() {
@@ -15,6 +15,9 @@ export function WebShell() {
   const canGoBack = useRef(false);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
+  const retriesDone = useRef(0);
+  const retryTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -30,11 +33,27 @@ export function WebShell() {
     canGoBack.current = state.canGoBack;
   }, []);
 
-  const retry = useCallback(() => {
+  useEffect(() => () => clearTimeout(retryTimer.current), []);
+
+  const restart = useCallback(() => {
     setFailed(false);
     setLoading(true);
-    webView.current?.reload();
+    setAttempt((count) => count + 1);
   }, []);
+
+  const retry = useCallback(() => {
+    retriesDone.current = 0;
+    restart();
+  }, [restart]);
+
+  const onLoadError = useCallback(() => {
+    if (!shouldRetryLoad(retriesDone.current)) {
+      setFailed(true);
+      return;
+    }
+    retriesDone.current += 1;
+    retryTimer.current = setTimeout(restart, LOAD_RETRY_DELAY_MS);
+  }, [restart]);
 
   if (failed)
     return (
@@ -52,6 +71,7 @@ export function WebShell() {
       ]}
     >
       <WebView
+        key={attempt}
         ref={webView}
         source={{ uri: config.apiUrl }}
         style={styles.web}
@@ -61,6 +81,7 @@ export function WebShell() {
         domStorageEnabled
         javaScriptEnabled
         cacheEnabled
+        webviewDebuggingEnabled={config.webviewDebugging}
         cacheMode="LOAD_DEFAULT"
         pullToRefreshEnabled
         allowsBackForwardNavigationGestures
@@ -70,8 +91,11 @@ export function WebShell() {
         setSupportMultipleWindows={false}
         overScrollMode="never"
         onNavigationStateChange={onNavigationStateChange}
-        onLoadEnd={() => setLoading(false)}
-        onError={() => setFailed(true)}
+        onLoad={() => {
+          retriesDone.current = 0;
+          setLoading(false);
+        }}
+        onError={onLoadError}
         onHttpError={(event) => event.nativeEvent.statusCode >= 500 && setFailed(true)}
         onShouldStartLoadWithRequest={(request) => {
           if (staysInApp(request.url, config.apiUrl)) return true;

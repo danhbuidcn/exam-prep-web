@@ -5,14 +5,14 @@ const config: ExpoConfig = {
   name: 'Exam Prep',
   slug: 'exam-prep',
   scheme: 'examprep',
-  version: '0.5.2',
+  version: '0.5.3',
   orientation: 'default',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
   ios: { bundleIdentifier: 'com.danhbuidcn.examprep', supportsTablet: true },
   android: {
     package: 'com.danhbuidcn.examprep',
-    versionCode: 7,
+    versionCode: 8,
     adaptiveIcon: {
       backgroundColor: '#3730A3',
       foregroundImage: './assets/android-icon-foreground.png',

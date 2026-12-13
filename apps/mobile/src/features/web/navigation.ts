@@ -12,3 +12,8 @@ export const staysInApp = (url: string, appUrl: string) => /^(about|data|blob):/
 
 export const CHROME_USER_AGENT =
   "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
+
+export const MAX_LOAD_RETRIES = 3;
+export const LOAD_RETRY_DELAY_MS = 800;
+
+export const shouldRetryLoad = (retriesDone: number) => retriesDone < MAX_LOAD_RETRIES;
