@@ -23,8 +23,17 @@ export function Button({ label, onPress }: { label: string; onPress: () => void 
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#F8FAFA" },
-  body: { flex: 1, padding: 24, gap: 14, justifyContent: "center", maxWidth: 560, width: "100%", alignSelf: "center" },
-  title: { fontSize: 26, fontWeight: "700", marginBottom: 8, color: "#0F172A" },
+  body: {
+    flex: 1,
+    padding: 24,
+    gap: 14,
+    justifyContent: "center",
+    maxWidth: 560,
+    width: "100%",
+    alignSelf: "center",
+    alignItems: "stretch",
+  },
+  title: { fontSize: 26, fontWeight: "700", marginBottom: 8, color: "#0F172A", textAlign: "left" },
   button: { backgroundColor: "#0F766E", borderRadius: 10, padding: 14, alignItems: "center", minHeight: 48, justifyContent: "center" },
   buttonText: { color: "#fff", fontSize: 16, fontWeight: "600" },
 });

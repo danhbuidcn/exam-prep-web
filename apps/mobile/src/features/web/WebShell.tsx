@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, View } from "react-native";
+import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
@@ -39,6 +39,7 @@ export function WebShell() {
   if (failed)
     return (
       <Screen title={t("offline.title")}>
+        <Text style={styles.message}>{t("offline.body")}</Text>
         <Button label={t("offline.retry")} onPress={retry} />
       </Screen>
     );
@@ -86,5 +87,6 @@ export function WebShell() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F8FAFA" },
   web: { flex: 1, backgroundColor: "transparent" },
+  message: { fontSize: 16, lineHeight: 24, color: "#475569" },
   spinner: { position: "absolute", top: "50%", left: 0, right: 0 },
 });
