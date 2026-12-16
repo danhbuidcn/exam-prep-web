@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 import { ExternalLink, X } from "lucide-react";
 import { Button } from "@/shared/ui";
 import { t } from "@exam-prep/i18n";
-import { TutorChat, type TutorChatProps } from "./tutor-chat";
+import dynamic from "next/dynamic";
+import type { TutorChatProps } from "./tutor-chat";
+
+const TutorChat = dynamic(() => import("./tutor-chat").then((m) => m.TutorChat), { ssr: false });
 
 const OPEN_KEY = "s6.tutor.panel";
 const PanelContext = createContext<{ open: boolean; setOpen: (open: boolean) => void }>({ open: false, setOpen: () => {} });
