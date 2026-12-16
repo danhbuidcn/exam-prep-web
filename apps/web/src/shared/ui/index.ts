@@ -65,3 +65,4 @@ export { UnreadBadge } from "./unread-badge";
 export { stepNavReducer, useStepNav, type StepNavState } from "./use-step-nav";
 export { useEnterKey } from "./use-enter-key";
 export { RegisterServiceWorker } from "./register-service-worker";
+export { LocaleGate } from "./locale-gate";

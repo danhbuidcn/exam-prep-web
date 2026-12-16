@@ -1,24 +1,17 @@
 import { en } from "./en";
 import { validationEn } from "./en/validation";
-import { flattenMessages } from "./merge";
-import type { MessagePath, Messages } from "./messages";
+import { registerMessages, type Locale } from "./core";
+import type { Messages } from "./messages";
 import { vi } from "./vi";
 import { validationVi } from "./vi/validation";
 
-export type Locale = "vi" | "en";
-
-export const toLocale = (value: string): Locale => (value === "en" ? "en" : "vi");
-
 const englishMessages: Messages<typeof vi> = en;
-const flatMessages = { vi: flattenMessages(vi), en: flattenMessages(englishMessages) };
+registerMessages("vi", vi);
+registerMessages("en", englishMessages);
 
-export type MessageKey = MessagePath<typeof vi>;
-export const isMessageKey = (value: string): value is MessageKey => value in flatMessages.vi;
+export const loadLocale: (locale: Locale) => Promise<void> | null = () => null;
 
-export function t(locale: Locale, key: MessageKey | string): string {
-  return flatMessages[locale][key] ?? key;
-}
-
+export { t, toLocale, isMessageKey, type Locale, type MessageKey } from "./core";
 export const validationMessages = { vi: validationVi, en: validationEn };
 export type ValidationCode = keyof typeof validationVi;
 export type { Messages };

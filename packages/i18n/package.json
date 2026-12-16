@@ -2,7 +2,10 @@
   "name": "@exam-prep/i18n",
   "version": "0.1.0",
   "private": true,
-  "sideEffects": false,
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/client.ts"
+  ],
   "main": "src/index.ts",
   "types": "src/index.ts",
   "scripts": {

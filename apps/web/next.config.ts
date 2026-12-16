@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
   // S4 Speaking answers are uploaded through a server action (2 min of opus ≈ 0.5 MB; Vercel caps bodies at 4.5 MB).
   // Pages already fetched (visited, or prefetched on hover by NavLink) open from the client cache for 30 s.
   // Every write that changes what a page shows must clear it: a server action calls revalidatePath, or the client calls router.refresh.
+  // Client bundles get the browser build of @exam-prep/i18n: vi text only, en loads as its own chunk (LocaleGate).
+  webpack(config, { isServer }) {
+    if (!isServer) config.resolve.alias["@exam-prep/i18n$"] = join(__dirname, "../../packages/i18n/src/client.ts");
+    return config;
+  },
   experimental: {
     optimizePackageImports: SLICE_PUBLIC_APIS,
     serverActions: { bodySizeLimit: "4mb" },
