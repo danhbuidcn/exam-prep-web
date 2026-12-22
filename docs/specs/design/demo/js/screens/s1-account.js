@@ -578,7 +578,7 @@
   }
   function settingsPage(q) {
     var tab = ['learn', 'ai', 'admin'].indexOf(q.tab) >= 0 ? q.tab : 'learn', ph = phone();
-    var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['admin', 'Quản trị']].map(function (t) {
+    var tabs = '<div class="seg s1-tabs" role="tablist">' + [['learn', 'Học tập'], ['ai', 'AI'], ['keys', 'API key'], ['admin', 'Quản trị']].map(function (t) {
       return '<a class="segb' + (tab === t[0] ? ' on' : '') + '" role="tab" aria-selected="' + (tab === t[0]) + '" href="#/settings?tab=' + t[0] + '">' + T(t[1]) + '</a>';
     }).join('') + '</div>';
     var body;

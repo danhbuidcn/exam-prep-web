@@ -16,13 +16,14 @@ window.DATA = {
   NAV: [
     ['', [
       ['today', 'Hôm nay', 'calendar'],
+      ['topics', 'Hằng ngày', 'headphones', null, []],
       ['plan', 'Lộ trình', 'Lộ trình', null, ['reading', 'listening', 'diagnostic', 'take']],
       ['practice', 'Luyện tập', 'Chính tả', null, ['vocab', 'grammar', 'lessons', 'mock-tests', 'impromptu', 'writing', 'speaking', 'exam', 'dictation', 'shadowing', 'pronunciation', 'feedback', 'mistakes', 'error-log', 'samples', 'tools']],
       ['me', 'Tôi', 'user', null, ['dashboard', 'stats', 'account', 'settings', 'guide']]
     ]]
   ],
   // 4 tab của thanh dưới (điện thoại, tablet) và của menu bên (máy tính). Không còn "Thêm".
-  TABS: [['today', 'Hôm nay'], ['plan', 'Lộ trình'], ['practice', 'Luyện tập'], ['me', 'Tôi']],
+  TABS: [['today', 'Hôm nay'], ['topics', 'Hằng ngày'], ['plan', 'Lộ trình'], ['practice', 'Luyện tập'], ['me', 'Tôi']],
 
   // Người dùng mẫu (đã đăng nhập). Màn đăng nhập/đăng ký của S1 tự quản phần của nó.
   USER: { name: 'An', email: 'an@example.com', password: 'matkhau123', xp: 860, streak: 6, goal: 'Band 7.0', band: '6.0' },
@@ -36,6 +37,6 @@ window.DATA = {
     'Chính tả': 'Dictation', 'Phát âm': 'Pronunciation', 'Công cụ': 'Tools', 'Bài mẫu': 'Samples',
     'Sắp có': 'Coming soon', 'Tính năng này đang được xây dựng.': 'This feature is being built.',
     'Cài đặt': 'Settings', 'Tài khoản': 'Account', 'Đăng xuất': 'Sign out', 'Cấp': 'Level', 'Thêm': 'More', 'Tất cả mục': 'All items',
-    'Quay lại': 'Back', 'Đóng': 'Close', 'Huỷ': 'Cancel', 'Xong': 'Done', 'Lưu': 'Save', 'Thử lại': 'Retry'
+    'Hằng ngày': 'Daily', 'API key': 'API keys', 'Quay lại': 'Back', 'Đóng': 'Close', 'Huỷ': 'Cancel', 'Xong': 'Done', 'Lưu': 'Save', 'Thử lại': 'Retry'
   }
 };
