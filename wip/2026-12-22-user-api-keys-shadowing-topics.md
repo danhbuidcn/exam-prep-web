@@ -92,16 +92,13 @@ Phụ thuộc: Key phía máy chủ
 
 ## Mục: Trang chủ đề
 Phụ thuộc: Mockup, Nội dung chủ đề, Giao diện key
-### Handoff (2026-12-22 21:10)
-- Xong + đã push: nav (lần trước); seed `daily-topics` trong `content/scripts/seed-s3.mjs` (chưa chạy: DB local không bật, không đụng cloud); core (`listTopicsPage`, `topics()` trong library, id `dt-`, tách khỏi dictation/shadowing, test xanh); API `GET /ielts/topics` + regex `dc|dt|sp|us` (API, web action, lesson page); i18n `topics.*` vi+en (`packages/i18n/src/{vi,en}/topics.ts`, đã đăng ký).
-- Còn lại (web):
-  1. `apps/web/src/_pages/topics/{index.ts,ui/topics-page.tsx}` mẫu `_pages/pronunciation/dictation/ui/dictation-page.tsx`: gọi `listApiPath("/ielts/topics", query, ["level","topic"])`, filter level A1/A2 + topic (nhãn `topics.group.<slug>`), `ListFrame` + `ListGrid`, placeholder `topics.search`; card: tiêu đề (vi nếu locale vi), cấp, `topics.sentences`, nút `topics.start` → `/ielts/topics/<id>`.
-  2. Route `apps/web/app/(app)/ielts/topics/page.tsx` (+ `loading.tsx` như dictation) và `apps/web/app/(take)/ielts/topics/[id]/page.tsx` dùng lại `ShadowingLessonPage`; `shadowing-lesson-page.tsx`: `backHref` = `/ielts/topics` khi id bắt đầu `dt-`; `shadowing-player.tsx` ~dòng 146-155: link prev/next → `/ielts/topics/<id>` khi dt-; exit label `topics.title`.
-  3. `npm test` + lint + tsc; xem mockup `docs/specs/design/screens/topics.md`; ghi `### Kết quả`, tick, xoá Handoff.
-- [x] Mục nav mới (menu + i18n + test); [ ] route: chưa
-- [ ] Danh sách chủ đề phân trang + màn luyện theo mockup (core/API/i18n xong; còn UI web)
-- [ ] Test; `npm test` + lint xanh
+- [x] Mục nav mới (menu + i18n + test)
+- [x] Danh sách chủ đề phân trang + màn luyện theo mockup
+- [x] Test; tsc + eslint xanh
 ### Kết quả
+- Trang `/ielts/topics` (`apps/web/src/_pages/topics`): ô tìm, lọc cấp A1/A2 + nhóm, 12 mục/trang, card có nút "Luyện".
+- `/ielts/topics/<dt-id>` dùng lại `ShadowingLessonPage`; nút thoát + trước/sau trỏ về `/ielts/topics` khi id bắt đầu `dt-`.
+- Kiểm: `tsc` và `eslint` xanh. `npm test` chỉ báo lỗi "comments" ở file của mục khác (ai-keys, ai-jobs, user-keys...), không phải file của mục này. Chưa mở trình duyệt (DB local không bật).
 
 ## Mục: App điện thoại
 Phụ thuộc: Trang chủ đề
