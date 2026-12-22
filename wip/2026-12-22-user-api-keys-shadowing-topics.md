@@ -24,6 +24,10 @@ Giả định của đội (owner đã xem, không phản đối):
 - 50 chủ đề trở lên, câu trình độ A1–A2, chia trang. Dùng lại màn luyện shadowing đang có. Không đụng lộ trình.
 - Âm thanh: mp3 tạo sẵn như phần Phát âm.
 
+App điện thoại (owner 2026-12-22, sau khi ok: "sửa cả bản web và app nhé"):
+- `apps/mobile` là vỏ WebView mở web PROD (decisions 2026-12-13). Màn mới của web tự có trong app sau khi deploy web. Không viết màn native.
+- `AndroidManifest.xml` chưa có `RECORD_AUDIO`, nên ghi âm trong app có thể không chạy. Cần kiểm và sửa; xem `app.config.ts`, `src/features/web/WebShell.tsx`.
+
 Ràng buộc:
 - Repo GitHub công khai: không commit key, `.env*`.
 - KHÔNG deploy, KHÔNG `db push` hay chạy migration/seed lên DB cloud. Kiểm trước khi chạy: DB đang trỏ tới phải là local. Migration chỉ thêm, không xoá/đổi cột cũ. Bước release trong `CLAUDE.md` không thuộc đợt này.
@@ -72,9 +76,16 @@ Phụ thuộc: Mockup, Nội dung chủ đề, Giao diện key
 - [ ] Test; `npm test` + lint xanh
 ### Kết quả
 
+## Mục: App điện thoại
+Phụ thuộc: Trang chủ đề
+- [ ] Xin quyền micro trong app (Android), để ghi âm shadowing/nói chạy trong WebView
+- [ ] Kiểm phát mp3, ghi âm, menu 5 mục, màn API key trong WebView (giả lập nếu chạy được; không chạy được thì ghi rõ là chưa thử)
+- [ ] `npm test` + typecheck của `apps/mobile`; dựng APK thử trên máy, KHÔNG phát hành
+### Kết quả
+
 ## Mục: Soát bảo mật
 Vai: tech-lead
-Phụ thuộc: Trang chủ đề
+Phụ thuộc: App điện thoại
 - [ ] Soát: key lộ ra trình duyệt/log, người này đọc key người khác, gọi vào mạng nội bộ, secret bị commit
 - [ ] Sửa lỗi nặng và vừa; ghi phần còn lại
 ### Kết quả
