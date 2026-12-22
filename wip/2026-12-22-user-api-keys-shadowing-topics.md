@@ -102,10 +102,15 @@ Phụ thuộc: Mockup, Nội dung chủ đề, Giao diện key
 
 ## Mục: App điện thoại
 Phụ thuộc: Trang chủ đề
-- [ ] Xin quyền micro trong app (Android), để ghi âm shadowing/nói chạy trong WebView
-- [ ] Kiểm phát mp3, ghi âm, menu 5 mục, màn API key trong WebView (giả lập nếu chạy được; không chạy được thì ghi rõ là chưa thử)
-- [ ] `npm test` + typecheck của `apps/mobile`; dựng APK thử trên máy, KHÔNG phát hành
+- [x] Xin quyền micro trong app (Android), để ghi âm shadowing/nói chạy trong WebView
+- [x] Kiểm phát mp3, ghi âm, menu 5 mục, màn API key trong WebView (giả lập nếu chạy được; không chạy được thì ghi rõ là chưa thử)
+- [x] `npm test` + typecheck của `apps/mobile`; dựng APK thử trên máy, KHÔNG phát hành
 ### Kết quả
+- Sửa `apps/mobile/app.config.ts`: thêm `android.permissions: ['android.permission.RECORD_AUDIO']` (commit 87e7b96b). `android/` tự sinh từ file này, không commit.
+- `WebShell.tsx` đã có `mediaCapturePermissionGrantType="grant"` và `mediaPlaybackRequiresUserAction={false}`: không cần sửa. Có quyền trong manifest là đủ để WebView xin micro.
+- Kiểm: `npm test` 17/17 xanh, `tsc` xanh. `expo prebuild` → manifest có RECORD_AUDIO. APK thử `apps/mobile/android/app/build/outputs/apk/release/app-release.apk` (86 MB): `aapt2 dump permissions` có RECORD_AUDIO. Không phát hành.
+- CHƯA thử trong WebView: phát mp3, ghi âm thật, menu 5 mục, màn API key. Lý do: web PROD chưa deploy bản mới (mục Release mới deploy), nên app chưa thấy màn mới; không bật giả lập. Cần thử sau Release.
+- Quyết định tự chọn: không bump version (việc của Release). Đã dọn: tắt gradle, không còn tiến trình nền.
 
 ## Mục: Soát bảo mật
 Vai: tech-lead
