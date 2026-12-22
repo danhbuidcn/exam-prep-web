@@ -27,6 +27,7 @@ import { samplesEn } from "./samples";
 import { sentenceWritingEn } from "./sentence-writing";
 import { aiKeysEn } from "./ai-keys";
 import { settingsEn } from "./settings";
+import { topicsEn } from "./topics";
 import { shadowingEn } from "./shadowing";
 import { speakingTestEn } from "./speaking-test";
 import { stageExamEn } from "./stage-exam";
@@ -74,6 +75,7 @@ export const en = mergeMessages(
   sentenceWritingEn,
   aiKeysEn,
   settingsEn,
+  topicsEn,
   shadowingEn,
   speakingTestEn,
   stageExamEn,

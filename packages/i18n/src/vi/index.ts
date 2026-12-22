@@ -27,6 +27,7 @@ import { samplesVi } from "./samples";
 import { sentenceWritingVi } from "./sentence-writing";
 import { aiKeysVi } from "./ai-keys";
 import { settingsVi } from "./settings";
+import { topicsVi } from "./topics";
 import { shadowingVi } from "./shadowing";
 import { speakingTestVi } from "./speaking-test";
 import { stageExamVi } from "./stage-exam";
@@ -74,6 +75,7 @@ export const vi = mergeMessages(
   sentenceWritingVi,
   aiKeysVi,
   settingsVi,
+  topicsVi,
   shadowingVi,
   speakingTestVi,
   stageExamVi,
