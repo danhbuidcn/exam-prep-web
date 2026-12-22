@@ -82,7 +82,6 @@ export const lessonSummary = ({ lines: _lines, ...rest }: ShadowLessonDetail): S
 
 export function withNeighbours(all: ShadowLessonDetail[], at: number): ShadowLessonWithNeighbours {
   const lesson = all[at];
-  // Daily topics (dt-) and dictation stories (dc-) share kind "story" but are separate lists.
   const sameKind = all.filter((other) => other.kind === lesson.kind && other.id.slice(0, 3) === lesson.id.slice(0, 3));
   const position = sameKind.indexOf(lesson);
   return { ...lesson, prev: sameKind[position - 1]?.id ?? null, next: sameKind[position + 1]?.id ?? null };

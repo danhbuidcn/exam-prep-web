@@ -1,6 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
-// AES-256-GCM. Stored form: base64(iv).base64(tag).base64(ciphertext). The secret comes from AI_KEYS_SECRET.
 function secret(): Buffer {
   const raw = process.env.AI_KEYS_SECRET;
   if (!raw || raw.length < 16) throw new Error("Missing AI_KEYS_SECRET");

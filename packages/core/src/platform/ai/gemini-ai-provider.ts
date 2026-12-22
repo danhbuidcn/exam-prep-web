@@ -15,7 +15,10 @@ export class GeminiProvider implements AiProvider {
   name = "gemini";
   private ai: GoogleGenAI;
 
-  constructor(apiKey: string, private model: string) {
+  constructor(
+    apiKey: string,
+    private model: string,
+  ) {
     this.ai = new GoogleGenAI({ apiKey });
   }
 

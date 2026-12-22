@@ -12,14 +12,28 @@ export const KEY_PROVIDERS = ["gemini", "openai", "claude", "other"] as const;
 export type KeyProvider = (typeof KEY_PROVIDERS)[number];
 export const MAX_KEYS = 5;
 
-// What the browser may see: never the key itself.
 export type KeyView = { id: string; provider: KeyProvider; model: string; baseUrl: string | null; last4: string; active: boolean };
 export type NewKey = { provider: KeyProvider; model: string; baseUrl?: string | null; key: string };
 
-type Row = { id: string; provider: string; model: string; base_url: string | null; key_last4: string; active: boolean; key_cipher?: string };
+type Row = {
+  id: string;
+  provider: string;
+  model: string;
+  base_url: string | null;
+  key_last4: string;
+  active: boolean;
+  key_cipher?: string;
+};
 const VIEW_COLS = "id, provider, model, base_url, key_last4, active";
 
-const toView = (r: Row): KeyView => ({ id: r.id, provider: r.provider as KeyProvider, model: r.model, baseUrl: r.base_url, last4: r.key_last4, active: r.active });
+const toView = (r: Row): KeyView => ({
+  id: r.id,
+  provider: r.provider as KeyProvider,
+  model: r.model,
+  baseUrl: r.base_url,
+  last4: r.key_last4,
+  active: r.active,
+});
 
 export function buildProvider(p: { provider: KeyProvider; model: string; baseUrl: string | null; key: string }): AiProvider {
   if (p.provider === "gemini") return new GeminiProvider(p.key, p.model);
@@ -68,11 +82,12 @@ export async function deleteKey(userId: string, id: string): Promise<void> {
 }
 
 export async function updateKeyModel(userId: string, id: string, model: string): Promise<void> {
-  const rows = check<{ id: string }[]>(await db().from("ai_keys").update({ model: model.trim() }).eq("user_id", userId).eq("id", id).select("id"));
+  const rows = check<{ id: string }[]>(
+    await db().from("ai_keys").update({ model: model.trim() }).eq("user_id", userId).eq("id", id).select("id"),
+  );
   if (rows.length === 0) throw new AppError("ai_key_not_found");
 }
 
-// Two steps (clear, then set): the unique index allows only one active key per user.
 export async function activateKey(userId: string, id: string): Promise<void> {
   const own = check<{ id: string }[]>(await db().from("ai_keys").select("id").eq("user_id", userId).eq("id", id));
   if (own.length === 0) throw new AppError("ai_key_not_found");
@@ -81,14 +96,15 @@ export async function activateKey(userId: string, id: string): Promise<void> {
 }
 
 async function activeRow(userId: string): Promise<Row | null> {
-  return check<Row | null>(await db().from("ai_keys").select(`${VIEW_COLS}, key_cipher`).eq("user_id", userId).eq("active", true).maybeSingle());
+  return check<Row | null>(
+    await db().from("ai_keys").select(`${VIEW_COLS}, key_cipher`).eq("user_id", userId).eq("active", true).maybeSingle(),
+  );
 }
 
 function fakeAllowed(): boolean {
   return process.env.AI_PROVIDER === "fake" && (process.env.NODE_ENV !== "production" || process.env.ALLOW_FAKE_AI === "1");
 }
 
-// The provider for this user's active key; null when they have none. No fallback to a server key.
 export async function getUserProvider(userId: string): Promise<AiProvider | null> {
   if (fakeAllowed()) return new DemoProvider();
   const row = await activeRow(userId);

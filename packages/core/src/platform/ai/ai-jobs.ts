@@ -70,7 +70,6 @@ export async function runPending(
   const jobs = await store.claimPending(now, opts.max ?? 5);
   let ran = 0;
   let skipped: "quota" | null = null;
-  // One provider lookup per user per run; null = that user has no key.
   const providers = new Map<string, AiProvider | null>();
   const providerFor = async (userId: string): Promise<AiProvider | null> => {
     if (opts.provider !== undefined) return opts.provider;
@@ -83,7 +82,6 @@ export async function runPending(
     try {
       const provider = await providerFor(job.user_id);
       if (!provider) {
-        // No key: leave the job pending, do not count quota.
         noKey++;
         await store.updateJob(job.id, { status: "pending", next_run_at: new Date(now.getTime() + 10 * 60_000).toISOString() });
         continue;

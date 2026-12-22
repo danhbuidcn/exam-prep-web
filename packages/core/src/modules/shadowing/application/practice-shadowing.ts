@@ -52,12 +52,19 @@ async function allLessons(ports: ShadowingPorts): Promise<ShadowLessonDetail[]> 
   ];
 }
 
-/** The shadowing library: daily topics live on their own page, not here. */
 export async function listShadowing(ports: ShadowingPorts): Promise<ShadowLesson[]> {
   return (await allLessons(ports)).filter((lesson) => !lesson.id.startsWith(TOPIC_PREFIX)).map(lessonSummary);
 }
 
-export type TopicRow = { id: string; title: string; titleVi: string | null; cefr: string; topic: string | null; sentences: number; seconds: number };
+export type TopicRow = {
+  id: string;
+  title: string;
+  titleVi: string | null;
+  cefr: string;
+  topic: string | null;
+  sentences: number;
+  seconds: number;
+};
 
 export const TOPIC_LIST: ListSpec<TopicRow> = {
   mode: "page",
@@ -68,7 +75,15 @@ export const TOPIC_LIST: ListSpec<TopicRow> = {
 
 const topicRow = (item: StoryItem): TopicRow => {
   const lesson = lessonFromStory(item, TOPIC_PREFIX);
-  return { id: lesson.id, title: item.title, titleVi: item.titleVi, cefr: lesson.cefr, topic: item.topic, sentences: lesson.sentences, seconds: lesson.seconds };
+  return {
+    id: lesson.id,
+    title: item.title,
+    titleVi: item.titleVi,
+    cefr: lesson.cefr,
+    topic: item.topic,
+    sentences: lesson.sentences,
+    seconds: lesson.seconds,
+  };
 };
 
 export async function listTopicsPage(ports: ShadowingPorts, raw: Record<string, string | undefined>) {

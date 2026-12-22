@@ -110,12 +110,23 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
           {draft.provider === "other" && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               {tr("aiKeys.url")}
-              <Input className={field} inputMode="url" placeholder="https://api.example.com/v1" value={draft.baseUrl} onChange={(e) => setDraft({ ...draft, baseUrl: e.target.value })} />
+              <Input
+                className={field}
+                inputMode="url"
+                placeholder="https://api.example.com/v1"
+                value={draft.baseUrl}
+                onChange={(e) => setDraft({ ...draft, baseUrl: e.target.value })}
+              />
             </label>
           )}
           <label className="flex flex-col gap-1 text-sm font-medium">
             {tr("aiKeys.model")}
-            <Input className={field} list="ai-key-models" value={draft.model} onChange={(e) => setDraft({ ...draft, model: e.target.value })} />
+            <Input
+              className={field}
+              list="ai-key-models"
+              value={draft.model}
+              onChange={(e) => setDraft({ ...draft, model: e.target.value })}
+            />
             <datalist id="ai-key-models">
               {MODELS[draft.provider].map((m) => (
                 <option key={m} value={m} />
@@ -124,7 +135,13 @@ export function AiKeysManager({ keys, locale }: { keys: KeyView[]; locale: Local
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium">
             {tr("aiKeys.key")}
-            <Input className={field} type="password" autoComplete="off" value={draft.key} onChange={(e) => setDraft({ ...draft, key: e.target.value })} />
+            <Input
+              className={field}
+              type="password"
+              autoComplete="off"
+              value={draft.key}
+              onChange={(e) => setDraft({ ...draft, key: e.target.value })}
+            />
           </label>
           {error && (
             <p role="alert" className="text-sm text-destructive">

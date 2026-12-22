@@ -24,13 +24,17 @@ const storyFromRow = (row: StoryRow): StoryItem => ({
   sentences: row.sentences.map((sentence) => ({ text: sentence.text, vi: sentence.vi, audioUrl: publicAudioUrl(sentence.audio_path) })),
 });
 
-/** `dictation_items.source` of the daily-topic rows (seeded by content/scripts/seed-s3.mjs). */
 export const DAILY_TOPIC_SOURCE = "daily-topic";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const rows = async (filter: (query: any) => any) =>
   check<StoryRow[]>(
     await filter(
-      contentDb().from("dictation_items").select("id, title, title_vi, cefr, topic, sentences, sort_order").eq("program", "ielts").is("archived_at", null),
+      contentDb()
+        .from("dictation_items")
+        .select("id, title, title_vi, cefr, topic, sentences, sort_order")
+        .eq("program", "ielts")
+        .is("archived_at", null),
     ).order("sort_order"),
   );
 

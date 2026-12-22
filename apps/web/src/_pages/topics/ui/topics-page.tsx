@@ -17,7 +17,9 @@ export async function TopicsPage({ searchParams }: { searchParams: Promise<Searc
   ]);
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
-  const topicOptions = Object.keys(result.facets?.topic ?? {}).filter((v) => v !== "all").map((v) => ({ value: v, label: tr(`topics.group.${v}`) }));
+  const topicOptions = Object.keys(result.facets?.topic ?? {})
+    .filter((v) => v !== "all")
+    .map((v) => ({ value: v, label: tr(`topics.group.${v}`) }));
   const filters: ListFilterDef[] = [
     { key: "level", label: tr("list.f.level"), options: levelOptions(["A1", "A2"]) },
     { key: "topic", label: tr("list.f.topic"), options: topicOptions },
@@ -46,7 +48,9 @@ export async function TopicsPage({ searchParams }: { searchParams: Promise<Searc
                 <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary-text">{it.cefr}</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                {[fill(tr("topics.sentences"), { n: it.sentences }), it.topic ? tr(`topics.group.${it.topic}`) : null].filter(Boolean).join(" · ")}
+                {[fill(tr("topics.sentences"), { n: it.sentences }), it.topic ? tr(`topics.group.${it.topic}`) : null]
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
               <Button nativeButton={false} render={<Link href={`/ielts/topics/${it.id}`} />}>
                 {tr("topics.start")}

@@ -23,7 +23,13 @@ describe("menuFor", () => {
   it("has 5 tabs for ielts (Today, Daily, Road, Practice, Me) and 4 for toeic", () => {
     expect(menuFor("ielts").map((i) => i.key)).toEqual(["today", "topics", "plan", "practice", "me"]);
     expect(menuFor("toeic").map((i) => i.key)).toEqual(["today", "plan", "practice", "me"]);
-    expect(menuFor("ielts").map((i) => i.href)).toEqual(["/ielts/plan/today", "/ielts/topics", "/ielts/plan", "/ielts/practice", "/ielts/me"]);
+    expect(menuFor("ielts").map((i) => i.href)).toEqual([
+      "/ielts/plan/today",
+      "/ielts/topics",
+      "/ielts/plan",
+      "/ielts/practice",
+      "/ielts/me",
+    ]);
   });
   it("lights exactly one tab on every page of a program, except pages outside the app tabs", () => {
     for (const p of ["ielts", "toeic"] as const) {

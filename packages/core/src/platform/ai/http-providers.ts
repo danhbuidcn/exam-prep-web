@@ -6,7 +6,10 @@ type Msg = { role: "user" | "model"; text: string };
 const JSON_RULE = "\nReply with one valid JSON object only. No markdown.";
 
 export function extractJson(text: string): unknown {
-  const t = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "");
+  const t = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/```$/, "");
   const a = t.indexOf("{");
   const b = t.lastIndexOf("}");
   return JSON.parse(a >= 0 && b > a ? t.slice(a, b + 1) : t);
@@ -20,18 +23,23 @@ function parseAs<T>(text: string, schema: z.ZodType<T>): T {
   }
 }
 
-// Never put the response body or the key in the error: only the status.
 async function post(url: string, headers: Record<string, string>, body: unknown, checkHost: boolean): Promise<Response> {
   if (checkHost) await assertPublicHttps(url).catch(() => Promise.reject(new AiError("config", "bad_base_url")));
   let res: Response;
   try {
-    res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), redirect: "error" });
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify(body),
+      redirect: "error",
+    });
   } catch (e) {
     throw new AiError("network", e instanceof Error ? e.name : "network");
   }
   if (res.ok) return res;
   if (res.status === 429) throw new AiError("quota", "HTTP 429");
-  if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404) throw new AiError("config", `HTTP ${res.status}`);
+  if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404)
+    throw new AiError("config", `HTTP ${res.status}`);
   throw new AiError("network", `HTTP ${res.status}`);
 }
 
@@ -55,7 +63,6 @@ async function* sse(res: Response): AsyncIterable<string> {
 
 export class OpenAiProvider implements AiProvider {
   name = "openai";
-  // `base` is the API root (e.g. https://api.openai.com/v1). It is checked on every call when the user typed it.
   constructor(
     private key: string,
     private model: string,
@@ -69,7 +76,10 @@ export class OpenAiProvider implements AiProvider {
 
   async generateJson<T>(req: { system: string; prompt: string; schema: z.ZodType<T> }): Promise<T> {
     const res = await this.call({
-      messages: [{ role: "system", content: req.system + JSON_RULE }, { role: "user", content: req.prompt }],
+      messages: [
+        { role: "system", content: req.system + JSON_RULE },
+        { role: "user", content: req.prompt },
+      ],
       ...(this.custom ? {} : { response_format: { type: "json_object" } }),
     });
     const data = (await res.json().catch(() => null)) as { choices?: { message?: { content?: string } }[] } | null;
@@ -79,7 +89,10 @@ export class OpenAiProvider implements AiProvider {
   async *chat(req: { system: string; messages: Msg[] }): AsyncIterable<string> {
     const res = await this.call({
       stream: true,
-      messages: [{ role: "system", content: req.system }, ...req.messages.map((m) => ({ role: m.role === "model" ? "assistant" : "user", content: m.text }))],
+      messages: [
+        { role: "system", content: req.system },
+        ...req.messages.map((m) => ({ role: m.role === "model" ? "assistant" : "user", content: m.text })),
+      ],
     });
     for await (const data of sse(res)) {
       if (data === "[DONE]") return;

@@ -25,7 +25,12 @@ export async function rewriteCards(ports: FeedbackPorts, feedbackId: string) {
     count: r.count,
     alternatives: r.alternatives,
   }));
-  return { skill: fb.skill, cards: [...own, ...carried, ...vocab], canCheck: await aiReady(ports), aiAvailable: await ports.jobs.aiAvailable(ports.userId) };
+  return {
+    skill: fb.skill,
+    cards: [...own, ...carried, ...vocab],
+    canCheck: await aiReady(ports),
+    aiAvailable: await ports.jobs.aiAvailable(ports.userId),
+  };
 }
 
 export async function findCard(ports: FeedbackPorts, feedbackId: string, key: string) {

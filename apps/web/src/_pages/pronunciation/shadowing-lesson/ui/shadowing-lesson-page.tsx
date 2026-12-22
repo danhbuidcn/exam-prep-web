@@ -20,5 +20,11 @@ export async function ShadowingLessonPage({
   const back = new URLSearchParams(
     Object.entries({ kind: query.kind, level: query.level }).filter(([, v]) => v && /^[a-zA-Z0-9_]{1,20}$/.test(v)) as [string, string][],
   ).toString();
-  return <ShadowingPlayer lesson={lesson} locale={toLocale(profile.locale)} backHref={id.startsWith("dt-") ? "/ielts/topics" : `/ielts/shadowing${back ? `?${back}` : ""}`} />;
+  return (
+    <ShadowingPlayer
+      lesson={lesson}
+      locale={toLocale(profile.locale)}
+      backHref={id.startsWith("dt-") ? "/ielts/topics" : `/ielts/shadowing${back ? `?${back}` : ""}`}
+    />
+  );
 }

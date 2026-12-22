@@ -17,12 +17,20 @@ beforeEach(() => {
   setStore(store);
   process.env.AI_DAILY_LIMIT = "80";
   for (const k of Object.keys(keys)) delete keys[k];
-  registerHandler<{ text: string }, { n: number }>({ kind: "k", schema: z.object({ n: z.number() }), build: (i) => ({ model: "grade", system: "s", prompt: i.text }) });
+  registerHandler<{ text: string }, { n: number }>({
+    kind: "k",
+    schema: z.object({ n: z.number() }),
+    build: (i) => ({ model: "grade", system: "s", prompt: i.text }),
+  });
 });
 
 describe("per-user keys", () => {
   it("askNow without a key → unavailable (no server fallback)", async () => {
-    const handler = { kind: "k", schema: z.object({ n: z.number() }), build: () => ({ model: "light" as const, system: "s", prompt: "p" }) };
+    const handler = {
+      kind: "k",
+      schema: z.object({ n: z.number() }),
+      build: () => ({ model: "light" as const, system: "s", prompt: "p" }),
+    };
     expect(await askNow(handler, {}, "nokey")).toEqual({ status: "unavailable" });
     expect(await aiAvailable("nokey")).toBe(false);
   });

@@ -14,7 +14,14 @@ vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
 import { AiKeysManager } from "./ai-keys-manager";
 import type { KeyView } from "../model/key-models";
 
-const key = (n: number): KeyView => ({ id: `k${n}`, provider: "gemini", model: "gemini-2.5-flash", baseUrl: null, last4: `00${n}${n}`, active: n === 1 });
+const key = (n: number): KeyView => ({
+  id: `k${n}`,
+  provider: "gemini",
+  model: "gemini-2.5-flash",
+  baseUrl: null,
+  last4: `00${n}${n}`,
+  active: n === 1,
+});
 
 beforeEach(() => vi.resetAllMocks());
 

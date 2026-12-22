@@ -12,7 +12,6 @@ const newKey = z.object({
   key: z.string().trim().min(8).max(500),
 });
 
-// Keys are write-only: responses carry the last 4 characters, never the key.
 export function mountAiKeys(app: Hono<Env>) {
   app.get("/me/ai-keys", async (c) => c.json(await listKeys(c.get("user").userId)));
   app.post("/me/ai-keys", async (c) => c.json(await addKey(c.get("user").userId, newKey.parse(await readJson(c.req))), 201));
