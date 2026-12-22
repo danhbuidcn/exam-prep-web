@@ -163,7 +163,7 @@ Deploy: có
 Vai: devops
 Phụ thuộc cứng: Release chuẩn bị
 Deploy: có
-- [ ] `db push` migration; nạp chủ đề + mp3 lên PROD bằng script (chỉ thêm, không xoá dữ liệu cũ)
+- [x] `db push` migration; nạp chủ đề + mp3 lên PROD bằng script (chỉ thêm, không xoá dữ liệu cũ)
 - [ ] `scripts/release.sh 0.6.0 9` từ worktree sạch ở commit đã push (web → APK → tag + GitHub Release → `app_config`)
 - [ ] Kiểm PROD bằng tài khoản thử: đăng nhập, mục Hằng ngày chuyển trang + nghe được, thêm/xoá key giả, chưa key thì báo cần key. Xoá dữ liệu thử của mình
 - [ ] Web lỗi nặng → quay về bản deploy trước trên Vercel, ghi rõ; không xoá bảng, không khôi phục DB
