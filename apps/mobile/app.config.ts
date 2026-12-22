@@ -13,6 +13,8 @@ const config: ExpoConfig = {
   android: {
     package: 'com.danhbuidcn.examprep',
     versionCode: 8,
+    // WebView microphone (shadowing / speaking recorder) needs this in the manifest.
+    permissions: ['android.permission.RECORD_AUDIO'],
     adaptiveIcon: {
       backgroundColor: '#3730A3',
       foregroundImage: './assets/android-icon-foreground.png',
