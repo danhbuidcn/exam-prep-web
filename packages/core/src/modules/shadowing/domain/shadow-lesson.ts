@@ -30,6 +30,7 @@ export type SpeakingPart = 1 | 2 | 3;
 export type SpeakingPrompts = { id: string; name: string; parts: [SpeakingPart, string[]][] };
 
 export const STORY_PREFIX = "dc-";
+export const TOPIC_PREFIX = "dt-";
 export const USER_PREFIX = "us-";
 
 const PART_CEFR = { 1: "B1", 2: "B2", 3: "C1" } as const;
@@ -38,7 +39,7 @@ export const sentenceSeconds = (text: string) => Math.max(2, Math.round((dictati
 
 const totalSeconds = (lines: ShadowSentence[]) => Math.round(lines.reduce((sum, line) => sum + line.seconds, 0));
 
-export function lessonFromStory(item: StoryItem): ShadowLessonDetail {
+export function lessonFromStory(item: StoryItem, prefix: string = STORY_PREFIX): ShadowLessonDetail {
   const lines = item.sentences.map((sentence) => ({
     text: sentence.text,
     vi: sentence.vi || null,
@@ -46,7 +47,7 @@ export function lessonFromStory(item: StoryItem): ShadowLessonDetail {
     seconds: sentenceSeconds(sentence.text),
   }));
   return {
-    id: `${STORY_PREFIX}${item.id}`,
+    id: `${prefix}${item.id}`,
     kind: "story",
     title: item.title,
     category: item.titleVi ?? item.topic ?? "",
@@ -81,7 +82,8 @@ export const lessonSummary = ({ lines: _lines, ...rest }: ShadowLessonDetail): S
 
 export function withNeighbours(all: ShadowLessonDetail[], at: number): ShadowLessonWithNeighbours {
   const lesson = all[at];
-  const sameKind = all.filter((other) => other.kind === lesson.kind);
+  // Daily topics (dt-) and dictation stories (dc-) share kind "story" but are separate lists.
+  const sameKind = all.filter((other) => other.kind === lesson.kind && other.id.slice(0, 3) === lesson.id.slice(0, 3));
   const position = sameKind.indexOf(lesson);
   return { ...lesson, prev: sameKind[position - 1]?.id ?? null, next: sameKind[position + 1]?.id ?? null };
 }

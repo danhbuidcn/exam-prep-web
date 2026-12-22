@@ -1,6 +1,6 @@
 // Loads S3 content into the content tables: words, decks, grammar, dictation, collocations, phrasal verbs, ideas.
 // Ids are derived from stable names (uuid from sha1), so a rerun updates rows instead of adding new ones.
-// Usage: node content/scripts/seed-s3.mjs [--cloud] [--only words,decks,grammar,dictation,extras]
+// Usage: node content/scripts/seed-s3.mjs [--cloud] [--only words,decks,grammar,dictation,daily-topics,extras]
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -188,6 +188,36 @@ if (run("dictation")) {
   }
   await upsert("dictation_items", rows);
   console.log(`${cloud ? "cloud" : "local"} dictation audio: ${uploaded} uploaded, ${missing} missing (run scripts/gen-dictation-audio.sh)`);
+}
+
+// ---- Daily topics (shadowing page "Hằng ngày"): dictation_items rows with source "daily-topic" ----
+if (run("daily-topics")) {
+  const dir = path.join(seed, "daily-topics");
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : [];
+  const rows = [];
+  let uploaded = 0;
+  let missing = 0;
+  for (const [i, f] of files.entries()) {
+    const d = read(path.join(dir, f));
+    const slug = f.replace(/\.json$/, "");
+    const id = uid(`daily-topic:ielts:${slug}`);
+    const sentences = [];
+    for (const [n, s] of d.sentences.entries()) {
+      const name = dictationAudioName(n, s.text);
+      const local = path.join(seed, "daily-topics-audio", slug, name);
+      let audioPath = null;
+      if (existsSync(local)) {
+        audioPath = `daily-topics/${id}/${name}`;
+        const { error } = await db.storage.from("audio").upload(audioPath, readFileSync(local), { contentType: "audio/mpeg", upsert: true, cacheControl: "31536000" });
+        if (error) throw new Error(`audio ${audioPath}: ${error.message}`);
+        uploaded += 1;
+      } else missing += 1;
+      sentences.push({ text: s.text, blanks: [], variants: {}, vi: s.vi, audio_path: audioPath, start_ms: null, end_ms: null });
+    }
+    rows.push({ id, program: "ielts", title: d.title, title_vi: d.title_vi, cefr: d.cefr, topic: d.topic, sentences, sort_order: i, ...ORIGINAL, source: "daily-topic" });
+  }
+  await upsert("dictation_items", rows);
+  console.log(`${cloud ? "cloud" : "local"} daily-topics audio: ${uploaded} uploaded, ${missing} missing`);
 }
 
 // ---- Collocations, phrasal verbs, ideas ----

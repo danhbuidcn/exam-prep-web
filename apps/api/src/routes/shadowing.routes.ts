@@ -10,6 +10,7 @@ import {
   deleteUserAudio,
   getShadowing,
   listShadowing,
+  listTopicsPage,
   scoreShadowSentence,
   splitTranscript,
   startUserAudioUpload,
@@ -17,10 +18,11 @@ import {
 import type { Env } from "../middleware/auth";
 import { readJson } from "../http/request";
 
-const lessonId = z.string().regex(/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/);
+const lessonId = z.string().regex(/^(dc|dt|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 
 export function mountShadowing(app: Hono<Env>) {
   app.get("/ielts/shadowing", async (c) => c.json({ items: await listShadowing(c.get("user")) }));
+  app.get("/ielts/topics", async (c) => c.json(await listTopicsPage(c.get("user"), c.req.query())));
   app.get("/ielts/shadowing/:id", async (c) => c.json(await getShadowing(c.get("user"), lessonId.parse(c.req.param("id")))));
   app.post("/ielts/shadowing/upload", async (c) => {
     const input = z

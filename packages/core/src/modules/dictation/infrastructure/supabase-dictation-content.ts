@@ -9,7 +9,7 @@ const ITEM_COLUMNS = "id, version, title, title_vi, cefr, topic, audio_url, sent
 export const supabaseDictationContent = (): DictationContent => ({
   async items() {
     return check<DictationItem[]>(
-      await contentDb().from("dictation_items").select(ITEM_COLUMNS).eq("program", "ielts").is("archived_at", null).order("sort_order"),
+      await contentDb().from("dictation_items").select(ITEM_COLUMNS).eq("program", "ielts").is("archived_at", null).or("source.is.null,source.neq.daily-topic").order("sort_order"),
     );
   },
   async item(id) {
@@ -19,6 +19,7 @@ export const supabaseDictationContent = (): DictationContent => ({
         .select(ITEM_COLUMNS)
         .eq("id", id)
         .is("archived_at", null)
+        .or("source.is.null,source.neq.daily-topic")
         .order("version", { ascending: false })
         .limit(1),
     );

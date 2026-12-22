@@ -1,7 +1,8 @@
-import { AppError } from "@exam-prep/shared";
+import { AppError, listOf, type ListSpec } from "@exam-prep/shared";
 import { SHADOW_XP_MIN, scoreShadow, type ShadowScore } from "../domain/score";
 import {
   STORY_PREFIX,
+  TOPIC_PREFIX,
   lessonFromStory,
   lessonSummary,
   lessonsFromSpeaking,
@@ -9,6 +10,7 @@ import {
   type ShadowLesson,
   type ShadowLessonDetail,
   type ShadowLessonWithNeighbours,
+  type StoryItem,
 } from "../domain/shadow-lesson";
 import type {
   ShadowXpAwarder,
@@ -36,12 +38,42 @@ export async function ownLessons(ports: ShadowingPorts): Promise<ShadowLessonDet
 }
 
 async function allLessons(ports: ShadowingPorts): Promise<ShadowLessonDetail[]> {
-  const [stories, speaking, own] = await Promise.all([ports.library.stories(), ports.library.speakingPrompts(), ownLessons(ports)]);
-  return [...stories.map(lessonFromStory), ...speaking.flatMap(lessonsFromSpeaking), ...own];
+  const [stories, topics, speaking, own] = await Promise.all([
+    ports.library.stories(),
+    ports.library.topics(),
+    ports.library.speakingPrompts(),
+    ownLessons(ports),
+  ]);
+  return [
+    ...stories.map((story) => lessonFromStory(story)),
+    ...topics.map((topic) => lessonFromStory(topic, TOPIC_PREFIX)),
+    ...speaking.flatMap(lessonsFromSpeaking),
+    ...own,
+  ];
 }
 
+/** The shadowing library: daily topics live on their own page, not here. */
 export async function listShadowing(ports: ShadowingPorts): Promise<ShadowLesson[]> {
-  return (await allLessons(ports)).map(lessonSummary);
+  return (await allLessons(ports)).filter((lesson) => !lesson.id.startsWith(TOPIC_PREFIX)).map(lessonSummary);
+}
+
+export type TopicRow = { id: string; title: string; titleVi: string | null; cefr: string; topic: string | null; sentences: number; seconds: number };
+
+export const TOPIC_LIST: ListSpec<TopicRow> = {
+  mode: "page",
+  size: 12,
+  text: (item) => `${item.title} ${item.titleVi ?? ""} ${item.topic ?? ""}`,
+  filters: { level: (item) => item.cefr, topic: (item) => item.topic },
+};
+
+const topicRow = (item: StoryItem): TopicRow => {
+  const lesson = lessonFromStory(item, TOPIC_PREFIX);
+  return { id: lesson.id, title: item.title, titleVi: item.titleVi, cefr: lesson.cefr, topic: item.topic, sentences: lesson.sentences, seconds: lesson.seconds };
+};
+
+export async function listTopicsPage(ports: ShadowingPorts, raw: Record<string, string | undefined>) {
+  const rows = (await ports.library.topics()).map(topicRow);
+  return listOf(rows, raw, TOPIC_LIST);
 }
 
 export async function getShadowing(ports: ShadowingPorts, id: string): Promise<ShadowLessonWithNeighbours> {

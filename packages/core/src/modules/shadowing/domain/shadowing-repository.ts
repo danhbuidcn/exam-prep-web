@@ -3,6 +3,7 @@ import type { UserAudio } from "./user-audio";
 
 export type ShadowingLibrary = {
   stories(): Promise<StoryItem[]>;
+  topics(): Promise<StoryItem[]>;
   speakingPrompts(): Promise<SpeakingPrompts[]>;
 };
 

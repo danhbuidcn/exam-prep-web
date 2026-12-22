@@ -14,7 +14,7 @@ export async function ShadowingLessonPage({
   searchParams: Promise<{ kind?: string; level?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  if (!/^(dc|sp|us)-[0-9a-zA-Z-]{1,80}$/.test(id)) notFound();
+  if (!/^(dc|dt|sp|us)-[0-9a-zA-Z-]{1,80}$/.test(id)) notFound();
   const [lesson, profile] = await Promise.all([callApi<Lesson>("GET", `/ielts/shadowing/${id}`).catch(() => null), getProfile()]);
   if (!lesson) notFound();
   const back = new URLSearchParams(
