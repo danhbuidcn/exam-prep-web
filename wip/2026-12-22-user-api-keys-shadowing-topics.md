@@ -146,11 +146,18 @@ Phụ thuộc: Soát bảo mật
 Vai: devops
 Phụ thuộc cứng: Giao diện key, Trang chủ đề, App điện thoại, Soát bảo mật, Kiểm thử
 Deploy: có
-- [ ] Đọc `### Kết quả` của Soát bảo mật và Kiểm thử. Còn lỗi nặng/vừa hoặc tiêu chí không đạt → dừng, ghi lý do, KHÔNG release
-- [ ] Đọc `docs/release.md`; tăng `version` 0.6.0, `versionCode` 9 (`apps/mobile/app.config.ts`, `package.json`); commit `chore(release): v0.6.0`, push; `scripts/release.sh 0.6.0 9 --dry-run`
-- [ ] Sao lưu DB PROD vào `~/backups/exam-prep-web/`, kiểm file mở được; rồi `db push --dry-run`: chỉ được có migration của đợt này
-- [ ] Tạo khoá mã hoá ngẫu nhiên cho API key người dùng, đặt vào env PROD trên Vercel và `apps/web/.env.local`. Không in ra log, không commit. Đã có khoá thì giữ, không tạo lại
+- [x] Đọc `### Kết quả` của Soát bảo mật và Kiểm thử. Còn lỗi nặng/vừa hoặc tiêu chí không đạt → dừng, ghi lý do, KHÔNG release
+- [x] Đọc `docs/release.md`; tăng `version` 0.6.0, `versionCode` 9 (`apps/mobile/app.config.ts`, `package.json`); commit `chore(release): v0.6.0`, push; `scripts/release.sh 0.6.0 9 --dry-run`
+- [x] Sao lưu DB PROD vào `~/backups/exam-prep-web/`, kiểm file mở được; rồi `db push --dry-run`: chỉ được có migration của đợt này
+- [x] Tạo khoá mã hoá ngẫu nhiên cho API key người dùng, đặt vào env PROD trên Vercel và `apps/web/.env.local`. Không in ra log, không commit. Đã có khoá thì giữ, không tạo lại
 ### Kết quả
+- Cổng: Soát bảo mật (lỗi vừa đã sửa, còn 2 mục thấp) và Kiểm thử (đạt, 2 lỗi đã sửa) → không chặn release.
+- Phiên bản 0.6.0 / versionCode 9 trong `apps/mobile/app.config.ts` + `apps/mobile/package.json`; commit `chore(release): v0.6.0` đã push. `release.sh 0.6.0 9 --dry-run` chạy đủ 3 bước đầu; bước 4 dừng vì thiếu env `PROD_SUPABASE_URL` (mục Release phải đặt env này lúc chạy thật).
+- Sao lưu: `~/backups/exam-prep-web/prod-public-2026-12-22-v060.dump` (5,5 MB, `pg_restore -l` đọc được 623 mục; dùng docker `postgres:17` vì máy không có `pg_dump`).
+- `db push --dry-run`: chỉ `20261222100001_ai_keys.sql`.
+- Khoá `AI_KEYS_SECRET` (hex 64 ký tự, `openssl rand`) đã đặt trên Vercel (production + preview, loại encrypted) và `apps/web/.env.local` (ignored). Trước đó chưa có. Không in ra log, không commit.
+- Quyết định tự chọn: chỉ đặt khoá ở project Vercel của web (API Hono chạy trong cùng deploy). Chưa bỏ `GEMINI_*` ở PROD (để mục Release làm sau khi kiểm).
+- Đã dọn: không có tiến trình nền, không có file tạm.
 
 ## Mục: Release
 Vai: devops
