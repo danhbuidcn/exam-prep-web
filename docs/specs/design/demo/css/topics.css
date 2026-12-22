@@ -20,3 +20,4 @@
 .tp-nav { justify-content: space-between; }
 .tp-score { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .tp-nokey { max-width: 480px; margin: 0 auto; }
+.tp-ka .btn { min-width: 44px; min-height: 44px; }

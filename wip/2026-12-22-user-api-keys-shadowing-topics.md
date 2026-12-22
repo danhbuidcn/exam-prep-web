@@ -44,14 +44,14 @@ Ràng buộc:
 - Phạm vi hiện tại chỉ hiện IELTS (`packages/shared/src/nav.ts`, `PROGRAMS`).
 
 ## Mục: Mockup
-### Handoff
-Phiên 3 đã viết xong và commit: `demo/js/screens/topics.js`, `demo/css/topics.css`, `demo/data/daily-topics.js` (54 chủ đề thật, 6 câu mỗi chủ đề; sao chép 1 lần từ `content/seed/daily-topics`), `docs/specs/design/screens/topics.md`, 1 dòng `docs/decisions.md`. Đã chạy OK: check-tokens, check-shell `--module topics`, check-doc-links (không lỗi mới của topics), `mockup-screens-doc --write`, `mockup-audit --module topics` (chỉ còn mục tiêu bấm <44px: nút xoá key 40x44, link tiêu đề thẻ 20px như danh sách khác).
-Bước tiếp: (1) `node tools/mockup-shots.mjs --module topics --only mobile` rồi tablet, desktop (1 trình duyệt, không song song), xem ảnh vài màn; (2) sửa nút xoá key cho đủ 44px nếu dễ; (3) nhắc `topics.md` trong `docs/specs/design/screens.md` (do `mockup-screens-doc --write` đã sinh hay chưa, kiểm); (4) tick 3 ô, viết `### Kết quả` (quyết định tự chọn: nghe mp3 không cần key, tên nav "Hằng ngày", 54 chủ đề/6 câu theo dữ liệu thật thay vì 52/8), xoá Handoff này.
-
-- [ ] Mockup màn quản lý API key (trong Cài đặt) + trạng thái "chưa có key" ở màn chấm bài
-- [ ] Mockup mục nav mới + danh sách 50 chủ đề có phân trang + màn luyện
-- [ ] Kiểm 390/768/1440, sáng + tối; cập nhật docs thiết kế; ghi quyết định vào `docs/decisions.md`
+- [x] Mockup màn quản lý API key (trong Cài đặt) + trạng thái "chưa có key" ở màn chấm bài
+- [x] Mockup mục nav mới + danh sách 50 chủ đề có phân trang + màn luyện
+- [x] Kiểm 390/768/1440, sáng + tối; cập nhật docs thiết kế; ghi quyết định vào `docs/decisions.md`
 ### Kết quả
+- Màn mới: `topics` (danh sách 54 chủ đề phân trang, màn luyện, Cài đặt › API key, trạng thái chưa có key ở chấm bài Viết). Ảnh 3 cỡ × sáng/tối trong `docs/specs/design/screenshots/topics-*`. Spec: `screens/topics.md`; quyết định ở `docs/decisions.md`.
+- Kiểm: check-tokens, check-shell, check-doc-links, mockup-audit OK; nút xoá key nâng lên 44px; thêm `topics` vào `tools/mockup-screens-doc.mjs` để sinh `topics.md`.
+- Quyết định tự chọn: nghe mp3 không cần key; tên nav "Hằng ngày"; 54 chủ đề × 6 câu theo dữ liệu thật (thay vì 52/8).
+- Còn lại (không sửa): link tiêu đề thẻ 20px như danh sách khác.
 
 ## Mục: Nội dung chủ đề
 - [ ] Xem định dạng bài shadowing đang có, chọn định dạng cho chủ đề
