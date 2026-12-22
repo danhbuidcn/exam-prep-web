@@ -82,7 +82,7 @@ function memoryPorts() {
     words,
     srs,
     groups,
-    ai: { available: () => false, checkSentence: async () => ({ status: "unavailable" }) },
+    ai: { available: async () => false, checkSentence: async () => ({ status: "unavailable" }) },
     xp: { awardSessionOnce: async (ref) => !paid.has(ref) && Boolean(paid.add(ref)) },
     userId: "u1",
     now: () => new Date("2026-12-10T00:00:00Z"),

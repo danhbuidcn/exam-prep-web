@@ -67,7 +67,7 @@ export async function listGroups(ports: VocabularyPorts): Promise<GroupList> {
     total: groups.length,
     due: today.due,
     fresh: today.fresh,
-    aiAvailable: ports.ai.available(),
+    aiAvailable: await ports.ai.available(),
   };
 }
 

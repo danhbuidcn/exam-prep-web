@@ -24,7 +24,7 @@ export function mountVocabularyGroups(app: Hono<Env>) {
   app.get("/ielts/vocab/overview", async (c) => {
     const user = c.get("user");
     const profile = await readProfile(user);
-    return c.json({ ...(await vocabOverview(user, profile.timezone)), aiAvailable: aiAvailable() });
+    return c.json({ ...(await vocabOverview(user, profile.timezone)), aiAvailable: await aiAvailable(user.userId) });
   });
   app.get("/ielts/vocab/next-group", async (c) => c.json({ slug: await nextGroupSlug(c.get("user")) }));
   app.get("/ielts/vocab/groups/:slug", async (c) => c.json(await getGroup(c.get("user"), c.req.param("slug"))));

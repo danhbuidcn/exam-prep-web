@@ -3,7 +3,8 @@ import { DEFAULT_TIMEZONE } from "@exam-prep/shared";
 import type { Json } from "@exam-prep/shared";
 import { countCall, quotaStatus } from "./ai-budget";
 import { inputHash } from "./prompt-hash";
-import { AiError, getProvider, type AiProvider } from "./ai-provider";
+import { AiError, type AiProvider } from "./ai-provider";
+import { getUserProvider, userHasKey } from "./user-keys";
 import { getStore, type JobRow } from "./ai-job-store";
 
 export type JobHandler<I, O> = {
@@ -61,8 +62,6 @@ function nextLocalMidnight(now: Date): Date {
 export async function runPending(
   opts: { provider?: AiProvider | null; now?: Date; max?: number } = {},
 ): Promise<{ ran: number; skipped: "no_key" | "quota" | null }> {
-  const provider = opts.provider === undefined ? getProvider() : opts.provider;
-  if (!provider) return { ran: 0, skipped: "no_key" };
   const now = opts.now ?? new Date();
   const store = getStore();
   const day = localDay(now);
@@ -71,9 +70,24 @@ export async function runPending(
   const jobs = await store.claimPending(now, opts.max ?? 5);
   let ran = 0;
   let skipped: "quota" | null = null;
+  // One provider lookup per user per run; null = that user has no key.
+  const providers = new Map<string, AiProvider | null>();
+  const providerFor = async (userId: string): Promise<AiProvider | null> => {
+    if (opts.provider !== undefined) return opts.provider;
+    if (!providers.has(userId)) providers.set(userId, await getUserProvider(userId));
+    return providers.get(userId) ?? null;
+  };
+  let noKey = 0;
 
   for (const job of jobs) {
     try {
+      const provider = await providerFor(job.user_id);
+      if (!provider) {
+        // No key: leave the job pending, do not count quota.
+        noKey++;
+        await store.updateJob(job.id, { status: "pending", next_run_at: new Date(now.getTime() + 10 * 60_000).toISOString() });
+        continue;
+      }
       const quota = skipped ? "global" : await quotaStatus(day, job.user_id);
       if (quota !== "ok") {
         if (quota === "global") skipped = "quota";
@@ -104,7 +118,7 @@ export async function runPending(
       } catch {}
     }
   }
-  return { ran, skipped };
+  return { ran, skipped: ran === 0 && skipped === null && noKey > 0 ? "no_key" : skipped };
 }
 
 async function fail(job: JobRow, error: string, now: Date): Promise<void> {
@@ -130,7 +144,7 @@ export async function askNow<I, O>(
   userId: string,
   opts: { provider?: AiProvider | null; now?: Date; timeoutMs?: number } = {},
 ): Promise<AskResult<O>> {
-  const provider = opts.provider === undefined ? getProvider() : opts.provider;
+  const provider = opts.provider === undefined ? await getUserProvider(userId) : opts.provider;
   if (!provider) return { status: "unavailable" };
   const store = getStore();
   const hash = inputHash(handler.kind, input);
@@ -156,6 +170,6 @@ export async function askNow<I, O>(
   }
 }
 
-export function aiAvailable(): boolean {
-  return getProvider() !== null;
+export async function aiAvailable(userId: string): Promise<boolean> {
+  return userHasKey(userId);
 }

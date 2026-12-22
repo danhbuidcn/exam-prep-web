@@ -54,7 +54,7 @@ export async function grammarLesson(ports: GrammarPorts, topicSlug: string, less
     topic: topic ? { slug: topic.slug, name_en: topic.name_en, name_vi: topic.name_vi } : null,
     ...text,
     explainLang,
-    aiAvailable: ports.ai.available(),
+    aiAvailable: await ports.ai.available(),
     questions: practiceOf(catalog, lesson.id).length,
     progress: {
       at: own?.current_index ?? 0,

@@ -13,8 +13,9 @@ const checkSchema = z.object({
 export function mountLesson(app: Hono<Env>) {
   app.post("/ielts/lessons/check", async (c) => {
     const input = checkSchema.parse(await readJson(c.req));
-    if (!aiAvailable()) return c.json({ status: "unavailable" });
-    return c.json(await checkLessonAnswer(c.get("user"), input));
+    const user = c.get("user");
+    if (!(await aiAvailable(user.userId))) return c.json({ status: "unavailable" });
+    return c.json(await checkLessonAnswer(user, input));
   });
   app.post("/ielts/lessons/:code/done", async (c) => c.json(await finishLesson(c.get("user"), c.req.param("code"))));
 }

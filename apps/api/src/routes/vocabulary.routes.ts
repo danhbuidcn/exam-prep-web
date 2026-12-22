@@ -59,7 +59,7 @@ const filterSchema = z.object({
 const importSchema = z.object({ raw: z.string().max(1_100_000), format: z.enum(["list", "file"]) });
 
 export function mountVocabulary(app: Hono<Env>) {
-  app.get("/ielts/vocab/today", async (c) => c.json({ ...(await vocabToday(c.get("user"))), aiAvailable: aiAvailable() }));
+  app.get("/ielts/vocab/today", async (c) => c.json({ ...(await vocabToday(c.get("user"))), aiAvailable: await aiAvailable(c.get("user").userId) }));
   app.get("/ielts/vocab/levels", async (c) => c.json({ levels: await libraryLevels() }));
   app.get("/ielts/vocab/library", async (c) =>
     c.json(
@@ -125,7 +125,7 @@ export function mountVocabulary(app: Hono<Env>) {
     return c.body(null, 204);
   });
   app.get("/ielts/vocab/lookup", async (c) =>
-    c.json({ library: await lookupLibrary(c.req.query("text") ?? ""), aiAvailable: aiAvailable() }),
+    c.json({ library: await lookupLibrary(c.req.query("text") ?? ""), aiAvailable: await aiAvailable(c.get("user").userId) }),
   );
   app.post("/ielts/vocab/lookup-ai", async (c) => {
     const { text } = z.object({ text: z.string().trim().min(1).max(60) }).parse(await readJson(c.req));
@@ -145,7 +145,7 @@ export function mountVocabulary(app: Hono<Env>) {
     batch: z.union([z.literal(0), z.literal(20), z.literal(40), z.literal(50)]),
     exercises: z.array(z.enum(["flip", "choice", "typing", "sentence"])).min(1),
   });
-  app.get("/ielts/vocab/settings", async (c) => c.json({ ...(await readSrsSettings(c.get("user"))), aiAvailable: aiAvailable() }));
+  app.get("/ielts/vocab/settings", async (c) => c.json({ ...(await readSrsSettings(c.get("user"))), aiAvailable: await aiAvailable(c.get("user").userId) }));
   app.put("/ielts/vocab/settings", async (c) =>
     c.json(await updateSrsSettings(c.get("user"), settingsSchema.parse(await readJson(c.req)))),
   );

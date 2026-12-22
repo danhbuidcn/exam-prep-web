@@ -46,6 +46,7 @@ export * from "./modules/vocabulary";
 export * from "./modules/grammar";
 export * from "./modules/dictation";
 export { askNow, aiAvailable } from "./platform/ai/ai-jobs";
+export { activateKey, addKey, deleteKey, KEY_PROVIDERS, listKeys, updateKeyModel } from "./platform/ai/user-keys";
 export * from "./modules/writing-speaking";
 export { grammarTopicFor } from "./modules/writing-speaking";
 export { aiQuota } from "./modules/writing-speaking";

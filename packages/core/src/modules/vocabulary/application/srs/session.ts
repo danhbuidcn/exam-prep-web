@@ -43,7 +43,7 @@ export async function startSession(ports: VocabularyPorts, input: { kind: "new" 
   };
   const limit = settings.batch === 0 ? Infinity : settings.batch;
   const steps: SessionStep[] = [];
-  const canSentence = settings.exercises.includes("sentence") && ports.ai.available();
+  const canSentence = settings.exercises.includes("sentence") && (await ports.ai.available());
 
   if (input.kind === "new") {
     const cards = await ports.srs.cards();

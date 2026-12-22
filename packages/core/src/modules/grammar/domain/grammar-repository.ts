@@ -36,7 +36,7 @@ export type GrammarLearner = {
 };
 
 export type GrammarAi = {
-  available(): boolean;
+  available(): Promise<boolean>;
   checkAnswer(input: { prompt: string; answer: string; accepted: string[] }): Promise<{ correct: boolean; noteVi: string } | null>;
 };
 

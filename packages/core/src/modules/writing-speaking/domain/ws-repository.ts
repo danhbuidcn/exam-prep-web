@@ -5,7 +5,7 @@ export type GradingJobs = {
   runPending(max: number): Promise<void>;
   read(ids: string[]): Promise<Map<string, JobInfo>>;
   requeue(jobId: string): Promise<void>;
-  aiAvailable(): boolean;
+  aiAvailable(userId: string): Promise<boolean>;
   quotaOk(userId: string): Promise<boolean>;
   lang(userId: string): Promise<"vi" | "en">;
 };

@@ -5,11 +5,11 @@ export async function waitingState(jobs: GradingJobs, userId: string, job: JobIn
   if (!job) return "failed";
   if (job.status === "done") return "grading";
   if (job.status === "failed") return "failed";
-  if (!jobs.aiAvailable()) return "nokey";
+  if (!(await jobs.aiAvailable(userId))) return "nokey";
   if (job.last_error === "quota" || !(await jobs.quotaOk(userId))) return "quota";
   return "grading";
 }
 
 export async function aiQuota(jobs: GradingJobs, userId: string): Promise<{ aiAvailable: boolean; quotaOk: boolean }> {
-  return { aiAvailable: jobs.aiAvailable(), quotaOk: await jobs.quotaOk(userId) };
+  return { aiAvailable: await jobs.aiAvailable(userId), quotaOk: await jobs.quotaOk(userId) };
 }

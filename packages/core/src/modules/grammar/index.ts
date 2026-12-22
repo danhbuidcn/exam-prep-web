@@ -31,7 +31,7 @@ const portsOf = (ctx: UserContext): GrammarPorts => ({
   checks: supabaseGrammarChecks(ctx.db),
   learner: supabaseGrammarLearner(ctx.db),
   ai: {
-    available: aiAvailable,
+    available: () => aiAvailable(ctx.userId),
     checkAnswer: async (input) => {
       const result = await askNow(grammarCheck, input, ctx.userId);
       return result.status === "done" ? result.result : null;

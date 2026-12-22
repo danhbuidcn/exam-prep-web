@@ -9,6 +9,7 @@ import { mountGrammar } from "./routes/grammar.routes";
 import { mountLearningRoad } from "./routes/learning-road.routes";
 import { mountLesson } from "./routes/lesson.routes";
 import { mountAccount } from "./routes/account.routes";
+import { mountAiKeys } from "./routes/ai-keys.routes";
 import { mountMockTest } from "./routes/mock-test.routes";
 import { mountStudyPlan } from "./routes/study-plan.routes";
 import { mountPronunciation } from "./routes/pronunciation.routes";
@@ -34,6 +35,7 @@ app.use("/ielts/*", requireAuth);
 
 const mounts = [
   mountAccount,
+  mountAiKeys,
   mountMockTest,
   mountMockTestExam,
   mountVocabulary,

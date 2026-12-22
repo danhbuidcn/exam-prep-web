@@ -21,9 +21,7 @@ npm run dev        # http://localhost:3000
 
 - `NEXT_PUBLIC_SUPABASE_URL` - Supabase API URL
 - `SUPABASE_SERVICE_ROLE_KEY` - service_role key (`npx supabase status`)
-- `GEMINI_API_KEY` - Gemini API key
-- `GEMINI_MODEL_GRADE` - model for grading
-- `GEMINI_MODEL_LIGHT` - model for light tasks
+- `AI_KEYS_SECRET` - secret (>= 16 chars) that encrypts users' AI keys
 - `AI_DAILY_LIMIT` - max AI calls per day
 - `WHISPER_URL` - local Whisper server (default `http://127.0.0.1:8178`)
 - `BACKUP_DIR` - backup output directory

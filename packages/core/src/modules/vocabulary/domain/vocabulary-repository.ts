@@ -129,7 +129,7 @@ export type SentenceCheck = { usesWord: boolean; grammarOk: boolean; noteVi: str
 export type SentenceCheckOutcome = { status: "done"; result: SentenceCheck } | { status: "unavailable" | "quota" | "timeout" | "failed" };
 
 export type VocabularyAi = {
-  available(): boolean;
+  available(): Promise<boolean>;
   checkSentence(word: string, sentence: string): Promise<SentenceCheckOutcome>;
 };
 

@@ -16,10 +16,10 @@ export const MAX_KEYS = 5;
 export type KeyView = { id: string; provider: KeyProvider; model: string; baseUrl: string | null; last4: string; active: boolean };
 export type NewKey = { provider: KeyProvider; model: string; baseUrl?: string | null; key: string };
 
-type Row = { id: string; provider: KeyProvider; model: string; base_url: string | null; key_last4: string; active: boolean; key_cipher?: string };
+type Row = { id: string; provider: string; model: string; base_url: string | null; key_last4: string; active: boolean; key_cipher?: string };
 const VIEW_COLS = "id, provider, model, base_url, key_last4, active";
 
-const toView = (r: Row): KeyView => ({ id: r.id, provider: r.provider, model: r.model, baseUrl: r.base_url, last4: r.key_last4, active: r.active });
+const toView = (r: Row): KeyView => ({ id: r.id, provider: r.provider as KeyProvider, model: r.model, baseUrl: r.base_url, last4: r.key_last4, active: r.active });
 
 export function buildProvider(p: { provider: KeyProvider; model: string; baseUrl: string | null; key: string }): AiProvider {
   if (p.provider === "gemini") return new GeminiProvider(p.key, p.model);
@@ -93,7 +93,7 @@ export async function getUserProvider(userId: string): Promise<AiProvider | null
   if (fakeAllowed()) return new DemoProvider();
   const row = await activeRow(userId);
   if (!row?.key_cipher) return null;
-  return buildProvider({ provider: row.provider, model: row.model, baseUrl: row.base_url, key: decryptKey(row.key_cipher) });
+  return buildProvider({ provider: row.provider as KeyProvider, model: row.model, baseUrl: row.base_url, key: decryptKey(row.key_cipher) });
 }
 
 export async function userHasKey(userId: string): Promise<boolean> {

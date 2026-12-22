@@ -53,7 +53,7 @@ Local login (created by `supabase/seed.sql`, onboarding already done):
 
 This account exists only in local Supabase. `npm run db:reset` recreates it.
 
-Without `GEMINI_API_KEY` the app runs, but AI jobs (grading, explanations) stay queued until a key is added.
+Each user adds their own AI key in the app (stored encrypted with `AI_KEYS_SECRET`). Without a key, AI features stay off and grading jobs stay queued.
 
 Environment variables and all npm scripts: see [apps/web/README.md](apps/web/README.md).
 

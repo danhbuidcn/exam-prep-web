@@ -104,7 +104,7 @@ function memoryPorts(ai: { correct: boolean; noteVi: string } | null = null) {
         ),
     },
     learner: { explainLang: async () => "vi", setExplainLang: async () => {}, currentBand: async () => null },
-    ai: { available: () => true, checkAnswer: async () => ai },
+    ai: { available: async () => true, checkAnswer: async () => ai },
     xp: { awardCorrectOnce: async (id) => !xp.has(id) && Boolean(xp.add(id)) },
   };
   return { ports, progress, mistakes };

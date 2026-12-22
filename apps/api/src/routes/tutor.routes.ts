@@ -2,7 +2,7 @@ import { AppError } from "@exam-prep/shared";
 import type { Hono } from "hono";
 import { buildTutorSystem, readProfile, tutorHistory, tutorRequestSchema } from "@exam-prep/core";
 import { countCall, quotaStatus } from "@exam-prep/core/src/platform/ai/ai-budget";
-import { getProvider } from "@exam-prep/core/src/platform/ai/ai-provider";
+import { getUserProvider } from "@exam-prep/core/src/platform/ai/user-keys";
 import { todayInTimezone } from "@exam-prep/shared";
 import type { Env } from "../middleware/auth";
 import { readJson } from "../http/request";
@@ -13,9 +13,9 @@ export function mountTutor(app: Hono<Env>) {
     const messages = tutorHistory(body.messages);
     if (messages.length === 0) throw new AppError("last_message_not_learner");
 
-    const provider = getProvider();
-    if (!provider) return c.json({ error: "noai" }, 503);
     const user = c.get("user");
+    const provider = await getUserProvider(user.userId);
+    if (!provider) return c.json({ error: "noai" }, 503);
     const day = todayInTimezone();
     const quota = await quotaStatus(day, user.userId);
     if (quota !== "ok") return c.json({ error: "quota", scope: quota }, 429);

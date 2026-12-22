@@ -78,7 +78,7 @@ const portsOf = (ctx: UserContext): VocabularyPorts => ({
   srs: supabaseSrs(ctx.db),
   groups: supabaseGroupProgress(ctx.db),
   ai: {
-    available: aiAvailable,
+    available: () => aiAvailable(ctx.userId),
     checkSentence: (word, sentence) => askNow(sentenceCheck, { word, sentence }, ctx.userId),
   },
   xp: { awardSessionOnce: (ref) => awardXpOnce(ctx, "vocab_session", ref) },

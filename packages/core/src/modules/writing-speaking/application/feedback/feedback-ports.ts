@@ -22,5 +22,5 @@ export async function readFeedback(ports: FeedbackPorts, id: string): Promise<Fe
 }
 
 export async function aiReady(ports: FeedbackPorts): Promise<boolean> {
-  return ports.jobs.aiAvailable() && (await ports.jobs.quotaOk(ports.userId));
+  return (await ports.jobs.aiAvailable(ports.userId)) && (await ports.jobs.quotaOk(ports.userId));
 }

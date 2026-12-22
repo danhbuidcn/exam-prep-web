@@ -100,6 +100,6 @@ export async function getGroup(ports: VocabularyPorts, slug: string): Promise<Gr
     match,
     progress: progressRow ? { done: true, firstTryCorrect: progressRow.first_try_correct, questions: progressRow.questions } : null,
     nextSlug: nextGroupOf(all, done)?.slug ?? null,
-    aiAvailable: ports.ai.available(),
+    aiAvailable: await ports.ai.available(),
   };
 }
