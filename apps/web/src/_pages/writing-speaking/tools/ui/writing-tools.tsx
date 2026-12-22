@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Segmented } from "@/shared/ui";
 import { fill, cn } from "@/shared/lib";
@@ -13,6 +14,16 @@ const box =
   "w-full rounded-2xl border border-input bg-card px-4 py-3 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40";
 const words = (s: string) => (s.match(/\S+/g) ?? []).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
+function KeyLink({ tr }: { tr: (k: string) => string }) {
+  return (
+    <>
+      {" "}
+      <Link href="/settings/keys" className="font-semibold underline">
+        {tr("aiKeys.addLink")}
+      </Link>
+    </>
+  );
+}
 function problem(tr: (k: string) => string, status: string, wordCount?: number): string {
   if (status === "too_short") return fill(tr("tools.tooShort"), { n: wordCount ?? 0, min: MIN_WORDS });
   if (status === "quota") return tr("tools.quota");
@@ -91,6 +102,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
             ) : (
               <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">
                 {problem(tr, graded.status, "wordCount" in graded ? graded.wordCount : undefined)}
+                {graded.status === "unavailable" && <KeyLink tr={tr} />}
               </p>
             ))}
         </>
@@ -133,6 +145,7 @@ export function WritingTools({ locale, initialTab }: { locale: Locale; initialTa
             ) : (
               <p role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-warning">
                 {problem(tr, sample.outcome.status)}
+                {sample.outcome.status === "unavailable" && <KeyLink tr={tr} />}
               </p>
             ))}
         </>

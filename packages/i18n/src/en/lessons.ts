@@ -102,7 +102,7 @@ export const lessonsEn = {
       reveal: "Not right again. {why} Let's move on.",
       better: "Suggested version:",
       waiting: "The tutor is reading your answer…",
-      unavailable: "AI is not set up, so this answer cannot be graded.",
+      unavailable: "No API key yet, so this answer cannot be graded.",
       quota: "No AI turns left today. Try again after midnight.",
       failed: "Could not grade it. Try again; no AI turn was used.",
       retry: "Try again",

@@ -93,6 +93,11 @@ function RecorderBody({ room, exitHref, locale }: { room: ExamRoomState; exitHre
               {tr("writingSpeaking.exam.seeResult")}
             </button>
           )}
+          {phase === "noai" && (
+            <button type="button" className={outlineBtn} onClick={() => router.push("/settings/keys")}>
+              {tr("aiKeys.addLink")}
+            </button>
+          )}
           <button type="button" className={primaryBtn} onClick={() => router.push(exitHref)}>
             {tr("writingSpeaking.exam.toList")}
           </button>

@@ -99,7 +99,7 @@ export const lessonsVi = {
       reveal: "Chưa đúng lần nữa. {why} Mình đi tiếp nhé.",
       better: "Bản gợi ý:",
       waiting: "Gia sư đang đọc bài của bạn…",
-      unavailable: "Chưa cấu hình AI nên bài này chưa chấm được.",
+      unavailable: "Chưa có API key nên bài này chưa chấm được.",
       quota: "Hết lượt AI hôm nay — bài tập này sẽ chấm sau 0h.",
       failed: "Chưa chấm được. Thử lại, lượt AI chưa bị trừ.",
       retry: "Thử lại",

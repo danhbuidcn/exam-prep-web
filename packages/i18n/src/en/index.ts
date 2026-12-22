@@ -25,6 +25,7 @@ import { roadMapEn } from "./road-map";
 import { roadTopicsEn } from "./road-topics";
 import { samplesEn } from "./samples";
 import { sentenceWritingEn } from "./sentence-writing";
+import { aiKeysEn } from "./ai-keys";
 import { settingsEn } from "./settings";
 import { shadowingEn } from "./shadowing";
 import { speakingTestEn } from "./speaking-test";
@@ -71,6 +72,7 @@ export const en = mergeMessages(
   roadTopicsEn,
   samplesEn,
   sentenceWritingEn,
+  aiKeysEn,
   settingsEn,
   shadowingEn,
   speakingTestEn,

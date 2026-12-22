@@ -35,7 +35,7 @@ export const toolsEn = {
     gradeBtn: "Grade",
     grading: "Grading…",
     quota: "No AI turns left today. Try again tomorrow.",
-    noAi: "AI is not set up. Ask an admin to turn it on in Settings → Admin.",
+    noAi: "No API key yet. Add one in Settings to use AI.",
     failed: "That did not work. No AI turn was used; please try again.",
     result: "Result",
     overall: "Band",

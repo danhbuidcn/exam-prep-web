@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, type RefObject } from "react";
 import { AlertTriangle, ArrowDown, ChevronRight, Mic, Square } from "lucide-react";
 import { Button } from "@/shared/ui";
@@ -63,7 +64,10 @@ export function TutorComposer({
         <div role="alert" className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            <b>{tr("tutor.noaiTitle")}</b> {tr("tutor.noaiBody")}
+            <b>{tr("tutor.noaiTitle")}</b> {tr("tutor.noaiBody")}{" "}
+            <Link href="/settings/keys" className="font-semibold underline">
+              {tr("aiKeys.addLink")}
+            </Link>
           </span>
         </div>
       ) : (

@@ -32,7 +32,7 @@ export const toolsVi = {
     gradeBtn: "Chấm bài",
     grading: "Đang chấm…",
     quota: "Hết lượt AI hôm nay. Bạn thử lại vào ngày mai.",
-    noAi: "Chưa cấu hình AI. Nhờ quản trị viên bật AI ở Cài đặt → Quản trị.",
+    noAi: "Chưa có API key. Thêm key ở Cài đặt để dùng AI.",
     failed: "Chưa xong được. Lượt AI chưa bị trừ, bạn thử lại nhé.",
     result: "Kết quả",
     overall: "Band",

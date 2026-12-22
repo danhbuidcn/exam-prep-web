@@ -7,6 +7,7 @@ import {
   CalendarIcon,
   ClockIcon,
   GlobeIcon,
+  KeyRoundIcon,
   LayersIcon,
   MicIcon,
   PaletteIcon,
@@ -140,6 +141,7 @@ export function SettingsList({
             </b>
           }
         />
+        <GroupListRow icon={KeyRoundIcon} label={tr("aiKeys.open")} hint={tr("aiKeys.openHint")} href="/settings/keys" />
         <GroupListRow
           icon={MicIcon}
           label={tr("voiceSwitch")}

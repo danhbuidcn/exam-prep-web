@@ -115,6 +115,12 @@ export function SettingsDesktop({
             </div>
           </div>
         </SettingRow>
+        <SettingRow label={tr("aiKeys.open")} hint={tr("aiKeys.openHint")}>
+          <Button nativeButton={false} render={<Link href="/settings/keys" />} variant="card" size="form" data-testid="settings-keys">
+            {tr("aiKeys.open")}
+            <ChevronRightIcon />
+          </Button>
+        </SettingRow>
         <SettingRow label={tr("voiceSwitch")} hint={tr("voiceSwitchHint")}>
           <Switch checked={s.voice} disabled={s.pending} aria-label={tr("voiceSwitch")} onCheckedChange={s.changeVoice} />
         </SettingRow>

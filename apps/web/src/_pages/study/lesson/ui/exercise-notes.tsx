@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AlertTriangle, Check, Clock, Info, Sparkles } from "lucide-react";
 import type { LessonExercise } from "@exam-prep/core/src/modules/lesson/domain/types";
 import { cn } from "@/shared/lib";
@@ -108,6 +109,11 @@ export function ExerciseNotes({
       {(ai === "unavailable" || ai === "quota") && (
         <Note tone="warn" icon={Clock} role="alert">
           <p>{tr(ai === "quota" ? "lessons.ex.quota" : "lessons.ex.unavailable")}</p>
+          {ai === "unavailable" && (
+            <Link href="/settings/keys" className="font-semibold underline">
+              {tr("aiKeys.addLink")}
+            </Link>
+          )}
           <button type="button" className={btnOutline} onClick={onSkip}>
             {tr("lessons.ex.skip")}
           </button>
