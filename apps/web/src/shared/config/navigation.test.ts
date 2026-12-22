@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { groupTabsFor, isMenuItemActive, isProgram, menuFor, navFor, practiceFor, toProgram } from "./navigation";
 
 describe("navFor", () => {
-  it("ielts has 17 items starting with dashboard", () => {
+  it("ielts has 18 items starting with dashboard", () => {
     const items = navFor("ielts");
-    expect(items).toHaveLength(17);
+    expect(items).toHaveLength(18);
     expect(items[0].key).toBe("dashboard");
     expect(items.map((i) => i.key)).toContain("dictation");
     expect(items.map((i) => i.key)).toContain("irregular-verbs");
@@ -20,9 +20,10 @@ describe("navFor", () => {
 });
 
 describe("menuFor", () => {
-  it("has 4 tabs: Today, Road, Practice, Me", () => {
-    for (const p of ["ielts", "toeic"] as const) expect(menuFor(p).map((i) => i.key)).toEqual(["today", "plan", "practice", "me"]);
-    expect(menuFor("ielts").map((i) => i.href)).toEqual(["/ielts/plan/today", "/ielts/plan", "/ielts/practice", "/ielts/me"]);
+  it("has 5 tabs for ielts (Today, Daily, Road, Practice, Me) and 4 for toeic", () => {
+    expect(menuFor("ielts").map((i) => i.key)).toEqual(["today", "topics", "plan", "practice", "me"]);
+    expect(menuFor("toeic").map((i) => i.key)).toEqual(["today", "plan", "practice", "me"]);
+    expect(menuFor("ielts").map((i) => i.href)).toEqual(["/ielts/plan/today", "/ielts/topics", "/ielts/plan", "/ielts/practice", "/ielts/me"]);
   });
   it("lights exactly one tab on every page of a program, except pages outside the app tabs", () => {
     for (const p of ["ielts", "toeic"] as const) {
@@ -37,14 +38,14 @@ describe("menuFor", () => {
     }
   });
   it("keeps Today and the Road apart although Today lives under /plan", () => {
-    const [today, road] = menuFor("ielts");
+    const [today, , road] = menuFor("ielts");
     expect(isMenuItemActive(today, "/ielts/plan/today")).toBe(true);
     expect(isMenuItemActive(road, "/ielts/plan/today")).toBe(false);
     expect(isMenuItemActive(road, "/ielts/plan")).toBe(true);
     expect(isMenuItemActive(road, "/ielts/plan/milestone/2")).toBe(true);
   });
   it("Practice holds the old learning pages and test runs; Me holds overview, account and settings", () => {
-    const [, , practice, me] = menuFor("ielts");
+    const [, , , practice, me] = menuFor("ielts");
     for (const path of ["/ielts/vocab/word/x", "/ielts/error-log", "/ielts/reading/abc", "/ielts/exam/run/1", "/ielts/pronunciation"])
       expect(isMenuItemActive(practice, path), path).toBe(true);
     for (const path of ["/ielts/dashboard/notifications", "/ielts/stats", "/account", "/settings", "/guide/faq", "/ielts/tutor"])

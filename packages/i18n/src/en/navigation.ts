@@ -15,6 +15,7 @@ export const navigationEn = {
     grammar: "Grammar",
     vocab: "Vocabulary",
     dictation: "Dictation",
+    topics: "Daily",
     impromptu: "Impromptu",
     shadowing: "Shadowing",
     pronunciation: "Pronunciation",

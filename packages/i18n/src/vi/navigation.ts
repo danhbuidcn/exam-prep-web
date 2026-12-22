@@ -15,6 +15,7 @@ export const navigationVi = {
     impromptu: "Nói ngay",
     shadowing: "Shadowing",
     pronunciation: "Phát âm",
+    topics: "Hằng ngày",
     tools: "Công cụ",
     samples: "Bài mẫu",
     parts: "Luyện Part",

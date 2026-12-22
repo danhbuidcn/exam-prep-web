@@ -92,7 +92,17 @@ Phụ thuộc: Key phía máy chủ
 
 ## Mục: Trang chủ đề
 Phụ thuộc: Mockup, Nội dung chủ đề, Giao diện key
-- [ ] Mục nav mới + route
+### Handoff (2026-12-22 20:35)
+- Xong: nav. Thêm `["topics","MessageCircle","learn"]` vào `NAV_DEFS.ielts` (`packages/shared/src/nav.ts`); `menuFor` thêm tab "topics" ở vị trí 2 (chỉ khi program có `topics`); `topics` nằm trong `NOT_PRACTICE`; i18n `nav.topics` (vi "Hằng ngày", en "Daily"); `navigation.test.ts` xanh. Chưa có route nên link `/ielts/topics` còn 404.
+- Tiếp theo (thiết kế đã chọn, không cần migration):
+  1. Seed (`content/scripts/seed-s3.mjs`): thêm khối `daily-topics` đọc `content/seed/daily-topics/*.json` + mp3 `daily-topics-audio/<slug>/<name>`, ghi vào `dictation_items` với `source: "daily-topic"`, upload `audio/daily-topics/<id>/<name>`. KHÔNG chạy lên DB cloud.
+  2. Tách khỏi dictation: `supabase-dictation-content.ts` (2 truy vấn) và `supabase-shadowing-library.ts` `stories()` loại `source = daily-topic` (dùng `.or("source.is.null,source.neq.daily-topic")`); thêm `topics()` trả các dòng daily-topic.
+  3. Core shadowing: id `dt-<id>` (kind "story"); `allLessons` gộp topics để `getShadowing` và `scoreShadowSentence` chạy; `listShadowing` bỏ `dt-`; `withNeighbours` chỉ nối cùng loại dt/dc; không `markSeenToday` cho dt. Thêm `listTopicsPage(ctx, raw)` dùng `listOf` + `ListSpec` (size 12, filter level + nhóm, text tìm) như `listDictationPage`.
+  4. API: `GET /ielts/topics` (list phân trang) trong `shadowing.routes.ts`; mở rộng regex id thành `(dc|dt|sp|us)`.
+  5. Web: `apps/web/app/(app)/ielts/topics/page.tsx` + `_pages/topics` (mẫu `_pages/pronunciation/dictation/ui/dictation-page.tsx`, `ListFrame`, `ListGrid`); route luyện `apps/web/app/(take)/ielts/topics/[id]/page.tsx` dùng lại `ShadowingLessonPage` (sửa regex `dc|dt|sp|us`; `backHref` = `/ielts/topics` khi id bắt đầu `dt-`; link prev/next trong `shadowing-player.tsx` dòng ~146-155 trỏ `/ielts/topics/<id>` khi dt-). i18n vi + en (`topics.*`). Theo mockup `docs/specs/design/screens/topics.md`.
+  6. Test (list phân trang 54 → 5 trang; dt không lẫn vào dictation/shadowing; nav), `npm test` + lint.
+- Lưu ý: tên nhóm chủ đề lấy từ trường `topic` trong JSON seed; nhớ xem mockup `docs/specs/design/demo/js/screens/topics.js`.
+- [x] Mục nav mới (menu + i18n + test); [ ] route: chưa
 - [ ] Danh sách chủ đề phân trang + màn luyện theo mockup
 - [ ] Test; `npm test` + lint xanh
 ### Kết quả

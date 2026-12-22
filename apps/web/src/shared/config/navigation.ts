@@ -31,7 +31,7 @@ export type MenuItem = {
   except: string[];
 };
 
-const NOT_PRACTICE = new Set(["dashboard", "plan", "tutor", "stats", "progress"]);
+const NOT_PRACTICE = new Set(["dashboard", "plan", "tutor", "stats", "progress", "topics"]);
 
 export function practiceFor(program: Program): NavItem[] {
   return navFor(program).filter((item) => !NOT_PRACTICE.has(item.key));
@@ -40,8 +40,12 @@ export function practiceFor(program: Program): NavItem[] {
 export function menuFor(program: Program): MenuItem[] {
   const base = `/${program}`;
   const practice = practiceFor(program).map((item) => item.href);
+  const daily: MenuItem[] = navFor(program).some((item) => item.key === "topics")
+    ? [{ key: "topics", labelKey: "nav.topics", href: `${base}/topics`, icon: "MessageCircle", within: [`${base}/topics`], except: [] }]
+    : [];
   return [
     { key: "today", labelKey: "menu.today", href: `${base}/plan/today`, icon: "CalendarCheck", within: [`${base}/plan/today`], except: [] },
+    ...daily,
     { key: "plan", labelKey: "nav.plan", href: `${base}/plan`, icon: "Route", within: [`${base}/plan`], except: [`${base}/plan/today`] },
     {
       key: "practice",
