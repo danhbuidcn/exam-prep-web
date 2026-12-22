@@ -1,0 +1,22 @@
+/* Daily topics + API keys. Only var(--…) tokens. */
+.tp-page { display: flex; flex-direction: column; gap: 16px; }
+.tp-page > * { min-width: 0; }
+.tp-keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-key { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
+.tp-km { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.tp-km small { color: var(--muted-fg); }
+.tp-ka { display: flex; align-items: center; gap: 8px; }
+.tp-form { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.tp-h { font-size: 18px; line-height: 28px; margin: 0; }
+.tp-prov { display: flex; flex-direction: column; gap: 8px; }
+.tp-prov .seg { align-self: flex-start; max-width: 100%; flex-wrap: wrap; }
+.tp-lab { font-size: 14px; font-weight: 600; }
+.tp-fa { display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-play { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-block: 16px; }
+.tp-sent { padding: 24px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.tp-en { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.tp-vi { color: var(--muted-fg); margin: 0; }
+.tp-ctl, .tp-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tp-nav { justify-content: space-between; }
+.tp-score { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tp-nokey { max-width: 480px; margin: 0 auto; }
