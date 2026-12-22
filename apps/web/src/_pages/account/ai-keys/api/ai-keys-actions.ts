@@ -16,9 +16,14 @@ async function run(fn: () => Promise<unknown>): Promise<KeyResult> {
   return { ok: true };
 }
 
-export const addKeyAction = (input: { provider: KeyProvider; model: string; baseUrl?: string; key: string }) =>
-  run(() => callApi<KeyView>("POST", "/me/ai-keys", { ...input, baseUrl: input.provider === "other" ? input.baseUrl : undefined }));
+export async function addKeyAction(input: { provider: KeyProvider; model: string; baseUrl?: string; key: string }): Promise<KeyResult> {
+  return run(() => callApi<KeyView>("POST", "/me/ai-keys", { ...input, baseUrl: input.provider === "other" ? input.baseUrl : undefined }));
+}
 
-export const deleteKeyAction = (id: string) => run(() => callApi("DELETE", `/me/ai-keys/${encodeURIComponent(id)}`));
+export async function deleteKeyAction(id: string): Promise<KeyResult> {
+  return run(() => callApi("DELETE", `/me/ai-keys/${encodeURIComponent(id)}`));
+}
 
-export const activateKeyAction = (id: string) => run(() => callApi("PUT", `/me/ai-keys/${encodeURIComponent(id)}/active`));
+export async function activateKeyAction(id: string): Promise<KeyResult> {
+  return run(() => callApi("PUT", `/me/ai-keys/${encodeURIComponent(id)}/active`));
+}

@@ -17,7 +17,7 @@ export async function TopicsPage({ searchParams }: { searchParams: Promise<Searc
   ]);
   const locale = toLocale(profile.locale);
   const tr = (key: string) => t(locale, key);
-  const topicOptions = Object.keys(result.facets?.topic ?? {}).map((v) => ({ value: v, label: tr(`topics.group.${v}`) }));
+  const topicOptions = Object.keys(result.facets?.topic ?? {}).filter((v) => v !== "all").map((v) => ({ value: v, label: tr(`topics.group.${v}`) }));
   const filters: ListFilterDef[] = [
     { key: "level", label: tr("list.f.level"), options: levelOptions(["A1", "A2"]) },
     { key: "topic", label: tr("list.f.topic"), options: topicOptions },
