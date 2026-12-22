@@ -30,6 +30,7 @@ App điện thoại (owner 2026-12-22, sau khi ok: "sửa cả bản web và app
 
 Ràng buộc:
 - Repo GitHub công khai: không commit key, `.env*`.
+- Owner chọn (2026-12-22): làm và kiểm thử xong thì báo owner trước; owner quyết mới deploy web và phát hành APK.
 - KHÔNG deploy, KHÔNG `db push` hay chạy migration/seed lên DB cloud. Kiểm trước khi chạy: DB đang trỏ tới phải là local. Migration chỉ thêm, không xoá/đổi cột cũ. Bước release trong `CLAUDE.md` không thuộc đợt này.
 - Theo `docs/decisions.md`: mockup trước, code UI sau (2026-11-15); kiểm 390/768/1440 px, sáng + tối; chữ hiển thị nằm trong i18n (vi + en).
 
