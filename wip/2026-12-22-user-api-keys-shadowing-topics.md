@@ -44,6 +44,17 @@ Ràng buộc:
 - Phạm vi hiện tại chỉ hiện IELTS (`packages/shared/src/nav.ts`, `PROGRAMS`).
 
 ## Mục: Mockup
+### Handoff
+Chưa viết code nào (phiên 1 chỉ đọc). Bước tiếp theo: viết mockup. Mockup là 1 demo chung ở `docs/specs/design/demo/` (xem `docs/specs/design/README.md`: luật đăng ký `EP.register`, kiểm tra cuối).
+Kế hoạch đã chốt:
+- File mới `demo/js/screens/topics.js` (id `topics`, prefix `tp`) + `demo/css/topics.css` (class `tp-…`, chỉ `var(--…)`, không mã màu). Thêm `<link>`/`<script>` vào `demo/index.html`: script đặt TRƯỚC `s1-account.js` (để chặn route `settings?tab=keys`), sau `list.js` không cần vì chỉ gọi `EP.list` lúc chạy.
+- Route: `#/ielts/topics` (52 chủ đề, 8 nhóm, câu A1–A2; dùng `EP.list.view(A, q, {id:'topics', kind:'page', size:12, filters:[nhóm], ...})`, thẻ như `card()` trong `screens/lists.js:40`); `#/ielts/topics/<slug>` (màn luyện: 8 câu, nghe / ghi âm / chấm; dùng lại kiểu màn shadowing `screens/s6-practice.js` `shPlayer` ~dòng 266; chỉ vài chủ đề có câu thật, còn lại dùng mẫu + ghi chú); `#/settings?tab=keys` (quản lý key: tối đa 5, chọn Gemini/OpenAI/Claude/Khác, ô địa chỉ https cho "Khác", chọn model từ danh sách hoặc gõ, chỉ hiện 4 ký tự cuối, nút Dùng/Xoá, báo đủ 5 key); `#/ielts/nokey?from=writing` (trạng thái "Thêm API key để dùng" + link tới `#/settings?tab=keys`; màn luyện chủ đề và chấm bài hiện đúng khối này khi kho key rỗng).
+- Kho key mẫu: `A.store('topics')` (mẫu có sẵn 1 key; xoá hết → thấy trạng thái chưa có key); `reset` xoá kho.
+- Menu: `demo/js/data.js` thêm mục `['topics','Hằng ngày','headphones']` vào `NAV` (cạnh `plan`, `practice`, `me`) và `['topics','Hằng ngày']` vào `TABS` (5 tab); thêm bản EN. Tab Cài đặt: thêm `['keys','API key']` vào mảng tab ở `screens/s1-account.js` `settingsPage` (~dòng 581); module `topics` tự vẽ thân trang + thanh tab.
+- Quyết định tự chọn (ghi vào Kết quả): nghe mp3 không cần key; chỉ bước chấm giọng bằng AI cần key. Tên mục nav "Hằng ngày" (route `/ielts/topics`).
+- Sau khi xong: chạy `tools/check-tokens.sh docs/specs/design/demo`, `node tools/check-shell.mjs`, `node tools/check-doc-links.mjs`, `node tools/mockup-screens-doc.mjs --write`, `node tools/mockup-audit.mjs`, `node tools/mockup-shots.mjs --module topics --only mobile|tablet|desktop` (390/768/1440 × sáng/tối, 1 trình duyệt, không song song). Cập nhật `docs/specs/design/screens/` (thêm `topics.md`, nhắc trong `README.md`) và 1 dòng `docs/decisions.md`. Đừng sửa `wip/index.md`.
+- Mới chỉ làm: không có file nào đổi ngoài plan này.
+
 - [ ] Mockup màn quản lý API key (trong Cài đặt) + trạng thái "chưa có key" ở màn chấm bài
 - [ ] Mockup mục nav mới + danh sách 50 chủ đề có phân trang + màn luyện
 - [ ] Kiểm 390/768/1440, sáng + tối; cập nhật docs thiết kế; ghi quyết định vào `docs/decisions.md`
