@@ -24,7 +24,7 @@ describe("key-crypto", () => {
 });
 
 describe("assertPublicHttps", () => {
-  for (const bad of ["http://example.com/v1", "https://127.0.0.1/v1", "https://10.1.2.3/v1", "https://localhost/v1", "https://user:pw@example.com/v1", "https://192.168.0.5/v1"]) {
+  for (const bad of ["http://example.com/v1", "https://127.0.0.1/v1", "https://10.1.2.3/v1", "https://localhost/v1", "https://user:pw@example.com/v1", "https://192.168.0.5/v1", "https://[::ffff:127.0.0.1]/v1", "https://[::ffff:a9fe:a9fe]/v1", "https://[64:ff9b::7f00:1]/v1"]) {
     it(`blocks ${bad}`, async () => {
       await expect(assertPublicHttps(bad)).rejects.toThrow();
     });

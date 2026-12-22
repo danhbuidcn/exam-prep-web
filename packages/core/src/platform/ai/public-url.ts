@@ -10,7 +10,8 @@ export function isPrivateIp(ip: string): boolean {
   const v4 = ip.match(/^(?:::ffff:)?(\d+\.\d+\.\d+\.\d+)$/i)?.[1];
   if (v4) return BLOCKED_V4.some((r) => r.test(v4));
   const v6 = ip.toLowerCase();
-  return v6 === "::" || v6 === "::1" || /^f[cd]/.test(v6) || /^fe[89ab]/.test(v6);
+  // IPv6 forms that embed an IPv4 address (mapped ::ffff:x:y, NAT64 64:ff9b::/96) are never a public API host.
+  return /^(::ffff:|64:ff9b:)/.test(v6) || v6 === "::" || v6 === "::1" || /^f[cd]/.test(v6) || /^fe[89ab]/.test(v6);
 }
 
 // Accepts only https URLs on a public host (no credentials, no private/loopback/link-local address).

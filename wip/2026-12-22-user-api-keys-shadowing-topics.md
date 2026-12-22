@@ -115,9 +115,15 @@ Phụ thuộc: Trang chủ đề
 ## Mục: Soát bảo mật
 Vai: tech-lead
 Phụ thuộc: App điện thoại
-- [ ] Soát: key lộ ra trình duyệt/log, người này đọc key người khác, gọi vào mạng nội bộ, secret bị commit
-- [ ] Sửa lỗi nặng và vừa; ghi phần còn lại
+- [x] Soát: key lộ ra trình duyệt/log, người này đọc key người khác, gọi vào mạng nội bộ, secret bị commit
+- [x] Sửa lỗi nặng và vừa; ghi phần còn lại
 ### Kết quả
+- Key lộ ra trình duyệt/log: không. API chỉ trả 4 ký tự cuối; cột `key_cipher` không được cấp quyền đọc cho `authenticated`; lỗi nhà cung cấp chỉ ghi mã HTTP; `redirect: "error"` chặn chuyển hướng.
+- Đọc key người khác: không. Mọi truy vấn có `user_id`; RLS chỉ cho chủ đọc; `activateKey`/`updateKeyModel`/`deleteKey` đều lọc theo chủ.
+- Secret bị commit: không. Chỉ có `.env.example` (giá trị trống); quét mẫu `AIza…`, `sk-…`, `sk-ant-` không thấy key thật (1 kết quả là dòng che key trong `scripts/ai-log-export.sh`).
+- **Lỗi vừa, đã sửa**: chặn mạng nội bộ bị lọt với IPv6 dạng nhúng IPv4 (`https://[::ffff:127.0.0.1]/`, `[::ffff:a9fe:a9fe]`, `[64:ff9b::7f00:1]`). Sửa `isPrivateIp` trong `public-url.ts`; thêm 3 ca vào `key-safety.test.ts` (đỏ trước, xanh sau; 36 test AI đạt, `tsc` sạch).
+- Còn lại (thấp, không sửa): (1) DNS đổi đáp án giữa lúc kiểm và lúc gọi (DNS rebinding) — cần chặn ở tầng kết nối, chỉ ảnh hưởng key "khác" do chính người dùng nhập; (2) tên model gõ tay đi thẳng vào đường dẫn của Gemini SDK, chỉ tới host Google.
+- Đã dọn: không chạy tiến trình nền.
 
 ## Mục: Kiểm thử
 Vai: qa
