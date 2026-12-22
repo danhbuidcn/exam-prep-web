@@ -30,8 +30,8 @@ App điện thoại (owner 2026-12-22, sau khi ok: "sửa cả bản web và app
 
 Ràng buộc:
 - Repo GitHub công khai: không commit key, `.env*`.
-- Owner chọn (2026-12-22): làm và kiểm thử xong thì báo owner trước; owner quyết mới deploy web và phát hành APK.
-- KHÔNG deploy, KHÔNG `db push` hay chạy migration/seed lên DB cloud. Kiểm trước khi chạy: DB đang trỏ tới phải là local. Migration chỉ thêm, không xoá/đổi cột cũ. Bước release trong `CLAUDE.md` không thuộc đợt này.
+- Owner đổi ý (2026-12-22): "làm xong thì tự commit và push lên git. và release". Chỉ 2 mục Release ở cuối được đụng PROD, và chỉ khi Kiểm thử đạt.
+- Mọi mục khác: KHÔNG deploy, KHÔNG `db push` hay chạy migration/seed lên DB cloud. Kiểm trước khi chạy: DB đang trỏ tới phải là local. Migration chỉ thêm, không xoá/đổi cột cũ. Release: xem 2 mục cuối.
 - Theo `docs/decisions.md`: mockup trước, code UI sau (2026-11-15); kiểm 390/768/1440 px, sáng + tối; chữ hiển thị nằm trong i18n (vi + en).
 
 Đọc:
@@ -110,4 +110,25 @@ Phụ thuộc: Soát bảo mật
 - [ ] Trên máy (docker, AI giả/không key thật): thêm 5 key, key thứ 6 bị từ chối; không key → không chấm được
 - [ ] Mục mới: ≥ 50 chủ đề, chuyển trang, nghe và luyện được; lộ trình không đổi
 - [ ] Chụp 390/768/1440 sáng + tối; ghi việc owner cần làm trước khi deploy (biến môi trường, migration)
+### Kết quả
+
+## Mục: Release chuẩn bị
+Vai: devops
+Phụ thuộc cứng: Giao diện key, Trang chủ đề, App điện thoại, Soát bảo mật, Kiểm thử
+Deploy: có
+- [ ] Đọc `### Kết quả` của Soát bảo mật và Kiểm thử. Còn lỗi nặng/vừa hoặc tiêu chí không đạt → dừng, ghi lý do, KHÔNG release
+- [ ] Đọc `docs/release.md`; tăng `version` 0.6.0, `versionCode` 9 (`apps/mobile/app.config.ts`, `package.json`); commit `chore(release): v0.6.0`, push; `scripts/release.sh 0.6.0 9 --dry-run`
+- [ ] Sao lưu DB PROD vào `~/backups/exam-prep-web/`, kiểm file mở được; rồi `db push --dry-run`: chỉ được có migration của đợt này
+- [ ] Tạo khoá mã hoá ngẫu nhiên cho API key người dùng, đặt vào env PROD trên Vercel và `apps/web/.env.local`. Không in ra log, không commit. Đã có khoá thì giữ, không tạo lại
+### Kết quả
+
+## Mục: Release
+Vai: devops
+Phụ thuộc cứng: Release chuẩn bị
+Deploy: có
+- [ ] `db push` migration; nạp chủ đề + mp3 lên PROD bằng script (chỉ thêm, không xoá dữ liệu cũ)
+- [ ] `scripts/release.sh 0.6.0 9` từ worktree sạch ở commit đã push (web → APK → tag + GitHub Release → `app_config`)
+- [ ] Kiểm PROD bằng tài khoản thử: đăng nhập, mục Hằng ngày chuyển trang + nghe được, thêm/xoá key giả, chưa key thì báo cần key. Xoá dữ liệu thử của mình
+- [ ] Web lỗi nặng → quay về bản deploy trước trên Vercel, ghi rõ; không xoá bảng, không khôi phục DB
+- [ ] Cập nhật `docs/decisions.md`, dòng `wip/index.md`; commit, push; ghi link web + APK vào Kết quả
 ### Kết quả
