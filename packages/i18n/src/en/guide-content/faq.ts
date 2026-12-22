@@ -90,8 +90,8 @@ export const guideFaqEn: FaqGroup[] = [
         a: "The grading page refreshes every 15 seconds, so wait a moment. Your submission is saved and you can view it again.",
       },
       {
-        q: "The app says AI is not set up.",
-        a: "Your work is still saved and will be graded once an admin turns AI on in Settings → Admin.",
+        q: "The app says I need to add an API key.",
+        a: "Go to Settings → Manage API keys and add your own key (Gemini, OpenAI, Claude or another service). Submitted work is still saved and will be graded once you add a key.",
       },
       {
         q: "Does a failed grading use up a turn?",

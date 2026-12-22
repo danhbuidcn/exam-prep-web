@@ -80,7 +80,7 @@ export const guideFaqVi: FaqGroup[] = [
         q: "Bài Viết nộp rồi mà chưa thấy kết quả.",
         a: "Trang chấm tự cập nhật mỗi 15 giây, bạn đợi một chút. Bài đã nộp vẫn được lưu và xem lại được.",
       },
-      { q: "App báo chưa cấu hình AI.", a: "Bài của bạn vẫn được lưu và sẽ được chấm sau khi quản trị viên bật AI ở Cài đặt → Quản trị." },
+      { q: "App báo cần thêm API key để dùng AI.", a: "Vào Cài đặt → Quản lý API key, thêm key của bạn (Gemini, OpenAI, Claude hoặc dịch vụ khác). Bài đã nộp vẫn được lưu và sẽ được chấm sau khi bạn thêm key." },
       { q: "Chấm lỗi có bị trừ lượt không?", a: "Nếu chấm chưa xong vì lỗi, lượt AI chưa bị trừ. Bạn thử lại." },
       {
         q: "Tôi không nói gì hoặc bỏ qua câu thì sao?",

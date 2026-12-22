@@ -82,13 +82,13 @@ Phụ thuộc: Mockup
 
 ## Mục: Giao diện key
 Phụ thuộc: Key phía máy chủ
-### Handoff
-- Đã làm (2026-12-22): trang `/settings/keys` (`apps/web/src/_pages/account/ai-keys/`, route `app/(app)/settings/keys/page.tsx`), i18n `aiKeys.*` (vi+en), hàng "Quản lý API key" trong Cài đặt, link "Thêm API key để dùng" ở gia sư, bài học, công cụ Viết, chấm Nói. `tsc`, eslint sạch.
-- Còn: (1) sửa test `ai-keys-manager.test.tsx` ca "blocks 'other'..." đang fail (kiểm `getAllByRole("combobox")[0]` / `getByRole("alert")`); (2) sửa FAQ `packages/i18n/src/{vi,en}/guide-content/faq.ts` dòng "chưa cấu hình AI" → hướng dẫn thêm key; (3) chạy lại vitest + tsc, tick 3 checkbox, ghi `### Kết quả`.
-- [ ] Màn quản lý key theo mockup
-- [ ] Trạng thái "Thêm API key để dùng" ở mọi chỗ có AI
-- [ ] Test component; cập nhật hướng dẫn trong app
+- [x] Màn quản lý key theo mockup
+- [x] Trạng thái "Thêm API key để dùng" ở mọi chỗ có AI
+- [x] Test component; cập nhật hướng dẫn trong app
 ### Kết quả
+- Trang `/settings/keys` (thêm/xoá/chọn key, model, chặn "khác" không https), hàng "Quản lý API key" trong Cài đặt, link "Thêm API key để dùng" ở gia sư, bài học, công cụ Viết, chấm Nói. i18n vi+en.
+- FAQ vi/en: mục "chưa cấu hình AI" đổi thành hướng dẫn thêm key.
+- Test: vitest ai-keys 8 ca đạt, i18n đạt, `tsc` web sạch.
 
 ## Mục: Trang chủ đề
 Phụ thuộc: Mockup, Nội dung chủ đề, Giao diện key
