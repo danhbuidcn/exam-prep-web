@@ -128,6 +128,13 @@ Phụ thuộc: App điện thoại
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Soát bảo mật
+### Handoff (2026-12-22 21:30)
+- Đã xong (chưa tick vì chưa đủ): Supabase local chạy (`npx supabase start`, API 54421, container `supabase_db_web`); đã seed 54 chủ đề + mp3 vào DB local (`node content/scripts/seed-s3.mjs --only dictation,daily-topics`, env từ `apps/web/.env.local`, trỏ local).
+- Test đạt: `ai-keys.int.test.ts` 4/4 (có ca key thứ 6 → 400, key không lộ); core 573 đạt (2 ca `progress.int.test.ts` đỏ khi chạy song song nhưng đạt khi chạy riêng: không liên quan mục này); api 101/101; web 202/202.
+- Đã thêm mục `topics` vào `tools/lists-e2e.mjs` (chưa commit). Chạy: `cd apps/web && npx next dev -H 127.0.0.1 -p 3002` (KHÔNG dùng `--turbopack`: favicon.ico lỗi 500), làm nóng bằng curl `/login` rồi `node tools/lists-e2e.mjs --only topics --out <dir>`. Kết quả: 12 mục/trang, 54 chủ đề, trang 2, quá trang cuối, tìm "morning" 54→1, lọc A2 54→27 đạt; không tràn ngang 390/1440 sáng+tối.
+- **LỖI tìm thấy**: console.error "two children with the same key `all`" trên `/ielts/topics`. Nguyên nhân nghi: `topicOptions` ở `apps/web/src/_pages/topics/ui/topics-page.tsx` lấy từ `result.facets.topic`, mà facet có khoá `all` → trùng với option "all" thêm sẵn ở `shared/ui/list-controls.tsx:90`. Cần xem `listTopicsPage` (`packages/core/src/modules/shadowing/application/practice-shadowing.ts` ~dòng 75) trả facets thế nào; sửa nhỏ nhất (lọc khoá `all` khỏi topicOptions, hoặc đổi facet), thêm test.
+- Còn lại: (1) sửa lỗi key trùng; (2) kiểm tay bằng trình duyệt: nghe mp3 + luyện `/ielts/topics/dt-…`, lộ trình không đổi (`/ielts/road` smoke); (3) UI keys `/settings/keys` thêm 5 key bằng AI giả + không key → báo "Thêm API key để dùng"; (4) ảnh 390/768/1440 sáng+tối (lists-e2e chỉ chụp 390/1440; thêm 768); (5) ghi `### Kết quả` gồm việc owner phải làm trước deploy: đặt `AI_KEYS_SECRET` ở env PROD, chạy migration `20261222100001_ai_keys.sql`, seed `daily-topics` + upload mp3 lên cloud, bỏ `GEMINI_*`. (6) Dọn: `npx supabase stop`, xoá scratchpad shots.
+- Đã dọn: tắt web dev server; Supabase local còn chạy (phiên sau tắt khi xong).
 - [ ] Trên máy (docker, AI giả/không key thật): thêm 5 key, key thứ 6 bị từ chối; không key → không chấm được
 - [ ] Mục mới: ≥ 50 chủ đề, chuyển trang, nghe và luyện được; lộ trình không đổi
 - [ ] Chụp 390/768/1440 sáng + tối; ghi việc owner cần làm trước khi deploy (biến môi trường, migration)
