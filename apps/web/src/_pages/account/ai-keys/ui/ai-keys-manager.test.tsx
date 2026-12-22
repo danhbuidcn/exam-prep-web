@@ -34,6 +34,7 @@ describe("AiKeysManager", () => {
   it("blocks 'other' without an https address and does not call the API", () => {
     render(<AiKeysManager keys={[]} locale="vi" />);
     fireEvent.change(screen.getAllByRole("combobox")[0], { target: { value: "other" } });
+    fireEvent.change(document.querySelector("input[list]")!, { target: { value: "my-model" } });
     fireEvent.change(document.querySelector('input[type="password"]')!, { target: { value: "sk-12345678" } });
     fireEvent.change(screen.getByPlaceholderText("https://api.example.com/v1"), { target: { value: "http://x.com" } });
     fireEvent.click(screen.getByText("Lưu key"));
