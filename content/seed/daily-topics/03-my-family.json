@@ -1,0 +1,32 @@
+{
+  "title": "My family",
+  "title_vi": "Gia đình tôi",
+  "cefr": "A1",
+  "topic": "people",
+  "sentences": [
+    {
+      "text": "There are four people in my family.",
+      "vi": "Gia đình tôi có bốn người."
+    },
+    {
+      "text": "My father is a driver.",
+      "vi": "Bố tôi là tài xế."
+    },
+    {
+      "text": "My mother is a teacher.",
+      "vi": "Mẹ tôi là giáo viên."
+    },
+    {
+      "text": "I have one younger brother.",
+      "vi": "Tôi có một em trai."
+    },
+    {
+      "text": "We eat dinner together every day.",
+      "vi": "Chúng tôi ăn tối cùng nhau mỗi ngày."
+    },
+    {
+      "text": "I love my family very much.",
+      "vi": "Tôi rất yêu gia đình mình."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "My job",
+  "title_vi": "Công việc của tôi",
+  "cefr": "A1",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "I work in a bank.",
+      "vi": "Tôi làm việc ở ngân hàng."
+    },
+    {
+      "text": "My work starts at eight thirty.",
+      "vi": "Công việc của tôi bắt đầu lúc tám giờ ba mươi."
+    },
+    {
+      "text": "I answer phone calls and emails.",
+      "vi": "Tôi trả lời điện thoại và thư điện tử."
+    },
+    {
+      "text": "My boss is kind and funny.",
+      "vi": "Sếp tôi tốt bụng và vui tính."
+    },
+    {
+      "text": "I have lunch with my team.",
+      "vi": "Tôi ăn trưa cùng nhóm của tôi."
+    },
+    {
+      "text": "I finish work at five.",
+      "vi": "Tôi tan làm lúc năm giờ."
+    }
+  ]
+}

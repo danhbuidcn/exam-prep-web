@@ -1,0 +1,32 @@
+{
+  "title": "Taking the bus",
+  "title_vi": "Đi xe buýt",
+  "cefr": "A1",
+  "topic": "transport",
+  "sentences": [
+    {
+      "text": "I take the bus to work.",
+      "vi": "Tôi đi xe buýt đi làm."
+    },
+    {
+      "text": "The bus stop is near my house.",
+      "vi": "Trạm xe buýt gần nhà tôi."
+    },
+    {
+      "text": "The bus comes every ten minutes.",
+      "vi": "Cứ mười phút có một chuyến xe buýt."
+    },
+    {
+      "text": "A ticket costs seven thousand dong.",
+      "vi": "Một vé giá bảy nghìn đồng."
+    },
+    {
+      "text": "I sit by the window.",
+      "vi": "Tôi ngồi cạnh cửa sổ."
+    },
+    {
+      "text": "Please tell me when we arrive.",
+      "vi": "Làm ơn báo tôi khi chúng ta đến nơi."
+    }
+  ]
+}

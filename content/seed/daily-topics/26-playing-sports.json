@@ -1,0 +1,32 @@
+{
+  "title": "Playing sports",
+  "title_vi": "Chơi thể thao",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "I love sports.",
+      "vi": "Tôi yêu thể thao."
+    },
+    {
+      "text": "I play badminton twice a week.",
+      "vi": "Tôi chơi cầu lông hai lần một tuần."
+    },
+    {
+      "text": "My friends and I go to the sports hall.",
+      "vi": "Tôi và bạn bè đến nhà thi đấu."
+    },
+    {
+      "text": "We play for one hour.",
+      "vi": "Chúng tôi chơi một tiếng."
+    },
+    {
+      "text": "After that, we are tired but happy.",
+      "vi": "Sau đó, chúng tôi mệt nhưng vui."
+    },
+    {
+      "text": "Sport is good for the body.",
+      "vi": "Thể thao tốt cho cơ thể."
+    }
+  ]
+}

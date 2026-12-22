@@ -54,10 +54,16 @@ Ràng buộc:
 - Còn lại (không sửa): link tiêu đề thẻ 20px như danh sách khác.
 
 ## Mục: Nội dung chủ đề
-- [ ] Xem định dạng bài shadowing đang có, chọn định dạng cho chủ đề
-- [ ] Viết ≥ 50 chủ đề hằng ngày, từ A1–A2
-- [ ] Script kiểm (đủ số chủ đề, đủ câu, không trùng) + tạo mp3
+- [x] Xem định dạng bài shadowing đang có, chọn định dạng cho chủ đề
+- [x] Viết ≥ 50 chủ đề hằng ngày, từ A1–A2
+- [x] Script kiểm (đủ số chủ đề, đủ câu, không trùng) + tạo mp3
 ### Kết quả
+- 54 chủ đề, 324 câu (6 câu/chủ đề, ≤ 12 từ/câu, kèm bản dịch vi) ở `content/seed/daily-topics/NN-slug.json` (27 chủ đề A1, 27 chủ đề A2). Cùng định dạng bài dictation/story (`title, title_vi, cefr, topic, sentences[{text, vi}]`), không có `blanks` → dùng lại được màn luyện shadowing "story".
+- Mp3: `content/seed/daily-topics-audio/<NN-slug>/<n>-<sha1(text)[:10]>.mp3` (5,4 MB, giọng Kokoro như dictation). `content/scripts/gen-dictation-audio.py` giờ chạy cả hai thư mục (`scripts/gen-dictation-audio.sh`); đường dẫn tương tự `audio_name` của dictation.
+- Kiểm: `node content/scripts/check-daily-topics.mjs --audio` → "54 topics, 324 sentences, 0 problems" (đủ ≥ 50 chủ đề, ≥ 5 câu, không trùng tên/câu, đủ mp3).
+- **Quyết định tự chọn**: tách thư mục riêng (không trộn vào `content/seed/dictation`, để không lẫn với bài dictation của lộ trình); `cefr` A1 cho 27 chủ đề đầu, A2 cho phần còn lại.
+- **Còn lại cho mục "Trang chủ đề"**: nạp vào DB (seed hiện chỉ đọc `dictation/`; cần thêm bước seed cho `daily-topics`, upload mp3, và cách tách khỏi dictation, ví dụ `topic`/`program`). Chưa chạy seed lên DB nào.
+- Đã dọn: không còn container Docker hay tiến trình nền.
 
 ## Mục: Key phía máy chủ
 Phụ thuộc: Mockup

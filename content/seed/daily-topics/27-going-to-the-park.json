@@ -1,0 +1,32 @@
+{
+  "title": "Going to the park",
+  "title_vi": "Đi công viên",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "The park is near my house.",
+      "vi": "Công viên gần nhà tôi."
+    },
+    {
+      "text": "Many people walk there in the morning.",
+      "vi": "Nhiều người đi bộ ở đó vào buổi sáng."
+    },
+    {
+      "text": "Children play on the grass.",
+      "vi": "Trẻ em chơi trên bãi cỏ."
+    },
+    {
+      "text": "I sit under a big tree.",
+      "vi": "Tôi ngồi dưới một cái cây lớn."
+    },
+    {
+      "text": "The air is fresh and clean.",
+      "vi": "Không khí trong lành và sạch."
+    },
+    {
+      "text": "I love this quiet place.",
+      "vi": "Tôi yêu nơi yên tĩnh này."
+    }
+  ]
+}

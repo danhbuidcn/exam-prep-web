@@ -1,0 +1,32 @@
+{
+  "title": "Numbers and prices",
+  "title_vi": "Số và giá cả",
+  "cefr": "A2",
+  "topic": "basics",
+  "sentences": [
+    {
+      "text": "I have two brothers and one sister.",
+      "vi": "Tôi có hai anh em trai và một chị gái."
+    },
+    {
+      "text": "There are seven days in a week.",
+      "vi": "Một tuần có bảy ngày."
+    },
+    {
+      "text": "The book costs twelve dollars.",
+      "vi": "Cuốn sách giá mười hai đô la."
+    },
+    {
+      "text": "My phone number has ten numbers.",
+      "vi": "Số điện thoại của tôi có mười chữ số."
+    },
+    {
+      "text": "I am in room number thirty.",
+      "vi": "Tôi ở phòng số ba mươi."
+    },
+    {
+      "text": "Can you say that again?",
+      "vi": "Bạn nói lại được không?"
+    }
+  ]
+}

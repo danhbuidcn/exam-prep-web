@@ -1,0 +1,32 @@
+{
+  "title": "Giving simple opinions",
+  "title_vi": "Nêu ý kiến đơn giản",
+  "cefr": "A2",
+  "topic": "communication",
+  "sentences": [
+    {
+      "text": "I think this movie is great.",
+      "vi": "Tôi nghĩ bộ phim này rất hay."
+    },
+    {
+      "text": "I do not like spicy food.",
+      "vi": "Tôi không thích đồ cay."
+    },
+    {
+      "text": "In my opinion, it is a good idea.",
+      "vi": "Theo tôi, đó là một ý hay."
+    },
+    {
+      "text": "I agree with you.",
+      "vi": "Tôi đồng ý với bạn."
+    },
+    {
+      "text": "I am not sure about that.",
+      "vi": "Tôi không chắc về điều đó."
+    },
+    {
+      "text": "What do you think?",
+      "vi": "Bạn nghĩ sao?"
+    }
+  ]
+}

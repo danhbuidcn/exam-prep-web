@@ -1,0 +1,32 @@
+{
+  "title": "Watching a movie",
+  "title_vi": "Xem phim",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "Let us go to the cinema tonight.",
+      "vi": "Tối nay mình đi xem phim nhé."
+    },
+    {
+      "text": "The film starts at seven thirty.",
+      "vi": "Phim bắt đầu lúc bảy giờ ba mươi."
+    },
+    {
+      "text": "I buy two tickets and some popcorn.",
+      "vi": "Tôi mua hai vé và ít bỏng ngô."
+    },
+    {
+      "text": "The story is exciting.",
+      "vi": "Câu chuyện rất hấp dẫn."
+    },
+    {
+      "text": "The actors are very good.",
+      "vi": "Các diễn viên rất giỏi."
+    },
+    {
+      "text": "I really enjoyed the movie.",
+      "vi": "Tôi rất thích bộ phim."
+    }
+  ]
+}

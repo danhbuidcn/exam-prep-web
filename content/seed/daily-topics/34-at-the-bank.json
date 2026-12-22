@@ -1,0 +1,32 @@
+{
+  "title": "At the bank",
+  "title_vi": "Ở ngân hàng",
+  "cefr": "A2",
+  "topic": "services",
+  "sentences": [
+    {
+      "text": "I need to go to the bank.",
+      "vi": "Tôi cần đến ngân hàng."
+    },
+    {
+      "text": "I want to open an account.",
+      "vi": "Tôi muốn mở một tài khoản."
+    },
+    {
+      "text": "Please show me your ID card.",
+      "vi": "Xin cho tôi xem thẻ căn cước."
+    },
+    {
+      "text": "Fill in this form, please.",
+      "vi": "Xin điền vào mẫu này."
+    },
+    {
+      "text": "Your card will be ready in a week.",
+      "vi": "Thẻ của bạn sẽ sẵn sàng sau một tuần."
+    },
+    {
+      "text": "Thank you very much.",
+      "vi": "Cảm ơn bạn rất nhiều."
+    }
+  ]
+}

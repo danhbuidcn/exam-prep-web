@@ -1,0 +1,32 @@
+{
+  "title": "Cooking dinner",
+  "title_vi": "Nấu bữa tối",
+  "cefr": "A1",
+  "topic": "food",
+  "sentences": [
+    {
+      "text": "I cook dinner every evening.",
+      "vi": "Tôi nấu bữa tối mỗi buổi chiều."
+    },
+    {
+      "text": "First, I wash the vegetables.",
+      "vi": "Đầu tiên, tôi rửa rau."
+    },
+    {
+      "text": "Then I cut the meat into small pieces.",
+      "vi": "Sau đó tôi cắt thịt thành miếng nhỏ."
+    },
+    {
+      "text": "I put some oil in the pan.",
+      "vi": "Tôi cho một ít dầu vào chảo."
+    },
+    {
+      "text": "The smell is very nice.",
+      "vi": "Mùi rất thơm."
+    },
+    {
+      "text": "Dinner is ready!",
+      "vi": "Bữa tối xong rồi!"
+    }
+  ]
+}

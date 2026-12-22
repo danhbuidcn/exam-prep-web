@@ -1,0 +1,32 @@
+{
+  "title": "Ordering coffee",
+  "title_vi": "Gọi cà phê",
+  "cefr": "A1",
+  "topic": "food",
+  "sentences": [
+    {
+      "text": "Good morning. What would you like?",
+      "vi": "Chào buổi sáng. Bạn muốn dùng gì?"
+    },
+    {
+      "text": "I would like a coffee with milk.",
+      "vi": "Tôi muốn một ly cà phê sữa."
+    },
+    {
+      "text": "Hot or iced?",
+      "vi": "Nóng hay đá?"
+    },
+    {
+      "text": "Iced, please.",
+      "vi": "Cho tôi đá nhé."
+    },
+    {
+      "text": "That is thirty thousand dong.",
+      "vi": "Tổng cộng ba mươi nghìn đồng."
+    },
+    {
+      "text": "Here you are. Thank you.",
+      "vi": "Của bạn đây. Cảm ơn bạn."
+    }
+  ]
+}

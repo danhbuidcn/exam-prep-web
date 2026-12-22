@@ -17,8 +17,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SEED = ROOT / "content/seed/dictation"
-OUT = ROOT / "content/seed/dictation-audio"
+# (lesson folder, audio folder): dictation lessons and the daily shadowing topics share one file format.
+SETS = [
+    (ROOT / "content/seed/dictation", ROOT / "content/seed/dictation-audio"),
+    (ROOT / "content/seed/daily-topics", ROOT / "content/seed/daily-topics-audio"),
+]
 CACHE = ROOT / ".cache/tts"
 VOICE = "bf_emma"
 LANG = "en-gb"
@@ -35,9 +38,10 @@ def main() -> int:
 
     kokoro = Kokoro(str(CACHE / "kokoro-v1.0.onnx"), str(CACHE / "voices-v1.0.bin"))
     made = kept = 0
-    for lesson_file in sorted(SEED.glob("*.json")):
+    lessons = [(file, out) for seed, out in SETS for file in sorted(seed.glob("*.json"))]
+    for lesson_file, out in lessons:
         lesson = json.loads(lesson_file.read_text("utf-8"))
-        folder = OUT / lesson_file.stem
+        folder = out / lesson_file.stem
         folder.mkdir(parents=True, exist_ok=True)
         wanted = set()
         for index, sentence in enumerate(lesson["sentences"]):

@@ -1,0 +1,32 @@
+{
+  "title": "My dream job",
+  "title_vi": "Công việc mơ ước",
+  "cefr": "A2",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "I want to be a doctor.",
+      "vi": "Tôi muốn trở thành bác sĩ."
+    },
+    {
+      "text": "I like to help sick people.",
+      "vi": "Tôi thích giúp đỡ người bệnh."
+    },
+    {
+      "text": "I must study hard for many years.",
+      "vi": "Tôi phải học chăm chỉ nhiều năm."
+    },
+    {
+      "text": "It is not easy, but I try.",
+      "vi": "Không dễ, nhưng tôi cố gắng."
+    },
+    {
+      "text": "My parents support me.",
+      "vi": "Bố mẹ ủng hộ tôi."
+    },
+    {
+      "text": "One day my dream will come true.",
+      "vi": "Một ngày nào đó giấc mơ của tôi sẽ thành sự thật."
+    }
+  ]
+}

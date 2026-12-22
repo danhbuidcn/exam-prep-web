@@ -1,0 +1,32 @@
+{
+  "title": "At school",
+  "title_vi": "Ở trường",
+  "cefr": "A1",
+  "topic": "school",
+  "sentences": [
+    {
+      "text": "I go to school by bike.",
+      "vi": "Tôi đi học bằng xe đạp."
+    },
+    {
+      "text": "My first class is math.",
+      "vi": "Tiết đầu tiên của tôi là toán."
+    },
+    {
+      "text": "The teacher writes on the board.",
+      "vi": "Giáo viên viết lên bảng."
+    },
+    {
+      "text": "I open my book and listen.",
+      "vi": "Tôi mở sách và lắng nghe."
+    },
+    {
+      "text": "At noon we eat in the canteen.",
+      "vi": "Buổi trưa chúng tôi ăn ở căng tin."
+    },
+    {
+      "text": "I like my school very much.",
+      "vi": "Tôi rất thích trường của mình."
+    }
+  ]
+}

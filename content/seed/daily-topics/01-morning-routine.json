@@ -1,0 +1,32 @@
+{
+  "title": "Morning routine",
+  "title_vi": "Buổi sáng của tôi",
+  "cefr": "A1",
+  "topic": "daily-life",
+  "sentences": [
+    {
+      "text": "I wake up at six o'clock.",
+      "vi": "Tôi dậy lúc sáu giờ."
+    },
+    {
+      "text": "I wash my face and brush my teeth.",
+      "vi": "Tôi rửa mặt và đánh răng."
+    },
+    {
+      "text": "I eat bread and eggs for breakfast.",
+      "vi": "Tôi ăn bánh mì và trứng cho bữa sáng."
+    },
+    {
+      "text": "I drink a cup of tea.",
+      "vi": "Tôi uống một tách trà."
+    },
+    {
+      "text": "I put on my clothes and shoes.",
+      "vi": "Tôi mặc quần áo và đi giày."
+    },
+    {
+      "text": "Then I leave the house at seven.",
+      "vi": "Sau đó tôi ra khỏi nhà lúc bảy giờ."
+    }
+  ]
+}

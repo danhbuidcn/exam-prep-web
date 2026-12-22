@@ -1,0 +1,32 @@
+{
+  "title": "My hobbies",
+  "title_vi": "Sở thích của tôi",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "I have many hobbies.",
+      "vi": "Tôi có nhiều sở thích."
+    },
+    {
+      "text": "I like reading and drawing.",
+      "vi": "Tôi thích đọc sách và vẽ."
+    },
+    {
+      "text": "Sometimes I play the guitar.",
+      "vi": "Thỉnh thoảng tôi chơi đàn ghi-ta."
+    },
+    {
+      "text": "I also enjoy cooking for friends.",
+      "vi": "Tôi cũng thích nấu ăn cho bạn bè."
+    },
+    {
+      "text": "My hobbies make me happy.",
+      "vi": "Sở thích làm tôi vui."
+    },
+    {
+      "text": "What do you like to do?",
+      "vi": "Bạn thích làm gì?"
+    }
+  ]
+}

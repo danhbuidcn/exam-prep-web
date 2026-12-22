@@ -1,0 +1,32 @@
+{
+  "title": "Shopping for clothes",
+  "title_vi": "Mua quần áo",
+  "cefr": "A2",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "I want to buy a new shirt.",
+      "vi": "Tôi muốn mua một chiếc áo sơ mi mới."
+    },
+    {
+      "text": "Do you have this in blue?",
+      "vi": "Bạn có cái này màu xanh không?"
+    },
+    {
+      "text": "Can I try it on?",
+      "vi": "Tôi mặc thử được không?"
+    },
+    {
+      "text": "It is a little too big.",
+      "vi": "Nó hơi rộng."
+    },
+    {
+      "text": "Do you have a smaller size?",
+      "vi": "Bạn có cỡ nhỏ hơn không?"
+    },
+    {
+      "text": "I will take it.",
+      "vi": "Tôi sẽ lấy cái này."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Sorry and thank you",
+  "title_vi": "Xin lỗi và cảm ơn",
+  "cefr": "A2",
+  "topic": "communication",
+  "sentences": [
+    {
+      "text": "I am sorry I am late.",
+      "vi": "Xin lỗi tôi đến muộn."
+    },
+    {
+      "text": "That is OK. Do not worry.",
+      "vi": "Không sao. Đừng lo."
+    },
+    {
+      "text": "Thanks a lot for waiting.",
+      "vi": "Cảm ơn bạn rất nhiều vì đã đợi."
+    },
+    {
+      "text": "You are welcome.",
+      "vi": "Không có gì."
+    },
+    {
+      "text": "Excuse me, may I come in?",
+      "vi": "Xin lỗi, tôi vào được không?"
+    },
+    {
+      "text": "Of course. Please sit down.",
+      "vi": "Tất nhiên rồi. Mời bạn ngồi."
+    }
+  ]
+}

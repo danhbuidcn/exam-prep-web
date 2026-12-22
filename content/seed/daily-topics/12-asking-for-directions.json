@@ -1,0 +1,32 @@
+{
+  "title": "Asking for directions",
+  "title_vi": "Hỏi đường",
+  "cefr": "A1",
+  "topic": "transport",
+  "sentences": [
+    {
+      "text": "Excuse me, where is the post office?",
+      "vi": "Xin lỗi, bưu điện ở đâu?"
+    },
+    {
+      "text": "Go straight for two hundred meters.",
+      "vi": "Đi thẳng hai trăm mét."
+    },
+    {
+      "text": "Turn left at the traffic light.",
+      "vi": "Rẽ trái ở đèn giao thông."
+    },
+    {
+      "text": "It is next to the bank.",
+      "vi": "Nó ở cạnh ngân hàng."
+    },
+    {
+      "text": "Is it far from here?",
+      "vi": "Chỗ đó có xa đây không?"
+    },
+    {
+      "text": "No, it is only five minutes on foot.",
+      "vi": "Không, chỉ đi bộ năm phút thôi."
+    }
+  ]
+}

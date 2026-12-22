@@ -1,0 +1,32 @@
+{
+  "title": "Making a phone call",
+  "title_vi": "Gọi điện thoại",
+  "cefr": "A2",
+  "topic": "communication",
+  "sentences": [
+    {
+      "text": "Hello, can I speak to Mr. Binh?",
+      "vi": "Xin chào, cho tôi gặp ông Bình được không?"
+    },
+    {
+      "text": "He is not here right now.",
+      "vi": "Bây giờ ông ấy không có ở đây."
+    },
+    {
+      "text": "Can I leave a message?",
+      "vi": "Tôi có thể để lại lời nhắn không?"
+    },
+    {
+      "text": "Please ask him to call me back.",
+      "vi": "Xin nhờ ông ấy gọi lại cho tôi."
+    },
+    {
+      "text": "My number is zero nine one two.",
+      "vi": "Số của tôi là không chín một hai."
+    },
+    {
+      "text": "Thank you. Goodbye.",
+      "vi": "Cảm ơn bạn. Tạm biệt."
+    }
+  ]
+}

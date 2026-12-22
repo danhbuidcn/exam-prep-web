@@ -1,0 +1,32 @@
+{
+  "title": "At the restaurant",
+  "title_vi": "Ở nhà hàng",
+  "cefr": "A1",
+  "topic": "food",
+  "sentences": [
+    {
+      "text": "A table for two, please.",
+      "vi": "Cho tôi một bàn cho hai người."
+    },
+    {
+      "text": "Can I see the menu?",
+      "vi": "Cho tôi xem thực đơn được không?"
+    },
+    {
+      "text": "I would like fried rice and soup.",
+      "vi": "Tôi muốn cơm chiên và súp."
+    },
+    {
+      "text": "The food is very good.",
+      "vi": "Đồ ăn rất ngon."
+    },
+    {
+      "text": "Can we have the bill, please?",
+      "vi": "Cho chúng tôi xin hoá đơn nhé?"
+    },
+    {
+      "text": "We will come again soon.",
+      "vi": "Chúng tôi sẽ sớm quay lại."
+    }
+  ]
+}

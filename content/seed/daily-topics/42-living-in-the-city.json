@@ -1,0 +1,32 @@
+{
+  "title": "Living in the city",
+  "title_vi": "Sống ở thành phố",
+  "cefr": "A2",
+  "topic": "places",
+  "sentences": [
+    {
+      "text": "I live in a big city.",
+      "vi": "Tôi sống ở một thành phố lớn."
+    },
+    {
+      "text": "There are many cars and people.",
+      "vi": "Có nhiều xe và người."
+    },
+    {
+      "text": "The city is busy and noisy.",
+      "vi": "Thành phố bận rộn và ồn ào."
+    },
+    {
+      "text": "But there are many shops and cafes.",
+      "vi": "Nhưng có nhiều cửa hàng và quán cà phê."
+    },
+    {
+      "text": "Everything is close to my home.",
+      "vi": "Mọi thứ đều gần nhà tôi."
+    },
+    {
+      "text": "I like the city life.",
+      "vi": "Tôi thích cuộc sống thành phố."
+    }
+  ]
+}

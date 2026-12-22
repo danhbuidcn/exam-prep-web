@@ -1,0 +1,32 @@
+{
+  "title": "The weather",
+  "title_vi": "Thời tiết",
+  "cefr": "A1",
+  "topic": "weather",
+  "sentences": [
+    {
+      "text": "It is sunny and hot today.",
+      "vi": "Hôm nay trời nắng và nóng."
+    },
+    {
+      "text": "Yesterday it rained all day.",
+      "vi": "Hôm qua trời mưa cả ngày."
+    },
+    {
+      "text": "In winter it is cold in the north.",
+      "vi": "Mùa đông miền Bắc lạnh."
+    },
+    {
+      "text": "I take an umbrella when it rains.",
+      "vi": "Tôi mang ô khi trời mưa."
+    },
+    {
+      "text": "I like cool and windy days.",
+      "vi": "Tôi thích những ngày mát và có gió."
+    },
+    {
+      "text": "What is the weather like today?",
+      "vi": "Hôm nay thời tiết thế nào?"
+    }
+  ]
+}

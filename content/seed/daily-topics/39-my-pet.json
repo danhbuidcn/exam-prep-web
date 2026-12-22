@@ -1,0 +1,32 @@
+{
+  "title": "My pet",
+  "title_vi": "Thú cưng của tôi",
+  "cefr": "A2",
+  "topic": "animals",
+  "sentences": [
+    {
+      "text": "I have a small dog.",
+      "vi": "Tôi có một chú chó nhỏ."
+    },
+    {
+      "text": "His name is Lucky.",
+      "vi": "Tên nó là Lucky."
+    },
+    {
+      "text": "He has white and brown fur.",
+      "vi": "Nó có bộ lông trắng và nâu."
+    },
+    {
+      "text": "He likes to run in the garden.",
+      "vi": "Nó thích chạy trong vườn."
+    },
+    {
+      "text": "I give him food twice a day.",
+      "vi": "Tôi cho nó ăn hai lần một ngày."
+    },
+    {
+      "text": "He is my good friend.",
+      "vi": "Nó là người bạn tốt của tôi."
+    }
+  ]
+}

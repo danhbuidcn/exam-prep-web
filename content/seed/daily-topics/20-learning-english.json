@@ -1,0 +1,32 @@
+{
+  "title": "Learning English",
+  "title_vi": "Học tiếng Anh",
+  "cefr": "A1",
+  "topic": "school",
+  "sentences": [
+    {
+      "text": "I study English every day.",
+      "vi": "Tôi học tiếng Anh mỗi ngày."
+    },
+    {
+      "text": "I learn ten new words each morning.",
+      "vi": "Tôi học mười từ mới mỗi sáng."
+    },
+    {
+      "text": "I listen to songs in English.",
+      "vi": "Tôi nghe các bài hát tiếng Anh."
+    },
+    {
+      "text": "Speaking is difficult for me.",
+      "vi": "Nói là điều khó với tôi."
+    },
+    {
+      "text": "I practice with my friends.",
+      "vi": "Tôi luyện tập với bạn bè."
+    },
+    {
+      "text": "Little by little, I get better.",
+      "vi": "Từng chút một, tôi tiến bộ hơn."
+    }
+  ]
+}

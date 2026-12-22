@@ -1,0 +1,32 @@
+{
+  "title": "At the pharmacy",
+  "title_vi": "Ở hiệu thuốc",
+  "cefr": "A2",
+  "topic": "health",
+  "sentences": [
+    {
+      "text": "Good afternoon. How can I help you?",
+      "vi": "Chào buổi chiều. Tôi giúp gì được cho bạn?"
+    },
+    {
+      "text": "I have a cough.",
+      "vi": "Tôi bị ho."
+    },
+    {
+      "text": "Do you have any cough medicine?",
+      "vi": "Bạn có thuốc ho không?"
+    },
+    {
+      "text": "Take one pill after each meal.",
+      "vi": "Uống một viên sau mỗi bữa ăn."
+    },
+    {
+      "text": "Is it safe for children?",
+      "vi": "Nó có an toàn cho trẻ em không?"
+    },
+    {
+      "text": "Yes, but ask a doctor first.",
+      "vi": "Có, nhưng hãy hỏi bác sĩ trước."
+    }
+  ]
+}

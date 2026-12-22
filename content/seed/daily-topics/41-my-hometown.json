@@ -1,0 +1,32 @@
+{
+  "title": "My hometown",
+  "title_vi": "Quê hương tôi",
+  "cefr": "A2",
+  "topic": "places",
+  "sentences": [
+    {
+      "text": "My hometown is a small town.",
+      "vi": "Quê tôi là một thị trấn nhỏ."
+    },
+    {
+      "text": "It is near a big river.",
+      "vi": "Nó gần một con sông lớn."
+    },
+    {
+      "text": "People there are kind and friendly.",
+      "vi": "Người ở đó tốt bụng và thân thiện."
+    },
+    {
+      "text": "The food is cheap and tasty.",
+      "vi": "Đồ ăn rẻ và ngon."
+    },
+    {
+      "text": "I go back every New Year.",
+      "vi": "Tôi về quê mỗi dịp Tết."
+    },
+    {
+      "text": "I miss it very much.",
+      "vi": "Tôi rất nhớ nơi đó."
+    }
+  ]
+}

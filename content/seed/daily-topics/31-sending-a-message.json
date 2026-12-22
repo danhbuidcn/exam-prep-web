@@ -1,0 +1,32 @@
+{
+  "title": "Sending a message",
+  "title_vi": "Nhắn tin",
+  "cefr": "A2",
+  "topic": "communication",
+  "sentences": [
+    {
+      "text": "I send messages to my friends.",
+      "vi": "Tôi nhắn tin cho bạn bè."
+    },
+    {
+      "text": "I write short and simple words.",
+      "vi": "Tôi viết những từ ngắn và đơn giản."
+    },
+    {
+      "text": "Sometimes I send a photo.",
+      "vi": "Thỉnh thoảng tôi gửi một bức ảnh."
+    },
+    {
+      "text": "My mother calls me every night.",
+      "vi": "Mẹ gọi cho tôi mỗi tối."
+    },
+    {
+      "text": "I turn off my phone at bedtime.",
+      "vi": "Tôi tắt điện thoại khi đi ngủ."
+    },
+    {
+      "text": "Good night, see you tomorrow.",
+      "vi": "Chúc ngủ ngon, mai gặp lại."
+    }
+  ]
+}

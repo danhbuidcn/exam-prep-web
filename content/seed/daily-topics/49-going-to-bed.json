@@ -1,0 +1,32 @@
+{
+  "title": "Going to bed",
+  "title_vi": "Đi ngủ",
+  "cefr": "A2",
+  "topic": "daily-life",
+  "sentences": [
+    {
+      "text": "I am tired after a long day.",
+      "vi": "Tôi mệt sau một ngày dài."
+    },
+    {
+      "text": "I take a warm shower.",
+      "vi": "Tôi tắm nước ấm."
+    },
+    {
+      "text": "I read a few pages of a book.",
+      "vi": "Tôi đọc vài trang sách."
+    },
+    {
+      "text": "I turn off the light at ten thirty.",
+      "vi": "Tôi tắt đèn lúc mười giờ ba mươi."
+    },
+    {
+      "text": "I close my eyes and sleep.",
+      "vi": "Tôi nhắm mắt và ngủ."
+    },
+    {
+      "text": "Good night.",
+      "vi": "Chúc ngủ ngon."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Days of the week",
+  "title_vi": "Các ngày trong tuần",
+  "cefr": "A2",
+  "topic": "basics",
+  "sentences": [
+    {
+      "text": "Monday is the first day of work.",
+      "vi": "Thứ Hai là ngày làm việc đầu tiên."
+    },
+    {
+      "text": "On Tuesday I have English class.",
+      "vi": "Thứ Ba tôi có lớp tiếng Anh."
+    },
+    {
+      "text": "I go swimming on Wednesday.",
+      "vi": "Tôi đi bơi vào thứ Tư."
+    },
+    {
+      "text": "Friday is my favorite day.",
+      "vi": "Thứ Sáu là ngày tôi thích nhất."
+    },
+    {
+      "text": "On Saturday I meet my friends.",
+      "vi": "Thứ Bảy tôi gặp bạn bè."
+    },
+    {
+      "text": "Sunday is for my family.",
+      "vi": "Chủ nhật dành cho gia đình tôi."
+    }
+  ]
+}

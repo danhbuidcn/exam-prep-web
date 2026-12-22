@@ -1,0 +1,32 @@
+{
+  "title": "At the zoo",
+  "title_vi": "Ở sở thú",
+  "cefr": "A2",
+  "topic": "animals",
+  "sentences": [
+    {
+      "text": "We visit the zoo on Sunday.",
+      "vi": "Chúng tôi đi sở thú vào Chủ nhật."
+    },
+    {
+      "text": "The elephants are very big.",
+      "vi": "Những con voi rất to."
+    },
+    {
+      "text": "The monkeys jump from tree to tree.",
+      "vi": "Những con khỉ nhảy từ cây này sang cây khác."
+    },
+    {
+      "text": "I give some leaves to the giraffe.",
+      "vi": "Tôi cho hươu cao cổ ít lá."
+    },
+    {
+      "text": "The children laugh a lot.",
+      "vi": "Bọn trẻ cười rất nhiều."
+    },
+    {
+      "text": "It is a great day.",
+      "vi": "Đó là một ngày tuyệt vời."
+    }
+  ]
+}

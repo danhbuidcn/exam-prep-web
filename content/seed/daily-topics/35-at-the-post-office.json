@@ -1,0 +1,32 @@
+{
+  "title": "At the post office",
+  "title_vi": "Ở bưu điện",
+  "cefr": "A2",
+  "topic": "services",
+  "sentences": [
+    {
+      "text": "I want to send a parcel.",
+      "vi": "Tôi muốn gửi một bưu kiện."
+    },
+    {
+      "text": "Where do you want to send it?",
+      "vi": "Bạn muốn gửi đi đâu?"
+    },
+    {
+      "text": "It is for my uncle in Da Nang.",
+      "vi": "Nó dành cho chú tôi ở Đà Nẵng."
+    },
+    {
+      "text": "How long will it take?",
+      "vi": "Mất bao lâu?"
+    },
+    {
+      "text": "It will arrive in three days.",
+      "vi": "Nó sẽ đến trong ba ngày."
+    },
+    {
+      "text": "That is fifty thousand dong.",
+      "vi": "Giá là năm mươi nghìn đồng."
+    }
+  ]
+}

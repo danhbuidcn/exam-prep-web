@@ -1,0 +1,32 @@
+{
+  "title": "At the market",
+  "title_vi": "Ở chợ",
+  "cefr": "A2",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "The market is full of people.",
+      "vi": "Chợ đầy người."
+    },
+    {
+      "text": "I buy vegetables and fish.",
+      "vi": "Tôi mua rau và cá."
+    },
+    {
+      "text": "How much is one kilo of tomatoes?",
+      "vi": "Một ký cà chua giá bao nhiêu?"
+    },
+    {
+      "text": "That is too expensive.",
+      "vi": "Cái đó đắt quá."
+    },
+    {
+      "text": "Can you give me a lower price?",
+      "vi": "Bạn giảm giá cho tôi được không?"
+    },
+    {
+      "text": "OK, I will buy two kilos.",
+      "vi": "Được, tôi sẽ mua hai ký."
+    }
+  ]
+}

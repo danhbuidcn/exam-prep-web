@@ -1,0 +1,32 @@
+{
+  "title": "Weekend plans",
+  "title_vi": "Kế hoạch cuối tuần",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "What are you doing this weekend?",
+      "vi": "Cuối tuần này bạn làm gì?"
+    },
+    {
+      "text": "I am going to visit my grandparents.",
+      "vi": "Tôi sẽ đến thăm ông bà."
+    },
+    {
+      "text": "We will have lunch at their house.",
+      "vi": "Chúng tôi sẽ ăn trưa ở nhà ông bà."
+    },
+    {
+      "text": "In the afternoon, I want to rest.",
+      "vi": "Buổi chiều, tôi muốn nghỉ ngơi."
+    },
+    {
+      "text": "On Sunday, I will clean my room.",
+      "vi": "Chủ nhật, tôi sẽ dọn phòng."
+    },
+    {
+      "text": "I hope it is a nice weekend.",
+      "vi": "Tôi hy vọng đó là một cuối tuần vui."
+    }
+  ]
+}

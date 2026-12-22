@@ -1,0 +1,32 @@
+{
+  "title": "Booking a hotel",
+  "title_vi": "Đặt phòng khách sạn",
+  "cefr": "A1",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "I would like to book a room.",
+      "vi": "Tôi muốn đặt một phòng."
+    },
+    {
+      "text": "For two nights, please.",
+      "vi": "Cho hai đêm nhé."
+    },
+    {
+      "text": "Is breakfast included?",
+      "vi": "Có bao gồm bữa sáng không?"
+    },
+    {
+      "text": "The room has a nice view.",
+      "vi": "Phòng có tầm nhìn đẹp."
+    },
+    {
+      "text": "What time is check-out?",
+      "vi": "Mấy giờ phải trả phòng?"
+    },
+    {
+      "text": "Thank you for your help.",
+      "vi": "Cảm ơn sự giúp đỡ của bạn."
+    }
+  ]
+}

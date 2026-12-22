@@ -1,0 +1,32 @@
+{
+  "title": "At the airport",
+  "title_vi": "Ở sân bay",
+  "cefr": "A1",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "I am at the airport now.",
+      "vi": "Bây giờ tôi đang ở sân bay."
+    },
+    {
+      "text": "I show my passport at the desk.",
+      "vi": "Tôi đưa hộ chiếu ở quầy."
+    },
+    {
+      "text": "My bag is not heavy.",
+      "vi": "Túi của tôi không nặng."
+    },
+    {
+      "text": "The flight leaves at ten past two.",
+      "vi": "Chuyến bay cất cánh lúc hai giờ mười."
+    },
+    {
+      "text": "Please go to gate number five.",
+      "vi": "Xin hãy đến cổng số năm."
+    },
+    {
+      "text": "We are ready to fly.",
+      "vi": "Chúng tôi sẵn sàng bay."
+    }
+  ]
+}

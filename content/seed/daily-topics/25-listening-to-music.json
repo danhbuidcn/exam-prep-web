@@ -1,0 +1,32 @@
+{
+  "title": "Listening to music",
+  "title_vi": "Nghe nhạc",
+  "cefr": "A1",
+  "topic": "leisure",
+  "sentences": [
+    {
+      "text": "I listen to music every day.",
+      "vi": "Tôi nghe nhạc mỗi ngày."
+    },
+    {
+      "text": "I like slow and quiet songs.",
+      "vi": "Tôi thích những bài hát chậm và nhẹ nhàng."
+    },
+    {
+      "text": "Music helps me relax.",
+      "vi": "Âm nhạc giúp tôi thư giãn."
+    },
+    {
+      "text": "I use my phone and my headphones.",
+      "vi": "Tôi dùng điện thoại và tai nghe."
+    },
+    {
+      "text": "My sister sings very well.",
+      "vi": "Chị tôi hát rất hay."
+    },
+    {
+      "text": "We sing together at home.",
+      "vi": "Chúng tôi cùng hát ở nhà."
+    }
+  ]
+}

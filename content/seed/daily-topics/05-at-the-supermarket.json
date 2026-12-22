@@ -1,0 +1,32 @@
+{
+  "title": "At the supermarket",
+  "title_vi": "Ở siêu thị",
+  "cefr": "A1",
+  "topic": "shopping",
+  "sentences": [
+    {
+      "text": "I go to the supermarket on Sunday.",
+      "vi": "Tôi đi siêu thị vào Chủ nhật."
+    },
+    {
+      "text": "I need milk, rice and some fruit.",
+      "vi": "Tôi cần sữa, gạo và ít trái cây."
+    },
+    {
+      "text": "The bananas are cheap today.",
+      "vi": "Hôm nay chuối rẻ."
+    },
+    {
+      "text": "I take a basket and walk around.",
+      "vi": "Tôi lấy một cái giỏ và đi dạo quanh."
+    },
+    {
+      "text": "I pay at the cash desk.",
+      "vi": "Tôi trả tiền ở quầy thu ngân."
+    },
+    {
+      "text": "Can I have a bag, please?",
+      "vi": "Cho tôi một cái túi nhé?"
+    }
+  ]
+}

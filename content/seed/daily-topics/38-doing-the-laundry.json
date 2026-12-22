@@ -1,0 +1,32 @@
+{
+  "title": "Doing the laundry",
+  "title_vi": "Giặt quần áo",
+  "cefr": "A2",
+  "topic": "home",
+  "sentences": [
+    {
+      "text": "I do the laundry on Saturday.",
+      "vi": "Tôi giặt quần áo vào thứ Bảy."
+    },
+    {
+      "text": "I put the clothes in the machine.",
+      "vi": "Tôi cho quần áo vào máy giặt."
+    },
+    {
+      "text": "It takes about one hour.",
+      "vi": "Mất khoảng một tiếng."
+    },
+    {
+      "text": "Then I hang them in the sun.",
+      "vi": "Sau đó tôi phơi chúng dưới nắng."
+    },
+    {
+      "text": "Dry clothes smell fresh.",
+      "vi": "Quần áo khô có mùi thơm."
+    },
+    {
+      "text": "I fold them and put them away.",
+      "vi": "Tôi gấp lại và cất đi."
+    }
+  ]
+}

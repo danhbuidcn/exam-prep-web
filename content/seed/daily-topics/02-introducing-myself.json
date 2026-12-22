@@ -1,0 +1,32 @@
+{
+  "title": "Introducing myself",
+  "title_vi": "Giới thiệu bản thân",
+  "cefr": "A1",
+  "topic": "people",
+  "sentences": [
+    {
+      "text": "Hello, my name is Linh.",
+      "vi": "Xin chào, tên tôi là Linh."
+    },
+    {
+      "text": "I am twenty-five years old.",
+      "vi": "Tôi hai mươi lăm tuổi."
+    },
+    {
+      "text": "I am from Vietnam.",
+      "vi": "Tôi đến từ Việt Nam."
+    },
+    {
+      "text": "I live in Hanoi with my family.",
+      "vi": "Tôi sống ở Hà Nội cùng gia đình."
+    },
+    {
+      "text": "I work in a small office.",
+      "vi": "Tôi làm việc ở một văn phòng nhỏ."
+    },
+    {
+      "text": "Nice to meet you.",
+      "vi": "Rất vui được gặp bạn."
+    }
+  ]
+}

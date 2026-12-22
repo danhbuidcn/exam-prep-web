@@ -1,0 +1,32 @@
+{
+  "title": "Keeping healthy",
+  "title_vi": "Giữ gìn sức khoẻ",
+  "cefr": "A1",
+  "topic": "health",
+  "sentences": [
+    {
+      "text": "I try to stay healthy.",
+      "vi": "Tôi cố gắng giữ sức khoẻ."
+    },
+    {
+      "text": "I eat a lot of vegetables.",
+      "vi": "Tôi ăn nhiều rau."
+    },
+    {
+      "text": "I walk for thirty minutes every day.",
+      "vi": "Tôi đi bộ ba mươi phút mỗi ngày."
+    },
+    {
+      "text": "I go to bed before eleven.",
+      "vi": "Tôi đi ngủ trước mười một giờ."
+    },
+    {
+      "text": "I drink eight glasses of water.",
+      "vi": "Tôi uống tám ly nước."
+    },
+    {
+      "text": "Sleep is very important.",
+      "vi": "Giấc ngủ rất quan trọng."
+    }
+  ]
+}

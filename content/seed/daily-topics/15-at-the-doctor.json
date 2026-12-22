@@ -1,0 +1,32 @@
+{
+  "title": "At the doctor",
+  "title_vi": "Đi khám bác sĩ",
+  "cefr": "A1",
+  "topic": "health",
+  "sentences": [
+    {
+      "text": "I do not feel well today.",
+      "vi": "Hôm nay tôi thấy không khỏe."
+    },
+    {
+      "text": "I have a headache and a sore throat.",
+      "vi": "Tôi bị đau đầu và đau họng."
+    },
+    {
+      "text": "The doctor looks at my throat.",
+      "vi": "Bác sĩ khám họng của tôi."
+    },
+    {
+      "text": "You need to rest and drink water.",
+      "vi": "Bạn cần nghỉ ngơi và uống nước."
+    },
+    {
+      "text": "Take this medicine twice a day.",
+      "vi": "Uống thuốc này hai lần một ngày."
+    },
+    {
+      "text": "I feel better now.",
+      "vi": "Bây giờ tôi thấy khỏe hơn."
+    }
+  ]
+}

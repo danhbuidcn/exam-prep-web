@@ -1,0 +1,32 @@
+{
+  "title": "New Year holiday",
+  "title_vi": "Tết",
+  "cefr": "A2",
+  "topic": "events",
+  "sentences": [
+    {
+      "text": "Tet is the biggest holiday in Vietnam.",
+      "vi": "Tết là ngày lễ lớn nhất ở Việt Nam."
+    },
+    {
+      "text": "We clean the house before Tet.",
+      "vi": "Chúng tôi dọn nhà trước Tết."
+    },
+    {
+      "text": "My mother cooks special food.",
+      "vi": "Mẹ tôi nấu những món đặc biệt."
+    },
+    {
+      "text": "Children get red envelopes.",
+      "vi": "Trẻ em nhận bao lì xì."
+    },
+    {
+      "text": "We visit our relatives and friends.",
+      "vi": "Chúng tôi thăm họ hàng và bạn bè."
+    },
+    {
+      "text": "Everyone wishes each other good luck.",
+      "vi": "Mọi người chúc nhau may mắn."
+    }
+  ]
+}

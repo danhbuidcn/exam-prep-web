@@ -1,0 +1,32 @@
+{
+  "title": "At the beach",
+  "title_vi": "Ở bãi biển",
+  "cefr": "A2",
+  "topic": "travel",
+  "sentences": [
+    {
+      "text": "We go to the beach in summer.",
+      "vi": "Chúng tôi đi biển vào mùa hè."
+    },
+    {
+      "text": "The sea is blue and warm.",
+      "vi": "Biển xanh và ấm."
+    },
+    {
+      "text": "I swim with my cousins.",
+      "vi": "Tôi bơi cùng các anh chị em họ."
+    },
+    {
+      "text": "We build a sand castle.",
+      "vi": "Chúng tôi xây một lâu đài cát."
+    },
+    {
+      "text": "At night we eat fresh fish.",
+      "vi": "Buổi tối chúng tôi ăn cá tươi."
+    },
+    {
+      "text": "I never want to go home.",
+      "vi": "Tôi không bao giờ muốn về nhà."
+    }
+  ]
+}

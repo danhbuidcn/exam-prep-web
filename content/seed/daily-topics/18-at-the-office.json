@@ -1,0 +1,32 @@
+{
+  "title": "At the office",
+  "title_vi": "Ở văn phòng",
+  "cefr": "A1",
+  "topic": "work",
+  "sentences": [
+    {
+      "text": "I turn on my computer.",
+      "vi": "Tôi bật máy tính."
+    },
+    {
+      "text": "We have a meeting at ten.",
+      "vi": "Chúng tôi có một cuộc họp lúc mười giờ."
+    },
+    {
+      "text": "Can you send me the file?",
+      "vi": "Bạn gửi tôi tệp đó được không?"
+    },
+    {
+      "text": "The printer is not working.",
+      "vi": "Máy in không hoạt động."
+    },
+    {
+      "text": "I will call you back later.",
+      "vi": "Tôi sẽ gọi lại cho bạn sau."
+    },
+    {
+      "text": "See you tomorrow.",
+      "vi": "Hẹn gặp lại bạn ngày mai."
+    }
+  ]
+}

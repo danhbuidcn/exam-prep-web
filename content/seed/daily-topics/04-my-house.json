@@ -1,0 +1,32 @@
+{
+  "title": "My house",
+  "title_vi": "Ngôi nhà của tôi",
+  "cefr": "A1",
+  "topic": "home",
+  "sentences": [
+    {
+      "text": "My house is small but nice.",
+      "vi": "Nhà tôi nhỏ nhưng đẹp."
+    },
+    {
+      "text": "There are two bedrooms and one kitchen.",
+      "vi": "Có hai phòng ngủ và một nhà bếp."
+    },
+    {
+      "text": "The living room has a big sofa.",
+      "vi": "Phòng khách có một chiếc ghế sofa lớn."
+    },
+    {
+      "text": "I like to read in my room.",
+      "vi": "Tôi thích đọc sách trong phòng."
+    },
+    {
+      "text": "We have a small garden.",
+      "vi": "Chúng tôi có một khu vườn nhỏ."
+    },
+    {
+      "text": "Home is my favorite place.",
+      "vi": "Nhà là nơi tôi thích nhất."
+    }
+  ]
+}

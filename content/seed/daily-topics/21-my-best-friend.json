@@ -1,0 +1,32 @@
+{
+  "title": "My best friend",
+  "title_vi": "Người bạn thân nhất",
+  "cefr": "A1",
+  "topic": "people",
+  "sentences": [
+    {
+      "text": "My best friend is Nam.",
+      "vi": "Bạn thân nhất của tôi là Nam."
+    },
+    {
+      "text": "We met at school ten years ago.",
+      "vi": "Chúng tôi gặp nhau ở trường mười năm trước."
+    },
+    {
+      "text": "He is tall and very funny.",
+      "vi": "Anh ấy cao và rất vui tính."
+    },
+    {
+      "text": "We play football on Saturdays.",
+      "vi": "Chúng tôi chơi bóng đá vào các ngày thứ Bảy."
+    },
+    {
+      "text": "He always helps me.",
+      "vi": "Anh ấy luôn giúp tôi."
+    },
+    {
+      "text": "I am lucky to have him.",
+      "vi": "Tôi may mắn có anh ấy."
+    }
+  ]
+}

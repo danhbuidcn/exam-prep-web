@@ -1,0 +1,32 @@
+{
+  "title": "The four seasons",
+  "title_vi": "Bốn mùa",
+  "cefr": "A2",
+  "topic": "weather",
+  "sentences": [
+    {
+      "text": "There are four seasons in a year.",
+      "vi": "Một năm có bốn mùa."
+    },
+    {
+      "text": "Spring is warm and flowers open.",
+      "vi": "Mùa xuân ấm áp và hoa nở."
+    },
+    {
+      "text": "Summer is hot and long.",
+      "vi": "Mùa hè nóng và dài."
+    },
+    {
+      "text": "In autumn the leaves turn yellow.",
+      "vi": "Vào mùa thu lá chuyển sang màu vàng."
+    },
+    {
+      "text": "Winter is cold, so I wear a coat.",
+      "vi": "Mùa đông lạnh nên tôi mặc áo khoác."
+    },
+    {
+      "text": "Which season do you like?",
+      "vi": "Bạn thích mùa nào?"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Renting a room",
+  "title_vi": "Thuê phòng",
+  "cefr": "A2",
+  "topic": "home",
+  "sentences": [
+    {
+      "text": "I am looking for a room to rent.",
+      "vi": "Tôi đang tìm một phòng để thuê."
+    },
+    {
+      "text": "How much is the rent per month?",
+      "vi": "Tiền thuê mỗi tháng là bao nhiêu?"
+    },
+    {
+      "text": "It is three million dong.",
+      "vi": "Là ba triệu đồng."
+    },
+    {
+      "text": "Is there a bed and a desk?",
+      "vi": "Có giường và bàn không?"
+    },
+    {
+      "text": "The room is quiet and bright.",
+      "vi": "Phòng yên tĩnh và sáng."
+    },
+    {
+      "text": "I would like to take it.",
+      "vi": "Tôi muốn thuê phòng này."
+    }
+  ]
+}

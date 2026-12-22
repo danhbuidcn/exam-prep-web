@@ -1,0 +1,32 @@
+{
+  "title": "Telling the time",
+  "title_vi": "Hỏi giờ",
+  "cefr": "A1",
+  "topic": "daily-life",
+  "sentences": [
+    {
+      "text": "Excuse me, what time is it?",
+      "vi": "Xin lỗi, mấy giờ rồi?"
+    },
+    {
+      "text": "It is half past three.",
+      "vi": "Bây giờ là ba giờ rưỡi."
+    },
+    {
+      "text": "My class starts at nine.",
+      "vi": "Lớp của tôi bắt đầu lúc chín giờ."
+    },
+    {
+      "text": "I am ten minutes late.",
+      "vi": "Tôi đến muộn mười phút."
+    },
+    {
+      "text": "The shop closes at eight in the evening.",
+      "vi": "Cửa hàng đóng cửa lúc tám giờ tối."
+    },
+    {
+      "text": "I have lunch at noon.",
+      "vi": "Tôi ăn trưa lúc mười hai giờ."
+    }
+  ]
+}
