@@ -2,17 +2,12 @@ import { GoogleGenAI } from "@google/genai";
 import type { z } from "zod";
 import { AiError, type AiProvider } from "./ai-provider";
 
-function modelName(model: "grade" | "light"): string {
-  const name = model === "grade" ? process.env.GEMINI_MODEL_GRADE : process.env.GEMINI_MODEL_LIGHT;
-  if (!name) throw new AiError("config", `Missing GEMINI_MODEL_${model.toUpperCase()}`);
-  return name;
-}
-
 function toAiError(e: unknown): AiError {
   if (e instanceof AiError) return e;
   const status = (e as { status?: number })?.status;
   const msg = e instanceof Error ? e.message : String(e);
   if (status === 429 || /\b429\b|RESOURCE_EXHAUSTED/.test(msg)) return new AiError("quota", msg);
+  if (status === 400 || status === 401 || status === 403 || status === 404) return new AiError("config", `HTTP ${status}`);
   return new AiError("network", msg);
 }
 
@@ -20,12 +15,12 @@ export class GeminiProvider implements AiProvider {
   name = "gemini";
   private ai: GoogleGenAI;
 
-  constructor(apiKey: string) {
+  constructor(apiKey: string, private model: string) {
     this.ai = new GoogleGenAI({ apiKey });
   }
 
-  async generateJson<T>(req: { model: "grade" | "light"; system: string; prompt: string; schema: z.ZodType<T> }): Promise<T> {
-    const model = modelName(req.model);
+  async generateJson<T>(req: { system: string; prompt: string; schema: z.ZodType<T> }): Promise<T> {
+    const model = this.model;
     let text: string | undefined;
     try {
       const res = await this.ai.models.generateContent({
@@ -45,7 +40,7 @@ export class GeminiProvider implements AiProvider {
   }
 
   async *chat(req: { system: string; messages: { role: "user" | "model"; text: string }[] }): AsyncIterable<string> {
-    const model = modelName("light");
+    const model = this.model;
     try {
       const stream = await this.ai.models.generateContentStream({
         model,

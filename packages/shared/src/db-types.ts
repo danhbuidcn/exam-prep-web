@@ -57,6 +57,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"ai_keys": {
+                  Row: {
+                    "active": boolean,"base_url": string | null,"created_at": string,"id": string,"key_cipher": string,"key_last4": string,"model": string,"provider": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"base_url"?: string | null,"created_at"?: string,"id"?: string,"key_cipher": string,"key_last4": string,"model": string,"provider": string,"user_id": string
+                  }
+                  Update: {
+                    "active"?: boolean,"base_url"?: string | null,"created_at"?: string,"id"?: string,"key_cipher"?: string,"key_last4"?: string,"model"?: string,"provider"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_keys_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"ai_usage": {
                   Row: {
                     "calls": number,"created_at": string,"day": string,"model": string

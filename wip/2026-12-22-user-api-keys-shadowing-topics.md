@@ -67,7 +67,17 @@ Ràng buộc:
 
 ## Mục: Key phía máy chủ
 Phụ thuộc: Mockup
-- [ ] Migration bảng key: mã hoá, tối đa 5, chỉ chủ tài khoản truy cập (RLS); thử trên DB local
+### Handoff (2026-12-22)
+- **Build đang dở (lỗi type)**: `ai-provider.ts` đã bỏ `getProvider`; `ai-jobs.ts`, `apps/api/.../tutor.routes.ts` vẫn gọi nó.
+- Làm tiếp, theo thứ tự:
+  1. `ai-jobs.ts`: `askNow` dùng `await getUserProvider(userId)` (từ `user-keys.ts`) khi `opts.provider === undefined`; `runPending` lấy provider theo `job.user_id` (cache theo user trong 1 lượt; không key → để job `pending`, không tính quota); `aiAvailable(userId)` thành async = `userHasKey`.
+  2. Đổi `available()`/`aiAvailable()` sang async ở: `vocabulary/domain/vocabulary-repository.ts`, `grammar/domain/grammar-repository.ts`, `writing-speaking/domain/ws-repository.ts` (`GradingJobs.aiAvailable`), `supabase-grading-jobs.ts`, `grading.ts`, `rewrite.ts`, `feedback-ports.ts`, `srs/session.ts`, `groups/list.ts`, `groups/detail.ts`, `study-grammar-lesson.ts`, 3 routes (`lesson`, `vocabulary`, `vocabulary-groups`) và test mock (`vocabulary.test.ts`, `grammar.test.ts`). `tutor.routes.ts`: `getUserProvider(user.userId)`.
+  3. API `apps/api/src/routes/ai-keys.routes.ts` (mount trong `app.ts`): `GET/POST /me/ai-keys`, `DELETE /me/ai-keys/:id`, `PUT /me/ai-keys/:id/active`, `PATCH /me/ai-keys/:id` (model); zod validate; dùng `listKeys/addKey/deleteKey/activateKey/updateKeyModel`.
+  4. Test (vitest, cạnh file): `key-crypto`, `public-url` (127.0.0.1, 10.x, localhost, http, `user:pw@` bị chặn), `http-providers` (mock fetch: 429→quota, 401→config, JSON trong ```), `askNow` không key → unavailable, `runPending` chọn key theo user. Thử API thật trên DB local.
+  5. `.env.example`: thêm `AI_KEYS_SECRET` (≥ 16 ký tự). Bỏ `GEMINI_API_KEY`, `GEMINI_MODEL_*` khỏi docs/env nếu còn.
+- Đã xong: migration `supabase/migrations/20261222100001_ai_keys.sql` (đã chạy trên DB local `supabase_db_web`, cổng 54422; thử giới hạn 5 key OK); `db-types.ts` thêm `ai_keys`; mã lỗi `ai_key_*`; file mới trong `packages/core/src/platform/ai/`: `key-crypto.ts`, `public-url.ts`, `http-providers.ts` (OpenAI/Claude), `user-keys.ts`; `gemini-ai-provider.ts` nhận `(key, model)`.
+- Supabase local đang chạy (`npx supabase stop` khi xong).
+- [x] Migration bảng key: mã hoá, tối đa 5, chỉ chủ tài khoản truy cập (RLS); thử trên DB local
 - [ ] API thêm / xoá / chọn key đang dùng + chọn model (không trả key)
 - [ ] Nhà cung cấp Gemini, OpenAI, Claude, "khác"; chặn địa chỉ nội bộ
 - [ ] Mọi nơi gọi AI dùng key của người dùng; không key → báo cần key, không tạo việc chấm; test
