@@ -18,6 +18,12 @@ Lịch: devops ∥ mobile-dev → tech-lead → qa
 
 ## Mục: Google Cloud
 Vai: devops
+### Handoff
+- 2026-12-23: SHA-1 của `~/.android/debug.keystore` (alias `androiddebugkey`): `19:2E:7A:01:09:E5:95:2C:EC:92:37:F2:2F:08:42:1E:87:21:86:6F` (keytool: `/home/thuongbv/development/jdk-17/bin/keytool`).
+- Chrome đã đóng, nhưng MCP playwright mở trình duyệt riêng, chưa đăng nhập: trang Google Cloud đòi đăng nhập → dừng, không gõ mật khẩu.
+- Owner làm tay (2 phút): Cloud Console › project 897940022687 › APIs & Services › Credentials › Create OAuth client ID › Android; package `com.danhbuidcn.examprep`, SHA-1 như trên. Gửi lại client ID (không phải secret). Sau đó thêm client ID đó vào Supabase PROD › Auth › Google › Authorized Client IDs.
+- Hoặc chạy lại worker với MCP playwright cấu hình `--browser chrome --user-data-dir ~/.config/google-chrome --profile-directory="Profile 6"` (Chrome đóng).
+
 - [ ] Lấy SHA-1 của `~/.android/debug.keystore`; tạo OAuth client loại Android (package + SHA-1) trong project `897940022687`; ghi client ID (không phải secret) vào `### Kết quả`
 - [ ] Supabase PROD › Auth › Google: thêm client ID Android vào Authorized Client IDs nếu Google Sign-In yêu cầu (chỉ thêm); ghi trước/sau
 
