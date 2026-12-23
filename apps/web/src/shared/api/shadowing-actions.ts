@@ -35,3 +35,12 @@ export async function deleteOwnAudioAction(id: string): Promise<OwnAudioResult> 
   if (result.ok) revalidatePath("/ielts/shadowing");
   return result;
 }
+
+export async function saveTopicProgressAction(
+  id: string,
+  lesson: number,
+  input: { step: string; answers: (number | null)[]; completed: boolean },
+) {
+  if (!/^[0-9a-f-]{36}$/.test(id) || !(lesson >= 0 && lesson <= 2)) throw new Error("Bad topic lesson");
+  return callApi<{ ok: boolean }>("PUT", `/ielts/topics/${id}/lessons/${lesson}`, input);
+}

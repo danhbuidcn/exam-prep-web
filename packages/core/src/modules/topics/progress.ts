@@ -15,10 +15,6 @@ export const statusOf = (row: ProgressRow | undefined): LessonStatus => (!row ? 
 
 export type ContinueTarget = { id: string; lesson: number; step: TopicStep };
 
-/**
- * Where "Continue today" points: the lesson opened last and not finished.
- * Nothing started yet → null. Everything started is finished → the first lesson not done, in list order.
- */
 export function continueTarget(order: string[], rows: ProgressRow[], lessonsPer = 3): ContinueTarget | null {
   if (!rows.length) return null;
   const open = rows.filter((row) => !row.completed_at).sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];

@@ -35,7 +35,6 @@ const progressOf = async (ctx: UserContext, id?: string) => {
   return check(await (id ? query.eq("item_id", id) : query)) as ProgressRow[];
 };
 
-// The list reads only the 3 lesson titles with jsonb paths: the full lessons are ~35 KB per topic.
 const OUTLINE: string = LESSONS.flatMap((n) => [
   `t${n}:lessons->${n}->>title`,
   `v${n}:lessons->${n}->>title_vi`,
@@ -123,7 +122,6 @@ export type LessonProgressInput = { step: TopicStep; answers: (number | null)[];
 export async function saveLessonProgress(ctx: UserContext, id: string, lesson: number, input: LessonProgressInput) {
   if (!LESSONS.includes(lesson) || !TOPIC_STEPS.includes(input.step)) throw new AppError("topic_lesson_not_found");
   const now = new Date().toISOString();
-  // Keep the first completion time: re-doing a finished lesson does not reopen it.
   const [old] = (await progressOf(ctx, id)).filter((row) => row.lesson_index === lesson);
   check(
     await ctx.db.from("topic_lesson_progress").upsert(

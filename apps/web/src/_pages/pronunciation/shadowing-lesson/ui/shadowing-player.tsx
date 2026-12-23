@@ -19,7 +19,7 @@ import { WordDialog } from "./word-dialog";
 export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; locale: Locale; backHref: string }) {
   const tr = (key: string) => t(locale, key);
   const isTopic = lesson.id.startsWith("dt-");
-  const base = isTopic ? "/ielts/topics" : "/ielts/shadowing";
+  const base = "/ielts/shadowing";
   const lines = lesson.lines;
   const total = lines.length;
   const playback = useShadowPlayback(lines);
@@ -144,7 +144,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           </div>
         )}
         <div className="mt-6 flex justify-between gap-2">
-          {lesson.prev ? (
+          {isTopic ? null : lesson.prev ? (
             <Button variant="outline" nativeButton={false} render={<Link href={`${base}/${lesson.prev}`} />}>
               <ChevronLeft className="size-4" aria-hidden />
               {tr("shadowing.prevLesson")}
@@ -152,7 +152,7 @@ export function ShadowingPlayer({ lesson, locale, backHref }: { lesson: Lesson; 
           ) : (
             <span />
           )}
-          {lesson.next && (
+          {!isTopic && lesson.next && (
             <Button variant="outline" nativeButton={false} render={<Link href={`${base}/${lesson.next}`} />}>
               {tr("shadowing.nextLesson")}
               <ChevronRight className="size-4" aria-hidden />

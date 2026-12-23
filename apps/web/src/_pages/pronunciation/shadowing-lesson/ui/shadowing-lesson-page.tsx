@@ -4,6 +4,11 @@ import { ShadowingPlayer } from "./shadowing-player";
 import { callApi, getProfile } from "@/shared/server";
 import { toLocale } from "@exam-prep/i18n";
 
+const topicBack = (id: string) => {
+  const m = /^dt-([0-9a-f-]{36})-([0-2])$/.exec(id);
+  return m ? `/ielts/topics/${m[1]}/${Number(m[2]) + 1}` : null;
+};
+
 type Lesson = ShadowLessonDetail & { prev: string | null; next: string | null };
 
 export async function ShadowingLessonPage({
@@ -24,7 +29,7 @@ export async function ShadowingLessonPage({
     <ShadowingPlayer
       lesson={lesson}
       locale={toLocale(profile.locale)}
-      backHref={id.startsWith("dt-") ? "/ielts/topics" : `/ielts/shadowing${back ? `?${back}` : ""}`}
+      backHref={topicBack(id) ?? `/ielts/shadowing${back ? `?${back}` : ""}`}
     />
   );
 }
