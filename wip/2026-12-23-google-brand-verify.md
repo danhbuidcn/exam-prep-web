@@ -59,8 +59,42 @@ Button: "Sign in". Footer: "Privacy Policy" (`/privacy`) · "Terms of Service" (
 ## Mục: Mockup
 Vai: designer
 Phụ thuộc: Chuẩn bị
-- [ ] Mockup trang chủ công khai cho người chưa đăng nhập (`/`: giới thiệu ngắn + nút Đăng nhập + link chính sách/điều khoản; đã đăng nhập vẫn vào app như cũ); logo PNG 120×120 từ icon hiện có
-- [ ] Chụp 390/1440 sáng + tối vào `docs/specs/design/screenshots/public-home-v1/`; link GitHub ảnh chính (điện thoại trước) vào `### Kết quả`. DỪNG chờ owner duyệt.
+- [x] Mockup trang chủ công khai cho người chưa đăng nhập (`/`: giới thiệu ngắn + nút Đăng nhập + link chính sách/điều khoản; đã đăng nhập vẫn vào app như cũ); logo PNG 120×120 từ icon hiện có
+- [x] Chụp 390/1440 sáng + tối vào `docs/specs/design/screenshots/public-home-v1/`; link GitHub ảnh chính (điện thoại trước) vào `### Kết quả`. DỪNG chờ owner duyệt.
+
+### Kết quả
+Mockup HTML: [index.html](../docs/specs/design/public-home-v1/index.html) (thêm `?theme=dark` để xem tối). Logo: [logo-120.png](../docs/specs/design/public-home-v1/logo-120.png), 120×120 PNG, thu nhỏ từ `apps/web/public/icon-512.png` (không vẽ lại).
+
+Ảnh (sau khi merge vào main):
+- Điện thoại sáng: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/public-home-v1/home-mobile-light.png
+- Điện thoại tối: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/public-home-v1/home-mobile-dark.png
+- Máy tính sáng: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/public-home-v1/home-desktop-light.png
+- Máy tính tối: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/public-home-v1/home-desktop-dark.png
+
+Bố cục (từ trên xuống): thanh đầu (logo + "Exam Prep" + nút Đăng nhập) → tiêu đề "Exam Prep — luyện thi IELTS và TOEIC" → đoạn mô tả → nút Đăng nhập + "Chưa có tài khoản? Đăng ký miễn phí" → 4 thẻ kỹ năng (Nghe/Nói/Đọc/Viết) → khung "Đăng nhập bằng Google" (email, tên, ảnh; không bán/chia sẻ) → chân trang link `/privacy`, `/terms`.
+Chữ lấy đúng đoạn vi trong mục Chuẩn bị. Màu, bo góc, font lấy từ `apps/web/app/globals.css` (nền #FAF8F5/#1B1A1E, nút #5BBE98). Không thêm hình trang trí.
+Đo: nút và link chân trang cao ≥ 44 px (nút nhỏ ở thanh đầu 40 px); chữ thân 15–19 px; không tràn ngang ở 390 px.
+Đã đăng nhập: `/` vẫn vào app như cũ (dev giữ chuyển hướng cho người có phiên). Bản nhỏ trong mockup này không vẽ lại màn đó.
+
+**Quyết định tự chọn:** 1 trang cuộn, không ảnh minh hoạ, không có mục giá/đánh giá (chưa có số liệu thật). Dòng "Đăng ký miễn phí" dựa trên việc signup đang mở (xem open-signup-google); dev bỏ nếu `/signup` không còn công khai. Phần mô tả 4 kỹ năng (mỗi thẻ 1 câu ngắn) là chữ mới do designer viết, BA nên đọc lại.
+**Kinh nghiệm:** chụp mockup HTML bằng `google-chrome --headless=new --screenshot` là đủ, không cần Playwright; ảnh điện thoại phải để cao ≥ 1180 px mới thấy chân trang.
+**Đã dọn:** không còn tiến trình Chrome; không có thư mục tạm cần xoá (chỉ `/tmp/ph-icon.png`).
+
+### MR
+Title: docs(design): public home page mockup for Google brand verification
+
+Summary
+- Adds an HTML mockup of the public home page (`/` for signed-out visitors) in `docs/specs/design/public-home-v1/`, with a 120×120 PNG logo resized from `icon-512.png`.
+- Adds 4 screenshots (390 px and 1440 px, light and dark) in `docs/specs/design/screenshots/public-home-v1/`.
+- Updates the plan `wip/2026-12-23-google-brand-verify.md` (Mockup section) and sets its row in `wip/index.md` to done.
+
+Impact
+- Docs and design files only. No app code, no env, no deploy.
+- Unblocks the dev step "Làm" once the owner approves the mockup.
+
+Note
+- Tested by opening the HTML in headless Chrome at 390 and 1440 px, light and dark; checked the screenshots by eye for overflow and footer links.
+- Dev must keep the redirect to the app for signed-in users and add the Google Sign-In section to `/privacy`.
 
 ## Sau khi owner duyệt mockup
 PM đổi 3 tiêu đề dưới thành `## Mục:` khi có `ok` (để runner không tự chạy trước).
