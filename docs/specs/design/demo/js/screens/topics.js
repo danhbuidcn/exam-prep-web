@@ -13,6 +13,12 @@
   var store = function () { return A.store('topics'); };
   var keys = function () { return store().get('keys', [{ id: 'k1', provider: 'gemini', model: 'gemini-2.5-flash', last4: 'a9F2', active: true }]); };
   var setKeys = function (k) { store().set('keys', k); };
+  // Practised sentences per topic (sample: first 4 topics have progress). Stored in A.store('topics').
+  var SEED = [6, 4, 2, 1];
+  var prog = function (slug, i) { var m = store().get('prog', {}); return m[slug] != null ? m[slug] : (i < SEED.length ? SEED[i] : 0); };
+  var setProg = function (slug, n) { var m = store().get('prog', {}); m[slug] = n; store().set('prog', m); };
+  var MODES = [['listen', 'Nghe'], ['repeat', 'Nhắc lại'], ['speak', 'Nói']];
+  var MODE_HINT = { listen: 'Nghe câu mẫu, nhìn chữ để làm quen.', repeat: 'Nghe xong, đọc theo to. Không chấm, không cần key.', speak: 'Chữ được ẩn. Nhớ câu và nói, rồi AI chấm giọng.' };
 
   function need() {
     if (D) return true;
@@ -29,38 +35,50 @@
 
   // ── Topic list (50+ topics, paged) ──
   function listPage(q) {
-    var head = A.ui.pageTitle('Hằng ngày') + '<p class="hint">Mỗi chủ đề có ' + (D ? D[0].sentences.length : 6) + ' câu ngắn: nghe, đọc theo, AI chấm giọng (cần key của bạn).</p>';
+    var head = A.ui.pageTitle('Hằng ngày') + '<p class="hint">Mỗi chủ đề có ' + (D ? D[0].sentences.length : 6) + ' câu ngắn. Nghe, nhắc lại, rồi nói; AI chấm giọng cần key của bạn.</p>';
     if (failed) return '<div class="page tp-page">' + head + A.ui.error({ act: 'app:retry' }) + '</div>';
     if (!need()) return '<div class="page tp-page">' + head + A.ui.loading() + '</div>';
     var groups = {}; D.forEach(function (t) { groups[t.topic] = GROUP_VI[t.topic] || t.topic; });
-    var items = D.map(function (t, i) { return { t: t, n: i, topic: t.topic, cefr: t.cefr }; });
+    var items = D.map(function (t, i) { var d = prog(t.slug, i), n = t.sentences.length; return { t: t, n: i, topic: t.topic, cefr: t.cefr, done: d, st: d >= n ? 'done' : d > 0 ? 'doing' : 'new' }; });
+    var pick = items.filter(function (it) { return it.st === 'doing'; })[0] || items.filter(function (it) { return it.st === 'new'; })[0];
+    var hero = pick ? '<section class="card tp-hero" aria-label="Gợi ý hôm nay"><div class="tp-hm"><span class="ls-kick">' + (pick.st === 'doing' ? 'Tiếp tục hôm nay' : 'Gợi ý hôm nay') + ' · ' + esc(groups[pick.topic]) + '</span>' +
+      '<b class="tp-ht">' + esc(pick.t.title_vi) + '</b><span class="tp-hs">' + esc(pick.t.title) + ' · ' + pick.done + '/' + pick.t.sentences.length + ' câu</span>' + A.ui.bar(pick.done / pick.t.sentences.length * 100) + '</div>' +
+      A.ui.btn(pick.st === 'doing' ? 'Tiếp tục' : 'Bắt đầu', { kind: 'pri', icon: 'headphones', href: '#/ielts/topics/' + pick.t.slug }) + '</section>' : '';
+    var nDone = items.filter(function (it) { return it.st === 'done'; }).length;
     var cfg = { id: 'topics', kind: 'page', size: 12, items: items, layout: 'grid', cls: 'ls-g3', placeholder: 'Tìm chủ đề',
       text: function (it) { return it.t.title + ' ' + it.t.title_vi; },
-      filters: [{ key: 'group', label: 'Nhóm', options: [['all', 'Mọi nhóm']].concat(Object.keys(groups).sort().map(function (k) { return [k, groups[k]]; })), test: function (it, v) { return it.topic === v; } },
+      filters: [{ key: 'status', label: 'Trạng thái', options: [['all', 'Tất cả'], ['new', 'Chưa luyện'], ['doing', 'Đang luyện'], ['done', 'Xong']], test: function (it, v) { return it.st === v; } },
+        { key: 'group', label: 'Nhóm', options: [['all', 'Mọi nhóm']].concat(Object.keys(groups).sort().map(function (k) { return [k, groups[k]]; })), test: function (it, v) { return it.topic === v; } },
         { key: 'cefr', label: 'Cấp', options: [['all', 'Mọi cấp'], ['A1', 'A1'], ['A2', 'A2']], test: function (it, v) { return it.cefr === v; } }],
       row: function (it) {
         var h = '#/ielts/topics/' + it.t.slug;
         return '<article class="card ls-card"><div class="ls-ck"><span class="ls-kick">' + esc(groups[it.topic]) + '</span><span class="chip mut">' + it.cefr + '</span></div>' +
           '<b class="ls-ct"><a href="' + h + '">' + esc(it.t.title_vi) + '</a></b><p class="ls-cs">' + esc(it.t.title) + '</p>' +
-          '<div class="ls-cf"><span class="ls-meta"><span>' + it.t.sentences.length + ' câu</span></span><a class="btn out sm" href="' + h + '"><span>Luyện</span></a></div></article>';
+          A.ui.bar(it.done / it.t.sentences.length * 100) +
+          '<div class="ls-cf"><span class="ls-meta">' + (it.st === 'done' ? '<span class="chip ok">Xong</span>' : '<span>' + it.done + '/' + it.t.sentences.length + ' câu</span>') + '</span><a class="btn out sm" href="' + h + '"><span>' + (it.st === 'doing' ? 'Tiếp tục' : it.st === 'done' ? 'Ôn lại' : 'Luyện') + '</span></a></div></article>';
       },
       empty: { title: 'Không có chủ đề nào', icon: 'headphones' } };
-    return '<div class="page tp-page">' + head + EP.list.view(A, q, cfg) + '</div>';
+    return '<div class="page tp-page">' + head + hero + '<p class="hint tp-sum">Đã xong ' + nDone + '/' + items.length + ' chủ đề</p>' + EP.list.view(A, q, cfg) + '</div>';
   }
 
   // ── Practice screen ──
-  function player(slug) {
+  function player(slug, q) {
     var t = D && D.filter(function (x) { return x.slug === slug; })[0];
     var back = { label: 'Chủ đề', href: '#/ielts/topics' };
     if (!need()) return A.ui.examFrame({ back: back, title: 'Chủ đề', body: A.ui.loading() });
     if (!t) return A.ui.examFrame({ back: back, title: 'Chủ đề', body: A.ui.empty({ title: 'Không tìm thấy chủ đề', icon: 'headphones', action: A.ui.btn('Về danh sách', { href: '#/ielts/topics' }) }) });
-    var p = UI.pl && UI.pl.slug === slug ? UI.pl : (UI.pl = { slug: slug, at: 0, rec: {}, res: {} });
+    var p = UI.pl && UI.pl.slug === slug ? UI.pl : (UI.pl = { slug: slug, at: 0, rec: {}, res: {}, mode: q && q.mode === 'speak' || q && q.mode === 'repeat' ? q.mode : 'listen' });
     var s = t.sentences[p.at], n = t.sentences.length, hasKey = keys().length > 0, res = p.res[p.at];
-    var score = hasKey ? (res ? '<div class="note ' + (res >= 70 ? 'ok' : 'warn') + '" role="status">' + A.ic(res >= 70 ? 'check' : 'alert', 16) + '<span>Giọng đọc khớp ' + res + '%. ' + (res >= 70 ? 'Tốt, sang câu sau.' : 'Nghe lại rồi đọc thêm lần nữa.') + '</span></div>'
+    var mode = p.mode, canRec = mode !== 'listen', canGrade = mode === 'speak';
+    var score = !canGrade ? '' : hasKey ? (res ? '<div class="note ' + (res >= 70 ? 'ok' : 'warn') + '" role="status">' + A.ic(res >= 70 ? 'check' : 'alert', 16) + '<span>Giọng đọc khớp ' + res + '%. ' + (res >= 70 ? 'Tốt, sang câu sau.' : 'Nghe lại rồi đọc thêm lần nữa.') + '</span></div>'
       : A.ui.btn('Chấm giọng đọc', { kind: 'pri', icon: 'check', act: 'tp:grade', disabled: !p.rec[p.at] }) + (p.rec[p.at] ? '' : '<p class="hint">Ghi âm trước, rồi bấm Chấm.</p>')) : noKey('topic');
-    var body = '<div class="page tp-play"><div class="card tp-sent"><p class="tp-en">' + esc(s.text) + '</p><p class="tp-vi">' + esc(s.vi) + '</p>' +
-      '<div class="tp-ctl">' + A.ui.btn('Nghe', { kind: 'out', icon: 'volume', act: 'tp:listen' }) +
-      A.ui.btn(p.rec[p.at] === 'on' ? 'Dừng ghi âm' : p.rec[p.at] ? 'Ghi âm lại' : 'Ghi âm', { kind: p.rec[p.at] === 'on' ? 'dng' : 'out', icon: 'mic', act: 'tp:rec' }) + '</div></div>' +
+    var hidden = mode === 'speak' && !p.rec[p.at];
+    var done = prog(t.slug, D.indexOf(t)), dots = '<div class="tp-dots" role="group" aria-label="Chọn câu">' + t.sentences.map(function (_, i) {
+      return '<button type="button" class="tp-dot' + (i === p.at ? ' on' : '') + (i < done ? ' ok' : '') + '" data-act="tp:at" data-i="' + i + '" aria-label="Câu ' + (i + 1) + '"' + (i === p.at ? ' aria-current="step"' : '') + '>' + (i + 1) + '</button>'; }).join('') + '</div>';
+    var body = '<div class="page tp-play"><div class="tp-top">' + A.ui.seg(MODES, mode, 'tp:mode') + A.ui.btn('Nghe cả bài', { kind: 'out', sm: true, icon: 'volume', act: 'tp:all' }) + '</div><p class="hint tp-mh">' + MODE_HINT[mode] + '</p>' + dots +
+      '<div class="card tp-sent"><p class="tp-en' + (hidden ? ' tp-blur' : '') + '"' + (hidden ? ' aria-label="Chữ đang ẩn"' : '') + '>' + esc(s.text) + '</p><p class="tp-vi">' + esc(s.vi) + '</p>' +
+      '<div class="tp-ctl">' + A.ui.btn('Nghe', { kind: 'out', icon: 'volume', act: 'tp:listen' }) + (!canRec ? '' :
+      A.ui.btn(p.rec[p.at] === 'on' ? 'Dừng ghi âm' : p.rec[p.at] ? 'Ghi âm lại' : 'Ghi âm', { kind: p.rec[p.at] === 'on' ? 'dng' : 'out', icon: 'mic', act: 'tp:rec' })) + '</div></div>' +
       '<div class="tp-score">' + score + '</div>' +
       '<div class="tp-nav">' + A.ui.btn('Câu trước', { kind: 'ghost', icon: 'chevl', act: 'tp:go', data: { d: -1 }, disabled: p.at === 0 }) + A.ui.btn(p.at === n - 1 ? 'Xong' : 'Câu sau', { kind: 'pri', act: 'tp:go', data: { d: 1 } }) + '</div></div>';
     return A.ui.examFrame({ back: back, title: t.title_vi, q: { bar: Math.round((p.at + 1) / n * 100), label: 'Câu ' + (p.at + 1) + '/' + n }, body: body });
@@ -112,24 +130,28 @@
         setKeys(ks); UI.form = null; UI.show = false; A.toast('Đã lưu key'); break;
       case 'use': ks = keys(); ks.forEach(function (k) { k.active = k.id === d.id; }); setKeys(ks); A.toast('Đã chọn key này'); break;
       case 'del': ks = keys().filter(function (k) { return k.id !== d.id; }); if (ks.length && !ks.some(function (k) { return k.active; })) ks[0].active = true; setKeys(ks); A.toast('Đã xoá key'); break;
+      case 'mode': p.mode = d.v; break;
+      case 'at': p.at = +d.i; break;
+      case 'all': A.toast('Đang phát cả bài', D[0].sentences.length + ' câu liên tiếp, không cần key'); return;
       case 'listen': A.toast('Đang phát mẫu', 'Nghe mp3 không cần key'); return;
       case 'rec': p.rec[p.at] = p.rec[p.at] === 'on' ? 'done' : 'on'; break;
       case 'grade': p.res[p.at] = 62 + (p.at * 9) % 34; break;
-      case 'go': p.at = Math.max(0, Math.min(D[0].sentences.length - 1, p.at + (+d.d))); break;
+      case 'go': var nn = D[0].sentences.length, from = p.at; p.at = Math.max(0, Math.min(nn - 1, p.at + (+d.d)));
+        if (+d.d > 0) { var ti = D.filter(function (x) { return x.slug === p.slug; })[0]; setProg(p.slug, Math.max(prog(p.slug, D.indexOf(ti)), from + 1)); } break;
     }
     A.render();
   }
 
   EP.register({
     id: 'topics', prefix: 'tp', sprint: 'Hằng ngày', title: 'Hằng ngày + API key',
-    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
+    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/ielts/topics/morning-routine?mode=repeat', 'Màn luyện · Nhắc lại'], ['#/ielts/topics/morning-routine?mode=speak', 'Màn luyện · Nói (chữ ẩn)'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
     route: function (p, q, api) {
       A = api;
       if (p[0] === 'settings' && q.tab === 'keys') return keysPage();
       if (p[0] !== 'ielts') return null;
       if (p[1] === 'nokey') return { active: 'topics', sub: true, title: 'Cần API key', html: '<div class="page tp-page">' + noKey(q.from) + '</div>' };
       if (p[1] !== 'topics') return null;
-      if (p[2]) return { full: true, html: player(p[2]) };
+      if (p[2]) return { full: true, html: player(p[2], q) };
       return { active: 'topics', title: 'Hằng ngày', html: listPage(q) };
     },
     act: act
