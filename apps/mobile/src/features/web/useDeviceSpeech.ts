@@ -17,6 +17,7 @@ function available() {
 export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> | null>) {
   const session = useRef<number | null>(null);
   const lastText = useRef("");
+  const wanted = useRef<number | null>(null); // id of a start still waiting for the mic permission
   const flagScript = useMemo(() => (available() ? APP_FLAG_SCRIPT : "true;"), []);
 
   const send = (event: SpeechEvent) => webView.current?.injectJavaScript(speechEventScript(event));
@@ -42,6 +43,7 @@ export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> 
 
   const abort = useCallback(() => {
     session.current = null;
+    wanted.current = null;
     ExpoSpeechRecognitionModule.abort();
   }, []);
 
@@ -50,11 +52,15 @@ export function useDeviceSpeech(webView: RefObject<ComponentRef<typeof WebView> 
       const cmd = parseSpeechCommand(event.nativeEvent.data, event.nativeEvent.url, config.apiUrl);
       if (!cmd) return;
       if (cmd.type === "stop") {
+        if (wanted.current === cmd.id) wanted.current = null;
         if (session.current === cmd.id) ExpoSpeechRecognitionModule.stop();
         return;
       }
       if (session.current !== null) abort();
+      wanted.current = cmd.id;
       const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+      if (wanted.current !== cmd.id) return; // stopped while the permission dialog was open
+      wanted.current = null;
       if (!permission.granted) return send({ id: cmd.id, type: "error", reason: "denied" });
       session.current = cmd.id;
       lastText.current = "";

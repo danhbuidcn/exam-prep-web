@@ -47,8 +47,19 @@ Phụ thuộc: Thiết kế
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc: Làm
-- [ ] Rà diff: quyền mic chỉ xin khi bấm nói, tắt mic khi rời màn, cầu nối chỉ nhận tin từ đúng nguồn (không cho trang lạ gọi), không đổi phần chấm phát âm/bài Nói
-- [ ] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+- [x] Rà diff: quyền mic chỉ xin khi bấm nói, tắt mic khi rời màn, cầu nối chỉ nhận tin từ đúng nguồn (không cho trang lạ gọi), không đổi phần chấm phát âm/bài Nói
+- [x] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+
+### Kết quả
+Kết luận: đạt, 1 lỗi nhỏ đã sửa.
+- Quyền mic: chỉ xin khi nhận `start` (`useDeviceSpeech.ts`), không xin lúc mở app. Đạt.
+- Rời màn: web `useEffect` cleanup gọi `cancel()` → `stop`; chuyển trang thật → vỏ `abort()` khi `state.loading`. Đạt.
+- Nguồn tin: `parseSpeechCommand` so host trang hiện tại với `config.apiUrl`, chỉ nhận `v:1`, `start` với `en-US`, `stop`; JSON hỏng/lang lạ bị bỏ. Đạt (test có).
+- Phạm vi: diff chỉ vỏ mobile + `use-shadow-recording.ts` + `app-speech.ts`; chấm phát âm và bài Nói không đổi. Ngoài app: nhánh cũ giữ nguyên.
+- Lỗi tìm được (nên sửa, đã sửa): bấm dừng/rời màn lúc hộp xin quyền mic còn mở → lệnh `stop` bị bỏ, sau đó mic vẫn bật không ai dừng. Sửa: `useDeviceSpeech.ts` thêm `wanted` (id đang chờ quyền); `stop`/`abort` xoá nó, sau khi có quyền mà `wanted` đã đổi thì không `start`.
+- Kiểm: mobile `tsc` sạch, `jest` 21/21, `expo lint` 0 lỗi (3 cảnh báo cũ). Phần sửa là code gắn thư viện máy, không có test đơn vị; chỉ kiểm được trên máy thật (QA ghi bước).
+- Nợ nhỏ (tuỳ, không sửa): `end` không có chữ trả `no-speech` — khớp thiết kế. Khách hàng: không có dòng khớp trong customer-feedback.md.
+- Kinh nghiệm: việc chờ bất đồng bộ (xin quyền) giữa `start` và `stop` cần cờ huỷ. Đã dọn: không có tiến trình/tmp.
 
 ## Mục: Kiểm thử
 Vai: qa
