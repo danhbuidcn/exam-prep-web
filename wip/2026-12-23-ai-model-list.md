@@ -13,8 +13,30 @@ Owner (2026-12-23): user tự quản lý API key (max 5), chọn loại và mode
 
 ## Mục: Sửa
 Vai: dev
-- [ ] Tra tên model hiện hành 3 nhà cung cấp (nguồn chính chủ)
-- [ ] Sửa `key-models.ts` + model mặc định ở core/api nếu có; giữ ô "tự gõ tên model"
-- [ ] Chạy test + lint liên quan, ghi kết quả
+- [x] Tra tên model hiện hành 3 nhà cung cấp (nguồn chính chủ)
+- [x] Sửa `key-models.ts` + model mặc định ở core/api nếu có; giữ ô "tự gõ tên model"
+- [x] Chạy test + lint liên quan, ghi kết quả
 
 ## Kết quả
+
+- Nguồn (đọc 2026-12-23): https://developers.openai.com/api/docs/models ; https://ai.google.dev/gemini-api/docs/models (chuyển sang aistudio.google.com/docs/models); Claude: tên có sẵn trong Context của plan (haiku/sonnet/opus 5-5).
+- Đã sửa `key-models.ts`: gemini `gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`; openai `gpt-6-luna`, `gpt-6.2-sol`, `gpt-6.3-astra`; claude `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`. Ô tự gõ giữ nguyên.
+- Test cũ đổi `gemini-2.5-flash` → `gemini-3.5-flash-lite` (2 file test).
+- Grep `packages/core`, `apps/api`: không có tên model cũ, không cần sửa.
+- `vitest` ai-keys: 8/8 pass; eslint sạch.
+- **Quyết định tự chọn:** bỏ `gpt-6.1-terra` và `gemini-3.1-flash-lite` (giữ 3 model/nhà); Gemini 4 bỏ vì chưa rõ là bản stable. Thứ tự Gemini suy từ tên, trang không ghi giá.
+- Kinh nghiệm: không có gì mới
+- Đã dọn: không có tiến trình nền.
+
+## MR
+Title: feat(ai-keys): update model lists for OpenAI, Claude, Gemini
+
+Summary
+- `key-models.ts`: replace old models (gpt-4o, claude-*-4-5, gemini-2.5) with current ones from official docs (3 per provider).
+- The free-text model field is kept.
+
+Impact
+- Only the model dropdown in Account > AI keys. No API/core change (no old model names there).
+
+Note
+- Tested: `vitest run src/_pages/account/ai-keys` 8/8 pass, eslint clean. Not deployed.

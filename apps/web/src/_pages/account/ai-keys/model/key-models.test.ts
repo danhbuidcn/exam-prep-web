@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { validateKeyDraft } from "./key-models";
 
-const ok = { provider: "gemini" as const, model: "gemini-2.5-flash", baseUrl: "", key: "AIza12345678" };
+const ok = { provider: "gemini" as const, model: "gemini-3.5-flash-lite", baseUrl: "", key: "AIza12345678" };
 
 describe("validateKeyDraft", () => {
   it("accepts a normal Gemini key", () => expect(validateKeyDraft(ok)).toBeNull());
