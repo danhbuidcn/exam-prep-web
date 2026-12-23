@@ -93,17 +93,17 @@ Phụ thuộc cứng: Duyệt kỹ thuật
 ### MR
 Title: fix(web): let signed-out users reach /auth/native-google; show app version in Settings
 
-## Summary
+#### Summary
 - `apps/web/middleware.ts`: add `/auth/native-google` to `PUBLIC_PATHS`. Before, a signed-out user got `307 /login`, so Google sign-in in the APK ended on the login screen.
 - Move the route from `apps/web/src/app/auth/native-google/` (never served by Next, 404) to `apps/web/app/auth/native-google/`; add `middleware.test.ts`.
 - Settings shows `Phiên bản <version> (<build>)` in the APK (from `expo-application`, injected into the WebView) and `Phiên bản <version>` in the browser.
 - `release.sh` finds JDK 17 and prints the APK signing SHA-1.
 
-## Impact
+#### Impact
 - Web deploy alone fixes Google sign-in for the installed APK 0.7.0 (10): its signing SHA-1 matches the registered one. New Google users are created by Supabase and land on `/onboarding`, not `/signup`.
 - Only `/auth/native-google` is newly public; it succeeds only with a valid Google ID token checked by Supabase (tech review: pass).
 
-## Note
+#### Note
 - Tests: web vitest 229/229, tsc and lint clean. On the emulator (APK 0.7.0 vs current PROD) Google confirmed the account, then the app stayed on the login screen; `curl` to PROD returned 307 → `/login`: bug reproduced, fix not yet deployed.
 - NOT verified: Google sign-in after deploy, Settings version line (390/1440 screenshots), email login. Retest after the web deploy (steps in the QA section, `Cần PO`).
 
