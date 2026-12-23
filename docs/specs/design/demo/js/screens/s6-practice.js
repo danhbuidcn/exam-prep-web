@@ -561,7 +561,7 @@
     if (q.quota === '0') { tt.msgs = tt.msgs.concat([TM('u', 'Cho mình đề Writing Task 2 để luyện', { fail: 'quota' })]); tt.mode = 'quota'; }
     if (q.err) { tt.msgs = tt.msgs.concat([TM('u', 'Giải thích giúp mình cách dùng "whereas"', { fail: 'err' })]); tt.mode = 'err'; }
     if (q.noai) tt.mode = 'noai';
-    if (q.tutor) { tt.panel = true; tt.ctx = q.tutor === 'open' ? null : q.tutor; if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = CTX[tt.ctx].map(cm); }
+    tt.full = q.big != null; if (q.tutor) { tt.panel = true; tt.ctx = q.tutor === 'open' ? null : q.tutor; if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = CTX[tt.ctx].map(cm); }
   }
   function curMsgs() { return tt.ctx ? (tt.ctxMsgs[tt.ctx] || []) : tt.msgs; }
   function fmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -587,6 +587,8 @@
   }
   function chatBody() {
     var ms = curMsgs(), h = '';
+    // No API key yet (rule v0.6.0): the chat area says so and links to Settings › API key; no composer.
+    if (tt.mode === 'noai') return '<div class="s6-nokey">' + A.ui.empty({ icon: 'lock', title: 'Thêm API key để dùng', desc: 'Gia sư AI cần key của bạn. Thêm ở Cài đặt › API key.', action: A.ui.btn('Thêm API key', { kind: 'pri', href: '#/settings?tab=keys', icon: 'plus' }) }) + '</div>';
     if (!ms.length && !tt.busy) {
       h = '<div class="s6-empty"><span class="s6-av big">' + ic('Gia sư AI', 28) + '</span><h2>Chào ' + esc(A.S.user.name) + '! Mình là gia sư IELTS của bạn.</h2><p class="desc">Mục tiêu: band 7.0 · còn 42 ngày</p><div class="s6-chips c">' + TSUG.map(function (s) { return '<button type="button" class="s6-sg" data-act="s6:tt-sug" data-v="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div></div>';
     } else {
@@ -598,7 +600,7 @@
     return h;
   }
   function composer() {
-    if (tt.mode === 'noai') return '<div class="s6-comp"><div class="note warn" role="alert">' + ic('alert', 16) + '<span><b>Chưa cấu hình AI.</b> Nhờ quản trị viên bật AI ở Cài đặt → Quản trị.</span></div></div>';
+    if (tt.mode === 'noai') return '';
     return '<div class="s6-comp">' + (tt.up ? '<button type="button" class="s6-down" data-act="s6:tt-down">' + ic('chevd', 14) + 'Tin mới nhất</button>' : '') +
       '<div class="s6-in"><textarea id="s6-tin" class="inp s6-ta" rows="1" maxlength="2000" placeholder="Hỏi gia sư về IELTS…" aria-label="Hỏi gia sư">' + esc(tt.draft) + '</textarea>' + A.ui.iconBtn('mic', 'Nói thành chữ', { act: 's6:tt-mic' }) +
       (tt.busy ? '<button type="button" class="s6-send stop" data-act="s6:tt-stop" aria-label="Dừng">' + '<span class="s6-stop"></span></button>' : '<button type="button" class="s6-send" data-act="s6:tt-send" aria-label="Gửi">' + ic('chev', 20) + '</button>') + '</div>' +
@@ -608,18 +610,19 @@
     var ctxLab = { write: 'Đang xem: màn Viết', result: 'Đang xem: kết quả Đọc/Nghe', speak: 'Đang xem: kết quả Nói' }[tt.ctx];
     return '<header class="s6-ch"><div class="s6-chn"><b>Gia sư AI</b><small class="s6-goal"><i></i>' + (ctxLab || 'Mục tiêu band 7.0') + '</small></div><div class="s6-chb">' +
       A.ui.iconBtn('volume', 'Tự đọc câu trả lời', { act: 's6:tt-auto', on: tt.speak, size: 18 }) +
-      A.ui.iconBtn('trash', 'Xoá hội thoại', { act: 's6:tt-clear', size: 18 }) + (panel ? '' : A.ui.iconBtn(tt.wide ? 'minimize' : 'maximize', tt.wide ? 'Thu gọn khung chat' : 'Phóng to khung chat', { act: 's6:tt-wide', size: 18 })) + (panel ? A.ui.iconBtn('external', 'Mở trang Gia sư', { act: 's6:tt-page', size: 18 }) + A.ui.iconBtn('x', 'Đóng', { act: 's6:tt-close', size: 18 }) : '') + '</div></header>';
+      A.ui.iconBtn('trash', 'Xoá hội thoại', { act: 's6:tt-clear', size: 18 }) + (function () { var w = panel ? tt.full : tt.wide; return A.ui.iconBtn(w ? 'minimize' : 'maximize', w ? 'Thu nhỏ khung chat' : 'Phóng to toàn màn hình', { act: panel ? 's6:tt-full' : 's6:tt-wide', size: 18 }); })() + (panel ? A.ui.iconBtn('external', 'Mở trang Gia sư', { act: 's6:tt-page', size: 18 }) + A.ui.iconBtn('x', 'Đóng', { act: 's6:tt-close', size: 18 }) : '') + '</div></header>';
   }
   function tutorPage(q) {
     tuPreview(q, true); tt.ctx = null;
     return page('<div class="ptitle"><h1>Gia sư AI</h1></div><section class="s6-chat card' + (tt.wide ? ' wide' : '') + '">' + chatHead(false) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</section>', 's6-tpage');
   }
   function tutorPanel() {
-    return '<aside class="s6-panel" role="dialog" aria-label="Gia sư AI">' + chatHead(true) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</aside>';
+    return '<aside class="s6-panel' + (tt.full ? ' full' : '') + '" role="dialog" aria-label="Gia sư AI">' + chatHead(true) + '<div class="s6-msgs">' + chatBody() + '</div>' + composer() + '</aside>';
   }
   function tutorFab(r) {
-    // Q36b/2026-12-08: no floating button; the tutor opens from the "Gia sư AI" row in the sidebar footer (≥ 1024) or the top bar (< 1024).
-    return '';
+    // 2026-12-23 (owner): floating round button at the bottom right on every screen after login; opens the panel. Hidden by CSS on timed exam screens.
+    if (tt.panel) return '';
+    return '<button type="button" class="s6-fab" data-act="s6:tt-open" data-v="free" aria-label="Mở Gia sư AI"><span class="s6-fab-in">' + ic('Gia sư AI', 26) + '<i class="s6-fab-sp">' + ic('sparkles', 14) + '</i></span></button>';
   }
   function ttPush(m) { curMsgs().push(m); tt.scroll = true; }
   function ttReplyFor(text) { var t = plain(text); return t.match(/writing|viet|task|essay|coherence/) ? REPLY.write : t.match(/speak|noi|part|phat am/) ? REPLY.speak : t.match(/tu vung|vocab|word/) ? REPLY.vocab : t.match(/ke hoach|lap|plan|lich/) ? REPLY.plan : REPLY.other; }
@@ -635,7 +638,8 @@
     if (tt.ctx && !tt.ctxMsgs[tt.ctx]) tt.ctxMsgs[tt.ctx] = CTX[tt.ctx].map(cm);
     tt.scroll = true; A.render();
   };
-  ACTS['tt-close'] = function () { tt.panel = false; A.render(); };
+  ACTS['tt-close'] = function () { tt.panel = false; tt.full = false; A.render(); };
+  ACTS['tt-full'] = function () { tt.full = !tt.full; A.render(); };
   ACTS['tt-wide'] = function () { tt.wide = !tt.wide; A.render(); };
   ACTS['tt-page'] = function () { tt.panel = false; tt.ctx = null; A.go('/ielts/tutor'); };
   ACTS['tt-sug'] = function (el) { tt.draft = el.dataset.v; tt.focus = true; A.render(); };
@@ -673,11 +677,12 @@
     var pb = A.$('.s6-panel .s6-msgs', fr); if (pb && !tt.scrollInit) { tt.scrollInit = true; pb.scrollTop = pb.scrollHeight; }
     if (!pb) tt.scrollInit = false;
   });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && tt.panel && !tt.dlg) { tt.panel = false; tt.full = false; A.render(); } });
   RESETS.push(function () { if (tt.timer) clearTimeout(tt.timer); tt = tuFresh(); });
   SCREENS.push(
     ['#/ielts/tutor', 'Gia sư · trang (có hội thoại)'], ['#/ielts/tutor?empty=1', 'Gia sư · trống, 5 gợi ý'], ['#/ielts/tutor?busy=1', 'Gia sư · đang trả lời'], ['#/ielts/tutor?stopped=1', 'Gia sư · đã dừng'], ['#/ielts/tutor?quota=0', 'Gia sư · hết lượt AI'],
     ['#/ielts/tutor?err=1', 'Gia sư · lỗi, thử lại'], ['#/ielts/tutor?noai=1', 'Gia sư · chưa cấu hình AI'], ['#/ielts/tutor?up=1', 'Gia sư · cuộn lên, Tin mới nhất'], ['#/ielts/tutor?clear=1', 'Gia sư · hỏi xoá hội thoại'],
-    ['#/ielts/dashboard?tutor=open&empty=1', 'Panel nổi · trống'], ['#/ielts/dashboard?tutor=open', 'Panel nổi · hội thoại chính'], ['#/ielts/dashboard?tutor=write', 'Panel ngữ cảnh · màn Viết'], ['#/ielts/dashboard?tutor=result', 'Panel ngữ cảnh · kết quả Đọc/Nghe'], ['#/ielts/dashboard?tutor=speak', 'Panel ngữ cảnh · kết quả Nói'], ['#/ielts/plan?busy=1&tutor=open', 'Panel nổi · đang trả lời']
+    ['#/ielts/dashboard', 'Nút Gia sư AI nổi (đóng)'], ['#/ielts/dashboard?tutor=open&empty=1', 'Panel nổi · trống'], ['#/ielts/dashboard?tutor=open&big=1', 'Panel nổi · toàn màn hình'], ['#/ielts/dashboard?tutor=open&noai=1', 'Panel nổi · chưa có API key'], ['#/ielts/dashboard?tutor=open', 'Panel nổi · hội thoại chính'], ['#/ielts/dashboard?tutor=write', 'Panel ngữ cảnh · màn Viết'], ['#/ielts/dashboard?tutor=result', 'Panel ngữ cảnh · kết quả Đọc/Nghe'], ['#/ielts/dashboard?tutor=speak', 'Panel ngữ cảnh · kết quả Nói'], ['#/ielts/plan?busy=1&tutor=open', 'Panel nổi · đang trả lời']
   );
   // ═══════════════════════════════════════════════════════════════════
   // F5 · Bài học dạng chat  /ielts/lessons[?tab=w2|a1|g1|speaking|reading|listening&criterion=coherence|lexical|fluency] · /ielts/lessons/<mã>
