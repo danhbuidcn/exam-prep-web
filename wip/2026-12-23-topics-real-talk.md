@@ -43,6 +43,18 @@ Vai: ba
 
 ## Mục: Mockup
 Vai: designer
+
+### Handoff
+Đã xong (commit): `tools/build-demo-topics-v4.mjs` + `docs/specs/design/demo/data/daily-topics-v4.js` (54 chủ đề từ `docs/specs/daily-topics-list.md`; 3 chủ đề mẫu có `lessons`; chạy lại: `node tools/build-demo-topics-v4.mjs`). Chưa sửa `demo/js/screens/topics.js`, `demo/css/topics.css`, chưa chụp ảnh.
+Bước tiếp theo (sửa `topics.js`, đọc bằng `sed -n`, file 372 dòng):
+- `need()`: chỉ nạp `daily-topics-v4`; bỏ `GROUP_VI`, nhóm = `t.group` (giữ thứ tự dữ liệu); `lessonsOf` trả `[]` nếu không có `lessons`/`sentences`; chủ đề không có bài → trạng thái `soon`, chip "Sắp có bài", hiện `goal`, nút tắt; thêm lọc trạng thái "Sắp có".
+- `KIND`: phrases=Mẫu câu, dialogue=Hội thoại tình huống, roleplay=Nhập vai. `SKILL`: say=Nên nói gì, understand=Hiểu người kia, polite=Lịch sự/tự nhiên. Nhãn bước đầu theo kind (Mẫu câu / Hội thoại / Nhập vai).
+- `quizBody`: `q.evidence` giờ là chuỗi tiếng Anh (không phải số): hiện `“evidence”`, nút "Xem trong bài" tìm câu chứa chuỗi đó.
+- `topicPage`: khối "Sau chủ đề này bạn nói được:" từ `T.goals`.
+- `readBody` kind `phrases`: thẻ từng câu (nút Nghe, chip Lịch sự/Trung tính/Thân mật theo `register`, `use_vi`), lọc theo register (query `reg=`); các `sentences` là hội thoại riêng, không trùng `phrases`.
+- Nhập vai (kind `roleplay`): app đọc vai `roleplay.partner`, người học vai `roleplay.you`; lượt của bạn có nút Ghi âm, Gợi ý (`hints[].line` là chỉ số câu tính từ 0), Xem câu mẫu, Tiếp; query `rp=<lượt>&hint=1` để chụp.
+- `SEED`/`QSEED`: đổi key sang `at-the-market-1/2`, `at-the-doctor-1`; cập nhật `screens: [...]` trong `EP.register` và `docs/specs/design/screens/topics.md`.
+- Pop up (nếu có) ở giữa màn (taste.md). Chụp 390/768/1440 sáng+tối vào `docs/specs/design/screenshots/topics-v5/` (xem cách chụp ở v4: tìm tool chụp trong `tools/`), điền link GitHub vào `### Kết quả`, viết `### MR`, đặt dòng index `✅ xong` (chỉ dòng của task), chạy `bin/codemap-check exam-prep-web`.
 Phụ thuộc: Nội dung mẫu
 - [ ] Mockup theo 3 mẫu: đầu chủ đề hiện "Sau chủ đề này bạn nói được: …"; màn Mẫu câu (nghe từng câu, nhãn lịch sự/thân mật); màn Nhập vai (app nói vai A, bạn nói vai B, nút gợi ý); trắc nghiệm tình huống
 - [ ] Danh sách chủ đề theo nhóm tình huống (lọc nhóm), giữ tiến độ theo bài
