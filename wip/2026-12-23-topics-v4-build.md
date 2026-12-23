@@ -102,14 +102,17 @@ Vai: ba
 Vai: dev
 Phụ thuộc: Viết nhóm 1, Viết nhóm 2, Viết nhóm 3
 
-### Handoff (2026-12-23 13:45)
-- Xong: checker `content/scripts/check-daily-topics-v4.mjs` (54 chủ đề, 0 lỗi); viết nốt 3 chủ đề còn thiếu (buying-a-phone-sim, buying-a-gift, ordering-coffee); sửa evidence, câu trùng ≥8 từ, `est_minutes` (= max(20, công thức)) ở các file cũ. `gen-dictation-audio.py` đã thêm thư mục v4.
-- Đang dở: mp3. Chạy `scripts/gen-dictation-audio.sh` (Docker + Kokoro, ~35 file/phút, ~2984 câu v4, khoảng 85 phút). Script giữ file đã có nên chạy lại là tiếp tục. Model ở `.cache/tts/` (gitignore).
-- Bước tiếp: chạy lại script tới khi hết, `node content/scripts/check-daily-topics-v4.mjs --audio` phải 0 lỗi, commit `content/seed/daily-topics-audio/` (mp3 mới), tick bước 2, viết `### Kết quả`.
-- Kinh nghiệm: ghi `est_minutes` bằng regex trên text thô để không đổi định dạng JSON của file.
-
 - [x] Checker v4 (đủ 54, giới hạn từ/câu/câu hỏi, `answer`/`evidence` hợp lệ, không trùng slug/câu) — `check-daily-topics-v4.mjs`: 54 chủ đề, 0 lỗi (câu trùng chỉ tính từ 8 từ trở lên; câu xã giao ngắn dùng chung có chủ ý)
-- [ ] Tạo mp3 cho mọi câu (cách tạo như phần cũ), kiểm `--audio`
+- [x] Tạo mp3 cho mọi câu (cách tạo như phần cũ), kiểm `--audio` — 2984 mp3 mới, `check-daily-topics-v4.mjs --audio`: 54 chủ đề, 0 lỗi
+
+### Kết quả
+- Checker mới [check-daily-topics-v4.mjs](../content/scripts/check-daily-topics-v4.mjs): đủ 54, 3 bài/chủ đề, 160–250 từ/bài, 15–25 câu, ≤20 từ/câu, 6 câu hỏi đủ 3 skill, `answer`/`evidence`/vocab hợp lệ, hint nhập vai, câu top-level khớp, `--audio`. Kết quả: 54 chủ đề, 0 lỗi.
+- Viết nốt 3 chủ đề nhóm 2 còn thiếu (buying-a-phone-sim, buying-a-gift, ordering-coffee) vì nhóm 2 bỏ sót.
+- Sửa file cũ: evidence ở asking-how-someone-is, câu trùng ở at-the-pharmacy, `est_minutes` = max(20, công thức) ở 34 bài.
+- Mp3: `gen-dictation-audio.py` thêm thư mục v4; Kokoro bf_emma, 2984 file mới trong `content/seed/daily-topics-audio/<slug>/`.
+- Quyết định tự chọn: câu trùng giữa chủ đề chỉ tính từ 8 từ trở lên (câu xã giao ngắn dùng chung có chủ ý, mp3 dùng lại).
+- Đã dọn: không còn tiến trình; /tmp/v4g2 chỉ là script viết bài.
+- Kinh nghiệm: sửa số trong JSON bằng regex trên text thô để không đổi định dạng file.
 
 ## Mục: Màn thật
 Vai: dev
