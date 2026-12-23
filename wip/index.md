@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | APK: đăng nhập Google bằng bảng chọn tài khoản của Android (giống Daynest) | 🔄 đang làm | [2026-12-23-mobile-google-native.md](2026-12-23-mobile-google-native.md) |
+| 2026-12-23 | APK: đăng nhập Google bằng bảng chọn tài khoản của Android (giống Daynest) | ✅ xong | [2026-12-23-mobile-google-native.md](2026-12-23-mobile-google-native.md) |
 | 2026-12-23 | APK: đăng nhập Google chọn được tài khoản có sẵn trên điện thoại | ✅ xong | [2026-12-23-mobile-google-login.md](2026-12-23-mobile-google-login.md) |
 | 2026-12-23 | Gom code chung thành component, theo design pattern, sắp xếp lại | 🔄 đang làm | [2026-12-23-shared-components-refactor.md](2026-12-23-shared-components-refactor.md) |
 | 2026-12-23 | Release v0.7.0: deploy web + APK + tag (chờ 5 việc xong) | ⏳ chờ | [release-v0.7.0](2026-12-23-release-v0.7.0.md) |

@@ -59,5 +59,49 @@ Phụ thuộc: Làm, Google Cloud
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
-- [ ] Build APK debug (ký `~/.android/debug.keystore`), chạy máy ảo Android có Google Play nếu được: bảng chọn hiện, chọn → vào app; huỷ; email vẫn chạy; web trình duyệt vẫn đăng nhập Google
-- [ ] Ghi kết quả + ảnh vào `### Kết quả`; phần không kiểm được → ghi các bước owner thử trên điện thoại sau release
+- [x] Build APK debug (ký `~/.android/debug.keystore`), chạy máy ảo Android có Google Play nếu được: bảng chọn hiện, chọn → vào app; huỷ; email vẫn chạy; web trình duyệt vẫn đăng nhập Google
+- [x] Ghi kết quả + ảnh vào `### Kết quả`; phần không kiểm được → ghi các bước owner thử trên điện thoại sau release
+
+### Kết quả
+**Chưa chạy bảng chọn thật trên máy ảo** (không có ảnh). Lý do: chạy thật cần 3 thứ chưa có: (1) client OAuth Android — mục Google Cloud còn chờ owner đóng Chrome; (2) `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` trong `apps/mobile/.env` (file chưa có); (3) web có route `/auth/native-google` đã deploy (chưa deploy, theo luật plan). Thiếu (1) thì Google trả lỗi cấu hình, app rơi về đường Chrome. Build APK + máy ảo (có sẵn `Pixel_5_API_35_Play`) chỉ để thấy lỗi đó, nên không chạy, đỡ tốn máy dùng chung.
+
+| Kiểm | Kết quả | Bằng chứng |
+| --- | --- | --- |
+| Test mobile | ĐẠT | `npm test -w apps/mobile`: 5 suite, 28/28 |
+| Kiểu (tsc) mobile | ĐẠT | `tsc --noEmit -p apps/mobile` thoát 0 |
+| Route web `native-google` | ĐẠT | `vitest run src/app/auth`: 4/4 |
+| Module Google gắn vào app Android | ĐẠT | `expo prebuild --platform android` xong; `react-native config` liệt kê `@react-native-google-signin/google-signin`. Đã xoá thư mục `android/` sinh ra |
+| Huỷ → ở lại `/login`; lỗi bảng chọn → đường Chrome; `next` chứa `\` bị chặn | ĐẠT (mức test đơn vị) | `navigation.test.ts` 12/12 |
+| Bảng chọn hiện, chọn → vào app | CHƯA KIỂM | cần client Android + `.env` |
+| Email vẫn chạy; web trình duyệt Google vẫn chạy | CHƯA KIỂM trên máy | diff chỉ thêm route mới; web không đổi (tech-lead đã rà) |
+
+Khách (customer-feedback): không có dòng khớp QA + exam-prep-web.
+
+**Việc owner làm sau khi có client Android (trước/sau release v0.7.0):**
+1. Đóng Chrome, chạy lại mục Google Cloud: tạo client Android (`com.danhbuidcn.examprep`, SHA-1 `19:2E:7A:01:09:E5:95:2C:EC:92:37:F2:2F:08:42:1E:87:21:86:6F`), thêm vào Supabase › Auth › Google › Authorized Client IDs.
+2. Đặt `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (client web, project 897940022687) trong `apps/mobile/.env`; build APK mới (có prebuild lại vì thêm module native); deploy web.
+3. Cài APK trên điện thoại có Google Play: bấm "Đăng nhập bằng Google" → hiện bảng chọn tài khoản → chọn → vào app (mong đợi: không mở Chrome).
+4. Bấm Huỷ trong bảng chọn → ở lại màn đăng nhập.
+5. Đăng nhập email → vẫn vào được. Mở web trên Chrome máy tính → đăng nhập Google vẫn chạy.
+6. Nếu bảng chọn báo lỗi mà app mở Chrome: SHA-1 hoặc package sai ở client Android.
+
+Quyết định tự chọn: không build APK/máy ảo khi 3 điều kiện chưa có (kết quả chắc chắn là đường dự phòng, không chứng minh gì thêm). Kinh nghiệm: kiểm tra điều kiện chạy thật (client, env, deploy) trước khi dựng máy ảo.
+Đã dọn: xoá `apps/mobile/android/`; không còn tiến trình nào.
+
+### MR
+Title: feat(mobile): sign in with Google through the Android account picker
+
+## Summary
+- The APK now opens the Android account picker (`@react-native-google-signin/google-signin`) when the WebView starts Google sign-in, then sends the `idToken` to the new web route `POST /auth/native-google`, which creates the session cookie with `signInWithIdToken`.
+- Cancel keeps the user on `/login`; picker errors or a missing `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` fall back to the existing Chrome flow.
+- Rejects `next` paths containing a backslash (`/\evil.com`) after sign-in.
+
+## Impact
+- New native dependency: the next APK needs `expo prebuild` again. New env `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (name added to `apps/mobile/.env.example`).
+- Web in the browser and email sign-in are unchanged (one new route only).
+- Needs an Android OAuth client (package `com.danhbuidcn.examprep` + debug-keystore SHA-1) in Google Cloud; not created yet.
+
+## Note
+- Tested: mobile jest 28/28, mobile `tsc` clean, web route vitest 4/4, `expo prebuild` links the Google module.
+- Not tested on a device (no Android client, no `.env`, route not deployed). Owner steps are in the "Kiểm thử" section of the plan.
+
