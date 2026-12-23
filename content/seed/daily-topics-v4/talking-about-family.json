@@ -1,0 +1,969 @@
+{
+ "title": "Talking about family",
+ "title_vi": "Hỏi và kể về gia đình",
+ "group": "Chào hỏi & làm quen",
+ "cefr": "A2",
+ "topic": "social",
+ "goals": [
+  "Hỏi người khác có anh chị em không",
+  "Kể về gia đình mình bằng 3–4 câu",
+  "Hỏi tuổi, nghề của người thân một cách lịch sự",
+  "Hiểu khi ai đó hỏi lại hoặc kể về gia đình họ"
+ ],
+ "lessons": [
+  {
+   "title": "Asking about family",
+   "title_vi": "Mẫu câu hỏi và kể về gia đình",
+   "kind": "phrases",
+   "speakers": [
+    "Nam",
+    "Emma"
+   ],
+   "phrases": [
+    {
+     "text": "Do you have any brothers or sisters?",
+     "vi": "Bạn có anh chị em không?",
+     "use_vi": "Hỏi về anh chị em của người đối diện.",
+     "register": "neutral"
+    },
+    {
+     "text": "I have one older sister and one younger brother.",
+     "vi": "Tôi có một chị gái và một em trai.",
+     "use_vi": "Kể số anh chị em của mình.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm an only child.",
+     "vi": "Tôi là con một.",
+     "use_vi": "Nói mình không có anh chị em.",
+     "register": "neutral"
+    },
+    {
+     "text": "How many people are there in your family?",
+     "vi": "Gia đình bạn có mấy người?",
+     "use_vi": "Hỏi số người trong gia đình.",
+     "register": "neutral"
+    },
+    {
+     "text": "There are five of us: my parents, my sister, my brother, and me.",
+     "vi": "Nhà tôi có năm người: bố mẹ, chị, em và tôi.",
+     "use_vi": "Kể cả nhà.",
+     "register": "neutral"
+    },
+    {
+     "text": "What does your father do?",
+     "vi": "Bố bạn làm nghề gì?",
+     "use_vi": "Hỏi nghề của người thân.",
+     "register": "polite"
+    },
+    {
+     "text": "My mother is a nurse, and she works at a hospital.",
+     "vi": "Mẹ tôi là y tá, làm ở bệnh viện.",
+     "use_vi": "Kể nghề của người thân.",
+     "register": "neutral"
+    },
+    {
+     "text": "Do you live with your parents?",
+     "vi": "Bạn có sống cùng bố mẹ không?",
+     "use_vi": "Hỏi về nơi ở.",
+     "register": "casual"
+    },
+    {
+     "text": "My grandparents live in the countryside.",
+     "vi": "Ông bà tôi sống ở quê.",
+     "use_vi": "Kể về ông bà.",
+     "register": "neutral"
+    },
+    {
+     "text": "Sorry, could you say that again?",
+     "vi": "Xin lỗi, bạn nói lại được không?",
+     "use_vi": "Xin nghe lại khi chưa rõ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Do you have any brothers or sisters, Emma?",
+     "vi": "Bạn có anh chị em không, Emma?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Yes, I have one younger brother. His name is Tom.",
+     "vi": "Có, tôi có một em trai. Em tên là Tom.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "How old is Tom? Is he still at school?",
+     "vi": "Tom bao nhiêu tuổi? Em còn đi học không?",
+     "speaker": "Nam"
+    },
+    {
+     "text": "He is fifteen, and he loves playing football after school.",
+     "vi": "Em mười lăm tuổi và rất thích đá bóng sau giờ học.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "I am an only child, so my house is very quiet.",
+     "vi": "Tôi là con một nên nhà tôi rất yên tĩnh.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "Do you live with your parents, Nam?",
+     "vi": "Bạn có sống cùng bố mẹ không, Nam?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Yes, and my grandmother lives with us too.",
+     "vi": "Có, và bà tôi cũng sống cùng chúng tôi.",
+     "speaker": "Nam"
+    },
+    {
+     "text": "That sounds nice. What does your father do?",
+     "vi": "Nghe thích quá. Bố bạn làm nghề gì?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "He is a driver, and my mother works in a small shop.",
+     "vi": "Bố tôi là tài xế, còn mẹ tôi làm ở một cửa hàng nhỏ.",
+     "speaker": "Nam"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to ask if a new friend has siblings. What do you say?",
+     "options": [
+      "Do you have any brothers or sisters?",
+      "Who is your family?",
+      "Where is your sister?",
+      "Why are you alone?"
+     ],
+     "answer": 0,
+     "evidence": "Do you have any brothers or sisters?",
+     "explain_vi": "Câu này là cách hỏi quen thuộc về anh chị em."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You have no siblings. What do you say?",
+     "options": [
+      "I am a child only.",
+      "I'm an only child.",
+      "I have no mother.",
+      "I live alone."
+     ],
+     "answer": 1,
+     "evidence": "I'm an only child.",
+     "explain_vi": "'Only child' nghĩa là con một."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not hear the answer. Which is more polite?",
+     "options": [
+      "What?",
+      "Say it again.",
+      "Sorry, could you say that again?",
+      "I can't hear you."
+     ],
+     "answer": 2,
+     "evidence": "Sorry, could you say that again?",
+     "explain_vi": "Mở đầu bằng 'Sorry' và 'could you' nghe lịch sự hơn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Emma says, \"He is fifteen.\" Who is she talking about?",
+     "options": [
+      "Her father.",
+      "Her teacher.",
+      "Her cousin.",
+      "Her younger brother."
+     ],
+     "answer": 3,
+     "evidence": "His name is Tom.",
+     "explain_vi": "Tom là em trai của Emma, mười lăm tuổi."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Nam says, \"My grandmother lives with us too.\" Who lives in his house?",
+     "options": [
+      "His grandmother.",
+      "His teacher.",
+      "His cousin.",
+      "His boss."
+     ],
+     "answer": 0,
+     "evidence": "my grandmother lives with us too",
+     "explain_vi": "'Lives with us' nghĩa là sống cùng gia đình."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to ask about someone's father's job. Which is better?",
+     "options": [
+      "Is your father rich?",
+      "What does your father do?",
+      "How much does your father earn?",
+      "Why is your father old?"
+     ],
+     "answer": 1,
+     "evidence": "What does your father do?",
+     "explain_vi": "Hỏi nghề là lịch sự; hỏi tiền lương thì không."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "brothers",
+     "vi": "anh em trai"
+    },
+    {
+     "word": "sisters",
+     "vi": "chị em gái"
+    },
+    {
+     "word": "only child",
+     "vi": "con một"
+    },
+    {
+     "word": "parents",
+     "vi": "bố mẹ"
+    },
+    {
+     "word": "grandparents",
+     "vi": "ông bà"
+    },
+    {
+     "word": "nurse",
+     "vi": "y tá"
+    },
+    {
+     "word": "countryside",
+     "vi": "miền quê"
+    },
+    {
+     "word": "family",
+     "vi": "gia đình"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Showing a family photo",
+   "title_vi": "Xem ảnh gia đình, nghe không rõ",
+   "kind": "dialogue",
+   "speakers": [
+    "Lisa",
+    "Hung"
+   ],
+   "sentences": [
+    {
+     "text": "Is this a photo of your family, Hung?",
+     "vi": "Đây là ảnh gia đình bạn phải không, Hung?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "Yes, it was taken last year at my grandparents' house.",
+     "vi": "Phải, ảnh chụp năm ngoái ở nhà ông bà tôi.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "Who is the tall man in the middle?",
+     "vi": "Người đàn ông cao ở giữa là ai?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "That is my uncle Minh. He lives in Da Nang.",
+     "vi": "Đó là chú Minh của tôi. Chú sống ở Đà Nẵng.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "Sorry, did you say Da Lat?",
+     "vi": "Xin lỗi, bạn nói Đà Lạt à?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "No, Da Nang. It is a city by the sea.",
+     "vi": "Không, Đà Nẵng. Đó là thành phố ven biển.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "I see. And who is the girl next to him?",
+     "vi": "Tôi hiểu rồi. Còn cô gái bên cạnh chú là ai?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "She is my cousin Lan. She is twenty and studies medicine.",
+     "vi": "Đó là chị họ Lan. Chị hai mươi tuổi và học y.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "Do you see your cousins often?",
+     "vi": "Bạn có hay gặp các anh chị họ không?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "Only at Tet. We all go back to my grandparents' house.",
+     "vi": "Chỉ vào dịp Tết. Cả nhà về nhà ông bà.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "That must be a lot of fun. How many people come?",
+     "vi": "Chắc vui lắm. Có bao nhiêu người về?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "About twenty people. My grandmother cooks for everyone.",
+     "vi": "Khoảng hai mươi người. Bà tôi nấu ăn cho tất cả.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "Twenty! Your grandmother must be very tired.",
+     "vi": "Hai mươi người! Bà bạn chắc rất mệt.",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "She says cooking makes her happy, so we help her.",
+     "vi": "Bà nói nấu ăn làm bà vui nên chúng tôi giúp bà.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "What is your family like? Are you close?",
+     "vi": "Gia đình bạn thế nào? Mọi người có thân nhau không?",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "Yes, we are very close. We call each other every week.",
+     "vi": "Có, chúng tôi rất thân. Tuần nào cũng gọi nhau.",
+     "speaker": "Hung"
+    },
+    {
+     "text": "That is lovely. I wish I lived closer to my family.",
+     "vi": "Thật đáng yêu. Tôi ước mình sống gần gia đình hơn.",
+     "speaker": "Lisa"
+    },
+    {
+     "text": "Maybe you can visit them soon. Do they live far away?",
+     "vi": "Có lẽ bạn sớm về thăm họ. Họ ở xa à?",
+     "speaker": "Hung"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Lisa says, \"Did you say Da Lat?\" What is her problem?",
+     "options": [
+      "She did not hear the city name clearly.",
+      "She does not like the city.",
+      "She wants to travel.",
+      "She is angry."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, did you say Da Lat?",
+     "explain_vi": "Lisa nghe nhầm tên thành phố nên hỏi lại để chắc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know who someone is in a photo. What do you say?",
+     "options": [
+      "Is that man yours?",
+      "Who is the tall man in the middle?",
+      "What is his money?",
+      "Where is the photo?"
+     ],
+     "answer": 1,
+     "evidence": "Who is the tall man in the middle?",
+     "explain_vi": "Hỏi 'Who is …?' để biết người trong ảnh."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You think a big family dinner sounds nice. What do you say?",
+     "options": [
+      "That is too many people.",
+      "I would never come.",
+      "That must be a lot of fun.",
+      "Is it free?"
+     ],
+     "answer": 2,
+     "evidence": "That must be a lot of fun.",
+     "explain_vi": "Nói điều tích cực về gia đình người khác là lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Hung says, \"Only at Tet.\" When does he see his cousins?",
+     "options": [
+      "Every week.",
+      "Every day.",
+      "Never.",
+      "Once a year at Tet."
+     ],
+     "answer": 3,
+     "evidence": "Only at Tet.",
+     "explain_vi": "'Only at Tet' nghĩa là chỉ vào dịp Tết."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to say you are close to your family. What do you say?",
+     "options": [
+      "We are very close. We call each other every week.",
+      "We are very near the house.",
+      "We never talk.",
+      "We are very far."
+     ],
+     "answer": 0,
+     "evidence": "We are very close.",
+     "explain_vi": "'Close' ở đây nghĩa là thân thiết."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Hung's grandmother cooks for twenty people. Which comment is kind?",
+     "options": [
+      "Your grandmother cooks badly.",
+      "Your grandmother must be very tired.",
+      "Twenty is too many.",
+      "Your family is noisy."
+     ],
+     "answer": 1,
+     "evidence": "Your grandmother must be very tired.",
+     "explain_vi": "Quan tâm đến người lớn tuổi là một lời nói ân cần."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "photo",
+     "vi": "bức ảnh"
+    },
+    {
+     "word": "uncle",
+     "vi": "chú, bác"
+    },
+    {
+     "word": "cousin",
+     "vi": "anh chị em họ"
+    },
+    {
+     "word": "medicine",
+     "vi": "ngành y"
+    },
+    {
+     "word": "grandmother",
+     "vi": "bà"
+    },
+    {
+     "word": "close",
+     "vi": "thân thiết"
+    },
+    {
+     "word": "city",
+     "vi": "thành phố"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Talking about my family",
+   "title_vi": "Nhập vai: kể về gia đình mình",
+   "kind": "roleplay",
+   "speakers": [
+    "Sophie",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hi, I'm Sophie. Tell me about your family.",
+     "vi": "Chào, tôi là Sophie. Hãy kể cho tôi nghe về gia đình bạn.",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "Hi Sophie. There are four people in my family.",
+     "vi": "Chào Sophie. Gia đình tôi có bốn người.",
+     "speaker": "You"
+    },
+    {
+     "text": "Four people. Who are they?",
+     "vi": "Bốn người. Là những ai?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "My parents, my older sister, and me.",
+     "vi": "Bố mẹ tôi, chị gái tôi và tôi.",
+     "speaker": "You"
+    },
+    {
+     "text": "What does your sister do?",
+     "vi": "Chị bạn làm nghề gì?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "She is a teacher at a primary school.",
+     "vi": "Chị tôi là giáo viên ở một trường tiểu học.",
+     "speaker": "You"
+    },
+    {
+     "text": "That is a good job. Do you live near her?",
+     "vi": "Công việc tốt đấy. Bạn có sống gần chị không?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "Yes, we live in the same city, about ten minutes away.",
+     "vi": "Có, chúng tôi sống cùng thành phố, cách nhau khoảng mười phút.",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, I didn't catch that. How far is it?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Cách bao xa?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "About ten minutes by motorbike.",
+     "vi": "Khoảng mười phút đi xe máy.",
+     "speaker": "You"
+    },
+    {
+     "text": "Nice. How about your parents? Where do they live?",
+     "vi": "Hay quá. Còn bố mẹ bạn thì sao? Họ sống ở đâu?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "They live in the countryside, in a small village.",
+     "vi": "Họ sống ở quê, trong một ngôi làng nhỏ.",
+     "speaker": "You"
+    },
+    {
+     "text": "Do you visit them often?",
+     "vi": "Bạn có hay về thăm họ không?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "I visit them once a month. We have dinner together.",
+     "vi": "Tôi về thăm mỗi tháng một lần. Chúng tôi ăn tối cùng nhau.",
+     "speaker": "You"
+    },
+    {
+     "text": "That sounds lovely. Do you have any pets?",
+     "vi": "Nghe thật đáng yêu. Bạn có nuôi thú cưng không?",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "Yes, my parents have a dog. His name is Lucky.",
+     "vi": "Có, bố mẹ tôi có một chú chó. Nó tên là Lucky.",
+     "speaker": "You"
+    },
+    {
+     "text": "Lucky is a great name. Thanks for sharing!",
+     "vi": "Lucky là cái tên hay. Cảm ơn bạn đã chia sẻ!",
+     "speaker": "Sophie"
+    },
+    {
+     "text": "You're welcome. Do you have a big family too?",
+     "vi": "Không có gì. Bạn cũng có gia đình lớn chứ?",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Sophie",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say how many people are in your family.",
+      "hint_vi": "Nói gia đình có mấy người. Gợi ý: There are … people in my family."
+     },
+     {
+      "line": 3,
+      "hint": "List who they are.",
+      "hint_vi": "Kể ra là những ai. Gợi ý: My parents, my …, and me."
+     },
+     {
+      "line": 5,
+      "hint": "Say your sister's job.",
+      "hint_vi": "Nói nghề của chị. Gợi ý: She is a …"
+     },
+     {
+      "line": 7,
+      "hint": "Say you live near her.",
+      "hint_vi": "Nói bạn sống gần chị. Gợi ý: Yes, we live in the same city…"
+     },
+     {
+      "line": 9,
+      "hint": "Answer how far.",
+      "hint_vi": "Trả lời cách bao xa. Gợi ý: About … minutes by …"
+     },
+     {
+      "line": 11,
+      "hint": "Say where your parents live.",
+      "hint_vi": "Nói bố mẹ sống ở đâu. Gợi ý: They live in …"
+     },
+     {
+      "line": 13,
+      "hint": "Say how often you visit.",
+      "hint_vi": "Nói bạn về thăm bao lâu một lần. Gợi ý: I visit them once a …"
+     },
+     {
+      "line": 15,
+      "hint": "Say your parents have a pet.",
+      "hint_vi": "Nói bố mẹ có thú cưng. Gợi ý: Yes, my parents have a …"
+     },
+     {
+      "line": 17,
+      "hint": "Ask her back about her family.",
+      "hint_vi": "Hỏi lại về gia đình của cô ấy. Gợi ý: Do you have a … too?"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Someone asks about your family. You have four people. What do you say?",
+     "options": [
+      "There are four people in my family.",
+      "I am four people.",
+      "My family has a four.",
+      "Four is my house."
+     ],
+     "answer": 0,
+     "evidence": "There are four people in my family.",
+     "explain_vi": "Dùng 'There are … people in my family' để nói số người."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Sophie says, \"I didn't catch that.\" What does she mean?",
+     "options": [
+      "She did not like it.",
+      "She did not hear it clearly.",
+      "She wants to leave.",
+      "She is angry."
+     ],
+     "answer": 1,
+     "evidence": "Sorry, I didn't catch that.",
+     "explain_vi": "'Catch' ở đây nghĩa là nghe được."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Sophie says your sister's job is good. What do you say?",
+     "options": [
+      "Yes, I know.",
+      "It is just a job.",
+      "Thanks! She really enjoys it.",
+      "So what?"
+     ],
+     "answer": 2,
+     "evidence": "That is a good job.",
+     "explain_vi": "Cảm ơn khi được khen người thân là tự nhiên."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to ask Sophie about her family. What do you say?",
+     "options": [
+      "Where is your family?",
+      "Why are you here?",
+      "What is your name again?",
+      "Do you have a big family too?"
+     ],
+     "answer": 3,
+     "evidence": "Do you have a big family too?",
+     "explain_vi": "Hỏi lại giúp cuộc nói chuyện đi tiếp."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"About ten minutes by motorbike.\" What does it describe?",
+     "options": [
+      "How far her sister lives.",
+      "How old her sister is.",
+      "Her sister's job.",
+      "Her sister's name."
+     ],
+     "answer": 0,
+     "evidence": "About ten minutes by motorbike.",
+     "explain_vi": "Câu này nói khoảng cách đến nhà chị."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Sophie says, \"Thanks for sharing!\" Which reply is better?",
+     "options": [
+      "Okay.",
+      "You're welcome. Do you have a big family too?",
+      "Whatever.",
+      "Bye."
+     ],
+     "answer": 1,
+     "evidence": "You're welcome.",
+     "explain_vi": "Đáp 'You're welcome' rồi hỏi lại nghe thân thiện."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "primary school",
+     "vi": "trường tiểu học"
+    },
+    {
+     "word": "village",
+     "vi": "ngôi làng"
+    },
+    {
+     "word": "motorbike",
+     "vi": "xe máy"
+    },
+    {
+     "word": "pets",
+     "vi": "thú cưng"
+    },
+    {
+     "word": "dinner",
+     "vi": "bữa tối"
+    },
+    {
+     "word": "sister",
+     "vi": "chị em gái"
+    },
+    {
+     "word": "parents",
+     "vi": "bố mẹ"
+    }
+   ],
+   "speak": {
+    "q": "Tell Sophie about your family in 3 or 4 sentences. Say who is in it and what they do.",
+    "q_vi": "Hãy kể với Sophie về gia đình bạn trong 3–4 câu. Nói có những ai và họ làm gì.",
+    "sample": "There are four people in my family. My father is a driver and my mother is a nurse. My sister is a student. We live in Ha Noi.",
+    "sample_vi": "Gia đình tôi có bốn người. Bố tôi là tài xế và mẹ là y tá. Em gái là học sinh. Chúng tôi sống ở Hà Nội."
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Do you have any brothers or sisters?",
+   "vi": "Bạn có anh chị em không?"
+  },
+  {
+   "text": "I have one older sister and one younger brother.",
+   "vi": "Tôi có một chị gái và một em trai."
+  },
+  {
+   "text": "I'm an only child.",
+   "vi": "Tôi là con một."
+  },
+  {
+   "text": "How many people are there in your family?",
+   "vi": "Gia đình bạn có mấy người?"
+  },
+  {
+   "text": "There are five of us: my parents, my sister, my brother, and me.",
+   "vi": "Nhà tôi có năm người: bố mẹ, chị, em và tôi."
+  },
+  {
+   "text": "What does your father do?",
+   "vi": "Bố bạn làm nghề gì?"
+  },
+  {
+   "text": "My mother is a nurse, and she works at a hospital.",
+   "vi": "Mẹ tôi là y tá, làm ở bệnh viện."
+  },
+  {
+   "text": "Do you live with your parents?",
+   "vi": "Bạn có sống cùng bố mẹ không?"
+  },
+  {
+   "text": "My grandparents live in the countryside.",
+   "vi": "Ông bà tôi sống ở quê."
+  },
+  {
+   "text": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?"
+  },
+  {
+   "text": "Do you have any brothers or sisters, Emma?",
+   "vi": "Bạn có anh chị em không, Emma?"
+  },
+  {
+   "text": "Yes, I have one younger brother. His name is Tom.",
+   "vi": "Có, tôi có một em trai. Em tên là Tom."
+  },
+  {
+   "text": "How old is Tom? Is he still at school?",
+   "vi": "Tom bao nhiêu tuổi? Em còn đi học không?"
+  },
+  {
+   "text": "He is fifteen, and he loves playing football after school.",
+   "vi": "Em mười lăm tuổi và rất thích đá bóng sau giờ học."
+  },
+  {
+   "text": "I am an only child, so my house is very quiet.",
+   "vi": "Tôi là con một nên nhà tôi rất yên tĩnh."
+  },
+  {
+   "text": "Do you live with your parents, Nam?",
+   "vi": "Bạn có sống cùng bố mẹ không, Nam?"
+  },
+  {
+   "text": "Yes, and my grandmother lives with us too.",
+   "vi": "Có, và bà tôi cũng sống cùng chúng tôi."
+  },
+  {
+   "text": "That sounds nice. What does your father do?",
+   "vi": "Nghe thích quá. Bố bạn làm nghề gì?"
+  },
+  {
+   "text": "He is a driver, and my mother works in a small shop.",
+   "vi": "Bố tôi là tài xế, còn mẹ tôi làm ở một cửa hàng nhỏ."
+  },
+  {
+   "text": "Is this a photo of your family, Hung?",
+   "vi": "Đây là ảnh gia đình bạn phải không, Hung?"
+  },
+  {
+   "text": "Yes, it was taken last year at my grandparents' house.",
+   "vi": "Phải, ảnh chụp năm ngoái ở nhà ông bà tôi."
+  },
+  {
+   "text": "Who is the tall man in the middle?",
+   "vi": "Người đàn ông cao ở giữa là ai?"
+  },
+  {
+   "text": "That is my uncle Minh. He lives in Da Nang.",
+   "vi": "Đó là chú Minh của tôi. Chú sống ở Đà Nẵng."
+  },
+  {
+   "text": "Sorry, did you say Da Lat?",
+   "vi": "Xin lỗi, bạn nói Đà Lạt à?"
+  },
+  {
+   "text": "No, Da Nang. It is a city by the sea.",
+   "vi": "Không, Đà Nẵng. Đó là thành phố ven biển."
+  },
+  {
+   "text": "I see. And who is the girl next to him?",
+   "vi": "Tôi hiểu rồi. Còn cô gái bên cạnh chú là ai?"
+  },
+  {
+   "text": "She is my cousin Lan. She is twenty and studies medicine.",
+   "vi": "Đó là chị họ Lan. Chị hai mươi tuổi và học y."
+  },
+  {
+   "text": "Do you see your cousins often?",
+   "vi": "Bạn có hay gặp các anh chị họ không?"
+  },
+  {
+   "text": "Only at Tet. We all go back to my grandparents' house.",
+   "vi": "Chỉ vào dịp Tết. Cả nhà về nhà ông bà."
+  },
+  {
+   "text": "That must be a lot of fun. How many people come?",
+   "vi": "Chắc vui lắm. Có bao nhiêu người về?"
+  },
+  {
+   "text": "About twenty people. My grandmother cooks for everyone.",
+   "vi": "Khoảng hai mươi người. Bà tôi nấu ăn cho tất cả."
+  },
+  {
+   "text": "Twenty! Your grandmother must be very tired.",
+   "vi": "Hai mươi người! Bà bạn chắc rất mệt."
+  },
+  {
+   "text": "She says cooking makes her happy, so we help her.",
+   "vi": "Bà nói nấu ăn làm bà vui nên chúng tôi giúp bà."
+  },
+  {
+   "text": "What is your family like? Are you close?",
+   "vi": "Gia đình bạn thế nào? Mọi người có thân nhau không?"
+  },
+  {
+   "text": "Yes, we are very close. We call each other every week.",
+   "vi": "Có, chúng tôi rất thân. Tuần nào cũng gọi nhau."
+  },
+  {
+   "text": "That is lovely. I wish I lived closer to my family.",
+   "vi": "Thật đáng yêu. Tôi ước mình sống gần gia đình hơn."
+  },
+  {
+   "text": "Maybe you can visit them soon. Do they live far away?",
+   "vi": "Có lẽ bạn sớm về thăm họ. Họ ở xa à?"
+  },
+  {
+   "text": "Hi, I'm Sophie. Tell me about your family.",
+   "vi": "Chào, tôi là Sophie. Hãy kể cho tôi nghe về gia đình bạn."
+  },
+  {
+   "text": "Hi Sophie. There are four people in my family.",
+   "vi": "Chào Sophie. Gia đình tôi có bốn người."
+  },
+  {
+   "text": "Four people. Who are they?",
+   "vi": "Bốn người. Là những ai?"
+  },
+  {
+   "text": "My parents, my older sister, and me.",
+   "vi": "Bố mẹ tôi, chị gái tôi và tôi."
+  },
+  {
+   "text": "What does your sister do?",
+   "vi": "Chị bạn làm nghề gì?"
+  },
+  {
+   "text": "She is a teacher at a primary school.",
+   "vi": "Chị tôi là giáo viên ở một trường tiểu học."
+  },
+  {
+   "text": "That is a good job. Do you live near her?",
+   "vi": "Công việc tốt đấy. Bạn có sống gần chị không?"
+  },
+  {
+   "text": "Yes, we live in the same city, about ten minutes away.",
+   "vi": "Có, chúng tôi sống cùng thành phố, cách nhau khoảng mười phút."
+  },
+  {
+   "text": "Sorry, I didn't catch that. How far is it?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Cách bao xa?"
+  },
+  {
+   "text": "About ten minutes by motorbike.",
+   "vi": "Khoảng mười phút đi xe máy."
+  },
+  {
+   "text": "Nice. How about your parents? Where do they live?",
+   "vi": "Hay quá. Còn bố mẹ bạn thì sao? Họ sống ở đâu?"
+  },
+  {
+   "text": "They live in the countryside, in a small village.",
+   "vi": "Họ sống ở quê, trong một ngôi làng nhỏ."
+  },
+  {
+   "text": "Do you visit them often?",
+   "vi": "Bạn có hay về thăm họ không?"
+  },
+  {
+   "text": "I visit them once a month. We have dinner together.",
+   "vi": "Tôi về thăm mỗi tháng một lần. Chúng tôi ăn tối cùng nhau."
+  },
+  {
+   "text": "That sounds lovely. Do you have any pets?",
+   "vi": "Nghe thật đáng yêu. Bạn có nuôi thú cưng không?"
+  },
+  {
+   "text": "Yes, my parents have a dog. His name is Lucky.",
+   "vi": "Có, bố mẹ tôi có một chú chó. Nó tên là Lucky."
+  },
+  {
+   "text": "Lucky is a great name. Thanks for sharing!",
+   "vi": "Lucky là cái tên hay. Cảm ơn bạn đã chia sẻ!"
+  },
+  {
+   "text": "You're welcome. Do you have a big family too?",
+   "vi": "Không có gì. Bạn cũng có gia đình lớn chứ?"
+  }
+ ]
+}
