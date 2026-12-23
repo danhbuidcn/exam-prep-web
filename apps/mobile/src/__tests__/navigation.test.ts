@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 
-import { authCallbackUrl, googleAuthRequest, MAX_LOAD_RETRIES, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
+import { authCallbackUrl, googleAuthRequest, MAX_LOAD_RETRIES, nativeSignInScript, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
 
 const app = "https://exam-prep-one-phi.vercel.app";
 
@@ -59,5 +59,15 @@ describe("authCallbackUrl", () => {
     expect(authCallbackUrl("examprep://auth/callback?error=access_denied", app, "/")).toBeNull();
     expect(authCallbackUrl("examprep://other?code=1", app, "/")).toBeNull();
     expect(authCallbackUrl("https://evil.com/?code=1", app, "/")).toBeNull();
+  });
+});
+
+describe("nativeSignInScript", () => {
+  it("posts the token with the app header and escapes quotes in token and next", () => {
+    const script = nativeSignInScript('a"b', '/x"y');
+    expect(script).toContain('"x-exam-app":"1"');
+    expect(script).toContain('idToken:"a\\"b"');
+    expect(script).toContain('"/x\\"y"');
+    expect(script).toContain('"/login"');
   });
 });

@@ -29,9 +29,19 @@ Dừng: Chrome đang chạy (9 tiến trình `chrome`, profile `~/.config/google
 
 ## Mục: Làm
 Vai: mobile-dev
-- [ ] APK: nút "Đăng nhập bằng Google" trong WebView → bảng chọn tài khoản Android (`@react-native-google-signin/google-signin`, `webClientId` = client web) → `idToken` → web tạo phiên → vào app; huỷ → ở lại màn đăng nhập; lỗi bảng chọn → dùng đường mở Chrome cũ
-- [ ] Web: đường nhận `idToken` bằng POST, `signInWithIdToken` server, đặt cookie, `next` an toàn; không ghi token ra log
-- [ ] Test đơn vị (mobile + web) + tsc + lint xanh; ghi quyết định vào `docs/decisions.md`; env mới (nếu có) thêm tên vào `.env.example`
+- [x] APK: nút "Đăng nhập bằng Google" trong WebView → bảng chọn tài khoản Android (`@react-native-google-signin/google-signin`, `webClientId` = client web) → `idToken` → web tạo phiên → vào app; huỷ → ở lại màn đăng nhập; lỗi bảng chọn → dùng đường mở Chrome cũ
+- [x] Web: đường nhận `idToken` bằng POST, `signInWithIdToken` server, đặt cookie, `next` an toàn; không ghi token ra log
+- [x] Test đơn vị (mobile + web) + tsc + lint xanh; ghi quyết định vào `docs/decisions.md`; env mới (nếu có) thêm tên vào `.env.example`
+
+### Kết quả
+- App: `WebShell.tsx` — khi WebView định mở Supabase authorize Google: `GoogleSignin.configure({webClientId})` → `signIn()` → `idToken` → `injectJavaScript(nativeSignInScript(...))` (`navigation.ts`). Huỷ (`isCancelledResponse`) → `/login`. Lỗi bảng chọn / không có `idToken` / thiếu `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` → đường Chrome cũ (`signInWithChrome`, giữ nguyên). Khoá `signingIn` chặn bấm đôi.
+- Web: `apps/web/src/app/auth/native-google/route.ts` — POST JSON `{idToken}`, bắt header `x-exam-app: 1`, `signInWithIdToken({provider:"google"})`, cookie đặt qua `userDb()`; không log, không để token trên URL. Trả 403/400/401/200.
+- Quyết định tự chọn: dùng `fetch` + header tuỳ chỉnh (không dùng form POST) vì header ép trình duyệt gửi preflight CORS → trang khác không gọi được (không bị login CSRF); `next` do app giữ (đã lọc ở `googleAuthRequest`), phía trang chỉ dùng đường dẫn `/…`. Không thêm plugin Expo (Android không cần; iOS chưa làm). `npm i` thêm `@react-native-google-signin/google-signin ^17.0.0` → build APK phải prebuild lại.
+- Env mới: `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (thêm vào `apps/mobile/.env.example`). **Release v0.7.0 phải có biến này trong `apps/mobile/.env`** (client web project 897940022687) và client Android ở Google Cloud (mục Google Cloud đang chờ owner đóng Chrome), nếu không APK dùng đường Chrome.
+- Test: mobile jest 27/27 (thêm 1 test `nativeSignInScript`), `tsc` sạch, `expo lint` 0 lỗi; web vitest route 4/4, `tsc` sạch, eslint sạch. Chạy thật script bằng node với `fetch` giả: gọi đúng `/auth/native-google` kèm header rồi `location.replace(next)`. Chưa chạy bảng chọn trên máy (cần client Android; việc của QA/owner).
+- Supabase PROD "Authorized Client IDs"/bỏ kiểm nonce: chưa đụng (mục Google Cloud). Lưu ý: token native không có nonce nên cần Supabase Google không bắt nonce (mặc định `signInWithIdToken` không nonce vẫn chạy).
+- Ghi `docs/decisions.md`. Kinh nghiệm: WebView nhận phiên từ native nhanh nhất bằng `fetch` same-origin có header riêng, không cần token trên URL.
+- Đã dọn: không có tiến trình/tệp tạm.
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead

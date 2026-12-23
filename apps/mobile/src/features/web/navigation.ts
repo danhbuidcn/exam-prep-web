@@ -58,3 +58,12 @@ export const authCallbackUrl = (returned: string, appUrl: string, next: string) 
   if (!code) return null;
   return `${appUrl}/auth/callback?code=${encodeURIComponent(code)}&next=${encodeURIComponent(next)}`;
 };
+
+/**
+ * Script for the WebView after the phone's account picker returned a Google ID token: post it to the web app
+ * (header `x-exam-app` is required by the route), then open `next` on success or `/login` on failure.
+ */
+export const nativeSignInScript = (idToken: string, next: string) =>
+  `fetch("/auth/native-google",{method:"POST",headers:{"content-type":"application/json","x-exam-app":"1"},body:JSON.stringify({idToken:${JSON.stringify(idToken)}})})` +
+  `.then(function(r){window.location.replace(r.ok?${JSON.stringify(next)}:"/login")})` +
+  `.catch(function(){window.location.replace("/login")});true;`;
