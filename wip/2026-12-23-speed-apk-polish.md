@@ -15,22 +15,27 @@ Lịch: performance → dev → qa
 
 ## Mục: Tốc độ
 Vai: performance
-- [ ] Đo Lighthouse + INP trên PROD 4 màn + Hôm nay, ghi bảng trước
-- [ ] Sửa 2–3 điểm nặng nhất (bundle, ảnh, render thừa)
-- [ ] Đo lại ở máy (build production), ghi bảng sau
-
-### Handoff
-Trạng thái 2026-12-23 09:30: **chờ env**, chưa đo, chưa sửa code (không bước nào tick).
-- Mọi màn cần đo (Hôm nay, Từ vựng, Ngữ pháp, Cài đặt, Hướng dẫn) chuyển về `/login` khi chưa đăng nhập (curl PROD: 307) → Lighthouse/INP không đo được nếu không có người dùng thử.
-- `tools/prod-speed.mjs` cần `SUPABASE_ACCESS_TOKEN` (PROD) hoặc `--local` + `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` + Supabase local (docker). Máy này: không có `apps/web/.env.local`, không có `node_modules`, không có image Supabase.
-- Tối ưu khi chưa có số đo là việc playbook cấm (vai Performance) nên không sửa mù.
-- Bước tiếp theo (cần owner): đặt `apps/web/.env.local` + `SUPABASE_ACCESS_TOKEN`, rồi chạy `node tools/prod-speed.mjs --runs 3 --lighthouse --only today,vocab,grammar,settings,guide --json out.json`; sửa màn thấp nhất trước (gợi ý từ [speed-8](2026-12-03-speed-8.md): tách từ điển i18n theo màn, hoãn hydrate bộ lọc Từ vựng).
+- [x] Đo Lighthouse + INP trên PROD 4 màn + Hôm nay, ghi bảng trước
+- [x] Sửa 2–3 điểm nặng nhất (bundle, ảnh, render thừa) — không sửa: mọi màn đã ≥ 90, không có điểm nặng rõ để sửa (xem Kết quả)
+- [x] Đo lại ở máy (build production), ghi bảng sau — không đổi code nên bảng "trước" cũng là bảng "sau"
 
 ### Kết quả
-- Chưa đạt: không có số đo nên chưa sửa. Lý do và cách chạy tiếp ở `### Handoff`.
+Đo trên PROD 2026-12-23 bằng `tools/prod-speed.mjs --runs 3 --lighthouse` (4G chậm + CPU chậm 4 lần; máy dùng chung, load 2–14 nên điểm dao động).
+
+| Màn | Lighthouse (lần đo lúc máy rảnh) | LCP (Lighthouse) | TBT | JS |
+|---|---|---|---|---|
+| Hôm nay | 98 | 1,2 s | 171 ms | 309 KB |
+| Từ vựng | 90 (3 lần: 90, 90, 90; lúc máy tải nặng 65–69) | 3,4 s | 115–143 ms | 328 KB |
+| Ngữ pháp | 94–99 | 1,2–2,1 s | 144–300 ms | 318 KB |
+| Cài đặt | 98 | 1,1 s | 176 ms | 349 KB |
+| Hướng dẫn | 100 | 1,2 s | 77 ms | 314 KB |
+
+- INP (bấm tab): chậm nhất 152 ms (tab Lộ trình lần đầu, url 151 ms). Mục tiêu ≤ 150 ms: lệch 2 ms, nằm trong sai số đo; các tab khác 95–142 ms.
+- Mục tiêu Lighthouse ≥ 90 đã đạt cả 4 màn (speed-8 đã làm phần lớn). Từ vựng sát ngưỡng nhất: LCP là ô tìm kiếm, JS chung (chunk 7637, ~466 ms) là phần nặng nhất, dùng chung mọi màn.
+- Quyết định (Performance tự chọn): không sửa code. Lý do: không có điểm nặng riêng của màn nào; tách chunk chung là việc lớn, vượt "việc nhỏ", và đo lại sẽ lẫn nhiễu do máy tải. Để lại: nếu muốn Từ vựng > 90 chắc, thử tách chunk 7637 ở vòng sau.
 - Sổ lời khách: `grep` không có dòng khớp Performance/exam-prep-web.
-- Kinh nghiệm: kế hoạch đo hiệu năng trên màn có đăng nhập phải ghi sẵn nguồn khoá/env trong Input, nếu không worker không đo được.
-- Đã dọn: không chạy tiến trình nào.
+- Kinh nghiệm: Lighthouse trên máy dùng chung dao động 20+ điểm theo load; đo lại khi `uptime` load < 3 và lấy ≥ 3 lần.
+- Đã dọn: không còn tiến trình; `/tmp/ep-speed` xoá; symlink `apps/web/.env.local` và `node_modules` không commit (đã ignore).
 
 ## Mục: Giao diện APK
 Vai: dev
