@@ -17,7 +17,7 @@ import type { KeyView } from "../model/key-models";
 const key = (n: number): KeyView => ({
   id: `k${n}`,
   provider: "gemini",
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
   baseUrl: null,
   last4: `00${n}${n}`,
   active: n === 1,
@@ -55,6 +55,6 @@ describe("AiKeysManager", () => {
     fireEvent.change(document.querySelector('input[type="password"]')!, { target: { value: "AIza12345678" } });
     fireEvent.click(screen.getByText("Lưu key"));
     await waitFor(() => expect(addKeyAction).toHaveBeenCalledTimes(1));
-    expect(addKeyAction.mock.calls[0][0]).toMatchObject({ provider: "gemini", model: "gemini-2.5-flash", key: "AIza12345678" });
+    expect(addKeyAction.mock.calls[0][0]).toMatchObject({ provider: "gemini", model: "gemini-3.5-flash-lite", key: "AIza12345678" });
   });
 });
