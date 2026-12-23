@@ -13,8 +13,8 @@ Owner (2026-12-23): vừa clone lại repo vào `~/Documents/Projects/laboratory
 ## Plan
 - [x] Liệt kê mọi dòng `wip/index.md` chưa ✅ (🔄, ⏳, ⏸, "còn: …"); mở file wip tương ứng, đếm ô `- [x]` còn lại
 - [x] Đối chiếu với `git log`, nhánh `origin/*`, `gh pr list --state open`: việc đã làm xong thật nhưng index chưa cập nhật, hay còn dở thật
-- [ ] Phân 3 nhóm: Đang làm dở (có code/nhánh dở) · Chờ trong hàng đợi (chưa bắt đầu) · Index cũ (thực tế đã xong/bỏ)
-- [ ] Ghi bảng kết quả vào `## Kết quả` (cột: việc, file, trạng thái thật, bằng chứng, việc còn lại, đề xuất bước tiếp)
+- [x] Phân 3 nhóm: Đang làm dở (có code/nhánh dở) · Chờ trong hàng đợi (chưa bắt đầu) · Index cũ (thực tế đã xong/bỏ)
+- [x] Ghi bảng kết quả vào `## Kết quả` (cột: việc, file, trạng thái thật, bằng chứng, việc còn lại, đề xuất bước tiếp)
 
 ## Kết quả
 
