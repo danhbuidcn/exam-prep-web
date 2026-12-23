@@ -7,6 +7,7 @@ export {
   discardIeltsAttempt,
   failureStatus,
   getAiUsage,
+  getWebVersion,
   getConsents,
   getExamResult,
   getExamSeries,

@@ -30,7 +30,14 @@ Model: opus — lỗi đã lọt qua 1 lượt sonnet, cần tìm gốc bằng b
 
 ## Mục: Cài đặt hiện phiên bản
 Vai: dev
-- [ ] Cài đặt hiện `Phiên bản <version> (<versionCode>)`: APK lấy số của bản đang cài, trình duyệt lấy số bản web; test + tsc + lint xanh; ảnh 390 + 1440
+- [x] Cài đặt hiện `Phiên bản <version> (<versionCode>)`: APK lấy số của bản đang cài, trình duyệt lấy số bản web; test + tsc + lint xanh; ảnh 390 + 1440
+
+### Kết quả
+- Mobile: `appFlagScript(speech, version, build)` ([speech-bridge.ts](../apps/mobile/src/features/web/speech-bridge.ts)) tiêm `window.__EXAM_APP__={speech,version,build}` vào WebView; số lấy từ `expo-application` (`features/version/build.ts`).
+- Web: [app-version.tsx](../apps/web/src/_pages/account/settings/ui/app-version.tsx) hiện `Phiên bản 0.7.1 (11)` trong APK; trình duyệt hiện `Phiên bản <latestVersion>` (từ `/app-version`, mới: `getWebVersion`), không có số build. Dòng nằm cuối màn Cài đặt (mobile + desktop). Thêm khoá i18n `appVersion` (vi/en).
+- Test: `app-version.test.tsx` (2 ca), `speech-bridge.test.ts` cập nhật; tsc web + mobile, eslint, vitest settings (14) xanh.
+- Chưa làm: ảnh 390 + 1440 (cần web chạy + đăng nhập); giao cho mục QA (đã có bước chụp ảnh). Quyết định tự chọn: web không có versionCode nên chỉ hiện version.
+- Đã dọn: symlink node_modules tạm.
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead

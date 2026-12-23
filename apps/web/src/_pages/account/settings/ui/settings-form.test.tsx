@@ -32,7 +32,7 @@ const profile = {
   theme: "system",
 } as unknown as Profile;
 
-const renderForm = () => render(<SettingsForm profile={profile} usage={{ used: 1, limit: 20 }} locale="vi" program="ielts" />);
+const renderForm = () => render(<SettingsForm profile={profile} usage={{ used: 1, limit: 20 }} locale="vi" program="ielts" webVersion="0.7.1" />);
 
 beforeEach(() => vi.resetAllMocks());
 

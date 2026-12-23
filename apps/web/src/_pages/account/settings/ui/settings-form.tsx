@@ -6,6 +6,7 @@ import { t, type Locale } from "@exam-prep/i18n";
 import type { Program } from "@/shared/config";
 import { useSettings } from "../model/use-settings";
 import { SettingsDesktop } from "./settings-desktop";
+import { AppVersion } from "./app-version";
 import { SettingsList } from "./settings-list";
 
 export function SettingsForm({
@@ -13,11 +14,13 @@ export function SettingsForm({
   usage,
   locale,
   program,
+  webVersion,
 }: {
   profile: Profile;
   usage: { used: number; limit: number };
   locale: Locale;
   program: Program;
+  webVersion: string;
 }) {
   const s = useSettings(profile, locale);
   const tr = (key: string) => t(locale, key);
@@ -45,6 +48,8 @@ export function SettingsForm({
       </div>
 
       <SettingsDesktop s={s} locale={locale} program={program} usage={usage} />
+
+      <AppVersion locale={locale} webVersion={webVersion} />
     </div>
   );
 }

@@ -7,8 +7,9 @@ export type SpeechReason = "denied" | "no-speech" | "unavailable" | "other";
 export type SpeechCommand = { type: "start"; id: number; lang: string } | { type: "stop"; id: number };
 export type SpeechEvent = { id: number; type: "partial" | "final"; text: string } | { id: number; type: "error"; reason: SpeechReason };
 
-/** Flag the web reads to know it runs inside the app and can use device speech. */
-export const APP_FLAG_SCRIPT = "window.__EXAM_APP__={speech:true};true;";
+/** Flag the web reads to know it runs inside the app: device speech support and the installed app version. */
+export const appFlagScript = (speech: boolean, version: string, build: number) =>
+  `window.__EXAM_APP__=${JSON.stringify({ speech, version, build })};true;`;
 
 /** Parse a WebView message; only well-formed v1 start/stop from the app's own host pass. */
 export function parseSpeechCommand(raw: string, pageUrl: string, appUrl: string): SpeechCommand | null {

@@ -83,6 +83,11 @@ export const getConsents = () => call<Consents>("GET", "/me/consents");
 
 export const addConsent = (kind: ConsentKind, granted: boolean) => call<Consents>("POST", "/me/consents", { kind, granted });
 
+export async function getWebVersion(): Promise<string> {
+  const res = await app.request("/api/v1/app-version");
+  return res.ok ? ((await res.json()) as { latestVersion: string }).latestVersion : "";
+}
+
 export const getAiUsage = () => call<{ used: number; limit: number }>("GET", "/me/ai-usage");
 
 export const saveOnboarding = (answers: unknown) => call<Profile>("POST", "/me/onboarding", answers);
