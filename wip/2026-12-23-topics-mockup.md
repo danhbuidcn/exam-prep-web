@@ -56,13 +56,13 @@ Vai: designer
 Title: docs(design): mockup v2 for the daily topics section
 
 
-## Summary
+### Summary
 - Mockup only (`docs/specs/design/demo`): today's suggestion card, per-topic progress bar and Done badge, Status filter, practice modes Listen / Repeat / Speak (hidden text), "Listen to all", sentence jump dots.
 - Screenshots before/after in `docs/specs/design/screenshots/topics-v2/` (1440/768/390 px, light + dark); spec updated in `screens/topics.md`.
 
-## Impact
+### Impact
 - No app code, no deploy. Only the static mockup, its screenshots and docs change.
 
-## Note
+### Note
 - Tested: `mockup-shots --module topics` (no overflow, no console error), `check-tokens`, `mockup-audit`, click test of mode/progress/filter.
 - Owner must approve the screenshots before a DEV plan starts.
