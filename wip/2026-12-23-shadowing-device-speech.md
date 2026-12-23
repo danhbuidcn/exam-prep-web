@@ -64,7 +64,42 @@ Kết luận: đạt, 1 lỗi nhỏ đã sửa.
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
-- [ ] Chạy web ở máy: ngoài app shadowing vẫn như cũ; giả lập tin từ vỏ app → web tô từ đúng/sai đúng
-- [ ] Ghi các bước kiểm trên máy thật cho owner (sau khi owner build APK): 20 câu, ghi số câu nghe sai; ghi vào `### Kết quả`
+- [x] Chạy web ở máy: ngoài app shadowing vẫn như cũ; giả lập tin từ vỏ app → web tô từ đúng/sai đúng
+- [x] Ghi các bước kiểm trên máy thật cho owner (sau khi owner build APK): 20 câu, ghi số câu nghe sai; ghi vào `#
+
+### Kết quả
+Kết luận: đạt phần kiểm được trên máy dev; độ chính xác thật chưa kiểm (chưa có APK).
+- Test mới [use-shadow-recording.test.tsx](../apps/web/src/_pages/pronunciation/shadowing-lesson/model/use-shadow-recording.test.tsx) giả lập vỏ app (`ReactNativeWebView` + `examapp:speech`): 6/6 xanh.
+  - Trong app: tin `final "hello world"` → `scoreShadowAction("l1", 0, "hello world")`, không upload audio, nút ghi về trạng thái nghỉ.
+  - Lỗi vỏ: `denied`→`micDenied`, `no-speech`→`silent`, `unavailable`→`noSpeech`, không chấm.
+  - Chữ trống → `silent`; rời màn → vỏ nhận `stop`.
+  - Ngoài app (không có cờ `__EXAM_APP__`): không gọi vỏ (nhánh cũ giữ nguyên).
+- Hồi quy: web `vitest` 210/210 trước khi thêm test (nay +6), `tsc` sạch, eslint file mới sạch; mobile `jest` 21/21. Logic tô từ đúng/sai là `score.test.ts` ở core (không đổi).
+- Không chạy trình duyệt thật: trang shadowing cần đăng nhập + dữ liệu; hook là điểm đổi duy nhất, đã kiểm bằng test hành vi.
+- Quyết định tự chọn: test hook bằng `renderHook` thay vì e2e (rẻ, ổn định).
+- Khách hàng: không có dòng khớp trong customer-feedback.md. Kinh nghiệm: không có gì mới. Đã dọn: không có tiến trình/tmp.
+
+#### Bước kiểm trên máy thật (owner làm sau khi build APK, Android có Google)
+1. Cài APK, đăng nhập, mở một bài Shadowing. Bấm nói lần đầu → hộp xin mic hiện; chọn Cho phép.
+2. Đọc to 20 câu liên tiếp (câu rõ, tốc độ bình thường). Mỗi câu: thấy trạng thái đang nghe, dừng, rồi từ được tô đúng/sai.
+3. Ghi bảng: số câu nghe sai (chữ khác hẳn câu bạn đọc) / 20. Ngưỡng đề xuất: ≤ 3/20 thì dùng được; > 5/20 thì cân nhắc giữ Whisper.
+4. Thử thêm: từ chối mic (phải thấy ghi chú `micDenied`), im lặng 5 s (`silent`), bấm dừng lúc hộp xin quyền còn mở (mic không được bật sau đó), thoát màn khi đang nghe (mic tắt), tắt mạng (xem còn nhận giọng không).
+5. Mục "Hằng ngày" (`/ielts/topics`): lặp lại bước 2 với 5 câu.
+6. Mở cùng bài trong trình duyệt điện thoại (ngoài app): vẫn ghi âm + Whisper như cũ.
+
+## Kết quả`
 
 ## Kết quả
+
+### MR
+Title: test(shadowing): cover device speech flow in useShadowRecording
+
+Summary
+- Add `use-shadow-recording.test.tsx` (6 cases) simulating the mobile shell bridge: final text is scored without uploading audio, shell errors map to the right notes, blank text is silent, unmount sends `stop`, outside the app the shell is never called.
+- Add the on-device check steps (20 sentences, error cases) for the owner to run after building the APK.
+
+Impact
+- Test only; no runtime code changes.
+
+Note
+- Tested: web vitest 210 + 6 new pass, tsc and eslint clean, mobile jest 21/21. Real recognition accuracy is not tested (no APK yet).
