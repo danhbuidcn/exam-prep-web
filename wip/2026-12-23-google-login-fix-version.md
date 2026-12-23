@@ -1,4 +1,4 @@
-# APK: sửa đăng nhập Google (không bắt đăng ký) + Cài đặt hiện phiên bản app → release v0.7.1
+# APK: sửa đăng nhập Google (không bắt đăng ký) + Cài đặt hiện phiên bản app
 
 ## Input
 Owner (2026-12-23, sau release v0.7.0, thử trên điện thoại):
@@ -17,12 +17,33 @@ Owner (2026-12-23, sau release v0.7.0, thử trên điện thoại):
 - Cần Google Cloud (thêm SHA-1 mới) → không tự đăng nhập Google Cloud bằng trình duyệt (Chrome chặn tự động); ghi `Cần PO:` SHA-1 cần thêm, PM báo owner.
 - Cỡ: M.
 
-Lịch: mobile-dev → dev → tech-lead → qa → release-manager → qa
+Lịch: mobile-dev → dev → tech-lead → qa
+
+Release v0.7.1 + kiểm PROD: file riêng [release-v0.7.1](2026-12-23-release-v0.7.1.md), chạy khi owner đồng ý deploy.
 
 ## Mục: Điều tra + sửa Google
 Vai: mobile-dev
 Model: opus — lỗi đã lọt qua 1 lượt sonnet, cần tìm gốc bằng bằng chứng
 - [ ] Lấy bằng chứng (SHA-1 APK v0.7.0, log Auth Supabase, log Vercel); ghi gốc lỗi + bằng chứng vào `### Kết quả` trước khi sửa
+- [ ] Sửa gốc: ký APK đúng khoá đã đăng ký (sửa `scripts/release.sh`/build để luôn dùng 1 khoá, tìm được JDK) và/hoặc sửa phía Supabase/web; SHA-1 phải thêm ở Google Cloud → `Cần PO:`
+- [ ] Đăng nhập Google (APK + web) không bao giờ dẫn sang màn đăng ký; người dùng mới tạo tự động; test đơn vị cho nhánh "người dùng Google lần đầu"; tsc + lint + test xanh
+
+## Mục: Cài đặt hiện phiên bản
+Vai: dev
+- [ ] Cài đặt hiện `Phiên bản <version> (<versionCode>)`: APK lấy số của bản đang cài, trình duyệt lấy số bản web; test + tsc + lint xanh; ảnh 390 + 1440
+
+## Mục: Duyệt kỹ thuật
+Vai: tech-lead
+Phụ thuộc cứng: Điều tra + sửa Google, Cài đặt hiện phiên bản
+- [ ] Rà diff phần đăng nhập: token không lộ, tạo người dùng mới không mở lỗ hổng (chỉ Google đã xác minh email), web trình duyệt không vỡ; ghi lỗi + đã sửa vào `### Kết quả`
+
+## Mục: Kiểm thử trên máy ảo
+Vai: qa
+Phụ thuộc cứng: Duyệt kỹ thuật
+- [ ] Build APK đúng khoá, chạy `Pixel_5_API_35_Play`: bấm "Đăng nhập bằng Google" → bảng chọn → vào thẳng app (không màn đăng ký). Máy ảo không có tài khoản Google để dùng → để ô `- [ ]`, ghi `Cần PO:` các bước owner thử trên điện thoại sau release (không tick)
+- [ ] Cài đặt hiện đúng phiên bản (APK + web); email vẫn đăng nhập được; ảnh vào `docs/specs/design/screenshots/google-login-fix/`
+
+## Kết quả` trước khi sửa
 - [ ] Sửa gốc: ký APK đúng khoá đã đăng ký (sửa `scripts/release.sh`/build để luôn dùng 1 khoá, tìm được JDK) và/hoặc sửa phía Supabase/web; SHA-1 phải thêm ở Google Cloud → `Cần PO:`
 - [ ] Đăng nhập Google (APK + web) không bao giờ dẫn sang màn đăng ký; người dùng mới tạo tự động; test đơn vị cho nhánh "người dùng Google lần đầu"; tsc + lint + test xanh
 
