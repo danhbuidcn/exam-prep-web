@@ -4,13 +4,14 @@ import { ActivityIndicator, BackHandler, Linking, Platform, StyleSheet, Text, Vi
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 
-import { Button, Screen } from "@/features/shell/ui";
+import { Button, Screen, useShellColors } from "@/features/shell/ui";
 import { CHROME_USER_AGENT, LOAD_RETRY_DELAY_MS, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
 import { config } from "@/lib/config";
 
 export function WebShell() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const colors = useShellColors();
   const webView = useRef<ComponentRef<typeof WebView>>(null);
   const canGoBack = useRef(false);
   const [failed, setFailed] = useState(false);
@@ -58,7 +59,7 @@ export function WebShell() {
   if (failed)
     return (
       <Screen title={t("offline.title")}>
-        <Text style={styles.message}>{t("offline.body")}</Text>
+        <Text style={[styles.message, { color: colors.text }]}>{t("offline.body")}</Text>
         <Button label={t("offline.retry")} onPress={retry} />
       </Screen>
     );
@@ -67,7 +68,13 @@ export function WebShell() {
     <View
       style={[
         styles.container,
-        { paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right },
+        {
+          backgroundColor: colors.background,
+          paddingTop: insets.top,
+          paddingBottom: insets.bottom,
+          paddingLeft: insets.left,
+          paddingRight: insets.right,
+        },
       ]}
     >
       <WebView
@@ -103,14 +110,14 @@ export function WebShell() {
           return false;
         }}
       />
-      {loading ? <ActivityIndicator style={styles.spinner} size="large" color="#0F766E" /> : null}
+      {loading ? <ActivityIndicator style={styles.spinner} size="large" color={colors.accent} /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F8FAFA" },
+  container: { flex: 1 },
   web: { flex: 1, backgroundColor: "transparent" },
-  message: { fontSize: 16, lineHeight: 24, color: "#475569" },
+  message: { fontSize: 16, lineHeight: 24 },
   spinner: { position: "absolute", top: "50%", left: 0, right: 0 },
 });
