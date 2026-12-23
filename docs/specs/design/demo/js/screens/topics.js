@@ -9,9 +9,10 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var GROUP_VI = { basics: 'Cơ bản', 'daily-life': 'Đời sống', home: 'Nhà cửa', people: 'Con người', food: 'Ăn uống', health: 'Sức khoẻ', work: 'Công việc', travel: 'Du lịch', shopping: 'Mua sắm', transport: 'Đi lại', animals: 'Động vật', events: 'Sự kiện', weather: 'Thời tiết', places: 'Địa điểm', school: 'Trường học', services: 'Dịch vụ', technology: 'Công nghệ', leisure: 'Giải trí', communication: 'Giao tiếp' };
   var PROV = [['gemini', 'Gemini'], ['openai', 'OpenAI'], ['claude', 'Claude'], ['other', 'Khác']];
-  var MODELS = { gemini: ['gemini-2.5-flash', 'gemini-2.5-pro'], openai: ['gpt-5-mini', 'gpt-5'], claude: ['claude-haiku-5-5', 'claude-sonnet-5-5'], other: [] };
+  var MODELS = { gemini: ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'], openai: ['gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.3-astra'], claude: ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'], other: [] };
+  var MANUAL = '__manual';
   var store = function () { return A.store('topics'); };
-  var keys = function () { return store().get('keys', [{ id: 'k1', provider: 'gemini', model: 'gemini-2.5-flash', last4: 'a9F2', active: true }]); };
+  var keys = function () { return store().get('keys', [{ id: 'k1', provider: 'gemini', model: 'gemini-3.6-flash', last4: 'a9F2', active: true }]); };
   var setKeys = function (k) { store().set('keys', k); };
   // Practised sentences per topic (sample: first 4 topics have progress). Stored in A.store('topics').
   var SEED = [6, 4, 2, 1];
@@ -87,7 +88,38 @@
   // ── Key management (Settings → API key) ──
   function readForm() {
     var f = UI.form; if (!f) return;
-    ['model', 'base', 'key'].forEach(function (k) { var el = document.getElementById('f-' + k); if (el) f[k] = el.value; });
+    ['base', 'key'].forEach(function (k) { var el = document.getElementById('f-' + k); if (el) f[k] = el.value; });
+    readModel(f);
+  }
+  function readModel(f) {
+    var t = document.getElementById('f-model-text'); if (t) f.model = t.value;
+  }
+  // Model picker: a list of the provider's models + "Nhập tay…" (shows a text box). "Khác" has no list: text box only.
+  function modelField(f, err) {
+    var list = MODELS[f.provider] || [], only = !list.length, manual = only || f.manual, id = f.id || 'new';
+    var sel = only ? '' : '<label class="fld" for="f-model">Model<select class="inp tp-sel" id="f-model" name="model" data-for="' + id + '">' +
+      list.map(function (m) { return '<option value="' + m + '"' + (!manual && f.model === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') +
+      '<option value="' + MANUAL + '"' + (manual ? ' selected' : '') + '>Nhập tay…</option></select></label>';
+    var hint = !only && f.model && list.indexOf(f.model) < 0 && f.old ? 'Model đã lưu không có trong danh sách. Giữ nguyên hoặc chọn model khác ở trên.' : 'Gõ đúng tên model của nhà cung cấp.';
+    var txt = manual ? A.ui.field({ label: only ? 'Model' : 'Tên model', name: 'model-text', value: f.model, placeholder: 'ví dụ: my-model-v1', err: err, hint: hint }) : (err ? '<span class="err" role="alert">' + esc(err) + '</span>' : '');
+    return '<div class="tp-model">' + sel + txt + '</div>';
+  }
+  document.addEventListener('change', function (ev) {
+    var el = ev.target; if (!el || el.id !== 'f-model' || !A) return;
+    var f = el.dataset['for'] === 'new' ? UI.form : UI.edit; if (!f) return;
+    if (el.value === MANUAL) { f.manual = true; if (MODELS[f.provider].indexOf(f.model) >= 0) f.model = ''; } else { f.manual = false; f.model = el.value; }
+    f.old = false; A.render();
+  });
+  // Screenshot/demo seed: ?form=pick|manual opens the add form in that state (applied once per value).
+  function seedForm(q) {
+    if (q.form === UI.seed) return;
+    UI.seed = q.form; UI.err = {};
+    if (q.form === 'pick') UI.form = { provider: 'gemini', model: 'gemini-3.6-flash', base: '', key: '' };
+    if (q.form === 'manual') UI.form = { provider: 'claude', model: 'claude-sonnet-4-20250514', manual: true, base: '', key: '' };
+    if (q.form === 'old') UI.edit = { id: 'k1', provider: 'gemini', model: 'gemini-2.5-flash', manual: true, old: true };
+  }
+  function editBox(ed) {
+    return '<div class="tp-edit">' + modelField(ed, UI.err.edit) + '<div class="tp-fa">' + A.ui.btn('Lưu model', { kind: 'pri', act: 'tp:saveedit' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:canceledit' }) + '</div></div>';
   }
   function keysPage() {
     var ks = keys(), full = ks.length >= MAX, f = UI.form, e = UI.err;
@@ -97,14 +129,15 @@
       return '<li class="card tp-key"><div class="tp-km"><b>' + esc((PROV.filter(function (p) { return p[0] === k.provider; })[0] || [0, k.provider])[1]) + ' · ' + esc(k.model) + '</b>' +
         '<small>' + (k.base ? esc(k.base) + ' · ' : '') + '•••• ' + esc(k.last4) + '</small></div><div class="tp-ka">' +
         (k.active ? '<span class="chip ok">Đang dùng</span>' : A.ui.btn('Dùng', { kind: 'out', sm: true, act: 'tp:use', data: { id: k.id } })) +
-        A.ui.btn('', { kind: 'ghost', sm: true, icon: 'trash', label: 'Xoá key ' + k.last4, act: 'tp:del', data: { id: k.id } }) + '</div></li>'; }).join('') + '</ul>'
+        A.ui.btn('Đổi model', { kind: 'ghost', sm: true, act: 'tp:edit', data: { id: k.id } }) +
+        A.ui.btn('', { kind: 'ghost', sm: true, icon: 'trash', label: 'Xoá key ' + k.last4, act: 'tp:del', data: { id: k.id } }) + '</div>' + (UI.edit && UI.edit.id === k.id ? editBox(UI.edit) : '') + '</li>'; }).join('') + '</ul>'
       : A.ui.empty({ icon: 'lock', title: 'Chưa có key', desc: 'Thêm key của bạn để AI chấm bài Viết, Nói và giọng đọc.' });
     var form = '';
     if (full) form = A.ui.note('Đã đủ ' + MAX + ' key. Xoá bớt 1 key để thêm key mới.', 'warn');
     else if (!f) form = A.ui.btn('Thêm key', { kind: 'pri', icon: 'plus', act: 'tp:new' });
     else form = '<div class="card tp-form"><h2 class="tp-h">Thêm key</h2><div class="tp-prov"><span class="tp-lab">Nhà cung cấp</span>' + A.ui.seg(PROV, f.provider, 'tp:prov') + '</div>' +
       (f.provider === 'other' ? A.ui.field({ label: 'Địa chỉ API (https)', name: 'base', value: f.base, placeholder: 'https://api.example.com/v1', err: e.base }) : '') +
-      '<label class="fld" for="f-model">Model<input class="inp" id="f-model" name="model" list="tp-models" value="' + esc(f.model) + '" placeholder="Chọn hoặc gõ tên model" autocomplete="off"><datalist id="tp-models">' + MODELS[f.provider].map(function (m) { return '<option value="' + m + '">'; }).join('') + '</datalist>' + (e.model ? '<span class="err" role="alert">' + esc(e.model) + '</span>' : '') + '</label>' +
+      modelField(f, e.model) +
       A.ui.field({ label: 'API key', name: 'key', type: UI.show ? 'text' : 'password', value: f.key, placeholder: 'Dán key vào đây', err: e.key, hint: 'Sau khi lưu, chỉ hiện 4 ký tự cuối.' }) +
       '<div class="tp-fa">' + A.ui.btn('Lưu key', { kind: 'pri', act: 'tp:save' }) + A.ui.btn(UI.show ? 'Ẩn key' : 'Hiện key', { kind: 'ghost', icon: 'eye', act: 'tp:show' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:cancel' }) + '</div></div>';
     return { active: 'settings', sub: true, title: 'Cài đặt', html: '<div class="page s1-page tp-page">' + A.ui.pageTitle('Cài đặt') + tabs +
@@ -116,8 +149,14 @@
     switch (name) {
       case 'new': UI.form = { provider: 'gemini', model: MODELS.gemini[0], base: '', key: '' }; UI.err = {}; break;
       case 'cancel': UI.form = null; UI.err = {}; UI.show = false; break;
+      case 'edit': var kk = keys().filter(function (x) { return x.id === d.id; })[0]; UI.err = {};
+        UI.edit = { id: kk.id, provider: kk.provider, model: kk.model, manual: MODELS[kk.provider].indexOf(kk.model) < 0, old: MODELS[kk.provider].indexOf(kk.model) < 0 }; break;
+      case 'canceledit': UI.edit = null; UI.err = {}; break;
+      case 'saveedit': readModel(UI.edit);
+        if (!(UI.edit.model || '').trim()) { UI.err = { edit: 'Chọn hoặc gõ tên model' }; break; }
+        ks = keys(); ks.forEach(function (k) { if (k.id === UI.edit.id) k.model = UI.edit.model.trim(); }); setKeys(ks); UI.edit = null; UI.err = {}; A.toast('Đã đổi model'); break;
       case 'show': readForm(); UI.show = !UI.show; break;
-      case 'prov': readForm(); UI.form.provider = d.v; UI.form.model = MODELS[d.v][0] || ''; UI.err = {}; break;
+      case 'prov': readForm(); UI.form.provider = d.v; UI.form.model = MODELS[d.v][0] || ''; UI.form.manual = false; UI.err = {}; break;
       case 'save':
         readForm(); var f = UI.form, er = {};
         if (f.provider === 'other' && !/^https:\/\/[^\s/]+/.test(f.base || '')) er.base = 'Nhập địa chỉ bắt đầu bằng https://';
@@ -144,10 +183,10 @@
 
   EP.register({
     id: 'topics', prefix: 'tp', sprint: 'Hằng ngày', title: 'Hằng ngày + API key',
-    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/ielts/topics/morning-routine?mode=repeat', 'Màn luyện · Nhắc lại'], ['#/ielts/topics/morning-routine?mode=speak', 'Màn luyện · Nói (chữ ẩn)'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
+    screens: [['#/ielts/topics', 'Danh sách chủ đề'], ['#/ielts/topics?page=2', 'Danh sách, trang 2'], ['#/ielts/topics/morning-routine', 'Màn luyện chủ đề'], ['#/ielts/topics/morning-routine?mode=repeat', 'Màn luyện · Nhắc lại'], ['#/ielts/topics/morning-routine?mode=speak', 'Màn luyện · Nói (chữ ẩn)'], ['#/settings?tab=keys', 'Cài đặt · API key'], ['#/settings?tab=keys&form=pick', 'Cài đặt · Thêm key (chọn sẵn)'], ['#/settings?tab=keys&form=manual', 'Cài đặt · Thêm key (nhập tay)'], ['#/settings?tab=keys&form=old', 'Cài đặt · Đổi model (model cũ)'], ['#/ielts/nokey?from=writing', 'Chưa có key (chấm bài Viết)']],
     route: function (p, q, api) {
       A = api;
-      if (p[0] === 'settings' && q.tab === 'keys') return keysPage();
+      if (p[0] === 'settings' && q.tab === 'keys') { seedForm(q); return keysPage(); }
       if (p[0] !== 'ielts') return null;
       if (p[1] === 'nokey') return { active: 'topics', sub: true, title: 'Cần API key', html: '<div class="page tp-page">' + noKey(q.from) + '</div>' };
       if (p[1] !== 'topics') return null;
