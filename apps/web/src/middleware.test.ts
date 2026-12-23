@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
-// Logged-out visitor: Supabase finds no session.
 vi.mock("@supabase/ssr", () => ({
   createServerClient: () => ({ auth: { getClaims: async () => ({ data: null }) } }),
 }));

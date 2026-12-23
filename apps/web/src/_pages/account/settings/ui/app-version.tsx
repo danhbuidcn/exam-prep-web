@@ -5,7 +5,6 @@ import { t, type Locale } from "@exam-prep/i18n";
 
 type AppFlag = { version?: string; build?: number };
 
-/** "Version 0.7.1 (11)": the installed app inside the APK, the web release in a browser. */
 export function AppVersion({ locale, webVersion }: { locale: Locale; webVersion: string }) {
   const [text, setText] = useState(webVersion);
   useEffect(() => {
