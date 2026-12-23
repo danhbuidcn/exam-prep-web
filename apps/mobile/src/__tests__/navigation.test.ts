@@ -71,3 +71,11 @@ describe("nativeSignInScript", () => {
     expect(script).toContain('"/login"');
   });
 });
+
+describe("googleAuthRequest next", () => {
+  it("drops a next path with a backslash (browsers read /\\host as //host)", () => {
+    const redirect = encodeURIComponent(`${app}/auth/callback?next=${encodeURIComponent("/\\evil.com")}`);
+    const url = `https://x.supabase.co/auth/v1/authorize?provider=google&redirect_to=${redirect}`;
+    expect(googleAuthRequest(url)?.next).toBe("/");
+  });
+});

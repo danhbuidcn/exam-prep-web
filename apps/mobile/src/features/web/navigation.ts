@@ -38,7 +38,7 @@ export const googleAuthRequest = (url: string) => {
   let next = "/";
   try {
     const candidate = new URL(authorize.searchParams.get("redirect_to") ?? "").searchParams.get("next");
-    if (candidate?.startsWith("/") && !candidate.startsWith("//")) next = candidate;
+    if (candidate?.startsWith("/") && !candidate.startsWith("//") && !candidate.includes("\\")) next = candidate;
   } catch {
     // no usable redirect_to: resume at the home page
   }

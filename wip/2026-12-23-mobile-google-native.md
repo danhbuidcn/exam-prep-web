@@ -46,8 +46,15 @@ Vai: mobile-dev
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc: Làm, Google Cloud
-- [ ] Rà diff: token không lộ (URL/log/state), chỉ app gọi được đường nhận token theo đúng cách, web trên trình duyệt không đổi, Supabase/Google chỉ thêm
-- [ ] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+- [x] Rà diff: token không lộ (URL/log/state), chỉ app gọi được đường nhận token theo đúng cách, web trên trình duyệt không đổi, Supabase/Google chỉ thêm
+- [x] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+
+### Kết quả
+- Rà diff `d9c20509`: token chỉ nằm trong body POST và trong script inject vào WebView (JSON.stringify, không có trên URL, log, state). Route `native-google` không log; không có chỗ lưu token.
+- Chỉ app gọi được: cần header `x-exam-app: 1`; header tuỳ chỉnh bắt trình duyệt gửi preflight, route không trả CORS nên trang khác bị chặn. Ghi chú: header này không phải bí mật, chặn đúng là nhờ CORS. Đủ cho login CSRF, vì kẻ tấn công chỉ đăng nhập được bằng token Google hợp lệ.
+- Web trình duyệt: không đổi (chỉ thêm route mới; app mobile chỉ bắt URL authorize của Supabase). Supabase/Google: chưa đụng gì (mục Google Cloud còn chờ owner đóng Chrome).
+- **Lỗi tìm được + đã sửa:** `googleAuthRequest` cho qua `next` kiểu `/\evil.com` (WebView đọc thành `//evil.com`, chuyển sang trang lạ sau đăng nhập). Sửa: loại `next` có dấu `\` (`navigation.ts`), thêm test; jest navigation 12/12, tsc sạch.
+- Còn lại (không chặn): token native cần Supabase Google không bắt nonce; `webClientId` phải trùng client Google đã cấu hình trong Supabase; cần client Android + SHA-1 trước khi QA chạy bảng chọn thật.
 
 ## Mục: Kiểm thử
 Vai: qa
