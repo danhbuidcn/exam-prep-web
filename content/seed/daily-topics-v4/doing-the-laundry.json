@@ -1,0 +1,983 @@
+{
+  "title": "Laundry and tailoring",
+  "title_vi": "Giặt ủi, may đo",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "services",
+  "goals": [
+    "Nhờ giặt và nói rõ loại đồ",
+    "Hỏi bao lâu xong và giá",
+    "Báo vết bẩn cần chú ý",
+    "Nhờ sửa hoặc may lại quần áo"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for the laundry",
+      "title_vi": "Mẫu câu ở tiệm giặt",
+      "kind": "phrases",
+      "speakers": [
+        "Owner",
+        "Mai"
+      ],
+      "phrases": [
+        {
+          "text": "Can you wash these clothes for me?",
+          "vi": "Bạn giặt giúp tôi mấy bộ này được không?",
+          "use_vi": "Nhờ giặt đồ.",
+          "register": "polite"
+        },
+        {
+          "text": "How much is it per kilo?",
+          "vi": "Bao nhiêu tiền một ký?",
+          "use_vi": "Hỏi giá theo cân.",
+          "register": "neutral"
+        },
+        {
+          "text": "When will it be ready?",
+          "vi": "Khi nào xong?",
+          "use_vi": "Hỏi giờ lấy đồ.",
+          "register": "neutral"
+        },
+        {
+          "text": "There is a stain on this shirt.",
+          "vi": "Áo này có vết bẩn.",
+          "use_vi": "Báo vết bẩn.",
+          "register": "neutral"
+        },
+        {
+          "text": "It's coffee. Can you remove it?",
+          "vi": "Là cà phê. Bạn tẩy được không?",
+          "use_vi": "Hỏi tẩy vết bẩn.",
+          "register": "polite"
+        },
+        {
+          "text": "Please don't use hot water.",
+          "vi": "Làm ơn đừng dùng nước nóng.",
+          "use_vi": "Dặn giặt nước lạnh.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you iron this dress?",
+          "vi": "Bạn ủi giúp tôi cái váy này được không?",
+          "use_vi": "Nhờ ủi đồ.",
+          "register": "polite"
+        },
+        {
+          "text": "This button is loose.",
+          "vi": "Cái nút này bị lỏng.",
+          "use_vi": "Báo nút áo lỏng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Can you make these pants shorter?",
+          "vi": "Bạn sửa cái quần này ngắn lại được không?",
+          "use_vi": "Nhờ sửa độ dài.",
+          "register": "polite"
+        },
+        {
+          "text": "I'll pick them up tomorrow.",
+          "vi": "Mai tôi sẽ đến lấy.",
+          "use_vi": "Hẹn giờ lấy đồ.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello. Do you need something washed?",
+          "vi": "Chào bạn. Bạn cần giặt gì không?",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Yes. Can you wash these clothes for me, please?",
+          "vi": "Vâng. Bạn giặt giúp tôi mấy bộ này nhé?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Sure. Let me put them on the scale. It is three kilos.",
+          "vi": "Được. Để tôi cân. Là ba ký.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "How much is it per kilo? And is there an iron service?",
+          "vi": "Bao nhiêu một ký? Có dịch vụ ủi không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Washing is twenty thousand a kilo. Ironing is five thousand for each piece.",
+          "vi": "Giặt hai mươi nghìn một ký. Ủi năm nghìn mỗi cái.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Okay. Please iron the white shirt and the blue dress.",
+          "vi": "Được. Làm ơn ủi cái áo trắng và cái váy xanh.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "No problem. Do you want them folded or on hangers?",
+          "vi": "Không sao. Bạn muốn gấp hay treo?",
+          "speaker": "Owner"
+        },
+        {
+          "text": "On hangers, please. When will it be ready?",
+          "vi": "Treo giúp tôi. Khi nào xong?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "It will be ready the day after tomorrow, at five in the afternoon.",
+          "vi": "Ngày kia, lúc năm giờ chiều sẽ xong.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Is it possible to get it faster? I need the dress on Friday.",
+          "vi": "Có xong nhanh hơn được không? Tôi cần cái váy vào thứ sáu.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Yes, tomorrow evening, but it costs ten thousand more.",
+          "vi": "Được, tối mai, nhưng thêm mười nghìn.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "That's fine. I'll pick them up tomorrow evening.",
+          "vi": "Vậy cũng được. Tối mai tôi sẽ đến lấy.",
+          "speaker": "Mai"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You bring a bag of dirty clothes to the shop. What do you say?",
+          "options": [
+            "These clothes are my house.",
+            "I like dirty clothes.",
+            "Can you wash these clothes for me, please?",
+            "Wash is a person."
+          ],
+          "answer": 2,
+          "evidence": "Can you wash these clothes for me",
+          "explain_vi": "Nhờ bằng \"Can you … for me?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is washing for one kilo?",
+          "options": [
+            "Five thousand",
+            "Ten thousand",
+            "Three thousand",
+            "Twenty thousand"
+          ],
+          "answer": 3,
+          "evidence": "Washing is twenty thousand a kilo.",
+          "explain_vi": "Nghe giá: twenty thousand a kilo."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When will the order be ready normally?",
+          "options": [
+            "The day after tomorrow",
+            "Today",
+            "Next month",
+            "Tomorrow morning"
+          ],
+          "answer": 0,
+          "evidence": "ready the day after tomorrow",
+          "explain_vi": "\"The day after tomorrow\" = ngày kia."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the finish time. What do you ask?",
+          "options": [
+            "Why is it a time?",
+            "When will it be ready?",
+            "Who is ready?",
+            "Where are my kilos?"
+          ],
+          "answer": 1,
+          "evidence": "When will it be ready?",
+          "explain_vi": "Hỏi giờ xong bằng \"When will it be ready?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need the dress faster. What do you ask?",
+          "options": [
+            "Is the dress a train?",
+            "Faster is my name.",
+            "Is it possible to get it faster?",
+            "I will run to the shop."
+          ],
+          "answer": 2,
+          "evidence": "Is it possible to get it faster?",
+          "explain_vi": "\"Is it possible to …?\" hỏi lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks for ironing politely?",
+          "options": [
+            "Iron it now or I will leave.",
+            "The shirt is your job.",
+            "Iron is a metal.",
+            "Please iron the white shirt and the blue dress."
+          ],
+          "answer": 3,
+          "evidence": "Please iron the white shirt and the blue dress.",
+          "explain_vi": "Dùng \"Please …\" khi nhờ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "clothes",
+          "vi": "quần áo"
+        },
+        {
+          "word": "wash",
+          "vi": "giặt"
+        },
+        {
+          "word": "iron",
+          "vi": "ủi"
+        },
+        {
+          "word": "fold",
+          "vi": "gấp"
+        },
+        {
+          "word": "hanger",
+          "vi": "móc treo"
+        },
+        {
+          "word": "kilo",
+          "vi": "ký"
+        },
+        {
+          "word": "piece",
+          "vi": "cái, chiếc"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A stain and a loose button",
+      "title_vi": "Vết bẩn, nút lỏng và quần dài",
+      "kind": "dialogue",
+      "speakers": [
+        "Tailor",
+        "Nam"
+      ],
+      "sentences": [
+        {
+          "text": "Good afternoon. I have a problem with this shirt.",
+          "vi": "Chào buổi chiều. Cái áo này có vấn đề.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Let me see. Oh, there is a big stain here.",
+          "vi": "Để tôi xem. Ồ, có một vết bẩn lớn ở đây.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "It's coffee. I spilled it this morning at work.",
+          "vi": "Là cà phê. Sáng nay tôi làm đổ ở chỗ làm.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Don't worry. I can try, but it may not go away completely.",
+          "vi": "Đừng lo. Tôi thử được, nhưng có thể không sạch hẳn.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "I understand. Please don't use hot water on this shirt.",
+          "vi": "Tôi hiểu. Làm ơn đừng dùng nước nóng với cái áo này.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Okay, cold water only. Anything else wrong with it?",
+          "vi": "Được, chỉ dùng nước lạnh. Còn gì hỏng nữa không?",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "Yes, this button is loose. Could you fix it too?",
+          "vi": "Có, cái nút này bị lỏng. Bạn sửa luôn được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Of course. It takes five minutes and costs ten thousand.",
+          "vi": "Tất nhiên. Mất năm phút và mười nghìn đồng.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "Also, can you make these pants shorter? They are too long.",
+          "vi": "Với lại, bạn sửa cái quần này ngắn lại được không? Nó quá dài.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes. Please try them on, and I will mark the right place.",
+          "vi": "Được. Bạn mặc thử, tôi sẽ đánh dấu chỗ đúng.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "Is this length okay? I think it needs two more centimeters.",
+          "vi": "Độ dài này được chưa? Tôi nghĩ cần cắt thêm hai phân.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Good eye. I'll cut two centimeters from the bottom.",
+          "vi": "Mắt tinh đấy. Tôi sẽ cắt hai phân ở gấu quần.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "How long will it take to finish everything?",
+          "vi": "Xong tất cả mất bao lâu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "The pants will be ready on Wednesday, and the shirt on Thursday.",
+          "vi": "Quần xong thứ tư, áo xong thứ năm.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "Great. How much is the total for the shirt and the pants?",
+          "vi": "Tốt. Tổng cộng áo và quần là bao nhiêu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "The total is eighty thousand dong. Pay when you pick them up.",
+          "vi": "Tổng là tám mươi nghìn đồng. Bạn trả khi đến lấy.",
+          "speaker": "Tailor"
+        },
+        {
+          "text": "Perfect. Thank you for taking care of my clothes.",
+          "vi": "Tuyệt. Cảm ơn bạn đã chăm sóc quần áo của tôi.",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is on the shirt?",
+          "options": [
+            "A coffee stain",
+            "A button",
+            "A hole",
+            "A name"
+          ],
+          "answer": 0,
+          "evidence": "It's coffee.",
+          "explain_vi": "Vết bẩn là cà phê."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Will the stain go away completely?",
+          "options": [
+            "Yes, for sure",
+            "Maybe not",
+            "The tailor will not try",
+            "It is already gone"
+          ],
+          "answer": 1,
+          "evidence": "it may not go away completely",
+          "explain_vi": "\"May not\" = có thể không."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The button is loose. What do you say?",
+          "options": [
+            "This button is hungry.",
+            "Button is a day.",
+            "This button is loose. Could you fix it too?",
+            "Fix the button, you are slow."
+          ],
+          "answer": 2,
+          "evidence": "This button is loose.",
+          "explain_vi": "Báo vấn đề rồi nhờ sửa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your pants are too long. What do you ask?",
+          "options": [
+            "Can you make my legs shorter?",
+            "Pants are tall.",
+            "Short is a color.",
+            "Can you make these pants shorter?"
+          ],
+          "answer": 3,
+          "evidence": "Can you make these pants shorter",
+          "explain_vi": "\"Make … shorter\" = sửa ngắn lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When will the shirt be ready?",
+          "options": [
+            "On Thursday",
+            "On Wednesday",
+            "Today",
+            "Next week"
+          ],
+          "answer": 0,
+          "evidence": "the shirt on Thursday",
+          "explain_vi": "Áo xong thứ năm, quần xong thứ tư."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the tailor politely?",
+          "options": [
+            "Finally, you finished.",
+            "Thank you for taking care of my clothes.",
+            "Clothes are free.",
+            "Your shop is small."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for taking care of my clothes.",
+          "explain_vi": "Cảm ơn kèm lý do cụ thể."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "stain",
+          "vi": "vết bẩn"
+        },
+        {
+          "word": "spill",
+          "vi": "làm đổ"
+        },
+        {
+          "word": "button",
+          "vi": "cúc áo"
+        },
+        {
+          "word": "loose",
+          "vi": "lỏng"
+        },
+        {
+          "word": "shorter",
+          "vi": "ngắn hơn"
+        },
+        {
+          "word": "centimeter",
+          "vi": "phân (cm)"
+        },
+        {
+          "word": "total",
+          "vi": "tổng cộng"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Picking up your clothes",
+      "title_vi": "Nhập vai: lấy đồ và báo vết còn lại",
+      "kind": "roleplay",
+      "speakers": [
+        "Owner",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Owner",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you came to pick up clothes.",
+            "hint_vi": "Nói đến lấy đồ. Gợi ý: I'm here to pick up …"
+          },
+          {
+            "line": 3,
+            "hint": "Say a stain is still there.",
+            "hint_vi": "Nói còn vết bẩn. Gợi ý: There is still …"
+          },
+          {
+            "line": 5,
+            "hint": "Ask to try again politely.",
+            "hint_vi": "Nhờ thử lại. Gợi ý: Can you try …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask the price of the rest.",
+            "hint_vi": "Hỏi giá phần còn lại. Gợi ý: How much is it …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask about paying by card.",
+            "hint_vi": "Hỏi trả thẻ. Gợi ý: Is it okay to …?"
+          },
+          {
+            "line": 11,
+            "hint": "Hand over the money.",
+            "hint_vi": "Đưa tiền. Gợi ý: Here is …"
+          },
+          {
+            "line": 13,
+            "hint": "Say you have one more request.",
+            "hint_vi": "Nói còn một việc. Gợi ý: One more thing …"
+          },
+          {
+            "line": 15,
+            "hint": "Ask to fix the button.",
+            "hint_vi": "Nhờ sửa nút. Gợi ý: Could you fix …?"
+          },
+          {
+            "line": 17,
+            "hint": "Thank the owner warmly.",
+            "hint_vi": "Cảm ơn ấm áp. Gợi ý: You are very …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hello. Can I help you?",
+          "vi": "Chào bạn. Tôi giúp gì được bạn?",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Hello. I'm here to pick up my clothes. My name is Linh.",
+          "vi": "Chào bạn. Tôi đến lấy đồ. Tên tôi là Linh.",
+          "speaker": "You"
+        },
+        {
+          "text": "Let me find them. Here you are, two shirts and one dress.",
+          "vi": "Để tôi tìm. Đây rồi, hai cái áo và một cái váy.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you. Wait, there is still a stain on this shirt.",
+          "vi": "Cảm ơn. Khoan, cái áo này vẫn còn vết bẩn.",
+          "speaker": "You"
+        },
+        {
+          "text": "I'm sorry. It was an oil stain, and it's hard to remove.",
+          "vi": "Xin lỗi bạn. Đó là vết dầu, rất khó tẩy.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "I understand. Can you try one more time, please?",
+          "vi": "Tôi hiểu. Bạn thử thêm một lần nữa được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, I can. It will be ready on Monday, and it's free.",
+          "vi": "Được. Thứ hai sẽ xong, và miễn phí.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you. How much is it for the other clothes?",
+          "vi": "Cảm ơn bạn. Còn các đồ kia bao nhiêu tiền?",
+          "speaker": "You"
+        },
+        {
+          "text": "Two shirts and one dress. It is sixty-five thousand dong.",
+          "vi": "Hai áo và một váy. Tổng là sáu mươi lăm nghìn đồng.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "I only have a large bill. Is it okay to pay by card?",
+          "vi": "Tôi chỉ có tờ tiền lớn. Trả bằng thẻ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sorry, we only take cash. I can give you change, don't worry.",
+          "vi": "Xin lỗi, chúng tôi chỉ nhận tiền mặt. Tôi thối lại được, đừng lo.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Okay. Here is one hundred thousand dong.",
+          "vi": "Được. Đây là một trăm nghìn đồng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you. Here is your change, thirty-five thousand.",
+          "vi": "Cảm ơn. Đây là tiền thối của bạn, ba mươi lăm nghìn.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Let me check it. Yes, it is correct. One more thing.",
+          "vi": "Để tôi kiểm tra. Vâng, đúng rồi. Còn một việc nữa.",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. What is it?",
+          "vi": "Tất nhiên. Việc gì vậy?",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Could you fix the button on the dress? It is almost off.",
+          "vi": "Bạn sửa cái nút trên váy giúp tôi được không? Nó sắp rớt rồi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure, it's just two minutes. Please wait here.",
+          "vi": "Được, chỉ hai phút thôi. Bạn chờ ở đây nhé.",
+          "speaker": "Owner"
+        },
+        {
+          "text": "Thank you very much. You are very kind.",
+          "vi": "Cảm ơn bạn nhiều. Bạn tốt quá.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You come to get your clean clothes. What do you say?",
+          "options": [
+            "I'm here to sell my clothes.",
+            "Pick is a shirt.",
+            "I'm here to pick up my clothes.",
+            "My clothes are a name."
+          ],
+          "answer": 2,
+          "evidence": "I'm here to pick up my clothes.",
+          "explain_vi": "\"Pick up\" = đến lấy."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why is the stain still there?",
+          "options": [
+            "The owner forgot",
+            "The shirt was new",
+            "It was water",
+            "It was oil and hard to remove"
+          ],
+          "answer": 3,
+          "evidence": "it was an oil stain, and it's hard to remove",
+          "explain_vi": "Vết dầu rất khó tẩy."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The stain is still there. What do you ask?",
+          "options": [
+            "Can you try one more time, please?",
+            "Throw it away now.",
+            "This is your fault.",
+            "I hate this shirt."
+          ],
+          "answer": 0,
+          "evidence": "Can you try one more time, please?",
+          "explain_vi": "Giữ bình tĩnh, nhờ thử lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much change does Linh get?",
+          "options": [
+            "Sixty-five thousand",
+            "Thirty-five thousand",
+            "One hundred thousand",
+            "Ten thousand"
+          ],
+          "answer": 1,
+          "evidence": "thirty-five thousand",
+          "explain_vi": "100.000 − 65.000 = 35.000."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "What do you say when the owner offers to fix the button?",
+          "options": [
+            "Finally, you help.",
+            "That's your job.",
+            "Thank you very much. You are very kind.",
+            "Do it faster."
+          ],
+          "answer": 2,
+          "evidence": "Thank you very much. You are very kind.",
+          "explain_vi": "Cảm ơn ấm áp."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You only have a large bill. What do you ask?",
+          "options": [
+            "Is a card a clothes?",
+            "Large is my name.",
+            "Pay is a color.",
+            "Is it okay to pay by card?"
+          ],
+          "answer": 3,
+          "evidence": "Is it okay to pay by card?",
+          "explain_vi": "Hỏi cách trả tiền."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "pick up",
+          "vi": "đến lấy"
+        },
+        {
+          "word": "oil stain",
+          "vi": "vết dầu"
+        },
+        {
+          "word": "remove",
+          "vi": "tẩy, bỏ"
+        },
+        {
+          "word": "change",
+          "vi": "tiền thối"
+        },
+        {
+          "word": "cash",
+          "vi": "tiền mặt"
+        },
+        {
+          "word": "bill",
+          "vi": "tờ tiền"
+        },
+        {
+          "word": "fix",
+          "vi": "sửa"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend how you take care of your clothes.",
+        "q_vi": "Kể cho bạn nghe cách bạn giữ quần áo sạch và đẹp.",
+        "sample": "I wash my clothes at home on Sunday. For my work shirts, I use a laundry shop near my house. They wash and iron them in two days. If a button is loose, I ask the tailor to fix it.",
+        "sample_vi": "Tôi giặt đồ ở nhà vào chủ nhật. Áo đi làm thì tôi đưa tiệm gần nhà. Họ giặt và ủi trong hai ngày. Nếu nút lỏng, tôi nhờ thợ may sửa."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Can you wash these clothes for me?",
+      "vi": "Bạn giặt giúp tôi mấy bộ này được không?"
+    },
+    {
+      "text": "How much is it per kilo?",
+      "vi": "Bao nhiêu tiền một ký?"
+    },
+    {
+      "text": "When will it be ready?",
+      "vi": "Khi nào xong?"
+    },
+    {
+      "text": "There is a stain on this shirt.",
+      "vi": "Áo này có vết bẩn."
+    },
+    {
+      "text": "It's coffee. Can you remove it?",
+      "vi": "Là cà phê. Bạn tẩy được không?"
+    },
+    {
+      "text": "Please don't use hot water.",
+      "vi": "Làm ơn đừng dùng nước nóng."
+    },
+    {
+      "text": "Could you iron this dress?",
+      "vi": "Bạn ủi giúp tôi cái váy này được không?"
+    },
+    {
+      "text": "This button is loose.",
+      "vi": "Cái nút này bị lỏng."
+    },
+    {
+      "text": "Can you make these pants shorter?",
+      "vi": "Bạn sửa cái quần này ngắn lại được không?"
+    },
+    {
+      "text": "I'll pick them up tomorrow.",
+      "vi": "Mai tôi sẽ đến lấy."
+    },
+    {
+      "text": "Hello. Do you need something washed?",
+      "vi": "Chào bạn. Bạn cần giặt gì không?"
+    },
+    {
+      "text": "Yes. Can you wash these clothes for me, please?",
+      "vi": "Vâng. Bạn giặt giúp tôi mấy bộ này nhé?"
+    },
+    {
+      "text": "Sure. Let me put them on the scale. It is three kilos.",
+      "vi": "Được. Để tôi cân. Là ba ký."
+    },
+    {
+      "text": "How much is it per kilo? And is there an iron service?",
+      "vi": "Bao nhiêu một ký? Có dịch vụ ủi không?"
+    },
+    {
+      "text": "Washing is twenty thousand a kilo. Ironing is five thousand for each piece.",
+      "vi": "Giặt hai mươi nghìn một ký. Ủi năm nghìn mỗi cái."
+    },
+    {
+      "text": "Okay. Please iron the white shirt and the blue dress.",
+      "vi": "Được. Làm ơn ủi cái áo trắng và cái váy xanh."
+    },
+    {
+      "text": "No problem. Do you want them folded or on hangers?",
+      "vi": "Không sao. Bạn muốn gấp hay treo?"
+    },
+    {
+      "text": "On hangers, please. When will it be ready?",
+      "vi": "Treo giúp tôi. Khi nào xong?"
+    },
+    {
+      "text": "It will be ready the day after tomorrow, at five in the afternoon.",
+      "vi": "Ngày kia, lúc năm giờ chiều sẽ xong."
+    },
+    {
+      "text": "Is it possible to get it faster? I need the dress on Friday.",
+      "vi": "Có xong nhanh hơn được không? Tôi cần cái váy vào thứ sáu."
+    },
+    {
+      "text": "Yes, tomorrow evening, but it costs ten thousand more.",
+      "vi": "Được, tối mai, nhưng thêm mười nghìn."
+    },
+    {
+      "text": "That's fine. I'll pick them up tomorrow evening.",
+      "vi": "Vậy cũng được. Tối mai tôi sẽ đến lấy."
+    },
+    {
+      "text": "Good afternoon. I have a problem with this shirt.",
+      "vi": "Chào buổi chiều. Cái áo này có vấn đề."
+    },
+    {
+      "text": "Let me see. Oh, there is a big stain here.",
+      "vi": "Để tôi xem. Ồ, có một vết bẩn lớn ở đây."
+    },
+    {
+      "text": "It's coffee. I spilled it this morning at work.",
+      "vi": "Là cà phê. Sáng nay tôi làm đổ ở chỗ làm."
+    },
+    {
+      "text": "Don't worry. I can try, but it may not go away completely.",
+      "vi": "Đừng lo. Tôi thử được, nhưng có thể không sạch hẳn."
+    },
+    {
+      "text": "I understand. Please don't use hot water on this shirt.",
+      "vi": "Tôi hiểu. Làm ơn đừng dùng nước nóng với cái áo này."
+    },
+    {
+      "text": "Okay, cold water only. Anything else wrong with it?",
+      "vi": "Được, chỉ dùng nước lạnh. Còn gì hỏng nữa không?"
+    },
+    {
+      "text": "Yes, this button is loose. Could you fix it too?",
+      "vi": "Có, cái nút này bị lỏng. Bạn sửa luôn được không?"
+    },
+    {
+      "text": "Of course. It takes five minutes and costs ten thousand.",
+      "vi": "Tất nhiên. Mất năm phút và mười nghìn đồng."
+    },
+    {
+      "text": "Also, can you make these pants shorter? They are too long.",
+      "vi": "Với lại, bạn sửa cái quần này ngắn lại được không? Nó quá dài."
+    },
+    {
+      "text": "Yes. Please try them on, and I will mark the right place.",
+      "vi": "Được. Bạn mặc thử, tôi sẽ đánh dấu chỗ đúng."
+    },
+    {
+      "text": "Is this length okay? I think it needs two more centimeters.",
+      "vi": "Độ dài này được chưa? Tôi nghĩ cần cắt thêm hai phân."
+    },
+    {
+      "text": "Good eye. I'll cut two centimeters from the bottom.",
+      "vi": "Mắt tinh đấy. Tôi sẽ cắt hai phân ở gấu quần."
+    },
+    {
+      "text": "How long will it take to finish everything?",
+      "vi": "Xong tất cả mất bao lâu?"
+    },
+    {
+      "text": "The pants will be ready on Wednesday, and the shirt on Thursday.",
+      "vi": "Quần xong thứ tư, áo xong thứ năm."
+    },
+    {
+      "text": "Great. How much is the total for the shirt and the pants?",
+      "vi": "Tốt. Tổng cộng áo và quần là bao nhiêu?"
+    },
+    {
+      "text": "The total is eighty thousand dong. Pay when you pick them up.",
+      "vi": "Tổng là tám mươi nghìn đồng. Bạn trả khi đến lấy."
+    },
+    {
+      "text": "Perfect. Thank you for taking care of my clothes.",
+      "vi": "Tuyệt. Cảm ơn bạn đã chăm sóc quần áo của tôi."
+    },
+    {
+      "text": "Hello. Can I help you?",
+      "vi": "Chào bạn. Tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hello. I'm here to pick up my clothes. My name is Linh.",
+      "vi": "Chào bạn. Tôi đến lấy đồ. Tên tôi là Linh."
+    },
+    {
+      "text": "Let me find them. Here you are, two shirts and one dress.",
+      "vi": "Để tôi tìm. Đây rồi, hai cái áo và một cái váy."
+    },
+    {
+      "text": "Thank you. Wait, there is still a stain on this shirt.",
+      "vi": "Cảm ơn. Khoan, cái áo này vẫn còn vết bẩn."
+    },
+    {
+      "text": "I'm sorry. It was an oil stain, and it's hard to remove.",
+      "vi": "Xin lỗi bạn. Đó là vết dầu, rất khó tẩy."
+    },
+    {
+      "text": "I understand. Can you try one more time, please?",
+      "vi": "Tôi hiểu. Bạn thử thêm một lần nữa được không?"
+    },
+    {
+      "text": "Yes, I can. It will be ready on Monday, and it's free.",
+      "vi": "Được. Thứ hai sẽ xong, và miễn phí."
+    },
+    {
+      "text": "Thank you. How much is it for the other clothes?",
+      "vi": "Cảm ơn bạn. Còn các đồ kia bao nhiêu tiền?"
+    },
+    {
+      "text": "Two shirts and one dress. It is sixty-five thousand dong.",
+      "vi": "Hai áo và một váy. Tổng là sáu mươi lăm nghìn đồng."
+    },
+    {
+      "text": "I only have a large bill. Is it okay to pay by card?",
+      "vi": "Tôi chỉ có tờ tiền lớn. Trả bằng thẻ được không?"
+    },
+    {
+      "text": "Sorry, we only take cash. I can give you change, don't worry.",
+      "vi": "Xin lỗi, chúng tôi chỉ nhận tiền mặt. Tôi thối lại được, đừng lo."
+    },
+    {
+      "text": "Okay. Here is one hundred thousand dong.",
+      "vi": "Được. Đây là một trăm nghìn đồng."
+    },
+    {
+      "text": "Thank you. Here is your change, thirty-five thousand.",
+      "vi": "Cảm ơn. Đây là tiền thối của bạn, ba mươi lăm nghìn."
+    },
+    {
+      "text": "Let me check it. Yes, it is correct. One more thing.",
+      "vi": "Để tôi kiểm tra. Vâng, đúng rồi. Còn một việc nữa."
+    },
+    {
+      "text": "Of course. What is it?",
+      "vi": "Tất nhiên. Việc gì vậy?"
+    },
+    {
+      "text": "Could you fix the button on the dress? It is almost off.",
+      "vi": "Bạn sửa cái nút trên váy giúp tôi được không? Nó sắp rớt rồi."
+    },
+    {
+      "text": "Sure, it's just two minutes. Please wait here.",
+      "vi": "Được, chỉ hai phút thôi. Bạn chờ ở đây nhé."
+    },
+    {
+      "text": "Thank you very much. You are very kind.",
+      "vi": "Cảm ơn bạn nhiều. Bạn tốt quá."
+    }
+  ]
+}

@@ -1,0 +1,992 @@
+{
+  "title": "At the post office",
+  "title_vi": "Gửi thư, gửi hàng",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "services",
+  "goals": [
+    "Nói muốn gửi thư hoặc bưu kiện đi đâu",
+    "Hỏi giá và thời gian gửi",
+    "Điền địa chỉ người nhận cho đúng",
+    "Hỏi cách theo dõi bưu kiện"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for the post office",
+      "title_vi": "Mẫu câu ở bưu điện",
+      "kind": "phrases",
+      "speakers": [
+        "Clerk",
+        "Hoa"
+      ],
+      "phrases": [
+        {
+          "text": "I'd like to send this parcel to Japan.",
+          "vi": "Tôi muốn gửi bưu kiện này đi Nhật.",
+          "use_vi": "Nói muốn gửi đi đâu.",
+          "register": "polite"
+        },
+        {
+          "text": "How much does it cost to send it?",
+          "vi": "Gửi hết bao nhiêu tiền?",
+          "use_vi": "Hỏi giá gửi.",
+          "register": "neutral"
+        },
+        {
+          "text": "How long will it take to arrive?",
+          "vi": "Mất bao lâu thì đến nơi?",
+          "use_vi": "Hỏi thời gian giao.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'd like the fastest way, please.",
+          "vi": "Tôi muốn cách nhanh nhất.",
+          "use_vi": "Chọn gửi nhanh.",
+          "register": "polite"
+        },
+        {
+          "text": "Do you have a box for this?",
+          "vi": "Bạn có hộp cho cái này không?",
+          "use_vi": "Hỏi mua hộp đóng gói.",
+          "register": "neutral"
+        },
+        {
+          "text": "There is a book inside.",
+          "vi": "Bên trong có một cuốn sách.",
+          "use_vi": "Nói đồ trong bưu kiện.",
+          "register": "neutral"
+        },
+        {
+          "text": "Please write the address here.",
+          "vi": "Mời bạn ghi địa chỉ ở đây.",
+          "use_vi": "Nhân viên nhờ ghi địa chỉ.",
+          "register": "neutral"
+        },
+        {
+          "text": "Can I get a tracking number?",
+          "vi": "Tôi xin mã theo dõi được không?",
+          "use_vi": "Xin mã tra cứu.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I buy two stamps, please?",
+          "vi": "Cho tôi mua hai con tem nhé?",
+          "use_vi": "Mua tem gửi thư.",
+          "register": "polite"
+        },
+        {
+          "text": "Is it okay to pay by card?",
+          "vi": "Trả bằng thẻ được không?",
+          "use_vi": "Hỏi cách thanh toán.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello. What would you like to send today?",
+          "vi": "Chào bạn. Hôm nay bạn muốn gửi gì?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Hello. I'd like to send this parcel to Japan, please.",
+          "vi": "Chào bạn. Tôi muốn gửi bưu kiện này đi Nhật.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Okay. Is there anything dangerous or liquid inside?",
+          "vi": "Được. Bên trong có đồ nguy hiểm hay chất lỏng không?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "No, there is only a book and a small scarf.",
+          "vi": "Không, chỉ có một cuốn sách và một cái khăn nhỏ.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Good. Please put it on the scale. It is one kilo.",
+          "vi": "Tốt. Bạn đặt lên cân. Nó nặng một ký.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "How much does it cost to send it by air?",
+          "vi": "Gửi bằng đường hàng không hết bao nhiêu?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "By air it costs four hundred thousand dong.",
+          "vi": "Đường hàng không là bốn trăm nghìn đồng.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "How long will it take to arrive in Japan?",
+          "vi": "Mất bao lâu thì đến Nhật?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "About one week. By ship it takes two months.",
+          "vi": "Khoảng một tuần. Đường biển mất hai tháng.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I'd like the fastest way, please. Can I get a tracking number?",
+          "vi": "Tôi muốn cách nhanh nhất. Tôi xin mã theo dõi được không?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Yes, I will print it on your receipt after you pay.",
+          "vi": "Được, tôi sẽ in lên biên lai sau khi bạn trả tiền.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Is it okay to pay by card? Thank you very much.",
+          "vi": "Trả bằng thẻ được không? Cảm ơn bạn nhiều.",
+          "speaker": "Hoa"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to mail a package to Japan. What do you say?",
+          "options": [
+            "Japan is my parcel.",
+            "I'd like to send this parcel to Japan, please.",
+            "I want to eat a parcel.",
+            "Send me to Japan."
+          ],
+          "answer": 1,
+          "evidence": "I'd like to send this parcel to Japan",
+          "explain_vi": "Mẫu \"I'd like to send … to …\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk asks, \"Is there anything dangerous or liquid inside?\" What does she check?",
+          "options": [
+            "Your address",
+            "Your age",
+            "What is inside the parcel",
+            "The weather"
+          ],
+          "answer": 2,
+          "evidence": "anything dangerous or liquid inside",
+          "explain_vi": "Bưu điện kiểm tra đồ cấm bên trong."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How long does it take by air?",
+          "options": [
+            "Two months",
+            "One day",
+            "Four hundred days",
+            "About one week"
+          ],
+          "answer": 3,
+          "evidence": "About one week.",
+          "explain_vi": "Nghe thời gian: about one week."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want your parcel to arrive quickly. What do you say?",
+          "options": [
+            "I'd like the fastest way, please.",
+            "I like slow ways.",
+            "Fast is a country.",
+            "Please run to Japan."
+          ],
+          "answer": 0,
+          "evidence": "I'd like the fastest way, please.",
+          "explain_vi": "Chọn cách nhanh bằng \"the fastest way\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to follow the parcel online. What do you ask?",
+          "options": [
+            "Can I get a parcel dog?",
+            "Can I get a tracking number?",
+            "Where is my number house?",
+            "Track is a train."
+          ],
+          "answer": 1,
+          "evidence": "Can I get a tracking number?",
+          "explain_vi": "Tracking number = mã theo dõi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks about payment politely?",
+          "options": [
+            "Take my card now.",
+            "I will not pay cash.",
+            "Is it okay to pay by card?",
+            "Card is your job."
+          ],
+          "answer": 2,
+          "evidence": "Is it okay to pay by card?",
+          "explain_vi": "Hỏi \"Is it okay to …?\" lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "parcel",
+          "vi": "bưu kiện"
+        },
+        {
+          "word": "scale",
+          "vi": "cái cân"
+        },
+        {
+          "word": "liquid",
+          "vi": "chất lỏng"
+        },
+        {
+          "word": "by air",
+          "vi": "đường hàng không"
+        },
+        {
+          "word": "ship",
+          "vi": "tàu thuỷ"
+        },
+        {
+          "word": "tracking number",
+          "vi": "mã theo dõi"
+        },
+        {
+          "word": "stamp",
+          "vi": "tem"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A wrong address",
+      "title_vi": "Ghi sai địa chỉ và sửa lại",
+      "kind": "dialogue",
+      "speakers": [
+        "Officer",
+        "Tuan"
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, I want to send a letter to my friend in London.",
+          "vi": "Xin lỗi, tôi muốn gửi thư cho bạn ở Luân Đôn.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Sure. Please write the address on this envelope.",
+          "vi": "Được. Bạn ghi địa chỉ lên phong bì này.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Where do I write the name, and where do I write the street?",
+          "vi": "Tôi ghi tên ở đâu, ghi đường ở đâu?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Write the name first. The street and the city come next.",
+          "vi": "Ghi tên trước. Đường và thành phố ghi tiếp theo.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Okay. Is this correct? Number ten, Baker Road, London.",
+          "vi": "Được. Vậy đúng chưa? Số mười, đường Baker, Luân Đôn.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "You forgot the postcode. Without it, the letter may be late.",
+          "vi": "Bạn quên mã bưu chính. Không có nó, thư có thể đến trễ.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "I don't remember it. Let me call my friend now.",
+          "vi": "Tôi không nhớ. Để tôi gọi bạn tôi ngay.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "No problem. I will help you with the other part first.",
+          "vi": "Không sao. Tôi sẽ giúp bạn phần còn lại trước.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "My friend says the postcode is N W one, six X Y.",
+          "vi": "Bạn tôi nói mã là N W một, sáu X Y.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Thank you. Now you need a stamp for the letter.",
+          "vi": "Cảm ơn. Giờ bạn cần một con tem cho lá thư.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Can I buy two stamps, please? One more for a postcard.",
+          "vi": "Cho tôi mua hai con tem nhé? Thêm một con cho bưu thiếp.",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Of course. That is sixty thousand dong for both.",
+          "vi": "Tất nhiên. Cả hai là sáu mươi nghìn đồng.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Sorry, how long will the letter take to arrive?",
+          "vi": "Xin lỗi, thư sẽ mất bao lâu để đến?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Usually ten days. It could be a bit longer in the holiday.",
+          "vi": "Thường là mười ngày. Có thể lâu hơn một chút vào dịp lễ.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "I see. Could I send it as registered mail, so it is safe?",
+          "vi": "Tôi hiểu. Tôi gửi bảo đảm được không, để an toàn?",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "Yes. It costs thirty thousand dong more, and you get a receipt.",
+          "vi": "Được. Thêm ba mươi nghìn đồng và bạn nhận biên lai.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Good, please do that. Thanks for your help!",
+          "vi": "Tốt, bạn làm vậy nhé. Cảm ơn bạn đã giúp!",
+          "speaker": "Tuan"
+        },
+        {
+          "text": "You're welcome. Your letter is on its way.",
+          "vi": "Không có gì. Thư của bạn đang trên đường đi.",
+          "speaker": "Officer"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does the officer say you forgot?",
+          "options": [
+            "The name",
+            "The stamp",
+            "The city",
+            "The postcode"
+          ],
+          "answer": 3,
+          "evidence": "You forgot the postcode.",
+          "explain_vi": "\"Postcode\" = mã bưu chính."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What may happen without the postcode?",
+          "options": [
+            "The letter may be late",
+            "The letter will be free",
+            "The letter will be lost forever",
+            "Nothing at all"
+          ],
+          "answer": 0,
+          "evidence": "the letter may be late",
+          "explain_vi": "\"May be late\" = có thể bị trễ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask where to write the name. What do you say?",
+          "options": [
+            "Why is name here?",
+            "Where do I write the name?",
+            "Name is on the street.",
+            "Who writes the road?"
+          ],
+          "answer": 1,
+          "evidence": "Where do I write the name",
+          "explain_vi": "Hỏi \"Where do I …?\" khi chưa biết chỗ ghi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need two stamps. What do you say?",
+          "options": [
+            "Stamps are my friends.",
+            "I will stamp you.",
+            "Can I buy two stamps, please?",
+            "Two letters are a stamp."
+          ],
+          "answer": 2,
+          "evidence": "Can I buy two stamps, please?",
+          "explain_vi": "Mua đồ bằng \"Can I buy …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How long does a letter usually take?",
+          "options": [
+            "One hour",
+            "Two years",
+            "Sixty days",
+            "Ten days"
+          ],
+          "answer": 3,
+          "evidence": "Usually ten days.",
+          "explain_vi": "Nghe số: ten days."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks for safer sending politely?",
+          "options": [
+            "Could I send it as registered mail, so it is safe?",
+            "Send it safely or I will cry.",
+            "Safe is a bad word.",
+            "Registered is a person."
+          ],
+          "answer": 0,
+          "evidence": "Could I send it as registered mail, so it is safe?",
+          "explain_vi": "\"Could I …?\" nhờ lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "envelope",
+          "vi": "phong bì"
+        },
+        {
+          "word": "street",
+          "vi": "đường phố"
+        },
+        {
+          "word": "postcode",
+          "vi": "mã bưu chính"
+        },
+        {
+          "word": "postcard",
+          "vi": "bưu thiếp"
+        },
+        {
+          "word": "registered mail",
+          "vi": "thư bảo đảm"
+        },
+        {
+          "word": "holiday",
+          "vi": "ngày lễ"
+        },
+        {
+          "word": "arrive",
+          "vi": "đến nơi"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Sending a gift home",
+      "title_vi": "Nhập vai: gửi quà về nhà và theo dõi",
+      "kind": "roleplay",
+      "speakers": [
+        "Clerk",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Clerk",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say what you want to send and where.",
+            "hint_vi": "Nói gửi gì, đi đâu. Gợi ý: I'd like to send …"
+          },
+          {
+            "line": 3,
+            "hint": "Say what is inside.",
+            "hint_vi": "Nói đồ bên trong. Gợi ý: There are …"
+          },
+          {
+            "line": 5,
+            "hint": "Ask the price.",
+            "hint_vi": "Hỏi giá. Gợi ý: How much does it …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask how long.",
+            "hint_vi": "Hỏi thời gian. Gợi ý: How long will it …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask if you can add a phone number.",
+            "hint_vi": "Hỏi có ghi thêm số điện thoại không. Gợi ý: Is it okay to …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask for a tracking number.",
+            "hint_vi": "Xin mã theo dõi. Gợi ý: Can I get …?"
+          },
+          {
+            "line": 13,
+            "hint": "Ask to be shown the number.",
+            "hint_vi": "Nhờ chỉ chỗ. Gợi ý: Could you show me …?"
+          },
+          {
+            "line": 15,
+            "hint": "Ask what happens if nobody is home.",
+            "hint_vi": "Hỏi nếu không có ai ở nhà. Gợi ý: If … what happens?"
+          },
+          {
+            "line": 17,
+            "hint": "Close politely.",
+            "hint_vi": "Kết thúc lịch sự. Gợi ý: Thank you for …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi there. How can I help you?",
+          "vi": "Chào bạn. Tôi giúp gì được bạn?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Hi. I'd like to send a gift to my mother in Da Nang.",
+          "vi": "Chào bạn. Tôi muốn gửi quà cho mẹ tôi ở Đà Nẵng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Nice. What is inside the box?",
+          "vi": "Hay quá. Bên trong hộp có gì?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "There are some clothes and a small cup inside.",
+          "vi": "Bên trong có ít quần áo và một cái ly nhỏ.",
+          "speaker": "You"
+        },
+        {
+          "text": "The cup is glass, so I will write fragile on the box.",
+          "vi": "Cái ly bằng thuỷ tinh, nên tôi sẽ ghi dễ vỡ lên hộp.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Thank you. How much does it cost to send it?",
+          "vi": "Cảm ơn bạn. Gửi hết bao nhiêu tiền?",
+          "speaker": "You"
+        },
+        {
+          "text": "The box is two kilos, so it is eighty thousand dong.",
+          "vi": "Hộp nặng hai ký, nên là tám mươi nghìn đồng.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "How long will it take to arrive in Da Nang?",
+          "vi": "Mất bao lâu thì đến Đà Nẵng?",
+          "speaker": "You"
+        },
+        {
+          "text": "About three days. Please write your mother's address here.",
+          "vi": "Khoảng ba ngày. Bạn ghi địa chỉ của mẹ ở đây nhé.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Sure. Is it okay to write the phone number too?",
+          "vi": "Được. Tôi ghi cả số điện thoại được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please. The driver may call her before he arrives.",
+          "vi": "Được chứ. Tài xế có thể gọi bà trước khi đến.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Good idea. Can I get a tracking number for the box?",
+          "vi": "Ý hay. Tôi xin mã theo dõi cho cái hộp được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, it is on your receipt. You can check it on our website.",
+          "vi": "Được, nó ghi trên biên lai. Bạn xem trên trang web của chúng tôi.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Sorry, could you show me where the number is?",
+          "vi": "Xin lỗi, bạn chỉ giúp tôi mã nằm ở đâu được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Here, under the date. It starts with the letters V N.",
+          "vi": "Đây, dưới ngày. Nó bắt đầu bằng hai chữ V N.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I see it now. If my mother is not home, what happens?",
+          "vi": "Giờ tôi thấy rồi. Nếu mẹ tôi không ở nhà thì sao?",
+          "speaker": "You"
+        },
+        {
+          "text": "He will leave a note, and she can pick it up at the office.",
+          "vi": "Anh ấy sẽ để lại giấy, và bà có thể đến văn phòng nhận.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Perfect. Thank you for your help, and have a nice day!",
+          "vi": "Tuyệt. Cảm ơn bạn đã giúp, chúc bạn một ngày tốt lành!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to mail a present to your mother. What do you say?",
+          "options": [
+            "I'd like to eat my mother.",
+            "I'd like to send a gift to my mother in Da Nang.",
+            "Da Nang is my gift.",
+            "Gift me to the post."
+          ],
+          "answer": 1,
+          "evidence": "I'd like to send a gift to my mother in Da Nang.",
+          "explain_vi": "Nói rõ gửi gì, cho ai, đến đâu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why does the clerk write \"fragile\" on the box?",
+          "options": [
+            "The box is heavy",
+            "The box is free",
+            "The cup is glass",
+            "The clothes are old"
+          ],
+          "answer": 2,
+          "evidence": "The cup is glass",
+          "explain_vi": "Fragile = dễ vỡ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much does the box cost to send?",
+          "options": [
+            "Three days",
+            "Two kilos",
+            "Eight dong",
+            "Eighty thousand dong"
+          ],
+          "answer": 3,
+          "evidence": "it is eighty thousand dong",
+          "explain_vi": "Giá gửi: eighty thousand dong."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know when it will arrive. What do you ask?",
+          "options": [
+            "How long will it take to arrive in Da Nang?",
+            "When is Da Nang a box?",
+            "Who is arriving me?",
+            "Why is the time?"
+          ],
+          "answer": 0,
+          "evidence": "How long will it take to arrive",
+          "explain_vi": "Hỏi thời gian bằng \"How long …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What happens if nobody is home?",
+          "options": [
+            "The box goes back to Japan",
+            "The driver leaves a note",
+            "The driver waits all night",
+            "The box is free"
+          ],
+          "answer": 1,
+          "evidence": "He will leave a note",
+          "explain_vi": "Không có ai ở nhà thì để lại giấy báo."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the clerk politely?",
+          "options": [
+            "Finally, you finished.",
+            "Bye, clerk.",
+            "Thank you for your help, and have a nice day!",
+            "I do not need your help."
+          ],
+          "answer": 2,
+          "evidence": "Thank you for your help, and have a nice day!",
+          "explain_vi": "Cảm ơn và chúc tốt lành."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "gift",
+          "vi": "quà"
+        },
+        {
+          "word": "fragile",
+          "vi": "dễ vỡ"
+        },
+        {
+          "word": "glass",
+          "vi": "thuỷ tinh"
+        },
+        {
+          "word": "kilo",
+          "vi": "ký"
+        },
+        {
+          "word": "driver",
+          "vi": "tài xế"
+        },
+        {
+          "word": "office",
+          "vi": "văn phòng"
+        },
+        {
+          "word": "note",
+          "vi": "giấy nhắn"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about something you sent or received by post.",
+        "q_vi": "Kể cho bạn một thứ bạn đã gửi hoặc nhận qua bưu điện.",
+        "sample": "Last year I sent a gift to my grandmother. I wrote the address on the box and asked for a tracking number. It took three days to arrive. She called me and said thank you.",
+        "sample_vi": "Năm ngoái tôi gửi quà cho bà. Tôi ghi địa chỉ lên hộp và xin mã theo dõi. Quà đến sau ba ngày. Bà gọi cho tôi và cảm ơn."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'd like to send this parcel to Japan.",
+      "vi": "Tôi muốn gửi bưu kiện này đi Nhật."
+    },
+    {
+      "text": "How much does it cost to send it?",
+      "vi": "Gửi hết bao nhiêu tiền?"
+    },
+    {
+      "text": "How long will it take to arrive?",
+      "vi": "Mất bao lâu thì đến nơi?"
+    },
+    {
+      "text": "I'd like the fastest way, please.",
+      "vi": "Tôi muốn cách nhanh nhất."
+    },
+    {
+      "text": "Do you have a box for this?",
+      "vi": "Bạn có hộp cho cái này không?"
+    },
+    {
+      "text": "There is a book inside.",
+      "vi": "Bên trong có một cuốn sách."
+    },
+    {
+      "text": "Please write the address here.",
+      "vi": "Mời bạn ghi địa chỉ ở đây."
+    },
+    {
+      "text": "Can I get a tracking number?",
+      "vi": "Tôi xin mã theo dõi được không?"
+    },
+    {
+      "text": "Can I buy two stamps, please?",
+      "vi": "Cho tôi mua hai con tem nhé?"
+    },
+    {
+      "text": "Is it okay to pay by card?",
+      "vi": "Trả bằng thẻ được không?"
+    },
+    {
+      "text": "Hello. What would you like to send today?",
+      "vi": "Chào bạn. Hôm nay bạn muốn gửi gì?"
+    },
+    {
+      "text": "Hello. I'd like to send this parcel to Japan, please.",
+      "vi": "Chào bạn. Tôi muốn gửi bưu kiện này đi Nhật."
+    },
+    {
+      "text": "Okay. Is there anything dangerous or liquid inside?",
+      "vi": "Được. Bên trong có đồ nguy hiểm hay chất lỏng không?"
+    },
+    {
+      "text": "No, there is only a book and a small scarf.",
+      "vi": "Không, chỉ có một cuốn sách và một cái khăn nhỏ."
+    },
+    {
+      "text": "Good. Please put it on the scale. It is one kilo.",
+      "vi": "Tốt. Bạn đặt lên cân. Nó nặng một ký."
+    },
+    {
+      "text": "How much does it cost to send it by air?",
+      "vi": "Gửi bằng đường hàng không hết bao nhiêu?"
+    },
+    {
+      "text": "By air it costs four hundred thousand dong.",
+      "vi": "Đường hàng không là bốn trăm nghìn đồng."
+    },
+    {
+      "text": "How long will it take to arrive in Japan?",
+      "vi": "Mất bao lâu thì đến Nhật?"
+    },
+    {
+      "text": "About one week. By ship it takes two months.",
+      "vi": "Khoảng một tuần. Đường biển mất hai tháng."
+    },
+    {
+      "text": "I'd like the fastest way, please. Can I get a tracking number?",
+      "vi": "Tôi muốn cách nhanh nhất. Tôi xin mã theo dõi được không?"
+    },
+    {
+      "text": "Yes, I will print it on your receipt after you pay.",
+      "vi": "Được, tôi sẽ in lên biên lai sau khi bạn trả tiền."
+    },
+    {
+      "text": "Is it okay to pay by card? Thank you very much.",
+      "vi": "Trả bằng thẻ được không? Cảm ơn bạn nhiều."
+    },
+    {
+      "text": "Excuse me, I want to send a letter to my friend in London.",
+      "vi": "Xin lỗi, tôi muốn gửi thư cho bạn ở Luân Đôn."
+    },
+    {
+      "text": "Sure. Please write the address on this envelope.",
+      "vi": "Được. Bạn ghi địa chỉ lên phong bì này."
+    },
+    {
+      "text": "Where do I write the name, and where do I write the street?",
+      "vi": "Tôi ghi tên ở đâu, ghi đường ở đâu?"
+    },
+    {
+      "text": "Write the name first. The street and the city come next.",
+      "vi": "Ghi tên trước. Đường và thành phố ghi tiếp theo."
+    },
+    {
+      "text": "Okay. Is this correct? Number ten, Baker Road, London.",
+      "vi": "Được. Vậy đúng chưa? Số mười, đường Baker, Luân Đôn."
+    },
+    {
+      "text": "You forgot the postcode. Without it, the letter may be late.",
+      "vi": "Bạn quên mã bưu chính. Không có nó, thư có thể đến trễ."
+    },
+    {
+      "text": "I don't remember it. Let me call my friend now.",
+      "vi": "Tôi không nhớ. Để tôi gọi bạn tôi ngay."
+    },
+    {
+      "text": "No problem. I will help you with the other part first.",
+      "vi": "Không sao. Tôi sẽ giúp bạn phần còn lại trước."
+    },
+    {
+      "text": "My friend says the postcode is N W one, six X Y.",
+      "vi": "Bạn tôi nói mã là N W một, sáu X Y."
+    },
+    {
+      "text": "Thank you. Now you need a stamp for the letter.",
+      "vi": "Cảm ơn. Giờ bạn cần một con tem cho lá thư."
+    },
+    {
+      "text": "Can I buy two stamps, please? One more for a postcard.",
+      "vi": "Cho tôi mua hai con tem nhé? Thêm một con cho bưu thiếp."
+    },
+    {
+      "text": "Of course. That is sixty thousand dong for both.",
+      "vi": "Tất nhiên. Cả hai là sáu mươi nghìn đồng."
+    },
+    {
+      "text": "Sorry, how long will the letter take to arrive?",
+      "vi": "Xin lỗi, thư sẽ mất bao lâu để đến?"
+    },
+    {
+      "text": "Usually ten days. It could be a bit longer in the holiday.",
+      "vi": "Thường là mười ngày. Có thể lâu hơn một chút vào dịp lễ."
+    },
+    {
+      "text": "I see. Could I send it as registered mail, so it is safe?",
+      "vi": "Tôi hiểu. Tôi gửi bảo đảm được không, để an toàn?"
+    },
+    {
+      "text": "Yes. It costs thirty thousand dong more, and you get a receipt.",
+      "vi": "Được. Thêm ba mươi nghìn đồng và bạn nhận biên lai."
+    },
+    {
+      "text": "Good, please do that. Thanks for your help!",
+      "vi": "Tốt, bạn làm vậy nhé. Cảm ơn bạn đã giúp!"
+    },
+    {
+      "text": "You're welcome. Your letter is on its way.",
+      "vi": "Không có gì. Thư của bạn đang trên đường đi."
+    },
+    {
+      "text": "Hi there. How can I help you?",
+      "vi": "Chào bạn. Tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hi. I'd like to send a gift to my mother in Da Nang.",
+      "vi": "Chào bạn. Tôi muốn gửi quà cho mẹ tôi ở Đà Nẵng."
+    },
+    {
+      "text": "Nice. What is inside the box?",
+      "vi": "Hay quá. Bên trong hộp có gì?"
+    },
+    {
+      "text": "There are some clothes and a small cup inside.",
+      "vi": "Bên trong có ít quần áo và một cái ly nhỏ."
+    },
+    {
+      "text": "The cup is glass, so I will write fragile on the box.",
+      "vi": "Cái ly bằng thuỷ tinh, nên tôi sẽ ghi dễ vỡ lên hộp."
+    },
+    {
+      "text": "Thank you. How much does it cost to send it?",
+      "vi": "Cảm ơn bạn. Gửi hết bao nhiêu tiền?"
+    },
+    {
+      "text": "The box is two kilos, so it is eighty thousand dong.",
+      "vi": "Hộp nặng hai ký, nên là tám mươi nghìn đồng."
+    },
+    {
+      "text": "How long will it take to arrive in Da Nang?",
+      "vi": "Mất bao lâu thì đến Đà Nẵng?"
+    },
+    {
+      "text": "About three days. Please write your mother's address here.",
+      "vi": "Khoảng ba ngày. Bạn ghi địa chỉ của mẹ ở đây nhé."
+    },
+    {
+      "text": "Sure. Is it okay to write the phone number too?",
+      "vi": "Được. Tôi ghi cả số điện thoại được không?"
+    },
+    {
+      "text": "Yes, please. The driver may call her before he arrives.",
+      "vi": "Được chứ. Tài xế có thể gọi bà trước khi đến."
+    },
+    {
+      "text": "Good idea. Can I get a tracking number for the box?",
+      "vi": "Ý hay. Tôi xin mã theo dõi cho cái hộp được không?"
+    },
+    {
+      "text": "Yes, it is on your receipt. You can check it on our website.",
+      "vi": "Được, nó ghi trên biên lai. Bạn xem trên trang web của chúng tôi."
+    },
+    {
+      "text": "Sorry, could you show me where the number is?",
+      "vi": "Xin lỗi, bạn chỉ giúp tôi mã nằm ở đâu được không?"
+    },
+    {
+      "text": "Here, under the date. It starts with the letters V N.",
+      "vi": "Đây, dưới ngày. Nó bắt đầu bằng hai chữ V N."
+    },
+    {
+      "text": "I see it now. If my mother is not home, what happens?",
+      "vi": "Giờ tôi thấy rồi. Nếu mẹ tôi không ở nhà thì sao?"
+    },
+    {
+      "text": "He will leave a note, and she can pick it up at the office.",
+      "vi": "Anh ấy sẽ để lại giấy, và bà có thể đến văn phòng nhận."
+    },
+    {
+      "text": "Perfect. Thank you for your help, and have a nice day!",
+      "vi": "Tuyệt. Cảm ơn bạn đã giúp, chúc bạn một ngày tốt lành!"
+    }
+  ]
+}

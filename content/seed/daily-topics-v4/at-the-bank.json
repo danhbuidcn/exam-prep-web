@@ -1,0 +1,992 @@
+{
+  "title": "At the bank",
+  "title_vi": "Ở ngân hàng",
+  "group": "Nhà ở & dịch vụ",
+  "cefr": "A2",
+  "topic": "services",
+  "goals": [
+    "Nói bạn muốn mở tài khoản",
+    "Hỏi phí và lãi khi đổi tiền",
+    "Nhờ nhân viên giải thích giấy tờ",
+    "Xác nhận số tiền trước khi ký"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for the bank",
+      "title_vi": "Mẫu câu ở ngân hàng",
+      "kind": "phrases",
+      "speakers": [
+        "Teller",
+        "Lan"
+      ],
+      "phrases": [
+        {
+          "text": "I'd like to open a bank account.",
+          "vi": "Tôi muốn mở một tài khoản.",
+          "use_vi": "Nói mục đích khi vào quầy.",
+          "register": "polite"
+        },
+        {
+          "text": "What documents do I need?",
+          "vi": "Tôi cần giấy tờ gì?",
+          "use_vi": "Hỏi giấy tờ cần mang.",
+          "register": "neutral"
+        },
+        {
+          "text": "Here is my passport.",
+          "vi": "Đây là hộ chiếu của tôi.",
+          "use_vi": "Đưa giấy tờ tuỳ thân.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is there a monthly fee?",
+          "vi": "Có phí hằng tháng không?",
+          "use_vi": "Hỏi phí giữ tài khoản.",
+          "register": "neutral"
+        },
+        {
+          "text": "I want to change dollars into dong.",
+          "vi": "Tôi muốn đổi đô la sang đồng.",
+          "use_vi": "Nói muốn đổi tiền.",
+          "register": "neutral"
+        },
+        {
+          "text": "What is the exchange rate today?",
+          "vi": "Hôm nay tỷ giá là bao nhiêu?",
+          "use_vi": "Hỏi tỷ giá.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you explain this form, please?",
+          "vi": "Bạn giải thích tờ đơn này giúp tôi nhé?",
+          "use_vi": "Nhờ giải thích giấy tờ.",
+          "register": "polite"
+        },
+        {
+          "text": "Where do I sign?",
+          "vi": "Tôi ký ở đâu?",
+          "use_vi": "Hỏi chỗ ký.",
+          "register": "casual"
+        },
+        {
+          "text": "Could you say that again, please?",
+          "vi": "Bạn nhắc lại giúp tôi được không?",
+          "use_vi": "Nhờ nói lại khi chưa nghe rõ.",
+          "register": "polite"
+        },
+        {
+          "text": "Let me check the amount first.",
+          "vi": "Để tôi kiểm tra số tiền trước.",
+          "use_vi": "Kiểm tra trước khi nhận.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. How can I help you today?",
+          "vi": "Chào buổi sáng. Hôm nay tôi giúp gì được bạn?",
+          "speaker": "Teller"
+        },
+        {
+          "text": "Good morning. I'd like to open a bank account, please.",
+          "vi": "Chào buổi sáng. Làm ơn cho tôi mở một tài khoản.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. Do you have your passport with you?",
+          "vi": "Tất nhiên. Bạn có mang hộ chiếu không?",
+          "speaker": "Teller"
+        },
+        {
+          "text": "Yes, here is my passport. What other documents do I need?",
+          "vi": "Có, đây là hộ chiếu. Tôi còn cần giấy tờ nào nữa?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "You also need your rental contract to show your address.",
+          "vi": "Bạn cũng cần hợp đồng thuê nhà để chứng minh địa chỉ.",
+          "speaker": "Teller"
+        },
+        {
+          "text": "I have it here. Is there a monthly fee for this account?",
+          "vi": "Tôi có đây. Tài khoản này có phí hằng tháng không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Yes, the fee is ten thousand dong every month.",
+          "vi": "Có, phí là mười nghìn đồng mỗi tháng.",
+          "speaker": "Teller"
+        },
+        {
+          "text": "I see. Could you explain this form, please?",
+          "vi": "Tôi hiểu. Bạn giải thích tờ đơn này giúp tôi nhé?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Sure. Please write your name here and your phone number there.",
+          "vi": "Được. Bạn ghi tên ở đây và số điện thoại ở kia.",
+          "speaker": "Teller"
+        },
+        {
+          "text": "Okay. Where do I sign at the bottom?",
+          "vi": "Được. Tôi ký ở đâu phía dưới?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Sign on the line next to the small cross, please.",
+          "vi": "Bạn ký trên dòng cạnh dấu nhân nhỏ nhé.",
+          "speaker": "Teller"
+        },
+        {
+          "text": "Done. Thank you for being so patient with me.",
+          "vi": "Xong rồi. Cảm ơn bạn đã kiên nhẫn với tôi.",
+          "speaker": "Lan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You enter the bank to start a new account. What do you say?",
+          "options": [
+            "I'd like to open a bank account, please.",
+            "I want to buy a bank.",
+            "Give me your passport.",
+            "The account is a room."
+          ],
+          "answer": 0,
+          "evidence": "I'd like to open a bank account",
+          "explain_vi": "Dùng \"I'd like to …\" cho lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The teller says, \"You also need your rental contract.\" Why?",
+          "options": [
+            "To pay the fee",
+            "To show your address",
+            "To change money",
+            "To get a loan"
+          ],
+          "answer": 1,
+          "evidence": "to show your address",
+          "explain_vi": "Hợp đồng thuê nhà chứng minh địa chỉ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is the monthly fee?",
+          "options": [
+            "Ten dollars",
+            "No fee",
+            "Ten thousand dong",
+            "One hundred dong"
+          ],
+          "answer": 2,
+          "evidence": "the fee is ten thousand dong every month",
+          "explain_vi": "Nghe con số: ten thousand dong."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You do not understand the paper. What do you say?",
+          "options": [
+            "This paper is bad.",
+            "Sign it for me.",
+            "I don't like forms.",
+            "Could you explain this form, please?"
+          ],
+          "answer": 3,
+          "evidence": "Could you explain this form, please?",
+          "explain_vi": "Nhờ giải thích bằng \"Could you explain …?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need to know where to sign. What do you ask?",
+          "options": [
+            "Where do I sign at the bottom?",
+            "Why is sign?",
+            "Who is the bottom?",
+            "My name is paper."
+          ],
+          "answer": 0,
+          "evidence": "Where do I sign",
+          "explain_vi": "Hỏi chỗ ký bằng \"Where do I sign?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the teller politely?",
+          "options": [
+            "Finally, you are done.",
+            "Thank you for being so patient with me.",
+            "You are slow today.",
+            "Money is mine now."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for being so patient with me.",
+          "explain_vi": "Cảm ơn sự kiên nhẫn là cách lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "account",
+          "vi": "tài khoản"
+        },
+        {
+          "word": "passport",
+          "vi": "hộ chiếu"
+        },
+        {
+          "word": "contract",
+          "vi": "hợp đồng"
+        },
+        {
+          "word": "fee",
+          "vi": "phí"
+        },
+        {
+          "word": "form",
+          "vi": "tờ đơn"
+        },
+        {
+          "word": "sign",
+          "vi": "ký"
+        },
+        {
+          "word": "address",
+          "vi": "địa chỉ"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Changing money and a mistake",
+      "title_vi": "Đổi tiền, kiểm lại số tiền bị thiếu",
+      "kind": "dialogue",
+      "speakers": [
+        "Clerk",
+        "Minh"
+      ],
+      "sentences": [
+        {
+          "text": "Hello. I want to change two hundred dollars into dong.",
+          "vi": "Chào bạn. Tôi muốn đổi hai trăm đô la sang đồng.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Sure. Please give me your dollars and your passport.",
+          "vi": "Được. Bạn đưa tôi đô la và hộ chiếu.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Here you are. What is the exchange rate today?",
+          "vi": "Của bạn đây. Hôm nay tỷ giá là bao nhiêu?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Today it is twenty-five thousand dong for one dollar.",
+          "vi": "Hôm nay là hai mươi lăm nghìn đồng một đô la.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Is there any extra fee for changing money?",
+          "vi": "Đổi tiền có tốn phí thêm không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "No extra fee, but we only change new, clean dollars.",
+          "vi": "Không phí thêm, nhưng chúng tôi chỉ đổi đô la mới và sạch.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Oh, one note is a little old. Is that a problem?",
+          "vi": "À, một tờ hơi cũ. Vậy có sao không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "That note has a small tear. I'm sorry, I can't take it.",
+          "vi": "Tờ đó bị rách nhỏ. Xin lỗi, tôi không nhận được.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I understand. Then please change one hundred and fifty dollars.",
+          "vi": "Tôi hiểu. Vậy bạn đổi một trăm năm mươi đô la nhé.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "That's three million seven hundred and fifty thousand dong.",
+          "vi": "Vậy là ba triệu bảy trăm năm mươi nghìn đồng.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Let me check the amount first. Hmm, I only see three million.",
+          "vi": "Để tôi kiểm tra số tiền trước. Ừm, tôi chỉ thấy ba triệu.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Oh, let me count again. You are right, I'm sorry.",
+          "vi": "À, để tôi đếm lại. Bạn nói đúng, xin lỗi bạn.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "No problem. Could you count it once more in front of me?",
+          "vi": "Không sao. Bạn đếm lại trước mặt tôi một lần nữa được không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Of course. One, two, three million, and seven hundred and fifty thousand.",
+          "vi": "Tất nhiên. Một, hai, ba triệu, và bảy trăm năm mươi nghìn.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Now it is correct. Can I have a receipt, please?",
+          "vi": "Giờ đúng rồi. Cho tôi xin biên lai nhé?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Here is your receipt. Please keep it for your records.",
+          "vi": "Biên lai của bạn đây. Bạn nhớ giữ lại nhé.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Thank you. Have a nice day!",
+          "vi": "Cảm ơn bạn. Chúc bạn một ngày tốt lành!",
+          "speaker": "Minh"
+        },
+        {
+          "text": "You too. Please come again!",
+          "vi": "Bạn cũng vậy. Hẹn bạn lần sau!",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is the exchange rate today?",
+          "options": [
+            "Twenty-five dollars for one dong",
+            "Fifty thousand dong",
+            "Twenty-five thousand dong for one dollar",
+            "One thousand dong"
+          ],
+          "answer": 2,
+          "evidence": "twenty-five thousand dong for one dollar",
+          "explain_vi": "Nghe số: 25.000 đồng đổi 1 đô."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why can't the clerk take one note?",
+          "options": [
+            "It is too new",
+            "It is a different color",
+            "It is too big",
+            "It has a small tear"
+          ],
+          "answer": 3,
+          "evidence": "That note has a small tear.",
+          "explain_vi": "Tờ tiền bị rách nên không đổi được."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The clerk gives you less money than expected. What do you say?",
+          "options": [
+            "Let me check the amount first.",
+            "You are a thief.",
+            "I don't want money.",
+            "Count is a number."
+          ],
+          "answer": 0,
+          "evidence": "Let me check the amount first.",
+          "explain_vi": "Lịch sự nhờ kiểm tra lại số tiền."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks the clerk to count again politely?",
+          "options": [
+            "Count again, you are wrong.",
+            "Could you count it once more in front of me?",
+            "Why are you bad at counting?",
+            "Stop counting now."
+          ],
+          "answer": 1,
+          "evidence": "Could you count it once more in front of me?",
+          "explain_vi": "Dùng \"Could you …?\" để nhờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need proof of the exchange. What do you ask for?",
+          "options": [
+            "Can I have the bank?",
+            "I want a ticket.",
+            "Can I have a receipt, please?",
+            "Where is my paper house?"
+          ],
+          "answer": 2,
+          "evidence": "Can I have a receipt, please?",
+          "explain_vi": "Biên lai = receipt."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How many dollars does Minh finally change?",
+          "options": [
+            "Two hundred",
+            "Fifty",
+            "Twenty-five",
+            "One hundred and fifty"
+          ],
+          "answer": 3,
+          "evidence": "please change one hundred and fifty dollars",
+          "explain_vi": "Một tờ bị từ chối, nên chỉ đổi 150."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "exchange rate",
+          "vi": "tỷ giá"
+        },
+        {
+          "word": "dollar",
+          "vi": "đô la"
+        },
+        {
+          "word": "note",
+          "vi": "tờ tiền"
+        },
+        {
+          "word": "tear",
+          "vi": "vết rách"
+        },
+        {
+          "word": "receipt",
+          "vi": "biên lai"
+        },
+        {
+          "word": "count",
+          "vi": "đếm"
+        },
+        {
+          "word": "extra",
+          "vi": "thêm"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Asking about bank fees",
+      "title_vi": "Nhập vai: hỏi phí và mở tài khoản",
+      "kind": "roleplay",
+      "speakers": [
+        "Banker",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Banker",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you want to open an account.",
+            "hint_vi": "Nói muốn mở tài khoản. Gợi ý: I'd like to open …"
+          },
+          {
+            "line": 3,
+            "hint": "Ask about the difference.",
+            "hint_vi": "Hỏi sự khác nhau. Gợi ý: What is the difference …?"
+          },
+          {
+            "line": 5,
+            "hint": "Say you're not a student and ask the fee.",
+            "hint_vi": "Nói bạn không phải sinh viên, hỏi phí. Gợi ý: How much is …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask about the card and machines.",
+            "hint_vi": "Hỏi về thẻ. Gợi ý: Can I get a card …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask what the word means.",
+            "hint_vi": "Hỏi nghĩa của từ. Gợi ý: What does … mean?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask to repeat the fee.",
+            "hint_vi": "Nhờ nhắc lại. Gợi ý: Could you say … again?"
+          },
+          {
+            "line": 13,
+            "hint": "Choose the account and ask where to sign.",
+            "hint_vi": "Chọn loại và hỏi chỗ ký. Gợi ý: I'll take …"
+          },
+          {
+            "line": 15,
+            "hint": "Ask about the pick-up day.",
+            "hint_vi": "Hỏi ngày lấy thẻ. Gợi ý: Can I come on …?"
+          },
+          {
+            "line": 17,
+            "hint": "Thank the banker for the help.",
+            "hint_vi": "Cảm ơn nhân viên. Gợi ý: Thank you for …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Welcome to our bank. What can I do for you today?",
+          "vi": "Chào mừng đến ngân hàng. Hôm nay tôi giúp gì được bạn?",
+          "speaker": "Banker"
+        },
+        {
+          "text": "Hello. I'd like to open an account for my salary.",
+          "vi": "Chào bạn. Tôi muốn mở tài khoản để nhận lương.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great. We have two kinds: a normal one and a student one.",
+          "vi": "Tốt. Chúng tôi có hai loại: thường và sinh viên.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "What is the difference between the two kinds?",
+          "vi": "Hai loại khác nhau chỗ nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "The student account has no monthly fee, but you need a student card.",
+          "vi": "Tài khoản sinh viên không có phí tháng, nhưng cần thẻ sinh viên.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "I'm not a student. How much is the fee for the normal account?",
+          "vi": "Tôi không phải sinh viên. Phí tài khoản thường bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "The fee is twenty thousand dong a month, and it is free if you keep one million.",
+          "vi": "Phí là hai mươi nghìn đồng một tháng, miễn phí nếu bạn giữ một triệu.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "That is fine. Can I get a card and use it at any machine?",
+          "vi": "Vậy được. Tôi có thể nhận thẻ và dùng ở máy nào cũng được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, but other banks' machines charge a small fee for each withdrawal.",
+          "vi": "Được, nhưng máy của ngân hàng khác tính một khoản phí nhỏ mỗi lần rút.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "Sorry, what does withdrawal mean?",
+          "vi": "Xin lỗi, withdrawal nghĩa là gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "Withdrawal means taking money out of your account.",
+          "vi": "Withdrawal nghĩa là lấy tiền ra khỏi tài khoản.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "I understand. Could you say the fee for each withdrawal again, please?",
+          "vi": "Tôi hiểu. Bạn nhắc lại phí mỗi lần rút giúp tôi nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. It is three thousand dong each time at another bank.",
+          "vi": "Tất nhiên. Là ba nghìn đồng mỗi lần ở ngân hàng khác.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "Good. I'll take the normal account. Where do I sign?",
+          "vi": "Tốt. Tôi lấy tài khoản thường. Tôi ký ở đâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "Please sign here and here. Your card will be ready in five days.",
+          "vi": "Bạn ký ở đây và đây. Thẻ của bạn sẽ có sau năm ngày.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "Can I come on Saturday to pick up the card?",
+          "vi": "Thứ bảy tôi đến lấy thẻ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, we open until noon on Saturday. Please bring your passport again.",
+          "vi": "Được, thứ bảy chúng tôi mở đến trưa. Bạn mang lại hộ chiếu nhé.",
+          "speaker": "Banker"
+        },
+        {
+          "text": "Okay, I will. Thank you for explaining everything so clearly.",
+          "vi": "Được, tôi sẽ mang. Cảm ơn bạn đã giải thích mọi thứ rõ ràng.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a place to put your salary. What do you tell the banker?",
+          "options": [
+            "I'd like to open an account for my salary.",
+            "I want a salary house.",
+            "Bank is my name.",
+            "I am a card."
+          ],
+          "answer": 0,
+          "evidence": "I'd like to open an account for my salary.",
+          "explain_vi": "Nói rõ mục đích: mở tài khoản nhận lương."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is needed for the student account?",
+          "options": [
+            "A passport only",
+            "A student card",
+            "One million dong",
+            "A rental contract"
+          ],
+          "answer": 1,
+          "evidence": "you need a student card",
+          "explain_vi": "Tài khoản sinh viên cần thẻ sinh viên."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You don't know the word \"withdrawal\". What do you say?",
+          "options": [
+            "I hate this word.",
+            "Withdrawal is bad.",
+            "Sorry, what does withdrawal mean?",
+            "Say it in my room."
+          ],
+          "answer": 2,
+          "evidence": "Sorry, what does withdrawal mean?",
+          "explain_vi": "Hỏi nghĩa từ lạ rất bình thường."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is the fee at another bank's machine?",
+          "options": [
+            "Twenty thousand dong a month",
+            "It is free",
+            "One million dong",
+            "Three thousand dong each time"
+          ],
+          "answer": 3,
+          "evidence": "three thousand dong each time at another bank",
+          "explain_vi": "Phí máy ngân hàng khác: 3.000đ mỗi lần."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence asks to repeat something politely?",
+          "options": [
+            "Could you say the fee for each withdrawal again, please?",
+            "Say it again, I didn't hear.",
+            "Your voice is too small.",
+            "I don't care about fees."
+          ],
+          "answer": 0,
+          "evidence": "Could you say the fee for each withdrawal again, please?",
+          "explain_vi": "Dùng \"Could you … again, please?\""
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "At the end, how do you thank the banker?",
+          "options": [
+            "Finally you stopped talking.",
+            "Thank you for explaining everything so clearly.",
+            "Bye, bank.",
+            "I will not come again."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for explaining everything so clearly.",
+          "explain_vi": "Cảm ơn kèm lý do cụ thể."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "salary",
+          "vi": "lương"
+        },
+        {
+          "word": "student card",
+          "vi": "thẻ sinh viên"
+        },
+        {
+          "word": "monthly",
+          "vi": "hằng tháng"
+        },
+        {
+          "word": "machine",
+          "vi": "máy ATM"
+        },
+        {
+          "word": "withdrawal",
+          "vi": "rút tiền"
+        },
+        {
+          "word": "free",
+          "vi": "miễn phí"
+        },
+        {
+          "word": "card",
+          "vi": "thẻ"
+        }
+      ],
+      "est_minutes": 21,
+      "speak": {
+        "q": "Tell a friend how you open a bank account in your country.",
+        "q_vi": "Kể cho bạn nghe cách mở tài khoản ngân hàng ở nước bạn.",
+        "sample": "In my country I go to the bank with my ID card. I fill in a form and sign it. The bank gives me a card after a few days. I always ask about the monthly fee first.",
+        "sample_vi": "Ở nước tôi, tôi đến ngân hàng với căn cước. Tôi điền đơn và ký. Vài ngày sau ngân hàng đưa thẻ. Tôi luôn hỏi phí hằng tháng trước."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'd like to open a bank account.",
+      "vi": "Tôi muốn mở một tài khoản."
+    },
+    {
+      "text": "What documents do I need?",
+      "vi": "Tôi cần giấy tờ gì?"
+    },
+    {
+      "text": "Here is my passport.",
+      "vi": "Đây là hộ chiếu của tôi."
+    },
+    {
+      "text": "Is there a monthly fee?",
+      "vi": "Có phí hằng tháng không?"
+    },
+    {
+      "text": "I want to change dollars into dong.",
+      "vi": "Tôi muốn đổi đô la sang đồng."
+    },
+    {
+      "text": "What is the exchange rate today?",
+      "vi": "Hôm nay tỷ giá là bao nhiêu?"
+    },
+    {
+      "text": "Could you explain this form, please?",
+      "vi": "Bạn giải thích tờ đơn này giúp tôi nhé?"
+    },
+    {
+      "text": "Where do I sign?",
+      "vi": "Tôi ký ở đâu?"
+    },
+    {
+      "text": "Could you say that again, please?",
+      "vi": "Bạn nhắc lại giúp tôi được không?"
+    },
+    {
+      "text": "Let me check the amount first.",
+      "vi": "Để tôi kiểm tra số tiền trước."
+    },
+    {
+      "text": "Good morning. How can I help you today?",
+      "vi": "Chào buổi sáng. Hôm nay tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Good morning. I'd like to open a bank account, please.",
+      "vi": "Chào buổi sáng. Làm ơn cho tôi mở một tài khoản."
+    },
+    {
+      "text": "Of course. Do you have your passport with you?",
+      "vi": "Tất nhiên. Bạn có mang hộ chiếu không?"
+    },
+    {
+      "text": "Yes, here is my passport. What other documents do I need?",
+      "vi": "Có, đây là hộ chiếu. Tôi còn cần giấy tờ nào nữa?"
+    },
+    {
+      "text": "You also need your rental contract to show your address.",
+      "vi": "Bạn cũng cần hợp đồng thuê nhà để chứng minh địa chỉ."
+    },
+    {
+      "text": "I have it here. Is there a monthly fee for this account?",
+      "vi": "Tôi có đây. Tài khoản này có phí hằng tháng không?"
+    },
+    {
+      "text": "Yes, the fee is ten thousand dong every month.",
+      "vi": "Có, phí là mười nghìn đồng mỗi tháng."
+    },
+    {
+      "text": "I see. Could you explain this form, please?",
+      "vi": "Tôi hiểu. Bạn giải thích tờ đơn này giúp tôi nhé?"
+    },
+    {
+      "text": "Sure. Please write your name here and your phone number there.",
+      "vi": "Được. Bạn ghi tên ở đây và số điện thoại ở kia."
+    },
+    {
+      "text": "Okay. Where do I sign at the bottom?",
+      "vi": "Được. Tôi ký ở đâu phía dưới?"
+    },
+    {
+      "text": "Sign on the line next to the small cross, please.",
+      "vi": "Bạn ký trên dòng cạnh dấu nhân nhỏ nhé."
+    },
+    {
+      "text": "Done. Thank you for being so patient with me.",
+      "vi": "Xong rồi. Cảm ơn bạn đã kiên nhẫn với tôi."
+    },
+    {
+      "text": "Hello. I want to change two hundred dollars into dong.",
+      "vi": "Chào bạn. Tôi muốn đổi hai trăm đô la sang đồng."
+    },
+    {
+      "text": "Sure. Please give me your dollars and your passport.",
+      "vi": "Được. Bạn đưa tôi đô la và hộ chiếu."
+    },
+    {
+      "text": "Here you are. What is the exchange rate today?",
+      "vi": "Của bạn đây. Hôm nay tỷ giá là bao nhiêu?"
+    },
+    {
+      "text": "Today it is twenty-five thousand dong for one dollar.",
+      "vi": "Hôm nay là hai mươi lăm nghìn đồng một đô la."
+    },
+    {
+      "text": "Is there any extra fee for changing money?",
+      "vi": "Đổi tiền có tốn phí thêm không?"
+    },
+    {
+      "text": "No extra fee, but we only change new, clean dollars.",
+      "vi": "Không phí thêm, nhưng chúng tôi chỉ đổi đô la mới và sạch."
+    },
+    {
+      "text": "Oh, one note is a little old. Is that a problem?",
+      "vi": "À, một tờ hơi cũ. Vậy có sao không?"
+    },
+    {
+      "text": "That note has a small tear. I'm sorry, I can't take it.",
+      "vi": "Tờ đó bị rách nhỏ. Xin lỗi, tôi không nhận được."
+    },
+    {
+      "text": "I understand. Then please change one hundred and fifty dollars.",
+      "vi": "Tôi hiểu. Vậy bạn đổi một trăm năm mươi đô la nhé."
+    },
+    {
+      "text": "That's three million seven hundred and fifty thousand dong.",
+      "vi": "Vậy là ba triệu bảy trăm năm mươi nghìn đồng."
+    },
+    {
+      "text": "Let me check the amount first. Hmm, I only see three million.",
+      "vi": "Để tôi kiểm tra số tiền trước. Ừm, tôi chỉ thấy ba triệu."
+    },
+    {
+      "text": "Oh, let me count again. You are right, I'm sorry.",
+      "vi": "À, để tôi đếm lại. Bạn nói đúng, xin lỗi bạn."
+    },
+    {
+      "text": "No problem. Could you count it once more in front of me?",
+      "vi": "Không sao. Bạn đếm lại trước mặt tôi một lần nữa được không?"
+    },
+    {
+      "text": "Of course. One, two, three million, and seven hundred and fifty thousand.",
+      "vi": "Tất nhiên. Một, hai, ba triệu, và bảy trăm năm mươi nghìn."
+    },
+    {
+      "text": "Now it is correct. Can I have a receipt, please?",
+      "vi": "Giờ đúng rồi. Cho tôi xin biên lai nhé?"
+    },
+    {
+      "text": "Here is your receipt. Please keep it for your records.",
+      "vi": "Biên lai của bạn đây. Bạn nhớ giữ lại nhé."
+    },
+    {
+      "text": "Thank you. Have a nice day!",
+      "vi": "Cảm ơn bạn. Chúc bạn một ngày tốt lành!"
+    },
+    {
+      "text": "You too. Please come again!",
+      "vi": "Bạn cũng vậy. Hẹn bạn lần sau!"
+    },
+    {
+      "text": "Welcome to our bank. What can I do for you today?",
+      "vi": "Chào mừng đến ngân hàng. Hôm nay tôi giúp gì được bạn?"
+    },
+    {
+      "text": "Hello. I'd like to open an account for my salary.",
+      "vi": "Chào bạn. Tôi muốn mở tài khoản để nhận lương."
+    },
+    {
+      "text": "Great. We have two kinds: a normal one and a student one.",
+      "vi": "Tốt. Chúng tôi có hai loại: thường và sinh viên."
+    },
+    {
+      "text": "What is the difference between the two kinds?",
+      "vi": "Hai loại khác nhau chỗ nào?"
+    },
+    {
+      "text": "The student account has no monthly fee, but you need a student card.",
+      "vi": "Tài khoản sinh viên không có phí tháng, nhưng cần thẻ sinh viên."
+    },
+    {
+      "text": "I'm not a student. How much is the fee for the normal account?",
+      "vi": "Tôi không phải sinh viên. Phí tài khoản thường bao nhiêu?"
+    },
+    {
+      "text": "The fee is twenty thousand dong a month, and it is free if you keep one million.",
+      "vi": "Phí là hai mươi nghìn đồng một tháng, miễn phí nếu bạn giữ một triệu."
+    },
+    {
+      "text": "That is fine. Can I get a card and use it at any machine?",
+      "vi": "Vậy được. Tôi có thể nhận thẻ và dùng ở máy nào cũng được không?"
+    },
+    {
+      "text": "Yes, but other banks' machines charge a small fee for each withdrawal.",
+      "vi": "Được, nhưng máy của ngân hàng khác tính một khoản phí nhỏ mỗi lần rút."
+    },
+    {
+      "text": "Sorry, what does withdrawal mean?",
+      "vi": "Xin lỗi, withdrawal nghĩa là gì?"
+    },
+    {
+      "text": "Withdrawal means taking money out of your account.",
+      "vi": "Withdrawal nghĩa là lấy tiền ra khỏi tài khoản."
+    },
+    {
+      "text": "I understand. Could you say the fee for each withdrawal again, please?",
+      "vi": "Tôi hiểu. Bạn nhắc lại phí mỗi lần rút giúp tôi nhé?"
+    },
+    {
+      "text": "Of course. It is three thousand dong each time at another bank.",
+      "vi": "Tất nhiên. Là ba nghìn đồng mỗi lần ở ngân hàng khác."
+    },
+    {
+      "text": "Good. I'll take the normal account. Where do I sign?",
+      "vi": "Tốt. Tôi lấy tài khoản thường. Tôi ký ở đâu?"
+    },
+    {
+      "text": "Please sign here and here. Your card will be ready in five days.",
+      "vi": "Bạn ký ở đây và đây. Thẻ của bạn sẽ có sau năm ngày."
+    },
+    {
+      "text": "Can I come on Saturday to pick up the card?",
+      "vi": "Thứ bảy tôi đến lấy thẻ được không?"
+    },
+    {
+      "text": "Yes, we open until noon on Saturday. Please bring your passport again.",
+      "vi": "Được, thứ bảy chúng tôi mở đến trưa. Bạn mang lại hộ chiếu nhé."
+    },
+    {
+      "text": "Okay, I will. Thank you for explaining everything so clearly.",
+      "vi": "Được, tôi sẽ mang. Cảm ơn bạn đã giải thích mọi thứ rõ ràng."
+    }
+  ]
+}
