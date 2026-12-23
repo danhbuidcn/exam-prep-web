@@ -20,10 +20,18 @@ Lịch: dev → tech-lead → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Pop up Thêm key / Đổi model (giữa màn, đóng ×/Esc/nền), bỏ form trong trang
-- [ ] Ô model `<select>` + "Nhập tay…", trường hợp model cũ; bỏ nút hiện key, ô key luôn che
-- [ ] Đủ 5 key + lỗi trong pop up; i18n vi/en
-- [ ] Sửa/thêm test (`ai-keys-manager.test.tsx`): mở/đóng pop up, chọn/nhập tay, model cũ, đủ 5 key, không có nút hiện key; tsc + vitest + lint xanh
+- [x] Pop up Thêm key / Đổi model (giữa màn, đóng ×/Esc/nền), bỏ form trong trang
+- [x] Ô model `<select>` + "Nhập tay…", trường hợp model cũ; bỏ nút hiện key, ô key luôn che
+- [x] Đủ 5 key + lỗi trong pop up; i18n vi/en
+- [x] Sửa/thêm test (`ai-keys-manager.test.tsx`): mở/đóng pop up, chọn/nhập tay, model cũ, đủ 5 key, không có nút hiện key; tsc + vitest + lint xanh
+
+### Kết quả
+- Mới: `ui/key-dialog.tsx` (pop up dùng `Dialog` chung của `shared/ui`, giữa màn, cao ≤ 85%, thân cuộn, Lưu/Huỷ dính đáy; đóng ×/Esc/nền; đóng thì gỡ component nên form sạch). Thêm `changeModelAction` (PATCH có sẵn, API không đổi). `ai-keys-manager.tsx`: bỏ form trong trang, thêm nút "Thêm key" (mờ + "Tối đa 5 key" khi đủ) và nút bút chì "Đổi model". Ô model = `<select>` + "Nhập tay…"; model cũ ngoài danh sách chọn sẵn "Nhập tay…" + ghi chú; nhà "Khác" chỉ ô gõ. Ô key luôn `type=password`; code cũ vốn không có nút hiện key. i18n vi/en thêm 8 chuỗi.
+- Kiểm: vitest ai-keys 11/11 xanh (6 test mới: mở/đóng, nhập tay, model cũ, đủ 5 key, không nút hiện key), `tsc --noEmit` và eslint sạch. Đã chạy `npm ci` ở worktree (node_modules không vào git).
+- Quyết định tự chọn: đổi model dùng cùng pop up (mode "model", không có ô key). Không chạy UI trình duyệt (để QA).
+- Git: commit trên nhánh `wip/ai-keys-popup-code`, không push (quy tắc "không push" của runner mâu thuẫn dòng "push main"; để runner hoàn tất).
+- Kinh nghiệm: không có gì mới. Đã dọn: không có tiến trình nền.
+
 
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead

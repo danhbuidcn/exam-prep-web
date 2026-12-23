@@ -106,13 +106,13 @@ export function KeyDialog({
               </label>
             )}
             {typed && (
-              <label className="flex flex-col gap-1 text-sm font-medium">
-                {tr("aiKeys.modelName")}
-                <Input className={field} value={draft.model} onChange={(e) => setDraft({ ...draft, model: e.target.value })} />
-                {!add && manual && draft.model === (target as { model: string }).model && (
-                  <span className="text-xs font-normal text-muted-foreground">{tr("aiKeys.manualNote")}</span>
-                )}
-              </label>
+              <div className="flex flex-col gap-1">
+                <label className="flex flex-col gap-1 text-sm font-medium">
+                  {tr("aiKeys.modelName")}
+                  <Input className={field} value={draft.model} onChange={(e) => setDraft({ ...draft, model: e.target.value })} />
+                </label>
+                {!add && manual && draft.model === target.model && <span className="text-xs text-muted-foreground">{tr("aiKeys.manualNote")}</span>}
+              </div>
             )}
             {add && (
               <label className="flex flex-col gap-1 text-sm font-medium">
