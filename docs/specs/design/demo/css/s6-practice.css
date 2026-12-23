@@ -209,16 +209,24 @@ textarea.inp.s6-ta { flex:1; height:48px; min-height:48px; max-height:140px; res
 .s6-send.stop { background:var(--destructive); color:var(--card); }
 .s6-cap { text-align:center; }
 .s6-down { position:absolute; left:50%; top:-44px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border-radius:999px; background:var(--foreground); color:var(--background); font-weight:500; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-.s6-panel { position:absolute; top:0; right:0; bottom:0; width:420px; max-width:100%; z-index:32; display:flex; flex-direction:column; background:var(--card); border-left:1px solid var(--border); box-shadow:-8px 0 32px rgba(0,0,0,.14); }
+/* 2026-12-23 (owner): the tutor is a floating round button + a card at the bottom right (400x600), or full screen. It never pushes the page. */
+.s6-panel { position:absolute; right:20px; bottom:20px; width:400px; height:min(600px, calc(100% - 40px)); max-width:calc(100% - 16px); z-index:32; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-card); overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.22); }
+.s6-panel .s6-msgs { flex:1; min-height:0; overflow-y:auto; }
 .s6-panel .s6-comp { border-radius:0; }
-/* 2026-12-08: from 1024px the panel sits beside the page instead of covering it */
-@container app (min-width:1024px) { .shell:has(~ .s6-panel) .col { margin-right:420px; } }
-@container app (max-width:767px) { .s6-panel { width:100%; border-left:0; } .s6-chat { min-height:0; } .s6-msgs { padding:16px 12px; } }
-.s6-fab { position:absolute; right:20px; bottom:20px; z-index:25; width:56px; height:56px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--primary); color:var(--primary-fg); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.s6-panel.full { inset:0; width:auto; height:auto; max-width:none; border:0; border-radius:0; }
+.s6-panel.full .s6-msgs { padding-inline:max(16px, calc((100% - 760px) / 2)); }
+.s6-panel.full .s6-comp { padding-inline:max(16px, calc((100% - 760px) / 2)); }
+/* < 1024: the tab bar (64px) is below, so the card and the button sit above it */
+@container app (max-width:1023px) { .frame:has(.tabbar) .s6-panel:not(.full) { bottom:72px; height:min(600px, calc(100% - 88px)); } .frame:has(.tabbar) .s6-fab { bottom:80px; } }
+@container app (max-width:767px) { .s6-panel:not(.full) { left:8px; right:8px; width:auto; height:70%; } .s6-chat { min-height:0; } .s6-msgs { padding:16px 12px; } .s6-fab { right:16px; } }
+.s6-fab { position:absolute; right:20px; bottom:20px; z-index:25; width:56px; height:56px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#7c3aed,#c026d3 55%,#6366f1); box-shadow:0 8px 24px rgba(76,29,149,.35); }
+.s6-fab-in { position:relative; width:50px; height:50px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--card); color:#7c3aed; }
+.s6-fab-sp { position:absolute; top:5px; right:5px; display:inline-flex; color:#c026d3; }
+.frame.dark .s6-fab-in { color:#c4b5fd; }
 .s6-fab:hover { filter:brightness(1.08); }
-@container app (max-width:1023px) { .s6-fab { display:none; } }   /* Q35b: < 1024 nút Gia sư AI nằm ở thanh trên, không đè nội dung */
-@container app (max-width:767px) { .s6-fab { right:16px; width:56px; height:56px; } }
-.frame:has(.exf) .s6-fab, .frame:has(.s6-panel) .s6-fab { display:none; }
+.s6-panel .s6-chn small { white-space:nowrap; }
+.s6-nokey { flex:1; display:flex; align-items:center; justify-content:center; padding:16px; }
+.frame:has(.exf) .s6-fab, .frame:has(.ex-top.exam) .s6-fab, .frame:has(.s6-panel) .s6-fab { display:none; }
 .frame:has(.ex-top.exam) .s6-panel { display:none; }
 @media (prefers-reduced-motion:reduce) { .s6-caret { animation:none; } }
 
