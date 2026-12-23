@@ -25,6 +25,13 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     [
+      'expo-speech-recognition',
+      {
+        microphonePermission: 'Exam Prep uses the microphone for speaking practice.',
+        speechRecognitionPermission: 'Exam Prep uses speech recognition to check your shadowing.',
+      },
+    ],
+    [
       'expo-splash-screen',
       {
         image: './assets/splash-icon.png',

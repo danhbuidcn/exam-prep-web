@@ -6,6 +6,7 @@ import { WebView, type WebViewNavigation } from "react-native-webview";
 
 import { Button, Screen, useShellColors } from "@/features/shell/ui";
 import { CHROME_USER_AGENT, LOAD_RETRY_DELAY_MS, shouldRetryLoad, staysInApp } from "@/features/web/navigation";
+import { useDeviceSpeech } from "@/features/web/useDeviceSpeech";
 import { config } from "@/lib/config";
 
 export function WebShell() {
@@ -14,6 +15,7 @@ export function WebShell() {
   const colors = useShellColors();
   const webView = useRef<ComponentRef<typeof WebView>>(null);
   const canGoBack = useRef(false);
+  const speech = useDeviceSpeech(webView);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
@@ -32,7 +34,8 @@ export function WebShell() {
 
   const onNavigationStateChange = useCallback((state: WebViewNavigation) => {
     canGoBack.current = state.canGoBack;
-  }, []);
+    if (state.loading) speech.abort();
+  }, [speech]);
 
   useEffect(() => () => clearTimeout(retryTimer.current), []);
 
@@ -83,6 +86,8 @@ export function WebShell() {
         source={{ uri: config.apiUrl }}
         style={styles.web}
         userAgent={CHROME_USER_AGENT}
+        injectedJavaScriptBeforeContentLoaded={speech.flagScript}
+        onMessage={speech.onMessage}
         sharedCookiesEnabled
         thirdPartyCookiesEnabled
         domStorageEnabled

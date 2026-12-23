@@ -1,3 +1,5 @@
+import { describe, expect, it } from "@jest/globals";
+
 import { APP_FLAG_SCRIPT, parseSpeechCommand, reasonOf, speechEventScript } from "@/features/web/speech-bridge";
 
 const APP = "https://exam.example.com";
