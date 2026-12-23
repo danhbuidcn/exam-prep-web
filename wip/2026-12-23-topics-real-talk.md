@@ -21,15 +21,25 @@ Lịch: ba → designer
 
 ## Mục: Nội dung mẫu
 Vai: ba
-### Handoff
-- 2026-12-23: Bước 3 làm xong phần dữ liệu (chưa tick vì còn thiếu bảng C / v4 trong `### Kết quả`). 3 file mẫu đã có ở `content/seed/daily-topics-v4-samples/` (`asking-how-someone-is`, `at-the-market`, `at-the-doctor`), mỗi file 3 bài, đạt kiểm: 160–182 từ/bài, 19–25 câu, 6 câu trắc nghiệm, 6–8 từ vựng, ≥ 20 phút; 494–533 từ, 18 câu hỏi mỗi chủ đề.
-- Cấu trúc JSON v4 (cho spec): chủ đề thêm `group`, `goals[]`; bài thêm `kind` = `phrases`|`dialogue`|`roleplay`; bài 1 có `phrases[]` {text, vi, use_vi, register: polite|casual|neutral}; bài 3 có `roleplay` {partner, you, hints[{line (chỉ số câu của vai bạn), hint, hint_vi}]} và `speak`; `questions[]` có `skill` ∈ say|understand|polite, `evidence` = đoạn câu tiếng Anh trong bài; `sentences` cấp chủ đề = phrases rồi sentences của từng bài. Giới hạn kiểm: 160–250 từ/bài (phrases + hội thoại), 15–25 câu, mỗi câu ≤ 20 từ.
-- Bước tiếp: (1) viết `docs/specs/daily-topics-list.md` (54 chủ đề, 9 nhóm: Chào hỏi 6, Sức khoẻ 6, Mua sắm 7, Ăn uống 6, Đi lại 7, Công việc 5, Nhà ở & dịch vụ 7, Xã giao 6, Giải trí & bạn bè 4; giữ/thay so với 54 cũ trong `content/seed/daily-topics/`); (2) viết lại `docs/specs/daily-topics-v2.md` theo v4 (có thể đổi tên nội dung, đừng đổi tên file); (3) `### Kết quả` với bảng C / v4 (số từ, câu hỏi từ 3 file JSON), Quyết định tự chọn, Kinh nghiệm; (4) `<AI_coordinator>/bin/codemap-check exam-prep-web` nếu có codemap; tick 3 ô.
-- Generator (/tmp) đã mất: không cần, JSON là nguồn. Sửa nội dung thì sửa tay JSON, rồi cập nhật `sentences` cấp chủ đề và `est_minutes` (công thức cũ: ceil(2×từ/110 + 0.5×số_câu + số_câu_hỏi + 0.2×từ_vựng)).
+- [x] Danh sách 54 chủ đề tình huống theo nhóm (tên en + vi + mục tiêu "nói được" 1 dòng), ghi rõ chủ đề cũ nào giữ / thay; lưu `docs/specs/daily-topics-list.md`
+- [x] Sửa spec: mục tiêu, mẫu câu (`phrases[]`: câu, nghĩa, khi dùng, lịch sự/thân mật), nhập vai (`roleplay`: vai A/B, gợi ý), trắc nghiệm tình huống
+- [x] Viết 3 chủ đề mẫu: Hỏi thăm sức khoẻ, Đi chợ (hỏi giá, mặc cả), Đi khám bệnh; đếm bằng script, bảng C / v4 vào `### Kết quả`
 
-- [ ] Danh sách 54 chủ đề tình huống theo nhóm (tên en + vi + mục tiêu "nói được" 1 dòng), ghi rõ chủ đề cũ nào giữ / thay; lưu `docs/specs/daily-topics-list.md`
-- [ ] Sửa spec: mục tiêu, mẫu câu (`phrases[]`: câu, nghĩa, khi dùng, lịch sự/thân mật), nhập vai (`roleplay`: vai A/B, gợi ý), trắc nghiệm tình huống
-- [ ] Viết 3 chủ đề mẫu: Hỏi thăm sức khoẻ, Đi chợ (hỏi giá, mặc cả), Đi khám bệnh; đếm bằng script, bảng C / v4 vào `### Kết quả`
+### Kết quả
+- Danh sách: [daily-topics-list.md](../docs/specs/daily-topics-list.md), 54 chủ đề, 9 nhóm; giữ 21, đổi 17, mới 16; bỏ hẳn 14 chủ đề cũ mô tả (my-pet, four-seasons, going-to-bed…).
+- Spec: [daily-topics-v2.md](../docs/specs/daily-topics-v2.md) viết lại thành v4 (`goals`, `phrases`, `roleplay`, `skill` say/understand/polite, giới hạn mới).
+- Mẫu: `content/seed/daily-topics-v4-samples/` (3 chủ đề × 3 bài). Bảng C / v4 (đếm bằng script, từ = `sentences` + `phrases`):
+
+| Chủ đề | C (v3 mẫu) | v4 từ mỗi bài | v4 tổng | Câu hỏi |
+| --- | --- | --- | --- | --- |
+| Hỏi thăm sức khoẻ | đoạn văn kể chuyện, 553–573 từ, hỏi chi tiết đọc hiểu | 172 · 179 · 182 | 533 | 18 (say/understand/polite) |
+| Đi chợ | idem | 164 · 165 · 165 | 494 | 18 |
+| Đi khám bệnh | idem | 167 · 180 · 166 | 513 | 18 |
+
+  Mỗi bài: 15–21 câu, 6 câu hỏi đủ 3 skill, est_minutes 20–23. Khác C: tổng từ thấp hơn chút vì mỗi lượt hội thoại ngắn, nhưng 100% là câu dùng được ngoài đời.
+- Quyết định tự chọn: giữ tên file spec `daily-topics-v2.md`; 9 nhóm theo handoff; slug mới tiếng Anh kebab-case; giữ phương án C (3 bài); mở hết bài, không khoá.
+- `codemap-check exam-prep-web`: ok (75 files).
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Mockup
 Vai: designer
