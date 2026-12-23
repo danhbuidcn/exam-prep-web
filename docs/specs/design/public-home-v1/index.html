@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Prep — luyện thi IELTS và TOEIC</title>
+<!-- Mockup of the public home page (/ for signed-out visitors). Tokens copied from apps/web/app/globals.css. Add ?theme=dark for dark mode. -->
+<style>
+:root{--bg:#FAF8F5;--fg:#2F2D33;--card:#fff;--muted:#6B6672;--border:#EFEAE3;--primary:#5BBE98;--pfg:#2F2D33;--ptext:#2B7A5C;--exam:#3B1D6E;--l:#0369A1;--r:#6D28D9;--w:#B45309;--s:#BE123C;--shadow:0 4px 12px rgb(47 45 51/.06)}
+.dark{--bg:#1B1A1E;--fg:#F2EFEA;--card:#25232A;--muted:#A9A3B0;--border:#37343D;--pfg:#1B1A1E;--ptext:#7FD1B0;--l:#7DD3FC;--r:#C4B5FD;--w:#FCD34D;--s:#FDA4AF;--shadow:0 4px 12px rgb(0 0 0/.3)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Be Vietnam Pro","Be Vietnam",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+header,main,footer{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:999px;background:var(--primary);color:var(--pfg);font-weight:600;font-size:16px;text-decoration:none}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+main{flex:1;padding-top:32px;padding-bottom:40px}
+h1{font-size:30px;line-height:1.25;font-weight:800;max-width:18ch}
+.lead{margin-top:16px;color:var(--muted);font-size:17px;max-width:56ch}
+.cta{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cta small{color:var(--muted);font-size:14px}
+.skills{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.skill{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.skill b{display:block;font-size:16px}.skill span{font-size:14px;color:var(--muted)}
+.skill i{display:block;width:28px;height:4px;border-radius:2px;margin-bottom:10px}
+.google{margin-top:32px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.google h2{font-size:18px;margin-bottom:6px}.google p{color:var(--muted);font-size:15px}
+footer{padding-top:20px;padding-bottom:28px;border-top:1px solid var(--border);display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+footer a{color:var(--ptext);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+footer span{margin-left:auto;color:var(--muted);display:inline-flex;align-items:center}
+@media(min-width:768px){h1{font-size:44px;max-width:20ch}main{padding-top:72px}.skills{grid-template-columns:repeat(4,1fr);margin-top:48px}.google{margin-top:40px;display:flex;gap:24px;align-items:center}.lead{font-size:19px}}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).get('theme')==='dark')document.body.classList.add('dark'),document.documentElement.classList.add('dark')</script>
+<header>
+  <div class="brand"><img src="logo-120.png" alt="">Exam Prep</div>
+  <a class="btn sm" href="#">Đăng nhập</a>
+</header>
+<main>
+  <h1>Exam Prep — luyện thi IELTS và TOEIC</h1>
+  <p class="lead">Exam Prep giúp bạn luyện thi IELTS và TOEIC: làm đề thử theo thời gian thật, luyện nghe – nói – đọc – viết, chấm điểm và nhận xét bằng AI, theo dõi tiến bộ mỗi ngày. Dùng được trên điện thoại và máy tính.</p>
+  <div class="cta"><a class="btn" href="#">Đăng nhập</a><small>Chưa có tài khoản? Đăng ký miễn phí</small></div>
+  <div class="skills">
+    <div class="skill"><i style="background:var(--l)"></i><b>Nghe</b><span>Đề thử theo thời gian thật</span></div>
+    <div class="skill"><i style="background:var(--s)"></i><b>Nói</b><span>Luyện nói, AI nhận xét</span></div>
+    <div class="skill"><i style="background:var(--r)"></i><b>Đọc</b><span>Bài đọc, chấm ngay</span></div>
+    <div class="skill"><i style="background:var(--w)"></i><b>Viết</b><span>AI chấm điểm và gợi ý sửa</span></div>
+  </div>
+  <section class="google">
+    <h2>Đăng nhập bằng Google</h2>
+    <p>Bạn có thể dùng tài khoản Google để vào nhanh. Exam Prep chỉ nhận email, tên và ảnh đại diện của bạn, dùng để tạo và nhận ra tài khoản. Chúng tôi không bán hay chia sẻ dữ liệu này.</p>
+  </section>
+</main>
+<footer>
+  <a href="#">Chính sách quyền riêng tư</a><a href="#">Điều khoản sử dụng</a><span>© Exam Prep</span>
+</footer>
+</body>
+</html>
