@@ -58,7 +58,17 @@ Vai: dev
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc cứng: Điều tra + sửa Google, Cài đặt hiện phiên bản
-- [ ] Rà diff phần đăng nhập: token không lộ, tạo người dùng mới không mở lỗ hổng (chỉ Google đã xác minh email), web trình duyệt không vỡ; ghi lỗi + đã sửa vào `### Kết quả`
+- [x] Rà diff phần đăng nhập: token không lộ, tạo người dùng mới không mở lỗ hổng (chỉ Google đã xác minh email), web trình duyệt không vỡ; ghi lỗi + đã sửa vào `### Kết quả` — đạt, 0 lỗi phải sửa (xem `### Kết quả` dưới)
+
+### Kết quả
+- **Kết luận: ĐẠT.** Phải sửa: 0 · Nên sửa: 0 · Tuỳ: 2. Đã đọc hết diff `0f537d58` (web), `ec6834b3` (phiên bản), `7f5240b9`/`93a804d0` (release.sh). Chạy `vitest middleware.test.ts + route.test.ts`: 7/7 xanh.
+- **Token không lộ:** `route.ts` chỉ đọc `idToken` từ body POST, không log, không trả lại; lỗi trả `{ok:false}` 401 không kèm chi tiết. App tiêm token bằng `JSON.stringify` (không bị chèn chuỗi, có test).
+- **Mở `/auth/native-google` cho người chưa đăng nhập an toàn:** route chỉ làm được gì khi `signInWithIdToken` thành công, nghĩa là Supabase tự kiểm chữ ký, audience (danh sách client id), hạn của token Google. Không có đường nào bỏ qua kiểm tra. Header `x-exam-app: 1` bắt buộc → trình duyệt khác nguồn phải qua CORS preflight (không có CORS) → không giả mạo từ trang lạ được; header này không phải bảo mật chính, chỉ chặn nhầm.
+- **Người dùng mới:** Supabase tạo tài khoản chỉ từ token Google đã ký (email do Google xác nhận); `disable_signup=false` đã kiểm ở mục trước. Không có mật khẩu/đường tạo tài khoản mới nào mở thêm. `PUBLIC_PATHS` chỉ thêm đúng 1 đường dẫn; khớp `=== p` hoặc `p/…`, không lọt `/auth/native-googleX`.
+- **Web trình duyệt không vỡ:** `/auth/callback`, trang riêng tư → `/login?next=` vẫn đúng (test middleware 3 ca). Phần phiên bản: `AppVersion` đọc `__EXAM_APP__` trong `useEffect` (không lỗi hydrate, SSR hiện số bản web); `appFlagScript` dùng `JSON.stringify` nên version không phá được script.
+- **Tuỳ 1:** nếu Google/Supabase sau này gửi `nonce` trong token, route phải truyền `nonce` — hiện RN google-signin không đặt nonce, bằng chứng: luồng không lỗi nonce ở mục trước (chưa chạy thật, xem QA). **Tuỳ 2:** ghi chú `/authorize` 400 "code challenge" (luồng Chrome dự phòng) chưa điều tra; ngoài phạm vi.
+- **Rủi ro còn lại:** bảng chọn Google thật chưa chạy trên máy (máy ảo không có tài khoản Google) → mục QA/owner thử sau deploy web.
+- Quyết định tự chọn: không sửa code (reviewer/tech-lead không có lỗi phải sửa). Kinh nghiệm: không có gì mới. Đã dọn: không để tiến trình chạy nền.
 
 ## Mục: Kiểm thử trên máy ảo
 Vai: qa
