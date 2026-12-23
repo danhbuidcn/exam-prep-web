@@ -96,23 +96,23 @@ Note
 - Tested by opening the HTML in headless Chrome at 390 and 1440 px, light and dark; checked the screenshots by eye for overflow and footer links.
 - Dev must keep the redirect to the app for signed-in users and add the Google Sign-In section to `/privacy`.
 
-## Sau khi owner duyệt mockup
-PM đổi 3 tiêu đề dưới thành `## Mục:` khi có `ok` (để runner không tự chạy trước).
+Owner (2026-12-23): "ok, làm theo mẫu trang chủ" → mockup [public-home-v1](../docs/specs/design/public-home-v1/index.html) đã duyệt.
 
-### Mục: Làm
+## Mục: Làm
 Vai: dev
 Phụ thuộc cứng: Mockup
-- [ ] Trang chủ công khai theo mockup; thẻ meta `google-site-verification` đọc từ env `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (không có env → không in thẻ); sửa chính sách nếu Chuẩn bị yêu cầu
+- [ ] Trang chủ công khai đúng mockup (chỉ cho người chưa đăng nhập trên web; đã đăng nhập → vào app như cũ; trong APK người chưa đăng nhập vẫn tới thẳng `/login`); thêm mục "Đăng nhập bằng Google" vào `/privacy` vi + en theo bảng ở Chuẩn bị; logo `logo-120.png`; thẻ meta `google-site-verification` đọc từ env `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (không có env → không in thẻ); sửa chính sách nếu Chuẩn bị yêu cầu
 - [ ] Test + tsc + lint xanh; thêm tên env vào `.env.example`
 
-### Mục: Google Cloud
+## Mục: Google Cloud
 Vai: devops
 Phụ thuộc cứng: Làm, 2026-12-23-release-v0.7.0.md
+- Chrome của owner đang mở (profile khoá) → KHÔNG đóng hộ; dừng, ghi "cần owner đóng Chrome" vào `### Kết quả`, báo PM.
 - [ ] Search Console: thêm thuộc tính URL-prefix PROD, lấy mã meta, đặt `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` trên Vercel (Production), deploy lại, bấm Xác minh
 - [ ] Google Cloud › OAuth consent screen › Branding: tên "Exam Prep", logo 120×120, trang chủ, chính sách, điều khoản, authorized domain; email hỗ trợ giữ như cũ; gửi xác minh thương hiệu
 - [ ] Ghi vào `### Kết quả`: project Google Cloud nào, trạng thái duyệt, ngày gửi, ảnh màn đã điền (che email)
 
-### Mục: Kiểm thử
+## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Google Cloud
 - [ ] PROD: `/` xem được khi chưa đăng nhập; đã đăng nhập vẫn vào app; `/privacy`, `/terms` 200; thẻ meta có trên `/`
