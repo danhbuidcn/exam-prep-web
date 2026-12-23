@@ -1,0 +1,992 @@
+{
+  "title": "Watching a movie",
+  "title_vi": "Rủ đi xem phim, nói cảm nghĩ",
+  "group": "Giải trí & bạn bè",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Rủ bạn đi xem phim",
+    "Mua vé, hỏi suất chiếu",
+    "Nói phim hay hoặc dở",
+    "Hỏi cảm nghĩ của bạn"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for the cinema",
+      "title_vi": "Mẫu câu rủ đi xem phim, mua vé",
+      "kind": "phrases",
+      "speakers": [
+        "Eva",
+        "Max"
+      ],
+      "phrases": [
+        {
+          "text": "Do you want to see a movie tonight?",
+          "vi": "Tối nay bạn muốn xem phim không?",
+          "use_vi": "Rủ đi xem phim.",
+          "register": "neutral"
+        },
+        {
+          "text": "What time does the next show start?",
+          "vi": "Suất tiếp theo mấy giờ bắt đầu?",
+          "use_vi": "Hỏi suất chiếu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Two tickets for the seven o'clock show, please.",
+          "vi": "Cho hai vé suất bảy giờ.",
+          "use_vi": "Mua vé.",
+          "register": "polite"
+        },
+        {
+          "text": "Are there any seats in the middle?",
+          "vi": "Còn ghế ở giữa không?",
+          "use_vi": "Hỏi chỗ ngồi.",
+          "register": "polite"
+        },
+        {
+          "text": "How much are the tickets?",
+          "vi": "Vé giá bao nhiêu?",
+          "use_vi": "Hỏi giá vé.",
+          "register": "neutral"
+        },
+        {
+          "text": "Would you like some popcorn?",
+          "vi": "Bạn ăn bắp rang không?",
+          "use_vi": "Hỏi mua đồ ăn.",
+          "register": "casual"
+        },
+        {
+          "text": "What did you think of the movie?",
+          "vi": "Bạn thấy phim thế nào?",
+          "use_vi": "Hỏi cảm nghĩ.",
+          "register": "neutral"
+        },
+        {
+          "text": "I really enjoyed it. The story was great.",
+          "vi": "Mình rất thích. Câu chuyện rất hay.",
+          "use_vi": "Nói phim hay.",
+          "register": "neutral"
+        },
+        {
+          "text": "To be honest, I found it a little boring.",
+          "vi": "Thật lòng, mình thấy hơi chán.",
+          "use_vi": "Nói phim dở nhẹ nhàng.",
+          "register": "polite"
+        },
+        {
+          "text": "Let's go for a drink after the movie.",
+          "vi": "Xem phim xong mình đi uống nước nhé.",
+          "use_vi": "Rủ đi tiếp.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Max! Do you want to see a movie tonight?",
+          "vi": "Chào Max! Tối nay bạn muốn xem phim không?",
+          "speaker": "Eva"
+        },
+        {
+          "text": "Sure! What do you want to watch? I heard the new comedy is funny.",
+          "vi": "Được! Bạn muốn xem phim gì? Mình nghe phim hài mới rất vui.",
+          "speaker": "Max"
+        },
+        {
+          "text": "Okay. Let's go to the cinema near the station. I'll check the times.",
+          "vi": "Được. Mình đến rạp gần ga. Mình xem giờ chiếu.",
+          "speaker": "Eva"
+        },
+        {
+          "text": "Okay. What time does the next show of the comedy start?",
+          "vi": "Được. Suất tiếp theo của phim hài mấy giờ bắt đầu?",
+          "speaker": "Max"
+        },
+        {
+          "text": "At seven fifteen. The board says there are still seats in the middle.",
+          "vi": "Lúc bảy giờ mười lăm. Bảng ghi vẫn còn ghế ở giữa.",
+          "speaker": "Eva"
+        },
+        {
+          "text": "Two tickets for the seven fifteen show, please. How much are they?",
+          "vi": "Cho hai vé suất bảy giờ mười lăm. Vé giá bao nhiêu?",
+          "speaker": "Max"
+        },
+        {
+          "text": "The board says eight dollars each, so sixteen dollars in total.",
+          "vi": "Bảng ghi tám đô mỗi vé, tổng cộng mười sáu đô.",
+          "speaker": "Eva"
+        },
+        {
+          "text": "I will pay at the counter. Would you like some popcorn, Eva?",
+          "vi": "Mình trả tiền ở quầy. Eva ăn bắp rang không?",
+          "speaker": "Max"
+        },
+        {
+          "text": "Yes, a small one, please. I'll buy the drinks.",
+          "vi": "Có, một phần nhỏ nhé. Mình sẽ mua nước.",
+          "speaker": "Eva"
+        },
+        {
+          "text": "The movie was great! What did you think of it?",
+          "vi": "Phim hay thật! Bạn thấy phim thế nào?",
+          "speaker": "Max"
+        },
+        {
+          "text": "I really enjoyed it. The actors were very funny.",
+          "vi": "Mình rất thích. Các diễn viên rất vui.",
+          "speaker": "Eva"
+        },
+        {
+          "text": "Me too. Let's go for a drink after the movie.",
+          "vi": "Mình cũng vậy. Xem phim xong mình đi uống nước nhé.",
+          "speaker": "Max"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to invite a friend to the cinema. What do you say?",
+          "options": [
+            "Do you want to see a movie tonight?",
+            "Movie is you tonight?",
+            "See me a movie?",
+            "Tonight is a cinema."
+          ],
+          "answer": 0,
+          "evidence": "Do you want to see a movie tonight?",
+          "explain_vi": "Rủ đi xem phim."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to buy tickets. What do you say?",
+          "options": [
+            "Ticket is two show.",
+            "Two tickets for the seven fifteen show, please.",
+            "I want a seat of two.",
+            "Show me seven, please."
+          ],
+          "answer": 1,
+          "evidence": "Two tickets for the seven fifteen show, please.",
+          "explain_vi": "Mua vé."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time does the show start?",
+          "options": [
+            "Seven",
+            "Eight",
+            "Seven fifteen",
+            "Six thirty"
+          ],
+          "answer": 2,
+          "evidence": "At seven fifteen.",
+          "explain_vi": "Nghe giờ: seven fifteen."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is one ticket?",
+          "options": [
+            "Sixteen dollars",
+            "Six dollars",
+            "Ten dollars",
+            "Eight dollars"
+          ],
+          "answer": 3,
+          "evidence": "eight dollars each",
+          "explain_vi": "Nghe: eight each."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What kind of movie is it?",
+          "options": [
+            "A comedy",
+            "A horror film",
+            "A cartoon",
+            "A love story"
+          ],
+          "answer": 0,
+          "evidence": "the new comedy",
+          "explain_vi": "Nghe: comedy."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence says you liked the movie?",
+          "options": [
+            "It is a waste of time.",
+            "I really enjoyed it.",
+            "I fell asleep.",
+            "Never again."
+          ],
+          "answer": 1,
+          "evidence": "I really enjoyed it.",
+          "explain_vi": "Nói thích phim."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "movie",
+          "vi": "phim"
+        },
+        {
+          "word": "comedy",
+          "vi": "phim hài"
+        },
+        {
+          "word": "ticket",
+          "vi": "vé"
+        },
+        {
+          "word": "seat",
+          "vi": "ghế"
+        },
+        {
+          "word": "popcorn",
+          "vi": "bắp rang"
+        },
+        {
+          "word": "actors",
+          "vi": "diễn viên"
+        },
+        {
+          "word": "show",
+          "vi": "suất chiếu"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "A sold-out show",
+      "title_vi": "Hết vé và ý kiến khác nhau",
+      "kind": "dialogue",
+      "speakers": [
+        "Lily",
+        "Ken"
+      ],
+      "sentences": [
+        {
+          "text": "Hi, Ken! We are late. What time does the next show start?",
+          "vi": "Chào Ken! Chúng ta trễ rồi. Suất tiếp theo mấy giờ?",
+          "speaker": "Lily"
+        },
+        {
+          "text": "Let me check. The adventure film starts at eight, and it's almost sold out.",
+          "vi": "Để mình xem. Phim phiêu lưu bắt đầu lúc tám giờ, và gần hết vé.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Are there any seats left for the eight o'clock show?",
+          "vi": "Còn ghế nào cho suất tám giờ không?",
+          "speaker": "Lily"
+        },
+        {
+          "text": "Only the front row. Do you want to sit there?",
+          "vi": "Chỉ còn hàng ghế đầu. Bạn muốn ngồi đó không?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Hmm, the front row is too close. What about the nine thirty show?",
+          "vi": "Ừm, hàng đầu quá gần. Suất chín giờ rưỡi thì sao?",
+          "speaker": "Lily"
+        },
+        {
+          "text": "The nine thirty show has seats in the middle. Shall I buy two tickets?",
+          "vi": "Suất chín giờ rưỡi còn ghế ở giữa. Mình mua hai vé nhé?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Yes, please. Twenty dollars in total. We have one hour to wait. Let's get dinner first.",
+          "vi": "Vâng. Tổng hai mươi đô. Chúng ta còn một tiếng chờ. Mình đi ăn tối trước.",
+          "speaker": "Lily"
+        },
+        {
+          "text": "Good idea. There is a noodle shop across the street.",
+          "vi": "Ý hay. Có quán mì bên kia đường.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "The film is over. What did you think of it, Ken?",
+          "vi": "Phim hết rồi. Bạn thấy phim thế nào, Ken?",
+          "speaker": "Lily"
+        },
+        {
+          "text": "To be honest, I found it a little long. The ending was a surprise, though.",
+          "vi": "Thật lòng, mình thấy hơi dài. Nhưng đoạn kết thật bất ngờ.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "I really enjoyed it. The music was beautiful, and the story was exciting.",
+          "vi": "Mình rất thích. Nhạc hay và câu chuyện hấp dẫn.",
+          "speaker": "Lily"
+        },
+        {
+          "text": "I agree about the music. The hero was my favorite character.",
+          "vi": "Mình đồng ý về nhạc. Nam chính là nhân vật mình thích nhất.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Mine was the old woman. She was funny and kind at the same time.",
+          "vi": "Của mình là bà lão. Bà vừa vui vừa tốt bụng.",
+          "speaker": "Lily"
+        },
+        {
+          "text": "Would you recommend this film to our friends?",
+          "vi": "Bạn có giới thiệu phim này cho bạn bè không?",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Yes, I would. But I would tell them to bring a warm jacket.",
+          "vi": "Có chứ. Nhưng mình sẽ bảo họ mang áo ấm.",
+          "speaker": "Lily"
+        },
+        {
+          "text": "That's true. The cinema was freezing! Let's go for a hot drink.",
+          "vi": "Đúng vậy. Rạp lạnh buốt! Mình đi uống nước nóng nhé.",
+          "speaker": "Ken"
+        },
+        {
+          "text": "Sounds great. I know a nice cafe that's open until midnight.",
+          "vi": "Nghe hay đó. Mình biết một quán dễ thương mở đến nửa đêm.",
+          "speaker": "Lily"
+        },
+        {
+          "text": "Perfect. Thanks for suggesting the movie, Lily!",
+          "vi": "Tuyệt. Cảm ơn bạn đã gợi ý phim, Lily!",
+          "speaker": "Ken"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Why can't they take the eight o'clock show?",
+          "options": [
+            "The cinema is closed",
+            "It is too expensive",
+            "Only the front row is left",
+            "The show is cancelled"
+          ],
+          "answer": 2,
+          "evidence": "Only the front row.",
+          "explain_vi": "Chỉ còn hàng đầu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time is the show they buy?",
+          "options": [
+            "Eight",
+            "Seven",
+            "Ten",
+            "Nine thirty"
+          ],
+          "answer": 3,
+          "evidence": "The nine thirty show",
+          "explain_vi": "Nghe: nine thirty."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if there are seats. What do you ask?",
+          "options": [
+            "Are there any seats left for the eight o'clock show?",
+            "Seats are the show left?",
+            "Have show a seat?",
+            "Left a seat there?"
+          ],
+          "answer": 0,
+          "evidence": "are there any seats left for the eight o'clock show",
+          "explain_vi": "Hỏi còn ghế."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask for someone's opinion about the film. What do you say?",
+          "options": [
+            "Think is a film you?",
+            "What did you think of the film?",
+            "Film thinks me?",
+            "What film think?"
+          ],
+          "answer": 1,
+          "evidence": "What did you think of it",
+          "explain_vi": "Hỏi cảm nghĩ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What did Ken think was a little long?",
+          "options": [
+            "The dinner",
+            "The music",
+            "The film",
+            "The wait"
+          ],
+          "answer": 2,
+          "evidence": "I found it a little long",
+          "explain_vi": "Phim hơi dài."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence says your opinion gently?",
+          "options": [
+            "The film is terrible.",
+            "You are wrong about it.",
+            "Nobody liked this film.",
+            "To be honest, I found it a little long."
+          ],
+          "answer": 3,
+          "evidence": "To be honest, I found it a little long.",
+          "explain_vi": "Nói ý kiến nhẹ nhàng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sold out",
+          "vi": "hết vé"
+        },
+        {
+          "word": "row",
+          "vi": "hàng ghế"
+        },
+        {
+          "word": "ending",
+          "vi": "đoạn kết"
+        },
+        {
+          "word": "surprise",
+          "vi": "bất ngờ"
+        },
+        {
+          "word": "hero",
+          "vi": "nam chính"
+        },
+        {
+          "word": "character",
+          "vi": "nhân vật"
+        },
+        {
+          "word": "recommend",
+          "vi": "giới thiệu"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Planning a movie night",
+      "title_vi": "Nhập vai: rủ bạn đi xem phim",
+      "kind": "roleplay",
+      "speakers": [
+        "Friend",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Friend",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Invite your friend to a movie.",
+            "hint_vi": "Rủ xem phim. Gợi ý: Do you want to …?"
+          },
+          {
+            "line": 3,
+            "hint": "Suggest a movie and ask the opinion.",
+            "hint_vi": "Gợi ý phim. Gợi ý: What do you think?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask about the show time.",
+            "hint_vi": "Hỏi giờ chiếu. Gợi ý: What time does …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask about seats.",
+            "hint_vi": "Hỏi ghế. Gợi ý: Are there any seats …?"
+          },
+          {
+            "line": 9,
+            "hint": "Buy the tickets.",
+            "hint_vi": "Mua vé. Gợi ý: Two tickets for …"
+          },
+          {
+            "line": 11,
+            "hint": "Offer popcorn.",
+            "hint_vi": "Mời bắp rang. Gợi ý: Would you like …?"
+          },
+          {
+            "line": 13,
+            "hint": "Suggest going out afterwards.",
+            "hint_vi": "Rủ đi tiếp. Gợi ý: Let's go for …"
+          },
+          {
+            "line": 15,
+            "hint": "Say you liked the movie.",
+            "hint_vi": "Nói thích phim. Gợi ý: I really enjoyed …"
+          },
+          {
+            "line": 17,
+            "hint": "Admit it and thank your friend.",
+            "hint_vi": "Thừa nhận và cảm ơn. Gợi ý: To be honest …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi! I'm bored today. Do you have any plans for tonight?",
+          "vi": "Chào! Hôm nay mình chán. Tối nay bạn có kế hoạch gì không?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Not really. Do you want to see a movie tonight?",
+          "vi": "Chưa có. Tối nay bạn muốn xem phim không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Great idea. Which movie do you want to see?",
+          "vi": "Ý hay. Bạn muốn xem phim nào?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I heard the new action movie is exciting. What do you think?",
+          "vi": "Mình nghe phim hành động mới rất hấp dẫn. Bạn thấy sao?",
+          "speaker": "You"
+        },
+        {
+          "text": "I like action movies. Let me check the cinema website.",
+          "vi": "Mình thích phim hành động. Để mình xem trang web rạp.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Please ask what time the next show starts.",
+          "vi": "Bạn xem suất tiếp theo mấy giờ bắt đầu nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "The next show starts at eight thirty. There are plenty of seats.",
+          "vi": "Suất tiếp theo bắt đầu lúc tám giờ rưỡi. Còn nhiều ghế.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Perfect. I'll buy two tickets at the counter. Are there any seats in the middle?",
+          "vi": "Tuyệt. Mình mua hai vé ở quầy. Còn ghế ở giữa không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, row ten is almost empty. Tickets are nine dollars each.",
+          "vi": "Có, hàng mười gần như trống. Vé chín đô mỗi vé.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Two tickets for the eight thirty show, please. Here is the money.",
+          "vi": "Cho hai vé suất tám giờ rưỡi. Tiền đây.",
+          "speaker": "You"
+        },
+        {
+          "text": "Here are your tickets. Enjoy the movie!",
+          "vi": "Vé của bạn đây. Xem phim vui nhé!",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Thank you! Would you like some popcorn before we go in?",
+          "vi": "Cảm ơn! Bạn ăn bắp rang trước khi vào không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, a large one, and two cold drinks, please.",
+          "vi": "Có, một phần lớn và hai ly nước lạnh.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "Okay. After the movie, let's go for a drink and talk about it.",
+          "vi": "Được. Xem xong mình đi uống nước và nói về phim.",
+          "speaker": "You"
+        },
+        {
+          "text": "Good plan. The movie is over. What did you think of it?",
+          "vi": "Kế hoạch hay. Phim hết rồi. Bạn thấy phim thế nào?",
+          "speaker": "Friend"
+        },
+        {
+          "text": "I really enjoyed it. The fight scenes were amazing.",
+          "vi": "Mình rất thích. Các cảnh đánh nhau tuyệt vời.",
+          "speaker": "You"
+        },
+        {
+          "text": "I agree, but the story was a little confusing.",
+          "vi": "Mình đồng ý, nhưng cốt truyện hơi khó hiểu.",
+          "speaker": "Friend"
+        },
+        {
+          "text": "To be honest, I got lost, too. Anyway, thanks for coming with me.",
+          "vi": "Thật lòng, mình cũng lạc. Dù sao, cảm ơn bạn đã đi cùng.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to suggest a movie night. What do you say?",
+          "options": [
+            "Do you want to see a movie tonight?",
+            "Movie is a night to you?",
+            "Do you tonight movie?",
+            "See a night me?"
+          ],
+          "answer": 0,
+          "evidence": "Do you want to see a movie tonight?",
+          "explain_vi": "Rủ xem phim."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time does the next show start?",
+          "options": [
+            "Eight",
+            "Eight thirty",
+            "Nine",
+            "Seven thirty"
+          ],
+          "answer": 1,
+          "evidence": "The next show starts at eight thirty.",
+          "explain_vi": "Nghe giờ: eight thirty."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "How much is each ticket?",
+          "options": [
+            "Eight dollars",
+            "Eleven dollars",
+            "Nine dollars",
+            "Six dollars"
+          ],
+          "answer": 2,
+          "evidence": "Tickets are nine dollars each.",
+          "explain_vi": "Nghe: nine dollars."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a middle seat. What do you ask?",
+          "options": [
+            "Middle is a seat for you?",
+            "Is any seat a middle?",
+            "Seat the middle me?",
+            "Are there any seats in the middle?"
+          ],
+          "answer": 3,
+          "evidence": "Are there any seats in the middle",
+          "explain_vi": "Hỏi ghế giữa."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What was confusing about the movie?",
+          "options": [
+            "The story",
+            "The music",
+            "The seats",
+            "The popcorn"
+          ],
+          "answer": 0,
+          "evidence": "the story was a little confusing",
+          "explain_vi": "Cốt truyện khó hiểu."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence says your opinion honestly but gently?",
+          "options": [
+            "The movie is stupid.",
+            "To be honest, I got lost, too.",
+            "You are wrong.",
+            "I hate you."
+          ],
+          "answer": 1,
+          "evidence": "To be honest, I got lost, too.",
+          "explain_vi": "Nói thật nhẹ nhàng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "counter",
+          "vi": "quầy"
+        },
+        {
+          "word": "action movie",
+          "vi": "phim hành động"
+        },
+        {
+          "word": "website",
+          "vi": "trang web"
+        },
+        {
+          "word": "scenes",
+          "vi": "cảnh phim"
+        },
+        {
+          "word": "confusing",
+          "vi": "khó hiểu"
+        },
+        {
+          "word": "amazing",
+          "vi": "tuyệt vời"
+        },
+        {
+          "word": "empty",
+          "vi": "trống"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a friend about a movie you like.",
+        "q_vi": "Kể cho bạn nghe về một bộ phim bạn thích.",
+        "sample": "My favorite movie is an old comedy. The story is simple, and the actors are very funny. I watched it three times with my family. I would recommend it to anyone who wants to laugh after a long day.",
+        "sample_vi": "Phim tôi thích nhất là một phim hài cũ. Câu chuyện đơn giản và diễn viên rất vui. Tôi xem ba lần với gia đình. Tôi giới thiệu cho ai muốn cười sau một ngày dài."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Do you want to see a movie tonight?",
+      "vi": "Tối nay bạn muốn xem phim không?"
+    },
+    {
+      "text": "What time does the next show start?",
+      "vi": "Suất tiếp theo mấy giờ bắt đầu?"
+    },
+    {
+      "text": "Two tickets for the seven o'clock show, please.",
+      "vi": "Cho hai vé suất bảy giờ."
+    },
+    {
+      "text": "Are there any seats in the middle?",
+      "vi": "Còn ghế ở giữa không?"
+    },
+    {
+      "text": "How much are the tickets?",
+      "vi": "Vé giá bao nhiêu?"
+    },
+    {
+      "text": "Would you like some popcorn?",
+      "vi": "Bạn ăn bắp rang không?"
+    },
+    {
+      "text": "What did you think of the movie?",
+      "vi": "Bạn thấy phim thế nào?"
+    },
+    {
+      "text": "I really enjoyed it. The story was great.",
+      "vi": "Mình rất thích. Câu chuyện rất hay."
+    },
+    {
+      "text": "To be honest, I found it a little boring.",
+      "vi": "Thật lòng, mình thấy hơi chán."
+    },
+    {
+      "text": "Let's go for a drink after the movie.",
+      "vi": "Xem phim xong mình đi uống nước nhé."
+    },
+    {
+      "text": "Hi, Max! Do you want to see a movie tonight?",
+      "vi": "Chào Max! Tối nay bạn muốn xem phim không?"
+    },
+    {
+      "text": "Sure! What do you want to watch? I heard the new comedy is funny.",
+      "vi": "Được! Bạn muốn xem phim gì? Mình nghe phim hài mới rất vui."
+    },
+    {
+      "text": "Okay. Let's go to the cinema near the station. I'll check the times.",
+      "vi": "Được. Mình đến rạp gần ga. Mình xem giờ chiếu."
+    },
+    {
+      "text": "Okay. What time does the next show of the comedy start?",
+      "vi": "Được. Suất tiếp theo của phim hài mấy giờ bắt đầu?"
+    },
+    {
+      "text": "At seven fifteen. The board says there are still seats in the middle.",
+      "vi": "Lúc bảy giờ mười lăm. Bảng ghi vẫn còn ghế ở giữa."
+    },
+    {
+      "text": "Two tickets for the seven fifteen show, please. How much are they?",
+      "vi": "Cho hai vé suất bảy giờ mười lăm. Vé giá bao nhiêu?"
+    },
+    {
+      "text": "The board says eight dollars each, so sixteen dollars in total.",
+      "vi": "Bảng ghi tám đô mỗi vé, tổng cộng mười sáu đô."
+    },
+    {
+      "text": "I will pay at the counter. Would you like some popcorn, Eva?",
+      "vi": "Mình trả tiền ở quầy. Eva ăn bắp rang không?"
+    },
+    {
+      "text": "Yes, a small one, please. I'll buy the drinks.",
+      "vi": "Có, một phần nhỏ nhé. Mình sẽ mua nước."
+    },
+    {
+      "text": "The movie was great! What did you think of it?",
+      "vi": "Phim hay thật! Bạn thấy phim thế nào?"
+    },
+    {
+      "text": "I really enjoyed it. The actors were very funny.",
+      "vi": "Mình rất thích. Các diễn viên rất vui."
+    },
+    {
+      "text": "Me too. Let's go for a drink after the movie.",
+      "vi": "Mình cũng vậy. Xem phim xong mình đi uống nước nhé."
+    },
+    {
+      "text": "Hi, Ken! We are late. What time does the next show start?",
+      "vi": "Chào Ken! Chúng ta trễ rồi. Suất tiếp theo mấy giờ?"
+    },
+    {
+      "text": "Let me check. The adventure film starts at eight, and it's almost sold out.",
+      "vi": "Để mình xem. Phim phiêu lưu bắt đầu lúc tám giờ, và gần hết vé."
+    },
+    {
+      "text": "Are there any seats left for the eight o'clock show?",
+      "vi": "Còn ghế nào cho suất tám giờ không?"
+    },
+    {
+      "text": "Only the front row. Do you want to sit there?",
+      "vi": "Chỉ còn hàng ghế đầu. Bạn muốn ngồi đó không?"
+    },
+    {
+      "text": "Hmm, the front row is too close. What about the nine thirty show?",
+      "vi": "Ừm, hàng đầu quá gần. Suất chín giờ rưỡi thì sao?"
+    },
+    {
+      "text": "The nine thirty show has seats in the middle. Shall I buy two tickets?",
+      "vi": "Suất chín giờ rưỡi còn ghế ở giữa. Mình mua hai vé nhé?"
+    },
+    {
+      "text": "Yes, please. Twenty dollars in total. We have one hour to wait. Let's get dinner first.",
+      "vi": "Vâng. Tổng hai mươi đô. Chúng ta còn một tiếng chờ. Mình đi ăn tối trước."
+    },
+    {
+      "text": "Good idea. There is a noodle shop across the street.",
+      "vi": "Ý hay. Có quán mì bên kia đường."
+    },
+    {
+      "text": "The film is over. What did you think of it, Ken?",
+      "vi": "Phim hết rồi. Bạn thấy phim thế nào, Ken?"
+    },
+    {
+      "text": "To be honest, I found it a little long. The ending was a surprise, though.",
+      "vi": "Thật lòng, mình thấy hơi dài. Nhưng đoạn kết thật bất ngờ."
+    },
+    {
+      "text": "I really enjoyed it. The music was beautiful, and the story was exciting.",
+      "vi": "Mình rất thích. Nhạc hay và câu chuyện hấp dẫn."
+    },
+    {
+      "text": "I agree about the music. The hero was my favorite character.",
+      "vi": "Mình đồng ý về nhạc. Nam chính là nhân vật mình thích nhất."
+    },
+    {
+      "text": "Mine was the old woman. She was funny and kind at the same time.",
+      "vi": "Của mình là bà lão. Bà vừa vui vừa tốt bụng."
+    },
+    {
+      "text": "Would you recommend this film to our friends?",
+      "vi": "Bạn có giới thiệu phim này cho bạn bè không?"
+    },
+    {
+      "text": "Yes, I would. But I would tell them to bring a warm jacket.",
+      "vi": "Có chứ. Nhưng mình sẽ bảo họ mang áo ấm."
+    },
+    {
+      "text": "That's true. The cinema was freezing! Let's go for a hot drink.",
+      "vi": "Đúng vậy. Rạp lạnh buốt! Mình đi uống nước nóng nhé."
+    },
+    {
+      "text": "Sounds great. I know a nice cafe that's open until midnight.",
+      "vi": "Nghe hay đó. Mình biết một quán dễ thương mở đến nửa đêm."
+    },
+    {
+      "text": "Perfect. Thanks for suggesting the movie, Lily!",
+      "vi": "Tuyệt. Cảm ơn bạn đã gợi ý phim, Lily!"
+    },
+    {
+      "text": "Hi! I'm bored today. Do you have any plans for tonight?",
+      "vi": "Chào! Hôm nay mình chán. Tối nay bạn có kế hoạch gì không?"
+    },
+    {
+      "text": "Not really. Do you want to see a movie tonight?",
+      "vi": "Chưa có. Tối nay bạn muốn xem phim không?"
+    },
+    {
+      "text": "Great idea. Which movie do you want to see?",
+      "vi": "Ý hay. Bạn muốn xem phim nào?"
+    },
+    {
+      "text": "I heard the new action movie is exciting. What do you think?",
+      "vi": "Mình nghe phim hành động mới rất hấp dẫn. Bạn thấy sao?"
+    },
+    {
+      "text": "I like action movies. Let me check the cinema website.",
+      "vi": "Mình thích phim hành động. Để mình xem trang web rạp."
+    },
+    {
+      "text": "Please ask what time the next show starts.",
+      "vi": "Bạn xem suất tiếp theo mấy giờ bắt đầu nhé."
+    },
+    {
+      "text": "The next show starts at eight thirty. There are plenty of seats.",
+      "vi": "Suất tiếp theo bắt đầu lúc tám giờ rưỡi. Còn nhiều ghế."
+    },
+    {
+      "text": "Perfect. I'll buy two tickets at the counter. Are there any seats in the middle?",
+      "vi": "Tuyệt. Mình mua hai vé ở quầy. Còn ghế ở giữa không?"
+    },
+    {
+      "text": "Yes, row ten is almost empty. Tickets are nine dollars each.",
+      "vi": "Có, hàng mười gần như trống. Vé chín đô mỗi vé."
+    },
+    {
+      "text": "Two tickets for the eight thirty show, please. Here is the money.",
+      "vi": "Cho hai vé suất tám giờ rưỡi. Tiền đây."
+    },
+    {
+      "text": "Here are your tickets. Enjoy the movie!",
+      "vi": "Vé của bạn đây. Xem phim vui nhé!"
+    },
+    {
+      "text": "Thank you! Would you like some popcorn before we go in?",
+      "vi": "Cảm ơn! Bạn ăn bắp rang trước khi vào không?"
+    },
+    {
+      "text": "Yes, a large one, and two cold drinks, please.",
+      "vi": "Có, một phần lớn và hai ly nước lạnh."
+    },
+    {
+      "text": "Okay. After the movie, let's go for a drink and talk about it.",
+      "vi": "Được. Xem xong mình đi uống nước và nói về phim."
+    },
+    {
+      "text": "Good plan. The movie is over. What did you think of it?",
+      "vi": "Kế hoạch hay. Phim hết rồi. Bạn thấy phim thế nào?"
+    },
+    {
+      "text": "I really enjoyed it. The fight scenes were amazing.",
+      "vi": "Mình rất thích. Các cảnh đánh nhau tuyệt vời."
+    },
+    {
+      "text": "I agree, but the story was a little confusing.",
+      "vi": "Mình đồng ý, nhưng cốt truyện hơi khó hiểu."
+    },
+    {
+      "text": "To be honest, I got lost, too. Anyway, thanks for coming with me.",
+      "vi": "Thật lòng, mình cũng lạc. Dù sao, cảm ơn bạn đã đi cùng."
+    }
+  ]
+}
