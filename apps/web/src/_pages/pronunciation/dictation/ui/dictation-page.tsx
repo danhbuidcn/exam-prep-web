@@ -1,4 +1,4 @@
-import type { ListResult } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, type ListResult } from "@exam-prep/shared";
 import { callApi, getProfile } from "@/shared/server";
 import { t, toLocale } from "@exam-prep/i18n";
 import { TOPICS } from "@/shared/config";
@@ -7,7 +7,6 @@ import { ListFrame, type ListFilterDef } from "@/shared/ui";
 import { ListGrid } from "@/shared/ui";
 import { frameStateOf, levelOptions, listApiPath, type SearchParams } from "@/shared/lib";
 
-const PAGE_SIZE = 12;
 
 export async function DictationPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = await searchParams;
@@ -33,9 +32,9 @@ export async function DictationPage({ searchParams }: { searchParams: Promise<Se
           placeholder={tr("list.search.dictation")}
           filters={filters}
           facets={result.facets}
-          state={frameStateOf(result, PAGE_SIZE)}
+          state={frameStateOf(result, LIST_PAGE_SIZE)}
           total={result.total}
-          defaultSize={PAGE_SIZE}
+          defaultSize={LIST_PAGE_SIZE}
         >
           <ListGrid>
             {result.items.map((it) => (

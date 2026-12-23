@@ -1,4 +1,4 @@
-import { AppError, listOf, type ListSpec } from "@exam-prep/shared";
+import { LIST_PAGE_SIZE, AppError, listOf, type ListSpec } from "@exam-prep/shared";
 import { SHADOW_XP_MIN, scoreShadow, type ShadowScore } from "../domain/score";
 import {
   STORY_PREFIX,
@@ -68,7 +68,7 @@ export type TopicRow = {
 
 export const TOPIC_LIST: ListSpec<TopicRow> = {
   mode: "page",
-  size: 12,
+  size: LIST_PAGE_SIZE,
   text: (item) => `${item.title} ${item.titleVi ?? ""} ${item.topic ?? ""}`,
   filters: { level: (item) => item.cefr, topic: (item) => item.topic },
 };
