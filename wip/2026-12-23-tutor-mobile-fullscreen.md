@@ -16,8 +16,12 @@ Lịch: dev → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Điện thoại: mở toàn màn ngay, ẩn ⇄; máy tính giữ nguyên; cập nhật test `tutor-panel.test.tsx` (điện thoại mở toàn màn, máy tính mở 1 phần) + tsc + lint xanh
-- [ ] Deploy web PROD sau khi merge; ghi link deploy vào `### Kết quả`
+- [x] Điện thoại: mở toàn màn ngay, ẩn ⇄; máy tính giữ nguyên; cập nhật test `tutor-panel.test.tsx` (điện thoại mở toàn màn, máy tính mở 1 phần) + tsc + lint xanh
+- [x] Deploy web PROD sau khi merge; ghi link deploy vào `### Kết quả`
+
+### Kết quả
+- Làm trên `main` (theo lệnh owner), commit 178d047b: khung gia sư toàn màn ở điện thoại (<768 px), ẩn ⇄; test xanh.
+- Deploy PROD: https://exam-prep-one-phi.vercel.app (không APK, không tag). Chi tiết: bản plan ở thư mục chính.
 
 ## Mục: Kiểm thử
 Vai: qa
