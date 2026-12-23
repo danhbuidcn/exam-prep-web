@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var A, D = null, busy = false, failed = false;
-  var MAX = 5, UI = { form: null, show: false, err: {}, pl: null };
+  var MAX = 5, UI = { form: null, err: {}, pl: null };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var GROUP_VI = { basics: 'Cơ bản', 'daily-life': 'Đời sống', home: 'Nhà cửa', people: 'Con người', food: 'Ăn uống', health: 'Sức khoẻ', work: 'Công việc', travel: 'Du lịch', shopping: 'Mua sắm', transport: 'Đi lại', animals: 'Động vật', events: 'Sự kiện', weather: 'Thời tiết', places: 'Địa điểm', school: 'Trường học', services: 'Dịch vụ', technology: 'Công nghệ', leisure: 'Giải trí', communication: 'Giao tiếp' };
   var PROV = [['gemini', 'Gemini'], ['openai', 'OpenAI'], ['claude', 'Claude'], ['other', 'Khác']];
@@ -275,8 +275,8 @@
     return '<div class="tp-form"><div class="tp-prov"><span class="tp-lab">Nhà cung cấp</span>' + A.ui.seg(PROV, f.provider, 'tp:prov') + '</div>' +
       (f.provider === 'other' ? A.ui.field({ label: 'Địa chỉ API (https)', name: 'base', value: f.base, placeholder: 'https://api.example.com/v1', err: e.base }) : '') +
       modelField(f, e.model) +
-      A.ui.field({ label: 'API key', name: 'key', type: UI.show ? 'text' : 'password', value: f.key, placeholder: 'Dán key vào đây', err: e.key, hint: 'Sau khi lưu, chỉ hiện 4 ký tự cuối.' }) +
-      '<div class="tp-fa">' + A.ui.btn('Lưu key', { kind: 'pri', act: 'tp:save' }) + A.ui.btn(UI.show ? 'Ẩn key' : 'Hiện key', { kind: 'ghost', icon: 'eye', act: 'tp:show' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:cancel' }) + '</div></div>';
+      A.ui.field({ label: 'API key', name: 'key', type: 'password', value: f.key, placeholder: 'Dán key vào đây', err: e.key, hint: 'Sau khi lưu, chỉ hiện 4 ký tự cuối.' }) +
+      '<div class="tp-fa">' + A.ui.btn('Lưu key', { kind: 'pri', act: 'tp:save' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:cancel' }) + '</div></div>';
   }
   function editBox(ed) {
     return '<div class="tp-edit">' + modelField(ed, UI.err.edit) + '<div class="tp-fa">' + A.ui.btn('Lưu model', { kind: 'pri', act: 'tp:saveedit' }) + A.ui.btn('Huỷ', { kind: 'ghost', act: 'tp:canceledit' }) + '</div></div>';
@@ -294,7 +294,7 @@
       : A.ui.empty({ icon: 'lock', title: 'Chưa có key', desc: 'Thêm key của bạn để AI chấm bài Viết, Nói và giọng đọc.' });
     var form = A.ui.btn('Thêm key', { kind: 'pri', icon: 'plus', act: 'tp:new', disabled: full }) + (full ? '<small class="tp-max">Tối đa ' + MAX + ' key. Xoá bớt 1 key để thêm key mới.</small>' : '');
     var pop = popup();
-    if (pop && !A.dialogOpen()) { if (UI.opened) { UI.form = UI.edit = null; UI.err = {}; UI.show = false; pop = null; } else A.setDialog(pop); }
+    if (pop && !A.dialogOpen()) { if (UI.opened) { UI.form = UI.edit = null; UI.err = {}; pop = null; } else A.setDialog(pop); }
     UI.opened = !!pop;
     return { active: 'settings', sub: true, title: 'Cài đặt', html: '<div class="page s1-page tp-page">' + A.ui.pageTitle('Cài đặt') + tabs +
       '<p class="hint">Tối đa ' + MAX + ' key (' + ks.length + '/' + MAX + '). Key chỉ dùng để gọi AI chấm bài cho bạn.</p>' + list + form + '</div>' };
@@ -304,14 +304,13 @@
     A = api; var d = el.dataset, ks, p = UI.pl;
     switch (name) {
       case 'new': UI.form = { provider: 'gemini', model: MODELS.gemini[0], base: '', key: '' }; UI.err = {}; UI.opened = true; return A.openDialog(popup());
-      case 'cancel': UI.form = null; UI.err = {}; UI.show = false; UI.opened = false; return A.closeDialog();
+      case 'cancel': UI.form = null; UI.err = {}; UI.opened = false; return A.closeDialog();
       case 'edit': var kk = keys().filter(function (x) { return x.id === d.id; })[0]; UI.err = {};
         UI.edit = { id: kk.id, provider: kk.provider, model: kk.model, manual: MODELS[kk.provider].indexOf(kk.model) < 0, old: MODELS[kk.provider].indexOf(kk.model) < 0 }; UI.opened = true; return A.openDialog(popup());
       case 'canceledit': UI.edit = null; UI.err = {}; UI.opened = false; return A.closeDialog();
       case 'saveedit': readModel(UI.edit);
         if (!(UI.edit.model || '').trim()) { UI.err = { edit: 'Chọn hoặc gõ tên model' }; break; }
         ks = keys(); ks.forEach(function (k) { if (k.id === UI.edit.id) k.model = UI.edit.model.trim(); }); setKeys(ks); UI.edit = null; UI.err = {}; UI.opened = false; A.closeDialog(); A.toast('Đã đổi model'); return;
-      case 'show': readForm(); UI.show = !UI.show; break;
       case 'prov': readForm(); UI.form.provider = d.v; UI.form.model = MODELS[d.v][0] || ''; UI.form.manual = false; UI.err = {}; break;
       case 'save':
         readForm(); var f = UI.form, er = {};
@@ -322,7 +321,7 @@
         ks = keys(); if (ks.length >= MAX) break;
         ks.forEach(function (k) { k.active = false; });
         ks.push({ id: 'k' + Date.now(), provider: f.provider, model: f.model.trim(), base: f.provider === 'other' ? f.base.trim() : '', last4: f.key.trim().slice(-4), active: true });
-        setKeys(ks); UI.form = null; UI.show = false; UI.opened = false; A.closeDialog(); A.toast('Đã lưu key'); return;
+        setKeys(ks); UI.form = null; UI.opened = false; A.closeDialog(); A.toast('Đã lưu key'); return;
       case 'use': ks = keys(); ks.forEach(function (k) { k.active = k.id === d.id; }); setKeys(ks); A.toast('Đã chọn key này'); break;
       case 'del': ks = keys().filter(function (k) { return k.id !== d.id; }); if (ks.length && !ks.some(function (k) { return k.active; })) ks[0].active = true; setKeys(ks); A.toast('Đã xoá key'); break;
       case 'mode': p.mode = d.v; break;
