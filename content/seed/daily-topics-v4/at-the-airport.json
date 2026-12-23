@@ -1,0 +1,864 @@
+{
+  "title": "At the airport",
+  "title_vi": "Làm thủ tục ở sân bay",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Check-in và đưa hộ chiếu, vé",
+    "Ký gửi hành lý và hỏi giới hạn cân nặng",
+    "Hỏi cổng ra máy bay và giờ lên máy bay",
+    "Nói khi trễ chuyến hoặc mất hành lý"
+  ],
+  "lessons": [
+    {
+      "title": "Check-in phrases",
+      "title_vi": "Mẫu câu làm thủ tục",
+      "kind": "phrases",
+      "speakers": [
+        "Agent",
+        "Peter"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, good morning. I'd like to check in for the flight to Singapore.",
+          "vi": "Xin chào, tôi muốn làm thủ tục cho chuyến bay đi Singapore.",
+          "use_vi": "Mở đầu check-in.",
+          "register": "polite"
+        },
+        {
+          "text": "Here is my passport and my ticket on my phone, if you need it.",
+          "vi": "Đây là hộ chiếu của tôi và vé trong điện thoại.",
+          "use_vi": "Đưa giấy tờ.",
+          "register": "neutral"
+        },
+        {
+          "text": "I have one bag to check in and one small bag.",
+          "vi": "Tôi có một túi ký gửi và một túi nhỏ xách tay.",
+          "use_vi": "Nói số hành lý.",
+          "register": "neutral"
+        },
+        {
+          "text": "Excuse me, how many kilos can I take in my suitcase?",
+          "vi": "Tôi mang được bao nhiêu ký trong vali?",
+          "use_vi": "Hỏi giới hạn cân.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I have a window seat near the front, please?",
+          "vi": "Cho tôi một ghế cạnh cửa sổ ở phía trước được không?",
+          "use_vi": "Xin chỗ ngồi.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you tell me which gate my flight leaves from, please?",
+          "vi": "Anh cho tôi biết chuyến bay của tôi ra cổng nào được không?",
+          "use_vi": "Hỏi cổng.",
+          "register": "polite"
+        },
+        {
+          "text": "Is there a long line for the security check today?",
+          "vi": "Hôm nay hàng kiểm tra an ninh có dài không?",
+          "use_vi": "Hỏi kiểm tra an ninh.",
+          "register": "neutral"
+        },
+        {
+          "text": "What time does boarding start for this flight?",
+          "vi": "Mấy giờ bắt đầu lên máy bay cho chuyến này?",
+          "use_vi": "Hỏi giờ lên máy bay.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry, my flight leaves in an hour. Can I go first?",
+          "vi": "Xin lỗi, chuyến bay của tôi cất cánh sau một giờ. Tôi đi trước được không?",
+          "use_vi": "Nhờ ưu tiên khi gấp.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. May I see your passport and your booking, please?",
+          "vi": "Chào buổi sáng. Cho tôi xem hộ chiếu của bạn nhé?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Of course. Here it is, and here is my booking.",
+          "vi": "Dĩ nhiên. Của tôi đây, và đây là đặt chỗ của tôi.",
+          "speaker": "Peter"
+        },
+        {
+          "text": "Thank you. Are you checking any bags today?",
+          "vi": "Cảm ơn. Hôm nay bạn có ký gửi túi nào không?",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Yes, one suitcase. Could you tell me the weight limit?",
+          "vi": "Có, một vali. Bạn cho tôi biết giới hạn cân nặng được không?",
+          "speaker": "Peter"
+        },
+        {
+          "text": "It's twenty kilos in total. Please put your suitcase on the scale here.",
+          "vi": "Hai mươi ký. Hãy đặt vali của bạn lên cân.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Nineteen kilos, good. Which gate should I go to after check-in?",
+          "vi": "Mười chín ký, tốt. Sau đây tôi đến cổng nào?",
+          "speaker": "Peter"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You arrive at the counter and want to check in. What do you say?",
+          "options": [
+            "Singapore is my check.",
+            "Hello, I'd like to check in for the flight to Singapore.",
+            "I check in a flight now.",
+            "The flight wants me."
+          ],
+          "answer": 1,
+          "evidence": "I'd like to check in for the flight to Singapore",
+          "explain_vi": "\"I'd like to …\" là cách lịch sự nói điều bạn cần."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The agent says, \"It's twenty kilos.\" What does she mean?",
+          "options": [
+            "The bag can weigh up to twenty kilos.",
+            "The bag costs twenty dollars.",
+            "The flight is twenty hours.",
+            "You have twenty bags."
+          ],
+          "answer": 0,
+          "evidence": "It's twenty kilos",
+          "explain_vi": "\"Kilos\" là ký, nói về cân nặng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want a window seat. What do you say?",
+          "options": [
+            "Give me the window.",
+            "The window is mine.",
+            "I want a seat, window, now.",
+            "Could I have a window seat, please?"
+          ],
+          "answer": 3,
+          "evidence": "Could I have a window seat near the front, please",
+          "explain_vi": "\"Could I have …, please?\" lịch sự khi xin."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The agent asks, \"Are you checking any bags today?\" What does she want to know?",
+          "options": [
+            "If you like bags.",
+            "If you have a bag shop.",
+            "If your bag is red.",
+            "If you will put a bag in the hold."
+          ],
+          "answer": 3,
+          "evidence": "Are you checking any bags today",
+          "explain_vi": "\"Check a bag\" là ký gửi túi."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need to find out where to board. What do you say?",
+          "options": [
+            "Where is my plane gate day?",
+            "My gate is a flight.",
+            "Leave the flight, which?",
+            "Which gate does my flight leave from, please?"
+          ],
+          "answer": 3,
+          "evidence": "Could you tell me which gate my flight leaves from, please",
+          "explain_vi": "\"Which gate …?\" hỏi cổng lên máy bay."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to know when the boarding starts. What do you say?",
+          "options": [
+            "Board me at once.",
+            "Start the flight, now.",
+            "Boarding is a time.",
+            "What time does boarding start for this flight?"
+          ],
+          "answer": 3,
+          "evidence": "What time does boarding start for this flight",
+          "explain_vi": "\"What time does … start?\" hỏi giờ bắt đầu."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "passport",
+          "vi": "hộ chiếu"
+        },
+        {
+          "word": "suitcase",
+          "vi": "vali"
+        },
+        {
+          "word": "gate",
+          "vi": "cổng ra máy bay"
+        },
+        {
+          "word": "boarding",
+          "vi": "lên máy bay"
+        },
+        {
+          "word": "weight",
+          "vi": "cân nặng"
+        },
+        {
+          "word": "window seat",
+          "vi": "ghế cạnh cửa sổ"
+        },
+        {
+          "word": "booking",
+          "vi": "đặt chỗ"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Overweight bag",
+      "title_vi": "Hành lý quá cân",
+      "kind": "dialogue",
+      "speakers": [
+        "Agent",
+        "Hana"
+      ],
+      "sentences": [
+        {
+          "text": "I'm sorry, madam. Your suitcase is twenty-four kilos on the scale.",
+          "vi": "Xin lỗi, thưa chị. Vali của chị nặng hai mươi bốn ký.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Oh no. The limit is twenty kilos, isn't it? Please help me.",
+          "vi": "Ôi không. Giới hạn là hai mươi ký, phải không? Xin hãy giúp tôi.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Yes, it is. You have four kilos too many.",
+          "vi": "Vâng. Chị dư bốn ký.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Can I take some things out and put them in my small bag?",
+          "vi": "Tôi lấy bớt đồ ra bỏ vào túi nhỏ được không?",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Yes, but the small bag can only weigh seven kilos in the cabin.",
+          "vi": "Được, nhưng túi nhỏ chỉ nặng được bảy ký.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "That should be fine. My small bag is very light today, I think.",
+          "vi": "Chắc ổn thôi. Hôm nay túi nhỏ của tôi rất nhẹ.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Please open your suitcase over there, near the table, and move some things.",
+          "vi": "Xin chị mở vali ở đằng kia và chuyển bớt đồ.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Okay. I'm taking out two books and my heavy shoes right now.",
+          "vi": "Được. Tôi lấy ra hai quyển sách và đôi giày nặng.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Good. Please put the suitcase on the scale once again.",
+          "vi": "Tốt. Xin chị đặt vali lên cân lần nữa.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Is it nineteen kilos now? That's much better, I think.",
+          "vi": "Giờ mười chín ký rồi à? Tôi nghĩ tốt hơn nhiều.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Yes, it's fine. Here is your boarding pass, gate twelve.",
+          "vi": "Vâng, ổn rồi. Thẻ lên máy bay của chị đây, cổng mười hai.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Thank you very much. What time does the gate close, please?",
+          "vi": "Cảm ơn nhiều. Mấy giờ cổng đóng ạ?",
+          "speaker": "Hana"
+        },
+        {
+          "text": "It closes at nine forty, so please do not be late.",
+          "vi": "Cổng đóng lúc chín giờ bốn mươi, nên xin đừng đến trễ.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "Please be at the gate well before that time. The plane leaves soon after.",
+          "vi": "Xin chị có mặt ở cổng trước giờ đó. Máy bay cất cánh ngay sau đó.",
+          "speaker": "Agent"
+        },
+        {
+          "text": "I will. Thank you for your patience. Have a good day.",
+          "vi": "Tôi sẽ có mặt. Cảm ơn sự kiên nhẫn của anh. Chúc anh một ngày tốt lành.",
+          "speaker": "Hana"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The agent says, \"You have four kilos too many.\" What is the problem?",
+          "options": [
+            "The suitcase has four bags.",
+            "The suitcase is four kilos too heavy.",
+            "The suitcase is too small.",
+            "The agent has four kilos."
+          ],
+          "answer": 1,
+          "evidence": "You have four kilos too many",
+          "explain_vi": "\"Too many\" nghĩa là thừa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to move things to your small bag. What do you say?",
+          "options": [
+            "The small bag is out, hello.",
+            "Can I take some things out and put them in my small bag?",
+            "Take my things and go.",
+            "I put the bag small."
+          ],
+          "answer": 1,
+          "evidence": "Can I take some things out and put them in my small bag",
+          "explain_vi": "Hỏi \"Can I …?\" khi muốn làm gì đó."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The agent helped you with the problem. What do you say?",
+          "options": [
+            "Thank you for your patience. Have a good day.",
+            "You are too slow.",
+            "I want a better seat.",
+            "Never again."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for your patience",
+          "explain_vi": "Cảm ơn sự kiên nhẫn là phép lịch sự khi gặp rắc rối."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The agent says, \"It closes at nine forty.\" What should Hana do?",
+          "options": [
+            "Be at the gate before nine forty.",
+            "Arrive after nine forty.",
+            "Close the gate at nine.",
+            "Leave at ten."
+          ],
+          "answer": 0,
+          "evidence": "It closes at nine forty",
+          "explain_vi": "\"Closes\" là đóng cửa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need to know the time the gate closes. What do you say?",
+          "options": [
+            "Gate is closed, time?",
+            "The time closes my gate.",
+            "What time does the gate close?",
+            "How closes the gate time?"
+          ],
+          "answer": 2,
+          "evidence": "What time does the gate close, please",
+          "explain_vi": "\"What time does … close?\" hỏi giờ đóng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The agent says the limit is twenty kilos. You want to check. What do you say?",
+          "options": [
+            "Twenty is not enough.",
+            "Kilos are my business.",
+            "The limit is twenty kilos, isn't it?",
+            "Limit me, please."
+          ],
+          "answer": 2,
+          "evidence": "The limit is twenty kilos, isn't it",
+          "explain_vi": "\"…, isn't it?\" là cách hỏi lại để chắc chắn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "limit",
+          "vi": "giới hạn"
+        },
+        {
+          "word": "scale",
+          "vi": "cái cân"
+        },
+        {
+          "word": "boarding pass",
+          "vi": "thẻ lên máy bay"
+        },
+        {
+          "word": "light",
+          "vi": "nhẹ"
+        },
+        {
+          "word": "heavy",
+          "vi": "nặng"
+        },
+        {
+          "word": "move",
+          "vi": "chuyển"
+        },
+        {
+          "word": "close",
+          "vi": "đóng"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: at the gate",
+      "title_vi": "Nhập vai: ở cổng ra máy bay",
+      "kind": "roleplay",
+      "speakers": [
+        "Staff",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about your last trip. Tell a staff member what you need at check-in, and ask about the gate.",
+        "q_vi": "Nghĩ về chuyến đi gần nhất. Nói với nhân viên bạn cần gì khi làm thủ tục và hỏi cổng.",
+        "sample": "Hello. I'd like to check in for the flight to Hanoi. Here is my passport. I have one bag to check in. Which gate does my flight leave from?",
+        "sample_vi": "Xin chào. Tôi muốn làm thủ tục cho chuyến bay đi Hà Nội. Hộ chiếu của tôi đây. Tôi có một túi ký gửi. Chuyến bay của tôi ra cổng nào?"
+      },
+      "sentences": [
+        {
+          "text": "Good evening. Can I see your boarding pass, please?",
+          "vi": "Chào buổi tối. Cho tôi xem thẻ lên máy bay của bạn nhé?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Here it is. Is this the right gate for the flight to Tokyo?",
+          "vi": "Của tôi đây. Đây có phải cổng đúng cho chuyến bay đi Tokyo không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, madam, but the flight is delayed by one hour today.",
+          "vi": "Vâng, thưa chị, nhưng hôm nay chuyến bay bị hoãn một giờ.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Delayed? What time will the flight leave now?",
+          "vi": "Bị hoãn sao? Giờ mấy giờ chuyến bay sẽ cất cánh?",
+          "speaker": "You"
+        },
+        {
+          "text": "It will leave at ten thirty instead of nine thirty.",
+          "vi": "Nó sẽ cất cánh lúc mười giờ ba mươi thay vì chín giờ ba mươi.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Sorry, could you say that again? Ten thirty?",
+          "vi": "Xin lỗi, bạn nói lại được không? Mười giờ ba mươi?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, that's right. Boarding starts at ten, and it is at this gate.",
+          "vi": "Đúng rồi. Lên máy bay bắt đầu lúc mười giờ, ở cổng này.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "I see. Is there a place to eat or drink near this gate?",
+          "vi": "Tôi hiểu. Gần cổng này có chỗ ăn không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, there is a café down the hall, on your left, next to the shop.",
+          "vi": "Có, có một quán cà phê cuối hành lang, bên trái bạn, cạnh cửa hàng.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Great. Can I charge my phone somewhere around here, please?",
+          "vi": "Tuyệt. Tôi sạc điện thoại ở đâu quanh đây được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "You can use the charging points by the seats over there.",
+          "vi": "Bạn có thể dùng các ổ sạc cạnh ghế ở đằng kia.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Thank you. Will you tell us if the gate changes?",
+          "vi": "Cảm ơn. Bạn sẽ báo cho chúng tôi nếu cổng đổi không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, we will make an announcement and also send a message.",
+          "vi": "Có, chúng tôi sẽ thông báo và cũng gửi tin nhắn.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Perfect. I will wait here. Thank you for the information.",
+          "vi": "Tuyệt. Tôi sẽ chờ ở đây. Cảm ơn bạn vì thông tin.",
+          "speaker": "You"
+        },
+        {
+          "text": "You're welcome. Sorry about the delay, and enjoy your flight.",
+          "vi": "Không có chi. Xin lỗi vì sự chậm trễ, và chúc bạn bay vui vẻ.",
+          "speaker": "Staff"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know when the delayed flight will leave. What do you say?",
+          "options": [
+            "The flight now is a time.",
+            "What time will the flight leave now?",
+            "Leave me the flight time.",
+            "Now what flight leaves me?"
+          ],
+          "answer": 1,
+          "evidence": "What time will the flight leave now",
+          "explain_vi": "\"What time will … leave?\" hỏi giờ khởi hành."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"The flight is delayed by one hour.\" What happened?",
+          "options": [
+            "The flight will go one hour later.",
+            "The flight is cancelled.",
+            "The flight is one hour early.",
+            "The gate is closed."
+          ],
+          "answer": 0,
+          "evidence": "the flight is delayed by one hour today",
+          "explain_vi": "\"Delayed\" là bị hoãn, trễ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You didn't hear the new time. What do you say?",
+          "options": [
+            "What did you say, again?",
+            "Tell me all again.",
+            "Say it louder, please.",
+            "Sorry, could you say that again? Ten thirty?"
+          ],
+          "answer": 3,
+          "evidence": "Sorry, could you say that again",
+          "explain_vi": "Nhờ nhắc lại và xác nhận lại bằng cách nói số."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"There is a café down the hall, on your left.\" Where is the café?",
+          "options": [
+            "On the right side of the gate.",
+            "Behind the staff.",
+            "Outside the airport.",
+            "Along the hall, on the left side."
+          ],
+          "answer": 3,
+          "evidence": "there is a café down the hall, on your left",
+          "explain_vi": "\"Down the hall\" là cuối hành lang."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to charge your phone. What do you say?",
+          "options": [
+            "Where is my charge now?",
+            "Phone me a charge here.",
+            "Charge here, my phone.",
+            "Can I charge my phone somewhere around here?"
+          ],
+          "answer": 3,
+          "evidence": "Can I charge my phone somewhere around here, please",
+          "explain_vi": "\"Can I … somewhere around here?\" hỏi chỗ làm việc gì đó gần đây."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You get helpful information. What do you say?",
+          "options": [
+            "I know that already.",
+            "You talk too much.",
+            "Why not earlier?",
+            "Thank you for the information."
+          ],
+          "answer": 3,
+          "evidence": "Thank you for the information",
+          "explain_vi": "Cảm ơn nhân viên khi họ thông báo."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "delayed",
+          "vi": "bị hoãn"
+        },
+        {
+          "word": "flight",
+          "vi": "chuyến bay"
+        },
+        {
+          "word": "instead",
+          "vi": "thay vì"
+        },
+        {
+          "word": "hall",
+          "vi": "hành lang"
+        },
+        {
+          "word": "charge",
+          "vi": "sạc"
+        },
+        {
+          "word": "announcement",
+          "vi": "thông báo"
+        },
+        {
+          "word": "seats",
+          "vi": "ghế ngồi"
+        }
+      ],
+      "roleplay": {
+        "partner": "Staff",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Show your boarding pass and ask if this is the right gate.",
+            "hint_vi": "Đưa thẻ lên máy bay và hỏi đây có phải cổng đúng. Gợi ý: Is this the right gate …?"
+          },
+          {
+            "line": 3,
+            "hint": "React to the delay and ask the new time.",
+            "hint_vi": "Phản ứng với việc hoãn và hỏi giờ mới. Gợi ý: What time will the flight leave?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask the staff to repeat the time.",
+            "hint_vi": "Nhờ nhân viên nhắc lại giờ. Gợi ý: Could you say that again?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask if there is a place to eat nearby.",
+            "hint_vi": "Hỏi gần đây có chỗ ăn không. Gợi ý: Is there a place to eat …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask where you can charge your phone.",
+            "hint_vi": "Hỏi chỗ sạc điện thoại. Gợi ý: Can I charge my phone …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask if they will tell you when the gate changes.",
+            "hint_vi": "Hỏi họ có báo khi cổng đổi không. Gợi ý: Will you tell us if …?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank the staff for the information.",
+            "hint_vi": "Cảm ơn nhân viên vì thông tin. Gợi ý: Thank you for the information."
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, good morning. I'd like to check in for the flight to Singapore.",
+      "vi": "Xin chào, tôi muốn làm thủ tục cho chuyến bay đi Singapore."
+    },
+    {
+      "text": "Here is my passport and my ticket on my phone, if you need it.",
+      "vi": "Đây là hộ chiếu của tôi và vé trong điện thoại."
+    },
+    {
+      "text": "I have one bag to check in and one small bag.",
+      "vi": "Tôi có một túi ký gửi và một túi nhỏ xách tay."
+    },
+    {
+      "text": "Excuse me, how many kilos can I take in my suitcase?",
+      "vi": "Tôi mang được bao nhiêu ký trong vali?"
+    },
+    {
+      "text": "Could I have a window seat near the front, please?",
+      "vi": "Cho tôi một ghế cạnh cửa sổ ở phía trước được không?"
+    },
+    {
+      "text": "Could you tell me which gate my flight leaves from, please?",
+      "vi": "Anh cho tôi biết chuyến bay của tôi ra cổng nào được không?"
+    },
+    {
+      "text": "Is there a long line for the security check today?",
+      "vi": "Hôm nay hàng kiểm tra an ninh có dài không?"
+    },
+    {
+      "text": "What time does boarding start for this flight?",
+      "vi": "Mấy giờ bắt đầu lên máy bay cho chuyến này?"
+    },
+    {
+      "text": "Sorry, my flight leaves in an hour. Can I go first?",
+      "vi": "Xin lỗi, chuyến bay của tôi cất cánh sau một giờ. Tôi đi trước được không?"
+    },
+    {
+      "text": "Good morning. May I see your passport and your booking, please?",
+      "vi": "Chào buổi sáng. Cho tôi xem hộ chiếu của bạn nhé?"
+    },
+    {
+      "text": "Of course. Here it is, and here is my booking.",
+      "vi": "Dĩ nhiên. Của tôi đây, và đây là đặt chỗ của tôi."
+    },
+    {
+      "text": "Thank you. Are you checking any bags today?",
+      "vi": "Cảm ơn. Hôm nay bạn có ký gửi túi nào không?"
+    },
+    {
+      "text": "Yes, one suitcase. Could you tell me the weight limit?",
+      "vi": "Có, một vali. Bạn cho tôi biết giới hạn cân nặng được không?"
+    },
+    {
+      "text": "It's twenty kilos in total. Please put your suitcase on the scale here.",
+      "vi": "Hai mươi ký. Hãy đặt vali của bạn lên cân."
+    },
+    {
+      "text": "Nineteen kilos, good. Which gate should I go to after check-in?",
+      "vi": "Mười chín ký, tốt. Sau đây tôi đến cổng nào?"
+    },
+    {
+      "text": "I'm sorry, madam. Your suitcase is twenty-four kilos on the scale.",
+      "vi": "Xin lỗi, thưa chị. Vali của chị nặng hai mươi bốn ký."
+    },
+    {
+      "text": "Oh no. The limit is twenty kilos, isn't it? Please help me.",
+      "vi": "Ôi không. Giới hạn là hai mươi ký, phải không? Xin hãy giúp tôi."
+    },
+    {
+      "text": "Yes, it is. You have four kilos too many.",
+      "vi": "Vâng. Chị dư bốn ký."
+    },
+    {
+      "text": "Can I take some things out and put them in my small bag?",
+      "vi": "Tôi lấy bớt đồ ra bỏ vào túi nhỏ được không?"
+    },
+    {
+      "text": "Yes, but the small bag can only weigh seven kilos in the cabin.",
+      "vi": "Được, nhưng túi nhỏ chỉ nặng được bảy ký."
+    },
+    {
+      "text": "That should be fine. My small bag is very light today, I think.",
+      "vi": "Chắc ổn thôi. Hôm nay túi nhỏ của tôi rất nhẹ."
+    },
+    {
+      "text": "Please open your suitcase over there, near the table, and move some things.",
+      "vi": "Xin chị mở vali ở đằng kia và chuyển bớt đồ."
+    },
+    {
+      "text": "Okay. I'm taking out two books and my heavy shoes right now.",
+      "vi": "Được. Tôi lấy ra hai quyển sách và đôi giày nặng."
+    },
+    {
+      "text": "Good. Please put the suitcase on the scale once again.",
+      "vi": "Tốt. Xin chị đặt vali lên cân lần nữa."
+    },
+    {
+      "text": "Is it nineteen kilos now? That's much better, I think.",
+      "vi": "Giờ mười chín ký rồi à? Tôi nghĩ tốt hơn nhiều."
+    },
+    {
+      "text": "Yes, it's fine. Here is your boarding pass, gate twelve.",
+      "vi": "Vâng, ổn rồi. Thẻ lên máy bay của chị đây, cổng mười hai."
+    },
+    {
+      "text": "Thank you very much. What time does the gate close, please?",
+      "vi": "Cảm ơn nhiều. Mấy giờ cổng đóng ạ?"
+    },
+    {
+      "text": "It closes at nine forty, so please do not be late.",
+      "vi": "Cổng đóng lúc chín giờ bốn mươi, nên xin đừng đến trễ."
+    },
+    {
+      "text": "Please be at the gate well before that time. The plane leaves soon after.",
+      "vi": "Xin chị có mặt ở cổng trước giờ đó. Máy bay cất cánh ngay sau đó."
+    },
+    {
+      "text": "I will. Thank you for your patience. Have a good day.",
+      "vi": "Tôi sẽ có mặt. Cảm ơn sự kiên nhẫn của anh. Chúc anh một ngày tốt lành."
+    },
+    {
+      "text": "Good evening. Can I see your boarding pass, please?",
+      "vi": "Chào buổi tối. Cho tôi xem thẻ lên máy bay của bạn nhé?"
+    },
+    {
+      "text": "Here it is. Is this the right gate for the flight to Tokyo?",
+      "vi": "Của tôi đây. Đây có phải cổng đúng cho chuyến bay đi Tokyo không?"
+    },
+    {
+      "text": "Yes, madam, but the flight is delayed by one hour today.",
+      "vi": "Vâng, thưa chị, nhưng hôm nay chuyến bay bị hoãn một giờ."
+    },
+    {
+      "text": "Delayed? What time will the flight leave now?",
+      "vi": "Bị hoãn sao? Giờ mấy giờ chuyến bay sẽ cất cánh?"
+    },
+    {
+      "text": "It will leave at ten thirty instead of nine thirty.",
+      "vi": "Nó sẽ cất cánh lúc mười giờ ba mươi thay vì chín giờ ba mươi."
+    },
+    {
+      "text": "Sorry, could you say that again? Ten thirty?",
+      "vi": "Xin lỗi, bạn nói lại được không? Mười giờ ba mươi?"
+    },
+    {
+      "text": "Yes, that's right. Boarding starts at ten, and it is at this gate.",
+      "vi": "Đúng rồi. Lên máy bay bắt đầu lúc mười giờ, ở cổng này."
+    },
+    {
+      "text": "I see. Is there a place to eat or drink near this gate?",
+      "vi": "Tôi hiểu. Gần cổng này có chỗ ăn không?"
+    },
+    {
+      "text": "Yes, there is a café down the hall, on your left, next to the shop.",
+      "vi": "Có, có một quán cà phê cuối hành lang, bên trái bạn, cạnh cửa hàng."
+    },
+    {
+      "text": "Great. Can I charge my phone somewhere around here, please?",
+      "vi": "Tuyệt. Tôi sạc điện thoại ở đâu quanh đây được không?"
+    },
+    {
+      "text": "You can use the charging points by the seats over there.",
+      "vi": "Bạn có thể dùng các ổ sạc cạnh ghế ở đằng kia."
+    },
+    {
+      "text": "Thank you. Will you tell us if the gate changes?",
+      "vi": "Cảm ơn. Bạn sẽ báo cho chúng tôi nếu cổng đổi không?"
+    },
+    {
+      "text": "Yes, we will make an announcement and also send a message.",
+      "vi": "Có, chúng tôi sẽ thông báo và cũng gửi tin nhắn."
+    },
+    {
+      "text": "Perfect. I will wait here. Thank you for the information.",
+      "vi": "Tuyệt. Tôi sẽ chờ ở đây. Cảm ơn bạn vì thông tin."
+    },
+    {
+      "text": "You're welcome. Sorry about the delay, and enjoy your flight.",
+      "vi": "Không có chi. Xin lỗi vì sự chậm trễ, và chúc bạn bay vui vẻ."
+    }
+  ]
+}

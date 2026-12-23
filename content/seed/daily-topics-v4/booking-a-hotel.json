@@ -1,0 +1,865 @@
+{
+  "title": "Booking and checking in to a hotel",
+  "title_vi": "Đặt và nhận phòng khách sạn",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Đặt phòng và hỏi giá, số đêm",
+    "Nhận phòng và hỏi giờ ăn sáng, mật khẩu wifi",
+    "Báo phòng có sự cố và xin đổi phòng",
+    "Trả phòng và hỏi hoá đơn"
+  ],
+  "lessons": [
+    {
+      "title": "Hotel phrases",
+      "title_vi": "Mẫu câu đặt và nhận phòng",
+      "kind": "phrases",
+      "speakers": [
+        "Reception",
+        "Guest"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, I'd like to book a double room for two nights.",
+          "vi": "Xin chào, tôi muốn đặt một phòng đôi cho hai đêm.",
+          "use_vi": "Đặt phòng.",
+          "register": "polite"
+        },
+        {
+          "text": "How much is the room per night, with breakfast?",
+          "vi": "Phòng giá bao nhiêu một đêm, có bao gồm bữa sáng không?",
+          "use_vi": "Hỏi giá.",
+          "register": "neutral"
+        },
+        {
+          "text": "I have a reservation under the name Wilson.",
+          "vi": "Tôi có đặt phòng dưới tên Wilson.",
+          "use_vi": "Nhận phòng.",
+          "register": "neutral"
+        },
+        {
+          "text": "What time is breakfast in the morning, and where do we eat it?",
+          "vi": "Mấy giờ ăn sáng, và chúng tôi ăn ở đâu?",
+          "use_vi": "Hỏi giờ ăn sáng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you give me the wifi password, please?",
+          "vi": "Cho tôi xin mật khẩu wifi được không?",
+          "use_vi": "Hỏi wifi.",
+          "register": "polite"
+        },
+        {
+          "text": "What time is check-out tomorrow morning?",
+          "vi": "Mai mấy giờ phải trả phòng?",
+          "use_vi": "Hỏi giờ trả phòng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I leave my bag here until the afternoon?",
+          "vi": "Tôi gửi túi ở đây đến chiều được không?",
+          "use_vi": "Gửi hành lý.",
+          "register": "polite"
+        },
+        {
+          "text": "Excuse me, there is no hot water in my bathroom.",
+          "vi": "Xin lỗi, phòng tắm của tôi không có nước nóng.",
+          "use_vi": "Báo sự cố.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I change to a quieter room, if you have one?",
+          "vi": "Tôi đổi sang phòng yên tĩnh hơn được không, nếu còn?",
+          "use_vi": "Xin đổi phòng.",
+          "register": "polite"
+        },
+        {
+          "text": "Could I have the bill for my stay, please?",
+          "vi": "Cho tôi xin hoá đơn cho kỳ nghỉ của tôi nhé?",
+          "use_vi": "Xin hoá đơn.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good evening, welcome to the Lotus Hotel. Do you have a booking?",
+          "vi": "Chào buổi tối, chào mừng đến khách sạn Lotus. Anh có đặt phòng chưa?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Yes, I do. I booked a room for two nights on the internet.",
+          "vi": "Rồi. Tôi đã đặt phòng hai đêm trên mạng.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "May I see your passport, please? Your room is on the third floor.",
+          "vi": "Cho tôi xem hộ chiếu của anh nhé? Phòng của anh ở tầng ba.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Thank you. Does the room have a nice view of the city?",
+          "vi": "Cảm ơn. Phòng có nhìn ra thành phố đẹp không?",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Yes, it does. Here is your key, and the lift is on the right, past the café.",
+          "vi": "Có ạ. Chìa khoá của anh đây, và thang máy ở bên phải.",
+          "speaker": "Reception"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to book a room for two nights. What do you say?",
+          "options": [
+            "Two nights is a double hello.",
+            "Hello, I'd like to book a double room for two nights.",
+            "I book you for two.",
+            "The room is my night."
+          ],
+          "answer": 1,
+          "evidence": "I'd like to book a double room for two nights",
+          "explain_vi": "\"I'd like to book …\" là câu đặt phòng lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist says, \"Your room is on the third floor.\" Where is the room?",
+          "options": [
+            "In the lobby.",
+            "On the first floor.",
+            "Three floors up from the ground floor.",
+            "Outside the hotel."
+          ],
+          "answer": 2,
+          "evidence": "Your room is on the third floor",
+          "explain_vi": "\"Third floor\" là tầng ba."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want the wifi password. What do you say?",
+          "options": [
+            "Wifi, give me now.",
+            "Could you give me the wifi password, please?",
+            "I need wifi, fast.",
+            "Your wifi is slow."
+          ],
+          "answer": 1,
+          "evidence": "Could you give me the wifi password, please",
+          "explain_vi": "\"Could you give me …, please?\" lịch sự khi xin thứ gì."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The guest says, \"I have a reservation under the name Wilson.\" What does he mean?",
+          "options": [
+            "The room was booked with the name Wilson.",
+            "He wants to rent the name Wilson.",
+            "He is the hotel owner.",
+            "He lost his reservation."
+          ],
+          "answer": 0,
+          "evidence": "I have a reservation under the name Wilson",
+          "explain_vi": "\"Reservation\" là đặt chỗ trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to leave your bag after check-out. What do you say?",
+          "options": [
+            "The bag is here, mine.",
+            "Could I leave my bag here until the afternoon?",
+            "I leave a bag, after.",
+            "Bag, please keep now."
+          ],
+          "answer": 1,
+          "evidence": "Could I leave my bag here until the afternoon",
+          "explain_vi": "\"Could I leave …?\" hỏi gửi đồ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to know the check-out time. What do you say?",
+          "options": [
+            "Out check, what time?",
+            "Tell me when I leave.",
+            "I leave tomorrow, ok?",
+            "What time is check-out tomorrow morning?"
+          ],
+          "answer": 3,
+          "evidence": "What time is check-out tomorrow morning",
+          "explain_vi": "\"What time is …?\" hỏi giờ giấc."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "reservation",
+          "vi": "đặt phòng trước"
+        },
+        {
+          "word": "double room",
+          "vi": "phòng đôi"
+        },
+        {
+          "word": "breakfast",
+          "vi": "bữa sáng"
+        },
+        {
+          "word": "password",
+          "vi": "mật khẩu"
+        },
+        {
+          "word": "check-out",
+          "vi": "trả phòng"
+        },
+        {
+          "word": "key",
+          "vi": "chìa khoá"
+        },
+        {
+          "word": "floor",
+          "vi": "tầng"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Room problem",
+      "title_vi": "Phòng có sự cố",
+      "kind": "dialogue",
+      "speakers": [
+        "Reception",
+        "Guest"
+      ],
+      "sentences": [
+        {
+          "text": "Good evening, reception. How can I help you?",
+          "vi": "Chào buổi tối, lễ tân đây. Tôi giúp gì được cho anh?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Hello. I'm in room four-oh-five. The air conditioner doesn't work.",
+          "vi": "Xin chào. Tôi ở phòng bốn không năm. Máy lạnh không chạy.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "I'm very sorry about that, sir. Did you try the remote control?",
+          "vi": "Tôi rất xin lỗi anh. Anh đã thử điều khiển chưa?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Yes, I changed the batteries, but the room is still very hot.",
+          "vi": "Rồi, tôi đã thay pin, nhưng phòng vẫn rất nóng.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "I understand. I will send someone to check it right now.",
+          "vi": "Tôi hiểu. Tôi sẽ cử người đến kiểm tra ngay bây giờ.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "How long will it take? I'm very tired and I want to sleep.",
+          "vi": "Mất bao lâu ạ? Tôi rất mệt và muốn ngủ.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "About fifteen minutes. Or I can move you to another room.",
+          "vi": "Khoảng mười lăm phút. Hoặc tôi có thể chuyển anh sang phòng khác.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Another room would be better. Is there a quiet room on a high floor?",
+          "vi": "Phòng khác thì tốt hơn. Có phòng yên tĩnh ở tầng cao không?",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Yes, room seven-twelve is free. It has a nice view of the river.",
+          "vi": "Có, phòng bảy mười hai còn trống. Nó có tầm nhìn đẹp ra sông.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "That sounds perfect. Can someone help me with my bags?",
+          "vi": "Nghe tuyệt đấy. Có ai giúp tôi xách túi được không?",
+          "speaker": "Guest"
+        },
+        {
+          "text": "Of course. A porter will come to your room in two minutes.",
+          "vi": "Dĩ nhiên. Nhân viên sẽ đến phòng anh sau hai phút.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Thank you. Will I pay anything extra for the new room?",
+          "vi": "Cảm ơn. Tôi có phải trả thêm gì cho phòng mới không?",
+          "speaker": "Guest"
+        },
+        {
+          "text": "No, sir. There is no extra charge, and we are sorry again.",
+          "vi": "Không, thưa anh. Không tính thêm tiền, và chúng tôi xin lỗi lần nữa.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "That's very kind. I appreciate your quick help tonight.",
+          "vi": "Anh thật tốt. Tôi rất cảm kích sự giúp đỡ nhanh chóng tối nay.",
+          "speaker": "Guest"
+        },
+        {
+          "text": "You're welcome. Please call us again if you need anything.",
+          "vi": "Không có chi. Xin gọi chúng tôi nếu anh cần gì.",
+          "speaker": "Reception"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist says, \"I can move you to another room.\" What does that mean?",
+          "options": [
+            "You must leave the hotel.",
+            "You can stay for free.",
+            "You can change to a different room.",
+            "The room is broken forever."
+          ],
+          "answer": 2,
+          "evidence": "I can move you to another room",
+          "explain_vi": "\"Move you\" là chuyển phòng cho bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The air conditioner doesn't work. What do you say?",
+          "options": [
+            "The air is not my room.",
+            "The air conditioner doesn't work.",
+            "Conditioner is a hot.",
+            "I do not work, air."
+          ],
+          "answer": 1,
+          "evidence": "The air conditioner doesn't work",
+          "explain_vi": "Nói rõ cái gì hỏng để được giúp nhanh."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to know if you pay more for the new room. What do you say?",
+          "options": [
+            "Do you want my money?",
+            "Will I pay anything extra for the new room?",
+            "I pay for nothing.",
+            "Extra is a new room."
+          ],
+          "answer": 1,
+          "evidence": "Will I pay anything extra for the new room",
+          "explain_vi": "\"Will I pay anything extra?\" hỏi có phụ phí không."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist says, \"There is no extra charge.\" What does she mean?",
+          "options": [
+            "You do not pay more money.",
+            "You pay double.",
+            "There is no room.",
+            "The charge is lost."
+          ],
+          "answer": 0,
+          "evidence": "There is no extra charge",
+          "explain_vi": "\"No extra charge\" là không tính thêm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a quiet room on a high floor. What do you say?",
+          "options": [
+            "Quiet is high, where?",
+            "Is there a quiet room on a high floor?",
+            "High floor, do you?",
+            "The room is my floor."
+          ],
+          "answer": 1,
+          "evidence": "Is there a quiet room on a high floor",
+          "explain_vi": "\"Is there …?\" hỏi xem có không."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The staff solved the problem. What do you say?",
+          "options": [
+            "Finally, you moved.",
+            "I want more rooms.",
+            "The hotel is bad.",
+            "That's very kind. I appreciate your quick help tonight."
+          ],
+          "answer": 3,
+          "evidence": "I appreciate your quick help tonight",
+          "explain_vi": "Cảm ơn và khen nhanh giúp tạo thiện cảm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "air conditioner",
+          "vi": "máy lạnh"
+        },
+        {
+          "word": "remote control",
+          "vi": "điều khiển"
+        },
+        {
+          "word": "batteries",
+          "vi": "pin"
+        },
+        {
+          "word": "quiet",
+          "vi": "yên tĩnh"
+        },
+        {
+          "word": "porter",
+          "vi": "nhân viên xách đồ"
+        },
+        {
+          "word": "extra charge",
+          "vi": "phụ phí"
+        },
+        {
+          "word": "view",
+          "vi": "tầm nhìn"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: check-in",
+      "title_vi": "Nhập vai: nhận phòng",
+      "kind": "roleplay",
+      "speakers": [
+        "Reception",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a hotel you stayed in or want to visit. Say you have a booking, ask for the wifi password, and ask the check-out time.",
+        "q_vi": "Nghĩ về một khách sạn bạn đã ở hoặc muốn đến. Nói bạn có đặt phòng, xin mật khẩu wifi, hỏi giờ trả phòng.",
+        "sample": "Hello. I have a reservation under the name Linh. Could you give me the wifi password, please? What time is check-out tomorrow? Thank you.",
+        "sample_vi": "Xin chào. Tôi có đặt phòng dưới tên Linh. Cho tôi xin mật khẩu wifi được không? Mai mấy giờ trả phòng? Cảm ơn."
+      },
+      "sentences": [
+        {
+          "text": "Good afternoon. Welcome to the Sunrise Hotel. May I help you?",
+          "vi": "Chào buổi chiều. Chào mừng đến khách sạn Sunrise. Tôi giúp gì được ạ?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Hello. I have a reservation under the name Tran.",
+          "vi": "Xin chào. Tôi có đặt phòng dưới tên Trần.",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, Mr. Tran. We have a single room for three nights, correct?",
+          "vi": "Vâng, anh Trần. Một phòng đơn ba đêm, đúng không ạ?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "That's right. Does the price include breakfast for the two of us?",
+          "vi": "Đúng rồi. Giá có bao gồm bữa sáng không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, it does. Breakfast is from six thirty to ten in the restaurant.",
+          "vi": "Có. Bữa sáng từ sáu giờ ba mươi đến mười giờ ở nhà hàng.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Great. Could you give me the wifi password, please?",
+          "vi": "Tuyệt. Cho tôi xin mật khẩu wifi được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. The password is on this card with your room key.",
+          "vi": "Dĩ nhiên. Mật khẩu có trên tấm thẻ này cùng chìa khoá phòng.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Thank you. Is there a lift, or should I use the stairs?",
+          "vi": "Cảm ơn. Có thang máy không, hay tôi đi cầu thang?",
+          "speaker": "You"
+        },
+        {
+          "text": "The lift is on your left. Your room is number two-ten.",
+          "vi": "Thang máy bên trái anh. Phòng của anh là số hai trăm mười.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Sorry, could you repeat the room number? Two-ten?",
+          "vi": "Xin lỗi, anh nhắc lại số phòng được không? Hai trăm mười?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, that's correct. Is there anything else I can do for you today?",
+          "vi": "Vâng, đúng rồi. Còn gì tôi có thể giúp anh không?",
+          "speaker": "Reception"
+        },
+        {
+          "text": "Yes. What time is check-out on the last day?",
+          "vi": "Có. Ngày cuối mấy giờ trả phòng?",
+          "speaker": "You"
+        },
+        {
+          "text": "Check-out is at noon. You can leave your bags here at the desk after that.",
+          "vi": "Trả phòng lúc mười hai giờ trưa. Sau đó anh gửi túi ở đây được.",
+          "speaker": "Reception"
+        },
+        {
+          "text": "That's very helpful. Thank you for your kind service.",
+          "vi": "Rất hữu ích. Cảm ơn sự phục vụ tận tình của chị.",
+          "speaker": "You"
+        },
+        {
+          "text": "My pleasure. Enjoy your stay with us at the Sunrise Hotel.",
+          "vi": "Rất vui được giúp. Chúc anh ở vui vẻ tại khách sạn Sunrise.",
+          "speaker": "Reception"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You arrive at the hotel with a booking. What do you say?",
+          "options": [
+            "My name is a reservation.",
+            "Tran is my hotel.",
+            "Book me under Tran.",
+            "I have a reservation under the name Tran."
+          ],
+          "answer": 3,
+          "evidence": "I have a reservation under the name Tran",
+          "explain_vi": "Nói tên đặt phòng để lễ tân tìm nhanh."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist says, \"Check-out is at noon.\" What time is that?",
+          "options": [
+            "Twelve o'clock at night.",
+            "Twelve o'clock in the day.",
+            "Ten in the morning.",
+            "Six in the evening."
+          ],
+          "answer": 1,
+          "evidence": "Check-out is at noon",
+          "explain_vi": "\"Noon\" là mười hai giờ trưa."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to ask about the lift. What do you say?",
+          "options": [
+            "Where is my lift now?",
+            "Lift me to the floor.",
+            "Stairs are bad.",
+            "Is there a lift, or should I use the stairs?"
+          ],
+          "answer": 3,
+          "evidence": "Is there a lift, or should I use the stairs",
+          "explain_vi": "\"Is there …, or should I …?\" hỏi lịch sự hai lựa chọn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"The password is on this card with your room key.\" Where is the password?",
+          "options": [
+            "In the restaurant.",
+            "On the lift.",
+            "In your bag.",
+            "On the card with the key."
+          ],
+          "answer": 3,
+          "evidence": "The password is on this card with your room key",
+          "explain_vi": "\"On this card\" là ở trên tấm thẻ này."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to check the room number. What do you say?",
+          "options": [
+            "Room number, ten-two.",
+            "Number again, me.",
+            "Repeat me the number.",
+            "Sorry, could you repeat the room number? Two-ten?"
+          ],
+          "answer": 3,
+          "evidence": "could you repeat the room number",
+          "explain_vi": "Xác nhận lại số phòng để khỏi nhầm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The receptionist was very helpful. What do you say?",
+          "options": [
+            "Thank you for your kind service.",
+            "You are very slow.",
+            "I do not need that.",
+            "Bye, receptionist."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for your kind service",
+          "explain_vi": "Khen sự phục vụ tạo thiện cảm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "single room",
+          "vi": "phòng đơn"
+        },
+        {
+          "word": "correct",
+          "vi": "đúng"
+        },
+        {
+          "word": "include",
+          "vi": "bao gồm"
+        },
+        {
+          "word": "stairs",
+          "vi": "cầu thang"
+        },
+        {
+          "word": "lift",
+          "vi": "thang máy"
+        },
+        {
+          "word": "noon",
+          "vi": "giữa trưa"
+        },
+        {
+          "word": "stay",
+          "vi": "kỳ nghỉ"
+        }
+      ],
+      "roleplay": {
+        "partner": "Reception",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say who the reservation is under.",
+            "hint_vi": "Nói đặt phòng dưới tên ai. Gợi ý: I have a reservation under …"
+          },
+          {
+            "line": 3,
+            "hint": "Say that's right and ask about breakfast.",
+            "hint_vi": "Nói đúng rồi và hỏi bữa sáng. Gợi ý: Does the price include breakfast?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask for the wifi password.",
+            "hint_vi": "Xin mật khẩu wifi. Gợi ý: Could you give me the wifi password?"
+          },
+          {
+            "line": 7,
+            "hint": "Thank her and ask about the lift.",
+            "hint_vi": "Cảm ơn và hỏi thang máy. Gợi ý: Is there a lift …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask her to repeat the room number.",
+            "hint_vi": "Nhờ chị nhắc lại số phòng. Gợi ý: Could you repeat …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask about check-out time.",
+            "hint_vi": "Hỏi giờ trả phòng. Gợi ý: What time is check-out?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank her for the service.",
+            "hint_vi": "Cảm ơn chị vì sự phục vụ. Gợi ý: Thank you for your kind service."
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, I'd like to book a double room for two nights.",
+      "vi": "Xin chào, tôi muốn đặt một phòng đôi cho hai đêm."
+    },
+    {
+      "text": "How much is the room per night, with breakfast?",
+      "vi": "Phòng giá bao nhiêu một đêm, có bao gồm bữa sáng không?"
+    },
+    {
+      "text": "I have a reservation under the name Wilson.",
+      "vi": "Tôi có đặt phòng dưới tên Wilson."
+    },
+    {
+      "text": "What time is breakfast in the morning, and where do we eat it?",
+      "vi": "Mấy giờ ăn sáng, và chúng tôi ăn ở đâu?"
+    },
+    {
+      "text": "Could you give me the wifi password, please?",
+      "vi": "Cho tôi xin mật khẩu wifi được không?"
+    },
+    {
+      "text": "What time is check-out tomorrow morning?",
+      "vi": "Mai mấy giờ phải trả phòng?"
+    },
+    {
+      "text": "Could I leave my bag here until the afternoon?",
+      "vi": "Tôi gửi túi ở đây đến chiều được không?"
+    },
+    {
+      "text": "Excuse me, there is no hot water in my bathroom.",
+      "vi": "Xin lỗi, phòng tắm của tôi không có nước nóng."
+    },
+    {
+      "text": "Could I change to a quieter room, if you have one?",
+      "vi": "Tôi đổi sang phòng yên tĩnh hơn được không, nếu còn?"
+    },
+    {
+      "text": "Could I have the bill for my stay, please?",
+      "vi": "Cho tôi xin hoá đơn cho kỳ nghỉ của tôi nhé?"
+    },
+    {
+      "text": "Good evening, welcome to the Lotus Hotel. Do you have a booking?",
+      "vi": "Chào buổi tối, chào mừng đến khách sạn Lotus. Anh có đặt phòng chưa?"
+    },
+    {
+      "text": "Yes, I do. I booked a room for two nights on the internet.",
+      "vi": "Rồi. Tôi đã đặt phòng hai đêm trên mạng."
+    },
+    {
+      "text": "May I see your passport, please? Your room is on the third floor.",
+      "vi": "Cho tôi xem hộ chiếu của anh nhé? Phòng của anh ở tầng ba."
+    },
+    {
+      "text": "Thank you. Does the room have a nice view of the city?",
+      "vi": "Cảm ơn. Phòng có nhìn ra thành phố đẹp không?"
+    },
+    {
+      "text": "Yes, it does. Here is your key, and the lift is on the right, past the café.",
+      "vi": "Có ạ. Chìa khoá của anh đây, và thang máy ở bên phải."
+    },
+    {
+      "text": "Good evening, reception. How can I help you?",
+      "vi": "Chào buổi tối, lễ tân đây. Tôi giúp gì được cho anh?"
+    },
+    {
+      "text": "Hello. I'm in room four-oh-five. The air conditioner doesn't work.",
+      "vi": "Xin chào. Tôi ở phòng bốn không năm. Máy lạnh không chạy."
+    },
+    {
+      "text": "I'm very sorry about that, sir. Did you try the remote control?",
+      "vi": "Tôi rất xin lỗi anh. Anh đã thử điều khiển chưa?"
+    },
+    {
+      "text": "Yes, I changed the batteries, but the room is still very hot.",
+      "vi": "Rồi, tôi đã thay pin, nhưng phòng vẫn rất nóng."
+    },
+    {
+      "text": "I understand. I will send someone to check it right now.",
+      "vi": "Tôi hiểu. Tôi sẽ cử người đến kiểm tra ngay bây giờ."
+    },
+    {
+      "text": "How long will it take? I'm very tired and I want to sleep.",
+      "vi": "Mất bao lâu ạ? Tôi rất mệt và muốn ngủ."
+    },
+    {
+      "text": "About fifteen minutes. Or I can move you to another room.",
+      "vi": "Khoảng mười lăm phút. Hoặc tôi có thể chuyển anh sang phòng khác."
+    },
+    {
+      "text": "Another room would be better. Is there a quiet room on a high floor?",
+      "vi": "Phòng khác thì tốt hơn. Có phòng yên tĩnh ở tầng cao không?"
+    },
+    {
+      "text": "Yes, room seven-twelve is free. It has a nice view of the river.",
+      "vi": "Có, phòng bảy mười hai còn trống. Nó có tầm nhìn đẹp ra sông."
+    },
+    {
+      "text": "That sounds perfect. Can someone help me with my bags?",
+      "vi": "Nghe tuyệt đấy. Có ai giúp tôi xách túi được không?"
+    },
+    {
+      "text": "Of course. A porter will come to your room in two minutes.",
+      "vi": "Dĩ nhiên. Nhân viên sẽ đến phòng anh sau hai phút."
+    },
+    {
+      "text": "Thank you. Will I pay anything extra for the new room?",
+      "vi": "Cảm ơn. Tôi có phải trả thêm gì cho phòng mới không?"
+    },
+    {
+      "text": "No, sir. There is no extra charge, and we are sorry again.",
+      "vi": "Không, thưa anh. Không tính thêm tiền, và chúng tôi xin lỗi lần nữa."
+    },
+    {
+      "text": "That's very kind. I appreciate your quick help tonight.",
+      "vi": "Anh thật tốt. Tôi rất cảm kích sự giúp đỡ nhanh chóng tối nay."
+    },
+    {
+      "text": "You're welcome. Please call us again if you need anything.",
+      "vi": "Không có chi. Xin gọi chúng tôi nếu anh cần gì."
+    },
+    {
+      "text": "Good afternoon. Welcome to the Sunrise Hotel. May I help you?",
+      "vi": "Chào buổi chiều. Chào mừng đến khách sạn Sunrise. Tôi giúp gì được ạ?"
+    },
+    {
+      "text": "Hello. I have a reservation under the name Tran.",
+      "vi": "Xin chào. Tôi có đặt phòng dưới tên Trần."
+    },
+    {
+      "text": "Yes, Mr. Tran. We have a single room for three nights, correct?",
+      "vi": "Vâng, anh Trần. Một phòng đơn ba đêm, đúng không ạ?"
+    },
+    {
+      "text": "That's right. Does the price include breakfast for the two of us?",
+      "vi": "Đúng rồi. Giá có bao gồm bữa sáng không?"
+    },
+    {
+      "text": "Yes, it does. Breakfast is from six thirty to ten in the restaurant.",
+      "vi": "Có. Bữa sáng từ sáu giờ ba mươi đến mười giờ ở nhà hàng."
+    },
+    {
+      "text": "Great. Could you give me the wifi password, please?",
+      "vi": "Tuyệt. Cho tôi xin mật khẩu wifi được không?"
+    },
+    {
+      "text": "Of course. The password is on this card with your room key.",
+      "vi": "Dĩ nhiên. Mật khẩu có trên tấm thẻ này cùng chìa khoá phòng."
+    },
+    {
+      "text": "Thank you. Is there a lift, or should I use the stairs?",
+      "vi": "Cảm ơn. Có thang máy không, hay tôi đi cầu thang?"
+    },
+    {
+      "text": "The lift is on your left. Your room is number two-ten.",
+      "vi": "Thang máy bên trái anh. Phòng của anh là số hai trăm mười."
+    },
+    {
+      "text": "Sorry, could you repeat the room number? Two-ten?",
+      "vi": "Xin lỗi, anh nhắc lại số phòng được không? Hai trăm mười?"
+    },
+    {
+      "text": "Yes, that's correct. Is there anything else I can do for you today?",
+      "vi": "Vâng, đúng rồi. Còn gì tôi có thể giúp anh không?"
+    },
+    {
+      "text": "Yes. What time is check-out on the last day?",
+      "vi": "Có. Ngày cuối mấy giờ trả phòng?"
+    },
+    {
+      "text": "Check-out is at noon. You can leave your bags here at the desk after that.",
+      "vi": "Trả phòng lúc mười hai giờ trưa. Sau đó anh gửi túi ở đây được."
+    },
+    {
+      "text": "That's very helpful. Thank you for your kind service.",
+      "vi": "Rất hữu ích. Cảm ơn sự phục vụ tận tình của chị."
+    },
+    {
+      "text": "My pleasure. Enjoy your stay with us at the Sunrise Hotel.",
+      "vi": "Rất vui được giúp. Chúc anh ở vui vẻ tại khách sạn Sunrise."
+    }
+  ]
+}
