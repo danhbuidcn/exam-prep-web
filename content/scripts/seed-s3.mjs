@@ -190,34 +190,63 @@ if (run("dictation")) {
   console.log(`${cloud ? "cloud" : "local"} dictation audio: ${uploaded} uploaded, ${missing} missing (run scripts/gen-dictation-audio.sh)`);
 }
 
-// ---- Daily topics (shadowing page "Hằng ngày"): dictation_items rows with source "daily-topic" ----
+// ---- Daily topics (page "Hằng ngày"): dictation_items rows with source "daily-topic"; v4 = goals + 3 lessons ----
+const TOPIC_GROUPS = {
+  "Chào hỏi & làm quen": "greetings",
+  "Sức khoẻ": "health",
+  "Mua sắm": "shopping",
+  "Đi lại": "travel",
+  "Ăn uống": "food",
+  "Công việc": "work",
+  "Nhà ở & dịch vụ": "home",
+  "Quan hệ & xã giao": "social",
+  "Giải trí & bạn bè": "fun",
+};
 if (run("daily-topics")) {
-  const dir = path.join(seed, "daily-topics");
-  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : [];
+  const dir = path.join(seed, "daily-topics-v4");
+  const topics = (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : []).map((f) => ({ slug: f.replace(/\.json$/, ""), d: read(path.join(dir, f)) }));
+  const groupOrder = Object.keys(TOPIC_GROUPS);
+  topics.sort((a, b) => groupOrder.indexOf(a.d.group) - groupOrder.indexOf(b.d.group));
   const rows = [];
   let uploaded = 0;
   let missing = 0;
-  for (const [i, f] of files.entries()) {
-    const d = read(path.join(dir, f));
-    const slug = f.replace(/\.json$/, "");
+  for (const [i, { slug, d }] of topics.entries()) {
     const id = uid(`daily-topic:ielts:${slug}`);
-    const sentences = [];
-    for (const [n, s] of d.sentences.entries()) {
-      const name = dictationAudioName(n, s.text);
+    if (!TOPIC_GROUPS[d.group]) throw new Error(`${slug}: unknown group ${d.group}`);
+    // mp3 order = for each lesson: its phrases, then its sentences (same as the flat list below)
+    let n = 0;
+    const withAudio = (item, lesson) => {
+      const name = dictationAudioName(n, item.text);
+      n += 1;
       const local = path.join(seed, "daily-topics-audio", slug, name);
-      let audioPath = null;
-      if (existsSync(local)) {
-        audioPath = `daily-topics/${id}/${name}`;
-        const { error } = await db.storage.from("audio").upload(audioPath, readFileSync(local), { contentType: "audio/mpeg", upsert: true, cacheControl: "31536000" });
-        if (error) throw new Error(`audio ${audioPath}: ${error.message}`);
-        uploaded += 1;
-      } else missing += 1;
-      sentences.push({ text: s.text, blanks: [], variants: {}, vi: s.vi, audio_path: audioPath, start_ms: null, end_ms: null });
+      if (!existsSync(local)) {
+        missing += 1;
+        return { ...item, audio_path: null, lesson };
+      }
+      return { ...item, audio_path: `daily-topics/${id}/${name}`, lesson, local };
+    };
+    const lessons = d.lessons.map((lesson, li) => ({
+      ...lesson,
+      phrases: lesson.phrases?.map((p) => withAudio(p, li)),
+      sentences: lesson.sentences.map((s) => withAudio(s, li)),
+    }));
+    const flat = lessons.flatMap((lesson) => [...(lesson.phrases ?? []), ...lesson.sentences]);
+    for (const item of flat) {
+      if (!item.local) continue;
+      const { error } = await db.storage.from("audio").upload(item.audio_path, readFileSync(item.local), { contentType: "audio/mpeg", upsert: true, cacheControl: "31536000" });
+      if (error) throw new Error(`audio ${item.audio_path}: ${error.message}`);
+      uploaded += 1;
     }
-    rows.push({ id, program: "ielts", title: d.title, title_vi: d.title_vi, cefr: d.cefr, topic: d.topic, sentences, sort_order: i, ...ORIGINAL, source: "daily-topic" });
+    const sentences = flat.map((s) => ({ text: s.text, blanks: [], variants: {}, vi: s.vi, audio_path: s.audio_path, lesson: s.lesson, start_ms: null, end_ms: null }));
+    const clean = lessons.map((lesson) => ({
+      ...lesson,
+      phrases: lesson.phrases?.map(({ local, ...p }) => p),
+      sentences: lesson.sentences.map(({ local, ...s }) => s),
+    }));
+    rows.push({ id, program: "ielts", title: d.title, title_vi: d.title_vi, cefr: d.cefr, topic: TOPIC_GROUPS[d.group], goals: d.goals, lessons: clean, sentences, sort_order: i, ...ORIGINAL, source: "daily-topic" });
   }
   await upsert("dictation_items", rows);
-  console.log(`${cloud ? "cloud" : "local"} daily-topics audio: ${uploaded} uploaded, ${missing} missing`);
+  console.log(`${cloud ? "cloud" : "local"} daily-topics: ${rows.length} topics, audio ${uploaded} uploaded, ${missing} missing`);
 }
 
 // ---- Collocations, phrasal verbs, ideas ----
