@@ -110,12 +110,8 @@
 .tp-rq { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .tp-rr .btn { min-height: 44px; }
 .tp-fb { align-items: flex-start; }
-/* Key pop up: the shared dialog (centre box on desktop/tablet); on phone it slides up from the bottom so Save stays above the keyboard. */
+/* Key pop up: the shared dialog, centred on every size (phone: 16 px side margin, max 85% tall). Body scrolls; Save/Cancel stay fixed at the bottom of the box. */
+.bsheet.tp-pop { max-height: 85%; }
 .tp-pop .tp-form { padding: 0; }
+.tp-pop .tp-fa { position: sticky; bottom: -20px; background: var(--card); padding: 8px 0 20px; margin-bottom: -20px; }
 .tp-max { color: var(--muted-fg); display: block; margin-top: 8px; }
-@container app (max-width:767px) {
-  .bsheet.tp-pop { left: 0; right: 0; top: auto; bottom: 0; transform: none; max-height: 92%; border-radius: var(--radius-dialog) var(--radius-dialog) 0 0; animation: tp-up .22s ease-out; }
-  .tp-pop .bsbody { padding-bottom: 24px; }
-}
-@keyframes tp-up { from { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { .bsheet.tp-pop { animation: none; } }

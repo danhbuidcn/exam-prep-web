@@ -52,7 +52,7 @@ Còn lại: chờ owner duyệt ảnh `ok` rồi mới sửa code app (apps/web)
 Title: feat(design): add-key and change-model as pop up in API key mockup
 
 ### Summary
-- Mockup "Cài đặt › API key": "Thêm key" and "Đổi model" now open a pop up (shared dialog) instead of an inline form. Desktop/tablet: centered 480 px box. Phone (390 px): bottom sheet.
+- Mockup "Cài đặt › API key": "Thêm key" and "Đổi model" now open a pop up (shared dialog) instead of an inline form. Centered on every size: 480 px box on desktop/tablet; on phone (390 px) 16 px side margin, max 85% tall, body scrolls, Save/Cancel pinned at the box bottom.
 - Close with ×, Esc or the dark background; Save closes it and shows a toast. Errors (empty key, non-https address, empty model) show inside the pop up. With 5 keys the "Thêm key" button is disabled with "Tối đa 5 key".
 - New demo screens `form=error`, `form=full`; 36 screenshots in `docs/specs/design/screenshots/ai-keys-v3/` (6 states × 390/768/1440 × light/dark).
 
@@ -67,5 +67,13 @@ Title: feat(design): add-key and change-model as pop up in API key mockup
 ## Mục: Sửa theo góp ý
 Owner (2026-12-23): "pop up ở giữa màn hình". Điện thoại 390 px cũng là hộp GIỮA màn (bỏ tấm trượt từ dưới); rộng ~ màn trừ 16 px mỗi bên, cao tối đa ~85% màn, phần thân cuộn được, nút Lưu/Huỷ cố định ở đáy hộp.
 Vai: designer
-- [ ] Sửa CSS mockup: pop up giữa màn ở mọi cỡ (390/768/1440)
-- [ ] Chụp lại 6 trạng thái × 3 cỡ × sáng/tối vào `docs/specs/design/screenshots/ai-keys-v3/` (ghi đè), ghi link GitHub ảnh điện thoại vào `### Kết quả`
+- [x] Sửa CSS mockup: pop up giữa màn ở mọi cỡ (390/768/1440)
+- [x] Chụp lại 6 trạng thái × 3 cỡ × sáng/tối vào `docs/specs/design/screenshots/ai-keys-v3/` (ghi đè), ghi link GitHub ảnh điện thoại vào `### Kết quả`
+
+### Kết quả
+- [topics.css](../docs/specs/design/demo/css/topics.css): bỏ tấm trượt dưới ở điện thoại. Pop up nằm giữa ở 390/768/1440 (lề 16 px ở 390, 480 px ở ≥768), cao tối đa 85%, thân cuộn, nút Lưu key / Hiện key / Huỷ dính đáy hộp (`position: sticky`).
+- Chụp lại 36 ảnh (6 trạng thái × 3 cỡ × sáng/tối) đè lên `ai-keys-v3/`. `mockup-shots`: OK, không tràn ngang, không lỗi console. Đã xem ảnh 390 (lỗi): hộp giữa màn, nút ở đáy hộp.
+- Ảnh điện thoại: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/2-chon-san-mobile-light.png · lỗi: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/5-loi-mobile-light.png · đủ 5 key: https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/ai-keys-v3/6-du-5-key-mobile-light.png
+- Quyết định tự chọn: làm nút dính đáy bằng `sticky` trong thân cuộn, không đổi HTML. Không push: tác vụ nói runner tự merge, nên giữ nhánh.
+- Đã dọn: xoá /tmp/akv3.
+Kinh nghiệm: không có gì mới.
