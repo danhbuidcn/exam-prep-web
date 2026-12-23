@@ -21,3 +21,24 @@
 .tp-score { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .tp-nokey { max-width: 480px; margin: 0 auto; }
 .tp-ka .btn { min-width: 44px; min-height: 44px; }
+.tp-hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; flex-wrap: wrap; border-color: var(--primary); }
+.tp-hm { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 240px; }
+.tp-ht { font-size: 20px; line-height: 28px; }
+.tp-hs { color: var(--muted-fg); font-size: 14px; line-height: 20px; }
+.tp-hm .bar { width: 100%; max-width: 320px; margin-top: 4px; }
+.tp-sum { margin: 0; }
+.ls-card .bar { width: 100%; }
+.tp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-top .seg { max-width: 100%; }
+.tp-mh { margin: 0; }
+.tp-dots { display: flex; gap: 8px; justify-content: center; }
+.tp-dot { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font: inherit; font-weight: 600; cursor: pointer; }
+.tp-dot.ok { background: var(--muted); }
+.tp-dot.on { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.tp-blur { filter: blur(8px); user-select: none; }
+/* Phone: 3 filters wrap into 2 columns instead of a clipped scroll strip. */
+@container app (max-width:767px) {
+  .tp-page .ls-filters { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; width: auto; }
+  .tp-page .ls-fg { flex: 1 1 calc(50% - 8px); }
+  .tp-page .ls-sel { max-width: none; width: 100%; }
+}
