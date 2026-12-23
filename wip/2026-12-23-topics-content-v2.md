@@ -46,12 +46,42 @@ Vai: ba
 Vai: designer
 Phụ thuộc: Nội dung mẫu
 
-### Handoff
-- Đã làm (2026-12-23): code mockup xong nhưng CHƯA chạy thử, CHƯA chụp ảnh. File: `docs/specs/design/demo/data/daily-topics-v2.js` (3 bài mẫu), `docs/specs/design/demo/js/screens/topics.js` (4 bước Đọc · Luyện · Trắc nghiệm · Kết quả, seed qua query `step/at/qi/sel/pick/full/vi/play/mode`; 11 route mới trong `screens`), `docs/specs/design/demo/css/topics.css` (cuối file, class `tp-*`).
-- Bước tiếp: (1) mở demo bằng playwright, sửa lỗi JS/tràn ngang; (2) cần `playwright-core` (chưa thấy trong worktree: đặt `PW_CORE=` hoặc `npm i` ở thư mục tạm), chạy `node tools/mockup-shots.mjs --module topics --out docs/specs/design/screenshots/topics-v3`; (3) `bash tools/check-tokens.sh`; (4) cập nhật `docs/specs/design/screens/topics.md` (mô tả v3); (5) ghi `### Kết quả` (link GitHub từng ảnh chính `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>`, đã đáp ứng dòng sổ khách "nội dung ngắn"), `### MR` (Title + Summary/Impact/Note), đặt hàng index `✅ xong`, tick các bước.
-- Lưu ý: ảnh cũ topics-v2 giữ nguyên; seed `full=1` ở ordering-coffee, `pick=1` ở at-the-office để các màn không đè nhau.
-- [ ] Mockup dùng 3 chủ đề mẫu: màn đọc/nghe cả đoạn (tô câu đang đọc), luyện Nghe → Nhắc lại → Nói từng câu, màn trắc nghiệm (đúng/sai, giải thích), kết quả chủ đề
-- [ ] Giữ các phần v2 đã có (tiến độ, "Tiếp tục hôm nay", lọc trạng thái); tiến độ tính cả trắc nghiệm
-- [ ] Chụp ảnh 1440/768/390 px sáng + tối vào `docs/specs/design/screenshots/topics-v3/`; ghi trong Kết quả link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` cho từng ảnh chính (owner bấm được)
+- [x] Mockup dùng 3 chủ đề mẫu: màn đọc/nghe cả đoạn (tô câu đang đọc), luyện Nghe → Nhắc lại → Nói từng câu, màn trắc nghiệm (đúng/sai, giải thích), kết quả chủ đề
+- [x] Giữ các phần v2 đã có (tiến độ, "Tiếp tục hôm nay", lọc trạng thái); tiến độ tính cả trắc nghiệm
+- [x] Chụp ảnh 1440/768/390 px sáng + tối vào `docs/specs/design/screenshots/topics-v3/`; ghi trong Kết quả link GitHub `https://github.com/danhbuidcn/exam-prep-web/blob/main/<đường dẫn>` cho từng ảnh chính (owner bấm được)
+
+### Kết quả
+- Mockup v3 chạy được: `#/ielts/topics/<slug>` có 4 bước Đọc · Luyện · Trắc nghiệm · Kết quả cho 3 bài mẫu (morning-routine, ordering-coffee, at-the-office). Danh sách v2 (tiến độ, "Tiếp tục hôm nay", lọc trạng thái) giữ nguyên; tiến độ tính cả trắc nghiệm (vd 17/21 bước).
+- Ảnh: 18 màn × 390/768/1440/1920 × sáng/tối = 144 ảnh trong `docs/specs/design/screenshots/topics-v3/`. `mockup-shots`: OK (không tràn ngang, không lỗi JS); `check-tokens`: OK. Ảnh chính để owner bấm:
+  - Đọc cả đoạn, tô câu đang đọc (desktop, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-03-doan-van-doc-va-nghe-ca-bai-desktop-light.png
+  - Đọc cả đoạn, tô câu đang đọc (mobile, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-03-doan-van-doc-va-nghe-ca-bai-mobile-light.png
+  - Luyện · Nghe (desktop, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-06-luyen-cau-nghe-desktop-light.png
+  - Luyện · Nghe (mobile, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-06-luyen-cau-nghe-mobile-light.png
+  - Luyện · Nói (chữ ẩn) (desktop, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-08-luyen-cau-noi-chu-an-desktop-light.png
+  - Luyện · Nói (chữ ẩn) (mobile, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-08-luyen-cau-noi-chu-an-mobile-light.png
+  - Trắc nghiệm sai + giải thích (desktop, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-10-trac-nghiem-tra-loi-sai-co-giai-thich-desktop-light.png
+  - Trắc nghiệm sai + giải thích (mobile, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-10-trac-nghiem-tra-loi-sai-co-giai-thich-mobile-light.png
+  - Kết quả chủ đề (desktop, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-12-ket-qua-chu-de-desktop-light.png
+  - Kết quả chủ đề (mobile, sáng): https://github.com/danhbuidcn/exam-prep-web/blob/main/docs/specs/design/screenshots/topics-v3/topics-12-ket-qua-chu-de-mobile-light.png
+- Đã đáp ứng dòng sổ khách "nội dung ngắn": mỗi bài 142–165 từ, 14–16 câu, 7 câu trắc nghiệm, ~19–20 phút; đủ nghe + nói + trắc nghiệm.
+- Quyết định tự chọn (designer): tách 4 bước bằng tab (không ép đi tuần tự, người học nhảy được); câu trắc nghiệm trích lại câu trong bài kèm nút "Xem trong bài"; không sửa ảnh topics-v2 cũ.
+- Cập nhật [topics.md](../docs/specs/design/screens/topics.md) (mô tả v3 + bảng route sinh bằng `mockup-screens-doc --write`; lệnh này cũng làm mới bảng route của vài file doc khác).
+- Kinh nghiệm: worktree không có `node_modules` thì `npm i playwright-core` ở `/tmp` và đặt `PW_CORE=`.
+- Chưa làm: ảnh chưa được owner xem; chưa sửa code app (theo phạm vi plan).
+- Đã dọn: xoá `/tmp/pwcore` (xem bên dưới), không có tiến trình nền.
+
+### MR
+Title: docs(design): topics v3 mockup with passage, practice and quiz screens
+
+Summary
+- Mockup v3 for "Hằng ngày": each topic is a 120–180 word passage or dialogue with 4 steps (Read, Practice, Quiz, Result), using the 3 sample topics from `daily-topics-v2`.
+- 144 screenshots in `docs/specs/design/screenshots/topics-v3/` (390/768/1440/1920 px, light and dark); updated `docs/specs/design/screens/topics.md`.
+
+Impact
+- Design docs and mockup only (`docs/specs/design/`). No app code, no content seed, no deploy.
+
+Note
+- Tested: `node tools/mockup-shots.mjs --module topics` (no overflow, no JS errors), `bash tools/check-tokens.sh`, viewed key screenshots.
+- Waiting for the owner's `ok` before DEV builds the real screens and the other 51 topics are written.
 
 ## Kết quả
