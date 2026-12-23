@@ -15,7 +15,10 @@ CODE="${2:?versionCode, integer}"
 grep -q "version: '${VERSION}'" app.config.ts && grep -q "versionCode: ${CODE}," app.config.ts \
   || { echo "app.config.ts must say version '${VERSION}' and versionCode ${CODE}. Edit, commit, run again." >&2; exit 1; }
 
-export JAVA_HOME="${JAVA_HOME:-$HOME/.local/opt/jdk-21.0.11+10}"
+if [ -z "${JAVA_HOME:-}" ]; then
+  for d in "$HOME/development/jdk-17" "$HOME/.local/opt/jdk-21.0.11+10"; do [ -x "$d/bin/java" ] && { JAVA_HOME="$d"; break; }; done
+fi
+export JAVA_HOME="${JAVA_HOME:-}"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$JAVA_HOME/bin:$PATH"
 command -v java >/dev/null || { echo "JDK 17 not found: set JAVA_HOME" >&2; exit 1; }
@@ -46,5 +49,6 @@ fi
 BUILT="$(ls android/app/build/outputs/apk/release/app-release*.apk | head -1)"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILT" "$TMP/aligned.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --out "$OUT" "$TMP/aligned.apk"
-"$BUILD_TOOLS/apksigner" verify "$OUT"
+# Google sign-in only works when this SHA-1 is registered on the Android OAuth client (exam-prep-android).
+"$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" | grep -m1 "SHA-1"
 echo "APK: apps/mobile/$OUT"
