@@ -1,0 +1,1100 @@
+{
+  "title": "At the market",
+  "title_vi": "Đi chợ: hỏi giá, mặc cả",
+  "group": "Mua sắm",
+  "cefr": "A2",
+  "topic": "shopping",
+  "goals": [
+    "Hỏi giá và hỏi giá theo ký",
+    "Nói \"đắt quá\" và xin bớt giá lịch sự",
+    "Nghe và xác nhận số tiền (15.000 hay 50.000?)",
+    "Hỏi còn hàng không, kiểm tra tiền thối"
+  ],
+  "lessons": [
+    {
+      "title": "Asking the price",
+      "title_vi": "Hỏi giá và xin bớt",
+      "kind": "phrases",
+      "speakers": [
+        "Seller",
+        "Lan"
+      ],
+      "phrases": [
+        {
+          "text": "How much is this?",
+          "vi": "Cái này bao nhiêu tiền?",
+          "use_vi": "Hỏi giá món đang cầm.",
+          "register": "neutral"
+        },
+        {
+          "text": "How much is one kilo of mangoes?",
+          "vi": "Một ký xoài giá bao nhiêu?",
+          "use_vi": "Hỏi giá theo cân.",
+          "register": "neutral"
+        },
+        {
+          "text": "It's sixty thousand dong a kilo.",
+          "vi": "Sáu mươi nghìn đồng một ký.",
+          "use_vi": "Người bán báo giá.",
+          "register": "neutral"
+        },
+        {
+          "text": "That's too expensive for me.",
+          "vi": "Đắt quá với tôi.",
+          "use_vi": "Bắt đầu mặc cả, nói nhẹ, không chê hàng.",
+          "register": "casual"
+        },
+        {
+          "text": "Can you give me a discount?",
+          "vi": "Bớt cho tôi được không?",
+          "use_vi": "Xin giảm giá lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "Can you do fifty thousand?",
+          "vi": "Năm mươi nghìn được không?",
+          "use_vi": "Đưa ra giá bạn muốn trả.",
+          "register": "casual"
+        },
+        {
+          "text": "Could I try one first?",
+          "vi": "Cho tôi nếm thử một quả được không?",
+          "use_vi": "Xin thử trước khi mua.",
+          "register": "polite"
+        },
+        {
+          "text": "I'll take two kilos.",
+          "vi": "Tôi lấy hai ký.",
+          "use_vi": "Chốt mua.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do you have smaller ones?",
+          "vi": "Bạn có loại nhỏ hơn không?",
+          "use_vi": "Hỏi loại khác.",
+          "register": "neutral"
+        },
+        {
+          "text": "Keep the change.",
+          "vi": "Không cần thối đâu.",
+          "use_vi": "Khi tiền thối lẻ, bạn muốn tặng người bán.",
+          "register": "casual"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning! Fresh mangoes today, very sweet.",
+          "vi": "Chào buổi sáng! Hôm nay có xoài tươi, rất ngọt.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Good morning. How much is one kilo?",
+          "vi": "Chào bạn. Một ký bao nhiêu tiền?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "It's sixty thousand dong a kilo.",
+          "vi": "Sáu mươi nghìn đồng một ký.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "That's too expensive for me. Can you give me a discount?",
+          "vi": "Đắt quá với tôi. Bớt cho tôi được không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "For you, fifty-five thousand dong a kilo.",
+          "vi": "Cho bạn, năm mươi lăm nghìn một ký.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Can you do fifty thousand? I'll take two kilos.",
+          "vi": "Năm mươi nghìn được không? Tôi lấy hai ký.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "OK, fifty thousand. You are a good customer.",
+          "vi": "Được, năm mươi nghìn. Bạn là khách tốt.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Could I try one first?",
+          "vi": "Cho tôi nếm thử một quả trước được không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. Here you are.",
+          "vi": "Dĩ nhiên. Đây ạ.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Mmm, very sweet! That is one hundred thousand in total, right?",
+          "vi": "Ừm, ngọt quá! Vậy tổng là một trăm nghìn, đúng không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Yes, that is right. Thank you!",
+          "vi": "Vâng, đúng rồi. Cảm ơn bạn!",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Here is two hundred thousand. Keep the change for the bag.",
+          "vi": "Đây là hai trăm nghìn. Tiền thừa bạn giữ để mua túi.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Thank you so much! Come back tomorrow, we will have fresh dragon fruit.",
+          "vi": "Cảm ơn bạn nhiều! Mai quay lại nhé, chúng tôi có thanh long tươi.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Great, I love dragon fruit. See you tomorrow!",
+          "vi": "Hay quá, tôi thích thanh long. Mai gặp lại!",
+          "speaker": "Lan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The seller says, \"It's sixty thousand a kilo.\" You think it is expensive. What do you say?",
+          "options": [
+            "That's too expensive for me. Can you give me a discount?",
+            "This is bad fruit.",
+            "I do not buy mangoes.",
+            "Sixty is my age."
+          ],
+          "answer": 0,
+          "evidence": "That's too expensive for me.",
+          "explain_vi": "Nói giá cao so với mình, không chê hàng, rồi xin bớt. Người bán dễ đồng ý hơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the price of tomatoes by weight. What do you ask?",
+          "options": [
+            "How much is one kilo of tomatoes?",
+            "How old are the tomatoes?",
+            "Where is my kilo?",
+            "Is it a kilo?"
+          ],
+          "answer": 0,
+          "evidence": "How much is one kilo of mangoes?",
+          "explain_vi": "\"How much is one kilo of …?\" là câu hỏi giá theo ký."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to taste a fruit before buying. Which sentence is most polite?",
+          "options": [
+            "Could I try one first?",
+            "Give me one now.",
+            "I will eat it.",
+            "Try this for me."
+          ],
+          "answer": 0,
+          "evidence": "Could I try one first?",
+          "explain_vi": "\"Could I … ?\" lịch sự hơn \"Give me …\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to pay 50,000 instead of 60,000. What do you say?",
+          "options": [
+            "Can you do fifty thousand?",
+            "I am fifty.",
+            "Fifty is a number.",
+            "Where is fifty?"
+          ],
+          "answer": 0,
+          "evidence": "Can you do fifty thousand?",
+          "explain_vi": "\"Can you do + giá?\" là cách đưa giá mình muốn trả."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The seller says, \"For you, fifty-five thousand.\" What does she mean?",
+          "options": [
+            "She gives you a small discount",
+            "She asks you to leave",
+            "She raises the price",
+            "She has no mangoes"
+          ],
+          "answer": 0,
+          "evidence": "For you, fifty-five thousand dong a kilo.",
+          "explain_vi": "\"For you\" = giá riêng cho bạn, đã giảm từ 60 xuống 55."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The change is small. You want the seller to keep it. What do you say?",
+          "options": [
+            "Keep the change.",
+            "Change my money.",
+            "I need change.",
+            "No change today."
+          ],
+          "answer": 0,
+          "evidence": "Keep the change.",
+          "explain_vi": "\"Keep the change\" = không cần thối lại."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "kilo",
+          "vi": "ký"
+        },
+        {
+          "word": "discount",
+          "vi": "giảm giá"
+        },
+        {
+          "word": "expensive",
+          "vi": "đắt"
+        },
+        {
+          "word": "fresh",
+          "vi": "tươi"
+        },
+        {
+          "word": "in total",
+          "vi": "tổng cộng"
+        },
+        {
+          "word": "try",
+          "vi": "thử"
+        },
+        {
+          "word": "change",
+          "vi": "tiền thối"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "Numbers and sold-out items",
+      "title_vi": "Nghe số, hết hàng, thối sai tiền",
+      "kind": "dialogue",
+      "speakers": [
+        "Seller",
+        "Minh"
+      ],
+      "sentences": [
+        {
+          "text": "Excuse me, how much are the tomatoes?",
+          "vi": "Xin lỗi, cà chua giá bao nhiêu?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Fifteen thousand a kilo.",
+          "vi": "Mười lăm nghìn một ký.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Sorry, did you say fifty thousand?",
+          "vi": "Xin lỗi, bạn nói năm mươi nghìn à?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "No, no. Fifteen. One-five. Don't worry, many people ask me that.",
+          "vi": "Không, không. Mười lăm. Một-năm. Đừng lo, nhiều người hỏi tôi vậy.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Oh, fifteen thousand! That's cheap. I'll take one kilo.",
+          "vi": "Ồ, mười lăm nghìn! Rẻ quá. Tôi lấy một ký.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "OK. Anything else?",
+          "vi": "Được. Còn gì nữa không?",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Yes. Are these peppers spicy?",
+          "vi": "Có. Những quả ớt này cay không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Very spicy! Maybe too hot for you. These green ones are not so hot, but they are tasty.",
+          "vi": "Rất cay! Có lẽ quá cay với bạn. Ớt xanh này không cay lắm mà vẫn ngon.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "I'll take half a kilo of the green ones, please.",
+          "vi": "Cho tôi nửa ký ớt xanh nhé.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Half a kilo is eight thousand dong.",
+          "vi": "Nửa ký là tám nghìn đồng.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Do you have limes?",
+          "vi": "Bạn có chanh không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Sorry, we're sold out today. Try the stall at the end.",
+          "vi": "Xin lỗi, hôm nay hết rồi. Bạn thử quầy cuối dãy.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "OK, thanks. Then one bunch of herbs, please.",
+          "vi": "Vâng, cảm ơn. Vậy cho tôi một bó rau thơm.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Ten thousand. That's thirty-three thousand in total.",
+          "vi": "Mười nghìn. Tổng cộng ba mươi ba nghìn.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Here is fifty thousand.",
+          "vi": "Đây là năm mươi nghìn.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "And here is your change. Ten thousand.",
+          "vi": "Và đây là tiền thối của bạn. Mười nghìn.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Sorry, I think the change is wrong. I gave you fifty thousand, not forty.",
+          "vi": "Xin lỗi, tôi nghĩ tiền thối sai rồi. Tôi đưa bạn năm mươi nghìn, không phải bốn mươi.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Oh, you're right. Fifty minus thirty-three is seventeen. Sorry!",
+          "vi": "Ồ, bạn đúng. Năm mươi trừ ba mươi ba là mười bảy. Xin lỗi!",
+          "speaker": "Seller"
+        },
+        {
+          "text": "No problem. Can I have a plastic bag, please?",
+          "vi": "Không sao. Cho tôi xin một cái túi nhé?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Sure. Here you are. Come again!",
+          "vi": "Được. Đây ạ. Lần sau lại ghé nhé!",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Thank you. Have a nice day!",
+          "vi": "Cảm ơn. Chúc bạn ngày tốt lành!",
+          "speaker": "Minh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "You are not sure if the seller said fifteen or fifty. What do you say?",
+          "options": [
+            "Sorry, did you say fifteen or fifty?",
+            "Yes, thank you.",
+            "I do not like numbers.",
+            "Please speak Vietnamese only."
+          ],
+          "answer": 0,
+          "evidence": "Sorry, did you say fifty thousand?",
+          "explain_vi": "Nghe số dễ nhầm (15 / 50) thì hỏi lại ngay bằng \"did you say …?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You ask for limes and the seller has none. What does she say?",
+          "options": [
+            "Sorry, we're sold out today.",
+            "We are very happy.",
+            "Limes are sour.",
+            "I will buy it."
+          ],
+          "answer": 0,
+          "evidence": "Sorry, we're sold out today.",
+          "explain_vi": "\"Sold out\" = hết hàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The seller gave you the wrong change. What do you say politely?",
+          "options": [
+            "Sorry, I think the change is wrong.",
+            "You are a thief.",
+            "Give me everything.",
+            "I do not need money."
+          ],
+          "answer": 0,
+          "evidence": "Sorry, I think the change is wrong.",
+          "explain_vi": "Dùng \"Sorry, I think…\" để nói người khác nhầm mà không làm họ mất mặt."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The seller says, \"Try the stall at the end.\" What should you do?",
+          "options": [
+            "Go to the last stall",
+            "Wait here",
+            "Go home",
+            "Buy more tomatoes"
+          ],
+          "answer": 0,
+          "evidence": "Try the stall at the end.",
+          "explain_vi": "\"The stall at the end\" = quầy ở cuối dãy."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You need a bag for your vegetables. What do you ask?",
+          "options": [
+            "Can I have a plastic bag, please?",
+            "Is the bag your dog?",
+            "Where is bag?",
+            "Bag is not good."
+          ],
+          "answer": 0,
+          "evidence": "Can I have a plastic bag, please?",
+          "explain_vi": "\"Can I have …, please?\" dùng để xin món nhỏ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You leave the stall after buying. Which sentence is best?",
+          "options": [
+            "Thank you. Have a nice day!",
+            "Goodbye, bad stall.",
+            "See you never.",
+            "I am hungry."
+          ],
+          "answer": 0,
+          "evidence": "Thank you. Have a nice day!",
+          "explain_vi": "Cảm ơn và chúc người bán một câu ngắn, thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sold out",
+          "vi": "hết hàng"
+        },
+        {
+          "word": "stall",
+          "vi": "quầy hàng"
+        },
+        {
+          "word": "bunch",
+          "vi": "bó"
+        },
+        {
+          "word": "herbs",
+          "vi": "rau thơm"
+        },
+        {
+          "word": "lime",
+          "vi": "chanh"
+        },
+        {
+          "word": "plastic bag",
+          "vi": "túi nilon"
+        },
+        {
+          "word": "spicy",
+          "vi": "cay"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Bargaining for a hat",
+      "title_vi": "Nhập vai: mặc cả mua nón",
+      "kind": "roleplay",
+      "speakers": [
+        "Seller",
+        "You"
+      ],
+      "sentences": [
+        {
+          "text": "Hello! Welcome. Look at these beautiful hats.",
+          "vi": "Xin chào! Mời bạn xem những chiếc nón đẹp này.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Hello. How much is this hat?",
+          "vi": "Chào bạn. Chiếc nón này giá bao nhiêu?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's two hundred thousand dong. Very good quality, made by hand in Hue.",
+          "vi": "Hai trăm nghìn đồng. Chất lượng rất tốt, làm thủ công ở Huế.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "That's too expensive for me. Can you give me a discount?",
+          "vi": "Đắt quá với tôi. Bớt cho tôi được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Okay. For you, one hundred and sixty thousand.",
+          "vi": "Được. Cho bạn, một trăm sáu mươi nghìn.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Can you do one hundred and twenty thousand?",
+          "vi": "Một trăm hai mươi nghìn được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No, no. One hundred and fifty. Last price.",
+          "vi": "Không, không. Một trăm năm mươi. Giá cuối.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Hmm. Do you have a smaller size?",
+          "vi": "Ừm. Bạn có cỡ nhỏ hơn không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, this one. It's the same price.",
+          "vi": "Có, cái này. Cùng giá.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Okay, I'll take it for one hundred and fifty thousand.",
+          "vi": "Được, tôi lấy với giá một trăm năm mươi nghìn.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you! Do you want a bag?",
+          "vi": "Cảm ơn bạn! Bạn có cần túi không?",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Yes, please. Can I pay by card?",
+          "vi": "Có, cho tôi xin. Tôi trả bằng thẻ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sorry, cash only. We don't take cards.",
+          "vi": "Xin lỗi, chỉ nhận tiền mặt. Chúng tôi không nhận thẻ.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "No problem. Here is two hundred thousand.",
+          "vi": "Không sao. Đây là hai trăm nghìn.",
+          "speaker": "You"
+        },
+        {
+          "text": "Your change is fifty thousand. Thank you!",
+          "vi": "Tiền thối của bạn là năm mươi nghìn. Cảm ơn bạn!",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Thank you. Could you tell me where I can buy a bag for my laptop?",
+          "vi": "Cảm ơn. Bạn chỉ giúp tôi chỗ mua túi đựng laptop được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, go straight and turn left. There is a shop next to the bank.",
+          "vi": "Được, đi thẳng rồi rẽ trái. Có một cửa hàng cạnh ngân hàng.",
+          "speaker": "Seller"
+        },
+        {
+          "text": "Thanks a lot. Have a nice day!",
+          "vi": "Cảm ơn nhiều. Chúc bạn ngày tốt lành!",
+          "speaker": "You"
+        },
+        {
+          "text": "You too! Come back again, and bring your friends.",
+          "vi": "Bạn cũng vậy! Quay lại nhé, nhớ dẫn bạn bè theo.",
+          "speaker": "Seller"
+        }
+      ],
+      "roleplay": {
+        "partner": "Seller",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask the price of the hat.",
+            "hint_vi": "Hỏi giá chiếc nón. Gợi ý: How much is this hat?"
+          },
+          {
+            "line": 3,
+            "hint": "Say it is expensive and ask for a discount.",
+            "hint_vi": "Nói đắt và xin bớt. Gợi ý: Can you give me a discount?"
+          },
+          {
+            "line": 5,
+            "hint": "Offer your own price: 120,000.",
+            "hint_vi": "Đưa giá bạn muốn: 120.000. Gợi ý: Can you do …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask for a smaller size.",
+            "hint_vi": "Hỏi cỡ nhỏ hơn. Gợi ý: Do you have a smaller size?"
+          },
+          {
+            "line": 9,
+            "hint": "Agree on 150,000 and buy.",
+            "hint_vi": "Chốt giá 150.000. Gợi ý: I'll take it."
+          },
+          {
+            "line": 11,
+            "hint": "Accept the bag and ask about paying by card.",
+            "hint_vi": "Nhận túi và hỏi trả thẻ được không. Gợi ý: Can I pay by card?"
+          },
+          {
+            "line": 13,
+            "hint": "Accept cash and hand over 200,000.",
+            "hint_vi": "Đồng ý tiền mặt và đưa 200.000. Gợi ý: Here is …"
+          },
+          {
+            "line": 15,
+            "hint": "Ask where to buy a laptop bag.",
+            "hint_vi": "Hỏi chỗ mua túi laptop. Gợi ý: Could you tell me where …?"
+          },
+          {
+            "line": 17,
+            "hint": "Thank her and say goodbye.",
+            "hint_vi": "Cảm ơn và chào. Gợi ý: Thanks a lot. Have a nice day!"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The seller says, \"Two hundred thousand.\" You want to start bargaining. What is the best first step?",
+          "options": [
+            "That's too expensive for me. Can you give me a discount?",
+            "I will pay nothing.",
+            "Two hundred is my number.",
+            "You are rich."
+          ],
+          "answer": 0,
+          "evidence": "That's too expensive for me.",
+          "explain_vi": "Bắt đầu mặc cả bằng câu nhẹ nhàng, rồi xin giảm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The seller says, \"One hundred and fifty. Last price.\" What does it mean?",
+          "options": [
+            "She will not go lower",
+            "She will go higher",
+            "The hat is free",
+            "She does not sell it"
+          ],
+          "answer": 0,
+          "evidence": "Last price.",
+          "explain_vi": "\"Last price\" = giá cuối, không bớt nữa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to pay by card. Which sentence is correct?",
+          "options": [
+            "Can I pay by card?",
+            "Pay card me can?",
+            "Is card pay me?",
+            "Card is you?"
+          ],
+          "answer": 0,
+          "evidence": "Can I pay by card?",
+          "explain_vi": "\"Can I pay by …?\" hỏi hình thức thanh toán."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The seller says, \"Sorry, cash only.\" What should you do?",
+          "options": [
+            "Pay with cash",
+            "Pay with a card",
+            "Wait outside",
+            "Come back next year"
+          ],
+          "answer": 0,
+          "evidence": "Sorry, cash only.",
+          "explain_vi": "\"Cash only\" = chỉ nhận tiền mặt."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You gave 200,000 for a 150,000 hat. How much change should you get?",
+          "options": [
+            "Fifty thousand",
+            "Twenty thousand",
+            "One hundred thousand",
+            "Nothing"
+          ],
+          "answer": 0,
+          "evidence": "Your change is fifty thousand.",
+          "explain_vi": "200.000 trừ 150.000 bằng 50.000. Hãy luôn tự kiểm tra tiền thối."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The seller offers 160,000. You still want a lower price but do not want to be rude. What do you say?",
+          "options": [
+            "Can you do one hundred and twenty thousand?",
+            "That is a stupid price.",
+            "I will leave now.",
+            "You are lying."
+          ],
+          "answer": 0,
+          "evidence": "Can you do one hundred and twenty thousand?",
+          "explain_vi": "Đưa giá cụ thể bằng \"Can you do …?\" lịch sự và rõ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "hat",
+          "vi": "nón"
+        },
+        {
+          "word": "quality",
+          "vi": "chất lượng"
+        },
+        {
+          "word": "last price",
+          "vi": "giá cuối"
+        },
+        {
+          "word": "cash",
+          "vi": "tiền mặt"
+        },
+        {
+          "word": "card",
+          "vi": "thẻ"
+        },
+        {
+          "word": "size",
+          "vi": "cỡ"
+        },
+        {
+          "word": "welcome",
+          "vi": "chào đón"
+        }
+      ],
+      "speak": {
+        "q": "Think of something you bought recently. Tell a friend what it was, how much it cost, and if the price was good.",
+        "q_vi": "Nghĩ về món bạn mới mua. Kể cho bạn: là món gì, giá bao nhiêu, giá có tốt không.",
+        "sample": "I bought a bag at the market last week. It cost two hundred thousand dong. At first it was three hundred, so I asked for a discount. I think the price was good.",
+        "sample_vi": "Tuần trước tôi mua một cái túi ở chợ. Giá hai trăm nghìn. Lúc đầu là ba trăm nên tôi xin bớt. Tôi nghĩ giá tốt."
+      },
+      "est_minutes": 20
+    }
+  ],
+  "sentences": [
+    {
+      "text": "How much is this?",
+      "vi": "Cái này bao nhiêu tiền?"
+    },
+    {
+      "text": "How much is one kilo of mangoes?",
+      "vi": "Một ký xoài giá bao nhiêu?"
+    },
+    {
+      "text": "It's sixty thousand dong a kilo.",
+      "vi": "Sáu mươi nghìn đồng một ký."
+    },
+    {
+      "text": "That's too expensive for me.",
+      "vi": "Đắt quá với tôi."
+    },
+    {
+      "text": "Can you give me a discount?",
+      "vi": "Bớt cho tôi được không?"
+    },
+    {
+      "text": "Can you do fifty thousand?",
+      "vi": "Năm mươi nghìn được không?"
+    },
+    {
+      "text": "Could I try one first?",
+      "vi": "Cho tôi nếm thử một quả được không?"
+    },
+    {
+      "text": "I'll take two kilos.",
+      "vi": "Tôi lấy hai ký."
+    },
+    {
+      "text": "Do you have smaller ones?",
+      "vi": "Bạn có loại nhỏ hơn không?"
+    },
+    {
+      "text": "Keep the change.",
+      "vi": "Không cần thối đâu."
+    },
+    {
+      "text": "Good morning! Fresh mangoes today, very sweet.",
+      "vi": "Chào buổi sáng! Hôm nay có xoài tươi, rất ngọt.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Good morning. How much is one kilo?",
+      "vi": "Chào bạn. Một ký bao nhiêu tiền?",
+      "speaker": "Lan"
+    },
+    {
+      "text": "It's sixty thousand dong a kilo.",
+      "vi": "Sáu mươi nghìn đồng một ký.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "That's too expensive for me. Can you give me a discount?",
+      "vi": "Đắt quá với tôi. Bớt cho tôi được không?",
+      "speaker": "Lan"
+    },
+    {
+      "text": "For you, fifty-five thousand dong a kilo.",
+      "vi": "Cho bạn, năm mươi lăm nghìn một ký.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Can you do fifty thousand? I'll take two kilos.",
+      "vi": "Năm mươi nghìn được không? Tôi lấy hai ký.",
+      "speaker": "Lan"
+    },
+    {
+      "text": "OK, fifty thousand. You are a good customer.",
+      "vi": "Được, năm mươi nghìn. Bạn là khách tốt.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Could I try one first?",
+      "vi": "Cho tôi nếm thử một quả trước được không?",
+      "speaker": "Lan"
+    },
+    {
+      "text": "Of course. Here you are.",
+      "vi": "Dĩ nhiên. Đây ạ.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Mmm, very sweet! That is one hundred thousand in total, right?",
+      "vi": "Ừm, ngọt quá! Vậy tổng là một trăm nghìn, đúng không?",
+      "speaker": "Lan"
+    },
+    {
+      "text": "Yes, that is right. Thank you!",
+      "vi": "Vâng, đúng rồi. Cảm ơn bạn!",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Here is two hundred thousand. Keep the change for the bag.",
+      "vi": "Đây là hai trăm nghìn. Tiền thừa bạn giữ để mua túi.",
+      "speaker": "Lan"
+    },
+    {
+      "text": "Thank you so much! Come back tomorrow, we will have fresh dragon fruit.",
+      "vi": "Cảm ơn bạn nhiều! Mai quay lại nhé, chúng tôi có thanh long tươi.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Great, I love dragon fruit. See you tomorrow!",
+      "vi": "Hay quá, tôi thích thanh long. Mai gặp lại!",
+      "speaker": "Lan"
+    },
+    {
+      "text": "Excuse me, how much are the tomatoes?",
+      "vi": "Xin lỗi, cà chua giá bao nhiêu?",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Fifteen thousand a kilo.",
+      "vi": "Mười lăm nghìn một ký.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Sorry, did you say fifty thousand?",
+      "vi": "Xin lỗi, bạn nói năm mươi nghìn à?",
+      "speaker": "Minh"
+    },
+    {
+      "text": "No, no. Fifteen. One-five. Don't worry, many people ask me that.",
+      "vi": "Không, không. Mười lăm. Một-năm. Đừng lo, nhiều người hỏi tôi vậy.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Oh, fifteen thousand! That's cheap. I'll take one kilo.",
+      "vi": "Ồ, mười lăm nghìn! Rẻ quá. Tôi lấy một ký.",
+      "speaker": "Minh"
+    },
+    {
+      "text": "OK. Anything else?",
+      "vi": "Được. Còn gì nữa không?",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Yes. Are these peppers spicy?",
+      "vi": "Có. Những quả ớt này cay không?",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Very spicy! Maybe too hot for you. These green ones are not so hot, but they are tasty.",
+      "vi": "Rất cay! Có lẽ quá cay với bạn. Ớt xanh này không cay lắm mà vẫn ngon.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "I'll take half a kilo of the green ones, please.",
+      "vi": "Cho tôi nửa ký ớt xanh nhé.",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Half a kilo is eight thousand dong.",
+      "vi": "Nửa ký là tám nghìn đồng.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Do you have limes?",
+      "vi": "Bạn có chanh không?",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Sorry, we're sold out today. Try the stall at the end.",
+      "vi": "Xin lỗi, hôm nay hết rồi. Bạn thử quầy cuối dãy.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "OK, thanks. Then one bunch of herbs, please.",
+      "vi": "Vâng, cảm ơn. Vậy cho tôi một bó rau thơm.",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Ten thousand. That's thirty-three thousand in total.",
+      "vi": "Mười nghìn. Tổng cộng ba mươi ba nghìn.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Here is fifty thousand.",
+      "vi": "Đây là năm mươi nghìn.",
+      "speaker": "Minh"
+    },
+    {
+      "text": "And here is your change. Ten thousand.",
+      "vi": "Và đây là tiền thối của bạn. Mười nghìn.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Sorry, I think the change is wrong. I gave you fifty thousand, not forty.",
+      "vi": "Xin lỗi, tôi nghĩ tiền thối sai rồi. Tôi đưa bạn năm mươi nghìn, không phải bốn mươi.",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Oh, you're right. Fifty minus thirty-three is seventeen. Sorry!",
+      "vi": "Ồ, bạn đúng. Năm mươi trừ ba mươi ba là mười bảy. Xin lỗi!",
+      "speaker": "Seller"
+    },
+    {
+      "text": "No problem. Can I have a plastic bag, please?",
+      "vi": "Không sao. Cho tôi xin một cái túi nhé?",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Sure. Here you are. Come again!",
+      "vi": "Được. Đây ạ. Lần sau lại ghé nhé!",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Thank you. Have a nice day!",
+      "vi": "Cảm ơn. Chúc bạn ngày tốt lành!",
+      "speaker": "Minh"
+    },
+    {
+      "text": "Hello! Welcome. Look at these beautiful hats.",
+      "vi": "Xin chào! Mời bạn xem những chiếc nón đẹp này.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Hello. How much is this hat?",
+      "vi": "Chào bạn. Chiếc nón này giá bao nhiêu?",
+      "speaker": "You"
+    },
+    {
+      "text": "It's two hundred thousand dong. Very good quality, made by hand in Hue.",
+      "vi": "Hai trăm nghìn đồng. Chất lượng rất tốt, làm thủ công ở Huế.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "That's too expensive for me. Can you give me a discount?",
+      "vi": "Đắt quá với tôi. Bớt cho tôi được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Okay. For you, one hundred and sixty thousand.",
+      "vi": "Được. Cho bạn, một trăm sáu mươi nghìn.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Can you do one hundred and twenty thousand?",
+      "vi": "Một trăm hai mươi nghìn được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "No, no. One hundred and fifty. Last price.",
+      "vi": "Không, không. Một trăm năm mươi. Giá cuối.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Hmm. Do you have a smaller size?",
+      "vi": "Ừm. Bạn có cỡ nhỏ hơn không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Yes, this one. It's the same price.",
+      "vi": "Có, cái này. Cùng giá.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Okay, I'll take it for one hundred and fifty thousand.",
+      "vi": "Được, tôi lấy với giá một trăm năm mươi nghìn.",
+      "speaker": "You"
+    },
+    {
+      "text": "Thank you! Do you want a bag?",
+      "vi": "Cảm ơn bạn! Bạn có cần túi không?",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Yes, please. Can I pay by card?",
+      "vi": "Có, cho tôi xin. Tôi trả bằng thẻ được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Sorry, cash only. We don't take cards.",
+      "vi": "Xin lỗi, chỉ nhận tiền mặt. Chúng tôi không nhận thẻ.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "No problem. Here is two hundred thousand.",
+      "vi": "Không sao. Đây là hai trăm nghìn.",
+      "speaker": "You"
+    },
+    {
+      "text": "Your change is fifty thousand. Thank you!",
+      "vi": "Tiền thối của bạn là năm mươi nghìn. Cảm ơn bạn!",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Thank you. Could you tell me where I can buy a bag for my laptop?",
+      "vi": "Cảm ơn. Bạn chỉ giúp tôi chỗ mua túi đựng laptop được không?",
+      "speaker": "You"
+    },
+    {
+      "text": "Yes, go straight and turn left. There is a shop next to the bank.",
+      "vi": "Được, đi thẳng rồi rẽ trái. Có một cửa hàng cạnh ngân hàng.",
+      "speaker": "Seller"
+    },
+    {
+      "text": "Thanks a lot. Have a nice day!",
+      "vi": "Cảm ơn nhiều. Chúc bạn ngày tốt lành!",
+      "speaker": "You"
+    },
+    {
+      "text": "You too! Come back again, and bring your friends.",
+      "vi": "Bạn cũng vậy! Quay lại nhé, nhớ dẫn bạn bè theo.",
+      "speaker": "Seller"
+    }
+  ]
+}

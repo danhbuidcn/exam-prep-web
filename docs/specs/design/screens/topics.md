@@ -5,6 +5,7 @@ Phân hệ `topics`: [demo](../demo/index.html#/ielts/topics) · màn [topics.js
 - `#/ielts/topics`: danh sách chủ đề, phân trang 12 mục/trang (`EP.list`), lọc theo nhóm và cấp A1/A2, ô tìm.
 - v2 (mockup chờ owner duyệt): thẻ "Gợi ý / Tiếp tục hôm nay" trên danh sách; mỗi thẻ có thanh tiến độ x/6 câu và nhãn Xong; lọc thêm theo Trạng thái (Chưa luyện / Đang luyện / Xong). Màn luyện có 3 chế độ Nghe → Nhắc lại → Nói (Nói ẩn chữ), nút "Nghe cả bài", chấm số 1–6 để nhảy câu. Ảnh: `screenshots/topics-v2/`.
 - v3 (mockup chờ owner duyệt): mỗi chủ đề là 1 đoạn văn/hội thoại 120–180 từ, 12–16 câu, 7 câu trắc nghiệm, 8–10 từ vựng (spec [daily-topics-v2.md](../../daily-topics-v2.md), dữ liệu [daily-topics-v2.js](../demo/data/daily-topics-v2.js), 3 bài mẫu: morning-routine, ordering-coffee, at-the-office). Màn có 4 bước: Đọc (nghe cả bài, tô câu đang đọc, hiện/ẩn nghĩa) · Luyện (Nghe → Nhắc lại → Nói từng câu) · Trắc nghiệm (đúng/sai, giải thích, trích câu trong bài) · Kết quả. Thanh tiến độ tính cả câu luyện và câu trắc nghiệm (vd 17/21 bước). Ảnh: `screenshots/topics-v3/`.
+- v5 (mockup chờ owner duyệt): học để giao tiếp thật, spec [daily-topics-v2.md](../../daily-topics-v2.md). Danh sách chủ đề theo nhóm tình huống (lọc nhóm, "Sắp có"); đầu chủ đề có "Sau chủ đề này bạn nói được"; Bài 1 Mẫu câu (nghe từng câu, nhãn lịch sự/thân mật), Bài 2 hội thoại có sự cố, Bài 3 Nhập vai (app đọc vai A, bạn nói vai B, gợi ý + câu mẫu); trắc nghiệm tình huống có giải thích. Ảnh: `screenshots/topics-v5/`.
 - v4 (mockup chờ owner duyệt): mỗi chủ đề có 2–3 bài (phương án C, spec [daily-topics-v2.md](../../daily-topics-v2.md)). Trang chủ đề liệt kê Bài 1/2/3 với tiến độ từng bài; mọi bài mở sẵn, chip "Nên học tiếp". Danh sách chủ đề hiện "Bài 2/3 · xong 1/3 bài", nút "Tiếp tục" mở thẳng bài đang dở (`#/ielts/topics/<slug>/<n>`). Trong bài giữ 4 bước; bài cuối có "Nói về bạn" ở bước Kết quả. Ảnh: `screenshots/topics-v4/`.
 - `#/ielts/topics/<slug>`: màn luyện, mỗi chủ đề 6 câu: nghe, ghi âm, chấm giọng đọc. Nghe mẫu không cần key; chỉ bước chấm cần key. Kho key rỗng → khối "Thêm API key để dùng".
 - `#/settings?tab=keys`: quản lý key. Tối đa 5; chọn Gemini / OpenAI / Claude / Khác (Khác bắt buộc địa chỉ `https://`); chọn model trong danh sách hoặc gõ; sau khi lưu chỉ hiện 4 ký tự cuối; nút Dùng / Xoá; đủ 5 key thì ẩn nút thêm và báo.
@@ -18,22 +19,22 @@ Phân hệ `topics`: [demo](../demo/index.html#/ielts/topics) · màn [topics.js
 
 | Route | Mô tả | Module |
 | --- | --- | --- |
-| `#/ielts/topics` | Danh sách chủ đề (tiến độ theo bài) | topics |
-| `#/ielts/topics?page=2` | Danh sách, trang 2 | topics |
-| `#/ielts/topics/morning-routine` | Chủ đề · Danh sách bài (1 xong, 1 đang học) | topics |
-| `#/ielts/topics/ordering-coffee` | Chủ đề · Danh sách bài (vừa bắt đầu) | topics |
-| `#/ielts/topics/at-the-office` | Chủ đề · Danh sách bài (chưa học) | topics |
-| `#/ielts/topics/morning-routine/2` | Bài 2 · Hội thoại, đọc và nghe cả bài | topics |
-| `#/ielts/topics/morning-routine/1?play=1&at=4` | Bài 1 · Đoạn văn đang phát | topics |
-| `#/ielts/topics/at-the-office/3?vi=0` | Bài 3 · Tình huống, ẩn nghĩa, có Nói về bạn | topics |
-| `#/ielts/topics/morning-routine/2?step=practice&at=3` | Luyện câu · Nghe | topics |
-| `#/ielts/topics/ordering-coffee/1?step=practice&mode=speak&at=1` | Luyện câu · Nói (chữ ẩn) | topics |
-| `#/ielts/topics/morning-routine/2?step=quiz&qi=3&sel=2` | Trắc nghiệm · Đang chọn | topics |
-| `#/ielts/topics/morning-routine/1?step=quiz&qi=2` | Trắc nghiệm · Trả lời sai, có giải thích | topics |
-| `#/ielts/topics/at-the-office/1?step=quiz&qi=0&pick=1` | Trắc nghiệm · Trả lời đúng | topics |
-| `#/ielts/topics/morning-routine/1?step=result` | Kết quả Bài 1 · Sang Bài 2 | topics |
-| `#/ielts/topics/ordering-coffee/3?step=result&full=1&sample=1&srec=done` | Kết quả Bài cuối · Nói về bạn (đã ghi âm, có câu mẫu) | topics |
-| `#/ielts/topics/at-the-office/3?step=result` | Kết quả Bài cuối · Chưa làm trắc nghiệm | topics |
+| `#/ielts/topics` | Danh sách chủ đề theo nhóm tình huống | topics |
+| `#/ielts/topics?status=soon` | Danh sách · lọc "Sắp có" | topics |
+| `#/ielts/topics/at-the-market` | Chủ đề · Mục tiêu "nói được" + danh sách bài (1 xong, 1 đang học) | topics |
+| `#/ielts/topics/at-the-doctor` | Chủ đề · Vừa bắt đầu | topics |
+| `#/ielts/topics/asking-how-someone-is` | Chủ đề · Chưa học | topics |
+| `#/ielts/topics/at-the-market/1?full=1` | Bài 1 · Mẫu câu (nghe từng câu, nhãn lịch sự/thân mật) | topics |
+| `#/ielts/topics/at-the-market/1?reg=casual&full=1` | Bài 1 · Lọc mẫu câu thân mật | topics |
+| `#/ielts/topics/at-the-market/2` | Bài 2 · Hội thoại có sự cố | topics |
+| `#/ielts/topics/at-the-market/3?rp=0&full=1` | Bài 3 · Nhập vai, app nói trước | topics |
+| `#/ielts/topics/at-the-market/3?rp=3&hint=1&full=1` | Bài 3 · Nhập vai, lượt của bạn + gợi ý | topics |
+| `#/ielts/topics/at-the-market/3?rp=5&hint=1&rsample=1&full=1` | Bài 3 · Nhập vai, xem câu mẫu | topics |
+| `#/ielts/topics/at-the-market/1?step=practice&at=2` | Luyện câu · Nghe | topics |
+| `#/ielts/topics/at-the-market/1?step=quiz&qi=0&pick=0` | Trắc nghiệm tình huống · Đúng | topics |
+| `#/ielts/topics/at-the-market/1?step=quiz&qi=2` | Trắc nghiệm tình huống · Sai, có giải thích | topics |
+| `#/ielts/topics/at-the-market/1?step=result` | Kết quả Bài 1 · Sang Bài 2 | topics |
+| `#/ielts/topics/at-the-market/3?step=result&full=1&sample=1&srec=done` | Kết quả Bài cuối · Nói về bạn | topics |
 | `#/settings?tab=keys` | Cài đặt · API key | topics |
 | `#/settings?tab=keys&form=pick` | Cài đặt · Thêm key (chọn sẵn) | topics |
 | `#/settings?tab=keys&form=manual` | Cài đặt · Thêm key (nhập tay) | topics |
