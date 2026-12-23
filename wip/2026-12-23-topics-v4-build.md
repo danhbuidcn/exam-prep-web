@@ -28,6 +28,15 @@ Vai: ba
 
 ## Mục: Viết nhóm 2
 Vai: ba
+
+### Handoff (2026-12-23, hết context)
+- Nhóm 2 = #21–#37 trong `daily-topics-list.md` (nhóm 1 = #1–#20 gồm 3 mẫu).
+- Xong, đạt giới hạn, đã nằm trong `content/seed/daily-topics-v4/` (commit 6d016de2): #21 at-the-restaurant, #22 food-allergies-diet, #23 ordering-delivery, #24 cooking-with-friends.
+- Đang dở: #25 inviting-to-eat (`src/25.txt`): phrases 135w, dialogue 144w, roleplay 148w (cần ≥160); evidence "Help yourself to the snacks" và "Let's have dinner together next week" không khớp chữ trong bài; vocab "invite" không có trong bài; trùng câu trong chủ đề. Sửa rồi chạy build.
+- Còn #26–#37 (12 chủ đề): asking-for-directions, taking-a-taxi, taking-the-bus, at-the-airport, booking-a-hotel, lost-and-delayed, renting-a-bike-car, job-interview-basics, at-the-office, talking-about-my-job, phone-and-email, giving-opinions-at-work. LƯU Ý: `giving-opinions-at-work`, `phone-and-email`, `talking-about-my-job` đã có file do worker khác (nhóm 3?) viết — kiểm lại, đừng ghi đè.
+- Công cụ (ngoài git): `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/g2-tools/` (`build.py`, `ed.py`, `src/NN.txt`); chép về `/tmp/g2/` rồi `python3 build.py`. Định dạng dòng: `T`, `G`, `L`, `P`, `A`/`B` (lời thoại), `Q skill|q|đúng|sai1|sai2|sai3|evidence|giải thích`, `V`, `H`, `K`. Builder tự xáo vị trí đáp án, tự kiểm 160–250 từ, 15–25 câu, 6 câu hỏi đủ 3 skill, evidence, vocab, câu trùng; chỉ ghi file khi không lỗi.
+- Bài học: viết mỗi câu ~10–11 từ (hội thoại 17–20 câu), không lặp nguyên văn câu mẫu của bài 1 ở bài 2/3, evidence chép đúng nguyên văn một đoạn ngắn.
+- Việc cuối: bảng tóm tắt (từ/câu mỗi bài) vào `### Kết quả`, tick 2 bước.
 - [ ] Viết 17 chủ đề tiếp theo vào `content/seed/daily-topics-v4/`
 - [ ] Đếm bằng script, sửa tới khi đạt; bảng vào `### Kết quả`
 
