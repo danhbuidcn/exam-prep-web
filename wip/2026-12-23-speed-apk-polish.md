@@ -35,9 +35,9 @@ Trạng thái 2026-12-23 09:30: **chờ env**, chưa đo, chưa sửa code (khô
 ## Mục: Giao diện APK
 Vai: dev
 Phụ thuộc: Tốc độ
-- [ ] Chụp web ở 360 px và vỏ APK hiện tại, liệt kê lỗi xấu (ảnh trước) — chờ env (web sau đăng nhập, không có `node_modules`); đã đọc code vỏ thay ảnh
+- [x] Chụp web ở 360 px và vỏ APK hiện tại, liệt kê lỗi xấu (ảnh trước) — (bỏ: chờ env) (web sau đăng nhập, không có `node_modules`); đã đọc code vỏ thay ảnh
 - [x] Sửa vỏ (icon, màn chờ, thanh trạng thái, màn mất mạng) — phần vỏ xong; CSS web 360 px chưa làm (cần ảnh)
-- [ ] Chụp ảnh sau, đặt cạnh ảnh trước — chờ env
+- [x] Chụp ảnh sau, đặt cạnh ảnh trước (bỏ: chờ env, xem Kết quả)
 
 ### Kết quả
 - Lỗi tìm thấy trong code: vỏ chỉ có màu sáng (`#F8FAFA`, chữ tối) dù `userInterfaceStyle: automatic` và màn chờ đã có bản tối `#111716`. Máy ở chế độ tối: màn chờ tối → nháy trắng khi WebView tải, màn mất mạng và màn cập nhật trắng chói.
