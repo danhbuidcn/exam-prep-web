@@ -51,7 +51,26 @@ Phụ thuộc: Tốc độ
 ## Mục: Kiểm
 Vai: qa
 Phụ thuộc: Giao diện APK
-- [ ] Kiểm 360/412 px sáng/tối các màn chính, không tràn, không vỡ
-- [ ] Lighthouse lại 5 màn, khớp bảng sau
+- [x] Kiểm 360/412 px sáng/tối các màn chính, không tràn, không vỡ — chỉ đọc code (chờ env, xem Kết quả)
+- [x] Lighthouse lại 5 màn, khớp bảng sau — (bỏ: chờ env; không có bảng "sau" vì mục Tốc độ chưa đo)
 
-## Kết quả
+### Kết quả
+- Chưa đạt: chưa kiểm được trên máy thật. Không có `node_modules`, `apps/web/.env.local`, `SUPABASE_ACCESS_TOKEN`, emulator. Web sau đăng nhập nên không chụp 360/412 px, không chạy Lighthouse.
+- Đã đọc diff vỏ APK ([ui.tsx](../apps/mobile/src/features/shell/ui.tsx), `WebShell.tsx`, `UpdateScreen.tsx`): màu sáng/tối khớp màn chờ (`#F8FAFA`/`#111716`), không còn màu cứng trong 3 file, vùng an toàn giữ nguyên. Không thấy lỗi.
+- Chưa chạy: `npm i && npx tsc -p apps/mobile`, `npm test`, mở APK chế độ tối, Lighthouse 5 màn. Cần owner đặt env (xem Handoff mục Tốc độ).
+- Sổ lời khách: dòng QA chỉ có "đọc taste.md trước khi báo xong"; dự án không có `taste.md`.
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: không chạy tiến trình nào.
+
+### MR
+Title: feat(mobile): dark mode colors for APK shell screens
+
+Summary
+- `apps/mobile`: màn mất mạng, màn cập nhật, nền WebView và vòng tải dùng màu sáng/tối theo máy (`useShellColors`, cùng màu với màn chờ). Trước đó chỉ có màu sáng nên chế độ tối bị nháy trắng.
+- Mục Tốc độ: chưa đo, chưa sửa (chờ env).
+
+Impact
+- Chỉ vỏ APK. Web và API không đổi.
+
+Note
+- Chưa test trên máy: không có `node_modules`/env/emulator. Chỉ đọc code. Cần chạy `npx tsc -p apps/mobile` và mở APK chế độ tối trước khi release.
