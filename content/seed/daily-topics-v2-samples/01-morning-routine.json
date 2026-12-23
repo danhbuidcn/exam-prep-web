@@ -1,0 +1,43 @@
+{
+  "title": "Morning routine",
+  "title_vi": "Buổi sáng của tôi",
+  "cefr": "A2",
+  "topic": "daily-life",
+  "kind": "passage",
+  "est_minutes": 19,
+  "sentences": [
+    { "text": "On weekdays, I wake up at six o'clock.", "vi": "Các ngày trong tuần, tôi dậy lúc sáu giờ." },
+    { "text": "I do not like to get up early, but I have a long day at work.", "vi": "Tôi không thích dậy sớm, nhưng tôi có một ngày làm việc dài." },
+    { "text": "First, I wash my face and brush my teeth.", "vi": "Đầu tiên, tôi rửa mặt và đánh răng." },
+    { "text": "Then I make breakfast for my family.", "vi": "Sau đó tôi làm bữa sáng cho gia đình." },
+    { "text": "We usually eat bread, eggs, and fruit.", "vi": "Chúng tôi thường ăn bánh mì, trứng và trái cây." },
+    { "text": "I drink a big cup of tea because it helps me wake up.", "vi": "Tôi uống một tách trà lớn vì nó giúp tôi tỉnh táo." },
+    { "text": "After breakfast, I take a quick shower and get dressed.", "vi": "Sau bữa sáng, tôi tắm nhanh và mặc quần áo." },
+    { "text": "My son goes to school at seven, so I walk with him to the bus stop.", "vi": "Con trai tôi đi học lúc bảy giờ, nên tôi đi bộ cùng cháu ra trạm xe buýt." },
+    { "text": "We talk about his homework while we wait.", "vi": "Chúng tôi nói về bài tập của cháu trong lúc chờ." },
+    { "text": "When the bus comes, he waves goodbye to me.", "vi": "Khi xe buýt đến, cháu vẫy tay chào tạm biệt tôi." },
+    { "text": "Then I go back home and take my bag.", "vi": "Rồi tôi về nhà và lấy túi xách." },
+    { "text": "I leave for work at half past seven, and I always lock the door.", "vi": "Tôi đi làm lúc bảy rưỡi, và tôi luôn khoá cửa." },
+    { "text": "It takes me thirty minutes to get to the office by motorbike.", "vi": "Tôi mất ba mươi phút đến văn phòng bằng xe máy." },
+    { "text": "I like my morning routine because it makes me feel calm and ready.", "vi": "Tôi thích thói quen buổi sáng vì nó làm tôi thấy bình tĩnh và sẵn sàng." }
+  ],
+  "questions": [
+    { "type": "mcq", "skill": "detail", "q": "What time does the writer wake up on weekdays?", "options": ["At five o'clock", "At six o'clock", "At seven o'clock", "At half past seven"], "answer": 1, "evidence": 0, "explain_vi": "Câu 1: \"I wake up at six o'clock\". Bảy giờ là giờ con đi học, bảy rưỡi là giờ đi làm." },
+    { "type": "mcq", "skill": "inference", "q": "Why does the writer get up early?", "options": ["The writer likes mornings", "The writer has a long day at work", "The bus comes very early", "The writer cooks for a restaurant"], "answer": 1, "evidence": 1, "explain_vi": "Câu 2: người viết không thích dậy sớm, nhưng có một ngày làm việc dài." },
+    { "type": "mcq", "skill": "detail", "q": "Why does the writer drink tea?", "options": ["It is cheap", "It tastes sweet", "It helps the writer wake up", "The family likes it"], "answer": 2, "evidence": 5, "explain_vi": "Câu 6: \"because it helps me wake up\"." },
+    { "type": "mcq", "skill": "detail", "q": "Who does the writer walk to the bus stop with?", "options": ["A colleague", "A friend", "The writer's son", "The writer's mother"], "answer": 2, "evidence": 7, "explain_vi": "Câu 8: \"I walk with him\", \"him\" là my son." },
+    { "type": "mcq", "skill": "vocab", "q": "In the last sentence, \"routine\" means:", "options": ["a long holiday", "things you do in the same order every day", "a kind of breakfast", "a new job"], "answer": 1, "evidence": 13, "explain_vi": "routine = thói quen, những việc làm lặp lại theo cùng thứ tự mỗi ngày." },
+    { "type": "mcq", "skill": "detail", "q": "How does the writer go to the office?", "options": ["By bus", "On foot", "By motorbike", "By taxi"], "answer": 2, "evidence": 12, "explain_vi": "Câu 13: \"by motorbike\" (bằng xe máy)." },
+    { "type": "mcq", "skill": "inference", "q": "How does the writer feel about the morning routine?", "options": ["It is boring", "It is too long", "It makes the writer calm and ready", "It makes the writer angry"], "answer": 2, "evidence": 13, "explain_vi": "Câu 14: \"it makes me feel calm and ready\"." }
+  ],
+  "vocab": [
+    { "word": "weekdays", "vi": "các ngày trong tuần (thứ Hai–thứ Sáu)" },
+    { "word": "get dressed", "vi": "mặc quần áo" },
+    { "word": "take a quick shower", "vi": "tắm nhanh" },
+    { "word": "bus stop", "vi": "trạm xe buýt" },
+    { "word": "wave goodbye", "vi": "vẫy tay chào tạm biệt" },
+    { "word": "half past seven", "vi": "bảy giờ rưỡi" },
+    { "word": "routine", "vi": "thói quen hằng ngày" },
+    { "word": "calm", "vi": "bình tĩnh, thư thái" }
+  ]
+}

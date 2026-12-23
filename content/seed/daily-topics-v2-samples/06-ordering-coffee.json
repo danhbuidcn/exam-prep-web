@@ -1,0 +1,47 @@
+{
+  "title": "Ordering coffee",
+  "title_vi": "Gọi cà phê",
+  "cefr": "A2",
+  "topic": "daily-life",
+  "kind": "dialogue",
+  "speakers": ["Barista", "Customer"],
+  "est_minutes": 20,
+  "sentences": [
+    { "speaker": "Barista", "text": "Good morning! What can I get for you today?", "vi": "Chào buổi sáng! Hôm nay bạn muốn dùng gì?" },
+    { "speaker": "Customer", "text": "Hi. I'd like a medium latte, please.", "vi": "Chào bạn. Cho tôi một ly latte cỡ vừa." },
+    { "speaker": "Barista", "text": "Sure. Would you like it hot or iced?", "vi": "Vâng. Bạn muốn nóng hay đá?" },
+    { "speaker": "Customer", "text": "Iced, please. It is very hot outside.", "vi": "Đá nhé. Ngoài trời rất nóng." },
+    { "speaker": "Barista", "text": "No problem. Do you want any sugar or syrup?", "vi": "Được ạ. Bạn có muốn thêm đường hay siro không?" },
+    { "speaker": "Customer", "text": "No sugar, but can I have an extra shot of coffee?", "vi": "Không đường, nhưng cho tôi thêm một shot cà phê được không?" },
+    { "speaker": "Barista", "text": "Of course. That is fifty cents more.", "vi": "Tất nhiên. Thêm năm mươi xu." },
+    { "speaker": "Customer", "text": "That is fine. Do you have anything to eat?", "vi": "Được. Quán có món gì để ăn không?" },
+    { "speaker": "Barista", "text": "We have sandwiches, cookies, and banana cake. The cake is fresh from the oven.", "vi": "Chúng tôi có bánh mì kẹp, bánh quy và bánh chuối. Bánh chuối vừa ra lò." },
+    { "speaker": "Customer", "text": "Great. I'll take one slice of banana cake.", "vi": "Tuyệt. Cho tôi một miếng bánh chuối." },
+    { "speaker": "Barista", "text": "Is that for here or to go?", "vi": "Bạn dùng tại quán hay mang đi?" },
+    { "speaker": "Customer", "text": "To go, please. I have a meeting in ten minutes.", "vi": "Mang đi nhé. Mười phút nữa tôi có một cuộc họp." },
+    { "speaker": "Barista", "text": "Okay. Your total is six dollars and fifty cents.", "vi": "Vâng. Tổng cộng là sáu đô năm mươi xu." },
+    { "speaker": "Customer", "text": "Can I pay by card?", "vi": "Tôi trả bằng thẻ được không?" },
+    { "speaker": "Barista", "text": "Yes, please tap your card here. Your drink will be ready in two minutes.", "vi": "Được ạ, bạn chạm thẻ ở đây. Đồ uống sẽ xong trong hai phút." },
+    { "speaker": "Customer", "text": "Thank you very much. Have a nice day!", "vi": "Cảm ơn bạn nhiều. Chúc một ngày tốt lành!" }
+  ],
+  "questions": [
+    { "type": "mcq", "skill": "detail", "q": "What drink does the customer order?", "options": ["A small hot tea", "A medium iced latte", "A large hot coffee", "A medium hot latte"], "answer": 1, "evidence": 3, "explain_vi": "Câu 2 chọn latte cỡ vừa, câu 4 chọn đá (iced)." },
+    { "type": "mcq", "skill": "inference", "q": "Why does the customer choose an iced drink?", "options": ["It is cheaper", "It is very hot outside", "The barista says so", "The customer is in a hurry"], "answer": 1, "evidence": 3, "explain_vi": "Câu 4: \"It is very hot outside\"." },
+    { "type": "mcq", "skill": "detail", "q": "How much is the extra shot of coffee?", "options": ["Free", "Fifty cents", "One dollar", "Six dollars"], "answer": 1, "evidence": 6, "explain_vi": "Câu 7: \"fifty cents more\"." },
+    { "type": "mcq", "skill": "detail", "q": "What does the customer eat?", "options": ["A sandwich", "A cookie", "A slice of banana cake", "Nothing"], "answer": 2, "evidence": 9, "explain_vi": "Câu 10: \"one slice of banana cake\"." },
+    { "type": "mcq", "skill": "vocab", "q": "\"To go\" means:", "options": ["eat at the café", "take the food and drink away", "pay later", "wait for two minutes"], "answer": 1, "evidence": 11, "explain_vi": "to go = mang đi. Ngược lại \"for here\" = dùng tại quán." },
+    { "type": "mcq", "skill": "detail", "q": "Why does the customer want it to go?", "options": ["The café is full", "The customer has a meeting soon", "The customer likes walking", "The cake is too hot"], "answer": 1, "evidence": 11, "explain_vi": "Câu 12: \"I have a meeting in ten minutes\"." },
+    { "type": "mcq", "skill": "detail", "q": "How does the customer pay?", "options": ["In cash", "By card", "By phone", "The customer does not pay"], "answer": 1, "evidence": 14, "explain_vi": "Câu 14–15: trả bằng thẻ, chạm thẻ (tap your card)." }
+  ],
+  "vocab": [
+    { "word": "I'd like ...", "vi": "Tôi muốn ... (cách gọi món lịch sự)" },
+    { "word": "iced", "vi": "có đá, lạnh" },
+    { "word": "an extra shot", "vi": "thêm một shot (cà phê)" },
+    { "word": "syrup", "vi": "siro" },
+    { "word": "a slice of cake", "vi": "một miếng bánh" },
+    { "word": "for here or to go", "vi": "dùng tại quán hay mang đi" },
+    { "word": "total", "vi": "tổng cộng" },
+    { "word": "tap your card", "vi": "chạm thẻ (thanh toán không tiếp xúc)" },
+    { "word": "Have a nice day!", "vi": "Chúc một ngày tốt lành!" }
+  ]
+}
