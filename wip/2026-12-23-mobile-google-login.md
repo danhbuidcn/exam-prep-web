@@ -33,8 +33,20 @@ Vai: mobile-dev
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc: Làm
-- [ ] Rà diff: không lộ code/token ra log, deep link chỉ nhận đúng đường `auth/callback` của app, web không đổi hành vi, Supabase chỉ thêm URL
-- [ ] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+- [x] Rà diff: không lộ code/token ra log, deep link chỉ nhận đúng đường `auth/callback` của app, web không đổi hành vi, Supabase chỉ thêm URL
+- [x] Ghi lỗi tìm được + đã sửa vào `### Kết quả`
+
+### Kết quả
+Kết luận: **đạt**. 0 phải sửa, 0 nên sửa, 2 tuỳ (không chặn).
+- Log/token: diff không có `console.*`; `code` chỉ đi từ deep link vào URL `${config.apiUrl}/auth/callback` (đã `encodeURIComponent`), không ghi ra đâu khác.
+- Deep link: `authCallbackUrl` chỉ nhận chuỗi bắt đầu bằng `examprep://auth/callback?` và phải có `code`; host đích luôn là `config.apiUrl`, nên không chuyển ra ngoài. `next` do app giữ (không lấy từ deep link), chỉ nhận `/…` không phải `//…` (`navigation.ts`); route web còn lọc lại bằng `safeNext` (`apps/web/app/auth/callback/route.ts`).
+- Chặn đúng URL: chỉ `*.supabase.co/auth/v1/authorize?provider=google`; email/mật khẩu không đi qua đường này. `git diff 09d20733~1 09d20733 -- apps/web` = 0 dòng → web không đổi.
+- PKCE: web gọi `signInWithOAuth` ở server action (`auth-actions.ts:52`), cookie verifier về WebView, nên đổi code trong WebView là đúng.
+- Huỷ/lỗi/thiếu code → `/login`; khoá `signingIn` thả trong `finally`, không treo.
+- Supabase: PROD chỉ thêm `examprep://auth/callback`; local `config.toml:164` thêm cùng URL, giữ URL cũ.
+- Tuỳ 1: deep link dạng `#access_token` (implicit) bị bỏ → `/login`; web dùng PKCE nên không ảnh hưởng.
+- Tuỳ 2: thêm `expo-web-browser` → build APK phải prebuild lại (release/QA biết). Chưa chạy trên máy thật: việc của QA.
+- Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm thử
 Vai: qa
