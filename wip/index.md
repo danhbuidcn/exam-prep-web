@@ -8,7 +8,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 | 2026-12-23 | APK: đăng nhập Google chọn được tài khoản có sẵn trên điện thoại | ✅ xong | [2026-12-23-mobile-google-login.md](2026-12-23-mobile-google-login.md) |
 | 2026-12-23 | Gom code chung thành component, theo design pattern, sắp xếp lại | 🔄 đang làm | [2026-12-23-shared-components-refactor.md](2026-12-23-shared-components-refactor.md) |
 | 2026-12-23 | Release v0.7.0: deploy web + APK + tag (chờ 5 việc xong) | ⏳ chờ | [release-v0.7.0](2026-12-23-release-v0.7.0.md) |
-| 2026-12-23 | Chủ đề v4: viết 51 chủ đề + làm màn thật | 🔄 worker | [topics-v4-build](2026-12-23-topics-v4-build.md) |
+| 2026-12-23 | Chủ đề v4: viết 51 chủ đề + làm màn thật | ✅ xong | [topics-v4-build](2026-12-23-topics-v4-build.md) |
 | 2026-12-23 | Code nút AI chat nổi góc phải | ✅ xong | [ai-chat-launcher-code](2026-12-23-ai-chat-launcher-code.md) |
 | 2026-12-23 | Shadowing trong app APK dùng bộ nhận giọng của máy | 🔄 worker | [shadowing-device-speech](2026-12-23-shadowing-device-speech.md) |
 | 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | ✅ xong | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |

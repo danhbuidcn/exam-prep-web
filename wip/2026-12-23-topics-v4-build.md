@@ -156,7 +156,36 @@ Kinh nghiệm: không có gì mới.
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
-- [ ] Chạy web ở máy (DB local) 390/1440 sáng/tối: đi hết 1 chủ đề 3 bài, tiến độ đúng, "Tiếp tục hôm nay" đúng bài; so ảnh với mockup `topics-v5/`
-- [ ] Ghi kết quả + link ảnh vào `### Kết quả`
+- [x] Chạy web ở máy (DB local) 390/1440 sáng/tối: đi hết 1 chủ đề 3 bài, tiến độ đúng, "Tiếp tục hôm nay" đúng bài; so ảnh với mockup `topics-v5/`
+- [x] Ghi kết quả + link ảnh vào `### Kết quả`
+
+### Kết quả
+Đạt có lỗi nhỏ (2026-12-23). Chạy thật: DB local + `next dev` cổng 3002, script mới [e2e-topics.mjs](../apps/web/scripts/e2e-topics.mjs) (user tạm, tự xoá). Chạy 4 lần: 390/1440 × sáng/tối, đều `OK`.
+- Mỗi lần đi hết 1 chủ đề (Hỏi thăm sức khoẻ) 3 bài: Mẫu câu → Luyện → Trắc nghiệm 6 câu → Kết quả. Không tràn ngang ở danh sách, trang chủ đề, 3 bài × kết quả; không lỗi trang.
+- Tiến độ: sau bài n có đúng n dòng `topic_lesson_progress` (1, 2, 3). Sau bài 1, danh sách hiện thẻ "Tiếp tục hôm nay" và "Bài 2".
+- Ảnh (24 ảnh): [topics-v4-qa](../docs/specs/design/screenshots/topics-v4-qa/), tên `<màn>-<390|1440>[d=tối].png`. Danh sách theo nhóm, lọc, thẻ tiếp tục khớp bố cục mockup `topics-v5/`; chưa đặt cạnh từng ảnh để đo khoảng cách/cỡ chữ.
+Lỗi (cho DEV, không sửa trong việc này):
+1. Trung bình: trắc nghiệm, sau khi chọn, đáp án đúng/sai không đổi màu (xanh/đỏ). Ảnh `3-lesson1-answered-*`. Nghi do `bg-card` đè `bg-green-50`/`bg-red-50` trong `topic-quiz.tsx`; chỉ có chữ "Đúng/Sai" báo kết quả.
+2. Thấp: nút "Xem trong bài" và "Câu sau" dính nhau, không có khoảng cách (cùng ảnh).
+3. Thấp, chưa chắc: ở màn Kết quả tab "Trắc nghiệm" vẫn tô đậm, tab "Kết quả" nhạt (có thể do ảnh chụp giữa lúc đổi màu). Ảnh `3-lesson1-result-1440.png`.
+Không kiểm: ca biên (mất mạng, bấm 2 lần), bàn phím, ghi âm (chưa có tính năng).
+Lời khách (sổ 2026-12-23: nội dung ngắn, học để dùng thật): bài 6 câu, hội thoại có sự cố, mục tiêu "nói được": thấy đúng ở màn Mẫu câu/Kết quả theo kỹ năng.
+Tự phản biện: kết luận đạt-có-lỗi · bậc bằng chứng 4 (đã chạy, xem ảnh) · thử phá: chỉ 1 chủ đề, 1 người dùng · phương án: chặn đóng vs đóng kèm lỗi; chọn đóng kèm lỗi vì lỗi 1 là hiển thị, dữ liệu đúng.
+Kinh nghiệm: không có gì mới.
+Đã dọn: tắt next dev, `npx supabase stop`, xoá /tmp/qa-v4.
+
+### MR
+Title: test(web): e2e for topics v4 and QA screenshots
+
+## Summary
+- Add `apps/web/scripts/e2e-topics.mjs`: logs in a temp user, walks one topic (3 lessons, 6-question quiz each), checks no horizontal overflow, progress rows (1/2/3) and the "continue today" card.
+- Add 24 QA screenshots (390/1440, light/dark) in `docs/specs/design/screenshots/topics-v4-qa/`.
+- Record QA result in the plan.
+
+## Impact
+No app code changed. Only a test script, images and docs.
+
+## Note
+Tested locally (local DB, `next dev`): 4 runs (390/1440 × light/dark) pass. Known issues for follow-up: right/wrong option colour missing in the quiz; no gap between "Xem trong bài" and "Câu sau".
 
 ## Kết quả
