@@ -48,6 +48,7 @@ export const ERROR_CATALOG = {
   question_not_found: { status: 404, message: "Question not found" },
   root_not_found: { status: 404, message: "Root not found" },
   sentence_not_found: { status: 404, message: "Sentence not found" },
+  topic_lesson_not_found: { status: 404, message: "Topic lesson not found" },
   shadowing_lesson_not_found: { status: 404, message: "Shadowing lesson not found" },
   short_writing_not_found: { status: 404, message: "Short writing not found" },
   speaking_attempt_not_found: { status: 404, message: "Speaking attempt not found" },

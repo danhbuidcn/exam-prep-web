@@ -23,7 +23,7 @@ export type StoryItem = {
   titleVi: string | null;
   cefr: string | null;
   topic: string | null;
-  sentences: { text: string; vi: string; audioUrl: string | null }[];
+  sentences: { text: string; vi: string; audioUrl: string | null; lesson?: number }[];
 };
 
 export type SpeakingPart = 1 | 2 | 3;
@@ -38,6 +38,14 @@ const PART_CEFR = { 1: "B1", 2: "B2", 3: "C1" } as const;
 export const sentenceSeconds = (text: string) => Math.max(2, Math.round((dictationWords(text).length / 2.5 + 0.8) * 10) / 10);
 
 const totalSeconds = (lines: ShadowSentence[]) => Math.round(lines.reduce((sum, line) => sum + line.seconds, 0));
+
+// A v4 topic has 3 lessons; each one can be practised alone as `dt-<topic id>-<n>` (n = 0..2).
+export function lessonsFromTopic(item: StoryItem): ShadowLessonDetail[] {
+  return [0, 1, 2]
+    .map((n) => ({ ...item, id: `${item.id}-${n}`, sentences: item.sentences.filter((sentence) => sentence.lesson === n) }))
+    .filter((part) => part.sentences.length)
+    .map((part) => lessonFromStory(part, TOPIC_PREFIX));
+}
 
 export function lessonFromStory(item: StoryItem, prefix: string = STORY_PREFIX): ShadowLessonDetail {
   const lines = item.sentences.map((sentence) => ({

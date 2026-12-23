@@ -51,7 +51,6 @@ const portsOf = (ctx: UserContext): practice.ShadowingPorts => ({
 const userAudioPortsOf = (ctx: UserContext): userAudio.UserAudioPorts => ({ ...portsOf(ctx), newId: randomUUID });
 
 export const listShadowing = (ctx: UserContext) => practice.listShadowing(portsOf(ctx));
-export const listTopicsPage = (ctx: UserContext, raw: Record<string, string | undefined>) => practice.listTopicsPage(portsOf(ctx), raw);
 export const getShadowing = (ctx: UserContext, id: string) => practice.getShadowing(portsOf(ctx), id);
 export const scoreShadowSentence = (ctx: UserContext, id: string, index: number, said: string) =>
   practice.scoreShadowSentence(portsOf(ctx), id, index, said);

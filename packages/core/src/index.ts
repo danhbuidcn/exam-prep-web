@@ -96,6 +96,7 @@ export {
   tierOfUnit as roadTierOfUnit,
 } from "./modules/learning-road";
 export * from "./modules/shadowing/index";
+export * from "./modules/topics/index";
 export * from "./modules/lesson/index";
 export * from "./modules/tutor/index";
 export * from "./modules/sample/index";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addUserAudio, deleteUserAudio, startUserAudioUpload } from "./application/manage-user-audio";
-import { getShadowing, listShadowing, listTopicsPage, scoreShadowSentence, type ShadowingPorts } from "./application/practice-shadowing";
+import { getShadowing, listShadowing, scoreShadowSentence, type ShadowingPorts } from "./application/practice-shadowing";
 import type { UserAudio } from "./domain/user-audio";
 
 function memoryPorts() {
@@ -23,8 +23,8 @@ function memoryPorts() {
         },
         { id: "s2", title: "Night", titleVi: null, cefr: "B1", topic: null, sentences: [{ text: "I sleep late", vi: "", audioUrl: null }] },
       ],
-      topics: async () =>
-        Array.from({ length: 14 }, (_, i) => ({
+      topics: async () => [
+        ...Array.from({ length: 14 }, (_, i) => ({
           id: `t${i + 1}`,
           title: `Topic ${i + 1}`,
           titleVi: null,
@@ -32,6 +32,18 @@ function memoryPorts() {
           topic: "daily-life",
           sentences: [{ text: "I like tea", vi: "", audioUrl: null }],
         })),
+        {
+          id: "t15",
+          title: "Topic 15",
+          titleVi: null,
+          cefr: "A2",
+          topic: "greetings",
+          sentences: [
+            { text: "Hello", vi: "", audioUrl: null, lesson: 0 },
+            { text: "How are you?", vi: "", audioUrl: null, lesson: 1 },
+          ],
+        },
+      ],
       speakingPrompts: async () => [
         {
           id: "t1",
@@ -75,16 +87,15 @@ describe("shadowing", () => {
     expect(ids).toEqual(["dc-s1", "dc-s2", "sp-t1-1", "sp-t1-3", "us-clip"]);
   });
 
-  it("pages daily topics (12 per page) and keeps them out of the shadowing list and story neighbours", async () => {
+  it("keeps daily topics out of the shadowing list and story neighbours, and opens one lesson of a topic", async () => {
     const { ports, seen } = memoryPorts();
-    const page1 = await listTopicsPage(ports, {});
-    expect([page1.items.length, page1.total, page1.size]).toEqual([12, 14, 12]);
-    expect((await listTopicsPage(ports, { page: "2" })).items.map((item) => item.id)).toEqual(["dt-t13", "dt-t14"]);
     expect((await listShadowing(ports)).some((lesson) => lesson.id.startsWith("dt-"))).toBe(false);
     const topic = await getShadowing(ports, "dt-t1");
     expect([topic.prev, topic.next]).toEqual([null, "dt-t2"]);
     expect(seen).toEqual([]);
     expect((await scoreShadowSentence(ports, "dt-t1", 0, "I like tea")).xp).toBe(5);
+    const part = await getShadowing(ports, "dt-t15-1");
+    expect(part.lines.map((line) => line.text)).toEqual(["How are you?"]);
   });
 
   it("opens a story with neighbours of the same kind and marks its sentences seen", async () => {

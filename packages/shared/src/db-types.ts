@@ -529,6 +529,26 @@ isOneToOne: false
       referencedColumns: ["user_id"]
     }
                   ]
+                },"topic_lesson_progress": {
+                  Row: {
+                    "answers": Json,"completed_at": string | null,"item_id": string,"lesson_index": number,"step": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answers"?: Json,"completed_at"?: string | null,"item_id": string,"lesson_index": number,"step"?: string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "answers"?: Json,"completed_at"?: string | null,"item_id"?: string,"lesson_index"?: number,"step"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_lesson_progress_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["user_id"]
+    }
+                  ]
                 },"short_writing_attempts": {
                   Row: {
                     "ai_job_id": string | null,"created_at": string,"id": string,"mode": string,"result": Json | null,"saved_at": string | null,"score": number | null,"status": string,"submitted_at": string | null,"text": string,"unit": number,"user_id": string,"variant": number,"word_count": number

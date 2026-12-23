@@ -9,7 +9,7 @@ type StoryRow = {
   title_vi: string | null;
   cefr: string | null;
   topic: string | null;
-  sentences: { text: string; vi: string; audio_path?: string | null }[];
+  sentences: { text: string; vi: string; audio_path?: string | null; lesson?: number }[];
 };
 
 const publicAudioUrl = (path: string | null | undefined) =>
@@ -21,7 +21,12 @@ const storyFromRow = (row: StoryRow): StoryItem => ({
   titleVi: row.title_vi,
   cefr: row.cefr,
   topic: row.topic,
-  sentences: row.sentences.map((sentence) => ({ text: sentence.text, vi: sentence.vi, audioUrl: publicAudioUrl(sentence.audio_path) })),
+  sentences: row.sentences.map((sentence) => ({
+    text: sentence.text,
+    vi: sentence.vi,
+    audioUrl: publicAudioUrl(sentence.audio_path),
+    lesson: sentence.lesson,
+  })),
 });
 
 export const DAILY_TOPIC_SOURCE = "daily-topic";

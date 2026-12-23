@@ -10,7 +10,10 @@ import {
   deleteUserAudio,
   getShadowing,
   listShadowing,
-  listTopicsPage,
+  getTopic,
+  listTopics,
+  saveLessonProgress,
+  TOPIC_STEPS,
   scoreShadowSentence,
   splitTranscript,
   startUserAudioUpload,
@@ -18,11 +21,26 @@ import {
 import type { Env } from "../middleware/auth";
 import { readJson } from "../http/request";
 
+const topicId = z.string().uuid();
 const lessonId = z.string().regex(/^(dc|dt|sp|us)-[0-9a-zA-Z-]{1,80}$/);
 
 export function mountShadowing(app: Hono<Env>) {
   app.get("/ielts/shadowing", async (c) => c.json({ items: await listShadowing(c.get("user")) }));
-  app.get("/ielts/topics", async (c) => c.json(await listTopicsPage(c.get("user"), c.req.query())));
+  app.get("/ielts/topics", async (c) => c.json(await listTopics(c.get("user"))));
+  app.get("/ielts/topics/:id", async (c) => c.json(await getTopic(c.get("user"), topicId.parse(c.req.param("id")))));
+  app.put("/ielts/topics/:id/lessons/:n", async (c) => {
+    const input = z
+      .object({
+        step: z.enum(TOPIC_STEPS as [string, ...string[]]),
+        answers: z.array(z.number().int().min(0).max(3).nullable()).max(6),
+        completed: z.boolean(),
+      })
+      .parse(await readJson(c.req));
+    const lesson = z.coerce.number().int().min(0).max(2).parse(c.req.param("n"));
+    return c.json(
+      await saveLessonProgress(c.get("user"), topicId.parse(c.req.param("id")), lesson, input as Parameters<typeof saveLessonProgress>[3]),
+    );
+  });
   app.get("/ielts/shadowing/:id", async (c) => c.json(await getShadowing(c.get("user"), lessonId.parse(c.req.param("id")))));
   app.post("/ielts/shadowing/upload", async (c) => {
     const input = z
