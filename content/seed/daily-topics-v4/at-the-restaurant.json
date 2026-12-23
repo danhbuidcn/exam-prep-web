@@ -1,0 +1,983 @@
+{
+  "title": "At the restaurant",
+  "title_vi": "Gọi món ở nhà hàng",
+  "group": "Ăn uống",
+  "cefr": "A2",
+  "topic": "food",
+  "goals": [
+    "Đặt bàn và nói số người",
+    "Gọi món và hỏi món có gì trong đó",
+    "Nhờ nhắc lại hoặc đổi món khi có sự cố",
+    "Xin tính tiền và hỏi có tính phí phục vụ không"
+  ],
+  "lessons": [
+    {
+      "title": "Booking and ordering",
+      "title_vi": "Đặt bàn và gọi món",
+      "kind": "phrases",
+      "speakers": [
+        "Waiter",
+        "Lan"
+      ],
+      "phrases": [
+        {
+          "text": "I'd like to book a table for four.",
+          "vi": "Tôi muốn đặt một bàn bốn người.",
+          "use_vi": "Gọi điện đặt bàn trước.",
+          "register": "polite"
+        },
+        {
+          "text": "Do you have a table for two?",
+          "vi": "Còn bàn cho hai người không?",
+          "use_vi": "Vào quán mà chưa đặt.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could we see the menu, please?",
+          "vi": "Cho chúng tôi xem thực đơn được không?",
+          "use_vi": "Khi vừa ngồi xuống.",
+          "register": "polite"
+        },
+        {
+          "text": "What do you recommend?",
+          "vi": "Bạn gợi ý món nào?",
+          "use_vi": "Chưa biết gọi gì.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'll have the chicken rice.",
+          "vi": "Cho tôi cơm gà.",
+          "use_vi": "Chốt món.",
+          "register": "neutral"
+        },
+        {
+          "text": "What's in this dish?",
+          "vi": "Món này có gì?",
+          "use_vi": "Hỏi thành phần.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I have some water, please?",
+          "vi": "Cho tôi xin ít nước được không?",
+          "use_vi": "Xin thêm đồ.",
+          "register": "polite"
+        },
+        {
+          "text": "Sorry, I didn't order this.",
+          "vi": "Xin lỗi, tôi không gọi món này.",
+          "use_vi": "Khi phục vụ mang nhầm.",
+          "register": "polite"
+        },
+        {
+          "text": "Can we have the bill, please?",
+          "vi": "Cho chúng tôi xin tính tiền.",
+          "use_vi": "Khi ăn xong.",
+          "register": "polite"
+        },
+        {
+          "text": "Is service included?",
+          "vi": "Đã gồm phí phục vụ chưa?",
+          "use_vi": "Kiểm tra hoá đơn.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good evening. Do you have a reservation with us tonight?",
+          "vi": "Chào buổi tối. Tối nay bạn đã đặt bàn chưa?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Yes, a table for four under the name Lan, please.",
+          "vi": "Rồi, bàn bốn người, tên Lan.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Of course. Please follow me. Here is the menu for you.",
+          "vi": "Vâng. Mời đi theo tôi. Đây là thực đơn.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Thank you very much. What do you recommend for dinner?",
+          "vi": "Cảm ơn bạn. Bạn gợi ý món nào cho bữa tối?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "The grilled fish is very popular with our guests today.",
+          "vi": "Hôm nay khách gọi cá nướng rất nhiều.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "What's in this dish, please? Is it spicy for children?",
+          "vi": "Món này có gì? Có cay cho trẻ em không?",
+          "speaker": "Lan"
+        },
+        {
+          "text": "It has fish, lemongrass, and a little chili on the side.",
+          "vi": "Có cá, sả và một ít ớt để riêng.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Okay. I'll have the fish, and my friend will have the soup.",
+          "vi": "Được. Tôi gọi cá, bạn tôi gọi súp.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Would you like anything to drink with your meal?",
+          "vi": "Bạn muốn uống gì cùng bữa ăn không?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Two glasses of water, please. The food looks wonderful.",
+          "vi": "Cho hai ly nước. Món ăn trông tuyệt quá.",
+          "speaker": "Lan"
+        },
+        {
+          "text": "Certainly. Your food will be ready in about fifteen minutes.",
+          "vi": "Chắc chắn rồi. Khoảng mười lăm phút nữa món sẽ xong.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "That is fine. We are not in a hurry tonight.",
+          "vi": "Được ạ. Tối nay chúng tôi không vội.",
+          "speaker": "Lan"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You arrive at a restaurant without a booking. What do you ask at the door?",
+          "options": [
+            "Do you have a table for two?",
+            "Where is the bathroom?",
+            "I want the bill now.",
+            "The soup is cold."
+          ],
+          "answer": 0,
+          "evidence": "Do you have a table for two?",
+          "explain_vi": "Hỏi còn bàn không là cách tự nhiên nhất khi chưa đặt."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"The grilled fish is very popular with our guests today.\" What does he mean?",
+          "options": [
+            "Many people order the fish.",
+            "The fish is free.",
+            "The fish is finished.",
+            "The fish is very cold."
+          ],
+          "answer": 0,
+          "evidence": "The grilled fish is very popular",
+          "explain_vi": "\"Popular\" nghĩa là nhiều người gọi. Đây là lời gợi ý món."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want the menu. Which sentence is more polite?",
+          "options": [
+            "Give me the menu.",
+            "Menu now.",
+            "Could we see the menu, please?",
+            "I want menu."
+          ],
+          "answer": 2,
+          "evidence": "Could we see the menu, please?",
+          "explain_vi": "\"Could … please?\" lịch sự hơn câu ra lệnh."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You do not know what is in a dish. What do you say?",
+          "options": [
+            "Why is this dish?",
+            "What's in this dish?",
+            "Dish is where?",
+            "I am a dish."
+          ],
+          "answer": 1,
+          "evidence": "What's in this dish?",
+          "explain_vi": "Đây là câu hỏi thành phần ngắn, dùng được ở mọi quán."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter asks, \"Do you have a reservation?\" What does he want to know?",
+          "options": [
+            "If you booked a table.",
+            "If you have money.",
+            "If you are hungry.",
+            "If you know the chef."
+          ],
+          "answer": 0,
+          "evidence": "Do you have a reservation",
+          "explain_vi": "\"Reservation\" là việc đặt bàn trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The waiter brought soup, but you ordered fish. What do you say?",
+          "options": [
+            "This is a bad restaurant.",
+            "I hate soup.",
+            "Take it and go.",
+            "Sorry, I didn't order this."
+          ],
+          "answer": 3,
+          "evidence": "Sorry, I didn't order this.",
+          "explain_vi": "Nói nhẹ \"Sorry\" rồi nêu sự thật, không trách người phục vụ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "reservation",
+          "vi": "đặt bàn"
+        },
+        {
+          "word": "menu",
+          "vi": "thực đơn"
+        },
+        {
+          "word": "grilled",
+          "vi": "nướng"
+        },
+        {
+          "word": "recommend",
+          "vi": "gợi ý"
+        },
+        {
+          "word": "dish",
+          "vi": "món ăn"
+        },
+        {
+          "word": "bill",
+          "vi": "hoá đơn"
+        },
+        {
+          "word": "service",
+          "vi": "phí phục vụ"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "Wrong order",
+      "title_vi": "Mang nhầm món và tính tiền",
+      "kind": "dialogue",
+      "speakers": [
+        "Waiter",
+        "Minh"
+      ],
+      "sentences": [
+        {
+          "text": "Here is your chicken soup, sir. Please be careful, it is hot.",
+          "vi": "Súp gà của anh đây. Cẩn thận nóng nhé.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Excuse me, I think I ordered the beef noodles, not soup.",
+          "vi": "Xin lỗi, tôi nghĩ tôi gọi phở bò, không phải súp.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Oh, I'm so sorry about that. Let me check the order.",
+          "vi": "Ôi, xin lỗi anh. Để tôi kiểm tra đơn.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "No problem. I can wait a little while for the noodles.",
+          "vi": "Không sao. Tôi đợi phở thêm một chút được.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "You are right. Your noodles will come in about five minutes.",
+          "vi": "Anh đúng rồi. Khoảng năm phút nữa phở sẽ ra.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Could you say that again? I didn't hear the time.",
+          "vi": "Bạn nhắc lại được không? Tôi chưa nghe rõ thời gian.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Five minutes, sir. Is the beef too spicy for you?",
+          "vi": "Năm phút, thưa anh. Thịt bò có quá cay với anh không?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "A little. Could I have the chili on the side?",
+          "vi": "Hơi cay. Cho tôi ớt để riêng được không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Yes, of course. Here you are. Enjoy your meal.",
+          "vi": "Vâng. Của anh đây. Chúc anh ngon miệng.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Thanks. Oh, the noodles are cold. Could you warm them up?",
+          "vi": "Cảm ơn. Ôi, phở nguội rồi. Làm nóng lại giúp tôi nhé?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Of course, sorry about that. I'll be right back.",
+          "vi": "Được, xin lỗi anh. Tôi quay lại ngay.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Thank you. Later: Can we have the bill, please?",
+          "vi": "Cảm ơn. Lát sau: Cho chúng tôi xin tính tiền.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Here it is. It is two hundred and ten thousand dong in total.",
+          "vi": "Đây ạ. Tổng cộng hai trăm mười nghìn đồng.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Is service included in this price?",
+          "vi": "Giá này đã gồm phí phục vụ chưa?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Yes, ten percent is included in the bill.",
+          "vi": "Rồi, mười phần trăm đã gồm trong hoá đơn.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Good. Can I pay by card here?",
+          "vi": "Tốt. Ở đây tôi trả thẻ được không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Yes, you can. Thank you for coming today.",
+          "vi": "Được ạ. Cảm ơn anh đã đến hôm nay.",
+          "speaker": "Waiter"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"Let me check the order.\" What will he do?",
+          "options": [
+            "Leave the restaurant.",
+            "Look into the problem.",
+            "Bring the bill.",
+            "Call the police."
+          ],
+          "answer": 1,
+          "evidence": "Let me check the order.",
+          "explain_vi": "\"Let me check\" là lời nói lịch sự khi họ cần xem lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your noodles came cold. What do you say?",
+          "options": [
+            "These noodles are terrible.",
+            "I will not pay.",
+            "Could you warm them up?",
+            "Why are you here?"
+          ],
+          "answer": 2,
+          "evidence": "Could you warm them up?",
+          "explain_vi": "Nhờ làm nóng lại, giọng nhẹ, người phục vụ dễ giúp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear the waiter. Which is more polite?",
+          "options": [
+            "Could you say that again?",
+            "What?",
+            "Speak louder!",
+            "I do not care."
+          ],
+          "answer": 0,
+          "evidence": "Could you say that again?",
+          "explain_vi": "Nhờ nhắc lại bằng \"Could you\" lịch sự hơn \"What?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"Ten percent is included in the bill.\" What does it mean?",
+          "options": [
+            "You must pay ten more.",
+            "Ten people are here.",
+            "The food is ten percent smaller.",
+            "The service fee is already in the bill."
+          ],
+          "answer": 3,
+          "evidence": "ten percent is included in the bill",
+          "explain_vi": "\"Included\" nghĩa là đã tính sẵn trong hoá đơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if the bill has a service fee. What do you ask?",
+          "options": [
+            "Is service included in this price?",
+            "Is service rude?",
+            "Is the bill hungry?",
+            "Do you service me?"
+          ],
+          "answer": 0,
+          "evidence": "Is service included in this price?",
+          "explain_vi": "Câu rõ ràng, người phục vụ nghe là hiểu ngay."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to pay. Which sentence sounds more natural?",
+          "options": [
+            "Card. Now.",
+            "Can I pay by card here?",
+            "You take my card.",
+            "I give card."
+          ],
+          "answer": 1,
+          "evidence": "Can I pay by card here?",
+          "explain_vi": "\"Can I … ?\" là cách hỏi quen thuộc khi trả tiền."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "check",
+          "vi": "kiểm tra"
+        },
+        {
+          "word": "noodles",
+          "vi": "phở, mì"
+        },
+        {
+          "word": "spicy",
+          "vi": "cay"
+        },
+        {
+          "word": "chili",
+          "vi": "ớt"
+        },
+        {
+          "word": "warm them up",
+          "vi": "làm nóng lại"
+        },
+        {
+          "word": "included",
+          "vi": "đã gồm"
+        },
+        {
+          "word": "card",
+          "vi": "thẻ"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: dinner for two",
+      "title_vi": "Nhập vai: bữa tối hai người",
+      "kind": "roleplay",
+      "speakers": [
+        "Waiter",
+        "You"
+      ],
+      "speak": {
+        "q": "Think of a restaurant you like. Tell a friend what you usually order and why you like it.",
+        "q_vi": "Nghĩ về một quán bạn thích. Kể cho bạn món bạn hay gọi và vì sao thích.",
+        "sample": "I like a small restaurant near my house. I usually order chicken rice and iced tea. The food is cheap, and the waiter is very kind.",
+        "sample_vi": "Tôi thích một quán nhỏ gần nhà. Tôi hay gọi cơm gà và trà đá. Đồ ăn rẻ và nhân viên rất tử tế."
+      },
+      "sentences": [
+        {
+          "text": "Good evening, and welcome. Do you have a booking tonight?",
+          "vi": "Chào buổi tối, mời vào. Tối nay bạn có đặt bàn không?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Hello. Do you have a table for two, please?",
+          "vi": "Chào bạn. Còn bàn cho hai người không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, we have one by the window, and it is quiet. Here is the menu.",
+          "vi": "Có, còn một bàn cạnh cửa sổ. Đây là thực đơn.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Thank you. What do you recommend for tonight?",
+          "vi": "Cảm ơn. Tối nay bạn gợi ý món nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "Our spring rolls and the chicken curry are very good.",
+          "vi": "Chả giò và cà ri gà của quán rất ngon.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "What's in the curry? I have an allergy to peanuts.",
+          "vi": "Cà ri có gì? Tôi dị ứng đậu phộng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Chicken, potato, and coconut milk. No peanuts in the curry.",
+          "vi": "Gà, khoai tây và nước cốt dừa. Cà ri không có đậu phộng.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Great, thank you. I'll have the spring rolls and also the chicken curry.",
+          "vi": "Tuyệt. Cho tôi chả giò và cà ri gà.",
+          "speaker": "You"
+        },
+        {
+          "text": "Anything to drink with your dinner tonight?",
+          "vi": "Bạn uống gì cùng bữa tối không?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Could I have a glass of cold water with some ice?",
+          "vi": "Cho tôi một ly nước lạnh có đá được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. I'll bring it to your table now.",
+          "vi": "Được. Tôi mang ra bàn ngay.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Excuse me, sorry, but I didn't order this soup.",
+          "vi": "Xin lỗi, tôi không gọi món súp này.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, I'm sorry. That soup is for the next table.",
+          "vi": "Ôi xin lỗi. Súp đó của bàn bên cạnh.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "No problem. Could I have more rice, please?",
+          "vi": "Không sao. Cho tôi thêm cơm được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. I will bring it right away. Was everything good tonight?",
+          "vi": "Được. Tối nay mọi thứ ngon chứ?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Yes, thank you. Could we have the bill when you are ready?",
+          "vi": "Vâng, cảm ơn. Khi tiện bạn cho chúng tôi xin tính tiền nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "Here you are. It is three hundred thousand dong.",
+          "vi": "Đây ạ. Ba trăm nghìn đồng.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Is service included in the price?",
+          "vi": "Giá này đã gồm phí phục vụ chưa?",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You have no booking. You want a table for two. What do you say?",
+          "options": [
+            "I am the king here.",
+            "Where is my table, now?",
+            "Two tables are bad.",
+            "Do you have a table for two, please?"
+          ],
+          "answer": 3,
+          "evidence": "Do you have a table for two, please?",
+          "explain_vi": "Hỏi lịch sự và nêu rõ số người."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"That soup is for the next table.\" What does it mean?",
+          "options": [
+            "The soup is free.",
+            "The soup is for dessert.",
+            "The soup is not yours.",
+            "The table is broken."
+          ],
+          "answer": 2,
+          "evidence": "That soup is for the next table.",
+          "explain_vi": "\"The next table\" là bàn bên cạnh, nên món không phải của bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want more rice. Which is more polite?",
+          "options": [
+            "More rice!",
+            "Could I have more rice, please?",
+            "Rice, now.",
+            "Give rice."
+          ],
+          "answer": 1,
+          "evidence": "Could I have more rice, please?",
+          "explain_vi": "Thêm \"Could I … please?\" khiến lời xin nhẹ nhàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You have a peanut allergy. What do you ask about the curry?",
+          "options": [
+            "What's in the curry?",
+            "Is the curry tall?",
+            "Why is the curry?",
+            "Curry has a name?"
+          ],
+          "answer": 0,
+          "evidence": "What's in the curry?",
+          "explain_vi": "Hỏi thành phần trước khi gọi giúp bạn tránh món gây dị ứng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"No peanuts in the curry.\" Can you eat it?",
+          "options": [
+            "No, it has peanuts.",
+            "Yes, but only the peanuts.",
+            "Yes, it has no peanuts.",
+            "No, it is too cold."
+          ],
+          "answer": 2,
+          "evidence": "No peanuts in the curry.",
+          "explain_vi": "\"No peanuts\" nghĩa là không có đậu phộng, bạn ăn được."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want the bill. Which sentence is more natural?",
+          "options": [
+            "Could we have the bill when you are ready?",
+            "Money now.",
+            "Bill.",
+            "I pay never."
+          ],
+          "answer": 0,
+          "evidence": "Could we have the bill when you are ready?",
+          "explain_vi": "Đây là câu quen thuộc khi muốn tính tiền."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "booking",
+          "vi": "đặt chỗ"
+        },
+        {
+          "word": "window",
+          "vi": "cửa sổ"
+        },
+        {
+          "word": "curry",
+          "vi": "cà ri"
+        },
+        {
+          "word": "coconut milk",
+          "vi": "nước cốt dừa"
+        },
+        {
+          "word": "peanuts",
+          "vi": "đậu phộng"
+        },
+        {
+          "word": "allergy",
+          "vi": "dị ứng"
+        },
+        {
+          "word": "next table",
+          "vi": "bàn bên cạnh"
+        }
+      ],
+      "roleplay": {
+        "partner": "Waiter",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask if there is a table for two.",
+            "hint_vi": "Hỏi còn bàn cho hai người không. Gợi ý: Do you have a table for two?"
+          },
+          {
+            "line": 3,
+            "hint": "Ask what the waiter recommends.",
+            "hint_vi": "Hỏi gợi ý món. Gợi ý: What do you recommend?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask what is in the curry and say you have an allergy.",
+            "hint_vi": "Hỏi cà ri có gì, nói bạn dị ứng. Gợi ý: What's in the curry?"
+          },
+          {
+            "line": 7,
+            "hint": "Order spring rolls and curry.",
+            "hint_vi": "Gọi chả giò và cà ri. Gợi ý: I'll have …"
+          },
+          {
+            "line": 9,
+            "hint": "Ask politely for water.",
+            "hint_vi": "Xin nước lịch sự. Gợi ý: Could I have …, please?"
+          },
+          {
+            "line": 11,
+            "hint": "Say you did not order the soup.",
+            "hint_vi": "Nói bạn không gọi súp. Gợi ý: I didn't order this."
+          },
+          {
+            "line": 13,
+            "hint": "Ask for more rice.",
+            "hint_vi": "Xin thêm cơm. Gợi ý: Could I have more …?"
+          },
+          {
+            "line": 15,
+            "hint": "Ask for the bill.",
+            "hint_vi": "Xin tính tiền. Gợi ý: Can we have the bill, please?"
+          },
+          {
+            "line": 17,
+            "hint": "Ask if service is included.",
+            "hint_vi": "Hỏi đã gồm phí phục vụ chưa. Gợi ý: Is service included?"
+          }
+        ]
+      },
+      "est_minutes": 20
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'd like to book a table for four.",
+      "vi": "Tôi muốn đặt một bàn bốn người."
+    },
+    {
+      "text": "Do you have a table for two?",
+      "vi": "Còn bàn cho hai người không?"
+    },
+    {
+      "text": "Could we see the menu, please?",
+      "vi": "Cho chúng tôi xem thực đơn được không?"
+    },
+    {
+      "text": "What do you recommend?",
+      "vi": "Bạn gợi ý món nào?"
+    },
+    {
+      "text": "I'll have the chicken rice.",
+      "vi": "Cho tôi cơm gà."
+    },
+    {
+      "text": "What's in this dish?",
+      "vi": "Món này có gì?"
+    },
+    {
+      "text": "Could I have some water, please?",
+      "vi": "Cho tôi xin ít nước được không?"
+    },
+    {
+      "text": "Sorry, I didn't order this.",
+      "vi": "Xin lỗi, tôi không gọi món này."
+    },
+    {
+      "text": "Can we have the bill, please?",
+      "vi": "Cho chúng tôi xin tính tiền."
+    },
+    {
+      "text": "Is service included?",
+      "vi": "Đã gồm phí phục vụ chưa?"
+    },
+    {
+      "text": "Good evening. Do you have a reservation with us tonight?",
+      "vi": "Chào buổi tối. Tối nay bạn đã đặt bàn chưa?"
+    },
+    {
+      "text": "Yes, a table for four under the name Lan, please.",
+      "vi": "Rồi, bàn bốn người, tên Lan."
+    },
+    {
+      "text": "Of course. Please follow me. Here is the menu for you.",
+      "vi": "Vâng. Mời đi theo tôi. Đây là thực đơn."
+    },
+    {
+      "text": "Thank you very much. What do you recommend for dinner?",
+      "vi": "Cảm ơn bạn. Bạn gợi ý món nào cho bữa tối?"
+    },
+    {
+      "text": "The grilled fish is very popular with our guests today.",
+      "vi": "Hôm nay khách gọi cá nướng rất nhiều."
+    },
+    {
+      "text": "What's in this dish, please? Is it spicy for children?",
+      "vi": "Món này có gì? Có cay cho trẻ em không?"
+    },
+    {
+      "text": "It has fish, lemongrass, and a little chili on the side.",
+      "vi": "Có cá, sả và một ít ớt để riêng."
+    },
+    {
+      "text": "Okay. I'll have the fish, and my friend will have the soup.",
+      "vi": "Được. Tôi gọi cá, bạn tôi gọi súp."
+    },
+    {
+      "text": "Would you like anything to drink with your meal?",
+      "vi": "Bạn muốn uống gì cùng bữa ăn không?"
+    },
+    {
+      "text": "Two glasses of water, please. The food looks wonderful.",
+      "vi": "Cho hai ly nước. Món ăn trông tuyệt quá."
+    },
+    {
+      "text": "Certainly. Your food will be ready in about fifteen minutes.",
+      "vi": "Chắc chắn rồi. Khoảng mười lăm phút nữa món sẽ xong."
+    },
+    {
+      "text": "That is fine. We are not in a hurry tonight.",
+      "vi": "Được ạ. Tối nay chúng tôi không vội."
+    },
+    {
+      "text": "Here is your chicken soup, sir. Please be careful, it is hot.",
+      "vi": "Súp gà của anh đây. Cẩn thận nóng nhé."
+    },
+    {
+      "text": "Excuse me, I think I ordered the beef noodles, not soup.",
+      "vi": "Xin lỗi, tôi nghĩ tôi gọi phở bò, không phải súp."
+    },
+    {
+      "text": "Oh, I'm so sorry about that. Let me check the order.",
+      "vi": "Ôi, xin lỗi anh. Để tôi kiểm tra đơn."
+    },
+    {
+      "text": "No problem. I can wait a little while for the noodles.",
+      "vi": "Không sao. Tôi đợi phở thêm một chút được."
+    },
+    {
+      "text": "You are right. Your noodles will come in about five minutes.",
+      "vi": "Anh đúng rồi. Khoảng năm phút nữa phở sẽ ra."
+    },
+    {
+      "text": "Could you say that again? I didn't hear the time.",
+      "vi": "Bạn nhắc lại được không? Tôi chưa nghe rõ thời gian."
+    },
+    {
+      "text": "Five minutes, sir. Is the beef too spicy for you?",
+      "vi": "Năm phút, thưa anh. Thịt bò có quá cay với anh không?"
+    },
+    {
+      "text": "A little. Could I have the chili on the side?",
+      "vi": "Hơi cay. Cho tôi ớt để riêng được không?"
+    },
+    {
+      "text": "Yes, of course. Here you are. Enjoy your meal.",
+      "vi": "Vâng. Của anh đây. Chúc anh ngon miệng."
+    },
+    {
+      "text": "Thanks. Oh, the noodles are cold. Could you warm them up?",
+      "vi": "Cảm ơn. Ôi, phở nguội rồi. Làm nóng lại giúp tôi nhé?"
+    },
+    {
+      "text": "Of course, sorry about that. I'll be right back.",
+      "vi": "Được, xin lỗi anh. Tôi quay lại ngay."
+    },
+    {
+      "text": "Thank you. Later: Can we have the bill, please?",
+      "vi": "Cảm ơn. Lát sau: Cho chúng tôi xin tính tiền."
+    },
+    {
+      "text": "Here it is. It is two hundred and ten thousand dong in total.",
+      "vi": "Đây ạ. Tổng cộng hai trăm mười nghìn đồng."
+    },
+    {
+      "text": "Is service included in this price?",
+      "vi": "Giá này đã gồm phí phục vụ chưa?"
+    },
+    {
+      "text": "Yes, ten percent is included in the bill.",
+      "vi": "Rồi, mười phần trăm đã gồm trong hoá đơn."
+    },
+    {
+      "text": "Good. Can I pay by card here?",
+      "vi": "Tốt. Ở đây tôi trả thẻ được không?"
+    },
+    {
+      "text": "Yes, you can. Thank you for coming today.",
+      "vi": "Được ạ. Cảm ơn anh đã đến hôm nay."
+    },
+    {
+      "text": "Good evening, and welcome. Do you have a booking tonight?",
+      "vi": "Chào buổi tối, mời vào. Tối nay bạn có đặt bàn không?"
+    },
+    {
+      "text": "Hello. Do you have a table for two, please?",
+      "vi": "Chào bạn. Còn bàn cho hai người không?"
+    },
+    {
+      "text": "Yes, we have one by the window, and it is quiet. Here is the menu.",
+      "vi": "Có, còn một bàn cạnh cửa sổ. Đây là thực đơn."
+    },
+    {
+      "text": "Thank you. What do you recommend for tonight?",
+      "vi": "Cảm ơn. Tối nay bạn gợi ý món nào?"
+    },
+    {
+      "text": "Our spring rolls and the chicken curry are very good.",
+      "vi": "Chả giò và cà ri gà của quán rất ngon."
+    },
+    {
+      "text": "What's in the curry? I have an allergy to peanuts.",
+      "vi": "Cà ri có gì? Tôi dị ứng đậu phộng."
+    },
+    {
+      "text": "Chicken, potato, and coconut milk. No peanuts in the curry.",
+      "vi": "Gà, khoai tây và nước cốt dừa. Cà ri không có đậu phộng."
+    },
+    {
+      "text": "Great, thank you. I'll have the spring rolls and also the chicken curry.",
+      "vi": "Tuyệt. Cho tôi chả giò và cà ri gà."
+    },
+    {
+      "text": "Anything to drink with your dinner tonight?",
+      "vi": "Bạn uống gì cùng bữa tối không?"
+    },
+    {
+      "text": "Could I have a glass of cold water with some ice?",
+      "vi": "Cho tôi một ly nước lạnh có đá được không?"
+    },
+    {
+      "text": "Of course. I'll bring it to your table now.",
+      "vi": "Được. Tôi mang ra bàn ngay."
+    },
+    {
+      "text": "Excuse me, sorry, but I didn't order this soup.",
+      "vi": "Xin lỗi, tôi không gọi món súp này."
+    },
+    {
+      "text": "Oh, I'm sorry. That soup is for the next table.",
+      "vi": "Ôi xin lỗi. Súp đó của bàn bên cạnh."
+    },
+    {
+      "text": "No problem. Could I have more rice, please?",
+      "vi": "Không sao. Cho tôi thêm cơm được không?"
+    },
+    {
+      "text": "Sure. I will bring it right away. Was everything good tonight?",
+      "vi": "Được. Tối nay mọi thứ ngon chứ?"
+    },
+    {
+      "text": "Yes, thank you. Could we have the bill when you are ready?",
+      "vi": "Vâng, cảm ơn. Khi tiện bạn cho chúng tôi xin tính tiền nhé."
+    },
+    {
+      "text": "Here you are. It is three hundred thousand dong.",
+      "vi": "Đây ạ. Ba trăm nghìn đồng."
+    },
+    {
+      "text": "Is service included in the price?",
+      "vi": "Giá này đã gồm phí phục vụ chưa?"
+    }
+  ]
+}

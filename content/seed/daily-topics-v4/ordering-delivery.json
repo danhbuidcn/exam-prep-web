@@ -1,0 +1,942 @@
+{
+  "title": "Ordering food by phone",
+  "title_vi": "Gọi đồ ăn qua điện thoại",
+  "group": "Ăn uống",
+  "cefr": "A2",
+  "topic": "food",
+  "goals": [
+    "Gọi món và đọc địa chỉ giao hàng rõ ràng",
+    "Xác nhận đơn, giá và thời gian giao",
+    "Nghe và đánh vần tên đường, số nhà qua điện thoại",
+    "Báo giao thiếu món hoặc sai món"
+  ],
+  "lessons": [
+    {
+      "title": "Placing an order",
+      "title_vi": "Gọi món và đọc địa chỉ",
+      "kind": "phrases",
+      "speakers": [
+        "Staff",
+        "Linh"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, I'd like to order for delivery.",
+          "vi": "Xin chào, tôi muốn đặt món giao tận nơi.",
+          "use_vi": "Mở đầu cuộc gọi.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I have two fried rice and one soup?",
+          "vi": "Cho tôi hai cơm chiên và một súp.",
+          "use_vi": "Đọc món muốn gọi.",
+          "register": "neutral"
+        },
+        {
+          "text": "My address is twelve Nguyen Hue Street.",
+          "vi": "Địa chỉ tôi là số mười hai đường Nguyễn Huệ.",
+          "use_vi": "Đọc địa chỉ.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you repeat the total, please?",
+          "vi": "Bạn nhắc lại tổng tiền được không?",
+          "use_vi": "Nghe chưa rõ giá.",
+          "register": "polite"
+        },
+        {
+          "text": "How long will it take?",
+          "vi": "Mất bao lâu thì giao tới?",
+          "use_vi": "Hỏi thời gian giao.",
+          "register": "neutral"
+        },
+        {
+          "text": "Can I pay when it arrives?",
+          "vi": "Tôi trả tiền khi nhận hàng được không?",
+          "use_vi": "Hỏi cách trả tiền.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is that spelled N-G-U-Y-E-N?",
+          "vi": "Có phải đánh vần là N-G-U-Y-E-N không?",
+          "use_vi": "Xác nhận tên đường.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry, one dish is missing.",
+          "vi": "Xin lỗi, thiếu một món.",
+          "use_vi": "Báo khi nhận thiếu hàng.",
+          "register": "polite"
+        },
+        {
+          "text": "This is not what I ordered.",
+          "vi": "Đây không phải món tôi gọi.",
+          "use_vi": "Báo giao sai món.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you please send the missing dish tonight?",
+          "vi": "Bạn gửi món còn thiếu giúp tôi được không?",
+          "use_vi": "Nhờ giao bù.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Thank you for calling Sunny Kitchen. How can I help you?",
+          "vi": "Cảm ơn bạn đã gọi Sunny Kitchen. Tôi giúp gì được cho bạn?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Hello, I'd like to order two fried rice and one soup for dinner.",
+          "vi": "Xin chào, tôi muốn đặt hai cơm chiên và một súp.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Sure. Which soup would you like, chicken or vegetable?",
+          "vi": "Được. Bạn muốn súp nào, gà hay rau?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Chicken soup, please. And one bottle of water, if you have it.",
+          "vi": "Súp gà nhé. Và một chai nước.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Okay. What is your address for delivery tonight, please?",
+          "vi": "Vâng. Địa chỉ giao hàng của bạn là gì ạ?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "It's twelve Nguyen Hue Street, apartment five.",
+          "vi": "Số mười hai đường Nguyễn Huệ, căn hộ số năm.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Could you spell the street name for me, please?",
+          "vi": "Bạn đánh vần tên đường giúp tôi được không?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Sure. N-G-U-Y-E-N, and then Hue, H-U-E.",
+          "vi": "Được. N-G-U-Y-E-N, rồi Huệ, H-U-E.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Thank you. The total is one hundred and fifty thousand dong.",
+          "vi": "Cảm ơn. Tổng cộng một trăm năm mươi nghìn đồng.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "How long will it take? And can I pay in cash?",
+          "vi": "Mất bao lâu? Và tôi trả tiền mặt được không?",
+          "speaker": "Linh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The staff asks for your address. What do you say?",
+          "options": [
+            "I live on the moon.",
+            "My address is nice.",
+            "Street is green.",
+            "It's twelve Nguyen Hue Street, apartment five."
+          ],
+          "answer": 3,
+          "evidence": "It's twelve Nguyen Hue Street, apartment five.",
+          "explain_vi": "Đọc số nhà, tên đường và căn hộ theo thứ tự rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"Could you spell the street name?\" What does she want?",
+          "options": [
+            "Sing the name.",
+            "Write a book.",
+            "Say each letter.",
+            "Pay now."
+          ],
+          "answer": 2,
+          "evidence": "Could you spell the street name",
+          "explain_vi": "\"Spell\" là đánh vần từng chữ cái."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear the price. Which is more polite?",
+          "options": [
+            "What price?",
+            "Say again now.",
+            "I can't hear you!",
+            "Could you repeat the total, please?"
+          ],
+          "answer": 3,
+          "evidence": "Could you repeat the total, please?",
+          "explain_vi": "Dùng \"Could you … please?\" khi nhờ nhắc lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know when the food will arrive. What do you ask?",
+          "options": [
+            "How long will it take?",
+            "Where is Monday?",
+            "Is it a long food?",
+            "Take me home."
+          ],
+          "answer": 0,
+          "evidence": "How long will it take?",
+          "explain_vi": "Câu ngắn, hỏi thời gian giao hàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"Chicken or vegetable?\" What do you do?",
+          "options": [
+            "Pay twice.",
+            "Choose one soup.",
+            "Say your name.",
+            "Hang up."
+          ],
+          "answer": 1,
+          "evidence": "Which soup would you like, chicken or vegetable?",
+          "explain_vi": "\"A or B?\" là câu hỏi chọn một trong hai."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to pay when the food arrives. What is natural?",
+          "options": [
+            "Free food.",
+            "I pay never.",
+            "Can I pay when it arrives?",
+            "Money later maybe."
+          ],
+          "answer": 2,
+          "evidence": "Can I pay when it arrives?",
+          "explain_vi": "Câu hỏi rõ, dễ hiểu và lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "delivery",
+          "vi": "giao hàng"
+        },
+        {
+          "word": "address",
+          "vi": "địa chỉ"
+        },
+        {
+          "word": "apartment",
+          "vi": "căn hộ"
+        },
+        {
+          "word": "spell",
+          "vi": "đánh vần"
+        },
+        {
+          "word": "total",
+          "vi": "tổng tiền"
+        },
+        {
+          "word": "cash",
+          "vi": "tiền mặt"
+        },
+        {
+          "word": "arrive",
+          "vi": "đến nơi"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Wrong delivery",
+      "title_vi": "Giao thiếu và giao sai món",
+      "kind": "dialogue",
+      "speakers": [
+        "Staff",
+        "Hung"
+      ],
+      "sentences": [
+        {
+          "text": "Sunny Kitchen, good evening. This is Mai speaking.",
+          "vi": "Sunny Kitchen xin chào buổi tối. Mai đang nghe máy.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Hi Mai, I ordered food an hour ago, and the driver just came.",
+          "vi": "Chào Mai, tôi đặt đồ cách đây một giờ, tài xế vừa tới.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "I'm sorry to hear that. Is there a problem with the order?",
+          "vi": "Tôi rất tiếc. Đơn có vấn đề gì không?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Yes. I ordered two fried rice, but I got only one box.",
+          "vi": "Có. Tôi gọi hai cơm chiên nhưng chỉ nhận một hộp.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "Let me check. Could you tell me your name and phone number?",
+          "vi": "Để tôi kiểm tra. Bạn cho tôi tên và số điện thoại nhé?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "My name is Hung. The number is zero nine zero, one two three.",
+          "vi": "Tên tôi là Hùng. Số là không chín không, một hai ba.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "Sorry, could you say the last numbers again, slowly?",
+          "vi": "Xin lỗi, bạn đọc lại mấy số cuối chậm hơn được không?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "One, two, three, four, five, six.",
+          "vi": "Một, hai, ba, bốn, năm, sáu.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "Thank you, I see your order now. We forgot one box.",
+          "vi": "Cảm ơn, tôi thấy đơn rồi. Chúng tôi quên một hộp.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Also, I asked for chicken soup, but this is vegetable soup.",
+          "vi": "Ngoài ra, tôi gọi súp gà nhưng đây là súp rau.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "I'm very sorry. Do you want to keep the vegetable soup?",
+          "vi": "Tôi rất xin lỗi. Bạn muốn giữ súp rau không?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "No, thanks. Could you send the right soup with the rice?",
+          "vi": "Không, cảm ơn. Bạn gửi súp đúng cùng với cơm giúp tôi nhé?",
+          "speaker": "Hung"
+        },
+        {
+          "text": "Yes, the driver will be there in twenty minutes.",
+          "vi": "Vâng, tài xế sẽ tới trong hai mươi phút nữa.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Okay. Will I pay for the extra box?",
+          "vi": "Được. Tôi có phải trả tiền hộp thêm không?",
+          "speaker": "Hung"
+        },
+        {
+          "text": "No, it is free today. Again, we are very sorry.",
+          "vi": "Không, hôm nay miễn phí. Một lần nữa, chúng tôi xin lỗi.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Thank you for fixing it so fast.",
+          "vi": "Cảm ơn bạn đã sửa nhanh như vậy.",
+          "speaker": "Hung"
+        },
+        {
+          "text": "You're welcome. Enjoy your dinner.",
+          "vi": "Không có chi. Chúc bạn ngon miệng.",
+          "speaker": "Staff"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mai says, \"We forgot one box.\" What does it mean?",
+          "options": [
+            "You paid too much.",
+            "The box was broken.",
+            "The restaurant did not send one box.",
+            "The driver was lost."
+          ],
+          "answer": 2,
+          "evidence": "We forgot one box.",
+          "explain_vi": "\"Forgot\" nghĩa là quên, họ quên bỏ một hộp."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You got one box, but you ordered two. What do you say?",
+          "options": [
+            "Boxes are small.",
+            "Rice is nice.",
+            "I do not eat.",
+            "I ordered two fried rice, but I got only one box."
+          ],
+          "answer": 3,
+          "evidence": "I ordered two fried rice, but I got only one box.",
+          "explain_vi": "Nêu rõ số lượng đã gọi và số nhận được."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not catch the phone number. Which is more polite?",
+          "options": [
+            "Again!",
+            "Could you say the last numbers again, slowly?",
+            "What number?",
+            "Too fast, stop."
+          ],
+          "answer": 1,
+          "evidence": "could you say the last numbers again, slowly",
+          "explain_vi": "Thêm \"slowly\" giúp người kia đọc chậm lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The soup is wrong. What do you say?",
+          "options": [
+            "Soup is hot.",
+            "This is my house.",
+            "I asked for chicken soup, but this is vegetable soup.",
+            "I like vegetables."
+          ],
+          "answer": 2,
+          "evidence": "I asked for chicken soup, but this is vegetable soup.",
+          "explain_vi": "Nói món đã gọi và món nhận được để họ sửa nhanh."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mai says, \"The driver will be there in twenty minutes.\" When does he arrive?",
+          "options": [
+            "Right now.",
+            "After about twenty minutes.",
+            "Next week.",
+            "In twenty hours."
+          ],
+          "answer": 1,
+          "evidence": "the driver will be there in twenty minutes",
+          "explain_vi": "\"In twenty minutes\" là hai mươi phút nữa."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The restaurant fixed your order. What do you say?",
+          "options": [
+            "Thank you for fixing it so fast.",
+            "At last.",
+            "You are slow.",
+            "Fine, bye."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for fixing it so fast.",
+          "explain_vi": "Cảm ơn giúp cuộc gọi kết thúc thân thiện."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "driver",
+          "vi": "tài xế"
+        },
+        {
+          "word": "order",
+          "vi": "đơn đặt hàng"
+        },
+        {
+          "word": "box",
+          "vi": "hộp"
+        },
+        {
+          "word": "forgot",
+          "vi": "quên"
+        },
+        {
+          "word": "slowly",
+          "vi": "chậm"
+        },
+        {
+          "word": "extra",
+          "vi": "thêm"
+        },
+        {
+          "word": "free",
+          "vi": "miễn phí"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: a pizza night",
+      "title_vi": "Nhập vai: gọi pizza buổi tối",
+      "kind": "roleplay",
+      "speakers": [
+        "Staff",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about the last time you ordered food. Tell a friend what you ordered, how long you waited, and if it was good.",
+        "q_vi": "Nhớ lần gần nhất bạn gọi đồ ăn. Kể cho bạn món gì, chờ bao lâu, có ngon không.",
+        "sample": "Last week I ordered fried rice and soup. I waited thirty minutes. The driver was nice, and the food was hot and good.",
+        "sample_vi": "Tuần trước tôi gọi cơm chiên và súp. Tôi chờ ba mươi phút. Tài xế dễ thương và đồ ăn nóng, ngon."
+      },
+      "sentences": [
+        {
+          "text": "Good evening, this is Pizza Time. Can I take your order now?",
+          "vi": "Pizza Time xin chào buổi tối. Tôi nhận đơn nhé?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Hello. I'd like to order a large pizza for delivery.",
+          "vi": "Xin chào. Tôi muốn đặt một pizza lớn giao tận nơi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Which kind do you want, cheese, ham, or seafood?",
+          "vi": "Bạn muốn loại nào, phô mai, giăm bông hay hải sản?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Cheese and ham, please. I can't eat seafood.",
+          "vi": "Phô mai và giăm bông. Tôi không ăn được hải sản.",
+          "speaker": "You"
+        },
+        {
+          "text": "Got it. Would you like a drink or a salad with your pizza?",
+          "vi": "Rõ rồi. Bạn muốn uống gì cùng pizza không?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Yes, two cans of orange soda, please. No salad for me.",
+          "vi": "Có, cho tôi hai lon soda cam.",
+          "speaker": "You"
+        },
+        {
+          "text": "Okay. May I have your address and your phone number, please?",
+          "vi": "Vâng. Cho tôi xin địa chỉ và số điện thoại nhé?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "It's number eight, Le Loi Street. My phone is zero nine one, two two two.",
+          "vi": "Số tám đường Lê Lợi. Điện thoại tôi là không chín một, hai hai hai.",
+          "speaker": "You"
+        },
+        {
+          "text": "Let me repeat: eight Le Loi Street. Is that right?",
+          "vi": "Để tôi nhắc lại: số tám đường Lê Lợi. Đúng không ạ?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Yes, that's right. How much is it in total?",
+          "vi": "Đúng rồi. Tổng cộng bao nhiêu tiền?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's two hundred and sixty thousand dong with delivery.",
+          "vi": "Hai trăm sáu mươi nghìn đồng, gồm phí giao hàng.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Okay. How long will it take to get here from your shop?",
+          "vi": "Được. Bao lâu thì tới đây?",
+          "speaker": "You"
+        },
+        {
+          "text": "About thirty minutes. The driver will call you when he is near.",
+          "vi": "Khoảng ba mươi phút. Tài xế sẽ gọi bạn.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Great. Can I pay in cash when he comes to my door?",
+          "vi": "Tuyệt. Tôi trả tiền mặt khi anh ấy tới được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, of course. Thank you very much for your order.",
+          "vi": "Vâng, được ạ. Cảm ơn bạn đã đặt hàng.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Thank you. See you soon.",
+          "vi": "Cảm ơn bạn. Hẹn sớm gặp lại.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You can't eat seafood. The staff asks which pizza you want. What do you say?",
+          "options": [
+            "Seafood is good for me.",
+            "All the pizza, now.",
+            "Cheese and ham, please. I can't eat seafood.",
+            "I like my phone."
+          ],
+          "answer": 2,
+          "evidence": "Cheese and ham, please. I can't eat seafood.",
+          "explain_vi": "Chọn món và nói rõ điều không ăn được."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"Let me repeat: eight Le Loi Street.\" Why?",
+          "options": [
+            "To say goodbye.",
+            "To ask for money.",
+            "To teach English.",
+            "To check the address."
+          ],
+          "answer": 3,
+          "evidence": "Let me repeat",
+          "explain_vi": "Nhắc lại địa chỉ để chắc chắn đúng."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You confirm the address. What do you say?",
+          "options": [
+            "Wrong.",
+            "I know.",
+            "Yes, that's right.",
+            "Stop talking."
+          ],
+          "answer": 2,
+          "evidence": "Yes, that's right.",
+          "explain_vi": "Xác nhận ngắn, rõ, thân thiện."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know when the pizza arrives. What do you ask?",
+          "options": [
+            "How long will it take to get here?",
+            "Where is a pizza?",
+            "Is the pizza big?",
+            "Come to my house."
+          ],
+          "answer": 0,
+          "evidence": "How long will it take to get here",
+          "explain_vi": "Hỏi thời gian để biết khi nào nhận hàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The staff says, \"The driver will call you.\" What should you do?",
+          "options": [
+            "Call the police.",
+            "Go to bed.",
+            "Pay online.",
+            "Answer your phone."
+          ],
+          "answer": 3,
+          "evidence": "The driver will call you",
+          "explain_vi": "Khi tài xế gọi, bạn nghe máy để nhận đồ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to pay when the driver arrives. What do you say?",
+          "options": [
+            "Pay him later maybe.",
+            "He is rich.",
+            "Can I pay in cash when he comes?",
+            "I pay never."
+          ],
+          "answer": 2,
+          "evidence": "Can I pay in cash when he comes",
+          "explain_vi": "Hỏi rõ cách trả tiền để tránh hiểu lầm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "pizza",
+          "vi": "pizza"
+        },
+        {
+          "word": "cheese",
+          "vi": "phô mai"
+        },
+        {
+          "word": "ham",
+          "vi": "giăm bông"
+        },
+        {
+          "word": "soda",
+          "vi": "nước ngọt có ga"
+        },
+        {
+          "word": "can",
+          "vi": "lon"
+        },
+        {
+          "word": "phone",
+          "vi": "điện thoại"
+        },
+        {
+          "word": "repeat",
+          "vi": "nhắc lại"
+        }
+      ],
+      "roleplay": {
+        "partner": "Staff",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Order a large pizza for delivery.",
+            "hint_vi": "Gọi một pizza lớn giao tận nơi. Gợi ý: I'd like to order …"
+          },
+          {
+            "line": 3,
+            "hint": "Choose cheese and ham and say no seafood.",
+            "hint_vi": "Chọn phô mai, giăm bông, không hải sản. Gợi ý: I can't eat …"
+          },
+          {
+            "line": 5,
+            "hint": "Order two cans of orange soda.",
+            "hint_vi": "Gọi hai lon soda cam. Gợi ý: Two cans of …, please."
+          },
+          {
+            "line": 7,
+            "hint": "Give your street address and phone.",
+            "hint_vi": "Đọc địa chỉ và số điện thoại. Gợi ý: It's number … Street."
+          },
+          {
+            "line": 9,
+            "hint": "Confirm that the address is right and ask the total.",
+            "hint_vi": "Xác nhận địa chỉ và hỏi tổng tiền. Gợi ý: How much is it …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask how long delivery takes.",
+            "hint_vi": "Hỏi bao lâu thì giao. Gợi ý: How long will it take …?"
+          },
+          {
+            "line": 13,
+            "hint": "Ask if you can pay in cash.",
+            "hint_vi": "Hỏi trả tiền mặt được không. Gợi ý: Can I pay …?"
+          },
+          {
+            "line": 15,
+            "hint": "Thank the staff and say goodbye.",
+            "hint_vi": "Cảm ơn và chào. Gợi ý: Thank you. See you soon."
+          }
+        ]
+      },
+      "est_minutes": 19
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, I'd like to order for delivery.",
+      "vi": "Xin chào, tôi muốn đặt món giao tận nơi."
+    },
+    {
+      "text": "Can I have two fried rice and one soup?",
+      "vi": "Cho tôi hai cơm chiên và một súp."
+    },
+    {
+      "text": "My address is twelve Nguyen Hue Street.",
+      "vi": "Địa chỉ tôi là số mười hai đường Nguyễn Huệ."
+    },
+    {
+      "text": "Could you repeat the total, please?",
+      "vi": "Bạn nhắc lại tổng tiền được không?"
+    },
+    {
+      "text": "How long will it take?",
+      "vi": "Mất bao lâu thì giao tới?"
+    },
+    {
+      "text": "Can I pay when it arrives?",
+      "vi": "Tôi trả tiền khi nhận hàng được không?"
+    },
+    {
+      "text": "Is that spelled N-G-U-Y-E-N?",
+      "vi": "Có phải đánh vần là N-G-U-Y-E-N không?"
+    },
+    {
+      "text": "Sorry, one dish is missing.",
+      "vi": "Xin lỗi, thiếu một món."
+    },
+    {
+      "text": "This is not what I ordered.",
+      "vi": "Đây không phải món tôi gọi."
+    },
+    {
+      "text": "Could you please send the missing dish tonight?",
+      "vi": "Bạn gửi món còn thiếu giúp tôi được không?"
+    },
+    {
+      "text": "Thank you for calling Sunny Kitchen. How can I help you?",
+      "vi": "Cảm ơn bạn đã gọi Sunny Kitchen. Tôi giúp gì được cho bạn?"
+    },
+    {
+      "text": "Hello, I'd like to order two fried rice and one soup for dinner.",
+      "vi": "Xin chào, tôi muốn đặt hai cơm chiên và một súp."
+    },
+    {
+      "text": "Sure. Which soup would you like, chicken or vegetable?",
+      "vi": "Được. Bạn muốn súp nào, gà hay rau?"
+    },
+    {
+      "text": "Chicken soup, please. And one bottle of water, if you have it.",
+      "vi": "Súp gà nhé. Và một chai nước."
+    },
+    {
+      "text": "Okay. What is your address for delivery tonight, please?",
+      "vi": "Vâng. Địa chỉ giao hàng của bạn là gì ạ?"
+    },
+    {
+      "text": "It's twelve Nguyen Hue Street, apartment five.",
+      "vi": "Số mười hai đường Nguyễn Huệ, căn hộ số năm."
+    },
+    {
+      "text": "Could you spell the street name for me, please?",
+      "vi": "Bạn đánh vần tên đường giúp tôi được không?"
+    },
+    {
+      "text": "Sure. N-G-U-Y-E-N, and then Hue, H-U-E.",
+      "vi": "Được. N-G-U-Y-E-N, rồi Huệ, H-U-E."
+    },
+    {
+      "text": "Thank you. The total is one hundred and fifty thousand dong.",
+      "vi": "Cảm ơn. Tổng cộng một trăm năm mươi nghìn đồng."
+    },
+    {
+      "text": "How long will it take? And can I pay in cash?",
+      "vi": "Mất bao lâu? Và tôi trả tiền mặt được không?"
+    },
+    {
+      "text": "Sunny Kitchen, good evening. This is Mai speaking.",
+      "vi": "Sunny Kitchen xin chào buổi tối. Mai đang nghe máy."
+    },
+    {
+      "text": "Hi Mai, I ordered food an hour ago, and the driver just came.",
+      "vi": "Chào Mai, tôi đặt đồ cách đây một giờ, tài xế vừa tới."
+    },
+    {
+      "text": "I'm sorry to hear that. Is there a problem with the order?",
+      "vi": "Tôi rất tiếc. Đơn có vấn đề gì không?"
+    },
+    {
+      "text": "Yes. I ordered two fried rice, but I got only one box.",
+      "vi": "Có. Tôi gọi hai cơm chiên nhưng chỉ nhận một hộp."
+    },
+    {
+      "text": "Let me check. Could you tell me your name and phone number?",
+      "vi": "Để tôi kiểm tra. Bạn cho tôi tên và số điện thoại nhé?"
+    },
+    {
+      "text": "My name is Hung. The number is zero nine zero, one two three.",
+      "vi": "Tên tôi là Hùng. Số là không chín không, một hai ba."
+    },
+    {
+      "text": "Sorry, could you say the last numbers again, slowly?",
+      "vi": "Xin lỗi, bạn đọc lại mấy số cuối chậm hơn được không?"
+    },
+    {
+      "text": "One, two, three, four, five, six.",
+      "vi": "Một, hai, ba, bốn, năm, sáu."
+    },
+    {
+      "text": "Thank you, I see your order now. We forgot one box.",
+      "vi": "Cảm ơn, tôi thấy đơn rồi. Chúng tôi quên một hộp."
+    },
+    {
+      "text": "Also, I asked for chicken soup, but this is vegetable soup.",
+      "vi": "Ngoài ra, tôi gọi súp gà nhưng đây là súp rau."
+    },
+    {
+      "text": "I'm very sorry. Do you want to keep the vegetable soup?",
+      "vi": "Tôi rất xin lỗi. Bạn muốn giữ súp rau không?"
+    },
+    {
+      "text": "No, thanks. Could you send the right soup with the rice?",
+      "vi": "Không, cảm ơn. Bạn gửi súp đúng cùng với cơm giúp tôi nhé?"
+    },
+    {
+      "text": "Yes, the driver will be there in twenty minutes.",
+      "vi": "Vâng, tài xế sẽ tới trong hai mươi phút nữa."
+    },
+    {
+      "text": "Okay. Will I pay for the extra box?",
+      "vi": "Được. Tôi có phải trả tiền hộp thêm không?"
+    },
+    {
+      "text": "No, it is free today. Again, we are very sorry.",
+      "vi": "Không, hôm nay miễn phí. Một lần nữa, chúng tôi xin lỗi."
+    },
+    {
+      "text": "Thank you for fixing it so fast.",
+      "vi": "Cảm ơn bạn đã sửa nhanh như vậy."
+    },
+    {
+      "text": "You're welcome. Enjoy your dinner.",
+      "vi": "Không có chi. Chúc bạn ngon miệng."
+    },
+    {
+      "text": "Good evening, this is Pizza Time. Can I take your order now?",
+      "vi": "Pizza Time xin chào buổi tối. Tôi nhận đơn nhé?"
+    },
+    {
+      "text": "Hello. I'd like to order a large pizza for delivery.",
+      "vi": "Xin chào. Tôi muốn đặt một pizza lớn giao tận nơi."
+    },
+    {
+      "text": "Which kind do you want, cheese, ham, or seafood?",
+      "vi": "Bạn muốn loại nào, phô mai, giăm bông hay hải sản?"
+    },
+    {
+      "text": "Cheese and ham, please. I can't eat seafood.",
+      "vi": "Phô mai và giăm bông. Tôi không ăn được hải sản."
+    },
+    {
+      "text": "Got it. Would you like a drink or a salad with your pizza?",
+      "vi": "Rõ rồi. Bạn muốn uống gì cùng pizza không?"
+    },
+    {
+      "text": "Yes, two cans of orange soda, please. No salad for me.",
+      "vi": "Có, cho tôi hai lon soda cam."
+    },
+    {
+      "text": "Okay. May I have your address and your phone number, please?",
+      "vi": "Vâng. Cho tôi xin địa chỉ và số điện thoại nhé?"
+    },
+    {
+      "text": "It's number eight, Le Loi Street. My phone is zero nine one, two two two.",
+      "vi": "Số tám đường Lê Lợi. Điện thoại tôi là không chín một, hai hai hai."
+    },
+    {
+      "text": "Let me repeat: eight Le Loi Street. Is that right?",
+      "vi": "Để tôi nhắc lại: số tám đường Lê Lợi. Đúng không ạ?"
+    },
+    {
+      "text": "Yes, that's right. How much is it in total?",
+      "vi": "Đúng rồi. Tổng cộng bao nhiêu tiền?"
+    },
+    {
+      "text": "It's two hundred and sixty thousand dong with delivery.",
+      "vi": "Hai trăm sáu mươi nghìn đồng, gồm phí giao hàng."
+    },
+    {
+      "text": "Okay. How long will it take to get here from your shop?",
+      "vi": "Được. Bao lâu thì tới đây?"
+    },
+    {
+      "text": "About thirty minutes. The driver will call you when he is near.",
+      "vi": "Khoảng ba mươi phút. Tài xế sẽ gọi bạn."
+    },
+    {
+      "text": "Great. Can I pay in cash when he comes to my door?",
+      "vi": "Tuyệt. Tôi trả tiền mặt khi anh ấy tới được không?"
+    },
+    {
+      "text": "Yes, of course. Thank you very much for your order.",
+      "vi": "Vâng, được ạ. Cảm ơn bạn đã đặt hàng."
+    },
+    {
+      "text": "Thank you. See you soon.",
+      "vi": "Cảm ơn bạn. Hẹn sớm gặp lại."
+    }
+  ]
+}

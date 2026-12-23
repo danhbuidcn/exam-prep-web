@@ -1,0 +1,1006 @@
+{
+ "title": "Introducing myself",
+ "title_vi": "Giới thiệu bản thân",
+ "group": "Chào hỏi & làm quen",
+ "cefr": "A2",
+ "topic": "introductions",
+ "goals": [
+  "Nói tên, nghề và quê quán bằng 2–3 câu",
+  "Hỏi lại người đối diện: tên, nghề, nơi ở",
+  "Nhờ nhắc lại hoặc đánh vần khi nghe không rõ tên",
+  "Kết thúc phần giới thiệu bằng câu lịch sự"
+ ],
+ "lessons": [
+  {
+   "title": "Who I am",
+   "title_vi": "Mẫu câu giới thiệu bản thân",
+   "kind": "phrases",
+   "speakers": [
+    "Sam",
+    "Hoa"
+   ],
+   "phrases": [
+    {
+     "text": "Hi, I'm Hoa. It's nice to meet you.",
+     "vi": "Chào, tôi là Hoa. Rất vui được gặp bạn.",
+     "use_vi": "Mở đầu khi gặp người mới.",
+     "register": "neutral"
+    },
+    {
+     "text": "My name is Hoa. Please call me Hoa.",
+     "vi": "Tên tôi là Hoa. Cứ gọi tôi là Hoa.",
+     "use_vi": "Nói tên và cách gọi bạn thích.",
+     "register": "polite"
+    },
+    {
+     "text": "I'm from Hue, but I live in Da Nang.",
+     "vi": "Tôi quê ở Huế nhưng sống ở Đà Nẵng.",
+     "use_vi": "Nói quê quán và nơi ở.",
+     "register": "neutral"
+    },
+    {
+     "text": "I work as a nurse at a small hospital.",
+     "vi": "Tôi làm y tá ở một bệnh viện nhỏ.",
+     "use_vi": "Nói nghề nghiệp.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm a student at the university.",
+     "vi": "Tôi là sinh viên đại học.",
+     "use_vi": "Nói bạn đang học.",
+     "register": "neutral"
+    },
+    {
+     "text": "What do you do for a living?",
+     "vi": "Bạn làm nghề gì?",
+     "use_vi": "Hỏi nghề của người khác.",
+     "register": "neutral"
+    },
+    {
+     "text": "Where are you from?",
+     "vi": "Bạn đến từ đâu?",
+     "use_vi": "Hỏi quê quán, nơi sinh.",
+     "register": "casual"
+    },
+    {
+     "text": "How do you spell your name, please?",
+     "vi": "Xin hãy đánh vần tên bạn?",
+     "use_vi": "Nhờ đánh vần khi nghe không rõ.",
+     "register": "polite"
+    },
+    {
+     "text": "Sorry, could you say that again?",
+     "vi": "Xin lỗi, bạn nói lại được không?",
+     "use_vi": "Nghe chưa rõ.",
+     "register": "polite"
+    },
+    {
+     "text": "It was great talking to you.",
+     "vi": "Rất vui được nói chuyện với bạn.",
+     "use_vi": "Kết thúc phần giới thiệu.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hi, I'm Sam. Nice to meet you.",
+     "vi": "Chào, tôi là Sam. Rất vui được gặp bạn.",
+     "speaker": "Sam"
+    },
+    {
+     "text": "Hi Sam, I'm Hoa. Nice to meet you too.",
+     "vi": "Chào Sam, tôi là Hoa. Tôi cũng rất vui được gặp.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Where are you from, Hoa?",
+     "vi": "Bạn đến từ đâu, Hoa?",
+     "speaker": "Sam"
+    },
+    {
+     "text": "I'm from Hue, but I live in Da Nang now.",
+     "vi": "Tôi quê ở Huế nhưng bây giờ sống ở Đà Nẵng.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Nice! What do you do for a living?",
+     "vi": "Hay quá! Bạn làm nghề gì?",
+     "speaker": "Sam"
+    },
+    {
+     "text": "I work as a nurse at a small hospital.",
+     "vi": "Tôi làm y tá ở một bệnh viện nhỏ.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "That sounds hard but interesting.",
+     "vi": "Nghe vất vả nhưng thú vị.",
+     "speaker": "Sam"
+    },
+    {
+     "text": "It is. And you? What do you do, Sam?",
+     "vi": "Đúng vậy. Còn bạn? Bạn làm nghề gì, Sam?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "I'm an engineer. I work for a software company.",
+     "vi": "Tôi là kỹ sư. Tôi làm cho một công ty phần mềm.",
+     "speaker": "Sam"
+    },
+    {
+     "text": "Sorry, could you say that again? A software what?",
+     "vi": "Xin lỗi, bạn nói lại được không? Phần mềm gì cơ?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "A software company. We make mobile apps.",
+     "vi": "Một công ty phần mềm. Chúng tôi làm ứng dụng điện thoại.",
+     "speaker": "Sam"
+    },
+    {
+     "text": "Oh, I see. That sounds great.",
+     "vi": "À, tôi hiểu rồi. Nghe hay đấy.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "It was great talking to you, Hoa.",
+     "vi": "Rất vui được nói chuyện với bạn, Hoa.",
+     "speaker": "Sam"
+    },
+    {
+     "text": "You too, Sam. See you around!",
+     "vi": "Bạn cũng vậy, Sam. Hẹn gặp lại!",
+     "speaker": "Hoa"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A new person asks, \"What do you do?\" You are a teacher. What do you say?",
+     "options": [
+      "I am from Hue.",
+      "My name is Sam.",
+      "I'm a teacher at a primary school.",
+      "Nice weather today."
+     ],
+     "answer": 2,
+     "evidence": "I work as a nurse at a small hospital.",
+     "explain_vi": "Hỏi 'What do you do?' là hỏi nghề, nên trả lời bằng nghề của mình."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Someone asks, \"Where are you from?\" What do they want to know?",
+     "options": [
+      "Your job.",
+      "Your age.",
+      "Your phone number.",
+      "Your hometown or country."
+     ],
+     "answer": 3,
+     "evidence": "Where are you from?",
+     "explain_vi": "'Where are you from?' hỏi quê quán hoặc nước của bạn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not hear the name. Which is more polite?",
+     "options": [
+      "Sorry, could you say that again?",
+      "What?",
+      "Say it again.",
+      "Huh? I don't care."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, could you say that again?",
+     "explain_vi": "Thêm 'Sorry' và 'could you' để nhờ nhẹ nhàng, lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You live in Hanoi but you are from Hue. How do you say it?",
+     "options": [
+      "I am Hue and Hanoi.",
+      "I'm from Hue, but I live in Hanoi.",
+      "I from Hue live.",
+      "Hue is my name."
+     ],
+     "answer": 1,
+     "evidence": "I'm from Hue, but I live in Da Nang now.",
+     "explain_vi": "Dùng 'I'm from … but I live in …' để tách quê quán và nơi ở."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Sam says, \"It was great talking to you.\" What is he doing?",
+     "options": [
+      "He is asking a question.",
+      "He is angry.",
+      "He is ending the talk politely.",
+      "He is starting the talk."
+     ],
+     "answer": 2,
+     "evidence": "It was great talking to you, Hoa.",
+     "explain_vi": "Câu này dùng để kết thúc cuộc nói chuyện thân thiện."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know someone's name spelling. What do you say?",
+     "options": [
+      "Name now.",
+      "Give me your letters.",
+      "Why this name?",
+      "How do you spell your name, please?"
+     ],
+     "answer": 3,
+     "evidence": "Sorry, could you say that again?",
+     "explain_vi": "Hỏi cách đánh vần để viết tên đúng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "nurse",
+     "vi": "y tá"
+    },
+    {
+     "word": "hospital",
+     "vi": "bệnh viện"
+    },
+    {
+     "word": "engineer",
+     "vi": "kỹ sư"
+    },
+    {
+     "word": "software",
+     "vi": "phần mềm"
+    },
+    {
+     "word": "company",
+     "vi": "công ty"
+    },
+    {
+     "word": "living",
+     "vi": "kiếm sống"
+    }
+   ],
+   "est_minutes": 23
+  },
+  {
+   "title": "At a language club",
+   "title_vi": "Gặp ở câu lạc bộ, nghe nhầm nghề",
+   "kind": "dialogue",
+   "speakers": [
+    "Lena",
+    "Phuc"
+   ],
+   "sentences": [
+    {
+     "text": "Hello there! I don't think we have met before. I'm Lena.",
+     "vi": "Xin chào! Tôi nghĩ chúng ta chưa gặp. Tôi là Lena.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Hi Lena. I'm Phuc. It's my first time here.",
+     "vi": "Chào Lena. Tôi là Phúc. Đây là lần đầu tôi đến đây.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "Welcome, Phuc! How do you spell your name?",
+     "vi": "Chào mừng, Phúc! Tên bạn đánh vần thế nào?",
+     "speaker": "Lena"
+    },
+    {
+     "text": "P-H-U-C. It sounds like \"fook\" in English.",
+     "vi": "P-H-U-C. Đọc nghe như \"fook\" trong tiếng Anh.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "Got it. Where are you from, Phuc?",
+     "vi": "Hiểu rồi. Bạn đến từ đâu, Phúc?",
+     "speaker": "Lena"
+    },
+    {
+     "text": "I'm from Can Tho, in the south of Vietnam.",
+     "vi": "Tôi quê ở Cần Thơ, miền nam Việt Nam.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "Sorry, could you say that again? Can who?",
+     "vi": "Xin lỗi, bạn nói lại được không? Can ai cơ?",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Can Tho. It's a city on the Mekong River.",
+     "vi": "Cần Thơ. Một thành phố bên sông Mê Kông.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "Oh, Can Tho! I've heard it has a famous floating market.",
+     "vi": "Ồ, Cần Thơ! Tôi nghe nói có chợ nổi tiếng.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Yes, it does. Are you from here, Lena?",
+     "vi": "Vâng, có. Bạn quê ở đây à, Lena?",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "No, I'm from Germany, but I have worked here for two years.",
+     "vi": "Không, tôi đến từ Đức nhưng đã làm việc ở đây hai năm.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "What do you do?",
+     "vi": "Bạn làm nghề gì?",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "I teach German at a language school.",
+     "vi": "Tôi dạy tiếng Đức ở một trường ngoại ngữ.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "That's interesting. I'm a student, I study law.",
+     "vi": "Hay quá. Tôi là sinh viên, tôi học luật.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "Law! That must be a lot of reading every single day.",
+     "vi": "Luật à! Chắc ngày nào cũng phải đọc rất nhiều.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "It is, but I like it a lot. Thanks for the warm welcome.",
+     "vi": "Đúng vậy, nhưng tôi rất thích. Cảm ơn bạn đã chào đón nồng hậu.",
+     "speaker": "Phuc"
+    },
+    {
+     "text": "My pleasure. Come, I'll introduce you to the group.",
+     "vi": "Không có gì. Đi nào, tôi giới thiệu bạn với nhóm.",
+     "speaker": "Lena"
+    },
+    {
+     "text": "Great, thank you very much. Lead the way, please!",
+     "vi": "Tuyệt, cảm ơn nhiều. Bạn dẫn đường nhé!",
+     "speaker": "Phuc"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You meet someone at a club. What is a good first line?",
+     "options": [
+      "Give me a seat.",
+      "Where is my food?",
+      "Hi, I'm Phuc. It's my first time here.",
+      "I will leave now."
+     ],
+     "answer": 2,
+     "evidence": "I'm Phuc. It's my first time here.",
+     "explain_vi": "Nói tên và lý do bạn ở đây giúp mở chuyện dễ."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Lena says, \"Can who?\" What does she mean?",
+     "options": [
+      "She likes the city.",
+      "She is angry.",
+      "She is from Can Tho.",
+      "She did not hear the city name clearly."
+     ],
+     "answer": 3,
+     "evidence": "Can who?",
+     "explain_vi": "Cô ấy nghe chưa rõ tên thành phố nên hỏi lại."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Which question about a job is polite?",
+     "options": [
+      "What do you do?",
+      "Why do you work?",
+      "Do you earn a lot?",
+      "Is your job bad?"
+     ],
+     "answer": 0,
+     "evidence": "What do you do?",
+     "explain_vi": "'What do you do?' là câu hỏi nghề thông thường, lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Lena asks, \"Are you from here?\" You are not. What do you say?",
+     "options": [
+      "Yes, I am a city.",
+      "No, I'm from Can Tho.",
+      "I do not drink tea.",
+      "No more questions."
+     ],
+     "answer": 1,
+     "evidence": "I'm from Can Tho, in the south of Vietnam.",
+     "explain_vi": "Trả lời thẳng và nói rõ quê quán."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Lena says, \"I teach German.\" What is her job?",
+     "options": [
+      "She is a student.",
+      "She is a doctor.",
+      "She is a language teacher.",
+      "She is a driver."
+     ],
+     "answer": 2,
+     "evidence": "I teach German at a language school.",
+     "explain_vi": "'Teach' nghĩa là dạy, nên cô ấy là giáo viên."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Someone offers to introduce you to a group. What do you say?",
+     "options": [
+      "No. Go away.",
+      "I don't need you.",
+      "Whatever.",
+      "Great, thank you very much. Lead the way, please!"
+     ],
+     "answer": 3,
+     "evidence": "Great, thank you very much. Lead the way, please!",
+     "explain_vi": "Cảm ơn và nhận lời là cách đáp lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "spell",
+     "vi": "đánh vần"
+    },
+    {
+     "word": "Germany",
+     "vi": "nước Đức"
+    },
+    {
+     "word": "floating market",
+     "vi": "chợ nổi"
+    },
+    {
+     "word": "student",
+     "vi": "sinh viên"
+    },
+    {
+     "word": "law",
+     "vi": "luật"
+    },
+    {
+     "word": "introduce",
+     "vi": "giới thiệu"
+    },
+    {
+     "word": "language",
+     "vi": "ngôn ngữ"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "At a welcome party",
+   "title_vi": "Nhập vai: giới thiệu mình ở buổi tiệc",
+   "kind": "roleplay",
+   "speakers": [
+    "Emma",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hi! Welcome to the party. I'm Emma, the host.",
+     "vi": "Chào! Mời bạn đến buổi tiệc. Tôi là Emma, chủ nhà.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Hi Emma. I'm Minh. Thanks for inviting me.",
+     "vi": "Chào Emma. Tôi là Minh. Cảm ơn đã mời tôi.",
+     "speaker": "You"
+    },
+    {
+     "text": "Nice to meet you, Minh. Where are you from?",
+     "vi": "Rất vui gặp bạn, Minh. Bạn đến từ đâu?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "I'm from Vietnam. I live in Ho Chi Minh City.",
+     "vi": "Tôi đến từ Việt Nam. Tôi sống ở Thành phố Hồ Chí Minh.",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Which city?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Thành phố nào?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Ho Chi Minh City. Some people call it Saigon.",
+     "vi": "Thành phố Hồ Chí Minh. Có người gọi là Sài Gòn.",
+     "speaker": "You"
+    },
+    {
+     "text": "Oh, Saigon! I love the food there. And what do you do for a living?",
+     "vi": "Ồ, Sài Gòn! Tôi thích đồ ăn ở đó. Bạn làm nghề gì để kiếm sống?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "I work in a bank. I help customers with accounts.",
+     "vi": "Tôi làm ở ngân hàng. Tôi giúp khách mở tài khoản.",
+     "speaker": "You"
+    },
+    {
+     "text": "That sounds very busy. Do you like your job there?",
+     "vi": "Nghe rất bận rộn. Bạn có thích công việc ở đó không?",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Yes, I do. The people are very nice. How about you, Emma?",
+     "vi": "Có. Mọi người rất tốt. Còn bạn thì sao, Emma?",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm a photographer. I take photos for magazines.",
+     "vi": "Tôi là nhiếp ảnh gia. Tôi chụp ảnh cho tạp chí.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "That's cool! Could you spell your last name?",
+     "vi": "Hay quá! Bạn đánh vần họ của bạn được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Sure. It's W-H-I-T-E. Emma White.",
+     "vi": "Được. W-H-I-T-E. Emma White.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Thanks. I'd like to see your photos sometime.",
+     "vi": "Cảm ơn. Tôi muốn xem ảnh của bạn lúc nào đó.",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. Come with me, and I'll introduce you to my friends.",
+     "vi": "Dĩ nhiên. Đi với tôi, tôi giới thiệu bạn với bạn tôi.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "Great. Thank you, Emma. It was great talking to you.",
+     "vi": "Tuyệt. Cảm ơn Emma. Rất vui được nói chuyện với bạn.",
+     "speaker": "You"
+    },
+    {
+     "text": "You too! Enjoy the party, Minh.",
+     "vi": "Bạn cũng vậy! Chúc bạn vui, Minh.",
+     "speaker": "Emma"
+    },
+    {
+     "text": "I will. See you later!",
+     "vi": "Vâng. Hẹn gặp lại!",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Emma",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say your name and thank the host.",
+      "hint_vi": "Nói tên và cảm ơn chủ nhà. Gợi ý: I'm Minh. Thanks for inviting me."
+     },
+     {
+      "line": 3,
+      "hint": "Say your country and city.",
+      "hint_vi": "Nói nước và thành phố. Gợi ý: I'm from … I live in …"
+     },
+     {
+      "line": 5,
+      "hint": "Repeat the city name clearly.",
+      "hint_vi": "Nhắc lại tên thành phố rõ hơn. Gợi ý: Ho Chi Minh City."
+     },
+     {
+      "line": 7,
+      "hint": "Say your job in one sentence.",
+      "hint_vi": "Nói nghề bằng một câu. Gợi ý: I work in / I'm a …"
+     },
+     {
+      "line": 9,
+      "hint": "Say you like it and ask her back.",
+      "hint_vi": "Nói bạn thích và hỏi lại. Gợi ý: Yes, I do. How about you?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask her to spell her last name.",
+      "hint_vi": "Nhờ đánh vần họ. Gợi ý: Could you spell your last name?"
+     },
+     {
+      "line": 13,
+      "hint": "Say you want to see her photos.",
+      "hint_vi": "Nói bạn muốn xem ảnh. Gợi ý: I'd like to see your photos."
+     },
+     {
+      "line": 15,
+      "hint": "End the talk politely.",
+      "hint_vi": "Kết thúc lịch sự. Gợi ý: It was great talking to you."
+     },
+     {
+      "line": 17,
+      "hint": "Say goodbye.",
+      "hint_vi": "Chào tạm biệt. Gợi ý: I will. See you later!"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The host welcomes you. What do you say first?",
+     "options": [
+      "Where is the food?",
+      "Who are you?",
+      "Hi Emma. I'm Minh. Thanks for inviting me.",
+      "I want to go home."
+     ],
+     "answer": 2,
+     "evidence": "Thanks for inviting me.",
+     "explain_vi": "Nói tên và cảm ơn chủ nhà là mở đầu lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Emma says, \"Which city?\" What does she want?",
+     "options": [
+      "Your job.",
+      "Your age.",
+      "Your address.",
+      "The exact name of your city."
+     ],
+     "answer": 3,
+     "evidence": "Which city?",
+     "explain_vi": "Cô ấy nghe chưa rõ nên hỏi tên thành phố."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to know how to write Emma's last name. What do you say?",
+     "options": [
+      "Could you spell your last name?",
+      "Write it now.",
+      "Last name, quick.",
+      "What a strange name."
+     ],
+     "answer": 0,
+     "evidence": "Could you spell your last name?",
+     "explain_vi": "'Could you …?' làm lời nhờ nhẹ nhàng hơn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Emma says, \"I'm a photographer.\" What does she do?",
+     "options": [
+      "She cooks food.",
+      "She takes photos.",
+      "She drives a taxi.",
+      "She teaches law."
+     ],
+     "answer": 1,
+     "evidence": "I'm a photographer.",
+     "explain_vi": "'Photographer' là người chụp ảnh."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your new friend asks, \"Do you like your job?\" You do. What do you say?",
+     "options": [
+      "No, I am a bank.",
+      "Maybe, my name is Minh.",
+      "Yes, I do. The people are very nice.",
+      "I like green."
+     ],
+     "answer": 2,
+     "evidence": "Yes, I do. The people are very nice.",
+     "explain_vi": "Trả lời có/không, rồi thêm 1 lý do ngắn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "It is time to leave the talk. Which is better?",
+     "options": [
+      "I'm bored. Bye.",
+      "Stop talking.",
+      "Go away.",
+      "It was great talking to you. See you later!"
+     ],
+     "answer": 3,
+     "evidence": "It was great talking to you.",
+     "explain_vi": "Khen cuộc trò chuyện trước khi chào là cách kết thúc đẹp."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "host",
+     "vi": "chủ nhà"
+    },
+    {
+     "word": "bank",
+     "vi": "ngân hàng"
+    },
+    {
+     "word": "customer",
+     "vi": "khách hàng"
+    },
+    {
+     "word": "photographer",
+     "vi": "nhiếp ảnh gia"
+    },
+    {
+     "word": "magazine",
+     "vi": "tạp chí"
+    },
+    {
+     "word": "spell",
+     "vi": "đánh vần"
+    },
+    {
+     "word": "party",
+     "vi": "buổi tiệc"
+    }
+   ],
+   "speak": {
+    "q": "Introduce yourself to a new person: your name, where you are from, and your job or study.",
+    "q_vi": "Giới thiệu bản thân với người mới: tên, quê quán, nghề hoặc việc học.",
+    "sample": "Hi, I'm Minh. I'm from Vietnam and I live in Ho Chi Minh City. I work in a bank. What about you?",
+    "sample_vi": "Chào, tôi là Minh. Tôi đến từ Việt Nam và sống ở Thành phố Hồ Chí Minh. Tôi làm ở ngân hàng. Còn bạn?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hi, I'm Hoa. It's nice to meet you.",
+   "vi": "Chào, tôi là Hoa. Rất vui được gặp bạn."
+  },
+  {
+   "text": "My name is Hoa. Please call me Hoa.",
+   "vi": "Tên tôi là Hoa. Cứ gọi tôi là Hoa."
+  },
+  {
+   "text": "I'm from Hue, but I live in Da Nang.",
+   "vi": "Tôi quê ở Huế nhưng sống ở Đà Nẵng."
+  },
+  {
+   "text": "I work as a nurse at a small hospital.",
+   "vi": "Tôi làm y tá ở một bệnh viện nhỏ."
+  },
+  {
+   "text": "I'm a student at the university.",
+   "vi": "Tôi là sinh viên đại học."
+  },
+  {
+   "text": "What do you do for a living?",
+   "vi": "Bạn làm nghề gì?"
+  },
+  {
+   "text": "Where are you from?",
+   "vi": "Bạn đến từ đâu?"
+  },
+  {
+   "text": "How do you spell your name, please?",
+   "vi": "Xin hãy đánh vần tên bạn?"
+  },
+  {
+   "text": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?"
+  },
+  {
+   "text": "It was great talking to you.",
+   "vi": "Rất vui được nói chuyện với bạn."
+  },
+  {
+   "text": "Hi, I'm Sam. Nice to meet you.",
+   "vi": "Chào, tôi là Sam. Rất vui được gặp bạn."
+  },
+  {
+   "text": "Hi Sam, I'm Hoa. Nice to meet you too.",
+   "vi": "Chào Sam, tôi là Hoa. Tôi cũng rất vui được gặp."
+  },
+  {
+   "text": "Where are you from, Hoa?",
+   "vi": "Bạn đến từ đâu, Hoa?"
+  },
+  {
+   "text": "I'm from Hue, but I live in Da Nang now.",
+   "vi": "Tôi quê ở Huế nhưng bây giờ sống ở Đà Nẵng."
+  },
+  {
+   "text": "Nice! What do you do for a living?",
+   "vi": "Hay quá! Bạn làm nghề gì?"
+  },
+  {
+   "text": "I work as a nurse at a small hospital.",
+   "vi": "Tôi làm y tá ở một bệnh viện nhỏ."
+  },
+  {
+   "text": "That sounds hard but interesting.",
+   "vi": "Nghe vất vả nhưng thú vị."
+  },
+  {
+   "text": "It is. And you? What do you do, Sam?",
+   "vi": "Đúng vậy. Còn bạn? Bạn làm nghề gì, Sam?"
+  },
+  {
+   "text": "I'm an engineer. I work for a software company.",
+   "vi": "Tôi là kỹ sư. Tôi làm cho một công ty phần mềm."
+  },
+  {
+   "text": "Sorry, could you say that again? A software what?",
+   "vi": "Xin lỗi, bạn nói lại được không? Phần mềm gì cơ?"
+  },
+  {
+   "text": "A software company. We make mobile apps.",
+   "vi": "Một công ty phần mềm. Chúng tôi làm ứng dụng điện thoại."
+  },
+  {
+   "text": "Oh, I see. That sounds great.",
+   "vi": "À, tôi hiểu rồi. Nghe hay đấy."
+  },
+  {
+   "text": "It was great talking to you, Hoa.",
+   "vi": "Rất vui được nói chuyện với bạn, Hoa."
+  },
+  {
+   "text": "You too, Sam. See you around!",
+   "vi": "Bạn cũng vậy, Sam. Hẹn gặp lại!"
+  },
+  {
+   "text": "Hello there! I don't think we have met before. I'm Lena.",
+   "vi": "Xin chào! Tôi nghĩ chúng ta chưa gặp. Tôi là Lena."
+  },
+  {
+   "text": "Hi Lena. I'm Phuc. It's my first time here.",
+   "vi": "Chào Lena. Tôi là Phúc. Đây là lần đầu tôi đến đây."
+  },
+  {
+   "text": "Welcome, Phuc! How do you spell your name?",
+   "vi": "Chào mừng, Phúc! Tên bạn đánh vần thế nào?"
+  },
+  {
+   "text": "P-H-U-C. It sounds like \"fook\" in English.",
+   "vi": "P-H-U-C. Đọc nghe như \"fook\" trong tiếng Anh."
+  },
+  {
+   "text": "Got it. Where are you from, Phuc?",
+   "vi": "Hiểu rồi. Bạn đến từ đâu, Phúc?"
+  },
+  {
+   "text": "I'm from Can Tho, in the south of Vietnam.",
+   "vi": "Tôi quê ở Cần Thơ, miền nam Việt Nam."
+  },
+  {
+   "text": "Sorry, could you say that again? Can who?",
+   "vi": "Xin lỗi, bạn nói lại được không? Can ai cơ?"
+  },
+  {
+   "text": "Can Tho. It's a city on the Mekong River.",
+   "vi": "Cần Thơ. Một thành phố bên sông Mê Kông."
+  },
+  {
+   "text": "Oh, Can Tho! I've heard it has a famous floating market.",
+   "vi": "Ồ, Cần Thơ! Tôi nghe nói có chợ nổi tiếng."
+  },
+  {
+   "text": "Yes, it does. Are you from here, Lena?",
+   "vi": "Vâng, có. Bạn quê ở đây à, Lena?"
+  },
+  {
+   "text": "No, I'm from Germany, but I have worked here for two years.",
+   "vi": "Không, tôi đến từ Đức nhưng đã làm việc ở đây hai năm."
+  },
+  {
+   "text": "What do you do?",
+   "vi": "Bạn làm nghề gì?"
+  },
+  {
+   "text": "I teach German at a language school.",
+   "vi": "Tôi dạy tiếng Đức ở một trường ngoại ngữ."
+  },
+  {
+   "text": "That's interesting. I'm a student, I study law.",
+   "vi": "Hay quá. Tôi là sinh viên, tôi học luật."
+  },
+  {
+   "text": "Law! That must be a lot of reading every single day.",
+   "vi": "Luật à! Chắc ngày nào cũng phải đọc rất nhiều."
+  },
+  {
+   "text": "It is, but I like it a lot. Thanks for the warm welcome.",
+   "vi": "Đúng vậy, nhưng tôi rất thích. Cảm ơn bạn đã chào đón nồng hậu."
+  },
+  {
+   "text": "My pleasure. Come, I'll introduce you to the group.",
+   "vi": "Không có gì. Đi nào, tôi giới thiệu bạn với nhóm."
+  },
+  {
+   "text": "Great, thank you very much. Lead the way, please!",
+   "vi": "Tuyệt, cảm ơn nhiều. Bạn dẫn đường nhé!"
+  },
+  {
+   "text": "Hi! Welcome to the party. I'm Emma, the host.",
+   "vi": "Chào! Mời bạn đến buổi tiệc. Tôi là Emma, chủ nhà."
+  },
+  {
+   "text": "Hi Emma. I'm Minh. Thanks for inviting me.",
+   "vi": "Chào Emma. Tôi là Minh. Cảm ơn đã mời tôi."
+  },
+  {
+   "text": "Nice to meet you, Minh. Where are you from?",
+   "vi": "Rất vui gặp bạn, Minh. Bạn đến từ đâu?"
+  },
+  {
+   "text": "I'm from Vietnam. I live in Ho Chi Minh City.",
+   "vi": "Tôi đến từ Việt Nam. Tôi sống ở Thành phố Hồ Chí Minh."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Which city?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Thành phố nào?"
+  },
+  {
+   "text": "Ho Chi Minh City. Some people call it Saigon.",
+   "vi": "Thành phố Hồ Chí Minh. Có người gọi là Sài Gòn."
+  },
+  {
+   "text": "Oh, Saigon! I love the food there. And what do you do for a living?",
+   "vi": "Ồ, Sài Gòn! Tôi thích đồ ăn ở đó. Bạn làm nghề gì để kiếm sống?"
+  },
+  {
+   "text": "I work in a bank. I help customers with accounts.",
+   "vi": "Tôi làm ở ngân hàng. Tôi giúp khách mở tài khoản."
+  },
+  {
+   "text": "That sounds very busy. Do you like your job there?",
+   "vi": "Nghe rất bận rộn. Bạn có thích công việc ở đó không?"
+  },
+  {
+   "text": "Yes, I do. The people are very nice. How about you, Emma?",
+   "vi": "Có. Mọi người rất tốt. Còn bạn thì sao, Emma?"
+  },
+  {
+   "text": "I'm a photographer. I take photos for magazines.",
+   "vi": "Tôi là nhiếp ảnh gia. Tôi chụp ảnh cho tạp chí."
+  },
+  {
+   "text": "That's cool! Could you spell your last name?",
+   "vi": "Hay quá! Bạn đánh vần họ của bạn được không?"
+  },
+  {
+   "text": "Sure. It's W-H-I-T-E. Emma White.",
+   "vi": "Được. W-H-I-T-E. Emma White."
+  },
+  {
+   "text": "Thanks. I'd like to see your photos sometime.",
+   "vi": "Cảm ơn. Tôi muốn xem ảnh của bạn lúc nào đó."
+  },
+  {
+   "text": "Of course. Come with me, and I'll introduce you to my friends.",
+   "vi": "Dĩ nhiên. Đi với tôi, tôi giới thiệu bạn với bạn tôi."
+  },
+  {
+   "text": "Great. Thank you, Emma. It was great talking to you.",
+   "vi": "Tuyệt. Cảm ơn Emma. Rất vui được nói chuyện với bạn."
+  },
+  {
+   "text": "You too! Enjoy the party, Minh.",
+   "vi": "Bạn cũng vậy! Chúc bạn vui, Minh."
+  },
+  {
+   "text": "I will. See you later!",
+   "vi": "Vâng. Hẹn gặp lại!"
+  }
+ ]
+}

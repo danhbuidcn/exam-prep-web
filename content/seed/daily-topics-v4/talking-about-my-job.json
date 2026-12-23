@@ -1,0 +1,983 @@
+{
+  "title": "Talking about my job",
+  "title_vi": "Kể về công việc",
+  "group": "Công việc",
+  "cefr": "A2",
+  "topic": "work",
+  "goals": [
+    "Nói nghề của mình và làm ở đâu",
+    "Kể việc làm hằng ngày bằng 3–4 câu",
+    "Nói giờ làm, ngày nghỉ",
+    "Hỏi lại người đối diện về công việc của họ"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases about work",
+      "title_vi": "Mẫu câu nói về công việc",
+      "kind": "phrases",
+      "speakers": [
+        "Tom",
+        "Hoa"
+      ],
+      "phrases": [
+        {
+          "text": "What do you do?",
+          "vi": "Bạn làm nghề gì?",
+          "use_vi": "Hỏi nghề khi mới quen.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm an accountant.",
+          "vi": "Tôi là kế toán.",
+          "use_vi": "Nói nghề của mình.",
+          "register": "neutral"
+        },
+        {
+          "text": "I work for a small company.",
+          "vi": "Tôi làm cho một công ty nhỏ.",
+          "use_vi": "Nói nơi làm việc.",
+          "register": "neutral"
+        },
+        {
+          "text": "Where do you work?",
+          "vi": "Bạn làm ở đâu?",
+          "use_vi": "Hỏi nơi làm.",
+          "register": "neutral"
+        },
+        {
+          "text": "I work from nine to five.",
+          "vi": "Tôi làm từ chín giờ đến năm giờ.",
+          "use_vi": "Nói giờ làm.",
+          "register": "neutral"
+        },
+        {
+          "text": "I have weekends off.",
+          "vi": "Tôi nghỉ cuối tuần.",
+          "use_vi": "Nói ngày nghỉ.",
+          "register": "neutral"
+        },
+        {
+          "text": "How do you like your job?",
+          "vi": "Bạn thấy công việc thế nào?",
+          "use_vi": "Hỏi cảm nghĩ về việc làm.",
+          "register": "casual"
+        },
+        {
+          "text": "It's busy, but I like it.",
+          "vi": "Bận nhưng tôi thích.",
+          "use_vi": "Trả lời thật, nhẹ nhàng.",
+          "register": "casual"
+        },
+        {
+          "text": "What does a typical day look like?",
+          "vi": "Một ngày làm việc của bạn thế nào?",
+          "use_vi": "Hỏi lịch ngày làm, lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "How long have you worked there?",
+          "vi": "Bạn làm ở đó bao lâu rồi?",
+          "use_vi": "Hỏi thời gian làm.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "So, Hoa, what do you do for a living?",
+          "vi": "Hoa này, bạn làm nghề gì để kiếm sống?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I'm a nurse. I work at a hospital in the city.",
+          "vi": "Tôi là y tá. Tôi làm ở một bệnh viện trong thành phố.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "That sounds hard. How long have you worked there?",
+          "vi": "Nghe vất vả đấy. Bạn làm ở đó bao lâu rồi?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "About three years. It's busy, but I like it.",
+          "vi": "Khoảng ba năm. Bận nhưng tôi thích.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "Sometimes I work at night, but most days I work in the morning.",
+          "vi": "Đôi khi tôi làm ban đêm, nhưng hầu hết các ngày tôi làm buổi sáng.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "What does a typical day look like for you?",
+          "vi": "Một ngày làm việc của bạn thế nào?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I start at seven and finish at four in the afternoon.",
+          "vi": "Tôi bắt đầu lúc bảy giờ và xong lúc bốn giờ chiều.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "I check patients, give medicine, and help the doctors.",
+          "vi": "Tôi khám bệnh nhân, phát thuốc và giúp các bác sĩ.",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "And you, Tom? Where do you work?",
+          "vi": "Còn bạn, Tom? Bạn làm ở đâu?",
+          "speaker": "Hoa"
+        },
+        {
+          "text": "I'm an engineer for a small company. I work from nine to five.",
+          "vi": "Tôi là kỹ sư ở một công ty nhỏ. Tôi làm từ chín đến năm giờ.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Nice! Maybe we can have coffee one day and talk more about work.",
+          "vi": "Hay đấy! Có lẽ mình uống cà phê một hôm và nói thêm về công việc.",
+          "speaker": "Tom"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A new friend asks, \"What do you do?\" You are a teacher. What do you say?",
+          "options": [
+            "I do my homework.",
+            "I am very do.",
+            "Teacher is the weather.",
+            "I'm a teacher. I work at a primary school."
+          ],
+          "answer": 3,
+          "evidence": "I'm an accountant.",
+          "explain_vi": "Nói nghề bằng \"I'm a/an …\" rồi thêm nơi làm cho đủ ý."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask where your new friend works. What do you say?",
+          "options": [
+            "Where do you work?",
+            "Who is your work?",
+            "How old is your office?",
+            "What is a work?"
+          ],
+          "answer": 0,
+          "evidence": "Where do you work?",
+          "explain_vi": "\"Where do you work?\" hỏi nơi làm việc."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Hoa says, \"I start at seven and finish at four.\" What does she tell you?",
+          "options": [
+            "Her age",
+            "Her working hours",
+            "Her house",
+            "Her lunch menu"
+          ],
+          "answer": 1,
+          "evidence": "I start at seven and finish at four in the afternoon.",
+          "explain_vi": "Câu này nói giờ bắt đầu và kết thúc làm việc."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Tom asks, \"What does a typical day look like for you?\" What does he want to know?",
+          "options": [
+            "What the weather is today",
+            "Where you were born",
+            "What you usually do at work each day",
+            "How much you earn"
+          ],
+          "answer": 2,
+          "evidence": "What does a typical day look like for you?",
+          "explain_vi": "\"Typical day\" = một ngày bình thường."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which question is more polite to ask a person you just met?",
+          "options": [
+            "How much money do you make?",
+            "Why is your job so bad?",
+            "Are you rich?",
+            "What does a typical day look like for you?"
+          ],
+          "answer": 3,
+          "evidence": "What does a typical day look like for you?",
+          "explain_vi": "Hỏi về ngày làm việc lịch sự hơn hỏi lương."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend asks how you like your job. It is hard but good. What do you say?",
+          "options": [
+            "It's busy, but I like it.",
+            "I hate it. Go away.",
+            "I like the bus.",
+            "My job is blue."
+          ],
+          "answer": 0,
+          "evidence": "It's busy, but I like it.",
+          "explain_vi": "Câu này vừa thật vừa nhẹ nhàng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "accountant",
+          "vi": "kế toán"
+        },
+        {
+          "word": "hospital",
+          "vi": "bệnh viện"
+        },
+        {
+          "word": "nurse",
+          "vi": "y tá"
+        },
+        {
+          "word": "engineer",
+          "vi": "kỹ sư"
+        },
+        {
+          "word": "company",
+          "vi": "công ty"
+        },
+        {
+          "word": "patient",
+          "vi": "bệnh nhân"
+        },
+        {
+          "word": "medicine",
+          "vi": "thuốc"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Shifts and a day off",
+      "title_vi": "Đổi ca, xin nghỉ một ngày, nghe không rõ",
+      "kind": "dialogue",
+      "speakers": [
+        "Mai",
+        "Ben"
+      ],
+      "sentences": [
+        {
+          "text": "Hi Mai, are you working this Saturday?",
+          "vi": "Chào Mai, thứ Bảy này bạn có đi làm không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "No, I usually have weekends off. Why?",
+          "vi": "Không, tôi thường nghỉ cuối tuần. Sao vậy?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "My shop is very busy. I need someone to help for four hours.",
+          "vi": "Cửa hàng của tôi rất đông. Tôi cần người giúp bốn tiếng.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Sorry, I didn't catch that. Did you say four hours or fourteen?",
+          "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói bốn tiếng hay mười bốn?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Four hours, from ten to two.",
+          "vi": "Bốn tiếng, từ mười giờ đến hai giờ.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Oh, I see. What kind of work is it?",
+          "vi": "À, tôi hiểu rồi. Công việc kiểu gì vậy?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "You just put clothes on the shelves and help customers.",
+          "vi": "Bạn chỉ xếp quần áo lên kệ và giúp khách.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "That sounds easy. Do you pay by the hour?",
+          "vi": "Nghe dễ đấy. Bạn trả theo giờ không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Yes, we pay fifty thousand dong an hour.",
+          "vi": "Có, chúng tôi trả năm mươi nghìn một giờ.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Hmm, can I think about it? I'll tell you tomorrow.",
+          "vi": "Ừm, tôi nghĩ thêm được không? Mai tôi báo bạn.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Of course. Take your time.",
+          "vi": "Tất nhiên. Cứ thong thả.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Thanks, Ben. By the way, how long have you worked in the shop?",
+          "vi": "Cảm ơn Ben. À mà, bạn làm ở cửa hàng bao lâu rồi?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Two years. I started as a helper, and now I'm the manager.",
+          "vi": "Hai năm. Tôi bắt đầu làm phụ việc, giờ là quản lý.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Wow, congratulations! You must work very hard.",
+          "vi": "Chà, chúc mừng! Chắc bạn làm việc rất chăm.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Thanks. I work six days a week, but Monday is my day off.",
+          "vi": "Cảm ơn. Tôi làm sáu ngày một tuần, nhưng thứ Hai là ngày nghỉ.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, and bring a bottle of water. The shop is hot in the afternoon.",
+          "vi": "Có, và nhớ mang chai nước. Cửa hàng nóng vào buổi chiều.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Then let's have lunch next Monday.",
+          "vi": "Vậy thứ Hai tới mình ăn trưa nhé.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Great idea. See you then!",
+          "vi": "Ý hay. Hẹn gặp bạn!",
+          "speaker": "Ben"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ben says, \"Four hours, from ten to two.\" How long will you work?",
+          "options": [
+            "Fourteen hours",
+            "Four hours",
+            "Two hours",
+            "Ten hours"
+          ],
+          "answer": 1,
+          "evidence": "Four hours, from ten to two.",
+          "explain_vi": "Từ 10 đến 2 giờ là 4 tiếng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You did not hear well: four or fourteen. What do you say?",
+          "options": [
+            "Yes, yes, fine.",
+            "I don't like numbers.",
+            "Sorry, I didn't catch that. Did you say four or fourteen?",
+            "Speak Vietnamese only."
+          ],
+          "answer": 2,
+          "evidence": "Sorry, I didn't catch that.",
+          "explain_vi": "Nghe không rõ thì xin lỗi rồi hỏi lại bằng \"Did you say …?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend offers a job, but you need time. What do you say?",
+          "options": [
+            "No. Never ask me again.",
+            "Yes, yes, I am a job.",
+            "I will think your shop.",
+            "Can I think about it? I'll tell you tomorrow."
+          ],
+          "answer": 3,
+          "evidence": "can I think about it? I'll tell you tomorrow.",
+          "explain_vi": "Xin thêm thời gian và hẹn ngày trả lời là lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Ben says, \"Monday is my day off.\" What does it mean?",
+          "options": [
+            "He does not work on Monday",
+            "He works only on Monday",
+            "He is sick on Monday",
+            "He is late on Monday"
+          ],
+          "answer": 0,
+          "evidence": "Monday is my day off.",
+          "explain_vi": "\"Day off\" = ngày nghỉ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is better to ask about pay?",
+          "options": [
+            "Give me money now.",
+            "Do you pay by the hour?",
+            "Is your pay small?",
+            "How rich are you?"
+          ],
+          "answer": 1,
+          "evidence": "Do you pay by the hour?",
+          "explain_vi": "Hỏi cách trả lương nhẹ nhàng, rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend tells you he is now the manager. What do you say?",
+          "options": [
+            "That is a boring job.",
+            "Who is the manager?",
+            "Congratulations! You must work very hard.",
+            "I do not care."
+          ],
+          "answer": 2,
+          "evidence": "congratulations! You must work very hard.",
+          "explain_vi": "Chúc mừng và khen chăm chỉ là phản ứng tự nhiên."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "shelves",
+          "vi": "kệ hàng"
+        },
+        {
+          "word": "customer",
+          "vi": "khách hàng"
+        },
+        {
+          "word": "manager",
+          "vi": "quản lý"
+        },
+        {
+          "word": "helper",
+          "vi": "người phụ việc"
+        },
+        {
+          "word": "hour",
+          "vi": "giờ, tiếng"
+        },
+        {
+          "word": "day off",
+          "vi": "ngày nghỉ"
+        },
+        {
+          "word": "by the hour",
+          "vi": "theo giờ"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Tell me about your job",
+      "title_vi": "Nhập vai: kể về công việc với người mới quen",
+      "kind": "roleplay",
+      "speakers": [
+        "Sam",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Sam",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say hello and your name.",
+            "hint_vi": "Chào và nói tên. Gợi ý: I'm … Nice to meet you."
+          },
+          {
+            "line": 3,
+            "hint": "Say your job and where you work.",
+            "hint_vi": "Nói nghề và nơi làm. Gợi ý: I'm a … I work at …"
+          },
+          {
+            "line": 5,
+            "hint": "Say two things you do every day.",
+            "hint_vi": "Kể hai việc hằng ngày. Gợi ý: I … and I …"
+          },
+          {
+            "line": 7,
+            "hint": "Say your working days and hours.",
+            "hint_vi": "Nói ngày và giờ làm. Gợi ý: I work from … to …"
+          },
+          {
+            "line": 9,
+            "hint": "Say how you feel about your job.",
+            "hint_vi": "Nói cảm nghĩ. Gợi ý: I like it, but …"
+          },
+          {
+            "line": 11,
+            "hint": "Ask how long Sam has done this job.",
+            "hint_vi": "Hỏi Sam làm bao lâu. Gợi ý: How long have you …?"
+          },
+          {
+            "line": 13,
+            "hint": "React and ask about his day off.",
+            "hint_vi": "Ngạc nhiên rồi hỏi ngày nghỉ. Gợi ý: Do you have …?"
+          },
+          {
+            "line": 15,
+            "hint": "Suggest meeting for coffee.",
+            "hint_vi": "Rủ đi cà phê. Gợi ý: Maybe we can …?"
+          },
+          {
+            "line": 17,
+            "hint": "End the chat politely.",
+            "hint_vi": "Kết thúc nhẹ nhàng. Gợi ý: It was nice talking to you."
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hi! I'm Sam. Nice to meet you.",
+          "vi": "Chào! Tôi là Sam. Rất vui được gặp bạn.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Hi Sam. I'm Linh. Nice to meet you too.",
+          "vi": "Chào Sam. Tôi là Linh. Tôi cũng rất vui.",
+          "speaker": "You"
+        },
+        {
+          "text": "So, what do you do, Linh?",
+          "vi": "Vậy, bạn làm nghề gì, Linh?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "I'm a designer. I work at an advertising company.",
+          "vi": "Tôi là nhà thiết kế. Tôi làm ở một công ty quảng cáo.",
+          "speaker": "You"
+        },
+        {
+          "text": "Interesting! What kind of things do you do every day at work?",
+          "vi": "Hay đấy! Hằng ngày bạn làm gì?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "I draw posters, and I talk to customers.",
+          "vi": "Tôi vẽ áp phích và nói chuyện với khách.",
+          "speaker": "You"
+        },
+        {
+          "text": "Do you work on weekends, or do you have time to rest?",
+          "vi": "Bạn có làm cuối tuần không?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "No, I work from Monday to Friday, nine to six.",
+          "vi": "Không, tôi làm từ thứ Hai đến thứ Sáu, chín giờ đến sáu giờ.",
+          "speaker": "You"
+        },
+        {
+          "text": "That's good. How do you like your job?",
+          "vi": "Tốt đấy. Bạn thấy công việc thế nào?",
+          "speaker": "Sam"
+        },
+        {
+          "text": "I like it, but sometimes it's very busy.",
+          "vi": "Tôi thích, nhưng đôi khi rất bận.",
+          "speaker": "You"
+        },
+        {
+          "text": "I know that feeling! I'm a driver, and my days are long.",
+          "vi": "Tôi hiểu cảm giác đó! Tôi là tài xế và ngày làm của tôi dài.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Oh, how long have you been a driver?",
+          "vi": "Ồ, bạn làm tài xế bao lâu rồi?",
+          "speaker": "You"
+        },
+        {
+          "text": "About five years. I start at six in the morning.",
+          "vi": "Khoảng năm năm. Tôi bắt đầu lúc sáu giờ sáng.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Six? That's early. Do you have a day off?",
+          "vi": "Sáu giờ? Sớm quá. Bạn có ngày nghỉ không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, Sunday. Then I sleep a lot!",
+          "vi": "Có, Chủ nhật. Lúc đó tôi ngủ thật nhiều!",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Ha ha, good plan. Maybe we can have coffee on Saturday?",
+          "vi": "Ha ha, kế hoạch hay. Hay thứ Bảy mình uống cà phê nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure! Give me your number and I'll call you on Friday evening.",
+          "vi": "Được chứ! Cho tôi số của bạn, tôi sẽ gọi vào tối thứ Sáu.",
+          "speaker": "Sam"
+        },
+        {
+          "text": "Okay. It was nice talking to you, Sam.",
+          "vi": "Được. Rất vui được nói chuyện với bạn, Sam.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone asks, \"What do you do?\" You are a student. What do you say?",
+          "options": [
+            "I am a table.",
+            "Do you study me?",
+            "I do the doing.",
+            "I'm a student. I study at a university."
+          ],
+          "answer": 3,
+          "evidence": "What do you do",
+          "explain_vi": "Nói nghề/việc học bằng \"I'm a …\" rồi thêm nơi học."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Sam says, \"My days are long.\" What does he mean?",
+          "options": [
+            "He works many hours",
+            "He is very tall",
+            "He has no job",
+            "He likes to sleep"
+          ],
+          "answer": 0,
+          "evidence": "my days are long",
+          "explain_vi": "\"Days are long\" = ngày làm việc dài."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Sam says he starts at six. You are surprised. What do you say?",
+          "options": [
+            "Six is my name.",
+            "Six? That's early.",
+            "Please stop working.",
+            "I don't hear."
+          ],
+          "answer": 1,
+          "evidence": "Six? That's early.",
+          "explain_vi": "Ngạc nhiên nhẹ nhàng, không chê."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which is better to end a chat?",
+          "options": [
+            "I'm bored now.",
+            "Go away, please.",
+            "It was nice talking to you.",
+            "Finish the talk."
+          ],
+          "answer": 2,
+          "evidence": "It was nice talking to you",
+          "explain_vi": "Kết thúc bằng lời dễ nghe."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask how long Sam has been a driver. What do you say?",
+          "options": [
+            "How tall is a driver?",
+            "Who is driving long?",
+            "When is a driver?",
+            "How long have you been a driver?"
+          ],
+          "answer": 3,
+          "evidence": "how long have you been a driver?",
+          "explain_vi": "Cấu trúc \"How long have you …?\" hỏi đã làm bao lâu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Sam says, \"Yes, Sunday.\" What was the question?",
+          "options": [
+            "Do you have a day off?",
+            "Where do you live?",
+            "How old are you?",
+            "What is your name?"
+          ],
+          "answer": 0,
+          "evidence": "Do you have a day off?",
+          "explain_vi": "Sunday là ngày nghỉ của Sam."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "designer",
+          "vi": "nhà thiết kế"
+        },
+        {
+          "word": "advertising",
+          "vi": "quảng cáo"
+        },
+        {
+          "word": "poster",
+          "vi": "áp phích"
+        },
+        {
+          "word": "driver",
+          "vi": "tài xế"
+        },
+        {
+          "word": "weekend",
+          "vi": "cuối tuần"
+        },
+        {
+          "word": "busy",
+          "vi": "bận"
+        },
+        {
+          "word": "early",
+          "vi": "sớm"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Tell a new friend about your job or your studies: what you do, where, and your hours.",
+        "q_vi": "Kể cho bạn mới về công việc hoặc việc học: bạn làm gì, ở đâu, giờ giấc thế nào.",
+        "sample": "I'm a shop assistant. I work at a bookstore near my house. I work from eight to five, Monday to Saturday. I like my job because I love books.",
+        "sample_vi": "Tôi là nhân viên bán hàng. Tôi làm ở một hiệu sách gần nhà. Tôi làm từ tám giờ đến năm giờ, thứ Hai đến thứ Bảy. Tôi thích công việc vì tôi yêu sách."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "What do you do?",
+      "vi": "Bạn làm nghề gì?"
+    },
+    {
+      "text": "I'm an accountant.",
+      "vi": "Tôi là kế toán."
+    },
+    {
+      "text": "I work for a small company.",
+      "vi": "Tôi làm cho một công ty nhỏ."
+    },
+    {
+      "text": "Where do you work?",
+      "vi": "Bạn làm ở đâu?"
+    },
+    {
+      "text": "I work from nine to five.",
+      "vi": "Tôi làm từ chín giờ đến năm giờ."
+    },
+    {
+      "text": "I have weekends off.",
+      "vi": "Tôi nghỉ cuối tuần."
+    },
+    {
+      "text": "How do you like your job?",
+      "vi": "Bạn thấy công việc thế nào?"
+    },
+    {
+      "text": "It's busy, but I like it.",
+      "vi": "Bận nhưng tôi thích."
+    },
+    {
+      "text": "What does a typical day look like?",
+      "vi": "Một ngày làm việc của bạn thế nào?"
+    },
+    {
+      "text": "How long have you worked there?",
+      "vi": "Bạn làm ở đó bao lâu rồi?"
+    },
+    {
+      "text": "So, Hoa, what do you do for a living?",
+      "vi": "Hoa này, bạn làm nghề gì để kiếm sống?"
+    },
+    {
+      "text": "I'm a nurse. I work at a hospital in the city.",
+      "vi": "Tôi là y tá. Tôi làm ở một bệnh viện trong thành phố."
+    },
+    {
+      "text": "That sounds hard. How long have you worked there?",
+      "vi": "Nghe vất vả đấy. Bạn làm ở đó bao lâu rồi?"
+    },
+    {
+      "text": "About three years. It's busy, but I like it.",
+      "vi": "Khoảng ba năm. Bận nhưng tôi thích."
+    },
+    {
+      "text": "Sometimes I work at night, but most days I work in the morning.",
+      "vi": "Đôi khi tôi làm ban đêm, nhưng hầu hết các ngày tôi làm buổi sáng."
+    },
+    {
+      "text": "What does a typical day look like for you?",
+      "vi": "Một ngày làm việc của bạn thế nào?"
+    },
+    {
+      "text": "I start at seven and finish at four in the afternoon.",
+      "vi": "Tôi bắt đầu lúc bảy giờ và xong lúc bốn giờ chiều."
+    },
+    {
+      "text": "I check patients, give medicine, and help the doctors.",
+      "vi": "Tôi khám bệnh nhân, phát thuốc và giúp các bác sĩ."
+    },
+    {
+      "text": "And you, Tom? Where do you work?",
+      "vi": "Còn bạn, Tom? Bạn làm ở đâu?"
+    },
+    {
+      "text": "I'm an engineer for a small company. I work from nine to five.",
+      "vi": "Tôi là kỹ sư ở một công ty nhỏ. Tôi làm từ chín đến năm giờ."
+    },
+    {
+      "text": "Nice! Maybe we can have coffee one day and talk more about work.",
+      "vi": "Hay đấy! Có lẽ mình uống cà phê một hôm và nói thêm về công việc."
+    },
+    {
+      "text": "Hi Mai, are you working this Saturday?",
+      "vi": "Chào Mai, thứ Bảy này bạn có đi làm không?"
+    },
+    {
+      "text": "No, I usually have weekends off. Why?",
+      "vi": "Không, tôi thường nghỉ cuối tuần. Sao vậy?"
+    },
+    {
+      "text": "My shop is very busy. I need someone to help for four hours.",
+      "vi": "Cửa hàng của tôi rất đông. Tôi cần người giúp bốn tiếng."
+    },
+    {
+      "text": "Sorry, I didn't catch that. Did you say four hours or fourteen?",
+      "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói bốn tiếng hay mười bốn?"
+    },
+    {
+      "text": "Four hours, from ten to two.",
+      "vi": "Bốn tiếng, từ mười giờ đến hai giờ."
+    },
+    {
+      "text": "Oh, I see. What kind of work is it?",
+      "vi": "À, tôi hiểu rồi. Công việc kiểu gì vậy?"
+    },
+    {
+      "text": "You just put clothes on the shelves and help customers.",
+      "vi": "Bạn chỉ xếp quần áo lên kệ và giúp khách."
+    },
+    {
+      "text": "That sounds easy. Do you pay by the hour?",
+      "vi": "Nghe dễ đấy. Bạn trả theo giờ không?"
+    },
+    {
+      "text": "Yes, we pay fifty thousand dong an hour.",
+      "vi": "Có, chúng tôi trả năm mươi nghìn một giờ."
+    },
+    {
+      "text": "Hmm, can I think about it? I'll tell you tomorrow.",
+      "vi": "Ừm, tôi nghĩ thêm được không? Mai tôi báo bạn."
+    },
+    {
+      "text": "Of course. Take your time.",
+      "vi": "Tất nhiên. Cứ thong thả."
+    },
+    {
+      "text": "Thanks, Ben. By the way, how long have you worked in the shop?",
+      "vi": "Cảm ơn Ben. À mà, bạn làm ở cửa hàng bao lâu rồi?"
+    },
+    {
+      "text": "Two years. I started as a helper, and now I'm the manager.",
+      "vi": "Hai năm. Tôi bắt đầu làm phụ việc, giờ là quản lý."
+    },
+    {
+      "text": "Wow, congratulations! You must work very hard.",
+      "vi": "Chà, chúc mừng! Chắc bạn làm việc rất chăm."
+    },
+    {
+      "text": "Thanks. I work six days a week, but Monday is my day off.",
+      "vi": "Cảm ơn. Tôi làm sáu ngày một tuần, nhưng thứ Hai là ngày nghỉ."
+    },
+    {
+      "text": "Yes, and bring a bottle of water. The shop is hot in the afternoon.",
+      "vi": "Có, và nhớ mang chai nước. Cửa hàng nóng vào buổi chiều."
+    },
+    {
+      "text": "Then let's have lunch next Monday.",
+      "vi": "Vậy thứ Hai tới mình ăn trưa nhé."
+    },
+    {
+      "text": "Great idea. See you then!",
+      "vi": "Ý hay. Hẹn gặp bạn!"
+    },
+    {
+      "text": "Hi! I'm Sam. Nice to meet you.",
+      "vi": "Chào! Tôi là Sam. Rất vui được gặp bạn."
+    },
+    {
+      "text": "Hi Sam. I'm Linh. Nice to meet you too.",
+      "vi": "Chào Sam. Tôi là Linh. Tôi cũng rất vui."
+    },
+    {
+      "text": "So, what do you do, Linh?",
+      "vi": "Vậy, bạn làm nghề gì, Linh?"
+    },
+    {
+      "text": "I'm a designer. I work at an advertising company.",
+      "vi": "Tôi là nhà thiết kế. Tôi làm ở một công ty quảng cáo."
+    },
+    {
+      "text": "Interesting! What kind of things do you do every day at work?",
+      "vi": "Hay đấy! Hằng ngày bạn làm gì?"
+    },
+    {
+      "text": "I draw posters, and I talk to customers.",
+      "vi": "Tôi vẽ áp phích và nói chuyện với khách."
+    },
+    {
+      "text": "Do you work on weekends, or do you have time to rest?",
+      "vi": "Bạn có làm cuối tuần không?"
+    },
+    {
+      "text": "No, I work from Monday to Friday, nine to six.",
+      "vi": "Không, tôi làm từ thứ Hai đến thứ Sáu, chín giờ đến sáu giờ."
+    },
+    {
+      "text": "That's good. How do you like your job?",
+      "vi": "Tốt đấy. Bạn thấy công việc thế nào?"
+    },
+    {
+      "text": "I like it, but sometimes it's very busy.",
+      "vi": "Tôi thích, nhưng đôi khi rất bận."
+    },
+    {
+      "text": "I know that feeling! I'm a driver, and my days are long.",
+      "vi": "Tôi hiểu cảm giác đó! Tôi là tài xế và ngày làm của tôi dài."
+    },
+    {
+      "text": "Oh, how long have you been a driver?",
+      "vi": "Ồ, bạn làm tài xế bao lâu rồi?"
+    },
+    {
+      "text": "About five years. I start at six in the morning.",
+      "vi": "Khoảng năm năm. Tôi bắt đầu lúc sáu giờ sáng."
+    },
+    {
+      "text": "Six? That's early. Do you have a day off?",
+      "vi": "Sáu giờ? Sớm quá. Bạn có ngày nghỉ không?"
+    },
+    {
+      "text": "Yes, Sunday. Then I sleep a lot!",
+      "vi": "Có, Chủ nhật. Lúc đó tôi ngủ thật nhiều!"
+    },
+    {
+      "text": "Ha ha, good plan. Maybe we can have coffee on Saturday?",
+      "vi": "Ha ha, kế hoạch hay. Hay thứ Bảy mình uống cà phê nhé?"
+    },
+    {
+      "text": "Sure! Give me your number and I'll call you on Friday evening.",
+      "vi": "Được chứ! Cho tôi số của bạn, tôi sẽ gọi vào tối thứ Sáu."
+    },
+    {
+      "text": "Okay. It was nice talking to you, Sam.",
+      "vi": "Được. Rất vui được nói chuyện với bạn, Sam."
+    }
+  ]
+}

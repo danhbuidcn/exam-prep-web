@@ -1,0 +1,992 @@
+{
+ "title": "Meeting new people",
+ "title_vi": "Làm quen người mới",
+ "group": "Chào hỏi & làm quen",
+ "cefr": "A2",
+ "topic": "social",
+ "goals": [
+  "Mở chuyện với người lạ bằng một câu hỏi nhẹ",
+  "Hỏi nơi ở, công việc và sở thích",
+  "Khen và đáp lời khen tự nhiên",
+  "Xin số liên lạc hoặc hẹn gặp lại lịch sự"
+ ],
+ "lessons": [
+  {
+   "title": "Starting a chat",
+   "title_vi": "Mẫu câu mở chuyện và hỏi tiếp",
+   "kind": "phrases",
+   "speakers": [
+    "Jack",
+    "Mai"
+   ],
+   "phrases": [
+    {
+     "text": "Hi, is this seat taken?",
+     "vi": "Chào, chỗ này có người ngồi chưa?",
+     "use_vi": "Mở chuyện khi muốn ngồi cạnh ai đó.",
+     "register": "polite"
+    },
+    {
+     "text": "Do you come here often?",
+     "vi": "Bạn có hay đến đây không?",
+     "use_vi": "Hỏi người đang ở cùng nơi với bạn.",
+     "register": "casual"
+    },
+    {
+     "text": "Where do you live around here?",
+     "vi": "Bạn sống ở đâu quanh đây?",
+     "use_vi": "Hỏi nơi ở của người mới quen.",
+     "register": "neutral"
+    },
+    {
+     "text": "What do you like to do on weekends?",
+     "vi": "Cuối tuần bạn thích làm gì?",
+     "use_vi": "Hỏi về sở thích.",
+     "register": "neutral"
+    },
+    {
+     "text": "I really like your bag. Where did you get it?",
+     "vi": "Tôi rất thích túi của bạn. Bạn mua ở đâu?",
+     "use_vi": "Khen và hỏi tiếp để mở chuyện.",
+     "register": "casual"
+    },
+    {
+     "text": "Thanks! That's very kind of you.",
+     "vi": "Cảm ơn! Bạn tốt quá.",
+     "use_vi": "Đáp lời khen.",
+     "register": "polite"
+    },
+    {
+     "text": "Me too! I love hiking as well.",
+     "vi": "Tôi cũng vậy! Tôi cũng thích đi bộ đường dài.",
+     "use_vi": "Nói chung sở thích với người kia.",
+     "register": "casual"
+    },
+    {
+     "text": "Sorry, I didn't get your name.",
+     "vi": "Xin lỗi, tôi chưa nghe tên bạn.",
+     "use_vi": "Hỏi lại tên khi quên.",
+     "register": "polite"
+    },
+    {
+     "text": "Would you like to get a coffee sometime?",
+     "vi": "Lúc nào đó bạn đi uống cà phê không?",
+     "use_vi": "Hẹn gặp lại lịch sự.",
+     "register": "polite"
+    },
+    {
+     "text": "Can I have your phone number?",
+     "vi": "Cho tôi xin số điện thoại của bạn được không?",
+     "use_vi": "Xin số liên lạc.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hi, is this seat taken?",
+     "vi": "Chào, chỗ này có người ngồi chưa?",
+     "speaker": "Jack"
+    },
+    {
+     "text": "No, please sit down. I'm Mai.",
+     "vi": "Chưa, mời bạn ngồi. Tôi là Mai.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Thanks. I'm Jack. Do you come here often?",
+     "vi": "Cảm ơn. Tôi là Jack. Bạn có hay đến đây không?",
+     "speaker": "Jack"
+    },
+    {
+     "text": "Every Saturday. I love the coffee and the quiet.",
+     "vi": "Thứ Bảy nào cũng đến. Tôi thích cà phê và sự yên tĩnh.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Same here! What do you like to do on weekends?",
+     "vi": "Tôi cũng vậy! Cuối tuần bạn thích làm gì?",
+     "speaker": "Jack"
+    },
+    {
+     "text": "I love hiking in the hills. How about you?",
+     "vi": "Tôi thích đi bộ đường dài trên đồi. Còn bạn?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Me too! I go with a small group every month.",
+     "vi": "Tôi cũng vậy! Tháng nào tôi cũng đi với một nhóm nhỏ.",
+     "speaker": "Jack"
+    },
+    {
+     "text": "Really? That sounds great. Can I join you?",
+     "vi": "Thật à? Nghe hay quá. Tôi tham gia được không?",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Of course. Can I have your phone number?",
+     "vi": "Dĩ nhiên. Cho tôi xin số điện thoại của bạn được không?",
+     "speaker": "Jack"
+    },
+    {
+     "text": "Sure. It's zero nine one, two three four, five six seven.",
+     "vi": "Được. Là không chín một, hai ba bốn, năm sáu bảy.",
+     "speaker": "Mai"
+    },
+    {
+     "text": "Thanks, Mai. I'll send you a message tonight.",
+     "vi": "Cảm ơn Mai. Tối nay tôi sẽ nhắn bạn.",
+     "speaker": "Jack"
+    },
+    {
+     "text": "Great. It was nice talking to you, Jack.",
+     "vi": "Tuyệt. Rất vui được nói chuyện với bạn, Jack.",
+     "speaker": "Mai"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to sit next to a stranger in a cafe. What do you say?",
+     "options": [
+      "Move over, please.",
+      "This is my seat.",
+      "Hi, is this seat taken?",
+      "Why are you here?"
+     ],
+     "answer": 2,
+     "evidence": "Hi, is this seat taken?",
+     "explain_vi": "Hỏi có người ngồi chưa là cách lịch sự để mở chuyện."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Someone says, \"I like your bag.\" Which reply is better?",
+     "options": [
+      "It is not yours.",
+      "Why do you look?",
+      "Whatever.",
+      "Thanks! That's very kind of you."
+     ],
+     "answer": 3,
+     "evidence": "Thanks! That's very kind of you.",
+     "explain_vi": "Cảm ơn khi được khen là cách đáp tự nhiên."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Jack says, \"I go hiking every month.\" What does he enjoy?",
+     "options": [
+      "Walking in nature.",
+      "Cooking at home.",
+      "Playing video games.",
+      "Reading the news."
+     ],
+     "answer": 0,
+     "evidence": "I go with a small group every month.",
+     "explain_vi": "'Hiking' là đi bộ đường dài."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to ask for a phone number politely. What do you say?",
+     "options": [
+      "Give me your number.",
+      "Can I have your phone number?",
+      "Number now.",
+      "Where is your phone?"
+     ],
+     "answer": 1,
+     "evidence": "Can I have your phone number?",
+     "explain_vi": "'Can I have …?' là cách xin lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You like the same hobby. How do you show it?",
+     "options": [
+      "I do not care.",
+      "That is boring.",
+      "Me too! I love hiking as well.",
+      "Goodbye."
+     ],
+     "answer": 2,
+     "evidence": "Me too!",
+     "explain_vi": "Nói 'Me too!' cho thấy hai người có điểm chung."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Mai says, \"Can I join you?\" What does she want?",
+     "options": [
+      "To buy the coffee.",
+      "To leave early.",
+      "To change seats.",
+      "To go with Jack's group."
+     ],
+     "answer": 3,
+     "evidence": "Can I join you?",
+     "explain_vi": "'Join' nghĩa là tham gia cùng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "seat",
+     "vi": "chỗ ngồi"
+    },
+    {
+     "word": "hiking",
+     "vi": "đi bộ đường dài"
+    },
+    {
+     "word": "weekend",
+     "vi": "cuối tuần"
+    },
+    {
+     "word": "group",
+     "vi": "nhóm"
+    },
+    {
+     "word": "quiet",
+     "vi": "yên tĩnh"
+    },
+    {
+     "word": "join",
+     "vi": "tham gia"
+    },
+    {
+     "word": "message",
+     "vi": "tin nhắn"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "At a party",
+   "title_vi": "Gặp ở tiệc, bắt chuyện, không nghe rõ",
+   "kind": "dialogue",
+   "speakers": [
+    "Owen",
+    "Lan"
+   ],
+   "sentences": [
+    {
+     "text": "Hi there! I'm Owen. Are you a friend of Ben's?",
+     "vi": "Chào bạn! Tôi là Owen. Bạn là bạn của Ben à?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "Hi Owen! Yes, we work together. I'm Lan.",
+     "vi": "Chào Owen! Vâng, chúng tôi làm cùng nhau. Tôi là Lan.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Sorry, the music is loud. Did you say Anh?",
+     "vi": "Xin lỗi, nhạc ồn quá. Bạn nói là Anh à?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "No, Lan. L-A-N. It's a short name.",
+     "vi": "Không, Lan. L-A-N. Một cái tên ngắn.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Lan, got it. Nice to meet you. Where do you live?",
+     "vi": "Lan, hiểu rồi. Rất vui gặp bạn. Bạn sống ở đâu?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "I live near the river, about twenty minutes from here.",
+     "vi": "Tôi sống gần sông, cách đây khoảng hai mươi phút.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Sorry, can you say that again? I couldn't hear.",
+     "vi": "Xin lỗi, bạn nói lại được không? Tôi không nghe được.",
+     "speaker": "Owen"
+    },
+    {
+     "text": "Let's go outside. It's quieter and we can talk.",
+     "vi": "Ra ngoài đi. Ngoài đó yên hơn và mình nói chuyện được.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Good idea. That's better. So, what do you do?",
+     "vi": "Ý hay. Thế này tốt hơn. Vậy bạn làm nghề gì?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "I'm a graphic designer. I make logos for small shops.",
+     "vi": "Tôi là nhà thiết kế đồ họa. Tôi làm logo cho cửa hàng nhỏ.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "That's cool! I really like your necklace, by the way.",
+     "vi": "Hay quá! Nhân tiện, tôi rất thích dây chuyền của bạn.",
+     "speaker": "Owen"
+    },
+    {
+     "text": "Thank you! My sister made it for me last year.",
+     "vi": "Cảm ơn bạn! Chị tôi làm tặng tôi năm ngoái.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "She's very talented. Do you have any hobbies?",
+     "vi": "Chị ấy rất tài năng. Bạn có sở thích nào không?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "I love painting and cooking. I cook for friends every Sunday.",
+     "vi": "Tôi thích vẽ và nấu ăn. Chủ nhật nào tôi cũng nấu cho bạn bè.",
+     "speaker": "Lan"
+    },
+    {
+     "text": "That sounds lovely. Would you like to get a coffee this week?",
+     "vi": "Nghe thật dễ thương. Tuần này bạn đi uống cà phê không?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "I'd love to. How about Thursday after work?",
+     "vi": "Tôi rất muốn. Thứ Năm sau giờ làm thì sao?",
+     "speaker": "Lan"
+    },
+    {
+     "text": "Perfect. I'll text you. Can I have your number?",
+     "vi": "Tuyệt. Tôi sẽ nhắn bạn. Cho tôi xin số của bạn nhé?",
+     "speaker": "Owen"
+    },
+    {
+     "text": "Sure, here you go. See you on Thursday, Owen!",
+     "vi": "Được, đây nhé. Hẹn thứ Năm, Owen!",
+     "speaker": "Lan"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Owen says, \"Did you say Anh?\" What is his problem?",
+     "options": [
+      "He does not like her name.",
+      "He wants to leave.",
+      "He did not hear her name clearly.",
+      "He is angry."
+     ],
+     "answer": 2,
+     "evidence": "Did you say Anh?",
+     "explain_vi": "Nhạc ồn nên anh ấy nghe nhầm tên, và hỏi lại để chắc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Music is too loud to talk. What can you suggest?",
+     "options": [
+      "Shout at me.",
+      "Turn off my ears.",
+      "Go home now.",
+      "Let's go outside. It's quieter."
+     ],
+     "answer": 3,
+     "evidence": "Let's go outside. It's quieter",
+     "explain_vi": "Đề nghị chỗ yên hơn giúp hai người nghe nhau rõ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You like someone's necklace. What do you say?",
+     "options": [
+      "I really like your necklace.",
+      "Your necklace is ugly.",
+      "Where is my necklace?",
+      "I want your necklace."
+     ],
+     "answer": 0,
+     "evidence": "I really like your necklace",
+     "explain_vi": "Khen món đồ là cách mở chuyện dễ và lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Lan says, \"I cook for friends every Sunday.\" What is her hobby?",
+     "options": [
+      "Teaching English.",
+      "Cooking for her friends.",
+      "Playing football.",
+      "Making logos."
+     ],
+     "answer": 1,
+     "evidence": "I cook for friends every Sunday.",
+     "explain_vi": "Chi tiết này nêu sở thích của Lan."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to meet again for coffee. What do you say?",
+     "options": [
+      "You must pay me.",
+      "Never come again.",
+      "Would you like to get a coffee this week?",
+      "Where is the party?"
+     ],
+     "answer": 2,
+     "evidence": "Would you like to get a coffee this week?",
+     "explain_vi": "Rủ đi cà phê là cách hẹn gặp lại nhẹ nhàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Someone invites you for coffee and you want to go. What do you say?",
+     "options": [
+      "Maybe. Not sure.",
+      "No.",
+      "What for?",
+      "I'd love to. How about Thursday?"
+     ],
+     "answer": 3,
+     "evidence": "I'd love to. How about Thursday after work?",
+     "explain_vi": "Nhận lời kèm gợi ý ngày làm cuộc hẹn rõ ràng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "music",
+     "vi": "nhạc"
+    },
+    {
+     "word": "designer",
+     "vi": "nhà thiết kế"
+    },
+    {
+     "word": "necklace",
+     "vi": "dây chuyền"
+    },
+    {
+     "word": "talented",
+     "vi": "tài năng"
+    },
+    {
+     "word": "hobbies",
+     "vi": "sở thích"
+    },
+    {
+     "word": "painting",
+     "vi": "vẽ"
+    },
+    {
+     "word": "outside",
+     "vi": "ngoài trời"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "A new neighbor at a gym",
+   "title_vi": "Nhập vai: làm quen ở phòng tập",
+   "kind": "roleplay",
+   "speakers": [
+    "Chris",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hi! I haven't seen you here before. Are you new to the gym?",
+     "vi": "Chào! Tôi chưa thấy bạn ở đây. Bạn mới đến phòng tập à?",
+     "speaker": "Chris"
+    },
+    {
+     "text": "Yes, this is my first week. I'm Minh.",
+     "vi": "Vâng, đây là tuần đầu của tôi. Tôi là Minh.",
+     "speaker": "You"
+    },
+    {
+     "text": "Nice to meet you, Minh. I'm Chris. Where do you live?",
+     "vi": "Rất vui gặp bạn, Minh. Tôi là Chris. Bạn sống ở đâu?",
+     "speaker": "Chris"
+    },
+    {
+     "text": "I live near the post office, on Hoa Binh Street.",
+     "vi": "Tôi sống gần bưu điện, ở đường Hòa Bình.",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, which street? The music is really loud.",
+     "vi": "Xin lỗi, đường nào? Nhạc ồn quá.",
+     "speaker": "Chris"
+    },
+    {
+     "text": "Hoa Binh Street. It's near the big park.",
+     "vi": "Đường Hòa Bình. Gần công viên lớn.",
+     "speaker": "You"
+    },
+    {
+     "text": "Oh, I know it! I live nearby. What do you do?",
+     "vi": "Ồ, tôi biết! Tôi sống gần đó. Bạn làm nghề gì?",
+     "speaker": "Chris"
+    },
+    {
+     "text": "I work in an office downtown. I'm an accountant.",
+     "vi": "Tôi làm văn phòng ở trung tâm. Tôi là kế toán.",
+     "speaker": "You"
+    },
+    {
+     "text": "Nice. I'm a teacher. What do you do on weekends?",
+     "vi": "Hay đó. Tôi là giáo viên. Cuối tuần bạn làm gì?",
+     "speaker": "Chris"
+    },
+    {
+     "text": "I like swimming and cooking. How about you?",
+     "vi": "Tôi thích bơi và nấu ăn. Còn bạn?",
+     "speaker": "You"
+    },
+    {
+     "text": "I play basketball with friends on Saturdays.",
+     "vi": "Tôi chơi bóng rổ với bạn bè vào các sáng thứ Bảy.",
+     "speaker": "Chris"
+    },
+    {
+     "text": "That sounds fun! Could I join you sometime?",
+     "vi": "Nghe vui đấy! Lúc nào tôi tham gia được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Sure! We play at seven in the morning. Is that too early?",
+     "vi": "Được! Chúng tôi chơi lúc bảy giờ sáng. Có quá sớm không?",
+     "speaker": "Chris"
+    },
+    {
+     "text": "Not at all. I get up early anyway.",
+     "vi": "Không hề. Dù sao tôi cũng dậy sớm.",
+     "speaker": "You"
+    },
+    {
+     "text": "Great. Let me give you my phone number, so we can talk.",
+     "vi": "Tuyệt. Để tôi cho bạn số điện thoại, mình nói chuyện nhé.",
+     "speaker": "Chris"
+    },
+    {
+     "text": "Thanks, Chris. I'll send you a message today.",
+     "vi": "Cảm ơn Chris. Hôm nay tôi sẽ nhắn bạn.",
+     "speaker": "You"
+    },
+    {
+     "text": "Perfect. Nice talking to you, Minh!",
+     "vi": "Tuyệt. Rất vui nói chuyện với bạn, Minh!",
+     "speaker": "Chris"
+    },
+    {
+     "text": "You too. See you on Saturday!",
+     "vi": "Bạn cũng vậy. Hẹn thứ Bảy!",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Chris",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say it is your first week and tell your name.",
+      "hint_vi": "Nói đây là tuần đầu và nói tên. Gợi ý: Yes, this is my first week. I'm …"
+     },
+     {
+      "line": 3,
+      "hint": "Say where you live.",
+      "hint_vi": "Nói bạn sống ở đâu. Gợi ý: I live near …"
+     },
+     {
+      "line": 5,
+      "hint": "Repeat the street name.",
+      "hint_vi": "Nhắc lại tên đường. Gợi ý: It's … Street."
+     },
+     {
+      "line": 7,
+      "hint": "Say your job.",
+      "hint_vi": "Nói nghề. Gợi ý: I work in … / I'm a …"
+     },
+     {
+      "line": 9,
+      "hint": "Say a hobby and ask back.",
+      "hint_vi": "Nói sở thích và hỏi lại. Gợi ý: I like … How about you?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask to join him.",
+      "hint_vi": "Xin tham gia cùng. Gợi ý: Could I join you sometime?"
+     },
+     {
+      "line": 13,
+      "hint": "Say the time is not a problem.",
+      "hint_vi": "Nói giờ đó không sao. Gợi ý: Not at all."
+     },
+     {
+      "line": 15,
+      "hint": "Thank him and say you will message.",
+      "hint_vi": "Cảm ơn và nói sẽ nhắn. Gợi ý: Thanks! I'll send you a message."
+     },
+     {
+      "line": 17,
+      "hint": "Say goodbye and the day to meet.",
+      "hint_vi": "Chào và hẹn ngày. Gợi ý: See you on …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A stranger says, \"Are you new?\" It is your first week. What do you say?",
+     "options": [
+      "No, I am old.",
+      "Who asks?",
+      "Yes, this is my first week. I'm Minh.",
+      "I do not know."
+     ],
+     "answer": 2,
+     "evidence": "Yes, this is my first week.",
+     "explain_vi": "Trả lời và nói luôn tên giúp cuộc nói chuyện đi tiếp."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Chris says, \"Which street?\" What does he need?",
+     "options": [
+      "Your phone number.",
+      "Your job.",
+      "A new gym.",
+      "The street name again."
+     ],
+     "answer": 3,
+     "evidence": "Sorry, which street?",
+     "explain_vi": "Nhạc ồn nên anh ấy hỏi lại tên đường."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to join the basketball group. Which is better?",
+     "options": [
+      "Could I join you sometime?",
+      "Take me now.",
+      "You must let me.",
+      "I join. Done."
+     ],
+     "answer": 0,
+     "evidence": "Could I join you sometime?",
+     "explain_vi": "'Could I …?' xin phép lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Chris asks, \"Is that too early?\" What does he ask?",
+     "options": [
+      "If you are tired.",
+      "If seven a.m. is a problem for you.",
+      "If you are rich.",
+      "If you like tea."
+     ],
+     "answer": 1,
+     "evidence": "Is that too early?",
+     "explain_vi": "Anh ấy hỏi 7 giờ sáng có quá sớm với bạn không."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You do not mind getting up early. What do you say?",
+     "options": [
+      "Yes, it is a bird.",
+      "I sleep forever.",
+      "Not at all. I get up early anyway.",
+      "Give me money."
+     ],
+     "answer": 2,
+     "evidence": "Not at all. I get up early anyway.",
+     "explain_vi": "'Not at all' nghĩa là không hề, không vấn đề."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The talk ends. Which goodbye is better?",
+     "options": [
+      "Okay, bye.",
+      "I'm done.",
+      "Leave me alone.",
+      "Nice talking to you, Chris. See you on Saturday!"
+     ],
+     "answer": 3,
+     "evidence": "See you on Saturday!",
+     "explain_vi": "Khen cuộc nói chuyện và hẹn lại là kết thúc đẹp."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "gym",
+     "vi": "phòng tập"
+    },
+    {
+     "word": "accountant",
+     "vi": "kế toán"
+    },
+    {
+     "word": "teacher",
+     "vi": "giáo viên"
+    },
+    {
+     "word": "swimming",
+     "vi": "bơi lội"
+    },
+    {
+     "word": "basketball",
+     "vi": "bóng rổ"
+    },
+    {
+     "word": "early",
+     "vi": "sớm"
+    },
+    {
+     "word": "number",
+     "vi": "số điện thoại"
+    }
+   ],
+   "speak": {
+    "q": "Imagine you meet someone new at a cafe. Say your name, where you live, one hobby, and ask them a question.",
+    "q_vi": "Hãy tưởng tượng bạn gặp người mới ở quán cà phê. Nói tên, nơi ở, một sở thích và hỏi lại một câu.",
+    "sample": "Hi, I'm Minh. I live near the park. I like swimming and cooking. What do you like to do on weekends?",
+    "sample_vi": "Chào, tôi là Minh. Tôi sống gần công viên. Tôi thích bơi và nấu ăn. Cuối tuần bạn thích làm gì?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hi, is this seat taken?",
+   "vi": "Chào, chỗ này có người ngồi chưa?"
+  },
+  {
+   "text": "Do you come here often?",
+   "vi": "Bạn có hay đến đây không?"
+  },
+  {
+   "text": "Where do you live around here?",
+   "vi": "Bạn sống ở đâu quanh đây?"
+  },
+  {
+   "text": "What do you like to do on weekends?",
+   "vi": "Cuối tuần bạn thích làm gì?"
+  },
+  {
+   "text": "I really like your bag. Where did you get it?",
+   "vi": "Tôi rất thích túi của bạn. Bạn mua ở đâu?"
+  },
+  {
+   "text": "Thanks! That's very kind of you.",
+   "vi": "Cảm ơn! Bạn tốt quá."
+  },
+  {
+   "text": "Me too! I love hiking as well.",
+   "vi": "Tôi cũng vậy! Tôi cũng thích đi bộ đường dài."
+  },
+  {
+   "text": "Sorry, I didn't get your name.",
+   "vi": "Xin lỗi, tôi chưa nghe tên bạn."
+  },
+  {
+   "text": "Would you like to get a coffee sometime?",
+   "vi": "Lúc nào đó bạn đi uống cà phê không?"
+  },
+  {
+   "text": "Can I have your phone number?",
+   "vi": "Cho tôi xin số điện thoại của bạn được không?"
+  },
+  {
+   "text": "Hi, is this seat taken?",
+   "vi": "Chào, chỗ này có người ngồi chưa?"
+  },
+  {
+   "text": "No, please sit down. I'm Mai.",
+   "vi": "Chưa, mời bạn ngồi. Tôi là Mai."
+  },
+  {
+   "text": "Thanks. I'm Jack. Do you come here often?",
+   "vi": "Cảm ơn. Tôi là Jack. Bạn có hay đến đây không?"
+  },
+  {
+   "text": "Every Saturday. I love the coffee and the quiet.",
+   "vi": "Thứ Bảy nào cũng đến. Tôi thích cà phê và sự yên tĩnh."
+  },
+  {
+   "text": "Same here! What do you like to do on weekends?",
+   "vi": "Tôi cũng vậy! Cuối tuần bạn thích làm gì?"
+  },
+  {
+   "text": "I love hiking in the hills. How about you?",
+   "vi": "Tôi thích đi bộ đường dài trên đồi. Còn bạn?"
+  },
+  {
+   "text": "Me too! I go with a small group every month.",
+   "vi": "Tôi cũng vậy! Tháng nào tôi cũng đi với một nhóm nhỏ."
+  },
+  {
+   "text": "Really? That sounds great. Can I join you?",
+   "vi": "Thật à? Nghe hay quá. Tôi tham gia được không?"
+  },
+  {
+   "text": "Of course. Can I have your phone number?",
+   "vi": "Dĩ nhiên. Cho tôi xin số điện thoại của bạn được không?"
+  },
+  {
+   "text": "Sure. It's zero nine one, two three four, five six seven.",
+   "vi": "Được. Là không chín một, hai ba bốn, năm sáu bảy."
+  },
+  {
+   "text": "Thanks, Mai. I'll send you a message tonight.",
+   "vi": "Cảm ơn Mai. Tối nay tôi sẽ nhắn bạn."
+  },
+  {
+   "text": "Great. It was nice talking to you, Jack.",
+   "vi": "Tuyệt. Rất vui được nói chuyện với bạn, Jack."
+  },
+  {
+   "text": "Hi there! I'm Owen. Are you a friend of Ben's?",
+   "vi": "Chào bạn! Tôi là Owen. Bạn là bạn của Ben à?"
+  },
+  {
+   "text": "Hi Owen! Yes, we work together. I'm Lan.",
+   "vi": "Chào Owen! Vâng, chúng tôi làm cùng nhau. Tôi là Lan."
+  },
+  {
+   "text": "Sorry, the music is loud. Did you say Anh?",
+   "vi": "Xin lỗi, nhạc ồn quá. Bạn nói là Anh à?"
+  },
+  {
+   "text": "No, Lan. L-A-N. It's a short name.",
+   "vi": "Không, Lan. L-A-N. Một cái tên ngắn."
+  },
+  {
+   "text": "Lan, got it. Nice to meet you. Where do you live?",
+   "vi": "Lan, hiểu rồi. Rất vui gặp bạn. Bạn sống ở đâu?"
+  },
+  {
+   "text": "I live near the river, about twenty minutes from here.",
+   "vi": "Tôi sống gần sông, cách đây khoảng hai mươi phút."
+  },
+  {
+   "text": "Sorry, can you say that again? I couldn't hear.",
+   "vi": "Xin lỗi, bạn nói lại được không? Tôi không nghe được."
+  },
+  {
+   "text": "Let's go outside. It's quieter and we can talk.",
+   "vi": "Ra ngoài đi. Ngoài đó yên hơn và mình nói chuyện được."
+  },
+  {
+   "text": "Good idea. That's better. So, what do you do?",
+   "vi": "Ý hay. Thế này tốt hơn. Vậy bạn làm nghề gì?"
+  },
+  {
+   "text": "I'm a graphic designer. I make logos for small shops.",
+   "vi": "Tôi là nhà thiết kế đồ họa. Tôi làm logo cho cửa hàng nhỏ."
+  },
+  {
+   "text": "That's cool! I really like your necklace, by the way.",
+   "vi": "Hay quá! Nhân tiện, tôi rất thích dây chuyền của bạn."
+  },
+  {
+   "text": "Thank you! My sister made it for me last year.",
+   "vi": "Cảm ơn bạn! Chị tôi làm tặng tôi năm ngoái."
+  },
+  {
+   "text": "She's very talented. Do you have any hobbies?",
+   "vi": "Chị ấy rất tài năng. Bạn có sở thích nào không?"
+  },
+  {
+   "text": "I love painting and cooking. I cook for friends every Sunday.",
+   "vi": "Tôi thích vẽ và nấu ăn. Chủ nhật nào tôi cũng nấu cho bạn bè."
+  },
+  {
+   "text": "That sounds lovely. Would you like to get a coffee this week?",
+   "vi": "Nghe thật dễ thương. Tuần này bạn đi uống cà phê không?"
+  },
+  {
+   "text": "I'd love to. How about Thursday after work?",
+   "vi": "Tôi rất muốn. Thứ Năm sau giờ làm thì sao?"
+  },
+  {
+   "text": "Perfect. I'll text you. Can I have your number?",
+   "vi": "Tuyệt. Tôi sẽ nhắn bạn. Cho tôi xin số của bạn nhé?"
+  },
+  {
+   "text": "Sure, here you go. See you on Thursday, Owen!",
+   "vi": "Được, đây nhé. Hẹn thứ Năm, Owen!"
+  },
+  {
+   "text": "Hi! I haven't seen you here before. Are you new to the gym?",
+   "vi": "Chào! Tôi chưa thấy bạn ở đây. Bạn mới đến phòng tập à?"
+  },
+  {
+   "text": "Yes, this is my first week. I'm Minh.",
+   "vi": "Vâng, đây là tuần đầu của tôi. Tôi là Minh."
+  },
+  {
+   "text": "Nice to meet you, Minh. I'm Chris. Where do you live?",
+   "vi": "Rất vui gặp bạn, Minh. Tôi là Chris. Bạn sống ở đâu?"
+  },
+  {
+   "text": "I live near the post office, on Hoa Binh Street.",
+   "vi": "Tôi sống gần bưu điện, ở đường Hòa Bình."
+  },
+  {
+   "text": "Sorry, which street? The music is really loud.",
+   "vi": "Xin lỗi, đường nào? Nhạc ồn quá."
+  },
+  {
+   "text": "Hoa Binh Street. It's near the big park.",
+   "vi": "Đường Hòa Bình. Gần công viên lớn."
+  },
+  {
+   "text": "Oh, I know it! I live nearby. What do you do?",
+   "vi": "Ồ, tôi biết! Tôi sống gần đó. Bạn làm nghề gì?"
+  },
+  {
+   "text": "I work in an office downtown. I'm an accountant.",
+   "vi": "Tôi làm văn phòng ở trung tâm. Tôi là kế toán."
+  },
+  {
+   "text": "Nice. I'm a teacher. What do you do on weekends?",
+   "vi": "Hay đó. Tôi là giáo viên. Cuối tuần bạn làm gì?"
+  },
+  {
+   "text": "I like swimming and cooking. How about you?",
+   "vi": "Tôi thích bơi và nấu ăn. Còn bạn?"
+  },
+  {
+   "text": "I play basketball with friends on Saturdays.",
+   "vi": "Tôi chơi bóng rổ với bạn bè vào các sáng thứ Bảy."
+  },
+  {
+   "text": "That sounds fun! Could I join you sometime?",
+   "vi": "Nghe vui đấy! Lúc nào tôi tham gia được không?"
+  },
+  {
+   "text": "Sure! We play at seven in the morning. Is that too early?",
+   "vi": "Được! Chúng tôi chơi lúc bảy giờ sáng. Có quá sớm không?"
+  },
+  {
+   "text": "Not at all. I get up early anyway.",
+   "vi": "Không hề. Dù sao tôi cũng dậy sớm."
+  },
+  {
+   "text": "Great. Let me give you my phone number, so we can talk.",
+   "vi": "Tuyệt. Để tôi cho bạn số điện thoại, mình nói chuyện nhé."
+  },
+  {
+   "text": "Thanks, Chris. I'll send you a message today.",
+   "vi": "Cảm ơn Chris. Hôm nay tôi sẽ nhắn bạn."
+  },
+  {
+   "text": "Perfect. Nice talking to you, Minh!",
+   "vi": "Tuyệt. Rất vui nói chuyện với bạn, Minh!"
+  },
+  {
+   "text": "You too. See you on Saturday!",
+   "vi": "Bạn cũng vậy. Hẹn thứ Bảy!"
+  }
+ ]
+}

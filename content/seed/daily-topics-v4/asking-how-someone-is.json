@@ -1,0 +1,1090 @@
+{
+  "title": "Asking how someone is",
+  "title_vi": "Hỏi thăm sức khoẻ",
+  "group": "Chào hỏi & làm quen",
+  "cefr": "A2",
+  "topic": "health",
+  "goals": [
+    "Hỏi \"How are you?\" và đáp tự nhiên, không chỉ \"I'm fine\"",
+    "Hỏi thăm người đang ốm và người thân của họ",
+    "Nói mình mệt hoặc đau nhẹ, và đáp lại lời chúc",
+    "Nói \"Can you say that again?\" khi nghe không rõ"
+  ],
+  "lessons": [
+    {
+      "title": "How are you, really?",
+      "title_vi": "Hỏi thăm và đáp",
+      "kind": "phrases",
+      "speakers": [
+        "Tom",
+        "Mai"
+      ],
+      "phrases": [
+        {
+          "text": "How are you?",
+          "vi": "Bạn khoẻ không?",
+          "use_vi": "Hỏi khi gặp bạn bè, đồng nghiệp.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm good, thanks. And you?",
+          "vi": "Tôi khoẻ, cảm ơn. Còn bạn?",
+          "use_vi": "Đáp mặc định, nhớ hỏi lại người kia.",
+          "register": "neutral"
+        },
+        {
+          "text": "Not bad, thanks.",
+          "vi": "Cũng ổn, cảm ơn.",
+          "use_vi": "Đáp khi không quá tốt, không quá tệ.",
+          "register": "casual"
+        },
+        {
+          "text": "How have you been?",
+          "vi": "Dạo này bạn thế nào?",
+          "use_vi": "Hỏi khi lâu rồi mới gặp lại.",
+          "register": "neutral"
+        },
+        {
+          "text": "I'm a bit tired today.",
+          "vi": "Hôm nay tôi hơi mệt.",
+          "use_vi": "Nói thật về mình nhưng nhẹ nhàng.",
+          "register": "casual"
+        },
+        {
+          "text": "Are you OK? You look pale.",
+          "vi": "Bạn ổn không? Trông bạn xanh xao.",
+          "use_vi": "Hỏi bạn thân khi thấy họ không khoẻ.",
+          "register": "casual"
+        },
+        {
+          "text": "How is your mother doing?",
+          "vi": "Mẹ bạn dạo này thế nào?",
+          "use_vi": "Hỏi thăm người thân đang ốm.",
+          "register": "polite"
+        },
+        {
+          "text": "I hope you feel better soon.",
+          "vi": "Mong bạn mau khoẻ.",
+          "use_vi": "Chúc người đang ốm.",
+          "register": "polite"
+        },
+        {
+          "text": "Thanks for asking.",
+          "vi": "Cảm ơn bạn đã hỏi thăm.",
+          "use_vi": "Đáp khi ai đó quan tâm đến bạn.",
+          "register": "polite"
+        },
+        {
+          "text": "Take care of yourself.",
+          "vi": "Nhớ giữ gìn sức khoẻ nhé.",
+          "use_vi": "Nói lúc chia tay.",
+          "register": "neutral"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hi Mai! How are you this morning?",
+          "vi": "Chào Mai! Sáng nay bạn khoẻ không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I'm good, thanks. And you?",
+          "vi": "Tôi khoẻ, cảm ơn. Còn bạn?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Not bad, thanks. I'm a bit tired today.",
+          "vi": "Cũng ổn, cảm ơn. Hôm nay tôi hơi mệt.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Oh, why? Did you go to bed late last night?",
+          "vi": "Ồ, sao vậy? Tối qua bạn đi ngủ muộn à?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Yes, I watched a football match until midnight.",
+          "vi": "Ừ, tôi xem một trận bóng đá đến nửa đêm.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Take care of yourself. Do you want some tea?",
+          "vi": "Nhớ giữ sức khoẻ nhé. Bạn uống trà không?",
+          "speaker": "Mai"
+        },
+        {
+          "text": "That would be great. Thanks for asking.",
+          "vi": "Hay quá. Cảm ơn bạn đã hỏi.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "How have you been? We did not talk last week.",
+          "vi": "Dạo này bạn thế nào? Tuần trước mình không nói chuyện.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Busy, but fine. How is your mother doing?",
+          "vi": "Bận nhưng ổn. Mẹ bạn dạo này thế nào?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "She had a bad cold, but she feels better now.",
+          "vi": "Mẹ tôi bị cảm nặng, nhưng giờ đỡ rồi.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "I'm glad to hear that. Please say hello to her for me.",
+          "vi": "Tôi mừng khi nghe vậy. Nhờ bạn gửi lời hỏi thăm bác nhé.",
+          "speaker": "Tom"
+        },
+        {
+          "text": "I will. Let's have lunch together at noon.",
+          "vi": "Tôi sẽ nói. Trưa nay mình ăn cơm cùng nhau nhé.",
+          "speaker": "Mai"
+        },
+        {
+          "text": "Sounds good. By the way, you look well. Did you rest on the weekend?",
+          "vi": "Nghe hay đấy. Nhân tiện, trông bạn khoẻ. Cuối tuần bạn có nghỉ ngơi không?",
+          "speaker": "Tom"
+        },
+        {
+          "text": "Yes, I stayed home and slept a lot. I feel great today.",
+          "vi": "Có, tôi ở nhà và ngủ nhiều. Hôm nay tôi thấy rất khoẻ.",
+          "speaker": "Mai"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You meet your English teacher in the morning. She asks, \"How are you?\" What is the most natural answer?",
+          "options": [
+            "I'm good, thanks. And you?",
+            "I am twenty-five years old.",
+            "Yes, I am.",
+            "I am from Vietnam."
+          ],
+          "answer": 0,
+          "evidence": "I'm good, thanks. And you?",
+          "explain_vi": "Câu hỏi thăm là lời chào, không phải câu hỏi về tuổi hay quê. Đáp ngắn rồi hỏi lại \"And you?\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend looks pale and quiet. What do you say?",
+          "options": [
+            "Are you OK? You look pale.",
+            "You look terrible. Go home.",
+            "Why are you so ugly today?",
+            "What is your name?"
+          ],
+          "answer": 0,
+          "evidence": "Are you OK? You look pale.",
+          "explain_vi": "Hỏi nhẹ nhàng, thể hiện quan tâm. Hai câu kia nghe thô hoặc xúc phạm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "A colleague answers, \"Not bad, thanks.\" How does she feel?",
+          "options": [
+            "Fine, but not great",
+            "Very sick",
+            "Very angry",
+            "She did not hear you"
+          ],
+          "answer": 0,
+          "evidence": "Not bad, thanks.",
+          "explain_vi": "\"Not bad\" = cũng ổn, không tệ. Người nói không có vấn đề lớn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Your neighbour's father was in hospital. You meet her. What do you ask?",
+          "options": [
+            "How is your father doing?",
+            "Where is your father?",
+            "What is your father's job?",
+            "Is your father old?"
+          ],
+          "answer": 0,
+          "evidence": "How is your mother doing?",
+          "explain_vi": "\"How is … doing?\" là cách hỏi thăm người ốm lịch sự. Các câu khác hỏi chuyện không liên quan."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "A friend says, \"I'm a bit tired today.\" You want to be kind. What do you say?",
+          "options": [
+            "Take care of yourself.",
+            "That is not my problem.",
+            "Me too, goodbye.",
+            "I do not know."
+          ],
+          "answer": 0,
+          "evidence": "Take care of yourself.",
+          "explain_vi": "\"Take care of yourself\" là lời quan tâm quen thuộc khi ai đó mệt."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You have not seen an old friend for a year. Which question fits best?",
+          "options": [
+            "How have you been?",
+            "How do you do?",
+            "How old are you?",
+            "How much is it?"
+          ],
+          "answer": 0,
+          "evidence": "How have you been?",
+          "explain_vi": "\"How have you been?\" dùng khi lâu rồi mới gặp, hỏi về cả khoảng thời gian qua."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "tired",
+          "vi": "mệt"
+        },
+        {
+          "word": "pale",
+          "vi": "xanh xao"
+        },
+        {
+          "word": "cold",
+          "vi": "cảm lạnh"
+        },
+        {
+          "word": "feel better",
+          "vi": "đỡ hơn"
+        },
+        {
+          "word": "take care",
+          "vi": "giữ gìn"
+        },
+        {
+          "word": "busy",
+          "vi": "bận"
+        },
+        {
+          "word": "glad",
+          "vi": "mừng"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "A phone call to a sick friend",
+      "title_vi": "Gọi hỏi thăm bạn ốm",
+      "kind": "dialogue",
+      "speakers": [
+        "Ben",
+        "Linh"
+      ],
+      "sentences": [
+        {
+          "text": "Hello? Linh, is that you?",
+          "vi": "A lô? Linh đó hả?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Hi Ben. Sorry, my voice is weak today.",
+          "vi": "Chào Ben. Xin lỗi, hôm nay giọng tôi yếu.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Sorry, I did not catch that. Can you say it again?",
+          "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói lại được không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "I said I'm not feeling well. I have a fever.",
+          "vi": "Tôi nói là tôi không khoẻ. Tôi bị sốt.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Oh no! Since when? Did you sleep well?",
+          "vi": "Ôi không! Từ bao giờ vậy? Bạn ngủ có ngon không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Since yesterday evening. I could not sleep at all.",
+          "vi": "Từ chiều qua. Tôi không ngủ được chút nào.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Have you seen a doctor? You should not wait too long.",
+          "vi": "Bạn đã đi khám chưa? Đừng chờ lâu quá.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Not yet. I think it is just a cold.",
+          "vi": "Chưa. Tôi nghĩ chỉ là cảm thôi.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Please take a rest. Do you need anything from the shop?",
+          "vi": "Bạn nghỉ ngơi đi. Bạn cần mua gì ở cửa hàng không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Maybe some medicine, but I can't go out today.",
+          "vi": "Có thể là thuốc, nhưng hôm nay tôi không ra ngoài được.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Don't worry. I'll bring it to your house after work.",
+          "vi": "Đừng lo. Tan làm tôi mang đến nhà bạn.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Really? That's very kind of you.",
+          "vi": "Thật à? Bạn tốt quá.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "No problem. What medicine do you usually take?",
+          "vi": "Không sao. Bạn hay uống thuốc gì?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Paracetamol, please. And some oranges, if you can.",
+          "vi": "Paracetamol nhé. Và vài quả cam nếu được.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Sure. Drink a lot of water and get some rest.",
+          "vi": "Được. Uống nhiều nước và nghỉ ngơi nhé.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Thanks, Ben. I owe you one.",
+          "vi": "Cảm ơn Ben. Tôi nợ bạn một lần.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Call me if the fever gets worse. I can take you to the clinic.",
+          "vi": "Gọi tôi nếu sốt nặng hơn. Tôi có thể đưa bạn đến phòng khám.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "I will. Thank you for being such a good friend.",
+          "vi": "Tôi sẽ gọi. Cảm ơn bạn vì là người bạn tốt như vậy.",
+          "speaker": "Linh"
+        },
+        {
+          "text": "Not at all. I hope you feel better soon.",
+          "vi": "Không có gì. Mong bạn mau khoẻ.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Thanks for calling. Talk to you tomorrow.",
+          "vi": "Cảm ơn bạn đã gọi. Mai nói chuyện nhé.",
+          "speaker": "Linh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "On the phone you did not hear your friend clearly. What do you say?",
+          "options": [
+            "Sorry, I did not catch that. Can you say it again?",
+            "Stop talking.",
+            "Yes, yes, I understand.",
+            "What is your name?"
+          ],
+          "answer": 0,
+          "evidence": "Sorry, I did not catch that. Can you say it again?",
+          "explain_vi": "Nghe không rõ thì xin lỗi rồi nhờ nói lại. Không nên giả vờ hiểu."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Your friend says she has a fever and cannot go out. You want to help. What do you say?",
+          "options": [
+            "Do you need anything from the shop?",
+            "Why do you stay at home?",
+            "Fever is not serious.",
+            "Call me next month."
+          ],
+          "answer": 0,
+          "evidence": "Do you need anything from the shop?",
+          "explain_vi": "Đề nghị giúp cụ thể (mua đồ) hữu ích hơn là chỉ nói \"Cố lên\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Linh says, \"I owe you one.\" What does she mean?",
+          "options": [
+            "She wants to thank Ben and help him later",
+            "She wants to borrow money",
+            "She wants Ben to leave",
+            "She is angry with Ben"
+          ],
+          "answer": 0,
+          "evidence": "I owe you one.",
+          "explain_vi": "\"I owe you one\" = tôi nợ bạn một ơn, sau này tôi sẽ giúp lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Ben says, \"I'll bring it after work.\" Linh replies in a polite and warm way. What does she say?",
+          "options": [
+            "Really? That's very kind of you.",
+            "Fine. Do it fast.",
+            "I do not need you.",
+            "Okay, bye."
+          ],
+          "answer": 0,
+          "evidence": "That's very kind of you.",
+          "explain_vi": "\"That's very kind of you\" là cách cảm ơn lịch sự khi ai đó giúp mình."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask a sick friend how long she has been ill. What do you say?",
+          "options": [
+            "Since when? or How long have you been sick?",
+            "Why are you ugly?",
+            "Where is the doctor?",
+            "How old are you?"
+          ],
+          "answer": 0,
+          "evidence": "Since when?",
+          "explain_vi": "\"Since when?\" là câu ngắn tự nhiên để hỏi một triệu chứng bắt đầu từ bao giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "At the end of the call you wish your friend well. Which sentence is best?",
+          "options": [
+            "I hope you feel better soon.",
+            "I hope you stay sick.",
+            "I do not care.",
+            "Please be late."
+          ],
+          "answer": 0,
+          "evidence": "I hope you feel better soon.",
+          "explain_vi": "Đây là lời chúc quen thuộc cho người ốm."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "fever",
+          "vi": "sốt"
+        },
+        {
+          "word": "rest",
+          "vi": "nghỉ ngơi"
+        },
+        {
+          "word": "medicine",
+          "vi": "thuốc"
+        },
+        {
+          "word": "kind",
+          "vi": "tốt bụng"
+        },
+        {
+          "word": "worry",
+          "vi": "lo lắng"
+        },
+        {
+          "word": "orange",
+          "vi": "quả cam"
+        },
+        {
+          "word": "catch",
+          "vi": "nghe được"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "Visiting Mrs Hoa",
+      "title_vi": "Nhập vai: thăm bác hàng xóm ốm",
+      "kind": "roleplay",
+      "speakers": [
+        "Mrs Hoa",
+        "You"
+      ],
+      "sentences": [
+        {
+          "text": "Oh, hello! Please come in and sit down.",
+          "vi": "Ồ, chào cháu! Mời cháu vào nhà ngồi.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "Hello, Mrs Hoa. How are you today?",
+          "vi": "Cháu chào bác Hoa. Hôm nay bác thế nào ạ?",
+          "speaker": "You"
+        },
+        {
+          "text": "Not so good. I have had a cough for three days.",
+          "vi": "Không tốt lắm. Bác bị ho ba ngày rồi.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "I'm sorry to hear that. Have you seen a doctor?",
+          "vi": "Cháu tiếc khi nghe vậy. Bác đã đi khám chưa?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, yesterday. He said I need to rest and drink warm water.",
+          "vi": "Rồi, hôm qua. Bác sĩ bảo bác cần nghỉ và uống nước ấm.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "I hope you feel better soon. Do you need anything from the shop?",
+          "vi": "Cháu mong bác mau khoẻ. Bác cần mua gì ở cửa hàng không ạ?",
+          "speaker": "You"
+        },
+        {
+          "text": "Could you buy some honey for me? I can't go out.",
+          "vi": "Cháu mua giúp bác ít mật ong được không? Bác không ra ngoài được.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "Of course. I'll go now. Is there anything else?",
+          "vi": "Dạ được. Cháu đi ngay. Còn gì nữa không ạ?",
+          "speaker": "You"
+        },
+        {
+          "text": "No, thank you. By the way, how is your family?",
+          "vi": "Không, cảm ơn cháu. À, gia đình cháu thế nào?",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "They are all fine, thanks for asking.",
+          "vi": "Mọi người đều khoẻ, cảm ơn bác đã hỏi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Please say hello to your mother for me.",
+          "vi": "Cháu gửi lời hỏi thăm mẹ cháu giúp bác nhé.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "I will. Take care of yourself, Mrs Hoa.",
+          "vi": "Cháu sẽ nói. Bác nhớ giữ gìn sức khoẻ nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you for coming. It means a lot to me.",
+          "vi": "Cảm ơn cháu đã đến. Điều đó rất có ý nghĩa với bác.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "You're welcome. I'll come back tomorrow with the honey.",
+          "vi": "Dạ không có gì. Mai cháu mang mật ong qua nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "That is very kind. Before you go, take some fruit from the table.",
+          "vi": "Cháu tốt quá. Trước khi về, cháu lấy ít trái cây trên bàn nhé.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "Thank you, but I'm fine. Do you need me to call anyone?",
+          "vi": "Cảm ơn bác, cháu không sao. Bác có cần cháu gọi ai không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No, my daughter is coming this evening. She will cook for me.",
+          "vi": "Không, tối nay con gái bác sẽ đến. Nó sẽ nấu cho bác.",
+          "speaker": "Mrs Hoa"
+        },
+        {
+          "text": "That's good. Then I won't worry. Goodbye!",
+          "vi": "Vậy thì tốt. Cháu không lo nữa. Tạm biệt bác!",
+          "speaker": "You"
+        },
+        {
+          "text": "Goodbye, dear. See you tomorrow!",
+          "vi": "Tạm biệt cháu. Mai gặp lại!",
+          "speaker": "Mrs Hoa"
+        }
+      ],
+      "roleplay": {
+        "partner": "Mrs Hoa",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Ask how she is today.",
+            "hint_vi": "Hỏi bác hôm nay thế nào. Gợi ý: How are you today?"
+          },
+          {
+            "line": 3,
+            "hint": "Say sorry and ask about the doctor.",
+            "hint_vi": "Nói tiếc và hỏi bác đã đi khám chưa. Gợi ý: Have you seen a doctor?"
+          },
+          {
+            "line": 5,
+            "hint": "Wish her well and offer help.",
+            "hint_vi": "Chúc bác mau khoẻ, hỏi bác cần mua gì. Gợi ý: Do you need anything?"
+          },
+          {
+            "line": 7,
+            "hint": "Agree and ask if she needs more.",
+            "hint_vi": "Nhận lời và hỏi còn gì nữa. Gợi ý: Is there anything else?"
+          },
+          {
+            "line": 9,
+            "hint": "Say your family is fine and thank her.",
+            "hint_vi": "Nói cả nhà khoẻ và cảm ơn. Gợi ý: Thanks for asking."
+          },
+          {
+            "line": 11,
+            "hint": "Say goodbye and wish her health.",
+            "hint_vi": "Chào tạm biệt, chúc bác khoẻ. Gợi ý: Take care of yourself."
+          },
+          {
+            "line": 13,
+            "hint": "Promise to come back tomorrow.",
+            "hint_vi": "Hứa mai quay lại. Gợi ý: I'll come back tomorrow."
+          },
+          {
+            "line": 15,
+            "hint": "Say you are fine and offer to call someone.",
+            "hint_vi": "Nói bạn không sao và hỏi có cần gọi ai không. Gợi ý: Do you need me to call anyone?"
+          },
+          {
+            "line": 17,
+            "hint": "Say goodbye.",
+            "hint_vi": "Chào tạm biệt. Gợi ý: Goodbye!"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Mrs Hoa has had a cough for three days. What do you say first?",
+          "options": [
+            "I'm sorry to hear that.",
+            "Good for you!",
+            "That is funny.",
+            "I do not care."
+          ],
+          "answer": 0,
+          "evidence": "I'm sorry to hear that.",
+          "explain_vi": "Khi ai đó kể chuyện không vui, mở đầu bằng \"I'm sorry to hear that\"."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to offer help to an older neighbour. Which is the most polite?",
+          "options": [
+            "Do you need anything from the shop?",
+            "Give me your money.",
+            "You must stay in bed.",
+            "I will not help."
+          ],
+          "answer": 0,
+          "evidence": "Do you need anything from the shop?",
+          "explain_vi": "Hỏi thẳng cần gì giúp người lớn tuổi, giọng nhẹ nhàng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mrs Hoa says, \"It means a lot to me.\" What does she feel?",
+          "options": [
+            "She is very thankful",
+            "She is angry",
+            "She is tired of you",
+            "She wants you to leave"
+          ],
+          "answer": 0,
+          "evidence": "It means a lot to me.",
+          "explain_vi": "\"It means a lot to me\" = điều này rất quan trọng với tôi, tôi biết ơn."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone asks about your family, \"How is your family?\" What is a natural answer?",
+          "options": [
+            "They are all fine, thanks for asking.",
+            "I am a student.",
+            "Yes, a big family.",
+            "No, thank you."
+          ],
+          "answer": 0,
+          "evidence": "They are all fine, thanks for asking.",
+          "explain_vi": "Trả lời trực tiếp (\"họ đều khoẻ\") rồi cảm ơn vì được hỏi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You leave a sick person's house. What do you say?",
+          "options": [
+            "Take care of yourself.",
+            "Do not die.",
+            "I am busy.",
+            "Bye, whatever."
+          ],
+          "answer": 0,
+          "evidence": "Take care of yourself.",
+          "explain_vi": "\"Take care of yourself\" là lời tạm biệt ấm áp cho người ốm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You promise to come back tomorrow. Which sentence is best?",
+          "options": [
+            "I'll come back tomorrow.",
+            "I came back yesterday.",
+            "Tomorrow is Monday.",
+            "Do you come tomorrow?"
+          ],
+          "answer": 0,
+          "evidence": "I'll come back tomorrow.",
+          "explain_vi": "\"I'll + động từ\" dùng để hứa hoặc quyết định ngay lúc nói."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "cough",
+          "vi": "ho"
+        },
+        {
+          "word": "honey",
+          "vi": "mật ong"
+        },
+        {
+          "word": "shop",
+          "vi": "cửa hàng"
+        },
+        {
+          "word": "doctor",
+          "vi": "bác sĩ"
+        },
+        {
+          "word": "come in",
+          "vi": "vào nhà"
+        },
+        {
+          "word": "sit down",
+          "vi": "ngồi xuống"
+        },
+        {
+          "word": "means a lot",
+          "vi": "rất có ý nghĩa"
+        }
+      ],
+      "speak": {
+        "q": "How are you today? Tell a friend how you feel and why.",
+        "q_vi": "Hôm nay bạn thế nào? Kể cho bạn bè bạn thấy ra sao và vì sao.",
+        "sample": "I'm good, thanks. I'm a little tired because I slept late. But I feel happy. How are you?",
+        "sample_vi": "Tôi khoẻ, cảm ơn. Tôi hơi mệt vì ngủ muộn. Nhưng tôi thấy vui. Còn bạn thế nào?"
+      },
+      "est_minutes": 21
+    }
+  ],
+  "sentences": [
+    {
+      "text": "How are you?",
+      "vi": "Bạn khoẻ không?"
+    },
+    {
+      "text": "I'm good, thanks. And you?",
+      "vi": "Tôi khoẻ, cảm ơn. Còn bạn?"
+    },
+    {
+      "text": "Not bad, thanks.",
+      "vi": "Cũng ổn, cảm ơn."
+    },
+    {
+      "text": "How have you been?",
+      "vi": "Dạo này bạn thế nào?"
+    },
+    {
+      "text": "I'm a bit tired today.",
+      "vi": "Hôm nay tôi hơi mệt."
+    },
+    {
+      "text": "Are you OK? You look pale.",
+      "vi": "Bạn ổn không? Trông bạn xanh xao."
+    },
+    {
+      "text": "How is your mother doing?",
+      "vi": "Mẹ bạn dạo này thế nào?"
+    },
+    {
+      "text": "I hope you feel better soon.",
+      "vi": "Mong bạn mau khoẻ."
+    },
+    {
+      "text": "Thanks for asking.",
+      "vi": "Cảm ơn bạn đã hỏi thăm."
+    },
+    {
+      "text": "Take care of yourself.",
+      "vi": "Nhớ giữ gìn sức khoẻ nhé."
+    },
+    {
+      "text": "Hi Mai! How are you this morning?",
+      "vi": "Chào Mai! Sáng nay bạn khoẻ không?",
+      "speaker": "Tom"
+    },
+    {
+      "text": "I'm good, thanks. And you?",
+      "vi": "Tôi khoẻ, cảm ơn. Còn bạn?",
+      "speaker": "Mai"
+    },
+    {
+      "text": "Not bad, thanks. I'm a bit tired today.",
+      "vi": "Cũng ổn, cảm ơn. Hôm nay tôi hơi mệt.",
+      "speaker": "Tom"
+    },
+    {
+      "text": "Oh, why? Did you go to bed late last night?",
+      "vi": "Ồ, sao vậy? Tối qua bạn đi ngủ muộn à?",
+      "speaker": "Mai"
+    },
+    {
+      "text": "Yes, I watched a football match until midnight.",
+      "vi": "Ừ, tôi xem một trận bóng đá đến nửa đêm.",
+      "speaker": "Tom"
+    },
+    {
+      "text": "Take care of yourself. Do you want some tea?",
+      "vi": "Nhớ giữ sức khoẻ nhé. Bạn uống trà không?",
+      "speaker": "Mai"
+    },
+    {
+      "text": "That would be great. Thanks for asking.",
+      "vi": "Hay quá. Cảm ơn bạn đã hỏi.",
+      "speaker": "Tom"
+    },
+    {
+      "text": "How have you been? We did not talk last week.",
+      "vi": "Dạo này bạn thế nào? Tuần trước mình không nói chuyện.",
+      "speaker": "Mai"
+    },
+    {
+      "text": "Busy, but fine. How is your mother doing?",
+      "vi": "Bận nhưng ổn. Mẹ bạn dạo này thế nào?",
+      "speaker": "Tom"
+    },
+    {
+      "text": "She had a bad cold, but she feels better now.",
+      "vi": "Mẹ tôi bị cảm nặng, nhưng giờ đỡ rồi.",
+      "speaker": "Mai"
+    },
+    {
+      "text": "I'm glad to hear that. Please say hello to her for me.",
+      "vi": "Tôi mừng khi nghe vậy. Nhờ bạn gửi lời hỏi thăm bác nhé.",
+      "speaker": "Tom"
+    },
+    {
+      "text": "I will. Let's have lunch together at noon.",
+      "vi": "Tôi sẽ nói. Trưa nay mình ăn cơm cùng nhau nhé.",
+      "speaker": "Mai"
+    },
+    {
+      "text": "Sounds good. By the way, you look well. Did you rest on the weekend?",
+      "vi": "Nghe hay đấy. Nhân tiện, trông bạn khoẻ. Cuối tuần bạn có nghỉ ngơi không?",
+      "speaker": "Tom"
+    },
+    {
+      "text": "Yes, I stayed home and slept a lot. I feel great today.",
+      "vi": "Có, tôi ở nhà và ngủ nhiều. Hôm nay tôi thấy rất khoẻ.",
+      "speaker": "Mai"
+    },
+    {
+      "text": "Hello? Linh, is that you?",
+      "vi": "A lô? Linh đó hả?",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Hi Ben. Sorry, my voice is weak today.",
+      "vi": "Chào Ben. Xin lỗi, hôm nay giọng tôi yếu.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Sorry, I did not catch that. Can you say it again?",
+      "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói lại được không?",
+      "speaker": "Ben"
+    },
+    {
+      "text": "I said I'm not feeling well. I have a fever.",
+      "vi": "Tôi nói là tôi không khoẻ. Tôi bị sốt.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Oh no! Since when? Did you sleep well?",
+      "vi": "Ôi không! Từ bao giờ vậy? Bạn ngủ có ngon không?",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Since yesterday evening. I could not sleep at all.",
+      "vi": "Từ chiều qua. Tôi không ngủ được chút nào.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Have you seen a doctor? You should not wait too long.",
+      "vi": "Bạn đã đi khám chưa? Đừng chờ lâu quá.",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Not yet. I think it is just a cold.",
+      "vi": "Chưa. Tôi nghĩ chỉ là cảm thôi.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Please take a rest. Do you need anything from the shop?",
+      "vi": "Bạn nghỉ ngơi đi. Bạn cần mua gì ở cửa hàng không?",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Maybe some medicine, but I can't go out today.",
+      "vi": "Có thể là thuốc, nhưng hôm nay tôi không ra ngoài được.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Don't worry. I'll bring it to your house after work.",
+      "vi": "Đừng lo. Tan làm tôi mang đến nhà bạn.",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Really? That's very kind of you.",
+      "vi": "Thật à? Bạn tốt quá.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "No problem. What medicine do you usually take?",
+      "vi": "Không sao. Bạn hay uống thuốc gì?",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Paracetamol, please. And some oranges, if you can.",
+      "vi": "Paracetamol nhé. Và vài quả cam nếu được.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Sure. Drink a lot of water and get some rest.",
+      "vi": "Được. Uống nhiều nước và nghỉ ngơi nhé.",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Thanks, Ben. I owe you one.",
+      "vi": "Cảm ơn Ben. Tôi nợ bạn một lần.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Call me if the fever gets worse. I can take you to the clinic.",
+      "vi": "Gọi tôi nếu sốt nặng hơn. Tôi có thể đưa bạn đến phòng khám.",
+      "speaker": "Ben"
+    },
+    {
+      "text": "I will. Thank you for being such a good friend.",
+      "vi": "Tôi sẽ gọi. Cảm ơn bạn vì là người bạn tốt như vậy.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Not at all. I hope you feel better soon.",
+      "vi": "Không có gì. Mong bạn mau khoẻ.",
+      "speaker": "Ben"
+    },
+    {
+      "text": "Thanks for calling. Talk to you tomorrow.",
+      "vi": "Cảm ơn bạn đã gọi. Mai nói chuyện nhé.",
+      "speaker": "Linh"
+    },
+    {
+      "text": "Oh, hello! Please come in and sit down.",
+      "vi": "Ồ, chào cháu! Mời cháu vào nhà ngồi.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "Hello, Mrs Hoa. How are you today?",
+      "vi": "Cháu chào bác Hoa. Hôm nay bác thế nào ạ?",
+      "speaker": "You"
+    },
+    {
+      "text": "Not so good. I have had a cough for three days.",
+      "vi": "Không tốt lắm. Bác bị ho ba ngày rồi.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "I'm sorry to hear that. Have you seen a doctor?",
+      "vi": "Cháu tiếc khi nghe vậy. Bác đã đi khám chưa?",
+      "speaker": "You"
+    },
+    {
+      "text": "Yes, yesterday. He said I need to rest and drink warm water.",
+      "vi": "Rồi, hôm qua. Bác sĩ bảo bác cần nghỉ và uống nước ấm.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "I hope you feel better soon. Do you need anything from the shop?",
+      "vi": "Cháu mong bác mau khoẻ. Bác cần mua gì ở cửa hàng không ạ?",
+      "speaker": "You"
+    },
+    {
+      "text": "Could you buy some honey for me? I can't go out.",
+      "vi": "Cháu mua giúp bác ít mật ong được không? Bác không ra ngoài được.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "Of course. I'll go now. Is there anything else?",
+      "vi": "Dạ được. Cháu đi ngay. Còn gì nữa không ạ?",
+      "speaker": "You"
+    },
+    {
+      "text": "No, thank you. By the way, how is your family?",
+      "vi": "Không, cảm ơn cháu. À, gia đình cháu thế nào?",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "They are all fine, thanks for asking.",
+      "vi": "Mọi người đều khoẻ, cảm ơn bác đã hỏi.",
+      "speaker": "You"
+    },
+    {
+      "text": "Please say hello to your mother for me.",
+      "vi": "Cháu gửi lời hỏi thăm mẹ cháu giúp bác nhé.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "I will. Take care of yourself, Mrs Hoa.",
+      "vi": "Cháu sẽ nói. Bác nhớ giữ gìn sức khoẻ nhé.",
+      "speaker": "You"
+    },
+    {
+      "text": "Thank you for coming. It means a lot to me.",
+      "vi": "Cảm ơn cháu đã đến. Điều đó rất có ý nghĩa với bác.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "You're welcome. I'll come back tomorrow with the honey.",
+      "vi": "Dạ không có gì. Mai cháu mang mật ong qua nhé.",
+      "speaker": "You"
+    },
+    {
+      "text": "That is very kind. Before you go, take some fruit from the table.",
+      "vi": "Cháu tốt quá. Trước khi về, cháu lấy ít trái cây trên bàn nhé.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "Thank you, but I'm fine. Do you need me to call anyone?",
+      "vi": "Cảm ơn bác, cháu không sao. Bác có cần cháu gọi ai không?",
+      "speaker": "You"
+    },
+    {
+      "text": "No, my daughter is coming this evening. She will cook for me.",
+      "vi": "Không, tối nay con gái bác sẽ đến. Nó sẽ nấu cho bác.",
+      "speaker": "Mrs Hoa"
+    },
+    {
+      "text": "That's good. Then I won't worry. Goodbye!",
+      "vi": "Vậy thì tốt. Cháu không lo nữa. Tạm biệt bác!",
+      "speaker": "You"
+    },
+    {
+      "text": "Goodbye, dear. See you tomorrow!",
+      "vi": "Tạm biệt cháu. Mai gặp lại!",
+      "speaker": "Mrs Hoa"
+    }
+  ]
+}

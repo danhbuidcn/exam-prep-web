@@ -17,6 +17,12 @@ Lịch: ba → dev → tech-lead → qa
 
 ## Mục: Viết nhóm 1
 Vai: ba
+### Handoff (2026-12-23)
+- Xong và đã commit (6/17 trong `content/seed/daily-topics-v4/`): 3 mẫu (đã đổi `group` của asking-how-someone-is thành "Chào hỏi & làm quen"), greeting-people, introducing-myself, meeting-new-people. Cả 3 chủ đề mới đạt giới hạn (bài 160–250 từ, 15–25 câu, 6 câu hỏi đủ 3 skill, từ vựng 6–8, ≥20 phút).
+- Còn 11 chủ đề: talking-about-family(5), saying-goodbye(6), at-the-pharmacy(8), visiting-someone-sick(9), calling-in-sick(10), emergency-help(11), staying-healthy-talk(12), at-the-supermarket(14), shopping-for-clothes(15), returning-an-item(16), paying-the-bill(17). Cột "Nói được" lấy ở `docs/specs/daily-topics-list.md`.
+- Công cụ: `/tmp/v4build/build.py` (hàm `build(...)` sinh JSON từ dữ liệu gọn; `python3 build.py <slug>` đếm từ/câu/câu hỏi/evidence/vocab). Mẫu dữ liệu: `/tmp/v4build/t1.py`..`t3.py`. Nếu /tmp mất, viết lại script đếm theo bảng giới hạn trong `docs/specs/daily-topics-v2.md`.
+- Bài học rút ra: câu phải dài ~9–10 từ/câu (hội thoại 18–20 câu) mới đạt 160 từ; evidence phải nằm nguyên văn trong bài; từ vựng phải xuất hiện trong bài.
+- Git: commit trong worktree, không push (brief ghi "không push").
 - [ ] Viết 17 chủ đề đầu theo thứ tự `daily-topics-list.md` (bỏ qua 3 mẫu đã có, chép mẫu vào cùng thư mục đích `content/seed/daily-topics-v4/`)
 - [ ] Đếm bằng script, sửa tới khi đạt giới hạn spec; bảng tóm tắt vào `### Kết quả`
 

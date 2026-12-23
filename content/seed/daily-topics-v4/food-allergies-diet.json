@@ -1,0 +1,933 @@
+{
+  "title": "Food allergies and diet",
+  "title_vi": "Nói về kiêng ăn, dị ứng",
+  "group": "Ăn uống",
+  "cefr": "A2",
+  "topic": "food",
+  "goals": [
+    "Nói bạn không ăn được gì (cay, đậu phộng, thịt)",
+    "Hỏi một món có chứa gì trước khi gọi",
+    "Hiểu khi người bán nói món có hay không có thành phần đó",
+    "Từ chối món ăn lịch sự mà không làm chủ nhà phật ý"
+  ],
+  "lessons": [
+    {
+      "title": "Saying what you cannot eat",
+      "title_vi": "Nói món mình không ăn được",
+      "kind": "phrases",
+      "speakers": [
+        "Waiter",
+        "Nam"
+      ],
+      "phrases": [
+        {
+          "text": "I'm allergic to peanuts.",
+          "vi": "Tôi dị ứng đậu phộng.",
+          "use_vi": "Báo dị ứng, rất quan trọng.",
+          "register": "neutral"
+        },
+        {
+          "text": "I can't eat spicy food.",
+          "vi": "Tôi không ăn cay được.",
+          "use_vi": "Khi gọi món hoặc được mời.",
+          "register": "neutral"
+        },
+        {
+          "text": "I don't eat meat. I'm vegetarian.",
+          "vi": "Tôi không ăn thịt. Tôi ăn chay.",
+          "use_vi": "Nói chế độ ăn.",
+          "register": "neutral"
+        },
+        {
+          "text": "Does this dish have any seafood?",
+          "vi": "Món này có hải sản không?",
+          "use_vi": "Hỏi trước khi gọi.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is there milk or egg in it?",
+          "vi": "Trong đó có sữa hoặc trứng không?",
+          "use_vi": "Hỏi thành phần cụ thể.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you make it without chili?",
+          "vi": "Bạn làm món này không ớt được không?",
+          "use_vi": "Nhờ bỏ một thành phần.",
+          "register": "polite"
+        },
+        {
+          "text": "What can I eat here?",
+          "vi": "Ở đây tôi ăn được món nào?",
+          "use_vi": "Khi không chắc chọn gì.",
+          "register": "neutral"
+        },
+        {
+          "text": "No, thank you. I'm full.",
+          "vi": "Không, cảm ơn. Tôi no rồi.",
+          "use_vi": "Từ chối thêm đồ ăn.",
+          "register": "polite"
+        },
+        {
+          "text": "Just a small piece for me, please.",
+          "vi": "Cho tôi một miếng nhỏ thôi.",
+          "use_vi": "Nhận một ít vì lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "It looks great, but I can't eat it.",
+          "vi": "Trông ngon quá, nhưng tôi không ăn được.",
+          "use_vi": "Từ chối mà vẫn khen.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Welcome. Are you ready to order, or do you need more time?",
+          "vi": "Chào mừng. Bạn đã sẵn sàng gọi món chưa, hay cần thêm thời gian?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Before I order, I have a question about the menu.",
+          "vi": "Trước khi gọi, tôi muốn hỏi về thực đơn.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Of course. What would you like to know about the food?",
+          "vi": "Được ạ. Bạn muốn biết gì về món ăn?",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "I'm allergic to peanuts. Does the noodle salad have any?",
+          "vi": "Tôi dị ứng đậu phộng. Gỏi mì có đậu phộng không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, the sauce has crushed peanuts on top of the noodles.",
+          "vi": "Có, nước sốt có đậu phộng giã nhỏ rải trên mì.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Then I can't eat it. Could you make it without peanuts?",
+          "vi": "Vậy tôi không ăn được. Bạn làm không đậu phộng được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, I can ask the kitchen. It takes ten more minutes.",
+          "vi": "Được, tôi hỏi nhà bếp. Sẽ mất thêm mười phút.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "That's fine. Please tell the cook that it is a serious allergy.",
+          "vi": "Được ạ. Làm ơn nói với đầu bếp đây là dị ứng nặng.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Understood. I will tell the cook right now.",
+          "vi": "Tôi hiểu rồi. Tôi sẽ báo đầu bếp ngay.",
+          "speaker": "Waiter"
+        },
+        {
+          "text": "Thank you very much for your help.",
+          "vi": "Cảm ơn bạn rất nhiều vì đã giúp.",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You are allergic to peanuts and you want to order a salad. What do you say first?",
+          "options": [
+            "I love peanuts.",
+            "Peanuts are my friends.",
+            "The salad is green.",
+            "I'm allergic to peanuts. Does it have any?"
+          ],
+          "answer": 3,
+          "evidence": "I'm allergic to peanuts. Does the noodle salad have any?",
+          "explain_vi": "Nói dị ứng trước rồi hỏi món có không là cách an toàn nhất."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"The sauce has crushed peanuts on top.\" Can you order this?",
+          "options": [
+            "Yes, it has no peanuts.",
+            "Yes, it is only a sauce.",
+            "No, it is too cold.",
+            "No, it has peanuts."
+          ],
+          "answer": 3,
+          "evidence": "the sauce has crushed peanuts",
+          "explain_vi": "\"Crushed peanuts\" là đậu phộng giã nhỏ. Có đậu phộng thì người dị ứng không ăn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want the dish without chili. Which sentence is more polite?",
+          "options": [
+            "No chili!",
+            "Chili is bad.",
+            "Remove it now.",
+            "Could you make it without chili?"
+          ],
+          "answer": 3,
+          "evidence": "Could you make it without chili?",
+          "explain_vi": "\"Could you…?\" lịch sự khi nhờ đổi món."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The cook must know about your allergy. What do you say?",
+          "options": [
+            "Cooks are tall.",
+            "I like the kitchen.",
+            "Please tell the cook that it is a serious allergy.",
+            "Allergy is nice."
+          ],
+          "answer": 2,
+          "evidence": "Please tell the cook that it is a serious allergy.",
+          "explain_vi": "Nói rõ \"serious allergy\" để nhà bếp làm cẩn thận."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The waiter says, \"It takes ten more minutes.\" What does it mean?",
+          "options": [
+            "The food is ten minutes old.",
+            "You pay ten minutes.",
+            "You must wait longer.",
+            "The cook is gone."
+          ],
+          "answer": 2,
+          "evidence": "It takes ten more minutes.",
+          "explain_vi": "\"Ten more minutes\" nghĩa là chờ thêm mười phút."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You can't eat meat. A friend offers you a meat dish. What do you say?",
+          "options": [
+            "I hate this food.",
+            "It looks great, but I can't eat it.",
+            "Take it away.",
+            "Why meat?"
+          ],
+          "answer": 1,
+          "evidence": "It looks great, but I can't eat it.",
+          "explain_vi": "Khen trước rồi từ chối nhẹ để không làm bạn buồn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "allergic",
+          "vi": "dị ứng"
+        },
+        {
+          "word": "peanuts",
+          "vi": "đậu phộng"
+        },
+        {
+          "word": "sauce",
+          "vi": "nước sốt"
+        },
+        {
+          "word": "crushed",
+          "vi": "giã nhỏ"
+        },
+        {
+          "word": "serious",
+          "vi": "nghiêm trọng"
+        },
+        {
+          "word": "kitchen",
+          "vi": "nhà bếp"
+        },
+        {
+          "word": "without",
+          "vi": "không có"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "At a friend's dinner",
+      "title_vi": "Bữa cơm nhà bạn, từ chối khéo",
+      "kind": "dialogue",
+      "speakers": [
+        "Mrs. Hoa",
+        "Peter"
+      ],
+      "sentences": [
+        {
+          "text": "Peter, please come in. Dinner is ready. Sit anywhere you like.",
+          "vi": "Peter, mời vào. Cơm xong rồi. Anh ngồi đâu cũng được.",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Thank you, Mrs. Hoa. The food smells wonderful tonight.",
+          "vi": "Cảm ơn cô Hoa. Hôm nay đồ ăn thơm quá.",
+          "speaker": "Peter"
+        },
+        {
+          "text": "I made pork with chili, fish soup, and fresh vegetables.",
+          "vi": "Cô nấu thịt heo xào ớt, canh cá và rau tươi.",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Everything looks delicious, Mrs. Hoa. Can I ask about the pork first?",
+          "vi": "Món nào cũng ngon. Cho cháu hỏi về món thịt heo trước nhé?",
+          "speaker": "Peter"
+        },
+        {
+          "text": "Of course. It is a little spicy, but it is very tasty.",
+          "vi": "Được chứ. Hơi cay nhưng rất ngon.",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Sorry, I can't eat spicy food. My stomach is not strong.",
+          "vi": "Xin lỗi, cháu không ăn cay được. Bao tử cháu yếu.",
+          "speaker": "Peter"
+        },
+        {
+          "text": "Oh, no problem. Please try the fish soup. It is not spicy.",
+          "vi": "Ôi không sao. Cháu thử canh cá đi. Không cay đâu.",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Does the soup have shrimp or any other seafood?",
+          "vi": "Canh có tôm hay hải sản khác không?",
+          "speaker": "Peter"
+        },
+        {
+          "text": "No, only fish and tomato. Is that okay for you?",
+          "vi": "Không, chỉ có cá và cà chua. Vậy ổn với cháu không?",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Yes, that's perfect. May I have a bowl, please?",
+          "vi": "Vâng, hoàn hảo. Cho cháu xin một bát nhé?",
+          "speaker": "Peter"
+        },
+        {
+          "text": "Here you are. Do you want more rice with it?",
+          "vi": "Của cháu đây. Cháu ăn thêm cơm không?",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "Just a small bowl, please. I eat a little at night.",
+          "vi": "Một bát nhỏ thôi ạ. Buổi tối cháu ăn ít.",
+          "speaker": "Peter"
+        },
+        {
+          "text": "After dinner, I have a cake. Would you like a slice?",
+          "vi": "Ăn xong có bánh. Cháu muốn một miếng không?",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "No, thank you. I'm full, but it looks great.",
+          "vi": "Dạ thôi, cảm ơn cô. Cháu no rồi, nhưng trông ngon lắm.",
+          "speaker": "Peter"
+        },
+        {
+          "text": "Okay. Maybe you can take a piece of cake home with you.",
+          "vi": "Được. Có thể cháu mang một miếng về.",
+          "speaker": "Mrs. Hoa"
+        },
+        {
+          "text": "That's very kind. I will eat it tomorrow morning.",
+          "vi": "Cô tốt quá. Sáng mai cháu sẽ ăn.",
+          "speaker": "Peter"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mrs. Hoa says, \"It is a little spicy.\" What does she mean?",
+          "options": [
+            "The pork is cold.",
+            "The pork is very sweet.",
+            "The pork is not ready.",
+            "The pork has some chili."
+          ],
+          "answer": 3,
+          "evidence": "It is a little spicy",
+          "explain_vi": "\"Spicy\" là cay. \"A little\" là hơi cay."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You cannot eat spicy food. What do you say to the host?",
+          "options": [
+            "This food is terrible.",
+            "I don't like you.",
+            "Spicy is a colour.",
+            "Sorry, I can't eat spicy food."
+          ],
+          "answer": 3,
+          "evidence": "Sorry, I can't eat spicy food.",
+          "explain_vi": "Xin lỗi trước rồi nêu lý do là cách lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The host offers cake, but you are full. Which is more polite?",
+          "options": [
+            "No, thank you. I'm full, but it looks great.",
+            "No cake!",
+            "I hate cake.",
+            "Stop it."
+          ],
+          "answer": 0,
+          "evidence": "No, thank you. I'm full, but it looks great.",
+          "explain_vi": "Cảm ơn và khen món giúp chủ nhà vui."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Mrs. Hoa says, \"Only fish and tomato.\" What is in the soup?",
+          "options": [
+            "Shrimp and tomato.",
+            "Pork and chili.",
+            "Fish and tomato.",
+            "Only rice."
+          ],
+          "answer": 2,
+          "evidence": "only fish and tomato",
+          "explain_vi": "\"Only\" nghĩa là chỉ có hai thứ đó, không có hải sản khác."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know if soup has seafood. What do you ask?",
+          "options": [
+            "Is the soup big?",
+            "Seafood is where?",
+            "Does the soup have shrimp or any other seafood?",
+            "Who made seafood?"
+          ],
+          "answer": 2,
+          "evidence": "Does the soup have shrimp or any other seafood?",
+          "explain_vi": "Hỏi \"have … or any other\" giúp hỏi nhiều thứ trong một câu."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want a little rice. Which is more natural?",
+          "options": [
+            "Little rice.",
+            "Not much rice, ok?",
+            "I want zero.",
+            "Just a small bowl, please."
+          ],
+          "answer": 3,
+          "evidence": "Just a small bowl, please.",
+          "explain_vi": "\"Just a small … please\" là cách xin ít rất lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "stomach",
+          "vi": "bao tử"
+        },
+        {
+          "word": "spicy",
+          "vi": "cay"
+        },
+        {
+          "word": "seafood",
+          "vi": "hải sản"
+        },
+        {
+          "word": "shrimp",
+          "vi": "tôm"
+        },
+        {
+          "word": "tomato",
+          "vi": "cà chua"
+        },
+        {
+          "word": "slice",
+          "vi": "miếng"
+        },
+        {
+          "word": "full",
+          "vi": "no"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: a safe lunch",
+      "title_vi": "Nhập vai: chọn bữa trưa an toàn",
+      "kind": "roleplay",
+      "speakers": [
+        "Cook",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about food you cannot eat or do not like. Tell a new friend what it is and what you eat instead.",
+        "q_vi": "Nghĩ về món bạn không ăn được hoặc không thích. Kể cho bạn mới món đó và bạn ăn món gì thay.",
+        "sample": "I can't eat spicy food because my stomach is weak. I don't like very hot soup. I usually eat rice, fish, and vegetables instead.",
+        "sample_vi": "Tôi không ăn cay vì bao tử yếu. Tôi không thích canh quá nóng. Tôi thường ăn cơm, cá và rau thay vào đó."
+      },
+      "sentences": [
+        {
+          "text": "Hello there. Welcome to our shop. What can I get for you today?",
+          "vi": "Chào bạn. Hôm nay bạn muốn gọi gì?",
+          "speaker": "Cook"
+        },
+        {
+          "text": "Hi. I'd like to ask about the lunch menu, please.",
+          "vi": "Chào bạn. Tôi muốn hỏi về thực đơn bữa trưa.",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. We have beef noodles, fried rice, and a vegetable curry.",
+          "vi": "Được. Có phở bò, cơm chiên và cà ri rau.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "I'm vegetarian. Which dish do you have without meat?",
+          "vi": "Tôi ăn chay. Món nào không có thịt?",
+          "speaker": "You"
+        },
+        {
+          "text": "The vegetable curry has no meat, but it has some fish sauce.",
+          "vi": "Cà ri rau không thịt, nhưng có chút nước mắm.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "I'm sorry, I can't eat fish sauce. What can I eat here?",
+          "vi": "Xin lỗi, tôi không ăn nước mắm. Ở đây tôi ăn được gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "I can make fried rice with eggs and vegetables only.",
+          "vi": "Tôi làm cơm chiên chỉ có trứng và rau được.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "That sounds good. Does it have any milk or peanuts?",
+          "vi": "Nghe được đấy. Trong đó có sữa hay đậu phộng không?",
+          "speaker": "You"
+        },
+        {
+          "text": "No milk, no peanuts. Just eggs, rice, carrot, and green onion.",
+          "vi": "Không sữa, không đậu phộng. Chỉ trứng, cơm, cà rốt, hành lá.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "Perfect. I would like that, and please do not add any chili.",
+          "vi": "Hoàn hảo. Cho tôi món đó và đừng cho ớt nhé.",
+          "speaker": "You"
+        },
+        {
+          "text": "No problem. Would you like a drink or a dessert?",
+          "vi": "Không sao. Bạn muốn uống gì hay tráng miệng không?",
+          "speaker": "Cook"
+        },
+        {
+          "text": "A glass of orange juice, please. No dessert today.",
+          "vi": "Cho tôi một ly cam. Hôm nay không tráng miệng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Here is your juice. Your rice will come in a few minutes.",
+          "vi": "Nước của bạn đây. Vài phút nữa cơm sẽ ra.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "Thank you very much. Could I have a small plate of fruit instead?",
+          "vi": "Cảm ơn. Cho tôi một đĩa trái cây nhỏ thay vào đó được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. A small plate of fruit for you.",
+          "vi": "Được ạ. Một đĩa trái cây nhỏ cho bạn.",
+          "speaker": "Cook"
+        },
+        {
+          "text": "You are very helpful. I'll come again soon.",
+          "vi": "Bạn giúp tôi nhiều lắm. Tôi sẽ quay lại sớm.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The cook offers fish sauce curry. You are vegetarian and can't eat fish sauce. What do you say?",
+          "options": [
+            "Fish sauce is blue.",
+            "I want meat now.",
+            "I'm sorry, I can't eat fish sauce. What can I eat here?",
+            "You are wrong."
+          ],
+          "answer": 2,
+          "evidence": "I'm sorry, I can't eat fish sauce.",
+          "explain_vi": "Nói điều không ăn được rồi hỏi lại món có thể ăn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The cook says, \"No milk, no peanuts.\" What does it mean?",
+          "options": [
+            "The rice has both.",
+            "The rice is only milk.",
+            "The rice has neither.",
+            "The rice is cold."
+          ],
+          "answer": 2,
+          "evidence": "No milk, no peanuts.",
+          "explain_vi": "Lặp \"no\" hai lần nghĩa là cả hai đều không có."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want no chili. Which is more polite?",
+          "options": [
+            "Please do not add any chili.",
+            "No chili, ok?",
+            "Chili is awful.",
+            "Remove chili!"
+          ],
+          "answer": 0,
+          "evidence": "please do not add any chili",
+          "explain_vi": "\"Please do not add\" nhẹ nhàng và rõ ràng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want fruit, not dessert. What do you say?",
+          "options": [
+            "Fruit is not nice.",
+            "Could I have a small plate of fruit instead?",
+            "Dessert is a car.",
+            "I am fruit."
+          ],
+          "answer": 1,
+          "evidence": "Could I have a small plate of fruit instead?",
+          "explain_vi": "\"Instead\" nghĩa là thay vì, dùng khi đổi món."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The cook says, \"Your rice will come in a few minutes.\" What should you do?",
+          "options": [
+            "Leave now.",
+            "Pay ten dollars.",
+            "Wait a little.",
+            "Cook the rice."
+          ],
+          "answer": 2,
+          "evidence": "Your rice will come in a few minutes.",
+          "explain_vi": "\"A few minutes\" là vài phút, bạn chờ một chút."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You finish and want to be kind. What do you say?",
+          "options": [
+            "The kitchen is small.",
+            "Bye, I am rich.",
+            "You are very helpful. I'll come again soon.",
+            "Your food is a game."
+          ],
+          "answer": 2,
+          "evidence": "You are very helpful. I'll come again soon.",
+          "explain_vi": "Khen và hẹn quay lại là cách kết thúc lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "vegetarian",
+          "vi": "ăn chay"
+        },
+        {
+          "word": "fish sauce",
+          "vi": "nước mắm"
+        },
+        {
+          "word": "fried rice",
+          "vi": "cơm chiên"
+        },
+        {
+          "word": "carrot",
+          "vi": "cà rốt"
+        },
+        {
+          "word": "green onion",
+          "vi": "hành lá"
+        },
+        {
+          "word": "dessert",
+          "vi": "tráng miệng"
+        },
+        {
+          "word": "instead",
+          "vi": "thay vào đó"
+        }
+      ],
+      "roleplay": {
+        "partner": "Cook",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Greet and ask about the lunch menu.",
+            "hint_vi": "Chào và hỏi về thực đơn bữa trưa. Gợi ý: I'd like to ask about …"
+          },
+          {
+            "line": 3,
+            "hint": "Say you are vegetarian and ask for a meat-free dish.",
+            "hint_vi": "Nói bạn ăn chay và hỏi món không thịt. Gợi ý: I'm vegetarian. Which dish …?"
+          },
+          {
+            "line": 5,
+            "hint": "Say you can't eat fish sauce and ask what you can eat.",
+            "hint_vi": "Nói không ăn được nước mắm. Gợi ý: What can I eat here?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask if there is milk or peanuts.",
+            "hint_vi": "Hỏi có sữa hay đậu phộng không. Gợi ý: Does it have any …?"
+          },
+          {
+            "line": 9,
+            "hint": "Order fried rice and ask for no chili.",
+            "hint_vi": "Gọi cơm chiên, không ớt. Gợi ý: Could you make it without …?"
+          },
+          {
+            "line": 11,
+            "hint": "Order orange juice and no dessert.",
+            "hint_vi": "Gọi nước cam, không tráng miệng. Gợi ý: A glass of …, please."
+          },
+          {
+            "line": 13,
+            "hint": "Ask for fruit instead of dessert.",
+            "hint_vi": "Xin trái cây thay tráng miệng. Gợi ý: Could I have … instead?"
+          },
+          {
+            "line": 15,
+            "hint": "Thank the cook and say you will return.",
+            "hint_vi": "Cảm ơn và nói sẽ quay lại. Gợi ý: Thank you. I'll come again."
+          }
+        ]
+      },
+      "est_minutes": 19
+    }
+  ],
+  "sentences": [
+    {
+      "text": "I'm allergic to peanuts.",
+      "vi": "Tôi dị ứng đậu phộng."
+    },
+    {
+      "text": "I can't eat spicy food.",
+      "vi": "Tôi không ăn cay được."
+    },
+    {
+      "text": "I don't eat meat. I'm vegetarian.",
+      "vi": "Tôi không ăn thịt. Tôi ăn chay."
+    },
+    {
+      "text": "Does this dish have any seafood?",
+      "vi": "Món này có hải sản không?"
+    },
+    {
+      "text": "Is there milk or egg in it?",
+      "vi": "Trong đó có sữa hoặc trứng không?"
+    },
+    {
+      "text": "Could you make it without chili?",
+      "vi": "Bạn làm món này không ớt được không?"
+    },
+    {
+      "text": "What can I eat here?",
+      "vi": "Ở đây tôi ăn được món nào?"
+    },
+    {
+      "text": "No, thank you. I'm full.",
+      "vi": "Không, cảm ơn. Tôi no rồi."
+    },
+    {
+      "text": "Just a small piece for me, please.",
+      "vi": "Cho tôi một miếng nhỏ thôi."
+    },
+    {
+      "text": "It looks great, but I can't eat it.",
+      "vi": "Trông ngon quá, nhưng tôi không ăn được."
+    },
+    {
+      "text": "Welcome. Are you ready to order, or do you need more time?",
+      "vi": "Chào mừng. Bạn đã sẵn sàng gọi món chưa, hay cần thêm thời gian?"
+    },
+    {
+      "text": "Before I order, I have a question about the menu.",
+      "vi": "Trước khi gọi, tôi muốn hỏi về thực đơn."
+    },
+    {
+      "text": "Of course. What would you like to know about the food?",
+      "vi": "Được ạ. Bạn muốn biết gì về món ăn?"
+    },
+    {
+      "text": "I'm allergic to peanuts. Does the noodle salad have any?",
+      "vi": "Tôi dị ứng đậu phộng. Gỏi mì có đậu phộng không?"
+    },
+    {
+      "text": "Yes, the sauce has crushed peanuts on top of the noodles.",
+      "vi": "Có, nước sốt có đậu phộng giã nhỏ rải trên mì."
+    },
+    {
+      "text": "Then I can't eat it. Could you make it without peanuts?",
+      "vi": "Vậy tôi không ăn được. Bạn làm không đậu phộng được không?"
+    },
+    {
+      "text": "Yes, I can ask the kitchen. It takes ten more minutes.",
+      "vi": "Được, tôi hỏi nhà bếp. Sẽ mất thêm mười phút."
+    },
+    {
+      "text": "That's fine. Please tell the cook that it is a serious allergy.",
+      "vi": "Được ạ. Làm ơn nói với đầu bếp đây là dị ứng nặng."
+    },
+    {
+      "text": "Understood. I will tell the cook right now.",
+      "vi": "Tôi hiểu rồi. Tôi sẽ báo đầu bếp ngay."
+    },
+    {
+      "text": "Thank you very much for your help.",
+      "vi": "Cảm ơn bạn rất nhiều vì đã giúp."
+    },
+    {
+      "text": "Peter, please come in. Dinner is ready. Sit anywhere you like.",
+      "vi": "Peter, mời vào. Cơm xong rồi. Anh ngồi đâu cũng được."
+    },
+    {
+      "text": "Thank you, Mrs. Hoa. The food smells wonderful tonight.",
+      "vi": "Cảm ơn cô Hoa. Hôm nay đồ ăn thơm quá."
+    },
+    {
+      "text": "I made pork with chili, fish soup, and fresh vegetables.",
+      "vi": "Cô nấu thịt heo xào ớt, canh cá và rau tươi."
+    },
+    {
+      "text": "Everything looks delicious, Mrs. Hoa. Can I ask about the pork first?",
+      "vi": "Món nào cũng ngon. Cho cháu hỏi về món thịt heo trước nhé?"
+    },
+    {
+      "text": "Of course. It is a little spicy, but it is very tasty.",
+      "vi": "Được chứ. Hơi cay nhưng rất ngon."
+    },
+    {
+      "text": "Sorry, I can't eat spicy food. My stomach is not strong.",
+      "vi": "Xin lỗi, cháu không ăn cay được. Bao tử cháu yếu."
+    },
+    {
+      "text": "Oh, no problem. Please try the fish soup. It is not spicy.",
+      "vi": "Ôi không sao. Cháu thử canh cá đi. Không cay đâu."
+    },
+    {
+      "text": "Does the soup have shrimp or any other seafood?",
+      "vi": "Canh có tôm hay hải sản khác không?"
+    },
+    {
+      "text": "No, only fish and tomato. Is that okay for you?",
+      "vi": "Không, chỉ có cá và cà chua. Vậy ổn với cháu không?"
+    },
+    {
+      "text": "Yes, that's perfect. May I have a bowl, please?",
+      "vi": "Vâng, hoàn hảo. Cho cháu xin một bát nhé?"
+    },
+    {
+      "text": "Here you are. Do you want more rice with it?",
+      "vi": "Của cháu đây. Cháu ăn thêm cơm không?"
+    },
+    {
+      "text": "Just a small bowl, please. I eat a little at night.",
+      "vi": "Một bát nhỏ thôi ạ. Buổi tối cháu ăn ít."
+    },
+    {
+      "text": "After dinner, I have a cake. Would you like a slice?",
+      "vi": "Ăn xong có bánh. Cháu muốn một miếng không?"
+    },
+    {
+      "text": "No, thank you. I'm full, but it looks great.",
+      "vi": "Dạ thôi, cảm ơn cô. Cháu no rồi, nhưng trông ngon lắm."
+    },
+    {
+      "text": "Okay. Maybe you can take a piece of cake home with you.",
+      "vi": "Được. Có thể cháu mang một miếng về."
+    },
+    {
+      "text": "That's very kind. I will eat it tomorrow morning.",
+      "vi": "Cô tốt quá. Sáng mai cháu sẽ ăn."
+    },
+    {
+      "text": "Hello there. Welcome to our shop. What can I get for you today?",
+      "vi": "Chào bạn. Hôm nay bạn muốn gọi gì?"
+    },
+    {
+      "text": "Hi. I'd like to ask about the lunch menu, please.",
+      "vi": "Chào bạn. Tôi muốn hỏi về thực đơn bữa trưa."
+    },
+    {
+      "text": "Sure. We have beef noodles, fried rice, and a vegetable curry.",
+      "vi": "Được. Có phở bò, cơm chiên và cà ri rau."
+    },
+    {
+      "text": "I'm vegetarian. Which dish do you have without meat?",
+      "vi": "Tôi ăn chay. Món nào không có thịt?"
+    },
+    {
+      "text": "The vegetable curry has no meat, but it has some fish sauce.",
+      "vi": "Cà ri rau không thịt, nhưng có chút nước mắm."
+    },
+    {
+      "text": "I'm sorry, I can't eat fish sauce. What can I eat here?",
+      "vi": "Xin lỗi, tôi không ăn nước mắm. Ở đây tôi ăn được gì?"
+    },
+    {
+      "text": "I can make fried rice with eggs and vegetables only.",
+      "vi": "Tôi làm cơm chiên chỉ có trứng và rau được."
+    },
+    {
+      "text": "That sounds good. Does it have any milk or peanuts?",
+      "vi": "Nghe được đấy. Trong đó có sữa hay đậu phộng không?"
+    },
+    {
+      "text": "No milk, no peanuts. Just eggs, rice, carrot, and green onion.",
+      "vi": "Không sữa, không đậu phộng. Chỉ trứng, cơm, cà rốt, hành lá."
+    },
+    {
+      "text": "Perfect. I would like that, and please do not add any chili.",
+      "vi": "Hoàn hảo. Cho tôi món đó và đừng cho ớt nhé."
+    },
+    {
+      "text": "No problem. Would you like a drink or a dessert?",
+      "vi": "Không sao. Bạn muốn uống gì hay tráng miệng không?"
+    },
+    {
+      "text": "A glass of orange juice, please. No dessert today.",
+      "vi": "Cho tôi một ly cam. Hôm nay không tráng miệng."
+    },
+    {
+      "text": "Here is your juice. Your rice will come in a few minutes.",
+      "vi": "Nước của bạn đây. Vài phút nữa cơm sẽ ra."
+    },
+    {
+      "text": "Thank you very much. Could I have a small plate of fruit instead?",
+      "vi": "Cảm ơn. Cho tôi một đĩa trái cây nhỏ thay vào đó được không?"
+    },
+    {
+      "text": "Of course. A small plate of fruit for you.",
+      "vi": "Được ạ. Một đĩa trái cây nhỏ cho bạn."
+    },
+    {
+      "text": "You are very helpful. I'll come again soon.",
+      "vi": "Bạn giúp tôi nhiều lắm. Tôi sẽ quay lại sớm."
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "title": "Phone calls and short emails",
+  "title_vi": "Gọi điện, viết email ngắn",
+  "group": "Công việc",
+  "cefr": "A2",
+  "topic": "work",
+  "goals": [
+    "Mở và kết thúc cuộc gọi lịch sự",
+    "Nhờ người kia nhắc lại hoặc nói chậm hơn",
+    "Để lại lời nhắn có tên và số điện thoại",
+    "Viết email ngắn: chào, nói ý chính, cảm ơn"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for calls",
+      "title_vi": "Mẫu câu khi gọi điện",
+      "kind": "phrases",
+      "speakers": [
+        "Receptionist",
+        "Nam"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, this is Nam speaking.",
+          "vi": "Alo, Nam đây.",
+          "use_vi": "Mở đầu cuộc gọi, nói tên mình.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I speak to Ms. Hanna, please?",
+          "vi": "Cho tôi nói chuyện với cô Hanna được không?",
+          "use_vi": "Xin gặp người cần gặp.",
+          "register": "polite"
+        },
+        {
+          "text": "Who's calling, please?",
+          "vi": "Xin hỏi ai đang gọi ạ?",
+          "use_vi": "Hỏi tên người gọi.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you hold on a moment?",
+          "vi": "Bạn chờ một chút được không?",
+          "use_vi": "Nhờ người kia chờ máy.",
+          "register": "polite"
+        },
+        {
+          "text": "Sorry, could you say that again?",
+          "vi": "Xin lỗi, bạn nhắc lại được không?",
+          "use_vi": "Khi nghe không rõ.",
+          "register": "polite"
+        },
+        {
+          "text": "Could you speak more slowly, please?",
+          "vi": "Bạn nói chậm hơn được không?",
+          "use_vi": "Khi người kia nói nhanh.",
+          "register": "polite"
+        },
+        {
+          "text": "Can I take a message?",
+          "vi": "Tôi ghi lời nhắn giúp bạn nhé?",
+          "use_vi": "Khi người cần gặp không có mặt.",
+          "register": "polite"
+        },
+        {
+          "text": "Please ask her to call me back.",
+          "vi": "Nhờ cô ấy gọi lại cho tôi.",
+          "use_vi": "Để lại lời nhắn.",
+          "register": "neutral"
+        },
+        {
+          "text": "My number is 0912 345 678.",
+          "vi": "Số của tôi là 0912 345 678.",
+          "use_vi": "Đọc số điện thoại từng chữ số.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thanks for calling. Goodbye!",
+          "vi": "Cảm ơn đã gọi. Tạm biệt!",
+          "use_vi": "Kết thúc cuộc gọi.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning, Sunrise Travel. How can I help you?",
+          "vi": "Chào buổi sáng, Sunrise Travel. Tôi giúp gì được cho bạn?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Hello, this is Nam speaking. Could I speak to Ms. Hanna, please?",
+          "vi": "Alo, Nam đây. Cho tôi nói chuyện với cô Hanna được không?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Sorry, she's in a meeting right now. Can I take a message?",
+          "vi": "Xin lỗi, cô ấy đang họp. Tôi ghi lời nhắn giúp bạn nhé?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Yes, please ask her to call me back this afternoon.",
+          "vi": "Vâng, nhờ cô ấy gọi lại cho tôi chiều nay.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Of course. Could you tell me your number?",
+          "vi": "Được ạ. Bạn cho tôi số điện thoại được không?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "My number is 0912 345 678.",
+          "vi": "Số của tôi là 0912 345 678.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Sorry, could you say that again more slowly?",
+          "vi": "Xin lỗi, bạn nhắc lại chậm hơn được không?",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Sure. Zero nine one two, three four five, six seven eight.",
+          "vi": "Được. Không chín một hai, ba bốn năm, sáu bảy tám.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Thank you, Mr. Nam. I'll tell her as soon as she's free.",
+          "vi": "Cảm ơn anh Nam. Tôi sẽ báo cô ấy ngay khi cô ấy rảnh.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Could you also tell her it's about the hotel booking for next week?",
+          "vi": "Bạn nhắn thêm giúp là việc về đặt khách sạn tuần sau nhé?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Yes, the hotel booking for next week. I have written it down.",
+          "vi": "Vâng, đặt khách sạn tuần sau. Tôi đã ghi lại rồi.",
+          "speaker": "Receptionist"
+        },
+        {
+          "text": "Thanks for your help. Goodbye!",
+          "vi": "Cảm ơn bạn đã giúp. Tạm biệt!",
+          "speaker": "Nam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You call an office and want to speak to Ms. Hanna. What do you say?",
+          "options": [
+            "Could I speak to Ms. Hanna, please?",
+            "Give me Hanna now.",
+            "Where is Hanna's house?",
+            "Hanna is calling me."
+          ],
+          "answer": 0,
+          "evidence": "Could I speak to Ms. Hanna, please?",
+          "explain_vi": "Dùng \"Could I speak to …, please?\" để xin gặp người cần gặp."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist says, \"She's in a meeting right now.\" What does it mean?",
+          "options": [
+            "Ms. Hanna is on holiday",
+            "Ms. Hanna cannot take the call now",
+            "Ms. Hanna is outside the building",
+            "Ms. Hanna doesn't like you"
+          ],
+          "answer": 1,
+          "evidence": "she's in a meeting right now",
+          "explain_vi": "\"In a meeting\" = đang họp, chưa nghe máy được."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The person speaks too fast and you don't understand. What do you say?",
+          "options": [
+            "Stop talking.",
+            "I don't want to listen.",
+            "Sorry, could you say that again more slowly?",
+            "Speak fast again."
+          ],
+          "answer": 2,
+          "evidence": "could you say that again more slowly",
+          "explain_vi": "Xin lỗi và nhờ nói lại chậm hơn là cách lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The receptionist asks, \"Can I take a message?\" What does she offer?",
+          "options": [
+            "To send you a gift",
+            "To give you Hanna's number",
+            "To open the door",
+            "To write down what you want to tell Ms. Hanna"
+          ],
+          "answer": 3,
+          "evidence": "Can I take a message?",
+          "explain_vi": "\"Take a message\" = ghi lời nhắn giúp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence is the most polite way to ask someone to wait?",
+          "options": [
+            "Could you hold on a moment?",
+            "Wait. Be quiet.",
+            "Stay there now.",
+            "Stop calling me."
+          ],
+          "answer": 0,
+          "evidence": "Could you hold on a moment?",
+          "explain_vi": "\"Could you …?\" nghe lịch sự hơn ra lệnh."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want Ms. Hanna to phone you later. What do you say?",
+          "options": [
+            "Please call her back.",
+            "Please ask her to call me back.",
+            "I will not call back.",
+            "Hanna is back."
+          ],
+          "answer": 1,
+          "evidence": "Please ask her to call me back.",
+          "explain_vi": "\"Ask her to call me back\" = nhờ gọi lại cho mình."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "travel",
+          "vi": "du lịch"
+        },
+        {
+          "word": "meeting",
+          "vi": "cuộc họp"
+        },
+        {
+          "word": "message",
+          "vi": "lời nhắn"
+        },
+        {
+          "word": "free",
+          "vi": "rảnh"
+        },
+        {
+          "word": "hold on",
+          "vi": "chờ máy"
+        },
+        {
+          "word": "slowly",
+          "vi": "chậm"
+        },
+        {
+          "word": "speak",
+          "vi": "nói"
+        }
+      ],
+      "est_minutes": 22
+    },
+    {
+      "title": "A bad line and an email",
+      "title_vi": "Sóng yếu, nhầm số, nhờ gửi email",
+      "kind": "dialogue",
+      "speakers": [
+        "Lisa",
+        "Minh"
+      ],
+      "sentences": [
+        {
+          "text": "Hello? Is that the Green Cafe?",
+          "vi": "Alo? Có phải quán Green Cafe không?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Sorry, I think you have the wrong number.",
+          "vi": "Xin lỗi, tôi nghĩ bạn gọi nhầm số rồi.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Oh, sorry! Is this 0909 111 222?",
+          "vi": "Ồ, xin lỗi! Đây có phải số 0909 111 222 không?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "No, this is 0909 111 227. Seven, not two.",
+          "vi": "Không, đây là 0909 111 227. Số bảy chứ không phải hai.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "I see. Sorry to bother you. Goodbye!",
+          "vi": "Tôi hiểu rồi. Xin lỗi đã làm phiền. Tạm biệt!",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Hello, is this the Green Cafe now? The line is bad.",
+          "vi": "Alo, bây giờ có phải Green Cafe không? Sóng yếu quá.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Yes, this is the Green Cafe. Sorry, I can't hear you well.",
+          "vi": "Vâng, đây là Green Cafe. Xin lỗi, tôi nghe không rõ.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "I'd like to book a table for six people on Saturday.",
+          "vi": "Tôi muốn đặt một bàn sáu người vào thứ Bảy.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Sorry, the line is breaking up. Could you send us an email?",
+          "vi": "Xin lỗi, sóng đang chập chờn. Bạn gửi email cho chúng tôi được không?",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Sure. What's your email address?",
+          "vi": "Được. Địa chỉ email của bạn là gì?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "It's hello at green-cafe dot com. That's h-e-l-l-o.",
+          "vi": "Là hello a còng green-cafe chấm com. H-E-L-L-O.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Got it. I'll write to you today.",
+          "vi": "Tôi ghi rồi. Hôm nay tôi sẽ viết cho bạn.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Please write your name, the date, and the time.",
+          "vi": "Xin bạn ghi tên, ngày và giờ.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Okay. I'll also add my phone number.",
+          "vi": "Vâng. Tôi cũng sẽ thêm số điện thoại.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Perfect. We usually reply within one hour.",
+          "vi": "Tuyệt. Chúng tôi thường trả lời trong vòng một giờ.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "One more thing: do you have a quiet table near the window?",
+          "vi": "Còn một điều nữa: bạn có bàn yên tĩnh gần cửa sổ không?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Yes, we'll keep the table by the window for your group.",
+          "vi": "Có, chúng tôi sẽ giữ bàn gần cửa sổ cho nhóm bạn.",
+          "speaker": "Minh"
+        },
+        {
+          "text": "Thank you so much for your help.",
+          "vi": "Cảm ơn bạn rất nhiều.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "You're welcome. Have a nice day!",
+          "vi": "Không có gì. Chúc bạn một ngày tốt lành!",
+          "speaker": "Minh"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The man says, \"I think you have the wrong number.\" What does he mean?",
+          "options": [
+            "You forgot your number",
+            "Your number is wrong in the book",
+            "You called a different person than you wanted",
+            "You called too late"
+          ],
+          "answer": 2,
+          "evidence": "you have the wrong number",
+          "explain_vi": "\"Wrong number\" = gọi nhầm số."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The line is bad and you cannot hear. What do you say?",
+          "options": [
+            "You are too loud.",
+            "Your phone is old.",
+            "I hear my dog.",
+            "Sorry, I can't hear you well."
+          ],
+          "answer": 3,
+          "evidence": "I can't hear you well",
+          "explain_vi": "Nói thẳng nhưng nhẹ nhàng rằng nghe không rõ."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The cafe says, \"Could you send us an email?\" Why?",
+          "options": [
+            "The phone line is bad, so email is clearer",
+            "They don't want your booking",
+            "They closed the cafe",
+            "They don't have a phone"
+          ],
+          "answer": 0,
+          "evidence": "Could you send us an email?",
+          "explain_vi": "Sóng yếu thì gửi email cho rõ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Someone asks for your email address. You must spell \"hello\". What do you say?",
+          "options": [
+            "It is a hello.",
+            "It's h-e-l-l-o.",
+            "It is long and tall.",
+            "I do not spell."
+          ],
+          "answer": 1,
+          "evidence": "That's h-e-l-l-o.",
+          "explain_vi": "Đọc từng chữ cái khi đọc địa chỉ email."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You called the wrong number. What is the best thing to say?",
+          "options": [
+            "Why is your phone here?",
+            "Your number is bad.",
+            "Sorry to bother you. Goodbye!",
+            "Change your number."
+          ],
+          "answer": 2,
+          "evidence": "Sorry to bother you.",
+          "explain_vi": "Xin lỗi vì làm phiền là lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "Which sentence is good in a short email to the cafe?",
+          "options": [
+            "Table. Six. Now.",
+            "You are the cafe. Sit.",
+            "Sat table cafe love.",
+            "Hello, I'd like to book a table for six on Saturday at seven."
+          ],
+          "answer": 3,
+          "evidence": "I'd like to book a table for six people on Saturday.",
+          "explain_vi": "Email ngắn: chào, nói yêu cầu, ngày giờ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "wrong number",
+          "vi": "gọi nhầm số"
+        },
+        {
+          "word": "bother",
+          "vi": "làm phiền"
+        },
+        {
+          "word": "line",
+          "vi": "đường dây"
+        },
+        {
+          "word": "book",
+          "vi": "đặt chỗ"
+        },
+        {
+          "word": "email",
+          "vi": "thư điện tử"
+        },
+        {
+          "word": "address",
+          "vi": "địa chỉ"
+        },
+        {
+          "word": "reply",
+          "vi": "trả lời"
+        }
+      ],
+      "est_minutes": 20
+    },
+    {
+      "title": "Call and write to a colleague",
+      "title_vi": "Nhập vai: gọi điện nhờ việc, rồi viết email",
+      "kind": "roleplay",
+      "speakers": [
+        "Anna",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Anna",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say hello and your name.",
+            "hint_vi": "Chào và nói tên. Gợi ý: This is … speaking."
+          },
+          {
+            "line": 3,
+            "hint": "Say he is out and offer to take a message.",
+            "hint_vi": "Báo ông ấy vắng và hỏi ghi lời nhắn. Gợi ý: Can I take a message?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask her to repeat the email address.",
+            "hint_vi": "Nhờ nhắc lại. Gợi ý: Could you say … again?"
+          },
+          {
+            "line": 7,
+            "hint": "Repeat it to check.",
+            "hint_vi": "Đọc lại để kiểm tra. Gợi ý: Got it. … Right?"
+          },
+          {
+            "line": 9,
+            "hint": "Say you will pass on the message.",
+            "hint_vi": "Hứa chuyển lời. Gợi ý: I'll give him the message."
+          },
+          {
+            "line": 11,
+            "hint": "Say the first line of your email.",
+            "hint_vi": "Nói dòng đầu email. Gợi ý: Dear Mr. Brown, …"
+          },
+          {
+            "line": 13,
+            "hint": "Ask for her phone number.",
+            "hint_vi": "Hỏi số điện thoại. Gợi ý: What is your number?"
+          },
+          {
+            "line": 15,
+            "hint": "Say when you will write.",
+            "hint_vi": "Nói khi nào sẽ viết. Gợi ý: I'll write … before …"
+          },
+          {
+            "line": 17,
+            "hint": "End the call politely.",
+            "hint_vi": "Kết thúc cuộc gọi. Gợi ý: Thanks for calling. Goodbye!"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Hello, this is Anna from the sales team. Can you hear me well?",
+          "vi": "Alo, Anna ở bộ phận bán hàng đây. Bạn nghe rõ không?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Hello, Anna. This is Huy speaking. I can hear you very well.",
+          "vi": "Chào Anna. Huy đây. Tôi nghe bạn rất rõ.",
+          "speaker": "You"
+        },
+        {
+          "text": "Hi Huy. Is Mr. Brown in the office today? I need to talk to him.",
+          "vi": "Chào Huy. Hôm nay ông Brown có ở văn phòng không? Tôi cần nói chuyện với ông ấy.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Sorry, he's out for lunch. Can I take a message?",
+          "vi": "Xin lỗi, ông ấy đi ăn trưa. Tôi ghi lời nhắn giúp nhé?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, please. Could he send me the price list today?",
+          "vi": "Vâng. Ông ấy gửi cho tôi bảng giá hôm nay được không?",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Sure. Could you say your email address again?",
+          "vi": "Được. Bạn đọc lại địa chỉ email được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's anna dot lee at sales-co dot com. Anna is A-N-N-A.",
+          "vi": "Là anna chấm lee a còng sales-co chấm com. Anna là A-N-N-A.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Got it. Anna dot lee at sales-co dot com. Right?",
+          "vi": "Tôi ghi rồi. anna chấm lee a còng sales-co chấm com. Đúng không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, that's right. Thank you, Huy.",
+          "vi": "Vâng, đúng rồi. Cảm ơn Huy.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "You're welcome. I'll give him the message when he's back.",
+          "vi": "Không có gì. Tôi sẽ chuyển lời khi ông ấy về.",
+          "speaker": "You"
+        },
+        {
+          "text": "Great. Please also write him a short email so he doesn't forget.",
+          "vi": "Tốt. Nhờ bạn cũng viết cho ông ấy một email ngắn để ông ấy khỏi quên.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Okay. I'll write: Dear Mr. Brown, Anna called about the price list.",
+          "vi": "Được. Tôi sẽ viết: Kính gửi ông Brown, Anna đã gọi về bảng giá.",
+          "speaker": "You"
+        },
+        {
+          "text": "Perfect. Please add my phone number at the end of the email.",
+          "vi": "Tuyệt. Nhờ thêm số điện thoại của tôi vào cuối email.",
+          "speaker": "Anna"
+        },
+        {
+          "text": "Of course. What is your number?",
+          "vi": "Tất nhiên. Số của bạn là gì?",
+          "speaker": "You"
+        },
+        {
+          "text": "It's 0988 765 432. Thanks for your help, Huy!",
+          "vi": "Là 0988 765 432. Cảm ơn bạn đã giúp, Huy!",
+          "speaker": "Anna"
+        },
+        {
+          "text": "I'll write to Mr. Brown before five o'clock today.",
+          "vi": "Tôi sẽ viết cho ông Brown trước năm giờ hôm nay.",
+          "speaker": "You"
+        },
+        {
+          "text": "Wonderful. Talk to you soon!",
+          "vi": "Tuyệt vời. Nói chuyện với bạn sớm nhé!",
+          "speaker": "Anna"
+        },
+        {
+          "text": "No problem. Thanks for calling, Anna. Goodbye!",
+          "vi": "Không có gì. Cảm ơn bạn đã gọi, Anna. Tạm biệt!",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You answer the office phone and your boss is out. What do you say?",
+          "options": [
+            "Sorry, he's out for lunch. Can I take a message?",
+            "He is a lunch.",
+            "Nobody is here ever.",
+            "Call a different year."
+          ],
+          "answer": 0,
+          "evidence": "Can I take a message?",
+          "explain_vi": "Báo vắng rồi hỏi ghi lời nhắn là lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You do not catch the email address. What do you say?",
+          "options": [
+            "Your email is bad.",
+            "Could you say your email address again?",
+            "Write it on the wall.",
+            "I don't use email."
+          ],
+          "answer": 1,
+          "evidence": "Could you say your email address again?",
+          "explain_vi": "Nhờ nhắc lại thay vì đoán sai."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"Anna is A-N-N-A.\" Why does she say that?",
+          "options": [
+            "To tell you her age",
+            "To show she is angry",
+            "To spell her name so you write it correctly",
+            "To say goodbye"
+          ],
+          "answer": 2,
+          "evidence": "Anna is A-N-N-A.",
+          "explain_vi": "Đánh vần để người nghe viết đúng."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Anna says, \"so he doesn't forget.\" What does she want from the email?",
+          "options": [
+            "A holiday for Mr. Brown",
+            "A new price",
+            "An answer today",
+            "A reminder for Mr. Brown"
+          ],
+          "answer": 3,
+          "evidence": "so he doesn't forget",
+          "explain_vi": "Email nhắc để người nhận không quên."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which opening is best for a short work email?",
+          "options": [
+            "Dear Mr. Brown, Anna called about the price list.",
+            "Hey you, price list now.",
+            "Brown! Wake up!",
+            "Hello hello hello."
+          ],
+          "answer": 0,
+          "evidence": "Dear Mr. Brown",
+          "explain_vi": "\"Dear + tên\" là cách mở email lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "How do you end the call kindly?",
+          "options": [
+            "I am done. Bye.",
+            "Thanks for calling, Anna. Goodbye!",
+            "Stop calling me.",
+            "Goodbye is long."
+          ],
+          "answer": 1,
+          "evidence": "Thanks for calling",
+          "explain_vi": "Cảm ơn người gọi rồi chào."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sales team",
+          "vi": "bộ phận bán hàng"
+        },
+        {
+          "word": "price list",
+          "vi": "bảng giá"
+        },
+        {
+          "word": "dot",
+          "vi": "chấm"
+        },
+        {
+          "word": "email address",
+          "vi": "địa chỉ email"
+        },
+        {
+          "word": "forget",
+          "vi": "quên"
+        },
+        {
+          "word": "office",
+          "vi": "văn phòng"
+        },
+        {
+          "word": "Dear",
+          "vi": "kính gửi"
+        }
+      ],
+      "est_minutes": 20,
+      "speak": {
+        "q": "Imagine your friend is not home and you answer their phone. Take a message for them.",
+        "q_vi": "Tưởng tượng bạn của bạn không ở nhà và bạn nghe điện thoại thay. Hãy ghi lời nhắn cho họ.",
+        "sample": "Hello, this is Linh speaking. Sorry, Tom is not here. Can I take a message? Please tell me your name and your number. I will ask him to call you back tonight.",
+        "sample_vi": "Alo, Linh đây. Xin lỗi, Tom không có nhà. Tôi ghi lời nhắn giúp bạn nhé? Xin cho tôi biết tên và số của bạn. Tôi sẽ nhờ anh ấy gọi lại tối nay."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, this is Nam speaking.",
+      "vi": "Alo, Nam đây."
+    },
+    {
+      "text": "Could I speak to Ms. Hanna, please?",
+      "vi": "Cho tôi nói chuyện với cô Hanna được không?"
+    },
+    {
+      "text": "Who's calling, please?",
+      "vi": "Xin hỏi ai đang gọi ạ?"
+    },
+    {
+      "text": "Could you hold on a moment?",
+      "vi": "Bạn chờ một chút được không?"
+    },
+    {
+      "text": "Sorry, could you say that again?",
+      "vi": "Xin lỗi, bạn nhắc lại được không?"
+    },
+    {
+      "text": "Could you speak more slowly, please?",
+      "vi": "Bạn nói chậm hơn được không?"
+    },
+    {
+      "text": "Can I take a message?",
+      "vi": "Tôi ghi lời nhắn giúp bạn nhé?"
+    },
+    {
+      "text": "Please ask her to call me back.",
+      "vi": "Nhờ cô ấy gọi lại cho tôi."
+    },
+    {
+      "text": "My number is 0912 345 678.",
+      "vi": "Số của tôi là 0912 345 678."
+    },
+    {
+      "text": "Thanks for calling. Goodbye!",
+      "vi": "Cảm ơn đã gọi. Tạm biệt!"
+    },
+    {
+      "text": "Good morning, Sunrise Travel. How can I help you?",
+      "vi": "Chào buổi sáng, Sunrise Travel. Tôi giúp gì được cho bạn?"
+    },
+    {
+      "text": "Hello, this is Nam speaking. Could I speak to Ms. Hanna, please?",
+      "vi": "Alo, Nam đây. Cho tôi nói chuyện với cô Hanna được không?"
+    },
+    {
+      "text": "Sorry, she's in a meeting right now. Can I take a message?",
+      "vi": "Xin lỗi, cô ấy đang họp. Tôi ghi lời nhắn giúp bạn nhé?"
+    },
+    {
+      "text": "Yes, please ask her to call me back this afternoon.",
+      "vi": "Vâng, nhờ cô ấy gọi lại cho tôi chiều nay."
+    },
+    {
+      "text": "Of course. Could you tell me your number?",
+      "vi": "Được ạ. Bạn cho tôi số điện thoại được không?"
+    },
+    {
+      "text": "My number is 0912 345 678.",
+      "vi": "Số của tôi là 0912 345 678."
+    },
+    {
+      "text": "Sorry, could you say that again more slowly?",
+      "vi": "Xin lỗi, bạn nhắc lại chậm hơn được không?"
+    },
+    {
+      "text": "Sure. Zero nine one two, three four five, six seven eight.",
+      "vi": "Được. Không chín một hai, ba bốn năm, sáu bảy tám."
+    },
+    {
+      "text": "Thank you, Mr. Nam. I'll tell her as soon as she's free.",
+      "vi": "Cảm ơn anh Nam. Tôi sẽ báo cô ấy ngay khi cô ấy rảnh."
+    },
+    {
+      "text": "Could you also tell her it's about the hotel booking for next week?",
+      "vi": "Bạn nhắn thêm giúp là việc về đặt khách sạn tuần sau nhé?"
+    },
+    {
+      "text": "Yes, the hotel booking for next week. I have written it down.",
+      "vi": "Vâng, đặt khách sạn tuần sau. Tôi đã ghi lại rồi."
+    },
+    {
+      "text": "Thanks for your help. Goodbye!",
+      "vi": "Cảm ơn bạn đã giúp. Tạm biệt!"
+    },
+    {
+      "text": "Hello? Is that the Green Cafe?",
+      "vi": "Alo? Có phải quán Green Cafe không?"
+    },
+    {
+      "text": "Sorry, I think you have the wrong number.",
+      "vi": "Xin lỗi, tôi nghĩ bạn gọi nhầm số rồi."
+    },
+    {
+      "text": "Oh, sorry! Is this 0909 111 222?",
+      "vi": "Ồ, xin lỗi! Đây có phải số 0909 111 222 không?"
+    },
+    {
+      "text": "No, this is 0909 111 227. Seven, not two.",
+      "vi": "Không, đây là 0909 111 227. Số bảy chứ không phải hai."
+    },
+    {
+      "text": "I see. Sorry to bother you. Goodbye!",
+      "vi": "Tôi hiểu rồi. Xin lỗi đã làm phiền. Tạm biệt!"
+    },
+    {
+      "text": "Hello, is this the Green Cafe now? The line is bad.",
+      "vi": "Alo, bây giờ có phải Green Cafe không? Sóng yếu quá."
+    },
+    {
+      "text": "Yes, this is the Green Cafe. Sorry, I can't hear you well.",
+      "vi": "Vâng, đây là Green Cafe. Xin lỗi, tôi nghe không rõ."
+    },
+    {
+      "text": "I'd like to book a table for six people on Saturday.",
+      "vi": "Tôi muốn đặt một bàn sáu người vào thứ Bảy."
+    },
+    {
+      "text": "Sorry, the line is breaking up. Could you send us an email?",
+      "vi": "Xin lỗi, sóng đang chập chờn. Bạn gửi email cho chúng tôi được không?"
+    },
+    {
+      "text": "Sure. What's your email address?",
+      "vi": "Được. Địa chỉ email của bạn là gì?"
+    },
+    {
+      "text": "It's hello at green-cafe dot com. That's h-e-l-l-o.",
+      "vi": "Là hello a còng green-cafe chấm com. H-E-L-L-O."
+    },
+    {
+      "text": "Got it. I'll write to you today.",
+      "vi": "Tôi ghi rồi. Hôm nay tôi sẽ viết cho bạn."
+    },
+    {
+      "text": "Please write your name, the date, and the time.",
+      "vi": "Xin bạn ghi tên, ngày và giờ."
+    },
+    {
+      "text": "Okay. I'll also add my phone number.",
+      "vi": "Vâng. Tôi cũng sẽ thêm số điện thoại."
+    },
+    {
+      "text": "Perfect. We usually reply within one hour.",
+      "vi": "Tuyệt. Chúng tôi thường trả lời trong vòng một giờ."
+    },
+    {
+      "text": "One more thing: do you have a quiet table near the window?",
+      "vi": "Còn một điều nữa: bạn có bàn yên tĩnh gần cửa sổ không?"
+    },
+    {
+      "text": "Yes, we'll keep the table by the window for your group.",
+      "vi": "Có, chúng tôi sẽ giữ bàn gần cửa sổ cho nhóm bạn."
+    },
+    {
+      "text": "Thank you so much for your help.",
+      "vi": "Cảm ơn bạn rất nhiều."
+    },
+    {
+      "text": "You're welcome. Have a nice day!",
+      "vi": "Không có gì. Chúc bạn một ngày tốt lành!"
+    },
+    {
+      "text": "Hello, this is Anna from the sales team. Can you hear me well?",
+      "vi": "Alo, Anna ở bộ phận bán hàng đây. Bạn nghe rõ không?"
+    },
+    {
+      "text": "Hello, Anna. This is Huy speaking. I can hear you very well.",
+      "vi": "Chào Anna. Huy đây. Tôi nghe bạn rất rõ."
+    },
+    {
+      "text": "Hi Huy. Is Mr. Brown in the office today? I need to talk to him.",
+      "vi": "Chào Huy. Hôm nay ông Brown có ở văn phòng không? Tôi cần nói chuyện với ông ấy."
+    },
+    {
+      "text": "Sorry, he's out for lunch. Can I take a message?",
+      "vi": "Xin lỗi, ông ấy đi ăn trưa. Tôi ghi lời nhắn giúp nhé?"
+    },
+    {
+      "text": "Yes, please. Could he send me the price list today?",
+      "vi": "Vâng. Ông ấy gửi cho tôi bảng giá hôm nay được không?"
+    },
+    {
+      "text": "Sure. Could you say your email address again?",
+      "vi": "Được. Bạn đọc lại địa chỉ email được không?"
+    },
+    {
+      "text": "It's anna dot lee at sales-co dot com. Anna is A-N-N-A.",
+      "vi": "Là anna chấm lee a còng sales-co chấm com. Anna là A-N-N-A."
+    },
+    {
+      "text": "Got it. Anna dot lee at sales-co dot com. Right?",
+      "vi": "Tôi ghi rồi. anna chấm lee a còng sales-co chấm com. Đúng không?"
+    },
+    {
+      "text": "Yes, that's right. Thank you, Huy.",
+      "vi": "Vâng, đúng rồi. Cảm ơn Huy."
+    },
+    {
+      "text": "You're welcome. I'll give him the message when he's back.",
+      "vi": "Không có gì. Tôi sẽ chuyển lời khi ông ấy về."
+    },
+    {
+      "text": "Great. Please also write him a short email so he doesn't forget.",
+      "vi": "Tốt. Nhờ bạn cũng viết cho ông ấy một email ngắn để ông ấy khỏi quên."
+    },
+    {
+      "text": "Okay. I'll write: Dear Mr. Brown, Anna called about the price list.",
+      "vi": "Được. Tôi sẽ viết: Kính gửi ông Brown, Anna đã gọi về bảng giá."
+    },
+    {
+      "text": "Perfect. Please add my phone number at the end of the email.",
+      "vi": "Tuyệt. Nhờ thêm số điện thoại của tôi vào cuối email."
+    },
+    {
+      "text": "Of course. What is your number?",
+      "vi": "Tất nhiên. Số của bạn là gì?"
+    },
+    {
+      "text": "It's 0988 765 432. Thanks for your help, Huy!",
+      "vi": "Là 0988 765 432. Cảm ơn bạn đã giúp, Huy!"
+    },
+    {
+      "text": "I'll write to Mr. Brown before five o'clock today.",
+      "vi": "Tôi sẽ viết cho ông Brown trước năm giờ hôm nay."
+    },
+    {
+      "text": "Wonderful. Talk to you soon!",
+      "vi": "Tuyệt vời. Nói chuyện với bạn sớm nhé!"
+    },
+    {
+      "text": "No problem. Thanks for calling, Anna. Goodbye!",
+      "vi": "Không có gì. Cảm ơn bạn đã gọi, Anna. Tạm biệt!"
+    }
+  ]
+}

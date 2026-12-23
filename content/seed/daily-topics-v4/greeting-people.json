@@ -1,0 +1,1015 @@
+{
+ "title": "Greeting people",
+ "title_vi": "Chào hỏi theo giờ và người",
+ "group": "Chào hỏi & làm quen",
+ "cefr": "A2",
+ "topic": "greetings",
+ "goals": [
+  "Chào đúng giờ: Good morning / afternoon / evening",
+  "Chào bạn thân, đồng nghiệp và người lớn tuổi đúng mức thân mật",
+  "Nói \"Nice to meet you\" khi gặp lần đầu",
+  "Hỏi lại tên hoặc lời chào khi nghe không rõ"
+ ],
+ "lessons": [
+  {
+   "title": "Hello at any time",
+   "title_vi": "Mẫu chào theo giờ và người",
+   "kind": "phrases",
+   "speakers": [
+    "Ben",
+    "Linh"
+   ],
+   "phrases": [
+    {
+     "text": "Good morning! How are you today?",
+     "vi": "Chào buổi sáng! Hôm nay bạn thế nào?",
+     "use_vi": "Chào trước 12 giờ trưa, ai cũng dùng được.",
+     "register": "neutral"
+    },
+    {
+     "text": "Good afternoon. Nice to see you.",
+     "vi": "Chào buổi chiều. Rất vui gặp bạn.",
+     "use_vi": "Chào từ 12 giờ đến khoảng 6 giờ chiều.",
+     "register": "polite"
+    },
+    {
+     "text": "Good evening. How was your day?",
+     "vi": "Chào buổi tối. Hôm nay bạn thế nào?",
+     "use_vi": "Chào khi gặp ai đó vào buổi tối.",
+     "register": "polite"
+    },
+    {
+     "text": "Hi! How's it going?",
+     "vi": "Chào! Dạo này sao rồi?",
+     "use_vi": "Chào bạn bè, đồng nghiệp thân.",
+     "register": "casual"
+    },
+    {
+     "text": "Hey, good to see you!",
+     "vi": "Này, vui được gặp bạn!",
+     "use_vi": "Chào bạn thân khi gặp lại.",
+     "register": "casual"
+    },
+    {
+     "text": "Hello, Mr. Brown. Nice to see you again.",
+     "vi": "Chào ông Brown. Rất vui gặp lại ông.",
+     "use_vi": "Chào người lớn tuổi hoặc sếp.",
+     "register": "polite"
+    },
+    {
+     "text": "It is nice to meet you. I am Ben.",
+     "vi": "Rất vui được gặp bạn. Tôi là Ben.",
+     "use_vi": "Chào lần đầu gặp.",
+     "register": "polite"
+    },
+    {
+     "text": "Long time no see! How have you been?",
+     "vi": "Lâu rồi không gặp! Dạo này bạn thế nào?",
+     "use_vi": "Gặp lại người đã lâu không gặp.",
+     "register": "casual"
+    },
+    {
+     "text": "Sorry, what's your name again?",
+     "vi": "Xin lỗi, bạn tên gì nhỉ?",
+     "use_vi": "Quên tên người ta.",
+     "register": "neutral"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Can you repeat it?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nhắc lại được không?",
+     "use_vi": "Nghe không rõ lời chào.",
+     "register": "neutral"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Good morning, Linh!",
+     "vi": "Chào buổi sáng, Linh!",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Good morning, Ben. How's it going?",
+     "vi": "Chào buổi sáng, Ben. Dạo này sao rồi?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Pretty good, thanks. Long time no see!",
+     "vi": "Khá tốt, cảm ơn. Lâu rồi không gặp!",
+     "speaker": "Ben"
+    },
+    {
+     "text": "I know! Have you met my boss, Mr. Brown?",
+     "vi": "Đúng vậy! Bạn gặp sếp tôi, ông Brown, chưa?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "No, not yet. Nice to meet you, Mr. Brown.",
+     "vi": "Chưa. Rất vui được gặp ông, ông Brown.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Sorry, what did you say your name was?",
+     "vi": "Xin lỗi, bạn nói tên bạn là gì nhỉ?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "I'm Ben. Nice to meet you too.",
+     "vi": "Tôi là Ben. Tôi cũng rất vui được gặp.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Linh, are you free for lunch this afternoon?",
+     "vi": "Linh, chiều nay bạn rảnh ăn trưa không?",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Can you say it again?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói lại được không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Are you free for lunch this afternoon?",
+     "vi": "Chiều nay bạn rảnh ăn trưa không?",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Yes, I'd love to. See you at noon.",
+     "vi": "Có, tôi rất muốn. Hẹn gặp lúc trưa.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Great. Good evening is too far away! See you soon.",
+     "vi": "Tuyệt. Buổi tối còn xa lắm! Hẹn gặp sớm.",
+     "speaker": "Ben"
+    },
+    {
+     "text": "Good to see you both. Have a great day!",
+     "vi": "Vui được gặp cả hai. Chúc một ngày tốt lành!",
+     "speaker": "Linh"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You see your close friend in the morning. What is the most natural greeting?",
+     "options": [
+      "Good evening, sir.",
+      "Hello, Mr. Brown.",
+      "What is your name again?",
+      "Hey, good to see you!"
+     ],
+     "answer": 3,
+     "evidence": "Hey, good to see you!",
+     "explain_vi": "Với bạn thân, dùng câu thân mật. 'Good evening, sir' quá trang trọng và sai giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You meet your boss, Mr. Brown, in the lobby. Which greeting is better?",
+     "options": [
+      "Hello, Mr. Brown. Nice to see you again.",
+      "Hey, what's up?",
+      "Yo, long time no see!",
+      "Hi there, buddy."
+     ],
+     "answer": 0,
+     "evidence": "Hello, Mr. Brown. Nice to see you again.",
+     "explain_vi": "Với sếp hoặc người lớn tuổi, gọi tên có chức danh và dùng câu lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Someone says, \"Good evening.\" What time of day is it most likely?",
+     "options": [
+      "Early in the morning.",
+      "In the evening, after work.",
+      "At noon.",
+      "In the middle of the night."
+     ],
+     "answer": 1,
+     "evidence": "Good evening.",
+     "explain_vi": "'Good evening' dùng khi gặp nhau buổi tối."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You do not remember a person's name. What do you say?",
+     "options": [
+      "Hey, you!",
+      "Good morning, no name.",
+      "Sorry, what's your name again?",
+      "I don't want to know."
+     ],
+     "answer": 2,
+     "evidence": "Sorry, what's your name again?",
+     "explain_vi": "Xin lỗi rồi hỏi lại tên là cách lịch sự và tự nhiên."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "A friend says, \"Long time no see!\" What does the friend mean?",
+     "options": [
+      "We met yesterday.",
+      "I am leaving now.",
+      "I do not see you.",
+      "We have not met for a long time."
+     ],
+     "answer": 3,
+     "evidence": "Long time no see!",
+     "explain_vi": "Câu này nghĩa là lâu rồi chưa gặp."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You hear a greeting but the noise is loud. What do you say?",
+     "options": [
+      "Sorry, I didn't catch that.",
+      "Yes, I'm a bus.",
+      "Goodbye now.",
+      "Please be quiet forever."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, I didn't catch that.",
+     "explain_vi": "Nghe không rõ thì xin lỗi và nhờ nói lại."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "meet",
+     "vi": "gặp"
+    },
+    {
+     "word": "boss",
+     "vi": "sếp"
+    },
+    {
+     "word": "afternoon",
+     "vi": "buổi chiều"
+    },
+    {
+     "word": "evening",
+     "vi": "buổi tối"
+    },
+    {
+     "word": "again",
+     "vi": "lại"
+    },
+    {
+     "word": "catch",
+     "vi": "nghe được"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "Meeting at the office",
+   "title_vi": "Gặp đồng nghiệp, nghe nhầm tên",
+   "kind": "dialogue",
+   "speakers": [
+    "Anna",
+    "Tuan"
+   ],
+   "sentences": [
+    {
+     "text": "Good morning! Welcome to our office. You must be Tuan.",
+     "vi": "Chào buổi sáng! Chào mừng đến văn phòng. Chắc bạn là Tuấn.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Yes, that's me. It is nice to meet you.",
+     "vi": "Vâng, là tôi. Rất vui được gặp bạn.",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "I'm Anna from the sales team.",
+     "vi": "Tôi là Anna ở đội kinh doanh.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Sorry, was that Hannah or Anna?",
+     "vi": "Xin lỗi, là Hannah hay Anna?",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Anna. Just Anna, no H.",
+     "vi": "Anna. Chỉ Anna, không có H.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Got it. Anna. Good to meet you.",
+     "vi": "Hiểu rồi. Anna. Rất vui gặp bạn.",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Come with me. I will introduce you to our manager, Ms. Green.",
+     "vi": "Đi với tôi. Tôi giới thiệu bạn với quản lý của chúng ta, chị Green.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Good afternoon, Ms. Green. I'm Tuan, the new designer.",
+     "vi": "Chào chị Green. Tôi là Tuấn, nhân viên thiết kế mới.",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Hello, Tuan. Welcome to the team.",
+     "vi": "Chào Tuấn. Chào mừng đến với đội.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Thank you. I'm happy to be here.",
+     "vi": "Cảm ơn chị. Tôi rất vui khi ở đây.",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Hey Mike! Come and say hi to Tuan.",
+     "vi": "Này Mike! Lại chào Tuấn đi.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Hi Mike! How's it going?",
+     "vi": "Chào Mike! Dạo này sao rồi?",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Hey! Sorry, I can't hear you. The printer is so loud.",
+     "vi": "Chào! Xin lỗi, tôi không nghe được. Máy in ồn quá.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "I said, how's it going?",
+     "vi": "Tôi hỏi là dạo này sao rồi?",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Oh, great, thanks! Nice to meet you, Tuan.",
+     "vi": "Ồ, tốt lắm, cảm ơn! Rất vui gặp bạn, Tuấn.",
+     "speaker": "Anna"
+    },
+    {
+     "text": "Same here. Is it always this noisy?",
+     "vi": "Tôi cũng vậy. Ở đây lúc nào cũng ồn vậy à?",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Only in the morning, when everyone prints their papers. See you at lunch!",
+     "vi": "Chỉ buổi sáng thôi. Hẹn gặp bữa trưa!",
+     "speaker": "Anna"
+    },
+    {
+     "text": "See you then. Thanks for the help, Anna. It is a big help on my first day.",
+     "vi": "Hẹn gặp lại. Cảm ơn bạn đã giúp, Anna. Giúp tôi nhiều trong ngày đầu.",
+     "speaker": "Tuan"
+    },
+    {
+     "text": "Anytime! Enjoy your first day, Tuan. Ask me if you need anything.",
+     "vi": "Luôn sẵn lòng! Chúc bạn ngày đầu vui vẻ, Tuấn. Cần gì cứ hỏi tôi.",
+     "speaker": "Anna"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Tuan asks, \"Was that Hannah or Anna?\" What does he want?",
+     "options": [
+      "He wants to leave.",
+      "He wants coffee.",
+      "He wants a new job.",
+      "He wants to know the exact name."
+     ],
+     "answer": 3,
+     "evidence": "Sorry, was that Hannah or Anna?",
+     "explain_vi": "Anh ấy chưa nghe rõ nên hỏi lại để chắc tên."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You meet your manager, Ms. Green, in the afternoon. What do you say?",
+     "options": [
+      "Good afternoon, Ms. Green.",
+      "Hey, Green!",
+      "Good morning, buddy.",
+      "What's up, girl?"
+     ],
+     "answer": 0,
+     "evidence": "Good afternoon, Ms. Green.",
+     "explain_vi": "Với quản lý, chào đúng giờ và gọi tên có chức danh."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You meet a new teammate. Which greeting is better?",
+     "options": [
+      "Who are you?",
+      "Nice to meet you. I'm happy to be here.",
+      "Hey, new guy.",
+      "I don't care."
+     ],
+     "answer": 1,
+     "evidence": "I'm happy to be here.",
+     "explain_vi": "Câu chào mở đầu tử tế giúp tạo ấn tượng tốt."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Mike says, \"I can't hear you.\" What is the problem?",
+     "options": [
+      "Mike is angry.",
+      "Mike does not know Tuan.",
+      "The printer is too loud.",
+      "It is lunch time."
+     ],
+     "answer": 2,
+     "evidence": "The printer is so loud.",
+     "explain_vi": "Mike nghe không rõ vì máy in ồn."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A coworker speaks, but it is loud. You cannot hear. What do you say?",
+     "options": [
+      "Stop talking.",
+      "I am a printer.",
+      "Good night.",
+      "Sorry, could you say that again?"
+     ],
+     "answer": 3,
+     "evidence": "I said, how's it going?",
+     "explain_vi": "Khi nghe không rõ, hỏi lại lịch sự, người kia sẽ nói lại."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Someone says, \"Welcome to the team.\" What do you say?",
+     "options": [
+      "Thank you. I'm happy to be here.",
+      "I don't know you.",
+      "Goodbye.",
+      "Where is my money?"
+     ],
+     "answer": 0,
+     "evidence": "Thank you. I'm happy to be here.",
+     "explain_vi": "Cảm ơn và nói bạn vui là cách đáp tự nhiên."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "manager",
+     "vi": "quản lý"
+    },
+    {
+     "word": "designer",
+     "vi": "nhân viên thiết kế"
+    },
+    {
+     "word": "team",
+     "vi": "đội, nhóm"
+    },
+    {
+     "word": "welcome",
+     "vi": "chào mừng"
+    },
+    {
+     "word": "printer",
+     "vi": "máy in"
+    },
+    {
+     "word": "noisy",
+     "vi": "ồn ào"
+    },
+    {
+     "word": "lunch",
+     "vi": "bữa trưa"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Greeting the neighbors",
+   "title_vi": "Nhập vai: chào hàng xóm trên đường",
+   "kind": "roleplay",
+   "speakers": [
+    "Mr. Lee",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Good morning, my new neighbor! Beautiful day, isn't it?",
+     "vi": "Chào buổi sáng, hàng xóm mới! Hôm nay đẹp trời nhỉ?",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "Good morning, Mr. Lee. Yes, it is a lovely day.",
+     "vi": "Chào ông Lee. Vâng, một ngày đáng yêu.",
+     "speaker": "You"
+    },
+    {
+     "text": "How are you? I haven't seen you for a week.",
+     "vi": "Bạn khỏe không? Cả tuần rồi tôi chưa gặp bạn.",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "I'm fine, thanks. I was away on a trip. And you?",
+     "vi": "Tôi khỏe, cảm ơn. Tôi đi xa một chuyến. Còn ông?",
+     "speaker": "You"
+    },
+    {
+     "text": "Very well. Oh, this is my daughter, Kate.",
+     "vi": "Rất khỏe. À, đây là con gái tôi, Kate.",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "It is nice to meet you, Kate. I am your neighbor.",
+     "vi": "Rất vui được gặp cháu, Kate. Tôi là hàng xóm.",
+     "speaker": "You"
+    },
+    {
+     "text": "Hi! Sorry, what's your name?",
+     "vi": "Chào! Xin lỗi, bạn tên gì?",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "My name is Minh. I live in the blue house.",
+     "vi": "Tôi tên Minh. Tôi sống ở nhà màu xanh.",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Can you say it again?",
+     "vi": "Xin lỗi, cháu chưa nghe rõ. Bạn nói lại được không?",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "It is Minh. M-I-N-H.",
+     "vi": "Là Minh. M-I-N-H.",
+     "speaker": "You"
+    },
+    {
+     "text": "Nice to meet you, Minh. Are you free for tea tomorrow?",
+     "vi": "Rất vui gặp bạn, Minh. Mai bạn rảnh uống trà không?",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "I'd love to. What time should I come?",
+     "vi": "Tôi rất muốn. Tôi nên đến lúc mấy giờ?",
+     "speaker": "You"
+    },
+    {
+     "text": "Around four in the afternoon, after my nap.",
+     "vi": "Khoảng bốn giờ chiều, sau giấc ngủ trưa.",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "Perfect. Should I bring some cake?",
+     "vi": "Tuyệt. Tôi mang theo bánh nhé?",
+     "speaker": "You"
+    },
+    {
+     "text": "That is kind of you. Cake is always welcome!",
+     "vi": "Bạn tốt quá. Bánh thì lúc nào cũng được hoan nghênh!",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "Perfect. See you tomorrow, Mr. Lee!",
+     "vi": "Tuyệt. Hẹn mai gặp ông, ông Lee!",
+     "speaker": "You"
+    },
+    {
+     "text": "Have a nice day, Minh! Say hello to your family.",
+     "vi": "Chúc bạn ngày tốt lành, Minh! Gửi lời chào gia đình bạn.",
+     "speaker": "Mr. Lee"
+    },
+    {
+     "text": "You too, Mr. Lee. Goodbye, Kate! Have a good day at school!",
+     "vi": "Ông cũng vậy. Tạm biệt cháu, Kate! Chúc đi học vui!",
+     "speaker": "You"
+    },
+    {
+     "text": "Bye, Minh! See you tomorrow!",
+     "vi": "Tạm biệt Minh! Mai gặp!",
+     "speaker": "Mr. Lee"
+    }
+   ],
+   "roleplay": {
+    "partner": "Mr. Lee",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Greet Mr. Lee and agree with him.",
+      "hint_vi": "Chào ông Lee và đồng ý. Gợi ý: Good morning, Mr. Lee. Yes, it is."
+     },
+     {
+      "line": 3,
+      "hint": "Say you are fine, you were away. Ask how he is.",
+      "hint_vi": "Nói bạn khỏe, bạn đi xa; hỏi lại ông. Gợi ý: I'm fine, thanks. And you?"
+     },
+     {
+      "line": 5,
+      "hint": "Greet Kate.",
+      "hint_vi": "Chào Kate. Gợi ý: Nice to meet you, Kate."
+     },
+     {
+      "line": 7,
+      "hint": "Say your name and where you live.",
+      "hint_vi": "Nói tên và nơi ở. Gợi ý: My name is … I live in …"
+     },
+     {
+      "line": 9,
+      "hint": "Spell your name.",
+      "hint_vi": "Đánh vần tên. Gợi ý: It's M-I-N-H."
+     },
+     {
+      "line": 11,
+      "hint": "Accept the tea invitation and ask the time.",
+      "hint_vi": "Nhận lời mời trà và hỏi giờ. Gợi ý: I'd love to. What time?"
+     },
+     {
+      "line": 13,
+      "hint": "Offer to bring some cake.",
+      "hint_vi": "Đề nghị mang bánh. Gợi ý: Should I bring some cake?"
+     },
+     {
+      "line": 15,
+      "hint": "Agree on the time.",
+      "hint_vi": "Đồng ý với giờ hẹn. Gợi ý: Perfect. See you tomorrow!"
+     },
+     {
+      "line": 17,
+      "hint": "Say goodbye to both.",
+      "hint_vi": "Chào tạm biệt cả hai. Gợi ý: You too. Goodbye, Kate!"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Mr. Lee says, \"Good morning! Beautiful day, isn't it?\" What do you say?",
+     "options": [
+      "Who are you?",
+      "Good night.",
+      "I don't talk.",
+      "Good morning, Mr. Lee. Yes, it is a lovely day."
+     ],
+     "answer": 3,
+     "evidence": "Good morning, Mr. Lee. Yes, it is a lovely day.",
+     "explain_vi": "Chào lại và đồng ý với nhận xét là cách mở chuyện tự nhiên."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Kate says, \"I didn't catch that.\" What does she want?",
+     "options": [
+      "She wants him to say his name again.",
+      "She wants tea.",
+      "She wants to leave.",
+      "She wants a gift."
+     ],
+     "answer": 0,
+     "evidence": "Sorry, I didn't catch that.",
+     "explain_vi": "Kate chưa nghe rõ tên nên nhờ nói lại."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "An older neighbor greets you. Which reply is better?",
+     "options": [
+      "Hey, old man.",
+      "Good morning, Mr. Lee. How are you?",
+      "Yo, what's up?",
+      "Whatever."
+     ],
+     "answer": 1,
+     "evidence": "Good morning, Mr. Lee.",
+     "explain_vi": "Với người lớn tuổi, gọi tên có chức danh và hỏi thăm."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to say your name clearly. What can you do?",
+     "options": [
+      "Say nothing.",
+      "Say goodbye.",
+      "Say it and spell it: M-I-N-H.",
+      "Say your age."
+     ],
+     "answer": 2,
+     "evidence": "M-I-N-H.",
+     "explain_vi": "Đánh vần tên giúp người nghe hiểu đúng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Mr. Lee says, \"Are you free for tea tomorrow?\" What does he ask?",
+     "options": [
+      "If you are cheap.",
+      "If you are hungry now.",
+      "If you have a new house.",
+      "If you are not busy tomorrow."
+     ],
+     "answer": 3,
+     "evidence": "Are you free for tea tomorrow?",
+     "explain_vi": "'Free' ở đây là rảnh."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You cannot come to the tea time. What do you say?",
+     "options": [
+      "I'm sorry, I can't tomorrow. How about Friday?",
+      "No. Never.",
+      "I'm a tea.",
+      "Bye forever."
+     ],
+     "answer": 0,
+     "evidence": "Are you free for tea tomorrow?",
+     "explain_vi": "Từ chối lịch sự và đề nghị ngày khác."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "neighbor",
+     "vi": "hàng xóm"
+    },
+    {
+     "word": "daughter",
+     "vi": "con gái"
+    },
+    {
+     "word": "week",
+     "vi": "tuần"
+    },
+    {
+     "word": "trip",
+     "vi": "chuyến đi"
+    },
+    {
+     "word": "free",
+     "vi": "rảnh"
+    },
+    {
+     "word": "perfect",
+     "vi": "tuyệt"
+    },
+    {
+     "word": "around",
+     "vi": "khoảng"
+    }
+   ],
+   "speak": {
+    "q": "Imagine you meet a new neighbor in the morning. Greet them, say your name and ask how they are.",
+    "q_vi": "Hãy tưởng tượng bạn gặp hàng xóm mới vào buổi sáng. Chào, nói tên và hỏi thăm.",
+    "sample": "Good morning! My name is Minh. I live in the blue house. Nice to meet you. How are you today?",
+    "sample_vi": "Chào buổi sáng! Tôi tên Minh. Tôi sống ở nhà màu xanh. Rất vui gặp bạn. Hôm nay bạn khỏe không?"
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Good morning! How are you today?",
+   "vi": "Chào buổi sáng! Hôm nay bạn thế nào?"
+  },
+  {
+   "text": "Good afternoon. Nice to see you.",
+   "vi": "Chào buổi chiều. Rất vui gặp bạn."
+  },
+  {
+   "text": "Good evening. How was your day?",
+   "vi": "Chào buổi tối. Hôm nay bạn thế nào?"
+  },
+  {
+   "text": "Hi! How's it going?",
+   "vi": "Chào! Dạo này sao rồi?"
+  },
+  {
+   "text": "Hey, good to see you!",
+   "vi": "Này, vui được gặp bạn!"
+  },
+  {
+   "text": "Hello, Mr. Brown. Nice to see you again.",
+   "vi": "Chào ông Brown. Rất vui gặp lại ông."
+  },
+  {
+   "text": "It is nice to meet you. I am Ben.",
+   "vi": "Rất vui được gặp bạn. Tôi là Ben."
+  },
+  {
+   "text": "Long time no see! How have you been?",
+   "vi": "Lâu rồi không gặp! Dạo này bạn thế nào?"
+  },
+  {
+   "text": "Sorry, what's your name again?",
+   "vi": "Xin lỗi, bạn tên gì nhỉ?"
+  },
+  {
+   "text": "Sorry, I didn't catch that. Can you repeat it?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nhắc lại được không?"
+  },
+  {
+   "text": "Good morning, Linh!",
+   "vi": "Chào buổi sáng, Linh!"
+  },
+  {
+   "text": "Good morning, Ben. How's it going?",
+   "vi": "Chào buổi sáng, Ben. Dạo này sao rồi?"
+  },
+  {
+   "text": "Pretty good, thanks. Long time no see!",
+   "vi": "Khá tốt, cảm ơn. Lâu rồi không gặp!"
+  },
+  {
+   "text": "I know! Have you met my boss, Mr. Brown?",
+   "vi": "Đúng vậy! Bạn gặp sếp tôi, ông Brown, chưa?"
+  },
+  {
+   "text": "No, not yet. Nice to meet you, Mr. Brown.",
+   "vi": "Chưa. Rất vui được gặp ông, ông Brown."
+  },
+  {
+   "text": "Sorry, what did you say your name was?",
+   "vi": "Xin lỗi, bạn nói tên bạn là gì nhỉ?"
+  },
+  {
+   "text": "I'm Ben. Nice to meet you too.",
+   "vi": "Tôi là Ben. Tôi cũng rất vui được gặp."
+  },
+  {
+   "text": "Linh, are you free for lunch this afternoon?",
+   "vi": "Linh, chiều nay bạn rảnh ăn trưa không?"
+  },
+  {
+   "text": "Sorry, I didn't catch that. Can you say it again?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói lại được không?"
+  },
+  {
+   "text": "Are you free for lunch this afternoon?",
+   "vi": "Chiều nay bạn rảnh ăn trưa không?"
+  },
+  {
+   "text": "Yes, I'd love to. See you at noon.",
+   "vi": "Có, tôi rất muốn. Hẹn gặp lúc trưa."
+  },
+  {
+   "text": "Great. Good evening is too far away! See you soon.",
+   "vi": "Tuyệt. Buổi tối còn xa lắm! Hẹn gặp sớm."
+  },
+  {
+   "text": "Good to see you both. Have a great day!",
+   "vi": "Vui được gặp cả hai. Chúc một ngày tốt lành!"
+  },
+  {
+   "text": "Good morning! Welcome to our office. You must be Tuan.",
+   "vi": "Chào buổi sáng! Chào mừng đến văn phòng. Chắc bạn là Tuấn."
+  },
+  {
+   "text": "Yes, that's me. It is nice to meet you.",
+   "vi": "Vâng, là tôi. Rất vui được gặp bạn."
+  },
+  {
+   "text": "I'm Anna from the sales team.",
+   "vi": "Tôi là Anna ở đội kinh doanh."
+  },
+  {
+   "text": "Sorry, was that Hannah or Anna?",
+   "vi": "Xin lỗi, là Hannah hay Anna?"
+  },
+  {
+   "text": "Anna. Just Anna, no H.",
+   "vi": "Anna. Chỉ Anna, không có H."
+  },
+  {
+   "text": "Got it. Anna. Good to meet you.",
+   "vi": "Hiểu rồi. Anna. Rất vui gặp bạn."
+  },
+  {
+   "text": "Come with me. I will introduce you to our manager, Ms. Green.",
+   "vi": "Đi với tôi. Tôi giới thiệu bạn với quản lý của chúng ta, chị Green."
+  },
+  {
+   "text": "Good afternoon, Ms. Green. I'm Tuan, the new designer.",
+   "vi": "Chào chị Green. Tôi là Tuấn, nhân viên thiết kế mới."
+  },
+  {
+   "text": "Hello, Tuan. Welcome to the team.",
+   "vi": "Chào Tuấn. Chào mừng đến với đội."
+  },
+  {
+   "text": "Thank you. I'm happy to be here.",
+   "vi": "Cảm ơn chị. Tôi rất vui khi ở đây."
+  },
+  {
+   "text": "Hey Mike! Come and say hi to Tuan.",
+   "vi": "Này Mike! Lại chào Tuấn đi."
+  },
+  {
+   "text": "Hi Mike! How's it going?",
+   "vi": "Chào Mike! Dạo này sao rồi?"
+  },
+  {
+   "text": "Hey! Sorry, I can't hear you. The printer is so loud.",
+   "vi": "Chào! Xin lỗi, tôi không nghe được. Máy in ồn quá."
+  },
+  {
+   "text": "I said, how's it going?",
+   "vi": "Tôi hỏi là dạo này sao rồi?"
+  },
+  {
+   "text": "Oh, great, thanks! Nice to meet you, Tuan.",
+   "vi": "Ồ, tốt lắm, cảm ơn! Rất vui gặp bạn, Tuấn."
+  },
+  {
+   "text": "Same here. Is it always this noisy?",
+   "vi": "Tôi cũng vậy. Ở đây lúc nào cũng ồn vậy à?"
+  },
+  {
+   "text": "Only in the morning, when everyone prints their papers. See you at lunch!",
+   "vi": "Chỉ buổi sáng thôi. Hẹn gặp bữa trưa!"
+  },
+  {
+   "text": "See you then. Thanks for the help, Anna. It is a big help on my first day.",
+   "vi": "Hẹn gặp lại. Cảm ơn bạn đã giúp, Anna. Giúp tôi nhiều trong ngày đầu."
+  },
+  {
+   "text": "Anytime! Enjoy your first day, Tuan. Ask me if you need anything.",
+   "vi": "Luôn sẵn lòng! Chúc bạn ngày đầu vui vẻ, Tuấn. Cần gì cứ hỏi tôi."
+  },
+  {
+   "text": "Good morning, my new neighbor! Beautiful day, isn't it?",
+   "vi": "Chào buổi sáng, hàng xóm mới! Hôm nay đẹp trời nhỉ?"
+  },
+  {
+   "text": "Good morning, Mr. Lee. Yes, it is a lovely day.",
+   "vi": "Chào ông Lee. Vâng, một ngày đáng yêu."
+  },
+  {
+   "text": "How are you? I haven't seen you for a week.",
+   "vi": "Bạn khỏe không? Cả tuần rồi tôi chưa gặp bạn."
+  },
+  {
+   "text": "I'm fine, thanks. I was away on a trip. And you?",
+   "vi": "Tôi khỏe, cảm ơn. Tôi đi xa một chuyến. Còn ông?"
+  },
+  {
+   "text": "Very well. Oh, this is my daughter, Kate.",
+   "vi": "Rất khỏe. À, đây là con gái tôi, Kate."
+  },
+  {
+   "text": "It is nice to meet you, Kate. I am your neighbor.",
+   "vi": "Rất vui được gặp cháu, Kate. Tôi là hàng xóm."
+  },
+  {
+   "text": "Hi! Sorry, what's your name?",
+   "vi": "Chào! Xin lỗi, bạn tên gì?"
+  },
+  {
+   "text": "My name is Minh. I live in the blue house.",
+   "vi": "Tôi tên Minh. Tôi sống ở nhà màu xanh."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Can you say it again?",
+   "vi": "Xin lỗi, cháu chưa nghe rõ. Bạn nói lại được không?"
+  },
+  {
+   "text": "It is Minh. M-I-N-H.",
+   "vi": "Là Minh. M-I-N-H."
+  },
+  {
+   "text": "Nice to meet you, Minh. Are you free for tea tomorrow?",
+   "vi": "Rất vui gặp bạn, Minh. Mai bạn rảnh uống trà không?"
+  },
+  {
+   "text": "I'd love to. What time should I come?",
+   "vi": "Tôi rất muốn. Tôi nên đến lúc mấy giờ?"
+  },
+  {
+   "text": "Around four in the afternoon, after my nap.",
+   "vi": "Khoảng bốn giờ chiều, sau giấc ngủ trưa."
+  },
+  {
+   "text": "Perfect. Should I bring some cake?",
+   "vi": "Tuyệt. Tôi mang theo bánh nhé?"
+  },
+  {
+   "text": "That is kind of you. Cake is always welcome!",
+   "vi": "Bạn tốt quá. Bánh thì lúc nào cũng được hoan nghênh!"
+  },
+  {
+   "text": "Perfect. See you tomorrow, Mr. Lee!",
+   "vi": "Tuyệt. Hẹn mai gặp ông, ông Lee!"
+  },
+  {
+   "text": "Have a nice day, Minh! Say hello to your family.",
+   "vi": "Chúc bạn ngày tốt lành, Minh! Gửi lời chào gia đình bạn."
+  },
+  {
+   "text": "You too, Mr. Lee. Goodbye, Kate! Have a good day at school!",
+   "vi": "Ông cũng vậy. Tạm biệt cháu, Kate! Chúc đi học vui!"
+  },
+  {
+   "text": "Bye, Minh! See you tomorrow!",
+   "vi": "Tạm biệt Minh! Mai gặp!"
+  }
+ ]
+}
