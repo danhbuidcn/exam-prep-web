@@ -33,7 +33,14 @@ Vai: ba
 ## Mục: Viết nhóm 2
 Vai: ba
 
-### Handoff (2026-12-23, hết context)
+### Handoff (2026-12-23 lần 2, hết context)
+- Xong và đã commit trong `content/seed/daily-topics-v4/`: #21–#30 (at-the-restaurant, food-allergies-diet, ordering-delivery, cooking-with-friends, inviting-to-eat, asking-for-directions, taking-a-taxi, taking-the-bus, at-the-airport, booking-a-hotel). Đều đạt giới hạn khi chạy `build.py` (#25 đã sửa xong).
+- Còn viết: #31 lost-and-delayed, #32 renting-a-bike-car, #33 job-interview-basics, #34 at-the-office. File #35 talking-about-my-job, #36 phone-and-email, #37 giving-opinions-at-work do worker khác viết sẵn: chỉ kiểm lại (đừng ghi đè).
+- Lỗi cần sửa: `build.py` báo ordering-delivery trùng câu "How long will it take?" với `haircut-and-salon.json` (nhóm 3). Sửa câu đó trong `src/23.txt` rồi chạy lại.
+- Công cụ: `projects/exam-prep-web/g2-tools/` (đã cập nhật `src/21..30.txt`, `ed.py` giờ bỏ qua cặp không khớp và in MISSING). Chép về `/tmp/g2/` rồi `python3 build.py | grep -E "^X|<slug>"`. Mỗi bài tôi viết thường thiếu 15–25% từ: viết câu 11–13 từ, bài 1 gồm ~8 mẫu câu + 6–8 lời thoại.
+- Việc cuối: bảng tóm tắt (từ/câu mỗi bài) vào `### Kết quả`, tick 2 bước, xoá Handoff, commit file JSON mới.
+
+### Handoff cũ (đã lỗi thời, chỉ để tham khảo)
 - Nhóm 2 = #21–#37 trong `daily-topics-list.md` (nhóm 1 = #1–#20 gồm 3 mẫu).
 - Xong, đạt giới hạn, đã nằm trong `content/seed/daily-topics-v4/` (commit 6d016de2): #21 at-the-restaurant, #22 food-allergies-diet, #23 ordering-delivery, #24 cooking-with-friends.
 - Đang dở: #25 inviting-to-eat (`src/25.txt`): phrases 135w, dialogue 144w, roleplay 148w (cần ≥160); evidence "Help yourself to the snacks" và "Let's have dinner together next week" không khớp chữ trong bài; vocab "invite" không có trong bài; trùng câu trong chủ đề. Sửa rồi chạy build.
