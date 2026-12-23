@@ -13,7 +13,7 @@ Owner (2026-12-23, sau release v0.7.0, thử trên điện thoại):
 - Yêu cầu chốt (owner): đăng nhập Google = xong, **không bắt đăng ký**. Tài khoản Google lần đầu → tạo tài khoản tự động rồi vào app (onboarding 10 bước của app vẫn giữ như người mới bằng email, nếu đang có). Web trình duyệt cũng phải theo luật này.
 - Phiên bản: Cài đặt hiện dòng kiểu `Phiên bản 0.7.1 (11)`. Trong APK: số của APK đang cài (lấy từ native, vd `expo-application` / tiêm qua WebView). Trình duyệt: số bản web. Nguồn số: `apps/mobile/app.config.ts:8,15`, `/api/v1/app-version`.
 - Bằng chứng nên lấy trước khi sửa: `apksigner verify --print-certs` trên APK v0.7.0; log Auth Supabase PROD (Management API bằng `SUPABASE_ACCESS_TOKEN`, không in khoá) quanh 16:00–16:40 hôm nay; log Vercel route `/auth/native-google`.
-- Env: thư mục chính `/home/thuongbv/Documents/Projects/laboratory/exam-prep-web/apps/{web,mobile}/.env` (không commit). JDK 21 `~/.local/opt/jdk-21.0.11+10`, Android SDK `~/Android/Sdk`, máy ảo `Pixel_5_API_35_Play`. Tài khoản thử email PROD: `QA_TEST_*` trong `/home/thuongbv/Downloads/env-20261223T040813Z-1-001/env/Exam Prep Web/prod-secrets.txt` (không in).
+- Env: thư mục chính `/home/thuongbv/Documents/Projects/laboratory/exam-prep-web/apps/{web,mobile}/.env` (không commit). JDK 17 `~/development/jdk-17` (`release.sh` tự dò), Android SDK `~/Android/Sdk`, máy ảo `Pixel_5_API_35_Play`. Tài khoản thử email PROD: `QA_TEST_*` trong `/home/thuongbv/Downloads/env-20261223T040813Z-1-001/env/Exam Prep Web/prod-secrets.txt` (không in).
 - Cần Google Cloud (thêm SHA-1 mới) → không tự đăng nhập Google Cloud bằng trình duyệt (Chrome chặn tự động); ghi `Cần PO:` SHA-1 cần thêm, PM báo owner.
 - Cỡ: M.
 
@@ -25,11 +25,7 @@ Release v0.7.1 + kiểm PROD: file riêng [release-v0.7.1](2026-12-23-release-v0
 Vai: mobile-dev
 Model: opus — lỗi đã lọt qua 1 lượt sonnet, cần tìm gốc bằng bằng chứng
 
-### Handoff
-- 2026-12-23 16:45, phiên hết chỗ. Đã sửa gốc lỗi phía web (commit `0f537d58`), test + tsc xanh.
-- Bước tiếp: (1) `apps/mobile/scripts/release.sh` dòng `JAVA_HOME`: đường dẫn `~/.local/opt/jdk-21.0.11+10` KHÔNG có trên máy; JDK thật ở `~/development/jdk-17` → thêm đường dự phòng + in SHA-1 sau khi ký (`apksigner verify --print-certs`). (2) Sửa dòng JDK trong `## Context` và profile `/home/thuongbv/Documents/AI_coordinator/projects/exam-prep-web/profile.md` nếu có + 1 dòng `playbook/lessons.md`. (3) Codemap: thêm `app/auth/native-google/route.ts`, `src/middleware.test.ts` nếu map có thư mục `apps/web` (hiện chưa có), chạy `bin/codemap-check exam-prep-web`. (4) Chạy `npm run lint` + test toàn web, tick 2 ô còn lại, viết `### Kết quả` hoàn chỉnh, xoá `/tmp/gl-fix-apk`.
-
-### Kết quả (tạm)
+### Kết quả
 - **Gốc lỗi (2 lỗi chồng nhau, cả APK lẫn mọi bản):**
   1. `apps/web/middleware.ts` không cho người chưa đăng nhập vào `/auth/native-google` → 307 sang `/login`. `fetch` đi theo chuyển hướng, `r.ok`=true → app mở `next` → lại bị đẩy về `/login`. Người dùng thấy màn đăng nhập/đăng ký.
   2. Route nằm ở `apps/web/src/app/auth/native-google/` nhưng Next chỉ đọc `apps/web/app/` → route chưa bao giờ tồn tại (404).
@@ -39,8 +35,14 @@ Model: opus — lỗi đã lọt qua 1 lượt sonnet, cần tìm gốc bằng b
 - Chỉ cần deploy web là APK v0.7.0 đang cài cũng đăng nhập được (không cần APK mới).
 - Ghi chú khác: 07:07 UTC có `/authorize` 400 "code challenge has to be between 43 and 128 characters" (luồng Chrome dự phòng, bản cũ); chưa điều tra.
 - [x] Lấy bằng chứng (SHA-1 APK v0.7.0, log Auth Supabase, log Vercel); ghi gốc lỗi + bằng chứng vào `### Kết quả` trước khi sửa — gốc: middleware web chặn `/auth/native-google` (xem `### Kết quả`)
-- [ ] Sửa gốc: ký APK đúng khoá đã đăng ký (sửa `scripts/release.sh`/build để luôn dùng 1 khoá, tìm được JDK) và/hoặc sửa phía Supabase/web; SHA-1 phải thêm ở Google Cloud → `Cần PO:`
-- [ ] Đăng nhập Google (APK + web) không bao giờ dẫn sang màn đăng ký; người dùng mới tạo tự động; test đơn vị cho nhánh "người dùng Google lần đầu"; tsc + lint + test xanh
+- **Script build APK** ([release.sh](../apps/mobile/scripts/release.sh)): `JAVA_HOME` cũ trỏ `~/.local/opt/jdk-21.0.11+10` (không có trên máy) → nay thử `~/development/jdk-17` rồi đường cũ. Sau khi ký, in `certificate SHA-1` để so với SHA-1 đã đăng ký. Thử thật: dò được JDK 17.0.20; APK v0.7.0 in `192e7a01…8721866f` = SHA-1 đã đăng ký.
+- **Quyết định tự chọn:** không cần `Cần PO:` (SHA-1 khớp, không phải thêm ở Google Cloud); dùng `grep` đọc hết thay `grep -m1` vì script có `pipefail` (bài học 2026-12-22 trong lessons).
+- Sau deploy web: owner thử "Đăng nhập bằng Google" trên APK v0.7.0 đang cài (mục QA ghi bước).
+- Codemap: `apps/web/` chưa quét → không sửa map. `codemap-check` báo 3 file MISSING của `speech-bridge` (mục Cài đặt phiên bản, chưa có ở thư mục chính) — không thuộc mục này.
+- Kinh nghiệm: route Next.js đặt sai thư mục (`src/app` khi dự án dùng `app/`) không báo lỗi build, chỉ 404 → kiểm route mới bằng curl thật, không chỉ test đơn vị.
+- Đã dọn: xoá `/tmp/gl-fix-apk`, `/tmp/gl-sha`; không để tiến trình chạy nền.
+- [x] Sửa gốc: ký APK đúng khoá đã đăng ký (sửa `scripts/release.sh`/build để luôn dùng 1 khoá, tìm được JDK) và/hoặc sửa phía Supabase/web; SHA-1 phải thêm ở Google Cloud → `Cần PO:` — web: commit `0f537d58`; script: dò JDK + in SHA-1; SHA-1 khớp, không cần PO
+- [x] Đăng nhập Google (APK + web) không bao giờ dẫn sang màn đăng ký; người dùng mới tạo tự động; test đơn vị cho nhánh "người dùng Google lần đầu"; tsc + lint + test xanh — `middleware.test.ts`; web lint 0 lỗi, vitest 229/229
 
 ## Mục: Cài đặt hiện phiên bản
 Vai: dev
