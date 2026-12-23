@@ -51,15 +51,15 @@ Còn lại: chờ owner duyệt ảnh `ok` rồi mới sửa code app (apps/web)
 
 Title: feat(design): add-key and change-model as pop up in API key mockup
 
-## Summary
+### Summary
 - Mockup "Cài đặt › API key": "Thêm key" and "Đổi model" now open a pop up (shared dialog) instead of an inline form. Desktop/tablet: centered 480 px box. Phone (390 px): bottom sheet.
 - Close with ×, Esc or the dark background; Save closes it and shows a toast. Errors (empty key, non-https address, empty model) show inside the pop up. With 5 keys the "Thêm key" button is disabled with "Tối đa 5 key".
 - New demo screens `form=error`, `form=full`; 36 screenshots in `docs/specs/design/screenshots/ai-keys-v3/` (6 states × 390/768/1440 × light/dark).
 
-## Impact
+### Impact
 - Demo only: `docs/specs/design/demo/js/app.js` (dialog body may be a function, extra class, `setDialog`/`dialogOpen`), `js/screens/topics.js`, `css/topics.css`. No change to `apps/*`, no deploy.
 
-## Note
+### Note
 - Tested: `node tools/mockup-shots.mjs --module topics --match "Cài đặt"` at 3 sizes × light/dark: no horizontal overflow, no console error; screenshots checked by eye.
 - Waiting for owner approval of the screenshots before changing the real app.
 
