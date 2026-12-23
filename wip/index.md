@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-23 | Lấy env từ Google Drive (Chrome Văn Thượng, chờ owner đóng Chrome) | 🔄 worker | [env-from-drive](2026-12-23-env-from-drive.md) |
 | 2026-12-23 | Code pop up "Thêm key" + ô chọn model + bỏ nút hiện key | 🔄 worker | [ai-keys-popup-code](2026-12-23-ai-keys-popup-code.md) |
 | 2026-12-23 | Gom code chung thành component, design pattern, sắp xếp lại | ⏳ hàng chờ | [shared-components-refactor](2026-12-23-shared-components-refactor.md) |
 | 2026-12-23 | Mockup nút AI chat nổi góc phải (1 phần / toàn màn), chờ owner duyệt | 🔄 worker | [ai-chat-launcher-mockup](2026-12-23-ai-chat-launcher-mockup.md) |
