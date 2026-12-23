@@ -18,6 +18,10 @@ Lịch: ba → dev → tech-lead → qa
 ## Mục: Viết nhóm 1
 Vai: ba
 ### Handoff (2026-12-23)
+- Cập nhật 2026-12-23 (phiên 2): xong 12/17. Đã thêm talking-about-family, saying-goodbye, at-the-pharmacy, visiting-someone-sick, calling-in-sick, emergency-help (đạt giới hạn, đã commit).
+- Còn 5 chủ đề: staying-healthy-talk(12), at-the-supermarket(14), shopping-for-clothes(15), returning-an-item(16), paying-the-bill(17). Nhóm 1 ở `group` "Sức khoẻ" (12) và "Mua sắm" (14–17): xem `daily-topics-list.md`.
+- Công cụ còn trong `/tmp/v4build/` (`build.py`, mẫu `t4.py`..`t9.py`; chạy `python3 tN.py && python3 build.py <slug>`). Mẹo: viết ngay 17–20 dòng/bài, mỗi dòng ~10–12 từ, roleplay thêm cặp hội thoại + hint tương ứng nếu thiếu từ; est ≥ 20 phút.
+- Không push (brief ghi không push; một lần push `origin HEAD:main` bị từ chối, không đổi gì).
 - Xong và đã commit (6/17 trong `content/seed/daily-topics-v4/`): 3 mẫu (đã đổi `group` của asking-how-someone-is thành "Chào hỏi & làm quen"), greeting-people, introducing-myself, meeting-new-people. Cả 3 chủ đề mới đạt giới hạn (bài 160–250 từ, 15–25 câu, 6 câu hỏi đủ 3 skill, từ vựng 6–8, ≥20 phút).
 - Còn 11 chủ đề: talking-about-family(5), saying-goodbye(6), at-the-pharmacy(8), visiting-someone-sick(9), calling-in-sick(10), emergency-help(11), staying-healthy-talk(12), at-the-supermarket(14), shopping-for-clothes(15), returning-an-item(16), paying-the-bill(17). Cột "Nói được" lấy ở `docs/specs/daily-topics-list.md`.
 - Công cụ: `/tmp/v4build/build.py` (hàm `build(...)` sinh JSON từ dữ liệu gọn; `python3 build.py <slug>` đếm từ/câu/câu hỏi/evidence/vocab). Mẫu dữ liệu: `/tmp/v4build/t1.py`..`t3.py`. Nếu /tmp mất, viết lại script đếm theo bảng giới hạn trong `docs/specs/daily-topics-v2.md`.
