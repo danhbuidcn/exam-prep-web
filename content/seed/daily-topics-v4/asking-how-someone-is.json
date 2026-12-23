@@ -723,7 +723,7 @@
             "Bye, whatever."
           ],
           "answer": 0,
-          "evidence": "Take care of yourself.",
+          "evidence": "Take care of yourself",
           "explain_vi": "\"Take care of yourself\" là lời tạm biệt ấm áp cho người ốm."
         },
         {
@@ -737,7 +737,7 @@
             "Do you come tomorrow?"
           ],
           "answer": 0,
-          "evidence": "I'll come back tomorrow.",
+          "evidence": "I'll come back tomorrow",
           "explain_vi": "\"I'll + động từ\" dùng để hứa hoặc quyết định ngay lúc nói."
         }
       ],

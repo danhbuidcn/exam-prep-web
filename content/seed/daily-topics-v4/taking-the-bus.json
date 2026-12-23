@@ -227,7 +227,7 @@
           "vi": "đến nơi"
         }
       ],
-      "est_minutes": 19
+      "est_minutes": 20
     },
     {
       "title": "Missed stop",
@@ -430,7 +430,7 @@
           "vi": "trong vòng"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Roleplay: a train ticket",
@@ -680,7 +680,7 @@
           }
         ]
       },
-      "est_minutes": 18
+      "est_minutes": 20
     }
   ],
   "sentences": [

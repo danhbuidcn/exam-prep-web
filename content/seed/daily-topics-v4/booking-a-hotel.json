@@ -224,7 +224,7 @@
           "vi": "tầng"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Room problem",
@@ -427,7 +427,7 @@
           "vi": "tầm nhìn"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Roleplay: check-in",
@@ -677,7 +677,7 @@
           }
         ]
       },
-      "est_minutes": 18
+      "est_minutes": 20
     }
   ],
   "sentences": [

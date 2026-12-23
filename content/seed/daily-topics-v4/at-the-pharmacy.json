@@ -27,7 +27,7 @@
      "register": "polite"
     },
     {
-     "text": "I have a headache and a sore throat.",
+     "text": "I have a bad headache and a sore throat.",
      "vi": "Tôi bị đau đầu và đau họng.",
      "use_vi": "Nói triệu chứng.",
      "register": "neutral"
@@ -768,7 +768,7 @@
    "vi": "Chào buổi sáng. Tôi giúp gì được cho bạn?"
   },
   {
-   "text": "I have a headache and a sore throat.",
+   "text": "I have a bad headache and a sore throat.",
    "vi": "Tôi bị đau đầu và đau họng."
   },
   {

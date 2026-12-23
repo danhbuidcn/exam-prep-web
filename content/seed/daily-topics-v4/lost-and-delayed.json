@@ -224,7 +224,7 @@
           "vi": "nhà ga"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Delayed train",
@@ -427,7 +427,7 @@
           "vi": "đúng giờ"
         }
       ],
-      "est_minutes": 19
+      "est_minutes": 20
     },
     {
       "title": "Roleplay: lost wallet",
@@ -677,7 +677,7 @@
           }
         ]
       },
-      "est_minutes": 18
+      "est_minutes": 20
     }
   ],
   "sentences": [

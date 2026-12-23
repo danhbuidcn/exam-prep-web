@@ -223,7 +223,7 @@
           "vi": "hiệu thuốc"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Wrong way",
@@ -426,7 +426,7 @@
           "vi": "đi bộ"
         }
       ],
-      "est_minutes": 19
+      "est_minutes": 20
     },
     {
       "title": "Roleplay: finding the hotel",
@@ -676,7 +676,7 @@
           }
         ]
       },
-      "est_minutes": 18
+      "est_minutes": 20
     }
   ],
   "sentences": [

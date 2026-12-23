@@ -224,7 +224,7 @@
           "vi": "cuối tuần"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Moving a meeting",
@@ -427,7 +427,7 @@
           "vi": "bận"
         }
       ],
-      "est_minutes": 18
+      "est_minutes": 20
     },
     {
       "title": "Roleplay: asking for help",
@@ -677,7 +677,7 @@
           }
         ]
       },
-      "est_minutes": 18
+      "est_minutes": 20
     }
   ],
   "sentences": [
