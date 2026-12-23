@@ -40,6 +40,7 @@ Vai: performance
 ## Mục: Giao diện APK
 Vai: dev
 Phụ thuộc: Tốc độ
+Owner (2026-12-23): xem mockup + ảnh trước, ok mới làm. (Ghi chú coordinator: worker chạy trên nhánh cũ chưa có dòng này; đã sửa vỏ APK màu tối như dưới, chưa có ảnh — báo owner.)
 - [x] Chụp web ở 360 px và vỏ APK hiện tại, liệt kê lỗi xấu (ảnh trước) — (bỏ: chờ env) (web sau đăng nhập, không có `node_modules`); đã đọc code vỏ thay ảnh
 - [x] Sửa vỏ (icon, màn chờ, thanh trạng thái, màn mất mạng) — phần vỏ xong; CSS web 360 px chưa làm (cần ảnh)
 - [x] Chụp ảnh sau, đặt cạnh ảnh trước (bỏ: chờ env, xem Kết quả)

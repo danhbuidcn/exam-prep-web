@@ -129,8 +129,8 @@ Mặc định (URL không có `s=`) Tổng quan, Thông báo và Thống kê đ�
 | `#/ielts/onboarding/ready` | 1 · Lộ trình sẵn sàng (khả thi) | s5-plan-stats |
 | `#/ielts/onboarding/ready?f=very` | 1b · Lộ trình sẵn sàng (rất tham vọng) | s5-plan-stats |
 | `#/ielts/diagnostic` | 2 · Kiểm tra đầu vào: giới thiệu | s5-plan-stats |
-| `#/ielts/diagnostic?step=run&n=1&pick=1` | 2a · Đọc: Testlet 1/3 | s5-plan-stats |
-| `#/ielts/diagnostic?step=run&n=4&pick=1` | 2b · Nghe: Testlet 1/3 | s5-plan-stats |
+| `#/ielts/diagnostic?step=run&n=1&pick=1` | 2a · Đọc: Phần 1/3 | s5-plan-stats |
+| `#/ielts/diagnostic?step=run&n=4&pick=1` | 2b · Nghe: Phần 1/3 | s5-plan-stats |
 | `#/ielts/diagnostic?step=run&n=5&err=audio` | 2c · Nghe: lỗi âm thanh | s5-plan-stats |
 | `#/ielts/diagnostic?step=result` | 2d · Kết quả Đọc + Nghe | s5-plan-stats |
 | `#/ielts/diagnostic/sw` | 3 · Viết + Nói: giới thiệu | s5-plan-stats |

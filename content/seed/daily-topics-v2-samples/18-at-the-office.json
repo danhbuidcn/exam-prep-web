@@ -1,0 +1,874 @@
+{
+  "title": "Moving a meeting",
+  "title_vi": "Dời lịch họp",
+  "cefr": "B1",
+  "topic": "work",
+  "lessons": [
+    {
+      "title": "Moving a meeting",
+      "title_vi": "Dời lịch họp",
+      "kind": "scenario",
+      "speakers": [
+        "Mai",
+        "Tom"
+      ],
+      "est_minutes": 20,
+      "sentences": [
+        {
+          "speaker": "Mai",
+          "text": "Hi Tom, do you have a minute? I need to talk about Thursday's meeting.",
+          "vi": "Chào Tom, bạn có rảnh một phút không? Tôi cần nói về cuộc họp thứ Năm."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Sure, Mai. Is there a problem?",
+          "vi": "Được, Mai. Có vấn đề gì à?"
+        },
+        {
+          "speaker": "Mai",
+          "text": "Yes. The client called me this morning and asked to move it to Friday.",
+          "vi": "Có. Khách hàng gọi sáng nay và xin dời sang thứ Sáu."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Friday is difficult for me. I have a training course all day.",
+          "vi": "Thứ Sáu khó với tôi. Tôi có khoá đào tạo cả ngày."
+        },
+        {
+          "speaker": "Mai",
+          "text": "I see. What about Friday afternoon?",
+          "vi": "Tôi hiểu. Chiều thứ Sáu thì sao?"
+        },
+        {
+          "speaker": "Tom",
+          "text": "The course finishes at four, so I could join after that.",
+          "vi": "Khoá học kết thúc lúc bốn giờ, nên tôi có thể tham gia sau đó."
+        },
+        {
+          "speaker": "Mai",
+          "text": "That is a bit late for the client. They leave the office at five.",
+          "vi": "Hơi muộn với khách. Họ rời văn phòng lúc năm giờ."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Then how about Monday morning? I am free until noon.",
+          "vi": "Vậy sáng thứ Hai thì sao? Tôi rảnh đến trưa."
+        },
+        {
+          "speaker": "Mai",
+          "text": "Monday works for me. But we need to send the report before the meeting.",
+          "vi": "Thứ Hai được với tôi. Nhưng ta cần gửi báo cáo trước cuộc họp."
+        },
+        {
+          "speaker": "Tom",
+          "text": "No problem. I can finish my part by Friday morning.",
+          "vi": "Không sao. Tôi có thể xong phần của mình trước sáng thứ Sáu."
+        },
+        {
+          "speaker": "Mai",
+          "text": "Great. I will write to the client and suggest nine o'clock on Monday.",
+          "vi": "Tốt. Tôi sẽ viết cho khách và đề xuất chín giờ sáng thứ Hai."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Please ask them to confirm by email, so we have it in writing.",
+          "vi": "Nhờ họ xác nhận qua email để ta có văn bản."
+        },
+        {
+          "speaker": "Mai",
+          "text": "Of course. Should I also tell our manager about the change?",
+          "vi": "Tất nhiên. Tôi có nên báo sếp về thay đổi này không?"
+        },
+        {
+          "speaker": "Tom",
+          "text": "Yes, she wants to know about every schedule change.",
+          "vi": "Có, chị ấy muốn biết mọi thay đổi lịch."
+        },
+        {
+          "speaker": "Mai",
+          "text": "Okay. I will update the calendar as soon as the client replies.",
+          "vi": "Được. Tôi sẽ cập nhật lịch ngay khi khách trả lời."
+        },
+        {
+          "speaker": "Tom",
+          "text": "Thanks, Mai. Sorry for the trouble.",
+          "vi": "Cảm ơn Mai. Xin lỗi vì làm phiền."
+        },
+        {
+          "speaker": "Mai",
+          "text": "Don't worry. These things happen.",
+          "vi": "Đừng lo. Chuyện này vẫn xảy ra mà."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Why does Mai talk to Tom?",
+          "options": [
+            "To ask for a day off",
+            "To move Thursday's meeting",
+            "To praise his work",
+            "To introduce a client"
+          ],
+          "answer": 1,
+          "evidence": 0,
+          "explain_vi": "Câu 1: cần nói về cuộc họp thứ Năm; câu 3: khách xin dời."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Why is Friday difficult for Tom?",
+          "options": [
+            "He is on holiday",
+            "He has a training course all day",
+            "He is ill",
+            "He has another meeting"
+          ],
+          "answer": 1,
+          "evidence": 3,
+          "explain_vi": "Câu 4: khoá đào tạo cả ngày."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why is Friday afternoon not a good choice?",
+          "options": [
+            "Tom is busy until noon",
+            "The client leaves at five, and Tom is free only after four",
+            "The office is closed",
+            "Mai is away"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 6–7: Tom rảnh sau bốn giờ, khách rời lúc năm giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "\"Confirm\" in sentence 12 means:",
+          "options": [
+            "say that something is right or agreed",
+            "cancel",
+            "change",
+            "forget"
+          ],
+          "answer": 0,
+          "evidence": 11,
+          "explain_vi": "confirm = xác nhận."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time do they suggest for the new meeting?",
+          "options": [
+            "Friday at four",
+            "Monday at nine",
+            "Monday at noon",
+            "Thursday at five"
+          ],
+          "answer": 1,
+          "evidence": 10,
+          "explain_vi": "Câu 11: chín giờ sáng thứ Hai."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does Tom want the client to reply by email?",
+          "options": [
+            "He likes email",
+            "To have the agreement in writing",
+            "The phone is broken",
+            "The manager asked"
+          ],
+          "answer": 1,
+          "evidence": 11,
+          "explain_vi": "Câu 12: để có văn bản."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "move a meeting",
+          "vi": "dời cuộc họp"
+        },
+        {
+          "word": "training course",
+          "vi": "khoá đào tạo"
+        },
+        {
+          "word": "join",
+          "vi": "tham gia"
+        },
+        {
+          "word": "be free",
+          "vi": "rảnh"
+        },
+        {
+          "word": "send a report",
+          "vi": "gửi báo cáo"
+        },
+        {
+          "word": "suggest",
+          "vi": "đề xuất"
+        },
+        {
+          "word": "confirm",
+          "vi": "xác nhận"
+        },
+        {
+          "word": "in writing",
+          "vi": "bằng văn bản"
+        }
+      ]
+    },
+    {
+      "title": "A day at my office",
+      "title_vi": "Một ngày ở văn phòng",
+      "kind": "passage",
+      "est_minutes": 20,
+      "sentences": [
+        {
+          "text": "I work in a small marketing company in the city centre.",
+          "vi": "Tôi làm ở một công ty tiếp thị nhỏ ở trung tâm thành phố."
+        },
+        {
+          "text": "My day starts at half past eight, when I arrive and turn on my computer.",
+          "vi": "Ngày của tôi bắt đầu lúc tám rưỡi, khi tôi đến và bật máy tính."
+        },
+        {
+          "text": "First, I read my emails and answer the urgent ones.",
+          "vi": "Trước tiên, tôi đọc email và trả lời những cái gấp."
+        },
+        {
+          "text": "At nine thirty, our team has a short meeting to plan the day.",
+          "vi": "Lúc chín rưỡi, nhóm tôi họp ngắn để lên kế hoạch cho ngày."
+        },
+        {
+          "text": "Each person says what they are working on and if they need help.",
+          "vi": "Mỗi người nói mình đang làm gì và có cần giúp không."
+        },
+        {
+          "text": "I enjoy these meetings because they keep everyone on the same page.",
+          "vi": "Tôi thích các buổi họp này vì mọi người luôn nắm cùng thông tin."
+        },
+        {
+          "text": "After the meeting, I focus on my main task, which is writing social media posts.",
+          "vi": "Sau họp, tôi tập trung vào việc chính là viết bài đăng mạng xã hội."
+        },
+        {
+          "text": "I try to turn off my phone, because notifications break my concentration.",
+          "vi": "Tôi cố tắt điện thoại, vì thông báo làm tôi mất tập trung."
+        },
+        {
+          "text": "At noon, my colleagues and I go to a small restaurant for lunch.",
+          "vi": "Buổi trưa, tôi và đồng nghiệp ra một quán nhỏ ăn trưa."
+        },
+        {
+          "text": "We usually talk about movies or football, not about work.",
+          "vi": "Chúng tôi thường nói về phim hoặc bóng đá, không nói về công việc."
+        },
+        {
+          "text": "The afternoon is busier, and I often have calls with clients.",
+          "vi": "Buổi chiều bận hơn, và tôi hay có cuộc gọi với khách hàng."
+        },
+        {
+          "text": "Some clients are very demanding, so I must stay polite and patient.",
+          "vi": "Một số khách rất khó tính, nên tôi phải lịch sự và kiên nhẫn."
+        },
+        {
+          "text": "Around four o'clock, I check the deadlines for the week.",
+          "vi": "Khoảng bốn giờ, tôi kiểm tra hạn chót trong tuần."
+        },
+        {
+          "text": "If I am behind schedule, I ask my manager for more time.",
+          "vi": "Nếu bị chậm tiến độ, tôi xin quản lý thêm thời gian."
+        },
+        {
+          "text": "On Friday afternoons, we usually clean our desks and plan the next week.",
+          "vi": "Chiều thứ Sáu, chúng tôi thường dọn bàn và lên kế hoạch tuần sau."
+        },
+        {
+          "text": "I leave the office at six, unless there is an urgent job.",
+          "vi": "Tôi rời văn phòng lúc sáu giờ, trừ khi có việc gấp."
+        },
+        {
+          "text": "Although my job is stressful sometimes, I like my team and I learn something new every week.",
+          "vi": "Dù đôi khi áp lực, tôi quý nhóm của mình và tuần nào cũng học được điều mới."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time does the writer arrive at the office?",
+          "options": [
+            "Eight o'clock",
+            "Half past eight",
+            "Nine thirty",
+            "Nine o'clock"
+          ],
+          "answer": 1,
+          "evidence": 1,
+          "explain_vi": "Câu 2: tám rưỡi."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What is the writer's main task?",
+          "options": [
+            "Calling clients",
+            "Writing social media posts",
+            "Cooking lunch",
+            "Training new staff"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 7: viết bài đăng mạng xã hội."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the writer turn off the phone?",
+          "options": [
+            "It is broken",
+            "Notifications break concentration",
+            "The manager asked",
+            "To save the battery"
+          ],
+          "answer": 1,
+          "evidence": 7,
+          "explain_vi": "Câu 8: thông báo làm mất tập trung."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "In sentence 12, \"demanding\" describes clients who:",
+          "options": [
+            "ask for a lot and are hard to please",
+            "are very kind",
+            "pay late",
+            "never call"
+          ],
+          "answer": 0,
+          "evidence": 11,
+          "explain_vi": "demanding = đòi hỏi nhiều, khó tính."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What do colleagues talk about at lunch?",
+          "options": [
+            "Work problems",
+            "Movies or football",
+            "Salaries",
+            "Holidays only"
+          ],
+          "answer": 1,
+          "evidence": 9,
+          "explain_vi": "Câu 10: phim hoặc bóng đá."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "What does the writer do if behind schedule?",
+          "options": [
+            "Works all night",
+            "Asks the manager for more time",
+            "Quits",
+            "Ignores it"
+          ],
+          "answer": 1,
+          "evidence": 13,
+          "explain_vi": "Câu 14: xin quản lý thêm thời gian."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "marketing",
+          "vi": "tiếp thị"
+        },
+        {
+          "word": "urgent",
+          "vi": "gấp"
+        },
+        {
+          "word": "colleague",
+          "vi": "đồng nghiệp"
+        },
+        {
+          "word": "concentration",
+          "vi": "sự tập trung"
+        },
+        {
+          "word": "demanding",
+          "vi": "khó tính, đòi hỏi nhiều"
+        },
+        {
+          "word": "patient",
+          "vi": "kiên nhẫn"
+        },
+        {
+          "word": "deadline",
+          "vi": "hạn chót"
+        },
+        {
+          "word": "behind schedule",
+          "vi": "chậm tiến độ"
+        }
+      ]
+    },
+    {
+      "title": "Asking for help",
+      "title_vi": "Nhờ giúp đỡ",
+      "kind": "scenario",
+      "speakers": [
+        "Linh",
+        "Ben"
+      ],
+      "est_minutes": 19,
+      "sentences": [
+        {
+          "speaker": "Linh",
+          "text": "Ben, are you busy? I have a problem with this spreadsheet.",
+          "vi": "Ben, bạn bận không? Tôi gặp vấn đề với bảng tính này."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Not really. What is wrong with it?",
+          "vi": "Không hẳn. Nó bị sao?"
+        },
+        {
+          "speaker": "Linh",
+          "text": "The total at the bottom is wrong, but I cannot find the mistake.",
+          "vi": "Tổng ở cuối sai, nhưng tôi không tìm ra lỗi."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Let me see. Did you use a formula for the total?",
+          "vi": "Để tôi xem. Bạn có dùng công thức để tính tổng không?"
+        },
+        {
+          "speaker": "Linh",
+          "text": "Yes, but I copied some numbers from another file.",
+          "vi": "Có, nhưng tôi chép vài số từ file khác."
+        },
+        {
+          "speaker": "Ben",
+          "text": "That may be the problem. Sometimes copied numbers are text, not numbers.",
+          "vi": "Có thể là vậy. Đôi khi số chép sang là chữ, không phải số."
+        },
+        {
+          "speaker": "Linh",
+          "text": "Really? How can I check that?",
+          "vi": "Thật à? Làm sao kiểm tra được?"
+        },
+        {
+          "speaker": "Ben",
+          "text": "Click on a cell. If the number is on the left, it is text.",
+          "vi": "Bấm vào một ô. Nếu số nằm bên trái thì đó là chữ."
+        },
+        {
+          "speaker": "Linh",
+          "text": "Oh, you are right! Half of them are on the left.",
+          "vi": "Ôi, bạn đúng rồi! Một nửa số nằm bên trái."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Select the column and change the format to Number.",
+          "vi": "Chọn cả cột rồi đổi định dạng thành Number."
+        },
+        {
+          "speaker": "Linh",
+          "text": "Okay... it works! The total is correct now.",
+          "vi": "Được rồi... chạy rồi! Tổng đã đúng."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Good. Remember to save a copy before you make big changes.",
+          "vi": "Tốt. Nhớ lưu một bản sao trước khi sửa nhiều."
+        },
+        {
+          "speaker": "Linh",
+          "text": "I will. I have lost my work before, and it was terrible.",
+          "vi": "Tôi sẽ nhớ. Trước đây tôi từng mất bài, tệ lắm."
+        },
+        {
+          "speaker": "Ben",
+          "text": "It happens to everyone. Do you need anything else?",
+          "vi": "Ai cũng từng như vậy. Bạn cần gì nữa không?"
+        },
+        {
+          "speaker": "Linh",
+          "text": "No, that is all. Thank you so much for your time.",
+          "vi": "Không, hết rồi. Cảm ơn bạn rất nhiều đã dành thời gian."
+        },
+        {
+          "speaker": "Ben",
+          "text": "Anytime. If you have another problem, just ask.",
+          "vi": "Lúc nào cũng được. Có vấn đề khác thì cứ hỏi."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What is wrong with Linh's spreadsheet?",
+          "options": [
+            "It will not open",
+            "The total is wrong",
+            "It is too long",
+            "The colours are bad"
+          ],
+          "answer": 1,
+          "evidence": 2,
+          "explain_vi": "Câu 3: tổng ở cuối sai."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why was the total wrong?",
+          "options": [
+            "Some numbers were text",
+            "The formula was missing",
+            "The file was old",
+            "The computer was slow"
+          ],
+          "answer": 0,
+          "evidence": 5,
+          "explain_vi": "Câu 6: số chép sang có thể là chữ."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "How can Linh check if a number is text?",
+          "options": [
+            "Number on the left means text",
+            "Number is red",
+            "Number is bold",
+            "Number has a line"
+          ],
+          "answer": 0,
+          "evidence": 7,
+          "explain_vi": "Câu 8: số nằm bên trái là chữ."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "\"Format\" in sentence 10 means:",
+          "options": [
+            "the way data is shown",
+            "a kind of file",
+            "a password",
+            "a printer"
+          ],
+          "answer": 0,
+          "evidence": 9,
+          "explain_vi": "format = định dạng."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What does Ben advise Linh to do before big changes?",
+          "options": [
+            "Ask the manager",
+            "Save a copy",
+            "Turn off the computer",
+            "Print the file"
+          ],
+          "answer": 1,
+          "evidence": 11,
+          "explain_vi": "Câu 12: lưu một bản sao."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "How does Linh feel about losing her work?",
+          "options": [
+            "It was terrible",
+            "It was funny",
+            "It did not matter",
+            "It was easy to fix"
+          ],
+          "answer": 0,
+          "evidence": 12,
+          "explain_vi": "Câu 13: \"it was terrible\"."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "spreadsheet",
+          "vi": "bảng tính"
+        },
+        {
+          "word": "formula",
+          "vi": "công thức"
+        },
+        {
+          "word": "total",
+          "vi": "tổng"
+        },
+        {
+          "word": "mistake",
+          "vi": "lỗi sai"
+        },
+        {
+          "word": "cell",
+          "vi": "ô (trong bảng tính)"
+        },
+        {
+          "word": "column",
+          "vi": "cột"
+        },
+        {
+          "word": "save a copy",
+          "vi": "lưu bản sao"
+        },
+        {
+          "word": "thank you for your time",
+          "vi": "cảm ơn đã dành thời gian"
+        }
+      ],
+      "speak": {
+        "q": "Talk about you: What is your job or study? What does your day look like? Who do you ask for help when you have a problem?",
+        "q_vi": "Nói về bạn: Bạn làm nghề gì hoặc học gì? Ngày của bạn thế nào? Bạn nhờ ai khi gặp vấn đề?",
+        "sample": "I work in an office. I start at eight and finish at five. When I have a problem, I ask my colleague.",
+        "sample_vi": "Tôi làm việc ở văn phòng. Tôi bắt đầu lúc tám giờ và xong lúc năm giờ. Khi có vấn đề, tôi hỏi đồng nghiệp."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "speaker": "Mai",
+      "text": "Hi Tom, do you have a minute? I need to talk about Thursday's meeting.",
+      "vi": "Chào Tom, bạn có rảnh một phút không? Tôi cần nói về cuộc họp thứ Năm."
+    },
+    {
+      "speaker": "Tom",
+      "text": "Sure, Mai. Is there a problem?",
+      "vi": "Được, Mai. Có vấn đề gì à?"
+    },
+    {
+      "speaker": "Mai",
+      "text": "Yes. The client called me this morning and asked to move it to Friday.",
+      "vi": "Có. Khách hàng gọi sáng nay và xin dời sang thứ Sáu."
+    },
+    {
+      "speaker": "Tom",
+      "text": "Friday is difficult for me. I have a training course all day.",
+      "vi": "Thứ Sáu khó với tôi. Tôi có khoá đào tạo cả ngày."
+    },
+    {
+      "speaker": "Mai",
+      "text": "I see. What about Friday afternoon?",
+      "vi": "Tôi hiểu. Chiều thứ Sáu thì sao?"
+    },
+    {
+      "speaker": "Tom",
+      "text": "The course finishes at four, so I could join after that.",
+      "vi": "Khoá học kết thúc lúc bốn giờ, nên tôi có thể tham gia sau đó."
+    },
+    {
+      "speaker": "Mai",
+      "text": "That is a bit late for the client. They leave the office at five.",
+      "vi": "Hơi muộn với khách. Họ rời văn phòng lúc năm giờ."
+    },
+    {
+      "speaker": "Tom",
+      "text": "Then how about Monday morning? I am free until noon.",
+      "vi": "Vậy sáng thứ Hai thì sao? Tôi rảnh đến trưa."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Monday works for me. But we need to send the report before the meeting.",
+      "vi": "Thứ Hai được với tôi. Nhưng ta cần gửi báo cáo trước cuộc họp."
+    },
+    {
+      "speaker": "Tom",
+      "text": "No problem. I can finish my part by Friday morning.",
+      "vi": "Không sao. Tôi có thể xong phần của mình trước sáng thứ Sáu."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Great. I will write to the client and suggest nine o'clock on Monday.",
+      "vi": "Tốt. Tôi sẽ viết cho khách và đề xuất chín giờ sáng thứ Hai."
+    },
+    {
+      "speaker": "Tom",
+      "text": "Please ask them to confirm by email, so we have it in writing.",
+      "vi": "Nhờ họ xác nhận qua email để ta có văn bản."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Of course. Should I also tell our manager about the change?",
+      "vi": "Tất nhiên. Tôi có nên báo sếp về thay đổi này không?"
+    },
+    {
+      "speaker": "Tom",
+      "text": "Yes, she wants to know about every schedule change.",
+      "vi": "Có, chị ấy muốn biết mọi thay đổi lịch."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Okay. I will update the calendar as soon as the client replies.",
+      "vi": "Được. Tôi sẽ cập nhật lịch ngay khi khách trả lời."
+    },
+    {
+      "speaker": "Tom",
+      "text": "Thanks, Mai. Sorry for the trouble.",
+      "vi": "Cảm ơn Mai. Xin lỗi vì làm phiền."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Don't worry. These things happen.",
+      "vi": "Đừng lo. Chuyện này vẫn xảy ra mà."
+    },
+    {
+      "text": "I work in a small marketing company in the city centre.",
+      "vi": "Tôi làm ở một công ty tiếp thị nhỏ ở trung tâm thành phố."
+    },
+    {
+      "text": "My day starts at half past eight, when I arrive and turn on my computer.",
+      "vi": "Ngày của tôi bắt đầu lúc tám rưỡi, khi tôi đến và bật máy tính."
+    },
+    {
+      "text": "First, I read my emails and answer the urgent ones.",
+      "vi": "Trước tiên, tôi đọc email và trả lời những cái gấp."
+    },
+    {
+      "text": "At nine thirty, our team has a short meeting to plan the day.",
+      "vi": "Lúc chín rưỡi, nhóm tôi họp ngắn để lên kế hoạch cho ngày."
+    },
+    {
+      "text": "Each person says what they are working on and if they need help.",
+      "vi": "Mỗi người nói mình đang làm gì và có cần giúp không."
+    },
+    {
+      "text": "I enjoy these meetings because they keep everyone on the same page.",
+      "vi": "Tôi thích các buổi họp này vì mọi người luôn nắm cùng thông tin."
+    },
+    {
+      "text": "After the meeting, I focus on my main task, which is writing social media posts.",
+      "vi": "Sau họp, tôi tập trung vào việc chính là viết bài đăng mạng xã hội."
+    },
+    {
+      "text": "I try to turn off my phone, because notifications break my concentration.",
+      "vi": "Tôi cố tắt điện thoại, vì thông báo làm tôi mất tập trung."
+    },
+    {
+      "text": "At noon, my colleagues and I go to a small restaurant for lunch.",
+      "vi": "Buổi trưa, tôi và đồng nghiệp ra một quán nhỏ ăn trưa."
+    },
+    {
+      "text": "We usually talk about movies or football, not about work.",
+      "vi": "Chúng tôi thường nói về phim hoặc bóng đá, không nói về công việc."
+    },
+    {
+      "text": "The afternoon is busier, and I often have calls with clients.",
+      "vi": "Buổi chiều bận hơn, và tôi hay có cuộc gọi với khách hàng."
+    },
+    {
+      "text": "Some clients are very demanding, so I must stay polite and patient.",
+      "vi": "Một số khách rất khó tính, nên tôi phải lịch sự và kiên nhẫn."
+    },
+    {
+      "text": "Around four o'clock, I check the deadlines for the week.",
+      "vi": "Khoảng bốn giờ, tôi kiểm tra hạn chót trong tuần."
+    },
+    {
+      "text": "If I am behind schedule, I ask my manager for more time.",
+      "vi": "Nếu bị chậm tiến độ, tôi xin quản lý thêm thời gian."
+    },
+    {
+      "text": "On Friday afternoons, we usually clean our desks and plan the next week.",
+      "vi": "Chiều thứ Sáu, chúng tôi thường dọn bàn và lên kế hoạch tuần sau."
+    },
+    {
+      "text": "I leave the office at six, unless there is an urgent job.",
+      "vi": "Tôi rời văn phòng lúc sáu giờ, trừ khi có việc gấp."
+    },
+    {
+      "text": "Although my job is stressful sometimes, I like my team and I learn something new every week.",
+      "vi": "Dù đôi khi áp lực, tôi quý nhóm của mình và tuần nào cũng học được điều mới."
+    },
+    {
+      "speaker": "Linh",
+      "text": "Ben, are you busy? I have a problem with this spreadsheet.",
+      "vi": "Ben, bạn bận không? Tôi gặp vấn đề với bảng tính này."
+    },
+    {
+      "speaker": "Ben",
+      "text": "Not really. What is wrong with it?",
+      "vi": "Không hẳn. Nó bị sao?"
+    },
+    {
+      "speaker": "Linh",
+      "text": "The total at the bottom is wrong, but I cannot find the mistake.",
+      "vi": "Tổng ở cuối sai, nhưng tôi không tìm ra lỗi."
+    },
+    {
+      "speaker": "Ben",
+      "text": "Let me see. Did you use a formula for the total?",
+      "vi": "Để tôi xem. Bạn có dùng công thức để tính tổng không?"
+    },
+    {
+      "speaker": "Linh",
+      "text": "Yes, but I copied some numbers from another file.",
+      "vi": "Có, nhưng tôi chép vài số từ file khác."
+    },
+    {
+      "speaker": "Ben",
+      "text": "That may be the problem. Sometimes copied numbers are text, not numbers.",
+      "vi": "Có thể là vậy. Đôi khi số chép sang là chữ, không phải số."
+    },
+    {
+      "speaker": "Linh",
+      "text": "Really? How can I check that?",
+      "vi": "Thật à? Làm sao kiểm tra được?"
+    },
+    {
+      "speaker": "Ben",
+      "text": "Click on a cell. If the number is on the left, it is text.",
+      "vi": "Bấm vào một ô. Nếu số nằm bên trái thì đó là chữ."
+    },
+    {
+      "speaker": "Linh",
+      "text": "Oh, you are right! Half of them are on the left.",
+      "vi": "Ôi, bạn đúng rồi! Một nửa số nằm bên trái."
+    },
+    {
+      "speaker": "Ben",
+      "text": "Select the column and change the format to Number.",
+      "vi": "Chọn cả cột rồi đổi định dạng thành Number."
+    },
+    {
+      "speaker": "Linh",
+      "text": "Okay... it works! The total is correct now.",
+      "vi": "Được rồi... chạy rồi! Tổng đã đúng."
+    },
+    {
+      "speaker": "Ben",
+      "text": "Good. Remember to save a copy before you make big changes.",
+      "vi": "Tốt. Nhớ lưu một bản sao trước khi sửa nhiều."
+    },
+    {
+      "speaker": "Linh",
+      "text": "I will. I have lost my work before, and it was terrible.",
+      "vi": "Tôi sẽ nhớ. Trước đây tôi từng mất bài, tệ lắm."
+    },
+    {
+      "speaker": "Ben",
+      "text": "It happens to everyone. Do you need anything else?",
+      "vi": "Ai cũng từng như vậy. Bạn cần gì nữa không?"
+    },
+    {
+      "speaker": "Linh",
+      "text": "No, that is all. Thank you so much for your time.",
+      "vi": "Không, hết rồi. Cảm ơn bạn rất nhiều đã dành thời gian."
+    },
+    {
+      "speaker": "Ben",
+      "text": "Anytime. If you have another problem, just ask.",
+      "vi": "Lúc nào cũng được. Có vấn đề khác thì cứ hỏi."
+    }
+  ]
+}

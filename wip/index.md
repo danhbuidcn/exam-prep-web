@@ -4,7 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
-| 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | ✅ xong | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
+| 2026-12-23 | Tăng tốc + làm đẹp giao diện APK | ✅ tốc độ xong · APK: sửa màu tối vỏ app, chưa có ảnh | [speed-apk-polish](2026-12-23-speed-apk-polish.md) |
 | 2026-12-23 | Rà việc đang làm / đang dở sau khi clone lại | ✅ xong | [status-review](2026-12-23-status-review.md) |
 | 2026-12-22 | API key của người dùng + Shadowing 50 chủ đề hằng ngày | ✅ xong · release v0.6.0 | [user-api-keys-shadowing-topics](2026-12-22-user-api-keys-shadowing-topics.md) |
 | 2026-12-10 | Lộ trình: bài Phát âm đã đạt thì bước tự tích xong | ✅ xong | [road-pron-done](2026-12-10-road-pron-done.md) |

@@ -1,0 +1,882 @@
+{
+  "title": "Morning routine",
+  "title_vi": "Buổi sáng của tôi",
+  "cefr": "A2",
+  "topic": "daily-life",
+  "lessons": [
+    {
+      "title": "My weekday morning",
+      "title_vi": "Buổi sáng ngày thường",
+      "kind": "passage",
+      "est_minutes": 21,
+      "sentences": [
+        {
+          "text": "On weekdays, I wake up at six o'clock.",
+          "vi": "Các ngày trong tuần, tôi dậy lúc sáu giờ."
+        },
+        {
+          "text": "My alarm is loud, so I often press the snooze button once.",
+          "vi": "Chuông báo thức rất to, nên tôi hay bấm báo lại một lần."
+        },
+        {
+          "text": "Then I get up, wash my face, and brush my teeth.",
+          "vi": "Rồi tôi dậy, rửa mặt và đánh răng."
+        },
+        {
+          "text": "After that, I go to the kitchen and make breakfast for my family.",
+          "vi": "Sau đó tôi vào bếp làm bữa sáng cho gia đình."
+        },
+        {
+          "text": "Sometimes I listen to music while I cook.",
+          "vi": "Đôi khi tôi nghe nhạc trong lúc nấu ăn."
+        },
+        {
+          "text": "The kitchen is quiet and calm at that time of day.",
+          "vi": "Giờ đó trong ngày, căn bếp yên tĩnh và thư thả."
+        },
+        {
+          "text": "On most days, we eat bread, eggs, and fruit.",
+          "vi": "Hầu hết các ngày, chúng tôi ăn bánh mì, trứng và trái cây."
+        },
+        {
+          "text": "On Fridays, I cook something special, like pho or bun.",
+          "vi": "Vào thứ Sáu, tôi nấu món đặc biệt, như phở hay bún."
+        },
+        {
+          "text": "My family loves those mornings because the whole house smells delicious.",
+          "vi": "Gia đình tôi thích những buổi sáng đó vì cả nhà thơm phức."
+        },
+        {
+          "text": "I do not drink coffee in the morning.",
+          "vi": "Buổi sáng tôi không uống cà phê."
+        },
+        {
+          "text": "Coffee makes my heart beat too fast, so I drink green tea instead.",
+          "vi": "Cà phê làm tim tôi đập quá nhanh, nên tôi uống trà xanh."
+        },
+        {
+          "text": "At half past six, I wake up my daughter, who is ten years old.",
+          "vi": "Lúc sáu rưỡi, tôi gọi con gái mười tuổi dậy."
+        },
+        {
+          "text": "She is sleepy and does not want to get out of bed.",
+          "vi": "Con buồn ngủ và không muốn rời giường."
+        },
+        {
+          "text": "I open the curtains and say, \"Good morning, sunshine!\"",
+          "vi": "Tôi mở rèm và nói: \"Chào buổi sáng, nắng nhỏ!\""
+        },
+        {
+          "text": "We sit together at the table and eat breakfast slowly.",
+          "vi": "Chúng tôi ngồi cùng nhau ở bàn và ăn sáng thong thả."
+        },
+        {
+          "text": "I ask her about her plans for the day, and she tells me about her classes.",
+          "vi": "Tôi hỏi con về kế hoạch trong ngày, và con kể về các tiết học."
+        },
+        {
+          "text": "After breakfast, I take a quick shower and get dressed.",
+          "vi": "Sau bữa sáng, tôi tắm nhanh và mặc quần áo."
+        },
+        {
+          "text": "Before I leave, I check the weather on my phone.",
+          "vi": "Trước khi đi, tôi xem thời tiết trên điện thoại."
+        },
+        {
+          "text": "If it is going to rain, I take an umbrella.",
+          "vi": "Nếu trời sắp mưa, tôi mang theo ô."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time does the writer wake up on weekdays?",
+          "options": [
+            "At five o'clock",
+            "At six o'clock",
+            "At half past six",
+            "At seven o'clock"
+          ],
+          "answer": 1,
+          "evidence": 0,
+          "explain_vi": "Câu 1: \"I wake up at six o'clock\". Sáu rưỡi là lúc gọi con dậy."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What does the writer cook on Fridays?",
+          "options": [
+            "Bread and eggs",
+            "Fruit salad",
+            "Pho or bun",
+            "Fried rice"
+          ],
+          "answer": 2,
+          "evidence": 7,
+          "explain_vi": "Câu 8: vào thứ Sáu nấu món đặc biệt như phở hay bún."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the writer drink green tea?",
+          "options": [
+            "Tea is cheaper",
+            "Coffee makes the writer's heart beat too fast",
+            "The family likes tea",
+            "Tea is hot"
+          ],
+          "answer": 1,
+          "evidence": 10,
+          "explain_vi": "Câu 11: cà phê làm tim đập quá nhanh nên uống trà xanh."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "How old is the writer's daughter?",
+          "options": [
+            "Six",
+            "Eight",
+            "Ten",
+            "Twelve"
+          ],
+          "answer": 2,
+          "evidence": 11,
+          "explain_vi": "Câu 12: \"ten years old\" (mười tuổi)."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "In sentence 2, \"snooze button\" is the button that:",
+          "options": [
+            "turns off the phone",
+            "lets you sleep a few more minutes",
+            "makes the alarm louder",
+            "changes the time"
+          ],
+          "answer": 1,
+          "evidence": 1,
+          "explain_vi": "Bấm snooze = báo thức lại sau vài phút, ngủ thêm một chút."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the writer check the weather before leaving?",
+          "options": [
+            "To choose what to cook",
+            "To decide if an umbrella is needed",
+            "To call the daughter",
+            "To read the news"
+          ],
+          "answer": 1,
+          "evidence": 18,
+          "explain_vi": "Câu 18–19: nếu trời sắp mưa thì mang ô."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "snooze button",
+          "vi": "nút báo thức lại"
+        },
+        {
+          "word": "get out of bed",
+          "vi": "rời khỏi giường"
+        },
+        {
+          "word": "make breakfast",
+          "vi": "làm bữa sáng"
+        },
+        {
+          "word": "special",
+          "vi": "đặc biệt"
+        },
+        {
+          "word": "delicious",
+          "vi": "ngon, thơm ngon"
+        },
+        {
+          "word": "green tea",
+          "vi": "trà xanh"
+        },
+        {
+          "word": "curtains",
+          "vi": "rèm cửa"
+        },
+        {
+          "word": "umbrella",
+          "vi": "cái ô"
+        }
+      ]
+    },
+    {
+      "title": "Hurry up!",
+      "title_vi": "Nhanh lên nào!",
+      "kind": "dialogue",
+      "speakers": [
+        "Mum",
+        "Minh"
+      ],
+      "est_minutes": 21,
+      "sentences": [
+        {
+          "speaker": "Mum",
+          "text": "Minh, it is seven o'clock! Get up now, please.",
+          "vi": "Minh, bảy giờ rồi! Dậy ngay đi con."
+        },
+        {
+          "speaker": "Minh",
+          "text": "Five more minutes, Mum. I am so tired.",
+          "vi": "Năm phút nữa thôi mẹ. Con mệt lắm."
+        },
+        {
+          "speaker": "Mum",
+          "text": "No, you will be late for the bus. It comes at seven forty.",
+          "vi": "Không được, con sẽ trễ xe buýt. Xe đến lúc bảy giờ bốn mươi."
+        },
+        {
+          "speaker": "Minh",
+          "text": "Okay, okay. I am getting up.",
+          "vi": "Vâng, vâng. Con dậy đây."
+        },
+        {
+          "speaker": "Mum",
+          "text": "Wash your face and come to the kitchen. Breakfast is ready.",
+          "vi": "Rửa mặt rồi xuống bếp. Bữa sáng xong rồi."
+        },
+        {
+          "speaker": "Minh",
+          "text": "What are we having today?",
+          "vi": "Hôm nay mình ăn gì ạ?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "Eggs and toast. Eat quickly, please.",
+          "vi": "Trứng và bánh mì nướng. Ăn nhanh nhé."
+        },
+        {
+          "speaker": "Minh",
+          "text": "Mum, where is my maths book? I cannot find it.",
+          "vi": "Mẹ ơi, sách toán của con đâu? Con không tìm thấy."
+        },
+        {
+          "speaker": "Mum",
+          "text": "Look on your desk, next to the lamp.",
+          "vi": "Nhìn trên bàn học, cạnh cái đèn."
+        },
+        {
+          "speaker": "Minh",
+          "text": "Oh, here it is. Thank you!",
+          "vi": "À, đây rồi. Con cảm ơn mẹ!"
+        },
+        {
+          "speaker": "Mum",
+          "text": "Do you have your water bottle?",
+          "vi": "Con có mang chai nước không?"
+        },
+        {
+          "speaker": "Minh",
+          "text": "No, I forgot it. It is still on the table.",
+          "vi": "Chưa ạ, con quên rồi. Nó vẫn ở trên bàn."
+        },
+        {
+          "speaker": "Mum",
+          "text": "Here you are. It is already full.",
+          "vi": "Của con đây. Mẹ rót đầy rồi."
+        },
+        {
+          "speaker": "Minh",
+          "text": "You are the best, Mum. What time is it now?",
+          "vi": "Mẹ tuyệt nhất. Bây giờ mấy giờ rồi ạ?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "It is seven thirty-five. You must go now!",
+          "vi": "Bảy giờ ba mươi lăm. Con phải đi ngay!"
+        },
+        {
+          "speaker": "Minh",
+          "text": "Wait, do I need an umbrella today?",
+          "vi": "Khoan, hôm nay con có cần ô không?"
+        },
+        {
+          "speaker": "Mum",
+          "text": "No, it is sunny. But take your hat, because it is very hot.",
+          "vi": "Không, trời nắng. Nhưng con đội mũ nhé, vì nóng lắm."
+        },
+        {
+          "speaker": "Minh",
+          "text": "Bye, Mum! I will call you after school, and I will tell you about my maths test.",
+          "vi": "Tạm biệt mẹ! Con sẽ gọi cho mẹ sau giờ học, và kể cho mẹ nghe về bài kiểm tra toán."
+        },
+        {
+          "speaker": "Mum",
+          "text": "Bye, sweetheart. Have a good day!",
+          "vi": "Tạm biệt con yêu. Chúc con một ngày tốt lành!"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time does the bus come?",
+          "options": [
+            "At seven o'clock",
+            "At seven thirty-five",
+            "At seven forty",
+            "At eight o'clock"
+          ],
+          "answer": 2,
+          "evidence": 2,
+          "explain_vi": "Câu 3: xe đến lúc bảy giờ bốn mươi."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What are they having for breakfast?",
+          "options": [
+            "Pho",
+            "Eggs and toast",
+            "Rice and fish",
+            "Cereal"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 7: trứng và bánh mì nướng."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Where is Minh's maths book?",
+          "options": [
+            "In his bag",
+            "On the kitchen table",
+            "On his desk, next to the lamp",
+            "In the bus"
+          ],
+          "answer": 2,
+          "evidence": 8,
+          "explain_vi": "Câu 9: trên bàn học, cạnh cái đèn."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "\"Late\" in sentence 3 means:",
+          "options": [
+            "too early",
+            "after the right time",
+            "very fast",
+            "tired"
+          ],
+          "answer": 1,
+          "evidence": 2,
+          "explain_vi": "late = muộn, trễ giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "What did Minh forget?",
+          "options": [
+            "His homework",
+            "His water bottle",
+            "His phone",
+            "His breakfast"
+          ],
+          "answer": 1,
+          "evidence": 11,
+          "explain_vi": "Câu 12: con quên chai nước."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "How does Minh feel at the start?",
+          "options": [
+            "Excited",
+            "Angry",
+            "Sleepy",
+            "Hungry"
+          ],
+          "answer": 2,
+          "evidence": 1,
+          "explain_vi": "Câu 2: \"I am so tired\", muốn ngủ thêm năm phút."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "get up",
+          "vi": "thức dậy"
+        },
+        {
+          "word": "be late for",
+          "vi": "trễ (giờ)"
+        },
+        {
+          "word": "breakfast is ready",
+          "vi": "bữa sáng xong rồi"
+        },
+        {
+          "word": "maths book",
+          "vi": "sách toán"
+        },
+        {
+          "word": "desk",
+          "vi": "bàn học"
+        },
+        {
+          "word": "water bottle",
+          "vi": "chai nước"
+        },
+        {
+          "word": "forget",
+          "vi": "quên"
+        },
+        {
+          "word": "after school",
+          "vi": "sau giờ học"
+        }
+      ]
+    },
+    {
+      "title": "A slow weekend morning",
+      "title_vi": "Buổi sáng cuối tuần thong thả",
+      "kind": "passage",
+      "est_minutes": 20,
+      "sentences": [
+        {
+          "text": "On Saturdays and Sundays, my morning is very different.",
+          "vi": "Vào thứ Bảy và Chủ nhật, buổi sáng của tôi rất khác."
+        },
+        {
+          "text": "I do not set an alarm, so I sleep until eight o'clock.",
+          "vi": "Tôi không đặt báo thức, nên ngủ đến tám giờ."
+        },
+        {
+          "text": "When I wake up, the sun is already shining through the window.",
+          "vi": "Khi tôi dậy, nắng đã chiếu qua cửa sổ."
+        },
+        {
+          "text": "I stay in bed for a few minutes and read the news on my phone.",
+          "vi": "Tôi nằm thêm vài phút và đọc tin tức trên điện thoại."
+        },
+        {
+          "text": "Then I go to the kitchen and make a pot of green tea.",
+          "vi": "Rồi tôi vào bếp pha một ấm trà xanh."
+        },
+        {
+          "text": "I like to drink it slowly, without any hurry.",
+          "vi": "Tôi thích uống chậm rãi, không vội."
+        },
+        {
+          "text": "At nine o'clock, my family and I go to the market near our house.",
+          "vi": "Chín giờ, cả nhà tôi ra chợ gần nhà."
+        },
+        {
+          "text": "We buy fresh vegetables, fish, and fruit for the week.",
+          "vi": "Chúng tôi mua rau, cá và trái cây tươi cho cả tuần."
+        },
+        {
+          "text": "My daughter always asks for a sweet snack, and sometimes I say yes.",
+          "vi": "Con gái tôi luôn xin ăn vặt ngọt, và đôi khi tôi đồng ý."
+        },
+        {
+          "text": "We walk home together and talk about what to cook for lunch.",
+          "vi": "Chúng tôi đi bộ về nhà và bàn xem nấu gì cho bữa trưa."
+        },
+        {
+          "text": "After that, I water the plants on the balcony.",
+          "vi": "Sau đó, tôi tưới cây ở ban công."
+        },
+        {
+          "text": "I have a small garden with tomatoes, mint, and a few flowers.",
+          "vi": "Tôi có khu vườn nhỏ với cà chua, bạc hà và vài bông hoa."
+        },
+        {
+          "text": "In the afternoon, we sometimes visit my parents, who live across the city.",
+          "vi": "Buổi chiều, đôi khi chúng tôi thăm bố mẹ tôi, ở bên kia thành phố."
+        },
+        {
+          "text": "I enjoy these quiet mornings because I can relax and feel free.",
+          "vi": "Tôi thích những buổi sáng yên tĩnh này vì tôi được thư giãn và thấy thoải mái."
+        },
+        {
+          "text": "During the week I am always busy, so the weekend feels like a small holiday.",
+          "vi": "Trong tuần tôi luôn bận, nên cuối tuần giống một kỳ nghỉ nhỏ."
+        },
+        {
+          "text": "On Sunday evening, I prepare my bag for Monday.",
+          "vi": "Tối Chủ nhật, tôi chuẩn bị túi cho thứ Hai."
+        },
+        {
+          "text": "Then I go to bed early, because Monday morning starts at six again.",
+          "vi": "Rồi tôi đi ngủ sớm, vì sáng thứ Hai lại bắt đầu lúc sáu giờ."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What time does the writer wake up on weekends?",
+          "options": [
+            "At six o'clock",
+            "At seven o'clock",
+            "At eight o'clock",
+            "At nine o'clock"
+          ],
+          "answer": 2,
+          "evidence": 1,
+          "explain_vi": "Câu 2: không đặt báo thức, ngủ đến tám giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "Where does the family go at nine o'clock?",
+          "options": [
+            "To the park",
+            "To the market",
+            "To a café",
+            "To school"
+          ],
+          "answer": 1,
+          "evidence": 6,
+          "explain_vi": "Câu 7: ra chợ gần nhà."
+        },
+        {
+          "type": "mcq",
+          "skill": "detail",
+          "q": "What does the writer grow on the balcony?",
+          "options": [
+            "Rice",
+            "Tomatoes, mint, and flowers",
+            "Only grass",
+            "Bananas"
+          ],
+          "answer": 1,
+          "evidence": 11,
+          "explain_vi": "Câu 12: cà chua, bạc hà và vài bông hoa."
+        },
+        {
+          "type": "mcq",
+          "skill": "vocab",
+          "q": "In sentence 5, \"pot\" means:",
+          "options": [
+            "a container for making tea",
+            "a kind of tea",
+            "a cup",
+            "a spoon"
+          ],
+          "answer": 0,
+          "evidence": 4,
+          "explain_vi": "pot = ấm, nồi."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the writer say the weekend feels like a small holiday?",
+          "options": [
+            "The writer travels far",
+            "The writer is busy during the week",
+            "The writer does not eat",
+            "The writer works on Sunday"
+          ],
+          "answer": 1,
+          "evidence": 14,
+          "explain_vi": "Câu 15: trong tuần luôn bận nên cuối tuần giống kỳ nghỉ nhỏ."
+        },
+        {
+          "type": "mcq",
+          "skill": "inference",
+          "q": "Why does the writer go to bed early on Sunday?",
+          "options": [
+            "Monday morning starts at six",
+            "The writer is sick",
+            "The house is cold",
+            "The writer has a party"
+          ],
+          "answer": 0,
+          "evidence": 16,
+          "explain_vi": "Câu 17: sáng thứ Hai lại bắt đầu lúc sáu giờ."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "set an alarm",
+          "vi": "đặt báo thức"
+        },
+        {
+          "word": "shine",
+          "vi": "chiếu sáng"
+        },
+        {
+          "word": "without any hurry",
+          "vi": "không vội"
+        },
+        {
+          "word": "fresh",
+          "vi": "tươi"
+        },
+        {
+          "word": "snack",
+          "vi": "đồ ăn vặt"
+        },
+        {
+          "word": "water the plants",
+          "vi": "tưới cây"
+        },
+        {
+          "word": "relax",
+          "vi": "thư giãn"
+        },
+        {
+          "word": "prepare",
+          "vi": "chuẩn bị"
+        }
+      ],
+      "speak": {
+        "q": "Talk about you: What time do you wake up? What do you eat for breakfast? What do you do before you leave home?",
+        "q_vi": "Nói về bạn: Bạn dậy lúc mấy giờ? Bạn ăn gì vào bữa sáng? Bạn làm gì trước khi ra khỏi nhà?",
+        "sample": "I wake up at six thirty. I eat bread and drink tea. Before I leave, I brush my teeth and check my bag.",
+        "sample_vi": "Tôi dậy lúc sáu giờ rưỡi. Tôi ăn bánh mì và uống trà. Trước khi đi, tôi đánh răng và kiểm tra túi."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "On weekdays, I wake up at six o'clock.",
+      "vi": "Các ngày trong tuần, tôi dậy lúc sáu giờ."
+    },
+    {
+      "text": "My alarm is loud, so I often press the snooze button once.",
+      "vi": "Chuông báo thức rất to, nên tôi hay bấm báo lại một lần."
+    },
+    {
+      "text": "Then I get up, wash my face, and brush my teeth.",
+      "vi": "Rồi tôi dậy, rửa mặt và đánh răng."
+    },
+    {
+      "text": "After that, I go to the kitchen and make breakfast for my family.",
+      "vi": "Sau đó tôi vào bếp làm bữa sáng cho gia đình."
+    },
+    {
+      "text": "Sometimes I listen to music while I cook.",
+      "vi": "Đôi khi tôi nghe nhạc trong lúc nấu ăn."
+    },
+    {
+      "text": "The kitchen is quiet and calm at that time of day.",
+      "vi": "Giờ đó trong ngày, căn bếp yên tĩnh và thư thả."
+    },
+    {
+      "text": "On most days, we eat bread, eggs, and fruit.",
+      "vi": "Hầu hết các ngày, chúng tôi ăn bánh mì, trứng và trái cây."
+    },
+    {
+      "text": "On Fridays, I cook something special, like pho or bun.",
+      "vi": "Vào thứ Sáu, tôi nấu món đặc biệt, như phở hay bún."
+    },
+    {
+      "text": "My family loves those mornings because the whole house smells delicious.",
+      "vi": "Gia đình tôi thích những buổi sáng đó vì cả nhà thơm phức."
+    },
+    {
+      "text": "I do not drink coffee in the morning.",
+      "vi": "Buổi sáng tôi không uống cà phê."
+    },
+    {
+      "text": "Coffee makes my heart beat too fast, so I drink green tea instead.",
+      "vi": "Cà phê làm tim tôi đập quá nhanh, nên tôi uống trà xanh."
+    },
+    {
+      "text": "At half past six, I wake up my daughter, who is ten years old.",
+      "vi": "Lúc sáu rưỡi, tôi gọi con gái mười tuổi dậy."
+    },
+    {
+      "text": "She is sleepy and does not want to get out of bed.",
+      "vi": "Con buồn ngủ và không muốn rời giường."
+    },
+    {
+      "text": "I open the curtains and say, \"Good morning, sunshine!\"",
+      "vi": "Tôi mở rèm và nói: \"Chào buổi sáng, nắng nhỏ!\""
+    },
+    {
+      "text": "We sit together at the table and eat breakfast slowly.",
+      "vi": "Chúng tôi ngồi cùng nhau ở bàn và ăn sáng thong thả."
+    },
+    {
+      "text": "I ask her about her plans for the day, and she tells me about her classes.",
+      "vi": "Tôi hỏi con về kế hoạch trong ngày, và con kể về các tiết học."
+    },
+    {
+      "text": "After breakfast, I take a quick shower and get dressed.",
+      "vi": "Sau bữa sáng, tôi tắm nhanh và mặc quần áo."
+    },
+    {
+      "text": "Before I leave, I check the weather on my phone.",
+      "vi": "Trước khi đi, tôi xem thời tiết trên điện thoại."
+    },
+    {
+      "text": "If it is going to rain, I take an umbrella.",
+      "vi": "Nếu trời sắp mưa, tôi mang theo ô."
+    },
+    {
+      "speaker": "Mum",
+      "text": "Minh, it is seven o'clock! Get up now, please.",
+      "vi": "Minh, bảy giờ rồi! Dậy ngay đi con."
+    },
+    {
+      "speaker": "Minh",
+      "text": "Five more minutes, Mum. I am so tired.",
+      "vi": "Năm phút nữa thôi mẹ. Con mệt lắm."
+    },
+    {
+      "speaker": "Mum",
+      "text": "No, you will be late for the bus. It comes at seven forty.",
+      "vi": "Không được, con sẽ trễ xe buýt. Xe đến lúc bảy giờ bốn mươi."
+    },
+    {
+      "speaker": "Minh",
+      "text": "Okay, okay. I am getting up.",
+      "vi": "Vâng, vâng. Con dậy đây."
+    },
+    {
+      "speaker": "Mum",
+      "text": "Wash your face and come to the kitchen. Breakfast is ready.",
+      "vi": "Rửa mặt rồi xuống bếp. Bữa sáng xong rồi."
+    },
+    {
+      "speaker": "Minh",
+      "text": "What are we having today?",
+      "vi": "Hôm nay mình ăn gì ạ?"
+    },
+    {
+      "speaker": "Mum",
+      "text": "Eggs and toast. Eat quickly, please.",
+      "vi": "Trứng và bánh mì nướng. Ăn nhanh nhé."
+    },
+    {
+      "speaker": "Minh",
+      "text": "Mum, where is my maths book? I cannot find it.",
+      "vi": "Mẹ ơi, sách toán của con đâu? Con không tìm thấy."
+    },
+    {
+      "speaker": "Mum",
+      "text": "Look on your desk, next to the lamp.",
+      "vi": "Nhìn trên bàn học, cạnh cái đèn."
+    },
+    {
+      "speaker": "Minh",
+      "text": "Oh, here it is. Thank you!",
+      "vi": "À, đây rồi. Con cảm ơn mẹ!"
+    },
+    {
+      "speaker": "Mum",
+      "text": "Do you have your water bottle?",
+      "vi": "Con có mang chai nước không?"
+    },
+    {
+      "speaker": "Minh",
+      "text": "No, I forgot it. It is still on the table.",
+      "vi": "Chưa ạ, con quên rồi. Nó vẫn ở trên bàn."
+    },
+    {
+      "speaker": "Mum",
+      "text": "Here you are. It is already full.",
+      "vi": "Của con đây. Mẹ rót đầy rồi."
+    },
+    {
+      "speaker": "Minh",
+      "text": "You are the best, Mum. What time is it now?",
+      "vi": "Mẹ tuyệt nhất. Bây giờ mấy giờ rồi ạ?"
+    },
+    {
+      "speaker": "Mum",
+      "text": "It is seven thirty-five. You must go now!",
+      "vi": "Bảy giờ ba mươi lăm. Con phải đi ngay!"
+    },
+    {
+      "speaker": "Minh",
+      "text": "Wait, do I need an umbrella today?",
+      "vi": "Khoan, hôm nay con có cần ô không?"
+    },
+    {
+      "speaker": "Mum",
+      "text": "No, it is sunny. But take your hat, because it is very hot.",
+      "vi": "Không, trời nắng. Nhưng con đội mũ nhé, vì nóng lắm."
+    },
+    {
+      "speaker": "Minh",
+      "text": "Bye, Mum! I will call you after school, and I will tell you about my maths test.",
+      "vi": "Tạm biệt mẹ! Con sẽ gọi cho mẹ sau giờ học, và kể cho mẹ nghe về bài kiểm tra toán."
+    },
+    {
+      "speaker": "Mum",
+      "text": "Bye, sweetheart. Have a good day!",
+      "vi": "Tạm biệt con yêu. Chúc con một ngày tốt lành!"
+    },
+    {
+      "text": "On Saturdays and Sundays, my morning is very different.",
+      "vi": "Vào thứ Bảy và Chủ nhật, buổi sáng của tôi rất khác."
+    },
+    {
+      "text": "I do not set an alarm, so I sleep until eight o'clock.",
+      "vi": "Tôi không đặt báo thức, nên ngủ đến tám giờ."
+    },
+    {
+      "text": "When I wake up, the sun is already shining through the window.",
+      "vi": "Khi tôi dậy, nắng đã chiếu qua cửa sổ."
+    },
+    {
+      "text": "I stay in bed for a few minutes and read the news on my phone.",
+      "vi": "Tôi nằm thêm vài phút và đọc tin tức trên điện thoại."
+    },
+    {
+      "text": "Then I go to the kitchen and make a pot of green tea.",
+      "vi": "Rồi tôi vào bếp pha một ấm trà xanh."
+    },
+    {
+      "text": "I like to drink it slowly, without any hurry.",
+      "vi": "Tôi thích uống chậm rãi, không vội."
+    },
+    {
+      "text": "At nine o'clock, my family and I go to the market near our house.",
+      "vi": "Chín giờ, cả nhà tôi ra chợ gần nhà."
+    },
+    {
+      "text": "We buy fresh vegetables, fish, and fruit for the week.",
+      "vi": "Chúng tôi mua rau, cá và trái cây tươi cho cả tuần."
+    },
+    {
+      "text": "My daughter always asks for a sweet snack, and sometimes I say yes.",
+      "vi": "Con gái tôi luôn xin ăn vặt ngọt, và đôi khi tôi đồng ý."
+    },
+    {
+      "text": "We walk home together and talk about what to cook for lunch.",
+      "vi": "Chúng tôi đi bộ về nhà và bàn xem nấu gì cho bữa trưa."
+    },
+    {
+      "text": "After that, I water the plants on the balcony.",
+      "vi": "Sau đó, tôi tưới cây ở ban công."
+    },
+    {
+      "text": "I have a small garden with tomatoes, mint, and a few flowers.",
+      "vi": "Tôi có khu vườn nhỏ với cà chua, bạc hà và vài bông hoa."
+    },
+    {
+      "text": "In the afternoon, we sometimes visit my parents, who live across the city.",
+      "vi": "Buổi chiều, đôi khi chúng tôi thăm bố mẹ tôi, ở bên kia thành phố."
+    },
+    {
+      "text": "I enjoy these quiet mornings because I can relax and feel free.",
+      "vi": "Tôi thích những buổi sáng yên tĩnh này vì tôi được thư giãn và thấy thoải mái."
+    },
+    {
+      "text": "During the week I am always busy, so the weekend feels like a small holiday.",
+      "vi": "Trong tuần tôi luôn bận, nên cuối tuần giống một kỳ nghỉ nhỏ."
+    },
+    {
+      "text": "On Sunday evening, I prepare my bag for Monday.",
+      "vi": "Tối Chủ nhật, tôi chuẩn bị túi cho thứ Hai."
+    },
+    {
+      "text": "Then I go to bed early, because Monday morning starts at six again.",
+      "vi": "Rồi tôi đi ngủ sớm, vì sáng thứ Hai lại bắt đầu lúc sáu giờ."
+    }
+  ]
+}
