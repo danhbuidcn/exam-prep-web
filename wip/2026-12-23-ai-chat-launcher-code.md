@@ -16,9 +16,17 @@ Lịch: dev → qa
 
 ## Mục: Làm
 Vai: dev
-- [ ] Nút nổi + danh sách màn ẩn nút, đặt trong layout sau đăng nhập
-- [ ] Khung chat 1 phần ⇄ toàn màn, ×, Esc; trạng thái trống / có hội thoại / chưa có key / hết lượt
-- [ ] i18n vi+en; test đơn vị (mở/đóng/phóng to, ẩn ở màn thi, chưa có key) + tsc + lint xanh; ghi quyết định
+- [x] Nút nổi + danh sách màn ẩn nút, đặt trong layout sau đăng nhập
+- [x] Khung chat 1 phần ⇄ toàn màn, ×, Esc; trạng thái trống / có hội thoại / chưa có key / hết lượt
+- [x] i18n vi+en; test đơn vị (mở/đóng/phóng to, ẩn ở màn thi, chưa có key) + tsc + lint xanh; ghi quyết định
+
+### Kết quả
+- Sửa [tutor-panel.tsx](../apps/web/src/features/tutor/ui/tutor-panel.tsx): khung bbên cạnh (sticky) → nút tròn 56 px `fixed` + khung `fixed` 400×600 (điện thoại: cách mép 8 px, cao 70%, trên thanh tab dưới), ⇄ phóng to/thu nhỏ (nhớ ở localStorage `s6.tutor.full`), ×, Esc. Toàn màn: nội dung ≤ 760 px giữa (cả header, lệch nhẹ mockup).
+- Ẩn nút ở `/exam/run/<id>` (đang thi) và `/<program>/tutor`; màn review vẫn hiện. Bỏ nút ✨ ở [top-bar.tsx](../apps/web/src/_app/shell/top-bar.tsx) (nút nổi thay). Hàng "Gia sư AI" ở sidebar vẫn mở khung.
+- Trạng thái chưa có key / hết lượt: dùng lại sẵn có của `tutor-composer` ("Thêm API key" → `/settings/keys`). i18n dùng khoá cũ (`tutor.fab/expand/collapse/closePanel`), không thêm khoá.
+- Test: [tutor-panel.test.tsx](../apps/web/src/features/tutor/ui/tutor-panel.test.tsx) (4 ca), `vitest` tutor + shell 22/22, `tsc --noEmit` và `eslint` sạch. Ghi quyết định vào `docs/decisions.md`.
+- Quyết định tự chọn: danh sách ẩn chỉ gồm màn thi có giờ đã có route (`/exam/run/<id>`); bài làm có giờ khác nếu có route riêng thì thêm vào `HIDDEN_ON`. Chưa chạy app thật (cần Supabase local) → QA kiểm 5 trạng thái bằng mắt.
+- Kinh nghiệm: không có gì mới. Đã dọn: không có tiến trình nền; `node_modules` cài mới trong worktree (git bỏ qua).
 
 ## Mục: Kiểm thử
 Vai: qa
