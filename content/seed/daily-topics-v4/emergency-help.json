@@ -1,0 +1,968 @@
+{
+ "title": "Calling for help",
+ "title_vi": "Gọi cấp cứu, nhờ giúp",
+ "group": "Sức khoẻ",
+ "cefr": "A2",
+ "topic": "health",
+ "goals": [
+  "Kêu \"Help!\" và nhờ người xung quanh gọi cấp cứu",
+  "Nói địa chỉ và tình trạng cho tổng đài",
+  "Trả lời các câu hỏi ngắn của nhân viên cấp cứu",
+  "Giữ bình tĩnh và nói chậm, rõ khi người kia không nghe rõ"
+ ],
+ "lessons": [
+  {
+   "title": "Words for an emergency",
+   "title_vi": "Mẫu câu kêu cứu và gọi cấp cứu",
+   "kind": "phrases",
+   "speakers": [
+    "Operator",
+    "Caller"
+   ],
+   "phrases": [
+    {
+     "text": "Help! Please help me!",
+     "vi": "Cứu tôi với! Làm ơn giúp tôi!",
+     "use_vi": "Kêu cứu khi có nguy hiểm.",
+     "register": "neutral"
+    },
+    {
+     "text": "Please call an ambulance right now!",
+     "vi": "Làm ơn gọi xe cứu thương ngay!",
+     "use_vi": "Nhờ người khác gọi cấp cứu.",
+     "register": "neutral"
+    },
+    {
+     "text": "Hello, I need an ambulance. Someone is badly hurt.",
+     "vi": "Alô, tôi cần xe cứu thương. Có người bị thương nặng.",
+     "use_vi": "Mở đầu cuộc gọi cấp cứu.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm at 25 Le Loi Street, near the bus station.",
+     "vi": "Tôi ở số 25 đường Lê Lợi, gần bến xe buýt.",
+     "use_vi": "Nói địa chỉ rõ ràng.",
+     "register": "neutral"
+    },
+    {
+     "text": "My father fell down and he is not moving.",
+     "vi": "Bố tôi bị ngã và không cử động.",
+     "use_vi": "Mô tả tình trạng người bị nạn.",
+     "register": "neutral"
+    },
+    {
+     "text": "He is breathing, but he does not answer me.",
+     "vi": "Ông thở được, nhưng không trả lời tôi.",
+     "use_vi": "Nói về hơi thở và ý thức.",
+     "register": "neutral"
+    },
+    {
+     "text": "There is a fire in the kitchen. Please send the fire truck!",
+     "vi": "Có cháy trong bếp. Làm ơn cử xe cứu hoả!",
+     "use_vi": "Báo cháy.",
+     "register": "neutral"
+    },
+    {
+     "text": "My phone number is zero nine one, two three four, five six seven.",
+     "vi": "Số điện thoại của tôi là 091 234 567.",
+     "use_vi": "Đọc số điện thoại từng cụm.",
+     "register": "neutral"
+    },
+    {
+     "text": "Please come quickly. I will stay on the line.",
+     "vi": "Xin hãy đến nhanh. Tôi sẽ giữ máy.",
+     "use_vi": "Giữ máy khi gọi cấp cứu.",
+     "register": "polite"
+    },
+    {
+     "text": "Sorry, could you repeat that more slowly, please?",
+     "vi": "Xin lỗi, bạn nhắc lại chậm hơn được không?",
+     "use_vi": "Xin nghe lại khi chưa rõ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Emergency services. What is your emergency?",
+     "vi": "Tổng đài cấp cứu. Bạn cần giúp gì?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "My mother fell down the stairs. She cannot get up!",
+     "vi": "Mẹ tôi ngã cầu thang. Bà không đứng dậy được!",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Stay calm. What is your address, please?",
+     "vi": "Hãy bình tĩnh. Địa chỉ của bạn là gì?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "I'm at 25 Le Loi Street, near the bus station.",
+     "vi": "Tôi ở số 25 đường Lê Lợi, gần bến xe buýt.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Is she awake? Is she breathing?",
+     "vi": "Bà có tỉnh không? Bà có thở không?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "Yes, she is awake and breathing, but her leg is very painful.",
+     "vi": "Có, bà tỉnh và thở được, nhưng chân bà rất đau.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Okay. An ambulance is coming. Do not move her.",
+     "vi": "Được. Xe cứu thương đang đến. Đừng di chuyển bà.",
+     "speaker": "Operator"
+    },
+    {
+     "text": "Thank you. Please come quickly. I will stay on the line.",
+     "vi": "Cảm ơn. Xin hãy đến nhanh. Tôi sẽ giữ máy.",
+     "speaker": "Caller"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Someone is badly hurt. What do you call out?",
+     "options": [
+      "Hello, nice day!",
+      "Where is my bag?",
+      "Help! Please call an ambulance!",
+      "Stop moving!"
+     ],
+     "answer": 2,
+     "evidence": "Please call an ambulance",
+     "explain_vi": "'Ambulance' là xe cứu thương."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The operator asks your address. What do you say?",
+     "options": [
+      "I am in my house.",
+      "I do not have an address.",
+      "It is far away.",
+      "I'm at 25 Le Loi Street, near the bus station."
+     ],
+     "answer": 3,
+     "evidence": "I'm at 25 Le Loi Street, near the bus station.",
+     "explain_vi": "Địa chỉ kèm mốc gần đó giúp xe đến nhanh."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not hear the operator. Which is better?",
+     "options": [
+      "Sorry, could you repeat that more slowly, please?",
+      "Speak up!",
+      "Say again.",
+      "What?"
+     ],
+     "answer": 0,
+     "evidence": "Sorry, could you repeat that more slowly, please?",
+     "explain_vi": "Giữ lịch sự giúp cuộc gọi rõ ràng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The operator says, \"Do not move her.\" What should you do?",
+     "options": [
+      "Pick her up and run.",
+      "Keep her still until help arrives.",
+      "Give her a drink.",
+      "Leave the house."
+     ],
+     "answer": 1,
+     "evidence": "Do not move her.",
+     "explain_vi": "Người bị ngã có thể đau cột sống, không nên di chuyển."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Is she awake? Is she breathing?\" What does the operator want to know?",
+     "options": [
+      "If she is hungry.",
+      "If she lives alone.",
+      "If the person can answer and breathe.",
+      "If she has a phone."
+     ],
+     "answer": 2,
+     "evidence": "Is she awake? Is she breathing?",
+     "explain_vi": "Đây là câu hỏi cơ bản về tình trạng nguy hiểm."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want the ambulance to hurry. What do you say?",
+     "options": [
+      "Take your time.",
+      "Maybe you come later.",
+      "I will hang up.",
+      "Please come quickly. I will stay on the line."
+     ],
+     "answer": 3,
+     "evidence": "Please come quickly. I will stay on the line.",
+     "explain_vi": "Giữ máy cho tổng đài hỏi thêm khi cần."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "emergency",
+     "vi": "khẩn cấp"
+    },
+    {
+     "word": "ambulance",
+     "vi": "xe cứu thương"
+    },
+    {
+     "word": "stairs",
+     "vi": "cầu thang"
+    },
+    {
+     "word": "address",
+     "vi": "địa chỉ"
+    },
+    {
+     "word": "breathing",
+     "vi": "thở"
+    },
+    {
+     "word": "calm",
+     "vi": "bình tĩnh"
+    },
+    {
+     "word": "quickly",
+     "vi": "nhanh"
+    },
+    {
+     "word": "painful",
+     "vi": "đau"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "A kitchen fire",
+   "title_vi": "Cháy bếp, nghe không rõ địa chỉ",
+   "kind": "dialogue",
+   "speakers": [
+    "Operator",
+    "Caller"
+   ],
+   "sentences": [
+    {
+     "text": "Fire service. What is your emergency?",
+     "vi": "Cứu hoả. Bạn cần giúp gì?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "There is a fire in my kitchen! Please send the fire truck!",
+     "vi": "Nhà bếp nhà tôi cháy! Làm ơn cử xe cứu hoả!",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Are you safe? Is everyone out of the building?",
+     "vi": "Bạn có an toàn không? Mọi người đã ra khỏi nhà chưa?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "Yes, I am outside with my two children, and we are all safe.",
+     "vi": "Rồi, tôi ở ngoài với hai con và chúng tôi đều an toàn.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Is anyone hurt? Do you need an ambulance as well?",
+     "vi": "Có ai bị thương không? Bạn có cần cả xe cứu thương không?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "No, nobody is hurt, but my youngest child is very scared.",
+     "vi": "Không, không ai bị thương, nhưng con út của tôi rất sợ.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "I understand. What is the address of the building?",
+     "vi": "Tốt. Địa chỉ nhà là gì?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "It is 12 Tran Phu Street, on the second floor.",
+     "vi": "Số 12 đường Trần Phú, ở tầng hai.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Sorry, did you say twelve or twenty?",
+     "vi": "Xin lỗi, bạn nói mười hai hay hai mươi?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "Twelve. One, two. Tran Phu Street, near the post office.",
+     "vi": "Mười hai. Một, hai. Đường Trần Phú, gần bưu điện.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Thank you. The fire truck is on the way.",
+     "vi": "Cảm ơn. Xe cứu hoả đang trên đường.",
+     "speaker": "Operator"
+    },
+    {
+     "text": "How long will it take? The smoke is getting worse.",
+     "vi": "Mất bao lâu? Khói đang nhiều hơn.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "About five minutes. Stay outside and do not go back in.",
+     "vi": "Khoảng năm phút. Hãy ở ngoài và đừng vào lại.",
+     "speaker": "Operator"
+    },
+    {
+     "text": "I understand. I will wait by the gate with my children.",
+     "vi": "Tôi hiểu. Tôi sẽ đợi ở cổng cùng các con.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Is anyone still inside? Any pets or older people?",
+     "vi": "Còn ai ở trong không? Thú cưng hay người lớn tuổi?",
+     "speaker": "Operator"
+    },
+    {
+     "text": "No, nobody. Only the kitchen is on fire, and the gas is off.",
+     "vi": "Không, không ai cả. Chỉ bếp cháy và gas đã tắt.",
+     "speaker": "Caller"
+    },
+    {
+     "text": "Good job. Please wait for the firefighters outside.",
+     "vi": "Làm tốt lắm. Hãy chờ lính cứu hoả ở ngoài.",
+     "speaker": "Operator"
+    },
+    {
+     "text": "Thank you very much. I can see the truck now!",
+     "vi": "Cảm ơn rất nhiều. Tôi thấy xe rồi!",
+     "speaker": "Caller"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your kitchen is on fire. What do you say?",
+     "options": [
+      "My kitchen is hot.",
+      "I am cooking now.",
+      "There is a fire in my kitchen! Please send the fire truck!",
+      "Where is the fire?"
+     ],
+     "answer": 2,
+     "evidence": "There is a fire in my kitchen!",
+     "explain_vi": "Nói rõ chỗ cháy và nhờ cử xe cứu hoả."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Did you say twelve or twenty?\" Why does he ask?",
+     "options": [
+      "He does not like the street.",
+      "He is joking.",
+      "He wants to leave.",
+      "He needs the exact number."
+     ],
+     "answer": 3,
+     "evidence": "Sorry, did you say twelve or twenty?",
+     "explain_vi": "Số 12 và 20 nghe giống nhau nên hỏi lại để chắc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You must repeat your address clearly. What do you say?",
+     "options": [
+      "Twelve. One, two. Tran Phu Street, near the post office.",
+      "It is a long street.",
+      "It is my house, okay?",
+      "Find me yourself."
+     ],
+     "answer": 0,
+     "evidence": "Twelve. One, two.",
+     "explain_vi": "Đọc từng chữ số giúp tránh nghe nhầm."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Stay outside and do not go back in.\" What is the rule?",
+     "options": [
+      "Go back to cook.",
+      "Do not enter the building again.",
+      "Open all the windows.",
+      "Call your friends."
+     ],
+     "answer": 1,
+     "evidence": "Stay outside and do not go back in.",
+     "explain_vi": "Quay lại nhà đang cháy rất nguy hiểm."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The caller says, \"The gas is off.\" What does it mean?",
+     "options": [
+      "The gas is lost.",
+      "The gas is broken.",
+      "The gas is turned off.",
+      "The gas is on."
+     ],
+     "answer": 2,
+     "evidence": "the gas is off",
+     "explain_vi": "Tắt gas giúp lửa không lan."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The firefighters arrive. What do you say?",
+     "options": [
+      "Okay, finally.",
+      "Why so late?",
+      "Go away.",
+      "Thank you very much. I can see the truck now!"
+     ],
+     "answer": 3,
+     "evidence": "Thank you very much.",
+     "explain_vi": "Cảm ơn người giúp đỡ là phép lịch sự, kể cả lúc căng thẳng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "fire truck",
+     "vi": "xe cứu hoả"
+    },
+    {
+     "word": "smoke",
+     "vi": "khói"
+    },
+    {
+     "word": "second floor",
+     "vi": "tầng hai"
+    },
+    {
+     "word": "building",
+     "vi": "toà nhà"
+    },
+    {
+     "word": "gate",
+     "vi": "cổng"
+    },
+    {
+     "word": "gas",
+     "vi": "ga"
+    },
+    {
+     "word": "firefighters",
+     "vi": "lính cứu hoả"
+    },
+    {
+     "word": "post office",
+     "vi": "bưu điện"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Help for a stranger",
+   "title_vi": "Nhập vai: nhờ người lạ gọi xe cứu thương",
+   "kind": "roleplay",
+   "speakers": [
+    "Passerby",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, are you okay? You look worried.",
+     "vi": "Xin lỗi, bạn có ổn không? Trông bạn lo lắng.",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Help! My friend fainted. Please call an ambulance!",
+     "vi": "Cứu với! Bạn tôi bị ngất. Làm ơn gọi xe cứu thương!",
+     "speaker": "You"
+    },
+    {
+     "text": "Okay, I'm calling now. What is the address?",
+     "vi": "Được, tôi gọi ngay. Địa chỉ là gì?",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "We're in front of the library on Nguyen Hue Street.",
+     "vi": "Chúng tôi đang ở trước thư viện trên đường Nguyễn Huệ.",
+     "speaker": "You"
+    },
+    {
+     "text": "Hello? Yes, we need an ambulance. Wait, is he breathing?",
+     "vi": "Alô? Vâng, chúng tôi cần xe cứu thương. Khoan, anh ấy có thở không?",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Yes, he is breathing, but he does not wake up.",
+     "vi": "Có, anh ấy thở, nhưng không tỉnh.",
+     "speaker": "You"
+    },
+    {
+     "text": "They ask how old he is. What should I say?",
+     "vi": "Họ hỏi anh ấy bao nhiêu tuổi. Tôi nên nói sao?",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "He is twenty-five. Please tell them he is a student.",
+     "vi": "Anh ấy hai mươi lăm tuổi. Làm ơn nói với họ anh ấy là sinh viên.",
+     "speaker": "You"
+    },
+    {
+     "text": "Does he have any illness, like a heart problem?",
+     "vi": "Anh ấy có bệnh gì không, như bệnh tim?",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "No, I don't think so, but he did not eat today.",
+     "vi": "Không, tôi không nghĩ vậy, nhưng hôm nay anh ấy chưa ăn.",
+     "speaker": "You"
+    },
+    {
+     "text": "They say help will come in five minutes. Do not move him.",
+     "vi": "Họ nói sẽ có người đến sau năm phút. Đừng di chuyển anh ấy.",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Five or fifteen minutes?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Năm hay mười lăm phút?",
+     "speaker": "You"
+    },
+    {
+     "text": "Five minutes. They are close by.",
+     "vi": "Năm phút. Họ ở gần đây.",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Thank you so much. Can you stay with us until they arrive?",
+     "vi": "Cảm ơn bạn rất nhiều. Bạn ở lại với chúng tôi đến khi họ đến được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. I will stay. I have some water if he needs it.",
+     "vi": "Dĩ nhiên rồi. Tôi sẽ ở lại. Tôi có nước nếu anh ấy cần.",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Not yet, but thank you. I think the ambulance is coming.",
+     "vi": "Chưa cần, nhưng cảm ơn bạn. Tôi nghĩ xe cứu thương đang tới.",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, I can hear the siren. We did well.",
+     "vi": "Phải, tôi nghe tiếng còi. Chúng ta làm tốt rồi.",
+     "speaker": "Passerby"
+    },
+    {
+     "text": "Thank you. You really helped me today.",
+     "vi": "Cảm ơn bạn. Hôm nay bạn đã giúp tôi rất nhiều.",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Passerby",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Shout for help and ask for an ambulance.",
+      "hint_vi": "Kêu cứu và nhờ gọi xe cứu thương. Gợi ý: Help! My friend … Please call an …"
+     },
+     {
+      "line": 3,
+      "hint": "Say where you are.",
+      "hint_vi": "Nói bạn ở đâu. Gợi ý: We're in front of … on … Street."
+     },
+     {
+      "line": 5,
+      "hint": "Say he is breathing but does not wake up.",
+      "hint_vi": "Nói anh ấy thở nhưng không tỉnh. Gợi ý: Yes, he is breathing, but …"
+     },
+     {
+      "line": 7,
+      "hint": "Say his age and what he does.",
+      "hint_vi": "Nói tuổi và nghề. Gợi ý: He is … Please tell them he is a …"
+     },
+     {
+      "line": 9,
+      "hint": "Answer about his health.",
+      "hint_vi": "Trả lời về sức khoẻ của anh. Gợi ý: No, I don't think so, but he did not …"
+     },
+     {
+      "line": 11,
+      "hint": "Ask again: five or fifteen minutes?",
+      "hint_vi": "Hỏi lại: năm hay mười lăm phút? Gợi ý: Sorry, I didn't catch that. …?"
+     },
+     {
+      "line": 13,
+      "hint": "Ask her to stay with you.",
+      "hint_vi": "Nhờ bạn ở lại. Gợi ý: Thank you so much. Can you stay with us until …?"
+     },
+     {
+      "line": 15,
+      "hint": "Say you do not need water yet.",
+      "hint_vi": "Nói chưa cần nước. Gợi ý: Not yet, but thank you. I think …"
+     },
+     {
+      "line": 17,
+      "hint": "Thank her for helping.",
+      "hint_vi": "Cảm ơn vì đã giúp. Gợi ý: Thank you. You really helped me …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your friend fainted on the street. What do you say first?",
+     "options": [
+      "My friend is sleeping.",
+      "Where is the shop?",
+      "Help! My friend fainted. Please call an ambulance!",
+      "I want to go home."
+     ],
+     "answer": 2,
+     "evidence": "Help! My friend fainted.",
+     "explain_vi": "'Fainted' nghĩa là ngất."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A stranger asks where you are. What do you say?",
+     "options": [
+      "I do not know.",
+      "Near the sky.",
+      "It is not important.",
+      "We're in front of the library on Nguyen Hue Street."
+     ],
+     "answer": 3,
+     "evidence": "We're in front of the library on Nguyen Hue Street.",
+     "explain_vi": "Nêu mốc và tên đường."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Do not move him.\" Why?",
+     "options": [
+      "Moving him can make it worse.",
+      "He is too heavy.",
+      "He wants to sleep.",
+      "The street is dirty."
+     ],
+     "answer": 0,
+     "evidence": "Do not move him.",
+     "explain_vi": "Người ngất không nên bị di chuyển khi chưa có nhân viên y tế."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Someone helps you. What do you say?",
+     "options": [
+      "Okay.",
+      "Thank you so much. Can you stay with us until they arrive?",
+      "You are late.",
+      "Go away."
+     ],
+     "answer": 1,
+     "evidence": "Can you stay with us until they arrive?",
+     "explain_vi": "Cảm ơn và nhờ ở lại là lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Passerby says, \"Five minutes.\" What is five minutes?",
+     "options": [
+      "How old he is.",
+      "How far the library is.",
+      "How long until help arrives.",
+      "How much it costs."
+     ],
+     "answer": 2,
+     "evidence": "Five minutes. They are close by.",
+     "explain_vi": "Họ nói xe cứu thương sẽ đến sau năm phút."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not hear a number. What do you say?",
+     "options": [
+      "Say it again!",
+      "What was that?",
+      "Louder!",
+      "Sorry, I didn't catch that. Five or fifteen minutes?"
+     ],
+     "answer": 3,
+     "evidence": "Sorry, I didn't catch that. Five or fifteen minutes?",
+     "explain_vi": "Hỏi lại với hai lựa chọn giúp trả lời nhanh."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "fainted",
+     "vi": "ngất"
+    },
+    {
+     "word": "library",
+     "vi": "thư viện"
+    },
+    {
+     "word": "wake up",
+     "vi": "tỉnh dậy"
+    },
+    {
+     "word": "student",
+     "vi": "sinh viên"
+    },
+    {
+     "word": "siren",
+     "vi": "còi báo"
+    },
+    {
+     "word": "stay with",
+     "vi": "ở lại với"
+    },
+    {
+     "word": "close by",
+     "vi": "ở gần"
+    },
+    {
+     "word": "breathing",
+     "vi": "thở"
+    }
+   ],
+   "speak": {
+    "q": "Imagine someone is hurt in front of you. Call for help, say the address, and say how the person is.",
+    "q_vi": "Hãy tưởng tượng có người bị thương trước mặt bạn. Kêu cứu, nói địa chỉ và tình trạng của người đó.",
+    "sample": "Help! Please call an ambulance. We're at 25 Le Loi Street. A man fell down. He is breathing, but he does not answer me.",
+    "sample_vi": "Cứu với! Làm ơn gọi xe cứu thương. Chúng tôi ở 25 Lê Lợi. Một người đàn ông bị ngã. Ông thở được nhưng không trả lời tôi."
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Help! Please help me!",
+   "vi": "Cứu tôi với! Làm ơn giúp tôi!"
+  },
+  {
+   "text": "Please call an ambulance right now!",
+   "vi": "Làm ơn gọi xe cứu thương ngay!"
+  },
+  {
+   "text": "Hello, I need an ambulance. Someone is badly hurt.",
+   "vi": "Alô, tôi cần xe cứu thương. Có người bị thương nặng."
+  },
+  {
+   "text": "I'm at 25 Le Loi Street, near the bus station.",
+   "vi": "Tôi ở số 25 đường Lê Lợi, gần bến xe buýt."
+  },
+  {
+   "text": "My father fell down and he is not moving.",
+   "vi": "Bố tôi bị ngã và không cử động."
+  },
+  {
+   "text": "He is breathing, but he does not answer me.",
+   "vi": "Ông thở được, nhưng không trả lời tôi."
+  },
+  {
+   "text": "There is a fire in the kitchen. Please send the fire truck!",
+   "vi": "Có cháy trong bếp. Làm ơn cử xe cứu hoả!"
+  },
+  {
+   "text": "My phone number is zero nine one, two three four, five six seven.",
+   "vi": "Số điện thoại của tôi là 091 234 567."
+  },
+  {
+   "text": "Please come quickly. I will stay on the line.",
+   "vi": "Xin hãy đến nhanh. Tôi sẽ giữ máy."
+  },
+  {
+   "text": "Sorry, could you repeat that more slowly, please?",
+   "vi": "Xin lỗi, bạn nhắc lại chậm hơn được không?"
+  },
+  {
+   "text": "Emergency services. What is your emergency?",
+   "vi": "Tổng đài cấp cứu. Bạn cần giúp gì?"
+  },
+  {
+   "text": "My mother fell down the stairs. She cannot get up!",
+   "vi": "Mẹ tôi ngã cầu thang. Bà không đứng dậy được!"
+  },
+  {
+   "text": "Stay calm. What is your address, please?",
+   "vi": "Hãy bình tĩnh. Địa chỉ của bạn là gì?"
+  },
+  {
+   "text": "I'm at 25 Le Loi Street, near the bus station.",
+   "vi": "Tôi ở số 25 đường Lê Lợi, gần bến xe buýt."
+  },
+  {
+   "text": "Is she awake? Is she breathing?",
+   "vi": "Bà có tỉnh không? Bà có thở không?"
+  },
+  {
+   "text": "Yes, she is awake and breathing, but her leg is very painful.",
+   "vi": "Có, bà tỉnh và thở được, nhưng chân bà rất đau."
+  },
+  {
+   "text": "Okay. An ambulance is coming. Do not move her.",
+   "vi": "Được. Xe cứu thương đang đến. Đừng di chuyển bà."
+  },
+  {
+   "text": "Thank you. Please come quickly. I will stay on the line.",
+   "vi": "Cảm ơn. Xin hãy đến nhanh. Tôi sẽ giữ máy."
+  },
+  {
+   "text": "Fire service. What is your emergency?",
+   "vi": "Cứu hoả. Bạn cần giúp gì?"
+  },
+  {
+   "text": "There is a fire in my kitchen! Please send the fire truck!",
+   "vi": "Nhà bếp nhà tôi cháy! Làm ơn cử xe cứu hoả!"
+  },
+  {
+   "text": "Are you safe? Is everyone out of the building?",
+   "vi": "Bạn có an toàn không? Mọi người đã ra khỏi nhà chưa?"
+  },
+  {
+   "text": "Yes, I am outside with my two children, and we are all safe.",
+   "vi": "Rồi, tôi ở ngoài với hai con và chúng tôi đều an toàn."
+  },
+  {
+   "text": "Is anyone hurt? Do you need an ambulance as well?",
+   "vi": "Có ai bị thương không? Bạn có cần cả xe cứu thương không?"
+  },
+  {
+   "text": "No, nobody is hurt, but my youngest child is very scared.",
+   "vi": "Không, không ai bị thương, nhưng con út của tôi rất sợ."
+  },
+  {
+   "text": "I understand. What is the address of the building?",
+   "vi": "Tốt. Địa chỉ nhà là gì?"
+  },
+  {
+   "text": "It is 12 Tran Phu Street, on the second floor.",
+   "vi": "Số 12 đường Trần Phú, ở tầng hai."
+  },
+  {
+   "text": "Sorry, did you say twelve or twenty?",
+   "vi": "Xin lỗi, bạn nói mười hai hay hai mươi?"
+  },
+  {
+   "text": "Twelve. One, two. Tran Phu Street, near the post office.",
+   "vi": "Mười hai. Một, hai. Đường Trần Phú, gần bưu điện."
+  },
+  {
+   "text": "Thank you. The fire truck is on the way.",
+   "vi": "Cảm ơn. Xe cứu hoả đang trên đường."
+  },
+  {
+   "text": "How long will it take? The smoke is getting worse.",
+   "vi": "Mất bao lâu? Khói đang nhiều hơn."
+  },
+  {
+   "text": "About five minutes. Stay outside and do not go back in.",
+   "vi": "Khoảng năm phút. Hãy ở ngoài và đừng vào lại."
+  },
+  {
+   "text": "I understand. I will wait by the gate with my children.",
+   "vi": "Tôi hiểu. Tôi sẽ đợi ở cổng cùng các con."
+  },
+  {
+   "text": "Is anyone still inside? Any pets or older people?",
+   "vi": "Còn ai ở trong không? Thú cưng hay người lớn tuổi?"
+  },
+  {
+   "text": "No, nobody. Only the kitchen is on fire, and the gas is off.",
+   "vi": "Không, không ai cả. Chỉ bếp cháy và gas đã tắt."
+  },
+  {
+   "text": "Good job. Please wait for the firefighters outside.",
+   "vi": "Làm tốt lắm. Hãy chờ lính cứu hoả ở ngoài."
+  },
+  {
+   "text": "Thank you very much. I can see the truck now!",
+   "vi": "Cảm ơn rất nhiều. Tôi thấy xe rồi!"
+  },
+  {
+   "text": "Excuse me, are you okay? You look worried.",
+   "vi": "Xin lỗi, bạn có ổn không? Trông bạn lo lắng."
+  },
+  {
+   "text": "Help! My friend fainted. Please call an ambulance!",
+   "vi": "Cứu với! Bạn tôi bị ngất. Làm ơn gọi xe cứu thương!"
+  },
+  {
+   "text": "Okay, I'm calling now. What is the address?",
+   "vi": "Được, tôi gọi ngay. Địa chỉ là gì?"
+  },
+  {
+   "text": "We're in front of the library on Nguyen Hue Street.",
+   "vi": "Chúng tôi đang ở trước thư viện trên đường Nguyễn Huệ."
+  },
+  {
+   "text": "Hello? Yes, we need an ambulance. Wait, is he breathing?",
+   "vi": "Alô? Vâng, chúng tôi cần xe cứu thương. Khoan, anh ấy có thở không?"
+  },
+  {
+   "text": "Yes, he is breathing, but he does not wake up.",
+   "vi": "Có, anh ấy thở, nhưng không tỉnh."
+  },
+  {
+   "text": "They ask how old he is. What should I say?",
+   "vi": "Họ hỏi anh ấy bao nhiêu tuổi. Tôi nên nói sao?"
+  },
+  {
+   "text": "He is twenty-five. Please tell them he is a student.",
+   "vi": "Anh ấy hai mươi lăm tuổi. Làm ơn nói với họ anh ấy là sinh viên."
+  },
+  {
+   "text": "Does he have any illness, like a heart problem?",
+   "vi": "Anh ấy có bệnh gì không, như bệnh tim?"
+  },
+  {
+   "text": "No, I don't think so, but he did not eat today.",
+   "vi": "Không, tôi không nghĩ vậy, nhưng hôm nay anh ấy chưa ăn."
+  },
+  {
+   "text": "They say help will come in five minutes. Do not move him.",
+   "vi": "Họ nói sẽ có người đến sau năm phút. Đừng di chuyển anh ấy."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Five or fifteen minutes?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Năm hay mười lăm phút?"
+  },
+  {
+   "text": "Five minutes. They are close by.",
+   "vi": "Năm phút. Họ ở gần đây."
+  },
+  {
+   "text": "Thank you so much. Can you stay with us until they arrive?",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn ở lại với chúng tôi đến khi họ đến được không?"
+  },
+  {
+   "text": "Of course. I will stay. I have some water if he needs it.",
+   "vi": "Dĩ nhiên rồi. Tôi sẽ ở lại. Tôi có nước nếu anh ấy cần."
+  },
+  {
+   "text": "Not yet, but thank you. I think the ambulance is coming.",
+   "vi": "Chưa cần, nhưng cảm ơn bạn. Tôi nghĩ xe cứu thương đang tới."
+  },
+  {
+   "text": "Yes, I can hear the siren. We did well.",
+   "vi": "Phải, tôi nghe tiếng còi. Chúng ta làm tốt rồi."
+  },
+  {
+   "text": "Thank you. You really helped me today.",
+   "vi": "Cảm ơn bạn. Hôm nay bạn đã giúp tôi rất nhiều."
+  }
+ ]
+}

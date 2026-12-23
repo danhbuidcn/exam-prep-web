@@ -1,0 +1,977 @@
+{
+ "title": "Calling in sick",
+ "title_vi": "Xin nghỉ vì ốm",
+ "group": "Sức khoẻ",
+ "cefr": "A2",
+ "topic": "health",
+ "goals": [
+  "Báo sếp hoặc thầy cô bạn nghỉ vì ốm",
+  "Nói bao lâu sẽ quay lại",
+  "Hỏi cần làm gì với việc đang dở",
+  "Nghe và hiểu lời đáp của sếp"
+ ],
+ "lessons": [
+  {
+   "title": "Calling to say you are sick",
+   "title_vi": "Mẫu câu báo nghỉ ốm",
+   "kind": "phrases",
+   "speakers": [
+    "Boss",
+    "Employee"
+   ],
+   "phrases": [
+    {
+     "text": "Hello, this is Minh. I'm calling to let you know I'm sick.",
+     "vi": "Chào, tôi là Minh. Tôi gọi để báo là tôi bị ốm.",
+     "use_vi": "Mở đầu cuộc gọi báo nghỉ.",
+     "register": "polite"
+    },
+    {
+     "text": "I have a high fever and I can't come to work today.",
+     "vi": "Tôi sốt cao và hôm nay không đi làm được.",
+     "use_vi": "Nói lý do nghỉ.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'm very sorry for the short notice.",
+     "vi": "Tôi rất xin lỗi vì báo gấp.",
+     "use_vi": "Xin lỗi vì báo muộn.",
+     "register": "polite"
+    },
+    {
+     "text": "I think I'll be back on Thursday.",
+     "vi": "Tôi nghĩ thứ Năm tôi sẽ quay lại.",
+     "use_vi": "Nói ngày quay lại.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'll see a doctor this afternoon.",
+     "vi": "Chiều nay tôi sẽ đi khám bác sĩ.",
+     "use_vi": "Nói bạn đang chữa bệnh.",
+     "register": "neutral"
+    },
+    {
+     "text": "Could my colleague cover my meeting?",
+     "vi": "Đồng nghiệp tôi có thể thay tôi họp được không?",
+     "use_vi": "Nhờ người thay việc.",
+     "register": "polite"
+    },
+    {
+     "text": "I'll send you the report by email tonight.",
+     "vi": "Tối nay tôi sẽ gửi báo cáo cho bạn qua email.",
+     "use_vi": "Hứa gửi việc đang dở.",
+     "register": "neutral"
+    },
+    {
+     "text": "I'll keep you updated about how I'm feeling.",
+     "vi": "Tôi sẽ báo cho bạn biết tình hình sức khoẻ.",
+     "use_vi": "Hứa cập nhật.",
+     "register": "polite"
+    },
+    {
+     "text": "Thank you for understanding. I appreciate it.",
+     "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn.",
+     "use_vi": "Cảm ơn sếp.",
+     "register": "polite"
+    },
+    {
+     "text": "Sorry, could you repeat that? The line is bad.",
+     "vi": "Xin lỗi, bạn nhắc lại được không? Sóng không tốt.",
+     "use_vi": "Hỏi lại khi nghe không rõ.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hello, this is Mr. Brown speaking.",
+     "vi": "Alô, ông Brown nghe đây.",
+     "speaker": "Boss"
+    },
+    {
+     "text": "Hello, Mr. Brown. This is Minh. I'm calling to let you know I'm sick.",
+     "vi": "Chào ông Brown. Tôi là Minh. Tôi gọi để báo là tôi bị ốm.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "I'm sorry to hear that. What is wrong?",
+     "vi": "Tôi tiếc khi nghe vậy. Bạn bị sao?",
+     "speaker": "Boss"
+    },
+    {
+     "text": "I have a high fever and a sore throat, so I can't come in today.",
+     "vi": "Tôi sốt cao và đau họng nên hôm nay không đến được.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Have you seen a doctor yet?",
+     "vi": "Bạn đã đi khám chưa?",
+     "speaker": "Boss"
+    },
+    {
+     "text": "Not yet, but I'll go this afternoon. I'll be back on Thursday.",
+     "vi": "Chưa, nhưng chiều nay tôi sẽ đi. Thứ Năm tôi sẽ quay lại.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Don't worry about work. Just rest and get well.",
+     "vi": "Đừng lo công việc. Cứ nghỉ ngơi cho khoẻ.",
+     "speaker": "Boss"
+    },
+    {
+     "text": "Thank you for understanding. I'll send you the report tonight.",
+     "vi": "Cảm ơn ông đã thông cảm. Tối nay tôi sẽ gửi báo cáo.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "There is no hurry. Take care of yourself, Minh.",
+     "vi": "Không gấp đâu. Giữ gìn sức khoẻ nhé, Minh.",
+     "speaker": "Boss"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You are sick and must tell your boss. What do you say?",
+     "options": [
+      "I am calling to be sick.",
+      "My boss is sick.",
+      "Sick is my name.",
+      "I'm calling to let you know I'm sick."
+     ],
+     "answer": 3,
+     "evidence": "I'm calling to let you know I'm sick.",
+     "explain_vi": "'I'm calling to let you know …' mở đầu cuộc gọi lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to say when you will come back. What do you say?",
+     "options": [
+      "I'll be back on Thursday.",
+      "I am back yesterday.",
+      "I will never be back.",
+      "Thursday is my work."
+     ],
+     "answer": 0,
+     "evidence": "I'll be back on Thursday.",
+     "explain_vi": "Nói rõ ngày quay lại giúp sếp xếp việc."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You call late. Which sentence is better?",
+     "options": [
+      "It is not my fault.",
+      "I'm very sorry for the short notice.",
+      "You should know already.",
+      "Never mind."
+     ],
+     "answer": 1,
+     "evidence": "I'm very sorry for the short notice",
+     "explain_vi": "Xin lỗi vì báo gấp thể hiện sự tôn trọng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The boss says, \"Don't worry about work.\" What does he mean?",
+     "options": [
+      "Work harder today.",
+      "Come in tomorrow.",
+      "Rest and do not think about work.",
+      "Call me every hour."
+     ],
+     "answer": 2,
+     "evidence": "Don't worry about work.",
+     "explain_vi": "Sếp bảo bạn cứ nghỉ ngơi."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Minh says, \"I'll send you the report tonight.\" What will he do?",
+     "options": [
+      "Print the report now.",
+      "Cancel the report.",
+      "Meet the boss tonight.",
+      "Email the report in the evening."
+     ],
+     "answer": 3,
+     "evidence": "I'll send you the report tonight.",
+     "explain_vi": "'Tonight' nghĩa là tối nay."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your boss is kind. What do you say?",
+     "options": [
+      "Thank you for understanding.",
+      "Of course you understand.",
+      "That is your job.",
+      "No problem for me."
+     ],
+     "answer": 0,
+     "evidence": "Thank you for understanding.",
+     "explain_vi": "Cảm ơn sếp thông cảm là lịch sự."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "calling",
+     "vi": "gọi điện"
+    },
+    {
+     "word": "high fever",
+     "vi": "sốt cao"
+    },
+    {
+     "word": "sore throat",
+     "vi": "đau họng"
+    },
+    {
+     "word": "doctor",
+     "vi": "bác sĩ"
+    },
+    {
+     "word": "report",
+     "vi": "báo cáo"
+    },
+    {
+     "word": "understanding",
+     "vi": "sự thông cảm"
+    },
+    {
+     "word": "rest",
+     "vi": "nghỉ ngơi"
+    },
+    {
+     "word": "Thursday",
+     "vi": "thứ Năm"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "A longer sick leave",
+   "title_vi": "Nghỉ vài ngày, sếp hỏi việc đang dở",
+   "kind": "dialogue",
+   "speakers": [
+    "Manager",
+    "Employee"
+   ],
+   "sentences": [
+    {
+     "text": "Hello, this is Sarah. Who is calling, please?",
+     "vi": "Alô, Sarah nghe đây. Ai gọi vậy ạ?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Hi Sarah, it's Hung from the sales team. Sorry to call so early.",
+     "vi": "Chào Sarah, tôi là Hùng ở nhóm bán hàng. Xin lỗi vì gọi sớm.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "No problem, Hung. Is everything okay?",
+     "vi": "Không sao, Hùng. Mọi việc ổn chứ?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Not really. I have a stomach flu and I was sick all night.",
+     "vi": "Không hẳn. Tôi bị cúm dạ dày và ốm cả đêm.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Oh no. Do you need to take the day off?",
+     "vi": "Ôi không. Bạn cần nghỉ cả ngày à?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "I think I need three days. The doctor will tell me more today.",
+     "vi": "Tôi nghĩ cần ba ngày. Hôm nay bác sĩ sẽ nói rõ hơn.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Sorry, I didn't catch that. Did you say two days or three?",
+     "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói hai hay ba ngày?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Three days. I should be back next Monday.",
+     "vi": "Ba ngày. Thứ Hai tuần sau tôi sẽ quay lại.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Okay. What about your meeting with the client at ten?",
+     "vi": "Được. Còn cuộc họp với khách hàng lúc mười giờ thì sao?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Could Lan cover it? I'll send her my notes right away.",
+     "vi": "Lan thay tôi được không? Tôi sẽ gửi ghi chú cho cô ấy ngay.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Good idea. I'll ask her. Please do not check email.",
+     "vi": "Ý hay. Tôi sẽ hỏi cô ấy. Bạn đừng kiểm tra email nhé.",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Thank you. I'll keep you updated if anything changes.",
+     "vi": "Cảm ơn. Nếu có gì thay đổi tôi sẽ báo.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Who should answer your urgent emails while you are away?",
+     "vi": "Ai nên trả lời các email khẩn của bạn khi bạn vắng?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Please forward them to Lan. She knows all my current projects.",
+     "vi": "Xin hãy chuyển cho Lan. Cô ấy biết mọi dự án hiện tại của tôi.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "Do you need a doctor's note when you come back?",
+     "vi": "Khi quay lại bạn có cần giấy bác sĩ không?",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Yes, I'll bring one. I'm sorry for the trouble.",
+     "vi": "Có, tôi sẽ mang theo. Tôi xin lỗi vì làm phiền.",
+     "speaker": "Employee"
+    },
+    {
+     "text": "It's fine. Rest well and get better soon.",
+     "vi": "Không sao. Nghỉ ngơi cho tốt và mau khoẻ nhé.",
+     "speaker": "Manager"
+    },
+    {
+     "text": "Thanks, Sarah. I really appreciate your help.",
+     "vi": "Cảm ơn, Sarah. Tôi rất biết ơn sự giúp đỡ của bạn.",
+     "speaker": "Employee"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Sarah says, \"Did you say two days or three?\" Why does she ask?",
+     "options": [
+      "She wants to give him more days.",
+      "She does not believe him.",
+      "She is angry.",
+      "She did not hear the number clearly."
+     ],
+     "answer": 3,
+     "evidence": "Did you say two days or three?",
+     "explain_vi": "Cô ấy nghe chưa rõ nên hỏi để chắc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You need three days off. What do you say?",
+     "options": [
+      "I think I need three days.",
+      "I need three of me.",
+      "Three is my day.",
+      "Days are three."
+     ],
+     "answer": 0,
+     "evidence": "I think I need three days.",
+     "explain_vi": "Nói số ngày nghỉ rõ ràng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You must miss an important meeting. What do you ask?",
+     "options": [
+      "Lan must go.",
+      "Could Lan cover it?",
+      "Cancel it all.",
+      "I don't care about it."
+     ],
+     "answer": 1,
+     "evidence": "Could Lan cover it?",
+     "explain_vi": "'Could … cover it?' là cách nhờ người thay lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Please do not check email.\" What does Sarah want?",
+     "options": [
+      "She wants him to answer fast.",
+      "She will send more work.",
+      "She wants him to rest fully.",
+      "She is angry."
+     ],
+     "answer": 2,
+     "evidence": "Please do not check email.",
+     "explain_vi": "Sếp muốn bạn nghỉ hẳn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Do you need a doctor's note?\" What does Sarah ask?",
+     "options": [
+      "If he has a phone.",
+      "If he has a car.",
+      "If he has a new job.",
+      "If he has a paper from the doctor."
+     ],
+     "answer": 3,
+     "evidence": "Do you need a doctor's note when you come back?",
+     "explain_vi": "'Doctor's note' là giấy xác nhận của bác sĩ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "Your manager helps you. What do you say?",
+     "options": [
+      "Thanks, Sarah. I really appreciate your help.",
+      "Thanks. It was your job.",
+      "Okay, bye.",
+      "You must help me."
+     ],
+     "answer": 0,
+     "evidence": "I really appreciate your help.",
+     "explain_vi": "Biết ơn sự giúp đỡ là cách kết thúc đẹp."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "stomach flu",
+     "vi": "cúm dạ dày"
+    },
+    {
+     "word": "take the day off",
+     "vi": "nghỉ cả ngày"
+    },
+    {
+     "word": "notes",
+     "vi": "ghi chú"
+    },
+    {
+     "word": "client",
+     "vi": "khách hàng"
+    },
+    {
+     "word": "cover",
+     "vi": "thay thế"
+    },
+    {
+     "word": "keep you updated",
+     "vi": "báo cho bạn biết"
+    },
+    {
+     "word": "trouble",
+     "vi": "sự phiền hà"
+    },
+    {
+     "word": "sales team",
+     "vi": "nhóm bán hàng"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Telling your teacher",
+   "title_vi": "Nhập vai: nhắn thầy cô vì ốm",
+   "kind": "roleplay",
+   "speakers": [
+    "Teacher",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Good morning. This is Ms. Green speaking.",
+     "vi": "Chào buổi sáng. Cô Green nghe đây.",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Good morning, Ms. Green. This is Nam from class 10A.",
+     "vi": "Chào cô Green. Em là Nam ở lớp 10A.",
+     "speaker": "You"
+    },
+    {
+     "text": "Hello, Nam. Is something wrong?",
+     "vi": "Chào Nam. Có chuyện gì sao?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Yes. I have a bad cold and a fever, so I can't come to school today.",
+     "vi": "Dạ có. Em bị cảm nặng và sốt nên hôm nay không đi học được.",
+     "speaker": "You"
+    },
+    {
+     "text": "I'm sorry to hear that. Did you see a doctor?",
+     "vi": "Cô tiếc khi nghe vậy. Em đã đi khám chưa?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "My mother will take me this afternoon.",
+     "vi": "Mẹ em sẽ đưa em đi chiều nay.",
+     "speaker": "You"
+    },
+    {
+     "text": "Good. How many days do you think you will miss?",
+     "vi": "Tốt. Em nghĩ em sẽ nghỉ mấy ngày?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "I think two days. I'll come back on Friday.",
+     "vi": "Em nghĩ hai ngày. Thứ Sáu em sẽ đi học lại.",
+     "speaker": "You"
+    },
+    {
+     "text": "Is it a bad fever? Do you have any trouble breathing?",
+     "vi": "Sốt có nặng không? Em có khó thở không?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "No, only thirty-eight degrees and a runny nose.",
+     "vi": "Dạ không, chỉ ba mươi tám độ và chảy nước mũi.",
+     "speaker": "You"
+    },
+    {
+     "text": "Okay. Today we have a math test. Can you take it later?",
+     "vi": "Được. Hôm nay có bài kiểm tra toán. Em làm bù sau được không?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Yes, please. Could I take it next Monday?",
+     "vi": "Dạ được ạ. Em làm bù thứ Hai tuần sau được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Sorry, I didn't catch the day. Monday or Tuesday?",
+     "vi": "Xin lỗi, cô chưa nghe rõ ngày. Thứ Hai hay thứ Ba?",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Monday, if that is okay with you.",
+     "vi": "Thứ Hai ạ, nếu cô thấy được.",
+     "speaker": "You"
+    },
+    {
+     "text": "That is fine. A friend can bring you today's homework.",
+     "vi": "Được. Một bạn có thể mang bài tập hôm nay cho em.",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Thank you, Ms. Green. I'll ask my friend Lan.",
+     "vi": "Em cảm ơn cô Green. Em sẽ nhờ bạn Lan.",
+     "speaker": "You"
+    },
+    {
+     "text": "Rest well, Nam. Get better soon.",
+     "vi": "Nghỉ ngơi cho khoẻ, Nam. Mau khoẻ nhé.",
+     "speaker": "Teacher"
+    },
+    {
+     "text": "Thank you for understanding. Goodbye, Ms. Green!",
+     "vi": "Em cảm ơn cô đã thông cảm. Em chào cô Green!",
+     "speaker": "You"
+    }
+   ],
+   "roleplay": {
+    "partner": "Teacher",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say your name and class.",
+      "hint_vi": "Nói tên và lớp. Gợi ý: This is … from class …"
+     },
+     {
+      "line": 3,
+      "hint": "Say you are sick and cannot come.",
+      "hint_vi": "Nói bạn ốm và không đến được. Gợi ý: I have a … so I can't come to school today."
+     },
+     {
+      "line": 5,
+      "hint": "Say who takes you to the doctor.",
+      "hint_vi": "Nói ai đưa bạn đi khám. Gợi ý: My mother will take me …"
+     },
+     {
+      "line": 7,
+      "hint": "Say how many days and when you return.",
+      "hint_vi": "Nói mấy ngày và khi nào quay lại. Gợi ý: I think … days. I'll come back on …"
+     },
+     {
+      "line": 9,
+      "hint": "Say how high the fever is.",
+      "hint_vi": "Nói sốt bao nhiêu. Gợi ý: No, only … degrees and a …"
+     },
+     {
+      "line": 11,
+      "hint": "Ask to take the test later.",
+      "hint_vi": "Xin làm bù bài kiểm tra. Gợi ý: Yes, please. Could I take it next …?"
+     },
+     {
+      "line": 13,
+      "hint": "Repeat the day.",
+      "hint_vi": "Nhắc lại ngày. Gợi ý: Monday, if that is okay with you."
+     },
+     {
+      "line": 15,
+      "hint": "Thank her and name a friend.",
+      "hint_vi": "Cảm ơn và nói tên bạn. Gợi ý: Thank you, … I'll ask my friend …"
+     },
+     {
+      "line": 17,
+      "hint": "Thank her and say goodbye.",
+      "hint_vi": "Cảm ơn và chào. Gợi ý: Thank you for understanding. Goodbye, …!"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You are too sick to go to school. What do you say?",
+     "options": [
+      "I am bad, no school.",
+      "School is my cold.",
+      "I have a school cold.",
+      "I have a bad cold, so I can't come to school today."
+     ],
+     "answer": 3,
+     "evidence": "I have a bad cold and a fever, so I can't come to school today.",
+     "explain_vi": "Nêu bệnh và hệ quả: không đi học."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Ms. Green asks, \"How many days do you think you will miss?\" What does she ask?",
+     "options": [
+      "How long he will be absent.",
+      "How old he is.",
+      "Which class he is in.",
+      "What he ate."
+     ],
+     "answer": 0,
+     "evidence": "How many days do you think you will miss?",
+     "explain_vi": "'Miss' ở đây nghĩa là nghỉ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to take a test later. Which is better?",
+     "options": [
+      "I will not take it.",
+      "Could I take it next Monday?",
+      "Give me another test.",
+      "Next Monday, okay?"
+     ],
+     "answer": 1,
+     "evidence": "Could I take it next Monday?",
+     "explain_vi": "'Could I …?' xin phép lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your teacher did not hear the day. What do you say?",
+     "options": [
+      "Whatever day.",
+      "I told you already.",
+      "Monday, if that is okay with you.",
+      "Do not ask again."
+     ],
+     "answer": 2,
+     "evidence": "Monday, if that is okay with you.",
+     "explain_vi": "Nhắc lại ngày kèm 'nếu cô thấy được' là lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"A friend can bring you today's homework.\" Who can help?",
+     "options": [
+      "The principal.",
+      "A taxi driver.",
+      "A doctor.",
+      "A classmate."
+     ],
+     "answer": 3,
+     "evidence": "A friend can bring you today's homework.",
+     "explain_vi": "Bạn học có thể mang bài tập đến."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The teacher is kind. What do you say at the end?",
+     "options": [
+      "Thank you for understanding. Goodbye, Ms. Green!",
+      "Okay, that's all.",
+      "Bye.",
+      "You are slow."
+     ],
+     "answer": 0,
+     "evidence": "Thank you for understanding.",
+     "explain_vi": "Cảm ơn và chào đầy đủ khi kết thúc cuộc gọi."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "class",
+     "vi": "lớp học"
+    },
+    {
+     "word": "cold",
+     "vi": "cảm lạnh"
+    },
+    {
+     "word": "fever",
+     "vi": "sốt"
+    },
+    {
+     "word": "school",
+     "vi": "trường học"
+    },
+    {
+     "word": "test",
+     "vi": "bài kiểm tra"
+    },
+    {
+     "word": "homework",
+     "vi": "bài tập về nhà"
+    },
+    {
+     "word": "friday",
+     "vi": "thứ Sáu"
+    },
+    {
+     "word": "math",
+     "vi": "toán"
+    }
+   ],
+   "speak": {
+    "q": "Call your boss. Say you are sick, say how many days, and say when you will come back.",
+    "q_vi": "Hãy gọi cho sếp. Nói bạn ốm, nói mấy ngày và khi nào quay lại.",
+    "sample": "Hello, this is Minh. I'm sick, so I can't come to work today. I think I need two days. I'll be back on Wednesday. I'm sorry for the short notice.",
+    "sample_vi": "Chào, tôi là Minh. Tôi bị ốm nên hôm nay không đi làm được. Tôi nghĩ cần hai ngày. Thứ Tư tôi sẽ quay lại. Tôi xin lỗi vì báo gấp."
+   },
+   "est_minutes": 20
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hello, this is Minh. I'm calling to let you know I'm sick.",
+   "vi": "Chào, tôi là Minh. Tôi gọi để báo là tôi bị ốm."
+  },
+  {
+   "text": "I have a high fever and I can't come to work today.",
+   "vi": "Tôi sốt cao và hôm nay không đi làm được."
+  },
+  {
+   "text": "I'm very sorry for the short notice.",
+   "vi": "Tôi rất xin lỗi vì báo gấp."
+  },
+  {
+   "text": "I think I'll be back on Thursday.",
+   "vi": "Tôi nghĩ thứ Năm tôi sẽ quay lại."
+  },
+  {
+   "text": "I'll see a doctor this afternoon.",
+   "vi": "Chiều nay tôi sẽ đi khám bác sĩ."
+  },
+  {
+   "text": "Could my colleague cover my meeting?",
+   "vi": "Đồng nghiệp tôi có thể thay tôi họp được không?"
+  },
+  {
+   "text": "I'll send you the report by email tonight.",
+   "vi": "Tối nay tôi sẽ gửi báo cáo cho bạn qua email."
+  },
+  {
+   "text": "I'll keep you updated about how I'm feeling.",
+   "vi": "Tôi sẽ báo cho bạn biết tình hình sức khoẻ."
+  },
+  {
+   "text": "Thank you for understanding. I appreciate it.",
+   "vi": "Cảm ơn bạn đã thông cảm. Tôi rất biết ơn."
+  },
+  {
+   "text": "Sorry, could you repeat that? The line is bad.",
+   "vi": "Xin lỗi, bạn nhắc lại được không? Sóng không tốt."
+  },
+  {
+   "text": "Hello, this is Mr. Brown speaking.",
+   "vi": "Alô, ông Brown nghe đây."
+  },
+  {
+   "text": "Hello, Mr. Brown. This is Minh. I'm calling to let you know I'm sick.",
+   "vi": "Chào ông Brown. Tôi là Minh. Tôi gọi để báo là tôi bị ốm."
+  },
+  {
+   "text": "I'm sorry to hear that. What is wrong?",
+   "vi": "Tôi tiếc khi nghe vậy. Bạn bị sao?"
+  },
+  {
+   "text": "I have a high fever and a sore throat, so I can't come in today.",
+   "vi": "Tôi sốt cao và đau họng nên hôm nay không đến được."
+  },
+  {
+   "text": "Have you seen a doctor yet?",
+   "vi": "Bạn đã đi khám chưa?"
+  },
+  {
+   "text": "Not yet, but I'll go this afternoon. I'll be back on Thursday.",
+   "vi": "Chưa, nhưng chiều nay tôi sẽ đi. Thứ Năm tôi sẽ quay lại."
+  },
+  {
+   "text": "Don't worry about work. Just rest and get well.",
+   "vi": "Đừng lo công việc. Cứ nghỉ ngơi cho khoẻ."
+  },
+  {
+   "text": "Thank you for understanding. I'll send you the report tonight.",
+   "vi": "Cảm ơn ông đã thông cảm. Tối nay tôi sẽ gửi báo cáo."
+  },
+  {
+   "text": "There is no hurry. Take care of yourself, Minh.",
+   "vi": "Không gấp đâu. Giữ gìn sức khoẻ nhé, Minh."
+  },
+  {
+   "text": "Hello, this is Sarah. Who is calling, please?",
+   "vi": "Alô, Sarah nghe đây. Ai gọi vậy ạ?"
+  },
+  {
+   "text": "Hi Sarah, it's Hung from the sales team. Sorry to call so early.",
+   "vi": "Chào Sarah, tôi là Hùng ở nhóm bán hàng. Xin lỗi vì gọi sớm."
+  },
+  {
+   "text": "No problem, Hung. Is everything okay?",
+   "vi": "Không sao, Hùng. Mọi việc ổn chứ?"
+  },
+  {
+   "text": "Not really. I have a stomach flu and I was sick all night.",
+   "vi": "Không hẳn. Tôi bị cúm dạ dày và ốm cả đêm."
+  },
+  {
+   "text": "Oh no. Do you need to take the day off?",
+   "vi": "Ôi không. Bạn cần nghỉ cả ngày à?"
+  },
+  {
+   "text": "I think I need three days. The doctor will tell me more today.",
+   "vi": "Tôi nghĩ cần ba ngày. Hôm nay bác sĩ sẽ nói rõ hơn."
+  },
+  {
+   "text": "Sorry, I didn't catch that. Did you say two days or three?",
+   "vi": "Xin lỗi, tôi chưa nghe rõ. Bạn nói hai hay ba ngày?"
+  },
+  {
+   "text": "Three days. I should be back next Monday.",
+   "vi": "Ba ngày. Thứ Hai tuần sau tôi sẽ quay lại."
+  },
+  {
+   "text": "Okay. What about your meeting with the client at ten?",
+   "vi": "Được. Còn cuộc họp với khách hàng lúc mười giờ thì sao?"
+  },
+  {
+   "text": "Could Lan cover it? I'll send her my notes right away.",
+   "vi": "Lan thay tôi được không? Tôi sẽ gửi ghi chú cho cô ấy ngay."
+  },
+  {
+   "text": "Good idea. I'll ask her. Please do not check email.",
+   "vi": "Ý hay. Tôi sẽ hỏi cô ấy. Bạn đừng kiểm tra email nhé."
+  },
+  {
+   "text": "Thank you. I'll keep you updated if anything changes.",
+   "vi": "Cảm ơn. Nếu có gì thay đổi tôi sẽ báo."
+  },
+  {
+   "text": "Who should answer your urgent emails while you are away?",
+   "vi": "Ai nên trả lời các email khẩn của bạn khi bạn vắng?"
+  },
+  {
+   "text": "Please forward them to Lan. She knows all my current projects.",
+   "vi": "Xin hãy chuyển cho Lan. Cô ấy biết mọi dự án hiện tại của tôi."
+  },
+  {
+   "text": "Do you need a doctor's note when you come back?",
+   "vi": "Khi quay lại bạn có cần giấy bác sĩ không?"
+  },
+  {
+   "text": "Yes, I'll bring one. I'm sorry for the trouble.",
+   "vi": "Có, tôi sẽ mang theo. Tôi xin lỗi vì làm phiền."
+  },
+  {
+   "text": "It's fine. Rest well and get better soon.",
+   "vi": "Không sao. Nghỉ ngơi cho tốt và mau khoẻ nhé."
+  },
+  {
+   "text": "Thanks, Sarah. I really appreciate your help.",
+   "vi": "Cảm ơn, Sarah. Tôi rất biết ơn sự giúp đỡ của bạn."
+  },
+  {
+   "text": "Good morning. This is Ms. Green speaking.",
+   "vi": "Chào buổi sáng. Cô Green nghe đây."
+  },
+  {
+   "text": "Good morning, Ms. Green. This is Nam from class 10A.",
+   "vi": "Chào cô Green. Em là Nam ở lớp 10A."
+  },
+  {
+   "text": "Hello, Nam. Is something wrong?",
+   "vi": "Chào Nam. Có chuyện gì sao?"
+  },
+  {
+   "text": "Yes. I have a bad cold and a fever, so I can't come to school today.",
+   "vi": "Dạ có. Em bị cảm nặng và sốt nên hôm nay không đi học được."
+  },
+  {
+   "text": "I'm sorry to hear that. Did you see a doctor?",
+   "vi": "Cô tiếc khi nghe vậy. Em đã đi khám chưa?"
+  },
+  {
+   "text": "My mother will take me this afternoon.",
+   "vi": "Mẹ em sẽ đưa em đi chiều nay."
+  },
+  {
+   "text": "Good. How many days do you think you will miss?",
+   "vi": "Tốt. Em nghĩ em sẽ nghỉ mấy ngày?"
+  },
+  {
+   "text": "I think two days. I'll come back on Friday.",
+   "vi": "Em nghĩ hai ngày. Thứ Sáu em sẽ đi học lại."
+  },
+  {
+   "text": "Is it a bad fever? Do you have any trouble breathing?",
+   "vi": "Sốt có nặng không? Em có khó thở không?"
+  },
+  {
+   "text": "No, only thirty-eight degrees and a runny nose.",
+   "vi": "Dạ không, chỉ ba mươi tám độ và chảy nước mũi."
+  },
+  {
+   "text": "Okay. Today we have a math test. Can you take it later?",
+   "vi": "Được. Hôm nay có bài kiểm tra toán. Em làm bù sau được không?"
+  },
+  {
+   "text": "Yes, please. Could I take it next Monday?",
+   "vi": "Dạ được ạ. Em làm bù thứ Hai tuần sau được không?"
+  },
+  {
+   "text": "Sorry, I didn't catch the day. Monday or Tuesday?",
+   "vi": "Xin lỗi, cô chưa nghe rõ ngày. Thứ Hai hay thứ Ba?"
+  },
+  {
+   "text": "Monday, if that is okay with you.",
+   "vi": "Thứ Hai ạ, nếu cô thấy được."
+  },
+  {
+   "text": "That is fine. A friend can bring you today's homework.",
+   "vi": "Được. Một bạn có thể mang bài tập hôm nay cho em."
+  },
+  {
+   "text": "Thank you, Ms. Green. I'll ask my friend Lan.",
+   "vi": "Em cảm ơn cô Green. Em sẽ nhờ bạn Lan."
+  },
+  {
+   "text": "Rest well, Nam. Get better soon.",
+   "vi": "Nghỉ ngơi cho khoẻ, Nam. Mau khoẻ nhé."
+  },
+  {
+   "text": "Thank you for understanding. Goodbye, Ms. Green!",
+   "vi": "Em cảm ơn cô đã thông cảm. Em chào cô Green!"
+  }
+ ]
+}
