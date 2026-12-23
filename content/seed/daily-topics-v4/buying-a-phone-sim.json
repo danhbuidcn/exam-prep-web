@@ -1,0 +1,1006 @@
+{
+ "title": "Buying a SIM card, fixing a phone",
+ "title_vi": "Mua SIM, sửa điện thoại",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Nói bạn cần SIM và hỏi gói cước",
+  "Hỏi dung lượng, thời hạn và cách nạp tiền",
+  "Nhờ nhân viên cài đặt khi mạng không chạy",
+  "Báo máy hỏng, hỏi giá và thời gian sửa"
+ ],
+ "lessons": [
+  {
+   "title": "Phrases for buying a SIM card",
+   "title_vi": "Mẫu câu mua SIM, hỏi gói cước",
+   "kind": "phrases",
+   "speakers": [
+    "Clerk",
+    "Linh"
+   ],
+   "phrases": [
+    {
+     "text": "Hi. I need a SIM card for my phone.",
+     "vi": "Chào bạn. Tôi cần một SIM cho điện thoại.",
+     "use_vi": "Nói điều bạn cần khi vào cửa hàng.",
+     "register": "neutral"
+    },
+    {
+     "text": "Which plan is the best for a tourist?",
+     "vi": "Gói nào tốt nhất cho khách du lịch?",
+     "use_vi": "Nhờ tư vấn gói cước.",
+     "register": "neutral"
+    },
+    {
+     "text": "How much data does this plan have?",
+     "vi": "Gói này có bao nhiêu dung lượng?",
+     "use_vi": "Hỏi dung lượng dữ liệu.",
+     "register": "neutral"
+    },
+    {
+     "text": "How long does the plan last?",
+     "vi": "Gói này dùng được bao lâu?",
+     "use_vi": "Hỏi thời hạn gói.",
+     "register": "neutral"
+    },
+    {
+     "text": "Could you set it up for me, please?",
+     "vi": "Bạn cài giúp tôi được không?",
+     "use_vi": "Nhờ nhân viên cài đặt.",
+     "register": "polite"
+    },
+    {
+     "text": "Do I need to show my passport?",
+     "vi": "Tôi có cần đưa hộ chiếu không?",
+     "use_vi": "Hỏi giấy tờ cần có.",
+     "register": "neutral"
+    },
+    {
+     "text": "How can I top up my phone later?",
+     "vi": "Sau này tôi nạp tiền bằng cách nào?",
+     "use_vi": "Hỏi cách nạp thêm tiền.",
+     "register": "neutral"
+    },
+    {
+     "text": "My phone screen is broken. Can you fix it?",
+     "vi": "Màn hình điện thoại tôi vỡ. Bạn sửa được không?",
+     "use_vi": "Báo máy hỏng và hỏi sửa.",
+     "register": "polite"
+    },
+    {
+     "text": "How long will the repair take?",
+     "vi": "Sửa mất bao lâu?",
+     "use_vi": "Hỏi thời gian sửa.",
+     "register": "neutral"
+    },
+    {
+     "text": "Is there any extra fee for this?",
+     "vi": "Việc này có tính thêm phí không?",
+     "use_vi": "Hỏi phí phát sinh.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hello. Welcome to our phone shop. How can I help?",
+     "vi": "Chào bạn. Chào mừng đến cửa hàng. Tôi giúp gì được?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Hi. I need a SIM card for my phone. Which plan is the best for a tourist?",
+     "vi": "Chào. Tôi cần một SIM. Gói nào tốt nhất cho khách du lịch?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "I suggest this one. It has ten gigabytes of data for thirty days.",
+     "vi": "Tôi gợi ý gói này. Mười gigabyte dữ liệu trong ba mươi ngày.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "That sounds good. Do I need to show my passport?",
+     "vi": "Nghe ổn đấy. Tôi có cần đưa hộ chiếu không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Yes, please. The law needs your passport for a new SIM.",
+     "vi": "Có. Luật yêu cầu hộ chiếu khi đăng ký SIM mới.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Here you are. Could you set it up for me, please?",
+     "vi": "Của bạn đây. Bạn cài giúp tôi được không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Of course. It is free and it only takes five minutes.",
+     "vi": "Được ạ. Miễn phí và chỉ mất năm phút.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Great. How can I top up my phone later?",
+     "vi": "Tốt quá. Sau này tôi nạp tiền bằng cách nào?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "You can top up at any shop or in our app.",
+     "vi": "Bạn nạp ở bất kỳ cửa hàng nào hoặc trong ứng dụng.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you. Is there any extra fee for the SIM card?",
+     "vi": "Cảm ơn. SIM có tính thêm phí nào không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "No, the price is only one hundred thousand dong.",
+     "vi": "Không, giá chỉ một trăm nghìn đồng.",
+     "speaker": "Clerk"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You need a SIM card for your trip. What do you say at the shop?",
+     "options": [
+      "Hi. I need a SIM card for my phone.",
+      "I am a phone.",
+      "SIM is my mother.",
+      "Give me a house."
+     ],
+     "answer": 0,
+     "evidence": "I need a SIM card for my phone.",
+     "explain_vi": "Nói rõ nhu cầu ngay từ đầu."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The clerk says 'ten gigabytes of data for thirty days'. What is that?",
+     "options": [
+      "How much internet you get and for how long",
+      "The price of the phone",
+      "The size of the shop",
+      "The address of the shop"
+     ],
+     "answer": 0,
+     "evidence": "ten gigabytes of data for thirty days",
+     "explain_vi": "Gói có 10 GB dữ liệu dùng trong 30 ngày."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want help with the setup. Which sentence is more polite?",
+     "options": [
+      "Could you set it up for me, please?",
+      "Do it now.",
+      "Set. Fast.",
+      "You must help me."
+     ],
+     "answer": 0,
+     "evidence": "Could you set it up for me, please?",
+     "explain_vi": "'Could you …, please?' lịch sự khi nhờ giúp."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know if the plan is long enough. What do you ask?",
+     "options": [
+      "How long does the plan last?",
+      "How old is the phone?",
+      "Who made the clerk?",
+      "Is the shop red?"
+     ],
+     "answer": 0,
+     "evidence": "How long does the plan last?",
+     "explain_vi": "Hỏi thời hạn gói."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The clerk says 'The law needs your passport'. What must you do?",
+     "options": [
+      "Show your passport",
+      "Pay with cash only",
+      "Come back tomorrow",
+      "Bring a friend"
+     ],
+     "answer": 0,
+     "evidence": "needs your passport",
+     "explain_vi": "Cần đưa hộ chiếu để đăng ký SIM."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You ask about extra cost. Which line is more natural?",
+     "options": [
+      "Is there any extra fee for this?",
+      "Do I pay more, thief?",
+      "Free or I leave.",
+      "Money is bad."
+     ],
+     "answer": 0,
+     "evidence": "Is there any extra fee for this?",
+     "explain_vi": "Hỏi phí phát sinh nhẹ nhàng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "SIM card",
+     "vi": "thẻ SIM"
+    },
+    {
+     "word": "plan",
+     "vi": "gói cước"
+    },
+    {
+     "word": "data",
+     "vi": "dữ liệu"
+    },
+    {
+     "word": "passport",
+     "vi": "hộ chiếu"
+    },
+    {
+     "word": "tourist",
+     "vi": "khách du lịch"
+    },
+    {
+     "word": "top up",
+     "vi": "nạp tiền"
+    },
+    {
+     "word": "repair",
+     "vi": "sửa chữa"
+    }
+   ],
+   "est_minutes": 22
+  },
+  {
+   "title": "The data is not working",
+   "title_vi": "SIM mới không có mạng",
+   "kind": "dialogue",
+   "speakers": [
+    "Clerk",
+    "Linh"
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me. I bought this SIM card here an hour ago.",
+     "vi": "Xin lỗi. Tôi mua SIM này ở đây một giờ trước.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Yes, I remember. Is there a problem with it?",
+     "vi": "Vâng, tôi nhớ. Có vấn đề gì không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes. I can call, but my phone has no internet.",
+     "vi": "Có. Tôi gọi được nhưng điện thoại không có mạng.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Let me check. Can I see your phone, please?",
+     "vi": "Để tôi kiểm tra. Cho tôi xem điện thoại nhé?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Here it is. The signal is good, but the data is off.",
+     "vi": "Đây ạ. Sóng tốt nhưng dữ liệu bị tắt.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "I see. You need to turn on mobile data in the settings.",
+     "vi": "Tôi hiểu. Bạn cần bật dữ liệu di động trong cài đặt.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Sorry, I did not understand. Could you show me how?",
+     "vi": "Xin lỗi, tôi chưa hiểu. Bạn chỉ giúp tôi được không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Sure. Tap here, then tap this button. Now it is on.",
+     "vi": "Được ạ. Bấm vào đây, rồi bấm nút này. Giờ đã bật.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "It works now. I can open the map. Thank you!",
+     "vi": "Giờ chạy rồi. Tôi mở được bản đồ. Cảm ơn bạn!",
+     "speaker": "Linh"
+    },
+    {
+     "text": "No problem. Do you have any other question?",
+     "vi": "Không có gì. Bạn còn câu hỏi nào khác không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes. How can I top up my phone later?",
+     "vi": "Có. Sau này tôi nạp tiền bằng cách nào?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "You can pay at any shop, or use the app on your phone.",
+     "vi": "Bạn nạp ở bất kỳ cửa hàng nào, hoặc dùng ứng dụng.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Good. And is there a fee when I use the app?",
+     "vi": "Tốt. Dùng ứng dụng có mất phí không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "No fee at all. It is free and fast.",
+     "vi": "Không mất phí. Miễn phí và nhanh.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Perfect. Thank you for your help today.",
+     "vi": "Tuyệt. Cảm ơn bạn đã giúp hôm nay.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "My pleasure. If the internet stops again, please come back.",
+     "vi": "Rất vui. Nếu mạng lại mất, bạn cứ quay lại.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "I will. I am a tourist, so I need my phone every day.",
+     "vi": "Tôi sẽ quay lại. Tôi là khách du lịch nên ngày nào cũng cần điện thoại.",
+     "speaker": "Linh"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What is wrong with Linh's phone?",
+     "options": [
+      "Calls work, but there is no internet",
+      "The phone cannot ring",
+      "The SIM is the wrong size",
+      "The battery is empty"
+     ],
+     "answer": 0,
+     "evidence": "I can call, but my phone has no internet.",
+     "explain_vi": "Gọi được nhưng không có mạng."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your new SIM has no internet. How do you explain it?",
+     "options": [
+      "I can call, but my phone has no internet.",
+      "Your shop is the worst.",
+      "Phone is angry.",
+      "I want a new life."
+     ],
+     "answer": 0,
+     "evidence": "I can call, but my phone has no internet.",
+     "explain_vi": "Nói gọn việc gì chạy, việc gì không."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You did not understand the steps. Which sentence is better?",
+     "options": [
+      "Sorry, I did not understand. Could you show me how?",
+      "You talk too fast.",
+      "Do it yourself.",
+      "I do not care."
+     ],
+     "answer": 0,
+     "evidence": "Could you show me how?",
+     "explain_vi": "Xin lỗi rồi nhờ chỉ lại là cách lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'Turn on mobile data in the settings.' What should you do?",
+     "options": [
+      "Switch on the internet on your phone",
+      "Buy a new SIM",
+      "Call your friend",
+      "Turn off the phone"
+     ],
+     "answer": 0,
+     "evidence": "turn on mobile data in the settings",
+     "explain_vi": "Bật dữ liệu di động trong cài đặt."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Everything works now. What do you say to the clerk?",
+     "options": [
+      "It works now. Thank you!",
+      "Finally. You were slow.",
+      "Goodbye, clerk.",
+      "Maybe tomorrow."
+     ],
+     "answer": 0,
+     "evidence": "It works now.",
+     "explain_vi": "Báo kết quả và cảm ơn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want to ask about topping up. Which question is more natural?",
+     "options": [
+      "How can I top up my phone later?",
+      "Where is my money gone?",
+      "Give me credit.",
+      "Top is up."
+     ],
+     "answer": 0,
+     "evidence": "How can I top up my phone later?",
+     "explain_vi": "Câu hỏi rõ, lịch sự, dễ nghe."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "internet",
+     "vi": "mạng"
+    },
+    {
+     "word": "signal",
+     "vi": "sóng"
+    },
+    {
+     "word": "settings",
+     "vi": "cài đặt"
+    },
+    {
+     "word": "mobile data",
+     "vi": "dữ liệu di động"
+    },
+    {
+     "word": "tap",
+     "vi": "bấm"
+    },
+    {
+     "word": "fee",
+     "vi": "phí"
+    },
+    {
+     "word": "remember",
+     "vi": "nhớ"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Fix a broken phone",
+   "title_vi": "Nhập vai: báo máy hỏng, nhờ sửa",
+   "kind": "roleplay",
+   "speakers": [
+    "Clerk",
+    "Linh"
+   ],
+   "sentences": [
+    {
+     "text": "Good afternoon. What can I do for you today?",
+     "vi": "Chào buổi chiều. Hôm nay tôi giúp gì cho bạn?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Hi. My phone screen is broken. Can you fix it?",
+     "vi": "Chào. Màn hình điện thoại tôi vỡ. Bạn sửa được không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Let me look. When did it break?",
+     "vi": "Để tôi xem. Nó vỡ khi nào?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "It fell on the floor yesterday evening.",
+     "vi": "Nó rơi xuống sàn tối qua.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "I can change the screen. It costs eight hundred thousand dong.",
+     "vi": "Tôi thay được màn hình. Giá tám trăm nghìn đồng.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "How long will the repair take?",
+     "vi": "Sửa mất bao lâu?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "About two hours. You can come back at five.",
+     "vi": "Khoảng hai giờ. Bạn quay lại lúc năm giờ.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Is there any extra fee for this?",
+     "vi": "Việc này có tính thêm phí không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "No extra fee. The price already includes the new screen.",
+     "vi": "Không phí thêm. Giá đã gồm màn hình mới.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Good. Do you give a guarantee for the repair?",
+     "vi": "Tốt. Sửa xong có bảo hành không?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Yes, three months. Please keep the receipt.",
+     "vi": "Có, ba tháng. Bạn nhớ giữ hoá đơn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Okay. Please do not delete my photos.",
+     "vi": "Vâng. Xin đừng xoá ảnh của tôi.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Do not worry. We will not touch your photos.",
+     "vi": "Đừng lo. Chúng tôi không đụng vào ảnh.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thank you. I will be back at five o'clock.",
+     "vi": "Cảm ơn. Năm giờ tôi sẽ quay lại.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "See you then. Here is your repair ticket.",
+     "vi": "Hẹn gặp lại. Đây là phiếu sửa của bạn.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Thanks a lot. Have a nice afternoon.",
+     "vi": "Cảm ơn nhiều. Chúc bạn buổi chiều vui.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "You too. Do you need a phone case as well?",
+     "vi": "Bạn cũng vậy. Bạn có cần ốp lưng không?",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "Yes, a strong one, please. How much is it?",
+     "vi": "Có, loại chắc chắn. Bao nhiêu tiền?",
+     "speaker": "Linh"
+    },
+    {
+     "text": "This one is fifty thousand dong, and it is very strong.",
+     "vi": "Cái này năm mươi nghìn đồng và rất chắc.",
+     "speaker": "Clerk"
+    },
+    {
+     "text": "I will take it. Please put it on my new screen.",
+     "vi": "Tôi lấy. Làm ơn gắn lên màn hình mới của tôi.",
+     "speaker": "Linh"
+    },
+    {
+     "text": "Sure. I will put it on when the repair is done.",
+     "vi": "Vâng. Tôi gắn khi sửa xong.",
+     "speaker": "Clerk"
+    }
+   ],
+   "roleplay": {
+    "partner": "Clerk",
+    "you": "Linh",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say your screen is broken and ask for a repair.",
+      "hint_vi": "Báo màn hình vỡ, nhờ sửa. Gợi ý: My phone screen is …"
+     },
+     {
+      "line": 3,
+      "hint": "Say when it fell.",
+      "hint_vi": "Nói nó rơi khi nào. Gợi ý: It fell on the floor …"
+     },
+     {
+      "line": 5,
+      "hint": "Ask how long the repair takes.",
+      "hint_vi": "Hỏi sửa mất bao lâu. Gợi ý: How long will the …?"
+     },
+     {
+      "line": 7,
+      "hint": "Ask about an extra fee.",
+      "hint_vi": "Hỏi phí thêm. Gợi ý: Is there any extra …?"
+     },
+     {
+      "line": 9,
+      "hint": "Ask about a guarantee.",
+      "hint_vi": "Hỏi bảo hành. Gợi ý: Do you give a …?"
+     },
+     {
+      "line": 11,
+      "hint": "Ask them to keep your photos.",
+      "hint_vi": "Nhờ giữ ảnh. Gợi ý: Please do not delete my …"
+     },
+     {
+      "line": 13,
+      "hint": "Say when you will come back.",
+      "hint_vi": "Nói khi nào quay lại. Gợi ý: I will be back at …"
+     },
+     {
+      "line": 15,
+      "hint": "Say thanks and goodbye.",
+      "hint_vi": "Cảm ơn và chào. Gợi ý: Thanks a lot. Have a …"
+     },
+     {
+      "line": 17,
+      "hint": "Ask for a strong phone case and its price.",
+      "hint_vi": "Hỏi ốp lưng chắc và giá. Gợi ý: Yes, a strong one, please. How …?"
+     },
+     {
+      "line": 19,
+      "hint": "Say you will take it.",
+      "hint_vi": "Nói bạn lấy. Gợi ý: I will take it. Please put it on …"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your phone screen is broken. What do you say to the clerk?",
+     "options": [
+      "My phone screen is broken. Can you fix it?",
+      "My phone is a bird.",
+      "Fix the sky.",
+      "I am broken."
+     ],
+     "answer": 0,
+     "evidence": "My phone screen is broken. Can you fix it?",
+     "explain_vi": "Nói rõ lỗi rồi hỏi sửa được không."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'You can come back at five.' What does the clerk mean?",
+     "options": [
+      "The phone will be ready at five",
+      "The shop closes at five",
+      "The price is five dong",
+      "You must pay five times"
+     ],
+     "answer": 0,
+     "evidence": "come back at five",
+     "explain_vi": "Phone sẽ xong khoảng năm giờ."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You worry about your photos. Which sentence is best?",
+     "options": [
+      "Okay. Please do not delete my photos.",
+      "Touch it and I leave.",
+      "Photos are mine, thief.",
+      "Delete all."
+     ],
+     "answer": 0,
+     "evidence": "Please do not delete my photos.",
+     "explain_vi": "Nhờ lịch sự bằng 'Please'."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know the cost before you agree. What do you ask?",
+     "options": [
+      "Is there any extra fee for this?",
+      "Is the sun hot?",
+      "Who is the boss?",
+      "Can I eat it?"
+     ],
+     "answer": 0,
+     "evidence": "Is there any extra fee for this?",
+     "explain_vi": "Hỏi phí thêm trước khi đồng ý."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'Please keep the receipt.' Why should you do it?",
+     "options": [
+      "It is needed for the guarantee",
+      "It is a gift",
+      "It is a menu",
+      "It is a ticket for a bus"
+     ],
+     "answer": 0,
+     "evidence": "keep the receipt",
+     "explain_vi": "Hoá đơn cần cho bảo hành ba tháng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You finish the talk. Which ending is more natural?",
+     "options": [
+      "Thanks a lot. Have a nice afternoon.",
+      "Done. I go.",
+      "Bye, clerk.",
+      "Do not call me."
+     ],
+     "answer": 0,
+     "evidence": "Have a nice afternoon",
+     "explain_vi": "Cảm ơn và chúc nhẹ nhàng khi kết thúc."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "screen",
+     "vi": "màn hình"
+    },
+    {
+     "word": "fix",
+     "vi": "sửa"
+    },
+    {
+     "word": "repair",
+     "vi": "sửa chữa"
+    },
+    {
+     "word": "receipt",
+     "vi": "hoá đơn"
+    },
+    {
+     "word": "guarantee",
+     "vi": "bảo hành"
+    },
+    {
+     "word": "extra fee",
+     "vi": "phí thêm"
+    },
+    {
+     "word": "delete",
+     "vi": "xoá"
+    }
+   ],
+   "speak": {
+    "q": "Tell a friend what you do when your phone has a problem.",
+    "q_vi": "Kể cho bạn nghe bạn làm gì khi điện thoại có vấn đề.",
+    "sample": "When my phone has a problem, I first turn it off and on. If it still does not work, I go to a phone shop near my house. I ask how much it costs and how long it takes. I always keep the receipt.",
+    "sample_vi": "Khi điện thoại có vấn đề, trước hết tôi tắt rồi bật lại. Nếu vẫn không chạy, tôi đến cửa hàng gần nhà. Tôi hỏi giá và thời gian sửa. Tôi luôn giữ hoá đơn."
+   },
+   "est_minutes": 22
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Hi. I need a SIM card for my phone.",
+   "vi": "Chào bạn. Tôi cần một SIM cho điện thoại."
+  },
+  {
+   "text": "Which plan is the best for a tourist?",
+   "vi": "Gói nào tốt nhất cho khách du lịch?"
+  },
+  {
+   "text": "How much data does this plan have?",
+   "vi": "Gói này có bao nhiêu dung lượng?"
+  },
+  {
+   "text": "How long does the plan last?",
+   "vi": "Gói này dùng được bao lâu?"
+  },
+  {
+   "text": "Could you set it up for me, please?",
+   "vi": "Bạn cài giúp tôi được không?"
+  },
+  {
+   "text": "Do I need to show my passport?",
+   "vi": "Tôi có cần đưa hộ chiếu không?"
+  },
+  {
+   "text": "How can I top up my phone later?",
+   "vi": "Sau này tôi nạp tiền bằng cách nào?"
+  },
+  {
+   "text": "My phone screen is broken. Can you fix it?",
+   "vi": "Màn hình điện thoại tôi vỡ. Bạn sửa được không?"
+  },
+  {
+   "text": "How long will the repair take?",
+   "vi": "Sửa mất bao lâu?"
+  },
+  {
+   "text": "Is there any extra fee for this?",
+   "vi": "Việc này có tính thêm phí không?"
+  },
+  {
+   "text": "Hello. Welcome to our phone shop. How can I help?",
+   "vi": "Chào bạn. Chào mừng đến cửa hàng. Tôi giúp gì được?"
+  },
+  {
+   "text": "Hi. I need a SIM card for my phone. Which plan is the best for a tourist?",
+   "vi": "Chào. Tôi cần một SIM. Gói nào tốt nhất cho khách du lịch?"
+  },
+  {
+   "text": "I suggest this one. It has ten gigabytes of data for thirty days.",
+   "vi": "Tôi gợi ý gói này. Mười gigabyte dữ liệu trong ba mươi ngày."
+  },
+  {
+   "text": "That sounds good. Do I need to show my passport?",
+   "vi": "Nghe ổn đấy. Tôi có cần đưa hộ chiếu không?"
+  },
+  {
+   "text": "Yes, please. The law needs your passport for a new SIM.",
+   "vi": "Có. Luật yêu cầu hộ chiếu khi đăng ký SIM mới."
+  },
+  {
+   "text": "Here you are. Could you set it up for me, please?",
+   "vi": "Của bạn đây. Bạn cài giúp tôi được không?"
+  },
+  {
+   "text": "Of course. It is free and it only takes five minutes.",
+   "vi": "Được ạ. Miễn phí và chỉ mất năm phút."
+  },
+  {
+   "text": "Great. How can I top up my phone later?",
+   "vi": "Tốt quá. Sau này tôi nạp tiền bằng cách nào?"
+  },
+  {
+   "text": "You can top up at any shop or in our app.",
+   "vi": "Bạn nạp ở bất kỳ cửa hàng nào hoặc trong ứng dụng."
+  },
+  {
+   "text": "Thank you. Is there any extra fee for the SIM card?",
+   "vi": "Cảm ơn. SIM có tính thêm phí nào không?"
+  },
+  {
+   "text": "No, the price is only one hundred thousand dong.",
+   "vi": "Không, giá chỉ một trăm nghìn đồng."
+  },
+  {
+   "text": "Excuse me. I bought this SIM card here an hour ago.",
+   "vi": "Xin lỗi. Tôi mua SIM này ở đây một giờ trước."
+  },
+  {
+   "text": "Yes, I remember. Is there a problem with it?",
+   "vi": "Vâng, tôi nhớ. Có vấn đề gì không?"
+  },
+  {
+   "text": "Yes. I can call, but my phone has no internet.",
+   "vi": "Có. Tôi gọi được nhưng điện thoại không có mạng."
+  },
+  {
+   "text": "Let me check. Can I see your phone, please?",
+   "vi": "Để tôi kiểm tra. Cho tôi xem điện thoại nhé?"
+  },
+  {
+   "text": "Here it is. The signal is good, but the data is off.",
+   "vi": "Đây ạ. Sóng tốt nhưng dữ liệu bị tắt."
+  },
+  {
+   "text": "I see. You need to turn on mobile data in the settings.",
+   "vi": "Tôi hiểu. Bạn cần bật dữ liệu di động trong cài đặt."
+  },
+  {
+   "text": "Sorry, I did not understand. Could you show me how?",
+   "vi": "Xin lỗi, tôi chưa hiểu. Bạn chỉ giúp tôi được không?"
+  },
+  {
+   "text": "Sure. Tap here, then tap this button. Now it is on.",
+   "vi": "Được ạ. Bấm vào đây, rồi bấm nút này. Giờ đã bật."
+  },
+  {
+   "text": "It works now. I can open the map. Thank you!",
+   "vi": "Giờ chạy rồi. Tôi mở được bản đồ. Cảm ơn bạn!"
+  },
+  {
+   "text": "No problem. Do you have any other question?",
+   "vi": "Không có gì. Bạn còn câu hỏi nào khác không?"
+  },
+  {
+   "text": "Yes. How can I top up my phone later?",
+   "vi": "Có. Sau này tôi nạp tiền bằng cách nào?"
+  },
+  {
+   "text": "You can pay at any shop, or use the app on your phone.",
+   "vi": "Bạn nạp ở bất kỳ cửa hàng nào, hoặc dùng ứng dụng."
+  },
+  {
+   "text": "Good. And is there a fee when I use the app?",
+   "vi": "Tốt. Dùng ứng dụng có mất phí không?"
+  },
+  {
+   "text": "No fee at all. It is free and fast.",
+   "vi": "Không mất phí. Miễn phí và nhanh."
+  },
+  {
+   "text": "Perfect. Thank you for your help today.",
+   "vi": "Tuyệt. Cảm ơn bạn đã giúp hôm nay."
+  },
+  {
+   "text": "My pleasure. If the internet stops again, please come back.",
+   "vi": "Rất vui. Nếu mạng lại mất, bạn cứ quay lại."
+  },
+  {
+   "text": "I will. I am a tourist, so I need my phone every day.",
+   "vi": "Tôi sẽ quay lại. Tôi là khách du lịch nên ngày nào cũng cần điện thoại."
+  },
+  {
+   "text": "Good afternoon. What can I do for you today?",
+   "vi": "Chào buổi chiều. Hôm nay tôi giúp gì cho bạn?"
+  },
+  {
+   "text": "Hi. My phone screen is broken. Can you fix it?",
+   "vi": "Chào. Màn hình điện thoại tôi vỡ. Bạn sửa được không?"
+  },
+  {
+   "text": "Let me look. When did it break?",
+   "vi": "Để tôi xem. Nó vỡ khi nào?"
+  },
+  {
+   "text": "It fell on the floor yesterday evening.",
+   "vi": "Nó rơi xuống sàn tối qua."
+  },
+  {
+   "text": "I can change the screen. It costs eight hundred thousand dong.",
+   "vi": "Tôi thay được màn hình. Giá tám trăm nghìn đồng."
+  },
+  {
+   "text": "How long will the repair take?",
+   "vi": "Sửa mất bao lâu?"
+  },
+  {
+   "text": "About two hours. You can come back at five.",
+   "vi": "Khoảng hai giờ. Bạn quay lại lúc năm giờ."
+  },
+  {
+   "text": "Is there any extra fee for this?",
+   "vi": "Việc này có tính thêm phí không?"
+  },
+  {
+   "text": "No extra fee. The price already includes the new screen.",
+   "vi": "Không phí thêm. Giá đã gồm màn hình mới."
+  },
+  {
+   "text": "Good. Do you give a guarantee for the repair?",
+   "vi": "Tốt. Sửa xong có bảo hành không?"
+  },
+  {
+   "text": "Yes, three months. Please keep the receipt.",
+   "vi": "Có, ba tháng. Bạn nhớ giữ hoá đơn."
+  },
+  {
+   "text": "Okay. Please do not delete my photos.",
+   "vi": "Vâng. Xin đừng xoá ảnh của tôi."
+  },
+  {
+   "text": "Do not worry. We will not touch your photos.",
+   "vi": "Đừng lo. Chúng tôi không đụng vào ảnh."
+  },
+  {
+   "text": "Thank you. I will be back at five o'clock.",
+   "vi": "Cảm ơn. Năm giờ tôi sẽ quay lại."
+  },
+  {
+   "text": "See you then. Here is your repair ticket.",
+   "vi": "Hẹn gặp lại. Đây là phiếu sửa của bạn."
+  },
+  {
+   "text": "Thanks a lot. Have a nice afternoon.",
+   "vi": "Cảm ơn nhiều. Chúc bạn buổi chiều vui."
+  },
+  {
+   "text": "You too. Do you need a phone case as well?",
+   "vi": "Bạn cũng vậy. Bạn có cần ốp lưng không?"
+  },
+  {
+   "text": "Yes, a strong one, please. How much is it?",
+   "vi": "Có, loại chắc chắn. Bao nhiêu tiền?"
+  },
+  {
+   "text": "This one is fifty thousand dong, and it is very strong.",
+   "vi": "Cái này năm mươi nghìn đồng và rất chắc."
+  },
+  {
+   "text": "I will take it. Please put it on my new screen.",
+   "vi": "Tôi lấy. Làm ơn gắn lên màn hình mới của tôi."
+  },
+  {
+   "text": "Sure. I will put it on when the repair is done.",
+   "vi": "Vâng. Tôi gắn khi sửa xong."
+  }
+ ]
+}
