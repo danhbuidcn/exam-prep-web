@@ -1,0 +1,984 @@
+{
+ "title": "Paying the bill",
+ "title_vi": "Thanh toán: tiền mặt, thẻ, QR",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Hỏi trả bằng tiền mặt, thẻ hay QR được không",
+  "Xin hoá đơn và hỏi tổng tiền",
+  "Kiểm tra tiền thối và nói khi tính sai"
+ ],
+ "lessons": [
+  {
+   "title": "Words for paying",
+   "title_vi": "Mẫu câu hỏi cách trả, xin hoá đơn, kiểm tra tiền thối",
+   "kind": "phrases",
+   "speakers": [
+    "Cashier",
+    "You"
+   ],
+   "phrases": [
+    {
+     "text": "Excuse me, could I have the bill, please?",
+     "vi": "Xin lỗi, cho tôi xin hoá đơn tính tiền được không?",
+     "use_vi": "Xin tính tiền.",
+     "register": "polite"
+    },
+    {
+     "text": "How much is the total, please?",
+     "vi": "Tổng cộng là bao nhiêu ạ?",
+     "use_vi": "Hỏi tổng tiền.",
+     "register": "polite"
+    },
+    {
+     "text": "Can I pay by card, or do you only take cash?",
+     "vi": "Tôi trả bằng thẻ được không, hay chỉ nhận tiền mặt?",
+     "use_vi": "Hỏi cách trả.",
+     "register": "neutral"
+    },
+    {
+     "text": "Do you accept QR code payments from my phone?",
+     "vi": "Bên bạn có nhận thanh toán bằng mã QR từ điện thoại không?",
+     "use_vi": "Hỏi trả bằng QR.",
+     "register": "neutral"
+    },
+    {
+     "text": "Here is fifty dollars. Could I have a receipt, please?",
+     "vi": "Đây là năm mươi đô. Cho tôi xin hoá đơn được không?",
+     "use_vi": "Đưa tiền và xin hoá đơn.",
+     "register": "polite"
+    },
+    {
+     "text": "Sorry, I think my change is not right. Could you check again?",
+     "vi": "Xin lỗi, tôi nghĩ tiền thối chưa đúng. Bạn kiểm tra lại được không?",
+     "use_vi": "Nói tiền thối sai.",
+     "register": "polite"
+    },
+    {
+     "text": "The total is twenty-five dollars. Here is your change, five dollars.",
+     "vi": "Tổng là hai mươi lăm đô. Đây là tiền thối, năm đô.",
+     "use_vi": "Nghe tiền thối.",
+     "register": "neutral"
+    },
+    {
+     "text": "Please keep the change. Thank you very much!",
+     "vi": "Bạn cứ giữ tiền thừa. Cảm ơn rất nhiều!",
+     "use_vi": "Boa.",
+     "register": "polite"
+    },
+    {
+     "text": "Could we split the bill, please? We want to pay separately.",
+     "vi": "Chúng tôi chia hoá đơn được không? Muốn trả riêng.",
+     "use_vi": "Chia hoá đơn.",
+     "register": "polite"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me, could I have the bill, please?",
+     "vi": "Xin lỗi, cho tôi xin hoá đơn tính tiền được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. The total is twenty-five dollars.",
+     "vi": "Dĩ nhiên. Tổng cộng hai mươi lăm đô.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Can I pay by card, or do you only take cash?",
+     "vi": "Tôi trả thẻ được không, hay chỉ nhận tiền mặt?",
+     "speaker": "You"
+    },
+    {
+     "text": "Yes, cards are fine. Please put your card here.",
+     "vi": "Được, nhận thẻ. Xin đặt thẻ ở đây.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Thank you. Could I have a receipt, please?",
+     "vi": "Cảm ơn. Cho tôi xin hoá đơn được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Here you are. Thank you, and have a nice day!",
+     "vi": "Đây ạ. Cảm ơn, chúc bạn ngày vui!",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "You too. The food was delicious. Goodbye!",
+     "vi": "Bạn cũng vậy. Đồ ăn rất ngon. Tạm biệt!",
+     "speaker": "You"
+    },
+    {
+     "text": "Thank you very much. See you again soon!",
+     "vi": "Cảm ơn rất nhiều. Hẹn gặp lại!",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Yes, we will come again next week with our friends.",
+     "vi": "Vâng, tuần sau chúng tôi sẽ đến lại cùng bạn bè.",
+     "speaker": "You"
+    },
+    {
+     "text": "We will be very happy to see all of you here.",
+     "vi": "Chúng tôi sẽ rất vui khi gặp tất cả các bạn ở đây.",
+     "speaker": "Cashier"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You finish eating. What do you ask?",
+     "options": [
+      "Give me food again.",
+      "I want to go.",
+      "Pay for me.",
+      "Excuse me, could I have the bill, please?"
+     ],
+     "answer": 3,
+     "evidence": "could I have the bill, please?",
+     "explain_vi": "'Bill' là hoá đơn tính tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to pay with your phone. What do you ask?",
+     "options": [
+      "Do you accept QR code payments from my phone?",
+      "Is my phone ready?",
+      "Do you like phones?",
+      "Take my phone."
+     ],
+     "answer": 0,
+     "evidence": "Do you accept QR code payments from my phone?",
+     "explain_vi": "'Accept' là chấp nhận."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want a receipt. What is polite?",
+     "options": [
+      "Give me paper.",
+      "Could I have a receipt, please?",
+      "Receipt!",
+      "Print now."
+     ],
+     "answer": 1,
+     "evidence": "Could I have a receipt, please?",
+     "explain_vi": "Lịch sự khi xin."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"The total is twenty-five dollars.\" What is the total?",
+     "options": [
+      "The change.",
+      "The tip.",
+      "The whole price you must pay.",
+      "The tax."
+     ],
+     "answer": 2,
+     "evidence": "The total is twenty-five dollars.",
+     "explain_vi": "'Total' là tổng cộng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Here is your change, five dollars.\" What is 'change'?",
+     "options": [
+      "Money you give to the shop.",
+      "The tip.",
+      "A coin only.",
+      "Money given back to you."
+     ],
+     "answer": 3,
+     "evidence": "Here is your change, five dollars.",
+     "explain_vi": "'Change' là tiền thối."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You are happy with the service. What do you say?",
+     "options": [
+      "Please keep the change. Thank you very much!",
+      "No tip.",
+      "Give me change.",
+      "It was slow."
+     ],
+     "answer": 0,
+     "evidence": "Please keep the change.",
+     "explain_vi": "Để lại tiền thừa là cách cảm ơn."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "bill",
+     "vi": "hoá đơn tính tiền"
+    },
+    {
+     "word": "total",
+     "vi": "tổng cộng"
+    },
+    {
+     "word": "cash",
+     "vi": "tiền mặt"
+    },
+    {
+     "word": "card",
+     "vi": "thẻ"
+    },
+    {
+     "word": "receipt",
+     "vi": "biên lai"
+    },
+    {
+     "word": "change",
+     "vi": "tiền thối"
+    },
+    {
+     "word": "QR code",
+     "vi": "mã QR"
+    },
+    {
+     "word": "split",
+     "vi": "chia"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "Wrong change at the shop",
+   "title_vi": "Tiền thối sai, kiểm tra lại",
+   "kind": "dialogue",
+   "speakers": [
+    "Cashier",
+    "Customer"
+   ],
+   "sentences": [
+    {
+     "text": "Hello, I'd like to pay for these things, please.",
+     "vi": "Chào, tôi muốn thanh toán những món này.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Sure. That is a loaf of bread, milk, and two apples.",
+     "vi": "Được. Đó là ổ bánh mì, sữa và hai quả táo.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "The total is nineteen dollars and fifty cents.",
+     "vi": "Tổng cộng mười chín đô năm mươi xu.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Sorry, did you say nineteen or ninety dollars?",
+     "vi": "Xin lỗi, bạn nói mười chín hay chín mươi đô?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Nineteen dollars fifty. One, nine, point five, zero.",
+     "vi": "Mười chín đô năm mươi. Một, chín, phẩy năm, không.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Okay. Can I pay by card, or do you only take cash?",
+     "vi": "Được. Tôi trả thẻ được không, hay chỉ nhận tiền mặt?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "I'm sorry, the card machine is broken today. Only cash.",
+     "vi": "Xin lỗi, máy quẹt thẻ hôm nay hỏng. Chỉ nhận tiền mặt.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Do you accept QR code payments from my phone?",
+     "vi": "Bên bạn có nhận thanh toán bằng mã QR từ điện thoại không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes, QR is working. Please scan the code on the screen.",
+     "vi": "Có, QR dùng được. Xin quét mã trên màn hình.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Done. The payment went through. Could I have a receipt?",
+     "vi": "Xong rồi. Thanh toán đã thành công. Cho tôi xin hoá đơn được không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Of course. Wait, I charged you for three apples by mistake.",
+     "vi": "Dĩ nhiên. Khoan, tôi tính nhầm ba quả táo cho bạn.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Yes, I only bought two. Could you check again, please?",
+     "vi": "Vâng, tôi chỉ mua hai. Bạn kiểm tra lại được không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "You are right. I'm sorry. The correct total is eighteen dollars.",
+     "vi": "Bạn đúng. Xin lỗi. Tổng đúng là mười tám đô.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Thank you. Will I get the difference back on my phone?",
+     "vi": "Cảm ơn. Tôi có nhận lại tiền chênh lệch trên điện thoại không?",
+     "speaker": "Customer"
+    },
+    {
+     "text": "Yes, one dollar fifty goes back in five minutes.",
+     "vi": "Có, một đô năm mươi sẽ hoàn trong năm phút.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Great. Thanks for fixing it so quickly.",
+     "vi": "Tuyệt. Cảm ơn bạn đã sửa nhanh.",
+     "speaker": "Customer"
+    },
+    {
+     "text": "You are welcome. Sorry again for the mistake.",
+     "vi": "Không có gì. Một lần nữa xin lỗi vì nhầm.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "No problem. Everyone makes mistakes. Have a nice day!",
+     "vi": "Không sao. Ai cũng có lúc nhầm. Chúc bạn ngày vui!",
+     "speaker": "Customer"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The card machine is broken. What do you ask?",
+     "options": [
+      "Is the shop broken?",
+      "Fix it now.",
+      "I do not pay.",
+      "Do you accept QR code payments from my phone?"
+     ],
+     "answer": 3,
+     "evidence": "Do you accept QR code payments from my phone?",
+     "explain_vi": "Hỏi cách trả khác."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Nineteen or ninety dollars?\" What is the right price?",
+     "options": [
+      "Nineteen dollars fifty.",
+      "Ninety dollars.",
+      "Nine dollars.",
+      "One dollar."
+     ],
+     "answer": 0,
+     "evidence": "Nineteen dollars fifty.",
+     "explain_vi": "Nghe số cho chắc."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The cashier charged three apples, but you bought two. What do you say?",
+     "options": [
+      "You are wrong.",
+      "Yes, I only bought two. Could you check again, please?",
+      "I do not like apples.",
+      "Pay me."
+     ],
+     "answer": 1,
+     "evidence": "I only bought two. Could you check again, please?",
+     "explain_vi": "Nói rõ sai ở đâu, nhờ kiểm tra."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "What is the correct total after the check?",
+     "options": [
+      "Nineteen dollars fifty.",
+      "Ninety dollars.",
+      "Eighteen dollars.",
+      "One dollar fifty."
+     ],
+     "answer": 2,
+     "evidence": "The correct total is eighteen dollars.",
+     "explain_vi": "Sau khi sửa còn 18 đô."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"One dollar fifty goes back in five minutes.\" What happens?",
+     "options": [
+      "You get nothing.",
+      "You pay more.",
+      "The shop closes.",
+      "The difference returns to your phone."
+     ],
+     "answer": 3,
+     "evidence": "one dollar fifty goes back in five minutes",
+     "explain_vi": "Hoàn tiền chênh lệch."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The cashier says sorry for the mistake. What do you say?",
+     "options": [
+      "No problem. Everyone makes mistakes. Have a nice day!",
+      "It is your fault.",
+      "I will never come back.",
+      "Whatever."
+     ],
+     "answer": 0,
+     "evidence": "No problem. Everyone makes mistakes.",
+     "explain_vi": "Đáp lại nhẹ nhàng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "loaf",
+     "vi": "ổ bánh mì"
+    },
+    {
+     "word": "cents",
+     "vi": "xu"
+    },
+    {
+     "word": "card machine",
+     "vi": "máy quẹt thẻ"
+    },
+    {
+     "word": "scan",
+     "vi": "quét"
+    },
+    {
+     "word": "payment",
+     "vi": "thanh toán"
+    },
+    {
+     "word": "mistake",
+     "vi": "lỗi nhầm"
+    },
+    {
+     "word": "correct",
+     "vi": "đúng"
+    },
+    {
+     "word": "difference",
+     "vi": "chênh lệch"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Pay at a cafe",
+   "title_vi": "Nhập vai: trả tiền ở quán cà phê",
+   "kind": "roleplay",
+   "speakers": [
+    "Cashier",
+    "You"
+   ],
+   "sentences": [
+    {
+     "text": "Hi! Is that everything for you today?",
+     "vi": "Chào! Hôm nay bạn lấy vậy là đủ chưa?",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Yes, that is all. How much is the total, please?",
+     "vi": "Vâng, đủ rồi. Tổng cộng bao nhiêu ạ?",
+     "speaker": "You"
+    },
+    {
+     "text": "That is twelve dollars and seventy-five cents.",
+     "vi": "Mười hai đô bảy mươi lăm xu.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Sorry, did you say twelve or twenty dollars?",
+     "vi": "Xin lỗi, bạn nói mười hai hay hai mươi đô?",
+     "speaker": "You"
+    },
+    {
+     "text": "Twelve dollars seventy-five. One, two, point seven, five.",
+     "vi": "Mười hai đô bảy mươi lăm. Một, hai, phẩy bảy, năm.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Thank you. Can I pay by card, or do you only take cash?",
+     "vi": "Cảm ơn. Tôi trả thẻ được không, hay chỉ nhận tiền mặt?",
+     "speaker": "You"
+    },
+    {
+     "text": "Both are fine. You can also pay with a QR code.",
+     "vi": "Cả hai đều được. Bạn cũng có thể trả bằng mã QR.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "I will pay with cash. Here is twenty dollars.",
+     "vi": "Tôi trả tiền mặt. Đây là hai mươi đô.",
+     "speaker": "You"
+    },
+    {
+     "text": "Thanks. Your change is seven dollars and twenty-five cents.",
+     "vi": "Cảm ơn. Tiền thối của bạn là bảy đô hai mươi lăm xu.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Sorry, I think the change is not right. Could you check again?",
+     "vi": "Xin lỗi, tôi nghĩ tiền thối chưa đúng. Bạn kiểm tra lại được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Let me see. You are right. Here are two more dollars.",
+     "vi": "Để tôi xem. Bạn đúng. Đây là thêm hai đô.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Thank you. Could I have a receipt, please?",
+     "vi": "Cảm ơn. Cho tôi xin hoá đơn được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course. Here is your receipt and your coffee.",
+     "vi": "Dĩ nhiên. Đây là hoá đơn và cà phê của bạn.",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Thank you very much. The coffee smells wonderful.",
+     "vi": "Cảm ơn rất nhiều. Cà phê thơm quá.",
+     "speaker": "You"
+    },
+    {
+     "text": "I hope you enjoy it. Have a nice day!",
+     "vi": "Mong bạn thích. Chúc bạn ngày vui!",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "You too. I will come back tomorrow morning, I think.",
+     "vi": "Bạn cũng vậy. Có lẽ sáng mai tôi sẽ quay lại.",
+     "speaker": "You"
+    },
+    {
+     "text": "We open at seven. See you tomorrow, then!",
+     "vi": "Chúng tôi mở lúc bảy giờ. Hẹn mai gặp!",
+     "speaker": "Cashier"
+    },
+    {
+     "text": "Perfect. Could I order the same coffee and a sandwich then?",
+     "vi": "Hoàn hảo. Lúc đó tôi gọi cà phê này và một bánh sandwich được không?",
+     "speaker": "You"
+    },
+    {
+     "text": "Of course, we make fresh sandwiches every morning for our guests.",
+     "vi": "Dĩ nhiên, sáng nào chúng tôi cũng làm bánh sandwich tươi cho khách.",
+     "speaker": "Cashier"
+    }
+   ],
+   "roleplay": {
+    "partner": "Cashier",
+    "you": "You",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Ask for the total.",
+      "hint_vi": "Hỏi tổng tiền. Gợi ý: Yes, that is all. How much is the …, please?"
+     },
+     {
+      "line": 3,
+      "hint": "Ask twelve or twenty.",
+      "hint_vi": "Hỏi lại số. Gợi ý: Sorry, did you say … or …?"
+     },
+     {
+      "line": 5,
+      "hint": "Ask if you can pay by card.",
+      "hint_vi": "Hỏi trả thẻ. Gợi ý: Can I pay by …, or do you only take …?"
+     },
+     {
+      "line": 7,
+      "hint": "Say you will pay cash.",
+      "hint_vi": "Nói trả tiền mặt. Gợi ý: I will pay with … Here is …"
+     },
+     {
+      "line": 9,
+      "hint": "Say the change is not right.",
+      "hint_vi": "Nói tiền thối sai. Gợi ý: Sorry, I think the change is not …"
+     },
+     {
+      "line": 11,
+      "hint": "Ask for a receipt.",
+      "hint_vi": "Xin hoá đơn. Gợi ý: Thank you. Could I have a …, please?"
+     },
+     {
+      "line": 13,
+      "hint": "Thank her for the coffee.",
+      "hint_vi": "Cảm ơn về cà phê. Gợi ý: Thank you very much. The coffee smells …"
+     },
+     {
+      "line": 15,
+      "hint": "Say you will come back tomorrow.",
+      "hint_vi": "Nói mai quay lại. Gợi ý: You too. I will come back … morning, I think."
+     },
+     {
+      "line": 17,
+      "hint": "Ask to order a sandwich tomorrow.",
+      "hint_vi": "Hỏi gọi sandwich ngày mai. Gợi ý: Perfect. Could I order the same coffee and a …?"
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want to know the price. What do you say?",
+     "options": [
+      "Is it free?",
+      "Pay me, please.",
+      "Who is the boss?",
+      "How much is the total, please?"
+     ],
+     "answer": 3,
+     "evidence": "How much is the total, please?",
+     "explain_vi": "Hỏi tổng tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "Your change looks wrong. What do you say?",
+     "options": [
+      "Sorry, I think the change is not right. Could you check again?",
+      "You are a thief.",
+      "Give me all money.",
+      "I do not need change."
+     ],
+     "answer": 0,
+     "evidence": "I think the change is not right.",
+     "explain_vi": "Nói nhẹ, nhờ kiểm tra."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want a receipt. What do you say?",
+     "options": [
+      "Receipt now.",
+      "Thank you. Could I have a receipt, please?",
+      "Where is paper?",
+      "Give me it."
+     ],
+     "answer": 1,
+     "evidence": "Could I have a receipt, please?",
+     "explain_vi": "Lịch sự khi xin."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Twelve dollars seventy-five.\" How much is that?",
+     "options": [
+      "20.75 dollars.",
+      "12 dollars only.",
+      "12.75 dollars.",
+      "75 dollars."
+     ],
+     "answer": 2,
+     "evidence": "Twelve dollars seventy-five.",
+     "explain_vi": "Đọc số tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "\"Your change is seven dollars and twenty-five cents.\" What did you pay with?",
+     "options": [
+      "Seven dollars.",
+      "A card.",
+      "A QR code.",
+      "A twenty-dollar bill."
+     ],
+     "answer": 3,
+     "evidence": "Here is twenty dollars.",
+     "explain_vi": "20 - 12.75 = 7.25."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The cashier says to have a nice day. What do you say?",
+     "options": [
+      "You too. I will come back tomorrow morning, I think.",
+      "Whatever.",
+      "Same.",
+      "Bye."
+     ],
+     "answer": 0,
+     "evidence": "You too.",
+     "explain_vi": "Đáp lại lời chúc."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "total",
+     "vi": "tổng cộng"
+    },
+    {
+     "word": "cents",
+     "vi": "xu"
+    },
+    {
+     "word": "cash",
+     "vi": "tiền mặt"
+    },
+    {
+     "word": "card",
+     "vi": "thẻ"
+    },
+    {
+     "word": "QR code",
+     "vi": "mã QR"
+    },
+    {
+     "word": "change",
+     "vi": "tiền thối"
+    },
+    {
+     "word": "receipt",
+     "vi": "hoá đơn"
+    },
+    {
+     "word": "coffee",
+     "vi": "cà phê"
+    }
+   ],
+   "speak": {
+    "q": "You finish shopping or eating. Ask for the total, say how you will pay, and check your change.",
+    "q_vi": "Bạn mua sắm hoặc ăn xong. Hỏi tổng tiền, nói trả thế nào và kiểm tra tiền thối.",
+    "sample": "How much is the total? Can I pay by card? Could I have a receipt, please? I think my change is not right.",
+    "sample_vi": "Tổng cộng bao nhiêu? Tôi trả thẻ được không? Cho tôi xin hoá đơn. Tôi nghĩ tiền thối chưa đúng."
+   },
+   "est_minutes": 21
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Excuse me, could I have the bill, please?",
+   "vi": "Xin lỗi, cho tôi xin hoá đơn tính tiền được không?"
+  },
+  {
+   "text": "How much is the total, please?",
+   "vi": "Tổng cộng là bao nhiêu ạ?"
+  },
+  {
+   "text": "Can I pay by card, or do you only take cash?",
+   "vi": "Tôi trả bằng thẻ được không, hay chỉ nhận tiền mặt?"
+  },
+  {
+   "text": "Do you accept QR code payments from my phone?",
+   "vi": "Bên bạn có nhận thanh toán bằng mã QR từ điện thoại không?"
+  },
+  {
+   "text": "Here is fifty dollars. Could I have a receipt, please?",
+   "vi": "Đây là năm mươi đô. Cho tôi xin hoá đơn được không?"
+  },
+  {
+   "text": "Sorry, I think my change is not right. Could you check again?",
+   "vi": "Xin lỗi, tôi nghĩ tiền thối chưa đúng. Bạn kiểm tra lại được không?"
+  },
+  {
+   "text": "The total is twenty-five dollars. Here is your change, five dollars.",
+   "vi": "Tổng là hai mươi lăm đô. Đây là tiền thối, năm đô."
+  },
+  {
+   "text": "Please keep the change. Thank you very much!",
+   "vi": "Bạn cứ giữ tiền thừa. Cảm ơn rất nhiều!"
+  },
+  {
+   "text": "Could we split the bill, please? We want to pay separately.",
+   "vi": "Chúng tôi chia hoá đơn được không? Muốn trả riêng."
+  },
+  {
+   "text": "Excuse me, could I have the bill, please?",
+   "vi": "Xin lỗi, cho tôi xin hoá đơn tính tiền được không?"
+  },
+  {
+   "text": "Of course. The total is twenty-five dollars.",
+   "vi": "Dĩ nhiên. Tổng cộng hai mươi lăm đô."
+  },
+  {
+   "text": "Can I pay by card, or do you only take cash?",
+   "vi": "Tôi trả thẻ được không, hay chỉ nhận tiền mặt?"
+  },
+  {
+   "text": "Yes, cards are fine. Please put your card here.",
+   "vi": "Được, nhận thẻ. Xin đặt thẻ ở đây."
+  },
+  {
+   "text": "Thank you. Could I have a receipt, please?",
+   "vi": "Cảm ơn. Cho tôi xin hoá đơn được không?"
+  },
+  {
+   "text": "Here you are. Thank you, and have a nice day!",
+   "vi": "Đây ạ. Cảm ơn, chúc bạn ngày vui!"
+  },
+  {
+   "text": "You too. The food was delicious. Goodbye!",
+   "vi": "Bạn cũng vậy. Đồ ăn rất ngon. Tạm biệt!"
+  },
+  {
+   "text": "Thank you very much. See you again soon!",
+   "vi": "Cảm ơn rất nhiều. Hẹn gặp lại!"
+  },
+  {
+   "text": "Yes, we will come again next week with our friends.",
+   "vi": "Vâng, tuần sau chúng tôi sẽ đến lại cùng bạn bè."
+  },
+  {
+   "text": "We will be very happy to see all of you here.",
+   "vi": "Chúng tôi sẽ rất vui khi gặp tất cả các bạn ở đây."
+  },
+  {
+   "text": "Hello, I'd like to pay for these things, please.",
+   "vi": "Chào, tôi muốn thanh toán những món này."
+  },
+  {
+   "text": "Sure. That is a loaf of bread, milk, and two apples.",
+   "vi": "Được. Đó là ổ bánh mì, sữa và hai quả táo."
+  },
+  {
+   "text": "The total is nineteen dollars and fifty cents.",
+   "vi": "Tổng cộng mười chín đô năm mươi xu."
+  },
+  {
+   "text": "Sorry, did you say nineteen or ninety dollars?",
+   "vi": "Xin lỗi, bạn nói mười chín hay chín mươi đô?"
+  },
+  {
+   "text": "Nineteen dollars fifty. One, nine, point five, zero.",
+   "vi": "Mười chín đô năm mươi. Một, chín, phẩy năm, không."
+  },
+  {
+   "text": "Okay. Can I pay by card, or do you only take cash?",
+   "vi": "Được. Tôi trả thẻ được không, hay chỉ nhận tiền mặt?"
+  },
+  {
+   "text": "I'm sorry, the card machine is broken today. Only cash.",
+   "vi": "Xin lỗi, máy quẹt thẻ hôm nay hỏng. Chỉ nhận tiền mặt."
+  },
+  {
+   "text": "Do you accept QR code payments from my phone?",
+   "vi": "Bên bạn có nhận thanh toán bằng mã QR từ điện thoại không?"
+  },
+  {
+   "text": "Yes, QR is working. Please scan the code on the screen.",
+   "vi": "Có, QR dùng được. Xin quét mã trên màn hình."
+  },
+  {
+   "text": "Done. The payment went through. Could I have a receipt?",
+   "vi": "Xong rồi. Thanh toán đã thành công. Cho tôi xin hoá đơn được không?"
+  },
+  {
+   "text": "Of course. Wait, I charged you for three apples by mistake.",
+   "vi": "Dĩ nhiên. Khoan, tôi tính nhầm ba quả táo cho bạn."
+  },
+  {
+   "text": "Yes, I only bought two. Could you check again, please?",
+   "vi": "Vâng, tôi chỉ mua hai. Bạn kiểm tra lại được không?"
+  },
+  {
+   "text": "You are right. I'm sorry. The correct total is eighteen dollars.",
+   "vi": "Bạn đúng. Xin lỗi. Tổng đúng là mười tám đô."
+  },
+  {
+   "text": "Thank you. Will I get the difference back on my phone?",
+   "vi": "Cảm ơn. Tôi có nhận lại tiền chênh lệch trên điện thoại không?"
+  },
+  {
+   "text": "Yes, one dollar fifty goes back in five minutes.",
+   "vi": "Có, một đô năm mươi sẽ hoàn trong năm phút."
+  },
+  {
+   "text": "Great. Thanks for fixing it so quickly.",
+   "vi": "Tuyệt. Cảm ơn bạn đã sửa nhanh."
+  },
+  {
+   "text": "You are welcome. Sorry again for the mistake.",
+   "vi": "Không có gì. Một lần nữa xin lỗi vì nhầm."
+  },
+  {
+   "text": "No problem. Everyone makes mistakes. Have a nice day!",
+   "vi": "Không sao. Ai cũng có lúc nhầm. Chúc bạn ngày vui!"
+  },
+  {
+   "text": "Hi! Is that everything for you today?",
+   "vi": "Chào! Hôm nay bạn lấy vậy là đủ chưa?"
+  },
+  {
+   "text": "Yes, that is all. How much is the total, please?",
+   "vi": "Vâng, đủ rồi. Tổng cộng bao nhiêu ạ?"
+  },
+  {
+   "text": "That is twelve dollars and seventy-five cents.",
+   "vi": "Mười hai đô bảy mươi lăm xu."
+  },
+  {
+   "text": "Sorry, did you say twelve or twenty dollars?",
+   "vi": "Xin lỗi, bạn nói mười hai hay hai mươi đô?"
+  },
+  {
+   "text": "Twelve dollars seventy-five. One, two, point seven, five.",
+   "vi": "Mười hai đô bảy mươi lăm. Một, hai, phẩy bảy, năm."
+  },
+  {
+   "text": "Thank you. Can I pay by card, or do you only take cash?",
+   "vi": "Cảm ơn. Tôi trả thẻ được không, hay chỉ nhận tiền mặt?"
+  },
+  {
+   "text": "Both are fine. You can also pay with a QR code.",
+   "vi": "Cả hai đều được. Bạn cũng có thể trả bằng mã QR."
+  },
+  {
+   "text": "I will pay with cash. Here is twenty dollars.",
+   "vi": "Tôi trả tiền mặt. Đây là hai mươi đô."
+  },
+  {
+   "text": "Thanks. Your change is seven dollars and twenty-five cents.",
+   "vi": "Cảm ơn. Tiền thối của bạn là bảy đô hai mươi lăm xu."
+  },
+  {
+   "text": "Sorry, I think the change is not right. Could you check again?",
+   "vi": "Xin lỗi, tôi nghĩ tiền thối chưa đúng. Bạn kiểm tra lại được không?"
+  },
+  {
+   "text": "Let me see. You are right. Here are two more dollars.",
+   "vi": "Để tôi xem. Bạn đúng. Đây là thêm hai đô."
+  },
+  {
+   "text": "Thank you. Could I have a receipt, please?",
+   "vi": "Cảm ơn. Cho tôi xin hoá đơn được không?"
+  },
+  {
+   "text": "Of course. Here is your receipt and your coffee.",
+   "vi": "Dĩ nhiên. Đây là hoá đơn và cà phê của bạn."
+  },
+  {
+   "text": "Thank you very much. The coffee smells wonderful.",
+   "vi": "Cảm ơn rất nhiều. Cà phê thơm quá."
+  },
+  {
+   "text": "I hope you enjoy it. Have a nice day!",
+   "vi": "Mong bạn thích. Chúc bạn ngày vui!"
+  },
+  {
+   "text": "You too. I will come back tomorrow morning, I think.",
+   "vi": "Bạn cũng vậy. Có lẽ sáng mai tôi sẽ quay lại."
+  },
+  {
+   "text": "We open at seven. See you tomorrow, then!",
+   "vi": "Chúng tôi mở lúc bảy giờ. Hẹn mai gặp!"
+  },
+  {
+   "text": "Perfect. Could I order the same coffee and a sandwich then?",
+   "vi": "Hoàn hảo. Lúc đó tôi gọi cà phê này và một bánh sandwich được không?"
+  },
+  {
+   "text": "Of course, we make fresh sandwiches every morning for our guests.",
+   "vi": "Dĩ nhiên, sáng nào chúng tôi cũng làm bánh sandwich tươi cho khách."
+  }
+ ]
+}
