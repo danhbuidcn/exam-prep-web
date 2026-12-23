@@ -1,0 +1,965 @@
+{
+ "title": "Choosing a gift",
+ "title_vi": "Chọn quà",
+ "group": "Mua sắm",
+ "cefr": "A2",
+ "topic": "shopping",
+ "goals": [
+  "Nói người nhận quà và ngân sách",
+  "Nhờ nhân viên gợi ý món phù hợp",
+  "Nói giá cao hơn ngân sách mà không chê hàng",
+  "Nhờ gói quà, xin thiệp, hỏi đổi quà"
+ ],
+ "lessons": [
+  {
+   "title": "Phrases for choosing a gift",
+   "title_vi": "Mẫu câu chọn quà",
+   "kind": "phrases",
+   "speakers": [
+    "Shop assistant",
+    "Hoa"
+   ],
+   "phrases": [
+    {
+     "text": "I am looking for a gift for my friend.",
+     "vi": "Tôi đang tìm quà cho bạn tôi.",
+     "use_vi": "Nói mục đích khi vào cửa hàng.",
+     "register": "neutral"
+    },
+    {
+     "text": "It is for my mother. She likes tea.",
+     "vi": "Quà cho mẹ tôi. Mẹ thích trà.",
+     "use_vi": "Nói người nhận và sở thích.",
+     "register": "neutral"
+    },
+    {
+     "text": "My budget is about two hundred thousand dong.",
+     "vi": "Ngân sách của tôi khoảng hai trăm nghìn đồng.",
+     "use_vi": "Nói số tiền bạn có.",
+     "register": "neutral"
+    },
+    {
+     "text": "Could you recommend something nice?",
+     "vi": "Bạn gợi ý giúp món nào đẹp được không?",
+     "use_vi": "Nhờ tư vấn.",
+     "register": "polite"
+    },
+    {
+     "text": "Do you have anything cheaper than this?",
+     "vi": "Có món nào rẻ hơn món này không?",
+     "use_vi": "Hỏi món giá thấp hơn.",
+     "register": "neutral"
+    },
+    {
+     "text": "Is this a good gift for a man?",
+     "vi": "Đây có phải quà hợp với đàn ông không?",
+     "use_vi": "Hỏi ý kiến về người nhận.",
+     "register": "neutral"
+    },
+    {
+     "text": "Can you wrap it as a gift, please?",
+     "vi": "Bạn gói thành quà giúp tôi được không?",
+     "use_vi": "Nhờ gói quà.",
+     "register": "polite"
+    },
+    {
+     "text": "Could I have a small card with it?",
+     "vi": "Cho tôi thêm một tấm thiệp nhỏ được không?",
+     "use_vi": "Xin thiệp.",
+     "register": "polite"
+    },
+    {
+     "text": "Can I exchange it if she does not like it?",
+     "vi": "Nếu cô ấy không thích, tôi đổi được không?",
+     "use_vi": "Hỏi chính sách đổi quà.",
+     "register": "neutral"
+    },
+    {
+     "text": "Thank you. I will take this one.",
+     "vi": "Cảm ơn. Tôi lấy món này.",
+     "use_vi": "Chốt món muốn mua.",
+     "register": "neutral"
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Hello. Are you looking for something special today?",
+     "vi": "Chào bạn. Hôm nay bạn tìm món gì đặc biệt không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Yes. I am looking for a gift for my friend. It is for her birthday.",
+     "vi": "Có. Tôi tìm quà cho bạn tôi. Quà sinh nhật cô ấy.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Nice. What does she like? Do you have a budget?",
+     "vi": "Hay quá. Cô ấy thích gì? Bạn có ngân sách không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "She likes tea. My budget is about two hundred thousand dong.",
+     "vi": "Cô ấy thích trà. Ngân sách khoảng hai trăm nghìn đồng.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Then I suggest this tea set. It is only one hundred and eighty thousand.",
+     "vi": "Vậy tôi gợi ý bộ trà này. Chỉ một trăm tám mươi nghìn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "It is lovely. Can you wrap it as a gift, please?",
+     "vi": "Đẹp quá. Bạn gói thành quà giúp tôi được không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Of course. Would you like a small card with it?",
+     "vi": "Được ạ. Bạn có muốn thêm thiệp nhỏ không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Yes, please. I will take this one. Thank you.",
+     "vi": "Có. Tôi lấy món này. Cảm ơn bạn.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "My pleasure. I hope your friend loves her birthday gift.",
+     "vi": "Rất vui. Mong bạn của bạn thích quà sinh nhật.",
+     "speaker": "Shop assistant"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You enter a gift shop. You want to buy a gift for a friend. What do you say?",
+     "options": [
+      "I am looking for a gift for my friend.",
+      "I am a gift.",
+      "Friends are free.",
+      "Give me a shop."
+     ],
+     "answer": 0,
+     "evidence": "I am looking for a gift for my friend.",
+     "explain_vi": "Nói rõ mục đích mua quà."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "The shop assistant asks 'Do you have a budget?' What does she want to know?",
+     "options": [
+      "How much money you want to spend",
+      "Where you live",
+      "How old your friend is",
+      "What time you come"
+     ],
+     "answer": 0,
+     "evidence": "Do you have a budget",
+     "explain_vi": "'Budget' là số tiền bạn định chi."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want advice. Which sentence is more polite?",
+     "options": [
+      "Could you recommend something nice?",
+      "Choose now.",
+      "Show me all.",
+      "You do not know."
+     ],
+     "answer": 0,
+     "evidence": "Could you recommend something nice?",
+     "explain_vi": "'Could you recommend …?' lịch sự để nhờ tư vấn."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want the gift to look pretty. What do you ask?",
+     "options": [
+      "Can you wrap it as a gift, please?",
+      "Can you break it?",
+      "Can you eat it?",
+      "Is it Monday?"
+     ],
+     "answer": 0,
+     "evidence": "Can you wrap it as a gift, please?",
+     "explain_vi": "Nhờ gói quà bằng 'wrap it'."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'I suggest this tea set.' What is she doing?",
+     "options": [
+      "Giving an idea of what to buy",
+      "Saying the shop is closed",
+      "Asking you to leave",
+      "Telling the time"
+     ],
+     "answer": 0,
+     "evidence": "I suggest this tea set",
+     "explain_vi": "'I suggest' nghĩa là tôi gợi ý."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "The price is a little high. Which question is better?",
+     "options": [
+      "Do you have anything cheaper than this?",
+      "Too expensive. Bad shop.",
+      "Give it free.",
+      "I do not pay."
+     ],
+     "answer": 0,
+     "evidence": "Do you have anything cheaper than this?",
+     "explain_vi": "Hỏi món rẻ hơn mà không chê hàng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "gift",
+     "vi": "quà"
+    },
+    {
+     "word": "budget",
+     "vi": "ngân sách"
+    },
+    {
+     "word": "recommend",
+     "vi": "gợi ý"
+    },
+    {
+     "word": "wrap",
+     "vi": "gói"
+    },
+    {
+     "word": "cheaper",
+     "vi": "rẻ hơn"
+    },
+    {
+     "word": "birthday",
+     "vi": "sinh nhật"
+    },
+    {
+     "word": "special",
+     "vi": "đặc biệt"
+    }
+   ],
+   "est_minutes": 21
+  },
+  {
+   "title": "The gift is too expensive",
+   "title_vi": "Quà vượt ngân sách",
+   "kind": "dialogue",
+   "speakers": [
+    "Shop assistant",
+    "Hoa"
+   ],
+   "sentences": [
+    {
+     "text": "Excuse me. I need a gift for my teacher. Can you help me?",
+     "vi": "Xin lỗi. Tôi cần quà cho thầy giáo. Bạn giúp tôi được không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Of course. What does your teacher like?",
+     "vi": "Được ạ. Thầy bạn thích gì?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "He likes books and coffee. My budget is one hundred thousand dong.",
+     "vi": "Thầy thích sách và cà phê. Ngân sách một trăm nghìn đồng.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "How about this coffee box? It is only two hundred and fifty thousand.",
+     "vi": "Hộp cà phê này thì sao? Chỉ hai trăm năm mươi nghìn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Sorry, that is too expensive for me. I only have one hundred thousand.",
+     "vi": "Xin lỗi, giá đó cao quá với tôi. Tôi chỉ có một trăm nghìn.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "I understand. Let me show you something cheaper.",
+     "vi": "Tôi hiểu. Để tôi chỉ bạn món rẻ hơn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "This small coffee bag costs ninety thousand dong.",
+     "vi": "Gói cà phê nhỏ này giá chín mươi nghìn đồng.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "That is nice. Is it a good gift for a man?",
+     "vi": "Đẹp đấy. Đây có phải quà hợp với đàn ông không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Yes, many men like it. It smells wonderful.",
+     "vi": "Có, nhiều người đàn ông thích. Mùi rất thơm.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Great. Could I have a small card with it?",
+     "vi": "Tuyệt. Cho tôi thêm một tấm thiệp nhỏ được không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Sure. The card is free. Do you want a ribbon too?",
+     "vi": "Được ạ. Thiệp miễn phí. Bạn muốn thêm ruy băng không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Yes, a red one, please. He likes red.",
+     "vi": "Có, ruy băng đỏ nhé. Thầy thích màu đỏ.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Here you are. Ninety thousand dong, please.",
+     "vi": "Của bạn đây. Chín mươi nghìn đồng ạ.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Thank you for your help. I think he will be happy.",
+     "vi": "Cảm ơn bạn đã giúp. Tôi nghĩ thầy sẽ vui.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "I hope so. Have a nice day, and good luck!",
+     "vi": "Mong là vậy. Chúc một ngày vui và may mắn!",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Thanks. I will come back for his book next month.",
+     "vi": "Cảm ơn. Tháng sau tôi sẽ quay lại mua sách cho thầy.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "We will be happy to see you again.",
+     "vi": "Chúng tôi sẽ rất vui được gặp bạn lại.",
+     "speaker": "Shop assistant"
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "Why does Hoa say 'That is too expensive for me'?",
+     "options": [
+      "The coffee box costs more than her budget",
+      "The coffee is bad",
+      "The shop is far",
+      "She does not like men"
+     ],
+     "answer": 0,
+     "evidence": "that is too expensive for me",
+     "explain_vi": "Giá 250 nghìn vượt ngân sách 100 nghìn."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "A gift costs more than your budget. What do you say?",
+     "options": [
+      "Sorry, that is too expensive for me.",
+      "This shop is a thief.",
+      "Give it to me free.",
+      "I hate gifts."
+     ],
+     "answer": 0,
+     "evidence": "that is too expensive for me",
+     "explain_vi": "Nói giá cao so với mình, không chê hàng."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want a card with the gift. Which sentence is better?",
+     "options": [
+      "Could I have a small card with it?",
+      "Card. Now.",
+      "No card, no money.",
+      "Cards are bad."
+     ],
+     "answer": 0,
+     "evidence": "Could I have a small card with it?",
+     "explain_vi": "'Could I have …?' lịch sự."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'The card is free.' What does it mean?",
+     "options": [
+      "You do not pay for the card",
+      "The card is lost",
+      "The card is red",
+      "The card is big"
+     ],
+     "answer": 0,
+     "evidence": "The card is free",
+     "explain_vi": "'Free' ở đây nghĩa là không mất tiền."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You are not sure if the gift fits a man. What do you ask?",
+     "options": [
+      "Is it a good gift for a man?",
+      "Is the man a gift?",
+      "Who sells men?",
+      "Can I wear it?"
+     ],
+     "answer": 0,
+     "evidence": "Is it a good gift for a man?",
+     "explain_vi": "Hỏi ý kiến về người nhận quà."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You are done. How do you thank the assistant?",
+     "options": [
+      "Thank you for your help. I think he will be happy.",
+      "Okay, finally.",
+      "You did nothing.",
+      "Do not follow me."
+     ],
+     "answer": 0,
+     "evidence": "Thank you for your help.",
+     "explain_vi": "Cảm ơn và nói điều tốt đẹp."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "teacher",
+     "vi": "thầy giáo"
+    },
+    {
+     "word": "expensive",
+     "vi": "đắt"
+    },
+    {
+     "word": "cheaper",
+     "vi": "rẻ hơn"
+    },
+    {
+     "word": "ribbon",
+     "vi": "ruy băng"
+    },
+    {
+     "word": "card",
+     "vi": "thiệp"
+    },
+    {
+     "word": "coffee bag",
+     "vi": "gói cà phê"
+    },
+    {
+     "word": "hope",
+     "vi": "hy vọng"
+    }
+   ],
+   "est_minutes": 20
+  },
+  {
+   "title": "Choose a gift for a friend",
+   "title_vi": "Nhập vai: chọn quà cho bạn",
+   "kind": "roleplay",
+   "speakers": [
+    "Shop assistant",
+    "Hoa"
+   ],
+   "sentences": [
+    {
+     "text": "Good afternoon. Can I help you find something?",
+     "vi": "Chào buổi chiều. Tôi giúp bạn tìm món gì không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Hello. I am looking for a gift for my sister.",
+     "vi": "Chào. Tôi tìm quà cho chị gái tôi.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Lovely. What is the special day?",
+     "vi": "Hay quá. Dịp đặc biệt là gì?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "It is her wedding day next Saturday.",
+     "vi": "Là đám cưới của chị vào thứ Bảy tới.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Congratulations! What does she like?",
+     "vi": "Chúc mừng! Chị bạn thích gì?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "She loves flowers. My budget is three hundred thousand dong.",
+     "vi": "Chị thích hoa. Ngân sách ba trăm nghìn đồng.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Then I suggest this flower vase. It is two hundred and eighty thousand.",
+     "vi": "Vậy tôi gợi ý bình hoa này. Hai trăm tám mươi nghìn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "It is beautiful. Do you have a smaller one?",
+     "vi": "Đẹp quá. Có cái nhỏ hơn không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Yes, this blue one. It is one hundred and fifty thousand.",
+     "vi": "Có, cái màu xanh này. Một trăm năm mươi nghìn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "I like the blue one. Can I exchange it if she does not like it?",
+     "vi": "Tôi thích cái xanh. Nếu chị không thích, tôi đổi được không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Yes, within seven days with the receipt.",
+     "vi": "Được, trong bảy ngày và có hoá đơn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Perfect. I will take it. Can you wrap it as a gift?",
+     "vi": "Tuyệt. Tôi lấy. Bạn gói thành quà giúp tôi được không?",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Of course. Would you like a card too?",
+     "vi": "Được ạ. Bạn có muốn thêm thiệp không?",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Yes, please. I want to write a few words.",
+     "vi": "Có. Tôi muốn viết vài chữ.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "Here is a pen. The card is on the table.",
+     "vi": "Đây là bút. Thiệp ở trên bàn.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "Thank you very much. You were really helpful.",
+     "vi": "Cảm ơn bạn nhiều. Bạn giúp rất tốt.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "You are welcome. I hope she loves it.",
+     "vi": "Không có gì. Tôi mong chị bạn thích.",
+     "speaker": "Shop assistant"
+    },
+    {
+     "text": "I think she will. Please tell your team thank you too.",
+     "vi": "Tôi nghĩ chị sẽ thích. Nhờ bạn cảm ơn cả đội nữa.",
+     "speaker": "Hoa"
+    },
+    {
+     "text": "I will. Enjoy the wedding, and have a lovely weekend.",
+     "vi": "Tôi sẽ nói. Chúc đám cưới vui và cuối tuần tốt lành.",
+     "speaker": "Shop assistant"
+    }
+   ],
+   "roleplay": {
+    "partner": "Shop assistant",
+    "you": "Hoa",
+    "hints": [
+     {
+      "line": 1,
+      "hint": "Say you are looking for a gift for your sister.",
+      "hint_vi": "Nói bạn tìm quà cho chị. Gợi ý: I am looking for a gift for …"
+     },
+     {
+      "line": 3,
+      "hint": "Say the special day.",
+      "hint_vi": "Nói dịp đặc biệt. Gợi ý: It is her … day next Saturday."
+     },
+     {
+      "line": 5,
+      "hint": "Say what she likes and your budget.",
+      "hint_vi": "Nói chị thích gì và ngân sách. Gợi ý: She loves … My budget is …"
+     },
+     {
+      "line": 7,
+      "hint": "Ask for a smaller one.",
+      "hint_vi": "Hỏi cái nhỏ hơn. Gợi ý: Do you have a … one?"
+     },
+     {
+      "line": 9,
+      "hint": "Ask if you can exchange it.",
+      "hint_vi": "Hỏi đổi được không. Gợi ý: Can I exchange it if …?"
+     },
+     {
+      "line": 11,
+      "hint": "Say you take it and ask for wrapping.",
+      "hint_vi": "Chốt mua và nhờ gói. Gợi ý: I will take it. Can you … it as a gift?"
+     },
+     {
+      "line": 13,
+      "hint": "Say yes to a card.",
+      "hint_vi": "Đồng ý lấy thiệp. Gợi ý: Yes, please. I want to …"
+     },
+     {
+      "line": 15,
+      "hint": "Thank the assistant.",
+      "hint_vi": "Cảm ơn nhân viên. Gợi ý: Thank you very much. You were …"
+     },
+     {
+      "line": 17,
+      "hint": "Ask her to thank the team.",
+      "hint_vi": "Nhờ cảm ơn cả đội. Gợi ý: I think she will. Please tell … thank you too."
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "You want a gift for your sister. Her wedding is next Saturday. What do you say?",
+     "options": [
+      "I am looking for a gift for my sister. It is her wedding day.",
+      "My sister is a vase.",
+      "Wedding is cheap.",
+      "Give me Saturday."
+     ],
+     "answer": 0,
+     "evidence": "It is her wedding day next Saturday.",
+     "explain_vi": "Nói người nhận và dịp tặng."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'Within seven days with the receipt.' What can you do?",
+     "options": [
+      "Exchange the gift in a week if you show the receipt",
+      "Pay in seven days",
+      "Get a free gift",
+      "Visit the shop at night"
+     ],
+     "answer": 0,
+     "evidence": "Yes, within seven days with the receipt.",
+     "explain_vi": "Đổi quà trong bảy ngày, cần hoá đơn."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "You want an exchange option. Which question is better?",
+     "options": [
+      "Can I exchange it if she does not like it?",
+      "I will bring it back angry.",
+      "No exchange, no buy.",
+      "She is hard to please."
+     ],
+     "answer": 0,
+     "evidence": "Can I exchange it if she does not like it?",
+     "explain_vi": "Hỏi chính sách đổi trước khi mua."
+    },
+    {
+     "type": "mcq",
+     "skill": "say",
+     "q": "The vase is a little big for you. What do you ask?",
+     "options": [
+      "Do you have a smaller one?",
+      "Do you have a bird?",
+      "Make it huge.",
+      "Is it free?"
+     ],
+     "answer": 0,
+     "evidence": "Do you have a smaller one?",
+     "explain_vi": "Nhờ lấy cỡ nhỏ hơn."
+    },
+    {
+     "type": "mcq",
+     "skill": "understand",
+     "q": "'Congratulations!' What does the assistant mean?",
+     "options": [
+      "Good news, I am happy for you",
+      "Please wait",
+      "I am sorry",
+      "Come back later"
+     ],
+     "answer": 0,
+     "evidence": "Congratulations!",
+     "explain_vi": "Chúc mừng khi nghe tin vui."
+    },
+    {
+     "type": "mcq",
+     "skill": "polite",
+     "q": "She gives you a pen for the card. Which answer is natural?",
+     "options": [
+      "Thank you very much. You were really helpful.",
+      "Okay. Pen is old.",
+      "I do not need it.",
+      "Go away."
+     ],
+     "answer": 0,
+     "evidence": "You were really helpful.",
+     "explain_vi": "Cảm ơn và khen nhẹ nhàng."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "wedding",
+     "vi": "đám cưới"
+    },
+    {
+     "word": "flower vase",
+     "vi": "bình hoa"
+    },
+    {
+     "word": "smaller",
+     "vi": "nhỏ hơn"
+    },
+    {
+     "word": "exchange",
+     "vi": "đổi"
+    },
+    {
+     "word": "receipt",
+     "vi": "hoá đơn"
+    },
+    {
+     "word": "pen",
+     "vi": "bút"
+    },
+    {
+     "word": "helpful",
+     "vi": "hữu ích"
+    }
+   ],
+   "speak": {
+    "q": "Tell a friend about a gift you gave or got.",
+    "q_vi": "Kể cho bạn nghe về một món quà bạn đã tặng hoặc nhận.",
+    "sample": "Last year I gave my mother a tea set for her birthday. I chose it because she loves tea. It cost about two hundred thousand dong. The shop wrapped it, and she was very happy.",
+    "sample_vi": "Năm ngoái tôi tặng mẹ một bộ trà nhân sinh nhật. Tôi chọn vì mẹ thích trà. Giá khoảng hai trăm nghìn đồng. Cửa hàng gói giúp và mẹ rất vui."
+   },
+   "est_minutes": 21
+  }
+ ],
+ "sentences": [
+  {
+   "text": "I am looking for a gift for my friend.",
+   "vi": "Tôi đang tìm quà cho bạn tôi."
+  },
+  {
+   "text": "It is for my mother. She likes tea.",
+   "vi": "Quà cho mẹ tôi. Mẹ thích trà."
+  },
+  {
+   "text": "My budget is about two hundred thousand dong.",
+   "vi": "Ngân sách của tôi khoảng hai trăm nghìn đồng."
+  },
+  {
+   "text": "Could you recommend something nice?",
+   "vi": "Bạn gợi ý giúp món nào đẹp được không?"
+  },
+  {
+   "text": "Do you have anything cheaper than this?",
+   "vi": "Có món nào rẻ hơn món này không?"
+  },
+  {
+   "text": "Is this a good gift for a man?",
+   "vi": "Đây có phải quà hợp với đàn ông không?"
+  },
+  {
+   "text": "Can you wrap it as a gift, please?",
+   "vi": "Bạn gói thành quà giúp tôi được không?"
+  },
+  {
+   "text": "Could I have a small card with it?",
+   "vi": "Cho tôi thêm một tấm thiệp nhỏ được không?"
+  },
+  {
+   "text": "Can I exchange it if she does not like it?",
+   "vi": "Nếu cô ấy không thích, tôi đổi được không?"
+  },
+  {
+   "text": "Thank you. I will take this one.",
+   "vi": "Cảm ơn. Tôi lấy món này."
+  },
+  {
+   "text": "Hello. Are you looking for something special today?",
+   "vi": "Chào bạn. Hôm nay bạn tìm món gì đặc biệt không?"
+  },
+  {
+   "text": "Yes. I am looking for a gift for my friend. It is for her birthday.",
+   "vi": "Có. Tôi tìm quà cho bạn tôi. Quà sinh nhật cô ấy."
+  },
+  {
+   "text": "Nice. What does she like? Do you have a budget?",
+   "vi": "Hay quá. Cô ấy thích gì? Bạn có ngân sách không?"
+  },
+  {
+   "text": "She likes tea. My budget is about two hundred thousand dong.",
+   "vi": "Cô ấy thích trà. Ngân sách khoảng hai trăm nghìn đồng."
+  },
+  {
+   "text": "Then I suggest this tea set. It is only one hundred and eighty thousand.",
+   "vi": "Vậy tôi gợi ý bộ trà này. Chỉ một trăm tám mươi nghìn."
+  },
+  {
+   "text": "It is lovely. Can you wrap it as a gift, please?",
+   "vi": "Đẹp quá. Bạn gói thành quà giúp tôi được không?"
+  },
+  {
+   "text": "Of course. Would you like a small card with it?",
+   "vi": "Được ạ. Bạn có muốn thêm thiệp nhỏ không?"
+  },
+  {
+   "text": "Yes, please. I will take this one. Thank you.",
+   "vi": "Có. Tôi lấy món này. Cảm ơn bạn."
+  },
+  {
+   "text": "My pleasure. I hope your friend loves her birthday gift.",
+   "vi": "Rất vui. Mong bạn của bạn thích quà sinh nhật."
+  },
+  {
+   "text": "Excuse me. I need a gift for my teacher. Can you help me?",
+   "vi": "Xin lỗi. Tôi cần quà cho thầy giáo. Bạn giúp tôi được không?"
+  },
+  {
+   "text": "Of course. What does your teacher like?",
+   "vi": "Được ạ. Thầy bạn thích gì?"
+  },
+  {
+   "text": "He likes books and coffee. My budget is one hundred thousand dong.",
+   "vi": "Thầy thích sách và cà phê. Ngân sách một trăm nghìn đồng."
+  },
+  {
+   "text": "How about this coffee box? It is only two hundred and fifty thousand.",
+   "vi": "Hộp cà phê này thì sao? Chỉ hai trăm năm mươi nghìn."
+  },
+  {
+   "text": "Sorry, that is too expensive for me. I only have one hundred thousand.",
+   "vi": "Xin lỗi, giá đó cao quá với tôi. Tôi chỉ có một trăm nghìn."
+  },
+  {
+   "text": "I understand. Let me show you something cheaper.",
+   "vi": "Tôi hiểu. Để tôi chỉ bạn món rẻ hơn."
+  },
+  {
+   "text": "This small coffee bag costs ninety thousand dong.",
+   "vi": "Gói cà phê nhỏ này giá chín mươi nghìn đồng."
+  },
+  {
+   "text": "That is nice. Is it a good gift for a man?",
+   "vi": "Đẹp đấy. Đây có phải quà hợp với đàn ông không?"
+  },
+  {
+   "text": "Yes, many men like it. It smells wonderful.",
+   "vi": "Có, nhiều người đàn ông thích. Mùi rất thơm."
+  },
+  {
+   "text": "Great. Could I have a small card with it?",
+   "vi": "Tuyệt. Cho tôi thêm một tấm thiệp nhỏ được không?"
+  },
+  {
+   "text": "Sure. The card is free. Do you want a ribbon too?",
+   "vi": "Được ạ. Thiệp miễn phí. Bạn muốn thêm ruy băng không?"
+  },
+  {
+   "text": "Yes, a red one, please. He likes red.",
+   "vi": "Có, ruy băng đỏ nhé. Thầy thích màu đỏ."
+  },
+  {
+   "text": "Here you are. Ninety thousand dong, please.",
+   "vi": "Của bạn đây. Chín mươi nghìn đồng ạ."
+  },
+  {
+   "text": "Thank you for your help. I think he will be happy.",
+   "vi": "Cảm ơn bạn đã giúp. Tôi nghĩ thầy sẽ vui."
+  },
+  {
+   "text": "I hope so. Have a nice day, and good luck!",
+   "vi": "Mong là vậy. Chúc một ngày vui và may mắn!"
+  },
+  {
+   "text": "Thanks. I will come back for his book next month.",
+   "vi": "Cảm ơn. Tháng sau tôi sẽ quay lại mua sách cho thầy."
+  },
+  {
+   "text": "We will be happy to see you again.",
+   "vi": "Chúng tôi sẽ rất vui được gặp bạn lại."
+  },
+  {
+   "text": "Good afternoon. Can I help you find something?",
+   "vi": "Chào buổi chiều. Tôi giúp bạn tìm món gì không?"
+  },
+  {
+   "text": "Hello. I am looking for a gift for my sister.",
+   "vi": "Chào. Tôi tìm quà cho chị gái tôi."
+  },
+  {
+   "text": "Lovely. What is the special day?",
+   "vi": "Hay quá. Dịp đặc biệt là gì?"
+  },
+  {
+   "text": "It is her wedding day next Saturday.",
+   "vi": "Là đám cưới của chị vào thứ Bảy tới."
+  },
+  {
+   "text": "Congratulations! What does she like?",
+   "vi": "Chúc mừng! Chị bạn thích gì?"
+  },
+  {
+   "text": "She loves flowers. My budget is three hundred thousand dong.",
+   "vi": "Chị thích hoa. Ngân sách ba trăm nghìn đồng."
+  },
+  {
+   "text": "Then I suggest this flower vase. It is two hundred and eighty thousand.",
+   "vi": "Vậy tôi gợi ý bình hoa này. Hai trăm tám mươi nghìn."
+  },
+  {
+   "text": "It is beautiful. Do you have a smaller one?",
+   "vi": "Đẹp quá. Có cái nhỏ hơn không?"
+  },
+  {
+   "text": "Yes, this blue one. It is one hundred and fifty thousand.",
+   "vi": "Có, cái màu xanh này. Một trăm năm mươi nghìn."
+  },
+  {
+   "text": "I like the blue one. Can I exchange it if she does not like it?",
+   "vi": "Tôi thích cái xanh. Nếu chị không thích, tôi đổi được không?"
+  },
+  {
+   "text": "Yes, within seven days with the receipt.",
+   "vi": "Được, trong bảy ngày và có hoá đơn."
+  },
+  {
+   "text": "Perfect. I will take it. Can you wrap it as a gift?",
+   "vi": "Tuyệt. Tôi lấy. Bạn gói thành quà giúp tôi được không?"
+  },
+  {
+   "text": "Of course. Would you like a card too?",
+   "vi": "Được ạ. Bạn có muốn thêm thiệp không?"
+  },
+  {
+   "text": "Yes, please. I want to write a few words.",
+   "vi": "Có. Tôi muốn viết vài chữ."
+  },
+  {
+   "text": "Here is a pen. The card is on the table.",
+   "vi": "Đây là bút. Thiệp ở trên bàn."
+  },
+  {
+   "text": "Thank you very much. You were really helpful.",
+   "vi": "Cảm ơn bạn nhiều. Bạn giúp rất tốt."
+  },
+  {
+   "text": "You are welcome. I hope she loves it.",
+   "vi": "Không có gì. Tôi mong chị bạn thích."
+  },
+  {
+   "text": "I think she will. Please tell your team thank you too.",
+   "vi": "Tôi nghĩ chị sẽ thích. Nhờ bạn cảm ơn cả đội nữa."
+  },
+  {
+   "text": "I will. Enjoy the wedding, and have a lovely weekend.",
+   "vi": "Tôi sẽ nói. Chúc đám cưới vui và cuối tuần tốt lành."
+  }
+ ]
+}
