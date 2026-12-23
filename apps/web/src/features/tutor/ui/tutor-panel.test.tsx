@@ -42,6 +42,15 @@ describe("TutorPanel floating launcher", () => {
     expect(screen.getByTestId("tutor-panel")).toHaveAttribute("data-full", "false");
   });
 
+  it("opens full screen on phones (inset-0) and a partial box from md up; expand button is md-only", () => {
+    render(panel());
+    fireEvent.click(screen.getByTestId("tutor-fab"));
+    const cls = screen.getByTestId("tutor-panel").className.split(" ");
+    expect(cls).toContain("inset-0");
+    expect(cls).toContain("md:w-[400px]");
+    expect(screen.getByRole("button", { name: "Phóng to khung chat" }).className).toContain("hidden md:inline-flex");
+  });
+
   it("stays hidden during a timed exam and on the tutor page", () => {
     path = "/ielts/exam/run/abc";
     const { unmount } = render(panel());

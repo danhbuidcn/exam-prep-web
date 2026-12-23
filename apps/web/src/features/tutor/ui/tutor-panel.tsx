@@ -87,7 +87,7 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
         "fixed z-50 flex flex-col overflow-hidden border bg-card shadow-2xl",
         full
           ? "inset-0 border-0"
-          : "inset-x-2 bottom-[4.5rem] h-[70%] rounded-xl md:inset-x-auto md:right-5 md:h-[min(600px,calc(100%-6rem))] md:w-[400px] lg:bottom-5",
+          : "inset-0 border-0 md:inset-auto md:bottom-[4.5rem] md:right-5 md:h-[min(600px,calc(100%-6rem))] md:w-[400px] md:rounded-xl md:border lg:bottom-5",
       )}
     >
       <div className={cn("h-full w-full", full && "mx-auto max-w-[760px]")}>
@@ -98,6 +98,7 @@ export function TutorPanel(props: Omit<TutorChatProps, "panelActions">) {
               <Button
                 variant="ghost"
                 size="icon"
+                className="hidden md:inline-flex"
                 aria-label={tr(full ? "tutor.collapse" : "tutor.expand")}
                 aria-pressed={full}
                 onClick={() => setFull(!full)}
