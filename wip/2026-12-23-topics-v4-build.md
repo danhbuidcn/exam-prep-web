@@ -117,6 +117,24 @@ Phụ thuộc: Viết nhóm 1, Viết nhóm 2, Viết nhóm 3
 ## Mục: Màn thật
 Vai: dev
 Phụ thuộc: Kiểm nội dung + âm thanh
+
+### Handoff (2026-12-23)
+Đang ở: mới đọc code + mockup, CHƯA sửa file nào, chưa tick bước nào. Phiên sau bắt đầu viết code ngay, không đọc lại.
+
+Hiện trạng đã xác nhận:
+- Chủ đề lưu ở bảng `dictation_items` (`source='daily-topic'`, cột `sentences` jsonb). Seed: `content/scripts/seed-s3.mjs` khối `daily-topics` (dòng ~194–221) đọc `content/seed/daily-topics/` (cũ); mp3 upload bucket `audio` đường dẫn `daily-topics/<id>/<index>-<sha1>.mp3`, tên tính bằng `dictationAudioName(n, text)` trên `sentences[]` cấp chủ đề.
+- Đọc: `packages/core/src/modules/shadowing/` (`infrastructure/supabase-shadowing-library.ts` hàm `topics()`, `application/practice-shadowing.ts` `listTopicsPage`/`TOPIC_LIST`, `index.ts` ports). Route: `apps/api/src/routes/shadowing.routes.ts` (`GET /ielts/topics`). Web: `apps/web/src/_pages/topics/ui/topics-page.tsx` (danh sách cũ, lọc `level`/`topic`), `apps/web/app/(take)/ielts/topics/[id]/page.tsx` đang dùng lại `ShadowingLessonPage` (id `dt-…`). Nút i18n: `packages/i18n/src/{vi,en}/*.ts` (key `topics.*` còn trong `shadowing-player.tsx`).
+- Dữ liệu v4: `content/seed/daily-topics-v4/<slug>.json` (54 file; cùng slug với seed cũ → cùng id, upsert ghi đè). Trường: `title,title_vi,group,topic,cefr,goals[],lessons[3],sentences[]`. `group` = 9 nhóm tiếng Việt (Mua sắm, Đi lại, Sức khoẻ, Quan hệ & xã giao, Ăn uống, Công việc, Nhà ở & dịch vụ, Chào hỏi & làm quen, Giải trí & bạn bè); `topic` lộn xộn (15 giá trị) → dùng `group` làm cột lọc (đề xuất: slug nhóm + i18n vi/en).
+- Mỗi bài: `phrases[]` (bài 1), `sentences[]`, `roleplay{partner,you,hints[{line,hint,hint_vi}]}`, `questions[6]` (`skill` say/understand/polite, `answer`, `evidence`, `explain_vi`), `vocab[]`, `speak{q,q_vi,sample,sample_vi}` (bài 3), `est_minutes`. Thứ tự mp3 = `phrases` bài 1, rồi `sentences` từng bài (xem [spec](../docs/specs/daily-topics-v2.md)).
+- Mockup (ảnh `docs/specs/design/screenshots/topics-v5/` 01–16, JS `docs/specs/design/demo/js/screens/topics.js`): 01 danh sách (thẻ "Tiếp tục hôm nay", lọc Trạng thái/Nhóm/Cấp, thẻ có 3 thanh tiến độ, "Sắp có bài" nếu chưa có), 03 trang chủ đề (mục tiêu, tiến độ, 3 bài), 06–08 bài (tab Mẫu câu/Hội thoại · Luyện · Trắc nghiệm · Kết quả; lọc Lịch sự/Trung tính/Thân mật; Hiện/Ẩn nghĩa; từ vựng), 09–11 nhập vai (lượt app đọc, lượt bạn: ghi âm/gợi ý/xem câu mẫu), 13–14 trắc nghiệm (số 1–6, đáp án + giải thích + "Xem trong bài"), 15–16 kết quả (% đúng, theo skill, "Nói về bạn", từng câu hỏi, ôn từ vựng).
+- Chưa có env/DB local trong worktree (`apps/web/.env.local` chỉ ở thư mục chính, chưa có symlink; `supabase` CLI chạy qua `npx supabase`; chưa thấy container supabase chạy). `npm run check` = chặn commit (prettier + eslint + lint:architecture).
+
+Kế hoạch đề xuất (nhỏ nhất):
+1. Migration chỉ thêm: `dictation_items` + `goals jsonb`, `lessons jsonb`; bảng `topic_lesson_progress(user_id, item_id, lesson_index, step, practiced int, answers jsonb, speak_done bool, completed_at, updated_at; pk(user_id,item_id,lesson_index))` + RLS chủ sở hữu (mẫu: `20261203100001_learn_ahead.sql`).
+2. Seed: đổi khối `daily-topics` đọc `daily-topics-v4`, gắn `audio_path` vào từng câu/mẫu câu trong `lessons`, ghi `goals`, `lessons`, giữ `sentences` (app cũ), `topic` = slug nhóm. Chạy trên DB local.
+3. Core + API: `GET /ielts/topics` (thêm số bài, phút, tiến độ, "continue"), `GET /ielts/topics/:id` (chi tiết + tiến độ), `PUT /ielts/topics/:id/lessons/:n/progress`. Test đơn vị phần thuần + test int (`hasSupabase`).
+4. Web: danh sách, trang chủ đề, màn bài (4 tab). Dùng component chung nếu đã có (`shared/ui`). i18n vi+en. Giữ điểm nối cho nhận giọng máy ([shadowing-device-speech](2026-12-23-shadowing-device-speech.md)); chấm phát âm/bài Nói không đổi.
+5. `npm run check`, tsc, test; chạy thật (DB local + web) trước khi tick.
 - [ ] Nạp dữ liệu v4 (seed/DB local, migration chỉ thêm), API đọc chủ đề → bài → câu/mẫu câu/nhập vai/câu hỏi; lưu tiến độ theo bài
 - [ ] Màn: danh sách theo nhóm + lọc + tiến độ + "Tiếp tục hôm nay"; trang chủ đề (mục tiêu, Bài 1/2/3); trong bài Đọc/Mẫu câu · Luyện · Nhập vai · Trắc nghiệm · Kết quả, đúng mockup
 - [ ] i18n vi+en; test đơn vị + tsc + lint xanh
