@@ -4,6 +4,7 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-23 | Rà việc đang làm / đang dở sau khi clone lại | 🔄 worker | [status-review](2026-12-23-status-review.md) |
 | 2026-12-22 | API key của người dùng + Shadowing 50 chủ đề hằng ngày | ✅ xong · release v0.6.0 | [user-api-keys-shadowing-topics](2026-12-22-user-api-keys-shadowing-topics.md) |
 | 2026-12-10 | Lộ trình: bài Phát âm đã đạt thì bước tự tích xong | ✅ xong | [road-pron-done](2026-12-10-road-pron-done.md) |
 | 2026-12-10 | Phát âm: bỏ 0.75×, Enter, tải trước, nộp chạy nền | ✅ xong · đã deploy PROD | [pron-smooth](2026-12-10-pron-smooth.md) |
