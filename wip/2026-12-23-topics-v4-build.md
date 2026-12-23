@@ -138,8 +138,20 @@ Kinh nghiệm: không có gì mới.
 ## Mục: Duyệt kỹ thuật
 Vai: tech-lead
 Phụ thuộc: Màn thật
-- [ ] Rà diff: migration chỉ thêm, quyền đọc/ghi tiến độ đúng người, app cũ vẫn đọc được (tương thích `sentences`), không đổi phần chấm phát âm/bài Nói
-- [ ] Ghi lỗi + đã sửa vào `### Kết quả`
+- [x] Rà diff: migration chỉ thêm, quyền đọc/ghi tiến độ đúng người, app cũ vẫn đọc được (tương thích `sentences`), không đổi phần chấm phát âm/bài Nói
+- [x] Ghi lỗi + đã sửa vào `### Kết quả`
+
+### Kết quả
+Duyệt xong (2026-12-23): đạt, không phải sửa code. Rà diff `906f7c87..HEAD`.
+- Migration `20261223100001_topics_v4.sql`: chỉ `add column` (goals, lessons) + bảng mới. Không drop/alter cột cũ. Đạt.
+- Quyền: RLS bật; select/insert/update đều `user_id = auth.uid()`; API luôn lọc `eq user_id`. Xoá user → xoá tiến độ (FK cascade). Đạt.
+- App cũ: seed vẫn ghi `sentences` phẳng (thêm khoá `lesson`, app cũ bỏ qua). `apps/mobile` không gọi `/ielts/topics`, nên bỏ `listTopicsPage` không hỏng gì. Đạt.
+- Chấm phát âm/bài Nói: `score.ts`, `scoreShadowSentence` không đổi; chỉ thêm `lessonsFromTopic` (id `dt-<id>-<n>`). Test core (topics + shadowing) 20/20 xanh.
+Ghi chú, không sửa (rủi ro thấp):
+- `topic_lesson_progress.item_id` không có khoá ngoại: user ghi được dòng cho UUID không có thật, chỉ ảnh hưởng dòng của chính họ.
+- `GET /ielts/topics/:id` trả cả đáp án trắc nghiệm cho trình duyệt; chấp nhận vì là luyện tập, không tính điểm thi.
+- Cột `topic` của chủ đề đổi từ nhãn cũ sang slug nhóm (greetings, health…); chỉ web chủ đề dùng.
+Kinh nghiệm: không có gì mới.
 
 ## Mục: Kiểm thử
 Vai: qa
