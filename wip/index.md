@@ -4,11 +4,12 @@ Mỗi việc 1 file `<YYYY-MM-DD>-<tên-tiếng-anh>.md`. Việc mới: tạo fi
 
 | Ngày | Việc | Trạng thái | File |
 | --- | --- | --- | --- |
+| 2026-12-23 | Code pop up "Thêm key" + ô chọn model + bỏ nút hiện key | 🔄 worker | [ai-keys-popup-code](2026-12-23-ai-keys-popup-code.md) |
 | 2026-12-23 | Gom code chung thành component, design pattern, sắp xếp lại | ⏳ hàng chờ | [shared-components-refactor](2026-12-23-shared-components-refactor.md) |
 | 2026-12-23 | Mockup nút AI chat nổi góc phải (1 phần / toàn màn), chờ owner duyệt | 🔄 worker | [ai-chat-launcher-mockup](2026-12-23-ai-chat-launcher-mockup.md) |
 | 2026-12-23 | Chủ đề v4: học để giao tiếp thật (tình huống, mẫu câu, nhập vai), mẫu + mockup chờ owner duyệt | 🔄 worker | [topics-real-talk](2026-12-23-topics-real-talk.md) |
 | 2026-12-23 | Chủ đề v3: mỗi chủ đề 2–3 bài nhỏ (phương án C), mẫu + mockup chờ owner duyệt | ✅ xong | [topics-lessons-c](2026-12-23-topics-lessons-c.md) |
-| 2026-12-23 | Mockup "Thêm key" dạng pop up, chờ owner duyệt ảnh | ✅ xong | [add-key-popup-mockup](2026-12-23-add-key-popup-mockup.md) |
+| 2026-12-23 | Mockup "Thêm key" dạng pop up | ✅ owner duyệt | [add-key-popup-mockup](2026-12-23-add-key-popup-mockup.md) |
 | 2026-12-23 | Chủ đề v2: đoạn văn dài hơn, nghe nói + trắc nghiệm (mẫu + mockup, chờ owner duyệt) | 🔄 worker | [topics-content-v2](2026-12-23-topics-content-v2.md) |
 | 2026-12-23 | Mockup ô chọn model AI (danh sách / nhập tay), chờ owner duyệt ảnh | ✅ xong | [model-picker-mockup](2026-12-23-model-picker-mockup.md) |
 | 2026-12-23 | Cập nhật danh sách model AI (OpenAI, Claude, Gemini) | ✅ xong | [ai-model-list](2026-12-23-ai-model-list.md) |
