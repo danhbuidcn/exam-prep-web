@@ -36,5 +36,9 @@ Phụ thuộc: Làm, Google Cloud
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Duyệt kỹ thuật
+
+### Handoff
+2026-12-23: chưa kiểm được. Chưa có code `@react-native-google-signin/google-signin` trong `apps/mobile`, các mục Làm / Google Cloud / Duyệt kỹ thuật chưa tick, chưa có commit nào ngoài docs. Máy không có `adb` trong PATH (cần Android SDK; `~/.android/avd/` có sẵn). Bước tiếp: chạy lại worker QA sau khi "Duyệt kỹ thuật" xong; build APK debug ký `~/.android/debug.keystore`, chạy emulator có Google Play, rồi làm 2 bước dưới.
+
 - [ ] Build APK debug (ký `~/.android/debug.keystore`), chạy máy ảo Android có Google Play nếu được: bảng chọn hiện, chọn → vào app; huỷ; email vẫn chạy; web trình duyệt vẫn đăng nhập Google
 - [ ] Ghi kết quả + ảnh vào `### Kết quả`; phần không kiểm được → ghi các bước owner thử trên điện thoại sau release
