@@ -1,0 +1,879 @@
+{
+  "title": "Job interview basics",
+  "title_vi": "Phỏng vấn xin việc cơ bản",
+  "group": "Công việc",
+  "cefr": "B1",
+  "topic": "work",
+  "goals": [
+    "Chào hỏi và giới thiệu bản thân với người phỏng vấn",
+    "Nói về kinh nghiệm và điểm mạnh của mình",
+    "Hỏi lại khi chưa nghe rõ câu hỏi",
+    "Hỏi người phỏng vấn một câu hỏi và cảm ơn"
+  ],
+  "lessons": [
+    {
+      "title": "Interview phrases",
+      "title_vi": "Mẫu câu phỏng vấn",
+      "kind": "phrases",
+      "speakers": [
+        "Interviewer",
+        "Candidate"
+      ],
+      "phrases": [
+        {
+          "text": "Good morning. Thank you very much for seeing me today.",
+          "vi": "Chào buổi sáng. Cảm ơn bà rất nhiều đã gặp tôi hôm nay.",
+          "use_vi": "Mở đầu lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "My name is Linh, and I am applying for the sales job.",
+          "vi": "Tôi tên Linh, và tôi ứng tuyển vị trí bán hàng.",
+          "use_vi": "Giới thiệu bản thân.",
+          "register": "neutral"
+        },
+        {
+          "text": "I worked in a small shop for two years after school.",
+          "vi": "Tôi làm ở một cửa hàng nhỏ hai năm sau khi ra trường.",
+          "use_vi": "Nói kinh nghiệm.",
+          "register": "neutral"
+        },
+        {
+          "text": "I am good at talking to people and I learn quickly.",
+          "vi": "Tôi giỏi nói chuyện với mọi người và học rất nhanh.",
+          "use_vi": "Nói điểm mạnh.",
+          "register": "neutral"
+        },
+        {
+          "text": "I sometimes work too slowly, but I am improving every month.",
+          "vi": "Đôi khi tôi làm chậm, nhưng tôi tiến bộ mỗi tháng.",
+          "use_vi": "Nói điểm yếu.",
+          "register": "neutral"
+        },
+        {
+          "text": "Sorry, could you repeat the question, please?",
+          "vi": "Xin lỗi, bà nhắc lại câu hỏi được không?",
+          "use_vi": "Hỏi lại.",
+          "register": "polite"
+        },
+        {
+          "text": "I would like to learn new skills and grow with the company.",
+          "vi": "Tôi muốn học kỹ năng mới và phát triển cùng công ty.",
+          "use_vi": "Nói mục tiêu.",
+          "register": "neutral"
+        },
+        {
+          "text": "I can start work in two weeks, if you need me.",
+          "vi": "Tôi có thể bắt đầu làm sau hai tuần, nếu bà cần.",
+          "use_vi": "Nói ngày bắt đầu.",
+          "register": "neutral"
+        },
+        {
+          "text": "May I ask what a normal day looks like here for you?",
+          "vi": "Tôi hỏi một ngày làm việc ở đây thế nào được không?",
+          "use_vi": "Hỏi lại người phỏng vấn.",
+          "register": "polite"
+        },
+        {
+          "text": "Thank you very much. I look forward to hearing from you.",
+          "vi": "Cảm ơn bà rất nhiều. Tôi mong sớm nhận tin từ bà.",
+          "use_vi": "Kết thúc.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Please sit down. Tell me a little about yourself and your life.",
+          "vi": "Mời ngồi. Hãy kể cho tôi một chút về bạn.",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Of course. I am twenty-four, and I like working with customers.",
+          "vi": "Vâng. Tôi hai mươi bốn tuổi và thích làm việc với khách hàng.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "Do you have any experience in this kind of work?",
+          "vi": "Bạn có kinh nghiệm trong công việc kiểu này không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Yes. I worked in a small shop and helped customers every day.",
+          "vi": "Có. Tôi làm ở cửa hàng nhỏ và giúp khách mỗi ngày.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "That sounds good. Why do you want to work for our company?",
+          "vi": "Nghe tốt đấy. Vì sao bạn muốn làm cho công ty chúng tôi?",
+          "speaker": "Interviewer"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say your name and the job you want. What do you say?",
+          "options": [
+            "My name is Linh, and I am applying for the sales job.",
+            "I am a job, my name Linh.",
+            "Sales is my name today.",
+            "I apply you, Linh, sales."
+          ],
+          "answer": 0,
+          "evidence": "I am applying for the sales job",
+          "explain_vi": "\"I am applying for …\" là câu ứng tuyển."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The interviewer says, \"Please sit down.\" What should you do?",
+          "options": [
+            "Stand up.",
+            "Leave the room.",
+            "Wait outside.",
+            "Take a seat."
+          ],
+          "answer": 3,
+          "evidence": "Please sit down",
+          "explain_vi": "\"Sit down\" là ngồi xuống."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear the question. What do you say?",
+          "options": [
+            "What? Say again.",
+            "I do not listen to you.",
+            "Your question is wrong.",
+            "Sorry, could you repeat the question, please?"
+          ],
+          "answer": 3,
+          "evidence": "could you repeat the question, please",
+          "explain_vi": "Hỏi lại lịch sự tốt hơn là đoán."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The candidate says, \"I worked in a small shop for two years.\" What does it mean?",
+          "options": [
+            "She will open a shop.",
+            "She has two years of shop experience.",
+            "She does not like shops.",
+            "She is two years old."
+          ],
+          "answer": 1,
+          "evidence": "I worked in a small shop for two years after school",
+          "explain_vi": "\"Worked\" là đã làm việc."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to talk about a weakness. What do you say?",
+          "options": [
+            "I am slow and I stay slow.",
+            "My weakness is the month.",
+            "I sometimes work too slowly, but I am improving every month.",
+            "Slowly is my good work."
+          ],
+          "answer": 2,
+          "evidence": "I sometimes work too slowly, but I am improving every month",
+          "explain_vi": "Nói điểm yếu kèm cách bạn đang cải thiện."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to end the interview well. What do you say?",
+          "options": [
+            "I go home now, bye.",
+            "Thank you very much. I look forward to hearing from you.",
+            "Call me, do not forget.",
+            "That was a long talk."
+          ],
+          "answer": 1,
+          "evidence": "Thank you very much. I look forward to hearing from you",
+          "explain_vi": "Cảm ơn và nói bạn mong tin tốt."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "apply",
+          "vi": "ứng tuyển"
+        },
+        {
+          "word": "experience",
+          "vi": "kinh nghiệm"
+        },
+        {
+          "word": "good at",
+          "vi": "giỏi về"
+        },
+        {
+          "word": "improving",
+          "vi": "đang tiến bộ"
+        },
+        {
+          "word": "skill",
+          "vi": "kỹ năng"
+        },
+        {
+          "word": "grow",
+          "vi": "phát triển"
+        },
+        {
+          "word": "customer",
+          "vi": "khách hàng"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Talking about experience",
+      "title_vi": "Nói về kinh nghiệm",
+      "kind": "dialogue",
+      "speakers": [
+        "Interviewer",
+        "Candidate"
+      ],
+      "sentences": [
+        {
+          "text": "Thank you for coming today. Please tell me about your last job.",
+          "vi": "Cảm ơn bạn đã đến. Xin kể tôi nghe về công việc gần nhất của bạn.",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I worked as a waiter in a café near my home for a year.",
+          "vi": "Tôi làm phục vụ ở một quán cà phê gần nhà trong một năm.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "What did you do there every day?",
+          "vi": "Bạn làm gì ở đó mỗi ngày?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I took orders, served drinks, and cleaned the tables after lunch.",
+          "vi": "Tôi ghi món, bưng đồ uống và lau bàn sau bữa trưa.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "Was the work difficult for you?",
+          "vi": "Công việc có khó với bạn không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Sometimes. It was very busy at lunchtime, but I learned to stay calm.",
+          "vi": "Đôi khi. Giờ trưa rất đông, nhưng tôi học được cách giữ bình tĩnh.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "That is a useful skill. What is your biggest strength?",
+          "vi": "Đó là kỹ năng hữu ích. Điểm mạnh lớn nhất của bạn là gì?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I am friendly, and I always arrive on time.",
+          "vi": "Tôi thân thiện và luôn đến đúng giờ.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "Sorry, I did not hear well. Could you say the last part again?",
+          "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói lại phần cuối được không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Of course. I said I am friendly and I never come late.",
+          "vi": "Dĩ nhiên. Tôi nói tôi thân thiện và không bao giờ đến muộn.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "Good. Can you work on weekends if we need you, please?",
+          "vi": "Tốt. Bạn làm cuối tuần được không nếu chúng tôi cần, nhé?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Yes, I can work on Saturdays, but I am busy on Sundays.",
+          "vi": "Được, tôi làm được thứ bảy, nhưng chủ nhật tôi bận.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "That is fine. Why did you leave the café?",
+          "vi": "Không sao. Vì sao bạn nghỉ ở quán cà phê?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I want a job with more training, so I can learn more.",
+          "vi": "Tôi muốn một việc có đào tạo nhiều hơn để học thêm.",
+          "speaker": "Candidate"
+        },
+        {
+          "text": "I understand. Thank you for your honest answers today.",
+          "vi": "Tôi hiểu. Cảm ơn bạn đã trả lời thật thà hôm nay.",
+          "speaker": "Interviewer"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The interviewer asks, \"What did you do there every day?\" What does she want to know?",
+          "options": [
+            "Where the café is.",
+            "How much you earned.",
+            "Who your friends were.",
+            "Your daily tasks at the café."
+          ],
+          "answer": 3,
+          "evidence": "What did you do there every day",
+          "explain_vi": "Cô ấy hỏi việc hằng ngày bạn làm."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say you stay calm when busy. What do you say?",
+          "options": [
+            "Busy is my calm, lunch.",
+            "I calm the lunch, busy.",
+            "Lunchtime is a skill, me.",
+            "It was very busy at lunchtime, but I learned to stay calm."
+          ],
+          "answer": 3,
+          "evidence": "It was very busy at lunchtime, but I learned to stay calm",
+          "explain_vi": "Nói khó khăn rồi nói điều bạn học được."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You did not hear her last sentence. What do you say?",
+          "options": [
+            "Say it again, loud.",
+            "You talk too quietly.",
+            "I am not listening now.",
+            "Sorry, I did not hear well. Could you say the last part again?"
+          ],
+          "answer": 3,
+          "evidence": "Could you say the last part again",
+          "explain_vi": "Nhờ nói lại một phần, không phải cả câu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She asks, \"Can you work on weekends?\" What does she mean?",
+          "options": [
+            "Can you work on Saturday and Sunday?",
+            "Can you work every night?",
+            "Can you take a holiday?",
+            "Can you work for free?"
+          ],
+          "answer": 0,
+          "evidence": "Can you work on weekends if we need you",
+          "explain_vi": "\"Weekends\" là cuối tuần."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You can work Saturday but not Sunday. What do you say?",
+          "options": [
+            "Saturday is my Sunday.",
+            "I work Sunday, not Saturday, busy.",
+            "Yes, I can work on Saturdays, but I am busy on Sundays.",
+            "Weekends are for you."
+          ],
+          "answer": 2,
+          "evidence": "I can work on Saturdays, but I am busy on Sundays",
+          "explain_vi": "Nói rõ giờ giấc bạn làm được."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You answered all her questions. What do you say at the end?",
+          "options": [
+            "I answered, now pay me.",
+            "Finally, it is over.",
+            "Thank you for your time today.",
+            "This job is boring."
+          ],
+          "answer": 2,
+          "evidence": "Thank you for your honest answers today",
+          "explain_vi": "Cảm ơn người phỏng vấn đã dành thời gian."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "waiter",
+          "vi": "người phục vụ"
+        },
+        {
+          "word": "order",
+          "vi": "món gọi"
+        },
+        {
+          "word": "serve",
+          "vi": "phục vụ"
+        },
+        {
+          "word": "calm",
+          "vi": "bình tĩnh"
+        },
+        {
+          "word": "friendly",
+          "vi": "thân thiện"
+        },
+        {
+          "word": "training",
+          "vi": "đào tạo"
+        },
+        {
+          "word": "honest",
+          "vi": "thật thà"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: the interview",
+      "title_vi": "Nhập vai: buổi phỏng vấn",
+      "kind": "roleplay",
+      "speakers": [
+        "Interviewer",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a job you want. Say your name, one thing you did before, and one strength you have.",
+        "q_vi": "Nghĩ về một công việc bạn muốn. Nói tên, một việc bạn từng làm, và một điểm mạnh.",
+        "sample": "My name is Linh, and I am applying for the sales job. I worked in a small shop for two years. I am good at talking to people. Thank you.",
+        "sample_vi": "Tôi tên Linh, và tôi ứng tuyển vị trí bán hàng. Tôi làm ở một cửa hàng nhỏ hai năm. Tôi giỏi nói chuyện với mọi người. Cảm ơn."
+      },
+      "sentences": [
+        {
+          "text": "Good afternoon. Please come in and have a seat.",
+          "vi": "Chào buổi chiều. Mời vào và ngồi.",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Good afternoon. Thank you for seeing me today.",
+          "vi": "Chào buổi chiều. Cảm ơn bà đã gặp tôi hôm nay.",
+          "speaker": "You"
+        },
+        {
+          "text": "Let us start. Could you introduce yourself in a few words?",
+          "vi": "Bắt đầu nhé. Bạn giới thiệu bản thân vài câu được không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "My name is Nam, and I am applying for the office job.",
+          "vi": "Tôi tên Nam, và tôi ứng tuyển vị trí văn phòng.",
+          "speaker": "You"
+        },
+        {
+          "text": "Do you have any work experience in an office?",
+          "vi": "Bạn có kinh nghiệm làm văn phòng không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Yes, I worked as an assistant for one year at a small company.",
+          "vi": "Có, tôi làm trợ lý một năm ở một công ty nhỏ.",
+          "speaker": "You"
+        },
+        {
+          "text": "What are your main strengths, in your opinion?",
+          "vi": "Theo bạn, điểm mạnh chính của bạn là gì?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I am organised, and I learn new computer programs quickly.",
+          "vi": "Tôi ngăn nắp và học phần mềm máy tính mới nhanh.",
+          "speaker": "You"
+        },
+        {
+          "text": "What about your weaknesses? Tell me one honestly.",
+          "vi": "Còn điểm yếu? Hãy nói thật một điều.",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Sometimes I worry too much, but I check my work carefully.",
+          "vi": "Đôi khi tôi lo quá, nhưng tôi kiểm tra kỹ công việc.",
+          "speaker": "You"
+        },
+        {
+          "text": "Where do you see yourself in three years?",
+          "vi": "Bạn thấy mình ở đâu sau ba năm?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "I hope to learn more skills and take on bigger tasks here.",
+          "vi": "Tôi hy vọng học thêm kỹ năng và nhận việc lớn hơn ở đây.",
+          "speaker": "You"
+        },
+        {
+          "text": "Good. Do you have any questions for me?",
+          "vi": "Tốt. Bạn có câu hỏi nào cho tôi không?",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "Yes. May I ask what a normal day looks like in this office?",
+          "vi": "Có. Một ngày bình thường ở văn phòng này thế nào ạ?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. We start at nine, have a team meeting, and then work on projects.",
+          "vi": "Dĩ nhiên. Chúng tôi bắt đầu lúc chín giờ, họp nhóm rồi làm dự án.",
+          "speaker": "Interviewer"
+        },
+        {
+          "text": "That sounds great. Thank you very much. I look forward to hearing from you.",
+          "vi": "Nghe tuyệt. Cảm ơn bà rất nhiều. Tôi mong sớm nhận tin từ bà.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say you have one year of office experience. What do you say?",
+          "options": [
+            "One year is an assistant, me.",
+            "I assistant a company, one.",
+            "I worked as an assistant for one year at a small company.",
+            "Small company worked me."
+          ],
+          "answer": 2,
+          "evidence": "I worked as an assistant for one year at a small company",
+          "explain_vi": "Dùng thì quá khứ để nói kinh nghiệm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The interviewer asks, \"Where do you see yourself in three years?\" What does she ask?",
+          "options": [
+            "What your plan is for the future.",
+            "Where you live now.",
+            "How old you will be.",
+            "Who your boss was."
+          ],
+          "answer": 0,
+          "evidence": "Where do you see yourself in three years",
+          "explain_vi": "Cô ấy hỏi kế hoạch tương lai của bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to ask about a normal workday. What do you say?",
+          "options": [
+            "Tell me the day, office.",
+            "What is day, normal?",
+            "May I ask what a normal day looks like in this office?",
+            "I ask you, day, now."
+          ],
+          "answer": 2,
+          "evidence": "May I ask what a normal day looks like in this office",
+          "explain_vi": "\"May I ask …?\" lịch sự khi hỏi."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "She says, \"Do you have any questions for me?\" What does she mean?",
+          "options": [
+            "The interview is over.",
+            "You must go home.",
+            "You are hired now.",
+            "It is your turn to ask something."
+          ],
+          "answer": 3,
+          "evidence": "Do you have any questions for me",
+          "explain_vi": "Phỏng vấn thường cho bạn hỏi lại."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to say a weakness in a good way. What do you say?",
+          "options": [
+            "I worry, so I am bad.",
+            "My work is worry, much.",
+            "Sometimes I worry too much, but I check my work carefully.",
+            "Careful is my weakness, only."
+          ],
+          "answer": 2,
+          "evidence": "Sometimes I worry too much, but I check my work carefully",
+          "explain_vi": "Điểm yếu kèm điểm tốt cho thấy bạn tự biết mình."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You end the interview. What do you say?",
+          "options": [
+            "Okay, goodbye, I am done.",
+            "Thank you very much. I look forward to hearing from you.",
+            "Call me soon, please.",
+            "The room was too cold."
+          ],
+          "answer": 1,
+          "evidence": "I look forward to hearing from you",
+          "explain_vi": "Câu kết thúc lịch sự khi phỏng vấn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "introduce",
+          "vi": "giới thiệu"
+        },
+        {
+          "word": "assistant",
+          "vi": "trợ lý"
+        },
+        {
+          "word": "organised",
+          "vi": "ngăn nắp"
+        },
+        {
+          "word": "weakness",
+          "vi": "điểm yếu"
+        },
+        {
+          "word": "task",
+          "vi": "nhiệm vụ"
+        },
+        {
+          "word": "meeting",
+          "vi": "cuộc họp"
+        },
+        {
+          "word": "project",
+          "vi": "dự án"
+        }
+      ],
+      "roleplay": {
+        "partner": "Interviewer",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Thank her for seeing you.",
+            "hint_vi": "Cảm ơn bà đã gặp. Gợi ý: Thank you for seeing me …"
+          },
+          {
+            "line": 3,
+            "hint": "Say your name and the job.",
+            "hint_vi": "Nói tên và vị trí. Gợi ý: My name is … and I am applying …"
+          },
+          {
+            "line": 5,
+            "hint": "Talk about your experience.",
+            "hint_vi": "Nói kinh nghiệm. Gợi ý: Yes, I worked as …"
+          },
+          {
+            "line": 7,
+            "hint": "Say one or two strengths.",
+            "hint_vi": "Nói một hai điểm mạnh. Gợi ý: I am organised, and …"
+          },
+          {
+            "line": 9,
+            "hint": "Say one weakness and how you fix it.",
+            "hint_vi": "Nói điểm yếu và cách sửa. Gợi ý: Sometimes I …, but I …"
+          },
+          {
+            "line": 11,
+            "hint": "Say your goal for three years.",
+            "hint_vi": "Nói mục tiêu ba năm. Gợi ý: I hope to learn …"
+          },
+          {
+            "line": 13,
+            "hint": "Ask about a normal day.",
+            "hint_vi": "Hỏi một ngày bình thường. Gợi ý: May I ask what a normal day …?"
+          },
+          {
+            "line": 15,
+            "hint": "Thank her and end politely.",
+            "hint_vi": "Cảm ơn và kết thúc. Gợi ý: I look forward to hearing from you."
+          }
+        ]
+      },
+      "est_minutes": 19
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Good morning. Thank you very much for seeing me today.",
+      "vi": "Chào buổi sáng. Cảm ơn bà rất nhiều đã gặp tôi hôm nay."
+    },
+    {
+      "text": "My name is Linh, and I am applying for the sales job.",
+      "vi": "Tôi tên Linh, và tôi ứng tuyển vị trí bán hàng."
+    },
+    {
+      "text": "I worked in a small shop for two years after school.",
+      "vi": "Tôi làm ở một cửa hàng nhỏ hai năm sau khi ra trường."
+    },
+    {
+      "text": "I am good at talking to people and I learn quickly.",
+      "vi": "Tôi giỏi nói chuyện với mọi người và học rất nhanh."
+    },
+    {
+      "text": "I sometimes work too slowly, but I am improving every month.",
+      "vi": "Đôi khi tôi làm chậm, nhưng tôi tiến bộ mỗi tháng."
+    },
+    {
+      "text": "Sorry, could you repeat the question, please?",
+      "vi": "Xin lỗi, bà nhắc lại câu hỏi được không?"
+    },
+    {
+      "text": "I would like to learn new skills and grow with the company.",
+      "vi": "Tôi muốn học kỹ năng mới và phát triển cùng công ty."
+    },
+    {
+      "text": "I can start work in two weeks, if you need me.",
+      "vi": "Tôi có thể bắt đầu làm sau hai tuần, nếu bà cần."
+    },
+    {
+      "text": "May I ask what a normal day looks like here for you?",
+      "vi": "Tôi hỏi một ngày làm việc ở đây thế nào được không?"
+    },
+    {
+      "text": "Thank you very much. I look forward to hearing from you.",
+      "vi": "Cảm ơn bà rất nhiều. Tôi mong sớm nhận tin từ bà."
+    },
+    {
+      "text": "Please sit down. Tell me a little about yourself and your life.",
+      "vi": "Mời ngồi. Hãy kể cho tôi một chút về bạn."
+    },
+    {
+      "text": "Of course. I am twenty-four, and I like working with customers.",
+      "vi": "Vâng. Tôi hai mươi bốn tuổi và thích làm việc với khách hàng."
+    },
+    {
+      "text": "Do you have any experience in this kind of work?",
+      "vi": "Bạn có kinh nghiệm trong công việc kiểu này không?"
+    },
+    {
+      "text": "Yes. I worked in a small shop and helped customers every day.",
+      "vi": "Có. Tôi làm ở cửa hàng nhỏ và giúp khách mỗi ngày."
+    },
+    {
+      "text": "That sounds good. Why do you want to work for our company?",
+      "vi": "Nghe tốt đấy. Vì sao bạn muốn làm cho công ty chúng tôi?"
+    },
+    {
+      "text": "Thank you for coming today. Please tell me about your last job.",
+      "vi": "Cảm ơn bạn đã đến. Xin kể tôi nghe về công việc gần nhất của bạn."
+    },
+    {
+      "text": "I worked as a waiter in a café near my home for a year.",
+      "vi": "Tôi làm phục vụ ở một quán cà phê gần nhà trong một năm."
+    },
+    {
+      "text": "What did you do there every day?",
+      "vi": "Bạn làm gì ở đó mỗi ngày?"
+    },
+    {
+      "text": "I took orders, served drinks, and cleaned the tables after lunch.",
+      "vi": "Tôi ghi món, bưng đồ uống và lau bàn sau bữa trưa."
+    },
+    {
+      "text": "Was the work difficult for you?",
+      "vi": "Công việc có khó với bạn không?"
+    },
+    {
+      "text": "Sometimes. It was very busy at lunchtime, but I learned to stay calm.",
+      "vi": "Đôi khi. Giờ trưa rất đông, nhưng tôi học được cách giữ bình tĩnh."
+    },
+    {
+      "text": "That is a useful skill. What is your biggest strength?",
+      "vi": "Đó là kỹ năng hữu ích. Điểm mạnh lớn nhất của bạn là gì?"
+    },
+    {
+      "text": "I am friendly, and I always arrive on time.",
+      "vi": "Tôi thân thiện và luôn đến đúng giờ."
+    },
+    {
+      "text": "Sorry, I did not hear well. Could you say the last part again?",
+      "vi": "Xin lỗi, tôi nghe không rõ. Bạn nói lại phần cuối được không?"
+    },
+    {
+      "text": "Of course. I said I am friendly and I never come late.",
+      "vi": "Dĩ nhiên. Tôi nói tôi thân thiện và không bao giờ đến muộn."
+    },
+    {
+      "text": "Good. Can you work on weekends if we need you, please?",
+      "vi": "Tốt. Bạn làm cuối tuần được không nếu chúng tôi cần, nhé?"
+    },
+    {
+      "text": "Yes, I can work on Saturdays, but I am busy on Sundays.",
+      "vi": "Được, tôi làm được thứ bảy, nhưng chủ nhật tôi bận."
+    },
+    {
+      "text": "That is fine. Why did you leave the café?",
+      "vi": "Không sao. Vì sao bạn nghỉ ở quán cà phê?"
+    },
+    {
+      "text": "I want a job with more training, so I can learn more.",
+      "vi": "Tôi muốn một việc có đào tạo nhiều hơn để học thêm."
+    },
+    {
+      "text": "I understand. Thank you for your honest answers today.",
+      "vi": "Tôi hiểu. Cảm ơn bạn đã trả lời thật thà hôm nay."
+    },
+    {
+      "text": "Good afternoon. Please come in and have a seat.",
+      "vi": "Chào buổi chiều. Mời vào và ngồi."
+    },
+    {
+      "text": "Good afternoon. Thank you for seeing me today.",
+      "vi": "Chào buổi chiều. Cảm ơn bà đã gặp tôi hôm nay."
+    },
+    {
+      "text": "Let us start. Could you introduce yourself in a few words?",
+      "vi": "Bắt đầu nhé. Bạn giới thiệu bản thân vài câu được không?"
+    },
+    {
+      "text": "My name is Nam, and I am applying for the office job.",
+      "vi": "Tôi tên Nam, và tôi ứng tuyển vị trí văn phòng."
+    },
+    {
+      "text": "Do you have any work experience in an office?",
+      "vi": "Bạn có kinh nghiệm làm văn phòng không?"
+    },
+    {
+      "text": "Yes, I worked as an assistant for one year at a small company.",
+      "vi": "Có, tôi làm trợ lý một năm ở một công ty nhỏ."
+    },
+    {
+      "text": "What are your main strengths, in your opinion?",
+      "vi": "Theo bạn, điểm mạnh chính của bạn là gì?"
+    },
+    {
+      "text": "I am organised, and I learn new computer programs quickly.",
+      "vi": "Tôi ngăn nắp và học phần mềm máy tính mới nhanh."
+    },
+    {
+      "text": "What about your weaknesses? Tell me one honestly.",
+      "vi": "Còn điểm yếu? Hãy nói thật một điều."
+    },
+    {
+      "text": "Sometimes I worry too much, but I check my work carefully.",
+      "vi": "Đôi khi tôi lo quá, nhưng tôi kiểm tra kỹ công việc."
+    },
+    {
+      "text": "Where do you see yourself in three years?",
+      "vi": "Bạn thấy mình ở đâu sau ba năm?"
+    },
+    {
+      "text": "I hope to learn more skills and take on bigger tasks here.",
+      "vi": "Tôi hy vọng học thêm kỹ năng và nhận việc lớn hơn ở đây."
+    },
+    {
+      "text": "Good. Do you have any questions for me?",
+      "vi": "Tốt. Bạn có câu hỏi nào cho tôi không?"
+    },
+    {
+      "text": "Yes. May I ask what a normal day looks like in this office?",
+      "vi": "Có. Một ngày bình thường ở văn phòng này thế nào ạ?"
+    },
+    {
+      "text": "Of course. We start at nine, have a team meeting, and then work on projects.",
+      "vi": "Dĩ nhiên. Chúng tôi bắt đầu lúc chín giờ, họp nhóm rồi làm dự án."
+    },
+    {
+      "text": "That sounds great. Thank you very much. I look forward to hearing from you.",
+      "vi": "Nghe tuyệt. Cảm ơn bà rất nhiều. Tôi mong sớm nhận tin từ bà."
+    }
+  ]
+}

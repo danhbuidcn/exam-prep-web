@@ -45,7 +45,7 @@
           "register": "polite"
         },
         {
-          "text": "How long will it take?",
+          "text": "How long will the delivery take?",
           "vi": "Mất bao lâu thì giao tới?",
           "use_vi": "Hỏi thời gian giao.",
           "register": "neutral"
@@ -743,7 +743,7 @@
       "vi": "Bạn nhắc lại tổng tiền được không?"
     },
     {
-      "text": "How long will it take?",
+      "text": "How long will the delivery take?",
       "vi": "Mất bao lâu thì giao tới?"
     },
     {

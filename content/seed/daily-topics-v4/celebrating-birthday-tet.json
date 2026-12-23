@@ -1,0 +1,992 @@
+{
+  "title": "Celebrating birthdays and Tet",
+  "title_vi": "Chúc mừng sinh nhật, Tết, lễ",
+  "group": "Quan hệ & xã giao",
+  "cefr": "A2",
+  "topic": "social",
+  "goals": [
+    "Chúc mừng sinh nhật và ngày lễ",
+    "Tặng quà và nhận quà",
+    "Cảm ơn khi nhận quà",
+    "Hỏi và kể về cách ăn Tết"
+  ],
+  "lessons": [
+    {
+      "title": "Phrases for celebrations",
+      "title_vi": "Mẫu câu chúc mừng, tặng quà",
+      "kind": "phrases",
+      "speakers": [
+        "Nam",
+        "Lisa"
+      ],
+      "phrases": [
+        {
+          "text": "Happy birthday! I hope you have a wonderful day.",
+          "vi": "Chúc mừng sinh nhật! Chúc bạn một ngày tuyệt vời.",
+          "use_vi": "Chúc sinh nhật.",
+          "register": "neutral"
+        },
+        {
+          "text": "Happy New Year! Wishing you health and luck.",
+          "vi": "Chúc mừng năm mới! Chúc bạn sức khoẻ và may mắn.",
+          "use_vi": "Chúc Tết.",
+          "register": "neutral"
+        },
+        {
+          "text": "This is a small gift for you.",
+          "vi": "Đây là món quà nhỏ dành cho bạn.",
+          "use_vi": "Đưa quà.",
+          "register": "polite"
+        },
+        {
+          "text": "I hope you like it.",
+          "vi": "Mình mong bạn thích nó.",
+          "use_vi": "Nói khi tặng quà.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you so much! You shouldn't have.",
+          "vi": "Cảm ơn bạn nhiều! Bạn không cần phải tặng đâu.",
+          "use_vi": "Nhận quà lịch sự.",
+          "register": "polite"
+        },
+        {
+          "text": "May I open it now?",
+          "vi": "Mình mở quà bây giờ được không?",
+          "use_vi": "Xin phép mở quà.",
+          "register": "polite"
+        },
+        {
+          "text": "How do you celebrate Tet in your family?",
+          "vi": "Gia đình bạn ăn Tết thế nào?",
+          "use_vi": "Hỏi về Tết.",
+          "register": "neutral"
+        },
+        {
+          "text": "We clean the house and cook special food.",
+          "vi": "Chúng tôi dọn nhà và nấu món đặc biệt.",
+          "use_vi": "Kể về Tết.",
+          "register": "neutral"
+        },
+        {
+          "text": "Lucky money is for children and old people.",
+          "vi": "Lì xì dành cho trẻ em và người lớn tuổi.",
+          "use_vi": "Giải thích lì xì.",
+          "register": "neutral"
+        },
+        {
+          "text": "Many happy returns of the day!",
+          "vi": "Chúc bạn sinh nhật vui nhiều năm nữa!",
+          "use_vi": "Chúc sinh nhật trang trọng.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Happy birthday, Lisa! I hope you have a wonderful day.",
+          "vi": "Chúc mừng sinh nhật, Lisa! Mình mong bạn có một ngày tuyệt vời.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Thank you, Nam! I'm having a small party tonight at my house.",
+          "vi": "Cảm ơn Nam! Tối nay mình có một bữa tiệc nhỏ ở nhà.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "That sounds lovely. This is a small gift for you.",
+          "vi": "Nghe tuyệt quá. Đây là món quà nhỏ dành cho bạn.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Thank you so much! You shouldn't have. May I open it now?",
+          "vi": "Cảm ơn bạn nhiều! Bạn không cần phải tặng đâu. Mình mở quà bây giờ được không?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Of course. I hope you like it. I chose it myself.",
+          "vi": "Tất nhiên. Mình mong bạn thích nó. Mình tự chọn đấy.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Oh, it's a beautiful scarf! The color is my favorite.",
+          "vi": "Ôi, một chiếc khăn quàng đẹp quá! Màu này là màu mình thích nhất.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "I remembered you said you like blue. I'm glad it fits.",
+          "vi": "Mình nhớ bạn từng nói bạn thích màu xanh. Mình vui vì nó hợp.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "It's perfect. Will you stay for dinner and cake tonight?",
+          "vi": "Hoàn hảo luôn. Tối nay bạn ở lại ăn tối và ăn bánh nhé?",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Yes, I would love to. What time does the party start?",
+          "vi": "Có chứ, mình rất muốn. Mấy giờ bữa tiệc bắt đầu?",
+          "speaker": "Nam"
+        },
+        {
+          "text": "At seven. My family will come, and they want to meet you.",
+          "vi": "Lúc bảy giờ. Gia đình mình sẽ đến, và họ muốn gặp bạn.",
+          "speaker": "Lisa"
+        },
+        {
+          "text": "Great. I'll arrive at seven and help you set the table.",
+          "vi": "Tuyệt. Mình sẽ đến lúc bảy giờ và giúp bạn dọn bàn.",
+          "speaker": "Nam"
+        },
+        {
+          "text": "Thank you again, Nam. You are a really kind friend.",
+          "vi": "Cảm ơn bạn lần nữa, Nam. Bạn là một người bạn rất tốt bụng.",
+          "speaker": "Lisa"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You give a friend a present. What do you say?",
+          "options": [
+            "Gift is a small you.",
+            "This is a small gift for you.",
+            "I take your present now.",
+            "You are a small gift."
+          ],
+          "answer": 1,
+          "evidence": "This is a small gift for you.",
+          "explain_vi": "Đưa quà lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What does Nam give Lisa?",
+          "options": [
+            "A cake",
+            "Some money",
+            "A birthday gift",
+            "A phone"
+          ],
+          "answer": 2,
+          "evidence": "This is a small gift for you.",
+          "explain_vi": "Quà tặng sinh nhật."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What time does the party start?",
+          "options": [
+            "At six",
+            "At eight",
+            "At nine",
+            "At seven"
+          ],
+          "answer": 3,
+          "evidence": "At seven.",
+          "explain_vi": "Nghe giờ: seven."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to open a present. What do you ask?",
+          "options": [
+            "May I open it now?",
+            "Open is a now.",
+            "Do you open me?",
+            "I open you now."
+          ],
+          "answer": 0,
+          "evidence": "May I open it now?",
+          "explain_vi": "Xin phép mở quà."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask about Tet in your friend's family. What do you say?",
+          "options": [
+            "Tet is how family?",
+            "How do you celebrate Tet in your family?",
+            "Family does Tet you.",
+            "Do you family Tet?"
+          ],
+          "answer": 1,
+          "evidence": "How do you celebrate Tet in your family?",
+          "explain_vi": "Hỏi về Tết."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks a friend for a gift?",
+          "options": [
+            "It's only a scarf.",
+            "I don't want it.",
+            "Thank you so much! You shouldn't have.",
+            "Give me more."
+          ],
+          "answer": 2,
+          "evidence": "Thank you so much! You shouldn't have.",
+          "explain_vi": "Cảm ơn lịch sự."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "gift",
+          "vi": "quà"
+        },
+        {
+          "word": "scarf",
+          "vi": "khăn quàng"
+        },
+        {
+          "word": "party",
+          "vi": "bữa tiệc"
+        },
+        {
+          "word": "wonderful",
+          "vi": "tuyệt vời"
+        },
+        {
+          "word": "favorite",
+          "vi": "yêu thích"
+        },
+        {
+          "word": "lucky money",
+          "vi": "lì xì"
+        },
+        {
+          "word": "celebrate",
+          "vi": "ăn mừng"
+        }
+      ],
+      "est_minutes": 23
+    },
+    {
+      "title": "A gift and a mistake",
+      "title_vi": "Quà tặng bị nhầm màu",
+      "kind": "dialogue",
+      "speakers": [
+        "Hana",
+        "Ben"
+      ],
+      "sentences": [
+        {
+          "text": "Happy birthday, Ben! This is a small gift for you.",
+          "vi": "Chúc mừng sinh nhật, Ben! Đây là món quà nhỏ dành cho bạn.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Thank you, Hana! I wasn't expecting anything. May I open it?",
+          "vi": "Cảm ơn Hana! Mình không mong đợi gì cả. Mình mở được không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Of course. I hope you like it. I bought it yesterday.",
+          "vi": "Tất nhiên. Mình mong bạn thích nó. Hôm qua mình mới mua.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Oh, it's a pair of gloves. They are so soft and warm.",
+          "vi": "Ồ, một đôi găng tay. Chúng mềm và ấm quá.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Try them on. I wasn't sure about the size, though.",
+          "vi": "Bạn thử đi. Nhưng mình không chắc về cỡ.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "They fit well. But the color is pink, and I never wear pink.",
+          "vi": "Vừa lắm. Nhưng màu hồng, mà mình chưa bao giờ mặc màu hồng.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Oh no, I'm so sorry. I thought you liked bright colors.",
+          "vi": "Ôi không, mình xin lỗi. Mình nghĩ bạn thích màu tươi.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Please don't worry. It's the thought that counts, and I love them.",
+          "vi": "Đừng lo. Tấm lòng mới quan trọng, và mình thích chúng.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "I kept the receipt. We can go to the shop and change the color.",
+          "vi": "Mình giữ hoá đơn. Chúng ta có thể đến cửa hàng đổi màu.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "That is very kind. Are you free after the party on Sunday?",
+          "vi": "Bạn tốt quá. Chủ nhật sau bữa tiệc bạn rảnh không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, I'm free all afternoon. We can also buy a small cake.",
+          "vi": "Có, mình rảnh cả buổi chiều. Mình cũng có thể mua một cái bánh nhỏ.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "Good idea. By the way, how do you celebrate Tet in your family?",
+          "vi": "Ý hay đó. À, gia đình bạn ăn Tết thế nào?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "We clean the house and cook special food on the last day.",
+          "vi": "Chúng tôi dọn nhà và nấu món đặc biệt vào ngày cuối năm.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "That sounds wonderful. Do the children get lucky money?",
+          "vi": "Nghe tuyệt quá. Trẻ em có được lì xì không?",
+          "speaker": "Ben"
+        },
+        {
+          "text": "Yes, they do. Old people also get a small red envelope.",
+          "vi": "Có chứ. Người lớn tuổi cũng được một bao lì xì nhỏ màu đỏ.",
+          "speaker": "Hana"
+        },
+        {
+          "text": "I would love to see that one day. Thank you for the gloves.",
+          "vi": "Mình rất muốn xem một ngày nào đó. Cảm ơn bạn về đôi găng tay.",
+          "speaker": "Ben"
+        },
+        {
+          "text": "You're welcome. Happy birthday again, and enjoy your day!",
+          "vi": "Không có chi. Chúc mừng sinh nhật lần nữa, và tận hưởng ngày của bạn nhé!",
+          "speaker": "Hana"
+        },
+        {
+          "text": "I will. See you on Sunday at the shop at two o'clock.",
+          "vi": "Mình sẽ vậy. Hẹn gặp chủ nhật ở cửa hàng lúc hai giờ.",
+          "speaker": "Ben"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What gift does Hana give Ben?",
+          "options": [
+            "A scarf",
+            "A book",
+            "A hat",
+            "Gloves"
+          ],
+          "answer": 3,
+          "evidence": "it's a pair of gloves",
+          "explain_vi": "Nghe: gloves."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What is the problem with the gift?",
+          "options": [
+            "The color is pink",
+            "It is too small",
+            "It is broken",
+            "It is old"
+          ],
+          "answer": 0,
+          "evidence": "the color is pink",
+          "explain_vi": "Màu hồng, Ben không mặc."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "The gift is the wrong color. What do you say politely?",
+          "options": [
+            "This is a bad present.",
+            "It's the thought that counts, and I love them.",
+            "Pink is not for me, goodbye.",
+            "Why did you buy this?"
+          ],
+          "answer": 1,
+          "evidence": "It's the thought that counts, and I love them.",
+          "explain_vi": "Nhận quà khéo léo."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to apologize for a mistake. What do you say?",
+          "options": [
+            "You are wrong, sorry.",
+            "Sorry is a gift.",
+            "Oh no, I'm so sorry.",
+            "It is your problem."
+          ],
+          "answer": 2,
+          "evidence": "I'm so sorry.",
+          "explain_vi": "Xin lỗi."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "Who gets lucky money at Tet?",
+          "options": [
+            "Only teachers",
+            "Only adults",
+            "Nobody",
+            "Children and old people"
+          ],
+          "answer": 3,
+          "evidence": "Old people also get a small red envelope.",
+          "explain_vi": "Trẻ em và người lớn tuổi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks a friend for a gift?",
+          "options": [
+            "Thank you for the gloves.",
+            "I will keep the gloves.",
+            "The gloves are cheap.",
+            "You must buy more."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for the gloves.",
+          "explain_vi": "Cảm ơn rõ ràng."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "gloves",
+          "vi": "găng tay"
+        },
+        {
+          "word": "receipt",
+          "vi": "hoá đơn"
+        },
+        {
+          "word": "size",
+          "vi": "cỡ"
+        },
+        {
+          "word": "envelope",
+          "vi": "bao thư"
+        },
+        {
+          "word": "pink",
+          "vi": "màu hồng"
+        },
+        {
+          "word": "expecting",
+          "vi": "mong đợi"
+        },
+        {
+          "word": "bright",
+          "vi": "tươi sáng"
+        }
+      ],
+      "est_minutes": 21
+    },
+    {
+      "title": "A Tet party with friends",
+      "title_vi": "Nhập vai: chúc Tết và nhận quà",
+      "kind": "roleplay",
+      "speakers": [
+        "Host",
+        "You"
+      ],
+      "roleplay": {
+        "partner": "Host",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Greet the host and give a good wish.",
+            "hint_vi": "Chúc Tết. Gợi ý: Wishing you …"
+          },
+          {
+            "line": 3,
+            "hint": "Give your gift.",
+            "hint_vi": "Đưa quà. Gợi ý: This is a small gift …"
+          },
+          {
+            "line": 5,
+            "hint": "Say you hope they like it.",
+            "hint_vi": "Mong họ thích. Gợi ý: I hope you …"
+          },
+          {
+            "line": 7,
+            "hint": "Ask about Tet in their family.",
+            "hint_vi": "Hỏi về Tết. Gợi ý: How do you celebrate …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask about lucky money.",
+            "hint_vi": "Hỏi lì xì. Gợi ý: Do the children get …?"
+          },
+          {
+            "line": 11,
+            "hint": "Thank and ask to open.",
+            "hint_vi": "Cảm ơn, xin phép mở. Gợi ý: May I …?"
+          },
+          {
+            "line": 13,
+            "hint": "Apologize and thank.",
+            "hint_vi": "Xin lỗi và cảm ơn. Gợi ý: I'm sorry, I didn't …"
+          },
+          {
+            "line": 15,
+            "hint": "Thank your host for the invitation.",
+            "hint_vi": "Cảm ơn lời mời. Gợi ý: Thank you for inviting …"
+          },
+          {
+            "line": 17,
+            "hint": "Say goodbye with a good wish.",
+            "hint_vi": "Chào tạm biệt kèm lời chúc. Gợi ý: Happy New Year again …"
+          }
+        ]
+      },
+      "sentences": [
+        {
+          "text": "Happy New Year! Please come in. Did you find the house easily?",
+          "vi": "Chúc mừng năm mới! Mời vào. Bạn tìm nhà dễ không?",
+          "speaker": "Host"
+        },
+        {
+          "text": "Happy New Year! Yes, your directions were very clear. Wishing you health and luck.",
+          "vi": "Chúc mừng năm mới! Có, chỉ đường của bạn rất rõ. Chúc bạn sức khoẻ và may mắn.",
+          "speaker": "You"
+        },
+        {
+          "text": "Thank you, same to you. Please sit down. The tea is ready.",
+          "vi": "Cảm ơn, bạn cũng vậy. Mời ngồi. Trà đã sẵn sàng.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Thank you. This is a small gift for you and your family.",
+          "vi": "Cảm ơn. Đây là món quà nhỏ cho bạn và gia đình.",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, how kind! You shouldn't have. It is a box of tea!",
+          "vi": "Ôi, bạn tốt quá! Bạn không cần phải tặng. Một hộp trà!",
+          "speaker": "Host"
+        },
+        {
+          "text": "I hope you like it. I chose a green tea from my town.",
+          "vi": "Mình mong bạn thích. Mình chọn trà xanh ở quê mình.",
+          "speaker": "You"
+        },
+        {
+          "text": "I love green tea. Now, would you like some sticky rice cake?",
+          "vi": "Mình thích trà xanh. Bạn ăn bánh chưng nhé?",
+          "speaker": "Host"
+        },
+        {
+          "text": "Yes, please. How do you celebrate Tet in your family?",
+          "vi": "Vâng, cảm ơn. Gia đình bạn ăn Tết thế nào?",
+          "speaker": "You"
+        },
+        {
+          "text": "We clean the house first, then we cook together and visit our grandparents.",
+          "vi": "Chúng tôi dọn nhà trước, rồi cùng nấu ăn và thăm ông bà.",
+          "speaker": "Host"
+        },
+        {
+          "text": "That sounds wonderful. Do the children get lucky money?",
+          "vi": "Nghe tuyệt quá. Trẻ em có được lì xì không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, they do. Here, my daughter wants to give you a small red envelope.",
+          "vi": "Có chứ. Đây, con gái tôi muốn tặng bạn một bao lì xì nhỏ.",
+          "speaker": "Host"
+        },
+        {
+          "text": "Thank you so much! May I open it now?",
+          "vi": "Cảm ơn bạn nhiều! Mình mở bây giờ được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Oh, it is a custom to open it later. But you can look inside tonight.",
+          "vi": "Ồ, theo thói quen thì mở sau. Nhưng tối nay bạn có thể xem.",
+          "speaker": "Host"
+        },
+        {
+          "text": "I'm sorry, I didn't know. Thank you for telling me.",
+          "vi": "Xin lỗi, mình không biết. Cảm ơn bạn đã nói cho mình.",
+          "speaker": "You"
+        },
+        {
+          "text": "No problem at all. Everyone learns something new every year.",
+          "vi": "Không sao cả. Năm nào mọi người cũng học điều mới.",
+          "speaker": "Host"
+        },
+        {
+          "text": "I'm having a great time. Thank you for inviting me to your home.",
+          "vi": "Mình đang rất vui. Cảm ơn bạn đã mời mình đến nhà.",
+          "speaker": "You"
+        },
+        {
+          "text": "You are welcome. Come again next year, and bring your family!",
+          "vi": "Không có chi. Năm sau lại đến nhé, và mang cả gia đình!",
+          "speaker": "Host"
+        },
+        {
+          "text": "I will! Happy New Year again, and many happy days to you.",
+          "vi": "Mình sẽ đến! Chúc mừng năm mới lần nữa, và chúc bạn nhiều ngày vui.",
+          "speaker": "You"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You visit a friend at Tet. What good wish do you say?",
+          "options": [
+            "New Year is you luck.",
+            "Happy New Year! Wishing you health and luck.",
+            "Health is my year.",
+            "I wish you a bad year."
+          ],
+          "answer": 1,
+          "evidence": "Wishing you health and luck.",
+          "explain_vi": "Chúc Tết."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What gift does the guest bring?",
+          "options": [
+            "A cake",
+            "Flowers",
+            "Green tea",
+            "Money"
+          ],
+          "answer": 2,
+          "evidence": "a green tea from my town",
+          "explain_vi": "Quà là trà xanh."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "What do they eat with tea?",
+          "options": [
+            "Noodles",
+            "Ice cream",
+            "Pizza",
+            "Sticky rice cake"
+          ],
+          "answer": 3,
+          "evidence": "would you like some sticky rice cake",
+          "explain_vi": "Bánh chưng."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to ask about lucky money. What do you say?",
+          "options": [
+            "Do the children get lucky money?",
+            "Money is lucky children?",
+            "Lucky is a child?",
+            "Children are money?"
+          ],
+          "answer": 0,
+          "evidence": "Do the children get lucky money?",
+          "explain_vi": "Hỏi lì xì."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "When is the red envelope usually opened?",
+          "options": [
+            "At once",
+            "Later",
+            "Never",
+            "In the shop"
+          ],
+          "answer": 1,
+          "evidence": "it is a custom to open it later",
+          "explain_vi": "Mở sau."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "Which sentence thanks the host?",
+          "options": [
+            "I came for the food.",
+            "Your house is far.",
+            "Thank you for inviting me to your home.",
+            "I will go now."
+          ],
+          "answer": 2,
+          "evidence": "Thank you for inviting me to your home.",
+          "explain_vi": "Cảm ơn lời mời."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "Tet",
+          "vi": "Tết"
+        },
+        {
+          "word": "sticky rice cake",
+          "vi": "bánh chưng"
+        },
+        {
+          "word": "grandparents",
+          "vi": "ông bà"
+        },
+        {
+          "word": "custom",
+          "vi": "thói quen"
+        },
+        {
+          "word": "directions",
+          "vi": "chỉ đường"
+        },
+        {
+          "word": "daughter",
+          "vi": "con gái"
+        },
+        {
+          "word": "inside",
+          "vi": "bên trong"
+        }
+      ],
+      "est_minutes": 21,
+      "speak": {
+        "q": "Tell a friend how you celebrate your birthday or Tet.",
+        "q_vi": "Kể cho bạn nghe bạn ăn mừng sinh nhật hoặc Tết thế nào.",
+        "sample": "At Tet, my family cleans the house and cooks special food. We visit our grandparents and give lucky money to the children. I love this time because everyone is together. On my birthday, I have a small dinner with friends.",
+        "sample_vi": "Vào Tết, gia đình tôi dọn nhà và nấu món đặc biệt. Chúng tôi thăm ông bà và lì xì cho trẻ em. Tôi thích dịp này vì mọi người ở bên nhau. Vào sinh nhật, tôi ăn tối nhỏ với bạn bè."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Happy birthday! I hope you have a wonderful day.",
+      "vi": "Chúc mừng sinh nhật! Chúc bạn một ngày tuyệt vời."
+    },
+    {
+      "text": "Happy New Year! Wishing you health and luck.",
+      "vi": "Chúc mừng năm mới! Chúc bạn sức khoẻ và may mắn."
+    },
+    {
+      "text": "This is a small gift for you.",
+      "vi": "Đây là món quà nhỏ dành cho bạn."
+    },
+    {
+      "text": "I hope you like it.",
+      "vi": "Mình mong bạn thích nó."
+    },
+    {
+      "text": "Thank you so much! You shouldn't have.",
+      "vi": "Cảm ơn bạn nhiều! Bạn không cần phải tặng đâu."
+    },
+    {
+      "text": "May I open it now?",
+      "vi": "Mình mở quà bây giờ được không?"
+    },
+    {
+      "text": "How do you celebrate Tet in your family?",
+      "vi": "Gia đình bạn ăn Tết thế nào?"
+    },
+    {
+      "text": "We clean the house and cook special food.",
+      "vi": "Chúng tôi dọn nhà và nấu món đặc biệt."
+    },
+    {
+      "text": "Lucky money is for children and old people.",
+      "vi": "Lì xì dành cho trẻ em và người lớn tuổi."
+    },
+    {
+      "text": "Many happy returns of the day!",
+      "vi": "Chúc bạn sinh nhật vui nhiều năm nữa!"
+    },
+    {
+      "text": "Happy birthday, Lisa! I hope you have a wonderful day.",
+      "vi": "Chúc mừng sinh nhật, Lisa! Mình mong bạn có một ngày tuyệt vời."
+    },
+    {
+      "text": "Thank you, Nam! I'm having a small party tonight at my house.",
+      "vi": "Cảm ơn Nam! Tối nay mình có một bữa tiệc nhỏ ở nhà."
+    },
+    {
+      "text": "That sounds lovely. This is a small gift for you.",
+      "vi": "Nghe tuyệt quá. Đây là món quà nhỏ dành cho bạn."
+    },
+    {
+      "text": "Thank you so much! You shouldn't have. May I open it now?",
+      "vi": "Cảm ơn bạn nhiều! Bạn không cần phải tặng đâu. Mình mở quà bây giờ được không?"
+    },
+    {
+      "text": "Of course. I hope you like it. I chose it myself.",
+      "vi": "Tất nhiên. Mình mong bạn thích nó. Mình tự chọn đấy."
+    },
+    {
+      "text": "Oh, it's a beautiful scarf! The color is my favorite.",
+      "vi": "Ôi, một chiếc khăn quàng đẹp quá! Màu này là màu mình thích nhất."
+    },
+    {
+      "text": "I remembered you said you like blue. I'm glad it fits.",
+      "vi": "Mình nhớ bạn từng nói bạn thích màu xanh. Mình vui vì nó hợp."
+    },
+    {
+      "text": "It's perfect. Will you stay for dinner and cake tonight?",
+      "vi": "Hoàn hảo luôn. Tối nay bạn ở lại ăn tối và ăn bánh nhé?"
+    },
+    {
+      "text": "Yes, I would love to. What time does the party start?",
+      "vi": "Có chứ, mình rất muốn. Mấy giờ bữa tiệc bắt đầu?"
+    },
+    {
+      "text": "At seven. My family will come, and they want to meet you.",
+      "vi": "Lúc bảy giờ. Gia đình mình sẽ đến, và họ muốn gặp bạn."
+    },
+    {
+      "text": "Great. I'll arrive at seven and help you set the table.",
+      "vi": "Tuyệt. Mình sẽ đến lúc bảy giờ và giúp bạn dọn bàn."
+    },
+    {
+      "text": "Thank you again, Nam. You are a really kind friend.",
+      "vi": "Cảm ơn bạn lần nữa, Nam. Bạn là một người bạn rất tốt bụng."
+    },
+    {
+      "text": "Happy birthday, Ben! This is a small gift for you.",
+      "vi": "Chúc mừng sinh nhật, Ben! Đây là món quà nhỏ dành cho bạn."
+    },
+    {
+      "text": "Thank you, Hana! I wasn't expecting anything. May I open it?",
+      "vi": "Cảm ơn Hana! Mình không mong đợi gì cả. Mình mở được không?"
+    },
+    {
+      "text": "Of course. I hope you like it. I bought it yesterday.",
+      "vi": "Tất nhiên. Mình mong bạn thích nó. Hôm qua mình mới mua."
+    },
+    {
+      "text": "Oh, it's a pair of gloves. They are so soft and warm.",
+      "vi": "Ồ, một đôi găng tay. Chúng mềm và ấm quá."
+    },
+    {
+      "text": "Try them on. I wasn't sure about the size, though.",
+      "vi": "Bạn thử đi. Nhưng mình không chắc về cỡ."
+    },
+    {
+      "text": "They fit well. But the color is pink, and I never wear pink.",
+      "vi": "Vừa lắm. Nhưng màu hồng, mà mình chưa bao giờ mặc màu hồng."
+    },
+    {
+      "text": "Oh no, I'm so sorry. I thought you liked bright colors.",
+      "vi": "Ôi không, mình xin lỗi. Mình nghĩ bạn thích màu tươi."
+    },
+    {
+      "text": "Please don't worry. It's the thought that counts, and I love them.",
+      "vi": "Đừng lo. Tấm lòng mới quan trọng, và mình thích chúng."
+    },
+    {
+      "text": "I kept the receipt. We can go to the shop and change the color.",
+      "vi": "Mình giữ hoá đơn. Chúng ta có thể đến cửa hàng đổi màu."
+    },
+    {
+      "text": "That is very kind. Are you free after the party on Sunday?",
+      "vi": "Bạn tốt quá. Chủ nhật sau bữa tiệc bạn rảnh không?"
+    },
+    {
+      "text": "Yes, I'm free all afternoon. We can also buy a small cake.",
+      "vi": "Có, mình rảnh cả buổi chiều. Mình cũng có thể mua một cái bánh nhỏ."
+    },
+    {
+      "text": "Good idea. By the way, how do you celebrate Tet in your family?",
+      "vi": "Ý hay đó. À, gia đình bạn ăn Tết thế nào?"
+    },
+    {
+      "text": "We clean the house and cook special food on the last day.",
+      "vi": "Chúng tôi dọn nhà và nấu món đặc biệt vào ngày cuối năm."
+    },
+    {
+      "text": "That sounds wonderful. Do the children get lucky money?",
+      "vi": "Nghe tuyệt quá. Trẻ em có được lì xì không?"
+    },
+    {
+      "text": "Yes, they do. Old people also get a small red envelope.",
+      "vi": "Có chứ. Người lớn tuổi cũng được một bao lì xì nhỏ màu đỏ."
+    },
+    {
+      "text": "I would love to see that one day. Thank you for the gloves.",
+      "vi": "Mình rất muốn xem một ngày nào đó. Cảm ơn bạn về đôi găng tay."
+    },
+    {
+      "text": "You're welcome. Happy birthday again, and enjoy your day!",
+      "vi": "Không có chi. Chúc mừng sinh nhật lần nữa, và tận hưởng ngày của bạn nhé!"
+    },
+    {
+      "text": "I will. See you on Sunday at the shop at two o'clock.",
+      "vi": "Mình sẽ vậy. Hẹn gặp chủ nhật ở cửa hàng lúc hai giờ."
+    },
+    {
+      "text": "Happy New Year! Please come in. Did you find the house easily?",
+      "vi": "Chúc mừng năm mới! Mời vào. Bạn tìm nhà dễ không?"
+    },
+    {
+      "text": "Happy New Year! Yes, your directions were very clear. Wishing you health and luck.",
+      "vi": "Chúc mừng năm mới! Có, chỉ đường của bạn rất rõ. Chúc bạn sức khoẻ và may mắn."
+    },
+    {
+      "text": "Thank you, same to you. Please sit down. The tea is ready.",
+      "vi": "Cảm ơn, bạn cũng vậy. Mời ngồi. Trà đã sẵn sàng."
+    },
+    {
+      "text": "Thank you. This is a small gift for you and your family.",
+      "vi": "Cảm ơn. Đây là món quà nhỏ cho bạn và gia đình."
+    },
+    {
+      "text": "Oh, how kind! You shouldn't have. It is a box of tea!",
+      "vi": "Ôi, bạn tốt quá! Bạn không cần phải tặng. Một hộp trà!"
+    },
+    {
+      "text": "I hope you like it. I chose a green tea from my town.",
+      "vi": "Mình mong bạn thích. Mình chọn trà xanh ở quê mình."
+    },
+    {
+      "text": "I love green tea. Now, would you like some sticky rice cake?",
+      "vi": "Mình thích trà xanh. Bạn ăn bánh chưng nhé?"
+    },
+    {
+      "text": "Yes, please. How do you celebrate Tet in your family?",
+      "vi": "Vâng, cảm ơn. Gia đình bạn ăn Tết thế nào?"
+    },
+    {
+      "text": "We clean the house first, then we cook together and visit our grandparents.",
+      "vi": "Chúng tôi dọn nhà trước, rồi cùng nấu ăn và thăm ông bà."
+    },
+    {
+      "text": "That sounds wonderful. Do the children get lucky money?",
+      "vi": "Nghe tuyệt quá. Trẻ em có được lì xì không?"
+    },
+    {
+      "text": "Yes, they do. Here, my daughter wants to give you a small red envelope.",
+      "vi": "Có chứ. Đây, con gái tôi muốn tặng bạn một bao lì xì nhỏ."
+    },
+    {
+      "text": "Thank you so much! May I open it now?",
+      "vi": "Cảm ơn bạn nhiều! Mình mở bây giờ được không?"
+    },
+    {
+      "text": "Oh, it is a custom to open it later. But you can look inside tonight.",
+      "vi": "Ồ, theo thói quen thì mở sau. Nhưng tối nay bạn có thể xem."
+    },
+    {
+      "text": "I'm sorry, I didn't know. Thank you for telling me.",
+      "vi": "Xin lỗi, mình không biết. Cảm ơn bạn đã nói cho mình."
+    },
+    {
+      "text": "No problem at all. Everyone learns something new every year.",
+      "vi": "Không sao cả. Năm nào mọi người cũng học điều mới."
+    },
+    {
+      "text": "I'm having a great time. Thank you for inviting me to your home.",
+      "vi": "Mình đang rất vui. Cảm ơn bạn đã mời mình đến nhà."
+    },
+    {
+      "text": "You are welcome. Come again next year, and bring your family!",
+      "vi": "Không có chi. Năm sau lại đến nhé, và mang cả gia đình!"
+    },
+    {
+      "text": "I will! Happy New Year again, and many happy days to you.",
+      "vi": "Mình sẽ đến! Chúc mừng năm mới lần nữa, và chúc bạn nhiều ngày vui."
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+{
+  "title": "Lost things and delayed trips",
+  "title_vi": "Mất đồ và chuyến đi bị trễ",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Báo mất đồ và tả món đồ bị mất",
+    "Hỏi vì sao chuyến bị trễ và bao giờ khởi hành",
+    "Hỏi chuyến mới hoặc đổi vé",
+    "Nhờ người khác giúp khi bị lạc"
+  ],
+  "lessons": [
+    {
+      "title": "Lost and delayed phrases",
+      "title_vi": "Mẫu câu khi mất đồ, trễ chuyến",
+      "kind": "phrases",
+      "speakers": [
+        "Staff",
+        "Traveller"
+      ],
+      "phrases": [
+        {
+          "text": "Excuse me, I think I lost my bag at the station this morning.",
+          "vi": "Xin lỗi, tôi nghĩ tôi làm mất túi ở nhà ga.",
+          "use_vi": "Báo mất đồ.",
+          "register": "neutral"
+        },
+        {
+          "text": "It is a small black bag with a red zip on the front.",
+          "vi": "Đó là một cái túi nhỏ màu đen có khoá kéo đỏ.",
+          "use_vi": "Tả món đồ.",
+          "register": "neutral"
+        },
+        {
+          "text": "My phone and my passport are inside the bag.",
+          "vi": "Điện thoại và hộ chiếu của tôi ở trong túi.",
+          "use_vi": "Nói đồ bên trong.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could you please call me if someone finds it?",
+          "vi": "Nếu có ai tìm thấy, anh gọi cho tôi được không?",
+          "use_vi": "Nhờ báo tin.",
+          "register": "polite"
+        },
+        {
+          "text": "Why is my flight delayed this afternoon?",
+          "vi": "Sao chuyến bay của tôi bị trễ chiều nay?",
+          "use_vi": "Hỏi lý do trễ.",
+          "register": "neutral"
+        },
+        {
+          "text": "When will the next train leave for Hue?",
+          "vi": "Chuyến tàu tiếp theo đi Huế khi nào khởi hành?",
+          "use_vi": "Hỏi chuyến mới.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I change my ticket to a later bus, please?",
+          "vi": "Tôi đổi vé sang chuyến xe buýt muộn hơn được không?",
+          "use_vi": "Đổi vé.",
+          "register": "polite"
+        },
+        {
+          "text": "I am lost. Could you help me find this hotel near the river?",
+          "vi": "Tôi bị lạc. Anh giúp tôi tìm khách sạn này được không?",
+          "use_vi": "Nhờ chỉ đường.",
+          "register": "polite"
+        },
+        {
+          "text": "I missed my train because the bus was very late today.",
+          "vi": "Tôi lỡ chuyến tàu vì xe buýt đến rất trễ.",
+          "use_vi": "Giải thích lý do.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you for your patience and your kind help.",
+          "vi": "Cảm ơn sự kiên nhẫn và sự giúp đỡ tử tế của bạn.",
+          "use_vi": "Cảm ơn.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Hello, lost property office. How can I help you today?",
+          "vi": "Xin chào, quầy đồ thất lạc đây. Tôi giúp gì được cho bạn?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Hi, I left my umbrella on the number twelve bus this morning.",
+          "vi": "Chào anh, sáng nay tôi để quên ô trên xe buýt số mười hai.",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "What colour is it, and where were you sitting on the bus?",
+          "vi": "Nó màu gì, và bạn đã ngồi ở đâu trên xe?",
+          "speaker": "Staff"
+        },
+        {
+          "text": "It is dark blue. I was sitting near the back door.",
+          "vi": "Nó màu xanh đậm. Tôi ngồi gần cửa sau.",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "Please leave your name and phone number, and we will check for you.",
+          "vi": "Xin để lại tên và số điện thoại, chúng tôi sẽ kiểm tra giúp bạn.",
+          "speaker": "Staff"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You lost your bag at the station. What do you say?",
+          "options": [
+            "The station lost my bag.",
+            "My bag is a station.",
+            "Excuse me, I think I lost my bag at the station.",
+            "Lose me the bag, please."
+          ],
+          "answer": 2,
+          "evidence": "I think I lost my bag at the station",
+          "explain_vi": "\"I think I lost …\" là câu báo mất đồ lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The officer says, \"We will check for you.\" What does that mean?",
+          "options": [
+            "They will buy you a new one.",
+            "They will close the office.",
+            "They will call the police.",
+            "They will look for your umbrella."
+          ],
+          "answer": 3,
+          "evidence": "we will check for you",
+          "explain_vi": "\"Check for you\" là kiểm tra giúp bạn."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want them to call you. What do you say?",
+          "options": [
+            "Could you please call me if someone finds it?",
+            "Call me now, quick.",
+            "You must call me.",
+            "I do not like phones."
+          ],
+          "answer": 0,
+          "evidence": "Could you please call me if someone finds it",
+          "explain_vi": "\"Could you please …?\" là cách nhờ lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "A man says, \"I left my umbrella on the bus.\" What happened?",
+          "options": [
+            "He forgot his umbrella on the bus.",
+            "He sold his umbrella.",
+            "He broke the bus.",
+            "He found an umbrella."
+          ],
+          "answer": 0,
+          "evidence": "I left my umbrella on the number twelve bus",
+          "explain_vi": "\"Left\" ở đây là để quên."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want a later bus ticket. What do you say?",
+          "options": [
+            "Could I change my ticket to a later bus, please?",
+            "Later bus is my ticket.",
+            "Change the bus, now.",
+            "I ticket a late bus."
+          ],
+          "answer": 0,
+          "evidence": "Could I change my ticket to a later bus",
+          "explain_vi": "\"Could I change …?\" hỏi đổi vé."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The staff helped you a lot. What do you say?",
+          "options": [
+            "Finally, you finished.",
+            "Thank you for your patience and your kind help.",
+            "That took too long.",
+            "I do not need it."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for your patience and your kind help",
+          "explain_vi": "Cảm ơn nhân viên khi họ kiên nhẫn giúp bạn."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "lost property",
+          "vi": "đồ thất lạc"
+        },
+        {
+          "word": "zip",
+          "vi": "khoá kéo"
+        },
+        {
+          "word": "passport",
+          "vi": "hộ chiếu"
+        },
+        {
+          "word": "delayed",
+          "vi": "bị trễ"
+        },
+        {
+          "word": "ticket",
+          "vi": "vé"
+        },
+        {
+          "word": "patience",
+          "vi": "sự kiên nhẫn"
+        },
+        {
+          "word": "station",
+          "vi": "nhà ga"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Delayed train",
+      "title_vi": "Tàu bị trễ",
+      "kind": "dialogue",
+      "speakers": [
+        "Staff",
+        "Traveller"
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. Can I help you? You look a little worried.",
+          "vi": "Chào buổi sáng. Tôi giúp gì được không? Trông bạn hơi lo.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Yes, please. My train to Da Nang is not on the board.",
+          "vi": "Vâng. Chuyến tàu đi Đà Nẵng của tôi không có trên bảng.",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "I am sorry. That train is delayed by about two hours today.",
+          "vi": "Tôi xin lỗi. Chuyến tàu đó hôm nay bị trễ khoảng hai tiếng.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Two hours? I have a hotel booking tonight, and I must arrive before ten.",
+          "vi": "Hai tiếng sao? Tôi có đặt khách sạn tối nay và phải đến trước mười giờ.",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "There is a faster bus at one o'clock from gate five.",
+          "vi": "Có một chuyến xe nhanh hơn lúc một giờ ở cổng số năm.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Can I use my train ticket for the bus, or must I buy a new one?",
+          "vi": "Tôi dùng vé tàu cho xe buýt được không, hay phải mua vé mới?",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "You can change it at window three. They will not charge you anything.",
+          "vi": "Bạn đổi được ở quầy số ba. Họ sẽ không tính thêm tiền.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "That is good news. Why is the train so late today?",
+          "vi": "Tin tốt quá. Sao hôm nay tàu trễ nhiều vậy?",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "There was heavy rain last night, and the track was closed for a while.",
+          "vi": "Đêm qua mưa lớn và đường ray bị đóng một lúc.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "I see. Is the waiting room open, and is there a place to charge my phone?",
+          "vi": "Tôi hiểu rồi. Phòng chờ có mở không, và có chỗ sạc điện thoại không?",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "Yes, the waiting room is open. Please take the second door on your left.",
+          "vi": "Có, phòng chờ đang mở. Bạn đi cửa thứ hai bên trái nhé.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "Thank you. Could you tell me which gate for the bus again?",
+          "vi": "Cảm ơn. Anh nhắc lại cửa nào cho xe buýt được không?",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "Gate five. The bus leaves at one o'clock sharp, so please do not be late.",
+          "vi": "Cổng số năm. Xe rời bến đúng một giờ nên đừng đến muộn nhé.",
+          "speaker": "Staff"
+        },
+        {
+          "text": "I will be there early. Thank you for your help this morning.",
+          "vi": "Tôi sẽ đến sớm. Cảm ơn sự giúp đỡ của anh sáng nay.",
+          "speaker": "Traveller"
+        },
+        {
+          "text": "You are welcome. I hope you have a safe trip to Da Nang.",
+          "vi": "Không có chi. Chúc bạn đi Đà Nẵng an toàn.",
+          "speaker": "Staff"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The man says, \"That train is delayed by two hours.\" What does it mean?",
+          "options": [
+            "The train left two hours ago.",
+            "The train will come two hours late.",
+            "The train is two hours long.",
+            "The train is not real."
+          ],
+          "answer": 1,
+          "evidence": "That train is delayed by about two hours today",
+          "explain_vi": "\"Delayed\" là bị trễ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You must arrive before ten tonight. What do you say?",
+          "options": [
+            "I must the hotel at ten.",
+            "Ten is my booking night.",
+            "The hotel is before me.",
+            "I have a hotel booking tonight, and I must arrive before ten."
+          ],
+          "answer": 3,
+          "evidence": "I have a hotel booking tonight, and I must arrive before ten",
+          "explain_vi": "Nói rõ lý do bạn cần đến sớm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to ask if the ticket works for the bus. What do you say?",
+          "options": [
+            "Can I use my train ticket for the bus, or must I buy a new one?",
+            "Give me a bus, free.",
+            "Your ticket is bad.",
+            "I buy a train, bus."
+          ],
+          "answer": 0,
+          "evidence": "Can I use my train ticket for the bus, or must I buy a new one",
+          "explain_vi": "Hỏi rõ hai lựa chọn để tránh mua nhầm."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "He says, \"They will not charge you anything.\" What does he mean?",
+          "options": [
+            "You pay a lot.",
+            "You do not pay for the change.",
+            "You cannot change it.",
+            "They will not help you."
+          ],
+          "answer": 1,
+          "evidence": "They will not charge you anything",
+          "explain_vi": "\"Not charge\" là không tính tiền."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to hear the gate number again. What do you say?",
+          "options": [
+            "Gate is again, tell.",
+            "Say the bus gate me.",
+            "Where is my gate, you?",
+            "Could you tell me which gate for the bus again?"
+          ],
+          "answer": 3,
+          "evidence": "Could you tell me which gate for the bus again",
+          "explain_vi": "\"…again?\" nhờ nhắc lại để khỏi nhầm."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The man gave you good help. What do you say?",
+          "options": [
+            "Thank you for your help this morning.",
+            "You are a slow man.",
+            "I did not need you.",
+            "Goodbye, train man."
+          ],
+          "answer": 0,
+          "evidence": "Thank you for your help this morning",
+          "explain_vi": "Cảm ơn ngay sau khi được giúp."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "board",
+          "vi": "bảng thông tin"
+        },
+        {
+          "word": "gate",
+          "vi": "cổng"
+        },
+        {
+          "word": "window",
+          "vi": "quầy"
+        },
+        {
+          "word": "charge",
+          "vi": "tính tiền"
+        },
+        {
+          "word": "track",
+          "vi": "đường ray"
+        },
+        {
+          "word": "waiting room",
+          "vi": "phòng chờ"
+        },
+        {
+          "word": "sharp",
+          "vi": "đúng giờ"
+        }
+      ],
+      "est_minutes": 19
+    },
+    {
+      "title": "Roleplay: lost wallet",
+      "title_vi": "Nhập vai: mất ví",
+      "kind": "roleplay",
+      "speakers": [
+        "Officer",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a time you lost something or a trip was late. Say what you lost, describe it, and ask for help.",
+        "q_vi": "Nghĩ về lần bạn mất đồ hoặc chuyến đi bị trễ. Nói bạn mất gì, tả nó, và nhờ giúp.",
+        "sample": "Excuse me, I lost my bag at the station. It is small and black. Could you please call me if someone finds it? Thank you.",
+        "sample_vi": "Xin lỗi, tôi làm mất túi ở nhà ga. Nó nhỏ và màu đen. Nếu có ai tìm thấy, anh gọi cho tôi được không? Cảm ơn."
+      },
+      "sentences": [
+        {
+          "text": "Good afternoon. This is the police help desk. What happened?",
+          "vi": "Chào buổi chiều. Đây là quầy công an hỗ trợ. Có chuyện gì vậy?",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Hello. I think someone took my wallet at the market.",
+          "vi": "Xin chào. Tôi nghĩ có người lấy ví của tôi ở chợ.",
+          "speaker": "You"
+        },
+        {
+          "text": "I am sorry to hear that. When did you last see it?",
+          "vi": "Tôi rất tiếc. Lần cuối bạn thấy nó là khi nào?",
+          "speaker": "Officer"
+        },
+        {
+          "text": "I had it when I paid for fruit, about thirty minutes ago.",
+          "vi": "Tôi còn nó khi trả tiền mua trái cây, khoảng ba mươi phút trước.",
+          "speaker": "You"
+        },
+        {
+          "text": "Can you describe the wallet, please? What colour and size is it?",
+          "vi": "Bạn tả cái ví được không? Nó màu gì và cỡ nào?",
+          "speaker": "Officer"
+        },
+        {
+          "text": "It is brown and quite small. It has my bank card inside.",
+          "vi": "Nó màu nâu và khá nhỏ. Bên trong có thẻ ngân hàng của tôi.",
+          "speaker": "You"
+        },
+        {
+          "text": "Do you need to call your bank? You can use our phone.",
+          "vi": "Bạn có cần gọi ngân hàng không? Bạn dùng điện thoại của chúng tôi được.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Yes, please. I want to stop the card as soon as possible.",
+          "vi": "Vâng. Tôi muốn khoá thẻ càng sớm càng tốt.",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. Here is the phone. Then we will fill in a report.",
+          "vi": "Dĩ nhiên. Điện thoại đây. Sau đó chúng ta điền biên bản.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Thank you. How long will the report take to finish?",
+          "vi": "Cảm ơn. Làm biên bản mất bao lâu?",
+          "speaker": "You"
+        },
+        {
+          "text": "About ten minutes. Please write your name and your address here.",
+          "vi": "Khoảng mười phút. Xin viết tên và địa chỉ của bạn ở đây.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "Okay. Will you call me if you find the wallet?",
+          "vi": "Được. Nếu tìm thấy ví, các anh có gọi tôi không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, we will call you at once. Please keep your phone on.",
+          "vi": "Có, chúng tôi sẽ gọi ngay. Xin giữ điện thoại luôn mở.",
+          "speaker": "Officer"
+        },
+        {
+          "text": "I will. Thank you very much for your kind help.",
+          "vi": "Tôi sẽ làm vậy. Cảm ơn anh rất nhiều vì sự giúp đỡ tử tế.",
+          "speaker": "You"
+        },
+        {
+          "text": "You are welcome. Take care, and watch your bag in the market.",
+          "vi": "Không có chi. Bạn giữ gìn và nhớ trông túi khi ở chợ nhé.",
+          "speaker": "Officer"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You think your wallet was stolen. What do you say?",
+          "options": [
+            "I think someone took my wallet at the market.",
+            "My wallet is a market.",
+            "The market took a wallet.",
+            "I stole my wallet, now."
+          ],
+          "answer": 0,
+          "evidence": "I think someone took my wallet at the market",
+          "explain_vi": "Nói ngắn gọn chuyện gì đã xảy ra."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The officer asks, \"When did you last see it?\" What does he want to know?",
+          "options": [
+            "Where you bought the wallet.",
+            "How much the wallet cost.",
+            "The last time you saw the wallet.",
+            "Who made the wallet."
+          ],
+          "answer": 2,
+          "evidence": "When did you last see it",
+          "explain_vi": "\"Last see\" là lần cuối nhìn thấy."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to stop your bank card fast. What do you say?",
+          "options": [
+            "Stop the card, officer.",
+            "The card is bad now.",
+            "I stop the bank, fast.",
+            "Yes, please. I want to stop the card as soon as possible."
+          ],
+          "answer": 3,
+          "evidence": "I want to stop the card as soon as possible",
+          "explain_vi": "\"As soon as possible\" là càng sớm càng tốt."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The officer says, \"Please keep your phone on.\" What should you do?",
+          "options": [
+            "Give him your phone.",
+            "Buy a new phone.",
+            "Do not turn your phone off.",
+            "Call the bank again."
+          ],
+          "answer": 2,
+          "evidence": "Please keep your phone on",
+          "explain_vi": "\"Keep on\" là giữ cho luôn mở."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know how long the report takes. What do you say?",
+          "options": [
+            "Report is long, how?",
+            "Finish the long report.",
+            "How is the finish of long?",
+            "How long will the report take to finish?"
+          ],
+          "answer": 3,
+          "evidence": "How long will the report take to finish",
+          "explain_vi": "\"How long will … take?\" hỏi mất bao lâu."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The officer was kind. What do you say at the end?",
+          "options": [
+            "You finally finished.",
+            "That was too slow.",
+            "I will not come again.",
+            "Thank you very much for your kind help."
+          ],
+          "answer": 3,
+          "evidence": "Thank you very much for your kind help",
+          "explain_vi": "Cảm ơn lịch sự khi kết thúc."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "wallet",
+          "vi": "ví tiền"
+        },
+        {
+          "word": "describe",
+          "vi": "tả"
+        },
+        {
+          "word": "bank card",
+          "vi": "thẻ ngân hàng"
+        },
+        {
+          "word": "report",
+          "vi": "biên bản"
+        },
+        {
+          "word": "address",
+          "vi": "địa chỉ"
+        },
+        {
+          "word": "as soon as possible",
+          "vi": "càng sớm càng tốt"
+        },
+        {
+          "word": "market",
+          "vi": "chợ"
+        }
+      ],
+      "roleplay": {
+        "partner": "Officer",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say what happened at the market.",
+            "hint_vi": "Nói chuyện gì xảy ra ở chợ. Gợi ý: I think someone took my wallet …"
+          },
+          {
+            "line": 3,
+            "hint": "Say when you last had it.",
+            "hint_vi": "Nói lần cuối bạn có ví. Gợi ý: I had it when I paid …"
+          },
+          {
+            "line": 5,
+            "hint": "Describe the wallet.",
+            "hint_vi": "Tả cái ví. Gợi ý: It is brown and …"
+          },
+          {
+            "line": 7,
+            "hint": "Say you want to stop your card.",
+            "hint_vi": "Nói bạn muốn khoá thẻ. Gợi ý: I want to stop the card …"
+          },
+          {
+            "line": 9,
+            "hint": "Ask how long the report takes.",
+            "hint_vi": "Hỏi làm biên bản bao lâu. Gợi ý: How long will the report …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask if they will call you.",
+            "hint_vi": "Hỏi họ có gọi không. Gợi ý: Will you call me if …?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank him for the help.",
+            "hint_vi": "Cảm ơn anh ấy. Gợi ý: Thank you very much …"
+          }
+        ]
+      },
+      "est_minutes": 18
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Excuse me, I think I lost my bag at the station this morning.",
+      "vi": "Xin lỗi, tôi nghĩ tôi làm mất túi ở nhà ga."
+    },
+    {
+      "text": "It is a small black bag with a red zip on the front.",
+      "vi": "Đó là một cái túi nhỏ màu đen có khoá kéo đỏ."
+    },
+    {
+      "text": "My phone and my passport are inside the bag.",
+      "vi": "Điện thoại và hộ chiếu của tôi ở trong túi."
+    },
+    {
+      "text": "Could you please call me if someone finds it?",
+      "vi": "Nếu có ai tìm thấy, anh gọi cho tôi được không?"
+    },
+    {
+      "text": "Why is my flight delayed this afternoon?",
+      "vi": "Sao chuyến bay của tôi bị trễ chiều nay?"
+    },
+    {
+      "text": "When will the next train leave for Hue?",
+      "vi": "Chuyến tàu tiếp theo đi Huế khi nào khởi hành?"
+    },
+    {
+      "text": "Could I change my ticket to a later bus, please?",
+      "vi": "Tôi đổi vé sang chuyến xe buýt muộn hơn được không?"
+    },
+    {
+      "text": "I am lost. Could you help me find this hotel near the river?",
+      "vi": "Tôi bị lạc. Anh giúp tôi tìm khách sạn này được không?"
+    },
+    {
+      "text": "I missed my train because the bus was very late today.",
+      "vi": "Tôi lỡ chuyến tàu vì xe buýt đến rất trễ."
+    },
+    {
+      "text": "Thank you for your patience and your kind help.",
+      "vi": "Cảm ơn sự kiên nhẫn và sự giúp đỡ tử tế của bạn."
+    },
+    {
+      "text": "Hello, lost property office. How can I help you today?",
+      "vi": "Xin chào, quầy đồ thất lạc đây. Tôi giúp gì được cho bạn?"
+    },
+    {
+      "text": "Hi, I left my umbrella on the number twelve bus this morning.",
+      "vi": "Chào anh, sáng nay tôi để quên ô trên xe buýt số mười hai."
+    },
+    {
+      "text": "What colour is it, and where were you sitting on the bus?",
+      "vi": "Nó màu gì, và bạn đã ngồi ở đâu trên xe?"
+    },
+    {
+      "text": "It is dark blue. I was sitting near the back door.",
+      "vi": "Nó màu xanh đậm. Tôi ngồi gần cửa sau."
+    },
+    {
+      "text": "Please leave your name and phone number, and we will check for you.",
+      "vi": "Xin để lại tên và số điện thoại, chúng tôi sẽ kiểm tra giúp bạn."
+    },
+    {
+      "text": "Good morning. Can I help you? You look a little worried.",
+      "vi": "Chào buổi sáng. Tôi giúp gì được không? Trông bạn hơi lo."
+    },
+    {
+      "text": "Yes, please. My train to Da Nang is not on the board.",
+      "vi": "Vâng. Chuyến tàu đi Đà Nẵng của tôi không có trên bảng."
+    },
+    {
+      "text": "I am sorry. That train is delayed by about two hours today.",
+      "vi": "Tôi xin lỗi. Chuyến tàu đó hôm nay bị trễ khoảng hai tiếng."
+    },
+    {
+      "text": "Two hours? I have a hotel booking tonight, and I must arrive before ten.",
+      "vi": "Hai tiếng sao? Tôi có đặt khách sạn tối nay và phải đến trước mười giờ."
+    },
+    {
+      "text": "There is a faster bus at one o'clock from gate five.",
+      "vi": "Có một chuyến xe nhanh hơn lúc một giờ ở cổng số năm."
+    },
+    {
+      "text": "Can I use my train ticket for the bus, or must I buy a new one?",
+      "vi": "Tôi dùng vé tàu cho xe buýt được không, hay phải mua vé mới?"
+    },
+    {
+      "text": "You can change it at window three. They will not charge you anything.",
+      "vi": "Bạn đổi được ở quầy số ba. Họ sẽ không tính thêm tiền."
+    },
+    {
+      "text": "That is good news. Why is the train so late today?",
+      "vi": "Tin tốt quá. Sao hôm nay tàu trễ nhiều vậy?"
+    },
+    {
+      "text": "There was heavy rain last night, and the track was closed for a while.",
+      "vi": "Đêm qua mưa lớn và đường ray bị đóng một lúc."
+    },
+    {
+      "text": "I see. Is the waiting room open, and is there a place to charge my phone?",
+      "vi": "Tôi hiểu rồi. Phòng chờ có mở không, và có chỗ sạc điện thoại không?"
+    },
+    {
+      "text": "Yes, the waiting room is open. Please take the second door on your left.",
+      "vi": "Có, phòng chờ đang mở. Bạn đi cửa thứ hai bên trái nhé."
+    },
+    {
+      "text": "Thank you. Could you tell me which gate for the bus again?",
+      "vi": "Cảm ơn. Anh nhắc lại cửa nào cho xe buýt được không?"
+    },
+    {
+      "text": "Gate five. The bus leaves at one o'clock sharp, so please do not be late.",
+      "vi": "Cổng số năm. Xe rời bến đúng một giờ nên đừng đến muộn nhé."
+    },
+    {
+      "text": "I will be there early. Thank you for your help this morning.",
+      "vi": "Tôi sẽ đến sớm. Cảm ơn sự giúp đỡ của anh sáng nay."
+    },
+    {
+      "text": "You are welcome. I hope you have a safe trip to Da Nang.",
+      "vi": "Không có chi. Chúc bạn đi Đà Nẵng an toàn."
+    },
+    {
+      "text": "Good afternoon. This is the police help desk. What happened?",
+      "vi": "Chào buổi chiều. Đây là quầy công an hỗ trợ. Có chuyện gì vậy?"
+    },
+    {
+      "text": "Hello. I think someone took my wallet at the market.",
+      "vi": "Xin chào. Tôi nghĩ có người lấy ví của tôi ở chợ."
+    },
+    {
+      "text": "I am sorry to hear that. When did you last see it?",
+      "vi": "Tôi rất tiếc. Lần cuối bạn thấy nó là khi nào?"
+    },
+    {
+      "text": "I had it when I paid for fruit, about thirty minutes ago.",
+      "vi": "Tôi còn nó khi trả tiền mua trái cây, khoảng ba mươi phút trước."
+    },
+    {
+      "text": "Can you describe the wallet, please? What colour and size is it?",
+      "vi": "Bạn tả cái ví được không? Nó màu gì và cỡ nào?"
+    },
+    {
+      "text": "It is brown and quite small. It has my bank card inside.",
+      "vi": "Nó màu nâu và khá nhỏ. Bên trong có thẻ ngân hàng của tôi."
+    },
+    {
+      "text": "Do you need to call your bank? You can use our phone.",
+      "vi": "Bạn có cần gọi ngân hàng không? Bạn dùng điện thoại của chúng tôi được."
+    },
+    {
+      "text": "Yes, please. I want to stop the card as soon as possible.",
+      "vi": "Vâng. Tôi muốn khoá thẻ càng sớm càng tốt."
+    },
+    {
+      "text": "Of course. Here is the phone. Then we will fill in a report.",
+      "vi": "Dĩ nhiên. Điện thoại đây. Sau đó chúng ta điền biên bản."
+    },
+    {
+      "text": "Thank you. How long will the report take to finish?",
+      "vi": "Cảm ơn. Làm biên bản mất bao lâu?"
+    },
+    {
+      "text": "About ten minutes. Please write your name and your address here.",
+      "vi": "Khoảng mười phút. Xin viết tên và địa chỉ của bạn ở đây."
+    },
+    {
+      "text": "Okay. Will you call me if you find the wallet?",
+      "vi": "Được. Nếu tìm thấy ví, các anh có gọi tôi không?"
+    },
+    {
+      "text": "Yes, we will call you at once. Please keep your phone on.",
+      "vi": "Có, chúng tôi sẽ gọi ngay. Xin giữ điện thoại luôn mở."
+    },
+    {
+      "text": "I will. Thank you very much for your kind help.",
+      "vi": "Tôi sẽ làm vậy. Cảm ơn anh rất nhiều vì sự giúp đỡ tử tế."
+    },
+    {
+      "text": "You are welcome. Take care, and watch your bag in the market.",
+      "vi": "Không có chi. Bạn giữ gìn và nhớ trông túi khi ở chợ nhé."
+    }
+  ]
+}

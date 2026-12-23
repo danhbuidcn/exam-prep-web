@@ -1,0 +1,865 @@
+{
+  "title": "Renting a bike or a car",
+  "title_vi": "Thuê xe đạp, xe máy, ô tô",
+  "group": "Đi lại",
+  "cefr": "A2",
+  "topic": "travel",
+  "goals": [
+    "Hỏi giá thuê theo ngày và những gì đã bao gồm",
+    "Hỏi về đặt cọc và giấy tờ cần mang",
+    "Kiểm tra xe và báo hư hỏng trước khi đi",
+    "Hỏi giờ trả xe và nói về xăng"
+  ],
+  "lessons": [
+    {
+      "title": "Rental phrases",
+      "title_vi": "Mẫu câu thuê xe",
+      "kind": "phrases",
+      "speakers": [
+        "Clerk",
+        "Customer"
+      ],
+      "phrases": [
+        {
+          "text": "Hello, I would like to rent a bike for two days, please.",
+          "vi": "Xin chào, tôi muốn thuê một chiếc xe đạp trong hai ngày, làm ơn.",
+          "use_vi": "Nói điều bạn cần.",
+          "register": "polite"
+        },
+        {
+          "text": "How much is it per day, and is a helmet included?",
+          "vi": "Mỗi ngày bao nhiêu tiền, và có kèm mũ bảo hiểm không?",
+          "use_vi": "Hỏi giá.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do I need to leave a deposit for the bike today?",
+          "vi": "Tôi có phải đặt cọc cho chiếc xe đạp hôm nay không?",
+          "use_vi": "Hỏi đặt cọc.",
+          "register": "neutral"
+        },
+        {
+          "text": "Here is my passport and my driving licence from home.",
+          "vi": "Đây là hộ chiếu và bằng lái xe của tôi ở nước nhà.",
+          "use_vi": "Đưa giấy tờ.",
+          "register": "neutral"
+        },
+        {
+          "text": "Could I look at the bike before I take it?",
+          "vi": "Tôi xem xe trước khi nhận được không?",
+          "use_vi": "Xin kiểm tra xe.",
+          "register": "polite"
+        },
+        {
+          "text": "Excuse me, the left brake looks very loose to me.",
+          "vi": "Xin lỗi, phanh bên trái của xe nhìn rất lỏng.",
+          "use_vi": "Báo hư hỏng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Is there a lock, and does the light at the back work well?",
+          "vi": "Có khoá xe không, và đèn phía sau có sáng tốt không?",
+          "use_vi": "Hỏi phụ kiện.",
+          "register": "neutral"
+        },
+        {
+          "text": "What time do I need to bring it back tomorrow?",
+          "vi": "Mai tôi phải trả xe lúc mấy giờ?",
+          "use_vi": "Hỏi giờ trả.",
+          "register": "neutral"
+        },
+        {
+          "text": "Do I return the car with a full tank of petrol?",
+          "vi": "Tôi trả xe với bình xăng đầy phải không?",
+          "use_vi": "Hỏi về xăng.",
+          "register": "neutral"
+        },
+        {
+          "text": "Thank you. I will take very good care of the bike.",
+          "vi": "Cảm ơn. Tôi sẽ giữ gìn chiếc xe rất cẩn thận.",
+          "use_vi": "Cam kết giữ xe.",
+          "register": "polite"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Good morning. Do you want a bike or a motorbike today?",
+          "vi": "Chào buổi sáng. Bạn muốn thuê xe đạp hay xe máy hôm nay?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "A motorbike, please. I need it for three days.",
+          "vi": "Xe máy ạ. Tôi cần thuê ba ngày.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "It is twenty dollars per day. Do you have a licence?",
+          "vi": "Giá hai mươi đô một ngày. Bạn có bằng lái không?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Yes, I have an international licence. Here it is.",
+          "vi": "Có, tôi có bằng lái quốc tế. Đây ạ.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Thank you. Please sign this form, and keep the key safe.",
+          "vi": "Cảm ơn. Xin ký vào tờ này và giữ chìa khoá cẩn thận.",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to rent a bike for two days. What do you say?",
+          "options": [
+            "Two days is a bike, hello.",
+            "Hello, I would like to rent a bike for two days.",
+            "I rent you, two bikes.",
+            "The bike is my day."
+          ],
+          "answer": 1,
+          "evidence": "I would like to rent a bike for two days",
+          "explain_vi": "\"I would like to …\" là cách nói lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"Please sign this form.\" What should you do?",
+          "options": [
+            "Pay the money now.",
+            "Write your name on the paper.",
+            "Take the bike home.",
+            "Wash the motorbike."
+          ],
+          "answer": 1,
+          "evidence": "Please sign this form",
+          "explain_vi": "\"Sign\" là ký tên."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to look at the bike first. What do you say?",
+          "options": [
+            "Show me the bike, now.",
+            "Could I look at the bike before I take it?",
+            "I look, you wait.",
+            "The bike is bad, right?"
+          ],
+          "answer": 1,
+          "evidence": "Could I look at the bike before I take it",
+          "explain_vi": "\"Could I …?\" hỏi xin phép lịch sự."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"It is twenty dollars per day.\" What does that mean?",
+          "options": [
+            "Each day costs twenty dollars.",
+            "You pay twenty dollars in total.",
+            "The bike has twenty days.",
+            "The bike is twenty years old."
+          ],
+          "answer": 0,
+          "evidence": "It is twenty dollars per day",
+          "explain_vi": "\"Per day\" là mỗi ngày."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You think the brake is loose. What do you say?",
+          "options": [
+            "The brake is my left.",
+            "Excuse me, the left brake looks very loose to me.",
+            "Left is loose, brake.",
+            "I loose the brake, sorry."
+          ],
+          "answer": 1,
+          "evidence": "the left brake looks very loose to me",
+          "explain_vi": "Báo hư hỏng rõ ràng trước khi đi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to ask about the return time. What do you say?",
+          "options": [
+            "What time do I need to bring it back tomorrow?",
+            "Back time, tell me.",
+            "I bring it, when you?",
+            "Tomorrow is a return time."
+          ],
+          "answer": 0,
+          "evidence": "What time do I need to bring it back tomorrow",
+          "explain_vi": "\"What time do I need to …?\" hỏi giờ phải làm gì."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "rent",
+          "vi": "thuê"
+        },
+        {
+          "word": "deposit",
+          "vi": "tiền đặt cọc"
+        },
+        {
+          "word": "helmet",
+          "vi": "mũ bảo hiểm"
+        },
+        {
+          "word": "brake",
+          "vi": "phanh"
+        },
+        {
+          "word": "licence",
+          "vi": "bằng lái"
+        },
+        {
+          "word": "petrol",
+          "vi": "xăng"
+        },
+        {
+          "word": "lock",
+          "vi": "khoá"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Returning the car",
+      "title_vi": "Trả xe ô tô",
+      "kind": "dialogue",
+      "speakers": [
+        "Clerk",
+        "Customer"
+      ],
+      "sentences": [
+        {
+          "text": "Welcome back. Did you enjoy the car for the whole weekend?",
+          "vi": "Chào mừng quay lại. Bạn thích chiếc xe trọn cuối tuần này chứ?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Yes, it was very comfortable. Thank you for the nice car and the clean seats.",
+          "vi": "Vâng, xe rất êm. Cảm ơn bạn vì chiếc xe tốt và ghế sạch.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Let me check the car quickly. Did you fill the tank?",
+          "vi": "Để tôi kiểm tra xe nhanh. Bạn đã đổ đầy bình chưa?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Yes, I filled it at the petrol station near the airport.",
+          "vi": "Rồi, tôi đã đổ ở trạm xăng gần sân bay.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Good. There is a small scratch on the right door of the car.",
+          "vi": "Tốt. Có một vết xước nhỏ ở cửa bên phải của xe.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Oh, that scratch was already there when I took the car.",
+          "vi": "Ồ, vết xước đó đã có sẵn khi tôi nhận xe.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Are you sure? I do not see it on the first form.",
+          "vi": "Bạn chắc chứ? Tôi không thấy nó trên tờ đầu tiên.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I am sure. I took a photo of it on Friday morning.",
+          "vi": "Tôi chắc. Tôi đã chụp ảnh nó sáng thứ sáu.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Can you show me the photo, please?",
+          "vi": "Bạn cho tôi xem ảnh được không?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Of course. Here it is, and you can see the date.",
+          "vi": "Dĩ nhiên. Đây ạ, và bạn thấy cả ngày chụp.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "I see. You are right, and I am sorry about that.",
+          "vi": "Tôi hiểu rồi. Bạn đúng, và tôi xin lỗi.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "No problem. Will I get my deposit back today?",
+          "vi": "Không sao. Hôm nay tôi nhận lại tiền cọc chứ?",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Yes, we will return it to your card within one hour.",
+          "vi": "Có, chúng tôi sẽ hoàn lại vào thẻ trong vòng một giờ.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Great. Thank you for your help and your honesty.",
+          "vi": "Tuyệt. Cảm ơn sự giúp đỡ và sự trung thực của bạn.",
+          "speaker": "Customer"
+        },
+        {
+          "text": "Thank you for renting from us. Have a safe flight home.",
+          "vi": "Cảm ơn bạn đã thuê xe. Chúc bạn bay về nhà an toàn.",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"There is a small scratch on the right door.\" What is wrong?",
+          "options": [
+            "The door is open.",
+            "The door is lost.",
+            "The car has no door.",
+            "A mark on the door."
+          ],
+          "answer": 3,
+          "evidence": "There is a small scratch on the right door",
+          "explain_vi": "\"Scratch\" là vết xước."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You think the scratch was already there. What do you say?",
+          "options": [
+            "The car is my scratch.",
+            "That scratch was already there when I took the car.",
+            "I took a scratch, sorry.",
+            "Right door is mine."
+          ],
+          "answer": 1,
+          "evidence": "that scratch was already there when I took the car",
+          "explain_vi": "Nói rõ vết xước có từ trước."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want your deposit back. What do you say?",
+          "options": [
+            "Give my money, now.",
+            "Deposit is mine, back.",
+            "Will I get my deposit back today?",
+            "Where is back my deposit?"
+          ],
+          "answer": 2,
+          "evidence": "Will I get my deposit back today",
+          "explain_vi": "\"Will I get … back?\" hỏi lịch sự về tiền cọc."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"We will return it within one hour.\" What does that mean?",
+          "options": [
+            "You will get it next week.",
+            "You will get it in one hour or less.",
+            "You will never get it.",
+            "You must wait two hours."
+          ],
+          "answer": 1,
+          "evidence": "we will return it to your card within one hour",
+          "explain_vi": "\"Within one hour\" là trong vòng một giờ."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to prove the scratch was old. What do you say?",
+          "options": [
+            "A photo is my morning.",
+            "Friday took my photo.",
+            "I took a photo of it on Friday morning.",
+            "The morning is a photo."
+          ],
+          "answer": 2,
+          "evidence": "I took a photo of it on Friday morning",
+          "explain_vi": "Có bằng chứng thì nói rõ ngày chụp."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "The clerk said sorry and helped you. What do you say?",
+          "options": [
+            "You were wrong, again.",
+            "Thank you for your help and your honesty.",
+            "That was a waste.",
+            "I will not rent here."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for your help and your honesty",
+          "explain_vi": "Cảm ơn khi người kia sửa sai."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "scratch",
+          "vi": "vết xước"
+        },
+        {
+          "word": "tank",
+          "vi": "bình xăng"
+        },
+        {
+          "word": "photo",
+          "vi": "ảnh"
+        },
+        {
+          "word": "comfortable",
+          "vi": "êm, thoải mái"
+        },
+        {
+          "word": "honesty",
+          "vi": "sự trung thực"
+        },
+        {
+          "word": "flight",
+          "vi": "chuyến bay"
+        },
+        {
+          "word": "weekend",
+          "vi": "cuối tuần"
+        }
+      ],
+      "est_minutes": 18
+    },
+    {
+      "title": "Roleplay: renting a bike",
+      "title_vi": "Nhập vai: thuê xe đạp",
+      "kind": "roleplay",
+      "speakers": [
+        "Clerk",
+        "You"
+      ],
+      "speak": {
+        "q": "Think about a trip where you rented a bike, a motorbike, or a car. Say what you want, ask the price, and ask when to return it.",
+        "q_vi": "Nghĩ về chuyến đi bạn thuê xe đạp, xe máy hoặc ô tô. Nói bạn cần gì, hỏi giá, hỏi giờ trả xe.",
+        "sample": "Hello, I would like to rent a bike for two days. How much is it per day? What time do I need to bring it back? Thank you.",
+        "sample_vi": "Xin chào, tôi muốn thuê xe đạp hai ngày. Mỗi ngày bao nhiêu tiền? Mấy giờ tôi phải trả xe? Cảm ơn."
+      },
+      "sentences": [
+        {
+          "text": "Hello, welcome to Green Bikes. How can I help you today?",
+          "vi": "Xin chào, chào mừng đến Green Bikes. Tôi giúp gì cho bạn?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Hi. I would like to rent a bike for the whole day.",
+          "vi": "Chào anh. Tôi muốn thuê một chiếc xe đạp cả ngày.",
+          "speaker": "You"
+        },
+        {
+          "text": "Sure. We have city bikes and mountain bikes. Which one do you like?",
+          "vi": "Được. Chúng tôi có xe thành phố và xe leo núi. Bạn thích xe nào?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "A city bike, please. How much is it for one day?",
+          "vi": "Xe thành phố ạ. Một ngày bao nhiêu tiền?",
+          "speaker": "You"
+        },
+        {
+          "text": "It is six dollars, and the helmet is free.",
+          "vi": "Sáu đô, và mũ bảo hiểm miễn phí.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "That is good. Do I need to leave a deposit?",
+          "vi": "Tốt quá. Tôi có phải đặt cọc không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, fifty dollars, or your passport. We keep it until you return.",
+          "vi": "Có, năm mươi đô hoặc hộ chiếu. Chúng tôi giữ đến khi bạn trả xe.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I will leave the money. Could I try the brakes before I go?",
+          "vi": "Tôi sẽ để tiền. Tôi thử phanh trước khi đi được không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Of course. Please go ahead. Are they fine?",
+          "vi": "Dĩ nhiên. Mời bạn thử. Chúng ổn chứ?",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Yes, they work well. Is there a lock for the bike?",
+          "vi": "Vâng, chúng chạy tốt. Có khoá cho xe không?",
+          "speaker": "You"
+        },
+        {
+          "text": "Yes, the lock is in the basket. Please use it every time you stop.",
+          "vi": "Có, khoá ở trong giỏ. Hãy dùng mỗi khi bạn dừng.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "I will. What time do I need to bring the bike back?",
+          "vi": "Tôi sẽ làm vậy. Mấy giờ tôi phải trả xe?",
+          "speaker": "You"
+        },
+        {
+          "text": "Please return it before six in the evening. We close at six.",
+          "vi": "Xin trả trước sáu giờ chiều. Chúng tôi đóng cửa lúc sáu giờ.",
+          "speaker": "Clerk"
+        },
+        {
+          "text": "Okay. Thank you for your help. See you this evening.",
+          "vi": "Được. Cảm ơn anh. Hẹn gặp lại chiều nay.",
+          "speaker": "You"
+        },
+        {
+          "text": "You are welcome. Have a nice ride, and be careful on the road.",
+          "vi": "Không có chi. Chúc bạn đi vui và cẩn thận trên đường.",
+          "speaker": "Clerk"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to rent a bike for the whole day. What do you say?",
+          "options": [
+            "The bike is a whole day.",
+            "Rent me, day, bike.",
+            "I day the bike, rent.",
+            "I would like to rent a bike for the whole day."
+          ],
+          "answer": 3,
+          "evidence": "I would like to rent a bike for the whole day",
+          "explain_vi": "Nói rõ bạn cần thuê bao lâu."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"We keep it until you return.\" What does he mean?",
+          "options": [
+            "They hold your deposit until you bring the bike back.",
+            "They keep the bike forever.",
+            "They sell your passport.",
+            "They lose your money."
+          ],
+          "answer": 0,
+          "evidence": "We keep it until you return",
+          "explain_vi": "\"Until\" là cho đến khi."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You want to try the brakes. What do you say?",
+          "options": [
+            "Could I try the brakes before I go?",
+            "Brake me, please, now.",
+            "I go, brakes try.",
+            "The brakes are mine."
+          ],
+          "answer": 0,
+          "evidence": "Could I try the brakes before I go",
+          "explain_vi": "Thử xe trước khi đi để an toàn."
+        },
+        {
+          "type": "mcq",
+          "skill": "understand",
+          "q": "The clerk says, \"We close at six.\" What does that mean?",
+          "options": [
+            "The shop shuts at six o'clock.",
+            "The shop opens at six.",
+            "The bike costs six dollars.",
+            "The lock is number six."
+          ],
+          "answer": 0,
+          "evidence": "We close at six",
+          "explain_vi": "\"Close\" là đóng cửa."
+        },
+        {
+          "type": "mcq",
+          "skill": "say",
+          "q": "You want to know the return time. What do you say?",
+          "options": [
+            "Time back is the bike.",
+            "When bring back me?",
+            "What time do I need to bring the bike back?",
+            "I back the bike, time?"
+          ],
+          "answer": 2,
+          "evidence": "What time do I need to bring the bike back",
+          "explain_vi": "Hỏi giờ trả để khỏi bị phạt."
+        },
+        {
+          "type": "mcq",
+          "skill": "polite",
+          "q": "You say goodbye to the clerk. What do you say?",
+          "options": [
+            "Goodbye, bike man.",
+            "Thank you for your help. See you this evening.",
+            "I go now, bye.",
+            "You are slow, thanks."
+          ],
+          "answer": 1,
+          "evidence": "Thank you for your help. See you this evening",
+          "explain_vi": "Cảm ơn và hẹn giờ trả xe."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "mountain bike",
+          "vi": "xe leo núi"
+        },
+        {
+          "word": "city bike",
+          "vi": "xe thành phố"
+        },
+        {
+          "word": "free",
+          "vi": "miễn phí"
+        },
+        {
+          "word": "basket",
+          "vi": "giỏ xe"
+        },
+        {
+          "word": "close",
+          "vi": "đóng cửa"
+        },
+        {
+          "word": "evening",
+          "vi": "buổi chiều tối"
+        },
+        {
+          "word": "careful",
+          "vi": "cẩn thận"
+        }
+      ],
+      "roleplay": {
+        "partner": "Clerk",
+        "you": "You",
+        "hints": [
+          {
+            "line": 1,
+            "hint": "Say you want to rent a bike for the day.",
+            "hint_vi": "Nói bạn muốn thuê xe cả ngày. Gợi ý: I would like to rent …"
+          },
+          {
+            "line": 3,
+            "hint": "Choose a city bike and ask the price.",
+            "hint_vi": "Chọn xe thành phố và hỏi giá. Gợi ý: How much is it for …?"
+          },
+          {
+            "line": 5,
+            "hint": "Ask about the deposit.",
+            "hint_vi": "Hỏi về tiền cọc. Gợi ý: Do I need to leave …?"
+          },
+          {
+            "line": 7,
+            "hint": "Ask to try the brakes.",
+            "hint_vi": "Xin thử phanh. Gợi ý: Could I try the brakes …?"
+          },
+          {
+            "line": 9,
+            "hint": "Ask about the lock.",
+            "hint_vi": "Hỏi về khoá xe. Gợi ý: Is there a lock …?"
+          },
+          {
+            "line": 11,
+            "hint": "Ask when to bring the bike back.",
+            "hint_vi": "Hỏi giờ trả xe. Gợi ý: What time do I need …?"
+          },
+          {
+            "line": 13,
+            "hint": "Thank him and say goodbye.",
+            "hint_vi": "Cảm ơn và chào. Gợi ý: Thank you for your help …"
+          }
+        ]
+      },
+      "est_minutes": 19
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Hello, I would like to rent a bike for two days, please.",
+      "vi": "Xin chào, tôi muốn thuê một chiếc xe đạp trong hai ngày, làm ơn."
+    },
+    {
+      "text": "How much is it per day, and is a helmet included?",
+      "vi": "Mỗi ngày bao nhiêu tiền, và có kèm mũ bảo hiểm không?"
+    },
+    {
+      "text": "Do I need to leave a deposit for the bike today?",
+      "vi": "Tôi có phải đặt cọc cho chiếc xe đạp hôm nay không?"
+    },
+    {
+      "text": "Here is my passport and my driving licence from home.",
+      "vi": "Đây là hộ chiếu và bằng lái xe của tôi ở nước nhà."
+    },
+    {
+      "text": "Could I look at the bike before I take it?",
+      "vi": "Tôi xem xe trước khi nhận được không?"
+    },
+    {
+      "text": "Excuse me, the left brake looks very loose to me.",
+      "vi": "Xin lỗi, phanh bên trái của xe nhìn rất lỏng."
+    },
+    {
+      "text": "Is there a lock, and does the light at the back work well?",
+      "vi": "Có khoá xe không, và đèn phía sau có sáng tốt không?"
+    },
+    {
+      "text": "What time do I need to bring it back tomorrow?",
+      "vi": "Mai tôi phải trả xe lúc mấy giờ?"
+    },
+    {
+      "text": "Do I return the car with a full tank of petrol?",
+      "vi": "Tôi trả xe với bình xăng đầy phải không?"
+    },
+    {
+      "text": "Thank you. I will take very good care of the bike.",
+      "vi": "Cảm ơn. Tôi sẽ giữ gìn chiếc xe rất cẩn thận."
+    },
+    {
+      "text": "Good morning. Do you want a bike or a motorbike today?",
+      "vi": "Chào buổi sáng. Bạn muốn thuê xe đạp hay xe máy hôm nay?"
+    },
+    {
+      "text": "A motorbike, please. I need it for three days.",
+      "vi": "Xe máy ạ. Tôi cần thuê ba ngày."
+    },
+    {
+      "text": "It is twenty dollars per day. Do you have a licence?",
+      "vi": "Giá hai mươi đô một ngày. Bạn có bằng lái không?"
+    },
+    {
+      "text": "Yes, I have an international licence. Here it is.",
+      "vi": "Có, tôi có bằng lái quốc tế. Đây ạ."
+    },
+    {
+      "text": "Thank you. Please sign this form, and keep the key safe.",
+      "vi": "Cảm ơn. Xin ký vào tờ này và giữ chìa khoá cẩn thận."
+    },
+    {
+      "text": "Welcome back. Did you enjoy the car for the whole weekend?",
+      "vi": "Chào mừng quay lại. Bạn thích chiếc xe trọn cuối tuần này chứ?"
+    },
+    {
+      "text": "Yes, it was very comfortable. Thank you for the nice car and the clean seats.",
+      "vi": "Vâng, xe rất êm. Cảm ơn bạn vì chiếc xe tốt và ghế sạch."
+    },
+    {
+      "text": "Let me check the car quickly. Did you fill the tank?",
+      "vi": "Để tôi kiểm tra xe nhanh. Bạn đã đổ đầy bình chưa?"
+    },
+    {
+      "text": "Yes, I filled it at the petrol station near the airport.",
+      "vi": "Rồi, tôi đã đổ ở trạm xăng gần sân bay."
+    },
+    {
+      "text": "Good. There is a small scratch on the right door of the car.",
+      "vi": "Tốt. Có một vết xước nhỏ ở cửa bên phải của xe."
+    },
+    {
+      "text": "Oh, that scratch was already there when I took the car.",
+      "vi": "Ồ, vết xước đó đã có sẵn khi tôi nhận xe."
+    },
+    {
+      "text": "Are you sure? I do not see it on the first form.",
+      "vi": "Bạn chắc chứ? Tôi không thấy nó trên tờ đầu tiên."
+    },
+    {
+      "text": "I am sure. I took a photo of it on Friday morning.",
+      "vi": "Tôi chắc. Tôi đã chụp ảnh nó sáng thứ sáu."
+    },
+    {
+      "text": "Can you show me the photo, please?",
+      "vi": "Bạn cho tôi xem ảnh được không?"
+    },
+    {
+      "text": "Of course. Here it is, and you can see the date.",
+      "vi": "Dĩ nhiên. Đây ạ, và bạn thấy cả ngày chụp."
+    },
+    {
+      "text": "I see. You are right, and I am sorry about that.",
+      "vi": "Tôi hiểu rồi. Bạn đúng, và tôi xin lỗi."
+    },
+    {
+      "text": "No problem. Will I get my deposit back today?",
+      "vi": "Không sao. Hôm nay tôi nhận lại tiền cọc chứ?"
+    },
+    {
+      "text": "Yes, we will return it to your card within one hour.",
+      "vi": "Có, chúng tôi sẽ hoàn lại vào thẻ trong vòng một giờ."
+    },
+    {
+      "text": "Great. Thank you for your help and your honesty.",
+      "vi": "Tuyệt. Cảm ơn sự giúp đỡ và sự trung thực của bạn."
+    },
+    {
+      "text": "Thank you for renting from us. Have a safe flight home.",
+      "vi": "Cảm ơn bạn đã thuê xe. Chúc bạn bay về nhà an toàn."
+    },
+    {
+      "text": "Hello, welcome to Green Bikes. How can I help you today?",
+      "vi": "Xin chào, chào mừng đến Green Bikes. Tôi giúp gì cho bạn?"
+    },
+    {
+      "text": "Hi. I would like to rent a bike for the whole day.",
+      "vi": "Chào anh. Tôi muốn thuê một chiếc xe đạp cả ngày."
+    },
+    {
+      "text": "Sure. We have city bikes and mountain bikes. Which one do you like?",
+      "vi": "Được. Chúng tôi có xe thành phố và xe leo núi. Bạn thích xe nào?"
+    },
+    {
+      "text": "A city bike, please. How much is it for one day?",
+      "vi": "Xe thành phố ạ. Một ngày bao nhiêu tiền?"
+    },
+    {
+      "text": "It is six dollars, and the helmet is free.",
+      "vi": "Sáu đô, và mũ bảo hiểm miễn phí."
+    },
+    {
+      "text": "That is good. Do I need to leave a deposit?",
+      "vi": "Tốt quá. Tôi có phải đặt cọc không?"
+    },
+    {
+      "text": "Yes, fifty dollars, or your passport. We keep it until you return.",
+      "vi": "Có, năm mươi đô hoặc hộ chiếu. Chúng tôi giữ đến khi bạn trả xe."
+    },
+    {
+      "text": "I will leave the money. Could I try the brakes before I go?",
+      "vi": "Tôi sẽ để tiền. Tôi thử phanh trước khi đi được không?"
+    },
+    {
+      "text": "Of course. Please go ahead. Are they fine?",
+      "vi": "Dĩ nhiên. Mời bạn thử. Chúng ổn chứ?"
+    },
+    {
+      "text": "Yes, they work well. Is there a lock for the bike?",
+      "vi": "Vâng, chúng chạy tốt. Có khoá cho xe không?"
+    },
+    {
+      "text": "Yes, the lock is in the basket. Please use it every time you stop.",
+      "vi": "Có, khoá ở trong giỏ. Hãy dùng mỗi khi bạn dừng."
+    },
+    {
+      "text": "I will. What time do I need to bring the bike back?",
+      "vi": "Tôi sẽ làm vậy. Mấy giờ tôi phải trả xe?"
+    },
+    {
+      "text": "Please return it before six in the evening. We close at six.",
+      "vi": "Xin trả trước sáu giờ chiều. Chúng tôi đóng cửa lúc sáu giờ."
+    },
+    {
+      "text": "Okay. Thank you for your help. See you this evening.",
+      "vi": "Được. Cảm ơn anh. Hẹn gặp lại chiều nay."
+    },
+    {
+      "text": "You are welcome. Have a nice ride, and be careful on the road.",
+      "vi": "Không có chi. Chúc bạn đi vui và cẩn thận trên đường."
+    }
+  ]
+}
