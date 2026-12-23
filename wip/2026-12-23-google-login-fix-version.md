@@ -76,4 +76,35 @@ Phụ thuộc cứng: Duyệt kỹ thuật
 - [ ] Build APK đúng khoá, chạy `Pixel_5_API_35_Play`: bấm "Đăng nhập bằng Google" → bảng chọn → vào thẳng app (không màn đăng ký). Máy ảo không có tài khoản Google để dùng → để ô `- [ ]`, ghi `Cần PO:` các bước owner thử trên điện thoại sau release (không tick)
 - [ ] Cài đặt hiện đúng phiên bản (APK + web); email vẫn đăng nhập được; ảnh vào `docs/specs/design/screenshots/google-login-fix/`
 
+### Kết quả
+- **Kết luận: KHÔNG ĐẠT (chưa chạy hết đường chính) — cả 2 ô giữ `- [ ]`.** Lý do: web có sửa chưa deploy lên PROD; thiếu mật khẩu tài khoản thử email.
+- **Bằng chứng đường Google (đã chạy thật trên máy ảo):** build APK 0.7.0 (10) bằng `release.sh` (JDK 17), ký `certificate SHA-1 192e7a01…8721866f` = SHA-1 đã đăng ký. Cài lên `Pixel_5_API_35_Play`. Bấm "Tiếp tục với Google": **máy ảo CÓ 1 tài khoản Google** (plan ghi "không có" là sai) nên Google xác nhận ngay, hiện thông báo "signed in with Google as …", nhưng app **ở lại màn Đăng nhập** (ảnh [sau khi bấm](../docs/specs/design/screenshots/google-login-fix/apk-after-google.png), [trước](../docs/specs/design/screenshots/google-login-fix/apk-launch.png), [thông báo Google](../docs/specs/design/screenshots/google-login-fix/apk-google-tap.png)). Đây đúng lỗi owner gặp.
+- **Gốc, kiểm lại trên PROD:** `curl -X POST …/auth/native-google` → `307 /login?next=%2Fauth%2Fnative-google`. PROD chưa có bản sửa middleware (`0f537d58`) → phải deploy web trước.
+- **Chưa kiểm được:** (a) vào thẳng app sau Google (cần deploy); (b) dòng `Phiên bản` trong Cài đặt (APK + web) và ảnh 390/1440; (c) đăng nhập email. Lý do (b)(c): Cài đặt cần đăng nhập, file `prod-secrets.txt` (QA_TEST_*) không còn trong `~/Downloads`. Không tự tạo user trên PROD.
+- **Cần PO:**
+  1. Deploy web (bản có `0f537d58`). Máy ảo có sẵn tài khoản Google nên QA chạy lại được ngay, không cần điện thoại.
+  2. Đặt lại file `prod-secrets.txt` (hoặc cho đường khác tới mật khẩu `qa-test@example.com`) để QA kiểm Cài đặt + email.
+  3. Owner thử trên điện thoại: mở APK v0.7.0 đang cài → "Tiếp tục với Google" → chọn tài khoản → phải vào thẳng app (người mới: onboarding, không phải màn đăng ký); Cài đặt → cuối màn có `Phiên bản …`.
+- Quyết định tự chọn: không dựng web cục bộ + APK trỏ `10.0.2.2` (build lại 8 phút, release chặn HTTP thường, vẫn đăng nhập PROD Supabase thật); chờ deploy rẻ và đúng artifact hơn.
+- Phát hiện: build APK mất ~8 phút, `--max-workers` không chỉnh được qua `release.sh` (dùng `GRADLE_OPTS=-Xmx2g`).
+- Kinh nghiệm: kiểm máy ảo có tài khoản Google bằng cách bấm thật trước khi ghi "không có tài khoản".
+- Đã dọn: `adb emu kill`, tắt Gradle/Kotlin daemon, xoá `apps/mobile/{android,dist,.env}`, `apps/web/.env.local`, log `/tmp/qa-gl-*`.
+
+### MR
+Title: fix(web): let signed-out users reach /auth/native-google; show app version in Settings
+
+## Summary
+- `apps/web/middleware.ts`: add `/auth/native-google` to `PUBLIC_PATHS`. Before, a signed-out user got `307 /login`, so Google sign-in in the APK ended on the login screen.
+- Move the route from `apps/web/src/app/auth/native-google/` (never served by Next, 404) to `apps/web/app/auth/native-google/`; add `middleware.test.ts`.
+- Settings shows `Phiên bản <version> (<build>)` in the APK (from `expo-application`, injected into the WebView) and `Phiên bản <version>` in the browser.
+- `release.sh` finds JDK 17 and prints the APK signing SHA-1.
+
+## Impact
+- Web deploy alone fixes Google sign-in for the installed APK 0.7.0 (10): its signing SHA-1 matches the registered one. New Google users are created by Supabase and land on `/onboarding`, not `/signup`.
+- Only `/auth/native-google` is newly public; it succeeds only with a valid Google ID token checked by Supabase (tech review: pass).
+
+## Note
+- Tests: web vitest 229/229, tsc and lint clean. On the emulator (APK 0.7.0 vs current PROD) Google confirmed the account, then the app stayed on the login screen; `curl` to PROD returned 307 → `/login`: bug reproduced, fix not yet deployed.
+- NOT verified: Google sign-in after deploy, Settings version line (390/1440 screenshots), email login. Retest after the web deploy (steps in the QA section, `Cần PO`).
+
 ## Kết quả
