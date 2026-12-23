@@ -50,5 +50,5 @@ BUILT="$(ls android/app/build/outputs/apk/release/app-release*.apk | head -1)"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILT" "$TMP/aligned.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --out "$OUT" "$TMP/aligned.apk"
 # Google sign-in only works when this SHA-1 is registered on the Android OAuth client (exam-prep-android).
-"$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" | grep -m1 "SHA-1"
+"$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" | grep "certificate SHA-1"
 echo "APK: apps/mobile/$OUT"
